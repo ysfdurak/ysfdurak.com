@@ -1,0 +1,27 @@
+# Sitedeki dış bağlantıları açar, yönlendirmeleri izler (scripts/dis-baglanti-kontrolu.mjs).
+# Haftada bir kendiliğinden, sayfa içeriği değişen her PR'da ve elle (Actions → Run workflow) çalışır.
+# Sonuç tablosu iş özetinde (Summary) görünür. Kırık bağlantı varsa iş kırmızı olur.
+name: Dış bağlantı kontrolü
+on:
+  pull_request:
+    paths: ['src/**', 'public/**', 'astro.config.mjs', 'scripts/dis-baglanti-kontrolu.mjs']
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dis-baglanti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Derle
+        run: npm run build
+      - name: Dış bağlantılar
+        run: node scripts/dis-baglanti-kontrolu.mjs

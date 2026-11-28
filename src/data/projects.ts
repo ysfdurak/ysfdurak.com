@@ -902,6 +902,7 @@ export const PROJECTS: Project[] = [
     hosting: 'static', // hesap tarayıcıda; sunucu yalnız sayfayı ve MCP'yi sunar
     env: 'device',
     url: 'https://termin.ysfdurak.com/',
+    langParam: true, // uygulama ?lang=tr|en okur (src/web/i18n.js → dilBul)
     isaret: 'Termin Olasılığı',
     health: '/healthz',
     repo: GH + 'termin-olasiligi',
