@@ -8,6 +8,8 @@
 //   🟠 başka yere : yönlendirme sonunda başka bir alan adına varıldı (ör. alt alan adı → github.io)
 //   🟡 yönlendirme: aynı alan adında farklı yola gidildi (genelde zararsız, adres güncellenebilir)
 //   ⚪ atlandı    : botları engelleyen siteler (LinkedIn) ya da mailto
+//   ⚪ doğrulanamadı: sunucunun sertifika zinciri eksik (ör. kvkk.gov.tr). Tarayıcılar eksik halkayı kendisi
+//                   tamamlayıp açar, Node açamaz; kırık sayılmaz, raporda elle bakılsın diye görünür.
 // https://ysfdurak.com/... ile yazılmış mutlak bağlantılar internete gidilmeden dist/ içinde aranır
 // (yeni eklenen sayfa henüz yayında olmadığı için canlıda 404 verir).
 //
@@ -20,6 +22,12 @@ const SITE = 'ysfdurak.com';
 const UA = 'ysfdurak-saglik-kontrolu/1.0 (+https://github.com/ysfdurak/ysfdurak.com)';
 const ATLA = [/(^|\.)linkedin\.com$/];
 // Bilinen, kasıtlı alan adı değişimleri (kaynak host → varış host). Örn. GitHub'ın kendi yönlendirmeleri.
+// Bilinen, zararsız aynı-alan yönlendirmeleri (kaynak yol deseni → varış yol deseni).
+const BEKLENEN = [
+  [/\/releases\/latest$/, /\/releases\/tag\//], // GitHub "son sürüm" kısa yolu
+  [/^https:\/\/aday\.ysfdurak\.com\/$/, /\/workspace$/], // Aday Atölyesi kök adresi çalışma alanına açılır
+];
+const SERTIFIKA = /CERT|SIGNATURE|ISSUER|SELF_SIGNED/;
 const IZINLI_GECIS = [
   [/^github\.com$/, /^(codeload\.github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)$/],
 ];
@@ -100,7 +108,7 @@ const normal = (h) => h.replace(/^www\./, '');
 function sinifla(adres, sonuc) {
   const ilk = new URL(adres);
   if (ATLA.some((r) => r.test(ilk.hostname))) return 'atlandi';
-  if (sonuc.hata) return 'kirik';
+  if (sonuc.hata) return SERTIFIKA.test(sonuc.hata) ? 'dogrulanamadi' : 'kirik';
   const son = sonuc.zincir.at(-1);
   if (son.durum >= 400) return 'kirik';
   const varis = new URL(son.adres);
@@ -110,7 +118,8 @@ function sinifla(adres, sonuc) {
   }
   // Yalnız http→https, sondaki eğik çizgi ya da dil parametresinin temizlenmesi gibi farklar "tamam" sayılır.
   const sade = (u) => { const x = new URL(u); x.protocol = 'https:'; x.searchParams.delete('lang'); return normal(x.hostname) + x.pathname.replace(/\/$/, '') + x.search; };
-  return sade(son.adres) === sade(adres) ? 'tamam' : 'yonlendirme';
+  if (sade(son.adres) === sade(adres)) return 'tamam';
+  return BEKLENEN.some(([a, b]) => a.test(adres) && b.test(son.adres)) ? 'tamam' : 'yonlendirme';
 }
 
 const liste = [...adresler.keys()].sort();
@@ -128,7 +137,7 @@ async function isci() {
 }
 await Promise.all(Array.from({ length: 6 }, isci));
 
-const ETIKET = { kirik: '🔴 kırık', baska: '🟠 başka yere', yonlendirme: '🟡 yönlendirme', atlandi: '⚪ atlandı', tamam: '🟢 tamam' };
+const ETIKET = { kirik: '🔴 kırık', baska: '🟠 başka yere', yonlendirme: '🟡 yönlendirme', dogrulanamadi: '⚪ doğrulanamadı', atlandi: '⚪ atlandı', tamam: '🟢 tamam' };
 const satir = (adres) => {
   const s = sonuclar.get(adres);
   const zincir = s.zincir.map((z) => `${z.durum}`).join(' → ') + (s.hata ? ` ✗ ${s.hata}` : '');
@@ -139,8 +148,9 @@ const satir = (adres) => {
 
 const sayim = {};
 for (const s of sonuclar.values()) sayim[s.tur] = (sayim[s.tur] ?? 0) + 1;
-const sorunlu = liste.filter((a) => ['kirik', 'baska', 'yonlendirme'].includes(sonuclar.get(a).tur))
-  .sort((a, b) => ['kirik', 'baska', 'yonlendirme'].indexOf(sonuclar.get(a).tur) - ['kirik', 'baska', 'yonlendirme'].indexOf(sonuclar.get(b).tur));
+const SIRA = ['kirik', 'baska', 'yonlendirme', 'dogrulanamadi'];
+const sorunlu = liste.filter((a) => SIRA.includes(sonuclar.get(a).tur))
+  .sort((a, b) => SIRA.indexOf(sonuclar.get(a).tur) - SIRA.indexOf(sonuclar.get(b).tur));
 
 let rapor = `## Dış bağlantı kontrolü\n\n${sayfalar.length} sayfada ${liste.length} farklı dış adres. `
   + Object.entries(sayim).map(([k, v]) => `${ETIKET[k]}: ${v}`).join(' · ') + '\n\n';
