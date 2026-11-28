@@ -1473,7 +1473,7 @@ export const PROJECTS: Project[] = [
     category: 'veri',
     hosting: 'desktop',
     env: 'device',
-    url: 'https://ysfdurak.github.io/butce-sapmasi-rapor-otomasyonu/demo/',
+    url: 'https://butce.ysfdurak.com/demo/',
     isaret: 'Bütçe Sapması',
     repo: GH + 'butce-sapmasi-rapor-otomasyonu',
     og: '/img/butce-sapmasi/og.jpg',
