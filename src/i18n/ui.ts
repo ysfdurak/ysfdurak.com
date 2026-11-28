@@ -9,6 +9,7 @@ export const UI = {
     'nav.about': 'Hakkımda',
     'nav.contact': 'İletişim',
     'lang.switch': 'English',
+    'theme.auto': 'Tema: cihaza göre (değiştir)',
     'home.kicker': 'Operasyon · Veri · Karar destek',
     'home.lead':
       'Depo ve operasyon sahasında karşılaştığım problemleri, veri ve yazılımla çözen uygulamalara dönüştürüyorum. Canlı olan projeleri tarayıcıda hemen deneyebilirsiniz.',
@@ -66,6 +67,7 @@ export const UI = {
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'lang.switch': 'Türkçe',
+    'theme.auto': 'Theme: system (change)',
     'home.kicker': 'Operations · Data · Decision support',
     'home.lead':
       'I turn problems I meet on the warehouse and operations floor into tools built with data and software. Live projects can be tried right in your browser.',
