@@ -104,10 +104,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
           {SITE.linkedin && <a href={SITE.linkedin} rel="me">LinkedIn</a>}
           <a href={lang === 'tr' ? '/tr/gizlilik/' : '/en/privacy/'}>{lang === 'tr' ? 'Gizlilik' : 'Privacy'}</a>
           <a href={SITE.kesit}>{t('footer.kesit')}</a>
-          <a class="rss-link" href={lang === 'tr' ? '/tr/yenilikler/' : '/en/updates/'}>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="19" r="2.2" /><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5zM3 3.5A17.5 17.5 0 0 1 20.5 21h-3A14.5 14.5 0 0 0 3 6.5z" /></svg>
-            {lang === 'tr' ? 'Yenilikler (RSS)' : 'Updates (RSS)'}
-          </a>
+          <a href={lang === 'tr' ? '/tr/yenilikler/' : '/en/updates/'}>{lang === 'tr' ? 'Yenilikler' : 'Updates'}</a>
         </span>
       </div>
     </footer>

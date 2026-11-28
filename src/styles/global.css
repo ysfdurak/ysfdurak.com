@@ -306,9 +306,6 @@ main > .wrap:first-child:not(.project):not(.hero) { padding-top: 2.2rem; }
 .tema-dugme[data-mod='auto'] .ikon-auto, .tema-dugme[data-mod='light'] .ikon-light, .tema-dugme[data-mod='dark'] .ikon-dark { display: block; }
 .site-header .tema-dugme { margin-left: 0.2rem; }
 
-/* RSS bağlantısı (alt bilgi) */
-.rss-link { display: inline-flex; align-items: center; gap: 0.3rem; }
-.rss-link svg { width: 14px; height: 14px; }
 
 /* Projeler sayfası filtreleri (JS yoksa gizli kalır, tüm projeler görünür) */
 .filtre { display: grid; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }

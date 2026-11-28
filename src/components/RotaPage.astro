@@ -19,7 +19,7 @@ const desc = lang === 'tr'
   <div class="wrap">
     <h1>{t('rota.title')}</h1>
     <p class="lead">{t('rota.lead')}</p>
-    <p class="rota-meta">{t('rota.updated')} <time datetime={SON_DEGISIKLIK}>{tarihYaz(SON_DEGISIKLIK, lang)}</time> · <a href={lang === 'tr' ? '/tr/yenilikler/' : '/en/updates/'}>{lang === 'tr' ? 'Değişiklikleri RSS ile takip et' : 'Follow changes via RSS'}</a></p>
+    <p class="rota-meta">{t('rota.updated')} <time datetime={SON_DEGISIKLIK}>{tarihYaz(SON_DEGISIKLIK, lang)}</time> · <a href={lang === 'tr' ? '/tr/yenilikler/' : '/en/updates/'}>{lang === 'tr' ? 'Son değişiklikler →' : 'Recent changes →'}</a></p>
 
     {gruplar.map((g) => (
       <section class="rota-grup">
