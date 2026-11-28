@@ -16,8 +16,10 @@ const total = cats.reduce((n, c) => n + byCategory(c).length, 0);
 const stats = lang === 'tr'
   ? [[String(total), 'canlı proje'], [String(cats.length), 'alan'], ['0', 'kurulum: tarayıcıda dene']]
   : [[String(total), 'live projects'], [String(cats.length), 'areas'], ['0', 'installs: try in the browser']];
-// Açılıştaki görsel kolaj: farklı alanlardan üç proje.
-const kolaj = ['ivme-oneri-kaizen', 'video-zaman-etudu', 'measure-sieve'];
+// Öne çıkan projeler (projects.ts'te featured: true; 3 tane tutulur ki tek sıra olsun).
+// Açılıştaki görsel kolaj da aynı projelerden oluşur, böylece görseller aşağıdaki kartlarla eşleşir.
+const one = featured();
+const kolaj = one.map((p) => p.slug).slice(0, 3);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -49,7 +51,8 @@ const jsonLd = {
 
   <section class="wrap">
     <h2>{t('home.featured')}</h2>
-    <div class="grid">{featured().map((p) => <ProjectCard project={p} lang={lang} showCategory />)}</div>
+    <p class="demo-not">{t('evidence.note')}</p>
+    <div class="grid">{one.map((p) => <ProjectCard project={p} lang={lang} showCategory />)}</div>
   </section>
 
   <section class="wrap">

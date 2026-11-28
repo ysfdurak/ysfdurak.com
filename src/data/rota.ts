@@ -54,6 +54,12 @@ if (!tarih.test(data.son_tarama)) throw new Error('rota.json → son_tarama YYYY
 
 export const SON_TARAMA: string = data.son_tarama;
 
+/** Sayfada "Son güncelleme" olarak gösterilen tarih: son tarama ile görünür kayıtların en yenisinden büyük olanı.
+ *  Böylece bir kaydın tarihi sayfa tarihinden yeni görünmez. */
+export const SON_DEGISIKLIK: string = (data.projeler as RotaKaydi[])
+  .filter((k) => k.yayinda)
+  .reduce((m, k) => (k.son_guncelleme > m ? k.son_guncelleme : m), data.son_tarama);
+
 /** Sayfada gösterilecek kayıtlar, durum grubuna göre; grup içinde en yeni güncelleme önce. */
 export function rotaGruplari() {
   const gorunur = (data.projeler as RotaKaydi[]).filter((k) => k.yayinda);

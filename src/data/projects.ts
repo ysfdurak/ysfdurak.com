@@ -118,6 +118,25 @@ export const ENV_LABEL: Record<Env, { tr: string; en: string }> = {
   pc: { tr: 'Bilgisayarına kurulur: veri bilgisayarından çıkmaz', en: 'Installed on your PC: data stays on your computer' },
 };
 
+/** Kartta gösterilen kısa hâli; uzun cümle (ENV_LABEL) kartın title'ında ve proje sayfasında durur. */
+export const ENV_SHORT: Record<Env, { tr: string; en: string; icon: string }> = {
+  shared: { tr: 'Ortak demo', en: 'Shared demo', icon: '👥' },
+  personal: { tr: 'Kişisel deneme alanı', en: 'Personal trial space', icon: '⏳' },
+  session: { tr: 'Yapay zekâ kullanır', en: 'Uses an AI service', icon: '🤖' },
+  device: { tr: 'Veri cihazında kalır', en: 'Data stays on your device', icon: '🔒' },
+  pc: { tr: 'Bilgisayarına kurulur', en: 'Installs on your PC', icon: '💻' },
+};
+
+/** Projeler sayfasındaki "nerede çalışır" filtresi. Bir proje birden çok gruba girebilir. */
+export const PLATFORM: Record<Hosting, ('tarayici' | 'sunucu' | 'windows')[]> = {
+  static: ['tarayici'],
+  vps: ['sunucu'],
+  desktop: ['tarayici', 'windows'],
+  windows: ['windows'],
+  repo: [],
+  external: ['tarayici'],
+};
+
 export const HOSTING_LABEL: Record<Hosting, { tr: string; en: string }> = {
   static: { tr: 'Tarayıcıda çalışır', en: 'Runs in the browser' },
   vps: { tr: 'Sunucuda çalışır', en: 'Runs on a server' },
@@ -355,7 +374,6 @@ export const PROJECTS: Project[] = [
     name: 'Destek Merkezi',
     nameEn: 'Destek Merkezi – Workforce Support',
     category: 'operasyon',
-    featured: true,
     hosting: 'vps',
     env: 'personal',
     url: 'https://destek.ysfdurak.com/',
@@ -431,7 +449,6 @@ export const PROJECTS: Project[] = [
     name: 'İvme – Öneri ve Kaizen Merkezi',
     nameEn: 'İvme – Suggestion and Kaizen Centre',
     category: 'operasyon',
-    featured: true,
     hosting: 'vps',
     env: 'personal',
     url: 'https://ivme.ysfdurak.com/',
@@ -882,7 +899,7 @@ export const PROJECTS: Project[] = [
     name: 'Termin Olasılığı',
     nameEn: 'Deadline Odds',
     category: 'ekip',
-    hosting: 'vps',
+    hosting: 'static', // hesap tarayıcıda; sunucu yalnız sayfayı ve MCP'yi sunar
     env: 'device',
     url: 'https://termin.ysfdurak.com/',
     isaret: 'Termin Olasılığı',
@@ -1621,7 +1638,6 @@ export const PROJECTS: Project[] = [
     turkishOnly: {
       en: 'Built for Turkish speakers: Kesit’s whole point is teaching data skills in Turkish, so the apps, lessons and exercises stay in Turkish. “Try it” opens an English guide that explains each app and screen; it stays on across all five apps.',
     },
-    featured: true,
     hosting: 'external',
     env: 'device',
     url: 'https://ysfdurak.github.io/',

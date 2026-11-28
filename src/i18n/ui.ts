@@ -9,6 +9,7 @@ export const UI = {
     'nav.about': 'Hakkımda',
     'nav.contact': 'İletişim',
     'lang.switch': 'English',
+    'theme.auto': 'Tema: cihaza göre (değiştir)',
     'home.kicker': 'Operasyon · Veri · Karar destek',
     'home.lead':
       'Depo ve operasyon sahasında karşılaştığım problemleri, veri ve yazılımla çözen uygulamalara dönüştürüyorum. Canlı olan projeleri tarayıcıda hemen deneyebilirsiniz.',
@@ -20,6 +21,7 @@ export const UI = {
     'project.how': 'Nasıl çalışır',
     'evidence.synthetic': 'Sentetik demo',
     'evidence.synthetic.title': 'Demodaki kişi, kayıt ve sonuçlar kurgusaldır; sahadan ölçülmüş bir sonuç henüz eklenmedi.',
+    'evidence.note': 'Demolardaki kişi, kayıt ve sonuçlar kurgusaldır (sentetik örnek veri).',
     'evidence.field': 'Saha sonucu var',
     'evidence.field.title': 'Vaka bölümünde sahada ölçülmüş sonuçlar var.',
     'project.soon': 'Canlı sürüm yakında',
@@ -66,6 +68,7 @@ export const UI = {
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'lang.switch': 'Türkçe',
+    'theme.auto': 'Theme: system (change)',
     'home.kicker': 'Operations · Data · Decision support',
     'home.lead':
       'I turn problems I meet on the warehouse and operations floor into tools built with data and software. Live projects can be tried right in your browser.',
@@ -77,6 +80,7 @@ export const UI = {
     'project.how': 'How it works',
     'evidence.synthetic': 'Synthetic demo',
     'evidence.synthetic.title': 'People, records and results in the demo are fictional; no field-measured result has been added yet.',
+    'evidence.note': 'People, records and results in the demos are fictional (synthetic sample data).',
     'evidence.field': 'Field results',
     'evidence.field.title': 'The case study section includes results measured in the field.',
     'project.soon': 'Live version coming soon',
