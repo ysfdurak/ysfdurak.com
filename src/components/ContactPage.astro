@@ -18,5 +18,13 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
       <li><span>GitHub</span><a href={SITE.github}>{SITE.github.replace('https://', '')}</a></li>
       {SITE.linkedin && <li><span>LinkedIn</span><a href={SITE.linkedin}>{SITE.linkedin.replace('https://', '')}</a></li>}
     </ul>
+    <h2>{lang === 'tr' ? 'Ne için yazabilirsiniz?' : 'What to write about'}</h2>
+    <ul>
+      {(lang === 'tr'
+        ? ['Bir uygulamayı kurumunuzda kurmak ya da kullanmak (ücretsiz; kurulum sorusu, izin yazısı)', 'Projeler hakkında geri bildirim, hata bildirimi ya da geliştirme önerisi', 'İş birliği ve profesyonel görüşmeler']
+        : ['Installing or using an app in your organisation (free; setup questions, permission letter)', 'Feedback, bug reports or improvement ideas about the projects', 'Collaboration and professional conversations']
+      ).map((x) => <li>{x}</li>)}
+    </ul>
+    <p class="license-note">{lang === 'tr' ? 'E-postanın konusuna proje adını yazarsanız daha hızlı yanıtlarım.' : 'Putting the project name in the subject line helps me reply faster.'}</p>
   </div>
 </Base>

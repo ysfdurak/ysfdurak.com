@@ -12,10 +12,15 @@ interface Props {
   path: string; // bu sayfanın yolu, ör. /tr/projeler/
   altPath?: string; // diğer dildeki karşılığı, ör. /en/projects/ (yoksa hreflang yazılmaz; dil düğmesi diğer dilin ana sayfasına gider)
   jsonLd?: Record<string, unknown>;
-  image?: string; // paylaşım görseli (1200x630), site köküne göre yol
+  image?: string; // paylaşım görseli (1200x630), site köküne göre yol. Verilmezse sitenin genel görseli kullanılır.
+  /** false: başlığın sonuna " | Yusuf Durak" eklenmez (Rehber yazıları: uzun başlık arama sonucunda kesilmesin). */
+  titleSuffix?: boolean;
 }
 
-const { lang, title, description, path, altPath, jsonLd, image } = Astro.props;
+const { lang, title, description, path, altPath, jsonLd, titleSuffix = true } = Astro.props;
+// Kendi görseli olmayan sayfalar (ana sayfa, Projeler, Hakkımda...) LinkedIn/WhatsApp'ta görselsiz kalmasın.
+// Görsel: public/img/og/site-<dil>.jpg (araclar yok; yeniden üretmek için docs/NASIL-CALISIR.md).
+const image = Astro.props.image ?? `/img/og/site-${lang}.jpg`;
 const t = useT(lang);
 const nav = NAV[lang];
 const canonical = new URL(path, SITE.url).href;
@@ -23,7 +28,11 @@ const trUrl = altPath ? new URL(lang === 'tr' ? path : altPath, SITE.url).href :
 const enUrl = altPath ? new URL(lang === 'en' ? path : altPath, SITE.url).href : null;
 const otherLang = lang === 'tr' ? 'en' : 'tr';
 const switchHref = altPath ?? NAV[otherLang].home;
-const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+// Arama sonucunda kesilmesin: 155 karakteri aşan açıklama <meta>'da kelime sınırında kısaltılır (sayfadaki metin aynı kalır).
+const metaDesc = description.length <= 155
+  ? description
+  : description.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,;:–-]\s*$/, '') + '…';
+const fullTitle = title === SITE.name || !titleSuffix ? title : `${title} | ${SITE.name}`;
 const current = Astro.url.pathname;
 const isActive = (href: string) => (href === nav.home ? current === href : current.startsWith(href));
 ---
@@ -34,7 +43,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDesc} />
     <link rel="canonical" href={canonical} />
     {trUrl && <link rel="alternate" hreflang="tr" href={trUrl} />}
     {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
@@ -58,7 +67,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
     {image && <meta property="og:image" content={new URL(image, SITE.url).href} />}

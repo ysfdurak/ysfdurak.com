@@ -214,8 +214,8 @@ const jsonLd = {
 
     {
       p.kurulum && (
-        <section class="claude-box kurulum-box">
-          <h2>{t('project.install')}</h2>
+        <details class="claude-box kurulum-box">
+          <summary><h2>{t('project.install')}</h2></summary>
           <p>{t('project.installLead')}</p>
           <ul>{p.kurulum.yollar[lang].map((x) => <li>{x}</li>)}</ul>
           <p class="actions">
@@ -223,7 +223,7 @@ const jsonLd = {
             <a class="btn" href={p.kurulum.paketler}>{t('project.installPackages')}</a>
           </p>
           <p class="license-note">{t('project.installNote')}</p>
-        </section>
+        </details>
       )
     }
 
