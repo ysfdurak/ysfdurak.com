@@ -1,0 +1,66 @@
+# Yeni proje canlıya çıkınca tanıtım videosu: projects.ts'te url'si ve en az üç ekran görüntüsü olan ama
+# video bloğu olmayan her proje için TR/EN dikey tanıtım (~28 sn) ve 10 sn'lik döngü üretilir
+# (araclar/tanitim/uret.py), video bloğu projects.ts'e eklenir ve inceleme için PR açılır.
+# Videosu olan projelere dokunulmaz; yeniden üretmek için video bloğunu silip iş akışını elle çalıştır.
+name: Tanıtım videosu
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/projects.ts'
+      - 'public/img/**'
+      - 'araclar/tanitim/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tanitim-videosu
+  cancel-in-progress: false
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Eksik video var mı?
+        id: eksik
+        run: |
+          n=$(node araclar/tanitim/veri.mjs --eksik | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).map(p=>p.slug).join(' ')))")
+          echo "liste=$n" >> "$GITHUB_OUTPUT"
+          echo "Videosu eksik: ${n:-yok}"
+      - name: Araçları kur
+        if: steps.eksik.outputs.liste != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter
+          python3 -m pip install -q playwright numpy
+          python3 -m playwright install --with-deps chromium
+      - name: Videoları üret
+        if: steps.eksik.outputs.liste != ''
+        run: python3 araclar/tanitim/uret.py --eksik
+      - name: PR aç
+        if: steps.eksik.outputs.liste != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LISTE: ${{ steps.eksik.outputs.liste }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          dal="otomatik/tanitim-${GITHUB_RUN_ID}"
+          git switch -c "$dal"
+          git add public/video src/data/projects.ts
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git commit -q -m "Tanıtım videoları: $LISTE"
+          git push -q origin "$dal"
+          gh pr create --base main --head "$dal" \
+            --title "Tanıtım videoları: $LISTE" \
+            --body "Otomatik üretildi (araclar/tanitim/uret.py): TR/EN dikey tanıtım, 10 sn döngü ve proje sayfası video bloğu. Birleştirmeden önce videolara göz at." \
+          || echo "::warning::PR açılamadı. Depo ayarında 'Allow GitHub Actions to create and approve pull requests' kapalı olabilir; dal gönderildi: $dal"
