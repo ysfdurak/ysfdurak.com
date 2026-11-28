@@ -14,6 +14,7 @@ if (!ortam.YONETIM_SIFRE || ortam.YONETIM_SIFRE.length < 12) throw Error('YONETI
 const db = new pg.Pool({ connectionString: ortam.DATABASE_URL, max: 5 });
 const tuz = await kur(db);
 const projeler = JSON.parse(await readFile(new URL('../projeler.json', import.meta.url), 'utf8'));
+const surumler = JSON.parse(await readFile(new URL('../surumler.json', import.meta.url), 'utf8'));
 const saklamaGun = Math.min(730, Math.max(7, Number(ortam.SAKLAMA_GUN) || 180));
 
 const isle = uygulamaOlustur({
@@ -24,6 +25,12 @@ const isle = uygulamaOlustur({
   adresDenetimi: ortam.ADRES_DENETIMI !== '0',
   yonetim: { kullanici: ortam.YONETIM_KULLANICI || 'yusuf', sifre: ortam.YONETIM_SIFRE },
   disOku: disOkuyucu(ortam),
+  surumler,
+  // Yeni kurulum bildirimi gelince isteğe bağlı kısa haber (ör. ntfy konusu: KURULUM_HABER_URL=https://ntfy.sh/<konu>).
+  haberVer: async (metin) => {
+    if (!/^https:\/\//.test(ortam.KURULUM_HABER_URL || '')) return;
+    await fetch(ortam.KURULUM_HABER_URL, { method: 'POST', body: metin, signal: AbortSignal.timeout(5000) });
+  },
 });
 
 // Saklama süresi dolan olay ve geri bildirimler günde iki kez silinir.

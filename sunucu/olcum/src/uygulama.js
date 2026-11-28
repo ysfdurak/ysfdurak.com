@@ -5,6 +5,7 @@ import { timingSafeEqual } from 'node:crypto';
 import * as depo from './depo.js';
 import { anaSayfa, projeSayfasi, disProjeSayfasi } from './yonetim.js';
 import { disSatir } from './dis.js';
+import * as kurulum from './kurulum.js';
 
 const KIMLIK = /^[A-Za-z0-9_-]{8,64}$/;
 const GUNLER = [7, 30, 90, 180];
@@ -49,8 +50,11 @@ async function govdeOku(req, sinir = 16 * 1024) {
  * @param {number} [o.geriBildirimSiniri] IP başına 10 dakikada en çok geri bildirim
  * @param {number} [o.girisDenemeSiniri]  IP başına 15 dakikada en çok hatalı yönetim girişi; aşılınca o IP 15 dakika bekler
  * @param {(ayar: object, gun: number) => Promise<object|null>} [o.disOku]  kendi ölçümü olan projelerin özetini okur (dis.js)
+ * @param {object} [o.surumler]          surumler.json içeriği (kurum kurulumlarının sürüm kontrolü)
+ * @param {(metin: string) => Promise<void>} [o.haberVer]  yeni kurulum bildiriminde kısa bildirim (ör. ntfy); kurum adı dışında kişisel veri göndermez
+ * @param {number} [o.kurulumSiniri]      IP başına saatte en çok kurulum bildirimi
  */
-export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null }) {
+export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null, surumler = {}, haberVer = async () => {}, kurulumSiniri = 10 }) {
   let istemciKodu = null;
 
   /** Bellekte kayan pencere sayacı: anahtar başına `sure` ms içinde en çok `sinir` sayım. */
@@ -76,6 +80,9 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
   const fbSiniri = pencere(10 * 60e3, geriBildirimSiniri);
   // Yönetim şifresine deneme-yanılma saldırısı: hatalı girişler IP başına sayılır.
   const girisSiniri = pencere(15 * 60e3, girisDenemeSiniri);
+  // Kurum kurulumlarından gelen sunucu istekleri: bildirim saatte, sürüm sorusu dakikada sınırlı.
+  const bildirimSiniri = pencere(60 * 60e3, kurulumSiniri);
+  const surumSiniri = pencere(60e3, 30);
   // Caddy, CF-Connecting-IP'yi yalnızca Cloudflare'den gelen isteklerde korur, diğerlerinde gerçek IP ile yeniden yazar.
   const ipBul = (req) => String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
 
@@ -132,6 +139,32 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           'X-Content-Type-Options': 'nosniff',
         });
         return res.end(istemciKodu);
+      }
+
+      if (yol === '/kurulum/v1/bildir') {
+        if (req.method !== 'POST') return yanit(res, 405, { hata: 'Yalnızca POST.' });
+        if (bildirimSiniri.say(ipBul(req))) return yanit(res, 429, { hata: 'Çok fazla istek.' });
+        let k;
+        try {
+          k = kurulum.bildirimDogrula(JSON.parse(await govdeOku(req, 4 * 1024)), projeler);
+        } catch (e) {
+          return yanit(res, e.kod || 400, { hata: e.kod || e instanceof SyntaxError ? 'Geçersiz istek.' : e.message });
+        }
+        const yeni = await kurulum.bildirimYaz(db, k);
+        if (yeni) haberVer(`Yeni kurulum: ${k.kurum} · ${projeler[k.proje]?.ad || k.proje} ${k.surum}`).catch(() => {});
+        return yanit(res, 200, { ok: true }, { 'Cache-Control': 'no-store' });
+      }
+
+      if (yol === '/kurulum/v1/surum') {
+        if (req.method !== 'GET') return yanit(res, 405, { hata: 'Yalnızca GET.' });
+        if (surumSiniri.say(ipBul(req))) return yanit(res, 429, { hata: 'Çok fazla istek.' });
+        const p = url.searchParams.get('p') || '';
+        const s = url.searchParams.get('s') || '';
+        const son = /^[a-z0-9-]{1,40}$/.test(p) && !p.startsWith('_') ? surumler[p] : null;
+        if (!son) return yanit(res, 404, { hata: 'Tanınmayan proje.' }, { 'Cache-Control': 'no-store' });
+        if (kurulum.SURUM.test(s)) await kurulum.surumSay(db, p, s);
+        const geride = kurulum.SURUM.test(s) && kurulum.yeniMi(son.surum, s);
+        return yanit(res, 200, { surum: son.surum, tarih: son.tarih, adres: son.adres, guvenlik: !!son.guvenlik && geride }, { 'Cache-Control': 'no-store' });
       }
 
       if (yol.startsWith('/v1/')) {
@@ -206,7 +239,8 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           const [ic, ...dis] = await Promise.all([depo.genelOzet(db, gun), ...disler.map((k) => disOku(projeler[k], gun))]);
           return [...ic.filter((r) => !disler.includes(r.proje)), ...disler.map((k, i) => disSatir(k, dis[i]))];
         };
-        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun), ozelBaslik);
+        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun) }), ozelBaslik);
+        if (yol === '/yonetim/kurulumlar.json') return yanit(res, 200, await kurulum.kurulumlar(db), ozelBaslik);
         if (yol === '/yonetim/ozet.json') return yanit(res, 200, await genel(), ozelBaslik);
         const p = yol.match(/^\/yonetim\/p\/([a-z0-9_-]+)(\.json)?$/);
         if (p) {

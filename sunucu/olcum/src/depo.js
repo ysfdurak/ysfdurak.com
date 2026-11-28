@@ -1,6 +1,7 @@
 // Veri katmanı: tablolar, olay ve geri bildirim kaydı, yönetim özetleri.
 // `db` yalnızca query(sql, params) → { rows } bekler: sunucuda node-postgres (pg.Pool), testte PGlite.
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
+import { kurulumTablolari, surumSayimTemizle } from './kurulum.js';
 
 export const AD = /^[a-z0-9_:-]{1,48}$/;
 const TZ = 'Europe/Istanbul';
@@ -40,6 +41,7 @@ export async function kur(db) {
   `;
   // Komutlar tek tek çalıştırılır (bazı sürücüler tek istekte birden çok komutu kabul etmez).
   for (const komut of sema.split(';').map((k) => k.trim()).filter(Boolean)) await db.query(komut);
+  await kurulumTablolari(db);
   // Takma kimlik anahtarı: sunucuya özel, ilk açılışta üretilir, veritabanıyla birlikte yedeklenir.
   let tuz = (await db.query("SELECT deger FROM ayar WHERE anahtar = 'tuz'")).rows[0]?.deger;
   if (!tuz) {
@@ -119,6 +121,8 @@ export async function geriBildirimGuncelle(db, id, { durum, not }) {
 export async function temizle(db, gun) {
   await db.query(`DELETE FROM olay WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   await db.query(`DELETE FROM geri_bildirim WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
+  // Kurulum kayıtları süreyle silinmez (yöneticinin onayıyla gönderilmiş iletişim kaydı; silme isteğiyle elle silinir).
+  await surumSayimTemizle(db, gun);
 }
 
 const sayi = (v) => Number(v ?? 0);

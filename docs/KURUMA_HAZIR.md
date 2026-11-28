@@ -1,0 +1,61 @@
+# Kuruma hazır: her projede kurulum kiti
+
+Kasım 2026 kararı: portföy projeleri bir şirkette ya da okulda **kurulabilir hâlde** tutulur. Paket GitHub'da (Releases + ghcr.io imajı), site ise vitrin ve "Kurumunuzda kurun" kapısıdır. Kurumlar kullanırsa haberimiz olur, ama **yalnız onların açık onayıyla**: gizli "eve haber veren" kod yoktur.
+
+İlk uygulanan proje ve başvuru örneği: **İvme** (`ysfdurak/ivme-oneri-kaizen` → `kurulum/`). Şablon dosyalar: [`sablonlar/kurulum-kiti/`](../sablonlar/kurulum-kiti/).
+
+## 1. Her projede (kontrol listesi)
+
+| # | Ne | Neden |
+|---|---|---|
+| 1 | **Kurum kipi** ayrı ve güvenli varsayılanlı: demo/vitrin, örnek veri, şifresiz giriş, ölçüm, gece sıfırlaması kapalı. İlk yönetici şifresi ortam değişkeninden (`<PROJE>_ILK_SIFRE`, en az 12 karakter) | Kurum boş ve kendi verisiyle başlar, herkesçe bilinen şifre olmaz |
+| 2 | **Ayarlar dışarıda:** `.env.ornek` (her değişken açıklamalı). Kodda `ysfdurak.com` ya da sabit alan adı yok (yalnız isteğe bağlı haberleşme adresleri, boş bırakılınca kapanır) | Kurum kendi alan adı ve e-postasıyla kurar |
+| 3 | **Docker imajı** (sunucu projeleri): `USER` root değil, HEALTHCHECK, `/saglik` ya da `/api/saglik`; compose'ta `read_only` + tmpfs, `cap_drop: ALL`, `no-new-privileges`, bellek/pids sınırı, port yalnız `127.0.0.1` | Kurum BT'sinin ilk soracağı sertleştirme hazır |
+| 4 | **Ağsız duman testi** (`--network none`): açılış, giriş, kapalı geliştirme uçları, yedek, yeniden başlatmada veri kalıcılığı. CI'da her PR'da ve sürümde | "Dışarıya bir şey göndermez" sözü testle kanıtlı |
+| 5 | **Yedek ve geri yükleme** betiği (çalışırken tutarlı kopya), doğrulama komutu | Kurum verisini kaybetmez |
+| 6 | **Sürüm:** `package.json`/`pyproject` + uygulama içi sürüm sabiti + `CHANGELOG.md`, üçü aynı (test denetler). `v*` etiketiyle **Sürüm paketi** iş akışı: ghcr.io imajı, internetsiz imaj arşivi (`docker save`), kaynak paketi, kurulum kiti zip'i, `SHA256SUMS.txt`, Release notu | Kurum hangi sürümü kurduğunu bilir, internetsiz kurabilir, dosyayı doğrular |
+| 7 | **KURULUM.md (TR + EN özet):** yol seçimi, adımlar, ilk giriş listesi, ayarlar tablosu, haberleşme, BT için "veri nerede, dışarıya ne gider" tablosu, yedek, güncelleme, sınırlar, sorun giderme, geliştirici sürüm adımları | BT onayını hızlandıran tek belge |
+| 8 | **Haberleşme** (bölüm 2): onaylı kurulum bildirimi + varsayılan kapalı sürüm kontrolü, yalnız yöneticiye görünür | Kim kullanıyor öğrenilir, güvenlik güncellemesi duyurulur |
+| 9 | **Site:** `src/data/projects.ts` → `kurulum: { rehber, paketler, yollar }`. Proje sayfasında "Kurumunuzda kurun" bölümü ve "Kuruma hazır" etiketi çıkar | Vitrin ve kapı |
+| 10 | README'de "Kurumda kurulum" bölümü ve lisans bölümündeki kurum notu KURULUM.md'ye bağlanır | Depoya gelen doğru yere gider |
+
+Proje türüne göre:
+
+- **Cloudflare Workers projesi (İvme gibi):** iki yol. A: kurumun Cloudflare hesabı (`wrangler.jsonc` → `env.kurum`, `CLOUDFLARE_ENV=kurum`). B: Docker'da workerd (wrangler yerel kipi). Başlatıcıda `X_LOCAL_EXPLORER=false` (yoksa `/cdn-cgi/local/explorer` veritabanını okuyup yazmaya açar), `X_LOCAL_OBSERVABILITY=false`, `WRANGLER_SEND_METRICS=false`, `CLOUDFLARE_CF_FETCH_ENABLED=false`, `npm_config_registry=http://127.0.0.1:9/`. Ayarlar `--env-file` ile; değerlerde `$` kaçışlanır (dotenv-expand). Şablon: `sablonlar/kurulum-kiti/workers/baslat.sh`.
+- **VPS projesi (Node + PostgreSQL):** compose'a PostgreSQL servisi eklenmiş **tek başına** sürüm (`kurulum/compose.yml`: uygulama + `postgres:<sabit>` + birim). Bizim VPS'teki ortak PostgreSQL ve Caddy düzeni kuruma taşınmaz. Yedek `pg_dump`.
+- **Python servisi:** aynı ilke, `sablonlar/python-servis` üzerine kurum compose'u.
+- **Statik / tarayıcıda çalışan araç:** Docker gerekmez. Release'e `dist` zip'i + "iç ağdaki herhangi bir web sunucusuna (IIS, nginx) kopyalayın" rehberi. Haberleşme yalnız "E-postayla bildir" bağlantısı (sunucu yok).
+- **Windows masaüstü:** imzalı/özetli kurulum dosyası + taşınabilir zip, sessiz kurulum parametresi (`/S`) ve kurumsal dağıtım notu (Intune/GPO). Güncelleme denetimi varsayılan kapalı.
+
+## 2. Haberleşme tasarımı (karar: 28 Kasım 2026)
+
+Seçenekler tartışıldı: (1) onaylı kayıt, (2) kayıt + sürüm kontrolü, (3) yalnız indirme sayıları. Karar: **1 + varsayılan kapalı 2.**
+
+| | Kurulum bildirimi | Sürüm kontrolü |
+|---|---|---|
+| Varsayılan | Sorulur, yönetici "Bildir" demeden gitmez | **Kapalı** |
+| Ne gider | proje, sürüm, kuruluma özel rastgele kimlik, kurum adı, isteğe bağlı iletişim ve not, dil | proje adı + sürüm numarası |
+| Ne sıklıkta | Bir kez (tekrar bildirirse aynı kayıt güncellenir) | Yönetici Tanımlar'ı açınca, en çok günde bir |
+| Sunucuda ne kalır | `kurulum` tablosu (süresiz, silme isteğiyle silinir) | `surum_sayim`: yalnız gün + proje + sürüm + adet. IP ve kimlik yok |
+| Nereye | `POST https://olcum.ysfdurak.com/kurulum/v1/bildir` | `GET https://olcum.ysfdurak.com/kurulum/v1/surum?p=&s=` |
+| Kapatma | `<PROJE>_BILDIRIM_URL=` boş → bölüm görünmez | `<PROJE>_SURUM_URL=` boş → bölüm görünmez |
+| İnternetsiz | "E-postayla bildir" (mailto) | Çalışmaz |
+
+- Uç noktalar ölçüm servisinde: `sunucu/olcum/src/kurulum.js`. Sürüm listesi: `sunucu/olcum/surumler.json` (yeni sürümde güncellenir; güvenlik düzeltmesiyse `"guvenlik": true`, yalnız geride kalan kurulumlara uyarı gösterilir).
+- Yönetim: `https://olcum.ysfdurak.com/yonetim` → "Kurum kurulumları" ve "Sürüm kontrolleri". İsteğe bağlı anlık haber: `KURULUM_HABER_URL` (ntfy). Haberde yalnız kurum adı, proje, sürüm gider.
+- Neden gizli telemetri yok: kurum BT'si fark eder, KVKK açısından açık rıza gerekir, güven bozulur. "Varsayılan hâlde dışarıya hiçbir şey göndermez" cümlesi BT onayını en hızlı alan cümledir.
+- Bildirim isteği uygulamanın **sunucusundan** gider (tarayıcıdan değil). Böylece tarayıcı CSP'si yalnız `'self'` kalır.
+
+## 3. Yeni sürüm (her projede aynı)
+
+1. `main`'e birleştir (testler + Docker duman testi yeşil).
+2. Sürümü üç yerde güncelle (`package.json`, uygulama içi sabit, `CHANGELOG.md`).
+3. `git tag vX.Y.Z && git push origin vX.Y.Z` → Sürüm paketi iş akışı Release'i oluşturur.
+4. `sunucu/olcum/surumler.json`'u güncelle (PR) ve VPS'te `bash sunucu/kurulum-olcum.sh`.
+5. Güvenlik sürümüyse bildirim göndermiş kurumlara e-posta.
+
+İlk Release'ten sonra ghcr.io paketi **bir kez** herkese açık yapılır: GitHub → profil → Packages → `<depo>` → Package settings → Change visibility → Public. Yoksa kurumlar `docker pull` yapamaz.
+
+## 4. Projelere yayma sırası
+
+İvme (yapıldı) → Destek Merkezi → Pusula → Emanet → TPM (Arıza Defteri, Nabız) → Kalkan → Zimmet → Termin → Diyalog/Aday (yapay zekâ anahtarı kurumun kendi anahtarı) → tarayıcı araçları (Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Measure Sieve: statik paket) → Windows uygulamaları (Zaman Etüdü, Duruş, ShiftFlow). Kesit ailesi öğrenme sitesidir, kurulum kiti yerine "iç ağda yayınlama" notu yeter.
