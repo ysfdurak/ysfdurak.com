@@ -10,19 +10,94 @@ const t = useT(lang);
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
 // Projesi olmayan kategori gösterilmez.
 const cats = (Object.keys(CATEGORIES) as Category[]).filter((c) => byCategory(c).length > 0);
+const total = cats.reduce((n, c) => n + byCategory(c).length, 0);
 const desc = lang === 'tr'
   ? 'Operasyon, ekip, veri ve öğrenme projeleri: Pusula, Destek Merkezi, İvme, Kesit ve diğerleri.'
   : 'Operations, teamwork, data and learning projects: Pusula, Destek Merkezi, İvme, Kesit and more.';
+const tr = lang === 'tr';
+const slugOf = (c: Category) => (tr ? CATEGORIES[c].trSlug : CATEGORIES[c].enSlug);
+const platformlar = [
+  ['tarayici', tr ? 'Tarayıcıda' : 'In the browser'],
+  ['sunucu', tr ? 'Sunucuda (giriş/deneme alanı)' : 'On a server (sign-in/trial space)'],
+  ['windows', tr ? 'Windows masaüstü' : 'Windows desktop'],
+];
 ---
 <Base lang={lang} title={t('projects.title')} description={desc} path={NAV[lang].projects} altPath={NAV[other].projects}>
   <div class="wrap">
     <h1>{t('projects.title')}</h1>
     <p class="lead">{t('projects.lead')} <a href={NAV[lang].rota}>{t('projects.all')}</a></p>
+
+    <!-- Filtreler yalnız JS çalışınca görünür; JS yoksa tüm kategoriler alt alta listelenir. -->
+    <div class="filtre" hidden data-toplam={total} data-lang={lang}>
+      <div class="filtre-satir" role="group" aria-label={tr ? 'Kategori' : 'Category'}>
+        <span>{tr ? 'Kategori' : 'Category'}</span>
+        <button type="button" class="cip" data-kat="" aria-pressed="true">{tr ? 'Tümü' : 'All'} ({total})</button>
+        {cats.map((c) => (
+          <button type="button" class="cip" data-kat={c} data-hash={slugOf(c)} aria-pressed="false">{CATEGORIES[c][lang]} ({byCategory(c).length})</button>
+        ))}
+      </div>
+      <div class="filtre-satir" role="group" aria-label={tr ? 'Nerede çalışır' : 'Where it runs'}>
+        <span>{tr ? 'Nerede çalışır' : 'Where it runs'}</span>
+        <button type="button" class="cip" data-plat="" aria-pressed="true">{tr ? 'Hepsi' : 'Any'}</button>
+        {platformlar.map(([k, ad]) => <button type="button" class="cip" data-plat={k} aria-pressed="false">{ad}</button>)}
+      </div>
+      <p class="filtre-sonuc" aria-live="polite"></p>
+    </div>
+    <p class="demo-not">{t('evidence.note')}</p>
+
     {cats.map((c) => (
-      <section id={lang === 'tr' ? CATEGORIES[c].trSlug : CATEGORIES[c].enSlug}>
+      <section id={slugOf(c)} data-kat-bolum={c}>
         <h2>{CATEGORIES[c][lang]}</h2>
         <div class="grid">{byCategory(c).map((p) => <ProjectCard project={p} lang={lang} />)}</div>
       </section>
     ))}
   </div>
 </Base>
+
+<script>
+  // Kategori ve "nerede çalışır" filtresi. Kategori seçimi adres çubuğuna #kategori olarak yazılır,
+  // böylece ana sayfadaki kategori bağlantıları doğrudan filtrelenmiş listeyi açar.
+  const kutu = document.querySelector<HTMLElement>('.filtre');
+  if (kutu) {
+    kutu.hidden = false;
+    const tr = kutu.dataset.lang !== 'en';
+    const sonuc = kutu.querySelector<HTMLElement>('.filtre-sonuc')!;
+    const bolumler = [...document.querySelectorAll<HTMLElement>('[data-kat-bolum]')];
+    const katBtn = [...kutu.querySelectorAll<HTMLButtonElement>('[data-kat]')];
+    const platBtn = [...kutu.querySelectorAll<HTMLButtonElement>('[data-plat]')];
+    let kat = '';
+    let plat = '';
+
+    const uygula = () => {
+      let n = 0;
+      for (const b of bolumler) {
+        let bolumde = 0;
+        for (const kart of b.querySelectorAll<HTMLElement>('.project-card')) {
+          const uygun = (!kat || kart.dataset.cat === kat) && (!plat || (kart.dataset.platform ?? '').split(' ').includes(plat));
+          kart.hidden = !uygun;
+          if (uygun) bolumde++;
+        }
+        b.hidden = bolumde === 0;
+        n += bolumde;
+      }
+      katBtn.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.kat ?? '') === kat)));
+      platBtn.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.plat ?? '') === plat)));
+      sonuc.textContent = kat || plat
+        ? (tr ? `${n} proje gösteriliyor` : `Showing ${n} ${n === 1 ? 'project' : 'projects'}`)
+        : '';
+    };
+
+    katBtn.forEach((x) => x.addEventListener('click', () => {
+      kat = x.dataset.kat ?? '';
+      history.replaceState(null, '', x.dataset.hash ? `#${x.dataset.hash}` : location.pathname);
+      uygula();
+    }));
+    platBtn.forEach((x) => x.addEventListener('click', () => { plat = x.dataset.plat ?? ''; uygula(); }));
+
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const ilk = katBtn.find((x) => x.dataset.hash === hash);
+    if (ilk) kat = ilk.dataset.kat ?? '';
+    uygula();
+    if (ilk) kutu.scrollIntoView({ block: 'start' });
+  }
+</script>

@@ -1,5 +1,5 @@
 ---
-import { CATEGORIES, ENV_LABEL, HOSTING_LABEL, hasFieldResult, projectName, projectPath, tryHref, type Lang, type Project } from '../data/projects';
+import { CATEGORIES, ENV_LABEL, ENV_SHORT, HOSTING_LABEL, PLATFORM, hasFieldResult, projectName, projectPath, tryHref, type Lang, type Project } from '../data/projects';
 import { useT } from '../i18n/ui';
 
 interface Props {
@@ -11,10 +11,11 @@ const { project: p, lang, showCategory = false } = Astro.props;
 const t = useT(lang);
 ---
 
-<article class="card project-card">
+<article class="card project-card" data-cat={p.category} data-platform={PLATFORM[p.hosting].join(' ')}>
   <div class="card-media">
-    <a class="card-thumb" href={projectPath(p, lang)} tabindex="-1" aria-hidden="true"><img src={`/img/kart/${p.slug}-${lang}.webp`} alt="" width="800" height="500" loading="lazy" decoding="async" /></a>
-    {p.url && <span class="card-tag" title={t(hasFieldResult(p) ? 'evidence.field.title' : 'evidence.synthetic.title')}>{t(hasFieldResult(p) ? 'evidence.field' : 'evidence.synthetic')}</span>}
+    <a class="card-thumb" href={projectPath(p, lang)} tabindex="-1" aria-hidden="true"><img src={`/img/kart/${p.slug}-${lang}.webp`} alt={`${projectName(p, lang)} – ${lang === 'tr' ? 'ekran görüntüsü' : 'screenshot'}`} width="800" height="500" loading="lazy" decoding="async" /></a>
+    {/* Sentetik demo notu artık kartta değil, liste üstünde tek satır (evidence.note). Kartta yalnız olumlu ayrım kalır. */}
+    {hasFieldResult(p) && <span class="card-tag" title={t('evidence.field.title')}>{t('evidence.field')}</span>}
   </div>
   <p class="card-meta">
     {showCategory && <span>{CATEGORIES[p.category][lang]} · </span>}
@@ -23,7 +24,7 @@ const t = useT(lang);
   </p>
   <h3><a href={projectPath(p, lang)}>{projectName(p, lang)}</a></h3>
   <p>{p[lang].tagline}</p>
-  <p class="card-env">{ENV_LABEL[p.env][lang]}</p>
+  <p class="card-env" title={ENV_LABEL[p.env][lang]}><span aria-hidden="true">{ENV_SHORT[p.env].icon}</span> {ENV_SHORT[p.env][lang]}<span class="sr-only">: {ENV_LABEL[p.env][lang].split(':').slice(1).join(':').trim()}</span></p>
   <p class="card-actions">
     <a class="card-link" href={projectPath(p, lang)}>{t('project.how')} →</a>
     {p.url && <a class="card-link try" href={tryHref(p, lang)}>{t('project.try')} ↗</a>}

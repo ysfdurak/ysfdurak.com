@@ -48,6 +48,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -254,7 +255,10 @@ section[id] { scroll-margin-top: 1rem; }
   .tema-dugme { width: 44px; height: 44px; }
 }
 /* Kartta ortam satırı: ziyaretçinin girdiği yer (ortak demo, kişisel alan, cihazda) */
-.card-env { font-size: 0.85rem !important; margin: 0 0 0.6rem !important; padding-left: 0.6rem; border-left: 3px solid var(--line, #d9d9d9); }
+.card-env { display: inline-block; width: fit-content; align-self: flex-start; font-size: 0.82rem !important; margin: 0.55rem 0 0.6rem !important; padding: 0.1rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); color: var(--ink-soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.demo-not { color: var(--ink-soft); font-size: 0.9rem; margin: -0.3rem 0 1rem; }
+.demo-not::before { content: 'ⓘ '; }
 /* Gizlilik sayfasındaki uygulama bazında veri özeti */
 .table-wrap { overflow-x: auto; margin: 0.5rem 0 1.5rem; }
 .table-wrap table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
@@ -305,3 +309,14 @@ main > .wrap:first-child:not(.project):not(.hero) { padding-top: 2.2rem; }
 /* RSS bağlantısı (alt bilgi) */
 .rss-link { display: inline-flex; align-items: center; gap: 0.3rem; }
 .rss-link svg { width: 14px; height: 14px; }
+
+/* Projeler sayfası filtreleri (JS yoksa gizli kalır, tüm projeler görünür) */
+.filtre { display: grid; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+.filtre-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.filtre-satir > span { font-size: 0.85rem; color: var(--ink-soft); min-width: 7.5rem; }
+.cip { font: inherit; font-size: 0.9rem; padding: 0.3rem 0.85rem; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.cip:hover { border-color: var(--ink-soft); }
+.cip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.cip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filtre-sonuc { font-size: 0.9rem; color: var(--ink-soft); margin: 0.2rem 0 0; }
+@media (max-width: 640px) { .filtre-satir > span { min-width: 100%; } }
