@@ -101,7 +101,7 @@ Testler gerçek PostgreSQL yerine aynı SQL'i çalıştıran PGlite kullanır: k
 | Emanet + Usta | emanet.ysfdurak.com | `web/app.js` başında yükleyici, yalnız bu adreste; ekran = sayfa adı (`git()` içinden `olc("ekran", sayfa)`) |
 | Arıza Defteri | ariza.ysfdurak.com | `web/app.js` başında yükleyici, yalnız bu adreste; tek ekran `pano` |
 | Nabız (TPM) | nabiz.ysfdurak.com | `web/app.js`; ekran = adresin ilk parçası (`#/e/F-03` → `e`), işlem = POST yolunun sabit parçaları (`islem:etiket_kapat`); kimlik ve ekipman kodu gitmez |
-| Bütçe Sapması (tarayıcı demosu) | ysfdurak.github.io/butce-sapmasi-rapor-otomasyonu/demo | `demo/olcum.js`, yalnız GitHub Pages'te; `data-page` tıklamaları ekran, rapor üretimi `islem:rapor_uret`. Masaüstü arayüz dosyasına dokunulmadı |
+| Bütçe Sapması (tarayıcı demosu) | butce.ysfdurak.com/demo | `demo/olcum.js`, yalnız resmî demo adresinde; `data-page` tıklamaları ekran, rapor üretimi `islem:rapor_uret`. Masaüstü arayüz dosyasına dokunulmadı |
 | İngilizce Atölyesi | ingilizce-atolyesi.ysfdurak.com | `olcum.js` (eski GA sarmalayıcısının yerine), yalnız bu adreste; `dkScreen(bölüm)` ile yalnız bölüm adı. Çerez ve izin penceresi yok |
 | Pusula | pusula.ysfdurak.com | Ölçüm Pusula'nın kendi sunucusunda; panel özeti iç ağdan okur (`projeler.json` → `dis`, `GET http://pusula:8080/ic/istatistik.json`, anahtar `PUSULA_ISTATISTIK_ANAHTARI` ↔ Pusula `ISTATISTIK_OKUMA_ANAHTARI`, `kurulum-olcum.sh` üretir). Caddy `/ic/*` yolunu dışarıya kapatır |
 

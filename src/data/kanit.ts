@@ -36,7 +36,7 @@ export const KANITLAR: Kanit[] = [
       tr: 'Karşılaştırma bazı (ilk ya da güncel bütçe) tek ayarda seçilir ve her raporda yazılır. Her rakam kaynak dosya ve hücreye kadar izlenir. Python, Excel Power Query ve makro aynı kuralı aynı sentetik veride uygular.',
       en: 'The comparison basis (original or current budget) is one setting and is stated on every report. Every figure traces back to its source file and cell. Python, Excel Power Query and the macro apply the same rule to the same synthetic data.',
     },
-    example: { url: 'https://ysfdurak.github.io/butce-sapmasi-rapor-otomasyonu/demo/', label: { tr: 'Tarayıcı demosu (sentetik veri)', en: 'Browser demo (synthetic data)' } },
+    example: { url: 'https://butce.ysfdurak.com/demo/', label: { tr: 'Tarayıcı demosu (sentetik veri)', en: 'Browser demo (synthetic data)' } },
     metric: {
       value: { tr: '0 kuruş fark', en: '0.00 difference' },
       label: { tr: 'Python, Power Query ve Excel makrosu arasında, Windows’ta gerçek Excel’de', en: 'between Python, Power Query and the Excel macro, in real Excel on Windows' },
