@@ -2,6 +2,9 @@
 
 Bu liste, Kasım 2026'daki inceleme turlarında portföy projelerinde tek tek bulunup düzeltilen bütün güvenlik önlemlerinin toplamıdır. Yeni bir proje bu listeyle başlar; var olan projeler her pazartesi aynı kurallarla taranır (`araclar/guvenlik/tara.py`, `.github/workflows/guvenlik-taramasi.yml`). Bir kural bir projeye uymuyorsa `araclar/guvenlik/istisnalar.json` dosyasına **gerekçesiyle** yazılır.
 
+
+Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurulum bildirimi) ayrı listede: [KURUMA_HAZIR.md](KURUMA_HAZIR.md).
+
 ## 1. Her depo
 
 | Önlem | Neden |

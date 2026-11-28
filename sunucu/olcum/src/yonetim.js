@@ -22,7 +22,7 @@ const donemSec = (yol, gun) =>
 
 const kart = (deger, metin) => `<div class="kart"><b>${kac(deger)}</b><span>${kac(metin)}</span></div>`;
 
-export function anaSayfa(projeler, ozet, gun) {
+export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [] } = {}) {
   const satirlar = Object.entries(projeler)
     .filter(([k]) => !k.startsWith('_'))
     .map(([k, a]) => {
@@ -38,7 +38,8 @@ export function anaSayfa(projeler, ozet, gun) {
     'Projeler',
     `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}
 <div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag">Ort. oturum (dk)</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th></tr>${satirlar}</table></div>
-<p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>`,
+<p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>
+${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
   );
 }
 
@@ -123,4 +124,23 @@ export function disProjeSayfasi(ayar, proje, s, gun) {
 <h2>Geri bildirimler</h2><p class="alt">Durum ve not, uygulamanın kendi sayfasında tutulur.</p><div class="tablo-kaydir"><table>${fb}</table></div>
 <p class="alt"><a href="${yol}.json?gun=${gun}">JSON</a></p>`,
   );
+}
+
+/** Kurum kurulumları: yöneticisi onaylayıp bildiren kurumlar ve sürüm kontrolü sayıları (src/kurulum.js). */
+function kurulumBolumu(projeler, kurulumlar, surumler, gun) {
+  const ad = (p) => kac(projeler[p]?.ad || p);
+  const k = kurulumlar.length
+    ? kurulumlar
+        .map((r) => `<tr><td>${kac(r.kurum)}${r.not_metni ? `<div class="alt">${kac(r.not_metni)}</div>` : ''}</td><td>${ad(r.proje)} ${kac(r.surum)}</td>
+<td>${r.iletisim ? `<a href="mailto:${kac(r.iletisim)}">${kac(r.iletisim)}</a>` : '<span class="alt">yok</span>'}</td><td>${kac(r.ilk)}${r.son !== r.ilk ? ` · ${kac(r.son)}` : ''}</td></tr>`)
+        .join('')
+    : '<tr><td colspan="4" class="alt">Henüz bildirim yok. Kurumlar uygulamada Tanımlar → Kurulum ve sürüm bölümünden bildirir.</td></tr>';
+  const s = surumler.length
+    ? surumler.map((r) => `<tr><td>${ad(r.proje)}</td><td>${kac(r.surum)}</td><td class="sag">${r.soru}</td><td class="sag">${r.gun_sayisi}</td><td>${kac(r.son)}</td></tr>`).join('')
+    : '<tr><td colspan="5" class="alt">Bu dönemde sürüm kontrolü yok (varsayılan kapalıdır; açan kurumlar sayılır).</td></tr>';
+  return `<h2>Kurum kurulumları</h2>
+<div class="tablo-kaydir"><table><tr><th>Kurum</th><th>Proje ve sürüm</th><th>İletişim</th><th>Bildirim (ilk · son)</th></tr>${k}</table></div>
+<h2>Sürüm kontrolleri · son ${gun} gün</h2>
+<div class="tablo-kaydir"><table><tr><th>Proje</th><th>Kurulu sürüm</th><th class="sag">Soru</th><th class="sag">Gün</th><th>Son</th></tr>${s}</table></div>
+<p class="alt">Sürüm kontrolünde yalnız gün, proje ve sürüm sayılır; IP ya da kurulum kimliği tutulmaz. "Gün" sütunu o sürümden en az bir kurulumun sorduğu gün sayısıdır. <a href="/yonetim/kurulumlar.json">JSON</a></p>`;
 }

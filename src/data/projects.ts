@@ -99,6 +99,9 @@ export interface Project {
   };
   /** Yöntem ve gizlilik sayfası (varsa demo bölümünde bağlantı gösterilir). */
   method?: { tr: string; en: string };
+  /** Kuruma hazır: sayfada "Kurumunuzda kurun" bölümü ve rozet (docs/KURUMA_HAZIR.md).
+   *  rehber: kurulum rehberi (KURULUM.md), paketler: GitHub Releases, yollar: kurulum seçenekleri (kısa). */
+  kurulum?: { rehber: string; paketler: string; yollar: { tr: string[]; en: string[] } };
 }
 
 export const CATEGORIES: Record<Category, { tr: string; en: string; trSlug: string; enSlug: string }> = {
@@ -442,6 +445,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'ivme-oneri-kaizen',
+    kurulum: {
+      rehber: GH + 'ivme-oneri-kaizen/blob/main/kurulum/KURULUM.md',
+      paketler: GH + 'ivme-oneri-kaizen/releases',
+      yollar: {
+        tr: ['Kurumun Cloudflare hesabı (en az bakım)', 'Kendi sunucusunda Docker (veri kurum ağında kalır)', 'İnternetsiz kurulum paketi (SHA256 ile doğrulanır)'],
+        en: ["Your organisation's Cloudflare account (least upkeep)", 'Your own server with Docker (data stays on your network)', 'Offline install package (verified with SHA256)'],
+      },
+    },
     caseStudy: {
       tr: { role: "Şirketimdeki öneri sisteminin sorunlarını gördüm ve İvme’yi “bir öneri sistemi nasıl olmalı” sorusuyla, şirkete ait hiçbir şey içermeyen genel bir ürün olarak tasarladım. Uygulanamayan önerinin kazanç adımına gitmemesi, devirlerin geri alınabilmesi, vardiya yerine lokasyon, öneri içeriğinin dış yapay zekâya hiç gitmemesi ve iki sürümlü yapı benim kararlarım; kod yapay zekâ (Claude) ile yazıldı." },
       en: { role: "I saw the problems of the suggestion system at my company and designed İvme as a generic product around the question “how should a suggestion system work?”, with nothing taken from the company. Closing ideas that could not be implemented before the savings step, undoable handovers, location instead of shift, never sending proposal content to an external AI and the two-edition design are my decisions; the code was written with AI (Claude)." },

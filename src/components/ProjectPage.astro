@@ -73,6 +73,7 @@ const jsonLd = {
       {p.url && <span class="tag" title={t(hasFieldResult(p) ? 'evidence.field.title' : 'evidence.synthetic.title')}>{t(hasFieldResult(p) ? 'evidence.field' : 'evidence.synthetic')}</span>}
       {lang === 'en' && p.turkishOnly && <span class="tag">For Turkish speakers</span>}
       {p.mcp && <span class="tag">MCP · {p.mcp.tools} {t('project.claudeTools')}</span>}
+      {p.kurulum && <span class="tag">{t('project.ready')}</span>}
     </div>
 
     {
@@ -207,6 +208,21 @@ const jsonLd = {
         <section>
           <h2>İlgili rehber</h2>
           <ul>{p.guides.map((g) => <li><a href={g.url}>{g.title}</a></li>)}</ul>
+        </section>
+      )
+    }
+
+    {
+      p.kurulum && (
+        <section class="claude-box kurulum-box">
+          <h2>{t('project.install')}</h2>
+          <p>{t('project.installLead')}</p>
+          <ul>{p.kurulum.yollar[lang].map((x) => <li>{x}</li>)}</ul>
+          <p class="actions">
+            <a class="btn primary" href={p.kurulum.rehber}>{t('project.installGuide')}</a>
+            <a class="btn" href={p.kurulum.paketler}>{t('project.installPackages')}</a>
+          </p>
+          <p class="license-note">{t('project.installNote')}</p>
         </section>
       )
     }

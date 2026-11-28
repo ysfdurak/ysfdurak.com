@@ -1,0 +1,91 @@
+# Sürüm paketi: "v1.2.3" etiketi gönderilince GitHub Releases'e kurulum paketleri yüklenir.
+#   1) Etiket, package.json, lib/surum.ts ve CHANGELOG.md aynı sürümü göstermeli (yoksa durur).
+#   2) Testler ve Docker duman testi geçmeli.
+#   3) Yüklenenler: Docker imajı (ghcr.io/ysfdurak/<depo>:<sürüm> ve :latest), internetsiz imaj arşivi,
+#      kaynak paketleri (süreç ve yapay zekâ sürümü), kurulum kiti ve SHA256 özetleri.
+# Yeni sürüm adımları: kurulum/KURULUM.md → "Geliştirici: yeni sürüm".
+name: Sürüm paketi
+on:
+  push:
+    tags: ['v*.*.*']
+  # Etiket gönderilemiyorsa: Actions → Sürüm paketi → Run workflow (main dalı). Sürüm package.json'dan okunur,
+  # etiket (v<sürüm>) Release oluşturulurken bu işte açılır. Aynı sürüm daha önce yayımlandıysa durur.
+  workflow_dispatch:
+permissions:
+  contents: write
+  packages: write
+concurrency:
+  group: surum-${{ github.ref }}
+jobs:
+  paket:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      IMAJ: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Sürüm tutarlılığı
+        id: s
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            test "$GITHUB_REF_NAME" = main || { echo "Elle çalıştırma yalnız main dalından"; exit 1; }
+            S="$(node -p "require('./package.json').version")"
+            if gh release view "v$S" >/dev/null 2>&1; then echo "v$S zaten yayımlanmış; önce sürümü yükseltin"; exit 1; fi
+          else
+            S="${GITHUB_REF_NAME#v}"
+          fi
+          test "$(node -p "require('./package.json').version")" = "$S" || { echo "package.json sürümü $S değil"; exit 1; }
+          grep -q "SURUM = \"$S\"" lib/surum.ts || { echo "lib/surum.ts sürümü $S değil"; exit 1; }
+          grep -q "^## \[$S\]" CHANGELOG.md || { echo "CHANGELOG.md'de [$S] başlığı yok"; exit 1; }
+          echo "surum=$S" >> "$GITHUB_OUTPUT"
+      - name: Testler
+        run: corepack enable && pnpm install --frozen-lockfile && ./scripts/test.sh
+      - name: Docker imajı ve duman testi
+        run: |
+          docker build -f kurulum/Dockerfile -t "$IMAJ:${{ steps.s.outputs.surum }}" -t "$IMAJ:latest" .
+          bash kurulum/duman-testi.sh "$IMAJ:${{ steps.s.outputs.surum }}"
+      - name: İmajı ghcr.io'ya gönder
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAJ:${{ steps.s.outputs.surum }}"
+          docker push "$IMAJ:latest"
+      - name: Paketler
+        run: |
+          S=${{ steps.s.outputs.surum }}
+          # Çıktılar depo klasörünün DIŞINDA toplanır; yoksa kaynak paketine imaj arşivi girer (1.0.0'daki hata).
+          C="$RUNNER_TEMP/cikti"; K="$RUNNER_TEMP/kit"
+          mkdir -p "$C"
+          docker save "$IMAJ:$S" | gzip -9 > "$C/<proje>-$S-docker-imaji.tar.gz"
+          node scripts/paketle.mjs surec && mv paket/<proje>-surec.zip "$C/<proje>-$S-kaynak-surec.zip"
+          node scripts/paketle.mjs ai && mv paket/<proje>-ai.zip "$C/<proje>-$S-kaynak-yapay-zeka.zip"
+          mkdir -p "$K/<proje>-$S-kurulum-kiti" && cp kurulum/compose.yml kurulum/.env.ornek kurulum/Caddyfile.ornek kurulum/KURULUM.md kurulum/yedek.mjs LICENSE.md "$K/<proje>-$S-kurulum-kiti/"
+          sed -i "s/IVME_SURUM=.*/IVME_SURUM=$S/" "$K/<proje>-$S-kurulum-kiti/.env.ornek"
+          (cd "$K" && zip -qr "$C/<proje>-$S-kurulum-kiti.zip" "<proje>-$S-kurulum-kiti")
+          # Kaynak paketleri yalnız kaynak kod: 50 MB'ı aşarsa bir şey yanlışlıkla girmiştir, yayımlama.
+          for z in "$C"/*-kaynak-*.zip; do b=$(stat -c %s "$z"); [ "$b" -lt 52428800 ] || { echo "$z çok büyük ($b bayt)"; unzip -l "$z" | sort -nr | head; exit 1; }; done
+          (cd "$C" && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          echo "C=$C" >> "$GITHUB_ENV"
+          # Sürüm notu: CHANGELOG.md'deki bu sürümün bölümü + kurulum özeti.
+          awk -v s="## [$S]" 'index($0,s)==1{f=1;next} /^## \[/{if(f)exit} f' CHANGELOG.md > notlar.md
+          cat >> notlar.md <<NOT
+
+          ---
+          **Kurulum:** [kurulum/KURULUM.md](https://github.com/${{ github.repository }}/blob/v$S/kurulum/KURULUM.md) ·
+          Docker: \`docker pull $IMAJ:$S\` · İnternetsiz: \`<proje>-$S-docker-imaji.tar.gz\` → \`docker load -i …\` ·
+          Dosyaları doğrulamak için: \`sha256sum -c SHA256SUMS.txt\`
+          NOT
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          S=${{ steps.s.outputs.surum }}
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            gh release create "v$S" "$C"/* --title "<PROJE> $S" --notes-file notlar.md --target "$GITHUB_SHA"
+          else
+            gh release create "v$S" "$C"/* --title "<PROJE> $S" --notes-file notlar.md --verify-tag
+          fi
