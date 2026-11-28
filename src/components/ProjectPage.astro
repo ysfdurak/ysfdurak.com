@@ -81,7 +81,6 @@ const jsonLd = {
           <video autoplay muted loop playsinline preload="metadata" poster={pick(loop.poster, loop.posterEn)} width={loop.w} height={loop.h} aria-label={loop.alt[lang]} data-hero-loop>
             <source src={pick(loop.src, loop.srcEn)} type="video/mp4" />
           </video>
-          <figcaption>{loop.alt[lang]}</figcaption>
         </figure>
       )
     }
@@ -121,7 +120,6 @@ const jsonLd = {
             <video controls preload="none" playsinline poster={pick(p.video.poster, p.video.posterEn)} width={p.video.w} height={p.video.h} aria-label={p.video.caption[lang]}>
               <source src={pick(p.video.src, p.video.srcEn)} type="video/mp4" />
             </video>
-            <figcaption>{p.video.caption[lang]}</figcaption>
           </figure>
         </section>
       )
