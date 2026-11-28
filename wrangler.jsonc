@@ -1,9 +1,13 @@
 {
-  // Cloudflare Workers ayarı: sadece statik dosyalar, sunucu kodu yok.
+  // Cloudflare Workers ayarı: statik site. Tek istisna kök adres (/): worker/kok.js tarayıcı diline göre
+  // /tr/ ya da /en/'ye yönlendirir. Diğer her adres Worker çalışmadan doğrudan dist/ içinden sunulur.
   "name": "ysfdurak-com",
+  "main": "./worker/kok.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/"],
     "not_found_handling": "404-page"
   },
   // PR önizlemeleri (Workers Builds → npx wrangler preview) bu bölümü ister. Proje yalnızca statik

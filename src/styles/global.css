@@ -317,3 +317,12 @@ main > .wrap:first-child:not(.project):not(.hero) { padding-top: 2.2rem; }
 .cip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .filtre-sonuc { font-size: 0.9rem; color: var(--ink-soft); margin: 0.2rem 0 0; }
 @media (max-width: 640px) { .filtre-satir > span { min-width: 100%; } }
+
+/* Proje sayfası: "Kurumunuzda kurun" kutusu kapalı başlar (sayfa telefonda kısalsın) */
+details.kurulum-box > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+details.kurulum-box > summary::-webkit-details-marker { display: none; }
+details.kurulum-box > summary h2 { margin: 0; }
+details.kurulum-box > summary::after { content: '+'; font-size: 1.5rem; line-height: 1; color: var(--ink-soft); }
+details.kurulum-box[open] > summary::after { content: '–'; }
+details.kurulum-box[open] > summary { margin-bottom: 0.6rem; }
+details.kurulum-box > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
