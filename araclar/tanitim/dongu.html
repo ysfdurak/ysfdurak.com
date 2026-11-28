@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{width:1280px;height:720px;overflow:hidden;background:#f5f7fa}
+.s{position:absolute;inset:0;overflow:hidden;opacity:0}
+.s img{position:absolute;left:0;top:0;transform-origin:0 0}
+</style></head><body>
+<script>
+const cfg=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const sh=cfg.map(c=>{const d=document.createElement('div');d.className='s';const i=document.createElement('img');i.src=c.src;d.appendChild(i);document.body.appendChild(d);return {d,i,c}});
+const io=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const W=[[0,3.6],[3.3,6.9],[6.6,10.3]];
+window.render=function(t){
+  sh.forEach((s,k)=>{let [a,b]=W[k];let tt=t;
+    if(k===0&&t>=9.7){tt=t-10;} // seamless wrap
+    const op=(k===0&&t>=9.7)?io((t-9.7)/0.3):(k===0?1:io((tt-a)/0.3));
+    const fade=(k===0&&t<9.7)?1-io((t-3.3)/0.3):(k===1?1-io((t-6.6)/0.3):1);
+    s.d.style.opacity=Math.max(0,Math.min(1,op*fade));
+    const p=io((tt-a)/(b-a));const c=s.c;
+    const sc=c.s0+(c.s1-c.s0)*p, x=c.x0+(c.x1-c.x0)*p, y=c.y0+(c.y1-c.y0)*p;
+    s.i.style.width=c.w+'px';s.i.style.transform=`translate(${-x}px,${-y}px) scale(${sc})`;
+  });
+  sh[2].d.style.zIndex=1;sh[0].d.style.zIndex=(t>=9.7)?2:0;
+};
+</script></body></html>

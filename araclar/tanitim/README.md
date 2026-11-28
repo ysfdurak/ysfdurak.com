@@ -1,0 +1,34 @@
+# Tanıtım videosu üreticisi
+
+Canlıya çıkan her projeye TR/EN tanıtım videosu ve kısa döngü üretir. Kaynak olarak yalnız sitedeki bilgiyi kullanır:
+
+- `src/data/projects.ts`: ad, kategori, slogan (`tagline`), “Ne yapar?” maddeleri (`solution`), ortam etiketi, adres, MCP
+- `shots`: projenin gerçek ekran görüntüleri (ilk üçü; TR ve EN ayrı) ve açıklamaları (`Başlık: açıklama` biçiminde)
+
+## Ne üretir?
+
+| Dosya | Boyut | İçerik |
+| --- | --- | --- |
+| `public/video/<slug>-tanitim-tr.mp4`, `<slug>-promo-en.mp4` | 1080×1920, ~28 sn, müzikli | Açılış → 3 ekran görüntüsü (yavaş kaydırma) → Ne yapar? → adres |
+| `public/video/<slug>-dongu-tr.mp4`, `<slug>-loop-en.mp4` | 1280×720, 10 sn, sessiz | Proje sayfasının üstündeki döngü |
+| aynı adla `.webp` | | Kapak görselleri |
+
+Sonra `projects.ts`'te projenin `og`/`ogEn` satırının altına `video` bloğunu ekler. Video bloğu zaten olan projeye dokunmaz.
+
+## Otomatik çalışma
+
+`.github/workflows/tanitim-videosu.yml`: `main`'e `projects.ts` ya da `public/img/` değişikliği gelince videosu eksik proje var mı bakar; varsa üretir ve inceleme için PR açar. Videoyu yeniden üretmek için projenin `video` bloğunu silip iş akışını elle çalıştır.
+
+Proje sayfası yayına hazırlanırken dikkat: ekran görüntüsü açıklamaları `Başlık: açıklama` biçiminde ve ilk cümlesi kısa olsun; video sahne başlıkları bunlardan çıkıyor.
+
+## Elle çalıştırma
+
+```bash
+python3 araclar/tanitim/uret.py --kare kiyas      # yalnız kontrol kareleri: /tmp/tanitim_<slug>_<dil>_<sn>.png
+python3 araclar/tanitim/uret.py kiyas             # tek proje
+python3 araclar/tanitim/uret.py --eksik           # videosu olmayan bütün canlı projeler
+```
+
+Gerekenler: Node 22+, Python 3 (`playwright`, `numpy`), ffmpeg, Inter yazı tipi (`fonts-inter`).
+
+Elle hazırlanmış, gerçek ölçümlü tanıtımlar (Video İş Etüdü, Duruş vb.) bu araçla üzerine yazılmaz.
