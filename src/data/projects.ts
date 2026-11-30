@@ -105,9 +105,10 @@ export interface Project {
 }
 
 export const CATEGORIES: Record<Category, { tr: string; en: string; trSlug: string; enSlug: string }> = {
-  operasyon: { tr: 'Operasyon ve depo', en: 'Operations and warehouse', trSlug: 'operasyon', enSlug: 'operations' },
-  ekip: { tr: 'İş ve ekip', en: 'Work and teams', trSlug: 'is-ve-ekip', enSlug: 'work-and-teams' },
-  veri: { tr: 'Veri ve raporlama', en: 'Data and reporting', trSlug: 'veri', enSlug: 'data' },
+  // Sıra sitede numaralı gösterilir (01 Operasyon, 02 Veri, 03 İş ve Ekip, 04 Öğrenme); renkler src/data/kumeler.ts'te.
+  operasyon: { tr: 'Operasyon ve Depo', en: 'Operations and Warehouse', trSlug: 'operasyon', enSlug: 'operations' },
+  veri: { tr: 'Veri ve Raporlama', en: 'Data and Reporting', trSlug: 'veri', enSlug: 'data' },
+  ekip: { tr: 'İş ve Ekip', en: 'Work and Teams', trSlug: 'is-ve-ekip', enSlug: 'work-and-teams' },
   ogrenme: { tr: 'Öğrenme', en: 'Learning', trSlug: 'ogrenme', enSlug: 'learning' },
 };
 

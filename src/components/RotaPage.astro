@@ -1,70 +1,172 @@
 ---
-// Rota: projelerin güncel durum listesi. Veri: src/data/rota.json
+// Rota: projelerin güncel durumu. Veri: src/data/rota.json ("durumları güncelle" yalnız o dosyayı değiştirir).
+// Üstte durum kutuları (tıklayınca o duruma süzer), altında küme çipleri ve arama, sonra duruma göre gruplar.
 import Base from '../layouts/Base.astro';
-import { PROJECTS, projectPath, type Lang } from '../data/projects';
-import { DURUM_ETIKET, SON_DEGISIKLIK, rotaGruplari, tarihYaz } from '../data/rota';
+import { PROJECTS, projectPath, tryHref, type Lang } from '../data/projects';
+import { DURUMLAR, DURUM_ETIKET, SON_DEGISIKLIK, YAYINDAKILER, kumeOf, rotaGruplari, tarihYaz, type Durum } from '../data/rota';
+import { KUMELER, kumeAd, kumeBul } from '../data/kumeler';
 import { NAV, useT } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = lang === 'tr';
 const t = useT(lang);
-const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const other: Lang = tr ? 'en' : 'tr';
 const gruplar = rotaGruplari();
 const bySlug = new Map(PROJECTS.map((p) => [p.slug, p]));
-const desc = lang === 'tr'
-  ? 'Projelerimin güncel durumu: yayında olanlar, geliştirilenler, bekleyenler ve sıradaki fikirler.'
-  : 'Where my projects stand: live, in development, on hold and ideas up next.';
+const desc = tr
+  ? 'Projelerimin güncel durumu: yayında olanlar, pilotta olanlar, geliştirilenler, bekleyenler ve sıradaki fikirler.'
+  : 'Where my projects stand: live, in pilot, in development, on hold and ideas up next.';
+const GRUP: Record<Durum, { tr: [string, string]; en: [string, string] }> = {
+  canli: { tr: ['Canlı ve kullanıma açık', 'Tarayıcıda ya da masaüstünde hemen denenebilen, doğrulama testleri tamamlanmış uygulamalar.'], en: ['Live and open to use', 'Apps you can try right now in the browser or on the desktop, with their verification tests done.'] },
+  pilot: { tr: ['Pilot / saha testi', 'Demosu yayında; gerçek kullanıma geçmeden önce deneniyor ve geri bildirimle iyileştiriliyor.'], en: ['Pilot / field test', 'The demo is live; being tried and improved with feedback before real use.'] },
+  gelistiriliyor: { tr: ['Geliştiriliyor', 'Kapsamı belli, kodu yazılıyor; henüz herkese açık bir demosu yok.'], en: ['In development', 'Scope is set and code is being written; no public demo yet.'] },
+  beklemede: { tr: ['Beklemede / modül adayı', 'Bilerek bekletilenler: bir ön koşul bekliyor ya da başka bir projeye modül olarak eklenebilir.'], en: ['On hold / module candidate', 'Paused on purpose: waiting on a prerequisite or may join another project as a module.'] },
+  fikir: { tr: ['Fikir ve kapsam hazır', 'Sıradaki fikirler: problem ve kapsam yazıldı, geliştirme henüz başlamadı.'], en: ['Idea, scope ready', 'Ideas up next: problem and scope are written, development has not started.'] },
+};
+const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
 ---
 <Base lang={lang} title={t('rota.title')} description={desc} path={NAV[lang].rota} altPath={NAV[other].rota}>
   <div class="wrap">
-    <h1>{t('rota.title')}</h1>
-    <p class="lead">{t('rota.lead')}</p>
-    <p class="rota-meta">{t('rota.updated')} <time datetime={SON_DEGISIKLIK}>{tarihYaz(SON_DEGISIKLIK, lang)}</time> · <a href={lang === 'tr' ? '/tr/yenilikler/' : '/en/updates/'}>{lang === 'tr' ? 'Son değişiklikler →' : 'Recent changes →'}</a></p>
+    <header class="sayfa-bas">
+      <p class="kicker">{tr ? 'Ürün yol haritası' : 'Product roadmap'}</p>
+      <h1>{tr ? 'Rota — projelerin güncel durumu' : 'Roadmap — where every project stands'}</h1>
+      <p class="lead">{tr ? 'Hangisi yayında, hangisi pilot testte, hangisi geliştiriliyor ve sırada hangi fikirler var. Aşamaya ya da çözüm kümesine göre süzebilirsiniz.' : 'What is live, in pilot, in development and up next. Filter by stage or solution area.'}</p>
+      <p class="rota-meta">{t('rota.updated')} <time datetime={SON_DEGISIKLIK}>{tarihYaz(SON_DEGISIKLIK, lang)}</time> · <a href={tr ? '/tr/yenilikler/' : '/en/updates/'}>{tr ? 'Son değişiklikler →' : 'Recent changes →'}</a></p>
+    </header>
+
+    <div class="durum-kutular" role="group" aria-label={tr ? 'Aşamaya göre süz' : 'Filter by stage'}>
+      {DURUMLAR.filter((d) => sayi(d) > 0).map((d) => (
+        <button type="button" class="card durum-kutu" data-durum-sec={d} aria-pressed="false">
+          <span class={`durum durum-${d}`}>{DURUM_ETIKET[d][lang]}</span>
+          <strong>{sayi(d)}</strong>
+          <span class="etiket">{GRUP[d][lang][0]}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="rota-suz" hidden>
+      <div class="sekmeler-satir" role="group" aria-label={tr ? 'Çözüm kümesi' : 'Solution area'}>
+        <button type="button" class="cip" data-kume-sec="" aria-pressed="true">{tr ? 'Tüm kümeler' : 'All areas'}</button>
+        {KUMELER.map((k) => <button type="button" class="cip" data-kume-sec={k.id} aria-pressed="false"><span class="no">{k.no}</span>{kumeAd(k.id, lang)}</button>)}
+      </div>
+      <label class="arama-kutu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" placeholder={tr ? 'Proje ara…' : 'Search projects…'} aria-label={tr ? 'Rota içinde ara' : 'Search the roadmap'} />
+      </label>
+    </div>
+    <p class="filtre-sonuc rota-sonuc" aria-live="polite"></p>
 
     {gruplar.map((g) => (
-      <section class="rota-grup">
-        <h2><span class={`durum durum-${g.durum}`}>{DURUM_ETIKET[g.durum][lang]}</span> <small>{g.kayitlar.length}</small></h2>
-        <ul class="rota-liste">
+      <section class="rota-grup" data-grup={g.durum}>
+        <div class="rota-grup-bas">
+          <h2><span class={`durum buyuk durum-${g.durum}`}>{GRUP[g.durum][lang][0]}</span> <span class="adet">{g.kayitlar.length}</span></h2>
+          <p>{GRUP[g.durum][lang][1]}</p>
+        </div>
+        <div class="grid uc">
           {g.kayitlar.map((k) => {
             const p = k.proje ? bySlug.get(k.proje) : undefined;
-            const href = p ? projectPath(p, lang) : k.canli_url;
+            const detay = p ? projectPath(p, lang) : undefined;
+            const dene = p?.url ? tryHref(p, lang) : k.canli_url;
+            const kume = kumeBul(kumeOf(k));
             return (
-              <li>
+              <article class="card rota-kart" id={k.id} data-renk={kume.renk} data-kume={kume.id} data-ara={`${k.ad[lang]} ${k.aciklama[lang]} ${k.durum_notu[lang] ?? ''}`.toLocaleLowerCase(tr ? 'tr-TR' : 'en-US')}>
                 <div class="rota-ust">
-                  <h3>{href ? <a href={href}>{k.ad[lang]}</a> : k.ad[lang]}</h3>
-                  <span class="rota-tarih">{lang === 'tr' ? 'Son hareket:' : 'Last activity:'} <time datetime={k.son_guncelleme}>{tarihYaz(k.son_guncelleme, lang)}</time></span>
+                  <span class="kume-hap">{kumeAd(kume.id, lang)}</span>
+                  <time datetime={k.son_guncelleme} title={tr ? 'Son hareket' : 'Last activity'}>{tarihYaz(k.son_guncelleme, lang)}</time>
                 </div>
-                <p>{k.aciklama[lang]}</p>
+                <h3>{detay ? <a href={detay}>{k.ad[lang]}</a> : k.ad[lang]}</h3>
+                <p class="rota-aciklama">{k.aciklama[lang]}</p>
                 {k.durum_notu[lang] && <p class="rota-not">{k.durum_notu[lang]}</p>}
-              </li>
+                {(detay || dene) && (
+                  <p class="card-actions">
+                    {detay ? <a class="card-link" href={detay}>{tr ? 'Ayrıntılar' : 'Details'} →</a> : <span />}
+                    {dene && <a class="card-link try" href={dene}>{t('project.try')} ↗</a>}
+                  </p>
+                )}
+              </article>
             );
           })}
-        </ul>
+        </div>
       </section>
     ))}
   </div>
 </Base>
 
+<script>
+  // Süzme: durum kutusu (tek seçim, tekrar tıklayınca kalkar) + küme çipi + metin araması.
+  const suz = document.querySelector<HTMLElement>('.rota-suz');
+  const kartlar = [...document.querySelectorAll<HTMLElement>('.rota-kart')];
+  const gruplar = [...document.querySelectorAll<HTMLElement>('.rota-grup')];
+  const sonuc = document.querySelector<HTMLElement>('.rota-sonuc')!;
+  const tr = document.documentElement.lang === 'tr';
+  let durum = '';
+  let kume = '';
+  let q = '';
+  const uygula = () => {
+    let n = 0;
+    for (const g of gruplar) {
+      let gorunen = 0;
+      const grupUygun = !durum || g.dataset.grup === durum;
+      for (const k of g.querySelectorAll<HTMLElement>('.rota-kart')) {
+        const ok = grupUygun && (!kume || k.dataset.kume === kume) && (!q || (k.dataset.ara ?? '').includes(q));
+        k.hidden = !ok;
+        if (ok) gorunen++;
+      }
+      g.hidden = gorunen === 0;
+      n += gorunen;
+    }
+    document.querySelectorAll<HTMLElement>('[data-durum-sec]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.durumSec === durum)));
+    document.querySelectorAll<HTMLElement>('[data-kume-sec]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.kumeSec ?? '') === kume)));
+    sonuc.textContent = durum || kume || q ? (tr ? `${n} kayıt gösteriliyor` : `Showing ${n}`) : '';
+  };
+  if (suz && kartlar.length) {
+    suz.hidden = false;
+    document.querySelectorAll<HTMLButtonElement>('[data-durum-sec]').forEach((b) => b.addEventListener('click', () => { durum = durum === b.dataset.durumSec ? '' : b.dataset.durumSec!; uygula(); }));
+    document.querySelectorAll<HTMLButtonElement>('[data-kume-sec]').forEach((b) => b.addEventListener('click', () => { kume = b.dataset.kumeSec ?? ''; uygula(); }));
+    suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim().toLocaleLowerCase(tr ? 'tr-TR' : 'en-US'); uygula(); });
+    // Aramadan gelen #kayit bağlantısı: kartı vurgula
+    const hedef = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (hedef?.classList.contains('rota-kart')) hedef.classList.add('vurgulu');
+  }
+</script>
+
 <style>
-  .rota-meta { color: var(--ink-soft); font-size: 0.92rem; }
-  .rota-grup { margin-top: 2rem; }
-  .rota-grup h2 { display: flex; align-items: center; gap: 0.6rem; }
-  .rota-grup h2 small { color: var(--ink-soft); font-size: 0.9rem; font-weight: 500; }
-  .durum { font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 0.2rem 0.75rem; border: 1px solid; }
-  /* Renkler global.css'teki --d-* değişkenlerinden gelir (açık/koyu tema ayrı). Zemin ve çerçeve aynı renkten türetilir. */
-  .durum { background: color-mix(in srgb, currentColor 11%, var(--bg)); border-color: color-mix(in srgb, currentColor 32%, var(--bg)); }
+  .rota-meta { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.8rem; }
+  .durum-kutular { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 2rem 0 1.4rem; }
+  @media (max-width: 900px) { .durum-kutular { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .durum-kutular { grid-template-columns: repeat(2, 1fr); } }
+  .durum-kutu { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; text-align: left; font: inherit; color: var(--ink); cursor: pointer; border: 1px solid var(--line); }
+  .durum-kutu strong { font-size: 2rem; font-weight: 800; line-height: 1.1; margin-top: 0.3rem; }
+  .durum-kutu .etiket { font-size: 0.85rem; color: var(--ink-soft); }
+  .durum-kutu:hover { border-color: var(--ink-soft); }
+  .durum-kutu[aria-pressed='true'] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .rota-suz { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+  .sekmeler-satir { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .rota-suz .arama-kutu { min-width: min(320px, 100%); }
+  .durum { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 0.15rem 0.65rem; border: 1px solid; }
+  .durum::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .durum.buyuk { font-size: 0.95rem; padding: 0.3rem 0.9rem; }
+  .durum { background: color-mix(in srgb, currentColor 11%, transparent); border-color: color-mix(in srgb, currentColor 32%, transparent); }
   .durum-canli { color: var(--d-canli); }
   .durum-pilot { color: var(--d-pilot); }
   .durum-gelistiriliyor { color: var(--d-gelistiriliyor); }
   .durum-beklemede { color: var(--d-beklemede); }
-  .durum-fikir { color: var(--ink-soft); background: var(--bg-soft); border-color: var(--line); }
-  .rota-liste { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .rota-liste li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-  .rota-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .rota-ust h3 { margin: 0; font-size: 1.05rem; }
-  .rota-ust h3 a { color: var(--ink); text-decoration: none; }
-  .rota-ust h3 a:hover { color: var(--accent); }
-  .rota-ust .rota-tarih { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; }
-  .rota-liste p { margin: 0.25rem 0 0; color: var(--ink-soft); }
-  .rota-liste .rota-not { color: var(--ink); font-size: 0.95rem; }
+  .durum-fikir { color: var(--ink-soft); }
+  .rota-grup { margin-top: 2rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, var(--bg-soft), transparent 60%); }
+  .rota-grup-bas { padding-bottom: 1.2rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+  .rota-grup-bas h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-size: 1rem; }
+  .rota-grup-bas .adet { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+  .rota-grup-bas p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .rota-kart { display: flex; flex-direction: column; scroll-margin-top: 90px; }
+  .rota-kart.vurgulu { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .rota-ust { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .rota-ust time { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+  .rota-kart h3 { font-size: 1.12rem; margin: 0 0 0.4rem; }
+  .rota-kart h3 a { color: var(--ink); text-decoration: none; }
+  .rota-kart h3 a:hover { color: var(--accent); }
+  .rota-aciklama { font-size: 0.92rem; line-height: 1.55; }
+  .rota-not { margin-top: 0.9rem !important; padding: 0.6rem 0.8rem; border-left: 3px solid var(--k); border-radius: 0 8px 8px 0; background: var(--bg-soft); color: var(--ink) !important; font-size: 0.88rem !important; line-height: 1.5; }
+  .rota-kart .card-actions { justify-content: space-between; margin-top: auto !important; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .rota-kart .rota-not + .card-actions, .rota-kart .rota-aciklama + .card-actions { margin-top: 1rem !important; }
 </style>

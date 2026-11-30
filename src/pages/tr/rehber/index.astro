@@ -1,30 +1,112 @@
 ---
-// Rehber listesi: bu klasördeki her .md dosyası otomatik listelenir (en yeni güncelleme üstte).
+// Rehber listesi: dört konu kümesi, her kümenin yanında ilgili ücretsiz araç.
+// Küme ve kısa etiketler src/data/rehber.ts'te; yeni bir .md eklenince oraya da eklenmeli (yoksa derleme durur).
 import Base from '../../../layouts/Base.astro';
+import { REHBER_KUMELERI, rehberYazilari } from '../../../data/rehber';
 
-const guides = Object.values(import.meta.glob('./*.md', { eager: true }) as Record<string, any>)
-  .map((m) => ({ ...m.frontmatter, url: m.url.replace(/\/?$/, '/') }))
-  .sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+const yazilar = rehberYazilari().sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
 ---
 
 <Base
   lang="tr"
   title="Rehber"
-  description="Zaman etüdü, ergonomi, yalın üretim ve veri analizinde adım adım, örnek hesaplı Türkçe rehberler; her rehber ücretsiz bir araçla birlikte."
+  description="Zaman etüdü, ergonomi, İSG ve yalın üretimde adım adım, örnek hesaplı Türkçe rehberler; her konu kümesi ücretsiz bir araçla birlikte."
   path="/tr/rehber/"
 >
-  <section class="wrap project">
-    <h1>Rehber</h1>
-    <p class="lead">Operasyon ve veri işinde sık sorulan konular, adım adım ve örnek hesaplarla. Her rehberin sonunda konuyu hemen deneyebileceğiniz ücretsiz bir araç var.</p>
-    <ul class="guide-list">
-      {
-        guides.map((g) => (
-          <li>
-            <a href={g.url}>{g.title}</a>
-            <p>{g.description}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <div class="wrap">
+    <header class="sayfa-bas">
+      <p class="kicker">Mühendislik rehberleri</p>
+      <h1>Rehber</h1>
+      <p class="lead">Operasyon ve veri işinde sık sorulan konular, {REHBER_KUMELERI.length} uzmanlık kümesinde adım adım ve örnek hesaplarla. Her kümenin yanında konuyu hemen deneyebileceğiniz ücretsiz bir araç yer alır.</p>
+    </header>
+
+    <div class="rehber-suz" hidden>
+      <div class="sekmeler-satir" role="group" aria-label="Konu kümesi">
+        <button type="button" class="cip" data-k="" aria-pressed="true">Tüm kümeler</button>
+        {REHBER_KUMELERI.map((k) => <button type="button" class="cip" data-k={k.id} aria-pressed="false"><span class="no">{k.no}</span>{k.baslik.split(/[,(]/)[0].replace(' ve Fiziksel Ortam Ölçümleri', '').trim()}</button>)}
+      </div>
+      <label class="arama-kutu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" placeholder="Konu ara (REBA, NIOSH, takt, 5S…)" aria-label="Rehberlerde ara" />
+      </label>
+    </div>
+    <p class="filtre-sonuc rehber-sonuc" aria-live="polite"></p>
+
+    {REHBER_KUMELERI.map((k) => (
+      <section class="rehber-kume" id={k.id} data-renk={k.renk} data-kume={k.id}>
+        <div class="rehber-kume-bas">
+          <span class="kume-no" aria-hidden="true">{k.no}</span>
+          <div class="rehber-kume-metin">
+            <h2>{k.baslik}</h2>
+            <p>{k.aciklama}</p>
+          </div>
+          <a class="arac-hap" href={k.arac.url}><span>{k.arac.ad}</span><span class="ac">Aracı aç ↗</span></a>
+        </div>
+        <div class="grid uc">
+          {yazilar.filter((y) => y.kume === k.id).map((y) => (
+            <a class="card rehber-kart" href={y.url} data-ara={`${y.title} ${y.description} ${y.etiket}`.toLocaleLowerCase('tr-TR')}>
+              <span class="rehber-kart-ust"><span class="no-rozet">{y.etiket}</span><span class="dk">{y.dakika} dk</span></span>
+              <h3>{y.title}</h3>
+              <p>{y.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </Base>
+
+<script>
+  const suz = document.querySelector<HTMLElement>('.rehber-suz');
+  const kumeler = [...document.querySelectorAll<HTMLElement>('.rehber-kume')];
+  const sonuc = document.querySelector<HTMLElement>('.rehber-sonuc')!;
+  let k = '';
+  let q = '';
+  const uygula = () => {
+    let n = 0;
+    for (const s of kumeler) {
+      let gorunen = 0;
+      for (const kart of s.querySelectorAll<HTMLElement>('.rehber-kart')) {
+        const ok = (!k || s.dataset.kume === k) && (!q || (kart.dataset.ara ?? '').includes(q));
+        kart.hidden = !ok;
+        if (ok) gorunen++;
+      }
+      s.hidden = gorunen === 0;
+      n += gorunen;
+    }
+    document.querySelectorAll<HTMLElement>('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.k ?? '') === k)));
+    sonuc.textContent = k || q ? `${n} rehber gösteriliyor` : '';
+  };
+  if (suz) {
+    suz.hidden = false;
+    document.querySelectorAll<HTMLButtonElement>('[data-k]').forEach((b) => b.addEventListener('click', () => {
+      k = b.dataset.k ?? '';
+      history.replaceState(null, '', k ? `#${k}` : location.pathname);
+      uygula();
+    }));
+    suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim().toLocaleLowerCase('tr-TR'); uygula(); });
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (kumeler.some((s) => s.id === h)) { k = h; uygula(); suz.scrollIntoView({ block: 'start' }); }
+  }
+</script>
+
+<style>
+  .rehber-suz { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+  .sekmeler-satir { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .rehber-suz .arama-kutu { min-width: min(320px, 100%); }
+  .rehber-kume { margin-top: 2rem; padding: 1.8rem; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 6%, var(--bg-soft)), transparent 55%); scroll-margin-top: 90px; }
+  .rehber-kume-bas { display: grid; grid-template-columns: auto 1fr auto; gap: 1.1rem; align-items: start; padding-bottom: 1.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+  .kume-no { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; font-family: var(--mono); font-weight: 700; color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); border: 1px solid color-mix(in srgb, var(--k) 30%, transparent); }
+  .rehber-kume-metin h2 { margin: 0.1rem 0 0.35rem; font-size: 1.3rem; }
+  .rehber-kume-metin p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 46rem; }
+  .arac-hap { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.3rem 0.3rem 0.3rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--ink); font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+  .arac-hap .ac { padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--btn-bg); color: var(--btn-ink); }
+  .arac-hap:hover { border-color: var(--ink-soft); }
+  @media (max-width: 760px) { .rehber-kume-bas { grid-template-columns: auto 1fr; } .arac-hap { grid-column: 1 / -1; justify-self: start; } .rehber-kume { padding: 1.2rem; } }
+  .rehber-kart { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .rehber-kart-ust { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .rehber-kart .dk { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+  .rehber-kart h3 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 0.5rem; }
+  .rehber-kart p { font-size: 0.9rem; line-height: 1.55; }
+  .rehber-kart:hover h3 { color: var(--accent); }
+</style>
