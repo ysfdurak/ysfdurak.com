@@ -110,8 +110,8 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     <dialog class="ara-pencere" aria-label={lang === 'tr' ? 'Sitede ara' : 'Search the site'} data-lang={lang}>
       <div class="ara-ust">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input type="search" placeholder={lang === 'tr' ? 'Proje, rehber ya da konu ara (REBA, takt, Power BI…)' : 'Search projects and topics (Power BI, time study…)'} aria-label={lang === 'tr' ? 'Arama' : 'Search'} autocomplete="off" />
-        <kbd>Esc</kbd>
+        <input type="search" placeholder={lang === 'tr' ? 'Proje veya mühendislik rehberi ara…' : 'Search projects and topics…'} aria-label={lang === 'tr' ? 'Arama' : 'Search'} autocomplete="off" />
+        <button type="button" class="ara-kapat" data-ara-kapat aria-label={lang === 'tr' ? 'Aramayı kapat' : 'Close search'}>ESC</button>
       </div>
       <ul class="ara-sonuc" role="listbox"></ul>
     </dialog>
@@ -190,15 +190,18 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     </script>
     <script>
       // Site içi arama: ilk açılışta /<dil>/ara.json bir kez indirilir (sayfa başına yük yok).
+      // Pencere açılınca tam liste gruplu gelir; yazdıkça süzülür. Kapatma: ESC tuşu, ESC düğmesi ya da dışarı tıklama.
       // Kısayol: "/" ya da Ctrl/Cmd+K. Türkçe karakterler ve büyük/küçük harf eşitlenerek aranır.
-      type Kayit = { t: string; u: string; o: string; k: string; s: string };
+      type Kayit = { g: 'proje' | 'rehber' | 'sayfa'; t: string; u: string; o: string; d: string; e: string; s?: string };
       const pencere = document.querySelector<HTMLDialogElement>('dialog.ara-pencere');
       if (pencere) {
         const giris = pencere.querySelector('input')!;
         const liste = pencere.querySelector('.ara-sonuc')!;
         const dil = pencere.dataset.lang === 'en' ? 'en' : 'tr';
-        const bos = dil === 'tr' ? 'Sonuç bulunamadı.' : 'No results.';
-        const ipucu = dil === 'tr' ? 'Yazmaya başlayın: proje adı, yöntem (REBA, takt) ya da araç (Power BI, SQL).' : 'Start typing: a project name or a topic (Power BI, SQL, time study).';
+        const GRUP = dil === 'tr'
+          ? { proje: 'Projeler & Rota', rehber: 'Mühendislik rehberleri', sayfa: 'Sayfalar' }
+          : { proje: 'Projects & roadmap', rehber: 'Guides', sayfa: 'Pages' };
+        const bos = dil === 'tr' ? 'Sonuç bulunamadı. Farklı bir kelime deneyin.' : 'No results. Try a different word.';
         let veri: Kayit[] | null = null;
         let secili = 0;
         const sade = (x: string) => x.toLocaleLowerCase(dil === 'tr' ? 'tr-TR' : 'en-US').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
@@ -206,39 +209,54 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
           if (veri) return veri;
           const r = await fetch(`/${dil}/ara.json`);
           const ham: Kayit[] = await r.json();
-          veri = ham.map((x) => ({ ...x, s: sade(`${x.t} ${x.o} ${x.k}`) }));
+          veri = ham.map((x) => ({ ...x, s: sade(`${x.t} ${x.o} ${x.e}`) }));
           return veri;
         };
-        const ciz = (sonuclar: Kayit[], q: string) => {
+        const ciz = (sonuclar: Kayit[]) => {
           liste.replaceChildren();
-          if (!q) { liste.innerHTML = `<li class="ara-bos">${ipucu}</li>`; return; }
-          if (!sonuclar.length) { liste.innerHTML = `<li class="ara-bos">${bos}</li>`; return; }
-          sonuclar.slice(0, 12).forEach((x, i) => {
+          if (!sonuclar.length) { const li = document.createElement('li'); li.className = 'ara-bos'; li.textContent = bos; liste.append(li); return; }
+          let grup = '';
+          sonuclar.forEach((x, i) => {
+            if (x.g !== grup) {
+              grup = x.g;
+              const h = document.createElement('li'); h.className = 'ara-grup'; h.setAttribute('role', 'presentation'); h.textContent = GRUP[x.g]; liste.append(h);
+            }
             const li = document.createElement('li');
             const a = document.createElement('a');
             a.href = x.u;
             a.setAttribute('role', 'option');
             if (i === secili) a.setAttribute('aria-selected', 'true');
-            const tur = document.createElement('span'); tur.className = 'tur'; tur.textContent = x.k;
+            const metin = document.createElement('span'); metin.className = 'ara-metin';
             const bas = document.createElement('span'); bas.className = 'bas'; bas.textContent = x.t;
             const oz = document.createElement('span'); oz.className = 'ozet'; oz.textContent = x.o;
-            a.append(tur, bas, oz); li.append(a); liste.append(li);
+            metin.append(bas, oz); a.append(metin);
+            if (x.e) { const r = document.createElement('span'); r.className = `ara-rozet d-${x.d}`; r.textContent = x.e; a.append(r); }
+            li.append(a); liste.append(li);
           });
         };
         const ara = async () => {
           const q = sade(giris.value.trim());
           const d = await yukle();
           const kelimeler = q.split(/\s+/).filter(Boolean);
-          const s = kelimeler.length ? d.filter((x) => kelimeler.every((k) => x.s.includes(k)))
-            .sort((a, b) => Number(sade(b.t).includes(q)) - Number(sade(a.t).includes(q))) : [];
+          // Boşsa tam liste (dizindeki sıra); doluysa eşleşenler, başlığında geçenler grubunun içinde öne alınır.
+          const s = !kelimeler.length ? d : d
+            .map((x, i) => ({ x, i, b: Number(sade(x.t).includes(q)) }))
+            .filter(({ x }) => kelimeler.every((k) => x.s!.includes(k)))
+            .sort((a, b) => (a.x.g === b.x.g ? b.b - a.b || a.i - b.i : a.i - b.i))
+            .map(({ x }) => x);
           secili = 0;
-          ciz(s, q);
+          ciz(s);
+          liste.scrollTop = 0;
         };
-        const ac = () => { pencere.showModal(); giris.value = ''; ciz([], ''); giris.focus(); yukle().catch(() => {}); };
+        const kapat = () => { if (pencere.open) pencere.close(); };
+        const ac = () => { pencere.showModal(); giris.value = ''; giris.focus(); ara().catch(() => {}); };
         document.querySelectorAll('[data-ara-ac]').forEach((b) => b.addEventListener('click', ac));
+        pencere.querySelector('[data-ara-kapat]')!.addEventListener('click', kapat);
         giris.addEventListener('input', ara);
         giris.addEventListener('keydown', (e) => {
           const linkler = [...liste.querySelectorAll('a')];
+          // Arama kutusu doluyken tarayıcı Esc'yi "yazıyı sil" olarak kullanır; burada her durumda pencereyi kapatır.
+          if (e.key === 'Escape') { e.preventDefault(); kapat(); return; }
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
             if (!linkler.length) return;
@@ -251,7 +269,8 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
             location.href = linkler[secili].href;
           }
         });
-        pencere.addEventListener('click', (e) => { if (e.target === pencere) pencere.close(); });
+        // Pencerenin dışına (karartılmış alana) tıklayınca kapanır.
+        pencere.addEventListener('click', (e) => { if (e.target === pencere) kapat(); });
         document.addEventListener('keydown', (e) => {
           const yaziyor = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName) || (e.target as HTMLElement).isContentEditable;
           if ((e.key === '/' && !yaziyor) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
