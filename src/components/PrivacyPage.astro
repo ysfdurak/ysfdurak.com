@@ -19,6 +19,10 @@ const ozet: { app: string; url: string; where: [string, string]; who: [string, s
   { app: 'Aday Atölyesi', url: 'https://aday.ysfdurak.com/', where: ['Cloudflare (D1, R2); hazırlık kayıtların tarayıcında', 'Cloudflare (D1, R2); your preparation stays in your browser'], who: ['Yalnız sen (üç rol de tarayıcına özel alanda)', 'Only you (all three roles in a space tied to your browser)'], del: ['Her gece 03.00 (TSİ)', 'Every night at 03:00 (Turkey time)'] },
   { app: 'İvme', url: 'https://ivme.ysfdurak.com/', where: ['Cloudflare (D1)', 'Cloudflare (D1)'], who: ['Yalnız sen (tarayıcına özel alan)', 'Only you (a space tied to your browser)'], del: ['Her gece', 'Every night'] },
   { app: 'Diyalog Atölyesi', url: 'https://diyalog.ysfdurak.com/gizlilik.html', where: ['Sorular Anthropic (ABD); konuşma sunucu belleğinde', 'Questions go to Anthropic (US); conversation in server memory'], who: ['Yalnız sen; Anthropic işler', 'Only you; processed by Anthropic'], del: ['Sunucuda 45 dk; Anthropic\'te en geç 30 gün', '45 min on the server; within 30 days at Anthropic'] },
+  { app: 'Emanet + Usta', url: 'https://emanet.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (değişiklik yapınca sana özel kopya)', 'Only you (your own copy once you change something)'], del: ['24 saat içinde, en geç gece', 'Within 24 hours, at the latest overnight'] },
+  { app: 'Arıza Defteri', url: 'https://ariza.ysfdurak.com/', where: ['Sunucu (Almanya); ziyaretçi veri girmez', 'Server (Germany); visitors do not enter data'], who: ['Herkes (yalnız kurgusal kayıtlar)', 'Everyone (fictional records only)'], del: ['Ziyaretçi verisi yok', 'No visitor data'] },
+  { app: 'Nabız', url: 'https://nabiz.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (deneme alanı sana özel)', 'Only you (your own trial space)'], del: ['72 saat sonra', 'After 72 hours'] },
+  { app: 'Kalkan, Zimmet', url: '', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (deneme alanı sana özel)', 'Only you (your own trial space)'], del: ['24 saat sonra', 'After 24 hours'] },
   { app: 'Sırdaş, Duruş, Video İş Etüdü, Measure Sieve, ShiftFlow, Bütçe Sapması, Termin Olasılığı, Teşvik Laboratuvarı, Kıyas, Sorgu Haritası, Sentetik Veri Atölyesi, İngilizce Atölyesi', url: '', where: ['Yalnız tarayıcında ya da bilgisayarında (sayfa Cloudflare üzerinden açılır)', 'Only in your browser or on your computer (pages served via Cloudflare)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
   { app: 'Kesit, Kıvılcım', url: '', where: ['Yalnız tarayıcında (GitHub Pages üzerinden açılır)', 'Only in your browser (served from GitHub Pages)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
 ];
@@ -108,13 +112,23 @@ const L = tr ? 0 : 1;
           <li><strong>Sunucuda:</strong> Konuşma yalnız bellekte durur, 45 dakika işlem olmazsa silinir. Anonim özet (senaryo, soru sayısı, puan) ve IP adresinin geri çevrilemez özetiyle günlük sayaçlar (2 gün) tutulur. Ayrıntı: <a href="https://diyalog.ysfdurak.com/gizlilik.html">Diyalog gizlilik sayfası</a>.</li>
         </ul>
 
-        <h2>9. Verinin tutulduğu yer</h2>
-        <p>Pusula, Destek Merkezi, Diyalog Atölyesi ve ölçüm servisinin sunucusu Almanya'da (Contabo), yedekler Avrupa Birliği içinde (Cloudflare R2, AB bölgesi) tutulur. Bu nedenle veriler Türkiye dışına aktarılır. Yedekler 30 gün sonra silinir.</p>
+        <h2>9. Pilot demolar (Emanet + Usta, Arıza Defteri, Nabız, Kalkan, Zimmet)</h2>
+        <p>Bu uygulamalar kurgusal Yıldız Ev & Yaşam deposunun sentetik verisiyle çalışır. Hiçbiri yapay zekâ servisine veri göndermez ve giriş istemez.</p>
+        <ul>
+          <li><strong>Emanet + Usta:</strong> Bir şey değiştirdiğinde ortak demonun sana özel bir kopyası açılır ve bir çerezle tanınırsın; başka ziyaretçiler kopyanı görmez. Kopya 24 saat yaşar, gece sıfırlamasında silinir. IP adresin yalnızca günlük kopya sınırı için bellekte sayılır, kaydedilmez.</li>
+          <li><strong>Arıza Defteri:</strong> Ziyaretçiler yalnızca kurgusal kayıtları görüntüler; veri girmez. IP adresinin tuzlu özeti yalnızca hız sınırı için bellekte tutulur.</li>
+          <li><strong>Nabız:</strong> Sana özel, örnek geçmişli bir deneme alanı açılır ve bir çerezle tanınırsın. Alan, eklediğin notlar ve etiket fotoğraflarıyla birlikte <strong>72 saat sonra</strong> silinir. Fotoğraflar gönderilmeden önce tarayıcında yeniden boyutlandırılır; bu sırada konum ve cihaz bilgisi (EXIF) atılır. Bildirimler gerçek bir sisteme gitmez.</li>
+          <li><strong>Kalkan ve Zimmet:</strong> Sana özel bir deneme alanı açılır ve bir çerezle tanınırsın. Alan, eklediğin kayıt ve fotoğraflarla birlikte <strong>24 saat sonra</strong> silinir. Fotoğraflardaki konum ve cihaz bilgisi (EXIF) dosya kaydedilmeden önce silinir. Kötüye kullanımı sınırlamak için IP adresinin geri çevrilemez özeti kullanılır; IP adresi yazılmaz.</li>
+          <li>Demo alanlarına gerçek kişi, iş yeri ya da ekipman bilgisi girmeyin.</li>
+        </ul>
 
-        <h2>10. Paylaşım</h2>
+        <h2>10. Verinin tutulduğu yer</h2>
+        <p>Pusula, Destek Merkezi, Diyalog Atölyesi, pilot demolar (Emanet, Arıza Defteri, Nabız, Kalkan, Zimmet) ve ölçüm servisinin sunucusu Almanya'da (Contabo), yedekler Avrupa Birliği içinde (Cloudflare R2, AB bölgesi) tutulur. Bu nedenle veriler Türkiye dışına aktarılır. Yedekler 30 gün sonra silinir.</p>
+
+        <h2>11. Paylaşım</h2>
         <p>Veriler üçüncü kişilere satılmaz veya pazarlama amacıyla paylaşılmaz. Yalnızca hizmeti sağlayan altyapı sağlayıcıları (Cloudflare, Contabo, GitHub Pages, Google giriş hizmeti ve e-posta için Gmail) ve Diyalog Atölyesi'nde Anthropic işleyebilir.</p>
 
-        <h2>11. Haklarınız</h2>
+        <h2>12. Haklarınız</h2>
         <p>6698 sayılı KVKK kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme ve işlenmesine itiraz etme haklarınız vardır. Talepleriniz için <a href={`mailto:${email}`}>{email}</a> adresine yazabilirsiniz; en geç 30 gün içinde yanıtlanır. Yanıttan memnun kalmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
       </>
     ) : (
@@ -196,13 +210,23 @@ const L = tr ? 0 : 1;
           <li><strong>On the server:</strong> The conversation lives only in memory and is deleted after 45 minutes of inactivity. An anonymous summary (scenario, number of questions, score) and daily counters keyed by an irreversible hash of your IP address (2 days) are kept. Details: <a href="https://diyalog.ysfdurak.com/gizlilik.html">Diyalog privacy page</a>.</li>
         </ul>
 
-        <h2>9. Where data is stored</h2>
-        <p>The server for Pusula, Destek Merkezi, Diyalog Atölyesi and the measurement service is in Germany (Contabo); backups are kept in the European Union (Cloudflare R2, EU jurisdiction) and deleted after 30 days.</p>
+        <h2>9. Pilot demos (Emanet + Usta, Arıza Defteri, Nabız, Kalkan, Zimmet)</h2>
+        <p>These apps run on synthetic data from the fictional Yıldız Ev & Yaşam warehouse. None of them sends data to an AI service or asks you to sign in.</p>
+        <ul>
+          <li><strong>Emanet + Usta:</strong> When you change something, your own copy of the shared demo opens and you are recognised by a cookie; other visitors cannot see your copy. It lives for 24 hours and is deleted at the nightly reset. Your IP address is only counted in memory for the daily copy limit and is never stored.</li>
+          <li><strong>Arıza Defteri:</strong> Visitors only view fictional records and do not enter data. A salted hash of your IP address is kept in memory for rate limiting only.</li>
+          <li><strong>Nabız:</strong> Your own trial space with sample history opens and you are recognised by a cookie. The space, with any notes and label photos you add, is deleted <strong>after 72 hours</strong>. Photos are resized in your browser before upload, which removes location and device data (EXIF). Notifications never reach a real system.</li>
+          <li><strong>Kalkan and Zimmet:</strong> Your own trial space opens and you are recognised by a cookie. The space, with any records and photos you add, is deleted <strong>after 24 hours</strong>. Location and device data (EXIF) is removed from photos before they are saved. An irreversible hash of your IP address is used to limit abuse; the IP address itself is not stored.</li>
+          <li>Please do not enter information about real people, workplaces or equipment into the demos.</li>
+        </ul>
 
-        <h2>10. Sharing</h2>
+        <h2>10. Where data is stored</h2>
+        <p>The server for Pusula, Destek Merkezi, Diyalog Atölyesi, the pilot demos (Emanet, Arıza Defteri, Nabız, Kalkan, Zimmet) and the measurement service is in Germany (Contabo); backups are kept in the European Union (Cloudflare R2, EU jurisdiction) and deleted after 30 days.</p>
+
+        <h2>11. Sharing</h2>
         <p>Data is not sold or shared for marketing. Only the infrastructure providers that deliver the service (Cloudflare, Contabo, GitHub Pages, Google sign-in and Gmail for email) and, in Diyalog Atölyesi, Anthropic may process it.</p>
 
-        <h2>11. Your rights</h2>
+        <h2>12. Your rights</h2>
         <p>You may request access to, correction or deletion of your data, or object to its processing, by writing to <a href={`mailto:${email}`}>{email}</a>. Requests are answered within 30 days. If you are not satisfied with the answer, you may complain to the Turkish Personal Data Protection Board (KVKK).</p>
       </>
     )}
