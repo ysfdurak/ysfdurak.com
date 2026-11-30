@@ -97,7 +97,10 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
 <style>
   .iletisim-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 2rem; }
   @media (max-width: 900px) { .iletisim-grid { grid-template-columns: 1fr; } }
-  .iletisim-form { padding: 1.8rem 2rem; display: grid; gap: 1rem; }
+  .iletisim-form { padding: 1.8rem 2rem; display: grid; gap: 1rem; min-width: 0; }
+  .iletisim-form label { min-width: 0; }
+  .iletisim-form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+  @media (max-width: 560px) { .iletisim-form { padding: 1.3rem 1.2rem; } }
   .iletisim-form h2, .iletisim-yan h2 { font-size: 1.2rem; margin: 0; }
   .iletisim-form label { display: grid; gap: 0.4rem; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
   .iletisim-form select, .iletisim-form input, .iletisim-form textarea { font: inherit; font-size: 0.95rem; font-weight: 400; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }

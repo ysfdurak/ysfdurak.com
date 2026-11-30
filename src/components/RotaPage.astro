@@ -25,6 +25,8 @@ const GRUP: Record<Durum, { tr: [string, string]; en: [string, string] }> = {
   fikir: { tr: ['Fikir ve kapsam hazır', 'Sıradaki fikirler: problem ve kapsam yazıldı, geliştirme henüz başlamadı.'], en: ['Idea, scope ready', 'Ideas up next: problem and scope are written, development has not started.'] },
 };
 const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
+// Telefonda sayfa çok uzamasın: bu aşamalar kapalı başlar (başlıktaki düğmeyle ya da süzme/arama ile açılır).
+const KAPALI: Durum[] = ['beklemede', 'fikir'];
 ---
 <Base lang={lang} title={t('rota.title')} description={desc} path={NAV[lang].rota} altPath={NAV[other].rota}>
   <div class="wrap">
@@ -58,12 +60,13 @@ const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
     <p class="filtre-sonuc rota-sonuc" aria-live="polite"></p>
 
     {gruplar.map((g) => (
-      <section class="rota-grup" data-grup={g.durum}>
+      <section class="rota-grup" data-grup={g.durum} data-kapali={KAPALI.includes(g.durum) ? '1' : undefined}>
         <div class="rota-grup-bas">
           <h2><span class={`durum buyuk durum-${g.durum}`}>{GRUP[g.durum][lang][0]}</span> <span class="adet">{g.kayitlar.length}</span></h2>
           <p>{GRUP[g.durum][lang][1]}</p>
+          {KAPALI.includes(g.durum) && <button type="button" class="btn kucuk grup-ac" data-grup-ac aria-expanded="false">{tr ? `${g.kayitlar.length} kaydı göster` : `Show ${g.kayitlar.length}`}</button>}
         </div>
-        <div class="grid uc">
+        <div class="grid uc grup-icerik">
           {g.kayitlar.map((k) => {
             const p = k.proje ? bySlug.get(k.proje) : undefined;
             const detay = p ? projectPath(p, lang) : undefined;
@@ -103,7 +106,16 @@ const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
   let durum = '';
   let kume = '';
   let q = '';
+  // Kapalı gruplar: JS yoksa açık kalır (kapatma yalnız JS ile yapılır).
+  const ac = (g: HTMLElement) => { g.removeAttribute('data-kapali'); g.querySelector('[data-grup-ac]')?.remove(); };
+  document.querySelectorAll<HTMLElement>('.rota-grup[data-kapali]').forEach((g) => {
+    g.classList.add('kapali');
+    g.querySelector('[data-grup-ac]')!.addEventListener('click', () => { g.classList.remove('kapali'); ac(g); });
+  });
   const uygula = () => {
+    // Herhangi bir süzme ya da arama varsa kapalı gruplar da taranır ve sonuç varsa açılır.
+    if (durum || kume || q) document.querySelectorAll<HTMLElement>('.rota-grup.kapali').forEach((g) => g.classList.add('gecici-acik'));
+    else document.querySelectorAll<HTMLElement>('.rota-grup.gecici-acik').forEach((g) => g.classList.remove('gecici-acik'));
     let n = 0;
     for (const g of gruplar) {
       let gorunen = 0;
@@ -127,7 +139,12 @@ const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
     suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim().toLocaleLowerCase(tr ? 'tr-TR' : 'en-US'); uygula(); });
     // Aramadan gelen #kayit bağlantısı: kartı vurgula
     const hedef = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    if (hedef?.classList.contains('rota-kart')) hedef.classList.add('vurgulu');
+    if (hedef?.classList.contains('rota-kart')) {
+      const g = hedef.closest<HTMLElement>('.rota-grup');
+      if (g?.classList.contains('kapali')) { g.classList.remove('kapali'); ac(g); }
+      hedef.classList.add('vurgulu');
+      hedef.scrollIntoView({ block: 'center' });
+    }
   }
 </script>
 
@@ -158,6 +175,10 @@ const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
   .rota-grup-bas h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-size: 1rem; }
   .rota-grup-bas .adet { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
   .rota-grup-bas p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .rota-grup.kapali:not(.gecici-acik) .grup-icerik { display: none; }
+  .rota-grup.kapali:not(.gecici-acik) .rota-grup-bas { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+  .rota-grup.gecici-acik .grup-ac { display: none; }
+  .grup-ac { margin-top: 1rem; }
   .rota-kart { display: flex; flex-direction: column; scroll-margin-top: 90px; }
   .rota-kart.vurgulu { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
   .rota-ust { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }

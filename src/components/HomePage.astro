@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import KanitKartlari from './KanitKartlari.astro';
-import { PROJECTS, featured, type Lang } from '../data/projects';
+import { PROJECTS, featured, projectName, tryHref, type Lang } from '../data/projects';
 import { KUMELER, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
 import { YAYINDAKILER } from '../data/rota';
 import { REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
@@ -19,9 +19,13 @@ const other: Lang = tr ? 'en' : 'tr';
 const projectsHref = NAV[lang].projects;
 const total = PROJECTS.length;
 const rehberler = tr ? rehberYazilari() : [];
-const stats = tr
-  ? [[String(total), 'canlı proje'], [String(KUMELER.length), 'çözüm kümesi'], ['0', 'kurulum: tarayıcıda dene']]
-  : [[String(total), 'live projects'], [String(KUMELER.length), 'solution areas'], ['0', 'installs: try in the browser']];
+// Sayılar dürüst: canlı projeler ayrı, Rota'da yolda olanlar (pilot, geliştirme, bekleyen, fikir) ayrı. Her biri bir sayfaya gider.
+const yolda = YAYINDAKILER.filter((k) => k.durum !== 'canli').length;
+const stats: [string, string, string][] = tr
+  ? [[String(total), 'canlı proje', projectsHref], [String(yolda), "Rota'da yolda", NAV.tr.rota], [String(rehberler.length), 'rehber', '/tr/rehber/']]
+  : [[String(total), 'live projects', projectsHref], [String(yolda), 'on the roadmap', NAV.en.rota]];
+// "Hemen dene": öne çıkanların ilki, tek tıkla demoya gider.
+const ilkDemo = featured().find((p) => p.url);
 // Açılıştaki görsel kolaj öne çıkan projelerden oluşur, böylece görseller aşağıdaki kartlarla eşleşir.
 const kolaj = featured().map((p) => p.slug).slice(0, 3);
 
@@ -38,15 +42,15 @@ const jsonLd = {
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
+        <p class="kicker">{tr ? 'Kurulumsuz denenebilir demolar' : 'Demos you can try without installing'}</p>
         <h1>{SITE.title[lang]}</h1>
         <p class="lead">{t('home.lead')}</p>
         <div class="dugme-sirasi">
-          <a class="btn primary" href={projectsHref}>{t('home.cta')} →</a>
-          <a class="btn" href={NAV[lang].rota}>{tr ? `Rota (${YAYINDAKILER.length} proje)` : `Roadmap (${YAYINDAKILER.length} projects)`}</a>
-          {tr && <a class="btn" href="/tr/rehber/">Rehber ({rehberler.length} kılavuz)</a>}
+          {ilkDemo && <a class="btn primary" href={tryHref(ilkDemo, lang)}>{tr ? 'Hemen dene' : 'Try it now'}: {projectName(ilkDemo, lang)} ↗</a>}
+          <a class="btn" href={projectsHref}>{t('home.cta')} →</a>
         </div>
         <ul class="hero-stats">
-          {stats.map(([v, l]) => <li><strong>{v}</strong> <span>{l}</span></li>)}
+          {stats.map(([v, l, u]) => <li><a href={u}><strong>{v}</strong> <span>{l}</span></a></li>)}
         </ul>
       </div>
       <div class="hero-kolaj" aria-hidden="true">
@@ -78,7 +82,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <KanitKartlari lang={lang} />
+  <div class="bant"><KanitKartlari lang={lang} /></div>
 
   <section class="wrap bolum vitrin" aria-labelledby="vitrin-h">
     <div class="bolum-bas">
@@ -110,16 +114,17 @@ const jsonLd = {
         </div>
         <a class="btn kucuk" href="/tr/rehber/">{rehberler.length} rehberin tümü →</a>
       </div>
-      <div class="kume-grid">
+      <ul class="rk-liste">
         {REHBER_KUMELERI.map((k) => (
-          <a class="card rk-kart" data-renk={k.renk} href={`/tr/rehber/#${k.id}`}>
-            <span class="no-rozet">{k.no} · {rehberler.filter((g) => g.kume === k.id).length} Rehber</span>
-            <h3>{k.baslik}</h3>
-            <p>{k.aciklama}</p>
-            <span class="kume-alt"><span>{k.arac.ad}</span><span class="ok" aria-hidden="true">→</span></span>
-          </a>
+          <li data-renk={k.renk}>
+            <a href={`/tr/rehber/#${k.id}`}>
+              <span class="kume-no" aria-hidden="true">{k.no}</span>
+              <span class="rk-metin"><strong>{k.baslik}</strong><span>{rehberler.filter((g) => g.kume === k.id).length} rehber · araç: {k.arac.ad}</span></span>
+              <span class="ok" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )}
 </Base>

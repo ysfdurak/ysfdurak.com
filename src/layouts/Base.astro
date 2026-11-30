@@ -189,6 +189,17 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
       });
     </script>
     <script>
+      // Telefon menüsü yatay kayar: etkin sayfa görünür alana getirilir; sona gelince sağdaki solma kalkar.
+      const menu = document.querySelector<HTMLElement>('.site-header nav');
+      if (menu) {
+        const guncelle = () => menu.classList.toggle('sonda', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 2);
+        menu.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+        guncelle();
+        menu.addEventListener('scroll', guncelle, { passive: true });
+        addEventListener('resize', guncelle);
+      }
+    </script>
+    <script>
       // Site içi arama: ilk açılışta /<dil>/ara.json bir kez indirilir (sayfa başına yük yok).
       // Pencere açılınca tam liste gruplu gelir; yazdıkça süzülür. Kapatma: ESC tuşu, ESC düğmesi ya da dışarı tıklama.
       // Kısayol: "/" ya da Ctrl/Cmd+K. Türkçe karakterler ve büyük/küçük harf eşitlenerek aranır.
