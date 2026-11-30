@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 import type { Lang } from '../data/projects';
+import { KUMELER, kumeAd, kumeSlug } from '../data/kumeler';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,27 +13,34 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
 const desc = lang === 'tr'
   ? 'Depo operasyonundan gelip veri ve yazılımla karar destek uygulamaları geliştiren biri.'
   : 'Coming from warehouse operations, building decision-support tools with data and software.';
+const tr = lang === 'tr';
+// Yan sütun: depolarda gerçekten kullanılan teknolojiler (proje depolarından derlendi).
+const araclar = ['Excel & VBA', 'Power Query (M)', 'Power BI & DAX', 'SQL (PostgreSQL, SQLite)', 'Python (pandas, Streamlit, PySide6)', 'Pyodide / WebAssembly', 'JavaScript / Node.js', 'MCP (Model Context Protocol)', 'Cloudflare Workers / D1', 'Docker & Caddy'];
 ---
 <Base lang={lang} title={t('nav.about')} description={desc} path={NAV[lang].about} altPath={NAV[other].about}>
-  <article class="wrap prose">
-    <h1>{t('nav.about')}</h1>
-    {lang === 'tr' ? (
+  <div class="wrap hakkimda">
+    <header class="sayfa-bas">
+      <p class="kicker">{tr ? 'Sahadan koda · yalın mühendislik' : 'From the floor to code · lean engineering'}</p>
+      <h1>{t('nav.about')}</h1>
+      <p class="lead">{tr ? 'Operasyonun içinden geliyorum. Depo, sevkiyat ve vardiya raporları her günümün parçası; projelerimin çoğu da oradan çıkıyor.' : 'I come from inside operations. Warehousing, shipping and shift reports are part of my daily work, and most of my projects start there.'}</p>
+    </header>
+    <div class="hakkimda-grid">
+    <article class="card prose hakkimda-metin">
+    {tr ? (
       <>
-        <p class="lead">Operasyonun içinden geliyorum. Depo, sevkiyat ve vardiya raporları her günümün parçası; projelerimin çoğu da oradan çıkıyor.</p>
+        <h2>Neden bu araçları üretiyorum?</h2>
         <p>Bir süreç tekrar tekrar elle yapılıyorsa, karar sezgiyle veriliyorsa ya da bir yatırımın etkisi önceden görülemiyorsa, onu küçük ve kullanılabilir bir araca dönüştürmeye çalışıyorum. Excel ve Power BI ile başlayan bu iş, bugün Python, web uygulamaları ve yapay zekâ destekli geliştirmeyle devam ediyor.</p>
-        <h2>Nasıl çalışıyorum</h2>
+        <h2>Çalışma ilkelerim</h2>
         <ul>
           <li><strong>Sahadan başlıyorum:</strong> Önce problemi ve kısıtları netleştiriyorum. Veri erişimi yoksa kural tabanlı, internet yoksa çevrimdışı çözüm kuruyorum.</li>
           <li><strong>Kullanıcıyı düşünüyorum:</strong> Ölçümü olmayan bir yöneticinin birkaç parametreyle sonuç görebilmesi, ayrıntılı bir ekrandan daha değerli.</li>
           <li><strong>Yalın bakış:</strong> Öneri sistemleri ve kaizen, geliştirdiğim araçların da çıkış noktası.</li>
           <li><strong>Yapay zekâyla üretiyorum:</strong> Kodu yapay zekâyla birlikte yazıyor, kararları ve mimariyi kendim veriyorum.</li>
         </ul>
-        <h2>Araçlar</h2>
-        <p>Excel, Power BI ve DAX, SQL, Python (pandas, Streamlit, PySide6), web uygulamaları, MCP.</p>
       </>
     ) : (
       <>
-        <p class="lead">I come from inside operations. Warehousing, shipping and shift reports are part of my daily work, and most of my projects start there.</p>
+        <h2>Why I build these tools</h2>
         <p>When a process is done by hand again and again, when decisions rest on gut feeling, or when the effect of an investment cannot be seen in advance, I try to turn it into a small, usable tool. This started with Excel and Power BI and now continues with Python, web apps and AI-assisted development.</p>
         <h2>How I work</h2>
         <ul>
@@ -41,10 +49,45 @@ const desc = lang === 'tr'
           <li><strong>Lean mindset:</strong> Suggestion systems and kaizen are where many of my tools begin.</li>
           <li><strong>Build with AI:</strong> I write code together with AI, and make the decisions and architecture myself.</li>
         </ul>
-        <h2>Tools</h2>
-        <p>Excel, Power BI and DAX, SQL, Python (pandas, Streamlit, PySide6), web apps, MCP.</p>
       </>
     )}
-    <p><a class="btn" href={NAV[lang].contact}>{t('nav.contact')}</a> <a class="btn" href={SITE.github}>GitHub</a></p>
-  </article>
+    <div class="dugme-sirasi">
+      <a class="btn primary" href={NAV[lang].contact}>{t('nav.contact')}</a>
+      {SITE.linkedin && <a class="btn" href={SITE.linkedin} rel="me">LinkedIn</a>}
+      <a class="btn" href={SITE.github} rel="me">GitHub</a>
+    </div>
+    </article>
+    <aside class="hakkimda-yan">
+      <section class="card">
+        <h2>{tr ? 'Teknoloji ve araç kutusu' : 'Technology and tools'}</h2>
+        <ul class="arac-cipleri">{araclar.map((a) => <li>{a}</li>)}</ul>
+      </section>
+      <section class="card">
+        <h2>{tr ? `${KUMELER.length} ana uzmanlık kümesi` : `${KUMELER.length} areas of focus`}</h2>
+        <ul class="kume-listesi">
+          {KUMELER.map((k) => <li data-renk={k.renk}><a href={`${NAV[lang].projects}#${kumeSlug(k.id, lang)}`}><span class="no-rozet">{k.no}</span>{kumeAd(k.id, lang)}</a></li>)}
+        </ul>
+      </section>
+    </aside>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .hakkimda-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 2rem; }
+  @media (max-width: 900px) { .hakkimda-grid { grid-template-columns: 1fr; } }
+  .hakkimda-metin { max-width: none; padding: 1.8rem 2rem; }
+  .hakkimda-metin h2:first-child { margin-top: 0; }
+  .hakkimda-metin h2 { font-size: 1.35rem; }
+  .hakkimda-metin p, .hakkimda-metin li { color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
+  .hakkimda-metin li strong { color: var(--ink); }
+  .hakkimda-yan { display: grid; gap: 1.2rem; position: sticky; top: 90px; }
+  .hakkimda-yan h2 { font-size: 1.05rem; margin: 0 0 1rem; }
+  .arac-cipleri { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 0; }
+  .arac-cipleri li { padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); font-size: 0.84rem; color: var(--ink-soft); }
+  .kume-listesi { list-style: none; padding: 0; margin: 0; }
+  .kume-listesi li + li { border-top: 1px solid var(--line); }
+  .kume-listesi a { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0; color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .kume-listesi a:hover { color: var(--k); }
+  @media (max-width: 900px) { .hakkimda-yan { position: static; } }
+</style>

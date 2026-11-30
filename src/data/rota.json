@@ -188,6 +188,7 @@
         "en": "Practises asking the right questions, giving feedback and leadership conversations through scenarios. The user plays a manager, the conversation adapts to their answers and ends with an assessment."
       },
       "durum": "canli",
+      "kume": "ekip",
       "yayinda": true,
       "canli_url": "https://diyalog.ysfdurak.com/",
       "repo": "ysfdurak/diyalog-atolyesi",
@@ -209,6 +210,7 @@
         "en": "Maps key-person dependency risk: what breaks if someone leaves, who needs a backup and how to plan cross-training. Routes system support calls to the right person by learning from past solutions, and resolves some itself with approval."
       },
       "durum": "pilot",
+      "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-11-25",
       "durum_notu": {
@@ -229,6 +231,7 @@
         "en": "Tracks inbound cargo with ship traffic (AIS) data and forecasts warehouse arrival timing. Links sea logistics with warehouse planning."
       },
       "durum": "gelistiriliyor",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -270,6 +273,7 @@
         "en": "A game where the player works in a warehouse, spots waste themselves and learns lean tools within the story. Real apps such as time study and the suggestion system are used inside the game."
       },
       "durum": "beklemede",
+      "kume": "ogrenme",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -331,6 +335,7 @@
         "en": "Lets suppliers book goods-receipt appointments and manages warehouse capacity by door and hour. Assigns requests to suitable capacity in order and applies cancellation and plate-entry rules."
       },
       "durum": "beklemede",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -372,6 +377,7 @@
         "en": "Builds ready-made dashboards and charts from a table and merges same-format Excel files. As an Excel add-in it also finds and offers to fix lookup mismatches (spaces, Turkish characters) in common formulas."
       },
       "durum": "gelistiriliyor",
+      "kume": "veri",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -391,6 +397,7 @@
         "en": "A decision lab for drawing a warehouse layout, defining addressing rules and simulating picking scenarios. Compares algorithms using picker count and performance; shift and workforce assignment will be added."
       },
       "durum": "gelistiriliyor",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -410,6 +417,7 @@
         "en": "Helps choose and size a sorter for an operation that does not exist yet. From a few inputs such as daily volume, lot size and store count it derives chute count and a distribution heatmap, staff per station and feed points."
       },
       "durum": "beklemede",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -429,6 +437,7 @@
         "en": "Lets interns and first-job starters work for a month in a virtual retail company: taking tasks, solving problems, using Excel and writing emails. Other departments are played by virtual characters."
       },
       "durum": "beklemede",
+      "kume": "ogrenme",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -448,6 +457,7 @@
         "en": "Analyses Formula 1 data with FastF1: a track map of straights, slow corners and braking zones, tyre and pit strategy, and a corner-by-corner comparison of two drivers' qualifying laps."
       },
       "durum": "gelistiriliyor",
+      "kume": "veri",
       "yayinda": false,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -467,6 +477,7 @@
         "en": "Finds measures that are not used anywhere in Power BI reports, so the unneeded ones can be removed and the model stays clean."
       },
       "durum": "canli",
+      "kume": "veri",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -488,6 +499,7 @@
         "en": "Builds a presentation from an Excel or Word file without AI, adding charts only where they help."
       },
       "durum": "beklemede",
+      "kume": "veri",
       "yayinda": false,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -507,6 +519,7 @@
         "en": "Splits uploaded books and notes into units, builds a question pool from all the content, and creates ever-changing mock exams and infographics. Wrong answers come back at intervals."
       },
       "durum": "beklemede",
+      "kume": "ogrenme",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -526,6 +539,7 @@
         "en": "Mind games, 50 games"
       },
       "durum": "beklemede",
+      "kume": "ogrenme",
       "yayinda": false,
       "repo": "ysfdurak/kivilcim-zihin-oyunlari",
       "son_guncelleme": "2026-11-26",
@@ -546,6 +560,7 @@
         "en": "An AI agent that works as the digital deputy operations manager of a virtual company. It uses the existing apps as tools and prepares briefings and action plans; it masks outgoing data and sends each action for approval according to its autonomy level."
       },
       "durum": "fikir",
+      "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -565,6 +580,7 @@
         "en": "Guides DAX writing in Power BI with a shared dictionary and rule set; checks measures against the rules in code and suggests new ones that follow them."
       },
       "durum": "fikir",
+      "kume": "veri",
       "yayinda": false,
       "son_guncelleme": "2026-11-18",
       "durum_notu": {
@@ -584,6 +600,7 @@
         "en": "TPM for warehouse equipment: a shared failure log, start-of-shift autonomous maintenance checks, abnormality tags and analysis of downtime losses."
       },
       "durum": "pilot",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -604,6 +621,7 @@
         "en": "A living occupational-safety risk assessment: near-miss reports, site photos and accident records update the risk register with expert approval. Live risk map on the layout, corrective actions verified by an after-photo, plus periodic inspections (racking, forklifts, extinguishers) and root-cause analysis modules."
       },
       "durum": "pilot",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-28",
       "durum_notu": {
@@ -624,6 +642,7 @@
         "en": "Turns a photo of a blank paper form into a fillable digital form, reads photos of filled-in forms into records, flags missing signatures and out-of-range values and shows trends."
       },
       "durum": "fikir",
+      "kume": "veri",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -642,6 +661,7 @@
         "en": "QR-based equipment checkout and return: no handover without a valid certificate and the daily checklist; loss and damage history kept per item."
       },
       "durum": "pilot",
+      "kume": "operasyon",
       "yayinda": true,
       "son_guncelleme": "2026-11-28",
       "durum_notu": {
@@ -662,6 +682,7 @@
         "en": "Turns a written procedure into an executable flow, finds missing or conflicting steps and opens as a step-by-step guide on the phone in the field."
       },
       "durum": "fikir",
+      "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -680,6 +701,7 @@
         "en": "A few minutes of micro-training inside the shift, fed by Yordam flows, showing who knows what."
       },
       "durum": "fikir",
+      "kume": "ogrenme",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -698,6 +720,7 @@
         "en": "An agent that asks questions to turn vague business and IT requests into proper requirements with clear acceptance criteria."
       },
       "durum": "fikir",
+      "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
@@ -716,6 +739,7 @@
         "en": "A tabletop drill for system outages (e.g. the warehouse management system goes down): the team plays the scenario and gaps in the continuity plan are reported."
       },
       "durum": "fikir",
+      "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {

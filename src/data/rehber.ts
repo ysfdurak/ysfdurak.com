@@ -1,0 +1,95 @@
+// Rehber kümeleri: her rehber bir konu kümesine ve o konunun aracına bağlanır.
+// Yeni bir rehber eklerken BURAYA da ekle (dosya adı → küme + kısa etiket); eksik kalırsa derleme durur.
+export interface RehberKume {
+  id: string;
+  no: string;
+  baslik: string;
+  aciklama: string;
+  /** Kümenin aracı (sitede proje sayfası ya da canlı adres). */
+  arac: { ad: string; url: string };
+  renk: 'teal' | 'blue' | 'purple' | 'amber';
+}
+
+export const REHBER_KUMELERI: RehberKume[] = [
+  {
+    id: 'zaman-etudu', no: '01', renk: 'teal',
+    baslik: 'Zaman Etüdü, Takt Zamanı ve Hat Dengeleme',
+    aciklama: 'İşi adımlara bölme, t-dağılımıyla gözlem sayısı, standart süre, Yamazumi grafiği, standart iş kombinasyon tablosu ve iş örneklemesi.',
+    arac: { ad: 'Video İş Etüdü', url: 'https://zaman-etudu.ysfdurak.com/' },
+  },
+  {
+    id: 'ergonomi', no: '02', renk: 'blue',
+    baslik: 'Ergonomik Risk Analizi (REBA, RULA, NIOSH, OWAS, ROSA)',
+    aciklama: 'Saha ve ofis istasyonlarında duruş ve ağırlık kaldırma risklerini uluslararası standartlarla adım adım puanlama.',
+    arac: { ad: 'Duruş', url: 'https://durus.ysfdurak.com/' },
+  },
+  {
+    id: 'isg', no: '03', renk: 'purple',
+    baslik: 'İSG Risk Değerlendirmesi ve Fiziksel Ortam Ölçümleri',
+    aciklama: 'Fine-Kinney risk matrisi, günlük gürültü maruziyeti (LEX,8h) ve WBGT ısı stresi indeksinin depo örnekleriyle hesaplanması.',
+    arac: { ad: 'Kalkan', url: 'https://kalkan.ysfdurak.com/' },
+  },
+  {
+    id: 'yalin', no: '04', renk: 'amber',
+    baslik: 'Yalın Üretim, Kaizen, 5S ve Yetkinlik Mülakatı',
+    aciklama: 'Depoda 5S denetimi, 7 israfın tespiti, sönmeyen çalışan öneri sistemi kurulumu ve STAR tekniğiyle yetkinlik mülakatı.',
+    arac: { ad: 'İvme', url: 'https://ivme.ysfdurak.com/' },
+  },
+];
+
+/** Dosya adı (uzantısız) → küme ve kartta gösterilen kısa konu etiketi. */
+export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
+  'zaman-etudu-nasil-yapilir': { kume: 'zaman-etudu', etiket: 'Standart Süre & t-Dağılımı' },
+  'zaman-etudu-video-cekimi-calisan-bilgilendirme': { kume: 'zaman-etudu', etiket: 'KVKK & Saha İletişimi' },
+  'takt-zamani-nedir': { kume: 'zaman-etudu', etiket: 'Takt = Süre ÷ Talep' },
+  'hat-dengeleme-yamazumi': { kume: 'zaman-etudu', etiket: 'Yamazumi & Denge Verimi' },
+  'standart-is-kombinasyon-tablosu': { kume: 'zaman-etudu', etiket: 'İnsan + Makine Çevrimi' },
+  'is-orneklemesi-nedir': { kume: 'zaman-etudu', etiket: 'n = z²·p·(1−p) / e²' },
+  'reba-nasil-hesaplanir': { kume: 'ergonomi', etiket: 'REBA Puanlama' },
+  'rula-nedir-reba-farki': { kume: 'ergonomi', etiket: 'RULA & REBA Farkı' },
+  'niosh-kaldirma-denklemi': { kume: 'ergonomi', etiket: 'RWL & Kaldırma İndeksi' },
+  'owas-nedir': { kume: 'ergonomi', etiket: 'OWAS Duruş Kodları' },
+  'ofis-ergonomisi-rosa': { kume: 'ergonomi', etiket: 'ROSA Ofis Ergonomisi' },
+  'fine-kinney-risk-analizi': { kume: 'isg', etiket: 'R = O × F × Ş' },
+  'gurultu-maruziyeti-hesaplama': { kume: 'isg', etiket: 'LEX,8h Gürültü' },
+  'isi-stresi-wbgt': { kume: 'isg', etiket: 'WBGT Isı Stresi' },
+  '5s-nedir': { kume: 'yalin', etiket: '5S Denetimi' },
+  '7-israf-nedir': { kume: 'yalin', etiket: '7 İsraf (Muda)' },
+  'kaizen-oneri-sistemi-nasil-kurulur': { kume: 'yalin', etiket: 'Kaizen Öneri Sistemi' },
+  'star-teknigi-yetkinlik-mulakati': { kume: 'yalin', etiket: 'STAR Mülakat' },
+};
+
+export interface RehberYazi {
+  ad: string;
+  url: string;
+  title: string;
+  description: string;
+  updated: string;
+  kume: string;
+  etiket: string;
+  dakika: number;
+}
+
+/** Bütün rehber yazıları, kümeleri ve okuma süreleriyle (dakika = kelime / 200, yukarı yuvarlanır). */
+export function rehberYazilari(): RehberYazi[] {
+  const dosyalar = import.meta.glob<{ frontmatter: Record<string, string>; rawContent: () => string; file: string }>(
+    '../pages/tr/rehber/*.md',
+    { eager: true },
+  );
+  return Object.values(dosyalar).map((m) => {
+    const ad = m.file.split('/').pop()!.replace(/\.md$/, '');
+    const e = REHBER_ESLEME[ad];
+    if (!e) throw new Error(`Rehber "${ad}" src/data/rehber.ts → REHBER_ESLEME içinde yok: kümesini ve etiketini ekle.`);
+    const kelime = m.rawContent().split(/\s+/).filter(Boolean).length;
+    return {
+      ad,
+      url: `/tr/rehber/${ad}/`,
+      title: m.frontmatter.title,
+      description: m.frontmatter.description,
+      updated: m.frontmatter.updated,
+      kume: e.kume,
+      etiket: e.etiket,
+      dakika: Math.max(1, Math.ceil(kelime / 200)),
+    };
+  });
+}
