@@ -8,6 +8,9 @@ import { disSatir } from './dis.js';
 import * as kurulum from './kurulum.js';
 
 const KIMLIK = /^[A-Za-z0-9_-]{8,64}$/;
+// Otomatik ziyaretler ölçüme girmez: Claude'un sayfa kontrolleri ve testleri, otomatik/başsız tarayıcılar, botlar.
+// İstemci (public/olcum.js) de aynı kalıpla hiç göndermez; bu satır eski betik ya da doğrudan istek için ikinci kapı.
+export const OTOMASYON = /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider|python-requests|curl\/|wget|node-fetch|undici|Go-http-client|axios/i;
 const GUNLER = [7, 30, 90, 180];
 
 /** "https://*.ysfdurak.com" gibi kalıpları kökenle eşleştirir. */
@@ -190,6 +193,8 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
 
         if (yol === '/v1/olay') {
           if (!KIMLIK.test(String(b.o)) || !Array.isArray(b.e)) return yanit(res, 400, { hata: 'Geçersiz istek.' }, cors);
+          // Sessizce yok sayılır (istemci yeniden denemesin diye 200).
+          if (OTOMASYON.test(String(req.headers['user-agent'] || ''))) return yanit(res, 200, { ok: true, adet: 0 }, cors);
           const adet = await depo.olaylariYaz(db, tuz, b);
           return yanit(res, 200, { ok: true, adet }, cors);
         }

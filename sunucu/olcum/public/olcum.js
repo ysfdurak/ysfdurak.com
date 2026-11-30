@@ -17,6 +17,8 @@
  *   - Girilen içerik, ad, e-posta, IP saklanmaz. Yalnızca ekran/işlem adları, aktif süre, cihaz türü, dil ve geldiği site.
  *   - Tarayıcıda "Do Not Track" ya da "Global Privacy Control" açıksa hiçbir olay gönderilmez (geri bildirim yine çalışır).
  *   - Adrese ?olcum=kapat eklenirse o tarayıcıda ölçüm kapanır (kendi denemelerin sayılmasın diye); ?olcum=ac açar.
+ *   - Otomatik tarayıcılar (Claude'un testleri, Playwright/Puppeteer/Selenium, başsız Chrome, Claude masaüstü uygulamasının
+ *     tarayıcısı, arama botları) ölçülmez: navigator.webdriver ya da tarayıcı kimliğiyle tanınır. Sunucu da aynı kuralı uygular.
  */
 (function () {
   'use strict';
@@ -57,8 +59,12 @@
     if (q === 'kapat') { yaz(yerel, 'olcum_kapali', '1'); kimlikleriSil(); }
     if (q === 'ac') yaz(yerel, 'olcum_kapali', null);
   } catch (e) {}
+  // Otomatik ziyaret: sunucudaki OTOMASYON kalıbıyla aynı (src/uygulama.js). Bu ziyaretlerde kimlik oluşmaz, olay gitmez.
+  var otomatik = (function () {
+    try { return navigator.webdriver === true || /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider/i.test(navigator.userAgent || ''); } catch (e) { return false; }
+  })();
   var izin = function () {
-    return oku(yerel, 'olcum_kapali') !== '1' && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
+    return !otomatik && oku(yerel, 'olcum_kapali') !== '1' && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
   };
 
   // --- Kimlikler: ziyaretçi (kalıcı, rastgele) ve oturum (sekme, 30 dk hareketsizlikte yenilenir) ---
@@ -337,7 +343,7 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 2,
+    surum: 3,
     ekran: ekran,
     olay: olay,
     geriBildirimAc: function (e) { ac(e); },
