@@ -19,7 +19,6 @@ interface Props {
 
 import '@fontsource-variable/plus-jakarta-sans';
 import { KUMELER, kumeAd, kumeSlug } from '../data/kumeler';
-import LogoIsaret from '../components/LogoIsaret.astro';
 const { lang, title, description, path, altPath, jsonLd, titleSuffix = true } = Astro.props;
 // Kendi görseli olmayan sayfalar (ana sayfa, Projeler, Hakkımda...) LinkedIn/WhatsApp'ta görselsiz kalmasın.
 // Görsel: public/img/og/site-<dil>.jpg (araclar yok; yeniden üretmek için docs/NASIL-CALISIR.md).
@@ -84,7 +83,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href={nav.home}><LogoIsaret class="brand-isaret" size={38} /><span class="brand-yazi"><span class="brand-ad">{SITE.name}</span><span class="brand-slogan">{lang === 'tr' ? 'Sahadan karara' : 'From the field to decisions'}</span></span></a>
+        <a class="brand" href={nav.home} aria-label={`${SITE.name} – ${lang === 'tr' ? 'Sahadan karara' : 'From the field to decisions'}`}><img class="brand-logo tema-acik" src="/img/logo/logo-yatay-acik.webp" width="205" height="50" alt="" /><img class="brand-logo tema-koyu" src="/img/logo/logo-yatay-koyu.webp" width="205" height="50" alt="" /></a>
         <nav aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
           <a href={nav.projects} aria-current={isActive(nav.projects) ? 'page' : undefined}>{t('nav.projects')}</a>
           <a href={nav.rota} aria-current={isActive(nav.rota) ? 'page' : undefined}>{t('nav.rota')}</a>
