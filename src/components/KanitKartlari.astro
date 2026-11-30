@@ -38,7 +38,7 @@ const renk = (slug?: string) => {
         <p class="kanit-verified">{k.verified[lang]}</p>
         <div class="kanit-alt">
           <a class="card-link" href={k.proof.url} rel="noopener">{T.proof} ↗</a>
-          <a class="btn kucuk" href={k.example.url} rel="noopener">{T.demo} ↗</a>
+          <a class="card-link try" href={k.example.url} rel="noopener">{T.demo} ↗</a>
         </div>
       </article>
     ))}

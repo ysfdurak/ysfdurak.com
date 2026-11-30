@@ -59,7 +59,7 @@ const jsonLd = {
       {
         p.url ? (
           <>
-            <a class="btn primary" href={tryHref(p, lang)}>{t('project.try')}</a>
+            <a class="btn dene" href={tryHref(p, lang)}>{t('project.try')} ↗</a>
             {p.tryUrl && <a class="btn" href={liveHref(p, lang)}>{t('project.server')}</a>}
           </>
         ) : p.download ? null : (
@@ -75,6 +75,12 @@ const jsonLd = {
       {p.mcp && <span class="tag">MCP · {p.mcp.tools} {t('project.claudeTools')}</span>}
       {p.kurulum && <span class="tag">{t('project.ready')}</span>}
     </div>
+
+    {/* Problem videodan önce: ziyaretçi önce "hangi sorun, kimin için" sorusunun cevabını görsün */}
+    <section class="problem-kutu">
+      <h2>{t('project.problem')}</h2>
+      <p>{text.problem}</p>
+    </section>
 
     {
       loop && (
@@ -102,11 +108,6 @@ const jsonLd = {
         </figure>
       )
     }
-
-    <section>
-      <h2>{t('project.problem')}</h2>
-      <p>{text.problem}</p>
-    </section>
 
     <section>
       <h2>{t('project.solution')}</h2>

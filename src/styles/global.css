@@ -551,3 +551,48 @@ dialog.ara-pencere[open] { display: flex; }
 .ara-rozet.d-gelistiriliyor { color: var(--d-gelistiriliyor); }
 .ara-rozet.d-beklemede { color: var(--d-beklemede); }
 @media (max-width: 560px) { dialog.ara-pencere { margin-top: 4vh; max-height: 88vh; } .ara-rozet { font-size: 0.7rem; padding: 0.15rem 0.55rem; } }
+
+/* --- Kullanıcı gözüyle inceleme düzeltmeleri (30 Kasım 2026) --- */
+/* Tek tip "Dene": proje kartı, Rota, kanıt ve proje sayfası aynı turkuaz hap */
+.btn.dene { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); color: var(--accent); }
+.btn.dene:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: var(--accent); }
+.kanit-alt .card-link.try { color: var(--accent); }
+
+/* Açılış sayıları bağlantı: tıklanınca ilgili sayfaya gider */
+.hero-stats a { display: inline-flex; align-items: baseline; gap: 0.4rem; color: inherit; text-decoration: none; }
+.hero-stats a:hover strong { color: var(--accent); }
+.hero-stats a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.hero .kicker { margin-bottom: 0.2rem; }
+
+/* Telefonda açılışta tek ürün görseli (kolaj gizliydi) */
+@media (max-width: 860px) {
+  .hero-kolaj { display: block; aspect-ratio: auto; margin-top: 2rem; }
+  .hero-kolaj img { position: static; width: 100%; }
+  .hero-kolaj .k1, .hero-kolaj .k2 { display: none; }
+}
+
+/* Kanıt bölümü tam genişlik bantta: ana sayfanın ritmi kırılsın */
+.bant { margin-top: 4.5rem; padding: 0 0 4rem; background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.bant .bolum { padding-top: 4rem; }
+
+/* Rehber köprüsü: kart yerine liste satırları (çözüm kümesi kartlarıyla karışmasın) */
+.rk-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 760px) { .rk-liste { grid-template-columns: 1fr; } }
+.rk-liste a { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); color: var(--ink); text-decoration: none; }
+.rk-liste a:hover { border-color: var(--k); }
+.rk-liste .kume-no { flex: 0 0 auto; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; font-family: var(--mono); font-weight: 700; color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); }
+.rk-metin { flex: 1; display: grid; gap: 0.15rem; }
+.rk-metin strong { font-size: 1rem; line-height: 1.35; }
+.rk-metin span { font-size: 0.86rem; color: var(--ink-soft); }
+.rk-liste .ok { color: var(--k); font-size: 1.1rem; }
+
+/* Proje sayfası: problem videodan önce, vurgulu kutu */
+.problem-kutu { margin: 1.6rem 0 0.4rem; padding: 1rem 1.3rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--bg-soft); }
+.problem-kutu h2 { margin: 0 0 0.35rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.problem-kutu p { margin: 0; font-size: 1.02rem; line-height: 1.6; }
+
+/* Telefon menüsü: kaydırılabildiği belli olsun (sağ kenarda solma; sona gelince kalkar) */
+@media (max-width: 900px) {
+  .site-header nav { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  .site-header nav.sonda { -webkit-mask-image: none; mask-image: none; }
+}
