@@ -19,6 +19,7 @@ interface Props {
 
 import '@fontsource-variable/plus-jakarta-sans';
 import { KUMELER, kumeAd, kumeSlug } from '../data/kumeler';
+import LogoIsaret from '../components/LogoIsaret.astro';
 const { lang, title, description, path, altPath, jsonLd, titleSuffix = true } = Astro.props;
 // Kendi görseli olmayan sayfalar (ana sayfa, Projeler, Hakkımda...) LinkedIn/WhatsApp'ta görselsiz kalmasın.
 // Görsel: public/img/og/site-<dil>.jpg (araclar yok; yeniden üretmek için docs/NASIL-CALISIR.md).
@@ -83,7 +84,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href={nav.home}><span class="brand-mark" aria-hidden="true">YD</span>{SITE.name}</a>
+        <a class="brand" href={nav.home}><LogoIsaret class="brand-isaret" size={38} /><span class="brand-yazi"><span class="brand-ad">{SITE.name}</span><span class="brand-slogan">{lang === 'tr' ? 'Sahadan zirveye' : 'From the field to the top'}</span></span></a>
         <nav aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
           <a href={nav.projects} aria-current={isActive(nav.projects) ? 'page' : undefined}>{t('nav.projects')}</a>
           <a href={nav.rota} aria-current={isActive(nav.rota) ? 'page' : undefined}>{t('nav.rota')}</a>
@@ -124,7 +125,10 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
       <div class="wrap">
         <div class="footer-grid">
           <div class="marka">
-            <a class="brand" href={nav.home}><span class="brand-mark" aria-hidden="true">YD</span>{SITE.name}</a>
+            <a class="logo-tam" href={nav.home} aria-label={SITE.name}>
+              <img class="tema-acik" src="/img/logo/logo-tam-acik.webp" width="400" height="352" alt={`${SITE.name} – ${lang === 'tr' ? 'Sahadan zirveye' : 'From the field to the top'}`} loading="lazy" />
+              <img class="tema-koyu" src="/img/logo/logo-tam-koyu.webp" width="400" height="352" alt="" aria-hidden="true" loading="lazy" />
+            </a>
             <p>{lang === 'tr' ? 'Depo ve operasyon sahasından gelen problemleri veri ve yazılımla çözen karar destek uygulamaları.' : 'Decision-support tools that solve warehouse and operations problems with data and software.'}</p>
           </div>
           <div>
