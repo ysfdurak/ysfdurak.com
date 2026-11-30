@@ -42,7 +42,10 @@ Seçenekler tartışıldı: (1) onaylı kayıt, (2) kayıt + sürüm kontrolü, 
 | İnternetsiz | "E-postayla bildir" (mailto) | Çalışmaz |
 
 - Uç noktalar ölçüm servisinde: `sunucu/olcum/src/kurulum.js`. Sürüm listesi: `sunucu/olcum/surumler.json` (yeni sürümde güncellenir; güvenlik düzeltmesiyse `"guvenlik": true`, yalnız geride kalan kurulumlara uyarı gösterilir).
-- Yönetim: `https://olcum.ysfdurak.com/yonetim` → "Kurum kurulumları" ve "Sürüm kontrolleri". İsteğe bağlı anlık haber: `KURULUM_HABER_URL` (ntfy). Haberde yalnız kurum adı, proje, sürüm gider.
+- Yönetim: `https://olcum.ysfdurak.com/yonetim` → "Kurum kurulumları" ve "Sürüm kontrolleri". İsteğe bağlı haber, iki kanal (`sunucu/olcum/src/haber.js`), birbirinden bağımsız: anlık telefon bildirimi için `KURULUM_HABER_URL` (ntfy); e-posta için Cloudflare Email Service REST API'si (`CF_HESAP_ID`, `CF_EPOSTA_ANAHTAR`, `KURULUM_EPOSTA_KIMDEN`, `KURULUM_EPOSTA_KIME`; dördü de doluysa açılır, Worker gerekmez). Haberde yalnız kurum adı, proje, sürüm gider; bir kanal hata verirse diğeri yine gider, bildirimi yapan kuruma hata dönmez. Açılan kanallar sunucu başlarken günlüğe yazılır ("kurulum haberi: ntfy, eposta").
+  - **Hangisi?** ntfy anında telefona düşer ama konu adını bilen herkes okuyabilir (konu adını uzun ve tahmin edilemez tut). E-posta kayıt kalır ve aranabilir; kurulumu (alan adı doğrulama, anahtar) biraz daha uzundur. İkisi birlikte de açılabilir.
+  - **Şöyle daha iyi olur:** Anahtarı yalnız "Email Sending: Edit" izniyle ve yalnız bu hesaba kısıtlı üret; DNS ya da Workers izni verme. Anahtar sızarsa yalnız e-posta gönderilebilir.
+  - **Burada bir test daha yapalım:** Değişkenleri girdikten sonra yönetim sayfasından değil, bir kurulum kitinden gerçek bir bildirim gönder (ör. İvme > Tanımlar > Kurulum ve sürüm); e-postanın geldiğini ve istenmeyen klasöre düşmediğini kontrol et.
 - Neden gizli telemetri yok: kurum BT'si fark eder, KVKK açısından açık rıza gerekir, güven bozulur. "Varsayılan hâlde dışarıya hiçbir şey göndermez" cümlesi BT onayını en hızlı alan cümledir.
 - Bildirim isteği uygulamanın **sunucusundan** gider (tarayıcıdan değil). Böylece tarayıcı CSP'si yalnız `'self'` kalır.
 
