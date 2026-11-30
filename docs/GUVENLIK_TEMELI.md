@@ -105,6 +105,8 @@ Kural: **"veri dışarı gitmez" sözü vermeyen her projede ortak ölçüm baş
 - Ekran adı ham adres değil, sabit bir ad olmalı (`#/e/F-03` → `e`); kimlik, kod, metin gönderilmez. İşlem adları sabit parçalardan (`islem:etiket_kapat`).
 - `sunucu/olcum/projeler.json`'a kayıt (adres, huni, ekran ve işlem adları); gizlilik sayfasında (TR/EN) ölçülen uygulamalar listesine ad.
 - Betik geç yüklenebilir: olaylar `window.olcumKuyruk` dizisine itilir, betik gelince gönderir.
+- Claude ve otomatik ziyaretler (30 Kasım 2026): ortak betik `navigator.webdriver` ya da tarayıcı kimliği (HeadlessChrome, Playwright, Claude, Anthropic, bot…) eşleşirse hiç göndermez; sunucu da `/v1/olay`'da aynı `OTOMASYON` kalıbıyla yok sayar. `?olcum=kapat` üst alan adına (`domain=ysfdurak.com`) `olcum_kapali=1` çerezi yazar; tek sefer bütün alt alanlarda geçerlidir. Ortak betiği kullanan yeni proje bunları kendiliğinden alır, ek iş yok.
+- **Kendi sunucu ölçümü olan proje** (Pusula gibi): ortak betik yerine kendi kaydını tutuyorsa aynı iki kuralı sunucuda uygular: `OTOMASYON` kalıbına uyan `User-Agent` ya da `olcum_kapali=1` çerezi gelen hesabı ölçme (örnek: `pusula-is-takip` → `server/analytics.js` `isAutomated`).
 - Tarama: `olcum-karar` (kapsam.json'da yok), `olcum-eksik` (yükleyici yok), `olcum-kimlik`, `olcum-kayit` (projeler.json'da yok), `olcum-soz` (söz veren projede ölçüm adresi: YÜKSEK).
 
 ## Yeni projede sıra
