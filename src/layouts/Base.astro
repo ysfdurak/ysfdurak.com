@@ -83,7 +83,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
     <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href={nav.home} aria-label={`${SITE.name} – ${lang === 'tr' ? 'Sahadan karara' : 'From the field to decisions'}`}><img class="brand-logo tema-acik" src="/img/logo/logo-yatay-acik.webp" width="205" height="50" alt="" /><img class="brand-logo tema-koyu" src="/img/logo/logo-yatay-koyu.webp" width="205" height="50" alt="" /></a>
+        <a class="brand" href={nav.home} aria-label={`${SITE.name} – ${lang === 'tr' ? 'Sahadan karara' : 'From the field to decisions'}`}><img class="brand-logo tema-acik" src={`/img/logo/logo-yatay-${lang === 'en' ? 'en-' : ''}acik.webp`} width={lang === 'en' ? 212 : 205} height="50" alt="" /><img class="brand-logo tema-koyu" src={`/img/logo/logo-yatay-${lang === 'en' ? 'en-' : ''}koyu.webp`} width={lang === 'en' ? 212 : 205} height="50" alt="" /></a>
         <nav aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
           <a href={nav.projects} aria-current={isActive(nav.projects) ? 'page' : undefined}>{t('nav.projects')}</a>
           <a href={nav.rota} aria-current={isActive(nav.rota) ? 'page' : undefined}>{t('nav.rota')}</a>
@@ -125,8 +125,8 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
         <div class="footer-grid">
           <div class="marka">
             <a class="logo-tam" href={nav.home} aria-label={SITE.name}>
-              <img class="tema-acik" src="/img/logo/logo-tam-acik.webp" width="400" height="352" alt={`${SITE.name} – ${lang === 'tr' ? 'Sahadan karara' : 'From the field to decisions'}`} loading="lazy" />
-              <img class="tema-koyu" src="/img/logo/logo-tam-koyu.webp" width="400" height="352" alt="" aria-hidden="true" loading="lazy" />
+              <img class="tema-acik" src={`/img/logo/logo-tam-${lang === 'en' ? 'en-' : ''}acik.webp`} width="400" height="352" alt={`${SITE.name} – ${lang === 'tr' ? 'Sahadan karara' : 'From the field to decisions'}`} loading="lazy" />
+              <img class="tema-koyu" src={`/img/logo/logo-tam-${lang === 'en' ? 'en-' : ''}koyu.webp`} width="400" height="352" alt="" aria-hidden="true" loading="lazy" />
             </a>
             <p>{lang === 'tr' ? 'Depo ve operasyon sahasından gelen problemleri veri ve yazılımla çözen karar destek uygulamaları.' : 'Decision-support tools that solve warehouse and operations problems with data and software.'}</p>
           </div>
