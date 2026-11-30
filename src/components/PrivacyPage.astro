@@ -11,7 +11,7 @@ const tr = lang === 'tr';
 const path = tr ? '/tr/gizlilik/' : '/en/privacy/';
 const alt = tr ? '/en/privacy/' : '/tr/gizlilik/';
 const email = SITE.email[lang];
-const updated = '20.11.2026';
+const updated = '30.11.2026';
 // Uygulama bazında özet: veri nerede durur, kim görür, ne zaman silinir. Bir uygulamanın veri akışı değişirse burayı da güncelle.
 const ozet: { app: string; url: string; where: [string, string]; who: [string, string]; del: [string, string] }[] = [
   { app: 'Pusula', url: 'https://pusula.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (demo alanı sana özel)', 'Only you (your own demo space)'], del: ['7 gün sonra', 'After 7 days'] },
@@ -19,8 +19,8 @@ const ozet: { app: string; url: string; where: [string, string]; who: [string, s
   { app: 'Aday Atölyesi', url: 'https://aday.ysfdurak.com/', where: ['Cloudflare (D1, R2); hazırlık kayıtların tarayıcında', 'Cloudflare (D1, R2); your preparation stays in your browser'], who: ['Yalnız sen (üç rol de tarayıcına özel alanda)', 'Only you (all three roles in a space tied to your browser)'], del: ['Her gece 03.00 (TSİ)', 'Every night at 03:00 (Turkey time)'] },
   { app: 'İvme', url: 'https://ivme.ysfdurak.com/', where: ['Cloudflare (D1)', 'Cloudflare (D1)'], who: ['Yalnız sen (tarayıcına özel alan)', 'Only you (a space tied to your browser)'], del: ['Her gece', 'Every night'] },
   { app: 'Diyalog Atölyesi', url: 'https://diyalog.ysfdurak.com/gizlilik.html', where: ['Sorular Anthropic (ABD); konuşma sunucu belleğinde', 'Questions go to Anthropic (US); conversation in server memory'], who: ['Yalnız sen; Anthropic işler', 'Only you; processed by Anthropic'], del: ['Sunucuda 45 dk; Anthropic\'te en geç 30 gün', '45 min on the server; within 30 days at Anthropic'] },
-  { app: 'Sırdaş, Duruş, İş Etüdü, İngilizce', url: '', where: ['Yalnız tarayıcında ya da bilgisayarında', 'Only in your browser or on your computer'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
-  { app: 'Kesit, Kıvılcım, Bütçe demosu', url: '', where: ['Yalnız tarayıcında (GitHub Pages üzerinden açılır)', 'Only in your browser (served from GitHub Pages)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
+  { app: 'Sırdaş, Duruş, Video İş Etüdü, Measure Sieve, ShiftFlow, Bütçe Sapması, Termin Olasılığı, Teşvik Laboratuvarı, Kıyas, Sorgu Haritası, Sentetik Veri Atölyesi, İngilizce Atölyesi', url: '', where: ['Yalnız tarayıcında ya da bilgisayarında (sayfa Cloudflare üzerinden açılır)', 'Only in your browser or on your computer (pages served via Cloudflare)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
+  { app: 'Kesit, Kıvılcım', url: '', where: ['Yalnız tarayıcında (GitHub Pages üzerinden açılır)', 'Only in your browser (served from GitHub Pages)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
 ];
 const L = tr ? 0 : 1;
 ---
@@ -52,6 +52,9 @@ const L = tr ? 0 : 1;
         <ul>
           <li>Ziyaret sayıları <strong>Cloudflare Web Analytics</strong> ile ölçülür. Çerez kullanılmaz, ziyaretçi kişi olarak tanınmaz; yalnızca sayfa, ülke, tarayıcı ve yönlendiren site gibi toplu bilgiler görülür.</li>
           <li>Site Cloudflare altyapısında yayınlanır; güvenlik ve hizmetin çalışması için Cloudflare IP adresi gibi teknik bilgileri işler.</li>
+          <li><strong>Dil:</strong> Ana adrese (ysfdurak.com) girdiğinizde tarayıcınızın dil ayarına bakılarak Türkçe ya da İngilizce sayfaya yönlendirilirsiniz. Bu bilgi kaydedilmez.</li>
+          <li><strong>Tema:</strong> Açık/koyu tema seçiminiz yalnızca tarayıcınızda saklanır (<code>tema</code>); sunucuya gönderilmez. Tarayıcı verisini silerek kaldırabilirsiniz.</li>
+          <li><strong>E-posta:</strong> {email} adresine yazdığınız e-postalar Cloudflare Email Routing ile Gmail (Google) hesabıma iletilir ve orada saklanır.</li>
         </ul>
 
         <h2>2. Tarayıcıda çalışan araçlar</h2>
@@ -109,10 +112,10 @@ const L = tr ? 0 : 1;
         <p>Pusula, Destek Merkezi, Diyalog Atölyesi ve ölçüm servisinin sunucusu Almanya'da (Contabo), yedekler Avrupa Birliği içinde (Cloudflare R2, AB bölgesi) tutulur. Bu nedenle veriler Türkiye dışına aktarılır. Yedekler 30 gün sonra silinir.</p>
 
         <h2>10. Paylaşım</h2>
-        <p>Veriler üçüncü kişilere satılmaz veya pazarlama amacıyla paylaşılmaz. Yalnızca hizmeti sağlayan altyapı sağlayıcıları (Cloudflare, Contabo, GitHub Pages, Google giriş hizmeti) ve Diyalog Atölyesi'nde Anthropic işleyebilir.</p>
+        <p>Veriler üçüncü kişilere satılmaz veya pazarlama amacıyla paylaşılmaz. Yalnızca hizmeti sağlayan altyapı sağlayıcıları (Cloudflare, Contabo, GitHub Pages, Google giriş hizmeti ve e-posta için Gmail) ve Diyalog Atölyesi'nde Anthropic işleyebilir.</p>
 
         <h2>11. Haklarınız</h2>
-        <p>6698 sayılı KVKK kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme ve işlenmesine itiraz etme haklarınız vardır. Talepleriniz için <a href={`mailto:${email}`}>{email}</a> adresine yazabilirsiniz; en geç 30 gün içinde yanıtlanır.</p>
+        <p>6698 sayılı KVKK kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme ve işlenmesine itiraz etme haklarınız vardır. Talepleriniz için <a href={`mailto:${email}`}>{email}</a> adresine yazabilirsiniz; en geç 30 gün içinde yanıtlanır. Yanıttan memnun kalmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
       </>
     ) : (
       <>
@@ -137,6 +140,9 @@ const L = tr ? 0 : 1;
         <ul>
           <li>Visits are measured with <strong>Cloudflare Web Analytics</strong>. No cookies are used and visitors are not identified; only aggregate data such as page, country, browser and referrer is visible.</li>
           <li>The site is served on Cloudflare, which processes technical data such as IP addresses for security and delivery.</li>
+          <li><strong>Language:</strong> When you open the main address (ysfdurak.com), your browser's language setting decides whether you are sent to the Turkish or English pages. It is not stored.</li>
+          <li><strong>Theme:</strong> Your light/dark theme choice is kept only in your browser (<code>tema</code>) and never sent to a server. Clearing browser data removes it.</li>
+          <li><strong>Email:</strong> Emails you send to {email} are forwarded by Cloudflare Email Routing to my Gmail (Google) account and kept there.</li>
         </ul>
 
         <h2>2. Browser-based tools</h2>
@@ -194,10 +200,10 @@ const L = tr ? 0 : 1;
         <p>The server for Pusula, Destek Merkezi, Diyalog Atölyesi and the measurement service is in Germany (Contabo); backups are kept in the European Union (Cloudflare R2, EU jurisdiction) and deleted after 30 days.</p>
 
         <h2>10. Sharing</h2>
-        <p>Data is not sold or shared for marketing. Only the infrastructure providers that deliver the service (Cloudflare, Contabo, GitHub Pages, Google sign-in) and, in Diyalog Atölyesi, Anthropic may process it.</p>
+        <p>Data is not sold or shared for marketing. Only the infrastructure providers that deliver the service (Cloudflare, Contabo, GitHub Pages, Google sign-in and Gmail for email) and, in Diyalog Atölyesi, Anthropic may process it.</p>
 
         <h2>11. Your rights</h2>
-        <p>You may request access to, correction or deletion of your data, or object to its processing, by writing to <a href={`mailto:${email}`}>{email}</a>. Requests are answered within 30 days.</p>
+        <p>You may request access to, correction or deletion of your data, or object to its processing, by writing to <a href={`mailto:${email}`}>{email}</a>. Requests are answered within 30 days. If you are not satisfied with the answer, you may complain to the Turkish Personal Data Protection Board (KVKK).</p>
       </>
     )}
   </article>
