@@ -12,7 +12,7 @@ export const UI = {
     'theme.auto': 'Tema: cihaza göre (değiştir)',
     'home.kicker': 'Operasyon · Veri · Karar destek',
     'home.lead':
-      'Ben Yusuf Durak. Depo operasyonunda ekip yönetiyorum; sahada karşılaştığım problemleri veri ve yazılımla çözen uygulamalara dönüştürüyorum. Canlı olan projeleri tarayıcıda hemen deneyebilirsiniz.',
+      'Ben Yusuf Durak. Depo operasyonlarında süreç ve sistem yalınlaştırma yöneticisi olarak çalışıyorum; sahada karşılaştığım problemleri veri ve yazılımla çözen uygulamalara dönüştürüyorum. Canlı olan projeleri tarayıcıda hemen deneyebilirsiniz.',
     'home.featured': 'Öne çıkan projeler',
     'home.categories': 'Tüm kategoriler',
     'home.cta': 'Tüm projeleri gör',
@@ -77,7 +77,7 @@ export const UI = {
     'theme.auto': 'Theme: system (change)',
     'home.kicker': 'Operations · Data · Decision support',
     'home.lead':
-      "I'm Yusuf Durak. I lead teams in warehouse operations and turn the problems I meet on the floor into tools built with data and software. Live projects can be tried right in your browser.",
+      "I'm Yusuf Durak. I work as a process and systems lean manager in warehouse operations and turn the problems I meet on the floor into tools built with data and software. Live projects can be tried right in your browser.",
     'home.featured': 'Featured projects',
     'home.categories': 'All categories',
     'home.cta': 'See all projects',
