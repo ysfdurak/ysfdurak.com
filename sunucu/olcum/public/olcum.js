@@ -17,6 +17,9 @@
  *   - Girilen içerik, ad, e-posta, IP saklanmaz. Yalnızca ekran/işlem adları, aktif süre, cihaz türü, dil ve geldiği site.
  *   - Tarayıcıda "Do Not Track" ya da "Global Privacy Control" açıksa hiçbir olay gönderilmez (geri bildirim yine çalışır).
  *   - Adrese ?olcum=kapat eklenirse o tarayıcıda ölçüm kapanır (kendi denemelerin sayılmasın diye); ?olcum=ac açar.
+ *     ysfdurak.com alanlarında tek sefer yeter: ayar üst alan adına çerezle yazılır, bütün alt alan adlarında geçerlidir.
+ *   - Otomatik tarayıcılar (Claude'un testleri, Playwright/Puppeteer/Selenium, başsız Chrome, Claude masaüstü uygulamasının
+ *     tarayıcısı, arama botları) ölçülmez: navigator.webdriver ya da tarayıcı kimliğiyle tanınır. Sunucu da aynı kuralı uygular.
  */
 (function () {
   'use strict';
@@ -50,15 +53,27 @@
   var depo = function (tur) { try { return window[tur]; } catch (e) { return null; } };
   var yerel = depo('localStorage'), oturumDepo = depo('sessionStorage');
   var oku = function (d, k) { try { return d && d.getItem(k); } catch (e) { return null; } };
+  // Ortak kapatma: ysfdurak.com'un herhangi bir adresinde ?olcum=kapat bir kez açılınca bütün alt alan adlarında
+  // (ivme., diyalog., emanet. ...) ölçüm kapanır. localStorage her alan adına ayrı olduğu için üst alan adına çerez yazılır.
+  // Çerez yalnız "1" taşır; sunucuya kimlik ya da başka bilgi götürmez (Pusula aynı çerezi sunucuda okur).
+  var ustAlan = /(^|\.)ysfdurak\.com$/.test(location.hostname) ? '; domain=ysfdurak.com' : '';
+  var ortakKapali = function () { try { return /(?:^|;\s*)olcum_kapali=1(?:;|$)/.test(document.cookie); } catch (e) { return false; } };
+  var ortakKapat = function (k) {
+    try { document.cookie = 'olcum_kapali=' + (k ? '1; max-age=157680000' : '; max-age=0') + '; path=/' + ustAlan + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) { /* çerez kapalı */ }
+  };
   var yaz = function (d, k, v) { try { d && (v == null ? d.removeItem(k) : d.setItem(k, v)); } catch (e) {} };
   function kimlikleriSil() { yaz(yerel, 'olcum_z', null); yaz(oturumDepo, 'olcum_o', null); yaz(oturumDepo, 'olcum_sh', null); }
   try {
     var q = new URLSearchParams(location.search).get('olcum');
-    if (q === 'kapat') { yaz(yerel, 'olcum_kapali', '1'); kimlikleriSil(); }
-    if (q === 'ac') yaz(yerel, 'olcum_kapali', null);
+    if (q === 'kapat') { yaz(yerel, 'olcum_kapali', '1'); ortakKapat(true); kimlikleriSil(); }
+    if (q === 'ac') { yaz(yerel, 'olcum_kapali', null); ortakKapat(false); }
   } catch (e) {}
+  // Otomatik ziyaret: sunucudaki OTOMASYON kalıbıyla aynı (src/uygulama.js). Bu ziyaretlerde kimlik oluşmaz, olay gitmez.
+  var otomatik = (function () {
+    try { return navigator.webdriver === true || /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider/i.test(navigator.userAgent || ''); } catch (e) { return false; }
+  })();
   var izin = function () {
-    return oku(yerel, 'olcum_kapali') !== '1' && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
+    return !otomatik && oku(yerel, 'olcum_kapali') !== '1' && !ortakKapali() && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
   };
 
   // --- Kimlikler: ziyaretçi (kalıcı, rastgele) ve oturum (sekme, 30 dk hareketsizlikte yenilenir) ---
@@ -337,12 +352,12 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 2,
+    surum: 3,
     ekran: ekran,
     olay: olay,
     geriBildirimAc: function (e) { ac(e); },
-    kapat: function () { yaz(yerel, 'olcum_kapali', '1'); kuyruk.length = 0; kimlikleriSil(); ziyaretci = oturum = null; },
-    ac: function () { yaz(yerel, 'olcum_kapali', null); },
+    kapat: function () { yaz(yerel, 'olcum_kapali', '1'); ortakKapat(true); kuyruk.length = 0; kimlikleriSil(); ziyaretci = oturum = null; },
+    ac: function () { yaz(yerel, 'olcum_kapali', null); ortakKapat(false); },
   };
   var bekleyen = window.olcumKuyruk || [];
   window.olcumKuyruk = { push: function (c) { var f = window.olcum[c[0]]; f && f.apply(null, c.slice(1)); } };
