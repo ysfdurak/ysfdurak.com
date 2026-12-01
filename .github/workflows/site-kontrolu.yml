@@ -18,6 +18,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Proje durum kartları (aşama, son doğrulama ≤120 gün, kanıt, bilinen sınır)
+        run: node scripts/durum-kontrolu.mjs
       - name: Derle
         run: npm run build
       - name: İç bağlantılar

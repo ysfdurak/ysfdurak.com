@@ -606,3 +606,13 @@ dialog.ara-pencere[open] { display: flex; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .tema-acik { display: none !important; } :root:not([data-theme='light']) .tema-koyu { display: block !important; } }
 :root[data-theme='dark'] .tema-acik { display: none !important; }
 :root[data-theme='dark'] .tema-koyu { display: block !important; }
+
+/* Durum kartı (GH-037) */
+.durum-kutu { margin: 1.2rem 0 0.4rem; padding: 0.9rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); }
+.durum-kutu h2 { margin: 0 0 0.5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.durum-kutu dl { margin: 0; display: grid; gap: 0.35rem; }
+.durum-kutu dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.6rem; }
+.durum-kutu dt { font-weight: 600; }
+.durum-kutu dd { margin: 0; line-height: 1.55; }
+@media (max-width: 560px) { .durum-kutu dl > div { grid-template-columns: 1fr; gap: 0.1rem; } }
+.card-durum { font-size: 0.8rem; opacity: 0.85; margin: 0.2rem 0 0; }
