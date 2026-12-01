@@ -3,6 +3,7 @@
 import { CATEGORIES, ENV_LABEL, HOSTING_LABEL, PLATFORM, hasFieldResult, projectName, projectPath, tryHref, type Lang, type Project } from '../data/projects';
 import { kumeBul } from '../data/kumeler';
 import { useT } from '../i18n/ui';
+import { durumBul, tarihYaz } from '../data/durum';
 
 interface Props {
   project: Project;
@@ -13,6 +14,7 @@ interface Props {
 const { project: p, lang } = Astro.props;
 const t = useT(lang);
 const kume = kumeBul(p.category);
+const durum = durumBul(p.slug);
 ---
 
 <article class="card project-card" data-cat={p.category} data-platform={PLATFORM[p.hosting].join(' ')} data-featured={p.featured ? '1' : undefined} data-renk={kume.renk}>
@@ -27,6 +29,7 @@ const kume = kumeBul(p.category);
   <h3><a href={projectPath(p, lang)}>{projectName(p, lang)}</a></h3>
   <p class="tanim">{p[lang].tagline}</p>
   <p class="card-env">{ENV_LABEL[p.env][lang]}</p>
+  {durum && <p class="card-durum">{lang === 'tr' ? 'Son doğrulama' : 'Last verified'}: <time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time></p>}
   <p class="card-actions">
     <a class="card-link" href={projectPath(p, lang)}>{t('project.how')} →</a>
     {p.url && <a class="card-link try" href={tryHref(p, lang)}>{t('project.try')} ↗</a>}
