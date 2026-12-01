@@ -77,7 +77,7 @@ export const UI = {
     'theme.auto': 'Theme: system (change)',
     'home.kicker': 'Operations · Data · Decision support',
     'home.lead':
-      "I'm Yusuf Durak. I work as a lean process and systems manager in warehouse operations and turn the problems I meet on the floor into tools built with data and software. Live projects can be tried right in your browser.",
+      "I'm Yusuf Durak. I work as a Process and System Leaning Executive in warehouse operations and turn the problems I meet on the floor into tools built with data and software. Live projects can be tried right in your browser.",
     'home.featured': 'Featured projects',
     'home.categories': 'All categories',
     'home.cta': 'See all projects',
