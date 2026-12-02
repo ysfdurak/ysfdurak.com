@@ -1234,8 +1234,8 @@ export const PROJECTS: Project[] = [
       w: 1080,
       h: 1920,
       caption: {
-        tr: '28 saniyede Sorgu Haritası: Uzun bir SQL sorgusunu çalıştırmadan okuyup tabloların nasıl bağlandığını, her sütunun nereden geldiğini ve satır kaybettirebilecek kalıpları gösteren araç.',
-        en: 'Query Map in 28 seconds: A tool that reads a long SQL query without running it and shows how the tables connect, where each column comes from and the patterns that may lose rows.',
+        tr: '28 saniyede Sorgu Haritası: SQL\'den Power BI raporuna. Sorgunun haritası, satır kaybettiren kalıplar, klasör taraması, bir değişikliğin hangi dosya, ölçü ve görseli etkileyeceği ve .pbix modelindeki kullanılmayan ölçüler.',
+        en: 'Query Map in 28 seconds: from SQL to the Power BI report. The query map, patterns that drop rows, folder scan, which files, measures and visuals a change affects, and unused measures in a .pbix model.',
       },
       loop: {
         src: '/video/sorgu-haritasi-dongu-tr.mp4',
@@ -1245,8 +1245,8 @@ export const PROJECTS: Project[] = [
         w: 1280,
         h: 720,
         alt: {
-          tr: 'Sorgu Haritası kısa döngü: harita, sütun kökeni ve riskler',
-          en: 'Query Map short loop: map, column lineage and risks',
+          tr: 'Sorgu Haritası kısa döngü: sorgu haritası, değişiklik etkisi ve akış haritası, Power BI kullanılmayan ölçüleri',
+          en: 'Query Map short loop: query map, change impact and flow map, Power BI unused measures',
         },
       },
     },
@@ -1254,6 +1254,8 @@ export const PROJECTS: Project[] = [
       { src: '/img/sorgu-haritasi/harita.webp', srcEn: '/img/sorgu-haritasi/harita-en.webp', w: 1440, h: 900, alt: { tr: 'Harita: 6 kaynak tablo, 4 CTE ve sonuç; kenarlarda join türü, kutularda bulgu sayısı', en: 'Map: 6 source tables, 4 CTEs and the result; join types on the edges, finding counts on the boxes' } },
       { src: '/img/sorgu-haritasi/koken.webp', srcEn: '/img/sorgu-haritasi/koken-en.webp', w: 1440, h: 900, alt: { tr: 'Sütun kökeni: her çıktı sütununun kaynak sütunlara kadar adım adım zinciri', en: 'Column lineage: each output column traced step by step back to its source columns' } },
       { src: '/img/sorgu-haritasi/riskler.webp', srcEn: '/img/sorgu-haritasi/riskler-en.webp', w: 1440, h: 900, alt: { tr: 'Riskler: WHERE yüzünden INNER JOIN’e dönen LEFT JOIN, NOLOCK, YEAR() ile indeks kullanamayan filtre; her bulguda neden ve öneri', en: 'Risks: a LEFT JOIN turned into an INNER JOIN by WHERE, NOLOCK and a YEAR() filter that cannot use an index; each finding with a reason and a suggestion' } },
+      { src: '/img/sorgu-haritasi/akis.webp', srcEn: '/img/sorgu-haritasi/akis-en.webp', w: 1440, h: 900, alt: { tr: 'Değişiklik etkisi: rapor.v_verimlilik değişirse yazan ve okuyan dosyalar, akış haritası, etkilenen Power BI ölçüleri ve rapor görselleri', en: 'Change impact: if rapor.v_verimlilik changes, the files that write and read it, the flow map, and the affected Power BI measures and report visuals' } },
+      { src: '/img/sorgu-haritasi/powerbi.webp', srcEn: '/img/sorgu-haritasi/powerbi-en.webp', w: 1440, h: 900, alt: { tr: 'Power BI: kullanılmayan ölçüler (zincir etiketiyle), Measure Sieve bağlantısı ve bir ölçünün etkilediği görseller', en: 'Power BI: unused measures (with the chain label), the Measure Sieve link and the visuals a measure affects' } },
     ],
     demo: {
       tr: 'Hesap gerekmez, sorgu bilgisayarından çıkmaz. Sayfa devralınmış örnek bir depo performans sorgusuyla açılır: haritada tabloların nasıl bağlandığını, Sütun kökeni’nde her sütunun nereden geldiğini, Riskler’de satır kaybettirebilecek kalıpları gör. Kendi sorgunu yapıştırabilir ya da .sql dosyası seçebilirsin; veritabanına bağlanılmaz.',
