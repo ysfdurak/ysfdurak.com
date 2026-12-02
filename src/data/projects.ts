@@ -1264,10 +1264,11 @@ export const PROJECTS: Project[] = [
       problem:
         'Devralınan rapor sorguları yüzlerce satırdır: iç içe CTE’ler, alt sorgular, takma adlar. “Bu sayı nereden geliyor?” ya da “bu sütunu değiştirirsem ne bozulur?” sorusunun cevabı için sorgu baştan sona okunur. Satırları sessizce kaybettiren hatalar da (WHERE yüzünden INNER’a dönen LEFT JOIN, NULL dönen NOT IN) sorgu çalıştığı ve bir sonuç verdiği için çoğu zaman fark edilmez.',
       solution: [
-        'Altı diyalekt: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite; diyalekt kendiliğinden tahmin edilir',
+        'Yedi diyalekt: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, SQLite; diyalekt kendiliğinden tahmin edilir; dbt modelleri de okunur',
         'Harita: kaynak tablolar → CTE ve alt sorgular → sonuç; kenarda join türü, bir kutuya dokununca SQL’deki yeri açılır; telefonda liste görünümü',
         'Sütun kökeni iki yönlü: bir çıktının kaynak sütunlara kadar zinciri ve bir kaynak sütun değişirse etkilenen çıktılar',
-        '23 risk kuralı: koşulsuz join, INNER’a dönen LEFT JOIN, NULL dönen NOT IN, GROUP BY eksiği, kullanılmayan join ve CTE, indeks kullanamayan filtre, WHERE’siz UPDATE/DELETE…; her birinde neden ve öneri',
+        '38 risk kuralı: koşulsuz join, INNER’a dönen LEFT JOIN, NULL dönen NOT IN, toplamı çoğaltan bire-çok join, sıfıra bölme, WHERE’siz UPDATE/DELETE…; her birinde neden ve öneri, güvenli olanlarda düzeltilmiş SQL, dokuzunda sorunu veride gösterecek kontrol sorgusu',
+        'Proje taraması: bir klasördeki SQL dosyaları, Power BI (.tmdl), SSIS (.dtsx) ve SSRS (.rdl) birlikte okunur; bir tablo ya da sütun değişirse hangi rapor etkilenir, aynı metrik nerede farklı hesaplanıyor; Excel rapor ve CI kalite kapısı',
         'Hataya dayanıklı: tanımadığı parçayı atlar, “okunamayan parçalar” listesine yazar, kalanı gösterir; prosedür gövdesindeki sorgular tek tek okunur',
         'İsteğe bağlı şema (CREATE TABLE ya da INFORMATION_SCHEMA çıktısı) ile SELECT * ve tablo adı yazılmamış sütunlar da çözülür',
         'Markdown belge ve SVG harita çıktısı; aynı çekirdek yerel bir MCP sunucusu olarak da çalışır',
@@ -1279,10 +1280,11 @@ export const PROJECTS: Project[] = [
       problem:
         'Inherited report queries run to hundreds of lines: nested CTEs, subqueries, aliases. To answer “where does this number come from?” or “what breaks if I change this column?” the query is read from top to bottom. Errors that silently lose rows (a LEFT JOIN turned into an INNER JOIN by WHERE, a NOT IN that returns nothing because of NULL) often go unnoticed because the query runs and returns a result.',
       solution: [
-        'Six dialects: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite; the dialect is guessed automatically',
+        'Seven dialects: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, SQLite; the dialect is guessed automatically; dbt models are read too',
         'Map: source tables → CTEs and subqueries → result; join types on the edges, tap a box to open its place in the SQL; a list view on phones',
         'Column lineage both ways: an output traced back to its source columns, and the outputs affected if a source column changes',
-        '23 risk rules: unconditional joins, a LEFT JOIN turned INNER, NOT IN returning nothing because of NULL, missing GROUP BY, unused joins and CTEs, filters that cannot use an index, UPDATE/DELETE without WHERE…; each with a reason and a suggestion',
+        '38 risk rules: unconditional joins, a LEFT JOIN turned INNER, NOT IN returning nothing because of NULL, one-to-many joins that double-count totals, division by zero, UPDATE/DELETE without WHERE…; each with a reason and a suggestion, a rewritten SQL where it is safe, and in nine of them a check query that shows the problem in the data',
+        'Project scan: SQL files in a folder are read together with Power BI (.tmdl), SSIS (.dtsx) and SSRS (.rdl); which report is affected if a table or column changes, where the same metric is calculated differently; Excel report and a CI quality gate',
         'Fault tolerant: parts it does not recognise are skipped and listed as “parts that could not be read”, the rest is shown; queries inside procedure bodies are read one by one',
         'With an optional schema (CREATE TABLE or INFORMATION_SCHEMA output), SELECT * and columns without a table prefix are resolved too',
         'Markdown document and SVG map output; the same core also runs as a local MCP server',
