@@ -1,4 +1,4 @@
-// node --test sablonlar/kurum-paketi/test/
+// node --test sablonlar/kurum-paketi/test/paket.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { csv, hucre } from '../node/csv.js';
