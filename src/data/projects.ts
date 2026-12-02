@@ -1224,6 +1224,21 @@ export const PROJECTS: Project[] = [
     langParam: true,
     repo: GH + 'sorgu-haritasi',
     tech: ['JavaScript', 'SQL ayrıştırıcı', 'SVG', 'Web Worker', 'MCP', 'Node.js'],
+    caseStudy: {
+      tr: { results: [
+        { value: '103/103', label: 'TPC-DS sorgusunda tablo soyu bağımsız bir ayrıştırıcıyla (sqlglot) aynı' },
+        { value: '12/12', label: 'Power BI dosyasında kullanılmayan ölçü ve sütun listesi Measure Sieve ile aynı (Microsoft\'un 7 .pbix örneği dahil)' },
+        { value: '395', label: 'herkese açık gerçek SQL dosyası (7.336 ifade) çökmeden okundu' },
+        { value: '90', label: 'otomatik test her gönderimde; biri kırılırsa yayın durur' },
+      ] },
+      en: { results: [
+        { value: '103/103', label: 'TPC-DS queries with table lineage identical to an independent parser (sqlglot)' },
+        { value: '12/12', label: 'Power BI files with the same unused measure and column list as Measure Sieve (Microsoft\'s 7 .pbix samples included)' },
+        { value: '395', label: 'public real-world SQL files (7,336 statements) read without a crash' },
+        { value: '90', label: 'automated tests on every push; if one breaks, the release stops' },
+      ] },
+    },
+    method: { tr: '/tr/projeler/sorgu-haritasi/yontem-ve-gizlilik/', en: '/en/projects/sorgu-haritasi/method-and-privacy/' },
     og: '/img/sorgu-haritasi/og.jpg',
     ogEn: '/img/sorgu-haritasi/og-en.jpg',
     video: {
@@ -1258,8 +1273,8 @@ export const PROJECTS: Project[] = [
       { src: '/img/sorgu-haritasi/powerbi.webp', srcEn: '/img/sorgu-haritasi/powerbi-en.webp', w: 1440, h: 900, alt: { tr: 'Power BI: kullanılmayan ölçüler (zincir etiketiyle), Measure Sieve bağlantısı ve bir ölçünün etkilediği görseller', en: 'Power BI: unused measures (with the chain label), the Measure Sieve link and the visuals a measure affects' } },
     ],
     demo: {
-      tr: 'Hesap gerekmez, sorgu bilgisayarından çıkmaz. Sayfa devralınmış örnek bir depo performans sorgusuyla açılır: haritada tabloların nasıl bağlandığını, Sütun kökeni’nde her sütunun nereden geldiğini, Riskler’de satır kaybettirebilecek kalıpları gör. Kendi sorgunu yapıştırabilir ya da .sql dosyası seçebilirsin; veritabanına bağlanılmaz.',
-      en: 'No account, and your query never leaves your computer. The page opens with an inherited sample warehouse performance query: see how the tables connect on the map, where each column comes from under Column lineage and the patterns that may lose rows under Risks. You can paste your own query or choose a .sql file; nothing connects to a database.',
+      tr: 'Hesap gerekmez, sorgu bilgisayarından çıkmaz. Sayfa devralınmış örnek bir depo performans sorgusuyla açılır: haritada tabloların nasıl bağlandığını, Sütun kökeni’nde her sütunun nereden geldiğini, Riskler’de satır kaybettirebilecek kalıpları gör. Kendi sorgunu yapıştırabilir, .sql ya da .pbix dosyası seçebilir veya “Klasör tara” ile bütün bir klasörü (SQL, dbt, Power BI) verebilirsin; veritabanına bağlanılmaz.',
+      en: 'No account, and your query never leaves your computer. The page opens with an inherited sample warehouse performance query: see how the tables connect on the map, where each column comes from under Column lineage and the patterns that may lose rows under Risks. You can paste your own query, choose a .sql or .pbix file, or give a whole folder (SQL, dbt, Power BI) with “Scan a folder”; nothing connects to a database.',
     },
     tr: {
       tagline: 'Uzun bir SQL sorgusunu çalıştırmadan okuyup tabloların nasıl bağlandığını, her sütunun nereden geldiğini ve satır kaybettirebilecek kalıpları gösteren araç.',
