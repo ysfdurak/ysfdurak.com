@@ -1,0 +1,152 @@
+---
+// Sorgu Haritası: yöntem, gizlilik ve doğrulama sayfası (TR/EN).
+// Sayılar depodaki docs/DESTEK_MATRISI.md, docs/DENETIM.md ve DURUM.md ile aynı tutulmalı (0.7.0, 2 Aralık 2026).
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const path = tr ? '/tr/projeler/sorgu-haritasi/yontem-ve-gizlilik/' : '/en/projects/sorgu-haritasi/method-and-privacy/';
+const alt = tr ? '/en/projects/sorgu-haritasi/method-and-privacy/' : '/tr/projeler/sorgu-haritasi/yontem-ve-gizlilik/';
+const project = tr ? '/tr/projeler/sorgu-haritasi/' : '/en/projects/sorgu-haritasi/';
+const app = `https://sorgu-haritasi.ysfdurak.com/?lang=${lang}`;
+const repo = 'https://github.com/ysfdurak/sorgu-haritasi';
+const matrix = `${repo}/blob/main/docs/DESTEK_MATRISI.md`;
+const audit = `${repo}/blob/main/docs/DENETIM.md`;
+const ortak = `${repo}/blob/main/web/js/ortak/KAYNAK.json`;
+const sieve = tr ? '/tr/projeler/measure-sieve/' : '/en/projects/measure-sieve/';
+---
+<Base lang={lang}
+  title={tr ? 'Sorgu Haritası: yöntem, gizlilik ve doğrulama' : 'Query Map: method, privacy and validation'}
+  description={tr
+    ? 'Sorgu Haritası SQL ve Power BI dosyalarınızı hiçbir yere göndermez. Nasıl okuduğu, neye "kullanılmıyor" dediği ve bağımsız araçlarla nasıl sınandığı; kendiniz kontrol edin.'
+    : 'Query Map never sends your SQL or Power BI files anywhere. How it reads them, what it calls "unused" and how it was checked against independent tools — verify it yourself.'}
+  path={path} altPath={alt}>
+  <article class="wrap prose guide">
+    <p class="crumb"><a href={project}>{tr ? '← Sorgu Haritası' : '← Query Map'}</a></p>
+    {tr ? (
+      <>
+        <h1>Yöntem, gizlilik ve doğrulama</h1>
+        <p class="lead">Bu sayfa üç soruyu cevaplıyor: Sorgularınız ve Power BI dosyalarınız nerede kalıyor? Araç onları nasıl okuyor? Sonuçlarına ne kadar güvenebilirsiniz? Hepsini aşağıdaki adımlarla kendiniz de doğrulayabilirsiniz.</p>
+
+        <h2>Dosyalarınız cihazınızdan çıkmaz</h2>
+        <ul>
+          <li><strong>Sunucu yok:</strong> Sorgu, klasör ve .pbix dosyası tarayıcının içinde okunur; hiçbir sunucuya, yapay zekâ servisine ya da bana gönderilmez.</li>
+          <li><strong>Veritabanına bağlanılmaz:</strong> Hiçbir sorgu çalıştırılmaz; yalnız metin okunur. "Şema sorgusunu kopyala" ile verilen sorgu yalnız okur, hiçbir şeyi değiştirmez; onu siz çalıştırıp sonucu yapıştırırsınız.</li>
+          <li><strong>Tarayıcı kilidi:</strong> Sayfanın güvenlik politikası (<code>connect-src 'self'</code>) uygulamanın kendi adresi dışındaki her bağlantıyı engeller.</li>
+          <li><strong>Aynı söz her yerde:</strong> VS Code eklentisi, Claude bağlantısı (MCP) ve komut satırı da bilgisayarınızda çalışır, ağa çıkmaz.</li>
+        </ul>
+
+        <h2>Kendiniz kontrol edin</h2>
+        <ol>
+          <li><strong>Ağ sekmesine bakın:</strong> <a href={app}>Uygulamayı</a> açın, F12 ile geliştirici araçlarında <em>Network</em> (Ağ) sekmesine geçin. Bir sorgu yapıştırın ya da bir klasör tarayın. Listede yalnız uygulamanın kendi dosyaları görünür; sorgunuzu taşıyan bir istek yoktur.</li>
+          <li><strong>Kaynak koda bakın:</strong> Kodun tamamı <a href={repo}>GitHub'da açık</a>.</li>
+        </ol>
+
+        <h2>Nasıl okuyor?</h2>
+        <ul>
+          <li><strong>Hataya dayanıklı okuyucu:</strong> Hazır SQL ayrıştırıcıları tanımadıkları tek bir sözdiziminde bütün sorgu için hata verir. Sorgu Haritası tanımadığı parçayı atlar, "okunamayan parçalar" listesine yazar ve kalanı gösterir.</li>
+          <li><strong>Kurallar veriyi görmez:</strong> Bu yüzden bulgular "olabilir" diye yazılır. Dokuz kuralda sorunu kendi verinizde gösterecek bir kontrol sorgusu verilir.</li>
+          <li><strong>Şema yoksa tahmin yok:</strong> <code>SELECT *</code> ve sahibi belirsiz sütunlar uydurulmaz, "belirsiz" diye işaretlenir.</li>
+          <li><strong>Power BI:</strong> Model (.pbix, .pbit, PBIP), ölçüler ve rapor görselleri okunur; Power BI sütunu besleyen SQL sütununa bağlanır. Böylece "bu tablo değişirse hangi ölçü ve görsel etkilenir?" sorusu tek zincirde cevaplanır.</li>
+        </ul>
+
+        <h3>"Kullanılmıyor" ne demek?</h3>
+        <p>Bir ölçü ya da sütun şunların hiçbirinde geçmiyorsa kullanılmıyor sayılır: rapor görseli, filtre, başka bir ölçü, ilişki, sıralama sütunu, hiyerarşi düzeyi, tablo anahtarı, biçim dizesi ya da KPI ifadesi. Yalnız kullanılmayan başka ölçülerin kullandığı ölçü "zincir" diye ayrılır. Bu karar kardeş araç <a href={sieve}>Measure Sieve</a> ile ortaktır: iki araç aynı kodu kullanır (<a href={ortak}>kaynak ve parmak izi</a>), bu yüzden aynı dosyada aynı listeyi verir. Silmeden önce, bu modeli kullanan başka rapor olmadığını kontrol edin.</p>
+
+        <h2>Doğrulama</h2>
+        <p>Araç yalnız kendi testleriyle değil, bağımsız kaynaklarla da sınandı:</p>
+        <div class="table-wrap" role="region" aria-label="Doğrulama özeti" tabindex="0"><table>
+          <thead><tr><th>Ne</th><th>Neyle</th><th>Sonuç</th></tr></thead>
+          <tbody>
+            <tr><td>Tablo düzeyi soy</td><td>103 TPC-DS sorgusu, bağımsız bir SQL ayrıştırıcısıyla (sqlglot) karşılaştırma</td><td><strong>103/103 aynı</strong></td></tr>
+            <tr><td>Gerçek iş SQL'i</td><td>Herkese açık 395 dosya, 7.336 ifade (Microsoft WideWorldImporters ve AdventureWorks, pagila, sakila, Oracle örnek şemaları…)</td><td>Çökme yok</td></tr>
+            <tr><td>Databricks</td><td>82 resmi örnek defter dosyası</td><td>Okunamayan parça 156 → 5</td></tr>
+            <tr><td>Power BI kullanılmayanlar</td><td>12 dosya, 5 biçim (PBIP, PBIR, .pbit ve Microsoft'un 7 .pbix örneği), Measure Sieve ile karşılaştırma</td><td><strong>12/12 aynı liste</strong></td></tr>
+            <tr><td>Aynı rapor, farklı biçim</td><td>Aynı Power BI raporu 4 biçimde</td><td>Aynı model</td></tr>
+            <tr><td>Erişilebilirlik</td><td>axe taraması, telefon (390 px) ve masaüstü (1280 px)</td><td>0 ihlal</td></tr>
+          </tbody>
+        </table></div>
+        <p>Her kod gönderiminde 90 otomatik test çalışır; biri kırılırsa yayın durur. Ayrıntılar: <a href={matrix}>destek matrisi</a>.</p>
+
+        <h3>Doğrulamanın bulduğu hatalar</h3>
+        <p>Bağımsız karşılaştırmanın amacı hata bulmaktır; bulunanlar açıkça kayıtlıdır (<a href={audit}>denetim kaydı</a>):</p>
+        <ul>
+          <li><strong>Türkçe büyük İ:</strong> <code>İSİM</code> ile <code>isim</code> aynı sütun sayılmıyordu; <code>dbo.SİPARİŞ</code> ile <code>dbo.Sipariş</code> iki ayrı tablo görünüyordu. Düzeltildi.</li>
+          <li><strong>Betik döngüleri:</strong> sqlglot karşılaştırması, BigQuery, Snowflake ve Databricks'te <code>FOR … DO</code> döngüsünün okuduğu tablonun kaybolduğunu gösterdi. Düzeltildi.</li>
+          <li><strong>İki araç birbirini düzeltti:</strong> Sorgu Haritası ile Measure Sieve aynı Power BI dosyalarında çalıştırıldığında farklı sayılar verdi. Dosyaya bakınca bazı farklarda biri, bazılarında öteki haklı çıktı: alt klasördeki rapor sayfaları, hiyerarşi düzeyleri ve tablo anahtarları. Hatalar düzeltildi ve karar tek bir koda indirildi; artık iki araç ayrışamaz.</li>
+        </ul>
+
+        <h2>Bilinen sınırlar</h2>
+        <ul>
+          <li>Değişkenle kurulan dinamik SQL'in ve çağrılan yordamın içi okunmaz; araç bunu "okunmadı" diye bildirir.</li>
+          <li>Korumalı (hassasiyet etiketli) ya da bozuk .pbix dosyasının modeli okunmaz; rapor görselleri okunur.</li>
+          <li>Gerçek BigQuery, Snowflake ve Databricks sunucularında değil, bu diyalektlerdeki gerçek SQL dosyalarıyla sınandı.</li>
+          <li>Kurallar veriyi görmediği için kesin hüküm vermez; bulgu "bakılması gereken yer"dir.</li>
+        </ul>
+      </>
+    ) : (
+      <>
+        <h1>Method, privacy and validation</h1>
+        <p class="lead">This page answers three questions: where do your queries and Power BI files stay? How does the tool read them? How far can you trust its results? You can verify all of it yourself with the steps below.</p>
+
+        <h2>Your files never leave your device</h2>
+        <ul>
+          <li><strong>No server:</strong> Queries, folders and .pbix files are read inside the browser; nothing is sent to a server, an AI service or to me.</li>
+          <li><strong>No database connection:</strong> No query is ever run; only text is read. The query behind "Copy the schema query" only reads and changes nothing; you run it yourself and paste the result.</li>
+          <li><strong>Browser lock:</strong> The page's security policy (<code>connect-src 'self'</code>) blocks every connection except to the app's own address.</li>
+          <li><strong>The same promise everywhere:</strong> The VS Code extension, the Claude connection (MCP) and the command line also run on your computer and never go online.</li>
+        </ul>
+
+        <h2>Check it yourself</h2>
+        <ol>
+          <li><strong>Watch the network tab:</strong> Open <a href={app}>the app</a>, press F12 and switch to the <em>Network</em> tab. Paste a query or scan a folder. Only the app's own files appear; no request carries your query.</li>
+          <li><strong>Read the source:</strong> All the code is <a href={repo}>open on GitHub</a>.</li>
+        </ol>
+
+        <h2>How it reads</h2>
+        <ul>
+          <li><strong>A fault-tolerant reader:</strong> Ready-made SQL parsers fail on the whole query at a single syntax they do not know. Query Map skips the part it does not recognise, lists it under "parts that could not be read" and shows the rest.</li>
+          <li><strong>The rules never see the data:</strong> so findings are written as "may". Nine rules come with a check query that shows the problem in your own data.</li>
+          <li><strong>No guessing without a schema:</strong> <code>SELECT *</code> and columns with an unclear owner are not invented; they are marked "ambiguous".</li>
+          <li><strong>Power BI:</strong> The model (.pbix, .pbit, PBIP), measures and report visuals are read, and each Power BI column is linked to the SQL column that feeds it. "If this table changes, which measures and visuals are affected?" is answered in one chain.</li>
+        </ul>
+
+        <h3>What does "unused" mean?</h3>
+        <p>A measure or column counts as unused if it appears in none of these: a report visual, a filter, another measure, a relationship, a sort-by column, a hierarchy level, a table key, a format string or a KPI expression. A measure used only by other unused measures is marked "chain". This decision is shared with the sister tool <a href={sieve}>Measure Sieve</a>: both tools run the same code (<a href={ortak}>source and fingerprint</a>), so they give the same list for the same file. Before deleting, check that no other report uses the model.</p>
+
+        <h2>Validation</h2>
+        <p>The tool was checked not only by its own tests but against independent sources:</p>
+        <div class="table-wrap" role="region" aria-label="Validation summary" tabindex="0"><table>
+          <thead><tr><th>What</th><th>Against</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Table-level lineage</td><td>103 TPC-DS queries compared with an independent SQL parser (sqlglot)</td><td><strong>103/103 identical</strong></td></tr>
+            <tr><td>Real business SQL</td><td>395 public files, 7,336 statements (Microsoft WideWorldImporters and AdventureWorks, pagila, sakila, Oracle sample schemas…)</td><td>No crashes</td></tr>
+            <tr><td>Databricks</td><td>82 official sample notebook files</td><td>Unreadable parts 156 → 5</td></tr>
+            <tr><td>Power BI unused items</td><td>12 files in 5 formats (PBIP, PBIR, .pbit and Microsoft's 7 .pbix samples), compared with Measure Sieve</td><td><strong>12/12 identical lists</strong></td></tr>
+            <tr><td>Same report, different format</td><td>The same Power BI report in 4 formats</td><td>Same model</td></tr>
+            <tr><td>Accessibility</td><td>axe scan on phone (390 px) and desktop (1280 px)</td><td>0 violations</td></tr>
+          </tbody>
+        </table></div>
+        <p>90 automated tests run on every push; if one breaks, the release stops. Details: <a href={matrix}>support matrix</a>.</p>
+
+        <h3>Bugs the validation found</h3>
+        <p>The point of an independent comparison is to find bugs; the ones found are recorded openly (<a href={audit}>audit record</a>):</p>
+        <ul>
+          <li><strong>Turkish capital İ:</strong> <code>İSİM</code> and <code>isim</code> were not treated as the same column, and <code>dbo.SİPARİŞ</code> and <code>dbo.Sipariş</code> appeared as two tables. Fixed.</li>
+          <li><strong>Script loops:</strong> the sqlglot comparison showed that the table read by a <code>FOR … DO</code> loop in BigQuery, Snowflake and Databricks was lost. Fixed.</li>
+          <li><strong>Two tools corrected each other:</strong> run on the same Power BI files, Query Map and Measure Sieve gave different numbers. Looking at the files, one tool was right on some differences and the other on the rest: report pages in subfolders, hierarchy levels and table keys. The bugs were fixed and the decision was moved into a single shared piece of code, so the two tools can no longer drift apart.</li>
+        </ul>
+
+        <h2>Known limits</h2>
+        <ul>
+          <li>Dynamic SQL built from variables and the body of a called procedure are not read; the tool reports them as "not read".</li>
+          <li>The model in a protected (sensitivity-labelled) or damaged .pbix is not read; the report visuals are.</li>
+          <li>Tested with real SQL files in BigQuery, Snowflake and Databricks dialects, not against live servers.</li>
+          <li>Because the rules never see the data, they give no final verdict; a finding is "a place to look".</li>
+        </ul>
+      </>
+    )}
+  </article>
+</Base>
