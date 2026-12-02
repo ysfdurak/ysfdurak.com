@@ -1,0 +1,31 @@
+# Kurum paketi şablonu (sablonlar/kurum-paketi): birim testleri ve sertifikalı OpenID sağlayıcısına karşı uçtan uca giriş.
+name: Kurum paketi
+on:
+  pull_request:
+    paths: ['sablonlar/kurum-paketi/**', '.github/workflows/kurum-paketi.yml']
+  push:
+    branches: [main]
+    paths: ['sablonlar/kurum-paketi/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: sablonlar/kurum-paketi
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test test/paket.test.mjs
+      - name: Sertifikalı sağlayıcıyla OIDC (oidc-provider 9)
+        run: npm i --no-save --no-package-lock oidc-provider@9 && node test/gercek-idp/dogrula.mjs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Yük testi betikleri sözdizimi
+        run: python -m py_compile yuk/tarayici.py && node --check yuk/oynat.mjs
