@@ -1264,7 +1264,9 @@ export const PROJECTS: Project[] = [
       problem:
         'Devralınan rapor sorguları yüzlerce satırdır: iç içe CTE’ler, alt sorgular, takma adlar. “Bu sayı nereden geliyor?” ya da “bu sütunu değiştirirsem ne bozulur?” sorusunun cevabı için sorgu baştan sona okunur. Satırları sessizce kaybettiren hatalar da (WHERE yüzünden INNER’a dönen LEFT JOIN, NULL dönen NOT IN) sorgu çalıştığı ve bir sonuç verdiği için çoğu zaman fark edilmez.',
       solution: [
-        'Yedi diyalekt: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, SQLite; diyalekt kendiliğinden tahmin edilir; dbt modelleri de okunur',
+        'Sekiz diyalekt: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, Databricks, SQLite; diyalekt kendiliğinden tahmin edilir; dbt modelleri de okunur',
+        'Power BI: SQL sütunundan ölçüye ve rapor görseline kadar zincir, kullanılmayan ölçü ve sütunlar, kırık başvuru ve görsel uyarıları; tablo başına akış haritası',
+        'Ekip kural ayarı, hazır şema sorgusu, PR’da değişikliğin etkisi ve VS Code eklentisi',
         'Harita: kaynak tablolar → CTE ve alt sorgular → sonuç; kenarda join türü, bir kutuya dokununca SQL’deki yeri açılır; telefonda liste görünümü',
         'Sütun kökeni iki yönlü: bir çıktının kaynak sütunlara kadar zinciri ve bir kaynak sütun değişirse etkilenen çıktılar',
         '38 risk kuralı: koşulsuz join, INNER’a dönen LEFT JOIN, NULL dönen NOT IN, toplamı çoğaltan bire-çok join, sıfıra bölme, WHERE’siz UPDATE/DELETE…; her birinde neden ve öneri, güvenli olanlarda düzeltilmiş SQL, dokuzunda sorunu veride gösterecek kontrol sorgusu',
@@ -1280,7 +1282,9 @@ export const PROJECTS: Project[] = [
       problem:
         'Inherited report queries run to hundreds of lines: nested CTEs, subqueries, aliases. To answer “where does this number come from?” or “what breaks if I change this column?” the query is read from top to bottom. Errors that silently lose rows (a LEFT JOIN turned into an INNER JOIN by WHERE, a NOT IN that returns nothing because of NULL) often go unnoticed because the query runs and returns a result.',
       solution: [
-        'Seven dialects: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, SQLite; the dialect is guessed automatically; dbt models are read too',
+        'Eight dialects: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, Databricks, SQLite; the dialect is guessed automatically; dbt models are read too',
+        'Power BI: lineage from a SQL column to a measure and a report visual, unused measures and columns, broken reference and visual warnings; a flow map per table',
+        'Team rule settings, a ready schema query, PR change impact and a VS Code extension',
         'Map: source tables → CTEs and subqueries → result; join types on the edges, tap a box to open its place in the SQL; a list view on phones',
         'Column lineage both ways: an output traced back to its source columns, and the outputs affected if a source column changes',
         '38 risk rules: unconditional joins, a LEFT JOIN turned INNER, NOT IN returning nothing because of NULL, one-to-many joins that double-count totals, division by zero, UPDATE/DELETE without WHERE…; each with a reason and a suggestion, a rewritten SQL where it is safe, and in nine of them a check query that shows the problem in the data',
