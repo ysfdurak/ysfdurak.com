@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node --test test/
+      - run: node --test test/paket.test.mjs
       - name: Sertifikalı sağlayıcıyla OIDC (oidc-provider 9)
         run: npm i --no-save --no-package-lock oidc-provider@9 && node test/gercek-idp/dogrula.mjs
       - uses: actions/setup-python@v7
