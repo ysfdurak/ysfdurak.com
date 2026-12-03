@@ -114,6 +114,8 @@ for p in $ACIK; do
   [ -z "$komut" ] && continue
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
   envs=$(q 'import shlex; p=d[sys.argv[1]]; e=dict(p.get("kayit_env",{})); e["YUK_KURUM_TOHUM"]="1"; print(" ".join("-e %s=%s" % (k, shlex.quote(v)) for k, v in e.items()))' "$p")
+  # Üretim imajı tools/ klasörünü içermez: tohum aracı depodan test kabına kopyalanır (yalnız test kabı)
+  docker cp "$ISYERI/$p/tools" "$kap:/app/" >/dev/null
   # shellcheck disable=SC2086
   docker exec $envs "$kap" sh -c "$komut" || { echo "::error::$p kurum tohumu başarısız"; exit 1; }
 done
