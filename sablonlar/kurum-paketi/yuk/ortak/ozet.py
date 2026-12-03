@@ -49,6 +49,9 @@ for p in yuklu:
     o = json.load(open(S / p / "oynat.json")) if (S / p / "oynat.json").exists() else None
     if not o:
         continue
+    hatali = sorted(((uc, sum(v["hata"].values()), v["hata"]) for uc, v in o["uclar"].items() if v["hata"]), key=lambda x: -x[1])[:5]
+    if hatali:
+        satirlar.append(f"**{p} hatalı uçlar:** " + "; ".join(f"`{uc}` {n} {json.dumps(h)}" for uc, n, h in hatali))
     satirlar.append(f"**{p} en yavaş uçlar (p95):**")
     for uc, v in list(o["uclar"].items())[:5]:
         satirlar.append(f"- `{uc}` n={v['n']} p95 {v['p95_ms']} ms {json.dumps(v['hata']) if v['hata'] else ''}")
