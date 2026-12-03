@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla).",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -156,6 +156,47 @@
         "YUK_SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
       },
       "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir."
+    },
+    "kalkan-kurum": {
+      "depo": "ysfdurak/kalkan",
+      "kap": "kalkan-kurum",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MODE": "false",
+        "BILDIRIM_KODU": "yuktesti2026"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "yalniz_hedef": true,
+      "kayit_env": {
+        "YUK_KURUM_PAROLA": "yuk-kurum-parola-2026",
+        "YUK_BILDIRIM_KODU": "yuktesti2026"
+      },
+      "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
+      "_not": "Kurum kipi: girişli (amir/uzman/müdür parola, çalışan QR kodu), tek veritabanı, sentetik geçmiş tohumlanır."
+    },
+    "zimmet-kurum": {
+      "depo": "ysfdurak/zimmet",
+      "kap": "zimmet-kurum",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MODE": "false",
+        "KIOSK_KODU": "yuktestikiosk2026"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "yalniz_hedef": true,
+      "kayit_env": {
+        "YUK_KURUM_PAROLA": "yuk-kurum-parola-2026",
+        "YUK_KIOSK_KODU": "yuktestikiosk2026",
+        "YUK_PIN": "482913"
+      },
+      "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
+      "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 614 çalışan, tek veritabanı."
     }
   }
 }

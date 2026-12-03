@@ -108,6 +108,16 @@ for p in $ACIK; do
   echo "açık: $p → 127.0.0.1:${HOSTPORT[$p]}"
 done
 
+# Kurum kipi tohumu: kap açıldıktan sonra içinde (ör. sentetik geçmiş + giriş hesapları); yalnız test kabında çalışır
+for p in $ACIK; do
+  komut=$(q 'print(d[sys.argv[1]].get("kurum_tohum",""))' "$p")
+  [ -z "$komut" ] && continue
+  kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
+  envs=$(q 'import shlex; p=d[sys.argv[1]]; e=dict(p.get("kayit_env",{})); e["YUK_KURUM_TOHUM"]="1"; print(" ".join("-e %s=%s" % (k, shlex.quote(v)) for k, v in e.items()))' "$p")
+  # shellcheck disable=SC2086
+  docker exec $envs "$kap" sh -c "$komut" || { echo "::error::$p kurum tohumu başarısız"; exit 1; }
+done
+
 # Yüklenecekler: hedef + (komşu kipinde) senaryosu olan diğerleri
 YUKLU="$HEDEF"
 if [ "$KIP" = "komsu" ]; then
