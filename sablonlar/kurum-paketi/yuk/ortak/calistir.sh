@@ -36,7 +36,7 @@ ANAHTAR="$(openssl rand -hex 32)"
 ONEK="${ONEK:-}"
 # Araçlar: makinede yoksa Docker imajından (VPS'e Playwright ya da Node kurmak gerekmez)
 PY() { if python3 -c "import playwright" 2>/dev/null; then python3 "$@"; else
-  docker run --rm --network host --ipc host -v "$YUK:$YUK:ro" -v "$SONUC:$SONUC" -v "$ISYERI:$ISYERI:ro" mcr.microsoft.com/playwright/python:v1.49.0-noble python3 "$@"; fi; }
+  docker run --rm --network host --ipc host $(env | grep -o '^YUK_[A-Z_]*' | sed 's/^/-e /') -v "$YUK:$YUK:ro" -v "$SONUC:$SONUC" -v "$ISYERI:$ISYERI:ro" mcr.microsoft.com/playwright/python:v1.49.0-noble python3 "$@"; fi; }
 NODE() { if command -v node >/dev/null; then node "$@"; else
   docker run --rm --network host -v "$YUK:$YUK:ro" -v "$SONUC:$SONUC" node:24-slim node "$@"; fi; }
 
@@ -120,6 +120,8 @@ for p in $YUKLU; do
   [ -z "$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$p")" ] && continue
   sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
   echo "::group::tarayıcı kaydı $p"
+  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi)
+  eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$p")"
   PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
     --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
   echo "::endgroup::"

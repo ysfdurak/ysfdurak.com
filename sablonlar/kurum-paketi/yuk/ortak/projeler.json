@@ -129,6 +129,33 @@
       "yeni_kimlik": "",
       "yalniz_hedef": true,
       "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum)."
+    },
+    "nabiz-kurum": {
+      "depo": "ysfdurak/nabiz",
+      "kap": "nabiz-kurum",
+      "port": 8080,
+      "mem": "320m",
+      "env": {
+        "DEMO_AZAMI_ALAN": "5000",
+        "IP_GUNLUK_ALAN": "1000",
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
+        "ANALIZ_URL": "http://nabiz-analiz:8000",
+        "MOD": "kurum",
+        "GIRIS": "site",
+        "SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "bagimli": [
+        "ariza-defteri",
+        "nabiz-analiz"
+      ],
+      "yalniz_hedef": true,
+      "kayit_env": {
+        "YUK_SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
+      },
+      "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir."
     }
   }
 }
