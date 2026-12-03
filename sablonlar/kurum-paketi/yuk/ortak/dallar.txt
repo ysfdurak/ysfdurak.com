@@ -1,1 +1,0 @@
-emanet=mcp-varsayilan-kapali,zimmet=mcp-varsayilan-kapali,kalkan=mcp-varsayilan-kapali,nabiz-analiz=mcp-varsayilan-kapali
