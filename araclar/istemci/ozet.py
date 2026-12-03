@@ -7,7 +7,7 @@ ayar = json.load(open(sys.argv[1]))
 dizin = pathlib.Path(sys.argv[2])
 b = ayar["butce"]
 satir = ["## İstemci performansı (telefon, yavaş 4G)", "",
-         f"Bütçe: LCP ≤ {b['ms']['lcp']} ms, TBT ≤ {b['ms']['tbt']} ms, aktarım ≤ {b['kb']} KB, puan ≥ {b['puan']}", "",
+         f"Bütçe: LCP ≤ {b['ms']['lcp']} ms, TBT ≤ {b['ms']['tbt']} ms, aktarım ≤ {b['kb']} KB, CLS ≤ {b['cls']}, puan ≥ {b['puan']}", "",
          "| Site | Tür | Puan | LCP | TBT | CLS | Aktarım | İstek | Durum |", "|---|---|---|---|---|---|---|---|---|"]
 kayit = []
 for ad, adres, tur in ayar["siteler"]:
@@ -25,7 +25,7 @@ for ad, adres, tur in ayar["siteler"]:
         satir.append(f"| {ad} | {tur} | – | – | – | – | – | – | ölçülemedi |")
         kayit.append({"ad": ad, "tur": tur, "durum": "olculemedi"})
         continue
-    asim = [k for k, v in (("LCP", lcp > b["ms"]["lcp"]), ("TBT", tbt > b["ms"]["tbt"]), ("aktarım", kb > b["kb"]), ("puan", puan < b["puan"])) if v]
+    asim = [k for k, v in (("LCP", lcp > b["ms"]["lcp"]), ("TBT", tbt > b["ms"]["tbt"]), ("aktarım", kb > b["kb"]), ("CLS", cls > b["cls"]), ("puan", puan < b["puan"])) if v]
     satir.append(f"| [{ad}]({adres}) | {tur} | {puan} | {lcp} ms | {tbt} ms | {cls} | {kb} KB | {istek} | {'aşım: ' + ', '.join(asim) if asim else 'tamam'} |")
     kayit.append({"ad": ad, "tur": tur, "puan": puan, "lcp_ms": lcp, "tbt_ms": tbt, "cls": cls, "kb": kb, "istek": istek, "asim": asim})
 satir += ["", "Not: Lighthouse simülasyonu tek ölçümdür; sınırdaki değerler haftadan haftaya oynayabilir. Eğilime bakılır."]

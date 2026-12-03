@@ -1,6 +1,6 @@
 {
   "_aciklama": "Haftalık istemci performans testi (istemci-performans.yml) adresleri. Telefon taklidi + yavaş 4G (Lighthouse varsayılanı). tur: statik (Cloudflare/Pages), worker (arka ucu Cloudflare'de), vps. Yeni canlı proje buraya eklenir.",
-  "butce": { "ms": { "lcp": 4000, "tbt": 600 }, "kb": 2500, "puan": 70 },
+  "butce": { "ms": { "lcp": 4000, "tbt": 600 }, "kb": 2500, "puan": 70, "cls": 0.25 },
   "siteler": [
     ["ysfdurak.com", "https://ysfdurak.com/tr/", "statik"],
     ["kiyas", "https://kiyas.ysfdurak.com/", "statik"],

@@ -72,7 +72,7 @@ jobs:
         run: bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
       - name: Özet
         if: always()
-        run: cat sonuc/ozet.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+        run: tee -a "$GITHUB_STEP_SUMMARY" < sonuc/ozet.md 2>/dev/null || true   # günlüğe de yazılır: sabah kontrolü günlüğü API'den okur
       - uses: actions/upload-artifact@v4
         if: always()
         with:

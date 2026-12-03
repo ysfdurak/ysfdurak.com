@@ -27,8 +27,12 @@ jobs:
           mkdir -p sonuc
           python3 -c "import json; [print(a, u) for a, u, t in json.load(open('araclar/istemci/siteler.json'))['siteler']]" | while read -r ad url; do
             echo "::group::$ad"
-            npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$ad.json" \
-              --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::$ad ölçülemedi"
+            # Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
+            for deneme in 1 2; do
+              npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$ad.json" \
+                --chrome-flags="--headless=new --no-sandbox" --quiet && break
+              rm -f "sonuc/$ad.json"; [ "$deneme" = 2 ] && echo "::warning::$ad ölçülemedi"
+            done
             echo "::endgroup::"
           done
       - name: Özet
