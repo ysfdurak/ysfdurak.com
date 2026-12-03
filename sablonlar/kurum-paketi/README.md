@@ -198,6 +198,10 @@ kullanılırken ne kadar yavaşladığı bilinmeli. Bunu `yuk/ortak/` yapar, Git
 - **Düzeltmeyi birleştirmeden ölçmek:** test dalında `yuk/ortak/dallar.txt` (`emanet=duzeltme-dali,...`) ya da iş akışının
   `dallar` girdisi.
 - **Not:** GitHub makinesi 4 çekirdek (VPS 6) ve yük üreticisi aynı makinede: sonuçlar VPS'e göre kötümserdir.
+- **Gerçek sunucuda (gece, tek komut):** `yuk/ortak/gece.sh` VPS'te canlı projelere dokunmadan (`yuk-` önekli test kapları, ayrı
+  ağ, bitince silinir) her hedefi kademeli (250, 1000) ve sonra komşularla ölçer; Playwright, Node ve k6 Docker imajından gelir.
+  Gündüz zamanlanır, sonuç `~/yuk-sonuc/OZET.md`:
+  `echo "KOK=$HOME/yuk-sonuc bash $HOME/ysfdurak.com/sablonlar/kurum-paketi/yuk/ortak/gece.sh" | sudo at 03:00`
 
 ```bash
 # yerelde (Docker + Playwright gerekli)

@@ -29,7 +29,7 @@ if (S / "kaynak.csv").exists():
 
 satirlar = [f"## Yük testi · {kip} · hedef {hedef}", "", "| Proje | Kullanıcı | İstek | p50 | p95 | p99 | Hata | En çok bellek / sınır | Ort. işlemci | Kap durumu | İstemci gecikmesi p99 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for p in acik:
-    kap, mem = proj[p]["kap"], proj[p]["mem"]
+    kap, mem = os.environ.get("ONEK", "") + proj[p]["kap"], proj[p]["mem"]
     k = kaynak.get(kap, [])
     enbellek = round(max((m for _, m in k), default=0))
     ortcpu = round(sum(c for c, _ in k) / len(k)) if k else 0

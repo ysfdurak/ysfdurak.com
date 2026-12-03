@@ -63,6 +63,7 @@ jobs:
           KULLANICI: ${{ inputs.kullanici || '1000' }}
           KOMSU: ${{ matrix.kip == 'komsu' && (inputs.komsu || '150') || '0' }}
           SONUC: sonuc
+          ONEK: yuk-        # VPS gece testiyle aynı düzen (canlı kaplarla çakışmasın)
           PROFIL: ${{ matrix.kip == 'tek' && '1' || '0' }}
           DALLAR: ${{ inputs.dallar || vars.YUK_DALLAR || '' }}
         run: bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
