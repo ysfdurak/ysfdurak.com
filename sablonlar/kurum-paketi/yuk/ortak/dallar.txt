@@ -1,1 +1,0 @@
-emanet=yuk-gercekci,emanet-kurum=yuk-gercekci,nabiz-kurum=yuk-kurum
