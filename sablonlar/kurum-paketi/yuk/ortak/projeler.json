@@ -1,0 +1,120 @@
+{
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş).",
+  "projeler": {
+    "pusula": {
+      "depo": "ysfdurak/pusula-is-takip",
+      "kap": "pusula",
+      "port": 8080,
+      "mem": "512m",
+      "env": {
+        "AUTH_MODE": "dev",
+        "NODE_ENV": "development",
+        "DATA_DIR": "/data"
+      },
+      "k6": {
+        "tohum": "tools/yuk-testi/tohum.mjs",
+        "senaryo": "tools/yuk-testi/senaryo.js",
+        "gun": "30"
+      }
+    },
+    "kalkan": {
+      "depo": "ysfdurak/kalkan",
+      "kap": "kalkan",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MAX": "5000",
+        "DEMO_PER_IP_HOUR": "100"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId"
+    },
+    "zimmet": {
+      "depo": "ysfdurak/zimmet",
+      "kap": "zimmet",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MAX": "5000",
+        "DEMO_PER_IP_HOUR": "100"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId"
+    },
+    "nabiz": {
+      "depo": "ysfdurak/nabiz",
+      "kap": "nabiz",
+      "port": 8080,
+      "mem": "320m",
+      "env": {
+        "DEMO_AZAMI_ALAN": "5000",
+        "IP_GUNLUK_ALAN": "1000",
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
+        "ANALIZ_URL": "http://nabiz-analiz:8000"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "bagimli": [
+        "ariza-defteri",
+        "nabiz-analiz"
+      ]
+    },
+    "emanet": {
+      "depo": "ysfdurak/emanet",
+      "kap": "emanet",
+      "port": 8000,
+      "mem": "768m",
+      "env": {
+        "EMANET_ZIYARETCI_EN_FAZLA": "5000"
+      },
+      "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": ""
+    },
+    "ariza-defteri": {
+      "depo": "ysfdurak/ariza-defteri",
+      "kap": "ariza-defteri",
+      "port": 8080,
+      "mem": "256m",
+      "env": {}
+    },
+    "nabiz-analiz": {
+      "depo": "ysfdurak/nabiz-analiz",
+      "kap": "nabiz-analiz",
+      "port": 8000,
+      "mem": "384m",
+      "env": {
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080"
+      }
+    },
+    "diyalog": {
+      "depo": "ysfdurak/diyalog-atolyesi",
+      "kap": "diyalog",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "MODEL_MODE": "mock"
+      }
+    },
+    "destek": {
+      "depo": "ysfdurak/destek-merkezi",
+      "kap": "destek",
+      "port": 8080,
+      "mem": "512m",
+      "env": {
+        "DEMO_MODE": "true",
+        "DESTEK_BASE_URL": "https://destek.yuk.test/"
+      }
+    },
+    "termin": {
+      "depo": "ysfdurak/termin-olasiligi",
+      "kap": "termin",
+      "port": 8080,
+      "mem": "384m",
+      "env": {}
+    }
+  }
+}

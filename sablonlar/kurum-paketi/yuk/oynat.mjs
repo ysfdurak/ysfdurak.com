@@ -18,6 +18,7 @@
 // --pid: sunucunun bellek kullanımı (VmRSS) saniyede bir okunur; konteyner sınırıyla (mem_limit) karşılaştırılır.
 import { randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf(`--${ad}`); return i > 0 ? process.argv[i + 1] : vars; };
 const harYolu = arg('har');
@@ -31,6 +32,9 @@ const ANAHTAR = arg('anahtar', '');
 const YENI = String(arg('yeni-kimlik', '')).split(',').filter(Boolean);
 const PID = arg('pid');
 const EN_COK_BEKLEME = 30_000;
+// --en-cok-sure: bu süreden sonra yeni istek atılmaz (ölen bir sunucuya 30 sn'lik zaman aşımlarıyla saatlerce oynatılmasın)
+const EN_COK_SURE = Number(arg('en-cok-sure', 0));
+const BITIS = EN_COK_SURE > 0 ? performance.now() + EN_COK_SURE * 1000 : Infinity;
 
 const kayitlar = harYolu.split(',').map((p) => {
   const [yol, w] = p.split(/:(?=\d+$)/);
@@ -99,6 +103,7 @@ async function sanalKullanici(no) {
   for (let t = 0; t < TUR; t++) {
     let onceki = dizi[0].zaman;
     for (const e of dizi) {
+      if (performance.now() > BITIS) return;
       await uyu(Math.min(EN_COK_BEKLEME, Math.max(0, e.zaman - onceki)) / HIZ);
       onceki = e.zaman;
       const basliklar = { cookie: [...kavanoz].map(([k, v]) => `${k}=${v}`).join('; ') };
@@ -134,10 +139,14 @@ if (PID) {
   }, 1000);
 }
 
+// İstemcinin kendi olay döngüsü gecikmesi: yük üreticisi doyarsa ölçülen süre sunucunun değil istemcinin olur.
+const dongu = monitorEventLoopDelay({ resolution: 20 });
+dongu.enable();
 const bas = performance.now();
 await Promise.all(Array.from({ length: KULLANICI }, (_, i) => sanalKullanici(i)));
 const gecen = (performance.now() - bas) / 1000;
 clearInterval(zamanlayici);
+dongu.disable();
 
 const yz = (d, p) => { const s = [...d].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.round((p / 100) * (s.length - 1)))] : 0; };
 const tumu = [...olcum.values()].flatMap((o) => o.sure);
@@ -146,6 +155,7 @@ const rapor = {
   kullanici: KULLANICI, kayitlar: kayitlar.map((k) => ({ har: k.yol, agirlik: k.agirlik, istek: k.dizi.length })), tur: TUR, yayilma_sn: YAYILMA / 1000, sure_sn: Math.round(gecen), istek: tumu.length,
   saniyede_istek: Math.round(tumu.length / gecen), p50_ms: Math.round(yz(tumu, 50)), p95_ms: Math.round(yz(tumu, 95)), p99_ms: Math.round(yz(tumu, 99)),
   hata: hataSayisi, hata_orani: +(hataSayisi / Math.max(1, tumu.length)).toFixed(4),
+  istemci_gecikme_ms: { p99: Math.round(dongu.percentile(99) / 1e6), en_cok: Math.round(dongu.max / 1e6) },
   bellek_mb: bellek.length ? { bas: Math.round(bellek[0]), en_cok: Math.round(Math.max(...bellek)), son: Math.round(bellek.at(-1)) } : null,
   uclar: Object.fromEntries([...olcum].sort((a, b) => yz(b[1].sure, 95) - yz(a[1].sure, 95)).map(([k, o]) => [k, { n: o.sure.length, p50_ms: Math.round(yz(o.sure, 50)), p95_ms: Math.round(yz(o.sure, 95)), hata: o.hata }])),
 };
@@ -153,6 +163,9 @@ console.log(`${KULLANICI} sanal kullanıcı × ${TUR} tur, ${rapor.sure_sn} sn: 
 if (rapor.bellek_mb) console.log(`sunucu belleği: başta ${rapor.bellek_mb.bas} MB, en çok ${rapor.bellek_mb.en_cok} MB, sonda ${rapor.bellek_mb.son} MB`);
 console.log('en yavaş uçlar (p95):');
 for (const [k, v] of Object.entries(rapor.uclar).slice(0, 8)) console.log(`  ${k.padEnd(44)} n=${String(v.n).padStart(5)} p50=${String(v.p50_ms).padStart(5)} ms p95=${String(v.p95_ms).padStart(5)} ms ${Object.keys(v.hata).length ? JSON.stringify(v.hata) : ''}`);
+console.log(`istemci olay döngüsü gecikmesi: p99 ${rapor.istemci_gecikme_ms.p99} ms, en çok ${rapor.istemci_gecikme_ms.en_cok} ms${rapor.istemci_gecikme_ms.p99 > 200 ? ' (UYARI: yük üreticisi doymuş, süreler iyimser değil kötümser; --parca ile böl)' : ''}`);
+const ham = arg('ham');
+if (ham) writeFileSync(ham, JSON.stringify(Object.fromEntries([...olcum].map(([k, o]) => [k, { sure: o.sure.map(Math.round), hata: o.hata }]))));
 const cikti = arg('cikti');
 if (cikti) writeFileSync(cikti, JSON.stringify(rapor, null, 2));
 process.exitCode = rapor.hata_orani > 0.01 ? 1 : 0;

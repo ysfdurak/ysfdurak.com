@@ -1,0 +1,193 @@
+#!/usr/bin/env bash
+# Ortak sunucu yük testi: bir projeyi 1000 gerçekçi kullanıcıyla, tek başına ya da komşularıyla birlikte yükler.
+#
+#   HEDEF=kalkan KULLANICI=1000 KOMSU=0   bash calistir.sh    # tek başına (yalnız hedef + bağımlıları)
+#   HEDEF=kalkan KULLANICI=1000 KOMSU=150 bash calistir.sh    # VPS'teki tüm projeler açık, senaryosu olan komşulara 150'şer kullanıcı
+#
+# Ne yapar:
+#   1. projeler.json'daki depoları klonlar, Docker imajlarını kurar, her kabı VPS'teki bellek sınırıyla (mem_limit) açar.
+#   2. Katman 1 (tarayici.py): yüklenecek her projede 12 gerçek tarayıcı, rol senaryosuyla 2 dk; her rolün ekran trafiği HAR'a.
+#   3. Katman 2 (oynat.mjs): HAR'lar rol ağırlığıyla KULLANICI sanal kullanıcıya dağıtılır. Kullanıcılar YAYILMA saniyeye
+#      yayılarak gelir (vardiya başı yığılması), her biri diziyi TUR kez kayıttaki düşünme süreleriyle oynatır.
+#      Komşu kipinde hedef ve komşular aynı anda yüklenir.
+#   4. Kapların işlemci/bellek kullanımı 5 sn'de bir kaydedilir; SONUC/ozet.md yazılır.
+#
+# Not: GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek; yük üreticisi de aynı makinede koştuğu için sonuçlar
+# VPS'e göre kötümserdir. Bellek sınırları VPS ile aynıdır.
+set -euo pipefail
+
+BURASI="$(cd "$(dirname "$0")" && pwd)"
+YUK="$(cd "$BURASI/.." && pwd)"
+HEDEF="${HEDEF:?HEDEF gerekli (ör. kalkan)}"
+KULLANICI="${KULLANICI:-1000}"
+KOMSU="${KOMSU:-0}"
+YAYILMA="${YAYILMA:-300}"
+TUR="${TUR:-3}"
+KAYIT_KULLANICI="${KAYIT_KULLANICI:-12}"
+KAYIT_SURE="${KAYIT_SURE:-120}"
+PARCA="${PARCA:-4}"
+# Denenecek dallar: ortam değişkeni ya da (test dalında) dallar.txt; ana dalda dosya yoktur
+DALLAR="${DALLAR:-$(tr -d ' \n' < "$BURASI/dallar.txt" 2>/dev/null || true)}"
+SONUC="$(mkdir -p "${SONUC:-sonuc}" && cd "${SONUC:-sonuc}" && pwd)"
+ISYERI="${ISYERI:-$(mktemp -d)}"
+ANAHTAR="$(openssl rand -hex 32)"
+
+q() { python3 -c "import json,sys; d=json.load(open('$BURASI/projeler.json'))['projeler']; $1" "${@:2}"; }
+
+# Açılacak projeler: tek kipte hedef + bağımlıları, komşu kipinde hepsi
+if [ "$KOMSU" = "0" ]; then
+  ACIK=$(q 'p=sys.argv[1]; print(" ".join([p]+d[p].get("bagimli",[])))' "$HEDEF")
+  KIP="tek"
+else
+  ACIK=$(q 'print(" ".join(d))')
+  KIP="komsu"
+fi
+echo "Kip: $KIP · hedef: $HEDEF ($KULLANICI kullanıcı) · açık: $ACIK · komşu yükü: $KOMSU"
+{ echo "kip=$KIP hedef=$HEDEF kullanici=$KULLANICI komsu=$KOMSU yayilma=$YAYILMA tur=$TUR"; nproc; free -m | head -2; } > "$SONUC/makine.txt"
+
+docker network create yuk >/dev/null 2>&1 || true
+HP=19000
+declare -A HOSTPORT
+for p in $ACIK; do
+  depo=$(q 'print(d[sys.argv[1]]["depo"])' "$p")
+  # DALLAR="emanet=dal-adi,zimmet=baska-dal": düzeltmeyi birleştirmeden önce dalında ölçmek için
+  dal=$(echo ",${DALLAR:-}," | grep -oE ",$p=[^,]+" | cut -d= -f2 || true)
+  [ -d "$ISYERI/$p" ] || git clone -q --depth 1 ${dal:+--branch "$dal"} "https://github.com/$depo.git" "$ISYERI/$p"
+  [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
+  echo "::group::imaj $p"
+  # Ağ (npm/pip) bir kez takılabilir: bir kez daha dene; yine olmazsa yalnız boştaki bir komşuysa onsuz devam et
+  if ! docker build -q -t "yuk-$p" "$ISYERI/$p" && ! { sleep 10; docker build -q -t "yuk-$p" "$ISYERI/$p"; }; then
+    echo "::endgroup::"
+    if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p imajı kurulamadı"; exit 1; fi
+    echo "::warning::komşu $p imajı kurulamadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue
+  fi
+  echo "::endgroup::"
+done
+# k6 projeleri (Pusula): kap açılmadan önce kendi tohum betiğiyle gerçekçi veri (yükleneceği kişi sayısı kadar kullanıcı)
+for p in $ACIK; do
+  tohum=$(q 'print(d[sys.argv[1]].get("k6",{}).get("tohum",""))' "$p")
+  [ -z "$tohum" ] && continue
+  n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
+  [ "$n" = "0" ] && n=50
+  gun=$(q 'print(d[sys.argv[1]]["k6"].get("gun","30"))' "$p")
+  docker run --rm -u 0 -v "yuk-$p-veri:/data" "yuk-$p" chown node:node /data >/dev/null
+  docker run --rm -u node -v "$ISYERI/$p/tools:/app/tools:ro" -v "yuk-$p-veri:/data" "yuk-$p" \
+    sh -c "node --disable-warning=ExperimentalWarning $tohum /data/tohum $n $gun 4 && cp -a /data/tohum/. /data/" | tail -3
+done
+for p in $ACIK; do
+  HP=$((HP + 1)); HOSTPORT[$p]=$HP
+  kap=$(q 'print(d[sys.argv[1]]["kap"])' "$p")
+  port=$(q 'print(d[sys.argv[1]]["port"])' "$p")
+  mem=$(q 'print(d[sys.argv[1]]["mem"])' "$p")
+  envs=$(q 'p=d[sys.argv[1]]; e=dict(p.get("env",{})); a=p.get("anahtar_env");
+if a: e[a]=sys.argv[2]
+print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR")
+  # shellcheck disable=SC2086
+  docker run -d --name "$kap" --network yuk --memory "$mem" --memory-swap "$mem" --pids-limit 256 --init \
+    -p "127.0.0.1:$HP:$port" -e HOST=0.0.0.0 -e PORT="$port" -e "APP_URL=http://127.0.0.1:$HP/" $envs \
+    -v "yuk-$p-veri:/data" "yuk-$p" $( [ "${PROFIL:-0}" = "1" ] && [ "$p" = "$HEDEF" ] && docker image inspect -f '{{json .Config.Cmd}}' "yuk-$p" | python3 -c "import json,sys; c=json.load(sys.stdin); print(' '.join([c[0],'--cpu-prof','--cpu-prof-dir=/tmp/prof']+c[1:]) if c and c[0]=='node' else '')" ) >/dev/null
+done
+for p in $ACIK; do
+  for i in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/healthz" 2>/dev/null && break
+    curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/" 2>/dev/null && break; sleep 2; done
+  kap=$(q 'print(d[sys.argv[1]]["kap"])' "$p")
+  if ! docker ps --format '{{.Names}}' | grep -qx "$kap"; then
+    docker logs --tail 40 "$kap" || true
+    # Hedef ve bağımlıları açılmazsa test anlamsız; yalnız boşta duran bir komşu açılmazsa uyar ve onsuz devam et
+    if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p açılmadı"; exit 1; fi
+    echo "::warning::komşu $p açılmadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue
+  fi
+  echo "açık: $p → 127.0.0.1:${HOSTPORT[$p]}"
+done
+
+# Yüklenecekler: hedef + (komşu kipinde) senaryosu olan diğerleri
+YUKLU="$HEDEF"
+if [ "$KIP" = "komsu" ]; then
+  for p in $ACIK; do [ "$p" != "$HEDEF" ] && [ -n "$(q 'print(d[sys.argv[1]].get("senaryo","") or d[sys.argv[1]].get("k6",{}).get("senaryo",""))' "$p")" ] && YUKLU="$YUKLU $p" || true; done
+fi
+
+# Katman 1: gerçek tarayıcı kaydı (HAR)
+for p in $YUKLU; do
+  mkdir -p "$SONUC/$p"
+  [ -z "$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$p")" ] && continue
+  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
+  echo "::group::tarayıcı kaydı $p"
+  python3 "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
+    --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
+  echo "::endgroup::"
+done
+
+# Kaynak kaydı
+( while true; do docker stats --no-stream --format '{{.Name}},{{.CPUPerc}},{{.MemUsage}}' | sed "s/^/$(date +%s),/" >> "$SONUC/kaynak.csv"; sleep 5; done ) &
+IZLE=$!
+
+# Katman 2: oynatma (hedef ve komşular aynı anda)
+PIDLER=()
+K6_SURE=$(( YAYILMA * (TUR + 1) / 2 ))   # oynatmayla aynı pencereyi kaplasın
+for p in $YUKLU; do
+  k6sen=$(q 'print(d[sys.argv[1]].get("k6",{}).get("senaryo",""))' "$p")
+  if [ -n "$k6sen" ]; then
+    n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
+    docker run --rm --network host -u 0 -v "$ISYERI/$p/$(dirname "$k6sen"):/s:ro" -v "yuk-$p-veri:/veri:ro" -v "$SONUC/$p:/out" grafana/k6 run -q \
+      --summary-trend-stats "med,p(95),p(99)" -e HEDEF="http://localhost:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
+      -e VERI=/veri/kullanicilar.json --summary-export /out/k6.json "/s/$(basename "$k6sen")" > "$SONUC/$p/k6.txt" 2>&1 &
+    PIDLER+=($!)
+    continue
+  fi
+  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
+  hars=$(SEN="$sen" DIZIN="$SONUC/$p" python3 - <<'PY'
+import importlib.util, os, sys
+sys.modules.setdefault("playwright", None)
+spec = importlib.util.spec_from_file_location("s", os.environ["SEN"]); m = importlib.util.module_from_spec(spec)
+try: spec.loader.exec_module(m)
+except Exception: pass
+d = os.environ["DIZIN"]
+print(",".join(f"{d}/yuk-{r}.har:{w}" for r, w in m.ROLLER.items() if os.path.exists(f"{d}/yuk-{r}.har")))
+PY
+)
+  [ -z "$hars" ] && { echo "::warning::$p için HAR yok, oynatılmıyor"; continue; }
+  n=$KULLANICI; tur=$TUR
+  if [ "$p" != "$HEDEF" ]; then n=$KOMSU; tur=$((TUR + 1)); fi
+  yk=$(q 'print(d[sys.argv[1]].get("yeni_kimlik",""))' "$p")
+  # Yük üreticisi tek süreçte doyabilir (ölçülen süre istemcinin olur): hedef PARCA sürece bölünür
+  parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
+  for i in $(seq 1 "$parca"); do
+    node "$YUK/oynat.mjs" --har "$hars" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
+      --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
+    PIDLER+=($!)
+  done
+done
+for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
+kill "$IZLE" 2>/dev/null || true
+for p in $YUKLU; do
+  if [ -f "$SONUC/$p/k6.json" ]; then
+    N=$([ "$p" = "$HEDEF" ] && echo "$KULLANICI" || echo "$KOMSU") python3 - "$SONUC/$p/k6.json" "$SONUC/$p/oynat.json" <<'PY'
+import json, os, sys
+k = json.load(open(sys.argv[1]))["metrics"]
+d = k.get("http_req_duration", {}); n = int(k.get("http_reqs", {}).get("count", 0)); f = k.get("http_req_failed", {})
+# Senaryonun kendi "hata" sayacı (5xx, zaman aşımı, beklenmeyen ret) esas: http_req_failed beklenen 4xx'leri de (409 çakışma) sayar
+if "hata" in k:
+    h = int(k["hata"].get("count", 0)); oran = h / max(1, n)
+else:
+    oran = float(f.get("value", f.get("rate", 0)) or 0); h = round(oran * n)
+json.dump({"kullanici": int(os.environ["N"]), "istek": n, "p50_ms": round(d.get("med", 0)), "p95_ms": round(d.get("p(95)", 0)), "p99_ms": round(d.get("p(99)", 0)),
+           "hata": h, "hata_orani": round(oran, 4), "cakisma": int(k.get("cakisma", {}).get("count", 0)), "istemci_gecikme_ms": {"p99": "k6"}, "uclar": {}}, open(sys.argv[2], "w"))
+PY
+    continue
+  fi
+  args=(); for f in "$SONUC/$p"/oynat-*.json; do [ -f "$f" ] && args+=("$f" "${f/oynat-/ham-}"); done
+  [ ${#args[@]} -gt 0 ] && node "$BURASI/birlestir.mjs" "$SONUC/$p/oynat.json" "${args[@]}" | tee "$SONUC/$p/oynat.txt"
+  rm -f "$SONUC/$p"/ham-*.json
+done
+# İşlemci profili (PROFIL=1, Node projeleri): hedef --cpu-prof ile açıldıysa düzgün kapatıp en çok zaman alan fonksiyonları yaz
+if [ "${PROFIL:-0}" = "1" ]; then
+  kap=$(q 'print(d[sys.argv[1]]["kap"])' "$HEDEF")
+  docker stop -t 30 "$kap" >/dev/null 2>&1 || true
+  docker cp "$kap:/tmp/prof" "$SONUC/prof" >/dev/null 2>&1 && node "$BURASI/profil.mjs" "$SONUC/prof" | tee "$SONUC/profil.txt" || echo "profil alınamadı"
+fi
+
+for p in $ACIK; do kap=$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker logs --tail 200 "$kap" > "$SONUC/log-$p.txt" 2>&1 || true
+  docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.Status}}' "$kap" > "$SONUC/durum-$p.txt" 2>&1 || true; done
+
+KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
+cat "$SONUC/ozet.md"

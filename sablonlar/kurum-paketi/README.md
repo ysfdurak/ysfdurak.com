@@ -181,6 +181,30 @@ Emanet tek Python sürecinde (bir çekirdek) çalışır: 100 etkin kullanıcıd
 her 5-10 saniyede bir çağrı açar; 500 kişide bu 2,5 dakikada 3.700 çağrı demek, gerçek bir depoda günde birkaç yüz çağrı açılır.
 Gerçekçi yükte sınır değil; yine de 200+ eşzamanlı etkin kullanıcı beklenen kurumda `workers=2` ve `mem_limit: 1g` önerilir.
 
+### Ortak sunucu testi: 1000 kullanıcı, tek başına ve komşularla (Aralık 2026)
+
+Kural: sunucusu olan her proje 1000 eşzamanlı gerçekçi kullanıcıyı taşımalı ve VPS'teki diğer projeler aynı anda
+kullanılırken ne kadar yavaşladığı bilinmeli. Bunu `yuk/ortak/` yapar, GitHub Actions'ta koşar (gece kimsenin bir şey
+çalıştırması gerekmez): [`.github/workflows/ortak-yuk-testi.yml`](../../.github/workflows/ortak-yuk-testi.yml).
+
+- **Ne açılır:** `yuk/ortak/projeler.json`'daki her proje kendi Docker imajıyla, VPS'teki bellek sınırıyla (`mem_limit`).
+- **İki kip:** `tek` (hedef ve bağımlıları) ve `komsu` (VPS'teki bütün projeler açık, senaryosu olan her komşuya 150 kullanıcı).
+- **Kullanıcı modeli:** katman 1 rol senaryosunu gerçek tarayıcıyla kaydeder; katman 2 bunu 1000 kişiye dağıtır. Kişiler 5 dakikaya
+  yayılarak gelir (vardiya başı), her biri akışı 3 kez kayıttaki düşünme süreleriyle oynatır. Pusula'nın k6 senaryosu ve kendi
+  tohum verisi aynı pencerede koşar.
+- **Ölçüm:** uç başına p50/p95/p99 ve hata, kap başına en çok bellek ve ortalama işlemci, kabın bellekten ölüp ölmediği.
+  Yük üreticisi 4 sürece bölünür ve kendi olay döngüsü gecikmesini yazar (doyarsa ölçüm istemcinin olur). `tek` kipte Node
+  projelerinin işlemci profili (`--cpu-prof`) özete düşer: darboğaz tahminle değil profille bulunur.
+- **Düzeltmeyi birleştirmeden ölçmek:** test dalında `yuk/ortak/dallar.txt` (`emanet=duzeltme-dali,...`) ya da iş akışının
+  `dallar` girdisi.
+- **Not:** GitHub makinesi 4 çekirdek (VPS 6) ve yük üreticisi aynı makinede: sonuçlar VPS'e göre kötümserdir.
+
+```bash
+# yerelde (Docker + Playwright gerekli)
+HEDEF=zimmet KULLANICI=1000 KOMSU=0   bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
+HEDEF=zimmet KULLANICI=1000 KOMSU=150 bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
+```
+
 ## 7. İzleme
 
 `/healthz` → `{"ok":true,"surum":"0.3.0","calismaSn":5321}`. Uptime Kuma (ya da kurumun izleme aracı) `ok` ile ayakta mı,
