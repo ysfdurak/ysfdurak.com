@@ -54,7 +54,14 @@ for p in $ACIK; do
   dal=$(echo ",${DALLAR:-}," | grep -oE ",$p=[^,]+" | cut -d= -f2 || true)
   [ -d "$ISYERI/$p" ] || git clone -q --depth 1 ${dal:+--branch "$dal"} "https://github.com/$depo.git" "$ISYERI/$p"
   [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
-  echo "::group::imaj $p"; docker build -q -t "yuk-$p" "$ISYERI/$p"; echo "::endgroup::"
+  echo "::group::imaj $p"
+  # Ağ (npm/pip) bir kez takılabilir: bir kez daha dene; yine olmazsa yalnız boştaki bir komşuysa onsuz devam et
+  if ! docker build -q -t "yuk-$p" "$ISYERI/$p" && ! { sleep 10; docker build -q -t "yuk-$p" "$ISYERI/$p"; }; then
+    echo "::endgroup::"
+    if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p imajı kurulamadı"; exit 1; fi
+    echo "::warning::komşu $p imajı kurulamadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue
+  fi
+  echo "::endgroup::"
 done
 # k6 projeleri (Pusula): kap açılmadan önce kendi tohum betiğiyle gerçekçi veri (yükleneceği kişi sayısı kadar kullanıcı)
 for p in $ACIK; do
