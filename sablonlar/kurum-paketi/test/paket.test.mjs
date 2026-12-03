@@ -45,6 +45,44 @@ test('kanca: kapalıyken gönderilmez, açıkken imzalı gider, hata olunca yeni
   assert.equal(JSON.parse(gelen[0].body).veri.no, 7);
 });
 
+test('kanca (kalıcı kuyruk): olay veritabanında bekler, yeniden başlatmada ve vadesinde yeniden denenir', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const depo = new DatabaseSync(':memory:');
+  let t = 1_000_000;
+  let ac = false;
+  const gelen = [];
+  const bekleyenIs = [];
+  const ayar = {
+    url: 'https://firma.test/kanca', sir: 's'.repeat(32), proje: 'deneme', surum: '1.0.0', depo, simdi: () => t, gunluk: () => {},
+    fetchFn: async (u, o) => { if (!ac) return { ok: false, status: 503 }; gelen.push(JSON.parse(o.body)); return { ok: true }; },
+    zamanla: (fn) => { bekleyenIs.push(fn); return null; },
+  };
+  const k1 = kancaOlustur(ayar);
+  const id = k1.gonder('etiket_acildi', { no: 3 });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(k1.bekleyen().length, 1);
+  assert.equal(k1.bekleyen()[0].deneme, 1);
+  k1.kapat();
+  // Sunucu yeniden başladı, alıcı açıldı: açılışta vadesi gelen olay gönderilir ve kuyruktan silinir
+  ac = true;
+  t += 1000;
+  const k2 = kancaOlustur(ayar);
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(gelen.length, 1);
+  assert.equal(gelen[0].id, id);
+  assert.equal(gelen[0].veri.no, 3);
+  assert.equal(k2.bekleyen().length, 0);
+  // 24 saat teslim edilemeyen olay "olu" işaretlenir ama silinmez
+  ac = false;
+  k2.gonder('etiket_acildi', { no: 4 });
+  await new Promise((r) => setTimeout(r, 20));
+  for (let i = 0; i < 8; i++) { t += 4 * 3_600_000; bekleyenIs.splice(0).forEach((fn) => fn()); const k = kancaOlustur(ayar); await new Promise((r) => setTimeout(r, 10)); k.kapat(); }
+  const kalan = k2.bekleyen();
+  assert.equal(kalan.length, 1);
+  assert.equal(kalan[0].olu, 1);
+  k2.kapat();
+});
+
 test('oidc: ayar denetimi ve grup → rol eşlemesi', () => {
   assert.equal(oidcAyari({}).acik, false);
   const a = oidcAyari({ OIDC_ISSUER: 'http://idp.firma.test', OIDC_ISTEMCI: 'x', OIDC_SIRRI: 'kisa' });
