@@ -109,7 +109,7 @@ Hiçbir şey yazmamalı. Tarayıcıda `view-source:https://ysfdurak.com/en/` iç
 | İletişim formu görünüyor | Görünür | Görünür | ✅ |
 | Canlı sitede curl (kullanıcı, Windows) | Çıktı yok | Çıktı yok | ✅ |
 | Canlıda alt bilgideki adrese tıklama (kullanıcı) | E-posta programı açılır | Açıldı | ✅ |
-| İletişim formunda "Adresi kopyala" canlıda | Doğru adres kopyalanır | — | **[test edilecek]** |
+| İletişim formunda "Adresi kopyala" canlıda (kullanıcı) | `iletisim@ysfdurak.com` kopyalanır | Doğru adres kopyalandı | ✅ |
 
 **Mülakatta:** *"Neden Cloudflare ayarını açmakla yetinmedin?"* → Açıktı ama çalışmıyordu; ETag'in değişmediğini görüp Cloudflare'in HTML'e dokunmadığını kanıtladım, kök nedeni (Workers üzerinden sunum) bulup kodda çözdüm ve CI'a geri dönüşü önleyen bir kontrol ekledim. *"Bu tam koruma mı?"* → Hayır; basit toplayıcılara karşı. Tam koruma adresi hiç yayınlamamak olurdu, bunu kullanılabilirlik için seçmedim.
 
