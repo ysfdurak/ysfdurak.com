@@ -64,8 +64,11 @@ const beklenen = 'sha256=' + createHmac('sha256', SIR).update(hamGovde).digest('
 if (!timingSafeEqual(Buffer.from(req.headers['x-imza']), Buffer.from(beklenen))) return 401;
 ```
 
-Teslim: 5 sn zaman aşımı, başarısızsa 1, 5, 15, 60 sn sonra yeniden (5 deneme), sonra günlüğe yazılır. Kuyruk bellektedir:
-sunucu yeniden başlarsa bekleyen olay kaybolur. Kayıp kabul edilemiyorsa alıcı dışa aktarma ya da API ile ayrıca eşitler.
+Teslim: 5 sn zaman aşımı, başarısızsa 1, 5, 15, 60 sn sonra yeniden (5 deneme), sonra saatte bir. **Kuyruk kalıcıdır**
+(sürüm 2, Aralık 2026): `depo` olarak kurum veritabanı verilir; olay önce `kanca_kuyruk` tablosuna yazılır, teslim edilince
+silinir. Sunucu yeniden başlarsa ya da alıcı saatlerce kapalı kalırsa olay kaybolmaz; 24 saat teslim edilemeyen olay `olu`
+işaretlenir (silinmez, 30 gün durur; `kanca.bekleyen()` ile görülür). Alıcı yine `X-Olay-Kimligi` ile tekrarı elemeli:
+teslim edilip yanıtı kaybolan olay bir kez daha gelebilir. `depo` verilmezse kuyruk bellektedir (demo alanları).
 İstek, kanca gönderimini beklemez (olay sıraya konur, yanıt hemen döner).
 
 **Kişisel veri**: veriye yalnız işin gerektirdiği alan konur. Kalkan bildiren adını göndermez (ramak kala bildirimi anonim
