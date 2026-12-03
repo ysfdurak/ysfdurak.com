@@ -11,6 +11,8 @@ Senaryo dosyası (proje deposunda tests/yuk/senaryo.py) şunları tanımlar:
     ROLLER = {"calisan": 6, "uzman": 1}                 # ağırlık: 6 çalışana 1 uzman
     def basla(sayfa, adres, rol): ...                  # alanı aç, rolü seç (her kullanıcı için bir kez)
     ADIMLAR = {"calisan": [("bildirim_ac", fn), ...]}  # fn(sayfa) -> None; ekranda ne görülmesi gerekiyorsa bekler
+    DUSUNME = {"calisan": (20, 60)}                    # isteğe bağlı: rol başına adımlar arası bekleme (sn)
+    Adım listesinde bir adımı tekrar yazmak sıklığını artırır; listedeki oran sahadaki orana uymalı (alan uzmanı gözüyle).
 
 Tuzak: tek sayfalık (#/adres) uygulamada, sayfa zaten o adresteyken goto hashchange doğurmaz; ekran bir önceki
 adımın sonucunda kalır ve adım zaman aşımına düşer. Senaryoda "aynı adresse reload" yapın (Kalkan örneğindeki git()).
@@ -82,7 +84,10 @@ def kullanici(no: int, rol: str, a, sen, bitis: float, sonuc, kilit, har: str | 
                         sonuc["ornek_hata"].setdefault(ad, f"{type(e).__name__}: {str(e)[:200]}")
                     sayfa.reload()
                 # düşünme süresi: kullanıcı ekranı okur, yazar
-                time.sleep(rnd.uniform(a.dusunme_min, a.dusunme_max))
+                # Senaryo rol başına kendi süresini verebilir (DUSUNME = {"acan": (20, 60)}): sahada çağrı açan biri
+                # ekrana dakikada bir bakar, masadaki uzman birkaç saniyede bir. Tek süre herkesi aynı sıklıkta yapar.
+                dmin, dmax = getattr(sen, "DUSUNME", {}).get(rol, (a.dusunme_min, a.dusunme_max))
+                time.sleep(rnd.uniform(dmin, dmax))
         except Exception as e:
             with kilit:
                 sonuc["basarisiz"]["basla"] += 1
