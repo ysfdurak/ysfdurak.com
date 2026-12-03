@@ -1,8 +1,12 @@
 # Ortak sunucu yük testi: VPS'teki projeleri 1000 gerçekçi kullanıcıyla, tek başına ve komşularıyla birlikte yükler.
-# Ayrıntı: sablonlar/kurum-paketi/yuk/ortak/ (calistir.sh, projeler.json) ve docs/YUK_TESTI_ORTAK.md.
+# Ayrıntı: sablonlar/kurum-paketi/yuk/ortak/ (calistir.sh, projeler.json).
+# Canlı sunucuya dokunmaz: projeler GitHub makinesinde VPS'teki bellek sınırlarıyla kurulur.
 name: ortak-yuk-testi
 
 on:
+  # Her gece 03:17 (Türkiye) — varsayılan hedefler, tek ve komşu kipleri. Sonuçları sabah Claude okur.
+  schedule:
+    - cron: '17 0 * * *'
   workflow_dispatch:
     inputs:
       hedefler:
