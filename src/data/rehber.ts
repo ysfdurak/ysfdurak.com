@@ -38,7 +38,7 @@ export const REHBER_KUMELERI: RehberKume[] = [
   {
     id: 'bakim', no: '05', renk: 'rose',
     baslik: 'Bakım, Duruş Analizi ve TPM',
-    aciklama: 'Ekipman duruşlarını kayda geçirme, 6 büyük kayıp, OEE hesabı ve Pareto ile en çok kayıp yaratan arızayı bulma.',
+    aciklama: 'Ekipman duruşlarını kayda geçirme, 6 büyük kayıp, OEE hesabı, Pareto, MTBF ve MTTR ile bakım aralığını veriye göre seçme.',
     arac: { ad: 'Nabız', url: 'https://nabiz.ysfdurak.com/' },
   },
 ];
@@ -64,6 +64,7 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'kaizen-oneri-sistemi-nasil-kurulur': { kume: 'yalin', etiket: 'Kaizen Öneri Sistemi' },
   'star-teknigi-yetkinlik-mulakati': { kume: 'yalin', etiket: 'STAR Mülakat' },
   'makine-durus-analizi-oee': { kume: 'bakim', etiket: 'OEE & 6 Büyük Kayıp' },
+  'mtbf-mttr-hesaplama': { kume: 'bakim', etiket: 'MTBF & MTTR' },
 };
 
 export interface RehberYazi {

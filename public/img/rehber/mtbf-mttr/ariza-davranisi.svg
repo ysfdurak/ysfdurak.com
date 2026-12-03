@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 384" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Üç arıza davranışı: erken dönem, rastgele, aşınma</title>
+  <desc id="d">Erken dönemde arıza bakımdan hemen sonra yüksektir ve azalır; bakım işinin kalitesine bakılır. Rastgele arıza zamandan bağımsızdır; bakımı sıklaştırmak işe yaramaz. Aşınmada arıza bakımdan uzaklaştıkça artar; planlı bakım işe yarar.</desc>
+  <rect width="680" height="384" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="700" fill="#13294b" text-anchor="start">Arıza bakımdan sonra nasıl davranıyor?</text>
+  <rect x="24" y="54" width="200" height="290" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="82" font-size="16" font-weight="800" fill="#b45309" text-anchor="start">Erken dönem</text>
+  <text x="210" y="82" font-size="14" font-weight="700" fill="#14213a" text-anchor="end">β &lt; 1</text>
+  <line x1="46" y1="214" x2="202" y2="214" stroke="#94a3b8"/>
+  <line x1="46" y1="114" x2="46" y2="214" stroke="#94a3b8"/>
+  <polyline points="58.5,132.0 62.1,140.8 65.7,147.2 69.2,152.0 72.8,155.9 76.4,159.1 80.0,161.8 83.6,164.1 87.2,166.1 90.8,167.9 94.4,169.4 97.9,170.8 101.5,172.1 105.1,173.3 108.7,174.3 112.3,175.3 115.9,176.2 119.5,177.1 123.1,177.9 126.7,178.6 130.2,179.3 133.8,179.9 137.4,180.5 141.0,181.1 144.6,181.6 148.2,182.2 151.8,182.7 155.4,183.1 158.9,183.6 162.5,184.0 166.1,184.4 169.7,184.8 173.3,185.2 176.9,185.5 180.5,185.9 184.1,186.2 187.6,186.5 191.2,186.8 194.8,187.1 198.4,187.4 202.0,187.7" fill="none" stroke="#b45309" stroke-width="3"/>
+  <text x="202" y="230" font-size="11" font-weight="400" fill="#4a5872" text-anchor="end">bakımdan beri süre →</text>
+  <text x="42" y="108" font-size="11" font-weight="400" fill="#4a5872" text-anchor="start">arıza olasılığı</text>
+  <text x="38" y="256" font-size="13" font-weight="700" fill="#14213a" text-anchor="start">Bakımdan hemen sonra arıza</text>
+  <text x="38" y="290" font-size="12" font-weight="600" fill="#4a5872" text-anchor="start">Bakım işinin kalitesine bak:</text>
+  <text x="38" y="308" font-size="12" font-weight="400" fill="#4a5872" text-anchor="start">ayar, sıkma, montaj hatası</text>
+  <rect x="240" y="54" width="200" height="290" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="254" y="82" font-size="16" font-weight="800" fill="#2563eb" text-anchor="start">Rastgele</text>
+  <text x="426" y="82" font-size="14" font-weight="700" fill="#14213a" text-anchor="end">β ≈ 1</text>
+  <line x1="262" y1="214" x2="418" y2="214" stroke="#94a3b8"/>
+  <line x1="262" y1="114" x2="262" y2="214" stroke="#94a3b8"/>
+  <polyline points="274.5,161.4 278.1,161.4 281.7,161.4 285.2,161.4 288.8,161.4 292.4,161.4 296.0,161.4 299.6,161.4 303.2,161.4 306.8,161.4 310.4,161.4 313.9,161.4 317.5,161.4 321.1,161.4 324.7,161.4 328.3,161.4 331.9,161.4 335.5,161.4 339.1,161.4 342.7,161.4 346.2,161.4 349.8,161.4 353.4,161.4 357.0,161.4 360.6,161.4 364.2,161.4 367.8,161.4 371.4,161.4 374.9,161.4 378.5,161.4 382.1,161.4 385.7,161.4 389.3,161.4 392.9,161.4 396.5,161.4 400.1,161.4 403.6,161.4 407.2,161.4 410.8,161.4 414.4,161.4 418.0,161.4" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text x="418" y="230" font-size="11" font-weight="400" fill="#4a5872" text-anchor="end">bakımdan beri süre →</text>
+  <text x="258" y="108" font-size="11" font-weight="400" fill="#4a5872" text-anchor="start">arıza olasılığı</text>
+  <text x="254" y="256" font-size="13" font-weight="700" fill="#14213a" text-anchor="start">Zamandan bağımsız arıza</text>
+  <text x="254" y="290" font-size="12" font-weight="600" fill="#4a5872" text-anchor="start">Bakımı sıklaştırmak işe yaramaz:</text>
+  <text x="254" y="308" font-size="12" font-weight="400" fill="#4a5872" text-anchor="start">kontrol listesi, yedek, kök neden</text>
+  <rect x="456" y="54" width="200" height="290" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="470" y="82" font-size="16" font-weight="800" fill="#b42318" text-anchor="start">Aşınma</text>
+  <text x="642" y="82" font-size="14" font-weight="700" fill="#14213a" text-anchor="end">β &gt; 1</text>
+  <line x1="478" y1="214" x2="634" y2="214" stroke="#94a3b8"/>
+  <line x1="478" y1="114" x2="478" y2="214" stroke="#94a3b8"/>
+  <polyline points="490.5,199.9 494.1,199.4 497.7,198.8 501.2,198.1 504.8,197.3 508.4,196.4 512.0,195.4 515.6,194.3 519.2,193.2 522.8,191.9 526.4,190.6 529.9,189.2 533.5,187.7 537.1,186.2 540.7,184.5 544.3,182.8 547.9,181.0 551.5,179.1 555.1,177.2 558.7,175.2 562.2,173.1 565.8,170.9 569.4,168.7 573.0,166.4 576.6,164.0 580.2,161.5 583.8,159.0 587.4,156.4 590.9,153.8 594.5,151.0 598.1,148.2 601.7,145.4 605.3,142.4 608.9,139.4 612.5,136.4 616.1,133.3 619.6,130.1 623.2,126.8 626.8,123.5 630.4,120.1 634.0,116.6" fill="none" stroke="#b42318" stroke-width="3"/>
+  <text x="634" y="230" font-size="11" font-weight="400" fill="#4a5872" text-anchor="end">bakımdan beri süre →</text>
+  <text x="474" y="108" font-size="11" font-weight="400" fill="#4a5872" text-anchor="start">arıza olasılığı</text>
+  <text x="470" y="256" font-size="13" font-weight="700" fill="#14213a" text-anchor="start">Bakımdan uzaklaştıkça artar</text>
+  <text x="470" y="290" font-size="12" font-weight="600" fill="#4a5872" text-anchor="start">Planlı bakım işe yarar:</text>
+  <text x="470" y="308" font-size="12" font-weight="400" fill="#4a5872" text-anchor="start">aralığı veriye göre ayarla</text>
+  <text x="24" y="368" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">β (Weibull şekil parametresi) arıza kayıtlarından tahmin edilir. Sınıf için en az 8 arıza gerekir.</text>
+</svg>

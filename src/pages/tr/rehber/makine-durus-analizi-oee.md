@@ -146,7 +146,7 @@ OEE'nin kullanılabilirlik kısmını iki göstergeye bölmek bakım planlaması
 - MTTR = 240 ÷ 6 = **40 dk**
 - Arıza açısından kullanılabilirlik = MTBF ÷ (MTBF + MTTR) = 2.210 ÷ 2.250 = **%98,2**
 
-MTBF düşükse önleyici bakım ve otonom bakım kontrolleri güçlendirilir. MTTR yüksekse yedek parça stoğu, teknisyenin ulaşma süresi ve arıza tarifinin netliği incelenir.
+MTBF düşükse önleyici bakım ve otonom bakım kontrolleri güçlendirilir. MTTR yüksekse yedek parça stoğu, teknisyenin ulaşma süresi ve arıza tarifinin netliği incelenir. Filo değerinin nasıl hesaplanacağı, MTTR'nin parçalara ayrılması ve bakım aralığının seçimi [MTBF ve MTTR rehberinde](/tr/rehber/mtbf-mttr-hesaplama/).
 
 ## Sık yapılan hatalar
 
