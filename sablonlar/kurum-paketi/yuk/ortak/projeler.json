@@ -1,6 +1,22 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş).",
   "projeler": {
+    "pusula": {
+      "depo": "ysfdurak/pusula-is-takip",
+      "kap": "pusula",
+      "port": 8080,
+      "mem": "512m",
+      "env": {
+        "AUTH_MODE": "dev",
+        "NODE_ENV": "development",
+        "DATA_DIR": "/data"
+      },
+      "k6": {
+        "tohum": "tools/yuk-testi/tohum.mjs",
+        "senaryo": "tools/yuk-testi/senaryo.js",
+        "gun": "30"
+      }
+    },
     "kalkan": {
       "depo": "ysfdurak/kalkan",
       "kap": "kalkan",

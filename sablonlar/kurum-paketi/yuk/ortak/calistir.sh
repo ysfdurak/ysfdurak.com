@@ -56,6 +56,17 @@ for p in $ACIK; do
   [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
   echo "::group::imaj $p"; docker build -q -t "yuk-$p" "$ISYERI/$p"; echo "::endgroup::"
 done
+# k6 projeleri (Pusula): kap açılmadan önce kendi tohum betiğiyle gerçekçi veri (yükleneceği kişi sayısı kadar kullanıcı)
+for p in $ACIK; do
+  tohum=$(q 'print(d[sys.argv[1]].get("k6",{}).get("tohum",""))' "$p")
+  [ -z "$tohum" ] && continue
+  n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
+  [ "$n" = "0" ] && n=50
+  gun=$(q 'print(d[sys.argv[1]]["k6"].get("gun","30"))' "$p")
+  docker run --rm -u 0 -v "yuk-$p-veri:/data" "yuk-$p" chown node:node /data >/dev/null
+  docker run --rm -u node -v "$ISYERI/$p/tools:/app/tools:ro" -v "yuk-$p-veri:/data" "yuk-$p" \
+    sh -c "node --disable-warning=ExperimentalWarning $tohum /data/tohum $n $gun 4 && cp -a /data/tohum/. /data/" | tail -3
+done
 for p in $ACIK; do
   HP=$((HP + 1)); HOSTPORT[$p]=$HP
   kap=$(q 'print(d[sys.argv[1]]["kap"])' "$p")
@@ -85,13 +96,14 @@ done
 # Yüklenecekler: hedef + (komşu kipinde) senaryosu olan diğerleri
 YUKLU="$HEDEF"
 if [ "$KIP" = "komsu" ]; then
-  for p in $ACIK; do [ "$p" != "$HEDEF" ] && [ -n "$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$p")" ] && YUKLU="$YUKLU $p" || true; done
+  for p in $ACIK; do [ "$p" != "$HEDEF" ] && [ -n "$(q 'print(d[sys.argv[1]].get("senaryo","") or d[sys.argv[1]].get("k6",{}).get("senaryo",""))' "$p")" ] && YUKLU="$YUKLU $p" || true; done
 fi
 
 # Katman 1: gerçek tarayıcı kaydı (HAR)
 for p in $YUKLU; do
-  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
   mkdir -p "$SONUC/$p"
+  [ -z "$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$p")" ] && continue
+  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
   echo "::group::tarayıcı kaydı $p"
   python3 "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
     --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
@@ -104,7 +116,17 @@ IZLE=$!
 
 # Katman 2: oynatma (hedef ve komşular aynı anda)
 PIDLER=()
+K6_SURE=$(( YAYILMA * (TUR + 1) / 2 ))   # oynatmayla aynı pencereyi kaplasın
 for p in $YUKLU; do
+  k6sen=$(q 'print(d[sys.argv[1]].get("k6",{}).get("senaryo",""))' "$p")
+  if [ -n "$k6sen" ]; then
+    n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
+    docker run --rm --network host -u 0 -v "$ISYERI/$p/$(dirname "$k6sen"):/s:ro" -v "yuk-$p-veri:/veri:ro" -v "$SONUC/$p:/out" grafana/k6 run -q \
+      --summary-trend-stats "med,p(95),p(99)" -e HEDEF="http://localhost:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
+      -e VERI=/veri/kullanicilar.json --summary-export /out/k6.json "/s/$(basename "$k6sen")" > "$SONUC/$p/k6.txt" 2>&1 &
+    PIDLER+=($!)
+    continue
+  fi
   sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
   hars=$(SEN="$sen" DIZIN="$SONUC/$p" python3 - <<'PY'
 import importlib.util, os, sys
@@ -131,6 +153,17 @@ done
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
 kill "$IZLE" 2>/dev/null || true
 for p in $YUKLU; do
+  if [ -f "$SONUC/$p/k6.json" ]; then
+    N=$([ "$p" = "$HEDEF" ] && echo "$KULLANICI" || echo "$KOMSU") python3 - "$SONUC/$p/k6.json" "$SONUC/$p/oynat.json" <<'PY'
+import json, os, sys
+k = json.load(open(sys.argv[1]))["metrics"]
+d = k.get("http_req_duration", {}); n = int(k.get("http_reqs", {}).get("count", 0)); f = k.get("http_req_failed", {})
+oran = float(f.get("value", f.get("rate", 0)) or 0)
+json.dump({"kullanici": int(os.environ["N"]), "istek": n, "p50_ms": round(d.get("med", 0)), "p95_ms": round(d.get("p(95)", 0)), "p99_ms": round(d.get("p(99)", 0)),
+           "hata": round(oran * n), "hata_orani": round(oran, 4), "istemci_gecikme_ms": {"p99": "k6"}, "uclar": {}}, open(sys.argv[2], "w"))
+PY
+    continue
+  fi
   args=(); for f in "$SONUC/$p"/oynat-*.json; do [ -f "$f" ] && args+=("$f" "${f/oynat-/ham-}"); done
   [ ${#args[@]} -gt 0 ] && node "$BURASI/birlestir.mjs" "$SONUC/$p/oynat.json" "${args[@]}" | tee "$SONUC/$p/oynat.txt"
   rm -f "$SONUC/$p"/ham-*.json
