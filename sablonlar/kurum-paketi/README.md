@@ -16,7 +16,7 @@ testi burada geçer, sonra kopyalara taşınır.
 | Yük testi, katman 1 | `yuk/tarayici.py` | Gerçek tarayıcılar, rol senaryoları, düşünme süreleri | projede `tests/yuk/senaryo.py` |
 | Yük testi, katman 2 | `yuk/oynat.mjs` | Katman 1'in kaydını yüzlerce sanal kullanıcıyla oynatır | projede çalıştırılır |
 
-Testler: `node --test sablonlar/kurum-paketi/test/paket.test.mjs` · Sertifikalı sağlayıcıyla: `cd sablonlar/kurum-paketi && npm i --no-save oidc-provider@9 && node test/gercek-idp/dogrula.mjs`
+Testler: `node --test sablonlar/kurum-paketi/test/paket.test.mjs` · Sertifikalı sağlayıcıyla: `cd sablonlar/kurum-paketi && npm i --no-save oidc-provider@9 && node test/gercek-idp/dogrula.mjs` · Gerçek Keycloak 26 ile (CI'da Docker): `test/gercek-idp/keycloak.mjs`
 
 ## Hangi proje neyi aldı (Aralık 2026, pilotlar)
 
