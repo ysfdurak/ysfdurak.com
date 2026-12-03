@@ -60,6 +60,7 @@ jobs:
           KULLANICI: ${{ inputs.kullanici || '1000' }}
           KOMSU: ${{ matrix.kip == 'komsu' && (inputs.komsu || '150') || '0' }}
           SONUC: sonuc
+          PROFIL: ${{ matrix.kip == 'tek' && '1' || '0' }}
         run: bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
       - name: Özet
         if: always()

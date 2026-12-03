@@ -27,7 +27,7 @@ if (S / "kaynak.csv").exists():
         _, ad, cpu, mem = satir[:4]
         kaynak.setdefault(ad, []).append((float(cpu.rstrip("%") or 0), mib(mem.split("/")[0])))
 
-satirlar = [f"## Yük testi · {kip} · hedef {hedef}", "", "| Proje | Kullanıcı | İstek | p50 | p95 | p99 | Hata | En çok bellek / sınır | Ort. işlemci | Kap durumu |", "|---|---|---|---|---|---|---|---|---|---|"]
+satirlar = [f"## Yük testi · {kip} · hedef {hedef}", "", "| Proje | Kullanıcı | İstek | p50 | p95 | p99 | Hata | En çok bellek / sınır | Ort. işlemci | Kap durumu | İstemci gecikmesi p99 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for p in acik:
     kap, mem = proj[p]["kap"], proj[p]["mem"]
     k = kaynak.get(kap, [])
@@ -38,11 +38,13 @@ for p in acik:
     o = json.load(open(S / p / "oynat.json")) if (S / p / "oynat.json").exists() else None
     if o:
         hata = f"{o['hata']} (%{o['hata_orani'] * 100:.2f})"
-        satirlar.append(f"| {'**' + p + '**' if p == hedef else p} | {o['kullanici']} | {o['istek']} | {o['p50_ms']} ms | {o['p95_ms']} ms | {o['p99_ms']} ms | {hata} | {enbellek} / {mem} | %{ortcpu} | {oom} |")
+        satirlar.append(f"| {'**' + p + '**' if p == hedef else p} | {o['kullanici']} | {o['istek']} | {o['p50_ms']} ms | {o['p95_ms']} ms | {o['p99_ms']} ms | {hata} | {enbellek} / {mem} | %{ortcpu} | {oom} | {o.get('istemci_gecikme_ms', {}).get('p99', '?')} ms |")
     else:
         rol = "yüklenmedi" if p not in yuklu else "oynatma sonucu yok"
-        satirlar.append(f"| {p} | {rol} | | | | | | {enbellek} / {mem} | %{ortcpu} | {oom} |")
+        satirlar.append(f"| {p} | {rol} | | | | | | {enbellek} / {mem} | %{ortcpu} | {oom} | |")
 satirlar.append("")
+if (S / "profil.txt").exists():
+    satirlar += ["**İşlemci profili (hedef):**", "", "```", *(S / "profil.txt").read_text().splitlines()[:20], "```", ""]
 for p in yuklu:
     o = json.load(open(S / p / "oynat.json")) if (S / p / "oynat.json").exists() else None
     if not o:

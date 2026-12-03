@@ -25,6 +25,7 @@ YAYILMA="${YAYILMA:-300}"
 TUR="${TUR:-3}"
 KAYIT_KULLANICI="${KAYIT_KULLANICI:-12}"
 KAYIT_SURE="${KAYIT_SURE:-120}"
+PARCA="${PARCA:-4}"
 SONUC="$(mkdir -p "${SONUC:-sonuc}" && cd "${SONUC:-sonuc}" && pwd)"
 ISYERI="${ISYERI:-$(mktemp -d)}"
 ANAHTAR="$(openssl rand -hex 32)"
@@ -61,7 +62,7 @@ print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR")
   # shellcheck disable=SC2086
   docker run -d --name "$kap" --network yuk --memory "$mem" --memory-swap "$mem" --pids-limit 256 --init \
     -p "127.0.0.1:$HP:$port" -e HOST=0.0.0.0 -e PORT="$port" -e "APP_URL=http://127.0.0.1:$HP/" $envs \
-    -v "yuk-$p-veri:/data" "yuk-$p" >/dev/null
+    -v "yuk-$p-veri:/data" "yuk-$p" $( [ "${PROFIL:-0}" = "1" ] && [ "$p" = "$HEDEF" ] && docker image inspect -f '{{json .Config.Cmd}}' "yuk-$p" | python3 -c "import json,sys; c=json.load(sys.stdin); print(' '.join([c[0],'--cpu-prof','--cpu-prof-dir=/tmp/prof']+c[1:]) if c and c[0]=='node' else '')" ) >/dev/null
 done
 for p in $ACIK; do
   for i in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/healthz" 2>/dev/null && break
@@ -114,12 +115,27 @@ PY
   n=$KULLANICI; tur=$TUR
   if [ "$p" != "$HEDEF" ]; then n=$KOMSU; tur=$((TUR + 1)); fi
   yk=$(q 'print(d[sys.argv[1]].get("yeni_kimlik",""))' "$p")
-  node "$YUK/oynat.mjs" --har "$hars" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --kullanici "$n" --yayilma "$YAYILMA" \
-    --tur "$tur" --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat.json" > "$SONUC/$p/oynat.txt" 2>&1 &
-  PIDLER+=($!)
+  # Yük üreticisi tek süreçte doyabilir (ölçülen süre istemcinin olur): hedef PARCA sürece bölünür
+  parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
+  for i in $(seq 1 "$parca"); do
+    node "$YUK/oynat.mjs" --har "$hars" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
+      --tur "$tur" --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
+    PIDLER+=($!)
+  done
 done
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
 kill "$IZLE" 2>/dev/null || true
+for p in $YUKLU; do
+  args=(); for f in "$SONUC/$p"/oynat-*.json; do [ -f "$f" ] && args+=("$f" "${f/oynat-/ham-}"); done
+  [ ${#args[@]} -gt 0 ] && node "$BURASI/birlestir.mjs" "$SONUC/$p/oynat.json" "${args[@]}" | tee "$SONUC/$p/oynat.txt"
+  rm -f "$SONUC/$p"/ham-*.json
+done
+# İşlemci profili (PROFIL=1, Node projeleri): hedef --cpu-prof ile açıldıysa düzgün kapatıp en çok zaman alan fonksiyonları yaz
+if [ "${PROFIL:-0}" = "1" ]; then
+  kap=$(q 'print(d[sys.argv[1]]["kap"])' "$HEDEF")
+  docker stop -t 30 "$kap" >/dev/null 2>&1 || true
+  docker cp "$kap:/tmp/prof" "$SONUC/prof" >/dev/null 2>&1 && node "$BURASI/profil.mjs" "$SONUC/prof" | tee "$SONUC/profil.txt" || echo "profil alınamadı"
+fi
 
 for p in $ACIK; do kap=$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker logs --tail 200 "$kap" > "$SONUC/log-$p.txt" 2>&1 || true
   docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.Status}}' "$kap" > "$SONUC/durum-$p.txt" 2>&1 || true; done
