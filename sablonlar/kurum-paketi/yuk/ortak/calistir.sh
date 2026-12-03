@@ -165,9 +165,13 @@ for p in $YUKLU; do
 import json, os, sys
 k = json.load(open(sys.argv[1]))["metrics"]
 d = k.get("http_req_duration", {}); n = int(k.get("http_reqs", {}).get("count", 0)); f = k.get("http_req_failed", {})
-oran = float(f.get("value", f.get("rate", 0)) or 0)
+# Senaryonun kendi "hata" sayacı (5xx, zaman aşımı, beklenmeyen ret) esas: http_req_failed beklenen 4xx'leri de (409 çakışma) sayar
+if "hata" in k:
+    h = int(k["hata"].get("count", 0)); oran = h / max(1, n)
+else:
+    oran = float(f.get("value", f.get("rate", 0)) or 0); h = round(oran * n)
 json.dump({"kullanici": int(os.environ["N"]), "istek": n, "p50_ms": round(d.get("med", 0)), "p95_ms": round(d.get("p(95)", 0)), "p99_ms": round(d.get("p(99)", 0)),
-           "hata": round(oran * n), "hata_orani": round(oran, 4), "istemci_gecikme_ms": {"p99": "k6"}, "uclar": {}}, open(sys.argv[2], "w"))
+           "hata": h, "hata_orani": round(oran, 4), "cakisma": int(k.get("cakisma", {}).get("count", 0)), "istemci_gecikme_ms": {"p99": "k6"}, "uclar": {}}, open(sys.argv[2], "w"))
 PY
     continue
   fi
