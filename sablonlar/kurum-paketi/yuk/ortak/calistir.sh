@@ -139,7 +139,7 @@ for p in $YUKLU; do
   if [ -n "$k6sen" ]; then
     n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
     docker run --rm --network host -u 0 -v "$ISYERI/$p/$(dirname "$k6sen"):/s:ro" -v "yuk-$p-veri:/veri:ro" -v "$SONUC/$p:/out" grafana/k6 run -q \
-      --summary-trend-stats "med,p(95),p(99)" -e HEDEF="http://localhost:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
+      --summary-trend-stats "med,p(95),p(99)" -e HEDEF="http://127.0.0.1:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
       -e VERI=/veri/kullanicilar.json --summary-export /out/k6.json "/s/$(basename "$k6sen")" > "$SONUC/$p/k6.txt" 2>&1 &
     PIDLER+=($!)
     continue
