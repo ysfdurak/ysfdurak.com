@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi).",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -115,6 +115,20 @@
       "port": 8080,
       "mem": "384m",
       "env": {}
+    },
+    "emanet-kurum": {
+      "depo": "ysfdurak/emanet",
+      "kap": "emanet-kurum",
+      "port": 8000,
+      "mem": "768m",
+      "env": {
+        "EMANET_ZIYARETCI": "0"
+      },
+      "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "",
+      "yalniz_hedef": true,
+      "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum)."
     }
   }
 }

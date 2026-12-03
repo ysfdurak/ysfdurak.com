@@ -47,7 +47,7 @@ if [ "$KOMSU" = "0" ]; then
   ACIK=$(q 'p=sys.argv[1]; print(" ".join([p]+d[p].get("bagimli",[])))' "$HEDEF")
   KIP="tek"
 else
-  ACIK=$(q 'print(" ".join(d))')
+  ACIK=$(q 'h=sys.argv[1]; print(" ".join([h]+[p for p in d if p!=h and not d[p].get("yalniz_hedef")]))' "$HEDEF")
   KIP="komsu"
 fi
 echo "Kip: $KIP · hedef: $HEDEF ($KULLANICI kullanıcı) · açık: $ACIK · komşu yükü: $KOMSU"
