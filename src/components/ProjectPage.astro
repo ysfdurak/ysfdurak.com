@@ -6,7 +6,6 @@ import { CATEGORIES, HOSTING_LABEL, byCategory, hasFieldResult, liveHref, projec
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 import Eposta from './Eposta.astro';
-import { ASAMA_LABEL, durumBul, tarihYaz } from '../data/durum';
 
 interface Props {
   project: Project;
@@ -23,7 +22,6 @@ const path = projectPath(p, lang);
 const name = projectName(p, lang);
 // EN sayfada İngilizce arayüz görüntüsü varsa onu göster.
 const cs = p.caseStudy?.[lang];
-const durum = durumBul(p.slug);
 const shotSrc = (sh: { src: string; srcEn?: string }) => (lang === 'en' && sh.srcEn ? sh.srcEn : sh.src);
 // Tanıtım videosu: EN sayfada İngilizce sürüm varsa o; döngü videosu en üstte ilk ekran görüntüsünün yerine geçer.
 const pick = (a: string, b?: string) => (lang === 'en' && b ? b : a);
@@ -79,20 +77,7 @@ const jsonLd = {
       {p.kurulum && <span class="tag">{t('project.ready')}</span>}
     </div>
 
-    {/* Durum kartı (GH-037): iddia yalnız kanıt bağlantısında gösterilen kadardır. */}
-    {
-      durum && (
-        <section class="durum-kutu" aria-labelledby="durum-baslik">
-          <h2 id="durum-baslik">{lang === 'tr' ? 'Durum ve kanıt' : 'Status and evidence'}</h2>
-          <dl>
-            <div><dt>{lang === 'tr' ? 'Aşama' : 'Stage'}</dt><dd>{ASAMA_LABEL[durum.asama][lang]}</dd></div>
-            <div><dt>{lang === 'tr' ? 'Son doğrulama' : 'Last verified'}</dt><dd><time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time></dd></div>
-            <div><dt>{lang === 'tr' ? 'Nasıl' : 'How'}</dt><dd>{durum.nasil[lang]} <a href={durum.kanit.url}>{durum.kanit.label[lang]} ↗</a></dd></div>
-            <div><dt>{lang === 'tr' ? 'Bilinen sınır' : 'Known limit'}</dt><dd>{durum.sinir[lang]}</dd></div>
-          </dl>
-        </section>
-      )
-    }
+    {/* Durum ve kanıt kutusu 3 Aralık 2026'da kaldırıldı; yerine ne konacağı karara bağlanınca eklenecek (bkz. PR #142). Veri durum.ts'te duruyor. */}
 
     {/* Problem videodan önce: ziyaretçi önce "hangi sorun, kimin için" sorusunun cevabını görsün */}
     <section class="problem-kutu">
