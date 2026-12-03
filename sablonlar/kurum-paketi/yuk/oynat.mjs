@@ -32,6 +32,9 @@ const ANAHTAR = arg('anahtar', '');
 const YENI = String(arg('yeni-kimlik', '')).split(',').filter(Boolean);
 const PID = arg('pid');
 const EN_COK_BEKLEME = 30_000;
+// --en-cok-sure: bu süreden sonra yeni istek atılmaz (ölen bir sunucuya 30 sn'lik zaman aşımlarıyla saatlerce oynatılmasın)
+const EN_COK_SURE = Number(arg('en-cok-sure', 0));
+const BITIS = EN_COK_SURE > 0 ? performance.now() + EN_COK_SURE * 1000 : Infinity;
 
 const kayitlar = harYolu.split(',').map((p) => {
   const [yol, w] = p.split(/:(?=\d+$)/);
@@ -100,6 +103,7 @@ async function sanalKullanici(no) {
   for (let t = 0; t < TUR; t++) {
     let onceki = dizi[0].zaman;
     for (const e of dizi) {
+      if (performance.now() > BITIS) return;
       await uyu(Math.min(EN_COK_BEKLEME, Math.max(0, e.zaman - onceki)) / HIZ);
       onceki = e.zaman;
       const basliklar = { cookie: [...kavanoz].map(([k, v]) => `${k}=${v}`).join('; ') };

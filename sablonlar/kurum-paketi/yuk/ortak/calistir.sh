@@ -153,7 +153,7 @@ PY
   parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
   for i in $(seq 1 "$parca"); do
     node "$YUK/oynat.mjs" --har "$hars" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
-      --tur "$tur" --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
+      --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
     PIDLER+=($!)
   done
 done
