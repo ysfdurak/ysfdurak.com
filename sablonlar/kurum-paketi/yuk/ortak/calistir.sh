@@ -142,6 +142,16 @@ done
 # Kaynak kaydı
 ( while true; do docker stats --no-stream --format '{{.Name}},{{.CPUPerc}},{{.MemUsage}}' | sed "s/^/$(date +%s),/" >> "$SONUC/kaynak.csv"; sleep 5; done ) &
 IZLE=$!
+# Hedef kabın baskı kaydı (2 sn): cgroup PSI (işlemci/bellek/disk bekleme) ve kirli sayfa. Duraklamanın nedeni
+# işlemci mi, bellek geri kazanımı mı, disk yazımı mı ayırt edilsin diye (Zimmet demo duraklaması, Aralık 2026).
+HKAP=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$HEDEF")
+( echo "zaman,cpu_some10,mem_some10,mem_full10,io_some10,io_full10,dirty_mb,writeback_mb,file_mb,anon_mb" > "$SONUC/baski.csv"
+  while true; do
+    docker exec "$HKAP" sh -c 'cd /sys/fs/cgroup 2>/dev/null && for f in cpu memory io; do grep -h "" $f.pressure 2>/dev/null | sed "s/^/$f /"; done; grep -E "^(file_dirty|file_writeback|file|anon) " memory.stat' 2>/dev/null \
+    | awk -v t="$(date +%s)" '{for(i=2;i<=NF;i++){split($i,a,"="); if(a[1]=="avg10") v[$1" "$2]=a[2]}} $1=="file_dirty"{d=$2} $1=="file_writeback"{w=$2} $1=="file"{f=$2} $1=="anon"{an=$2}
+      END{printf "%s,%s,%s,%s,%s,%s,%.0f,%.0f,%.0f,%.0f\n", t, v["cpu some"], v["memory some"], v["memory full"], v["io some"], v["io full"], d/1048576, w/1048576, f/1048576, an/1048576}' >> "$SONUC/baski.csv"
+    sleep 2; done ) &
+BASKI=$!
 
 # Katman 2: oynatma (hedef ve komşular aynı anda)
 PIDLER=()
@@ -180,7 +190,16 @@ PY
   done
 done
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
-kill "$IZLE" 2>/dev/null || true
+kill "$IZLE" "$BASKI" 2>/dev/null || true
+# Baskı özeti: en kötü 2 sn ve kirli sayfa tepe değeri
+python3 - "$SONUC/baski.csv" <<'PYB' | tee "$SONUC/baski.txt" || true
+import csv,sys
+r=[x for x in csv.DictReader(open(sys.argv[1])) if x["cpu_some10"]]
+if r:
+    for k in ["cpu_some10","mem_some10","mem_full10","io_some10","io_full10","dirty_mb","writeback_mb","file_mb","anon_mb"]:
+        print(f"baskı {k}: en çok {max(float(x[k] or 0) for x in r):.1f}")
+PYB
+echo "::group::baskı zaman serisi"; cat "$SONUC/baski.csv" 2>/dev/null; echo "::endgroup::"
 for p in $YUKLU; do
   if [ -f "$SONUC/$p/k6.json" ]; then
     N=$([ "$p" = "$HEDEF" ] && echo "$KULLANICI" || echo "$KOMSU") python3 - "$SONUC/$p/k6.json" "$SONUC/$p/oynat.json" <<'PY'
