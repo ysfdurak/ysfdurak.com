@@ -26,6 +26,8 @@ TUR="${TUR:-3}"
 KAYIT_KULLANICI="${KAYIT_KULLANICI:-12}"
 KAYIT_SURE="${KAYIT_SURE:-120}"
 PARCA="${PARCA:-4}"
+# Denenecek dallar: ortam değişkeni ya da (test dalında) dallar.txt; ana dalda dosya yoktur
+DALLAR="${DALLAR:-$(tr -d ' \n' < "$BURASI/dallar.txt" 2>/dev/null || true)}"
 SONUC="$(mkdir -p "${SONUC:-sonuc}" && cd "${SONUC:-sonuc}" && pwd)"
 ISYERI="${ISYERI:-$(mktemp -d)}"
 ANAHTAR="$(openssl rand -hex 32)"
@@ -48,7 +50,10 @@ HP=19000
 declare -A HOSTPORT
 for p in $ACIK; do
   depo=$(q 'print(d[sys.argv[1]]["depo"])' "$p")
-  [ -d "$ISYERI/$p" ] || git clone -q --depth 1 "https://github.com/$depo.git" "$ISYERI/$p"
+  # DALLAR="emanet=dal-adi,zimmet=baska-dal": düzeltmeyi birleştirmeden önce dalında ölçmek için
+  dal=$(echo ",${DALLAR:-}," | grep -oE ",$p=[^,]+" | cut -d= -f2 || true)
+  [ -d "$ISYERI/$p" ] || git clone -q --depth 1 ${dal:+--branch "$dal"} "https://github.com/$depo.git" "$ISYERI/$p"
+  [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
   echo "::group::imaj $p"; docker build -q -t "yuk-$p" "$ISYERI/$p"; echo "::endgroup::"
 done
 for p in $ACIK; do

@@ -51,7 +51,9 @@
       "kap": "emanet",
       "port": 8000,
       "mem": "768m",
-      "env": {},
+      "env": {
+        "EMANET_ZIYARETCI_EN_FAZLA": "5000"
+      },
       "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
       "yeni_kimlik": ""

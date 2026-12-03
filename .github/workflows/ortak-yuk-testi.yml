@@ -14,6 +14,9 @@ on:
       komsu:
         description: 'Komşu kipinde senaryolu her komşuya kullanıcı'
         default: '150'
+      dallar:
+        description: 'Ana dal yerine denenecek dallar (ör. emanet=duzeltme,zimmet=duzeltme)'
+        default: ''
   push:
     branches: ['yuk-testi/**']
     paths: ['sablonlar/kurum-paketi/yuk/**', '.github/workflows/ortak-yuk-testi.yml']
@@ -61,6 +64,7 @@ jobs:
           KOMSU: ${{ matrix.kip == 'komsu' && (inputs.komsu || '150') || '0' }}
           SONUC: sonuc
           PROFIL: ${{ matrix.kip == 'tek' && '1' || '0' }}
+          DALLAR: ${{ inputs.dallar || vars.YUK_DALLAR || '' }}
         run: bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
       - name: Özet
         if: always()
