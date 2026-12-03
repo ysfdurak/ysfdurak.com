@@ -1,1 +1,1 @@
-kalkan-kurum=yuk-kurum,zimmet-kurum=yuk-kurum
+kalkan-kurum=kurum-olcek,kalkan=kurum-olcek,zimmet-kurum=pin-olcek,zimmet=pin-olcek,nabiz=ariza-onbellek,nabiz-kurum=ariza-onbellek
