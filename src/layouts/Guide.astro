@@ -4,6 +4,7 @@
 // shot: araç kutusunda gösterilecek ekran görüntüsü (public/ altında). Yazı içi görseller: public/img/rehber/<konu>/
 import Base from './Base.astro';
 import { SITE } from '../data/site';
+import Eposta from '../components/Eposta.astro';
 
 const { frontmatter: fm } = Astro.props;
 const path = Astro.url.pathname;
@@ -55,7 +56,7 @@ const jsonLd = {
     }
     <section class="note">
       <h2>Bir hata mı gördünüz?</h2>
-      <p>Yazıda düzeltilmesi gereken bir yer varsa yazın: <a href={`mailto:${SITE.email.tr}?subject=${encodeURIComponent('Rehber: ' + fm.title)}`}>{SITE.email.tr}</a></p>
+      <p>Yazıda düzeltilmesi gereken bir yer varsa yazın: <Eposta lang="tr" konu={'Rehber: ' + fm.title} /></p>
     </section>
   </article>
 </Base>

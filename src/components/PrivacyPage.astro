@@ -3,6 +3,7 @@
 // NOT: Bu metin hukuki danışmanlık yerine geçmez; yayından sonra bir uzmana gözden geçirtilmesi önerilir.
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
+import Eposta from './Eposta.astro';
 import type { Lang } from '../data/projects';
 
 interface Props { lang: Lang }
@@ -10,7 +11,6 @@ const { lang } = Astro.props;
 const tr = lang === 'tr';
 const path = tr ? '/tr/gizlilik/' : '/en/privacy/';
 const alt = tr ? '/en/privacy/' : '/tr/gizlilik/';
-const email = SITE.email[lang];
 const updated = '20.11.2026';
 // Uygulama bazında özet: veri nerede durur, kim görür, ne zaman silinir. Bir uygulamanın veri akışı değişirse burayı da güncelle.
 const ozet: { app: string; url: string; where: [string, string]; who: [string, string]; del: [string, string] }[] = [
@@ -33,7 +33,7 @@ const L = tr ? 0 : 1;
       <>
         <h1>Gizlilik politikası</h1>
         <p class="lead">Bu site ve uygulamaları kişisel bir portföy projesidir. Yalnızca çalışmaları için gereken en az veriyi işler, veriyi satmaz ve reklam amacıyla kullanmaz.</p>
-        <p>Veri sorumlusu: {SITE.name}, <a href={`mailto:${email}`}>{email}</a>. Son güncelleme: {updated}.</p>
+        <p>Veri sorumlusu: {SITE.name}, <Eposta lang={lang} />. Son güncelleme: {updated}.</p>
 
 
         <h2>{tr ? 'Özet: her uygulamada verin nerede?' : 'Summary: where is your data in each app?'}</h2>
@@ -112,13 +112,13 @@ const L = tr ? 0 : 1;
         <p>Veriler üçüncü kişilere satılmaz veya pazarlama amacıyla paylaşılmaz. Yalnızca hizmeti sağlayan altyapı sağlayıcıları (Cloudflare, Contabo, GitHub Pages, Google giriş hizmeti) ve Diyalog Atölyesi'nde Anthropic işleyebilir.</p>
 
         <h2>11. Haklarınız</h2>
-        <p>6698 sayılı KVKK kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme ve işlenmesine itiraz etme haklarınız vardır. Talepleriniz için <a href={`mailto:${email}`}>{email}</a> adresine yazabilirsiniz; en geç 30 gün içinde yanıtlanır.</p>
+        <p>6698 sayılı KVKK kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme ve işlenmesine itiraz etme haklarınız vardır. Talepleriniz için <Eposta lang={lang} /> adresine yazabilirsiniz; en geç 30 gün içinde yanıtlanır.</p>
       </>
     ) : (
       <>
         <h1>Privacy policy</h1>
         <p class="lead">This site and its apps are a personal portfolio project. They process only the minimum data needed to work, never sell data and never use it for advertising.</p>
-        <p>Controller: {SITE.name}, <a href={`mailto:${email}`}>{email}</a>. Last updated: {updated}.</p>
+        <p>Controller: {SITE.name}, <Eposta lang={lang} />. Last updated: {updated}.</p>
 
 
         <h2>{tr ? 'Özet: her uygulamada verin nerede?' : 'Summary: where is your data in each app?'}</h2>
@@ -197,7 +197,7 @@ const L = tr ? 0 : 1;
         <p>Data is not sold or shared for marketing. Only the infrastructure providers that deliver the service (Cloudflare, Contabo, GitHub Pages, Google sign-in) and, in Diyalog Atölyesi, Anthropic may process it.</p>
 
         <h2>11. Your rights</h2>
-        <p>You may request access to, correction or deletion of your data, or object to its processing, by writing to <a href={`mailto:${email}`}>{email}</a>. Requests are answered within 30 days.</p>
+        <p>You may request access to, correction or deletion of your data, or object to its processing, by writing to <Eposta lang={lang} />. Requests are answered within 30 days.</p>
       </>
     )}
   </article>

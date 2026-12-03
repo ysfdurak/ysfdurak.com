@@ -5,6 +5,7 @@ import ProjectCard from './ProjectCard.astro';
 import { CATEGORIES, HOSTING_LABEL, byCategory, hasFieldResult, liveHref, projectName, projectPath, techLabel, tryHref, type Lang, type Project } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
+import Eposta from './Eposta.astro';
 import { ASAMA_LABEL, durumBul, tarihYaz } from '../data/durum';
 
 interface Props {
@@ -249,13 +250,13 @@ const jsonLd = {
       <h2>{t('project.tech')}</h2>
       <p class="chips">{p.tech.map((x) => <span class="tag">{techLabel(x, lang)}</span>)}</p>
       {(p.repo || p.repos) && (
-        <p class="license-note">{t('project.license')} <a href={`mailto:${SITE.email[lang]}?subject=${encodeURIComponent(name)}`}>{SITE.email[lang]}</a></p>
+        <p class="license-note">{t('project.license')} <Eposta lang={lang} konu={name} /></p>
       )}
     </section>
 
     <section class="note">
       <h2>{t('project.feedback')}</h2>
-      <p>{t('project.feedbackText')} <a href={`mailto:${SITE.email[lang]}?subject=${encodeURIComponent(name)}`}>{SITE.email[lang]}</a></p>
+      <p>{t('project.feedbackText')} <Eposta lang={lang} konu={name} /></p>
     </section>
 
     {
