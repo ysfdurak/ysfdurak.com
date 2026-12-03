@@ -1,0 +1,172 @@
+---
+// Güvence sayfası: bütün projelerde neyin test edildiği ve ne sonuç çıktığı, tek tabloda ve sade dille.
+// Veri: src/data/guvence.ts (dört soru) + src/data/durum.ts (aşama, tarih, bilinen sınır). Yeni rakam buraya
+// elle yazılmaz; tablo ve toplamlar o iki dosyadan üretilir.
+import Base from '../layouts/Base.astro';
+import { PROJECTS, projectName, projectPath, type Lang } from '../data/projects';
+import { durumBul, tarihYaz } from '../data/durum';
+import { GUVENCE, KISA, SORU, TEST_GUNU, type Guvence, type Sonuc } from '../data/guvence';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const path = tr ? '/tr/guvence/' : '/en/assurance/';
+const alt = tr ? '/en/assurance/' : '/tr/guvence/';
+
+const satirlar = PROJECTS.filter((p) => GUVENCE[p.slug]).map((p) => ({ p, g: GUVENCE[p.slug], d: durumBul(p.slug) }));
+const say = (f: (g: Guvence) => boolean) => satirlar.filter(({ g }) => f(g)).length;
+const testliProje = satirlar.filter(({ g }) => g.islev.sayi).length;
+const toplamTest = satirlar.reduce((t, { g }) => t + (g.islev.sayi ?? 0), 0);
+const sayiTr = (n: number) => n.toLocaleString(tr ? 'tr-TR' : 'en-GB');
+const ozet = {
+  test: toplamTest,
+  temiz: say((g) => g.guvenlik.durum === 'gecti'),
+  tarayici: say((g) => g.yuk.durum === 'bilgi'),
+  sira: say((g) => g.yuk.durum === 'sirada'),
+  yukGecti: say((g) => g.yuk.durum === 'gecti'),
+};
+const ikon = (s: Sonuc) => (s === 'gecti' ? '✓' : s === 'sirada' ? '…' : 'i');
+const veriKisa = (en: string) =>
+  /deleted/.test(en) ? (tr ? 'Ayrı demo alanı, silinir' : 'Own demo space, deleted') : tr ? 'Cihazınızda kalır' : 'Stays on your device';
+const kolonlar = ['islev', 'guvenlik', 'yuk', 'veri'] as const;
+
+const T = tr
+  ? {
+      title: 'Güvence: neler test edildi, ne sonuç çıktı',
+      desc: 'ysfdurak.com projelerinde otomatik testler, haftalık güvenlik taraması ve yük testleri: hangisi yapıldı, sonuç ne, hangisi sırada.',
+      lead: 'Her projede dört soruyu yanıtlıyoruz: Çalışıyor mu, güvenli mi, kaç kişiyi kaldırır, verilerim nerede kalır? Aşağıdaki her işaret ölçülmüş bir sonuca dayanır. Ölçülmeyen yerde “sırada” yazar.',
+      testGun: 'Test sayıları',
+      tiles: [
+        { v: sayiTr(ozet.test), l: `otomatik test geçti (${testliProje} projede); diğerlerinde de her güncellemede otomatik denetim var` },
+        { v: `${ozet.temiz}/${satirlar.length}`, l: 'proje haftalık güvenlik taramasında temiz' },
+        { v: String(ozet.tarayici), l: 'proje tarayıcınızda çalışır: kullanıcı sayısından etkilenmez' },
+        { v: String(ozet.sira), l: 'sunucu projesinde 1000 kullanıcı testi sırada' },
+      ],
+      tabloH: 'Proje proje sonuçlar',
+      tabloAlt: 'Proje adına tıklayınca o projenin ayrıntılı kartı açılır.',
+      proje: 'Proje',
+      son: 'Son doğrulama',
+      neH: 'Bu kontroller ne anlama geliyor?',
+      ne: [
+        ['Çalışıyor mu?', 'Her projede, programın doğru hesap yaptığını ve ekranların beklendiği gibi çalıştığını denetleyen otomatik testler var. Kod her değiştiğinde GitHub’da yeniden çalışırlar; biri bozulursa yeni sürüm yayına çıkmaz. Buradaki sayılar testlerin en son yeniden çalıştırılmasından alındı.'],
+        ['Güvenli mi?', 'Bütün depolar her pazartesi aynı kurallarla taranır: bağlantının şifreli olması, tarayıcı korumalarının (güvenlik başlıkları) açık olması, depoda gizli anahtar bulunmaması, kullanılan hazır bileşenlerde bilinen bir güvenlik açığı olmaması. Bulgu çıkarsa kendiliğinden kayıt açılır ve düzeltilene kadar kapanmaz. Ayarların kendisi yayımlanmaz; yalnız sonuç gösterilir.'],
+        ['Kaç kişiyi kaldırır?', 'Tarayıcıda çalışan araçlarda hesap sizin bilgisayarınızda yapılır, sunucu yalnız sayfayı verir; bu yüzden yük testi gerekmez. Sunucuda çalışan uygulamalar 1000 kişinin aynı anda, gerçek bir kullanıcı gibi tıkladığı bir testle ölçülür. Test, uygulama tek başınayken ve sunucudaki diğer uygulamalar da yük altındayken olmak üzere iki kez yapılır. Ölçüm, canlı sunucudaki bellek sınırlarıyla aynı ayarlanmış bir test makinesinde yapılır.'],
+        ['Verilerim nerede kalır?', 'Her projenin sayfasında verinin nerede durduğu yazılıdır: tarayıcıda çalışanlarda dosyanız cihazınızdan çıkmaz; demolarda her ziyaretçinin ayrı alanı vardır ve belirli sürede silinir. Ayrıntı için gizlilik politikasına bakın.'],
+      ],
+      yokH: 'Henüz yapılmayanlar',
+      yok: [
+        'Bağımsız kullanıcılarla test ve gerçek bir kurumda pilot kullanım henüz yapılmadı.',
+        'Sunucu projelerinin 1000 kullanıcı testi sırada; sonuç geldikçe bu sayfa ve proje kartları güncellenir.',
+        'Bazı alanlarda uzman onayı bekleniyor (ör. ergonomi puanları, İngilizce düzey etiketleri); her projenin kartında “Bilinen sınır” satırında yazılı.',
+      ],
+      gizlilik: 'Gizlilik politikası',
+    }
+  : {
+      title: 'Assurance: what was tested and what came out',
+      desc: 'Automated tests, weekly security scans and load tests across the ysfdurak.com projects: what was done, the result, and what is still pending.',
+      lead: 'For every project we answer four questions: does it work, is it secure, how many users can it take, and where does my data stay? Every mark below rests on a measured result. Where nothing has been measured yet, it says “pending”.',
+      testGun: 'Test counts',
+      tiles: [
+        { v: sayiTr(ozet.test), l: `automated tests passed (in ${testliProje} projects); the others are also checked automatically on every update` },
+        { v: `${ozet.temiz}/${satirlar.length}`, l: 'projects clean in the weekly security scan' },
+        { v: String(ozet.tarayici), l: 'projects run in your browser, so user numbers do not affect them' },
+        { v: String(ozet.sira), l: 'server projects with a 1,000-user test queued' },
+      ],
+      tabloH: 'Results by project',
+      tabloAlt: 'Click a project name to open its detailed card.',
+      proje: 'Project',
+      son: 'Last verified',
+      neH: 'What do these checks mean?',
+      ne: [
+        ['Does it work?', 'Every project has automated tests that check the calculations are right and the screens behave as expected. They run again on GitHub whenever the code changes; if one breaks, the new version is not released. The counts here come from the latest re-run.'],
+        ['Is it secure?', 'Every repository is scanned each Monday against the same rules: encrypted connection, browser protections (security headers) switched on, no secret keys in the code, and no known vulnerabilities in the ready-made components used. A finding opens an issue automatically, which stays open until it is fixed. The settings themselves are not published; only the result is shown.'],
+        ['How many users can it take?', 'Browser-based tools do their work on your computer; the server only delivers the page, so no load test is needed. Server apps are measured with 1,000 people clicking at the same time like real users. The test runs twice: once with the app on its own, and once while the other apps on the server are under load too. It runs on a test machine set to the same memory limits as the live server.'],
+        ['Where does my data stay?', 'Each project page states where data lives: in browser-based tools your file never leaves your device; in the demos each visitor gets a separate space that is deleted after a set time. See the privacy policy for details.'],
+      ],
+      yokH: 'Not done yet',
+      yok: [
+        'No testing with independent users and no pilot in a real organization yet.',
+        'The 1,000-user test for the server projects is queued; this page and the project cards are updated as results arrive.',
+        'Some areas await expert review (e.g. ergonomics scores, English level labels); each project card lists these under “Known limit”.',
+      ],
+      gizlilik: 'Privacy policy',
+    };
+---
+<Base lang={lang} title={T.title} description={T.desc} path={path} altPath={alt}>
+  <article class="wrap guvence">
+    <h1>{T.title}</h1>
+    <p class="lead">{T.lead}</p>
+    <p class="dog-meta">{T.testGun}: <time datetime={TEST_GUNU}>{tarihYaz(TEST_GUNU, lang)}</time></p>
+
+    <div class="guvence-ozet">
+      {T.tiles.map((k) => (
+        <div class="card guvence-tile"><strong>{k.v}</strong><span>{k.l}</span></div>
+      ))}
+    </div>
+
+    <h2>{T.tabloH}</h2>
+    <p class="alt">{T.tabloAlt}</p>
+    <div class="table-wrap guvence-tablo" role="region" aria-label={T.tabloH} tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{T.proje}</th>
+            {kolonlar.map((k) => <th scope="col">{SORU[k][lang]}</th>)}
+            <th scope="col">{T.son}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {satirlar.map(({ p, g, d }) => (
+            <tr>
+              <th scope="row"><a href={projectPath(p, lang) + '#dogrulama-baslik'}>{projectName(p, lang)}</a></th>
+              {kolonlar.map((k) => {
+                const s = g[k];
+                if (!s) return <td class="bos">—</td>;
+                const kisa = k === 'veri' ? veriKisa(s.en) : k === 'islev' && s.sayi ? (tr ? `${s.sayi} test geçti` : `${s.sayi} tests pass`) : KISA[k][s.durum][lang];
+                return (
+                  <td data-durum={s.durum} title={s[lang].trim()}>
+                    <span class="dog-ikon kucuk" aria-hidden="true">{ikon(s.durum)}</span> {kisa}
+                  </td>
+                );
+              })}
+              <td>{d && <time datetime={d.dogrulama}>{tarihYaz(d.dogrulama, lang)}</time>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{T.neH}</h2>
+    <div class="guvence-ne">
+      {T.ne.map(([h, m]) => (
+        <section class="card"><h3>{h}</h3><p>{m}</p></section>
+      ))}
+    </div>
+
+    <h2>{T.yokH}</h2>
+    <ul>{T.yok.map((m) => <li>{m}</li>)}</ul>
+    <p><a href={tr ? '/tr/gizlilik/' : '/en/privacy/'}>{T.gizlilik} →</a></p>
+  </article>
+</Base>
+
+<style>
+  .guvence h1 { margin-bottom: 0.6rem; }
+  .guvence .lead { max-width: 52rem; }
+  .guvence h2 { margin-top: 2.2rem; }
+  .guvence .alt { color: var(--ink-soft); margin-top: -0.3rem; }
+  .guvence-ozet { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem; margin: 1.4rem 0 0.5rem; }
+  .guvence-tile { padding: 1rem 1.1rem; }
+  .guvence-tile strong { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.02em; }
+  .guvence-tile span { display: block; margin-top: 0.35rem; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.45; }
+  .guvence-tablo table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .guvence-tablo th, .guvence-tablo td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+  .guvence-tablo tbody th { font-weight: 600; white-space: normal; min-width: 10rem; }
+  .guvence-tablo tbody th, .guvence-tablo thead th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+  @media (max-width: 560px) { .guvence-tablo tbody th { min-width: 8rem; max-width: 9rem; } }
+  .guvence-tablo td.bos { color: var(--ink-soft); }
+  .guvence-tablo .dog-ikon.kucuk { width: 1.3rem; height: 1.3rem; font-size: 0.72rem; display: inline-grid; vertical-align: -0.3em; margin-right: 0.2rem; }
+  .guvence-ne { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.9rem; }
+  .guvence-ne section { padding: 1rem 1.1rem; }
+  .guvence-ne h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+  .guvence-ne p { margin: 0; font-size: 0.93rem; line-height: 1.6; }
+</style>

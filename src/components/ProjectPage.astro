@@ -7,6 +7,7 @@ import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 import Eposta from './Eposta.astro';
 import { ASAMA_LABEL, durumBul, tarihYaz } from '../data/durum';
+import { SONUC_LABEL, SORU, guvenceBul, metin, satirlar } from '../data/guvence';
 
 interface Props {
   project: Project;
@@ -24,6 +25,7 @@ const name = projectName(p, lang);
 // EN sayfada İngilizce arayüz görüntüsü varsa onu göster.
 const cs = p.caseStudy?.[lang];
 const durum = durumBul(p.slug);
+const guvence = guvenceBul(p.slug);
 const shotSrc = (sh: { src: string; srcEn?: string }) => (lang === 'en' && sh.srcEn ? sh.srcEn : sh.src);
 // Tanıtım videosu: EN sayfada İngilizce sürüm varsa o; döngü videosu en üstte ilk ekran görüntüsünün yerine geçer.
 const pick = (a: string, b?: string) => (lang === 'en' && b ? b : a);
@@ -79,17 +81,40 @@ const jsonLd = {
       {p.kurulum && <span class="tag">{t('project.ready')}</span>}
     </div>
 
-    {/* Durum kartı (GH-037): iddia yalnız kanıt bağlantısında gösterilen kadardır. */}
+    {/* "Nasıl doğrulandı" kartı: dört sade soru (guvence.ts) + bilinen sınır (durum.ts).
+        İddia yalnız ölçülen kadardır; ölçülmeyen satır "Sırada" görünür. Teknik ayrıntı alttaki bağlantıda. */}
     {
-      durum && (
-        <section class="durum-kutu" aria-labelledby="durum-baslik">
-          <h2 id="durum-baslik">{lang === 'tr' ? 'Durum ve kanıt' : 'Status and evidence'}</h2>
-          <dl>
-            <div><dt>{lang === 'tr' ? 'Aşama' : 'Stage'}</dt><dd>{ASAMA_LABEL[durum.asama][lang]}</dd></div>
-            <div><dt>{lang === 'tr' ? 'Son doğrulama' : 'Last verified'}</dt><dd><time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time></dd></div>
-            <div><dt>{lang === 'tr' ? 'Nasıl' : 'How'}</dt><dd>{durum.nasil[lang]} <a href={durum.kanit.url}>{durum.kanit.label[lang]} ↗</a></dd></div>
-            <div><dt>{lang === 'tr' ? 'Bilinen sınır' : 'Known limit'}</dt><dd>{durum.sinir[lang]}</dd></div>
-          </dl>
+      durum && guvence && (
+        <section class="dogrulama" aria-labelledby="dogrulama-baslik">
+          <div class="dog-bas">
+            <h2 id="dogrulama-baslik">{lang === 'tr' ? 'Nasıl doğrulandı' : 'How it was verified'}</h2>
+            <p class="dog-meta">
+              {ASAMA_LABEL[durum.asama][lang]} · {lang === 'tr' ? 'Son doğrulama' : 'Last verified'}{' '}
+              <time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time>
+            </p>
+          </div>
+          <ul class="dog-liste">
+            {satirlar(guvence).map(({ k, s }) => (
+              <li data-durum={s.durum}>
+                <span class="dog-ikon" aria-hidden="true">{s.durum === 'gecti' ? '✓' : s.durum === 'sirada' ? '…' : 'i'}</span>
+                <div>
+                  <p class="dog-soru">{SORU[k][lang]} <span class="dog-etiket">{SONUC_LABEL[s.durum][lang]}</span></p>
+                  <p>{metin(s, lang)}</p>
+                </div>
+              </li>
+            ))}
+            <li data-durum="sinir">
+              <span class="dog-ikon" aria-hidden="true">!</span>
+              <div>
+                <p class="dog-soru">{lang === 'tr' ? 'Bilinen sınır' : 'Known limit'}</p>
+                <p>{durum.sinir[lang]}</p>
+              </div>
+            </li>
+          </ul>
+          <p class="dog-alt">
+            <a href={durum.kanit.url} rel="noopener">{lang === 'tr' ? 'Teknik ayrıntılar' : 'Technical details'}: {durum.kanit.label[lang]} ↗</a>
+            <a href={lang === 'tr' ? '/tr/guvence/' : '/en/assurance/'}>{lang === 'tr' ? 'Bütün projelerin güvence tablosu' : 'Assurance table for all projects'} →</a>
+          </p>
         </section>
       )
     }

@@ -116,7 +116,14 @@ def tara(d, audit=False):
         m = re.search(r'"directory"\s*:\s*"\./?"', wr)
         if m:
             ign = oku(os.path.join(d, '.assetsignore')).split()
+            # Beyaz liste: '*' her şeyi dışlar, '!yol' yalnız yayımlananları açar (ör. butce-sapmasi). O zaman
+            # bu klasörler ancak '!' ile açıkça açılmışsa yayımlanır.
+            beyaz = '*' in ign
             for x in ('.git', '.github', 'node_modules', 'tools', 'tests'):
+                if beyaz:
+                    if any(g.lstrip('!').rstrip('/').split('/')[0] == x for g in ign if g.startswith('!')):
+                        b('orta', 'assetsignore', f'.assetsignore beyaz listesi "{x}" klasörünü yayına açıyor')
+                    continue
                 if os.path.exists(os.path.join(d, x)) and x not in ign:
                     b('orta', 'assetsignore', f'Depo kökü yayımlanıyor ama .assetsignore "{x}" içermiyor')
 
