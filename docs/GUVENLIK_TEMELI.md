@@ -38,6 +38,7 @@ Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurul
 | `postMessage` hedefi `*` değil; `message` dinleyicisi `event.origin`/`source` denetler | Başka sitenin mesajı |
 | Ziyaretçi demosu: her ziyaretçiye ayrı alan (çerez kimliği), günlük ve IP başına sınır, gece temizliği; ortak tablolar salt okunur | Ziyaretçiler birbirinin verisini görmez, depolama dolmaz |
 | Kişisel veri ve gizlilik sayfası: ne toplanır, nerede durur, ne zaman silinir | KVKK |
+| E-posta adresi HTML'e düz yazılmaz (kodlu öznitelik + küçük betik; örnek: ysfdurak.com `Eposta.astro`); CI derlenmiş çıktıda düz adres arar. Cloudflare *Email Address Obfuscation*'a güvenme: Workers/statik sunumda uygulanmayabilir, uygulandığında ETag'i bozar (Pusula'da bu yüzden kapalı) | Yeni site listeleri ve toplayıcı botlar adresi alıp spam gönderir (ysfdurak.com, Aralık 2026) |
 
 ## 3. Sunucu uygulaması (Node, VPS)
 
