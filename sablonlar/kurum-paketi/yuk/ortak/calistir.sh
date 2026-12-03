@@ -67,7 +67,12 @@ for p in $ACIK; do
   for i in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/healthz" 2>/dev/null && break
     curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/" 2>/dev/null && break; sleep 2; done
   kap=$(q 'print(d[sys.argv[1]]["kap"])' "$p")
-  if ! docker ps --format '{{.Names}}' | grep -qx "$kap"; then echo "::error::$p açılmadı"; docker logs --tail 40 "$kap" || true; exit 1; fi
+  if ! docker ps --format '{{.Names}}' | grep -qx "$kap"; then
+    docker logs --tail 40 "$kap" || true
+    # Hedef ve bağımlıları açılmazsa test anlamsız; yalnız boşta duran bir komşu açılmazsa uyar ve onsuz devam et
+    if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p açılmadı"; exit 1; fi
+    echo "::warning::komşu $p açılmadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue
+  fi
   echo "açık: $p → 127.0.0.1:${HOSTPORT[$p]}"
 done
 

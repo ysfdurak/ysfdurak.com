@@ -7,7 +7,7 @@
       "port": 8080,
       "mem": "384m",
       "env": {
-        "DEMO_MAX": "2000",
+        "DEMO_MAX": "5000",
         "DEMO_PER_IP_HOUR": "100"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
@@ -20,7 +20,7 @@
       "port": 8080,
       "mem": "384m",
       "env": {
-        "DEMO_MAX": "2000",
+        "DEMO_MAX": "5000",
         "DEMO_PER_IP_HOUR": "100"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
@@ -33,7 +33,7 @@
       "port": 8080,
       "mem": "320m",
       "env": {
-        "DEMO_AZAMI_ALAN": "2000",
+        "DEMO_AZAMI_ALAN": "5000",
         "IP_GUNLUK_ALAN": "1000",
         "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
         "ANALIZ_URL": "http://nabiz-analiz:8000"
@@ -68,7 +68,9 @@
       "kap": "nabiz-analiz",
       "port": 8000,
       "mem": "384m",
-      "env": {}
+      "env": {
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080"
+      }
     },
     "diyalog": {
       "depo": "ysfdurak/diyalog-atolyesi",
@@ -84,7 +86,10 @@
       "kap": "destek",
       "port": 8080,
       "mem": "512m",
-      "env": {}
+      "env": {
+        "DEMO_MODE": "true",
+        "DESTEK_BASE_URL": "https://destek.yuk.test/"
+      }
     },
     "termin": {
       "depo": "ysfdurak/termin-olasiligi",
