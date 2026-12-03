@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir.",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -115,6 +115,21 @@
       "port": 8080,
       "mem": "384m",
       "env": {}
+    },
+    "olcum": {
+      "depo": "ysfdurak/ysfdurak.com",
+      "klasor": "sunucu/olcum",
+      "kap": "olcum",
+      "port": 8080,
+      "mem": "192m",
+      "pg": true,
+      "env": {
+        "YONETIM_SIFRE": "yuk-testi-yonetim-sifresi",
+        "ADRES_DENETIMI": "1"
+      },
+      "k6": {
+        "senaryo": "sablonlar/kurum-paketi/yuk/ortak/senaryolar/olcum.js"
+      }
     }
   }
 }

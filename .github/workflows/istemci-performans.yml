@@ -1,0 +1,42 @@
+# İstemci performansı: sunucusu VPS'te olmayan (Cloudflare/Pages) siteler için asıl yük kullanıcının telefonundadır.
+# Her hafta canlı sitelerde telefon taklidi + yavaş 4G ile Lighthouse ölçümü (sunucuya ek yük yok; ölçüm servisi Lighthouse'u saymaz).
+# Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu Pazartesi sabah kontrolü okur.
+name: istemci-performans
+
+on:
+  schedule:
+    - cron: '41 1 * * 1'   # Pazartesi 04:41 (TR)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Lighthouse
+        run: |
+          mkdir -p sonuc
+          python3 -c "import json; [print(a, u) for a, u, t in json.load(open('araclar/istemci/siteler.json'))['siteler']]" | while read -r ad url; do
+            echo "::group::$ad"
+            npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$ad.json" \
+              --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::$ad ölçülemedi"
+            echo "::endgroup::"
+          done
+      - name: Özet
+        if: always()
+        run: python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: istemci-performans
+          path: |
+            sonuc/ozet.md
+            sonuc/ozet.json
+          retention-days: 90
