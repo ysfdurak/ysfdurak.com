@@ -18,6 +18,8 @@ Kasım 2026 kararı: portföy projeleri bir şirkette ya da okulda **kurulabilir
 | 8 | **Haberleşme** (bölüm 2): onaylı kurulum bildirimi + varsayılan kapalı sürüm kontrolü, yalnız yöneticiye görünür | Kim kullanıyor öğrenilir, güvenlik güncellemesi duyurulur |
 | 9 | **Site:** `src/data/projects.ts` → `kurulum: { rehber, paketler, yollar }`. Proje sayfasında "Kurumunuzda kurun" bölümü ve "Kuruma hazır" etiketi çıkar | Vitrin ve kapı |
 | 10 | README'de "Kurumda kurulum" bölümü ve lisans bölümündeki kurum notu KURULUM.md'ye bağlanır | Depoya gelen doğru yere gider |
+| 11 | **Kurum paketi** (`sablonlar/kurum-paketi`, Aralık 2026): Excel'e aktarma (formül önlemli CSV), web kancası (imzalı olay), kurum hesabıyla giriş (OIDC; çalışanların kurumsal hesabı yoksa bilerek yok), yedek aracı, önceki sürümün veritabanıyla sürüm geçişi testi, `/healthz` sürüm + çalışma süresi | Kurumun sistemleriyle konuşur, veriyi korur |
+| 12 | **Yük testi, iki katman** (aynı paket): gerçek tarayıcıyla rol senaryosu + HAR oynatmayla 500 kullanıcı, konteynerin bellek sınırıyla yerelde (canlıda değil). Sonuç (p50/p95, bellek/sınır) proje belgesine yazılır | "500 kişi kullanır" iddiası ölçümle kanıtlı; pilotlarda 3 gerçek hata buldu |
 
 Proje türüne göre:
 
@@ -42,7 +44,10 @@ Seçenekler tartışıldı: (1) onaylı kayıt, (2) kayıt + sürüm kontrolü, 
 | İnternetsiz | "E-postayla bildir" (mailto) | Çalışmaz |
 
 - Uç noktalar ölçüm servisinde: `sunucu/olcum/src/kurulum.js`. Sürüm listesi: `sunucu/olcum/surumler.json` (yeni sürümde güncellenir; güvenlik düzeltmesiyse `"guvenlik": true`, yalnız geride kalan kurulumlara uyarı gösterilir).
-- Yönetim: `https://olcum.ysfdurak.com/yonetim` → "Kurum kurulumları" ve "Sürüm kontrolleri". İsteğe bağlı anlık haber: `KURULUM_HABER_URL` (ntfy). Haberde yalnız kurum adı, proje, sürüm gider.
+- Yönetim: `https://olcum.ysfdurak.com/yonetim` → "Kurum kurulumları" ve "Sürüm kontrolleri". İsteğe bağlı haber, iki kanal (`sunucu/olcum/src/haber.js`), birbirinden bağımsız: anlık telefon bildirimi için `KURULUM_HABER_URL` (ntfy); e-posta için Cloudflare Email Service REST API'si (`CF_HESAP_ID`, `CF_EPOSTA_ANAHTAR`, `KURULUM_EPOSTA_KIMDEN`, `KURULUM_EPOSTA_KIME`; dördü de doluysa açılır, Worker gerekmez). Haberde yalnız kurum adı, proje, sürüm gider; bir kanal hata verirse diğeri yine gider, bildirimi yapan kuruma hata dönmez. Açılan kanallar sunucu başlarken günlüğe yazılır ("kurulum haberi: ntfy, eposta").
+  - **Hangisi?** ntfy anında telefona düşer ama konu adını bilen herkes okuyabilir (konu adını uzun ve tahmin edilemez tut). E-posta kayıt kalır ve aranabilir; kurulumu (alan adı doğrulama, anahtar) biraz daha uzundur. İkisi birlikte de açılabilir.
+  - **Şöyle daha iyi olur:** Anahtarı yalnız "Email Sending: Edit" izniyle ve yalnız bu hesaba kısıtlı üret; DNS ya da Workers izni verme. Anahtar sızarsa yalnız e-posta gönderilebilir.
+  - **Burada bir test daha yapalım:** Değişkenleri girdikten sonra yönetim sayfasından değil, bir kurulum kitinden gerçek bir bildirim gönder (ör. İvme > Tanımlar > Kurulum ve sürüm); e-postanın geldiğini ve istenmeyen klasöre düşmediğini kontrol et.
 - Neden gizli telemetri yok: kurum BT'si fark eder, KVKK açısından açık rıza gerekir, güven bozulur. "Varsayılan hâlde dışarıya hiçbir şey göndermez" cümlesi BT onayını en hızlı alan cümledir.
 - Bildirim isteği uygulamanın **sunucusundan** gider (tarayıcıdan değil). Böylece tarayıcı CSP'si yalnız `'self'` kalır.
 
@@ -57,5 +62,11 @@ Seçenekler tartışıldı: (1) onaylı kayıt, (2) kayıt + sürüm kontrolü, 
 İlk Release'ten sonra ghcr.io paketi **bir kez** herkese açık yapılır: GitHub → profil → Packages → `<depo>` → Package settings → Change visibility → Public. Yoksa kurumlar `docker pull` yapamaz.
 
 ## 4. Projelere yayma sırası
+
+**Kurum paketi (madde 11-12):** pilot olarak Kalkan, Zimmet, Nabız, Arıza Defteri, Emanet (Aralık 2026). Pilot bitince
+(16 Aralık kararlılık kontrolü) aynı sırayla öteki sunucu projelerine; sonra tarayıcı ve masaüstü projeleri için uyarlanmış
+iki şablon (yük testi yerine büyük dosya/başarım testi, OIDC yerine yok, yedek yerine dışa/içe aktarma). Kıyas (benchmark)
+yalnız nesnel bir başvuru (yayımlanmış tablo, sertifikalı kütüphane, kamu veri seti) olan projede yapılır.
+
 
 İvme (yapıldı) → Destek Merkezi → Pusula → Emanet → TPM (Arıza Defteri, Nabız) → Kalkan → Zimmet → Termin → Diyalog/Aday (yapay zekâ anahtarı kurumun kendi anahtarı) → tarayıcı araçları (Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Measure Sieve: statik paket) → Windows uygulamaları (Zaman Etüdü, Duruş, ShiftFlow). Kesit ailesi öğrenme sitesidir, kurulum kiti yerine "iç ağda yayınlama" notu yeter.

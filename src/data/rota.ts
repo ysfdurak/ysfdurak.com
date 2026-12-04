@@ -2,7 +2,7 @@
 // "durumları güncelle" becerisi yalnızca o JSON dosyasını değiştirir.
 // Derleme sırasında dosya kontrol edilir; hatalı kayıt varsa site yayınlanmaz.
 import data from './rota.json';
-import { PROJECTS, type Lang } from './projects';
+import { PROJECTS, type Category, type Lang } from './projects';
 
 export type Durum = 'canli' | 'pilot' | 'gelistiriliyor' | 'beklemede' | 'fikir';
 export const DURUMLAR: Durum[] = ['canli', 'pilot', 'gelistiriliyor', 'beklemede', 'fikir'];
@@ -23,6 +23,8 @@ export interface RotaKaydi {
   ad: Metin;
   aciklama: Metin;
   durum: Durum;
+  /** Çözüm kümesi. Proje sayfası olan kayıtta projeden gelir; olmayan kayıtta zorunlu. */
+  kume?: Category;
   /** false ise kayıt dosyada durur ama sayfada görünmez. */
   yayinda: boolean;
   canli_url?: string;
@@ -49,6 +51,8 @@ for (const k of data.projeler as RotaKaydi[]) {
     if (!k[alan]?.tr || !k[alan]?.en) hata(`${alan} için TR ve EN dolu olmalı`);
   }
   if (k.proje && !slugs.has(k.proje)) hata(`proje "${k.proje}" projects.ts içinde yok`);
+  if (!k.proje && !k.kume) hata('proje sayfası olmayan kayıtta "kume" zorunlu (operasyon | veri | ekip | ogrenme)');
+  if (k.kume && !['operasyon', 'veri', 'ekip', 'ogrenme'].includes(k.kume)) hata(`geçersiz kume "${k.kume}"`);
 }
 if (!tarih.test(data.son_tarama)) throw new Error('rota.json → son_tarama YYYY-AA-GG olmalı');
 
@@ -77,3 +81,12 @@ export function tarihYaz(iso: string, lang: Lang) {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   });
 }
+
+/** Kaydın çözüm kümesi: varsa kendi alanı, yoksa bağlı projenin kategorisi. */
+export function kumeOf(k: RotaKaydi): Category {
+  if (k.kume) return k.kume;
+  return PROJECTS.find((p) => p.slug === k.proje)!.category;
+}
+
+/** Sayfada görünen kayıtlar. */
+export const YAYINDAKILER: RotaKaydi[] = (data.projeler as RotaKaydi[]).filter((k) => k.yayinda);

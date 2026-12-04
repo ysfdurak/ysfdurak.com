@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import { CATEGORIES, byCategory, type Category, type Lang } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
+import { kumeBul } from '../data/kumeler';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -24,8 +25,11 @@ const platformlar = [
 ---
 <Base lang={lang} title={t('projects.title')} description={desc} path={NAV[lang].projects} altPath={NAV[other].projects}>
   <div class="wrap">
-    <h1>{t('projects.title')}</h1>
-    <p class="lead">{t('projects.lead')} <a href={NAV[lang].rota}>{t('projects.all')}</a></p>
+    <header class="sayfa-bas">
+      <p class="kicker">{tr ? 'Uygulama vitrini' : 'App showcase'}</p>
+      <h1>{t('projects.title')}</h1>
+      <p class="lead">{t('projects.lead')} <a href={NAV[lang].rota}>{t('projects.all')}</a></p>
+    </header>
 
     <!-- Filtreler yalnız JS çalışınca görünür; JS yoksa tüm kategoriler alt alta listelenir. -->
     <div class="filtre" hidden data-toplam={total} data-lang={lang}>
@@ -33,7 +37,7 @@ const platformlar = [
         <span>{tr ? 'Kategori' : 'Category'}</span>
         <button type="button" class="cip" data-kat="" aria-pressed="true">{tr ? 'Tümü' : 'All'} ({total})</button>
         {cats.map((c) => (
-          <button type="button" class="cip" data-kat={c} data-hash={slugOf(c)} aria-pressed="false">{CATEGORIES[c][lang]} ({byCategory(c).length})</button>
+          <button type="button" class="cip" data-kat={c} data-hash={slugOf(c)} aria-pressed="false"><span class="no">{kumeBul(c).no}</span>{CATEGORIES[c][lang]} ({byCategory(c).length})</button>
         ))}
       </div>
       <div class="filtre-satir" role="group" aria-label={tr ? 'Nerede çalışır' : 'Where it runs'}>
@@ -47,8 +51,8 @@ const platformlar = [
 
     {cats.map((c) => (
       <section id={slugOf(c)} data-kat-bolum={c}>
-        <h2>{CATEGORIES[c][lang]}</h2>
-        <div class="grid">{byCategory(c).map((p) => <ProjectCard project={p} lang={lang} />)}</div>
+        <h2 class="kume-baslik" data-renk={kumeBul(c).renk}><span class="no-rozet">{kumeBul(c).no}</span> {CATEGORIES[c][lang]}</h2>
+        <div class="grid uc">{byCategory(c).map((p) => <ProjectCard project={p} lang={lang} />)}</div>
       </section>
     ))}
   </div>

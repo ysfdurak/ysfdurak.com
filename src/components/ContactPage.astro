@@ -1,30 +1,119 @@
 ---
+// İletişim: sunucuya hiçbir şey gönderilmez. Form yalnız e-posta taslağı hazırlar (mailto) ya da adresi kopyalar.
+// JS yoksa form gizli kalır; e-posta adresi ve kanallar her durumda görünür.
 import Base from '../layouts/Base.astro';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
-import type { Lang } from '../data/projects';
+import Eposta from './Eposta.astro';
+import { PROJECTS, projectName, type Lang } from '../data/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = lang === 'tr';
 const t = useT(lang);
-const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const other: Lang = tr ? 'en' : 'tr';
+const email = SITE.email[lang];
+const konular = tr
+  ? ['Kurum içi kurulum / pilot deneme', 'Geri bildirim ya da hata bildirimi', 'Geliştirme önerisi', 'İş birliği ve profesyonel görüşme']
+  : ['In-company setup / pilot', 'Feedback or bug report', 'Improvement idea', 'Collaboration and professional conversation'];
+const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.localeCompare(b, lang));
 ---
 <Base lang={lang} title={t('contact.title')} description={t('contact.lead')} path={NAV[lang].contact} altPath={NAV[other].contact}>
-  <div class="wrap prose">
-    <h1>{t('contact.title')}</h1>
-    <p class="lead">{t('contact.lead')}</p>
-    <ul class="contact-list">
-      <li><span>{lang === 'tr' ? 'E-posta' : 'Email'}</span><a href={`mailto:${SITE.email[lang]}`}>{SITE.email[lang]}</a></li>
-      <li><span>GitHub</span><a href={SITE.github}>{SITE.github.replace('https://', '')}</a></li>
-      {SITE.linkedin && <li><span>LinkedIn</span><a href={SITE.linkedin}>{SITE.linkedin.replace('https://', '')}</a></li>}
-    </ul>
-    <h2>{lang === 'tr' ? 'Ne için yazabilirsiniz?' : 'What to write about'}</h2>
-    <ul>
-      {(lang === 'tr'
-        ? ['Bir uygulamayı kurumunuzda kurmak ya da kullanmak (ücretsiz; kurulum sorusu, izin yazısı)', 'Projeler hakkında geri bildirim, hata bildirimi ya da geliştirme önerisi', 'İş birliği ve profesyonel görüşmeler']
-        : ['Installing or using an app in your organisation (free; setup questions, permission letter)', 'Feedback, bug reports or improvement ideas about the projects', 'Collaboration and professional conversations']
-      ).map((x) => <li>{x}</li>)}
-    </ul>
-    <p class="license-note">{lang === 'tr' ? 'E-postanın konusuna proje adını yazarsanız daha hızlı yanıtlarım.' : 'Putting the project name in the subject line helps me reply faster.'}</p>
+  <div class="wrap">
+    <header class="sayfa-bas">
+      <p class="kicker">{tr ? 'İletişim' : 'Contact'}</p>
+      <h1>{t('contact.title')}</h1>
+      <p class="lead">{tr ? 'Araçlardan birini kendi deponuzda ya da ekibinizde denemek, kurum içi kurulum desteği almak ya da bir geliştirme önerisi paylaşmak için doğrudan yazabilirsiniz.' : 'Write directly to try one of the tools in your own warehouse or team, to get help with an in-company setup, or to share an improvement idea.'}</p>
+    </header>
+
+    <div class="iletisim-grid">
+      <section class="card iletisim-form" hidden data-eposta={Buffer.from([...email].reverse().join(''), 'utf8').toString('base64')} data-lang={lang}>
+        <h2>{tr ? 'Hızlı mesaj hazırla' : 'Draft a quick message'}</h2>
+        <p class="kucuk-not">{tr ? 'Bu form hiçbir yere gönderilmez ve kaydedilmez. Doldurduğunuz mesaj kendi e-posta uygulamanızda taslak olarak açılır.' : 'This form is never sent or stored. Your message opens as a draft in your own email app.'}</p>
+        <label>{tr ? 'Konu' : 'Topic'}
+          <select name="konu">{konular.map((k) => <option>{k}</option>)}</select>
+        </label>
+        <label>{tr ? 'İlgili proje (isteğe bağlı)' : 'Related project (optional)'}
+          <select name="proje"><option value="">{tr ? 'Genel / birden fazla proje' : 'General / several projects'}</option>{projeler.map((p) => <option>{p}</option>)}</select>
+        </label>
+        <label>{tr ? 'Adınız ve kurumunuz (isteğe bağlı)' : 'Your name and organisation (optional)'}
+          <input name="ad" type="text" autocomplete="name" placeholder={tr ? 'Örn: Ahmet Yılmaz – Lojistik Operasyon' : 'e.g. Jane Smith – Logistics Operations'} />
+        </label>
+        <label>{tr ? 'Mesajınız' : 'Your message'}
+          <textarea name="mesaj" rows="5" placeholder={tr ? 'Örn: Pusula’yı 25 kişilik vardiya ekibimizde pilot olarak denemek istiyoruz…' : 'e.g. We would like to pilot Pusula with our 25-person shift team…'}></textarea>
+        </label>
+        <div class="dugme-sirasi">
+          <button type="button" class="btn primary" data-eposta-ac>✉ {tr ? 'E-posta uygulamasında aç' : 'Open in my email app'}</button>
+          <button type="button" class="btn" data-kopyala>{tr ? 'E-posta adresini kopyala' : 'Copy email address'}</button>
+        </div>
+        <p class="kucuk-not kopyalandi" aria-live="polite"></p>
+      </section>
+
+      <aside class="iletisim-yan">
+        <section class="card">
+          <h2>{tr ? 'Doğrudan kanallar' : 'Direct channels'}</h2>
+          <ul class="contact-list">
+            <li><span>{tr ? 'E-posta' : 'Email'}</span><Eposta lang={lang} /></li>
+            <li><span>GitHub</span><a href={SITE.github} rel="me">{SITE.github.replace('https://', '')} ↗</a></li>
+            {SITE.linkedin && <li><span>LinkedIn</span><a href={SITE.linkedin} rel="me">{SITE.linkedin.replace('https://www.', '')} ↗</a></li>}
+          </ul>
+        </section>
+        <section class="card adimlar">
+          <h2>{tr ? 'Kurum içi kurulum nasıl işler?' : 'How an in-company setup works'}</h2>
+          <ol>
+            {(tr
+              ? [['İhtiyaç ve kısıtlar', 'Elinizdeki Excel dosyasını ya da süreç akışını birlikte inceleriz.'], ['Kendi ortamınızda kurulum', 'Araç kendi bilgisayarınızda ya da kurum içi sunucunuzda çalışır; veriniz dışarı çıkmaz. Kurulum paketleri GitHub’da.'], ['Doğrulama', 'Mevcut raporlarınızı aracın çıktısıyla yan yana koyup karşılaştırırız.']]
+              : [['Needs and constraints', 'We look at your current Excel file or process together.'], ['Setup in your own environment', 'The tool runs on your computer or your internal server; your data stays inside. Setup packages are on GitHub.'], ['Verification', 'We compare your current reports with the tool’s output side by side.']]
+            ).map(([b, a]) => <li><strong>{b}:</strong> {a}</li>)}
+          </ol>
+          <p class="kucuk-not">{tr ? 'Kişisel, okul ve şirket içi kullanım ücretsizdir (PolyForm Shield 1.0.0).' : 'Personal, school and in-company use is free (PolyForm Shield 1.0.0).'}</p>
+        </section>
+      </aside>
+    </div>
   </div>
 </Base>
+
+<script>
+  const form = document.querySelector<HTMLElement>('.iletisim-form');
+  if (form) {
+    form.hidden = false;
+    const email = [...atob(form.dataset.eposta!)].reverse().join('');
+    const tr = form.dataset.lang !== 'en';
+    const al = (n: string) => (form.querySelector(`[name="${n}"]`) as HTMLInputElement).value.trim();
+    form.querySelector('[data-eposta-ac]')!.addEventListener('click', () => {
+      const proje = al('proje');
+      const konu = `${al('konu')}${proje ? ` – ${proje}` : ''}`;
+      const ad = al('ad');
+      const govde = `${al('mesaj')}${ad ? `\n\n${ad}` : ''}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(govde)}`;
+    });
+    const not = form.querySelector<HTMLElement>('.kopyalandi')!;
+    form.querySelector('[data-kopyala]')!.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(email); not.textContent = tr ? `${email} kopyalandı.` : `${email} copied.`; }
+      catch { not.textContent = email; }
+    });
+  }
+</script>
+
+<style>
+  .iletisim-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 2rem; }
+  @media (max-width: 900px) { .iletisim-grid { grid-template-columns: 1fr; } }
+  .iletisim-form { padding: 1.8rem 2rem; display: grid; gap: 1rem; min-width: 0; }
+  .iletisim-form label { min-width: 0; }
+  .iletisim-form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+  @media (max-width: 560px) { .iletisim-form { padding: 1.3rem 1.2rem; } }
+  .iletisim-form h2, .iletisim-yan h2 { font-size: 1.2rem; margin: 0; }
+  .iletisim-form label { display: grid; gap: 0.4rem; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+  .iletisim-form select, .iletisim-form input, .iletisim-form textarea { font: inherit; font-size: 0.95rem; font-weight: 400; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+  .iletisim-form select:focus, .iletisim-form input:focus, .iletisim-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .iletisim-form textarea { resize: vertical; }
+  .iletisim-form .dugme-sirasi { margin-top: 0.4rem; }
+  .iletisim-form button { cursor: pointer; font: inherit; font-weight: 700; }
+  .kucuk-not { font-size: 0.86rem; color: var(--ink-soft) !important; margin: 0; line-height: 1.55; }
+  .iletisim-yan { display: grid; gap: 1.2rem; }
+  .iletisim-yan .contact-list { margin: 1rem 0 0; }
+  .iletisim-yan .contact-list li:last-child { border-bottom: 0; }
+  .iletisim-yan .contact-list a { font-weight: 600; word-break: break-all; }
+  .adimlar ol { margin: 1rem 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.55; }
+  .adimlar ol strong { color: var(--ink); }
+</style>

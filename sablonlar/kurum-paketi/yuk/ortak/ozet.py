@@ -1,0 +1,82 @@
+"""calistir.sh sonuçlarını tek tabloya döker: her yüklenen proje için yanıt süresi ve hata, her kap için işlemci ve bellek."""
+import csv
+import json
+import os
+import re
+from pathlib import Path
+
+S = Path(os.environ["SONUC"])
+proj = json.load(open(Path(os.environ["BURASI"]) / "projeler.json"))["projeler"]
+kip, hedef = os.environ["KIP"], os.environ["HEDEF"]
+acik, yuklu = os.environ["ACIK"].split(), os.environ["YUKLU"].split()
+
+
+def mib(s: str) -> float:
+    m = re.match(r"([\d.]+)\s*([KMG]i?B)", s.strip())
+    if not m:
+        return 0.0
+    v, b = float(m.group(1)), m.group(2)
+    return v / 1024 if b.startswith("K") else v * 1024 if b.startswith("G") else v
+
+
+kaynak: dict[str, list[tuple[float, float]]] = {}
+if (S / "kaynak.csv").exists():
+    for satir in csv.reader(open(S / "kaynak.csv")):
+        if len(satir) < 4:
+            continue
+        _, ad, cpu, mem = satir[:4]
+        kaynak.setdefault(ad, []).append((float(cpu.rstrip("%") or 0), mib(mem.split("/")[0])))
+
+satirlar = [f"## Yük testi · {kip} · hedef {hedef}", "", "| Proje | Kullanıcı | İstek | p50 | p95 | p99 | Hata | En çok bellek / sınır | Ort. işlemci | Kap durumu | İstemci gecikmesi p99 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+for p in acik:
+    kap, mem = os.environ.get("ONEK", "") + proj[p]["kap"], proj[p]["mem"]
+    k = kaynak.get(kap, [])
+    enbellek = round(max((m for _, m in k), default=0))
+    ortcpu = round(sum(c for c, _ in k) / len(k)) if k else 0
+    durum = (S / f"durum-{p}.txt").read_text().strip() if (S / f"durum-{p}.txt").exists() else "?"
+    oom = "OOM ile öldü" if durum.startswith("true") else "ayakta" if "running" in durum else durum
+    o = json.load(open(S / p / "oynat.json")) if (S / p / "oynat.json").exists() else None
+    if o:
+        hata = f"{o['hata']} (%{o['hata_orani'] * 100:.2f})"
+        satirlar.append(f"| {'**' + p + '**' if p == hedef else p} | {o['kullanici']} | {o['istek']} | {o['p50_ms']} ms | {o['p95_ms']} ms | {o['p99_ms']} ms | {hata} | {enbellek} / {mem} | %{ortcpu} | {oom} | {o.get('istemci_gecikme_ms', {}).get('p99', '?')} ms |")
+    else:
+        rol = "yüklenmedi" if p not in yuklu else "oynatma sonucu yok"
+        satirlar.append(f"| {p} | {rol} | | | | | | {enbellek} / {mem} | %{ortcpu} | {oom} | |")
+satirlar.append("")
+if (S / "profil.txt").exists():
+    satirlar += ["**İşlemci profili (hedef):**", "", "```", *(S / "profil.txt").read_text().splitlines()[:20], "```", ""]
+for p in yuklu:
+    o = json.load(open(S / p / "oynat.json")) if (S / p / "oynat.json").exists() else None
+    if not o:
+        continue
+    hatali = sorted(((uc, sum(v["hata"].values()), v["hata"]) for uc, v in o["uclar"].items() if v["hata"]), key=lambda x: -x[1])[:5]
+    if hatali:
+        satirlar.append(f"**{p} hatalı uçlar:** " + "; ".join(f"`{uc}` {n} {json.dumps(h)}" for uc, n, h in hatali))
+    retli = sorted(((uc, v.get("ret", 0)) for uc, v in o["uclar"].items() if v.get("ret")), key=lambda x: -x[1])[:5]
+    if retli:  # kayıtta başarılı adımı sunucu iş kuralıyla reddetti (ekipman başkasında vb.); bağımlı yazmalar atlandı, hata sayılmadı
+        satirlar.append(f"**{p} iş kuralı reddi (hata sayılmaz; bağımlı {o.get('atlanan', 0)} yazma gönderilmedi):** " + "; ".join(f"`{uc}` {n}" for uc, n in retli))
+    satirlar.append(f"**{p} en yavaş uçlar (p95):**")
+    for uc, v in list(o["uclar"].items())[:5]:
+        satirlar.append(f"- `{uc}` n={v['n']} p95 {v['p95_ms']} ms {json.dumps(v['hata']) if v['hata'] else ''}")
+    t = S / p / "tarayici.json"
+    if t.exists():
+        try:
+            tj = json.load(open(t))
+            satirlar.append(f"- tarayıcı katmanı: {json.dumps({k: v for k, v in tj.items() if k in ('kullanici', 'adim', 'hata', 'p95_ms', 'konsol_hatasi')}, ensure_ascii=False)}")
+        except Exception:
+            pass
+    satirlar.append("")
+aj = S / "ajan" / "rapor.json"
+if aj.exists():
+    try:
+        r = json.load(open(aj))
+        satirlar += [f"### Kullanıcı gibi deneyen ajan ({r.get('etiket', '')})", "",
+                     f"ÖZET: {r['bulgu']} bulgu ({r['agir']} kritik/yüksek), {r['gecen']} geçen deneme, {len(r.get('bilgiler', []))} bilgi"]
+        satirlar += [f"- BULGU [{b['seviye']}] ({b['persona']}) {b['baslik']}" + (f" · {b['ekran']}" if b.get("ekran") else "") for b in r["bulgular"]]
+        satirlar.append("")
+    except Exception as e:
+        satirlar += [f"### Kullanıcı gibi deneyen ajan: rapor okunamadı ({e})", ""]
+elif (S / "ajan.txt").exists():
+    satirlar += ["### Kullanıcı gibi deneyen ajan: rapor yok (ajan.txt'e bak)", ""]
+(S / "ozet.md").write_text("\n".join(satirlar) + "\n")
+(S / "ozet.json").write_text(json.dumps({"kip": kip, "hedef": hedef}, ensure_ascii=False))

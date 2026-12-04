@@ -66,6 +66,29 @@ test('olaylar yazılır; ham kimlik, IP ve içerik saklanmaz', async () => {
   assert.ok(!JSON.stringify(rows).includes('127.0.0.1'));
 });
 
+test('otomatik ziyaret (Claude, başsız tarayıcı, bot) ölçüme yazılmaz', async () => {
+  const once = (await db.query('SELECT count(*)::int AS n FROM olay')).rows[0].n;
+  for (const ua of [
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Claude/1.4.0 Chrome/138.0.0.0 Electron/37.0.0 Safari/537.36',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)',
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    'python-requests/2.32.3',
+  ]) {
+    const r = await fetch(adres + '/v1/olay', { method: 'POST', headers: { 'Content-Type': 'text/plain', Origin: KOKEN, 'User-Agent': ua },
+      body: JSON.stringify({ p: 'ivme', z: 'otomatik-ziyaretci-01', o: 'otomatik-oturum-001', e: [{ a: 'oturum:basla' }] }) });
+    assert.equal(r.status, 200, ua);
+    assert.equal((await r.json()).adet, 0, ua);
+  }
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM olay')).rows[0].n, once);
+  // Gerçek bir tarayıcı kimliği yazılır.
+  const r = await fetch(adres + '/v1/olay', { method: 'POST', headers: { 'Content-Type': 'text/plain', Origin: KOKEN,
+    'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' },
+    body: JSON.stringify({ p: 'ivme', z: 'gercek-ziyaretci-01', o: 'gercek-oturum-0001', e: [{ a: 'oturum:basla' }] }) });
+  assert.equal((await r.json()).adet, 1);
+  await db.query('DELETE FROM olay WHERE id = (SELECT max(id) FROM olay)'); // sonraki özet testleri etkilenmesin
+});
+
 test('izinsiz köken, tanınmayan proje, başka projenin adresi ve bozuk istek reddedilir', async () => {
   assert.equal((await gonder('/v1/olay', { p: 'ivme', z: Z1, o: 'oturum-bir-0001', e: [] }, 'https://kotu.com')).status, 403);
   assert.equal((await gonder('/v1/olay', { p: 'ivme', z: Z1, o: 'oturum-bir-0001', e: [] }, null)).status, 403);

@@ -115,9 +115,13 @@ def tara(d, audit=False):
             b('düşük', 'baslik', 'Çerçevelenme kapalı değil (frame-ancestors / X-Frame-Options)')
         m = re.search(r'"directory"\s*:\s*"\./?"', wr)
         if m:
-            ign = oku(os.path.join(d, '.assetsignore')).split()
+            satir = [l.strip() for l in oku(os.path.join(d, '.assetsignore')).splitlines() if l.strip() and not l.strip().startswith('#')]
+            # Beyaz liste: "*" her şeyi dışlar; yalnız "!klasör" ile açılanlar yayımlanır.
+            beyaz = '*' in satir
+            acik = {l[1:].strip('/').split('/')[0] for l in satir if l.startswith('!')}
             for x in ('.git', '.github', 'node_modules', 'tools', 'tests'):
-                if os.path.exists(os.path.join(d, x)) and x not in ign:
+                kapali = x in satir or x + '/' in satir or (beyaz and x not in acik)
+                if os.path.exists(os.path.join(d, x)) and not kapali:
                     b('orta', 'assetsignore', f'Depo kökü yayımlanıyor ama .assetsignore "{x}" içermiyor')
 
     # --- JavaScript riskleri

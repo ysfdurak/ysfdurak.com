@@ -26,7 +26,7 @@ Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurul
 | Dış CDN, Google Fonts, analitik yok; yazı tipleri ve kitaplıklar depoda (`vendor/`, `fonts/`) | Ziyaretçi IP'si üçüncü tarafa gitmez (KVKK), tedarik zinciri riski yok. Kaçınılmazsa (Pyodide, Office.js) yalnız o adres izinli ve istisnada gerekçeli |
 | Başlıklar (`_headers`, Worker ya da sunucu): `X-Content-Type-Options: nosniff`, `Strict-Transport-Security: max-age=31536000`, `Referrer-Policy`, `Permissions-Policy` (kamera/mikrofon/konum kapalı), `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin` | Tarayıcı korumaları açık |
 | Cloudflare Worker yanıtları başlıkları kodda da alır (`_headers` yalnız statik dosyalara uygulanır) | Dinamik sayfalar korumasız kalmaz |
-| Depo kökü yayımlanıyorsa `.assetsignore`: `.git`, `.github`, `node_modules`, `tools`, `tests`, `docs` | Kaynak ve araçlar yayımlanmaz |
+| Depo kökü yayımlanıyorsa `.assetsignore`: `.git`, `.github`, `node_modules`, `tools`, `tests`, `docs` (ya da beyaz liste: ilk satır `*`, sonra yalnız `!demo/` gibi yayımlanacak klasörler; tarayıcı ikisini de tanır) | Kaynak ve araçlar yayımlanmaz |
 | Kullanıcı metni ekrana yalnız kaçışlanarak (`esc`) ya da `textContent` ile yazılır; `innerHTML`'e ham metin girmez | XSS |
 | HTML özniteliğine giden **her** değer `esc()`'ten geçer (`data-id="${esc(x.id)}"`), kimlikler dahil; içe aktarılan kayıtta kimlik biçimi denetlenir, bozuksa yenisi verilir | Yedek dosyası, taşıma bağlantısı ya da yapıştırılan liste kimliğe `"><img onerror=…>` koyup betik çalıştırabilir (İngilizce ve Duruş'ta bulundu, Kasım 2026) |
 | İçe aktarma (yedek, JSON yapıştırma) güven sınırıdır: şema, tür, aralık ve kimlik denetimi; etkin HTML (`on…=`, `<script`, `javascript:`) içeren yedek reddedilir | Başkasından gelen dosya o kişinin içeriğini çalıştırmasın |
@@ -38,6 +38,7 @@ Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurul
 | `postMessage` hedefi `*` değil; `message` dinleyicisi `event.origin`/`source` denetler | Başka sitenin mesajı |
 | Ziyaretçi demosu: her ziyaretçiye ayrı alan (çerez kimliği), günlük ve IP başına sınır, gece temizliği; ortak tablolar salt okunur | Ziyaretçiler birbirinin verisini görmez, depolama dolmaz |
 | Kişisel veri ve gizlilik sayfası: ne toplanır, nerede durur, ne zaman silinir | KVKK |
+| E-posta adresi HTML'e düz yazılmaz (kodlu öznitelik + küçük betik; örnek: ysfdurak.com `Eposta.astro`); CI derlenmiş çıktıda düz adres arar. Cloudflare *Email Address Obfuscation*'a güvenme: Workers/statik sunumda uygulanmayabilir, uygulandığında ETag'i bozar (Pusula'da bu yüzden kapalı) | Yeni site listeleri ve toplayıcı botlar adresi alıp spam gönderir (ysfdurak.com, Aralık 2026) |
 
 ## 3. Sunucu uygulaması (Node, VPS)
 
@@ -105,6 +106,8 @@ Kural: **"veri dışarı gitmez" sözü vermeyen her projede ortak ölçüm baş
 - Ekran adı ham adres değil, sabit bir ad olmalı (`#/e/F-03` → `e`); kimlik, kod, metin gönderilmez. İşlem adları sabit parçalardan (`islem:etiket_kapat`).
 - `sunucu/olcum/projeler.json`'a kayıt (adres, huni, ekran ve işlem adları); gizlilik sayfasında (TR/EN) ölçülen uygulamalar listesine ad.
 - Betik geç yüklenebilir: olaylar `window.olcumKuyruk` dizisine itilir, betik gelince gönderir.
+- Claude ve otomatik ziyaretler (30 Kasım 2026): ortak betik `navigator.webdriver` ya da tarayıcı kimliği (HeadlessChrome, Playwright, Claude, Anthropic, bot…) eşleşirse hiç göndermez; sunucu da `/v1/olay`'da aynı `OTOMASYON` kalıbıyla yok sayar. `?olcum=kapat` üst alan adına (`domain=ysfdurak.com`) `olcum_kapali=1` çerezi yazar; tek sefer bütün alt alanlarda geçerlidir. Ortak betiği kullanan yeni proje bunları kendiliğinden alır, ek iş yok.
+- **Kendi sunucu ölçümü olan proje** (Pusula gibi): ortak betik yerine kendi kaydını tutuyorsa aynı iki kuralı sunucuda uygular: `OTOMASYON` kalıbına uyan `User-Agent` ya da `olcum_kapali=1` çerezi gelen hesabı ölçme (örnek: `pusula-is-takip` → `server/analytics.js` `isAutomated`).
 - Tarama: `olcum-karar` (kapsam.json'da yok), `olcum-eksik` (yükleyici yok), `olcum-kimlik`, `olcum-kayit` (projeler.json'da yok), `olcum-soz` (söz veren projede ölçüm adresi: YÜKSEK).
 
 ## Yeni projede sıra

@@ -105,9 +105,10 @@ export interface Project {
 }
 
 export const CATEGORIES: Record<Category, { tr: string; en: string; trSlug: string; enSlug: string }> = {
-  operasyon: { tr: 'Operasyon ve depo', en: 'Operations and warehouse', trSlug: 'operasyon', enSlug: 'operations' },
-  ekip: { tr: 'İş ve ekip', en: 'Work and teams', trSlug: 'is-ve-ekip', enSlug: 'work-and-teams' },
-  veri: { tr: 'Veri ve raporlama', en: 'Data and reporting', trSlug: 'veri', enSlug: 'data' },
+  // Sıra sitede numaralı gösterilir (01 Operasyon, 02 Veri, 03 İş ve Ekip, 04 Öğrenme); renkler src/data/kumeler.ts'te.
+  operasyon: { tr: 'Operasyon ve Depo', en: 'Operations and Warehouse', trSlug: 'operasyon', enSlug: 'operations' },
+  veri: { tr: 'Veri ve Raporlama', en: 'Data and Reporting', trSlug: 'veri', enSlug: 'data' },
+  ekip: { tr: 'İş ve Ekip', en: 'Work and Teams', trSlug: 'is-ve-ekip', enSlug: 'work-and-teams' },
   ogrenme: { tr: 'Öğrenme', en: 'Learning', trSlug: 'ogrenme', enSlug: 'learning' },
 };
 
@@ -181,7 +182,7 @@ export const PROJECTS: Project[] = [
       { title: 'İş örneklemesi nedir? Gözlem sayısı ve güven aralığı', url: '/tr/rehber/is-orneklemesi-nedir/' },
       { title: 'Hat dengeleme nedir? Yamazumi grafiği ve denge verimi', url: '/tr/rehber/hat-dengeleme-yamazumi/' },
       { title: 'Standart iş kombinasyon tablosu nedir?', url: '/tr/rehber/standart-is-kombinasyon-tablosu/' },
-      { title: '7 israf nedir? Yalın üretimde israf türleri', url: '/tr/rehber/7-israf-nedir/' },
+      { title: '7 israf nedir? İsraf çeşitleri ve örnekleri', url: '/tr/rehber/7-israf-nedir/' },
       { title: 'Zaman etüdü için video çekimi ve çalışan bilgilendirme şablonu', url: '/tr/rehber/zaman-etudu-video-cekimi-calisan-bilgilendirme/' },
     ],
     tech: ['JavaScript', 'IndexedDB', 'C#', 'WPF', '.NET 8', 'SQLite', 'Excel (OpenXML)', 'Cloudflare Workers', 'GitHub Actions'],
@@ -469,7 +470,7 @@ export const PROJECTS: Project[] = [
     guides: [
       { title: 'Kaizen nedir? Çalışan öneri sistemi nasıl kurulur?', url: '/tr/rehber/kaizen-oneri-sistemi-nasil-kurulur/' },
       { title: '5S nedir? Adımları, depo örneği ve kontrol listesi', url: '/tr/rehber/5s-nedir/' },
-      { title: '7 israf nedir? Yalın üretimde israf türleri', url: '/tr/rehber/7-israf-nedir/' },
+      { title: '7 israf nedir? İsraf çeşitleri ve örnekleri', url: '/tr/rehber/7-israf-nedir/' },
     ],
     tech: ['React', 'TypeScript', 'Cloudflare Workers', 'D1 (SQLite)', 'MCP'],
     og: '/img/ivme/og.jpg',
@@ -1223,6 +1224,21 @@ export const PROJECTS: Project[] = [
     langParam: true,
     repo: GH + 'sorgu-haritasi',
     tech: ['JavaScript', 'SQL ayrıştırıcı', 'SVG', 'Web Worker', 'MCP', 'Node.js'],
+    caseStudy: {
+      tr: { results: [
+        { value: '103/103', label: 'TPC-DS sorgusunda tablo soyu bağımsız bir ayrıştırıcıyla (sqlglot) aynı' },
+        { value: '12/12', label: 'Power BI dosyasında kullanılmayan ölçü ve sütun listesi Measure Sieve ile aynı (Microsoft\'un 7 .pbix örneği dahil)' },
+        { value: '395', label: 'herkese açık gerçek SQL dosyası (7.336 ifade) çökmeden okundu' },
+        { value: '90', label: 'otomatik test her gönderimde; biri kırılırsa yayın durur' },
+      ] },
+      en: { results: [
+        { value: '103/103', label: 'TPC-DS queries with table lineage identical to an independent parser (sqlglot)' },
+        { value: '12/12', label: 'Power BI files with the same unused measure and column list as Measure Sieve (Microsoft\'s 7 .pbix samples included)' },
+        { value: '395', label: 'public real-world SQL files (7,336 statements) read without a crash' },
+        { value: '90', label: 'automated tests on every push; if one breaks, the release stops' },
+      ] },
+    },
+    method: { tr: '/tr/projeler/sorgu-haritasi/yontem-ve-gizlilik/', en: '/en/projects/sorgu-haritasi/method-and-privacy/' },
     og: '/img/sorgu-haritasi/og.jpg',
     ogEn: '/img/sorgu-haritasi/og-en.jpg',
     video: {
@@ -1233,8 +1249,8 @@ export const PROJECTS: Project[] = [
       w: 1080,
       h: 1920,
       caption: {
-        tr: '28 saniyede Sorgu Haritası: Uzun bir SQL sorgusunu çalıştırmadan okuyup tabloların nasıl bağlandığını, her sütunun nereden geldiğini ve satır kaybettirebilecek kalıpları gösteren araç.',
-        en: 'Query Map in 28 seconds: A tool that reads a long SQL query without running it and shows how the tables connect, where each column comes from and the patterns that may lose rows.',
+        tr: '28 saniyede Sorgu Haritası: SQL\'den Power BI raporuna. Sorgunun haritası, satır kaybettiren kalıplar, klasör taraması, bir değişikliğin hangi dosya, ölçü ve görseli etkileyeceği ve .pbix modelindeki kullanılmayan ölçüler.',
+        en: 'Query Map in 28 seconds: from SQL to the Power BI report. The query map, patterns that drop rows, folder scan, which files, measures and visuals a change affects, and unused measures in a .pbix model.',
       },
       loop: {
         src: '/video/sorgu-haritasi-dongu-tr.mp4',
@@ -1244,8 +1260,8 @@ export const PROJECTS: Project[] = [
         w: 1280,
         h: 720,
         alt: {
-          tr: 'Sorgu Haritası kısa döngü: harita, sütun kökeni ve riskler',
-          en: 'Query Map short loop: map, column lineage and risks',
+          tr: 'Sorgu Haritası kısa döngü: sorgu haritası, değişiklik etkisi ve akış haritası, Power BI kullanılmayan ölçüleri',
+          en: 'Query Map short loop: query map, change impact and flow map, Power BI unused measures',
         },
       },
     },
@@ -1253,20 +1269,25 @@ export const PROJECTS: Project[] = [
       { src: '/img/sorgu-haritasi/harita.webp', srcEn: '/img/sorgu-haritasi/harita-en.webp', w: 1440, h: 900, alt: { tr: 'Harita: 6 kaynak tablo, 4 CTE ve sonuç; kenarlarda join türü, kutularda bulgu sayısı', en: 'Map: 6 source tables, 4 CTEs and the result; join types on the edges, finding counts on the boxes' } },
       { src: '/img/sorgu-haritasi/koken.webp', srcEn: '/img/sorgu-haritasi/koken-en.webp', w: 1440, h: 900, alt: { tr: 'Sütun kökeni: her çıktı sütununun kaynak sütunlara kadar adım adım zinciri', en: 'Column lineage: each output column traced step by step back to its source columns' } },
       { src: '/img/sorgu-haritasi/riskler.webp', srcEn: '/img/sorgu-haritasi/riskler-en.webp', w: 1440, h: 900, alt: { tr: 'Riskler: WHERE yüzünden INNER JOIN’e dönen LEFT JOIN, NOLOCK, YEAR() ile indeks kullanamayan filtre; her bulguda neden ve öneri', en: 'Risks: a LEFT JOIN turned into an INNER JOIN by WHERE, NOLOCK and a YEAR() filter that cannot use an index; each finding with a reason and a suggestion' } },
+      { src: '/img/sorgu-haritasi/akis.webp', srcEn: '/img/sorgu-haritasi/akis-en.webp', w: 1440, h: 900, alt: { tr: 'Değişiklik etkisi: rapor.v_verimlilik değişirse yazan ve okuyan dosyalar, akış haritası, etkilenen Power BI ölçüleri ve rapor görselleri', en: 'Change impact: if rapor.v_verimlilik changes, the files that write and read it, the flow map, and the affected Power BI measures and report visuals' } },
+      { src: '/img/sorgu-haritasi/powerbi.webp', srcEn: '/img/sorgu-haritasi/powerbi-en.webp', w: 1440, h: 900, alt: { tr: 'Power BI: kullanılmayan ölçüler (zincir etiketiyle), Measure Sieve bağlantısı ve bir ölçünün etkilediği görseller', en: 'Power BI: unused measures (with the chain label), the Measure Sieve link and the visuals a measure affects' } },
     ],
     demo: {
-      tr: 'Hesap gerekmez, sorgu bilgisayarından çıkmaz. Sayfa devralınmış örnek bir depo performans sorgusuyla açılır: haritada tabloların nasıl bağlandığını, Sütun kökeni’nde her sütunun nereden geldiğini, Riskler’de satır kaybettirebilecek kalıpları gör. Kendi sorgunu yapıştırabilir ya da .sql dosyası seçebilirsin; veritabanına bağlanılmaz.',
-      en: 'No account, and your query never leaves your computer. The page opens with an inherited sample warehouse performance query: see how the tables connect on the map, where each column comes from under Column lineage and the patterns that may lose rows under Risks. You can paste your own query or choose a .sql file; nothing connects to a database.',
+      tr: 'Hesap gerekmez, sorgu bilgisayarından çıkmaz. Sayfa devralınmış örnek bir depo performans sorgusuyla açılır: haritada tabloların nasıl bağlandığını, Sütun kökeni’nde her sütunun nereden geldiğini, Riskler’de satır kaybettirebilecek kalıpları gör. Kendi sorgunu yapıştırabilir, .sql ya da .pbix dosyası seçebilir veya “Klasör tara” ile bütün bir klasörü (SQL, dbt, Power BI) verebilirsin; veritabanına bağlanılmaz.',
+      en: 'No account, and your query never leaves your computer. The page opens with an inherited sample warehouse performance query: see how the tables connect on the map, where each column comes from under Column lineage and the patterns that may lose rows under Risks. You can paste your own query, choose a .sql or .pbix file, or give a whole folder (SQL, dbt, Power BI) with “Scan a folder”; nothing connects to a database.',
     },
     tr: {
       tagline: 'Uzun bir SQL sorgusunu çalıştırmadan okuyup tabloların nasıl bağlandığını, her sütunun nereden geldiğini ve satır kaybettirebilecek kalıpları gösteren araç.',
       problem:
         'Devralınan rapor sorguları yüzlerce satırdır: iç içe CTE’ler, alt sorgular, takma adlar. “Bu sayı nereden geliyor?” ya da “bu sütunu değiştirirsem ne bozulur?” sorusunun cevabı için sorgu baştan sona okunur. Satırları sessizce kaybettiren hatalar da (WHERE yüzünden INNER’a dönen LEFT JOIN, NULL dönen NOT IN) sorgu çalıştığı ve bir sonuç verdiği için çoğu zaman fark edilmez.',
       solution: [
-        'Altı diyalekt: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite; diyalekt kendiliğinden tahmin edilir',
+        'Sekiz diyalekt: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, Databricks, SQLite; diyalekt kendiliğinden tahmin edilir; dbt modelleri de okunur',
+        'Power BI: SQL sütunundan ölçüye ve rapor görseline kadar zincir, kullanılmayan ölçü ve sütunlar, kırık başvuru ve görsel uyarıları; tablo başına akış haritası',
+        'Ekip kural ayarı, hazır şema sorgusu, PR’da değişikliğin etkisi ve VS Code eklentisi',
         'Harita: kaynak tablolar → CTE ve alt sorgular → sonuç; kenarda join türü, bir kutuya dokununca SQL’deki yeri açılır; telefonda liste görünümü',
         'Sütun kökeni iki yönlü: bir çıktının kaynak sütunlara kadar zinciri ve bir kaynak sütun değişirse etkilenen çıktılar',
-        '23 risk kuralı: koşulsuz join, INNER’a dönen LEFT JOIN, NULL dönen NOT IN, GROUP BY eksiği, kullanılmayan join ve CTE, indeks kullanamayan filtre, WHERE’siz UPDATE/DELETE…; her birinde neden ve öneri',
+        '38 risk kuralı: koşulsuz join, INNER’a dönen LEFT JOIN, NULL dönen NOT IN, toplamı çoğaltan bire-çok join, sıfıra bölme, WHERE’siz UPDATE/DELETE…; her birinde neden ve öneri, güvenli olanlarda düzeltilmiş SQL, dokuzunda sorunu veride gösterecek kontrol sorgusu',
+        'Proje taraması: bir klasördeki SQL dosyaları, Power BI (.pbit, .pbix, .tmdl), dbt, SSIS (.dtsx) ve SSRS (.rdl) birlikte okunur; bir tablo ya da sütun değişirse hangi rapor etkilenir, aynı metrik nerede farklı hesaplanıyor; Excel rapor ve CI kalite kapısı',
         'Hataya dayanıklı: tanımadığı parçayı atlar, “okunamayan parçalar” listesine yazar, kalanı gösterir; prosedür gövdesindeki sorgular tek tek okunur',
         'İsteğe bağlı şema (CREATE TABLE ya da INFORMATION_SCHEMA çıktısı) ile SELECT * ve tablo adı yazılmamış sütunlar da çözülür',
         'Markdown belge ve SVG harita çıktısı; aynı çekirdek yerel bir MCP sunucusu olarak da çalışır',
@@ -1278,10 +1299,13 @@ export const PROJECTS: Project[] = [
       problem:
         'Inherited report queries run to hundreds of lines: nested CTEs, subqueries, aliases. To answer “where does this number come from?” or “what breaks if I change this column?” the query is read from top to bottom. Errors that silently lose rows (a LEFT JOIN turned into an INNER JOIN by WHERE, a NOT IN that returns nothing because of NULL) often go unnoticed because the query runs and returns a result.',
       solution: [
-        'Six dialects: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite; the dialect is guessed automatically',
+        'Eight dialects: SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, Snowflake, Databricks, SQLite; the dialect is guessed automatically; dbt models are read too',
+        'Power BI: lineage from a SQL column to a measure and a report visual, unused measures and columns, broken reference and visual warnings; a flow map per table',
+        'Team rule settings, a ready schema query, PR change impact and a VS Code extension',
         'Map: source tables → CTEs and subqueries → result; join types on the edges, tap a box to open its place in the SQL; a list view on phones',
         'Column lineage both ways: an output traced back to its source columns, and the outputs affected if a source column changes',
-        '23 risk rules: unconditional joins, a LEFT JOIN turned INNER, NOT IN returning nothing because of NULL, missing GROUP BY, unused joins and CTEs, filters that cannot use an index, UPDATE/DELETE without WHERE…; each with a reason and a suggestion',
+        '38 risk rules: unconditional joins, a LEFT JOIN turned INNER, NOT IN returning nothing because of NULL, one-to-many joins that double-count totals, division by zero, UPDATE/DELETE without WHERE…; each with a reason and a suggestion, a rewritten SQL where it is safe, and in nine of them a check query that shows the problem in the data',
+        'Project scan: SQL files in a folder are read together with Power BI (.pbit, .pbix, .tmdl), dbt, SSIS (.dtsx) and SSRS (.rdl); which report is affected if a table or column changes, where the same metric is calculated differently; Excel report and a CI quality gate',
         'Fault tolerant: parts it does not recognise are skipped and listed as “parts that could not be read”, the rest is shown; queries inside procedure bodies are read one by one',
         'With an optional schema (CREATE TABLE or INFORMATION_SCHEMA output), SELECT * and columns without a table prefix are resolved too',
         'Markdown document and SVG map output; the same core also runs as a local MCP server',

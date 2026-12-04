@@ -1,30 +1,35 @@
 ---
-import { CATEGORIES, ENV_LABEL, ENV_SHORT, HOSTING_LABEL, PLATFORM, hasFieldResult, projectName, projectPath, tryHref, type Lang, type Project } from '../data/projects';
+// Proje kartı: görsel → küme hapı + nerede çalışır → ad → tanım → ortam kutusu → Nasıl çalışır / Dene.
+import { CATEGORIES, ENV_LABEL, HOSTING_LABEL, PLATFORM, hasFieldResult, projectName, projectPath, tryHref, type Lang, type Project } from '../data/projects';
+import { kumeBul } from '../data/kumeler';
 import { useT } from '../i18n/ui';
+import { durumBul, tarihYaz } from '../data/durum';
 
 interface Props {
   project: Project;
   lang: Lang;
+  /** Eski çağrılarla uyum için durur; küme hapı artık her kartta görünür. */
   showCategory?: boolean;
 }
-const { project: p, lang, showCategory = false } = Astro.props;
+const { project: p, lang } = Astro.props;
 const t = useT(lang);
+const kume = kumeBul(p.category);
+const durum = durumBul(p.slug);
 ---
 
-<article class="card project-card" data-cat={p.category} data-platform={PLATFORM[p.hosting].join(' ')}>
+<article class="card project-card" data-cat={p.category} data-platform={PLATFORM[p.hosting].join(' ')} data-featured={p.featured ? '1' : undefined} data-renk={kume.renk}>
   <div class="card-media">
     <a class="card-thumb" href={projectPath(p, lang)} tabindex="-1" aria-hidden="true"><img src={`/img/kart/${p.slug}-${lang}.webp`} alt={`${projectName(p, lang)} – ${lang === 'tr' ? 'ekran görüntüsü' : 'screenshot'}`} width="800" height="500" loading="lazy" decoding="async" /></a>
-    {/* Sentetik demo notu artık kartta değil, liste üstünde tek satır (evidence.note). Kartta yalnız olumlu ayrım kalır. */}
     {hasFieldResult(p) && <span class="card-tag" title={t('evidence.field.title')}>{t('evidence.field')}</span>}
   </div>
-  <p class="card-meta">
-    {showCategory && <span>{CATEGORIES[p.category][lang]} · </span>}
-    <span>{HOSTING_LABEL[p.hosting][lang]}</span>
-    {lang === 'en' && p.turkishOnly && <span> · For Turkish speakers</span>}
-  </p>
+  <div class="card-ust">
+    <span class="kume-hap">{CATEGORIES[p.category][lang]}</span>
+    <span class="barindirma">{HOSTING_LABEL[p.hosting][lang]}{lang === 'en' && p.turkishOnly && ' · For Turkish speakers'}</span>
+  </div>
   <h3><a href={projectPath(p, lang)}>{projectName(p, lang)}</a></h3>
-  <p>{p[lang].tagline}</p>
-  <p class="card-env" title={ENV_LABEL[p.env][lang]}><span aria-hidden="true">{ENV_SHORT[p.env].icon}</span> {ENV_SHORT[p.env][lang]}<span class="sr-only">: {ENV_LABEL[p.env][lang].split(':').slice(1).join(':').trim()}</span></p>
+  <p class="tanim">{p[lang].tagline}</p>
+  <p class="card-env">{ENV_LABEL[p.env][lang]}</p>
+  {durum && <p class="card-durum">{lang === 'tr' ? 'Son doğrulama' : 'Last verified'}: <time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time></p>}
   <p class="card-actions">
     <a class="card-link" href={projectPath(p, lang)}>{t('project.how')} →</a>
     {p.url && <a class="card-link try" href={tryHref(p, lang)}>{t('project.try')} ↗</a>}

@@ -1,0 +1,220 @@
+{
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır).",
+  "projeler": {
+    "pusula": {
+      "depo": "ysfdurak/pusula-is-takip",
+      "kap": "pusula",
+      "port": 8080,
+      "mem": "512m",
+      "env": {
+        "AUTH_MODE": "dev",
+        "NODE_ENV": "development",
+        "DATA_DIR": "/data"
+      },
+      "k6": {
+        "tohum": "tools/yuk-testi/tohum.mjs",
+        "senaryo": "tools/yuk-testi/senaryo.js",
+        "gun": "30"
+      }
+    },
+    "kalkan": {
+      "depo": "ysfdurak/kalkan",
+      "kap": "kalkan",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MAX": "5000",
+        "DEMO_PER_IP_HOUR": "100"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId"
+    },
+    "zimmet": {
+      "depo": "ysfdurak/zimmet",
+      "kap": "zimmet",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MAX": "5000",
+        "DEMO_PER_IP_HOUR": "100"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam"
+    },
+    "nabiz": {
+      "depo": "ysfdurak/nabiz",
+      "kap": "nabiz",
+      "port": 8080,
+      "mem": "320m",
+      "env": {
+        "DEMO_AZAMI_ALAN": "5000",
+        "IP_GUNLUK_ALAN": "1000",
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
+        "ANALIZ_URL": "http://nabiz-analiz:8000"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "bagimli": [
+        "ariza-defteri",
+        "nabiz-analiz"
+      ]
+    },
+    "emanet": {
+      "depo": "ysfdurak/emanet",
+      "kap": "emanet",
+      "port": 8000,
+      "mem": "768m",
+      "env": {
+        "EMANET_ZIYARETCI_EN_FAZLA": "5000"
+      },
+      "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": ""
+    },
+    "ariza-defteri": {
+      "depo": "ysfdurak/ariza-defteri",
+      "kap": "ariza-defteri",
+      "port": 8080,
+      "mem": "256m",
+      "env": {}
+    },
+    "nabiz-analiz": {
+      "depo": "ysfdurak/nabiz-analiz",
+      "kap": "nabiz-analiz",
+      "port": 8000,
+      "mem": "384m",
+      "env": {
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080"
+      }
+    },
+    "diyalog": {
+      "depo": "ysfdurak/diyalog-atolyesi",
+      "kap": "diyalog",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "MODEL_MODE": "mock"
+      }
+    },
+    "destek": {
+      "depo": "ysfdurak/destek-merkezi",
+      "kap": "destek",
+      "port": 8080,
+      "mem": "512m",
+      "env": {
+        "DEMO_MODE": "true",
+        "DESTEK_BASE_URL": "https://destek.yuk.test/"
+      }
+    },
+    "termin": {
+      "depo": "ysfdurak/termin-olasiligi",
+      "kap": "termin",
+      "port": 8080,
+      "mem": "384m",
+      "env": {}
+    },
+    "emanet-kurum": {
+      "depo": "ysfdurak/emanet",
+      "kap": "emanet-kurum",
+      "port": 8000,
+      "mem": "768m",
+      "env": {
+        "EMANET_ZIYARETCI": "0"
+      },
+      "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "",
+      "yalniz_hedef": true,
+      "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum)."
+    },
+    "nabiz-kurum": {
+      "depo": "ysfdurak/nabiz",
+      "kap": "nabiz-kurum",
+      "port": 8080,
+      "mem": "320m",
+      "env": {
+        "DEMO_AZAMI_ALAN": "5000",
+        "IP_GUNLUK_ALAN": "1000",
+        "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
+        "ANALIZ_URL": "http://nabiz-analiz:8000",
+        "MOD": "kurum",
+        "GIRIS": "site",
+        "SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "bagimli": [
+        "ariza-defteri",
+        "nabiz-analiz"
+      ],
+      "yalniz_hedef": true,
+      "kayit_env": {
+        "YUK_SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
+      },
+      "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir."
+    },
+    "kalkan-kurum": {
+      "depo": "ysfdurak/kalkan",
+      "kap": "kalkan-kurum",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MODE": "false",
+        "BILDIRIM_KODU": "yuktesti2026"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "yalniz_hedef": true,
+      "kayit_env": {
+        "YUK_KURUM_PAROLA": "yuk-kurum-parola-2026",
+        "YUK_BILDIRIM_KODU": "yuktesti2026"
+      },
+      "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
+      "_not": "Kurum kipi: girişli (amir/uzman/müdür parola, çalışan QR kodu), tek veritabanı, sentetik geçmiş tohumlanır."
+    },
+    "zimmet-kurum": {
+      "depo": "ysfdurak/zimmet",
+      "kap": "zimmet-kurum",
+      "port": 8080,
+      "mem": "384m",
+      "env": {
+        "DEMO_MODE": "false",
+        "KIOSK_KODU": "yuktestikiosk2026"
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py",
+      "yeni_kimlik": "istemciId",
+      "yalniz_hedef": true,
+      "kayit_env": {
+        "YUK_KURUM_PAROLA": "yuk-kurum-parola-2026",
+        "YUK_KIOSK_KODU": "yuktestikiosk2026",
+        "YUK_PIN": "482913"
+      },
+      "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
+      "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 614 çalışan, tek veritabanı. kisi: her sanal kullanıcı tohumdaki 600 çalışandan birinin siciliyle (kayıt tek kişiyle alınır).",
+      "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam",
+      "kisi": "sicil=20001-20600"
+    },
+    "olcum": {
+      "depo": "ysfdurak/ysfdurak.com",
+      "klasor": "sunucu/olcum",
+      "kap": "olcum",
+      "port": 8080,
+      "mem": "192m",
+      "pg": true,
+      "env": {
+        "YONETIM_SIFRE": "yuk-testi-yonetim-sifresi",
+        "ADRES_DENETIMI": "1"
+      },
+      "k6": {
+        "senaryo": "sablonlar/kurum-paketi/yuk/ortak/senaryolar/olcum.js"
+      }
+    }
+  }
+}

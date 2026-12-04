@@ -1,25 +1,33 @@
 ---
+// Ana sayfa: açılış → dört çözüm kümesi → üç projede kanıt → seçili canlı projeler (sekmeli) → Rehber köprüsü.
+// Bütün sayılar verilerden hesaplanır (projects.ts, rota.json, Rehber dosyaları).
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
-import { CATEGORIES, byCategory, featured, type Category, type Lang } from '../data/projects';
+import KanitKartlari from './KanitKartlari.astro';
+import { PROJECTS, featured, projectName, tryHref, type Lang } from '../data/projects';
+import { KUMELER, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
+import { YAYINDAKILER } from '../data/rota';
+import { REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = lang === 'tr';
 const t = useT(lang);
-const other: Lang = lang === 'tr' ? 'en' : 'tr';
-// Projesi olmayan kategori gösterilmez.
-const cats = (Object.keys(CATEGORIES) as Category[]).filter((c) => byCategory(c).length > 0);
+const other: Lang = tr ? 'en' : 'tr';
 const projectsHref = NAV[lang].projects;
-const total = cats.reduce((n, c) => n + byCategory(c).length, 0);
-const stats = lang === 'tr'
-  ? [[String(total), 'canlı proje'], [String(cats.length), 'alan'], ['0', 'kurulum: tarayıcıda dene']]
-  : [[String(total), 'live projects'], [String(cats.length), 'areas'], ['0', 'installs: try in the browser']];
-// Öne çıkan projeler (projects.ts'te featured: true; 3 tane tutulur ki tek sıra olsun).
-// Açılıştaki görsel kolaj da aynı projelerden oluşur, böylece görseller aşağıdaki kartlarla eşleşir.
-const one = featured();
-const kolaj = one.map((p) => p.slug).slice(0, 3);
+const total = PROJECTS.length;
+const rehberler = tr ? rehberYazilari() : [];
+// Sayılar dürüst: canlı projeler ayrı, Rota'da yolda olanlar (pilot, geliştirme, bekleyen, fikir) ayrı. Her biri bir sayfaya gider.
+const yolda = YAYINDAKILER.filter((k) => k.durum !== 'canli').length;
+const stats: [string, string, string][] = tr
+  ? [[String(total), 'canlı proje', projectsHref], [String(yolda), "Rota'da yolda", NAV.tr.rota], [String(rehberler.length), 'rehber', '/tr/rehber/']]
+  : [[String(total), 'live projects', projectsHref], [String(yolda), 'on the roadmap', NAV.en.rota]];
+// "Hemen dene": öne çıkanların ilki, tek tıkla demoya gider.
+const ilkDemo = featured().find((p) => p.url);
+// Açılıştaki görsel kolaj öne çıkan projelerden oluşur, böylece görseller aşağıdaki kartlarla eşleşir.
+const kolaj = featured().map((p) => p.slug).slice(0, 3);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -34,12 +42,15 @@ const jsonLd = {
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">{t('home.kicker')}</p>
+        <p class="kicker">{tr ? 'Kurulumsuz denenebilir demolar' : 'Demos you can try without installing'}</p>
         <h1>{SITE.title[lang]}</h1>
         <p class="lead">{t('home.lead')}</p>
-        <p><a class="btn primary" href={projectsHref}>{t('home.cta')}</a></p>
+        <div class="dugme-sirasi">
+          {ilkDemo && <a class="btn primary" href={tryHref(ilkDemo, lang)}>{tr ? 'Hemen dene' : 'Try it now'}: {projectName(ilkDemo, lang)} ↗</a>}
+          <a class="btn" href={projectsHref}>{t('home.cta')} →</a>
+        </div>
         <ul class="hero-stats">
-          {stats.map(([v, l]) => <li><strong>{v}</strong> <span>{l}</span></li>)}
+          {stats.map(([v, l, u]) => <li><a href={u}><strong>{v}</strong> <span>{l}</span></a></li>)}
         </ul>
       </div>
       <div class="hero-kolaj" aria-hidden="true">
@@ -48,22 +59,94 @@ const jsonLd = {
     </div>
   </section>
 
-
-  <section class="wrap">
-    <h2>{t('home.featured')}</h2>
-    <p class="demo-not">{t('evidence.note')}</p>
-    <div class="grid">{one.map((p) => <ProjectCard project={p} lang={lang} showCategory />)}</div>
-  </section>
-
-  <section class="wrap">
-    <h2>{t('home.categories')}</h2>
-    <div class="grid cats">
-      {cats.map((c) => (
-        <a class="card cat" href={`${projectsHref}#${lang === 'tr' ? CATEGORIES[c].trSlug : CATEGORIES[c].enSlug}`}>
-          <h3>{CATEGORIES[c][lang]}</h3>
-          <p class="card-meta">{byCategory(c).length} {lang === 'tr' ? 'proje' : byCategory(c).length === 1 ? 'project' : 'projects'}</p>
+  <section class="wrap bolum" aria-labelledby="kume-h">
+    <div class="bolum-bas">
+      <div>
+        <p class="kicker">{tr ? 'Sistematik yapı' : 'How it is organised'}</p>
+        <h2 id="kume-h">{tr ? 'Dört ana çözüm kümesi' : 'Four solution areas'}</h2>
+        <p class="alt">{tr ? 'Canlı uygulamalar, geliştirilen Rota çalışmaları ve teknik rehberler çözdükleri probleme göre dört alanda toplanır.' : 'Live apps and roadmap work are grouped into four areas by the problem they solve.'}</p>
+      </div>
+    </div>
+    <div class="kume-grid">
+      {KUMELER.map((k) => (
+        <a class="card kume-kart" data-renk={k.renk} href={`${projectsHref}#${kumeSlug(k.id, lang)}`}>
+          <span class="no-rozet">{k.no}</span>
+          <h3>{kumeAd(k.id, lang)}</h3>
+          <p>{k.aciklama[lang]}</p>
+          <span class="kume-alt">
+            <span>{canliSayisi(k.id)} {tr ? 'canlı' : 'live'} · +{rotaSayisi(k.id)} {tr ? 'rota' : 'on roadmap'}</span>
+            <span class="ok" aria-hidden="true">→</span>
+          </span>
         </a>
       ))}
     </div>
   </section>
+
+  <div class="bant"><KanitKartlari lang={lang} /></div>
+
+  <section class="wrap bolum vitrin" aria-labelledby="vitrin-h">
+    <div class="bolum-bas">
+      <div>
+        <p class="kicker">{tr ? 'Uygulama vitrini' : 'App showcase'}</p>
+        <h2 id="vitrin-h">{tr ? 'Seçili canlı projeler' : 'Selected live projects'}</h2>
+        <p class="alt">{tr ? 'Kümeye göre filtreleyerek projelerin nasıl çalıştığını inceleyebilir ya da doğrudan tarayıcıda deneyebilirsiniz.' : 'Filter by area to see how each project works, or try it straight in your browser.'}</p>
+      </div>
+      <a class="btn kucuk" href={projectsHref}>{tr ? 'Tümünü kümeleriyle gör →' : 'See all by area →'}</a>
+    </div>
+    <div class="sekmeler" role="tablist" aria-label={tr ? 'Proje filtresi' : 'Project filter'} hidden>
+      <button type="button" class="cip" role="tab" aria-selected="true" data-sekme="one">{tr ? 'Öne çıkanlar' : 'Featured'}</button>
+      {KUMELER.map((k) => <button type="button" class="cip" role="tab" aria-selected="false" data-sekme={k.id}><span class="no">{k.no}</span>{kumeAd(k.id, lang)}</button>)}
+      <button type="button" class="cip" role="tab" aria-selected="false" data-sekme="hepsi">{tr ? 'Tümü' : 'All'} ({total})</button>
+    </div>
+    <p class="demo-not">{t('evidence.note')}</p>
+    <div class="grid uc vitrin-grid">
+      {PROJECTS.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </section>
+
+  {tr && (
+    <section class="wrap bolum" aria-labelledby="rehber-h">
+      <div class="bolum-bas">
+        <div>
+          <p class="kicker">Rehber → araç köprüsü</p>
+          <h2 id="rehber-h">Uygulamalı mühendislik rehberleri</h2>
+          <p class="alt">Adım adım formüller ve örnek hesaplarla hazırlanan {rehberler.length} rehber, dört konu kümesinde ilgili ücretsiz araçlarla birlikte sunulur.</p>
+        </div>
+        <a class="btn kucuk" href="/tr/rehber/">{rehberler.length} rehberin tümü →</a>
+      </div>
+      <ul class="rk-liste">
+        {REHBER_KUMELERI.map((k) => (
+          <li data-renk={k.renk}>
+            <a href={`/tr/rehber/#${k.id}`}>
+              <span class="kume-no" aria-hidden="true">{k.no}</span>
+              <span class="rk-metin"><strong>{k.baslik}</strong><span>{rehberler.filter((g) => g.kume === k.id).length} rehber · araç: {k.arac.ad}</span></span>
+              <span class="ok" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
+
+<script>
+  // Vitrin sekmeleri: varsayılan "Öne çıkanlar". JS yoksa sekmeler gizli kalır ve yalnız öne çıkanlar görünür.
+  const sekmeler = document.querySelector<HTMLElement>('.vitrin .sekmeler');
+  const kartlar = [...document.querySelectorAll<HTMLElement>('.vitrin-grid .project-card')];
+  const goster = (s: string) => {
+    kartlar.forEach((k) => { k.hidden = !(s === 'hepsi' || (s === 'one' ? k.dataset.featured === '1' : k.dataset.cat === s)); });
+    sekmeler?.querySelectorAll('[data-sekme]').forEach((b) => b.setAttribute('aria-selected', String((b as HTMLElement).dataset.sekme === s)));
+  };
+  if (sekmeler) {
+    sekmeler.hidden = false;
+    sekmeler.querySelectorAll<HTMLButtonElement>('[data-sekme]').forEach((b) => b.addEventListener('click', () => goster(b.dataset.sekme!)));
+  }
+  document.querySelector('.vitrin-grid')?.classList.add('js');
+  goster('one');
+</script>
+
+<style>
+  /* JS çalışmadan önce de yalnız öne çıkanlar görünsün (sayfa zıplamasın) */
+  .vitrin-grid :global(.project-card:not([data-featured])) { display: none; }
+  .vitrin-grid.js :global(.project-card:not([data-featured])) { display: flex; }
+</style>

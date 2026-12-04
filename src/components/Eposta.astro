@@ -1,0 +1,18 @@
+---
+// E-posta adresini HTML'e düz yazmadan gösterir (adres toplayan botlara karşı).
+// Adres ters çevrilip base64 ile data-eposta özniteliğine konur; sayfa açılınca
+// Base.astro'daki küçük betik onu çözer, bağlantıyı mailto: yapar ve adresi gösterir.
+// JavaScript yoksa "iletisim (at) ysfdurak (dot) com" biçimi görünür ve bağlantı İletişim sayfasına gider.
+// Neden Cloudflare'in e-posta gizlemesi değil: site Workers'tan sunulduğu için Cloudflare HTML'e dokunmuyor.
+import { SITE } from '../data/site';
+import { NAV } from '../i18n/ui';
+import type { Lang } from '../data/projects';
+
+interface Props { lang: Lang; konu?: string; class?: string }
+const { lang, konu, class: sinif } = Astro.props;
+const adres = SITE.email[lang];
+const kod = Buffer.from([...adres].reverse().join(''), 'utf8').toString('base64');
+const [ad, alan] = adres.split('@');
+const yedek = `${ad} (at) ${alan.replace(/\./g, ' (dot) ')}`;
+---
+<a class={sinif} href={NAV[lang].contact} data-eposta={kod} data-konu={konu}>{yedek}</a>
