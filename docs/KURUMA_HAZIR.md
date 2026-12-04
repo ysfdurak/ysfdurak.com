@@ -2,7 +2,7 @@
 
 Kasım 2026 kararı: portföy projeleri bir şirkette ya da okulda **kurulabilir hâlde** tutulur. Paket GitHub'da (Releases + ghcr.io imajı), site ise vitrin ve "Kurumunuzda kurun" kapısıdır. Kurumlar kullanırsa haberimiz olur, ama **yalnız onların açık onayıyla**: gizli "eve haber veren" kod yoktur.
 
-İlk uygulanan proje ve başvuru örneği: **İvme** (`ysfdurak/ivme-oneri-kaizen` → `kurulum/`). Şablon dosyalar: [`sablonlar/kurulum-kiti/`](../sablonlar/kurulum-kiti/).
+İlk uygulanan proje ve başvuru örneği: **İvme** (`ysfdurak/ivme-oneri-kaizen` → `kurulum/`). İkinci: **Destek Merkezi** (`ysfdurak/destek-merkezi` → `kurulum/`, VPS projesi; Node + SQLite, ilk yönetici ortam değişkeninden, haberleşme `server/kurulum.mjs`). Şablon dosyalar: [`sablonlar/kurulum-kiti/`](../sablonlar/kurulum-kiti/).
 
 ## 1. Her projede (kontrol listesi)
 
@@ -24,6 +24,7 @@ Kasım 2026 kararı: portföy projeleri bir şirkette ya da okulda **kurulabilir
 Proje türüne göre:
 
 - **Cloudflare Workers projesi (İvme gibi):** iki yol. A: kurumun Cloudflare hesabı (`wrangler.jsonc` → `env.kurum`, `CLOUDFLARE_ENV=kurum`). B: Docker'da workerd (wrangler yerel kipi). Başlatıcıda `X_LOCAL_EXPLORER=false` (yoksa `/cdn-cgi/local/explorer` veritabanını okuyup yazmaya açar), `X_LOCAL_OBSERVABILITY=false`, `WRANGLER_SEND_METRICS=false`, `CLOUDFLARE_CF_FETCH_ENABLED=false`, `npm_config_registry=http://127.0.0.1:9/`. Ayarlar `--env-file` ile; değerlerde `$` kaçışlanır (dotenv-expand). Şablon: `sablonlar/kurulum-kiti/workers/baslat.sh`.
+- **VPS projesi, SQLite (Destek Merkezi gibi):** compose'ta yalnız uygulama + veri birimi; yedek `VACUUM INTO` ile çalışırken alınır (`server/yedek.mjs al | dogrula | geri`). Duman testinde istek konteynerin içinden `node:http` ile atılır (Host başlığı ayarlanan alan adı olmalı; `fetch` Host başlığını değiştirmez).
 - **VPS projesi (Node + PostgreSQL):** compose'a PostgreSQL servisi eklenmiş **tek başına** sürüm (`kurulum/compose.yml`: uygulama + `postgres:<sabit>` + birim). Bizim VPS'teki ortak PostgreSQL ve Caddy düzeni kuruma taşınmaz. Yedek `pg_dump`.
 - **Python servisi:** aynı ilke, `sablonlar/python-servis` üzerine kurum compose'u.
 - **Statik / tarayıcıda çalışan araç:** Docker gerekmez. Release'e `dist` zip'i + "iç ağdaki herhangi bir web sunucusuna (IIS, nginx) kopyalayın" rehberi. Haberleşme yalnız "E-postayla bildir" bağlantısı (sunucu yok).
@@ -69,4 +70,4 @@ iki şablon (yük testi yerine büyük dosya/başarım testi, OIDC yerine yok, y
 yalnız nesnel bir başvuru (yayımlanmış tablo, sertifikalı kütüphane, kamu veri seti) olan projede yapılır.
 
 
-İvme (yapıldı) → Destek Merkezi → Pusula → Emanet → TPM (Arıza Defteri, Nabız) → Kalkan → Zimmet → Termin → Diyalog/Aday (yapay zekâ anahtarı kurumun kendi anahtarı) → tarayıcı araçları (Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Measure Sieve: statik paket) → Windows uygulamaları (Zaman Etüdü, Duruş, ShiftFlow). Kesit ailesi öğrenme sitesidir, kurulum kiti yerine "iç ağda yayınlama" notu yeter.
+İvme (yapıldı) → Destek Merkezi (yapıldı, 1.8.0) → Pusula → Emanet → TPM (Arıza Defteri, Nabız) → Kalkan → Zimmet → Termin → Diyalog/Aday (yapay zekâ anahtarı kurumun kendi anahtarı) → tarayıcı araçları (Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Measure Sieve: statik paket) → Windows uygulamaları (Zaman Etüdü, Duruş, ShiftFlow). Kesit ailesi öğrenme sitesidir, kurulum kiti yerine "iç ağda yayınlama" notu yeter.
