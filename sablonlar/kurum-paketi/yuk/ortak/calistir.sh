@@ -157,6 +157,16 @@ done
 # Kaynak kaydı
 ( while true; do docker stats --no-stream --format '{{.Name}},{{.CPUPerc}},{{.MemUsage}}' | sed "s/^/$(date +%s),/" >> "$SONUC/kaynak.csv"; sleep 5; done ) &
 IZLE=$!
+# Hedef kabın baskı kaydı (2 sn): cgroup PSI (işlemci/bellek/disk bekleme) ve kirli sayfa. Duraklamanın nedeni
+# işlemci mi, bellek geri kazanımı mı, disk yazımı mı ayırt edilsin diye (Zimmet demo duraklaması, Aralık 2026).
+HKAP=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$HEDEF")
+( echo "zaman,cpu_some10,mem_some10,mem_full10,io_some10,io_full10,dirty_mb,writeback_mb,file_mb,anon_mb" > "$SONUC/baski.csv"
+  while true; do
+    docker exec "$HKAP" sh -c 'cd /sys/fs/cgroup 2>/dev/null && for f in cpu memory io; do grep -h "" $f.pressure 2>/dev/null | sed "s/^/$f /"; done; grep -E "^(file_dirty|file_writeback|file|anon) " memory.stat' 2>/dev/null \
+    | awk -v t="$(date +%s)" '{for(i=2;i<=NF;i++){split($i,a,"="); if(a[1]=="avg10") v[$1" "$2]=a[2]}} $1=="file_dirty"{d=$2} $1=="file_writeback"{w=$2} $1=="file"{f=$2} $1=="anon"{an=$2}
+      END{printf "%s,%s,%s,%s,%s,%s,%.0f,%.0f,%.0f,%.0f\n", t, v["cpu some"], v["memory some"], v["memory full"], v["io some"], v["io full"], d/1048576, w/1048576, f/1048576, an/1048576}' >> "$SONUC/baski.csv"
+    sleep 2; done ) &
+BASKI=$!
 
 # Katman 2: oynatma (hedef ve komşular aynı anda)
 PIDLER=()
@@ -190,8 +200,16 @@ PY
   ki=$(q 'print(d[sys.argv[1]].get("kisi",""))' "$p")
   # Yük üreticisi tek süreçte doyabilir (ölçülen süre istemcinin olur): hedef PARCA sürece bölünür
   parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
+  # Oynatma kabın köprü IP'sine doğrudan gider (DOGRUDAN=0 ile yayımlanan port). VPS'te Caddy kaplara Docker ağı üzerinden
+  # bağlanır; yayımlanan port docker-proxy'den geçer ve ara ara 8–30 sn takılıyordu (Zimmet, Aralık 2026: sunucuda 3 sn'yi
+  # aşan istek 0 iken istemci 30 sn zaman aşımı görüyordu). Origin başlığı HAR'dan aynı kalır.
+  adres="http://127.0.0.1:${HOSTPORT[$p]}/"
+  if [ "${DOGRUDAN:-1}" = "1" ]; then
+    ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")")
+    adres="http://$ip:$(q 'print(d[sys.argv[1]]["port"])' "$p")/"; echo "$p doğrudan: $adres"
+  fi
   for i in $(seq 1 "$parca"); do
-    NODE "$YUK/oynat.mjs" --har "$hars" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
+    NODE "$YUK/oynat.mjs" --har "$hars" --adres "$adres" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
       --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} ${ra:+--ret-alani "$ra"} ${ki:+--kisi "$ki" --kisi-kaydir $(( (i - 1) * (n / parca) ))} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
     PIDLER+=($!)
   done
@@ -210,7 +228,16 @@ if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
 fi
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
 [ -n "$AJAN_PID" ] && { wait "$AJAN_PID" || true; }
-kill "$IZLE" 2>/dev/null || true
+kill "$IZLE" "$BASKI" 2>/dev/null || true
+# Baskı özeti: en kötü 2 sn ve kirli sayfa tepe değeri
+python3 - "$SONUC/baski.csv" <<'PYB' | tee "$SONUC/baski.txt" || true
+import csv,sys
+r=[x for x in csv.DictReader(open(sys.argv[1])) if x["cpu_some10"]]
+if r:
+    for k in ["cpu_some10","mem_some10","mem_full10","io_some10","io_full10","dirty_mb","writeback_mb","file_mb","anon_mb"]:
+        print(f"baskı {k}: en çok {max(float(x[k] or 0) for x in r):.1f}")
+PYB
+echo "::group::baskı zaman serisi"; cat "$SONUC/baski.csv" 2>/dev/null; echo "::endgroup::"
 for p in $YUKLU; do
   if [ -f "$SONUC/$p/k6.json" ]; then
     N=$([ "$p" = "$HEDEF" ] && echo "$KULLANICI" || echo "$KOMSU") python3 - "$SONUC/$p/k6.json" "$SONUC/$p/oynat.json" <<'PY'
@@ -241,6 +268,12 @@ fi
 for p in $ACIK; do kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker logs --tail 200 "$kap" > "$SONUC/log-$p.txt" 2>&1 || true
   docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.Status}}' "$kap" > "$SONUC/durum-$p.txt" 2>&1 || true; done
 
+echo "::group::hedef tanı satırları ve bağlantı hataları"
+docker logs "$HKAP" 2>&1 | grep -E "TANI " | tail -200 || true
+echo "yavaş istekler (sunucu tarafı, >3 sn): $(docker logs "$HKAP" 2>&1 | grep -c TANI_YAVAS)"
+docker logs "$HKAP" 2>&1 | grep TANI_YAVAS | awk '{print $3,$4,$6,$7}' | sort | uniq -c | sort -rn | head -20 || true
+grep -h "ilk bağlantı hatası" "$SONUC/$HEDEF"/oynat-*.txt 2>/dev/null || true
+echo "::endgroup::"
 ONEK="$ONEK" KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
 cat "$SONUC/ozet.md"
 if [ "${TEMIZLE:-0}" = "1" ]; then
