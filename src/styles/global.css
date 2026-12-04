@@ -21,7 +21,7 @@
   --tag-bg: rgba(255, 255, 255, 0.94);
   --on-accent: #ffffff;
   --d-canli: #0f766e; --d-pilot: #7c3aed; --d-gelistiriliyor: #2563eb; --d-beklemede: #b45309;
-  --k-teal: #0d9488; --k-blue: #2563eb; --k-purple: #7c3aed; --k-amber: #d97706;
+  --k-teal: #0d9488; --k-blue: #2563eb; --k-purple: #7c3aed; --k-amber: #d97706; --k-rose: #db2777;
   color-scheme: light;
   --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -49,7 +49,7 @@
     --tag-bg: rgba(7, 11, 20, 0.9);
     --on-accent: #07211e;
     --d-canli: #2dd4bf; --d-pilot: #c4b5fd; --d-gelistiriliyor: #93c5fd; --d-beklemede: #fcd34d;
-    --k-teal: #2dd4bf; --k-blue: #60a5fa; --k-purple: #a78bfa; --k-amber: #fbbf24;
+    --k-teal: #2dd4bf; --k-blue: #60a5fa; --k-purple: #a78bfa; --k-amber: #fbbf24; --k-rose: #f472b6;
     color-scheme: dark;
   }
 }
@@ -72,7 +72,7 @@
   --tag-bg: rgba(7, 11, 20, 0.9);
   --on-accent: #07211e;
   --d-canli: #2dd4bf; --d-pilot: #c4b5fd; --d-gelistiriliyor: #93c5fd; --d-beklemede: #fcd34d;
-  --k-teal: #2dd4bf; --k-blue: #60a5fa; --k-purple: #a78bfa; --k-amber: #fbbf24;
+  --k-teal: #2dd4bf; --k-blue: #60a5fa; --k-purple: #a78bfa; --k-amber: #fbbf24; --k-rose: #f472b6;
   color-scheme: dark;
 }
 
@@ -430,6 +430,7 @@ a.card:hover, .card.hover:hover { border-color: color-mix(in srgb, var(--ink-sof
 [data-renk='blue'] { --k: var(--k-blue); }
 [data-renk='purple'] { --k: var(--k-purple); }
 [data-renk='amber'] { --k: var(--k-amber); }
+[data-renk='rose'] { --k: var(--k-rose); }
 .no-rozet { display: inline-flex; align-items: center; height: 24px; padding: 0 0.55rem; border-radius: 6px; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); }
 .kume-hap { display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: var(--k); background: color-mix(in srgb, var(--k) 13%, transparent); }
 

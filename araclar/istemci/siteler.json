@@ -1,0 +1,31 @@
+{
+  "_aciklama": "Haftalık istemci performans testi (istemci-performans.yml) adresleri. Telefon taklidi + yavaş 4G (Lighthouse varsayılanı). tur: statik (Cloudflare/Pages), worker (arka ucu Cloudflare'de), vps. Yeni canlı proje buraya eklenir.",
+  "butce": { "ms": { "lcp": 4000, "tbt": 600 }, "kb": 2500, "puan": 70, "cls": 0.25 },
+  "siteler": [
+    ["ysfdurak.com", "https://ysfdurak.com/tr/", "statik"],
+    ["kiyas", "https://kiyas.ysfdurak.com/", "statik"],
+    ["sorgu-haritasi", "https://sorgu-haritasi.ysfdurak.com/", "statik"],
+    ["sentetik", "https://sentetik.ysfdurak.com/", "statik"],
+    ["tesvik", "https://tesvik.ysfdurak.com/", "statik"],
+    ["measure-sieve", "https://measure-sieve.ysfdurak.com/", "statik"],
+    ["sirdas", "https://sirdas.ysfdurak.com/", "statik"],
+    ["durus", "https://durus.ysfdurak.com/", "statik"],
+    ["zaman-etudu", "https://zaman-etudu.ysfdurak.com/", "statik"],
+    ["shiftflow", "https://shiftflow.ysfdurak.com/", "statik"],
+    ["butce", "https://butce.ysfdurak.com/demo/", "statik"],
+    ["ingilizce", "https://ingilizce-atolyesi.ysfdurak.com/", "statik"],
+    ["aday", "https://aday.ysfdurak.com/workspace", "statik"],
+    ["kesit-merkez", "https://ysfdurak.github.io/", "statik"],
+    ["kesit-sql", "https://ysfdurak.github.io/kesit-sql/", "statik"],
+    ["kesit-powerbi", "https://ysfdurak.github.io/kesit-powerbi/", "statik"],
+    ["kesit-python", "https://ysfdurak.github.io/kesit-python/", "statik"],
+    ["kesit-istatistik", "https://ysfdurak.github.io/kesit-istatistik/", "statik"],
+    ["kesit-excel", "https://ysfdurak.github.io/kesit-excel/", "statik"],
+    ["ivme", "https://ivme.ysfdurak.com/", "worker"],
+    ["pusula", "https://pusula.ysfdurak.com/", "vps"],
+    ["destek", "https://destek.ysfdurak.com/", "vps"],
+    ["diyalog", "https://diyalog.ysfdurak.com/", "vps"],
+    ["termin", "https://termin.ysfdurak.com/", "vps"],
+    ["nabiz", "https://nabiz.ysfdurak.com/", "vps"]
+  ]
+}

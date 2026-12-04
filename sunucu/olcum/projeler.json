@@ -64,13 +64,14 @@
   "kivilcim": {
     "ad": "Kıvılcım",
     "adres": "https://ysfdurak.github.io",
-    "ekranlar": { "home": "Bugün", "games": "Oyun kütüphanesi", "progress": "Yolculuğum", "favorites": "Favorilerim" }
+    "ekranlar": { "home": "Bugün", "games": "Oyun kütüphanesi", "progress": "Yolculuğum", "favorites": "Favorilerim", "oyun": "Oyun oynarken" }
   },
   "aday": {
     "ad": "Aday Atölyesi",
     "adres": "https://aday.ysfdurak.com",
     "huni": [
       ["Açtı", "ekran:home"],
+      ["Bir atölye modülünü açtı", "ekran:zihin|ekran:zihin-exam|ekran:zihin-train|ekran:zihin-coach|ekran:zihin-position|ekran:mizac|ekran:mizac-candidate|ekran:rol|ekran:rol-report|ekran:rol-setup"],
       ["Bir vaka açtı", "ekran:cases"],
       ["Mülakat dosyasına baktı", "ekran:dossier"],
       ["Prova yaptı", "ekran:rehearsal"],
@@ -90,7 +91,21 @@
       "pilot": "Hesabım ve teslimler",
       "settings": "Hedef ve kayıtlar",
       "guide": "Nasıl çalışır?",
-      "kalibrasyon": "Kalibrasyon"
+      "kalibrasyon": "Kalibrasyon",
+      "zihin": "Zihin Parkuru",
+      "zihin-exam": "Zihin: deneme sınavı",
+      "zihin-train": "Zihin: antrenman",
+      "zihin-coach": "Zihin: örüntü koçu",
+      "zihin-position": "Zihin: pozisyon parkuru",
+      "zihin-mistakes": "Zihin: hata defteri",
+      "zihin-progress": "Zihin: ilerleme",
+      "zihin-sources": "Zihin: kaynaklar",
+      "mizac": "Mizaç envanteri",
+      "mizac-candidate": "Mizaç: tercih haritası",
+      "rol": "Rol senaryoları",
+      "rol-report": "Rol: rapor",
+      "rol-setup": "Rol: paket seçimi",
+      "rol-content": "Rol: içerik"
     }
   },
   "destek": {
@@ -230,7 +245,9 @@
     "ad": "İngilizce Atölyesi",
     "adres": "https://ingilizce-atolyesi.ysfdurak.com",
     "huni": [
-      ["Açtı", "ekran:home"],
+      ["Geldi (uygulama ya da konu sayfası)", "ekran:home|ekran:web-dilbilgisi|ekran:web-dilbilgisi-konu|ekran:web-yds|ekran:web-yds-harf"],
+      ["Konu sayfasından uygulamaya geçti", "islem:uygulamaya_gecis"],
+      ["Uygulamayı açtı", "ekran:home"],
       ["Kelimelere baktı", "ekran:kelimeler|ekran:card|ekran:practice"],
       ["Test ya da deneme çözdü", "ekran:test|ekran:ydstest|ekran:sinav"],
       ["Geri bildirim verdi", "geri_bildirim"]
@@ -268,7 +285,17 @@
       "stats": "İstatistik",
       "karne": "Karne",
       "bk": "PDF kitaplar",
-      "hosgeldin": "Hoş geldin"
+      "hosgeldin": "Hoş geldin",
+      "web-dilbilgisi": "Web: Dilbilgisi konuları listesi",
+      "web-dilbilgisi-konu": "Web: Dilbilgisi konu sayfası",
+      "web-yds": "Web: YDS kelimeleri listesi",
+      "web-yds-harf": "Web: YDS kelimeleri harf sayfası",
+      "hakkinda": "Hakkında",
+      "geri-bildirim": "Geri bildirim sayfası",
+      "web-diger": "Web: diğer sayfa"
+    },
+    "olaylar": {
+      "islem:uygulamaya_gecis": "Konu sayfasından uygulamayı açtı"
     }
     },
   "termin": {

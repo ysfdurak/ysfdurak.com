@@ -26,6 +26,9 @@ TUR="${TUR:-3}"
 KAYIT_KULLANICI="${KAYIT_KULLANICI:-12}"
 KAYIT_SURE="${KAYIT_SURE:-120}"
 PARCA="${PARCA:-4}"
+# AJAN=1: kullanıcılar gelip yük tepeye çıkınca (YAYILMA sn sonra) hedefte kullanıcı gibi deneyen ajan da koşar (../ajan.py).
+# Yalnız senaryo.py'si olan hedeflerde (k6'lı Pusula'nın ajanı kendi deposunda: tests/ajan, yuk-testi.yml).
+AJAN="${AJAN:-0}"
 # Denenecek dallar: ortam değişkeni ya da (test dalında) dallar.txt; ana dalda dosya yoktur
 DALLAR="${DALLAR:-$(tr -d ' \n' < "$BURASI/dallar.txt" 2>/dev/null || true)}"
 SONUC="$(mkdir -p "${SONUC:-sonuc}" && cd "${SONUC:-sonuc}" && pwd)"
@@ -64,7 +67,9 @@ for p in $ACIK; do
   [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
   echo "::group::imaj $p"
   # Ağ (npm/pip) bir kez takılabilir: bir kez daha dene; yine olmazsa yalnız boştaki bir komşuysa onsuz devam et
-  if ! docker build -q -t "yuk-$p" "$ISYERI/$p" && ! { sleep 10; docker build -q -t "yuk-$p" "$ISYERI/$p"; }; then
+  # klasor: Dockerfile alt klasördeyse (ör. ysfdurak.com/sunucu/olcum)
+  ctx="$ISYERI/$p/$(q 'print(d[sys.argv[1]].get("klasor",""))' "$p")"
+  if ! docker build -q -t "yuk-$p" "$ctx" && ! { sleep 10; docker build -q -t "yuk-$p" "$ctx"; }; then
     echo "::endgroup::"
     if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p imajı kurulamadı"; exit 1; fi
     echo "::warning::komşu $p imajı kurulamadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue
@@ -82,6 +87,14 @@ for p in $ACIK; do
   docker run --rm -u node -v "$ISYERI/$p/tools:/app/tools:ro" -v "yuk-$p-veri:/data" "yuk-$p" \
     sh -c "node --disable-warning=ExperimentalWarning $tohum /data/tohum $n $gun 4 && cp -a /data/tohum/. /data/" | tail -3
 done
+# pg: true olan proje varsa VPS'teki ortak PostgreSQL'in yerine bir kap (tüm pg projeleri aynı sunucuyu paylaşır, VPS'teki gibi)
+PG_URL=""
+if [ -n "$(for p in $ACIK; do q 'print("e" if d[sys.argv[1]].get("pg") else "")' "$p"; done | tr -d '\n')" ]; then
+  docker run -d --name yuk-pg --network yuk --memory 256m -e POSTGRES_USER=yuk -e POSTGRES_PASSWORD=yuk -e POSTGRES_DB=yuk postgres:16-alpine >/dev/null
+  for i in $(seq 1 30); do docker exec yuk-pg pg_isready -U yuk >/dev/null 2>&1 && break; sleep 2; done
+  PG_URL="postgres://yuk:yuk@yuk-pg:5432/yuk"
+  echo "ortak PostgreSQL: yuk-pg (256m)" >> "$SONUC/makine.txt"
+fi
 for p in $ACIK; do
   HP=$((HP + 1)); HOSTPORT[$p]=$HP
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
@@ -89,7 +102,8 @@ for p in $ACIK; do
   mem=$(q 'print(d[sys.argv[1]]["mem"])' "$p")
   envs=$(q 'p=d[sys.argv[1]]; e=dict(p.get("env",{})); a=p.get("anahtar_env");
 if a: e[a]=sys.argv[2]
-print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR")
+if p.get("pg") and sys.argv[3]: e["DATABASE_URL"]=sys.argv[3]
+print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR" "$PG_URL")
   # shellcheck disable=SC2086
   docker run -d --name "$kap" --network yuk --network-alias "${kap#"$ONEK"}" --memory "$mem" --memory-swap "$mem" --pids-limit 256 --init \
     -p "127.0.0.1:$HP:$port" -e HOST=0.0.0.0 -e PORT="$port" -e "APP_URL=http://127.0.0.1:$HP/" $envs \
@@ -97,6 +111,7 @@ print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR")
 done
 for p in $ACIK; do
   for i in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/healthz" 2>/dev/null && break
+    curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/saglik" 2>/dev/null && break
     curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/" 2>/dev/null && break; sleep 2; done
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
   if ! docker ps --format '{{.Names}}' | grep -qx "$kap"; then
@@ -181,6 +196,8 @@ PY
   n=$KULLANICI; tur=$TUR
   if [ "$p" != "$HEDEF" ]; then n=$KOMSU; tur=$((TUR + 1)); fi
   yk=$(q 'print(d[sys.argv[1]].get("yeni_kimlik",""))' "$p")
+  ra=$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$p")
+  ki=$(q 'print(d[sys.argv[1]].get("kisi",""))' "$p")
   # Yük üreticisi tek süreçte doyabilir (ölçülen süre istemcinin olur): hedef PARCA sürece bölünür
   parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
   # Oynatma kabın köprü IP'sine doğrudan gider (DOGRUDAN=0 ile yayımlanan port). VPS'te Caddy kaplara Docker ağı üzerinden
@@ -193,11 +210,24 @@ PY
   fi
   for i in $(seq 1 "$parca"); do
     NODE "$YUK/oynat.mjs" --har "$hars" --adres "$adres" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
-      --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
+      --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} ${ra:+--ret-alani "$ra"} ${ki:+--kisi "$ki" --kisi-kaydir $(( (i - 1) * (n / parca) ))} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
     PIDLER+=($!)
   done
 done
+# Kullanıcı gibi deneyen ajan: yük tepedeyken hedefte (senaryosuyla girer, uç durumları dener)
+AJAN_PID=
+hsen=$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$HEDEF")
+if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
+  eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$HEDEF")"
+  ( sleep "$YAYILMA"
+    echo "Ajan başladı: $(date +%T) ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
+    PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
+      --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --sure $(( YAYILMA * 2 )) > "$SONUC/ajan.txt" 2>&1
+    echo $? > "$SONUC/ajan-kod.txt" ) &
+  AJAN_PID=$!
+fi
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
+[ -n "$AJAN_PID" ] && { wait "$AJAN_PID" || true; }
 kill "$IZLE" "$BASKI" 2>/dev/null || true
 # Baskı özeti: en kötü 2 sn ve kirli sayfa tepe değeri
 python3 - "$SONUC/baski.csv" <<'PYB' | tee "$SONUC/baski.txt" || true
