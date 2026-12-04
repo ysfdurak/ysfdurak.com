@@ -9,8 +9,10 @@
 //  - Güvenlik: araclar/guvenlik/tara.py --audit, 31 depo, bu tarihte tam ve temiz (YÜKSEK/orta bulgu yok,
 //    bilinen açıklı bağımlılık yok). Her pazartesi otomatik yinelenir (guvenlik-taramasi.yml).
 //  - İvme ve Aday Cloudflare Workers + D1'de (wrangler.jsonc), ortak VPS'te değil → BULUTTA.
-//  - Yük: ortak-yuk-testi.yml (1000 eş zamanlı kullanıcı, tek başına + komşularla). Sitedeki sunucu projeleri
-//    henüz hedef olarak koşturulmadı → 'sirada'. Tarayıcıda çalışan projelerde sunucu hesap yapmaz → 'bilgi'.
+//  - Yük: Pusula kendi yuk-testi.yml'iyle 1000 eş zamanlı kullanıcıda ölçüldü (3 Aralık 2026, GitHub makinesi, 512 MB
+//    kap): açılış p95 21 ms, kaydetme p95 31 ms, 1 hata → 'gecti'. Destek ve Diyalog'un yük senaryosu henüz yazılmadı
+//    (ortak-yuk-testi.yml onları yalnız açık tutabiliyor, 4 Aralık denemesi) → 'sirada'. İvme ve Aday Cloudflare'de,
+//    ortak testin kapsamı dışında → 'sirada'. Tarayıcıda çalışan projelerde sunucu hesap yapmaz → 'bilgi'.
 // Güncelleme: test sayısı değişince ya da yük testi sonucu gelince ilgili satırı ve TEST_GUNU'nü değiştir.
 import type { Lang } from './projects';
 
@@ -24,7 +26,7 @@ export interface Guvence {
   veri?: Satir;
 }
 
-export const TEST_GUNU = '2026-12-03';
+export const TEST_GUNU = '2026-12-04';
 
 export const SORU: Record<keyof Guvence, { tr: string; en: string }> = {
   islev: { tr: 'Çalışıyor mu?', en: 'Does it work?' },
@@ -58,13 +60,13 @@ const TARAYICIDA: Satir = {
 };
 const SUNUCUDA: Satir = {
   durum: 'sirada',
-  tr: 'Ortak sunucuda 1000 eş zamanlı kullanıcı testi sırada (diğer uygulamalar da aynı anda çalışırken). Sonuç gelince burada yazacak.',
-  en: 'A 1,000-concurrent-user test on the shared server is queued (with the other apps running at the same time). The result will appear here.',
+  tr: '1000 eş zamanlı kullanıcı testi henüz yapılmadı: bu uygulamanın gerçek kullanıcı gibi gezinen yük senaryosu yazılıyor. Sonuç gelince burada yazacak.',
+  en: 'The 1,000-concurrent-user test has not been run yet: a load scenario that browses like a real user is being written for this app. The result will appear here.',
 };
 const BULUTTA: Satir = {
   durum: 'sirada',
-  tr: 'Cloudflare’ın sunucusuz altyapısında çalışır, istek arttıkça kendiliğinden ölçeklenir. 1000 eş zamanlı kullanıcıyla ölçüm sırada; sonuç gelince burada yazacak.',
-  en: 'Runs on Cloudflare’s serverless platform, which scales with demand. A 1,000-concurrent-user measurement is queued; the result will appear here.',
+  tr: 'Cloudflare’ın sunucusuz altyapısında çalışır, istek arttıkça kendiliğinden ölçeklenir. 1000 eş zamanlı kullanıcıyla ayrıca ölçülmedi.',
+  en: 'Runs on Cloudflare’s serverless platform, which scales with demand. It has not been measured separately with 1,000 concurrent users.',
 };
 const CIHAZDA = (tr: string, en: string): Satir => ({ durum: 'gecti', tr, en });
 const DOSYA_CIKMAZ = CIHAZDA('Hesap gerekmez; dosyalarınız bilgisayarınızdan çıkmaz.', 'No account needed; your files never leave your computer.');
@@ -97,7 +99,11 @@ export const GUVENCE: Record<string, Guvence> = {
   pusula: {
     islev: test(108, 'Claude (MCP) üzerinden iş açma ve atama uçtan uca denenir.', 'Creating and assigning tasks through Claude (MCP) is tested end to end.'),
     guvenlik: GUVENLI('Google girişi ve kimin neyi görebileceği ayrıca test edilir.', 'Google sign-in and who can see what are tested separately.'),
-    yuk: SUNUCUDA,
+    yuk: {
+      durum: 'gecti',
+      tr: '1000 kişi aynı anda kullanırken pano açılışı 21 ms, kaydetme 31 ms içinde (%95), en yoğun aşamada yalnız 1 hata. Test her gece yinelenir.',
+      en: 'With 1,000 people using it at once, the board opens in 21 ms and saves in 31 ms (95th percentile), with a single error at peak. The test reruns nightly.',
+    },
     veri: CIHAZDA('Demo alanı 7 gün sonra tümüyle silinir; gerçek kimseye e-posta gitmez.', 'The demo space is deleted entirely after 7 days; no email goes to anyone real.'),
   },
   'aday-atolyesi': {
@@ -187,6 +193,6 @@ export const metin = (s: Satir, lang: Lang) => s[lang].trim();
 export const KISA: Record<keyof Guvence, Record<Sonuc, { tr: string; en: string }>> = {
   islev: { gecti: { tr: 'Testler geçti', en: 'Tests pass' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
   guvenlik: { gecti: { tr: 'Tarama temiz', en: 'Scan clean' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
-  yuk: { gecti: { tr: '1000 kullanıcı', en: '1,000 users' }, sirada: { tr: 'Ölçüm sırada', en: 'Test queued' }, bilgi: { tr: 'Tarayıcıda çalışır', en: 'Runs in browser' } },
+  yuk: { gecti: { tr: '1000 kullanıcı', en: '1,000 users' }, sirada: { tr: 'Henüz ölçülmedi', en: 'Not measured yet' }, bilgi: { tr: 'Tarayıcıda çalışır', en: 'Runs in browser' } },
   veri: { gecti: { tr: 'Sözü yazılı', en: 'Stated' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
 };

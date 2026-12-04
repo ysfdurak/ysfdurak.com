@@ -33,14 +33,14 @@ const kolonlar = ['islev', 'guvenlik', 'yuk', 'veri'] as const;
 const T = tr
   ? {
       title: 'Güvence: neler test edildi, ne sonuç çıktı',
-      desc: 'ysfdurak.com projelerinde otomatik testler, haftalık güvenlik taraması ve yük testleri: hangisi yapıldı, sonuç ne, hangisi sırada.',
-      lead: 'Her projede dört soruyu yanıtlıyoruz: Çalışıyor mu, güvenli mi, kaç kişiyi kaldırır, verilerim nerede kalır? Aşağıdaki her işaret ölçülmüş bir sonuca dayanır. Ölçülmeyen yerde “sırada” yazar.',
+      desc: 'ysfdurak.com projelerinde otomatik testler, haftalık güvenlik taraması ve yük testleri: hangisi yapıldı, sonuç ne, hangisi henüz yapılmadı.',
+      lead: 'Her projede dört soruyu yanıtlıyoruz: Çalışıyor mu, güvenli mi, kaç kişiyi kaldırır, verilerim nerede kalır? Aşağıdaki her işaret ölçülmüş bir sonuca dayanır. Ölçülmeyen yerde “henüz ölçülmedi” yazar.',
       testGun: 'Test sayıları',
       tiles: [
         { v: sayiTr(ozet.test), l: `otomatik test geçti (${testliProje} projede); diğerlerinde de her güncellemede otomatik denetim var` },
         { v: `${ozet.temiz}/${satirlar.length}`, l: 'proje haftalık güvenlik taramasında temiz' },
         { v: String(ozet.tarayici), l: 'proje tarayıcınızda çalışır: kullanıcı sayısından etkilenmez' },
-        { v: String(ozet.sira), l: 'sunucu projesinde 1000 kullanıcı testi sırada' },
+        { v: String(ozet.sira), l: 'projede 1000 kullanıcı testi henüz yapılmadı' },
       ],
       tabloH: 'Proje proje sonuçlar',
       tabloAlt: 'Proje adına tıklayınca o projenin ayrıntılı kartı açılır.',
@@ -56,7 +56,7 @@ const T = tr
       yokH: 'Henüz yapılmayanlar',
       yok: [
         'Bağımsız kullanıcılarla test ve gerçek bir kurumda pilot kullanım henüz yapılmadı.',
-        'Sunucu projelerinin 1000 kullanıcı testi sırada; sonuç geldikçe bu sayfa ve proje kartları güncellenir.',
+        'Pusula 1000 kullanıcıyla ölçüldü; öteki sunucu projelerinin yük senaryoları yazılıyor. Sonuç geldikçe bu sayfa ve proje kartları güncellenir.',
         'Bazı alanlarda uzman onayı bekleniyor (ör. ergonomi puanları, İngilizce düzey etiketleri); her projenin kartında “Bilinen sınır” satırında yazılı.',
       ],
       gizlilik: 'Gizlilik politikası',
@@ -70,7 +70,7 @@ const T = tr
         { v: sayiTr(ozet.test), l: `automated tests passed (in ${testliProje} projects); the others are also checked automatically on every update` },
         { v: `${ozet.temiz}/${satirlar.length}`, l: 'projects clean in the weekly security scan' },
         { v: String(ozet.tarayici), l: 'projects run in your browser, so user numbers do not affect them' },
-        { v: String(ozet.sira), l: 'server projects with a 1,000-user test queued' },
+        { v: String(ozet.sira), l: 'projects not yet tested with 1,000 users' },
       ],
       tabloH: 'Results by project',
       tabloAlt: 'Click a project name to open its detailed card.',
@@ -86,7 +86,7 @@ const T = tr
       yokH: 'Not done yet',
       yok: [
         'No testing with independent users and no pilot in a real organization yet.',
-        'The 1,000-user test for the server projects is queued; this page and the project cards are updated as results arrive.',
+        'Pusula has been measured with 1,000 users; load scenarios for the other server projects are being written. This page and the project cards are updated as results arrive.',
         'Some areas await expert review (e.g. ergonomics scores, English level labels); each project card lists these under “Known limit”.',
       ],
       gizlilik: 'Privacy policy',
