@@ -231,7 +231,9 @@ for p in $ACIK; do kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker log
   docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.Status}}' "$kap" > "$SONUC/durum-$p.txt" 2>&1 || true; done
 
 echo "::group::hedef tanı satırları ve bağlantı hataları"
-docker logs "$HKAP" 2>&1 | grep -E "TANI" | tail -200 || true
+docker logs "$HKAP" 2>&1 | grep -E "TANI " | tail -200 || true
+echo "yavaş istekler (sunucu tarafı, >3 sn): $(docker logs "$HKAP" 2>&1 | grep -c TANI_YAVAS)"
+docker logs "$HKAP" 2>&1 | grep TANI_YAVAS | awk '{print $3,$4,$6,$7}' | sort | uniq -c | sort -rn | head -20 || true
 grep -h "ilk bağlantı hatası" "$SONUC/$HEDEF"/oynat-*.txt 2>/dev/null || true
 echo "::endgroup::"
 ONEK="$ONEK" KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
