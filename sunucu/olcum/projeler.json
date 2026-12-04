@@ -230,7 +230,9 @@
     "ad": "İngilizce Atölyesi",
     "adres": "https://ingilizce-atolyesi.ysfdurak.com",
     "huni": [
-      ["Açtı", "ekran:home"],
+      ["Geldi (uygulama ya da konu sayfası)", "ekran:home|ekran:web-dilbilgisi|ekran:web-dilbilgisi-konu|ekran:web-yds|ekran:web-yds-harf"],
+      ["Konu sayfasından uygulamaya geçti", "islem:uygulamaya_gecis"],
+      ["Uygulamayı açtı", "ekran:home"],
       ["Kelimelere baktı", "ekran:kelimeler|ekran:card|ekran:practice"],
       ["Test ya da deneme çözdü", "ekran:test|ekran:ydstest|ekran:sinav"],
       ["Geri bildirim verdi", "geri_bildirim"]
@@ -268,7 +270,17 @@
       "stats": "İstatistik",
       "karne": "Karne",
       "bk": "PDF kitaplar",
-      "hosgeldin": "Hoş geldin"
+      "hosgeldin": "Hoş geldin",
+      "web-dilbilgisi": "Web: Dilbilgisi konuları listesi",
+      "web-dilbilgisi-konu": "Web: Dilbilgisi konu sayfası",
+      "web-yds": "Web: YDS kelimeleri listesi",
+      "web-yds-harf": "Web: YDS kelimeleri harf sayfası",
+      "hakkinda": "Hakkında",
+      "geri-bildirim": "Geri bildirim sayfası",
+      "web-diger": "Web: diğer sayfa"
+    },
+    "olaylar": {
+      "islem:uygulamaya_gecis": "Konu sayfasından uygulamayı açtı"
     }
     },
   "termin": {
