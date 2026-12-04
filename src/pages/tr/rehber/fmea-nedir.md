@@ -7,9 +7,15 @@ tool:
   name: "Kalkan – Yaşayan risk değerlendirmesi"
   cta: "Riskleri kanıta bağlayın: ramak kala, saha turu ve periyodik kontrollerle risk kaydı ve düzeltici faaliyetler tek yerde."
   url: "https://kalkan.ysfdurak.com/"
+  shot: "/img/kalkan/risk-kaydi.webp"
 ---
 
 **Kısa cevap:** FMEA (Failure Mode and Effects Analysis, Türkçesiyle **Hata Türü ve Etkileri Analizi**), bir ürünün ya da sürecin **nasıl hata yapabileceğini, bunun sonucunun ne olacağını ve neden olacağını** hata olmadan önce sistemli biçimde listeleyen bir risk analizidir. Her hata türü üç puanla değerlendirilir: **Şiddet (Ş)**, **Olasılık (O)** ve **Saptanabilirlik (S)**. Klasik yöntemde bu üçünün çarpımı **RPN** (Risk Öncelik Sayısı) verir ve önlemler en yüksek risklerden başlar. Amaç puan üretmek değil, hatayı müşteriye ulaşmadan önlemektir.
+
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/fmea/siparis-toplama.webp" width="1200" height="800" alt="Depoda raflar arasında sipariş toplayan çalışanlar, yukarıdan görünüm" loading="lazy" decoding="async" />
+  <figcaption>Sipariş toplama gibi her gün binlerce kez tekrarlanan bir süreçte küçük bir hata olasılığı bile haftada onlarca şikâyete dönüşür. FMEA bu hataları olmadan önce sıralar.</figcaption>
+</figure>
 
 ## FMEA nerede kullanılır?
 
@@ -40,10 +46,10 @@ Klasik yöntemde risk öncelik sayısı üç puanın çarpımıdır:
 
 Her puan 1–10 arasında olduğu için RPN 1 ile 1.000 arasındadır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/fmea/fmea-satiri.svg" title="Büyük boyutta aç"><img src="/img/rehber/fmea/fmea-satiri.svg" width="680" height="360" alt="Yanlış ürün toplama: şiddet 7, olasılık 6, saptanabilirlik 6, RPN 252. Barkod okutma zorunluluğu ve benzer ürünleri ayırmakla olasılık 4, saptanabilirlik 2, RPN 56." loading="lazy" /></a>
-  <figcaption>Önlemler genellikle olasılığı ve saptanabilirliği iyileştirir. Şiddet ancak hatanın sonucu değişirse düşer.</figcaption>
-</figure>
+**Kendin dene:** Aşağıdaki hesaplayıcıda bir hata türünü puanla; RPN ve öncelik anında hesaplanır. "Örneği yükle" bu rehberdeki sipariş toplama tablosunu getirir. Tabloyu Excel'e indirip ekibinle doldurmaya devam edebilirsin.
+
+<div class="ka" data-arac="rpn"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki örnek tablo yol gösterir.</p></div>
+<script src="/js/kalite-araclari.js" defer></script>
 
 ## Depo örneği: sipariş toplama
 
@@ -83,6 +89,11 @@ Bu yüzden otomotivde 2019'da yayımlanan AIAG-VDA FMEA el kitabı, RPN eşikler
 | Puanlar | Şiddet, olasılık, saptanabilirlik | Olasılık, frekans, şiddet |
 | Ayırt edici puan | Hatanın müşteriye ulaşmadan yakalanması | Tehlikeye maruz kalma sıklığı |
 | Tipik kullanıcı | Kalite ve süreç ekibi | İSG uzmanı ve risk değerlendirme ekibi |
+
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/fmea/kalkan-risk-kaydi.webp" title="Büyük boyutta aç"><img src="/img/rehber/fmea/kalkan-risk-kaydi.webp" width="1200" height="645" alt="Kalkan'ın risk kaydı ekranı: her risk için bölge, tehlike, olasılık × frekans × şiddet ve Fine-Kinney puanı" loading="lazy" decoding="async" /></a>
+  <figcaption>Kalkan'da Fine-Kinney risk kaydı (deneme alanı, sentetik veri). İSG tehlikeleri böyle puanlanır; kalite hataları ise FMEA tablosuna girer.</figcaption>
+</figure>
 
 İkisi birbirinin yerine geçmez. Bir forklift–yaya çarpışması İSG riskidir ve [Fine-Kinney](/tr/rehber/fine-kinney-risk-analizi/) ile değerlendirilir; yanlış ürün toplama ise kalite hatasıdır ve FMEA'ya girer.
 

@@ -7,13 +7,14 @@ tool:
   name: "Kalkan – Yaşayan risk değerlendirmesi"
   cta: "Düzeltici faaliyeti \"yapıldı\" demekle kapatmayın: sonra fotoğrafı, uzman onayı ve 30. gün kalıcılık kontrolüyle doğrulayın."
   url: "https://kalkan.ysfdurak.com/"
+  shot: "/img/kalkan/dof.webp"
 ---
 
 **Kısa cevap:** 8D (Eight Disciplines, **Sekiz Disiplin**), tekrarlayan ya da müşteriyi etkileyen bir sorunu ekip hâlinde, sırayla ve kanıta dayanarak çözme yöntemidir. Önce müşteriyi korumak için **geçici önlem** alınır, sonra **kök neden** veriyle bulunur, **kalıcı çözüm** uygulanıp etkisi doğrulanır ve aynı sorunun başka yerde de çıkmaması için standart güncellenir. Ford'un geliştirdiği yöntemde adımlara D0 hazırlık adımı da eklenmiştir; bu yüzden adımlar D0–D8 diye sayılır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/8d/8d-adimlari.svg" title="Büyük boyutta aç"><img src="/img/rehber/8d/8d-adimlari.svg" width="680" height="300" alt="8D adımları: D0 hazırlık ve acil önlem, D1 ekip, D2 problem tanımı, D3 geçici önlem, D4 kök neden, D5 kalıcı çözüm seçimi, D6 uygulama ve doğrulama, D7 tekrarı önleme, D8 kapanış" loading="lazy" /></a>
-  <figcaption>D3 müşteriyi hemen korur; D4–D6 sorunu kalıcı çözer. Geçici önlem, kalıcı çözümün etkisi ölçülmeden kaldırılmaz.</figcaption>
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/8d/ekip-toplantisi.webp" width="1200" height="800" alt="Masa başında grafikler ve dizüstü bilgisayarlarla veriyi inceleyen bir ekip" loading="lazy" decoding="async" />
+  <figcaption>8D tek kişinin değil ekibin işidir: sorunu yaşayan çalışan, veriyi tutan ve karar verecek kişi aynı masada.</figcaption>
 </figure>
 
 ## Örnek sorun
@@ -64,6 +65,11 @@ Her kök neden için çözüm seçilir ve **uygulamadan önce** küçük ölçek
 
 **Örnekte:** Dört hafta boyunca hasarlı koli şikâyeti haftada ortalama 2'ye iner. Çift koli uygulaması kaldırılır, bir hafta daha izlenir; sayı artmaz.
 
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/8d/kalkan-dof-dogrulama.webp" title="Büyük boyutta aç"><img src="/img/rehber/8d/kalkan-dof-dogrulama.webp" width="1200" height="424" alt="Kalkan DÖF ekranı: forklift fren ve korna onarımı faaliyeti doğrulama bekliyor; önce ve sonra fotoğrafları, onay notu, Onayla ve Geri çevir düğmeleri" loading="lazy" decoding="async" /></a>
+  <figcaption>Kalkan'da D6'nın karşılığı (deneme alanı): faaliyet "yapıldı" işaretiyle kapanmaz. Önce ve sonra fotoğrafı ile uzman onayı ister; onaydan 30 gün sonra kalıcılık fotoğrafı beklenir.</figcaption>
+</figure>
+
 ## D7 – Tekrarı önleme
 
 Aynı sorunun başka süreçlerde ya da depolarda çıkmaması için sistem değişir: talimatlar, tedarikçi şartnamesi, eğitim içeriği, FMEA.
@@ -73,6 +79,13 @@ Aynı sorunun başka süreçlerde ya da depolarda çıkmaması için sistem değ
 ## D8 – Kapanış ve takdir
 
 Sonuç ekip ve sahiple paylaşılır, emeği görünür kılınır, rapor arşivlenir. Takdir, bir sonraki 8D'ye gönüllü katılımı artırır.
+
+## 8D formu: kendi sorununla doldur
+
+Aşağıdaki form adımları sırayla sorar ve sık yapılan hataları anında uyarır: geçici önlem yoksa, "neden yakalanmadı?" cevapsızsa, kök neden "insan hatası"nda kaldıysa ya da D6'da ölçüm yoksa. "Örneği doldur" bu rehberdeki hasarlı koli örneğini getirir. Bitince Excel'e indir ya da yazdır.
+
+<div class="ka" data-arac="8d"><p>Form yükleniyor… JavaScript kapalıysa yukarıdaki adımları kâğıda aynı sırayla yazabilirsin.</p></div>
+<script src="/js/kalite-araclari.js" defer></script>
 
 ## 8D ile DÖF arasındaki ilişki
 

@@ -13,6 +13,11 @@ tool:
 
 **Kısa cevap:** Kök neden analizi, bir sorunun belirtisini değil, ortadan kalkınca sorunun tekrar etmeyeceği nedeni bulmaktır. En sık kullanılan iki araç birbirini tamamlar: **balık kılçığı (Ishikawa) diyagramı** olası nedenleri altı başlıkta **genişlemesine** toplar; **5 Neden** ise en güçlü görünen nedenden "neden?" diye sorarak **derine** iner. Bulunan neden **veriyle doğrulanmadan** kök neden sayılmaz.
 
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/5-neden/forklift-depo.webp" width="1200" height="800" alt="Reach truck kullanan bir depo operatörü" loading="lazy" decoding="async" />
+  <figcaption>Raf çarpması tipik bir "belirti": operatörü uyarmak bir sonraki çarpmayı önlemez, kök neden çoğu zaman yerleşimde ya da süreçtedir.</figcaption>
+</figure>
+
 ## Örnek sorun
 
 Bir depoda reach truck'lar raf ayaklarına ayda ortalama 4 kez çarpıyor. Raf hasarı hem maliyet hem güvenlik riski; her çarpmada raf kontrolü ve bazen ayak değişimi gerekiyor.
@@ -34,10 +39,10 @@ Problem balığın başına yazılır; dallara ekip beyin fırtınasıyla olası
 | **Ölçüm** (Measurement) | Veri ve kontrol? | Hafif çarpmalar kaydedilmiyor |
 | **Çevre** (Mother nature) | Ortam, yerleşim, ışık? | Koridor girişi loş, dönüş dar |
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/5-neden/balik-kilcigi.svg" title="Büyük boyutta aç"><img src="/img/rehber/5-neden/balik-kilcigi.svg" width="680" height="380" alt="Balık kılçığı diyagramı: reach truck raf ayağına çarpıyor; İnsan, Makine, Yöntem, Malzeme, Ölçüm ve Çevre dallarında olası nedenler" loading="lazy" /></a>
-  <figcaption>Balık kılçığı olası nedenleri toplar, hangisinin gerçek olduğunu söylemez. Sıradaki adım veriyle eleme.</figcaption>
-</figure>
+**Kendin dene:** Aşağıdaki çalışma kâğıdında her dala olası nedenleri yaz (her satıra bir neden); balık kılçığı sen yazdıkça çizilir. Sonra en güçlü nedenden "neden?" diye sorarak zinciri kur. "Örneği yükle" bu rehberdeki raf çarpması örneğini getirir.
+
+<div class="ka" data-arac="5neden"><p>Çalışma kâğıdı yükleniyor… JavaScript kapalıysa yukarıdaki tabloyu ekibinle doldurabilirsin.</p></div>
+<script src="/js/kalite-araclari.js" defer></script>
 
 ## 3. Veriyle ele
 
@@ -64,6 +69,11 @@ Seçilen nedenden başlayarak "neden?" diye sor; her cevap bir öncekinin nedeni
 ## 5. Önlemi doğrula
 
 Önlemden sonra aynı ölçüye bakılır: çarpma sayısı ve konumu. Örnekte iki ay boyunca C ve D girişlerinde çarpma olmaz; toplam çarpma ayda 1'e iner. Kalan çarpmalar için yeni bir analiz başlar.
+
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/5-neden/kalkan-dof-onlem.webp" title="Büyük boyutta aç"><img src="/img/rehber/5-neden/kalkan-dof-onlem.webp" width="1200" height="300" alt="Kalkan DÖF ekranı: termini geçmiş iki faaliyet; biri koridor sonundaki geçici palet alanının taşınması" loading="lazy" decoding="async" /></a>
+  <figcaption>Önlem bir göreve dönüşmezse unutulur. Kalkan'da (deneme alanı) aynı tür önlem sorumlusu ve terminiyle DÖF olarak izleniyor; termin geçince listenin başına çıkıyor.</figcaption>
+</figure>
 
 ## Hangisini ne zaman kullanmalı?
 
