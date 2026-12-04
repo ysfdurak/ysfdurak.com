@@ -183,8 +183,14 @@ PY
   yk=$(q 'print(d[sys.argv[1]].get("yeni_kimlik",""))' "$p")
   # Yük üreticisi tek süreçte doyabilir (ölçülen süre istemcinin olur): hedef PARCA sürece bölünür
   parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
+  # DOGRUDAN=1: docker-proxy (yayımlanan port) atlanır, kabın köprü IP'sine gidilir (Origin başlığı HAR'dan aynı kalır)
+  adres="http://127.0.0.1:${HOSTPORT[$p]}/"
+  if [ "${DOGRUDAN:-0}" = "1" ]; then
+    ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")")
+    adres="http://$ip:$(q 'print(d[sys.argv[1]]["port"])' "$p")/"; echo "$p doğrudan: $adres"
+  fi
   for i in $(seq 1 "$parca"); do
-    NODE "$YUK/oynat.mjs" --har "$hars" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
+    NODE "$YUK/oynat.mjs" --har "$hars" --adres "$adres" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
       --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
     PIDLER+=($!)
   done
