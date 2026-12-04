@@ -207,6 +207,30 @@ kullanılırken ne kadar yavaşladığı bilinmeli. Bunu `yuk/ortak/` yapar, Git
   Gündüz zamanlanır, sonuç `~/yuk-sonuc/OZET.md`:
   `echo "KOK=$HOME/yuk-sonuc bash $HOME/ysfdurak.com/sablonlar/kurum-paketi/yuk/ortak/gece.sh" | sudo at 03:00`
 
+### Oynatmada iş kuralı reddi ve kişi dağıtımı (Aralık 2026)
+
+Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu: hepsi `POST /api/iade` → 409 "zaten iade edilmiş". Sunucu haklıydı; ölçüm yanlıştı.
+İki sebep vardı:
+
+1. **Kayıt körü körüne oynatılıyordu.** Tek veritabanında ekipman paylaşılır; sanal kullanıcının teslim denemesi "ekipman başkasında"
+   diye reddedilir (`gecti: false` / `tamam: false`, HTTP 200). Gerçek ekran burada durur, iade düğmesi hiç görünmez; oynatıcı ise kayıttaki
+   iadeyi yine gönderiyordu. **`ret_alani`** (projeler.json, `--ret-alani tamam,gecti`): kayıtta `true` dönen alan oynatmada `false` dönerse
+   bu bir *iş kuralı reddi*dir (alan uca bağlanır: `/api/teslim/on>gecti,/api/teslim>tamam`; ilk CI koşusunda uçsuz `tamam`,
+   sayımın "eksik çıktı" sonucunu da ret saymıştı); o uca yeni bir deneme gelene kadar bağımlı **yazmalar** gönderilmez, okumalar ve düşünme süreleri aynen
+   oynatılır. Ret hata sayılmaz, özette ayrı satırdır ("iş kuralı reddi … bağımlı N yazma gönderilmedi").
+   *İlk deneme uygun değildi:* reddedince turun kalanını tamamen atlamak hatayı sıfırladı ama yükü üçte bire düşürdü (100.800 → 31.202
+   istek): ekipman alamayan çalışan uygulamadan çıkmaz. Yalnız bağımlı yazmaları atlayınca yük %95'te kaldı.
+2. **1000 sanal kullanıcı aynı kişiydi.** Kayıt tek çalışanla alınır (sicil 20042); tohumdaki 600 çalışan hiç kullanılmıyordu. Zimmet
+   doğrulanmış PIN'i kişi başına önbellekte tuttuğu için scrypt neredeyse hiç çalışmıyor, ölçüm iyimser çıkıyordu. **`kisi`**
+   (`--kisi sicil=20001-20600`, parçalara `--kisi-kaydir`): her sanal kullanıcı gövdedeki alana aralıktan kendi değerini koyar.
+
+Yerelde 400 kullanıcı, temiz kurum verisi: önce hata %2,91 (2.936 × 409), sonra **%0**; istek 100.800 → 95.544; iş kuralı reddi 2.375
+(teslim denemelerinin ~%29'u: kalabalık vardiya başında boş ekipman/belge); `teslim/on` p95 3 → **24 ms** (scrypt artık ölçülüyor:
+gerileme değil, dürüst ölçüm).
+
+> **Öğretici not:** Kayıttan oynatma yük testinde "hata oranı" iki şeyi karıştırabilir: sunucunun bozulması ve senaryonun gerçekte
+> olamayacak bir şey yapması. İkincisini hata saymak alarm yorgunluğu yapar, susturmak da gerçek hatayı gizler. Doğrusu ayrı saymak.
+
 ### Yük altında kullanıcı gibi deneyen ajan (`yuk/ajan.py`, Aralık 2026)
 
 Yük testi "ne kadar hızlı" sorusunu cevaplar, ajan ise "1000 kişi çalışırken gerçek bir kullanıcı ne yaşıyor" sorusunu.
