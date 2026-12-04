@@ -230,6 +230,10 @@ fi
 for p in $ACIK; do kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker logs --tail 200 "$kap" > "$SONUC/log-$p.txt" 2>&1 || true
   docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.Status}}' "$kap" > "$SONUC/durum-$p.txt" 2>&1 || true; done
 
+echo "::group::hedef tanı satırları ve bağlantı hataları"
+docker logs "$HKAP" 2>&1 | grep -E "TANI" | tail -200 || true
+grep -h "ilk bağlantı hatası" "$SONUC/$HEDEF"/oynat-*.txt 2>/dev/null || true
+echo "::endgroup::"
 ONEK="$ONEK" KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
 cat "$SONUC/ozet.md"
 if [ "${TEMIZLE:-0}" = "1" ]; then
