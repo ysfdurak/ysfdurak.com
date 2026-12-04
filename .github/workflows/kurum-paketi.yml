@@ -28,4 +28,27 @@ jobs:
         with:
           python-version: '3.13'
       - name: Yük testi betikleri sözdizimi
-        run: python -m py_compile yuk/tarayici.py && node --check yuk/oynat.mjs
+        run: python -m py_compile yuk/tarayici.py yuk/ajan.py && node --check yuk/oynat.mjs
+
+  # Gerçek Keycloak (kurumların kendi kurduğu açık kaynak kimlik sağlayıcı): giriş formu, PKCE, grup eşleyicisi
+  keycloak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sablonlar/kurum-paketi
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Keycloak (realm içe aktarılarak)
+        run: |
+          docker run -d --name keycloak -p 8081:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+            -v "$PWD/test/gercek-idp/keycloak:/opt/keycloak/data/import:ro" quay.io/keycloak/keycloak:26.0 start-dev --import-realm
+          for i in $(seq 1 90); do curl -fsS http://127.0.0.1:8081/realms/firma/.well-known/openid-configuration >/dev/null 2>&1 && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8081/realms/firma/.well-known/openid-configuration >/dev/null || { docker logs --tail 60 keycloak; exit 1; }
+      - name: Keycloak ile uçtan uca giriş
+        run: KEYCLOAK=http://127.0.0.1:8081 node test/gercek-idp/keycloak.mjs
+      - if: failure()
+        run: docker logs --tail 80 keycloak
