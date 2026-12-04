@@ -126,7 +126,11 @@ export const GUVENCE: Record<string, Guvence> = {
   'termin-olasiligi': {
     islev: test(36, 'Olasılık hesabı yapan motor ayrıca test edilir.', 'The engine that computes the probabilities is tested separately.'),
     guvenlik: GUVENLI(),
-    yuk: TARAYICIDA,
+    yuk: {
+      durum: 'sirada',
+      tr: 'Web arayüzünde hesap tarayıcınızda yapılır. Claude bağlantısında (MCP) hesap sunucuda yapılır; bu yol 1000 eş zamanlı kullanıcıyla henüz ölçülmedi.',
+      en: 'In the web app the work happens in your browser. Through the Claude connection (MCP) it runs on the server; that path has not yet been measured with 1,000 concurrent users.',
+    },
     veri: CIHAZDA('Proje ve dosya sunucuya gitmez; projeler sizin tarayıcınızda saklanır.', 'Projects and files never go to the server; projects are stored in your browser.'),
   },
   'sirdas-veri-maskeleme': {
@@ -195,4 +199,13 @@ export const KISA: Record<keyof Guvence, Record<Sonuc, { tr: string; en: string 
   guvenlik: { gecti: { tr: 'Tarama temiz', en: 'Scan clean' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
   yuk: { gecti: { tr: '1000 kullanıcı', en: '1,000 users' }, sirada: { tr: 'Henüz ölçülmedi', en: 'Not measured yet' }, bilgi: { tr: 'Tarayıcıda çalışır', en: 'Runs in browser' } },
   veri: { gecti: { tr: 'Sözü yazılı', en: 'Stated' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
+};
+
+/** Proje kartı kapalıyken görünen tek satır: "66 otomatik test · güvenlik taraması temiz · 1000 kişi: henüz ölçülmedi". */
+export const ozetSatiri = (g: Guvence, lang: Lang) => {
+  const tr = lang === 'tr';
+  const i = g.islev.sayi ? (tr ? `${g.islev.sayi} otomatik test` : `${g.islev.sayi} automated tests`) : tr ? 'Otomatik testler' : 'Automated tests';
+  const gv = g.guvenlik.durum === 'gecti' ? (tr ? 'güvenlik taraması temiz' : 'security scan clean') : tr ? 'güvenlik taraması sırada' : 'security scan pending';
+  const y = { gecti: tr ? '1000 kişiyle ölçüldü' : 'measured with 1,000 users', sirada: tr ? '1000 kişi: henüz ölçülmedi' : '1,000 users: not measured yet', bilgi: tr ? 'tarayıcıda çalışır' : 'runs in your browser' }[g.yuk.durum];
+  return `${i} · ${gv} · ${y}`;
 };

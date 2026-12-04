@@ -610,10 +610,19 @@ dialog.ara-pencere[open] { display: flex; }
 
 /* Durum kartı (GH-037) */
 /* "Nasıl doğrulandı" kartı (guvence.ts) ve Güvence tablosu: --ok doğrulandı, --sira sırada, --uyar bilinen sınır */
-.dogrulama, .guvence-tablo { --ok: #0f766e; --sira: #2563eb; --uyar: #b45309; --ikon-ink: #ffffff; }
+.dogrulama, .guvence-tablo, .nasil { --ok: #0f766e; --sira: #2563eb; --uyar: #b45309; --ikon-ink: #ffffff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) :is(.dogrulama, .guvence-tablo) { --ok: #2dd4bf; --sira: #60a5fa; --uyar: #f59e0b; --ikon-ink: #07111f; } }
 :root[data-theme='dark'] :is(.dogrulama, .guvence-tablo) { --ok: #2dd4bf; --sira: #60a5fa; --uyar: #f59e0b; --ikon-ink: #07111f; }
-.dogrulama { margin: 1.2rem 0 0.4rem; padding: 1.1rem 1.25rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); }
+.dogrulama { margin: 1.2rem 0 0.4rem; padding: 0.85rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); }
+.dogrulama > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr auto; column-gap: 0.8rem; align-items: center; }
+.dogrulama > summary .dog-ozet { grid-column: 1; }
+.dogrulama > summary::-webkit-details-marker { display: none; }
+.dogrulama > summary::after { content: '+'; grid-column: 2; grid-row: 1 / span 2; font-weight: 600; font-size: 1.2rem; color: var(--ink-soft); }
+.dogrulama[open] > summary::after { content: '−'; }
+.dogrulama[open] > summary { margin-bottom: 0.9rem; }
+.dog-baslik { font-weight: 700; font-size: 1.02rem; }
+.dog-ozet { font-size: 0.9rem; color: var(--ink-soft); }
+.demo-veri { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.5; }
 .dog-bas { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; margin-bottom: 0.8rem; }
 .dog-bas h2 { margin: 0; font-size: 1.15rem; }
 .dog-meta { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }

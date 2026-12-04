@@ -7,7 +7,7 @@ import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 import Eposta from './Eposta.astro';
 import { ASAMA_LABEL, durumBul, tarihYaz } from '../data/durum';
-import { SONUC_LABEL, SORU, guvenceBul, metin, satirlar } from '../data/guvence';
+import { SONUC_LABEL, SORU, guvenceBul, metin, ozetSatiri, satirlar } from '../data/guvence';
 
 interface Props {
   project: Project;
@@ -80,21 +80,20 @@ const jsonLd = {
       {p.mcp && <span class="tag">MCP · {p.mcp.tools} {t('project.claudeTools')}</span>}
       {p.kurulum && <span class="tag">{t('project.ready')}</span>}
     </div>
+    {/* Demoyu açacak kişinin ilk sorusu "verim nereye gidiyor?": cevabı düğmenin hemen altında, tabloda kaybolmasın */}
+    {guvence?.veri && <p class="demo-veri">{metin(guvence.veri, lang)}</p>}
 
-    {/* "Nasıl doğrulandı" kartı: dört sade soru (guvence.ts) + bilinen sınır (durum.ts).
-        İddia yalnız ölçülen kadardır; ölçülmeyen satır "Sırada" görünür. Teknik ayrıntı alttaki bağlantıda. */}
+    {/* "Nasıl doğrulandı": kapalıyken tek satır özet (test sayısı · tarama · 1000 kişi), açınca ayrıntı + bilinen sınır.
+        Veri satırı demo düğmesinin altında. Her şey açık dururken ziyaretçi ✓ yığınını okumuyordu (4 Aralık 2026). */}
     {
       durum && guvence && (
-        <section class="dogrulama" aria-labelledby="dogrulama-baslik">
-          <div class="dog-bas">
-            <h2 id="dogrulama-baslik">{lang === 'tr' ? 'Nasıl doğrulandı' : 'How it was verified'}</h2>
-            <p class="dog-meta">
-              {ASAMA_LABEL[durum.asama][lang]} · {lang === 'tr' ? 'Son doğrulama' : 'Last verified'}{' '}
-              <time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time>
-            </p>
-          </div>
+        <details class="dogrulama">
+          <summary>
+            <span id="dogrulama-baslik" class="dog-baslik">{lang === 'tr' ? 'Nasıl doğrulandı' : 'How it was verified'}</span>
+            <span class="dog-ozet">{ozetSatiri(guvence, lang)}</span>
+          </summary>
           <ul class="dog-liste">
-            {satirlar(guvence).map(({ k, s }) => (
+            {satirlar(guvence).filter(({ k }) => k !== 'veri').map(({ k, s }) => (
               <li data-durum={s.durum}>
                 <span class="dog-ikon" aria-hidden="true">{s.durum === 'gecti' ? '✓' : s.durum === 'sirada' ? '…' : 'i'}</span>
                 <div>
@@ -112,10 +111,11 @@ const jsonLd = {
             </li>
           </ul>
           <p class="dog-alt">
+            <span class="dog-meta">{ASAMA_LABEL[durum.asama][lang]} · {lang === 'tr' ? 'Son doğrulama' : 'Last verified'} <time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time></span>
             <a href={durum.kanit.url} rel="noopener">{lang === 'tr' ? 'Teknik ayrıntılar' : 'Technical details'}: {durum.kanit.label[lang]} ↗</a>
-            <a href={lang === 'tr' ? '/tr/guvence/' : '/en/assurance/'}>{lang === 'tr' ? 'Bütün projelerin güvence tablosu' : 'Assurance table for all projects'} →</a>
+            <a href={lang === 'tr' ? '/tr/nasil-calisiyorum/' : '/en/how-i-work/'}>{lang === 'tr' ? 'Nasıl test ediyorum, neler bulundu' : 'How I test and what it found'} →</a>
           </p>
-        </section>
+        </details>
       )
     }
 
