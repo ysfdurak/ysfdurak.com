@@ -110,7 +110,7 @@
       "env": {
         "DEMO_MODE": "true",
         "DESTEK_BASE_URL": "https://destek.yuk.test/",
-        "DEMO_MAX": "10000",
+        "DEMO_MAX": "200",
         "DEMO_PER_IP_HOUR": "1000000"
       },
       "k6": {
@@ -122,7 +122,9 @@
       "kap": "termin",
       "port": 8080,
       "mem": "384m",
-      "env": {},
+      "env": {
+        "SAYFA_DAKIKADA": "10000000"
+      },
       "senaryo": "tests/yuk/senaryo.py"
     },
     "emanet-kurum": {

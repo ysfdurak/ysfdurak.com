@@ -151,6 +151,8 @@ for p in $YUKLU; do
   mkdir -p "$SONUC/$p"
   [ -z "$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$p")" ] && continue
   sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
+  # Senaryo dosyası projenin denenen dalında yoksa (ör. ana dala henüz girmedi) bu proje kayıtsız kalır, test sürer
+  [ -f "$sen" ] || { echo "::warning::$p için senaryo dosyası yok ($sen); kaydedilmiyor, oynatılmıyor"; continue; }
   echo "::group::tarayıcı kaydı $p"
   # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi)
   eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$p")"
@@ -178,15 +180,24 @@ PIDLER=()
 K6_SURE=$(( YAYILMA * (TUR + 1) / 2 ))   # oynatmayla aynı pencereyi kaplasın
 for p in $YUKLU; do
   k6sen=$(q 'print(d[sys.argv[1]].get("k6",{}).get("senaryo",""))' "$p")
+  if [ -n "$k6sen" ] && [ ! -f "$ISYERI/$p/$k6sen" ]; then echo "::warning::$p için k6 senaryosu yok ($k6sen); oynatılmıyor"; continue; fi
   if [ -n "$k6sen" ]; then
     n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
+    # k6 da oynatma gibi kabın köprü IP'sine gider: 1000 kullanıcıda yayımlanan port (docker-proxy) bağlantıları düşürüyordu
+    # (Pusula ve Destek, Aralık 2026: istek durum 0, kap ayakta). ORIGIN: uygulamanın APP_URL'si (POST kaynak denetimi için).
+    k6hedef="http://127.0.0.1:${HOSTPORT[$p]}"
+    if [ "${DOGRUDAN:-1}" = "1" ]; then
+      ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")")
+      k6hedef="http://$ip:$(q 'print(d[sys.argv[1]]["port"])' "$p")"; echo "$p k6 doğrudan: $k6hedef"
+    fi
     docker run --rm --network host -u 0 -v "$ISYERI/$p/$(dirname "$k6sen"):/s:ro" -v "yuk-$p-veri:/veri:ro" -v "$SONUC/$p:/out" grafana/k6 run -q \
-      --summary-trend-stats "med,p(95),p(99)" -e HEDEF="http://127.0.0.1:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
+      --summary-trend-stats "med,p(95),p(99)" -e HEDEF="$k6hedef" -e ORIGIN="http://127.0.0.1:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
       -e VERI=/veri/kullanicilar.json -e AYRINTI=1 --summary-export /out/k6.json "/s/$(basename "$k6sen")" > "$SONUC/$p/k6.txt" 2>&1 &
     PIDLER+=($!)
     continue
   fi
   sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
+  [ -f "$sen" ] || continue   # uyarı kayıt adımında yazıldı
   hars=$(SEN="$sen" DIZIN="$SONUC/$p" python3 - <<'PY'
 import importlib.util, os, sys
 sys.modules.setdefault("playwright", None)
@@ -255,7 +266,9 @@ if "hata" in k:
 else:
     oran = float(f.get("value", f.get("rate", 0)) or 0); h = round(oran * n)
 json.dump({"kullanici": int(os.environ["N"]), "istek": n, "p50_ms": round(d.get("med", 0)), "p95_ms": round(d.get("p(95)", 0)), "p99_ms": round(d.get("p(99)", 0)),
-           "hata": h, "hata_orani": round(oran, 4), "cakisma": int(k.get("cakisma", {}).get("count", 0)), "istemci_gecikme_ms": {"p99": "k6"}, "uclar": {}}, open(sys.argv[2], "w"))
+           "hata": h, "hata_orani": round(oran, 4), "cakisma": int(k.get("cakisma", {}).get("count", 0)), "istemci_gecikme_ms": {"p99": "k6"},
+           # senaryonun "dolu" sayacı (ör. Destek DEMO_MAX): iş kuralı reddi, hata değil
+           "uclar": {"POST /api/demo": {"n": int(k["dolu"]["count"]), "p95_ms": 0, "hata": {}, "ret": int(k["dolu"]["count"])}} if k.get("dolu", {}).get("count") else {}}, open(sys.argv[2], "w"))
 PY
     continue
   fi
@@ -276,9 +289,9 @@ for p in $ACIK; do kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker log
 # k6 projeleri: hangi işlem hangi durum koduyla düştü (senaryo AYRINTI=1 ile "islem durum gövde" yazar) ve kabın son satırları
 for p in $YUKLU; do [ -f "$SONUC/$p/k6.txt" ] || continue
   echo "::group::$p k6 hata dağılımı (işlem, durum)"
-  grep -oE 'msg="[a-z]+ [0-9]{1,3} ' "$SONUC/$p/k6.txt" | sed 's/msg="//' | sort | uniq -c | sort -rn | head -20
-  grep -m3 -E 'msg="[a-z]+ [0-9]{1,3} ' "$SONUC/$p/k6.txt" | cut -c1-300
-  grep -v 'msg="' "$SONUC/$p/k6.txt" | grep -iE 'error|warn' | sort | uniq -c | sort -rn | head -10
+  grep -oE 'msg="[a-z]+ [0-9]{1,3} ' "$SONUC/$p/k6.txt" | sed 's/msg="//' | sort | uniq -c | sort -rn | head -20 || true
+  grep -m3 -E 'msg="[a-z]+ [0-9]{1,3} ' "$SONUC/$p/k6.txt" | cut -c1-300 || true
+  grep -v 'msg="' "$SONUC/$p/k6.txt" | grep -iE 'error|warn' | sort | uniq -c | sort -rn | head -10 || true
   echo "::endgroup::"
   echo "::group::$p kabının son 40 satırı"; tail -40 "$SONUC/log-$p.txt" 2>/dev/null; echo "::endgroup::"
 done
