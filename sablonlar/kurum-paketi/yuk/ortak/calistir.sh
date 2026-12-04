@@ -54,6 +54,11 @@ else
   KIP="komsu"
 fi
 echo "Kip: $KIP · hedef: $HEDEF ($KULLANICI kullanıcı) · açık: $ACIK · komşu yükü: $KOMSU"
+# Hedefin yük senaryosu yoksa (ne tarayıcı senaryosu ne k6) ölçülecek bir şey yok: anlaşılır biçimde dur
+if [ -z "$(q 'p=d[sys.argv[1]]; print(p.get("senaryo","") or p.get("k6",{}).get("senaryo",""))' "$HEDEF")" ]; then
+  echo "::error::$HEDEF için yük senaryosu yok (projeler.json'da 'senaryo' ya da 'k6.senaryo'). Proje yalnız komşu olarak açılabilir."
+  exit 3
+fi
 { echo "kip=$KIP hedef=$HEDEF kullanici=$KULLANICI komsu=$KOMSU yayilma=$YAYILMA tur=$TUR"; nproc; free -m | head -2; } > "$SONUC/makine.txt"
 
 docker network create yuk >/dev/null 2>&1 || true
@@ -177,7 +182,7 @@ for p in $YUKLU; do
     n=$KOMSU; [ "$p" = "$HEDEF" ] && n=$KULLANICI
     docker run --rm --network host -u 0 -v "$ISYERI/$p/$(dirname "$k6sen"):/s:ro" -v "yuk-$p-veri:/veri:ro" -v "$SONUC/$p:/out" grafana/k6 run -q \
       --summary-trend-stats "med,p(95),p(99)" -e HEDEF="http://127.0.0.1:${HOSTPORT[$p]}" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" \
-      -e VERI=/veri/kullanicilar.json --summary-export /out/k6.json "/s/$(basename "$k6sen")" > "$SONUC/$p/k6.txt" 2>&1 &
+      -e VERI=/veri/kullanicilar.json -e AYRINTI=1 --summary-export /out/k6.json "/s/$(basename "$k6sen")" > "$SONUC/$p/k6.txt" 2>&1 &
     PIDLER+=($!)
     continue
   fi
@@ -268,6 +273,15 @@ fi
 for p in $ACIK; do kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p"); docker logs --tail 200 "$kap" > "$SONUC/log-$p.txt" 2>&1 || true
   docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.Status}}' "$kap" > "$SONUC/durum-$p.txt" 2>&1 || true; done
 
+# k6 projeleri: hangi işlem hangi durum koduyla düştü (senaryo AYRINTI=1 ile "islem durum gövde" yazar) ve kabın son satırları
+for p in $YUKLU; do [ -f "$SONUC/$p/k6.txt" ] || continue
+  echo "::group::$p k6 hata dağılımı (işlem, durum)"
+  grep -oE 'msg="[a-z]+ [0-9]{1,3} ' "$SONUC/$p/k6.txt" | sed 's/msg="//' | sort | uniq -c | sort -rn | head -20
+  grep -m3 -E 'msg="[a-z]+ [0-9]{1,3} ' "$SONUC/$p/k6.txt" | cut -c1-300
+  grep -v 'msg="' "$SONUC/$p/k6.txt" | grep -iE 'error|warn' | sort | uniq -c | sort -rn | head -10
+  echo "::endgroup::"
+  echo "::group::$p kabının son 40 satırı"; tail -40 "$SONUC/log-$p.txt" 2>/dev/null; echo "::endgroup::"
+done
 echo "::group::hedef tanı satırları ve bağlantı hataları"
 docker logs "$HKAP" 2>&1 | grep -E "TANI " | tail -200 || true
 echo "yavaş istekler (sunucu tarafı, >3 sn): $(docker logs "$HKAP" 2>&1 | grep -c TANI_YAVAS)"
