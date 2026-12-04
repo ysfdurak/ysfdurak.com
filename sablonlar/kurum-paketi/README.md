@@ -226,6 +226,10 @@ Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu: hepsi `POST /api/iade` �
    oynatılır. Ret hata sayılmaz, özette ayrı satırdır ("iş kuralı reddi … bağımlı N yazma gönderilmedi").
    *İlk deneme uygun değildi:* reddedince turun kalanını tamamen atlamak hatayı sıfırladı ama yükü üçte bire düşürdü (100.800 → 31.202
    istek): ekipman alamayan çalışan uygulamadan çıkmaz. Yalnız bağımlı yazmaları atlayınca yük %95'te kaldı.
+   *Durum koduyla ret (Diyalog, 5 Aralık 2026):* reddin yanıtında bakılacak alan yoksa uç `@durum` ile verilir
+   (`/api/oturum>@503`): aynı anda açık oturum sınırı dolduğunda dönen 503 "yoğun" hata değil ret sayılır ve o oturumun soruları
+   gönderilmez (önceden sorular 400 alıp hata oranını %10'a çıkarıyordu). Yalnız bilerek konmuş bir sınırın kodu yazılmalı; 503'ün
+   tümünü ret saymak gerçek bir çöküşü gizler, bu yüzden uca bağlıdır.
 2. **1000 sanal kullanıcı aynı kişiydi.** Kayıt tek çalışanla alınır (sicil 20042); tohumdaki 600 çalışan hiç kullanılmıyordu. Zimmet
    doğrulanmış PIN'i kişi başına önbellekte tuttuğu için scrypt neredeyse hiç çalışmıyor, ölçüm iyimser çıkıyordu. **`kisi`**
    (`--kisi sicil=20001-20600`, parçalara `--kisi-kaydir`): her sanal kullanıcı gövdedeki alana aralıktan kendi değerini koyar.

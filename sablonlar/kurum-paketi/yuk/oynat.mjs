@@ -23,6 +23,8 @@
 // başkasında, kapı geçilmedi) gerçek ekran o işlemi bırakır; sanal kullanıcı da o turdaki sonraki YAZMA isteklerini
 // (POST/PUT/PATCH/DELETE: teslim, iade) reddedilen uca yeni bir istek gelene (yeni deneme: başka ekipman) kadar göndermez. Okuma istekleri ve düşünme süreleri aynen oynatılır: ekipman alamayan
 // çalışan uygulamadan çıkmaz, listeye bakar; tümünü atlamak yükü üçte bire düşürüp ölçümü iyimser yapıyordu.
+// Alan yerine '@durum' yazılırsa (/api/oturum>@503) o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık
+// oturum sınırı dolu, 503 'yoğun'); yanıt gövdesi bakılmaz.
 // Ret hata sayılmaz, ayrıca sayılır (rapor.ret, uclar[].ret; atlanan yazmalar rapor.atlanan). Bu olmadan kurum kipinde (tek veritabanı, paylaşılan ekipman)
 // alınamamış ekipmanın iadesi denenir ve sunucunun doğru 409'u "hata" diye sayılırdı (Zimmet kurum, Aralık 2026: %2-3).
 import { randomUUID } from 'node:crypto';
@@ -85,7 +87,7 @@ const kaydet = (k, ms, durum, ret = false) => {
   if (!o) olcum.set(k, (o = { sure: [], hata: {}, ret: 0 }));
   if (ret) o.ret++;
   o.sure.push(ms);
-  if (durum >= 400 || durum === 0) o.hata[durum] = (o.hata[durum] || 0) + 1;
+  if (!ret && (durum >= 400 || durum === 0)) o.hata[durum] = (o.hata[durum] || 0) + 1;
 };
 
 function govdeYenile(govde, no) {
@@ -137,6 +139,7 @@ async function sanalKullanici(no) {
       try {
         const r = await fetch(hedef + degistir(e.yol, esle), { method: e.yontem, headers: basliklar, body: e.govde != null ? govdeYenile(degistir(e.govde, esle), no) : undefined, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
         durum = r.status;
+        if (retAlanlari(e.yol).some((a) => a === '@' + durum)) ret = true; // durum koduyla tanımlı iş kuralı reddi
         for (const c of r.headers.getSetCookie()) {
           const [kv, ...ozellik] = c.split(';');
           const i = kv.indexOf('=');
