@@ -16,6 +16,15 @@
 // adresinde ve gövdesinde geçer (POST /etiket → {id:"E-a95…"} → GET /etiket/E-a95…). Oynatmada sunucu başka kimlik
 // verir; her sanal kullanıcı kayıttaki değeri kendi aldığı değerle değiştirir, tarayıcının yaptığı gibi.
 // --pid: sunucunun bellek kullanımı (VmRSS) saniyede bir okunur; konteyner sınırıyla (mem_limit) karşılaştırılır.
+// --kisi sicil=20001-20600: JSON gövdesindeki bu alana her sanal kullanıcı aralıktan kendi değerini koyar. Kayıt tek
+// kişiyle alınır; bu olmadan 1000 sanal kullanıcı aynı kişi olur (Zimmet kurum: hepsi sicil 20042'ydi; kişi başına PIN
+// önbelleği hep isabet ettiği için scrypt maliyeti ölçülmüyor, ölçüm iyimser çıkıyordu).
+// --ret-alani tamam,gecti: kayıtta bu alan true dönmüş bir yanıt oynatmada false dönerse (iş kuralı reddi: ekipman
+// başkasında, kapı geçilmedi) gerçek ekran o işlemi bırakır; sanal kullanıcı da o turdaki sonraki YAZMA isteklerini
+// (POST/PUT/PATCH/DELETE: teslim, iade) reddedilen uca yeni bir istek gelene (yeni deneme: başka ekipman) kadar göndermez. Okuma istekleri ve düşünme süreleri aynen oynatılır: ekipman alamayan
+// çalışan uygulamadan çıkmaz, listeye bakar; tümünü atlamak yükü üçte bire düşürüp ölçümü iyimser yapıyordu.
+// Ret hata sayılmaz, ayrıca sayılır (rapor.ret, uclar[].ret; atlanan yazmalar rapor.atlanan). Bu olmadan kurum kipinde (tek veritabanı, paylaşılan ekipman)
+// alınamamış ekipmanın iadesi denenir ve sunucunun doğru 409'u "hata" diye sayılırdı (Zimmet kurum, Aralık 2026: %2-3).
 import { randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
@@ -31,6 +40,11 @@ const HIZ = Number(arg('hiz', 1));
 const ANAHTAR = arg('anahtar', '');
 const YENI = String(arg('yeni-kimlik', '')).split(',').filter(Boolean);
 const PID = arg('pid');
+const RET = String(arg('ret-alani', '')).split(',').filter(Boolean);
+const KISI = (() => { const m = /^(\w+)=(\d+)-(\d+)$/.exec(String(arg('kisi', ''))); return m ? { alan: m[1], bas: Number(m[2]), son: Number(m[3]) } : null; })();
+// --kisi-kaydir: parçalara bölünmüş oynatmada her parça farklı kişilerle başlasın (parça 2 ⇒ 250, ...)
+const KAYDIR = Number(arg('kisi-kaydir', 0));
+const kisiDegeri = (no) => String(KISI.bas + ((no + KAYDIR) % (KISI.son - KISI.bas + 1)));
 const EN_COK_BEKLEME = 30_000;
 // --en-cok-sure: bu süreden sonra yeni istek atılmaz (ölen bir sunucuya 30 sn'lik zaman aşımlarıyla saatlerce oynatılmasın)
 const EN_COK_SURE = Number(arg('en-cok-sure', 0));
@@ -61,19 +75,22 @@ const havuz = kayitlar.flatMap((k) => Array(k.agirlik).fill(k));
 // Kalıp: /api/dof/12 → /api/dof/:n; rapor uç başına toplansın
 const kalip = (yol) => yol.split('?')[0].replace(/\/[0-9]+(?=\/|$)/g, '/:n').replace(/\/[A-Za-z0-9_-]{20,}(?=\/|$)/g, '/:k').replace(/\/[A-Za-z]{1,3}-[A-Za-z0-9]{8,}(?=\/|$)/g, '/:k');
 
-const olcum = new Map(); // "GET /api/x" → { sure: [], hata: {durum: n} }
-const kaydet = (k, ms, durum) => {
+const olcum = new Map(); // "GET /api/x" → { sure: [], hata: {durum: n}, ret: n }
+let atlanan = 0;
+const kaydet = (k, ms, durum, ret = false) => {
   let o = olcum.get(k);
-  if (!o) olcum.set(k, (o = { sure: [], hata: {} }));
+  if (!o) olcum.set(k, (o = { sure: [], hata: {}, ret: 0 }));
+  if (ret) o.ret++;
   o.sure.push(ms);
   if (durum >= 400 || durum === 0) o.hata[durum] = (o.hata[durum] || 0) + 1;
 };
 
-function govdeYenile(govde) {
-  if (!govde || !YENI.length) return govde;
+function govdeYenile(govde, no) {
+  if (!govde || (!YENI.length && !KISI)) return govde;
   try {
     const j = JSON.parse(govde);
     for (const a of YENI) if (a in j) j[a] = randomUUID();
+    if (KISI && KISI.alan in j) j[KISI.alan] = kisiDegeri(no);
     return JSON.stringify(j);
   } catch { return govde; }
 }
@@ -102,17 +119,20 @@ async function sanalKullanici(no) {
   const esle = new Map();
   for (let t = 0; t < TUR; t++) {
     let onceki = dizi[0].zaman;
+    let reddedildi = null; // reddedilen uç ("POST /api/teslim/on"); aynı uca yeni istek yeni denemedir
     for (const e of dizi) {
       if (performance.now() > BITIS) return;
       await uyu(Math.min(EN_COK_BEKLEME, Math.max(0, e.zaman - onceki)) / HIZ);
       onceki = e.zaman;
+      if (reddedildi === `${e.yontem} ${kalip(e.yol)}`) reddedildi = null;   // yeni deneme: yazmalar yeniden gönderilir
+      if (reddedildi && e.yontem !== 'GET' && e.yontem !== 'HEAD') { atlanan++; continue; }
       const basliklar = { cookie: [...kavanoz].map(([k, v]) => `${k}=${v}`).join('; ') };
       if (e.tur) basliklar['content-type'] = e.tur.split(';')[0];
       if (ANAHTAR) basliklar['x-yuk-testi'] = ANAHTAR;
       const t0 = performance.now();
-      let durum = 0;
+      let durum = 0, ret = false;
       try {
-        const r = await fetch(hedef + degistir(e.yol, esle), { method: e.yontem, headers: basliklar, body: e.govde != null ? govdeYenile(degistir(e.govde, esle)) : undefined, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
+        const r = await fetch(hedef + degistir(e.yol, esle), { method: e.yontem, headers: basliklar, body: e.govde != null ? govdeYenile(degistir(e.govde, esle), no) : undefined, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
         durum = r.status;
         for (const c of r.headers.getSetCookie()) {
           const [kv, ...ozellik] = c.split(';');
@@ -122,10 +142,15 @@ async function sanalKullanici(no) {
         }
         const govde = await r.arrayBuffer();
         if (e.yanit && r.ok && /json/.test(r.headers.get('content-type') || '')) {
-          try { kimlikleriEsle(JSON.parse(e.yanit), JSON.parse(Buffer.from(govde).toString('utf8')), esle); } catch { /* JSON değil */ }
+          try {
+            const kayit = JSON.parse(e.yanit), gercek = JSON.parse(Buffer.from(govde).toString('utf8'));
+            kimlikleriEsle(kayit, gercek, esle);
+            if (RET.some((a) => kayit?.[a] === true && gercek?.[a] === false)) ret = true;
+          } catch { /* JSON değil */ }
         }
       } catch (err) { durum = 0; if (!ilkHata) { ilkHata = `${e.yontem} ${e.yol}: ${err.cause?.code || err.message}`; console.error("ilk bağlantı hatası:", ilkHata); } }
-      kaydet(`${e.yontem} ${kalip(e.yol)}`, performance.now() - t0, durum);
+      kaydet(`${e.yontem} ${kalip(e.yol)}`, performance.now() - t0, durum, ret);
+      if (ret) reddedildi = `${e.yontem} ${kalip(e.yol)}`; // iş kuralı reddi: yeni denemeye kadar yazmalar gönderilmez, okumalar sürer
     }
   }
 }
@@ -151,21 +176,22 @@ dongu.disable();
 const yz = (d, p) => { const s = [...d].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.round((p / 100) * (s.length - 1)))] : 0; };
 const tumu = [...olcum.values()].flatMap((o) => o.sure);
 const hataSayisi = [...olcum.values()].reduce((t, o) => t + Object.values(o.hata).reduce((a, b) => a + b, 0), 0);
+const retSayisi = [...olcum.values()].reduce((t, o) => t + o.ret, 0);
 const rapor = {
   kullanici: KULLANICI, kayitlar: kayitlar.map((k) => ({ har: k.yol, agirlik: k.agirlik, istek: k.dizi.length })), tur: TUR, yayilma_sn: YAYILMA / 1000, sure_sn: Math.round(gecen), istek: tumu.length,
   saniyede_istek: Math.round(tumu.length / gecen), p50_ms: Math.round(yz(tumu, 50)), p95_ms: Math.round(yz(tumu, 95)), p99_ms: Math.round(yz(tumu, 99)),
-  hata: hataSayisi, hata_orani: +(hataSayisi / Math.max(1, tumu.length)).toFixed(4),
+  hata: hataSayisi, hata_orani: +(hataSayisi / Math.max(1, tumu.length)).toFixed(4), ret: retSayisi, atlanan,
   istemci_gecikme_ms: { p99: Math.round(dongu.percentile(99) / 1e6), en_cok: Math.round(dongu.max / 1e6) },
   bellek_mb: bellek.length ? { bas: Math.round(bellek[0]), en_cok: Math.round(Math.max(...bellek)), son: Math.round(bellek.at(-1)) } : null,
-  uclar: Object.fromEntries([...olcum].sort((a, b) => yz(b[1].sure, 95) - yz(a[1].sure, 95)).map(([k, o]) => [k, { n: o.sure.length, p50_ms: Math.round(yz(o.sure, 50)), p95_ms: Math.round(yz(o.sure, 95)), hata: o.hata }])),
+  uclar: Object.fromEntries([...olcum].sort((a, b) => yz(b[1].sure, 95) - yz(a[1].sure, 95)).map(([k, o]) => [k, { n: o.sure.length, p50_ms: Math.round(yz(o.sure, 50)), p95_ms: Math.round(yz(o.sure, 95)), hata: o.hata, ret: o.ret }])),
 };
-console.log(`${KULLANICI} sanal kullanıcı × ${TUR} tur, ${rapor.sure_sn} sn: ${rapor.istek} istek (${rapor.saniyede_istek}/sn), p50 ${rapor.p50_ms} ms, p95 ${rapor.p95_ms} ms, p99 ${rapor.p99_ms} ms, hata ${rapor.hata} (%${(rapor.hata_orani * 100).toFixed(2)})`);
+console.log(`${KULLANICI} sanal kullanıcı × ${TUR} tur, ${rapor.sure_sn} sn: ${rapor.istek} istek (${rapor.saniyede_istek}/sn), p50 ${rapor.p50_ms} ms, p95 ${rapor.p95_ms} ms, p99 ${rapor.p99_ms} ms, hata ${rapor.hata} (%${(rapor.hata_orani * 100).toFixed(2)})${retSayisi ? `, iş kuralı reddi ${retSayisi} (hata değil; ${atlanan} bağımlı yazma gönderilmedi)` : ''}`);
 if (rapor.bellek_mb) console.log(`sunucu belleği: başta ${rapor.bellek_mb.bas} MB, en çok ${rapor.bellek_mb.en_cok} MB, sonda ${rapor.bellek_mb.son} MB`);
 console.log('en yavaş uçlar (p95):');
 for (const [k, v] of Object.entries(rapor.uclar).slice(0, 8)) console.log(`  ${k.padEnd(44)} n=${String(v.n).padStart(5)} p50=${String(v.p50_ms).padStart(5)} ms p95=${String(v.p95_ms).padStart(5)} ms ${Object.keys(v.hata).length ? JSON.stringify(v.hata) : ''}`);
 console.log(`istemci olay döngüsü gecikmesi: p99 ${rapor.istemci_gecikme_ms.p99} ms, en çok ${rapor.istemci_gecikme_ms.en_cok} ms${rapor.istemci_gecikme_ms.p99 > 200 ? ' (UYARI: yük üreticisi doymuş, süreler iyimser değil kötümser; --parca ile böl)' : ''}`);
 const ham = arg('ham');
-if (ham) writeFileSync(ham, JSON.stringify(Object.fromEntries([...olcum].map(([k, o]) => [k, { sure: o.sure.map(Math.round), hata: o.hata }]))));
+if (ham) writeFileSync(ham, JSON.stringify(Object.fromEntries([...olcum].map(([k, o]) => [k, { sure: o.sure.map(Math.round), hata: o.hata, ret: o.ret }]))));
 const cikti = arg('cikti');
 if (cikti) writeFileSync(cikti, JSON.stringify(rapor, null, 2));
 process.exitCode = rapor.hata_orani > 0.01 ? 1 : 0;

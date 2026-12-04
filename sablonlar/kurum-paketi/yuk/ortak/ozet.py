@@ -52,6 +52,9 @@ for p in yuklu:
     hatali = sorted(((uc, sum(v["hata"].values()), v["hata"]) for uc, v in o["uclar"].items() if v["hata"]), key=lambda x: -x[1])[:5]
     if hatali:
         satirlar.append(f"**{p} hatalı uçlar:** " + "; ".join(f"`{uc}` {n} {json.dumps(h)}" for uc, n, h in hatali))
+    retli = sorted(((uc, v.get("ret", 0)) for uc, v in o["uclar"].items() if v.get("ret")), key=lambda x: -x[1])[:5]
+    if retli:  # kayıtta başarılı adımı sunucu iş kuralıyla reddetti (ekipman başkasında vb.); bağımlı yazmalar atlandı, hata sayılmadı
+        satirlar.append(f"**{p} iş kuralı reddi (hata sayılmaz; bağımlı {o.get('atlanan', 0)} yazma gönderilmedi):** " + "; ".join(f"`{uc}` {n}" for uc, n in retli))
     satirlar.append(f"**{p} en yavaş uçlar (p95):**")
     for uc, v in list(o["uclar"].items())[:5]:
         satirlar.append(f"- `{uc}` n={v['n']} p95 {v['p95_ms']} ms {json.dumps(v['hata']) if v['hata'] else ''}")
