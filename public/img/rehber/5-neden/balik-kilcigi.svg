@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Balık kılçığı diyagramı: forklift raf ayağına çarpıyor</title>
+  <desc id="d">Problem: reach truck raf ayaklarına ayda ortalama 4 kez çarpıyor. Altı ana dal: İnsan (yeni operatör, eğitim kısa), Makine (geri vites uyarısı arızalı), Yöntem (toplama listesi koridoru iki kez gezdiriyor), Malzeme (taşan palet), Ölçüm (çarpmalar kaydedilmiyor), Çevre (koridor girişinde loş aydınlatma, dar dönüş).</desc>
+  <rect width="680" height="380" fill="#ffffff"/>
+  <text x="24" y="34" font-size="19" font-weight="700" fill="#13294b">Balık kılçığı: olası nedenleri 6 dalda topla</text>
+  <g stroke="#13294b" stroke-width="2" fill="none">
+    <path d="M40 200 H520"/>
+    <path d="M110 80 L170 200"/><path d="M270 80 L330 200"/><path d="M430 80 L490 200"/>
+    <path d="M110 320 L170 200"/><path d="M270 320 L330 200"/><path d="M430 320 L490 200"/>
+  </g>
+  <rect x="520" y="160" width="140" height="80" rx="8" fill="#b42318"/>
+  <text x="590" y="186" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Reach truck raf</text>
+  <text x="590" y="204" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">ayağına çarpıyor</text>
+  <text x="590" y="224" font-size="12" fill="#ffffff" text-anchor="middle">(ayda ~4 kez)</text>
+  <g font-size="13">
+    <text x="60" y="70" font-weight="700" fill="#13294b">İnsan</text>
+    <text x="60" y="110" fill="#4b5563">Yeni operatör,</text><text x="60" y="126" fill="#4b5563">eğitim 1 gün</text>
+    <text x="220" y="70" font-weight="700" fill="#13294b">Makine</text>
+    <text x="220" y="110" fill="#4b5563">Geri vites</text><text x="220" y="126" fill="#4b5563">uyarısı arızalı</text>
+    <text x="380" y="70" font-weight="700" fill="#13294b">Yöntem</text>
+    <text x="380" y="110" fill="#4b5563">Toplama listesi</text><text x="380" y="126" fill="#4b5563">koridoru 2 kez gezdiriyor</text>
+    <text x="60" y="345" font-weight="700" fill="#13294b">Malzeme</text>
+    <text x="60" y="280" fill="#4b5563">Taşan palet,</text><text x="60" y="296" fill="#4b5563">genişlik artıyor</text>
+    <text x="220" y="345" font-weight="700" fill="#13294b">Ölçüm</text>
+    <text x="220" y="280" fill="#4b5563">Hafif çarpmalar</text><text x="220" y="296" fill="#4b5563">kaydedilmiyor</text>
+    <text x="380" y="345" font-weight="700" fill="#13294b">Çevre</text>
+    <text x="380" y="280" fill="#4b5563">Koridor girişi loş,</text><text x="380" y="296" fill="#4b5563">dönüş dar</text>
+  </g>
+</svg>
