@@ -15,6 +15,7 @@ testi burada geçer, sonra kopyalara taşınır.
 | Yedek | `node/yedek.mjs` | Çalışırken tutarlı yedek, doğrulama, geri yükleme | `test/paket.test.mjs` |
 | Yük testi, katman 1 | `yuk/tarayici.py` | Gerçek tarayıcılar, rol senaryoları, düşünme süreleri | projede `tests/yuk/senaryo.py` |
 | Yük testi, katman 2 | `yuk/oynat.mjs` | Katman 1'in kaydını yüzlerce sanal kullanıcıyla oynatır | projede çalıştırılır |
+| Kullanıcı gibi deneyen ajan | `yuk/ajan.py` | Senaryoyla girer, her ekranda uç durumları dener (yük altında) | projede `tests/yuk/senaryo.py` |
 
 Testler: `node --test sablonlar/kurum-paketi/test/paket.test.mjs` · Sertifikalı sağlayıcıyla: `cd sablonlar/kurum-paketi && npm i --no-save oidc-provider@9 && node test/gercek-idp/dogrula.mjs` · Gerçek Keycloak 26 ile (CI'da Docker): `test/gercek-idp/keycloak.mjs`
 
@@ -205,6 +206,31 @@ kullanılırken ne kadar yavaşladığı bilinmeli. Bunu `yuk/ortak/` yapar, Git
   ağ, bitince silinir) her hedefi kademeli (250, 1000) ve sonra komşularla ölçer; Playwright, Node ve k6 Docker imajından gelir.
   Gündüz zamanlanır, sonuç `~/yuk-sonuc/OZET.md`:
   `echo "KOK=$HOME/yuk-sonuc bash $HOME/ysfdurak.com/sablonlar/kurum-paketi/yuk/ortak/gece.sh" | sudo at 03:00`
+
+### Yük altında kullanıcı gibi deneyen ajan (`yuk/ajan.py`, Aralık 2026)
+
+Yük testi "ne kadar hızlı" sorusunu cevaplar, ajan ise "1000 kişi çalışırken gerçek bir kullanıcı ne yaşıyor" sorusunu.
+Proje bilgisi gerektirmez: projenin `tests/yuk/senaryo.py` dosyasındaki `basla()` ile her rolle içeri girer, `ADIMLAR`'daki
+ekranları gezer ve her ekranda aynı denemeleri yapar. İlk örneği Pusula'da (`pusula-is-takip`, `docs/AJAN.md`).
+
+| Persona | Ne dener? | Bulgu |
+|---|---|---|
+| `gezgin` | her rolle her ekran | yakalanmamış JS hatası, 5xx (yüksek); konsol hatası, ekranda `undefined`/`NaN`/`Failed to fetch`/`Traceback` (orta) |
+| `form` | ekrandaki metin kutusuna `<img onerror>`, 5000 karakter, emoji+Türkçe+RTL, yalnız boşluk; sonra ekranlar yeniden gezilir | kaydedilen HTML çalışırsa kritik (CSP açıkken, gerçek kullanıcı gibi) |
+| `telefon` | 360 px + %125 yazı | yatay taşma, 32 px'ten küçük dokunma alanı (etiket ve görünmez `::after` kenarı sayılır) (düşük) |
+| `baglanti` | ekran adımı sırasında tüm fetch/xhr düşürülür | ham metin (orta), hiç uyarı yok (düşük); Türkçe uyarı geçer; çevrimdışı kuyruklu ekran bilgi |
+| `kotu_niyet` | gezintide görülen yazma istekleri bozuk JSON ve 2 MB gövdeyle | 5xx (yüksek); başka siteden (Origin) kabul bilgi |
+
+- **Ne zaman:** iş akışı her gece hedef işinde, kullanıcılar gelip yük tepeye çıkınca (`YAYILMA` sn sonra) ajanı da başlatır (`AJAN=1`;
+  elle çalıştırmada `ajan` kutusu). Sonuç: özetin sonunda "Kullanıcı gibi deneyen ajan" bölümü, `sonuc/ajan/rapor.json`,
+  ekran görüntüleri `sonuc/ajan/kanit/`. Kritik/yüksek bulguda iş başarısız olmaz, `::warning` düşer; sabah kontrolü okur.
+- **Yerelde:** `python sablonlar/kurum-paketi/yuk/ajan.py --adres http://127.0.0.1:8080/ --senaryo ../zimmet/tests/yuk/senaryo.py --cikti tmp/ajan [--anahtar $YUK_TESTI_ANAHTARI]`
+- **Yanlış alarm kuralları:** sabit süre değil koşul beklenir (senaryonun kendi beklemeleri, 30 sn üst sınır); aynı kök neden
+  tek bulgu; tamamlanamayan adım bulgu değil bilgidir (yük altında zaman aşımı olabilir). Yalnız bir gece görülen bulgu sabah
+  kontrolünde "yük kaynaklı olabilir" diye işaretlenir; iki gece üst üste görülürse gerçek sayılır.
+- **İlk deneme (yerel, 4 Aralık 2026):** Kalkan ve Zimmet'te bağlantı kopunca ekranda "Sunucuya ulaşılamadı: Failed to fetch"
+  (Pusula'da düzeltilen hatanın aynısı); Zimmet'te telefonda "Üzerimdekiler" (53 px) ve "Sayım" (12 px) yatay taşma.
+  XSS, 5xx, bozuk JSON ve 2 MB gövde, başka siteden istek: iki projede de temiz.
 
 ```bash
 # yerelde (Docker + Playwright gerekli)

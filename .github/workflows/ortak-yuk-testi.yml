@@ -21,6 +21,10 @@ on:
       dallar:
         description: 'Ana dal yerine denenecek dallar (ör. emanet=duzeltme,zimmet=duzeltme)'
         default: ''
+      ajan:
+        description: 'Yük tepedeyken hedefte kullanıcı gibi deneyen ajan da koşsun (yuk/ajan.py)'
+        type: boolean
+        default: true
   push:
     branches: ['yuk-testi/**']
     paths: ['sablonlar/kurum-paketi/yuk/**', '.github/workflows/ortak-yuk-testi.yml']
@@ -70,10 +74,16 @@ jobs:
           ONEK: yuk-        # VPS gece testiyle aynı düzen (canlı kaplarla çakışmasın)
           PROFIL: ${{ matrix.kip == 'tek' && '1' || '0' }}
           DALLAR: ${{ inputs.dallar || vars.YUK_DALLAR || '' }}
+          # Dikkat: gece ve push koşusunda inputs boştur; GitHub ifadesinde null != false YANLIŞ döner. Bu yüzden olay türüne bakılır.
+          AJAN: ${{ (github.event_name != 'workflow_dispatch' || inputs.ajan) && '1' || '0' }}
         run: bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
       - name: Özet
         if: always()
-        run: cat sonuc/ozet.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+        run: |
+          cat sonuc/ozet.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          # Ajan kritik/yüksek bulguda 1 ile çıkar: iş başarısız olmaz, uyarı düşer (sabah kontrolü günlükten okur)
+          if [ -f sonuc/ajan-kod.txt ] && [ "$(cat sonuc/ajan-kod.txt)" != 0 ]; then echo "::warning::Ajan yük altında kritik/yüksek bulgu buldu (${{ matrix.hedef }} · ${{ matrix.kip }}; sonuc/ajan.txt)"; fi
+          [ -f sonuc/ajan.txt ] && { echo '::group::ajan'; cat sonuc/ajan.txt; echo '::endgroup::'; } || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,4 +94,5 @@ jobs:
             sonuc/*.csv
             sonuc/*/*.json
             sonuc/*/*.txt
+            sonuc/ajan/kanit/*.png
           retention-days: 30
