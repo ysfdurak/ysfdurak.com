@@ -98,7 +98,9 @@
       "mem": "384m",
       "env": {
         "MODEL_MODE": "mock"
-      }
+      },
+      "anahtar_env": "YUK_TESTI_ANAHTARI",
+      "senaryo": "tests/yuk/senaryo.py"
     },
     "destek": {
       "depo": "ysfdurak/destek-merkezi",
@@ -107,7 +109,12 @@
       "mem": "512m",
       "env": {
         "DEMO_MODE": "true",
-        "DESTEK_BASE_URL": "https://destek.yuk.test/"
+        "DESTEK_BASE_URL": "https://destek.yuk.test/",
+        "DEMO_MAX": "200",
+        "DEMO_PER_IP_HOUR": "1000000"
+      },
+      "k6": {
+        "senaryo": "tools/yuk-testi/senaryo.js"
       }
     },
     "termin": {
@@ -115,7 +122,10 @@
       "kap": "termin",
       "port": 8080,
       "mem": "384m",
-      "env": {}
+      "env": {
+        "SAYFA_DAKIKADA": "10000000"
+      },
+      "senaryo": "tests/yuk/senaryo.py"
     },
     "emanet-kurum": {
       "depo": "ysfdurak/emanet",
