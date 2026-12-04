@@ -215,7 +215,8 @@ Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu: hepsi `POST /api/iade` �
 1. **Kayıt körü körüne oynatılıyordu.** Tek veritabanında ekipman paylaşılır; sanal kullanıcının teslim denemesi "ekipman başkasında"
    diye reddedilir (`gecti: false` / `tamam: false`, HTTP 200). Gerçek ekran burada durur, iade düğmesi hiç görünmez; oynatıcı ise kayıttaki
    iadeyi yine gönderiyordu. **`ret_alani`** (projeler.json, `--ret-alani tamam,gecti`): kayıtta `true` dönen alan oynatmada `false` dönerse
-   bu bir *iş kuralı reddi*dir; o uca yeni bir deneme gelene kadar bağımlı **yazmalar** gönderilmez, okumalar ve düşünme süreleri aynen
+   bu bir *iş kuralı reddi*dir (alan uca bağlanır: `/api/teslim/on>gecti,/api/teslim>tamam`; ilk CI koşusunda uçsuz `tamam`,
+   sayımın "eksik çıktı" sonucunu da ret saymıştı); o uca yeni bir deneme gelene kadar bağımlı **yazmalar** gönderilmez, okumalar ve düşünme süreleri aynen
    oynatılır. Ret hata sayılmaz, özette ayrı satırdır ("iş kuralı reddi … bağımlı N yazma gönderilmedi").
    *İlk deneme uygun değildi:* reddedince turun kalanını tamamen atlamak hatayı sıfırladı ama yükü üçte bire düşürdü (100.800 → 31.202
    istek): ekipman alamayan çalışan uygulamadan çıkmaz. Yalnız bağımlı yazmaları atlayınca yük %95'te kaldı.
