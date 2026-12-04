@@ -63,5 +63,17 @@ for p in yuklu:
         except Exception:
             pass
     satirlar.append("")
+aj = S / "ajan" / "rapor.json"
+if aj.exists():
+    try:
+        r = json.load(open(aj))
+        satirlar += [f"### Kullanıcı gibi deneyen ajan ({r.get('etiket', '')})", "",
+                     f"ÖZET: {r['bulgu']} bulgu ({r['agir']} kritik/yüksek), {r['gecen']} geçen deneme, {len(r.get('bilgiler', []))} bilgi"]
+        satirlar += [f"- BULGU [{b['seviye']}] ({b['persona']}) {b['baslik']}" + (f" · {b['ekran']}" if b.get("ekran") else "") for b in r["bulgular"]]
+        satirlar.append("")
+    except Exception as e:
+        satirlar += [f"### Kullanıcı gibi deneyen ajan: rapor okunamadı ({e})", ""]
+elif (S / "ajan.txt").exists():
+    satirlar += ["### Kullanıcı gibi deneyen ajan: rapor yok (ajan.txt'e bak)", ""]
 (S / "ozet.md").write_text("\n".join(satirlar) + "\n")
 (S / "ozet.json").write_text(json.dumps({"kip": kip, "hedef": hedef}, ensure_ascii=False))
