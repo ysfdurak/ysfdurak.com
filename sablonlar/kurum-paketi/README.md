@@ -196,6 +196,12 @@ kullanılırken ne kadar yavaşladığı bilinmeli. Bunu `yuk/ortak/` yapar, Git
   yayılarak gelir (vardiya başı), her biri akışı 3 kez kayıttaki düşünme süreleriyle oynatır. Pusula'nın k6 senaryosu ve kendi
   tohum verisi aynı pencerede koşar.
 - **Ölçüm:** uç başına p50/p95/p99 ve hata, kap başına en çok bellek ve ortalama işlemci, kabın bellekten ölüp ölmediği.
+- **Bağlantı yolu:** oynatma kaba Docker köprü ağı üzerinden doğrudan gider (VPS'te Caddy de böyle bağlanır). Yayımlanan
+  port (`127.0.0.1:port`) docker-proxy'den geçer; Zimmet testinde bu yol ara ara 8–30 sn takıldı, sunucu tarafında 3 sn'yi
+  aşan istek yokken p99 25 sn görüldü. Doğrudan bağlantıyla 5 koşuda p99 en çok 401 ms. Eski yol için `DOGRUDAN=0`.
+- **Tanı:** hedef kabın PSI (işlemci/bellek/disk bekleme) ve kirli sayfa kaydı `baski.csv`; Node projeleri yük testi
+  anahtarı açıkken 5 sn'de bir `TANI` satırı (olay döngüsü, GC, yığın, bağlantı) ve 3 sn'yi aşan istek için `TANI_YAVAS`
+  yazar. Ders: istemci yavaş görüyorsa önce sunucu tarafında da yavaş mı diye bak; değilse sorun aradaki yoldadır.
   Yük üreticisi 4 sürece bölünür ve kendi olay döngüsü gecikmesini yazar (doyarsa ölçüm istemcinin olur). `tek` kipte Node
   projelerinin işlemci profili (`--cpu-prof`) özete düşer: darboğaz tahminle değil profille bulunur.
 - **Düzeltmeyi birleştirmeden ölçmek:** test dalında `yuk/ortak/dallar.txt` (`emanet=duzeltme-dali,...`) ya da iş akışının
