@@ -67,7 +67,9 @@ for p in $ACIK; do
   [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
   echo "::group::imaj $p"
   # Ağ (npm/pip) bir kez takılabilir: bir kez daha dene; yine olmazsa yalnız boştaki bir komşuysa onsuz devam et
-  if ! docker build -q -t "yuk-$p" "$ISYERI/$p" && ! { sleep 10; docker build -q -t "yuk-$p" "$ISYERI/$p"; }; then
+  # klasor: Dockerfile alt klasördeyse (ör. ysfdurak.com/sunucu/olcum)
+  ctx="$ISYERI/$p/$(q 'print(d[sys.argv[1]].get("klasor",""))' "$p")"
+  if ! docker build -q -t "yuk-$p" "$ctx" && ! { sleep 10; docker build -q -t "yuk-$p" "$ctx"; }; then
     echo "::endgroup::"
     if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p imajı kurulamadı"; exit 1; fi
     echo "::warning::komşu $p imajı kurulamadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue
@@ -85,6 +87,14 @@ for p in $ACIK; do
   docker run --rm -u node -v "$ISYERI/$p/tools:/app/tools:ro" -v "yuk-$p-veri:/data" "yuk-$p" \
     sh -c "node --disable-warning=ExperimentalWarning $tohum /data/tohum $n $gun 4 && cp -a /data/tohum/. /data/" | tail -3
 done
+# pg: true olan proje varsa VPS'teki ortak PostgreSQL'in yerine bir kap (tüm pg projeleri aynı sunucuyu paylaşır, VPS'teki gibi)
+PG_URL=""
+if [ -n "$(for p in $ACIK; do q 'print("e" if d[sys.argv[1]].get("pg") else "")' "$p"; done | tr -d '\n')" ]; then
+  docker run -d --name yuk-pg --network yuk --memory 256m -e POSTGRES_USER=yuk -e POSTGRES_PASSWORD=yuk -e POSTGRES_DB=yuk postgres:16-alpine >/dev/null
+  for i in $(seq 1 30); do docker exec yuk-pg pg_isready -U yuk >/dev/null 2>&1 && break; sleep 2; done
+  PG_URL="postgres://yuk:yuk@yuk-pg:5432/yuk"
+  echo "ortak PostgreSQL: yuk-pg (256m)" >> "$SONUC/makine.txt"
+fi
 for p in $ACIK; do
   HP=$((HP + 1)); HOSTPORT[$p]=$HP
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
@@ -92,7 +102,8 @@ for p in $ACIK; do
   mem=$(q 'print(d[sys.argv[1]]["mem"])' "$p")
   envs=$(q 'p=d[sys.argv[1]]; e=dict(p.get("env",{})); a=p.get("anahtar_env");
 if a: e[a]=sys.argv[2]
-print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR")
+if p.get("pg") and sys.argv[3]: e["DATABASE_URL"]=sys.argv[3]
+print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR" "$PG_URL")
   # shellcheck disable=SC2086
   docker run -d --name "$kap" --network yuk --network-alias "${kap#"$ONEK"}" --memory "$mem" --memory-swap "$mem" --pids-limit 256 --init \
     -p "127.0.0.1:$HP:$port" -e HOST=0.0.0.0 -e PORT="$port" -e "APP_URL=http://127.0.0.1:$HP/" $envs \
@@ -100,6 +111,7 @@ print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR")
 done
 for p in $ACIK; do
   for i in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/healthz" 2>/dev/null && break
+    curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/saglik" 2>/dev/null && break
     curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/" 2>/dev/null && break; sleep 2; done
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
   if ! docker ps --format '{{.Names}}' | grep -qx "$kap"; then

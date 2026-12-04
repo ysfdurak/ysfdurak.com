@@ -11,7 +11,7 @@ on:
     inputs:
       hedefler:
         description: 'Virgülle projeler (projeler.json adları)'
-        default: 'kalkan,zimmet,nabiz,emanet,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum'
+        default: 'kalkan,zimmet,nabiz,emanet,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum'
       kullanici:
         description: 'Hedef projede eşzamanlı kullanıcı'
         default: '1000'
@@ -44,7 +44,7 @@ jobs:
     steps:
       - id: p
         env:
-          H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum' }}
+          H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum' }}
         run: echo "hedefler=$(python3 -c "import json,os; print(json.dumps([x.strip() for x in os.environ['H'].split(',') if x.strip()]))")" >> "$GITHUB_OUTPUT"
 
   yuk:
@@ -80,7 +80,7 @@ jobs:
       - name: Özet
         if: always()
         run: |
-          cat sonuc/ozet.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          tee -a "$GITHUB_STEP_SUMMARY" < sonuc/ozet.md 2>/dev/null || true   # günlüğe de yazılır: sabah kontrolü günlüğü API'den okur
           # Ajan kritik/yüksek bulguda 1 ile çıkar: iş başarısız olmaz, uyarı düşer (sabah kontrolü günlükten okur)
           if [ -f sonuc/ajan-kod.txt ] && [ "$(cat sonuc/ajan-kod.txt)" != 0 ]; then echo "::warning::Ajan yük altında kritik/yüksek bulgu buldu (${{ matrix.hedef }} · ${{ matrix.kip }}; sonuc/ajan.txt)"; fi
           [ -f sonuc/ajan.txt ] && { echo '::group::ajan'; cat sonuc/ajan.txt; echo '::endgroup::'; } || true
