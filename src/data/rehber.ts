@@ -7,7 +7,7 @@ export interface RehberKume {
   aciklama: string;
   /** Kümenin aracı (sitede proje sayfası ya da canlı adres). */
   arac: { ad: string; url: string };
-  renk: 'teal' | 'blue' | 'purple' | 'amber';
+  renk: 'teal' | 'blue' | 'purple' | 'amber' | 'rose';
 }
 
 export const REHBER_KUMELERI: RehberKume[] = [
@@ -35,6 +35,12 @@ export const REHBER_KUMELERI: RehberKume[] = [
     aciklama: 'Depoda 5S denetimi, 7 israfın tespiti, sönmeyen çalışan öneri sistemi kurulumu ve STAR tekniğiyle yetkinlik mülakatı.',
     arac: { ad: 'İvme', url: 'https://ivme.ysfdurak.com/' },
   },
+  {
+    id: 'bakim', no: '05', renk: 'rose',
+    baslik: 'Bakım, Duruş Analizi ve TPM',
+    aciklama: 'Ekipman duruşlarını kayda geçirme, 6 büyük kayıp, OEE hesabı, Pareto, MTBF ve MTTR ile bakım aralığını veriye göre seçme.',
+    arac: { ad: 'Nabız', url: 'https://nabiz.ysfdurak.com/' },
+  },
 ];
 
 /** Dosya adı (uzantısız) → küme ve kartta gösterilen kısa konu etiketi. */
@@ -57,6 +63,8 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   '7-israf-nedir': { kume: 'yalin', etiket: '7 İsraf (Muda)' },
   'kaizen-oneri-sistemi-nasil-kurulur': { kume: 'yalin', etiket: 'Kaizen Öneri Sistemi' },
   'star-teknigi-yetkinlik-mulakati': { kume: 'yalin', etiket: 'STAR Mülakat' },
+  'makine-durus-analizi-oee': { kume: 'bakim', etiket: 'OEE & 6 Büyük Kayıp' },
+  'mtbf-mttr-hesaplama': { kume: 'bakim', etiket: 'MTBF & MTTR' },
 };
 
 export interface RehberYazi {
