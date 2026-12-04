@@ -14,7 +14,7 @@ tool:
 **Kısa cevap:** Kök neden analizi, bir sorunun belirtisini değil, ortadan kalkınca sorunun tekrar etmeyeceği nedeni bulmaktır. En sık kullanılan iki araç birbirini tamamlar: **balık kılçığı (Ishikawa) diyagramı** olası nedenleri altı başlıkta **genişlemesine** toplar; **5 Neden** ise en güçlü görünen nedenden "neden?" diye sorarak **derine** iner. Bulunan neden **veriyle doğrulanmadan** kök neden sayılmaz.
 
 <figure class="rehber-gorsel rehber-foto">
-  <img src="/img/rehber/5-neden/forklift-depo.webp" width="1200" height="800" alt="Depoda raflar arasında forklift kullanan bir operatör" loading="lazy" decoding="async" />
+  <img src="/img/rehber/5-neden/forklift-depo.webp" width="1200" height="800" alt="Reach truck kullanan bir depo operatörü" loading="lazy" decoding="async" />
   <figcaption>Raf çarpması tipik bir "belirti": operatörü uyarmak bir sonraki çarpmayı önlemez, kök neden çoğu zaman yerleşimde ya da süreçtedir.</figcaption>
 </figure>
 
