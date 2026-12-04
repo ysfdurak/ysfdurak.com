@@ -60,8 +60,8 @@ const TARAYICIDA: Satir = {
 };
 const SUNUCUDA: Satir = {
   durum: 'sirada',
-  tr: '1000 eş zamanlı kullanıcı testi henüz yapılmadı: bu uygulamanın gerçek kullanıcı gibi gezinen yük senaryosu yazılıyor. Sonuç gelince burada yazacak.',
-  en: 'The 1,000-concurrent-user test has not been run yet: a load scenario that browses like a real user is being written for this app. The result will appear here.',
+  tr: 'Yük testi henüz yapılmadı: bu uygulamanın gerçek kullanıcı gibi gezinen senaryosu yazılıyor. Sonuç gelince gerçekçi kullanım ve 1000 kişilik zorlama sonucu burada yazacak.',
+  en: 'The load test has not been run yet: a scenario that browses like a real user is being written for this app. Realistic usage and the 1,000-user stress result will appear here.',
 };
 const BULUTTA: Satir = {
   durum: 'sirada',
@@ -101,8 +101,8 @@ export const GUVENCE: Record<string, Guvence> = {
     guvenlik: GUVENLI('Google girişi ve kimin neyi görebileceği ayrıca test edilir.', 'Google sign-in and who can see what are tested separately.'),
     yuk: {
       durum: 'gecti',
-      tr: '1000 kişi aynı anda kullanırken pano açılışı 21 ms, kaydetme 31 ms içinde (%95), en yoğun aşamada yalnız 1 hata. Test her gece yinelenir.',
-      en: 'With 1,000 people using it at once, the board opens in 21 ms and saves in 31 ms (95th percentile), with a single error at peak. The test reruns nightly.',
+      tr: 'Bir ekipte aynı anda çoğu zaman birkaç düzine kişi çalışır. Zorlama testinde 1000 kişi aynı anda kullanırken pano açılışı 21 ms, kaydetme 31 ms içinde (%95), en yoğun aşamada yalnız 1 hata (3 Aralık 2026).',
+      en: 'A team usually has a few dozen people working at once. In a stress test with 1,000 people at once, the board opens in 21 ms and saves in 31 ms (95th percentile), with a single error at peak (3 December 2026).',
     },
     veri: CIHAZDA('Demo alanı 7 gün sonra tümüyle silinir; gerçek kimseye e-posta gitmez.', 'The demo space is deleted entirely after 7 days; no email goes to anyone real.'),
   },
@@ -197,7 +197,7 @@ export const metin = (s: Satir, lang: Lang) => s[lang].trim();
 export const KISA: Record<keyof Guvence, Record<Sonuc, { tr: string; en: string }>> = {
   islev: { gecti: { tr: 'Testler geçti', en: 'Tests pass' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
   guvenlik: { gecti: { tr: 'Tarama temiz', en: 'Scan clean' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
-  yuk: { gecti: { tr: '1000 kullanıcı', en: '1,000 users' }, sirada: { tr: 'Henüz ölçülmedi', en: 'Not measured yet' }, bilgi: { tr: 'Tarayıcıda çalışır', en: 'Runs in browser' } },
+  yuk: { gecti: { tr: '1000 ile zorlandı', en: 'Stress-tested, 1,000' }, sirada: { tr: 'Henüz ölçülmedi', en: 'Not measured yet' }, bilgi: { tr: 'Tarayıcıda çalışır', en: 'Runs in browser' } },
   veri: { gecti: { tr: 'Sözü yazılı', en: 'Stated' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
 };
 
@@ -206,6 +206,6 @@ export const ozetSatiri = (g: Guvence, lang: Lang) => {
   const tr = lang === 'tr';
   const i = g.islev.sayi ? (tr ? `${g.islev.sayi} otomatik test` : `${g.islev.sayi} automated tests`) : tr ? 'Otomatik testler' : 'Automated tests';
   const gv = g.guvenlik.durum === 'gecti' ? (tr ? 'güvenlik taraması temiz' : 'security scan clean') : tr ? 'güvenlik taraması sırada' : 'security scan pending';
-  const y = { gecti: tr ? '1000 kişiyle ölçüldü' : 'measured with 1,000 users', sirada: tr ? '1000 kişi: henüz ölçülmedi' : '1,000 users: not measured yet', bilgi: tr ? 'tarayıcıda çalışır' : 'runs in your browser' }[g.yuk.durum];
+  const y = { gecti: tr ? '1000 kişiyle zorlandı' : 'stress-tested with 1,000 users', sirada: tr ? 'yük testi: henüz yapılmadı' : 'load test: not done yet', bilgi: tr ? 'tarayıcıda çalışır' : 'runs in your browser' }[g.yuk.durum];
   return `${i} · ${gv} · ${y}`;
 };

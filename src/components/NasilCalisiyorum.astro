@@ -35,21 +35,23 @@ const T = tr
       ilke: [
         [`${n(toplamTest)} otomatik test`, 'Kodu her değiştirdiğimde program kendi kendini dener: hesaplar doğru mu, ekranlar açılıyor mu. Bir test bozulursa yeni sürüm yayına çıkmaz.'],
         ['Her pazartesi güvenlik taraması', 'Bütün projeler haftada bir aynı kurallarla güvenlik taramasından geçer: bağlantı şifreli mi, tarayıcı korumaları açık mı, bilinen açığı olan bir parça var mı.'],
-        ['1000 kişi aynı anda', 'Sunucuda çalışan uygulamaları 1000 kişi aynı anda gerçek kullanıcı gibi tıklıyormuş gibi denerim; aynı sunucudaki öteki projeler de yükteyken ne kadar yavaşladığını da ölçerim. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok.'],
+        ['Gerçekçi yük, sonra 1000 kişi', 'Önce sahadaki gerçek kullanımı tahmin ederim (ör. 1000 çalışanlı bir depoda vardiya başında kioskta yüzlerce kişi, İSG bildiriminde aynı anda birkaç düzine). Sonra her sunucu uygulamasını 1000 kişiyle, aynı sunucudaki öteki projeler de yükteyken zorlarım. Amaç “1000 kişiyi kaldırır” demek değil; düşük yükte gizli kalan tasarım hatalarını görünür yapmak. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok.'],
       ],
       hikayeH: 'Bu denemelerin bulduğu gerçek sorunlar',
-      hikayeAlt: 'Her biri önce/sonra ölçümüyle; ayrıntı bağlantıdaki değişiklik kaydında.',
+      hikayeAlt: 'Yalnız yük değil: ölçümün kendisi, yan etkiler ve doğruluk. Her biri önce/sonra ölçümüyle; ayrıntı bağlantıdaki değişiklik kaydında.',
       hikaye: [
-        { baslik: 'Zimmet: 1000 kişi aynı anda PIN girince sistem duruyordu', once: '30 sn bekleme, isteklerin %17’si başarısız', sonra: '0,02 sn, hata yok', metin: 'Her PIN kontrolü sunucuyu kısa bir an kilitliyordu; tek kişide fark edilmiyor, vardiya başında yüzlerce kişide birikiyordu. Kontrol arka plana alındı, aynı vardiyada aynı kişi için bir kez yapılıyor.', url: gh('zimmet', 11) },
-        { baslik: 'Kalkan: yönetici panosu veri büyüdükçe yavaşlıyordu', once: '0,37 sn, diğer projelerle birlikte %2,5 hata', sonra: '0,07 sn, hata yok', metin: 'Pano her açılışta bütün bildirimleri baştan sayıyordu. Veritabanına dizin eklendi, aylık sayım tek sorguya indi.', url: gh('kalkan', 11) },
-        { baslik: 'Nabız: başka bir proje yavaşlayınca o da yavaşlıyordu', once: 'en yavaş isteklerde 1,7 sn', sonra: '0,02 sn', metin: 'Ekipman kartı her açılışta Arıza Defteri’ne soruyordu; Arıza Defteri yoğunken Nabız da bekliyordu. Cevap 30 saniye saklanıyor, aynı anda gelen 50 istek tek soruya iniyor.', url: gh('nabiz', 21) },
-        { baslik: 'Bazen sorun programda değil, ölçen araçtadır', once: 'en yavaş isteklerde 25 sn', sonra: '0,5 sn', metin: 'Zimmet demosunda 25 saniyelik takılmalar görüldü ama sunucu kayıtlarında 3 saniyeyi aşan tek istek yoktu: gecikme isteğin sunucuya varmasından önce oluşuyordu. İki neden çıktı: test düzeneğinin bağlandığı yol ve sunucunun boşta bağlantıyı 5 saniyede kapatması. İkisi de düzeltildi.', url: gh('zimmet', 13) },
+        { tur: 'Ölçümün kendisi', baslik: 'Test, bulması gereken hatayı saklıyordu', once: '6. kişide 15 dk kilit (Nabız)', sonra: 'vardiya başı sorunsuz', metin: 'Şirkette herkes aynı dış IP’den ya da ortak tabletten girer. Giriş sınırı doğru girişleri de saydığı için vardiya başında 6. kişiden sonra herkes kilitlenirdi; Zimmet’te 31. PIN’de. Yük testi bu sınırı atladığı için hiç görmedi. Artık yalnız yanlış deneme sayılıyor ve test sınırı atlamıyor.', url: gh('nabiz', 24) },
+        { tur: 'Ölçümün kendisi', baslik: 'Emanet 1000 kişide çöktü; yarısı test hatasıydı', once: 'bellek bitti, sunucu kapandı', sonra: '0,05 sn, hata yok', metin: 'Gerçek bir sorun vardı: model eğitimi bütün isteklerin önünü kesiyordu, düzeltildi. Ama sanal kullanıcılar saniyede bir tıklıyordu; insan okur, düşünür. Senaryo sahadaki sıklığa çekilince kalan “çöküş” de kayboldu.', url: gh('emanet', 13) },
+        { tur: 'Yük', baslik: 'Zimmet: vardiya başında PIN kontrolü sistemi durduruyordu', once: '30 sn, isteklerin %17’si başarısız', sonra: '0,02 sn, hata yok', metin: 'Her PIN kontrolü sunucuyu kısa bir an kilitliyordu; tek kişide fark edilmiyor, yüzlerce kişide birikiyordu. Kontrol arka plana alındı, aynı vardiyada aynı kişi için bir kez yapılıyor.', url: gh('zimmet', 11) },
+        { tur: 'Yük', baslik: 'Nabız: başka bir proje yavaşlayınca o da yavaşlıyordu', once: 'en yavaş isteklerde 1,7 sn', sonra: '0,02 sn', metin: 'Ekipman kartı her açılışta Arıza Defteri’ne soruyordu; Arıza Defteri yoğunken Nabız da bekliyordu. Cevap 30 saniye saklanıyor, aynı anda gelen 50 istek tek soruya iniyor.', url: gh('nabiz', 21) },
+        { tur: 'Yan etki', baslik: 'Kalkan: iyileştirme sanılan dizin bir sorguyu yavaşlattı', once: 'pano 0,37 sn', sonra: '0,07 sn', metin: 'Pano her açılışta bütün bildirimleri baştan sayıyordu; dizin eklendi. Ama yeni dizin veritabanını risk sorgusunda yanlış yola soktu. Her değişiklik yeniden ölçüldüğü için fark edildi ve sorguya doğru dizin gösterildi.', url: gh('kalkan', 11) },
+        { tur: 'Doğruluk', baslik: 'Karşılaştırdığım kütüphanenin kendisinde hata çıktı', once: 'kütüphane: 464 gün', sonra: 'doğrusu: 54 gün', metin: 'Nabız Analiz’in bakım aralığı hesabını bağımsız yazılmış bir güvenilirlik kütüphanesiyle karşılaştırdım. Sonuçlar tutmadı; hata kütüphanedeydi (iki maliyetin yeri karışmış). Test artık bunu kanıt olarak tutuyor.', url: gh('nabiz-analiz', 10) },
       ],
       onceL: 'Önce', sonraL: 'Sonra', kanit: 'Değişiklik kaydı',
       yokH: 'Henüz yapılmayanlar',
       yok: [
         'Bağımsız kullanıcılarla test ve gerçek bir kurumda kullanım henüz yok.',
-        'Sitedeki sunucu projelerinden yalnız Pusula 1000 kişiyle ölçüldü; ötekilerin senaryoları yazılıyor. Yukarıdaki Zimmet, Kalkan ve Nabız pilot aşamasında, siteye pilottan sonra gelecek.',
+        'Sitedeki sunucu projelerinden yalnız Pusula 1000 kişiyle ölçüldü; ötekilerin senaryoları yazılıyor. Yukarıdaki Zimmet, Kalkan, Nabız ve Emanet pilot aşamasında, siteye pilottan sonra gelecek.',
         'Bazı kurallar uzman onayı bekliyor (ör. İSG kuralları, ergonomi puanları); her projenin sayfasında “Bilinen sınır” olarak yazılı.',
       ],
       tumH: `Tüm projeler (${satirlar.length})`,
@@ -64,21 +66,23 @@ const T = tr
       ilke: [
         [`${n(toplamTest)} automated tests`, 'Every time I change the code, the program tests itself: are the calculations right, do the screens open. If a test breaks, the new version is not released.'],
         ['A security scan every Monday', 'All projects go through the same security scan each week: is the connection encrypted, are browser protections on, is any component known to be vulnerable.'],
-        ['1,000 people at once', 'Server apps are tested with 1,000 people clicking at the same time like real users, while the other projects on the same server are also under load. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test.'],
+        ['Realistic load, then 1,000 users', 'First I estimate real usage (e.g. hundreds at a warehouse kiosk at shift start, a few dozen at once for safety reports). Then I push every server app to 1,000 users while the other projects on the same server are also under load. The point is not to claim “handles 1,000 users” but to expose design flaws that stay hidden at low load. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test.'],
       ],
       hikayeH: 'Real problems these checks found',
-      hikayeAlt: 'Each with a before/after measurement; details in the linked change.',
+      hikayeAlt: 'Not just load: the measurement itself, side effects and correctness. Each with a before/after measurement; details in the linked change.',
       hikaye: [
-        { baslik: 'Zimmet: 1,000 people entering a PIN at once froze the system', once: '30 s wait, 17% of requests failed', sonra: '0.02 s, no errors', metin: 'Each PIN check briefly blocked the server; unnoticeable for one person, it piled up with hundreds at shift start. The check now runs in the background and only once per person per shift.', url: gh('zimmet', 11) },
-        { baslik: 'Kalkan: the manager dashboard slowed as data grew', once: '0.37 s, 2.5% errors alongside other projects', sonra: '0.07 s, no errors', metin: 'The dashboard recounted every report on each visit. Database indexes were added and the monthly count became a single query.', url: gh('kalkan', 11) },
-        { baslik: 'Nabız: it slowed down whenever another project did', once: '1.7 s for the slowest requests', sonra: '0.02 s', metin: 'The equipment card asked Arıza Defteri on every visit, so Nabız waited whenever Arıza Defteri was busy. The answer is now kept for 30 seconds and 50 simultaneous requests become one.', url: gh('nabiz', 21) },
-        { baslik: 'Sometimes the problem is the measuring tool, not the program', once: '25 s for the slowest requests', sonra: '0.5 s', metin: 'The Zimmet demo showed 25-second stalls, yet the server logged no request over 3 seconds: the delay happened before requests reached it. Two causes: the path the test used to connect, and the server closing idle connections after 5 seconds. Both were fixed.', url: gh('zimmet', 13) },
+        { tur: 'The measurement itself', baslik: 'The test was hiding the bug it should have found', once: 'locked at the 6th person (Nabız)', sonra: 'shift start works', metin: 'At a company everyone comes from one external IP or a shared tablet. The login limit counted successful logins too, so at shift start everyone after the 6th person was locked out; in Zimmet after the 31st PIN. The load test bypassed that limit, so it never saw it. Now only wrong attempts count and the test no longer bypasses the limit.', url: gh('nabiz', 24) },
+        { tur: 'The measurement itself', baslik: 'Emanet crashed at 1,000 users; half of it was the test', once: 'out of memory, server down', sonra: '0.05 s, no errors', metin: 'There was a real problem: model training blocked every other request, and it was fixed. But the virtual users clicked every second; people read and think. Once the scenario matched real usage, the rest of the “crash” disappeared.', url: gh('emanet', 13) },
+        { tur: 'Load', baslik: 'Zimmet: PIN checks froze the system at shift start', once: '30 s, 17% of requests failed', sonra: '0.02 s, no errors', metin: 'Each PIN check briefly blocked the server; unnoticeable for one person, it piled up with hundreds. The check now runs in the background and only once per person per shift.', url: gh('zimmet', 11) },
+        { tur: 'Load', baslik: 'Nabız: it slowed down whenever another project did', once: '1.7 s for the slowest requests', sonra: '0.02 s', metin: 'The equipment card asked Arıza Defteri on every visit, so Nabız waited whenever Arıza Defteri was busy. The answer is now kept for 30 seconds and 50 simultaneous requests become one.', url: gh('nabiz', 21) },
+        { tur: 'Side effect', baslik: 'Kalkan: an index meant as a fix slowed a query down', once: 'dashboard 0.37 s', sonra: '0.07 s', metin: 'The dashboard recounted every report on each visit, so an index was added. But the new index sent the database down the wrong path for the risk query. Because every change is measured again, it was caught and the query was pointed to the right index.', url: gh('kalkan', 11) },
+        { tur: 'Correctness', baslik: 'The library I compared against had the bug', once: 'library: 464 days', sonra: 'correct: 54 days', metin: 'I checked Nabız Analiz’s maintenance-interval result against an independently written reliability library. They disagreed; the bug was in the library (two costs swapped). The test now keeps this as evidence.', url: gh('nabiz-analiz', 10) },
       ],
       onceL: 'Before', sonraL: 'After', kanit: 'Change record',
       yokH: 'Not done yet',
       yok: [
         'No testing with independent users and no use in a real organization yet.',
-        'Of the server projects on this site, only Pusula has been measured with 1,000 users; scenarios for the others are being written. Zimmet, Kalkan and Nabız above are in pilot and will join the site afterwards.',
+        'Of the server projects on this site, only Pusula has been measured with 1,000 users; scenarios for the others are being written. Zimmet, Kalkan, Nabız and Emanet above are in pilot and will join the site afterwards.',
         'Some rules await expert review (e.g. safety rules, ergonomics scores); each project page lists these under “Known limit”.',
       ],
       tumH: `All projects (${satirlar.length})`,
@@ -103,6 +107,7 @@ const T = tr
     <div class="nasil-hikaye">
       {T.hikaye.map((h) => (
         <section class="card">
+          <p class="tur">{h.tur}</p>
           <h3>{h.baslik}</h3>
           <dl class="fark"><div><dt>{T.onceL}</dt><dd>{h.once}</dd></div><div class="sonra"><dt>{T.sonraL}</dt><dd>{h.sonra}</dd></div></dl>
           <p>{h.metin}</p>
@@ -163,6 +168,7 @@ const T = tr
   .nasil-ilke p { margin: 0; font-size: 0.93rem; line-height: 1.6; }
   .nasil-hikaye { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0.9rem; }
   .nasil-hikaye section { padding: 1rem 1.15rem; display: flex; flex-direction: column; }
+  .nasil-hikaye .tur { margin: 0 0 0.3rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #0f766e; }
   .nasil-hikaye h3 { margin: 0 0 0.6rem; font-size: 1.02rem; line-height: 1.4; }
   .nasil-hikaye p { margin: 0 0 0.6rem; font-size: 0.93rem; line-height: 1.6; }
   .nasil-hikaye .fark { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0 0 0.7rem; }
