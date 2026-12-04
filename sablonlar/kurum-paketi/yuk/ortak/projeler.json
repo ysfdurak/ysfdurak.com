@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı (ör. tamam, gecti) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır).",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -42,7 +42,7 @@
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
       "yeni_kimlik": "istemciId",
-      "ret_alani": "tamam,gecti"
+      "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam"
     },
     "nabiz": {
       "depo": "ysfdurak/nabiz",
@@ -198,7 +198,7 @@
       },
       "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
       "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 614 çalışan, tek veritabanı. kisi: her sanal kullanıcı tohumdaki 600 çalışandan birinin siciliyle (kayıt tek kişiyle alınır).",
-      "ret_alani": "tamam,gecti",
+      "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam",
       "kisi": "sicil=20001-20600"
     }
   }

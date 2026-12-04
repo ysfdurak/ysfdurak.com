@@ -19,7 +19,7 @@
 // --kisi sicil=20001-20600: JSON gövdesindeki bu alana her sanal kullanıcı aralıktan kendi değerini koyar. Kayıt tek
 // kişiyle alınır; bu olmadan 1000 sanal kullanıcı aynı kişi olur (Zimmet kurum: hepsi sicil 20042'ydi; kişi başına PIN
 // önbelleği hep isabet ettiği için scrypt maliyeti ölçülmüyor, ölçüm iyimser çıkıyordu).
-// --ret-alani tamam,gecti: kayıtta bu alan true dönmüş bir yanıt oynatmada false dönerse (iş kuralı reddi: ekipman
+// --ret-alani /api/teslim/on>gecti,/api/teslim>tamam (ya da uçsuz "tamam"): kayıtta bu alan true dönmüş bir yanıt oynatmada false dönerse (iş kuralı reddi: ekipman
 // başkasında, kapı geçilmedi) gerçek ekran o işlemi bırakır; sanal kullanıcı da o turdaki sonraki YAZMA isteklerini
 // (POST/PUT/PATCH/DELETE: teslim, iade) reddedilen uca yeni bir istek gelene (yeni deneme: başka ekipman) kadar göndermez. Okuma istekleri ve düşünme süreleri aynen oynatılır: ekipman alamayan
 // çalışan uygulamadan çıkmaz, listeye bakar; tümünü atlamak yükü üçte bire düşürüp ölçümü iyimser yapıyordu.
@@ -40,7 +40,10 @@ const HIZ = Number(arg('hiz', 1));
 const ANAHTAR = arg('anahtar', '');
 const YENI = String(arg('yeni-kimlik', '')).split(',').filter(Boolean);
 const PID = arg('pid');
-const RET = String(arg('ret-alani', '')).split(',').filter(Boolean);
+// Öğe "alan" (her uçta) ya da "/api/uc>alan" (yalnız o uçta). Aynı alan adı başka uçta başka anlam taşıyabilir:
+// Zimmet'te /api/sayim'in tamam:false'u ret değil, "sayımda eksik çıktı" sonucudur (ilk CI koşusunda 1.798 yanlış ret).
+const RET = String(arg('ret-alani', '')).split(',').filter(Boolean).map((x) => { const [uc, alan] = x.includes('>') ? x.split('>') : [null, x]; return { uc, alan }; });
+const retAlanlari = (yol) => RET.filter((r) => !r.uc || r.uc === kalip(yol)).map((r) => r.alan);
 const KISI = (() => { const m = /^(\w+)=(\d+)-(\d+)$/.exec(String(arg('kisi', ''))); return m ? { alan: m[1], bas: Number(m[2]), son: Number(m[3]) } : null; })();
 // --kisi-kaydir: parçalara bölünmüş oynatmada her parça farklı kişilerle başlasın (parça 2 ⇒ 250, ...)
 const KAYDIR = Number(arg('kisi-kaydir', 0));
@@ -145,7 +148,7 @@ async function sanalKullanici(no) {
           try {
             const kayit = JSON.parse(e.yanit), gercek = JSON.parse(Buffer.from(govde).toString('utf8'));
             kimlikleriEsle(kayit, gercek, esle);
-            if (RET.some((a) => kayit?.[a] === true && gercek?.[a] === false)) ret = true;
+            if (retAlanlari(e.yol).some((a) => kayit?.[a] === true && gercek?.[a] === false)) ret = true;
           } catch { /* JSON değil */ }
         }
       } catch (err) { durum = 0; if (!ilkHata) { ilkHata = `${e.yontem} ${e.yol}: ${err.cause?.code || err.message}`; console.error("ilk bağlantı hatası:", ilkHata); } }
