@@ -7,3 +7,4 @@ dist/
 .DS_Store
 !.env.example
 araclar/tanitim/_gecici/
+__pycache__/

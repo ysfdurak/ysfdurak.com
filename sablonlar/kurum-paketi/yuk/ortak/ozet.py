@@ -29,7 +29,7 @@ if (S / "kaynak.csv").exists():
 
 satirlar = [f"## Yük testi · {kip} · hedef {hedef}", "", "| Proje | Kullanıcı | İstek | p50 | p95 | p99 | Hata | En çok bellek / sınır | Ort. işlemci | Kap durumu | İstemci gecikmesi p99 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for p in acik:
-    kap, mem = proj[p]["kap"], proj[p]["mem"]
+    kap, mem = os.environ.get("ONEK", "") + proj[p]["kap"], proj[p]["mem"]
     k = kaynak.get(kap, [])
     enbellek = round(max((m for _, m in k), default=0))
     ortcpu = round(sum(c for c, _ in k) / len(k)) if k else 0
@@ -49,6 +49,12 @@ for p in yuklu:
     o = json.load(open(S / p / "oynat.json")) if (S / p / "oynat.json").exists() else None
     if not o:
         continue
+    hatali = sorted(((uc, sum(v["hata"].values()), v["hata"]) for uc, v in o["uclar"].items() if v["hata"]), key=lambda x: -x[1])[:5]
+    if hatali:
+        satirlar.append(f"**{p} hatalı uçlar:** " + "; ".join(f"`{uc}` {n} {json.dumps(h)}" for uc, n, h in hatali))
+    retli = sorted(((uc, v.get("ret", 0)) for uc, v in o["uclar"].items() if v.get("ret")), key=lambda x: -x[1])[:5]
+    if retli:  # kayıtta başarılı adımı sunucu iş kuralıyla reddetti (ekipman başkasında vb.); bağımlı yazmalar atlandı, hata sayılmadı
+        satirlar.append(f"**{p} iş kuralı reddi (hata sayılmaz; bağımlı {o.get('atlanan', 0)} yazma gönderilmedi):** " + "; ".join(f"`{uc}` {n}" for uc, n in retli))
     satirlar.append(f"**{p} en yavaş uçlar (p95):**")
     for uc, v in list(o["uclar"].items())[:5]:
         satirlar.append(f"- `{uc}` n={v['n']} p95 {v['p95_ms']} ms {json.dumps(v['hata']) if v['hata'] else ''}")
@@ -60,5 +66,17 @@ for p in yuklu:
         except Exception:
             pass
     satirlar.append("")
+aj = S / "ajan" / "rapor.json"
+if aj.exists():
+    try:
+        r = json.load(open(aj))
+        satirlar += [f"### Kullanıcı gibi deneyen ajan ({r.get('etiket', '')})", "",
+                     f"ÖZET: {r['bulgu']} bulgu ({r['agir']} kritik/yüksek), {r['gecen']} geçen deneme, {len(r.get('bilgiler', []))} bilgi"]
+        satirlar += [f"- BULGU [{b['seviye']}] ({b['persona']}) {b['baslik']}" + (f" · {b['ekran']}" if b.get("ekran") else "") for b in r["bulgular"]]
+        satirlar.append("")
+    except Exception as e:
+        satirlar += [f"### Kullanıcı gibi deneyen ajan: rapor okunamadı ({e})", ""]
+elif (S / "ajan.txt").exists():
+    satirlar += ["### Kullanıcı gibi deneyen ajan: rapor yok (ajan.txt'e bak)", ""]
 (S / "ozet.md").write_text("\n".join(satirlar) + "\n")
 (S / "ozet.json").write_text(json.dumps({"kip": kip, "hedef": hedef}, ensure_ascii=False))

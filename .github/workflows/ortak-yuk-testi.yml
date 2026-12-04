@@ -1,13 +1,17 @@
 # Ortak sunucu yük testi: VPS'teki projeleri 1000 gerçekçi kullanıcıyla, tek başına ve komşularıyla birlikte yükler.
-# Ayrıntı: sablonlar/kurum-paketi/yuk/ortak/ (calistir.sh, projeler.json) ve docs/YUK_TESTI_ORTAK.md.
+# Ayrıntı: sablonlar/kurum-paketi/yuk/ortak/ (calistir.sh, projeler.json).
+# Canlı sunucuya dokunmaz: projeler GitHub makinesinde VPS'teki bellek sınırlarıyla kurulur.
 name: ortak-yuk-testi
 
 on:
+  # Her gece 03:17 (Türkiye) — varsayılan hedefler, tek ve komşu kipleri. Sonuçları sabah Claude okur.
+  schedule:
+    - cron: '17 0 * * *'
   workflow_dispatch:
     inputs:
       hedefler:
         description: 'Virgülle projeler (projeler.json adları)'
-        default: 'kalkan,zimmet,nabiz,emanet'
+        default: 'kalkan,zimmet,nabiz,emanet,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum'
       kullanici:
         description: 'Hedef projede eşzamanlı kullanıcı'
         default: '1000'
@@ -17,6 +21,10 @@ on:
       dallar:
         description: 'Ana dal yerine denenecek dallar (ör. emanet=duzeltme,zimmet=duzeltme)'
         default: ''
+      ajan:
+        description: 'Yük tepedeyken hedefte kullanıcı gibi deneyen ajan da koşsun (yuk/ajan.py)'
+        type: boolean
+        default: true
   push:
     branches: ['yuk-testi/**']
     paths: ['sablonlar/kurum-paketi/yuk/**', '.github/workflows/ortak-yuk-testi.yml']
@@ -36,7 +44,7 @@ jobs:
     steps:
       - id: p
         env:
-          H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet' }}
+          H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum' }}
         run: echo "hedefler=$(python3 -c "import json,os; print(json.dumps([x.strip() for x in os.environ['H'].split(',') if x.strip()]))")" >> "$GITHUB_OUTPUT"
 
   yuk:
@@ -63,12 +71,19 @@ jobs:
           KULLANICI: ${{ inputs.kullanici || '1000' }}
           KOMSU: ${{ matrix.kip == 'komsu' && (inputs.komsu || '150') || '0' }}
           SONUC: sonuc
+          ONEK: yuk-        # VPS gece testiyle aynı düzen (canlı kaplarla çakışmasın)
           PROFIL: ${{ matrix.kip == 'tek' && '1' || '0' }}
           DALLAR: ${{ inputs.dallar || vars.YUK_DALLAR || '' }}
+          # Dikkat: gece ve push koşusunda inputs boştur; GitHub ifadesinde null != false YANLIŞ döner. Bu yüzden olay türüne bakılır.
+          AJAN: ${{ (github.event_name != 'workflow_dispatch' || inputs.ajan) && '1' || '0' }}
         run: bash sablonlar/kurum-paketi/yuk/ortak/calistir.sh
       - name: Özet
         if: always()
-        run: cat sonuc/ozet.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+        run: |
+          tee -a "$GITHUB_STEP_SUMMARY" < sonuc/ozet.md 2>/dev/null || true   # günlüğe de yazılır: sabah kontrolü günlüğü API'den okur
+          # Ajan kritik/yüksek bulguda 1 ile çıkar: iş başarısız olmaz, uyarı düşer (sabah kontrolü günlükten okur)
+          if [ -f sonuc/ajan-kod.txt ] && [ "$(cat sonuc/ajan-kod.txt)" != 0 ]; then echo "::warning::Ajan yük altında kritik/yüksek bulgu buldu (${{ matrix.hedef }} · ${{ matrix.kip }}; sonuc/ajan.txt)"; fi
+          [ -f sonuc/ajan.txt ] && { echo '::group::ajan'; cat sonuc/ajan.txt; echo '::endgroup::'; } || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,4 +94,5 @@ jobs:
             sonuc/*.csv
             sonuc/*/*.json
             sonuc/*/*.txt
+            sonuc/ajan/kanit/*.png
           retention-days: 30

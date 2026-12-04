@@ -1,0 +1,167 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Makine duruş analizi nasıl yapılır? OEE ve 6 büyük kayıp (depo örneği)"
+description: "Ekipman duruşlarını kaydetme, 6 büyük kayıp, OEE hesabı (kullanılabilirlik × performans × kalite), kayıp şelalesi, Pareto, MTBF ve MTTR; reach truck örneğiyle adım adım."
+updated: "2026-12-03"
+image: "/img/rehber/makine-durus/og.jpg"
+tool:
+  name: "Nabız – TPM ve OEE"
+  cta: "Duruşları telefondan kaydedin; OEE, kayıp şelalesi, 6 büyük kayıp ve Pareto kendiliğinden hesaplansın."
+  url: "https://nabiz.ysfdurak.com/"
+  shot: "/img/rehber/makine-durus/nabiz-kayip.webp"
+---
+
+**Kısa cevap:** Makine duruş analizi, bir ekipmanın çalışması gerektiği hâlde çalışmadığı ya da beklenenden az iş çıkardığı süreleri kaydedip nedenlerine ayırmaktır. Üç adımda yapılır: **(1)** her duruşu başlangıç, bitiş ve neden koduyla kaydet, **(2)** kayıpları 6 büyük kayba ayırıp **OEE**'yi hesapla, **(3)** Pareto ile en çok süre kaybettiren nedeni bul ve önce onu çöz. OEE = **Kullanılabilirlik × Performans × Kalite** ve planlı sürenin ne kadarının gerçekten değerli işe gittiğini tek sayıyla gösterir.
+
+## Duruş analizi neden önemli?
+
+Depoda forklift, reach truck, streç makinesi, konveyör ya da sorter durduğunda iş durur ama çoğu zaman kaydı tutulmaz. Arıza bakım ekibinin defterine düşer, akü değişimi ya da koli sıkışması hiçbir yere yazılmaz. Sonuçta "ekipman yetmiyor, bir tane daha alalım" kararı, aslında kaybın nerede olduğu bilinmeden verilir.
+
+Duruş analizinin üç faydası vardır:
+
+- **Yatırımı doğru yere yönlendirir.** Ek ekipman almadan önce mevcut ekipmanın planlı süresinin ne kadarını kaybettiğini gösterir.
+- **Bakımı veriye bağlar.** Hangi arızanın tekrarladığını ve onarımın ne kadar sürdüğünü (MTBF, MTTR) ortaya koyar.
+- **Konuşmayı kişiden sürece taşır.** "Operatör yavaş" yerine "akü değişimi vardiya başına 20 dakika alıyor" denir.
+
+## 1. adım: Duruşu doğru kaydetmek
+
+Analiz, kaydın kalitesi kadar iyidir. Her duruş için şu alanlar yeterlidir:
+
+| Alan | Örnek | Neden gerekli |
+| --- | --- | --- |
+| Ekipman | RT-03 (reach truck) | Hangi ekipmanın kaybettiğini görmek |
+| Başlangıç ve bitiş | 10:42 – 11:20 | Süreyi elle değil saatten hesaplamak |
+| Kayıp türü | Arıza / ayar / küçük duruş / hız / kalite | 6 büyük kayba ayırmak |
+| Neden kodu | RT-HID: hidrolik kaçak | Pareto ve kök neden analizi |
+| Kaydı açan | Vardiya operatörü | Gerekirse soru sormak, suçlamak için değil |
+
+Kural olarak **neden kodu listeden seçilmeli**, serbest metin değil. "hidrolik", "yağ kaçağı", "hidrolik kaçak var" aynı nedendir ama serbest metinde üç ayrı satır olur ve Pareto bozulur. Açıklama alanı ayrıca bırakılabilir.
+
+Kısa duruşlar (birkaç dakikalık sıkışmalar) en çok kaçan kayıptır. Her birini kaydetmek zorsa vardiya sonunda sayısı ve tahmini toplam süresi girilir. Hiç kaydedilmeyen küçük duruşlar yine kaybolmaz: OEE hesabında **performans kaybı** olarak görünür.
+
+## 2. adım: 6 büyük kayıp
+
+TPM (Toplam Verimli Bakım) yaklaşımında ekipman kayıpları altı gruba ayrılır. Her grup OEE'nin bir çarpanını düşürür:
+
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/makine-durus/alti-buyuk-kayip.svg" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/alti-buyuk-kayip.svg" width="680" height="376" alt="Üç sütun: kullanılabilirlik altında arıza ile kurulum ve ayar; performans altında küçük duruşlar ile hız düşüklüğü; kalite altında başlangıç kayıpları ile hata ve hasar. Her kutuda depodan bir örnek var." loading="lazy" /></a>
+  <figcaption>6 büyük kayıp ve düşürdükleri OEE bileşeni.</figcaption>
+</figure>
+
+| Kayıp | Depoda örnek | OEE bileşeni |
+| --- | --- | --- |
+| **Arıza** | Hidrolik kaçak, akü arızası, sensör hatası | Kullanılabilirlik |
+| **Kurulum ve ayar** | Vardiya ortasında akü değişimi, ataşman değişimi | Kullanılabilirlik |
+| **Küçük duruşlar** | Konveyörde koli sıkışması, fotosel kirlenmesi | Performans |
+| **Hız düşüklüğü** | Yavaş modda çalışma, yıpranmış lastikle hız kısıtı | Performans |
+| **Başlangıç kayıpları** | Vardiya başı ısınma, şarj sonrası kontrol, streç makinesinde ilk ayar sarımları | Kalite |
+| **Hata ve hasar** | Çatal hasarı, yanlış adrese yerleştirilip tekrar taşınan palet | Kalite |
+
+**Depoya özgü not:** Üretimde başlangıç kaybı çoğunlukla hurda ürün demektir. Depoda ise genellikle süre kaybıdır (ısınma, kontrol, ilk ayar). Bu yüzden birçok depo başlangıç kaybını süre olarak kaydedip duruşa ekler. Hangisini seçerseniz seçin, her ay aynı kuralı uygulayın, yoksa aylar karşılaştırılamaz.
+
+## 3. adım: OEE'yi hesaplamak
+
+OEE (Overall Equipment Effectiveness, Toplam Ekipman Etkinliği) üç oranın çarpımıdır:
+
+- **Kullanılabilirlik** = Çalışma süresi ÷ Planlı süre
+- **Performans** = (İş adedi × İdeal çevrim süresi) ÷ Çalışma süresi
+- **Kalite** = İyi iş adedi ÷ Toplam iş adedi
+
+Burada **planlı süre**, vardiya süresinden planlı bakım ve planlı molalar çıkarıldıktan sonra kalan süredir. **Çalışma süresi** ise planlı süreden duruşlar çıkarılınca kalan süredir.
+
+Kısa yolu da vardır: **OEE = İyi iş adedi × İdeal çevrim süresi ÷ Planlı süre.** İki yol aynı sonucu vermelidir; vermiyorsa bir sayı yanlış girilmiştir.
+
+### Örnek: reach truck, bir vardiya
+
+Bir reach truck'ın 8 saatlik vardiya verisi:
+
+| Kalem | Değer |
+| --- | --- |
+| Vardiya süresi | 480 dk |
+| Planlı bakım (vardiya başı kontrol dahil) | 30 dk |
+| **Planlı süre** | **450 dk** |
+| Duruşlar: arıza 40 + akü değişimi 20 + kayıtlı küçük duruş 10 | 70 dk |
+| **Çalışma süresi** | **380 dk** |
+| İdeal hız (standart rotada palet yerleştirme) | 30 palet/saat → 2 dk/palet |
+| Yapılan iş | 160 palet hareketi |
+| Hatalı iş (yanlış adres, hasarlı palet) | 4 |
+
+Hesap:
+
+1. **Kullanılabilirlik** = 380 ÷ 450 = **%84,4**
+2. **Performans** = 160 × 2 ÷ 380 = 320 ÷ 380 = **%84,2**
+3. **Kalite** = 156 ÷ 160 = **%97,5**
+4. **OEE** = 0,844 × 0,842 × 0,975 = **%69,3**
+
+Sağlama: 156 iyi iş × 2 dk = 312 dk değerli süre. 312 ÷ 450 = %69,3. Sonuç tutuyor.
+
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/makine-durus/oee-selalesi.svg" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/oee-selalesi.svg" width="680" height="376" alt="Şelale grafiği: planlı süre 450 dakika; duruş 70, hız kaybı 60 ve kalite kaybı 8 dakika düşülünce değerli süre 312 dakika kalıyor. OEE yüzde 69,3." loading="lazy" /></a>
+  <figcaption>Kayıp şelalesi: 450 dakikanın 138'i kayıp. En büyük iki parça duruş (70 dk) ve hız (60 dk).</figcaption>
+</figure>
+
+Şelale, tek bir OEE sayısından daha çok şey söyler. Bu örnekte hız kaybı (60 dk) neredeyse duruş kadar büyük. Yani ekipman çalışıyor ama ideal hızın altında. Nedeni yavaş mod, uzun yol, adres arama ya da kaydedilmemiş küçük duruşlar olabilir. Bunu bulmak için [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) ya da [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) yapılabilir.
+
+### Depoda "ideal hız" nasıl belirlenir?
+
+Üretim makinesinin ideal çevrim süresi kataloğunda yazar. Depo ekipmanında ise iş, mesafeye ve raf yüksekliğine göre değişir. Pratik yollar:
+
+- **Standart rota:** Belirli bir mesafe ve yükseklik için ölçülmüş çevrim süresi (örnekteki 2 dk/palet).
+- **Görev tipine göre ağırlık:** Yere bırakma 1,5 dk, üst rafa yerleştirme 2,5 dk gibi süreler ayrı ayrı tanımlanır.
+- **Sorter ve konveyör:** Üretici kapasitesi (koli/saat) doğrudan kullanılabilir.
+
+Performans %100'ü geçiyorsa ideal hız düşük tanımlanmıştır ya da adet yanlış sayılmıştır. Bu durumda sayıyı %100'e kırpmayın, tanımı düzeltin.
+
+### %85 dünya sınıfı mı?
+
+Sık anılan "%85 dünya sınıfı OEE" (kullanılabilirlik %90 × performans %95 × kalite %99,9) Seiichi Nakajima'nın üretim hatları için verdiği bir kıyastır. Depo ekipmanında yol gösterici olarak kullanılabilir ama **hedef olarak konmamalıdır.** Kendi ekipmanınızın geçen ayki değerini kıyas almak daha anlamlıdır.
+
+## 4. adım: Pareto ile önceliği bulmak
+
+OEE neyin kaybedildiğini söyler. Pareto ise **nedenini** sıralar. 30 günlük duruş kayıtlarını neden koduna göre toplayıp büyükten küçüğe dizin:
+
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/makine-durus/durus-pareto.svg" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/durus-pareto.svg" width="680" height="376" alt="Pareto grafiği: akü ve şarj 310, hidrolik kaçak 240, lastik hasarı 150, fren ve sensör 90, mast zinciri 60, diğer 50 dakika. Kümülatif çizgi yüzde 34, 61, 78, 88, 94 ve 100." loading="lazy" /></a>
+  <figcaption>Reach truck filosunda 900 dakikalık duruşun %78'i üç nedenden geliyor.</figcaption>
+</figure>
+
+Bu örnekte iyileştirme sırası açıktır:
+
+1. **Akü / şarj (310 dk):** Şarj planı vardiyaya göre mi yapılıyor? Vardiya ortasında akü bitiyorsa şarj odası düzeni ve akü sayısı gözden geçirilir.
+2. **Hidrolik kaçak (240 dk):** Tekrarlayan bir arızadır. Vardiya başı kontrol listesine "hortum ve bağlantıda yağ izi" maddesi eklenir, kaçak arıza olmadan yakalanır.
+3. **Lastik hasarı (150 dk):** Zemin kusurları ve rampa geçişleri incelenir.
+
+Her neden için kök neden analizi (5 Neden, balık kılçığı) ve bir A3 sayfası açılabilir. "Diğer" kalemi toplamın %10'unu geçiyorsa neden kodu listesi yetersizdir, yeni kod eklenmelidir.
+
+## MTBF ve MTTR: arızanın sıklığı ve süresi
+
+OEE'nin kullanılabilirlik kısmını iki göstergeye bölmek bakım planlaması için faydalıdır:
+
+- **MTBF (Arızalar Arası Ortalama Süre)** = Toplam çalışma süresi ÷ Arıza sayısı. Arızanın ne sıklıkla geldiğini gösterir; büyümesi iyidir.
+- **MTTR (Ortalama Onarım Süresi)** = Toplam onarım süresi ÷ Arıza sayısı. Arızanın ne kadar sürdüğünü gösterir; küçülmesi iyidir.
+
+**Örnek:** Bir reach truck 30 günde 13.500 dk planlı süreye sahip, 6 arıza yaşamış ve onarımlar toplam 240 dk sürmüş.
+
+- MTBF = (13.500 − 240) ÷ 6 = **2.210 dk ≈ 36,8 saat**
+- MTTR = 240 ÷ 6 = **40 dk**
+- Arıza açısından kullanılabilirlik = MTBF ÷ (MTBF + MTTR) = 2.210 ÷ 2.250 = **%98,2**
+
+MTBF düşükse önleyici bakım ve otonom bakım kontrolleri güçlendirilir. MTTR yüksekse yedek parça stoğu, teknisyenin ulaşma süresi ve arıza tarifinin netliği incelenir. Filo değerinin nasıl hesaplanacağı, MTTR'nin parçalara ayrılması ve bakım aralığının seçimi [MTBF ve MTTR rehberinde](/tr/rehber/mtbf-mttr-hesaplama/).
+
+## Sık yapılan hatalar
+
+- **Oranların ortalamasını almak.** Üç vardiyanın OEE'si %60, %70 ve %80 diye ortalaması %70 değildir. Süreler ve adetler toplanır, oran sonra hesaplanır. Uzun vardiya kısa vardiyadan ağır basar.
+- **Planlı bakımı duruş saymak.** Planlı bakım planlı süreden çıkarılır. Duruş sayılırsa bakım yapan ekip cezalandırılmış olur ve bakım ertelenir.
+- **Yalnız arızayı kaydetmek.** Akü değişimi, sıkışma ve yavaş çalışma kaydedilmezse OEE yüksek görünür ama gerçek kayıp performansta saklanır.
+- **Serbest metinle neden yazmak.** Aynı neden farklı yazılınca Pareto dağılır ve en büyük neden küçük görünür.
+- **OEE'yi kişi karnesine çevirmek.** OEE ekipmanın ve sürecin göstergesidir. Operatörü puanlamak için kullanılırsa kayıtlar eksik girilmeye başlar.
+- **Tek bir sayıyla yetinmek.** %69 OEE tek başına bir şey söylemez. Şelale ve Pareto birlikte okunmalıdır.
+
+## Duruşları telefondan kaydedip analizi otomatik almak
+
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/makine-durus/nabiz-kayip.webp" width="1440" height="900" alt="Nabız uygulamasının Kayıp ve OEE ekranı: depo OEE yüzde 77,7, kullanılabilirlik, performans ve kalite kartları; yanında 6 büyük kayıp listesi ve Pareto başlangıcı." loading="lazy" decoding="async" />
+  <figcaption>Duruş kaydı tutulunca analiz kendiliğinden çıkar: 30 günlük OEE, 6 büyük kayıp ve Pareto (Nabız, sentetik veri).</figcaption>
+</figure>
+
+[Nabız](https://nabiz.ysfdurak.com/) depo ekipmanı için bir TPM uygulamasıdır. Operatör ekipmanın QR kodunu okutur, vardiya başı kontrolünü yapar ve duruşu telefondan kaydeder. Kayıp ve OEE ekranı kullanılabilirlik, performans, kalite, kayıp şelalesi, 6 büyük kayıp ve Pareto'yu kendiliğinden hesaplar. Pareto'daki bir nedene dokununca A3 problem çözme taslağı açılır. Demo sentetik veriyle çalışır; ücretsizdir ve kurulum gerektirmez.

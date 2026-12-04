@@ -1,5 +1,5 @@
 ---
-// Rehber listesi: dört konu kümesi, her kümenin yanında ilgili ücretsiz araç.
+// Rehber listesi: konu kümeleri, her kümenin yanında ilgili ücretsiz araç.
 // Küme ve kısa etiketler src/data/rehber.ts'te; yeni bir .md eklenince oraya da eklenmeli (yoksa derleme durur).
 import Base from '../../../layouts/Base.astro';
 import { REHBER_KUMELERI, rehberYazilari } from '../../../data/rehber';
@@ -10,7 +10,7 @@ const yazilar = rehberYazilari().sort((a, b) => String(b.updated).localeCompare(
 <Base
   lang="tr"
   title="Rehber"
-  description="Zaman etüdü, ergonomi, İSG ve yalın üretimde adım adım, örnek hesaplı Türkçe rehberler; her konu kümesi ücretsiz bir araçla birlikte."
+  description="Zaman etüdü, ergonomi, İSG, yalın üretim ve bakımda (OEE, duruş analizi) adım adım, örnek hesaplı Türkçe rehberler; her konu kümesi ücretsiz bir araçla birlikte."
   path="/tr/rehber/"
 >
   <div class="wrap">

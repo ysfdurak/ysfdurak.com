@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 376" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">6 büyük kayıp ve OEE bileşenleri</title>
+  <desc id="d">Arıza ile kurulum ve ayar kullanılabilirliği; küçük duruşlar ile hız düşüklüğü performansı; başlangıç kayıpları ile hata ve hasar kaliteyi düşürür. Her birinde depodan örnek verilmiştir.</desc>
+  <rect width="680" height="376" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="700" fill="#13294b" text-anchor="start">6 büyük kayıp, OEE'nin hangi çarpanını düşürür?</text>
+  <rect x="24" y="58" width="200" height="56" rx="8" fill="#b42318"/>
+  <text x="124.0" y="83" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Kullanılabilirlik</text>
+  <text x="124.0" y="103" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Duruş kayıpları</text>
+  <line x1="124.0" y1="114" x2="124.0" y2="132" stroke="#b42318" stroke-width="2"/>
+  <rect x="24" y="132" width="200" height="76" rx="8" fill="#ffffff" stroke="#b42318" stroke-width="2"/>
+  <text x="38" y="162" font-size="15" font-weight="700" fill="#14213a" text-anchor="start">1. Arıza</text>
+  <text x="38" y="186" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">hidrolik kaçak, akü arızası</text>
+  <line x1="124.0" y1="210" x2="124.0" y2="228" stroke="#b42318" stroke-width="2"/>
+  <rect x="24" y="228" width="200" height="76" rx="8" fill="#ffffff" stroke="#b42318" stroke-width="2"/>
+  <text x="38" y="258" font-size="15" font-weight="700" fill="#14213a" text-anchor="start">2. Kurulum ve ayar</text>
+  <text x="38" y="282" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">akü değişimi, mod değişimi</text>
+  <rect x="244" y="58" width="200" height="56" rx="8" fill="#b45309"/>
+  <text x="344.0" y="83" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Performans</text>
+  <text x="344.0" y="103" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Hız kayıpları</text>
+  <line x1="344.0" y1="114" x2="344.0" y2="132" stroke="#b45309" stroke-width="2"/>
+  <rect x="244" y="132" width="200" height="76" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="258" y="162" font-size="15" font-weight="700" fill="#14213a" text-anchor="start">3. Küçük duruşlar</text>
+  <text x="258" y="186" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">koli sıkışması, fotosel</text>
+  <line x1="344.0" y1="210" x2="344.0" y2="228" stroke="#b45309" stroke-width="2"/>
+  <rect x="244" y="228" width="200" height="76" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="258" y="258" font-size="15" font-weight="700" fill="#14213a" text-anchor="start">4. Hız düşüklüğü</text>
+  <text x="258" y="282" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">yavaş mod, yıpranmış lastik</text>
+  <rect x="464" y="58" width="200" height="56" rx="8" fill="#7c3aed"/>
+  <text x="564.0" y="83" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Kalite</text>
+  <text x="564.0" y="103" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Kalite kayıpları</text>
+  <line x1="564.0" y1="114" x2="564.0" y2="132" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="464" y="132" width="200" height="76" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="478" y="162" font-size="15" font-weight="700" fill="#14213a" text-anchor="start">5. Başlangıç kayıpları</text>
+  <text x="478" y="186" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">ısınma, ilk sarımlar</text>
+  <line x1="564.0" y1="210" x2="564.0" y2="228" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="464" y="228" width="200" height="76" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="478" y="258" font-size="15" font-weight="700" fill="#14213a" text-anchor="start">6. Hata ve hasar</text>
+  <text x="478" y="282" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">çatal hasarı, yanlış adres</text>
+  <text x="24" y="356" font-size="13" font-weight="400" fill="#4a5872" text-anchor="start">OEE = Kullanılabilirlik × Performans × Kalite. Kaydı tutulmayan küçük duruşlar performans kaybında görünür.</text>
+</svg>
