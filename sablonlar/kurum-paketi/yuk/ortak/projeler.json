@@ -5,11 +5,12 @@
       "depo": "ysfdurak/pusula-is-takip",
       "kap": "pusula",
       "port": 8080,
-      "mem": "512m",
+      "mem": "1g",
       "env": {
         "AUTH_MODE": "dev",
         "NODE_ENV": "development",
-        "DATA_DIR": "/data"
+        "DATA_DIR": "/data",
+        "NODE_OPTIONS": "--max-old-space-size=768"
       },
       "k6": {
         "tohum": "tools/yuk-testi/tohum.mjs",
