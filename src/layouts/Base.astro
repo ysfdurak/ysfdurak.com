@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 import { NAV, useT } from '../i18n/ui';
+import Eposta from '../components/Eposta.astro';
 import type { Lang } from '../data/projects';
 
 interface Props {
@@ -147,7 +148,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
           <div>
             <h2>{lang === 'tr' ? 'Bağlantılar' : 'Links'}</h2>
             <ul>
-              <li><a href={`mailto:${SITE.email[lang]}`}>{SITE.email[lang]}</a></li>
+              <li><Eposta lang={lang} /></li>
               <li><a href={SITE.github} rel="me">GitHub</a></li>
               {SITE.linkedin && <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>}
               <li><a href={SITE.kesit}>{t('footer.kesit')}</a></li>
@@ -160,6 +161,17 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
         </div>
       </div>
     </footer>
+    <script>
+      // E-posta bağlantıları (Eposta.astro): adres HTML'de düz durmaz, burada çözülüp mailto: yapılır.
+      document.querySelectorAll<HTMLAnchorElement>('a[data-eposta]').forEach((a) => {
+        try {
+          const adres = [...atob(a.dataset.eposta!)].reverse().join('');
+          const konu = a.dataset.konu;
+          a.href = `mailto:${adres}${konu ? `?subject=${encodeURIComponent(konu)}` : ''}`;
+          a.textContent = adres;
+        } catch {}
+      });
+    </script>
     <script>
       // Tema düğmesi: Cihaza göre → Koyu → Açık → Cihaza göre. Seçim bu tarayıcıda saklanır.
       // Not: alt alan adlarındaki uygulamalar ayrı sitedir; bu seçimi görmez, kendi ayarlarını izler.

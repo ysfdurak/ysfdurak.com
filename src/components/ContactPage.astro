@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
+import Eposta from './Eposta.astro';
 import { PROJECTS, projectName, type Lang } from '../data/projects';
 
 interface Props { lang: Lang }
@@ -26,7 +27,7 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
     </header>
 
     <div class="iletisim-grid">
-      <section class="card iletisim-form" hidden data-email={email} data-lang={lang}>
+      <section class="card iletisim-form" hidden data-eposta={Buffer.from([...email].reverse().join(''), 'utf8').toString('base64')} data-lang={lang}>
         <h2>{tr ? 'Hızlı mesaj hazırla' : 'Draft a quick message'}</h2>
         <p class="kucuk-not">{tr ? 'Bu form hiçbir yere gönderilmez ve kaydedilmez. Doldurduğunuz mesaj kendi e-posta uygulamanızda taslak olarak açılır.' : 'This form is never sent or stored. Your message opens as a draft in your own email app.'}</p>
         <label>{tr ? 'Konu' : 'Topic'}
@@ -52,7 +53,7 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
         <section class="card">
           <h2>{tr ? 'Doğrudan kanallar' : 'Direct channels'}</h2>
           <ul class="contact-list">
-            <li><span>{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${email}`}>{email}</a></li>
+            <li><span>{tr ? 'E-posta' : 'Email'}</span><Eposta lang={lang} /></li>
             <li><span>GitHub</span><a href={SITE.github} rel="me">{SITE.github.replace('https://', '')} ↗</a></li>
             {SITE.linkedin && <li><span>LinkedIn</span><a href={SITE.linkedin} rel="me">{SITE.linkedin.replace('https://www.', '')} ↗</a></li>}
           </ul>
@@ -76,7 +77,7 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
   const form = document.querySelector<HTMLElement>('.iletisim-form');
   if (form) {
     form.hidden = false;
-    const email = form.dataset.email!;
+    const email = [...atob(form.dataset.eposta!)].reverse().join('');
     const tr = form.dataset.lang !== 'en';
     const al = (n: string) => (form.querySelector(`[name="${n}"]`) as HTMLInputElement).value.trim();
     form.querySelector('[data-eposta-ac]')!.addEventListener('click', () => {

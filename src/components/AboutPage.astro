@@ -11,8 +11,8 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
 const desc = lang === 'tr'
-  ? 'Depo operasyonundan gelip veri ve yazılımla karar destek uygulamaları geliştiren biri.'
-  : 'Coming from warehouse operations, building decision-support tools with data and software.';
+  ? 'Depo operasyonlarında süreç ve sistem yalınlaştırma yöneticisi; veri ve yazılımla karar destek uygulamaları geliştiriyor.'
+  : 'Process and System Leaning Executive in warehouse operations, building decision-support tools with data and software.';
 const tr = lang === 'tr';
 // Yan sütun: depolarda gerçekten kullanılan teknolojiler (proje depolarından derlendi).
 const araclar = ['Excel & VBA', 'Power Query (M)', 'Power BI & DAX', 'SQL (PostgreSQL, SQLite)', 'Python (pandas, Streamlit, PySide6)', 'Pyodide / WebAssembly', 'JavaScript / Node.js', 'MCP (Model Context Protocol)', 'Cloudflare Workers / D1', 'Docker & Caddy'];
@@ -22,7 +22,7 @@ const araclar = ['Excel & VBA', 'Power Query (M)', 'Power BI & DAX', 'SQL (Postg
     <header class="sayfa-bas">
       <p class="kicker">{tr ? 'Sahadan koda · yalın mühendislik' : 'From the floor to code · lean engineering'}</p>
       <h1>{t('nav.about')}</h1>
-      <p class="lead">{tr ? 'Operasyonun içinden geliyorum. Depo, sevkiyat ve vardiya raporları her günümün parçası; projelerimin çoğu da oradan çıkıyor.' : 'I come from inside operations. Warehousing, shipping and shift reports are part of my daily work, and most of my projects start there.'}</p>
+      <p class="lead">{tr ? 'Depo operasyonlarında süreç ve sistem yalınlaştırma yöneticisi olarak çalışıyorum. Sevkiyat akışları, vardiya raporları ve depo sistemleri her günümün parçası; projelerimin çoğu da oradan çıkıyor.' : 'I work as a Process and System Leaning Executive in warehouse operations. Shipping flows, shift reports and warehouse systems are part of my daily work, and most of my projects start there.'}</p>
     </header>
     <div class="hakkimda-grid">
     <article class="card prose hakkimda-metin">
@@ -34,7 +34,7 @@ const araclar = ['Excel & VBA', 'Power Query (M)', 'Power BI & DAX', 'SQL (Postg
         <ul>
           <li><strong>Sahadan başlıyorum:</strong> Önce problemi ve kısıtları netleştiriyorum. Veri erişimi yoksa kural tabanlı, internet yoksa çevrimdışı çözüm kuruyorum.</li>
           <li><strong>Kullanıcıyı düşünüyorum:</strong> Ölçümü olmayan bir yöneticinin birkaç parametreyle sonuç görebilmesi, ayrıntılı bir ekrandan daha değerli.</li>
-          <li><strong>Yalın bakış:</strong> Öneri sistemleri ve kaizen, geliştirdiğim araçların da çıkış noktası.</li>
+          <li><strong>Yalın bakış:</strong> İşim, süreçlerdeki ve sistemlerdeki israfı ayıklamak; öneri sistemleri ve kaizen, geliştirdiğim araçların da çıkış noktası.</li>
           <li><strong>Yapay zekâyla üretiyorum:</strong> Kodu yapay zekâyla birlikte yazıyor, kararları ve mimariyi kendim veriyorum.</li>
         </ul>
       </>
@@ -46,7 +46,7 @@ const araclar = ['Excel & VBA', 'Power Query (M)', 'Power BI & DAX', 'SQL (Postg
         <ul>
           <li><strong>Start from the floor:</strong> I clarify the problem and constraints first. No data access means rule-based; no internet means offline.</li>
           <li><strong>Think of the user:</strong> A manager seeing results from a few parameters is worth more than a detailed screen.</li>
-          <li><strong>Lean mindset:</strong> Suggestion systems and kaizen are where many of my tools begin.</li>
+          <li><strong>Lean mindset:</strong> My job is removing waste from processes and systems; suggestion systems and kaizen are where many of my tools begin.</li>
           <li><strong>Build with AI:</strong> I write code together with AI, and make the decisions and architecture myself.</li>
         </ul>
       </>

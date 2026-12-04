@@ -18,8 +18,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Proje durum kartları (aşama, son doğrulama ≤120 gün, kanıt, bilinen sınır)
+        run: node scripts/durum-kontrolu.mjs
       - name: Derle
         run: npm run build
+      - name: E-posta adresi düz yazılmamış mı (bot koruması)
+        run: node scripts/eposta-kontrolu.mjs
       - name: İç bağlantılar
         run: node scripts/baglanti-kontrolu.mjs
       - name: Sağlık kontrolü hedef listesi (her canlı projede sayfa işareti var mı)

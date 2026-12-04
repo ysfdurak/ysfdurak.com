@@ -18,6 +18,8 @@ Kasım 2026 kararı: portföy projeleri bir şirkette ya da okulda **kurulabilir
 | 8 | **Haberleşme** (bölüm 2): onaylı kurulum bildirimi + varsayılan kapalı sürüm kontrolü, yalnız yöneticiye görünür | Kim kullanıyor öğrenilir, güvenlik güncellemesi duyurulur |
 | 9 | **Site:** `src/data/projects.ts` → `kurulum: { rehber, paketler, yollar }`. Proje sayfasında "Kurumunuzda kurun" bölümü ve "Kuruma hazır" etiketi çıkar | Vitrin ve kapı |
 | 10 | README'de "Kurumda kurulum" bölümü ve lisans bölümündeki kurum notu KURULUM.md'ye bağlanır | Depoya gelen doğru yere gider |
+| 11 | **Kurum paketi** (`sablonlar/kurum-paketi`, Aralık 2026): Excel'e aktarma (formül önlemli CSV), web kancası (imzalı olay), kurum hesabıyla giriş (OIDC; çalışanların kurumsal hesabı yoksa bilerek yok), yedek aracı, önceki sürümün veritabanıyla sürüm geçişi testi, `/healthz` sürüm + çalışma süresi | Kurumun sistemleriyle konuşur, veriyi korur |
+| 12 | **Yük testi, iki katman** (aynı paket): gerçek tarayıcıyla rol senaryosu + HAR oynatmayla 500 kullanıcı, konteynerin bellek sınırıyla yerelde (canlıda değil). Sonuç (p50/p95, bellek/sınır) proje belgesine yazılır | "500 kişi kullanır" iddiası ölçümle kanıtlı; pilotlarda 3 gerçek hata buldu |
 
 Proje türüne göre:
 
@@ -61,5 +63,11 @@ Seçenekler tartışıldı: (1) onaylı kayıt, (2) kayıt + sürüm kontrolü, 
 İlk Release'ten sonra ghcr.io paketi **bir kez** herkese açık yapılır: GitHub → profil → Packages → `<depo>` → Package settings → Change visibility → Public. Yoksa kurumlar `docker pull` yapamaz.
 
 ## 4. Projelere yayma sırası
+
+**Kurum paketi (madde 11-12):** pilot olarak Kalkan, Zimmet, Nabız, Arıza Defteri, Emanet (Aralık 2026). Pilot bitince
+(16 Aralık kararlılık kontrolü) aynı sırayla öteki sunucu projelerine; sonra tarayıcı ve masaüstü projeleri için uyarlanmış
+iki şablon (yük testi yerine büyük dosya/başarım testi, OIDC yerine yok, yedek yerine dışa/içe aktarma). Kıyas (benchmark)
+yalnız nesnel bir başvuru (yayımlanmış tablo, sertifikalı kütüphane, kamu veri seti) olan projede yapılır.
+
 
 İvme (yapıldı) → Destek Merkezi (yapıldı, 1.8.0) → Pusula → Emanet → TPM (Arıza Defteri, Nabız) → Kalkan → Zimmet → Termin → Diyalog/Aday (yapay zekâ anahtarı kurumun kendi anahtarı) → tarayıcı araçları (Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Measure Sieve: statik paket) → Windows uygulamaları (Zaman Etüdü, Duruş, ShiftFlow). Kesit ailesi öğrenme sitesidir, kurulum kiti yerine "iç ağda yayınlama" notu yeter.

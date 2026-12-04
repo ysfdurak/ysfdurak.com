@@ -1,0 +1,27 @@
+{
+  "realm": "firma",
+  "enabled": true,
+  "sslRequired": "none",
+  "groups": [{ "name": "ISG-Uzman" }, { "name": "Herkes" }],
+  "users": [
+    {
+      "username": "ayse", "email": "ayse@firma.test", "emailVerified": true, "firstName": "Ayşe", "lastName": "Koç", "enabled": true,
+      "credentials": [{ "type": "password", "value": "Deneme-Parola-2026", "temporary": false }],
+      "groups": ["/ISG-Uzman", "/Herkes"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "kalkan", "enabled": true, "publicClient": false, "secret": "cok-gizli-istemci-sirri-0123456789",
+      "standardFlowEnabled": true, "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:39999/api/giris/oidc/donus"],
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [
+        {
+          "name": "groups", "protocol": "openid-connect", "protocolMapper": "oidc-group-membership-mapper",
+          "config": { "full.path": "false", "id.token.claim": "true", "access.token.claim": "true", "userinfo.token.claim": "true", "claim.name": "groups" }
+        }
+      ]
+    }
+  ]
+}

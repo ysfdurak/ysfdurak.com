@@ -5,6 +5,7 @@ import ProjectCard from './ProjectCard.astro';
 import { CATEGORIES, HOSTING_LABEL, byCategory, hasFieldResult, liveHref, projectName, projectPath, techLabel, tryHref, type Lang, type Project } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
+import Eposta from './Eposta.astro';
 
 interface Props {
   project: Project;
@@ -75,6 +76,8 @@ const jsonLd = {
       {p.mcp && <span class="tag">MCP · {p.mcp.tools} {t('project.claudeTools')}</span>}
       {p.kurulum && <span class="tag">{t('project.ready')}</span>}
     </div>
+
+    {/* Durum ve kanıt kutusu 3 Aralık 2026'da kaldırıldı; yerine ne konacağı karara bağlanınca eklenecek (bkz. PR #142). Veri durum.ts'te duruyor. */}
 
     {/* Problem videodan önce: ziyaretçi önce "hangi sorun, kimin için" sorusunun cevabını görsün */}
     <section class="problem-kutu">
@@ -232,13 +235,13 @@ const jsonLd = {
       <h2>{t('project.tech')}</h2>
       <p class="chips">{p.tech.map((x) => <span class="tag">{techLabel(x, lang)}</span>)}</p>
       {(p.repo || p.repos) && (
-        <p class="license-note">{t('project.license')} <a href={`mailto:${SITE.email[lang]}?subject=${encodeURIComponent(name)}`}>{SITE.email[lang]}</a></p>
+        <p class="license-note">{t('project.license')} <Eposta lang={lang} konu={name} /></p>
       )}
     </section>
 
     <section class="note">
       <h2>{t('project.feedback')}</h2>
-      <p>{t('project.feedbackText')} <a href={`mailto:${SITE.email[lang]}?subject=${encodeURIComponent(name)}`}>{SITE.email[lang]}</a></p>
+      <p>{t('project.feedbackText')} <Eposta lang={lang} konu={name} /></p>
     </section>
 
     {
