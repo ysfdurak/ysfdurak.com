@@ -2,6 +2,17 @@
 
 İvme bir çalışan önerisi ve kaizen yönetim sistemi: öneriden ödüle tek akış. Şirketindeki sistemin sorunlarını gördün ve "bir öneri sistemi nasıl olmalı" sorusuna, şirkete ait hiçbir şey içermeyen genel bir ürünle cevap verdin. Kaynaklar: ivme `docs/PROJE_REHBERI.md`, `docs/MCP_REHBERI.md`, `kurulum/KURULUM.md`. Canlı: ivme.ysfdurak.com (TR), ivme-en.ysfdurak.com (EN).
 
+
+## Bir bakışta
+
+### İvme tek ekranda
+**Nerede:** ivme.ysfdurak.com → rol seç → Çalışma merkezi
+**Ne işe yarar:** Herkes girişte "sırada ne var?" sorusunun cevabını görür: üzerindeki öneriler, bekleyen işler, ekip kazancı. Demo rol seçerek şifresiz açılır.
+**Ekran:** ivme/calisma-merkezi.webp | Çalışma merkezi: sıradaki işler ve bekleyen birimler
+ivme/giris.webp | Demo girişi: rol seç, hemen dene
+**Sayılar:** Aşama = 8; Otomatik test = 32 grup (≈13 sn); Kapasite = ≈800 öneri (fotoğrafsız); Kontrast ihlali = 734 → 0
+**Anahtar:** çalışma merkezi, sıradaki iş, rol seçimi
+
 ## Ürün
 
 ### Hangi sorunu çözüyor?
@@ -11,10 +22,14 @@
 ### Kimin için, akış nasıl?
 **Ne işe yarar:** Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı.
 **Dikkat:** Aksiyon aşamasında "uygulandı / uygulanmadı" seçimi zorunlu; uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.
+**Akış:** Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı
+**Ekran:** ivme/oneri-detayi.webp | Öneri detayı: aşama, sıradaki adım, gecikme ve geçmiş
 **Anahtar:** sekiz aşama, telefon ve masaüstü, uygulanamadı ayrı kapanış
 
 ### Rakiplerden farkı
 **Ne işe yarar:** Kurumsal öneri modülleri (büyük İK ve kalite paketlerinin parçaları) pahalı, İngilizce ve süreç olarak genel. İvme: Türkçe ve İngilizce, kurumun kendi sunucusunda tek paket, KVKK'ya uygun anonimlik (anonim önerenin adı yalnız İK'ya ve kendisine), kurala bağlı ve izlenebilir ödül, kuruma özgü listeler (öneri sınıfı, ret nedeni, kazanç türü) ekrandan yönetiliyor.
+**Ekran:** ivme/durum-panosu.webp | Durum panosu: aşamalara göre bekleyen ve geciken öneriler
+ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Excel
 **Anahtar:** Türkçe, kurum sunucusu, anonimlik, izlenebilir ödül, Tanımlar ekranı
 
 ### Senin koyduğun kurallar
@@ -27,6 +42,7 @@
 **Nerede:** `lib/workflow.ts` → `applyCommand`
 **Ne işe yarar:** Arayüz bir komut gönderir (`{action: "accept", id: "KZ-2026-0013", version: 41}`). Sunucu çalışma alanını okur, `applyCommand` kuralları uygular (yetki, aşama, geçiş), sürüm tutuyorsa yazar. Bütün iş kuralı tek bir saf fonksiyonda: sunucuya ve arayüze dokunmadan test edilir (34 komutla bütün yaşam döngüsü ≈1,3 sn).
 **Alternatifler:** Her iş için ayrı uç ve dağınık kurallar: kural birden çok yerde kopyalanır, test zorlaşır.
+**Akış:** Arayüz komut gönderir {action, id, version} → oturum ve Origin denetimi → applyCommand: yetki, aşama, geçiş kuralı → sürüm tutuyor mu (WHERE version=?) → yaz, tutmuyorsa 409 çakışma
 **Anahtar:** komut, saf fonksiyon, sürüm denetimi, tek yerde test
 
 ### Görünürlük ve anonimlik
@@ -79,6 +95,7 @@
 ### Mobil: PWA, mağaza yok
 **Ne işe yarar:** Öneren çalışan telefondan web ile giriyor; `manifest.webmanifest` sayesinde ana ekrana eklenip tam ekran açılıyor. Fotoğraf yüklenirken küçültülüyor (11,8 MB → 407 KB).
 **Alternatifler:** Mağaza uygulaması: dağıtım, onay ve iki platform bakımı; öneri formu için gereksiz.
+**Ekran:** ivme/telefon-calisan.webp | Telefonda çalışan görünümü
 **Anahtar:** telefonda web, manifest, fotoğraf küçültme, mağaza yok
 
 ## Kalite

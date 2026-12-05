@@ -43,6 +43,16 @@ ysfdurak.com `docs/ogrenme/kitapcik/projeler/<ad>.md`. Örnek: `projeler/emanet.
 - **Ürün kararları:** veri gizliliği, yapay zekâ kullanıp kullanmama, kullanıcı hesabı (yoksa eklenseydi ne olurdu), bildirim, mobil/PWA.
 - **Kalite:** yük testi sonuçları, testler, sınırlar ve sonraki adımlar.
 
+**Görseller (zorunlu):** İlk bölüm `## Bir bakışta`: açılış ekranının görüntüsü ve 3-4 sayı kartı. Her ana konuda, anlatılan ekranın görüntüsü:
+
+```
+**Ekran:** <proje>/risk-haritasi.webp | Ne görüldüğünü anlatan bir cümle
+**Akış:** Adım 1 → Adım 2 → Adım 3          (çalışma mantığı; özette ve infografikte akış şeması olur)
+**Sayılar:** Etiket = değer (ayrıntı); Etiket = değer   (sayı kartları)
+```
+
+Ekran görüntüleri `docs/ogrenme/gorsel/<proje>/` altında WebP (genişlik en çok 1280 px; telefon için 390 px görünümünden). Kaynak: sitedeki `public/img/<proje>/`, projenin `docs/ekranlar/`'ı ya da uygulamayı yerelde çalıştırıp Playwright'la çekmek (örnek: Emanet `python -m emanet`, sonra her `#ekran` adresinin görüntüsü). Görseli olmayan proje dosyası kabul edilmez: dosya yoksa ayrıştırıcı durur.
+
 `tools/ogrenme-kitapcik.py` → `GRUPLAR`'a `"kitapcik-proje-<ad>.json": ("<Ad> proje dosyası", "p<harf>", ["projeler/<ad>"])` satırı; `tools/ogrenme-kitap.py` → `BANKALAR` satırının listesine bu dosya ilk sırada.
 
 ## 4. Dosya ve görev eşleştirmeleri
