@@ -1,4 +1,4 @@
-# PowerShell ve Windows kitapçığı
+# PowerShell ve Windows el kitabı
 
 Windows'ta komut satırı işleri için PowerShell kullanılıyor: dosya doğrulama, sunucuya bağlanma, Power BI Desktop'a bağlanan köprü, zamanlanmış testler. Windows'ta iki PowerShell var: **Windows PowerShell 5.1** (Windows'la gelir, `powershell.exe`) ve **PowerShell 7** (ayrı kurulur, `pwsh.exe`). Measure Sieve köprüsü Windows'ta 5.1'i, Linux'taki testlerde `pwsh`'u çağırıyor.
 
@@ -102,6 +102,55 @@ Bu kitapçıkta PowerShell'in kendisi, Windows'ta yapılan testler (Excel, SQL S
 **Ne işe yarar:** Bir betiği belirli zamanda ya da oturum açılışında çalıştırır.
 **Senin projelerinde:** Measure Sieve'in `desktop-e2e-kur.ps1` betiği Desktop testini oturum açıldıktan 2 dakika sonra bir kez çalışacak görev olarak kurar, sonunda raporu açar ve görevi siler.
 **Anahtar:** Register-ScheduledTask, oturum açılışı, kendini siler
+
+## Sunucu işleri PowerShell'den
+
+### Tek komutla sunucuda iş yaptırmak
+**Nerede:** PowerShell
+**Ne işe yarar:** `ssh ysf "komut"` sunucuya bağlanır, komutu çalıştırır, çıktıyı getirir ve kapanır. Birden çok komut `&&` ile zincirlenir (biri başarısızsa sonrakiler çalışmaz).
+**Nasıl:**
+```powershell
+ssh ysf "uptime && df -h / && free -h"                       # sağlık özeti
+ssh ysf "sudo docker ps --format 'table {{.Names}}\t{{.Status}}'"   # kaplar
+ssh ysf "sudo docker logs --tail 30 pusula"                  # bir projenin kaydı
+ssh ysf "cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-pusula.sh"   # projeyi güncelle
+```
+**Dikkat:** sudo parola sorarsa tek komut kipinde takılır; `ssh -t ysf "sudo ..."` ile uçbirim açılır.
+**Anahtar:** ssh ysf "komut", &&, -t, güncelleme tek satır
+
+### PowerShell profili: kendi kısayolların
+**Nerede:** `notepad $PROFILE` (yoksa `New-Item -Force $PROFILE`)
+**Ne işe yarar:** PowerShell her açılışta bu dosyayı çalıştırır; sık işleri işlev olarak yazarsın.
+**Nasıl:**
+```powershell
+function Guncelle([string]$proje) { ssh ysf "cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-$proje.sh" }
+function Kayit([string]$kap, [int]$n = 50) { ssh ysf "sudo docker logs --tail $n $kap" }
+function Saglik { ssh ysf "uptime; df -h /; sudo docker ps --format '{{.Names}} {{.Status}}'" }
+# kullanım:  Guncelle emanet   |   Kayit pusula 100   |   Saglik
+```
+**Ne zaman:** Aynı komutu üçüncü kez yazdığında.
+**Anahtar:** $PROFILE, function, her açılışta
+
+### Tünel: sunucudaki iç servise bilgisayardan bakmak
+**Nerede:** PowerShell
+**Ne işe yarar:** Dışarı açık olmayan bir servisi (iç ağdaki yönetim paneli, veritabanı) SSH tüneliyle kendi bilgisayarında açar.
+**Nasıl:**
+```powershell
+ssh -L 5433:localhost:5432 ysf      # sunucudaki 5432 artık bilgisayarında localhost:5433
+```
+**Dikkat:** Docker iç ağındaki bir kaba tünel için önce o kabın portunu sunucunun yalnız 127.0.0.1'ine yayınlamak gerekir; asla 0.0.0.0'a.
+**Anahtar:** ssh -L, yerel port, dışarı açmadan
+
+### Bir adresi dışarıdan denetlemek
+**Nerede:** PowerShell
+**Ne işe yarar:** Yayından sonra adresin cevap verdiğini, HTTPS'in ve güvenlik başlıklarının doğru olduğunu görmek.
+**Nasıl:**
+```powershell
+(Invoke-WebRequest https://emanet.ysfdurak.com/healthz).StatusCode
+(Invoke-WebRequest https://emanet.ysfdurak.com).Headers['Content-Security-Policy']
+curl.exe -sI https://ivme.ysfdurak.com      # Windows'taki gerçek curl (PowerShell'de curl, Invoke-WebRequest'in kısaltması)
+```
+**Anahtar:** StatusCode, Headers, curl.exe
 
 ## Windows'ta testler
 

@@ -1,4 +1,4 @@
-# Güvenlik kitapçığı
+# Güvenlik el kitabı
 
 Her projede baştan uygulanan güvenlik temeli: neye karşı, nasıl, senin projende nerede. Ana kaynak ysfdurak.com `docs/GUVENLIK_TEMELI.md`; her pazartesi aynı kurallarla tarama yapılıyor (`araclar/guvenlik/tara.py`).
 

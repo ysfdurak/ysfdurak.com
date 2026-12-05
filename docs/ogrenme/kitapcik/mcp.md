@@ -1,4 +1,4 @@
-# MCP kitapçığı
+# MCP el kitabı
 
 MCP (Model Context Protocol), bir yapay zekâ istemcisinin (Claude gibi) senin uygulamanın araçlarını çağırabilmesi için ortak dil. Projelerinde ikili yapı kuralı var: aynı çekirdek hem web arayüzüne hem MCP'ye hizmet eder, kural kopyalanmaz. Kaynaklar: ivme `docs/MCP_REHBERI.md`, emanet `emanet/api.py` ve `emanet/mcp_sunucu.py`, measure-sieve `mcp/server.mjs`.
 

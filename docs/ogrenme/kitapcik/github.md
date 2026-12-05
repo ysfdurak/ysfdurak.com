@@ -1,8 +1,8 @@
-# GitHub kitapçığı
+# GitHub el kitabı
 
 GitHub senin projelerinde dört iş görüyor: **kodun evi** (depo, dal, PR), **kalite kapısı** (Actions ile testler, dal koruması), **otomatik işçi** (zamanlanmış iş akışları: sağlık kontrolü, gece yük testi, güvenlik taraması) ve **dağıtım** (Releases, Packages, Pages). Hesabın `ysfdurak`; portföy depoları herkese açık.
 
-Bir deponun üstünde sekmeler sırayla: Code, Issues, Pull requests, Actions, Projects, Security, Insights, Settings. Hesap ayarları sağ üstteki profil resminden açılır.
+Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, henüz hiç kullanmadıklarımız da. Bir deponun üstünde sekmeler sırayla: Code, Issues, Pull requests, Actions, Projects, Security, Insights, Settings. Hesap ayarları sağ üstteki profil resminden açılır.
 
 ## Code sekmesi
 
@@ -167,3 +167,146 @@ Bir deponun üstünde sekmeler sırayla: Code, Issues, Pull requests, Actions, P
 **Ne işe yarar:** GitHub'ı komut satırından kullanır: `gh pr list/view/merge`, `gh run list/watch`, `gh workflow run <dosya>`, `gh api <adres>` (her REST ucunu doğrudan çağırır).
 **Senin projelerinde:** PR'lar ve birleştirmeler `gh api` ile yapılıyor: oluşturma `POST repos/ysfdurak/<depo>/pulls`, birleştirme `PUT .../pulls/<no>/merge`, kontrol sonuçları `.../commits/<dal>/check-runs`. `gh pr create` GraphQL kullandığı ve oturumda GraphQL kapalı olduğu için REST'e geçildi (`KOMUT_NOTLARI.md`).
 **Anahtar:** gh api, REST, GraphQL, check-runs
+
+## Depo açmak ve gezinmek
+
+### Yeni depo (New repository)
+**Nerede:** Sağ üst + → New repository
+**Ne işe yarar:** Depo adı, açıklama, görünürlük (Public herkese açık, Private yalnız davet edilenler), başlangıç dosyaları (README, .gitignore şablonu, lisans) seçilir. "Template repository" olarak işaretli bir depodan da başlatılabilir.
+**Ne zaman:** Her yeni proje. Portföy için Public; müşteri ya da kişisel veri içeren iş için Private.
+**Senin projelerinde:** Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor.
+**Dikkat:** Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir.
+**Anahtar:** Public Private, README .gitignore lisans, şablon depo
+
+### Fork, Star, Watch
+**Nerede:** Deponun sağ üstü
+**Ne işe yarar:** Fork başkasının deposunun kendi hesabına kopyası; değişikliği oradan PR ile önerirsin (açık kaynak katkının yolu). Star yer imi ve beğeni. Watch bildirim düzeyi: tüm etkinlik, yalnız katıldıkların, yalnız sürümler.
+**Ne zaman:** Bir kütüphanede hata düzeltmek istersen Fork + PR; izlemek istediğin projeye Watch → Releases only.
+**Anahtar:** fork kopya, PR ile öneri, star, watch düzeyi
+
+### Code düğmesi: clone, zip, Codespaces
+**Nerede:** Code sekmesinde yeşil Code düğmesi
+**Ne işe yarar:** Depoyu bilgisayara almak: HTTPS adresi (`git clone https://...`), SSH adresi (`git@github.com:...`, anahtarla), GitHub Desktop ile aç, ZIP indir (git geçmişi olmadan). Codespaces sekmesi tarayıcıda bulut geliştirme ortamı açar.
+**Anahtar:** HTTPS, SSH, ZIP geçmişsiz, Codespaces
+
+### Dosya geçmişi, blame, kalıcı bağlantı
+**Nerede:** Bir dosyayı aç → History, Blame; satır numarasına tıkla
+**Ne işe yarar:** History dosyanın değiştiği commit'leri listeler. Blame her satırı en son kimin, hangi commit'le değiştirdiğini gösterir ("bu satır neden böyle?" sorusunun cevabı). Satır numarasına tıklayınca `#L36` bağlantısı oluşur; `y` tuşu bağlantıyı commit'e sabitler (dosya değişse de aynı satırı gösterir).
+**Senin projelerinde:** Ünite Atölyesi'ndeki "Kaynak" bağlantıları bu satır bağlantıları.
+**Anahtar:** History, Blame, #L satır, y kalıcı bağlantı
+
+### Klavye kısayolları ve github.dev
+**Nerede:** Herhangi bir depo sayfası
+**Ne işe yarar:** `t` dosya ara, `.` (nokta) depoyu tarayıcıda VS Code görünümünde açar (github.dev; kurulum yok, kod çalıştırmaz ama düzenleyip commit edebilir), `?` bütün kısayolları gösterir, `/` arama.
+**Anahtar:** t dosya ara, nokta github.dev, ? kısayollar
+
+### Kod arama
+**Nerede:** Üstteki arama çubuğu
+**Ne işe yarar:** Tüm GitHub'da ya da bir depoda kod arar. Süzgeçler: `repo:ysfdurak/emanet`, `path:docs/`, `language:python`, `"tam ifade"`.
+**Nasıl:**
+```text
+repo:ysfdurak/ivme-oneri-kaizen canSee
+org:ysfdurak path:.github/workflows cron
+```
+**Anahtar:** repo:, path:, language:, tam ifade
+
+## İş birliği
+
+### PR incelemesi: Approve, Request changes, önerilen değişiklik
+**Nerede:** PR → Files changed → Review changes
+**Ne işe yarar:** İnceleyen satıra yorum bırakır, sonunda üç karardan birini verir: Comment (yalnız yorum), Approve (onay), Request changes (değişiklik iste; dal kuralı varsa birleştirme kapanır). "Suggest changes" düğmesiyle satırın önerilen hâli yazılır, yazar tek tıkla kabul eder.
+**Ne zaman:** Ekipte en az bir kişinin onayı zorunlu tutulabilir (Settings → Rules).
+**Anahtar:** Approve, Request changes, satır yorumu, önerilen değişiklik
+
+### Draft PR ve inceleyen atama
+**Nerede:** PR açarken Create draft pull request; sağ sütunda Reviewers, Assignees, Labels
+**Ne işe yarar:** Taslak PR "henüz hazır değil, ama görün" der; birleştirilemez, hazır olunca "Ready for review" denir. Reviewers inceleme ister, Assignees işin sahibini gösterir.
+**Anahtar:** taslak, Ready for review, Reviewers, Assignees
+
+### Birleştirme çakışması (merge conflict)
+**Nerede:** PR sayfasında "This branch has conflicts"
+**Ne işe yarar:** İki dal aynı satırı farklı değiştirmişse git hangisinin kalacağını bilemez. Basit çakışma "Resolve conflicts" düğmesiyle tarayıcıda çözülür; işaretler (`<<<<<<<`, `=======`, `>>>>>>>`) arasındaki doğru hâl bırakılır.
+**Nasıl:**
+```bash
+git switch dalim && git fetch origin && git merge origin/main
+# çakışan dosyaları düzenle, işaretleri sil
+git add . && git commit && git push
+```
+**Senin projelerinde:** İvme 1.0.3 dalı main 1.1.0'a geçince sürüm satırlarında çakıştı; içerik 1.2.0 olarak birleştirildi.
+**Anahtar:** aynı satır, Resolve conflicts, işaretler, main'i dala birleştir
+
+### Issue'yu PR'a bağlamak
+**Nerede:** PR açıklaması
+**Ne işe yarar:** Açıklamaya `Fixes #12` ya da `Closes #12` yazılırsa PR birleşince 12 numaralı issue kendiliğinden kapanır ve ikisi birbirine bağlanır.
+**Anahtar:** Fixes #, Closes #, otomatik kapanma
+
+### Issue şablonları, kilometre taşları, kapatma nedeni
+**Nerede:** Settings → General → Features → Issues → Set up templates; Issues → Milestones
+**Ne işe yarar:** Şablon, hata bildiren kişiye doldurması gereken alanları sorar (adımlar, beklenen, olan). Milestone issue'ları bir sürüme toplar ve ilerleme yüzdesi gösterir. Issue kapatılırken "completed" ya da "not planned" seçilir.
+**Anahtar:** şablon, milestone, not planned
+
+## Planlama ve topluluk
+
+### Projects (proje panosu)
+**Nerede:** Depo ya da profil → Projects
+**Ne işe yarar:** Issue ve PR'ları pano (Kanban), tablo ya da zaman çizelgesi görünümünde toplar; özel alanlar (öncelik, tahmini süre) eklenir, issue durumu değişince kart kendiliğinden taşınır.
+**Alternatifler:** Jira, Trello, Pusula: GitHub Projects kodla iç içe işte pratik; kod dışı ekiplerde ayrı araç daha uygun.
+**Anahtar:** pano tablo zaman çizelgesi, özel alan, otomatik taşıma
+
+### Wiki ve Discussions
+**Nerede:** Depo sekmeleri (Settings → Features'tan açılır)
+**Ne işe yarar:** Wiki depodan ayrı belgeler; Discussions soru-cevap ve fikir forumu (issue gibi iş takibi değil).
+**Senin projelerinde:** Belgeler `docs/` klasöründe tutuluyor: kodla aynı PR'da güncelleniyor ve kaynak denetimi onları okuyabiliyor. Wiki bunu yapamazdı.
+**Anahtar:** Wiki ayrı belge, Discussions forum, docs/ kodla birlikte
+
+### Security policy ve güvenlik bildirimleri
+**Nerede:** Security sekmesi → Security policy, Advisories, Code scanning
+**Ne işe yarar:** `SECURITY.md` açığı bulanın nasıl haber vereceğini yazar. Private vulnerability reporting açıksa kişi açığı herkese açık issue yerine gizli bildirir. Code scanning (CodeQL) kodda bilinen hata kalıplarını tarar.
+**Anahtar:** SECURITY.md, gizli bildirim, CodeQL
+
+### Insights: Contributors, Commits, Network
+**Nerede:** Insights sekmesi
+**Ne işe yarar:** Kim ne kadar katkı vermiş, haftalık commit grafiği, dalların ağ görünümü, bağımlılık grafiği.
+**Anahtar:** Contributors, Network, bağımlılık grafiği
+
+## Diğer ayarlar ve ürünler
+
+### Settings → General: Danger Zone
+**Nerede:** Depo Settings → General → en alt
+**Ne işe yarar:** Görünürlük değiştirme, depoyu başka hesaba aktarma (Transfer), arşivleme (salt okunur olur, iş akışları durur), silme.
+**Ne zaman:** Biten ama saklanacak projede Archive; Delete bütün issue, PR ve geçmişi götürür (kişisel depolar kısa bir süre Settings → Repositories → Deleted repositories altından geri yüklenebilir, ama buna güvenme).
+**Anahtar:** Archive salt okunur, Transfer, Delete geri alınamaz
+
+### Collaborators ve roller
+**Nerede:** Settings → Collaborators
+**Ne işe yarar:** Kişisel depoda davet edilen kişi yazabilir. Kuruluş (Organization) depolarında roller ayrıntılı: Read, Triage, Write, Maintain, Admin.
+**Anahtar:** davet, Read Write Admin, Organization
+
+### Environments ve Deploy keys
+**Nerede:** Settings → Environments, Deploy keys
+**Ne işe yarar:** Environment (ör. production) kendi gizli değerleri ve onay kuralıyla gelir: "üretime yayından önce şu kişi onaylasın". Deploy key tek depoya erişen SSH anahtarıdır; sunucunun özel depoyu çekmesi için.
+**Senin projelerinde:** Depolar herkese açık olduğu için sunucu anahtarsız `git pull` yapıyor; deploy key gerekmedi.
+**Anahtar:** onaylı yayın, ortama özel gizli, tek depo anahtarı
+
+### GitHub Apps ve OAuth uygulamaları
+**Nerede:** Hesap Settings → Applications (Installed GitHub Apps, Authorized OAuth Apps)
+**Ne işe yarar:** Dış hizmetlerin hesabına erişimi. GitHub App seçilen depolara, ince izinlerle kurulur; OAuth uygulaması senin adına davranır. Erişimi buradan kaldırırsın.
+**Senin projelerinde:** Cloudflare ve Claude bu yolla bağlı; Cloudflare derlemeleri GitHub App'in yolladığı olaylarla tetikleniyor.
+**Anahtar:** GitHub App ince izin, OAuth senin adına, Installed, kaldırma
+
+### Kişisel erişim anahtarı: fine-grained ve classic
+**Nerede:** Settings → Developer settings → Personal access tokens
+**Ne işe yarar:** Program ve betiklerin senin adına API kullanması için. Fine-grained: yalnız seçilen depolar ve izinler, son kullanma tarihi zorunlu. Classic: geniş kapsamlı, eski yöntem.
+**Ne zaman:** Mümkünse fine-grained, en dar izin, kısa süre; iş bitince sil.
+**Anahtar:** fine-grained, en dar izin, son kullanma, classic geniş
+
+### Gist, profil README, GitHub Desktop, Copilot
+**Nerede:** gist.github.com; `ysfdurak/ysfdurak` deposu; desktop.github.com
+**Ne işe yarar:** Gist tek dosyalık paylaşım (kod parçası, not). Kullanıcı adınla aynı adlı depodaki README profil sayfanın üstünde görünür. GitHub Desktop komut satırı olmadan commit, dal, PR. Copilot editörde kod öneren yapay zekâ.
+**Anahtar:** Gist, profil README, Desktop, Copilot
+
+### Sürüm numarası: ANA.ARA.YAMA
+**Nerede:** Etiketler ve Releases
+**Ne işe yarar:** Anlamsal sürümleme: YAMA yalnız düzeltme (1.0.1 → 1.0.2), ARA geriye uyumlu yeni özellik (1.1.0 → 1.2.0), ANA uyumsuz değişiklik (veri ya da kurulum biçimi değişti, 2.0.0).
+**Senin projelerinde:** İvme 1.1.0 tek paket, 1.2.0 boş başlangıç ve e-posta ayarı (yeni özellik, veri biçimi aynı).
+**Anahtar:** yama düzeltme, ara özellik, ana uyumsuz

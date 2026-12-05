@@ -1,77 +1,130 @@
-"""Kitapçıkları (docs/ogrenme/kitapcik/*.md) Hâkimiyet soru bankasına çevirir.
+"""Kitapçıkları (docs/ogrenme/kitapcik/**/*.md) Hâkimiyet soru bankasına çevirir.
 
-Kitapçık biçimi: "# Başlık", her bölüm "## Bölüm", her konu "### Konu" ve altında
-**Nerede:**, **Ne işe yarar:**, **Senin projelerinde:**, **Dikkat:**, **Senaryo:** soru → cevap,
-**Anahtar:** a, b|c satırları. Her konudan bir "ne işe yarar" sorusu, senaryo varsa ikinci bir soru çıkar.
+Kitapçık biçimi: "# Başlık", giriş paragrafı, her bölüm "## Bölüm", her konu "### Konu" ve altında alanlar:
+  **Nerede:**  menü yolu, dosya ya da komutun yazıldığı yer
+  **Ne işe yarar:**  (zorunlu) genel açıklama
+  **Ne zaman:**  hangi durumda kullanılır
+  **Nasıl:**  adımlar ya da ``` ile çok satırlı komut bloğu
+  **Alternatifler:**  başka yollar ve neden seçilmedikleri
+  **Senin projelerinde:**  (isteğe bağlı) projelerde nerede kullanıldı
+  **Dikkat:**  tuzak, sık hata
+  **Senaryo:** soru → cevap
+  **Anahtar:** (zorunlu) a, b|c
+Bir alan birden çok satır sürebilir; sonraki "**Alan:**" satırına ya da başlığa kadar devam eder.
+Her konudan bir "ne işe yarar" sorusu; "Nasıl" varsa "nasıl yaparsın", "Alternatifler" varsa "neden bu",
+senaryo varsa senaryo sorusu çıkar.
 
 Kullanım: python3 tools/ogrenme-kitapcik.py   (depo kökünde)
-Çıktı: docs/ogrenme/kitapcik-altyapi.json, docs/ogrenme/kitapcik-araclar.json
 """
 import json, re
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 KLASOR = KOK / "docs/ogrenme/kitapcik"
+# çıktı dosyası: (grup adı, kimlik öneki, [kitapçıklar])
 GRUPLAR = {
-    "kitapcik-altyapi.json": ("Ortak altyapı kitapçıkları", "kb", ["cloudflare", "github", "vps", "guvenlik", "testler"]),
-    "kitapcik-araclar.json": ("Araç ve komut kitapçıkları", "kk", ["powershell-windows", "powerbi", "git-komut-satiri", "api-http", "mcp"]),
+    "kitapcik-sunucu.json": ("Sunucu ve altyapı", "ks", ["vps", "docker", "veritabani", "cloudflare"]),
+    "kitapcik-gelistirme.json": ("Geliştirme araçları", "kg", ["github", "git-komut-satiri", "powershell-windows", "powerbi"]),
+    "kitapcik-mimari.json": ("Uygulama mimarisi", "km", ["mimari", "pwa-mobil", "bildirim", "kimlik", "api-http", "mcp", "yapay-zeka"]),
+    "kitapcik-kalite.json": ("Kalite, güvenlik ve tasarım", "kq", ["guvenlik", "testler", "tasarim-urun"]),
+    "kitapcik-proje-emanet.json": ("Emanet proje dosyası", "pe", ["projeler/emanet"]),
+    "kitapcik-proje-ivme.json": ("İvme proje dosyası", "pi", ["projeler/ivme"]),
+    "kitapcik-proje-measure-sieve.json": ("Measure Sieve proje dosyası", "pm", ["projeler/measure-sieve"]),
 }
-ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar"}
+ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl": "nasil", "Alternatifler": "alternatif",
+        "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar"}
+ETIKET = {"nerede": "Nerede", "ne": "Ne işe yarar", "zaman": "Ne zaman", "nasil": "Nasıl", "alternatif": "Alternatifler",
+          "proje": "Senin projelerinde", "dikkat": "Dikkat"}
+SIRA = ["nerede", "ne", "zaman", "nasil", "alternatif", "proje", "dikkat"]
 
 
 def oku(ad):
-    metin = (KLASOR / f"{ad}.md").read_text(encoding="utf-8")
+    yol = KLASOR / f"{ad}.md"
+    if not yol.exists():
+        return None
+    metin = yol.read_text(encoding="utf-8")
     baslik = metin.splitlines()[0].lstrip("# ").strip()
     giris = metin.split("\n## ", 1)[0].split("\n", 1)[1].strip()
-    bolumler, bolum, konu = [], None, None
+    bolumler, bolum, konu, alan, kod = [], None, None, None, False
     for satir in metin.splitlines():
-        if satir.startswith("## "):
-            bolum = {"ad": satir[3:].strip(), "konular": []}
-            bolumler.append(bolum)
-        elif satir.startswith("### ") and bolum is not None:
-            konu = {"ad": satir[4:].strip(), "satir": satir}
-            bolum["konular"].append(konu)
-        elif konu is not None:
-            m = re.match(r"^\*\*(.+?):\*\*\s*(.+)$", satir)
-            if m and m.group(1) in ALAN:
-                konu[ALAN[m.group(1)]] = m.group(2).strip()
+        cit = satir.startswith("```")
+        if not kod and satir.startswith("## "):
+            bolum = {"ad": satir[3:].strip(), "konular": []}; bolumler.append(bolum); konu = None; alan = None
+            continue
+        if not kod and satir.startswith("### ") and bolum is not None:
+            konu = {"ad": satir[4:].strip(), "satir": satir}; bolum["konular"].append(konu); alan = None
+            continue
+        if cit:
+            kod = not kod
+        if konu is None:
+            continue
+        m = None if (kod or cit) else re.match(r"^\*\*(.+?):\*\*\s*(.*)$", satir)
+        if m and m.group(1) in ALAN:
+            alan = ALAN[m.group(1)]; konu[alan] = m.group(2).strip()
+        elif alan:
+            konu[alan] = konu[alan] + "\n" + satir if konu[alan] else satir
+    for b in bolumler:
+        for k in b["konular"]:
+            for a in list(k):
+                if isinstance(k[a], str):
+                    k[a] = k[a].strip()
     return baslik, giris, bolumler
+
+
+def tek_satir(t, n=None):
+    t = re.sub(r"```.*?```", " (komut bloğu) ", t, flags=re.S)
+    t = " ".join(t.split())
+    return t if not n or len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
 def banka(dosya, ad, onek, kitapciklar):
     uniteler, sorular = [], []
     for kad in kitapciklar:
-        baslik, giris, bolumler = oku(kad)
-        kisa = baslik.replace(" kitapçığı", "")
-        uid = kad
+        okunan = oku(kad)
+        if okunan is None:
+            continue
+        baslik, giris, bolumler = okunan
+        kisa = re.sub(r" (kitapçığı|el kitabı)$", "", baslik)
+        uid = kad.replace("/", "-")
         uniteler.append({"id": uid, "ad": kisa, "giris": giris})
         n = 0
         for b in bolumler:
             for k in b["konular"]:
-                eksik = [a for a in ("ne", "proje", "anahtar") if a not in k]
+                eksik = [a for a in ("ne", "anahtar") if not k.get(a)]
                 if eksik:
                     raise SystemExit(f"{kad} › {k['ad']}: eksik alan {eksik}")
                 n += 1
                 anahtar = [x.strip() for x in k["anahtar"].split(",") if x.strip()]
-                cevap = k["ne"] + " Senin projelerinde: " + k["proje"] + (" Dikkat: " + k["dikkat"] if "dikkat" in k else "")
                 kay = [{"dosya": f"docs/ogrenme/kitapcik/{kad}.md", "alinti": k["satir"]}]
-                ip = [k.get("nerede", f"{kisa} kitapçığı"), f"{kisa} › {b['ad']}", " ".join(k["ne"].split()[:3]) + "…"]
-                sorular.append({"id": f"{onek}-{kad}-{n:02d}", "unite": uid, "bolum": b["ad"], "tur": "yaz",
-                                "soru": f"{k['ad']}: ne işe yarar, senin projelerinde nerede kullanıldı?",
-                                "cevap": cevap, "anahtar": anahtar, "ipuclari": ip, "kaynak": kay,
-                                "ozet": {"konu": k["ad"], "nerede": k.get("nerede", ""), "ne": k["ne"], "proje": k["proje"], "dikkat": k.get("dikkat", "")}})
-                if "senaryo" in k:
+                ip = [tek_satir(k.get("nerede") or f"{kisa} › {b['ad']}", 120), f"{kisa} › {b['ad']}", tek_satir(k["ne"], 40)]
+                arka = "\n\n".join(f"**{ETIKET[a]}:** {k[a]}" for a in SIRA if k.get(a))
+                ozet = {"konu": k["ad"], "arka": arka, **{a: k.get(a, "") for a in SIRA}}
+                cevap = " ".join((ETIKET[a] + ": " if a != "ne" else "") + tek_satir(k[a]) for a in ["ne", "zaman", "proje", "dikkat"] if k.get(a))
+                ortak = {"unite": uid, "bolum": b["ad"], "anahtar": anahtar, "ipuclari": ip, "kaynak": kay}
+                sorular.append({"id": f"{onek}-{uid}-{n:02d}", "tur": "yaz", "soru": f"{k['ad']}: ne işe yarar, ne zaman kullanılır?",
+                                "cevap": cevap, "ozet": ozet, **ortak})
+                if k.get("nasil"):
+                    sorular.append({"id": f"{onek}-{uid}-{n:02d}n", "tur": "yaz", "soru": f"{k['ad']}: adım adım nasıl yaparsın?",
+                                    "cevap": k["nasil"], **ortak})
+                if k.get("alternatif"):
+                    sorular.append({"id": f"{onek}-{uid}-{n:02d}a", "tur": "mulakatci", "soru": f"{k['ad']}: başka hangi yollar var, neden bu?",
+                                    "cevap": tek_satir(k["alternatif"]), **ortak})
+                if k.get("senaryo"):
                     soru, _, scevap = k["senaryo"].partition("→")
                     if not scevap.strip():
                         raise SystemExit(f"{kad} › {k['ad']}: senaryoda → yok")
-                    sorular.append({"id": f"{onek}-{kad}-{n:02d}s", "unite": uid, "bolum": b["ad"], "tur": "senaryo",
-                                    "soru": soru.strip(), "cevap": scevap.strip(), "anahtar": anahtar, "ipuclari": ip, "kaynak": kay})
-    b = {"surum": 1, "proje": "ysfdurak.com", "ad": ad, "depo": "https://github.com/ysfdurak/ysfdurak.com",
-         "aciklama": "docs/ogrenme/kitapcik/*.md dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+                    sorular.append({"id": f"{onek}-{uid}-{n:02d}s", "tur": "senaryo", "soru": soru.strip(), "cevap": scevap.strip(), **ortak})
+    if not uniteler:
+        (KOK / "docs/ogrenme" / dosya).unlink(missing_ok=True)
+        return
+    b = {"surum": 2, "proje": "ysfdurak.com", "ad": ad, "depo": "https://github.com/ysfdurak/ysfdurak.com",
+         "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
          "uniteler": uniteler, "sorular": sorular}
     (KOK / "docs/ogrenme" / dosya).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(dosya, len(uniteler), "kitapçık,", len(sorular), "soru")
 
 
+for eski in ["kitapcik-altyapi.json", "kitapcik-araclar.json"]:
+    (KOK / "docs/ogrenme" / eski).unlink(missing_ok=True)
 for dosya, (ad, onek, kitapciklar) in GRUPLAR.items():
     banka(dosya, ad, onek, kitapciklar)

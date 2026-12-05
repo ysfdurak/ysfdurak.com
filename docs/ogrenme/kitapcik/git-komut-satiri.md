@@ -1,4 +1,4 @@
-# Git ve komut satırı kitapçığı
+# Git ve komut satırı el kitabı
 
 Kodun yolculuğu: bilgisayarda (ya da Claude'un çalışma alanında) değişiklik → `git commit` → dal olarak GitHub'a `git push` → PR → kontroller → birleştirme → yayın. Bu kitapçık o yolculuktaki komutları ve paket yöneticilerini anlatır.
 
@@ -41,6 +41,43 @@ Kodun yolculuğu: bilgisayarda (ya da Claude'un çalışma alanında) değişikl
 **Ne işe yarar:** `.gitignore` depoya girmeyecek dosyaları listeler. `.env` ayar ve gizli değer dosyasıdır; asla depoya girmez.
 **Senin projelerinde:** Her depoda `.env`, `.env.*`, `node_modules/`, veri ve yedek klasörleri `.gitignore`'da; kurum kurulumu için her değişkeni açıklayan `.env.ornek` var.
 **Anahtar:** .gitignore, .env, .env.ornek
+
+### Zihin modeli: çalışma alanı, sahne, depo, uzak
+**Nerede:** Her git deposu
+**Ne işe yarar:** Dört katman: çalışma klasörün (dosyaları düzenlediğin yer) → sahne (`git add` ile seçtiklerin) → yerel depo (`git commit` ile kaydedilenler) → uzak depo (`git push` ile GitHub). `git status` hangi dosyanın hangi katmanda olduğunu söyler.
+**Anahtar:** çalışma alanı, sahne, commit, uzak
+
+### fetch ile pull farkı
+**Nerede:** Terminal
+**Ne işe yarar:** `git fetch` uzaktaki yenilikleri indirir ama dosyalarına dokunmaz; `git pull` = fetch + birleştirme. Önce ne geleceğine bakmak için fetch, sonra `git log main..origin/main`.
+**Anahtar:** fetch indirir, pull birleştirir, önce bak
+
+### stash: yarım işi kenara koymak
+**Nerede:** Terminal
+**Ne işe yarar:** Commit etmeden değişiklikleri geçici rafa kaldırır; başka dala geçip dönünce geri alırsın.
+**Nasıl:**
+```bash
+git stash push -m "yarim form"
+git switch main && git pull
+git switch dalim && git stash pop
+```
+**Anahtar:** geçici raf, stash pop
+
+### merge mi, rebase mi?
+**Nerede:** Dalı güncel main'le buluştururken
+**Ne işe yarar:** merge iki geçmişi birleştirme commit'iyle bağlar (geçmiş olduğu gibi kalır). rebase dalın commit'lerini main'in ucuna yeniden yazar (düz geçmiş). Paylaşılmış (push edilmiş, başkasının da kullandığı) dalı rebase etme: geçmişi değişir.
+**Senin projelerinde:** PR'lar çoğunlukla "squash" ile birleşiyor: dalın bütün commit'leri main'e tek commit olarak giriyor.
+**Anahtar:** merge geçmişi korur, rebase yeniden yazar, paylaşılmış dalı rebase etme, squash
+
+### Satır sonları: CRLF ve LF
+**Nerede:** `.gitattributes`; Windows ile Linux arasında çalışırken
+**Ne işe yarar:** Windows satır sonunu CRLF, Linux LF yazar. Bash betiği CRLF'le gelirse sunucuda `$'\r': command not found` hatası verir. `.gitattributes` içinde `*.sh text eol=lf` bunu önler.
+**Anahtar:** CRLF LF, .gitattributes, eol=lf, \r hatası
+
+### Kaybolan commit'i bulmak: reflog
+**Nerede:** Terminal
+**Ne işe yarar:** `git reflog` dalın ucunun son haftalarda nerelerde olduğunu listeler; yanlış reset ya da silinen daldaki commit buradan geri bulunur (`git switch -c kurtar <hash>`).
+**Anahtar:** reflog, yanlış reset, geri bulma
 
 ## Paket yöneticileri
 

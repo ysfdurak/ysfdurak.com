@@ -1,4 +1,4 @@
-# Testler kitapçığı
+# Testler el kitabı
 
 Bir projenin çalıştığını nereden biliyorsun? Birim testleri kodu, duman testi kurulumu, Playwright ekranları, yük testi kapasiteyi, istemci performansı hızı, sağlık kontrolü canlıyı denetler. Her biri farklı bir soruya cevap verir. Kaynaklar: ysfdurak.com `.github/workflows/`, `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, proje depolarının `tests/` klasörleri ve proje rehberleri.
 
@@ -67,3 +67,27 @@ Bir projenin çalıştığını nereden biliyorsun? Birim testleri kodu, duman t
 **Ne işe yarar:** Her değişiklikte baştan sona tüm senaryoları tekrarlamak yerine riskli noktalardan seçilmiş kısa bir örneklem denenir; otomatik testler geri kalanı korur.
 **Senin projelerinde:** İvme rehberinde ilk örneklem testi 27/27 geçti; Measure Sieve rehberinde sürüm tablosu (`npm test` 35/35) aynı mantıkla tutuluyor.
 **Anahtar:** seçilmiş örnek, riskli nokta, tablo
+
+## Bilgisayar ve kullanıcı gibi testler
+
+### Windows bilgisayarda yapılan testler
+**Nerede:** Kendi Windows bilgisayarın; PowerShell, Görev Zamanlayıcı
+**Ne işe yarar:** Sunucuda yapılamayan testler: Power BI Desktop'a bağlanmak, Excel makroları, SQL Server, masaüstü uygulamaları. Uzun süren test zamanlanmış görev olarak kurulur, sonunda rapor açılır.
+**Nasıl:**
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\desktop-e2e-kur.ps1 -Simdi     # Measure Sieve Desktop testi
+```
+**Senin projelerinde:** Measure Sieve'in Desktop testi oturum açılışından 2 dakika sonra bir kez çalışıp kendini siliyor; Kesit SQL paketi yerel SQL Server 2019'da kurulup kontrol toplamları doğrulandı; Türkçe Excel işlev adları Office dil paketiyle sınandı.
+**Dikkat:** Kurum bilgisayarında yapılacak testte gerçek veri kullanılmaz; sentetik veriyle denenir, sonuç kaydı tutulur.
+**Anahtar:** Desktop, Excel, SQL Server, zamanlanmış görev, sentetik veri
+
+### Kullanıcı gibi deneyen ajan
+**Nerede:** Pusula `tests/ajan`; yük testinde `AJAN=1`
+**Ne işe yarar:** Bir yapay zekâ ajanı uygulamayı farklı kişiliklerle (aceleci, dikkatsiz, kötü niyetli) gerçek bir kullanıcı gibi kullanır, uç durumları dener ve bulguları seviyesiyle yazar. Yük altında koşarsa "çok kullanıcı varken bozulan şeyleri" bulur.
+**Dikkat:** Tek gece görülen ve yük kaynaklı olabilecek bulgu yeniden üretilmeden gerçek sayılmaz; iki gece üst üste görülürse gerçek.
+**Anahtar:** kişilik, uç durum, yük altında, iki gece kuralı
+
+### Test piramidi
+**Nerede:** Test stratejisi
+**Ne işe yarar:** Tabanda çok sayıda hızlı birim testi, ortada daha az entegrasyon testi, tepede az sayıda yavaş uçtan uca (tarayıcı) test. Ters piramit (her şeyi tarayıcıyla test etmek) yavaş ve kırılgandır.
+**Anahtar:** çok birim, az uçtan uca, hızlı taban
