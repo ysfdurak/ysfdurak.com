@@ -1,4 +1,4 @@
-# API ve HTTP kitapçığı
+# API ve HTTP el kitabı
 
 Ekrandaki her düğme arkada bir HTTP isteği atar: tarayıcı sunucuya "şunu getir" ya da "şunu kaydet" der, sunucu bir durum koduyla cevap verir. API, bu isteklerin kurallı kapısıdır. Emanet'te FastAPI uçları, İvme'de tek komut ucu, MCP'de aynı kapının yapay zekâya açılan hâli var. Kaynaklar: emanet `emanet/api.py`, ivme `app/api/command/route.ts`, `lib/server.ts`, `docs/MCP_REHBERI.md`, ysfdurak.com `docs/GUVENLIK_TEMELI.md`.
 

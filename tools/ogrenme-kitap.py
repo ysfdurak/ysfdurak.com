@@ -16,12 +16,16 @@ CIKTI = Path(sys.argv[2]).resolve()
 CIKTI.mkdir(parents=True, exist_ok=True)
 # Kitaptaki sıra: önce ortak konular, sonra projeler. Yeni proje en alta bir satır olarak eklenir.
 # (ünite adı, kaynak bağlantıları için depo, [soru bankaları])
+D = H / "ysfdurak.com/docs/ogrenme"
 BANKALAR = [
-    ("Ortak altyapı", "ysfdurak.com", [H / "ysfdurak.com/docs/ogrenme/kitapcik-altyapi.json", H / "ysfdurak.com/docs/ogrenme/altyapi.json"]),
-    ("Araç ve komut defteri", "ysfdurak.com", [H / "ysfdurak.com/docs/ogrenme/kitapcik-araclar.json", H / "ysfdurak.com/docs/ogrenme/araclar.json"]),
-    ("Emanet + Usta", "emanet", [H / "emanet/docs/ogrenme/sorular.json"]),
-    ("İvme", "ivme-oneri-kaizen", [H / "ivme-oneri-kaizen/docs/ogrenme/sorular.json"]),
-    ("Measure Sieve", "measure-sieve", [H / "measure-sieve/docs/ogrenme/sorular.json"]),
+    # (ünite adı, kaynak deposu, [soru bankaları], ortak mı)
+    ("Sunucu ve altyapı", "ysfdurak.com", [D / "kitapcik-sunucu.json", D / "altyapi.json"], True),
+    ("Geliştirme araçları", "ysfdurak.com", [D / "kitapcik-gelistirme.json", D / "araclar.json"], True),
+    ("Uygulama mimarisi", "ysfdurak.com", [D / "kitapcik-mimari.json"], True),
+    ("Kalite, güvenlik ve tasarım", "ysfdurak.com", [D / "kitapcik-kalite.json"], True),
+    ("Emanet + Usta", "emanet", [D / "kitapcik-proje-emanet.json", H / "emanet/docs/ogrenme/sorular.json"], False),
+    ("İvme", "ivme-oneri-kaizen", [D / "kitapcik-proje-ivme.json", H / "ivme-oneri-kaizen/docs/ogrenme/sorular.json"], False),
+    ("Measure Sieve", "measure-sieve", [D / "kitapcik-proje-measure-sieve.json", H / "measure-sieve/docs/ogrenme/sorular.json"], False),
 ]
 TUR = {"yaz": "Kendi cümlenle", "bosluk": "Boşluk", "bozarak": "Bozarak öğren", "senaryo": "Senaryo", "mulakatci": "Mülakatçı"}
 
@@ -41,8 +45,11 @@ def kaynak_md(k, depo_varsayilan):
     ad = (f"{depo}/" if "depo" in k else "") + k["dosya"] + (f" satır {n}" if n else "")
     return f"[{ad}]({url})"
 
+def tek(t):
+    return " ".join(re.sub(r"```.*?```", " (komut bloğu) ", t, flags=re.S).split())
+
 def kisa(t, n=220):
-    t = re.sub(r"\s+", " ", t.replace("**", "").replace("`", "")).strip()
+    t = re.sub(r"\s+", " ", tek(t).replace("**", "").replace("`", "")).strip()
     cumle = re.split(r"(?<=[.!?])\s", t)
     out = ""
     for c in cumle:
@@ -57,9 +64,9 @@ def kisa(t, n=220):
 projeler_uniteler = []
 toplam = 0
 DOSYA_CIFTLERI = json.loads((H / "ysfdurak.com/docs/ogrenme/ciftler.json").read_text(encoding="utf-8"))["ciftler"]
-for baslik, depo, yollar in BANKALAR:
+for baslik, depo, yollar, ortak_mi in BANKALAR:
     sorular, bosluklar, ozet, kartlar, ciftler = [], [], [], [], []
-    bankalar = [json.loads(y.read_text(encoding="utf-8")) for y in yollar]
+    bankalar = [json.loads(y.read_text(encoding="utf-8")) for y in yollar if y.exists()]
     kitapcikli = any(any("ozet" in s for s in b["sorular"]) for b in bankalar)
     tum_kisa = [(s["unite"], kisa(s["cevap"])) for b in bankalar for s in b["sorular"] if s["tur"] != "bosluk"]
     rnd = random.Random(baslik)
@@ -76,15 +83,15 @@ for baslik, depo, yollar in BANKALAR:
                     for s in qs:
                         if s["bolum"] == bolum and "ozet" in s:
                             o = s["ozet"]
-                            md_.append(f"**{o['konu']}**" + (f" ({o['nerede']})" if o["nerede"] else "") + f": {o['ne']} *Senin projelerinde:* {o['proje']}" + (f" *Dikkat:* {o['dikkat']}" if o["dikkat"] else ""))
+                            ek = "".join(f" *{e}:* {tek(o[a])}" for a, e in (("zaman", "Ne zaman"), ("alternatif", "Alternatifler"), ("proje", "Senin projelerinde"), ("dikkat", "Dikkat")) if o.get(a))
+                            md_.append(f"**{o['konu']}**" + (f" ({tek(o['nerede'])})" if o.get("nerede") else "") + f": {tek(o['ne'])}" + ek)
                     ozet.append({"baslik": f"{u['ad']} · {bolum}", "maddeler": md_})
-            elif not kitapcikli:
+            elif not (kitapcikli and ortak_mi):
                 ozet.append({"baslik": u["ad"], "maddeler": [f"**{s['soru']}** {kisa(s['cevap'], 260)}" for s in qs]})
             for s in qs:
                 if "ozet" in s:
                     o = s["ozet"]
-                    arka = (f"**Nerede:** {o['nerede']}\n\n" if o["nerede"] else "") + f"**Ne işe yarar:** {o['ne']}\n\n**Senin projelerinde:** {o['proje']}" + (f"\n\n**Dikkat:** {o['dikkat']}" if o["dikkat"] else "")
-                    kartlar.append({"on": o["konu"], "alt": f"{u['ad']} › {s['bolum']}", "arka": arka})
+                    kartlar.append({"on": o["konu"], "alt": f"{u['ad']} › {s['bolum']}", "arka": o["arka"]})
                     ciftler.append([o["konu"], kisa(o["ne"], 90)])
                 elif s["tur"] in ("yaz", "mulakatci") and len(s["cevap"]) <= 600:
                     kartlar.append({"on": s["soru"], "alt": u["ad"], "arka": s["cevap"]})
@@ -114,8 +121,8 @@ for baslik, depo, yollar in BANKALAR:
     projeler_uniteler.append(un)
     toplam += len(sorular)
     print(baslik, len(sorular), "soru,", len(ozet), "özet bölümü")
-ortak = 2
+ortak = sum(1 for b in BANKALAR if b[3])
 kitap = {"id": "projeler", "tur": "proje", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
-         "kaynak": "Hâkimiyet Atölyesi: ilk iki ünite ortak konular (Cloudflare, GitHub, VPS, güvenlik, testler, PowerShell ve Windows, Power BI dosyaları, Git ve komut satırı, API ve HTTP, MCP kitapçıkları), sonrakiler projeler. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
+         "kaynak": "Hâkimiyet Atölyesi: ilk dört ünite genel el kitapları (sunucu ve altyapı, geliştirme araçları, uygulama mimarisi, kalite ve tasarım), sonrakiler projeler: ne yapar, hangi sorunu nasıl çözer, alternatifler ve neden seçilmedikleri. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
          "surum": "2026-12-05", "uniteler": projeler_uniteler}
 (CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False) + "\n", encoding="utf-8")

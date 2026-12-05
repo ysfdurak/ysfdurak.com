@@ -1,0 +1,69 @@
+# Bildirim el kitabı
+
+Bir olay olduğunda (çağrı açıldı, öneri gecikti, sunucu düştü) doğru kişiye haber vermenin yolları. Her kanalın bir takası var: anındalık, güvenilirlik, gizlilik, kurulum zahmeti, maliyet. Kural: bildirim önce kayda yazılır, sonra gönderilir; gönderim başarısız olsa bile kayıt kaybolmaz.
+
+## Kanallar
+
+### ntfy: telefona anında bildirim
+**Nerede:** ntfy.sh (ya da kendi ntfy sunucun); telefonda ntfy uygulaması
+**Ne işe yarar:** Bir "konu" adına HTTP POST atarsın, o konuya abone olan telefonlar anında bildirim alır. Hesap, anahtar, mağaza onayı gerekmez.
+**Nasıl:**
+```powershell
+Invoke-RestMethod -Method Post -Uri https://ntfy.sh/nabiz-3f9c1a7e2b4d -Body "Sabah özeti: 3 açık arıza"
+```
+```bash
+curl -d "Yedek tamamlandı" https://ntfy.sh/nabiz-3f9c1a7e2b4d
+```
+**Ne zaman:** Kişisel izleme, küçük ekip, hızlı kurulum.
+**Senin projelerinde:** Nabız'ın sabah özeti (07:30) ve Diyalog bildirimleri ntfy'ye gidiyor; konu adı kurulumda `openssl rand -hex 8` ile rastgele üretiliyor. Ölçüm servisinde kurum kurulumu haberi için de seçenek.
+**Dikkat:** ntfy.sh'de konu adını bilen herkes okuyabilir ve yazabilir: adı uzun ve tahmin edilemez tut, kişisel veri gönderme. Gizlilik gerekirse kendi ntfy sunucunu kur ve erişim denetimi aç.
+**Alternatifler:** E-posta (kalıcı, aranabilir, ama yavaş ve gürültülü), Web Push (uygulamanın kendi bildirimi, kurulumu uzun), Teams/Slack (kurumun kanalı).
+**Anahtar:** konuya POST, abone telefon, hesapsız, konu adı gizli
+
+### E-posta
+**Nerede:** SMTP, Microsoft Graph, Cloudflare Email Service, SendGrid gibi servisler
+**Ne işe yarar:** Herkeste var, kayıt kalır, aranabilir, ek taşır. Gönderim alan adı doğrulaması (SPF, DKIM, DMARC) olmadan istenmeyen kutusuna düşer.
+**Ne zaman:** Resmî bildirim, günlük özet, dış kişilere ulaşmak.
+**Senin projelerinde:** İvme Microsoft 365 (Graph) ya da web kancasıyla gönderiyor; kişi "anında" ya da "günlük özet" seçebiliyor, gecikme e-postası günde bir. Ölçüm servisi Cloudflare Email Service kullanabiliyor.
+**Dikkat:** Her olayda e-posta atmak insanları e-postayı görmezden gelmeye iter: özetle ve kişiye seçenek ver.
+**Anahtar:** kalıcı, SPF DKIM DMARC, günlük özet, gürültü
+
+### Web Push
+**Nerede:** Tarayıcının Push API'si, service worker, VAPID anahtarları
+**Ne işe yarar:** Web uygulamasının kendi adına, sekme kapalıyken bile bildirim göstermesi. Kullanıcı izin verir; sunucu tarayıcının push servisine (Google, Apple, Mozilla) şifreli mesaj gönderir.
+**Ne zaman:** Uygulamanın kendi bildirimi gerekiyorsa ve kullanıcıdan izin almak kabulse.
+**Alternatifler:** ntfy (ayrı uygulama ama kurulumu dakikalar), e-posta.
+**Dikkat:** İzni sayfa açılır açılmaz isteme; kullanıcı bir işin bildirimini istediği anda iste. iOS'ta yalnız ana ekrana eklenmiş PWA'da.
+**Anahtar:** Push API, VAPID, izin, sekme kapalıyken
+
+### Teams, Slack ve web kancası
+**Nerede:** Kanalın "gelen web kancası" ya da Power Automate akışı
+**Ne işe yarar:** Uygulama bir adrese POST atar, mesaj ekibin kanalına düşer. Kurumda insanlar zaten oradadır.
+**Senin projelerinde:** İvme'nin e-posta ayarında web kancası seçeneği var; Emanet'in otomasyonunda Teams akışı var.
+**Anahtar:** kanala POST, Power Automate, ekip zaten orada
+
+### SMS ve sesli arama
+**Nerede:** Twilio gibi servisler
+**Ne işe yarar:** İnternetsiz telefonda bile ulaşır; acil durumda en güvenilir kanal.
+**Dikkat:** Mesaj başı ücretli; kişisel veri (telefon numarası) tutar.
+**Anahtar:** en güvenilir, ücretli, acil
+
+## Tasarım
+
+### Giden kutusu (outbox) deseni
+**Nerede:** Uygulamanın veritabanı
+**Ne işe yarar:** Bildirim aynı işlemde önce `outbox` tablosuna yazılır, ayrı bir iş sırayla gönderir, başarısızı yeniden dener. İş kaydı ile bildirim kaydı birlikte tutarlı olur; e-posta servisi çökse de hiçbir bildirim kaybolmaz.
+**Senin projelerinde:** İvme: `lib/outbox.ts`, `lib/notify.ts`, `lib/mailer.ts`.
+**Anahtar:** önce kayıt sonra gönderim, yeniden deneme, kayıp yok
+
+### Kime, ne zaman, ne kadar?
+**Nerede:** Ürün kararı
+**Ne işe yarar:** Bildirim tasarımının soruları: Bu olayı bilmesi gereken tek kişi kim? Hemen mi gerekli, özet yeter mi? Kişi kapatabiliyor mu? Aynı şey üç kanaldan gelmiyor mu? Gece sessiz saat var mı?
+**Senaryo:** Yönetici "çok bildirim geliyor, hiçbirine bakmıyorum" diyor. Ne yaparsın? → Olayları önem ve aciliyete göre ayır: acil olanlar anında (ör. gecikmiş onay), gerisi günlük tek özet; kişiye kanal ve sıklık tercihi ver; aynı konuda tekrarları birleştir.
+**Anahtar:** tek doğru kişi, anında mı özet mi, tercih, birleştirme
+
+### İzleme bildirimleri: kesinti ve tarama
+**Nerede:** GitHub Actions + Issues
+**Ne işe yarar:** Sistem kendi sağlığını izler, sorun olunca issue açar (GitHub issue bildirimi e-postayla gelir), düzelince kapatır.
+**Senin projelerinde:** Sağlık kontrolü 10 dakikada bir; kesintide "🔴 Kesinti: <proje>" issue'su açılıyor, düzelince kapanıyor. Gece yük testi sonuçlarını sabah bir zamanlanmış görev okuyup eşik aşılırsa telefona mesaj gönderiyor.
+**Anahtar:** issue aç kapat, kesinti, sabah özeti

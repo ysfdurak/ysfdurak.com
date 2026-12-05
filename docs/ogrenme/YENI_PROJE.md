@@ -33,11 +33,23 @@ cp ../ysfdurak.com/tools/ogrenme-kontrol.mjs tools/
 
 Test iş akışına bir adım: `node tools/ogrenme-kontrol.mjs`. Belge ya da kod değişip alıntı koparsa CI kırmızıya döner.
 
-## 3. Dosya ve görev eşleştirmeleri
+## 3. Proje dosyası (genel bakış)
+
+ysfdurak.com `docs/ogrenme/kitapcik/projeler/<ad>.md`. Örnek: `projeler/emanet.md`. Bölümler:
+
+- **Ürün:** hangi sorunu çözüyor, kimin için ve akış, rakiplerden farkı, senin koyduğun kurallar.
+- **Çalışma mantığı:** ana algoritmalar ve kurallar, neden böyle.
+- **Mimari ve teknoloji:** her seçim için `**Alternatifler:**` (ne vardı, neden seçilmedi): çatı, barındırma, veritabanı.
+- **Ürün kararları:** veri gizliliği, yapay zekâ kullanıp kullanmama, kullanıcı hesabı (yoksa eklenseydi ne olurdu), bildirim, mobil/PWA.
+- **Kalite:** yük testi sonuçları, testler, sınırlar ve sonraki adımlar.
+
+`tools/ogrenme-kitapcik.py` → `GRUPLAR`'a `"kitapcik-proje-<ad>.json": ("<Ad> proje dosyası", "p<harf>", ["projeler/<ad>"])` satırı; `tools/ogrenme-kitap.py` → `BANKALAR` satırının listesine bu dosya ilk sırada.
+
+## 4. Dosya ve görev eşleştirmeleri
 
 ysfdurak.com `docs/ogrenme/ciftler.json`'a projenin ana dosyaları (8–12 tane): `proje` (ünite adıyla aynı), `sol` (dosya), `sag` (ne yaptığı, tek satır), `kaynak` (projenin dosya tablosundan aynen alıntı).
 
-## 4. Kitaba ekle
+## 5. Kitaba ekle
 
 `tools/ogrenme-kitap.py` → `BANKALAR` listesinin **en altına** bir satır:
 

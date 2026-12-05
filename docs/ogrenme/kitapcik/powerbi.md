@@ -1,4 +1,4 @@
-# Power BI dosyaları kitapçığı
+# Power BI dosyaları el kitabı
 
 Measure Sieve, Sorgu Haritası ve Kesit Power BI'ın arkasında aynı bilgi var: bir Power BI dosyasının içinde ne durur, Power BI Desktop açıkken arkada ne çalışır, dışarıdan nasıl okunur. Kaynaklar: measure-sieve `docs/PROJE_REHBERI.md`, `docs/DESKTOP_TEST_PLANI.md`, `mcp/desktop.ps1`, `mcp/desktop-tom.ps1`.
 

@@ -1,0 +1,58 @@
+# PWA ve mobil uygulama el kitabı
+
+"Telefon uygulaması" üç farklı şey olabilir: telefona eklenen web sitesi (PWA), mağazadan inen yerel uygulama (native) ya da web kodunun yerel kabuğa sarılmış hâli (hibrit). Seçim; dağıtım, donanım erişimi, bildirim, maliyet ve bakım arasında bir takas.
+
+## Seçenekler
+
+### PWA (ilerici web uygulaması)
+**Nerede:** Tarayıcı menüsü → Ana ekrana ekle
+**Ne işe yarar:** Web sitesi telefona simgeyle eklenir, adres çubuğu olmadan tam ekran açılır, service worker sayesinde internetsiz de çalışabilir, bildirim alabilir. Mağaza yok, güncelleme anında.
+**Ne zaman:** Form doldurma, liste, kayıt, sayaç gibi işler; kurumda mağaza onayı ve cihaz yönetimi istemeyen dağıtım.
+**Alternatifler:** Native: kamera, Bluetooth, arka planda konum gibi derin donanım erişimi ve mağaza görünürlüğü gerekiyorsa. Hibrit: tek web kodundan mağaza uygulaması çıkarmak gerekiyorsa.
+**Senin projelerinde:** İvme'de `manifest.webmanifest` var: telefona eklenip tam ekran açılıyor.
+**Dikkat:** iOS'ta PWA bildirimleri yalnız ana ekrana eklenmiş uygulamada ve iOS 16.4 ve sonrasında çalışır; Android'de daha geniş destek.
+**Anahtar:** ana ekrana ekle, service worker, mağaza yok, anında güncelleme
+
+### Web uygulaması bildirimi (manifest)
+**Nerede:** `manifest.webmanifest` dosyası ve HTML'de `<link rel="manifest">`
+**Ne işe yarar:** Uygulamanın adı, simgeleri, renkleri, açılış adresi ve görünümü (`display: standalone` tam ekran). Tarayıcı bu dosyayı görünce "yükle" önerir.
+**Nasıl:**
+```json
+{ "name": "İvme", "short_name": "İvme", "start_url": "/", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#0f172a",
+  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+```
+**Anahtar:** name, start_url, display standalone, icons
+
+### Service worker
+**Nerede:** Ayrı bir JS dosyası (`sw.js`), sayfa tarafından kaydedilir
+**Ne işe yarar:** Tarayıcı ile ağ arasında duran betik: dosyaları önbelleğe alır (internetsiz açılış), push bildirimlerini alır, arka planda eşitleme yapar.
+**Dikkat:** En sık hata: eski service worker eski dosyaları sunmaya devam eder, kullanıcı yeni sürümü görmez. Önbellek adına sürüm koymak ve yeni sürümde eskisini silmek gerekir; güvenlik temelinde "önbellek sürümü kapısı" bu yüzden CI'da.
+**Anahtar:** ağ ile tarayıcı arası, internetsiz, push, önbellek sürümü
+
+### Native (yerel) uygulama
+**Nerede:** Android (Kotlin, Java) ve iOS (Swift) için ayrı kod; Google Play ve App Store
+**Ne işe yarar:** İşletim sisteminin bütün yeteneklerine erişim, en akıcı performans, mağaza görünürlüğü.
+**Alternatifler:** Çapraz platform (React Native, Flutter): tek kodla iki platform, native'e yakın. Native'in bedeli iki ayrı kod tabanı, mağaza incelemesi, yıllık geliştirici ücreti (Apple) ve her güncellemenin onaydan geçmesi.
+**Anahtar:** tam donanım erişimi, iki kod tabanı, mağaza onayı, Flutter React Native
+
+### Hibrit: web kodunu sarmak (Capacitor, TWA)
+**Nerede:** Capacitor, Android TWA (Trusted Web Activity)
+**Ne işe yarar:** Var olan web uygulamasını mağazaya konabilir bir pakete sarar; gerekirse eklentilerle yerel özellik (kamera, dosya) eklenir.
+**Ne zaman:** PWA yetiyor ama kurum "mağazadan indirilsin" diyorsa.
+**Senin projelerinde:** Test cihazın Android; Android'de TWA ile bir PWA'yı Play Store'a koymak en kısa yol.
+**Anahtar:** web kodu sarılır, Capacitor, TWA, mağaza
+
+## Karar
+
+### PWA mı, mobil uygulama mı? Karar tablosu
+**Nerede:** Proje başı
+**Ne işe yarar:** Sorulacaklar: Kim kullanacak (kurum çalışanı mı, herkes mi)? İnternetsiz çalışmalı mı? Hangi donanım (yalnız kamera fotoğrafı mı, sürekli konum mu)? Bildirim kritik mi? Bütçe ve bakım kimde?
+**Senaryo:** Depo çalışanlarının vardiyada telefonla arıza bildireceği bir uygulama istendi. PWA mı native mi? → Çoğunlukla PWA: fotoğraf çekip form göndermek web'de yapılabiliyor, kurum telefonlarına mağaza ve cihaz yönetimi olmadan dağıtılır, güncelleme anında. Kapsama alanı zayıfsa service worker ile internetsiz kayıt ve sonra gönderme eklenir. Sürekli arka plan konumu ya da barkod okuyucu donanımıyla derin entegrasyon gerekirse native.
+**Anahtar:** kim kullanacak, internetsiz, donanım, bildirim, bakım
+
+### Duyarlı (responsive) tasarım
+**Nerede:** CSS
+**Ne işe yarar:** Aynı sayfanın telefonda (390 px) ve masaüstünde (1350 px) düzgün görünmesi; mobil öncelikli tasarımda önce dar ekran tasarlanır, sonra genişletilir.
+**Senin projelerinde:** Kullanıcı gözüyle incelemede her ekran 390 ve 1350 px'te ölçülüyor.
+**Anahtar:** 390 ve 1350, mobil öncelikli, tek kod

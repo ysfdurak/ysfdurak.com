@@ -1,4 +1,4 @@
-# Cloudflare kitapçığı
+# Cloudflare el kitabı
 
 Cloudflare iki iş yapıyor: **alan adının önünde duran kalkan ve hızlandırıcı** (DNS, SSL, güvenlik duvarı, önbellek) ve **kod çalıştıran sunucusuz platform** (Workers, D1, R2). ysfdurak.com'un kendisi, statik ve Workers projeleri burada; VPS'teki projelerin de önünde Cloudflare duruyor.
 

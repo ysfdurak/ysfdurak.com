@@ -1,0 +1,94 @@
+# İvme proje dosyası
+
+İvme bir çalışan önerisi ve kaizen yönetim sistemi: öneriden ödüle tek akış. Şirketindeki sistemin sorunlarını gördün ve "bir öneri sistemi nasıl olmalı" sorusuna, şirkete ait hiçbir şey içermeyen genel bir ürünle cevap verdin. Kaynaklar: ivme `docs/PROJE_REHBERI.md`, `docs/MCP_REHBERI.md`, `kurulum/KURULUM.md`. Canlı: ivme.ysfdurak.com (TR), ivme-en.ysfdurak.com (EN).
+
+## Ürün
+
+### Hangi sorunu çözüyor?
+**Ne işe yarar:** Öneri sistemleri çoğunlukla dört nedenle ölür: öneren ne olduğunu göremez, öneri birinin masasında bekler, kazanç ölçülmez, geri bildirim gelmez. İvme her öneriyi aşamalarla izler, bekleyen işi sorumlusuna ve müdürüne gösterir, kazancı onaylatır ve puanı ödüle bağlar.
+**Anahtar:** göremez, bekler, ölçülmez, geri bildirim yok
+
+### Kimin için, akış nasıl?
+**Ne işe yarar:** Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı.
+**Dikkat:** Aksiyon aşamasında "uygulandı / uygulanmadı" seçimi zorunlu; uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.
+**Anahtar:** sekiz aşama, telefon ve masaüstü, uygulanamadı ayrı kapanış
+
+### Rakiplerden farkı
+**Ne işe yarar:** Kurumsal öneri modülleri (büyük İK ve kalite paketlerinin parçaları) pahalı, İngilizce ve süreç olarak genel. İvme: Türkçe ve İngilizce, kurumun kendi sunucusunda tek paket, KVKK'ya uygun anonimlik (anonim önerenin adı yalnız İK'ya ve kendisine), kurala bağlı ve izlenebilir ödül, kuruma özgü listeler (öneri sınıfı, ret nedeni, kazanç türü) ekrandan yönetiliyor.
+**Anahtar:** Türkçe, kurum sunucusu, anonimlik, izlenebilir ödül, Tanımlar ekranı
+
+### Senin koyduğun kurallar
+**Ne işe yarar:** "Bölüm" kişinin departmanı değil önerinin gittiği iş alanı (Mal Kabul, Depolama) ve her bölümün tek sorumlusu var. Devir geri alınabilir. Vardiya alanı yok, yerine Lokasyon. Organizasyon müdürlük → direktörlük → genel müdürlük, üst seviyeler isteğe bağlı. Mağaza uygulaması yok, telefonda web yeterli.
+**Anahtar:** bölüm iş alanı, tek sorumlu, geri alınabilir devir, lokasyon
+
+## Çalışma mantığı
+
+### Komut modeli ve saf çekirdek
+**Nerede:** `lib/workflow.ts` → `applyCommand`
+**Ne işe yarar:** Arayüz bir komut gönderir (`{action: "accept", id: "KZ-2026-0013", version: 41}`). Sunucu çalışma alanını okur, `applyCommand` kuralları uygular (yetki, aşama, geçiş), sürüm tutuyorsa yazar. Bütün iş kuralı tek bir saf fonksiyonda: sunucuya ve arayüze dokunmadan test edilir (34 komutla bütün yaşam döngüsü ≈1,3 sn).
+**Alternatifler:** Her iş için ayrı uç ve dağınık kurallar: kural birden çok yerde kopyalanır, test zorlaşır.
+**Anahtar:** komut, saf fonksiyon, sürüm denetimi, tek yerde test
+
+### Görünürlük ve anonimlik
+**Nerede:** `lib/model.ts` → `canSee`, `redactProposal`, `redactSideRecords`
+**Ne işe yarar:** Kim neyi görür sorusu tek yerde; web, ekler, yorumlar ve MCP aynı kuralı kullanır. Anonim önerinin ödül kaydında alıcı yalnız İK'ya (ödeme için) ve önerenin kendisine görünür; devir kayıtları anonim kimliği ele vermesin diye süzülür.
+**Dikkat:** Küçük ekipte içerikten tahmin engellenemez; arayüz bunu açıkça yazıyor.
+**Anahtar:** canSee, tek yerde, anonim ödül İK, içerikten tahmin sınırı
+
+### Benzer öneri ve puanlama
+**Nerede:** `lib/similar.ts`, `lib/rewards.ts`
+**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
+**Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.
+**Anahtar:** ilk 5 harf kök, Jaccard, kural kopyası, kuruş paylaştırma
+
+## Mimari ve teknoloji
+
+### Neden Cloudflare Workers + D1?
+**Ne işe yarar:** Ücretsiz katmanda çalışır, sunucu yönetimi yok, alan adı zaten Cloudflare'de, GitHub'a gönderince kendiliğinden yayınlanır.
+**Alternatifler:** VPS + PostgreSQL: gerçek kurum kullanımında önerilen yol, demo için gereksiz yük.
+**Senin projelerinde:** Kurum için iki yol: kurumun Cloudflare hesabı (Workers + D1, Time Travel ile 30 gün yedek) ya da kurumun kendi sunucusu (Docker içinde workerd, veri birimde SQLite dosyası). Karar ölçütü: veri kurum ağında kalmalı mı?
+**Anahtar:** ücretsiz katman, yönetim yok, otomatik yayın, iki kurulum yolu
+
+### Neden React + Vinext + TypeScript?
+**Ne işe yarar:** Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar.
+**Alternatifler:** Saf Next.js (Workers'ta zahmetli).
+**Dikkat:** `app/page.tsx` ≈6500 satır, fazla büyük; ekranlara bölünmesi sırada.
+**Anahtar:** Vinext, route.ts, TypeScript, büyük sayfa dosyası
+
+### Veri modeli: tek kayıtta çalışma alanı
+**Nerede:** D1 tabloları: users, sessions, workspace (data JSON, version), outbox, kv
+**Ne işe yarar:** Bütün süreç verisi tek satırda tek JSON: pilotu hızlı kurmak, geri alma ve geçmişi kolay tutmak için. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.
+**Alternatifler:** Tablolara ayrılmış model (öneri, aksiyon, geçmiş, ek ayrı): doğru olan bu, ama baştan yapılmadı.
+**Dikkat:** Tek kayıt sınırı 1,9 MB; fotoğrafsız ≈800 öneri. Mülakatta bunu sınır olarak kendin söyle ve geçiş planını anlat.
+**Anahtar:** tek JSON, version, 1,9 MB, ≈800 öneri, tablolara ayırma
+
+### Kimlik ve oturum
+**Ne işe yarar:** Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.
+**Alternatifler:** bcrypt/argon2 (Workers'ta yerel destek yok). Kurumda Entra ID ile tek oturum eklenebilir; 1.2.0'da kişiler Microsoft 365'ten aktarılabiliyor.
+**Anahtar:** PBKDF2 100.000 tur, HttpOnly Strict, demoda rol seçimi
+
+### Bildirim: giden kutusu
+**Nerede:** `lib/outbox.ts`, `lib/notify.ts`, `lib/mailer.ts`
+**Ne işe yarar:** Bildirim önce giden kutusuna yazılır, sonra Microsoft Graph ya da web kancasıyla gönderilir; sağlayıcı çökse de kaybolmaz. Kişi "anında" ya da "günlük özet" seçer; gecikme e-postası günde bir.
+**Anahtar:** outbox, Graph ya da webhook, anında ya da özet
+
+### Yapay zekâ: MCP, varsayılan kapalı
+**Ne işe yarar:** Beş salt okuma aracı (bekleyen işler, öneri detayı, benzer öneriler, gecikenler, kazanç özeti). Kararlar web'de kalır. Öneri içeriği hiçbir dış yapay zekâya gitmez; MCP yalnız kurumun kendi yapay zekâsına bağlanır. Tek paket: ayarla açılır, kurumda varsayılan kapalı, BT kilidi `IVME_EDITION=surec`.
+**Anahtar:** salt okuma, kurumun kendi modeli, varsayılan kapalı, BT kilidi
+
+### Mobil: PWA, mağaza yok
+**Ne işe yarar:** Öneren çalışan telefondan web ile giriyor; `manifest.webmanifest` sayesinde ana ekrana eklenip tam ekran açılıyor. Fotoğraf yüklenirken küçültülüyor (11,8 MB → 407 KB).
+**Alternatifler:** Mağaza uygulaması: dağıtım, onay ve iki platform bakımı; öneri formu için gereksiz.
+**Anahtar:** telefonda web, manifest, fotoğraf küçültme, mağaza yok
+
+## Kalite
+
+### Ölçülmüş sayılar ve eksik ölçüm
+**Ne işe yarar:** 32 test grubu (≈13 sn), öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.
+**Dikkat:** Eş zamanlı kullanıcı yükü rehberde "ölçülmedi" olarak işaretli: 1000 sanal kullanıcı (%90 okuma, %10 yazma), diğer projeler çalışırken p95 ve hata oranı ölçülmeli.
+**Anahtar:** 32 test grubu, 734 → 0 kontrast, yük ölçülmedi
+
+### Sınırlar ve sonraki adımlar
+**Ne işe yarar:** Tek kayıt sınırı (veri tablolara ayrılmalı), büyük sayfa dosyası, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.
+**Senaryo:** Bir holding İvme'yi 20.000 çalışanla kullanmak istiyor. Ne değişir? → Veri tablolara ayrılır (öneri, aksiyon, geçmiş, ek), ekler nesne depolamaya (R2/S3), kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.
+**Anahtar:** tablolara ayırma, nesne depolama, SSO, PostgreSQL, yeniden yük testi
