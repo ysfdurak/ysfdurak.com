@@ -26,16 +26,19 @@ GRUPLAR = {
     "kitapcik-sunucu.json": ("Sunucu ve altyapı", "ks", ["vps", "docker", "veritabani", "cloudflare"]),
     "kitapcik-gelistirme.json": ("Geliştirme araçları", "kg", ["github", "git-komut-satiri", "powershell-windows", "powerbi"]),
     "kitapcik-mimari.json": ("Uygulama mimarisi", "km", ["mimari", "pwa-mobil", "bildirim", "kimlik", "api-http", "mcp", "yapay-zeka"]),
-    "kitapcik-kalite.json": ("Kalite, güvenlik ve tasarım", "kq", ["guvenlik", "testler", "tasarim-urun"]),
+    "kitapcik-kalite.json": ("Kalite, güvenlik ve tasarım", "kq", ["guvenlik", "testler", "tasarim-urun", "hata-defteri"]),
     "kitapcik-proje-emanet.json": ("Emanet proje dosyası", "pe", ["projeler/emanet"]),
     "kitapcik-proje-ivme.json": ("İvme proje dosyası", "pi", ["projeler/ivme"]),
     "kitapcik-proje-measure-sieve.json": ("Measure Sieve proje dosyası", "pm", ["projeler/measure-sieve"]),
 }
 ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl": "nasil", "Alternatifler": "alternatif",
-        "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar"}
+        "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar",
+        # hata defteri alanları
+        "Ne oldu": "olay", "Kök neden": "kok", "Nasıl yakalandı": "yakalama", "Düzeltme": "duzeltme", "Kural": "kural", "Koruma": "koruma"}
 ETIKET = {"nerede": "Nerede", "ne": "Ne işe yarar", "zaman": "Ne zaman", "nasil": "Nasıl", "alternatif": "Alternatifler",
-          "proje": "Senin projelerinde", "dikkat": "Dikkat"}
-SIRA = ["nerede", "ne", "zaman", "nasil", "alternatif", "proje", "dikkat"]
+          "proje": "Senin projelerinde", "dikkat": "Dikkat", "olay": "Ne oldu", "kok": "Kök neden", "yakalama": "Nasıl yakalandı",
+          "duzeltme": "Düzeltme", "kural": "Kural", "koruma": "Koruma"}
+SIRA = ["nerede", "ne", "olay", "kok", "yakalama", "duzeltme", "kural", "koruma", "zaman", "nasil", "alternatif", "proje", "dikkat"]
 
 
 def oku(ad):
@@ -90,15 +93,24 @@ def banka(dosya, ad, onek, kitapciklar):
         n = 0
         for b in bolumler:
             for k in b["konular"]:
-                eksik = [a for a in ("ne", "anahtar") if not k.get(a)]
+                hata = bool(k.get("olay"))
+                eksik = [a for a in (("olay", "kok", "kural", "anahtar") if hata else ("ne", "anahtar")) if not k.get(a)]
                 if eksik:
                     raise SystemExit(f"{kad} › {k['ad']}: eksik alan {eksik}")
                 n += 1
                 anahtar = [x.strip() for x in k["anahtar"].split(",") if x.strip()]
                 kay = [{"dosya": f"docs/ogrenme/kitapcik/{kad}.md", "alinti": k["satir"]}]
-                ip = [tek_satir(k.get("nerede") or f"{kisa} › {b['ad']}", 120), f"{kisa} › {b['ad']}", tek_satir(k["ne"], 40)]
+                ip = [tek_satir(k.get("nerede") or f"{kisa} › {b['ad']}", 120), f"{kisa} › {b['ad']}", tek_satir(k.get("ne") or k["olay"], 40)]
                 arka = "\n\n".join(f"**{ETIKET[a]}:** {k[a]}" for a in SIRA if k.get(a))
                 ozet = {"konu": k["ad"], "arka": arka, **{a: k.get(a, "") for a in SIRA}}
+                if hata:
+                    ozet["ne"] = f"{k['olay']} Kök neden: {k['kok']} Kural: {k['kural']}"
+                    ortak = {"unite": uid, "bolum": b["ad"], "anahtar": anahtar, "ipuclari": ip, "kaynak": kay}
+                    sorular.append({"id": f"{onek}-{uid}-{n:02d}", "tur": "yaz", "soru": f"{k['ad']}: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+                                    "cevap": " ".join(f"{ETIKET[a]}: {tek_satir(k[a])}" for a in ["olay", "kok", "duzeltme", "kural", "koruma"] if k.get(a)), "ozet": ozet, **ortak})
+                    sorular.append({"id": f"{onek}-{uid}-{n:02d}k", "tur": "senaryo", "soru": f"Yeni bir işte şu riske yaklaşıyorsun: {tek_satir(k['kok'], 200)} Ne yaparsın?",
+                                    "cevap": tek_satir(k["kural"]) + (" Koruma: " + tek_satir(k["koruma"]) if k.get("koruma") else ""), **ortak})
+                    continue
                 cevap = " ".join((ETIKET[a] + ": " if a != "ne" else "") + tek_satir(k[a]) for a in ["ne", "zaman", "proje", "dikkat"] if k.get(a))
                 ortak = {"unite": uid, "bolum": b["ad"], "anahtar": anahtar, "ipuclari": ip, "kaynak": kay}
                 sorular.append({"id": f"{onek}-{uid}-{n:02d}", "tur": "yaz", "soru": f"{k['ad']}: ne işe yarar, ne zaman kullanılır?",
