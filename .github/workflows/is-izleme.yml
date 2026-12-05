@@ -1,0 +1,26 @@
+# Zamanlanmış iş izleme: portföy depolarındaki zamanlanmış iş akışları duruyor mu (60 gün kuralı, kapanma, gecikme)?
+# Sorun olursa "durdu" etiketli issue açılır (GitHub e-postayla haber verir), düzelince kapanır. Ayrıntı: docs/IZLEME.md
+name: Zamanlanmış iş izleme
+
+on:
+  schedule:
+    - cron: '37 4 * * *'   # her gün 07:37 TR
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/is-izleme.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

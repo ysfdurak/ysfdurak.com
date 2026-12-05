@@ -72,7 +72,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Docker kendi iptables kurallarını yazar; ufw bunları süzmez.
 **Düzeltme:** Uygulama kapları port yayınlamıyor, yalnız Caddy 80/443 dinliyor; 80/443 `DOCKER-USER` zincirinde yalnız Cloudflare IP'lerine açık.
 **Kural:** "Güvenlik duvarında kapalı" demek yetmez; dışarıdan gerçekten deneyerek doğrula. Kaplarda `ports:` yazılmaz.
-**Koruma:** `sunucu/cloudflare-kaynak.sh`; güvenlik temeli 4. bölüm.
+**Koruma:** Haftalık tarama `compose-port` kuralı (port tüm arayüzlere açıksa YÜKSEK); `sunucu/cloudflare-kaynak.sh`.
 **Anahtar:** Docker ufw'yi atlar, ports yazma, dışarıdan dene
 
 ### Tarama boş depoyu temiz sayıyordu
@@ -101,7 +101,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Compose proje adı klasör adından türetiliyor.
 **Düzeltme:** Her compose dosyasında `name:` açıkça yazılı.
 **Kural:** Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı.
-**Koruma:** Güvenlik temeli 4. bölüm (compose: `name:` açık).
+**Koruma:** Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).
 **Anahtar:** compose name, klasör adı, tekil ad
 
 ### Yük altında kullanımdaki veritabanı bağlantısı kapanıyordu
@@ -129,6 +129,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Ne oldu:** Depoda 60 gün etkinlik olmayınca GitHub zamanlanmış iş akışlarını kapatır; sağlık kontrolü gibi işler haber vermeden durabilir. Risk izleme kurulurken fark edilip belgeye yazıldı.
 **Kök neden:** Platform kuralı bilinmiyordu.
 **Düzeltme:** Uyarı e-postası gelince iş akışı Actions'tan yeniden açılıyor (`IZLEME.md`).
+**Koruma:** `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için "⏸ Durdu" issue'su açar.
 **Kural:** "Kendiliğinden çalışan" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür.
 **Anahtar:** 60 gün, sessiz durma, son çalışmayı izle
 
@@ -136,6 +137,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nerede:** Sunucu cron ve GitHub Actions
 **Ne oldu:** Sunucudaki cron İstanbul saatiyle, GitHub Actions cron UTC ile çalışıyor; aynı "03:00" iki yerde farklı saat demek. Zamanlamalar yazılırken bu karışıklık riski belgelere not edildi.
 **Kural:** Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`).
+**Koruma:** Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).
 **Kök neden:** İki sistemin varsayılan saat dilimi farklı.
 **Anahtar:** UTC, yerel saat, yorum satırı
 
@@ -177,7 +179,8 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nerede:** İvme · tek paket kararı
 **Ne oldu:** "İki sürüm" kararı "tek paket, MCP varsayılan kapalı" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti.
 **Kök neden:** Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu.
-**Kural:** Ürün kararı değiştiğinde bir "nerelerde anlatılıyor" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu.
+**Kural:** Ürün kararı değiştiğinde bir "nerelerde anlatılıyor" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir.
+**Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.
 **Anahtar:** karar kopyaları, site projects.ts, liste çıkar
 
 ## Arayüz

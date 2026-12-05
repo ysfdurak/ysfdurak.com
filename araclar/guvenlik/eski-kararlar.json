@@ -1,0 +1,39 @@
+{
+  "_aciklama": "Değişen ürün kararlarının eski ifadeleri. Bir ifade belgede ya da sitede kalırsa tarama ve site kontrolü bulgu verir. Geçmişi anlatan satırlar (eski, önce, öncesinde, yazıyordu, kaldırıldı, …'ye kadar, →) ve CHANGELOG sayılmaz. Yeni karar değişince buraya bir satır eklenir (hata defteri: 'Yeni ürün kararı bütün belgelere yayılmadı').",
+  "kararlar": [
+    {
+      "depolar": [
+        "ivme-oneri-kaizen",
+        "ysfdurak.com"
+      ],
+      "ifade": "[≈~]\\s?600 öneri",
+      "yeni": "fotoğrafsız ≈800 öneri (3.12.2026 ölçümü)",
+      "tarih": "2026-12-03"
+    },
+    {
+      "depolar": [
+        "ivme-oneri-kaizen"
+      ],
+      "ifade": "(süreç|yapay zek[âa]|MCP)[^.]{0,60}iki (ayrı )?(sürüm|paket)|iki (ayrı )?(sürüm|paket)[^.]{0,60}(MCP|yapay zek[âa]|süreç)",
+      "yeni": "tek paket; MCP ayarla açılır, kurumda varsayılan kapalı",
+      "tarih": "2026-12-04"
+    },
+    {
+      "depolar": [
+        "ysfdurak.com"
+      ],
+      "dosya": "src/data/projects\\.ts",
+      "ifade": "(süreç|yapay zek[âa]|MCP)[^.]{0,60}iki (ayrı )?(sürüm|paket)|iki (ayrı )?(sürüm|paket)[^.]{0,60}(MCP|yapay zek[âa]|süreç)",
+      "yeni": "İvme tek paket",
+      "tarih": "2026-12-04"
+    },
+    {
+      "depolar": [
+        "emanet"
+      ],
+      "ifade": "%93\\s*/\\s*%80",
+      "yeni": "ölçülen model başarısı (HAKIMIYET.md tablosu)",
+      "tarih": "2026-12-04"
+    }
+  ]
+}

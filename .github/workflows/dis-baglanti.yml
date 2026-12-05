@@ -6,7 +6,7 @@ on:
   pull_request:
     paths: ['src/**', 'public/**', 'astro.config.mjs', 'scripts/dis-baglanti-kontrolu.mjs']
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '17 6 * * 1'   # Pazartesi 09:17 TR
   workflow_dispatch:
 permissions:
   contents: read
