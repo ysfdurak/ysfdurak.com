@@ -1,0 +1,90 @@
+# Git ve komut satırı kitapçığı
+
+Kodun yolculuğu: bilgisayarda (ya da Claude'un çalışma alanında) değişiklik → `git commit` → dal olarak GitHub'a `git push` → PR → kontroller → birleştirme → yayın. Bu kitapçık o yolculuktaki komutları ve paket yöneticilerini anlatır.
+
+## Git
+
+### clone, pull, status
+**Nerede:** Terminal: `git clone <adres>`, `git pull`, `git status`
+**Ne işe yarar:** clone depoyu ilk kez indirir; pull uzak depodaki yenilikleri çeker; status hangi dosyaların değiştiğini ve hangi dalda olduğunu gösterir.
+**Senin projelerinde:** VPS'te her güncellemenin ilk adımı `cd ~/ysfdurak.com && git pull`. Kurulum betikleri proje deposu yoksa clone, varsa pull yapıyor.
+**Anahtar:** clone, pull, status
+
+### Dal açma: git switch -c
+**Nerede:** `git switch -c dal-adi` (eski yazımı `git checkout -b`)
+**Ne işe yarar:** Yeni dal açıp ona geçer. main'e dokunmadan çalışmanın yolu.
+**Senin projelerinde:** Claude her iş için ayrı dal açıyor (ör. `ogrenme-soru-bankasi`); İvme laboratuvarında `git switch -c lab/bozarak-ogren`.
+**Anahtar:** switch -c, dal, main'e dokunmadan
+
+### add, commit, push
+**Nerede:** `git add <dosya>`, `git commit -m "mesaj"`, `git push -u origin dal-adi`
+**Ne işe yarar:** add değişikliği bir sonraki commit'e alır; commit kaydı ve mesajı oluşturur; push dalı GitHub'a gönderir (`-u` dalı uzaktakine bağlar).
+**Senin projelerinde:** Commit mesajları ne değiştiğini ve neden değiştiğini anlatıyor (ör. "Belgeler: model başarısı sayıları bugünkü ölçümle eşitlendi"). Dal koruması yüzünden main'e doğrudan push yok.
+**Anahtar:** add, commit, push, -u
+
+### Geri alma: checkout --, restore, revert
+**Nerede:** `git checkout -- dosya` (ya da `git restore dosya`), `git checkout -- .`, `git revert <commit>`
+**Ne işe yarar:** Commit edilmemiş değişikliği son commit'e döndürür. revert commit edilmiş bir değişikliği yeni bir ters commit'le geri alır, geçmişi silmez.
+**Senin projelerinde:** Bozarak öğren laboratuvarlarında her bozma `git checkout -- lib/model.ts` gibi geri alınıyor.
+**Dikkat:** `git checkout -- .` commit edilmemiş bütün değişiklikleri siler.
+**Senaryo:** main'e birleşen bir PR canlıda hata yaptı. Geçmişi silmeden nasıl geri alırsın? → GitHub'daki PR sayfasında Revert düğmesi ya da git revert <birleştirme commit'i> ile ters değişiklik içeren yeni PR açıp birleştirirsin. Workers projesinde hızlı çözüm ayrıca Cloudflare'de rollback.
+**Anahtar:** checkout --, restore, revert, geçmişi silmez
+
+### log, diff, tag
+**Nerede:** `git log --oneline -5`, `git diff`, `git tag v1.0.3 && git push origin v1.0.3`
+**Ne işe yarar:** log geçmişi, diff farkları gösterir. tag bir commit'e sürüm etiketi koyar; etiket push edilince Sürüm paketi iş akışı Release üretir.
+**Senin projelerinde:** İvme'de sürüm etiketi Release'i tetikliyor; Claude'un oturumundan etiket gönderilemediği için sürüm Actions → Sürüm paketi → Run workflow ile de çıkarılabiliyor.
+**Anahtar:** log, diff, tag, Release
+
+### .gitignore ve .env
+**Nerede:** Deponun kökü
+**Ne işe yarar:** `.gitignore` depoya girmeyecek dosyaları listeler. `.env` ayar ve gizli değer dosyasıdır; asla depoya girmez.
+**Senin projelerinde:** Her depoda `.env`, `.env.*`, `node_modules/`, veri ve yedek klasörleri `.gitignore`'da; kurum kurulumu için her değişkeni açıklayan `.env.ornek` var.
+**Anahtar:** .gitignore, .env, .env.ornek
+
+## Paket yöneticileri
+
+### npm ci, npm install, npx
+**Nerede:** Node projesinin klasörü
+**Ne işe yarar:** `npm install` bağımlılıkları kurar ve kilit dosyasını güncelleyebilir. `npm ci` kilit dosyasındaki sürümleri birebir kurar, uyuşmazlıkta hata verir; CI'da kullanılır. `npx <araç>` kurulu olmayan bir aracı bir kez çalıştırır (`npx wrangler`).
+**Senin projelerinde:** ysfdurak.com'un Site kontrolü `npm ci` ile başlıyor; Measure Sieve testleri `mcp` klasöründe `npm ci && npm test`.
+**Senaryo:** Bilgisayarında çalışan proje CI'da "lockfile ile uyuşmuyor" hatası veriyor. Neden? → Sen npm install ile package.json'u değiştirdin ama package-lock.json'u göndermedin; CI npm ci ile kilit dosyasına birebir uyduğu için duruyor. Kilit dosyasını da commit etmek gerekir.
+**Anahtar:** npm ci, kilit dosyası|lockfile, npx, birebir
+
+### pnpm ve corepack
+**Nerede:** `corepack enable`, `pnpm install --frozen-lockfile`
+**Ne işe yarar:** pnpm npm'e benzer ama paketleri ortak depoda tutup bağlar, daha hızlı ve az yer kaplar. corepack, package.json'da yazan pnpm sürümünü etkinleştirir. `--frozen-lockfile` kilit dosyasına birebir uyar.
+**Senin projelerinde:** İvme pnpm kullanıyor; Dockerfile'da da `corepack enable` var.
+**Anahtar:** pnpm, corepack, frozen-lockfile
+
+### pip, requirements.txt ve özetler
+**Nerede:** `pip install --require-hashes -r requirements.txt`; `pip-compile --generate-hashes requirements.in`
+**Ne işe yarar:** Python paket yöneticisi. requirements.in doğrudan bağımlılıkları, requirements.txt alt bağımlılıklar dahil sürüm ve özetleri tutar. `--require-hashes` özeti tutmayan paketi reddeder.
+**Senin projelerinde:** Emanet, Nabız Analiz ve Python şablonu böyle; CI'da ayrıca `pip-audit`.
+**Anahtar:** requirements.in, require-hashes, pip-audit
+
+### python -m ve sanal ortam
+**Nerede:** `python -m pytest -q`, `python -m venv .venv`
+**Ne işe yarar:** `-m` modülü doğru Python ortamı içinden çalıştırır. Sanal ortam (venv) projenin paketlerini sistemden ayırır.
+**Senin projelerinde:** Emanet CI'ı `python -m pytest -q`; yerel kurulum `python -m emanet.yerel`.
+**Anahtar:** -m, venv, pytest
+
+## Terminal araçları
+
+### curl: indir ve sorgula
+**Nerede:** `curl -fsSL <adres> -o dosya`; `curl -I <adres>`
+**Ne işe yarar:** Adrese istek atar. `-f` hata kodunda boş dosya yerine hata döndürür, `-sS` sessiz ama hatayı gösterir, `-L` yönlendirmeyi izler, `-o` dosyaya yazar, `-I` yalnız başlıkları getirir.
+**Senin projelerinde:** VPS kurulum betikleri curl ile indirilip less ile okunuyor; yayından sonra `curl -I https://<proje>.ysfdurak.com` ile CSP ve HSTS başlıkları kontrol edilebilir.
+**Anahtar:** -fsSL, -o, -I, başlık
+
+### grep, less, tail
+**Nerede:** Linux ya da Git Bash
+**Ne işe yarar:** grep metin arar (`grep -rn "kelime" klasör`), less dosyayı sayfa sayfa okutur (q ile çık), tail son satırları gösterir (`tail -f` canlı izler).
+**Senin projelerinde:** Yedek günlüğü: `tail -50 /var/log/ysf-yedek.log`.
+**Anahtar:** grep, less, tail -f
+
+### bash betiği: set -euo pipefail
+**Nerede:** `.sh` dosyalarının başı
+**Ne işe yarar:** `-e` bir komut başarısız olunca durur, `-u` tanımsız değişkende hata verir, `-o pipefail` borudaki herhangi bir hatayı yakalar.
+**Senin projelerinde:** Kurulum betikleri böyle başlıyor. İvme'nin `test.sh`'i bir birim testi düşünce duruyor; bu yüzden tek bir entegrasyon testini ayrıca çalıştırırsan eski derlemeyi sınayabilir.
+**Anahtar:** set -e, pipefail, durur

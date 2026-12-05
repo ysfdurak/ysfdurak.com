@@ -14,12 +14,14 @@ import sys
 H = Path(sys.argv[1]).resolve()
 CIKTI = Path(sys.argv[2]).resolve()
 CIKTI.mkdir(parents=True, exist_ok=True)
+# Kitaptaki sıra: önce ortak konular, sonra projeler. Yeni proje en alta bir satır olarak eklenir.
+# (ünite adı, kaynak bağlantıları için depo, [soru bankaları])
 BANKALAR = [
-    ("proje-emanet", "Proje · Emanet + Usta", "emanet", H / "emanet/docs/ogrenme/sorular.json"),
-    ("proje-ivme", "Proje · İvme", "ivme-oneri-kaizen", H / "ivme-oneri-kaizen/docs/ogrenme/sorular.json"),
-    ("proje-measure-sieve", "Proje · Measure Sieve", "measure-sieve", H / "measure-sieve/docs/ogrenme/sorular.json"),
-    ("proje-altyapi", "Proje · Ortak altyapı", "ysfdurak.com", H / "ysfdurak.com/docs/ogrenme/altyapi.json"),
-    ("proje-araclar", "Proje · Araç ve komut defteri", "ysfdurak.com", H / "ysfdurak.com/docs/ogrenme/araclar.json"),
+    ("Ortak altyapı", "ysfdurak.com", [H / "ysfdurak.com/docs/ogrenme/kitapcik-altyapi.json", H / "ysfdurak.com/docs/ogrenme/altyapi.json"]),
+    ("Araç ve komut defteri", "ysfdurak.com", [H / "ysfdurak.com/docs/ogrenme/kitapcik-araclar.json", H / "ysfdurak.com/docs/ogrenme/araclar.json"]),
+    ("Emanet + Usta", "emanet", [H / "emanet/docs/ogrenme/sorular.json"]),
+    ("İvme", "ivme-oneri-kaizen", [H / "ivme-oneri-kaizen/docs/ogrenme/sorular.json"]),
+    ("Measure Sieve", "measure-sieve", [H / "measure-sieve/docs/ogrenme/sorular.json"]),
 ]
 TUR = {"yaz": "Kendi cümlenle", "bosluk": "Boşluk", "bozarak": "Bozarak öğren", "senaryo": "Senaryo", "mulakatci": "Mülakatçı"}
 
@@ -54,40 +56,52 @@ def kisa(t, n=220):
 
 projeler_uniteler = []
 toplam = 0
-for kid, baslik, depo, yol in BANKALAR:
-    b = json.loads(yol.read_text(encoding="utf-8"))
-    rnd = random.Random(kid)
-    ad_unite = {u["id"]: u["ad"] for u in b["uniteler"]}
-    tum_kisa = [(s["unite"], kisa(s["cevap"])) for s in b["sorular"] if s["tur"] != "bosluk"]
+for baslik, depo, yollar in BANKALAR:
     sorular, bosluklar, ozet = [], [], []
-    for u in b["uniteler"]:
-        qs = [s for s in b["sorular"] if s["unite"] == u["id"]]
-        if not qs:
-            continue
-        maddeler = []
-        for s in qs:
-            kay = " · ".join(kaynak_md(k, depo) for k in s["kaynak"])
-            if s["tur"] == "bosluk":
-                sec = list(s["secenekler"]); dogru = sec.index(s["cevap"])
-                bosluklar.append({"cumle": s["soru"].replace("___", "____"), "cevap": s["cevap"], "celdiriciler": [x for x in sec if x != s["cevap"]][:2]})
-            else:
-                dogru_m = kisa(s["cevap"])
-                ayni = [t for (uid, t) in tum_kisa if uid == u["id"] and t != dogru_m]
-                diger = [t for (uid, t) in tum_kisa if uid != u["id"] and t != dogru_m]
-                rnd.shuffle(ayni); rnd.shuffle(diger)
-                sec = [dogru_m] + (ayni + diger)[:3]
-                rnd.shuffle(sec); dogru = sec.index(dogru_m)
-            sorular.append({"id": s["id"], "konu": f"{u['ad']} · {TUR[s['tur']]}", "soru": s["soru"], "secenekler": sec, "dogru": dogru,
-                            "aciklama": f"{s['cevap']} **Kaynak:** {kay}", "hatirla": s["anahtar"], "ipuclari": s["ipuclari"]})
-            maddeler.append(f"**{s['soru']}** {kisa(s['cevap'], 260)} ({kay})")
-        ozet.append({"baslik": u["ad"], "maddeler": maddeler})
-    un = {"no": len(projeler_uniteler) + 1, "baslik": baslik.replace("Proje · ", ""), "ozet": ozet, "sorular": sorular}
+    bankalar = [json.loads(y.read_text(encoding="utf-8")) for y in yollar]
+    kitapcikli = any(any("ozet" in s for s in b["sorular"]) for b in bankalar)
+    tum_kisa = [(s["unite"], kisa(s["cevap"])) for b in bankalar for s in b["sorular"] if s["tur"] != "bosluk"]
+    rnd = random.Random(baslik)
+    for b in bankalar:
+        kitapcik = any("ozet" in s for s in b["sorular"])
+        for u in b["uniteler"]:
+            qs = [s for s in b["sorular"] if s["unite"] == u["id"]]
+            if not qs:
+                continue
+            if kitapcik:
+                ozet.append({"baslik": f"{u['ad']} · Genel bakış", "maddeler": [u.get("giris", "")]})
+                for bolum in dict.fromkeys(s["bolum"] for s in qs):
+                    md_ = []
+                    for s in qs:
+                        if s["bolum"] == bolum and "ozet" in s:
+                            o = s["ozet"]
+                            md_.append(f"**{o['konu']}**" + (f" ({o['nerede']})" if o["nerede"] else "") + f": {o['ne']} *Senin projelerinde:* {o['proje']}" + (f" *Dikkat:* {o['dikkat']}" if o["dikkat"] else ""))
+                    ozet.append({"baslik": f"{u['ad']} · {bolum}", "maddeler": md_})
+            elif not kitapcikli:
+                ozet.append({"baslik": u["ad"], "maddeler": [f"**{s['soru']}** {kisa(s['cevap'], 260)}" for s in qs]})
+            for s in qs:
+                kay = " · ".join(kaynak_md(k, depo) for k in s["kaynak"])
+                if s["tur"] == "bosluk":
+                    sec = list(s["secenekler"]); dogru = sec.index(s["cevap"])
+                    bosluklar.append({"cumle": s["soru"].replace("___", "____"), "cevap": s["cevap"], "celdiriciler": [x for x in sec if x != s["cevap"]][:2]})
+                else:
+                    dogru_m = kisa(s["cevap"])
+                    ayni = [t for (uid, t) in tum_kisa if uid == u["id"] and t != dogru_m]
+                    diger = [t for (uid, t) in tum_kisa if uid != u["id"] and t != dogru_m]
+                    rnd.shuffle(ayni); rnd.shuffle(diger)
+                    sec = [dogru_m] + (ayni + diger)[:3]
+                    rnd.shuffle(sec); dogru = sec.index(dogru_m)
+                konu = f"{u['ad']} › {s['bolum']}" if kitapcik else u["ad"]
+                sorular.append({"id": s["id"], "konu": f"{konu} · {TUR[s['tur']]}", "soru": s["soru"], "secenekler": sec, "dogru": dogru,
+                                "aciklama": f"{s['cevap']} **Kaynak:** {kay}", "hatirla": s["anahtar"], "ipuclari": s["ipuclari"]})
+    un = {"no": len(projeler_uniteler) + 1, "baslik": baslik, "ozet": ozet, "sorular": sorular}
     if bosluklar:
         un["oyun"] = {"bosluklar": bosluklar}
     projeler_uniteler.append(un)
     toplam += len(sorular)
-    print(un["baslik"], len(sorular))
-kitap = {"id": "projeler", "baslik": "Projeler", "altbaslik": f"{len(projeler_uniteler)} proje · {toplam} soru · hâkimiyet",
-         "kaynak": "Hâkimiyet Atölyesi soru bankaları (her deponun docs/ogrenme klasörü). Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = yeni ünite.",
+    print(baslik, len(sorular), "soru,", len(ozet), "özet bölümü")
+ortak = 2
+kitap = {"id": "projeler", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
+         "kaynak": "Hâkimiyet Atölyesi: ilk iki ünite ortak konular (Cloudflare, GitHub, VPS, PowerShell ve Windows, Power BI dosyaları, Git ve komut satırı kitapçıkları), sonrakiler projeler. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
          "surum": "2026-12-05", "uniteler": projeler_uniteler}
 (CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False) + "\n", encoding="utf-8")

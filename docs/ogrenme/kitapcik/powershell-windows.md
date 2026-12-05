@@ -1,0 +1,137 @@
+# PowerShell ve Windows kitapçığı
+
+Windows'ta komut satırı işleri için PowerShell kullanılıyor: dosya doğrulama, sunucuya bağlanma, Power BI Desktop'a bağlanan köprü, zamanlanmış testler. Windows'ta iki PowerShell var: **Windows PowerShell 5.1** (Windows'la gelir, `powershell.exe`) ve **PowerShell 7** (ayrı kurulur, `pwsh.exe`). Measure Sieve köprüsü Windows'ta 5.1'i, Linux'taki testlerde `pwsh`'u çağırıyor.
+
+Bu kitapçıkta PowerShell'in kendisi, Windows'ta yapılan testler (Excel, SQL Server) ve projelerdeki betikler var. Power BI'ın iç yapısı ayrı kitapçıkta.
+
+## PowerShell'in temeli
+
+### Komut adı: Fiil-Ad (cmdlet) ve yardım
+**Nerede:** PowerShell penceresi
+**Ne işe yarar:** PowerShell komutları `Fiil-Ad` biçimindedir: `Get-Process` (süreçleri getir), `Get-FileHash` (dosya özetini al), `Select-String` (metin ara). `Get-Help <komut> -Examples` örnekleri, `Get-Command *hash*` adında "hash" geçen komutları listeler.
+**Senin projelerinde:** `Get-Process -Name PBIDesktop` (Measure Sieve köprüsü), `Get-FileHash` (İvme kurulum kitini doğrulama), `Select-String` (SHA256SUMS içinde satır bulma).
+**Senaryo:** Bir komutun adını hatırlamıyorsun, yalnız "dosyanın özetini alacaktım" biliyorsun. Nasıl bulursun? → Get-Command *hash* yazarsın; Get-FileHash çıkar. Sonra Get-Help Get-FileHash -Examples ile kullanımına bakarsın.
+**Anahtar:** Fiil-Ad|cmdlet, Get-Help, Get-Command, Examples
+
+### Boru hattı (|) nesne taşır
+**Nerede:** `Get-Process | Where-Object CPU -gt 100 | Select-Object Name, CPU`
+**Ne işe yarar:** Linux'ta boru metin taşır; PowerShell'de nesne taşır. Bir komutun çıktısındaki alanlara adıyla ulaşılır: `Where-Object` süzer, `Select-Object` alan seçer, `Sort-Object` sıralar, `Measure-Object` sayar.
+**Senin projelerinde:** `(Get-FileHash .\dosya.zip).Hash.ToLower()`: Get-FileHash bir nesne döndürür, `.Hash` alanı alınır, küçük harfe çevrilir (SHA256SUMS küçük harf yazar).
+**Anahtar:** nesne, Where-Object, Select-Object, .Hash
+
+### Değişkenler, ortam değişkenleri ve tırnaklar
+**Nerede:** `$ad = 'değer'`, `$env:AD`
+**Ne işe yarar:** Değişkenler `$` ile başlar. Ortam değişkenleri `$env:` ile okunur ve o oturum için yazılır (`$env:MEASURE_SIEVE_PWSH = 'pwsh'`). Çift tırnak içinde değişken açılır (`"Port: $port"`), tek tırnakta açılmaz. Boşluklu yol tırnak ister: `& "C:\Program Files\...\x.exe"`.
+**Senin projelerinde:** Measure Sieve testleri `MEASURE_SIEVE_PWSH`, `MEASURE_SIEVE_ADOMD`, `MEASURE_SIEVE_TOM` ortam değişkenleriyle hangi PowerShell'in ve hangi DLL'in kullanılacağını seçiyor.
+**Anahtar:** $env, tek tırnak|çift tırnak, &, ortam değişkeni
+
+### Betik çalıştırma: ExecutionPolicy ve .\
+**Nerede:** `.\betik.ps1`; `powershell -ExecutionPolicy Bypass -File betik.ps1`
+**Ne işe yarar:** Windows varsayılan olarak indirilen .ps1 betiklerini çalıştırmayabilir. `-ExecutionPolicy Bypass` yalnız o çağrı için bu kısıtı aşar, sistem ayarını değiştirmez. Bulunduğun klasördeki betik `.\` ile çağrılır.
+**Senin projelerinde:** Measure Sieve'in Desktop testi: `powershell -ExecutionPolicy Bypass -File tools\desktop-e2e-kur.ps1 -Simdi`. Node tarafı köprüyü `-NoProfile -NonInteractive -ExecutionPolicy Bypass -File` ile çağırıyor.
+**Dikkat:** `Set-ExecutionPolicy Unrestricted` ile sistemi kalıcı açma; tek çağrı için Bypass yeter.
+**Anahtar:** ExecutionPolicy, Bypass, .\, -File
+
+### param ve parametreler
+**Nerede:** Betiğin ilk satırı: `param([Parameter(Mandatory = $true)][string]$InFile)`
+**Ne işe yarar:** Betiğin dışarıdan alacağı değerleri tanımlar; `-InFile x.json` gibi verilir. `Mandatory` verilmezse PowerShell sorar ya da hata verir. `[switch]$Simdi` gibi açma-kapama bayrakları değer almaz.
+**Senin projelerinde:** `desktop.ps1 -InFile ... -OutFile ...`; `desktop-e2e-kur.ps1 -Simdi` / `-Kaldir`.
+**Anahtar:** param, Mandatory, switch
+
+### Hata yönetimi: $ErrorActionPreference ve try/catch
+**Nerede:** `$ErrorActionPreference = 'Stop'`; `try { ... } catch { ... }`
+**Ne işe yarar:** PowerShell birçok hatada uyarı yazıp devam eder. 'Stop' her hatayı durdurucu yapar; try/catch ile yakalanır. Böylece yarım sonuç "başarılı" gibi dönmez.
+**Senin projelerinde:** Measure Sieve köprüleri hatayı yakalayıp çıktı JSON'una `"ok": false` olarak yazıyor; Node tarafı bunu okuyup kullanıcıya açık mesaj veriyor.
+**Anahtar:** Stop, try, catch, ok: false
+
+### Karakter kodlaması: UTF-8 ve Türkçe harfler
+**Nerede:** `[System.IO.File]::ReadAllText($yol, $utf8)`; `New-Object System.Text.UTF8Encoding($false)`
+**Ne işe yarar:** Windows PowerShell 5.1'in konsolu UTF-8 değildir; ş, ğ, İ gibi harfler konsoldan geçerken bozulabilir. Dosyaya açıkça UTF-8 (BOM'suz) yazıp okumak bunu önler.
+**Senin projelerinde:** Measure Sieve köprüsü veriyi konsol yerine geçici UTF-8 dosyalarla taşıyor (`-InFile`, `-OutFile`). Excel'e alınan `.bas` makro dosyaları ise Windows-1254 kodlamasında olmalı.
+**Senaryo:** Türkçe measure adları Node tarafına "?" olarak geliyor. Nedeni ve çözümü? → Veri 5.1 konsolu üzerinden taşınıyor ve konsol UTF-8 değil. Çözüm veriyi UTF-8 dosyayla taşımak; Measure Sieve'de -InFile/-OutFile bu yüzden var.
+**Anahtar:** UTF-8, 5.1, konsol, BOM, 1254
+
+### .NET kütüphanesi (DLL) yükleme
+**Nerede:** `Add-Type -Path x.dll` ya da `[System.Reflection.Assembly]::LoadFrom($yol)`
+**Ne işe yarar:** PowerShell .NET üzerinde çalıştığı için herhangi bir .NET kütüphanesini yükleyip sınıflarını kullanabilir.
+**Senin projelerinde:** Measure Sieve köprüsü, çalışan Power BI Desktop'ın klasöründeki `Microsoft.PowerBI.AdomdClient.dll`'i (sorgu için) ya da `Microsoft.PowerBI.Tabular.dll`'i (model nesneleri için) yüklüyor; ayrıca bir şey kurmak gerekmiyor.
+**Anahtar:** DLL, LoadFrom|Add-Type, AdomdClient, .NET
+
+## Sık kullanılan komutlar
+
+### Get-FileHash ve Select-String: dosya doğrulama
+**Nerede:** `(Get-FileHash .\ivme-1.0.2-kurulum-kiti.zip -Algorithm SHA256).Hash.ToLower()` ve `Select-String "kurulum-kiti" .\SHA256SUMS.txt`
+**Ne işe yarar:** Dosyanın SHA-256 özetini hesaplar ve Release'teki listeyle karşılaştırırsın. Tek bayt değişse özet tamamen değişir.
+**Senin projelerinde:** İvme Ders 4 "Kendin dene B": 3.12.2026'da çalıştırıldı, sonuç OK.
+**Anahtar:** Get-FileHash, SHA256, Select-String, ToLower
+
+### Get-Process, Stop-Process
+**Nerede:** `Get-Process -Name PBIDesktop`, `Stop-Process -Name EXCEL`
+**Ne işe yarar:** Çalışan programları listeler ya da kapatır. `.Path` alanı programın kurulu olduğu yeri verir.
+**Senin projelerinde:** Measure Sieve köprüsü Desktop'ın yolunu bu yolla buluyor. 28 Kasım testinde takılı kalan bir Power BI penceresi oldu; böyle bir durumda Stop-Process kapatır (kaydedilmemiş iş kaybolur).
+**Anahtar:** Get-Process, Stop-Process, .Path
+
+### Test-NetConnection ve ssh
+**Nerede:** `Test-NetConnection <ip> -Port 22`; `ssh ysf`
+**Ne işe yarar:** Bir sunucunun belirli portuna ulaşılıp ulaşılamadığını söyler. Windows 10/11'de `ssh` komutu yerleşik gelir (OpenSSH istemcisi); anahtarlar `C:\Users\<ad>\.ssh\` klasöründe durur.
+**Senin projelerinde:** VPS'e PowerShell'den `ssh ysf` ile bağlanıyorsun; sunucu README'si de giriş komutunu PowerShell bloğunda veriyor.
+**Senaryo:** ssh ysf zaman aşımına uğruyor. Sunucu mu kapalı, ağ mı? İlk komut? → Test-NetConnection <sunucu IP> -Port 22. TcpTestSucceeded False ise ağ ya da güvenlik duvarı; True ise sorun anahtarda veya kullanıcıda. Erişim yoksa Contabo konsolundan girilir.
+**Anahtar:** Test-NetConnection, Port 22, OpenSSH, .ssh
+
+### Dosya işleri: Copy-Item, Remove-Item, Expand-Archive
+**Nerede:** `Expand-Archive .\paket.zip -DestinationPath .\paket`
+**Ne işe yarar:** Kopyalama, silme, zip açma. Kısaltmalar da çalışır: `cp`, `rm`, `ls`, `cd`.
+**Senin projelerinde:** Kesit Power BI çalışma paketi (`anadolu-market-calisma.zip`) ya da kurulum kiti açılırken.
+**Dikkat:** `Remove-Item -Recurse -Force` geri dönüşüm kutusuna gitmez.
+**Anahtar:** Expand-Archive, Remove-Item, Recurse
+
+### Invoke-RestMethod ve Invoke-WebRequest
+**Nerede:** `Invoke-RestMethod https://emanet.ysfdurak.com/healthz`
+**Ne işe yarar:** Bir adrese istek atar. RestMethod JSON cevabı nesneye çevirir; WebRequest durum kodunu ve başlıkları da verir (`.StatusCode`, `.Headers`).
+**Senin projelerinde:** Yayından sonra sağlık adresini ve güvenlik başlıklarını (CSP, HSTS) elle kontrol etmek için.
+**Anahtar:** Invoke-RestMethod, StatusCode, Headers, healthz
+
+### winget ile program kurma
+**Nerede:** `winget install Microsoft.PowerShell`, `winget install Git.Git`
+**Ne işe yarar:** Windows'un paket yöneticisi; program sitesine gitmeden kurar ve günceller (`winget upgrade --all`).
+**Senin projelerinde:** PowerShell 7 (`pwsh`), Git (Git Bash ile) ve Node.js gibi test araçlarını kurmanın en kısa yolu; Measure Sieve Desktop testi Node.js 20 ve üstü istiyor.
+**Anahtar:** winget, install, upgrade
+
+### Zamanlanmış görev (Task Scheduler)
+**Nerede:** `Register-ScheduledTask`; Görev Zamanlayıcı
+**Ne işe yarar:** Bir betiği belirli zamanda ya da oturum açılışında çalıştırır.
+**Senin projelerinde:** Measure Sieve'in `desktop-e2e-kur.ps1` betiği Desktop testini oturum açıldıktan 2 dakika sonra bir kez çalışacak görev olarak kurar, sonunda raporu açar ve görevi siler.
+**Anahtar:** Register-ScheduledTask, oturum açılışı, kendini siler
+
+## Windows'ta testler
+
+### Git Bash ne zaman gerekir
+**Nerede:** Başlat → Git Bash (Git ile gelir)
+**Ne işe yarar:** Windows'ta Linux komutlarını (`bash`, `sha256sum`, `grep`) çalıştırır. Depolardaki `.sh` betikleri bash ister.
+**Senin projelerinde:** İvme laboratuvarında `bash scripts/test.sh` Git Bash ile çalıştırılıyor.
+**Anahtar:** Git Bash, .sh, bash
+
+### .cmd ve .bat dosyaları
+**Nerede:** Çift tıkla ya da komut isteminde adını yaz
+**Ne işe yarar:** Eski Windows komut istemi (cmd.exe) betikleri; kurulum kısayolları için pratik.
+**Senin projelerinde:** Destek Merkezi'nin `AgaAc.cmd` betiği (bir Windows bilgisayarda denenecekler listende) ve Otopano'nun `Kur.cmd`'si.
+**Anahtar:** cmd, .bat, çift tıkla
+
+### Excel makroları: .xlsm, Alt+F11, .bas
+**Nerede:** Excel → Alt+F11 (VBA düzenleyicisi) → Dosya → Dosya Al
+**Ne işe yarar:** Makro içeren kitap .xlsm olarak kaydedilir (.xlsx makro saklamaz). `.bas` dosyası bir VBA modülüdür; Dosya Al ile içeri alınır.
+**Senin projelerinde:** Kesit Excel'in makro atölyesi ve Otopano (`Otopano.bas` → `Otopano_Kur`). Bütçe sapma projesinin Excel VBA sürümü.
+**Senaryo:** Kesit'ten indirdiğin .bas makrosundaki Türkçe harfler Excel'de bozuk. Nedeni? → .bas dosyası Windows-1254 kodlamasında değil. VBA düzenleyicisi .bas'ı sistemin eski kod sayfasıyla okur.
+**Anahtar:** .xlsm, Alt+F11, Dosya Al, .bas
+
+### Excel'de .Formula ve .FormulaLocal
+**Nerede:** VBA: `Range("A1").Formula = "=IF(B1>0,1,0)"`
+**Ne işe yarar:** `.Formula` İngilizce işlev adı ve virgül ister; `.FormulaLocal` Excel'in görüntü diline göre yazar (Türkçe Excel'de `=EĞER(B1>0;1;0)`).
+**Senin projelerinde:** İngilizce menülü Excel'de `FormulaLocal = "=EĞER(...)"` #NAME? verdi: belirleyici olan Office görüntü dili, bölge ayarı değil. 191 Türkçe işlev adı, Office Türkçe dil paketi kurulup Excel geçici olarak Türkçe yapılarak doğrulandı (27 Kasım).
+**Anahtar:** .Formula, .FormulaLocal, görüntü dili, #NAME?
+
+### SQL Server: SSMS ve sqlcmd
+**Nerede:** SQL Server Management Studio; komut satırında `sqlcmd -S . -E -i dosya.sql`
+**Ne işe yarar:** SSMS SQL Server'ın arayüzü; sqlcmd aynı işi komut satırından yapar (`-S .` yerel sunucu, `-E` Windows oturumuyla giriş, `-i` dosyadan çalıştır, `-Q` tek sorgu).
+**Senin projelerinde:** 28 Kasım'da Kesit SQL'in Anadolu Market paketi yerel SQL Server 2019'da (`kesit_test` veritabanı, Turkish_CI_AS harmanlaması) kurulup satır sayıları ve kontrol toplamları doğrulandı; veritabanı sonra silindi. İşte SQL erişimin olmadığı için gerçek şirket sorguları yerine bu yol kullanılıyor.
+**Anahtar:** SSMS, sqlcmd, -S, Turkish_CI_AS
