@@ -13,8 +13,8 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 KLASOR = KOK / "docs/ogrenme/kitapcik"
 GRUPLAR = {
-    "kitapcik-altyapi.json": ("Ortak altyapı kitapçıkları", "kb", ["cloudflare", "github", "vps"]),
-    "kitapcik-araclar.json": ("Araç ve komut kitapçıkları", "kk", ["powershell-windows", "powerbi", "git-komut-satiri"]),
+    "kitapcik-altyapi.json": ("Ortak altyapı kitapçıkları", "kb", ["cloudflare", "github", "vps", "guvenlik", "testler"]),
+    "kitapcik-araclar.json": ("Araç ve komut kitapçıkları", "kk", ["powershell-windows", "powerbi", "git-komut-satiri", "api-http", "mcp"]),
 }
 ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar"}
 

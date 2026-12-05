@@ -19,6 +19,16 @@
       "id": "vps",
       "ad": "VPS",
       "giris": "VPS (sanal sunucu) sürekli çalışması, kalıcı veri tutması ya da giriş gerektirmesi gereken projelerin evi: Pusula, Destek Merkezi, Diyalog, Emanet, Arıza Defteri, Nabız (ve Nabız Analiz), Kalkan, Zimmet, Termin, ölçüm servisi. Sunucu: Contabo Cloud VPS, Ubuntu 26.04 LTS, Almanya.\n\nKatmanlar dıştan içe: **Cloudflare** (DNS, kalkan) → **güvenlik duvarı** (yalnız 22, 80, 443) → **Caddy** (tek giriş kapısı, HTTPS) → **Docker konteynerleri** (her proje ayrı) → **PostgreSQL** (iç ağda) ve **SQLite** dosyaları → **gece yedeği** (R2'ye şifreli). Belgeler: `sunucu/README.md`, `docs/GUVENLIK_TEMELI.md` 3-4, `docs/IZLEME.md`."
+    },
+    {
+      "id": "guvenlik",
+      "ad": "Güvenlik",
+      "giris": "Her projede baştan uygulanan güvenlik temeli: neye karşı, nasıl, senin projende nerede. Ana kaynak ysfdurak.com `docs/GUVENLIK_TEMELI.md`; her pazartesi aynı kurallarla tarama yapılıyor (`araclar/guvenlik/tara.py`)."
+    },
+    {
+      "id": "testler",
+      "ad": "Testler",
+      "giris": "Bir projenin çalıştığını nereden biliyorsun? Birim testleri kodu, duman testi kurulumu, Playwright ekranları, yük testi kapasiteyi, istemci performansı hızı, sağlık kontrolü canlıyı denetler. Her biri farklı bir soruya cevap verir. Kaynaklar: ysfdurak.com `.github/workflows/`, `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, proje depolarının `tests/` klasörleri ve proje rehberleri."
     }
   ],
   "sorular": [
@@ -2676,6 +2686,865 @@
         "ne": "Sunucuyu yeniden başlatma, konsol (VNC) ile SSH çalışmıyorken giriş, yeniden kurulum, anlık görüntü ve faturalama.",
         "proje": "SSH ile giremediğin bir durumda (ör. güvenlik duvarı hatası) panelin konsolundan girip düzeltirsin.",
         "dikkat": "\"Reinstall\" sunucudaki her şeyi siler; yedeğin R2'de olduğunu ve iki şifrenin elinde olduğunu bilmeden basma."
+      }
+    },
+    {
+      "id": "kb-guvenlik-01",
+      "unite": "guvenlik",
+      "bolum": "Tarayıcı tarafı",
+      "tur": "yaz",
+      "soru": "İçerik güvenlik politikası (CSP): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Tarayıcıya sayfanın hangi adreslerden betik, stil, bağlantı yükleyebileceğini söyler. `default-src 'self'` yalnız kendi adresine izin verir; `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` ek kapılar. Senin projelerinde: İvme'de CSP yalnız kendi adresine izin veriyor; vitrinde ölçüm servisi (`olcum.ysfdurak.com`) için tek istisna `script-src` ve `connect-src`'ye ekleniyor. Dikkat: CSP XSS'i önlemez ama olursa verinin dışarı gönderilmesini engeller; asıl önlem kaçışlamadır.",
+      "anahtar": [
+        "default-src 'self'",
+        "connect-src",
+        "frame-ancestors",
+        "CDN yok"
+      ],
+      "ipuclari": [
+        "Cevap başlığı `Content-Security-Policy`; statik sitede `_headers`, Worker'da kodda, VPS'te uygulama ya da Caddy",
+        "Güvenlik › Tarayıcı tarafı",
+        "Tarayıcıya sayfanın hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### İçerik güvenlik politikası (CSP)"
+        }
+      ],
+      "ozet": {
+        "konu": "İçerik güvenlik politikası (CSP)",
+        "nerede": "Cevap başlığı `Content-Security-Policy`; statik sitede `_headers`, Worker'da kodda, VPS'te uygulama ya da Caddy",
+        "ne": "Tarayıcıya sayfanın hangi adreslerden betik, stil, bağlantı yükleyebileceğini söyler. `default-src 'self'` yalnız kendi adresine izin verir; `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` ek kapılar.",
+        "proje": "İvme'de CSP yalnız kendi adresine izin veriyor; vitrinde ölçüm servisi (`olcum.ysfdurak.com`) için tek istisna `script-src` ve `connect-src`'ye ekleniyor.",
+        "dikkat": "CSP XSS'i önlemez ama olursa verinin dışarı gönderilmesini engeller; asıl önlem kaçışlamadır."
+      }
+    },
+    {
+      "id": "kb-guvenlik-01s",
+      "unite": "guvenlik",
+      "bolum": "Tarayıcı tarafı",
+      "tur": "senaryo",
+      "soru": "Yeni bir grafik kütüphanesini CDN'den ekledin, sayfa boş geliyor ve konsolda \"Refused to load the script\" var. Neden, ne yaparsın?",
+      "cevap": "CSP yalnız kendi adresine izin veriyor. Kural gereği dış CDN kullanılmaz: kütüphaneyi depoya (`vendor/`) koyup kendi adresinden yüklersin.",
+      "anahtar": [
+        "default-src 'self'",
+        "connect-src",
+        "frame-ancestors",
+        "CDN yok"
+      ],
+      "ipuclari": [
+        "Cevap başlığı `Content-Security-Policy`; statik sitede `_headers`, Worker'da kodda, VPS'te uygulama ya da Caddy",
+        "Güvenlik › Tarayıcı tarafı",
+        "Tarayıcıya sayfanın hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### İçerik güvenlik politikası (CSP)"
+        }
+      ]
+    },
+    {
+      "id": "kb-guvenlik-02",
+      "unite": "guvenlik",
+      "bolum": "Tarayıcı tarafı",
+      "tur": "yaz",
+      "soru": "Güvenlik başlıkları (HSTS ve diğerleri): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "`Strict-Transport-Security` tarayıcıyı hep HTTPS'e zorlar; `X-Content-Type-Options: nosniff` dosya türü tahminini kapatır; `X-Frame-Options: DENY` sayfanın başka sitede çerçeve içinde açılmasını engeller; `Referrer-Policy` ve `Permissions-Policy` (kamera, mikrofon, konum kapalı) sızıntıyı azaltır. Senin projelerinde: Cloudflare Worker cevapları başlıkları kodda alır, çünkü `_headers` yalnız statik dosyalara uygulanır. İvme'de bu iş `worker/index.ts`'te.",
+      "anahtar": [
+        "HSTS",
+        "nosniff",
+        "X-Frame-Options",
+        "Worker kodda"
+      ],
+      "ipuclari": [
+        "Cevap başlıkları; Network sekmesi ya da `curl -I`",
+        "Güvenlik › Tarayıcı tarafı",
+        "`Strict-Transport-Security` tarayıcıyı hep…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Güvenlik başlıkları (HSTS ve diğerleri)"
+        }
+      ],
+      "ozet": {
+        "konu": "Güvenlik başlıkları (HSTS ve diğerleri)",
+        "nerede": "Cevap başlıkları; Network sekmesi ya da `curl -I`",
+        "ne": "`Strict-Transport-Security` tarayıcıyı hep HTTPS'e zorlar; `X-Content-Type-Options: nosniff` dosya türü tahminini kapatır; `X-Frame-Options: DENY` sayfanın başka sitede çerçeve içinde açılmasını engeller; `Referrer-Policy` ve `Permissions-Policy` (kamera, mikrofon, konum kapalı) sızıntıyı azaltır.",
+        "proje": "Cloudflare Worker cevapları başlıkları kodda alır, çünkü `_headers` yalnız statik dosyalara uygulanır. İvme'de bu iş `worker/index.ts`'te.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-03",
+      "unite": "guvenlik",
+      "bolum": "Tarayıcı tarafı",
+      "tur": "yaz",
+      "soru": "Kaçışlama ve XSS: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Kullanıcının yazdığı `<script>` gibi metin HTML olarak değil düz metin olarak gösterilir. Ham metin `innerHTML`'e girmez; özniteliğe giden her değer (kimlikler dahil) de kaçışlanır. Senin projelerinde: Emanet `web/app.js`'te her değer `kac()` ile kaçışlanıyor, satır içi betik yok. Ünite Atölyesi'nde `esc()`.",
+      "anahtar": [
+        "esc|kac",
+        "textContent",
+        "innerHTML",
+        "öznitelik"
+      ],
+      "ipuclari": [
+        "Ekrana metin yazan her yer; `esc()` ya da `textContent`",
+        "Güvenlik › Tarayıcı tarafı",
+        "Kullanıcının yazdığı `<script>`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Kaçışlama ve XSS"
+        }
+      ],
+      "ozet": {
+        "konu": "Kaçışlama ve XSS",
+        "nerede": "Ekrana metin yazan her yer; `esc()` ya da `textContent`",
+        "ne": "Kullanıcının yazdığı `<script>` gibi metin HTML olarak değil düz metin olarak gösterilir. Ham metin `innerHTML`'e girmez; özniteliğe giden her değer (kimlikler dahil) de kaçışlanır.",
+        "proje": "Emanet `web/app.js`'te her değer `kac()` ile kaçışlanıyor, satır içi betik yok. Ünite Atölyesi'nde `esc()`.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-04",
+      "unite": "guvenlik",
+      "bolum": "Tarayıcı tarafı",
+      "tur": "yaz",
+      "soru": "CSV enjeksiyonu: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "`=`, `+`, `-`, `@` ile başlayan hücre Excel'de formül olarak çalışabilir. Bu karakterle başlayan metnin önüne `'` eklenir; sayılar olduğu gibi kalır. Senin projelerinde: İvme'de eski önerileri içe aktarma ve dışa aktarma `csvSafe` kullanıyor.",
+      "anahtar": [
+        "formül",
+        "'",
+        "csvSafe"
+      ],
+      "ipuclari": [
+        "Dışa aktarılan CSV ve Excel dosyaları",
+        "Güvenlik › Tarayıcı tarafı",
+        "`=`, `+`, `-`,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### CSV enjeksiyonu"
+        }
+      ],
+      "ozet": {
+        "konu": "CSV enjeksiyonu",
+        "nerede": "Dışa aktarılan CSV ve Excel dosyaları",
+        "ne": "`=`, `+`, `-`, `@` ile başlayan hücre Excel'de formül olarak çalışabilir. Bu karakterle başlayan metnin önüne `'` eklenir; sayılar olduğu gibi kalır.",
+        "proje": "İvme'de eski önerileri içe aktarma ve dışa aktarma `csvSafe` kullanıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-05",
+      "unite": "guvenlik",
+      "bolum": "Tarayıcı tarafı",
+      "tur": "yaz",
+      "soru": "Dosya yükleme ve zip bombası: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Boyut sınırı dosya okunmadan önce uygulanır; zip açılırken açılmış boyut ve parça sayısı sayılarak sınırlanır, beyana güvenilmez. 200 KB'lık dosya 200 MB'a açılabilir. Senin projelerinde: Measure Sieve PBIX ve PBIP'i tarayıcıda açtığı için bu kural orada geçerli.",
+      "anahtar": [
+        "boyut sınırı",
+        "açılırken sayma",
+        "beyana güvenilmez"
+      ],
+      "ipuclari": [
+        "Dosya kabul eden her ekran (PBIX, zip, Excel)",
+        "Güvenlik › Tarayıcı tarafı",
+        "Boyut sınırı dosya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Dosya yükleme ve zip bombası"
+        }
+      ],
+      "ozet": {
+        "konu": "Dosya yükleme ve zip bombası",
+        "nerede": "Dosya kabul eden her ekran (PBIX, zip, Excel)",
+        "ne": "Boyut sınırı dosya okunmadan önce uygulanır; zip açılırken açılmış boyut ve parça sayısı sayılarak sınırlanır, beyana güvenilmez. 200 KB'lık dosya 200 MB'a açılabilir.",
+        "proje": "Measure Sieve PBIX ve PBIP'i tarayıcıda açtığı için bu kural orada geçerli.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-06",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "yaz",
+      "soru": "Oturum çerezi: HttpOnly, Secure, SameSite: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "HttpOnly betiklerin çerezi okumasını engeller (XSS olsa bile çerez çalınmaz). Secure yalnız HTTPS'te gönderir. SameSite başka siteden gelen isteğe çerezi eklemez (CSRF). Senin projelerinde: İvme'nin oturum çerezi HttpOnly + Secure + SameSite=Strict; oturum belirteci veritabanında özetle duruyor (`lib/server.ts`).",
+      "anahtar": [
+        "HttpOnly",
+        "Secure",
+        "SameSite",
+        "özet"
+      ],
+      "ipuclari": [
+        "Girişten sonra `Set-Cookie` başlığı",
+        "Güvenlik › Sunucu tarafı",
+        "HttpOnly betiklerin çerezi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Oturum çerezi: HttpOnly, Secure, SameSite"
+        }
+      ],
+      "ozet": {
+        "konu": "Oturum çerezi: HttpOnly, Secure, SameSite",
+        "nerede": "Girişten sonra `Set-Cookie` başlığı",
+        "ne": "HttpOnly betiklerin çerezi okumasını engeller (XSS olsa bile çerez çalınmaz). Secure yalnız HTTPS'te gönderir. SameSite başka siteden gelen isteğe çerezi eklemez (CSRF).",
+        "proje": "İvme'nin oturum çerezi HttpOnly + Secure + SameSite=Strict; oturum belirteci veritabanında özetle duruyor (`lib/server.ts`).",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-07",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "yaz",
+      "soru": "Origin denetimi ve CSRF: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Başka bir site, senin tarayıcındaki oturumla senin adına istek göndermeye çalışabilir (CSRF). Sunucu isteğin kendi adresinden gelip gelmediğine bakar. Senin projelerinde: İvme komut ucunun ilk satırlarından biri `sameOrigin(req)`; tutmazsa 403. MCP ucunda da yabancı Origin reddediliyor.",
+      "anahtar": [
+        "Origin",
+        "CSRF",
+        "sameOrigin",
+        "403"
+      ],
+      "ipuclari": [
+        "Durum değiştiren her istekte `Origin` (yoksa `Sec-Fetch-Site`) başlığı",
+        "Güvenlik › Sunucu tarafı",
+        "Başka bir site,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Origin denetimi ve CSRF"
+        }
+      ],
+      "ozet": {
+        "konu": "Origin denetimi ve CSRF",
+        "nerede": "Durum değiştiren her istekte `Origin` (yoksa `Sec-Fetch-Site`) başlığı",
+        "ne": "Başka bir site, senin tarayıcındaki oturumla senin adına istek göndermeye çalışabilir (CSRF). Sunucu isteğin kendi adresinden gelip gelmediğine bakar.",
+        "proje": "İvme komut ucunun ilk satırlarından biri `sameOrigin(req)`; tutmazsa 403. MCP ucunda da yabancı Origin reddediliyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-08",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "yaz",
+      "soru": "Hız sınırı ve gövde sınırı: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Giriş denemesine ve API'ye dakika başına sınır (429), istek gövdesine boyut sınırı (413), çok yanlış denemede hesap kilidi. Kaba kuvvet ve kaynak tüketimine karşı. Senin projelerinde: Emanet MCP uygulamasında gövde sınırı 256 KB (`max_request_body_size`). İvme vitrininde günde 600 alan ve IP başına saatte 20 alan sınırı.",
+      "anahtar": [
+        "429",
+        "413",
+        "hesap kilidi",
+        "256 KB"
+      ],
+      "ipuclari": [
+        "Sunucu uygulamasının giriş katı",
+        "Güvenlik › Sunucu tarafı",
+        "Giriş denemesine ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Hız sınırı ve gövde sınırı"
+        }
+      ],
+      "ozet": {
+        "konu": "Hız sınırı ve gövde sınırı",
+        "nerede": "Sunucu uygulamasının giriş katı",
+        "ne": "Giriş denemesine ve API'ye dakika başına sınır (429), istek gövdesine boyut sınırı (413), çok yanlış denemede hesap kilidi. Kaba kuvvet ve kaynak tüketimine karşı.",
+        "proje": "Emanet MCP uygulamasında gövde sınırı 256 KB (`max_request_body_size`). İvme vitrininde günde 600 alan ve IP başına saatte 20 alan sınırı.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-09",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "yaz",
+      "soru": "Gerçek istemci IP'si: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Arkada Cloudflare ve Caddy olduğu için uygulama istemcinin IP'sini başlıktan okur. Başlık herkes tarafından yazılabilir; yalnız güvenilen vekilden geldiyse kabul edilir. Senin projelerinde: Emanet `emanet/gercek_ip.py` (Python servis şablonundan); uvicorn `proxy_headers=False`, başlığı uvicorn değil uygulama yorumluyor.",
+      "anahtar": [
+        "X-Forwarded-For",
+        "CF-Connecting-IP",
+        "güvenilen vekil",
+        "gercek_ip"
+      ],
+      "ipuclari": [
+        "`X-Forwarded-For`, `CF-Connecting-IP` başlıkları",
+        "Güvenlik › Sunucu tarafı",
+        "Arkada Cloudflare ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Gerçek istemci IP'si"
+        }
+      ],
+      "ozet": {
+        "konu": "Gerçek istemci IP'si",
+        "nerede": "`X-Forwarded-For`, `CF-Connecting-IP` başlıkları",
+        "ne": "Arkada Cloudflare ve Caddy olduğu için uygulama istemcinin IP'sini başlıktan okur. Başlık herkes tarafından yazılabilir; yalnız güvenilen vekilden geldiyse kabul edilir.",
+        "proje": "Emanet `emanet/gercek_ip.py` (Python servis şablonundan); uvicorn `proxy_headers=False`, başlığı uvicorn değil uygulama yorumluyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-09s",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "senaryo",
+      "soru": "Hız sınırın hiç tetiklenmiyor; saldırgan her istekte farklı `X-Forwarded-For` gönderiyor. Neden işe yarıyor, çözüm?",
+      "cevap": "Uygulama başlığa kaynağına bakmadan güveniyor. Başlığı yalnız Caddy'den ya da Cloudflare IP aralıklarından gelen istekte kabul et (gercek_ip mantığı).",
+      "anahtar": [
+        "X-Forwarded-For",
+        "CF-Connecting-IP",
+        "güvenilen vekil",
+        "gercek_ip"
+      ],
+      "ipuclari": [
+        "`X-Forwarded-For`, `CF-Connecting-IP` başlıkları",
+        "Güvenlik › Sunucu tarafı",
+        "Arkada Cloudflare ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Gerçek istemci IP'si"
+        }
+      ]
+    },
+    {
+      "id": "kb-guvenlik-10",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "yaz",
+      "soru": "Parametreli SQL ve dosya yolu: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Kullanıcı verisi sorgu metnine yapıştırılmaz, parametre olarak verilir (`WHERE id = ?`). Kullanıcıdan gelen dosya yolu normalize edilip izinli kök içinde mi diye bakılır. Senin projelerinde: Measure Sieve MCP sunucusu izinli klasör dışını reddediyor (\"outside allowed folders\").",
+      "anahtar": [
+        "parametre",
+        "?",
+        "enjeksiyon",
+        "izinli kök"
+      ],
+      "ipuclari": [
+        "Veritabanına giden her sorgu",
+        "Güvenlik › Sunucu tarafı",
+        "Kullanıcı verisi sorgu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Parametreli SQL ve dosya yolu"
+        }
+      ],
+      "ozet": {
+        "konu": "Parametreli SQL ve dosya yolu",
+        "nerede": "Veritabanına giden her sorgu",
+        "ne": "Kullanıcı verisi sorgu metnine yapıştırılmaz, parametre olarak verilir (`WHERE id = ?`). Kullanıcıdan gelen dosya yolu normalize edilip izinli kök içinde mi diye bakılır.",
+        "proje": "Measure Sieve MCP sunucusu izinli klasör dışını reddediyor (\"outside allowed folders\").",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-11",
+      "unite": "guvenlik",
+      "bolum": "Sunucu tarafı",
+      "tur": "yaz",
+      "soru": "Gizli değerler ve anahtar özetleri: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Anahtar ve parola depoya girmez. Veritabanında anahtarın kendisi değil SHA-256 özeti tutulur; karşılaştırma `hmac.compare_digest` gibi sabit sürede yapılır (zamanlama saldırısı). Senin projelerinde: Kurum kurulumunda ilk yönetici parolası gizli değerden gelir; tanımsızsa uygulama açılmaz. Herkesçe bilinen parola yalnız demoda.",
+      "anahtar": [
+        ".env",
+        "umask 077",
+        "SHA-256",
+        "compare_digest"
+      ],
+      "ipuclari": [
+        "`.env` (sunucuda `umask 077`), Cloudflare ve GitHub gizli değişkenleri",
+        "Güvenlik › Sunucu tarafı",
+        "Anahtar ve parola…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Gizli değerler ve anahtar özetleri"
+        }
+      ],
+      "ozet": {
+        "konu": "Gizli değerler ve anahtar özetleri",
+        "nerede": "`.env` (sunucuda `umask 077`), Cloudflare ve GitHub gizli değişkenleri",
+        "ne": "Anahtar ve parola depoya girmez. Veritabanında anahtarın kendisi değil SHA-256 özeti tutulur; karşılaştırma `hmac.compare_digest` gibi sabit sürede yapılır (zamanlama saldırısı).",
+        "proje": "Kurum kurulumunda ilk yönetici parolası gizli değerden gelir; tanımsızsa uygulama açılmaz. Herkesçe bilinen parola yalnız demoda.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-12",
+      "unite": "guvenlik",
+      "bolum": "Depo ve süreç",
+      "tur": "yaz",
+      "soru": "GitHub Actions güvenliği: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Her iş akışında üst düzey `permissions:` (çoğunlukla `contents: read`); `pull_request_target` yok; kullanıcı metni `run:` içine doğrudan yazılmaz, `env:` ile verilir. Senin projelerinde: Tüm depolarda bu kural var ve haftalık tarama denetliyor.",
+      "anahtar": [
+        "permissions",
+        "contents: read",
+        "pull_request_target yok",
+        "env"
+      ],
+      "ipuclari": [
+        "`.github/workflows/*.yml`",
+        "Güvenlik › Depo ve süreç",
+        "Her iş akışında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### GitHub Actions güvenliği"
+        }
+      ],
+      "ozet": {
+        "konu": "GitHub Actions güvenliği",
+        "nerede": "`.github/workflows/*.yml`",
+        "ne": "Her iş akışında üst düzey `permissions:` (çoğunlukla `contents: read`); `pull_request_target` yok; kullanıcı metni `run:` içine doğrudan yazılmaz, `env:` ile verilir.",
+        "proje": "Tüm depolarda bu kural var ve haftalık tarama denetliyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-13",
+      "unite": "guvenlik",
+      "bolum": "Depo ve süreç",
+      "tur": "yaz",
+      "soru": "Ziyaretçi demosu ve kişisel veri: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Her ziyaretçiye çerezle ayrı alan, günlük ve IP başına sınır, gece temizliği; ortak tablolar salt okunur. Gizlilik sayfası ne toplandığını ve ne zaman silindiğini söyler (KVKK). Senin projelerinde: İvme vitrini her ziyaretçiye `v:<uuid>` alanı açıyor; Emanet'in demo verisi her gece sıfırlanıyor.",
+      "anahtar": [
+        "ayrı alan",
+        "gece temizliği",
+        "KVKK"
+      ],
+      "ipuclari": [
+        "Canlı demolar (`<proje>.ysfdurak.com`)",
+        "Güvenlik › Depo ve süreç",
+        "Her ziyaretçiye çerezle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Ziyaretçi demosu ve kişisel veri"
+        }
+      ],
+      "ozet": {
+        "konu": "Ziyaretçi demosu ve kişisel veri",
+        "nerede": "Canlı demolar (`<proje>.ysfdurak.com`)",
+        "ne": "Her ziyaretçiye çerezle ayrı alan, günlük ve IP başına sınır, gece temizliği; ortak tablolar salt okunur. Gizlilik sayfası ne toplandığını ve ne zaman silindiğini söyler (KVKK).",
+        "proje": "İvme vitrini her ziyaretçiye `v:<uuid>` alanı açıyor; Emanet'in demo verisi her gece sıfırlanıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-guvenlik-14",
+      "unite": "guvenlik",
+      "bolum": "Depo ve süreç",
+      "tur": "yaz",
+      "soru": "Haftalık güvenlik taraması: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "`depolar.txt`'deki her depoyu kurallarla tarar (CSP, başlıklar, iş akışı izinleri, pip özetleri, Python tehlikeli kalıpları, npm audit). Çıkış 0 temiz, 1 bulgu, 2 tamamlanamadı; bulgu varsa \"guvenlik\" issue'su açılır. Senin projelerinde: Yeni proje ilk gönderimden önce taramadan temiz çıkmalı ve `depolar.txt`'ye eklenmeli. Dikkat: Tarama `git ls-files` okur: dosyalar en az `git add` edilmemişse boş depo \"temiz\" görünür.",
+      "anahtar": [
+        "tara.py",
+        "depolar.txt",
+        "çıkış 2",
+        "guvenlik issue"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Actions → guvenlik-taramasi; `python3 araclar/guvenlik/tara.py ../<proje>`",
+        "Güvenlik › Depo ve süreç",
+        "`depolar.txt`'deki her depoyu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Haftalık güvenlik taraması"
+        }
+      ],
+      "ozet": {
+        "konu": "Haftalık güvenlik taraması",
+        "nerede": "ysfdurak.com → Actions → guvenlik-taramasi; `python3 araclar/guvenlik/tara.py ../<proje>`",
+        "ne": "`depolar.txt`'deki her depoyu kurallarla tarar (CSP, başlıklar, iş akışı izinleri, pip özetleri, Python tehlikeli kalıpları, npm audit). Çıkış 0 temiz, 1 bulgu, 2 tamamlanamadı; bulgu varsa \"guvenlik\" issue'su açılır.",
+        "proje": "Yeni proje ilk gönderimden önce taramadan temiz çıkmalı ve `depolar.txt`'ye eklenmeli.",
+        "dikkat": "Tarama `git ls-files` okur: dosyalar en az `git add` edilmemişse boş depo \"temiz\" görünür."
+      }
+    },
+    {
+      "id": "kb-testler-01",
+      "unite": "testler",
+      "bolum": "Kod testleri",
+      "tur": "yaz",
+      "soru": "Birim testi: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Küçük bir parçayı (bir işlevi) bilinen girdilerle çalıştırıp beklenen sonucu karşılaştırır. Hata kodu değişikliğinden hemen sonra yakalanır. Senin projelerinde: Measure Sieve'de `tests/explain.test.mjs` 20 ölçülük doğruluk setiyle DAX açıklayıcısını sınar. İvme'de `tests/anonimlik.test.ts` anonim önerenin adının hiçbir yerde görünmediğini denetler.",
+      "anahtar": [
+        "işlev",
+        "beklenen sonuç",
+        "pytest",
+        "npm test"
+      ],
+      "ipuclari": [
+        "Emanet `python -m pytest -q`; Measure Sieve `cd mcp && npm test`; İvme `./scripts/test.sh`",
+        "Testler › Kod testleri",
+        "Küçük bir parçayı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Birim testi"
+        }
+      ],
+      "ozet": {
+        "konu": "Birim testi",
+        "nerede": "Emanet `python -m pytest -q`; Measure Sieve `cd mcp && npm test`; İvme `./scripts/test.sh`",
+        "ne": "Küçük bir parçayı (bir işlevi) bilinen girdilerle çalıştırıp beklenen sonucu karşılaştırır. Hata kodu değişikliğinden hemen sonra yakalanır.",
+        "proje": "Measure Sieve'de `tests/explain.test.mjs` 20 ölçülük doğruluk setiyle DAX açıklayıcısını sınar. İvme'de `tests/anonimlik.test.ts` anonim önerenin adının hiçbir yerde görünmediğini denetler.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-02",
+      "unite": "testler",
+      "bolum": "Kod testleri",
+      "tur": "yaz",
+      "soru": "CI: her PR'da testler: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Her gönderimde testler GitHub'ın makinesinde temiz ortamda koşar; kırmızıysa birleştirme yapılmaz. Senin projelerinde: İvme'nin test iş akışı: `pnpm install --frozen-lockfile`, `./scripts/test.sh`, soru bankası kaynak denetimi, Docker imajı ve duman testi.",
+      "anahtar": [
+        "temiz ortam",
+        "Checks",
+        "frozen-lockfile",
+        "ilk kırmızı satır"
+      ],
+      "ipuclari": [
+        "`.github/workflows/test.yml`; PR sayfasındaki Checks",
+        "Testler › Kod testleri",
+        "Her gönderimde testler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### CI: her PR'da testler"
+        }
+      ],
+      "ozet": {
+        "konu": "CI: her PR'da testler",
+        "nerede": "`.github/workflows/test.yml`; PR sayfasındaki Checks",
+        "ne": "Her gönderimde testler GitHub'ın makinesinde temiz ortamda koşar; kırmızıysa birleştirme yapılmaz.",
+        "proje": "İvme'nin test iş akışı: `pnpm install --frozen-lockfile`, `./scripts/test.sh`, soru bankası kaynak denetimi, Docker imajı ve duman testi.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-02s",
+      "unite": "testler",
+      "bolum": "Kod testleri",
+      "tur": "senaryo",
+      "soru": "Testler bilgisayarında geçiyor ama CI'da düşüyor. İlk neye bakarsın?",
+      "cevap": "İki ortamın farkına: kilit dosyası güncel mi (frozen-lockfile), ortam değişkeni ve sürümler (Node, Python) aynı mı, test bir yerel dosyaya mı dayanıyor. CI'ın günlüğünde ilk kırmızı satırı oku.",
+      "anahtar": [
+        "temiz ortam",
+        "Checks",
+        "frozen-lockfile",
+        "ilk kırmızı satır"
+      ],
+      "ipuclari": [
+        "`.github/workflows/test.yml`; PR sayfasındaki Checks",
+        "Testler › Kod testleri",
+        "Her gönderimde testler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### CI: her PR'da testler"
+        }
+      ]
+    },
+    {
+      "id": "kb-testler-03",
+      "unite": "testler",
+      "bolum": "Kod testleri",
+      "tur": "yaz",
+      "soru": "Duman testi (smoke test): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Her ayrıntıyı değil, \"açılıyor mu, ana yol çalışıyor mu\" sorusunu sınar. Kurulum paketi için: imaj kurulur, kap açılır, sağlık ucu ve ilk açılış denetlenir. Senin projelerinde: İvme'nin kurum ilk açılışı testi: yalnız yönetici var; öneri, kişi, bölüm, destek birimi ve atama yok; ilk öneri 0001 numarasını alıyor.",
+      "anahtar": [
+        "açılıyor mu",
+        "kurulum paketi",
+        "ilk açılış"
+      ],
+      "ipuclari": [
+        "İvme `bash kurulum/duman-testi.sh ivme:deneme`",
+        "Testler › Kod testleri",
+        "Her ayrıntıyı değil,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Duman testi (smoke test)"
+        }
+      ],
+      "ozet": {
+        "konu": "Duman testi (smoke test)",
+        "nerede": "İvme `bash kurulum/duman-testi.sh ivme:deneme`",
+        "ne": "Her ayrıntıyı değil, \"açılıyor mu, ana yol çalışıyor mu\" sorusunu sınar. Kurulum paketi için: imaj kurulur, kap açılır, sağlık ucu ve ilk açılış denetlenir.",
+        "proje": "İvme'nin kurum ilk açılışı testi: yalnız yönetici var; öneri, kişi, bölüm, destek birimi ve atama yok; ilk öneri 0001 numarasını alıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-04",
+      "unite": "testler",
+      "bolum": "Kod testleri",
+      "tur": "yaz",
+      "soru": "Doğruluk ölçümü (model başarısı): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Öğrenen bir modelin ne kadar doğru tahmin ettiğini ölçer. Zaman bazlı değerlendirme: model yalnız bugünden önceki çağrılarla eğitilir, sonrakiler üzerinde sınanır; geleceği görerek kendini kandırmaz. Senin projelerinde: Emanet'in konu ve kişi önerisi başarı oranları üç farklı tarihte yeniden ölçüldü ve aynı çıktı; belgeler bu ölçülen değerlerle güncellendi.",
+      "anahtar": [
+        "zaman bazlı",
+        "geleceği görmez",
+        "yeniden ölçüm"
+      ],
+      "ipuclari": [
+        "Emanet `ogrenme.degerlendir`; Hâkimiyet belgesindeki tablolar",
+        "Testler › Kod testleri",
+        "Öğrenen bir modelin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Doğruluk ölçümü (model başarısı)"
+        }
+      ],
+      "ozet": {
+        "konu": "Doğruluk ölçümü (model başarısı)",
+        "nerede": "Emanet `ogrenme.degerlendir`; Hâkimiyet belgesindeki tablolar",
+        "ne": "Öğrenen bir modelin ne kadar doğru tahmin ettiğini ölçer. Zaman bazlı değerlendirme: model yalnız bugünden önceki çağrılarla eğitilir, sonrakiler üzerinde sınanır; geleceği görerek kendini kandırmaz.",
+        "proje": "Emanet'in konu ve kişi önerisi başarı oranları üç farklı tarihte yeniden ölçüldü ve aynı çıktı; belgeler bu ölçülen değerlerle güncellendi.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-05",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "yaz",
+      "soru": "Playwright: tarayıcıyı programla gezmek: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Gerçek bir tarayıcıyı (Chromium) açıp tıklar, yazar, ekran görüntüsü alır. Kullanıcı gibi gezen testler ve otomatik denetimler için. Senin projelerinde: Zehir gezgini tarayıcı kaydındaki her metne betikli değer koyup uygulamayı gezer; \"tetiklenen yok\" çıkmalı. Yük testinin ilk katmanı da Playwright'la gerçek tarayıcıları rol senaryolarıyla gezdiriyor.",
+      "anahtar": [
+        "Chromium",
+        "tıkla",
+        "ekran görüntüsü",
+        "zehir gezgini"
+      ],
+      "ipuclari": [
+        "Python ya da Node betikleri; ysfdurak.com `araclar/guvenlik/zehir_gezgin.py`",
+        "Testler › Ekran ve kapasite",
+        "Gerçek bir tarayıcıyı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Playwright: tarayıcıyı programla gezmek"
+        }
+      ],
+      "ozet": {
+        "konu": "Playwright: tarayıcıyı programla gezmek",
+        "nerede": "Python ya da Node betikleri; ysfdurak.com `araclar/guvenlik/zehir_gezgin.py`",
+        "ne": "Gerçek bir tarayıcıyı (Chromium) açıp tıklar, yazar, ekran görüntüsü alır. Kullanıcı gibi gezen testler ve otomatik denetimler için.",
+        "proje": "Zehir gezgini tarayıcı kaydındaki her metne betikli değer koyup uygulamayı gezer; \"tetiklenen yok\" çıkmalı. Yük testinin ilk katmanı da Playwright'la gerçek tarayıcıları rol senaryolarıyla gezdiriyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-06",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "yaz",
+      "soru": "Yük testi: 1000 gerçekçi kullanıcı: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir. Senin projelerinde: Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
+      "anahtar": [
+        "HAR",
+        "1000 kullanıcı",
+        "yayılma",
+        "komşu kipi"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
+        "Testler › Ekran ve kapasite",
+        "İki katman: önce…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Yük testi: 1000 gerçekçi kullanıcı"
+        }
+      ],
+      "ozet": {
+        "konu": "Yük testi: 1000 gerçekçi kullanıcı",
+        "nerede": "ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
+        "ne": "İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir.",
+        "proje": "Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-06s",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "senaryo",
+      "soru": "Yük testinde tek başına hedef sorunsuz, komşu kipinde yanıt süreleri iki katına çıkıyor. Ne anlama gelir?",
+      "cevap": "Proje kendi başına yetiyor ama ortak sunucuda kaynak paylaşımı (işlemci, ortak PostgreSQL) darboğaz. Hangi kabın tepeye vurduğuna bak: bellek sınırı mı, veritabanı bağlantısı mı, işlemci mi.",
+      "anahtar": [
+        "HAR",
+        "1000 kullanıcı",
+        "yayılma",
+        "komşu kipi"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
+        "Testler › Ekran ve kapasite",
+        "İki katman: önce…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Yük testi: 1000 gerçekçi kullanıcı"
+        }
+      ]
+    },
+    {
+      "id": "kb-testler-07",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "yaz",
+      "soru": "İstemci performansı (Lighthouse): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Sayfanın kullanıcının tarayıcısında ne kadar hızlı açıldığını ölçer (yüklenme, etkileşime hazır olma, kayma). Site başına 3 ölçüm alınır. Senin projelerinde: Statik ve Worker sitelerinin yük testi budur; sunucu yükü olmayan sitede darboğaz kullanıcının tarayıcısıdır. Yeni her site `siteler.json`'a eklenir.",
+      "anahtar": [
+        "Lighthouse",
+        "3 ölçüm",
+        "siteler.json"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Actions → istemci-performans; `araclar/istemci/siteler.json`",
+        "Testler › Ekran ve kapasite",
+        "Sayfanın kullanıcının tarayıcısında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### İstemci performansı (Lighthouse)"
+        }
+      ],
+      "ozet": {
+        "konu": "İstemci performansı (Lighthouse)",
+        "nerede": "ysfdurak.com → Actions → istemci-performans; `araclar/istemci/siteler.json`",
+        "ne": "Sayfanın kullanıcının tarayıcısında ne kadar hızlı açıldığını ölçer (yüklenme, etkileşime hazır olma, kayma). Site başına 3 ölçüm alınır.",
+        "proje": "Statik ve Worker sitelerinin yük testi budur; sunucu yükü olmayan sitede darboğaz kullanıcının tarayıcısıdır. Yeni her site `siteler.json`'a eklenir.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-08",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "yaz",
+      "soru": "Sağlık kontrolü ve kesinti izleme: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Canlı adresleri yoklar; düşen proje olursa haber verir. Test değil, canlı ortamın nöbetçisi. Senin projelerinde: `scripts/saglik-kontrolu.mjs` çalışıyor; Cloudflare derleme bildirimi de kırmızı derlemede `derleme` issue'su açıyor.",
+      "anahtar": [
+        "10 dakika",
+        "canlı",
+        "derleme issue"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Actions → Sağlık kontrolü (10 dakikada bir)",
+        "Testler › Ekran ve kapasite",
+        "Canlı adresleri yoklar;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Sağlık kontrolü ve kesinti izleme"
+        }
+      ],
+      "ozet": {
+        "konu": "Sağlık kontrolü ve kesinti izleme",
+        "nerede": "ysfdurak.com → Actions → Sağlık kontrolü (10 dakikada bir)",
+        "ne": "Canlı adresleri yoklar; düşen proje olursa haber verir. Test değil, canlı ortamın nöbetçisi.",
+        "proje": "`scripts/saglik-kontrolu.mjs` çalışıyor; Cloudflare derleme bildirimi de kırmızı derlemede `derleme` issue'su açıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-09",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "yaz",
+      "soru": "Kaynak denetimi (soru bankaları): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Hâkimiyet sorularındaki her kaynak alıntısının belirtilen dosyada aynen geçip geçmediğine bakar. Kod ya da belge değişip soru eskirse CI kırmızıya döner. Senin projelerinde: Projeler kitabındaki her soru, kart ve dosya eşleştirmesi bu denetimden geçiyor.",
+      "anahtar": [
+        "alıntı aynen",
+        "eskiyen soru",
+        "CI kırmızı"
+      ],
+      "ipuclari": [
+        "`node tools/ogrenme-kontrol.mjs`; her depodaki test iş akışı",
+        "Testler › Ekran ve kapasite",
+        "Hâkimiyet sorularındaki her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Kaynak denetimi (soru bankaları)"
+        }
+      ],
+      "ozet": {
+        "konu": "Kaynak denetimi (soru bankaları)",
+        "nerede": "`node tools/ogrenme-kontrol.mjs`; her depodaki test iş akışı",
+        "ne": "Hâkimiyet sorularındaki her kaynak alıntısının belirtilen dosyada aynen geçip geçmediğine bakar. Kod ya da belge değişip soru eskirse CI kırmızıya döner.",
+        "proje": "Projeler kitabındaki her soru, kart ve dosya eşleştirmesi bu denetimden geçiyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kb-testler-10",
+      "unite": "testler",
+      "bolum": "Ekran ve kapasite",
+      "tur": "yaz",
+      "soru": "Örneklem testi: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Her değişiklikte baştan sona tüm senaryoları tekrarlamak yerine riskli noktalardan seçilmiş kısa bir örneklem denenir; otomatik testler geri kalanı korur. Senin projelerinde: İvme rehberinde ilk örneklem testi 27/27 geçti; Measure Sieve rehberinde sürüm tablosu (`npm test` 35/35) aynı mantıkla tutuluyor.",
+      "anahtar": [
+        "seçilmiş örnek",
+        "riskli nokta",
+        "tablo"
+      ],
+      "ipuclari": [
+        "Proje rehberlerinin test tabloları",
+        "Testler › Ekran ve kapasite",
+        "Her değişiklikte baştan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Örneklem testi"
+        }
+      ],
+      "ozet": {
+        "konu": "Örneklem testi",
+        "nerede": "Proje rehberlerinin test tabloları",
+        "ne": "Her değişiklikte baştan sona tüm senaryoları tekrarlamak yerine riskli noktalardan seçilmiş kısa bir örneklem denenir; otomatik testler geri kalanı korur.",
+        "proje": "İvme rehberinde ilk örneklem testi 27/27 geçti; Measure Sieve rehberinde sürüm tablosu (`npm test` 35/35) aynı mantıkla tutuluyor.",
+        "dikkat": ""
       }
     }
   ]

@@ -19,6 +19,16 @@
       "id": "git-komut-satiri",
       "ad": "Git ve komut satırı",
       "giris": "Kodun yolculuğu: bilgisayarda (ya da Claude'un çalışma alanında) değişiklik → `git commit` → dal olarak GitHub'a `git push` → PR → kontroller → birleştirme → yayın. Bu kitapçık o yolculuktaki komutları ve paket yöneticilerini anlatır."
+    },
+    {
+      "id": "api-http",
+      "ad": "API ve HTTP",
+      "giris": "Ekrandaki her düğme arkada bir HTTP isteği atar: tarayıcı sunucuya \"şunu getir\" ya da \"şunu kaydet\" der, sunucu bir durum koduyla cevap verir. API, bu isteklerin kurallı kapısıdır. Emanet'te FastAPI uçları, İvme'de tek komut ucu, MCP'de aynı kapının yapay zekâya açılan hâli var. Kaynaklar: emanet `emanet/api.py`, ivme `app/api/command/route.ts`, `lib/server.ts`, `docs/MCP_REHBERI.md`, ysfdurak.com `docs/GUVENLIK_TEMELI.md`."
+    },
+    {
+      "id": "mcp",
+      "ad": "MCP",
+      "giris": "MCP (Model Context Protocol), bir yapay zekâ istemcisinin (Claude gibi) senin uygulamanın araçlarını çağırabilmesi için ortak dil. Projelerinde ikili yapı kuralı var: aynı çekirdek hem web arayüzüne hem MCP'ye hizmet eder, kural kopyalanmaz. Kaynaklar: ivme `docs/MCP_REHBERI.md`, emanet `emanet/api.py` ve `emanet/mcp_sunucu.py`, measure-sieve `mcp/server.mjs`."
     }
   ],
   "sorular": [
@@ -1589,6 +1599,683 @@
         "nerede": "`.sh` dosyalarının başı",
         "ne": "`-e` bir komut başarısız olunca durur, `-u` tanımsız değişkende hata verir, `-o pipefail` borudaki herhangi bir hatayı yakalar.",
         "proje": "Kurulum betikleri böyle başlıyor. İvme'nin `test.sh`'i bir birim testi düşünce duruyor; bu yüzden tek bir entegrasyon testini ayrıca çalıştırırsan eski derlemeyi sınayabilir.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-01",
+      "unite": "api-http",
+      "bolum": "İstek ve cevap",
+      "tur": "yaz",
+      "soru": "HTTP yöntemleri: GET ve POST: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "GET bir şeyi okur ve sunucuda hiçbir şeyi değiştirmemelidir; POST veri gönderir ve durum değiştirir (kayıt açar, günceller). PUT ve DELETE de vardır ama projelerinde çoğunlukla GET ve POST kullanılıyor. Senin projelerinde: Emanet'te `GET /api/ozet` ana sayfa sayılarını getirir, `POST /api/cagri` yeni çağrı açar, `POST /api/cagri/onizle` çağrıyı açmadan önce yönlendirmeyi gösterir. Dikkat: Durum değiştiren bir işi GET ile yapma: bağlantı önizlemesi ya da tarayıcının ön yüklemesi bile o işi tetikleyebilir.",
+      "anahtar": [
+        "GET okur",
+        "POST değiştirir",
+        "Network sekmesi"
+      ],
+      "ipuclari": [
+        "Tarayıcı geliştirici araçları (F12) → Network (Ağ) sekmesi",
+        "API ve HTTP › İstek ve cevap",
+        "GET bir şeyi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### HTTP yöntemleri: GET ve POST"
+        }
+      ],
+      "ozet": {
+        "konu": "HTTP yöntemleri: GET ve POST",
+        "nerede": "Tarayıcı geliştirici araçları (F12) → Network (Ağ) sekmesi",
+        "ne": "GET bir şeyi okur ve sunucuda hiçbir şeyi değiştirmemelidir; POST veri gönderir ve durum değiştirir (kayıt açar, günceller). PUT ve DELETE de vardır ama projelerinde çoğunlukla GET ve POST kullanılıyor.",
+        "proje": "Emanet'te `GET /api/ozet` ana sayfa sayılarını getirir, `POST /api/cagri` yeni çağrı açar, `POST /api/cagri/onizle` çağrıyı açmadan önce yönlendirmeyi gösterir.",
+        "dikkat": "Durum değiştiren bir işi GET ile yapma: bağlantı önizlemesi ya da tarayıcının ön yüklemesi bile o işi tetikleyebilir."
+      }
+    },
+    {
+      "id": "kk-api-http-02",
+      "unite": "api-http",
+      "bolum": "İstek ve cevap",
+      "tur": "yaz",
+      "soru": "Durum kodları: 200, 401, 403, 404, 413, 429, 500: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "200 tamam. 401 kim olduğunu bilmiyorum (giriş ya da anahtar yok, süresi dolmuş). 403 seni tanıyorum ama izin yok. 404 yok (ya da bilerek yokmuş gibi). 413 gönderdiğin gövde çok büyük. 429 çok sık istek attın. 500 sunucuda beklenmeyen hata. Senin projelerinde: İvme'de MCP kapalıysa `/api/mcp` 404 döner (uç yokmuş gibi); geçersiz anahtar 401. Komut ucunda yabancı `Origin` 403. Güvenlik temelinde gövde sınırı 413 ve hız sınırı 429 her sunucu uygulamasında var.",
+      "anahtar": [
+        "401 kimlik",
+        "403 izin",
+        "413 büyük gövde",
+        "429 hız sınırı"
+      ],
+      "ipuclari": [
+        "Cevabın ilk satırı; Network sekmesinde Status sütunu",
+        "API ve HTTP › İstek ve cevap",
+        "200 tamam. 401…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Durum kodları: 200, 401, 403, 404, 413, 429, 500"
+        }
+      ],
+      "ozet": {
+        "konu": "Durum kodları: 200, 401, 403, 404, 413, 429, 500",
+        "nerede": "Cevabın ilk satırı; Network sekmesinde Status sütunu",
+        "ne": "200 tamam. 401 kim olduğunu bilmiyorum (giriş ya da anahtar yok, süresi dolmuş). 403 seni tanıyorum ama izin yok. 404 yok (ya da bilerek yokmuş gibi). 413 gönderdiğin gövde çok büyük. 429 çok sık istek attın. 500 sunucuda beklenmeyen hata.",
+        "proje": "İvme'de MCP kapalıysa `/api/mcp` 404 döner (uç yokmuş gibi); geçersiz anahtar 401. Komut ucunda yabancı `Origin` 403. Güvenlik temelinde gövde sınırı 413 ve hız sınırı 429 her sunucu uygulamasında var.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-02s",
+      "unite": "api-http",
+      "bolum": "İstek ve cevap",
+      "tur": "senaryo",
+      "soru": "Kullanıcı \"kaydet'e bastım, olmadı\" diyor; Network sekmesinde 429 görüyorsun. Ne oldu, ne yaparsın?",
+      "cevap": "Hız sınırına takıldı: kısa sürede çok istek gitmiş (çift tıklama, döngüye giren betik ya da gerçekten yoğun kullanım). Önce istemcide tekrar eden isteği bul; gerçek kullanımsa sınırı ve yük testini yeniden değerlendir.",
+      "anahtar": [
+        "401 kimlik",
+        "403 izin",
+        "413 büyük gövde",
+        "429 hız sınırı"
+      ],
+      "ipuclari": [
+        "Cevabın ilk satırı; Network sekmesinde Status sütunu",
+        "API ve HTTP › İstek ve cevap",
+        "200 tamam. 401…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Durum kodları: 200, 401, 403, 404, 413, 429, 500"
+        }
+      ]
+    },
+    {
+      "id": "kk-api-http-03",
+      "unite": "api-http",
+      "bolum": "İstek ve cevap",
+      "tur": "yaz",
+      "soru": "JSON gövdesi ve Content-Type: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "API'ler veriyi JSON olarak taşır: `{\"konu\": 12, \"aciklama\": \"Yazıcı basmıyor\"}`. Content-Type başlığı sunucuya gövdenin nasıl okunacağını söyler. Senin projelerinde: Emanet'in hata cevapları `{\"detail\": \"…\"}` biçiminde ve `charset=utf-8` ile döner; böylece Türkçe ileti bozulmaz. MCP de JSON-RPC mesajlarını JSON gövdede taşır.",
+      "anahtar": [
+        "JSON",
+        "Content-Type",
+        "detail",
+        "utf-8"
+      ],
+      "ipuclari": [
+        "İsteğin ve cevabın gövdesi; `Content-Type: application/json` başlığı",
+        "API ve HTTP › İstek ve cevap",
+        "API'ler veriyi JSON…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### JSON gövdesi ve Content-Type"
+        }
+      ],
+      "ozet": {
+        "konu": "JSON gövdesi ve Content-Type",
+        "nerede": "İsteğin ve cevabın gövdesi; `Content-Type: application/json` başlığı",
+        "ne": "API'ler veriyi JSON olarak taşır: `{\"konu\": 12, \"aciklama\": \"Yazıcı basmıyor\"}`. Content-Type başlığı sunucuya gövdenin nasıl okunacağını söyler.",
+        "proje": "Emanet'in hata cevapları `{\"detail\": \"…\"}` biçiminde ve `charset=utf-8` ile döner; böylece Türkçe ileti bozulmaz. MCP de JSON-RPC mesajlarını JSON gövdede taşır.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-04",
+      "unite": "api-http",
+      "bolum": "İstek ve cevap",
+      "tur": "yaz",
+      "soru": "Başlıklar (headers): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "İsteğin ve cevabın üst bilgisi. İstekte kim olduğun (`Authorization`, çerez), nereden geldiğin (`Origin`); cevapta tarayıcıya talimatlar (`Content-Security-Policy`, `Cache-Control`). Senin projelerinde: Emanet `/api/` ve `/mcp` cevaplarına `Cache-Control: no-store` ekliyor; kişisel veri tarayıcı ya da ara önbellekte kalmasın diye.",
+      "anahtar": [
+        "Authorization",
+        "Origin",
+        "Cache-Control: no-store"
+      ],
+      "ipuclari": [
+        "Network sekmesi → bir istek → Headers",
+        "API ve HTTP › İstek ve cevap",
+        "İsteğin ve cevabın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Başlıklar (headers)"
+        }
+      ],
+      "ozet": {
+        "konu": "Başlıklar (headers)",
+        "nerede": "Network sekmesi → bir istek → Headers",
+        "ne": "İsteğin ve cevabın üst bilgisi. İstekte kim olduğun (`Authorization`, çerez), nereden geldiğin (`Origin`); cevapta tarayıcıya talimatlar (`Content-Security-Policy`, `Cache-Control`).",
+        "proje": "Emanet `/api/` ve `/mcp` cevaplarına `Cache-Control: no-store` ekliyor; kişisel veri tarayıcı ya da ara önbellekte kalmasın diye.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-05",
+      "unite": "api-http",
+      "bolum": "Senin API'lerin",
+      "tur": "yaz",
+      "soru": "Emanet'in FastAPI uçları: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "FastAPI, Python'da her işlevi bir adrese bağlayan çatı. Gelen JSON'u türüne göre denetler, yanlışsa 422 döner. Senin projelerinde: `/api/ozet`, `/api/tanimlar`, `/api/cagri/oneri`, `/api/cagri`, `/api/cihaz/{no}`, `/api/olcumler` gibi uçlar. Belge sayfaları (`/docs`) güvenlik temeli gereği kapalı.",
+      "anahtar": [
+        "FastAPI",
+        "@api.get",
+        "422",
+        "docs kapalı"
+      ],
+      "ipuclari": [
+        "`emanet/api.py` içinde `@api.get(...)` ve `@api.post(...)` satırları",
+        "API ve HTTP › Senin API'lerin",
+        "FastAPI, Python'da her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Emanet'in FastAPI uçları"
+        }
+      ],
+      "ozet": {
+        "konu": "Emanet'in FastAPI uçları",
+        "nerede": "`emanet/api.py` içinde `@api.get(...)` ve `@api.post(...)` satırları",
+        "ne": "FastAPI, Python'da her işlevi bir adrese bağlayan çatı. Gelen JSON'u türüne göre denetler, yanlışsa 422 döner.",
+        "proje": "`/api/ozet`, `/api/tanimlar`, `/api/cagri/oneri`, `/api/cagri`, `/api/cihaz/{no}`, `/api/olcumler` gibi uçlar. Belge sayfaları (`/docs`) güvenlik temeli gereği kapalı.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-06",
+      "unite": "api-http",
+      "bolum": "Senin API'lerin",
+      "tur": "yaz",
+      "soru": "İvme'nin tek komut ucu ve iyimser eşzamanlılık: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Her iş için ayrı uç yerine tek uç: istemci komutu, verisini ve elindeki kaydın sürüm numarasını gönderir; sunucu yetkiyi ve aşamayı denetleyip uygular. Yazarken `UPDATE ... WHERE version=?` kullanılır: iki kişi aynı öneriyi aynı anda değiştirirse ikincisinin sürümü eski kalır ve 409 (çakışma) alır. Senin projelerinde: Kabul, ret, devir, kazanç gibi 50'ye yakın komut bu tek kapıdan geçer; oturum, origin ve boyut denetimi tek yerde.",
+      "anahtar": [
+        "tek uç",
+        "applyCommand",
+        "version|sürüm",
+        "409"
+      ],
+      "ipuclari": [
+        "`app/api/command/route.ts`; komutlar `lib/workflow.ts` → `applyCommand`",
+        "API ve HTTP › Senin API'lerin",
+        "Her iş için…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### İvme'nin tek komut ucu ve iyimser eşzamanlılık"
+        }
+      ],
+      "ozet": {
+        "konu": "İvme'nin tek komut ucu ve iyimser eşzamanlılık",
+        "nerede": "`app/api/command/route.ts`; komutlar `lib/workflow.ts` → `applyCommand`",
+        "ne": "Her iş için ayrı uç yerine tek uç: istemci komutu, verisini ve elindeki kaydın sürüm numarasını gönderir; sunucu yetkiyi ve aşamayı denetleyip uygular. Yazarken `UPDATE ... WHERE version=?` kullanılır: iki kişi aynı öneriyi aynı anda değiştirirse ikincisinin sürümü eski kalır ve 409 (çakışma) alır.",
+        "proje": "Kabul, ret, devir, kazanç gibi 50'ye yakın komut bu tek kapıdan geçer; oturum, origin ve boyut denetimi tek yerde.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-06s",
+      "unite": "api-http",
+      "bolum": "Senin API'lerin",
+      "tur": "senaryo",
+      "soru": "İki değerlendirici aynı öneriyi aynı anda açtı, ikisi de karar verdi. Ne olur?",
+      "cevap": "İlk yazan kazanır; ikincinin isteğindeki sürüm artık eski olduğu için sunucu 409 (çakışma) döner ve kullanıcıya kaydın değiştiği söylenir. Kimsenin kararı sessizce ezilmez.",
+      "anahtar": [
+        "tek uç",
+        "applyCommand",
+        "version|sürüm",
+        "409"
+      ],
+      "ipuclari": [
+        "`app/api/command/route.ts`; komutlar `lib/workflow.ts` → `applyCommand`",
+        "API ve HTTP › Senin API'lerin",
+        "Her iş için…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### İvme'nin tek komut ucu ve iyimser eşzamanlılık"
+        }
+      ]
+    },
+    {
+      "id": "kk-api-http-07",
+      "unite": "api-http",
+      "bolum": "Senin API'lerin",
+      "tur": "yaz",
+      "soru": "Sağlık ucu (/healthz): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Uygulamanın ayakta olup olmadığını söyleyen küçük adres. Docker HEALTHCHECK, Caddy ve kesinti izleme buna bakar. Senin projelerinde: ysfdurak.com'daki Sağlık kontrolü iş akışı 10 dakikada bir projelerin adreslerini yoklar; düşerse haber verir.",
+      "anahtar": [
+        "healthz",
+        "HEALTHCHECK",
+        "10 dakika"
+      ],
+      "ipuclari": [
+        "`https://<proje>.ysfdurak.com/healthz`",
+        "API ve HTTP › Senin API'lerin",
+        "Uygulamanın ayakta olup…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Sağlık ucu (/healthz)"
+        }
+      ],
+      "ozet": {
+        "konu": "Sağlık ucu (/healthz)",
+        "nerede": "`https://<proje>.ysfdurak.com/healthz`",
+        "ne": "Uygulamanın ayakta olup olmadığını söyleyen küçük adres. Docker HEALTHCHECK, Caddy ve kesinti izleme buna bakar.",
+        "proje": "ysfdurak.com'daki Sağlık kontrolü iş akışı 10 dakikada bir projelerin adreslerini yoklar; düşerse haber verir.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-08",
+      "unite": "api-http",
+      "bolum": "Senin API'lerin",
+      "tur": "yaz",
+      "soru": "curl ile API denemek: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Arayüz olmadan bir uca istek atar: `curl -s <adres> -H \"Authorization: Bearer …\" -H \"Content-Type: application/json\" -d '{…}'`. `-d` verilince istek POST olur. Senin projelerinde: İvme MCP rehberindeki deneme komutu `tools/call` ile `bekleyen_islerim` aracını çağırıyor.",
+      "anahtar": [
+        "curl",
+        "-H",
+        "-d",
+        "Bearer"
+      ],
+      "ipuclari": [
+        "Terminal ya da PowerShell",
+        "API ve HTTP › Senin API'lerin",
+        "Arayüz olmadan bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### curl ile API denemek"
+        }
+      ],
+      "ozet": {
+        "konu": "curl ile API denemek",
+        "nerede": "Terminal ya da PowerShell",
+        "ne": "Arayüz olmadan bir uca istek atar: `curl -s <adres> -H \"Authorization: Bearer …\" -H \"Content-Type: application/json\" -d '{…}'`. `-d` verilince istek POST olur.",
+        "proje": "İvme MCP rehberindeki deneme komutu `tools/call` ile `bekleyen_islerim` aracını çağırıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-09",
+      "unite": "api-http",
+      "bolum": "Dış servisler",
+      "tur": "yaz",
+      "soru": "Bearer anahtarı ve Authorization başlığı: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Çerez yerine anahtarla kimlik: programdan programa erişimde kullanılır. Sunucu anahtarı düz saklamaz, özetini (SHA-256) saklar ve gelen anahtarın özetini karşılaştırır. Senin projelerinde: İvme MCP anahtarları `ivme_…` ile başlar, 90 gün geçerli, kişi başına en fazla 3. Emanet `_mcp_yetkili` işlevinde özetleri `hmac.compare_digest` ile karşılaştırıyor.",
+      "anahtar": [
+        "Bearer",
+        "SHA-256 özet",
+        "compare_digest",
+        "90 gün"
+      ],
+      "ipuclari": [
+        "`Authorization: Bearer <anahtar>`",
+        "API ve HTTP › Dış servisler",
+        "Çerez yerine anahtarla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Bearer anahtarı ve Authorization başlığı"
+        }
+      ],
+      "ozet": {
+        "konu": "Bearer anahtarı ve Authorization başlığı",
+        "nerede": "`Authorization: Bearer <anahtar>`",
+        "ne": "Çerez yerine anahtarla kimlik: programdan programa erişimde kullanılır. Sunucu anahtarı düz saklamaz, özetini (SHA-256) saklar ve gelen anahtarın özetini karşılaştırır.",
+        "proje": "İvme MCP anahtarları `ivme_…` ile başlar, 90 gün geçerli, kişi başına en fazla 3. Emanet `_mcp_yetkili` işlevinde özetleri `hmac.compare_digest` ile karşılaştırıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-10",
+      "unite": "api-http",
+      "bolum": "Dış servisler",
+      "tur": "yaz",
+      "soru": "Web kancası (webhook): ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Uygulamanın bir olay olunca başka bir adrese POST atması. Karşı taraf (Teams, Power Automate, kendi servisin) bu isteği alıp işini yapar. Senin projelerinde: İvme e-postayı Microsoft 365 yerine web kancasıyla da gönderebiliyor; Emanet'in otomasyonunda Teams akışı var.",
+      "anahtar": [
+        "webhook",
+        "POST",
+        "Teams|Power Automate"
+      ],
+      "ipuclari": [
+        "İvme: Tanımlar → E-posta bildirimleri → E-posta ayarları → web kancası",
+        "API ve HTTP › Dış servisler",
+        "Uygulamanın bir olay…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Web kancası (webhook)"
+        }
+      ],
+      "ozet": {
+        "konu": "Web kancası (webhook)",
+        "nerede": "İvme: Tanımlar → E-posta bildirimleri → E-posta ayarları → web kancası",
+        "ne": "Uygulamanın bir olay olunca başka bir adrese POST atması. Karşı taraf (Teams, Power Automate, kendi servisin) bu isteği alıp işini yapar.",
+        "proje": "İvme e-postayı Microsoft 365 yerine web kancasıyla da gönderebiliyor; Emanet'in otomasyonunda Teams akışı var.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-api-http-11",
+      "unite": "api-http",
+      "bolum": "Dış servisler",
+      "tur": "yaz",
+      "soru": "Microsoft Graph: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Microsoft 365 verisine (posta, kullanıcılar, Teams) açılan API. Uygulama kaydı bir istemci kimliği ve gizli değer alır; izinler (ör. `User.Read.All`, Application) yönetici onayıyla verilir. Senin projelerinde: İvme 1.2.0: e-posta Graph ile gönderilebiliyor ve \"Microsoft 365'ten getir\" kişileri rehberden alıyor; bunun için User.Read.All (Application) izni gerekiyor. Gizli değerler cevaplarda hiç dönmüyor.",
+      "anahtar": [
+        "Graph",
+        "uygulama kaydı",
+        "User.Read.All",
+        "yönetici onayı"
+      ],
+      "ipuclari": [
+        "Azure portalı → Uygulama kaydı → API izinleri",
+        "API ve HTTP › Dış servisler",
+        "Microsoft 365 verisine…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Microsoft Graph"
+        }
+      ],
+      "ozet": {
+        "konu": "Microsoft Graph",
+        "nerede": "Azure portalı → Uygulama kaydı → API izinleri",
+        "ne": "Microsoft 365 verisine (posta, kullanıcılar, Teams) açılan API. Uygulama kaydı bir istemci kimliği ve gizli değer alır; izinler (ör. `User.Read.All`, Application) yönetici onayıyla verilir.",
+        "proje": "İvme 1.2.0: e-posta Graph ile gönderilebiliyor ve \"Microsoft 365'ten getir\" kişileri rehberden alıyor; bunun için User.Read.All (Application) izni gerekiyor. Gizli değerler cevaplarda hiç dönmüyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-01",
+      "unite": "mcp",
+      "bolum": "Temeller",
+      "tur": "yaz",
+      "soru": "MCP nedir: araçlar ve JSON-RPC: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Sunucu araçlarını tanıtır (ad, açıklama, giriş şeması), istemci gerektiğinde çağırır. Mesajlar JSON-RPC: `initialize` tanışma, `tools/list` araç listesi, `tools/call` çağrı, `ping` yoklama. Senin projelerinde: İvme'de istek `app/api/mcp/route.ts`'e gelir, `lib/mcp-protocol.ts` mesajı çözer, `lib/mcp-tools.ts` aracı çalıştırır.",
+      "anahtar": [
+        "araç",
+        "JSON-RPC",
+        "tools/list",
+        "tools/call"
+      ],
+      "ipuclari": [
+        "İstemci ile sunucu arasındaki mesajlar",
+        "MCP › Temeller",
+        "Sunucu araçlarını tanıtır…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### MCP nedir: araçlar ve JSON-RPC"
+        }
+      ],
+      "ozet": {
+        "konu": "MCP nedir: araçlar ve JSON-RPC",
+        "nerede": "İstemci ile sunucu arasındaki mesajlar",
+        "ne": "Sunucu araçlarını tanıtır (ad, açıklama, giriş şeması), istemci gerektiğinde çağırır. Mesajlar JSON-RPC: `initialize` tanışma, `tools/list` araç listesi, `tools/call` çağrı, `ping` yoklama.",
+        "proje": "İvme'de istek `app/api/mcp/route.ts`'e gelir, `lib/mcp-protocol.ts` mesajı çözer, `lib/mcp-tools.ts` aracı çalıştırır.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-02",
+      "unite": "mcp",
+      "bolum": "Temeller",
+      "tur": "yaz",
+      "soru": "İki taşıma: stdio ve Streamable HTTP: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "stdio: istemci sunucuyu kendi bilgisayarında program olarak başlatır, mesajlar giriş-çıkış üzerinden gider; yerel dosyalara erişen araçlar için. Streamable HTTP: sunucu bir web adresidir (`/api/mcp`), istemci HTTP ile bağlanır; sunucudaki veriye erişen araçlar için. Senin projelerinde: Measure Sieve stdio: `node server.mjs <izinli klasör>`. İvme ve Emanet Streamable HTTP: İvme `/api/mcp`, Emanet `/mcp` (`stateless_http=True`: her istek bağımsız, sunucu oturum tutmaz).",
+      "anahtar": [
+        "stdio",
+        "Streamable HTTP",
+        "stateless",
+        "yerel dosya"
+      ],
+      "ipuclari": [
+        "Sunucunun nasıl başlatıldığı",
+        "MCP › Temeller",
+        "stdio: istemci sunucuyu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### İki taşıma: stdio ve Streamable HTTP"
+        }
+      ],
+      "ozet": {
+        "konu": "İki taşıma: stdio ve Streamable HTTP",
+        "nerede": "Sunucunun nasıl başlatıldığı",
+        "ne": "stdio: istemci sunucuyu kendi bilgisayarında program olarak başlatır, mesajlar giriş-çıkış üzerinden gider; yerel dosyalara erişen araçlar için. Streamable HTTP: sunucu bir web adresidir (`/api/mcp`), istemci HTTP ile bağlanır; sunucudaki veriye erişen araçlar için.",
+        "proje": "Measure Sieve stdio: `node server.mjs <izinli klasör>`. İvme ve Emanet Streamable HTTP: İvme `/api/mcp`, Emanet `/mcp` (`stateless_http=True`: her istek bağımsız, sunucu oturum tutmaz).",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-02s",
+      "unite": "mcp",
+      "bolum": "Temeller",
+      "tur": "senaryo",
+      "soru": "Bir mülakatçı \"Measure Sieve'in MCP'sini neden sunucuya koymadın?\" diye soruyor. Cevabın?",
+      "cevap": "Araçlar kullanıcının bilgisayarındaki PBIX/PBIP dosyalarını ve açık Power BI Desktop'ı okuyor. Dosya sunucuya gitmesin diye sunucu yerelde stdio ile çalışıyor; yalnız izinli klasörleri görüyor.",
+      "anahtar": [
+        "stdio",
+        "Streamable HTTP",
+        "stateless",
+        "yerel dosya"
+      ],
+      "ipuclari": [
+        "Sunucunun nasıl başlatıldığı",
+        "MCP › Temeller",
+        "stdio: istemci sunucuyu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### İki taşıma: stdio ve Streamable HTTP"
+        }
+      ]
+    },
+    {
+      "id": "kk-mcp-03",
+      "unite": "mcp",
+      "bolum": "Temeller",
+      "tur": "yaz",
+      "soru": "Salt okuma ve araç işaretleri: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "`readOnlyHint: true` aracın hiçbir şeyi değiştirmediğini, `destructiveHint` silip silmediğini, `openWorldHint` dış dünyaya çıkıp çıkmadığını istemciye söyler. İstemci yazan araçlar için kullanıcıdan onay isteyebilir. Senin projelerinde: Measure Sieve araçlarının çoğu `readOnlyHint: true`; devir belgesini diske yazan araç `readOnlyHint: false, destructiveHint: false` ve var olan dosyanın üzerine yazmıyor. İvme'nin 5 aracı salt okuma: kabul, ret gibi kararlar web'de kalıyor.",
+      "anahtar": [
+        "readOnlyHint",
+        "destructiveHint",
+        "kararlar web'de"
+      ],
+      "ipuclari": [
+        "Araç tanımındaki `annotations`",
+        "MCP › Temeller",
+        "`readOnlyHint: true` aracın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Salt okuma ve araç işaretleri"
+        }
+      ],
+      "ozet": {
+        "konu": "Salt okuma ve araç işaretleri",
+        "nerede": "Araç tanımındaki `annotations`",
+        "ne": "`readOnlyHint: true` aracın hiçbir şeyi değiştirmediğini, `destructiveHint` silip silmediğini, `openWorldHint` dış dünyaya çıkıp çıkmadığını istemciye söyler. İstemci yazan araçlar için kullanıcıdan onay isteyebilir.",
+        "proje": "Measure Sieve araçlarının çoğu `readOnlyHint: true`; devir belgesini diske yazan araç `readOnlyHint: false, destructiveHint: false` ve var olan dosyanın üzerine yazmıyor. İvme'nin 5 aracı salt okuma: kabul, ret gibi kararlar web'de kalıyor.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-04",
+      "unite": "mcp",
+      "bolum": "Senin MCP sunucuların",
+      "tur": "yaz",
+      "soru": "İvme: tek paket, varsayılan kapalı: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "MCP kodu her kurulumda var ama sistem yöneticisi açana kadar kapalı (uç 404 döner). Kurum hiç açılmasın isterse BT kilidi `IVME_EDITION=surec` verir. Senin projelerinde: 1.0.2'ye kadar iki ayrı paket (süreç ve yapay zekâ) vardı; Aralık 2026'da tek pakete geçildi. Araçlar: `bekleyen_islerim`, `oneri_detayi`, `benzer_oneriler`, `gecikenler`, `kazanc_ozeti`.",
+      "anahtar": [
+        "tek paket",
+        "varsayılan kapalı",
+        "IVME_EDITION=surec",
+        "404"
+      ],
+      "ipuclari": [
+        "Tanımlar → Yapay zekâ erişimi (MCP); `.env` → `IVME_EDITION=surec`",
+        "MCP › Senin MCP sunucuların",
+        "MCP kodu her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### İvme: tek paket, varsayılan kapalı"
+        }
+      ],
+      "ozet": {
+        "konu": "İvme: tek paket, varsayılan kapalı",
+        "nerede": "Tanımlar → Yapay zekâ erişimi (MCP); `.env` → `IVME_EDITION=surec`",
+        "ne": "MCP kodu her kurulumda var ama sistem yöneticisi açana kadar kapalı (uç 404 döner). Kurum hiç açılmasın isterse BT kilidi `IVME_EDITION=surec` verir.",
+        "proje": "1.0.2'ye kadar iki ayrı paket (süreç ve yapay zekâ) vardı; Aralık 2026'da tek pakete geçildi. Araçlar: `bekleyen_islerim`, `oneri_detayi`, `benzer_oneriler`, `gecikenler`, `kazanc_ozeti`.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-05",
+      "unite": "mcp",
+      "bolum": "Senin MCP sunucuların",
+      "tur": "yaz",
+      "soru": "Görünürlük kuralı tek yerde: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Model, anahtar sahibinin web'de görebildiğinden fazlasını göremez; anonim önerenin adı MCP'de de gizli. Araçlar çekirdeğin aynı işlevlerini çağırır. Senin projelerinde: Yetki kuralı değişirse web ve MCP birlikte değişir; MCP için kural kopyalanmadı. Model ekleri (fotoğraf, PDF) görmez.",
+      "anahtar": [
+        "canSee",
+        "redactProposal",
+        "kopyalanmadı",
+        "ekler yok"
+      ],
+      "ipuclari": [
+        "İvme `lib/model.ts` → `canSee`, `redactProposal`",
+        "MCP › Senin MCP sunucuların",
+        "Model, anahtar sahibinin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Görünürlük kuralı tek yerde"
+        }
+      ],
+      "ozet": {
+        "konu": "Görünürlük kuralı tek yerde",
+        "nerede": "İvme `lib/model.ts` → `canSee`, `redactProposal`",
+        "ne": "Model, anahtar sahibinin web'de görebildiğinden fazlasını göremez; anonim önerenin adı MCP'de de gizli. Araçlar çekirdeğin aynı işlevlerini çağırır.",
+        "proje": "Yetki kuralı değişirse web ve MCP birlikte değişir; MCP için kural kopyalanmadı. Model ekleri (fotoğraf, PDF) görmez.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-06",
+      "unite": "mcp",
+      "bolum": "Senin MCP sunucuların",
+      "tur": "yaz",
+      "soru": "Anahtar yönetimi: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Kişi kendi anahtarını üretir; bir kez gösterilir, 90 gün geçerli, kişi başına en fazla 3. Veritabanında SHA-256 özeti tutulur. Kişi pasife alınırsa, anahtar iptal edilirse ya da MCP kapatılırsa anahtar çalışmaz. Senin projelerinde: Emanet'te anahtar özetleri ortam değişkeninden okunur ve `hmac.compare_digest` ile karşılaştırılır.",
+      "anahtar": [
+        "bir kez gösterilir",
+        "90 gün",
+        "en fazla 3",
+        "özet"
+      ],
+      "ipuclari": [
+        "İvme: menü → Bildirim tercihim → Anahtar oluştur",
+        "MCP › Senin MCP sunucuların",
+        "Kişi kendi anahtarını…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Anahtar yönetimi"
+        }
+      ],
+      "ozet": {
+        "konu": "Anahtar yönetimi",
+        "nerede": "İvme: menü → Bildirim tercihim → Anahtar oluştur",
+        "ne": "Kişi kendi anahtarını üretir; bir kez gösterilir, 90 gün geçerli, kişi başına en fazla 3. Veritabanında SHA-256 özeti tutulur. Kişi pasife alınırsa, anahtar iptal edilirse ya da MCP kapatılırsa anahtar çalışmaz.",
+        "proje": "Emanet'te anahtar özetleri ortam değişkeninden okunur ve `hmac.compare_digest` ile karşılaştırılır.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-07",
+      "unite": "mcp",
+      "bolum": "Senin MCP sunucuların",
+      "tur": "yaz",
+      "soru": "Emanet ve Usta araçları: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Risk haritası, ya giderse analizi, tek kişiye kalan konular, çağrı açma ve listeleme, devir ve eğitim planı gibi işler sohbetten yapılır. Senin projelerinde: Emanet'in MCP'si web sunucusuyla aynı süreçte `/mcp` adresinde; veriler sentetik ve her gece sıfırlanıyor. Bu sohbette de Emanet ve Pusula sunucuları bağlı.",
+      "anahtar": [
+        "risk_haritasi",
+        "cagri_ac",
+        "/mcp",
+        "aynı süreç"
+      ],
+      "ipuclari": [
+        "Claude'da bağlayıcı olarak ekli Emanet sunucusu",
+        "MCP › Senin MCP sunucuların",
+        "Risk haritası, ya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Emanet ve Usta araçları"
+        }
+      ],
+      "ozet": {
+        "konu": "Emanet ve Usta araçları",
+        "nerede": "Claude'da bağlayıcı olarak ekli Emanet sunucusu",
+        "ne": "Risk haritası, ya giderse analizi, tek kişiye kalan konular, çağrı açma ve listeleme, devir ve eğitim planı gibi işler sohbetten yapılır.",
+        "proje": "Emanet'in MCP'si web sunucusuyla aynı süreçte `/mcp` adresinde; veriler sentetik ve her gece sıfırlanıyor. Bu sohbette de Emanet ve Pusula sunucuları bağlı.",
+        "dikkat": ""
+      }
+    },
+    {
+      "id": "kk-mcp-08",
+      "unite": "mcp",
+      "bolum": "Senin MCP sunucuların",
+      "tur": "yaz",
+      "soru": "Measure Sieve: izinli klasör ve Desktop köprüsü: ne işe yarar, senin projelerinde nerede kullanıldı?",
+      "cevap": "Sunucu yalnız başlatırken verilen klasörlerin içini okur; dışarıdaki yolu reddeder. Açık Power BI Desktop'a PowerShell köprüsüyle bağlanıp sayıları ölçer. Senin projelerinde: Dokuz araç: `modeli_tara`, `oge_detayi`, `soyagaci`, `devir_belgesi`, `silme_plani`, `temiz_kopya_olustur`, `desktop_listele`, `degerleri_olc`, `degerleri_karsilastir`.",
+      "anahtar": [
+        "izinli klasör",
+        "dokuz araç",
+        "Desktop köprüsü"
+      ],
+      "ipuclari": [
+        "`mcp/server.mjs`, `mcp/files.mjs`, `mcp/desktop.mjs`",
+        "MCP › Senin MCP sunucuların",
+        "Sunucu yalnız başlatırken…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Measure Sieve: izinli klasör ve Desktop köprüsü"
+        }
+      ],
+      "ozet": {
+        "konu": "Measure Sieve: izinli klasör ve Desktop köprüsü",
+        "nerede": "`mcp/server.mjs`, `mcp/files.mjs`, `mcp/desktop.mjs`",
+        "ne": "Sunucu yalnız başlatırken verilen klasörlerin içini okur; dışarıdaki yolu reddeder. Açık Power BI Desktop'a PowerShell köprüsüyle bağlanıp sayıları ölçer.",
+        "proje": "Dokuz araç: `modeli_tara`, `oge_detayi`, `soyagaci`, `devir_belgesi`, `silme_plani`, `temiz_kopya_olustur`, `desktop_listele`, `degerleri_olc`, `degerleri_karsilastir`.",
         "dikkat": ""
       }
     }

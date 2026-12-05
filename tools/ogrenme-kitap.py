@@ -56,6 +56,7 @@ def kisa(t, n=220):
 
 projeler_uniteler = []
 toplam = 0
+DOSYA_CIFTLERI = json.loads((H / "ysfdurak.com/docs/ogrenme/ciftler.json").read_text(encoding="utf-8"))["ciftler"]
 for baslik, depo, yollar in BANKALAR:
     sorular, bosluklar, ozet, kartlar, ciftler = [], [], [], [], []
     bankalar = [json.loads(y.read_text(encoding="utf-8")) for y in yollar]
@@ -105,6 +106,7 @@ for baslik, depo, yollar in BANKALAR:
     oy = {}
     if bosluklar:
         oy["bosluklar"] = bosluklar
+    ciftler += [[c["sol"], c["sag"]] for c in DOSYA_CIFTLERI if c["proje"] == baslik]
     if len(ciftler) >= 5:
         oy["ciftler"] = ciftler
     if oy:
@@ -114,6 +116,6 @@ for baslik, depo, yollar in BANKALAR:
     print(baslik, len(sorular), "soru,", len(ozet), "özet bölümü")
 ortak = 2
 kitap = {"id": "projeler", "tur": "proje", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
-         "kaynak": "Hâkimiyet Atölyesi: ilk iki ünite ortak konular (Cloudflare, GitHub, VPS, PowerShell ve Windows, Power BI dosyaları, Git ve komut satırı kitapçıkları), sonrakiler projeler. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
+         "kaynak": "Hâkimiyet Atölyesi: ilk iki ünite ortak konular (Cloudflare, GitHub, VPS, güvenlik, testler, PowerShell ve Windows, Power BI dosyaları, Git ve komut satırı, API ve HTTP, MCP kitapçıkları), sonrakiler projeler. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
          "surum": "2026-12-05", "uniteler": projeler_uniteler}
 (CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False) + "\n", encoding="utf-8")
