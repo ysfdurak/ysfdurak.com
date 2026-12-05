@@ -2,6 +2,17 @@
 
 Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılarını geçmiş çağrılardan öğrenerek doğru kişiye yönlendirir ve benzer çağrının nasıl çözüldüğünü gösterir. **Emanet**, aynı çağrılardan "bir işi kaç kişi biliyor, o kişi giderse ne kırılır" haritasını çıkarır ve bunu eğitim planına, devir sürecine çevirir. Kaynaklar: emanet `docs/PROJE.md`, `docs/HAKIMIYET.md`, `docs/VAKA_NOTU.md`. Canlı: emanet.ysfdurak.com (kurgusal veri, her gece sıfırlanır).
 
+
+## Bir bakışta
+
+### Emanet + Usta tek ekranda
+**Nerede:** emanet.ysfdurak.com → Bugün
+**Ne işe yarar:** Açılış ekranı günün işini gösterir: açık çağrılar, bekleyen kararlar ve en riskli konular. Üst menü kullanıcının sorusuyla adlandırıldı: Bugün, Çağrılar, Riskler, Eğitim, Daha fazla.
+**Ekran:** emanet/genel-bakis.webp | Bugün ekranı: günün işi ve en riskli konular
+emanet/risk-haritasi-tel.webp | Telefonda risk haritası (390 px)
+**Sayılar:** Yüksek riskli konu = 4 (demo, 5.12.2026); Konu tahmini = %91 (eski kural %64); Çözen ilk üçte = %92 (eski kural %69); Model eğitimi = 0,77 sn (900 çağrı)
+**Anahtar:** Bugün ekranı, kullanıcının sorusuyla menü, risk ve çağrı birlikte
+
 ## Ürün
 
 ### Hangi sorunu çözüyor?
@@ -11,6 +22,8 @@ Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılar�
 
 ### Kimin için, nasıl kullanılır?
 **Ne işe yarar:** Çağrıyı açan çalışan (iki aşamalı form: sorunu yazar, sistem konu önerir, gerekli soruları sorar), çözen uzman (benzer çağrıların çözüm yolu), destek ekibi yöneticisi (risk haritası, "biri yoksa" analizi), İK ve eğitim birimi (eğitim planı, devir).
+**Ekran:** emanet/cagri-ac-tel.webp | Telefonda çağrı açma: önce sorun, sonra konuya özel sorular
+emanet/cagri-kuyrugu.webp | Çözen için kuyruk
 **Anahtar:** çağrı açan, çözen, yönetici, İK eğitim
 
 ### Rakiplerden farkı
@@ -25,24 +38,30 @@ Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılar�
 **Ne işe yarar:** Çağrı metni harf 3–5'li TF-IDF ile sayılara çevrilir, lojistik regresyon konuyu ve olası çözenleri tahmin eder. Sonra açık kurallar devreye girer: izinli ve vardiyada olmayan kişi atlanır, çırak modu açıksa öğrenen kişiye yönlendirilir, paylaştırma kuralı işi tek uzmana yığmaz.
 **Alternatifler:** Kural listesi (eskiyor, alt sorunları ayıramıyor: yazıcının ağ sorununu başka, ribon sorununu başka kişi çözüyor); derin öğrenme (veri az, açıklanamaz); büyük dil modeli (veri dışarı çıkar, maliyet).
 **Dikkat:** Model "kim çözebilir"i söyler, "kime verilsin"i kural söyler; kural okunabilir ve kapatılabilir.
+**Akış:** Sorunu kendi cümlenle yaz → harf 3–5'li TF-IDF ile sayılara çevir → lojistik regresyon konu ve çözen olasılığı verir → kurallar: izin, vardiya, çırak, iş yükü, paylaştırma → çözen kişi + çözüm kartı + geçmişte nasıl çözüldü
+**Ekran:** emanet/cagri-oneri.webp | "Yazıcı çevrimdışı" yazılınca: konu tahmini, çözüm kartı ve benzer çağrıların çözüm yolları
 **Anahtar:** TF-IDF harf n-gram, lojistik regresyon, izin vardiya çırak paylaştırma, model ve kural ayrı
 
 ### Kişi modeli: "kime verilirdi" değil "kim iyi çözer"
 **Nerede:** `ogrenme.py` → kalite ağırlıklı eğitim
 **Ne işe yarar:** Geçmiş atamalardan öğrenen model uzmanı tekrar tekrar önerir ve Emanet'in azaltmaya çalıştığı bağımlılığı besler. Bu yüzden her eğitim çağrısı `konunun ortanca süresi / bu çağrının süresi` kadar ağırlık alır (0,5–1,5; açan "çözüldü" dediyse ×1,1): yavaş çözülenler az sayılır. İş yükü kuralı: seçilen kişinin 3 ya da daha fazla açık çağrısı varsa konuyu bilen daha boş biri seçilir. Paylaştırma: vardiyada konunun %60'ından fazlasını tek kişi çözüyorsa çağrı konuyu bilen başka birine gider (acil ve kritik çağrıda yapılmaz).
 **Senin projelerinde:** Kurallardan öğrenmeye geçince kişi tahmininde ilk üçte isabet %69'dan %92'ye çıktı (demo verisi, zaman bazlı değerlendirme).
+**Ekran:** emanet/ogrenme.webp | Model nasıl öğreniyor: zamana göre ayrılmış testte model ve eski kural
 **Anahtar:** kalite ağırlığı, bağımlılığı beslememek, zaman bazlı ölçüm
 
 ### Emanet: risk puanı
 **Nerede:** `emanet/risk.py` → `puan_hesapla`
 **Ne işe yarar:** `puan = 100 × (0,45 × yoğunlaşma + 0,35 × yedek riski + 0,20 × yazısızlık) × kritiklik çarpanı`. Yoğunlaşma: son 90 günde en çok çözenin payı; yedek riski: konuyu en az 3 kez çözmüş kişi sayısından; yazısızlık: çözüm kartı yoksa 1. 60 ve üzeri kırmızı, 35–59 sarı.
 **Dikkat:** Ağırlıklar bir tercihtir, veriyle kanıtlanmış gerçek değil: "önceliği bağımlılığa verdim; kurum isterse tek satırda değişir." Seyrek konularda yetkinlik eşiği 2'ye iner, yoksa nadir ama kritik konuda herkes yetkinsiz görünür.
+**Ekran:** emanet/risk-haritasi.webp | Risk haritası: "kâğıtta 3 kişi, fiilen 1 kişi" farkı her satırda
 **Anahtar:** yoğunlaşma 0,45, yedek riski 0,35, yazısızlık 0,20, kritiklik, ağırlık tercih
 
 ### Ya giderse ve eğitim planı
 **Nerede:** `risk.py` → `ya_giderse`, `egitim_plani`; `takvim.py`
 **Ne işe yarar:** Bir kişi belirli gün yoksa hangi konular yedeksiz kalır, ne kadar ek bekleme olur. Eğitim planı bütçeli seçimdir (dinamik programlama): sınırlı saatle yeşil sınırının üstündeki riski en çok düşüren eğitimler seçilir; takvim bunları haftalara ve günlere kişi başı sınırla yerleştirir.
 **Senin projelerinde:** İlk sürüm toplam puan düşüşünü büyütüyordu; plan ucuz ve önemsiz konulara dağıldı. Amaç değişince 60 saatle kırmızı konu 4'ten 0'a indi. Depo çalışanının iş varken eğitime çekilemeyeceği kısıtı takvimde günlük ve haftalık sınır oldu.
+**Ekran:** emanet/ya-giderse.webp | Biri yoksa: Murat Özkan 21 gün yoksa etkilenen konular ve ek bekleme
+emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki risk
 **Anahtar:** yedeksiz konu, dinamik programlama, bütçe, takvim sınırı
 
 ### Devir süreci: rapordan sürece
@@ -72,6 +91,7 @@ Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılar�
 ### Tek çekirdek, iki kapı: web ve MCP
 **Nerede:** `api.py`, `mcp_sunucu.py`
 **Ne işe yarar:** Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.
+**Akış:** Tarayıcı ya da Claude (MCP) → api.py dış kat: gerçek IP, gövde ve hız sınırı, Origin, MCP anahtarı, güvenlik başlıkları → ziyaretçi kopyası seçimi → FastAPI uçları → usta.py, risk.py, otomasyon.py → SQLite
 **Anahtar:** aynı işlev, 19 araç, /mcp, kural tek yerde
 
 ## Ürün kararları
@@ -95,6 +115,7 @@ Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılar�
 ### Bildirim ve Teams
 **Ne işe yarar:** Çözen kişi çağrıyı açana eksik bilgiyi sorar, onay alınır, otomasyon kendisi kurar (8 reçete). Bu sürümde Teams, Intune ve Active Directory bağlantıları simülasyon.
 **Senin projelerinde:** `PROJE.md` → "Gerçek Teams bağlantısı nasıl kurulur?" bölümü kurulum adımlarını yazıyor.
+**Ekran:** emanet/otomasyon.webp | Otomatik çözümler: reçeteler ve onay akışı
 **Anahtar:** soru sorma, onay, 8 reçete, simülasyon
 
 ### Mobil: neden ayrı uygulama yok?
@@ -107,6 +128,7 @@ Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılar�
 **Ne işe yarar:** Rol senaryosu: çağrı açan menüden girer, sorunu yazar, öneriyi bekler, konuyu seçer, soruları cevaplar, çağrıyı açar. 100 etkin kullanıcıda p95 53 ms, 200'de 517 ms, 500'de 4,1 sn; hata yok, bellek en çok 613/768 MB. Darboğaz tek uvicorn süreci.
 **Dikkat:** 500 kişinin bu hızla çağrı açması 2,5 dakikada 3.700 çağrı demek; gerçek depoda günde birkaç yüz. Bu bir hata değil kapasite bilgisi; kurum belgesinde `workers=2` önerisi yazıldı.
 **Senin projelerinde:** Yük altında kullanıcı gibi deneyen ajan, ekran değişirken geç gelen cevabın yeni ekranı ezdiği bir yarış hatası buldu; `gezinti` numarasıyla tek noktada çözüldü.
+**Sayılar:** 100 etkin kullanıcı p95 = 53 ms; 200 kullanıcı p95 = 517 ms; 500 kullanıcı p95 = 4,1 sn; En çok bellek = 613 / 768 MB
 **Anahtar:** p95 53 ms 100 kişi, tek uvicorn, kapasite bilgisi, yarış hatası
 
 ### Sınırlar ve sonraki adımlar

@@ -34,6 +34,7 @@ GRUPLAR = {
 ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl": "nasil", "Alternatifler": "alternatif",
         "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar",
         # hata defteri alanları
+        "Ekran": "ekran", "Akış": "akis", "Sayılar": "sayilar",
         "Ne oldu": "olay", "Kök neden": "kok", "Nasıl yakalandı": "yakalama", "Düzeltme": "duzeltme", "Kural": "kural", "Koruma": "koruma"}
 ETIKET = {"nerede": "Nerede", "ne": "Ne işe yarar", "zaman": "Ne zaman", "nasil": "Nasıl", "alternatif": "Alternatifler",
           "proje": "Senin projelerinde", "dikkat": "Dikkat", "olay": "Ne oldu", "kok": "Kök neden", "yakalama": "Nasıl yakalandı",
@@ -103,6 +104,21 @@ def banka(dosya, ad, onek, kitapciklar):
                 ip = [tek_satir(k.get("nerede") or f"{kisa} › {b['ad']}", 120), f"{kisa} › {b['ad']}", tek_satir(k.get("ne") or k["olay"], 40)]
                 arka = "\n\n".join(f"**{ETIKET[a]}:** {k[a]}" for a in SIRA if k.get(a))
                 ozet = {"konu": k["ad"], "arka": arka, **{a: k.get(a, "") for a in SIRA}}
+                # Görseller: **Ekran:** dosya.webp | açıklama (birden çok satır olabilir), **Akış:** a → b → c, **Sayılar:** etiket = değer; …
+                ekran = []
+                for satir in (k.get("ekran") or "").splitlines():
+                    yol, _, aciklama = satir.strip().lstrip("- ").partition("|")
+                    yol = yol.strip().strip("`")
+                    if yol:
+                        if not (KOK / "docs/ogrenme/gorsel" / yol).exists():
+                            raise SystemExit(f"{kad} › {k['ad']}: görsel yok: docs/ogrenme/gorsel/{yol}")
+                        ekran.append({"src": yol, "alt": aciklama.strip() or k["ad"]})
+                if ekran:
+                    ozet["ekran"] = ekran
+                if k.get("akis"):
+                    ozet["akis"] = [x.strip() for x in re.split(r"\s*→\s*", " ".join(k["akis"].split())) if x.strip()]
+                if k.get("sayilar"):
+                    ozet["sayilar"] = [[a.strip(), b.strip()] for a, _, b in (x.partition("=") for x in k["sayilar"].split(";")) if a.strip() and b.strip()]
                 if hata:
                     ozet["ne"] = f"{k['olay']} Kök neden: {k['kok']} Kural: {k['kural']}"
                     ortak = {"unite": uid, "bolum": b["ad"], "anahtar": anahtar, "ipuclari": ip, "kaynak": kay}

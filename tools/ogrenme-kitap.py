@@ -45,6 +45,11 @@ def kaynak_md(k, depo_varsayilan):
     ad = (f"{depo}/" if "depo" in k else "") + k["dosya"] + (f" satır {n}" if n else "")
     return f"[{ad}]({url})"
 
+def sayi_karti(etiket, deger):
+    """Sayı kartı: büyük yazı kısa değer, ayrıntı (parantez) etikete."""
+    ana, _, ek = deger.partition(" (")
+    return [ana.strip(), etiket + (f" ({ek}" if ek else "")]
+
 def tek(t):
     return " ".join(re.sub(r"```.*?```", " (komut bloğu) ", t, flags=re.S).split())
 
@@ -85,13 +90,25 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
                             o = s["ozet"]
                             ek = "".join(f" *{e}:* {tek(o[a])}" for a, e in (("zaman", "Ne zaman"), ("alternatif", "Alternatifler"), ("proje", "Senin projelerinde"), ("dikkat", "Dikkat")) if o.get(a))
                             md_.append(f"**{o['konu']}**" + (f" ({tek(o['nerede'])})" if o.get("nerede") else "") + f": {tek(o['ne'])}" + ek)
-                    ozet.append({"baslik": f"{u['ad']} · {bolum}", "maddeler": md_})
+                    bol = {"baslik": f"{u['ad']} · {bolum}", "maddeler": md_}
+                    oz = [s["ozet"] for s in qs if s["bolum"] == bolum and "ozet" in s]
+                    resim = [dict(r, src="kitaplar/gorsel/" + r["src"]) for o in oz for r in o.get("ekran", [])]
+                    if resim:
+                        bol["resimler"] = resim
+                    g = next(({"tip": "akis", "adimlar": o["akis"]} for o in oz if o.get("akis")), None) or \
+                        next(({"tip": "sayilar", "kartlar": [sayi_karti(e, d) for e, d in o["sayilar"]]} for o in oz if o.get("sayilar")), None)
+                    if g:
+                        bol["gorsel"] = g
+                    ozet.append(bol)
             elif not (kitapcikli and ortak_mi):
                 ozet.append({"baslik": u["ad"], "maddeler": [f"**{s['soru']}** {kisa(s['cevap'], 260)}" for s in qs]})
             for s in qs:
                 if "ozet" in s:
                     o = s["ozet"]
-                    kartlar.append({"on": o["konu"], "alt": f"{u['ad']} › {s['bolum']}", "arka": o["arka"]})
+                    kart = {"on": o["konu"], "alt": f"{u['ad']} › {s['bolum']}", "arka": o["arka"]}
+                    if o.get("ekran"):
+                        kart["resim"] = dict(o["ekran"][0], src="kitaplar/gorsel/" + o["ekran"][0]["src"])
+                    kartlar.append(kart)
                     ciftler.append([o["konu"], kisa(o["ne"], 90)])
                 elif s["tur"] in ("yaz", "mulakatci") and len(s["cevap"]) <= 600:
                     kartlar.append({"on": s["soru"], "alt": u["ad"], "arka": s["cevap"]})
@@ -125,4 +142,9 @@ ortak = sum(1 for b in BANKALAR if b[3])
 kitap = {"id": "projeler", "tur": "proje", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
          "kaynak": "Hâkimiyet Atölyesi: ilk dört ünite genel el kitapları (sunucu ve altyapı, geliştirme araçları, uygulama mimarisi, kalite ve tasarım), sonrakiler projeler: ne yapar, hangi sorunu nasıl çözer, alternatifler ve neden seçilmedikleri. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
          "surum": "2026-12-05", "uniteler": projeler_uniteler}
+# Kitapçıklarda kullanılan görseller kitabın yanına kopyalanır (kitaplar/gorsel/...)
+import shutil
+GORSEL = D / "gorsel"
+if GORSEL.exists() and not str(CIKTI).startswith(str(D)):  # depodaki kopyaya görseller ikinci kez yazılmaz
+    shutil.copytree(GORSEL, CIKTI / "gorsel", dirs_exist_ok=True)
 (CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False) + "\n", encoding="utf-8")

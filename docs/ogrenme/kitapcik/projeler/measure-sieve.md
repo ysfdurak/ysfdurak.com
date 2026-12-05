@@ -2,6 +2,16 @@
 
 Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde neyi silebilirim?" (Temizle) ve "Bu model ne yapıyor?" (Belgele). Modeli ve raporu okuyup her öğenin nerede kullanıldığını bir bağımlılık grafiğinde izler. Kaynaklar: measure-sieve `docs/PROJE_REHBERI.md`, `docs/DESKTOP_TEST_PLANI.md`, `mcp/server.mjs`.
 
+
+## Bir bakışta
+
+### Measure Sieve tek ekranda
+**Nerede:** Measure Sieve → dosyayı bırak → Temizle
+**Ne işe yarar:** Dosya bırakılınca tek cümlelik sonuç gelir ("16 measure içinden 5 tanesi kullanılmıyor gibi"); altında her öğenin nedeni ve temizlik listesi.
+**Ekran:** measure-sieve/sonuc.webp | Sonuç ekranı: tek cümle, durum çubuğu ve temizlik listesi
+**Sayılar:** Okunan biçim = 5 (PBIX, PBIT, PBIP-TMSL, PBIP-TMDL, PBIR); Kaynağı bulunan sorgu = 253 / 258 (25 gerçek PBIX); MCP aracı = 9; Bağlayıcı kalıbı = 25
+**Anahtar:** tek cümle sonuç, neden, temizlik listesi
+
 ## Ürün
 
 ### Hangi sorunu çözüyor?
@@ -30,6 +40,8 @@ Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde ne
 **Nerede:** `core.js`
 **Ne işe yarar:** Her measure ve sütun bir düğüm; "A, B'yi kullanır" bir kenar (formül, KPI, dinamik biçim, sıralama sütunu). Kökler kesin kullanılan yerler: görseller, filtreler, koşullu biçimlendirme, ilişkiler, güvenlik rolleri, hesaplama grupları. Kökten yayılınca ulaşılamayanlar "kullanılmıyor gibi", yalnız kullanılmayanlarca kullanılanlar "zincirleme", yalnız gizli sayfa ya da yer iminde geçenler "kontrol et".
 **Senaryo:** "Neden yalnız görsellere bakmıyorsun?" → Görselde olmayan bir measure başka bir measure'ın içinde, koşullu biçimlendirmede ya da güvenlik rolünde kullanılıyor olabilir; silersen o görsel ya da kural bozulur. Grafik bu zinciri yakalar.
+**Akış:** Dosyayı aç → modeli ve raporu oku → düğümler ve kenarlar (formül, KPI, sıralama sütunu) → köklerden yay (görsel, filtre, ilişki, güvenlik rolü) → ulaşılamayan: kullanılmıyor gibi, zincirleme, kontrol et
+**Ekran:** measure-sieve/liste.webp | Her öğenin durumu ve nedeni: kullanılmıyor gibi, zincirleme, kontrol et
 **Anahtar:** düğüm kenar, kökten yayılma, kullanılmıyor gibi, zincirleme, kontrol et
 
 ### Neden "kullanılmıyor" değil "kullanılmıyor gibi"?
@@ -40,6 +52,7 @@ Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde ne
 **Nerede:** `removalPlan()`, `teScript()`, `web/js/clean.js`
 **Ne işe yarar:** Seçilenler topolojik sırayla dizilir (kullanan önce silinir); bozacak seçim uyarılır. Çıktı: Tabular Editor C# betiği ve veri sütunları için Power Query `Table.RemoveColumns` adımı. PBIT ve PBIP için temizlenmiş kopya üretilir ve aynı okuyucuyla beş denetimden geçer (seçilenler yok, başka öğe kaybolmadı, rapor alanları duruyor, yeni kırık başvuru yok, kullanılan hâlâ kullanılıyor).
 **Dikkat:** Uygulama dosyayı kendisi değiştirmez: silme geri dönüşü zor bir işlem, son karar ve son tuş kullanıcıda.
+**Ekran:** measure-sieve/dogrulama.webp | Temizlenmiş kopya ve doğrulama: beş denetim geçti
 **Anahtar:** topolojik sıra, C# betiği, Table.RemoveColumns, beş denetim, son tuş kullanıcıda
 
 ### Sayısal doğrulama: Desktop köprüsü
@@ -51,6 +64,8 @@ Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde ne
 **Nerede:** `lineage.js`, `explain.js`, `diagram.js`, `docgen.js`
 **Ne işe yarar:** Aynı grafik ters yönde: bir sayının hangi kaynaktan geldiğini gösterir. M kodu çalıştırılmadan metin olarak okunup 25 bağlayıcı kalıbıyla kaynak bulunur; DAX küçük bir ayrıştırıcıyla cümleye çevrilir (tanınmayan formül hiç açıklanmaz); devir belgesi Markdown ya da betiksiz HTML olarak üretilir.
 **Senin projelerinde:** 25 gerçek PBIX'te 258 sorgunun 253'ünün kaynağı bulundu.
+**Ekran:** measure-sieve/belgele-soyagaci.webp | Soyağacı: bir sayının kaynaktan görsele yolu
+measure-sieve/belgele-iliskiler.webp | İlişki diyagramı ve devir belgesi
 **Anahtar:** ters yön, 25 bağlayıcı, emin değilse açıklama yok, betiksiz HTML
 
 ## Mimari kararları

@@ -15,6 +15,71 @@
     {
       "id": "pm-projeler-measure-sieve-01",
       "tur": "yaz",
+      "soru": "Measure Sieve tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dosya bırakılınca tek cümlelik sonuç gelir (\"16 measure içinden 5 tanesi kullanılmıyor gibi\"); altında her öğenin nedeni ve temizlik listesi.",
+      "ozet": {
+        "konu": "Measure Sieve tek ekranda",
+        "arka": "**Nerede:** Measure Sieve → dosyayı bırak → Temizle\n\n**Ne işe yarar:** Dosya bırakılınca tek cümlelik sonuç gelir (\"16 measure içinden 5 tanesi kullanılmıyor gibi\"); altında her öğenin nedeni ve temizlik listesi.",
+        "nerede": "Measure Sieve → dosyayı bırak → Temizle",
+        "ne": "Dosya bırakılınca tek cümlelik sonuç gelir (\"16 measure içinden 5 tanesi kullanılmıyor gibi\"); altında her öğenin nedeni ve temizlik listesi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "measure-sieve/sonuc.webp",
+            "alt": "Sonuç ekranı: tek cümle, durum çubuğu ve temizlik listesi"
+          }
+        ],
+        "sayilar": [
+          [
+            "Okunan biçim",
+            "5 (PBIX, PBIT, PBIP-TMSL, PBIP-TMDL, PBIR)"
+          ],
+          [
+            "Kaynağı bulunan sorgu",
+            "253 / 258 (25 gerçek PBIX)"
+          ],
+          [
+            "MCP aracı",
+            "9"
+          ],
+          [
+            "Bağlayıcı kalıbı",
+            "25"
+          ]
+        ]
+      },
+      "unite": "projeler-measure-sieve",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "tek cümle sonuç",
+        "neden",
+        "temizlik listesi"
+      ],
+      "ipuclari": [
+        "Measure Sieve → dosyayı bırak → Temizle",
+        "Measure Sieve proje dosyası › Bir bakışta",
+        "Dosya bırakılınca tek cümlelik sonuç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Measure Sieve tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-02",
+      "tur": "yaz",
       "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Power BI modelleri zamanla denenmiş ama kullanılmamış measure'larla, hiç görsele girmemiş sütunlarla dolar: model ağırlaşır, yeni gelenin kafası karışır. Rapor devredilirken de \"bu sayı nereden geliyor?\" sorusunun cevabı kimsede yoktur.",
       "ozet": {
@@ -55,7 +120,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-02",
+      "id": "pm-projeler-measure-sieve-03",
       "tur": "yaz",
       "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Measure Killer gibi araçlar güçlü ama kurulum ister. Measure Sieve kurulum istemiyor, dosya bilgisayardan çıkmıyor, Türkçe; her sonucun nedenini cümleyle söylüyor, temizlenmiş kopyayı kendisi üretip doğruluyor ve aynı analizi Claude'a MCP olarak açıyor.",
@@ -98,7 +163,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-02s",
+      "id": "pm-projeler-measure-sieve-03s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"Measure Killer varken neden bu?\" diyor.",
       "cevap": "Kullanıcının kısıtından başla: kurum bilgisayarına program kurulamıyor ve dosya dışarı çıkamıyorsa tarayıcıda yerel çalışan araç tek seçenek. Sonra farkı söyle: neden açıklaması, doğrulanmış temiz kopya, devir belgesi ve MCP. Rakibin olgunluğunu da kabul et.",
@@ -124,7 +189,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-03",
+      "id": "pm-projeler-measure-sieve-04",
       "tur": "yaz",
       "soru": "Bir ürün, iki mod: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Temizle ve Belgele aynı dosyada art arda yapılan işler; kodun yaklaşık %70'i (okuyucular, bağımlılık grafiği, rapor kullanımı) ortak.",
@@ -166,7 +231,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-03a",
+      "id": "pm-projeler-measure-sieve-04a",
       "tur": "mulakatci",
       "soru": "Bir ürün, iki mod: başka hangi yollar var, neden bu?",
       "cevap": "Ayrı \"Power BI Belgeleyici\" projesi: kopya kod, iki bakım; portföyde tek derin araç iki ince araçtan güçlü durur.",
@@ -191,7 +256,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-04",
+      "id": "pm-projeler-measure-sieve-05",
       "tur": "yaz",
       "soru": "Dosyayı açmak: PBIX, PBIT, PBIP: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PBIX bir ZIP; içindeki model Xpress9 ile sıkıştırılmış ikili. Tarayıcıda dört adımda açılıyor (ZIP → Xpress9 → ABF → metadata.sqlitedb). PBIT'te model JSON (TMSL); PBIP'te klasör (TMSL ya da TMDL, rapor için PBIR). Beş biçim aynı rapor için bayt bayt aynı M kodunu verdi. Dikkat: Veri satırları okunmaz, PBIX'e hiç yazılmaz.",
@@ -234,7 +299,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-05",
+      "id": "pm-projeler-measure-sieve-06",
       "tur": "yaz",
       "soru": "Bağımlılık grafiği: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her measure ve sütun bir düğüm; \"A, B'yi kullanır\" bir kenar (formül, KPI, dinamik biçim, sıralama sütunu). Kökler kesin kullanılan yerler: görseller, filtreler, koşullu biçimlendirme, ilişkiler, güvenlik rolleri, hesaplama grupları. Kökten yayılınca ulaşılamayanlar \"kullanılmıyor gibi\", yalnız kullanılmayanlarca kullanılanlar \"zincirleme\", yalnız gizli sayfa ya da yer iminde geçenler \"kontrol et\".",
@@ -253,7 +318,20 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "measure-sieve/liste.webp",
+            "alt": "Her öğenin durumu ve nedeni: kullanılmıyor gibi, zincirleme, kontrol et"
+          }
+        ],
+        "akis": [
+          "Dosyayı aç",
+          "modeli ve raporu oku",
+          "düğümler ve kenarlar (formül, KPI, sıralama sütunu)",
+          "köklerden yay (görsel, filtre, ilişki, güvenlik rolü)",
+          "ulaşılamayan: kullanılmıyor gibi, zincirleme, kontrol et"
+        ]
       },
       "unite": "projeler-measure-sieve",
       "bolum": "Çalışma mantığı",
@@ -277,7 +355,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-05s",
+      "id": "pm-projeler-measure-sieve-06s",
       "tur": "senaryo",
       "soru": "\"Neden yalnız görsellere bakmıyorsun?\"",
       "cevap": "Görselde olmayan bir measure başka bir measure'ın içinde, koşullu biçimlendirmede ya da güvenlik rolünde kullanılıyor olabilir; silersen o görsel ya da kural bozulur. Grafik bu zinciri yakalar.",
@@ -303,7 +381,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-06",
+      "id": "pm-projeler-measure-sieve-07",
       "tur": "yaz",
       "soru": "Neden \"kullanılmıyor\" değil \"kullanılmıyor gibi\"?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yüklenmeyen raporlar, Excel pivotları, sayfalandırılmış raporlar ve dışarıdan yazılan DAX sorguları dosyada görünmez. En sık yanlış alarm aynı modeli kullanan başka bir raporun yüklenmemesi; o rapor da eklenince sonuç güncellenir.",
@@ -344,7 +422,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-07",
+      "id": "pm-projeler-measure-sieve-08",
       "tur": "yaz",
       "soru": "Silme planı ve temiz kopya: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Seçilenler topolojik sırayla dizilir (kullanan önce silinir); bozacak seçim uyarılır. Çıktı: Tabular Editor C# betiği ve veri sütunları için Power Query `Table.RemoveColumns` adımı. PBIT ve PBIP için temizlenmiş kopya üretilir ve aynı okuyucuyla beş denetimden geçer (seçilenler yok, başka öğe kaybolmadı, rapor alanları duruyor, yeni kırık başvuru yok, kullanılan hâlâ kullanılıyor). Dikkat: Uygulama dosyayı kendisi değiştirmez: silme geri dönüşü zor bir işlem, son karar ve son tuş kullanıcıda.",
@@ -363,7 +441,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Uygulama dosyayı kendisi değiştirmez: silme geri dönüşü zor bir işlem, son karar ve son tuş kullanıcıda."
+        "dikkat": "Uygulama dosyayı kendisi değiştirmez: silme geri dönüşü zor bir işlem, son karar ve son tuş kullanıcıda.",
+        "ekran": [
+          {
+            "src": "measure-sieve/dogrulama.webp",
+            "alt": "Temizlenmiş kopya ve doğrulama: beş denetim geçti"
+          }
+        ]
       },
       "unite": "projeler-measure-sieve",
       "bolum": "Çalışma mantığı",
@@ -387,7 +471,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-08",
+      "id": "pm-projeler-measure-sieve-09",
       "tur": "yaz",
       "soru": "Sayısal doğrulama: Desktop köprüsü: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yapısal doğrulama \"bir şey kırılmadı\" der ama rakamı görmez; tarayıcıda veri motoru yok. MCP sunucusu açık Power BI Desktop'ın motoruna bağlanır, her görsel için `SUMMARIZECOLUMNS` sorgusu (en fazla 500 satır) kurar, temizlikten önce ve sonra çalıştırıp satır satır karşılaştırır. Yalnız `EVALUATE` gönderilir; model değişmez.",
@@ -429,7 +513,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-09",
+      "id": "pm-projeler-measure-sieve-10",
       "tur": "yaz",
       "soru": "Belgele: soyağacı ve devir belgesi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı grafik ters yönde: bir sayının hangi kaynaktan geldiğini gösterir. M kodu çalıştırılmadan metin olarak okunup 25 bağlayıcı kalıbıyla kaynak bulunur; DAX küçük bir ayrıştırıcıyla cümleye çevrilir (tanınmayan formül hiç açıklanmaz); devir belgesi Markdown ya da betiksiz HTML olarak üretilir. Senin projelerinde: 25 gerçek PBIX'te 258 sorgunun 253'ünün kaynağı bulundu.",
@@ -448,7 +532,17 @@
         "nasil": "",
         "alternatif": "",
         "proje": "25 gerçek PBIX'te 258 sorgunun 253'ünün kaynağı bulundu.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "measure-sieve/belgele-soyagaci.webp",
+            "alt": "Soyağacı: bir sayının kaynaktan görsele yolu"
+          },
+          {
+            "src": "measure-sieve/belgele-iliskiler.webp",
+            "alt": "İlişki diyagramı ve devir belgesi"
+          }
+        ]
       },
       "unite": "projeler-measure-sieve",
       "bolum": "Çalışma mantığı",
@@ -471,7 +565,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-10",
+      "id": "pm-projeler-measure-sieve-11",
       "tur": "yaz",
       "soru": "Neden tarayıcıda, sunucusuz?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Power BI dosyası kurumun verisini ve iş mantığını taşır; sunucuya gitmemesi en güçlü güvence. Kurulum gerekmediği için kurum bilgisayarında da açılır; bakım ve barındırma maliyeti yok.",
@@ -512,7 +606,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-10a",
+      "id": "pm-projeler-measure-sieve-11a",
       "tur": "mulakatci",
       "soru": "Neden tarayıcıda, sunucusuz?: başka hangi yollar var, neden bu?",
       "cevap": "Sunucuda analiz (dosya dışarı çıkar), masaüstü uygulaması (kurulum izni gerekir), Power BI Service API (lisans ve yetki gerekir).",
@@ -536,7 +630,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-11",
+      "id": "pm-projeler-measure-sieve-12",
       "tur": "yaz",
       "soru": "Neden yapay zekâsız, kural tabanlı açıklama?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birinci ilke: sunucu ve API yok, veri cihazdan çıkmaz. Kural tabanlı açıklama her seferinde aynı ve emin olunmayan formül açıklanmıyor; yanlış açıklama hiç açıklamadan kötü.",
@@ -578,7 +672,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-11a",
+      "id": "pm-projeler-measure-sieve-12a",
       "tur": "mulakatci",
       "soru": "Neden yapay zekâsız, kural tabanlı açıklama?: başka hangi yollar var, neden bu?",
       "cevap": "API ile dil modeli açıklaması: maliyet ve gizlilik; MCP sayesinde isteyen kullanıcı modeli kendi Claude'unda zaten kullanabiliyor.",
@@ -603,7 +697,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-12",
+      "id": "pm-projeler-measure-sieve-13",
       "tur": "yaz",
       "soru": "Neden dış kütüphane yok?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sitenin \"dış bağımlılık yok\" ilkesi ve sıkı CSP; 40 tabloya kadar basit diyagram yerleşimi yeterli. Devir belgesi e-postayla dolaşacağı için açıldığında hiçbir şey çalışmamalı, hiçbir yere bağlanmamalı.",
@@ -644,7 +738,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-12a",
+      "id": "pm-projeler-measure-sieve-13a",
       "tur": "mulakatci",
       "soru": "Neden dış kütüphane yok?: başka hangi yollar var, neden bu?",
       "cevap": "Graphviz/D3 (ağır, CSP istisnası), PDF kütüphanesi (ağır), Word çıktısı (sonraki sürüm).",
@@ -668,7 +762,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-13",
+      "id": "pm-projeler-measure-sieve-14",
       "tur": "yaz",
       "soru": "MCP: neden stdio ve izinli klasör?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Dokuz araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
@@ -710,7 +804,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-14",
+      "id": "pm-projeler-measure-sieve-15",
       "tur": "yaz",
       "soru": "Testler ve Windows testi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birim testleri (örnek rapor, çok modelli PBIP, TMDL, PBIX, DAX okuyucu, silme sırası, MCP protokolü, soyağacı, 20 measure'lık açıklama doğruluk seti) CI'da; Desktop testi Windows'ta zamanlanmış görevle oturum açılışında bir kez çalışıp raporu açıyor. Senin projelerinde: Windows testinden (1.2.1) üç ders: iki ekran \"görsel\"i farklı sayıyordu (çözüm sayıyı değil farkı adlandırmak); başlıksız iki kart aynı anahtarla birleşiyordu (doğrusu rapordaki benzersiz ad); tarayıcının dosya seçicisi klasör yolu vermediği için PBIP eşlenemiyordu (yarım okumak yerine kullanıcıya söylemek). Köprü veriyi Türkçe adlar bozulmasın diye konsol yerine UTF-8 geçici dosyalarla taşıyor.",
@@ -752,7 +846,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-15",
+      "id": "pm-projeler-measure-sieve-16",
       "tur": "yaz",
       "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
