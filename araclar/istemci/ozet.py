@@ -10,7 +10,8 @@ Kullanım: python3 ozet.py siteler.json sonuc/ durum.json
 Bulgu kuralı (tek ölçümün oynaklığı yüzünden):
   - yeni yayından sonraki ortanca ölçüm bütçeyi aşıyorsa bulgu ("yeni yayın");
   - yayın değişmediği hâlde aşım üst üste iki ölçümde sürüyorsa bulgu ("üst üste N");
-  - değişmemiş sitede tek seferlik aşım yalnız izlenir ("izleniyor").
+  - değişmemiş sitede tek seferlik aşım yalnız izlenir ("izleniyor");
+  - önceki kaydı olmayan sitedeki aşım bildirilmez ("ilk ölçüm"); bir sonraki ölçümde sürerse "üst üste 2" olur.
 """
 import datetime, json, pathlib, sys
 
@@ -84,9 +85,12 @@ for ad, adres, tur, *_ in ayar["siteler"]:
         kayit.append({"ad": ad, "tur": tur, "durum": "olculemedi"})
         continue  # durum değişmez: iz kaydedilmez, yarın yeniden denenir
     asim = asimlar(o)
+    ilk = "iz" not in eski  # önceki kayıt yok (ilk koşu, önbellek silinmiş ya da yeni eklenen site)
     ardisik = (eski.get("ardisik", 0) + 1) if asim and not yeni_yayin else (1 if asim else 0)
     if not asim:
         dz, bulgu = "tamam", False
+    elif ilk:
+        dz, bulgu = f"aşım: {', '.join(asim)} (ilk ölçüm, karşılaştırma yok)", False
     elif yeni_yayin:
         dz, bulgu = f"BULGU aşım: {', '.join(asim)} (yeni yayın)", True
     elif ardisik >= 2:
