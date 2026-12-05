@@ -1,0 +1,729 @@
+{
+  "surum": 1,
+  "proje": "ysfdurak.com",
+  "ad": "Araç ve komut defteri",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "Windows testlerinde, Power BI'da, sunucuda ve API'lerde kullanılan komutlar: ne yapar, neden kullanıldı. Kaynaklar başka depolarda olabilir (depo alanı).",
+  "uniteler": [
+    {
+      "id": "u1",
+      "ad": "PowerShell"
+    },
+    {
+      "id": "u2",
+      "ad": "Power BI iç yapısı"
+    },
+    {
+      "id": "u3",
+      "ad": "Windows ve Office testleri"
+    },
+    {
+      "id": "u4",
+      "ad": "API ve komut satırı"
+    },
+    {
+      "id": "u5",
+      "ad": "Test komutları"
+    }
+  ],
+  "sorular": [
+    {
+      "id": "ko-01",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Measure Sieve rakamları doğrulamak için neden bir PowerShell betiği (desktop.ps1) kullanıyor?",
+      "cevap": "Power BI Desktop arka planda bilgisayarda küçük bir Analysis Services motoru çalıştırır. Ona bağlanmanın yolu Microsoft'un .NET kütüphaneleri (ADOMD). Windows'ta bu kütüphaneyi kurulum yapmadan yükleyip kullanabilen hazır araç PowerShell. Node tarafı (desktop.mjs) betiği çağırır, sonucu JSON dosyasından okur.",
+      "anahtar": [
+        "Analysis Services",
+        ".NET|ADOMD",
+        "kurulum yapmadan|hazır",
+        "desktop.mjs"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.ps1",
+        "ilk yorum satırları",
+        "Power BI Desktop…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.ps1",
+          "alinti": "Açık Power BI Desktop'ın yerel Analysis Services motoruna bağlanır"
+        }
+      ]
+    },
+    {
+      "id": "ko-02",
+      "unite": "u1",
+      "tur": "senaryo",
+      "soru": "desktop.ps1 sonucu konsola yazdırsaydı Türkçe measure adlarında ne olurdu? Bunun yerine ne yapıldı?",
+      "cevap": "Windows PowerShell 5.1'in konsolu UTF-8 değil; ş, ğ, İ gibi harfler bozulurdu ve Node tarafı yanlış adları karşılaştırırdı. Bu yüzden girdi ve çıktı geçici UTF-8 dosyalarla taşınıyor (-InFile, -OutFile; BOM'suz UTF8Encoding).",
+      "anahtar": [
+        "UTF-8",
+        "5.1",
+        "-InFile|-OutFile",
+        "bozul"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.ps1",
+        "ilk yorum satırları",
+        "Windows PowerShell 5.1'in…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.ps1",
+          "alinti": "Windows PowerShell 5.1 konsolu UTF-8 değildir"
+        }
+      ]
+    },
+    {
+      "id": "ko-03",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "PowerShell betiklerinin başındaki $ErrorActionPreference = 'Stop' ne işe yarar?",
+      "cevap": "PowerShell varsayılan olarak birçok hatada uyarı yazıp devam eder. 'Stop' her hatayı durdurucu hata yapar; try/catch ile yakalanır ve yarım, yanlış bir sonuç 'başarılı' gibi dönmez. Measure Sieve köprüsünde hata JSON'a ok: false olarak yazılır.",
+      "anahtar": [
+        "devam eder",
+        "durdur|Stop",
+        "try/catch|catch",
+        "yarım"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.ps1",
+        "param satırının altı",
+        "PowerShell varsayılan olarak…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.ps1",
+          "alinti": "$ErrorActionPreference = 'Stop'"
+        }
+      ]
+    },
+    {
+      "id": "ko-04",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Node, PowerShell'i -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ile çağırıyor. Her parametre neden var?",
+      "cevap": "-NoProfile: kullanıcının profil betiği yüklenmez, ortam her bilgisayarda aynı ve hızlı. -NonInteractive: betik kullanıcıdan bir şey isteyip asılı kalmaz. -ExecutionPolicy Bypass: yalnız bu çağrı için betik çalıştırma kısıtını aşar, sistem ayarını değiştirmez. -File: verilen betiği çalıştırır; ardından -InFile/-OutFile parametreleri gelir.",
+      "anahtar": [
+        "NoProfile|profil",
+        "NonInteractive|asılı",
+        "Bypass",
+        "sistem ayarını değiştirmez|yalnız bu çağrı"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.mjs",
+        "spawn satırı",
+        "-NoProfile: kullanıcının profil…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.mjs",
+          "alinti": "'-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass'"
+        }
+      ]
+    },
+    {
+      "id": "ko-05",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Measure Sieve açık Power BI Desktop'ın kullandığı portu nasıl buluyor?",
+      "cevap": "Desktop her açılışta yerel motor için rastgele bir port seçer ve bunu %LOCALAPPDATA%\\Microsoft\\Power BI Desktop\\AnalysisServicesWorkspaces\\<klasör>\\Data\\msmdsrv.port.txt dosyasına yazar (Store sürümünde farklı bir kök). Araç bu dosyaları okur; bağlantı dizesi Data Source=localhost:<port> olur.",
+      "anahtar": [
+        "msmdsrv.port.txt",
+        "AnalysisServicesWorkspaces",
+        "rastgele|her açılış",
+        "localhost"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.mjs",
+        "port arama",
+        "Desktop her açılışta…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.mjs",
+          "alinti": "msmdsrv.port.txt"
+        }
+      ]
+    },
+    {
+      "id": "ko-06",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Get-Process -Name PBIDesktop betikte ne için kullanılıyor?",
+      "cevap": "Çalışan Power BI Desktop sürecini bulup kurulu olduğu klasörü öğrenmek için; gereken DLL (Microsoft.PowerBI.AdomdClient.dll) o klasörden yüklenir. Böylece ayrıca bir kütüphane kurmak gerekmez ve DLL Desktop'ın sürümüyle uyumlu olur. Store sürümünde WindowsApps klasörü listelenemese de yol okunabilir.",
+      "anahtar": [
+        "süreç|Desktop",
+        "klasör",
+        "AdomdClient",
+        "uyumlu|kurmak gerekmez"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.ps1",
+        "Find-Adomd",
+        "Çalışan Power BI…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.ps1",
+          "alinti": "Get-Process -Name PBIDesktop"
+        }
+      ]
+    },
+    {
+      "id": "ko-07",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "ADOMD ile TOM arasındaki fark ne? Measure Sieve hangisini ne için kullanıyor?",
+      "cevap": "ADOMD sorgu çalıştırır, yani okur: desktop.ps1 yalnız EVALUATE gönderir, modele dokunmaz. TOM (Tabular Object Model) modelin nesnelerini değiştirir: desktop-tom.ps1 yalnız otomatik testte, Desktop'ın bellekteki modelinden measure siler ve kaydetmez; test Desktop'ı kaydetmeden kapatır, asıl dosya değişmez.",
+      "anahtar": [
+        "ADOMD",
+        "TOM",
+        "EVALUATE|okur",
+        "kaydetmez|yalnız test"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop-tom.ps1",
+        "ilk yorum satırları",
+        "ADOMD sorgu çalıştırır,…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop-tom.ps1",
+          "alinti": "YALNIZCA otomatik test için"
+        }
+      ]
+    },
+    {
+      "id": "ko-08",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "Sayısal doğrulamada her görsel için hangi DAX sorgusu kuruluyor? Neden TOPN 500?",
+      "cevap": "EVALUATE TOPN(500, SUMMARIZECOLUMNS(<sütunlar>, \"m1\", [Measure]), …) ORDER BY <sütunlar>: görselin alanlarını gruplayıp measure'ları hesaplar; sütunsuz görselde EVALUATE ROW(...). Sıralama sabit olduğu için önce ve sonra satır satır karşılaştırılabilir. 500 satır sınırı büyük tablolarda süreyi ve bellek kullanımını tutar.",
+      "anahtar": [
+        "EVALUATE",
+        "SUMMARIZECOLUMNS",
+        "500",
+        "ORDER BY|sıralama",
+        "ROW"
+      ],
+      "ipuclari": [
+        "measure-sieve › mcp/desktop.mjs",
+        "dosyanın başı",
+        "EVALUATE TOPN(500, SUMMARIZECOLUMNS(<sütunlar>,…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "mcp/desktop.mjs",
+          "alinti": "EVALUATE TOPN(500, SUMMARIZECOLUMNS("
+        }
+      ]
+    },
+    {
+      "id": "ko-09",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "PBIP klasöründe TMDL, TMSL ve PBIR ne demek? Git açısından neden önemli?",
+      "cevap": "TMSL modeli tek büyük JSON'da (model.bim) yazar. TMDL modeli girintili metin dosyalarına böler, her tablo bir dosya. PBIR raporun yeni biçimi: her sayfa ve görsel ayrı visual.json. Küçük dosyalar Git'te hangi measure'ın ya da görselin değiştiğini satır satır gösterir; tek büyük dosyada fark okunmaz.",
+      "anahtar": [
+        "JSON|model.bim",
+        "her tablo",
+        "visual.json",
+        "Git"
+      ],
+      "ipuclari": [
+        "measure-sieve › docs/PROJE_REHBERI.md",
+        "Bölüm 2",
+        "TMSL modeli tek…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "docs/PROJE_REHBERI.md",
+          "alinti": "**PBIR**: raporun yeni biçimi"
+        }
+      ]
+    },
+    {
+      "id": "ko-10",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "Measure Sieve'in ürettiği Tabular Editor C# betiği ne yapar? Kullanıcı onu nasıl çalıştırır?",
+      "cevap": "Seçilen measure, hesaplanmış sütun ve tabloları topolojik sırayla silen komutlardır. Tabular Editor, Desktop'a dış araç olarak bağlanır; betik C# Script penceresinde çalıştırılıp model kaydedilir. Veri sütunları için betik değil Power Query'de Table.RemoveColumns adımı önerilir. Önce kopya almak her ekranda hatırlatılır.",
+      "anahtar": [
+        "Tabular Editor",
+        "C#",
+        "dış araç",
+        "Table.RemoveColumns"
+      ],
+      "ipuclari": [
+        "measure-sieve › web/js/core.js › teScript",
+        "Bölüm 6",
+        "Seçilen measure, hesaplanmış…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "docs/PROJE_REHBERI.md",
+          "alinti": "**Tabular Editor C# betiği**"
+        }
+      ]
+    },
+    {
+      "id": "ko-11",
+      "unite": "u2",
+      "tur": "senaryo",
+      "soru": "Measure Sieve'in Desktop uçtan uca testi için 'desktop-e2e-kur.ps1 -Simdi' ve '-Kaldir' ne yapar?",
+      "cevap": "Betik testi Windows'ta zamanlanmış bir görev olarak kurar: parametresiz hâli bir sonraki oturum açılışında bir kez çalıştırır, -Simdi hemen çalıştırır, -Kaldir görevi siler. Test örnek dosyaları indirir, Desktop'ı açıp kapatır, değerleri ölçer ve Belgeler\\MeasureSieve-Test\\<tarih>\\rapor.md yazar; sonunda kendini siler.",
+      "anahtar": [
+        "zamanlanmış görev",
+        "-Simdi|hemen",
+        "-Kaldir|sil",
+        "rapor.md"
+      ],
+      "ipuclari": [
+        "measure-sieve › docs/DESKTOP_TEST_PLANI.md",
+        "Otomatik test",
+        "Betik testi Windows'ta…"
+      ],
+      "kaynak": [
+        {
+          "depo": "measure-sieve",
+          "dosya": "docs/DESKTOP_TEST_PLANI.md",
+          "alinti": "tools\\desktop-e2e-kur.ps1 -Simdi"
+        }
+      ]
+    },
+    {
+      "id": "ko-12",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "İndirdiğin bir Release dosyasının değiştirilmediğini Windows'ta nasıl doğrularsın?",
+      "cevap": "PowerShell'de (Get-FileHash .\\dosya.zip -Algorithm SHA256).Hash.ToLower() ile özeti hesaplayıp SHA256SUMS.txt'teki satırla karşılaştırırsın (Select-String ile bulunur). Git Bash'te sha256sum -c SHA256SUMS.txt --ignore-missing 'OK' der. Tek bir bayt değişse sonuç tutmaz.",
+      "anahtar": [
+        "Get-FileHash",
+        "SHA256",
+        "SHA256SUMS",
+        "sha256sum"
+      ],
+      "ipuclari": [
+        "ivme › docs/dersler/04-yayin-ve-kurulum-kiti.md",
+        "Kendin dene B",
+        "PowerShell'de (Get-FileHash .\\dosya.zip…"
+      ],
+      "kaynak": [
+        {
+          "depo": "ivme-oneri-kaizen",
+          "dosya": "docs/dersler/04-yayin-ve-kurulum-kiti.md",
+          "alinti": "(Get-FileHash .\\ivme-1.0.2-kurulum-kiti.zip -Algorithm SHA256).Hash.ToLower()"
+        }
+      ]
+    },
+    {
+      "id": "ko-13",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Excel VBA'da .Formula ile .FormulaLocal farkı ne?",
+      "cevap": ".Formula formülü İngilizce işlev adları ve virgül ayırıcıyla ister (=IF(A1>0,1,0)). .FormulaLocal Excel'in görüntü diline göre yazar (Türkçe Excel'de =EĞER(A1>0;1;0)). İkisi de aynı formül motoruna çevrilir; makro farklı dilde Excel'de de çalışsın istiyorsan .Formula kullanılır.",
+      "anahtar": [
+        ".Formula",
+        ".FormulaLocal",
+        "İngilizce",
+        "Türkçe|görüntü dili"
+      ],
+      "ipuclari": [
+        "kesit-excel › docs/PROJE_REHBERI.md",
+        "Excel'e sadakat",
+        ".Formula formülü İngilizce…"
+      ],
+      "kaynak": [
+        {
+          "depo": "kesit-excel",
+          "dosya": "docs/PROJE_REHBERI.md",
+          "alinti": "`.Formula` İngilizce formül ister, `.FormulaLocal` Türkçe"
+        }
+      ]
+    },
+    {
+      "id": "ko-14",
+      "unite": "u3",
+      "tur": "senaryo",
+      "soru": "Kesit Excel'in örnek makrosu FormulaLocal ile =EĞER(...) yazıyor. İngilizce menülü bir Excel'de ne olur?",
+      "cevap": "#NAME? hatası: İngilizce görüntü dilindeki Excel FormulaLocal'da IF ister; Türkçe bölge ayarı yetmez, belirleyici olan Office görüntü dili. Bu, gerçek Excel testinde (27 Kasım 2026) bulundu ve makro yorumu düzeltildi.",
+      "anahtar": [
+        "#NAME?",
+        "IF",
+        "görüntü dili",
+        "bölge ayarı"
+      ],
+      "ipuclari": [
+        "kesit-excel › docs/PROJE_REHBERI.md",
+        "Gerçek Excel testi tablosu",
+        "#NAME? hatası: İngilizce…"
+      ],
+      "kaynak": [
+        {
+          "depo": "kesit-excel",
+          "dosya": "docs/PROJE_REHBERI.md",
+          "alinti": "**#NAME?**: İngilizce menülü Excel `IF` ister"
+        }
+      ]
+    },
+    {
+      "id": "ko-15",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Kesit Excel'deki 191 Türkçe işlev adının doğru olduğunu nasıl kanıtladın?",
+      "cevap": "Office Türkçe dil paketi (tr-tr, 64 bit) kuruldu, Excel'in görüntü dili geçici olarak Türkçe yapıldı. Bir makro her adı İngilizce yazımla (.Formula) hücreye yazıp Excel'in Türkçe karşılığını (.FormulaLocal) okudu ve Kesit'in TR_EN tablosuyla karşılaştırdı. Sonra Excel yine İngilizceye alındı.",
+      "anahtar": [
+        "dil paketi",
+        "191",
+        ".FormulaLocal",
+        "TR_EN"
+      ],
+      "ipuclari": [
+        "kesit-excel › docs/PROJE_REHBERI.md",
+        "Türkçe Excel sınaması",
+        "Office Türkçe dil…"
+      ],
+      "kaynak": [
+        {
+          "depo": "kesit-excel",
+          "dosya": "docs/PROJE_REHBERI.md",
+          "alinti": "Microsoft'un Office dil paketi (tr-tr, 64 bit) kuruldu"
+        }
+      ]
+    },
+    {
+      "id": "ko-16",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Bir .bas makro dosyasını Excel'e nasıl alırsın? Kitabı neden .xlsm kaydedersin?",
+      "cevap": "Alt+F11 ile VBA düzenleyicisi açılır, Dosya > Dosya Al (Import File) ile .bas modülü içeri alınır. .xlsx biçimi makro saklayamaz; makrolu kitap .xlsm olarak kaydedilir. Türkçe harflerin bozulmaması için .bas dosyası Windows-1254 kodlamasında olmalı.",
+      "anahtar": [
+        "Alt+F11",
+        "Dosya Al|Import",
+        ".xlsm",
+        "1254"
+      ],
+      "ipuclari": [
+        "kesit-excel › docs/PROJE_REHBERI.md",
+        "Makro atölyesi testi",
+        "Alt+F11 ile VBA…"
+      ],
+      "kaynak": [
+        {
+          "depo": "kesit-excel",
+          "dosya": "docs/PROJE_REHBERI.md",
+          "alinti": "Alt+F11 > Dosya Al ile içeri alın"
+        }
+      ]
+    },
+    {
+      "id": "ko-17",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "REST API ile GraphQL farkı ne? gh pr create neden reddedildi, ne yapıldı?",
+      "cevap": "REST'te her kaynağın kendi adresi var ve işi HTTP fiili söyler (GET okur, POST oluşturur, PATCH değiştirir, DELETE siler). GraphQL'de tek adres var; ne istediğini sorguda tarif edersin, yalnız istenen alanlar döner. gh pr create GraphQL kullanır ve o oturumda GraphQL kapalıydı; aynı iş gh api repos/<sahip>/<depo>/pulls -f title=… -f head=… -f base=main ile REST'ten yapıldı.",
+      "anahtar": [
+        "REST",
+        "GraphQL",
+        "HTTP fiili|POST",
+        "gh api"
+      ],
+      "ipuclari": [
+        "docs/ogrenme/KOMUT_NOTLARI.md",
+        "gh pr create yerine gh api",
+        "REST'te her kaynağın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/KOMUT_NOTLARI.md",
+          "alinti": "## gh pr create yerine gh api (5 Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "ko-18",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Belgelerde hem 'ssh yusuf@SUNUCU_IP' hem 'ssh ysf' geçiyor. Fark ne?",
+      "cevap": "İkisi aynı sunucuya bağlanır. 'ysf' bir kısaltma: ~/.ssh/config dosyasındaki Host ysf bloğu adresi (HostName), kullanıcıyı (User yusuf) ve anahtarı (IdentityFile) tanımlar. Sunucu adresi değişirse yalnız bu dosya güncellenir.",
+      "anahtar": [
+        "~/.ssh/config|.ssh/config",
+        "Host",
+        "HostName|User",
+        "IdentityFile|anahtar"
+      ],
+      "ipuclari": [
+        "docs/ogrenme/KOMUT_NOTLARI.md",
+        "ssh ysf kısaltması",
+        "İkisi aynı sunucuya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/KOMUT_NOTLARI.md",
+          "alinti": "## ssh ysf kısaltması"
+        }
+      ]
+    },
+    {
+      "id": "ko-19",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Kurulum betiği neden 'curl … | bash' ile değil de önce indirilip 'less' ile okunup sonra çalıştırılıyor? curl -fsSL'deki harfler ne?",
+      "cevap": "İnternetten gelen betiği görmeden yönetici yetkisiyle çalıştırmamak için: önce dosyaya (-o) indirilir, less ile bakılır, sonra bash ile çalıştırılır. -f sunucu hata verirse boş dosya yerine hata döndürür, -sS ilerleme çubuğunu gizler ama hatayı gösterir, -L yönlendirmeyi izler.",
+      "anahtar": [
+        "less",
+        "-f",
+        "-L|yönlendirme",
+        "görmeden"
+      ],
+      "ipuclari": [
+        "sunucu/README.md",
+        "Kullanım (bir kez)",
+        "İnternetten gelen betiği…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "less ilk-kurulum.sh   # içeriğe göz at, q ile çık"
+        },
+        {
+          "dosya": "docs/ogrenme/KOMUT_NOTLARI.md",
+          "alinti": "## Neden önce indirip bakıyoruz: curl ile bash arasında less"
+        }
+      ]
+    },
+    {
+      "id": "ko-20",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "sudo install -m 755 ~/ysfdurak.com/sunucu/yedek.sh /usr/local/bin/ysf-yedek ne yapar? Neden cp değil?",
+      "cevap": "Betiği /usr/local/bin altına ysf-yedek adıyla kopyalar ve tek adımda izinleri 755 yapar (sahibi yazabilir, herkes çalıştırabilir). Böylece her yerden 'sudo ysf-yedek' ile çağrılır ve gece zamanlayıcısı hep aynı yolu bulur. cp izinleri ayrıca chmod ile ayarlamayı gerektirirdi.",
+      "anahtar": [
+        "/usr/local/bin",
+        "755",
+        "ysf-yedek",
+        "chmod|izin"
+      ],
+      "ipuclari": [
+        "sunucu/README.md",
+        "Güvenlik sertleştirme komutları",
+        "Betiği /usr/local/bin altına…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "sudo install -m 755 ~/ysfdurak.com/sunucu/yedek.sh /usr/local/bin/ysf-yedek"
+        }
+      ]
+    },
+    {
+      "id": "ko-21",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Cloudflare Workers projesinde gizli bir değer (ör. ilk yönetici şifresi) nasıl verilir, neden koda ya da wrangler.jsonc'ye yazılmaz?",
+      "cevap": "npx wrangler secret put IVME_ILK_SIFRE ile Cloudflare'e gizli değer olarak kaydedilir; çalışma anında ortam değişkeni olarak gelir. Koda ya da wrangler.jsonc'ye yazılsa açık depoda herkes görürdü. Kurum kurulumunda değer yoksa uygulama açılmaz; herkesçe bilinen başlangıç şifresi yalnız demoda.",
+      "anahtar": [
+        "wrangler secret put",
+        "açık depo|herkes görür",
+        "ortam değişkeni",
+        "açılmaz"
+      ],
+      "ipuclari": [
+        "wrangler.jsonc",
+        "GUVENLIK_TEMELI.md › 3. Sunucu uygulaması",
+        "npx wrangler secret…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "ilk yönetici parolası gizli değerden (ör. `wrangler secret put`)"
+        }
+      ]
+    },
+    {
+      "id": "ko-22",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "corepack enable ve pnpm install --frozen-lockfile ne yapar? --frozen-lockfile neden önemli?",
+      "cevap": "corepack enable, package.json'da yazan pnpm sürümünü etkinleştirir; herkes aynı paket yöneticisini kullanır. --frozen-lockfile kilit dosyasındaki sürümleri birebir kurar, kilit dosyası güncel değilse hata verir; CI'da ve kurulumda 'bende çalışıyordu' farkını önler.",
+      "anahtar": [
+        "corepack",
+        "pnpm sürüm|aynı paket yöneticisi",
+        "kilit dosyası|lockfile",
+        "birebir|hata verir"
+      ],
+      "ipuclari": [
+        "ivme › docs/LAB_BOZARAK_OGREN.md",
+        "Hazırlık",
+        "corepack enable, package.json'da…"
+      ],
+      "kaynak": [
+        {
+          "depo": "ivme-oneri-kaizen",
+          "dosya": "docs/LAB_BOZARAK_OGREN.md",
+          "alinti": "pnpm install --frozen-lockfile"
+        }
+      ]
+    },
+    {
+      "id": "ko-23",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Python projelerinde pip-compile --generate-hashes ve pip install --require-hashes neden kullanılıyor?",
+      "cevap": "requirements.in'deki doğrudan bağımlılıklardan, alt bağımlılıklar dahil her paketin sürümünü ve dosya özetini (hash) içeren requirements.txt üretilir. Kurulumda --require-hashes özeti tutmayan paketi reddeder; paket deposunda değiştirilmiş bir dosya kurulamaz. pip-audit aynı dosyayla bilinen açıkları tarar.",
+      "anahtar": [
+        "requirements.in",
+        "hash|özet",
+        "reddeder",
+        "pip-audit"
+      ],
+      "ipuclari": [
+        "sablonlar/python-servis/",
+        "GUVENLIK_TEMELI.md › 3b. Python",
+        "requirements.in'deki doğrudan bağımlılıklardan,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "`requirements.in` → `pip-compile --generate-hashes`"
+        }
+      ]
+    },
+    {
+      "id": "ko-24",
+      "unite": "u5",
+      "tur": "yaz",
+      "soru": "GitHub Actions'ta bir iş akışını elle nasıl çalıştırırsın? Sağlık kontrolünü denerken issue açılmasını nasıl önlersin?",
+      "cevap": "İş akışında workflow_dispatch tanımlıysa Actions → iş akışı → Run workflow ile çalışır; tanımlı girdiler (inputs) formda çıkar. Sağlık kontrolünde 'issue açılsın mı' kutusu kapatılırsa rapor çıkar, issue açılmaz. Komut satırından: gh workflow run <dosya>.",
+      "anahtar": [
+        "workflow_dispatch",
+        "Run workflow",
+        "inputs|girdi",
+        "issue"
+      ],
+      "ipuclari": [
+        "docs/IZLEME.md",
+        "Yanlış alarmı önleyen kurallar",
+        "İş akışında workflow_dispatch…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/IZLEME.md",
+          "alinti": "**Denemek için:** Actions → \"Sağlık kontrolü\" → Run workflow"
+        }
+      ]
+    },
+    {
+      "id": "ko-25",
+      "unite": "u5",
+      "tur": "senaryo",
+      "soru": "İvme'de kodu bozdun, tek başına çalıştırdığın entegrasyon testi yine de geçti. Neden?",
+      "cevap": "Entegrasyon testleri kaynak kodu değil, scripts/test.sh'in /tmp altına derlediği kopyayı çalıştırır. test.sh bir birim testi düşünce durur (set -e) ve derleme adımına gelmez; entegrasyon testi eski derlemeyi sınar. Ders: önce test.sh'i baştan sona çalıştır; bir testin geçmesi değiştirdiğin kodu sınadığı anlamına gelmez.",
+      "anahtar": [
+        "derlediği kopya|derleme",
+        "set -e",
+        "eski",
+        "test.sh"
+      ],
+      "ipuclari": [
+        "ivme › docs/SORU_BANKASI.md",
+        "Entegrasyon testi geçti ama…",
+        "Entegrasyon testleri kaynak…"
+      ],
+      "kaynak": [
+        {
+          "depo": "ivme-oneri-kaizen",
+          "dosya": "docs/SORU_BANKASI.md",
+          "alinti": "`test.sh` bir birim testi düşünce durur (`set -e`)"
+        }
+      ]
+    },
+    {
+      "id": "ko-26",
+      "unite": "u5",
+      "tur": "yaz",
+      "soru": "Python projelerinde CI'daki python -m pytest -q ve pip-audit adımları ne yapar?",
+      "cevap": "pytest tests/ klasöründeki testleri bulup çalıştırır; -q çıktıyı kısaltır, yalnız özet ve hatalar görünür. python -m ile çağırmak, doğru Python ortamındaki pytest'in çalışmasını garantiler. pip-audit requirements.txt'teki sabit sürümleri bilinen açık veritabanına karşı tarar.",
+      "anahtar": [
+        "pytest",
+        "-q",
+        "python -m",
+        "pip-audit"
+      ],
+      "ipuclari": [
+        "emanet › .github/workflows/test.yml",
+        "Testler adımı",
+        "pytest tests/ klasöründeki…"
+      ],
+      "kaynak": [
+        {
+          "depo": "emanet",
+          "dosya": ".github/workflows/test.yml",
+          "alinti": "python -m pytest -q"
+        }
+      ]
+    },
+    {
+      "id": "ko-27",
+      "unite": "u5",
+      "tur": "yaz",
+      "soru": "İvme'nin Docker imajını yerelde nasıl derleyip duman testinden geçirirsin? Beklenen son satır ne?",
+      "cevap": "docker build -f kurulum/Dockerfile -t ivme:deneme . ile imaj derlenir; bash kurulum/duman-testi.sh ivme:deneme imajı ağsız ve salt okunur başlatıp kurum kipini, kapalı geliştirme uçlarını ve yeniden başlatmada veri kalıcılığını dener. Beklenen son satır: 'Duman testi geçti: ivme:deneme'.",
+      "anahtar": [
+        "docker build",
+        "-t",
+        "duman-testi.sh",
+        "Duman testi geçti"
+      ],
+      "ipuclari": [
+        "ivme › kurulum/duman-testi.sh",
+        "Ders 4 › Kendin dene C",
+        "docker build -f…"
+      ],
+      "kaynak": [
+        {
+          "depo": "ivme-oneri-kaizen",
+          "dosya": "docs/dersler/04-yayin-ve-kurulum-kiti.md",
+          "alinti": "bash kurulum/duman-testi.sh ivme:deneme"
+        }
+      ]
+    },
+    {
+      "id": "ko-28",
+      "unite": "u5",
+      "tur": "yaz",
+      "soru": "Bozarak öğren laboratuvarında neden ayrı bir dal açılıyor (git switch -c) ve bitince her şey nasıl geri alınıyor?",
+      "cevap": "Bozuk kodun yanlışlıkla main'e gitmemesi için ayrı dalda çalışılır: git switch -c lab/bozarak-ogren. Değişiklikler commit edilmeden bırakılır; git checkout -- . çalışma klasöründeki bütün değişiklikleri son commit'e döndürür. Tek dosya için git checkout -- lib/model.ts.",
+      "anahtar": [
+        "git switch -c",
+        "main",
+        "git checkout -- .",
+        "son commit"
+      ],
+      "ipuclari": [
+        "ivme › docs/LAB_BOZARAK_OGREN.md",
+        "Kurallar",
+        "Bozuk kodun yanlışlıkla…"
+      ],
+      "kaynak": [
+        {
+          "depo": "ivme-oneri-kaizen",
+          "dosya": "docs/LAB_BOZARAK_OGREN.md",
+          "alinti": "`git checkout -- .` ile her şeyi eski hâline getir"
+        }
+      ]
+    }
+  ]
+}
