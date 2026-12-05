@@ -57,7 +57,7 @@ def kisa(t, n=220):
 projeler_uniteler = []
 toplam = 0
 for baslik, depo, yollar in BANKALAR:
-    sorular, bosluklar, ozet = [], [], []
+    sorular, bosluklar, ozet, kartlar, ciftler = [], [], [], [], []
     bankalar = [json.loads(y.read_text(encoding="utf-8")) for y in yollar]
     kitapcikli = any(any("ozet" in s for s in b["sorular"]) for b in bankalar)
     tum_kisa = [(s["unite"], kisa(s["cevap"])) for b in bankalar for s in b["sorular"] if s["tur"] != "bosluk"]
@@ -80,6 +80,13 @@ for baslik, depo, yollar in BANKALAR:
             elif not kitapcikli:
                 ozet.append({"baslik": u["ad"], "maddeler": [f"**{s['soru']}** {kisa(s['cevap'], 260)}" for s in qs]})
             for s in qs:
+                if "ozet" in s:
+                    o = s["ozet"]
+                    arka = (f"**Nerede:** {o['nerede']}\n\n" if o["nerede"] else "") + f"**Ne işe yarar:** {o['ne']}\n\n**Senin projelerinde:** {o['proje']}" + (f"\n\n**Dikkat:** {o['dikkat']}" if o["dikkat"] else "")
+                    kartlar.append({"on": o["konu"], "alt": f"{u['ad']} › {s['bolum']}", "arka": arka})
+                    ciftler.append([o["konu"], kisa(o["ne"], 90)])
+                elif s["tur"] in ("yaz", "mulakatci") and len(s["cevap"]) <= 600:
+                    kartlar.append({"on": s["soru"], "alt": u["ad"], "arka": s["cevap"]})
                 kay = " · ".join(kaynak_md(k, depo) for k in s["kaynak"])
                 if s["tur"] == "bosluk":
                     sec = list(s["secenekler"]); dogru = sec.index(s["cevap"])
@@ -93,15 +100,20 @@ for baslik, depo, yollar in BANKALAR:
                     rnd.shuffle(sec); dogru = sec.index(dogru_m)
                 konu = f"{u['ad']} › {s['bolum']}" if kitapcik else u["ad"]
                 sorular.append({"id": s["id"], "konu": f"{konu} · {TUR[s['tur']]}", "soru": s["soru"], "secenekler": sec, "dogru": dogru,
-                                "aciklama": f"{s['cevap']} **Kaynak:** {kay}", "hatirla": s["anahtar"], "ipuclari": s["ipuclari"]})
-    un = {"no": len(projeler_uniteler) + 1, "baslik": baslik, "ozet": ozet, "sorular": sorular}
+                                "aciklama": f"{s['cevap']} **Kaynak:** {kay}", "hatirla": s["anahtar"], "ipuclari": s["ipuclari"], "tip": s["tur"]})
+    un = {"no": len(projeler_uniteler) + 1, "baslik": baslik, "ozet": ozet, "sorular": sorular, "proje": True, "kartlar": kartlar}
+    oy = {}
     if bosluklar:
-        un["oyun"] = {"bosluklar": bosluklar}
+        oy["bosluklar"] = bosluklar
+    if len(ciftler) >= 5:
+        oy["ciftler"] = ciftler
+    if oy:
+        un["oyun"] = oy
     projeler_uniteler.append(un)
     toplam += len(sorular)
     print(baslik, len(sorular), "soru,", len(ozet), "özet bölümü")
 ortak = 2
-kitap = {"id": "projeler", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
+kitap = {"id": "projeler", "tur": "proje", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
          "kaynak": "Hâkimiyet Atölyesi: ilk iki ünite ortak konular (Cloudflare, GitHub, VPS, PowerShell ve Windows, Power BI dosyaları, Git ve komut satırı kitapçıkları), sonrakiler projeler. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
          "surum": "2026-12-05", "uniteler": projeler_uniteler}
 (CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False) + "\n", encoding="utf-8")
