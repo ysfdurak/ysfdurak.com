@@ -57,6 +57,15 @@ for (const yol of dosyalar) {
       else if (!metin.includes(k.alinti)) h(`kaynak koptu: ${ad} içinde "${k.alinti}" bulunamadı`);
     }
   }
+  for (const c of banka.ciftler || []) {
+    const h = m => hatalar.push(`çift ${c.sol}: ${m}`);
+    if (!c.proje || !c.sol || !c.sag || !c.kaynak) { h('proje, sol, sag ya da kaynak eksik'); continue; }
+    const metin = await oku(c.kaynak.depo, c.kaynak.dosya);
+    const ad = (c.kaynak.depo ? c.kaynak.depo + '/' : '') + c.kaynak.dosya;
+    if (metin === null) h(`kaynak dosyası okunamadı: ${ad}`);
+    else if (!metin.includes(c.kaynak.alinti)) h(`kaynak koptu: ${ad} içinde "${c.kaynak.alinti}" bulunamadı`);
+  }
+  if (banka.ciftler) console.log(`${banka.ad}: ${banka.ciftler.length} çift (${yol})`);
   const sayac = {};
   for (const s of banka.sorular) sayac[s.unite] = (sayac[s.unite] || 0) + 1;
   console.log(`${banka.ad}: ${banka.sorular.length} soru, ${uniteler.size} ünite (${yol})`);
