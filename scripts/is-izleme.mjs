@@ -1,0 +1,86 @@
+// Zamanlanmış iş izleme: bütün portföy depolarındaki zamanlanmış iş akışları gerçekten çalışıyor mu?
+// Neden: GitHub, 60 gün etkinlik olmayan depoda zamanlanmış iş akışlarını sessizce kapatır (disabled_inactivity);
+// sağlık kontrolü, yük testi ya da güvenlik taraması haber vermeden durabilir (hata defteri: "Zamanlanmış iş akışları
+// sessizce duruyordu"). Bu betik her gün bakar; duran iş için "durdu" etiketli issue açar, düzelince kapatır.
+//
+// Yerelde deneme (issue açmaz, gh CLI ile okur):  GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+const SAHIP = 'ysfdurak';
+const TOKEN = process.env.GITHUB_TOKEN;
+const DEPOLAR = ['ysfdurak.com', ...readFileSync(new URL('../araclar/guvenlik/depolar.txt', import.meta.url), 'utf8')
+  .split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#') && s !== 'ysfdurak.com')];
+
+const gh = async (yol, secenek = {}) => {
+  if (process.env.GH_CLI && !secenek.method) {
+    try { return JSON.parse(execFileSync('gh', ['api', yol], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return null; }
+  }
+  const r = await fetch(`https://api.github.com${yol}`, {
+    ...secenek,
+    headers: { ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}), accept: 'application/vnd.github+json', 'content-type': 'application/json' },
+  });
+  if (r.status === 404) return null;
+  if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${yol}: ${(await r.text()).slice(0, 200)}`);
+  return r.status === 204 ? null : r.json();
+};
+
+// cron ifadesinden "en geç kaç günde bir çalışmalı" (bir gün pay ile)
+function azamiGun(cron) {
+  const [, , gun, , haftaGunu] = cron.trim().split(/\s+/);
+  if (gun && gun !== '*' && !gun.startsWith('*/')) return 32;   // ayda bir
+  if (haftaGunu && haftaGunu !== '*') return 8;                 // haftada bir
+  return 2;                                                      // günlük ya da daha sık
+}
+
+const sorunlar = [];
+let bakilan = 0;
+for (const depo of DEPOLAR) {
+  const liste = await gh(`/repos/${SAHIP}/${depo}/actions/workflows?per_page=100`);
+  if (!liste) continue;
+  for (const wf of liste.workflows || []) {
+    if (!wf.path?.startsWith('.github/workflows/')) continue;
+    const icerik = await gh(`/repos/${SAHIP}/${depo}/contents/${wf.path}`);
+    const metin = icerik?.content ? Buffer.from(icerik.content, 'base64').toString('utf8') : '';
+    const cronlar = [...metin.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+    if (!cronlar.length) continue;
+    bakilan++;
+    const ad = `${depo} · ${wf.name}`;
+    if (wf.state !== 'active') {
+      sorunlar.push({ ad, url: wf.html_url, neden: wf.state === 'disabled_inactivity' ? '60 gün etkinlik olmadığı için GitHub kapattı' : `durum: ${wf.state}` });
+      continue;
+    }
+    const sinir = Math.min(...cronlar.map(azamiGun));
+    const son = await gh(`/repos/${SAHIP}/${depo}/actions/workflows/${wf.id}/runs?event=schedule&per_page=1`);
+    const run = son?.workflow_runs?.[0];
+    const gun = run ? (Date.now() - new Date(run.created_at).getTime()) / 864e5 : Infinity;
+    const yeni = (Date.now() - new Date(wf.updated_at || wf.created_at).getTime()) / 864e5 < sinir; // yeni eklenen ya da zamanlaması yeni değişen iş
+    if (gun > sinir && !yeni) sorunlar.push({ ad, url: wf.html_url, neden: run ? `son zamanlanmış çalışma ${Math.floor(gun)} gün önce (beklenen en çok ${sinir} gün)` : 'hiç zamanlanmış çalışma yok' });
+  }
+}
+
+console.log(`${DEPOLAR.length} depoda ${bakilan} zamanlanmış iş akışına bakıldı; ${sorunlar.length} sorun.`);
+for (const s of sorunlar) console.log(`- ${s.ad}: ${s.neden}`);
+
+const REPO = process.env.GITHUB_REPOSITORY;
+if (!TOKEN || !REPO || process.env.ISSUE_AC === 'false') process.exit(sorunlar.length ? 1 : 0);
+
+const ETIKET = 'durdu';
+const isaret = (s) => `<!-- is-izleme:${s.ad} -->`;
+await gh(`/repos/${REPO}/labels`, { method: 'POST', body: JSON.stringify({ name: ETIKET, color: 'fbca04', description: 'Zamanlanmış iş çalışmıyor' }) });
+const acik = (await gh(`/repos/${REPO}/issues?state=open&labels=${ETIKET}&per_page=100`)) || [];
+for (const s of sorunlar) {
+  if (acik.some((i) => i.body?.includes(isaret(s)))) continue;
+  await gh(`/repos/${REPO}/issues`, { method: 'POST', body: JSON.stringify({
+    title: `⏸ Durdu: ${s.ad}`, labels: [ETIKET],
+    body: `${isaret(s)}\n**İş akışı:** ${s.url}\n**Neden:** ${s.neden}\n\nYeniden açmak: iş akışı sayfasında **Enable workflow**, sonra **Run workflow**. Düzelince bu kayıt kendiliğinden kapanır.`,
+  }) });
+  console.log(`Issue açıldı: ${s.ad}`);
+}
+for (const i of acik) {
+  if (sorunlar.some((s) => i.body?.includes(isaret(s)))) continue;
+  await gh(`/repos/${REPO}/issues/${i.number}/comments`, { method: 'POST', body: JSON.stringify({ body: '🟢 Yeniden çalışıyor.' }) });
+  await gh(`/repos/${REPO}/issues/${i.number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed', state_reason: 'completed' }) });
+  console.log(`Issue kapandı: ${i.title}`);
+}
+process.exit(sorunlar.length ? 1 : 0);

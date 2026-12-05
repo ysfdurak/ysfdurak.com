@@ -16,6 +16,8 @@ bu durumda sonuç "temiz" sayılmaz ve açık issue kapatılmaz).
 İstisnalar: araclar/guvenlik/istisnalar.json (her istisna gerekçesiyle).
 """
 import json, os, re, subprocess, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eski_karar  # noqa: E402  (aynı klasör)
 from collections import Counter
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +92,14 @@ def tara(d, audit=False):
                 b('orta', 'actions-surum', f'Sürümsüz action: {u}', wf)
         if re.search(r'run:.*\$\{\{\s*github\.event\.(issue|pull_request|comment|review)[a-z_.]*\.(title|body|head_ref)', t):
             b('YÜKSEK', 'actions-enjeksiyon', 'Kullanıcı metni doğrudan run: içinde', wf)
+        # Hata defteri: "cron saat dilimi karışıklığı" — Actions cron'u UTC'dir; satırda yerel saat notu olsun
+        for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
+            if c.strip('\'"') != '*/10 * * * *':
+                b('düşük', 'cron-saat', f'cron {c} için yerel saat notu yok (ör. # 07:37 TR); Actions cron UTC çalışır', wf)
+
+    # --- Eski karar ifadeleri (hata defteri: "Yeni ürün kararı bütün belgelere yayılmadı")
+    for f, n, yeni, satir in eski_karar.denetle(d, depo):
+        b('orta', 'eski-karar', f'Değişmiş kararın eski ifadesi (yenisi: {yeni}): {satir[:80]}', f'{f}:{n}')
 
     # --- Web sayfaları: CSP ve dış kaynak
     hdr = ''.join(oku(os.path.join(d, f)) for f in F if f.endswith('_headers'))

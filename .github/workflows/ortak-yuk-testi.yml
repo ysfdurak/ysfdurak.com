@@ -6,7 +6,7 @@ name: ortak-yuk-testi
 on:
   # Her gece 03:17 (Türkiye) — varsayılan hedefler, tek ve komşu kipleri. Sonuçları sabah Claude okur.
   schedule:
-    - cron: '17 0 * * *'
+    - cron: '17 0 * * *'   # her gece 03:17 TR
   workflow_dispatch:
     inputs:
       hedefler:
