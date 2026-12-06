@@ -119,3 +119,12 @@ Hiç yapay zekâ: kullanıcı metni dışarı gitmez; maliyet yok (Aday Atölyes
 **Ne işe yarar:** Test (kod), kaynak denetimi (belge), ölçüm (model başarısı), alan uzmanı gözü (gerçekçilik). "Yapay zekâ yazdı" bir gerekçe değildir; doğrulanmamış çıktı yayımlanmaz.
 **Senin projelerinde:** Hâkimiyet sorularının her kaynağı CI'da denetleniyor; belgelerdeki sayılar yeniden ölçülüp düzeltildi (Emanet model başarısı, İvme öneri ölçeği).
 **Anahtar:** test, kaynak denetimi, ölçüm, alan uzmanı
+
+## Bizim yaptıklarımız: Anthropic API'yi bağlamak (Diyalog Atölyesi)
+
+### API anahtarı, kredi ve harcama tavanı
+**Nerede:** console.anthropic.com → Billing; API Keys
+**Ne işe yarar:** Diyalog Atölyesi'nin sunucusu Claude API'yi çağırıyor. Hesaba 100 $ kredi yüklendi; kart eklenmedi ve otomatik yükleme kapalı bırakıldı: kredi bitince harcama kendiliğinden durur, sürpriz fatura olmaz. Anahtar `diyalog-sunucu` adıyla oluşturuldu (hangi anahtarın nerede kullanıldığı belli olsun diye), sohbete yazılmadan kurulum betiğine yapıştırıldı. Sonra konsolda harcama tavanı ve uyarı da kondu.
+**Sayılar:** Ziyaretçi başına = günde en çok 3 oturum; Site toplamı = günde en çok 30 oturum; Yüklenen kredi = 100 $
+**Dikkat:** Uygulamadaki sınırlar ziyaretçinin IP'sine bakıyordu; güvenlik taramasında IP'nin taklit edilebildiği ve bu sınırın aşılabildiği bulundu. Düzeltme: gerçek IP yalnız istek Cloudflare'den geliyorsa `CF-Connecting-IP` başlığından alınıyor.
+**Anahtar:** kredi, kart yok, otomatik yükleme kapalı, anahtarı adlandır, harcama tavanı

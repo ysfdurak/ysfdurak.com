@@ -2782,6 +2782,336 @@
       ]
     },
     {
+      "id": "kg-github-51",
+      "tur": "yaz",
+      "soru": "1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "GitHub hesabında iki adımlı doğrulama açıldı. Hesap düzeyinde (Settings → Code security) Dependabot alerts ve Dependabot security updates bütün depolar için açıldı: açıklı bir bağımlılık bulununca e-posta gelir ve güncelleme PR'ı kendiliğinden açılır.",
+      "ozet": {
+        "konu": "1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot",
+        "arka": "**Ne işe yarar:** GitHub hesabında iki adımlı doğrulama açıldı. Hesap düzeyinde (Settings → Code security) Dependabot alerts ve Dependabot security updates bütün depolar için açıldı: açıklı bir bağımlılık bulununca e-posta gelir ve güncelleme PR'ı kendiliğinden açılır.",
+        "nerede": "",
+        "ne": "GitHub hesabında iki adımlı doğrulama açıldı. Hesap düzeyinde (Settings → Code security) Dependabot alerts ve Dependabot security updates bütün depolar için açıldı: açıklı bir bağımlılık bulununca e-posta gelir ve güncelleme PR'ı kendiliğinden açılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "2FA",
+        "hesap düzeyi Dependabot",
+        "otomatik güvenlik PR'ı"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub hesabında iki adımlı doğrulama…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-52",
+      "tur": "yaz",
+      "soru": "2. 17 depoya dal koruması: geçici token ve PowerShell betiği: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bütün depoların `main` dalına aynı kural kondu: PR zorunlu, testler yeşil olmadan birleştirme yok, zorla gönderme ve dal silme kapalı, birleşen dal kendiliğinden silinir. 17 depoyu tek tek tıklamak yerine PowerShell betiği (`kur.ps1` ve depo başına kural dosyası) kullanıldı. Betik için yalnız \"Administration: Read and write\" yetkili, 7 günlük ince ayarlı (fine-grained) bir token üretildi; iş bitince token silindi. Dikkat: Bu oturumdaki bağlantı dal korumasını ve depo oluşturmayı API'den yapamıyor (403). Yeni depoyu kullanıcı boş açar; korumayı ya betik ya da web arayüzü kurar.",
+      "ozet": {
+        "konu": "2. 17 depoya dal koruması: geçici token ve PowerShell betiği",
+        "arka": "**Ne işe yarar:** Bütün depoların `main` dalına aynı kural kondu: PR zorunlu, testler yeşil olmadan birleştirme yok, zorla gönderme ve dal silme kapalı, birleşen dal kendiliğinden silinir. 17 depoyu tek tek tıklamak yerine PowerShell betiği (`kur.ps1` ve depo başına kural dosyası) kullanıldı. Betik için yalnız \"Administration: Read and write\" yetkili, 7 günlük ince ayarlı (fine-grained) bir token üretildi; iş bitince token silindi.\n\n**Dikkat:** Bu oturumdaki bağlantı dal korumasını ve depo oluşturmayı API'den yapamıyor (403). Yeni depoyu kullanıcı boş açar; korumayı ya betik ya da web arayüzü kurar.",
+        "nerede": "",
+        "ne": "Bütün depoların `main` dalına aynı kural kondu: PR zorunlu, testler yeşil olmadan birleştirme yok, zorla gönderme ve dal silme kapalı, birleşen dal kendiliğinden silinir. 17 depoyu tek tek tıklamak yerine PowerShell betiği (`kur.ps1` ve depo başına kural dosyası) kullanıldı. Betik için yalnız \"Administration: Read and write\" yetkili, 7 günlük ince ayarlı (fine-grained) bir token üretildi; iş bitince token silindi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bu oturumdaki bağlantı dal korumasını ve depo oluşturmayı API'den yapamıyor (403). Yeni depoyu kullanıcı boş açar; korumayı ya betik ya da web arayüzü kurar.",
+        "akis": [
+          "Settings",
+          "Developer settings",
+          "Fine-grained tokens",
+          "yalnız gerekli yetki ve kısa süre",
+          "betiği bilgisayarda çalıştır",
+          "API ile doğrula",
+          "token'ı sil"
+        ]
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "main koruması",
+        "kur.ps1",
+        "kısa ömürlü dar token",
+        "iş bitince sil"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Bütün depoların `main` dalına aynı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 2. 17 depoya dal koruması: geçici token ve PowerShell betiği"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-53",
+      "tur": "yaz",
+      "soru": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yeni üç depoda kural elle kuruldu ve Claude API ile doğruladı. Dikkat: Kural eklenip Save/Create'e basılmadan sayfadan çıkılırsa kaydedilmez. Telefonda GitHub uygulamasında bu ayarlar yok; tarayıcıda masaüstü sitesi açılır.",
+      "ozet": {
+        "konu": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz)",
+        "arka": "**Nerede:** Depo → Settings → Branches → Add classic branch protection rule\n\n**Ne işe yarar:** Yeni üç depoda kural elle kuruldu ve Claude API ile doğruladı.\n\n**Nasıl:** Branch name pattern `main` → Require a pull request before merging (onay sayısı istenmez: tek kişi) → Require status checks to pass → arama kutusuna `test` yazıp seç → Create. Ardından Settings → General → Pull Requests → Automatically delete head branches.\n\n**Dikkat:** Kural eklenip Save/Create'e basılmadan sayfadan çıkılırsa kaydedilmez. Telefonda GitHub uygulamasında bu ayarlar yok; tarayıcıda masaüstü sitesi açılır.",
+        "nerede": "Depo → Settings → Branches → Add classic branch protection rule",
+        "ne": "Yeni üç depoda kural elle kuruldu ve Claude API ile doğruladı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "Branch name pattern `main` → Require a pull request before merging (onay sayısı istenmez: tek kişi) → Require status checks to pass → arama kutusuna `test` yazıp seç → Create. Ardından Settings → General → Pull Requests → Automatically delete head branches.",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kural eklenip Save/Create'e basılmadan sayfadan çıkılırsa kaydedilmez. Telefonda GitHub uygulamasında bu ayarlar yok; tarayıcıda masaüstü sitesi açılır."
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "classic rule",
+        "status check test",
+        "onay yok",
+        "dalı otomatik sil"
+      ],
+      "ipuclari": [
+        "Depo → Settings → Branches → Add classic branch protection rule",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Yeni üç depoda kural elle kuruldu ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz)"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-53n",
+      "tur": "yaz",
+      "soru": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz): adım adım nasıl yaparsın?",
+      "cevap": "Branch name pattern `main` → Require a pull request before merging (onay sayısı istenmez: tek kişi) → Require status checks to pass → arama kutusuna `test` yazıp seç → Create. Ardından Settings → General → Pull Requests → Automatically delete head branches.",
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "classic rule",
+        "status check test",
+        "onay yok",
+        "dalı otomatik sil"
+      ],
+      "ipuclari": [
+        "Depo → Settings → Branches → Add classic branch protection rule",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Yeni üç depoda kural elle kuruldu ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz)"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-54",
+      "tur": "yaz",
+      "soru": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Duruş ve Video İş Etüdü'nün Windows sürümleri önce git etiketi göndererek yayımlanıyordu; bilgisayarda git ile uğraşmamak için iş akışına elle tetikleme eklendi: Actions → Masaüstü (Windows) → Run workflow → `surum` kutusuna `v1.4.1`. İş akışı sürümün `package.json` ile aynı olduğunu denetler, etiketi ve Release'i kendisi oluşturur. ShiftFlow'da ise Release formu doldurulmuş bağlantıyla açılıp yalnız \"Publish release\"e basılır. Dikkat: Bu oturum Release oluşturamıyor ve etiket gönderemiyor; yayın düğmesine kullanıcı basar.",
+      "ozet": {
+        "konu": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak",
+        "arka": "**Ne işe yarar:** Duruş ve Video İş Etüdü'nün Windows sürümleri önce git etiketi göndererek yayımlanıyordu; bilgisayarda git ile uğraşmamak için iş akışına elle tetikleme eklendi: Actions → Masaüstü (Windows) → Run workflow → `surum` kutusuna `v1.4.1`. İş akışı sürümün `package.json` ile aynı olduğunu denetler, etiketi ve Release'i kendisi oluşturur. ShiftFlow'da ise Release formu doldurulmuş bağlantıyla açılıp yalnız \"Publish release\"e basılır.\n\n**Nasıl:** ```text\nhttps://github.com/ysfdurak/ShiftFlow/releases/new?tag=v3.11.1&target=main&title=ShiftFlow%20v3.11.1\n```\n\n**Dikkat:** Bu oturum Release oluşturamıyor ve etiket gönderemiyor; yayın düğmesine kullanıcı basar.",
+        "nerede": "",
+        "ne": "Duruş ve Video İş Etüdü'nün Windows sürümleri önce git etiketi göndererek yayımlanıyordu; bilgisayarda git ile uğraşmamak için iş akışına elle tetikleme eklendi: Actions → Masaüstü (Windows) → Run workflow → `surum` kutusuna `v1.4.1`. İş akışı sürümün `package.json` ile aynı olduğunu denetler, etiketi ve Release'i kendisi oluşturur. ShiftFlow'da ise Release formu doldurulmuş bağlantıyla açılıp yalnız \"Publish release\"e basılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```text\nhttps://github.com/ysfdurak/ShiftFlow/releases/new?tag=v3.11.1&target=main&title=ShiftFlow%20v3.11.1\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bu oturum Release oluşturamıyor ve etiket gönderemiyor; yayın düğmesine kullanıcı basar."
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "Run workflow ile yayın",
+        "sürüm denetimi",
+        "hazır doldurulmuş Release bağlantısı"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Duruş ve Video İş Etüdü'nün Windows…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 4. Masaüstü sürümlerini tarayıcıdan yayımlamak"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-54n",
+      "tur": "yaz",
+      "soru": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak: adım adım nasıl yaparsın?",
+      "cevap": "```text\nhttps://github.com/ysfdurak/ShiftFlow/releases/new?tag=v3.11.1&target=main&title=ShiftFlow%20v3.11.1\n```",
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "Run workflow ile yayın",
+        "sürüm denetimi",
+        "hazır doldurulmuş Release bağlantısı"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Duruş ve Video İş Etüdü'nün Windows…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 4. Masaüstü sürümlerini tarayıcıdan yayımlamak"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-55",
+      "tur": "yaz",
+      "soru": "5. GitHub Pages'i açmak ve depo bilgileri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kesit Excel'de Pages, bilgisayara bağlıyken Claude tarafından tarayıcıdan açıldı: Settings → Pages → Branch `main`, klasör `/ (root)` → Save. Depolarda About'taki dişliden açıklama ve site adresi yazıldı; boş Wiki ve Projects kapatıldı.",
+      "ozet": {
+        "konu": "5. GitHub Pages'i açmak ve depo bilgileri",
+        "arka": "**Ne işe yarar:** Kesit Excel'de Pages, bilgisayara bağlıyken Claude tarafından tarayıcıdan açıldı: Settings → Pages → Branch `main`, klasör `/ (root)` → Save. Depolarda About'taki dişliden açıklama ve site adresi yazıldı; boş Wiki ve Projects kapatıldı.",
+        "nerede": "",
+        "ne": "Kesit Excel'de Pages, bilgisayara bağlıyken Claude tarafından tarayıcıdan açıldı: Settings → Pages → Branch `main`, klasör `/ (root)` → Save. Depolarda About'taki dişliden açıklama ve site adresi yazıldı; boş Wiki ve Projects kapatıldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "Pages main root",
+        "About açıklama ve Website",
+        "boş özellikleri kapat"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Kesit Excel'de Pages, bilgisayara…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 5. GitHub Pages'i açmak ve depo bilgileri"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-56",
+      "tur": "yaz",
+      "soru": "6. Dependabot PR'larıyla çalışmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dependabot'un açtığı PR testleri geçerse birleştirildi. Eski tabana dayanan PR'a `@dependabot rebase` yorumu yazılarak güncellendi. Büyük sürüm atlayan bir öneri (Emanet'te yeni Python imajı) CI Docker imajını denemediği için kapatılıp Dependabot yalnız yama sürümlerini önerecek şekilde ayarlandı.",
+      "ozet": {
+        "konu": "6. Dependabot PR'larıyla çalışmak",
+        "arka": "**Ne işe yarar:** Dependabot'un açtığı PR testleri geçerse birleştirildi. Eski tabana dayanan PR'a `@dependabot rebase` yorumu yazılarak güncellendi. Büyük sürüm atlayan bir öneri (Emanet'te yeni Python imajı) CI Docker imajını denemediği için kapatılıp Dependabot yalnız yama sürümlerini önerecek şekilde ayarlandı.\n\n**Nasıl:** ```yaml\n# .github/dependabot.yml içinde (örnek biçim)\nignore:\n  - dependency-name: \"python\"\n    update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\n```",
+        "nerede": "",
+        "ne": "Dependabot'un açtığı PR testleri geçerse birleştirildi. Eski tabana dayanan PR'a `@dependabot rebase` yorumu yazılarak güncellendi. Büyük sürüm atlayan bir öneri (Emanet'te yeni Python imajı) CI Docker imajını denemediği için kapatılıp Dependabot yalnız yama sürümlerini önerecek şekilde ayarlandı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```yaml\n# .github/dependabot.yml içinde (örnek biçim)\nignore:\n  - dependency-name: \"python\"\n    update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "test geçerse birleştir",
+        "@dependabot rebase",
+        "büyük sürüme ignore"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Dependabot'un açtığı PR testleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 6. Dependabot PR'larıyla çalışmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-56n",
+      "tur": "yaz",
+      "soru": "6. Dependabot PR'larıyla çalışmak: adım adım nasıl yaparsın?",
+      "cevap": "```yaml\n# .github/dependabot.yml içinde (örnek biçim)\nignore:\n  - dependency-name: \"python\"\n    update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\n```",
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "test geçerse birleştir",
+        "@dependabot rebase",
+        "büyük sürüme ignore"
+      ],
+      "ipuclari": [
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Dependabot'un açtığı PR testleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 6. Dependabot PR'larıyla çalışmak"
+        }
+      ]
+    },
+    {
       "id": "kg-git-komut-satiri-01",
       "tur": "yaz",
       "soru": "Terminal, kabuk, komut satırı: aynı şey mi?: ne işe yarar, ne zaman kullanılır?",
@@ -5565,6 +5895,200 @@
         {
           "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
           "alinti": "### SQL Server: SSMS ve sqlcmd"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-30",
+      "tur": "yaz",
+      "soru": "1. Sunucunun adresini unutunca: known_hosts'tan bulmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bağlandığın her sunucunun adresi bilgisayarındaki `known_hosts` dosyasına yazılır. Yeniden başlatmadan sonra `ssh vps` çalışmayınca adres buradan bulundu, sonra kalıcı kısayol eklendi. Dikkat: PowerShell'de satır sonu `` `n `` ile yazılır (ters tırnak); bash'teki `\\n` değil.",
+      "ozet": {
+        "konu": "1. Sunucunun adresini unutunca: known_hosts'tan bulmak",
+        "arka": "**Ne işe yarar:** Bağlandığın her sunucunun adresi bilgisayarındaki `known_hosts` dosyasına yazılır. Yeniden başlatmadan sonra `ssh vps` çalışmayınca adres buradan bulundu, sonra kalıcı kısayol eklendi.\n\n**Nasıl:** ```powershell\nGet-Content $env:USERPROFILE\\.ssh\\known_hosts | ForEach-Object { ($_ -split ' ')[0] } | Sort-Object -Unique\nAdd-Content $env:USERPROFILE\\.ssh\\config \"`nHost vps`n  HostName SUNUCU_ADRESI`n  User yusuf\"\nssh vps\n```\n\n**Dikkat:** PowerShell'de satır sonu `` `n `` ile yazılır (ters tırnak); bash'teki `\\n` değil.",
+        "nerede": "",
+        "ne": "Bağlandığın her sunucunun adresi bilgisayarındaki `known_hosts` dosyasına yazılır. Yeniden başlatmadan sonra `ssh vps` çalışmayınca adres buradan bulundu, sonra kalıcı kısayol eklendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\nGet-Content $env:USERPROFILE\\.ssh\\known_hosts | ForEach-Object { ($_ -split ' ')[0] } | Sort-Object -Unique\nAdd-Content $env:USERPROFILE\\.ssh\\config \"`nHost vps`n  HostName SUNUCU_ADRESI`n  User yusuf\"\nssh vps\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "PowerShell'de satır sonu `` `n `` ile yazılır (ters tırnak); bash'teki `\\n` değil."
+      },
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "known_hosts",
+        "~/.ssh/config",
+        "Host kısayolu",
+        "`n satır sonu"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bağlandığın her sunucunun adresi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 1. Sunucunun adresini unutunca: known_hosts'tan bulmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-30n",
+      "tur": "yaz",
+      "soru": "1. Sunucunun adresini unutunca: known_hosts'tan bulmak: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\nGet-Content $env:USERPROFILE\\.ssh\\known_hosts | ForEach-Object { ($_ -split ' ')[0] } | Sort-Object -Unique\nAdd-Content $env:USERPROFILE\\.ssh\\config \"`nHost vps`n  HostName SUNUCU_ADRESI`n  User yusuf\"\nssh vps\n```",
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "known_hosts",
+        "~/.ssh/config",
+        "Host kısayolu",
+        "`n satır sonu"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bağlandığın her sunucunun adresi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 1. Sunucunun adresini unutunca: known_hosts'tan bulmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-31",
+      "tur": "yaz",
+      "soru": "2. Yük testini kendi bilgisayarından çalıştırmak (üç pencere): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "k6 testleri bilgisayardan çalıştırılırken sunucu aynı anda izlendi. Windows Terminal'de üç sekme: ikisi sunucuya bağlı, biri yerel. Dikkat: Yeni sekmede önceki `ssh` komutunu yukarı okla getirebilirsin. Testin anahtarı gibi gizli değerler `-e ANAHTAR=...` ile verilir, sohbete yazılmaz.",
+      "ozet": {
+        "konu": "2. Yük testini kendi bilgisayarından çalıştırmak (üç pencere)",
+        "arka": "**Ne işe yarar:** k6 testleri bilgisayardan çalıştırılırken sunucu aynı anda izlendi. Windows Terminal'de üç sekme: ikisi sunucuya bağlı, biri yerel.\n\n**Dikkat:** Yeni sekmede önceki `ssh` komutunu yukarı okla getirebilirsin. Testin anahtarı gibi gizli değerler `-e ANAHTAR=...` ile verilir, sohbete yazılmaz.",
+        "nerede": "",
+        "ne": "k6 testleri bilgisayardan çalıştırılırken sunucu aynı anda izlendi. Windows Terminal'de üç sekme: ikisi sunucuya bağlı, biri yerel.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yeni sekmede önceki `ssh` komutunu yukarı okla getirebilirsin. Testin anahtarı gibi gizli değerler `-e ANAHTAR=...` ile verilir, sohbete yazılmaz.",
+        "kars": [
+          {
+            "baslik": "Sekme 1 (sunucu)",
+            "maddeler": [
+              "`docker stats` ile kap başına işlemci ve bellek"
+            ]
+          },
+          {
+            "baslik": "Sekme 2 (sunucu)",
+            "maddeler": [
+              "`top` ile toplam yük"
+            ]
+          },
+          {
+            "baslik": "Sekme 3 (bilgisayar, ssh yok)",
+            "maddeler": [
+              "`cd $env:USERPROFILE\\Downloads` ve `k6 run yuk-testi-v3.js`"
+            ]
+          }
+        ]
+      },
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "üç sekme",
+        "docker stats ve top",
+        "k6 run",
+        "-e ile gizli değer"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "k6 testleri bilgisayardan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 2. Yük testini kendi bilgisayarından çalıştırmak (üç pencere)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-32",
+      "tur": "yaz",
+      "soru": "3. Takılan işlemi durdurmak ve geçici klonu silmek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir git işlemi PowerShell'de takılınca Ctrl+C ile durduruldu, Temp'teki yarım klon silindi; sonra aynı iş tarayıcıdan yapılacak şekilde değiştirildi. Dikkat: `Remove-Item -Recurse -Force` geri dönüşüm kutusuna atmaz, kalıcı siler; yolu iki kez kontrol et.",
+      "ozet": {
+        "konu": "3. Takılan işlemi durdurmak ve geçici klonu silmek",
+        "arka": "**Ne işe yarar:** Bir git işlemi PowerShell'de takılınca Ctrl+C ile durduruldu, Temp'teki yarım klon silindi; sonra aynı iş tarayıcıdan yapılacak şekilde değiştirildi.\n\n**Nasıl:** ```powershell\ncd $env:TEMP\nRemove-Item -Recurse -Force durus-ergonomi\n```\n\n**Dikkat:** `Remove-Item -Recurse -Force` geri dönüşüm kutusuna atmaz, kalıcı siler; yolu iki kez kontrol et.",
+        "nerede": "",
+        "ne": "Bir git işlemi PowerShell'de takılınca Ctrl+C ile durduruldu, Temp'teki yarım klon silindi; sonra aynı iş tarayıcıdan yapılacak şekilde değiştirildi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\ncd $env:TEMP\nRemove-Item -Recurse -Force durus-ergonomi\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "`Remove-Item -Recurse -Force` geri dönüşüm kutusuna atmaz, kalıcı siler; yolu iki kez kontrol et."
+      },
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "Ctrl+C",
+        "Remove-Item -Recurse",
+        "kalıcı silme"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bir git işlemi PowerShell'de takılınca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 3. Takılan işlemi durdurmak ve geçici klonu silmek"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-32n",
+      "tur": "yaz",
+      "soru": "3. Takılan işlemi durdurmak ve geçici klonu silmek: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\ncd $env:TEMP\nRemove-Item -Recurse -Force durus-ergonomi\n```",
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "Ctrl+C",
+        "Remove-Item -Recurse",
+        "kalıcı silme"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bir git işlemi PowerShell'de takılınca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 3. Takılan işlemi durdurmak ve geçici klonu silmek"
         }
       ]
     },

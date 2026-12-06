@@ -418,3 +418,46 @@ SSH anahtarı: yalnız git push/pull; API'ye erişmez
 **Senin projelerinde:** İvme 1.1.0 tek paket, 1.2.0 boş başlangıç ve e-posta ayarı (yeni özellik, veri biçimi aynı).
 **Akış:** Düzeltme: 1.2.0 → 1.2.1 (YAMA) → yeni özellik, geriye uyumlu: 1.2.1 → 1.3.0 (ARA) → kurulum ya da veri biçimi değişti: 1.3.0 → 2.0.0 (ANA)
 **Anahtar:** yama düzeltme, ara özellik, ana uyumsuz
+
+## Bizim yaptıklarımız: GitHub hesabında adım adım
+
+### 1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot
+**Ne işe yarar:** GitHub hesabında iki adımlı doğrulama açıldı. Hesap düzeyinde (Settings → Code security) Dependabot alerts ve Dependabot security updates bütün depolar için açıldı: açıklı bir bağımlılık bulununca e-posta gelir ve güncelleme PR'ı kendiliğinden açılır.
+**Anahtar:** 2FA, hesap düzeyi Dependabot, otomatik güvenlik PR'ı
+
+### 2. 17 depoya dal koruması: geçici token ve PowerShell betiği
+**Ne işe yarar:** Bütün depoların `main` dalına aynı kural kondu: PR zorunlu, testler yeşil olmadan birleştirme yok, zorla gönderme ve dal silme kapalı, birleşen dal kendiliğinden silinir. 17 depoyu tek tek tıklamak yerine PowerShell betiği (`kur.ps1` ve depo başına kural dosyası) kullanıldı. Betik için yalnız "Administration: Read and write" yetkili, 7 günlük ince ayarlı (fine-grained) bir token üretildi; iş bitince token silindi.
+**Akış:** Settings → Developer settings → Fine-grained tokens → yalnız gerekli yetki ve kısa süre → betiği bilgisayarda çalıştır → API ile doğrula → token'ı sil
+**Dikkat:** Bu oturumdaki bağlantı dal korumasını ve depo oluşturmayı API'den yapamıyor (403). Yeni depoyu kullanıcı boş açar; korumayı ya betik ya da web arayüzü kurar.
+**Anahtar:** main koruması, kur.ps1, kısa ömürlü dar token, iş bitince sil
+
+### 3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz)
+**Nerede:** Depo → Settings → Branches → Add classic branch protection rule
+**Ne işe yarar:** Yeni üç depoda kural elle kuruldu ve Claude API ile doğruladı.
+**Nasıl:** Branch name pattern `main` → Require a pull request before merging (onay sayısı istenmez: tek kişi) → Require status checks to pass → arama kutusuna `test` yazıp seç → Create. Ardından Settings → General → Pull Requests → Automatically delete head branches.
+**Dikkat:** Kural eklenip Save/Create'e basılmadan sayfadan çıkılırsa kaydedilmez. Telefonda GitHub uygulamasında bu ayarlar yok; tarayıcıda masaüstü sitesi açılır.
+**Anahtar:** classic rule, status check test, onay yok, dalı otomatik sil
+
+### 4. Masaüstü sürümlerini tarayıcıdan yayımlamak
+**Ne işe yarar:** Duruş ve Video İş Etüdü'nün Windows sürümleri önce git etiketi göndererek yayımlanıyordu; bilgisayarda git ile uğraşmamak için iş akışına elle tetikleme eklendi: Actions → Masaüstü (Windows) → Run workflow → `surum` kutusuna `v1.4.1`. İş akışı sürümün `package.json` ile aynı olduğunu denetler, etiketi ve Release'i kendisi oluşturur. ShiftFlow'da ise Release formu doldurulmuş bağlantıyla açılıp yalnız "Publish release"e basılır.
+**Nasıl:**
+```text
+https://github.com/ysfdurak/ShiftFlow/releases/new?tag=v3.11.1&target=main&title=ShiftFlow%20v3.11.1
+```
+**Dikkat:** Bu oturum Release oluşturamıyor ve etiket gönderemiyor; yayın düğmesine kullanıcı basar.
+**Anahtar:** Run workflow ile yayın, sürüm denetimi, hazır doldurulmuş Release bağlantısı
+
+### 5. GitHub Pages'i açmak ve depo bilgileri
+**Ne işe yarar:** Kesit Excel'de Pages, bilgisayara bağlıyken Claude tarafından tarayıcıdan açıldı: Settings → Pages → Branch `main`, klasör `/ (root)` → Save. Depolarda About'taki dişliden açıklama ve site adresi yazıldı; boş Wiki ve Projects kapatıldı.
+**Anahtar:** Pages main root, About açıklama ve Website, boş özellikleri kapat
+
+### 6. Dependabot PR'larıyla çalışmak
+**Ne işe yarar:** Dependabot'un açtığı PR testleri geçerse birleştirildi. Eski tabana dayanan PR'a `@dependabot rebase` yorumu yazılarak güncellendi. Büyük sürüm atlayan bir öneri (Emanet'te yeni Python imajı) CI Docker imajını denemediği için kapatılıp Dependabot yalnız yama sürümlerini önerecek şekilde ayarlandı.
+**Nasıl:**
+```yaml
+# .github/dependabot.yml içinde (örnek biçim)
+ignore:
+  - dependency-name: "python"
+    update-types: ["version-update:semver-major", "version-update:semver-minor"]
+```
+**Anahtar:** test geçerse birleştir, @dependabot rebase, büyük sürüme ignore

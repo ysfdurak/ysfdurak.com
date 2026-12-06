@@ -117,3 +117,12 @@ npx @modelcontextprotocol/inspector node sunucu.js   # stdio sunucusunu başlat�
 Önlem: en az yetki, araç başına ayrı izin; kurumda MCP varsayılan kapalı
 Önlem: sunucu her çağrıda yetkiyi kendisi denetler; modelin söylediğine güvenmez
 **Anahtar:** istem enjeksiyonu, sonuç veridir, yazan araç onaylı, sunucu denetler
+
+## Bizim yaptıklarımız: kendi MCP sunucumuzu Claude'a bağlamak
+
+### Claude'a özel bağlayıcı eklemek (Pusula, Emanet)
+**Nerede:** Claude → Ayarlar → Bağlayıcılar (Connectors) → Özel bağlayıcı ekle
+**Ne işe yarar:** Pusula ve Emanet'in MCP uçları Claude'a bağlandı; bu sohbetlerde "Pusula'da panomu göster" gibi istekler doğrudan araç çağrısına dönüşüyor.
+**Akış:** Ad ve adres gir (https://pusula.ysfdurak.com/mcp) → Bağlan → uygulamanın kendi giriş sayfası (Google) açılır → izin ekranında uygulama adını ve dönüş adresini (claude.ai) kontrol et → İzin ver → yeni sohbette dene
+**Dikkat:** İzin ekranında dönüş adresi claude.ai değilse izin verme. Bağlantı OAuth ile kurulur; Claude'a parola ya da kalıcı anahtar verilmez. Kurum kurulumlarında MCP varsayılan kapalıdır (`MCP_ENABLED=false`).
+**Anahtar:** özel bağlayıcı, /mcp adresi, OAuth izni, dönüş adresini kontrol et, kurumda kapalı

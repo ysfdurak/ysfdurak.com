@@ -433,3 +433,47 @@ Hyperdrive: dış PostgreSQL; var olan veritabanına bağlanmak
 **Ne işe yarar:** Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Sessions: açık oturumlar, uzaktan kapatma. Preferences: dil, saat dilimi, e-posta tercihleri. API Tokens: kişisel anahtarlar (yukarıda).
 **Dikkat:** Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.
 **Anahtar:** 2FA, kurtarma kodu, Sessions, hesap = her şey
+
+## Bizim yaptıklarımız: Cloudflare'de adım adım
+
+### 1. Alan adını almak (Kasım 2026)
+**Nerede:** domains.cloudflare.com → arama → satın alma
+**Ne işe yarar:** ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi.
+**Dikkat:** Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.
+**Anahtar:** Cloudflare Registrar, maliyet fiyatı, yenileme aynı, hosting ayrı
+
+### 2. Sitenin ilk yayını: GitHub Pages ve gri bulut
+**Ne işe yarar:** Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.
+**Senaryo:** GitHub Pages'e bağlı alan adında turuncu bulut açarsan ne olur? → GitHub alan adının kendisine geldiğini doğrulayamaz, sertifika üretemez; site sertifika hatası verir.
+**Anahtar:** dört A kaydı, www CNAME, gri bulut, GitHub sertifikası
+
+### 3. Siteyi Workers'a taşımak ve Git'e bağlamak
+**Nerede:** Compute & AI → Workers & Pages → Create → Import a repository
+**Ne işe yarar:** Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu.
+**Dikkat:** Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede "Manually deployed" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.
+**Anahtar:** Import a repository, wrangler name aynı, Custom domain, Manually deployed
+
+### 4. www'yi ana adrese yönlendirmek, Google'a tanıtmak
+**Ne işe yarar:** `www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da "Alan adı" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.
+**Anahtar:** www yönlendirme, Search Console TXT, site haritası, Web Analytics
+
+### 5. VPS alt alan adları, Full (strict) ve DNS token'ı
+**Ne işe yarar:** Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → "Edit zone DNS" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı.
+**Akış:** DNS'e A kaydı (turuncu) → SSL/TLS Full (strict) → Edit zone DNS token → sunucuda kurulum betiği token'ı sorar → Caddy geçici TXT kaydıyla sertifika alır → site açılır
+**Dikkat:** Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.
+**Anahtar:** proje başına A kaydı, Full strict, Edit zone DNS token, token sohbete yazılmaz
+
+### 6. Pusula için Configuration Rule: ETag'i korumak
+**Nerede:** ysfdurak.com → Rules → Configuration Rules → Create rule
+**Ne işe yarar:** Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı.
+**Nasıl:**
+```bash
+curl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag
+```
+**Dikkat:** Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.
+**Anahtar:** Configuration Rule, Email Obfuscation ETag siler, yalnız bir alt alan adı, curl ile doğrula
+
+### 7. Önizleme derlemeleri neden kırmızıydı?
+**Ne işe yarar:** İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.
+**Alternatifler:** Önizleme gerekmiyorsa Settings → Build → Branch control'den "Builds for non-production branches" kapatılır; testler zaten GitHub'da çalışıyor.
+**Anahtar:** main deploy dal preview, previews bölümü, önizleme D1 ve R2, Branch control

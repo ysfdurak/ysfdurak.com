@@ -3556,6 +3556,59 @@
       ]
     },
     {
+      "id": "km-kimlik-15",
+      "tur": "yaz",
+      "soru": "Google Cloud'da OAuth istemcisi açmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Pusula'da parola saklamamak için giriş Google hesabıyla yapıldı. Google'a \"bu uygulama kullanıcı adına kimlik soracak\" diye tanıtmak için bir OAuth istemcisi açıldı. Dikkat: Yönlendirme adresi bir karakter bile farklıysa Google `redirect_uri_mismatch` hatası verir. İstemci gizli anahtarı parola gibidir: depoya ve sohbete girmez. Pusula'ya eklenmemiş bir Google hesabı giriş yapsa da içeri alınmaz: kimlik Google'da, yetki Pusula'da.",
+      "ozet": {
+        "konu": "Google Cloud'da OAuth istemcisi açmak",
+        "arka": "**Nerede:** console.cloud.google.com → yeni proje (Pusula) → API'ler ve Hizmetler / Google Auth Platform\n\n**Ne işe yarar:** Pusula'da parola saklamamak için giriş Google hesabıyla yapıldı. Google'a \"bu uygulama kullanıcı adına kimlik soracak\" diye tanıtmak için bir OAuth istemcisi açıldı.\n\n**Dikkat:** Yönlendirme adresi bir karakter bile farklıysa Google `redirect_uri_mismatch` hatası verir. İstemci gizli anahtarı parola gibidir: depoya ve sohbete girmez. Pusula'ya eklenmemiş bir Google hesabı giriş yapsa da içeri alınmaz: kimlik Google'da, yetki Pusula'da.",
+        "nerede": "console.cloud.google.com → yeni proje (Pusula) → API'ler ve Hizmetler / Google Auth Platform",
+        "ne": "Pusula'da parola saklamamak için giriş Google hesabıyla yapıldı. Google'a \"bu uygulama kullanıcı adına kimlik soracak\" diye tanıtmak için bir OAuth istemcisi açıldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yönlendirme adresi bir karakter bile farklıysa Google `redirect_uri_mismatch` hatası verir. İstemci gizli anahtarı parola gibidir: depoya ve sohbete girmez. Pusula'ya eklenmemiş bir Google hesabı giriş yapsa da içeri alınmaz: kimlik Google'da, yetki Pusula'da.",
+        "akis": [
+          "OAuth izin ekranı: kullanıcı türü Harici, uygulama adı, destek e-postası",
+          "kapsamlar: openid, email, profile (temel kapsamlar, Google incelemesi gerekmez)",
+          "Kitle: \"Test\" durumunda yalnız eklenen test kullanıcıları girer, herkes için \"Uygulamayı yayınla\"",
+          "Kimlik bilgileri",
+          "OAuth istemci kimliği",
+          "Web uygulaması",
+          "yetkili yönlendirme adresi https://pusula.ysfdurak.com/auth/callback",
+          "istemci kimliği ve gizli anahtar sunucudaki .env'e"
+        ]
+      },
+      "unite": "kimlik",
+      "bolum": "Bizim yaptıklarımız: Pusula'ya Google ile giriş",
+      "anahtar": [
+        "OAuth istemcisi",
+        "temel kapsamlar",
+        "Test ve Yayınla",
+        "yönlendirme adresi birebir",
+        "kimlik Google yetki uygulama"
+      ],
+      "ipuclari": [
+        "console.cloud.google.com → yeni proje (Pusula) → API'ler ve Hizmetler / Google Auth Platform",
+        "Kullanıcı hesabı ve kimlik › Bizim yaptıklarımız: Pusula'ya Google ile giriş",
+        "Pusula'da parola saklamamak için giriş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/kimlik.md",
+          "alinti": "### Google Cloud'da OAuth istemcisi açmak"
+        }
+      ]
+    },
+    {
       "id": "km-api-http-01",
       "tur": "yaz",
       "soru": "Bir adresin parçaları (URL): ne işe yarar, ne zaman kullanılır?",
@@ -5275,6 +5328,57 @@
       ]
     },
     {
+      "id": "km-mcp-15",
+      "tur": "yaz",
+      "soru": "Claude'a özel bağlayıcı eklemek (Pusula, Emanet): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Pusula ve Emanet'in MCP uçları Claude'a bağlandı; bu sohbetlerde \"Pusula'da panomu göster\" gibi istekler doğrudan araç çağrısına dönüşüyor. Dikkat: İzin ekranında dönüş adresi claude.ai değilse izin verme. Bağlantı OAuth ile kurulur; Claude'a parola ya da kalıcı anahtar verilmez. Kurum kurulumlarında MCP varsayılan kapalıdır (`MCP_ENABLED=false`).",
+      "ozet": {
+        "konu": "Claude'a özel bağlayıcı eklemek (Pusula, Emanet)",
+        "arka": "**Nerede:** Claude → Ayarlar → Bağlayıcılar (Connectors) → Özel bağlayıcı ekle\n\n**Ne işe yarar:** Pusula ve Emanet'in MCP uçları Claude'a bağlandı; bu sohbetlerde \"Pusula'da panomu göster\" gibi istekler doğrudan araç çağrısına dönüşüyor.\n\n**Dikkat:** İzin ekranında dönüş adresi claude.ai değilse izin verme. Bağlantı OAuth ile kurulur; Claude'a parola ya da kalıcı anahtar verilmez. Kurum kurulumlarında MCP varsayılan kapalıdır (`MCP_ENABLED=false`).",
+        "nerede": "Claude → Ayarlar → Bağlayıcılar (Connectors) → Özel bağlayıcı ekle",
+        "ne": "Pusula ve Emanet'in MCP uçları Claude'a bağlandı; bu sohbetlerde \"Pusula'da panomu göster\" gibi istekler doğrudan araç çağrısına dönüşüyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "İzin ekranında dönüş adresi claude.ai değilse izin verme. Bağlantı OAuth ile kurulur; Claude'a parola ya da kalıcı anahtar verilmez. Kurum kurulumlarında MCP varsayılan kapalıdır (`MCP_ENABLED=false`).",
+        "akis": [
+          "Ad ve adres gir (https://pusula.ysfdurak.com/mcp)",
+          "Bağlan",
+          "uygulamanın kendi giriş sayfası (Google) açılır",
+          "izin ekranında uygulama adını ve dönüş adresini (claude.ai) kontrol et",
+          "İzin ver",
+          "yeni sohbette dene"
+        ]
+      },
+      "unite": "mcp",
+      "bolum": "Bizim yaptıklarımız: kendi MCP sunucumuzu Claude'a bağlamak",
+      "anahtar": [
+        "özel bağlayıcı",
+        "/mcp adresi",
+        "OAuth izni",
+        "dönüş adresini kontrol et",
+        "kurumda kapalı"
+      ],
+      "ipuclari": [
+        "Claude → Ayarlar → Bağlayıcılar (Connectors) → Özel bağlayıcı ekle",
+        "MCP › Bizim yaptıklarımız: kendi MCP sunucumuzu Claude'a bağlamak",
+        "Pusula ve Emanet'in MCP uçları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Claude'a özel bağlayıcı eklemek (Pusula, Emanet)"
+        }
+      ]
+    },
+    {
       "id": "km-yapay-zeka-01",
       "tur": "yaz",
       "soru": "Kavramların iç içe hali: ne işe yarar, ne zaman kullanılır?",
@@ -6115,6 +6219,63 @@
         {
           "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
           "alinti": "### Yapay zekâ çıktısını doğrulamak"
+        }
+      ]
+    },
+    {
+      "id": "km-yapay-zeka-16",
+      "tur": "yaz",
+      "soru": "API anahtarı, kredi ve harcama tavanı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Diyalog Atölyesi'nin sunucusu Claude API'yi çağırıyor. Hesaba 100 $ kredi yüklendi; kart eklenmedi ve otomatik yükleme kapalı bırakıldı: kredi bitince harcama kendiliğinden durur, sürpriz fatura olmaz. Anahtar `diyalog-sunucu` adıyla oluşturuldu (hangi anahtarın nerede kullanıldığı belli olsun diye), sohbete yazılmadan kurulum betiğine yapıştırıldı. Sonra konsolda harcama tavanı ve uyarı da kondu. Dikkat: Uygulamadaki sınırlar ziyaretçinin IP'sine bakıyordu; güvenlik taramasında IP'nin taklit edilebildiği ve bu sınırın aşılabildiği bulundu. Düzeltme: gerçek IP yalnız istek Cloudflare'den geliyorsa `CF-Connecting-IP` başlığından alınıyor.",
+      "ozet": {
+        "konu": "API anahtarı, kredi ve harcama tavanı",
+        "arka": "**Nerede:** console.anthropic.com → Billing; API Keys\n\n**Ne işe yarar:** Diyalog Atölyesi'nin sunucusu Claude API'yi çağırıyor. Hesaba 100 $ kredi yüklendi; kart eklenmedi ve otomatik yükleme kapalı bırakıldı: kredi bitince harcama kendiliğinden durur, sürpriz fatura olmaz. Anahtar `diyalog-sunucu` adıyla oluşturuldu (hangi anahtarın nerede kullanıldığı belli olsun diye), sohbete yazılmadan kurulum betiğine yapıştırıldı. Sonra konsolda harcama tavanı ve uyarı da kondu.\n\n**Dikkat:** Uygulamadaki sınırlar ziyaretçinin IP'sine bakıyordu; güvenlik taramasında IP'nin taklit edilebildiği ve bu sınırın aşılabildiği bulundu. Düzeltme: gerçek IP yalnız istek Cloudflare'den geliyorsa `CF-Connecting-IP` başlığından alınıyor.",
+        "nerede": "console.anthropic.com → Billing; API Keys",
+        "ne": "Diyalog Atölyesi'nin sunucusu Claude API'yi çağırıyor. Hesaba 100 $ kredi yüklendi; kart eklenmedi ve otomatik yükleme kapalı bırakıldı: kredi bitince harcama kendiliğinden durur, sürpriz fatura olmaz. Anahtar `diyalog-sunucu` adıyla oluşturuldu (hangi anahtarın nerede kullanıldığı belli olsun diye), sohbete yazılmadan kurulum betiğine yapıştırıldı. Sonra konsolda harcama tavanı ve uyarı da kondu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Uygulamadaki sınırlar ziyaretçinin IP'sine bakıyordu; güvenlik taramasında IP'nin taklit edilebildiği ve bu sınırın aşılabildiği bulundu. Düzeltme: gerçek IP yalnız istek Cloudflare'den geliyorsa `CF-Connecting-IP` başlığından alınıyor.",
+        "sayilar": [
+          [
+            "Ziyaretçi başına",
+            "günde en çok 3 oturum"
+          ],
+          [
+            "Site toplamı",
+            "günde en çok 30 oturum"
+          ],
+          [
+            "Yüklenen kredi",
+            "100 $"
+          ]
+        ]
+      },
+      "unite": "yapay-zeka",
+      "bolum": "Bizim yaptıklarımız: Anthropic API'yi bağlamak (Diyalog Atölyesi)",
+      "anahtar": [
+        "kredi",
+        "kart yok",
+        "otomatik yükleme kapalı",
+        "anahtarı adlandır",
+        "harcama tavanı"
+      ],
+      "ipuclari": [
+        "console.anthropic.com → Billing; API Keys",
+        "Yapay zekâ › Bizim yaptıklarımız: Anthropic API'yi bağlamak (Diyalog Atölyesi)",
+        "Diyalog Atölyesi'nin sunucusu Claude…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
+          "alinti": "### API anahtarı, kredi ve harcama tavanı"
         }
       ]
     }
