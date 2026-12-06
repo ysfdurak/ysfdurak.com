@@ -62,7 +62,40 @@
         "nasil": "",
         "alternatif": "Sunuculu uygulama: ortak veri, giriş ve ekip çalışması gerekiyorsa. Statik seçenek bakım, maliyet ve güvenlik yüzeyi bakımından en hafifi.",
         "proje": "Kesit uygulamaları, Termin Olasılığı, Aday Atölyesi statik ya da tarayıcı ağırlıklı; Measure Sieve PBIX'i tarayıcıda açıyor, dosya sunucuya gitmiyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Statik",
+            "maddeler": [
+              "tarayıcıda çalışır",
+              "veri cihazda",
+              "maliyet ve bakım yok (Kesit, Measure Sieve)"
+            ]
+          },
+          {
+            "baslik": "Workers",
+            "maddeler": [
+              "istek başına çalışır",
+              "D1 ve R2",
+              "yönetim yok (İvme, site)"
+            ]
+          },
+          {
+            "baslik": "VPS",
+            "maddeler": [
+              "sürekli çalışır",
+              "Docker, veritabanı, arka plan işi (Emanet, Pusula, Nabız)"
+            ]
+          },
+          {
+            "baslik": "Masaüstü",
+            "maddeler": [
+              "kurulur",
+              "yerel dosya ve Office",
+              "internetsiz (Zaman Etüdü, ShiftFlow)"
+            ]
+          }
+        ]
       },
       "unite": "mimari",
       "bolum": "Nerede çalışır?",
@@ -305,7 +338,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme'de bütün kurallar `lib/workflow.ts`'te sunucuda; ekran yalnız komut gönderiyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Ön yüz (tarayıcıda ekran)",
+          "API isteği (JSON)",
+          "arka yüz: kimlik, yetki, kural",
+          "veritabanı",
+          "cevap",
+          "ön yüz ekranı günceller"
+        ]
       },
       "unite": "mimari",
       "bolum": "Parçalar",
@@ -347,7 +388,28 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Measure Sieve: `core.js` DOM'a, ağa, diske dokunmuyor; tarayıcı ve MCP sunucusu aynı çekirdeği kullanıyor. İvme: `canSee` web ve MCP'de aynı.",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "Çekirdek (iş kuralları, testli, arayüzden bağımsız)",
+          "alt": [
+            {
+              "ad": "Web ekranı (insan)",
+              "alt": []
+            },
+            {
+              "ad": "MCP sunucusu (yapay zekâ)",
+              "alt": []
+            },
+            {
+              "ad": "Komut satırı ya da betik",
+              "alt": []
+            },
+            {
+              "ad": "Kurum entegrasyonu (API, web kancası)",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "mimari",
       "bolum": "Parçalar",
@@ -389,7 +451,32 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Her proje kendi içinde monolit; Nabız Analiz gibi yalnız farklı dil (Python) gerektiren parça ayrı servis.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Monolit",
+            "maddeler": [
+              "tek kod, tek yayın",
+              "küçük ekipte hızlı",
+              "bir parça bütün uygulamayı etkileyebilir"
+            ]
+          },
+          {
+            "baslik": "Mikroservis",
+            "maddeler": [
+              "her iş ayrı servis",
+              "ayrı ölçek ve yayın",
+              "ağ, izleme ve tutarlılık yükü"
+            ]
+          },
+          {
+            "baslik": "Modüler monolit",
+            "maddeler": [
+              "tek yayın ama iç sınırları belli modüller",
+              "çoğu ürün için orta yol"
+            ]
+          }
+        ]
       },
       "unite": "mimari",
       "bolum": "Parçalar",
@@ -665,7 +752,42 @@
         "nasil": "",
         "alternatif": "Native: kamera, Bluetooth, arka planda konum gibi derin donanım erişimi ve mağaza görünürlüğü gerekiyorsa. Hibrit: tek web kodundan mağaza uygulaması çıkarmak gerekiyorsa.",
         "proje": "İvme'de `manifest.webmanifest` var: telefona eklenip tam ekran açılıyor.",
-        "dikkat": "iOS'ta PWA bildirimleri yalnız ana ekrana eklenmiş uygulamada ve iOS 16.4 ve sonrasında çalışır; Android'de daha geniş destek."
+        "dikkat": "iOS'ta PWA bildirimleri yalnız ana ekrana eklenmiş uygulamada ve iOS 16.4 ve sonrasında çalışır; Android'de daha geniş destek.",
+        "kars": [
+          {
+            "baslik": "PWA",
+            "maddeler": [
+              "web kodu",
+              "mağaza yok",
+              "anında güncelleme",
+              "donanım erişimi sınırlı"
+            ]
+          },
+          {
+            "baslik": "Native",
+            "maddeler": [
+              "Kotlin ve Swift",
+              "tam donanım",
+              "iki kod tabanı",
+              "mağaza onayı"
+            ]
+          },
+          {
+            "baslik": "Çapraz platform (Flutter, React Native)",
+            "maddeler": [
+              "tek kod iki platform",
+              "mağaza gerekli"
+            ]
+          },
+          {
+            "baslik": "Hibrit (Capacitor, TWA)",
+            "maddeler": [
+              "web kodu sarılır",
+              "mağazaya konur",
+              "eklentiyle donanım"
+            ]
+          }
+        ]
       },
       "unite": "pwa-mobil",
       "bolum": "Seçenekler",
@@ -950,7 +1072,16 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Kim kullanacak (kurum içi mi, herkes mi)",
+          "internetsiz çalışmalı mı",
+          "hangi donanım (fotoğraf mı, sürekli konum mu)",
+          "bildirim ne kadar kritik",
+          "mağazada görünmek şart mı",
+          "bakım bütçesi",
+          "çoğu kurum içi iş için PWA, derin donanım için native"
+        ]
       },
       "unite": "pwa-mobil",
       "bolum": "Karar",
@@ -1060,7 +1191,42 @@
         "nasil": "```powershell\nInvoke-RestMethod -Method Post -Uri https://ntfy.sh/nabiz-3f9c1a7e2b4d -Body \"Sabah özeti: 3 açık arıza\"\n```\n```bash\ncurl -d \"Yedek tamamlandı\" https://ntfy.sh/nabiz-3f9c1a7e2b4d\n```",
         "alternatif": "E-posta (kalıcı, aranabilir, ama yavaş ve gürültülü), Web Push (uygulamanın kendi bildirimi, kurulumu uzun), Teams/Slack (kurumun kanalı).",
         "proje": "Nabız'ın sabah özeti (07:30) ve Diyalog bildirimleri ntfy'ye gidiyor; konu adı kurulumda `openssl rand -hex 8` ile rastgele üretiliyor. Ölçüm servisinde kurum kurulumu haberi için de seçenek.",
-        "dikkat": "ntfy.sh'de konu adını bilen herkes okuyabilir ve yazabilir: adı uzun ve tahmin edilemez tut, kişisel veri gönderme. Gizlilik gerekirse kendi ntfy sunucunu kur ve erişim denetimi aç."
+        "dikkat": "ntfy.sh'de konu adını bilen herkes okuyabilir ve yazabilir: adı uzun ve tahmin edilemez tut, kişisel veri gönderme. Gizlilik gerekirse kendi ntfy sunucunu kur ve erişim denetimi aç.",
+        "kars": [
+          {
+            "baslik": "ntfy",
+            "maddeler": [
+              "anında",
+              "kurulum dakikalar",
+              "konu adı bilen okur",
+              "kişisel izleme"
+            ]
+          },
+          {
+            "baslik": "E-posta",
+            "maddeler": [
+              "kalıcı ve aranır",
+              "yavaş",
+              "özet için iyi",
+              "SPF DKIM şart"
+            ]
+          },
+          {
+            "baslik": "Web Push",
+            "maddeler": [
+              "uygulamanın kendi bildirimi",
+              "izin ister",
+              "iOS'ta yalnız ana ekrandaki PWA"
+            ]
+          },
+          {
+            "baslik": "Teams ve Slack",
+            "maddeler": [
+              "ekip zaten orada",
+              "web kancası ya da Power Automate"
+            ]
+          }
+        ]
       },
       "unite": "bildirim",
       "bolum": "Kanallar",
@@ -1343,7 +1509,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme: `lib/outbox.ts`, `lib/notify.ts`, `lib/mailer.ts`.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "İş kaydı ve bildirim aynı işlemde yazılır",
+          "ayrı iş giden kutusunu okur",
+          "kanala gönderir (Graph, web kancası, ntfy)",
+          "başarısızsa bekleyip yeniden dener",
+          "gönderildi olarak işaretler"
+        ]
       },
       "unite": "bildirim",
       "bolum": "Tasarım",
@@ -1492,7 +1665,40 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Aday Atölyesi ve Kesit uygulamaları hesapsız (kayıt tarayıcıda). İvme, Pusula, Emanet'in kurum kullanımı hesaplı. Canlı demolar hesap yerine ziyaretçiye özel alanla çalışıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "Hesap eklemek ne getirir?",
+          "alt": [
+            {
+              "ad": "Sunucu ve veritabanı (statikten çıkış)",
+              "alt": []
+            },
+            {
+              "ad": "Parola özeti ya da Google/Microsoft ile giriş",
+              "alt": []
+            },
+            {
+              "ad": "Oturum çerezi, çıkış, süre",
+              "alt": []
+            },
+            {
+              "ad": "Parola sıfırlama e-postası",
+              "alt": []
+            },
+            {
+              "ad": "Roller ve yetki",
+              "alt": []
+            },
+            {
+              "ad": "Hesap silme ve KVKK metni",
+              "alt": []
+            },
+            {
+              "ad": "Destek yükü (şifremi unuttum)",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "kimlik",
       "bolum": "Hesap eklemek",
@@ -1599,7 +1805,15 @@
         "nasil": "",
         "alternatif": "JWT: imzalı, sunucuda kayıt gerektirmeyen belirteç; ölçekte pratik ama geri çağırmak (anında çıkış) zor. Tek sunuculu uygulamada veritabanı oturumu daha basit ve güvenli.",
         "proje": "İvme: HttpOnly + Secure + SameSite=Strict çerez, belirteç veritabanında özetle.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Giriş: kullanıcı adı + parola",
+          "sunucu parola özetini karşılaştırır",
+          "rastgele oturum belirteci üretir, özetini veritabanına yazar",
+          "HttpOnly çerez olarak tarayıcıya",
+          "sonraki isteklerde çerez",
+          "çıkışta ya da süre dolunca belirteç silinir"
+        ]
       },
       "unite": "kimlik",
       "bolum": "Hesap eklemek",
@@ -1666,7 +1880,38 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Pusula Google ile giriş kullanıyor; Claude'un Pusula'ya erişimi OAuth 2.1 ile yetkilendiriliyor (PKCE zorunlu, kodlar tek kullanımlık).",
-        "dikkat": "Kimlik sağlayıcının döndürdüğü hata metnini sayfaya yazma (içerik sahteciliği); yönlendirme adresini sabit listeyle denetle."
+        "dikkat": "Kimlik sağlayıcının döndürdüğü hata metnini sayfaya yazma (içerik sahteciliği); yönlendirme adresini sabit listeyle denetle.",
+        "kars": [
+          {
+            "baslik": "Kendi parolan",
+            "maddeler": [
+              "tam kontrol",
+              "parola saklama, sıfırlama ve sızıntı riski sende"
+            ]
+          },
+          {
+            "baslik": "Google/Microsoft ile giriş",
+            "maddeler": [
+              "parola tutmazsın",
+              "kurumda tek oturum (SSO)",
+              "sağlayıcıya bağımlılık"
+            ]
+          },
+          {
+            "baslik": "Sihirli bağlantı (e-postaya kod)",
+            "maddeler": [
+              "parola yok",
+              "e-posta erişimi şart"
+            ]
+          },
+          {
+            "baslik": "Passkey",
+            "maddeler": [
+              "parola yok, cihazdaki anahtar",
+              "en güçlü, destek yeni"
+            ]
+          }
+        ]
       },
       "unite": "kimlik",
       "bolum": "Hesap eklemek",
@@ -1916,7 +2161,33 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme'de MCP kapalıysa `/api/mcp` 404 döner (uç yokmuş gibi); geçersiz anahtar 401. Komut ucunda yabancı `Origin` 403. Güvenlik temelinde gövde sınırı 413 ve hız sınırı 429 her sunucu uygulamasında var.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "2xx başarılı",
+            "maddeler": [
+              "200 tamam, 201 oluşturuldu, 204 içerik yok"
+            ]
+          },
+          {
+            "baslik": "3xx yönlendirme",
+            "maddeler": [
+              "301 kalıcı, 302 geçici, 304 değişmedi"
+            ]
+          },
+          {
+            "baslik": "4xx istemci hatası",
+            "maddeler": [
+              "400 bozuk, 401 kimlik, 403 izin, 404 yok, 409 çakışma, 413 büyük, 422 geçersiz, 429 çok sık"
+            ]
+          },
+          {
+            "baslik": "5xx sunucu hatası",
+            "maddeler": [
+              "500 beklenmeyen, 502 arkadaki uygulama cevap vermedi, 503 geçici kapalı"
+            ]
+          }
+        ]
       },
       "unite": "api-http",
       "bolum": "İstek ve cevap",
@@ -2108,7 +2379,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Kabul, ret, devir, kazanç gibi 50'ye yakın komut bu tek kapıdan geçer; oturum, origin ve boyut denetimi tek yerde.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "İki kişi aynı öneriyi sürüm 41'de açar",
+          "A kaydeder: WHERE version=41 tutar, sürüm 42 olur",
+          "B kaydeder: WHERE version=41 tutmaz",
+          "B'ye 409 çakışma",
+          "B sayfayı yeniler, A'nın değişikliğini görür"
+        ]
       },
       "unite": "api-http",
       "bolum": "Senin API'lerin",
@@ -2258,7 +2536,38 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme MCP anahtarları `ivme_…` ile başlar, 90 gün geçerli, kişi başına en fazla 3. Emanet `_mcp_yetkili` işlevinde özetleri `hmac.compare_digest` ile karşılaştırıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Oturum çerezi",
+            "maddeler": [
+              "tarayıcıdaki insan",
+              "HttpOnly",
+              "çıkışla biter"
+            ]
+          },
+          {
+            "baslik": "Bearer anahtar",
+            "maddeler": [
+              "program ve yapay zekâ",
+              "Authorization başlığı",
+              "süreli, iptal edilebilir"
+            ]
+          },
+          {
+            "baslik": "OAuth erişim belirteci",
+            "maddeler": [
+              "başka hizmetin senin adına",
+              "kısa süreli, yenilenir"
+            ]
+          },
+          {
+            "baslik": "Web kancası imzası",
+            "maddeler": [
+              "gelen isteğin gerçekten o hizmetten geldiğini kanıtlar"
+            ]
+          }
+        ]
       },
       "unite": "api-http",
       "bolum": "Dış servisler",
@@ -2383,7 +2692,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme'de istek `app/api/mcp/route.ts`'e gelir, `lib/mcp-protocol.ts` mesajı çözer, `lib/mcp-tools.ts` aracı çalıştırır.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "İstemci (Claude) bağlanır: initialize",
+          "tools/list: araçlar, açıklamalar, giriş şemaları",
+          "kullanıcı soru sorar",
+          "model aracı seçer: tools/call",
+          "sunucu çekirdeği çağırır, sonucu döner",
+          "model sonuca göre cevaplar"
+        ]
       },
       "unite": "mcp",
       "bolum": "Temeller",
@@ -2425,7 +2742,25 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Measure Sieve stdio: `node server.mjs <izinli klasör>`. İvme ve Emanet Streamable HTTP: İvme `/api/mcp`, Emanet `/mcp` (`stateless_http=True`: her istek bağımsız, sunucu oturum tutmaz).",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "stdio",
+            "maddeler": [
+              "istemci sunucuyu kendi bilgisayarında başlatır",
+              "yerel dosyalar",
+              "ağ yok (Measure Sieve)"
+            ]
+          },
+          {
+            "baslik": "Streamable HTTP",
+            "maddeler": [
+              "sunucu bir web adresi",
+              "anahtarla bağlanılır",
+              "sunucudaki veri (İvme, Emanet, Pusula)"
+            ]
+          }
+        ]
       },
       "unite": "mcp",
       "bolum": "Temeller",
@@ -2533,7 +2868,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "1.0.2'ye kadar iki ayrı paket (süreç ve yapay zekâ) vardı; Aralık 2026'da tek pakete geçildi. Araçlar: `bekleyen_islerim`, `oneri_detayi`, `benzer_oneriler`, `gecikenler`, `kazanc_ozeti`.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Kurulum: MCP kodu var ama kapalı (uç 404)",
+          "yönetici Tanımlar'dan açar",
+          "kişi kendi anahtarını üretir (bir kez gösterilir, 90 gün)",
+          "istemci anahtarla bağlanır",
+          "yalnız kişinin web'de görebildiğini görür",
+          "BT kilidi IVME_EDITION=surec ise hiç açılamaz"
+        ]
       },
       "unite": "mcp",
       "bolum": "Senin MCP sunucuların",
@@ -2742,7 +3085,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Model bilmediği şeyi de akıcı bir dille uydurabilir (halüsinasyon). Bu yüzden önemli bilgi kaynaktan doğrulanır, sayılar hesapla üretilir, model \"kaynakta yoksa söyle\" diye yönlendirilir."
+        "dikkat": "Model bilmediği şeyi de akıcı bir dille uydurabilir (halüsinasyon). Bu yüzden önemli bilgi kaynaktan doğrulanır, sayılar hesapla üretilir, model \"kaynakta yoksa söyle\" diye yönlendirilir.",
+        "akis": [
+          "Metin tokenlara bölünür",
+          "model her adımda bir sonraki tokenın olasılıklarını hesaplar",
+          "birini seçer, metne ekler",
+          "durma koşuluna kadar tekrar",
+          "cevap; bilgi bağlamda yoksa uydurabilir"
+        ]
       },
       "unite": "yapay-zeka",
       "bolum": "Nasıl çalışır?",
@@ -2976,7 +3326,15 @@
         "nasil": "",
         "alternatif": "Modeli ince ayarla eğitmek (pahalı, bilgi güncellenince yeniden gerekir); bütün belgeyi bağlama koymak (küçük belgede basit, büyükte pahalı).",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Belgeler parçalara bölünür",
+          "her parçanın gömme vektörü hesaplanır",
+          "soru gelir, sorunun vektörü",
+          "en yakın parçalar bulunur",
+          "modele soru + yalnız o parçalar",
+          "cevap ve kaynak gösterimi"
+        ]
       },
       "unite": "yapay-zeka",
       "bolum": "Nasıl çalışır?",
@@ -3106,7 +3464,39 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Emanet konu ve kişi önerisini scikit-learn ile geçmiş çağrılardan öğreniyor (klasik ML; başarısı zaman bazlı ölçülüyor). İvme'de puanlama ve ödül kurallı. Aday Atölyesi bilerek yapay zekâ çağırmıyor: aday metni modele gitmiyor, kullanıcı başına maliyet yok. Diyalog ise serbest konuşma gerektirdiği için dil modeli kullanıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Kural tabanlı",
+            "maddeler": [
+              "ucuz, açıklanabilir, tutarlı",
+              "kural bilinmeli (İvme puanlama, Measure Sieve)"
+            ]
+          },
+          {
+            "baslik": "Klasik makine öğrenmesi",
+            "maddeler": [
+              "geçmiş veriden öğrenir",
+              "hızlı, ölçülebilir",
+              "etiketli veri ister (Emanet)"
+            ]
+          },
+          {
+            "baslik": "Dil modeli",
+            "maddeler": [
+              "serbest metin anlar ve üretir",
+              "esnek",
+              "pahalı, yavaş, her seferinde biraz farklı (Diyalog)"
+            ]
+          },
+          {
+            "baslik": "Hiç yapay zekâ",
+            "maddeler": [
+              "kullanıcı metni dışarı gitmez",
+              "maliyet yok (Aday Atölyesi)"
+            ]
+          }
+        ]
       },
       "unite": "yapay-zeka",
       "bolum": "Ne zaman hangisi?",

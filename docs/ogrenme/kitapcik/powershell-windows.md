@@ -17,6 +17,7 @@ Bu kitapçıkta PowerShell'in kendisi, Windows'ta yapılan testler (Excel, SQL S
 **Nerede:** `Get-Process | Where-Object CPU -gt 100 | Select-Object Name, CPU`
 **Ne işe yarar:** Linux'ta boru metin taşır; PowerShell'de nesne taşır. Bir komutun çıktısındaki alanlara adıyla ulaşılır: `Where-Object` süzer, `Select-Object` alan seçer, `Sort-Object` sıralar, `Measure-Object` sayar.
 **Senin projelerinde:** `(Get-FileHash .\dosya.zip).Hash.ToLower()`: Get-FileHash bir nesne döndürür, `.Hash` alanı alınır, küçük harfe çevrilir (SHA256SUMS küçük harf yazar).
+**Akış:** Get-Process (süreç nesneleri) → Where-Object CPU -gt 100 (süz) → Sort-Object CPU -Descending (sırala) → Select-Object Name, CPU -First 5 (alan seç) → ekranda tablo
 **Anahtar:** nesne, Where-Object, Select-Object, .Hash
 
 ### Değişkenler, ortam değişkenleri ve tırnaklar
@@ -63,6 +64,7 @@ Bu kitapçıkta PowerShell'in kendisi, Windows'ta yapılan testler (Excel, SQL S
 **Nerede:** `(Get-FileHash .\ivme-1.0.2-kurulum-kiti.zip -Algorithm SHA256).Hash.ToLower()` ve `Select-String "kurulum-kiti" .\SHA256SUMS.txt`
 **Ne işe yarar:** Dosyanın SHA-256 özetini hesaplar ve Release'teki listeyle karşılaştırırsın. Tek bayt değişse özet tamamen değişir.
 **Senin projelerinde:** İvme Ders 4 "Kendin dene B": 3.12.2026'da çalıştırıldı, sonuç OK.
+**Akış:** Release'ten zip ve SHA256SUMS.txt indir → Get-FileHash ile özet hesapla → küçük harfe çevir → SHA256SUMS'taki satırla karşılaştır → aynıysa dosya bozulmamış ve değiştirilmemiş
 **Anahtar:** Get-FileHash, SHA256, Select-String, ToLower
 
 ### Get-Process, Stop-Process
@@ -116,6 +118,10 @@ ssh ysf "sudo docker logs --tail 30 pusula"                  # bir projenin kayd
 ssh ysf "cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-pusula.sh"   # projeyi güncelle
 ```
 **Dikkat:** sudo parola sorarsa tek komut kipinde takılır; `ssh -t ysf "sudo ..."` ile uçbirim açılır.
+**Karşılaştırma:** Sağlık: ssh ysf "uptime && df -h / && free -h"
+Kaplar: ssh ysf "sudo docker ps"
+Kayıt: ssh ysf "sudo docker logs --tail 30 pusula"
+Güncelle: ssh ysf "cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-pusula.sh"
 **Anahtar:** ssh ysf "komut", &&, -t, güncelleme tek satır
 
 ### PowerShell profili: kendi kısayolların
@@ -177,6 +183,9 @@ curl.exe -sI https://ivme.ysfdurak.com      # Windows'taki gerçek curl (PowerSh
 **Nerede:** VBA: `Range("A1").Formula = "=IF(B1>0,1,0)"`
 **Ne işe yarar:** `.Formula` İngilizce işlev adı ve virgül ister; `.FormulaLocal` Excel'in görüntü diline göre yazar (Türkçe Excel'de `=EĞER(B1>0;1;0)`).
 **Senin projelerinde:** İngilizce menülü Excel'de `FormulaLocal = "=EĞER(...)"` #NAME? verdi: belirleyici olan Office görüntü dili, bölge ayarı değil. 191 Türkçe işlev adı, Office Türkçe dil paketi kurulup Excel geçici olarak Türkçe yapılarak doğrulandı (27 Kasım).
+**Karşılaştırma:** .Formula: İngilizce işlev adı ve virgül; her Excel'de aynı; makroda önerilen
+.FormulaLocal: Excel'in görüntü diline göre (Türkçe: EĞER ve noktalı virgül); dil değişince bozulur
+.Formula2: dinamik dizi formülleri (Excel 365)
 **Anahtar:** .Formula, .FormulaLocal, görüntü dili, #NAME?
 
 ### SQL Server: SSMS ve sqlcmd

@@ -45,6 +45,7 @@ Kodun yolculuğu: bilgisayarda (ya da Claude'un çalışma alanında) değişikl
 ### Zihin modeli: çalışma alanı, sahne, depo, uzak
 **Nerede:** Her git deposu
 **Ne işe yarar:** Dört katman: çalışma klasörün (dosyaları düzenlediğin yer) → sahne (`git add` ile seçtiklerin) → yerel depo (`git commit` ile kaydedilenler) → uzak depo (`git push` ile GitHub). `git status` hangi dosyanın hangi katmanda olduğunu söyler.
+**Akış:** Çalışma alanı (dosyayı düzenlersin) → git add → Sahne (bir sonraki commit'e girecekler) → git commit → Yerel depo (geçmiş) → git push → Uzak depo (GitHub) → git pull ile diğer bilgisayara
 **Anahtar:** çalışma alanı, sahne, commit, uzak
 
 ### fetch ile pull farkı
@@ -86,6 +87,10 @@ git switch dalim && git stash pop
 **Ne işe yarar:** `npm install` bağımlılıkları kurar ve kilit dosyasını güncelleyebilir. `npm ci` kilit dosyasındaki sürümleri birebir kurar, uyuşmazlıkta hata verir; CI'da kullanılır. `npx <araç>` kurulu olmayan bir aracı bir kez çalıştırır (`npx wrangler`).
 **Senin projelerinde:** ysfdurak.com'un Site kontrolü `npm ci` ile başlıyor; Measure Sieve testleri `mcp` klasöründe `npm ci && npm test`.
 **Senaryo:** Bilgisayarında çalışan proje CI'da "lockfile ile uyuşmuyor" hatası veriyor. Neden? → Sen npm install ile package.json'u değiştirdin ama package-lock.json'u göndermedin; CI npm ci ile kilit dosyasına birebir uyduğu için duruyor. Kilit dosyasını da commit etmek gerekir.
+**Karşılaştırma:** npm install: kurar, kilit dosyasını güncelleyebilir; geliştirirken
+npm ci: kilit dosyasına birebir; uyuşmazsa hata; CI ve sunucuda
+pnpm install --frozen-lockfile: pnpm'de npm ci karşılığı
+pip install --require-hashes: Python'da özet tutmayan paketi reddeder
 **Anahtar:** npm ci, kilit dosyası|lockfile, npx, birebir
 
 ### pnpm ve corepack
@@ -112,6 +117,10 @@ git switch dalim && git stash pop
 **Nerede:** `curl -fsSL <adres> -o dosya`; `curl -I <adres>`
 **Ne işe yarar:** Adrese istek atar. `-f` hata kodunda boş dosya yerine hata döndürür, `-sS` sessiz ama hatayı gösterir, `-L` yönlendirmeyi izler, `-o` dosyaya yazar, `-I` yalnız başlıkları getirir.
 **Senin projelerinde:** VPS kurulum betikleri curl ile indirilip less ile okunuyor; yayından sonra `curl -I https://<proje>.ysfdurak.com` ile CSP ve HSTS başlıkları kontrol edilebilir.
+**Karşılaştırma:** curl -I adres: yalnız başlıklar (CSP, HSTS)
+curl -fsSL adres -o dosya: güvenli indirme
+curl -d veri adres: POST gönder
+curl -v adres: ayrıntılı, bağlantı adımları
 **Anahtar:** -fsSL, -o, -I, başlık
 
 ### grep, less, tail

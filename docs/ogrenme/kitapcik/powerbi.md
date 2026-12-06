@@ -8,6 +8,10 @@ Measure Sieve, Sorgu Haritası ve Kesit Power BI'ın arkasında aynı bilgi var:
 **Nerede:** Power BI Desktop'ın varsayılan kayıt biçimi
 **Ne işe yarar:** ZIP dosyası. İçinde `DataModel` (veriyle birlikte Xpress9 ile sıkıştırılmış ikili model) ve `Report/Layout` (rapor) var.
 **Senin projelerinde:** Measure Sieve PBIX'in modelini tarayıcıda açıyor (Xpress9 → ABF → metadata.sqlitedb) ama veri satırlarını okumuyor ve PBIX'e hiç yazmıyor.
+**Karşılaştırma:** PBIX: ZIP; model ikili ve veriyle; tek dosya
+PBIT: şablon; verisiz; model JSON (TMSL)
+PBIP-TMSL: klasör; model tek model.bim; Git'e uygun
+PBIP-TMDL: klasör; her tablo ayrı metin dosyası; Git farkı okunur
 **Anahtar:** ZIP, DataModel, Xpress9, veri dahil
 
 ### PBIT (şablon)
@@ -35,6 +39,7 @@ Measure Sieve, Sorgu Haritası ve Kesit Power BI'ın arkasında aynı bilgi var:
 **Ne işe yarar:** Desktop her açılışta bilgisayarda küçük bir Analysis Services sunucusu (msmdsrv) başlatır ve rastgele bir port seçer. Dış araçlar (DAX Studio, Tabular Editor, Measure Sieve) bu porta `localhost:<port>` ile bağlanır.
 **Senin projelerinde:** Measure Sieve portu bu dosyadan buluyor; Store sürümünde kök klasör farklı.
 **Senaryo:** Measure Sieve "Desktop bulunamadı" diyor ama Desktop açık. Neye bakarsın? → Dosyanın Desktop'ta gerçekten açık olduğuna (model yüklenmeden port dosyası oluşmaz) ve Store sürümü kullanıyorsan onun klasörünün aranıp aranmadığına; msmdsrv.port.txt'yi elle bulup portu görebilirsin.
+**Akış:** Power BI Desktop dosyayı açar → arkada msmdsrv (Analysis Services) başlar → rastgele port seçer ve msmdsrv.port.txt'ye yazar → dış araç (DAX Studio, Tabular Editor, Measure Sieve) localhost:port'a bağlanır → ADOMD ile sorgu, TOM ile model
 **Anahtar:** msmdsrv.port.txt, rastgele port, localhost, dış araç
 
 ### ADOMD ve TOM

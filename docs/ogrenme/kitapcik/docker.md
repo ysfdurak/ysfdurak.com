@@ -16,6 +16,12 @@ sudo docker ps                     # çalışan kaplar
 sudo docker ps -a                  # durmuş olanlar dahil
 ```
 **Dikkat:** Kabın içinde elle yaptığın değişiklik (dosya düzenleme, paket kurma) kap yeniden oluşunca kaybolur. Kalıcı değişiklik Dockerfile'a ya da birime yazılır.
+**Ağaç:** İmaj (salt okunur tarif)
+- Katman: python:3.12-slim (taban)
+- Katman: pip install (bağımlılıklar, önbellekten)
+- Katman: COPY . . (kod, en sık değişen)
+- Kap 1 (çalışan kopya) → birim: /veri
+- Kap 2 (aynı imajdan ikinci kopya)
 **Anahtar:** imaj tarif, kap çalışan kopya, katman önbelleği, kalıcı değil
 
 ### Birim (volume) ve bağlama (bind mount)
@@ -79,6 +85,7 @@ sudo docker stats --no-stream            # işlemci, bellek, sınıra yakınlık
 sudo docker inspect emanet --format '{{.State.Health.Status}} {{.RestartCount}}'
 ```
 **Senaryo:** Kap sürekli yeniden başlıyor (`Restarting`). Ne yaparsın? → `docker logs` ile çökme nedenine bak (eksik ortam değişkeni, veritabanına ulaşamama, port çakışması). `docker inspect` ile `OOMKilled` true ise bellek sınırı dar: sınırı ya da uygulamanın bellek kullanımını incele.
+**Akış:** docker ps: kap ayakta mı, Restarting mi → docker logs --tail 50: açılış hatası → docker inspect: OOMKilled, RestartCount, Health → docker stats: bellek sınıra yakın mı → docker exec -it: içeride dosya ve ayar
 **Anahtar:** logs, exec -it, stats, inspect OOMKilled
 
 ### Yeniden başlatma politikası ve sağlık
@@ -126,4 +133,8 @@ sudo docker builder prune -f           # derleme önbelleği
 **Ne işe yarar:** Doğrudan kurulumda (sunucuya Python, Node kur, systemd servisi yaz) her proje sunucudaki ortak sürümlere bağımlı olur; bir projenin güncellemesi ötekini bozabilir. Docker'da her proje kendi kutusunda.
 **Alternatifler:** Doğrudan kurulum (en az katman, ama sürüm çakışması ve elle bakım); Kubernetes (çok sunuculu ölçek için; tek VPS'te gereksiz karmaşa); sunucusuz (bakım yok ama sınırlı).
 **Senin projelerinde:** Tek VPS'te 10'dan fazla proje Python, Node ve farklı sürümlerle aynı anda çalışıyor; Docker olmadan bu yönetilemezdi. Kurumlara teslimde de aynı imaj kullanılıyor.
+**Karşılaştırma:** Doğrudan kurulum: en az katman; projeler ortak sürüme bağımlı; elle bakım
+Docker: her proje kendi kutusunda; aynı imaj kuruma gider; compose ile tek komut
+Kubernetes: çok sunuculu ölçek; tek VPS'te gereksiz karmaşa
+Sunucusuz: bakım yok; uzun iş ve büyük bellek sınırlı
 **Anahtar:** izolasyon, sürüm çakışması, Kubernetes gereksiz, aynı imaj kuruma

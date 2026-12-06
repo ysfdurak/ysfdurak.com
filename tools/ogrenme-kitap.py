@@ -82,7 +82,8 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
             if not qs:
                 continue
             if kitapcik:
-                ozet.append({"baslik": f"{u['ad']} · Genel bakış", "maddeler": [u.get("giris", "")]})
+                harita = {"ad": u["ad"], "alt": [{"ad": b_, "alt": [{"ad": x["ozet"]["konu"], "alt": []} for x in qs if x["bolum"] == b_ and "ozet" in x][:6]} for b_ in dict.fromkeys(x["bolum"] for x in qs)]}
+                ozet.append({"baslik": f"{u['ad']} · Genel bakış", "maddeler": [u.get("giris", "")], "gorsel": {"tip": "agac", "kok": harita}})
                 for bolum in dict.fromkeys(s["bolum"] for s in qs):
                     md_ = []
                     for s in qs:
@@ -95,10 +96,16 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
                     resim = [dict(r, src="kitaplar/gorsel/" + r["src"]) for o in oz for r in o.get("ekran", [])]
                     if resim:
                         bol["resimler"] = resim
-                    g = next(({"tip": "akis", "adimlar": o["akis"]} for o in oz if o.get("akis")), None) or \
-                        next(({"tip": "sayilar", "kartlar": [sayi_karti(e, d) for e, d in o["sayilar"]]} for o in oz if o.get("sayilar")), None)
-                    if g:
-                        bol["gorsel"] = g
+                    gl = []
+                    for o in oz:  # konu sırasıyla bölümün bütün şemaları
+                        if o.get("akis"): gl.append({"tip": "akis", "adimlar": o["akis"]})
+                        if o.get("kars"): gl.append({"tip": "karsilastir", "sutunlar": o["kars"]})
+                        if o.get("agac"): gl.append({"tip": "agac", "kok": o["agac"]})
+                        if o.get("sayilar"): gl.append({"tip": "sayilar", "kartlar": [sayi_karti(e, d) for e, d in o["sayilar"]]})
+                    if gl:
+                        bol["gorsel"] = gl[0]
+                        if len(gl) > 1:
+                            bol["gorseller"] = gl
                     ozet.append(bol)
             elif not (kitapcikli and ortak_mi):
                 ozet.append({"baslik": u["ad"], "maddeler": [f"**{s['soru']}** {kisa(s['cevap'], 260)}" for s in qs]})

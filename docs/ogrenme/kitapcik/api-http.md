@@ -16,6 +16,10 @@ Ekrandaki her düğme arkada bir HTTP isteği atar: tarayıcı sunucuya "şunu g
 **Ne işe yarar:** 200 tamam. 401 kim olduğunu bilmiyorum (giriş ya da anahtar yok, süresi dolmuş). 403 seni tanıyorum ama izin yok. 404 yok (ya da bilerek yokmuş gibi). 413 gönderdiğin gövde çok büyük. 429 çok sık istek attın. 500 sunucuda beklenmeyen hata.
 **Senin projelerinde:** İvme'de MCP kapalıysa `/api/mcp` 404 döner (uç yokmuş gibi); geçersiz anahtar 401. Komut ucunda yabancı `Origin` 403. Güvenlik temelinde gövde sınırı 413 ve hız sınırı 429 her sunucu uygulamasında var.
 **Senaryo:** Kullanıcı "kaydet'e bastım, olmadı" diyor; Network sekmesinde 429 görüyorsun. Ne oldu, ne yaparsın? → Hız sınırına takıldı: kısa sürede çok istek gitmiş (çift tıklama, döngüye giren betik ya da gerçekten yoğun kullanım). Önce istemcide tekrar eden isteği bul; gerçek kullanımsa sınırı ve yük testini yeniden değerlendir.
+**Karşılaştırma:** 2xx başarılı: 200 tamam, 201 oluşturuldu, 204 içerik yok
+3xx yönlendirme: 301 kalıcı, 302 geçici, 304 değişmedi
+4xx istemci hatası: 400 bozuk, 401 kimlik, 403 izin, 404 yok, 409 çakışma, 413 büyük, 422 geçersiz, 429 çok sık
+5xx sunucu hatası: 500 beklenmeyen, 502 arkadaki uygulama cevap vermedi, 503 geçici kapalı
 **Anahtar:** 401 kimlik, 403 izin, 413 büyük gövde, 429 hız sınırı
 
 ### JSON gövdesi ve Content-Type
@@ -43,6 +47,7 @@ Ekrandaki her düğme arkada bir HTTP isteği atar: tarayıcı sunucuya "şunu g
 **Ne işe yarar:** Her iş için ayrı uç yerine tek uç: istemci komutu, verisini ve elindeki kaydın sürüm numarasını gönderir; sunucu yetkiyi ve aşamayı denetleyip uygular. Yazarken `UPDATE ... WHERE version=?` kullanılır: iki kişi aynı öneriyi aynı anda değiştirirse ikincisinin sürümü eski kalır ve 409 (çakışma) alır.
 **Senin projelerinde:** Kabul, ret, devir, kazanç gibi 50'ye yakın komut bu tek kapıdan geçer; oturum, origin ve boyut denetimi tek yerde.
 **Senaryo:** İki değerlendirici aynı öneriyi aynı anda açtı, ikisi de karar verdi. Ne olur? → İlk yazan kazanır; ikincinin isteğindeki sürüm artık eski olduğu için sunucu 409 (çakışma) döner ve kullanıcıya kaydın değiştiği söylenir. Kimsenin kararı sessizce ezilmez.
+**Akış:** İki kişi aynı öneriyi sürüm 41'de açar → A kaydeder: WHERE version=41 tutar, sürüm 42 olur → B kaydeder: WHERE version=41 tutmaz → B'ye 409 çakışma → B sayfayı yeniler, A'nın değişikliğini görür
 **Anahtar:** tek uç, applyCommand, version|sürüm, 409
 
 ### Sağlık ucu (/healthz)
@@ -63,6 +68,10 @@ Ekrandaki her düğme arkada bir HTTP isteği atar: tarayıcı sunucuya "şunu g
 **Nerede:** `Authorization: Bearer <anahtar>`
 **Ne işe yarar:** Çerez yerine anahtarla kimlik: programdan programa erişimde kullanılır. Sunucu anahtarı düz saklamaz, özetini (SHA-256) saklar ve gelen anahtarın özetini karşılaştırır.
 **Senin projelerinde:** İvme MCP anahtarları `ivme_…` ile başlar, 90 gün geçerli, kişi başına en fazla 3. Emanet `_mcp_yetkili` işlevinde özetleri `hmac.compare_digest` ile karşılaştırıyor.
+**Karşılaştırma:** Oturum çerezi: tarayıcıdaki insan; HttpOnly; çıkışla biter
+Bearer anahtar: program ve yapay zekâ; Authorization başlığı; süreli, iptal edilebilir
+OAuth erişim belirteci: başka hizmetin senin adına; kısa süreli, yenilenir
+Web kancası imzası: gelen isteğin gerçekten o hizmetten geldiğini kanıtlar
 **Anahtar:** Bearer, SHA-256 özet, compare_digest, 90 gün
 
 ### Web kancası (webhook)

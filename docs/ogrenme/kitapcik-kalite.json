@@ -47,7 +47,36 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme'de CSP yalnız kendi adresine izin veriyor; vitrinde ölçüm servisi (`olcum.ysfdurak.com`) için tek istisna `script-src` ve `connect-src`'ye ekleniyor.",
-        "dikkat": "CSP XSS'i önlemez ama olursa verinin dışarı gönderilmesini engeller; asıl önlem kaçışlamadır."
+        "dikkat": "CSP XSS'i önlemez ama olursa verinin dışarı gönderilmesini engeller; asıl önlem kaçışlamadır.",
+        "agac": {
+          "ad": "Güvenlik katmanları",
+          "alt": [
+            {
+              "ad": "Cloudflare: WAF, bot, DDoS",
+              "alt": []
+            },
+            {
+              "ad": "Ters vekil (Caddy): HTTPS, başlıklar, yalnız Cloudflare'den",
+              "alt": []
+            },
+            {
+              "ad": "Uygulama: Origin, hız ve gövde sınırı, oturum, yetki",
+              "alt": []
+            },
+            {
+              "ad": "Tarayıcı: CSP, kaçışlama, HttpOnly çerez",
+              "alt": []
+            },
+            {
+              "ad": "Veri: parametreli sorgu, özetli anahtar, şifreli yedek",
+              "alt": []
+            },
+            {
+              "ad": "Süreç: haftalık tarama, Dependabot, gizli anahtar taraması",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "guvenlik",
       "bolum": "Tarayıcı tarafı",
@@ -322,7 +351,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme komut ucunun ilk satırlarından biri `sameOrigin(req)`; tutmazsa 403. MCP ucunda da yabancı Origin reddediliyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Kullanıcı İvme'ye girişli",
+          "kötü site gizli form gönderir",
+          "tarayıcı çerezi ekler (SameSite=Strict ise eklemez)",
+          "sunucu Origin başlığına bakar",
+          "kendi adresi değilse 403"
+        ]
       },
       "unite": "guvenlik",
       "bolum": "Sunucu tarafı",
@@ -557,7 +593,34 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Tüm depolarda bu kural var ve haftalık tarama denetliyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "permissions",
+            "maddeler": [
+              "contents: read",
+              "yalnız gereken izin"
+            ]
+          },
+          {
+            "baslik": "pull_request_target yok",
+            "maddeler": [
+              "başkasının kodu gizli değerlerle çalışmasın"
+            ]
+          },
+          {
+            "baslik": "Kullanıcı metni env ile",
+            "maddeler": [
+              "run içine doğrudan yazılmaz (enjeksiyon)"
+            ]
+          },
+          {
+            "baslik": "Eylem sürümü sabit",
+            "maddeler": [
+              "actions/checkout@v7 gibi"
+            ]
+          }
+        ]
       },
       "unite": "guvenlik",
       "bolum": "Depo ve süreç",
@@ -682,7 +745,28 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Measure Sieve'de `tests/explain.test.mjs` 20 ölçülük doğruluk setiyle DAX açıklayıcısını sınar. İvme'de `tests/anonimlik.test.ts` anonim önerenin adının hiçbir yerde görünmediğini denetler.",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "Test piramidi",
+          "alt": [
+            {
+              "ad": "Uçtan uca (az): Playwright ile gerçek tarayıcı",
+              "alt": []
+            },
+            {
+              "ad": "Entegrasyon (orta): API ve veritabanı birlikte",
+              "alt": []
+            },
+            {
+              "ad": "Birim (çok): tek işlev, milisaniyeler",
+              "alt": []
+            },
+            {
+              "ad": "Ek katmanlar: yük testi, duman testi, kaynak denetimi, güvenlik taraması",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "testler",
       "bolum": "Kod testleri",
@@ -915,7 +999,16 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "12 gerçek tarayıcı rol senaryolarını gezer",
+          "trafik HAR dosyasına kaydedilir",
+          "1000 sanal kullanıcıya dağıtılır",
+          "300 saniyeye yayılarak gelirler (vardiya başı)",
+          "düşünme süreleriyle oynatılır",
+          "p95, hata, bellek ölçülür",
+          "komşu kipinde diğer projeler de yükte"
+        ]
       },
       "unite": "testler",
       "bolum": "Ekran ve kapasite",
@@ -1146,7 +1239,15 @@
         "nasil": "```powershell\npowershell -ExecutionPolicy Bypass -File tools\\desktop-e2e-kur.ps1 -Simdi     # Measure Sieve Desktop testi\n```",
         "alternatif": "",
         "proje": "Measure Sieve'in Desktop testi oturum açılışından 2 dakika sonra bir kez çalışıp kendini siliyor; Kesit SQL paketi yerel SQL Server 2019'da kurulup kontrol toplamları doğrulandı; Türkçe Excel işlev adları Office dil paketiyle sınandı.",
-        "dikkat": "Kurum bilgisayarında yapılacak testte gerçek veri kullanılmaz; sentetik veriyle denenir, sonuç kaydı tutulur."
+        "dikkat": "Kurum bilgisayarında yapılacak testte gerçek veri kullanılmaz; sentetik veriyle denenir, sonuç kaydı tutulur.",
+        "akis": [
+          "desktop-e2e-kur.ps1 -Simdi",
+          "zamanlanmış görev kurulur",
+          "oturum açılışından 2 dakika sonra Power BI Desktop açılır",
+          "köprü bağlanır, sayılar ölçülür",
+          "rapor açılır",
+          "görev kendini siler"
+        ]
       },
       "unite": "testler",
       "bolum": "Bilgisayar ve kullanıcı gibi testler",
@@ -1365,7 +1466,33 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Measure Sieve: dosya tarayıcıdan çıkmıyor ve kurulum yok (Measure Killer gibi araçlar kurulum ister); İvme: Türkçe süreç, KVKK'ya uygun anonimlik, kurumun kendi sunucusunda tek paket; Emanet: kişiye bağımlılığı verisiyle ölçmesi.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Odak",
+            "maddeler": [
+              "tek işi çok iyi yapmak"
+            ]
+          },
+          {
+            "baslik": "Gizlilik",
+            "maddeler": [
+              "veri cihazdan ya da kurumdan çıkmaz"
+            ]
+          },
+          {
+            "baslik": "Kurulum",
+            "maddeler": [
+              "tarayıcıda açılır ya da tek paket"
+            ]
+          },
+          {
+            "baslik": "Yerellik",
+            "maddeler": [
+              "Türkçe, KVKK, sahaya uygun kurallar"
+            ]
+          }
+        ]
       },
       "unite": "tasarim-urun",
       "bolum": "Ürün bakışı",
@@ -1558,7 +1685,14 @@
         "nasil": "Ekranı bulanık görüntüle (ya da uzaktan bak): yine de ana eylem seçiliyorsa hiyerarşi doğru.",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Tek cümle amaç (bu ekran ne için)",
+          "tek belirgin ana düğme",
+          "önemli sayı ya da sonuç",
+          "ikincil işler sönük",
+          "ayrıntı açılır bölümde"
+        ]
       },
       "unite": "tasarim-urun",
       "bolum": "Tasarımcı bakışı",
@@ -1913,7 +2047,16 @@
         "nasil": "",
         "alternatif": "",
         "proje": "`kullanici-gozuyle-inceleme` becerisi her projede çalışıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Roller ve görevler yazılır",
+          "390 ve 1350 px'te ölçülür (eylem sayısı, yükseklik)",
+          "görevle gezilir, takılan yerler not edilir",
+          "tek cümlelik teşhis",
+          "öncelikli bulgular",
+          "kullanıcı onayıyla uygulama",
+          "aynı görevlerle yeniden ölç"
+        ]
       },
       "unite": "tasarim-urun",
       "bolum": "Alan uzmanı bakışı",
@@ -1955,7 +2098,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Hata bulunur (test, kullanıcı, ajan, denetim)",
+          "kök neden yazılır",
+          "düzeltme",
+          "genel kural",
+          "otomatik koruma (test, tarama, CI)",
+          "aynı kök neden tekrar ederse koruma bir basamak güçlenir"
+        ]
       },
       "unite": "hata-defteri",
       "bolum": "Ürün ve iş mantığı",

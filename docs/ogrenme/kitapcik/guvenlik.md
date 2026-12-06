@@ -10,6 +10,13 @@ Her projede baştan uygulanan güvenlik temeli: neye karşı, nasıl, senin proj
 **Senin projelerinde:** İvme'de CSP yalnız kendi adresine izin veriyor; vitrinde ölçüm servisi (`olcum.ysfdurak.com`) için tek istisna `script-src` ve `connect-src`'ye ekleniyor.
 **Dikkat:** CSP XSS'i önlemez ama olursa verinin dışarı gönderilmesini engeller; asıl önlem kaçışlamadır.
 **Senaryo:** Yeni bir grafik kütüphanesini CDN'den ekledin, sayfa boş geliyor ve konsolda "Refused to load the script" var. Neden, ne yaparsın? → CSP yalnız kendi adresine izin veriyor. Kural gereği dış CDN kullanılmaz: kütüphaneyi depoya (`vendor/`) koyup kendi adresinden yüklersin.
+**Ağaç:** Güvenlik katmanları
+- Cloudflare: WAF, bot, DDoS
+- Ters vekil (Caddy): HTTPS, başlıklar, yalnız Cloudflare'den
+- Uygulama: Origin, hız ve gövde sınırı, oturum, yetki
+- Tarayıcı: CSP, kaçışlama, HttpOnly çerez
+- Veri: parametreli sorgu, özetli anahtar, şifreli yedek
+- Süreç: haftalık tarama, Dependabot, gizli anahtar taraması
 **Anahtar:** default-src 'self', connect-src, frame-ancestors, CDN yok
 
 ### Güvenlik başlıkları (HSTS ve diğerleri)
@@ -48,6 +55,7 @@ Her projede baştan uygulanan güvenlik temeli: neye karşı, nasıl, senin proj
 **Nerede:** Durum değiştiren her istekte `Origin` (yoksa `Sec-Fetch-Site`) başlığı
 **Ne işe yarar:** Başka bir site, senin tarayıcındaki oturumla senin adına istek göndermeye çalışabilir (CSRF). Sunucu isteğin kendi adresinden gelip gelmediğine bakar.
 **Senin projelerinde:** İvme komut ucunun ilk satırlarından biri `sameOrigin(req)`; tutmazsa 403. MCP ucunda da yabancı Origin reddediliyor.
+**Akış:** Kullanıcı İvme'ye girişli → kötü site gizli form gönderir → tarayıcı çerezi ekler (SameSite=Strict ise eklemez) → sunucu Origin başlığına bakar → kendi adresi değilse 403
 **Anahtar:** Origin, CSRF, sameOrigin, 403
 
 ### Hız sınırı ve gövde sınırı
@@ -81,6 +89,10 @@ Her projede baştan uygulanan güvenlik temeli: neye karşı, nasıl, senin proj
 **Nerede:** `.github/workflows/*.yml`
 **Ne işe yarar:** Her iş akışında üst düzey `permissions:` (çoğunlukla `contents: read`); `pull_request_target` yok; kullanıcı metni `run:` içine doğrudan yazılmaz, `env:` ile verilir.
 **Senin projelerinde:** Tüm depolarda bu kural var ve haftalık tarama denetliyor.
+**Karşılaştırma:** permissions: contents: read; yalnız gereken izin
+pull_request_target yok: başkasının kodu gizli değerlerle çalışmasın
+Kullanıcı metni env ile: run içine doğrudan yazılmaz (enjeksiyon)
+Eylem sürümü sabit: actions/checkout@v7 gibi
 **Anahtar:** permissions, contents: read, pull_request_target yok, env
 
 ### Ziyaretçi demosu ve kişisel veri

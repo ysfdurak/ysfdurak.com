@@ -14,6 +14,11 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Senin projelerinde:** VPS'teki her proje için bir A kaydı açıldı: pusula, destek, diyalog, emanet, ariza, nabiz, kalkan, zimmet, termin, olcum alt adları VPS'in IP'sine gider. Workers projelerinde (İvme, Measure Sieve, Kıyas gibi) kaydı Cloudflare kendisi oluşturur: Worker'a özel alan adı bağlayınca DNS kaydı otomatik açılır.
 **Dikkat:** Yeni VPS projesinde sıra: önce A kaydı (proxy açık), sonra Caddyfile bloğu, sonra kurulum betiği. Sıra tersine olursa Caddy sertifika alamaz.
 **Senaryo:** Yeni bir VPS projesi "stok.ysfdurak.com" adresinde açılacak. Cloudflare'de ilk ne yaparsın? → DNS → Records'ta "stok" adında A kaydı açarım, değer VPS'in IP'si, proxy açık (turuncu bulut). Sonra sunucuda Caddyfile'a blok eklenir ve kurulum betiği çalışır.
+**Karşılaştırma:** A: ad → IPv4 adresi (sunucu)
+AAAA: ad → IPv6 adresi
+CNAME: ad → başka bir ad (takma ad)
+TXT: doğrulama ve e-posta kuralları (SPF, DKIM, DMARC)
+MX: alan adının e-postasını kim alır
 **Anahtar:** A kaydı, IP, turuncu|proxy, Caddyfile
 
 ### Proxy durumu: turuncu ve gri bulut
@@ -22,6 +27,7 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Senin projelerinde:** Bütün kayıtlar turuncu olmalı. 23 Kasım'da diyalog ve destek kayıtlarını kontrol ettin; `cloudflare-kaynak.sh` 80/443'ü yalnız Cloudflare adreslerine açtığı için gri bir kayıt bu betikten sonra çalışmaz.
 **Dikkat:** Gri bulutla bırakılan kayıt sunucunun IP'sini herkese gösterir.
 **Senaryo:** cloudflare-kaynak.sh çalıştıktan sonra bir alt adres hiç açılmıyor, diğerleri çalışıyor. İlk neye bakarsın? → O adın DNS kaydının bulutuna. Gri ise trafik Cloudflare'den geçmiyor; sunucu yalnız Cloudflare'den gelen bağlantıyı kabul ettiği için istek reddediliyor. Turuncuya çevirmek yeter.
+**Akış:** Ziyaretçi emanet.ysfdurak.com yazar → DNS Cloudflare'in IP'sini verir (turuncu bulut) → Cloudflare: HTTPS, WAF, bot koruması, önbellek → isteği sunucunun gerçek IP'sine iletir → Caddy → uygulama
 **Anahtar:** turuncu, gri, gerçek IP, cloudflare-kaynak
 
 ### Ad sunucuları (nameserver)
@@ -38,6 +44,10 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Senin projelerinde:** VPS için Full (strict) seçildi (`sunucu/README.md`, 2. aşama). Caddy gerçek sertifika aldığı için strict sorunsuz çalışıyor.
 **Dikkat:** Flexible ile Caddy'nin HTTPS yönlendirmesi birleşince sonsuz yönlendirme döngüsü olur.
 **Senaryo:** Bir alt adreste tarayıcı "çok fazla yönlendirme" hatası veriyor. Cloudflare'de nereye bakarsın? → SSL/TLS modu Flexible ise Cloudflare sunucuya HTTP ile gider, Caddy HTTPS'e yönlendirir, Cloudflare yine HTTP ile gider: döngü. Mod Full (strict) olmalı.
+**Karşılaştırma:** Off: şifre yok; kullanılmaz
+Flexible: ziyaretçi-Cloudflare şifreli; Cloudflare-sunucu düz; güvensiz, yönlendirme döngüsü yapabilir
+Full: iki yol şifreli; sunucu sertifikası doğrulanmaz
+Full (strict): iki yol şifreli ve sunucu sertifikası geçerli olmalı; senin ayarın
 **Anahtar:** Full (strict), Flexible, şifreli, sertifika
 
 ### Edge Certificates: Always Use HTTPS, HSTS
@@ -61,6 +71,7 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Ne işe yarar:** Gelen isteği koşula göre engeller, doğrular ya da geçirir: ülke, IP, adres, kullanıcı ajanı gibi.
 **Senin projelerinde:** `IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.
 **Senaryo:** Sağlık kontrolü bir sabah her adreste aynı anda HTTP 403 verdi, siteler tarayıcıdan açılıyor. Ne yaparsın? → Kesinti değil, Cloudflare'in bot koruması GitHub sunucularını bot sanmış. Security → WAF'ta ysfdurak-saglik-kontrolu kullanıcı ajanına izin kuralı eklenir.
+**Akış:** İstek Cloudflare'e gelir → WAF kuralları sırayla: ülke, yol, kullanıcı ajanı, hız → eşleşen kural: engelle, meydan okuma (challenge) ya da kaydet → geçen istek sunucuya → Security Events'te iz
 **Anahtar:** kural, kullanıcı ajanı, izin, 403
 
 ### Bot koruması ve Security Events
@@ -82,6 +93,10 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Ne işe yarar:** Cloudflare'in ve tarayıcının dosyaları ne kadar süre saklayacağını belirler. "Respect Existing Headers" uygulamanın kendi Cache-Control başlığına uyar.
 **Senin projelerinde:** 25 Kasım'da "Respect Existing Headers" yapıldı; böylece API yanıtlarındaki `no-store` ve sürümlü dosyaların uzun önbelleği uygulamanın kararıyla çalışıyor.
 **Dikkat:** Cloudflare kendi süresini dayatırsa yeni sürüm yayınlandığında ziyaretçi eski dosyayı görebilir.
+**Karşılaştırma:** Tarayıcı önbelleği: ziyaretçinin cihazında; Browser Cache TTL ve Cache-Control belirler
+Kenar önbelleği (CDN): Cloudflare veri merkezinde; statik dosyalar; Purge ile boşalır
+Uygulama önbelleği: sunucu belleğinde; hesap sonucu; veri değişince geçersiz
+Önbelleğe alınmaz: kişisel veri; Cache-Control: no-store
 **Anahtar:** Respect Existing Headers, Cache-Control, no-store
 
 ### Önbelleği temizleme (Purge cache)
@@ -110,6 +125,7 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Senin projelerinde:** ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki "Workers Builds: <ad>" kontrol satırı bu derlemedir.
 **Dikkat:** Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.
 **Senaryo:** Yeni bir statik araç "kesit-excel" dışında bir Workers projesi olarak yayına alınacak. Panelde adımlar? → Workers & Pages → Create → Import a repository → depoyu seç, proje adını yaz, derleme komutunu onayla. İlk yayından sonra Settings → Domains & Routes'tan özel alan adını ekle.
+**Akış:** GitHub'a push → Cloudflare GitHub App olayı alır → Workers Builds: npm ci ve derleme → yeni sürüm yayına çıkar → Deployments'ta listelenir → sorun olursa Rollback ile önceki sürüme
 **Anahtar:** Import a repository, main, derle|build, Workers Builds
 
 ### Özel alan adı (Domains & Routes)
@@ -166,12 +182,15 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Senin projelerinde:** Caddy için "Edit zone DNS" (yalnız ysfdurak.com), R2 yedek için bucket token'ı, Workers Builds'in kendi anahtarı, kurulum bildiriminin e-postası için "Email Sending: Edit".
 **Dikkat:** Global API Key kullanma; her iş için ayrı, en dar yetkili token.
 **Senaryo:** R2 anahtarının sızdığından şüpheleniyorsun. İlk iki adım? → API Tokens'ta (ya da R2 → Manage API tokens) anahtarı iptal edip yenisini üretmek, sunucudaki /etc/ysf-yedek.env'i güncellemek. Yedekler istemci tarafında şifreli olduğu için sızan anahtarla içerik okunamaz.
+**Karşılaştırma:** API Token (önerilen): seçilen hesap ve alan adı; seçilen izin (ör. DNS düzenle); süre ve IP sınırı verilebilir
+Global API Key: hesabın her şeyine erişir; sızarsa her şey gider; kullanma
 **Anahtar:** en dar yetki, Edit zone DNS, iptal|roll, Global API Key
 
 ### Zero Trust Access (giriş kapısı)
 **Nerede:** Zero Trust → Access → Applications
 **Ne işe yarar:** Bir adresin önüne giriş koyar: yalnız izin verdiğin e-postalar tek kullanımlık kodla girer; uygulamanın kendi giriş sistemi gerekmez.
 **Senin projelerinde:** Hâkimiyet Atölyesi kapsamında web girişi için önerildi; şu an Ünite Atölyesi claude.ai hesabıyla açıldığı için gerekmedi.
+**Akış:** Kullanıcı korunan adrese gider → Cloudflare Access giriş ister (e-posta kodu ya da kurum hesabı) → kural tutarsa geçiş belirteci → istek uygulamaya ulaşır; tutmazsa uygulama isteği hiç görmez
 **Anahtar:** e-posta, tek kullanımlık kod, kapı|giriş
 
 ### E-posta gönderimi (Email Service)
@@ -187,4 +206,12 @@ Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanı
 **Ne işe yarar:** Cloudflare Workers'ın komut satırı aracı. `wrangler dev` yerelde çalıştırır, `wrangler deploy` yayınlar, `wrangler secret put` gizli değer yazar, `wrangler d1 execute` SQL çalıştırır, `wrangler tail` canlı günlük akıtır.
 **Senin projelerinde:** Projelerin çoğu Workers Builds ile yayınlandığı için deploy elle çalıştırılmıyor; elle kullanılanlar secret put ve d1 execute. İvme'nin Docker kurulumunda wrangler yerel kipte çalışıyor ve geliştirme gezgini kapatıldı (`X_LOCAL_EXPLORER=false`).
 **Dikkat:** Yerel kipteki geliştirme gezgini veritabanını okuyup yazmaya açar; kurumda kapalı olmalı.
+**Ağaç:** wrangler
+- login / whoami (hesap)
+- dev (yerelde çalıştır)
+- deploy (yayınla)
+- tail (canlı günlük)
+- secret put (gizli değer)
+- d1 execute / d1 export (veritabanı)
+- r2 object put / get (nesne depolama)
 **Anahtar:** dev, deploy, secret put, d1 execute, tail

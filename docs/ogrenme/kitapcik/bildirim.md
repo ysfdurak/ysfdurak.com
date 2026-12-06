@@ -18,6 +18,10 @@ curl -d "Yedek tamamlandı" https://ntfy.sh/nabiz-3f9c1a7e2b4d
 **Senin projelerinde:** Nabız'ın sabah özeti (07:30) ve Diyalog bildirimleri ntfy'ye gidiyor; konu adı kurulumda `openssl rand -hex 8` ile rastgele üretiliyor. Ölçüm servisinde kurum kurulumu haberi için de seçenek.
 **Dikkat:** ntfy.sh'de konu adını bilen herkes okuyabilir ve yazabilir: adı uzun ve tahmin edilemez tut, kişisel veri gönderme. Gizlilik gerekirse kendi ntfy sunucunu kur ve erişim denetimi aç.
 **Alternatifler:** E-posta (kalıcı, aranabilir, ama yavaş ve gürültülü), Web Push (uygulamanın kendi bildirimi, kurulumu uzun), Teams/Slack (kurumun kanalı).
+**Karşılaştırma:** ntfy: anında; kurulum dakikalar; konu adı bilen okur; kişisel izleme
+E-posta: kalıcı ve aranır; yavaş; özet için iyi; SPF DKIM şart
+Web Push: uygulamanın kendi bildirimi; izin ister; iOS'ta yalnız ana ekrandaki PWA
+Teams ve Slack: ekip zaten orada; web kancası ya da Power Automate
 **Anahtar:** konuya POST, abone telefon, hesapsız, konu adı gizli
 
 ### E-posta
@@ -54,6 +58,7 @@ curl -d "Yedek tamamlandı" https://ntfy.sh/nabiz-3f9c1a7e2b4d
 **Nerede:** Uygulamanın veritabanı
 **Ne işe yarar:** Bildirim aynı işlemde önce `outbox` tablosuna yazılır, ayrı bir iş sırayla gönderir, başarısızı yeniden dener. İş kaydı ile bildirim kaydı birlikte tutarlı olur; e-posta servisi çökse de hiçbir bildirim kaybolmaz.
 **Senin projelerinde:** İvme: `lib/outbox.ts`, `lib/notify.ts`, `lib/mailer.ts`.
+**Akış:** İş kaydı ve bildirim aynı işlemde yazılır → ayrı iş giden kutusunu okur → kanala gönderir (Graph, web kancası, ntfy) → başarısızsa bekleyip yeniden dener → gönderildi olarak işaretler
 **Anahtar:** önce kayıt sonra gönderim, yeniden deneme, kayıp yok
 
 ### Kime, ne zaman, ne kadar?

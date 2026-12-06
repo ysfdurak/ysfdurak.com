@@ -11,6 +11,10 @@
 **Alternatifler:** Native: kamera, Bluetooth, arka planda konum gibi derin donanım erişimi ve mağaza görünürlüğü gerekiyorsa. Hibrit: tek web kodundan mağaza uygulaması çıkarmak gerekiyorsa.
 **Senin projelerinde:** İvme'de `manifest.webmanifest` var: telefona eklenip tam ekran açılıyor.
 **Dikkat:** iOS'ta PWA bildirimleri yalnız ana ekrana eklenmiş uygulamada ve iOS 16.4 ve sonrasında çalışır; Android'de daha geniş destek.
+**Karşılaştırma:** PWA: web kodu; mağaza yok; anında güncelleme; donanım erişimi sınırlı
+Native: Kotlin ve Swift; tam donanım; iki kod tabanı; mağaza onayı
+Çapraz platform (Flutter, React Native): tek kod iki platform; mağaza gerekli
+Hibrit (Capacitor, TWA): web kodu sarılır; mağazaya konur; eklentiyle donanım
 **Anahtar:** ana ekrana ekle, service worker, mağaza yok, anında güncelleme
 
 ### Web uygulaması bildirimi (manifest)
@@ -49,6 +53,7 @@
 **Nerede:** Proje başı
 **Ne işe yarar:** Sorulacaklar: Kim kullanacak (kurum çalışanı mı, herkes mi)? İnternetsiz çalışmalı mı? Hangi donanım (yalnız kamera fotoğrafı mı, sürekli konum mu)? Bildirim kritik mi? Bütçe ve bakım kimde?
 **Senaryo:** Depo çalışanlarının vardiyada telefonla arıza bildireceği bir uygulama istendi. PWA mı native mi? → Çoğunlukla PWA: fotoğraf çekip form göndermek web'de yapılabiliyor, kurum telefonlarına mağaza ve cihaz yönetimi olmadan dağıtılır, güncelleme anında. Kapsama alanı zayıfsa service worker ile internetsiz kayıt ve sonra gönderme eklenir. Sürekli arka plan konumu ya da barkod okuyucu donanımıyla derin entegrasyon gerekirse native.
+**Akış:** Kim kullanacak (kurum içi mi, herkes mi) → internetsiz çalışmalı mı → hangi donanım (fotoğraf mı, sürekli konum mu) → bildirim ne kadar kritik → mağazada görünmek şart mı → bakım bütçesi → çoğu kurum içi iş için PWA, derin donanım için native
 **Anahtar:** kim kullanacak, internetsiz, donanım, bildirim, bakım
 
 ### Duyarlı (responsive) tasarım
