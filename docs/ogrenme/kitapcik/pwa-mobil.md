@@ -76,3 +76,37 @@ Hibrit (Capacitor, TWA): web kodu sarılır; mağazaya konur; eklentiyle donanı
 **Ne işe yarar:** Aynı sayfanın telefonda (390 px) ve masaüstünde (1350 px) düzgün görünmesi; mobil öncelikli tasarımda önce dar ekran tasarlanır, sonra genişletilir.
 **Senin projelerinde:** Kullanıcı gözüyle incelemede her ekran 390 ve 1350 px'te ölçülüyor.
 **Anahtar:** 390 ve 1350, mobil öncelikli, tek kod
+
+## Derinlemesine
+
+### Çevrimdışı çalışma: önbellek stratejileri
+**Ne işe yarar:** Service worker her isteğin nereden karşılanacağına karar verir. Strateji dosya türüne göre seçilir; yanlış strateji ya bayat veri gösterir ya da çevrimdışında hiçbir şey açmaz.
+**Karşılaştırma:** Önce önbellek: uygulama kabuğu, simge, yazı tipi; anında açılır; güncelleme sürüm adıyla
+Önce ağ: liste ve kayıt verisi; güncel; ağ yoksa son kopya
+Önce eskisini göster, arkada yenile: haber ve pano; hızlı ve bir sonraki açılışta güncel
+Yalnız ağ: giriş, ödeme, kişisel işlem; önbelleğe hiç alınmaz
+**Dikkat:** Service worker dosyası güncellenmezse kullanıcı eski sürümde kalır. Her yayında önbellek adını değiştir ve eski önbelleği `activate` olayında sil.
+**Anahtar:** önce önbellek, önce ağ, arkada yenile, önbellek adı sürümü
+
+### Ana ekrana ekleme ve kurulum
+**Ne işe yarar:** Manifest ve service worker'ı olan bir site telefona uygulama gibi eklenebilir: kendi simgesiyle ana ekranda durur, adres çubuğu olmadan açılır. Android'de Chrome "Uygulamayı yükle" önerir; iPhone'da Safari'de Paylaş → "Ana Ekrana Ekle" elle yapılır.
+**Akış:** Kullanıcı siteyi açar → tarayıcı manifest ve service worker'ı görür → kurulum önerisi ya da Paylaş menüsü → ana ekrana simge → tam ekran açılış → güncellemeler site güncellenince kendiliğinden
+**Anahtar:** Android yükle önerisi, iPhone Paylaş menüsü, simge ve tam ekran
+
+### Telefonda test etmek
+**Ne işe yarar:** Masaüstü tarayıcının telefon görünümü (F12 → cihaz simgesi) yerleşimi gösterir ama dokunma, klavye açılınca küçülen ekran, yavaş ağ ve gerçek performans ancak gerçek cihazda görülür.
+**Nasıl:** Android telefonu USB ile bağla → telefonda Geliştirici seçenekleri → USB hata ayıklama → bilgisayarda Chrome'da `chrome://inspect` → telefondaki sayfayı masaüstünden incele (konsol, ağ, ekran).
+**Senin projelerinde:** Test cihazı Android; iPhone olmadığı için Safari'ye özgü sorunlar ancak kullanıcı bildirirse görülür.
+**Anahtar:** cihaz görünümü yetmez, chrome://inspect, USB hata ayıklama
+
+### Telefona özgü arayüz ayrıntıları
+**Ne işe yarar:** Küçük ama sık karşılaşılan sorunlar: parmakla dokunma hedefi en az 44-48 px olmalı; `<input type="number">`, `type="email"` ve `inputmode` doğru klavyeyi açar; çentikli ekranlarda `env(safe-area-inset-bottom)` alt çubuğu kesilmekten korur; iPhone'da 16 px'ten küçük yazılı alana dokununca sayfa yakınlaşır.
+**Anahtar:** 44-48 px dokunma, inputmode doğru klavye, safe-area, 16 px giriş yazısı
+
+### Mağaza uygulaması yolları: Kotlin, Swift, Flutter, React Native
+**Ne işe yarar:** Mağaza uygulaması gerekirse dört ana yol var; seçim ekibin bildiği dile ve iki platformun gerekip gerekmediğine bağlıdır.
+**Karşılaştırma:** Yerel (Kotlin, Swift): en iyi performans ve tam erişim; iki ayrı kod
+Flutter: tek kod iki platform; Dart dili; kendi çizim motoru
+React Native: tek kod iki platform; JavaScript ve React; web ekibine yakın
+Sarmalama (Capacitor, TWA): var olan web uygulaması; en hızlı yol; web'in sınırları kalır
+**Anahtar:** yerel en güçlü, Flutter ve React Native tek kod, sarmalama en hızlı

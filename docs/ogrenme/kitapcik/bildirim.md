@@ -94,3 +94,22 @@ Teams ve Slack: ekip zaten orada; web kancası ya da Power Automate
 **Ne işe yarar:** Sistem kendi sağlığını izler, sorun olunca issue açar (GitHub issue bildirimi e-postayla gelir), düzelince kapatır.
 **Senin projelerinde:** Sağlık kontrolü 10 dakikada bir; kesintide "🔴 Kesinti: <proje>" issue'su açılıyor, düzelince kapanıyor. Gece yük testi sonuçlarını sabah bir zamanlanmış görev okuyup eşik aşılırsa telefona mesaj gönderiyor.
 **Anahtar:** issue aç kapat, kesinti, sabah özeti
+
+## Derinlemesine
+
+### Anlık bağlantı: WebSocket ve Server-Sent Events
+**Ne işe yarar:** Sayfa açıkken sunucudan anında veri almak için bağlantı açık tutulur. Server-Sent Events (SSE) tek yönlüdür (sunucu → tarayıcı), sıradan HTTP üstünde çalışır, kopunca kendiliğinden yeniden bağlanır. WebSocket çift yönlüdür (sohbet, ortak düzenleme).
+**Karşılaştırma:** Yoklama: her N saniyede istek; en basit; gecikmeli
+SSE: sunucudan akış; HTTP ile uyumlu; pano, ilerleme çubuğu
+WebSocket: iki yönlü; sohbet ve oyun; ters vekil ve Cloudflare'de ayar ister
+**Dikkat:** Açık her bağlantı sunucuda bellek tutar; 1000 eş zamanlı kullanıcı 1000 açık bağlantı demektir. Yük testinde bu da ölçülür.
+**Anahtar:** SSE tek yön, WebSocket çift yön, açık bağlantı bellek
+
+### Teslimat garantisi ve tekrar
+**Ne işe yarar:** Ağ bazen kopar: bildirim servisi cevap vermez ya da cevap gelmeden zaman aşımı olur. "En az bir kez" teslimatta mesaj tekrar denenir; aynı mesaj iki kez gidebilir. Bu yüzden her mesaja benzersiz kimlik verilir; alıcı aynı kimliği ikinci kez görürse atlar (idempotent).
+**Akış:** Olay olur → giden kutusuna kimlikli kayıt → gönderici dener → başarılıysa "gönderildi" işaretle → başarısızsa bekleme süresini katlayarak (1, 2, 4, 8 dk) yeniden dene → belli sayıdan sonra "başarısız" ve uyarı
+**Anahtar:** en az bir kez, benzersiz kimlik, katlanan bekleme, başarısız listesi
+
+### Bildirim tercihleri ve abonelikten çıkma
+**Ne işe yarar:** Kullanıcı hangi bildirimi hangi kanaldan alacağını seçebilmelidir; toplu e-postada tek tıkla abonelikten çıkma bağlantısı zorunluya yakın bir alışkanlıktır (büyük e-posta sağlayıcıları toplu gönderimde bunu ister). Ticari ileti göndermek ayrıca yasal izne bağlıdır (Türkiye'de İYS ve ETK düzenlemeleri); iş bildirimleri (görev atandı) bu kapsamda değildir.
+**Anahtar:** kanal seçimi, tek tıkla çık, ticari ileti izni, iş bildirimi ayrı

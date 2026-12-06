@@ -4039,6 +4039,73 @@
     {
       "id": "kq-hata-defteri-19",
       "tur": "yaz",
+      "soru": "Ortak kitapçıklar yüzeysel kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi. Kök neden: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Düzeltme: Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`). Kural: Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa ya da 14 maddeden azsa üretimi durdurur.",
+      "ozet": {
+        "konu": "Ortak kitapçıklar yüzeysel kaldı",
+        "arka": "**Nerede:** Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)\n\n**Ne oldu:** Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi.\n\n**Kök neden:** \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi.\n\n**Nasıl yakalandı:** Kullanıcı bildirdi.\n\n**Düzeltme:** Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`).\n\n**Kural:** Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele.\n\n**Koruma:** `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa ya da 14 maddeden azsa üretimi durdurur.",
+        "nerede": "Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)",
+        "ne": "Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi. Kök neden: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Kural: Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele.",
+        "olay": "Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi.",
+        "kok": "\"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi.",
+        "yakalama": "Kullanıcı bildirdi.",
+        "duzeltme": "Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`).",
+        "kural": "Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele.",
+        "koruma": "`tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa ya da 14 maddeden azsa üretimi durdurur.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "A'dan Z'ye",
+        "Sıfırdan bölümü",
+        "en az 14 madde",
+        "ekranı Claude çeker"
+      ],
+      "ipuclari": [
+        "Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Kullanıcı ortak konuların genel el…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ortak kitapçıklar yüzeysel kaldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-19k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Ne yaparsın?",
+      "cevap": "Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa ya da 14 maddeden azsa üretimi durdurur.",
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "A'dan Z'ye",
+        "Sıfırdan bölümü",
+        "en az 14 madde",
+        "ekranı Claude çeker"
+      ],
+      "ipuclari": [
+        "Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Kullanıcı ortak konuların genel el…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ortak kitapçıklar yüzeysel kaldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-20",
+      "tur": "yaz",
       "soru": "Kod bloğu kartı taşırıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Uzun komut satırı içeren kart ekranın dışına taştı, metnin başı kesildi. Kök neden: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Düzeltme: Kart içeriğine `min-width: 0`, kod bloğuna yatay kaydırma. Kural: Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
       "ozet": {
@@ -4078,7 +4145,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19k",
+      "id": "kq-hata-defteri-20k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Ne yaparsın?",
       "cevap": "Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -4102,7 +4169,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20",
+      "id": "kq-hata-defteri-21",
       "tur": "yaz",
       "soru": "Numara dairesi yazının üstüne biniyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi. Kök neden: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Düzeltme: İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü. Kural: Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -4143,7 +4210,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20k",
+      "id": "kq-hata-defteri-21k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Ne yaparsın?",
       "cevap": "Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -4167,7 +4234,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21",
+      "id": "kq-hata-defteri-22",
       "tur": "yaz",
       "soru": "Aynı kelime iki ekranda farklı sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Görsel\" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı \"hangisi?\" der. Kök neden: Aynı sözcük iki farklı tanımla kullanılıyordu. Düzeltme: Sayı değiştirilmedi, fark adlandırıldı (\"metin kutusu, resim ya da şekil\"). Kural: Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -4207,7 +4274,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21k",
+      "id": "kq-hata-defteri-22k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı sözcük iki farklı tanımla kullanılıyordu. Ne yaparsın?",
       "cevap": "Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -4230,7 +4297,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22",
+      "id": "kq-hata-defteri-23",
       "tur": "yaz",
       "soru": "Başlıksız iki kart tek görsel sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Düzeltme: Rapordaki benzersiz ad (`visual.json` › `name`). Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -4270,7 +4337,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22k",
+      "id": "kq-hata-defteri-23k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Ne yaparsın?",
       "cevap": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -4293,7 +4360,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23",
+      "id": "kq-hata-defteri-24",
       "tur": "yaz",
       "soru": "Sığ klonda \"unrelated histories\": ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bir PR dalı main ile birleştirilemedi: \"refusing to merge unrelated histories\". Kök neden: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Düzeltme: `git fetch --unshallow origin`, sonra birleştirme. Kural: Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -4334,7 +4401,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23k",
+      "id": "kq-hata-defteri-24k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Ne yaparsın?",
       "cevap": "Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -4358,7 +4425,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24",
+      "id": "kq-hata-defteri-25",
       "tur": "yaz",
       "soru": "gh pr create 403 veriyor: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `gh pr create` HTTP 403 ile düştü. Kök neden: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Düzeltme: REST: `gh api repos/<o>/<r>/pulls -f title=... -f head=... -f base=main -F body=@dosya`, birleştirme `PUT .../pulls/<no>/merge`. Kural: PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -4399,7 +4466,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24k",
+      "id": "kq-hata-defteri-25k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Ne yaparsın?",
       "cevap": "PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -4423,7 +4490,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25",
+      "id": "kq-hata-defteri-26",
       "tur": "yaz",
       "soru": "Önizlemede tıklamalar çalışmıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Playwright tıklamaları uygulama düğmelerinde etkisizdi, ekran değişmedi. Kök neden: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Düzeltme: Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı. Kural: Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -4463,7 +4530,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25k",
+      "id": "kq-hata-defteri-26k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Ne yaparsın?",
       "cevap": "Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",

@@ -184,6 +184,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.
 **Anahtar:** karar kopyaları, site projects.ts, liste çıkar
 
+### Ortak kitapçıklar yüzeysel kaldı
+**Nerede:** Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)
+**Ne oldu:** Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi.
+**Kök neden:** "Derinlik" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi.
+**Nasıl yakalandı:** Kullanıcı bildirdi.
+**Düzeltme:** Her ortak kitapçığa "Sıfırdan" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`).
+**Kural:** Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele.
+**Koruma:** `tools/ogrenme-kitapcik.py` ortak kitapçık "## Sıfırdan" ile başlamıyorsa ya da 14 maddeden azsa üretimi durdurur.
+**Anahtar:** A'dan Z'ye, Sıfırdan bölümü, en az 14 madde, ekranı Claude çeker
+
 ## Arayüz
 
 ### Kod bloğu kartı taşırıyordu
