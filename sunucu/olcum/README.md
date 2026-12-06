@@ -19,6 +19,8 @@ Uygulama (ivme.ysfdurak.com, durus…)                 Sunucu (VPS)
    - `oturum:basla`: yeni oturum, kişinin geldiği site (ör. linkedin.com) bu olayla gelir.
    - `ekran`: bir ekran açıldı (görüntülenme sayısı).
    - `sure`: o ekranda geçen **aktif** süre (sekme görünür ve kişi son 60 sn içinde dokunmuş/yazmış/kaydırmış).
+   - Etkileşimsiz ziyaret sayılmaz: olaylar ilk gerçek (`isTrusted`) kaydırma, dokunma, tuş ya da fare hareketine kadar bekletilir; hiç etkileşim olmadan sayfa kapanırsa atılır. Tarayıcı kimliğiyle gelen botlar böyle elenir (Aralık 2026: 300 yeni YDS kelime sayfasında 32 ziyaret, 0 sn).
+   - Kurulu uygulama (PWA) penceresinden açılan oturumun kaynağı `pwa` olur; panelde "Kurulu uygulama" bölümünde kişi, oturum ve süre ayrıca görünür.
    - Diğer her şey işlemdir (`islem:create`, `analiz_basladi`…). Yalnızca **adı** gelir, içerik gelmez.
 3. **Sunucu (`src/uygulama.js`):** Köken (Origin) izinli mi, proje `projeler.json`'da var mı ve olay kendi adresinden mi geliyor diye bakar; IP başına dakikada 120 istekle sınırlar; sonra `depo.js` ile yazar.
 4. **Yönetim (`/yonetim`):** Tüm projelerin özeti; proje sayfasında günlük ziyaretçi, huni, ekran süreleri, işlemler, kaynak/cihaz/dil ve geri bildirimler. Geri bildirime durum ("Uygulandı") ve "ne yaptım" notu girilir: sitedeki "geri bildirimden değişikliğe" bölümünün kaynağı budur.
@@ -82,6 +84,7 @@ Testler gerçek PostgreSQL yerine aynı SQL'i çalıştıran PGlite kullanır: k
 - **Neden Google Analytics değil?** Çerez onayı ve veri paylaşımı gerektirir; ayrıca uygulama içi olayları (ör. "öneri gönderdi") ve geri bildirimi aynı yerde tutmak istedim.
 - **Aynı kişiyi nasıl tanıyorsun, bu kişisel veri değil mi?** Tarayıcı rastgele bir kimlik üretir, sunucu bunu gizli bir anahtarla karıştırır. Kimlik kişiyle eşleştirilemez; yine de takma ad olduğu için gizlilik sayfasında açıklanır ve 180 günde silinir.
 - **Süreyi nasıl ölçüyorsun?** Sekme açık kalınca süre şişer; bu yüzden yalnızca sekme görünürken ve son 60 saniyede etkileşim varken sayıyorum.
+- **Botları nasıl ayırıyorsun?** Kullanıcı kimliği (user agent) bot diyenleri zaten ayırıyordum; ama gerçek tarayıcı kimliğiyle gelip sayfayı yalnız açan tarayıcılar ziyaret sayısını şişirip ortalama süreyi sıfıra çekti. Çözüm: ilk gerçek etkileşime kadar hiçbir olay gönderilmiyor. Bedeli: sayfayı açıp hiç dokunmadan okuyan nadir kişi de sayılmıyor.
 - **Yönetim sayfasını nasıl korudun?** HTTPS üzerinde Basic Auth, hatalı girişe IP başına sınır, CSRF denetimi ve betiği tamamen kapatan CSP. İlk sürümde `Referrer-Policy: no-referrer` yüzünden tarayıcı kendi formumda `Origin: null` gönderiyordu ve kayıt çalışmıyordu; tarayıcıyla uçtan uca denerken bulundu, `same-origin` ile düzeldi.
 - **Biri sahte olay gönderirse?** Köken ve proje-adres eşleşmesi, IP başına hız sınırı ve istek boyutu sınırı var. Tarayıcıdan gelen veri her zaman taklit edilebileceği için bu sayılar "kanıt" değil "eğilim" olarak okunmalı.
 - **Neden vitrin demolarında açık, şirket kurulumunda kapalı?** Amaç ürünü geliştirmek; çalışanları izlemek değil.

@@ -159,6 +159,7 @@ export async function genelOzet(db, gun) {
       oturum: sayi(r.oturum),
       geriDonen: gdMap.get(r.proje) ?? 0,
       ortOturumDk: sayi(r.oturum) ? Math.round((sayi(r.sure) / sayi(r.oturum) / 60000) * 10) / 10 : 0,
+      ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
       geriBildirim: f ? sayi(f.adet) : 0,
       yeniGeriBildirim: f ? sayi(f.yeni) : 0,
       ortPuan: f && f.puan != null ? Math.round(Number(f.puan) * 10) / 10 : null,
@@ -196,6 +197,13 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   const kaynakRows = await q(
     `SELECT COALESCE(NULLIF(kaynak, ''), 'doğrudan') AS kaynak, count(DISTINCT oturum) AS oturum FROM olay
      WHERE ${aralik} AND ad = 'oturum:basla' GROUP BY 1 ORDER BY 2 DESC LIMIT 15`,
+  );
+  // Kurulu uygulama (PWA): kaynağı "pwa" olan oturumların kişi, oturum ve aktif süresi.
+  const [kurulu] = await q(
+    `WITH k AS (SELECT DISTINCT oturum FROM olay WHERE ${aralik} AND ad = 'oturum:basla' AND kaynak = 'pwa')
+     SELECT count(DISTINCT o.ziyaretci) AS kisi, count(DISTINCT o.oturum) AS oturum,
+       COALESCE(sum(o.sure_ms) FILTER (WHERE o.ad = 'sure'), 0) AS sure
+     FROM olay o JOIN k ON k.oturum = o.oturum WHERE o.proje = $1 AND o.at > now() - ($2 || ' days')::interval`,
   );
   const cihazRows = await q(
     `SELECT cihaz, count(DISTINCT ziyaretci) AS kisi FROM olay WHERE ${aralik} AND cihaz IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`,
@@ -248,6 +256,13 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     oturum: sayi(genel.oturum),
     geriDonen: sayi(geriDonen.adet),
     ortOturumDk: sayi(genel.oturum) ? Math.round((sayi(genel.sure) / sayi(genel.oturum) / 60000) * 10) / 10 : 0,
+    ortOturumSn: sayi(genel.oturum) ? Math.round(sayi(genel.sure) / sayi(genel.oturum) / 1000) : 0,
+    kurulu: {
+      kisi: sayi(kurulu.kisi),
+      oturum: sayi(kurulu.oturum),
+      toplamDk: Math.round((sayi(kurulu.sure) / 60000) * 10) / 10,
+      ortOturumSn: sayi(kurulu.oturum) ? Math.round(sayi(kurulu.sure) / sayi(kurulu.oturum) / 1000) : 0,
+    },
     gunluk,
     ekranlar: ekranRows.map((r) => ({
       ekran: r.ekran,

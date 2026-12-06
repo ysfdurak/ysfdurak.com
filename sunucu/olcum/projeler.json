@@ -245,7 +245,7 @@
     "ad": "İngilizce Atölyesi",
     "adres": "https://ingilizce-atolyesi.ysfdurak.com",
     "huni": [
-      ["Geldi (uygulama ya da konu sayfası)", "ekran:home|ekran:web-dilbilgisi|ekran:web-dilbilgisi-konu|ekran:web-yds|ekran:web-yds-harf"],
+      ["Geldi (uygulama ya da konu sayfası)", "ekran:home|ekran:web-dilbilgisi|ekran:web-dilbilgisi-konu|ekran:web-yds|ekran:web-yds-harf|ekran:web-yds-kelime|ekran:web-diger"],
       ["Konu sayfasından uygulamaya geçti", "islem:uygulamaya_gecis"],
       ["Uygulamayı açtı", "ekran:home"],
       ["Kelimelere baktı", "ekran:kelimeler|ekran:card|ekran:practice"],
@@ -290,12 +290,20 @@
       "web-dilbilgisi-konu": "Web: Dilbilgisi konu sayfası",
       "web-yds": "Web: YDS kelimeleri listesi",
       "web-yds-harf": "Web: YDS kelimeleri harf sayfası",
+      "web-yds-kelime": "Web: YDS kelime sayfası",
       "hakkinda": "Hakkında",
       "geri-bildirim": "Geri bildirim sayfası",
       "web-diger": "Web: diğer sayfa"
     },
     "olaylar": {
-      "islem:uygulamaya_gecis": "Konu sayfasından uygulamayı açtı"
+      "islem:uygulamaya_gecis": "Konu sayfasından uygulamayı açtı",
+      "islem:pdf_indir": "PDF indirdi",
+      "islem:yazdir": "Konuyu yazdırdı",
+      "kurulum:teklif": "Kurulum önerisi gösterildi",
+      "kurulum:tikla": "Kur düğmesine bastı",
+      "kurulum:kabul": "Kurulumu onayladı",
+      "kurulum:tamam": "Uygulamayı kurdu",
+      "kurulum:kurulu_acilis": "Kurulu uygulamadan açtı"
     }
     },
   "termin": {
