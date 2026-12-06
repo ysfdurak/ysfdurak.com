@@ -4,6 +4,53 @@ Docker'ın çözdüğü sorun: "benim bilgisayarımda çalışıyordu". Uygulama
 
 Sanal makineden farkı: sanal makine bütün bir işletim sistemi taşır (GB'larca, dakikalar); kap ana makinenin çekirdeğini paylaşır, yalnız uygulamanın katmanlarını taşır (MB'larca, saniyeler).
 
+## Sıfırdan: Docker neden var?
+
+### "Benim bilgisayarımda çalışıyordu" sorunu
+**Ne işe yarar:** Bir uygulama yalnız kendi kodundan oluşmaz: Python ya da Node sürümü, kütüphaneler, işletim sistemi paketleri, ayar dosyaları. Geliştiricinin bilgisayarında hepsi doğru sürümdedir; sunucuda biri farklıysa uygulama çalışmaz. Docker uygulamayı bütün bağımlılıklarıyla birlikte bir **imaja** paketler; o imaj her makinede aynı şekilde çalışır.
+**Akış:** Kod + bağımlılıklar + ayar → Dockerfile ile tarif edilir → docker build → imaj (değişmez paket) → docker run → kap (çalışan kopya) → aynı imaj geliştirmede, CI'da ve sunucuda
+**Anahtar:** bağımlılık sorunu, imaj paket, her yerde aynı
+
+### Kap (container) ile sanal makine farkı
+**Ne işe yarar:** Sanal makine (VM) bütün bir işletim sistemini (kendi çekirdeğiyle) taklit eder: GB'larca yer, dakikalarca açılış. Kap ise ana makinenin çekirdeğini paylaşır, yalnız kendi dosya sistemini ve süreçlerini yalıtır: MB'lar, saniyeler. Bu yüzden bir VPS'te on kap rahat çalışır.
+**Karşılaştırma:** Sanal makine: kendi çekirdeği; ağır; güçlü yalıtım; Windows içinde Linux gibi farklı işletim sistemi
+Kap: çekirdeği paylaşır; hafif; hızlı açılır; aynı makinede çok sayıda
+**Dikkat:** Kap tam bir güvenlik sınırı değildir; root olarak çalışan bir kaptan kaçış mümkündür. Bu yüzden kaplar root olmayan kullanıcıyla ve kısıtlı yetkiyle çalıştırılır.
+**Anahtar:** çekirdek paylaşımı, hafif, VM ağır, kap tam sınır değil
+
+### İlk komutlar: run, ps, stop, rm
+**Ne işe yarar:** Docker'ı öğrenmenin en kısa yolu bir kap çalıştırıp yaşam döngüsünü izlemektir.
+**Nasıl:**
+```bash
+docker run -d --name deneme -p 8080:80 nginx   # arka planda (-d), port eşle (-p dış:iç)
+docker ps                 # çalışan kaplar
+docker ps -a              # durmuşlar dahil
+docker logs deneme        # çıktısı
+docker exec -it deneme sh # içine gir
+docker stop deneme        # durdur
+docker rm deneme          # sil (imaj kalır)
+docker images             # yerel imajlar
+```
+**Akış:** created → running → stopped (exited) → removed
+**Dikkat:** Kap silinince içine yazılan her şey gider. Kalıcı veri birime (volume) yazılır.
+**Anahtar:** run -d -p, ps -a, logs, exec -it, rm veriyi siler
+
+### Port eşleme ve iç ağ
+**Ne işe yarar:** Kap kendi küçük ağında çalışır; dışarıdan ulaşılması için `-p 8080:80` ile ana makinenin bir portu kabın portuna bağlanır. Compose'daki kaplar ortak bir iç ağdadır ve birbirini servis adıyla bulur (`postgres:5432`); bu bağlantı için port açmaya gerek yoktur.
+**Dikkat:** Docker'ın `-p` ile açtığı port ufw kurallarını atlar. Yalnız iç kullanım içinse `127.0.0.1:8080:80` yazılır ya da port hiç açılmaz.
+**Anahtar:** -p dış:iç, servis adıyla bulma, ufw'yi atlar, 127.0.0.1 öneki
+
+### Docker'ın parçaları
+**Ne işe yarar:** "Docker" tek program değildir; parçaların adını bilmek hata mesajlarını anlamayı kolaylaştırır.
+**Ağaç:** Docker
+- Docker Engine (dockerd): arka planda çalışan servis
+- docker CLI: senin yazdığın komut, Engine'e istek gönderir
+- Docker Compose: çok kaplı düzeni YAML'dan kurar
+- Docker Desktop: Windows ve Mac için kurulum (içinde küçük bir Linux sanal makinesi)
+- Registry: imaj deposu (Docker Hub, GitHub Container Registry)
+**Senaryo:** `Cannot connect to the Docker daemon` hatası ne demek? → CLI, Engine'e ulaşamıyor: servis kapalı (`systemctl start docker`) ya da kullanıcı docker grubunda değil.
+**Anahtar:** Engine servis, CLI istemci, Compose, Desktop, Registry
+
 ## Temel kavramlar
 
 ### İmaj, kap, katman

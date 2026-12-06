@@ -2,6 +2,43 @@
 
 Kodun yolculuğu: bilgisayarda (ya da Claude'un çalışma alanında) değişiklik → `git commit` → dal olarak GitHub'a `git push` → PR → kontroller → birleştirme → yayın. Bu kitapçık o yolculuktaki komutları ve paket yöneticilerini anlatır.
 
+## Sıfırdan: komut satırı ve ilk kurulum
+
+### Terminal, kabuk, komut satırı: aynı şey mi?
+**Ne işe yarar:** Terminal yazı yazdığın penceredir (Windows Terminal). Kabuk o pencerede komutları yorumlayan programdır: Windows'ta PowerShell ya da cmd, Linux ve Mac'te bash ya da zsh, Windows'ta Git ile gelen Git Bash. Komut satırı bu ikisinin birlikte kullanımıdır. Aynı komut her kabukta çalışmaz: `ls` PowerShell'de takma addır, `grep` PowerShell'de yoktur (karşılığı `Select-String`).
+**Karşılaştırma:** PowerShell: Windows'un varsayılanı; nesne taşır; Fiil-Ad komutlar
+bash: Linux sunucuların dili; metin taşır; betiklerin çoğu bu dille
+Git Bash: Windows'ta bash taklidi; Linux komutlarını Windows'ta denemek için
+**Anahtar:** terminal pencere, kabuk yorumlayıcı, PowerShell ve bash farklı
+
+### Git'i ilk kez kurmak ve tanıtmak
+**Ne işe yarar:** Git her commit'e adını ve e-postanı yazar; bunlar bir kez ayarlanır. GitHub'a bağlanmak için ya `gh auth login` ile tarayıcıdan giriş yapılır ya da SSH anahtarı eklenir.
+**Nasıl:**
+```bash
+winget install Git.Git GitHub.cli          # Windows'ta kurulum
+git config --global user.name "Ad Soyad"
+git config --global user.email "ad@ornek.com"
+git config --global init.defaultBranch main
+gh auth login                              # GitHub hesabına bağlan
+git clone https://github.com/ysfdurak/ysfdurak.com.git
+```
+**Dikkat:** E-postanı gizlemek istiyorsan GitHub → Settings → Emails'teki `...@users.noreply.github.com` adresini kullan.
+**Anahtar:** user.name, user.email, gh auth login, clone
+
+### Yol (path), çalışma klasörü ve ortam değişkeni PATH
+**Ne işe yarar:** Her komut bir klasörde çalışır (`pwd` gösterir). Göreli yol bulunduğun yere göre (`./docs`), mutlak yol kökten başlar (`/home/claude`, `C:\Users\Yusuf`). Bir programı adıyla çağırabilmen için klasörünün PATH değişkeninde olması gerekir; "komut bulunamadı" hatasının en sık nedeni budur.
+**Senaryo:** Git'i kurdun ama PowerShell `git` için "tanınmıyor" diyor. Ne yaparsın? → Terminali kapatıp yeniden aç (PATH yeni pencerede okunur); olmazsa `where.exe git` ile yerini ara, kurulum klasörünü PATH'e ekle.
+**Anahtar:** göreli ve mutlak yol, pwd, PATH, terminali yeniden aç
+
+### Çıkış kodu: komut başarılı mı?
+**Ne işe yarar:** Her komut bitince bir sayı bırakır: 0 başarılı, başka her şey hata. Betikler, CI ve `&&` bu sayıya bakar. GitHub Actions'ta bir adım kırmızıysa o adımdaki komut 0 dışında bir kodla bitmiştir.
+**Nasıl:**
+```bash
+npm test; echo $?          # bash: son komutun kodu
+npm test; $LASTEXITCODE    # PowerShell
+```
+**Anahtar:** 0 başarı, sıfır dışı hata, CI buna bakar, $? ve $LASTEXITCODE
+
 ## Git
 
 ### clone, pull, status

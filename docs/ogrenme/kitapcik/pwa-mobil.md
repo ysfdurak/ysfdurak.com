@@ -2,6 +2,21 @@
 
 "Telefon uygulaması" üç farklı şey olabilir: telefona eklenen web sitesi (PWA), mağazadan inen yerel uygulama (native) ya da web kodunun yerel kabuğa sarılmış hâli (hibrit). Seçim; dağıtım, donanım erişimi, bildirim, maliyet ve bakım arasında bir takas.
 
+## Sıfırdan: web uygulaması ve telefon uygulaması
+
+### Tarayıcı bir uygulama platformudur
+**Ne işe yarar:** Bugünün tarayıcısı yalnız sayfa göstermez: kamera, mikrofon, konum, dosya seçme, çevrimdışı depolama, bildirim, paylaşma menüsü gibi cihaz yeteneklerine izinle erişebilir. Bu yüzden birçok iş uygulaması mağazaya gitmeden web'de yapılabilir. Sınır işletim sistemine göre değişir: iPhone'da Safari bazı yetenekleri daha geç ve kısıtlı verir.
+**Karşılaştırma:** Web'de rahat: form, liste, kamera ile fotoğraf, konum, çevrimdışı önbellek
+Web'de sınırlı: arka planda sürekli çalışma, Bluetooth (iPhone'da yok), sistem ayarlarına erişim
+Yalnız yerel uygulamada: derin sistem bütünleşmesi, ağır 3B ve sürekli arka plan işi
+**Anahtar:** tarayıcı platform, izinle cihaz erişimi, iPhone kısıtları
+
+### Mağazaya uygulama koymak ne ister?
+**Ne işe yarar:** Google Play için tek seferlik geliştirici ücreti, Apple App Store için yıllık ücret ve Mac ile derleme gerekir. Her sürüm incelemeden geçer (saatler ya da günler); hata düzeltmesi bile bu yoldan gider. Web uygulamasında güncelleme yayına aldığın an herkesteyken mağaza uygulamasında kullanıcının güncellemesini beklersin.
+**Akış:** Kod → mağaza için derleme ve imzalama → mağazaya yükleme → inceleme → yayın → kullanıcı güncellemeyi indirir
+**Senin projelerinde:** Portföy projeleri web uygulaması olarak yayında; İvme telefona eklenebilen bir PWA. Web'in veremediği bir yetenek gerekirse mağaza düşünülür.
+**Anahtar:** geliştirici ücreti, inceleme süreci, güncelleme kullanıcıda, önce PWA
+
 ## Seçenekler
 
 ### PWA (ilerici web uygulaması)

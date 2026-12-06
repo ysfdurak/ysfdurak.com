@@ -4,6 +4,55 @@ Windows'ta komut satırı işleri için PowerShell kullanılıyor: dosya doğrul
 
 Bu kitapçıkta PowerShell'in kendisi, Windows'ta yapılan testler (Excel, SQL Server) ve projelerdeki betikler var. Power BI'ın iç yapısı ayrı kitapçıkta.
 
+## Sıfırdan: PowerShell'i açmak ve tanımak
+
+### Hangi PowerShell?
+**Ne işe yarar:** Windows'ta iki PowerShell vardır: Windows'la gelen **Windows PowerShell 5.1** (mavi pencere, `powershell.exe`) ve ayrıca kurulan, güncel **PowerShell 7** (`pwsh.exe`; Windows, Linux ve Mac'te çalışır). Komutların çoğu ikisinde aynıdır; 7 daha hızlı, UTF-8 varsayılan ve `&&` destekler.
+**Karşılaştırma:** Windows PowerShell 5.1: hazır gelir; şirket bilgisayarında kesin var; varsayılan kodlama eski
+PowerShell 7: `winget install Microsoft.PowerShell`; UTF-8; && ve ||; çapraz platform
+cmd: eski komut istemi; .bat dosyaları; yeni işte kullanılmaz
+**Nasıl:**
+```powershell
+$PSVersionTable.PSVersion   # sürümü göster
+```
+**Anahtar:** 5.1 hazır, 7 güncel, pwsh, UTF-8
+
+### Yönetici olarak çalıştırmak
+**Ne işe yarar:** Program kurmak, servis başlatmak, sistem ayarı değiştirmek yönetici yetkisi ister. Başlat menüsünde PowerShell'e sağ tık → "Yönetici olarak çalıştır". Pencere başlığında "Yönetici" yazar.
+**Dikkat:** Günlük işi yönetici penceresinde yapma; bir betik hatası sistemi etkiler. Şirket bilgisayarında yönetici yetkin yoksa winget ile kullanıcı düzeyinde kurulum (`--scope user`) denenebilir.
+**Anahtar:** sağ tık yönetici, gereksizse açma, --scope user
+
+### Gezinmek: konum, listeleme, dosya açmak
+**Ne işe yarar:** Dosya Gezgini'nde tıklayarak yaptığın her işin komut karşılığı vardır. PowerShell, Linux'tan gelenler için `ls`, `cd`, `cat`, `pwd` takma adlarını da tanır.
+**Nasıl:**
+```powershell
+Get-Location            # pwd
+Set-Location C:\Projeler   # cd
+Get-ChildItem           # ls, dir
+Get-ChildItem -Recurse -Filter *.csv  # alt klasörlerde ara
+Get-Content .\notlar.txt -Tail 20     # cat, son 20 satır
+New-Item -ItemType Directory yeni    # mkdir
+explorer .              # bulunduğun klasörü Gezgin'de aç
+code .                  # VS Code ile aç
+```
+**Anahtar:** Get-Location, Set-Location, Get-ChildItem, Get-Content, explorer .
+
+### Yardım ve keşif: bir komutu nasıl bulurum?
+**Ne işe yarar:** PowerShell kendi kendini anlatır; komut adını bilmesen de bulursun.
+**Nasıl:**
+```powershell
+Get-Command *service*        # adında service geçen komutlar
+Get-Help Get-Service -Examples   # örnekler
+Get-Service | Get-Member     # nesnenin özellikleri
+Get-Alias ls                 # takma ad neye karşılık
+```
+**Anahtar:** Get-Command, Get-Help -Examples, Get-Member, Get-Alias
+
+### Windows Terminal ve sekmeler
+**Ne işe yarar:** Windows Terminal; PowerShell, cmd, Git Bash ve sunucuya SSH oturumunu aynı pencerede sekme olarak açar. Bir sekmede sunucu (`ssh ysf`), ötekinde yerel proje klasörü açık tutmak günlük işin olağan düzenidir.
+**Nasıl:** Ctrl+Shift+T yeni sekme; Alt+Shift+D bölünmüş panel; Ctrl+Shift+F arama; ayarlarda varsayılan profil PowerShell 7 seçilir.
+**Anahtar:** sekme, bölünmüş panel, varsayılan profil
+
 ## PowerShell'in temeli
 
 ### Komut adı: Fiil-Ad (cmdlet) ve yardım

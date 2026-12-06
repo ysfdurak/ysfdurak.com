@@ -30,6 +30,319 @@
     {
       "id": "kg-github-01",
       "tur": "yaz",
+      "soru": "Sürüm kontrolü: neden gerekir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"rapor_son.xlsx\", \"rapor_son_GERCEK.xlsx\" sorununu çözer. Sürüm kontrolü her değişikliği kim, ne zaman, neden yaptı diye kaydeder; istediğin ana geri dönersin, iki kişi aynı dosyada çalışıp sonra birleştirebilir. **Git** bunu yapan programdır ve senin bilgisayarında çalışır. **GitHub** Git depolarını internette barındıran, üstüne iş birliği araçları (PR, Issues, Actions) ekleyen sitedir.",
+      "ozet": {
+        "konu": "Sürüm kontrolü: neden gerekir?",
+        "arka": "**Ne işe yarar:** \"rapor_son.xlsx\", \"rapor_son_GERCEK.xlsx\" sorununu çözer. Sürüm kontrolü her değişikliği kim, ne zaman, neden yaptı diye kaydeder; istediğin ana geri dönersin, iki kişi aynı dosyada çalışıp sonra birleştirebilir. **Git** bunu yapan programdır ve senin bilgisayarında çalışır. **GitHub** Git depolarını internette barındıran, üstüne iş birliği araçları (PR, Issues, Actions) ekleyen sitedir.",
+        "nerede": "",
+        "ne": "\"rapor_son.xlsx\", \"rapor_son_GERCEK.xlsx\" sorununu çözer. Sürüm kontrolü her değişikliği kim, ne zaman, neden yaptı diye kaydeder; istediğin ana geri dönersin, iki kişi aynı dosyada çalışıp sonra birleştirebilir. **Git** bunu yapan programdır ve senin bilgisayarında çalışır. **GitHub** Git depolarını internette barındıran, üstüne iş birliği araçları (PR, Issues, Actions) ekleyen sitedir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Git",
+            "maddeler": [
+              "program",
+              "bilgisayarında",
+              "çevrimdışı çalışır",
+              "geçmişi tutar"
+            ]
+          },
+          {
+            "baslik": "GitHub",
+            "maddeler": [
+              "site",
+              "depoların uzak kopyası",
+              "PR, Issues, Actions, Pages"
+            ]
+          },
+          {
+            "baslik": "Alternatifler",
+            "maddeler": [
+              "GitLab, Bitbucket, Azure DevOps",
+              "Git aynı, üstündeki araçlar farklı"
+            ]
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Sıfırdan: Git ve GitHub ne işe yarar?",
+      "anahtar": [
+        "geçmiş ve geri dönüş",
+        "Git program",
+        "GitHub site",
+        "iş birliği"
+      ],
+      "ipuclari": [
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "\"rapor_son.xlsx\",…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Sürüm kontrolü: neden gerekir?"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-02",
+      "tur": "yaz",
+      "soru": "Temel kelimeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "GitHub ekranlarında sürekli geçen kelimeler; bunları bilince menüler anlam kazanır.",
+      "ozet": {
+        "konu": "Temel kelimeler",
+        "arka": "**Ne işe yarar:** GitHub ekranlarında sürekli geçen kelimeler; bunları bilince menüler anlam kazanır.",
+        "nerede": "",
+        "ne": "GitHub ekranlarında sürekli geçen kelimeler; bunları bilince menüler anlam kazanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Depo (repository)",
+          "alt": [
+            {
+              "ad": "Commit: bir değişiklik paketi, açıklaması ve benzersiz numarası (SHA) var",
+              "alt": []
+            },
+            {
+              "ad": "Dal (branch): ana çizgiden ayrılan çalışma kolu; main ana dal",
+              "alt": []
+            },
+            {
+              "ad": "Uzak (remote): deponun GitHub'daki kopyası, adı genelde origin",
+              "alt": []
+            },
+            {
+              "ad": "Pull request (PR): \"dalımdaki değişiklikleri main'e almak istiyorum\" isteği",
+              "alt": []
+            },
+            {
+              "ad": "Merge: dalı ana dala katmak",
+              "alt": []
+            },
+            {
+              "ad": "Issue: yapılacak iş, hata ya da fikir kaydı",
+              "alt": []
+            },
+            {
+              "ad": "Fork: başkasının deposunun kendi hesabındaki kopyası",
+              "alt": []
+            },
+            {
+              "ad": "Release ve tag: belli bir commit'e verilen sürüm adı (v1.2.0)",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Sıfırdan: Git ve GitHub ne işe yarar?",
+      "anahtar": [
+        "commit paket",
+        "branch kol",
+        "PR istek",
+        "merge birleştir",
+        "fork kopya"
+      ],
+      "ipuclari": [
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub ekranlarında sürekli geçen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Temel kelimeler"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-03",
+      "tur": "yaz",
+      "soru": "GitHub akışı (GitHub flow): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Neredeyse bütün ekiplerin ve senin projelerinin kullandığı çalışma biçimi: main her zaman çalışır durumdadır; her iş ayrı dalda yapılır ve PR ile içeri alınır. Senin projelerinde: Her değişiklik bu yoldan geçiyor; testler kırmızıysa birleştirme yapılmıyor. Birleştirme \"squash\" ile: daldaki küçük commit'ler main'de tek commit olur.",
+      "ozet": {
+        "konu": "GitHub akışı (GitHub flow)",
+        "arka": "**Ne işe yarar:** Neredeyse bütün ekiplerin ve senin projelerinin kullandığı çalışma biçimi: main her zaman çalışır durumdadır; her iş ayrı dalda yapılır ve PR ile içeri alınır.\n\n**Senin projelerinde:** Her değişiklik bu yoldan geçiyor; testler kırmızıysa birleştirme yapılmıyor. Birleştirme \"squash\" ile: daldaki küçük commit'ler main'de tek commit olur.",
+        "nerede": "",
+        "ne": "Neredeyse bütün ekiplerin ve senin projelerinin kullandığı çalışma biçimi: main her zaman çalışır durumdadır; her iş ayrı dalda yapılır ve PR ile içeri alınır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Her değişiklik bu yoldan geçiyor; testler kırmızıysa birleştirme yapılmıyor. Birleştirme \"squash\" ile: daldaki küçük commit'ler main'de tek commit olur.",
+        "dikkat": "",
+        "akis": [
+          "main'den dal aç",
+          "değişiklik yap ve commit et",
+          "dalı GitHub'a gönder (push)",
+          "PR aç",
+          "otomatik testler (Actions) çalışır",
+          "gözden geçirme",
+          "testler yeşilse birleştir (merge)",
+          "dal silinir",
+          "main yayına çıkar"
+        ]
+      },
+      "unite": "github",
+      "bolum": "Sıfırdan: Git ve GitHub ne işe yarar?",
+      "anahtar": [
+        "main hep çalışır",
+        "iş başına dal",
+        "PR",
+        "test yeşil",
+        "squash"
+      ],
+      "ipuclari": [
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "Neredeyse bütün ekiplerin ve senin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### GitHub akışı (GitHub flow)"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-04",
+      "tur": "yaz",
+      "soru": "Herkese açık mı, özel mi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Public depoyu herkes görür ve kopyalayabilir (lisans neye izin veriyorsa); private depoyu yalnız davet ettiklerin. Public depoda gizli bilgi (parola, anahtar, kişisel veri) hiç olmamalı; geçmişteki eski bir commit'te bile kalırsa okunabilir. Senin projelerinde: Portföy depoları public ve PolyForm Shield lisanslı: okumak, kurum içinde kullanmak serbest; satmak izne bağlı. Dikkat: Bir sırrı yanlışlıkla gönderdiysen silip yeni commit atmak yetmez: önce sırrı iptal edip yenisini üret, sonra geçmişi temizle. GitHub'ın secret scanning özelliği bilinen anahtar türlerini yakalar.",
+      "ozet": {
+        "konu": "Herkese açık mı, özel mi?",
+        "arka": "**Ne işe yarar:** Public depoyu herkes görür ve kopyalayabilir (lisans neye izin veriyorsa); private depoyu yalnız davet ettiklerin. Public depoda gizli bilgi (parola, anahtar, kişisel veri) hiç olmamalı; geçmişteki eski bir commit'te bile kalırsa okunabilir.\n\n**Senin projelerinde:** Portföy depoları public ve PolyForm Shield lisanslı: okumak, kurum içinde kullanmak serbest; satmak izne bağlı.\n\n**Dikkat:** Bir sırrı yanlışlıkla gönderdiysen silip yeni commit atmak yetmez: önce sırrı iptal edip yenisini üret, sonra geçmişi temizle. GitHub'ın secret scanning özelliği bilinen anahtar türlerini yakalar.",
+        "nerede": "",
+        "ne": "Public depoyu herkes görür ve kopyalayabilir (lisans neye izin veriyorsa); private depoyu yalnız davet ettiklerin. Public depoda gizli bilgi (parola, anahtar, kişisel veri) hiç olmamalı; geçmişteki eski bir commit'te bile kalırsa okunabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Portföy depoları public ve PolyForm Shield lisanslı: okumak, kurum içinde kullanmak serbest; satmak izne bağlı.",
+        "dikkat": "Bir sırrı yanlışlıkla gönderdiysen silip yeni commit atmak yetmez: önce sırrı iptal edip yenisini üret, sonra geçmişi temizle. GitHub'ın secret scanning özelliği bilinen anahtar türlerini yakalar."
+      },
+      "unite": "github",
+      "bolum": "Sıfırdan: Git ve GitHub ne işe yarar?",
+      "anahtar": [
+        "public herkes görür",
+        "private davetli",
+        "sır geçmişte kalır",
+        "önce iptal"
+      ],
+      "ipuclari": [
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "Public depoyu herkes görür ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Herkese açık mı, özel mi?"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-05",
+      "tur": "yaz",
+      "soru": "Markdown: GitHub'ın yazı dili: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "README, Issue, PR açıklaması ve yorumlar Markdown ile yazılır: düz metin, birkaç işaretle biçimlenir.",
+      "ozet": {
+        "konu": "Markdown: GitHub'ın yazı dili",
+        "arka": "**Ne işe yarar:** README, Issue, PR açıklaması ve yorumlar Markdown ile yazılır: düz metin, birkaç işaretle biçimlenir.\n\n**Nasıl:** ```markdown\n# Başlık        ## Alt başlık\n**kalın**  *eğik*  `kod`\n- madde\n1. numaralı\n[bağlantı](https://ysfdurak.com)\n![görsel](ekran.png)\n- [ ] yapılacak kutusu\n> alıntı\n#12 → 12 numaralı Issue/PR'a bağlantı\n```",
+        "nerede": "",
+        "ne": "README, Issue, PR açıklaması ve yorumlar Markdown ile yazılır: düz metin, birkaç işaretle biçimlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```markdown\n# Başlık        ## Alt başlık\n**kalın**  *eğik*  `kod`\n- madde\n1. numaralı\n[bağlantı](https://ysfdurak.com)\n![görsel](ekran.png)\n- [ ] yapılacak kutusu\n> alıntı\n#12 → 12 numaralı Issue/PR'a bağlantı\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Sıfırdan: Git ve GitHub ne işe yarar?",
+      "anahtar": [
+        "README",
+        "# başlık",
+        "** kalın",
+        "` kod",
+        "#12 bağlantı"
+      ],
+      "ipuclari": [
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "README, Issue, PR açıklaması ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Markdown: GitHub'ın yazı dili"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-05n",
+      "tur": "yaz",
+      "soru": "Markdown: GitHub'ın yazı dili: adım adım nasıl yaparsın?",
+      "cevap": "```markdown\n# Başlık        ## Alt başlık\n**kalın**  *eğik*  `kod`\n- madde\n1. numaralı\n[bağlantı](https://ysfdurak.com)\n![görsel](ekran.png)\n- [ ] yapılacak kutusu\n> alıntı\n#12 → 12 numaralı Issue/PR'a bağlantı\n```",
+      "unite": "github",
+      "bolum": "Sıfırdan: Git ve GitHub ne işe yarar?",
+      "anahtar": [
+        "README",
+        "# başlık",
+        "** kalın",
+        "` kod",
+        "#12 bağlantı"
+      ],
+      "ipuclari": [
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "GitHub › Sıfırdan: Git ve GitHub ne işe yarar?",
+        "README, Issue, PR açıklaması ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Markdown: GitHub'ın yazı dili"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-06",
+      "tur": "yaz",
       "soru": "Code: dosyalar, dallar, README: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Deponun dosyaları, dal seçici (main ve diğer dallar), README'nin gösterildiği ana sayfa. Bir dosyada satır numarasına tıklayınca o satırın bağlantısı (`#L36`) çıkar. Senin projelerinde: Ünite Atölyesi'ndeki \"Kaynak\" bağlantıları tam bu satır bağlantılarıdır (`blob/main/docs/HAKIMIYET.md#L36`). README'lerde TR/EN lisans bölümü ve \"Kurumda kurulum\" bölümü var.",
       "ozet": {
@@ -106,7 +419,7 @@
       ]
     },
     {
-      "id": "kg-github-02",
+      "id": "kg-github-07",
       "tur": "yaz",
       "soru": "Releases (sürümler): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir etikete (ör. v1.0.3) bağlı, notu ve indirilebilir dosyaları olan sürüm sayfası. Senin projelerinde: İvme Release'inde kaynak zip'i, Docker imaj arşivi (internetsiz kurulum için `docker save` çıktısı), kurulum kiti ve `SHA256SUMS.txt` var. Zaman Etüdü'nün eski sürümlerini (v2.2.2 ve öncesi) bu sayfadan sildin. Duruş ve ShiftFlow'un Windows kurulum dosyaları da Releases'ta.",
@@ -148,7 +461,7 @@
       ]
     },
     {
-      "id": "kg-github-02s",
+      "id": "kg-github-07s",
       "tur": "senaryo",
       "soru": "Bir kurum indirdiği kurulum kitinin değiştirilmediğinden emin olmak istiyor. Ona ne söylersin?",
       "cevap": "Release'teki SHA256SUMS.txt ile dosyanın özetini karşılaştırmasını: Windows'ta Get-FileHash, Linux'ta sha256sum -c. Tek bayt değişse özet tutmaz.",
@@ -173,7 +486,7 @@
       ]
     },
     {
-      "id": "kg-github-03",
+      "id": "kg-github-08",
       "tur": "yaz",
       "soru": "Packages (ghcr.io imajları): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Docker imajlarını GitHub Container Registry'de (`ghcr.io/ysfdurak/...`) barındırır. Senin projelerinde: İvme imajı burada. İlk Release'ten sonra paket bir kez Public yapıldı (Package settings → Change visibility); yoksa kurumlar `docker pull` yapamaz.",
@@ -214,7 +527,7 @@
       ]
     },
     {
-      "id": "kg-github-04",
+      "id": "kg-github-09",
       "tur": "yaz",
       "soru": "Issues ve etiketler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yapılacak iş, hata ya da uyarı kaydı. Etiketle sınıflandırılır, kapatılınca geçmişte kalır. Senin projelerinde: Kayıtları çoğunlukla iş akışları açıp kapatıyor: `kesinti` (sağlık kontrolü, \"🔴 Kesinti: <proje>\"), `guvenlik` (haftalık tarama), `derleme` (Cloudflare derlemesi kırmızıysa). Düzelince kendileri kapanıyor ve süreyi yazıyor.",
@@ -263,7 +576,7 @@
       ]
     },
     {
-      "id": "kg-github-04s",
+      "id": "kg-github-09s",
       "tur": "senaryo",
       "soru": "Geçen ay hangi uygulamanın ne kadar süre çöktüğünü görmek istiyorsun. Nereye bakarsın?",
       "cevap": "ysfdurak.com deposunda Issues → `kesinti` etiketi, kapalılar dahil. Her kayıtta başlangıç zamanı ve süre yazıyor.",
@@ -288,7 +601,7 @@
       ]
     },
     {
-      "id": "kg-github-05",
+      "id": "kg-github-10",
       "tur": "yaz",
       "soru": "PR açmak ve Files changed: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir dalı main'e birleştirme isteği. Files changed sekmesi farkları satır satır gösterir, satıra yorum yazılabilir. Senin projelerinde: Claude'un her değişikliği PR olarak geliyor; dal koruması main'e doğrudan göndermeyi kapatıyor.",
@@ -340,7 +653,7 @@
       ]
     },
     {
-      "id": "kg-github-06",
+      "id": "kg-github-11",
       "tur": "yaz",
       "soru": "Checks (kontroller) ve kırmızı/yeşil: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PR'a bağlı iş akışlarının ve dış servislerin sonucu. Bir satıra tıklayınca günlük açılır, hangi adımın düştüğü görünür. Senin projelerinde: Tipik satırlar: `test` (birim ve entegrasyon testleri), `docker` (imaj ve ağsız duman testi), `durum` (DURUM.md kontrolü), `kontrol` (site derleme ve bağlantı), `Workers Builds: <ad>` (Cloudflare derlemesi). Ünite Atölyesi soru bankalarının kaynak denetimi de test/kontrol işinin bir adımı.",
@@ -382,7 +695,7 @@
       ]
     },
     {
-      "id": "kg-github-06s",
+      "id": "kg-github-11s",
       "tur": "senaryo",
       "soru": "PR'da `test` kırmızı. Hangi adımın düştüğünü nasıl bulursun?",
       "cevap": "Checks → test → kırmızı adıma tıkla; günlüğün sonunda hata mesajı ve dosya/satır yazar. Kendi bilgisayarında aynı komutu (ör. npm test, pytest) çalıştırıp tekrar edersin.",
@@ -407,7 +720,7 @@
       ]
     },
     {
-      "id": "kg-github-07",
+      "id": "kg-github-12",
       "tur": "yaz",
       "soru": "Birleştirme: merge, squash, rebase ve dal silme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Merge commit dalın bütün commit'lerini korur. Squash hepsini tek commit'e indirir. Rebase commit'leri main'in üstüne dizer. \"Automatically delete head branches\" açıksa birleşen dal silinir. Senin projelerinde: Bugün dört PR \"merge\" ile birleşti; depolarında birleşen dal otomatik siliniyor. Bazı oturumlarda sistem Claude'un birleştirmesine izin vermediği için PR'ları sen birleştirdin.",
@@ -473,7 +786,7 @@
       ]
     },
     {
-      "id": "kg-github-08",
+      "id": "kg-github-13",
       "tur": "yaz",
       "soru": "İş akışları (workflows) ve tetikleyiciler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Olaya bağlı çalışan otomasyon. `on:` altında ne zaman çalışacağı yazar: `push`, `pull_request`, `schedule` (cron), `workflow_dispatch` (elle). Senin projelerinde: ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 03:17 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da). Dikkat: cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`.",
@@ -550,7 +863,7 @@
       ]
     },
     {
-      "id": "kg-github-08s",
+      "id": "kg-github-13s",
       "tur": "senaryo",
       "soru": "Güvenlik taramasını Pazartesi'yi beklemeden şimdi çalıştırmak istiyorsun. Nasıl?",
       "cevap": "Actions → \"Güvenlik taraması\" → Run workflow. Bu düğme iş akışında workflow_dispatch varsa çıkar; komut satırından gh workflow run guvenlik-taramasi.yml.",
@@ -575,7 +888,7 @@
       ]
     },
     {
-      "id": "kg-github-09",
+      "id": "kg-github-14",
       "tur": "yaz",
       "soru": "Çalıştırmalar, günlükler ve yeniden çalıştırma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her çalıştırmanın adımları, süresi, günlüğü ve çıktı dosyaları (artifacts). \"Re-run jobs\" yalnız düşen işleri ya da hepsini tekrar çalıştırır. Senin projelerinde: Sağlık kontrolünün özet sayfasında bütün adreslerin tablosu ve cevap süreleri var; gece yük testinin sonuçlarını sabah zamanlanmış görev okuyor.",
@@ -617,7 +930,7 @@
       ]
     },
     {
-      "id": "kg-github-10",
+      "id": "kg-github-15",
       "tur": "yaz",
       "soru": "Zamanlanmış işler ve 60 gün kuralı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depoda 60 gün değişiklik olmazsa GitHub zamanlanmış iş akışlarını durdurur ve e-postayla haber verir. Yoğun saatlerde zamanlama birkaç dakika kayabilir. Senin projelerinde: O e-posta gelirse Actions'ta ilgili iş akışını tek tıkla yeniden açarsın (`IZLEME.md`).",
@@ -658,7 +971,7 @@
       ]
     },
     {
-      "id": "kg-github-11",
+      "id": "kg-github-16",
       "tur": "yaz",
       "soru": "İş akışı izinleri (permissions): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İş akışına verilen GITHUB_TOKEN'ın yetkisi. En az yetki: `contents: read`; issue açacaksa `issues: write`. Senin projelerinde: Her iş akışında üst düzey `permissions:` yazılı; `pull_request_target` yok; kullanıcı metni `run:` içine değil `env:` ile veriliyor (`GUVENLIK_TEMELI.md` 1).",
@@ -700,7 +1013,7 @@
       ]
     },
     {
-      "id": "kg-github-12",
+      "id": "kg-github-17",
       "tur": "yaz",
       "soru": "Dependabot uyarıları ve güvenlik güncellemeleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır. Senin projelerinde: Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta \"Dependabot\" satırı kırmızı).",
@@ -750,7 +1063,7 @@
       ]
     },
     {
-      "id": "kg-github-12s",
+      "id": "kg-github-17s",
       "tur": "senaryo",
       "soru": "Termin'de Dependabot Node 22'den 26'ya PR açtı ama kırmızı. Ne yaparsın?",
       "cevap": "Kırmızının nedenine bakarım; 28 Kasım'da neden PR'ın eski main üzerinde olmasıydı. Aynı değişikliği güncel main üzerinde yeni PR olarak açıp test ve docker yeşil olunca birleştirdik, eskisini kapattık.",
@@ -775,7 +1088,7 @@
       ]
     },
     {
-      "id": "kg-github-13",
+      "id": "kg-github-18",
       "tur": "yaz",
       "soru": "Gizli anahtar taraması (secret scanning): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depoya yanlışlıkla gönderilen anahtarları (API anahtarı, token) bulur; push protection açıksa gönderimi baştan engeller. Senin projelerinde: Anahtarlar yalnız sunucudaki `.env` dosyalarında ve Cloudflare/GitHub gizli değişkenlerinde; `.gitignore`'da `.env` var. Tarama ikinci emniyet kemeri.",
@@ -817,7 +1130,7 @@
       ]
     },
     {
-      "id": "kg-github-14",
+      "id": "kg-github-19",
       "tur": "yaz",
       "soru": "Traffic ve Dependency graph: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Traffic son 14 günün görüntülenme, ziyaretçi ve klonlama sayısını, hangi siteden gelindiğini gösterir. Dependency graph bağımlılık ağacını gösterir. Senin projelerinde: Portföy görünürlüğü için: LinkedIn paylaşımından sonra hangi depoya bakıldığını Traffic'ten görürsün.",
@@ -885,7 +1198,7 @@
       ]
     },
     {
-      "id": "kg-github-15",
+      "id": "kg-github-20",
       "tur": "yaz",
       "soru": "General: varsayılan dal, birleştirme seçenekleri, dal silme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depo adı, görünürlük, varsayılan dal, hangi birleştirme düğmelerinin açık olduğu ve \"Automatically delete head branches\". Senin projelerinde: Bütün portföy depolarında birleşen dal otomatik siliniyor. Teşvik deposunun adı burada `tesvik-laboratuvari` olarak düzeltildi.",
@@ -926,7 +1239,7 @@
       ]
     },
     {
-      "id": "kg-github-16",
+      "id": "kg-github-21",
       "tur": "yaz",
       "soru": "Branches: dal koruması ve kural setleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "main'e kurallar koyar: doğrudan gönderim yok, PR zorunlu, belirli kontroller yeşil olmadan birleştirme yok. Senin projelerinde: 17 depoda 20 Kasım'da kuruldu: PR zorunlu, CI yeşil olmadan birleştirme yok. Termin'de hem test hem docker zorunlu. Dal koruması API'den her zaman kurulamadığı için bazı depolarda sen kurdun.",
@@ -976,7 +1289,7 @@
       ]
     },
     {
-      "id": "kg-github-16s",
+      "id": "kg-github-21s",
       "tur": "senaryo",
       "soru": "Yeni açılan \"otopano\" deposuna dal koruması ekleyeceksin. Adımlar?",
       "cevap": "Settings → Branches → Add rule (ya da ruleset) → hedef main → \"Require a pull request before merging\" ve \"Require status checks to pass\" → zorunlu kontrol olarak test işini seç → kaydet.",
@@ -1001,7 +1314,7 @@
       ]
     },
     {
-      "id": "kg-github-17",
+      "id": "kg-github-22",
       "tur": "yaz",
       "soru": "Secrets and variables (Actions): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İş akışlarının kullandığı gizli değerler (`${{ secrets.AD }}`) ve düz değişkenler. Gizli değer bir kez yazılır, sonra görünmez; günlüklerde maskelenir. Senin projelerinde: Diyalog'un uzman karşılaştırmasında `ANTHROPIC_API_KEY` gibi anahtarlar gerektiğinde buraya konur, koda değil.",
@@ -1042,7 +1355,7 @@
       ]
     },
     {
-      "id": "kg-github-18",
+      "id": "kg-github-23",
       "tur": "yaz",
       "soru": "Pages (GitHub Pages): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir. Senin projelerinde: Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.",
@@ -1084,7 +1397,7 @@
       ]
     },
     {
-      "id": "kg-github-19",
+      "id": "kg-github-24",
       "tur": "yaz",
       "soru": "Webhooks, Environments, Deploy keys, Collaborators: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Webhooks bir olayda başka bir adrese haber gönderir. Environments yayın ortamlarına onay ve ayrı gizli değer koyar. Deploy keys tek depoya özel SSH anahtarıdır. Collaborators başka kişilere depo yetkisi verir. Senin projelerinde: Şu an kullanılmıyor; Cloudflare bağlantısı GitHub uygulaması (GitHub App) üzerinden kurulu, webhook'u kendisi yönetiyor.",
@@ -1126,7 +1439,7 @@
       ]
     },
     {
-      "id": "kg-github-20",
+      "id": "kg-github-25",
       "tur": "yaz",
       "soru": "Parola ve kimlik doğrulama (2FA): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İki adımlı doğrulama, geçiş anahtarları (passkey), kurtarma kodları. Senin projelerinde: İki adımlı doğrulama 20 Kasım'da açıldı. Kurtarma kodlarını parola yöneticisinde tut.",
@@ -1200,7 +1513,7 @@
       ]
     },
     {
-      "id": "kg-github-21",
+      "id": "kg-github-26",
       "tur": "yaz",
       "soru": "SSH anahtarları ve kişisel erişim anahtarları (tokens): ne işe yarar, ne zaman kullanılır?",
       "cevap": "SSH anahtarı bilgisayarından şifresiz git işlemi yapar. Kişisel erişim anahtarı (tercihen fine-grained: belirli depolar, belirli izinler, süreli) programların API'yi senin adına kullanmasını sağlar. Senin projelerinde: Dal korumasını kurmak için geçici bir \"dal-korumasi-gecici\" anahtarı açılıp iş bitince silindi. Dikkat: İş bitince geçici anahtarı sil; süresiz ve bütün depolara yetkili anahtar açma.",
@@ -1242,7 +1555,7 @@
       ]
     },
     {
-      "id": "kg-github-22",
+      "id": "kg-github-27",
       "tur": "yaz",
       "soru": "Bildirimler (Notifications): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hangi olayların e-postayla ya da GitHub Mobile ile geleceği. Senin projelerinde: Kesinti issue'ları e-postayla gelir; gelmiyorsa Issues bildirimlerinin açık olduğuna ve depoyu Watch ettiğine bakılır (`IZLEME.md`).",
@@ -1283,7 +1596,7 @@
       ]
     },
     {
-      "id": "kg-github-23",
+      "id": "kg-github-28",
       "tur": "yaz",
       "soru": "gh CLI: pr, run, workflow ve api: ne işe yarar, ne zaman kullanılır?",
       "cevap": "GitHub'ı komut satırından kullanır: `gh pr list/view/merge`, `gh run list/watch`, `gh workflow run <dosya>`, `gh api <adres>` (her REST ucunu doğrudan çağırır). Senin projelerinde: PR'lar ve birleştirmeler `gh api` ile yapılıyor: oluşturma `POST repos/ysfdurak/<depo>/pulls`, birleştirme `PUT .../pulls/<no>/merge`, kontrol sonuçları `.../commits/<dal>/check-runs`. `gh pr create` GraphQL kullandığı ve oturumda GraphQL kapalı olduğu için REST'e geçildi (`KOMUT_NOTLARI.md`).",
@@ -1351,7 +1664,7 @@
       ]
     },
     {
-      "id": "kg-github-24",
+      "id": "kg-github-29",
       "tur": "yaz",
       "soru": "Yeni depo (New repository): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depo adı, açıklama, görünürlük (Public herkese açık, Private yalnız davet edilenler), başlangıç dosyaları (README, .gitignore şablonu, lisans) seçilir. \"Template repository\" olarak işaretli bir depodan da başlatılabilir. Ne zaman: Her yeni proje. Portföy için Public; müşteri ya da kişisel veri içeren iş için Private. Senin projelerinde: Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor. Dikkat: Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir.",
@@ -1401,7 +1714,7 @@
       ]
     },
     {
-      "id": "kg-github-25",
+      "id": "kg-github-30",
       "tur": "yaz",
       "soru": "Fork, Star, Watch: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Fork başkasının deposunun kendi hesabına kopyası; değişikliği oradan PR ile önerirsin (açık kaynak katkının yolu). Star yer imi ve beğeni. Watch bildirim düzeyi: tüm etkinlik, yalnız katıldıkların, yalnız sürümler. Ne zaman: Bir kütüphanede hata düzeltmek istersen Fork + PR; izlemek istediğin projeye Watch → Releases only.",
@@ -1470,7 +1783,7 @@
       ]
     },
     {
-      "id": "kg-github-26",
+      "id": "kg-github-31",
       "tur": "yaz",
       "soru": "Code düğmesi: clone, zip, Codespaces: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depoyu bilgisayara almak: HTTPS adresi (`git clone https://...`), SSH adresi (`git@github.com:...`, anahtarla), GitHub Desktop ile aç, ZIP indir (git geçmişi olmadan). Codespaces sekmesi tarayıcıda bulut geliştirme ortamı açar.",
@@ -1512,7 +1825,7 @@
       ]
     },
     {
-      "id": "kg-github-27",
+      "id": "kg-github-32",
       "tur": "yaz",
       "soru": "Dosya geçmişi, blame, kalıcı bağlantı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "History dosyanın değiştiği commit'leri listeler. Blame her satırı en son kimin, hangi commit'le değiştirdiğini gösterir (\"bu satır neden böyle?\" sorusunun cevabı). Satır numarasına tıklayınca `#L36` bağlantısı oluşur; `y` tuşu bağlantıyı commit'e sabitler (dosya değişse de aynı satırı gösterir). Senin projelerinde: Ünite Atölyesi'ndeki \"Kaynak\" bağlantıları bu satır bağlantıları.",
@@ -1554,7 +1867,7 @@
       ]
     },
     {
-      "id": "kg-github-28",
+      "id": "kg-github-33",
       "tur": "yaz",
       "soru": "Klavye kısayolları ve github.dev: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`t` dosya ara, `.` (nokta) depoyu tarayıcıda VS Code görünümünde açar (github.dev; kurulum yok, kod çalıştırmaz ama düzenleyip commit edebilir), `?` bütün kısayolları gösterir, `/` arama.",
@@ -1595,7 +1908,7 @@
       ]
     },
     {
-      "id": "kg-github-29",
+      "id": "kg-github-34",
       "tur": "yaz",
       "soru": "Kod arama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tüm GitHub'da ya da bir depoda kod arar. Süzgeçler: `repo:ysfdurak/emanet`, `path:docs/`, `language:python`, `\"tam ifade\"`.",
@@ -1637,7 +1950,7 @@
       ]
     },
     {
-      "id": "kg-github-29n",
+      "id": "kg-github-34n",
       "tur": "yaz",
       "soru": "Kod arama: adım adım nasıl yaparsın?",
       "cevap": "```text\nrepo:ysfdurak/ivme-oneri-kaizen canSee\norg:ysfdurak path:.github/workflows cron\n```",
@@ -1662,7 +1975,7 @@
       ]
     },
     {
-      "id": "kg-github-30",
+      "id": "kg-github-35",
       "tur": "yaz",
       "soru": "PR incelemesi: Approve, Request changes, önerilen değişiklik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İnceleyen satıra yorum bırakır, sonunda üç karardan birini verir: Comment (yalnız yorum), Approve (onay), Request changes (değişiklik iste; dal kuralı varsa birleştirme kapanır). \"Suggest changes\" düğmesiyle satırın önerilen hâli yazılır, yazar tek tıkla kabul eder. Ne zaman: Ekipte en az bir kişinin onayı zorunlu tutulabilir (Settings → Rules).",
@@ -1734,7 +2047,7 @@
       ]
     },
     {
-      "id": "kg-github-31",
+      "id": "kg-github-36",
       "tur": "yaz",
       "soru": "Draft PR ve inceleyen atama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Taslak PR \"henüz hazır değil, ama görün\" der; birleştirilemez, hazır olunca \"Ready for review\" denir. Reviewers inceleme ister, Assignees işin sahibini gösterir.",
@@ -1776,7 +2089,7 @@
       ]
     },
     {
-      "id": "kg-github-32",
+      "id": "kg-github-37",
       "tur": "yaz",
       "soru": "Birleştirme çakışması (merge conflict): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İki dal aynı satırı farklı değiştirmişse git hangisinin kalacağını bilemez. Basit çakışma \"Resolve conflicts\" düğmesiyle tarayıcıda çözülür; işaretler (`<<<<<<<`, `=======`, `>>>>>>>`) arasındaki doğru hâl bırakılır. Senin projelerinde: İvme 1.0.3 dalı main 1.1.0'a geçince sürüm satırlarında çakıştı; içerik 1.2.0 olarak birleştirildi.",
@@ -1818,7 +2131,7 @@
       ]
     },
     {
-      "id": "kg-github-32n",
+      "id": "kg-github-37n",
       "tur": "yaz",
       "soru": "Birleştirme çakışması (merge conflict): adım adım nasıl yaparsın?",
       "cevap": "```bash\ngit switch dalim && git fetch origin && git merge origin/main\n# çakışan dosyaları düzenle, işaretleri sil\ngit add . && git commit && git push\n```",
@@ -1843,7 +2156,7 @@
       ]
     },
     {
-      "id": "kg-github-33",
+      "id": "kg-github-38",
       "tur": "yaz",
       "soru": "Issue'yu PR'a bağlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Açıklamaya `Fixes #12` ya da `Closes #12` yazılırsa PR birleşince 12 numaralı issue kendiliğinden kapanır ve ikisi birbirine bağlanır.",
@@ -1884,7 +2197,7 @@
       ]
     },
     {
-      "id": "kg-github-34",
+      "id": "kg-github-39",
       "tur": "yaz",
       "soru": "Issue şablonları, kilometre taşları, kapatma nedeni: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Şablon, hata bildiren kişiye doldurması gereken alanları sorar (adımlar, beklenen, olan). Milestone issue'ları bir sürüme toplar ve ilerleme yüzdesi gösterir. Issue kapatılırken \"completed\" ya da \"not planned\" seçilir.",
@@ -1925,7 +2238,7 @@
       ]
     },
     {
-      "id": "kg-github-35",
+      "id": "kg-github-40",
       "tur": "yaz",
       "soru": "Projects (proje panosu): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Issue ve PR'ları pano (Kanban), tablo ya da zaman çizelgesi görünümünde toplar; özel alanlar (öncelik, tahmini süre) eklenir, issue durumu değişince kart kendiliğinden taşınır.",
@@ -1992,7 +2305,7 @@
       ]
     },
     {
-      "id": "kg-github-35a",
+      "id": "kg-github-40a",
       "tur": "mulakatci",
       "soru": "Projects (proje panosu): başka hangi yollar var, neden bu?",
       "cevap": "Jira, Trello, Pusula: GitHub Projects kodla iç içe işte pratik; kod dışı ekiplerde ayrı araç daha uygun.",
@@ -2016,7 +2329,7 @@
       ]
     },
     {
-      "id": "kg-github-36",
+      "id": "kg-github-41",
       "tur": "yaz",
       "soru": "Wiki ve Discussions: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Wiki depodan ayrı belgeler; Discussions soru-cevap ve fikir forumu (issue gibi iş takibi değil). Senin projelerinde: Belgeler `docs/` klasöründe tutuluyor: kodla aynı PR'da güncelleniyor ve kaynak denetimi onları okuyabiliyor. Wiki bunu yapamazdı.",
@@ -2057,7 +2370,7 @@
       ]
     },
     {
-      "id": "kg-github-37",
+      "id": "kg-github-42",
       "tur": "yaz",
       "soru": "Security policy ve güvenlik bildirimleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`SECURITY.md` açığı bulanın nasıl haber vereceğini yazar. Private vulnerability reporting açıksa kişi açığı herkese açık issue yerine gizli bildirir. Code scanning (CodeQL) kodda bilinen hata kalıplarını tarar.",
@@ -2098,7 +2411,7 @@
       ]
     },
     {
-      "id": "kg-github-38",
+      "id": "kg-github-43",
       "tur": "yaz",
       "soru": "Insights: Contributors, Commits, Network: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kim ne kadar katkı vermiş, haftalık commit grafiği, dalların ağ görünümü, bağımlılık grafiği.",
@@ -2139,7 +2452,7 @@
       ]
     },
     {
-      "id": "kg-github-39",
+      "id": "kg-github-44",
       "tur": "yaz",
       "soru": "Settings → General: Danger Zone: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Görünürlük değiştirme, depoyu başka hesaba aktarma (Transfer), arşivleme (salt okunur olur, iş akışları durur), silme. Ne zaman: Biten ama saklanacak projede Archive; Delete bütün issue, PR ve geçmişi götürür (kişisel depolar kısa bir süre Settings → Repositories → Deleted repositories altından geri yüklenebilir, ama buna güvenme).",
@@ -2180,7 +2493,7 @@
       ]
     },
     {
-      "id": "kg-github-40",
+      "id": "kg-github-45",
       "tur": "yaz",
       "soru": "Collaborators ve roller: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kişisel depoda davet edilen kişi yazabilir. Kuruluş (Organization) depolarında roller ayrıntılı: Read, Triage, Write, Maintain, Admin.",
@@ -2221,7 +2534,7 @@
       ]
     },
     {
-      "id": "kg-github-41",
+      "id": "kg-github-46",
       "tur": "yaz",
       "soru": "Environments ve Deploy keys: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Environment (ör. production) kendi gizli değerleri ve onay kuralıyla gelir: \"üretime yayından önce şu kişi onaylasın\". Deploy key tek depoya erişen SSH anahtarıdır; sunucunun özel depoyu çekmesi için. Senin projelerinde: Depolar herkese açık olduğu için sunucu anahtarsız `git pull` yapıyor; deploy key gerekmedi.",
@@ -2262,7 +2575,7 @@
       ]
     },
     {
-      "id": "kg-github-42",
+      "id": "kg-github-47",
       "tur": "yaz",
       "soru": "GitHub Apps ve OAuth uygulamaları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dış hizmetlerin hesabına erişimi. GitHub App seçilen depolara, ince izinlerle kurulur; OAuth uygulaması senin adına davranır. Erişimi buradan kaldırırsın. Senin projelerinde: Cloudflare ve Claude bu yolla bağlı; Cloudflare derlemeleri GitHub App'in yolladığı olaylarla tetikleniyor.",
@@ -2304,7 +2617,7 @@
       ]
     },
     {
-      "id": "kg-github-43",
+      "id": "kg-github-48",
       "tur": "yaz",
       "soru": "Kişisel erişim anahtarı: fine-grained ve classic: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Program ve betiklerin senin adına API kullanması için. Fine-grained: yalnız seçilen depolar ve izinler, son kullanma tarihi zorunlu. Classic: geniş kapsamlı, eski yöntem. Ne zaman: Mümkünse fine-grained, en dar izin, kısa süre; iş bitince sil.",
@@ -2378,7 +2691,7 @@
       ]
     },
     {
-      "id": "kg-github-44",
+      "id": "kg-github-49",
       "tur": "yaz",
       "soru": "Gist, profil README, GitHub Desktop, Copilot: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gist tek dosyalık paylaşım (kod parçası, not). Kullanıcı adınla aynı adlı depodaki README profil sayfanın üstünde görünür. GitHub Desktop komut satırı olmadan commit, dal, PR. Copilot editörde kod öneren yapay zekâ.",
@@ -2420,7 +2733,7 @@
       ]
     },
     {
-      "id": "kg-github-45",
+      "id": "kg-github-50",
       "tur": "yaz",
       "soru": "Sürüm numarası: ANA.ARA.YAMA: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Anlamsal sürümleme: YAMA yalnız düzeltme (1.0.1 → 1.0.2), ARA geriye uyumlu yeni özellik (1.1.0 → 1.2.0), ANA uyumsuz değişiklik (veri ya da kurulum biçimi değişti, 2.0.0). Senin projelerinde: İvme 1.1.0 tek paket, 1.2.0 boş başlangıç ve e-posta ayarı (yeni özellik, veri biçimi aynı).",
@@ -2471,6 +2784,273 @@
     {
       "id": "kg-git-komut-satiri-01",
       "tur": "yaz",
+      "soru": "Terminal, kabuk, komut satırı: aynı şey mi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Terminal yazı yazdığın penceredir (Windows Terminal). Kabuk o pencerede komutları yorumlayan programdır: Windows'ta PowerShell ya da cmd, Linux ve Mac'te bash ya da zsh, Windows'ta Git ile gelen Git Bash. Komut satırı bu ikisinin birlikte kullanımıdır. Aynı komut her kabukta çalışmaz: `ls` PowerShell'de takma addır, `grep` PowerShell'de yoktur (karşılığı `Select-String`).",
+      "ozet": {
+        "konu": "Terminal, kabuk, komut satırı: aynı şey mi?",
+        "arka": "**Ne işe yarar:** Terminal yazı yazdığın penceredir (Windows Terminal). Kabuk o pencerede komutları yorumlayan programdır: Windows'ta PowerShell ya da cmd, Linux ve Mac'te bash ya da zsh, Windows'ta Git ile gelen Git Bash. Komut satırı bu ikisinin birlikte kullanımıdır. Aynı komut her kabukta çalışmaz: `ls` PowerShell'de takma addır, `grep` PowerShell'de yoktur (karşılığı `Select-String`).",
+        "nerede": "",
+        "ne": "Terminal yazı yazdığın penceredir (Windows Terminal). Kabuk o pencerede komutları yorumlayan programdır: Windows'ta PowerShell ya da cmd, Linux ve Mac'te bash ya da zsh, Windows'ta Git ile gelen Git Bash. Komut satırı bu ikisinin birlikte kullanımıdır. Aynı komut her kabukta çalışmaz: `ls` PowerShell'de takma addır, `grep` PowerShell'de yoktur (karşılığı `Select-String`).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "PowerShell",
+            "maddeler": [
+              "Windows'un varsayılanı",
+              "nesne taşır",
+              "Fiil-Ad komutlar"
+            ]
+          },
+          {
+            "baslik": "bash",
+            "maddeler": [
+              "Linux sunucuların dili",
+              "metin taşır",
+              "betiklerin çoğu bu dille"
+            ]
+          },
+          {
+            "baslik": "Git Bash",
+            "maddeler": [
+              "Windows'ta bash taklidi",
+              "Linux komutlarını Windows'ta denemek için"
+            ]
+          }
+        ]
+      },
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "terminal pencere",
+        "kabuk yorumlayıcı",
+        "PowerShell ve bash farklı"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Terminal yazı yazdığın penceredir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Terminal, kabuk, komut satırı: aynı şey mi?"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-02",
+      "tur": "yaz",
+      "soru": "Git'i ilk kez kurmak ve tanıtmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Git her commit'e adını ve e-postanı yazar; bunlar bir kez ayarlanır. GitHub'a bağlanmak için ya `gh auth login` ile tarayıcıdan giriş yapılır ya da SSH anahtarı eklenir. Dikkat: E-postanı gizlemek istiyorsan GitHub → Settings → Emails'teki `...@users.noreply.github.com` adresini kullan.",
+      "ozet": {
+        "konu": "Git'i ilk kez kurmak ve tanıtmak",
+        "arka": "**Ne işe yarar:** Git her commit'e adını ve e-postanı yazar; bunlar bir kez ayarlanır. GitHub'a bağlanmak için ya `gh auth login` ile tarayıcıdan giriş yapılır ya da SSH anahtarı eklenir.\n\n**Nasıl:** ```bash\nwinget install Git.Git GitHub.cli          # Windows'ta kurulum\ngit config --global user.name \"Ad Soyad\"\ngit config --global user.email \"ad@ornek.com\"\ngit config --global init.defaultBranch main\ngh auth login                              # GitHub hesabına bağlan\ngit clone https://github.com/ysfdurak/ysfdurak.com.git\n```\n\n**Dikkat:** E-postanı gizlemek istiyorsan GitHub → Settings → Emails'teki `...@users.noreply.github.com` adresini kullan.",
+        "nerede": "",
+        "ne": "Git her commit'e adını ve e-postanı yazar; bunlar bir kez ayarlanır. GitHub'a bağlanmak için ya `gh auth login` ile tarayıcıdan giriş yapılır ya da SSH anahtarı eklenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nwinget install Git.Git GitHub.cli          # Windows'ta kurulum\ngit config --global user.name \"Ad Soyad\"\ngit config --global user.email \"ad@ornek.com\"\ngit config --global init.defaultBranch main\ngh auth login                              # GitHub hesabına bağlan\ngit clone https://github.com/ysfdurak/ysfdurak.com.git\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "E-postanı gizlemek istiyorsan GitHub → Settings → Emails'teki `...@users.noreply.github.com` adresini kullan."
+      },
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "user.name",
+        "user.email",
+        "gh auth login",
+        "clone"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git her commit'e adını ve e-postanı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Git'i ilk kez kurmak ve tanıtmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-02n",
+      "tur": "yaz",
+      "soru": "Git'i ilk kez kurmak ve tanıtmak: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nwinget install Git.Git GitHub.cli          # Windows'ta kurulum\ngit config --global user.name \"Ad Soyad\"\ngit config --global user.email \"ad@ornek.com\"\ngit config --global init.defaultBranch main\ngh auth login                              # GitHub hesabına bağlan\ngit clone https://github.com/ysfdurak/ysfdurak.com.git\n```",
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "user.name",
+        "user.email",
+        "gh auth login",
+        "clone"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git her commit'e adını ve e-postanı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Git'i ilk kez kurmak ve tanıtmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-03",
+      "tur": "yaz",
+      "soru": "Yol (path), çalışma klasörü ve ortam değişkeni PATH: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her komut bir klasörde çalışır (`pwd` gösterir). Göreli yol bulunduğun yere göre (`./docs`), mutlak yol kökten başlar (`/home/claude`, `C:\\Users\\Yusuf`). Bir programı adıyla çağırabilmen için klasörünün PATH değişkeninde olması gerekir; \"komut bulunamadı\" hatasının en sık nedeni budur.",
+      "ozet": {
+        "konu": "Yol (path), çalışma klasörü ve ortam değişkeni PATH",
+        "arka": "**Ne işe yarar:** Her komut bir klasörde çalışır (`pwd` gösterir). Göreli yol bulunduğun yere göre (`./docs`), mutlak yol kökten başlar (`/home/claude`, `C:\\Users\\Yusuf`). Bir programı adıyla çağırabilmen için klasörünün PATH değişkeninde olması gerekir; \"komut bulunamadı\" hatasının en sık nedeni budur.",
+        "nerede": "",
+        "ne": "Her komut bir klasörde çalışır (`pwd` gösterir). Göreli yol bulunduğun yere göre (`./docs`), mutlak yol kökten başlar (`/home/claude`, `C:\\Users\\Yusuf`). Bir programı adıyla çağırabilmen için klasörünün PATH değişkeninde olması gerekir; \"komut bulunamadı\" hatasının en sık nedeni budur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "göreli ve mutlak yol",
+        "pwd",
+        "PATH",
+        "terminali yeniden aç"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Her komut bir klasörde çalışır (`pwd`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Yol (path), çalışma klasörü ve ortam değişkeni PATH"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-03s",
+      "tur": "senaryo",
+      "soru": "Git'i kurdun ama PowerShell `git` için \"tanınmıyor\" diyor. Ne yaparsın?",
+      "cevap": "Terminali kapatıp yeniden aç (PATH yeni pencerede okunur); olmazsa `where.exe git` ile yerini ara, kurulum klasörünü PATH'e ekle.",
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "göreli ve mutlak yol",
+        "pwd",
+        "PATH",
+        "terminali yeniden aç"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Her komut bir klasörde çalışır (`pwd`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Yol (path), çalışma klasörü ve ortam değişkeni PATH"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-04",
+      "tur": "yaz",
+      "soru": "Çıkış kodu: komut başarılı mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her komut bitince bir sayı bırakır: 0 başarılı, başka her şey hata. Betikler, CI ve `&&` bu sayıya bakar. GitHub Actions'ta bir adım kırmızıysa o adımdaki komut 0 dışında bir kodla bitmiştir.",
+      "ozet": {
+        "konu": "Çıkış kodu: komut başarılı mı?",
+        "arka": "**Ne işe yarar:** Her komut bitince bir sayı bırakır: 0 başarılı, başka her şey hata. Betikler, CI ve `&&` bu sayıya bakar. GitHub Actions'ta bir adım kırmızıysa o adımdaki komut 0 dışında bir kodla bitmiştir.\n\n**Nasıl:** ```bash\nnpm test; echo $?          # bash: son komutun kodu\nnpm test; $LASTEXITCODE    # PowerShell\n```",
+        "nerede": "",
+        "ne": "Her komut bitince bir sayı bırakır: 0 başarılı, başka her şey hata. Betikler, CI ve `&&` bu sayıya bakar. GitHub Actions'ta bir adım kırmızıysa o adımdaki komut 0 dışında bir kodla bitmiştir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nnpm test; echo $?          # bash: son komutun kodu\nnpm test; $LASTEXITCODE    # PowerShell\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "0 başarı",
+        "sıfır dışı hata",
+        "CI buna bakar",
+        "$? ve $LASTEXITCODE"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Her komut bitince bir sayı bırakır: 0…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Çıkış kodu: komut başarılı mı?"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-04n",
+      "tur": "yaz",
+      "soru": "Çıkış kodu: komut başarılı mı?: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nnpm test; echo $?          # bash: son komutun kodu\nnpm test; $LASTEXITCODE    # PowerShell\n```",
+      "unite": "git-komut-satiri",
+      "bolum": "Sıfırdan: komut satırı ve ilk kurulum",
+      "anahtar": [
+        "0 başarı",
+        "sıfır dışı hata",
+        "CI buna bakar",
+        "$? ve $LASTEXITCODE"
+      ],
+      "ipuclari": [
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Git ve komut satırı › Sıfırdan: komut satırı ve ilk kurulum",
+        "Her komut bitince bir sayı bırakır: 0…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Çıkış kodu: komut başarılı mı?"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-05",
+      "tur": "yaz",
       "soru": "clone, pull, status: ne işe yarar, ne zaman kullanılır?",
       "cevap": "clone depoyu ilk kez indirir; pull uzak depodaki yenilikleri çeker; status hangi dosyaların değiştiğini ve hangi dalda olduğunu gösterir. Senin projelerinde: VPS'te her güncellemenin ilk adımı `cd ~/ysfdurak.com && git pull`. Kurulum betikleri proje deposu yoksa clone, varsa pull yapıyor.",
       "ozet": {
@@ -2510,7 +3090,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-02",
+      "id": "kg-git-komut-satiri-06",
       "tur": "yaz",
       "soru": "Dal açma: git switch -c: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yeni dal açıp ona geçer. main'e dokunmadan çalışmanın yolu. Senin projelerinde: Claude her iş için ayrı dal açıyor (ör. `ogrenme-soru-bankasi`); İvme laboratuvarında `git switch -c lab/bozarak-ogren`.",
@@ -2551,7 +3131,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-03",
+      "id": "kg-git-komut-satiri-07",
       "tur": "yaz",
       "soru": "add, commit, push: ne işe yarar, ne zaman kullanılır?",
       "cevap": "add değişikliği bir sonraki commit'e alır; commit kaydı ve mesajı oluşturur; push dalı GitHub'a gönderir (`-u` dalı uzaktakine bağlar). Senin projelerinde: Commit mesajları ne değiştiğini ve neden değiştiğini anlatıyor (ör. \"Belgeler: model başarısı sayıları bugünkü ölçümle eşitlendi\"). Dal koruması yüzünden main'e doğrudan push yok.",
@@ -2593,7 +3173,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-04",
+      "id": "kg-git-komut-satiri-08",
       "tur": "yaz",
       "soru": "Geri alma: checkout --, restore, revert: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Commit edilmemiş değişikliği son commit'e döndürür. revert commit edilmiş bir değişikliği yeni bir ters commit'le geri alır, geçmişi silmez. Senin projelerinde: Bozarak öğren laboratuvarlarında her bozma `git checkout -- lib/model.ts` gibi geri alınıyor. Dikkat: `git checkout -- .` commit edilmemiş bütün değişiklikleri siler.",
@@ -2635,7 +3215,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-04s",
+      "id": "kg-git-komut-satiri-08s",
       "tur": "senaryo",
       "soru": "main'e birleşen bir PR canlıda hata yaptı. Geçmişi silmeden nasıl geri alırsın?",
       "cevap": "GitHub'daki PR sayfasında Revert düğmesi ya da git revert <birleştirme commit'i> ile ters değişiklik içeren yeni PR açıp birleştirirsin. Workers projesinde hızlı çözüm ayrıca Cloudflare'de rollback.",
@@ -2660,7 +3240,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-05",
+      "id": "kg-git-komut-satiri-09",
       "tur": "yaz",
       "soru": "log, diff, tag: ne işe yarar, ne zaman kullanılır?",
       "cevap": "log geçmişi, diff farkları gösterir. tag bir commit'e sürüm etiketi koyar; etiket push edilince Sürüm paketi iş akışı Release üretir. Senin projelerinde: İvme'de sürüm etiketi Release'i tetikliyor; Claude'un oturumundan etiket gönderilemediği için sürüm Actions → Sürüm paketi → Run workflow ile de çıkarılabiliyor.",
@@ -2702,7 +3282,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-06",
+      "id": "kg-git-komut-satiri-10",
       "tur": "yaz",
       "soru": ".gitignore ve .env: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`.gitignore` depoya girmeyecek dosyaları listeler. `.env` ayar ve gizli değer dosyasıdır; asla depoya girmez. Senin projelerinde: Her depoda `.env`, `.env.*`, `node_modules/`, veri ve yedek klasörleri `.gitignore`'da; kurum kurulumu için her değişkeni açıklayan `.env.ornek` var.",
@@ -2743,7 +3323,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-07",
+      "id": "kg-git-komut-satiri-11",
       "tur": "yaz",
       "soru": "Zihin modeli: çalışma alanı, sahne, depo, uzak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dört katman: çalışma klasörün (dosyaları düzenlediğin yer) → sahne (`git add` ile seçtiklerin) → yerel depo (`git commit` ile kaydedilenler) → uzak depo (`git push` ile GitHub). `git status` hangi dosyanın hangi katmanda olduğunu söyler.",
@@ -2795,7 +3375,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-08",
+      "id": "kg-git-komut-satiri-12",
       "tur": "yaz",
       "soru": "fetch ile pull farkı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`git fetch` uzaktaki yenilikleri indirir ama dosyalarına dokunmaz; `git pull` = fetch + birleştirme. Önce ne geleceğine bakmak için fetch, sonra `git log main..origin/main`.",
@@ -2836,7 +3416,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-09",
+      "id": "kg-git-komut-satiri-13",
       "tur": "yaz",
       "soru": "stash: yarım işi kenara koymak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Commit etmeden değişiklikleri geçici rafa kaldırır; başka dala geçip dönünce geri alırsın.",
@@ -2876,7 +3456,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-09n",
+      "id": "kg-git-komut-satiri-13n",
       "tur": "yaz",
       "soru": "stash: yarım işi kenara koymak: adım adım nasıl yaparsın?",
       "cevap": "```bash\ngit stash push -m \"yarim form\"\ngit switch main && git pull\ngit switch dalim && git stash pop\n```",
@@ -2899,7 +3479,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-10",
+      "id": "kg-git-komut-satiri-14",
       "tur": "yaz",
       "soru": "merge mi, rebase mi?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "merge iki geçmişi birleştirme commit'iyle bağlar (geçmiş olduğu gibi kalır). rebase dalın commit'lerini main'in ucuna yeniden yazar (düz geçmiş). Paylaşılmış (push edilmiş, başkasının da kullandığı) dalı rebase etme: geçmişi değişir. Senin projelerinde: PR'lar çoğunlukla \"squash\" ile birleşiyor: dalın bütün commit'leri main'e tek commit olarak giriyor.",
@@ -2941,7 +3521,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-11",
+      "id": "kg-git-komut-satiri-15",
       "tur": "yaz",
       "soru": "Satır sonları: CRLF ve LF: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Windows satır sonunu CRLF, Linux LF yazar. Bash betiği CRLF'le gelirse sunucuda `$'\\r': command not found` hatası verir. `.gitattributes` içinde `*.sh text eol=lf` bunu önler.",
@@ -2983,7 +3563,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-12",
+      "id": "kg-git-komut-satiri-16",
       "tur": "yaz",
       "soru": "Kaybolan commit'i bulmak: reflog: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`git reflog` dalın ucunun son haftalarda nerelerde olduğunu listeler; yanlış reset ya da silinen daldaki commit buradan geri bulunur (`git switch -c kurtar <hash>`).",
@@ -3024,7 +3604,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-13",
+      "id": "kg-git-komut-satiri-17",
       "tur": "yaz",
       "soru": "npm ci, npm install, npx: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`npm install` bağımlılıkları kurar ve kilit dosyasını güncelleyebilir. `npm ci` kilit dosyasındaki sürümleri birebir kurar, uyuşmazlıkta hata verir; CI'da kullanılır. `npx <araç>` kurulu olmayan bir aracı bir kez çalıştırır (`npx wrangler`). Senin projelerinde: ysfdurak.com'un Site kontrolü `npm ci` ile başlıyor; Measure Sieve testleri `mcp` klasöründe `npm ci && npm test`.",
@@ -3095,7 +3675,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-13s",
+      "id": "kg-git-komut-satiri-17s",
       "tur": "senaryo",
       "soru": "Bilgisayarında çalışan proje CI'da \"lockfile ile uyuşmuyor\" hatası veriyor. Neden?",
       "cevap": "Sen npm install ile package.json'u değiştirdin ama package-lock.json'u göndermedin; CI npm ci ile kilit dosyasına birebir uyduğu için duruyor. Kilit dosyasını da commit etmek gerekir.",
@@ -3120,7 +3700,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-14",
+      "id": "kg-git-komut-satiri-18",
       "tur": "yaz",
       "soru": "pnpm ve corepack: ne işe yarar, ne zaman kullanılır?",
       "cevap": "pnpm npm'e benzer ama paketleri ortak depoda tutup bağlar, daha hızlı ve az yer kaplar. corepack, package.json'da yazan pnpm sürümünü etkinleştirir. `--frozen-lockfile` kilit dosyasına birebir uyar. Senin projelerinde: İvme pnpm kullanıyor; Dockerfile'da da `corepack enable` var.",
@@ -3161,7 +3741,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-15",
+      "id": "kg-git-komut-satiri-19",
       "tur": "yaz",
       "soru": "pip, requirements.txt ve özetler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Python paket yöneticisi. requirements.in doğrudan bağımlılıkları, requirements.txt alt bağımlılıklar dahil sürüm ve özetleri tutar. `--require-hashes` özeti tutmayan paketi reddeder. Senin projelerinde: Emanet, Nabız Analiz ve Python şablonu böyle; CI'da ayrıca `pip-audit`.",
@@ -3202,7 +3782,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-16",
+      "id": "kg-git-komut-satiri-20",
       "tur": "yaz",
       "soru": "python -m ve sanal ortam: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`-m` modülü doğru Python ortamı içinden çalıştırır. Sanal ortam (venv) projenin paketlerini sistemden ayırır. Senin projelerinde: Emanet CI'ı `python -m pytest -q`; yerel kurulum `python -m emanet.yerel`.",
@@ -3243,7 +3823,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-17",
+      "id": "kg-git-komut-satiri-21",
       "tur": "yaz",
       "soru": "curl: indir ve sorgula: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Adrese istek atar. `-f` hata kodunda boş dosya yerine hata döndürür, `-sS` sessiz ama hatayı gösterir, `-L` yönlendirmeyi izler, `-o` dosyaya yazar, `-I` yalnız başlıkları getirir. Senin projelerinde: VPS kurulum betikleri curl ile indirilip less ile okunuyor; yayından sonra `curl -I https://<proje>.ysfdurak.com` ile CSP ve HSTS başlıkları kontrol edilebilir.",
@@ -3311,7 +3891,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-18",
+      "id": "kg-git-komut-satiri-22",
       "tur": "yaz",
       "soru": "grep, less, tail: ne işe yarar, ne zaman kullanılır?",
       "cevap": "grep metin arar (`grep -rn \"kelime\" klasör`), less dosyayı sayfa sayfa okutur (q ile çık), tail son satırları gösterir (`tail -f` canlı izler). Senin projelerinde: Yedek günlüğü: `tail -50 /var/log/ysf-yedek.log`.",
@@ -3352,7 +3932,7 @@
       ]
     },
     {
-      "id": "kg-git-komut-satiri-19",
+      "id": "kg-git-komut-satiri-23",
       "tur": "yaz",
       "soru": "bash betiği: set -euo pipefail: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`-e` bir komut başarısız olunca durur, `-u` tanımsız değişkende hata verir, `-o pipefail` borudaki herhangi bir hatayı yakalar. Senin projelerinde: Kurulum betikleri böyle başlıyor. İvme'nin `test.sh`'i bir birim testi düşünce duruyor; bu yüzden tek bir entegrasyon testini ayrıca çalıştırırsan eski derlemeyi sınayabilir.",
@@ -3395,6 +3975,342 @@
     {
       "id": "kg-powershell-windows-01",
       "tur": "yaz",
+      "soru": "Hangi PowerShell?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Windows'ta iki PowerShell vardır: Windows'la gelen **Windows PowerShell 5.1** (mavi pencere, `powershell.exe`) ve ayrıca kurulan, güncel **PowerShell 7** (`pwsh.exe`; Windows, Linux ve Mac'te çalışır). Komutların çoğu ikisinde aynıdır; 7 daha hızlı, UTF-8 varsayılan ve `&&` destekler.",
+      "ozet": {
+        "konu": "Hangi PowerShell?",
+        "arka": "**Ne işe yarar:** Windows'ta iki PowerShell vardır: Windows'la gelen **Windows PowerShell 5.1** (mavi pencere, `powershell.exe`) ve ayrıca kurulan, güncel **PowerShell 7** (`pwsh.exe`; Windows, Linux ve Mac'te çalışır). Komutların çoğu ikisinde aynıdır; 7 daha hızlı, UTF-8 varsayılan ve `&&` destekler.\n\n**Nasıl:** ```powershell\n$PSVersionTable.PSVersion   # sürümü göster\n```",
+        "nerede": "",
+        "ne": "Windows'ta iki PowerShell vardır: Windows'la gelen **Windows PowerShell 5.1** (mavi pencere, `powershell.exe`) ve ayrıca kurulan, güncel **PowerShell 7** (`pwsh.exe`; Windows, Linux ve Mac'te çalışır). Komutların çoğu ikisinde aynıdır; 7 daha hızlı, UTF-8 varsayılan ve `&&` destekler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\n$PSVersionTable.PSVersion   # sürümü göster\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Windows PowerShell 5.1",
+            "maddeler": [
+              "hazır gelir",
+              "şirket bilgisayarında kesin var",
+              "varsayılan kodlama eski"
+            ]
+          },
+          {
+            "baslik": "PowerShell 7",
+            "maddeler": [
+              "`winget install Microsoft.PowerShell`",
+              "UTF-8",
+              "&& ve ||",
+              "çapraz platform"
+            ]
+          },
+          {
+            "baslik": "cmd",
+            "maddeler": [
+              "eski komut istemi",
+              ".bat dosyaları",
+              "yeni işte kullanılmaz"
+            ]
+          }
+        ]
+      },
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "5.1 hazır",
+        "7 güncel",
+        "pwsh",
+        "UTF-8"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Windows'ta iki PowerShell vardır:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Hangi PowerShell?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-01n",
+      "tur": "yaz",
+      "soru": "Hangi PowerShell?: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\n$PSVersionTable.PSVersion   # sürümü göster\n```",
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "5.1 hazır",
+        "7 güncel",
+        "pwsh",
+        "UTF-8"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Windows'ta iki PowerShell vardır:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Hangi PowerShell?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-02",
+      "tur": "yaz",
+      "soru": "Yönetici olarak çalıştırmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Program kurmak, servis başlatmak, sistem ayarı değiştirmek yönetici yetkisi ister. Başlat menüsünde PowerShell'e sağ tık → \"Yönetici olarak çalıştır\". Pencere başlığında \"Yönetici\" yazar. Dikkat: Günlük işi yönetici penceresinde yapma; bir betik hatası sistemi etkiler. Şirket bilgisayarında yönetici yetkin yoksa winget ile kullanıcı düzeyinde kurulum (`--scope user`) denenebilir.",
+      "ozet": {
+        "konu": "Yönetici olarak çalıştırmak",
+        "arka": "**Ne işe yarar:** Program kurmak, servis başlatmak, sistem ayarı değiştirmek yönetici yetkisi ister. Başlat menüsünde PowerShell'e sağ tık → \"Yönetici olarak çalıştır\". Pencere başlığında \"Yönetici\" yazar.\n\n**Dikkat:** Günlük işi yönetici penceresinde yapma; bir betik hatası sistemi etkiler. Şirket bilgisayarında yönetici yetkin yoksa winget ile kullanıcı düzeyinde kurulum (`--scope user`) denenebilir.",
+        "nerede": "",
+        "ne": "Program kurmak, servis başlatmak, sistem ayarı değiştirmek yönetici yetkisi ister. Başlat menüsünde PowerShell'e sağ tık → \"Yönetici olarak çalıştır\". Pencere başlığında \"Yönetici\" yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Günlük işi yönetici penceresinde yapma; bir betik hatası sistemi etkiler. Şirket bilgisayarında yönetici yetkin yoksa winget ile kullanıcı düzeyinde kurulum (`--scope user`) denenebilir."
+      },
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "sağ tık yönetici",
+        "gereksizse açma",
+        "--scope user"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Program kurmak, servis başlatmak,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Yönetici olarak çalıştırmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-03",
+      "tur": "yaz",
+      "soru": "Gezinmek: konum, listeleme, dosya açmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dosya Gezgini'nde tıklayarak yaptığın her işin komut karşılığı vardır. PowerShell, Linux'tan gelenler için `ls`, `cd`, `cat`, `pwd` takma adlarını da tanır.",
+      "ozet": {
+        "konu": "Gezinmek: konum, listeleme, dosya açmak",
+        "arka": "**Ne işe yarar:** Dosya Gezgini'nde tıklayarak yaptığın her işin komut karşılığı vardır. PowerShell, Linux'tan gelenler için `ls`, `cd`, `cat`, `pwd` takma adlarını da tanır.\n\n**Nasıl:** ```powershell\nGet-Location            # pwd\nSet-Location C:\\Projeler   # cd\nGet-ChildItem           # ls, dir\nGet-ChildItem -Recurse -Filter *.csv  # alt klasörlerde ara\nGet-Content .\\notlar.txt -Tail 20     # cat, son 20 satır\nNew-Item -ItemType Directory yeni    # mkdir\nexplorer .              # bulunduğun klasörü Gezgin'de aç\ncode .                  # VS Code ile aç\n```",
+        "nerede": "",
+        "ne": "Dosya Gezgini'nde tıklayarak yaptığın her işin komut karşılığı vardır. PowerShell, Linux'tan gelenler için `ls`, `cd`, `cat`, `pwd` takma adlarını da tanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\nGet-Location            # pwd\nSet-Location C:\\Projeler   # cd\nGet-ChildItem           # ls, dir\nGet-ChildItem -Recurse -Filter *.csv  # alt klasörlerde ara\nGet-Content .\\notlar.txt -Tail 20     # cat, son 20 satır\nNew-Item -ItemType Directory yeni    # mkdir\nexplorer .              # bulunduğun klasörü Gezgin'de aç\ncode .                  # VS Code ile aç\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "Get-Location",
+        "Set-Location",
+        "Get-ChildItem",
+        "Get-Content",
+        "explorer ."
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Dosya Gezgini'nde tıklayarak yaptığın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Gezinmek: konum, listeleme, dosya açmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-03n",
+      "tur": "yaz",
+      "soru": "Gezinmek: konum, listeleme, dosya açmak: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\nGet-Location            # pwd\nSet-Location C:\\Projeler   # cd\nGet-ChildItem           # ls, dir\nGet-ChildItem -Recurse -Filter *.csv  # alt klasörlerde ara\nGet-Content .\\notlar.txt -Tail 20     # cat, son 20 satır\nNew-Item -ItemType Directory yeni    # mkdir\nexplorer .              # bulunduğun klasörü Gezgin'de aç\ncode .                  # VS Code ile aç\n```",
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "Get-Location",
+        "Set-Location",
+        "Get-ChildItem",
+        "Get-Content",
+        "explorer ."
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Dosya Gezgini'nde tıklayarak yaptığın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Gezinmek: konum, listeleme, dosya açmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-04",
+      "tur": "yaz",
+      "soru": "Yardım ve keşif: bir komutu nasıl bulurum?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "PowerShell kendi kendini anlatır; komut adını bilmesen de bulursun.",
+      "ozet": {
+        "konu": "Yardım ve keşif: bir komutu nasıl bulurum?",
+        "arka": "**Ne işe yarar:** PowerShell kendi kendini anlatır; komut adını bilmesen de bulursun.\n\n**Nasıl:** ```powershell\nGet-Command *service*        # adında service geçen komutlar\nGet-Help Get-Service -Examples   # örnekler\nGet-Service | Get-Member     # nesnenin özellikleri\nGet-Alias ls                 # takma ad neye karşılık\n```",
+        "nerede": "",
+        "ne": "PowerShell kendi kendini anlatır; komut adını bilmesen de bulursun.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\nGet-Command *service*        # adında service geçen komutlar\nGet-Help Get-Service -Examples   # örnekler\nGet-Service | Get-Member     # nesnenin özellikleri\nGet-Alias ls                 # takma ad neye karşılık\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "Get-Command",
+        "Get-Help -Examples",
+        "Get-Member",
+        "Get-Alias"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell kendi kendini anlatır;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Yardım ve keşif: bir komutu nasıl bulurum?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-04n",
+      "tur": "yaz",
+      "soru": "Yardım ve keşif: bir komutu nasıl bulurum?: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\nGet-Command *service*        # adında service geçen komutlar\nGet-Help Get-Service -Examples   # örnekler\nGet-Service | Get-Member     # nesnenin özellikleri\nGet-Alias ls                 # takma ad neye karşılık\n```",
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "Get-Command",
+        "Get-Help -Examples",
+        "Get-Member",
+        "Get-Alias"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell kendi kendini anlatır;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Yardım ve keşif: bir komutu nasıl bulurum?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-05",
+      "tur": "yaz",
+      "soru": "Windows Terminal ve sekmeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Windows Terminal; PowerShell, cmd, Git Bash ve sunucuya SSH oturumunu aynı pencerede sekme olarak açar. Bir sekmede sunucu (`ssh ysf`), ötekinde yerel proje klasörü açık tutmak günlük işin olağan düzenidir.",
+      "ozet": {
+        "konu": "Windows Terminal ve sekmeler",
+        "arka": "**Ne işe yarar:** Windows Terminal; PowerShell, cmd, Git Bash ve sunucuya SSH oturumunu aynı pencerede sekme olarak açar. Bir sekmede sunucu (`ssh ysf`), ötekinde yerel proje klasörü açık tutmak günlük işin olağan düzenidir.\n\n**Nasıl:** Ctrl+Shift+T yeni sekme; Alt+Shift+D bölünmüş panel; Ctrl+Shift+F arama; ayarlarda varsayılan profil PowerShell 7 seçilir.",
+        "nerede": "",
+        "ne": "Windows Terminal; PowerShell, cmd, Git Bash ve sunucuya SSH oturumunu aynı pencerede sekme olarak açar. Bir sekmede sunucu (`ssh ysf`), ötekinde yerel proje klasörü açık tutmak günlük işin olağan düzenidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "Ctrl+Shift+T yeni sekme; Alt+Shift+D bölünmüş panel; Ctrl+Shift+F arama; ayarlarda varsayılan profil PowerShell 7 seçilir.",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "sekme",
+        "bölünmüş panel",
+        "varsayılan profil"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Windows Terminal; PowerShell, cmd, Git…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Windows Terminal ve sekmeler"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-05n",
+      "tur": "yaz",
+      "soru": "Windows Terminal ve sekmeler: adım adım nasıl yaparsın?",
+      "cevap": "Ctrl+Shift+T yeni sekme; Alt+Shift+D bölünmüş panel; Ctrl+Shift+F arama; ayarlarda varsayılan profil PowerShell 7 seçilir.",
+      "unite": "powershell-windows",
+      "bolum": "Sıfırdan: PowerShell'i açmak ve tanımak",
+      "anahtar": [
+        "sekme",
+        "bölünmüş panel",
+        "varsayılan profil"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "PowerShell ve Windows › Sıfırdan: PowerShell'i açmak ve tanımak",
+        "Windows Terminal; PowerShell, cmd, Git…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Windows Terminal ve sekmeler"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-06",
+      "tur": "yaz",
       "soru": "Komut adı: Fiil-Ad (cmdlet) ve yardım: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PowerShell komutları `Fiil-Ad` biçimindedir: `Get-Process` (süreçleri getir), `Get-FileHash` (dosya özetini al), `Select-String` (metin ara). `Get-Help <komut> -Examples` örnekleri, `Get-Command *hash*` adında \"hash\" geçen komutları listeler. Senin projelerinde: `Get-Process -Name PBIDesktop` (Measure Sieve köprüsü), `Get-FileHash` (İvme kurulum kitini doğrulama), `Select-String` (SHA256SUMS içinde satır bulma).",
       "ozet": {
@@ -3435,7 +4351,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-01s",
+      "id": "kg-powershell-windows-06s",
       "tur": "senaryo",
       "soru": "Bir komutun adını hatırlamıyorsun, yalnız \"dosyanın özetini alacaktım\" biliyorsun. Nasıl bulursun?",
       "cevap": "Get-Command *hash* yazarsın; Get-FileHash çıkar. Sonra Get-Help Get-FileHash -Examples ile kullanımına bakarsın.",
@@ -3460,7 +4376,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-02",
+      "id": "kg-powershell-windows-07",
       "tur": "yaz",
       "soru": "Boru hattı (|) nesne taşır: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Linux'ta boru metin taşır; PowerShell'de nesne taşır. Bir komutun çıktısındaki alanlara adıyla ulaşılır: `Where-Object` süzer, `Select-Object` alan seçer, `Sort-Object` sıralar, `Measure-Object` sayar. Senin projelerinde: `(Get-FileHash .\\dosya.zip).Hash.ToLower()`: Get-FileHash bir nesne döndürür, `.Hash` alanı alınır, küçük harfe çevrilir (SHA256SUMS küçük harf yazar).",
@@ -3509,7 +4425,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-03",
+      "id": "kg-powershell-windows-08",
       "tur": "yaz",
       "soru": "Değişkenler, ortam değişkenleri ve tırnaklar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Değişkenler `$` ile başlar. Ortam değişkenleri `$env:` ile okunur ve o oturum için yazılır (`$env:MEASURE_SIEVE_PWSH = 'pwsh'`). Çift tırnak içinde değişken açılır (`\"Port: $port\"`), tek tırnakta açılmaz. Boşluklu yol tırnak ister: `& \"C:\\Program Files\\...\\x.exe\"`. Senin projelerinde: Measure Sieve testleri `MEASURE_SIEVE_PWSH`, `MEASURE_SIEVE_ADOMD`, `MEASURE_SIEVE_TOM` ortam değişkenleriyle hangi PowerShell'in ve hangi DLL'in kullanılacağını seçiyor.",
@@ -3551,7 +4467,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-04",
+      "id": "kg-powershell-windows-09",
       "tur": "yaz",
       "soru": "Betik çalıştırma: ExecutionPolicy ve .\\: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Windows varsayılan olarak indirilen .ps1 betiklerini çalıştırmayabilir. `-ExecutionPolicy Bypass` yalnız o çağrı için bu kısıtı aşar, sistem ayarını değiştirmez. Bulunduğun klasördeki betik `.\\` ile çağrılır. Senin projelerinde: Measure Sieve'in Desktop testi: `powershell -ExecutionPolicy Bypass -File tools\\desktop-e2e-kur.ps1 -Simdi`. Node tarafı köprüyü `-NoProfile -NonInteractive -ExecutionPolicy Bypass -File` ile çağırıyor. Dikkat: `Set-ExecutionPolicy Unrestricted` ile sistemi kalıcı açma; tek çağrı için Bypass yeter.",
@@ -3593,7 +4509,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-05",
+      "id": "kg-powershell-windows-10",
       "tur": "yaz",
       "soru": "param ve parametreler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Betiğin dışarıdan alacağı değerleri tanımlar; `-InFile x.json` gibi verilir. `Mandatory` verilmezse PowerShell sorar ya da hata verir. `[switch]$Simdi` gibi açma-kapama bayrakları değer almaz. Senin projelerinde: `desktop.ps1 -InFile ... -OutFile ...`; `desktop-e2e-kur.ps1 -Simdi` / `-Kaldir`.",
@@ -3634,7 +4550,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-06",
+      "id": "kg-powershell-windows-11",
       "tur": "yaz",
       "soru": "Hata yönetimi: $ErrorActionPreference ve try/catch: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PowerShell birçok hatada uyarı yazıp devam eder. 'Stop' her hatayı durdurucu yapar; try/catch ile yakalanır. Böylece yarım sonuç \"başarılı\" gibi dönmez. Senin projelerinde: Measure Sieve köprüleri hatayı yakalayıp çıktı JSON'una `\"ok\": false` olarak yazıyor; Node tarafı bunu okuyup kullanıcıya açık mesaj veriyor.",
@@ -3676,7 +4592,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-07",
+      "id": "kg-powershell-windows-12",
       "tur": "yaz",
       "soru": "Karakter kodlaması: UTF-8 ve Türkçe harfler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Windows PowerShell 5.1'in konsolu UTF-8 değildir; ş, ğ, İ gibi harfler konsoldan geçerken bozulabilir. Dosyaya açıkça UTF-8 (BOM'suz) yazıp okumak bunu önler. Senin projelerinde: Measure Sieve köprüsü veriyi konsol yerine geçici UTF-8 dosyalarla taşıyor (`-InFile`, `-OutFile`). Excel'e alınan `.bas` makro dosyaları ise Windows-1254 kodlamasında olmalı.",
@@ -3719,7 +4635,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-07s",
+      "id": "kg-powershell-windows-12s",
       "tur": "senaryo",
       "soru": "Türkçe measure adları Node tarafına \"?\" olarak geliyor. Nedeni ve çözümü?",
       "cevap": "Veri 5.1 konsolu üzerinden taşınıyor ve konsol UTF-8 değil. Çözüm veriyi UTF-8 dosyayla taşımak; Measure Sieve'de -InFile/-OutFile bu yüzden var.",
@@ -3745,7 +4661,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-08",
+      "id": "kg-powershell-windows-13",
       "tur": "yaz",
       "soru": ".NET kütüphanesi (DLL) yükleme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PowerShell .NET üzerinde çalıştığı için herhangi bir .NET kütüphanesini yükleyip sınıflarını kullanabilir. Senin projelerinde: Measure Sieve köprüsü, çalışan Power BI Desktop'ın klasöründeki `Microsoft.PowerBI.AdomdClient.dll`'i (sorgu için) ya da `Microsoft.PowerBI.Tabular.dll`'i (model nesneleri için) yüklüyor; ayrıca bir şey kurmak gerekmiyor.",
@@ -3787,7 +4703,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-09",
+      "id": "kg-powershell-windows-14",
       "tur": "yaz",
       "soru": "Get-FileHash ve Select-String: dosya doğrulama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dosyanın SHA-256 özetini hesaplar ve Release'teki listeyle karşılaştırırsın. Tek bayt değişse özet tamamen değişir. Senin projelerinde: İvme Ders 4 \"Kendin dene B\": 3.12.2026'da çalıştırıldı, sonuç OK.",
@@ -3836,7 +4752,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-10",
+      "id": "kg-powershell-windows-15",
       "tur": "yaz",
       "soru": "Get-Process, Stop-Process: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Çalışan programları listeler ya da kapatır. `.Path` alanı programın kurulu olduğu yeri verir. Senin projelerinde: Measure Sieve köprüsü Desktop'ın yolunu bu yolla buluyor. 28 Kasım testinde takılı kalan bir Power BI penceresi oldu; böyle bir durumda Stop-Process kapatır (kaydedilmemiş iş kaybolur).",
@@ -3877,7 +4793,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-11",
+      "id": "kg-powershell-windows-16",
       "tur": "yaz",
       "soru": "Test-NetConnection ve ssh: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir sunucunun belirli portuna ulaşılıp ulaşılamadığını söyler. Windows 10/11'de `ssh` komutu yerleşik gelir (OpenSSH istemcisi); anahtarlar `C:\\Users\\<ad>\\.ssh\\` klasöründe durur. Senin projelerinde: VPS'e PowerShell'den `ssh ysf` ile bağlanıyorsun; sunucu README'si de giriş komutunu PowerShell bloğunda veriyor.",
@@ -3919,7 +4835,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-11s",
+      "id": "kg-powershell-windows-16s",
       "tur": "senaryo",
       "soru": "ssh ysf zaman aşımına uğruyor. Sunucu mu kapalı, ağ mı? İlk komut?",
       "cevap": "Test-NetConnection <sunucu IP> -Port 22. TcpTestSucceeded False ise ağ ya da güvenlik duvarı; True ise sorun anahtarda veya kullanıcıda. Erişim yoksa Contabo konsolundan girilir.",
@@ -3944,7 +4860,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-12",
+      "id": "kg-powershell-windows-17",
       "tur": "yaz",
       "soru": "Dosya işleri: Copy-Item, Remove-Item, Expand-Archive: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kopyalama, silme, zip açma. Kısaltmalar da çalışır: `cp`, `rm`, `ls`, `cd`. Senin projelerinde: Kesit Power BI çalışma paketi (`anadolu-market-calisma.zip`) ya da kurulum kiti açılırken. Dikkat: `Remove-Item -Recurse -Force` geri dönüşüm kutusuna gitmez.",
@@ -3985,7 +4901,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-13",
+      "id": "kg-powershell-windows-18",
       "tur": "yaz",
       "soru": "Invoke-RestMethod ve Invoke-WebRequest: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir adrese istek atar. RestMethod JSON cevabı nesneye çevirir; WebRequest durum kodunu ve başlıkları da verir (`.StatusCode`, `.Headers`). Senin projelerinde: Yayından sonra sağlık adresini ve güvenlik başlıklarını (CSP, HSTS) elle kontrol etmek için.",
@@ -4027,7 +4943,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-14",
+      "id": "kg-powershell-windows-19",
       "tur": "yaz",
       "soru": "winget ile program kurma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Windows'un paket yöneticisi; program sitesine gitmeden kurar ve günceller (`winget upgrade --all`). Senin projelerinde: PowerShell 7 (`pwsh`), Git (Git Bash ile) ve Node.js gibi test araçlarını kurmanın en kısa yolu; Measure Sieve Desktop testi Node.js 20 ve üstü istiyor.",
@@ -4068,7 +4984,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-15",
+      "id": "kg-powershell-windows-20",
       "tur": "yaz",
       "soru": "Zamanlanmış görev (Task Scheduler): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir betiği belirli zamanda ya da oturum açılışında çalıştırır. Senin projelerinde: Measure Sieve'in `desktop-e2e-kur.ps1` betiği Desktop testini oturum açıldıktan 2 dakika sonra bir kez çalışacak görev olarak kurar, sonunda raporu açar ve görevi siler.",
@@ -4109,7 +5025,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-16",
+      "id": "kg-powershell-windows-21",
       "tur": "yaz",
       "soru": "Tek komutla sunucuda iş yaptırmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`ssh ysf \"komut\"` sunucuya bağlanır, komutu çalıştırır, çıktıyı getirir ve kapanır. Birden çok komut `&&` ile zincirlenir (biri başarısızsa sonrakiler çalışmaz). Dikkat: sudo parola sorarsa tek komut kipinde takılır; `ssh -t ysf \"sudo ...\"` ile uçbirim açılır.",
@@ -4177,7 +5093,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-16n",
+      "id": "kg-powershell-windows-21n",
       "tur": "yaz",
       "soru": "Tek komutla sunucuda iş yaptırmak: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nssh ysf \"uptime && df -h / && free -h\"                       # sağlık özeti\nssh ysf \"sudo docker ps --format 'table {{.Names}}\\t{{.Status}}'\"   # kaplar\nssh ysf \"sudo docker logs --tail 30 pusula\"                  # bir projenin kaydı\nssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-pusula.sh\"   # projeyi güncelle\n```",
@@ -4202,7 +5118,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-17",
+      "id": "kg-powershell-windows-22",
       "tur": "yaz",
       "soru": "PowerShell profili: kendi kısayolların: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PowerShell her açılışta bu dosyayı çalıştırır; sık işleri işlev olarak yazarsın. Ne zaman: Aynı komutu üçüncü kez yazdığında.",
@@ -4243,7 +5159,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-17n",
+      "id": "kg-powershell-windows-22n",
       "tur": "yaz",
       "soru": "PowerShell profili: kendi kısayolların: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nfunction Guncelle([string]$proje) { ssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-$proje.sh\" }\nfunction Kayit([string]$kap, [int]$n = 50) { ssh ysf \"sudo docker logs --tail $n $kap\" }\nfunction Saglik { ssh ysf \"uptime; df -h /; sudo docker ps --format '{{.Names}} {{.Status}}'\" }\n# kullanım:  Guncelle emanet   |   Kayit pusula 100   |   Saglik\n```",
@@ -4267,7 +5183,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-18",
+      "id": "kg-powershell-windows-23",
       "tur": "yaz",
       "soru": "Tünel: sunucudaki iç servise bilgisayardan bakmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dışarı açık olmayan bir servisi (iç ağdaki yönetim paneli, veritabanı) SSH tüneliyle kendi bilgisayarında açar. Dikkat: Docker iç ağındaki bir kaba tünel için önce o kabın portunu sunucunun yalnız 127.0.0.1'ine yayınlamak gerekir; asla 0.0.0.0'a.",
@@ -4308,7 +5224,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-18n",
+      "id": "kg-powershell-windows-23n",
       "tur": "yaz",
       "soru": "Tünel: sunucudaki iç servise bilgisayardan bakmak: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nssh -L 5433:localhost:5432 ysf      # sunucudaki 5432 artık bilgisayarında localhost:5433\n```",
@@ -4332,7 +5248,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-19",
+      "id": "kg-powershell-windows-24",
       "tur": "yaz",
       "soru": "Bir adresi dışarıdan denetlemek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yayından sonra adresin cevap verdiğini, HTTPS'in ve güvenlik başlıklarının doğru olduğunu görmek.",
@@ -4373,7 +5289,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-19n",
+      "id": "kg-powershell-windows-24n",
       "tur": "yaz",
       "soru": "Bir adresi dışarıdan denetlemek: adım adım nasıl yaparsın?",
       "cevap": "```powershell\n(Invoke-WebRequest https://emanet.ysfdurak.com/healthz).StatusCode\n(Invoke-WebRequest https://emanet.ysfdurak.com).Headers['Content-Security-Policy']\ncurl.exe -sI https://ivme.ysfdurak.com      # Windows'taki gerçek curl (PowerShell'de curl, Invoke-WebRequest'in kısaltması)\n```",
@@ -4397,7 +5313,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-20",
+      "id": "kg-powershell-windows-25",
       "tur": "yaz",
       "soru": "Git Bash ne zaman gerekir: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Windows'ta Linux komutlarını (`bash`, `sha256sum`, `grep`) çalıştırır. Depolardaki `.sh` betikleri bash ister. Senin projelerinde: İvme laboratuvarında `bash scripts/test.sh` Git Bash ile çalıştırılıyor.",
@@ -4438,7 +5354,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-21",
+      "id": "kg-powershell-windows-26",
       "tur": "yaz",
       "soru": ".cmd ve .bat dosyaları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Eski Windows komut istemi (cmd.exe) betikleri; kurulum kısayolları için pratik. Senin projelerinde: Destek Merkezi'nin `AgaAc.cmd` betiği (bir Windows bilgisayarda denenecekler listende) ve Otopano'nun `Kur.cmd`'si.",
@@ -4479,7 +5395,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-22",
+      "id": "kg-powershell-windows-27",
       "tur": "yaz",
       "soru": "Excel makroları: .xlsm, Alt+F11, .bas: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Makro içeren kitap .xlsm olarak kaydedilir (.xlsx makro saklamaz). `.bas` dosyası bir VBA modülüdür; Dosya Al ile içeri alınır. Senin projelerinde: Kesit Excel'in makro atölyesi ve Otopano (`Otopano.bas` → `Otopano_Kur`). Bütçe sapma projesinin Excel VBA sürümü.",
@@ -4521,7 +5437,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-22s",
+      "id": "kg-powershell-windows-27s",
       "tur": "senaryo",
       "soru": "Kesit'ten indirdiğin .bas makrosundaki Türkçe harfler Excel'de bozuk. Nedeni?",
       "cevap": ".bas dosyası Windows-1254 kodlamasında değil. VBA düzenleyicisi .bas'ı sistemin eski kod sayfasıyla okur.",
@@ -4546,7 +5462,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-23",
+      "id": "kg-powershell-windows-28",
       "tur": "yaz",
       "soru": "Excel'de .Formula ve .FormulaLocal: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`.Formula` İngilizce işlev adı ve virgül ister; `.FormulaLocal` Excel'in görüntü diline göre yazar (Türkçe Excel'de `=EĞER(B1>0;1;0)`). Senin projelerinde: İngilizce menülü Excel'de `FormulaLocal = \"=EĞER(...)\"` #NAME? verdi: belirleyici olan Office görüntü dili, bölge ayarı değil. 191 Türkçe işlev adı, Office Türkçe dil paketi kurulup Excel geçici olarak Türkçe yapılarak doğrulandı (27 Kasım).",
@@ -4611,7 +5527,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-24",
+      "id": "kg-powershell-windows-29",
       "tur": "yaz",
       "soru": "SQL Server: SSMS ve sqlcmd: ne işe yarar, ne zaman kullanılır?",
       "cevap": "SSMS SQL Server'ın arayüzü; sqlcmd aynı işi komut satırından yapar (`-S .` yerel sunucu, `-E` Windows oturumuyla giriş, `-i` dosyadan çalıştır, `-Q` tek sorgu). Senin projelerinde: 28 Kasım'da Kesit SQL'in Anadolu Market paketi yerel SQL Server 2019'da (`kesit_test` veritabanı, Turkish_CI_AS harmanlaması) kurulup satır sayıları ve kontrol toplamları doğrulandı; veritabanı sonra silindi. İşte SQL erişimin olmadığı için gerçek şirket sorguları yerine bu yol kullanılıyor.",
@@ -4654,6 +5570,349 @@
     },
     {
       "id": "kg-powerbi-01",
+      "tur": "yaz",
+      "soru": "Dört katman: veri al, modelle, hesapla, göster: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Power BI'da her iş dört katmandan birinde yapılır; bir sorunun hangi katmanda olduğunu bilmek çözümün yarısıdır.",
+      "ozet": {
+        "konu": "Dört katman: veri al, modelle, hesapla, göster",
+        "arka": "**Ne işe yarar:** Power BI'da her iş dört katmandan birinde yapılır; bir sorunun hangi katmanda olduğunu bilmek çözümün yarısıdır.",
+        "nerede": "",
+        "ne": "Power BI'da her iş dört katmandan birinde yapılır; bir sorunun hangi katmanda olduğunu bilmek çözümün yarısıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Power Query (M): kaynaktan veri al, temizle, dönüştür",
+          "Model: tablolar ve aralarındaki ilişkiler",
+          "DAX: ölçüler ve hesaplamalar",
+          "Rapor: görseller, süzgeçler, sayfalar",
+          "Power BI Service: yayın, paylaşım, zamanlanmış yenileme"
+        ],
+        "kars": [
+          {
+            "baslik": "Power Query",
+            "maddeler": [
+              "satır ve sütun hazırlığı",
+              "yenilemede bir kez çalışır"
+            ]
+          },
+          {
+            "baslik": "DAX",
+            "maddeler": [
+              "toplama ve oran",
+              "görsel her değiştiğinde çalışır"
+            ]
+          },
+          {
+            "baslik": "Görsel",
+            "maddeler": [
+              "sunum",
+              "hesap içermemeli"
+            ]
+          }
+        ]
+      },
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "Power Query hazırlık",
+        "model ilişki",
+        "DAX hesap",
+        "rapor gösterim"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI'da her iş dört katmandan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Dört katman: veri al, modelle, hesapla, göster"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-02",
+      "tur": "yaz",
+      "soru": "Yıldız şema: olgu ve boyut tabloları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Olgu (fact) tablosu olayları tutar: her satış, her sevkiyat, her çağrı; çok satırlı, sayısal. Boyut (dimension) tabloları olayı tarif eder: tarih, ürün, depo, kişi. Boyutlar olguya birden çoka ilişkiyle bağlanır; şekil yıldızı andırır. Power BI'ın motoru bu yapı için iyileştirilmiştir. Dikkat: Her şeyi tek büyük tabloda toplamak (düz tablo) başta kolay görünür; ölçüler karmaşıklaşır, model büyür. Ayrı bir tarih tablosu her zaman olmalı ve \"tarih tablosu olarak işaretle\" yapılmalı.",
+      "ozet": {
+        "konu": "Yıldız şema: olgu ve boyut tabloları",
+        "arka": "**Ne işe yarar:** Olgu (fact) tablosu olayları tutar: her satış, her sevkiyat, her çağrı; çok satırlı, sayısal. Boyut (dimension) tabloları olayı tarif eder: tarih, ürün, depo, kişi. Boyutlar olguya birden çoka ilişkiyle bağlanır; şekil yıldızı andırır. Power BI'ın motoru bu yapı için iyileştirilmiştir.\n\n**Dikkat:** Her şeyi tek büyük tabloda toplamak (düz tablo) başta kolay görünür; ölçüler karmaşıklaşır, model büyür. Ayrı bir tarih tablosu her zaman olmalı ve \"tarih tablosu olarak işaretle\" yapılmalı.",
+        "nerede": "",
+        "ne": "Olgu (fact) tablosu olayları tutar: her satış, her sevkiyat, her çağrı; çok satırlı, sayısal. Boyut (dimension) tabloları olayı tarif eder: tarih, ürün, depo, kişi. Boyutlar olguya birden çoka ilişkiyle bağlanır; şekil yıldızı andırır. Power BI'ın motoru bu yapı için iyileştirilmiştir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Her şeyi tek büyük tabloda toplamak (düz tablo) başta kolay görünür; ölçüler karmaşıklaşır, model büyür. Ayrı bir tarih tablosu her zaman olmalı ve \"tarih tablosu olarak işaretle\" yapılmalı.",
+        "agac": {
+          "ad": "Satış (olgu)",
+          "alt": [
+            {
+              "ad": "Tarih (boyut): yıl, ay, hafta, iş günü",
+              "alt": []
+            },
+            {
+              "ad": "Ürün (boyut): kategori, marka",
+              "alt": []
+            },
+            {
+              "ad": "Depo (boyut): bölge, şehir",
+              "alt": []
+            },
+            {
+              "ad": "Müşteri (boyut): segment",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "olgu olay",
+        "boyut tarif",
+        "bire çok",
+        "tarih tablosu"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Olgu (fact) tablosu olayları tutar:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Yıldız şema: olgu ve boyut tabloları"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-03",
+      "tur": "yaz",
+      "soru": "Ölçü mü, hesaplanmış sütun mu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesaplanmış sütun her satır için bir kez hesaplanır ve modelde saklanır (yer kaplar). Ölçü saklanmaz; görselin o anki süzgecine göre her seferinde hesaplanır. Toplam, oran, yüzde, yıl karşılaştırması gibi her şey ölçü olarak yazılır.",
+      "ozet": {
+        "konu": "Ölçü mü, hesaplanmış sütun mu?",
+        "arka": "**Ne işe yarar:** Hesaplanmış sütun her satır için bir kez hesaplanır ve modelde saklanır (yer kaplar). Ölçü saklanmaz; görselin o anki süzgecine göre her seferinde hesaplanır. Toplam, oran, yüzde, yıl karşılaştırması gibi her şey ölçü olarak yazılır.\n\n**Nasıl:** ```dax\n-- Ölçü\nToplam Satış = SUM ( Satis[Tutar] )\nGeçen Yıl = CALCULATE ( [Toplam Satış], SAMEPERIODLASTYEAR ( 'Tarih'[Tarih] ) )\nBüyüme % = DIVIDE ( [Toplam Satış] - [Geçen Yıl], [Geçen Yıl] )\n-- Hesaplanmış sütun (satır başına)\nSatis[Marj] = Satis[Tutar] - Satis[Maliyet]\n```",
+        "nerede": "",
+        "ne": "Hesaplanmış sütun her satır için bir kez hesaplanır ve modelde saklanır (yer kaplar). Ölçü saklanmaz; görselin o anki süzgecine göre her seferinde hesaplanır. Toplam, oran, yüzde, yıl karşılaştırması gibi her şey ölçü olarak yazılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```dax\n-- Ölçü\nToplam Satış = SUM ( Satis[Tutar] )\nGeçen Yıl = CALCULATE ( [Toplam Satış], SAMEPERIODLASTYEAR ( 'Tarih'[Tarih] ) )\nBüyüme % = DIVIDE ( [Toplam Satış] - [Geçen Yıl], [Geçen Yıl] )\n-- Hesaplanmış sütun (satır başına)\nSatis[Marj] = Satis[Tutar] - Satis[Maliyet]\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Ölçü",
+            "maddeler": [
+              "süzgece göre anlık",
+              "yer kaplamaz",
+              "toplam ve oran"
+            ]
+          },
+          {
+            "baslik": "Hesaplanmış sütun",
+            "maddeler": [
+              "satır başına bir kez",
+              "yer kaplar",
+              "süzgeç ya da dilim olarak kullanılacaksa"
+            ]
+          },
+          {
+            "baslik": "Power Query sütunu",
+            "maddeler": [
+              "kaynağa yakın",
+              "tercih edilen yer, mümkünse sütunu burada yap"
+            ]
+          }
+        ]
+      },
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "ölçü anlık",
+        "sütun saklanır",
+        "DIVIDE",
+        "önce Power Query"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Hesaplanmış sütun her satır için bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Ölçü mü, hesaplanmış sütun mu?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-03n",
+      "tur": "yaz",
+      "soru": "Ölçü mü, hesaplanmış sütun mu?: adım adım nasıl yaparsın?",
+      "cevap": "```dax\n-- Ölçü\nToplam Satış = SUM ( Satis[Tutar] )\nGeçen Yıl = CALCULATE ( [Toplam Satış], SAMEPERIODLASTYEAR ( 'Tarih'[Tarih] ) )\nBüyüme % = DIVIDE ( [Toplam Satış] - [Geçen Yıl], [Geçen Yıl] )\n-- Hesaplanmış sütun (satır başına)\nSatis[Marj] = Satis[Tutar] - Satis[Maliyet]\n```",
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "ölçü anlık",
+        "sütun saklanır",
+        "DIVIDE",
+        "önce Power Query"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Hesaplanmış sütun her satır için bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Ölçü mü, hesaplanmış sütun mu?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-04",
+      "tur": "yaz",
+      "soru": "Süzgeç bağlamı (filter context): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "DAX'ı anlamanın anahtarı: aynı ölçü bir tabloda her hücrede farklı sonuç verir, çünkü her hücrenin kendi süzgeçleri vardır (satırdaki ay, sütundaki depo, sayfadaki dilimleyici). CALCULATE bu süzgeçleri değiştirmenin yoludur.",
+      "ozet": {
+        "konu": "Süzgeç bağlamı (filter context)",
+        "arka": "**Ne işe yarar:** DAX'ı anlamanın anahtarı: aynı ölçü bir tabloda her hücrede farklı sonuç verir, çünkü her hücrenin kendi süzgeçleri vardır (satırdaki ay, sütundaki depo, sayfadaki dilimleyici). CALCULATE bu süzgeçleri değiştirmenin yoludur.",
+        "nerede": "",
+        "ne": "DAX'ı anlamanın anahtarı: aynı ölçü bir tabloda her hücrede farklı sonuç verir, çünkü her hücrenin kendi süzgeçleri vardır (satırdaki ay, sütundaki depo, sayfadaki dilimleyici). CALCULATE bu süzgeçleri değiştirmenin yoludur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "her hücrenin süzgeci",
+        "CALCULATE değiştirir",
+        "ALL kaldırır"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "DAX'ı anlamanın anahtarı: aynı ölçü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Süzgeç bağlamı (filter context)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-04s",
+      "tur": "senaryo",
+      "soru": "\"Toplam Satış\" her satırda doğru ama \"Tüm depolar içindeki pay %\" ölçüsü hep %100 çıkıyor. Neden?",
+      "cevap": "Payda da aynı depo süzgeciyle hesaplanıyor. Payda `CALCULATE([Toplam Satış], ALL(Depo))` olmalı: depo süzgecini kaldırır.",
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "her hücrenin süzgeci",
+        "CALCULATE değiştirir",
+        "ALL kaldırır"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "DAX'ı anlamanın anahtarı: aynı ölçü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Süzgeç bağlamı (filter context)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-05",
+      "tur": "yaz",
+      "soru": "Desktop, Service ve yenileme: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Power BI Desktop raporun yapıldığı ücretsiz Windows programıdır. Power BI Service (app.powerbi.com) yayın ve paylaşım yeridir; paylaşmak için genelde Pro ya da Premium lisans gerekir. Şirket içindeki bir kaynağa (SQL Server, ağ klasörü) Service'in ulaşması için veri ağ geçidi (gateway) kurulur; zamanlanmış yenileme onun üzerinden çalışır.",
+      "ozet": {
+        "konu": "Desktop, Service ve yenileme",
+        "arka": "**Ne işe yarar:** Power BI Desktop raporun yapıldığı ücretsiz Windows programıdır. Power BI Service (app.powerbi.com) yayın ve paylaşım yeridir; paylaşmak için genelde Pro ya da Premium lisans gerekir. Şirket içindeki bir kaynağa (SQL Server, ağ klasörü) Service'in ulaşması için veri ağ geçidi (gateway) kurulur; zamanlanmış yenileme onun üzerinden çalışır.",
+        "nerede": "",
+        "ne": "Power BI Desktop raporun yapıldığı ücretsiz Windows programıdır. Power BI Service (app.powerbi.com) yayın ve paylaşım yeridir; paylaşmak için genelde Pro ya da Premium lisans gerekir. Şirket içindeki bir kaynağa (SQL Server, ağ klasörü) Service'in ulaşması için veri ağ geçidi (gateway) kurulur; zamanlanmış yenileme onun üzerinden çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Desktop'ta rapor",
+          "Yayımla",
+          "Service'te çalışma alanı",
+          "anlam modeli (semantic model) ve rapor",
+          "ağ geçidi ile zamanlanmış yenileme",
+          "uygulama (app) ya da paylaşımla kullanıcılara"
+        ]
+      },
+      "unite": "powerbi",
+      "bolum": "Sıfırdan: Power BI'ın mantığı",
+      "anahtar": [
+        "Desktop yapım",
+        "Service paylaşım",
+        "Pro lisans",
+        "gateway",
+        "semantic model"
+      ],
+      "ipuclari": [
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI dosyaları › Sıfırdan: Power BI'ın mantığı",
+        "Power BI Desktop raporun yapıldığı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Desktop, Service ve yenileme"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-06",
       "tur": "yaz",
       "soru": "PBIX: ne işe yarar, ne zaman kullanılır?",
       "cevap": "ZIP dosyası. İçinde `DataModel` (veriyle birlikte Xpress9 ile sıkıştırılmış ikili model) ve `Report/Layout` (rapor) var. Senin projelerinde: Measure Sieve PBIX'in modelini tarayıcıda açıyor (Xpress9 → ABF → metadata.sqlitedb) ama veri satırlarını okumuyor ve PBIX'e hiç yazmıyor.",
@@ -4729,7 +5988,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-02",
+      "id": "kg-powerbi-07",
       "tur": "yaz",
       "soru": "PBIT (şablon): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Verisiz PBIX. Model `DataModelSchema` adlı JSON'da (TMSL biçimi); parametre değerleri bilerek boşaltılır. Senin projelerinde: Measure Sieve temizlenmiş kopyayı PBIT için üretiyor; dosyayı aynı kodlamayla (UTF-16) geri yazıyor ve `SecurityBindings` dosyasını çıkarıyor.",
@@ -4771,7 +6030,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-03",
+      "id": "kg-powerbi-08",
       "tur": "yaz",
       "soru": "PBIP (proje klasörü): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Raporu tek dosya yerine klasör olarak kaydeder: `X.SemanticModel/` (model) ve `X.Report/` (rapor). `definition.pbir` raporun hangi modele bağlı olduğunu yazar. Git ile sürümlemeye uygun. Senin projelerinde: Kesit Power BI'ın Desktop çalışma paketi (Anadolu Market) PBIP; Measure Sieve temizlenmiş kopyayı PBIP için de üretiyor. Tarayıcıda klasör seçilmeden tek tek dosya seçilirse rapor-model eşleşmesi kurulamıyor; araç bunu uyarıyla söylüyor.",
@@ -4813,7 +6072,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-04",
+      "id": "kg-powerbi-09",
       "tur": "yaz",
       "soru": "TMSL, TMDL ve PBIR: ne işe yarar, ne zaman kullanılır?",
       "cevap": "TMSL modeli tek büyük JSON'da (`model.bim`) yazar. TMDL modeli girintili metin dosyalarına böler, her tablo bir dosya; açıklamalar nesnenin üstündeki `///` satırlarıdır. PBIR raporun yeni biçimi: her sayfa ve görsel ayrı `visual.json`. Senin projelerinde: Measure Sieve beşini de okuyor; aynı rapor PBIX, PBIT, PBIP-TMSL, PBIP-TMDL ve PBIR'da bayt bayt aynı M kodunu verdi.",
@@ -4855,7 +6114,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-05",
+      "id": "kg-powerbi-10",
       "tur": "yaz",
       "soru": "Yerel Analysis Services motoru ve portu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Desktop her açılışta bilgisayarda küçük bir Analysis Services sunucusu (msmdsrv) başlatır ve rastgele bir port seçer. Dış araçlar (DAX Studio, Tabular Editor, Measure Sieve) bu porta `localhost:<port>` ile bağlanır. Senin projelerinde: Measure Sieve portu bu dosyadan buluyor; Store sürümünde kök klasör farklı.",
@@ -4904,7 +6163,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-05s",
+      "id": "kg-powerbi-10s",
       "tur": "senaryo",
       "soru": "Measure Sieve \"Desktop bulunamadı\" diyor ama Desktop açık. Neye bakarsın?",
       "cevap": "Dosyanın Desktop'ta gerçekten açık olduğuna (model yüklenmeden port dosyası oluşmaz) ve Store sürümü kullanıyorsan onun klasörünün aranıp aranmadığına; msmdsrv.port.txt'yi elle bulup portu görebilirsin.",
@@ -4929,7 +6188,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-06",
+      "id": "kg-powerbi-11",
       "tur": "yaz",
       "soru": "ADOMD ve TOM: ne işe yarar, ne zaman kullanılır?",
       "cevap": "ADOMD sorgu çalıştırıp sonuç okur. TOM (Tabular Object Model) modelin nesnelerini (tablo, measure, ilişki) okur ve değiştirir. Senin projelerinde: `desktop.ps1` ADOMD ile yalnız `EVALUATE` gönderir, modele dokunmaz. `desktop-tom.ps1` yalnız otomatik testte bellekteki modelden measure siler ve kaydetmez.",
@@ -4971,7 +6230,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-07",
+      "id": "kg-powerbi-12",
       "tur": "yaz",
       "soru": "DAX sorgusu: EVALUATE, SUMMARIZECOLUMNS, TOPN: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Measure formülü değil, tablo döndüren sorgu. `EVALUATE` ile başlar. `SUMMARIZECOLUMNS` sütunlara göre gruplayıp measure hesaplar; `TOPN(500, ...)` en fazla 500 satır alır; `ROW(\"v\", [Measure])` tek değer. Senin projelerinde: Measure Sieve sayısal doğrulamada her görsel için `EVALUATE TOPN(500, SUMMARIZECOLUMNS(...)) ORDER BY ...` kurup temizlikten önce ve sonra karşılaştırıyor. Kesit Power BI'da INFO.VIEW.MEASURES gibi INFO işlevleri de denendi.",
@@ -5013,7 +6272,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-08",
+      "id": "kg-powerbi-13",
       "tur": "yaz",
       "soru": "Tabular Editor ve dış araçlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Desktop'a bağlanıp modeli toplu düzenleyen araç. C# betiğiyle çok sayıda measure'ı tek seferde silebilir ya da değiştirebilir. Haziran 2025'ten beri Desktop dış araçların tablo ve sütun silmesine de izin veriyor. Senin projelerinde: Measure Sieve PBIX'e yazmadığı için silme betiğini Tabular Editor C# betiği olarak veriyor; veri sütunları için Power Query'de `Table.RemoveColumns` adımı.",
@@ -5055,7 +6314,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-09",
+      "id": "kg-powerbi-14",
       "tur": "yaz",
       "soru": "Power Query (M) ve kaynaklar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Verinin nereden geldiğini ve nasıl dönüştürüldüğünü yazan M dili. Her adım bir öncekini okur; parametreler (`Sunucu` gibi) sorgulardan ayrı tutulur. Senin projelerinde: Measure Sieve Belgele modu M kodunu çalıştırmadan metin olarak okuyup 25 bağlayıcı kalıbıyla kaynağı buluyor (Excel, CSV, SQL, SharePoint, web, klasör). 25 gerçek PBIX'te 258 sorgunun 253'ünün kaynağı bulundu.",
@@ -5097,7 +6356,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-10",
+      "id": "kg-powerbi-15",
       "tur": "yaz",
       "soru": "Gizli sayfa, araç ipucu, yer imi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gizli sayfa ya detay/araç ipucu sayfasıdır ya da unutulmuş taslaktır. Yer imi bir görünüm durumunu kaydeder. Senin projelerinde: Measure Sieve araç ipucu ve detay sayfalarını tanıyıp \"kullanılıyor\" sayıyor; yalnız gizli sayfada ya da yer iminde geçen öğeyi \"Kontrol et\" diye işaretliyor, kararı kullanıcıya bırakıyor.",
@@ -5139,7 +6398,7 @@
       ]
     },
     {
-      "id": "kg-powerbi-11",
+      "id": "kg-powerbi-16",
       "tur": "yaz",
       "soru": "Güvenlik rolleri (RLS, OLS): ne işe yarar, ne zaman kullanılır?",
       "cevap": "RLS satırları kullanıcıya göre süzer, OLS tablo ya da sütunu gizler. Rol üyeleri dosyada değil Power BI Service'te atanır. Senin projelerinde: Measure Sieve 1.3.0 rol denetimi dört durumu bildiriyor: boş rol, her zaman doğru filtre, ilişkisiz tabloya filtre, Read dışı izin. Etkisiz rol paylaşımda sessiz veri sızıntısı demek.",

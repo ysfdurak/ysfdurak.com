@@ -2,6 +2,62 @@
 
 Veritabanı, uygulamanın hafızası: kayıtları tablolarda tutar, aranmasını, birleştirilmesini ve aynı anda değiştirilmesini güvenli hâle getirir. Seçim soruları: veri ne kadar, kaç kişi aynı anda yazıyor, nerede duracak, nasıl yedeklenecek. Projelerinde üç motor var: SQLite (dosya), PostgreSQL (sunucu), Cloudflare D1 (bulutta SQLite).
 
+## Sıfırdan: veriyi saklamak ve sorgulamak
+
+### Neden dosya değil de veritabanı?
+**Ne işe yarar:** Veriyi bir JSON ya da Excel dosyasında da tutabilirsin; ama aynı anda iki kişi yazınca biri diğerinin değişikliğini siler, dosya büyüdükçe arama yavaşlar, yarıda kalan yazma dosyayı bozar. Veritabanı bu üç sorunu çözer: eş zamanlı erişim, hızlı arama (indeks) ve ya hep ya hiç yazma (işlem).
+**Karşılaştırma:** Dosya (JSON, CSV): basit; tek kullanıcı; küçük veri; ayar ve dışa aktarım için
+SQLite: tek dosyada gerçek veritabanı; kurulum yok; tek sunucu
+PostgreSQL: ayrı sunucu süreci; çok bağlantı; büyük veri ve çok proje
+**Anahtar:** eş zamanlı yazma, indeksle arama, ya hep ya hiç
+
+### SQL'in dört temel cümlesi
+**Ne işe yarar:** SQL (Structured Query Language) ilişkisel veritabanlarının ortak dilidir; SQLite, PostgreSQL ve SQL Server'da neredeyse aynıdır.
+**Nasıl:**
+```sql
+SELECT ad, puan FROM oneri WHERE durum = 'acik' ORDER BY puan DESC LIMIT 10;
+INSERT INTO oneri (ad, durum) VALUES ('Raf etiketi', 'acik');
+UPDATE oneri SET durum = 'kapali' WHERE id = 42;
+DELETE FROM oneri WHERE id = 42;
+```
+**Dikkat:** `WHERE` olmadan yazılan `UPDATE` ya da `DELETE` bütün tabloyu değiştirir. Önce aynı WHERE ile `SELECT` çalıştırıp kaç satır etkileneceğine bak.
+**Anahtar:** SELECT okur, INSERT ekler, UPDATE değiştirir, DELETE siler, WHERE şart
+
+### Gruplama ve birleştirme: GROUP BY ve JOIN
+**Ne işe yarar:** GROUP BY satırları gruplayıp sayar ya da toplar ("bölüm başına öneri sayısı"). JOIN iki tabloyu ortak sütunla birleştirir ("öneriyi sahibinin adıyla göster").
+**Nasıl:**
+```sql
+SELECT bolum, COUNT(*) AS adet, AVG(puan) AS ort
+FROM oneri GROUP BY bolum HAVING COUNT(*) > 5;
+
+SELECT o.baslik, k.ad
+FROM oneri o JOIN kullanici k ON k.id = o.sahip_id;      -- eşleşenler
+SELECT k.ad, o.baslik
+FROM kullanici k LEFT JOIN oneri o ON o.sahip_id = k.id; -- önerisi olmayanlar da
+```
+**Karşılaştırma:** INNER JOIN: iki tarafta da eşleşenler
+LEFT JOIN: soldakilerin hepsi; sağda yoksa boş (NULL)
+WHERE: gruplamadan önce satırları süzer
+HAVING: gruplamadan sonra grupları süzer
+**Anahtar:** GROUP BY topla, JOIN birleştir, LEFT JOIN eksikleri de, HAVING grup süzgeci
+
+### İlişki türleri ve yabancı anahtar
+**Ne işe yarar:** Tablolar birbirine yabancı anahtarla (foreign key) bağlanır: `oneri.sahip_id` → `kullanici.id`. Veritabanı, var olmayan bir kullanıcıya öneri yazılmasını engeller.
+**Karşılaştırma:** Bire çok: bir kullanıcının çok önerisi; çoktaki tabloya sahip_id
+Çoka çok: öneri ve etiket; araya bağlantı tablosu (oneri_etiket)
+Bire bir: kullanıcı ve profil; nadiren ayrı tablo
+**Anahtar:** yabancı anahtar, bire çok, çoka çok ara tablo
+
+### Normalleştirme: veriyi bir kez yaz
+**Ne işe yarar:** Aynı bilgi iki yerde tutulursa biri güncellenip diğeri unutulur. Normalleştirme her bilgiyi tek yerde tutar ve diğer yerlerden numarasıyla gösterir (bölüm adı her öneride değil, bölüm tablosunda).
+**Dikkat:** Raporlamada (Power BI) bilerek tersine gidilir: okumayı hızlandırmak için yıldız şemada boyut tabloları düzleştirilir. İşlem veritabanı normal, rapor modeli yıldız.
+**Anahtar:** tek yerde tut, tekrar = tutarsızlık, rapor modeli yıldız şema
+
+### NULL ve veri tipleri
+**Ne işe yarar:** NULL "bilinmiyor ya da yok" demektir; 0 ya da boş metin değildir. `puan = NULL` hiçbir zaman doğru olmaz; `puan IS NULL` yazılır. Her sütunun tipi vardır (sayı, metin, tarih, mantıksal); doğru tip yanlış veriyi baştan engeller.
+**Senaryo:** `SELECT COUNT(*) FROM oneri WHERE puan <> 5` neden puanı boş olanları saymıyor? → NULL ile karşılaştırma bilinmeyen döner, WHERE onları eler. `OR puan IS NULL` eklenmeli.
+**Anahtar:** NULL bilinmeyen, IS NULL, tip yanlış veriyi engeller
+
 ## Temeller
 
 ### Tablo, satır, sütun, birincil anahtar

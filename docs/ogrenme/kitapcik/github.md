@@ -4,6 +4,56 @@ GitHub senin projelerinde dört iş görüyor: **kodun evi** (depo, dal, PR), **
 
 Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, henüz hiç kullanmadıklarımız da. Bir deponun üstünde sekmeler sırayla: Code, Issues, Pull requests, Actions, Projects, Security, Insights, Settings. Hesap ayarları sağ üstteki profil resminden açılır.
 
+## Sıfırdan: Git ve GitHub ne işe yarar?
+
+### Sürüm kontrolü: neden gerekir?
+**Ne işe yarar:** "rapor_son.xlsx", "rapor_son_GERCEK.xlsx" sorununu çözer. Sürüm kontrolü her değişikliği kim, ne zaman, neden yaptı diye kaydeder; istediğin ana geri dönersin, iki kişi aynı dosyada çalışıp sonra birleştirebilir. **Git** bunu yapan programdır ve senin bilgisayarında çalışır. **GitHub** Git depolarını internette barındıran, üstüne iş birliği araçları (PR, Issues, Actions) ekleyen sitedir.
+**Karşılaştırma:** Git: program; bilgisayarında; çevrimdışı çalışır; geçmişi tutar
+GitHub: site; depoların uzak kopyası; PR, Issues, Actions, Pages
+Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar farklı
+**Anahtar:** geçmiş ve geri dönüş, Git program, GitHub site, iş birliği
+
+### Temel kelimeler
+**Ne işe yarar:** GitHub ekranlarında sürekli geçen kelimeler; bunları bilince menüler anlam kazanır.
+**Ağaç:** Depo (repository)
+- Commit: bir değişiklik paketi, açıklaması ve benzersiz numarası (SHA) var
+- Dal (branch): ana çizgiden ayrılan çalışma kolu; main ana dal
+- Uzak (remote): deponun GitHub'daki kopyası, adı genelde origin
+- Pull request (PR): "dalımdaki değişiklikleri main'e almak istiyorum" isteği
+- Merge: dalı ana dala katmak
+- Issue: yapılacak iş, hata ya da fikir kaydı
+- Fork: başkasının deposunun kendi hesabındaki kopyası
+- Release ve tag: belli bir commit'e verilen sürüm adı (v1.2.0)
+**Anahtar:** commit paket, branch kol, PR istek, merge birleştir, fork kopya
+
+### GitHub akışı (GitHub flow)
+**Ne işe yarar:** Neredeyse bütün ekiplerin ve senin projelerinin kullandığı çalışma biçimi: main her zaman çalışır durumdadır; her iş ayrı dalda yapılır ve PR ile içeri alınır.
+**Akış:** main'den dal aç → değişiklik yap ve commit et → dalı GitHub'a gönder (push) → PR aç → otomatik testler (Actions) çalışır → gözden geçirme → testler yeşilse birleştir (merge) → dal silinir → main yayına çıkar
+**Senin projelerinde:** Her değişiklik bu yoldan geçiyor; testler kırmızıysa birleştirme yapılmıyor. Birleştirme "squash" ile: daldaki küçük commit'ler main'de tek commit olur.
+**Anahtar:** main hep çalışır, iş başına dal, PR, test yeşil, squash
+
+### Herkese açık mı, özel mi?
+**Ne işe yarar:** Public depoyu herkes görür ve kopyalayabilir (lisans neye izin veriyorsa); private depoyu yalnız davet ettiklerin. Public depoda gizli bilgi (parola, anahtar, kişisel veri) hiç olmamalı; geçmişteki eski bir commit'te bile kalırsa okunabilir.
+**Dikkat:** Bir sırrı yanlışlıkla gönderdiysen silip yeni commit atmak yetmez: önce sırrı iptal edip yenisini üret, sonra geçmişi temizle. GitHub'ın secret scanning özelliği bilinen anahtar türlerini yakalar.
+**Senin projelerinde:** Portföy depoları public ve PolyForm Shield lisanslı: okumak, kurum içinde kullanmak serbest; satmak izne bağlı.
+**Anahtar:** public herkes görür, private davetli, sır geçmişte kalır, önce iptal
+
+### Markdown: GitHub'ın yazı dili
+**Ne işe yarar:** README, Issue, PR açıklaması ve yorumlar Markdown ile yazılır: düz metin, birkaç işaretle biçimlenir.
+**Nasıl:**
+```markdown
+# Başlık        ## Alt başlık
+**kalın**  *eğik*  `kod`
+- madde
+1. numaralı
+[bağlantı](https://ysfdurak.com)
+![görsel](ekran.png)
+- [ ] yapılacak kutusu
+> alıntı
+#12 → 12 numaralı Issue/PR'a bağlantı
+```
+**Anahtar:** README, # başlık, ** kalın, ` kod, #12 bağlantı
+
 ## Code sekmesi
 
 ### Code: dosyalar, dallar, README

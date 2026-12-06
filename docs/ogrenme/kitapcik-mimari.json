@@ -45,6 +45,328 @@
     {
       "id": "km-mimari-01",
       "tur": "yaz",
+      "soru": "İstemci ve sunucu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Web'deki her şey iki taraf arasında konuşmadır. İstemci (tarayıcı, telefon uygulaması, curl) ister; sunucu cevap verir. İstemci kullanıcının cihazında çalışır ve ona güvenilmez (kullanıcı değiştirebilir); sunucu senin kontrolündedir ve son sözü o söyler. Dikkat: Doğrulama istemcide yapılırsa kullanıcıya hızlı geri bildirim olur, ama güvenlik için sunucuda mutlaka tekrar yapılır. \"Düğme gizli\" yetki değildir.",
+      "ozet": {
+        "konu": "İstemci ve sunucu",
+        "arka": "**Ne işe yarar:** Web'deki her şey iki taraf arasında konuşmadır. İstemci (tarayıcı, telefon uygulaması, curl) ister; sunucu cevap verir. İstemci kullanıcının cihazında çalışır ve ona güvenilmez (kullanıcı değiştirebilir); sunucu senin kontrolündedir ve son sözü o söyler.\n\n**Dikkat:** Doğrulama istemcide yapılırsa kullanıcıya hızlı geri bildirim olur, ama güvenlik için sunucuda mutlaka tekrar yapılır. \"Düğme gizli\" yetki değildir.",
+        "nerede": "",
+        "ne": "Web'deki her şey iki taraf arasında konuşmadır. İstemci (tarayıcı, telefon uygulaması, curl) ister; sunucu cevap verir. İstemci kullanıcının cihazında çalışır ve ona güvenilmez (kullanıcı değiştirebilir); sunucu senin kontrolündedir ve son sözü o söyler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Doğrulama istemcide yapılırsa kullanıcıya hızlı geri bildirim olur, ama güvenlik için sunucuda mutlaka tekrar yapılır. \"Düğme gizli\" yetki değildir.",
+        "akis": [
+          "Kullanıcı düğmeye basar",
+          "istemci isteği hazırlar",
+          "ağ üzerinden sunucuya gider",
+          "sunucu yetkiyi ve veriyi denetler",
+          "veritabanına yazar ya da okur",
+          "cevabı döner",
+          "istemci ekranı günceller"
+        ]
+      },
+      "unite": "mimari",
+      "bolum": "Sıfırdan: bir web uygulaması nasıl çalışır?",
+      "anahtar": [
+        "istemci ister",
+        "sunucu karar verir",
+        "istemciye güvenme",
+        "iki yerde doğrula"
+      ],
+      "ipuclari": [
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Web'deki her şey iki taraf arasında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### İstemci ve sunucu"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-02",
+      "tur": "yaz",
+      "soru": "Tarayıcının üç dili: HTML, CSS, JavaScript: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "HTML sayfanın iskeletidir (başlık, paragraf, düğme, form). CSS görünüşüdür (renk, yazı, yerleşim, telefon uyumu). JavaScript davranışıdır (tıklanınca ne olsun, sunucudan veri çek, ekranı değiştir). Bütün web arayüzleri, hangi çatıyla yazılırsa yazılsın, sonunda bu üçüne dönüşür. Senin projelerinde: Statik projelerin çoğu tek bir HTML dosyası ve çatı kullanmayan JavaScript; Ünite Atölyesi de böyle.",
+      "ozet": {
+        "konu": "Tarayıcının üç dili: HTML, CSS, JavaScript",
+        "arka": "**Ne işe yarar:** HTML sayfanın iskeletidir (başlık, paragraf, düğme, form). CSS görünüşüdür (renk, yazı, yerleşim, telefon uyumu). JavaScript davranışıdır (tıklanınca ne olsun, sunucudan veri çek, ekranı değiştir). Bütün web arayüzleri, hangi çatıyla yazılırsa yazılsın, sonunda bu üçüne dönüşür.\n\n**Senin projelerinde:** Statik projelerin çoğu tek bir HTML dosyası ve çatı kullanmayan JavaScript; Ünite Atölyesi de böyle.",
+        "nerede": "",
+        "ne": "HTML sayfanın iskeletidir (başlık, paragraf, düğme, form). CSS görünüşüdür (renk, yazı, yerleşim, telefon uyumu). JavaScript davranışıdır (tıklanınca ne olsun, sunucudan veri çek, ekranı değiştir). Bütün web arayüzleri, hangi çatıyla yazılırsa yazılsın, sonunda bu üçüne dönüşür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Statik projelerin çoğu tek bir HTML dosyası ve çatı kullanmayan JavaScript; Ünite Atölyesi de böyle.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "HTML",
+            "maddeler": [
+              "ne var",
+              "yapı ve anlam",
+              "erişilebilirliğin temeli"
+            ]
+          },
+          {
+            "baslik": "CSS",
+            "maddeler": [
+              "nasıl görünür",
+              "tasarım",
+              "duyarlı yerleşim"
+            ]
+          },
+          {
+            "baslik": "JavaScript",
+            "maddeler": [
+              "ne yapar",
+              "etkileşim",
+              "sunucuyla konuşma"
+            ]
+          }
+        ]
+      },
+      "unite": "mimari",
+      "bolum": "Sıfırdan: bir web uygulaması nasıl çalışır?",
+      "anahtar": [
+        "HTML iskelet",
+        "CSS görünüş",
+        "JS davranış"
+      ],
+      "ipuclari": [
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "HTML sayfanın iskeletidir (başlık,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Tarayıcının üç dili: HTML, CSS, JavaScript"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-03",
+      "tur": "yaz",
+      "soru": "Sayfa nerede oluşur? Sunucuda mı, tarayıcıda mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucuda oluşturma (server-side rendering): sunucu HTML'i hazır gönderir; ilk açılış hızlı, arama motoru dostu. Tarayıcıda oluşturma (single page application): sunucu boş bir kabuk ve JavaScript gönderir, sayfa tarayıcıda kurulur, sonra yalnız veri (JSON) gidip gelir; uygulama hissi verir. Statik: HTML önceden üretilmiş dosyadır, sunucu hiç hesap yapmaz.",
+      "ozet": {
+        "konu": "Sayfa nerede oluşur? Sunucuda mı, tarayıcıda mı?",
+        "arka": "**Ne işe yarar:** Sunucuda oluşturma (server-side rendering): sunucu HTML'i hazır gönderir; ilk açılış hızlı, arama motoru dostu. Tarayıcıda oluşturma (single page application): sunucu boş bir kabuk ve JavaScript gönderir, sayfa tarayıcıda kurulur, sonra yalnız veri (JSON) gidip gelir; uygulama hissi verir. Statik: HTML önceden üretilmiş dosyadır, sunucu hiç hesap yapmaz.",
+        "nerede": "",
+        "ne": "Sunucuda oluşturma (server-side rendering): sunucu HTML'i hazır gönderir; ilk açılış hızlı, arama motoru dostu. Tarayıcıda oluşturma (single page application): sunucu boş bir kabuk ve JavaScript gönderir, sayfa tarayıcıda kurulur, sonra yalnız veri (JSON) gidip gelir; uygulama hissi verir. Statik: HTML önceden üretilmiş dosyadır, sunucu hiç hesap yapmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Statik",
+            "maddeler": [
+              "en hızlı ve ucuz",
+              "içerik derlemede sabitlenir",
+              "ysfdurak.com sayfaları"
+            ]
+          },
+          {
+            "baslik": "Sunucuda oluşturma",
+            "maddeler": [
+              "dinamik veri ve ilk açılış hızı",
+              "sunucu iş yapar",
+              "kişiye özel paneller"
+            ]
+          },
+          {
+            "baslik": "Tarayıcıda (SPA)",
+            "maddeler": [
+              "akıcı etkileşim",
+              "ilk yük ağır",
+              "çevrimdışıya uygun"
+            ]
+          }
+        ]
+      },
+      "unite": "mimari",
+      "bolum": "Sıfırdan: bir web uygulaması nasıl çalışır?",
+      "anahtar": [
+        "statik hazır dosya",
+        "SSR sunucuda HTML",
+        "SPA tarayıcıda"
+      ],
+      "ipuclari": [
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Sunucuda oluşturma (server-side…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Sayfa nerede oluşur? Sunucuda mı, tarayıcıda mı?"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-04",
+      "tur": "yaz",
+      "soru": "Durum (state) nerede tutulur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uygulamanın hatırladığı her şey durumdur: giriş yapan kim, sepette ne var, hangi sekme açık. Nereye konduğu davranışı belirler: tarayıcıda tutulan durum o cihazda kalır, temizlenince gider; sunucuda (veritabanında) tutulan her cihazdan görülür ve kalıcıdır.",
+      "ozet": {
+        "konu": "Durum (state) nerede tutulur?",
+        "arka": "**Ne işe yarar:** Uygulamanın hatırladığı her şey durumdur: giriş yapan kim, sepette ne var, hangi sekme açık. Nereye konduğu davranışı belirler: tarayıcıda tutulan durum o cihazda kalır, temizlenince gider; sunucuda (veritabanında) tutulan her cihazdan görülür ve kalıcıdır.",
+        "nerede": "",
+        "ne": "Uygulamanın hatırladığı her şey durumdur: giriş yapan kim, sepette ne var, hangi sekme açık. Nereye konduğu davranışı belirler: tarayıcıda tutulan durum o cihazda kalır, temizlenince gider; sunucuda (veritabanında) tutulan her cihazdan görülür ve kalıcıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Değişken (bellek)",
+            "maddeler": [
+              "sayfa yenilenince gider",
+              "ekran durumu"
+            ]
+          },
+          {
+            "baslik": "localStorage",
+            "maddeler": [
+              "aynı tarayıcıda kalır",
+              "tek kişi",
+              "ayar ve taslak"
+            ]
+          },
+          {
+            "baslik": "Çerez",
+            "maddeler": [
+              "her istekle sunucuya gider",
+              "oturum"
+            ]
+          },
+          {
+            "baslik": "Veritabanı",
+            "maddeler": [
+              "kalıcı ve ortak",
+              "asıl veri"
+            ]
+          }
+        ]
+      },
+      "unite": "mimari",
+      "bolum": "Sıfırdan: bir web uygulaması nasıl çalışır?",
+      "anahtar": [
+        "bellek geçici",
+        "localStorage cihazda",
+        "veritabanı ortak ve kalıcı"
+      ],
+      "ipuclari": [
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulamanın hatırladığı her şey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Durum (state) nerede tutulur?"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-05",
+      "tur": "yaz",
+      "soru": "Eş zamansız (asenkron) iş: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ağdan cevap beklemek uzun sürer; program o sırada donmasın diye istek gönderilir ve cevap gelince devam edilir (`async`/`await`, Promise). Sunucuda da uzun işler (e-posta gönderme, rapor üretme) isteği bekletmeden arka plana, kuyruğa atılır.",
+      "ozet": {
+        "konu": "Eş zamansız (asenkron) iş",
+        "arka": "**Ne işe yarar:** Ağdan cevap beklemek uzun sürer; program o sırada donmasın diye istek gönderilir ve cevap gelince devam edilir (`async`/`await`, Promise). Sunucuda da uzun işler (e-posta gönderme, rapor üretme) isteği bekletmeden arka plana, kuyruğa atılır.\n\n**Nasıl:** ```js\nconst cevap = await fetch('/api/oneriler');   // beklerken arayüz donmaz\nconst veri = await cevap.json();\n```",
+        "nerede": "",
+        "ne": "Ağdan cevap beklemek uzun sürer; program o sırada donmasın diye istek gönderilir ve cevap gelince devam edilir (`async`/`await`, Promise). Sunucuda da uzun işler (e-posta gönderme, rapor üretme) isteği bekletmeden arka plana, kuyruğa atılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```js\nconst cevap = await fetch('/api/oneriler');   // beklerken arayüz donmaz\nconst veri = await cevap.json();\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "mimari",
+      "bolum": "Sıfırdan: bir web uygulaması nasıl çalışır?",
+      "anahtar": [
+        "await",
+        "arayüz donmaz",
+        "uzun iş kuyruğa"
+      ],
+      "ipuclari": [
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Ağdan cevap beklemek uzun sürer;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Eş zamansız (asenkron) iş"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-05n",
+      "tur": "yaz",
+      "soru": "Eş zamansız (asenkron) iş: adım adım nasıl yaparsın?",
+      "cevap": "```js\nconst cevap = await fetch('/api/oneriler');   // beklerken arayüz donmaz\nconst veri = await cevap.json();\n```",
+      "unite": "mimari",
+      "bolum": "Sıfırdan: bir web uygulaması nasıl çalışır?",
+      "anahtar": [
+        "await",
+        "arayüz donmaz",
+        "uzun iş kuyruğa"
+      ],
+      "ipuclari": [
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Uygulama mimarisi › Sıfırdan: bir web uygulaması nasıl çalışır?",
+        "Ağdan cevap beklemek uzun sürer;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Eş zamansız (asenkron) iş"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-06",
+      "tur": "yaz",
       "soru": "Statik site: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu yalnız dosya (HTML, JS, CSS) gönderir; bütün hesap ziyaretçinin tarayıcısında olur. Veri tarayıcıda (localStorage, IndexedDB) ya da dosya olarak indirilir. Ne zaman: Hesap ve paylaşım gerekmiyorsa, veri kişiye özelse, \"veri dışarı gitmez\" sözü veriliyorsa. Senin projelerinde: Kesit uygulamaları, Termin Olasılığı, Aday Atölyesi statik ya da tarayıcı ağırlıklı; Measure Sieve PBIX'i tarayıcıda açıyor, dosya sunucuya gitmiyor.",
       "ozet": {
@@ -118,7 +440,7 @@
       ]
     },
     {
-      "id": "km-mimari-01a",
+      "id": "km-mimari-06a",
       "tur": "mulakatci",
       "soru": "Statik site: başka hangi yollar var, neden bu?",
       "cevap": "Sunuculu uygulama: ortak veri, giriş ve ekip çalışması gerekiyorsa. Statik seçenek bakım, maliyet ve güvenlik yüzeyi bakımından en hafifi.",
@@ -143,7 +465,7 @@
       ]
     },
     {
-      "id": "km-mimari-02",
+      "id": "km-mimari-07",
       "tur": "yaz",
       "soru": "Sunucusuz (edge) uygulama: Cloudflare Workers: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kod Cloudflare'in dünya genelindeki makinelerinde, her istekte kısa süre çalışır. Sunucu yönetimi yok, ölçek kendiliğinden, kullanım kadar ödeme. Ne zaman: İstek-cevap ağırlıklı, işlem kısa, veri tablo olarak D1'e sığıyorsa. Senin projelerinde: İvme ve ysfdurak.com Workers'ta; İvme'nin kurum kurulumu aynı kodu workerd ile Docker'da çalıştırıyor.",
@@ -185,7 +507,7 @@
       ]
     },
     {
-      "id": "km-mimari-02a",
+      "id": "km-mimari-07a",
       "tur": "mulakatci",
       "soru": "Sunucusuz (edge) uygulama: Cloudflare Workers: başka hangi yollar var, neden bu?",
       "cevap": "VPS: uzun süren iş (model eğitimi), büyük bellek, Python kütüphaneleri, sürekli arka plan görevi gerekiyorsa. Workers'ta Python sınırlı, istek başına işlemci süresi kısıtlı.",
@@ -210,7 +532,7 @@
       ]
     },
     {
-      "id": "km-mimari-03",
+      "id": "km-mimari-08",
       "tur": "yaz",
       "soru": "Sunucu (VPS) uygulaması: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sürekli çalışan bir program: veritabanına bağlı, arka planda zamanlanmış iş yapabilir, istediğin dil ve kütüphaneyle. Ne zaman: Kalıcı ortak veri, giriş, sürekli çalışan iş, ağır Python kütüphaneleri. Senin projelerinde: Emanet (scikit-learn ile model eğitimi), Pusula, Nabız, Arıza Defteri, Zimmet, Diyalog.",
@@ -252,7 +574,7 @@
       ]
     },
     {
-      "id": "km-mimari-04",
+      "id": "km-mimari-09",
       "tur": "yaz",
       "soru": "Masaüstü uygulaması: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bilgisayara kurulur; yerel dosyalara, Excel'e, kameraya tam erişim, internetsiz çalışır. Ne zaman: Büyük yerel dosyalar (video), Office otomasyonu, kurum ağında internetsiz kullanım. Senin projelerinde: Video Zaman Etüdü ve Duruş'un Windows sürümleri, ShiftFlow (PySide6).",
@@ -294,7 +616,7 @@
       ]
     },
     {
-      "id": "km-mimari-04a",
+      "id": "km-mimari-09a",
       "tur": "mulakatci",
       "soru": "Masaüstü uygulaması: başka hangi yollar var, neden bu?",
       "cevap": "Tarayıcı uygulaması: kurulum yok, güncelleme anında; ama dosya ve donanım erişimi sınırlı.",
@@ -319,7 +641,7 @@
       ]
     },
     {
-      "id": "km-mimari-05",
+      "id": "km-mimari-10",
       "tur": "yaz",
       "soru": "Ön yüz, arka yüz, API: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ön yüz (frontend) tarayıcıda çalışan ekran; arka yüz (backend) sunucuda çalışan kurallar ve veri; API ikisinin konuştuğu kapı. Kural arka yüzde olmalı: ön yüzdeki denetim kullanıcıya kolaylık, arka yüzdeki denetim güvenlik. Senin projelerinde: İvme'de bütün kurallar `lib/workflow.ts`'te sunucuda; ekran yalnız komut gönderiyor.",
@@ -369,7 +691,7 @@
       ]
     },
     {
-      "id": "km-mimari-06",
+      "id": "km-mimari-11",
       "tur": "yaz",
       "soru": "Çekirdek ve kabuk (ikili yapı): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İş kuralları arayüzden bağımsız bir çekirdekte; web ekranı, MCP sunucusu, komut satırı aynı çekirdeği çağıran ince kabuklar. Kural bir kez yazılır, her kanalda aynı davranır ve tek yerde test edilir. Senin projelerinde: Measure Sieve: `core.js` DOM'a, ağa, diske dokunmuyor; tarayıcı ve MCP sunucusu aynı çekirdeği kullanıyor. İvme: `canSee` web ve MCP'de aynı.",
@@ -432,7 +754,7 @@
       ]
     },
     {
-      "id": "km-mimari-07",
+      "id": "km-mimari-12",
       "tur": "yaz",
       "soru": "Tek parça (monolit) mi, mikroservis mi?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Monolit tek uygulama, tek yayın; mikroservis her işin ayrı servis olması (ayrı yayın, ayrı ölçek). Mikroservis büyük ekip ve büyük ölçekte işe yarar; küçük ekipte ağ, izleme ve tutarlılık yükü getirir. Senin projelerinde: Her proje kendi içinde monolit; Nabız Analiz gibi yalnız farklı dil (Python) gerektiren parça ayrı servis.",
@@ -498,7 +820,7 @@
       ]
     },
     {
-      "id": "km-mimari-08",
+      "id": "km-mimari-13",
       "tur": "yaz",
       "soru": "Çatı (framework) seçimi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Çatı hazır iskelet verir: yönlendirme, ekran parçaları, veri çağırma. Next.js/React büyük arayüzler, Astro içerik siteleri, FastAPI Python servisleri, düz JavaScript küçük araçlar için. Senin projelerinde: İvme Next.js uyumlu vinext ile Workers'ta; ysfdurak.com Astro; Emanet FastAPI + düz JS; Kesit ve Ünite Atölyesi tek dosya düz JS.",
@@ -541,7 +863,7 @@
       ]
     },
     {
-      "id": "km-mimari-08a",
+      "id": "km-mimari-13a",
       "tur": "mulakatci",
       "soru": "Çatı (framework) seçimi: başka hangi yollar var, neden bu?",
       "cevap": "Çatısız (vanilla) JS: bağımlılık yok, bakım az, küçük araçta hızlı; büyük ekranlarda kod dağılır. Ağır çatı: büyük uygulamada düzen, küçük araçta gereksiz yük.",
@@ -567,7 +889,7 @@
       ]
     },
     {
-      "id": "km-mimari-09",
+      "id": "km-mimari-14",
       "tur": "yaz",
       "soru": "Çok kiracılı yapı ve ziyaretçi demosu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı uygulamada birden çok kurum ya da ziyaretçinin verisi birbirinden ayrı durur. Ayrım her sorguda kiracı kimliğiyle yapılır; tek bir unutulmuş süzgeç veri sızıntısıdır. Senin projelerinde: Canlı demolarda her ziyaretçiye çerezle ayrı alan (İvme `v:<uuid>`), gece temizliği; kurum kurulumunda tek kurum.",
@@ -608,7 +930,7 @@
       ]
     },
     {
-      "id": "km-mimari-10",
+      "id": "km-mimari-15",
       "tur": "yaz",
       "soru": "Kurum kurulumu (on-premise) ve tek paket: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı ürünün kurumun kendi sunucusunda çalışması. Ayarlar ortam değişkeniyle, özellikler (yapay zekâ gibi) bir ayarla açılıp kapanır; ayrı sürümler bakımı ikiye katlar. Senin projelerinde: İvme tek paket: MCP kodu var ama varsayılan kapalı; kurum isterse BT kilidiyle hiç açılamaz.",
@@ -649,7 +971,7 @@
       ]
     },
     {
-      "id": "km-mimari-11",
+      "id": "km-mimari-16",
       "tur": "yaz",
       "soru": "Ölçek: dikey ve yatay: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dikey: daha güçlü makine (basit, sınırı var). Yatay: daha çok makine (sınırsız ama uygulama durumsuz olmalı, veritabanı ortak). Önce ölç: darboğaz işlemci mi, bellek mi, veritabanı mı, ağ mı? Senin projelerinde: Tek VPS, dikey ölçek; gece yük testi 1000 eş zamanlı kullanıcıyla ve komşu projeler açıkken ölçüyor.",
@@ -691,7 +1013,7 @@
       ]
     },
     {
-      "id": "km-mimari-12",
+      "id": "km-mimari-17",
       "tur": "yaz",
       "soru": "Önbellek (cache): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sık istenen ve az değişen cevabı yeniden hesaplamamak. En zor kısmı ne zaman boşaltılacağı. Senin projelerinde: Emanet modeli verinin parmak izini önbellek anahtarı yapıyor: veri değişmedikçe yeniden eğitmiyor. Dikkat: Kişisel veri içeren cevap önbelleğe alınmaz (`Cache-Control: no-store`); yeni yayından sonra eski JS dosyası önbellekte kalmasın diye dosya adına sürüm ya da özet eklenir.",
@@ -734,6 +1056,117 @@
     },
     {
       "id": "km-pwa-mobil-01",
+      "tur": "yaz",
+      "soru": "Tarayıcı bir uygulama platformudur: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bugünün tarayıcısı yalnız sayfa göstermez: kamera, mikrofon, konum, dosya seçme, çevrimdışı depolama, bildirim, paylaşma menüsü gibi cihaz yeteneklerine izinle erişebilir. Bu yüzden birçok iş uygulaması mağazaya gitmeden web'de yapılabilir. Sınır işletim sistemine göre değişir: iPhone'da Safari bazı yetenekleri daha geç ve kısıtlı verir.",
+      "ozet": {
+        "konu": "Tarayıcı bir uygulama platformudur",
+        "arka": "**Ne işe yarar:** Bugünün tarayıcısı yalnız sayfa göstermez: kamera, mikrofon, konum, dosya seçme, çevrimdışı depolama, bildirim, paylaşma menüsü gibi cihaz yeteneklerine izinle erişebilir. Bu yüzden birçok iş uygulaması mağazaya gitmeden web'de yapılabilir. Sınır işletim sistemine göre değişir: iPhone'da Safari bazı yetenekleri daha geç ve kısıtlı verir.",
+        "nerede": "",
+        "ne": "Bugünün tarayıcısı yalnız sayfa göstermez: kamera, mikrofon, konum, dosya seçme, çevrimdışı depolama, bildirim, paylaşma menüsü gibi cihaz yeteneklerine izinle erişebilir. Bu yüzden birçok iş uygulaması mağazaya gitmeden web'de yapılabilir. Sınır işletim sistemine göre değişir: iPhone'da Safari bazı yetenekleri daha geç ve kısıtlı verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Web'de rahat",
+            "maddeler": [
+              "form, liste, kamera ile fotoğraf, konum, çevrimdışı önbellek"
+            ]
+          },
+          {
+            "baslik": "Web'de sınırlı",
+            "maddeler": [
+              "arka planda sürekli çalışma, Bluetooth (iPhone'da yok), sistem ayarlarına erişim"
+            ]
+          },
+          {
+            "baslik": "Yalnız yerel uygulamada",
+            "maddeler": [
+              "derin sistem bütünleşmesi, ağır 3B ve sürekli arka plan işi"
+            ]
+          }
+        ]
+      },
+      "unite": "pwa-mobil",
+      "bolum": "Sıfırdan: web uygulaması ve telefon uygulaması",
+      "anahtar": [
+        "tarayıcı platform",
+        "izinle cihaz erişimi",
+        "iPhone kısıtları"
+      ],
+      "ipuclari": [
+        "PWA ve mobil uygulama › Sıfırdan: web uygulaması ve telefon uygulaması",
+        "PWA ve mobil uygulama › Sıfırdan: web uygulaması ve telefon uygulaması",
+        "Bugünün tarayıcısı yalnız sayfa…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/pwa-mobil.md",
+          "alinti": "### Tarayıcı bir uygulama platformudur"
+        }
+      ]
+    },
+    {
+      "id": "km-pwa-mobil-02",
+      "tur": "yaz",
+      "soru": "Mağazaya uygulama koymak ne ister?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Google Play için tek seferlik geliştirici ücreti, Apple App Store için yıllık ücret ve Mac ile derleme gerekir. Her sürüm incelemeden geçer (saatler ya da günler); hata düzeltmesi bile bu yoldan gider. Web uygulamasında güncelleme yayına aldığın an herkesteyken mağaza uygulamasında kullanıcının güncellemesini beklersin. Senin projelerinde: Portföy projeleri web uygulaması olarak yayında; İvme telefona eklenebilen bir PWA. Web'in veremediği bir yetenek gerekirse mağaza düşünülür.",
+      "ozet": {
+        "konu": "Mağazaya uygulama koymak ne ister?",
+        "arka": "**Ne işe yarar:** Google Play için tek seferlik geliştirici ücreti, Apple App Store için yıllık ücret ve Mac ile derleme gerekir. Her sürüm incelemeden geçer (saatler ya da günler); hata düzeltmesi bile bu yoldan gider. Web uygulamasında güncelleme yayına aldığın an herkesteyken mağaza uygulamasında kullanıcının güncellemesini beklersin.\n\n**Senin projelerinde:** Portföy projeleri web uygulaması olarak yayında; İvme telefona eklenebilen bir PWA. Web'in veremediği bir yetenek gerekirse mağaza düşünülür.",
+        "nerede": "",
+        "ne": "Google Play için tek seferlik geliştirici ücreti, Apple App Store için yıllık ücret ve Mac ile derleme gerekir. Her sürüm incelemeden geçer (saatler ya da günler); hata düzeltmesi bile bu yoldan gider. Web uygulamasında güncelleme yayına aldığın an herkesteyken mağaza uygulamasında kullanıcının güncellemesini beklersin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Portföy projeleri web uygulaması olarak yayında; İvme telefona eklenebilen bir PWA. Web'in veremediği bir yetenek gerekirse mağaza düşünülür.",
+        "dikkat": "",
+        "akis": [
+          "Kod",
+          "mağaza için derleme ve imzalama",
+          "mağazaya yükleme",
+          "inceleme",
+          "yayın",
+          "kullanıcı güncellemeyi indirir"
+        ]
+      },
+      "unite": "pwa-mobil",
+      "bolum": "Sıfırdan: web uygulaması ve telefon uygulaması",
+      "anahtar": [
+        "geliştirici ücreti",
+        "inceleme süreci",
+        "güncelleme kullanıcıda",
+        "önce PWA"
+      ],
+      "ipuclari": [
+        "PWA ve mobil uygulama › Sıfırdan: web uygulaması ve telefon uygulaması",
+        "PWA ve mobil uygulama › Sıfırdan: web uygulaması ve telefon uygulaması",
+        "Google Play için tek seferlik…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/pwa-mobil.md",
+          "alinti": "### Mağazaya uygulama koymak ne ister?"
+        }
+      ]
+    },
+    {
+      "id": "km-pwa-mobil-03",
       "tur": "yaz",
       "soru": "PWA (ilerici web uygulaması): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Web sitesi telefona simgeyle eklenir, adres çubuğu olmadan tam ekran açılır, service worker sayesinde internetsiz de çalışabilir, bildirim alabilir. Mağaza yok, güncelleme anında. Ne zaman: Form doldurma, liste, kayıt, sayaç gibi işler; kurumda mağaza onayı ve cihaz yönetimi istemeyen dağıtım. Senin projelerinde: İvme'de `manifest.webmanifest` var: telefona eklenip tam ekran açılıyor. Dikkat: iOS'ta PWA bildirimleri yalnız ana ekrana eklenmiş uygulamada ve iOS 16.4 ve sonrasında çalışır; Android'de daha geniş destek.",
@@ -810,7 +1243,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-01a",
+      "id": "km-pwa-mobil-03a",
       "tur": "mulakatci",
       "soru": "PWA (ilerici web uygulaması): başka hangi yollar var, neden bu?",
       "cevap": "Native: kamera, Bluetooth, arka planda konum gibi derin donanım erişimi ve mağaza görünürlüğü gerekiyorsa. Hibrit: tek web kodundan mağaza uygulaması çıkarmak gerekiyorsa.",
@@ -835,7 +1268,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-02",
+      "id": "km-pwa-mobil-04",
       "tur": "yaz",
       "soru": "Web uygulaması bildirimi (manifest): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Uygulamanın adı, simgeleri, renkleri, açılış adresi ve görünümü (`display: standalone` tam ekran). Tarayıcı bu dosyayı görünce \"yükle\" önerir.",
@@ -877,7 +1310,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-02n",
+      "id": "km-pwa-mobil-04n",
       "tur": "yaz",
       "soru": "Web uygulaması bildirimi (manifest): adım adım nasıl yaparsın?",
       "cevap": "```json\n{ \"name\": \"İvme\", \"short_name\": \"İvme\", \"start_url\": \"/\", \"display\": \"standalone\",\n  \"background_color\": \"#ffffff\", \"theme_color\": \"#0f172a\",\n  \"icons\": [{ \"src\": \"/icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }] }\n```",
@@ -902,7 +1335,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-03",
+      "id": "km-pwa-mobil-05",
       "tur": "yaz",
       "soru": "Service worker: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tarayıcı ile ağ arasında duran betik: dosyaları önbelleğe alır (internetsiz açılış), push bildirimlerini alır, arka planda eşitleme yapar. Dikkat: En sık hata: eski service worker eski dosyaları sunmaya devam eder, kullanıcı yeni sürümü görmez. Önbellek adına sürüm koymak ve yeni sürümde eskisini silmek gerekir; güvenlik temelinde \"önbellek sürümü kapısı\" bu yüzden CI'da.",
@@ -944,7 +1377,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-04",
+      "id": "km-pwa-mobil-06",
       "tur": "yaz",
       "soru": "Native (yerel) uygulama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İşletim sisteminin bütün yeteneklerine erişim, en akıcı performans, mağaza görünürlüğü.",
@@ -986,7 +1419,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-04a",
+      "id": "km-pwa-mobil-06a",
       "tur": "mulakatci",
       "soru": "Native (yerel) uygulama: başka hangi yollar var, neden bu?",
       "cevap": "Çapraz platform (React Native, Flutter): tek kodla iki platform, native'e yakın. Native'in bedeli iki ayrı kod tabanı, mağaza incelemesi, yıllık geliştirici ücreti (Apple) ve her güncellemenin onaydan geçmesi.",
@@ -1011,7 +1444,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-05",
+      "id": "km-pwa-mobil-07",
       "tur": "yaz",
       "soru": "Hibrit: web kodunu sarmak (Capacitor, TWA): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Var olan web uygulamasını mağazaya konabilir bir pakete sarar; gerekirse eklentilerle yerel özellik (kamera, dosya) eklenir. Ne zaman: PWA yetiyor ama kurum \"mağazadan indirilsin\" diyorsa. Senin projelerinde: Test cihazın Android; Android'de TWA ile bir PWA'yı Play Store'a koymak en kısa yol.",
@@ -1053,7 +1486,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-06",
+      "id": "km-pwa-mobil-08",
       "tur": "yaz",
       "soru": "PWA mı, mobil uygulama mı? Karar tablosu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sorulacaklar: Kim kullanacak (kurum çalışanı mı, herkes mi)? İnternetsiz çalışmalı mı? Hangi donanım (yalnız kamera fotoğrafı mı, sürekli konum mu)? Bildirim kritik mi? Bütçe ve bakım kimde?",
@@ -1105,7 +1538,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-06s",
+      "id": "km-pwa-mobil-08s",
       "tur": "senaryo",
       "soru": "Depo çalışanlarının vardiyada telefonla arıza bildireceği bir uygulama istendi. PWA mı native mi?",
       "cevap": "Çoğunlukla PWA: fotoğraf çekip form göndermek web'de yapılabiliyor, kurum telefonlarına mağaza ve cihaz yönetimi olmadan dağıtılır, güncelleme anında. Kapsama alanı zayıfsa service worker ile internetsiz kayıt ve sonra gönderme eklenir. Sürekli arka plan konumu ya da barkod okuyucu donanımıyla derin entegrasyon gerekirse native.",
@@ -1131,7 +1564,7 @@
       ]
     },
     {
-      "id": "km-pwa-mobil-07",
+      "id": "km-pwa-mobil-09",
       "tur": "yaz",
       "soru": "Duyarlı (responsive) tasarım: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı sayfanın telefonda (390 px) ve masaüstünde (1350 px) düzgün görünmesi; mobil öncelikli tasarımda önce dar ekran tasarlanır, sonra genişletilir. Senin projelerinde: Kullanıcı gözüyle incelemede her ekran 390 ve 1350 px'te ölçülüyor.",
@@ -1173,6 +1606,184 @@
     },
     {
       "id": "km-bildirim-01",
+      "tur": "yaz",
+      "soru": "Çekme ve itme (pull ve push): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir haberi kullanıcıya ulaştırmanın iki yolu var. **Çekme:** istemci belli aralıklarla \"yeni bir şey var mı?\" diye sorar (yoklama, polling); basit ama gecikmeli ve boşuna istek üretir. **İtme:** sunucu haber olunca kendisi gönderir; anında ama açık bir bağlantı ya da aracı bir servis (telefon bildirim sistemi, ntfy, e-posta) gerekir.",
+      "ozet": {
+        "konu": "Çekme ve itme (pull ve push)",
+        "arka": "**Ne işe yarar:** Bir haberi kullanıcıya ulaştırmanın iki yolu var. **Çekme:** istemci belli aralıklarla \"yeni bir şey var mı?\" diye sorar (yoklama, polling); basit ama gecikmeli ve boşuna istek üretir. **İtme:** sunucu haber olunca kendisi gönderir; anında ama açık bir bağlantı ya da aracı bir servis (telefon bildirim sistemi, ntfy, e-posta) gerekir.",
+        "nerede": "",
+        "ne": "Bir haberi kullanıcıya ulaştırmanın iki yolu var. **Çekme:** istemci belli aralıklarla \"yeni bir şey var mı?\" diye sorar (yoklama, polling); basit ama gecikmeli ve boşuna istek üretir. **İtme:** sunucu haber olunca kendisi gönderir; anında ama açık bir bağlantı ya da aracı bir servis (telefon bildirim sistemi, ntfy, e-posta) gerekir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Yoklama",
+            "maddeler": [
+              "30 sn'de bir sor",
+              "kolay",
+              "gecikme ve boş yük"
+            ]
+          },
+          {
+            "baslik": "Açık bağlantı (WebSocket, SSE)",
+            "maddeler": [
+              "sayfa açıkken anında",
+              "sayfa kapanınca biter"
+            ]
+          },
+          {
+            "baslik": "Aracı servis (Web Push, ntfy, e-posta)",
+            "maddeler": [
+              "uygulama kapalıyken de ulaşır",
+              "servise bağımlı"
+            ]
+          }
+        ]
+      },
+      "unite": "bildirim",
+      "bolum": "Sıfırdan: bildirim nasıl ulaşır?",
+      "anahtar": [
+        "çekme yoklama",
+        "itme anında",
+        "açık bağlantı",
+        "aracı servis"
+      ],
+      "ipuclari": [
+        "Bildirim › Sıfırdan: bildirim nasıl ulaşır?",
+        "Bildirim › Sıfırdan: bildirim nasıl ulaşır?",
+        "Bir haberi kullanıcıya ulaştırmanın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/bildirim.md",
+          "alinti": "### Çekme ve itme (pull ve push)"
+        }
+      ]
+    },
+    {
+      "id": "km-bildirim-02",
+      "tur": "yaz",
+      "soru": "Telefon bildirimleri neden aracı ister?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Telefon pil için arka plandaki uygulamaların ağ bağlantısını kısar. Bu yüzden bütün bildirimler işletim sisteminin tek kanalından geçer: Android'de Firebase Cloud Messaging, iPhone'da Apple Push Notification service. Web Push da tarayıcı üreticisinin servisi üzerinden gelir. ntfy uygulaması da bu kanalları ya da kendi açık bağlantısını kullanır.",
+      "ozet": {
+        "konu": "Telefon bildirimleri neden aracı ister?",
+        "arka": "**Ne işe yarar:** Telefon pil için arka plandaki uygulamaların ağ bağlantısını kısar. Bu yüzden bütün bildirimler işletim sisteminin tek kanalından geçer: Android'de Firebase Cloud Messaging, iPhone'da Apple Push Notification service. Web Push da tarayıcı üreticisinin servisi üzerinden gelir. ntfy uygulaması da bu kanalları ya da kendi açık bağlantısını kullanır.",
+        "nerede": "",
+        "ne": "Telefon pil için arka plandaki uygulamaların ağ bağlantısını kısar. Bu yüzden bütün bildirimler işletim sisteminin tek kanalından geçer: Android'de Firebase Cloud Messaging, iPhone'da Apple Push Notification service. Web Push da tarayıcı üreticisinin servisi üzerinden gelir. ntfy uygulaması da bu kanalları ya da kendi açık bağlantısını kullanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Senin sunucun olay görür",
+          "aracı servise mesaj gönderir (ntfy konusu, Web Push aboneliği)",
+          "aracı telefonun işletim sistemi kanalına iletir",
+          "telefon bildirimi gösterir",
+          "kullanıcı dokununca uygulama ya da adres açılır"
+        ]
+      },
+      "unite": "bildirim",
+      "bolum": "Sıfırdan: bildirim nasıl ulaşır?",
+      "anahtar": [
+        "işletim sistemi kanalı",
+        "FCM",
+        "APNs",
+        "aracı servis"
+      ],
+      "ipuclari": [
+        "Bildirim › Sıfırdan: bildirim nasıl ulaşır?",
+        "Bildirim › Sıfırdan: bildirim nasıl ulaşır?",
+        "Telefon pil için arka plandaki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/bildirim.md",
+          "alinti": "### Telefon bildirimleri neden aracı ister?"
+        }
+      ]
+    },
+    {
+      "id": "km-bildirim-03",
+      "tur": "yaz",
+      "soru": "İyi bildirimin kuralları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çok bildirim gönderen uygulamanın bildirimleri kapatılır; sonra önemli olan da kaçar. Dikkat: Bildirim metni kilit ekranında görünür; kişisel ya da gizli bilgi yazma (\"Yeni bir görev atandı\" de, görevin ayrıntısını değil).",
+      "ozet": {
+        "konu": "İyi bildirimin kuralları",
+        "arka": "**Ne işe yarar:** Çok bildirim gönderen uygulamanın bildirimleri kapatılır; sonra önemli olan da kaçar.\n\n**Dikkat:** Bildirim metni kilit ekranında görünür; kişisel ya da gizli bilgi yazma (\"Yeni bir görev atandı\" de, görevin ayrıntısını değil).",
+        "nerede": "",
+        "ne": "Çok bildirim gönderen uygulamanın bildirimleri kapatılır; sonra önemli olan da kaçar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bildirim metni kilit ekranında görünür; kişisel ya da gizli bilgi yazma (\"Yeni bir görev atandı\" de, görevin ayrıntısını değil).",
+        "kars": [
+          {
+            "baslik": "Anında gönder",
+            "maddeler": [
+              "kullanıcının şimdi bir şey yapması gerekiyorsa",
+              "atama, kesinti"
+            ]
+          },
+          {
+            "baslik": "Toplu özet",
+            "maddeler": [
+              "bilgi içinse",
+              "günlük ya da haftalık e-posta"
+            ]
+          },
+          {
+            "baslik": "Hiç gönderme",
+            "maddeler": [
+              "kullanıcı ekrana bakınca zaten görecekse"
+            ]
+          }
+        ]
+      },
+      "unite": "bildirim",
+      "bolum": "Sıfırdan: bildirim nasıl ulaşır?",
+      "anahtar": [
+        "anında az",
+        "özet çok",
+        "kilit ekranı gizlilik"
+      ],
+      "ipuclari": [
+        "Bildirim › Sıfırdan: bildirim nasıl ulaşır?",
+        "Bildirim › Sıfırdan: bildirim nasıl ulaşır?",
+        "Çok bildirim gönderen uygulamanın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/bildirim.md",
+          "alinti": "### İyi bildirimin kuralları"
+        }
+      ]
+    },
+    {
+      "id": "km-bildirim-04",
       "tur": "yaz",
       "soru": "ntfy: telefona anında bildirim: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir \"konu\" adına HTTP POST atarsın, o konuya abone olan telefonlar anında bildirim alır. Hesap, anahtar, mağaza onayı gerekmez. Ne zaman: Kişisel izleme, küçük ekip, hızlı kurulum. Senin projelerinde: Nabız'ın sabah özeti (07:30) ve Diyalog bildirimleri ntfy'ye gidiyor; konu adı kurulumda `openssl rand -hex 8` ile rastgele üretiliyor. Ölçüm servisinde kurum kurulumu haberi için de seçenek. Dikkat: ntfy.sh'de konu adını bilen herkes okuyabilir ve yazabilir: adı uzun ve tahmin edilemez tut, kişisel veri gönderme. Gizlilik gerekirse kendi ntfy sunucunu kur ve erişim denetimi aç.",
@@ -1249,7 +1860,7 @@
       ]
     },
     {
-      "id": "km-bildirim-01n",
+      "id": "km-bildirim-04n",
       "tur": "yaz",
       "soru": "ntfy: telefona anında bildirim: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nInvoke-RestMethod -Method Post -Uri https://ntfy.sh/nabiz-3f9c1a7e2b4d -Body \"Sabah özeti: 3 açık arıza\"\n```\n```bash\ncurl -d \"Yedek tamamlandı\" https://ntfy.sh/nabiz-3f9c1a7e2b4d\n```",
@@ -1274,7 +1885,7 @@
       ]
     },
     {
-      "id": "km-bildirim-01a",
+      "id": "km-bildirim-04a",
       "tur": "mulakatci",
       "soru": "ntfy: telefona anında bildirim: başka hangi yollar var, neden bu?",
       "cevap": "E-posta (kalıcı, aranabilir, ama yavaş ve gürültülü), Web Push (uygulamanın kendi bildirimi, kurulumu uzun), Teams/Slack (kurumun kanalı).",
@@ -1299,7 +1910,7 @@
       ]
     },
     {
-      "id": "km-bildirim-02",
+      "id": "km-bildirim-05",
       "tur": "yaz",
       "soru": "E-posta: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Herkeste var, kayıt kalır, aranabilir, ek taşır. Gönderim alan adı doğrulaması (SPF, DKIM, DMARC) olmadan istenmeyen kutusuna düşer. Ne zaman: Resmî bildirim, günlük özet, dış kişilere ulaşmak. Senin projelerinde: İvme Microsoft 365 (Graph) ya da web kancasıyla gönderiyor; kişi \"anında\" ya da \"günlük özet\" seçebiliyor, gecikme e-postası günde bir. Ölçüm servisi Cloudflare Email Service kullanabiliyor. Dikkat: Her olayda e-posta atmak insanları e-postayı görmezden gelmeye iter: özetle ve kişiye seçenek ver.",
@@ -1341,7 +1952,7 @@
       ]
     },
     {
-      "id": "km-bildirim-03",
+      "id": "km-bildirim-06",
       "tur": "yaz",
       "soru": "Web Push: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Web uygulamasının kendi adına, sekme kapalıyken bile bildirim göstermesi. Kullanıcı izin verir; sunucu tarayıcının push servisine (Google, Apple, Mozilla) şifreli mesaj gönderir. Ne zaman: Uygulamanın kendi bildirimi gerekiyorsa ve kullanıcıdan izin almak kabulse. Dikkat: İzni sayfa açılır açılmaz isteme; kullanıcı bir işin bildirimini istediği anda iste. iOS'ta yalnız ana ekrana eklenmiş PWA'da.",
@@ -1383,7 +1994,7 @@
       ]
     },
     {
-      "id": "km-bildirim-03a",
+      "id": "km-bildirim-06a",
       "tur": "mulakatci",
       "soru": "Web Push: başka hangi yollar var, neden bu?",
       "cevap": "ntfy (ayrı uygulama ama kurulumu dakikalar), e-posta.",
@@ -1408,7 +2019,7 @@
       ]
     },
     {
-      "id": "km-bildirim-04",
+      "id": "km-bildirim-07",
       "tur": "yaz",
       "soru": "Teams, Slack ve web kancası: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Uygulama bir adrese POST atar, mesaj ekibin kanalına düşer. Kurumda insanlar zaten oradadır. Senin projelerinde: İvme'nin e-posta ayarında web kancası seçeneği var; Emanet'in otomasyonunda Teams akışı var.",
@@ -1449,7 +2060,7 @@
       ]
     },
     {
-      "id": "km-bildirim-05",
+      "id": "km-bildirim-08",
       "tur": "yaz",
       "soru": "SMS ve sesli arama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İnternetsiz telefonda bile ulaşır; acil durumda en güvenilir kanal. Dikkat: Mesaj başı ücretli; kişisel veri (telefon numarası) tutar.",
@@ -1490,7 +2101,7 @@
       ]
     },
     {
-      "id": "km-bildirim-06",
+      "id": "km-bildirim-09",
       "tur": "yaz",
       "soru": "Giden kutusu (outbox) deseni: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bildirim aynı işlemde önce `outbox` tablosuna yazılır, ayrı bir iş sırayla gönderir, başarısızı yeniden dener. İş kaydı ile bildirim kaydı birlikte tutarlı olur; e-posta servisi çökse de hiçbir bildirim kaybolmaz. Senin projelerinde: İvme: `lib/outbox.ts`, `lib/notify.ts`, `lib/mailer.ts`.",
@@ -1538,7 +2149,7 @@
       ]
     },
     {
-      "id": "km-bildirim-07",
+      "id": "km-bildirim-10",
       "tur": "yaz",
       "soru": "Kime, ne zaman, ne kadar?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bildirim tasarımının soruları: Bu olayı bilmesi gereken tek kişi kim? Hemen mi gerekli, özet yeter mi? Kişi kapatabiliyor mu? Aynı şey üç kanaldan gelmiyor mu? Gece sessiz saat var mı?",
@@ -1580,7 +2191,7 @@
       ]
     },
     {
-      "id": "km-bildirim-07s",
+      "id": "km-bildirim-10s",
       "tur": "senaryo",
       "soru": "Yönetici \"çok bildirim geliyor, hiçbirine bakmıyorum\" diyor. Ne yaparsın?",
       "cevap": "Olayları önem ve aciliyete göre ayır: acil olanlar anında (ör. gecikmiş onay), gerisi günlük tek özet; kişiye kanal ve sıklık tercihi ver; aynı konuda tekrarları birleştir.",
@@ -1605,7 +2216,7 @@
       ]
     },
     {
-      "id": "km-bildirim-08",
+      "id": "km-bildirim-11",
       "tur": "yaz",
       "soru": "İzleme bildirimleri: kesinti ve tarama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sistem kendi sağlığını izler, sorun olunca issue açar (GitHub issue bildirimi e-postayla gelir), düzelince kapatır. Senin projelerinde: Sağlık kontrolü 10 dakikada bir; kesintide \"🔴 Kesinti: <proje>\" issue'su açılıyor, düzelince kapanıyor. Gece yük testi sonuçlarını sabah bir zamanlanmış görev okuyup eşik aşılırsa telefona mesaj gönderiyor.",
@@ -1647,6 +2258,219 @@
     },
     {
       "id": "km-kimlik-01",
+      "tur": "yaz",
+      "soru": "Kimlik doğrulama ile yetkilendirme farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki ayrı soru: **Kimlik doğrulama** (authentication) \"sen kimsin?\" sorusunu cevaplar: parola, kod, Google ile giriş. **Yetkilendirme** (authorization) \"bunu yapmaya iznin var mı?\" sorusunu cevaplar: rol, sahiplik, bölüm. Önce kim olduğun anlaşılır, sonra her istekte ne yapabileceğine bakılır.",
+      "ozet": {
+        "konu": "Kimlik doğrulama ile yetkilendirme farkı",
+        "arka": "**Ne işe yarar:** İki ayrı soru: **Kimlik doğrulama** (authentication) \"sen kimsin?\" sorusunu cevaplar: parola, kod, Google ile giriş. **Yetkilendirme** (authorization) \"bunu yapmaya iznin var mı?\" sorusunu cevaplar: rol, sahiplik, bölüm. Önce kim olduğun anlaşılır, sonra her istekte ne yapabileceğine bakılır.",
+        "nerede": "",
+        "ne": "İki ayrı soru: **Kimlik doğrulama** (authentication) \"sen kimsin?\" sorusunu cevaplar: parola, kod, Google ile giriş. **Yetkilendirme** (authorization) \"bunu yapmaya iznin var mı?\" sorusunu cevaplar: rol, sahiplik, bölüm. Önce kim olduğun anlaşılır, sonra her istekte ne yapabileceğine bakılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Kimlik doğrulama",
+            "maddeler": [
+              "kimsin",
+              "giriş anında",
+              "hatası 401"
+            ]
+          },
+          {
+            "baslik": "Yetkilendirme",
+            "maddeler": [
+              "izin var mı",
+              "her istekte",
+              "hatası 403"
+            ]
+          }
+        ]
+      },
+      "unite": "kimlik",
+      "bolum": "Sıfırdan: kimlik ve yetki",
+      "anahtar": [
+        "authentication kimsin",
+        "authorization izin",
+        "401 ve 403",
+        "IDOR"
+      ],
+      "ipuclari": [
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "İki ayrı soru: **Kimlik doğrulama**…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/kimlik.md",
+          "alinti": "### Kimlik doğrulama ile yetkilendirme farkı"
+        }
+      ]
+    },
+    {
+      "id": "km-kimlik-01s",
+      "tur": "senaryo",
+      "soru": "Giriş yapmış bir çalışan, başka bölümün önerisini adresteki numarayı değiştirerek açabiliyor. Hangisi eksik?",
+      "cevap": "Yetkilendirme: sunucu, kaydın bu kullanıcının görebileceği bir kayıt olup olmadığını denetlemiyor (IDOR açığı).",
+      "unite": "kimlik",
+      "bolum": "Sıfırdan: kimlik ve yetki",
+      "anahtar": [
+        "authentication kimsin",
+        "authorization izin",
+        "401 ve 403",
+        "IDOR"
+      ],
+      "ipuclari": [
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "İki ayrı soru: **Kimlik doğrulama**…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/kimlik.md",
+          "alinti": "### Kimlik doğrulama ile yetkilendirme farkı"
+        }
+      ]
+    },
+    {
+      "id": "km-kimlik-02",
+      "tur": "yaz",
+      "soru": "Giriş akışı baştan sona: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir hesap sisteminin bütün parçaları tek akışta. Dikkat: Hata mesajı \"e-posta yok\" ya da \"parola yanlış\" diye ayrılmaz: \"e-posta veya parola hatalı\" denir; yoksa kimin kayıtlı olduğu sızar.",
+      "ozet": {
+        "konu": "Giriş akışı baştan sona",
+        "arka": "**Ne işe yarar:** Bir hesap sisteminin bütün parçaları tek akışta.\n\n**Dikkat:** Hata mesajı \"e-posta yok\" ya da \"parola yanlış\" diye ayrılmaz: \"e-posta veya parola hatalı\" denir; yoksa kimin kayıtlı olduğu sızar.",
+        "nerede": "",
+        "ne": "Bir hesap sisteminin bütün parçaları tek akışta.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Hata mesajı \"e-posta yok\" ya da \"parola yanlış\" diye ayrılmaz: \"e-posta veya parola hatalı\" denir; yoksa kimin kayıtlı olduğu sızar.",
+        "akis": [
+          "Kayıt: e-posta ve parola",
+          "parola özetlenip (hash) saklanır",
+          "Giriş: girilen parola aynı yöntemle özetlenip karşılaştırılır",
+          "eşleşirse sunucu rastgele bir oturum kimliği üretir",
+          "HttpOnly çerezle tarayıcıya verilir",
+          "sonraki her istekte çerez gelir",
+          "sunucu oturumdan kullanıcıyı bulur",
+          "çıkışta oturum silinir"
+        ]
+      },
+      "unite": "kimlik",
+      "bolum": "Sıfırdan: kimlik ve yetki",
+      "anahtar": [
+        "hash sakla",
+        "oturum kimliği",
+        "HttpOnly çerez",
+        "tek tip hata mesajı"
+      ],
+      "ipuclari": [
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "Bir hesap sisteminin bütün parçaları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/kimlik.md",
+          "alinti": "### Giriş akışı baştan sona"
+        }
+      ]
+    },
+    {
+      "id": "km-kimlik-03",
+      "tur": "yaz",
+      "soru": "Kendi hesabın mı, dış sağlayıcı mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Parolayı sen saklarsan sıfırlama, iki adımlı doğrulama, kilitleme, sızıntı sorumluluğu da sende. Google, Microsoft ya da kurumun kimlik sistemi (OIDC) ile girişte parola hiç sana gelmez; kurum çalışan ayrılınca hesabı tek yerden kapatır.",
+      "ozet": {
+        "konu": "Kendi hesabın mı, dış sağlayıcı mı?",
+        "arka": "**Ne işe yarar:** Parolayı sen saklarsan sıfırlama, iki adımlı doğrulama, kilitleme, sızıntı sorumluluğu da sende. Google, Microsoft ya da kurumun kimlik sistemi (OIDC) ile girişte parola hiç sana gelmez; kurum çalışan ayrılınca hesabı tek yerden kapatır.",
+        "nerede": "",
+        "ne": "Parolayı sen saklarsan sıfırlama, iki adımlı doğrulama, kilitleme, sızıntı sorumluluğu da sende. Google, Microsoft ya da kurumun kimlik sistemi (OIDC) ile girişte parola hiç sana gelmez; kurum çalışan ayrılınca hesabı tek yerden kapatır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Kendi parolan",
+            "maddeler": [
+              "bağımsız",
+              "her şeyi sen yaparsın",
+              "küçük ve kurum dışı"
+            ]
+          },
+          {
+            "baslik": "Google/Microsoft ile giriş",
+            "maddeler": [
+              "kolay",
+              "hesap onlarda",
+              "herkese açık uygulama"
+            ]
+          },
+          {
+            "baslik": "Kurum kimliği (OIDC, SAML)",
+            "maddeler": [
+              "tek giriş",
+              "BT yönetir",
+              "kurum kurulumu"
+            ]
+          },
+          {
+            "baslik": "Parolasız (e-posta bağlantısı, passkey)",
+            "maddeler": [
+              "parola yok",
+              "e-postaya ya da cihaza bağlı",
+              "yeni uygulamalar"
+            ]
+          }
+        ]
+      },
+      "unite": "kimlik",
+      "bolum": "Sıfırdan: kimlik ve yetki",
+      "anahtar": [
+        "parola sorumluluk",
+        "OIDC kurum",
+        "passkey",
+        "dış sağlayıcı"
+      ],
+      "ipuclari": [
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "Kullanıcı hesabı ve kimlik › Sıfırdan: kimlik ve yetki",
+        "Parolayı sen saklarsan sıfırlama, iki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/kimlik.md",
+          "alinti": "### Kendi hesabın mı, dış sağlayıcı mı?"
+        }
+      ]
+    },
+    {
+      "id": "km-kimlik-04",
       "tur": "yaz",
       "soru": "Hesap gerçekten gerekli mi?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hesap şunlar için gerekir: kişiler arası paylaşım, cihazlar arası eşitleme, yetki (kim neyi görür), denetim izi (kim ne yaptı). Gerekmiyorsa hesapsız çalışmak hem kullanıcı hem güvenlik için daha iyi: kayıt formu yok, sızacak parola yok, kişisel veri yok. Senin projelerinde: Aday Atölyesi ve Kesit uygulamaları hesapsız (kayıt tarayıcıda). İvme, Pusula, Emanet'in kurum kullanımı hesaplı. Canlı demolar hesap yerine ziyaretçiye özel alanla çalışıyor.",
@@ -1720,7 +2544,7 @@
       ]
     },
     {
-      "id": "km-kimlik-01s",
+      "id": "km-kimlik-04s",
       "tur": "senaryo",
       "soru": "Hesapsız bir aracına \"kullanıcı hesabı ekleyelim\" dendi. Ne değişir?",
       "cevap": "Sunucu ve veritabanı gerekir (statikten VPS'e ya da Workers'a); parola özeti, oturum çerezi, parola sıfırlama e-postası, hesap silme (KVKK), giriş deneme sınırı, gizlilik metni; destek yükü (\"şifremi unuttum\"). Çoğu zaman hafif yol: hesap yerine dışa/içe aktarma dosyası ya da paylaşım bağlantısı; ya da kendi parolanı tutmayıp Google/Microsoft ile giriş.",
@@ -1744,7 +2568,7 @@
       ]
     },
     {
-      "id": "km-kimlik-02",
+      "id": "km-kimlik-05",
       "tur": "yaz",
       "soru": "Parola saklamak: özet (hash): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Parola asla düz ya da geri çevrilebilir şifreyle saklanmaz. Yavaş ve tuzlu özet algoritmasıyla (bcrypt, scrypt, Argon2, PBKDF2) özetlenir; girişte girilen parolanın özeti karşılaştırılır. Tuz (salt) aynı parolaların aynı özeti vermesini engeller. Dikkat: SHA-256 gibi hızlı özetler parola için yetmez (milyarlarca deneme/saniye); anahtar ve belirteç (token) içinse uygundur, çünkü onlar zaten rastgele ve uzun.",
@@ -1786,7 +2610,7 @@
       ]
     },
     {
-      "id": "km-kimlik-03",
+      "id": "km-kimlik-06",
       "tur": "yaz",
       "soru": "Oturum: çerez ve belirteç: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Giriş bir kez yapılır; sunucu rastgele bir oturum belirteci üretir, veritabanına (özetini) yazar, tarayıcıya HttpOnly çerez olarak verir. Sonraki isteklerde çerez kimliği taşır. Çıkışta ve süre dolunca belirteç geçersiz olur. Senin projelerinde: İvme: HttpOnly + Secure + SameSite=Strict çerez, belirteç veritabanında özetle.",
@@ -1836,7 +2660,7 @@
       ]
     },
     {
-      "id": "km-kimlik-03a",
+      "id": "km-kimlik-06a",
       "tur": "mulakatci",
       "soru": "Oturum: çerez ve belirteç: başka hangi yollar var, neden bu?",
       "cevap": "JWT: imzalı, sunucuda kayıt gerektirmeyen belirteç; ölçekte pratik ama geri çağırmak (anında çıkış) zor. Tek sunuculu uygulamada veritabanı oturumu daha basit ve güvenli.",
@@ -1861,7 +2685,7 @@
       ]
     },
     {
-      "id": "km-kimlik-04",
+      "id": "km-kimlik-07",
       "tur": "yaz",
       "soru": "Google/Microsoft ile giriş (OAuth, OpenID Connect): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Parolayı sen tutmazsın; kullanıcı Google ya da Microsoft'ta giriş yapar, uygulamana kim olduğunu doğrulayan bir kod döner. Kurumda Entra ID ile tek oturum (SSO): çalışan ayrılınca hesabı tek yerden kapanır. Ne zaman: Kurum kullanımı (SSO), parola sıfırlama yükünden kurtulmak. Senin projelerinde: Pusula Google ile giriş kullanıyor; Claude'un Pusula'ya erişimi OAuth 2.1 ile yetkilendiriliyor (PKCE zorunlu, kodlar tek kullanımlık). Dikkat: Kimlik sağlayıcının döndürdüğü hata metnini sayfaya yazma (içerik sahteciliği); yönlendirme adresini sabit listeyle denetle.",
@@ -1934,7 +2758,7 @@
       ]
     },
     {
-      "id": "km-kimlik-05",
+      "id": "km-kimlik-08",
       "tur": "yaz",
       "soru": "Roller ve yetki: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kimlik \"kimsin\", yetki \"ne yapabilirsin\". Rol tabanlı (çalışan, değerlendirici, yönetici, İK) en yaygını; kayıt bazlı kurallar (yalnız kendi önerin, yalnız bölümünün işleri) bunun üstüne gelir. Denetim sunucuda ve tek yerde yapılır. Senin projelerinde: İvme'de `canSee` kim neyi görür sorusunu tek yerde cevaplıyor; web, ekler, yorumlar ve MCP aynı kuralı kullanıyor.",
@@ -1976,7 +2800,7 @@
       ]
     },
     {
-      "id": "km-kimlik-06",
+      "id": "km-kimlik-09",
       "tur": "yaz",
       "soru": "Parola sıfırlama, iki adımlı doğrulama, hesap kilidi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sıfırlama: tek kullanımlık, kısa süreli bağlantı e-postayla; \"bu e-posta kayıtlı değil\" deme (hesap varlığını sızdırır). İki adımlı doğrulama: ikinci etken (uygulama kodu, passkey). Kilit: çok yanlış denemede geçici bekleme.",
@@ -2018,7 +2842,7 @@
       ]
     },
     {
-      "id": "km-kimlik-07",
+      "id": "km-kimlik-10",
       "tur": "yaz",
       "soru": "Kurulumda ilk yönetici: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Herkesçe bilinen \"admin/admin\" yalnız demoda olur. Kurumda ilk yönetici parolası gizli değerden gelir; tanımsızsa uygulama açılmaz. Senin projelerinde: İvme 1.0.2'den beri kurum kurulumu yalnız yöneticiyle ve tamamen boş başlıyor.",
@@ -2059,7 +2883,7 @@
       ]
     },
     {
-      "id": "km-kimlik-08",
+      "id": "km-kimlik-11",
       "tur": "yaz",
       "soru": "Kişisel veri ve KVKK: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hesap = kişisel veri (ad, e-posta, IP). Gerekenden fazlasını toplama, ne kadar süre tuttuğunu yaz, silme isteğini karşıla, kimin görebildiğini sınırla. Senin projelerinde: İvme'de anonim önerenin adı yalnız İK ve önerenin kendisine görünüyor (ödül ödemesi için); ziyaretçi demoları gece siliniyor.",
@@ -2103,6 +2927,380 @@
     {
       "id": "km-api-http-01",
       "tur": "yaz",
+      "soru": "Bir adresin parçaları (URL): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her web isteği bir adresle başlar; adresin her parçasının bir görevi vardır. Dikkat: Sorgu parametreleri sunucu kayıtlarına ve tarayıcı geçmişine yazılır; parola ya da anahtar adreste taşınmaz.",
+      "ozet": {
+        "konu": "Bir adresin parçaları (URL)",
+        "arka": "**Ne işe yarar:** Her web isteği bir adresle başlar; adresin her parçasının bir görevi vardır.\n\n**Dikkat:** Sorgu parametreleri sunucu kayıtlarına ve tarayıcı geçmişine yazılır; parola ya da anahtar adreste taşınmaz.",
+        "nerede": "",
+        "ne": "Her web isteği bir adresle başlar; adresin her parçasının bir görevi vardır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sorgu parametreleri sunucu kayıtlarına ve tarayıcı geçmişine yazılır; parola ya da anahtar adreste taşınmaz.",
+        "agac": {
+          "ad": "https://ivme.ysfdurak.com:443/api/oneriler?durum=acik&sayfa=2#yorumlar",
+          "alt": [
+            {
+              "ad": "https: protokol (şifreli HTTP)",
+              "alt": []
+            },
+            {
+              "ad": "ivme.ysfdurak.com: ana makine; ivme alt alan adı, ysfdurak.com alan adı",
+              "alt": []
+            },
+            {
+              "ad": "443: port (https'te varsayılan, yazılmaz)",
+              "alt": []
+            },
+            {
+              "ad": "/api/oneriler: yol (hangi kaynak)",
+              "alt": []
+            },
+            {
+              "ad": "?durum=acik&sayfa=2: sorgu parametreleri (süzgeç, sayfa)",
+              "alt": []
+            },
+            {
+              "ad": "#yorumlar: parça; sunucuya gitmez, sayfadaki yere atlar",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "protokol",
+        "alan adı",
+        "yol",
+        "?sorgu",
+        "# sunucuya gitmez"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "Her web isteği bir adresle başlar;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Bir adresin parçaları (URL)"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-02",
+      "tur": "yaz",
+      "soru": "Bir isteğin ve cevabın içi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "HTTP metin tabanlı bir konuşmadır. İstek: yöntem + yol, başlıklar, isteğe bağlı gövde. Cevap: durum kodu, başlıklar, gövde. Tarayıcıda F12 → Network sekmesi her isteği bu parçalarla gösterir.",
+      "ozet": {
+        "konu": "Bir isteğin ve cevabın içi",
+        "arka": "**Ne işe yarar:** HTTP metin tabanlı bir konuşmadır. İstek: yöntem + yol, başlıklar, isteğe bağlı gövde. Cevap: durum kodu, başlıklar, gövde. Tarayıcıda F12 → Network sekmesi her isteği bu parçalarla gösterir.\n\n**Nasıl:** ```http\nPOST /api/oneriler HTTP/1.1\nHost: ivme.ysfdurak.com\nContent-Type: application/json\nCookie: oturum=...\n\n{\"baslik\":\"Raf etiketi\",\"bolum\":\"Sevkiyat\"}\n\nHTTP/1.1 201 Created\nContent-Type: application/json\n\n{\"id\":42}\n```",
+        "nerede": "",
+        "ne": "HTTP metin tabanlı bir konuşmadır. İstek: yöntem + yol, başlıklar, isteğe bağlı gövde. Cevap: durum kodu, başlıklar, gövde. Tarayıcıda F12 → Network sekmesi her isteği bu parçalarla gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```http\nPOST /api/oneriler HTTP/1.1\nHost: ivme.ysfdurak.com\nContent-Type: application/json\nCookie: oturum=...\n\n{\"baslik\":\"Raf etiketi\",\"bolum\":\"Sevkiyat\"}\n\nHTTP/1.1 201 Created\nContent-Type: application/json\n\n{\"id\":42}\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "yöntem ve yol",
+        "başlık",
+        "gövde",
+        "durum kodu",
+        "F12 Network"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "HTTP metin tabanlı bir konuşmadır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Bir isteğin ve cevabın içi"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-02n",
+      "tur": "yaz",
+      "soru": "Bir isteğin ve cevabın içi: adım adım nasıl yaparsın?",
+      "cevap": "```http\nPOST /api/oneriler HTTP/1.1\nHost: ivme.ysfdurak.com\nContent-Type: application/json\nCookie: oturum=...\n\n{\"baslik\":\"Raf etiketi\",\"bolum\":\"Sevkiyat\"}\n\nHTTP/1.1 201 Created\nContent-Type: application/json\n\n{\"id\":42}\n```",
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "yöntem ve yol",
+        "başlık",
+        "gövde",
+        "durum kodu",
+        "F12 Network"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "HTTP metin tabanlı bir konuşmadır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Bir isteğin ve cevabın içi"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-03",
+      "tur": "yaz",
+      "soru": "REST: kaynak ve yöntem mantığı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "REST bir API'yi kaynaklar (isimler) ve yöntemler (fiiller) üzerine kurma alışkanlığıdır. Adres \"ne\", yöntem \"ne yapılacak\" der.",
+      "ozet": {
+        "konu": "REST: kaynak ve yöntem mantığı",
+        "arka": "**Ne işe yarar:** REST bir API'yi kaynaklar (isimler) ve yöntemler (fiiller) üzerine kurma alışkanlığıdır. Adres \"ne\", yöntem \"ne yapılacak\" der.\n\n**Alternatifler:** GraphQL: tek adres, istemci hangi alanları istediğini sorguyla söyler; RPC tarzı: `/komut` ucuna işlem adı gönderilir (İvme'nin tek komut ucu böyle). Hangisi seçilirse seçilsin tutarlılık önemlidir.",
+        "nerede": "",
+        "ne": "REST bir API'yi kaynaklar (isimler) ve yöntemler (fiiller) üzerine kurma alışkanlığıdır. Adres \"ne\", yöntem \"ne yapılacak\" der.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "GraphQL: tek adres, istemci hangi alanları istediğini sorguyla söyler; RPC tarzı: `/komut` ucuna işlem adı gönderilir (İvme'nin tek komut ucu böyle). Hangisi seçilirse seçilsin tutarlılık önemlidir.",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "GET /oneriler",
+            "maddeler": [
+              "liste",
+              "GET /oneriler/42: tek kayıt"
+            ]
+          },
+          {
+            "baslik": "POST /oneriler",
+            "maddeler": [
+              "yeni kayıt",
+              "cevap 201"
+            ]
+          },
+          {
+            "baslik": "PATCH /oneriler/42",
+            "maddeler": [
+              "kısmi güncelleme",
+              "PUT tamamını değiştirir"
+            ]
+          },
+          {
+            "baslik": "DELETE /oneriler/42",
+            "maddeler": [
+              "silme",
+              "cevap 204"
+            ]
+          }
+        ]
+      },
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "kaynak isim",
+        "yöntem fiil",
+        "201 oluşturuldu",
+        "GraphQL",
+        "RPC"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "REST bir API'yi kaynaklar (isimler) ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### REST: kaynak ve yöntem mantığı"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-03a",
+      "tur": "mulakatci",
+      "soru": "REST: kaynak ve yöntem mantığı: başka hangi yollar var, neden bu?",
+      "cevap": "GraphQL: tek adres, istemci hangi alanları istediğini sorguyla söyler; RPC tarzı: `/komut` ucuna işlem adı gönderilir (İvme'nin tek komut ucu böyle). Hangisi seçilirse seçilsin tutarlılık önemlidir.",
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "kaynak isim",
+        "yöntem fiil",
+        "201 oluşturuldu",
+        "GraphQL",
+        "RPC"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "REST bir API'yi kaynaklar (isimler) ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### REST: kaynak ve yöntem mantığı"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-04",
+      "tur": "yaz",
+      "soru": "CORS: başka siteden istek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tarayıcı, bir sayfadaki JavaScript'in başka bir alan adına istek atıp cevabı okumasını varsayılan olarak engeller (aynı köken politikası). Sunucu `Access-Control-Allow-Origin` başlığıyla hangi kökenlere izin verdiğini söyler. Bu bir tarayıcı kuralıdır; curl ve sunucudan sunucuya istekleri etkilemez.",
+      "ozet": {
+        "konu": "CORS: başka siteden istek",
+        "arka": "**Ne işe yarar:** Tarayıcı, bir sayfadaki JavaScript'in başka bir alan adına istek atıp cevabı okumasını varsayılan olarak engeller (aynı köken politikası). Sunucu `Access-Control-Allow-Origin` başlığıyla hangi kökenlere izin verdiğini söyler. Bu bir tarayıcı kuralıdır; curl ve sunucudan sunucuya istekleri etkilemez.",
+        "nerede": "",
+        "ne": "Tarayıcı, bir sayfadaki JavaScript'in başka bir alan adına istek atıp cevabı okumasını varsayılan olarak engeller (aynı köken politikası). Sunucu `Access-Control-Allow-Origin` başlığıyla hangi kökenlere izin verdiğini söyler. Bu bir tarayıcı kuralıdır; curl ve sunucudan sunucuya istekleri etkilemez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "aynı köken",
+        "Allow-Origin başlığı",
+        "yalnız tarayıcı",
+        "* dikkat"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "Tarayıcı, bir sayfadaki JavaScript'in…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### CORS: başka siteden istek"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-04s",
+      "tur": "senaryo",
+      "soru": "a.ysfdurak.com'daki sayfa, b.ysfdurak.com'daki API'den JSON okumaya çalışıyor ve konsolda CORS hatası çıkıyor. Ne yapılır?",
+      "cevap": "b'deki API cevabına izinli köken listesindeki adresi `Access-Control-Allow-Origin` olarak yazar; `*` herkese açar, kimlik bilgisi taşıyan istekte kullanılamaz.",
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "aynı köken",
+        "Allow-Origin başlığı",
+        "yalnız tarayıcı",
+        "* dikkat"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "Tarayıcı, bir sayfadaki JavaScript'in…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### CORS: başka siteden istek"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-05",
+      "tur": "yaz",
+      "soru": "Çerez ve önbellek başlıkları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`Set-Cookie` sunucunun tarayıcıya bir değer bırakmasıdır; tarayıcı onu aynı siteye her istekte geri gönderir (oturum böyle sürer). `Cache-Control` cevabın ne kadar süre saklanabileceğini söyler: `no-store` hiç, `max-age=3600` bir saat, `immutable` hiç değişmez.",
+      "ozet": {
+        "konu": "Çerez ve önbellek başlıkları",
+        "arka": "**Ne işe yarar:** `Set-Cookie` sunucunun tarayıcıya bir değer bırakmasıdır; tarayıcı onu aynı siteye her istekte geri gönderir (oturum böyle sürer). `Cache-Control` cevabın ne kadar süre saklanabileceğini söyler: `no-store` hiç, `max-age=3600` bir saat, `immutable` hiç değişmez.\n\n**Nasıl:** ```http\nSet-Cookie: oturum=abc; HttpOnly; Secure; SameSite=Lax; Path=/\nCache-Control: public, max-age=31536000, immutable   # adında sürüm olan dosya\nCache-Control: no-store                              # kişisel veri\n```",
+        "nerede": "",
+        "ne": "`Set-Cookie` sunucunun tarayıcıya bir değer bırakmasıdır; tarayıcı onu aynı siteye her istekte geri gönderir (oturum böyle sürer). `Cache-Control` cevabın ne kadar süre saklanabileceğini söyler: `no-store` hiç, `max-age=3600` bir saat, `immutable` hiç değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```http\nSet-Cookie: oturum=abc; HttpOnly; Secure; SameSite=Lax; Path=/\nCache-Control: public, max-age=31536000, immutable   # adında sürüm olan dosya\nCache-Control: no-store                              # kişisel veri\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "Set-Cookie",
+        "her istekte geri gelir",
+        "Cache-Control",
+        "no-store kişisel"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "`Set-Cookie` sunucunun tarayıcıya bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Çerez ve önbellek başlıkları"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-05n",
+      "tur": "yaz",
+      "soru": "Çerez ve önbellek başlıkları: adım adım nasıl yaparsın?",
+      "cevap": "```http\nSet-Cookie: oturum=abc; HttpOnly; Secure; SameSite=Lax; Path=/\nCache-Control: public, max-age=31536000, immutable   # adında sürüm olan dosya\nCache-Control: no-store                              # kişisel veri\n```",
+      "unite": "api-http",
+      "bolum": "Sıfırdan: URL, istek ve cevap",
+      "anahtar": [
+        "Set-Cookie",
+        "her istekte geri gelir",
+        "Cache-Control",
+        "no-store kişisel"
+      ],
+      "ipuclari": [
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "API ve HTTP › Sıfırdan: URL, istek ve cevap",
+        "`Set-Cookie` sunucunun tarayıcıya bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Çerez ve önbellek başlıkları"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-06",
+      "tur": "yaz",
       "soru": "HTTP yöntemleri: GET ve POST: ne işe yarar, ne zaman kullanılır?",
       "cevap": "GET bir şeyi okur ve sunucuda hiçbir şeyi değiştirmemelidir; POST veri gönderir ve durum değiştirir (kayıt açar, günceller). PUT ve DELETE de vardır ama projelerinde çoğunlukla GET ve POST kullanılıyor. Senin projelerinde: Emanet'te `GET /api/ozet` ana sayfa sayılarını getirir, `POST /api/cagri` yeni çağrı açar, `POST /api/cagri/onizle` çağrıyı açmadan önce yönlendirmeyi gösterir. Dikkat: Durum değiştiren bir işi GET ile yapma: bağlantı önizlemesi ya da tarayıcının ön yüklemesi bile o işi tetikleyebilir.",
       "ozet": {
@@ -2142,7 +3340,7 @@
       ]
     },
     {
-      "id": "km-api-http-02",
+      "id": "km-api-http-07",
       "tur": "yaz",
       "soru": "Durum kodları: 200, 401, 403, 404, 413, 429, 500: ne işe yarar, ne zaman kullanılır?",
       "cevap": "200 tamam. 401 kim olduğunu bilmiyorum (giriş ya da anahtar yok, süresi dolmuş). 403 seni tanıyorum ama izin yok. 404 yok (ya da bilerek yokmuş gibi). 413 gönderdiğin gövde çok büyük. 429 çok sık istek attın. 500 sunucuda beklenmeyen hata. Senin projelerinde: İvme'de MCP kapalıysa `/api/mcp` 404 döner (uç yokmuş gibi); geçersiz anahtar 401. Komut ucunda yabancı `Origin` 403. Güvenlik temelinde gövde sınırı 413 ve hız sınırı 429 her sunucu uygulamasında var.",
@@ -2210,7 +3408,7 @@
       ]
     },
     {
-      "id": "km-api-http-02s",
+      "id": "km-api-http-07s",
       "tur": "senaryo",
       "soru": "Kullanıcı \"kaydet'e bastım, olmadı\" diyor; Network sekmesinde 429 görüyorsun. Ne oldu, ne yaparsın?",
       "cevap": "Hız sınırına takıldı: kısa sürede çok istek gitmiş (çift tıklama, döngüye giren betik ya da gerçekten yoğun kullanım). Önce istemcide tekrar eden isteği bul; gerçek kullanımsa sınırı ve yük testini yeniden değerlendir.",
@@ -2235,7 +3433,7 @@
       ]
     },
     {
-      "id": "km-api-http-03",
+      "id": "km-api-http-08",
       "tur": "yaz",
       "soru": "JSON gövdesi ve Content-Type: ne işe yarar, ne zaman kullanılır?",
       "cevap": "API'ler veriyi JSON olarak taşır: `{\"konu\": 12, \"aciklama\": \"Yazıcı basmıyor\"}`. Content-Type başlığı sunucuya gövdenin nasıl okunacağını söyler. Senin projelerinde: Emanet'in hata cevapları `{\"detail\": \"…\"}` biçiminde ve `charset=utf-8` ile döner; böylece Türkçe ileti bozulmaz. MCP de JSON-RPC mesajlarını JSON gövdede taşır.",
@@ -2277,7 +3475,7 @@
       ]
     },
     {
-      "id": "km-api-http-04",
+      "id": "km-api-http-09",
       "tur": "yaz",
       "soru": "Başlıklar (headers): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İsteğin ve cevabın üst bilgisi. İstekte kim olduğun (`Authorization`, çerez), nereden geldiğin (`Origin`); cevapta tarayıcıya talimatlar (`Content-Security-Policy`, `Cache-Control`). Senin projelerinde: Emanet `/api/` ve `/mcp` cevaplarına `Cache-Control: no-store` ekliyor; kişisel veri tarayıcı ya da ara önbellekte kalmasın diye.",
@@ -2318,7 +3516,7 @@
       ]
     },
     {
-      "id": "km-api-http-05",
+      "id": "km-api-http-10",
       "tur": "yaz",
       "soru": "Emanet'in FastAPI uçları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "FastAPI, Python'da her işlevi bir adrese bağlayan çatı. Gelen JSON'u türüne göre denetler, yanlışsa 422 döner. Senin projelerinde: `/api/ozet`, `/api/tanimlar`, `/api/cagri/oneri`, `/api/cagri`, `/api/cihaz/{no}`, `/api/olcumler` gibi uçlar. Belge sayfaları (`/docs`) güvenlik temeli gereği kapalı.",
@@ -2360,7 +3558,7 @@
       ]
     },
     {
-      "id": "km-api-http-06",
+      "id": "km-api-http-11",
       "tur": "yaz",
       "soru": "İvme'nin tek komut ucu ve iyimser eşzamanlılık: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her iş için ayrı uç yerine tek uç: istemci komutu, verisini ve elindeki kaydın sürüm numarasını gönderir; sunucu yetkiyi ve aşamayı denetleyip uygular. Yazarken `UPDATE ... WHERE version=?` kullanılır: iki kişi aynı öneriyi aynı anda değiştirirse ikincisinin sürümü eski kalır ve 409 (çakışma) alır. Senin projelerinde: Kabul, ret, devir, kazanç gibi 50'ye yakın komut bu tek kapıdan geçer; oturum, origin ve boyut denetimi tek yerde.",
@@ -2409,7 +3607,7 @@
       ]
     },
     {
-      "id": "km-api-http-06s",
+      "id": "km-api-http-11s",
       "tur": "senaryo",
       "soru": "İki değerlendirici aynı öneriyi aynı anda açtı, ikisi de karar verdi. Ne olur?",
       "cevap": "İlk yazan kazanır; ikincinin isteğindeki sürüm artık eski olduğu için sunucu 409 (çakışma) döner ve kullanıcıya kaydın değiştiği söylenir. Kimsenin kararı sessizce ezilmez.",
@@ -2434,7 +3632,7 @@
       ]
     },
     {
-      "id": "km-api-http-07",
+      "id": "km-api-http-12",
       "tur": "yaz",
       "soru": "Sağlık ucu (/healthz): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Uygulamanın ayakta olup olmadığını söyleyen küçük adres. Docker HEALTHCHECK, Caddy ve kesinti izleme buna bakar. Senin projelerinde: ysfdurak.com'daki Sağlık kontrolü iş akışı 10 dakikada bir projelerin adreslerini yoklar; düşerse haber verir.",
@@ -2475,7 +3673,7 @@
       ]
     },
     {
-      "id": "km-api-http-08",
+      "id": "km-api-http-13",
       "tur": "yaz",
       "soru": "curl ile API denemek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Arayüz olmadan bir uca istek atar: `curl -s <adres> -H \"Authorization: Bearer …\" -H \"Content-Type: application/json\" -d '{…}'`. `-d` verilince istek POST olur. Senin projelerinde: İvme MCP rehberindeki deneme komutu `tools/call` ile `bekleyen_islerim` aracını çağırıyor.",
@@ -2517,7 +3715,7 @@
       ]
     },
     {
-      "id": "km-api-http-09",
+      "id": "km-api-http-14",
       "tur": "yaz",
       "soru": "Bearer anahtarı ve Authorization başlığı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Çerez yerine anahtarla kimlik: programdan programa erişimde kullanılır. Sunucu anahtarı düz saklamaz, özetini (SHA-256) saklar ve gelen anahtarın özetini karşılaştırır. Senin projelerinde: İvme MCP anahtarları `ivme_…` ile başlar, 90 gün geçerli, kişi başına en fazla 3. Emanet `_mcp_yetkili` işlevinde özetleri `hmac.compare_digest` ile karşılaştırıyor.",
@@ -2590,7 +3788,7 @@
       ]
     },
     {
-      "id": "km-api-http-10",
+      "id": "km-api-http-15",
       "tur": "yaz",
       "soru": "Web kancası (webhook): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Uygulamanın bir olay olunca başka bir adrese POST atması. Karşı taraf (Teams, Power Automate, kendi servisin) bu isteği alıp işini yapar. Senin projelerinde: İvme e-postayı Microsoft 365 yerine web kancasıyla da gönderebiliyor; Emanet'in otomasyonunda Teams akışı var.",
@@ -2631,7 +3829,7 @@
       ]
     },
     {
-      "id": "km-api-http-11",
+      "id": "km-api-http-16",
       "tur": "yaz",
       "soru": "Microsoft Graph: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Microsoft 365 verisine (posta, kullanıcılar, Teams) açılan API. Uygulama kaydı bir istemci kimliği ve gizli değer alır; izinler (ör. `User.Read.All`, Application) yönetici onayıyla verilir. Senin projelerinde: İvme 1.2.0: e-posta Graph ile gönderilebiliyor ve \"Microsoft 365'ten getir\" kişileri rehberden alıyor; bunun için User.Read.All (Application) izni gerekiyor. Gizli değerler cevaplarda hiç dönmüyor.",
@@ -2674,6 +3872,187 @@
     },
     {
       "id": "km-mcp-01",
+      "tur": "yaz",
+      "soru": "Model yalnız metin üretir: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dil modeli kendi başına hiçbir sisteme dokunamaz; yalnız metin üretir. Eğitildiği tarihten sonraki ya da senin şirketine ait veriyi bilmez. Ona bir **araç** tanıtılırsa (\"risk_haritasi adında bir araç var, şu parametreleri alır\") model aracı çağırmaya karar verir; aracı asıl çalıştıran ise uygulamadır, sonucu modele geri verir.",
+      "ozet": {
+        "konu": "Model yalnız metin üretir",
+        "arka": "**Ne işe yarar:** Dil modeli kendi başına hiçbir sisteme dokunamaz; yalnız metin üretir. Eğitildiği tarihten sonraki ya da senin şirketine ait veriyi bilmez. Ona bir **araç** tanıtılırsa (\"risk_haritasi adında bir araç var, şu parametreleri alır\") model aracı çağırmaya karar verir; aracı asıl çalıştıran ise uygulamadır, sonucu modele geri verir.",
+        "nerede": "",
+        "ne": "Dil modeli kendi başına hiçbir sisteme dokunamaz; yalnız metin üretir. Eğitildiği tarihten sonraki ya da senin şirketine ait veriyi bilmez. Ona bir **araç** tanıtılırsa (\"risk_haritasi adında bir araç var, şu parametreleri alır\") model aracı çağırmaya karar verir; aracı asıl çalıştıran ise uygulamadır, sonucu modele geri verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Kullanıcı soru sorar",
+          "istemci (Claude) modele soruyu ve araç listesini verir",
+          "model \"risk_haritasi aracını çağır\" der",
+          "istemci MCP sunucusuna isteği gönderir",
+          "sunucu kendi veritabanından cevabı üretir",
+          "sonuç modele döner",
+          "model cevabı kullanıcı diliyle yazar"
+        ]
+      },
+      "unite": "mcp",
+      "bolum": "Sıfırdan: yapay zekâ neden araç kullanır?",
+      "anahtar": [
+        "model metin üretir",
+        "araç dış dünya",
+        "çağrıyı uygulama yapar"
+      ],
+      "ipuclari": [
+        "MCP › Sıfırdan: yapay zekâ neden araç kullanır?",
+        "MCP › Sıfırdan: yapay zekâ neden araç kullanır?",
+        "Dil modeli kendi başına hiçbir sisteme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Model yalnız metin üretir"
+        }
+      ]
+    },
+    {
+      "id": "km-mcp-02",
+      "tur": "yaz",
+      "soru": "MCP'nin çözdüğü sorun: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "MCP'den önce her yapay zekâ uygulaması her servis için ayrı bağlantı kodu yazıyordu. MCP (Model Context Protocol) ortak bir fiştir: bir servis bir kez MCP sunucusu yazar, MCP konuşan her istemci (Claude, IDE'ler, başka ajanlar) onu kullanır. USB'nin cihazlar için yaptığını yapay zekâ araçları için yapar.",
+      "ozet": {
+        "konu": "MCP'nin çözdüğü sorun",
+        "arka": "**Ne işe yarar:** MCP'den önce her yapay zekâ uygulaması her servis için ayrı bağlantı kodu yazıyordu. MCP (Model Context Protocol) ortak bir fiştir: bir servis bir kez MCP sunucusu yazar, MCP konuşan her istemci (Claude, IDE'ler, başka ajanlar) onu kullanır. USB'nin cihazlar için yaptığını yapay zekâ araçları için yapar.",
+        "nerede": "",
+        "ne": "MCP'den önce her yapay zekâ uygulaması her servis için ayrı bağlantı kodu yazıyordu. MCP (Model Context Protocol) ortak bir fiştir: bir servis bir kez MCP sunucusu yazar, MCP konuşan her istemci (Claude, IDE'ler, başka ajanlar) onu kullanır. USB'nin cihazlar için yaptığını yapay zekâ araçları için yapar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "MCP",
+          "alt": [
+            {
+              "ad": "İstemci (host): Claude, VS Code gibi yapay zekâ uygulaması",
+              "alt": []
+            },
+            {
+              "ad": "Sunucu: senin servisin; araçları tanımlar",
+              "alt": []
+            },
+            {
+              "ad": "Araçlar (tools): çağrılabilen işlemler",
+              "alt": []
+            },
+            {
+              "ad": "Kaynaklar (resources): okunabilen belgeler ve veriler",
+              "alt": []
+            },
+            {
+              "ad": "İstemler (prompts): hazır görev şablonları",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "mcp",
+      "bolum": "Sıfırdan: yapay zekâ neden araç kullanır?",
+      "anahtar": [
+        "ortak fiş",
+        "bir kez yaz her yerde kullan",
+        "araç kaynak istem"
+      ],
+      "ipuclari": [
+        "MCP › Sıfırdan: yapay zekâ neden araç kullanır?",
+        "MCP › Sıfırdan: yapay zekâ neden araç kullanır?",
+        "MCP'den önce her yapay zekâ uygulaması…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### MCP'nin çözdüğü sorun"
+        }
+      ]
+    },
+    {
+      "id": "km-mcp-03",
+      "tur": "yaz",
+      "soru": "Ne zaman MCP, ne zaman normal API?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Normal API'yi bir programcı kod yazarak çağırır; MCP aracını yapay zekâ doğal dil isteğinden yola çıkarak çağırır. Aynı çekirdeğin üstüne ikisi birden konabilir (ikili yapı). Dikkat: Yapay zekâ yanlış aracı ya da yanlış parametreyi seçebilir. Yazan araçlar onay ister, okuyan araçlar salt okuma işaretlenir, yetki her çağrıda sunucuda denetlenir.",
+      "ozet": {
+        "konu": "Ne zaman MCP, ne zaman normal API?",
+        "arka": "**Ne işe yarar:** Normal API'yi bir programcı kod yazarak çağırır; MCP aracını yapay zekâ doğal dil isteğinden yola çıkarak çağırır. Aynı çekirdeğin üstüne ikisi birden konabilir (ikili yapı).\n\n**Dikkat:** Yapay zekâ yanlış aracı ya da yanlış parametreyi seçebilir. Yazan araçlar onay ister, okuyan araçlar salt okuma işaretlenir, yetki her çağrıda sunucuda denetlenir.",
+        "nerede": "",
+        "ne": "Normal API'yi bir programcı kod yazarak çağırır; MCP aracını yapay zekâ doğal dil isteğinden yola çıkarak çağırır. Aynı çekirdeğin üstüne ikisi birden konabilir (ikili yapı).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yapay zekâ yanlış aracı ya da yanlış parametreyi seçebilir. Yazan araçlar onay ister, okuyan araçlar salt okuma işaretlenir, yetki her çağrıda sunucuda denetlenir.",
+        "kars": [
+          {
+            "baslik": "Web arayüzü",
+            "maddeler": [
+              "insan tıklar",
+              "günlük iş"
+            ]
+          },
+          {
+            "baslik": "REST API",
+            "maddeler": [
+              "program çağırır",
+              "entegrasyon ve otomasyon"
+            ]
+          },
+          {
+            "baslik": "MCP",
+            "maddeler": [
+              "yapay zekâ çağırır",
+              "\"bana en riskli 5 kişiyi göster\" gibi sorular"
+            ]
+          }
+        ]
+      },
+      "unite": "mcp",
+      "bolum": "Sıfırdan: yapay zekâ neden araç kullanır?",
+      "anahtar": [
+        "API program için",
+        "MCP yapay zekâ için",
+        "ikili yapı",
+        "yazan araç onaylı"
+      ],
+      "ipuclari": [
+        "MCP › Sıfırdan: yapay zekâ neden araç kullanır?",
+        "MCP › Sıfırdan: yapay zekâ neden araç kullanır?",
+        "Normal API'yi bir programcı kod…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Ne zaman MCP, ne zaman normal API?"
+        }
+      ]
+    },
+    {
+      "id": "km-mcp-04",
       "tur": "yaz",
       "soru": "MCP nedir: araçlar ve JSON-RPC: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu araçlarını tanıtır (ad, açıklama, giriş şeması), istemci gerektiğinde çağırır. Mesajlar JSON-RPC: `initialize` tanışma, `tools/list` araç listesi, `tools/call` çağrı, `ping` yoklama. Senin projelerinde: İvme'de istek `app/api/mcp/route.ts`'e gelir, `lib/mcp-protocol.ts` mesajı çözer, `lib/mcp-tools.ts` aracı çalıştırır.",
@@ -2723,7 +4102,7 @@
       ]
     },
     {
-      "id": "km-mcp-02",
+      "id": "km-mcp-05",
       "tur": "yaz",
       "soru": "İki taşıma: stdio ve Streamable HTTP: ne işe yarar, ne zaman kullanılır?",
       "cevap": "stdio: istemci sunucuyu kendi bilgisayarında program olarak başlatır, mesajlar giriş-çıkış üzerinden gider; yerel dosyalara erişen araçlar için. Streamable HTTP: sunucu bir web adresidir (`/api/mcp`), istemci HTTP ile bağlanır; sunucudaki veriye erişen araçlar için. Senin projelerinde: Measure Sieve stdio: `node server.mjs <izinli klasör>`. İvme ve Emanet Streamable HTTP: İvme `/api/mcp`, Emanet `/mcp` (`stateless_http=True`: her istek bağımsız, sunucu oturum tutmaz).",
@@ -2783,7 +4162,7 @@
       ]
     },
     {
-      "id": "km-mcp-02s",
+      "id": "km-mcp-05s",
       "tur": "senaryo",
       "soru": "Bir mülakatçı \"Measure Sieve'in MCP'sini neden sunucuya koymadın?\" diye soruyor. Cevabın?",
       "cevap": "Araçlar kullanıcının bilgisayarındaki PBIX/PBIP dosyalarını ve açık Power BI Desktop'ı okuyor. Dosya sunucuya gitmesin diye sunucu yerelde stdio ile çalışıyor; yalnız izinli klasörleri görüyor.",
@@ -2808,7 +4187,7 @@
       ]
     },
     {
-      "id": "km-mcp-03",
+      "id": "km-mcp-06",
       "tur": "yaz",
       "soru": "Salt okuma ve araç işaretleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`readOnlyHint: true` aracın hiçbir şeyi değiştirmediğini, `destructiveHint` silip silmediğini, `openWorldHint` dış dünyaya çıkıp çıkmadığını istemciye söyler. İstemci yazan araçlar için kullanıcıdan onay isteyebilir. Senin projelerinde: Measure Sieve araçlarının çoğu `readOnlyHint: true`; devir belgesini diske yazan araç `readOnlyHint: false, destructiveHint: false` ve var olan dosyanın üzerine yazmıyor. İvme'nin 5 aracı salt okuma: kabul, ret gibi kararlar web'de kalıyor.",
@@ -2849,7 +4228,7 @@
       ]
     },
     {
-      "id": "km-mcp-04",
+      "id": "km-mcp-07",
       "tur": "yaz",
       "soru": "İvme: tek paket, varsayılan kapalı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "MCP kodu her kurulumda var ama sistem yöneticisi açana kadar kapalı (uç 404 döner). Kurum hiç açılmasın isterse BT kilidi `IVME_EDITION=surec` verir. Senin projelerinde: 1.0.2'ye kadar iki ayrı paket (süreç ve yapay zekâ) vardı; Aralık 2026'da tek pakete geçildi. Araçlar: `bekleyen_islerim`, `oneri_detayi`, `benzer_oneriler`, `gecikenler`, `kazanc_ozeti`.",
@@ -2899,7 +4278,7 @@
       ]
     },
     {
-      "id": "km-mcp-05",
+      "id": "km-mcp-08",
       "tur": "yaz",
       "soru": "Görünürlük kuralı tek yerde: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Model, anahtar sahibinin web'de görebildiğinden fazlasını göremez; anonim önerenin adı MCP'de de gizli. Araçlar çekirdeğin aynı işlevlerini çağırır. Senin projelerinde: Yetki kuralı değişirse web ve MCP birlikte değişir; MCP için kural kopyalanmadı. Model ekleri (fotoğraf, PDF) görmez.",
@@ -2941,7 +4320,7 @@
       ]
     },
     {
-      "id": "km-mcp-06",
+      "id": "km-mcp-09",
       "tur": "yaz",
       "soru": "Anahtar yönetimi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kişi kendi anahtarını üretir; bir kez gösterilir, 90 gün geçerli, kişi başına en fazla 3. Veritabanında SHA-256 özeti tutulur. Kişi pasife alınırsa, anahtar iptal edilirse ya da MCP kapatılırsa anahtar çalışmaz. Senin projelerinde: Emanet'te anahtar özetleri ortam değişkeninden okunur ve `hmac.compare_digest` ile karşılaştırılır.",
@@ -2983,7 +4362,7 @@
       ]
     },
     {
-      "id": "km-mcp-07",
+      "id": "km-mcp-10",
       "tur": "yaz",
       "soru": "Emanet ve Usta araçları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Risk haritası, ya giderse analizi, tek kişiye kalan konular, çağrı açma ve listeleme, devir ve eğitim planı gibi işler sohbetten yapılır. Senin projelerinde: Emanet'in MCP'si web sunucusuyla aynı süreçte `/mcp` adresinde; veriler sentetik ve her gece sıfırlanıyor. Bu sohbette de Emanet ve Pusula sunucuları bağlı.",
@@ -3025,7 +4404,7 @@
       ]
     },
     {
-      "id": "km-mcp-08",
+      "id": "km-mcp-11",
       "tur": "yaz",
       "soru": "Measure Sieve: izinli klasör ve Desktop köprüsü: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu yalnız başlatırken verilen klasörlerin içini okur; dışarıdaki yolu reddeder. Açık Power BI Desktop'a PowerShell köprüsüyle bağlanıp sayıları ölçer. Senin projelerinde: Dokuz araç: `modeli_tara`, `oge_detayi`, `soyagaci`, `devir_belgesi`, `silme_plani`, `temiz_kopya_olustur`, `desktop_listele`, `degerleri_olc`, `degerleri_karsilastir`.",
@@ -3067,6 +4446,246 @@
     },
     {
       "id": "km-yapay-zeka-01",
+      "tur": "yaz",
+      "soru": "Kavramların iç içe hali: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bu kelimeler sık karıştırılır; her biri bir öncekinin alt kümesidir.",
+      "ozet": {
+        "konu": "Kavramların iç içe hali",
+        "arka": "**Ne işe yarar:** Bu kelimeler sık karıştırılır; her biri bir öncekinin alt kümesidir.",
+        "nerede": "",
+        "ne": "Bu kelimeler sık karıştırılır; her biri bir öncekinin alt kümesidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Yapay zekâ: insan zekâsı gerektiren işi yapan her sistem",
+          "alt": [
+            {
+              "ad": "Kural tabanlı sistemler: insanın yazdığı eğer-ise kuralları",
+              "alt": []
+            },
+            {
+              "ad": "Makine öğrenmesi: kuralı veriden öğrenen sistemler",
+              "alt": [
+                {
+                  "ad": "Klasik yöntemler: karar ağacı, lojistik regresyon, kümeleme",
+                  "alt": []
+                },
+                {
+                  "ad": "Derin öğrenme: çok katmanlı sinir ağları",
+                  "alt": [
+                    {
+                      "ad": "Büyük dil modelleri (LLM): metinle eğitilmiş çok büyük ağlar; Claude, GPT",
+                      "alt": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unite": "yapay-zeka",
+      "bolum": "Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+      "anahtar": [
+        "yapay zekâ en geniş",
+        "makine öğrenmesi veriden",
+        "derin öğrenme",
+        "LLM"
+      ],
+      "ipuclari": [
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Bu kelimeler sık karıştırılır; her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
+          "alinti": "### Kavramların iç içe hali"
+        }
+      ]
+    },
+    {
+      "id": "km-yapay-zeka-02",
+      "tur": "yaz",
+      "soru": "Eğitim ve çıkarım: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir model iki dönemden geçer. **Eğitim:** model örneklerden (geçmiş çağrılar ve doğru ekipleri, milyonlarca metin) kalıpları öğrenir; ağır ve pahalıdır, bir kez yapılır. **Çıkarım (inference):** eğitilmiş model yeni bir girdiye cevap verir; her kullanımda olan budur. Model eğitimden sonra kendiliğinden öğrenmez; yeni bilgi için ya yeniden eğitilir ya da bilgi isteme eklenir (RAG, araç). Senin projelerinde: Emanet'teki Usta çağrı yönlendirme modeli geçmiş çağrılardan eğitilen klasik bir modeldir; başarısı ayrılmış test verisinde ölçülür.",
+      "ozet": {
+        "konu": "Eğitim ve çıkarım",
+        "arka": "**Ne işe yarar:** Bir model iki dönemden geçer. **Eğitim:** model örneklerden (geçmiş çağrılar ve doğru ekipleri, milyonlarca metin) kalıpları öğrenir; ağır ve pahalıdır, bir kez yapılır. **Çıkarım (inference):** eğitilmiş model yeni bir girdiye cevap verir; her kullanımda olan budur. Model eğitimden sonra kendiliğinden öğrenmez; yeni bilgi için ya yeniden eğitilir ya da bilgi isteme eklenir (RAG, araç).\n\n**Senin projelerinde:** Emanet'teki Usta çağrı yönlendirme modeli geçmiş çağrılardan eğitilen klasik bir modeldir; başarısı ayrılmış test verisinde ölçülür.",
+        "nerede": "",
+        "ne": "Bir model iki dönemden geçer. **Eğitim:** model örneklerden (geçmiş çağrılar ve doğru ekipleri, milyonlarca metin) kalıpları öğrenir; ağır ve pahalıdır, bir kez yapılır. **Çıkarım (inference):** eğitilmiş model yeni bir girdiye cevap verir; her kullanımda olan budur. Model eğitimden sonra kendiliğinden öğrenmez; yeni bilgi için ya yeniden eğitilir ya da bilgi isteme eklenir (RAG, araç).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Emanet'teki Usta çağrı yönlendirme modeli geçmiş çağrılardan eğitilen klasik bir modeldir; başarısı ayrılmış test verisinde ölçülür.",
+        "dikkat": "",
+        "akis": [
+          "Geçmiş veri",
+          "özelliklere çevir",
+          "eğit",
+          "test verisinde ölç (doğruluk)",
+          "yeterliyse kullan",
+          "yeni çağrı gelir",
+          "tahmin (çıkarım)",
+          "zamanla veri değişir",
+          "yeniden eğit"
+        ]
+      },
+      "unite": "yapay-zeka",
+      "bolum": "Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+      "anahtar": [
+        "eğitim bir kez",
+        "çıkarım her seferinde",
+        "test verisi",
+        "yeniden eğitim"
+      ],
+      "ipuclari": [
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Bir model iki dönemden geçer.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
+          "alinti": "### Eğitim ve çıkarım"
+        }
+      ]
+    },
+    {
+      "id": "km-yapay-zeka-03",
+      "tur": "yaz",
+      "soru": "Dil modeli neden yanılır (halüsinasyon)?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dil modeli \"bir sonraki en olası kelimeyi\" üretir; doğruluğu denetleyen ayrı bir bilgi bankası yoktur. Bilmediği bir şeyi sorduğunda akıcı ama yanlış bir cevap kurabilir: uydurma kaynak, olmayan bir fonksiyon, yanlış sayı. Bu bir hata değil, yöntemin doğası.",
+      "ozet": {
+        "konu": "Dil modeli neden yanılır (halüsinasyon)?",
+        "arka": "**Ne işe yarar:** Dil modeli \"bir sonraki en olası kelimeyi\" üretir; doğruluğu denetleyen ayrı bir bilgi bankası yoktur. Bilmediği bir şeyi sorduğunda akıcı ama yanlış bir cevap kurabilir: uydurma kaynak, olmayan bir fonksiyon, yanlış sayı. Bu bir hata değil, yöntemin doğası.",
+        "nerede": "",
+        "ne": "Dil modeli \"bir sonraki en olası kelimeyi\" üretir; doğruluğu denetleyen ayrı bir bilgi bankası yoktur. Bilmediği bir şeyi sorduğunda akıcı ama yanlış bir cevap kurabilir: uydurma kaynak, olmayan bir fonksiyon, yanlış sayı. Bu bir hata değil, yöntemin doğası.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Riski azaltır",
+            "maddeler": [
+              "kaynak belge vermek (RAG), araçla gerçek veri çektirmek, \"bilmiyorsan söyle\" demek"
+            ]
+          },
+          {
+            "baslik": "Riski yakalar",
+            "maddeler": [
+              "çıktıyı testle ya da kaynakla doğrulamak, sayıları kodla hesaplatmak"
+            ]
+          },
+          {
+            "baslik": "Riski artırır",
+            "maddeler": [
+              "tarih, sayı, kişi adı, sürüm numarası, çok uzun ve belirsiz istem"
+            ]
+          }
+        ]
+      },
+      "unite": "yapay-zeka",
+      "bolum": "Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+      "anahtar": [
+        "olası kelime",
+        "akıcı ama yanlış",
+        "kaynak ver",
+        "doğrula"
+      ],
+      "ipuclari": [
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Dil modeli \"bir sonraki en olası…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
+          "alinti": "### Dil modeli neden yanılır (halüsinasyon)?"
+        }
+      ]
+    },
+    {
+      "id": "km-yapay-zeka-04",
+      "tur": "yaz",
+      "soru": "Doğruluk nasıl ölçülür?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir modelin \"iyi\" olduğu sezgiyle değil, modelin hiç görmediği ayrılmış veriyle ölçülür. Sınıflandırmada doğruluk (accuracy) yanıltıcı olabilir: verinin %90'ı tek sınıfsa her şeye o sınıf diyen model %90 doğru görünür. Bu yüzden kesinlik (precision), duyarlılık (recall) ve sınıf başına sonuçlara da bakılır.",
+      "ozet": {
+        "konu": "Doğruluk nasıl ölçülür?",
+        "arka": "**Ne işe yarar:** Bir modelin \"iyi\" olduğu sezgiyle değil, modelin hiç görmediği ayrılmış veriyle ölçülür. Sınıflandırmada doğruluk (accuracy) yanıltıcı olabilir: verinin %90'ı tek sınıfsa her şeye o sınıf diyen model %90 doğru görünür. Bu yüzden kesinlik (precision), duyarlılık (recall) ve sınıf başına sonuçlara da bakılır.",
+        "nerede": "",
+        "ne": "Bir modelin \"iyi\" olduğu sezgiyle değil, modelin hiç görmediği ayrılmış veriyle ölçülür. Sınıflandırmada doğruluk (accuracy) yanıltıcı olabilir: verinin %90'ı tek sınıfsa her şeye o sınıf diyen model %90 doğru görünür. Bu yüzden kesinlik (precision), duyarlılık (recall) ve sınıf başına sonuçlara da bakılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Doğruluk",
+            "doğru tahmin / bütün tahmin"
+          ],
+          [
+            "Kesinlik",
+            "\"A\" dediklerinden gerçekten A olan (yanlış alarm ölçüsü)"
+          ],
+          [
+            "Duyarlılık",
+            "gerçek A'lardan yakalanan (kaçırma ölçüsü)"
+          ]
+        ]
+      },
+      "unite": "yapay-zeka",
+      "bolum": "Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+      "anahtar": [
+        "ayrılmış test verisi",
+        "doğruluk yanıltır",
+        "kesinlik",
+        "duyarlılık"
+      ],
+      "ipuclari": [
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Yapay zekâ › Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli",
+        "Bir modelin \"iyi\" olduğu sezgiyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
+          "alinti": "### Doğruluk nasıl ölçülür?"
+        }
+      ]
+    },
+    {
+      "id": "km-yapay-zeka-05",
       "tur": "yaz",
       "soru": "Büyük dil modeli (LLM) ne yapar?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Çok büyük miktarda metinle eğitilmiş, verilen metnin devamını kelime parçası (token) token tahmin eden bir model. \"Anlama\" bu tahminin çok iyi olmasından doğar: soru, bağlam ve talimatı okuyup en olası iyi cevabı üretir. Dikkat: Model bilmediği şeyi de akıcı bir dille uydurabilir (halüsinasyon). Bu yüzden önemli bilgi kaynaktan doğrulanır, sayılar hesapla üretilir, model \"kaynakta yoksa söyle\" diye yönlendirilir.",
@@ -3115,7 +4734,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-02",
+      "id": "km-yapay-zeka-06",
       "tur": "yaz",
       "soru": "Token, bağlam penceresi ve maliyet: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Token metnin parçası (Türkçede kabaca bir kelime 2–3 token). Bağlam penceresi modelin tek seferde okuyabileceği toplam token. Ücret giren ve çıkan token sayısına göre; uzun belge göndermek pahalı ve yavaş. Senin projelerinde: Diyalog'da ziyaretçi, site ve kanal başına günlük sınır ve Anthropic konsolunda harcama tavanı var (güvenlik temeli: maliyet saldırısına karşı).",
@@ -3157,7 +4776,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-03",
+      "id": "km-yapay-zeka-07",
       "tur": "yaz",
       "soru": "İstem (prompt) yazmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Modele rol, görev, kurallar, örnekler ve çıktı biçimi verilir. İyi istem: açık hedef, sınırlar (\"yalnız verilen metinden\"), örnek iyi ve kötü cevap, yapılandırılmış çıktı (JSON). Ne zaman: Her model çağrısında; istem de kod gibi sürümlenir ve test edilir.",
@@ -3199,7 +4818,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-04",
+      "id": "km-yapay-zeka-08",
       "tur": "yaz",
       "soru": "API ile model çağırmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Uygulama modele HTTP isteği gönderir (model adı, sistem istemi, mesajlar), cevabı alır. Anahtar asla tarayıcıya gitmez: çağrı her zaman sunucudan yapılır. Senin projelerinde: Diyalog Atölyesi Anthropic API kullanıyor; SQLite'ta yalnız sayaçlar tutuluyor.",
@@ -3241,7 +4860,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-04n",
+      "id": "km-yapay-zeka-08n",
       "tur": "yaz",
       "soru": "API ile model çağırmak: adım adım nasıl yaparsın?",
       "cevap": "```python\nimport anthropic\nistemci = anthropic.Anthropic()          # ANTHROPIC_API_KEY ortam değişkeninden\ncevap = istemci.messages.create(\n    model=\"claude-sonnet-5-5\", max_tokens=800,\n    system=\"Sen bir mülakat koçusun. Yalnız Türkçe cevap ver.\",\n    messages=[{\"role\": \"user\", \"content\": \"Bu cevabımı değerlendir: ...\"}])\nprint(cevap.content[0].text)\n```",
@@ -3266,7 +4885,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-05",
+      "id": "km-yapay-zeka-09",
       "tur": "yaz",
       "soru": "Araç kullanımı ve MCP: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Model cevap yerine \"şu aracı şu girdiyle çağır\" der; uygulama aracı çalıştırıp sonucu modele verir, model sonucu kullanarak cevaplar. MCP bu araçları standart biçimde sunmanın yolu. Senin projelerinde: Emanet, Pusula, İvme ve Measure Sieve MCP sunucusu sunuyor; Claude bu sohbette Emanet ve Pusula araçlarını çağırabiliyor.",
@@ -3307,7 +4926,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-06",
+      "id": "km-yapay-zeka-10",
       "tur": "yaz",
       "soru": "RAG: belgeden cevap: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Soruya göre ilgili belge parçaları aranır (anahtar kelime ya da gömme benzerliği), modele yalnız onlar verilir, model cevabı bu parçalardan kurar ve kaynak gösterir. Modeli yeniden eğitmeden kendi belgelerinle çalışmanın yolu.",
@@ -3356,7 +4975,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-06a",
+      "id": "km-yapay-zeka-10a",
       "tur": "mulakatci",
       "soru": "RAG: belgeden cevap: başka hangi yollar var, neden bu?",
       "cevap": "Modeli ince ayarla eğitmek (pahalı, bilgi güncellenince yeniden gerekir); bütün belgeyi bağlama koymak (küçük belgede basit, büyükte pahalı).",
@@ -3380,7 +4999,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-07",
+      "id": "km-yapay-zeka-11",
       "tur": "yaz",
       "soru": "Gömme (embedding) ve benzerlik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. \"Yazıcı basmıyor\" ile \"printer çıktı vermiyor\" kelimeleri ortak olmasa da benzer bulunur. Senin projelerinde: İvme benzer öneriyi kelime eşleştirmeyle buluyor (ilk 5 harf kök, eş anlamlılar, Jaccard); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
@@ -3421,7 +5040,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-07a",
+      "id": "km-yapay-zeka-11a",
       "tur": "mulakatci",
       "soru": "Gömme (embedding) ve benzerlik: başka hangi yollar var, neden bu?",
       "cevap": "Kelime eşleştirme (Jaccard, TF-IDF): model gerektirmez, açıklanabilir, Türkçe ek sorunu kök almayla hafifletilir.",
@@ -3445,7 +5064,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-08",
+      "id": "km-yapay-zeka-12",
       "tur": "yaz",
       "soru": "Kural tabanlı, klasik makine öğrenmesi, dil modeli: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kural tabanlı: kuralı biliyorsan en ucuz, açıklanabilir ve tutarlı yol. Klasik makine öğrenmesi (sınıflandırma, regresyon): geçmiş veriden örüntü öğrenir, hızlı ve ucuz çalışır, ölçülebilir. Dil modeli: serbest metni anlamak, üretmek, özetlemek; esnek ama pahalı, yavaş ve her seferinde biraz farklı. Senin projelerinde: Emanet konu ve kişi önerisini scikit-learn ile geçmiş çağrılardan öğreniyor (klasik ML; başarısı zaman bazlı ölçülüyor). İvme'de puanlama ve ödül kurallı. Aday Atölyesi bilerek yapay zekâ çağırmıyor: aday metni modele gitmiyor, kullanıcı başına maliyet yok. Diyalog ise serbest konuşma gerektirdiği için dil modeli kullanıyor.",
@@ -3519,7 +5138,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-08s",
+      "id": "km-yapay-zeka-12s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"neden Emanet'te ChatGPT kullanmadın?\" diyor.",
       "cevap": "Görev sınıflandırma: çağrı metninden konu ve kişi önermek. Geçmiş çağrılar etiketli olduğu için klasik model bunu milisaniyede, kurum içinde, ücretsiz ve ölçülebilir başarıyla yapıyor; veri dışarı çıkmıyor. Dil modeli serbest metin üretimi gerektiğinde (ör. çözüm notunu özetlemek) eklenebilir.",
@@ -3544,7 +5163,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-09",
+      "id": "km-yapay-zeka-13",
       "tur": "yaz",
       "soru": "Kurum verisi ve dış yapay zekâ: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kurum verisini dış bir modele göndermek KVKK ve gizlilik sorusudur. Seçenekler: hiç göndermemek, maskeleyerek göndermek, kurumun kendi (şirket içi) modelini kullanmak, sözleşmeli kurumsal API. Senin projelerinde: İvme'nin MCP'si yalnız kurumun kendi sunucusundaki yapay zekâya bağlanmak için; \"önerilerin dışarı gitmemesi istemci tarafındaki karardır\" diye açıkça yazıyor. Sırdaş projesi veriyi modele göndermeden önce maskeleyip sonra geri koyuyor.",
@@ -3586,7 +5205,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-10",
+      "id": "km-yapay-zeka-14",
       "tur": "yaz",
       "soru": "Claude ile geliştirme: kim ne yaptı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kodu yapay zekâ yazabilir; problemi tanımlamak, kapsamı belirlemek, alan bilgisini koymak, kararları vermek, sonucu doğrulamak insanın işidir. Mülakatta bu ayrımı açıkça anlatabilmek güven verir. Senin projelerinde: Proje sayfalarında \"Benim rolüm ve yapım süreci\" bölümü bunu yazıyor; Hâkimiyet Atölyesi de kodu bilmen için var.",
@@ -3628,7 +5247,7 @@
       ]
     },
     {
-      "id": "km-yapay-zeka-11",
+      "id": "km-yapay-zeka-15",
       "tur": "yaz",
       "soru": "Yapay zekâ çıktısını doğrulamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Test (kod), kaynak denetimi (belge), ölçüm (model başarısı), alan uzmanı gözü (gerçekçilik). \"Yapay zekâ yazdı\" bir gerekçe değildir; doğrulanmamış çıktı yayımlanmaz. Senin projelerinde: Hâkimiyet sorularının her kaynağı CI'da denetleniyor; belgelerdeki sayılar yeniden ölçülüp düzeltildi (Emanet model başarısı, İvme öneri ölçeği).",

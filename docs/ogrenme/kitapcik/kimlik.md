@@ -2,6 +2,29 @@
 
 "Uygulamaya kullanıcı hesabı ekleyelim" cümlesi küçük görünür ama beraberinde parola saklama, oturum, parola sıfırlama, roller, kişisel veri, hesap silme ve destek yükü getirir. Bu el kitabı seçenekleri ve bedellerini anlatır.
 
+## Sıfırdan: kimlik ve yetki
+
+### Kimlik doğrulama ile yetkilendirme farkı
+**Ne işe yarar:** İki ayrı soru: **Kimlik doğrulama** (authentication) "sen kimsin?" sorusunu cevaplar: parola, kod, Google ile giriş. **Yetkilendirme** (authorization) "bunu yapmaya iznin var mı?" sorusunu cevaplar: rol, sahiplik, bölüm. Önce kim olduğun anlaşılır, sonra her istekte ne yapabileceğine bakılır.
+**Karşılaştırma:** Kimlik doğrulama: kimsin; giriş anında; hatası 401
+Yetkilendirme: izin var mı; her istekte; hatası 403
+**Senaryo:** Giriş yapmış bir çalışan, başka bölümün önerisini adresteki numarayı değiştirerek açabiliyor. Hangisi eksik? → Yetkilendirme: sunucu, kaydın bu kullanıcının görebileceği bir kayıt olup olmadığını denetlemiyor (IDOR açığı).
+**Anahtar:** authentication kimsin, authorization izin, 401 ve 403, IDOR
+
+### Giriş akışı baştan sona
+**Ne işe yarar:** Bir hesap sisteminin bütün parçaları tek akışta.
+**Akış:** Kayıt: e-posta ve parola → parola özetlenip (hash) saklanır → Giriş: girilen parola aynı yöntemle özetlenip karşılaştırılır → eşleşirse sunucu rastgele bir oturum kimliği üretir → HttpOnly çerezle tarayıcıya verilir → sonraki her istekte çerez gelir → sunucu oturumdan kullanıcıyı bulur → çıkışta oturum silinir
+**Dikkat:** Hata mesajı "e-posta yok" ya da "parola yanlış" diye ayrılmaz: "e-posta veya parola hatalı" denir; yoksa kimin kayıtlı olduğu sızar.
+**Anahtar:** hash sakla, oturum kimliği, HttpOnly çerez, tek tip hata mesajı
+
+### Kendi hesabın mı, dış sağlayıcı mı?
+**Ne işe yarar:** Parolayı sen saklarsan sıfırlama, iki adımlı doğrulama, kilitleme, sızıntı sorumluluğu da sende. Google, Microsoft ya da kurumun kimlik sistemi (OIDC) ile girişte parola hiç sana gelmez; kurum çalışan ayrılınca hesabı tek yerden kapatır.
+**Karşılaştırma:** Kendi parolan: bağımsız; her şeyi sen yaparsın; küçük ve kurum dışı
+Google/Microsoft ile giriş: kolay; hesap onlarda; herkese açık uygulama
+Kurum kimliği (OIDC, SAML): tek giriş; BT yönetir; kurum kurulumu
+Parolasız (e-posta bağlantısı, passkey): parola yok; e-postaya ya da cihaza bağlı; yeni uygulamalar
+**Anahtar:** parola sorumluluk, OIDC kurum, passkey, dış sağlayıcı
+
 ## Hesap eklemek
 
 ### Hesap gerçekten gerekli mi?

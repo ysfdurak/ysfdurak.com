@@ -2,6 +2,44 @@
 
 Bir projenin çalıştığını nereden biliyorsun? Birim testleri kodu, duman testi kurulumu, Playwright ekranları, yük testi kapasiteyi, istemci performansı hızı, sağlık kontrolü canlıyı denetler. Her biri farklı bir soruya cevap verir. Kaynaklar: ysfdurak.com `.github/workflows/`, `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, proje depolarının `tests/` klasörleri ve proje rehberleri.
 
+## Sıfırdan: test ne işe yarar?
+
+### Test neden yazılır?
+**Ne işe yarar:** Test, "bu kod şu girdide şu sonucu vermeli" cümlesinin çalıştırılabilir hâlidir. Bugün elle denediğin şeyi yarın kimse elle denemez; test her değişiklikte otomatik dener. Asıl değeri yeni özellik eklerken eski özelliğin bozulmadığını (gerileme, regression) yakalamasıdır.
+**Akış:** Kodu değiştir → testleri çalıştır → hepsi yeşilse güvenle birleştir → biri kırmızıysa ya kod bozuldu ya beklenti değişti → nedeni bul, düzelt → tekrar çalıştır
+**Anahtar:** çalıştırılabilir beklenti, gerileme yakalar, yeşil kırmızı
+
+### Bir testin üç adımı: hazırla, yap, doğrula
+**Ne işe yarar:** İyi bir test tek bir davranışı sınar ve üç bölümden oluşur (Arrange, Act, Assert).
+**Nasıl:**
+```python
+def test_izinli_kisi_atanmaz():
+    # Hazırla: izinli bir uzman ve bir çağrı
+    kisi = Kisi(ad="A", izinde=True)
+    cagri = Cagri(konu="WMS")
+    # Yap
+    sonuc = ata(cagri, [kisi])
+    # Doğrula
+    assert sonuc is None
+```
+**Dikkat:** Test adı ne beklendiğini söylemeli ("test_1" değil). Test başka testin bıraktığı veriye dayanmamalı; her biri kendi verisini hazırlar.
+**Anahtar:** hazırla yap doğrula, tek davranış, anlamlı ad, bağımsız test
+
+### Test türleri bir bakışta
+**Ne işe yarar:** Her test türü farklı bir soruyu cevaplar; biri ötekinin yerini tutmaz.
+**Karşılaştırma:** Birim: tek fonksiyon doğru mu; milisaniye; çok sayıda
+Bütünleşme ve uçtan uca: parçalar birlikte, tarayıcıda gerçek akış; yavaş; az sayıda
+Yük: 1000 kişi aynı anda gelince ne olur; ayrı ortamda; zamanlanmış
+Kullanıcı gözüyle: ekran anlaşılır mı, iş gerçekçi mi; insan bakışı; yeni ekranda
+**Anahtar:** birim hızlı, uçtan uca gerçek akış, yük kapasite, kullanıcı gözü
+
+### İyi test kötü test
+**Ne işe yarar:** Her zaman yeşil olan test hiçbir şey sınamıyordur; ara sıra kırmızı olan test (kararsız, flaky) güveni öldürür.
+**Karşılaştırma:** İyi test: davranışı sınar; her seferinde aynı sonuç; kırılınca nedenini söyler
+Kötü test: kodun iç yapısına bağlı; saat, ağ ya da sıraya bağlı; hata mesajı belirsiz
+**Senaryo:** Bir test gece yarısı çalışınca kırılıyor, gündüz geçiyor. Neden olabilir? → Test "bugün" tarihine bağlı (gün değişimi, saat dilimi). Tarihi test içinde sabit ver.
+**Anahtar:** davranışı sına, kararsız test, sabit tarih, net hata mesajı
+
 ## Kod testleri
 
 ### Birim testi

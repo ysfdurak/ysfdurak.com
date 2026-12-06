@@ -30,6 +30,566 @@
     {
       "id": "ks-vps-01",
       "tur": "yaz",
+      "soru": "Sunucu nedir, VPS nedir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucu, kapanmadan çalışan ve ağdan gelen isteklere cevap veren bir bilgisayardır. Fiziksel olarak senin bilgisayarından farkı yoktur: işlemci, bellek, disk, ağ kartı. Fark kullanımdadır: ekranı ve klavyesi yoktur, ona ağ üzerinden bağlanırsın; günde 24 saat açıktır; sabit bir IP adresi vardır. VPS (Virtual Private Server, sanal özel sunucu): bir veri merkezindeki büyük bir makinenin sanallaştırma ile bölünmüş bir parçası. Sana ayrılan işlemci, bellek ve diskle kendi işletim sistemin (genelde Ubuntu Linux) çalışır; içinde yönetici (root) sensin. Senin projelerinde: Emanet, Diyalog, ortak ölçüm servisi ve PostgreSQL tek bir VPS'te Docker kaplarında çalışıyor; statik ve Workers projeleri Cloudflare'de.",
+      "ozet": {
+        "konu": "Sunucu nedir, VPS nedir?",
+        "arka": "**Ne işe yarar:** Sunucu, kapanmadan çalışan ve ağdan gelen isteklere cevap veren bir bilgisayardır. Fiziksel olarak senin bilgisayarından farkı yoktur: işlemci, bellek, disk, ağ kartı. Fark kullanımdadır: ekranı ve klavyesi yoktur, ona ağ üzerinden bağlanırsın; günde 24 saat açıktır; sabit bir IP adresi vardır. VPS (Virtual Private Server, sanal özel sunucu): bir veri merkezindeki büyük bir makinenin sanallaştırma ile bölünmüş bir parçası. Sana ayrılan işlemci, bellek ve diskle kendi işletim sistemin (genelde Ubuntu Linux) çalışır; içinde yönetici (root) sensin.\n\n**Senin projelerinde:** Emanet, Diyalog, ortak ölçüm servisi ve PostgreSQL tek bir VPS'te Docker kaplarında çalışıyor; statik ve Workers projeleri Cloudflare'de.",
+        "nerede": "",
+        "ne": "Sunucu, kapanmadan çalışan ve ağdan gelen isteklere cevap veren bir bilgisayardır. Fiziksel olarak senin bilgisayarından farkı yoktur: işlemci, bellek, disk, ağ kartı. Fark kullanımdadır: ekranı ve klavyesi yoktur, ona ağ üzerinden bağlanırsın; günde 24 saat açıktır; sabit bir IP adresi vardır. VPS (Virtual Private Server, sanal özel sunucu): bir veri merkezindeki büyük bir makinenin sanallaştırma ile bölünmüş bir parçası. Sana ayrılan işlemci, bellek ve diskle kendi işletim sistemin (genelde Ubuntu Linux) çalışır; içinde yönetici (root) sensin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Emanet, Diyalog, ortak ölçüm servisi ve PostgreSQL tek bir VPS'te Docker kaplarında çalışıyor; statik ve Workers projeleri Cloudflare'de.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Kendi bilgisayarın",
+            "maddeler": [
+              "kapanır, IP'si değişir, evde modem arkasında"
+            ]
+          },
+          {
+            "baslik": "VPS",
+            "maddeler": [
+              "hep açık, sabit IP, aylık birkaç dolar, yönetimi sende"
+            ]
+          },
+          {
+            "baslik": "Paylaşımlı hosting",
+            "maddeler": [
+              "ucuz ama yalnız PHP ve dosya",
+              "Docker, kendi servisin yok"
+            ]
+          },
+          {
+            "baslik": "Sunucusuz (Workers)",
+            "maddeler": [
+              "sunucu yok, kod istek gelince çalışır",
+              "uzun süren iş ve kalıcı bağlantı zor"
+            ]
+          }
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "hep açık bilgisayar",
+        "sanal parça",
+        "root sende",
+        "sabit IP"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Sunucu, kapanmadan çalışan ve ağdan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Sunucu nedir, VPS nedir?"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-02",
+      "tur": "yaz",
+      "soru": "IP adresi, port ve alan adı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İnternetteki her makinenin bir adresi vardır: IP (ör. `203.0.113.10`; IPv6'da `2001:db8::1` gibi daha uzun). Bir makinede birden çok servis çalışır; hangisine gideceğini **port** numarası söyler: 22 SSH, 80 HTTP, 443 HTTPS, 5432 PostgreSQL. Adres + port = kapı numarası olan bina gibi. İnsanlar sayı ezberlemesin diye **alan adı** (ysfdurak.com) kullanılır; DNS bu adı IP'ye çevirir. Dikkat: Bir portun \"açık\" olması, internetten herkesin o servise ulaşabilmesi demektir. Veritabanı portu (5432) asla dışarı açılmaz; yalnız 22, 80, 443 açık kalır.",
+      "ozet": {
+        "konu": "IP adresi, port ve alan adı",
+        "arka": "**Ne işe yarar:** İnternetteki her makinenin bir adresi vardır: IP (ör. `203.0.113.10`; IPv6'da `2001:db8::1` gibi daha uzun). Bir makinede birden çok servis çalışır; hangisine gideceğini **port** numarası söyler: 22 SSH, 80 HTTP, 443 HTTPS, 5432 PostgreSQL. Adres + port = kapı numarası olan bina gibi. İnsanlar sayı ezberlemesin diye **alan adı** (ysfdurak.com) kullanılır; DNS bu adı IP'ye çevirir.\n\n**Dikkat:** Bir portun \"açık\" olması, internetten herkesin o servise ulaşabilmesi demektir. Veritabanı portu (5432) asla dışarı açılmaz; yalnız 22, 80, 443 açık kalır.",
+        "nerede": "",
+        "ne": "İnternetteki her makinenin bir adresi vardır: IP (ör. `203.0.113.10`; IPv6'da `2001:db8::1` gibi daha uzun). Bir makinede birden çok servis çalışır; hangisine gideceğini **port** numarası söyler: 22 SSH, 80 HTTP, 443 HTTPS, 5432 PostgreSQL. Adres + port = kapı numarası olan bina gibi. İnsanlar sayı ezberlemesin diye **alan adı** (ysfdurak.com) kullanılır; DNS bu adı IP'ye çevirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bir portun \"açık\" olması, internetten herkesin o servise ulaşabilmesi demektir. Veritabanı portu (5432) asla dışarı açılmaz; yalnız 22, 80, 443 açık kalır.",
+        "akis": [
+          "Tarayıcıya emanet.ysfdurak.com yazılır",
+          "DNS sorgusu: bu adın IP'si ne",
+          "cevap IP gelir",
+          "tarayıcı o IP'nin 443 portuna bağlanır",
+          "TLS ile şifreli kanal kurulur",
+          "HTTP isteği gönderilir",
+          "sunucudaki ters vekil isteği doğru kaba iletir"
+        ],
+        "sayilar": [
+          [
+            "SSH",
+            "22"
+          ],
+          [
+            "HTTP",
+            "80"
+          ],
+          [
+            "HTTPS",
+            "443"
+          ],
+          [
+            "PostgreSQL",
+            "5432"
+          ],
+          [
+            "Yerel geliştirme",
+            "3000-8000 (alışkanlık)"
+          ]
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "IP makinenin adresi",
+        "port servisin kapısı",
+        "DNS ad→IP",
+        "5432 dışarı kapalı"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "İnternetteki her makinenin bir adresi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### IP adresi, port ve alan adı"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-03",
+      "tur": "yaz",
+      "soru": "localhost, 127.0.0.1 ve 0.0.0.0: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`localhost` (127.0.0.1) makinenin kendisi demektir: oradan gelen istek dışarı çıkmaz. Bir program `127.0.0.1:8000`'de dinliyorsa yalnız aynı makineden ulaşılır; `0.0.0.0:8000`'de dinliyorsa bütün ağ kartlarından, yani internetten de ulaşılabilir. Ne zaman: Sunucuda bir servisi yalnız ters vekil (Caddy) üzerinden yayınlamak istiyorsan servisi 127.0.0.1'e ya da Docker iç ağına bağlarsın; dışarı yalnız Caddy açılır.",
+      "ozet": {
+        "konu": "localhost, 127.0.0.1 ve 0.0.0.0",
+        "arka": "**Ne işe yarar:** `localhost` (127.0.0.1) makinenin kendisi demektir: oradan gelen istek dışarı çıkmaz. Bir program `127.0.0.1:8000`'de dinliyorsa yalnız aynı makineden ulaşılır; `0.0.0.0:8000`'de dinliyorsa bütün ağ kartlarından, yani internetten de ulaşılabilir.\n\n**Ne zaman:** Sunucuda bir servisi yalnız ters vekil (Caddy) üzerinden yayınlamak istiyorsan servisi 127.0.0.1'e ya da Docker iç ağına bağlarsın; dışarı yalnız Caddy açılır.",
+        "nerede": "",
+        "ne": "`localhost` (127.0.0.1) makinenin kendisi demektir: oradan gelen istek dışarı çıkmaz. Bir program `127.0.0.1:8000`'de dinliyorsa yalnız aynı makineden ulaşılır; `0.0.0.0:8000`'de dinliyorsa bütün ağ kartlarından, yani internetten de ulaşılabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "Sunucuda bir servisi yalnız ters vekil (Caddy) üzerinden yayınlamak istiyorsan servisi 127.0.0.1'e ya da Docker iç ağına bağlarsın; dışarı yalnız Caddy açılır.",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "127.0.0.1 yalnız ben",
+        "0.0.0.0 her yer",
+        "iç servis içeride kalır"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "`localhost` (127.0.0.1) makinenin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### localhost, 127.0.0.1 ve 0.0.0.0"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-03s",
+      "tur": "senaryo",
+      "soru": "Kendi bilgisayarında `localhost:3000` açılıyor ama telefondan aynı ağdaki IP ile açılmıyor. Neden?",
+      "cevap": "Program 127.0.0.1'de dinliyor; telefon için 0.0.0.0'da dinlemeli (ör. `--host 0.0.0.0`) ve bilgisayarın güvenlik duvarı izin vermeli.",
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "127.0.0.1 yalnız ben",
+        "0.0.0.0 her yer",
+        "iç servis içeride kalır"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "`localhost` (127.0.0.1) makinenin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### localhost, 127.0.0.1 ve 0.0.0.0"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-04",
+      "tur": "yaz",
+      "soru": "HTTPS ve sertifika: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "HTTP düz metindir: aradaki herkes (kafe Wi-Fi'ı, internet sağlayıcısı) okuyabilir ve değiştirebilir. HTTPS aynı HTTP'nin TLS ile şifrelenmiş hâlidir. Sertifika, \"bu alan adı gerçekten bu sunucunun\" diye güvenilir bir kurumun (Let's Encrypt, Cloudflare) imzaladığı belgedir; tarayıcıdaki kilit simgesi bunu doğrular. Senin projelerinde: Ziyaretçi → Cloudflare arası Cloudflare'in sertifikası; Cloudflare → VPS arası Caddy'nin aldığı sertifika (Full strict). Sertifikalar kendiliğinden yenilenir.",
+      "ozet": {
+        "konu": "HTTPS ve sertifika",
+        "arka": "**Ne işe yarar:** HTTP düz metindir: aradaki herkes (kafe Wi-Fi'ı, internet sağlayıcısı) okuyabilir ve değiştirebilir. HTTPS aynı HTTP'nin TLS ile şifrelenmiş hâlidir. Sertifika, \"bu alan adı gerçekten bu sunucunun\" diye güvenilir bir kurumun (Let's Encrypt, Cloudflare) imzaladığı belgedir; tarayıcıdaki kilit simgesi bunu doğrular.\n\n**Senin projelerinde:** Ziyaretçi → Cloudflare arası Cloudflare'in sertifikası; Cloudflare → VPS arası Caddy'nin aldığı sertifika (Full strict). Sertifikalar kendiliğinden yenilenir.",
+        "nerede": "",
+        "ne": "HTTP düz metindir: aradaki herkes (kafe Wi-Fi'ı, internet sağlayıcısı) okuyabilir ve değiştirebilir. HTTPS aynı HTTP'nin TLS ile şifrelenmiş hâlidir. Sertifika, \"bu alan adı gerçekten bu sunucunun\" diye güvenilir bir kurumun (Let's Encrypt, Cloudflare) imzaladığı belgedir; tarayıcıdaki kilit simgesi bunu doğrular.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Ziyaretçi → Cloudflare arası Cloudflare'in sertifikası; Cloudflare → VPS arası Caddy'nin aldığı sertifika (Full strict). Sertifikalar kendiliğinden yenilenir.",
+        "dikkat": "",
+        "akis": [
+          "Tarayıcı bağlanır",
+          "sunucu sertifikasını gönderir",
+          "tarayıcı imzayı ve alan adını doğrular",
+          "ikisi ortak bir oturum anahtarı üzerinde anlaşır",
+          "bundan sonra her şey şifreli"
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "TLS şifreleme",
+        "sertifika kimlik kanıtı",
+        "Let's Encrypt",
+        "otomatik yenileme"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "HTTP düz metindir: aradaki herkes…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### HTTPS ve sertifika"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-05",
+      "tur": "yaz",
+      "soru": "Linux dosya sistemi: nerede ne var?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Linux'ta her şey tek bir kökten (`/`) dallanır; Windows'taki C:, D: yoktur. Dikkat: Linux büyük-küçük harfe duyarlıdır: `Dosya.txt` ile `dosya.txt` iki ayrı dosyadır. Gizli dosyalar nokta ile başlar (`.env`, `.ssh`).",
+      "ozet": {
+        "konu": "Linux dosya sistemi: nerede ne var?",
+        "arka": "**Ne işe yarar:** Linux'ta her şey tek bir kökten (`/`) dallanır; Windows'taki C:, D: yoktur.\n\n**Nasıl:** ```bash\npwd                 # neredeyim\nls -la              # gizli dosyalar dahil listele\ncd /etc/caddy       # klasöre gir\ncat Caddyfile       # dosyayı göster\nnano Caddyfile      # düzenle (Ctrl+O kaydet, Ctrl+X çık)\n```\n\n**Dikkat:** Linux büyük-küçük harfe duyarlıdır: `Dosya.txt` ile `dosya.txt` iki ayrı dosyadır. Gizli dosyalar nokta ile başlar (`.env`, `.ssh`).",
+        "nerede": "",
+        "ne": "Linux'ta her şey tek bir kökten (`/`) dallanır; Windows'taki C:, D: yoktur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\npwd                 # neredeyim\nls -la              # gizli dosyalar dahil listele\ncd /etc/caddy       # klasöre gir\ncat Caddyfile       # dosyayı göster\nnano Caddyfile      # düzenle (Ctrl+O kaydet, Ctrl+X çık)\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Linux büyük-küçük harfe duyarlıdır: `Dosya.txt` ile `dosya.txt` iki ayrı dosyadır. Gizli dosyalar nokta ile başlar (`.env`, `.ssh`).",
+        "agac": {
+          "ad": "/ (kök)",
+          "alt": [
+            {
+              "ad": "/home/kullanıcı: senin dosyaların (Windows'taki Belgeler)",
+              "alt": []
+            },
+            {
+              "ad": "/root: yönetici kullanıcının evi",
+              "alt": []
+            },
+            {
+              "ad": "/etc: ayar dosyaları (ssh, caddy, cron, ufw)",
+              "alt": []
+            },
+            {
+              "ad": "/var/log: günlük kayıtları",
+              "alt": []
+            },
+            {
+              "ad": "/var/lib/docker: Docker imajları ve birimleri",
+              "alt": []
+            },
+            {
+              "ad": "/opt ve /srv: kurulan uygulamalar, projeler",
+              "alt": []
+            },
+            {
+              "ad": "/tmp: geçici dosyalar, yeniden başlatınca silinir",
+              "alt": []
+            },
+            {
+              "ad": "/usr/bin: programlar",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "tek kök /",
+        "/etc ayar",
+        "/var/log kayıt",
+        "büyük-küçük harf duyarlı"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux'ta her şey tek bir kökten (`/`)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Linux dosya sistemi: nerede ne var?"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-05n",
+      "tur": "yaz",
+      "soru": "Linux dosya sistemi: nerede ne var?: adım adım nasıl yaparsın?",
+      "cevap": "```bash\npwd                 # neredeyim\nls -la              # gizli dosyalar dahil listele\ncd /etc/caddy       # klasöre gir\ncat Caddyfile       # dosyayı göster\nnano Caddyfile      # düzenle (Ctrl+O kaydet, Ctrl+X çık)\n```",
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "tek kök /",
+        "/etc ayar",
+        "/var/log kayıt",
+        "büyük-küçük harf duyarlı"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux'ta her şey tek bir kökten (`/`)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Linux dosya sistemi: nerede ne var?"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-06",
+      "tur": "yaz",
+      "soru": "Kullanıcı, root ve sudo: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Linux çok kullanıcılıdır. `root` her şeyi yapabilir (silmek, ayar değiştirmek). Günlük işte normal kullanıcıyla çalışılır; yönetici işi gerektiğinde komutun başına `sudo` yazılır (\"yönetici olarak yap\"). Böylece bir hata ya da ele geçirilen hesap her şeyi bozamaz. Dikkat: `docker` grubundaki kullanıcı pratikte root'tur (kapla diske erişebilir). Gruba yalnız güvendiğin hesabı ekle.",
+      "ozet": {
+        "konu": "Kullanıcı, root ve sudo",
+        "arka": "**Ne işe yarar:** Linux çok kullanıcılıdır. `root` her şeyi yapabilir (silmek, ayar değiştirmek). Günlük işte normal kullanıcıyla çalışılır; yönetici işi gerektiğinde komutun başına `sudo` yazılır (\"yönetici olarak yap\"). Böylece bir hata ya da ele geçirilen hesap her şeyi bozamaz.\n\n**Nasıl:** ```bash\nwhoami                      # hangi kullanıcıyım\nsudo apt update             # yönetici yetkisiyle\nsudo adduser deploy         # yeni kullanıcı\nsudo usermod -aG docker deploy  # docker grubuna ekle\n```\n\n**Dikkat:** `docker` grubundaki kullanıcı pratikte root'tur (kapla diske erişebilir). Gruba yalnız güvendiğin hesabı ekle.",
+        "nerede": "",
+        "ne": "Linux çok kullanıcılıdır. `root` her şeyi yapabilir (silmek, ayar değiştirmek). Günlük işte normal kullanıcıyla çalışılır; yönetici işi gerektiğinde komutun başına `sudo` yazılır (\"yönetici olarak yap\"). Böylece bir hata ya da ele geçirilen hesap her şeyi bozamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nwhoami                      # hangi kullanıcıyım\nsudo apt update             # yönetici yetkisiyle\nsudo adduser deploy         # yeni kullanıcı\nsudo usermod -aG docker deploy  # docker grubuna ekle\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "`docker` grubundaki kullanıcı pratikte root'tur (kapla diske erişebilir). Gruba yalnız güvendiğin hesabı ekle."
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "root her şey",
+        "sudo geçici yetki",
+        "docker grubu = root"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux çok kullanıcılıdır. `root` her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kullanıcı, root ve sudo"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-06n",
+      "tur": "yaz",
+      "soru": "Kullanıcı, root ve sudo: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nwhoami                      # hangi kullanıcıyım\nsudo apt update             # yönetici yetkisiyle\nsudo adduser deploy         # yeni kullanıcı\nsudo usermod -aG docker deploy  # docker grubuna ekle\n```",
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "root her şey",
+        "sudo geçici yetki",
+        "docker grubu = root"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux çok kullanıcılıdır. `root` her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kullanıcı, root ve sudo"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-07",
+      "tur": "yaz",
+      "soru": "Kabuk (shell) ve komut satırı mantığı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucuda fare yoktur; her iş komutla yapılır. Kabuk (bash) yazdığın komutu çalıştıran programdır. Komutun biçimi: `program -seçenek argüman`. Komutlar birbirine bağlanabilir. Dikkat: Tab tuşu adları tamamlar; yukarı ok önceki komutu getirir; Ctrl+C çalışan komutu durdurur; Ctrl+R geçmişte arar.",
+      "ozet": {
+        "konu": "Kabuk (shell) ve komut satırı mantığı",
+        "arka": "**Ne işe yarar:** Sunucuda fare yoktur; her iş komutla yapılır. Kabuk (bash) yazdığın komutu çalıştıran programdır. Komutun biçimi: `program -seçenek argüman`. Komutlar birbirine bağlanabilir.\n\n**Nasıl:** ```bash\nls -l /var/log                  # program, seçenek, argüman\njournalctl -u caddy | tail -50  # | : birinin çıktısı diğerinin girdisi\necho \"not\" > dosya.txt          # > : dosyaya yaz (üzerine)\necho \"not\" >> dosya.txt         # >> : sonuna ekle\nkomut1 && komut2                # 1 başarılıysa 2'yi çalıştır\nman ls                          # yardım; çıkmak için q\n```\n\n**Dikkat:** Tab tuşu adları tamamlar; yukarı ok önceki komutu getirir; Ctrl+C çalışan komutu durdurur; Ctrl+R geçmişte arar.",
+        "nerede": "",
+        "ne": "Sunucuda fare yoktur; her iş komutla yapılır. Kabuk (bash) yazdığın komutu çalıştıran programdır. Komutun biçimi: `program -seçenek argüman`. Komutlar birbirine bağlanabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nls -l /var/log                  # program, seçenek, argüman\njournalctl -u caddy | tail -50  # | : birinin çıktısı diğerinin girdisi\necho \"not\" > dosya.txt          # > : dosyaya yaz (üzerine)\necho \"not\" >> dosya.txt         # >> : sonuna ekle\nkomut1 && komut2                # 1 başarılıysa 2'yi çalıştır\nman ls                          # yardım; çıkmak için q\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Tab tuşu adları tamamlar; yukarı ok önceki komutu getirir; Ctrl+C çalışan komutu durdurur; Ctrl+R geçmişte arar."
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "program seçenek argüman",
+        "boru |",
+        "> ve >>",
+        "&&",
+        "Tab tamamlar"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Sunucuda fare yoktur; her iş komutla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kabuk (shell) ve komut satırı mantığı"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-07n",
+      "tur": "yaz",
+      "soru": "Kabuk (shell) ve komut satırı mantığı: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nls -l /var/log                  # program, seçenek, argüman\njournalctl -u caddy | tail -50  # | : birinin çıktısı diğerinin girdisi\necho \"not\" > dosya.txt          # > : dosyaya yaz (üzerine)\necho \"not\" >> dosya.txt         # >> : sonuna ekle\nkomut1 && komut2                # 1 başarılıysa 2'yi çalıştır\nman ls                          # yardım; çıkmak için q\n```",
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "program seçenek argüman",
+        "boru |",
+        "> ve >>",
+        "&&",
+        "Tab tamamlar"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Sunucuda fare yoktur; her iş komutla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kabuk (shell) ve komut satırı mantığı"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-08",
+      "tur": "yaz",
+      "soru": "İşlem (process) ve servis farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışan her program bir işlemdir; numarası (PID) vardır. Terminalden başlattığın program, terminali kapatınca durur. **Servis** ise sistemin arka planda yönettiği, açılışta başlayan ve çökünce yeniden başlatılan programdır (systemd yönetir). Docker kapları da Docker servisinin yönettiği işlemlerdir.",
+      "ozet": {
+        "konu": "İşlem (process) ve servis farkı",
+        "arka": "**Ne işe yarar:** Çalışan her program bir işlemdir; numarası (PID) vardır. Terminalden başlattığın program, terminali kapatınca durur. **Servis** ise sistemin arka planda yönettiği, açılışta başlayan ve çökünce yeniden başlatılan programdır (systemd yönetir). Docker kapları da Docker servisinin yönettiği işlemlerdir.\n\n**Nasıl:** ```bash\nps aux | grep caddy     # işlemi bul\ntop                     # canlı işlem listesi (q ile çık)\nsystemctl status docker # servis durumu\n```",
+        "nerede": "",
+        "ne": "Çalışan her program bir işlemdir; numarası (PID) vardır. Terminalden başlattığın program, terminali kapatınca durur. **Servis** ise sistemin arka planda yönettiği, açılışta başlayan ve çökünce yeniden başlatılan programdır (systemd yönetir). Docker kapları da Docker servisinin yönettiği işlemlerdir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nps aux | grep caddy     # işlemi bul\ntop                     # canlı işlem listesi (q ile çık)\nsystemctl status docker # servis durumu\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "PID",
+        "terminal kapanınca durur",
+        "servis systemd ile yaşar"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Çalışan her program bir işlemdir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### İşlem (process) ve servis farkı"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-08n",
+      "tur": "yaz",
+      "soru": "İşlem (process) ve servis farkı: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nps aux | grep caddy     # işlemi bul\ntop                     # canlı işlem listesi (q ile çık)\nsystemctl status docker # servis durumu\n```",
+      "unite": "vps",
+      "bolum": "Sıfırdan: sunucu ve ağın temeli",
+      "anahtar": [
+        "PID",
+        "terminal kapanınca durur",
+        "servis systemd ile yaşar"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Linux sunucu (VPS) › Sıfırdan: sunucu ve ağın temeli",
+        "Çalışan her program bir işlemdir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### İşlem (process) ve servis farkı"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-09",
+      "tur": "yaz",
       "soru": "SSH ile bağlanmak (Windows PowerShell'den): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucuya şifreli bir uçbirim açar; yazdığın komutlar sunucuda çalışır. Çıkmak için `exit`. Senin projelerinde: Sunucuya yalnız anahtarla `yusuf` kullanıcısı girer; şifreyle ve root ile giriş kapalı. `ssh ysf` kısaltması `C:\\Users\\<ad>\\.ssh\\config` dosyasında tanımlı. Dikkat: İlk bağlanışta \"authenticity of host\" sorusu gelir; sunucunun parmak izini kabul edersin. Sunucu yeniden kurulursa bu iz değişir ve SSH uyarır: `ssh-keygen -R SUNUCU_IP` ile eski izi silersin.",
       "ozet": {
@@ -78,7 +638,7 @@
       ]
     },
     {
-      "id": "ks-vps-01n",
+      "id": "ks-vps-09n",
       "tur": "yaz",
       "soru": "SSH ile bağlanmak (Windows PowerShell'den): adım adım nasıl yaparsın?",
       "cevap": "```powershell\nssh yusuf@SUNUCU_IP          # uzun yol\nssh ysf                      # ~/.ssh/config'teki kısaltmayla\nssh ysf \"uptime\"             # bağlanmadan tek komut çalıştır, sonucu getir\n```",
@@ -103,7 +663,7 @@
       ]
     },
     {
-      "id": "ks-vps-02",
+      "id": "ks-vps-10",
       "tur": "yaz",
       "soru": "SSH anahtarı üretmek ve sunucuya koymak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Şifre yerine anahtar çifti: özel anahtar (`id_ed25519`) bilgisayarında kalır, genel anahtar (`id_ed25519.pub`) sunucudaki `~/.ssh/authorized_keys` dosyasına eklenir. Şifre tahmin edilemez çünkü şifre yok. Ne zaman: Yeni bilgisayardan bağlanacaksan; her cihaza ayrı anahtar (kaybolanı tek başına iptal edebilmek için). Dikkat: Özel anahtarı kimseyle paylaşma, e-postayla gönderme. Anahtara parola (passphrase) koymak çalınırsa ikinci kilit olur.",
@@ -145,7 +705,7 @@
       ]
     },
     {
-      "id": "ks-vps-02n",
+      "id": "ks-vps-10n",
       "tur": "yaz",
       "soru": "SSH anahtarı üretmek ve sunucuya koymak: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nssh-keygen -t ed25519 -C \"yusuf-dizustu\"\ntype $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh ysf \"cat >> ~/.ssh/authorized_keys\"\n```",
@@ -170,7 +730,7 @@
       ]
     },
     {
-      "id": "ks-vps-03",
+      "id": "ks-vps-11",
       "tur": "yaz",
       "soru": "~/.ssh/config: kısaltma dosyası: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Uzun bağlantı bilgisini bir ada bağlar.",
@@ -212,7 +772,7 @@
       ]
     },
     {
-      "id": "ks-vps-03n",
+      "id": "ks-vps-11n",
       "tur": "yaz",
       "soru": "~/.ssh/config: kısaltma dosyası: adım adım nasıl yaparsın?",
       "cevap": "```text\nHost ysf\n    HostName SUNUCU_IP\n    User yusuf\n    IdentityFile ~/.ssh/id_ed25519\n```",
@@ -237,7 +797,7 @@
       ]
     },
     {
-      "id": "ks-vps-04",
+      "id": "ks-vps-12",
       "tur": "yaz",
       "soru": "Dosya taşımak: scp ve rsync: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bilgisayarla sunucu arasında dosya kopyalar. scp basit kopya; rsync yalnız değişeni gönderir, yarıda kalanı sürdürür. Ne zaman: Yedeği indirmek, tek seferlik veri dosyası göndermek. Kod için scp kullanılmaz: kod git ile gelir (sunucuda `git pull`).",
@@ -278,7 +838,7 @@
       ]
     },
     {
-      "id": "ks-vps-04n",
+      "id": "ks-vps-12n",
       "tur": "yaz",
       "soru": "Dosya taşımak: scp ve rsync: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nscp .\\rapor.xlsx ysf:~/gelen/            # bilgisayardan sunucuya\nscp ysf:~/yedek/pusula.db .\\             # sunucudan bilgisayara\n```",
@@ -302,7 +862,7 @@
       ]
     },
     {
-      "id": "ks-vps-05",
+      "id": "ks-vps-13",
       "tur": "yaz",
       "soru": "Sunucuya bağlanamıyorsam: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sorunun ağda mı, sunucuda mı, anahtarda mı olduğunu ayırmak. Senin projelerinde: Contabo panelinde VNC konsolu var; SSH kapansa bile oradan girilir.",
@@ -344,7 +904,7 @@
       ]
     },
     {
-      "id": "ks-vps-05n",
+      "id": "ks-vps-13n",
       "tur": "yaz",
       "soru": "Sunucuya bağlanamıyorsam: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nTest-NetConnection SUNUCU_IP -Port 22    # TcpTestSucceeded True mu?\nssh -v ysf                               # ayrıntılı: hangi anahtar denendi, nerede durdu\n```",
@@ -369,7 +929,7 @@
       ]
     },
     {
-      "id": "ks-vps-05s",
+      "id": "ks-vps-13s",
       "tur": "senaryo",
       "soru": "`ssh ysf` zaman aşımına uğruyor, siteler de açılmıyor. Ne yaparsın?",
       "cevap": "Önce sunucunun kendisi mi düştü bak: sağlayıcı panelinde (Contabo) durum ve konsol. Panelde açıksa konsoldan (VNC) gir, `sudo ufw status` ve `systemctl status ssh` ile güvenlik duvarına ve SSH servisine bak. Panelde kapalıysa yeniden başlat; sonra `journalctl -b -1` ile önceki açılışın son kayıtlarını oku.",
@@ -394,7 +954,7 @@
       ]
     },
     {
-      "id": "ks-vps-06",
+      "id": "ks-vps-14",
       "tur": "yaz",
       "soru": "Sistemi güncellemek (apt): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ubuntu'nun paket yöneticisi: işletim sistemi ve programların güvenlik yamalarını kurar. Ne zaman: Ayda bir elle; güvenlik yamaları zaten otomatik gelir (unattended-upgrades). Senin projelerinde: `ilk-kurulum.sh` otomatik güvenlik güncellemelerini açtı. Dikkat: Yeniden başlatma bütün siteleri birkaç dakika kapatır; Docker kapları `restart: unless-stopped` ise kendiliğinden geri gelir. Yoğun saatte yapma.",
@@ -436,7 +996,7 @@
       ]
     },
     {
-      "id": "ks-vps-06n",
+      "id": "ks-vps-14n",
       "tur": "yaz",
       "soru": "Sistemi güncellemek (apt): adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo apt update            # paket listesini tazele\nsudo apt upgrade -y        # kurulu paketleri güncelle\nsudo apt autoremove -y     # artık gereksiz paketleri sil\ncat /var/run/reboot-required 2>/dev/null && sudo reboot   # çekirdek güncellendiyse yeniden başlat\n```\nPowerShell'den tek satırda:\n```powershell\nssh ysf \"sudo apt update && sudo apt upgrade -y\"\n```",
@@ -461,7 +1021,7 @@
       ]
     },
     {
-      "id": "ks-vps-07",
+      "id": "ks-vps-15",
       "tur": "yaz",
       "soru": "Projeyi sunucuda güncellemek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak. Dikkat: Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.",
@@ -510,7 +1070,7 @@
       ]
     },
     {
-      "id": "ks-vps-07n",
+      "id": "ks-vps-15n",
       "tur": "yaz",
       "soru": "Projeyi sunucuda güncellemek: adım adım nasıl yaparsın?",
       "cevap": "```powershell\n# Senin sunucunda: kurulum betiği hem ilk kurulum hem güncellemedir (tekrar çalıştırmak güvenli)\nssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-emanet.sh\"\n```\nElle aynı iş:\n```bash\ncd ~/emanet && git pull\ncd deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build\nsudo docker logs --tail 20 emanet\ncurl -fsS https://emanet.ysfdurak.com/healthz\n```",
@@ -535,7 +1095,7 @@
       ]
     },
     {
-      "id": "ks-vps-07s",
+      "id": "ks-vps-15s",
       "tur": "senaryo",
       "soru": "Güncellemeden sonra site 502 veriyor. Sırayla neye bakarsın?",
       "cevap": "`sudo docker ps` (kap ayakta mı, yeniden başlayıp duruyor mu), `sudo docker logs --tail 50 <kap>` (açılış hatası: eksik ayar, veritabanı), kap ayaktaysa Caddy'nin onu bulup bulamadığı (aynı ağda mı, adı doğru mu). Hızlı geri dönüş: `git checkout <önceki commit>` ve yeniden derle.",
@@ -560,7 +1120,7 @@
       ]
     },
     {
-      "id": "ks-vps-08",
+      "id": "ks-vps-16",
       "tur": "yaz",
       "soru": "Servisler: systemctl ve journalctl: ne işe yarar, ne zaman kullanılır?",
       "cevap": "systemd, Linux'ta arka planda çalışan programları (servis) yönetir. `systemctl` başlatır, durdurur, açılışta çalışmaya ayarlar; `journalctl` kayıtlarını gösterir. Senin projelerinde: Uygulamalar systemd servisi değil Docker kabı; systemd'de yalnız Docker, SSH, fail2ban gibi temel servisler var.",
@@ -602,7 +1162,7 @@
       ]
     },
     {
-      "id": "ks-vps-08n",
+      "id": "ks-vps-16n",
       "tur": "yaz",
       "soru": "Servisler: systemctl ve journalctl: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsystemctl status docker          # çalışıyor mu, son satırlar\nsudo systemctl restart docker    # yeniden başlat\nsudo systemctl enable docker     # açılışta başlasın\njournalctl -u docker --since \"1 hour ago\"\njournalctl -b -1 -p err          # önceki açılışın hataları\n```",
@@ -627,7 +1187,7 @@
       ]
     },
     {
-      "id": "ks-vps-09",
+      "id": "ks-vps-17",
       "tur": "yaz",
       "soru": "Disk, bellek, işlemci: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucunun nefes alıp almadığını görmek. Senin projelerinde: Docker kayıtlarına sınır `kayit-siniri.sh` ile kondu; yedekler sunucuda 7 gün tutuluyor.",
@@ -700,7 +1260,7 @@
       ]
     },
     {
-      "id": "ks-vps-09n",
+      "id": "ks-vps-17n",
       "tur": "yaz",
       "soru": "Disk, bellek, işlemci: adım adım nasıl yaparsın?",
       "cevap": "```bash\ndf -h                    # disklerde boş yer\ndu -sh ~/* | sort -h     # klasör boyutları\nfree -h                  # bellek ve swap\nhtop                     # canlı işlemci ve bellek (q ile çık)\nsudo docker system df    # Docker'ın kapladığı yer\n```",
@@ -725,7 +1285,7 @@
       ]
     },
     {
-      "id": "ks-vps-09s",
+      "id": "ks-vps-17s",
       "tur": "senaryo",
       "soru": "Disk %95 doldu. Önce nereye bakarsın?",
       "cevap": "`sudo docker system df` (eski imajlar ve derleme önbelleği en sık suçlu; `sudo docker image prune` ile kullanılmayan imajlar silinir), sonra kayıt dosyaları (`/var/log`, Docker kayıtları) ve yedek klasörü. Kap kayıtlarına boyut sınırı konmadıysa sınır koy.",
@@ -750,7 +1310,7 @@
       ]
     },
     {
-      "id": "ks-vps-10",
+      "id": "ks-vps-18",
       "tur": "yaz",
       "soru": "Dosya izinleri ve sahiplik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her dosyanın sahibi, grubu ve üç izin kümesi (sahip, grup, diğerleri) vardır: r okuma, w yazma, x çalıştırma. `chmod` izni, `chown` sahibi değiştirir. Senin projelerinde: `.env` dosyaları `umask 077` ile açılıyor; yedekleri yalnız root okur. Dikkat: \"Çalışmıyor, chmod 777 yapayım\" yapma: herkese yazma izni verir.",
@@ -792,7 +1352,7 @@
       ]
     },
     {
-      "id": "ks-vps-10n",
+      "id": "ks-vps-18n",
       "tur": "yaz",
       "soru": "Dosya izinleri ve sahiplik: adım adım nasıl yaparsın?",
       "cevap": "```bash\nls -l .env               # -rw------- yalnız sahibi okur/yazar\nchmod 600 .env           # gizli dosya: yalnız sahibi\nchmod +x betik.sh        # çalıştırılabilir yap\numask 077                # bundan sonra açılan dosyalar yalnız sahibine\n```",
@@ -817,7 +1377,7 @@
       ]
     },
     {
-      "id": "ks-vps-11",
+      "id": "ks-vps-19",
       "tur": "yaz",
       "soru": "Zamanlanmış görev: cron: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Komutu belli saatte çalıştırır. Beş alan: dakika saat gün ay haftanın-günü. Senin projelerinde: Gece yedeği 03:30'da (sunucu saati İstanbul). GitHub Actions'taki cron ise UTC'dir.",
@@ -859,7 +1419,7 @@
       ]
     },
     {
-      "id": "ks-vps-11n",
+      "id": "ks-vps-19n",
       "tur": "yaz",
       "soru": "Zamanlanmış görev: cron: adım adım nasıl yaparsın?",
       "cevap": "```text\n30 3 * * * root /usr/local/bin/ysf-yedek >> /var/log/ysf-yedek.log 2>&1\n```",
@@ -884,7 +1444,7 @@
       ]
     },
     {
-      "id": "ks-vps-11a",
+      "id": "ks-vps-19a",
       "tur": "mulakatci",
       "soru": "Zamanlanmış görev: cron: başka hangi yollar var, neden bu?",
       "cevap": "systemd timer (kaçırılan çalışmayı sonradan yapabilir, kaydı journalctl'de); GitHub Actions zamanlaması (sunucu dışından, ör. yük testi).",
@@ -909,7 +1469,7 @@
       ]
     },
     {
-      "id": "ks-vps-12",
+      "id": "ks-vps-20",
       "tur": "yaz",
       "soru": "İlk saatte sertleştirme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İnternete açık her sunucu dakikalar içinde taranır. Temel önlemler: sudo yetkili normal kullanıcı, anahtarla giriş, root ve şifre girişini kapatma, güvenlik duvarı, otomatik güvenlik güncellemeleri, fail2ban, swap. Senin projelerinde: `sunucu/ilk-kurulum.sh` bu adımları sırayla yapar; sonra `kurulum-2-docker.sh` ve `kurulum-3-veritabani.sh`. Dikkat: İnternetten indirilen betiği okumadan `curl ... | bash` ile çalıştırma.",
@@ -963,7 +1523,7 @@
       ]
     },
     {
-      "id": "ks-vps-12n",
+      "id": "ks-vps-20n",
       "tur": "yaz",
       "soru": "İlk saatte sertleştirme: adım adım nasıl yaparsın?",
       "cevap": "```bash\nssh root@SUNUCU_IP\ncurl -fsSL https://raw.githubusercontent.com/ysfdurak/ysfdurak.com/main/sunucu/ilk-kurulum.sh -o ilk-kurulum.sh\nless ilk-kurulum.sh      # önce oku, q ile çık\nbash ilk-kurulum.sh\n```",
@@ -989,7 +1549,7 @@
       ]
     },
     {
-      "id": "ks-vps-13",
+      "id": "ks-vps-21",
       "tur": "yaz",
       "soru": "Güvenlik duvarı: ufw ve Docker istisnası: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hangi portların dışarıdan açık olduğunu belirler. Web sunucusu için yalnız 22 (SSH), 80, 443. Senin projelerinde: 80/443 yalnız Cloudflare IP'lerine açık (`sunucu/cloudflare-kaynak.sh`); uygulama kapları port yayınlamaz, yalnız Caddy dinler. Dikkat: Docker, yayınladığı portlar için ufw'yi atlar (kendi iptables kurallarını yazar). Bu yüzden kapların portu dışarı yayınlanmaz; Docker portları `DOCKER-USER` zincirinde süzülür.",
@@ -1031,7 +1591,7 @@
       ]
     },
     {
-      "id": "ks-vps-13n",
+      "id": "ks-vps-21n",
       "tur": "yaz",
       "soru": "Güvenlik duvarı: ufw ve Docker istisnası: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo ufw allow 22/tcp && sudo ufw allow 80,443/tcp && sudo ufw enable\nsudo ufw status numbered\n```",
@@ -1056,7 +1616,7 @@
       ]
     },
     {
-      "id": "ks-vps-14",
+      "id": "ks-vps-22",
       "tur": "yaz",
       "soru": "fail2ban: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kayıtlarda çok sayıda başarısız giriş deneyen IP'yi bir süre engeller.",
@@ -1097,7 +1657,7 @@
       ]
     },
     {
-      "id": "ks-vps-14n",
+      "id": "ks-vps-22n",
       "tur": "yaz",
       "soru": "fail2ban: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo fail2ban-client status sshd                # engellenen IP'ler\nsudo fail2ban-client set sshd unbanip 1.2.3.4   # kendini kilitlediysen\n```",
@@ -1121,7 +1681,7 @@
       ]
     },
     {
-      "id": "ks-vps-15",
+      "id": "ks-vps-23",
       "tur": "yaz",
       "soru": "Ters vekil (reverse proxy): Caddy: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tek kapı: 80 ve 443'ü dinler, alan adına göre isteği doğru uygulamaya iletir, HTTPS sertifikasını kendi alır ve yeniler, güvenlik başlıklarını ekler. Uygulamalar dışarıya hiç açılmaz. Senin projelerinde: Sertifika Cloudflare DNS doğrulamasıyla alınıyor (`acme_dns cloudflare`); `trusted_proxies` yalnız Cloudflare aralıklarından gelen `CF-Connecting-IP`'ye güveniyor.",
@@ -1194,7 +1754,7 @@
       ]
     },
     {
-      "id": "ks-vps-15n",
+      "id": "ks-vps-23n",
       "tur": "yaz",
       "soru": "Ters vekil (reverse proxy): Caddy: adım adım nasıl yaparsın?",
       "cevap": "```text\nemanet.ysfdurak.com {\n    import uygulama emanet:8000\n}\n```\n```bash\ncd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose restart caddy\nsudo docker logs --tail 30 caddy\n```",
@@ -1219,7 +1779,7 @@
       ]
     },
     {
-      "id": "ks-vps-15a",
+      "id": "ks-vps-23a",
       "tur": "mulakatci",
       "soru": "Ters vekil (reverse proxy): Caddy: başka hangi yollar var, neden bu?",
       "cevap": "Nginx (en yaygın, ama sertifika için ayrı araç ve daha uzun ayar), Traefik (Docker etiketlerinden kendisi bulur; büyük kurulumda pratik, küçükte karmaşık). Caddy kısa ayar ve otomatik HTTPS için seçildi.",
@@ -1244,7 +1804,7 @@
       ]
     },
     {
-      "id": "ks-vps-16",
+      "id": "ks-vps-24",
       "tur": "yaz",
       "soru": "Yedek: 3-2-1 kuralı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "3 kopya, 2 farklı ortam, 1 tanesi başka yerde. Yedek alınmadıysa veri yok sayılır; geri yüklemesi denenmediyse yedek yok sayılır. Senin projelerinde: Gece 03:30'da veritabanları ve SQLite dosyaları R2'ye şifreli (rclone crypt) gider; sunucuda 7 gün, R2'de 30 gün. Şifre parola yöneticisinde.",
@@ -1286,7 +1846,7 @@
       ]
     },
     {
-      "id": "ks-vps-16n",
+      "id": "ks-vps-24n",
       "tur": "yaz",
       "soru": "Yedek: 3-2-1 kuralı: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo ysf-yedek                         # elle yedek\ntail -50 /var/log/ysf-yedek.log        # son yedeğin sonucu\n```",
@@ -1311,7 +1871,7 @@
       ]
     },
     {
-      "id": "ks-vps-16s",
+      "id": "ks-vps-24s",
       "tur": "senaryo",
       "soru": "Bir kullanıcı \"dün öğleden sonra girdiğim kayıtlar yok\" diyor. Ne yaparsın?",
       "cevap": "Önce gerçekten silinme mi, görünürlük mü (filtre, yetki) ayır. Silinmişse önceki gecenin yedeğini ayrı bir yere aç (canlının üzerine değil), eksik kayıtları bul, yalnız onları geri taşı. Gece yedeğinden sonra girilenler yedekte yoktur; bunu kullanıcıya açıkça söyle.",
@@ -1336,7 +1896,7 @@
       ]
     },
     {
-      "id": "ks-vps-17",
+      "id": "ks-vps-25",
       "tur": "yaz",
       "soru": "Sağlayıcı paneli: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucunun fişi: yeniden başlatma, VNC konsolu (SSH çalışmazken giriş), anlık görüntü (snapshot), yeniden kurulum, ters DNS, fatura. Ne zaman: SSH kapandığında, riskli bir işlemden önce anlık görüntü almak için. Dikkat: \"Reinstall\" diski siler. Anlık görüntü yedeğin yerine geçmez: aynı sağlayıcıda durur.",
@@ -1377,7 +1937,7 @@
       ]
     },
     {
-      "id": "ks-vps-18",
+      "id": "ks-vps-26",
       "tur": "yaz",
       "soru": "VPS mi, paylaşımlı hosting mi, sunucusuz mu?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Paylaşımlı hosting ucuz ama kısıtlı (yalnız PHP gibi hazır ortamlar). VPS tam kontrol: istediğin dili, veritabanını, arka plan işini çalıştırırsın, bakımı sende. Sunucusuz (Cloudflare Workers, Vercel) bakım istemez, kullanım kadar ödenir, ama uzun süren iş, büyük bellek ve kalıcı bağlantı sınırlıdır. Ne zaman: Kalıcı veri, giriş, sürekli çalışan arka plan işi, Python kütüphaneleri (scikit-learn) gerekiyorsa VPS; çoğu iş tarayıcıda dönüyorsa statik; istek-cevap ağırlıklı ve küçük veriyse Workers. Senin projelerinde: Emanet (Python + scikit-learn, model eğitimi), Pusula, Nabız VPS'te; İvme ve Measure Sieve Cloudflare'de; Kesit uygulamaları statik.",
@@ -1456,7 +2016,7 @@
       ]
     },
     {
-      "id": "ks-vps-19",
+      "id": "ks-vps-27",
       "tur": "yaz",
       "soru": "Ortam değişkenleri ve .env: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kodu değiştirmeden ayar vermek: veritabanı adresi, gizli anahtarlar, demo modu. Kod depoya girer, `.env` girmez.",
@@ -1497,7 +2057,7 @@
       ]
     },
     {
-      "id": "ks-vps-19n",
+      "id": "ks-vps-27n",
       "tur": "yaz",
       "soru": "Ortam değişkenleri ve .env: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncat .env.example                 # hangi ayarlar var\ngrep MCP ~/emanet/.env           # tek ayarı görmek\nnano .env                        # düzenle (Ctrl+O kaydet, Ctrl+X çık)\n```",
@@ -1522,6 +2082,329 @@
     },
     {
       "id": "ks-docker-01",
+      "tur": "yaz",
+      "soru": "\"Benim bilgisayarımda çalışıyordu\" sorunu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir uygulama yalnız kendi kodundan oluşmaz: Python ya da Node sürümü, kütüphaneler, işletim sistemi paketleri, ayar dosyaları. Geliştiricinin bilgisayarında hepsi doğru sürümdedir; sunucuda biri farklıysa uygulama çalışmaz. Docker uygulamayı bütün bağımlılıklarıyla birlikte bir **imaja** paketler; o imaj her makinede aynı şekilde çalışır.",
+      "ozet": {
+        "konu": "\"Benim bilgisayarımda çalışıyordu\" sorunu",
+        "arka": "**Ne işe yarar:** Bir uygulama yalnız kendi kodundan oluşmaz: Python ya da Node sürümü, kütüphaneler, işletim sistemi paketleri, ayar dosyaları. Geliştiricinin bilgisayarında hepsi doğru sürümdedir; sunucuda biri farklıysa uygulama çalışmaz. Docker uygulamayı bütün bağımlılıklarıyla birlikte bir **imaja** paketler; o imaj her makinede aynı şekilde çalışır.",
+        "nerede": "",
+        "ne": "Bir uygulama yalnız kendi kodundan oluşmaz: Python ya da Node sürümü, kütüphaneler, işletim sistemi paketleri, ayar dosyaları. Geliştiricinin bilgisayarında hepsi doğru sürümdedir; sunucuda biri farklıysa uygulama çalışmaz. Docker uygulamayı bütün bağımlılıklarıyla birlikte bir **imaja** paketler; o imaj her makinede aynı şekilde çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Kod + bağımlılıklar + ayar",
+          "Dockerfile ile tarif edilir",
+          "docker build",
+          "imaj (değişmez paket)",
+          "docker run",
+          "kap (çalışan kopya)",
+          "aynı imaj geliştirmede, CI'da ve sunucuda"
+        ]
+      },
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "bağımlılık sorunu",
+        "imaj paket",
+        "her yerde aynı"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "Bir uygulama yalnız kendi kodundan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### \"Benim bilgisayarımda çalışıyordu\" sorunu"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-02",
+      "tur": "yaz",
+      "soru": "Kap (container) ile sanal makine farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sanal makine (VM) bütün bir işletim sistemini (kendi çekirdeğiyle) taklit eder: GB'larca yer, dakikalarca açılış. Kap ise ana makinenin çekirdeğini paylaşır, yalnız kendi dosya sistemini ve süreçlerini yalıtır: MB'lar, saniyeler. Bu yüzden bir VPS'te on kap rahat çalışır. Dikkat: Kap tam bir güvenlik sınırı değildir; root olarak çalışan bir kaptan kaçış mümkündür. Bu yüzden kaplar root olmayan kullanıcıyla ve kısıtlı yetkiyle çalıştırılır.",
+      "ozet": {
+        "konu": "Kap (container) ile sanal makine farkı",
+        "arka": "**Ne işe yarar:** Sanal makine (VM) bütün bir işletim sistemini (kendi çekirdeğiyle) taklit eder: GB'larca yer, dakikalarca açılış. Kap ise ana makinenin çekirdeğini paylaşır, yalnız kendi dosya sistemini ve süreçlerini yalıtır: MB'lar, saniyeler. Bu yüzden bir VPS'te on kap rahat çalışır.\n\n**Dikkat:** Kap tam bir güvenlik sınırı değildir; root olarak çalışan bir kaptan kaçış mümkündür. Bu yüzden kaplar root olmayan kullanıcıyla ve kısıtlı yetkiyle çalıştırılır.",
+        "nerede": "",
+        "ne": "Sanal makine (VM) bütün bir işletim sistemini (kendi çekirdeğiyle) taklit eder: GB'larca yer, dakikalarca açılış. Kap ise ana makinenin çekirdeğini paylaşır, yalnız kendi dosya sistemini ve süreçlerini yalıtır: MB'lar, saniyeler. Bu yüzden bir VPS'te on kap rahat çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kap tam bir güvenlik sınırı değildir; root olarak çalışan bir kaptan kaçış mümkündür. Bu yüzden kaplar root olmayan kullanıcıyla ve kısıtlı yetkiyle çalıştırılır.",
+        "kars": [
+          {
+            "baslik": "Sanal makine",
+            "maddeler": [
+              "kendi çekirdeği",
+              "ağır",
+              "güçlü yalıtım",
+              "Windows içinde Linux gibi farklı işletim sistemi"
+            ]
+          },
+          {
+            "baslik": "Kap",
+            "maddeler": [
+              "çekirdeği paylaşır",
+              "hafif",
+              "hızlı açılır",
+              "aynı makinede çok sayıda"
+            ]
+          }
+        ]
+      },
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "çekirdek paylaşımı",
+        "hafif",
+        "VM ağır",
+        "kap tam sınır değil"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "Sanal makine (VM) bütün bir işletim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Kap (container) ile sanal makine farkı"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-03",
+      "tur": "yaz",
+      "soru": "İlk komutlar: run, ps, stop, rm: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Docker'ı öğrenmenin en kısa yolu bir kap çalıştırıp yaşam döngüsünü izlemektir. Dikkat: Kap silinince içine yazılan her şey gider. Kalıcı veri birime (volume) yazılır.",
+      "ozet": {
+        "konu": "İlk komutlar: run, ps, stop, rm",
+        "arka": "**Ne işe yarar:** Docker'ı öğrenmenin en kısa yolu bir kap çalıştırıp yaşam döngüsünü izlemektir.\n\n**Nasıl:** ```bash\ndocker run -d --name deneme -p 8080:80 nginx   # arka planda (-d), port eşle (-p dış:iç)\ndocker ps                 # çalışan kaplar\ndocker ps -a              # durmuşlar dahil\ndocker logs deneme        # çıktısı\ndocker exec -it deneme sh # içine gir\ndocker stop deneme        # durdur\ndocker rm deneme          # sil (imaj kalır)\ndocker images             # yerel imajlar\n```\n\n**Dikkat:** Kap silinince içine yazılan her şey gider. Kalıcı veri birime (volume) yazılır.",
+        "nerede": "",
+        "ne": "Docker'ı öğrenmenin en kısa yolu bir kap çalıştırıp yaşam döngüsünü izlemektir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ndocker run -d --name deneme -p 8080:80 nginx   # arka planda (-d), port eşle (-p dış:iç)\ndocker ps                 # çalışan kaplar\ndocker ps -a              # durmuşlar dahil\ndocker logs deneme        # çıktısı\ndocker exec -it deneme sh # içine gir\ndocker stop deneme        # durdur\ndocker rm deneme          # sil (imaj kalır)\ndocker images             # yerel imajlar\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kap silinince içine yazılan her şey gider. Kalıcı veri birime (volume) yazılır.",
+        "akis": [
+          "created",
+          "running",
+          "stopped (exited)",
+          "removed"
+        ]
+      },
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "run -d -p",
+        "ps -a",
+        "logs",
+        "exec -it",
+        "rm veriyi siler"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker'ı öğrenmenin en kısa yolu bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### İlk komutlar: run, ps, stop, rm"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-03n",
+      "tur": "yaz",
+      "soru": "İlk komutlar: run, ps, stop, rm: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ndocker run -d --name deneme -p 8080:80 nginx   # arka planda (-d), port eşle (-p dış:iç)\ndocker ps                 # çalışan kaplar\ndocker ps -a              # durmuşlar dahil\ndocker logs deneme        # çıktısı\ndocker exec -it deneme sh # içine gir\ndocker stop deneme        # durdur\ndocker rm deneme          # sil (imaj kalır)\ndocker images             # yerel imajlar\n```",
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "run -d -p",
+        "ps -a",
+        "logs",
+        "exec -it",
+        "rm veriyi siler"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker'ı öğrenmenin en kısa yolu bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### İlk komutlar: run, ps, stop, rm"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-04",
+      "tur": "yaz",
+      "soru": "Port eşleme ve iç ağ: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kap kendi küçük ağında çalışır; dışarıdan ulaşılması için `-p 8080:80` ile ana makinenin bir portu kabın portuna bağlanır. Compose'daki kaplar ortak bir iç ağdadır ve birbirini servis adıyla bulur (`postgres:5432`); bu bağlantı için port açmaya gerek yoktur. Dikkat: Docker'ın `-p` ile açtığı port ufw kurallarını atlar. Yalnız iç kullanım içinse `127.0.0.1:8080:80` yazılır ya da port hiç açılmaz.",
+      "ozet": {
+        "konu": "Port eşleme ve iç ağ",
+        "arka": "**Ne işe yarar:** Kap kendi küçük ağında çalışır; dışarıdan ulaşılması için `-p 8080:80` ile ana makinenin bir portu kabın portuna bağlanır. Compose'daki kaplar ortak bir iç ağdadır ve birbirini servis adıyla bulur (`postgres:5432`); bu bağlantı için port açmaya gerek yoktur.\n\n**Dikkat:** Docker'ın `-p` ile açtığı port ufw kurallarını atlar. Yalnız iç kullanım içinse `127.0.0.1:8080:80` yazılır ya da port hiç açılmaz.",
+        "nerede": "",
+        "ne": "Kap kendi küçük ağında çalışır; dışarıdan ulaşılması için `-p 8080:80` ile ana makinenin bir portu kabın portuna bağlanır. Compose'daki kaplar ortak bir iç ağdadır ve birbirini servis adıyla bulur (`postgres:5432`); bu bağlantı için port açmaya gerek yoktur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Docker'ın `-p` ile açtığı port ufw kurallarını atlar. Yalnız iç kullanım içinse `127.0.0.1:8080:80` yazılır ya da port hiç açılmaz."
+      },
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "-p dış:iç",
+        "servis adıyla bulma",
+        "ufw'yi atlar",
+        "127.0.0.1 öneki"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "Kap kendi küçük ağında çalışır;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Port eşleme ve iç ağ"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-05",
+      "tur": "yaz",
+      "soru": "Docker'ın parçaları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Docker\" tek program değildir; parçaların adını bilmek hata mesajlarını anlamayı kolaylaştırır.",
+      "ozet": {
+        "konu": "Docker'ın parçaları",
+        "arka": "**Ne işe yarar:** \"Docker\" tek program değildir; parçaların adını bilmek hata mesajlarını anlamayı kolaylaştırır.",
+        "nerede": "",
+        "ne": "\"Docker\" tek program değildir; parçaların adını bilmek hata mesajlarını anlamayı kolaylaştırır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Docker",
+          "alt": [
+            {
+              "ad": "Docker Engine (dockerd): arka planda çalışan servis",
+              "alt": []
+            },
+            {
+              "ad": "docker CLI: senin yazdığın komut, Engine'e istek gönderir",
+              "alt": []
+            },
+            {
+              "ad": "Docker Compose: çok kaplı düzeni YAML'dan kurar",
+              "alt": []
+            },
+            {
+              "ad": "Docker Desktop: Windows ve Mac için kurulum (içinde küçük bir Linux sanal makinesi)",
+              "alt": []
+            },
+            {
+              "ad": "Registry: imaj deposu (Docker Hub, GitHub Container Registry)",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "Engine servis",
+        "CLI istemci",
+        "Compose",
+        "Desktop",
+        "Registry"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "\"Docker\" tek program değildir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Docker'ın parçaları"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-05s",
+      "tur": "senaryo",
+      "soru": "`Cannot connect to the Docker daemon` hatası ne demek?",
+      "cevap": "CLI, Engine'e ulaşamıyor: servis kapalı (`systemctl start docker`) ya da kullanıcı docker grubunda değil.",
+      "unite": "docker",
+      "bolum": "Sıfırdan: Docker neden var?",
+      "anahtar": [
+        "Engine servis",
+        "CLI istemci",
+        "Compose",
+        "Desktop",
+        "Registry"
+      ],
+      "ipuclari": [
+        "Docker › Sıfırdan: Docker neden var?",
+        "Docker › Sıfırdan: Docker neden var?",
+        "\"Docker\" tek program değildir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Docker'ın parçaları"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-06",
       "tur": "yaz",
       "soru": "İmaj, kap, katman: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İmaj katmanlardan oluşur: taban (ör. `python:3.12-slim`), üstüne kütüphaneler, en üstte kod. Değişmeyen katmanlar önbellekten gelir; bu yüzden Dockerfile'da sık değişen kod en sona yazılır. Dikkat: Kabın içinde elle yaptığın değişiklik (dosya düzenleme, paket kurma) kap yeniden oluşunca kaybolur. Kalıcı değişiklik Dockerfile'a ya da birime yazılır.",
@@ -1588,7 +2471,7 @@
       ]
     },
     {
-      "id": "ks-docker-01n",
+      "id": "ks-docker-06n",
       "tur": "yaz",
       "soru": "İmaj, kap, katman: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo docker images                 # makinedeki imajlar\nsudo docker ps                     # çalışan kaplar\nsudo docker ps -a                  # durmuş olanlar dahil\n```",
@@ -1613,7 +2496,7 @@
       ]
     },
     {
-      "id": "ks-docker-02",
+      "id": "ks-docker-07",
       "tur": "yaz",
       "soru": "Birim (volume) ve bağlama (bind mount): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kabın silinmesinden etkilenmeyen veri alanı. Birim Docker'ın yönettiği adlı alan (`pusula-veri:/data`); bağlama ana makinedeki bir klasörü kabın içine açar (`./ayarlar:/app/ayarlar`). Ne zaman: Veritabanı dosyaları, yüklenen dosyalar birimde; ayar dosyaları ve geliştirmede kaynak kod bağlamayla. Senin projelerinde: SQLite dosyaları birimlerde; İvme'nin kurum kurulumunda D1 verisi sunucudaki birimde bir SQLite dosyası.",
@@ -1655,7 +2538,7 @@
       ]
     },
     {
-      "id": "ks-docker-02s",
+      "id": "ks-docker-07s",
       "tur": "senaryo",
       "soru": "`docker compose down -v` çalıştırdın, uygulama boş açıldı. Ne oldu?",
       "cevap": "`-v` birimleri de siler: veritabanı gitti. Geri dönüş yedekten. Bu yüzden günlük işte `down -v` kullanılmaz.",
@@ -1680,7 +2563,7 @@
       ]
     },
     {
-      "id": "ks-docker-03",
+      "id": "ks-docker-08",
       "tur": "yaz",
       "soru": "Ağ: kaplar birbirini adıyla bulur: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı Docker ağındaki kaplar birbirine adıyla ulaşır (`http://emanet:8000`, `postgres:5432`); dışarıya port açmak gerekmez. Senin projelerinde: Uygulamalar ve Caddy ortak `web` ağında; Caddy `reverse_proxy emanet:8000` der. Nabız Analiz'in Caddy bloğu yok, yalnız iç ağdan (`http://nabiz-analiz:8000`) erişilir. Dikkat: `ports: \"8000:8000\"` kabı dışarıya açar ve ufw'yi atlar. Ters vekil arkasındaki uygulamada `ports` yazılmaz, yalnız ortak ağ.",
@@ -1721,7 +2604,7 @@
       ]
     },
     {
-      "id": "ks-docker-04",
+      "id": "ks-docker-09",
       "tur": "yaz",
       "soru": "Dockerfile: imajın tarifi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İmajın nasıl kurulacağını adım adım yazar.",
@@ -1763,7 +2646,7 @@
       ]
     },
     {
-      "id": "ks-docker-04n",
+      "id": "ks-docker-09n",
       "tur": "yaz",
       "soru": "Dockerfile: imajın tarifi: adım adım nasıl yaparsın?",
       "cevap": "Örnek bir Python servisi:\n```dockerfile\nFROM python:3.12-slim-bookworm          # sabit sürümlü küçük taban\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --require-hashes -r requirements.txt   # önce bağımlılık (önbellekten gelir)\nCOPY . .                                 # en son kod\nRUN useradd --system app\nUSER app                                 # root değil\nHEALTHCHECK CMD python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')\"\nCMD [\"uvicorn\", \"emanet.api:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```",
@@ -1788,7 +2671,7 @@
       ]
     },
     {
-      "id": "ks-docker-04a",
+      "id": "ks-docker-09a",
       "tur": "mulakatci",
       "soru": "Dockerfile: imajın tarifi: başka hangi yollar var, neden bu?",
       "cevap": "Çok aşamalı derleme (Node projelerinde): ilk aşamada derle, ikinci aşamaya yalnız çıktıyı ve üretim bağımlılıklarını al; imaj küçülür, derleme araçları üretime girmez.",
@@ -1813,7 +2696,7 @@
       ]
     },
     {
-      "id": "ks-docker-05",
+      "id": "ks-docker-10",
       "tur": "yaz",
       "soru": "Compose: birden çok kabı tek dosyayla yönetmek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hangi imaj, hangi ayar, hangi birim, hangi ağ, hangi sınır: hepsi bir dosyada. Tek komutla kurulur, günceller, durdurulur. Senin projelerinde: Her projede `name:` açıkça yazılı. Destek ve Pusula aynı `deploy` adını paylaştığında birinde `down` ötekini durdurabiliyordu; bu yüzden ad zorunlu.",
@@ -1856,7 +2739,7 @@
       ]
     },
     {
-      "id": "ks-docker-05n",
+      "id": "ks-docker-10n",
       "tur": "yaz",
       "soru": "Compose: birden çok kabı tek dosyayla yönetmek: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo docker compose up -d --build       # derle ve arka planda başlat (değişen kap yeniden oluşur)\nsudo docker compose pull && sudo docker compose up -d   # hazır imajın yenisini indir\nsudo docker compose ps                  # bu dosyanın kapları\nsudo docker compose logs -f --tail 50   # canlı kayıt\nsudo docker compose down                # durdur ve sil (birimler kalır)\nsudo docker compose restart caddy       # tek kabı yeniden başlat\n```",
@@ -1882,7 +2765,7 @@
       ]
     },
     {
-      "id": "ks-docker-06",
+      "id": "ks-docker-11",
       "tur": "yaz",
       "soru": "Kabın içini görmek: logs, exec, stats, inspect: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sorun gidermenin dört aracı.",
@@ -1931,7 +2814,7 @@
       ]
     },
     {
-      "id": "ks-docker-06n",
+      "id": "ks-docker-11n",
       "tur": "yaz",
       "soru": "Kabın içini görmek: logs, exec, stats, inspect: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo docker logs --tail 50 emanet        # son kayıtlar (açılış hatası burada)\nsudo docker exec -it emanet sh           # kabın içinde kabuk (exit ile çık)\nsudo docker stats --no-stream            # işlemci, bellek, sınıra yakınlık\nsudo docker inspect emanet --format '{{.State.Health.Status}} {{.RestartCount}}'\n```",
@@ -1956,7 +2839,7 @@
       ]
     },
     {
-      "id": "ks-docker-06s",
+      "id": "ks-docker-11s",
       "tur": "senaryo",
       "soru": "Kap sürekli yeniden başlıyor (`Restarting`). Ne yaparsın?",
       "cevap": "`docker logs` ile çökme nedenine bak (eksik ortam değişkeni, veritabanına ulaşamama, port çakışması). `docker inspect` ile `OOMKilled` true ise bellek sınırı dar: sınırı ya da uygulamanın bellek kullanımını incele.",
@@ -1981,7 +2864,7 @@
       ]
     },
     {
-      "id": "ks-docker-07",
+      "id": "ks-docker-12",
       "tur": "yaz",
       "soru": "Yeniden başlatma politikası ve sağlık: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kap çökerse ya da sunucu yeniden başlarsa kendiliğinden kalkar. Sağlık denetimi uygulamanın gerçekten cevap verip vermediğini düzenli sorar; durum `healthy`/`unhealthy` olur.",
@@ -2022,7 +2905,7 @@
       ]
     },
     {
-      "id": "ks-docker-08",
+      "id": "ks-docker-13",
       "tur": "yaz",
       "soru": "Sertleştirme ve kaynak sınırları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kap ele geçirilse bile hasarı sınırlamak ve bir uygulamanın sunucuyu tek başına tüketmesini önlemek. Senin projelerinde: Güvenlik temeli bu ayarları her VPS projesinde ister; gece yük testi kapları VPS'tekiyle aynı bellek sınırıyla açar.",
@@ -2064,7 +2947,7 @@
       ]
     },
     {
-      "id": "ks-docker-08n",
+      "id": "ks-docker-13n",
       "tur": "yaz",
       "soru": "Sertleştirme ve kaynak sınırları: adım adım nasıl yaparsın?",
       "cevap": "```yaml\nread_only: true            # kök dosya sistemi salt okunur\ntmpfs: [/tmp]\ncap_drop: [ALL]            # Linux yetkilerinin hepsi kapalı\nsecurity_opt: [no-new-privileges:true]\nmem_limit: 512m\npids_limit: 200\nlogging: { driver: json-file, options: { max-size: 10m, max-file: \"3\" } }\n```",
@@ -2089,7 +2972,7 @@
       ]
     },
     {
-      "id": "ks-docker-09",
+      "id": "ks-docker-14",
       "tur": "yaz",
       "soru": "Temizlik: prune: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her derleme yeni imaj katmanı bırakır; zamanla disk dolar. Dikkat: `docker system prune -a --volumes` kullanılmayan birimleri de siler; durmuş bir projenin verisi gidebilir.",
@@ -2131,7 +3014,7 @@
       ]
     },
     {
-      "id": "ks-docker-09n",
+      "id": "ks-docker-14n",
       "tur": "yaz",
       "soru": "Temizlik: prune: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo docker system df                  # ne kadar yer\nsudo docker image prune -f             # etiketsiz eski imajlar\nsudo docker builder prune -f           # derleme önbelleği\n```",
@@ -2156,7 +3039,7 @@
       ]
     },
     {
-      "id": "ks-docker-10",
+      "id": "ks-docker-15",
       "tur": "yaz",
       "soru": "İmaj deposu (registry): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Derlenmiş imajın saklandığı yer. Kurum imajı kendi derlemek yerine hazırını indirir (`docker compose pull`). Senin projelerinde: İvme'nin kurum kurulumu `ghcr.io/ysfdurak/ivme-oneri-kaizen:${IVME_SURUM}` imajını kullanıyor; sürüm `.env`'den.",
@@ -2197,7 +3080,7 @@
       ]
     },
     {
-      "id": "ks-docker-10a",
+      "id": "ks-docker-15a",
       "tur": "mulakatci",
       "soru": "İmaj deposu (registry): başka hangi yollar var, neden bu?",
       "cevap": "Sunucuda kaynaktan derlemek (`build:`): imaj deposu gerekmez ama her sunucu derleme yapar, sürüm sabitlemek zorlaşır.",
@@ -2221,7 +3104,7 @@
       ]
     },
     {
-      "id": "ks-docker-11",
+      "id": "ks-docker-16",
       "tur": "yaz",
       "soru": "Docker mu, doğrudan kurulum mu?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Doğrudan kurulumda (sunucuya Python, Node kur, systemd servisi yaz) her proje sunucudaki ortak sürümlere bağımlı olur; bir projenin güncellemesi ötekini bozabilir. Docker'da her proje kendi kutusunda. Senin projelerinde: Tek VPS'te 10'dan fazla proje Python, Node ve farklı sürümlerle aynı anda çalışıyor; Docker olmadan bu yönetilemezdi. Kurumlara teslimde de aynı imaj kullanılıyor.",
@@ -2295,7 +3178,7 @@
       ]
     },
     {
-      "id": "ks-docker-11a",
+      "id": "ks-docker-16a",
       "tur": "mulakatci",
       "soru": "Docker mu, doğrudan kurulum mu?: başka hangi yollar var, neden bu?",
       "cevap": "Doğrudan kurulum (en az katman, ama sürüm çakışması ve elle bakım); Kubernetes (çok sunuculu ölçek için; tek VPS'te gereksiz karmaşa); sunucusuz (bakım yok ama sınırlı).",
@@ -2321,6 +3204,407 @@
     },
     {
       "id": "ks-veritabani-01",
+      "tur": "yaz",
+      "soru": "Neden dosya değil de veritabanı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Veriyi bir JSON ya da Excel dosyasında da tutabilirsin; ama aynı anda iki kişi yazınca biri diğerinin değişikliğini siler, dosya büyüdükçe arama yavaşlar, yarıda kalan yazma dosyayı bozar. Veritabanı bu üç sorunu çözer: eş zamanlı erişim, hızlı arama (indeks) ve ya hep ya hiç yazma (işlem).",
+      "ozet": {
+        "konu": "Neden dosya değil de veritabanı?",
+        "arka": "**Ne işe yarar:** Veriyi bir JSON ya da Excel dosyasında da tutabilirsin; ama aynı anda iki kişi yazınca biri diğerinin değişikliğini siler, dosya büyüdükçe arama yavaşlar, yarıda kalan yazma dosyayı bozar. Veritabanı bu üç sorunu çözer: eş zamanlı erişim, hızlı arama (indeks) ve ya hep ya hiç yazma (işlem).",
+        "nerede": "",
+        "ne": "Veriyi bir JSON ya da Excel dosyasında da tutabilirsin; ama aynı anda iki kişi yazınca biri diğerinin değişikliğini siler, dosya büyüdükçe arama yavaşlar, yarıda kalan yazma dosyayı bozar. Veritabanı bu üç sorunu çözer: eş zamanlı erişim, hızlı arama (indeks) ve ya hep ya hiç yazma (işlem).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Dosya (JSON, CSV)",
+            "maddeler": [
+              "basit",
+              "tek kullanıcı",
+              "küçük veri",
+              "ayar ve dışa aktarım için"
+            ]
+          },
+          {
+            "baslik": "SQLite",
+            "maddeler": [
+              "tek dosyada gerçek veritabanı",
+              "kurulum yok",
+              "tek sunucu"
+            ]
+          },
+          {
+            "baslik": "PostgreSQL",
+            "maddeler": [
+              "ayrı sunucu süreci",
+              "çok bağlantı",
+              "büyük veri ve çok proje"
+            ]
+          }
+        ]
+      },
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "eş zamanlı yazma",
+        "indeksle arama",
+        "ya hep ya hiç"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veriyi bir JSON ya da Excel dosyasında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Neden dosya değil de veritabanı?"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-02",
+      "tur": "yaz",
+      "soru": "SQL'in dört temel cümlesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "SQL (Structured Query Language) ilişkisel veritabanlarının ortak dilidir; SQLite, PostgreSQL ve SQL Server'da neredeyse aynıdır. Dikkat: `WHERE` olmadan yazılan `UPDATE` ya da `DELETE` bütün tabloyu değiştirir. Önce aynı WHERE ile `SELECT` çalıştırıp kaç satır etkileneceğine bak.",
+      "ozet": {
+        "konu": "SQL'in dört temel cümlesi",
+        "arka": "**Ne işe yarar:** SQL (Structured Query Language) ilişkisel veritabanlarının ortak dilidir; SQLite, PostgreSQL ve SQL Server'da neredeyse aynıdır.\n\n**Nasıl:** ```sql\nSELECT ad, puan FROM oneri WHERE durum = 'acik' ORDER BY puan DESC LIMIT 10;\nINSERT INTO oneri (ad, durum) VALUES ('Raf etiketi', 'acik');\nUPDATE oneri SET durum = 'kapali' WHERE id = 42;\nDELETE FROM oneri WHERE id = 42;\n```\n\n**Dikkat:** `WHERE` olmadan yazılan `UPDATE` ya da `DELETE` bütün tabloyu değiştirir. Önce aynı WHERE ile `SELECT` çalıştırıp kaç satır etkileneceğine bak.",
+        "nerede": "",
+        "ne": "SQL (Structured Query Language) ilişkisel veritabanlarının ortak dilidir; SQLite, PostgreSQL ve SQL Server'da neredeyse aynıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```sql\nSELECT ad, puan FROM oneri WHERE durum = 'acik' ORDER BY puan DESC LIMIT 10;\nINSERT INTO oneri (ad, durum) VALUES ('Raf etiketi', 'acik');\nUPDATE oneri SET durum = 'kapali' WHERE id = 42;\nDELETE FROM oneri WHERE id = 42;\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "`WHERE` olmadan yazılan `UPDATE` ya da `DELETE` bütün tabloyu değiştirir. Önce aynı WHERE ile `SELECT` çalıştırıp kaç satır etkileneceğine bak."
+      },
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "SELECT okur",
+        "INSERT ekler",
+        "UPDATE değiştirir",
+        "DELETE siler",
+        "WHERE şart"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "SQL (Structured Query Language)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### SQL'in dört temel cümlesi"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-02n",
+      "tur": "yaz",
+      "soru": "SQL'in dört temel cümlesi: adım adım nasıl yaparsın?",
+      "cevap": "```sql\nSELECT ad, puan FROM oneri WHERE durum = 'acik' ORDER BY puan DESC LIMIT 10;\nINSERT INTO oneri (ad, durum) VALUES ('Raf etiketi', 'acik');\nUPDATE oneri SET durum = 'kapali' WHERE id = 42;\nDELETE FROM oneri WHERE id = 42;\n```",
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "SELECT okur",
+        "INSERT ekler",
+        "UPDATE değiştirir",
+        "DELETE siler",
+        "WHERE şart"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "SQL (Structured Query Language)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### SQL'in dört temel cümlesi"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-03",
+      "tur": "yaz",
+      "soru": "Gruplama ve birleştirme: GROUP BY ve JOIN: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "GROUP BY satırları gruplayıp sayar ya da toplar (\"bölüm başına öneri sayısı\"). JOIN iki tabloyu ortak sütunla birleştirir (\"öneriyi sahibinin adıyla göster\").",
+      "ozet": {
+        "konu": "Gruplama ve birleştirme: GROUP BY ve JOIN",
+        "arka": "**Ne işe yarar:** GROUP BY satırları gruplayıp sayar ya da toplar (\"bölüm başına öneri sayısı\"). JOIN iki tabloyu ortak sütunla birleştirir (\"öneriyi sahibinin adıyla göster\").\n\n**Nasıl:** ```sql\nSELECT bolum, COUNT(*) AS adet, AVG(puan) AS ort\nFROM oneri GROUP BY bolum HAVING COUNT(*) > 5;\n\nSELECT o.baslik, k.ad\nFROM oneri o JOIN kullanici k ON k.id = o.sahip_id;      -- eşleşenler\nSELECT k.ad, o.baslik\nFROM kullanici k LEFT JOIN oneri o ON o.sahip_id = k.id; -- önerisi olmayanlar da\n```",
+        "nerede": "",
+        "ne": "GROUP BY satırları gruplayıp sayar ya da toplar (\"bölüm başına öneri sayısı\"). JOIN iki tabloyu ortak sütunla birleştirir (\"öneriyi sahibinin adıyla göster\").",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```sql\nSELECT bolum, COUNT(*) AS adet, AVG(puan) AS ort\nFROM oneri GROUP BY bolum HAVING COUNT(*) > 5;\n\nSELECT o.baslik, k.ad\nFROM oneri o JOIN kullanici k ON k.id = o.sahip_id;      -- eşleşenler\nSELECT k.ad, o.baslik\nFROM kullanici k LEFT JOIN oneri o ON o.sahip_id = k.id; -- önerisi olmayanlar da\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "INNER JOIN",
+            "maddeler": [
+              "iki tarafta da eşleşenler"
+            ]
+          },
+          {
+            "baslik": "LEFT JOIN",
+            "maddeler": [
+              "soldakilerin hepsi",
+              "sağda yoksa boş (NULL)"
+            ]
+          },
+          {
+            "baslik": "WHERE",
+            "maddeler": [
+              "gruplamadan önce satırları süzer"
+            ]
+          },
+          {
+            "baslik": "HAVING",
+            "maddeler": [
+              "gruplamadan sonra grupları süzer"
+            ]
+          }
+        ]
+      },
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "GROUP BY topla",
+        "JOIN birleştir",
+        "LEFT JOIN eksikleri de",
+        "HAVING grup süzgeci"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "GROUP BY satırları gruplayıp sayar ya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Gruplama ve birleştirme: GROUP BY ve JOIN"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-03n",
+      "tur": "yaz",
+      "soru": "Gruplama ve birleştirme: GROUP BY ve JOIN: adım adım nasıl yaparsın?",
+      "cevap": "```sql\nSELECT bolum, COUNT(*) AS adet, AVG(puan) AS ort\nFROM oneri GROUP BY bolum HAVING COUNT(*) > 5;\n\nSELECT o.baslik, k.ad\nFROM oneri o JOIN kullanici k ON k.id = o.sahip_id;      -- eşleşenler\nSELECT k.ad, o.baslik\nFROM kullanici k LEFT JOIN oneri o ON o.sahip_id = k.id; -- önerisi olmayanlar da\n```",
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "GROUP BY topla",
+        "JOIN birleştir",
+        "LEFT JOIN eksikleri de",
+        "HAVING grup süzgeci"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "GROUP BY satırları gruplayıp sayar ya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Gruplama ve birleştirme: GROUP BY ve JOIN"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-04",
+      "tur": "yaz",
+      "soru": "İlişki türleri ve yabancı anahtar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tablolar birbirine yabancı anahtarla (foreign key) bağlanır: `oneri.sahip_id` → `kullanici.id`. Veritabanı, var olmayan bir kullanıcıya öneri yazılmasını engeller.",
+      "ozet": {
+        "konu": "İlişki türleri ve yabancı anahtar",
+        "arka": "**Ne işe yarar:** Tablolar birbirine yabancı anahtarla (foreign key) bağlanır: `oneri.sahip_id` → `kullanici.id`. Veritabanı, var olmayan bir kullanıcıya öneri yazılmasını engeller.",
+        "nerede": "",
+        "ne": "Tablolar birbirine yabancı anahtarla (foreign key) bağlanır: `oneri.sahip_id` → `kullanici.id`. Veritabanı, var olmayan bir kullanıcıya öneri yazılmasını engeller.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Bire çok",
+            "maddeler": [
+              "bir kullanıcının çok önerisi",
+              "çoktaki tabloya sahip_id"
+            ]
+          },
+          {
+            "baslik": "Çoka çok",
+            "maddeler": [
+              "öneri ve etiket",
+              "araya bağlantı tablosu (oneri_etiket)"
+            ]
+          },
+          {
+            "baslik": "Bire bir",
+            "maddeler": [
+              "kullanıcı ve profil",
+              "nadiren ayrı tablo"
+            ]
+          }
+        ]
+      },
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "yabancı anahtar",
+        "bire çok",
+        "çoka çok ara tablo"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Tablolar birbirine yabancı anahtarla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### İlişki türleri ve yabancı anahtar"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-05",
+      "tur": "yaz",
+      "soru": "Normalleştirme: veriyi bir kez yaz: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı bilgi iki yerde tutulursa biri güncellenip diğeri unutulur. Normalleştirme her bilgiyi tek yerde tutar ve diğer yerlerden numarasıyla gösterir (bölüm adı her öneride değil, bölüm tablosunda). Dikkat: Raporlamada (Power BI) bilerek tersine gidilir: okumayı hızlandırmak için yıldız şemada boyut tabloları düzleştirilir. İşlem veritabanı normal, rapor modeli yıldız.",
+      "ozet": {
+        "konu": "Normalleştirme: veriyi bir kez yaz",
+        "arka": "**Ne işe yarar:** Aynı bilgi iki yerde tutulursa biri güncellenip diğeri unutulur. Normalleştirme her bilgiyi tek yerde tutar ve diğer yerlerden numarasıyla gösterir (bölüm adı her öneride değil, bölüm tablosunda).\n\n**Dikkat:** Raporlamada (Power BI) bilerek tersine gidilir: okumayı hızlandırmak için yıldız şemada boyut tabloları düzleştirilir. İşlem veritabanı normal, rapor modeli yıldız.",
+        "nerede": "",
+        "ne": "Aynı bilgi iki yerde tutulursa biri güncellenip diğeri unutulur. Normalleştirme her bilgiyi tek yerde tutar ve diğer yerlerden numarasıyla gösterir (bölüm adı her öneride değil, bölüm tablosunda).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Raporlamada (Power BI) bilerek tersine gidilir: okumayı hızlandırmak için yıldız şemada boyut tabloları düzleştirilir. İşlem veritabanı normal, rapor modeli yıldız."
+      },
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "tek yerde tut",
+        "tekrar = tutarsızlık",
+        "rapor modeli yıldız şema"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Aynı bilgi iki yerde tutulursa biri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Normalleştirme: veriyi bir kez yaz"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-06",
+      "tur": "yaz",
+      "soru": "NULL ve veri tipleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "NULL \"bilinmiyor ya da yok\" demektir; 0 ya da boş metin değildir. `puan = NULL` hiçbir zaman doğru olmaz; `puan IS NULL` yazılır. Her sütunun tipi vardır (sayı, metin, tarih, mantıksal); doğru tip yanlış veriyi baştan engeller.",
+      "ozet": {
+        "konu": "NULL ve veri tipleri",
+        "arka": "**Ne işe yarar:** NULL \"bilinmiyor ya da yok\" demektir; 0 ya da boş metin değildir. `puan = NULL` hiçbir zaman doğru olmaz; `puan IS NULL` yazılır. Her sütunun tipi vardır (sayı, metin, tarih, mantıksal); doğru tip yanlış veriyi baştan engeller.",
+        "nerede": "",
+        "ne": "NULL \"bilinmiyor ya da yok\" demektir; 0 ya da boş metin değildir. `puan = NULL` hiçbir zaman doğru olmaz; `puan IS NULL` yazılır. Her sütunun tipi vardır (sayı, metin, tarih, mantıksal); doğru tip yanlış veriyi baştan engeller.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "NULL bilinmeyen",
+        "IS NULL",
+        "tip yanlış veriyi engeller"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "NULL \"bilinmiyor ya da yok\" demektir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### NULL ve veri tipleri"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-06s",
+      "tur": "senaryo",
+      "soru": "`SELECT COUNT(*) FROM oneri WHERE puan <> 5` neden puanı boş olanları saymıyor?",
+      "cevap": "NULL ile karşılaştırma bilinmeyen döner, WHERE onları eler. `OR puan IS NULL` eklenmeli.",
+      "unite": "veritabani",
+      "bolum": "Sıfırdan: veriyi saklamak ve sorgulamak",
+      "anahtar": [
+        "NULL bilinmeyen",
+        "IS NULL",
+        "tip yanlış veriyi engeller"
+      ],
+      "ipuclari": [
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "Veritabanı › Sıfırdan: veriyi saklamak ve sorgulamak",
+        "NULL \"bilinmiyor ya da yok\" demektir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### NULL ve veri tipleri"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-07",
       "tur": "yaz",
       "soru": "Tablo, satır, sütun, birincil anahtar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tablo bir varlık türü (öneri, çağrı, kişi), satır tek kayıt, sütun bir alan. Birincil anahtar (`id`) satırı tek başına tanımlar; yabancı anahtar başka tablodaki satıra bağlar (`cagri.kisi_id → kisi.id`).",
@@ -2385,7 +3669,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-01n",
+      "id": "ks-veritabani-07n",
       "tur": "yaz",
       "soru": "Tablo, satır, sütun, birincil anahtar: adım adım nasıl yaparsın?",
       "cevap": "```sql\nCREATE TABLE cagri (\n  id INTEGER PRIMARY KEY,\n  konu_id INTEGER NOT NULL REFERENCES konu(id),\n  acilis TEXT NOT NULL,\n  durum TEXT NOT NULL DEFAULT 'acik'\n);\n```",
@@ -2410,7 +3694,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-02",
+      "id": "ks-veritabani-08",
       "tur": "yaz",
       "soru": "İndeks: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kitabın arkasındaki dizin gibi: belli sütuna göre aramayı tüm tabloyu taramadan yapar. Okumayı hızlandırır, yazmayı biraz yavaşlatır, yer kaplar. Ne zaman: Sık süzülen ve sıralanan sütunlarda (durum, tarih, kişi). Yük testinde yavaşlayan sorgunun ilk ilacı.",
@@ -2451,7 +3735,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-02n",
+      "id": "ks-veritabani-08n",
       "tur": "yaz",
       "soru": "İndeks: adım adım nasıl yaparsın?",
       "cevap": "```sql\nCREATE INDEX ix_cagri_durum ON cagri(durum, acilis);\nEXPLAIN QUERY PLAN SELECT * FROM cagri WHERE durum = 'acik';   -- SQLite: indeks kullanılıyor mu?\n```",
@@ -2475,7 +3759,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-03",
+      "id": "ks-veritabani-09",
       "tur": "yaz",
       "soru": "İşlem (transaction) ve tutarlılık: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birlikte olması gereken değişiklikler ya hep birlikte olur ya hiç olmaz. Örnek: öneriyi devret + devir kaydını yaz; biri başarısızsa ikisi de geri alınır. Senin projelerinde: İvme'nin iyimser eşzamanlılığı `WHERE version = ?` ile: aynı anda değiştirilen kayıtta ikinci yazan 409 alır.",
@@ -2516,7 +3800,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-03n",
+      "id": "ks-veritabani-09n",
       "tur": "yaz",
       "soru": "İşlem (transaction) ve tutarlılık: adım adım nasıl yaparsın?",
       "cevap": "```sql\nBEGIN;\nUPDATE oneri SET sorumlu = 7, version = version + 1 WHERE id = 42 AND version = 3;\nINSERT INTO hareket (oneri_id, tur) VALUES (42, 'devir');\nCOMMIT;\n```",
@@ -2540,7 +3824,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-04",
+      "id": "ks-veritabani-10",
       "tur": "yaz",
       "soru": "Göç (migration): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tablo yapısındaki değişiklikleri numaralı dosyalar olarak tutar (0001 tablo aç, 0002 sütun ekle). Her ortam (geliştirme, demo, kurum) aynı sırayla aynı yapıya ulaşır. Senin projelerinde: İvme'de `drizzle/0000` göçü; boş bir D1'de temel tablolar bu yapıyla kuruluyor. Dikkat: Sütun silmek ya da adını değiştirmek eski sürümde çalışan kodu bozar; önce yeni sütunu ekle, kodu taşı, sonra eskisini kaldır.",
@@ -2581,7 +3865,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-05",
+      "id": "ks-veritabani-11",
       "tur": "yaz",
       "soru": "Parametreli sorgu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcı verisi sorgu metnine yapıştırılmaz, ayrı gönderilir; SQL enjeksiyonu imkânsız olur.",
@@ -2622,7 +3906,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-05n",
+      "id": "ks-veritabani-11n",
       "tur": "yaz",
       "soru": "Parametreli sorgu: adım adım nasıl yaparsın?",
       "cevap": "```python\ncon.execute(\"SELECT * FROM kisi WHERE ad = ?\", (ad,))      # doğru\ncon.execute(f\"SELECT * FROM kisi WHERE ad = '{ad}'\")        # yanlış: ad = \"x' OR '1'='1\"\n```",
@@ -2646,7 +3930,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-06",
+      "id": "ks-veritabani-12",
       "tur": "yaz",
       "soru": "SQLite: dosyadaki veritabanı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu programı yok: veritabanı uygulamanın içinde çalışan bir kütüphane, veri tek dosyada. Kurulum sıfır, yedek = dosyayı kopyalamak, okuma çok hızlı. Ne zaman: Tek sunucuda çalışan, yazmaları saniyede yüzlerle sınırlı uygulamalar; demolar; masaüstü ve telefon uygulamaları; kurum içi küçük-orta kullanım. Senin projelerinde: Emanet, Pusula, Arıza Defteri, Zimmet, Nabız SQLite. Neden: her proje tek kapta, kullanıcı sayısı yüzlerle, yazmalar kısa; yedek ve kurum teslimi basit (tek dosya). Gece yük testi bu yapıyı 1000 eş zamanlı kullanıcıyla sınıyor.",
@@ -2724,7 +4008,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-06a",
+      "id": "ks-veritabani-12a",
       "tur": "mulakatci",
       "soru": "SQLite: dosyadaki veritabanı: başka hangi yollar var, neden bu?",
       "cevap": "PostgreSQL: çok sayıda eş zamanlı yazan, birden çok uygulama sunucusu, gelişmiş türler (JSON sorguları, tam metin) gerekiyorsa. Fark: SQLite'ta aynı anda yalnız bir yazan olur (okuyanlar beklemez, WAL kipinde), PostgreSQL'de satır düzeyinde kilit.",
@@ -2749,7 +4033,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-06s",
+      "id": "ks-veritabani-12s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"neden PostgreSQL değil SQLite?\" diye soruyor.",
       "cevap": "Ölçek ve işletme maliyeti: tek sunucu, yüzlerce kullanıcı, kısa yazma işlemleri için SQLite yeterli ve bakım istemiyor; yedek tek dosya, kurum kurulumu ek servis istemiyor. Yazma yoğunluğu ya da birden çok uygulama sunucusu gerekirse PostgreSQL'e geçiş yolu açık (SQL standart, sorgular parametreli).",
@@ -2774,7 +4058,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-07",
+      "id": "ks-veritabani-13",
       "tur": "yaz",
       "soru": "SQLite WAL kipi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yazma sürerken okumalar beklemez; değişiklikler önce `-wal` dosyasına yazılır. Eş zamanlı kullanımda büyük fark yaratır. Dikkat: Çalışan bir SQLite dosyasını `cp` ile kopyalamak yarım yedek verebilir; `sqlite3 kaynak.db \".backup yedek.db\"` ya da uygulamanın yedek komutu kullanılır.",
@@ -2815,7 +4099,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-08",
+      "id": "ks-veritabani-14",
       "tur": "yaz",
       "soru": "PostgreSQL: sunucu veritabanı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birçok bağlantıyı aynı anda kaldıran, satır düzeyinde kilitleyen, kullanıcı ve yetki yönetimi olan tam veritabanı sunucusu. Senin projelerinde: PostgreSQL 18 tek kapta; her proje kendi veritabanı ve kullanıcısıyla. Ortak ölçüm servisi (`olcum`) burada. Gece `pg_dump` ile yedek alınıp R2'ye şifreli gidiyor. Dikkat: Bağlantı sayısı sınırlıdır; her istek yeni bağlantı açarsa yük altında tükenir: bağlantı havuzu kullanılır.",
@@ -2857,7 +4141,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-08n",
+      "id": "ks-veritabani-14n",
       "tur": "yaz",
       "soru": "PostgreSQL: sunucu veritabanı: adım adım nasıl yaparsın?",
       "cevap": "```bash\nbash ~/ysfdurak.com/sunucu/db-olustur.sh <proje>          # projeye ayrı veritabanı ve kullanıcı\nsudo docker exec -it postgres psql -U admin -l             # veritabanlarını listele\n```",
@@ -2882,7 +4166,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-09",
+      "id": "ks-veritabani-15",
       "tur": "yaz",
       "soru": "Cloudflare D1: bulutta SQLite: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cloudflare'in yönettiği SQLite. Sunucu yok, yedek ve kopyalama Cloudflare'de. \"Time Travel\" ile son 30 günün herhangi bir anına dönülebilir. Senin projelerinde: İvme'nin demosu ve kurumun Cloudflare yolu D1. Kurumun kendi sunucusu yolunda aynı kod workerd içinde çalışıyor, D1 verisi birimde bir SQLite dosyası. Yani İvme her iki yolda da SQLite.",
@@ -2924,7 +4208,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-09a",
+      "id": "ks-veritabani-15a",
       "tur": "mulakatci",
       "soru": "Cloudflare D1: bulutta SQLite: başka hangi yollar var, neden bu?",
       "cevap": "Workers KV (anahtar-değer, sorgu yok), Durable Objects (tek nesnede güçlü tutarlılık), dış PostgreSQL (Hyperdrive ile). Öneri ve iş akışı tablo ve sorgu gerektirdiği için D1.",
@@ -2949,7 +4233,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-10",
+      "id": "ks-veritabani-16",
       "tur": "yaz",
       "soru": "İlişkisel mi, belge mi?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İlişkisel (SQLite, PostgreSQL) tablolar ve ilişkilerle; veri yapısı belli ve tutarlılık önemliyse. Belge veritabanı (MongoDB, Firestore) her kaydı JSON belge olarak tutar; yapısı kayıttan kayda değişen veride esnek, ama birleştirme ve tutarlılık zayıf. Senin projelerinde: Projelerin hepsi ilişkisel: öneri-kişi-bölüm, çağrı-konu-kişi gibi ilişkiler ve raporlar var. Ünite Atölyesi ise tarayıcı tarafında belge tipi depo (kitap, ilerleme belgeleri) kullanıyor; çünkü veri kişiye özel ve ilişkisi az.",
@@ -2990,7 +4274,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-11",
+      "id": "ks-veritabani-17",
       "tur": "yaz",
       "soru": "Tarayıcıda veri: localStorage ve IndexedDB: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucusuz uygulamalarda veriyi ziyaretçinin tarayıcısında tutmak. localStorage küçük ve basit (birkaç MB, metin); IndexedDB büyük ve yapılandırılmış. Ne zaman: Veri kişiye özelse ve \"veri dışarı gitmez\" sözü veriliyorsa (Kesit uygulamaları, Termin Olasılığı). Dikkat: Tarayıcı verisi silinirse gider; başka cihazda görünmez. Bu yüzden dışa aktarma (yedek dosyası) düğmesi şart.",
@@ -3032,7 +4316,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-12",
+      "id": "ks-veritabani-18",
       "tur": "yaz",
       "soru": "Yedek ve geri yükleme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "SQLite için tutarlı kopya (`.backup`), PostgreSQL için `pg_dump`, D1 için Time Travel ve dışa aktarma. Dikkat: Geri yüklemeyi canlının üzerine değil önce ayrı bir yere yap; neyi kaybedeceğini gör.",
@@ -3083,7 +4367,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-12n",
+      "id": "ks-veritabani-18n",
       "tur": "yaz",
       "soru": "Yedek ve geri yükleme: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo zcat /var/backups/postgres/<dosya>.sql.gz | sudo docker exec -i postgres psql -U admin   # PostgreSQL geri yükleme\n```",
@@ -3108,7 +4392,7 @@
       ]
     },
     {
-      "id": "ks-veritabani-13",
+      "id": "ks-veritabani-19",
       "tur": "yaz",
       "soru": "Veri modeli tasarlarken sorulacaklar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sonradan pahalıya düzelen kararlar: silme mi arşiv mi (kayıt silinince raporlar bozulur), geçmiş tutulacak mı (kim, ne zaman değiştirdi), kişisel veri nerede ve ne kadar süre, çok kiracılı mı (her kurum/ziyaretçi ayrı alan). Senin projelerinde: İvme'de her hareket kayda geçiyor (denetim izi), ödül kaydı kuralın o anki kopyasını saklıyor; ziyaretçi demolarında her ziyaretçiye ayrı alan.",
@@ -3151,6 +4435,203 @@
     },
     {
       "id": "ks-cloudflare-01",
+      "tur": "yaz",
+      "soru": "Sitenin önündeki vekil (proxy): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Turuncu bulut açıkken ziyaretçi senin sunucuna değil, Cloudflare'e bağlanır. Cloudflare isteği inceler (saldırı mı, bot mu), önbellekte varsa kendisi cevaplar, yoksa senin sunucuna (köken, origin) iletir. Sunucunun gerçek IP'si dışarıdan görünmez.",
+      "ozet": {
+        "konu": "Sitenin önündeki vekil (proxy)",
+        "arka": "**Ne işe yarar:** Turuncu bulut açıkken ziyaretçi senin sunucuna değil, Cloudflare'e bağlanır. Cloudflare isteği inceler (saldırı mı, bot mu), önbellekte varsa kendisi cevaplar, yoksa senin sunucuna (köken, origin) iletir. Sunucunun gerçek IP'si dışarıdan görünmez.",
+        "nerede": "",
+        "ne": "Turuncu bulut açıkken ziyaretçi senin sunucuna değil, Cloudflare'e bağlanır. Cloudflare isteği inceler (saldırı mı, bot mu), önbellekte varsa kendisi cevaplar, yoksa senin sunucuna (köken, origin) iletir. Sunucunun gerçek IP'si dışarıdan görünmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Ziyaretçi",
+          "en yakın Cloudflare veri merkezi",
+          "güvenlik kuralları (WAF, bot, hız sınırı)",
+          "önbellekte var mı?",
+          "varsa hemen cevap",
+          "yoksa kökene (VPS ya da Worker) iletilir",
+          "cevap önbelleğe alınıp ziyaretçiye gider"
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Sıfırdan: Cloudflare nasıl çalışır?",
+      "anahtar": [
+        "ters vekil",
+        "köken gizli",
+        "önce kural sonra önbellek"
+      ],
+      "ipuclari": [
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Turuncu bulut açıkken ziyaretçi senin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Sitenin önündeki vekil (proxy)"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-02",
+      "tur": "yaz",
+      "soru": "Anycast: aynı IP dünyanın her yerinde: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cloudflare'in IP adresleri dünyadaki yüzlerce veri merkezinden aynı anda duyurulur; ağ, ziyaretçiyi en yakın merkeze götürür. İstanbul'daki ziyaretçi İstanbul ya da yakınındaki merkeze, Berlin'deki Berlin'e bağlanır. Bu hem hız hem DDoS dayanıklılığı sağlar: saldırı trafiği tek bir yere yığılmaz.",
+      "ozet": {
+        "konu": "Anycast: aynı IP dünyanın her yerinde",
+        "arka": "**Ne işe yarar:** Cloudflare'in IP adresleri dünyadaki yüzlerce veri merkezinden aynı anda duyurulur; ağ, ziyaretçiyi en yakın merkeze götürür. İstanbul'daki ziyaretçi İstanbul ya da yakınındaki merkeze, Berlin'deki Berlin'e bağlanır. Bu hem hız hem DDoS dayanıklılığı sağlar: saldırı trafiği tek bir yere yığılmaz.",
+        "nerede": "",
+        "ne": "Cloudflare'in IP adresleri dünyadaki yüzlerce veri merkezinden aynı anda duyurulur; ağ, ziyaretçiyi en yakın merkeze götürür. İstanbul'daki ziyaretçi İstanbul ya da yakınındaki merkeze, Berlin'deki Berlin'e bağlanır. Bu hem hız hem DDoS dayanıklılığı sağlar: saldırı trafiği tek bir yere yığılmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Sıfırdan: Cloudflare nasıl çalışır?",
+      "anahtar": [
+        "aynı IP çok merkez",
+        "en yakın merkez",
+        "DDoS dağılır"
+      ],
+      "ipuclari": [
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Cloudflare'in IP adresleri dünyadaki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Anycast: aynı IP dünyanın her yerinde"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-03",
+      "tur": "yaz",
+      "soru": "Cloudflare'in iki yüzü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir yanı var olan siteni koruyan ve hızlandıran ağ (DNS, SSL, WAF, önbellek); öteki yanı sunucusuz geliştirme platformu (Workers, D1, R2, KV). İkisi aynı panoda ama ayrı düşünülür: biri \"sitenin önünde ne olsun\", diğeri \"kod nerede çalışsın\".",
+      "ozet": {
+        "konu": "Cloudflare'in iki yüzü",
+        "arka": "**Ne işe yarar:** Bir yanı var olan siteni koruyan ve hızlandıran ağ (DNS, SSL, WAF, önbellek); öteki yanı sunucusuz geliştirme platformu (Workers, D1, R2, KV). İkisi aynı panoda ama ayrı düşünülür: biri \"sitenin önünde ne olsun\", diğeri \"kod nerede çalışsın\".",
+        "nerede": "",
+        "ne": "Bir yanı var olan siteni koruyan ve hızlandıran ağ (DNS, SSL, WAF, önbellek); öteki yanı sunucusuz geliştirme platformu (Workers, D1, R2, KV). İkisi aynı panoda ama ayrı düşünülür: biri \"sitenin önünde ne olsun\", diğeri \"kod nerede çalışsın\".",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Ağ ürünleri",
+            "maddeler": [
+              "DNS, SSL/TLS, WAF, önbellek, kurallar",
+              "alan adı düzeyinde"
+            ]
+          },
+          {
+            "baslik": "Geliştirici platformu",
+            "maddeler": [
+              "Workers, Pages, D1, R2, KV, Queues",
+              "hesap düzeyinde"
+            ]
+          },
+          {
+            "baslik": "Zero Trust",
+            "maddeler": [
+              "kurum içi erişim, Access, Tunnel",
+              "çalışanlar ve iç uygulamalar"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Sıfırdan: Cloudflare nasıl çalışır?",
+      "anahtar": [
+        "ağ yüzü",
+        "platform yüzü",
+        "Zero Trust"
+      ],
+      "ipuclari": [
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Bir yanı var olan siteni koruyan ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Cloudflare'in iki yüzü"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-04",
+      "tur": "yaz",
+      "soru": "Planlar: ücretsiz neyi kapsar?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ücretsiz plan kişisel ve küçük projeler için yeterlidir: DNS, sınırsız DDoS koruması, evrensel SSL, temel WAF kuralları, önbellek, Workers (günde 100.000 istek). Pro ve Business planları ek yönetilen kurallar, görüntü iyileştirme ve destek ekler; Enterprise sözleşmelidir. Dikkat: Bir menüde kilit ya da \"Upgrade\" görüyorsan özellik planına bağlıdır. Bu el kitabında ücretli olanlar ayrıca belirtilmiştir. Kesin sınırlar değişebilir: Cloudflare'in plan sayfasına bak.",
+      "ozet": {
+        "konu": "Planlar: ücretsiz neyi kapsar?",
+        "arka": "**Ne işe yarar:** Ücretsiz plan kişisel ve küçük projeler için yeterlidir: DNS, sınırsız DDoS koruması, evrensel SSL, temel WAF kuralları, önbellek, Workers (günde 100.000 istek). Pro ve Business planları ek yönetilen kurallar, görüntü iyileştirme ve destek ekler; Enterprise sözleşmelidir.\n\n**Dikkat:** Bir menüde kilit ya da \"Upgrade\" görüyorsan özellik planına bağlıdır. Bu el kitabında ücretli olanlar ayrıca belirtilmiştir. Kesin sınırlar değişebilir: Cloudflare'in plan sayfasına bak.",
+        "nerede": "",
+        "ne": "Ücretsiz plan kişisel ve küçük projeler için yeterlidir: DNS, sınırsız DDoS koruması, evrensel SSL, temel WAF kuralları, önbellek, Workers (günde 100.000 istek). Pro ve Business planları ek yönetilen kurallar, görüntü iyileştirme ve destek ekler; Enterprise sözleşmelidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bir menüde kilit ya da \"Upgrade\" görüyorsan özellik planına bağlıdır. Bu el kitabında ücretli olanlar ayrıca belirtilmiştir. Kesin sınırlar değişebilir: Cloudflare'in plan sayfasına bak."
+      },
+      "unite": "cloudflare",
+      "bolum": "Sıfırdan: Cloudflare nasıl çalışır?",
+      "anahtar": [
+        "ücretsiz yeterli",
+        "DDoS her planda",
+        "Workers günlük sınır",
+        "kilit = ücretli"
+      ],
+      "ipuclari": [
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Cloudflare › Sıfırdan: Cloudflare nasıl çalışır?",
+        "Ücretsiz plan kişisel ve küçük…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Planlar: ücretsiz neyi kapsar?"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-05",
       "tur": "yaz",
       "soru": "Hesap düzeyi ve alan adı düzeyi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor. Dikkat: Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi). Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
@@ -3279,7 +4760,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-01n",
+      "id": "ks-cloudflare-05n",
       "tur": "yaz",
       "soru": "Hesap düzeyi ve alan adı düzeyi: adım adım nasıl yaparsın?",
       "cevap": "Klavye kısayolları: `?` hepsini gösterir; `g z` alan adı özeti, `g w` Workers & Pages, `g b` faturalar, `g o` hesap özeti, `s z` alan adı değiştir.",
@@ -3304,7 +4785,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-02",
+      "id": "ks-cloudflare-06",
       "tur": "yaz",
       "soru": "DNS kayıtları (A, CNAME, TXT): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir adın hangi adrese gideceğini söyler. A kaydı bir adı IPv4 adresine bağlar, CNAME bir adı başka bir ada yönlendirir, TXT doğrulama metni taşır (alan adı sahipliği, e-posta gönderici kayıtları). Senin projelerinde: VPS'teki her proje için bir A kaydı açıldı: pusula, destek, diyalog, emanet, ariza, nabiz, kalkan, zimmet, termin, olcum alt adları VPS'in IP'sine gider. Workers projelerinde (İvme, Measure Sieve, Kıyas gibi) kaydı Cloudflare kendisi oluşturur: Worker'a özel alan adı bağlayınca DNS kaydı otomatik açılır. Dikkat: Yeni VPS projesinde sıra: önce A kaydı (proxy açık), sonra Caddyfile bloğu, sonra kurulum betiği. Sıra tersine olursa Caddy sertifika alamaz.",
@@ -3372,7 +4853,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-02s",
+      "id": "ks-cloudflare-06s",
       "tur": "senaryo",
       "soru": "Yeni bir VPS projesi \"stok.ysfdurak.com\" adresinde açılacak. Cloudflare'de ilk ne yaparsın?",
       "cevap": "DNS → Records'ta \"stok\" adında A kaydı açarım, değer VPS'in IP'si, proxy açık (turuncu bulut). Sonra sunucuda Caddyfile'a blok eklenir ve kurulum betiği çalışır.",
@@ -3397,7 +4878,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-03",
+      "id": "ks-cloudflare-07",
       "tur": "yaz",
       "soru": "Proxy durumu: turuncu ve gri bulut: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Turuncu bulut (Proxied) trafiğin Cloudflare'den geçtiği demek: ziyaretçi sunucunun gerçek IP'sini görmez, SSL, güvenlik duvarı ve önbellek devreye girer. Gri bulut (DNS only) yalnız adres çözer, trafik doğrudan sunucuya gider. Senin projelerinde: Bütün kayıtlar turuncu olmalı. 23 Kasım'da diyalog ve destek kayıtlarını kontrol ettin; `cloudflare-kaynak.sh` 80/443'ü yalnız Cloudflare adreslerine açtığı için gri bir kayıt bu betikten sonra çalışmaz. Dikkat: Gri bulutla bırakılan kayıt sunucunun IP'sini herkese gösterir.",
@@ -3447,7 +4928,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-03s",
+      "id": "ks-cloudflare-07s",
       "tur": "senaryo",
       "soru": "cloudflare-kaynak.sh çalıştıktan sonra bir alt adres hiç açılmıyor, diğerleri çalışıyor. İlk neye bakarsın?",
       "cevap": "O adın DNS kaydının bulutuna. Gri ise trafik Cloudflare'den geçmiyor; sunucu yalnız Cloudflare'den gelen bağlantıyı kabul ettiği için istek reddediliyor. Turuncuya çevirmek yeter.",
@@ -3472,7 +4953,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-04",
+      "id": "ks-cloudflare-08",
       "tur": "yaz",
       "soru": "Ad sunucuları (nameserver): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Alan adının DNS'ini kimin yönettiğini belirler. Alan adını satın aldığın yerde Cloudflare'in verdiği iki ad sunucusu yazılıdır; bu yüzden DNS kayıtları Cloudflare'den yönetilir. Senin projelerinde: ysfdurak.com Cloudflare'den alındı ve DNS'i Cloudflare'de; ayrıca bir ad sunucusu ayarı gerekmedi.",
@@ -3512,7 +4993,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-05",
+      "id": "ks-cloudflare-09",
       "tur": "yaz",
       "soru": "SSL/TLS şifreleme modu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cloudflare ile senin sunucun arasındaki bağlantının nasıl kurulacağını seçer. Flexible: Cloudflare-sunucu arası şifresiz. Full: şifreli ama sertifika doğrulanmaz. Full (strict): şifreli ve sunucunun sertifikası geçerli olmalı. Senin projelerinde: VPS için Full (strict) seçildi (`sunucu/README.md`, 2. aşama). Caddy gerçek sertifika aldığı için strict sorunsuz çalışıyor. Dikkat: Flexible ile Caddy'nin HTTPS yönlendirmesi birleşince sonsuz yönlendirme döngüsü olur.",
@@ -3585,7 +5066,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-05s",
+      "id": "ks-cloudflare-09s",
       "tur": "senaryo",
       "soru": "Bir alt adreste tarayıcı \"çok fazla yönlendirme\" hatası veriyor. Cloudflare'de nereye bakarsın?",
       "cevap": "SSL/TLS modu Flexible ise Cloudflare sunucuya HTTP ile gider, Caddy HTTPS'e yönlendirir, Cloudflare yine HTTP ile gider: döngü. Mod Full (strict) olmalı.",
@@ -3610,7 +5091,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-06",
+      "id": "ks-cloudflare-10",
       "tur": "yaz",
       "soru": "Edge Certificates: Always Use HTTPS, HSTS: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ziyaretçiyle Cloudflare arasındaki sertifikayı Cloudflare kendisi verir ve yeniler. Always Use HTTPS http isteğini https'e çevirir. HSTS tarayıcıya \"bu siteye bir daha yalnız HTTPS ile gel\" der. Senin projelerinde: HSTS başlığı ayrıca Caddy'de ve Worker yanıtlarında da gönderiliyor (`GUVENLIK_TEMELI.md` 2 ve 4). Dikkat: HSTS bir kez açılıp tarayıcılara yayıldıktan sonra kapatmak aylar sürer; HTTPS'siz alt adres kalmamalı.",
@@ -3651,7 +5132,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-07",
+      "id": "ks-cloudflare-11",
       "tur": "yaz",
       "soru": "Origin sertifikası ve DNS doğrulaması: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucunun kendi sertifikası. Caddy bunu Let's Encrypt'ten DNS doğrulamasıyla alır: Cloudflare API'si üzerinden geçici bir TXT kaydı yazar, sahipliği kanıtlar, sonra kaydı siler. Senin projelerinde: Caddy'nin kullandığı \"Edit zone DNS\" yetkili token sunucuda `sunucu/altyapi/.env` dosyasında, GitHub'a girmez. Dikkat: Token yalnız ysfdurak.com bölgesine ve yalnız DNS düzenleme yetkisiyle sınırlı olmalı.",
@@ -3693,7 +5174,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-08",
+      "id": "ks-cloudflare-12",
       "tur": "yaz",
       "soru": "WAF özel kuralları (Custom rules): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gelen isteği koşula göre engeller, doğrular ya da geçirir: ülke, IP, adres, kullanıcı ajanı gibi. Senin projelerinde: `IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.",
@@ -3742,7 +5223,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-08s",
+      "id": "ks-cloudflare-12s",
       "tur": "senaryo",
       "soru": "Sağlık kontrolü bir sabah her adreste aynı anda HTTP 403 verdi, siteler tarayıcıdan açılıyor. Ne yaparsın?",
       "cevap": "Kesinti değil, Cloudflare'in bot koruması GitHub sunucularını bot sanmış. Security → WAF'ta ysfdurak-saglik-kontrolu kullanıcı ajanına izin kuralı eklenir.",
@@ -3767,7 +5248,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-09",
+      "id": "ks-cloudflare-13",
       "tur": "yaz",
       "soru": "Bot koruması ve Security Events: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security Events hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun. Senin projelerinde: Otomatik testler ve ölçüm betiği bot gibi görünebilir; engel olursa Events'te kural adı görünür.",
@@ -3808,7 +5289,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-10",
+      "id": "ks-cloudflare-14",
       "tur": "yaz",
       "soru": "Turnstile (insan doğrulaması): ne işe yarar, ne zaman kullanılır?",
       "cevap": "CAPTCHA yerine görünmez ya da tek tıklık insan doğrulaması; site anahtarı sayfaya, gizli anahtar sunucuya konur. Senin projelerinde: Henüz yok. Yapılacaklar listende \"demo kötüye kullanılırsa Turnstile site anahtarı oluştur, Claude formlara ekler\" diye duruyor.",
@@ -3849,7 +5330,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-11",
+      "id": "ks-cloudflare-15",
       "tur": "yaz",
       "soru": "Browser Cache TTL ve önbellek ayarları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cloudflare'in ve tarayıcının dosyaları ne kadar süre saklayacağını belirler. \"Respect Existing Headers\" uygulamanın kendi Cache-Control başlığına uyar. Senin projelerinde: 25 Kasım'da \"Respect Existing Headers\" yapıldı; böylece API yanıtlarındaki `no-store` ve sürümlü dosyaların uzun önbelleği uygulamanın kararıyla çalışıyor. Dikkat: Cloudflare kendi süresini dayatırsa yeni sürüm yayınlandığında ziyaretçi eski dosyayı görebilir.",
@@ -3922,7 +5403,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-12",
+      "id": "ks-cloudflare-16",
       "tur": "yaz",
       "soru": "Önbelleği temizleme (Purge cache): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cloudflare'in sakladığı kopyaları siler; ilk istek yeniden sunucudan gelir. Senin projelerinde: Statik sitede yeni sürümden sonra eski içerik görünürse önce tarayıcıda Ctrl+F5, yine eskiyse purge.",
@@ -3963,7 +5444,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-13",
+      "id": "ks-cloudflare-17",
       "tur": "yaz",
       "soru": "Yönlendirmeler (Redirect Rules ve _redirects): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir adresi başka adrese 301/302 ile gönderir. Senin projelerinde: ysfdurak.com yönlendirmeleri panelden değil depodaki `_redirects` dosyasından yapılıyor; böylece kodla birlikte sürümlenir ve bağlantı kontrolü bunları da sınar. Kök adresteki dil seçimi ise `worker/kok.js`'te.",
@@ -4004,7 +5485,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-14",
+      "id": "ks-cloudflare-18",
       "tur": "yaz",
       "soru": "E-posta adresi gizleme (Email Address Obfuscation): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sayfadaki e-posta adreslerini botlardan gizlemek için HTML'i değiştirir. Senin projelerinde: Kullanılmıyor: Workers ve statik sunumda uygulanmayabiliyor, uygulandığında ETag'i bozuyor (Pusula'da bu yüzden kapalı). Adres bunun yerine `Eposta.astro` ile kodlu yazılıyor.",
@@ -4045,7 +5526,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-15",
+      "id": "ks-cloudflare-19",
       "tur": "yaz",
       "soru": "Worker oluşturma ve depoya bağlama (Workers Builds): ne işe yarar, ne zaman kullanılır?",
       "cevap": "GitHub deposunu Cloudflare'e bağlar; main'e her gönderimde Cloudflare depoyu çeker, derler ve yayınlar. PR dallarında önizleme derlemesi yapar. Senin projelerinde: ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki \"Workers Builds: <ad>\" kontrol satırı bu derlemedir. Dikkat: Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.",
@@ -4095,7 +5576,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-15s",
+      "id": "ks-cloudflare-19s",
       "tur": "senaryo",
       "soru": "Yeni bir statik araç \"kesit-excel\" dışında bir Workers projesi olarak yayına alınacak. Panelde adımlar?",
       "cevap": "Workers & Pages → Create → Import a repository → depoyu seç, proje adını yaz, derleme komutunu onayla. İlk yayından sonra Settings → Domains & Routes'tan özel alan adını ekle.",
@@ -4120,7 +5601,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-16",
+      "id": "ks-cloudflare-20",
       "tur": "yaz",
       "soru": "Özel alan adı (Domains & Routes): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Worker'ı `ad.workers.dev` yerine kendi adresinle (ör. ivme.ysfdurak.com) yayınlar; DNS kaydını ve sertifikayı Cloudflare kendisi açar. Senin projelerinde: ivme.ysfdurak.com, measure-sieve.ysfdurak.com, kiyas.ysfdurak.com, sentetik.ysfdurak.com, tesvik.ysfdurak.com bu yolla bağlandı.",
@@ -4161,7 +5642,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-17",
+      "id": "ks-cloudflare-21",
       "tur": "yaz",
       "soru": "Değişkenler ve gizli değerler (Variables and Secrets): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kodun okuduğu ayarları kod dışında tutar. Değişken herkesin görebileceği ayar, secret ise bir kez yazılıp bir daha gösterilmeyen gizli değer. Senin projelerinde: İvme kurum kurulumunda `IVME_DEMO=0` ve `npx wrangler secret put IVME_ILK_SIFRE` (en az 12 karakter) gerekiyor; yoksa uygulama açılmıyor. Demo ayarları (`IVME_VITRIN`) `wrangler.jsonc`'de. Dikkat: Gizli değeri `wrangler.jsonc`'ye yazma; açık depoda herkes görür.",
@@ -4203,7 +5684,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-18",
+      "id": "ks-cloudflare-22",
       "tur": "yaz",
       "soru": "Derlemeler, yayınlar ve geri alma (Deployments): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her yayının listesi; derleme günlüğü, hangi commit'ten çıktığı ve bir önceki sürüme tek tıkla geri dönme (rollback). Senin projelerinde: 26 Kasım'da geçersiz derleme anahtarı yüzünden derlemeler düştü; nedeni Builds günlüğünde görünüyordu.",
@@ -4244,7 +5725,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-18s",
+      "id": "ks-cloudflare-22s",
       "tur": "senaryo",
       "soru": "Yeni yayından sonra İvme demosu hata veriyor, düzeltme bir saat sürecek. Ne yaparsın?",
       "cevap": "Worker → Deployments'tan bir önceki sürüme rollback; düzeltme PR'ı birleşince yeni yayın yine en üste geçer.",
@@ -4268,7 +5749,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-19",
+      "id": "ks-cloudflare-23",
       "tur": "yaz",
       "soru": "Günlükler (Logs, Observability) ve wrangler tail: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Worker'ın canlı isteklerini ve hatalarını gösterir; tail komutu bunları terminale akıtır. Senin projelerinde: Workers projesinde sunucu olmadığı için `docker logs`'un karşılığı budur.",
@@ -4309,7 +5790,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-20",
+      "id": "ks-cloudflare-24",
       "tur": "yaz",
       "soru": "D1 (SQLite veritabanı): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Workers'tan kullanılan sunucusuz SQLite. Panelde Console ile SQL çalıştırılır; Time Travel ile geçmiş bir ana geri dönülebilir. Senin projelerinde: İvme'nin verisi D1'de: `workspace` tablosunda tek satırda JSON (1,9 MB kayıt sınırı, ≈800 öneri). Komut satırında `npx wrangler d1 execute <db> --command \"SELECT ...\"`. Dikkat: Satır başına boyut sınırı var; büyük veri tek kayıtta tutulmaz.",
@@ -4352,7 +5833,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-21",
+      "id": "ks-cloudflare-25",
       "tur": "yaz",
       "soru": "R2 (nesne depolama): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dosya (nesne) saklama; S3 ile uyumlu. Çıkış (indirme) ücreti yok. Senin projelerinde: VPS'in gece yedekleri `ysfdurak-yedek` bucket'ına gidiyor; yalnız o bucket'a \"Object Read & Write\" yetkili token var. Yedekler rclone crypt ile şifreli, 30 gün saklanıyor. Dikkat: Token'ı bütün hesaba değil tek bucket'a sınırla.",
@@ -4394,7 +5875,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-22",
+      "id": "ks-cloudflare-26",
       "tur": "yaz",
       "soru": "Kök adres Worker'ı ve run_worker_first: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Statik sitenin önüne yalnız belirli adreslerde çalışan küçük bir kod koyar. Senin projelerinde: `ysfdurak.com/` kökünde tarayıcı dili Türkçeyse /tr/, değilse /en/; Googlebot gibi dil bilgisi olmayana /tr/. Diğer sayfalar doğrudan statik dosyadan gelir, Worker çalışmaz.",
@@ -4435,7 +5916,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-23",
+      "id": "ks-cloudflare-27",
       "tur": "yaz",
       "soru": "API anahtarları (My Profile → API Tokens): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Programların Cloudflare'de iş yapması için sınırlı yetkili anahtar. Şablondan (\"Edit zone DNS\") ya da özel izinle oluşturulur; bölge, süre ve IP kısıtı konabilir. Senin projelerinde: Caddy için \"Edit zone DNS\" (yalnız ysfdurak.com), R2 yedek için bucket token'ı, Workers Builds'in kendi anahtarı, kurulum bildiriminin e-postası için \"Email Sending: Edit\". Dikkat: Global API Key kullanma; her iş için ayrı, en dar yetkili token.",
@@ -4495,7 +5976,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-23s",
+      "id": "ks-cloudflare-27s",
       "tur": "senaryo",
       "soru": "R2 anahtarının sızdığından şüpheleniyorsun. İlk iki adım?",
       "cevap": "API Tokens'ta (ya da R2 → Manage API tokens) anahtarı iptal edip yenisini üretmek, sunucudaki /etc/ysf-yedek.env'i güncellemek. Yedekler istemci tarafında şifreli olduğu için sızan anahtarla içerik okunamaz.",
@@ -4520,7 +6001,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-24",
+      "id": "ks-cloudflare-28",
       "tur": "yaz",
       "soru": "Zero Trust Access (giriş kapısı): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir adresin önüne giriş koyar: yalnız izin verdiğin e-postalar tek kullanımlık kodla girer; uygulamanın kendi giriş sistemi gerekmez. Senin projelerinde: Hâkimiyet Atölyesi kapsamında web girişi için önerildi; şu an Ünite Atölyesi claude.ai hesabıyla açıldığı için gerekmedi.",
@@ -4567,7 +6048,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-25",
+      "id": "ks-cloudflare-29",
       "tur": "yaz",
       "soru": "E-posta gönderimi (Email Service): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Doğrulanmış alan adından program yoluyla e-posta gönderir. Senin projelerinde: Ölçüm servisinin kurulum bildirimi e-postası için: `CF_HESAP_ID`, `CF_EPOSTA_ANAHTAR`, `KURULUM_EPOSTA_KIMDEN`, `KURULUM_EPOSTA_KIME` (`KURUMA_HAZIR.md`).",
@@ -4608,7 +6089,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-26",
+      "id": "ks-cloudflare-30",
       "tur": "yaz",
       "soru": "wrangler komutları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cloudflare Workers'ın komut satırı aracı. `wrangler dev` yerelde çalıştırır, `wrangler deploy` yayınlar, `wrangler secret put` gizli değer yazar, `wrangler d1 execute` SQL çalıştırır, `wrangler tail` canlı günlük akıtır. Senin projelerinde: Projelerin çoğu Workers Builds ile yayınlandığı için deploy elle çalıştırılmıyor; elle kullanılanlar secret put ve d1 execute. İvme'nin Docker kurulumunda wrangler yerel kipte çalışıyor ve geliştirme gezgini kapatıldı (`X_LOCAL_EXPLORER=false`). Dikkat: Yerel kipteki geliştirme gezgini veritabanını okuyup yazmaya açar; kurumda kapalı olmalı.",
@@ -4684,7 +6165,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-27",
+      "id": "ks-cloudflare-31",
       "tur": "yaz",
       "soru": "Overview: Under Attack, Development Mode, hızlı işlemler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sitenin özeti: etkin mi, ad sunucuları, son 24 saat trafik. Hızlı işlemler: **Under Attack Mode** (her ziyaretçiye birkaç saniyelik tarayıcı denetimi; saldırı sırasında açılır), **Development Mode** (3 saat önbelleği atlar; değişikliği hemen görmek için), **Purge cache**. Ne zaman: Site yoğun saldırı alıyorsa Under Attack geçici açılır; iş bitince kapatılır (gerçek kullanıcıyı da yavaşlatır, API ve MCP istemcilerini bozabilir).",
@@ -4725,7 +6206,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-28",
+      "id": "ks-cloudflare-32",
       "tur": "yaz",
       "soru": "Analytics & logs (alan adı): ne işe yarar, ne zaman kullanılır?",
       "cevap": "HTTP Traffic: istek sayısı, ülke, durum kodu, önbellekten karşılanan oran. Web analytics: çerezsiz ziyaretçi ölçümü (sayfa görüntüleme, Core Web Vitals). Security: engellenen ve meydan okunan istekler. Instant Logs: canlı istek akışı (ücretli planlarda). Logpush: kayıtları R2 ya da başka depoya sürekli gönderir. Senin projelerinde: Ürün ölçümü ortak ölçüm servisinde (`olcum.ysfdurak.com`); Cloudflare analizleri trafik ve saldırı için.",
@@ -4767,7 +6248,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-28a",
+      "id": "ks-cloudflare-32a",
       "tur": "mulakatci",
       "soru": "Analytics & logs (alan adı): başka hangi yollar var, neden bu?",
       "cevap": "Kendi ölçüm servisi (ekran ve işlem adlarıyla huni); Cloudflare yalnız istek düzeyini görür, uygulamanın içini görmez.",
@@ -4792,7 +6273,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-29",
+      "id": "ks-cloudflare-33",
       "tur": "yaz",
       "soru": "DNS Settings: DNSSEC ve CNAME düzleştirme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "DNSSEC DNS cevaplarını imzalar; araya giren biri sahte IP veremez (alan adı kayıt firmasına DS kaydı eklenir; alan adı Cloudflare'den alındıysa tek tık). CNAME düzleştirme kök alan adında (`ysfdurak.com`) CNAME kullanmayı mümkün kılar. DNS → Analytics hangi kayda ne kadar sorgu geldiğini gösterir. Dikkat: Alan adını başka kayıt firmasına taşırken önce DNSSEC kapatılır, yoksa site erişilemez olabilir.",
@@ -4834,7 +6315,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-30",
+      "id": "ks-cloudflare-34",
       "tur": "yaz",
       "soru": "Email Routing: alan adına e-posta adresi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`iletisim@ysfdurak.com` gibi adreslere gelen postayı kişisel kutuna (Gmail) yönlendirir; posta sunucusu gerekmez. Cloudflare MX ve SPF kayıtlarını kendisi ekler. Bir Worker'a da yönlendirilebilir (gelen postayı kodla işlemek).",
@@ -4875,7 +6356,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-30a",
+      "id": "ks-cloudflare-34a",
       "tur": "mulakatci",
       "soru": "Email Routing: alan adına e-posta adresi: başka hangi yollar var, neden bu?",
       "cevap": "Google Workspace ya da Microsoft 365: gönderme ve tam posta kutusu, ücretli. Routing yalnız alır ve iletir.",
@@ -4899,7 +6380,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-31",
+      "id": "ks-cloudflare-35",
       "tur": "yaz",
       "soru": "DMARC Management: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Alan adın adına kimlerin e-posta gönderdiğini raporlardan gösterir; sahte gönderimleri (phishing) görmeni ve DMARC politikasını `none` → `quarantine` → `reject` diye sıkılaştırmanı sağlar.",
@@ -4947,7 +6428,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-32",
+      "id": "ks-cloudflare-36",
       "tur": "yaz",
       "soru": "Client Certificates ve Custom Hostnames: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Client Certificates (mTLS): yalnız sertifikası olan cihaz ya da programın bağlanmasına izin verir (makineler arası API). Custom Hostnames (Cloudflare for SaaS): müşterilerin kendi alan adını senin uygulamana bağlaması (`oneri.kurum.com` → İvme). Staging: yeni sertifikayı canlıya almadan denemek. Ne zaman: İvme'yi çok kurumlu SaaS olarak satsaydın Custom Hostnames, kurum içi makineler arası bağlantıda mTLS.",
@@ -4988,7 +6469,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-33",
+      "id": "ks-cloudflare-37",
       "tur": "yaz",
       "soru": "Security Overview, Analytics ve Web assets: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Overview önerileri ve yanlış ayarları tek yerde toplar (\"şu kural açık değil\"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.",
@@ -5029,7 +6510,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-34",
+      "id": "ks-cloudflare-38",
       "tur": "yaz",
       "soru": "Security rules: özel kurallar, hız sınırı, yönetilen kurallar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Custom rules: kendi koşulun (yol, ülke, bot puanı) → engelle, meydan oku, atla. Rate limiting rules: bir adrese dakikada en çok N istek. Managed rules: Cloudflare'in hazır saldırı kuralları (SQL enjeksiyonu, XSS, bilinen açıklar; ücretsiz planda temel set). IP Access rules ve Lists: IP ya da ülke listesi. Senin projelerinde: Uygulamanın kendi hız sınırı da var; Cloudflare'deki kural ilk kapı, uygulamadaki son kapı.",
@@ -5101,7 +6582,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-35",
+      "id": "ks-cloudflare-39",
       "tur": "yaz",
       "soru": "Security Settings: bot, DDoS, güvenlik düzeyi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tehdit türüne göre ayarlar: Bot fight mode ve AI botlarını engelleme, DDoS koruması (her planda açık, hassasiyet ayarı), meydan okuma geçerlilik süresi (Challenge Passage), tarayıcı bütünlük denetimi. Dikkat: Bot fight mode, kendi programlarının (izleme betiği, MCP istemcisi) isteklerini de engelleyebilir; sorun olursa o yol için atlama kuralı yazılır.",
@@ -5143,7 +6624,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-36",
+      "id": "ks-cloudflare-40",
       "tur": "yaz",
       "soru": "Speed: Observatory ve ayarlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Observatory sayfayı Lighthouse ile test eder ve önerir. Real user monitoring gerçek ziyaretçilerin açılış sürelerini gösterir. Settings: Brotli sıkıştırma, Early Hints, HTTP/3, görüntü iyileştirme (Polish, ücretli), Rocket Loader (betikleri ertelemek; bazı uygulamaları bozar). Senin projelerinde: İstemci performansı ölçümü GitHub Actions'ta Lighthouse ile yapılıyor (`istemci-performans.yml`). Dikkat: Rocket Loader ve otomatik betik değişiklikleri sıkı CSP ile çatışabilir; açmadan önce dene.",
@@ -5185,7 +6666,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-37",
+      "id": "ks-cloudflare-41",
       "tur": "yaz",
       "soru": "Caching: Cache Rules, Tiered Cache, Cache Reserve: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cache Rules hangi adresin ne kadar süre önbellekte kalacağını belirler (ör. `/img/*` 30 gün, `/api/*` hiç). Tiered Cache: veri merkezleri önce birbirine sorar, sunucuna daha az istek gelir. Cache Reserve: önbelleği R2'de kalıcı tutar (ücretli).",
@@ -5235,7 +6716,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-38",
+      "id": "ks-cloudflare-42",
       "tur": "yaz",
       "soru": "Rules: yönlendirme, dönüştürme, köken ve yapılandırma kuralları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Redirect rules: adres yönlendirme. Transform rules: istek ya da cevap başlığını, adresi değiştirme (ör. güvenlik başlığı ekleme). Origin rules: isteği başka sunucuya ya da porta gönderme. Configuration rules: belli yolda ayar değiştirme (ör. `/api` için bot korumasını kapatma). Snippets: küçük JavaScript ile istek ve cevabı değiştirme. Trace: bir isteğin hangi kurallardan geçtiğini gösterir. Page Rules eski yöntem; yeni işte kullanılmaz. Senin projelerinde: Workers projelerinde başlıklar ve yönlendirmeler kodda ya da `_redirects`'te; kural yerine kodda olunca depoda görünür ve sürümlenir.",
@@ -5279,7 +6760,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-39",
+      "id": "ks-cloudflare-43",
       "tur": "yaz",
       "soru": "Traffic ve Network: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC. Ne zaman: Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Health Checks kesinti izlemenin ikinci yolu olabilir. Dikkat: 100 MB yükleme sınırı büyük dosya kabul eden projelerde (video) Cloudflare'den geçen yüklemeyi keser.",
@@ -5322,7 +6803,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-40",
+      "id": "ks-cloudflare-44",
       "tur": "yaz",
       "soru": "Scrape Shield, AI Crawl Control, Workers Routes: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Scrape Shield: e-posta gizleme (ayrıntısı yukarıda) ve Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
@@ -5364,7 +6845,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-41",
+      "id": "ks-cloudflare-45",
       "tur": "yaz",
       "soru": "Compute & AI: Workers dışındaki işlem ürünleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Rendering: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması. Ne zaman: İvme'nin giden kutusu Queues ile, uzun rapor üretimi Workflows ile yapılabilirdi; Emanet'in Python modeli Containers ile Cloudflare'e taşınabilir (VPS yerine).",
@@ -5406,7 +6887,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-42",
+      "id": "ks-cloudflare-46",
       "tur": "yaz",
       "soru": "Workers AI, AI Gateway, AI Search: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Workers AI: açık modelleri (metin, gömme, görüntü, ses) Cloudflare'de çalıştırır, istek başına ödenir. AI Gateway: herhangi bir yapay zekâ API'sine (Anthropic, OpenAI) giden istekleri tek kapıdan geçirir: kayıt, önbellek, hız sınırı, maliyet görünümü. AI Search: belgelerinden hazır RAG (arama + cevap). Vectorize: gömme vektörleri için veritabanı. Ne zaman: İvme'nin benzer öneri aramasına gömme modeli eklenecekse Workers AI + Vectorize; Diyalog'un Anthropic çağrılarını izlemek ve tavan koymak için AI Gateway.",
@@ -5448,7 +6929,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-43",
+      "id": "ks-cloudflare-47",
       "tur": "yaz",
       "soru": "Storage & databases: KV, Hyperdrive, Pipelines, Secrets Store: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Workers KV: anahtar-değer deposu, okuması çok hızlı, yazması dünyaya birkaç saniyede yayılır (ayar, oturum dışı önbellek). Hyperdrive: Worker'dan kendi PostgreSQL'ine hızlı ve havuzlu bağlantı. Analytics Engine: Worker'dan yüksek hacimli ölçüm yazma. Pipelines: olay akışını toplayıp R2'ye yazma. Secrets Store: gizli değerleri hesap düzeyinde tek yerde tutup birden çok Worker'a verme.",
@@ -5522,7 +7003,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-44",
+      "id": "ks-cloudflare-48",
       "tur": "yaz",
       "soru": "Media: Stream, Images, Realtime: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Stream: video yükle, otomatik farklı çözünürlüklere çevir, oynatıcıyla yayınla. Images: görselleri depolayıp boyut ve biçim dönüştürerek sun (WebP, küçük resim). Realtime: görüntülü görüşme ve ses (WebRTC) altyapısı. Ne zaman: Tanıtım videolarını sitede kendin barındırmak yerine Stream; çok sayıda ekran görüntüsü olan sayfada Images ile otomatik boyutlandırma.",
@@ -5563,7 +7044,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-45",
+      "id": "ks-cloudflare-49",
       "tur": "yaz",
       "soru": "Application security (hesap düzeyi): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Hesap düzeyi WAF bir kuralı birçok alan adına uygular. Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Brand protection markana benzeyen sahte alan adlarını bulur.",
@@ -5605,7 +7086,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-46",
+      "id": "ks-cloudflare-50",
       "tur": "yaz",
       "soru": "Networking ve Cloudflare Tunnel: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Cloudflare Tunnel: sunucuda çalışan küçük bir program (`cloudflared`) Cloudflare'e dışa doğru bağlantı açar; sunucunun hiçbir portu internete açılmadan site yayınlanır. Networking altındaki WAN, ağ güvenlik duvarı ve DNS Firewall kurum ağları içindir.",
@@ -5647,7 +7128,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-46a",
+      "id": "ks-cloudflare-50a",
       "tur": "mulakatci",
       "soru": "Networking ve Cloudflare Tunnel: başka hangi yollar var, neden bu?",
       "cevap": "Senin kurulumun: 80/443 açık ama yalnız Cloudflare IP'lerine izinli (`cloudflare-kaynak.sh`). Tunnel ile hiç port açmadan aynı iş yapılabilirdi; ev ya da kurum ağındaki bir sunucuyu yayınlamanın en kolay yolu.",
@@ -5672,7 +7153,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-47",
+      "id": "ks-cloudflare-51",
       "tur": "yaz",
       "soru": "Zero Trust: Access, Gateway, cihazlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Access: uygulamanın önüne giriş kapısı (yukarıda). Gateway: kurum çalışanlarının internet trafiğini süzme (zararlı site engelleme, DNS süzgeci). WARP istemcisi ve cihazlar: çalışan bilgisayarlarını Cloudflare ağına bağlar, VPN'in yerini alır. 50 kullanıcıya kadar ücretsiz. Ne zaman: Bir kurum İvme'yi internete açmadan kullanmak isterse: Tunnel + Access (yalnız kurum e-postasıyla giriş).",
@@ -5714,7 +7195,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-48",
+      "id": "ks-cloudflare-52",
       "tur": "yaz",
       "soru": "Domain registration: alan adı kaydı ve taşıma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur. Senin projelerinde: ysfdurak.com Cloudflare'de; otomatik yenileme açık olmalı, kart süresi dolarsa alan adı ve bütün projeler düşer. Dikkat: Taşıma için eski firmada kilit açılır ve yetki kodu alınır; son 60 günde kaydedilen ya da taşınan alan adı tekrar taşınamaz.",
@@ -5756,7 +7237,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-49",
+      "id": "ks-cloudflare-53",
       "tur": "yaz",
       "soru": "Manage account: üyeler, denetim kaydı, bildirimler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Notifications: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Configurations → Lists: kurallarda kullanılan IP ve adres listeleri. Ne zaman: Bir ajansa ya da kuruma erişim verirken Members'ta en dar rol; bir ayar \"kendiliğinden\" değiştiyse önce Audit logs.",
@@ -5798,7 +7279,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-49s",
+      "id": "ks-cloudflare-53s",
       "tur": "senaryo",
       "soru": "Site bir sabah açılmıyor; DNS kaydı değişmiş görünüyor. Nereye bakarsın?",
       "cevap": "Manage account → Audit logs: kayıt kim tarafından, ne zaman, hangi anahtarla değişti. API anahtarıyla değiştiyse o anahtarı iptal et, kaydı düzelt, Notifications'ta DNS değişikliği bildirimi kur.",
@@ -5823,7 +7304,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-50",
+      "id": "ks-cloudflare-54",
       "tur": "yaz",
       "soru": "Profil: kimlik doğrulama ve tercihler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Sessions: açık oturumlar, uzaktan kapatma. Preferences: dil, saat dilimi, e-posta tercihleri. API Tokens: kişisel anahtarlar (yukarıda). Dikkat: Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.",

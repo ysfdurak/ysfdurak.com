@@ -196,6 +196,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Kullanıcı gözüyle incelemede 390 px ölçümü.
 **Anahtar:** min-width 0, 390 px, yatay kaydırma
 
+### Numara dairesi yazının üstüne biniyordu
+**Nerede:** Ünite Atölyesi · Tek bakışta (infografik) görünümündeki akış şemaları
+**Ne oldu:** Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi.
+**Kök neden:** Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü.
+**Nasıl yakalandı:** Kullanıcı bildirdi; Özet görünümünde sorun olmadığı için ekran görüntüsü yalnız Özet'te alınmıştı.
+**Düzeltme:** İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü.
+**Kural:** Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör.
+**Koruma:** Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.
+**Anahtar:** mutlak konum ve iç boşluk, sıkıştırılmış sürüm, her sekmeyi gör
+
 ### Aynı kelime iki ekranda farklı sayılıyordu
 **Nerede:** Measure Sieve · Temizle ve Belgele
 **Ne oldu:** "Görsel" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı "hangisi?" der.
