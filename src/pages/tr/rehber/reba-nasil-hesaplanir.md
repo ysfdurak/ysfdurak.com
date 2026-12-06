@@ -19,7 +19,6 @@ tool:
   <figcaption>Koli alma ve yerleştirme gibi tüm vücudun çalıştığı işler REBA ile puanlanır.</figcaption>
 </figure>
 
-
 Aşağıda her adımı, bir depo çalışanının alçak paletten koli alması örneğiyle hesaplıyorum.
 
 ## REBA ne zaman kullanılır?
@@ -117,9 +116,9 @@ Son olarak aktivite puanı eklenir, her biri +1:
 
 **REBA skoru = 9 + 1 = 10**
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/reba/puanlama.svg" title="Büyük boyutta aç"><img src="/img/rehber/reba/puanlama.svg" width="680" height="350" alt="Grup A: gövde 3, boyun 2, bacak 2; Tablo A 5, yük +2, Skor A 7. Grup B: üst kol 3, ön kol 2, bilek 2; Tablo B 5, kavrama +1, Skor B 6. Tablo C 9, aktivite +1: REBA 10." loading="lazy" /></a>
-  <figcaption>İki grup ayrı puanlanır, Tablo C'de birleşir. Yük, kavrama ve aktivite puanları tablolardan sonra eklenir.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/reba/durus-reba-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-reba-puan.webp" width="1051" height="1018" alt="Duruş REBA sonucu: gövde 4, boyun 1, bacak 2, Tablo A 5 artı yük 2 eşittir Skor A 7; üst kol 3, ön kol 2, bilek 1, Tablo B 4; Tablo C 8, REBA 8 yüksek risk" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş'un REBA dökümü, bu rehberdeki adımların aynısını gösterir: Grup A, Grup B, Tablo C ve aktivite puanı. Altında puanı düşürecek önlemler sıralanır.</figcaption>
 </figure>
 
 ## 4. Risk düzeyini yorumlayın
@@ -150,8 +149,13 @@ Puan tablosu, riski en çok neyin artırdığını da gösterir. Örnekte gövde
 Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (daha küçük koli) ya da tutamaklı kasa kullanmak olabilir.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/reba/once-sonra-durus.svg" title="Büyük boyutta aç"><img src="/img/rehber/reba/once-sonra-durus.svg" width="680" height="360" alt="Solda çalışan gövdesi 45 derece eğik, dizleri bükük, yerden 15 santimetredeki paletten koli alıyor: REBA 10, yüksek risk. Sağda palet makaslı kaldırıcıyla bel hizasına gelmiş, çalışan dik duruyor: REBA 5, orta risk." loading="lazy" /></a>
-  <figcaption>Palet bel hizasına kalkınca gövde dikleşiyor, dizler düzleşiyor ve kol yükü alıyor: REBA 10'dan 5'e.</figcaption>
+  <a href="/img/rehber/reba/durus-poz-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-poz-analizi.webp" width="1400" height="542" alt="Duruş duruş analizi: yerdeki koliyi alan çalışanın fotoğrafı üzerinde eklem noktaları ve açılar; gövde 73, diz 47, üst kol 53 derece; REBA 8, RULA 7, OWAS AC3" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş'ta örnek kare: eklem noktaları otomatik bulunur, açılar fotoğrafın üzerinde ölçülür ve üç yöntemin puanı birlikte çıkar (yüz otomatik bulanıklaştırılmış).</figcaption>
+</figure>
+
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/reba/durus-senaryo.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-senaryo.webp" width="1051" height="724" alt="Duruş senaryo karşılaştırması: gövde 73ten 20 dereceye, diz 47den 10 dereceye; REBA 8den 4e, RULA 7den 5e, OWAS AC3ten AC1e" loading="lazy" decoding="async" /></a>
+  <figcaption>Aynı iş palet yükseltici ile: gövde 20°, diz 10° olunca REBA 8'den 4'e iner. Önlem kararı, ölçülen önce ve sonra puanıyla verilir.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar

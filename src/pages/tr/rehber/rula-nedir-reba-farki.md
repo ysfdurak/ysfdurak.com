@@ -19,7 +19,6 @@ tool:
   <figcaption>Kolların yoğun çalıştığı işlerde RULA, tüm vücudun çalıştığı işlerde REBA daha açıklayıcıdır.</figcaption>
 </figure>
 
-
 ## RULA nasıl puanlanır?
 
 Puanlama iki gruptan oluşur:
@@ -77,9 +76,9 @@ RULA bu işi daha ciddi görür, çünkü riskin kaynağı bilek ve boyun. Bilek
 
 İki yöntem de alarm verir. Bu iş için REBA ve [NIOSH kaldırma denklemi](/tr/rehber/niosh-kaldirma-denklemi/) daha açıklayıcıdır: bacak, yük ve kavrama ayrıntısını da gösterir.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/rula-reba/iki-yontem.svg" title="Büyük boyutta aç"><img src="/img/rehber/rula-reba/iki-yontem.svg" width="680" height="350" alt="Paketleme masasında RULA 5 (kısa sürede değişiklik), REBA 4 (orta): risk bilek ve boyunda toplandığı için RULA daha ciddi görüyor. Alçak paletten koli almada RULA 7, REBA 10: iki yöntem de alarm veriyor." loading="lazy" /></a>
-  <figcaption>Paketleme masasında risk bilek ve boyunda toplandığı için RULA daha yüksek alarm veriyor. Alçak palette ikisi de kırmızı bölgede.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/rula-reba/durus-rula-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/rula-reba/durus-rula-puan.webp" width="1051" height="1304" alt="Duruş RULA sonucu: üst kol, ön kol ve bilek puanları ile boyun, gövde ve bacak puanları; RULA 7" loading="lazy" decoding="async" /></a>
+  <figcaption>Aynı karede Duruş'un RULA dökümü. RULA üst ekstremiteye, REBA tüm vücuda daha çok ağırlık verir; ikisi farklı çıktığında hangisinin işe uyduğunu ekran açıklar.</figcaption>
 </figure>
 
 ## Hangisini seçmeli?

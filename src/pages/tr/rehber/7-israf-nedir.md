@@ -20,7 +20,6 @@ tool:
   <figcaption>Taşıma israfı: palet her yer değiştirdiğinde zaman harcanır, ürün değişmez.</figcaption>
 </figure>
 
-
 ## Katma değer, gerekli iş ve israf
 
 Bir işin her adımı üç sınıftan birine girer:
@@ -33,9 +32,9 @@ Bir işin her adımı üç sınıftan birine girer:
 
 Amaç önce israfı kaldırmak, sonra gerekli işi azaltmaktır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/7-israf/israf-turleri.svg" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/israf-turleri.svg" width="680" height="420" alt="Sekiz kart: taşıma, stok, hareket, bekleme, fazla üretim, fazla işlem, hata ve kullanılmayan yetenek; her birinde depodan bir örnek." loading="lazy" /></a>
-  <figcaption>Sekiz israf türü ve depodaki karşılıkları. Sekizinci israf, kullanılmayan çalışan yeteneği, Toyota'nın ilk listesinde yoktur.</figcaption>
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/7-israf/el-arabasi.webp" width="1200" height="800" alt="Depoda raflar arasındaki koridorda el arabası çeken iki çalışan" loading="lazy" decoding="async" />
+  <figcaption>Taşıma ve hareket depoda en sık görülen iki israftır: yürünen her metre, katma değeri olmayan süredir.</figcaption>
 </figure>
 
 ## 7 israf ve örnekleri: depo, üretim, ofis
@@ -124,9 +123,9 @@ Hatalı ürün, düzeltme, ayıklama, yeniden yapma.
 4. **Spagetti diyagramı:** çalışanın ya da malzemenin yolunu yerleşim planı üzerine çizmek. Taşıma ve hareket israfını bir bakışta gösterir (aşağıdaki örnek).
 5. **Değer akış haritası:** malzeme ve bilgi akışını baştan sona çizip bekleme sürelerini göstermek.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/7-israf/spagetti-toplama.svg" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/spagetti-toplama.svg" width="680" height="384" alt="İki yerleşim planı. Solda toplayıcı siparişi sistemdeki satır sırasıyla topluyor, aynı koridorlara tekrar tekrar girip yaklaşık 404 metre yürüyor. Sağda liste raf adresine göre sıralanmış, tek turda yaklaşık 194 metre." loading="lazy" /></a>
-  <figcaption>Aynı sipariş, iki farklı toplama sırası. Kâğıda çizilen yol, hareket israfını tartışmasız hâle getirir.</figcaption>
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/7-israf/uzun-koridor.webp" width="1200" height="800" alt="Uzun bir depo koridorunda sipariş arabası iten çalışan" loading="lazy" decoding="async" />
+  <figcaption>Sipariş sistemdeki satır sırasıyla toplanınca aynı koridorlara tekrar tekrar girilir. Rota lokasyon sırasına göre dizilince yürüme kısalır.</figcaption>
 </figure>
 
 Spagetti diyagramı için özel bir araç gerekmez: yerleşim planının çıktısı ve bir kalem yeterlidir. Toplayıcıyı bir sipariş boyunca izleyin, her adımını plana çizin, sonra yolun uzunluğunu ölçün. Çizgilerin üst üste bindiği yerler tekrarlanan yürüyüştür.
@@ -149,8 +148,8 @@ Bir paketleme çevriminin adımları ölçüldü ve sınıflandırıldı:
 Katma değerli iş 46 saniyenin yalnızca **14 saniyesi (%30)**. Siparişi barkodla otomatik açmak, bant tabancasını sabit bir askıya almak ve etiketi bir önceki adımda yazdırmaya başlamak, kişi ve yatırım eklemeden 14 saniyelik israfı kaldırır. Çevrim **32 saniyeye** iner.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/7-israf/paketleme-cevrimi.svg" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/paketleme-cevrimi.svg" width="680" height="330" alt="Önce 46 saniyelik çevrimde 14 saniye katma değerli yerleştirme, 14 saniye israf (fazla işlem 6, hareket 3, bekleme 5) var. İsraf kaldırılınca çevrim 32 saniyeye iniyor, katma değerli payı yüzde 30'dan yüzde 44'e çıkıyor." loading="lazy" /></a>
-  <figcaption>Aynı çevrim, israf kaldırılmadan önce ve sonra: katma değerli iş aynı kaldı, çevrim kısaldı.</figcaption>
+  <a href="/img/rehber/7-israf/vze-cevrim-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/vze-cevrim-analizi.webp" width="1400" height="530" alt="Video İş Etüdü analiz ekranı: çevrim başına standart süre 16,8 saniye, ölçülen sürenin yüzde 64 katma değerli, yüzde 36 gerekli ama katma değersiz; adımların katkısı çubuk grafikte" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün analiz ekranı (demo etüdü, sentetik veri): her adım katma değerli (VA) ya da gerekli ama katma değersiz (SVA) diye sınıflanır; israf, çevrimin içinde görünür hâle gelir.</figcaption>
 </figure>
 
 ## İsraf avı kontrol listesi

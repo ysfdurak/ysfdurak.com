@@ -19,7 +19,6 @@ tool:
   <figcaption>Kronometreyle kaçan an geri gelmez; videoyla ölçüm adım sınırlarını kare kare bulmayı sağlar.</figcaption>
 </figure>
 
-
 Aşağıda her adımı, bir depo işi üzerinden gerçek sayılarla anlatıyorum.
 
 ## Zaman etüdü ne işe yarar?
@@ -105,8 +104,8 @@ Bazı kaynaklar toleransı `Normal × (1 + Tolerans)` biçiminde ekler. Bu yönt
 Bu yalnızca bantlama adımıdır. İstasyonun toplam standart süresi, adımların standart sürelerinin toplamıdır. Takt süresiyle (müsait çalışma süresi ÷ talep) karşılaştırarak kaç kişiye ihtiyaç olduğunu bulabilirsiniz.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/zaman-etudu/standart-sure.svg" title="Büyük boyutta aç"><img src="/img/rehber/zaman-etudu/standart-sure.svg" width="680" height="380" alt="On gözlemin ortalaması 12,39 saniye. Yüzde 105 tempo ile normal süre 13,01, yüzde 12 tolerans ile standart süre 14,78 saniye. Saatlik kapasite yaklaşık 243 koli." loading="lazy" /></a>
-  <figcaption>Noktalar on gözlemi gösteriyor. Tempo ve tolerans ortalamayı standart süreye, standart süre kapasiteye dönüşüyor.</figcaption>
+  <a href="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" title="Büyük boyutta aç"><img src="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" width="1400" height="375" alt="Video İş Etüdü adım tablosu: her adım için gözlem sayısı, ortalama, tempo, normal süre, standart süre ve istatistiksel yeterlilik" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün adım tablosu (demo etüdü, sentetik veri): ortalama × tempo = normal süre, normal × (1 + tolerans) = standart süre. Yeterlilik sütunu, gözlem sayısının yetip yetmediğini söyler.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar

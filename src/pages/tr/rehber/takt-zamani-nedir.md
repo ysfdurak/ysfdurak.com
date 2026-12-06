@@ -19,7 +19,6 @@ tool:
   <figcaption>Takt, depodaki işin talebe göre hangi hızda akması gerektiğini söyler.</figcaption>
 </figure>
 
-
 > Takt zamanı = Kullanılabilir çalışma süresi ÷ Talep
 
 Vardiyada 25.200 saniye çalışılabiliyor ve 1.800 koli çıkması gerekiyorsa takt **14 saniyedir**. İşi 14 saniyeden uzun süren bir istasyon talebe yetişemez.
@@ -41,9 +40,9 @@ Talep 1.800 koli ise:
 
 Arızalar ve beklemeler kullanılabilir süreden **düşülmez**. Onlar kayıptır ve takt hesabında saklanmamalıdır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/takt-zamani/takt-hesabi.svg" title="Büyük boyutta aç"><img src="/img/rehber/takt-zamani/takt-hesabi.svg" width="680" height="400" alt="28.800 saniyelik vardiyadan molalar ve toplantı düşülünce 25.200 saniye kalır; 1.800 koli için takt 14 saniyedir. 50 saniyelik iş içeriği 14 saniyelik dilimlere bölününce 3,6 kişi eder, yani 4 kişi gerekir." loading="lazy" /></a>
-  <figcaption>Takt, kullanılabilir süreden çıkar; gereken kişi sayısı, iş içeriğinin takt dilimlerine bölünmesiyle bulunur.</figcaption>
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/takt-zamani/sevkiyat-hazirlik.webp" width="1200" height="800" alt="Yukarıdan görünüş: depoda kolileri ve paletleri sevkiyata hazırlayan çalışanlar" loading="lazy" decoding="async" />
+  <figcaption>Takt müşteriden gelir: 28.800 saniyelik vardiyadan molalar ve toplantı düşülünce 25.200 saniye kalır; günde 1.800 koli için takt 14 saniyedir.</figcaption>
 </figure>
 
 ## Takt zamanı ile çevrim süresinin farkı

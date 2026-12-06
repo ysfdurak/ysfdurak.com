@@ -19,7 +19,6 @@ tool:
   <figcaption>Ekran, klavye ve sandalye birbirine göre ayarlanmadıkça pahalı ekipman tek başına fark yaratmaz.</figcaption>
 </figure>
 
-
 ## Doğru masa başı düzeni
 
 - **Sandalye:** dizler yaklaşık 90°, ayaklar yere basıyor. Diz arkası ile koltuk ucu arasında yaklaşık 8 cm boşluk. Bel desteği bel boşluğunda, sırt 95–110° yaslanıyor.
@@ -29,9 +28,14 @@ tool:
 - **Telefon:** uzanmadan alınabiliyor; uzun görüşmede kulaklık.
 - **Ara:** 30–60 dakikada bir kısa ara ya da pozisyon değişikliği.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/ofis-ergonomisi/masa-basi-duzeni.svg" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/masa-basi-duzeni.svg" width="680" height="420" alt="Oturan çalışanın yan görünüşü üzerinde altı kontrol noktası: dizler yaklaşık 90 derece ve ayaklar yerde, bel desteği ve 95–110 derece sırt açısı, dirsekler destekli, ekran üst kenarı göz hizasında, klavye ve fare aynı yüzeyde, ekran 40–75 santimetre uzakta." loading="lazy" /></a>
-  <figcaption>Doğru düzenin altı kontrol noktası. ROSA puanı yükseldiğinde ilk bakılacak yerler bunlardır.</figcaption>
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/ofis-ergonomisi/masa-basi.webp" width="1200" height="800" alt="Ofiste masada bilgisayarla çalışan bir kişi" loading="lazy" decoding="async" />
+  <figcaption>ROSA bu düzeni altı noktada kontrol eder: dizler yaklaşık 90 derece ve ayaklar yerde, bel desteği, kolçak yüksekliği, ekranın göz hizası ve uzaklığı, klavye ve farenin aynı yükseklikte olması.</figcaption>
+</figure>
+
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1151" height="629" alt="Duruş ROSA formu sonucu: sandalye 3, çevre birimleri 2, ROSA 3, izlenmeli" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş'un ROSA formu sonucu nasıl hesapladığını gösterir: sandalye ve çevre birimleri ayrı puanlanır, büyük olan ROSA puanı olur; 5 ve üzeri eylem düzeyidir.</figcaption>
 </figure>
 
 ## ROSA nasıl puanlanır?

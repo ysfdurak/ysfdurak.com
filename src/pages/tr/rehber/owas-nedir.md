@@ -19,7 +19,6 @@ tool:
   <figcaption>Vardiya boyunca değişen duruşlar OWAS koduyla hızlıca kaydedilebilir.</figcaption>
 </figure>
 
-
 ## Kodlar
 
 **Sırt**
@@ -81,9 +80,9 @@ Dört haneli kod, OWAS'ın sabit tablosunda bir kategoriye karşılık gelir.
 
 Palet örneğinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) 10'dan 5'e inerken OWAS 3. kategoriden 1. kategoriye iner. İki yöntem aynı yönde sonuç verir. OWAS daha kaba ama çok daha hızlıdır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/owas/kod-kategori.svg" title="Büyük boyutta aç"><img src="/img/rehber/owas/kod-kategori.svg" width="680" height="330" alt="Alçak paletten 12 kilogram koli alma: sırt 2, kollar 1, bacaklar 4, yük 2; kategori 3, belirgin zararlı. Palet yükseltici ile: 1-1-2-2; kategori 1, normal." loading="lazy" /></a>
-  <figcaption>Aynı iş, palet yükseltici ile: sırt ve bacak kodları düşünce kategori 3'ten 1'e iniyor.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/owas/durus-owas-kod.webp" title="Büyük boyutta aç"><img src="/img/rehber/owas/durus-owas-kod.webp" width="1051" height="1507" alt="Duruş OWAS ekranı: sırt 2 eğik, kollar 1 iki kol omuz altında, bacaklar 4 iki diz bükük, yük 2; duruş kodu 2-1-4-2, eylem kategorisi 3" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş, örnek karedeki koli alma duruşunu OWAS ile kodluyor: 2-1-4-2, kategori 3 (belirgin zararlı). Kodlar otomatik önerilir, gözlemci değiştirebilir.</figcaption>
 </figure>
 
 ## OWAS'ı iş örneklemesiyle kullanmak

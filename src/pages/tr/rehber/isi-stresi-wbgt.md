@@ -19,7 +19,6 @@ tool:
   <figcaption>Güneş alan rampa kapıları ve ısınan metal yüzeyler ışınım yoluyla ısı yükünü artırır.</figcaption>
 </figure>
 
-
 ## WBGT nasıl hesaplanır?
 
 Üç ölçüm kullanılır:
@@ -71,9 +70,9 @@ Referans değer belirgin biçimde aşıldı. Isıya alışık olmayan yeni bir �
 
 Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gerekir. En sıcak saatlerde iş-dinlenme döngüsü planlanmalıdır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/isi-stresi/wbgt-karsilastirma.svg" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/wbgt-karsilastirma.svg" width="680" height="410" alt="WBGT iç ortamda yaş termometre yüzde 70, glob termometre yüzde 30 ağırlıkla hesaplanır. Önce WBGT 29,6, ağır iş referansı 26,6: 3 derece aşım. Önlemlerden sonra WBGT 27,8, orta iş referansı 28,2: referansın 0,4 derece altında." loading="lazy" /></a>
-  <figcaption>Önlemler hem WBGT'yi düşürdü hem iş yükünü bir sınıf azaltarak referansı yükseltti.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1151" height="896" alt="Duruş ısı stresi formu: doğal yaş termometre 26, glob 38 derece; WBGT 29,6, ağır iş için referans 26,6; fark artı 3 derece" loading="lazy" decoding="async" /></a>
+  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor; form önlemleri de sıralıyor.</figcaption>
 </figure>
 
 ## Önlem türleri

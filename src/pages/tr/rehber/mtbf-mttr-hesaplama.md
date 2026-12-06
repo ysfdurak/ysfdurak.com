@@ -50,8 +50,8 @@ Adım adım FL-03:
 FL-03 hem en sık arızalanan hem de en uzun onarılan ekipman. İlk bakılacak yer burası.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/mtbf-mttr/filo-mtbf.svg" title="Büyük boyutta aç"><img src="/img/rehber/mtbf-mttr/filo-mtbf.svg" width="680" height="390" alt="Çubuk grafik: FL-01 64,3 saat, FL-02 194,3 saat, FL-03 31,6 saat, FL-04 96,9 saat. Filo MTBF çizgisi 64,2 saatte, dört değerin ortalaması 96,8 saatte." loading="lazy" /></a>
-  <figcaption>Filo MTBF'si 64,2 saattir. Dört MTBF'nin ortalaması (96,8 saat) tek arızalı FL-02 yüzünden filoyu olduğundan iyi gösterir.</figcaption>
+  <a href="/img/rehber/mtbf-mttr/ariza-defteri-mtbf.webp" title="Büyük boyutta aç"><img src="/img/rehber/mtbf-mttr/ariza-defteri-mtbf.webp" width="1160" height="792" alt="Arıza Defteri ekipman tablosu: her forklift ve reach truck için arıza sayısı, duruş, MTTR, MTBF ve kullanılabilirlik" loading="lazy" decoding="async" /></a>
+  <figcaption>Arıza Defteri'nde ekipman bazında MTTR ve MTBF (deneme verisi, sentetik). Filo ortalaması tek başına yanıltır: tablo, ortalamayı aşağı çeken aracı satır satır gösterir.</figcaption>
 </figure>
 
 ### Filo değeri: ortalama alınmaz
@@ -72,11 +72,6 @@ Hangisini seçerseniz seçin, ekipmanlar ve aylar arasında aynı tabanı kullan
 
 MTTR tek bir sayı olarak "teknisyen yavaş" gibi okunmaya açıktır. Oysa onarım süresinin büyük kısmı çoğu zaman anahtar elde çalışmak değil, beklemektir. Örneğin parça gerektiren arızalarda ortalama 95 dakikalık bir onarım şöyle dağılabilir:
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/mtbf-mttr/mttr-parcalari.svg" title="Büyük boyutta aç"><img src="/img/rehber/mtbf-mttr/mttr-parcalari.svg" width="680" height="330" alt="Yatay yığılmış çubuk: haber verme 10, teknisyenin gelmesi 15, teşhis 20, parça bekleme 30, onarım 15, test 5 dakika; toplam 95 dakika." loading="lazy" /></a>
-  <figcaption>95 dakikanın yalnız 15'i gerçek onarım. En büyük parça yedek parça beklemesi.</figcaption>
-</figure>
-
 Her parça farklı bir iyileştirmeye götürür:
 
 | Parça | Nasıl kısalır |
@@ -92,11 +87,6 @@ Bunu ölçmek için arıza kaydında yalnız başlangıç ve bitiş değil, **te
 ## Arızanın davranışı ve bakım aralığı
 
 MTBF düşük çıktığında ilk akla gelen "bakımı sıklaştıralım" olur. Bu yalnız bir arıza davranışında işe yarar. Arıza kayıtları bakım tarihleriyle birlikte incelenince her arıza türü üç davranıştan birine girer:
-
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/mtbf-mttr/ariza-davranisi.svg" title="Büyük boyutta aç"><img src="/img/rehber/mtbf-mttr/ariza-davranisi.svg" width="680" height="384" alt="Üç panel. Erken dönem: arıza olasılığı bakımdan hemen sonra yüksek ve azalıyor. Rastgele: zamanla değişmiyor. Aşınma: bakımdan uzaklaştıkça artıyor." loading="lazy" /></a>
-  <figcaption>Planlı bakım yalnız aşınan arızaları önler. Rastgele arızada bakımı sıklaştırmak sadece duruş ekler.</figcaption>
-</figure>
 
 | Davranış | Depoda örnek | Ne yapılır |
 | --- | --- | --- |

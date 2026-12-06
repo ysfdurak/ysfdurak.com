@@ -19,7 +19,6 @@ tool:
   <figcaption>Kulak koruyucu son çaredir; önce kaynakta azaltma gelir.</figcaption>
 </figure>
 
-
 > LEX,8h = 10 × log₁₀ [ Σ (Tᵢ ÷ 8) × 10^(Lᵢ ÷ 10) ]
 
 Lᵢ her ortamda ölçülen eşdeğer ses düzeyi (LAeq, dB(A)), Tᵢ o ortamda geçen süredir (saat).
@@ -34,11 +33,15 @@ Desibel logaritmik bir ölçektir. **Her 3 dB'lik artış, ses enerjisinin iki k
 
 ## Yönetmelikteki değerler
 
+<div class="table-wrap" role="region" aria-label="Tablo" tabindex="0">
+
 | Değer | LEX,8h | Tepe (LpC,peak) | Ne gerekir? |
 | --- | --- | --- | --- |
 | Alt eylem değeri | 80 dB(A) | 135 dB(C) | Kulak koruyucu sağlanır; bilgilendirme ve eğitim, isteyene işitme testi |
 | Üst eylem değeri | 85 dB(A) | 137 dB(C) | Teknik ve organizasyonel önlem programı; kulak koruyucu kullanımı zorunlu, alan işaretlenir |
 | Maruziyet sınır değeri | 87 dB(A) | 140 dB(C) | Kulak koruyucunun etkisiyle birlikte bile aşılmamalı; hemen önlem |
+
+</div>
 
 Tepe değer; pres, çekiç, havalı alet gibi ani ve darbeli gürültüler için ayrıca ölçülür.
 
@@ -72,9 +75,9 @@ Kaynakta azaltma, rotasyondan daha etkili. Önlem sırası genel olarak şöyled
 3. **Organizasyon:** rotasyon, sessiz dinlenme alanı, gürültülü işleri ayrı saatlere toplama.
 4. **Kulak koruyucu:** diğer önlemlerden sonra, son çare olarak. Doğru takılması ve sürekli kullanılması şarttır.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/gurultu/maruziyet-olcek.svg" title="Büyük boyutta aç"><img src="/img/rehber/gurultu/maruziyet-olcek.svg" width="680" height="400" alt="Günlük ses enerjisinin yüzde 86'sı sorterdaki 3 saatten geliyor. LEX,8h mevcut durumda 86,4 dB(A), rotasyonla 84,5, kaynakta azaltmayla 81,9, ikisi birlikte 81,4; yönetmelik değerleri 80, 85 ve 87 dB(A)." loading="lazy" /></a>
-  <figcaption>Desibel logaritmik olduğu için enerjinin büyük kısmı en gürültülü ortamdan gelir; kaynakta azaltma rotasyondan daha etkili.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/gurultu/durus-gurultu.webp" title="Büyük boyutta aç"><img src="/img/rehber/gurultu/durus-gurultu.webp" width="1151" height="864" alt="Duruş gürültü formu: 90 dB(A) 3 saat, 82 dB(A) 3 saat, 70 dB(A) 2 saat; LEX,8h 86,4 dB(A), üst eylem değeri aşıldı" loading="lazy" decoding="async" /></a>
+  <figcaption>Bu rehberdeki örnek Duruş'un gürültü formunda: LEX,8h 86,4 dB(A). Formun dökümü, günlük enerjinin yüzde 86'sının sorterdaki 3 saatten geldiğini gösteriyor.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar

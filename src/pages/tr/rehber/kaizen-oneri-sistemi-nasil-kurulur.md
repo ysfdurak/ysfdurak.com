@@ -19,7 +19,6 @@ tool:
   <figcaption>Öneriler kayda girmezse duvardaki not gibi kalır; akış ve sorumlu onları sonuca taşır.</figcaption>
 </figure>
 
-
 ## Öneri sistemleri neden söner?
 
 Çoğu öneri sistemi ilk aylarda çok sayıda öneri alır, sonra katılım düşer. Sık görülen nedenler:
@@ -43,8 +42,8 @@ tool:
 7. **Onay, puan ve ödül.** Kazancı bir üst yönetici onaylar. Öneri etki, kalıcılık ve yaygınlaştırılabilirlik gibi ölçütlerle puanlanır. Ödül puana göre belirlenir.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/kaizen/oneri-akisi.svg" title="Büyük boyutta aç"><img src="/img/rehber/kaizen/oneri-akisi.svg" width="680" height="400" alt="Öneri girişi, ön değerlendirme (3 iş günü), bölüm kararı (10 iş günü), aksiyon planı (5 iş günü), uygulama, kazanç ve onay-puan-ödül (10 iş günü). Eksik öneri revizyona döner, ret yalnızca gerekçeyle yapılır, uygulanamayan öneri kapanır." loading="lazy" /></a>
-  <figcaption>Her aşamanın bir sorumlusu ve hedef süresi var. Ret ve revizyon da akışın parçası; öneri hiçbir yerde sahipsiz kalmıyor.</figcaption>
+  <a href="/img/ivme/oneri-detayi.webp" title="Büyük boyutta aç"><img src="/img/ivme/oneri-detayi.webp" width="1440" height="900" alt="İvme öneri detayı ekranı: önerinin aşamaları, sorumlusu, tarihleri ve kazancı" loading="lazy" decoding="async" /></a>
+  <figcaption>İvme'de bir önerinin yolculuğu (demo, sentetik veri). Hedef süreler: ön değerlendirme 3 iş günü, bölüm kararı 10 iş günü, aksiyon planı 5 iş günü; ardından uygulama ve kazancın ölçülmesi.</figcaption>
 </figure>
 
 ## Her aşama için hedef süre
