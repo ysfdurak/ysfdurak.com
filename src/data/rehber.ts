@@ -49,9 +49,15 @@ export const REHBER_KUMELERI: RehberKume[] = [
   },
   {
     id: 'ekip', no: '07', renk: 'blue',
-    baslik: 'Ekip, Toplantı ve İş Takibi',
+    baslik: 'Ekip ve İş Takibi (Toplantı, Aksiyon)',
     aciklama: 'Toplantı tutanağı, karar ve aksiyon yazma, aksiyonları bir sonraki toplantıya kadar takip etme; depo ekibi örnekleriyle.',
     arac: { ad: 'Pusula', url: 'https://pusula.ysfdurak.com/' },
+  },
+  {
+    id: 'excel', no: '08', renk: 'amber',
+    baslik: 'Excel ve Veri Analizi',
+    aciklama: 'DÜŞEYARA ile tablolar arası arama, özet tablo (pivot) ile formülsüz raporlama; depo ve sevkiyat örnekleri, motorda doğrulanmış formüller.',
+    arac: { ad: 'Kesit Excel', url: 'https://ysfdurak.github.io/kesit-excel/' },
   },
 ];
 
@@ -81,6 +87,8 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   '8d-nedir': { kume: 'kalite', etiket: '8D: D0–D8' },
   '5-neden-balik-kilcigi': { kume: 'kalite', etiket: 'Balık Kılçığı & 5 Neden' },
   'toplanti-tutanagi-nasil-yazilir': { kume: 'ekip', etiket: 'Tutanak & Aksiyon Listesi' },
+  'duseyara-nasil-yapilir': { kume: 'excel', etiket: 'DÜŞEYARA & ÇAPRAZARA' },
+  'pivot-tablo-nasil-yapilir': { kume: 'excel', etiket: 'Özet Tablo (Pivot)' },
 };
 
 export interface RehberYazi {
