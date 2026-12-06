@@ -6,6 +6,7 @@ import { PROJECTS, CATEGORIES, projectName, projectPath, type Lang } from './pro
 import { YAYINDAKILER, DURUMLAR, DURUM_ETIKET, kumeOf } from './rota';
 import { KUMELER } from './kumeler';
 import { REHBER_KUMELERI, rehberYazilari } from './rehber';
+import { guidesEn } from './guides-en';
 import { NAV } from '../i18n/ui';
 
 export interface AraKaydi { g: 'proje' | 'rehber' | 'sayfa'; t: string; u: string; o: string; d: string; e: string }
@@ -39,6 +40,8 @@ export function araDizini(lang: Lang): AraKaydi[] {
         kayit.push({ g: 'rehber', t: y.title, u: y.url, o: `${y.etiket} · ${kisa(y.description)}`, d: 'rehber', e: `${y.dakika} dk` });
       }
     }
+  } else {
+    for (const y of guidesEn()) kayit.push({ g: 'rehber', t: y.title, u: y.url, o: `${y.topic} · ${kisa(y.description)}`, d: 'rehber', e: `${y.minutes} min` });
   }
 
   const sayfalar = tr

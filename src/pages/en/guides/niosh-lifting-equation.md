@@ -1,0 +1,125 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "How to use the NIOSH lifting equation: RWL and lifting index with a worked example"
+description: "The revised NIOSH lifting equation step by step: the six multipliers, recommended weight limit (RWL), lifting index (LI), how to read the result and which change lowers the risk most, with a warehouse example."
+updated: "2026-12-06"
+image: "/img/durus/og.jpg"
+topic: "NIOSH RWL & LI"
+group: "ergonomics"
+alt: "/tr/rehber/niosh-kaldirma-denklemi/"
+tool:
+  name: "Duruş – Ergonomics analysis"
+  cta: "Enter the measurements and get RWL, LI and the multiplier that hurts most; try a scenario before you change anything on the floor."
+  url: "https://durus.ysfdurak.com/en/"
+  project: "/en/projects/durus-ergonomi-analizi/"
+  shot: "/img/durus/analiz-en.webp"
+---
+
+**Short answer:** The revised NIOSH lifting equation calculates a **recommended weight limit (RWL)** for a two-handed lifting task. It starts from a load constant of 23 kg (51 lb) and reduces it with six multipliers that describe the conditions of the lift. The load actually lifted divided by the RWL is the **lifting index (LI)**. An LI of 1 or less is considered acceptable for most healthy workers; every value above 1 means increased risk of low back injury.
+
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/niosh/koli-tasiyan-calisan.webp" width="1200" height="800" alt="Warehouse worker carrying a carton along an aisle" loading="lazy" decoding="async" />
+  <figcaption>The same 12 kg carton can be acceptable or risky depending on where it is lifted from and how often. NIOSH scores the weight together with its conditions.</figcaption>
+</figure>
+
+> RWL = 23 kg × HM × VM × DM × AM × FM × CM
+>
+> LI = Load ÷ RWL
+
+## When to use it
+
+- Two-handed lifting and lowering in front of the body, done smoothly, with good footing.
+- When the question is not just "is 12 kg heavy?" but "is 12 kg heavy **in these conditions**?"
+
+It is not designed for one-handed lifts, lifting while seated, pushing and pulling, or carrying over a distance. For those, use the Liberty Mutual (Snook) tables or the German KIM methods.
+
+## The six multipliers
+
+Each multiplier is between 0 and 1. It equals 1 when the condition is ideal and gets smaller as the condition gets worse.
+
+<div class="table-wrap" role="region" aria-label="The six NIOSH multipliers" tabindex="0">
+
+| Multiplier | What is measured | Metric (cm) | Imperial (in) | Ideal |
+| --- | --- | --- | --- | --- |
+| HM · Horizontal | Distance from the midpoint between the ankles to the hands (H) | 25 ÷ H | 10 ÷ H | H ≤ 25 cm (10 in) |
+| VM · Vertical | Height of the hands above the floor (V) | 1 − 0.003 × \|V − 75\| | 1 − 0.0075 × \|V − 30\| | V = 75 cm (30 in), knuckle height |
+| DM · Distance | Vertical travel between origin and destination (D) | 0.82 + 4.5 ÷ D | 0.82 + 1.8 ÷ D | D ≤ 25 cm (10 in) |
+| AM · Asymmetry | Trunk twist angle (A, degrees) | 1 − 0.0032 × A | same | 0° |
+| FM · Frequency | Lifts per minute and total duration | NIOSH frequency table | same | Occasional, short duration |
+| CM · Coupling | Handles and shape of the object | Good 1.00 · Fair 0.95 (1.00 if V ≥ 75 cm) · Poor 0.90 | same | Crate with handles |
+
+</div>
+
+Limits: if H is over 63 cm (25 in), V over 175 cm (70 in) or A over 135°, the multiplier becomes 0. That means the task is outside the range the equation covers and should be redesigned.
+
+## Worked example: from a low pallet to a conveyor
+
+A worker picks a 12 kg carton without handles from a pallet 15 cm above the floor and places it on a conveyor 75 cm high. The carton is 40 cm in front of the ankles and the worker twists 30° to pick it up. Four lifts per minute, for one to two hours in total.
+
+<div class="table-wrap" role="region" aria-label="Multipliers for the example" tabindex="0">
+
+| Multiplier | Calculation | Value |
+| --- | --- | --- |
+| HM | 25 ÷ 40 | 0.63 |
+| VM | 1 − 0.003 × \|15 − 75\| | 0.82 |
+| DM | 0.82 + 4.5 ÷ 60 | 0.89 |
+| AM | 1 − 0.0032 × 30 | 0.90 |
+| FM | 4 lifts/min, 1–2 hours, V < 75 cm | 0.72 |
+| CM | Fair coupling, V < 75 cm | 0.95 |
+
+</div>
+
+> RWL = 23 × 0.63 × 0.82 × 0.89 × 0.90 × 0.72 × 0.95 ≈ **6.5 kg**
+>
+> LI = 12 ÷ 6.5 ≈ **1.84**
+
+In these conditions the recommended limit is 6.5 kg and the carton weighs almost twice that. **The risk is increased and the task should be improved.**
+
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/niosh/durus-niosh-sonuc-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-sonuc-en.webp" width="1151" height="945" alt="Duruş NIOSH result: lifting index 1.84, increased risk; HM 0.63, VM 0.82, DM 0.89, AM 0.90, FM 0.72, CM 0.95; RWL 6.52 kg" loading="lazy" decoding="async" /></a>
+  <figcaption>The example in Duruş: RWL 6.52 kg and LI 1.84, with every multiplier shown so you can see which condition costs the most.</figcaption>
+</figure>
+
+## How to read the lifting index
+
+<div class="table-wrap" role="region" aria-label="Lifting index interpretation" tabindex="0">
+
+| Lifting index | Interpretation |
+| --- | --- |
+| LI ≤ 1 | Acceptable for most healthy workers |
+| 1 < LI ≤ 2 | Increased risk; improvement recommended |
+| 2 < LI ≤ 3 | Increased risk; improvement needed |
+| LI > 3 | High risk; redesign the task |
+
+</div>
+
+NIOSH itself only states that the risk rises above LI 1. The bands above are a common practical reading used to set priorities.
+
+## Which multiplier to fix first
+
+The smallest multiplier is the condition that raises the risk most. In the example the lowest values are **HM (0.63)**, **FM (0.72)** and **VM (0.82)**. Putting the pallet on a lift table improves three of them at once:
+
+- The carton comes up to about knuckle height (72 cm) → VM 0.99
+- The worker can get closer (H = 30 cm) → HM 0.83
+- Origin and destination are at nearly the same height (D ≤ 25 cm) → DM 1.00
+- The twist disappears → AM 1.00
+
+> New RWL ≈ **13.0 kg**, LI = 12 ÷ 13.0 ≈ **0.92**
+
+One change brings the task under the limit. Switching to a crate with handles lowers LI further, to about 0.88.
+
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/niosh/durus-niosh-senaryo-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-senaryo-en.webp" width="1151" height="761" alt="Duruş scenario comparison: horizontal distance 40 to 30, hand height 15 to 72, vertical travel 60 to 25, twist 30 to 0; NIOSH lifting index 1.84 to 0.92" loading="lazy" decoding="async" /></a>
+  <figcaption>The lift-table scenario in Duruş: LI drops from 1.84 to 0.92. Several options can be compared side by side before anything is bought or moved.</figcaption>
+</figure>
+
+## Common mistakes
+
+- **Measuring at the destination.** Measurements are taken at the origin of the lift. If the placing is also demanding (for example a high shelf), assess the destination separately.
+- **Squeezing different lifts into one calculation.** If one person lifts different weights from different heights, assess each task and combine them with the composite lifting index (CLI).
+- **Reading LI as "the person cannot lift this".** LI is a risk indicator. Above 1, the chance of low back injury grows over time; it does not mean the lift is physically impossible.
+- **Forgetting the frequency table.** Many teams calculate a single lift and miss the frequency multiplier, which is often the second-largest penalty in warehouse work.
+
+## Doing the calculation in an app
+
+[Duruş](https://durus.ysfdurak.com/en/) calculates the NIOSH lifting equation and the composite index for mixed tasks, ranks the weakest multipliers with a suggested control for each, and lets you test scenarios before changing the workplace. Results export to Excel or PDF. The example in this guide was checked against Duruş.

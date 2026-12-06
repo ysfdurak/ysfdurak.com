@@ -4,6 +4,7 @@ title: "Hat dengeleme nedir? Yamazumi grafiği ve denge verimi (örnekli)"
 description: "Hat dengeleme adım adım: takt zamanı, en az istasyon sayısı, denge verimi ve Yamazumi grafiği. Darboğazı olan bir paketleme hattının yeniden dengelenmesi örneği."
 updated: "2026-11-16"
 image: "/img/video-zaman-etudu/og.jpg"
+alt: "/en/guides/yamazumi-line-balancing/"
 tool:
   name: "Video İş Etüdü"
   cta: "Adım sürelerini videodan ölçün, Yamazumi grafiğini görün ve işi takta göre otomatik dağıtın."

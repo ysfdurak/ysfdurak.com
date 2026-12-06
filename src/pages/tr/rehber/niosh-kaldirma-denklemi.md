@@ -4,6 +4,7 @@ title: "NIOSH kaldırma denklemi nasıl hesaplanır? RWL ve LI örneği"
 description: "Revize NIOSH kaldırma denklemi: önerilen ağırlık sınırı (RWL), kaldırma indeksi (LI), altı çarpan ve depo örneğiyle adım adım hesap."
 updated: "2026-11-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/niosh-lifting-equation/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "NIOSH kaldırma denklemini ölçüleri girerek hesaplayın; hangi çarpanın riski artırdığını görün."
