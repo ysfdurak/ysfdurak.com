@@ -90,3 +90,28 @@ Passkey: parola yok, cihazdaki anahtar; en güçlü, destek yeni
 **Ne işe yarar:** Hesap = kişisel veri (ad, e-posta, IP). Gerekenden fazlasını toplama, ne kadar süre tuttuğunu yaz, silme isteğini karşıla, kimin görebildiğini sınırla.
 **Senin projelerinde:** İvme'de anonim önerenin adı yalnız İK ve önerenin kendisine görünüyor (ödül ödemesi için); ziyaretçi demoları gece siliniyor.
 **Anahtar:** en az veri, saklama süresi, silme hakkı, erişim sınırı
+
+## Derinlemesine
+
+### JWT ve sunucu oturumu
+**Ne işe yarar:** İki oturum biçimi var. **Sunucu oturumu:** tarayıcıda yalnız rastgele bir kimlik, ayrıntı sunucuda (veritabanı ya da bellek); çıkış ve iptal anında etkili. **JWT (JSON Web Token):** kullanıcı bilgisi imzalı bir metin olarak istemcide taşınır; sunucu her istekte veritabanına bakmadan imzayı doğrular, ama süresi dolmadan iptal etmek zordur.
+**Karşılaştırma:** Sunucu oturumu: anında iptal; her istekte sorgu; tek uygulama ve web
+JWT: sorgusuz doğrulama; iptal zor, kısa ömür ve yenileme belirteci gerekir; servisler arası ve API
+**Dikkat:** JWT şifreli değil, yalnız imzalıdır: içi herkes tarafından okunur. İçine gizli bilgi konmaz; localStorage'da tutulursa XSS ile çalınabilir.
+**Anahtar:** sunucu oturumu anında iptal, JWT imzalı ama okunur, kısa ömür
+
+### Passkey: parolasız giriş
+**Ne işe yarar:** Passkey cihazda üretilen bir anahtar çiftidir: gizli anahtar telefonda ya da parola yöneticisinde kalır, siteye yalnız açık anahtar verilir. Girişte cihaz parmak izi ya da yüz tanımayla onaylar. Sitede çalınacak parola yoktur ve sahte siteye (phishing) çalışmaz, çünkü anahtar alan adına bağlıdır.
+**Anahtar:** anahtar çifti, cihazda gizli, phishing'e dayanıklı, WebAuthn
+
+### Denetim kaydı (audit log)
+**Ne işe yarar:** Kim, ne zaman, neyi, hangi değerden hangi değere değiştirdi? Yetki gerektiren her işlem ayrı ve yalnız eklenebilen bir tabloya yazılır. Hem kötüye kullanımı ortaya çıkarır hem de "bunu kim sildi?" sorusunu cevaplar. Kurum kurulumlarında BT ilk sorulardan biri olarak bunu ister.
+**Nasıl:**
+```sql
+CREATE TABLE denetim (
+  id INTEGER PRIMARY KEY, zaman TEXT NOT NULL, kullanici TEXT NOT NULL,
+  islem TEXT NOT NULL, kayit TEXT, eski TEXT, yeni TEXT, ip TEXT
+);
+```
+**Dikkat:** Denetim kaydına parola, belirteç ya da gereksiz kişisel veri yazılmaz; saklama süresi belirlenir.
+**Anahtar:** kim ne zaman ne, yalnız ekleme, kurum ister, saklama süresi

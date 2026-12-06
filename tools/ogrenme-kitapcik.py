@@ -31,6 +31,7 @@ GRUPLAR = {
     "kitapcik-proje-ivme.json": ("İvme proje dosyası", "pi", ["projeler/ivme"]),
     "kitapcik-proje-measure-sieve.json": ("Measure Sieve proje dosyası", "pm", ["projeler/measure-sieve"]),
 }
+ORTAK_EN_AZ = 14
 ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl": "nasil", "Alternatifler": "alternatif",
         "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar",
         # hata defteri alanları
@@ -88,6 +89,14 @@ def banka(dosya, ad, onek, kitapciklar):
         if okunan is None:
             continue
         baslik, giris, bolumler = okunan
+        # Derinlik koruması (hata defteri: "Ortak kitapçıklar yüzeysel kaldı"): ortak konu
+        # kitapçıkları sıfırdan başlar ve en az ORTAK_EN_AZ madde taşır.
+        if not kad.startswith("projeler/") and kad != "hata-defteri":
+            madde = sum(len(b_["konular"]) for b_ in bolumler)
+            if not bolumler or not bolumler[0]["ad"].startswith("Sıfırdan"):
+                raise SystemExit(f"{kad}: ortak kitapçık '## Sıfırdan: …' bölümüyle başlamalı (A'dan Z'ye konu anlatımı)")
+            if madde < ORTAK_EN_AZ:
+                raise SystemExit(f"{kad}: ortak kitapçıkta {madde} madde var, en az {ORTAK_EN_AZ} olmalı; konuyu genişlet")
         kisa = re.sub(r" (kitapçığı|el kitabı)$", "", baslik)
         uid = kad.replace("/", "-")
         uniteler.append({"id": uid, "ad": kisa, "giris": giris})
