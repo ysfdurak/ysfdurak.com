@@ -4,7 +4,38 @@ Cloudflare iki iş yapıyor: **alan adının önünde duran kalkan ve hızlandı
 
 Panel iki düzeyde: **hesap düzeyi** (Workers & Pages, D1, R2, API anahtarları, Zero Trust) ve **alan adı düzeyi** (ysfdurak.com'u seçince açılan DNS, SSL/TLS, Security, Caching, Rules). Cloudflare menü adlarını ve yerlerini sık değiştiriyor (2025-2026'da gezinme birkaç kez yenilendi). Bir menüyü bulamazsan paneldeki aramaya ürünün adını yaz (ör. "DNS", "D1", "API Tokens").
 
-Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanır: `sunucu/README.md`, `docs/NASIL-CALISIR.md`, `docs/IZLEME.md`, `docs/GUVENLIK_TEMELI.md`, `docs/KURUMA_HAZIR.md`.
+Bu el kitabı Aralık 2026 panosundaki bütün menüleri anlatır: kullandıklarımızı ayrıntılı, kullanmadıklarımızı ne işe yaradığı ve ne zaman gerekeceğiyle. Menü yolları Cloudflare'in kendi belge sitesindeki gezinme listesinden alındı. Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanır: `sunucu/README.md`, `docs/NASIL-CALISIR.md`, `docs/IZLEME.md`, `docs/GUVENLIK_TEMELI.md`, `docs/KURUMA_HAZIR.md`.
+
+
+## Panonun haritası
+
+### Hesap düzeyi ve alan adı düzeyi
+**Nerede:** dash.cloudflare.com → hesap seçilir (hesap menüleri) → bir alan adı seçilir (alan adı menüleri)
+**Ne işe yarar:** Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor.
+**Nasıl:** Klavye kısayolları: `?` hepsini gösterir; `g z` alan adı özeti, `g w` Workers & Pages, `g b` faturalar, `g o` hesap özeti, `s z` alan adı değiştir.
+**Ağaç:** Cloudflare panosu
+- Hesap düzeyi
+  - Account home (alan adları listesi)
+  - Analytics & logs (Log Explorer, Web analytics, Logpush)
+  - Compute & AI (Workers & Pages, Durable Objects, Queues, Workflows, Workers AI, AI Gateway, Email Service: aşağıdaki E-posta gönderimi)
+  - Storage & databases (R2, D1, KV, Hyperdrive, Vectorize, Secrets Store)
+  - Media (Stream, Images, Realtime)
+  - Application security (Security insights, WAF, Turnstile)
+  - Networking (Tunnels, WAN, DNS Firewall)
+  - Zero Trust (Access, Gateway, cihazlar)
+  - Delivery & performance (Zaraz: web etiket yönetimi)
+  - Domain registration (kaydet, taşı, yönet)
+  - Manage account (üyeler, faturalar, API anahtarları, denetim kaydı, bildirimler)
+- Alan adı düzeyi (ysfdurak.com)
+  - Overview, Analytics & logs
+  - DNS (Records, Analytics, Settings)
+  - Email (Email Routing, DMARC Management)
+  - SSL/TLS (Overview, Edge Certificates, Client Certificates, Origin Server, Custom Hostnames)
+  - Security (Overview, Analytics, Web assets, Security rules, Settings)
+  - Speed, Caching, Rules, Traffic, Network
+  - Scrape Shield, AI Crawl Control, Workers Routes
+**Dikkat:** Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi). Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.
+**Anahtar:** hesap düzeyi, alan adı düzeyi, kısayol ?, menüler değişir
 
 ## Alan adı ve DNS
 
@@ -215,3 +246,167 @@ Global API Key: hesabın her şeyine erişir; sızarsa her şey gider; kullanma
 - d1 execute / d1 export (veritabanı)
 - r2 object put / get (nesne depolama)
 **Anahtar:** dev, deploy, secret put, d1 execute, tail
+
+## Alan adı: Overview ve Analytics
+
+### Overview: Under Attack, Development Mode, hızlı işlemler
+**Nerede:** ysfdurak.com → Overview
+**Ne işe yarar:** Sitenin özeti: etkin mi, ad sunucuları, son 24 saat trafik. Hızlı işlemler: **Under Attack Mode** (her ziyaretçiye birkaç saniyelik tarayıcı denetimi; saldırı sırasında açılır), **Development Mode** (3 saat önbelleği atlar; değişikliği hemen görmek için), **Purge cache**.
+**Ne zaman:** Site yoğun saldırı alıyorsa Under Attack geçici açılır; iş bitince kapatılır (gerçek kullanıcıyı da yavaşlatır, API ve MCP istemcilerini bozabilir).
+**Anahtar:** Under Attack geçici, Development Mode 3 saat, Purge
+
+### Analytics & logs (alan adı)
+**Nerede:** ysfdurak.com → Analytics & logs → HTTP Traffic, Web analytics, Security, Performance, Workers, Logpush, Instant Logs
+**Ne işe yarar:** HTTP Traffic: istek sayısı, ülke, durum kodu, önbellekten karşılanan oran. Web analytics: çerezsiz ziyaretçi ölçümü (sayfa görüntüleme, Core Web Vitals). Security: engellenen ve meydan okunan istekler. Instant Logs: canlı istek akışı (ücretli planlarda). Logpush: kayıtları R2 ya da başka depoya sürekli gönderir.
+**Alternatifler:** Kendi ölçüm servisi (ekran ve işlem adlarıyla huni); Cloudflare yalnız istek düzeyini görür, uygulamanın içini görmez.
+**Senin projelerinde:** Ürün ölçümü ortak ölçüm servisinde (`olcum.ysfdurak.com`); Cloudflare analizleri trafik ve saldırı için.
+**Anahtar:** HTTP Traffic, çerezsiz Web analytics, Instant Logs, Logpush
+
+## Alan adı: DNS ve Email ayrıntıları
+
+### DNS Settings: DNSSEC ve CNAME düzleştirme
+**Nerede:** ysfdurak.com → DNS → Settings
+**Ne işe yarar:** DNSSEC DNS cevaplarını imzalar; araya giren biri sahte IP veremez (alan adı kayıt firmasına DS kaydı eklenir; alan adı Cloudflare'den alındıysa tek tık). CNAME düzleştirme kök alan adında (`ysfdurak.com`) CNAME kullanmayı mümkün kılar. DNS → Analytics hangi kayda ne kadar sorgu geldiğini gösterir.
+**Dikkat:** Alan adını başka kayıt firmasına taşırken önce DNSSEC kapatılır, yoksa site erişilemez olabilir.
+**Anahtar:** DNSSEC imza, DS kaydı, CNAME düzleştirme, taşımadan önce kapat
+
+### Email Routing: alan adına e-posta adresi
+**Nerede:** ysfdurak.com → Email → Email Routing
+**Ne işe yarar:** `iletisim@ysfdurak.com` gibi adreslere gelen postayı kişisel kutuna (Gmail) yönlendirir; posta sunucusu gerekmez. Cloudflare MX ve SPF kayıtlarını kendisi ekler. Bir Worker'a da yönlendirilebilir (gelen postayı kodla işlemek).
+**Alternatifler:** Google Workspace ya da Microsoft 365: gönderme ve tam posta kutusu, ücretli. Routing yalnız alır ve iletir.
+**Anahtar:** alma ve iletme, MX otomatik, Worker'a posta
+
+### DMARC Management
+**Nerede:** ysfdurak.com → Email → DMARC Management
+**Ne işe yarar:** Alan adın adına kimlerin e-posta gönderdiğini raporlardan gösterir; sahte gönderimleri (phishing) görmeni ve DMARC politikasını `none` → `quarantine` → `reject` diye sıkılaştırmanı sağlar.
+**Akış:** SPF: hangi sunucular gönderebilir → DKIM: e-posta imzalı mı → DMARC: ikisi tutmazsa ne yapılsın (none, quarantine, reject) ve rapor nereye → DMARC Management raporları okur
+**Anahtar:** SPF, DKIM, DMARC politikası, sahte gönderim
+
+## Alan adı: SSL/TLS, Security ve hız
+
+### Client Certificates ve Custom Hostnames
+**Nerede:** ysfdurak.com → SSL/TLS → Client Certificates, Custom Hostnames, Staging Certificates
+**Ne işe yarar:** Client Certificates (mTLS): yalnız sertifikası olan cihaz ya da programın bağlanmasına izin verir (makineler arası API). Custom Hostnames (Cloudflare for SaaS): müşterilerin kendi alan adını senin uygulamana bağlaması (`oneri.kurum.com` → İvme). Staging: yeni sertifikayı canlıya almadan denemek.
+**Ne zaman:** İvme'yi çok kurumlu SaaS olarak satsaydın Custom Hostnames, kurum içi makineler arası bağlantıda mTLS.
+**Anahtar:** mTLS, Custom Hostnames SaaS, Staging
+
+### Security Overview, Analytics ve Web assets
+**Nerede:** ysfdurak.com → Security → Overview, Analytics, Web assets
+**Ne işe yarar:** Overview önerileri ve yanlış ayarları tek yerde toplar ("şu kural açık değil"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.
+**Anahtar:** öneriler, örnek kayıttan kural, uç keşfi
+
+### Security rules: özel kurallar, hız sınırı, yönetilen kurallar
+**Nerede:** ysfdurak.com → Security → Security rules
+**Ne işe yarar:** Custom rules: kendi koşulun (yol, ülke, bot puanı) → engelle, meydan oku, atla. Rate limiting rules: bir adrese dakikada en çok N istek. Managed rules: Cloudflare'in hazır saldırı kuralları (SQL enjeksiyonu, XSS, bilinen açıklar; ücretsiz planda temel set). IP Access rules ve Lists: IP ya da ülke listesi.
+**Karşılaştırma:** Custom rule: kendi koşulun; senin kuralın, senin sorumluluğun
+Rate limiting: aynı kaynaktan çok istek; giriş ve API uçlarında
+Managed rules: bilinen saldırı kalıpları; Cloudflare günceller
+IP Access ve Lists: belli IP, ağ ya da ülke; en basit
+**Senin projelerinde:** Uygulamanın kendi hız sınırı da var; Cloudflare'deki kural ilk kapı, uygulamadaki son kapı.
+**Anahtar:** custom rule, rate limiting, managed rules, IP listesi
+
+### Security Settings: bot, DDoS, güvenlik düzeyi
+**Nerede:** ysfdurak.com → Security → Settings
+**Ne işe yarar:** Tehdit türüne göre ayarlar: Bot fight mode ve AI botlarını engelleme, DDoS koruması (her planda açık, hassasiyet ayarı), meydan okuma geçerlilik süresi (Challenge Passage), tarayıcı bütünlük denetimi.
+**Dikkat:** Bot fight mode, kendi programlarının (izleme betiği, MCP istemcisi) isteklerini de engelleyebilir; sorun olursa o yol için atlama kuralı yazılır.
+**Anahtar:** bot fight, DDoS her planda, Challenge Passage, atlama kuralı
+
+### Speed: Observatory ve ayarlar
+**Nerede:** ysfdurak.com → Speed → Observatory, Real user monitoring, Synthetic monitoring, Settings
+**Ne işe yarar:** Observatory sayfayı Lighthouse ile test eder ve önerir. Real user monitoring gerçek ziyaretçilerin açılış sürelerini gösterir. Settings: Brotli sıkıştırma, Early Hints, HTTP/3, görüntü iyileştirme (Polish, ücretli), Rocket Loader (betikleri ertelemek; bazı uygulamaları bozar).
+**Senin projelerinde:** İstemci performansı ölçümü GitHub Actions'ta Lighthouse ile yapılıyor (`istemci-performans.yml`).
+**Dikkat:** Rocket Loader ve otomatik betik değişiklikleri sıkı CSP ile çatışabilir; açmadan önce dene.
+**Anahtar:** Observatory Lighthouse, RUM, Brotli Early Hints, Rocket Loader dikkat
+
+### Caching: Cache Rules, Tiered Cache, Cache Reserve
+**Nerede:** ysfdurak.com → Caching → Overview, Configuration, Cache Rules, Tiered Cache, Cache Reserve
+**Ne işe yarar:** Cache Rules hangi adresin ne kadar süre önbellekte kalacağını belirler (ör. `/img/*` 30 gün, `/api/*` hiç). Tiered Cache: veri merkezleri önce birbirine sorar, sunucuna daha az istek gelir. Cache Reserve: önbelleği R2'de kalıcı tutar (ücretli).
+**Akış:** İstek gelir → Cache Rules: bu adres önbelleğe alınır mı → kenar önbellekte var mı (HIT) → yoksa üst katman veri merkezi (Tiered) → yoksa sunucuya git (MISS) → cevabı sakla
+**Anahtar:** Cache Rules, HIT MISS, Tiered Cache, Cache Reserve
+
+### Rules: yönlendirme, dönüştürme, köken ve yapılandırma kuralları
+**Nerede:** ysfdurak.com → Rules → Overview (yeni kural), Snippets, Cloud Connector, Trace, Page Rules, Settings
+**Ne işe yarar:** Redirect rules: adres yönlendirme. Transform rules: istek ya da cevap başlığını, adresi değiştirme (ör. güvenlik başlığı ekleme). Origin rules: isteği başka sunucuya ya da porta gönderme. Configuration rules: belli yolda ayar değiştirme (ör. `/api` için bot korumasını kapatma). Snippets: küçük JavaScript ile istek ve cevabı değiştirme. Trace: bir isteğin hangi kurallardan geçtiğini gösterir. Page Rules eski yöntem; yeni işte kullanılmaz.
+**Senin projelerinde:** Workers projelerinde başlıklar ve yönlendirmeler kodda ya da `_redirects`'te; kural yerine kodda olunca depoda görünür ve sürümlenir.
+**Anahtar:** Redirect, Transform, Origin, Configuration, Trace, Page Rules eski
+
+### Traffic ve Network
+**Nerede:** ysfdurak.com → Traffic (Argo, Load Balancing, Health Checks, Waiting Room); → Network
+**Ne işe yarar:** Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC.
+**Ne zaman:** Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Health Checks kesinti izlemenin ikinci yolu olabilir.
+**Dikkat:** 100 MB yükleme sınırı büyük dosya kabul eden projelerde (video) Cloudflare'den geçen yüklemeyi keser.
+**Anahtar:** Load Balancing, Health Checks, Waiting Room, 100 MB sınır, WebSockets
+
+### Scrape Shield, AI Crawl Control, Workers Routes
+**Nerede:** ysfdurak.com → Scrape Shield; AI Crawl Control; Workers Routes
+**Ne işe yarar:** Scrape Shield: e-posta gizleme (ayrıntısı yukarıda) ve Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.
+**Anahtar:** Hotlink Protection, AI tarayıcıları, robots.txt, route kalıbı
+
+## Hesap: Compute & AI ve depolama
+
+### Compute & AI: Workers dışındaki işlem ürünleri
+**Nerede:** Hesap → Compute & AI → Durable Objects, Queues, Workflows, Containers, Browser Rendering, Workers for Platforms, Observability
+**Ne işe yarar:** Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Rendering: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması.
+**Ne zaman:** İvme'nin giden kutusu Queues ile, uzun rapor üretimi Workflows ile yapılabilirdi; Emanet'in Python modeli Containers ile Cloudflare'e taşınabilir (VPS yerine).
+**Anahtar:** Durable Objects durum, Queues kuyruk, Workflows uzun iş, Containers Python
+
+### Workers AI, AI Gateway, AI Search
+**Nerede:** Hesap → Compute & AI → Workers AI, AI Gateway, AI Search, Vectorize (Storage altında)
+**Ne işe yarar:** Workers AI: açık modelleri (metin, gömme, görüntü, ses) Cloudflare'de çalıştırır, istek başına ödenir. AI Gateway: herhangi bir yapay zekâ API'sine (Anthropic, OpenAI) giden istekleri tek kapıdan geçirir: kayıt, önbellek, hız sınırı, maliyet görünümü. AI Search: belgelerinden hazır RAG (arama + cevap). Vectorize: gömme vektörleri için veritabanı.
+**Ne zaman:** İvme'nin benzer öneri aramasına gömme modeli eklenecekse Workers AI + Vectorize; Diyalog'un Anthropic çağrılarını izlemek ve tavan koymak için AI Gateway.
+**Anahtar:** Workers AI açık model, AI Gateway tek kapı, AI Search RAG, Vectorize
+
+### Storage & databases: KV, Hyperdrive, Pipelines, Secrets Store
+**Nerede:** Hesap → Storage & databases
+**Ne işe yarar:** Workers KV: anahtar-değer deposu, okuması çok hızlı, yazması dünyaya birkaç saniyede yayılır (ayar, oturum dışı önbellek). Hyperdrive: Worker'dan kendi PostgreSQL'ine hızlı ve havuzlu bağlantı. Analytics Engine: Worker'dan yüksek hacimli ölçüm yazma. Pipelines: olay akışını toplayıp R2'ye yazma. Secrets Store: gizli değerleri hesap düzeyinde tek yerde tutup birden çok Worker'a verme.
+**Karşılaştırma:** D1: SQL tablo ve sorgu; ilişkili veri; İvme
+KV: anahtar-değer; çok okunan az yazılan; ayar
+R2: dosya ve nesne; yedek, görsel, ek
+Durable Objects: tek nesnede güçlü tutarlılık; canlı ortak durum
+Hyperdrive: dış PostgreSQL; var olan veritabanına bağlanmak
+**Anahtar:** KV hızlı okuma, Hyperdrive PostgreSQL, Secrets Store, hangi depo
+
+### Media: Stream, Images, Realtime
+**Nerede:** Hesap → Media
+**Ne işe yarar:** Stream: video yükle, otomatik farklı çözünürlüklere çevir, oynatıcıyla yayınla. Images: görselleri depolayıp boyut ve biçim dönüştürerek sun (WebP, küçük resim). Realtime: görüntülü görüşme ve ses (WebRTC) altyapısı.
+**Ne zaman:** Tanıtım videolarını sitede kendin barındırmak yerine Stream; çok sayıda ekran görüntüsü olan sayfada Images ile otomatik boyutlandırma.
+**Anahtar:** Stream video, Images dönüştürme, Realtime WebRTC
+
+## Hesap: güvenlik, ağ, alan adı kaydı, yönetim
+
+### Application security (hesap düzeyi)
+**Nerede:** Hesap → Application security → Security insights, WAF, Investigate, Brand protection, Turnstile
+**Ne işe yarar:** Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Hesap düzeyi WAF bir kuralı birçok alan adına uygular. Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Brand protection markana benzeyen sahte alan adlarını bulur.
+**Anahtar:** Security insights tarama, hesap WAF, Investigate, Brand protection
+
+### Networking ve Cloudflare Tunnel
+**Nerede:** Hesap → Networking; Zero Trust → Networks → Tunnels
+**Ne işe yarar:** Cloudflare Tunnel: sunucuda çalışan küçük bir program (`cloudflared`) Cloudflare'e dışa doğru bağlantı açar; sunucunun hiçbir portu internete açılmadan site yayınlanır. Networking altındaki WAN, ağ güvenlik duvarı ve DNS Firewall kurum ağları içindir.
+**Alternatifler:** Senin kurulumun: 80/443 açık ama yalnız Cloudflare IP'lerine izinli (`cloudflare-kaynak.sh`). Tunnel ile hiç port açmadan aynı iş yapılabilirdi; ev ya da kurum ağındaki bir sunucuyu yayınlamanın en kolay yolu.
+**Anahtar:** cloudflared, port açmadan, dışa doğru bağlantı, kurum ağı
+
+### Zero Trust: Access, Gateway, cihazlar
+**Nerede:** Hesap → Zero Trust (ana gezinmeyle birleşti)
+**Ne işe yarar:** Access: uygulamanın önüne giriş kapısı (yukarıda). Gateway: kurum çalışanlarının internet trafiğini süzme (zararlı site engelleme, DNS süzgeci). WARP istemcisi ve cihazlar: çalışan bilgisayarlarını Cloudflare ağına bağlar, VPN'in yerini alır. 50 kullanıcıya kadar ücretsiz.
+**Ne zaman:** Bir kurum İvme'yi internete açmadan kullanmak isterse: Tunnel + Access (yalnız kurum e-postasıyla giriş).
+**Anahtar:** Access kapı, Gateway süzgeç, WARP VPN yerine, 50 kullanıcı ücretsiz
+
+### Domain registration: alan adı kaydı ve taşıma
+**Nerede:** Hesap → Domain registration → Register domains, Transfer domains, Manage domains
+**Ne işe yarar:** Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur.
+**Senin projelerinde:** ysfdurak.com Cloudflare'de; otomatik yenileme açık olmalı, kart süresi dolarsa alan adı ve bütün projeler düşer.
+**Dikkat:** Taşıma için eski firmada kilit açılır ve yetki kodu alınır; son 60 günde kaydedilen ya da taşınan alan adı tekrar taşınamaz.
+**Anahtar:** maliyet fiyatı, otomatik yenileme, yetki kodu, 60 gün
+
+### Manage account: üyeler, denetim kaydı, bildirimler
+**Nerede:** Hesap → Manage account → Members, Billing, Account API tokens, Audit logs, Notifications, Configurations
+**Ne işe yarar:** Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Notifications: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Configurations → Lists: kurallarda kullanılan IP ve adres listeleri.
+**Ne zaman:** Bir ajansa ya da kuruma erişim verirken Members'ta en dar rol; bir ayar "kendiliğinden" değiştiyse önce Audit logs.
+**Senaryo:** Site bir sabah açılmıyor; DNS kaydı değişmiş görünüyor. Nereye bakarsın? → Manage account → Audit logs: kayıt kim tarafından, ne zaman, hangi anahtarla değişti. API anahtarıyla değiştiyse o anahtarı iptal et, kaydı düzelt, Notifications'ta DNS değişikliği bildirimi kur.
+**Anahtar:** Members rol, Audit logs, Notifications, Account API tokens
+
+### Profil: kimlik doğrulama ve tercihler
+**Nerede:** Sağ üst kullanıcı simgesi → Profile → Preferences, Authentication, API Tokens, Sessions
+**Ne işe yarar:** Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Sessions: açık oturumlar, uzaktan kapatma. Preferences: dil, saat dilimi, e-posta tercihleri. API Tokens: kişisel anahtarlar (yukarıda).
+**Dikkat:** Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.
+**Anahtar:** 2FA, kurtarma kodu, Sessions, hesap = her şey
