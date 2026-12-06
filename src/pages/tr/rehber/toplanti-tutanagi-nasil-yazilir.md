@@ -52,7 +52,7 @@ Bir aksiyon, toplantıya katılmamış biri okuduğunda bile **ne yapılacağı,
 | Zayıf | Neden zayıf? | Güçlü |
 | --- | --- | --- |
 | Sayım farkları takip edilecek | Fiil yok, sahip yok, tarih yok | C koridorunda farklı çıkan 12 lokasyonu yeniden say ve sonucu raporla · Can Öz · 12 Aralık |
-| Rampa kapısı – bakım | Ne yapılacağı belli değil | Rampa 3 kapısının tamiri için servis tarihini kesinleştir · Murat Demir · 9 Aralık |
+| Rampa kapısı – bakım | Ne yapılacağı belli değil | Rampa 3 kapısının tamiri için servis tarihini kesinleştir · Mert Aras · 9 Aralık |
 | Geç yüklemeler incelenecek · Selin ve Murat | İki sahip, kimse sahip değil | B vardiyası geç yükleme nedenlerini sipariş bazında listele · Selin Aydın · 10 Aralık |
 | Müşteri hizmetleri bilgilendirilecek · en kısa sürede | "En kısa sürede" bir tarih değil | 16:00 sonrası sipariş kuralını müşteri hizmetlerine yazılı bildir · Deniz Yılmaz · 8 Aralık |
 
@@ -65,7 +65,7 @@ Dört kural yeter:
 
 ## Sayfada dene: tutanak ve aksiyon listesi
 
-Aşağıdaki araçla tutanağını doldurabilirsin. Aksiyon eklerken sahibi birden çok kişi görünen, termini olmayan ya da çok kısa yazılmış satırları araç işaretler. Hazır olunca tutanağı **yazdırabilir ya da PDF olarak kaydedebilir**, e-posta metnini panoya kopyalayabilir ya da aksiyonları Excel'e (CSV) indirebilirsin. Elle doldurmak istersen **boş şablonu yazdır** düğmesi kâğıt şablonu çıkarır. Örneği yükleyerek de nasıl göründüğüne bakabilirsin.
+Aşağıdaki araçla tutanağını doldurabilirsin. Aksiyon eklerken sahibi birden çok kişi görünen, termini olmayan ya da çok kısa yazılmış satırları araç işaretler. Hazır olunca tutanağı **yazdırabilir ya da PDF olarak kaydedebilir**, e-posta metnini panoya kopyalayabilir ya da aksiyonları Excel'e (CSV) indirebilirsin. Elle doldurmak istersen **boş şablonu yazdır** düğmesi kâğıt şablonu çıkarır. Örneği yükleyerek de nasıl göründüğüne bakabilirsin. **Pusula'ya aktar** bağlantısı aksiyonları Pusula'nın tarayıcıda çalışan demosunda açar: sorumluyu eşleştirip hangilerinin iş olacağını orada seçersin. Aksiyonlar adresin # kısmıyla gider; bu kısım hiçbir sunucuya gönderilmez.
 
 <div class="ka" data-arac="tutanak"></div>
 
@@ -75,7 +75,7 @@ Aşağıdaki araçla tutanağını doldurabilirsin. Aksiyon eklerken sahibi bird
 
 **Toplantı:** Haftalık depo operasyon toplantısı · Pazartesi 09:00–09:30 · Sevkiyat ofisi<br>
 **Yöneten:** Deniz Yılmaz (depo müdürü) · **Yazan:** Ece Kaya<br>
-**Katılanlar:** Murat Demir (A vardiya), Selin Aydın (B vardiya), Can Öz (stok kontrol) · **Katılmayan:** Burak Şen (izinli)
+**Katılanlar:** Mert Aras (A vardiya), Selin Aydın (B vardiya), Can Öz (stok kontrol) · **Katılmayan:** Burak Şen (izinli)
 
 **Önceki aksiyonlar:** 4 aksiyonun 3'ü kapandı. Rampa 3 kapısının tamiri servis beklediği için gecikti; termin revize edildi.
 
@@ -88,7 +88,7 @@ Aşağıdaki araçla tutanağını doldurabilirsin. Aksiyon eklerken sahibi bird
 
 | No | İş | Sorumlu | Termin |
 | --- | --- | --- | --- |
-| 1 | Rampa 3 kapısının tamiri için servis tarihini kesinleştir | Murat Demir | Çarşamba |
+| 1 | Rampa 3 kapısının tamiri için servis tarihini kesinleştir | Mert Aras | Çarşamba |
 | 2 | B vardiyası geç yükleme nedenlerini (3 gün) sipariş bazında listele | Selin Aydın | Perşembe |
 | 3 | C koridorunda farklı çıkan 12 lokasyonu yeniden say ve sonucu raporla | Can Öz | Cuma |
 | 4 | 16:00 sonrası sipariş kuralını müşteri hizmetlerine yazılı bildir | Deniz Yılmaz | Salı |
