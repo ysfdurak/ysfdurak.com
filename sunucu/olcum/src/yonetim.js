@@ -17,8 +17,11 @@ td,th{padding:8px 10px;border-top:1px solid #eef0ea;text-align:left;vertical-ali
 const sayfa = (baslik, govde) => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${kac(baslik)} · Ölçüm</title><style>${STIL}</style></head><body><main>${govde}</main></body></html>`;
 
+/** Dönemler: bugün dahil son N takvim günü. Kısa dönemler yeni yayının etkisini hemen görmek için (Aralık 2026). */
+export const DONEMLER = [1, 3, 5, 7, 30, 90, 180];
+export const donemAdi = (g) => (g === 1 ? 'Bugün' : `${g} gün`);
 const donemSec = (yol, gun) =>
-  `<p class="donem alt">Dönem: ${[7, 30, 90, 180].map((g) => `<a href="${yol}?gun=${g}"${g === gun ? ' class="secili"' : ''}>${g} gün</a>`).join('')}</p>`;
+  `<p class="donem alt">Dönem: ${DONEMLER.map((g) => `<a href="${yol}?gun=${g}"${g === gun ? ' class="secili"' : ''}>${donemAdi(g)}</a>`).join('')}</p>`;
 
 const kart = (deger, metin) => `<div class="kart"><b>${kac(deger)}</b><span>${kac(metin)}</span></div>`;
 
@@ -30,7 +33,13 @@ export function sureYaz(sn) {
   return kalan ? `${dk} dk ${kalan} sn` : `${dk} dk`;
 }
 
-export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [] } = {}) {
+const tarihYaz = (iso) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+const botNotu = (b) =>
+  b && b.oturum
+    ? `<p class="alt">Bot temizliği (${kac(tarihYaz(b.tarih))}): etkileşimsiz ${b.oturum.toLocaleString('tr-TR')} oturum (${b.olay.toLocaleString('tr-TR')} olay) sayımdan çıkarıldı ve ayrı tabloda saklanıyor. Bu tarihten önceki sayılar artık yeni kuralla aynı (yalnız gerçek etkileşimli ziyaret).</p>`
+    : '';
+
+export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], botTemizligi = null } = {}) {
   const satirlar = Object.entries(projeler)
     .filter(([k]) => !k.startsWith('_'))
     .map(([k, a]) => {
@@ -44,7 +53,7 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [] }
     .join('');
   return sayfa(
     'Projeler',
-    `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}
+    `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}${botNotu(botTemizligi)}
 <div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag">Ort. oturum (dk)</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th></tr>${satirlar}</table></div>
 <p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>
 ${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
@@ -150,7 +159,7 @@ function kurulumBolumu(projeler, kurulumlar, surumler, gun) {
     : '<tr><td colspan="5" class="alt">Bu dönemde sürüm kontrolü yok (varsayılan kapalıdır; açan kurumlar sayılır).</td></tr>';
   return `<h2>Kurum kurulumları</h2>
 <div class="tablo-kaydir"><table><tr><th>Kurum</th><th>Proje ve sürüm</th><th>İletişim</th><th>Bildirim (ilk · son)</th></tr>${k}</table></div>
-<h2>Sürüm kontrolleri · son ${gun} gün</h2>
+<h2>Sürüm kontrolleri · ${gun === 1 ? 'bugün' : `son ${gun} gün`}</h2>
 <div class="tablo-kaydir"><table><tr><th>Proje</th><th>Kurulu sürüm</th><th class="sag">Soru</th><th class="sag">Gün</th><th>Son</th></tr>${s}</table></div>
 <p class="alt">Sürüm kontrolünde yalnız gün, proje ve sürüm sayılır; IP ya da kurulum kimliği tutulmaz. "Gün" sütunu o sürümden en az bir kurulumun sorduğu gün sayısıdır. <a href="/yonetim/kurulumlar.json">JSON</a></p>`;
 }

@@ -3,9 +3,16 @@
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { kurulumTablolari, surumSayimTemizle } from './kurulum.js';
 
+const sayi = (v) => Number(v ?? 0);
 export const AD = /^[a-z0-9_:-]{1,48}$/;
 const TZ = 'Europe/Istanbul';
 const gunSql = (kolon) => `to_char(${kolon} AT TIME ZONE '${TZ}', 'YYYY-MM-DD')`;
+/**
+ * Dönemin başı: bugün dahil son `gun` takvim gününün ilk anı (Türkiye saati). gun=1 → bugün 00:00, gun=7 → 6 gün önce 00:00.
+ * Neden kayan 24 saat değil: günlük çubuk grafiği takvim günüyle çizilir; "son 7 gün" kayan olsaydı 8 günü kısmen kapsardı
+ * ve "bugün" dün akşamki ziyaretleri de sayardı. `n`: gün sayısının SQL parametre numarası.
+ */
+export const donemBasi = (n) => `((date_trunc('day', now() AT TIME ZONE '${TZ}') - ((\$${n}::int - 1) || ' days')::interval) AT TIME ZONE '${TZ}')`;
 
 export async function kur(db) {
   const sema = `
@@ -42,6 +49,7 @@ export async function kur(db) {
   // Komutlar tek tek çalıştırılır (bazı sürücüler tek istekte birden çok komutu kabul etmez).
   for (const komut of sema.split(';').map((k) => k.trim()).filter(Boolean)) await db.query(komut);
   await kurulumTablolari(db);
+  await botTemizle(db);
   // Takma kimlik anahtarı: sunucuya özel, ilk açılışta üretilir, veritabanıyla birlikte yedeklenir.
   let tuz = (await db.query("SELECT deger FROM ayar WHERE anahtar = 'tuz'")).rows[0]?.deger;
   if (!tuz) {
@@ -118,14 +126,46 @@ export async function geriBildirimGuncelle(db, id, { durum, not }) {
   await db.query('UPDATE geri_bildirim SET durum = $2, not_metni = $3 WHERE id = $1', [id, durum, String(not ?? '').slice(0, 1000)]);
 }
 
+/**
+ * Eski bot ziyaretlerini ayırır (bir kez, ilk açılışta). Aralık 2026'ya kadar istemci ilk etkileşimi beklemiyordu:
+ * gerçek tarayıcı kimliğiyle gelip sayfayı yalnız açan tarayıcılar ziyaretçi ve oturum sayısını şişirip ortalama süreyi
+ * sıfıra çekti. İstemci artık bunları göndermiyor (olcum.js, ilk gerçek etkileşim); eski kayıtlar aynı kuralla ayrılır:
+ * oturumda yalnız "oturum:basla" ve "ekran" var, 1 sn'lik bir aktif süre (sure) ya da işlem yok.
+ * Silinmez, olay_bot tablosuna taşınır (geri almak: INSERT INTO olay SELECT * FROM olay_bot; DELETE FROM olay_bot;).
+ * Son olayı 1 saatten yeni olan oturuma dokunulmaz (sürmekte olabilir). Sonuç ayar.bot_temizligi'nde, panelde görünür.
+ */
+export async function botTemizle(db, { zorla = false } = {}) {
+  await db.query('CREATE TABLE IF NOT EXISTS olay_bot (LIKE olay)');
+  if (!zorla && (await db.query("SELECT 1 FROM ayar WHERE anahtar = 'bot_temizligi'")).rows.length) return null;
+  const { rows } = await db.query(
+    `WITH bot AS (
+       SELECT oturum FROM olay GROUP BY oturum
+       HAVING bool_and(ad IN ('oturum:basla', 'ekran')) AND max(at) < now() - interval '1 hour'),
+     tasinan AS (DELETE FROM olay WHERE oturum IN (SELECT oturum FROM bot) RETURNING *),
+     eklenen AS (INSERT INTO olay_bot SELECT * FROM tasinan RETURNING oturum, proje)
+     SELECT count(*) AS olay, count(DISTINCT oturum) AS oturum, count(DISTINCT proje) AS proje FROM eklenen`,
+  );
+  const sonuc = { tarih: new Date().toISOString(), olay: sayi(rows[0].olay), oturum: sayi(rows[0].oturum), proje: sayi(rows[0].proje) };
+  await db.query(
+    "INSERT INTO ayar (anahtar, deger) VALUES ('bot_temizligi', $1) ON CONFLICT (anahtar) DO UPDATE SET deger = EXCLUDED.deger",
+    [JSON.stringify(sonuc)],
+  );
+  return sonuc;
+}
+
+export async function botTemizligi(db) {
+  const deger = (await db.query("SELECT deger FROM ayar WHERE anahtar = 'bot_temizligi'")).rows[0]?.deger;
+  return deger ? JSON.parse(deger) : null;
+}
+
 export async function temizle(db, gun) {
   await db.query(`DELETE FROM olay WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
+  await db.query(`DELETE FROM olay_bot WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   await db.query(`DELETE FROM geri_bildirim WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   // Kurulum kayıtları süreyle silinmez (yöneticinin onayıyla gönderilmiş iletişim kaydı; silme isteğiyle elle silinir).
   await surumSayimTemizle(db, gun);
 }
 
-const sayi = (v) => Number(v ?? 0);
 
 /** Tüm projelerin kısa özeti (yönetim ana sayfası). */
 export async function genelOzet(db, gun) {
@@ -135,17 +175,17 @@ export async function genelOzet(db, gun) {
        count(DISTINCT oturum) FILTER (WHERE ad <> 'geri_bildirim') AS oturum,
        COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure,
        max(at) AS son
-     FROM olay WHERE at > now() - ($1 || ' days')::interval GROUP BY proje`,
+     FROM olay WHERE at >= ${donemBasi(1)} GROUP BY proje`,
     [String(gun)],
   );
   const fb = await db.query(
     `SELECT proje, count(*) AS adet, avg(puan) AS puan, count(*) FILTER (WHERE durum = 'yeni') AS yeni
-     FROM geri_bildirim WHERE at > now() - ($1 || ' days')::interval GROUP BY proje`,
+     FROM geri_bildirim WHERE at >= ${donemBasi(1)} GROUP BY proje`,
     [String(gun)],
   );
   const geriDonen = await db.query(
     `SELECT proje, count(*) AS adet FROM (
-       SELECT proje, ziyaretci FROM olay WHERE at > now() - ($1 || ' days')::interval
+       SELECT proje, ziyaretci FROM olay WHERE at >= ${donemBasi(1)}
        GROUP BY proje, ziyaretci HAVING count(DISTINCT ${gunSql('at')}) >= 2) x GROUP BY proje`,
     [String(gun)],
   );
@@ -171,7 +211,7 @@ export async function genelOzet(db, gun) {
 /** Tek projenin ayrıntılı özeti. `ayar`: projeler.json'daki kayıt (huni, ekran ve olay adları). */
 export async function projeOzeti(db, proje, gun, ayar = {}) {
   const p = [proje, String(gun)];
-  const aralik = `proje = $1 AND at > now() - ($2 || ' days')::interval`;
+  const aralik = `proje = $1 AND at >= ${donemBasi(2)}`;
   const q = async (sql) => (await db.query(sql, p)).rows;
 
   const [genel] = await q(
@@ -203,7 +243,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     `WITH k AS (SELECT DISTINCT oturum FROM olay WHERE ${aralik} AND ad = 'oturum:basla' AND kaynak = 'pwa')
      SELECT count(DISTINCT o.ziyaretci) AS kisi, count(DISTINCT o.oturum) AS oturum,
        COALESCE(sum(o.sure_ms) FILTER (WHERE o.ad = 'sure'), 0) AS sure
-     FROM olay o JOIN k ON k.oturum = o.oturum WHERE o.proje = $1 AND o.at > now() - ($2 || ' days')::interval`,
+     FROM olay o JOIN k ON k.oturum = o.oturum WHERE o.proje = $1 AND o.at >= ${donemBasi(2)}`,
   );
   const cihazRows = await q(
     `SELECT cihaz, count(DISTINCT ziyaretci) AS kisi FROM olay WHERE ${aralik} AND cihaz IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`,
