@@ -1,6 +1,6 @@
 // Kalite rehberlerindeki sayfa içi araçlar: FMEA RPN hesaplayıcı, 8D formu, balık kılçığı + 5 Neden.
 // Veri yalnız bu tarayıcıda (localStorage) tutulur; sunucuya hiçbir şey gönderilmez.
-// İşaretleme: <div class="ka" data-arac="rpn|8d|5neden"></div>
+// İşaretleme: <div class="ka" data-arac="rpn|8d|5neden|tutanak"></div>
 (function () {
   'use strict';
 
@@ -313,7 +313,186 @@
     doldur();
   }
 
-  var ARACLAR = { rpn: rpnAraci, '8d': sekizDAraci, '5neden': besNedenAraci };
+  // ---------- 4. Toplantı tutanağı ve aksiyon listesi ----------
+  var TT_ORNEK = {
+    ad: 'Haftalık depo operasyon toplantısı', tarih: '', saat: '09:00–09:30', yer: 'Sevkiyat ofisi',
+    yoneten: 'Deniz Yılmaz (depo müdürü)', yazan: 'Ece Kaya',
+    katilan: 'Deniz Yılmaz, Ece Kaya, Murat Demir (A vardiya), Selin Aydın (B vardiya), Can Öz (stok kontrol)',
+    katilmayan: 'Burak Şen (izinli)',
+    gundem: 'Geçen haftanın aksiyonları: 4 aksiyonun 3\'ü kapandı, rampa kapısı tamiri gecikti\nB vardiyasında sevkiyat kesim saati kaçıyor: son hafta 3 gün geç yükleme\nSayım farkları: C koridorunda 12 lokasyonda fark\nKarar: B vardiyasında 16:00\'dan sonra gelen siparişler ertesi güne planlanacak\nKarar: C koridoru sayımı cuma kapanıştan önce yapılacak',
+    aksiyonlar: [
+      { is: 'Rampa 3 kapısının tamiri için servis tarihini kesinleştir', sorumlu: 'Murat Demir', termin: '', durum: 'Açık' },
+      { is: 'B vardiyası geç yükleme nedenlerini (3 gün) siparişe göre listele', sorumlu: 'Selin Aydın', termin: '', durum: 'Açık' },
+      { is: 'C koridorunda 12 farklı lokasyonu yeniden say ve sonucu raporla', sorumlu: 'Can Öz', termin: '', durum: 'Açık' },
+      { is: '16:00 sonrası sipariş kuralını müşteri hizmetlerine yazılı bildir', sorumlu: 'Deniz Yılmaz', termin: '', durum: 'Açık' }
+    ]
+  };
+  function yerelIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function gunEkle(n) { var d = new Date(); d.setDate(d.getDate() + n); return yerelIso(d); }
+  function trTarih(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
+  function tutanakAraci(kok) {
+    var ANAHTAR = 'ka-tutanak-v1';
+    var veri = oku(ANAHTAR) || { aksiyonlar: [] };
+    veri.aksiyonlar = veri.aksiyonlar || [];
+    var govde = kabuk(kok, 'Toplantı tutanağı', 'Bilgileri doldur, kararları ve aksiyonları yaz; tutanağı yazdır ya da e-posta metni olarak kopyala.');
+    var g = {};
+    function metin(ad, ph, uz) { var i = el('input', { type: ad === 'tarih' ? 'date' : 'text', maxlength: String(uz || 120), placeholder: ph || '' }); g[ad] = i; return i; }
+    govde.appendChild(el('div', { class: 'ka-izgara' }, [
+      alan('Toplantı adı', metin('ad', 'ör. Haftalık depo operasyon toplantısı')),
+      alan('Tarih', metin('tarih')),
+      alan('Saat', metin('saat', 'ör. 09:00–09:30', 30)),
+      alan('Yer / bağlantı', metin('yer', 'ör. Sevkiyat ofisi', 80)),
+      alan('Yöneten', metin('yoneten', 'Toplantıyı yöneten kişi', 80)),
+      alan('Tutanağı yazan', metin('yazan', 'Not tutan kişi', 80))
+    ]));
+    g.katilan = el('textarea', { rows: '2', maxlength: '600', placeholder: 'Adları virgülle ayır' });
+    g.katilmayan = el('textarea', { rows: '1', maxlength: '300', placeholder: 'Davetli olup gelmeyenler (isteğe bağlı)' });
+    govde.appendChild(el('div', { class: 'ka-izgara' }, [alan('Katılanlar', g.katilan), alan('Katılmayanlar', g.katilmayan)]));
+    g.gundem = el('textarea', { rows: '5', maxlength: '3000', placeholder: 'Her satıra bir gündem maddesi ya da karar. Kararları "Karar:" ile başlat.' });
+    govde.appendChild(alan('Görüşülenler ve kararlar', g.gundem, 'Konuşmayı değil sonucu yaz: ne karar verildi, hangi sayı konuşuldu?'));
+
+    govde.appendChild(el('h4', { class: 'ka-ara', text: 'Aksiyonlar' }));
+    var a = {};
+    a.is = el('input', { type: 'text', maxlength: '200', placeholder: 'Ne yapılacak? Fiille yaz: "… listele", "… gönder"' });
+    a.sorumlu = el('input', { type: 'text', maxlength: '60', placeholder: 'Tek kişi' });
+    a.termin = el('input', { type: 'date' });
+    govde.appendChild(el('div', { class: 'ka-izgara ka-aksiyon-gir' }, [alan('İş', a.is), alan('Sorumlu', a.sorumlu), alan('Termin', a.termin)]));
+    var uyari = el('div', { class: 'ka-sonuc', 'aria-live': 'polite' });
+    govde.appendChild(uyari);
+    var tabloKap = el('div', { class: 'table-wrap ka-tablo', role: 'region', 'aria-label': 'Aksiyon listesi', tabindex: '0' });
+    govde.appendChild(el('div', { class: 'ka-dugmeler' }, [dugme('Aksiyonu ekle', ekle, true)]));
+    govde.appendChild(tabloKap);
+    var durum = el('div', { class: 'ka-sonuc', 'aria-live': 'polite' });
+    govde.appendChild(durum);
+    govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
+      dugme('Örneği yükle', function () {
+        veri = JSON.parse(JSON.stringify(TT_ORNEK)); veri.tarih = gunEkle(0);
+        veri.aksiyonlar.forEach(function (x, i) { x.termin = gunEkle([2, 3, 4, 1][i]); });
+        doldur(); kaydet();
+      }),
+      dugme('Yazdır / PDF', function () { yazdir(kok, ozet()); }, true),
+      dugme('E-posta metnini kopyala', kopyala),
+      dugme('Aksiyonları Excel\'e indir (CSV)', function () { csvIndir('aksiyonlar.csv', csvSatirlari()); }),
+      dugme('Boş şablonu yazdır', function () { yazdir(kok, bosSablon()); }),
+      dugme('Temizle', function () { if (window.confirm('Tutanak temizlensin mi?')) { veri = { aksiyonlar: [] }; doldur(); kaydet(); } })
+    ]));
+    var ALANLAR = ['ad', 'tarih', 'saat', 'yer', 'yoneten', 'yazan', 'katilan', 'katilmayan', 'gundem'];
+
+    function sorumluSorunu(s) {
+      s = s.trim();
+      if (!s) return 'Sorumlu boş: her aksiyonun tek bir sahibi olmalı.';
+      if (/,|\/|&|\bve\b|\bile\b|ekip|herkes|tüm|hep birlikte|departman|birim/i.test(s)) return '"' + s + '" birden çok kişi gibi duruyor: işi takip edecek tek kişiyi yaz, diğerleri destek olur.';
+      return '';
+    }
+    function isSorunu(t) {
+      t = t.trim();
+      if (!t) return 'İş boş.';
+      if (t.split(/\s+/).length < 3) return '"' + t + '" çok kısa: bir hafta sonra okuyan ne yapılacağını anlar mı?';
+      if (/^(takip|kontrol|görüşül|değerlendiril|bakıl|incelen)/i.test(t) && t.split(/\s+/).length < 5) return '"' + t + '" belirsiz: neyin, hangi sonuçla yapılacağını yaz.';
+      return '';
+    }
+    function bugun() { return yerelIso(new Date()); }
+    function ekle() {
+      var x = { is: a.is.value.trim(), sorumlu: a.sorumlu.value.trim(), termin: a.termin.value, durum: 'Açık' };
+      var sorun = [isSorunu(x.is), sorumluSorunu(x.sorumlu), x.termin ? '' : 'Termin boş: "en kısa sürede" bir tarih değildir.'].filter(Boolean);
+      if (!x.is) { uyari.replaceChildren(el('span', { class: 'ka-rozet orta', text: 'Önce işi yaz.' })); a.is.focus(); return; }
+      veri.aksiyonlar.push(x);
+      a.is.value = ''; a.sorumlu.value = ''; a.termin.value = '';
+      uyari.replaceChildren();
+      sorun.forEach(function (m) { uyari.appendChild(el('span', { class: 'ka-rozet orta', text: m })); });
+      kaydet(); a.is.focus();
+    }
+    function ciz() {
+      var L = veri.aksiyonlar;
+      if (!L.length) { tabloKap.replaceChildren(el('p', { class: 'ka-bos', text: 'Henüz aksiyon yok. Toplantıda "kim, neyi, ne zamana?" sorusunun her cevabı bir satırdır.' })); }
+      else {
+        var tb = el('tbody');
+        L.forEach(function (x, i) {
+          var gec = x.durum !== 'Tamam' && x.termin && x.termin < bugun();
+          var kutu = el('input', { type: 'checkbox', 'aria-label': x.is + ' tamamlandı' });
+          kutu.checked = x.durum === 'Tamam';
+          kutu.addEventListener('change', function () { x.durum = kutu.checked ? 'Tamam' : 'Açık'; kaydet(); });
+          var sorun = isSorunu(x.is) || sorumluSorunu(x.sorumlu) || (x.termin ? '' : 'Termin yok');
+          tb.appendChild(el('tr', x.durum === 'Tamam' ? { class: 'ka-tamam' } : null, [
+            el('td', null, [kutu]),
+            el('td', null, [el('strong', { text: x.is }), sorun ? el('div', { class: 'ka-kucuk ka-uyari', text: '⚠ ' + sorun }) : null]),
+            el('td', { text: x.sorumlu || '–' }),
+            el('td', null, [el('span', { text: trTarih(x.termin) || '–' }), gec ? el('span', { class: 'ka-rozet yuksek', text: 'Gecikti' }) : null]),
+            el('td', null, [el('button', { type: 'button', class: 'ka-sil', 'aria-label': x.is + ' aksiyonunu sil', text: '×', onclick: function () { L.splice(i, 1); kaydet(); } })])
+          ]));
+        });
+        tabloKap.replaceChildren(el('table', null, [el('thead', null, [el('tr', null, ['Bitti', 'İş', 'Sorumlu', 'Termin', ''].map(function (b) { return el('th', { text: b }); }))]), tb]));
+      }
+      var acik = L.filter(function (x) { return x.durum !== 'Tamam'; }).length;
+      var gecik = L.filter(function (x) { return x.durum !== 'Tamam' && x.termin && x.termin < bugun(); }).length;
+      var eksik = L.filter(function (x) { return isSorunu(x.is) || sorumluSorunu(x.sorumlu) || !x.termin; }).length;
+      var kararSay = (veri.gundem || '').split('\n').filter(function (s) { return /^\s*karar\s*:/i.test(s); }).length;
+      durum.replaceChildren(el('span', { class: 'ka-rpn', text: L.length + ' aksiyon · ' + acik + ' açık · ' + kararSay + ' karar' }));
+      if (gecik) durum.appendChild(el('span', { class: 'ka-rozet yuksek', text: gecik + ' aksiyonun termini geçti: bir sonraki toplantı bunlarla açılsın.' }));
+      if (eksik) durum.appendChild(el('span', { class: 'ka-rozet orta', text: eksik + ' aksiyonda sahip, termin ya da açıklık eksik.' }));
+      if (L.length && !eksik && !gecik) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: 'Her aksiyonun tek sahibi ve tarihi var.' }));
+      if (L.length >= 3) durum.appendChild(el('a', { class: 'ka-rozet ka-baglanti', href: 'https://pusula.ysfdurak.com/', text: 'Bu aksiyonları haftalarca takip etmek mi? Pusula\'da her biri sorumlusu ve termini olan bir iş olur →' }));
+    }
+    function doldur() { ALANLAR.forEach(function (k) { g[k].value = veri[k] || ''; }); ciz(); }
+    function kaydet() { ALANLAR.forEach(function (k) { veri[k] = g[k].value; }); yaz(ANAHTAR, veri); ciz(); }
+    ALANLAR.forEach(function (k) { g[k].addEventListener('input', kaydet); });
+    a.is.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ekle(); } });
+    function satirlar() { return (veri.gundem || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
+    function csvSatirlari() {
+      return [['No', 'İş', 'Sorumlu', 'Termin', 'Durum', 'Toplantı', 'Toplantı tarihi']].concat(veri.aksiyonlar.map(function (x, i) {
+        return [i + 1, x.is, x.sorumlu, trTarih(x.termin), x.durum, veri.ad || '', trTarih(veri.tarih)];
+      }));
+    }
+    function epostaMetni() {
+      var t = [];
+      t.push('Konu: ' + (veri.ad || 'Toplantı') + ' – tutanak ve aksiyonlar (' + (trTarih(veri.tarih) || 'tarih yok') + ')', '');
+      t.push('Merhaba,', '', 'Toplantının özeti ve aksiyonlar aşağıda. Yanlış ya da eksik bir şey varsa 24 saat içinde yazmanızı rica ederim.', '');
+      t.push('Tarih ve saat: ' + [trTarih(veri.tarih), veri.saat].filter(Boolean).join(' ') + (veri.yer ? ' · ' + veri.yer : ''));
+      if (veri.katilan) t.push('Katılanlar: ' + veri.katilan);
+      if (veri.katilmayan) t.push('Katılmayanlar: ' + veri.katilmayan);
+      var S = satirlar(), kar = S.filter(function (s) { return /^karar\s*:/i.test(s); }), dig = S.filter(function (s) { return !/^karar\s*:/i.test(s); });
+      if (kar.length) { t.push('', 'KARARLAR'); kar.forEach(function (s) { t.push('- ' + s.replace(/^karar\s*:\s*/i, '')); }); }
+      if (dig.length) { t.push('', 'GÖRÜŞÜLENLER'); dig.forEach(function (s) { t.push('- ' + s); }); }
+      t.push('', 'AKSİYONLAR');
+      if (!veri.aksiyonlar.length) t.push('- Aksiyon yok');
+      veri.aksiyonlar.forEach(function (x, i) { t.push((i + 1) + '. ' + x.is + ' — ' + (x.sorumlu || 'sorumlu yok') + ' — ' + (trTarih(x.termin) || 'termin yok') + (x.durum === 'Tamam' ? ' (tamamlandı)' : '')); });
+      t.push('', 'Bir sonraki toplantı bu aksiyonların durumuyla açılacak.', '', 'Teşekkürler,', veri.yazan || '');
+      return t.join('\n');
+    }
+    function kopyala() {
+      var m = epostaMetni();
+      var bitti = function (ok) { durum.appendChild(el('span', { class: 'ka-rozet ' + (ok ? 'dusuk' : 'orta'), text: ok ? 'E-posta metni panoya kopyalandı.' : 'Kopyalanamadı; metni yazdır ekranından alabilirsin.' })); };
+      try { navigator.clipboard.writeText(m).then(function () { bitti(true); }, function () { bitti(false); }); } catch (e) { bitti(false); }
+    }
+    function bilgiTablosu(bos) {
+      var v = bos ? {} : veri;
+      return tablo(['Bilgi', ''], [
+        ['Toplantı', v.ad || ''], ['Tarih / saat', [trTarih(v.tarih), v.saat].filter(Boolean).join(' ')], ['Yer', v.yer || ''],
+        ['Yöneten', v.yoneten || ''], ['Yazan', v.yazan || ''], ['Katılanlar', v.katilan || ''], ['Katılmayanlar', v.katilmayan || '']
+      ]);
+    }
+    function ozet() {
+      var d = el('div', null, [el('h2', { text: 'Toplantı tutanağı' }), bilgiTablosu(false)]);
+      var S = satirlar();
+      d.appendChild(el('h3', { text: 'Görüşülenler ve kararlar' }));
+      var ul = el('ul'); (S.length ? S : ['–']).forEach(function (s) { ul.appendChild(el('li', { text: s })); }); d.appendChild(ul);
+      d.appendChild(el('h3', { text: 'Aksiyonlar' }));
+      var c = csvSatirlari(); d.appendChild(tablo(c[0].slice(0, 5), c.slice(1).map(function (r) { return r.slice(0, 5); })));
+      d.appendChild(el('p', { class: 'ka-imza', text: 'Yöneten: ____________________     Yazan: ____________________' }));
+      return d;
+    }
+    function bosSablon() {
+      var d = el('div', null, [el('h2', { text: 'Toplantı tutanağı' }), bilgiTablosu(true), el('h3', { text: 'Görüşülenler ve kararlar' })]);
+      d.appendChild(tablo(['No', 'Konu', 'Karar / sonuç'], [1, 2, 3, 4, 5].map(function (n) { return [n, '', '']; })));
+      d.appendChild(el('h3', { text: 'Aksiyonlar' }));
+      d.appendChild(tablo(['No', 'İş (ne yapılacak?)', 'Sorumlu (tek kişi)', 'Termin', 'Durum'], [1, 2, 3, 4, 5, 6].map(function (n) { return [n, '', '', '', '']; })));
+      d.appendChild(el('p', { class: 'ka-imza', text: 'Yöneten: ____________________     Yazan: ____________________' }));
+      return d;
+    }
+    doldur();
+  }
+
+  var ARACLAR = { rpn: rpnAraci, '8d': sekizDAraci, '5neden': besNedenAraci, tutanak: tutanakAraci };
   function baslat() {
     document.querySelectorAll('.ka[data-arac]').forEach(function (k) { var f = ARACLAR[k.getAttribute('data-arac')]; if (f) f(k); });
   }
