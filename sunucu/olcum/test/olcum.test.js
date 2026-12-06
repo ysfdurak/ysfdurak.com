@@ -348,3 +348,25 @@ test('site özeti: giriş sayfası, geçişler, çıkış, uygulamaya geçiş ve
   await temizle(db, 180);
   assert.equal((await db.query('SELECT count(*)::int AS n FROM arama')).rows[0].n, 0);
 });
+
+test('cihaz ayrımı: mobil tarayıcı, masaüstü tarayıcı ve kurulu uygulama ayrı sayılır', async () => {
+  const P = 'diyalog';
+  const KOK = new URL(projeler[P].adres).origin;
+  const ilk = await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-01', o: 'cihaz-oturum-0001', d: 'tr', c: 'mobil', k: '', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 30000 }] }, KOK);
+  await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-02', o: 'cihaz-oturum-0002', d: 'tr', c: 'mobil', k: '', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 90000 }] }, KOK);
+  await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-03', o: 'cihaz-oturum-0003', d: 'tr', c: 'masaustu', k: 'google.com', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 120000 }] }, KOK);
+  // Telefona kurulmuş uygulamadan açılan oturum mobil sayılmaz, kurulu uygulama sayılır.
+  await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-01', o: 'cihaz-oturum-0004', d: 'tr', c: 'mobil', k: 'pwa', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 60000 }] }, KOK);
+  assert.equal(ilk.status, 200, await ilk.text());
+  const s = await (await yonetim(`/yonetim/p/${P}.json?gun=30`)).json();
+  assert.deepEqual(s.kanallar, [
+    { kanal: 'mobil', kisi: 2, oturum: 2, payYuzde: 50, ortOturumSn: 60, toplamDk: 2 },
+    { kanal: 'masaustu', kisi: 1, oturum: 1, payYuzde: 25, ortOturumSn: 120, toplamDk: 2 },
+    { kanal: 'kurulu', kisi: 1, oturum: 1, payYuzde: 25, ortOturumSn: 60, toplamDk: 1 },
+  ]);
+  const html = await (await yonetim(`/yonetim/p/${P}?gun=30`)).text();
+  assert.match(html, /Mobil tarayıcı/);
+  assert.match(html, /Kurulu uygulama/);
+  const ana = await (await yonetim('/yonetim?gun=30')).text();
+  assert.match(ana, /%50 · %25 · 1 kurulu/);
+});

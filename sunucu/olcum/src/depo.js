@@ -4,6 +4,29 @@ import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { kurulumTablolari, surumSayimTemizle } from './kurulum.js';
 
 const sayi = (v) => Number(v ?? 0);
+
+// Oturum kanalı: kurulu uygulama (PWA) penceresinden açılan oturum "kurulu"; diğerleri tarayıcıda mobil ya da masaüstü.
+const KANAL_SIRA = ['mobil', 'masaustu', 'kurulu', 'bilinmiyor'];
+const kanalSql = (aralik) => `WITH o AS (
+    SELECT proje, oturum, max(cihaz) AS cihaz, bool_or(ad = 'oturum:basla' AND kaynak = 'pwa') AS pwa,
+      min(ziyaretci) AS ziyaretci, COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
+    FROM olay WHERE ${aralik} AND ad <> 'geri_bildirim' GROUP BY proje, oturum)
+  SELECT proje, CASE WHEN pwa THEN 'kurulu' ELSE COALESCE(cihaz, 'bilinmiyor') END AS kanal,
+    count(DISTINCT ziyaretci) AS kisi, count(*) AS oturum, sum(sure) AS sure
+  FROM o GROUP BY 1, 2`;
+function kanallar(rows) {
+  const toplam = rows.reduce((t, r) => t + sayi(r.oturum), 0);
+  return rows
+    .map((r) => ({
+      kanal: r.kanal,
+      kisi: sayi(r.kisi),
+      oturum: sayi(r.oturum),
+      payYuzde: toplam ? Math.round((sayi(r.oturum) / toplam) * 100) : 0,
+      ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
+      toplamDk: Math.round((sayi(r.sure) / 60000) * 10) / 10,
+    }))
+    .sort((a, b) => KANAL_SIRA.indexOf(a.kanal) - KANAL_SIRA.indexOf(b.kanal));
+}
 export const AD = /^[a-z0-9_:-]{1,48}$/;
 const TZ = 'Europe/Istanbul';
 const gunSql = (kolon) => `to_char(${kolon} AT TIME ZONE '${TZ}', 'YYYY-MM-DD')`;
@@ -219,6 +242,7 @@ export async function genelOzet(db, gun) {
        GROUP BY proje, ziyaretci HAVING count(DISTINCT ${gunSql('at')}) >= 2) x GROUP BY proje`,
     [String(gun)],
   );
+  const kanalRows = (await db.query(kanalSql(`at >= ${donemBasi(1)}`), [String(gun)])).rows;
   const fbMap = new Map(fb.rows.map((r) => [r.proje, r]));
   const gdMap = new Map(geriDonen.rows.map((r) => [r.proje, sayi(r.adet)]));
   return rows.map((r) => {
@@ -228,6 +252,7 @@ export async function genelOzet(db, gun) {
       ziyaretci: sayi(r.ziyaretci),
       oturum: sayi(r.oturum),
       geriDonen: gdMap.get(r.proje) ?? 0,
+      kanallar: kanallar(kanalRows.filter((k) => k.proje === r.proje)),
       ortOturumDk: sayi(r.oturum) ? Math.round((sayi(r.sure) / sayi(r.oturum) / 60000) * 10) / 10 : 0,
       ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
       geriBildirim: f ? sayi(f.adet) : 0,
@@ -275,6 +300,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
        COALESCE(sum(o.sure_ms) FILTER (WHERE o.ad = 'sure'), 0) AS sure
      FROM olay o JOIN k ON k.oturum = o.oturum WHERE o.proje = $1 AND o.at >= ${donemBasi(2)}`,
   );
+  const kanalRows = await q(kanalSql(aralik));
   const cihazRows = await q(
     `SELECT cihaz, count(DISTINCT ziyaretci) AS kisi FROM olay WHERE ${aralik} AND cihaz IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`,
   );
@@ -334,6 +360,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
       toplamDk: Math.round((sayi(kurulu.sure) / 60000) * 10) / 10,
       ortOturumSn: sayi(kurulu.oturum) ? Math.round(sayi(kurulu.sure) / sayi(kurulu.oturum) / 1000) : 0,
     },
+    kanallar: kanallar(kanalRows),
     gunluk,
     ekranlar: ekranRows.map((r) => ({
       ekran: r.ekran,
