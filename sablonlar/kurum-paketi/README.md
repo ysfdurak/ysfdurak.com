@@ -252,7 +252,7 @@ ekranları gezer ve her ekranda aynı denemeleri yapar. İlk örneği Pusula'da 
 | `gezgin` | her rolle her ekran | yakalanmamış JS hatası, 5xx (yüksek); konsol hatası, ekranda `undefined`/`NaN`/`Failed to fetch`/`Traceback` (orta) |
 | `form` | ekrandaki metin kutusuna `<img onerror>`, 5000 karakter, emoji+Türkçe+RTL, yalnız boşluk; sonra ekranlar yeniden gezilir | kaydedilen HTML çalışırsa kritik (CSP açıkken, gerçek kullanıcı gibi) |
 | `telefon` | 360 px + %125 yazı | yatay taşma, 32 px'ten küçük dokunma alanı (etiket ve görünmez `::after` kenarı sayılır) (düşük) |
-| `baglanti` | ekran adımı sırasında tüm fetch/xhr düşürülür | ham metin (orta), hiç uyarı yok (düşük); Türkçe uyarı geçer; çevrimdışı kuyruklu ekran bilgi |
+| `baglanti` | ekran adımı sırasında tüm fetch/xhr düşürülür | ham metin (orta), hiç uyarı yok (düşük; düşen yollar, adımın hatası ve ekranın sonu yazılır); Türkçe uyarı geçer; çevrimdışı kuyruklu ekran bilgi; adım gezginde de takıldıysa ölçülemedi (bilgi) |
 | `kotu_niyet` | gezintide görülen yazma istekleri bozuk JSON ve 2 MB gövdeyle | 5xx (yüksek); başka siteden (Origin) kabul bilgi |
 
 - **Ne zaman:** iş akışı her gece hedef işinde, kullanıcılar gelip yük tepeye çıkınca (`YAYILMA` sn sonra) ajanı da başlatır (`AJAN=1`;

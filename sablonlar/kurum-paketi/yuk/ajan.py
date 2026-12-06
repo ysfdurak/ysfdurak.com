@@ -73,6 +73,7 @@ class Ajan:
         self.bilgiler: list[str] = []
         self.anahtarlar: set[str] = set()
         self.yazmalar: dict[str, dict] = {}  # "POST /api/x" -> istek örneği
+        self.takilan: dict[str, str] = {}  # "rol/adım" -> ağ bozulmadan da tamamlanamayan adımın hatası
         self.bitis = time.time() + a.sure
         spec = importlib.util.spec_from_file_location("senaryo", a.senaryo)
         self.sen = importlib.util.module_from_spec(spec)
@@ -140,12 +141,24 @@ class Ajan:
                 tekil.append((ad, fn))
         return tekil
 
-    def adim(self, sayfa, ad, fn):
+    @staticmethod
+    def hata_ozeti(e, sinir=260):
+        """Playwright hatasının ilk satırı + beklenen öğe ("waiting for …"): sabah kontrolü günlükten hangi düğmede
+        takıldığını görebilsin (eskiden 90 harfte kesiliyordu: 'waiting for get_by_role("button", n')."""
+        satirlar = [x.strip() for x in str(e).splitlines() if x.strip()]
+        bas = satirlar[0] if satirlar else ""
+        bekle = next((x.lstrip("- ") for x in satirlar[1:] if "waiting for" in x or "intercepts pointer events" in x), "")
+        return (f"{type(e).__name__}: {bas}" + (f" · {bekle}" if bekle else ""))[:sinir]
+
+    def adim(self, sayfa, ad, fn, rol=None):
         try:
             fn(sayfa)
             return True
         except Exception as e:  # adım tamamlanamadı: yük altında zaman aşımı olabilir, bulgu değil bilgi
-            self.bilgi(f"adım tamamlanamadı: {ad} ({type(e).__name__}: {str(e)[:90]})")
+            ozet = self.hata_ozeti(e)
+            if rol:
+                self.takilan[f"{rol}/{ad}"] = ozet
+            self.bilgi(f"adım tamamlanamadı: {rol + '/' if rol else ''}{ad} ({ozet})")
             try:
                 sayfa.reload()
             except PwError:
@@ -179,7 +192,7 @@ class Ajan:
             bag, sayfa = self.oturum(tarayici, rol)
             tamam = 0
             for ad, fn in self.adimlar(rol):
-                if self.adim(sayfa, ad, fn):
+                if self.adim(sayfa, ad, fn, rol):
                     tamam += 1
                 self.ekran_denetle("gezgin", sayfa, f"{rol}/{ad}")
             self.gecti("gezgin", f"{rol}: {tamam}/{len(self.adimlar(rol))} ekran gezildi")
@@ -265,11 +278,13 @@ class Ajan:
                 return route.continue_()
 
             sayfa.route("**/*", dusur)
+            hata = ""
             try:
                 fn(sayfa)
                 basarili = True
-            except Exception:
+            except Exception as e:
                 basarili = False
+                hata = self.hata_ozeti(e)
             sayfa.unroute("**/*")
             if not dusen:
                 continue  # bu ekran sunucuya gitmedi
@@ -282,9 +297,16 @@ class Ajan:
                 self.bilgi(f"baglanti: {rol}/{ad} istekler düşerken de tamamlandı (çevrimdışı kuyruk ya da önbellek olabilir)")
             elif TURKCE_BAGLANTI.search(metin):
                 self.gecti("baglanti", f"{rol}/{ad}: bağlantı kopunca Türkçe uyarı var")
+            elif f"{rol}/{ad}" in self.takilan:
+                # Adım ağ bozulmadan da (gezgin) tamamlanamadı: bağlantı denemesi ölçülemedi, uygulamanın bağlantı iletisi
+                # hakkında bir şey söylemez. Yük altında 4–5 Aralık 2026'da Nabız'da böyle yanlış "uyarı yok" bulgusu çıktı.
+                self.bilgi(f"baglanti: {rol}/{ad} ölçülemedi; adım bağlantı kopmadan da takılıyor ({self.takilan[f'{rol}/{ad}']})")
             else:
+                yollar = ", ".join(sorted({u.split("://", 1)[-1].split("/", 1)[-1].split("?")[0] for u in dusen}))[:200]
+                ekranda = " ".join(metin.split())[-160:]
                 self.bulgu("düşük", "baglanti", f"Bağlantı kopunca ekranda uyarı yok ({rol}/{ad})", sayfa,
-                           beklenen="Kullanıcıya işlemin olmadığı söylenmeli", gercek=f"{len(dusen)} istek düştü, ekranda bağlantı iletisi yok")
+                           beklenen="Kullanıcıya işlemin olmadığı söylenmeli",
+                           gercek=f"{len(dusen)} istek düştü (/{yollar}), ekranda bağlantı iletisi yok; adım: {hata or 'tamamlandı'}; ekranın sonu: \"{ekranda}\"")
             sayfa._ajan["konsol"].clear()
             try:
                 sayfa.reload()
