@@ -74,6 +74,7 @@ Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar 
 
 ### Releases (sürümler)
 **Nerede:** Code sekmesinin sağ sütunu → Releases
+**Ekran:** ortak/github-releases.webp | İvme'nin Releases sayfası: v1.2.0 Latest, etiket, commit ve sürüm notu (güncelleme komutları dahil); solda bütün sürümler ve Tags
 **Ne işe yarar:** Bir etikete (ör. v1.0.3) bağlı, notu ve indirilebilir dosyaları olan sürüm sayfası.
 **Senin projelerinde:** İvme Release'inde kaynak zip'i, Docker imaj arşivi (internetsiz kurulum için `docker save` çıktısı), kurulum kiti ve `SHA256SUMS.txt` var. Zaman Etüdü'nün eski sürümlerini (v2.2.2 ve öncesi) bu sayfadan sildin. Duruş ve ShiftFlow'un Windows kurulum dosyaları da Releases'ta.
 **Senaryo:** Bir kurum indirdiği kurulum kitinin değiştirilmediğinden emin olmak istiyor. Ona ne söylersin? → Release'teki SHA256SUMS.txt ile dosyanın özetini karşılaştırmasını: Windows'ta Get-FileHash, Linux'ta sha256sum -c. Tek bayt değişse özet tutmaz.
@@ -89,6 +90,7 @@ Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar 
 
 ### Issues ve etiketler
 **Nerede:** Depo → Issues; Labels
+**Ekran:** ortak/github-issues.webp | Issues: solda kendi görünümlerin (atananlar, açtıkların), ortada süzgeç kutusu ve açık kayıtlar; güvenlik taramasının otomatik açtığı kayıt "guvenlik" etiketiyle
 **Ne işe yarar:** Yapılacak iş, hata ya da uyarı kaydı. Etiketle sınıflandırılır, kapatılınca geçmişte kalır.
 **Senin projelerinde:** Kayıtları çoğunlukla iş akışları açıp kapatıyor: `kesinti` (sağlık kontrolü, "🔴 Kesinti: <proje>"), `guvenlik` (haftalık tarama), `derleme` (Cloudflare derlemesi kırmızıysa). Düzelince kendileri kapanıyor ve süreyi yazıyor.
 **Senaryo:** Geçen ay hangi uygulamanın ne kadar süre çöktüğünü görmek istiyorsun. Nereye bakarsın? → ysfdurak.com deposunda Issues → `kesinti` etiketi, kapalılar dahil. Her kayıtta başlangıç zamanı ve süre yazıyor.
@@ -99,6 +101,7 @@ Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar 
 
 ### PR açmak ve Files changed
 **Nerede:** Depo → Pull requests → New pull request (ya da dal gönderilince çıkan sarı şerit)
+**Ekran:** ortak/github-pr-liste.webp | Pull requests listesi: is:pr süzgeci, birleştirilenler mor simgeyle, yanlarında kontrol sonucu (3/3) ve yorum sayısı
 **Ekran:** ortak/github-pr-konusma.webp | Birleştirilmiş bir PR'ın Conversation sekmesi: açıklama, commit ve Cloudflare'in önizleme yorumu; sekmeler Conversation, Commits, Checks, Files changed
 **Ekran:** ortak/github-pr-dosyalar.webp | Files changed: solda değişen dosyalar, sağda kırmızı (silinen) ve yeşil (eklenen) satırlar
 **Ne işe yarar:** Bir dalı main'e birleştirme isteği. Files changed sekmesi farkları satır satır gösterir, satıra yorum yazılabilir.
@@ -144,6 +147,7 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 
 ### Çalıştırmalar, günlükler ve yeniden çalıştırma
 **Nerede:** Actions → bir iş akışı → bir çalıştırma
+**Ekran:** ortak/github-actions-calistirma.webp | Bir çalıştırma: ne tetikledi (push), hangi commit, durum, süre; altta işler (kontrol) ve tıklayınca adım adım günlük; sağ üstte Re-run all jobs
 **Ne işe yarar:** Her çalıştırmanın adımları, süresi, günlüğü ve çıktı dosyaları (artifacts). "Re-run jobs" yalnız düşen işleri ya da hepsini tekrar çalıştırır.
 **Senin projelerinde:** Sağlık kontrolünün özet sayfasında bütün adreslerin tablosu ve cevap süreleri var; gece yük testinin sonuçlarını sabah zamanlanmış görev okuyor.
 **Anahtar:** Re-run, günlük, artifacts|çıktı, özet
@@ -181,6 +185,7 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 
 ### Traffic ve Dependency graph
 **Nerede:** Insights → Traffic; Insights → Dependency graph
+**Ekran:** ortak/github-bagimlilik.webp | Dependency graph: depodaki 467 paket, doğrudan (Direct) ya da dolaylı (Transitive), hangi dosyadan bulunduğu ve lisansı; sağ üstte SBOM dışa aktarma
 **Ekran:** ortak/github-trafik.webp | Insights → Traffic: son 14 günde klonlanma ve ziyaretçi grafikleri; klon sayısı ziyaretçiden çok yüksekse kaynağı genelde otomatik işlerdir (CI, tarama)
 **Ne işe yarar:** Traffic son 14 günün görüntülenme, ziyaretçi ve klonlama sayısını, hangi siteden gelindiğini gösterir. Dependency graph bağımlılık ağacını gösterir.
 **Senin projelerinde:** Portföy görünürlüğü için: LinkedIn paylaşımından sonra hangi depoya bakıldığını Traffic'ten görürsün.
@@ -201,6 +206,7 @@ Network: dalların ağ görünümü
 
 ### Branches: dal koruması ve kural setleri
 **Nerede:** Settings → Branches (ya da Rules → Rulesets)
+**Ekran:** ortak/github-kural-seti.webp | Kural seti "main koruması": Active, hedef varsayılan dal (main); kurallar: silmeyi engelle, birleştirmeden önce PR zorunlu, kontroller yeşil olmalı
 **Ekran:** ortak/github-dal-kurallari.webp | Settings → Branches: klasik koruma kuralı yok, çünkü bu depoda main "main koruması" adlı kural setiyle (Rulesets) korunuyor; GitHub da kural setlerini öneriyor
 **Ne işe yarar:** main'e kurallar koyar: doğrudan gönderim yok, PR zorunlu, belirli kontroller yeşil olmadan birleştirme yok.
 **Senin projelerinde:** 17 depoda 20 Kasım'da kuruldu: PR zorunlu, CI yeşil olmadan birleştirme yok. Termin'de hem test hem docker zorunlu. Dal koruması API'den her zaman kurulamadığı için bazı depolarda sen kurdun.
@@ -217,6 +223,7 @@ Network: dalların ağ görünümü
 
 ### Pages (GitHub Pages)
 **Nerede:** Settings → Pages
+**Ekran:** ortak/github-pages.webp | ysfdurak.github.io deposunda Pages: site yayında, kaynak "Deploy from a branch", dal main ve kök klasör; altta özel alan adı ve Enforce HTTPS
 **Ne işe yarar:** Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir.
 **Senin projelerinde:** Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.
 **Anahtar:** github.io, dal, kök klasör, statik
@@ -231,6 +238,7 @@ Network: dalların ağ görünümü
 
 ### Parola ve kimlik doğrulama (2FA)
 **Nerede:** Profil → Settings → Password and authentication
+**Ekran:** ortak/github-2fa.webp | Password and authentication: iki adımlı doğrulamada uygulama ve GitHub Mobile kurulu; SMS önerilmiyor ("Less secure"); GitHub katkı yapan hesaplarda 2FA'yı zorunlu tutuyor
 **Ne işe yarar:** İki adımlı doğrulama, geçiş anahtarları (passkey), kurtarma kodları.
 **Senin projelerinde:** İki adımlı doğrulama 20 Kasım'da açıldı. Kurtarma kodlarını parola yöneticisinde tut.
 **Ağaç:** Hesap Settings
@@ -245,6 +253,8 @@ Network: dalların ağ görünümü
 
 ### SSH anahtarları ve kişisel erişim anahtarları (tokens)
 **Nerede:** Profil → Settings → SSH and GPG keys; Developer settings → Personal access tokens
+**Ekran:** ortak/github-ssh-anahtarlari.webp | SSH and GPG keys: hesapta SSH anahtarı yok, çünkü git işlemleri HTTPS ve gh ile yapılıyor
+**Ekran:** ortak/github-tokenlar.webp | Developer settings → Fine-grained tokens: liste boş; dal koruması için açılan geçici anahtarın silindiği buradan doğrulanır
 **Ne işe yarar:** SSH anahtarı bilgisayarından şifresiz git işlemi yapar. Kişisel erişim anahtarı (tercihen fine-grained: belirli depolar, belirli izinler, süreli) programların API'yi senin adına kullanmasını sağlar.
 **Senin projelerinde:** Dal korumasını kurmak için geçici bir "dal-korumasi-gecici" anahtarı açılıp iş bitince silindi.
 **Dikkat:** İş bitince geçici anahtarı sil; süresiz ve bütün depolara yetkili anahtar açma.
@@ -252,9 +262,137 @@ Network: dalların ağ görünümü
 
 ### Bildirimler (Notifications)
 **Nerede:** Profil → Settings → Notifications; depoda Watch
+**Ekran:** ortak/github-bildirim-ayarlari.webp | Notifications: bildirim e-postası, izlenen depolar ve katıldığın konuşmalar için GitHub ve e-posta; hangi olayların e-postayla geleceği
 **Ne işe yarar:** Hangi olayların e-postayla ya da GitHub Mobile ile geleceği.
 **Senin projelerinde:** Kesinti issue'ları e-postayla gelir; gelmiyorsa Issues bildirimlerinin açık olduğuna ve depoyu Watch ettiğine bakılır (`IZLEME.md`).
 **Anahtar:** Watch, e-posta, Issues
+
+## Depoda diğer sayfalar
+
+### Commits ve Branches listeleri
+**Nerede:** Code → commit sayısı (382 Commits); Code → dal sayısı (Branches) ya da `/branches`
+**Ekran:** ortak/github-commitler.webp | Commits: main'deki commit'ler, yazarları (ysfdurak ve claude birlikte), PR numarası, kontrol sonucu, Verified rozeti ve kısa SHA
+**Ekran:** ortak/github-dallar.webp | Branches: varsayılan dal ve senin dalların; her dalın main'den kaç commit geride/ileride olduğu, kontrol durumu ve çöp kutusu
+**Ne işe yarar:** Commits geçmişi tarih, yazar ve dala göre süzer. "Verified" commit'in imzalı olduğunu gösterir (GitHub'ın web arayüzünde ya da imzalı anahtarla yapılmış). Branches hangi dalın eski kaldığını (Stale), hangisinin birleşmeyi beklediğini gösterir; birleşmiş eski dallar buradan silinir.
+**Senin projelerinde:** `yuk-testi/...` dalları gece yük testlerinin dallarıdır; birleştirilmez, iş bitince silinebilir.
+**Dikkat:** "Behind 31" dalın main'in 31 commit gerisinde olduğu demektir; böyle bir dalda PR açılırsa önce main ile güncellenmesi gerekir.
+**Anahtar:** commit geçmişi, Verified, Behind Ahead, Stale dal
+
+### Projects ve Wiki
+**Nerede:** Depo → Projects; Depo → Wiki
+**Ne işe yarar:** Projects: Issue ve PR'ları pano (kanban), tablo ya da zaman çizelgesi olarak planlama aracı; alanlar (öncelik, tahmin, sprint) eklenir. Wiki: depoya bağlı ayrı bir belge sitesi, kod gibi PR'dan geçmez.
+**Senin projelerinde:** İkisi de kullanılmıyor: iş takibi Rota sayfasında ve Pusula'da, belgeler depodaki `docs/` klasöründe (PR ve gözden geçirmeden geçsin diye). Boş Wiki ve Projects ayarlardan kapatılabilir.
+**Karşılaştırma:** docs/ klasörü: kodla aynı PR'da değişir; sürümlenir; bizim tercihimiz
+Wiki: hızlı düzenleme; gözden geçirme yok; ayrı geçmiş
+Projects: planlama panosu; Issue ve PR'lar kart olur; ekip işi
+**Anahtar:** Projects pano, Wiki ayrı belge, docs/ tercih
+
+### Insights: Pulse, Contributors, Community, Network, Actions metrikleri
+**Nerede:** Depo → Insights → Pulse, Contributors, Community, Community standards, Commits, Code frequency, Network, Forks, Actions usage metrics, Actions performance metrics
+**Ekran:** ortak/github-insights-pulse.webp | Pulse: seçilen dönemde birleştirilen PR (71), açılan ve kapanan Issue'lar, commit sayısı, eklenen ve silinen satırlar, en çok commit atanlar
+**Ne işe yarar:** Pulse bir haftanın özetidir (ekip toplantısı öncesi). Community standards README, lisans, katkı rehberi, davranış kuralları gibi dosyaların varlığını denetler. Network dalların çizgi grafiği. Actions usage metrics hangi iş akışının ne kadar dakika harcadığını gösterir; ücretli dakika aşımında ilk bakılacak yer.
+**Anahtar:** Pulse haftalık özet, Community standards, Actions dakikası
+
+## Settings: geri kalan menüler
+
+### Collaborators, Moderation ve sudo kipi
+**Nerede:** Settings → Collaborators; Settings → Moderation
+**Ekran:** ortak/github-sudo.webp | Hassas bir ayar sayfasında (Collaborators) GitHub kimliği yeniden doğrulatıyor: passkey, GitHub Mobile, doğrulama uygulaması ya da e-posta kodu
+**Ne işe yarar:** Collaborators depoya kişi davet eder ve rol verir (Read, Triage, Write, Maintain, Admin). Moderation herkese açık depoda yorum ve etkileşim sınırları koyar (ör. yeni hesaplar 24 saat yorum yapamasın). Kişi ekleme, silme, anahtar görme gibi hassas işlerde GitHub "sudo kipi"ne girer ve parolayı ya da passkey'i yeniden ister; bir süre sonra tekrar sorar.
+**Dikkat:** En dar rolü ver: dokümana katkı için Triage ya da Write yeter, Admin depo silmeyi de kapsar.
+**Anahtar:** rol, Read Write Admin, sudo kipi, etkileşim sınırı
+
+### Tags ve sürüm etiketleri
+**Nerede:** Settings → Tags (etiket koruma kuralları); Code → Tags
+**Ne işe yarar:** Etiket (tag) belli bir commit'e kalıcı ad verir (`v1.2.0`). Release bir etiketin üstüne not ve dosya ekler. Etiket kuralları `v*` gibi etiketlerin silinmesini ya da yeniden yazılmasını engeller.
+**Senin projelerinde:** Masaüstü sürümleri `v1.4.1` gibi etiketlerle yayımlanıyor; etiketi iş akışı kendisi oluşturuyor.
+**Anahtar:** tag kalıcı ad, Release üstüne not, etiket koruma
+
+### Actions ayarları: izinler, saklama süresi, fork onayı
+**Nerede:** Settings → Actions → General (Runners, Policies, OIDC alt menüleri)
+**Ekran:** ortak/github-actions-ayarlari.webp | Actions permissions: hangi eylemlerin kullanılabileceği, eylemlerin tam SHA ile sabitlenmesini zorunlu kılma, günlük ve çıktıların saklama süresi (90 gün)
+**Ne işe yarar:** Hangi dış eylemlerin çalışabileceği, varsayılan `GITHUB_TOKEN` yetkisi (salt okuma önerilir), çatallanmış (fork) depolardan gelen PR'larda iş akışının onaysız çalışıp çalışmayacağı, günlüklerin kaç gün saklanacağı. Runners kendi makinende iş çalıştırmak içindir.
+**Dikkat:** Herkese açık depoda "fork PR'larında onay iste" açık kalmalı; yoksa yabancı biri iş akışında kod çalıştırabilir.
+**Anahtar:** izinli eylemler, SHA sabitleme, saklama 90 gün, fork onayı, runner
+
+### Webhooks ve Environments
+**Nerede:** Settings → Webhooks; Settings → Environments
+**Ekran:** ortak/github-webhooks.webp | Webhooks: tanımlı kanca yok; Cloudflare bağlantısı GitHub App üzerinden kurulu olduğu için ayrı webhook gerekmiyor
+**Ekran:** ortak/github-ortamlar.webp | Environments: ortam tanımlı değil; ortam yayına onay ve ortama özel gizli değer gerektiğinde açılır
+**Ne işe yarar:** Webhook: depoda olay olunca (push, PR, release) verdiğin adrese POST isteği gönderir. Environment: "production" gibi bir ortam için yayından önce onaylayan kişi, bekleme süresi, yalnız belli dallardan yayın ve ortama özel gizli değerler.
+**Ne zaman:** Bir kurum kurulumunda canlıya çıkışı bir yöneticinin onaylaması istenirse Environment; kendi sunucun her push'ta bir şey yapsın istenirse webhook.
+**Anahtar:** webhook POST, environment onay, ortam gizli değeri
+
+### Copilot, Codespaces ve Advanced Security
+**Nerede:** Settings → Copilot; Settings → Codespaces; Settings → Advanced Security
+**Ekran:** ortak/github-gelismis-guvenlik.webp | Advanced Security: özel güvenlik açığı bildirimi (kapalı), bağımlılık grafiği (açık), Dependabot uyarıları (açık), zararlı paket uyarıları (kapalı); aşağıda gizli anahtar ve kod taraması
+**Ne işe yarar:** Copilot: depoda yapay zekâ kod incelemesi ve ajan ayarları. Codespaces: tarayıcıda çalışan geliştirme ortamı (makine türü, ön derleme). Advanced Security: bağımlılık grafiği, Dependabot uyarıları ve güvenlik güncellemeleri, gizli anahtar taraması ve itme koruması (push protection), kod taraması (CodeQL), özel güvenlik açığı bildirimi.
+**Ne zaman:** Herkese açık depolarda kod taraması ücretsizdir; açmak için "Set up" → Default yeterli. Özel açık bildirimini açmak, açığı bulan kişinin herkese açık Issue yerine sana gizli yazmasını sağlar.
+**Anahtar:** CodeQL, push protection, özel açık bildirimi, zararlı paket uyarısı
+
+### Deploy keys
+**Nerede:** Settings → Deploy keys
+**Ne işe yarar:** Tek bir depoya erişen SSH anahtarı (ör. sunucunun özel depoyu çekmesi için); varsayılan salt okuma. GitHub artık daha ince yetki için GitHub App öneriyor.
+**Senin projelerinde:** Kullanılmıyor: sunucudaki betikler herkese açık depoları HTTPS ile çekiyor.
+**Anahtar:** depo başına SSH, salt okuma, GitHub App önerisi
+
+## Hesap ayarları: geri kalan menüler
+
+### Public profile, Account, Appearance
+**Nerede:** Profil → Settings → Public profile; Account; Appearance; Accessibility
+**Ekran:** ortak/github-hesap-profil.webp | Hesap ayarlarının sol menüsü ve Public profile: ad, herkese görünen e-posta, kısa tanıtım, bağlantılar, profil fotoğrafı
+**Ne işe yarar:** Public profile ziyaretçinin gördüğü bilgiler (ad, tanıtım, site, sosyal bağlantılar); profil README'si ayrı bir depoyla (`ysfdurak/ysfdurak`) yapılır. Account kullanıcı adını değiştirme, hesabı silme ve dışa aktarma. Appearance tema, Accessibility klavye kısayolları ve hareket ayarları.
+**Ne zaman:** Portföy için profile ad, unvan ve ysfdurak.com bağlantısı yazılır; boş ad ve tanıtım işe alımcıya eksik görünür.
+**Dikkat:** Kullanıcı adı değişirse eski depo adresleri bir süre yönlenir ama site, rozet ve belgelerdeki bağlantılar güncellenmelidir.
+**Anahtar:** profil, profil README, kullanıcı adı değişimi
+
+### Emails, Sessions, Credentials
+**Nerede:** Settings → Emails; Sessions; Credentials
+**Ne işe yarar:** Emails: hesaptaki adresler ve "e-postamı gizli tut" (commit'lerde `...@users.noreply.github.com` kullanılır). Sessions: açık oturumlar ve GitHub Mobile cihazları; tanımadığın oturumu buradan kapatırsın. Credentials: passkey ve güvenlik anahtarları gibi kayıtlı kimlik bilgileri.
+**Dikkat:** "Block command line pushes that expose my email" açık olursa gerçek adresli commit gönderimi reddedilir; çözüm noreply adresini `git config user.email` olarak yazmaktır.
+**Anahtar:** noreply e-posta, oturum kapatma, passkey
+
+### Applications ve Developer settings
+**Nerede:** Settings → Applications (Installed GitHub Apps, Authorized GitHub Apps, Authorized OAuth Apps); Settings → Developer settings
+**Ekran:** ortak/github-uygulamalar.webp | Kurulu GitHub uygulamaları: ChatGPT Codex Connector, Claude ve Cloudflare Workers and Pages; her birinin Configure düğmesiyle hangi depolara erişeceği seçilir
+**Ne işe yarar:** GitHub App depolara izinle bağlanan uygulamadır (Cloudflare'in derlemesi, Claude'un PR açması). Configure içinde "All repositories" yerine "Only select repositories" seçilerek erişim daraltılır. Developer settings kendi uygulamanı ya da kişisel erişim anahtarını oluşturduğun yerdir.
+**Senin projelerinde:** Yeni bir depo açıldığında Cloudflare ya da Claude o depoyu görmüyorsa sebep çoğunlukla buradaki depo listesidir: Configure → depoyu ekle.
+**Anahtar:** GitHub App, Configure, seçili depolar, Developer settings
+
+### Billing, Repositories, Packages, Security log
+**Nerede:** Settings → Billing and licensing; Repositories; Packages; Security log
+**Ne işe yarar:** Billing: plan, Actions dakikaları, Packages ve Codespaces kullanımı, harcama sınırları. Repositories: bütün depoların listesi ve silinen depoları geri getirme (90 gün). Packages: ghcr.io imajları. Security log: hesabındaki güvenlikle ilgili her olay (giriş, anahtar oluşturma, uygulama yetkisi, 2FA değişikliği); "Export" ile indirilir.
+**Senaryo:** Bir sabah tanımadığın bir PR görüyorsun ve "anahtarım mı çalındı?" diye düşünüyorsun. Nereye bakarsın? → Settings → Security log: son anahtar oluşturma, uygulama yetkilendirme ve girişler; şüpheli bir şey varsa Sessions'tan oturumu kapat, Developer settings'ten anahtarları sil, parolayı ve 2FA'yı yenile.
+**Anahtar:** Actions dakikası, silinen depoyu geri getir, Security log
+
+## Sorun giderme: şu olursa şuna bak
+
+### PR'da kontrol kırmızı
+**Ne işe yarar:** Kırmızı kontrol "birleştirme" düğmesini kilitler (kural seti testleri zorunlu tutuyor).
+**Akış:** PR → Checks → kırmızı iş → kırmızı adım → günlüğün son 30 satırı → hata bizim kodumuzda mı (test, derleme) yoksa geçici mi (ağ, zaman aşımı) → kodsa düzelt ve aynı dala gönder; geçiciyse Re-run failed jobs
+**Senin projelerinde:** "Workers Builds" adlı Cloudflare önizleme kontrolü dallarda kırmızı olabilir; zorunlu kontrol değildir, nedeni önizleme ayarıdır (Cloudflare kitapçığında anlatıldı).
+**Anahtar:** Checks, günlüğün sonu, Re-run, zorunlu kontrol
+
+### Push reddedildi
+**Ne işe yarar:** Gönderimin reddedilme mesajı nedeni söyler; en sık dört neden var.
+**Karşılaştırma:** protected branch: main'e doğrudan gönderim yasak; dala gönder ve PR aç
+non-fast-forward (rejected): uzakta senin olmayan commit var; önce `git pull --rebase`
+push protection: gönderimde gizli anahtar bulundu; anahtarı commit'ten çıkar ve iptal et
+403 / Permission denied: yetki yok; token süresi, depo erişimi ya da yanlış hesap
+**Anahtar:** protected branch, non-fast-forward, push protection, 403
+
+### Zamanlanmış iş çalışmadı
+**Ne işe yarar:** `schedule` ile çalışan iş akışları zamanında başlamayabilir.
+**Karşılaştırma:** Birkaç dakika geç başladı: normal; GitHub yoğunlukta zamanlanmış işleri geciktirir
+Hiç çalışmadı: 60 gün etkinlik olmayan depoda zamanlanmış işler durur; Actions'ta "Enable workflow"
+Yalnız main'de çalışır: cron yalnız varsayılan daldaki dosyadan okunur
+**Senin projelerinde:** `is-izleme.yml` her gün iş akışlarının son çalışmasına bakıp geciken varsa Issue açıyor; bu sorun böyle yakalanıyor.
+**Anahtar:** gecikme normal, 60 gün kuralı, varsayılan dal
+
+### Cloudflare ya da Claude yeni depoyu görmüyor
+**Ne işe yarar:** Uygulama depoya erişemiyorsa derleme başlamaz ya da Claude dal açamaz.
+**Akış:** Settings → Applications → ilgili uygulama → Configure → Repository access → depoyu ekle → Save → uygulamada yeniden dene
+**Anahtar:** GitHub App erişimi, Configure, seçili depolar
 
 ## Komut satırı: git ve gh
 
@@ -272,6 +410,7 @@ gh api: GitHub REST API'ye doğrudan istek
 
 ### Yeni depo (New repository)
 **Nerede:** Sağ üst + → New repository
+**Ekran:** ortak/github-yeni-depo.webp | Create a new repository: sahip ve ad, açıklama, görünürlük (Public), README, .gitignore ve lisans seçimleri
 **Ne işe yarar:** Depo adı, açıklama, görünürlük (Public herkese açık, Private yalnız davet edilenler), başlangıç dosyaları (README, .gitignore şablonu, lisans) seçilir. "Template repository" olarak işaretli bir depodan da başlatılabilir.
 **Ne zaman:** Her yeni proje. Portföy için Public; müşteri ya da kişisel veri içeren iş için Private.
 **Senin projelerinde:** Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor.
@@ -296,6 +435,7 @@ Clone: depoyu bilgisayarına indirir
 
 ### Dosya geçmişi, blame, kalıcı bağlantı
 **Nerede:** Bir dosyayı aç → History, Blame; satır numarasına tıkla
+**Ekran:** ortak/github-blame.webp | README.md'nin Blame görünümü: solda her satır bloğunu en son değiştiren commit ve tarihi, sağda satırlar; üstte History
 **Ne işe yarar:** History dosyanın değiştiği commit'leri listeler. Blame her satırı en son kimin, hangi commit'le değiştirdiğini gösterir ("bu satır neden böyle?" sorusunun cevabı). Satır numarasına tıklayınca `#L36` bağlantısı oluşur; `y` tuşu bağlantıyı commit'e sabitler (dosya değişse de aynı satırı gösterir).
 **Senin projelerinde:** Ünite Atölyesi'ndeki "Kaynak" bağlantıları bu satır bağlantıları.
 **Anahtar:** History, Blame, #L satır, y kalıcı bağlantı

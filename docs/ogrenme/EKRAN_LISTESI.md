@@ -1,6 +1,6 @@
 # Çekilecek ekran görüntüleri
 
-Durum (6 Aralık 2026): işaretli olanlar çekildi ve `docs/ogrenme/gorsel/ortak/` altında. Çekim yöntemi: Claude masaüstü uygulamasının tarayıcı panosu, 1280×800 görünüm; çekmeden önce sayfadaki e-posta, IP ve hesap kimlikleri betikle gizlendi.
+Durum (6 Aralık 2026): işaretli olanlar çekildi; GitHub ve Cloudflare'de toplam 57 görüntü. Gizlilik nedeniyle bilerek çekilmeyenler: GitHub Sessions (şehir ve telefon modeli) ve Security log (anahtar son ekleri) ve `docs/ogrenme/gorsel/ortak/` altında. Çekim yöntemi: Claude masaüstü uygulamasının tarayıcı panosu, 1280×800 görünüm; çekmeden önce sayfadaki e-posta, IP ve hesap kimlikleri betikle gizlendi.
 
 Kural: Ekran görüntülerini kullanıcıdan istemiyoruz. Bilgisayar (Claude in Chrome ya da masaüstü bağlantısı) bağlı olduğunda Claude bu listeyi kendisi çeker, maskeler, `docs/ogrenme/gorsel/ortak/` altına `.webp` olarak koyar ve ilgili kitapçık maddesine `**Ekran:**` satırı ekler. Bağlantı yoksa liste bekler; bir sonraki bağlantıda ilk iş budur.
 
@@ -23,7 +23,7 @@ Hiçbir ayar değiştirilmez, hiçbir düğmeye basılmaz: yalnız sayfa açıl�
 - [x] Compute & AI → Workers & Pages listesi ve bir Worker'ın Settings sekmesi
 - [x] Storage & databases → D1 ve R2
 - [x] Manage account → Audit logs, Notifications
-- [ ] Profil → API Tokens (değerler gizli)
+- [x] Profil → API Tokens (değerler gizli)
 
 ## GitHub (github.com/ysfdurak)
 - [x] Depo ana sayfası: Code sekmesi, dallar, README
@@ -32,7 +32,7 @@ Hiçbir ayar değiştirilmez, hiçbir düğmeye basılmaz: yalnız sayfa açıl�
 - [x] Security: Dependabot ve code scanning
 - [x] Settings: General, Branches (kurallar), Secrets and variables, Pages
 - [x] Insights: Traffic
-- [ ] Hesap Settings: SSH keys, Developer settings → tokens (değerler gizli)
+- [x] Hesap Settings: SSH keys, Developer settings → tokens (değerler gizli)
 
 ## Sunucu ve Windows
 - [ ] PowerShell'den `ssh ysf` ile bağlanmış terminal (IP gizli)
