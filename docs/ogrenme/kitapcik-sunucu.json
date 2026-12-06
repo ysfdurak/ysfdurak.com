@@ -9567,6 +9567,1056 @@
     {
       "id": "ks-cloudflare-78",
       "tur": "yaz",
+      "soru": "SSL/TLS → Edge Certificates: bütün düğmeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır. Senin projelerinde: HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı. Dikkat: Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.",
+      "ozet": {
+        "konu": "SSL/TLS → Edge Certificates: bütün düğmeler",
+        "arka": "**Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates\n\n**Ne işe yarar:** Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.\n\n**Senin projelerinde:** HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.\n\n**Dikkat:** Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.",
+        "nerede": "ysfdurak.com → SSL/TLS → Edge Certificates",
+        "ne": "Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.",
+        "dikkat": "Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.",
+        "agac": {
+          "ad": "Edge Certificates",
+          "alt": [
+            {
+              "ad": "Order an advanced certificate: ücretli (Advanced Certificate Manager); sertifikayı kendin seçersin (CA, süre, alan adları). Bizde yok; Worker özel alan adlarının sertifikasını Cloudflare kendisi üretiyor",
+              "alt": []
+            },
+            {
+              "ad": "Upload a custom certificate: başka yerden aldığın sertifikayı yüklersin; Business ve üstü planlarda",
+              "alt": []
+            },
+            {
+              "ad": "Disable Universal SSL: ücretsiz paylaşılan sertifikayı kapatır. Basarsan sitenin HTTPS'i hemen bozulur; hiç basma",
+              "alt": []
+            },
+            {
+              "ad": "Select a Certificate Authority: Universal sertifikayı hangi kurumun vereceği (Let's Encrypt, Google, SSL.com). Değiştirmek yalnız sertifikanın yenilenmesini etkiler; ziyaretçi farkı görmez",
+              "alt": []
+            },
+            {
+              "ad": "Always Use HTTPS [bizde: kapalı]",
+              "alt": [
+                {
+                  "ad": "Açık: http:// ile gelen her isteği 301 ile https://'e çevirir",
+                  "alt": []
+                },
+                {
+                  "ad": "Kapalı: http isteği olduğu gibi geçer; yönlendirmeyi uygulama ya da Worker yapmalı",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "HSTS [bizde: Cloudflare'de açılmamış, \"Enable HSTS\" düğmesi duruyor]: tarayıcıya bir süre boyunca siteye yalnız HTTPS ile gelmesini söyler. Max-Age (süre), Include subdomains (bütün alt adresler), Preload (tarayıcıların hazır listesine girmek) seçenekleri var",
+              "alt": []
+            },
+            {
+              "ad": "Minimum TLS Version [bizde: TLS 1.0, varsayılan]",
+              "alt": [
+                {
+                  "ad": "1.0 ve 1.1: çok eski cihazlar da bağlanır; bu sürümlerin bilinen zayıflıkları var",
+                  "alt": []
+                },
+                {
+                  "ad": "1.2: bugün önerilen alt sınır; 2014 sonrası tarayıcıların hepsi destekler",
+                  "alt": []
+                },
+                {
+                  "ad": "1.3: yalnız yeni tarayıcılar; eski kurumsal bilgisayarlar bağlanamayabilir",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Opportunistic Encryption [bizde: açık]: HTTP ile gelen ziyaretçiye \"şifreli yol da var\" bilgisini verir; zararsız",
+              "alt": []
+            },
+            {
+              "ad": "TLS 1.3 [bizde: açık]: en hızlı ve en güvenli TLS sürümüne izin verir; açık kalmalı",
+              "alt": []
+            },
+            {
+              "ad": "Automatic HTTPS Rewrites [bizde: açık]: sayfadaki http:// bağlantıları, https karşılığı varsa https'e çevirir (\"karışık içerik\" uyarısını önler)",
+              "alt": []
+            },
+            {
+              "ad": "Certificate Transparency Monitoring [bizde: kapalı]: alan adına başka biri sertifika aldırırsa e-postayla haber verir. Açmanın zararı yok",
+              "alt": []
+            },
+            {
+              "ad": "Total TLS [bizde: kapalı, kilitli]: her alt adres için ayrı sertifika üretir; ücretli",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Always Use HTTPS",
+        "HSTS",
+        "Minimum TLS Version",
+        "TLS 1.3",
+        "Automatic HTTPS Rewrites",
+        "Universal SSL"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → SSL/TLS → Edge Certificates",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Ziyaretçinin tarayıcısıyla Cloudflare…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### SSL/TLS → Edge Certificates: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-78s",
+      "tur": "senaryo",
+      "soru": "Minimum TLS'i 1.3 yaptın, depodaki eski bir el terminali siteye bağlanamıyor. Neden?",
+      "cevap": "Eski cihazın tarayıcısı ya da işletim sistemi en çok TLS 1.2 konuşuyor. Ayarı 1.2'ye geri al.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Always Use HTTPS",
+        "HSTS",
+        "Minimum TLS Version",
+        "TLS 1.3",
+        "Automatic HTTPS Rewrites",
+        "Universal SSL"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → SSL/TLS → Edge Certificates",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Ziyaretçinin tarayıcısıyla Cloudflare…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### SSL/TLS → Edge Certificates: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-79",
+      "tur": "yaz",
+      "soru": "SSL/TLS → Origin Server ve Client Certificates: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Origin Server sayfasında \"Create Certificate\" düğmesi var. Bu düğme sunucuna kurman için Cloudflare imzalı bir sertifika üretir (süresi 15 yıla kadar seçilebilir). Bu sertifikaya yalnız Cloudflare güvenir, tarayıcılar güvenmez. Client Certificates sayfası tersini yapar: siteye bağlanan cihazdan sertifika ister (mTLS). \"Hosts → Edit\" ile mTLS'in hangi alt adreslerde çalışacağı seçilir. Senin projelerinde: İkisi de kullanılmıyor. Sunucuda Caddy, Let's Encrypt'ten DNS doğrulamasıyla gerçek sertifika alıyor; Full (strict) bununla çalışıyor. Client Certificates listesi boş, Hosts süzgeci \"All statuses\". Dikkat: Origin sertifikasının özel anahtarı yalnız oluşturma anında bir kez gösterilir. Kaybedersen sertifikayı yeniden üretmen gerekir.",
+      "ozet": {
+        "konu": "SSL/TLS → Origin Server ve Client Certificates",
+        "arka": "**Nerede:** ysfdurak.com → SSL/TLS → Origin Server; SSL/TLS → Client Certificates\n\n**Ne işe yarar:** Origin Server sayfasında \"Create Certificate\" düğmesi var. Bu düğme sunucuna kurman için Cloudflare imzalı bir sertifika üretir (süresi 15 yıla kadar seçilebilir). Bu sertifikaya yalnız Cloudflare güvenir, tarayıcılar güvenmez. Client Certificates sayfası tersini yapar: siteye bağlanan cihazdan sertifika ister (mTLS). \"Hosts → Edit\" ile mTLS'in hangi alt adreslerde çalışacağı seçilir.\n\n**Senin projelerinde:** İkisi de kullanılmıyor. Sunucuda Caddy, Let's Encrypt'ten DNS doğrulamasıyla gerçek sertifika alıyor; Full (strict) bununla çalışıyor. Client Certificates listesi boş, Hosts süzgeci \"All statuses\".\n\n**Dikkat:** Origin sertifikasının özel anahtarı yalnız oluşturma anında bir kez gösterilir. Kaybedersen sertifikayı yeniden üretmen gerekir.",
+        "nerede": "ysfdurak.com → SSL/TLS → Origin Server; SSL/TLS → Client Certificates",
+        "ne": "Origin Server sayfasında \"Create Certificate\" düğmesi var. Bu düğme sunucuna kurman için Cloudflare imzalı bir sertifika üretir (süresi 15 yıla kadar seçilebilir). Bu sertifikaya yalnız Cloudflare güvenir, tarayıcılar güvenmez. Client Certificates sayfası tersini yapar: siteye bağlanan cihazdan sertifika ister (mTLS). \"Hosts → Edit\" ile mTLS'in hangi alt adreslerde çalışacağı seçilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İkisi de kullanılmıyor. Sunucuda Caddy, Let's Encrypt'ten DNS doğrulamasıyla gerçek sertifika alıyor; Full (strict) bununla çalışıyor. Client Certificates listesi boş, Hosts süzgeci \"All statuses\".",
+        "dikkat": "Origin sertifikasının özel anahtarı yalnız oluşturma anında bir kez gösterilir. Kaybedersen sertifikayı yeniden üretmen gerekir.",
+        "kars": [
+          {
+            "baslik": "Origin sertifikası",
+            "maddeler": [
+              "15 yıl, yenileme derdi yok",
+              "turuncu bulut kapanırsa tarayıcı hata verir"
+            ]
+          },
+          {
+            "baslik": "Let's Encrypt (bizim yol)",
+            "maddeler": [
+              "90 günlük, Caddy kendisi yeniler",
+              "bulut kapansa da geçerli"
+            ]
+          },
+          {
+            "baslik": "Client sertifikası (mTLS)",
+            "maddeler": [
+              "yalnız sertifikası olan cihaz girer",
+              "kurum içi API ve cihazlar için"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Origin CA",
+        "Create Certificate",
+        "mTLS",
+        "Client Certificates"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → SSL/TLS → Origin Server; SSL/TLS → Client Certificates",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Origin Server sayfasında \"Create…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### SSL/TLS → Origin Server ve Client Certificates"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-80",
+      "tur": "yaz",
+      "soru": "Network: bütün düğmeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cloudflare'in hangi bağlantı türlerini kabul edeceğini ve kökene hangi bilgileri ekleyeceğini belirler.",
+      "ozet": {
+        "konu": "Network: bütün düğmeler",
+        "arka": "**Nerede:** ysfdurak.com → Network\n\n**Ne işe yarar:** Cloudflare'in hangi bağlantı türlerini kabul edeceğini ve kökene hangi bilgileri ekleyeceğini belirler.",
+        "nerede": "ysfdurak.com → Network",
+        "ne": "Cloudflare'in hangi bağlantı türlerini kabul edeceğini ve kökene hangi bilgileri ekleyeceğini belirler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Network",
+          "alt": [
+            {
+              "ad": "IPv6 Compatibility [bizde: açık, kilitli]: IPv6 ile gelen ziyaretçiyi kabul eder, kökene IPv4 ile gider; ücretsiz planda panodan kapatılamıyor",
+              "alt": []
+            },
+            {
+              "ad": "gRPC [bizde: kapalı, kilitli]: gRPC protokolünü kökene geçirir; bizde gRPC kullanan servis yok",
+              "alt": []
+            },
+            {
+              "ad": "WebSockets [bizde: açık]: kalıcı iki yönlü bağlantılar (canlı bildirim, sohbet) geçer. Kapatırsan bu bağlantılar kurulamaz",
+              "alt": []
+            },
+            {
+              "ad": "Pseudo IPv4 [bizde: Off]",
+              "alt": [
+                {
+                  "ad": "Off: kökene IPv6 adres olduğu gibi gider",
+                  "alt": []
+                },
+                {
+                  "ad": "Add header: IPv6 ziyaretçiye sahte bir IPv4 üretip ayrı başlıkta ekler",
+                  "alt": []
+                },
+                {
+                  "ad": "Overwrite headers: ziyaretçi IP başlıklarını bu sahte IPv4 ile değiştirir; yalnız IPv6 okuyamayan eski yazılımlar için",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "IP Geolocation [bizde: açık]: kökene `CF-IPCountry` başlığıyla ziyaretçinin ülkesini ekler; ölçüm servisi ülkeyi buradan okuyabilir",
+              "alt": []
+            },
+            {
+              "ad": "Maximum Upload Size [bizde: 100 MB]: tek bir istekle gönderilebilecek en büyük dosya. Ücretsiz planda üst sınır 100 MB; daha fazlası için plan yükseltmek gerekir. Daha büyük gönderim 413 hatası alır",
+              "alt": []
+            },
+            {
+              "ad": "Onion Routing [bizde: açık]: Tor tarayıcısıyla gelenlere .onion yolunu sunar; Tor ziyaretçisinin karşısına daha az doğrulama çıkar",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "WebSockets",
+        "IPv6",
+        "Pseudo IPv4",
+        "CF-IPCountry",
+        "413",
+        "100 MB"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Network",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Cloudflare'in hangi bağlantı türlerini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Network: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-80s",
+      "tur": "senaryo",
+      "soru": "VPS'teki bir projeye 150 MB'lık dosya yükleyen kullanıcı 413 hatası alıyor. Nereye bakarsın?",
+      "cevap": "Network → Maximum Upload Size 100 MB'ta duruyor ve ücretsiz planda artırılamıyor. Çözüm dosyayı parçalara bölüp göndermek ya da yüklemeyi tarayıcıda işlemek.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "WebSockets",
+        "IPv6",
+        "Pseudo IPv4",
+        "CF-IPCountry",
+        "413",
+        "100 MB"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Network",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Cloudflare'in hangi bağlantı türlerini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Network: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-81",
+      "tur": "yaz",
+      "soru": "Caching → Configuration: bütün düğmeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cloudflare'in önbelleğini temizleme düğmeleri ve önbelleğin genel davranışı bu sayfadadır. Senin projelerinde: Statik siteler Workers Static Assets ile yayınlanıyor; her yayında dosya adları değiştiği için temizlemeye pek gerek kalmıyor. Dikkat: Purge ve Invalidate, Worker'ın kendi önbelleğini (Workers Cache) etkilemez. Onu Worker kodu `ctx.cache.purge()` ile temizler.",
+      "ozet": {
+        "konu": "Caching → Configuration: bütün düğmeler",
+        "arka": "**Nerede:** ysfdurak.com → Caching → Configuration\n\n**Ne işe yarar:** Cloudflare'in önbelleğini temizleme düğmeleri ve önbelleğin genel davranışı bu sayfadadır.\n\n**Senin projelerinde:** Statik siteler Workers Static Assets ile yayınlanıyor; her yayında dosya adları değiştiği için temizlemeye pek gerek kalmıyor.\n\n**Dikkat:** Purge ve Invalidate, Worker'ın kendi önbelleğini (Workers Cache) etkilemez. Onu Worker kodu `ctx.cache.purge()` ile temizler.",
+        "nerede": "ysfdurak.com → Caching → Configuration",
+        "ne": "Cloudflare'in önbelleğini temizleme düğmeleri ve önbelleğin genel davranışı bu sayfadadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Statik siteler Workers Static Assets ile yayınlanıyor; her yayında dosya adları değiştiği için temizlemeye pek gerek kalmıyor.",
+        "dikkat": "Purge ve Invalidate, Worker'ın kendi önbelleğini (Workers Cache) etkilemez. Onu Worker kodu `ctx.cache.purge()` ile temizler.",
+        "agac": {
+          "ad": "Caching Configuration",
+          "alt": [
+            {
+              "ad": "Custom Purge: seçtiğin URL'leri, alt adresleri (hostname), ön ekleri ya da etiketleri önbellekten siler. Sonraki istek kökene gider",
+              "alt": []
+            },
+            {
+              "ad": "Purge Everything: bölgenin bütün önbelleğini siler. Bütün ziyaretçiler bir süre kökene gider; sunucu yükü kısa süre artar",
+              "alt": []
+            },
+            {
+              "ad": "Custom Invalidation ve Invalidate Everything (Eylül 2026'da geldi): içeriği silmez, \"bayat\" diye işaretler. Cloudflare kökene \"değişti mi?\" diye sorar; değişmeyen dosyayı yeniden indirmez. Köken `ETag` ya da `Last-Modified` göndermeli",
+              "alt": []
+            },
+            {
+              "ad": "Caching Level [bizde: Standard]",
+              "alt": [
+                {
+                  "ad": "No query string: yalnız soru işaretsiz adresleri önbelleğe alır",
+                  "alt": []
+                },
+                {
+                  "ad": "Ignore query string: `?v=2` farkını yok sayar, herkese aynı kopyayı verir",
+                  "alt": []
+                },
+                {
+                  "ad": "Standard: soru işaretinden sonrası farklıysa ayrı kopya tutar (önerilen)",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Browser Cache TTL [bizde: Respect Existing Headers]: tarayıcının dosyayı ne kadar saklayacağı. Bu değerde karar sitenin kendi `Cache-Control` başlığına kalır; bir süre seçersen başlığı ezer",
+              "alt": []
+            },
+            {
+              "ad": "Crawler Hints [bizde: kapalı, beta]: içerik değişince arama motorlarına haber verir (IndexNow)",
+              "alt": []
+            },
+            {
+              "ad": "Always Online [bizde: kapalı]: köken çökünce Internet Archive'daki eski kopyayı gösterir",
+              "alt": []
+            },
+            {
+              "ad": "Development Mode [bizde: kapalı]: 3 saat boyunca önbelleği atlar, her istek kökene gider; tasarım değişikliğini anında görmek için. Süre bitince kendiliğinden kapanır",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Purge",
+        "Invalidate",
+        "Caching Level",
+        "Browser Cache TTL",
+        "Development Mode",
+        "Always Online"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Caching → Configuration",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Cloudflare'in önbelleğini temizleme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Caching → Configuration: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-81s",
+      "tur": "senaryo",
+      "soru": "Siteyi güncelledin ama ziyaretçi eski CSS'i görüyor. Ne yaparsın?",
+      "cevap": "Önce tarayıcıda Ctrl+F5 dene. Değişmiyorsa Custom Purge'e o dosyanın tam URL'sini yaz. Purge Everything son çaredir.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Purge",
+        "Invalidate",
+        "Caching Level",
+        "Browser Cache TTL",
+        "Development Mode",
+        "Always Online"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Caching → Configuration",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Cloudflare'in önbelleğini temizleme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Caching → Configuration: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-82",
+      "tur": "yaz",
+      "soru": "Caching → Tiered Cache: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Açıkken Cloudflare'in veri merkezleri kökene doğrudan gitmez; önce bölgedeki üst bir veri merkezine sorar. Böylece kökene giden istek sayısı azalır. Senin projelerinde: Tiered Cache Topology kapalı. Sitelerin çoğu Workers'ta çalıştığı için kökene giden trafik zaten az; VPS projelerinde trafik arttığında açılabilir.",
+      "ozet": {
+        "konu": "Caching → Tiered Cache",
+        "arka": "**Nerede:** ysfdurak.com → Caching → Tiered Cache\n\n**Ne işe yarar:** Açıkken Cloudflare'in veri merkezleri kökene doğrudan gitmez; önce bölgedeki üst bir veri merkezine sorar. Böylece kökene giden istek sayısı azalır.\n\n**Senin projelerinde:** Tiered Cache Topology kapalı. Sitelerin çoğu Workers'ta çalıştığı için kökene giden trafik zaten az; VPS projelerinde trafik arttığında açılabilir.",
+        "nerede": "ysfdurak.com → Caching → Tiered Cache",
+        "ne": "Açıkken Cloudflare'in veri merkezleri kökene doğrudan gitmez; önce bölgedeki üst bir veri merkezine sorar. Böylece kökene giden istek sayısı azalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Tiered Cache Topology kapalı. Sitelerin çoğu Workers'ta çalıştığı için kökene giden trafik zaten az; VPS projelerinde trafik arttığında açılabilir.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Kapalı (bizde)",
+            "maddeler": [
+              "her veri merkezi kendi başına kökene gider"
+            ]
+          },
+          {
+            "baslik": "Smart Tiered Cache",
+            "maddeler": [
+              "Cloudflare kökene en yakın üst merkezi seçer",
+              "ücretsiz planda var"
+            ]
+          },
+          {
+            "baslik": "Generic Global / Regional",
+            "maddeler": [
+              "Enterprise seçenekleri"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Tiered Cache",
+        "Smart Tiered Cache",
+        "köken yükü"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Caching → Tiered Cache",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Açıkken Cloudflare'in veri merkezleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Caching → Tiered Cache"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-83",
+      "tur": "yaz",
+      "soru": "Speed → Settings: bütün düğmeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfanın daha hızlı açılması için Cloudflare'in yapabileceği iyileştirmeleri açıp kapatır. \"Enable recommended\" düğmesi önerilen ayarları tek seferde açar. Dikkat: Rocket Loader ve 0-RTT dışındakiler zararsızdır. Açarsan PageSpeed ölçümünü önce ve sonra karşılaştır.",
+      "ozet": {
+        "konu": "Speed → Settings: bütün düğmeler",
+        "arka": "**Nerede:** ysfdurak.com → Speed → Settings\n\n**Ne işe yarar:** Sayfanın daha hızlı açılması için Cloudflare'in yapabileceği iyileştirmeleri açıp kapatır. \"Enable recommended\" düğmesi önerilen ayarları tek seferde açar.\n\n**Dikkat:** Rocket Loader ve 0-RTT dışındakiler zararsızdır. Açarsan PageSpeed ölçümünü önce ve sonra karşılaştır.",
+        "nerede": "ysfdurak.com → Speed → Settings",
+        "ne": "Sayfanın daha hızlı açılması için Cloudflare'in yapabileceği iyileştirmeleri açıp kapatır. \"Enable recommended\" düğmesi önerilen ayarları tek seferde açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Rocket Loader ve 0-RTT dışındakiler zararsızdır. Açarsan PageSpeed ölçümünü önce ve sonra karşılaştır.",
+        "agac": {
+          "ad": "Speed Settings",
+          "alt": [
+            {
+              "ad": "Speed Brain [bizde: kapalı]: kullanıcının tıklayacağı sonraki sayfayı tarayıcıya önceden yükletir (Speculation Rules)",
+              "alt": []
+            },
+            {
+              "ad": "Cloudflare Fonts [bizde: kapalı]: Google Fonts'u Cloudflare'den sunar; ek bağlantı kalkar, ziyaretçinin IP'si Google'a gitmez",
+              "alt": []
+            },
+            {
+              "ad": "Early Hints [bizde: kapalı]: sayfa hazırlanırken tarayıcıya \"şu CSS'i şimdiden al\" der (103 yanıtı)",
+              "alt": []
+            },
+            {
+              "ad": "Rocket Loader [bizde: kapalı]: JavaScript'i sayfa çizildikten sonra yükler. Bazı uygulamaların sırası bozulur; tek sayfa uygulamalarında kapalı kalmalı",
+              "alt": []
+            },
+            {
+              "ad": "Shared Dictionary Compression [bizde: Off]: tarayıcının daha önce indirdiği sürümle fark sıkıştırması yapar; yeni ve deneysel",
+              "alt": []
+            },
+            {
+              "ad": "HTTP/2 [bizde: açık, kilitli]: tek bağlantıda birçok dosya taşır",
+              "alt": []
+            },
+            {
+              "ad": "HTTP/2 to Origin [bizde: açık]: Cloudflare ile köken arasında da HTTP/2 kullanır",
+              "alt": []
+            },
+            {
+              "ad": "HTTP/3 (with QUIC) [bizde: açık]: UDP üzerinde daha hızlı bağlantı; özellikle mobil ağda fark eder",
+              "alt": []
+            },
+            {
+              "ad": "0-RTT Connection Resumption [bizde: kapalı]: daha önce bağlanan ziyaretçinin bağlantısını beklemeden başlatır. Tekrar oynatma (replay) riski yüzünden kapalı kalması güvenli",
+              "alt": []
+            },
+            {
+              "ad": "Polish: görselleri sıkıştırır; ücretli (Pro)",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Speed Brain",
+        "Early Hints",
+        "Rocket Loader",
+        "HTTP/3",
+        "0-RTT",
+        "Polish"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Speed → Settings",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Sayfanın daha hızlı açılması için…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Speed → Settings: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-84",
+      "tur": "yaz",
+      "soru": "Speed → Smart Shield: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kökeni (sunucuyu) aşırı yükten korumaya yönelik özellikleri tek sayfada toplar. \"Get started for free\" düğmesi ücretsiz başlangıç sürümünü açar. Senin projelerinde: Kurulmamış. VPS'e giden trafik büyürse ilk bakılacak yerlerden biri.",
+      "ozet": {
+        "konu": "Speed → Smart Shield",
+        "arka": "**Nerede:** ysfdurak.com → Speed → Smart Shield\n\n**Ne işe yarar:** Kökeni (sunucuyu) aşırı yükten korumaya yönelik özellikleri tek sayfada toplar. \"Get started for free\" düğmesi ücretsiz başlangıç sürümünü açar.\n\n**Senin projelerinde:** Kurulmamış. VPS'e giden trafik büyürse ilk bakılacak yerlerden biri.",
+        "nerede": "ysfdurak.com → Speed → Smart Shield",
+        "ne": "Kökeni (sunucuyu) aşırı yükten korumaya yönelik özellikleri tek sayfada toplar. \"Get started for free\" düğmesi ücretsiz başlangıç sürümünü açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kurulmamış. VPS'e giden trafik büyürse ilk bakılacak yerlerden biri.",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Smart Shield",
+        "köken koruması"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Speed → Smart Shield",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Kökeni (sunucuyu) aşırı yükten…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Speed → Smart Shield"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-85",
+      "tur": "yaz",
+      "soru": "DNS → Records: kayıt ekleme formu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Add record\" düğmesine basınca bir form açılır. Kaydedene kadar hiçbir şey değişmez. Dikkat: MX, TXT ve CAA kayıtları proxy'lenemez, gri kalır. Mail sunucusunun A kaydını turuncu yaparsan e-posta gelmez.",
+      "ozet": {
+        "konu": "DNS → Records: kayıt ekleme formu",
+        "arka": "**Nerede:** ysfdurak.com → DNS → Records → Add record\n\n**Ne işe yarar:** \"Add record\" düğmesine basınca bir form açılır. Kaydedene kadar hiçbir şey değişmez.\n\n**Dikkat:** MX, TXT ve CAA kayıtları proxy'lenemez, gri kalır. Mail sunucusunun A kaydını turuncu yaparsan e-posta gelmez.",
+        "nerede": "ysfdurak.com → DNS → Records → Add record",
+        "ne": "\"Add record\" düğmesine basınca bir form açılır. Kaydedene kadar hiçbir şey değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "MX, TXT ve CAA kayıtları proxy'lenemez, gri kalır. Mail sunucusunun A kaydını turuncu yaparsan e-posta gelmez.",
+        "agac": {
+          "ad": "Add record",
+          "alt": [
+            {
+              "ad": "Type: kayıt türü (A, AAAA, CNAME, MX, TXT, CAA…). Seçtiğin türe göre alttaki alanlar değişir",
+              "alt": []
+            },
+            {
+              "ad": "Name: alt adres. `@` kök adres demek; `ivme` yazarsan ivme.ysfdurak.com olur",
+              "alt": []
+            },
+            {
+              "ad": "Content (A için IPv4 address): kaydın gösterdiği yer (IP adresi, başka ad ya da metin)",
+              "alt": []
+            },
+            {
+              "ad": "Proxy status [varsayılan: açık, turuncu bulut]",
+              "alt": [
+                {
+                  "ad": "Turuncu: trafik Cloudflare'den geçer; gerçek IP gizlenir, WAF ve önbellek çalışır",
+                  "alt": []
+                },
+                {
+                  "ad": "Gri (DNS only): yalnız adres söylenir, trafik doğrudan sunucuya gider",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "TTL [varsayılan: Auto]: turuncu bulutta hep Auto (300 sn); gri bulutta 1 dakikadan 1 güne seçilebilir",
+              "alt": []
+            },
+            {
+              "ad": "Comment ve Tags: yalnız senin için not; DNS'i etkilemez",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Add record",
+        "Proxy status",
+        "TTL",
+        "turuncu bulut",
+        "gri bulut"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → DNS → Records → Add record",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "\"Add record\" düğmesine basınca bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### DNS → Records: kayıt ekleme formu"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-86",
+      "tur": "yaz",
+      "soru": "DNS → Settings: DNSSEC: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler. Senin projelerinde: DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir. Dikkat: DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.",
+      "ozet": {
+        "konu": "DNS → Settings: DNSSEC",
+        "arka": "**Nerede:** ysfdurak.com → DNS → Settings\n\n**Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.\n\n**Senin projelerinde:** DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.\n\n**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.",
+        "nerede": "ysfdurak.com → DNS → Settings",
+        "ne": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.",
+        "dikkat": "DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.",
+        "kars": [
+          {
+            "baslik": "Kapalı (bizde)",
+            "maddeler": [
+              "DNS yanıtı imzasız",
+              "zehirleme saldırısına karşı ek koruma yok"
+            ]
+          },
+          {
+            "baslik": "Açık",
+            "maddeler": [
+              "yanıtlar imzalı",
+              "Registrar Cloudflare olduğu için tek tık"
+            ]
+          },
+          {
+            "baslik": "Multi-signer / Multi-provider",
+            "maddeler": [
+              "DNS'i iki sağlayıcıda tutanlar için",
+              "bize gerekmez"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "DNSSEC",
+        "DS kaydı",
+        "Enable DNSSEC",
+        "DNS zehirleme"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → DNS → Settings",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "DNSSEC, DNS yanıtlarını imzalar.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### DNS → Settings: DNSSEC"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-87",
+      "tur": "yaz",
+      "soru": "Security → Settings: bütün düğmeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bölgenin bütün güvenlik ayarları burada gruplanmıştır: API abuse, Bot traffic, DDoS attacks, Client-side abuse ve diğerleri. Her grupta \"Show all … settings\" düğmesi tam listeyi açar. Dikkat: DDoS dışındaki düğmeler varsayılan güvenlik ayarlarıdır ve bölgeyi kapatmaz. Bir düğmeyi açtıktan sonra MCP bağlantısını ve yük testini mutlaka bir kez dene.",
+      "ozet": {
+        "konu": "Security → Settings: bütün düğmeler",
+        "arka": "**Nerede:** ysfdurak.com → Security → Settings\n\n**Ne işe yarar:** Bölgenin bütün güvenlik ayarları burada gruplanmıştır: API abuse, Bot traffic, DDoS attacks, Client-side abuse ve diğerleri. Her grupta \"Show all … settings\" düğmesi tam listeyi açar.\n\n**Dikkat:** DDoS dışındaki düğmeler varsayılan güvenlik ayarlarıdır ve bölgeyi kapatmaz. Bir düğmeyi açtıktan sonra MCP bağlantısını ve yük testini mutlaka bir kez dene.",
+        "nerede": "ysfdurak.com → Security → Settings",
+        "ne": "Bölgenin bütün güvenlik ayarları burada gruplanmıştır: API abuse, Bot traffic, DDoS attacks, Client-side abuse ve diğerleri. Her grupta \"Show all … settings\" düğmesi tam listeyi açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "DDoS dışındaki düğmeler varsayılan güvenlik ayarlarıdır ve bölgeyi kapatmaz. Bir düğmeyi açtıktan sonra MCP bağlantısını ve yük testini mutlaka bir kez dene.",
+        "agac": {
+          "ad": "Security Settings",
+          "alt": [
+            {
+              "ad": "DDoS koruması [her zaman açık, kilitli]: HTTP ve ağ katmanı DDoS kuralları; kapatılamaz. \"Configure overrides\" ile yalnız hassasiyeti değiştirilebilir",
+              "alt": []
+            },
+            {
+              "ad": "Bot fight mode [bizde: kapalı, bilerek]: bilinen botlara zorlu doğrulama gösterir. Açılırsa MCP istemcileri ve izleme servisleri de takılabilir",
+              "alt": []
+            },
+            {
+              "ad": "AI Labyrinth [bizde: kapalı]: izinsiz yapay zekâ tarayıcılarını sahte sayfalardan oluşan bir labirentte oyalar",
+              "alt": []
+            },
+            {
+              "ad": "Browser integrity check [bizde: açık]: başlıkları bozuk ya da bilinen kötü yazılımlardan gelen istekleri durdurur",
+              "alt": []
+            },
+            {
+              "ad": "Email Address Obfuscation [bizde: açık]: sayfadaki e-posta adreslerini botlardan gizler. İnsan ziyaretçi adresi normal görür",
+              "alt": []
+            },
+            {
+              "ad": "Hotlink Protection [bizde: kapalı]: başka sitelerin senin görsellerini kendi sayfasına gömmesini engeller",
+              "alt": []
+            },
+            {
+              "ad": "Continuous script monitoring [bizde: kapalı]: sayfadaki JavaScript dosyalarını izler, yeni ya da değişen betiği haber verir",
+              "alt": []
+            },
+            {
+              "ad": "Leaked credentials detection [bizde: kapalı, panoda değiştirilemiyor]: giriş formuna sızmış bir şifre gelirse işaretler",
+              "alt": []
+            },
+            {
+              "ad": "Replace insecure JavaScript libraries [bizde: kapalı, kilitli]: bilinen açıklı kütüphaneyi güvenli sürümle değiştirir",
+              "alt": []
+            },
+            {
+              "ad": "Go to IP lists: hesap düzeyindeki IP listelerine gider; kurallarda \"bu listedeki IP'ler\" demek için",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "DDoS",
+        "Bot fight mode",
+        "Browser integrity check",
+        "Email Obfuscation",
+        "Hotlink",
+        "Leaked credentials"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Security → Settings",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Bölgenin bütün güvenlik ayarları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Security → Settings: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-87s",
+      "tur": "senaryo",
+      "soru": "Bot fight mode'u açtın, ertesi sabah gece yük testi raporu tamamen 403 hatası gösteriyor. Neden?",
+      "cevap": "GitHub Actions'tan gelen test istekleri bot sayılıp engellendi. Ayarı kapat ya da test için bir atlama kuralı yaz.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "DDoS",
+        "Bot fight mode",
+        "Browser integrity check",
+        "Email Obfuscation",
+        "Hotlink",
+        "Leaked credentials"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Security → Settings",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Bölgenin bütün güvenlik ayarları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Security → Settings: bütün düğmeler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-88",
+      "tur": "yaz",
+      "soru": "Rules → Settings: Managed Transforms: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hazır başlık ekleme ve silme düğmeleridir. Kural yazmadan, istek kökene giderken ya da yanıt ziyaretçiye dönerken başlıkları değiştirir. Senin projelerinde: Güvenlik başlıkları Caddy ve Worker'da kodla gönderiliyor (`GUVENLIK_TEMELI.md`), bu yüzden düğmeler kapalı. Aynı başlığın iki yerden farklı değerle gelmesi de önlenmiş oluyor.",
+      "ozet": {
+        "konu": "Rules → Settings: Managed Transforms",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Settings → Managed Transforms\n\n**Ne işe yarar:** Hazır başlık ekleme ve silme düğmeleridir. Kural yazmadan, istek kökene giderken ya da yanıt ziyaretçiye dönerken başlıkları değiştirir.\n\n**Senin projelerinde:** Güvenlik başlıkları Caddy ve Worker'da kodla gönderiliyor (`GUVENLIK_TEMELI.md`), bu yüzden düğmeler kapalı. Aynı başlığın iki yerden farklı değerle gelmesi de önlenmiş oluyor.",
+        "nerede": "ysfdurak.com → Rules → Settings → Managed Transforms",
+        "ne": "Hazır başlık ekleme ve silme düğmeleridir. Kural yazmadan, istek kökene giderken ya da yanıt ziyaretçiye dönerken başlıkları değiştirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Güvenlik başlıkları Caddy ve Worker'da kodla gönderiliyor (`GUVENLIK_TEMELI.md`), bu yüzden düğmeler kapalı. Aynı başlığın iki yerden farklı değerle gelmesi de önlenmiş oluyor.",
+        "dikkat": "",
+        "agac": {
+          "ad": "Managed Transforms (bizde hepsi kapalı)",
+          "alt": [
+            {
+              "ad": "İstek başlıkları (kökene giden)",
+              "alt": [
+                {
+                  "ad": "Add TLS client auth headers: mTLS sertifika bilgisini kökene ekler",
+                  "alt": []
+                },
+                {
+                  "ad": "Add visitor location headers: şehir, bölge, enlem/boylam başlıklarını ekler",
+                  "alt": []
+                },
+                {
+                  "ad": "Remove visitor IP headers: ziyaretçi IP'sini kökene göndermez (gizlilik)",
+                  "alt": []
+                },
+                {
+                  "ad": "Add \"True-Client-IP\" header: gerçek IP'yi bu adla da ekler; bazı eski yazılımlar bu adı bekler",
+                  "alt": []
+                },
+                {
+                  "ad": "Add leaked credentials checks header: sızmış şifre tespitinin sonucunu kökene bildirir",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Yanıt başlıkları (ziyaretçiye dönen)",
+              "alt": [
+                {
+                  "ad": "Remove \"X-Powered-By\" headers: sunucunun hangi yazılımla çalıştığını söyleyen başlığı siler",
+                  "alt": []
+                },
+                {
+                  "ad": "Add security headers: X-Content-Type-Options, X-Frame-Options gibi temel güvenlik başlıklarını ekler",
+                  "alt": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "Managed Transforms",
+        "X-Powered-By",
+        "security headers",
+        "True-Client-IP"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Rules → Settings → Managed Transforms",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Hazır başlık ekleme ve silme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Rules → Settings: Managed Transforms"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-89",
+      "tur": "yaz",
+      "soru": "AI Crawl Control → Security: tarayıcı başına yanıt: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her yapay zekâ tarayıcısı (GPTBot, ClaudeBot, Claude-User…) sahibiyle birlikte bir satırda listelenir ve her satırda bir \"Block\" düğmesi bulunur. Üstteki \"Configure Response → Edit\" engellenen tarayıcıya dönecek durum kodunu ve mesajı belirler. \"Add filter\" ve \"Last 7 days\" listeyi süzer. \"Show inactive crawlers\" o dönemde hiç gelmemiş tarayıcıları da gösterir. Kişisel ajanların (Agents) toplu politikası değişirse bütün ajanlar etkilenir; tek tek ayar AI Crawler and Agent access policies sayfasından yapılır. Senin projelerinde: Listedeki 37 tarayıcının hiçbirinde Block açık değil (6 Aralık 2026). En çok istenen yol /mcp; bu trafik MCP bağlantılarından geliyor.",
+      "ozet": {
+        "konu": "AI Crawl Control → Security: tarayıcı başına yanıt",
+        "arka": "**Nerede:** ysfdurak.com → AI Crawl Control → Security\n\n**Ne işe yarar:** Her yapay zekâ tarayıcısı (GPTBot, ClaudeBot, Claude-User…) sahibiyle birlikte bir satırda listelenir ve her satırda bir \"Block\" düğmesi bulunur. Üstteki \"Configure Response → Edit\" engellenen tarayıcıya dönecek durum kodunu ve mesajı belirler. \"Add filter\" ve \"Last 7 days\" listeyi süzer. \"Show inactive crawlers\" o dönemde hiç gelmemiş tarayıcıları da gösterir. Kişisel ajanların (Agents) toplu politikası değişirse bütün ajanlar etkilenir; tek tek ayar AI Crawler and Agent access policies sayfasından yapılır.\n\n**Senin projelerinde:** Listedeki 37 tarayıcının hiçbirinde Block açık değil (6 Aralık 2026). En çok istenen yol /mcp; bu trafik MCP bağlantılarından geliyor.",
+        "nerede": "ysfdurak.com → AI Crawl Control → Security",
+        "ne": "Her yapay zekâ tarayıcısı (GPTBot, ClaudeBot, Claude-User…) sahibiyle birlikte bir satırda listelenir ve her satırda bir \"Block\" düğmesi bulunur. Üstteki \"Configure Response → Edit\" engellenen tarayıcıya dönecek durum kodunu ve mesajı belirler. \"Add filter\" ve \"Last 7 days\" listeyi süzer. \"Show inactive crawlers\" o dönemde hiç gelmemiş tarayıcıları da gösterir. Kişisel ajanların (Agents) toplu politikası değişirse bütün ajanlar etkilenir; tek tek ayar AI Crawler and Agent access policies sayfasından yapılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Listedeki 37 tarayıcının hiçbirinde Block açık değil (6 Aralık 2026). En çok istenen yol /mcp; bu trafik MCP bağlantılarından geliyor.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Block kapalı",
+            "maddeler": [
+              "tarayıcı içeriği alır"
+            ]
+          },
+          {
+            "baslik": "Block açık",
+            "maddeler": [
+              "Configure Response'ta seçilen kod ve mesaj döner, içerik verilmez"
+            ]
+          },
+          {
+            "baslik": "Kullanıcı ajanları (Claude-User gibi)",
+            "maddeler": [
+              "bir kişi soruyu sorduğu anda gelir",
+              "engellersen MCP ve sohbetten site okuma bozulur"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+      "anahtar": [
+        "AI Crawl Control",
+        "Configure Response",
+        "Block",
+        "Claude-User"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → AI Crawl Control → Security",
+        "Cloudflare › Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)",
+        "Her yapay zekâ tarayıcısı (GPTBot,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### AI Crawl Control → Security: tarayıcı başına yanıt"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-90",
+      "tur": "yaz",
       "soru": "1. Alan adını almak (Kasım 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi. Dikkat: Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.",
       "ozet": {
@@ -9607,7 +10657,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-79",
+      "id": "ks-cloudflare-91",
       "tur": "yaz",
       "soru": "2. Sitenin ilk yayını: GitHub Pages ve gri bulut: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
@@ -9649,7 +10699,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-79s",
+      "id": "ks-cloudflare-91s",
       "tur": "senaryo",
       "soru": "GitHub Pages'e bağlı alan adında turuncu bulut açarsan ne olur?",
       "cevap": "GitHub alan adının kendisine geldiğini doğrulayamaz, sertifika üretemez; site sertifika hatası verir.",
@@ -9674,7 +10724,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-80",
+      "id": "ks-cloudflare-92",
       "tur": "yaz",
       "soru": "3. Siteyi Workers'a taşımak ve Git'e bağlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu. Dikkat: Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
@@ -9716,7 +10766,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-81",
+      "id": "ks-cloudflare-93",
       "tur": "yaz",
       "soru": "4. www'yi ana adrese yönlendirmek, Google'a tanıtmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
@@ -9758,7 +10808,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-82",
+      "id": "ks-cloudflare-94",
       "tur": "yaz",
       "soru": "5. VPS alt alan adları, Full (strict) ve DNS token'ı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı. Dikkat: Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
@@ -9808,7 +10858,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-83",
+      "id": "ks-cloudflare-95",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı. Dikkat: Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.",
@@ -9850,7 +10900,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-83n",
+      "id": "ks-cloudflare-95n",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```",
@@ -9875,7 +10925,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-84",
+      "id": "ks-cloudflare-96",
       "tur": "yaz",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.",
@@ -9917,7 +10967,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-84a",
+      "id": "ks-cloudflare-96a",
       "tur": "mulakatci",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: başka hangi yollar var, neden bu?",
       "cevap": "Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
@@ -9942,7 +10992,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-85",
+      "id": "ks-cloudflare-97",
       "tur": "yaz",
       "soru": "8. DMARC kaydı (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi. Dikkat: p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",

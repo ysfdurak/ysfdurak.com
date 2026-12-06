@@ -669,6 +669,183 @@ Google Search Console doğrulaması kayboldu: DNS'te Google TXT kaydı silinmiş
 **Ne işe yarar:** E-posta ve alan adı sorunları siteyi değil iletişimi bozar; sessiz kalır, bu yüzden Alerts ve DMARC raporları önemlidir.
 **Anahtar:** Email Routing MX, SPF DKIM DMARC, otomatik yenileme, doğrulama TXT
 
+## Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)
+
+Bu bölüm her sayfadaki düğmeleri, açma-kapama düğmelerini ve seçim kutularını tek tek anlatır. Her düğme için şunlar yazılı: ne yaptığı, hangi değerleri aldığı, her değerin sonucu ve ysfdurak.com'da şu an ne ayarlı olduğu. "Bizde" değerleri 6 Aralık 2026'da panodan okundu ve hiçbiri değiştirilmedi. "(kilitli)" yazan ayarı ücretsiz planda değiştiremezsin ya da Cloudflare onu hep açık tutar.
+
+### SSL/TLS → Edge Certificates: bütün düğmeler
+**Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates
+**Ne işe yarar:** Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.
+**Ağaç:** Edge Certificates
+- Order an advanced certificate: ücretli (Advanced Certificate Manager); sertifikayı kendin seçersin (CA, süre, alan adları). Bizde yok; Worker özel alan adlarının sertifikasını Cloudflare kendisi üretiyor
+- Upload a custom certificate: başka yerden aldığın sertifikayı yüklersin; Business ve üstü planlarda
+- Disable Universal SSL: ücretsiz paylaşılan sertifikayı kapatır. Basarsan sitenin HTTPS'i hemen bozulur; hiç basma
+- Select a Certificate Authority: Universal sertifikayı hangi kurumun vereceği (Let's Encrypt, Google, SSL.com). Değiştirmek yalnız sertifikanın yenilenmesini etkiler; ziyaretçi farkı görmez
+- Always Use HTTPS [bizde: kapalı]
+  - Açık: http:// ile gelen her isteği 301 ile https://'e çevirir
+  - Kapalı: http isteği olduğu gibi geçer; yönlendirmeyi uygulama ya da Worker yapmalı
+- HSTS [bizde: Cloudflare'de açılmamış, "Enable HSTS" düğmesi duruyor]: tarayıcıya bir süre boyunca siteye yalnız HTTPS ile gelmesini söyler. Max-Age (süre), Include subdomains (bütün alt adresler), Preload (tarayıcıların hazır listesine girmek) seçenekleri var
+- Minimum TLS Version [bizde: TLS 1.0, varsayılan]
+  - 1.0 ve 1.1: çok eski cihazlar da bağlanır; bu sürümlerin bilinen zayıflıkları var
+  - 1.2: bugün önerilen alt sınır; 2014 sonrası tarayıcıların hepsi destekler
+  - 1.3: yalnız yeni tarayıcılar; eski kurumsal bilgisayarlar bağlanamayabilir
+- Opportunistic Encryption [bizde: açık]: HTTP ile gelen ziyaretçiye "şifreli yol da var" bilgisini verir; zararsız
+- TLS 1.3 [bizde: açık]: en hızlı ve en güvenli TLS sürümüne izin verir; açık kalmalı
+- Automatic HTTPS Rewrites [bizde: açık]: sayfadaki http:// bağlantıları, https karşılığı varsa https'e çevirir ("karışık içerik" uyarısını önler)
+- Certificate Transparency Monitoring [bizde: kapalı]: alan adına başka biri sertifika aldırırsa e-postayla haber verir. Açmanın zararı yok
+- Total TLS [bizde: kapalı, kilitli]: her alt adres için ayrı sertifika üretir; ücretli
+**Senin projelerinde:** HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.
+**Dikkat:** Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.
+**Senaryo:** Minimum TLS'i 1.3 yaptın, depodaki eski bir el terminali siteye bağlanamıyor. Neden? → Eski cihazın tarayıcısı ya da işletim sistemi en çok TLS 1.2 konuşuyor. Ayarı 1.2'ye geri al.
+**Anahtar:** Always Use HTTPS, HSTS, Minimum TLS Version, TLS 1.3, Automatic HTTPS Rewrites, Universal SSL
+
+### SSL/TLS → Origin Server ve Client Certificates
+**Nerede:** ysfdurak.com → SSL/TLS → Origin Server; SSL/TLS → Client Certificates
+**Ne işe yarar:** Origin Server sayfasında "Create Certificate" düğmesi var. Bu düğme sunucuna kurman için Cloudflare imzalı bir sertifika üretir (süresi 15 yıla kadar seçilebilir). Bu sertifikaya yalnız Cloudflare güvenir, tarayıcılar güvenmez. Client Certificates sayfası tersini yapar: siteye bağlanan cihazdan sertifika ister (mTLS). "Hosts → Edit" ile mTLS'in hangi alt adreslerde çalışacağı seçilir.
+**Senin projelerinde:** İkisi de kullanılmıyor. Sunucuda Caddy, Let's Encrypt'ten DNS doğrulamasıyla gerçek sertifika alıyor; Full (strict) bununla çalışıyor. Client Certificates listesi boş, Hosts süzgeci "All statuses".
+**Karşılaştırma:** Origin sertifikası: 15 yıl, yenileme derdi yok; turuncu bulut kapanırsa tarayıcı hata verir
+Let's Encrypt (bizim yol): 90 günlük, Caddy kendisi yeniler; bulut kapansa da geçerli
+Client sertifikası (mTLS): yalnız sertifikası olan cihaz girer; kurum içi API ve cihazlar için
+**Dikkat:** Origin sertifikasının özel anahtarı yalnız oluşturma anında bir kez gösterilir. Kaybedersen sertifikayı yeniden üretmen gerekir.
+**Anahtar:** Origin CA, Create Certificate, mTLS, Client Certificates
+
+### Network: bütün düğmeler
+**Nerede:** ysfdurak.com → Network
+**Ne işe yarar:** Cloudflare'in hangi bağlantı türlerini kabul edeceğini ve kökene hangi bilgileri ekleyeceğini belirler.
+**Ağaç:** Network
+- IPv6 Compatibility [bizde: açık, kilitli]: IPv6 ile gelen ziyaretçiyi kabul eder, kökene IPv4 ile gider; ücretsiz planda panodan kapatılamıyor
+- gRPC [bizde: kapalı, kilitli]: gRPC protokolünü kökene geçirir; bizde gRPC kullanan servis yok
+- WebSockets [bizde: açık]: kalıcı iki yönlü bağlantılar (canlı bildirim, sohbet) geçer. Kapatırsan bu bağlantılar kurulamaz
+- Pseudo IPv4 [bizde: Off]
+  - Off: kökene IPv6 adres olduğu gibi gider
+  - Add header: IPv6 ziyaretçiye sahte bir IPv4 üretip ayrı başlıkta ekler
+  - Overwrite headers: ziyaretçi IP başlıklarını bu sahte IPv4 ile değiştirir; yalnız IPv6 okuyamayan eski yazılımlar için
+- IP Geolocation [bizde: açık]: kökene `CF-IPCountry` başlığıyla ziyaretçinin ülkesini ekler; ölçüm servisi ülkeyi buradan okuyabilir
+- Maximum Upload Size [bizde: 100 MB]: tek bir istekle gönderilebilecek en büyük dosya. Ücretsiz planda üst sınır 100 MB; daha fazlası için plan yükseltmek gerekir. Daha büyük gönderim 413 hatası alır
+- Onion Routing [bizde: açık]: Tor tarayıcısıyla gelenlere .onion yolunu sunar; Tor ziyaretçisinin karşısına daha az doğrulama çıkar
+**Senaryo:** VPS'teki bir projeye 150 MB'lık dosya yükleyen kullanıcı 413 hatası alıyor. Nereye bakarsın? → Network → Maximum Upload Size 100 MB'ta duruyor ve ücretsiz planda artırılamıyor. Çözüm dosyayı parçalara bölüp göndermek ya da yüklemeyi tarayıcıda işlemek.
+**Anahtar:** WebSockets, IPv6, Pseudo IPv4, CF-IPCountry, 413, 100 MB
+
+### Caching → Configuration: bütün düğmeler
+**Nerede:** ysfdurak.com → Caching → Configuration
+**Ne işe yarar:** Cloudflare'in önbelleğini temizleme düğmeleri ve önbelleğin genel davranışı bu sayfadadır.
+**Ağaç:** Caching Configuration
+- Custom Purge: seçtiğin URL'leri, alt adresleri (hostname), ön ekleri ya da etiketleri önbellekten siler. Sonraki istek kökene gider
+- Purge Everything: bölgenin bütün önbelleğini siler. Bütün ziyaretçiler bir süre kökene gider; sunucu yükü kısa süre artar
+- Custom Invalidation ve Invalidate Everything (Eylül 2026'da geldi): içeriği silmez, "bayat" diye işaretler. Cloudflare kökene "değişti mi?" diye sorar; değişmeyen dosyayı yeniden indirmez. Köken `ETag` ya da `Last-Modified` göndermeli
+- Caching Level [bizde: Standard]
+  - No query string: yalnız soru işaretsiz adresleri önbelleğe alır
+  - Ignore query string: `?v=2` farkını yok sayar, herkese aynı kopyayı verir
+  - Standard: soru işaretinden sonrası farklıysa ayrı kopya tutar (önerilen)
+- Browser Cache TTL [bizde: Respect Existing Headers]: tarayıcının dosyayı ne kadar saklayacağı. Bu değerde karar sitenin kendi `Cache-Control` başlığına kalır; bir süre seçersen başlığı ezer
+- Crawler Hints [bizde: kapalı, beta]: içerik değişince arama motorlarına haber verir (IndexNow)
+- Always Online [bizde: kapalı]: köken çökünce Internet Archive'daki eski kopyayı gösterir
+- Development Mode [bizde: kapalı]: 3 saat boyunca önbelleği atlar, her istek kökene gider; tasarım değişikliğini anında görmek için. Süre bitince kendiliğinden kapanır
+**Senin projelerinde:** Statik siteler Workers Static Assets ile yayınlanıyor; her yayında dosya adları değiştiği için temizlemeye pek gerek kalmıyor.
+**Dikkat:** Purge ve Invalidate, Worker'ın kendi önbelleğini (Workers Cache) etkilemez. Onu Worker kodu `ctx.cache.purge()` ile temizler.
+**Senaryo:** Siteyi güncelledin ama ziyaretçi eski CSS'i görüyor. Ne yaparsın? → Önce tarayıcıda Ctrl+F5 dene. Değişmiyorsa Custom Purge'e o dosyanın tam URL'sini yaz. Purge Everything son çaredir.
+**Anahtar:** Purge, Invalidate, Caching Level, Browser Cache TTL, Development Mode, Always Online
+
+### Caching → Tiered Cache
+**Nerede:** ysfdurak.com → Caching → Tiered Cache
+**Ne işe yarar:** Açıkken Cloudflare'in veri merkezleri kökene doğrudan gitmez; önce bölgedeki üst bir veri merkezine sorar. Böylece kökene giden istek sayısı azalır.
+**Senin projelerinde:** Tiered Cache Topology kapalı. Sitelerin çoğu Workers'ta çalıştığı için kökene giden trafik zaten az; VPS projelerinde trafik arttığında açılabilir.
+**Karşılaştırma:** Kapalı (bizde): her veri merkezi kendi başına kökene gider
+Smart Tiered Cache: Cloudflare kökene en yakın üst merkezi seçer; ücretsiz planda var
+Generic Global / Regional: Enterprise seçenekleri
+**Anahtar:** Tiered Cache, Smart Tiered Cache, köken yükü
+
+### Speed → Settings: bütün düğmeler
+**Nerede:** ysfdurak.com → Speed → Settings
+**Ne işe yarar:** Sayfanın daha hızlı açılması için Cloudflare'in yapabileceği iyileştirmeleri açıp kapatır. "Enable recommended" düğmesi önerilen ayarları tek seferde açar.
+**Ağaç:** Speed Settings
+- Speed Brain [bizde: kapalı]: kullanıcının tıklayacağı sonraki sayfayı tarayıcıya önceden yükletir (Speculation Rules)
+- Cloudflare Fonts [bizde: kapalı]: Google Fonts'u Cloudflare'den sunar; ek bağlantı kalkar, ziyaretçinin IP'si Google'a gitmez
+- Early Hints [bizde: kapalı]: sayfa hazırlanırken tarayıcıya "şu CSS'i şimdiden al" der (103 yanıtı)
+- Rocket Loader [bizde: kapalı]: JavaScript'i sayfa çizildikten sonra yükler. Bazı uygulamaların sırası bozulur; tek sayfa uygulamalarında kapalı kalmalı
+- Shared Dictionary Compression [bizde: Off]: tarayıcının daha önce indirdiği sürümle fark sıkıştırması yapar; yeni ve deneysel
+- HTTP/2 [bizde: açık, kilitli]: tek bağlantıda birçok dosya taşır
+- HTTP/2 to Origin [bizde: açık]: Cloudflare ile köken arasında da HTTP/2 kullanır
+- HTTP/3 (with QUIC) [bizde: açık]: UDP üzerinde daha hızlı bağlantı; özellikle mobil ağda fark eder
+- 0-RTT Connection Resumption [bizde: kapalı]: daha önce bağlanan ziyaretçinin bağlantısını beklemeden başlatır. Tekrar oynatma (replay) riski yüzünden kapalı kalması güvenli
+- Polish: görselleri sıkıştırır; ücretli (Pro)
+**Dikkat:** Rocket Loader ve 0-RTT dışındakiler zararsızdır. Açarsan PageSpeed ölçümünü önce ve sonra karşılaştır.
+**Anahtar:** Speed Brain, Early Hints, Rocket Loader, HTTP/3, 0-RTT, Polish
+
+### Speed → Smart Shield
+**Nerede:** ysfdurak.com → Speed → Smart Shield
+**Ne işe yarar:** Kökeni (sunucuyu) aşırı yükten korumaya yönelik özellikleri tek sayfada toplar. "Get started for free" düğmesi ücretsiz başlangıç sürümünü açar.
+**Senin projelerinde:** Kurulmamış. VPS'e giden trafik büyürse ilk bakılacak yerlerden biri.
+**Anahtar:** Smart Shield, köken koruması
+
+### DNS → Records: kayıt ekleme formu
+**Nerede:** ysfdurak.com → DNS → Records → Add record
+**Ne işe yarar:** "Add record" düğmesine basınca bir form açılır. Kaydedene kadar hiçbir şey değişmez.
+**Ağaç:** Add record
+- Type: kayıt türü (A, AAAA, CNAME, MX, TXT, CAA…). Seçtiğin türe göre alttaki alanlar değişir
+- Name: alt adres. `@` kök adres demek; `ivme` yazarsan ivme.ysfdurak.com olur
+- Content (A için IPv4 address): kaydın gösterdiği yer (IP adresi, başka ad ya da metin)
+- Proxy status [varsayılan: açık, turuncu bulut]
+  - Turuncu: trafik Cloudflare'den geçer; gerçek IP gizlenir, WAF ve önbellek çalışır
+  - Gri (DNS only): yalnız adres söylenir, trafik doğrudan sunucuya gider
+- TTL [varsayılan: Auto]: turuncu bulutta hep Auto (300 sn); gri bulutta 1 dakikadan 1 güne seçilebilir
+- Comment ve Tags: yalnız senin için not; DNS'i etkilemez
+**Dikkat:** MX, TXT ve CAA kayıtları proxy'lenemez, gri kalır. Mail sunucusunun A kaydını turuncu yaparsan e-posta gelmez.
+**Anahtar:** Add record, Proxy status, TTL, turuncu bulut, gri bulut
+
+### DNS → Settings: DNSSEC
+**Nerede:** ysfdurak.com → DNS → Settings
+**Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. "Enable DNSSEC" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.
+**Senin projelerinde:** DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.
+**Karşılaştırma:** Kapalı (bizde): DNS yanıtı imzasız; zehirleme saldırısına karşı ek koruma yok
+Açık: yanıtlar imzalı; Registrar Cloudflare olduğu için tek tık
+Multi-signer / Multi-provider: DNS'i iki sağlayıcıda tutanlar için; bize gerekmez
+**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.
+**Anahtar:** DNSSEC, DS kaydı, Enable DNSSEC, DNS zehirleme
+
+### Security → Settings: bütün düğmeler
+**Nerede:** ysfdurak.com → Security → Settings
+**Ne işe yarar:** Bölgenin bütün güvenlik ayarları burada gruplanmıştır: API abuse, Bot traffic, DDoS attacks, Client-side abuse ve diğerleri. Her grupta "Show all … settings" düğmesi tam listeyi açar.
+**Ağaç:** Security Settings
+- DDoS koruması [her zaman açık, kilitli]: HTTP ve ağ katmanı DDoS kuralları; kapatılamaz. "Configure overrides" ile yalnız hassasiyeti değiştirilebilir
+- Bot fight mode [bizde: kapalı, bilerek]: bilinen botlara zorlu doğrulama gösterir. Açılırsa MCP istemcileri ve izleme servisleri de takılabilir
+- AI Labyrinth [bizde: kapalı]: izinsiz yapay zekâ tarayıcılarını sahte sayfalardan oluşan bir labirentte oyalar
+- Browser integrity check [bizde: açık]: başlıkları bozuk ya da bilinen kötü yazılımlardan gelen istekleri durdurur
+- Email Address Obfuscation [bizde: açık]: sayfadaki e-posta adreslerini botlardan gizler. İnsan ziyaretçi adresi normal görür
+- Hotlink Protection [bizde: kapalı]: başka sitelerin senin görsellerini kendi sayfasına gömmesini engeller
+- Continuous script monitoring [bizde: kapalı]: sayfadaki JavaScript dosyalarını izler, yeni ya da değişen betiği haber verir
+- Leaked credentials detection [bizde: kapalı, panoda değiştirilemiyor]: giriş formuna sızmış bir şifre gelirse işaretler
+- Replace insecure JavaScript libraries [bizde: kapalı, kilitli]: bilinen açıklı kütüphaneyi güvenli sürümle değiştirir
+- Go to IP lists: hesap düzeyindeki IP listelerine gider; kurallarda "bu listedeki IP'ler" demek için
+**Dikkat:** DDoS dışındaki düğmeler varsayılan güvenlik ayarlarıdır ve bölgeyi kapatmaz. Bir düğmeyi açtıktan sonra MCP bağlantısını ve yük testini mutlaka bir kez dene.
+**Senaryo:** Bot fight mode'u açtın, ertesi sabah gece yük testi raporu tamamen 403 hatası gösteriyor. Neden? → GitHub Actions'tan gelen test istekleri bot sayılıp engellendi. Ayarı kapat ya da test için bir atlama kuralı yaz.
+**Anahtar:** DDoS, Bot fight mode, Browser integrity check, Email Obfuscation, Hotlink, Leaked credentials
+
+### Rules → Settings: Managed Transforms
+**Nerede:** ysfdurak.com → Rules → Settings → Managed Transforms
+**Ne işe yarar:** Hazır başlık ekleme ve silme düğmeleridir. Kural yazmadan, istek kökene giderken ya da yanıt ziyaretçiye dönerken başlıkları değiştirir.
+**Ağaç:** Managed Transforms (bizde hepsi kapalı)
+- İstek başlıkları (kökene giden)
+  - Add TLS client auth headers: mTLS sertifika bilgisini kökene ekler
+  - Add visitor location headers: şehir, bölge, enlem/boylam başlıklarını ekler
+  - Remove visitor IP headers: ziyaretçi IP'sini kökene göndermez (gizlilik)
+  - Add "True-Client-IP" header: gerçek IP'yi bu adla da ekler; bazı eski yazılımlar bu adı bekler
+  - Add leaked credentials checks header: sızmış şifre tespitinin sonucunu kökene bildirir
+- Yanıt başlıkları (ziyaretçiye dönen)
+  - Remove "X-Powered-By" headers: sunucunun hangi yazılımla çalıştığını söyleyen başlığı siler
+  - Add security headers: X-Content-Type-Options, X-Frame-Options gibi temel güvenlik başlıklarını ekler
+**Senin projelerinde:** Güvenlik başlıkları Caddy ve Worker'da kodla gönderiliyor (`GUVENLIK_TEMELI.md`), bu yüzden düğmeler kapalı. Aynı başlığın iki yerden farklı değerle gelmesi de önlenmiş oluyor.
+**Anahtar:** Managed Transforms, X-Powered-By, security headers, True-Client-IP
+
+### AI Crawl Control → Security: tarayıcı başına yanıt
+**Nerede:** ysfdurak.com → AI Crawl Control → Security
+**Ne işe yarar:** Her yapay zekâ tarayıcısı (GPTBot, ClaudeBot, Claude-User…) sahibiyle birlikte bir satırda listelenir ve her satırda bir "Block" düğmesi bulunur. Üstteki "Configure Response → Edit" engellenen tarayıcıya dönecek durum kodunu ve mesajı belirler. "Add filter" ve "Last 7 days" listeyi süzer. "Show inactive crawlers" o dönemde hiç gelmemiş tarayıcıları da gösterir. Kişisel ajanların (Agents) toplu politikası değişirse bütün ajanlar etkilenir; tek tek ayar AI Crawler and Agent access policies sayfasından yapılır.
+**Karşılaştırma:** Block kapalı: tarayıcı içeriği alır
+Block açık: Configure Response'ta seçilen kod ve mesaj döner, içerik verilmez
+Kullanıcı ajanları (Claude-User gibi): bir kişi soruyu sorduğu anda gelir; engellersen MCP ve sohbetten site okuma bozulur
+**Senin projelerinde:** Listedeki 37 tarayıcının hiçbirinde Block açık değil (6 Aralık 2026). En çok istenen yol /mcp; bu trafik MCP bağlantılarından geliyor.
+**Anahtar:** AI Crawl Control, Configure Response, Block, Claude-User
+
 ## Bizim yaptıklarımız: Cloudflare'de adım adım
 
 ### 1. Alan adını almak (Kasım 2026)
