@@ -52,6 +52,9 @@ export interface Project {
   repo?: string;
   /** Birden çok depo varsa (ör. Kesit paketi): her biri ayrı "Kaynak kod · <ad>" düğmesi olur. */
   repos?: { label: string; labelEn?: string; url: string }[];
+  /** Paketteki her uygulamanın canlı adresi (ör. Kesit): her biri ayrı "Uygulama · <ad>" düğmesi olur.
+   *  Arama motoru bu uygulamaları ana siteden giden bağlantılarla bulur (yalnız depo bağlantısı yetmez). */
+  apps?: { label: string; labelEn?: string; url: string }[];
   tech: string[];
   tr: ProjectText;
   en: ProjectText;
@@ -1687,6 +1690,13 @@ export const PROJECTS: Project[] = [
     url: 'https://ysfdurak.github.io/',
     isaret: 'Kesit',
     langParam: true,
+    apps: [
+      { label: 'SQL', url: 'https://ysfdurak.github.io/kesit-sql/' },
+      { label: 'Power BI', url: 'https://ysfdurak.github.io/kesit-powerbi/' },
+      { label: 'Python', url: 'https://ysfdurak.github.io/kesit-python/' },
+      { label: 'İstatistik', labelEn: 'Statistics', url: 'https://ysfdurak.github.io/kesit-istatistik/' },
+      { label: 'Excel', url: 'https://ysfdurak.github.io/kesit-excel/' },
+    ],
     repos: [
       { label: 'SQL', url: GH + 'kesit-sql' },
       { label: 'Power BI', url: GH + 'kesit-powerbi' },
