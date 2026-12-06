@@ -27,6 +27,10 @@ Uygulama (ivme.ysfdurak.com, durus…)                 Sunucu (VPS)
    - Dönemler: **Bugün**, 3, 5, 7, 30, 90, 180 gün. Hepsi takvim günüdür (Türkiye saati): "Bugün" gece 00:00'dan beri, "7 gün" bugün dahil son 7 gün. Kısa dönemler yeni bir yayının etkisini hemen görmek için. "Geri dönen" (iki farklı günde gelen) "Bugün"de doğal olarak 0'dır.
    - **Eski bot kayıtları (Aralık 2026):** İlk etkileşim kuralından önce gelen etkileşimsiz oturumlar (yalnız `oturum:basla` ve `ekran`, ne 1 sn aktif süre ne işlem) servis ilk açılışta bir kez `olay_bot` tablosuna taşınır; sayımdan çıkar ama silinmez. Son olayı 1 saatten yeni oturuma dokunulmaz. Panelde kaç oturum ayrıldığı yazar. Geri almak için: `INSERT INTO olay SELECT * FROM olay_bot; DELETE FROM olay_bot;`. `olay_bot` da 180 günde silinir.
 
+## Cihaz ayrımı
+
+Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, cihazı ne olursa olsun), yoksa tarayıcıda **mobil** (ekran 760 px ve altı) ya da **masaüstü**. Proje sayfasında kanal başına kişi, oturum, pay, ortalama ve toplam süre; ana sayfada mobil ve masaüstü payı ile kurulu uygulama oturum sayısı görünür (`depo.kanallar`).
+
 ## Çok sayfalı site (ysfdurak.com, proje "site")
 
 `projeler.json`'da `"site": true` olan projenin sayfasında ek bölümler çıkar (`depo.siteOzeti`):
