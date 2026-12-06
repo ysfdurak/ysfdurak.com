@@ -317,7 +317,7 @@ Global API Key: hesabın her şeyine erişir; sızarsa her şey gider; kullanma
 
 ### DMARC Management
 **Nerede:** ysfdurak.com → Email → DMARC Management
-**Ekran:** ortak/cf-dmarc.webp | DMARC Management: DMARC kaydı yok (N/A), SPF "soft fail" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management
+**Ekran:** ortak/cf-dmarc.webp | DMARC Management (6 Aralık 2026, kayıt eklenmeden önce): DMARC kaydı yok (N/A), SPF "soft fail" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management
 **Ne işe yarar:** Alan adın adına kimlerin e-posta gönderdiğini raporlardan gösterir; sahte gönderimleri (phishing) görmeni ve DMARC politikasını `none` → `quarantine` → `reject` diye sıkılaştırmanı sağlar.
 **Akış:** SPF: hangi sunucular gönderebilir → DKIM: e-posta imzalı mı → DMARC: ikisi tutmazsa ne yapılsın (none, quarantine, reject) ve rapor nereye → DMARC Management raporları okur
 **Anahtar:** SPF, DKIM, DMARC politikası, sahte gönderim
@@ -510,8 +510,8 @@ Ad sunucularını değiştir (kayıt firmasında): bütün DNS başka yere geçe
 ### Email: Routing, Sending, DMARC, Email Security
 **Nerede:** ysfdurak.com → Email → Email Sending, Email Routing, DMARC Management, Email Security
 **Ne işe yarar:** Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü).
-**Senin projelerinde:** DMARC kaydı yok, SPF "soft fail" (`~all`), DKIM var. Bu durumda başkası `@ysfdurak.com` adına sahte posta gönderebilir ve bazı alıcılar senin gerçek postanı da şüpheli sayabilir.
-**Nasıl:** DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:
+**Senin projelerinde:** 6 Aralık 2026'da DMARC Management açıldı ve Cloudflare `_dmarc` TXT kaydını ekledi: `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`. p=none yalnız izler, hiçbir postayı engellemez; raporlar Cloudflare'e gider ve DMARC Management ekranında görünür (ilki 24 saat içinde). SPF hâlâ "soft fail" (`~all`), DKIM var. Sıradaki adım: birkaç hafta raporlarda yalnız bilinen gönderenler (Email Sending, Google) görünürse politika `quarantine`, sonra `reject` yapılır.
+**Nasıl:** Kayıt elle de eklenebilir: DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:
 ```text
 v=DMARC1; p=none; rua=mailto:RAPOR_ADRESI
 ```
@@ -712,3 +712,10 @@ curl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ 
 **Ne işe yarar:** İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.
 **Alternatifler:** Önizleme gerekmiyorsa Settings → Build → Branch control'den "Builds for non-production branches" kapatılır; testler zaten GitHub'da çalışıyor.
 **Anahtar:** main deploy dal preview, previews bölümü, önizleme D1 ve R2, Branch control
+
+### 8. DMARC kaydı (6 Aralık 2026)
+**Nerede:** ysfdurak.com → Email → DMARC Management → Enable DMARC Management
+**Ne işe yarar:** Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi.
+**Akış:** DMARC Management → Enable → sihirbaz bölgeyi tarar → kayıt yok → önerilen `_dmarc` TXT kaydı (p=none) → Add → 24 saat içinde ilk rapor → birkaç hafta izle → quarantine → reject
+**Dikkat:** p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.
+**Anahtar:** _dmarc TXT, p=none izleme, rapor Cloudflare'e, kademeli sıkılaştırma
