@@ -371,6 +371,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'destek-merkezi',
+    kurulum: {
+      rehber: GH + 'destek-merkezi/blob/main/kurulum/KURULUM.md',
+      paketler: GH + 'destek-merkezi/releases',
+      yollar: {
+        tr: ['Kendi sunucusunda Docker (veri kurum ağında kalır)', 'İnternetsiz kurulum paketi (SHA256 ile doğrulanır)', 'Windows hazır paketi (Node.js kurmadan, tek bilgisayar ya da Windows sunucu)'],
+        en: ['Your own server with Docker (data stays on your network)', 'Offline install package (verified with SHA256)', 'Ready Windows package (no Node.js install; single PC or Windows server)'],
+      },
+    },
     caseStudy: {
       tr: { role: "Problem kendi operasyonumdan: destek talepleri WhatsApp’tan gelir, kayıt gün sonunda, ertesi gün ya da ertesi hafta girilir. İlk sürüm (Node sunucusu ve Access istemcisi) ile kural belgesi bendeydi; Claude ile gözden geçirip sürüm sürüm geliştirdik. Vardiyadan gelen sabit süreler, toplu ve geriye dönük giriş, aynı güne ikinci kayıt engeli, işletmenin kendi hiyerarşisi ve verimlilik ile adam-saat hesabının çıkarılması benim kararlarım; kod yapay zekâ (Claude) ile yazıldı." },
       en: { role: "The problem comes from my own operation: support requests arrive over WhatsApp and records are entered at the end of the day, the next day or the following week. I had the first version (a Node server and an Access client) and the rules document; we reviewed it with Claude and developed it release by release. Fixed durations from shifts, bulk and retroactive entry, blocking a second record for the same day, the business’s own hierarchy and dropping productivity and man-hour figures are my decisions; the code was written with AI (Claude)." },
