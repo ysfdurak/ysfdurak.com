@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.1.0 |
-| **Son doğrulama** | 2026-12-06 · Yeni rehber kümesi 07 "Ekip, Toplantı ve İş Takibi" (araç: Pusula) ve ilk rehberi "Toplantı tutanağı nasıl yazılır?": sayfa içi tutanak ve aksiyon aracı (zayıf aksiyon uyarıları, yazdır/PDF, e-posta metni, CSV, boş şablon); derleme, iç bağlantılar (85 sayfa, kırık yok) ve 390/1350 px tarayıcı testi temiz, konsol hatası yok. |
+| **Son doğrulama** | 2026-12-06 · Yeni rehber kümesi 08 "Excel ve Veri Analizi" (araç: Kesit Excel): DÜŞEYARA ve özet tablo rehberleri; tüm formüller ve örnek sonuçlar Kesit Excel formül motorunda doğrulandı; derleme, iç bağlantılar (87 sayfa, kırık yok), 390/1350 px tarayıcı testi (taşma ve konsol hatası yok). |
 | **Test** | Derleme, iç bağlantı, sağlık listesi, proje durum kartları (`site-kontrolu.yml`) |
 | **Demo** | https://ysfdurak.com/ |
 | **Yayın** | Cloudflare Workers (`npm run deploy`) |
