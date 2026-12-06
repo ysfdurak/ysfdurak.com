@@ -6898,7 +6898,7 @@
         "ekran": [
           {
             "src": "ortak/cf-dmarc.webp",
-            "alt": "DMARC Management: DMARC kaydı yok (N/A), SPF \"soft fail\" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management"
+            "alt": "DMARC Management (6 Aralık 2026, kayıt eklenmeden önce): DMARC kaydı yok (N/A), SPF \"soft fail\" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management"
           }
         ],
         "akis": [
@@ -8251,10 +8251,10 @@
       "id": "ks-cloudflare-60",
       "tur": "yaz",
       "soru": "Email: Routing, Sending, DMARC, Email Security: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü). Senin projelerinde: DMARC kaydı yok, SPF \"soft fail\" (`~all`), DKIM var. Bu durumda başkası `@ysfdurak.com` adına sahte posta gönderebilir ve bazı alıcılar senin gerçek postanı da şüpheli sayabilir.",
+      "cevap": "Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü). Senin projelerinde: 6 Aralık 2026'da DMARC Management açıldı ve Cloudflare `_dmarc` TXT kaydını ekledi: `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`. p=none yalnız izler, hiçbir postayı engellemez; raporlar Cloudflare'e gider ve DMARC Management ekranında görünür (ilki 24 saat içinde). SPF hâlâ \"soft fail\" (`~all`), DKIM var. Sıradaki adım: birkaç hafta raporlarda yalnız bilinen gönderenler (Email Sending, Google) görünürse politika `quarantine`, sonra `reject` yapılır.",
       "ozet": {
         "konu": "Email: Routing, Sending, DMARC, Email Security",
-        "arka": "**Nerede:** ysfdurak.com → Email → Email Sending, Email Routing, DMARC Management, Email Security\n\n**Ne işe yarar:** Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü).\n\n**Nasıl:** DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:\n```text\nv=DMARC1; p=none; rua=mailto:RAPOR_ADRESI\n```\nRaporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.\n\n**Senin projelerinde:** DMARC kaydı yok, SPF \"soft fail\" (`~all`), DKIM var. Bu durumda başkası `@ysfdurak.com` adına sahte posta gönderebilir ve bazı alıcılar senin gerçek postanı da şüpheli sayabilir.",
+        "arka": "**Nerede:** ysfdurak.com → Email → Email Sending, Email Routing, DMARC Management, Email Security\n\n**Ne işe yarar:** Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü).\n\n**Nasıl:** Kayıt elle de eklenebilir: DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:\n```text\nv=DMARC1; p=none; rua=mailto:RAPOR_ADRESI\n```\nRaporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.\n\n**Senin projelerinde:** 6 Aralık 2026'da DMARC Management açıldı ve Cloudflare `_dmarc` TXT kaydını ekledi: `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`. p=none yalnız izler, hiçbir postayı engellemez; raporlar Cloudflare'e gider ve DMARC Management ekranında görünür (ilki 24 saat içinde). SPF hâlâ \"soft fail\" (`~all`), DKIM var. Sıradaki adım: birkaç hafta raporlarda yalnız bilinen gönderenler (Email Sending, Google) görünürse politika `quarantine`, sonra `reject` yapılır.",
         "nerede": "ysfdurak.com → Email → Email Sending, Email Routing, DMARC Management, Email Security",
         "ne": "Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü).",
         "olay": "",
@@ -8264,9 +8264,9 @@
         "kural": "",
         "koruma": "",
         "zaman": "",
-        "nasil": "DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:\n```text\nv=DMARC1; p=none; rua=mailto:RAPOR_ADRESI\n```\nRaporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.",
+        "nasil": "Kayıt elle de eklenebilir: DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:\n```text\nv=DMARC1; p=none; rua=mailto:RAPOR_ADRESI\n```\nRaporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.",
         "alternatif": "",
-        "proje": "DMARC kaydı yok, SPF \"soft fail\" (`~all`), DKIM var. Bu durumda başkası `@ysfdurak.com` adına sahte posta gönderebilir ve bazı alıcılar senin gerçek postanı da şüpheli sayabilir.",
+        "proje": "6 Aralık 2026'da DMARC Management açıldı ve Cloudflare `_dmarc` TXT kaydını ekledi: `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`. p=none yalnız izler, hiçbir postayı engellemez; raporlar Cloudflare'e gider ve DMARC Management ekranında görünür (ilki 24 saat içinde). SPF hâlâ \"soft fail\" (`~all`), DKIM var. Sıradaki adım: birkaç hafta raporlarda yalnız bilinen gönderenler (Email Sending, Google) görünürse politika `quarantine`, sonra `reject` yapılır.",
         "dikkat": ""
       },
       "unite": "cloudflare",
@@ -8293,7 +8293,7 @@
       "id": "ks-cloudflare-60n",
       "tur": "yaz",
       "soru": "Email: Routing, Sending, DMARC, Email Security: adım adım nasıl yaparsın?",
-      "cevap": "DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:\n```text\nv=DMARC1; p=none; rua=mailto:RAPOR_ADRESI\n```\nRaporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.",
+      "cevap": "Kayıt elle de eklenebilir: DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:\n```text\nv=DMARC1; p=none; rua=mailto:RAPOR_ADRESI\n```\nRaporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.",
       "unite": "cloudflare",
       "bolum": "Rehber: alan adı menüleri, şunu yaparsan ne olur",
       "anahtar": [
@@ -9938,6 +9938,60 @@
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
           "alinti": "### 7. Önizleme derlemeleri neden kırmızıydı?"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-85",
+      "tur": "yaz",
+      "soru": "8. DMARC kaydı (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi. Dikkat: p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",
+      "ozet": {
+        "konu": "8. DMARC kaydı (6 Aralık 2026)",
+        "arka": "**Nerede:** ysfdurak.com → Email → DMARC Management → Enable DMARC Management\n\n**Ne işe yarar:** Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi.\n\n**Dikkat:** p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",
+        "nerede": "ysfdurak.com → Email → DMARC Management → Enable DMARC Management",
+        "ne": "Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",
+        "akis": [
+          "DMARC Management",
+          "Enable",
+          "sihirbaz bölgeyi tarar",
+          "kayıt yok",
+          "önerilen `_dmarc` TXT kaydı (p=none)",
+          "Add",
+          "24 saat içinde ilk rapor",
+          "birkaç hafta izle",
+          "quarantine",
+          "reject"
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "_dmarc TXT",
+        "p=none izleme",
+        "rapor Cloudflare'e",
+        "kademeli sıkılaştırma"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Email → DMARC Management → Enable DMARC Management",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Panodaki güvenlik önerisi ve DMARC…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 8. DMARC kaydı (6 Aralık 2026)"
         }
       ]
     }
