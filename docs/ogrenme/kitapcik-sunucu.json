@@ -5039,10 +5039,10 @@
       "id": "ks-cloudflare-05",
       "tur": "yaz",
       "soru": "Hesap düzeyi ve alan adı düzeyi: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor. Dikkat: Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi). Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
+      "cevap": "Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor. Dikkat: Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi; eski \"Scrape Shield\" menüsü kalktı, ayarları Security → Settings'e taşındı). Hesap ve kullanıcı ayarları sol alttaki Settings'te bir pencerede açılır. Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
       "ozet": {
         "konu": "Hesap düzeyi ve alan adı düzeyi",
-        "arka": "**Nerede:** dash.cloudflare.com → hesap seçilir (hesap menüleri) → bir alan adı seçilir (alan adı menüleri)\n\n**Ne işe yarar:** Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor.\n\n**Nasıl:** Klavye kısayolları: `?` hepsini gösterir; `g z` alan adı özeti, `g w` Workers & Pages, `g b` faturalar, `g o` hesap özeti, `s z` alan adı değiştir.\n\n**Dikkat:** Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi). Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
+        "arka": "**Nerede:** dash.cloudflare.com → hesap seçilir (hesap menüleri) → bir alan adı seçilir (alan adı menüleri)\n\n**Ne işe yarar:** Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor.\n\n**Nasıl:** Klavye kısayolları: `?` hepsini gösterir; `g z` alan adı özeti, `g w` Workers & Pages, `g b` faturalar, `g o` hesap özeti, `s z` alan adı değiştir.\n\n**Dikkat:** Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi; eski \"Scrape Shield\" menüsü kalktı, ayarları Security → Settings'e taşındı). Hesap ve kullanıcı ayarları sol alttaki Settings'te bir pencerede açılır. Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
         "nerede": "dash.cloudflare.com → hesap seçilir (hesap menüleri) → bir alan adı seçilir (alan adı menüleri)",
         "ne": "Hesap düzeyindeki ürünler bütün alan adlarını etkiler (Workers, R2, D1, üyeler, faturalar); alan adı düzeyindekiler yalnız o siteyi (DNS, SSL, güvenlik kuralları, önbellek). Bir ayarı bulamıyorsan önce hangi düzeyde olduğunu sor.",
         "olay": "",
@@ -5055,55 +5055,65 @@
         "nasil": "Klavye kısayolları: `?` hepsini gösterir; `g z` alan adı özeti, `g w` Workers & Pages, `g b` faturalar, `g o` hesap özeti, `s z` alan adı değiştir.",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi). Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
+        "dikkat": "Cloudflare menü adlarını sık değiştirir (2025-2026'da güvenlik, ağ ve Zero Trust gezinmesi yenilendi; eski \"Scrape Shield\" menüsü kalktı, ayarları Security → Settings'e taşındı). Hesap ve kullanıcı ayarları sol alttaki Settings'te bir pencerede açılır. Bulamadığın menüyü panodaki arama kutusuna ürünün adını yaz.",
+        "ekran": [
+          {
+            "src": "ortak/cf-alan-ozet.webp",
+            "alt": "ysfdurak.com Overview: solda alan adı düzeyindeki menü, ortada son 24 saatin ziyaretçi, istek ve önbellekten karşılanma oranı (%69)"
+          }
+        ],
         "agac": {
-          "ad": "Cloudflare panosu",
+          "ad": "Cloudflare panosu (Aralık 2026, panodan okundu)",
           "alt": [
             {
               "ad": "Hesap düzeyi",
               "alt": [
                 {
-                  "ad": "Account home (alan adları listesi)",
+                  "ad": "Account home, Recents",
                   "alt": []
                 },
                 {
-                  "ad": "Analytics & logs (Log Explorer, Web analytics, Logpush)",
+                  "ad": "Domains (Overview, Registrations, Transfers)",
                   "alt": []
                 },
                 {
-                  "ad": "Compute & AI (Workers & Pages, Durable Objects, Queues, Workflows, Workers AI, AI Gateway, Email Service: aşağıdaki E-posta gönderimi)",
+                  "ad": "Observability (Logs, Traces, Analytics, Web analytics, Logpush, Monitors, Usage, Dashboards, Plans)",
                   "alt": []
                 },
                 {
-                  "ad": "Storage & databases (R2, D1, KV, Hyperdrive, Vectorize, Secrets Store)",
+                  "ad": "Build › Compute (Workers & Pages, Observability, Workers for Platforms, Containers, Durable Objects, Queues, Workflows, Browser Run, VPC, Email Service, Workers plans, Flagship)",
                   "alt": []
                 },
                 {
-                  "ad": "Media (Stream, Images, Realtime)",
+                  "ad": "Build › AI (Models, Workers AI, AI Gateway, MCP Portals, Vectorize, AI Search, Agents)",
                   "alt": []
                 },
                 {
-                  "ad": "Application security (Security insights, WAF, Turnstile)",
+                  "ad": "Build › Storage & databases (R2, Hyperdrive, Workers KV, D1, Artifacts, Analytics Engine, Pipelines, Secrets Store)",
                   "alt": []
                 },
                 {
-                  "ad": "Networking (Tunnels, WAN, DNS Firewall)",
+                  "ad": "Build › Images & Stream, Realtime",
                   "alt": []
                 },
                 {
-                  "ad": "Zero Trust (Access, Gateway, cihazlar)",
+                  "ad": "Protect & connect › Application security (Security insights, BotBase, Infrastructure, Turnstile, Data Localization Suite)",
                   "alt": []
                 },
                 {
-                  "ad": "Delivery & performance (Zaraz: web etiket yönetimi)",
+                  "ad": "Protect & connect › Zero Trust (Insights & Logs, Team & Resources, Access controls, Traffic controls, DLP, Email security, Browser isolation, Integrations)",
                   "alt": []
                 },
                 {
-                  "ad": "Domain registration (kaydet, taşı, yönet)",
+                  "ad": "Protect & connect › Networking (Tunnels, Mesh, Routes, IP addresses), Threats & defense (Threat intelligence, Investigate)",
                   "alt": []
                 },
                 {
-                  "ad": "Manage account (üyeler, faturalar, API anahtarları, denetim kaydı, bildirimler)",
+                  "ad": "Monetize, Delivery & performance (Bulk redirects, Load Balancing, Web tag management)",
+                  "alt": []
+                },
+                {
+                  "ad": "Manage account (Abuse & enforcement, Settings: üyeler, fatura, hesap API anahtarları, denetim kaydı, uyarılar, listeler)",
                   "alt": []
                 }
               ]
@@ -5112,7 +5122,7 @@
               "ad": "Alan adı düzeyi (ysfdurak.com)",
               "alt": [
                 {
-                  "ad": "Overview, Analytics & logs",
+                  "ad": "Overview, AI Crawl Control, Agent Readiness, Analytics, Observability",
                   "alt": []
                 },
                 {
@@ -5120,7 +5130,7 @@
                   "alt": []
                 },
                 {
-                  "ad": "Email (Email Routing, DMARC Management)",
+                  "ad": "Email (Email Sending, Email Routing, DMARC Management, Email Security)",
                   "alt": []
                 },
                 {
@@ -5128,15 +5138,23 @@
                   "alt": []
                 },
                 {
-                  "ad": "Security (Overview, Analytics, Web assets, Security rules, Settings)",
+                  "ad": "Security (Overview, Analytics, Account Abuse Protection, Web assets, Security rules, Settings), Access",
                   "alt": []
                 },
                 {
-                  "ad": "Speed, Caching, Rules, Traffic, Network",
+                  "ad": "Speed (Observatory, Origin Analytics, Real user monitoring, Synthetic monitoring, Settings, Smart Shield)",
                   "alt": []
                 },
                 {
-                  "ad": "Scrape Shield, AI Crawl Control, Workers Routes",
+                  "ad": "Caching (Overview, Configuration, Cache Rules, Tiered Cache, Cache Reserve), Workers Routes",
+                  "alt": []
+                },
+                {
+                  "ad": "Rules (Overview, Redirect Rules, Rule simulator, Snippets, Cloud Connector, Page Rules, Settings), Error Pages",
+                  "alt": []
+                },
+                {
+                  "ad": "Network, Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room), Web3",
                   "alt": []
                 }
               ]
@@ -5210,6 +5228,12 @@
         "alternatif": "",
         "proje": "VPS'teki her proje için bir A kaydı açıldı: pusula, destek, diyalog, emanet, ariza, nabiz, kalkan, zimmet, termin, olcum alt adları VPS'in IP'sine gider. Workers projelerinde (İvme, Measure Sieve, Kıyas gibi) kaydı Cloudflare kendisi oluşturur: Worker'a özel alan adı bağlayınca DNS kaydı otomatik açılır.",
         "dikkat": "Yeni VPS projesinde sıra: önce A kaydı (proxy açık), sonra Caddyfile bloğu, sonra kurulum betiği. Sıra tersine olursa Caddy sertifika alamaz.",
+        "ekran": [
+          {
+            "src": "ortak/cf-dns.webp",
+            "alt": "DNS → Records: sunucu projelerinin A kayıtları turuncu bulutla (Proxied); 200 kayıt hakkından 34'ü kullanılıyor; üstte DMARC kaydı eksik uyarısı. IP adresleri gizlendi."
+          }
+        ],
         "kars": [
           {
             "baslik": "A",
@@ -5418,6 +5442,12 @@
         "alternatif": "",
         "proje": "VPS için Full (strict) seçildi (`sunucu/README.md`, 2. aşama). Caddy gerçek sertifika aldığı için strict sorunsuz çalışıyor.",
         "dikkat": "Flexible ile Caddy'nin HTTPS yönlendirmesi birleşince sonsuz yönlendirme döngüsü olur.",
+        "ekran": [
+          {
+            "src": "ortak/cf-ssl.webp",
+            "alt": "Şifreleme modu Full (strict): tarayıcı → Cloudflare → köken sunucusu iki bağlantı da şifreli; altta TLS sürümüne göre trafik"
+          }
+        ],
         "kars": [
           {
             "baslik": "Off",
@@ -5543,8 +5573,8 @@
       "cevap": "Sunucunun kendi sertifikası. Caddy bunu Let's Encrypt'ten DNS doğrulamasıyla alır: Cloudflare API'si üzerinden geçici bir TXT kaydı yazar, sahipliği kanıtlar, sonra kaydı siler. Senin projelerinde: Caddy'nin kullandığı \"Edit zone DNS\" yetkili token sunucuda `sunucu/altyapi/.env` dosyasında, GitHub'a girmez. Dikkat: Token yalnız ysfdurak.com bölgesine ve yalnız DNS düzenleme yetkisiyle sınırlı olmalı.",
       "ozet": {
         "konu": "Origin sertifikası ve DNS doğrulaması",
-        "arka": "**Nerede:** Sunucu tarafında Caddy; Cloudflare'de My Profile → API Tokens\n\n**Ne işe yarar:** Sunucunun kendi sertifikası. Caddy bunu Let's Encrypt'ten DNS doğrulamasıyla alır: Cloudflare API'si üzerinden geçici bir TXT kaydı yazar, sahipliği kanıtlar, sonra kaydı siler.\n\n**Senin projelerinde:** Caddy'nin kullandığı \"Edit zone DNS\" yetkili token sunucuda `sunucu/altyapi/.env` dosyasında, GitHub'a girmez.\n\n**Dikkat:** Token yalnız ysfdurak.com bölgesine ve yalnız DNS düzenleme yetkisiyle sınırlı olmalı.",
-        "nerede": "Sunucu tarafında Caddy; Cloudflare'de My Profile → API Tokens",
+        "arka": "**Nerede:** Sunucu tarafında Caddy; Cloudflare'de Settings → User settings → API credentials\n\n**Ne işe yarar:** Sunucunun kendi sertifikası. Caddy bunu Let's Encrypt'ten DNS doğrulamasıyla alır: Cloudflare API'si üzerinden geçici bir TXT kaydı yazar, sahipliği kanıtlar, sonra kaydı siler.\n\n**Senin projelerinde:** Caddy'nin kullandığı \"Edit zone DNS\" yetkili token sunucuda `sunucu/altyapi/.env` dosyasında, GitHub'a girmez.\n\n**Dikkat:** Token yalnız ysfdurak.com bölgesine ve yalnız DNS düzenleme yetkisiyle sınırlı olmalı.",
+        "nerede": "Sunucu tarafında Caddy; Cloudflare'de Settings → User settings → API credentials",
         "ne": "Sunucunun kendi sertifikası. Caddy bunu Let's Encrypt'ten DNS doğrulamasıyla alır: Cloudflare API'si üzerinden geçici bir TXT kaydı yazar, sahipliği kanıtlar, sonra kaydı siler.",
         "olay": "",
         "kok": "",
@@ -5567,7 +5597,7 @@
         ".env"
       ],
       "ipuclari": [
-        "Sunucu tarafında Caddy; Cloudflare'de My Profile → API Tokens",
+        "Sunucu tarafında Caddy; Cloudflare'de Settings → User settings → API credentials",
         "Cloudflare › SSL/TLS ve sertifikalar",
         "Sunucunun kendi sertifikası. Caddy…"
       ],
@@ -5585,8 +5615,8 @@
       "cevap": "Gelen isteği koşula göre engeller, doğrular ya da geçirir: ülke, IP, adres, kullanıcı ajanı gibi. Senin projelerinde: `IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.",
       "ozet": {
         "konu": "WAF özel kuralları (Custom rules)",
-        "arka": "**Nerede:** ysfdurak.com → Security → WAF (Security rules)\n\n**Ne işe yarar:** Gelen isteği koşula göre engeller, doğrular ya da geçirir: ülke, IP, adres, kullanıcı ajanı gibi.\n\n**Senin projelerinde:** `IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.",
-        "nerede": "ysfdurak.com → Security → WAF (Security rules)",
+        "arka": "**Nerede:** ysfdurak.com → Security → Security rules\n\n**Ne işe yarar:** Gelen isteği koşula göre engeller, doğrular ya da geçirir: ülke, IP, adres, kullanıcı ajanı gibi.\n\n**Senin projelerinde:** `IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.",
+        "nerede": "ysfdurak.com → Security → Security rules",
         "ne": "Gelen isteği koşula göre engeller, doğrular ya da geçirir: ülke, IP, adres, kullanıcı ajanı gibi.",
         "olay": "",
         "kok": "",
@@ -5599,6 +5629,12 @@
         "alternatif": "",
         "proje": "`IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-guvenlik-kurallari.webp",
+            "alt": "Security rules: ücretsiz planda 5 özel kural ve 1 hız sınırı kuralı hakkı; yönetilen kurallar ücretli plan ister. Aralık 2026'da hiç özel kural yok."
+          }
+        ],
         "akis": [
           "İstek Cloudflare'e gelir",
           "WAF kuralları sırayla: ülke, yol, kullanıcı ajanı, hız",
@@ -5616,7 +5652,7 @@
         "403"
       ],
       "ipuclari": [
-        "ysfdurak.com → Security → WAF (Security rules)",
+        "ysfdurak.com → Security → Security rules",
         "Cloudflare › Güvenlik",
         "Gelen isteği koşula göre engeller,…"
       ],
@@ -5641,7 +5677,7 @@
         "403"
       ],
       "ipuclari": [
-        "ysfdurak.com → Security → WAF (Security rules)",
+        "ysfdurak.com → Security → Security rules",
         "Cloudflare › Güvenlik",
         "Gelen isteği koşula göre engeller,…"
       ],
@@ -5656,12 +5692,12 @@
       "id": "ks-cloudflare-13",
       "tur": "yaz",
       "soru": "Bot koruması ve Security Events: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security Events hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun. Senin projelerinde: Otomatik testler ve ölçüm betiği bot gibi görünebilir; engel olursa Events'te kural adı görünür.",
+      "cevap": "Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security → Analytics hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun. Senin projelerinde: Otomatik testler ve ölçüm betiği bot gibi görünebilir; engel olursa Events'te kural adı görünür.",
       "ozet": {
         "konu": "Bot koruması ve Security Events",
-        "arka": "**Nerede:** ysfdurak.com → Security → Bots; Security → Events (Analytics)\n\n**Ne işe yarar:** Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security Events hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun.\n\n**Senin projelerinde:** Otomatik testler ve ölçüm betiği bot gibi görünebilir; engel olursa Events'te kural adı görünür.",
-        "nerede": "ysfdurak.com → Security → Bots; Security → Events (Analytics)",
-        "ne": "Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security Events hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun.",
+        "arka": "**Nerede:** ysfdurak.com → Security → Settings (Bot fight mode); Security → Analytics (engellenen istekler)\n\n**Ne işe yarar:** Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security → Analytics hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun.\n\n**Senin projelerinde:** Otomatik testler ve ölçüm betiği bot gibi görünebilir; engel olursa Events'te kural adı görünür.",
+        "nerede": "ysfdurak.com → Security → Settings (Bot fight mode); Security → Analytics (engellenen istekler)",
+        "ne": "Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security → Analytics hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -5682,7 +5718,7 @@
         "engellendi"
       ],
       "ipuclari": [
-        "ysfdurak.com → Security → Bots; Security → Events (Analytics)",
+        "ysfdurak.com → Security → Settings (Bot fight mode); Security → Analytics (engellenen istekler)",
         "Cloudflare › Güvenlik",
         "Bot Fight Mode bilinen bot desenlerine…"
       ],
@@ -5700,8 +5736,8 @@
       "cevap": "CAPTCHA yerine görünmez ya da tek tıklık insan doğrulaması; site anahtarı sayfaya, gizli anahtar sunucuya konur. Senin projelerinde: Henüz yok. Yapılacaklar listende \"demo kötüye kullanılırsa Turnstile site anahtarı oluştur, Claude formlara ekler\" diye duruyor.",
       "ozet": {
         "konu": "Turnstile (insan doğrulaması)",
-        "arka": "**Nerede:** Hesap → Turnstile\n\n**Ne işe yarar:** CAPTCHA yerine görünmez ya da tek tıklık insan doğrulaması; site anahtarı sayfaya, gizli anahtar sunucuya konur.\n\n**Senin projelerinde:** Henüz yok. Yapılacaklar listende \"demo kötüye kullanılırsa Turnstile site anahtarı oluştur, Claude formlara ekler\" diye duruyor.",
-        "nerede": "Hesap → Turnstile",
+        "arka": "**Nerede:** Hesap → Application security → Turnstile\n\n**Ne işe yarar:** CAPTCHA yerine görünmez ya da tek tıklık insan doğrulaması; site anahtarı sayfaya, gizli anahtar sunucuya konur.\n\n**Senin projelerinde:** Henüz yok. Yapılacaklar listende \"demo kötüye kullanılırsa Turnstile site anahtarı oluştur, Claude formlara ekler\" diye duruyor.",
+        "nerede": "Hesap → Application security → Turnstile",
         "ne": "CAPTCHA yerine görünmez ya da tek tıklık insan doğrulaması; site anahtarı sayfaya, gizli anahtar sunucuya konur.",
         "olay": "",
         "kok": "",
@@ -5723,7 +5759,7 @@
         "form"
       ],
       "ipuclari": [
-        "Hesap → Turnstile",
+        "Hesap → Application security → Turnstile",
         "Cloudflare › Güvenlik",
         "CAPTCHA yerine görünmez ya da tek…"
       ],
@@ -5755,6 +5791,12 @@
         "alternatif": "",
         "proje": "25 Kasım'da \"Respect Existing Headers\" yapıldı; böylece API yanıtlarındaki `no-store` ve sürümlü dosyaların uzun önbelleği uygulamanın kararıyla çalışıyor.",
         "dikkat": "Cloudflare kendi süresini dayatırsa yeni sürüm yayınlandığında ziyaretçi eski dosyayı görebilir.",
+        "ekran": [
+          {
+            "src": "ortak/cf-onbellek.webp",
+            "alt": "Caching → Configuration: önbelleği tamamen ya da seçerek temizleme (Purge), bayat işaretleme (Invalidate) ve önbellek düzeyi"
+          }
+        ],
         "kars": [
           {
             "baslik": "Tarayıcı önbelleği",
@@ -5855,8 +5897,8 @@
       "cevap": "Bir adresi başka adrese 301/302 ile gönderir. Senin projelerinde: ysfdurak.com yönlendirmeleri panelden değil depodaki `_redirects` dosyasından yapılıyor; böylece kodla birlikte sürümlenir ve bağlantı kontrolü bunları da sınar. Kök adresteki dil seçimi ise `worker/kok.js`'te.",
       "ozet": {
         "konu": "Yönlendirmeler (Redirect Rules ve _redirects)",
-        "arka": "**Nerede:** ysfdurak.com → Rules; sitede `public/_redirects`\n\n**Ne işe yarar:** Bir adresi başka adrese 301/302 ile gönderir.\n\n**Senin projelerinde:** ysfdurak.com yönlendirmeleri panelden değil depodaki `_redirects` dosyasından yapılıyor; böylece kodla birlikte sürümlenir ve bağlantı kontrolü bunları da sınar. Kök adresteki dil seçimi ise `worker/kok.js`'te.",
-        "nerede": "ysfdurak.com → Rules; sitede `public/_redirects`",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Redirect Rules; sitede `public/_redirects`\n\n**Ne işe yarar:** Bir adresi başka adrese 301/302 ile gönderir.\n\n**Senin projelerinde:** ysfdurak.com yönlendirmeleri panelden değil depodaki `_redirects` dosyasından yapılıyor; böylece kodla birlikte sürümlenir ve bağlantı kontrolü bunları da sınar. Kök adresteki dil seçimi ise `worker/kok.js`'te.",
+        "nerede": "ysfdurak.com → Rules → Redirect Rules; sitede `public/_redirects`",
         "ne": "Bir adresi başka adrese 301/302 ile gönderir.",
         "olay": "",
         "kok": "",
@@ -5878,7 +5920,7 @@
         "depoda|kodla"
       ],
       "ipuclari": [
-        "ysfdurak.com → Rules; sitede `public/_redirects`",
+        "ysfdurak.com → Rules → Redirect Rules; sitede `public/_redirects`",
         "Cloudflare › Önbellek ve kurallar",
         "Bir adresi başka adrese 301/302 ile…"
       ],
@@ -5896,8 +5938,8 @@
       "cevap": "Sayfadaki e-posta adreslerini botlardan gizlemek için HTML'i değiştirir. Senin projelerinde: Kullanılmıyor: Workers ve statik sunumda uygulanmayabiliyor, uygulandığında ETag'i bozuyor (Pusula'da bu yüzden kapalı). Adres bunun yerine `Eposta.astro` ile kodlu yazılıyor.",
       "ozet": {
         "konu": "E-posta adresi gizleme (Email Address Obfuscation)",
-        "arka": "**Nerede:** ysfdurak.com → Security ya da Scrape Shield ayarları\n\n**Ne işe yarar:** Sayfadaki e-posta adreslerini botlardan gizlemek için HTML'i değiştirir.\n\n**Senin projelerinde:** Kullanılmıyor: Workers ve statik sunumda uygulanmayabiliyor, uygulandığında ETag'i bozuyor (Pusula'da bu yüzden kapalı). Adres bunun yerine `Eposta.astro` ile kodlu yazılıyor.",
-        "nerede": "ysfdurak.com → Security ya da Scrape Shield ayarları",
+        "arka": "**Nerede:** ysfdurak.com → Security → Settings (eskiden Scrape Shield menüsündeydi)\n\n**Ne işe yarar:** Sayfadaki e-posta adreslerini botlardan gizlemek için HTML'i değiştirir.\n\n**Senin projelerinde:** Kullanılmıyor: Workers ve statik sunumda uygulanmayabiliyor, uygulandığında ETag'i bozuyor (Pusula'da bu yüzden kapalı). Adres bunun yerine `Eposta.astro` ile kodlu yazılıyor.",
+        "nerede": "ysfdurak.com → Security → Settings (eskiden Scrape Shield menüsündeydi)",
         "ne": "Sayfadaki e-posta adreslerini botlardan gizlemek için HTML'i değiştirir.",
         "olay": "",
         "kok": "",
@@ -5919,7 +5961,7 @@
         "kapalı"
       ],
       "ipuclari": [
-        "ysfdurak.com → Security ya da Scrape Shield ayarları",
+        "ysfdurak.com → Security → Settings (eskiden Scrape Shield menüsündeydi)",
         "Cloudflare › Önbellek ve kurallar",
         "Sayfadaki e-posta adreslerini…"
       ],
@@ -5937,8 +5979,8 @@
       "cevap": "GitHub deposunu Cloudflare'e bağlar; main'e her gönderimde Cloudflare depoyu çeker, derler ve yayınlar. PR dallarında önizleme derlemesi yapar. Senin projelerinde: ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki \"Workers Builds: <ad>\" kontrol satırı bu derlemedir. Dikkat: Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.",
       "ozet": {
         "konu": "Worker oluşturma ve depoya bağlama (Workers Builds)",
-        "arka": "**Nerede:** Hesap → Workers & Pages → Create → Import a repository\n\n**Ne işe yarar:** GitHub deposunu Cloudflare'e bağlar; main'e her gönderimde Cloudflare depoyu çeker, derler ve yayınlar. PR dallarında önizleme derlemesi yapar.\n\n**Senin projelerinde:** ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki \"Workers Builds: <ad>\" kontrol satırı bu derlemedir.\n\n**Dikkat:** Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.",
-        "nerede": "Hesap → Workers & Pages → Create → Import a repository",
+        "arka": "**Nerede:** Hesap → Compute → Workers & Pages → Create application → Import a repository\n\n**Ne işe yarar:** GitHub deposunu Cloudflare'e bağlar; main'e her gönderimde Cloudflare depoyu çeker, derler ve yayınlar. PR dallarında önizleme derlemesi yapar.\n\n**Senin projelerinde:** ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki \"Workers Builds: <ad>\" kontrol satırı bu derlemedir.\n\n**Dikkat:** Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.",
+        "nerede": "Hesap → Compute → Workers & Pages → Create application → Import a repository",
         "ne": "GitHub deposunu Cloudflare'e bağlar; main'e her gönderimde Cloudflare depoyu çeker, derler ve yayınlar. PR dallarında önizleme derlemesi yapar.",
         "olay": "",
         "kok": "",
@@ -5951,6 +5993,12 @@
         "alternatif": "",
         "proje": "ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki \"Workers Builds: <ad>\" kontrol satırı bu derlemedir.",
         "dikkat": "Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.",
+        "ekran": [
+          {
+            "src": "ortak/cf-workers.webp",
+            "alt": "Workers & Pages: her proje bir uygulama, yanında bağlı GitHub deposu ve son derleme; üstte günlük 100.000 istek hakkından kullanılan"
+          }
+        ],
         "akis": [
           "GitHub'a push",
           "Cloudflare GitHub App olayı alır",
@@ -5969,7 +6017,7 @@
         "Workers Builds"
       ],
       "ipuclari": [
-        "Hesap → Workers & Pages → Create → Import a repository",
+        "Hesap → Compute → Workers & Pages → Create application → Import a repository",
         "Cloudflare › Workers & Pages (kod çalıştırma)",
         "GitHub deposunu Cloudflare'e bağlar;…"
       ],
@@ -5994,7 +6042,7 @@
         "Workers Builds"
       ],
       "ipuclari": [
-        "Hesap → Workers & Pages → Create → Import a repository",
+        "Hesap → Compute → Workers & Pages → Create application → Import a repository",
         "Cloudflare › Workers & Pages (kod çalıştırma)",
         "GitHub deposunu Cloudflare'e bağlar;…"
       ],
@@ -6201,8 +6249,8 @@
       "cevap": "Workers'tan kullanılan sunucusuz SQLite. Panelde Console ile SQL çalıştırılır; Time Travel ile geçmiş bir ana geri dönülebilir. Senin projelerinde: İvme'nin verisi D1'de: `workspace` tablosunda tek satırda JSON (1,9 MB kayıt sınırı, ≈800 öneri). Komut satırında `npx wrangler d1 execute <db> --command \"SELECT ...\"`. Dikkat: Satır başına boyut sınırı var; büyük veri tek kayıtta tutulmaz.",
       "ozet": {
         "konu": "D1 (SQLite veritabanı)",
-        "arka": "**Nerede:** Hesap → Storage & databases → D1 (ya da Workers & Pages altında)\n\n**Ne işe yarar:** Workers'tan kullanılan sunucusuz SQLite. Panelde Console ile SQL çalıştırılır; Time Travel ile geçmiş bir ana geri dönülebilir.\n\n**Senin projelerinde:** İvme'nin verisi D1'de: `workspace` tablosunda tek satırda JSON (1,9 MB kayıt sınırı, ≈800 öneri). Komut satırında `npx wrangler d1 execute <db> --command \"SELECT ...\"`.\n\n**Dikkat:** Satır başına boyut sınırı var; büyük veri tek kayıtta tutulmaz.",
-        "nerede": "Hesap → Storage & databases → D1 (ya da Workers & Pages altında)",
+        "arka": "**Nerede:** Hesap → Storage & databases → D1 SQLite Database\n\n**Ne işe yarar:** Workers'tan kullanılan sunucusuz SQLite. Panelde Console ile SQL çalıştırılır; Time Travel ile geçmiş bir ana geri dönülebilir.\n\n**Senin projelerinde:** İvme'nin verisi D1'de: `workspace` tablosunda tek satırda JSON (1,9 MB kayıt sınırı, ≈800 öneri). Komut satırında `npx wrangler d1 execute <db> --command \"SELECT ...\"`.\n\n**Dikkat:** Satır başına boyut sınırı var; büyük veri tek kayıtta tutulmaz.",
+        "nerede": "Hesap → Storage & databases → D1 SQLite Database",
         "ne": "Workers'tan kullanılan sunucusuz SQLite. Panelde Console ile SQL çalıştırılır; Time Travel ile geçmiş bir ana geri dönülebilir.",
         "olay": "",
         "kok": "",
@@ -6214,7 +6262,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme'nin verisi D1'de: `workspace` tablosunda tek satırda JSON (1,9 MB kayıt sınırı, ≈800 öneri). Komut satırında `npx wrangler d1 execute <db> --command \"SELECT ...\"`.",
-        "dikkat": "Satır başına boyut sınırı var; büyük veri tek kayıtta tutulmaz."
+        "dikkat": "Satır başına boyut sınırı var; büyük veri tek kayıtta tutulmaz.",
+        "ekran": [
+          {
+            "src": "ortak/cf-d1.webp",
+            "alt": "D1: 6 veritabanı (ücretsiz planda 10), okunan ve yazılan satır, toplam boyut ve faturalanan kullanım"
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Workers & Pages (kod çalıştırma)",
@@ -6226,7 +6280,7 @@
         "9 MB"
       ],
       "ipuclari": [
-        "Hesap → Storage & databases → D1 (ya da Workers & Pages altında)",
+        "Hesap → Storage & databases → D1 SQLite Database",
         "Cloudflare › Workers & Pages (kod çalıştırma)",
         "Workers'tan kullanılan sunucusuz…"
       ],
@@ -6244,8 +6298,8 @@
       "cevap": "Dosya (nesne) saklama; S3 ile uyumlu. Çıkış (indirme) ücreti yok. Senin projelerinde: VPS'in gece yedekleri `ysfdurak-yedek` bucket'ına gidiyor; yalnız o bucket'a \"Object Read & Write\" yetkili token var. Yedekler rclone crypt ile şifreli, 30 gün saklanıyor. Dikkat: Token'ı bütün hesaba değil tek bucket'a sınırla.",
       "ozet": {
         "konu": "R2 (nesne depolama)",
-        "arka": "**Nerede:** Hesap → R2 → bucket; R2 → Manage API tokens\n\n**Ne işe yarar:** Dosya (nesne) saklama; S3 ile uyumlu. Çıkış (indirme) ücreti yok.\n\n**Senin projelerinde:** VPS'in gece yedekleri `ysfdurak-yedek` bucket'ına gidiyor; yalnız o bucket'a \"Object Read & Write\" yetkili token var. Yedekler rclone crypt ile şifreli, 30 gün saklanıyor.\n\n**Dikkat:** Token'ı bütün hesaba değil tek bucket'a sınırla.",
-        "nerede": "Hesap → R2 → bucket; R2 → Manage API tokens",
+        "arka": "**Nerede:** Hesap → Storage & databases → R2 Object Storage → bucket; R2 → Manage API tokens\n\n**Ne işe yarar:** Dosya (nesne) saklama; S3 ile uyumlu. Çıkış (indirme) ücreti yok.\n\n**Senin projelerinde:** VPS'in gece yedekleri `ysfdurak-yedek` bucket'ına gidiyor; yalnız o bucket'a \"Object Read & Write\" yetkili token var. Yedekler rclone crypt ile şifreli, 30 gün saklanıyor.\n\n**Dikkat:** Token'ı bütün hesaba değil tek bucket'a sınırla.",
+        "nerede": "Hesap → Storage & databases → R2 Object Storage → bucket; R2 → Manage API tokens",
         "ne": "Dosya (nesne) saklama; S3 ile uyumlu. Çıkış (indirme) ücreti yok.",
         "olay": "",
         "kok": "",
@@ -6268,7 +6322,7 @@
         "30 gün"
       ],
       "ipuclari": [
-        "Hesap → R2 → bucket; R2 → Manage API tokens",
+        "Hesap → Storage & databases → R2 Object Storage → bucket; R2 → Manage API tokens",
         "Cloudflare › Workers & Pages (kod çalıştırma)",
         "Dosya (nesne) saklama; S3 ile uyumlu.…"
       ],
@@ -6323,12 +6377,12 @@
     {
       "id": "ks-cloudflare-27",
       "tur": "yaz",
-      "soru": "API anahtarları (My Profile → API Tokens): ne işe yarar, ne zaman kullanılır?",
+      "soru": "API anahtarları (Settings → API credentials): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Programların Cloudflare'de iş yapması için sınırlı yetkili anahtar. Şablondan (\"Edit zone DNS\") ya da özel izinle oluşturulur; bölge, süre ve IP kısıtı konabilir. Senin projelerinde: Caddy için \"Edit zone DNS\" (yalnız ysfdurak.com), R2 yedek için bucket token'ı, Workers Builds'in kendi anahtarı, kurulum bildiriminin e-postası için \"Email Sending: Edit\". Dikkat: Global API Key kullanma; her iş için ayrı, en dar yetkili token.",
       "ozet": {
-        "konu": "API anahtarları (My Profile → API Tokens)",
-        "arka": "**Nerede:** Sağ üstte profil → My Profile → API Tokens\n\n**Ne işe yarar:** Programların Cloudflare'de iş yapması için sınırlı yetkili anahtar. Şablondan (\"Edit zone DNS\") ya da özel izinle oluşturulur; bölge, süre ve IP kısıtı konabilir.\n\n**Senin projelerinde:** Caddy için \"Edit zone DNS\" (yalnız ysfdurak.com), R2 yedek için bucket token'ı, Workers Builds'in kendi anahtarı, kurulum bildiriminin e-postası için \"Email Sending: Edit\".\n\n**Dikkat:** Global API Key kullanma; her iş için ayrı, en dar yetkili token.",
-        "nerede": "Sağ üstte profil → My Profile → API Tokens",
+        "konu": "API anahtarları (Settings → API credentials)",
+        "arka": "**Nerede:** Sol alt Settings → User settings → API credentials (kişisel); Account settings → Account API tokens (hesaba bağlı)\n\n**Ne işe yarar:** Programların Cloudflare'de iş yapması için sınırlı yetkili anahtar. Şablondan (\"Edit zone DNS\") ya da özel izinle oluşturulur; bölge, süre ve IP kısıtı konabilir.\n\n**Senin projelerinde:** Caddy için \"Edit zone DNS\" (yalnız ysfdurak.com), R2 yedek için bucket token'ı, Workers Builds'in kendi anahtarı, kurulum bildiriminin e-postası için \"Email Sending: Edit\".\n\n**Dikkat:** Global API Key kullanma; her iş için ayrı, en dar yetkili token.",
+        "nerede": "Sol alt Settings → User settings → API credentials (kişisel); Account settings → Account API tokens (hesaba bağlı)",
         "ne": "Programların Cloudflare'de iş yapması için sınırlı yetkili anahtar. Şablondan (\"Edit zone DNS\") ya da özel izinle oluşturulur; bölge, süre ve IP kısıtı konabilir.",
         "olay": "",
         "kok": "",
@@ -6369,14 +6423,14 @@
         "Global API Key"
       ],
       "ipuclari": [
-        "Sağ üstte profil → My Profile → API Tokens",
+        "Sol alt Settings → User settings → API credentials (kişisel); Account settings → Account API tokens (hesaba bağlı)",
         "Cloudflare › Hesap ve erişim",
         "Programların Cloudflare'de iş yapması…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### API anahtarları (My Profile → API Tokens)"
+          "alinti": "### API anahtarları (Settings → API credentials)"
         }
       ]
     },
@@ -6394,14 +6448,14 @@
         "Global API Key"
       ],
       "ipuclari": [
-        "Sağ üstte profil → My Profile → API Tokens",
+        "Sol alt Settings → User settings → API credentials (kişisel); Account settings → Account API tokens (hesaba bağlı)",
         "Cloudflare › Hesap ve erişim",
         "Programların Cloudflare'de iş yapması…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### API anahtarları (My Profile → API Tokens)"
+          "alinti": "### API anahtarları (Settings → API credentials)"
         }
       ]
     },
@@ -6412,8 +6466,8 @@
       "cevap": "Bir adresin önüne giriş koyar: yalnız izin verdiğin e-postalar tek kullanımlık kodla girer; uygulamanın kendi giriş sistemi gerekmez. Senin projelerinde: Hâkimiyet Atölyesi kapsamında web girişi için önerildi; şu an Ünite Atölyesi claude.ai hesabıyla açıldığı için gerekmedi.",
       "ozet": {
         "konu": "Zero Trust Access (giriş kapısı)",
-        "arka": "**Nerede:** Zero Trust → Access → Applications\n\n**Ne işe yarar:** Bir adresin önüne giriş koyar: yalnız izin verdiğin e-postalar tek kullanımlık kodla girer; uygulamanın kendi giriş sistemi gerekmez.\n\n**Senin projelerinde:** Hâkimiyet Atölyesi kapsamında web girişi için önerildi; şu an Ünite Atölyesi claude.ai hesabıyla açıldığı için gerekmedi.",
-        "nerede": "Zero Trust → Access → Applications",
+        "arka": "**Nerede:** Hesap → Zero Trust → Access controls → Applications\n\n**Ne işe yarar:** Bir adresin önüne giriş koyar: yalnız izin verdiğin e-postalar tek kullanımlık kodla girer; uygulamanın kendi giriş sistemi gerekmez.\n\n**Senin projelerinde:** Hâkimiyet Atölyesi kapsamında web girişi için önerildi; şu an Ünite Atölyesi claude.ai hesabıyla açıldığı için gerekmedi.",
+        "nerede": "Hesap → Zero Trust → Access controls → Applications",
         "ne": "Bir adresin önüne giriş koyar: yalnız izin verdiğin e-postalar tek kullanımlık kodla girer; uygulamanın kendi giriş sistemi gerekmez.",
         "olay": "",
         "kok": "",
@@ -6441,7 +6495,7 @@
         "kapı|giriş"
       ],
       "ipuclari": [
-        "Zero Trust → Access → Applications",
+        "Hesap → Zero Trust → Access controls → Applications",
         "Cloudflare › Hesap ve erişim",
         "Bir adresin önüne giriş koyar: yalnız…"
       ],
@@ -6459,8 +6513,8 @@
       "cevap": "Doğrulanmış alan adından program yoluyla e-posta gönderir. Senin projelerinde: Ölçüm servisinin kurulum bildirimi e-postası için: `CF_HESAP_ID`, `CF_EPOSTA_ANAHTAR`, `KURULUM_EPOSTA_KIMDEN`, `KURULUM_EPOSTA_KIME` (`KURUMA_HAZIR.md`).",
       "ozet": {
         "konu": "E-posta gönderimi (Email Service)",
-        "arka": "**Nerede:** Hesap → Email (Email Sending)\n\n**Ne işe yarar:** Doğrulanmış alan adından program yoluyla e-posta gönderir.\n\n**Senin projelerinde:** Ölçüm servisinin kurulum bildirimi e-postası için: `CF_HESAP_ID`, `CF_EPOSTA_ANAHTAR`, `KURULUM_EPOSTA_KIMDEN`, `KURULUM_EPOSTA_KIME` (`KURUMA_HAZIR.md`).",
-        "nerede": "Hesap → Email (Email Sending)",
+        "arka": "**Nerede:** Hesap → Compute → Email Service → Email Sending\n\n**Ne işe yarar:** Doğrulanmış alan adından program yoluyla e-posta gönderir.\n\n**Senin projelerinde:** Ölçüm servisinin kurulum bildirimi e-postası için: `CF_HESAP_ID`, `CF_EPOSTA_ANAHTAR`, `KURULUM_EPOSTA_KIMDEN`, `KURULUM_EPOSTA_KIME` (`KURUMA_HAZIR.md`).",
+        "nerede": "Hesap → Compute → Email Service → Email Sending",
         "ne": "Doğrulanmış alan adından program yoluyla e-posta gönderir.",
         "olay": "",
         "kok": "",
@@ -6482,7 +6536,7 @@
         "bildirim"
       ],
       "ipuclari": [
-        "Hesap → Email (Email Sending)",
+        "Hesap → Compute → Email Service → Email Sending",
         "Cloudflare › Hesap ve erişim",
         "Doğrulanmış alan adından program…"
       ],
@@ -6613,12 +6667,12 @@
     {
       "id": "ks-cloudflare-32",
       "tur": "yaz",
-      "soru": "Analytics & logs (alan adı): ne işe yarar, ne zaman kullanılır?",
+      "soru": "Analytics ve Observability (alan adı): ne işe yarar, ne zaman kullanılır?",
       "cevap": "HTTP Traffic: istek sayısı, ülke, durum kodu, önbellekten karşılanan oran. Web analytics: çerezsiz ziyaretçi ölçümü (sayfa görüntüleme, Core Web Vitals). Security: engellenen ve meydan okunan istekler. Instant Logs: canlı istek akışı (ücretli planlarda). Logpush: kayıtları R2 ya da başka depoya sürekli gönderir. Senin projelerinde: Ürün ölçümü ortak ölçüm servisinde (`olcum.ysfdurak.com`); Cloudflare analizleri trafik ve saldırı için.",
       "ozet": {
-        "konu": "Analytics & logs (alan adı)",
-        "arka": "**Nerede:** ysfdurak.com → Analytics & logs → HTTP Traffic, Web analytics, Security, Performance, Workers, Logpush, Instant Logs\n\n**Ne işe yarar:** HTTP Traffic: istek sayısı, ülke, durum kodu, önbellekten karşılanan oran. Web analytics: çerezsiz ziyaretçi ölçümü (sayfa görüntüleme, Core Web Vitals). Security: engellenen ve meydan okunan istekler. Instant Logs: canlı istek akışı (ücretli planlarda). Logpush: kayıtları R2 ya da başka depoya sürekli gönderir.\n\n**Alternatifler:** Kendi ölçüm servisi (ekran ve işlem adlarıyla huni); Cloudflare yalnız istek düzeyini görür, uygulamanın içini görmez.\n\n**Senin projelerinde:** Ürün ölçümü ortak ölçüm servisinde (`olcum.ysfdurak.com`); Cloudflare analizleri trafik ve saldırı için.",
-        "nerede": "ysfdurak.com → Analytics & logs → HTTP Traffic, Web analytics, Security, Performance, Workers, Logpush, Instant Logs",
+        "konu": "Analytics ve Observability (alan adı)",
+        "arka": "**Nerede:** ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs, Traces, Export, Logpush, OpenTelemetry, Dashboards\n\n**Ne işe yarar:** HTTP Traffic: istek sayısı, ülke, durum kodu, önbellekten karşılanan oran. Web analytics: çerezsiz ziyaretçi ölçümü (sayfa görüntüleme, Core Web Vitals). Security: engellenen ve meydan okunan istekler. Instant Logs: canlı istek akışı (ücretli planlarda). Logpush: kayıtları R2 ya da başka depoya sürekli gönderir.\n\n**Alternatifler:** Kendi ölçüm servisi (ekran ve işlem adlarıyla huni); Cloudflare yalnız istek düzeyini görür, uygulamanın içini görmez.\n\n**Senin projelerinde:** Ürün ölçümü ortak ölçüm servisinde (`olcum.ysfdurak.com`); Cloudflare analizleri trafik ve saldırı için.",
+        "nerede": "ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs, Traces, Export, Logpush, OpenTelemetry, Dashboards",
         "ne": "HTTP Traffic: istek sayısı, ülke, durum kodu, önbellekten karşılanan oran. Web analytics: çerezsiz ziyaretçi ölçümü (sayfa görüntüleme, Core Web Vitals). Security: engellenen ve meydan okunan istekler. Instant Logs: canlı istek akışı (ücretli planlarda). Logpush: kayıtları R2 ya da başka depoya sürekli gönderir.",
         "olay": "",
         "kok": "",
@@ -6641,21 +6695,21 @@
         "Logpush"
       ],
       "ipuclari": [
-        "ysfdurak.com → Analytics & logs → HTTP Traffic, Web analytics, Security, Performance, Workers, Logpush, Instant Logs",
+        "ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs, Traces, Export, Logpush, OpenTelemetry, Dashboards",
         "Cloudflare › Alan adı: Overview ve Analytics",
         "HTTP Traffic: istek sayısı, ülke,…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Analytics & logs (alan adı)"
+          "alinti": "### Analytics ve Observability (alan adı)"
         }
       ]
     },
     {
       "id": "ks-cloudflare-32a",
       "tur": "mulakatci",
-      "soru": "Analytics & logs (alan adı): başka hangi yollar var, neden bu?",
+      "soru": "Analytics ve Observability (alan adı): başka hangi yollar var, neden bu?",
       "cevap": "Kendi ölçüm servisi (ekran ve işlem adlarıyla huni); Cloudflare yalnız istek düzeyini görür, uygulamanın içini görmez.",
       "unite": "cloudflare",
       "bolum": "Alan adı: Overview ve Analytics",
@@ -6666,14 +6720,14 @@
         "Logpush"
       ],
       "ipuclari": [
-        "ysfdurak.com → Analytics & logs → HTTP Traffic, Web analytics, Security, Performance, Workers, Logpush, Instant Logs",
+        "ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs, Traces, Export, Logpush, OpenTelemetry, Dashboards",
         "Cloudflare › Alan adı: Overview ve Analytics",
         "HTTP Traffic: istek sayısı, ülke,…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Analytics & logs (alan adı)"
+          "alinti": "### Analytics ve Observability (alan adı)"
         }
       ]
     },
@@ -6880,8 +6934,8 @@
       "cevap": "Overview önerileri ve yanlış ayarları tek yerde toplar (\"şu kural açık değil\"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.",
       "ozet": {
         "konu": "Security Overview, Analytics ve Web assets",
-        "arka": "**Nerede:** ysfdurak.com → Security → Overview, Analytics, Web assets\n\n**Ne işe yarar:** Overview önerileri ve yanlış ayarları tek yerde toplar (\"şu kural açık değil\"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.",
-        "nerede": "ysfdurak.com → Security → Overview, Analytics, Web assets",
+        "arka": "**Nerede:** ysfdurak.com → Security → Overview, Analytics, Account Abuse Protection, Web assets\n\n**Ne işe yarar:** Overview önerileri ve yanlış ayarları tek yerde toplar (\"şu kural açık değil\"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.",
+        "nerede": "ysfdurak.com → Security → Overview, Analytics, Account Abuse Protection, Web assets",
         "ne": "Overview önerileri ve yanlış ayarları tek yerde toplar (\"şu kural açık değil\"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.",
         "olay": "",
         "kok": "",
@@ -6903,7 +6957,7 @@
         "uç keşfi"
       ],
       "ipuclari": [
-        "ysfdurak.com → Security → Overview, Analytics, Web assets",
+        "ysfdurak.com → Security → Overview, Analytics, Account Abuse Protection, Web assets",
         "Cloudflare › Alan adı: SSL/TLS, Security ve hız",
         "Overview önerileri ve yanlış ayarları…"
       ],
@@ -7035,8 +7089,8 @@
       "cevap": "Observatory sayfayı Lighthouse ile test eder ve önerir. Real user monitoring gerçek ziyaretçilerin açılış sürelerini gösterir. Settings: Brotli sıkıştırma, Early Hints, HTTP/3, görüntü iyileştirme (Polish, ücretli), Rocket Loader (betikleri ertelemek; bazı uygulamaları bozar). Senin projelerinde: İstemci performansı ölçümü GitHub Actions'ta Lighthouse ile yapılıyor (`istemci-performans.yml`). Dikkat: Rocket Loader ve otomatik betik değişiklikleri sıkı CSP ile çatışabilir; açmadan önce dene.",
       "ozet": {
         "konu": "Speed: Observatory ve ayarlar",
-        "arka": "**Nerede:** ysfdurak.com → Speed → Observatory, Real user monitoring, Synthetic monitoring, Settings\n\n**Ne işe yarar:** Observatory sayfayı Lighthouse ile test eder ve önerir. Real user monitoring gerçek ziyaretçilerin açılış sürelerini gösterir. Settings: Brotli sıkıştırma, Early Hints, HTTP/3, görüntü iyileştirme (Polish, ücretli), Rocket Loader (betikleri ertelemek; bazı uygulamaları bozar).\n\n**Senin projelerinde:** İstemci performansı ölçümü GitHub Actions'ta Lighthouse ile yapılıyor (`istemci-performans.yml`).\n\n**Dikkat:** Rocket Loader ve otomatik betik değişiklikleri sıkı CSP ile çatışabilir; açmadan önce dene.",
-        "nerede": "ysfdurak.com → Speed → Observatory, Real user monitoring, Synthetic monitoring, Settings",
+        "arka": "**Nerede:** ysfdurak.com → Speed → Observatory, Origin Analytics, Real user monitoring, Synthetic monitoring, Settings, Smart Shield\n\n**Ne işe yarar:** Observatory sayfayı Lighthouse ile test eder ve önerir. Real user monitoring gerçek ziyaretçilerin açılış sürelerini gösterir. Settings: Brotli sıkıştırma, Early Hints, HTTP/3, görüntü iyileştirme (Polish, ücretli), Rocket Loader (betikleri ertelemek; bazı uygulamaları bozar).\n\n**Senin projelerinde:** İstemci performansı ölçümü GitHub Actions'ta Lighthouse ile yapılıyor (`istemci-performans.yml`).\n\n**Dikkat:** Rocket Loader ve otomatik betik değişiklikleri sıkı CSP ile çatışabilir; açmadan önce dene.",
+        "nerede": "ysfdurak.com → Speed → Observatory, Origin Analytics, Real user monitoring, Synthetic monitoring, Settings, Smart Shield",
         "ne": "Observatory sayfayı Lighthouse ile test eder ve önerir. Real user monitoring gerçek ziyaretçilerin açılış sürelerini gösterir. Settings: Brotli sıkıştırma, Early Hints, HTTP/3, görüntü iyileştirme (Polish, ücretli), Rocket Loader (betikleri ertelemek; bazı uygulamaları bozar).",
         "olay": "",
         "kok": "",
@@ -7059,7 +7113,7 @@
         "Rocket Loader dikkat"
       ],
       "ipuclari": [
-        "ysfdurak.com → Speed → Observatory, Real user monitoring, Synthetic monitoring, Settings",
+        "ysfdurak.com → Speed → Observatory, Origin Analytics, Real user monitoring, Synthetic monitoring, Settings, Smart Shield",
         "Cloudflare › Alan adı: SSL/TLS, Security ve hız",
         "Observatory sayfayı Lighthouse ile…"
       ],
@@ -7127,8 +7181,8 @@
       "cevap": "Redirect rules: adres yönlendirme. Transform rules: istek ya da cevap başlığını, adresi değiştirme (ör. güvenlik başlığı ekleme). Origin rules: isteği başka sunucuya ya da porta gönderme. Configuration rules: belli yolda ayar değiştirme (ör. `/api` için bot korumasını kapatma). Snippets: küçük JavaScript ile istek ve cevabı değiştirme. Trace: bir isteğin hangi kurallardan geçtiğini gösterir. Page Rules eski yöntem; yeni işte kullanılmaz. Senin projelerinde: Workers projelerinde başlıklar ve yönlendirmeler kodda ya da `_redirects`'te; kural yerine kodda olunca depoda görünür ve sürümlenir.",
       "ozet": {
         "konu": "Rules: yönlendirme, dönüştürme, köken ve yapılandırma kuralları",
-        "arka": "**Nerede:** ysfdurak.com → Rules → Overview (yeni kural), Snippets, Cloud Connector, Trace, Page Rules, Settings\n\n**Ne işe yarar:** Redirect rules: adres yönlendirme. Transform rules: istek ya da cevap başlığını, adresi değiştirme (ör. güvenlik başlığı ekleme). Origin rules: isteği başka sunucuya ya da porta gönderme. Configuration rules: belli yolda ayar değiştirme (ör. `/api` için bot korumasını kapatma). Snippets: küçük JavaScript ile istek ve cevabı değiştirme. Trace: bir isteğin hangi kurallardan geçtiğini gösterir. Page Rules eski yöntem; yeni işte kullanılmaz.\n\n**Senin projelerinde:** Workers projelerinde başlıklar ve yönlendirmeler kodda ya da `_redirects`'te; kural yerine kodda olunca depoda görünür ve sürümlenir.",
-        "nerede": "ysfdurak.com → Rules → Overview (yeni kural), Snippets, Cloud Connector, Trace, Page Rules, Settings",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Overview (bütün kural türleri tek listede: Redirect, URL Rewrite, Configuration, Origin, istek ve cevap başlığı dönüştürme, Cache, Compression, Trace), Redirect Rules, Rule simulator, Snippets, Cloud Connector, Page Rules, Settings\n\n**Ne işe yarar:** Redirect rules: adres yönlendirme. Transform rules: istek ya da cevap başlığını, adresi değiştirme (ör. güvenlik başlığı ekleme). Origin rules: isteği başka sunucuya ya da porta gönderme. Configuration rules: belli yolda ayar değiştirme (ör. `/api` için bot korumasını kapatma). Snippets: küçük JavaScript ile istek ve cevabı değiştirme. Trace: bir isteğin hangi kurallardan geçtiğini gösterir. Page Rules eski yöntem; yeni işte kullanılmaz.\n\n**Senin projelerinde:** Workers projelerinde başlıklar ve yönlendirmeler kodda ya da `_redirects`'te; kural yerine kodda olunca depoda görünür ve sürümlenir.",
+        "nerede": "ysfdurak.com → Rules → Overview (bütün kural türleri tek listede: Redirect, URL Rewrite, Configuration, Origin, istek ve cevap başlığı dönüştürme, Cache, Compression, Trace), Redirect Rules, Rule simulator, Snippets, Cloud Connector, Page Rules, Settings",
         "ne": "Redirect rules: adres yönlendirme. Transform rules: istek ya da cevap başlığını, adresi değiştirme (ör. güvenlik başlığı ekleme). Origin rules: isteği başka sunucuya ya da porta gönderme. Configuration rules: belli yolda ayar değiştirme (ör. `/api` için bot korumasını kapatma). Snippets: küçük JavaScript ile istek ve cevabı değiştirme. Trace: bir isteğin hangi kurallardan geçtiğini gösterir. Page Rules eski yöntem; yeni işte kullanılmaz.",
         "olay": "",
         "kok": "",
@@ -7140,7 +7194,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Workers projelerinde başlıklar ve yönlendirmeler kodda ya da `_redirects`'te; kural yerine kodda olunca depoda görünür ve sürümlenir.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-kurallar.webp",
+            "alt": "Rules → Overview: www'yi ana adrese yönlendiren kural ve Pusula için yapılandırma kuralı etkin"
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Alan adı: SSL/TLS, Security ve hız",
@@ -7153,7 +7213,7 @@
         "Page Rules eski"
       ],
       "ipuclari": [
-        "ysfdurak.com → Rules → Overview (yeni kural), Snippets, Cloud Connector, Trace, Page Rules, Settings",
+        "ysfdurak.com → Rules → Overview (bütün kural türleri tek listede: Redirect, URL Rewrite, Configuration, Origin, istek…",
         "Cloudflare › Alan adı: SSL/TLS, Security ve hız",
         "Redirect rules: adres yönlendirme.…"
       ],
@@ -7171,8 +7231,8 @@
       "cevap": "Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC. Ne zaman: Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Health Checks kesinti izlemenin ikinci yolu olabilir. Dikkat: 100 MB yükleme sınırı büyük dosya kabul eden projelerde (video) Cloudflare'den geçen yüklemeyi keser.",
       "ozet": {
         "konu": "Traffic ve Network",
-        "arka": "**Nerede:** ysfdurak.com → Traffic (Argo, Load Balancing, Health Checks, Waiting Room); → Network\n\n**Ne işe yarar:** Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC.\n\n**Ne zaman:** Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Health Checks kesinti izlemenin ikinci yolu olabilir.\n\n**Dikkat:** 100 MB yükleme sınırı büyük dosya kabul eden projelerde (video) Cloudflare'den geçen yüklemeyi keser.",
-        "nerede": "ysfdurak.com → Traffic (Argo, Load Balancing, Health Checks, Waiting Room); → Network",
+        "arka": "**Nerede:** ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); → Network\n\n**Ne işe yarar:** Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC.\n\n**Ne zaman:** Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Health Checks kesinti izlemenin ikinci yolu olabilir.\n\n**Dikkat:** 100 MB yükleme sınırı büyük dosya kabul eden projelerde (video) Cloudflare'den geçen yüklemeyi keser.",
+        "nerede": "ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); → Network",
         "ne": "Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC.",
         "olay": "",
         "kok": "",
@@ -7196,7 +7256,7 @@
         "WebSockets"
       ],
       "ipuclari": [
-        "ysfdurak.com → Traffic (Argo, Load Balancing, Health Checks, Waiting Room); → Network",
+        "ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); → Network",
         "Cloudflare › Alan adı: SSL/TLS, Security ve hız",
         "Load Balancing: birden çok sunucu…"
       ],
@@ -7210,13 +7270,13 @@
     {
       "id": "ks-cloudflare-44",
       "tur": "yaz",
-      "soru": "Scrape Shield, AI Crawl Control, Workers Routes: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Scrape Shield: e-posta gizleme (ayrıntısı yukarıda) ve Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
+      "soru": "AI Crawl Control, Agent Readiness, Workers Routes, Hotlink koruması: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Agent Readiness: sitenin yapay zekâ ajanlarına hazırlığı (sayfaları Markdown olarak sunma, WebMCP, deneme alanı). Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
       "ozet": {
-        "konu": "Scrape Shield, AI Crawl Control, Workers Routes",
-        "arka": "**Nerede:** ysfdurak.com → Scrape Shield; AI Crawl Control; Workers Routes\n\n**Ne işe yarar:** Scrape Shield: e-posta gizleme (ayrıntısı yukarıda) ve Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
-        "nerede": "ysfdurak.com → Scrape Shield; AI Crawl Control; Workers Routes",
-        "ne": "Scrape Shield: e-posta gizleme (ayrıntısı yukarıda) ve Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
+        "konu": "AI Crawl Control, Agent Readiness, Workers Routes, Hotlink koruması",
+        "arka": "**Nerede:** ysfdurak.com → AI Crawl Control; Agent Readiness; Workers Routes; Security → Settings (Hotlink Protection)\n\n**Ne işe yarar:** Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Agent Readiness: sitenin yapay zekâ ajanlarına hazırlığı (sayfaları Markdown olarak sunma, WebMCP, deneme alanı). Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
+        "nerede": "ysfdurak.com → AI Crawl Control; Agent Readiness; Workers Routes; Security → Settings (Hotlink Protection)",
+        "ne": "Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Agent Readiness: sitenin yapay zekâ ajanlarına hazırlığı (sayfaları Markdown olarak sunma, WebMCP, deneme alanı). Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -7238,27 +7298,27 @@
         "route kalıbı"
       ],
       "ipuclari": [
-        "ysfdurak.com → Scrape Shield; AI Crawl Control; Workers Routes",
+        "ysfdurak.com → AI Crawl Control; Agent Readiness; Workers Routes; Security → Settings (Hotlink Protection)",
         "Cloudflare › Alan adı: SSL/TLS, Security ve hız",
-        "Scrape Shield: e-posta gizleme…"
+        "Hotlink Protection (başka sitenin…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Scrape Shield, AI Crawl Control, Workers Routes"
+          "alinti": "### AI Crawl Control, Agent Readiness, Workers Routes, Hotlink koruması"
         }
       ]
     },
     {
       "id": "ks-cloudflare-45",
       "tur": "yaz",
-      "soru": "Compute & AI: Workers dışındaki işlem ürünleri: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Rendering: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması. Ne zaman: İvme'nin giden kutusu Queues ile, uzun rapor üretimi Workflows ile yapılabilirdi; Emanet'in Python modeli Containers ile Cloudflare'e taşınabilir (VPS yerine).",
+      "soru": "Compute: Workers dışındaki işlem ürünleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Run: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması. Ne zaman: İvme'nin giden kutusu Queues ile, uzun rapor üretimi Workflows ile yapılabilirdi; Emanet'in Python modeli Containers ile Cloudflare'e taşınabilir (VPS yerine).",
       "ozet": {
-        "konu": "Compute & AI: Workers dışındaki işlem ürünleri",
-        "arka": "**Nerede:** Hesap → Compute & AI → Durable Objects, Queues, Workflows, Containers, Browser Rendering, Workers for Platforms, Observability\n\n**Ne işe yarar:** Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Rendering: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması.\n\n**Ne zaman:** İvme'nin giden kutusu Queues ile, uzun rapor üretimi Workflows ile yapılabilirdi; Emanet'in Python modeli Containers ile Cloudflare'e taşınabilir (VPS yerine).",
-        "nerede": "Hesap → Compute & AI → Durable Objects, Queues, Workflows, Containers, Browser Rendering, Workers for Platforms, Observability",
-        "ne": "Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Rendering: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması.",
+        "konu": "Compute: Workers dışındaki işlem ürünleri",
+        "arka": "**Nerede:** Hesap → Compute → Durable Objects, Queues, Workflows, Containers, Browser Run, VPC, Workers for Platforms, Observability\n\n**Ne işe yarar:** Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Run: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması.\n\n**Ne zaman:** İvme'nin giden kutusu Queues ile, uzun rapor üretimi Workflows ile yapılabilirdi; Emanet'in Python modeli Containers ile Cloudflare'e taşınabilir (VPS yerine).",
+        "nerede": "Hesap → Compute → Durable Objects, Queues, Workflows, Containers, Browser Run, VPC, Workers for Platforms, Observability",
+        "ne": "Durable Objects: tek bir nesnede güçlü tutarlılık ve durum (sohbet odası, sayaç, ortak belge). Queues: işi kuyruğa at, arka planda işle (e-posta gönderimi). Workflows: çok adımlı, kendini yeniden deneyen uzun işler. Containers: Worker'dan kap çalıştırma (Python, ağır kütüphane). Browser Run: sunucuda başsız tarayıcı (ekran görüntüsü, PDF). Workers for Platforms: müşterilerin kendi kodunu senin platformunda çalıştırması.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -7272,7 +7332,7 @@
         "dikkat": ""
       },
       "unite": "cloudflare",
-      "bolum": "Hesap: Compute & AI ve depolama",
+      "bolum": "Hesap: Compute, AI ve depolama",
       "anahtar": [
         "Durable Objects durum",
         "Queues kuyruk",
@@ -7280,14 +7340,14 @@
         "Containers Python"
       ],
       "ipuclari": [
-        "Hesap → Compute & AI → Durable Objects, Queues, Workflows, Containers, Browser Rendering, Workers for Platforms,…",
-        "Cloudflare › Hesap: Compute & AI ve depolama",
+        "Hesap → Compute → Durable Objects, Queues, Workflows, Containers, Browser Run, VPC, Workers for Platforms, Observability",
+        "Cloudflare › Hesap: Compute, AI ve depolama",
         "Durable Objects: tek bir nesnede güçlü…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Compute & AI: Workers dışındaki işlem ürünleri"
+          "alinti": "### Compute: Workers dışındaki işlem ürünleri"
         }
       ]
     },
@@ -7298,8 +7358,8 @@
       "cevap": "Workers AI: açık modelleri (metin, gömme, görüntü, ses) Cloudflare'de çalıştırır, istek başına ödenir. AI Gateway: herhangi bir yapay zekâ API'sine (Anthropic, OpenAI) giden istekleri tek kapıdan geçirir: kayıt, önbellek, hız sınırı, maliyet görünümü. AI Search: belgelerinden hazır RAG (arama + cevap). Vectorize: gömme vektörleri için veritabanı. Ne zaman: İvme'nin benzer öneri aramasına gömme modeli eklenecekse Workers AI + Vectorize; Diyalog'un Anthropic çağrılarını izlemek ve tavan koymak için AI Gateway.",
       "ozet": {
         "konu": "Workers AI, AI Gateway, AI Search",
-        "arka": "**Nerede:** Hesap → Compute & AI → Workers AI, AI Gateway, AI Search, Vectorize (Storage altında)\n\n**Ne işe yarar:** Workers AI: açık modelleri (metin, gömme, görüntü, ses) Cloudflare'de çalıştırır, istek başına ödenir. AI Gateway: herhangi bir yapay zekâ API'sine (Anthropic, OpenAI) giden istekleri tek kapıdan geçirir: kayıt, önbellek, hız sınırı, maliyet görünümü. AI Search: belgelerinden hazır RAG (arama + cevap). Vectorize: gömme vektörleri için veritabanı.\n\n**Ne zaman:** İvme'nin benzer öneri aramasına gömme modeli eklenecekse Workers AI + Vectorize; Diyalog'un Anthropic çağrılarını izlemek ve tavan koymak için AI Gateway.",
-        "nerede": "Hesap → Compute & AI → Workers AI, AI Gateway, AI Search, Vectorize (Storage altında)",
+        "arka": "**Nerede:** Hesap → AI → Models, Workers AI, AI Gateway, MCP Portals, Vectorize, AI Search, Agents\n\n**Ne işe yarar:** Workers AI: açık modelleri (metin, gömme, görüntü, ses) Cloudflare'de çalıştırır, istek başına ödenir. AI Gateway: herhangi bir yapay zekâ API'sine (Anthropic, OpenAI) giden istekleri tek kapıdan geçirir: kayıt, önbellek, hız sınırı, maliyet görünümü. AI Search: belgelerinden hazır RAG (arama + cevap). Vectorize: gömme vektörleri için veritabanı.\n\n**Ne zaman:** İvme'nin benzer öneri aramasına gömme modeli eklenecekse Workers AI + Vectorize; Diyalog'un Anthropic çağrılarını izlemek ve tavan koymak için AI Gateway.",
+        "nerede": "Hesap → AI → Models, Workers AI, AI Gateway, MCP Portals, Vectorize, AI Search, Agents",
         "ne": "Workers AI: açık modelleri (metin, gömme, görüntü, ses) Cloudflare'de çalıştırır, istek başına ödenir. AI Gateway: herhangi bir yapay zekâ API'sine (Anthropic, OpenAI) giden istekleri tek kapıdan geçirir: kayıt, önbellek, hız sınırı, maliyet görünümü. AI Search: belgelerinden hazır RAG (arama + cevap). Vectorize: gömme vektörleri için veritabanı.",
         "olay": "",
         "kok": "",
@@ -7314,7 +7374,7 @@
         "dikkat": ""
       },
       "unite": "cloudflare",
-      "bolum": "Hesap: Compute & AI ve depolama",
+      "bolum": "Hesap: Compute, AI ve depolama",
       "anahtar": [
         "Workers AI açık model",
         "AI Gateway tek kapı",
@@ -7322,8 +7382,8 @@
         "Vectorize"
       ],
       "ipuclari": [
-        "Hesap → Compute & AI → Workers AI, AI Gateway, AI Search, Vectorize (Storage altında)",
-        "Cloudflare › Hesap: Compute & AI ve depolama",
+        "Hesap → AI → Models, Workers AI, AI Gateway, MCP Portals, Vectorize, AI Search, Agents",
+        "Cloudflare › Hesap: Compute, AI ve depolama",
         "Workers AI: açık modelleri (metin,…"
       ],
       "kaynak": [
@@ -7388,7 +7448,7 @@
         ]
       },
       "unite": "cloudflare",
-      "bolum": "Hesap: Compute & AI ve depolama",
+      "bolum": "Hesap: Compute, AI ve depolama",
       "anahtar": [
         "KV hızlı okuma",
         "Hyperdrive PostgreSQL",
@@ -7397,7 +7457,7 @@
       ],
       "ipuclari": [
         "Hesap → Storage & databases",
-        "Cloudflare › Hesap: Compute & AI ve depolama",
+        "Cloudflare › Hesap: Compute, AI ve depolama",
         "Workers KV: anahtar-değer deposu,…"
       ],
       "kaynak": [
@@ -7410,12 +7470,12 @@
     {
       "id": "ks-cloudflare-48",
       "tur": "yaz",
-      "soru": "Media: Stream, Images, Realtime: ne işe yarar, ne zaman kullanılır?",
+      "soru": "Images & Stream ve Realtime: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Stream: video yükle, otomatik farklı çözünürlüklere çevir, oynatıcıyla yayınla. Images: görselleri depolayıp boyut ve biçim dönüştürerek sun (WebP, küçük resim). Realtime: görüntülü görüşme ve ses (WebRTC) altyapısı. Ne zaman: Tanıtım videolarını sitede kendin barındırmak yerine Stream; çok sayıda ekran görüntüsü olan sayfada Images ile otomatik boyutlandırma.",
       "ozet": {
-        "konu": "Media: Stream, Images, Realtime",
-        "arka": "**Nerede:** Hesap → Media\n\n**Ne işe yarar:** Stream: video yükle, otomatik farklı çözünürlüklere çevir, oynatıcıyla yayınla. Images: görselleri depolayıp boyut ve biçim dönüştürerek sun (WebP, küçük resim). Realtime: görüntülü görüşme ve ses (WebRTC) altyapısı.\n\n**Ne zaman:** Tanıtım videolarını sitede kendin barındırmak yerine Stream; çok sayıda ekran görüntüsü olan sayfada Images ile otomatik boyutlandırma.",
-        "nerede": "Hesap → Media",
+        "konu": "Images & Stream ve Realtime",
+        "arka": "**Nerede:** Hesap → Images & Stream (Transformations, Hosted images, Hosted videos, Live inputs); Hesap → Realtime\n\n**Ne işe yarar:** Stream: video yükle, otomatik farklı çözünürlüklere çevir, oynatıcıyla yayınla. Images: görselleri depolayıp boyut ve biçim dönüştürerek sun (WebP, küçük resim). Realtime: görüntülü görüşme ve ses (WebRTC) altyapısı.\n\n**Ne zaman:** Tanıtım videolarını sitede kendin barındırmak yerine Stream; çok sayıda ekran görüntüsü olan sayfada Images ile otomatik boyutlandırma.",
+        "nerede": "Hesap → Images & Stream (Transformations, Hosted images, Hosted videos, Live inputs); Hesap → Realtime",
         "ne": "Stream: video yükle, otomatik farklı çözünürlüklere çevir, oynatıcıyla yayınla. Images: görselleri depolayıp boyut ve biçim dönüştürerek sun (WebP, küçük resim). Realtime: görüntülü görüşme ve ses (WebRTC) altyapısı.",
         "olay": "",
         "kok": "",
@@ -7430,21 +7490,21 @@
         "dikkat": ""
       },
       "unite": "cloudflare",
-      "bolum": "Hesap: Compute & AI ve depolama",
+      "bolum": "Hesap: Compute, AI ve depolama",
       "anahtar": [
         "Stream video",
         "Images dönüştürme",
         "Realtime WebRTC"
       ],
       "ipuclari": [
-        "Hesap → Media",
-        "Cloudflare › Hesap: Compute & AI ve depolama",
+        "Hesap → Images & Stream (Transformations, Hosted images, Hosted videos, Live inputs); Hesap → Realtime",
+        "Cloudflare › Hesap: Compute, AI ve depolama",
         "Stream: video yükle, otomatik farklı…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Media: Stream, Images, Realtime"
+          "alinti": "### Images & Stream ve Realtime"
         }
       ]
     },
@@ -7452,12 +7512,12 @@
       "id": "ks-cloudflare-49",
       "tur": "yaz",
       "soru": "Application security (hesap düzeyi): ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Hesap düzeyi WAF bir kuralı birçok alan adına uygular. Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Brand protection markana benzeyen sahte alan adlarını bulur.",
+      "cevap": "Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Threat intelligence bilinen saldırgan ve kampanyalar hakkında bilgi verir.",
       "ozet": {
         "konu": "Application security (hesap düzeyi)",
-        "arka": "**Nerede:** Hesap → Application security → Security insights, WAF, Investigate, Brand protection, Turnstile\n\n**Ne işe yarar:** Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Hesap düzeyi WAF bir kuralı birçok alan adına uygular. Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Brand protection markana benzeyen sahte alan adlarını bulur.",
-        "nerede": "Hesap → Application security → Security insights, WAF, Investigate, Brand protection, Turnstile",
-        "ne": "Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Hesap düzeyi WAF bir kuralı birçok alan adına uygular. Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Brand protection markana benzeyen sahte alan adlarını bulur.",
+        "arka": "**Nerede:** Hesap → Application security → Security insights, BotBase, Infrastructure, Turnstile, Data Localization Suite; Hesap → Threats & defense → Threat intelligence, Investigate\n\n**Ne işe yarar:** Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Threat intelligence bilinen saldırgan ve kampanyalar hakkında bilgi verir.",
+        "nerede": "Hesap → Application security → Security insights, BotBase, Infrastructure, Turnstile, Data Localization Suite; Hesap → Threats & defense → Threat intelligence, Investigate",
+        "ne": "Security insights bütün alan adlarındaki riskleri tarar (açıkta kalan DNS kaydı, SSL ayarı, eksik koruma). Investigate bir IP ya da alan adının kötü amaçlı olup olmadığını sorgular. Threat intelligence bilinen saldırgan ve kampanyalar hakkında bilgi verir.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -7479,7 +7539,7 @@
         "Brand protection"
       ],
       "ipuclari": [
-        "Hesap → Application security → Security insights, WAF, Investigate, Brand protection, Turnstile",
+        "Hesap → Application security → Security insights, BotBase, Infrastructure, Turnstile, Data Localization Suite; Hesap →…",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Security insights bütün alan…"
       ],
@@ -7497,8 +7557,8 @@
       "cevap": "Cloudflare Tunnel: sunucuda çalışan küçük bir program (`cloudflared`) Cloudflare'e dışa doğru bağlantı açar; sunucunun hiçbir portu internete açılmadan site yayınlanır. Networking altındaki WAN, ağ güvenlik duvarı ve DNS Firewall kurum ağları içindir.",
       "ozet": {
         "konu": "Networking ve Cloudflare Tunnel",
-        "arka": "**Nerede:** Hesap → Networking; Zero Trust → Networks → Tunnels\n\n**Ne işe yarar:** Cloudflare Tunnel: sunucuda çalışan küçük bir program (`cloudflared`) Cloudflare'e dışa doğru bağlantı açar; sunucunun hiçbir portu internete açılmadan site yayınlanır. Networking altındaki WAN, ağ güvenlik duvarı ve DNS Firewall kurum ağları içindir.\n\n**Alternatifler:** Senin kurulumun: 80/443 açık ama yalnız Cloudflare IP'lerine izinli (`cloudflare-kaynak.sh`). Tunnel ile hiç port açmadan aynı iş yapılabilirdi; ev ya da kurum ağındaki bir sunucuyu yayınlamanın en kolay yolu.",
-        "nerede": "Hesap → Networking; Zero Trust → Networks → Tunnels",
+        "arka": "**Nerede:** Hesap → Networking → Tunnels (ayrıca Mesh, Routes, IP addresses)\n\n**Ne işe yarar:** Cloudflare Tunnel: sunucuda çalışan küçük bir program (`cloudflared`) Cloudflare'e dışa doğru bağlantı açar; sunucunun hiçbir portu internete açılmadan site yayınlanır. Networking altındaki WAN, ağ güvenlik duvarı ve DNS Firewall kurum ağları içindir.\n\n**Alternatifler:** Senin kurulumun: 80/443 açık ama yalnız Cloudflare IP'lerine izinli (`cloudflare-kaynak.sh`). Tunnel ile hiç port açmadan aynı iş yapılabilirdi; ev ya da kurum ağındaki bir sunucuyu yayınlamanın en kolay yolu.",
+        "nerede": "Hesap → Networking → Tunnels (ayrıca Mesh, Routes, IP addresses)",
         "ne": "Cloudflare Tunnel: sunucuda çalışan küçük bir program (`cloudflared`) Cloudflare'e dışa doğru bağlantı açar; sunucunun hiçbir portu internete açılmadan site yayınlanır. Networking altındaki WAN, ağ güvenlik duvarı ve DNS Firewall kurum ağları içindir.",
         "olay": "",
         "kok": "",
@@ -7521,7 +7581,7 @@
         "kurum ağı"
       ],
       "ipuclari": [
-        "Hesap → Networking; Zero Trust → Networks → Tunnels",
+        "Hesap → Networking → Tunnels (ayrıca Mesh, Routes, IP addresses)",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Cloudflare Tunnel: sunucuda çalışan…"
       ],
@@ -7546,7 +7606,7 @@
         "kurum ağı"
       ],
       "ipuclari": [
-        "Hesap → Networking; Zero Trust → Networks → Tunnels",
+        "Hesap → Networking → Tunnels (ayrıca Mesh, Routes, IP addresses)",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Cloudflare Tunnel: sunucuda çalışan…"
       ],
@@ -7564,8 +7624,8 @@
       "cevap": "Access: uygulamanın önüne giriş kapısı (yukarıda). Gateway: kurum çalışanlarının internet trafiğini süzme (zararlı site engelleme, DNS süzgeci). WARP istemcisi ve cihazlar: çalışan bilgisayarlarını Cloudflare ağına bağlar, VPN'in yerini alır. 50 kullanıcıya kadar ücretsiz. Ne zaman: Bir kurum İvme'yi internete açmadan kullanmak isterse: Tunnel + Access (yalnız kurum e-postasıyla giriş).",
       "ozet": {
         "konu": "Zero Trust: Access, Gateway, cihazlar",
-        "arka": "**Nerede:** Hesap → Zero Trust (ana gezinmeyle birleşti)\n\n**Ne işe yarar:** Access: uygulamanın önüne giriş kapısı (yukarıda). Gateway: kurum çalışanlarının internet trafiğini süzme (zararlı site engelleme, DNS süzgeci). WARP istemcisi ve cihazlar: çalışan bilgisayarlarını Cloudflare ağına bağlar, VPN'in yerini alır. 50 kullanıcıya kadar ücretsiz.\n\n**Ne zaman:** Bir kurum İvme'yi internete açmadan kullanmak isterse: Tunnel + Access (yalnız kurum e-postasıyla giriş).",
-        "nerede": "Hesap → Zero Trust (ana gezinmeyle birleşti)",
+        "arka": "**Nerede:** Hesap → Zero Trust → Access controls, Traffic controls, Team & Resources (Devices, Users)\n\n**Ne işe yarar:** Access: uygulamanın önüne giriş kapısı (yukarıda). Gateway: kurum çalışanlarının internet trafiğini süzme (zararlı site engelleme, DNS süzgeci). WARP istemcisi ve cihazlar: çalışan bilgisayarlarını Cloudflare ağına bağlar, VPN'in yerini alır. 50 kullanıcıya kadar ücretsiz.\n\n**Ne zaman:** Bir kurum İvme'yi internete açmadan kullanmak isterse: Tunnel + Access (yalnız kurum e-postasıyla giriş).",
+        "nerede": "Hesap → Zero Trust → Access controls, Traffic controls, Team & Resources (Devices, Users)",
         "ne": "Access: uygulamanın önüne giriş kapısı (yukarıda). Gateway: kurum çalışanlarının internet trafiğini süzme (zararlı site engelleme, DNS süzgeci). WARP istemcisi ve cihazlar: çalışan bilgisayarlarını Cloudflare ağına bağlar, VPN'in yerini alır. 50 kullanıcıya kadar ücretsiz.",
         "olay": "",
         "kok": "",
@@ -7588,7 +7648,7 @@
         "50 kullanıcı ücretsiz"
       ],
       "ipuclari": [
-        "Hesap → Zero Trust (ana gezinmeyle birleşti)",
+        "Hesap → Zero Trust → Access controls, Traffic controls, Team & Resources (Devices, Users)",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Access: uygulamanın önüne giriş kapısı…"
       ],
@@ -7602,12 +7662,12 @@
     {
       "id": "ks-cloudflare-52",
       "tur": "yaz",
-      "soru": "Domain registration: alan adı kaydı ve taşıma: ne işe yarar, ne zaman kullanılır?",
+      "soru": "Domains: alan adı kaydı ve taşıma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur. Senin projelerinde: ysfdurak.com Cloudflare'de; otomatik yenileme açık olmalı, kart süresi dolarsa alan adı ve bütün projeler düşer. Dikkat: Taşıma için eski firmada kilit açılır ve yetki kodu alınır; son 60 günde kaydedilen ya da taşınan alan adı tekrar taşınamaz.",
       "ozet": {
-        "konu": "Domain registration: alan adı kaydı ve taşıma",
-        "arka": "**Nerede:** Hesap → Domain registration → Register domains, Transfer domains, Manage domains\n\n**Ne işe yarar:** Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur.\n\n**Senin projelerinde:** ysfdurak.com Cloudflare'de; otomatik yenileme açık olmalı, kart süresi dolarsa alan adı ve bütün projeler düşer.\n\n**Dikkat:** Taşıma için eski firmada kilit açılır ve yetki kodu alınır; son 60 günde kaydedilen ya da taşınan alan adı tekrar taşınamaz.",
-        "nerede": "Hesap → Domain registration → Register domains, Transfer domains, Manage domains",
+        "konu": "Domains: alan adı kaydı ve taşıma",
+        "arka": "**Nerede:** Hesap → Domains → Overview, Registrations, Transfers\n\n**Ne işe yarar:** Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur.\n\n**Senin projelerinde:** ysfdurak.com Cloudflare'de; otomatik yenileme açık olmalı, kart süresi dolarsa alan adı ve bütün projeler düşer.\n\n**Dikkat:** Taşıma için eski firmada kilit açılır ve yetki kodu alınır; son 60 günde kaydedilen ya da taşınan alan adı tekrar taşınamaz.",
+        "nerede": "Hesap → Domains → Overview, Registrations, Transfers",
         "ne": "Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur.",
         "olay": "",
         "kok": "",
@@ -7630,27 +7690,27 @@
         "60 gün"
       ],
       "ipuclari": [
-        "Hesap → Domain registration → Register domains, Transfer domains, Manage domains",
+        "Hesap → Domains → Overview, Registrations, Transfers",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Alan adını maliyet fiyatına (kâr payı…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Domain registration: alan adı kaydı ve taşıma"
+          "alinti": "### Domains: alan adı kaydı ve taşıma"
         }
       ]
     },
     {
       "id": "ks-cloudflare-53",
       "tur": "yaz",
-      "soru": "Manage account: üyeler, denetim kaydı, bildirimler: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Notifications: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Configurations → Lists: kurallarda kullanılan IP ve adres listeleri. Ne zaman: Bir ajansa ya da kuruma erişim verirken Members'ta en dar rol; bir ayar \"kendiliğinden\" değiştiyse önce Audit logs.",
+      "soru": "Settings: üyeler, denetim kaydı, uyarılar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Alerts: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Lists: kurallarda kullanılan IP ve adres listeleri. Ne zaman: Bir ajansa ya da kuruma erişim verirken Members'ta en dar rol; bir ayar \"kendiliğinden\" değiştiyse önce Audit logs.",
       "ozet": {
-        "konu": "Manage account: üyeler, denetim kaydı, bildirimler",
-        "arka": "**Nerede:** Hesap → Manage account → Members, Billing, Account API tokens, Audit logs, Notifications, Configurations\n\n**Ne işe yarar:** Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Notifications: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Configurations → Lists: kurallarda kullanılan IP ve adres listeleri.\n\n**Ne zaman:** Bir ajansa ya da kuruma erişim verirken Members'ta en dar rol; bir ayar \"kendiliğinden\" değiştiyse önce Audit logs.",
-        "nerede": "Hesap → Manage account → Members, Billing, Account API tokens, Audit logs, Notifications, Configurations",
-        "ne": "Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Notifications: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Configurations → Lists: kurallarda kullanılan IP ve adres listeleri.",
+        "konu": "Settings: üyeler, denetim kaydı, uyarılar",
+        "arka": "**Nerede:** Sol alt Manage account → Settings → Account settings: General, Members, Billing, Account API tokens, OAuth clients, Audit logs, Alerts, DNS Settings, Lists\n\n**Ne işe yarar:** Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Alerts: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Lists: kurallarda kullanılan IP ve adres listeleri.\n\n**Ne zaman:** Bir ajansa ya da kuruma erişim verirken Members'ta en dar rol; bir ayar \"kendiliğinden\" değiştiyse önce Audit logs.",
+        "nerede": "Sol alt Manage account → Settings → Account settings: General, Members, Billing, Account API tokens, OAuth clients, Audit logs, Alerts, DNS Settings, Lists",
+        "ne": "Members: hesaba kişi davet etme ve rol verme (yalnız DNS, yalnız Workers gibi). Audit logs: kim ne zaman hangi ayarı değiştirdi. Alerts: olaylar için e-posta ya da web kancası (SSL süresi doluyor, DDoS saldırısı, Worker hata oranı, kullanım sınırı). Account API tokens: kişiye değil hesaba bağlı anahtar (otomasyon için). Lists: kurallarda kullanılan IP ve adres listeleri.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -7661,7 +7721,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-denetim.webp",
+            "alt": "Audit logs: son 7 günde yaklaşık 2.000 değişiklik, kim, hangi kaynağa, hangi yolla (API anahtarı ya da panel); e-posta gizlendi"
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
@@ -7672,14 +7738,14 @@
         "Account API tokens"
       ],
       "ipuclari": [
-        "Hesap → Manage account → Members, Billing, Account API tokens, Audit logs, Notifications, Configurations",
+        "Sol alt Manage account → Settings → Account settings: General, Members, Billing, Account API tokens, OAuth clients,…",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Members: hesaba kişi davet etme ve rol…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Manage account: üyeler, denetim kaydı, bildirimler"
+          "alinti": "### Settings: üyeler, denetim kaydı, uyarılar"
         }
       ]
     },
@@ -7687,7 +7753,7 @@
       "id": "ks-cloudflare-53s",
       "tur": "senaryo",
       "soru": "Site bir sabah açılmıyor; DNS kaydı değişmiş görünüyor. Nereye bakarsın?",
-      "cevap": "Manage account → Audit logs: kayıt kim tarafından, ne zaman, hangi anahtarla değişti. API anahtarıyla değiştiyse o anahtarı iptal et, kaydı düzelt, Notifications'ta DNS değişikliği bildirimi kur.",
+      "cevap": "Settings → Audit logs: kayıt kim tarafından, ne zaman, hangi anahtarla değişti. API anahtarıyla değiştiyse o anahtarı iptal et, kaydı düzelt, Alerts'te DNS değişikliği uyarısı kur.",
       "unite": "cloudflare",
       "bolum": "Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
       "anahtar": [
@@ -7697,27 +7763,27 @@
         "Account API tokens"
       ],
       "ipuclari": [
-        "Hesap → Manage account → Members, Billing, Account API tokens, Audit logs, Notifications, Configurations",
+        "Sol alt Manage account → Settings → Account settings: General, Members, Billing, Account API tokens, OAuth clients,…",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Members: hesaba kişi davet etme ve rol…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Manage account: üyeler, denetim kaydı, bildirimler"
+          "alinti": "### Settings: üyeler, denetim kaydı, uyarılar"
         }
       ]
     },
     {
       "id": "ks-cloudflare-54",
       "tur": "yaz",
-      "soru": "Profil: kimlik doğrulama ve tercihler: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Sessions: açık oturumlar, uzaktan kapatma. Preferences: dil, saat dilimi, e-posta tercihleri. API Tokens: kişisel anahtarlar (yukarıda). Dikkat: Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.",
+      "soru": "Kullanıcı ayarları: kimlik doğrulama ve tercihler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Active sessions: açık oturumlar, uzaktan kapatma. Login events: hangi giriş ne zaman nereden. General: dil, saat dilimi, görünüm, klavye kısayolları. API credentials: kişisel anahtarlar (yukarıda). Dikkat: Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.",
       "ozet": {
-        "konu": "Profil: kimlik doğrulama ve tercihler",
-        "arka": "**Nerede:** Sağ üst kullanıcı simgesi → Profile → Preferences, Authentication, API Tokens, Sessions\n\n**Ne işe yarar:** Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Sessions: açık oturumlar, uzaktan kapatma. Preferences: dil, saat dilimi, e-posta tercihleri. API Tokens: kişisel anahtarlar (yukarıda).\n\n**Dikkat:** Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.",
-        "nerede": "Sağ üst kullanıcı simgesi → Profile → Preferences, Authentication, API Tokens, Sessions",
-        "ne": "Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Sessions: açık oturumlar, uzaktan kapatma. Preferences: dil, saat dilimi, e-posta tercihleri. API Tokens: kişisel anahtarlar (yukarıda).",
+        "konu": "Kullanıcı ayarları: kimlik doğrulama ve tercihler",
+        "arka": "**Nerede:** Sol alt Settings → User settings → General, Notifications, API credentials, Authentication, Active sessions, Connected Applications, Login events\n\n**Ne işe yarar:** Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Active sessions: açık oturumlar, uzaktan kapatma. Login events: hangi giriş ne zaman nereden. General: dil, saat dilimi, görünüm, klavye kısayolları. API credentials: kişisel anahtarlar (yukarıda).\n\n**Dikkat:** Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.",
+        "nerede": "Sol alt Settings → User settings → General, Notifications, API credentials, Authentication, Active sessions, Connected Applications, Login events",
+        "ne": "Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Active sessions: açık oturumlar, uzaktan kapatma. Login events: hangi giriş ne zaman nereden. General: dil, saat dilimi, görünüm, klavye kısayolları. API credentials: kişisel anahtarlar (yukarıda).",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -7739,14 +7805,14 @@
         "hesap = her şey"
       ],
       "ipuclari": [
-        "Sağ üst kullanıcı simgesi → Profile → Preferences, Authentication, API Tokens, Sessions",
+        "Sol alt Settings → User settings → General, Notifications, API credentials, Authentication, Active sessions, Connected…",
         "Cloudflare › Hesap: güvenlik, ağ, alan adı kaydı, yönetim",
         "Authentication: iki adımlı doğrulama…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
-          "alinti": "### Profil: kimlik doğrulama ve tercihler"
+          "alinti": "### Kullanıcı ayarları: kimlik doğrulama ve tercihler"
         }
       ]
     },
@@ -7866,8 +7932,8 @@
       "cevap": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu. Dikkat: Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
       "ozet": {
         "konu": "3. Siteyi Workers'a taşımak ve Git'e bağlamak",
-        "arka": "**Nerede:** Compute & AI → Workers & Pages → Create → Import a repository\n\n**Ne işe yarar:** Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu.\n\n**Dikkat:** Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
-        "nerede": "Compute & AI → Workers & Pages → Create → Import a repository",
+        "arka": "**Nerede:** Compute → Workers & Pages → Create application → Import a repository\n\n**Ne işe yarar:** Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu.\n\n**Dikkat:** Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
+        "nerede": "Compute → Workers & Pages → Create application → Import a repository",
         "ne": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu.",
         "olay": "",
         "kok": "",
@@ -7890,7 +7956,7 @@
         "Manually deployed"
       ],
       "ipuclari": [
-        "Compute & AI → Workers & Pages → Create → Import a repository",
+        "Compute → Workers & Pages → Create application → Import a repository",
         "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
         "Site Astro ile yeniden yazılınca…"
       ],

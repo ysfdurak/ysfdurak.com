@@ -58,6 +58,7 @@ Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar 
 
 ### Code: dosyalar, dallar, README
 **Nerede:** Depo → Code
+**Ekran:** ortak/github-depo-ana.webp | ysfdurak.com deposu: üstte sekmeler (Code, Issues, Pull requests, Actions, Security and quality, Insights, Settings), ortada klasörler ve her birindeki son commit, sağda About, Releases, Contributors
 **Ne işe yarar:** Deponun dosyaları, dal seçici (main ve diğer dallar), README'nin gösterildiği ana sayfa. Bir dosyada satır numarasına tıklayınca o satırın bağlantısı (`#L36`) çıkar.
 **Senin projelerinde:** Ünite Atölyesi'ndeki "Kaynak" bağlantıları tam bu satır bağlantılarıdır (`blob/main/docs/HAKIMIYET.md#L36`). README'lerde TR/EN lisans bölümü ve "Kurumda kurulum" bölümü var.
 **Ağaç:** Depo (ysfdurak/ysfdurak.com)
@@ -98,6 +99,8 @@ Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar 
 
 ### PR açmak ve Files changed
 **Nerede:** Depo → Pull requests → New pull request (ya da dal gönderilince çıkan sarı şerit)
+**Ekran:** ortak/github-pr-konusma.webp | Birleştirilmiş bir PR'ın Conversation sekmesi: açıklama, commit ve Cloudflare'in önizleme yorumu; sekmeler Conversation, Commits, Checks, Files changed
+**Ekran:** ortak/github-pr-dosyalar.webp | Files changed: solda değişen dosyalar, sağda kırmızı (silinen) ve yeşil (eklenen) satırlar
 **Ne işe yarar:** Bir dalı main'e birleştirme isteği. Files changed sekmesi farkları satır satır gösterir, satıra yorum yazılabilir.
 **Senin projelerinde:** Claude'un her değişikliği PR olarak geliyor; dal koruması main'e doğrudan göndermeyi kapatıyor.
 **Akış:** git switch -c dal → değişiklik ve commit → git push → GitHub'da Compare & pull request → açıklama ve inceleyen → Checks çalışır → inceleme: Approve ya da Request changes → birleştir (squash) → dalı sil
@@ -105,6 +108,7 @@ Alternatifler: GitLab, Bitbucket, Azure DevOps; Git aynı, üstündeki araçlar 
 
 ### Checks (kontroller) ve kırmızı/yeşil
 **Nerede:** PR → Checks sekmesi; PR'ın altındaki kontrol listesi
+**Ekran:** ortak/github-pr-checks.webp | Checks: bu PR'da üç kontrol (Cloudflare derlemesi, Durum belgesi, Site kontrolü); birine tıklayınca adımları ve günlüğü açılır
 **Ne işe yarar:** PR'a bağlı iş akışlarının ve dış servislerin sonucu. Bir satıra tıklayınca günlük açılır, hangi adımın düştüğü görünür.
 **Senin projelerinde:** Tipik satırlar: `test` (birim ve entegrasyon testleri), `docker` (imaj ve ağsız duman testi), `durum` (DURUM.md kontrolü), `kontrol` (site derleme ve bağlantı), `Workers Builds: <ad>` (Cloudflare derlemesi). Ünite Atölyesi soru bankalarının kaynak denetimi de test/kontrol işinin bir adımı.
 **Senaryo:** PR'da `test` kırmızı. Hangi adımın düştüğünü nasıl bulursun? → Checks → test → kırmızı adıma tıkla; günlüğün sonunda hata mesajı ve dosya/satır yazar. Kendi bilgisayarında aynı komutu (ör. npm test, pytest) çalıştırıp tekrar edersin.
@@ -123,6 +127,7 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 
 ### İş akışları (workflows) ve tetikleyiciler
 **Nerede:** Depo → Actions; dosyalar `.github/workflows/*.yml`
+**Ekran:** ortak/github-actions.webp | Actions: solda iş akışları (Güvenlik taraması, istemci-performans, ortak-yuk-testi, Sağlık kontrolü, Site kontrolü…), sağda bütün çalıştırmalar, tetikleyen olay ve süre
 **Ne işe yarar:** Olaya bağlı çalışan otomasyon. `on:` altında ne zaman çalışacağı yazar: `push`, `pull_request`, `schedule` (cron), `workflow_dispatch` (elle).
 **Senin projelerinde:** ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 03:17 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da).
 **Dikkat:** cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`.
@@ -155,10 +160,11 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 **Senin projelerinde:** Her iş akışında üst düzey `permissions:` yazılı; `pull_request_target` yok; kullanıcı metni `run:` içine değil `env:` ile veriliyor (`GUVENLIK_TEMELI.md` 1).
 **Anahtar:** permissions, contents: read, GITHUB_TOKEN, en az yetki
 
-## Security sekmesi
+## Security and quality sekmesi
 
 ### Dependabot uyarıları ve güvenlik güncellemeleri
-**Nerede:** Security → Dependabot alerts; Settings → Code security; dosya `.github/dependabot.yml`
+**Nerede:** Security and quality → Dependabot; Settings → Advanced Security; dosya `.github/dependabot.yml`
+**Ekran:** ortak/github-guvenlik.webp | Security and quality → Overview: Dependabot uyarıları ve gizli anahtar taraması açık, kod taraması kurulmamış, güvenlik politikası yok
 **Ne işe yarar:** Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır.
 **Senin projelerinde:** Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta "Dependabot" satırı kırmızı).
 **Senaryo:** Termin'de Dependabot Node 22'den 26'ya PR açtı ama kırmızı. Ne yaparsın? → Kırmızının nedenine bakarım; 28 Kasım'da neden PR'ın eski main üzerinde olmasıydı. Aynı değişikliği güncel main üzerinde yeni PR olarak açıp test ve docker yeşil olunca birleştirdik, eskisini kapattık.
@@ -166,7 +172,7 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 **Anahtar:** Dependabot, açık|zafiyet, PR, dependabot.yml
 
 ### Gizli anahtar taraması (secret scanning)
-**Nerede:** Security → Secret scanning; Settings → Code security
+**Nerede:** Security and quality → Secret scanning; Settings → Advanced Security
 **Ne işe yarar:** Depoya yanlışlıkla gönderilen anahtarları (API anahtarı, token) bulur; push protection açıksa gönderimi baştan engeller.
 **Senin projelerinde:** Anahtarlar yalnız sunucudaki `.env` dosyalarında ve Cloudflare/GitHub gizli değişkenlerinde; `.gitignore`'da `.env` var. Tarama ikinci emniyet kemeri.
 **Anahtar:** anahtar|token, push protection, .env, .gitignore
@@ -175,6 +181,7 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 
 ### Traffic ve Dependency graph
 **Nerede:** Insights → Traffic; Insights → Dependency graph
+**Ekran:** ortak/github-trafik.webp | Insights → Traffic: son 14 günde klonlanma ve ziyaretçi grafikleri; klon sayısı ziyaretçiden çok yüksekse kaynağı genelde otomatik işlerdir (CI, tarama)
 **Ne işe yarar:** Traffic son 14 günün görüntülenme, ziyaretçi ve klonlama sayısını, hangi siteden gelindiğini gösterir. Dependency graph bağımlılık ağacını gösterir.
 **Senin projelerinde:** Portföy görünürlüğü için: LinkedIn paylaşımından sonra hangi depoya bakıldığını Traffic'ten görürsün.
 **Karşılaştırma:** Traffic: 14 günlük ziyaret, klon, nereden gelindi
@@ -187,12 +194,14 @@ Network: dalların ağ görünümü
 
 ### General: varsayılan dal, birleştirme seçenekleri, dal silme
 **Nerede:** Settings → General
+**Ekran:** ortak/github-ayarlar.webp | Settings → General: solda bütün ayar menüsü (Access, Code and automation, Security), sağda depo adı ve varsayılan dal
 **Ne işe yarar:** Depo adı, görünürlük, varsayılan dal, hangi birleştirme düğmelerinin açık olduğu ve "Automatically delete head branches".
 **Senin projelerinde:** Bütün portföy depolarında birleşen dal otomatik siliniyor. Teşvik deposunun adı burada `tesvik-laboratuvari` olarak düzeltildi.
 **Anahtar:** varsayılan dal, Automatically delete head branches, görünürlük
 
 ### Branches: dal koruması ve kural setleri
 **Nerede:** Settings → Branches (ya da Rules → Rulesets)
+**Ekran:** ortak/github-dal-kurallari.webp | Settings → Branches: klasik koruma kuralı yok, çünkü bu depoda main "main koruması" adlı kural setiyle (Rulesets) korunuyor; GitHub da kural setlerini öneriyor
 **Ne işe yarar:** main'e kurallar koyar: doğrudan gönderim yok, PR zorunlu, belirli kontroller yeşil olmadan birleştirme yok.
 **Senin projelerinde:** 17 depoda 20 Kasım'da kuruldu: PR zorunlu, CI yeşil olmadan birleştirme yok. Termin'de hem test hem docker zorunlu. Dal koruması API'den her zaman kurulamadığı için bazı depolarda sen kurdun.
 **Senaryo:** Yeni açılan "otopano" deposuna dal koruması ekleyeceksin. Adımlar? → Settings → Branches → Add rule (ya da ruleset) → hedef main → "Require a pull request before merging" ve "Require status checks to pass" → zorunlu kontrol olarak test işini seç → kaydet.
@@ -201,6 +210,7 @@ Network: dalların ağ görünümü
 
 ### Secrets and variables (Actions)
 **Nerede:** Settings → Secrets and variables → Actions
+**Ekran:** ortak/github-gizli-degerler.webp | Secrets and variables: bu depoda gizli değer yok; iş akışları yalnız GitHub'ın kendi verdiği GITHUB_TOKEN'ı kullanıyor
 **Ne işe yarar:** İş akışlarının kullandığı gizli değerler (`${{ secrets.AD }}`) ve düz değişkenler. Gizli değer bir kez yazılır, sonra görünmez; günlüklerde maskelenir.
 **Senin projelerinde:** Diyalog'un uzman karşılaştırmasında `ANTHROPIC_API_KEY` gibi anahtarlar gerektiğinde buraya konur, koda değil.
 **Anahtar:** secrets, maskelenir|görünmez, iş akışı
