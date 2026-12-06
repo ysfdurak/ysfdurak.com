@@ -317,11 +317,11 @@
   var TT_ORNEK = {
     ad: 'Haftalık depo operasyon toplantısı', tarih: '', saat: '09:00–09:30', yer: 'Sevkiyat ofisi',
     yoneten: 'Deniz Yılmaz (depo müdürü)', yazan: 'Ece Kaya',
-    katilan: 'Deniz Yılmaz, Ece Kaya, Murat Demir (A vardiya), Selin Aydın (B vardiya), Can Öz (stok kontrol)',
+    katilan: 'Deniz Yılmaz, Ece Kaya, Mert Aras (A vardiya), Selin Aydın (B vardiya), Can Öz (stok kontrol)',
     katilmayan: 'Burak Şen (izinli)',
     gundem: 'Geçen haftanın aksiyonları: 4 aksiyonun 3\'ü kapandı, rampa kapısı tamiri gecikti\nB vardiyasında sevkiyat kesim saati kaçıyor: son hafta 3 gün geç yükleme\nSayım farkları: C koridorunda 12 lokasyonda fark\nKarar: B vardiyasında 16:00\'dan sonra gelen siparişler ertesi güne planlanacak\nKarar: C koridoru sayımı cuma kapanıştan önce yapılacak',
     aksiyonlar: [
-      { is: 'Rampa 3 kapısının tamiri için servis tarihini kesinleştir', sorumlu: 'Murat Demir', termin: '', durum: 'Açık' },
+      { is: 'Rampa 3 kapısının tamiri için servis tarihini kesinleştir', sorumlu: 'Mert Aras', termin: '', durum: 'Açık' },
       { is: 'B vardiyası geç yükleme nedenlerini (3 gün) siparişe göre listele', sorumlu: 'Selin Aydın', termin: '', durum: 'Açık' },
       { is: 'C koridorunda 12 farklı lokasyonu yeniden say ve sonucu raporla', sorumlu: 'Can Öz', termin: '', durum: 'Açık' },
       { is: '16:00 sonrası sipariş kuralını müşteri hizmetlerine yazılı bildir', sorumlu: 'Deniz Yılmaz', termin: '', durum: 'Açık' }
@@ -431,7 +431,13 @@
       if (gecik) durum.appendChild(el('span', { class: 'ka-rozet yuksek', text: gecik + ' aksiyonun termini geçti: bir sonraki toplantı bunlarla açılsın.' }));
       if (eksik) durum.appendChild(el('span', { class: 'ka-rozet orta', text: eksik + ' aksiyonda sahip, termin ya da açıklık eksik.' }));
       if (L.length && !eksik && !gecik) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: 'Her aksiyonun tek sahibi ve tarihi var.' }));
-      if (L.length >= 3) durum.appendChild(el('a', { class: 'ka-rozet ka-baglanti', href: 'https://pusula.ysfdurak.com/', text: 'Bu aksiyonları haftalarca takip etmek mi? Pusula\'da her biri sorumlusu ve termini olan bir iş olur →' }));
+      if (L.length) durum.appendChild(el('a', { class: 'ka-rozet ka-baglanti', href: pusulaAdresi(), target: '_blank', rel: 'noopener', text: 'Pusula\'ya aktar: her aksiyon sorumlusu ve termini olan bir iş olsun →' }));
+    }
+    // Aksiyonlar Pusula demosuna adresin # kısmında gider: # kısmı sunucuya gönderilmez, Pusula onay penceresi açar.
+    function pusulaAdresi() {
+      var yuk = JSON.stringify({ ad: veri.ad || '', tarih: veri.tarih || '', aksiyonlar: veri.aksiyonlar.slice(0, 30) });
+      var b = ''; new TextEncoder().encode(yuk).forEach(function (x) { b += String.fromCharCode(x); });
+      return 'https://ysfdurak.github.io/pusula-is-takip/#tutanak=' + btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
     function doldur() { ALANLAR.forEach(function (k) { g[k].value = veri[k] || ''; }); ciz(); }
     function kaydet() { ALANLAR.forEach(function (k) { veri[k] = g[k].value; }); yaz(ANAHTAR, veri); ciz(); }
