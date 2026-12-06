@@ -256,6 +256,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
             return p[2] ? yanit(res, s ? 200 : 502, s || { hata: 'Ulaşılamadı.' }, ozelBaslik) : yanit(res, 200, disProjeSayfasi(ayar, p[1], s, gun), ozelBaslik);
           }
           const s = await depo.projeOzeti(db, p[1], gun, ayar);
+          if (ayar.site) s.site = await depo.siteOzeti(db, p[1], gun, ayar);
           return p[2] ? yanit(res, 200, s, ozelBaslik) : yanit(res, 200, projeSayfasi(ayar.ad || p[1], s), ozelBaslik);
         }
         return yanit(res, 404, 'Bulunamadı.', ozelBaslik);

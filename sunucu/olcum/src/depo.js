@@ -38,6 +38,14 @@ export async function kur(db) {
       not_metni TEXT NOT NULL DEFAULT ''
     );
     CREATE INDEX IF NOT EXISTS geri_bildirim_proje_at ON geri_bildirim (proje, at);
+    CREATE TABLE IF NOT EXISTS arama (
+      id BIGSERIAL PRIMARY KEY,
+      at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      proje TEXT NOT NULL,
+      terim TEXT NOT NULL,
+      sonuc INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX IF NOT EXISTS arama_proje_at ON arama (proje, at);
   `;
   // Komutlar tek tek çalıştırılır (bazı sürücüler tek istekte birden çok komutu kabul etmez).
   for (const komut of sema.split(';').map((k) => k.trim()).filter(Boolean)) await db.query(komut);
@@ -60,6 +68,20 @@ const kisalt = (s, n) => (s == null ? null : String(s).slice(0, n));
 export const temizAd = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9_:-]/g, '_').slice(0, 48);
 
 /**
+ * Site içi arama kelimesi. Kişisel veri gibi görünen metin (e-posta, adres, telefon ya da kimlik numarası
+ * olabilecek 6+ rakam) hiç saklanmaz; kalan metin küçük harfe çevrilir, 40 karakterle sınırlanır.
+ * Kelime ziyaretçi ya da oturumla ilişkilendirilmez (ayrı tablo, kimlik kolonu yok).
+ */
+export function aramaTerimi(ham) {
+  let t = String(ham ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (t.length < 2) return null;
+  if (/@|https?:|www\.|\.(com|net|org|tr)\b/i.test(t)) return null;
+  if ((t.match(/\d/g) || []).length >= 6) return null;
+  t = t.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N} .+&'/-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40).trim();
+  return t.length >= 2 ? t : null;
+}
+
+/**
  * Bir tarayıcı paketindeki olayları yazar.
  * paket = { p: proje, z: ziyaretçi, o: oturum, d: dil, c: cihaz, k: kaynak, e: [{ a: ad, s: ekran, t: süre_ms }] }
  */
@@ -74,6 +96,13 @@ export async function olaylariYaz(db, tuz, paket) {
     const ad = temizAd(e.a);
     if (!AD.test(ad)) continue;
     const ekran = e.s == null || e.s === '' ? null : temizAd(e.s);
+    if (ad === 'ara') {
+      const terim = aramaTerimi(e.m);
+      if (terim) {
+        const sonuc = Number.isFinite(e.n) ? Math.max(0, Math.min(9999, Math.round(e.n))) : 0;
+        await db.query('INSERT INTO arama (proje, terim, sonuc) VALUES ($1,$2,$3)', [paket.p, terim, sonuc]);
+      }
+    }
     const sure = Number.isFinite(e.t) ? Math.max(0, Math.min(Math.round(e.t), 6 * 3600e3)) : null;
     await db.query(
       'INSERT INTO olay (proje, ziyaretci, oturum, ad, ekran, sure_ms, kaynak, cihaz, dil) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)',
@@ -121,6 +150,7 @@ export async function geriBildirimGuncelle(db, id, { durum, not }) {
 export async function temizle(db, gun) {
   await db.query(`DELETE FROM olay WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   await db.query(`DELETE FROM geri_bildirim WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
+  await db.query(`DELETE FROM arama WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   // Kurulum kayıtları süreyle silinmez (yöneticinin onayıyla gönderilmiş iletişim kaydı; silme isteğiyle elle silinir).
   await surumSayimTemizle(db, gun);
 }
@@ -222,6 +252,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     const params = [...p];
     for (const parca of ifade.split('|')) {
       if (parca === '*islem') kosullar.push(`ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim')`);
+      else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:')) {
         params.push(parca.slice(6));
         kosullar.push(`(ad = 'ekran' AND ekran = $${params.length})`);
@@ -282,5 +313,89 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
       ortPuan: puanli.length ? Math.round((puanli.reduce((s, f) => s + f.puan, 0) / puanli.length) * 10) / 10 : null,
       liste: fbRows.map((f) => ({ ...f, id: sayi(f.id), ekranAdi: f.ekran ? ekranAdi(f.ekran) : '' })),
     },
+  };
+}
+
+/**
+ * Çok sayfalı site için ek özet (projeler.json'da "site": true): ziyaretçi siteye hangi sayfadan girdi,
+ * sayfalar arasında hangi yolu izledi, nerede çıktı, hangi sayfadan hangi uygulamaya geçti ve sitede ne aradı.
+ * Sayfa sırası, sunucunun olayı kaydettiği zamana (ve aynı paket içinde kayıt sırasına) göredir.
+ */
+export async function siteOzeti(db, proje, gun, ayar = {}) {
+  const p = [proje, String(gun)];
+  const aralik = `proje = $1 AND at > now() - ($2 || ' days')::interval`;
+  const q = async (sql) => (await db.query(sql, p)).rows;
+  const ad = (e) => ayar.ekranlar?.[e] ?? e;
+
+  // Oturum başına sayfa dizisi (art arda aynı sayfa tek sayılır).
+  const sayfaRows = await q(
+    `SELECT oturum, ekran FROM olay WHERE ${aralik} AND ad = 'ekran' AND ekran IS NOT NULL ORDER BY oturum, at, id`,
+  );
+  const kaynakRows = await q(
+    `SELECT oturum, COALESCE(NULLIF(kaynak, ''), 'doğrudan') AS kaynak FROM olay WHERE ${aralik} AND ad = 'oturum:basla'`,
+  );
+  const gecisRows = await q(
+    `SELECT oturum, ekran, ad FROM olay WHERE ${aralik} AND ad LIKE 'gecis:%'`,
+  );
+  const kaynakMap = new Map(kaynakRows.map((r) => [r.oturum, r.kaynak]));
+  const gecenOturum = new Set(gecisRows.map((r) => r.oturum));
+
+  const diziler = new Map();
+  for (const r of sayfaRows) {
+    const d = diziler.get(r.oturum) ?? [];
+    if (d[d.length - 1] !== r.ekran) d.push(r.ekran);
+    diziler.set(r.oturum, d);
+  }
+
+  const giris = new Map(), cikis = new Map(), adim = new Map();
+  for (const [oturum, d] of diziler) {
+    const g = giris.get(d[0]) ?? { oturum: 0, tekSayfa: 0, uygulama: 0, kaynak: new Map() };
+    g.oturum++;
+    if (d.length === 1) g.tekSayfa++;
+    if (gecenOturum.has(oturum)) g.uygulama++;
+    const k = kaynakMap.get(oturum) ?? 'doğrudan';
+    g.kaynak.set(k, (g.kaynak.get(k) ?? 0) + 1);
+    giris.set(d[0], g);
+    const son = d[d.length - 1];
+    cikis.set(son, (cikis.get(son) ?? 0) + 1);
+    for (let i = 1; i < d.length; i++) {
+      const anahtar = d[i - 1] + '\u0000' + d[i];
+      adim.set(anahtar, (adim.get(anahtar) ?? 0) + 1);
+    }
+  }
+  const sirala = (a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]));
+
+  const uygulamaRows = await q(
+    `SELECT ekran, ad, count(DISTINCT oturum) AS oturum, count(DISTINCT ziyaretci) AS kisi FROM olay
+     WHERE ${aralik} AND ad LIKE 'gecis:%' GROUP BY 1, 2 ORDER BY 3 DESC, 4 DESC LIMIT 30`,
+  );
+  const aramaRows = await q(
+    `SELECT terim, count(*) AS adet, max(sonuc) AS en_cok_sonuc FROM arama WHERE ${aralik} GROUP BY terim ORDER BY 2 DESC, 1 LIMIT 200`,
+  );
+
+  return {
+    oturum: diziler.size,
+    girisler: [...giris.entries()]
+      .sort((a, b) => b[1].oturum - a[1].oturum || String(a[0]).localeCompare(String(b[0])))
+      .slice(0, 25)
+      .map(([e, g]) => ({
+        ekran: e,
+        ad: ad(e),
+        oturum: g.oturum,
+        tekSayfaYuzde: Math.round((g.tekSayfa / g.oturum) * 100),
+        uygulamaYuzde: Math.round((g.uygulama / g.oturum) * 100),
+        kaynaklar: [...g.kaynak.entries()].sort(sirala).slice(0, 3).map(([k, n]) => ({ kaynak: k, oturum: n })),
+      })),
+    gecisler: [...adim.entries()].sort(sirala).slice(0, 20).map(([k, n]) => {
+      const [nereden, nereye] = k.split('\u0000');
+      return { nereden, neredenAd: ad(nereden), nereye, nereyeAd: ad(nereye), adet: n };
+    }),
+    cikislar: [...cikis.entries()].sort(sirala).slice(0, 15).map(([e, n]) => ({ ekran: e, ad: ad(e), oturum: n })),
+    uygulamaya: uygulamaRows.map((r) => ({
+      ekran: r.ekran, ad: r.ekran ? ad(r.ekran) : '–', uygulama: r.ad.slice('gecis:'.length),
+      oturum: sayi(r.oturum), kisi: sayi(r.kisi),
+    })),
+    aramalar: aramaRows.slice(0, 20).map((r) => ({ terim: r.terim, adet: sayi(r.adet), sonuc: sayi(r.en_cok_sonuc) })),
+    bulunamayan: aramaRows.filter((r) => sayi(r.en_cok_sonuc) === 0).slice(0, 20).map((r) => ({ terim: r.terim, adet: sayi(r.adet) })),
   };
 }

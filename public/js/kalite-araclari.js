@@ -499,6 +499,16 @@
   }
 
   var ARACLAR = { rpn: rpnAraci, '8d': sekizDAraci, '5neden': besNedenAraci, tutanak: tutanakAraci };
+  // Ölçüm: hangi araç düğmesi kullanıldı (içerik değil, yalnız iş adı). Ölçüm kapalıysa kuyruk boşa düşer.
+  var IS = { 'Örneği yükle': 'ornek', 'Örneği doldur': 'ornek', 'Yazdır': 'yazdir', 'Yazdır / PDF': 'yazdir', 'Excel\'e indir (CSV)': 'csv',
+    'Aksiyonları Excel\'e indir (CSV)': 'csv', 'E-posta metnini kopyala': 'eposta', 'Boş şablonu yazdır': 'sablon',
+    'Satırı tabloya ekle': 'ekle', 'Aksiyonu ekle': 'ekle', '+ Bir neden daha sor': 'neden' };
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.ka[data-arac] button');
+    if (!b) return;
+    var is = IS[b.textContent.trim()];
+    if (is) (window.olcumKuyruk = window.olcumKuyruk || []).push(['olay', 'arac:' + b.closest('.ka').getAttribute('data-arac') + '-' + is]);
+  }, true);
   function baslat() {
     document.querySelectorAll('.ka[data-arac]').forEach(function (k) { var f = ARACLAR[k.getAttribute('data-arac')]; if (f) f(k); });
   }

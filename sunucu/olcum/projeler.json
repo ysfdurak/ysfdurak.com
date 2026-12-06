@@ -335,5 +335,13 @@
       "islem:yedek_yukle": "Yedek yükledi",
       "islem:dil_degisti": "Dili değiştirdi"
     }
+  },
+  "site": {
+    "ad": "ysfdurak.com (site)",
+    "adres": "https://ysfdurak.com",
+    "site": true,
+    "huni": [["Siteye girdi", "oturum:basla"], ["Sitede arama yaptı", "ara"], ["Bir uygulamaya geçti", "*gecis"]],
+    "ekranlar": {"tr:ana": "Ana sayfa", "en:ana": "Home (EN)", "tr:rehber": "Rehber listesi", "en:guides": "Guides list (EN)", "tr:projeler": "Projeler", "en:projects": "Projects (EN)", "tr:rota": "Rota", "en:roadmap": "Roadmap (EN)", "tr:hakkimda": "Hakkımda", "en:about": "About (EN)", "tr:iletisim": "İletişim", "en:contact": "Contact (EN)"},
+    "olaylar": {"ara": "Sitede arama yaptı"}
   }
 }

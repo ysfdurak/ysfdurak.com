@@ -85,7 +85,23 @@ const yazilar = rehberYazilari().sort((a, b) => String(b.updated).localeCompare(
       history.replaceState(null, '', k ? `#${k}` : location.pathname);
       uygula();
     }));
-    suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim().toLocaleLowerCase('tr-TR'); uygula(); });
+    // Ölçüm: yazmayı bırakınca (1,5 sn) kelime ve görünen rehber sayısı bir kez gider (sunucu/olcum, yalnız kelime saklanır).
+    let olcumZaman = 0, gonderilen = '';
+    const girdi = suz.querySelector('input')!;
+    const aramaOlc = () => {
+      const t = girdi.value.trim();
+      if (t.length < 2 || t === gonderilen) return;
+      gonderilen = t;
+      const n = [...document.querySelectorAll<HTMLElement>('.rehber-kart')].filter((x) => !x.hidden).length;
+      ((window as any).olcumKuyruk ||= []).push(['ara', t, n]);
+    };
+    girdi.addEventListener('input', (e) => {
+      q = (e.target as HTMLInputElement).value.trim().toLocaleLowerCase('tr-TR');
+      uygula();
+      clearTimeout(olcumZaman);
+      olcumZaman = window.setTimeout(aramaOlc, 1500);
+    });
+    girdi.addEventListener('blur', aramaOlc);
     const h = decodeURIComponent(location.hash.slice(1));
     if (kumeler.some((s) => s.id === h)) { k = h; uygula(); suz.scrollIntoView({ block: 'start' }); }
   }

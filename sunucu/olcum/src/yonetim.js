@@ -51,6 +51,40 @@ ${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
   );
 }
 
+/** Çok sayfalı site için ek bölümler: giriş sayfaları, sayfa geçişleri, çıkışlar, uygulamaya geçiş, arama. */
+export function siteBolumu(t) {
+  const bos = (n, m) => `<tr><td colspan="${n}" class="alt">${m}</td></tr>`;
+  const kaynak = (g) => g.kaynaklar.map((k) => `${kac(k.kaynak)} ${k.oturum}`).join(' · ');
+  const girisler = t.girisler.length
+    ? t.girisler.map((g) => `<tr><td>${kac(g.ad)}</td><td class="sag">${g.oturum}</td><td class="sag">%${g.tekSayfaYuzde}</td><td class="sag">%${g.uygulamaYuzde}</td><td class="alt">${kaynak(g)}</td></tr>`).join('')
+    : bos(5, 'Henüz veri yok.');
+  const gecisler = t.gecisler.length
+    ? t.gecisler.map((g) => `<tr><td>${kac(g.neredenAd)}</td><td>→ ${kac(g.nereyeAd)}</td><td class="sag">${g.adet}</td></tr>`).join('')
+    : bos(3, 'Henüz iki sayfa gezen oturum yok.');
+  const cikislar = t.cikislar.length
+    ? t.cikislar.map((c) => `<tr><td>${kac(c.ad)}</td><td class="sag">${c.oturum}</td></tr>`).join('')
+    : bos(2, 'Henüz veri yok.');
+  const uyg = t.uygulamaya.length
+    ? t.uygulamaya.map((u) => `<tr><td>${kac(u.ad)}</td><td>→ ${kac(u.uygulama)}</td><td class="sag">${u.kisi}</td><td class="sag">${u.oturum}</td></tr>`).join('')
+    : bos(4, 'Henüz uygulamaya geçiş yok.');
+  const terimler = (arr, sonucVar) => arr.length
+    ? arr.map((a) => `<tr><td>${kac(a.terim)}</td><td class="sag">${a.adet}</td>${sonucVar ? `<td class="sag">${a.sonuc}</td>` : ''}</tr>`).join('')
+    : bos(sonucVar ? 3 : 2, 'Henüz arama yok.');
+  return `<h2>Giriş sayfaları: siteye nereden girdiler?</h2>
+<div class="tablo-kaydir"><table><tr><th>İlk sayfa</th><th class="sag">Oturum</th><th class="sag">Tek sayfada çıkan</th><th class="sag">Uygulamaya geçen</th><th>En sık kaynak</th></tr>${girisler}</table></div>
+<p class="alt">"Tek sayfada çıkan": yalnız o sayfayı görüp ayrılan oturumların oranı. "Uygulamaya geçen": aynı oturumda bir uygulamaya tıklayanların oranı.</p>
+<h2>Sayfa geçişleri: hangi yolu izlediler?</h2>
+<div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
+<h2>Rehber ve proje sayfasından uygulamaya geçiş</h2>
+<div class="tablo-kaydir"><table><tr><th>Sayfa</th><th>Uygulama</th><th class="sag">Kişi</th><th class="sag">Oturum</th></tr>${uyg}</table></div>
+<h2>Çıkış sayfaları: siteden nerede ayrıldılar?</h2>
+<table><tr><th>Son sayfa</th><th class="sag">Oturum</th></tr>${cikislar}</table>
+<h2>Site içi arama</h2>
+<p class="alt">Yalnız aranan kelime saklanır, kimin aradığı saklanmaz. E-posta, adres ya da telefona benzeyen aramalar hiç kaydedilmez.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><h3>En çok arananlar</h3><table><tr><th>Kelime</th><th class="sag">Adet</th><th class="sag">Sonuç</th></tr>${terimler(t.aramalar, true)}</table></div>
+<div><h3>Aranıp bulunamayanlar</h3><table><tr><th>Kelime</th><th class="sag">Adet</th></tr>${terimler(t.bulunamayan, false)}</table><p class="alt">Yeni rehber konusu için en doğrudan işaret.</p></div></div>`;
+}
+
 export function projeSayfasi(ad, s) {
   const yol = `/yonetim/p/${encodeURIComponent(s.proje)}`;
   const max = Math.max(1, ...s.gunluk.map((d) => d.ziyaretci));
@@ -95,6 +129,7 @@ export function projeSayfasi(ad, s) {
 <p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
 <h2>Kurulu uygulama: telefona ya da bilgisayara kuranlar</h2><table><tr><th>Kişi</th><th class="sag">Oturum</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr><tr><td>${s.kurulu.kisi}</td><td class="sag">${s.kurulu.oturum}</td><td class="sag">${sureYaz(s.kurulu.ortOturumSn)}</td><td class="sag">${s.kurulu.toplamDk}</td></tr></table>
 <p class="alt">Kurulu uygulama penceresinden açılan oturumlar (kaynak "pwa"). Uygulaması olmayan projelerde boş kalır.</p>
+${s.site ? siteBolumu(s.site) : ''}
 <h2>İşlemler: neleri denediler?</h2><table><tr><th>İşlem</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${olaylar}</table>
 <h2>Nereden geldiler, nasıl açtılar?</h2><table><tr><td>Kaynak</td><td>${liste(s.kaynaklar, 'kaynak')}</td></tr><tr><td>Cihaz</td><td>${liste(s.cihazlar, 'cihaz')}</td></tr><tr><td>Dil</td><td>${liste(s.diller, 'dil')}</td></tr></table>
 <h2>Geri bildirimler</h2><p class="alt">Durumu "Uygulandı" yapıp ne değiştirdiğini yazarsan, bu kayıt vaka sayfasındaki "geri bildirimden değişikliğe" bölümünün kaynağı olur.</p>
