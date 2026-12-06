@@ -22,9 +22,9 @@ Zaman etüdünün en zor kısmı çoğu zaman hesap değil, güvendir. Kameranı
 
 İşin bir de hukuki tarafı var. Kişisel Verileri Koruma Kurumu, iş yerinde kişilerin görüntü kaydının alınmasını açıkça bir kişisel veri işleme faaliyeti olarak görüyor ([KVKK kamuoyu duyurusu](https://www.kvkk.gov.tr/Icerik/8770/is-yerlerinde-guvenlik-kamerasi-sistemi-kullaniminda-dikkat-edilecek-hususlara-dair-kamuoyu-duyurusu)). Zaman etüdü videosu da bunun bir örneği.
 
-<figure class="rehber-gorsel">
-  <img src="/img/rehber/zaman-etudu/cekim-oncesi.svg" width="640" height="600" alt="Video çekiminden önce beş adım: amacı yaz, ekiple konuş, kadrajı işe göre kur ve sesi kapat, saklama süresini ve erişimi belirle, sonucu birlikte konuş" loading="lazy" />
-  <figcaption>Çekimden önceki beş adım. Bunlar yapılmadan çekilen video hem güveni hem ölçümün doğruluğunu zedeler.</figcaption>
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/zaman-etudu/tripod-telefon.webp" width="1200" height="800" alt="Masada tripoda takılı bir akıllı telefon" loading="lazy" decoding="async" />
+  <figcaption>Çekimden önce beş adım: amacı yaz, ekiple konuş, kadrajı işe göre kur ve sesi kapat, saklama süresini belirle, çekimden sonra sonucu ekiple paylaş.</figcaption>
 </figure>
 
 ## Çekimden önce

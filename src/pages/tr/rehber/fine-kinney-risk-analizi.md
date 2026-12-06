@@ -19,7 +19,6 @@ tool:
   <figcaption>Forkliftle yayanın aynı koridoru kullanması, Fine-Kinney ile puanlanan tipik bir depo tehlikesidir.</figcaption>
 </figure>
 
-
 > Risk = Olasılık × Frekans × Şiddet
 
 Olasılık zararın ne kadar muhtemel olduğunu, frekans çalışanın tehlikeye ne sıklıkla maruz kaldığını, şiddet zarar gerçekleşirse sonucun ne kadar ağır olacağını gösterir. Sonuç 20'nin altındaysa risk kabul edilebilir, **400 ve üzerindeyse tolerans gösterilemez**: önlem hemen alınmalıdır, gerekirse iş durdurulur. Türkiye'de iş sağlığı ve güvenliği risk değerlendirmesinde en yaygın kullanılan yöntemlerden biridir.
@@ -102,8 +101,8 @@ Risk hâlâ "önemli" sınıfında, çünkü şiddet değişmedi. Bir sonraki ad
 Bu örnek, ergonomik analizin (REBA, NIOSH) risk değerlendirmesine nasıl girdi olduğunu gösterir. Olasılık puanı tahminle değil, ölçülmüş bir analize dayanır.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/fine-kinney/risk-olcegi.svg" title="Büyük boyutta aç"><img src="/img/rehber/fine-kinney/risk-olcegi.svg" width="680" height="330" alt="Risk sınıfları: 20 altı önemsiz, 20–70 olası, 70–200 önemli, 200–400 yüksek, 400 ve üzeri tolerans gösterilemez. Forklift–yaya örneğinde risk 720'den 120'ye, alçak palet örneğinde 420'den 42'ye iniyor." loading="lazy" /></a>
-  <figcaption>Önlemlerin çoğu olasılığı ve frekansı düşürür. Forklift örneğinde şiddet değişmediği için risk hâlâ "önemli" sınıfında kalıyor.</figcaption>
+  <a href="/img/rehber/fmea/kalkan-risk-kaydi.webp" title="Büyük boyutta aç"><img src="/img/rehber/fmea/kalkan-risk-kaydi.webp" width="1200" height="645" alt="Kalkan risk kaydı: her tehlike için bölge, olasılık, frekans, şiddet ve Fine-Kinney puanı ile risk sınıfı" loading="lazy" decoding="async" /></a>
+  <figcaption>Kalkan'da Fine-Kinney risk kaydı (deneme alanı, sentetik veri). Puan sınıfları: 20 altı önemsiz, 20–70 olası, 70–200 önemli, 200–400 yüksek, 400 ve üzeri tolerans gösterilemez.</figcaption>
 </figure>
 
 ## 5×5 matris ile farkı

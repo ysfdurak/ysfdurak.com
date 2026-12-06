@@ -19,7 +19,6 @@ tool:
   <figcaption>Streç sarma gibi makine işlerinde operatörün beklediği süre kombinasyon tablosunda görünür olur.</figcaption>
 </figure>
 
-
 ## Tablo nasıl okunur?
 
 | Çizgi türü | Anlamı |
@@ -66,8 +65,8 @@ Operatör paleti streç makinesine getiriyor, makineyi başlatıyor ve makine sa
 Aynı kişi ve aynı makineyle çevrim **95 saniyeden 60 saniyeye** iniyor: saatte yaklaşık 38 yerine **60 palet**. Artık çevrimi makine belirliyor. Operatörün 10 saniyelik boşluğu, makine sararken yapılabilecek başka bir iş için kullanılabilir.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/standart-is/kombinasyon-tablosu.svg" title="Büyük boyutta aç"><img src="/img/rehber/standart-is/kombinasyon-tablosu.svg" width="680" height="430" alt="Mevcut düzende operatör makine sararken 45 saniye bekliyor, çevrim 95 saniye. Yeni düzende etiketleme ve sonraki paleti hazırlama makine sararken yapılıyor; operatörün işi 50 saniyede bitiyor, çevrimi makine belirliyor: 60 saniye." loading="lazy" /></a>
-  <figcaption>Makine sararken operatörün beklediği 45 saniye, etiketleme ve sonraki palet için kullanılınca çevrim 95 saniyeden 60 saniyeye iniyor.</figcaption>
+  <a href="/img/rehber/standart-is/vze-kombinasyon.webp" title="Büyük boyutta aç"><img src="/img/rehber/standart-is/vze-kombinasyon.webp" width="1400" height="356" alt="Video İş Etüdü standart iş kombinasyon tablosu: adımların zaman çizelgesi ve 6 saniyelik takt çizgisi" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün standart iş kombinasyon tablosu (demo etüdü, sentetik veri): el işi, yürüme ve makine süresi aynı zaman ekseninde; kırmızı çizgi takt.</figcaption>
 </figure>
 
 ## Ne zaman kullanılır?

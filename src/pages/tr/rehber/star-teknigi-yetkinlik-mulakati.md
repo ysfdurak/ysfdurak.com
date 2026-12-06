@@ -19,7 +19,6 @@ tool:
   <figcaption>Yetkinlik mülakatında görüşmeci, anlattığınız olayda sizin ne yaptığınızı dinler.</figcaption>
 </figure>
 
-
 ## Yetkinlik bazlı soru nasıl tanınır?
 
 Bu sorular varsayıma değil, yaşanmış bir olaya yöneliktir:
@@ -43,9 +42,14 @@ Bu sorular varsayıma değil, yaşanmış bir olaya yöneliktir:
 
 Sık yapılan hata, sürenin çoğunu durumu anlatmaya harcamaktır. Görüşmeci asıl eylemi duymak ister.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/star-teknigi/star-yapisi.svg" title="Büyük boyutta aç"><img src="/img/rehber/star-teknigi/star-yapisi.svg" width="680" height="330" alt="Durum ve görev kısa, eylem cevabın yarıdan fazlası, sonuç sayı ve dayanakla. Altında üç takip sorusu: dayanak, alternatif, öğrenme." loading="lazy" /></a>
-  <figcaption>Durum ve görev kısa tutulur, sürenin çoğu eyleme ayrılır. Takip soruları çoğunlukla sonucun dayanağını ve seçilmeyen yolları sorar.</figcaption>
+- **Durum ve Görev:** kısa, bağlamı kuracak kadar.
+- **Eylem:** cevabın yarıdan fazlası; "biz" değil "ben".
+- **Sonuç:** sayı ve dayanakla.
+- **Takip soruları** çoğunlukla üç şeyi sorar: sonucun dayanağı, seçilmeyen alternatif, ne öğrendiğin.
+
+<figure class="rehber-gorsel rehber-foto">
+  <img src="/img/rehber/star-teknigi/mulakat.webp" width="1200" height="800" alt="Masada karşılıklı oturan görüşmeci ve aday" loading="lazy" decoding="async" />
+  <figcaption>Yetkinlik mülakatında görüşmeci hikâyeyi değil, senin ne yaptığını ve sonucu neye dayandırdığını dinler.</figcaption>
 </figure>
 
 ## Örnek cevap

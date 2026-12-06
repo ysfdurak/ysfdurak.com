@@ -19,7 +19,6 @@ tool:
   <figcaption>Paketleme hattında her istasyonun yükü takta ne kadar yakınsa hat o kadar dengelidir.</figcaption>
 </figure>
 
-
 ## Temel hesaplar
 
 > En az istasyon sayısı = ⌈ Toplam iş içeriği ÷ Takt ⌉
@@ -82,8 +81,8 @@ Adım sırası korunarak her kişiye takt dolana kadar adım verilir:
 Kişi sayısı değişmeden çıktı yaklaşık **%57 arttı**.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/hat-dengeleme/yamazumi.svg" title="Büyük boyutta aç"><img src="/img/rehber/hat-dengeleme/yamazumi.svg" width="680" height="410" alt="Önce ikinci kişinin yükü 22 saniye, takt 14 saniye; hat darboğazda, denge verimi yüzde 55. Bantlama üçüncü kişiye geçince yükler 13, 13, 14 ve 8 saniye oluyor; hat takta yetişiyor, denge verimi yüzde 86." loading="lazy" /></a>
-  <figcaption>Bantlama ikinci kişiden üçüncü kişiye geçince darboğaz kalkıyor: aynı dört kişiyle hat takta yetişiyor.</figcaption>
+  <a href="/img/rehber/hat-dengeleme/vze-yamazumi.webp" title="Büyük boyutta aç"><img src="/img/rehber/hat-dengeleme/vze-yamazumi.webp" width="1400" height="522" alt="Video İş Etüdü yamazumi grafiği: dört istasyon, takt 6 saniye; toplama adımının bulunduğu ikinci istasyon 6,9 saniyeyle taktı aşıyor, denge verimi yüzde 61" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün hat dengeleme ekranı (demo etüdü, sentetik veri): kesikli çizgi takt. Taktı aşan istasyon darboğazdır; iş bölünmeden ya da kısaltılmadan hat takti tutamaz.</figcaption>
 </figure>
 
 ## Dengeleme yetmediğinde

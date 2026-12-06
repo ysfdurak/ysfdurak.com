@@ -19,7 +19,6 @@ tool:
   <figcaption>Forklift operatörü gibi işi her an değişen rollerde zamanın nereye gittiğini iş örneklemesi gösterir.</figcaption>
 </figure>
 
-
 ## Zaman etüdünden farkı
 
 | | Zaman etüdü | İş örneklemesi |
@@ -66,8 +65,8 @@ Pay basit bir orandır: `p = gözlem ÷ toplam gözlem`. Güven aralığı ise �
 Yorum: operatörün zamanının yaklaşık beşte biri beklemeyle geçiyor. Bu oran büyük olasılıkla %15 ile %23 arasında.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/is-orneklemesi/paylar-guven-araligi.svg" title="Büyük boyutta aç"><img src="/img/rehber/is-orneklemesi/paylar-guven-araligi.svg" width="680" height="400" alt="Vardiya boyunca rastgele anlarda yapılan 400 gözlem: yükleme ve boşaltma yüzde 43, boş sürüş ve yürüme yüzde 27, bekleme yüzde 19, diğer yüzde 11; her payın yüzde 95 güven aralığı çizgiyle gösterilmiş." loading="lazy" /></a>
-  <figcaption>Gözlem anları rastgele seçilir. Her payın etrafındaki çizgi %95 güven aralığıdır; aralıklar örtüşüyorsa fark anlamlı olmayabilir.</figcaption>
+  <a href="/img/video-zaman-etudu/is-orneklemesi.webp" title="Büyük boyutta aç"><img src="/img/video-zaman-etudu/is-orneklemesi.webp" width="1440" height="900" alt="Video İş Etüdü iş örneklemesi ekranı: gözlem kategorileri, payları ve güven aralıkları" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nde iş örneklemesi: rastgele anlarda yapılan gözlemler kategorilere ayrılır, her payın güven aralığı gözlem sayısıyla birlikte daralır.</figcaption>
 </figure>
 
 ## 4. Kaç gözlem gerekir?

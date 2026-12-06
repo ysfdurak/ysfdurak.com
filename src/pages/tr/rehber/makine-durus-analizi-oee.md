@@ -43,9 +43,9 @@ Kısa duruşlar (birkaç dakikalık sıkışmalar) en çok kaçan kayıptır. He
 
 TPM (Toplam Verimli Bakım) yaklaşımında ekipman kayıpları altı gruba ayrılır. Her grup OEE'nin bir çarpanını düşürür:
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/makine-durus/alti-buyuk-kayip.svg" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/alti-buyuk-kayip.svg" width="680" height="376" alt="Üç sütun: kullanılabilirlik altında arıza ile kurulum ve ayar; performans altında küçük duruşlar ile hız düşüklüğü; kalite altında başlangıç kayıpları ile hata ve hasar. Her kutuda depodan bir örnek var." loading="lazy" /></a>
-  <figcaption>6 büyük kayıp ve düşürdükleri OEE bileşeni.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/makine-durus/nabiz-alti-kayip.webp" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/nabiz-alti-kayip.webp" width="780" height="1035" alt="Nabız 6 büyük kayıp listesi: ekipman arızası 20,7 saat, küçük duruşlar 6,8 saat, hata ve hasar 2,4 saat, hız düşüklüğü, başlangıç kayıpları, kurulum ve ayar" loading="lazy" decoding="async" /></a>
+  <figcaption>Nabız'da 6 büyük kayıp (deneme alanı, sentetik veri): arıza ve kurulum kullanılabilirliği, küçük duruş ve hız kaybı performansı, hata ve başlangıç kayıpları kaliteyi düşürür.</figcaption>
 </figure>
 
 | Kayıp | Depoda örnek | OEE bileşeni |
@@ -95,9 +95,9 @@ Hesap:
 
 Sağlama: 156 iyi iş × 2 dk = 312 dk değerli süre. 312 ÷ 450 = %69,3. Sonuç tutuyor.
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/makine-durus/oee-selalesi.svg" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/oee-selalesi.svg" width="680" height="376" alt="Şelale grafiği: planlı süre 450 dakika; duruş 70, hız kaybı 60 ve kalite kaybı 8 dakika düşülünce değerli süre 312 dakika kalıyor. OEE yüzde 69,3." loading="lazy" /></a>
-  <figcaption>Kayıp şelalesi: 450 dakikanın 138'i kayıp. En büyük iki parça duruş (70 dk) ve hız (60 dk).</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/makine-durus/nabiz-oee.webp" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/nabiz-oee.webp" width="780" height="1070" alt="Nabız kayıp ve OEE ekranı: depo OEE yüzde 77,7; kullanılabilirlik 99,7, performans 78,2, kalite 99,6" loading="lazy" decoding="async" /></a>
+  <figcaption>Nabız'ın OEE ekranı (deneme alanı, sentetik veri): OEE üç oranın çarpımıdır ve ekran en büyük kaybı düz cümleyle söyler. Bu örnekte kayıp duruşta değil, hızda.</figcaption>
 </figure>
 
 Şelale, tek bir OEE sayısından daha çok şey söyler. Bu örnekte hız kaybı (60 dk) neredeyse duruş kadar büyük. Yani ekipman çalışıyor ama ideal hızın altında. Nedeni yavaş mod, uzun yol, adres arama ya da kaydedilmemiş küçük duruşlar olabilir. Bunu bulmak için [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) ya da [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) yapılabilir.
@@ -120,9 +120,9 @@ Sık anılan "%85 dünya sınıfı OEE" (kullanılabilirlik %90 × performans %9
 
 OEE neyin kaybedildiğini söyler. Pareto ise **nedenini** sıralar. 30 günlük duruş kayıtlarını neden koduna göre toplayıp büyükten küçüğe dizin:
 
-<figure class="rehber-gorsel">
-  <a href="/img/rehber/makine-durus/durus-pareto.svg" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/durus-pareto.svg" width="680" height="376" alt="Pareto grafiği: akü ve şarj 310, hidrolik kaçak 240, lastik hasarı 150, fren ve sensör 90, mast zinciri 60, diğer 50 dakika. Kümülatif çizgi yüzde 34, 61, 78, 88, 94 ve 100." loading="lazy" /></a>
-  <figcaption>Reach truck filosunda 900 dakikalık duruşun %78'i üç nedenden geliyor.</figcaption>
+<figure class="rehber-gorsel dar">
+  <a href="/img/rehber/makine-durus/nabiz-pareto.webp" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/nabiz-pareto.webp" width="780" height="925" alt="Nabız Pareto listesi: en çok duruş yaratan arıza türleri ve kümülatif yüzdeleri; ilk sırada hidrolik kaçak yüzde 42" loading="lazy" decoding="async" /></a>
+  <figcaption>Nabız'da Pareto (deneme alanı, sentetik veri): ilk iki üç tür, toplam duruşun yarısından fazlasını oluşturur. Bir türe dokununca A3 problem çözme taslağı açılır.</figcaption>
 </figure>
 
 Bu örnekte iyileştirme sırası açıktır:
