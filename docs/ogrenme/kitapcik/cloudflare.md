@@ -671,7 +671,7 @@ Google Search Console doğrulaması kayboldu: DNS'te Google TXT kaydı silinmiş
 
 ## Düğme düğme: alan adı sayfaları (ysfdurak.com, Aralık 2026)
 
-Bu bölüm her sayfadaki düğmeleri, açma-kapama düğmelerini ve seçim kutularını tek tek anlatır. Her düğme için şunlar yazılı: ne yaptığı, hangi değerleri aldığı, her değerin sonucu ve ysfdurak.com'da şu an ne ayarlı olduğu. "Bizde" değerleri 6 Aralık 2026'da panodan okundu ve hiçbiri değiştirilmedi. "(kilitli)" yazan ayarı ücretsiz planda değiştiremezsin ya da Cloudflare onu hep açık tutar.
+Bu bölüm her sayfadaki düğmeleri, açma-kapama düğmelerini ve seçim kutularını tek tek anlatır. Her düğme için şunlar yazılı: ne yaptığı, hangi değerleri aldığı, her değerin sonucu ve ysfdurak.com'da şu an ne ayarlı olduğu. "Bizde" değerleri 6 Aralık 2026'da panodan okundu. Okumada çıkan üç eksik aynı gün düzeltildi: Always Use HTTPS, en düşük TLS sürümü ve DNSSEC ("Bizim yaptıklarımız" 9. madde). "(kilitli)" yazan ayarı ücretsiz planda değiştiremezsin ya da Cloudflare onu hep açık tutar.
 
 ### SSL/TLS → Edge Certificates: bütün düğmeler
 **Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates
@@ -681,11 +681,11 @@ Bu bölüm her sayfadaki düğmeleri, açma-kapama düğmelerini ve seçim kutul
 - Upload a custom certificate: başka yerden aldığın sertifikayı yüklersin; Business ve üstü planlarda
 - Disable Universal SSL: ücretsiz paylaşılan sertifikayı kapatır. Basarsan sitenin HTTPS'i hemen bozulur; hiç basma
 - Select a Certificate Authority: Universal sertifikayı hangi kurumun vereceği (Let's Encrypt, Google, SSL.com). Değiştirmek yalnız sertifikanın yenilenmesini etkiler; ziyaretçi farkı görmez
-- Always Use HTTPS [bizde: kapalı]
+- Always Use HTTPS [bizde: açık, 6 Aralık 2026'dan beri; önce kapalıydı]
   - Açık: http:// ile gelen her isteği 301 ile https://'e çevirir
   - Kapalı: http isteği olduğu gibi geçer; yönlendirmeyi uygulama ya da Worker yapmalı
 - HSTS [bizde: Cloudflare'de açılmamış, "Enable HSTS" düğmesi duruyor]: tarayıcıya bir süre boyunca siteye yalnız HTTPS ile gelmesini söyler. Max-Age (süre), Include subdomains (bütün alt adresler), Preload (tarayıcıların hazır listesine girmek) seçenekleri var
-- Minimum TLS Version [bizde: TLS 1.0, varsayılan]
+- Minimum TLS Version [bizde: TLS 1.2, 6 Aralık 2026'dan beri; önce varsayılan 1.0'dı]
   - 1.0 ve 1.1: çok eski cihazlar da bağlanır; bu sürümlerin bilinen zayıflıkları var
   - 1.2: bugün önerilen alt sınır; 2014 sonrası tarayıcıların hepsi destekler
   - 1.3: yalnız yeni tarayıcılar; eski kurumsal bilgisayarlar bağlanamayabilir
@@ -695,7 +695,7 @@ Bu bölüm her sayfadaki düğmeleri, açma-kapama düğmelerini ve seçim kutul
 - Certificate Transparency Monitoring [bizde: kapalı]: alan adına başka biri sertifika aldırırsa e-postayla haber verir. Açmanın zararı yok
 - Total TLS [bizde: kapalı, kilitli]: her alt adres için ayrı sertifika üretir; ücretli
 **Senin projelerinde:** HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.
-**Dikkat:** Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.
+**Dikkat:** Always Use HTTPS açılmadan önce, ilk kez http:// ile gelen ziyaretçiyi yalnız uygulama yönlendirirse korunuyordu; HSTS başlığı da ancak ilk HTTPS ziyaretinden sonra işe yarar. Ayarın çalıştığını PowerShell'de denetle: `curl.exe -sI http://ysfdurak.com`. Çıktıda `301` ve `Location: https://ysfdurak.com/` görmelisin. Ayar Caddy'nin sertifika almasını bozmaz, çünkü Caddy sahipliği HTTP ile değil DNS kaydıyla kanıtlıyor.
 **Senaryo:** Minimum TLS'i 1.3 yaptın, depodaki eski bir el terminali siteye bağlanamıyor. Neden? → Eski cihazın tarayıcısı ya da işletim sistemi en çok TLS 1.2 konuşuyor. Ayarı 1.2'ye geri al.
 **Anahtar:** Always Use HTTPS, HSTS, Minimum TLS Version, TLS 1.3, Automatic HTTPS Rewrites, Universal SSL
 
@@ -796,11 +796,11 @@ Generic Global / Regional: Enterprise seçenekleri
 ### DNS → Settings: DNSSEC
 **Nerede:** ysfdurak.com → DNS → Settings
 **Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. "Enable DNSSEC" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.
-**Senin projelerinde:** DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.
-**Karşılaştırma:** Kapalı (bizde): DNS yanıtı imzasız; zehirleme saldırısına karşı ek koruma yok
-Açık: yanıtlar imzalı; Registrar Cloudflare olduğu için tek tık
+**Senin projelerinde:** DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum "Pending" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.
+**Karşılaştırma:** Kapalı: DNS yanıtı imzasız; zehirleme saldırısına karşı ek koruma yok
+Açık (bizde): yanıtlar imzalı; Registrar Cloudflare olduğu için tek tık
 Multi-signer / Multi-provider: DNS'i iki sağlayıcıda tutanlar için; bize gerekmez
-**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.
+**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.
 **Anahtar:** DNSSEC, DS kaydı, Enable DNSSEC, DNS zehirleme
 
 ### Security → Settings: bütün düğmeler
@@ -845,6 +845,125 @@ Block açık: Configure Response'ta seçilen kod ve mesaj döner, içerik verilm
 Kullanıcı ajanları (Claude-User gibi): bir kişi soruyu sorduğu anda gelir; engellersen MCP ve sohbetten site okuma bozulur
 **Senin projelerinde:** Listedeki 37 tarayıcının hiçbirinde Block açık değil (6 Aralık 2026). En çok istenen yol /mcp; bu trafik MCP bağlantılarından geliyor.
 **Anahtar:** AI Crawl Control, Configure Response, Block, Claude-User
+
+## Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)
+
+Bu bölüm önceki bölümün devamıdır: alan adının geri kalan sayfaları ile hesap düzeyindeki Worker, R2 ve D1 sayfaları. Değerler 6 Aralık 2026'da panodan okundu. Bu sayfalarda hiçbir ayar değiştirilmedi.
+
+### Rules → Overview: kural türleri
+**Nerede:** ysfdurak.com → Rules → Overview
+**Ne işe yarar:** Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. "Create rule" boş bir kural açar, "Templates" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.
+**Ağaç:** Kural türleri (bizde hepsi boş)
+- Redirect Rules: bir adresi başka bir adrese yönlendirir (301/302). "Go to Bulk Redirects" binlerce yönlendirmeyi listeyle yönetir
+- URL Rewrite Rules: ziyaretçi adres değişikliğini görmez, kökene farklı bir yol gider
+- Configuration Rules: belirli adreslerde bölge ayarını değiştirir (ör. yalnız /api'de Browser integrity check kapalı)
+- Origin Rules: isteği başka bir sunucuya, porta ya da Host başlığına yönlendirir
+- Request ve Response Header Transform Rules: başlık ekler, siler, değiştirir; hazır olanlar Managed Transforms'tadır
+- Cache Rules ve Cache Response Rules: neyin, ne kadar süre önbelleğe alınacağı
+- Compression Rules: hangi sıkıştırmanın (gzip, Brotli, Zstandard) kullanılacağı
+- Trace rules: bir isteğin hangi kurallardan geçtiğini izlemek için işaretler
+**Senin projelerinde:** Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor.
+**Dikkat:** Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.
+**Anahtar:** Create rule, Templates, Redirect Rules, Origin Rules, Configuration Rules, sıra, son kural kazanır
+
+### Rules → Page Rules, Snippets, Cloud Connector
+**Nerede:** ysfdurak.com → Rules → Page Rules / Snippets / Cloud Connector
+**Ne işe yarar:** Page Rules eski tip kuraldır: bir adres kalıbına birden çok ayar bağlar ("Create Page Rule"). Ücretsiz planda 3 hakkın var. Snippets, istek sırasında çalışan kısa JavaScript parçalarıdır; Pro ve üstü planlarda açılır. Cloud Connector bir adres kalıbına gelen trafiği bir depolama kovasına yollar. Sağlayıcı olarak Cloudflare R2, Amazon S3, Google Cloud Storage, Microsoft Azure ve Oracle Cloud seçilebilir.
+**Senin projelerinde:** 3 Page Rule hakkından 0'ı kullanılıyor; Snippets ücretli olduğu için kapalı; Cloud Connector kurulmamış.
+**Karşılaştırma:** Page Rules: eski yöntem; yeni iş için önerilmez
+Rules (Redirect, Cache…): yeni yöntem; her iş kendi türünde
+Snippets: kod gerekir ama ücretli; ücretsiz planda aynı işi Worker yapar
+**Anahtar:** Page Rules 3 hak, Snippets Pro, Cloud Connector, R2 S3
+
+### Caching → Cache Rules ve Cache Reserve
+**Nerede:** ysfdurak.com → Caching → Cache Rules / Cache Reserve
+**Ne işe yarar:** Cache Rules belirli adresler için önbellek davranışını kuralla değiştirir (süre, atlama, önbellek anahtarı). Cache Reserve önbelleği R2'de daha uzun süre tutar, böylece kökene daha az gidilir. "Activate Cache Reserve" düğmesi bunu açar. Cache Reserve artık Smart Shield paketinin parçası ve kullanıma göre ücretlendirilir.
+**Sayılar:** 1.05 GB | son 30 günde önbellekte bulunamayıp kökenden getirilen veri
+10.36k | son 30 günde önbellek dışı istek
+**Senin projelerinde:** İkisi de boş, Cache Reserve kapalı. Bu boyuttaki trafik için ücret ödemeye değmez.
+**Anahtar:** Cache Rules, Cache Reserve, Smart Shield, R2
+
+### Workers Routes: route ile özel alan adı farkı
+**Nerede:** ysfdurak.com → Workers Routes
+**Ne işe yarar:** Bir adres kalıbını (ör. `ysfdurak.com/api/*`) bir Worker'a bağlar. Bu kalıba gelen istekte önce Worker çalışır. "Add route" yeni bağlantı ekler, "Manage Workers" Worker listesine gider.
+**Senin projelerinde:** Hiç route yok. Bütün siteler Worker'ın "Custom domain" özelliğiyle bağlı.
+**Karşılaştırma:** Custom domain (bizim yol): alt adresin tamamı Worker'ındır; DNS kaydını ve sertifikayı Cloudflare kendisi kurar
+Route: yalnız kalıba uyan yollar Worker'a gider; geri kalanı kökene gider; DNS kaydı senin işin
+Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koyacaksan
+**Anahtar:** Workers Routes, Add route, Custom domain, adres kalıbı
+
+### Traffic ve Web3: ücretli trafik ürünleri
+**Nerede:** ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); Web3
+**Ne işe yarar:** Argo Smart Routing trafiği Cloudflare ağında en hızlı yoldan taşır. Load Balancing birden çok sunucu arasında yük dağıtır. Health Checks sunucu çökünce haber verir. Waiting Room ani kalabalıkta ziyaretçiyi sıraya alır.
+**Ağaç:** Traffic (bizde hiçbiri açık değil)
+- Argo Smart Routing: kullanıma göre ücretli; panoda ilk GB için ayda 5 dolar, sonraki her GB 0,10 dolar yazıyor; "Activate Argo"
+- Load Balancing: ücretli eklenti; en az iki sunucu gerekir
+- Health Checks: ücretsiz planda 0 hak; "Upgrade to Pro"
+- Waiting Room: Business planı
+- Web3: Gateways artık yeni kayıt almıyor
+**Senin projelerinde:** Tek VPS olduğu için yük dengeleme anlamsız. Kesinti izleme Health Checks yerine GitHub Actions ile yapılıyor: her 10 dakikada bir bütün canlı adresler dışarıdan açılıyor ve sorun varsa GitHub'da issue açılıyor (`docs/IZLEME.md`).
+**Anahtar:** Argo, Load Balancing, Health Checks, Waiting Room, Smart Shield
+
+### Email Routing (Email Service)
+**Nerede:** ysfdurak.com → Email → Email Routing (hesapta Email Service → Email Routing'e açılır)
+**Ne işe yarar:** `ad@ysfdurak.com` adresine gelen postayı kendi kutuna yönlendirir. Posta sunucusu kurman gerekmez. Sayfada dört bölüm var. Routing status yönlendirmenin açık olup olmadığını gösterir. DNS records, Cloudflare'in eklediği MX ve SPF kayıtlarını gösterir. Routing rules hangi adresin nereye gideceğini belirler. Destination addresses doğrulanmış hedef kutuları listeler.
+**Senin projelerinde:** Routing status Enabled, DNS kayıtları Locked (Cloudflare kendisi yönetiyor), 1 alan adı bağlı. Worker'a posta gönderen kural yok.
+**Dikkat:** Locked kayıtları DNS sayfasında elle değiştirirsen yönlendirme durur. Değişikliği Email Routing'in kendi ayarlarından yap.
+**Senaryo:** `iletisim@ysfdurak.com`'a giden postalar gelmiyor. Nereye bakarsın? → Önce Routing status Enabled mı, sonra hedef adres doğrulanmış mı (Destination addresses), sonra DNS'te MX kayıtları yerinde mi. Gönderen taraf SPF/DMARC hatası alıyorsa DMARC Management raporuna bak.
+**Anahtar:** Email Routing, MX, Locked, Destination addresses, Routing rules
+
+### Agent Readiness: Markdown for Agents ve WebMCP
+**Nerede:** ysfdurak.com → Agent Readiness → Markdown for Agents / WebMCP
+**Ne işe yarar:** Markdown for Agents, `Accept: text/markdown` başlığıyla gelen yapay zekâ ajanına sayfanın HTML yerine Markdown sürümünü verir; ajan daha az token harcar. Pro plan gerektirir. Sayfada Analytics, Logs ve Playground sekmeleri var. WebMCP (beta), tarayıcıdaki yapay zekâ asistanının sitedeki araçları kullanmasını sağlayan yeni bir standart. Cloudflare bunu "tool pack" adlı paketlerle açıyor.
+**Ağaç:** WebMCP tool pack'leri (bizde ikisi de kapalı, WebMCP kapalı)
+- Content Credentials (C2PA): ajan görsellerin kaynak bilgisini (kim üretti, düzenlendi mi, yapay zekâ mı) okur
+- Site MCP server: sitenin kendi MCP sunucusundaki araçları tarayıcıdaki ajana aktarır
+- Advanced MCP settings: hangi MCP adresinin kullanılacağı gibi ayrıntılar
+**Senin projelerinde:** Projelerin MCP sunucuları zaten `/mcp` adresinden sunuluyor ve Claude gibi istemciler doğrudan bağlanıyor. Site MCP server paketi açılırsa aynı araçlar tarayıcı içindeki ajanlara da açılır. Beta olduğu için şimdilik kapalı.
+**Anahtar:** Markdown for Agents, text/markdown, WebMCP, tool pack, C2PA, Site MCP server
+
+### Security → Security rules
+**Nerede:** ysfdurak.com → Security → Security rules
+**Ne işe yarar:** Kendi güvenlik kurallarını yazdığın yer. "Create rule" yeni bir kural açar. Kural türleri dört grupta toplanır. Custom rules belirli bir koşulda engeller ya da doğrulama gösterir. Rate limiting rules bir IP'den belli süredeki istek sayısını sınırlar. Managed rules Cloudflare'in hazır WAF kurallarıdır; tam set ücretli planda açılır ("Upgrade plan"). Response rules yanıta göre işlem yapar. "Go to detection settings" ve "Go to web application exploits settings" ilgili ayar gruplarına gider.
+**Senin projelerinde:** Custom rules 0/5, rate limiting 0/1. Hız sınırı uygulamaların kendi kodunda tutuluyor (`docs/GUVENLIK_TEMELI.md`).
+**Senaryo:** Bir IP giriş sayfasını dakikada yüzlerce kez deniyor. Panoda ne yaparsın? → Create rule → Rate limiting rule. Yol `/api/giris`, eşik dakikada 20 istek, işlem Block. Ücretsiz plandaki tek rate limit hakkı bu iş için ayrılır.
+**Anahtar:** Custom rules, Rate limiting, Managed rules, Create rule, 0/5 hak
+
+### Worker ayarları: ysfdurak-com → Settings
+**Nerede:** Compute → Workers & Pages → ysfdurak-com → Settings
+**Ne işe yarar:** Bir Worker'ın çalışma ayarlarının hepsi bu sayfadadır. Production ve Previews sekmeleri canlı sürümle önizleme sürümünü ayrı ayarlatır.
+**Ağaç:** Worker Settings
+- Runtime variables and secrets: "Add variable" ile ortam değişkeni ya da gizli değer (Secret) ekler. Secret bir kez yazılır ve bir daha okunamaz
+- Bindings [bizde: yok]: "Add binding" Worker'ı D1, R2, KV, kuyruk ya da başka bir Worker'a bağlar
+- Observability: Logs (Invocation logs, panoda saklama), Traces, Exports (dışarı aktarma hedefi), Sampling yüzdesi. Bizde kayıtlar panoda saklanmıyor
+- Runtime: Placement [Default: ziyaretçiye en yakın yerde çalışır; Smart: veritabanına yakın yerde], Compatibility date [2026-11-01], Compatibility flags, Cache [Disabled]
+- Builds: Git repository [ysfdurak/ysfdurak.com; Manage, Disconnect], Production branch, Disable builds, Build command, Deploy command, Root directory, Build watch paths [Include `*`], API token ["ysfdurak-com build token"], build değişkenleri, Deploy Hooks, Build cache → Clear Cache
+- Trigger events: Cron triggers (zamanlanmış çalışma), Queues (kuyruk tüketicisi), Email triggers (gelen postayı Worker'a verir); bizde üçü de yok
+- General → Name; Danger zone → Delete Worker (geri alınamaz)
+**Dikkat:** Compatibility date'i ileri almak çalışma ortamının davranışını değiştirebilir. Bu tarih `wrangler.jsonc` ile birlikte değiştirilir ve önce önizlemede denenir. Build watch paths'i daraltırsan (ör. yalnız `src/*`) yalnız belge değiştiren gönderimler derleme başlatmaz.
+**Senaryo:** Siteyi GitHub'a gönderdin ama yayına çıkmadı. Bu sayfada nelere bakarsın? → Builds bölümünde depo bağlı mı (Disconnect edilmemiş mi), Production branch `main` mi, Build watch paths değişen dosyayı kapsıyor mu. Sonra Deployments sekmesinde derleme kaydına bak.
+**Anahtar:** Variables and secrets, Bindings, Observability, Compatibility date, Builds, Build watch paths, Deploy Hooks, Cron triggers
+
+### R2 Object Storage: kovalar
+**Nerede:** Storage & databases → R2 Object Storage → Overview
+**Ne işe yarar:** Dosya ve nesne deposudur; dışarı veri çıkışına ücret alınmaz. "Create bucket" yeni kova açar. "Manage API Tokens" S3 uyumlu erişim anahtarı üretir; S3 API adresi hesap kimliğiyle başlar. "Add Budget Alert" belirlenen harcama aşılınca e-posta gönderir.
+**Sayılar:** 3 | kova: aday-atolyesi-dosyalar, aday-atolyesi-onizleme, ysfdurak-yedek (EU bölgesinde)
+55 | ysfdurak-yedek'teki nesne sayısı (toplam 743 kB)
+0 dolar | bu dönemdeki faturalı kullanım
+**Senin projelerinde:** ysfdurak-yedek, VPS'te her gece 03:30'da alınan veritabanı yedeklerini 30 gün tutuyor (`sunucu/README.md`). Aday Atölyesi kovaları uygulamanın dosyaları ve önizlemesi için.
+**Dikkat:** Kovada "Public access" açarsan içindeki her dosya bağlantıyı bilen herkese açık olur. Yedek kovasında hep kapalı kalmalı.
+**Anahtar:** R2, Create bucket, S3 API, API token, yedek kovası, Budget Alert
+
+### D1 SQLite Database: veritabanları ve sınırlar
+**Nerede:** Storage & databases → D1 SQLite Database
+**Ne işe yarar:** Worker'ların kullandığı SQLite veritabanlarıdır. "Create Database" yeni veritabanı açar. "Daily" ve "This month" kullanımı gün ya da ay olarak gösterir. Bir satıra tıklayınca tablolar, sorgu konsolu, Time Travel (geçmiş bir ana dönme) ve ayarlar açılır.
+**Sayılar:** 6 / 10 | veritabanı sayısı ve ücretsiz plan sınırı
+26 / 5M | bugün okunan satır ve ücretsiz günlük sınır
+436 / 100k | bugün yazılan satır ve ücretsiz günlük sınır
+1.03 MB / 5 GB | toplam boyut ve ücretsiz sınır
+**Senin projelerinde:** ivme-db, ivme-en-db ve aday-atolyesi-db canlı veritabanları. `-onizleme-db` ile bitenler dal önizlemeleri için açılan boş kopyalar ("Bizim yaptıklarımız" 7. madde).
+**Dikkat:** Ücretsiz planda 10 veritabanı sınırı var ve her yeni proje için canlı ve önizleme olmak üzere 2 veritabanı gerekiyor. 4 boş yer kaldı. Yeni projede ilk iş bu sayıya bakmak olmalı.
+**Anahtar:** D1, Create Database, Time Travel, 10 veritabanı sınırı, satır okuma ve yazma sınırı
 
 ## Bizim yaptıklarımız: Cloudflare'de adım adım
 
@@ -896,3 +1015,12 @@ curl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ 
 **Akış:** DMARC Management → Enable → sihirbaz bölgeyi tarar → kayıt yok → önerilen `_dmarc` TXT kaydı (p=none) → Add → 24 saat içinde ilk rapor → birkaç hafta izle → quarantine → reject
 **Dikkat:** p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.
 **Anahtar:** _dmarc TXT, p=none izleme, rapor Cloudflare'e, kademeli sıkılaştırma
+
+### 9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026)
+**Nerede:** SSL/TLS → Edge Certificates; Domains → Registrations → ysfdurak.com → Settings
+**Ne işe yarar:** Panodaki bütün sayfalar düğme düğme okununca üç eksik çıktı ve hepsi aynı gün düzeltildi. Always Use HTTPS kapalıydı, açıldı. En düşük TLS sürümü 1.0'dı, 1.2 yapıldı. DNSSEC kapalıydı, açıldı. Bir bulguya dokunulmadı: Cloudflare'in HSTS düğmesi kapalı kaldı, çünkü HSTS başlığını Caddy ve Worker zaten gönderiyor.
+**Akış:** Sayfayı oku → bulguyu listele → kullanıcı onayı → ayarı değiştir → sayfayı yenileyip değeri tekrar oku → siteleri aç (ysfdurak.com, ivme, pusula) → kitapçığa yaz
+**Dikkat:** DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.
+**Senaryo:** TLS 1.2'ye geçtikten sonra eski bir el terminali siteyi açamıyor. Ne yaparsın? → Önce terminalin işletim sistemi güncellenebilir mi, ona bak. Güncellenemiyorsa ve bu cihaz şartsa ayarı geçici olarak 1.1'e indir ve bunu karar olarak yaz.
+**Anahtar:** Always Use HTTPS açık, TLS 1.2, DNSSEC Pending, HSTS kodda, ikinci yol
+

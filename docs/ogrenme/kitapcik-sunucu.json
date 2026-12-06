@@ -9568,10 +9568,10 @@
       "id": "ks-cloudflare-78",
       "tur": "yaz",
       "soru": "SSL/TLS → Edge Certificates: bütün düğmeler: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır. Senin projelerinde: HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı. Dikkat: Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.",
+      "cevap": "Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır. Senin projelerinde: HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı. Dikkat: Always Use HTTPS açılmadan önce, ilk kez http:// ile gelen ziyaretçiyi yalnız uygulama yönlendirirse korunuyordu; HSTS başlığı da ancak ilk HTTPS ziyaretinden sonra işe yarar. Ayarın çalıştığını PowerShell'de denetle: `curl.exe -sI http://ysfdurak.com`. Çıktıda `301` ve `Location: https://ysfdurak.com/` görmelisin. Ayar Caddy'nin sertifika almasını bozmaz, çünkü Caddy sahipliği HTTP ile değil DNS kaydıyla kanıtlıyor.",
       "ozet": {
         "konu": "SSL/TLS → Edge Certificates: bütün düğmeler",
-        "arka": "**Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates\n\n**Ne işe yarar:** Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.\n\n**Senin projelerinde:** HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.\n\n**Dikkat:** Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.",
+        "arka": "**Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates\n\n**Ne işe yarar:** Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.\n\n**Senin projelerinde:** HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.\n\n**Dikkat:** Always Use HTTPS açılmadan önce, ilk kez http:// ile gelen ziyaretçiyi yalnız uygulama yönlendirirse korunuyordu; HSTS başlığı da ancak ilk HTTPS ziyaretinden sonra işe yarar. Ayarın çalıştığını PowerShell'de denetle: `curl.exe -sI http://ysfdurak.com`. Çıktıda `301` ve `Location: https://ysfdurak.com/` görmelisin. Ayar Caddy'nin sertifika almasını bozmaz, çünkü Caddy sahipliği HTTP ile değil DNS kaydıyla kanıtlıyor.",
         "nerede": "ysfdurak.com → SSL/TLS → Edge Certificates",
         "ne": "Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.",
         "olay": "",
@@ -9584,7 +9584,7 @@
         "nasil": "",
         "alternatif": "",
         "proje": "HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.",
-        "dikkat": "Always Use HTTPS kapalı ve en düşük TLS sürümü 1.0. Bunlar karar ister; panoda değiştirilmedi. Önce sitenin http isteğini kendisi yönlendiriyor mu, bak: PowerShell'de `curl.exe -sI http://ysfdurak.com` komutunu çalıştır. Çıktıda `301` ve `Location: https://…` görüyorsan yönlendirme zaten var. `200` görüyorsan Always Use HTTPS'i açmak gerekir. Minimum TLS'i 1.2'ye çekmek için yol: Edge Certificates → Minimum TLS Version → TLS 1.2.",
+        "dikkat": "Always Use HTTPS açılmadan önce, ilk kez http:// ile gelen ziyaretçiyi yalnız uygulama yönlendirirse korunuyordu; HSTS başlığı da ancak ilk HTTPS ziyaretinden sonra işe yarar. Ayarın çalıştığını PowerShell'de denetle: `curl.exe -sI http://ysfdurak.com`. Çıktıda `301` ve `Location: https://ysfdurak.com/` görmelisin. Ayar Caddy'nin sertifika almasını bozmaz, çünkü Caddy sahipliği HTTP ile değil DNS kaydıyla kanıtlıyor.",
         "agac": {
           "ad": "Edge Certificates",
           "alt": [
@@ -9605,7 +9605,7 @@
               "alt": []
             },
             {
-              "ad": "Always Use HTTPS [bizde: kapalı]",
+              "ad": "Always Use HTTPS [bizde: açık, 6 Aralık 2026'dan beri; önce kapalıydı]",
               "alt": [
                 {
                   "ad": "Açık: http:// ile gelen her isteği 301 ile https://'e çevirir",
@@ -9622,7 +9622,7 @@
               "alt": []
             },
             {
-              "ad": "Minimum TLS Version [bizde: TLS 1.0, varsayılan]",
+              "ad": "Minimum TLS Version [bizde: TLS 1.2, 6 Aralık 2026'dan beri; önce varsayılan 1.0'dı]",
               "alt": [
                 {
                   "ad": "1.0 ve 1.1: çok eski cihazlar da bağlanır; bu sürümlerin bilinen zayıflıkları var",
@@ -10289,10 +10289,10 @@
       "id": "ks-cloudflare-86",
       "tur": "yaz",
       "soru": "DNS → Settings: DNSSEC: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler. Senin projelerinde: DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir. Dikkat: DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.",
+      "cevap": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler. Senin projelerinde: DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum \"Pending\" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir. Dikkat: DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
       "ozet": {
         "konu": "DNS → Settings: DNSSEC",
-        "arka": "**Nerede:** ysfdurak.com → DNS → Settings\n\n**Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.\n\n**Senin projelerinde:** DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.\n\n**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.",
+        "arka": "**Nerede:** ysfdurak.com → DNS → Settings\n\n**Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.\n\n**Senin projelerinde:** DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum \"Pending\" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.\n\n**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
         "nerede": "ysfdurak.com → DNS → Settings",
         "ne": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.",
         "olay": "",
@@ -10304,18 +10304,18 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "",
-        "proje": "DNSSEC açılmamış. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.",
-        "dikkat": "DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Bu ayar değiştirilmedi; açmak bir karar.",
+        "proje": "DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum \"Pending\" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.",
+        "dikkat": "DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
         "kars": [
           {
-            "baslik": "Kapalı (bizde)",
+            "baslik": "Kapalı",
             "maddeler": [
               "DNS yanıtı imzasız",
               "zehirleme saldırısına karşı ek koruma yok"
             ]
           },
           {
-            "baslik": "Açık",
+            "baslik": "Açık (bizde)",
             "maddeler": [
               "yanıtlar imzalı",
               "Registrar Cloudflare olduğu için tek tık"
@@ -10617,6 +10617,725 @@
     {
       "id": "ks-cloudflare-90",
       "tur": "yaz",
+      "soru": "Rules → Overview: kural türleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur. Senin projelerinde: Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor. Dikkat: Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
+      "ozet": {
+        "konu": "Rules → Overview: kural türleri",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Overview\n\n**Ne işe yarar:** Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.\n\n**Senin projelerinde:** Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor.\n\n**Dikkat:** Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
+        "nerede": "ysfdurak.com → Rules → Overview",
+        "ne": "Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor.",
+        "dikkat": "Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
+        "agac": {
+          "ad": "Kural türleri (bizde hepsi boş)",
+          "alt": [
+            {
+              "ad": "Redirect Rules: bir adresi başka bir adrese yönlendirir (301/302). \"Go to Bulk Redirects\" binlerce yönlendirmeyi listeyle yönetir",
+              "alt": []
+            },
+            {
+              "ad": "URL Rewrite Rules: ziyaretçi adres değişikliğini görmez, kökene farklı bir yol gider",
+              "alt": []
+            },
+            {
+              "ad": "Configuration Rules: belirli adreslerde bölge ayarını değiştirir (ör. yalnız /api'de Browser integrity check kapalı)",
+              "alt": []
+            },
+            {
+              "ad": "Origin Rules: isteği başka bir sunucuya, porta ya da Host başlığına yönlendirir",
+              "alt": []
+            },
+            {
+              "ad": "Request ve Response Header Transform Rules: başlık ekler, siler, değiştirir; hazır olanlar Managed Transforms'tadır",
+              "alt": []
+            },
+            {
+              "ad": "Cache Rules ve Cache Response Rules: neyin, ne kadar süre önbelleğe alınacağı",
+              "alt": []
+            },
+            {
+              "ad": "Compression Rules: hangi sıkıştırmanın (gzip, Brotli, Zstandard) kullanılacağı",
+              "alt": []
+            },
+            {
+              "ad": "Trace rules: bir isteğin hangi kurallardan geçtiğini izlemek için işaretler",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Create rule",
+        "Templates",
+        "Redirect Rules",
+        "Origin Rules",
+        "Configuration Rules",
+        "sıra",
+        "son kural kazanır"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Rules → Overview",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Bölgedeki bütün kuralları türlerine…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Rules → Overview: kural türleri"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-91",
+      "tur": "yaz",
+      "soru": "Rules → Page Rules, Snippets, Cloud Connector: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Page Rules eski tip kuraldır: bir adres kalıbına birden çok ayar bağlar (\"Create Page Rule\"). Ücretsiz planda 3 hakkın var. Snippets, istek sırasında çalışan kısa JavaScript parçalarıdır; Pro ve üstü planlarda açılır. Cloud Connector bir adres kalıbına gelen trafiği bir depolama kovasına yollar. Sağlayıcı olarak Cloudflare R2, Amazon S3, Google Cloud Storage, Microsoft Azure ve Oracle Cloud seçilebilir. Senin projelerinde: 3 Page Rule hakkından 0'ı kullanılıyor; Snippets ücretli olduğu için kapalı; Cloud Connector kurulmamış.",
+      "ozet": {
+        "konu": "Rules → Page Rules, Snippets, Cloud Connector",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Page Rules / Snippets / Cloud Connector\n\n**Ne işe yarar:** Page Rules eski tip kuraldır: bir adres kalıbına birden çok ayar bağlar (\"Create Page Rule\"). Ücretsiz planda 3 hakkın var. Snippets, istek sırasında çalışan kısa JavaScript parçalarıdır; Pro ve üstü planlarda açılır. Cloud Connector bir adres kalıbına gelen trafiği bir depolama kovasına yollar. Sağlayıcı olarak Cloudflare R2, Amazon S3, Google Cloud Storage, Microsoft Azure ve Oracle Cloud seçilebilir.\n\n**Senin projelerinde:** 3 Page Rule hakkından 0'ı kullanılıyor; Snippets ücretli olduğu için kapalı; Cloud Connector kurulmamış.",
+        "nerede": "ysfdurak.com → Rules → Page Rules / Snippets / Cloud Connector",
+        "ne": "Page Rules eski tip kuraldır: bir adres kalıbına birden çok ayar bağlar (\"Create Page Rule\"). Ücretsiz planda 3 hakkın var. Snippets, istek sırasında çalışan kısa JavaScript parçalarıdır; Pro ve üstü planlarda açılır. Cloud Connector bir adres kalıbına gelen trafiği bir depolama kovasına yollar. Sağlayıcı olarak Cloudflare R2, Amazon S3, Google Cloud Storage, Microsoft Azure ve Oracle Cloud seçilebilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "3 Page Rule hakkından 0'ı kullanılıyor; Snippets ücretli olduğu için kapalı; Cloud Connector kurulmamış.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Page Rules",
+            "maddeler": [
+              "eski yöntem",
+              "yeni iş için önerilmez"
+            ]
+          },
+          {
+            "baslik": "Rules (Redirect, Cache…)",
+            "maddeler": [
+              "yeni yöntem",
+              "her iş kendi türünde"
+            ]
+          },
+          {
+            "baslik": "Snippets",
+            "maddeler": [
+              "kod gerekir ama ücretli",
+              "ücretsiz planda aynı işi Worker yapar"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Page Rules 3 hak",
+        "Snippets Pro",
+        "Cloud Connector",
+        "R2 S3"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Rules → Page Rules / Snippets / Cloud Connector",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Page Rules eski tip kuraldır: bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Rules → Page Rules, Snippets, Cloud Connector"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-92",
+      "tur": "yaz",
+      "soru": "Caching → Cache Rules ve Cache Reserve: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cache Rules belirli adresler için önbellek davranışını kuralla değiştirir (süre, atlama, önbellek anahtarı). Cache Reserve önbelleği R2'de daha uzun süre tutar, böylece kökene daha az gidilir. \"Activate Cache Reserve\" düğmesi bunu açar. Cache Reserve artık Smart Shield paketinin parçası ve kullanıma göre ücretlendirilir. Senin projelerinde: İkisi de boş, Cache Reserve kapalı. Bu boyuttaki trafik için ücret ödemeye değmez.",
+      "ozet": {
+        "konu": "Caching → Cache Rules ve Cache Reserve",
+        "arka": "**Nerede:** ysfdurak.com → Caching → Cache Rules / Cache Reserve\n\n**Ne işe yarar:** Cache Rules belirli adresler için önbellek davranışını kuralla değiştirir (süre, atlama, önbellek anahtarı). Cache Reserve önbelleği R2'de daha uzun süre tutar, böylece kökene daha az gidilir. \"Activate Cache Reserve\" düğmesi bunu açar. Cache Reserve artık Smart Shield paketinin parçası ve kullanıma göre ücretlendirilir.\n\n**Senin projelerinde:** İkisi de boş, Cache Reserve kapalı. Bu boyuttaki trafik için ücret ödemeye değmez.",
+        "nerede": "ysfdurak.com → Caching → Cache Rules / Cache Reserve",
+        "ne": "Cache Rules belirli adresler için önbellek davranışını kuralla değiştirir (süre, atlama, önbellek anahtarı). Cache Reserve önbelleği R2'de daha uzun süre tutar, böylece kökene daha az gidilir. \"Activate Cache Reserve\" düğmesi bunu açar. Cache Reserve artık Smart Shield paketinin parçası ve kullanıma göre ücretlendirilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İkisi de boş, Cache Reserve kapalı. Bu boyuttaki trafik için ücret ödemeye değmez.",
+        "dikkat": "",
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Cache Rules",
+        "Cache Reserve",
+        "Smart Shield",
+        "R2"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Caching → Cache Rules / Cache Reserve",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Cache Rules belirli adresler için…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Caching → Cache Rules ve Cache Reserve"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-93",
+      "tur": "yaz",
+      "soru": "Workers Routes: route ile özel alan adı farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir adres kalıbını (ör. `ysfdurak.com/api/*`) bir Worker'a bağlar. Bu kalıba gelen istekte önce Worker çalışır. \"Add route\" yeni bağlantı ekler, \"Manage Workers\" Worker listesine gider. Senin projelerinde: Hiç route yok. Bütün siteler Worker'ın \"Custom domain\" özelliğiyle bağlı.",
+      "ozet": {
+        "konu": "Workers Routes: route ile özel alan adı farkı",
+        "arka": "**Nerede:** ysfdurak.com → Workers Routes\n\n**Ne işe yarar:** Bir adres kalıbını (ör. `ysfdurak.com/api/*`) bir Worker'a bağlar. Bu kalıba gelen istekte önce Worker çalışır. \"Add route\" yeni bağlantı ekler, \"Manage Workers\" Worker listesine gider.\n\n**Senin projelerinde:** Hiç route yok. Bütün siteler Worker'ın \"Custom domain\" özelliğiyle bağlı.",
+        "nerede": "ysfdurak.com → Workers Routes",
+        "ne": "Bir adres kalıbını (ör. `ysfdurak.com/api/*`) bir Worker'a bağlar. Bu kalıba gelen istekte önce Worker çalışır. \"Add route\" yeni bağlantı ekler, \"Manage Workers\" Worker listesine gider.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Hiç route yok. Bütün siteler Worker'ın \"Custom domain\" özelliğiyle bağlı.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Custom domain (bizim yol)",
+            "maddeler": [
+              "alt adresin tamamı Worker'ındır",
+              "DNS kaydını ve sertifikayı Cloudflare kendisi kurar"
+            ]
+          },
+          {
+            "baslik": "Route",
+            "maddeler": [
+              "yalnız kalıba uyan yollar Worker'a gider",
+              "geri kalanı kökene gider",
+              "DNS kaydı senin işin"
+            ]
+          },
+          {
+            "baslik": "Route ne zaman",
+            "maddeler": [
+              "var olan bir sunucunun önüne yalnız bir yol için Worker koyacaksan"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Workers Routes",
+        "Add route",
+        "Custom domain",
+        "adres kalıbı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Workers Routes",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Bir adres kalıbını (ör.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Workers Routes: route ile özel alan adı farkı"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-94",
+      "tur": "yaz",
+      "soru": "Traffic ve Web3: ücretli trafik ürünleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Argo Smart Routing trafiği Cloudflare ağında en hızlı yoldan taşır. Load Balancing birden çok sunucu arasında yük dağıtır. Health Checks sunucu çökünce haber verir. Waiting Room ani kalabalıkta ziyaretçiyi sıraya alır. Senin projelerinde: Tek VPS olduğu için yük dengeleme anlamsız. Kesinti izleme Health Checks yerine GitHub Actions ile yapılıyor: her 10 dakikada bir bütün canlı adresler dışarıdan açılıyor ve sorun varsa GitHub'da issue açılıyor (`docs/IZLEME.md`).",
+      "ozet": {
+        "konu": "Traffic ve Web3: ücretli trafik ürünleri",
+        "arka": "**Nerede:** ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); Web3\n\n**Ne işe yarar:** Argo Smart Routing trafiği Cloudflare ağında en hızlı yoldan taşır. Load Balancing birden çok sunucu arasında yük dağıtır. Health Checks sunucu çökünce haber verir. Waiting Room ani kalabalıkta ziyaretçiyi sıraya alır.\n\n**Senin projelerinde:** Tek VPS olduğu için yük dengeleme anlamsız. Kesinti izleme Health Checks yerine GitHub Actions ile yapılıyor: her 10 dakikada bir bütün canlı adresler dışarıdan açılıyor ve sorun varsa GitHub'da issue açılıyor (`docs/IZLEME.md`).",
+        "nerede": "ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); Web3",
+        "ne": "Argo Smart Routing trafiği Cloudflare ağında en hızlı yoldan taşır. Load Balancing birden çok sunucu arasında yük dağıtır. Health Checks sunucu çökünce haber verir. Waiting Room ani kalabalıkta ziyaretçiyi sıraya alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Tek VPS olduğu için yük dengeleme anlamsız. Kesinti izleme Health Checks yerine GitHub Actions ile yapılıyor: her 10 dakikada bir bütün canlı adresler dışarıdan açılıyor ve sorun varsa GitHub'da issue açılıyor (`docs/IZLEME.md`).",
+        "dikkat": "",
+        "agac": {
+          "ad": "Traffic (bizde hiçbiri açık değil)",
+          "alt": [
+            {
+              "ad": "Argo Smart Routing: kullanıma göre ücretli; panoda ilk GB için ayda 5 dolar, sonraki her GB 0,10 dolar yazıyor; \"Activate Argo\"",
+              "alt": []
+            },
+            {
+              "ad": "Load Balancing: ücretli eklenti; en az iki sunucu gerekir",
+              "alt": []
+            },
+            {
+              "ad": "Health Checks: ücretsiz planda 0 hak; \"Upgrade to Pro\"",
+              "alt": []
+            },
+            {
+              "ad": "Waiting Room: Business planı",
+              "alt": []
+            },
+            {
+              "ad": "Web3: Gateways artık yeni kayıt almıyor",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Argo",
+        "Load Balancing",
+        "Health Checks",
+        "Waiting Room",
+        "Smart Shield"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); Web3",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Argo Smart Routing trafiği Cloudflare…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Traffic ve Web3: ücretli trafik ürünleri"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-95",
+      "tur": "yaz",
+      "soru": "Email Routing (Email Service): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`ad@ysfdurak.com` adresine gelen postayı kendi kutuna yönlendirir. Posta sunucusu kurman gerekmez. Sayfada dört bölüm var. Routing status yönlendirmenin açık olup olmadığını gösterir. DNS records, Cloudflare'in eklediği MX ve SPF kayıtlarını gösterir. Routing rules hangi adresin nereye gideceğini belirler. Destination addresses doğrulanmış hedef kutuları listeler. Senin projelerinde: Routing status Enabled, DNS kayıtları Locked (Cloudflare kendisi yönetiyor), 1 alan adı bağlı. Worker'a posta gönderen kural yok. Dikkat: Locked kayıtları DNS sayfasında elle değiştirirsen yönlendirme durur. Değişikliği Email Routing'in kendi ayarlarından yap.",
+      "ozet": {
+        "konu": "Email Routing (Email Service)",
+        "arka": "**Nerede:** ysfdurak.com → Email → Email Routing (hesapta Email Service → Email Routing'e açılır)\n\n**Ne işe yarar:** `ad@ysfdurak.com` adresine gelen postayı kendi kutuna yönlendirir. Posta sunucusu kurman gerekmez. Sayfada dört bölüm var. Routing status yönlendirmenin açık olup olmadığını gösterir. DNS records, Cloudflare'in eklediği MX ve SPF kayıtlarını gösterir. Routing rules hangi adresin nereye gideceğini belirler. Destination addresses doğrulanmış hedef kutuları listeler.\n\n**Senin projelerinde:** Routing status Enabled, DNS kayıtları Locked (Cloudflare kendisi yönetiyor), 1 alan adı bağlı. Worker'a posta gönderen kural yok.\n\n**Dikkat:** Locked kayıtları DNS sayfasında elle değiştirirsen yönlendirme durur. Değişikliği Email Routing'in kendi ayarlarından yap.",
+        "nerede": "ysfdurak.com → Email → Email Routing (hesapta Email Service → Email Routing'e açılır)",
+        "ne": "`ad@ysfdurak.com` adresine gelen postayı kendi kutuna yönlendirir. Posta sunucusu kurman gerekmez. Sayfada dört bölüm var. Routing status yönlendirmenin açık olup olmadığını gösterir. DNS records, Cloudflare'in eklediği MX ve SPF kayıtlarını gösterir. Routing rules hangi adresin nereye gideceğini belirler. Destination addresses doğrulanmış hedef kutuları listeler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Routing status Enabled, DNS kayıtları Locked (Cloudflare kendisi yönetiyor), 1 alan adı bağlı. Worker'a posta gönderen kural yok.",
+        "dikkat": "Locked kayıtları DNS sayfasında elle değiştirirsen yönlendirme durur. Değişikliği Email Routing'in kendi ayarlarından yap."
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Email Routing",
+        "MX",
+        "Locked",
+        "Destination addresses",
+        "Routing rules"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Email → Email Routing (hesapta Email Service → Email Routing'e açılır)",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "`ad@ysfdurak.com` adresine gelen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Email Routing (Email Service)"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-95s",
+      "tur": "senaryo",
+      "soru": "`iletisim@ysfdurak.com`'a giden postalar gelmiyor. Nereye bakarsın?",
+      "cevap": "Önce Routing status Enabled mı, sonra hedef adres doğrulanmış mı (Destination addresses), sonra DNS'te MX kayıtları yerinde mi. Gönderen taraf SPF/DMARC hatası alıyorsa DMARC Management raporuna bak.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Email Routing",
+        "MX",
+        "Locked",
+        "Destination addresses",
+        "Routing rules"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Email → Email Routing (hesapta Email Service → Email Routing'e açılır)",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "`ad@ysfdurak.com` adresine gelen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Email Routing (Email Service)"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-96",
+      "tur": "yaz",
+      "soru": "Agent Readiness: Markdown for Agents ve WebMCP: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Markdown for Agents, `Accept: text/markdown` başlığıyla gelen yapay zekâ ajanına sayfanın HTML yerine Markdown sürümünü verir; ajan daha az token harcar. Pro plan gerektirir. Sayfada Analytics, Logs ve Playground sekmeleri var. WebMCP (beta), tarayıcıdaki yapay zekâ asistanının sitedeki araçları kullanmasını sağlayan yeni bir standart. Cloudflare bunu \"tool pack\" adlı paketlerle açıyor. Senin projelerinde: Projelerin MCP sunucuları zaten `/mcp` adresinden sunuluyor ve Claude gibi istemciler doğrudan bağlanıyor. Site MCP server paketi açılırsa aynı araçlar tarayıcı içindeki ajanlara da açılır. Beta olduğu için şimdilik kapalı.",
+      "ozet": {
+        "konu": "Agent Readiness: Markdown for Agents ve WebMCP",
+        "arka": "**Nerede:** ysfdurak.com → Agent Readiness → Markdown for Agents / WebMCP\n\n**Ne işe yarar:** Markdown for Agents, `Accept: text/markdown` başlığıyla gelen yapay zekâ ajanına sayfanın HTML yerine Markdown sürümünü verir; ajan daha az token harcar. Pro plan gerektirir. Sayfada Analytics, Logs ve Playground sekmeleri var. WebMCP (beta), tarayıcıdaki yapay zekâ asistanının sitedeki araçları kullanmasını sağlayan yeni bir standart. Cloudflare bunu \"tool pack\" adlı paketlerle açıyor.\n\n**Senin projelerinde:** Projelerin MCP sunucuları zaten `/mcp` adresinden sunuluyor ve Claude gibi istemciler doğrudan bağlanıyor. Site MCP server paketi açılırsa aynı araçlar tarayıcı içindeki ajanlara da açılır. Beta olduğu için şimdilik kapalı.",
+        "nerede": "ysfdurak.com → Agent Readiness → Markdown for Agents / WebMCP",
+        "ne": "Markdown for Agents, `Accept: text/markdown` başlığıyla gelen yapay zekâ ajanına sayfanın HTML yerine Markdown sürümünü verir; ajan daha az token harcar. Pro plan gerektirir. Sayfada Analytics, Logs ve Playground sekmeleri var. WebMCP (beta), tarayıcıdaki yapay zekâ asistanının sitedeki araçları kullanmasını sağlayan yeni bir standart. Cloudflare bunu \"tool pack\" adlı paketlerle açıyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Projelerin MCP sunucuları zaten `/mcp` adresinden sunuluyor ve Claude gibi istemciler doğrudan bağlanıyor. Site MCP server paketi açılırsa aynı araçlar tarayıcı içindeki ajanlara da açılır. Beta olduğu için şimdilik kapalı.",
+        "dikkat": "",
+        "agac": {
+          "ad": "WebMCP tool pack'leri (bizde ikisi de kapalı, WebMCP kapalı)",
+          "alt": [
+            {
+              "ad": "Content Credentials (C2PA): ajan görsellerin kaynak bilgisini (kim üretti, düzenlendi mi, yapay zekâ mı) okur",
+              "alt": []
+            },
+            {
+              "ad": "Site MCP server: sitenin kendi MCP sunucusundaki araçları tarayıcıdaki ajana aktarır",
+              "alt": []
+            },
+            {
+              "ad": "Advanced MCP settings: hangi MCP adresinin kullanılacağı gibi ayrıntılar",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Markdown for Agents",
+        "text/markdown",
+        "WebMCP",
+        "tool pack",
+        "C2PA",
+        "Site MCP server"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Agent Readiness → Markdown for Agents / WebMCP",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Markdown for Agents, `Accept:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Agent Readiness: Markdown for Agents ve WebMCP"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-97",
+      "tur": "yaz",
+      "soru": "Security → Security rules: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kendi güvenlik kurallarını yazdığın yer. \"Create rule\" yeni bir kural açar. Kural türleri dört grupta toplanır. Custom rules belirli bir koşulda engeller ya da doğrulama gösterir. Rate limiting rules bir IP'den belli süredeki istek sayısını sınırlar. Managed rules Cloudflare'in hazır WAF kurallarıdır; tam set ücretli planda açılır (\"Upgrade plan\"). Response rules yanıta göre işlem yapar. \"Go to detection settings\" ve \"Go to web application exploits settings\" ilgili ayar gruplarına gider. Senin projelerinde: Custom rules 0/5, rate limiting 0/1. Hız sınırı uygulamaların kendi kodunda tutuluyor (`docs/GUVENLIK_TEMELI.md`).",
+      "ozet": {
+        "konu": "Security → Security rules",
+        "arka": "**Nerede:** ysfdurak.com → Security → Security rules\n\n**Ne işe yarar:** Kendi güvenlik kurallarını yazdığın yer. \"Create rule\" yeni bir kural açar. Kural türleri dört grupta toplanır. Custom rules belirli bir koşulda engeller ya da doğrulama gösterir. Rate limiting rules bir IP'den belli süredeki istek sayısını sınırlar. Managed rules Cloudflare'in hazır WAF kurallarıdır; tam set ücretli planda açılır (\"Upgrade plan\"). Response rules yanıta göre işlem yapar. \"Go to detection settings\" ve \"Go to web application exploits settings\" ilgili ayar gruplarına gider.\n\n**Senin projelerinde:** Custom rules 0/5, rate limiting 0/1. Hız sınırı uygulamaların kendi kodunda tutuluyor (`docs/GUVENLIK_TEMELI.md`).",
+        "nerede": "ysfdurak.com → Security → Security rules",
+        "ne": "Kendi güvenlik kurallarını yazdığın yer. \"Create rule\" yeni bir kural açar. Kural türleri dört grupta toplanır. Custom rules belirli bir koşulda engeller ya da doğrulama gösterir. Rate limiting rules bir IP'den belli süredeki istek sayısını sınırlar. Managed rules Cloudflare'in hazır WAF kurallarıdır; tam set ücretli planda açılır (\"Upgrade plan\"). Response rules yanıta göre işlem yapar. \"Go to detection settings\" ve \"Go to web application exploits settings\" ilgili ayar gruplarına gider.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Custom rules 0/5, rate limiting 0/1. Hız sınırı uygulamaların kendi kodunda tutuluyor (`docs/GUVENLIK_TEMELI.md`).",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Custom rules",
+        "Rate limiting",
+        "Managed rules",
+        "Create rule",
+        "0/5 hak"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Security → Security rules",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Kendi güvenlik kurallarını yazdığın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Security → Security rules"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-97s",
+      "tur": "senaryo",
+      "soru": "Bir IP giriş sayfasını dakikada yüzlerce kez deniyor. Panoda ne yaparsın?",
+      "cevap": "Create rule → Rate limiting rule. Yol `/api/giris`, eşik dakikada 20 istek, işlem Block. Ücretsiz plandaki tek rate limit hakkı bu iş için ayrılır.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Custom rules",
+        "Rate limiting",
+        "Managed rules",
+        "Create rule",
+        "0/5 hak"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Security → Security rules",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Kendi güvenlik kurallarını yazdığın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Security → Security rules"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-98",
+      "tur": "yaz",
+      "soru": "Worker ayarları: ysfdurak-com → Settings: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir Worker'ın çalışma ayarlarının hepsi bu sayfadadır. Production ve Previews sekmeleri canlı sürümle önizleme sürümünü ayrı ayarlatır. Dikkat: Compatibility date'i ileri almak çalışma ortamının davranışını değiştirebilir. Bu tarih `wrangler.jsonc` ile birlikte değiştirilir ve önce önizlemede denenir. Build watch paths'i daraltırsan (ör. yalnız `src/*`) yalnız belge değiştiren gönderimler derleme başlatmaz.",
+      "ozet": {
+        "konu": "Worker ayarları: ysfdurak-com → Settings",
+        "arka": "**Nerede:** Compute → Workers & Pages → ysfdurak-com → Settings\n\n**Ne işe yarar:** Bir Worker'ın çalışma ayarlarının hepsi bu sayfadadır. Production ve Previews sekmeleri canlı sürümle önizleme sürümünü ayrı ayarlatır.\n\n**Dikkat:** Compatibility date'i ileri almak çalışma ortamının davranışını değiştirebilir. Bu tarih `wrangler.jsonc` ile birlikte değiştirilir ve önce önizlemede denenir. Build watch paths'i daraltırsan (ör. yalnız `src/*`) yalnız belge değiştiren gönderimler derleme başlatmaz.",
+        "nerede": "Compute → Workers & Pages → ysfdurak-com → Settings",
+        "ne": "Bir Worker'ın çalışma ayarlarının hepsi bu sayfadadır. Production ve Previews sekmeleri canlı sürümle önizleme sürümünü ayrı ayarlatır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Compatibility date'i ileri almak çalışma ortamının davranışını değiştirebilir. Bu tarih `wrangler.jsonc` ile birlikte değiştirilir ve önce önizlemede denenir. Build watch paths'i daraltırsan (ör. yalnız `src/*`) yalnız belge değiştiren gönderimler derleme başlatmaz.",
+        "agac": {
+          "ad": "Worker Settings",
+          "alt": [
+            {
+              "ad": "Runtime variables and secrets: \"Add variable\" ile ortam değişkeni ya da gizli değer (Secret) ekler. Secret bir kez yazılır ve bir daha okunamaz",
+              "alt": []
+            },
+            {
+              "ad": "Bindings [bizde: yok]: \"Add binding\" Worker'ı D1, R2, KV, kuyruk ya da başka bir Worker'a bağlar",
+              "alt": []
+            },
+            {
+              "ad": "Observability: Logs (Invocation logs, panoda saklama), Traces, Exports (dışarı aktarma hedefi), Sampling yüzdesi. Bizde kayıtlar panoda saklanmıyor",
+              "alt": []
+            },
+            {
+              "ad": "Runtime: Placement [Default: ziyaretçiye en yakın yerde çalışır; Smart: veritabanına yakın yerde], Compatibility date [2026-11-01], Compatibility flags, Cache [Disabled]",
+              "alt": []
+            },
+            {
+              "ad": "Builds: Git repository [ysfdurak/ysfdurak.com; Manage, Disconnect], Production branch, Disable builds, Build command, Deploy command, Root directory, Build watch paths [Include `*`], API token [\"ysfdurak-com build token\"], build değişkenleri, Deploy Hooks, Build cache → Clear Cache",
+              "alt": []
+            },
+            {
+              "ad": "Trigger events: Cron triggers (zamanlanmış çalışma), Queues (kuyruk tüketicisi), Email triggers (gelen postayı Worker'a verir); bizde üçü de yok",
+              "alt": []
+            },
+            {
+              "ad": "General → Name; Danger zone → Delete Worker (geri alınamaz)",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Variables and secrets",
+        "Bindings",
+        "Observability",
+        "Compatibility date",
+        "Builds",
+        "Build watch paths",
+        "Deploy Hooks",
+        "Cron triggers"
+      ],
+      "ipuclari": [
+        "Compute → Workers & Pages → ysfdurak-com → Settings",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Bir Worker'ın çalışma ayarlarının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Worker ayarları: ysfdurak-com → Settings"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-98s",
+      "tur": "senaryo",
+      "soru": "Siteyi GitHub'a gönderdin ama yayına çıkmadı. Bu sayfada nelere bakarsın?",
+      "cevap": "Builds bölümünde depo bağlı mı (Disconnect edilmemiş mi), Production branch `main` mi, Build watch paths değişen dosyayı kapsıyor mu. Sonra Deployments sekmesinde derleme kaydına bak.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Variables and secrets",
+        "Bindings",
+        "Observability",
+        "Compatibility date",
+        "Builds",
+        "Build watch paths",
+        "Deploy Hooks",
+        "Cron triggers"
+      ],
+      "ipuclari": [
+        "Compute → Workers & Pages → ysfdurak-com → Settings",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Bir Worker'ın çalışma ayarlarının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Worker ayarları: ysfdurak-com → Settings"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-99",
+      "tur": "yaz",
+      "soru": "R2 Object Storage: kovalar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dosya ve nesne deposudur; dışarı veri çıkışına ücret alınmaz. \"Create bucket\" yeni kova açar. \"Manage API Tokens\" S3 uyumlu erişim anahtarı üretir; S3 API adresi hesap kimliğiyle başlar. \"Add Budget Alert\" belirlenen harcama aşılınca e-posta gönderir. Senin projelerinde: ysfdurak-yedek, VPS'te her gece 03:30'da alınan veritabanı yedeklerini 30 gün tutuyor (`sunucu/README.md`). Aday Atölyesi kovaları uygulamanın dosyaları ve önizlemesi için. Dikkat: Kovada \"Public access\" açarsan içindeki her dosya bağlantıyı bilen herkese açık olur. Yedek kovasında hep kapalı kalmalı.",
+      "ozet": {
+        "konu": "R2 Object Storage: kovalar",
+        "arka": "**Nerede:** Storage & databases → R2 Object Storage → Overview\n\n**Ne işe yarar:** Dosya ve nesne deposudur; dışarı veri çıkışına ücret alınmaz. \"Create bucket\" yeni kova açar. \"Manage API Tokens\" S3 uyumlu erişim anahtarı üretir; S3 API adresi hesap kimliğiyle başlar. \"Add Budget Alert\" belirlenen harcama aşılınca e-posta gönderir.\n\n**Senin projelerinde:** ysfdurak-yedek, VPS'te her gece 03:30'da alınan veritabanı yedeklerini 30 gün tutuyor (`sunucu/README.md`). Aday Atölyesi kovaları uygulamanın dosyaları ve önizlemesi için.\n\n**Dikkat:** Kovada \"Public access\" açarsan içindeki her dosya bağlantıyı bilen herkese açık olur. Yedek kovasında hep kapalı kalmalı.",
+        "nerede": "Storage & databases → R2 Object Storage → Overview",
+        "ne": "Dosya ve nesne deposudur; dışarı veri çıkışına ücret alınmaz. \"Create bucket\" yeni kova açar. \"Manage API Tokens\" S3 uyumlu erişim anahtarı üretir; S3 API adresi hesap kimliğiyle başlar. \"Add Budget Alert\" belirlenen harcama aşılınca e-posta gönderir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "ysfdurak-yedek, VPS'te her gece 03:30'da alınan veritabanı yedeklerini 30 gün tutuyor (`sunucu/README.md`). Aday Atölyesi kovaları uygulamanın dosyaları ve önizlemesi için.",
+        "dikkat": "Kovada \"Public access\" açarsan içindeki her dosya bağlantıyı bilen herkese açık olur. Yedek kovasında hep kapalı kalmalı.",
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "R2",
+        "Create bucket",
+        "S3 API",
+        "API token",
+        "yedek kovası",
+        "Budget Alert"
+      ],
+      "ipuclari": [
+        "Storage & databases → R2 Object Storage → Overview",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Dosya ve nesne deposudur; dışarı veri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### R2 Object Storage: kovalar"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-100",
+      "tur": "yaz",
+      "soru": "D1 SQLite Database: veritabanları ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Worker'ların kullandığı SQLite veritabanlarıdır. \"Create Database\" yeni veritabanı açar. \"Daily\" ve \"This month\" kullanımı gün ya da ay olarak gösterir. Bir satıra tıklayınca tablolar, sorgu konsolu, Time Travel (geçmiş bir ana dönme) ve ayarlar açılır. Senin projelerinde: ivme-db, ivme-en-db ve aday-atolyesi-db canlı veritabanları. `-onizleme-db` ile bitenler dal önizlemeleri için açılan boş kopyalar (\"Bizim yaptıklarımız\" 7. madde). Dikkat: Ücretsiz planda 10 veritabanı sınırı var ve her yeni proje için canlı ve önizleme olmak üzere 2 veritabanı gerekiyor. 4 boş yer kaldı. Yeni projede ilk iş bu sayıya bakmak olmalı.",
+      "ozet": {
+        "konu": "D1 SQLite Database: veritabanları ve sınırlar",
+        "arka": "**Nerede:** Storage & databases → D1 SQLite Database\n\n**Ne işe yarar:** Worker'ların kullandığı SQLite veritabanlarıdır. \"Create Database\" yeni veritabanı açar. \"Daily\" ve \"This month\" kullanımı gün ya da ay olarak gösterir. Bir satıra tıklayınca tablolar, sorgu konsolu, Time Travel (geçmiş bir ana dönme) ve ayarlar açılır.\n\n**Senin projelerinde:** ivme-db, ivme-en-db ve aday-atolyesi-db canlı veritabanları. `-onizleme-db` ile bitenler dal önizlemeleri için açılan boş kopyalar (\"Bizim yaptıklarımız\" 7. madde).\n\n**Dikkat:** Ücretsiz planda 10 veritabanı sınırı var ve her yeni proje için canlı ve önizleme olmak üzere 2 veritabanı gerekiyor. 4 boş yer kaldı. Yeni projede ilk iş bu sayıya bakmak olmalı.",
+        "nerede": "Storage & databases → D1 SQLite Database",
+        "ne": "Worker'ların kullandığı SQLite veritabanlarıdır. \"Create Database\" yeni veritabanı açar. \"Daily\" ve \"This month\" kullanımı gün ya da ay olarak gösterir. Bir satıra tıklayınca tablolar, sorgu konsolu, Time Travel (geçmiş bir ana dönme) ve ayarlar açılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "ivme-db, ivme-en-db ve aday-atolyesi-db canlı veritabanları. `-onizleme-db` ile bitenler dal önizlemeleri için açılan boş kopyalar (\"Bizim yaptıklarımız\" 7. madde).",
+        "dikkat": "Ücretsiz planda 10 veritabanı sınırı var ve her yeni proje için canlı ve önizleme olmak üzere 2 veritabanı gerekiyor. 4 boş yer kaldı. Yeni projede ilk iş bu sayıya bakmak olmalı.",
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "D1",
+        "Create Database",
+        "Time Travel",
+        "10 veritabanı sınırı",
+        "satır okuma ve yazma sınırı"
+      ],
+      "ipuclari": [
+        "Storage & databases → D1 SQLite Database",
+        "Cloudflare › Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
+        "Worker'ların kullandığı SQLite…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### D1 SQLite Database: veritabanları ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-101",
+      "tur": "yaz",
       "soru": "1. Alan adını almak (Kasım 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi. Dikkat: Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.",
       "ozet": {
@@ -10657,7 +11376,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-91",
+      "id": "ks-cloudflare-102",
       "tur": "yaz",
       "soru": "2. Sitenin ilk yayını: GitHub Pages ve gri bulut: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
@@ -10699,7 +11418,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-91s",
+      "id": "ks-cloudflare-102s",
       "tur": "senaryo",
       "soru": "GitHub Pages'e bağlı alan adında turuncu bulut açarsan ne olur?",
       "cevap": "GitHub alan adının kendisine geldiğini doğrulayamaz, sertifika üretemez; site sertifika hatası verir.",
@@ -10724,7 +11443,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-92",
+      "id": "ks-cloudflare-103",
       "tur": "yaz",
       "soru": "3. Siteyi Workers'a taşımak ve Git'e bağlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu. Dikkat: Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
@@ -10766,7 +11485,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-93",
+      "id": "ks-cloudflare-104",
       "tur": "yaz",
       "soru": "4. www'yi ana adrese yönlendirmek, Google'a tanıtmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
@@ -10808,7 +11527,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-94",
+      "id": "ks-cloudflare-105",
       "tur": "yaz",
       "soru": "5. VPS alt alan adları, Full (strict) ve DNS token'ı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı. Dikkat: Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
@@ -10858,7 +11577,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-95",
+      "id": "ks-cloudflare-106",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı. Dikkat: Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.",
@@ -10900,7 +11619,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-95n",
+      "id": "ks-cloudflare-106n",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```",
@@ -10925,7 +11644,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-96",
+      "id": "ks-cloudflare-107",
       "tur": "yaz",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.",
@@ -10967,7 +11686,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-96a",
+      "id": "ks-cloudflare-107a",
       "tur": "mulakatci",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: başka hangi yollar var, neden bu?",
       "cevap": "Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
@@ -10992,7 +11711,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-97",
+      "id": "ks-cloudflare-108",
       "tur": "yaz",
       "soru": "8. DMARC kaydı (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi. Dikkat: p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",
@@ -11042,6 +11761,84 @@
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
           "alinti": "### 8. DMARC kaydı (6 Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-109",
+      "tur": "yaz",
+      "soru": "9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Panodaki bütün sayfalar düğme düğme okununca üç eksik çıktı ve hepsi aynı gün düzeltildi. Always Use HTTPS kapalıydı, açıldı. En düşük TLS sürümü 1.0'dı, 1.2 yapıldı. DNSSEC kapalıydı, açıldı. Bir bulguya dokunulmadı: Cloudflare'in HSTS düğmesi kapalı kaldı, çünkü HSTS başlığını Caddy ve Worker zaten gönderiyor. Dikkat: DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.",
+      "ozet": {
+        "konu": "9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026)",
+        "arka": "**Nerede:** SSL/TLS → Edge Certificates; Domains → Registrations → ysfdurak.com → Settings\n\n**Ne işe yarar:** Panodaki bütün sayfalar düğme düğme okununca üç eksik çıktı ve hepsi aynı gün düzeltildi. Always Use HTTPS kapalıydı, açıldı. En düşük TLS sürümü 1.0'dı, 1.2 yapıldı. DNSSEC kapalıydı, açıldı. Bir bulguya dokunulmadı: Cloudflare'in HSTS düğmesi kapalı kaldı, çünkü HSTS başlığını Caddy ve Worker zaten gönderiyor.\n\n**Dikkat:** DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.",
+        "nerede": "SSL/TLS → Edge Certificates; Domains → Registrations → ysfdurak.com → Settings",
+        "ne": "Panodaki bütün sayfalar düğme düğme okununca üç eksik çıktı ve hepsi aynı gün düzeltildi. Always Use HTTPS kapalıydı, açıldı. En düşük TLS sürümü 1.0'dı, 1.2 yapıldı. DNSSEC kapalıydı, açıldı. Bir bulguya dokunulmadı: Cloudflare'in HSTS düğmesi kapalı kaldı, çünkü HSTS başlığını Caddy ve Worker zaten gönderiyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.",
+        "akis": [
+          "Sayfayı oku",
+          "bulguyu listele",
+          "kullanıcı onayı",
+          "ayarı değiştir",
+          "sayfayı yenileyip değeri tekrar oku",
+          "siteleri aç (ysfdurak.com, ivme, pusula)",
+          "kitapçığa yaz"
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "Always Use HTTPS açık",
+        "TLS 1.2",
+        "DNSSEC Pending",
+        "HSTS kodda",
+        "ikinci yol"
+      ],
+      "ipuclari": [
+        "SSL/TLS → Edge Certificates; Domains → Registrations → ysfdurak.com → Settings",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Panodaki bütün sayfalar düğme düğme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-109s",
+      "tur": "senaryo",
+      "soru": "TLS 1.2'ye geçtikten sonra eski bir el terminali siteyi açamıyor. Ne yaparsın?",
+      "cevap": "Önce terminalin işletim sistemi güncellenebilir mi, ona bak. Güncellenemiyorsa ve bu cihaz şartsa ayarı geçici olarak 1.1'e indir ve bunu karar olarak yaz.",
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "Always Use HTTPS açık",
+        "TLS 1.2",
+        "DNSSEC Pending",
+        "HSTS kodda",
+        "ikinci yol"
+      ],
+      "ipuclari": [
+        "SSL/TLS → Edge Certificates; Domains → Registrations → ysfdurak.com → Settings",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Panodaki bütün sayfalar düğme düğme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026)"
         }
       ]
     }
