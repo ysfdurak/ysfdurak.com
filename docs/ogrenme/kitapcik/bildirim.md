@@ -2,6 +2,28 @@
 
 Bir olay olduğunda (çağrı açıldı, öneri gecikti, sunucu düştü) doğru kişiye haber vermenin yolları. Her kanalın bir takası var: anındalık, güvenilirlik, gizlilik, kurulum zahmeti, maliyet. Kural: bildirim önce kayda yazılır, sonra gönderilir; gönderim başarısız olsa bile kayıt kaybolmaz.
 
+## Sıfırdan: bildirim nasıl ulaşır?
+
+### Çekme ve itme (pull ve push)
+**Ne işe yarar:** Bir haberi kullanıcıya ulaştırmanın iki yolu var. **Çekme:** istemci belli aralıklarla "yeni bir şey var mı?" diye sorar (yoklama, polling); basit ama gecikmeli ve boşuna istek üretir. **İtme:** sunucu haber olunca kendisi gönderir; anında ama açık bir bağlantı ya da aracı bir servis (telefon bildirim sistemi, ntfy, e-posta) gerekir.
+**Karşılaştırma:** Yoklama: 30 sn'de bir sor; kolay; gecikme ve boş yük
+Açık bağlantı (WebSocket, SSE): sayfa açıkken anında; sayfa kapanınca biter
+Aracı servis (Web Push, ntfy, e-posta): uygulama kapalıyken de ulaşır; servise bağımlı
+**Anahtar:** çekme yoklama, itme anında, açık bağlantı, aracı servis
+
+### Telefon bildirimleri neden aracı ister?
+**Ne işe yarar:** Telefon pil için arka plandaki uygulamaların ağ bağlantısını kısar. Bu yüzden bütün bildirimler işletim sisteminin tek kanalından geçer: Android'de Firebase Cloud Messaging, iPhone'da Apple Push Notification service. Web Push da tarayıcı üreticisinin servisi üzerinden gelir. ntfy uygulaması da bu kanalları ya da kendi açık bağlantısını kullanır.
+**Akış:** Senin sunucun olay görür → aracı servise mesaj gönderir (ntfy konusu, Web Push aboneliği) → aracı telefonun işletim sistemi kanalına iletir → telefon bildirimi gösterir → kullanıcı dokununca uygulama ya da adres açılır
+**Anahtar:** işletim sistemi kanalı, FCM, APNs, aracı servis
+
+### İyi bildirimin kuralları
+**Ne işe yarar:** Çok bildirim gönderen uygulamanın bildirimleri kapatılır; sonra önemli olan da kaçar.
+**Karşılaştırma:** Anında gönder: kullanıcının şimdi bir şey yapması gerekiyorsa; atama, kesinti
+Toplu özet: bilgi içinse; günlük ya da haftalık e-posta
+Hiç gönderme: kullanıcı ekrana bakınca zaten görecekse
+**Dikkat:** Bildirim metni kilit ekranında görünür; kişisel ya da gizli bilgi yazma ("Yeni bir görev atandı" de, görevin ayrıntısını değil).
+**Anahtar:** anında az, özet çok, kilit ekranı gizlilik
+
 ## Kanallar
 
 ### ntfy: telefona anında bildirim

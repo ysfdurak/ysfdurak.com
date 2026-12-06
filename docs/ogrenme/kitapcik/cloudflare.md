@@ -7,6 +7,29 @@ Panel iki düzeyde: **hesap düzeyi** (Workers & Pages, D1, R2, API anahtarları
 Bu el kitabı Aralık 2026 panosundaki bütün menüleri anlatır: kullandıklarımızı ayrıntılı, kullanmadıklarımızı ne işe yaradığı ve ne zaman gerekeceğiyle. Menü yolları Cloudflare'in kendi belge sitesindeki gezinme listesinden alındı. Bu kitapçıktaki "senin projelerinde" satırları depolardaki belgelere dayanır: `sunucu/README.md`, `docs/NASIL-CALISIR.md`, `docs/IZLEME.md`, `docs/GUVENLIK_TEMELI.md`, `docs/KURUMA_HAZIR.md`.
 
 
+## Sıfırdan: Cloudflare nasıl çalışır?
+
+### Sitenin önündeki vekil (proxy)
+**Ne işe yarar:** Turuncu bulut açıkken ziyaretçi senin sunucuna değil, Cloudflare'e bağlanır. Cloudflare isteği inceler (saldırı mı, bot mu), önbellekte varsa kendisi cevaplar, yoksa senin sunucuna (köken, origin) iletir. Sunucunun gerçek IP'si dışarıdan görünmez.
+**Akış:** Ziyaretçi → en yakın Cloudflare veri merkezi → güvenlik kuralları (WAF, bot, hız sınırı) → önbellekte var mı? → varsa hemen cevap → yoksa kökene (VPS ya da Worker) iletilir → cevap önbelleğe alınıp ziyaretçiye gider
+**Anahtar:** ters vekil, köken gizli, önce kural sonra önbellek
+
+### Anycast: aynı IP dünyanın her yerinde
+**Ne işe yarar:** Cloudflare'in IP adresleri dünyadaki yüzlerce veri merkezinden aynı anda duyurulur; ağ, ziyaretçiyi en yakın merkeze götürür. İstanbul'daki ziyaretçi İstanbul ya da yakınındaki merkeze, Berlin'deki Berlin'e bağlanır. Bu hem hız hem DDoS dayanıklılığı sağlar: saldırı trafiği tek bir yere yığılmaz.
+**Anahtar:** aynı IP çok merkez, en yakın merkez, DDoS dağılır
+
+### Cloudflare'in iki yüzü
+**Ne işe yarar:** Bir yanı var olan siteni koruyan ve hızlandıran ağ (DNS, SSL, WAF, önbellek); öteki yanı sunucusuz geliştirme platformu (Workers, D1, R2, KV). İkisi aynı panoda ama ayrı düşünülür: biri "sitenin önünde ne olsun", diğeri "kod nerede çalışsın".
+**Karşılaştırma:** Ağ ürünleri: DNS, SSL/TLS, WAF, önbellek, kurallar; alan adı düzeyinde
+Geliştirici platformu: Workers, Pages, D1, R2, KV, Queues; hesap düzeyinde
+Zero Trust: kurum içi erişim, Access, Tunnel; çalışanlar ve iç uygulamalar
+**Anahtar:** ağ yüzü, platform yüzü, Zero Trust
+
+### Planlar: ücretsiz neyi kapsar?
+**Ne işe yarar:** Ücretsiz plan kişisel ve küçük projeler için yeterlidir: DNS, sınırsız DDoS koruması, evrensel SSL, temel WAF kuralları, önbellek, Workers (günde 100.000 istek). Pro ve Business planları ek yönetilen kurallar, görüntü iyileştirme ve destek ekler; Enterprise sözleşmelidir.
+**Dikkat:** Bir menüde kilit ya da "Upgrade" görüyorsan özellik planına bağlıdır. Bu el kitabında ücretli olanlar ayrıca belirtilmiştir. Kesin sınırlar değişebilir: Cloudflare'in plan sayfasına bak.
+**Anahtar:** ücretsiz yeterli, DDoS her planda, Workers günlük sınır, kilit = ücretli
+
 ## Panonun haritası
 
 ### Hesap düzeyi ve alan adı düzeyi

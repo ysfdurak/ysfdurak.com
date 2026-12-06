@@ -2,6 +2,46 @@
 
 Mimari, "kod nerede çalışır, veri nerede durur, parçalar birbirine nasıl konuşur" sorularının cevabı. Bir mülakatçının ilk sorusu çoğunlukla budur: "Bunu nasıl kurdun, neden böyle?" Bu el kitabı seçenekleri yan yana koyar; her projede seçimin gerekçesi proje dosyalarında.
 
+## Sıfırdan: bir web uygulaması nasıl çalışır?
+
+### İstemci ve sunucu
+**Ne işe yarar:** Web'deki her şey iki taraf arasında konuşmadır. İstemci (tarayıcı, telefon uygulaması, curl) ister; sunucu cevap verir. İstemci kullanıcının cihazında çalışır ve ona güvenilmez (kullanıcı değiştirebilir); sunucu senin kontrolündedir ve son sözü o söyler.
+**Akış:** Kullanıcı düğmeye basar → istemci isteği hazırlar → ağ üzerinden sunucuya gider → sunucu yetkiyi ve veriyi denetler → veritabanına yazar ya da okur → cevabı döner → istemci ekranı günceller
+**Dikkat:** Doğrulama istemcide yapılırsa kullanıcıya hızlı geri bildirim olur, ama güvenlik için sunucuda mutlaka tekrar yapılır. "Düğme gizli" yetki değildir.
+**Anahtar:** istemci ister, sunucu karar verir, istemciye güvenme, iki yerde doğrula
+
+### Tarayıcının üç dili: HTML, CSS, JavaScript
+**Ne işe yarar:** HTML sayfanın iskeletidir (başlık, paragraf, düğme, form). CSS görünüşüdür (renk, yazı, yerleşim, telefon uyumu). JavaScript davranışıdır (tıklanınca ne olsun, sunucudan veri çek, ekranı değiştir). Bütün web arayüzleri, hangi çatıyla yazılırsa yazılsın, sonunda bu üçüne dönüşür.
+**Karşılaştırma:** HTML: ne var; yapı ve anlam; erişilebilirliğin temeli
+CSS: nasıl görünür; tasarım; duyarlı yerleşim
+JavaScript: ne yapar; etkileşim; sunucuyla konuşma
+**Senin projelerinde:** Statik projelerin çoğu tek bir HTML dosyası ve çatı kullanmayan JavaScript; Ünite Atölyesi de böyle.
+**Anahtar:** HTML iskelet, CSS görünüş, JS davranış
+
+### Sayfa nerede oluşur? Sunucuda mı, tarayıcıda mı?
+**Ne işe yarar:** Sunucuda oluşturma (server-side rendering): sunucu HTML'i hazır gönderir; ilk açılış hızlı, arama motoru dostu. Tarayıcıda oluşturma (single page application): sunucu boş bir kabuk ve JavaScript gönderir, sayfa tarayıcıda kurulur, sonra yalnız veri (JSON) gidip gelir; uygulama hissi verir. Statik: HTML önceden üretilmiş dosyadır, sunucu hiç hesap yapmaz.
+**Karşılaştırma:** Statik: en hızlı ve ucuz; içerik derlemede sabitlenir; ysfdurak.com sayfaları
+Sunucuda oluşturma: dinamik veri ve ilk açılış hızı; sunucu iş yapar; kişiye özel paneller
+Tarayıcıda (SPA): akıcı etkileşim; ilk yük ağır; çevrimdışıya uygun
+**Anahtar:** statik hazır dosya, SSR sunucuda HTML, SPA tarayıcıda
+
+### Durum (state) nerede tutulur?
+**Ne işe yarar:** Uygulamanın hatırladığı her şey durumdur: giriş yapan kim, sepette ne var, hangi sekme açık. Nereye konduğu davranışı belirler: tarayıcıda tutulan durum o cihazda kalır, temizlenince gider; sunucuda (veritabanında) tutulan her cihazdan görülür ve kalıcıdır.
+**Karşılaştırma:** Değişken (bellek): sayfa yenilenince gider; ekran durumu
+localStorage: aynı tarayıcıda kalır; tek kişi; ayar ve taslak
+Çerez: her istekle sunucuya gider; oturum
+Veritabanı: kalıcı ve ortak; asıl veri
+**Anahtar:** bellek geçici, localStorage cihazda, veritabanı ortak ve kalıcı
+
+### Eş zamansız (asenkron) iş
+**Ne işe yarar:** Ağdan cevap beklemek uzun sürer; program o sırada donmasın diye istek gönderilir ve cevap gelince devam edilir (`async`/`await`, Promise). Sunucuda da uzun işler (e-posta gönderme, rapor üretme) isteği bekletmeden arka plana, kuyruğa atılır.
+**Nasıl:**
+```js
+const cevap = await fetch('/api/oneriler');   // beklerken arayüz donmaz
+const veri = await cevap.json();
+```
+**Anahtar:** await, arayüz donmaz, uzun iş kuyruğa
+
 ## Nerede çalışır?
 
 ### Statik site

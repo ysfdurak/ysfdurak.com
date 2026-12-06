@@ -2,6 +2,35 @@
 
 Bir uygulamanın teknik olarak doğru çalışması yetmez: kullanıcı ilk 10 saniyede ne yapacağını anlamalı, sahadaki işin gerçek akışına uymalı ve benzerlerinden bir nedenle ayrılmalı. Bu el kitabı tasarımcı, ürün yöneticisi ve alan uzmanı bakışını anlatır.
 
+## Sıfırdan: ürün, tasarım ve kullanıcı
+
+### Ürün yönetimi ne yapar?
+**Ne işe yarar:** Ürün yönetimi "ne yapılsın ve neden" sorusunun sahibidir; mühendislik "nasıl", tasarım "kullanıcı nasıl deneyimlesin" sorusunun. Ürünün başarısı kod kalitesiyle değil, kullanıcının sorununu çözüp çözmediğiyle ölçülür.
+**Akış:** Sorunu anla (gözlem, görüşme, veri) → fikir ve seçenekler → en küçük denenebilir sürüm → kullanıcıyla dene → ölç → öğrendiğine göre devam et, değiştir ya da bırak
+**Anahtar:** ne ve neden, sorunu çözmek, dene ölç öğren
+
+### Kullanıcı deneyimi (UX) ve arayüz (UI)
+**Ne işe yarar:** Arayüz (UI) ekranda görünenlerdir: renk, düğme, yazı, yerleşim. Kullanıcı deneyimi (UX) işin baştan sona nasıl hissettirdiğidir: amacına kaç adımda ulaştı, takıldı mı, ne düşündü. Güzel bir arayüz kötü bir deneyimi kurtarmaz.
+**Karşılaştırma:** UI: nasıl görünüyor; renk, tipografi, bileşen
+UX: nasıl çalışıyor ve hissettiriyor; akış, adım sayısı, anlaşılırlık
+Bilgi mimarisi: ne nerede; menü, gruplar, adlandırma
+**Anahtar:** UI görünüş, UX deneyim, bilgi mimarisi
+
+### Tasarımın temel ilkeleri
+**Ne işe yarar:** Dört ilke ekranların çoğunu düzeltir: **Yakınlık** (ilgili şeyler yakın), **Hizalama** (her öğe bir çizgiye oturur), **Tekrar** (aynı iş aynı görünür), **Karşıtlık** (önemli olan farklı görünür: büyük, kalın, renkli). Beyaz boşluk boşa harcanmış yer değildir; gruplamayı gösterir.
+**Ağaç:** Bir ekranın okunuş sırası
+- Başlık: bu sayfa ne
+- Ana eylem: tek, belirgin düğme
+- Ana bilgi: karar için gereken sayı ya da liste
+- İkincil eylemler: daha sönük
+- Ayrıntı: açılır bölümde
+**Anahtar:** yakınlık, hizalama, tekrar, karşıtlık, beyaz boşluk
+
+### Kullanıcıyı tanımak: görüşme ve gözlem
+**Ne işe yarar:** Kullanıcılar ne istediklerini her zaman söyleyemez; ne yaptıklarını gözlemlemek daha güvenilirdir. Görüşmede "bu özelliği ister misiniz?" yerine "en son ne zaman bu sorunla karşılaştınız, ne yaptınız?" diye sorulur; geçmişteki gerçek davranış gelecek tahmininden değerlidir.
+**Dikkat:** Beş kullanıcıyla yapılan küçük bir kullanılabilirlik denemesi sorunların büyük bölümünü ortaya çıkarır; kusursuz araştırmayı beklemek yerine erken ve sık denemek daha iyidir.
+**Anahtar:** gözlem söylemden güçlü, geçmiş davranışı sor, beş kullanıcı
+
 ## Ürün bakışı
 
 ### Ürün hangi sorunu çözüyor? (tek cümle)

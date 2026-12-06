@@ -2,6 +2,36 @@
 
 Projelerinde yapay zekâ üç farklı biçimde var: kodu yazan yardımcı (Claude), uygulamanın içinde çağrılan dil modeli (Diyalog), uygulamayı yapay zekâya açan kapı (MCP). Bir de "yapay zekâ kullanmamak" bilinçli bir karar olarak var: kural tabanlı ya da klasik makine öğrenmesi. Bu el kitabı nasıl çalıştığını ve ne zaman hangisinin seçileceğini anlatır.
 
+## Sıfırdan: yapay zekâ, makine öğrenmesi, dil modeli
+
+### Kavramların iç içe hali
+**Ne işe yarar:** Bu kelimeler sık karıştırılır; her biri bir öncekinin alt kümesidir.
+**Ağaç:** Yapay zekâ: insan zekâsı gerektiren işi yapan her sistem
+- Kural tabanlı sistemler: insanın yazdığı eğer-ise kuralları
+- Makine öğrenmesi: kuralı veriden öğrenen sistemler
+  - Klasik yöntemler: karar ağacı, lojistik regresyon, kümeleme
+  - Derin öğrenme: çok katmanlı sinir ağları
+    - Büyük dil modelleri (LLM): metinle eğitilmiş çok büyük ağlar; Claude, GPT
+**Anahtar:** yapay zekâ en geniş, makine öğrenmesi veriden, derin öğrenme, LLM
+
+### Eğitim ve çıkarım
+**Ne işe yarar:** Bir model iki dönemden geçer. **Eğitim:** model örneklerden (geçmiş çağrılar ve doğru ekipleri, milyonlarca metin) kalıpları öğrenir; ağır ve pahalıdır, bir kez yapılır. **Çıkarım (inference):** eğitilmiş model yeni bir girdiye cevap verir; her kullanımda olan budur. Model eğitimden sonra kendiliğinden öğrenmez; yeni bilgi için ya yeniden eğitilir ya da bilgi isteme eklenir (RAG, araç).
+**Akış:** Geçmiş veri → özelliklere çevir → eğit → test verisinde ölç (doğruluk) → yeterliyse kullan → yeni çağrı gelir → tahmin (çıkarım) → zamanla veri değişir → yeniden eğit
+**Senin projelerinde:** Emanet'teki Usta çağrı yönlendirme modeli geçmiş çağrılardan eğitilen klasik bir modeldir; başarısı ayrılmış test verisinde ölçülür.
+**Anahtar:** eğitim bir kez, çıkarım her seferinde, test verisi, yeniden eğitim
+
+### Dil modeli neden yanılır (halüsinasyon)?
+**Ne işe yarar:** Dil modeli "bir sonraki en olası kelimeyi" üretir; doğruluğu denetleyen ayrı bir bilgi bankası yoktur. Bilmediği bir şeyi sorduğunda akıcı ama yanlış bir cevap kurabilir: uydurma kaynak, olmayan bir fonksiyon, yanlış sayı. Bu bir hata değil, yöntemin doğası.
+**Karşılaştırma:** Riski azaltır: kaynak belge vermek (RAG), araçla gerçek veri çektirmek, "bilmiyorsan söyle" demek
+Riski yakalar: çıktıyı testle ya da kaynakla doğrulamak, sayıları kodla hesaplatmak
+Riski artırır: tarih, sayı, kişi adı, sürüm numarası, çok uzun ve belirsiz istem
+**Anahtar:** olası kelime, akıcı ama yanlış, kaynak ver, doğrula
+
+### Doğruluk nasıl ölçülür?
+**Ne işe yarar:** Bir modelin "iyi" olduğu sezgiyle değil, modelin hiç görmediği ayrılmış veriyle ölçülür. Sınıflandırmada doğruluk (accuracy) yanıltıcı olabilir: verinin %90'ı tek sınıfsa her şeye o sınıf diyen model %90 doğru görünür. Bu yüzden kesinlik (precision), duyarlılık (recall) ve sınıf başına sonuçlara da bakılır.
+**Sayılar:** Doğruluk = doğru tahmin / bütün tahmin; Kesinlik = "A" dediklerinden gerçekten A olan (yanlış alarm ölçüsü); Duyarlılık = gerçek A'lardan yakalanan (kaçırma ölçüsü)
+**Anahtar:** ayrılmış test verisi, doğruluk yanıltır, kesinlik, duyarlılık
+
 ## Nasıl çalışır?
 
 ### Büyük dil modeli (LLM) ne yapar?

@@ -82,7 +82,7 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
             if not qs:
                 continue
             if kitapcik:
-                harita = {"ad": u["ad"], "alt": [{"ad": b_, "alt": [{"ad": x["ozet"]["konu"], "alt": []} for x in qs if x["bolum"] == b_ and "ozet" in x][:6]} for b_ in dict.fromkeys(x["bolum"] for x in qs)]}
+                harita = {"ad": u["ad"], "alt": [{"ad": b_, "alt": [{"ad": x["ozet"]["konu"], "alt": []} for x in qs if x["bolum"] == b_ and "ozet" in x]} for b_ in dict.fromkeys(x["bolum"] for x in qs)]}
                 ozet.append({"baslik": f"{u['ad']} · Genel bakış", "maddeler": [u.get("giris", "")], "gorsel": {"tip": "agac", "kok": harita}})
                 for bolum in dict.fromkeys(s["bolum"] for s in qs):
                     md_ = []

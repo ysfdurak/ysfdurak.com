@@ -2,6 +2,40 @@
 
 Her projede baştan uygulanan güvenlik temeli: neye karşı, nasıl, senin projende nerede. Ana kaynak ysfdurak.com `docs/GUVENLIK_TEMELI.md`; her pazartesi aynı kurallarla tarama yapılıyor (`araclar/guvenlik/tara.py`).
 
+## Sıfırdan: güvenlikte düşünme biçimi
+
+### Gizlilik, bütünlük, erişilebilirlik (CIA)
+**Ne işe yarar:** Güvenliğin üç hedefi vardır; her önlem bunlardan birini korur. **Gizlilik:** veriyi yalnız yetkili görür (şifreleme, yetki). **Bütünlük:** veri izinsiz değişmez (imza, işlem kaydı, parametreli sorgu). **Erişilebilirlik:** sistem gerektiğinde çalışır (yedek, hız sınırı, DDoS koruması).
+**Karşılaştırma:** Gizlilik: kim görebilir; HTTPS, yetki, şifreli yedek
+Bütünlük: kim değiştirebilir; denetim kaydı, CSRF koruması, imzalı paket
+Erişilebilirlik: ayakta mı; yedek, izleme, hız sınırı
+**Anahtar:** gizlilik görmek, bütünlük değiştirmek, erişilebilirlik ayakta
+
+### Tehdit modeli: kimden, neyi koruyorum?
+**Ne işe yarar:** Her şeyi her saldırgana karşı korumak mümkün değildir. Tehdit modeli dört soruyla önceliği belirler; böylece emek en olası ve en zararlı riske gider.
+**Akış:** Neyi koruyorum (kişisel veri, anahtarlar, hizmetin ayakta kalması) → Kimden (meraklı ziyaretçi, otomatik bot, kötü niyetli çalışan) → Nasıl gelebilir (form, yükleme, API, çalınan parola, bağımlılık) → Ne yapıyorum (önlem, izleme, kurtarma planı)
+**Senaryo:** Ziyaretçi demosu herkese açık ve her gece sıfırlanıyor. En olası tehdit nedir? → Gerçek kişisel verinin demoya girilmesi ve otomatik botların formları doldurması; önlem: demoda gerçek veri uyarısı, hız sınırı, gece sıfırlama.
+**Anahtar:** neyi, kimden, nasıl, ne yapıyorum
+
+### Derinlemesine savunma ve en az yetki
+**Ne işe yarar:** Tek bir önleme güvenilmez; her katman bir öncekinin kaçırdığını yakalar. En az yetki ilkesi: her kullanıcı, servis ve anahtar yalnız işinin gerektirdiği kadar yetki alır; ele geçirilirse zarar sınırlı kalır.
+**Ağaç:** Bir isteğin geçtiği katmanlar
+- Cloudflare: DDoS, WAF, bot, hız sınırı
+- Sunucu güvenlik duvarı: yalnız 22, 80, 443 ve yalnız Cloudflare'den
+- Ters vekil: güvenlik başlıkları, gövde sınırı
+- Uygulama: oturum, yetki, girdi doğrulama, parametreli sorgu
+- Veritabanı: proje başına ayrı veritabanı ve kullanıcı
+- Yedek: şifreli ve sunucu dışında
+**Anahtar:** katman katman, tek önleme güvenme, en az yetki, zarar sınırlı
+
+### En sık saldırı türleri (OWASP Top 10'un özü)
+**Ne işe yarar:** OWASP, web uygulamalarındaki en yaygın açıkların listesini yayımlar. Ezberlemek yerine her birinin karşı önlemini bilmek yeter.
+**Karşılaştırma:** Erişim denetimi hatası: başkasının kaydını açmak; her istekte sahiplik denetimi
+Enjeksiyon (SQL, komut): girdinin kod gibi çalışması; parametreli sorgu, kaçışlama
+XSS: sayfaya başkasının betiği girmesi; çıktıda kaçışlama, CSP
+Zayıf kimlik doğrulama ve yanlış ayar: varsayılan parola, açık hata ayrıntısı, güncel olmayan bağımlılık; sertleştirme, Dependabot
+**Anahtar:** OWASP, erişim denetimi, enjeksiyon, XSS, yanlış ayar
+
 ## Tarayıcı tarafı
 
 ### İçerik güvenlik politikası (CSP)

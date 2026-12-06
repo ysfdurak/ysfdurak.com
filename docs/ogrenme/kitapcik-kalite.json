@@ -30,6 +30,287 @@
     {
       "id": "kq-guvenlik-01",
       "tur": "yaz",
+      "soru": "Gizlilik, bütünlük, erişilebilirlik (CIA): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Güvenliğin üç hedefi vardır; her önlem bunlardan birini korur. **Gizlilik:** veriyi yalnız yetkili görür (şifreleme, yetki). **Bütünlük:** veri izinsiz değişmez (imza, işlem kaydı, parametreli sorgu). **Erişilebilirlik:** sistem gerektiğinde çalışır (yedek, hız sınırı, DDoS koruması).",
+      "ozet": {
+        "konu": "Gizlilik, bütünlük, erişilebilirlik (CIA)",
+        "arka": "**Ne işe yarar:** Güvenliğin üç hedefi vardır; her önlem bunlardan birini korur. **Gizlilik:** veriyi yalnız yetkili görür (şifreleme, yetki). **Bütünlük:** veri izinsiz değişmez (imza, işlem kaydı, parametreli sorgu). **Erişilebilirlik:** sistem gerektiğinde çalışır (yedek, hız sınırı, DDoS koruması).",
+        "nerede": "",
+        "ne": "Güvenliğin üç hedefi vardır; her önlem bunlardan birini korur. **Gizlilik:** veriyi yalnız yetkili görür (şifreleme, yetki). **Bütünlük:** veri izinsiz değişmez (imza, işlem kaydı, parametreli sorgu). **Erişilebilirlik:** sistem gerektiğinde çalışır (yedek, hız sınırı, DDoS koruması).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Gizlilik",
+            "maddeler": [
+              "kim görebilir",
+              "HTTPS, yetki, şifreli yedek"
+            ]
+          },
+          {
+            "baslik": "Bütünlük",
+            "maddeler": [
+              "kim değiştirebilir",
+              "denetim kaydı, CSRF koruması, imzalı paket"
+            ]
+          },
+          {
+            "baslik": "Erişilebilirlik",
+            "maddeler": [
+              "ayakta mı",
+              "yedek, izleme, hız sınırı"
+            ]
+          }
+        ]
+      },
+      "unite": "guvenlik",
+      "bolum": "Sıfırdan: güvenlikte düşünme biçimi",
+      "anahtar": [
+        "gizlilik görmek",
+        "bütünlük değiştirmek",
+        "erişilebilirlik ayakta"
+      ],
+      "ipuclari": [
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Güvenliğin üç hedefi vardır; her önlem…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Gizlilik, bütünlük, erişilebilirlik (CIA)"
+        }
+      ]
+    },
+    {
+      "id": "kq-guvenlik-02",
+      "tur": "yaz",
+      "soru": "Tehdit modeli: kimden, neyi koruyorum?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her şeyi her saldırgana karşı korumak mümkün değildir. Tehdit modeli dört soruyla önceliği belirler; böylece emek en olası ve en zararlı riske gider.",
+      "ozet": {
+        "konu": "Tehdit modeli: kimden, neyi koruyorum?",
+        "arka": "**Ne işe yarar:** Her şeyi her saldırgana karşı korumak mümkün değildir. Tehdit modeli dört soruyla önceliği belirler; böylece emek en olası ve en zararlı riske gider.",
+        "nerede": "",
+        "ne": "Her şeyi her saldırgana karşı korumak mümkün değildir. Tehdit modeli dört soruyla önceliği belirler; böylece emek en olası ve en zararlı riske gider.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Neyi koruyorum (kişisel veri, anahtarlar, hizmetin ayakta kalması)",
+          "Kimden (meraklı ziyaretçi, otomatik bot, kötü niyetli çalışan)",
+          "Nasıl gelebilir (form, yükleme, API, çalınan parola, bağımlılık)",
+          "Ne yapıyorum (önlem, izleme, kurtarma planı)"
+        ]
+      },
+      "unite": "guvenlik",
+      "bolum": "Sıfırdan: güvenlikte düşünme biçimi",
+      "anahtar": [
+        "neyi",
+        "kimden",
+        "nasıl",
+        "ne yapıyorum"
+      ],
+      "ipuclari": [
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Her şeyi her saldırgana karşı korumak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Tehdit modeli: kimden, neyi koruyorum?"
+        }
+      ]
+    },
+    {
+      "id": "kq-guvenlik-02s",
+      "tur": "senaryo",
+      "soru": "Ziyaretçi demosu herkese açık ve her gece sıfırlanıyor. En olası tehdit nedir?",
+      "cevap": "Gerçek kişisel verinin demoya girilmesi ve otomatik botların formları doldurması; önlem: demoda gerçek veri uyarısı, hız sınırı, gece sıfırlama.",
+      "unite": "guvenlik",
+      "bolum": "Sıfırdan: güvenlikte düşünme biçimi",
+      "anahtar": [
+        "neyi",
+        "kimden",
+        "nasıl",
+        "ne yapıyorum"
+      ],
+      "ipuclari": [
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Her şeyi her saldırgana karşı korumak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Tehdit modeli: kimden, neyi koruyorum?"
+        }
+      ]
+    },
+    {
+      "id": "kq-guvenlik-03",
+      "tur": "yaz",
+      "soru": "Derinlemesine savunma ve en az yetki: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tek bir önleme güvenilmez; her katman bir öncekinin kaçırdığını yakalar. En az yetki ilkesi: her kullanıcı, servis ve anahtar yalnız işinin gerektirdiği kadar yetki alır; ele geçirilirse zarar sınırlı kalır.",
+      "ozet": {
+        "konu": "Derinlemesine savunma ve en az yetki",
+        "arka": "**Ne işe yarar:** Tek bir önleme güvenilmez; her katman bir öncekinin kaçırdığını yakalar. En az yetki ilkesi: her kullanıcı, servis ve anahtar yalnız işinin gerektirdiği kadar yetki alır; ele geçirilirse zarar sınırlı kalır.",
+        "nerede": "",
+        "ne": "Tek bir önleme güvenilmez; her katman bir öncekinin kaçırdığını yakalar. En az yetki ilkesi: her kullanıcı, servis ve anahtar yalnız işinin gerektirdiği kadar yetki alır; ele geçirilirse zarar sınırlı kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Bir isteğin geçtiği katmanlar",
+          "alt": [
+            {
+              "ad": "Cloudflare: DDoS, WAF, bot, hız sınırı",
+              "alt": []
+            },
+            {
+              "ad": "Sunucu güvenlik duvarı: yalnız 22, 80, 443 ve yalnız Cloudflare'den",
+              "alt": []
+            },
+            {
+              "ad": "Ters vekil: güvenlik başlıkları, gövde sınırı",
+              "alt": []
+            },
+            {
+              "ad": "Uygulama: oturum, yetki, girdi doğrulama, parametreli sorgu",
+              "alt": []
+            },
+            {
+              "ad": "Veritabanı: proje başına ayrı veritabanı ve kullanıcı",
+              "alt": []
+            },
+            {
+              "ad": "Yedek: şifreli ve sunucu dışında",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "guvenlik",
+      "bolum": "Sıfırdan: güvenlikte düşünme biçimi",
+      "anahtar": [
+        "katman katman",
+        "tek önleme güvenme",
+        "en az yetki",
+        "zarar sınırlı"
+      ],
+      "ipuclari": [
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Tek bir önleme güvenilmez; her katman…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Derinlemesine savunma ve en az yetki"
+        }
+      ]
+    },
+    {
+      "id": "kq-guvenlik-04",
+      "tur": "yaz",
+      "soru": "En sık saldırı türleri (OWASP Top 10'un özü): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "OWASP, web uygulamalarındaki en yaygın açıkların listesini yayımlar. Ezberlemek yerine her birinin karşı önlemini bilmek yeter.",
+      "ozet": {
+        "konu": "En sık saldırı türleri (OWASP Top 10'un özü)",
+        "arka": "**Ne işe yarar:** OWASP, web uygulamalarındaki en yaygın açıkların listesini yayımlar. Ezberlemek yerine her birinin karşı önlemini bilmek yeter.",
+        "nerede": "",
+        "ne": "OWASP, web uygulamalarındaki en yaygın açıkların listesini yayımlar. Ezberlemek yerine her birinin karşı önlemini bilmek yeter.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Erişim denetimi hatası",
+            "maddeler": [
+              "başkasının kaydını açmak",
+              "her istekte sahiplik denetimi"
+            ]
+          },
+          {
+            "baslik": "Enjeksiyon (SQL, komut)",
+            "maddeler": [
+              "girdinin kod gibi çalışması",
+              "parametreli sorgu, kaçışlama"
+            ]
+          },
+          {
+            "baslik": "XSS",
+            "maddeler": [
+              "sayfaya başkasının betiği girmesi",
+              "çıktıda kaçışlama, CSP"
+            ]
+          },
+          {
+            "baslik": "Zayıf kimlik doğrulama ve yanlış ayar",
+            "maddeler": [
+              "varsayılan parola, açık hata ayrıntısı, güncel olmayan bağımlılık",
+              "sertleştirme, Dependabot"
+            ]
+          }
+        ]
+      },
+      "unite": "guvenlik",
+      "bolum": "Sıfırdan: güvenlikte düşünme biçimi",
+      "anahtar": [
+        "OWASP",
+        "erişim denetimi",
+        "enjeksiyon",
+        "XSS",
+        "yanlış ayar"
+      ],
+      "ipuclari": [
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "Güvenlik › Sıfırdan: güvenlikte düşünme biçimi",
+        "OWASP, web uygulamalarındaki en yaygın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### En sık saldırı türleri (OWASP Top 10'un özü)"
+        }
+      ]
+    },
+    {
+      "id": "kq-guvenlik-05",
+      "tur": "yaz",
       "soru": "İçerik güvenlik politikası (CSP): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tarayıcıya sayfanın hangi adreslerden betik, stil, bağlantı yükleyebileceğini söyler. `default-src 'self'` yalnız kendi adresine izin verir; `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` ek kapılar. Senin projelerinde: İvme'de CSP yalnız kendi adresine izin veriyor; vitrinde ölçüm servisi (`olcum.ysfdurak.com`) için tek istisna `script-src` ve `connect-src`'ye ekleniyor. Dikkat: CSP XSS'i önlemez ama olursa verinin dışarı gönderilmesini engeller; asıl önlem kaçışlamadır.",
       "ozet": {
@@ -99,7 +380,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-01s",
+      "id": "kq-guvenlik-05s",
       "tur": "senaryo",
       "soru": "Yeni bir grafik kütüphanesini CDN'den ekledin, sayfa boş geliyor ve konsolda \"Refused to load the script\" var. Neden, ne yaparsın?",
       "cevap": "CSP yalnız kendi adresine izin veriyor. Kural gereği dış CDN kullanılmaz: kütüphaneyi depoya (`vendor/`) koyup kendi adresinden yüklersin.",
@@ -124,7 +405,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-02",
+      "id": "kq-guvenlik-06",
       "tur": "yaz",
       "soru": "Güvenlik başlıkları (HSTS ve diğerleri): ne işe yarar, ne zaman kullanılır?",
       "cevap": "`Strict-Transport-Security` tarayıcıyı hep HTTPS'e zorlar; `X-Content-Type-Options: nosniff` dosya türü tahminini kapatır; `X-Frame-Options: DENY` sayfanın başka sitede çerçeve içinde açılmasını engeller; `Referrer-Policy` ve `Permissions-Policy` (kamera, mikrofon, konum kapalı) sızıntıyı azaltır. Senin projelerinde: Cloudflare Worker cevapları başlıkları kodda alır, çünkü `_headers` yalnız statik dosyalara uygulanır. İvme'de bu iş `worker/index.ts`'te.",
@@ -166,7 +447,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-03",
+      "id": "kq-guvenlik-07",
       "tur": "yaz",
       "soru": "Kaçışlama ve XSS: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcının yazdığı `<script>` gibi metin HTML olarak değil düz metin olarak gösterilir. Ham metin `innerHTML`'e girmez; özniteliğe giden her değer (kimlikler dahil) de kaçışlanır. Senin projelerinde: Emanet `web/app.js`'te her değer `kac()` ile kaçışlanıyor, satır içi betik yok. Ünite Atölyesi'nde `esc()`.",
@@ -208,7 +489,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-04",
+      "id": "kq-guvenlik-08",
       "tur": "yaz",
       "soru": "CSV enjeksiyonu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`=`, `+`, `-`, `@` ile başlayan hücre Excel'de formül olarak çalışabilir. Bu karakterle başlayan metnin önüne `'` eklenir; sayılar olduğu gibi kalır. Senin projelerinde: İvme'de eski önerileri içe aktarma ve dışa aktarma `csvSafe` kullanıyor.",
@@ -249,7 +530,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-05",
+      "id": "kq-guvenlik-09",
       "tur": "yaz",
       "soru": "Dosya yükleme ve zip bombası: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Boyut sınırı dosya okunmadan önce uygulanır; zip açılırken açılmış boyut ve parça sayısı sayılarak sınırlanır, beyana güvenilmez. 200 KB'lık dosya 200 MB'a açılabilir. Senin projelerinde: Measure Sieve PBIX ve PBIP'i tarayıcıda açtığı için bu kural orada geçerli.",
@@ -290,7 +571,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-06",
+      "id": "kq-guvenlik-10",
       "tur": "yaz",
       "soru": "Oturum çerezi: HttpOnly, Secure, SameSite: ne işe yarar, ne zaman kullanılır?",
       "cevap": "HttpOnly betiklerin çerezi okumasını engeller (XSS olsa bile çerez çalınmaz). Secure yalnız HTTPS'te gönderir. SameSite başka siteden gelen isteğe çerezi eklemez (CSRF). Senin projelerinde: İvme'nin oturum çerezi HttpOnly + Secure + SameSite=Strict; oturum belirteci veritabanında özetle duruyor (`lib/server.ts`).",
@@ -332,7 +613,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-07",
+      "id": "kq-guvenlik-11",
       "tur": "yaz",
       "soru": "Origin denetimi ve CSRF: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Başka bir site, senin tarayıcındaki oturumla senin adına istek göndermeye çalışabilir (CSRF). Sunucu isteğin kendi adresinden gelip gelmediğine bakar. Senin projelerinde: İvme komut ucunun ilk satırlarından biri `sameOrigin(req)`; tutmazsa 403. MCP ucunda da yabancı Origin reddediliyor.",
@@ -381,7 +662,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-08",
+      "id": "kq-guvenlik-12",
       "tur": "yaz",
       "soru": "Hız sınırı ve gövde sınırı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Giriş denemesine ve API'ye dakika başına sınır (429), istek gövdesine boyut sınırı (413), çok yanlış denemede hesap kilidi. Kaba kuvvet ve kaynak tüketimine karşı. Senin projelerinde: Emanet MCP uygulamasında gövde sınırı 256 KB (`max_request_body_size`). İvme vitrininde günde 600 alan ve IP başına saatte 20 alan sınırı.",
@@ -423,7 +704,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-09",
+      "id": "kq-guvenlik-13",
       "tur": "yaz",
       "soru": "Gerçek istemci IP'si: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Arkada Cloudflare ve Caddy olduğu için uygulama istemcinin IP'sini başlıktan okur. Başlık herkes tarafından yazılabilir; yalnız güvenilen vekilden geldiyse kabul edilir. Senin projelerinde: Emanet `emanet/gercek_ip.py` (Python servis şablonundan); uvicorn `proxy_headers=False`, başlığı uvicorn değil uygulama yorumluyor.",
@@ -465,7 +746,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-09s",
+      "id": "kq-guvenlik-13s",
       "tur": "senaryo",
       "soru": "Hız sınırın hiç tetiklenmiyor; saldırgan her istekte farklı `X-Forwarded-For` gönderiyor. Neden işe yarıyor, çözüm?",
       "cevap": "Uygulama başlığa kaynağına bakmadan güveniyor. Başlığı yalnız Caddy'den ya da Cloudflare IP aralıklarından gelen istekte kabul et (gercek_ip mantığı).",
@@ -490,7 +771,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-10",
+      "id": "kq-guvenlik-14",
       "tur": "yaz",
       "soru": "Parametreli SQL ve dosya yolu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcı verisi sorgu metnine yapıştırılmaz, parametre olarak verilir (`WHERE id = ?`). Kullanıcıdan gelen dosya yolu normalize edilip izinli kök içinde mi diye bakılır. Senin projelerinde: Measure Sieve MCP sunucusu izinli klasör dışını reddediyor (\"outside allowed folders\").",
@@ -532,7 +813,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-11",
+      "id": "kq-guvenlik-15",
       "tur": "yaz",
       "soru": "Gizli değerler ve anahtar özetleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Anahtar ve parola depoya girmez. Veritabanında anahtarın kendisi değil SHA-256 özeti tutulur; karşılaştırma `hmac.compare_digest` gibi sabit sürede yapılır (zamanlama saldırısı). Senin projelerinde: Kurum kurulumunda ilk yönetici parolası gizli değerden gelir; tanımsızsa uygulama açılmaz. Herkesçe bilinen parola yalnız demoda.",
@@ -574,7 +855,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-12",
+      "id": "kq-guvenlik-16",
       "tur": "yaz",
       "soru": "GitHub Actions güvenliği: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her iş akışında üst düzey `permissions:` (çoğunlukla `contents: read`); `pull_request_target` yok; kullanıcı metni `run:` içine doğrudan yazılmaz, `env:` ile verilir. Senin projelerinde: Tüm depolarda bu kural var ve haftalık tarama denetliyor.",
@@ -643,7 +924,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-13",
+      "id": "kq-guvenlik-17",
       "tur": "yaz",
       "soru": "Ziyaretçi demosu ve kişisel veri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her ziyaretçiye çerezle ayrı alan, günlük ve IP başına sınır, gece temizliği; ortak tablolar salt okunur. Gizlilik sayfası ne toplandığını ve ne zaman silindiğini söyler (KVKK). Senin projelerinde: İvme vitrini her ziyaretçiye `v:<uuid>` alanı açıyor; Emanet'in demo verisi her gece sıfırlanıyor.",
@@ -684,7 +965,7 @@
       ]
     },
     {
-      "id": "kq-guvenlik-14",
+      "id": "kq-guvenlik-18",
       "tur": "yaz",
       "soru": "Haftalık güvenlik taraması: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`depolar.txt`'deki her depoyu kurallarla tarar (CSP, başlıklar, iş akışı izinleri, pip özetleri, Python tehlikeli kalıpları, npm audit). Çıkış 0 temiz, 1 bulgu, 2 tamamlanamadı; bulgu varsa \"guvenlik\" issue'su açılır. Senin projelerinde: Yeni proje ilk gönderimden önce taramadan temiz çıkmalı ve `depolar.txt`'ye eklenmeli. Dikkat: Tarama `git ls-files` okur: dosyalar en az `git add` edilmemişse boş depo \"temiz\" görünür.",
@@ -727,6 +1008,283 @@
     },
     {
       "id": "kq-testler-01",
+      "tur": "yaz",
+      "soru": "Test neden yazılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Test, \"bu kod şu girdide şu sonucu vermeli\" cümlesinin çalıştırılabilir hâlidir. Bugün elle denediğin şeyi yarın kimse elle denemez; test her değişiklikte otomatik dener. Asıl değeri yeni özellik eklerken eski özelliğin bozulmadığını (gerileme, regression) yakalamasıdır.",
+      "ozet": {
+        "konu": "Test neden yazılır?",
+        "arka": "**Ne işe yarar:** Test, \"bu kod şu girdide şu sonucu vermeli\" cümlesinin çalıştırılabilir hâlidir. Bugün elle denediğin şeyi yarın kimse elle denemez; test her değişiklikte otomatik dener. Asıl değeri yeni özellik eklerken eski özelliğin bozulmadığını (gerileme, regression) yakalamasıdır.",
+        "nerede": "",
+        "ne": "Test, \"bu kod şu girdide şu sonucu vermeli\" cümlesinin çalıştırılabilir hâlidir. Bugün elle denediğin şeyi yarın kimse elle denemez; test her değişiklikte otomatik dener. Asıl değeri yeni özellik eklerken eski özelliğin bozulmadığını (gerileme, regression) yakalamasıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Kodu değiştir",
+          "testleri çalıştır",
+          "hepsi yeşilse güvenle birleştir",
+          "biri kırmızıysa ya kod bozuldu ya beklenti değişti",
+          "nedeni bul, düzelt",
+          "tekrar çalıştır"
+        ]
+      },
+      "unite": "testler",
+      "bolum": "Sıfırdan: test ne işe yarar?",
+      "anahtar": [
+        "çalıştırılabilir beklenti",
+        "gerileme yakalar",
+        "yeşil kırmızı"
+      ],
+      "ipuclari": [
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Test, \"bu kod şu girdide şu sonucu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Test neden yazılır?"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-02",
+      "tur": "yaz",
+      "soru": "Bir testin üç adımı: hazırla, yap, doğrula: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İyi bir test tek bir davranışı sınar ve üç bölümden oluşur (Arrange, Act, Assert). Dikkat: Test adı ne beklendiğini söylemeli (\"test_1\" değil). Test başka testin bıraktığı veriye dayanmamalı; her biri kendi verisini hazırlar.",
+      "ozet": {
+        "konu": "Bir testin üç adımı: hazırla, yap, doğrula",
+        "arka": "**Ne işe yarar:** İyi bir test tek bir davranışı sınar ve üç bölümden oluşur (Arrange, Act, Assert).\n\n**Nasıl:** ```python\ndef test_izinli_kisi_atanmaz():\n    # Hazırla: izinli bir uzman ve bir çağrı\n    kisi = Kisi(ad=\"A\", izinde=True)\n    cagri = Cagri(konu=\"WMS\")\n    # Yap\n    sonuc = ata(cagri, [kisi])\n    # Doğrula\n    assert sonuc is None\n```\n\n**Dikkat:** Test adı ne beklendiğini söylemeli (\"test_1\" değil). Test başka testin bıraktığı veriye dayanmamalı; her biri kendi verisini hazırlar.",
+        "nerede": "",
+        "ne": "İyi bir test tek bir davranışı sınar ve üç bölümden oluşur (Arrange, Act, Assert).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```python\ndef test_izinli_kisi_atanmaz():\n    # Hazırla: izinli bir uzman ve bir çağrı\n    kisi = Kisi(ad=\"A\", izinde=True)\n    cagri = Cagri(konu=\"WMS\")\n    # Yap\n    sonuc = ata(cagri, [kisi])\n    # Doğrula\n    assert sonuc is None\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Test adı ne beklendiğini söylemeli (\"test_1\" değil). Test başka testin bıraktığı veriye dayanmamalı; her biri kendi verisini hazırlar."
+      },
+      "unite": "testler",
+      "bolum": "Sıfırdan: test ne işe yarar?",
+      "anahtar": [
+        "hazırla yap doğrula",
+        "tek davranış",
+        "anlamlı ad",
+        "bağımsız test"
+      ],
+      "ipuclari": [
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "İyi bir test tek bir davranışı sınar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Bir testin üç adımı: hazırla, yap, doğrula"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-02n",
+      "tur": "yaz",
+      "soru": "Bir testin üç adımı: hazırla, yap, doğrula: adım adım nasıl yaparsın?",
+      "cevap": "```python\ndef test_izinli_kisi_atanmaz():\n    # Hazırla: izinli bir uzman ve bir çağrı\n    kisi = Kisi(ad=\"A\", izinde=True)\n    cagri = Cagri(konu=\"WMS\")\n    # Yap\n    sonuc = ata(cagri, [kisi])\n    # Doğrula\n    assert sonuc is None\n```",
+      "unite": "testler",
+      "bolum": "Sıfırdan: test ne işe yarar?",
+      "anahtar": [
+        "hazırla yap doğrula",
+        "tek davranış",
+        "anlamlı ad",
+        "bağımsız test"
+      ],
+      "ipuclari": [
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "İyi bir test tek bir davranışı sınar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Bir testin üç adımı: hazırla, yap, doğrula"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-03",
+      "tur": "yaz",
+      "soru": "Test türleri bir bakışta: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her test türü farklı bir soruyu cevaplar; biri ötekinin yerini tutmaz.",
+      "ozet": {
+        "konu": "Test türleri bir bakışta",
+        "arka": "**Ne işe yarar:** Her test türü farklı bir soruyu cevaplar; biri ötekinin yerini tutmaz.",
+        "nerede": "",
+        "ne": "Her test türü farklı bir soruyu cevaplar; biri ötekinin yerini tutmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Birim",
+            "maddeler": [
+              "tek fonksiyon doğru mu",
+              "milisaniye",
+              "çok sayıda"
+            ]
+          },
+          {
+            "baslik": "Bütünleşme ve uçtan uca",
+            "maddeler": [
+              "parçalar birlikte, tarayıcıda gerçek akış",
+              "yavaş",
+              "az sayıda"
+            ]
+          },
+          {
+            "baslik": "Yük",
+            "maddeler": [
+              "1000 kişi aynı anda gelince ne olur",
+              "ayrı ortamda",
+              "zamanlanmış"
+            ]
+          },
+          {
+            "baslik": "Kullanıcı gözüyle",
+            "maddeler": [
+              "ekran anlaşılır mı, iş gerçekçi mi",
+              "insan bakışı",
+              "yeni ekranda"
+            ]
+          }
+        ]
+      },
+      "unite": "testler",
+      "bolum": "Sıfırdan: test ne işe yarar?",
+      "anahtar": [
+        "birim hızlı",
+        "uçtan uca gerçek akış",
+        "yük kapasite",
+        "kullanıcı gözü"
+      ],
+      "ipuclari": [
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Her test türü farklı bir soruyu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Test türleri bir bakışta"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-04",
+      "tur": "yaz",
+      "soru": "İyi test kötü test: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her zaman yeşil olan test hiçbir şey sınamıyordur; ara sıra kırmızı olan test (kararsız, flaky) güveni öldürür.",
+      "ozet": {
+        "konu": "İyi test kötü test",
+        "arka": "**Ne işe yarar:** Her zaman yeşil olan test hiçbir şey sınamıyordur; ara sıra kırmızı olan test (kararsız, flaky) güveni öldürür.",
+        "nerede": "",
+        "ne": "Her zaman yeşil olan test hiçbir şey sınamıyordur; ara sıra kırmızı olan test (kararsız, flaky) güveni öldürür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "İyi test",
+            "maddeler": [
+              "davranışı sınar",
+              "her seferinde aynı sonuç",
+              "kırılınca nedenini söyler"
+            ]
+          },
+          {
+            "baslik": "Kötü test",
+            "maddeler": [
+              "kodun iç yapısına bağlı",
+              "saat, ağ ya da sıraya bağlı",
+              "hata mesajı belirsiz"
+            ]
+          }
+        ]
+      },
+      "unite": "testler",
+      "bolum": "Sıfırdan: test ne işe yarar?",
+      "anahtar": [
+        "davranışı sına",
+        "kararsız test",
+        "sabit tarih",
+        "net hata mesajı"
+      ],
+      "ipuclari": [
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Her zaman yeşil olan test hiçbir şey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### İyi test kötü test"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-04s",
+      "tur": "senaryo",
+      "soru": "Bir test gece yarısı çalışınca kırılıyor, gündüz geçiyor. Neden olabilir?",
+      "cevap": "Test \"bugün\" tarihine bağlı (gün değişimi, saat dilimi). Tarihi test içinde sabit ver.",
+      "unite": "testler",
+      "bolum": "Sıfırdan: test ne işe yarar?",
+      "anahtar": [
+        "davranışı sına",
+        "kararsız test",
+        "sabit tarih",
+        "net hata mesajı"
+      ],
+      "ipuclari": [
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Testler › Sıfırdan: test ne işe yarar?",
+        "Her zaman yeşil olan test hiçbir şey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### İyi test kötü test"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-05",
       "tur": "yaz",
       "soru": "Birim testi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Küçük bir parçayı (bir işlevi) bilinen girdilerle çalıştırıp beklenen sonucu karşılaştırır. Hata kodu değişikliğinden hemen sonra yakalanır. Senin projelerinde: Measure Sieve'de `tests/explain.test.mjs` 20 ölçülük doğruluk setiyle DAX açıklayıcısını sınar. İvme'de `tests/anonimlik.test.ts` anonim önerenin adının hiçbir yerde görünmediğini denetler.",
@@ -789,7 +1347,7 @@
       ]
     },
     {
-      "id": "kq-testler-02",
+      "id": "kq-testler-06",
       "tur": "yaz",
       "soru": "CI: her PR'da testler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her gönderimde testler GitHub'ın makinesinde temiz ortamda koşar; kırmızıysa birleştirme yapılmaz. Senin projelerinde: İvme'nin test iş akışı: `pnpm install --frozen-lockfile`, `./scripts/test.sh`, soru bankası kaynak denetimi, Docker imajı ve duman testi.",
@@ -831,7 +1389,7 @@
       ]
     },
     {
-      "id": "kq-testler-02s",
+      "id": "kq-testler-06s",
       "tur": "senaryo",
       "soru": "Testler bilgisayarında geçiyor ama CI'da düşüyor. İlk neye bakarsın?",
       "cevap": "İki ortamın farkına: kilit dosyası güncel mi (frozen-lockfile), ortam değişkeni ve sürümler (Node, Python) aynı mı, test bir yerel dosyaya mı dayanıyor. CI'ın günlüğünde ilk kırmızı satırı oku.",
@@ -856,7 +1414,7 @@
       ]
     },
     {
-      "id": "kq-testler-03",
+      "id": "kq-testler-07",
       "tur": "yaz",
       "soru": "Duman testi (smoke test): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her ayrıntıyı değil, \"açılıyor mu, ana yol çalışıyor mu\" sorusunu sınar. Kurulum paketi için: imaj kurulur, kap açılır, sağlık ucu ve ilk açılış denetlenir. Senin projelerinde: İvme'nin kurum ilk açılışı testi: yalnız yönetici var; öneri, kişi, bölüm, destek birimi ve atama yok; ilk öneri 0001 numarasını alıyor.",
@@ -897,7 +1455,7 @@
       ]
     },
     {
-      "id": "kq-testler-04",
+      "id": "kq-testler-08",
       "tur": "yaz",
       "soru": "Doğruluk ölçümü (model başarısı): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Öğrenen bir modelin ne kadar doğru tahmin ettiğini ölçer. Zaman bazlı değerlendirme: model yalnız bugünden önceki çağrılarla eğitilir, sonrakiler üzerinde sınanır; geleceği görerek kendini kandırmaz. Senin projelerinde: Emanet'in konu ve kişi önerisi başarı oranları üç farklı tarihte yeniden ölçüldü ve aynı çıktı; belgeler bu ölçülen değerlerle güncellendi.",
@@ -938,7 +1496,7 @@
       ]
     },
     {
-      "id": "kq-testler-05",
+      "id": "kq-testler-09",
       "tur": "yaz",
       "soru": "Playwright: tarayıcıyı programla gezmek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gerçek bir tarayıcıyı (Chromium) açıp tıklar, yazar, ekran görüntüsü alır. Kullanıcı gibi gezen testler ve otomatik denetimler için. Senin projelerinde: Zehir gezgini tarayıcı kaydındaki her metne betikli değer koyup uygulamayı gezer; \"tetiklenen yok\" çıkmalı. Yük testinin ilk katmanı da Playwright'la gerçek tarayıcıları rol senaryolarıyla gezdiriyor.",
@@ -980,7 +1538,7 @@
       ]
     },
     {
-      "id": "kq-testler-06",
+      "id": "kq-testler-10",
       "tur": "yaz",
       "soru": "Yük testi: 1000 gerçekçi kullanıcı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir. Senin projelerinde: Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
@@ -1031,7 +1589,7 @@
       ]
     },
     {
-      "id": "kq-testler-06s",
+      "id": "kq-testler-10s",
       "tur": "senaryo",
       "soru": "Yük testinde tek başına hedef sorunsuz, komşu kipinde yanıt süreleri iki katına çıkıyor. Ne anlama gelir?",
       "cevap": "Proje kendi başına yetiyor ama ortak sunucuda kaynak paylaşımı (işlemci, ortak PostgreSQL) darboğaz. Hangi kabın tepeye vurduğuna bak: bellek sınırı mı, veritabanı bağlantısı mı, işlemci mi.",
@@ -1056,7 +1614,7 @@
       ]
     },
     {
-      "id": "kq-testler-07",
+      "id": "kq-testler-11",
       "tur": "yaz",
       "soru": "İstemci performansı (Lighthouse): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sayfanın kullanıcının tarayıcısında ne kadar hızlı açıldığını ölçer (yüklenme, etkileşime hazır olma, kayma). Site başına 3 ölçüm alınır. Senin projelerinde: Statik ve Worker sitelerinin yük testi budur; sunucu yükü olmayan sitede darboğaz kullanıcının tarayıcısıdır. Yeni her site `siteler.json`'a eklenir.",
@@ -1097,7 +1655,7 @@
       ]
     },
     {
-      "id": "kq-testler-08",
+      "id": "kq-testler-12",
       "tur": "yaz",
       "soru": "Sağlık kontrolü ve kesinti izleme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Canlı adresleri yoklar; düşen proje olursa haber verir. Test değil, canlı ortamın nöbetçisi. Senin projelerinde: `scripts/saglik-kontrolu.mjs` çalışıyor; Cloudflare derleme bildirimi de kırmızı derlemede `derleme` issue'su açıyor.",
@@ -1138,7 +1696,7 @@
       ]
     },
     {
-      "id": "kq-testler-09",
+      "id": "kq-testler-13",
       "tur": "yaz",
       "soru": "Kaynak denetimi (soru bankaları): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hâkimiyet sorularındaki her kaynak alıntısının belirtilen dosyada aynen geçip geçmediğine bakar. Kod ya da belge değişip soru eskirse CI kırmızıya döner. Senin projelerinde: Projeler kitabındaki her soru, kart ve dosya eşleştirmesi bu denetimden geçiyor.",
@@ -1179,7 +1737,7 @@
       ]
     },
     {
-      "id": "kq-testler-10",
+      "id": "kq-testler-14",
       "tur": "yaz",
       "soru": "Örneklem testi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her değişiklikte baştan sona tüm senaryoları tekrarlamak yerine riskli noktalardan seçilmiş kısa bir örneklem denenir; otomatik testler geri kalanı korur. Senin projelerinde: İvme rehberinde ilk örneklem testi 27/27 geçti; Measure Sieve rehberinde sürüm tablosu (`npm test` 35/35) aynı mantıkla tutuluyor.",
@@ -1220,7 +1778,7 @@
       ]
     },
     {
-      "id": "kq-testler-11",
+      "id": "kq-testler-15",
       "tur": "yaz",
       "soru": "Windows bilgisayarda yapılan testler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucuda yapılamayan testler: Power BI Desktop'a bağlanmak, Excel makroları, SQL Server, masaüstü uygulamaları. Uzun süren test zamanlanmış görev olarak kurulur, sonunda rapor açılır. Senin projelerinde: Measure Sieve'in Desktop testi oturum açılışından 2 dakika sonra bir kez çalışıp kendini siliyor; Kesit SQL paketi yerel SQL Server 2019'da kurulup kontrol toplamları doğrulandı; Türkçe Excel işlev adları Office dil paketiyle sınandı. Dikkat: Kurum bilgisayarında yapılacak testte gerçek veri kullanılmaz; sentetik veriyle denenir, sonuç kaydı tutulur.",
@@ -1271,7 +1829,7 @@
       ]
     },
     {
-      "id": "kq-testler-11n",
+      "id": "kq-testler-15n",
       "tur": "yaz",
       "soru": "Windows bilgisayarda yapılan testler: adım adım nasıl yaparsın?",
       "cevap": "```powershell\npowershell -ExecutionPolicy Bypass -File tools\\desktop-e2e-kur.ps1 -Simdi     # Measure Sieve Desktop testi\n```",
@@ -1297,7 +1855,7 @@
       ]
     },
     {
-      "id": "kq-testler-12",
+      "id": "kq-testler-16",
       "tur": "yaz",
       "soru": "Kullanıcı gibi deneyen ajan: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir yapay zekâ ajanı uygulamayı farklı kişiliklerle (aceleci, dikkatsiz, kötü niyetli) gerçek bir kullanıcı gibi kullanır, uç durumları dener ve bulguları seviyesiyle yazar. Yük altında koşarsa \"çok kullanıcı varken bozulan şeyleri\" bulur. Dikkat: Tek gece görülen ve yük kaynaklı olabilecek bulgu yeniden üretilmeden gerçek sayılmaz; iki gece üst üste görülürse gerçek.",
@@ -1339,7 +1897,7 @@
       ]
     },
     {
-      "id": "kq-testler-13",
+      "id": "kq-testler-17",
       "tur": "yaz",
       "soru": "Test piramidi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tabanda çok sayıda hızlı birim testi, ortada daha az entegrasyon testi, tepede az sayıda yavaş uçtan uca (tarayıcı) test. Ters piramit (her şeyi tarayıcıyla test etmek) yavaş ve kırılgandır.",
@@ -1382,6 +1940,228 @@
     {
       "id": "kq-tasarim-urun-01",
       "tur": "yaz",
+      "soru": "Ürün yönetimi ne yapar?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ürün yönetimi \"ne yapılsın ve neden\" sorusunun sahibidir; mühendislik \"nasıl\", tasarım \"kullanıcı nasıl deneyimlesin\" sorusunun. Ürünün başarısı kod kalitesiyle değil, kullanıcının sorununu çözüp çözmediğiyle ölçülür.",
+      "ozet": {
+        "konu": "Ürün yönetimi ne yapar?",
+        "arka": "**Ne işe yarar:** Ürün yönetimi \"ne yapılsın ve neden\" sorusunun sahibidir; mühendislik \"nasıl\", tasarım \"kullanıcı nasıl deneyimlesin\" sorusunun. Ürünün başarısı kod kalitesiyle değil, kullanıcının sorununu çözüp çözmediğiyle ölçülür.",
+        "nerede": "",
+        "ne": "Ürün yönetimi \"ne yapılsın ve neden\" sorusunun sahibidir; mühendislik \"nasıl\", tasarım \"kullanıcı nasıl deneyimlesin\" sorusunun. Ürünün başarısı kod kalitesiyle değil, kullanıcının sorununu çözüp çözmediğiyle ölçülür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Sorunu anla (gözlem, görüşme, veri)",
+          "fikir ve seçenekler",
+          "en küçük denenebilir sürüm",
+          "kullanıcıyla dene",
+          "ölç",
+          "öğrendiğine göre devam et, değiştir ya da bırak"
+        ]
+      },
+      "unite": "tasarim-urun",
+      "bolum": "Sıfırdan: ürün, tasarım ve kullanıcı",
+      "anahtar": [
+        "ne ve neden",
+        "sorunu çözmek",
+        "dene ölç öğren"
+      ],
+      "ipuclari": [
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Ürün yönetimi \"ne yapılsın ve neden\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/tasarim-urun.md",
+          "alinti": "### Ürün yönetimi ne yapar?"
+        }
+      ]
+    },
+    {
+      "id": "kq-tasarim-urun-02",
+      "tur": "yaz",
+      "soru": "Kullanıcı deneyimi (UX) ve arayüz (UI): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Arayüz (UI) ekranda görünenlerdir: renk, düğme, yazı, yerleşim. Kullanıcı deneyimi (UX) işin baştan sona nasıl hissettirdiğidir: amacına kaç adımda ulaştı, takıldı mı, ne düşündü. Güzel bir arayüz kötü bir deneyimi kurtarmaz.",
+      "ozet": {
+        "konu": "Kullanıcı deneyimi (UX) ve arayüz (UI)",
+        "arka": "**Ne işe yarar:** Arayüz (UI) ekranda görünenlerdir: renk, düğme, yazı, yerleşim. Kullanıcı deneyimi (UX) işin baştan sona nasıl hissettirdiğidir: amacına kaç adımda ulaştı, takıldı mı, ne düşündü. Güzel bir arayüz kötü bir deneyimi kurtarmaz.",
+        "nerede": "",
+        "ne": "Arayüz (UI) ekranda görünenlerdir: renk, düğme, yazı, yerleşim. Kullanıcı deneyimi (UX) işin baştan sona nasıl hissettirdiğidir: amacına kaç adımda ulaştı, takıldı mı, ne düşündü. Güzel bir arayüz kötü bir deneyimi kurtarmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "UI",
+            "maddeler": [
+              "nasıl görünüyor",
+              "renk, tipografi, bileşen"
+            ]
+          },
+          {
+            "baslik": "UX",
+            "maddeler": [
+              "nasıl çalışıyor ve hissettiriyor",
+              "akış, adım sayısı, anlaşılırlık"
+            ]
+          },
+          {
+            "baslik": "Bilgi mimarisi",
+            "maddeler": [
+              "ne nerede",
+              "menü, gruplar, adlandırma"
+            ]
+          }
+        ]
+      },
+      "unite": "tasarim-urun",
+      "bolum": "Sıfırdan: ürün, tasarım ve kullanıcı",
+      "anahtar": [
+        "UI görünüş",
+        "UX deneyim",
+        "bilgi mimarisi"
+      ],
+      "ipuclari": [
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Arayüz (UI) ekranda görünenlerdir:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/tasarim-urun.md",
+          "alinti": "### Kullanıcı deneyimi (UX) ve arayüz (UI)"
+        }
+      ]
+    },
+    {
+      "id": "kq-tasarim-urun-03",
+      "tur": "yaz",
+      "soru": "Tasarımın temel ilkeleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dört ilke ekranların çoğunu düzeltir: **Yakınlık** (ilgili şeyler yakın), **Hizalama** (her öğe bir çizgiye oturur), **Tekrar** (aynı iş aynı görünür), **Karşıtlık** (önemli olan farklı görünür: büyük, kalın, renkli). Beyaz boşluk boşa harcanmış yer değildir; gruplamayı gösterir.",
+      "ozet": {
+        "konu": "Tasarımın temel ilkeleri",
+        "arka": "**Ne işe yarar:** Dört ilke ekranların çoğunu düzeltir: **Yakınlık** (ilgili şeyler yakın), **Hizalama** (her öğe bir çizgiye oturur), **Tekrar** (aynı iş aynı görünür), **Karşıtlık** (önemli olan farklı görünür: büyük, kalın, renkli). Beyaz boşluk boşa harcanmış yer değildir; gruplamayı gösterir.",
+        "nerede": "",
+        "ne": "Dört ilke ekranların çoğunu düzeltir: **Yakınlık** (ilgili şeyler yakın), **Hizalama** (her öğe bir çizgiye oturur), **Tekrar** (aynı iş aynı görünür), **Karşıtlık** (önemli olan farklı görünür: büyük, kalın, renkli). Beyaz boşluk boşa harcanmış yer değildir; gruplamayı gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Bir ekranın okunuş sırası",
+          "alt": [
+            {
+              "ad": "Başlık: bu sayfa ne",
+              "alt": []
+            },
+            {
+              "ad": "Ana eylem: tek, belirgin düğme",
+              "alt": []
+            },
+            {
+              "ad": "Ana bilgi: karar için gereken sayı ya da liste",
+              "alt": []
+            },
+            {
+              "ad": "İkincil eylemler: daha sönük",
+              "alt": []
+            },
+            {
+              "ad": "Ayrıntı: açılır bölümde",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "tasarim-urun",
+      "bolum": "Sıfırdan: ürün, tasarım ve kullanıcı",
+      "anahtar": [
+        "yakınlık",
+        "hizalama",
+        "tekrar",
+        "karşıtlık",
+        "beyaz boşluk"
+      ],
+      "ipuclari": [
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Dört ilke ekranların çoğunu düzeltir:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/tasarim-urun.md",
+          "alinti": "### Tasarımın temel ilkeleri"
+        }
+      ]
+    },
+    {
+      "id": "kq-tasarim-urun-04",
+      "tur": "yaz",
+      "soru": "Kullanıcıyı tanımak: görüşme ve gözlem: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kullanıcılar ne istediklerini her zaman söyleyemez; ne yaptıklarını gözlemlemek daha güvenilirdir. Görüşmede \"bu özelliği ister misiniz?\" yerine \"en son ne zaman bu sorunla karşılaştınız, ne yaptınız?\" diye sorulur; geçmişteki gerçek davranış gelecek tahmininden değerlidir. Dikkat: Beş kullanıcıyla yapılan küçük bir kullanılabilirlik denemesi sorunların büyük bölümünü ortaya çıkarır; kusursuz araştırmayı beklemek yerine erken ve sık denemek daha iyidir.",
+      "ozet": {
+        "konu": "Kullanıcıyı tanımak: görüşme ve gözlem",
+        "arka": "**Ne işe yarar:** Kullanıcılar ne istediklerini her zaman söyleyemez; ne yaptıklarını gözlemlemek daha güvenilirdir. Görüşmede \"bu özelliği ister misiniz?\" yerine \"en son ne zaman bu sorunla karşılaştınız, ne yaptınız?\" diye sorulur; geçmişteki gerçek davranış gelecek tahmininden değerlidir.\n\n**Dikkat:** Beş kullanıcıyla yapılan küçük bir kullanılabilirlik denemesi sorunların büyük bölümünü ortaya çıkarır; kusursuz araştırmayı beklemek yerine erken ve sık denemek daha iyidir.",
+        "nerede": "",
+        "ne": "Kullanıcılar ne istediklerini her zaman söyleyemez; ne yaptıklarını gözlemlemek daha güvenilirdir. Görüşmede \"bu özelliği ister misiniz?\" yerine \"en son ne zaman bu sorunla karşılaştınız, ne yaptınız?\" diye sorulur; geçmişteki gerçek davranış gelecek tahmininden değerlidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Beş kullanıcıyla yapılan küçük bir kullanılabilirlik denemesi sorunların büyük bölümünü ortaya çıkarır; kusursuz araştırmayı beklemek yerine erken ve sık denemek daha iyidir."
+      },
+      "unite": "tasarim-urun",
+      "bolum": "Sıfırdan: ürün, tasarım ve kullanıcı",
+      "anahtar": [
+        "gözlem söylemden güçlü",
+        "geçmiş davranışı sor",
+        "beş kullanıcı"
+      ],
+      "ipuclari": [
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Tasarım ve ürün › Sıfırdan: ürün, tasarım ve kullanıcı",
+        "Kullanıcılar ne istediklerini her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/tasarim-urun.md",
+          "alinti": "### Kullanıcıyı tanımak: görüşme ve gözlem"
+        }
+      ]
+    },
+    {
+      "id": "kq-tasarim-urun-05",
+      "tur": "yaz",
       "soru": "Ürün hangi sorunu çözüyor? (tek cümle): ne işe yarar, ne zaman kullanılır?",
       "cevap": "\"Kim, hangi durumda, neyi yapamıyor, bu ürün bunu nasıl değiştiriyor\" tek cümlede söylenemiyorsa ürün henüz net değildir. Senin projelerinde: Emanet: \"Bir işi tek kişi biliyorsa o kişi ayrılınca iş durur; Emanet bu bağımlılığı destek çağrılarından ölçüp eğitim planına çeviriyor.\"",
       "ozet": {
@@ -1422,7 +2202,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-01n",
+      "id": "kq-tasarim-urun-05n",
       "tur": "yaz",
       "soru": "Ürün hangi sorunu çözüyor? (tek cümle): adım adım nasıl yaparsın?",
       "cevap": "Kalıp: \"[Kullanıcı], [durum]da [sorun] yaşıyor; [ürün] bunu [nasıl] çözüyor, sonuç [ölçülebilir fark].\"",
@@ -1447,7 +2227,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-02",
+      "id": "kq-tasarim-urun-06",
       "tur": "yaz",
       "soru": "Ürünü farklılaştıran şey: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcının bugün ne yaptığına (Excel, e-posta, hazır ürün, hiçbir şey) göre neden bunu seçeceğinin cevabı. Farklılık çoğu zaman özellik sayısı değil: odak (tek işi çok iyi), veri gizliliği, kurulum kolaylığı, maliyet, yerel dil ve mevzuat, sahaya uyum. Senin projelerinde: Measure Sieve: dosya tarayıcıdan çıkmıyor ve kurulum yok (Measure Killer gibi araçlar kurulum ister); İvme: Türkçe süreç, KVKK'ya uygun anonimlik, kurumun kendi sunucusunda tek paket; Emanet: kişiye bağımlılığı verisiyle ölçmesi.",
@@ -1516,7 +2296,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-02s",
+      "id": "kq-tasarim-urun-06s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"Measure Killer zaten var, bunu neden yaptın?\" diyor.",
       "cevap": "Karşılaştırmayı kullanıcının kısıtı üzerinden kur: kurum bilgisayarına program kurulamıyor ve dosya dışarı çıkamıyorsa tarayıcıda yerel çalışan araç tek seçenek; ayrıca devir belgesi ve soyağacı gibi işler kapsamda. Rakibin güçlü yanını da kabul et.",
@@ -1542,7 +2322,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-03",
+      "id": "kq-tasarim-urun-07",
       "tur": "yaz",
       "soru": "En küçük işe yarar ürün (MVP) ve kapsam: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İlk sürümde ana sorunu çözen en küçük işlev seti; \"olsa güzel olur\"lar sonraya. Kapsam belgesinde \"yapmayacaklarımız\" listesi de yazılır.",
@@ -1583,7 +2363,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-04",
+      "id": "kq-tasarim-urun-08",
       "tur": "yaz",
       "soru": "Roller ve görevler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her rol için 3–5 gerçek görev ve hedef adım sayısı (ör. \"çağrı açmak en fazla 3 adım\"). Ekranlar görevlere göre kurulur, kod yapısına göre değil. Senin projelerinde: İnceleme rolleri: ilk kez gelen, günlük kullanıcı, yönetici, mülakatçı, erişilebilirlik, alan uzmanı.",
@@ -1624,7 +2404,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-05",
+      "id": "kq-tasarim-urun-09",
       "tur": "yaz",
       "soru": "Ölçüm: ürün kullanılıyor mu?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ziyaretçi hangi ekrana gitti, nerede bıraktı (huni), hangi işlemi yaptı. Karar sezgiyle değil veriyle; kişisel veri toplamadan (ekran ve işlem adları sabit). Senin projelerinde: `olcum.ysfdurak.com`; \"veri dışarı gitmez\" sözü veren projede ölçüm hiç yok, karar `kapsam.json`'da.",
@@ -1666,7 +2446,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-06",
+      "id": "kq-tasarim-urun-10",
       "tur": "yaz",
       "soru": "Görsel hiyerarşi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Göz önce en önemliye gitmeli: büyük başlık, tek belirgin ana düğme, ikincil işler sönük. Her şey kalınsa hiçbir şey kalın değildir.",
@@ -1714,7 +2494,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-06n",
+      "id": "kq-tasarim-urun-10n",
       "tur": "yaz",
       "soru": "Görsel hiyerarşi: adım adım nasıl yaparsın?",
       "cevap": "Ekranı bulanık görüntüle (ya da uzaktan bak): yine de ana eylem seçiliyorsa hiyerarşi doğru.",
@@ -1738,7 +2518,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-07",
+      "id": "kq-tasarim-urun-11",
       "tur": "yaz",
       "soru": "Tutarlılık ve tasarım sistemi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı iş her yerde aynı görünür: ana düğme hep aynı renk, tehlikeli işlem hep kırmızı ve onaylı. Tasarım sistemi bu kuralları bir yerde toplar; yeni ekran hızlanır, kullanıcı öğrendiğini tekrar kullanır. Senin projelerinde: ysfdurak.com projelerinde ortak görünüm; Ünite Atölyesi'nde her ünitenin kendi rengi ama aynı bileşenler.",
@@ -1779,7 +2559,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-08",
+      "id": "kq-tasarim-urun-12",
       "tur": "yaz",
       "soru": "Boş durum, yükleniyor, hata: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İlk açılışta liste boşsa \"henüz yok, şuradan ekle\" demeli; işlem sürerken yükleniyor göstermeli; hata olunca ne olduğunu ve ne yapılacağını kullanıcı diliyle söylemeli (\"Bağlantı koptu, kaydın bu cihazda duruyor\"). Senin projelerinde: İvme 1.0.2'de kurum kurulumu boş başladığı için Tanımlar'a 10 adımlık \"İlk kurulum\" listesi eklendi: boş ekran yönlendiren ekran oldu.",
@@ -1820,7 +2600,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-09",
+      "id": "kq-tasarim-urun-13",
       "tur": "yaz",
       "soru": "Kullanıcının dili, kodun dili: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ekranda kod terimi değil kullanıcının sözcüğü: \"partition\" değil \"veri kaynağı\", \"commit\" değil \"kaydet\". Menü kalemleri ürünün parça adıyla değil kullanıcının sorusuyla adlandırılır (\"Kim neyi biliyor?\").",
@@ -1861,7 +2641,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-10",
+      "id": "kq-tasarim-urun-14",
       "tur": "yaz",
       "soru": "Erişilebilirlik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Klavyeyle kullanılabilirlik, ekran okuyucu etiketleri, yeterli kontrast, yalnız renge dayanmayan bilgi (yeşil/kırmızının yanında ✓/✗), dokunma hedefi en az 44 px.",
@@ -1903,7 +2683,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-11",
+      "id": "kq-tasarim-urun-15",
       "tur": "yaz",
       "soru": "Mobil öncelik ve okunabilirlik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Telefonda tek sütun, kısa metin, başparmağın ulaştığı yerde ana düğme. Uzun açıklama açılır bölüme. Senin projelerinde: Her ekran 390 px'te ölçülüyor; ilk ekranda kaç eylem olduğu ve sayfa yüksekliği sayılıyor.",
@@ -1945,7 +2725,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-12",
+      "id": "kq-tasarim-urun-16",
       "tur": "yaz",
       "soru": "Gerçekçilik: sayının kaynağı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sahayı bilen biri \"bu iş gerçekte böyle yürümez\" demesin. Koddaki sabit sayıların kaynağı ya veridir ya kullanıcının girebileceği bir ayar; ikisi de değilse \"tahmini\" diye işaretlenir. Senin projelerinde: Emanet'te konu süreleri ayarlanabiliyor (`konu_suresi_ayarla`); depo çalışanının iş varken eğitime çekilemeyeceği kısıtı eğitim takvimine (kişi başı haftalık ve günlük sınır) yansıdı.",
@@ -1986,7 +2766,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-13",
+      "id": "kq-tasarim-urun-17",
       "tur": "yaz",
       "soru": "Rapor mu, süreç mi?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir özellik tek seferlik \"rapor\" gibi görünür ama gerçekte süreçtir (devir, eğitim, onay): aşamaları, sorumlusu, tarihi ve gerçek kayda dayanan tamamlanma ölçütü olmalı. Senin projelerinde: Emanet'te devir: başlatma, plan takibi, devir dosyası, durum; tamamlanma beyanla değil gerçek çağrı kaydıyla.",
@@ -2028,7 +2808,7 @@
       ]
     },
     {
-      "id": "kq-tasarim-urun-14",
+      "id": "kq-tasarim-urun-18",
       "tur": "yaz",
       "soru": "Kullanıcı gözüyle inceleme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Teknik testin yakalayamadığını bulur: \"ben burada ne yapacağım?\" Roller görevlerle gezilir, ölçülür (390 ve 1350 px), bulgu önce tek cümlelik teşhisle sunulur. Senin projelerinde: `kullanici-gozuyle-inceleme` becerisi her projede çalışıyor.",
@@ -3324,6 +4104,71 @@
     {
       "id": "kq-hata-defteri-20",
       "tur": "yaz",
+      "soru": "Numara dairesi yazının üstüne biniyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi. Kök neden: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Düzeltme: İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü. Kural: Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
+      "ozet": {
+        "konu": "Numara dairesi yazının üstüne biniyordu",
+        "arka": "**Nerede:** Ünite Atölyesi · Tek bakışta (infografik) görünümündeki akış şemaları\n\n**Ne oldu:** Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi.\n\n**Kök neden:** Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü.\n\n**Nasıl yakalandı:** Kullanıcı bildirdi; Özet görünümünde sorun olmadığı için ekran görüntüsü yalnız Özet'te alınmıştı.\n\n**Düzeltme:** İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü.\n\n**Kural:** Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör.\n\n**Koruma:** Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
+        "nerede": "Ünite Atölyesi · Tek bakışta (infografik) görünümündeki akış şemaları",
+        "ne": "Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi. Kök neden: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Kural: Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör.",
+        "olay": "Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi.",
+        "kok": "Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü.",
+        "yakalama": "Kullanıcı bildirdi; Özet görünümünde sorun olmadığı için ekran görüntüsü yalnız Özet'te alınmıştı.",
+        "duzeltme": "İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü.",
+        "kural": "Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör.",
+        "koruma": "Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Arayüz",
+      "anahtar": [
+        "mutlak konum ve iç boşluk",
+        "sıkıştırılmış sürüm",
+        "her sekmeyi gör"
+      ],
+      "ipuclari": [
+        "Ünite Atölyesi · Tek bakışta (infografik) görünümündeki akış şemaları",
+        "Hata defteri › Arayüz",
+        "Akış adımlarının kırmızı numara…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Numara dairesi yazının üstüne biniyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-20k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Ne yaparsın?",
+      "cevap": "Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
+      "unite": "hata-defteri",
+      "bolum": "Arayüz",
+      "anahtar": [
+        "mutlak konum ve iç boşluk",
+        "sıkıştırılmış sürüm",
+        "her sekmeyi gör"
+      ],
+      "ipuclari": [
+        "Ünite Atölyesi · Tek bakışta (infografik) görünümündeki akış şemaları",
+        "Hata defteri › Arayüz",
+        "Akış adımlarının kırmızı numara…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Numara dairesi yazının üstüne biniyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-21",
+      "tur": "yaz",
       "soru": "Aynı kelime iki ekranda farklı sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Görsel\" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı \"hangisi?\" der. Kök neden: Aynı sözcük iki farklı tanımla kullanılıyordu. Düzeltme: Sayı değiştirilmedi, fark adlandırıldı (\"metin kutusu, resim ya da şekil\"). Kural: Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
       "ozet": {
@@ -3362,7 +4207,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20k",
+      "id": "kq-hata-defteri-21k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı sözcük iki farklı tanımla kullanılıyordu. Ne yaparsın?",
       "cevap": "Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -3385,7 +4230,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21",
+      "id": "kq-hata-defteri-22",
       "tur": "yaz",
       "soru": "Başlıksız iki kart tek görsel sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Düzeltme: Rapordaki benzersiz ad (`visual.json` › `name`). Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -3425,7 +4270,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21k",
+      "id": "kq-hata-defteri-22k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Ne yaparsın?",
       "cevap": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -3448,7 +4293,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22",
+      "id": "kq-hata-defteri-23",
       "tur": "yaz",
       "soru": "Sığ klonda \"unrelated histories\": ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bir PR dalı main ile birleştirilemedi: \"refusing to merge unrelated histories\". Kök neden: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Düzeltme: `git fetch --unshallow origin`, sonra birleştirme. Kural: Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -3489,7 +4334,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22k",
+      "id": "kq-hata-defteri-23k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Ne yaparsın?",
       "cevap": "Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -3513,7 +4358,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23",
+      "id": "kq-hata-defteri-24",
       "tur": "yaz",
       "soru": "gh pr create 403 veriyor: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `gh pr create` HTTP 403 ile düştü. Kök neden: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Düzeltme: REST: `gh api repos/<o>/<r>/pulls -f title=... -f head=... -f base=main -F body=@dosya`, birleştirme `PUT .../pulls/<no>/merge`. Kural: PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -3554,7 +4399,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23k",
+      "id": "kq-hata-defteri-24k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Ne yaparsın?",
       "cevap": "PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -3578,7 +4423,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24",
+      "id": "kq-hata-defteri-25",
       "tur": "yaz",
       "soru": "Önizlemede tıklamalar çalışmıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Playwright tıklamaları uygulama düğmelerinde etkisizdi, ekran değişmedi. Kök neden: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Düzeltme: Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı. Kural: Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -3618,7 +4463,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24k",
+      "id": "kq-hata-defteri-25k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Ne yaparsın?",
       "cevap": "Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",

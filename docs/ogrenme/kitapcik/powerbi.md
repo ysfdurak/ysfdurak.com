@@ -2,6 +2,52 @@
 
 Measure Sieve, Sorgu Haritası ve Kesit Power BI'ın arkasında aynı bilgi var: bir Power BI dosyasının içinde ne durur, Power BI Desktop açıkken arkada ne çalışır, dışarıdan nasıl okunur. Kaynaklar: measure-sieve `docs/PROJE_REHBERI.md`, `docs/DESKTOP_TEST_PLANI.md`, `mcp/desktop.ps1`, `mcp/desktop-tom.ps1`.
 
+## Sıfırdan: Power BI'ın mantığı
+
+### Dört katman: veri al, modelle, hesapla, göster
+**Ne işe yarar:** Power BI'da her iş dört katmandan birinde yapılır; bir sorunun hangi katmanda olduğunu bilmek çözümün yarısıdır.
+**Akış:** Power Query (M): kaynaktan veri al, temizle, dönüştür → Model: tablolar ve aralarındaki ilişkiler → DAX: ölçüler ve hesaplamalar → Rapor: görseller, süzgeçler, sayfalar → Power BI Service: yayın, paylaşım, zamanlanmış yenileme
+**Karşılaştırma:** Power Query: satır ve sütun hazırlığı; yenilemede bir kez çalışır
+DAX: toplama ve oran; görsel her değiştiğinde çalışır
+Görsel: sunum; hesap içermemeli
+**Anahtar:** Power Query hazırlık, model ilişki, DAX hesap, rapor gösterim
+
+### Yıldız şema: olgu ve boyut tabloları
+**Ne işe yarar:** Olgu (fact) tablosu olayları tutar: her satış, her sevkiyat, her çağrı; çok satırlı, sayısal. Boyut (dimension) tabloları olayı tarif eder: tarih, ürün, depo, kişi. Boyutlar olguya birden çoka ilişkiyle bağlanır; şekil yıldızı andırır. Power BI'ın motoru bu yapı için iyileştirilmiştir.
+**Ağaç:** Satış (olgu)
+- Tarih (boyut): yıl, ay, hafta, iş günü
+- Ürün (boyut): kategori, marka
+- Depo (boyut): bölge, şehir
+- Müşteri (boyut): segment
+**Dikkat:** Her şeyi tek büyük tabloda toplamak (düz tablo) başta kolay görünür; ölçüler karmaşıklaşır, model büyür. Ayrı bir tarih tablosu her zaman olmalı ve "tarih tablosu olarak işaretle" yapılmalı.
+**Anahtar:** olgu olay, boyut tarif, bire çok, tarih tablosu
+
+### Ölçü mü, hesaplanmış sütun mu?
+**Ne işe yarar:** Hesaplanmış sütun her satır için bir kez hesaplanır ve modelde saklanır (yer kaplar). Ölçü saklanmaz; görselin o anki süzgecine göre her seferinde hesaplanır. Toplam, oran, yüzde, yıl karşılaştırması gibi her şey ölçü olarak yazılır.
+**Nasıl:**
+```dax
+-- Ölçü
+Toplam Satış = SUM ( Satis[Tutar] )
+Geçen Yıl = CALCULATE ( [Toplam Satış], SAMEPERIODLASTYEAR ( 'Tarih'[Tarih] ) )
+Büyüme % = DIVIDE ( [Toplam Satış] - [Geçen Yıl], [Geçen Yıl] )
+-- Hesaplanmış sütun (satır başına)
+Satis[Marj] = Satis[Tutar] - Satis[Maliyet]
+```
+**Karşılaştırma:** Ölçü: süzgece göre anlık; yer kaplamaz; toplam ve oran
+Hesaplanmış sütun: satır başına bir kez; yer kaplar; süzgeç ya da dilim olarak kullanılacaksa
+Power Query sütunu: kaynağa yakın; tercih edilen yer, mümkünse sütunu burada yap
+**Anahtar:** ölçü anlık, sütun saklanır, DIVIDE, önce Power Query
+
+### Süzgeç bağlamı (filter context)
+**Ne işe yarar:** DAX'ı anlamanın anahtarı: aynı ölçü bir tabloda her hücrede farklı sonuç verir, çünkü her hücrenin kendi süzgeçleri vardır (satırdaki ay, sütundaki depo, sayfadaki dilimleyici). CALCULATE bu süzgeçleri değiştirmenin yoludur.
+**Senaryo:** "Toplam Satış" her satırda doğru ama "Tüm depolar içindeki pay %" ölçüsü hep %100 çıkıyor. Neden? → Payda da aynı depo süzgeciyle hesaplanıyor. Payda `CALCULATE([Toplam Satış], ALL(Depo))` olmalı: depo süzgecini kaldırır.
+**Anahtar:** her hücrenin süzgeci, CALCULATE değiştirir, ALL kaldırır
+
+### Desktop, Service ve yenileme
+**Ne işe yarar:** Power BI Desktop raporun yapıldığı ücretsiz Windows programıdır. Power BI Service (app.powerbi.com) yayın ve paylaşım yeridir; paylaşmak için genelde Pro ya da Premium lisans gerekir. Şirket içindeki bir kaynağa (SQL Server, ağ klasörü) Service'in ulaşması için veri ağ geçidi (gateway) kurulur; zamanlanmış yenileme onun üzerinden çalışır.
+**Akış:** Desktop'ta rapor → Yayımla → Service'te çalışma alanı → anlam modeli (semantic model) ve rapor → ağ geçidi ile zamanlanmış yenileme → uygulama (app) ya da paylaşımla kullanıcılara
+**Anahtar:** Desktop yapım, Service paylaşım, Pro lisans, gateway, semantic model
+
 ## Dosya biçimleri
 
 ### PBIX

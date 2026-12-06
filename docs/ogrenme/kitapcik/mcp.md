@@ -2,6 +2,31 @@
 
 MCP (Model Context Protocol), bir yapay zekâ istemcisinin (Claude gibi) senin uygulamanın araçlarını çağırabilmesi için ortak dil. Projelerinde ikili yapı kuralı var: aynı çekirdek hem web arayüzüne hem MCP'ye hizmet eder, kural kopyalanmaz. Kaynaklar: ivme `docs/MCP_REHBERI.md`, emanet `emanet/api.py` ve `emanet/mcp_sunucu.py`, measure-sieve `mcp/server.mjs`.
 
+## Sıfırdan: yapay zekâ neden araç kullanır?
+
+### Model yalnız metin üretir
+**Ne işe yarar:** Dil modeli kendi başına hiçbir sisteme dokunamaz; yalnız metin üretir. Eğitildiği tarihten sonraki ya da senin şirketine ait veriyi bilmez. Ona bir **araç** tanıtılırsa ("risk_haritasi adında bir araç var, şu parametreleri alır") model aracı çağırmaya karar verir; aracı asıl çalıştıran ise uygulamadır, sonucu modele geri verir.
+**Akış:** Kullanıcı soru sorar → istemci (Claude) modele soruyu ve araç listesini verir → model "risk_haritasi aracını çağır" der → istemci MCP sunucusuna isteği gönderir → sunucu kendi veritabanından cevabı üretir → sonuç modele döner → model cevabı kullanıcı diliyle yazar
+**Anahtar:** model metin üretir, araç dış dünya, çağrıyı uygulama yapar
+
+### MCP'nin çözdüğü sorun
+**Ne işe yarar:** MCP'den önce her yapay zekâ uygulaması her servis için ayrı bağlantı kodu yazıyordu. MCP (Model Context Protocol) ortak bir fiştir: bir servis bir kez MCP sunucusu yazar, MCP konuşan her istemci (Claude, IDE'ler, başka ajanlar) onu kullanır. USB'nin cihazlar için yaptığını yapay zekâ araçları için yapar.
+**Ağaç:** MCP
+- İstemci (host): Claude, VS Code gibi yapay zekâ uygulaması
+- Sunucu: senin servisin; araçları tanımlar
+- Araçlar (tools): çağrılabilen işlemler
+- Kaynaklar (resources): okunabilen belgeler ve veriler
+- İstemler (prompts): hazır görev şablonları
+**Anahtar:** ortak fiş, bir kez yaz her yerde kullan, araç kaynak istem
+
+### Ne zaman MCP, ne zaman normal API?
+**Ne işe yarar:** Normal API'yi bir programcı kod yazarak çağırır; MCP aracını yapay zekâ doğal dil isteğinden yola çıkarak çağırır. Aynı çekirdeğin üstüne ikisi birden konabilir (ikili yapı).
+**Karşılaştırma:** Web arayüzü: insan tıklar; günlük iş
+REST API: program çağırır; entegrasyon ve otomasyon
+MCP: yapay zekâ çağırır; "bana en riskli 5 kişiyi göster" gibi sorular
+**Dikkat:** Yapay zekâ yanlış aracı ya da yanlış parametreyi seçebilir. Yazan araçlar onay ister, okuyan araçlar salt okuma işaretlenir, yetki her çağrıda sunucuda denetlenir.
+**Anahtar:** API program için, MCP yapay zekâ için, ikili yapı, yazan araç onaylı
+
 ## Temeller
 
 ### MCP nedir: araçlar ve JSON-RPC

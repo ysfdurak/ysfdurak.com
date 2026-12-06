@@ -4,6 +4,94 @@ VPS (sanal özel sunucu), bir veri merkezindeki büyük bir makinenin sana ayrı
 
 Zihin modeli: sunucu = uzaktaki bir bilgisayar. Ne yapacaksan (dosya, program, servis, güvenlik duvarı) komutla yaparsın; her şey bir dosyada ya da bir serviste durur. "Kim, nerede, hangi yetkiyle" sorusu her komutta geçerli.
 
+## Sıfırdan: sunucu ve ağın temeli
+
+### Sunucu nedir, VPS nedir?
+**Ne işe yarar:** Sunucu, kapanmadan çalışan ve ağdan gelen isteklere cevap veren bir bilgisayardır. Fiziksel olarak senin bilgisayarından farkı yoktur: işlemci, bellek, disk, ağ kartı. Fark kullanımdadır: ekranı ve klavyesi yoktur, ona ağ üzerinden bağlanırsın; günde 24 saat açıktır; sabit bir IP adresi vardır. VPS (Virtual Private Server, sanal özel sunucu): bir veri merkezindeki büyük bir makinenin sanallaştırma ile bölünmüş bir parçası. Sana ayrılan işlemci, bellek ve diskle kendi işletim sistemin (genelde Ubuntu Linux) çalışır; içinde yönetici (root) sensin.
+**Karşılaştırma:** Kendi bilgisayarın: kapanır, IP'si değişir, evde modem arkasında
+VPS: hep açık, sabit IP, aylık birkaç dolar, yönetimi sende
+Paylaşımlı hosting: ucuz ama yalnız PHP ve dosya; Docker, kendi servisin yok
+Sunucusuz (Workers): sunucu yok, kod istek gelince çalışır; uzun süren iş ve kalıcı bağlantı zor
+**Senin projelerinde:** Emanet, Diyalog, ortak ölçüm servisi ve PostgreSQL tek bir VPS'te Docker kaplarında çalışıyor; statik ve Workers projeleri Cloudflare'de.
+**Anahtar:** hep açık bilgisayar, sanal parça, root sende, sabit IP
+
+### IP adresi, port ve alan adı
+**Ne işe yarar:** İnternetteki her makinenin bir adresi vardır: IP (ör. `203.0.113.10`; IPv6'da `2001:db8::1` gibi daha uzun). Bir makinede birden çok servis çalışır; hangisine gideceğini **port** numarası söyler: 22 SSH, 80 HTTP, 443 HTTPS, 5432 PostgreSQL. Adres + port = kapı numarası olan bina gibi. İnsanlar sayı ezberlemesin diye **alan adı** (ysfdurak.com) kullanılır; DNS bu adı IP'ye çevirir.
+**Akış:** Tarayıcıya emanet.ysfdurak.com yazılır → DNS sorgusu: bu adın IP'si ne → cevap IP gelir → tarayıcı o IP'nin 443 portuna bağlanır → TLS ile şifreli kanal kurulur → HTTP isteği gönderilir → sunucudaki ters vekil isteği doğru kaba iletir
+**Sayılar:** SSH = 22; HTTP = 80; HTTPS = 443; PostgreSQL = 5432; Yerel geliştirme = 3000-8000 (alışkanlık)
+**Dikkat:** Bir portun "açık" olması, internetten herkesin o servise ulaşabilmesi demektir. Veritabanı portu (5432) asla dışarı açılmaz; yalnız 22, 80, 443 açık kalır.
+**Anahtar:** IP makinenin adresi, port servisin kapısı, DNS ad→IP, 5432 dışarı kapalı
+
+### localhost, 127.0.0.1 ve 0.0.0.0
+**Ne işe yarar:** `localhost` (127.0.0.1) makinenin kendisi demektir: oradan gelen istek dışarı çıkmaz. Bir program `127.0.0.1:8000`'de dinliyorsa yalnız aynı makineden ulaşılır; `0.0.0.0:8000`'de dinliyorsa bütün ağ kartlarından, yani internetten de ulaşılabilir.
+**Ne zaman:** Sunucuda bir servisi yalnız ters vekil (Caddy) üzerinden yayınlamak istiyorsan servisi 127.0.0.1'e ya da Docker iç ağına bağlarsın; dışarı yalnız Caddy açılır.
+**Senaryo:** Kendi bilgisayarında `localhost:3000` açılıyor ama telefondan aynı ağdaki IP ile açılmıyor. Neden? → Program 127.0.0.1'de dinliyor; telefon için 0.0.0.0'da dinlemeli (ör. `--host 0.0.0.0`) ve bilgisayarın güvenlik duvarı izin vermeli.
+**Anahtar:** 127.0.0.1 yalnız ben, 0.0.0.0 her yer, iç servis içeride kalır
+
+### HTTPS ve sertifika
+**Ne işe yarar:** HTTP düz metindir: aradaki herkes (kafe Wi-Fi'ı, internet sağlayıcısı) okuyabilir ve değiştirebilir. HTTPS aynı HTTP'nin TLS ile şifrelenmiş hâlidir. Sertifika, "bu alan adı gerçekten bu sunucunun" diye güvenilir bir kurumun (Let's Encrypt, Cloudflare) imzaladığı belgedir; tarayıcıdaki kilit simgesi bunu doğrular.
+**Akış:** Tarayıcı bağlanır → sunucu sertifikasını gönderir → tarayıcı imzayı ve alan adını doğrular → ikisi ortak bir oturum anahtarı üzerinde anlaşır → bundan sonra her şey şifreli
+**Senin projelerinde:** Ziyaretçi → Cloudflare arası Cloudflare'in sertifikası; Cloudflare → VPS arası Caddy'nin aldığı sertifika (Full strict). Sertifikalar kendiliğinden yenilenir.
+**Anahtar:** TLS şifreleme, sertifika kimlik kanıtı, Let's Encrypt, otomatik yenileme
+
+### Linux dosya sistemi: nerede ne var?
+**Ne işe yarar:** Linux'ta her şey tek bir kökten (`/`) dallanır; Windows'taki C:, D: yoktur.
+**Ağaç:** / (kök)
+- /home/kullanıcı: senin dosyaların (Windows'taki Belgeler)
+- /root: yönetici kullanıcının evi
+- /etc: ayar dosyaları (ssh, caddy, cron, ufw)
+- /var/log: günlük kayıtları
+- /var/lib/docker: Docker imajları ve birimleri
+- /opt ve /srv: kurulan uygulamalar, projeler
+- /tmp: geçici dosyalar, yeniden başlatınca silinir
+- /usr/bin: programlar
+**Nasıl:**
+```bash
+pwd                 # neredeyim
+ls -la              # gizli dosyalar dahil listele
+cd /etc/caddy       # klasöre gir
+cat Caddyfile       # dosyayı göster
+nano Caddyfile      # düzenle (Ctrl+O kaydet, Ctrl+X çık)
+```
+**Dikkat:** Linux büyük-küçük harfe duyarlıdır: `Dosya.txt` ile `dosya.txt` iki ayrı dosyadır. Gizli dosyalar nokta ile başlar (`.env`, `.ssh`).
+**Anahtar:** tek kök /, /etc ayar, /var/log kayıt, büyük-küçük harf duyarlı
+
+### Kullanıcı, root ve sudo
+**Ne işe yarar:** Linux çok kullanıcılıdır. `root` her şeyi yapabilir (silmek, ayar değiştirmek). Günlük işte normal kullanıcıyla çalışılır; yönetici işi gerektiğinde komutun başına `sudo` yazılır ("yönetici olarak yap"). Böylece bir hata ya da ele geçirilen hesap her şeyi bozamaz.
+**Nasıl:**
+```bash
+whoami                      # hangi kullanıcıyım
+sudo apt update             # yönetici yetkisiyle
+sudo adduser deploy         # yeni kullanıcı
+sudo usermod -aG docker deploy  # docker grubuna ekle
+```
+**Dikkat:** `docker` grubundaki kullanıcı pratikte root'tur (kapla diske erişebilir). Gruba yalnız güvendiğin hesabı ekle.
+**Anahtar:** root her şey, sudo geçici yetki, docker grubu = root
+
+### Kabuk (shell) ve komut satırı mantığı
+**Ne işe yarar:** Sunucuda fare yoktur; her iş komutla yapılır. Kabuk (bash) yazdığın komutu çalıştıran programdır. Komutun biçimi: `program -seçenek argüman`. Komutlar birbirine bağlanabilir.
+**Nasıl:**
+```bash
+ls -l /var/log                  # program, seçenek, argüman
+journalctl -u caddy | tail -50  # | : birinin çıktısı diğerinin girdisi
+echo "not" > dosya.txt          # > : dosyaya yaz (üzerine)
+echo "not" >> dosya.txt         # >> : sonuna ekle
+komut1 && komut2                # 1 başarılıysa 2'yi çalıştır
+man ls                          # yardım; çıkmak için q
+```
+**Dikkat:** Tab tuşu adları tamamlar; yukarı ok önceki komutu getirir; Ctrl+C çalışan komutu durdurur; Ctrl+R geçmişte arar.
+**Anahtar:** program seçenek argüman, boru |, > ve >>, &&, Tab tamamlar
+
+### İşlem (process) ve servis farkı
+**Ne işe yarar:** Çalışan her program bir işlemdir; numarası (PID) vardır. Terminalden başlattığın program, terminali kapatınca durur. **Servis** ise sistemin arka planda yönettiği, açılışta başlayan ve çökünce yeniden başlatılan programdır (systemd yönetir). Docker kapları da Docker servisinin yönettiği işlemlerdir.
+**Nasıl:**
+```bash
+ps aux | grep caddy     # işlemi bul
+top                     # canlı işlem listesi (q ile çık)
+systemctl status docker # servis durumu
+```
+**Anahtar:** PID, terminal kapanınca durur, servis systemd ile yaşar
+
 ## Bağlanma
 
 ### SSH ile bağlanmak (Windows PowerShell'den)

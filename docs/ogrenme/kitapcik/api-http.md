@@ -2,6 +2,62 @@
 
 Ekrandaki her düğme arkada bir HTTP isteği atar: tarayıcı sunucuya "şunu getir" ya da "şunu kaydet" der, sunucu bir durum koduyla cevap verir. API, bu isteklerin kurallı kapısıdır. Emanet'te FastAPI uçları, İvme'de tek komut ucu, MCP'de aynı kapının yapay zekâya açılan hâli var. Kaynaklar: emanet `emanet/api.py`, ivme `app/api/command/route.ts`, `lib/server.ts`, `docs/MCP_REHBERI.md`, ysfdurak.com `docs/GUVENLIK_TEMELI.md`.
 
+## Sıfırdan: URL, istek ve cevap
+
+### Bir adresin parçaları (URL)
+**Ne işe yarar:** Her web isteği bir adresle başlar; adresin her parçasının bir görevi vardır.
+**Ağaç:** https://ivme.ysfdurak.com:443/api/oneriler?durum=acik&sayfa=2#yorumlar
+- https: protokol (şifreli HTTP)
+- ivme.ysfdurak.com: ana makine; ivme alt alan adı, ysfdurak.com alan adı
+- 443: port (https'te varsayılan, yazılmaz)
+- /api/oneriler: yol (hangi kaynak)
+- ?durum=acik&sayfa=2: sorgu parametreleri (süzgeç, sayfa)
+- #yorumlar: parça; sunucuya gitmez, sayfadaki yere atlar
+**Dikkat:** Sorgu parametreleri sunucu kayıtlarına ve tarayıcı geçmişine yazılır; parola ya da anahtar adreste taşınmaz.
+**Anahtar:** protokol, alan adı, yol, ?sorgu, # sunucuya gitmez
+
+### Bir isteğin ve cevabın içi
+**Ne işe yarar:** HTTP metin tabanlı bir konuşmadır. İstek: yöntem + yol, başlıklar, isteğe bağlı gövde. Cevap: durum kodu, başlıklar, gövde. Tarayıcıda F12 → Network sekmesi her isteği bu parçalarla gösterir.
+**Nasıl:**
+```http
+POST /api/oneriler HTTP/1.1
+Host: ivme.ysfdurak.com
+Content-Type: application/json
+Cookie: oturum=...
+
+{"baslik":"Raf etiketi","bolum":"Sevkiyat"}
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id":42}
+```
+**Anahtar:** yöntem ve yol, başlık, gövde, durum kodu, F12 Network
+
+### REST: kaynak ve yöntem mantığı
+**Ne işe yarar:** REST bir API'yi kaynaklar (isimler) ve yöntemler (fiiller) üzerine kurma alışkanlığıdır. Adres "ne", yöntem "ne yapılacak" der.
+**Karşılaştırma:** GET /oneriler: liste; GET /oneriler/42: tek kayıt
+POST /oneriler: yeni kayıt; cevap 201
+PATCH /oneriler/42: kısmi güncelleme; PUT tamamını değiştirir
+DELETE /oneriler/42: silme; cevap 204
+**Alternatifler:** GraphQL: tek adres, istemci hangi alanları istediğini sorguyla söyler; RPC tarzı: `/komut` ucuna işlem adı gönderilir (İvme'nin tek komut ucu böyle). Hangisi seçilirse seçilsin tutarlılık önemlidir.
+**Anahtar:** kaynak isim, yöntem fiil, 201 oluşturuldu, GraphQL, RPC
+
+### CORS: başka siteden istek
+**Ne işe yarar:** Tarayıcı, bir sayfadaki JavaScript'in başka bir alan adına istek atıp cevabı okumasını varsayılan olarak engeller (aynı köken politikası). Sunucu `Access-Control-Allow-Origin` başlığıyla hangi kökenlere izin verdiğini söyler. Bu bir tarayıcı kuralıdır; curl ve sunucudan sunucuya istekleri etkilemez.
+**Senaryo:** a.ysfdurak.com'daki sayfa, b.ysfdurak.com'daki API'den JSON okumaya çalışıyor ve konsolda CORS hatası çıkıyor. Ne yapılır? → b'deki API cevabına izinli köken listesindeki adresi `Access-Control-Allow-Origin` olarak yazar; `*` herkese açar, kimlik bilgisi taşıyan istekte kullanılamaz.
+**Anahtar:** aynı köken, Allow-Origin başlığı, yalnız tarayıcı, * dikkat
+
+### Çerez ve önbellek başlıkları
+**Ne işe yarar:** `Set-Cookie` sunucunun tarayıcıya bir değer bırakmasıdır; tarayıcı onu aynı siteye her istekte geri gönderir (oturum böyle sürer). `Cache-Control` cevabın ne kadar süre saklanabileceğini söyler: `no-store` hiç, `max-age=3600` bir saat, `immutable` hiç değişmez.
+**Nasıl:**
+```http
+Set-Cookie: oturum=abc; HttpOnly; Secure; SameSite=Lax; Path=/
+Cache-Control: public, max-age=31536000, immutable   # adında sürüm olan dosya
+Cache-Control: no-store                              # kişisel veri
+```
+**Anahtar:** Set-Cookie, her istekte geri gelir, Cache-Control, no-store kişisel
+
 ## İstek ve cevap
 
 ### HTTP yöntemleri: GET ve POST
