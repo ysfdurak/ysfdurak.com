@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.1.0 |
-| **Son doğrulama** | 2026-12-06 · 20 rehberde 30 SVG çizim kaldırıldı; yerine Duruş, Video İş Etüdü, Nabız, Arıza Defteri, Kalkan, İvme ekranları ve Pexels fotoğrafları; derleme, iç bağlantı, 390 px kontrolü temiz |
+| **Son doğrulama** | 2026-12-06 · Yeni rehber kümesi 07 "Ekip, Toplantı ve İş Takibi" (araç: Pusula) ve ilk rehberi "Toplantı tutanağı nasıl yazılır?": sayfa içi tutanak ve aksiyon aracı (zayıf aksiyon uyarıları, yazdır/PDF, e-posta metni, CSV, boş şablon); derleme, iç bağlantılar (85 sayfa, kırık yok) ve 390/1350 px tarayıcı testi temiz, konsol hatası yok. |
 | **Test** | Derleme, iç bağlantı, sağlık listesi, proje durum kartları (`site-kontrolu.yml`) |
 | **Demo** | https://ysfdurak.com/ |
 | **Yayın** | Cloudflare Workers (`npm run deploy`) |

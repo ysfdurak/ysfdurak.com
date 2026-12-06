@@ -47,6 +47,12 @@ export const REHBER_KUMELERI: RehberKume[] = [
     aciklama: 'Hatayı olmadan öngörmek (FMEA), olmuş sorunu kalıcı çözmek (8D) ve kök nedeni veriyle bulmak (balık kılçığı, 5 Neden); depo örnekleriyle.',
     arac: { ad: 'Kalkan', url: 'https://kalkan.ysfdurak.com/' },
   },
+  {
+    id: 'ekip', no: '07', renk: 'blue',
+    baslik: 'Ekip, Toplantı ve İş Takibi',
+    aciklama: 'Toplantı tutanağı, karar ve aksiyon yazma, aksiyonları bir sonraki toplantıya kadar takip etme; depo ekibi örnekleriyle.',
+    arac: { ad: 'Pusula', url: 'https://pusula.ysfdurak.com/' },
+  },
 ];
 
 /** Dosya adı (uzantısız) → küme ve kartta gösterilen kısa konu etiketi. */
@@ -74,6 +80,7 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'fmea-nedir': { kume: 'kalite', etiket: 'RPN = Ş × O × S' },
   '8d-nedir': { kume: 'kalite', etiket: '8D: D0–D8' },
   '5-neden-balik-kilcigi': { kume: 'kalite', etiket: 'Balık Kılçığı & 5 Neden' },
+  'toplanti-tutanagi-nasil-yazilir': { kume: 'ekip', etiket: 'Tutanak & Aksiyon Listesi' },
 };
 
 export interface RehberYazi {
