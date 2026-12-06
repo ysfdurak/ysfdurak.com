@@ -27,6 +27,18 @@ Uygulama (ivme.ysfdurak.com, durus…)                 Sunucu (VPS)
    - Dönemler: **Bugün**, 3, 5, 7, 30, 90, 180 gün. Hepsi takvim günüdür (Türkiye saati): "Bugün" gece 00:00'dan beri, "7 gün" bugün dahil son 7 gün. Kısa dönemler yeni bir yayının etkisini hemen görmek için. "Geri dönen" (iki farklı günde gelen) "Bugün"de doğal olarak 0'dır.
    - **Eski bot kayıtları (Aralık 2026):** İlk etkileşim kuralından önce gelen etkileşimsiz oturumlar (yalnız `oturum:basla` ve `ekran`, ne 1 sn aktif süre ne işlem) servis ilk açılışta bir kez `olay_bot` tablosuna taşınır; sayımdan çıkar ama silinmez. Son olayı 1 saatten yeni oturuma dokunulmaz. Panelde kaç oturum ayrıldığı yazar. Geri almak için: `INSERT INTO olay SELECT * FROM olay_bot; DELETE FROM olay_bot;`. `olay_bot` da 180 günde silinir.
 
+## Çok sayfalı site (ysfdurak.com, proje "site")
+
+`projeler.json`'da `"site": true` olan projenin sayfasında ek bölümler çıkar (`depo.siteOzeti`):
+
+- **Giriş sayfaları:** oturumun ilk sayfası; oturum sayısı, tek sayfada çıkan oranı, aynı oturumda bir uygulamaya geçen oranı ve en sık kaynak.
+- **Sayfa geçişleri:** oturum içinde art arda gezilen sayfa çiftleri (A → B), en sık 20'si.
+- **Çıkış sayfaları:** oturumun son sayfası.
+- **Uygulamaya geçiş:** sitede bir uygulamaya, GitHub'a ya da LinkedIn'e tıklanınca `gecis:<hedef>` olayı; olayın ekranı tıklanan sayfadır. Huni adımı `*gecis` bütün geçişleri sayar.
+- **Site içi arama:** `olcum.ara(kelime, sonuçSayısı)`. Kelime ayrı `arama` tablosuna yazılır; tabloda ziyaretçi ya da oturum kolonu **yoktur**. E-posta, web adresi, 6 ve üzeri rakam içeren metin hiç yazılmaz; kalan kelime küçük harfe çevrilip 40 karakterle sınırlanır (`depo.aramaTerimi`). "Aranıp bulunamayanlar" (en çok 0 sonuç) yeni rehber konusu için kullanılır. 180 gün sonra silinir.
+
+Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
+
 ## Gizlilik kararları (neden böyle?)
 
 | Karar | Neden |
@@ -36,6 +48,7 @@ Uygulama (ivme.ysfdurak.com, durus…)                 Sunucu (VPS)
 | Ölçüm kapalıyken (DNT, GPC, `?olcum=kapat`) tarayıcıya kimlik yazılmaz; kapatınca var olan kimlik silinir. Geri bildirim kimliksiz gider, her kayıt tek kullanımlık takma ad alır ve huniye girmez | Kapalı demek gerçekten kapalı: tarayıcıda izlenebilir bir iz kalmaz (denetim D09) |
 | IP adresi saklanmaz | Yalnızca hız sınırları için bellekte sayılır (olay: 1 dk, geri bildirim: 10 dk, hatalı giriş: 15 dk) |
 | İçerik yok | "Öneri gönderdi" yazılır, önerinin metni yazılmaz. Duruş ve Zaman Etüdü'nde video hiçbir zaman gönderilmez |
+| Tek istisna: site içi arama kelimesi | Ziyaretçiye bağlanmadan, kişisel veri gibi görünen metin elenerek saklanır; amaç aranıp bulunamayan konuyu görmek |
 | Do Not Track / Global Privacy Control açıksa ölçüm yok | Kişinin tarayıcıdaki tercihine uyulur; geri bildirim yine çalışır |
 | Geri bildirimde e-posta yalnızca "bana dönebilirsiniz" işaretlenirse | Varsayılan anonimdir |
 | 180 gün sonra silinir (`SAKLAMA_GUN`) | Veri süresiz tutulmaz |

@@ -38,6 +38,16 @@ const metaDesc = description.length <= 155
 const fullTitle = title === SITE.name || !titleSuffix ? title : `${title} | ${SITE.name}`;
 const current = Astro.url.pathname;
 const isActive = (href: string) => (href === nav.home ? current === href : current.startsWith(href));
+// Ölçüm (sunucu/olcum, proje "site"): her sayfanın kısa adı. Rehber r:<ad>, İngilizce rehber g:<ad>,
+// proje p:<ad> / ep:<ad>, diğerleri <dil>:<bölüm>. Ad 48 karakteri geçmez, yalnız a-z 0-9 : - içerir.
+const olcumSayfa = (() => {
+  const [l, bolum, ad] = current.split('/').filter(Boolean);
+  if (!l) return 'kok';
+  if (!bolum) return `${l}:ana`;
+  const onek: Record<string, string> = { rehber: 'r', guides: 'g', projeler: 'p', projects: 'ep' };
+  if (ad) return onek[bolum] ? `${onek[bolum]}:${ad}` : `${l}:${bolum}-${ad}`;
+  return `${l}:${bolum}`;
+})().toLowerCase().replace(/[^a-z0-9:-]/g, '-').slice(0, 48);
 ---
 
 <!doctype html>
@@ -163,6 +173,34 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
         </div>
       </div>
     </footer>
+    <!-- Ölçüm: çerez yok, IP saklanmaz, DNT/GPC'ye uyar (sunucu/olcum/README.md). Sayfa adı kuyruğa önceden konur. -->
+    <script is:inline define:vars={{ olcumSayfa }}>(window.olcumKuyruk = window.olcumKuyruk || []).push(['ekran', olcumSayfa]);</script>
+    <script is:inline src="https://olcum.ysfdurak.com/olcum.js" data-proje="site" data-dugme="yok" defer></script>
+    <script>
+      // Uygulamaya geçiş: sayfadan bir uygulamaya (alt alan adı, GitHub Pages demosu), kaynak koduna ya da LinkedIn'e
+      // tıklanınca "gecis:<hedef>" olayı; hangi sayfadan geçildiği olayın ekranıdır. Bağlantının kendisine dokunulmaz.
+      const hedefAdi = (u: URL): string | null => {
+        const h = u.hostname.replace(/^www\./, '');
+        if (h === 'ysfdurak.com' || h === location.hostname) return null;
+        const alt = h.match(/^([a-z0-9-]+)\.ysfdurak\.com$/);
+        if (alt) return alt[1];
+        if (h === 'ysfdurak.github.io') return u.pathname.split('/')[1] || 'github-pages';
+        if (h === 'github.com') return 'gh-' + (u.pathname.split('/')[2] || 'profil');
+        if (h.endsWith('linkedin.com')) return 'linkedin';
+        return null;
+      };
+      const gecis = (e: MouseEvent) => {
+        if (e.type === 'auxclick' && e.button !== 1) return;
+        const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+        if (!a) return;
+        try {
+          const ad = hedefAdi(new URL(a.href, location.href));
+          if (ad) ((window as any).olcumKuyruk ||= []).push(['olay', 'gecis:' + ad]);
+        } catch {}
+      };
+      document.addEventListener('click', gecis, { capture: true });
+      document.addEventListener('auxclick', gecis, { capture: true });
+    </script>
     <script>
       // E-posta bağlantıları (Eposta.astro): adres HTML'de düz durmaz, burada çözülüp mailto: yapılır.
       document.querySelectorAll<HTMLAnchorElement>('a[data-eposta]').forEach((a) => {
@@ -232,6 +270,14 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
         const bos = dil === 'tr' ? 'Sonuç bulunamadı. Farklı bir kelime deneyin.' : 'No results. Try a different word.';
         let veri: Kayit[] | null = null;
         let secili = 0;
+        let sonSayi = 0, gonderilen = '', olcumZaman = 0;
+        const aramaOlc = () => {
+          clearTimeout(olcumZaman);
+          const t = giris.value.trim();
+          if (t.length < 2 || t === gonderilen) return;
+          gonderilen = t;
+          ((window as any).olcumKuyruk ||= []).push(['ara', t, sonSayi]);
+        };
         const sade = (x: string) => x.toLocaleLowerCase(dil === 'tr' ? 'tr-TR' : 'en-US').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
         const yukle = async () => {
           if (veri) return veri;
@@ -273,11 +319,16 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
             .sort((a, b) => (a.x.g === b.x.g ? b.b - a.b || a.i - b.i : a.i - b.i))
             .map(({ x }) => x);
           secili = 0;
+          sonSayi = kelimeler.length ? s.length : 0;
           ciz(s);
+          clearTimeout(olcumZaman);
+          if (kelimeler.length) olcumZaman = window.setTimeout(aramaOlc, 1500);
           liste.scrollTop = 0;
         };
-        const kapat = () => { if (pencere.open) pencere.close(); };
-        const ac = () => { pencere.showModal(); giris.value = ''; giris.focus(); ara().catch(() => {}); };
+        const kapat = () => { aramaOlc(); if (pencere.open) pencere.close(); };
+        pencere.addEventListener('close', aramaOlc);
+        liste.addEventListener('click', aramaOlc, { capture: true });
+        const ac = () => { pencere.showModal(); giris.value = ''; gonderilen = ''; giris.focus(); ara().catch(() => {}); };
         document.querySelectorAll('[data-ara-ac]').forEach((b) => b.addEventListener('click', ac));
         pencere.querySelector('[data-ara-kapat]')!.addEventListener('click', kapat);
         giris.addEventListener('input', ara);
@@ -294,6 +345,7 @@ const isActive = (href: string) => (href === nav.home ? current === href : curre
             linkler[secili].scrollIntoView({ block: 'nearest' });
           } else if (e.key === 'Enter' && linkler[secili]) {
             e.preventDefault();
+            aramaOlc();
             location.href = linkler[secili].href;
           }
         });

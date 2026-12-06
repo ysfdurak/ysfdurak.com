@@ -7,6 +7,7 @@
  * Uygulama içinden:
  *   olcum.ekran("rapor")        // ekran değişti (süre ölçümü bu ekrana geçer)
  *   olcum.olay("analiz_basladi")// bir işlem yapıldı (içerik değil, yalnızca adı)
+ *   olcum.ara("reba", 3)       // site içi arama: kelime ve sonuç sayısı (kelime ziyaretçiye bağlanmadan saklanır)
  *   olcum.geriBildirimAc()      // geri bildirim penceresini aç
  * Yüklenmeden önce yapılan çağrılar için: (window.olcumKuyruk ||= []).push(["olay", "ad"])
  *
@@ -175,6 +176,13 @@
   function olay(ad) {
     ad = temiz(ad);
     if (ad) ekle({ a: ad, s: ekranAdi });
+  }
+  // Site içi arama: aranan kelime ve sonuç sayısı. Sunucu kelimeyi ziyaretçiden ayrı tabloya yazar (kimin aradığı tutulmaz);
+  // e-posta, adres ya da telefon gibi görünen metinleri hiç kaydetmez.
+  function ara(terim, sonuc) {
+    terim = String(terim == null ? '' : terim).replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (terim.length < 2) return;
+    ekle({ a: 'ara', s: ekranAdi, m: terim, n: Math.max(0, Math.min(9999, Number(sonuc) || 0)) });
   }
 
   // --- Geri bildirim penceresi (Shadow DOM: uygulamanın stilleriyle çakışmaz) ---
@@ -363,9 +371,10 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 3,
+    surum: 4,
     ekran: ekran,
     olay: olay,
+    ara: ara,
     geriBildirimAc: function (e) { ac(e); },
     kapat: function () { yaz(yerel, 'olcum_kapali', '1'); ortakKapat(true); kuyruk.length = 0; kimlikleriSil(); ziyaretci = oturum = null; },
     ac: function () { yaz(yerel, 'olcum_kapali', null); ortakKapat(false); },

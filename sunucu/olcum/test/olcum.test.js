@@ -288,3 +288,63 @@ test('süre yazımı', async () => {
   assert.equal(sureYaz(120), '2 dk');
   assert.equal(sureYaz(130), '2 dk 10 sn');
 });
+
+test('arama kelimesi: kişisel veri gibi görünen metin saklanmaz, kalan sınırlanır', async () => {
+  const { aramaTerimi } = await import('../src/depo.js');
+  assert.equal(aramaTerimi('  DÜŞEYARA  '), 'düşeyara');
+  assert.equal(aramaTerimi('İSG Risk'), 'isg risk');
+  assert.equal(aramaTerimi('a'), null);
+  assert.equal(aramaTerimi('ali@firma.com'), null);
+  assert.equal(aramaTerimi('www.ornek.com'), null);
+  assert.equal(aramaTerimi('0532 123 45 67'), null);
+  assert.equal(aramaTerimi('12345678901'), null);
+  assert.equal(aramaTerimi('iso 7243'), 'iso 7243');
+  assert.equal(aramaTerimi('<script>alert(1)</script>'), 'scriptalert1/script');
+  assert.equal(aramaTerimi('x'.repeat(80)).length, 40);
+});
+
+test('site özeti: giriş sayfası, geçişler, çıkış, uygulamaya geçiş ve arama', async () => {
+  const SITE = 'https://ysfdurak.com';
+  // Oturum 1: Google'dan REBA rehberine girdi, Duruş proje sayfasına geçti, Duruş'a tıkladı.
+  let r = await gonder('/v1/olay', { p: 'site', z: Z1, o: 'site-oturum-0001', d: 'tr', c: 'masaustu', k: 'google.com', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'r:reba-nasil-hesaplanir' }, { a: 'sure', s: 'r:reba-nasil-hesaplanir', t: 95000 },
+    { a: 'ekran', s: 'p:durus-ergonomi-analizi' }, { a: 'gecis:durus', s: 'p:durus-ergonomi-analizi' },
+  ] }, SITE);
+  assert.equal(r.status, 200);
+  // Oturum 2: aynı rehberden girdi, tek sayfada çıktı; arama yaptı (biri e-posta, saklanmamalı).
+  await gonder('/v1/olay', { p: 'site', z: Z2, o: 'site-oturum-0002', d: 'tr', c: 'mobil', k: '', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'r:reba-nasil-hesaplanir' },
+    { a: 'ara', s: 'r:reba-nasil-hesaplanir', m: 'Forklift', n: 0 }, { a: 'ara', s: 'r:reba-nasil-hesaplanir', m: 'REBA', n: 3 },
+    { a: 'ara', s: 'r:reba-nasil-hesaplanir', m: 'ben@ornek.com', n: 0 },
+  ] }, SITE);
+  // Başka bir projenin adresinden site olayı kabul edilmez.
+  r = await gonder('/v1/olay', { p: 'site', z: Z1, o: 'site-oturum-0003', e: [{ a: 'ekran', s: 'tr:ana' }] }, 'https://ivme.ysfdurak.com');
+  assert.equal(r.status, 403);
+
+  const s = await (await yonetim('/yonetim/p/site.json?gun=30')).json();
+  assert.equal(s.site.oturum, 2);
+  assert.deepEqual(s.site.girisler[0], {
+    ekran: 'r:reba-nasil-hesaplanir', ad: 'r:reba-nasil-hesaplanir', oturum: 2, tekSayfaYuzde: 50, uygulamaYuzde: 50,
+    kaynaklar: [{ kaynak: 'doğrudan', oturum: 1 }, { kaynak: 'google.com', oturum: 1 }],
+  });
+  assert.deepEqual(s.site.gecisler, [{ nereden: 'r:reba-nasil-hesaplanir', neredenAd: 'r:reba-nasil-hesaplanir', nereye: 'p:durus-ergonomi-analizi', nereyeAd: 'p:durus-ergonomi-analizi', adet: 1 }]);
+  assert.deepEqual(s.site.uygulamaya, [{ ekran: 'p:durus-ergonomi-analizi', ad: 'p:durus-ergonomi-analizi', uygulama: 'durus', oturum: 1, kisi: 1 }]);
+  assert.deepEqual(s.site.bulunamayan, [{ terim: 'forklift', adet: 1 }]);
+  assert.deepEqual(s.site.aramalar.map((a) => a.terim).sort(), ['forklift', 'reba']);
+  assert.equal(s.huni.find((h) => h.adim === 'Bir uygulamaya geçti').kisi, 1);
+  // Arama tablosunda kimlik kolonu yok, e-posta hiç yazılmadı.
+  const kolonlar = (await db.query("SELECT column_name FROM information_schema.columns WHERE table_name = 'arama'")).rows.map((x) => x.column_name);
+  assert.ok(!kolonlar.includes('ziyaretci') && !kolonlar.includes('oturum'));
+  assert.equal((await db.query("SELECT count(*)::int AS n FROM arama WHERE terim LIKE '%@%' OR terim LIKE '%ornek%'")).rows[0].n, 0);
+
+  const html = await (await yonetim('/yonetim/p/site?gun=30')).text();
+  assert.match(html, /Giriş sayfaları/);
+  assert.match(html, /Aranıp bulunamayanlar/);
+  assert.match(html, /forklift/);
+  // Site olmayan projede bu bölümler yok.
+  assert.doesNotMatch(await (await yonetim('/yonetim/p/ivme?gun=30')).text(), /Giriş sayfaları/);
+
+  await db.query("UPDATE arama SET at = now() - interval '200 days'");
+  await temizle(db, 180);
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM arama')).rows[0].n, 0);
+});
