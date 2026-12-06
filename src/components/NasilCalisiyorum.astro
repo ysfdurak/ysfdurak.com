@@ -1,0 +1,196 @@
+---
+// "Nasıl çalışıyorum" sayfası (eski taslak adı: Güvence). Ziyaretçi için sıra: ne yapıyorum (3 kısa paragraf) →
+// bulunup düzeltilen gerçek sorunlar (önce/sonra sayısıyla) → henüz yapılmayanlar → isteyene tüm projeler tablosu.
+// Neden böyle: 29 satır × 4 sütunluk ✓ tablosu kendi kendine verilmiş not gibi okunuyordu; işe alımcı terimleri
+// bilmiyor, mülakatçı ise sayıdan çok nasıl düşünüldüğünü görmek istiyor (kullanıcı gözüyle inceleme, 4 Aralık 2026).
+// Veri: src/data/guvence.ts + src/data/durum.ts. Hikâyelerdeki sayılar bağlantılı PR'lardaki ölçümlerdir.
+import Base from '../layouts/Base.astro';
+import { PROJECTS, projectName, projectPath, type Lang } from '../data/projects';
+import { durumBul, tarihYaz } from '../data/durum';
+import { GUVENCE, KISA, SORU, TEST_GUNU, type Guvence, type Sonuc } from '../data/guvence';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const path = tr ? '/tr/nasil-calisiyorum/' : '/en/how-i-work/';
+const alt = tr ? '/en/how-i-work/' : '/tr/nasil-calisiyorum/';
+
+const satirlar = PROJECTS.filter((p) => GUVENCE[p.slug]).map((p) => ({ p, g: GUVENCE[p.slug], d: durumBul(p.slug) }));
+const say = (f: (g: Guvence) => boolean) => satirlar.filter(({ g }) => f(g)).length;
+const toplamTest = satirlar.reduce((t, { g }) => t + (g.islev.sayi ?? 0), 0);
+const n = (x: number) => x.toLocaleString(tr ? 'tr-TR' : 'en-GB');
+const temiz = say((g) => g.guvenlik.durum === 'gecti');
+const tarayicida = say((g) => g.yuk.durum === 'bilgi');
+const ikon = (s: Sonuc) => (s === 'gecti' ? '✓' : s === 'sirada' ? '…' : 'i');
+const veriKisa = (en: string) =>
+  /deleted/.test(en) ? (tr ? 'Ayrı demo alanı, silinir' : 'Own demo space, deleted') : tr ? 'Cihazınızda kalır' : 'Stays on your device';
+const kolonlar = ['islev', 'yuk', 'veri'] as const;
+const gh = (r: string, pr: number) => `https://github.com/ysfdurak/${r}/pull/${pr}`;
+
+const T = tr
+  ? {
+      title: 'Nasıl çalışıyorum: test, güvenlik ve yük',
+      desc: 'Projelerimi nasıl denediğim, bu denemelerin bulduğu gerçek sorunlar ve henüz yapmadıklarım.',
+      lead: 'Bir programın çalışması yetmez; doğru hesapladığını, açık vermediğini ve kalabalıkta yavaşlamadığını göstermek gerekir. Her projede aynı üç alışkanlığı uyguluyorum.',
+      ilke: [
+        [`${n(toplamTest)} otomatik test`, 'Kodu her değiştirdiğimde program kendi kendini dener: hesaplar doğru mu, ekranlar açılıyor mu. Bir test bozulursa yeni sürüm yayına çıkmaz.'],
+        ['Her pazartesi güvenlik taraması', 'Bütün projeler haftada bir aynı kurallarla güvenlik taramasından geçer: bağlantı şifreli mi, tarayıcı korumaları açık mı, bilinen açığı olan bir parça var mı.'],
+        ['Gerçekçi yük, sonra 1000 kişi', 'Önce sahadaki gerçek kullanımı tahmin ederim (ör. 1000 çalışanlı bir depoda vardiya başında kioskta yüzlerce kişi, İSG bildiriminde aynı anda birkaç düzine). Sonra her sunucu uygulamasını 1000 kişiyle, aynı sunucudaki öteki projeler de yükteyken zorlarım. Amaç “1000 kişiyi kaldırır” demek değil; düşük yükte gizli kalan tasarım hatalarını görünür yapmak. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok.'],
+      ],
+      hikayeH: 'Bu denemelerin bulduğu gerçek sorunlar',
+      hikayeAlt: 'Yalnız yük değil: ölçümün kendisi, yan etkiler ve doğruluk. Her biri önce/sonra ölçümüyle; ayrıntı bağlantıdaki değişiklik kaydında.',
+      hikaye: [
+        { tur: 'Ölçümün kendisi', baslik: 'Test, bulması gereken hatayı saklıyordu', once: '6. kişide 15 dk kilit (Nabız)', sonra: 'vardiya başı sorunsuz', metin: 'Şirkette herkes aynı dış IP’den ya da ortak tabletten girer. Giriş sınırı doğru girişleri de saydığı için vardiya başında 6. kişiden sonra herkes kilitlenirdi; Zimmet’te 31. PIN’de. Yük testi bu sınırı atladığı için hiç görmedi. Artık yalnız yanlış deneme sayılıyor ve test sınırı atlamıyor.', url: gh('nabiz', 24) },
+        { tur: 'Ölçümün kendisi', baslik: 'Emanet 1000 kişide çöktü; yarısı test hatasıydı', once: 'bellek bitti, sunucu kapandı', sonra: '0,05 sn, hata yok', metin: 'Gerçek bir sorun vardı: model eğitimi bütün isteklerin önünü kesiyordu, düzeltildi. Ama sanal kullanıcılar saniyede bir tıklıyordu; insan okur, düşünür. Senaryo sahadaki sıklığa çekilince kalan “çöküş” de kayboldu.', url: gh('emanet', 13) },
+        { tur: 'Yük', baslik: 'Zimmet: vardiya başında PIN kontrolü sistemi durduruyordu', once: '30 sn, isteklerin %17’si başarısız', sonra: '0,02 sn, hata yok', metin: 'Her PIN kontrolü sunucuyu kısa bir an kilitliyordu; tek kişide fark edilmiyor, yüzlerce kişide birikiyordu. Kontrol arka plana alındı, aynı vardiyada aynı kişi için bir kez yapılıyor.', url: gh('zimmet', 11) },
+        { tur: 'Yük', baslik: 'Nabız: başka bir proje yavaşlayınca o da yavaşlıyordu', once: 'en yavaş isteklerde 1,7 sn', sonra: '0,02 sn', metin: 'Ekipman kartı her açılışta Arıza Defteri’ne soruyordu; Arıza Defteri yoğunken Nabız da bekliyordu. Cevap 30 saniye saklanıyor, aynı anda gelen 50 istek tek soruya iniyor.', url: gh('nabiz', 21) },
+        { tur: 'Yan etki', baslik: 'Kalkan: iyileştirme sanılan dizin bir sorguyu yavaşlattı', once: 'pano 0,37 sn', sonra: '0,07 sn', metin: 'Pano her açılışta bütün bildirimleri baştan sayıyordu; dizin eklendi. Ama yeni dizin veritabanını risk sorgusunda yanlış yola soktu. Her değişiklik yeniden ölçüldüğü için fark edildi ve sorguya doğru dizin gösterildi.', url: gh('kalkan', 11) },
+        { tur: 'Doğruluk', baslik: 'Karşılaştırdığım kütüphanenin kendisinde hata çıktı', once: 'kütüphane: 464 gün', sonra: 'doğrusu: 54 gün', metin: 'Nabız Analiz’in bakım aralığı hesabını bağımsız yazılmış bir güvenilirlik kütüphanesiyle karşılaştırdım. Sonuçlar tutmadı; hata kütüphanedeydi (iki maliyetin yeri karışmış). Test artık bunu kanıt olarak tutuyor.', url: gh('nabiz-analiz', 10) },
+      ],
+      onceL: 'Önce', sonraL: 'Sonra', kanit: 'Değişiklik kaydı',
+      yokH: 'Henüz yapılmayanlar',
+      yok: [
+        'Bağımsız kullanıcılarla test ve gerçek bir kurumda kullanım henüz yok.',
+        'Sitedeki sunucu projelerinden yalnız Pusula 1000 kişiyle ölçüldü; ötekilerin senaryoları yazılıyor. Yukarıdaki Zimmet, Kalkan, Nabız ve Emanet pilot aşamasında, siteye pilottan sonra gelecek.',
+        'Bazı kurallar uzman onayı bekliyor (ör. İSG kuralları, ergonomi puanları); her projenin sayfasında “Bilinen sınır” olarak yazılı.',
+      ],
+      tumH: `Tüm projeler (${satirlar.length})`,
+      tumAlt: `Güvenlik taraması ${temiz}/${satirlar.length} projede temiz olduğu için tabloda ayrıca gösterilmiyor. Test sayıları ${tarihYaz(TEST_GUNU, lang)} tarihli.`,
+      proje: 'Proje', son: 'Son doğrulama',
+      gizlilik: 'Gizlilik politikası',
+    }
+  : {
+      title: 'How I work: testing, security and load',
+      desc: 'How I check my projects, the real problems those checks found, and what I have not done yet.',
+      lead: 'Software that runs is not enough; it has to calculate correctly, not leak, and not slow down in a crowd. I apply the same three habits to every project.',
+      ilke: [
+        [`${n(toplamTest)} automated tests`, 'Every time I change the code, the program tests itself: are the calculations right, do the screens open. If a test breaks, the new version is not released.'],
+        ['A security scan every Monday', 'All projects go through the same security scan each week: is the connection encrypted, are browser protections on, is any component known to be vulnerable.'],
+        ['Realistic load, then 1,000 users', 'First I estimate real usage (e.g. hundreds at a warehouse kiosk at shift start, a few dozen at once for safety reports). Then I push every server app to 1,000 users while the other projects on the same server are also under load. The point is not to claim “handles 1,000 users” but to expose design flaws that stay hidden at low load. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test.'],
+      ],
+      hikayeH: 'Real problems these checks found',
+      hikayeAlt: 'Not just load: the measurement itself, side effects and correctness. Each with a before/after measurement; details in the linked change.',
+      hikaye: [
+        { tur: 'The measurement itself', baslik: 'The test was hiding the bug it should have found', once: 'locked at the 6th person (Nabız)', sonra: 'shift start works', metin: 'At a company everyone comes from one external IP or a shared tablet. The login limit counted successful logins too, so at shift start everyone after the 6th person was locked out; in Zimmet after the 31st PIN. The load test bypassed that limit, so it never saw it. Now only wrong attempts count and the test no longer bypasses the limit.', url: gh('nabiz', 24) },
+        { tur: 'The measurement itself', baslik: 'Emanet crashed at 1,000 users; half of it was the test', once: 'out of memory, server down', sonra: '0.05 s, no errors', metin: 'There was a real problem: model training blocked every other request, and it was fixed. But the virtual users clicked every second; people read and think. Once the scenario matched real usage, the rest of the “crash” disappeared.', url: gh('emanet', 13) },
+        { tur: 'Load', baslik: 'Zimmet: PIN checks froze the system at shift start', once: '30 s, 17% of requests failed', sonra: '0.02 s, no errors', metin: 'Each PIN check briefly blocked the server; unnoticeable for one person, it piled up with hundreds. The check now runs in the background and only once per person per shift.', url: gh('zimmet', 11) },
+        { tur: 'Load', baslik: 'Nabız: it slowed down whenever another project did', once: '1.7 s for the slowest requests', sonra: '0.02 s', metin: 'The equipment card asked Arıza Defteri on every visit, so Nabız waited whenever Arıza Defteri was busy. The answer is now kept for 30 seconds and 50 simultaneous requests become one.', url: gh('nabiz', 21) },
+        { tur: 'Side effect', baslik: 'Kalkan: an index meant as a fix slowed a query down', once: 'dashboard 0.37 s', sonra: '0.07 s', metin: 'The dashboard recounted every report on each visit, so an index was added. But the new index sent the database down the wrong path for the risk query. Because every change is measured again, it was caught and the query was pointed to the right index.', url: gh('kalkan', 11) },
+        { tur: 'Correctness', baslik: 'The library I compared against had the bug', once: 'library: 464 days', sonra: 'correct: 54 days', metin: 'I checked Nabız Analiz’s maintenance-interval result against an independently written reliability library. They disagreed; the bug was in the library (two costs swapped). The test now keeps this as evidence.', url: gh('nabiz-analiz', 10) },
+      ],
+      onceL: 'Before', sonraL: 'After', kanit: 'Change record',
+      yokH: 'Not done yet',
+      yok: [
+        'No testing with independent users and no use in a real organization yet.',
+        'Of the server projects on this site, only Pusula has been measured with 1,000 users; scenarios for the others are being written. Zimmet, Kalkan, Nabız and Emanet above are in pilot and will join the site afterwards.',
+        'Some rules await expert review (e.g. safety rules, ergonomics scores); each project page lists these under “Known limit”.',
+      ],
+      tumH: `All projects (${satirlar.length})`,
+      tumAlt: `The security scan is clean for ${temiz}/${satirlar.length} projects, so it is not repeated in the table. Test counts as of ${tarihYaz(TEST_GUNU, lang)}.`,
+      proje: 'Project', son: 'Last verified',
+      gizlilik: 'Privacy policy',
+    };
+---
+<Base lang={lang} title={T.title} description={T.desc} path={path} altPath={alt}>
+  <article class="wrap nasil">
+    <h1>{T.title}</h1>
+    <p class="lead">{T.lead}</p>
+
+    <div class="nasil-ilke">
+      {T.ilke.map(([b, m]) => (
+        <section class="card"><h2>{b}</h2><p>{m}</p></section>
+      ))}
+    </div>
+
+    <h2>{T.hikayeH}</h2>
+    <p class="alt">{T.hikayeAlt}</p>
+    <div class="nasil-hikaye">
+      {T.hikaye.map((h) => (
+        <section class="card">
+          <p class="tur">{h.tur}</p>
+          <h3>{h.baslik}</h3>
+          <dl class="fark"><div><dt>{T.onceL}</dt><dd>{h.once}</dd></div><div class="sonra"><dt>{T.sonraL}</dt><dd>{h.sonra}</dd></div></dl>
+          <p>{h.metin}</p>
+          <p class="kanit"><a href={h.url} rel="noopener">{T.kanit} ↗</a></p>
+        </section>
+      ))}
+    </div>
+
+    <h2>{T.yokH}</h2>
+    <ul class="nasil-yok">{T.yok.map((m) => <li>{m}</li>)}</ul>
+
+    <details class="nasil-tum">
+      <summary>{T.tumH}</summary>
+      <p class="alt">{T.tumAlt}</p>
+      <div class="guvence-tablo" role="region" aria-label={T.tumH} tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{T.proje}</th>
+              {kolonlar.map((k) => <th scope="col">{SORU[k][lang]}</th>)}
+              <th scope="col">{T.son}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {satirlar.map(({ p, g, d }) => (
+              <tr>
+                <th scope="row"><a href={projectPath(p, lang) + '#dogrulama-baslik'}>{projectName(p, lang)}</a></th>
+                {kolonlar.map((k) => {
+                  const s = g[k];
+                  if (!s) return <td class="bos" data-baslik={SORU[k][lang]}>—</td>;
+                  const kisa = k === 'veri' ? veriKisa(s.en) : k === 'islev' && s.sayi ? (tr ? `${s.sayi} test geçti` : `${s.sayi} tests pass`) : KISA[k][s.durum][lang];
+                  return (
+                    <td data-durum={s.durum} data-baslik={SORU[k][lang]} title={s[lang].trim()}>
+                      <span class="dog-ikon kucuk" aria-hidden="true">{ikon(s.durum)}</span> {kisa}
+                    </td>
+                  );
+                })}
+                <td data-baslik={T.son}>{d && <time datetime={d.dogrulama}>{tarihYaz(d.dogrulama, lang)}</time>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <p><a href={tr ? '/tr/gizlilik/' : '/en/privacy/'}>{T.gizlilik} →</a></p>
+  </article>
+</Base>
+
+<style>
+  .nasil h1 { margin-bottom: 0.6rem; }
+  .nasil .lead { max-width: 52rem; }
+  .nasil > h2 { margin-top: 2.2rem; }
+  .nasil .alt { color: var(--ink-soft); margin-top: -0.3rem; }
+  .nasil-ilke { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.9rem; margin: 1.4rem 0 0.5rem; }
+  .nasil-ilke section { padding: 1rem 1.1rem; }
+  .nasil-ilke h2 { margin: 0 0 0.4rem; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .nasil-ilke p { margin: 0; font-size: 0.93rem; line-height: 1.6; }
+  .nasil-hikaye { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0.9rem; }
+  .nasil-hikaye section { padding: 1rem 1.15rem; display: flex; flex-direction: column; }
+  .nasil-hikaye .tur { margin: 0 0 0.3rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #0f766e; }
+  .nasil-hikaye h3 { margin: 0 0 0.6rem; font-size: 1.02rem; line-height: 1.4; }
+  .nasil-hikaye p { margin: 0 0 0.6rem; font-size: 0.93rem; line-height: 1.6; }
+  .nasil-hikaye .fark { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0 0 0.7rem; }
+  .nasil-hikaye .fark div { padding: 0.4rem 0.65rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--ink-soft) 10%, transparent); }
+  .nasil-hikaye .fark .sonra { background: color-mix(in srgb, #0f766e 14%, transparent); }
+  .nasil-hikaye .fark dt { font-size: 0.7rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+  .nasil-hikaye .fark dd { margin: 0.1rem 0 0; font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
+  .nasil-hikaye .kanit { margin-top: auto; font-size: 0.85rem; }
+  .nasil-yok li { margin-bottom: 0.35rem; line-height: 1.55; }
+  .nasil-tum { margin: 2rem 0 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; }
+  .nasil-tum summary { cursor: pointer; font-weight: 650; font-size: 1.05rem; }
+  .nasil-tum[open] summary { margin-bottom: 0.6rem; }
+  .guvence-tablo table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .guvence-tablo th, .guvence-tablo td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  .guvence-tablo tbody th { font-weight: 600; }
+  .guvence-tablo td.bos { color: var(--ink-soft); }
+  .guvence-tablo .dog-ikon.kucuk { width: 1.3rem; height: 1.3rem; font-size: 0.72rem; display: inline-grid; vertical-align: -0.3em; margin-right: 0.2rem; }
+  /* Telefonda tablo yerine proje başına küçük kart: yana kaydırma yok */
+  @media (max-width: 640px) {
+    .guvence-tablo thead { display: none; }
+    .guvence-tablo tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+    .guvence-tablo th, .guvence-tablo td { display: flex; justify-content: space-between; gap: 0.8rem; border: 0; padding: 0.2rem 0; }
+    .guvence-tablo td::before { content: attr(data-baslik); color: var(--ink-soft); font-size: 0.82rem; }
+  }
+</style>

@@ -1,0 +1,1132 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Emanet proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-emanet",
+      "ad": "Emanet + Usta proje dosyası",
+      "giris": "Emanet + Usta iki fikrin tek üründe birleşmesi. **Usta**, destek çağrılarını geçmiş çağrılardan öğrenerek doğru kişiye yönlendirir ve benzer çağrının nasıl çözüldüğünü gösterir. **Emanet**, aynı çağrılardan \"bir işi kaç kişi biliyor, o kişi giderse ne kırılır\" haritasını çıkarır ve bunu eğitim planına, devir sürecine çevirir. Kaynaklar: emanet `docs/PROJE.md`, `docs/HAKIMIYET.md`, `docs/VAKA_NOTU.md`. Canlı: emanet.ysfdurak.com (kurgusal veri, her gece sıfırlanır)."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pe-projeler-emanet-01",
+      "tur": "yaz",
+      "soru": "Emanet + Usta tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Açılış ekranı günün işini gösterir: açık çağrılar, bekleyen kararlar ve en riskli konular. Üst menü kullanıcının sorusuyla adlandırıldı: Bugün, Çağrılar, Riskler, Eğitim, Daha fazla.",
+      "ozet": {
+        "konu": "Emanet + Usta tek ekranda",
+        "arka": "**Nerede:** emanet.ysfdurak.com → Bugün\n\n**Ne işe yarar:** Açılış ekranı günün işini gösterir: açık çağrılar, bekleyen kararlar ve en riskli konular. Üst menü kullanıcının sorusuyla adlandırıldı: Bugün, Çağrılar, Riskler, Eğitim, Daha fazla.",
+        "nerede": "emanet.ysfdurak.com → Bugün",
+        "ne": "Açılış ekranı günün işini gösterir: açık çağrılar, bekleyen kararlar ve en riskli konular. Üst menü kullanıcının sorusuyla adlandırıldı: Bugün, Çağrılar, Riskler, Eğitim, Daha fazla.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "emanet/genel-bakis.webp",
+            "alt": "Bugün ekranı: günün işi ve en riskli konular"
+          },
+          {
+            "src": "emanet/risk-haritasi-tel.webp",
+            "alt": "Telefonda risk haritası (390 px)"
+          }
+        ],
+        "sayilar": [
+          [
+            "Yüksek riskli konu",
+            "4 (demo, 5.12.2026)"
+          ],
+          [
+            "Konu tahmini",
+            "%91 (eski kural %64)"
+          ],
+          [
+            "Çözen ilk üçte",
+            "%92 (eski kural %69)"
+          ],
+          [
+            "Model eğitimi",
+            "0,77 sn (900 çağrı)"
+          ]
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "Bugün ekranı",
+        "kullanıcının sorusuyla menü",
+        "risk ve çağrı birlikte"
+      ],
+      "ipuclari": [
+        "emanet.ysfdurak.com → Bugün",
+        "Emanet + Usta proje dosyası › Bir bakışta",
+        "Açılış ekranı günün işini gösterir:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Emanet + Usta tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Destek çağrıları zamanla hep \"en iyi bilen\" kişiye gider; bilgi birkaç kişide toplanır. O kişi izne çıkınca, ayrılınca ya da sistem değişince iş durur. Çağrı sistemleri çağrıyı sınıflandırır ama bu bağımlılığı göstermez. Senin projelerinde: Kendi depo operasyonundan gelen gözlem: sipariş dalgası gibi kritik bir konuyu çağrıların %97'sinde tek kişi çözüyor (demo verisinde risk puanı 99).",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Destek çağrıları zamanla hep \"en iyi bilen\" kişiye gider; bilgi birkaç kişide toplanır. O kişi izne çıkınca, ayrılınca ya da sistem değişince iş durur. Çağrı sistemleri çağrıyı sınıflandırır ama bu bağımlılığı göstermez.\n\n**Senin projelerinde:** Kendi depo operasyonundan gelen gözlem: sipariş dalgası gibi kritik bir konuyu çağrıların %97'sinde tek kişi çözüyor (demo verisinde risk puanı 99).",
+        "nerede": "",
+        "ne": "Destek çağrıları zamanla hep \"en iyi bilen\" kişiye gider; bilgi birkaç kişide toplanır. O kişi izne çıkınca, ayrılınca ya da sistem değişince iş durur. Çağrı sistemleri çağrıyı sınıflandırır ama bu bağımlılığı göstermez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kendi depo operasyonundan gelen gözlem: sipariş dalgası gibi kritik bir konuyu çağrıların %97'sinde tek kişi çözüyor (demo verisinde risk puanı 99).",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "bilgi birkaç kişide",
+        "kişi gidince iş durur",
+        "çağrı sistemi göstermez"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün",
+        "Emanet + Usta proje dosyası › Ürün",
+        "Destek çağrıları zamanla hep \"en iyi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çağrıyı açan çalışan (iki aşamalı form: sorunu yazar, sistem konu önerir, gerekli soruları sorar), çözen uzman (benzer çağrıların çözüm yolu), destek ekibi yöneticisi (risk haritası, \"biri yoksa\" analizi), İK ve eğitim birimi (eğitim planı, devir).",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Çağrıyı açan çalışan (iki aşamalı form: sorunu yazar, sistem konu önerir, gerekli soruları sorar), çözen uzman (benzer çağrıların çözüm yolu), destek ekibi yöneticisi (risk haritası, \"biri yoksa\" analizi), İK ve eğitim birimi (eğitim planı, devir).",
+        "nerede": "",
+        "ne": "Çağrıyı açan çalışan (iki aşamalı form: sorunu yazar, sistem konu önerir, gerekli soruları sorar), çözen uzman (benzer çağrıların çözüm yolu), destek ekibi yöneticisi (risk haritası, \"biri yoksa\" analizi), İK ve eğitim birimi (eğitim planı, devir).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "emanet/cagri-ac-tel.webp",
+            "alt": "Telefonda çağrı açma: önce sorun, sonra konuya özel sorular"
+          },
+          {
+            "src": "emanet/cagri-kuyrugu.webp",
+            "alt": "Çözen için kuyruk"
+          }
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "çağrı açan",
+        "çözen",
+        "yönetici",
+        "İK eğitim"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün",
+        "Emanet + Usta proje dosyası › Ürün",
+        "Çağrıyı açan çalışan (iki aşamalı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Klasik çağrı sistemleri (ServiceNow, Jira Service Management, Freshservice) çağrıyı yönlendirir ve ölçer ama kişiye bağımlılığı bir risk olarak ölçmez. Yetkinlik matrisleri ise beyana dayanır (\"kâğıtta 5 kişi biliyor\"). Emanet yetkinliği gerçek çözüm kayıtlarından çıkarır (\"haritada 1 kişi çözüyor\") ve sonucu eğitim planına bağlar.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Klasik çağrı sistemleri (ServiceNow, Jira Service Management, Freshservice) çağrıyı yönlendirir ve ölçer ama kişiye bağımlılığı bir risk olarak ölçmez. Yetkinlik matrisleri ise beyana dayanır (\"kâğıtta 5 kişi biliyor\"). Emanet yetkinliği gerçek çözüm kayıtlarından çıkarır (\"haritada 1 kişi çözüyor\") ve sonucu eğitim planına bağlar.",
+        "nerede": "",
+        "ne": "Klasik çağrı sistemleri (ServiceNow, Jira Service Management, Freshservice) çağrıyı yönlendirir ve ölçer ama kişiye bağımlılığı bir risk olarak ölçmez. Yetkinlik matrisleri ise beyana dayanır (\"kâğıtta 5 kişi biliyor\"). Emanet yetkinliği gerçek çözüm kayıtlarından çıkarır (\"haritada 1 kişi çözüyor\") ve sonucu eğitim planına bağlar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "beyan değil kayıt",
+        "kâğıt ile saha farkı",
+        "eğitim planına bağlanır"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün",
+        "Emanet + Usta proje dosyası › Ürün",
+        "Klasik çağrı sistemleri (ServiceNow,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-04s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bu bir yetkinlik matrisi değil mi?\" diyor.",
+      "cevap": "Hayır: matris beyandır, Emanet davranıştır. Kim gerçekten çözüyor sorusunu son 90 günün çağrılarından cevaplar; kâğıttaki 5 kişiyle sahadaki 1 kişi arasındaki farkı gösterir ve \"bu kişi 21 gün yoksa ne olur\" sorusunu sayıyla cevaplar.",
+      "unite": "projeler-emanet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "beyan değil kayıt",
+        "kâğıt ile saha farkı",
+        "eğitim planına bağlanır"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün",
+        "Emanet + Usta proje dosyası › Ürün",
+        "Klasik çağrı sistemleri (ServiceNow,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-05",
+      "tur": "yaz",
+      "soru": "Usta: çağrı nasıl yönlendiriliyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çağrı metni harf 3–5'li TF-IDF ile sayılara çevrilir, lojistik regresyon konuyu ve olası çözenleri tahmin eder. Sonra açık kurallar devreye girer: izinli ve vardiyada olmayan kişi atlanır, çırak modu açıksa öğrenen kişiye yönlendirilir, paylaştırma kuralı işi tek uzmana yığmaz. Dikkat: Model \"kim çözebilir\"i söyler, \"kime verilsin\"i kural söyler; kural okunabilir ve kapatılabilir.",
+      "ozet": {
+        "konu": "Usta: çağrı nasıl yönlendiriliyor?",
+        "arka": "**Nerede:** `emanet/ogrenme.py`, `emanet/usta.py`\n\n**Ne işe yarar:** Çağrı metni harf 3–5'li TF-IDF ile sayılara çevrilir, lojistik regresyon konuyu ve olası çözenleri tahmin eder. Sonra açık kurallar devreye girer: izinli ve vardiyada olmayan kişi atlanır, çırak modu açıksa öğrenen kişiye yönlendirilir, paylaştırma kuralı işi tek uzmana yığmaz.\n\n**Alternatifler:** Kural listesi (eskiyor, alt sorunları ayıramıyor: yazıcının ağ sorununu başka, ribon sorununu başka kişi çözüyor); derin öğrenme (veri az, açıklanamaz); büyük dil modeli (veri dışarı çıkar, maliyet).\n\n**Dikkat:** Model \"kim çözebilir\"i söyler, \"kime verilsin\"i kural söyler; kural okunabilir ve kapatılabilir.",
+        "nerede": "`emanet/ogrenme.py`, `emanet/usta.py`",
+        "ne": "Çağrı metni harf 3–5'li TF-IDF ile sayılara çevrilir, lojistik regresyon konuyu ve olası çözenleri tahmin eder. Sonra açık kurallar devreye girer: izinli ve vardiyada olmayan kişi atlanır, çırak modu açıksa öğrenen kişiye yönlendirilir, paylaştırma kuralı işi tek uzmana yığmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kural listesi (eskiyor, alt sorunları ayıramıyor: yazıcının ağ sorununu başka, ribon sorununu başka kişi çözüyor); derin öğrenme (veri az, açıklanamaz); büyük dil modeli (veri dışarı çıkar, maliyet).",
+        "proje": "",
+        "dikkat": "Model \"kim çözebilir\"i söyler, \"kime verilsin\"i kural söyler; kural okunabilir ve kapatılabilir.",
+        "ekran": [
+          {
+            "src": "emanet/cagri-oneri.webp",
+            "alt": "\"Yazıcı çevrimdışı\" yazılınca: konu tahmini, çözüm kartı ve benzer çağrıların çözüm yolları"
+          }
+        ],
+        "akis": [
+          "Sorunu kendi cümlenle yaz",
+          "harf 3–5'li TF-IDF ile sayılara çevir",
+          "lojistik regresyon konu ve çözen olasılığı verir",
+          "kurallar: izin, vardiya, çırak, iş yükü, paylaştırma",
+          "çözen kişi + çözüm kartı + geçmişte nasıl çözüldü"
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "TF-IDF harf n-gram",
+        "lojistik regresyon",
+        "izin vardiya çırak paylaştırma",
+        "model ve kural ayrı"
+      ],
+      "ipuclari": [
+        "`emanet/ogrenme.py`, `emanet/usta.py`",
+        "Emanet + Usta proje dosyası › Çalışma mantığı",
+        "Çağrı metni harf 3–5'li TF-IDF ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Usta: çağrı nasıl yönlendiriliyor?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-05a",
+      "tur": "mulakatci",
+      "soru": "Usta: çağrı nasıl yönlendiriliyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Kural listesi (eskiyor, alt sorunları ayıramıyor: yazıcının ağ sorununu başka, ribon sorununu başka kişi çözüyor); derin öğrenme (veri az, açıklanamaz); büyük dil modeli (veri dışarı çıkar, maliyet).",
+      "unite": "projeler-emanet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "TF-IDF harf n-gram",
+        "lojistik regresyon",
+        "izin vardiya çırak paylaştırma",
+        "model ve kural ayrı"
+      ],
+      "ipuclari": [
+        "`emanet/ogrenme.py`, `emanet/usta.py`",
+        "Emanet + Usta proje dosyası › Çalışma mantığı",
+        "Çağrı metni harf 3–5'li TF-IDF ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Usta: çağrı nasıl yönlendiriliyor?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-06",
+      "tur": "yaz",
+      "soru": "Kişi modeli: \"kime verilirdi\" değil \"kim iyi çözer\": ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Geçmiş atamalardan öğrenen model uzmanı tekrar tekrar önerir ve Emanet'in azaltmaya çalıştığı bağımlılığı besler. Bu yüzden her eğitim çağrısı `konunun ortanca süresi / bu çağrının süresi` kadar ağırlık alır (0,5–1,5; açan \"çözüldü\" dediyse ×1,1): yavaş çözülenler az sayılır. İş yükü kuralı: seçilen kişinin 3 ya da daha fazla açık çağrısı varsa konuyu bilen daha boş biri seçilir. Paylaştırma: vardiyada konunun %60'ından fazlasını tek kişi çözüyorsa çağrı konuyu bilen başka birine gider (acil ve kritik çağrıda yapılmaz). Senin projelerinde: Kurallardan öğrenmeye geçince kişi tahmininde ilk üçte isabet %69'dan %92'ye çıktı (demo verisi, zaman bazlı değerlendirme).",
+      "ozet": {
+        "konu": "Kişi modeli: \"kime verilirdi\" değil \"kim iyi çözer\"",
+        "arka": "**Nerede:** `ogrenme.py` → kalite ağırlıklı eğitim\n\n**Ne işe yarar:** Geçmiş atamalardan öğrenen model uzmanı tekrar tekrar önerir ve Emanet'in azaltmaya çalıştığı bağımlılığı besler. Bu yüzden her eğitim çağrısı `konunun ortanca süresi / bu çağrının süresi` kadar ağırlık alır (0,5–1,5; açan \"çözüldü\" dediyse ×1,1): yavaş çözülenler az sayılır. İş yükü kuralı: seçilen kişinin 3 ya da daha fazla açık çağrısı varsa konuyu bilen daha boş biri seçilir. Paylaştırma: vardiyada konunun %60'ından fazlasını tek kişi çözüyorsa çağrı konuyu bilen başka birine gider (acil ve kritik çağrıda yapılmaz).\n\n**Senin projelerinde:** Kurallardan öğrenmeye geçince kişi tahmininde ilk üçte isabet %69'dan %92'ye çıktı (demo verisi, zaman bazlı değerlendirme).",
+        "nerede": "`ogrenme.py` → kalite ağırlıklı eğitim",
+        "ne": "Geçmiş atamalardan öğrenen model uzmanı tekrar tekrar önerir ve Emanet'in azaltmaya çalıştığı bağımlılığı besler. Bu yüzden her eğitim çağrısı `konunun ortanca süresi / bu çağrının süresi` kadar ağırlık alır (0,5–1,5; açan \"çözüldü\" dediyse ×1,1): yavaş çözülenler az sayılır. İş yükü kuralı: seçilen kişinin 3 ya da daha fazla açık çağrısı varsa konuyu bilen daha boş biri seçilir. Paylaştırma: vardiyada konunun %60'ından fazlasını tek kişi çözüyorsa çağrı konuyu bilen başka birine gider (acil ve kritik çağrıda yapılmaz).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kurallardan öğrenmeye geçince kişi tahmininde ilk üçte isabet %69'dan %92'ye çıktı (demo verisi, zaman bazlı değerlendirme).",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "emanet/ogrenme.webp",
+            "alt": "Model nasıl öğreniyor: zamana göre ayrılmış testte model ve eski kural"
+          }
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kalite ağırlığı",
+        "bağımlılığı beslememek",
+        "zaman bazlı ölçüm"
+      ],
+      "ipuclari": [
+        "`ogrenme.py` → kalite ağırlıklı eğitim",
+        "Emanet + Usta proje dosyası › Çalışma mantığı",
+        "Geçmiş atamalardan öğrenen model…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kişi modeli: \"kime verilirdi\" değil \"kim iyi çözer\""
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-07",
+      "tur": "yaz",
+      "soru": "Emanet: risk puanı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`puan = 100 × (0,45 × yoğunlaşma + 0,35 × yedek riski + 0,20 × yazısızlık) × kritiklik çarpanı`. Yoğunlaşma: son 90 günde en çok çözenin payı; yedek riski: konuyu en az 3 kez çözmüş kişi sayısından; yazısızlık: çözüm kartı yoksa 1. 60 ve üzeri kırmızı, 35–59 sarı. Dikkat: Ağırlıklar bir tercihtir, veriyle kanıtlanmış gerçek değil: \"önceliği bağımlılığa verdim; kurum isterse tek satırda değişir.\" Seyrek konularda yetkinlik eşiği 2'ye iner, yoksa nadir ama kritik konuda herkes yetkinsiz görünür.",
+      "ozet": {
+        "konu": "Emanet: risk puanı",
+        "arka": "**Nerede:** `emanet/risk.py` → `puan_hesapla`\n\n**Ne işe yarar:** `puan = 100 × (0,45 × yoğunlaşma + 0,35 × yedek riski + 0,20 × yazısızlık) × kritiklik çarpanı`. Yoğunlaşma: son 90 günde en çok çözenin payı; yedek riski: konuyu en az 3 kez çözmüş kişi sayısından; yazısızlık: çözüm kartı yoksa 1. 60 ve üzeri kırmızı, 35–59 sarı.\n\n**Dikkat:** Ağırlıklar bir tercihtir, veriyle kanıtlanmış gerçek değil: \"önceliği bağımlılığa verdim; kurum isterse tek satırda değişir.\" Seyrek konularda yetkinlik eşiği 2'ye iner, yoksa nadir ama kritik konuda herkes yetkinsiz görünür.",
+        "nerede": "`emanet/risk.py` → `puan_hesapla`",
+        "ne": "`puan = 100 × (0,45 × yoğunlaşma + 0,35 × yedek riski + 0,20 × yazısızlık) × kritiklik çarpanı`. Yoğunlaşma: son 90 günde en çok çözenin payı; yedek riski: konuyu en az 3 kez çözmüş kişi sayısından; yazısızlık: çözüm kartı yoksa 1. 60 ve üzeri kırmızı, 35–59 sarı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Ağırlıklar bir tercihtir, veriyle kanıtlanmış gerçek değil: \"önceliği bağımlılığa verdim; kurum isterse tek satırda değişir.\" Seyrek konularda yetkinlik eşiği 2'ye iner, yoksa nadir ama kritik konuda herkes yetkinsiz görünür.",
+        "ekran": [
+          {
+            "src": "emanet/risk-haritasi.webp",
+            "alt": "Risk haritası: \"kâğıtta 3 kişi, fiilen 1 kişi\" farkı her satırda"
+          }
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "yoğunlaşma 0",
+        "45",
+        "yedek riski 0",
+        "35",
+        "yazısızlık 0",
+        "20",
+        "kritiklik",
+        "ağırlık tercih"
+      ],
+      "ipuclari": [
+        "`emanet/risk.py` → `puan_hesapla`",
+        "Emanet + Usta proje dosyası › Çalışma mantığı",
+        "`puan = 100 × (0,45 × yoğunlaşma +…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Emanet: risk puanı"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-08",
+      "tur": "yaz",
+      "soru": "Ya giderse ve eğitim planı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir kişi belirli gün yoksa hangi konular yedeksiz kalır, ne kadar ek bekleme olur. Eğitim planı bütçeli seçimdir (dinamik programlama): sınırlı saatle yeşil sınırının üstündeki riski en çok düşüren eğitimler seçilir; takvim bunları haftalara ve günlere kişi başı sınırla yerleştirir. Senin projelerinde: İlk sürüm toplam puan düşüşünü büyütüyordu; plan ucuz ve önemsiz konulara dağıldı. Amaç değişince 60 saatle kırmızı konu 4'ten 0'a indi. Depo çalışanının iş varken eğitime çekilemeyeceği kısıtı takvimde günlük ve haftalık sınır oldu.",
+      "ozet": {
+        "konu": "Ya giderse ve eğitim planı",
+        "arka": "**Nerede:** `risk.py` → `ya_giderse`, `egitim_plani`; `takvim.py`\n\n**Ne işe yarar:** Bir kişi belirli gün yoksa hangi konular yedeksiz kalır, ne kadar ek bekleme olur. Eğitim planı bütçeli seçimdir (dinamik programlama): sınırlı saatle yeşil sınırının üstündeki riski en çok düşüren eğitimler seçilir; takvim bunları haftalara ve günlere kişi başı sınırla yerleştirir.\n\n**Senin projelerinde:** İlk sürüm toplam puan düşüşünü büyütüyordu; plan ucuz ve önemsiz konulara dağıldı. Amaç değişince 60 saatle kırmızı konu 4'ten 0'a indi. Depo çalışanının iş varken eğitime çekilemeyeceği kısıtı takvimde günlük ve haftalık sınır oldu.",
+        "nerede": "`risk.py` → `ya_giderse`, `egitim_plani`; `takvim.py`",
+        "ne": "Bir kişi belirli gün yoksa hangi konular yedeksiz kalır, ne kadar ek bekleme olur. Eğitim planı bütçeli seçimdir (dinamik programlama): sınırlı saatle yeşil sınırının üstündeki riski en çok düşüren eğitimler seçilir; takvim bunları haftalara ve günlere kişi başı sınırla yerleştirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İlk sürüm toplam puan düşüşünü büyütüyordu; plan ucuz ve önemsiz konulara dağıldı. Amaç değişince 60 saatle kırmızı konu 4'ten 0'a indi. Depo çalışanının iş varken eğitime çekilemeyeceği kısıtı takvimde günlük ve haftalık sınır oldu.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "emanet/ya-giderse.webp",
+            "alt": "Biri yoksa: Murat Özkan 21 gün yoksa etkilenen konular ve ek bekleme"
+          },
+          {
+            "src": "emanet/egitim-plani.webp",
+            "alt": "Eğitim planı: bütçe, takvim ve plandan sonraki risk"
+          }
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "yedeksiz konu",
+        "dinamik programlama",
+        "bütçe",
+        "takvim sınırı"
+      ],
+      "ipuclari": [
+        "`risk.py` → `ya_giderse`, `egitim_plani`; `takvim.py`",
+        "Emanet + Usta proje dosyası › Çalışma mantığı",
+        "Bir kişi belirli gün yoksa hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Ya giderse ve eğitim planı"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-09",
+      "tur": "yaz",
+      "soru": "Devir süreci: rapordan sürece: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Biri ayrılıyor\" bir rapor değil süreçtir: devir başlatılır, kimin neyi öğreneceği planlanır, ilerleme gerçek çağrı kayıtlarıyla izlenir, devir dosyası üretilir. Tamamlanma beyanla değil, öğrenen kişinin konuyu gerçekten çözmesiyle ölçülür.",
+      "ozet": {
+        "konu": "Devir süreci: rapordan sürece",
+        "arka": "**Nerede:** `devir.py`, `takip.py`\n\n**Ne işe yarar:** \"Biri ayrılıyor\" bir rapor değil süreçtir: devir başlatılır, kimin neyi öğreneceği planlanır, ilerleme gerçek çağrı kayıtlarıyla izlenir, devir dosyası üretilir. Tamamlanma beyanla değil, öğrenen kişinin konuyu gerçekten çözmesiyle ölçülür.",
+        "nerede": "`devir.py`, `takip.py`",
+        "ne": "\"Biri ayrılıyor\" bir rapor değil süreçtir: devir başlatılır, kimin neyi öğreneceği planlanır, ilerleme gerçek çağrı kayıtlarıyla izlenir, devir dosyası üretilir. Tamamlanma beyanla değil, öğrenen kişinin konuyu gerçekten çözmesiyle ölçülür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "süreç",
+        "plan takibi",
+        "gerçek kayıtla tamamlanma",
+        "devir dosyası"
+      ],
+      "ipuclari": [
+        "`devir.py`, `takip.py`",
+        "Emanet + Usta proje dosyası › Çalışma mantığı",
+        "\"Biri ayrılıyor\" bir rapor değil…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Devir süreci: rapordan sürece"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-10",
+      "tur": "yaz",
+      "soru": "Neden Python + FastAPI + scikit-learn?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Model, optimizasyon ve analiz Python'da doğal; FastAPI hızlı ve türlü API yazar; scikit-learn küçük veride klasik modeli saniyede eğitir.",
+      "ozet": {
+        "konu": "Neden Python + FastAPI + scikit-learn?",
+        "arka": "**Ne işe yarar:** Model, optimizasyon ve analiz Python'da doğal; FastAPI hızlı ve türlü API yazar; scikit-learn küçük veride klasik modeli saniyede eğitir.\n\n**Alternatifler:** Node.js: makine öğrenmesi kütüphaneleri zayıf. Ağır çatı (Django): yönetim paneli ve ORM gereksizdi.",
+        "nerede": "",
+        "ne": "Model, optimizasyon ve analiz Python'da doğal; FastAPI hızlı ve türlü API yazar; scikit-learn küçük veride klasik modeli saniyede eğitir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Node.js: makine öğrenmesi kütüphaneleri zayıf. Ağır çatı (Django): yönetim paneli ve ORM gereksizdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Python ML doğal",
+        "FastAPI",
+        "scikit-learn",
+        "Node ML zayıf"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Model, optimizasyon ve analiz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden Python + FastAPI + scikit-learn?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-10a",
+      "tur": "mulakatci",
+      "soru": "Neden Python + FastAPI + scikit-learn?: başka hangi yollar var, neden bu?",
+      "cevap": "Node.js: makine öğrenmesi kütüphaneleri zayıf. Ağır çatı (Django): yönetim paneli ve ORM gereksizdi.",
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Python ML doğal",
+        "FastAPI",
+        "scikit-learn",
+        "Node ML zayıf"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Model, optimizasyon ve analiz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden Python + FastAPI + scikit-learn?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-11",
+      "tur": "yaz",
+      "soru": "Neden VPS ve Docker, neden Cloudflare değil?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Model eğitimi, scikit-learn ve sürekli çalışan arka plan işleri (gece demo üretimi) Workers'ın sınırlarına sığmaz; VPS'te Docker kabı içinde, Caddy arkasında çalışıyor.",
+      "ozet": {
+        "konu": "Neden VPS ve Docker, neden Cloudflare değil?",
+        "arka": "**Ne işe yarar:** Model eğitimi, scikit-learn ve sürekli çalışan arka plan işleri (gece demo üretimi) Workers'ın sınırlarına sığmaz; VPS'te Docker kabı içinde, Caddy arkasında çalışıyor.\n\n**Alternatifler:** Cloudflare Workers (Python ve işlemci süresi sınırlı), yönetilen platform (Render, Railway: kolay ama aylık ücret ve az kontrol).",
+        "nerede": "",
+        "ne": "Model eğitimi, scikit-learn ve sürekli çalışan arka plan işleri (gece demo üretimi) Workers'ın sınırlarına sığmaz; VPS'te Docker kabı içinde, Caddy arkasında çalışıyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Cloudflare Workers (Python ve işlemci süresi sınırlı), yönetilen platform (Render, Railway: kolay ama aylık ücret ve az kontrol).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "model eğitimi",
+        "arka plan işi",
+        "Workers sınırı",
+        "Docker Caddy"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Model eğitimi, scikit-learn ve sürekli…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden VPS ve Docker, neden Cloudflare değil?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-11a",
+      "tur": "mulakatci",
+      "soru": "Neden VPS ve Docker, neden Cloudflare değil?: başka hangi yollar var, neden bu?",
+      "cevap": "Cloudflare Workers (Python ve işlemci süresi sınırlı), yönetilen platform (Render, Railway: kolay ama aylık ücret ve az kontrol).",
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "model eğitimi",
+        "arka plan işi",
+        "Workers sınırı",
+        "Docker Caddy"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Model eğitimi, scikit-learn ve sürekli…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden VPS ve Docker, neden Cloudflare değil?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-12",
+      "tur": "yaz",
+      "soru": "Neden SQLite ve ziyaretçi başına kopya?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tek süreç ve gece yeniden üretilen demo için SQLite yeterli. Her ziyaretçi yazınca kendi veritabanı kopyasını alır (tek dosya kopyası); ziyaretçiler birbirinin metnini görmez ve uçlar değişmeden (`ContextVar`) doğru kopyaya yönelir. Senin projelerinde: Yük testinde bulunan hata: bağlantı sınırı aşılınca kullanımdaki kopyanın bağlantısı kapanabiliyordu; artık kullanımdaki kopya kapatılmıyor ve bir test bunu koruyor.",
+      "ozet": {
+        "konu": "Neden SQLite ve ziyaretçi başına kopya?",
+        "arka": "**Nerede:** `/veri/emanet.db`, `/veri/ziyaretci/*.db`\n\n**Ne işe yarar:** Tek süreç ve gece yeniden üretilen demo için SQLite yeterli. Her ziyaretçi yazınca kendi veritabanı kopyasını alır (tek dosya kopyası); ziyaretçiler birbirinin metnini görmez ve uçlar değişmeden (`ContextVar`) doğru kopyaya yönelir.\n\n**Alternatifler:** Ortak PostgreSQL (gece silinen demo için gereksiz), ortak tablo + ziyaretçi sütunu (unutulan bir süzgeç sızıntı demek).\n\n**Senin projelerinde:** Yük testinde bulunan hata: bağlantı sınırı aşılınca kullanımdaki kopyanın bağlantısı kapanabiliyordu; artık kullanımdaki kopya kapatılmıyor ve bir test bunu koruyor.",
+        "nerede": "`/veri/emanet.db`, `/veri/ziyaretci/*.db`",
+        "ne": "Tek süreç ve gece yeniden üretilen demo için SQLite yeterli. Her ziyaretçi yazınca kendi veritabanı kopyasını alır (tek dosya kopyası); ziyaretçiler birbirinin metnini görmez ve uçlar değişmeden (`ContextVar`) doğru kopyaya yönelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Ortak PostgreSQL (gece silinen demo için gereksiz), ortak tablo + ziyaretçi sütunu (unutulan bir süzgeç sızıntı demek).",
+        "proje": "Yük testinde bulunan hata: bağlantı sınırı aşılınca kullanımdaki kopyanın bağlantısı kapanabiliyordu; artık kullanımdaki kopya kapatılmıyor ve bir test bunu koruyor.",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek süreç",
+        "ziyaretçi kopyası",
+        "ContextVar",
+        "sızıntı yok"
+      ],
+      "ipuclari": [
+        "`/veri/emanet.db`, `/veri/ziyaretci/*.db`",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Tek süreç ve gece yeniden üretilen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden SQLite ve ziyaretçi başına kopya?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-12a",
+      "tur": "mulakatci",
+      "soru": "Neden SQLite ve ziyaretçi başına kopya?: başka hangi yollar var, neden bu?",
+      "cevap": "Ortak PostgreSQL (gece silinen demo için gereksiz), ortak tablo + ziyaretçi sütunu (unutulan bir süzgeç sızıntı demek).",
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek süreç",
+        "ziyaretçi kopyası",
+        "ContextVar",
+        "sızıntı yok"
+      ],
+      "ipuclari": [
+        "`/veri/emanet.db`, `/veri/ziyaretci/*.db`",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Tek süreç ve gece yeniden üretilen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden SQLite ve ziyaretçi başına kopya?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-13",
+      "tur": "yaz",
+      "soru": "Tek çekirdek, iki kapı: web ve MCP: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
+      "ozet": {
+        "konu": "Tek çekirdek, iki kapı: web ve MCP",
+        "arka": "**Nerede:** `api.py`, `mcp_sunucu.py`\n\n**Ne işe yarar:** Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
+        "nerede": "`api.py`, `mcp_sunucu.py`",
+        "ne": "Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Tarayıcı ya da Claude (MCP)",
+          "api.py dış kat: gerçek IP, gövde ve hız sınırı, Origin, MCP anahtarı, güvenlik başlıkları",
+          "ziyaretçi kopyası seçimi",
+          "FastAPI uçları",
+          "usta.py, risk.py, otomasyon.py",
+          "SQLite"
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "aynı işlev",
+        "19 araç",
+        "/mcp",
+        "kural tek yerde"
+      ],
+      "ipuclari": [
+        "`api.py`, `mcp_sunucu.py`",
+        "Emanet + Usta proje dosyası › Mimari ve teknoloji",
+        "Web ekranı ve Claude (MCP, 19 araç)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Tek çekirdek, iki kapı: web ve MCP"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-14",
+      "tur": "yaz",
+      "soru": "Veri dışarı çıkmaz: kendi verinle yerelde: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ziyaretçi kendi çağrı verisini siteye yüklemez; şirket verisiyle denemek isteyen kendi bilgisayarında boş bir veritabanına içe aktarıp rapor alır. Senin projelerinde: Gerçek veriyle kıyas (2 Aralık 2026) bu yolla, veri dışarı çıkmadan yapıldı.",
+      "ozet": {
+        "konu": "Veri dışarı çıkmaz: kendi verinle yerelde",
+        "arka": "**Nerede:** `emanet/yerel.py`\n\n**Ne işe yarar:** Ziyaretçi kendi çağrı verisini siteye yüklemez; şirket verisiyle denemek isteyen kendi bilgisayarında boş bir veritabanına içe aktarıp rapor alır.\n\n**Senin projelerinde:** Gerçek veriyle kıyas (2 Aralık 2026) bu yolla, veri dışarı çıkmadan yapıldı.",
+        "nerede": "`emanet/yerel.py`",
+        "ne": "Ziyaretçi kendi çağrı verisini siteye yüklemez; şirket verisiyle denemek isteyen kendi bilgisayarında boş bir veritabanına içe aktarıp rapor alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Gerçek veriyle kıyas (2 Aralık 2026) bu yolla, veri dışarı çıkmadan yapıldı.",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "siteye yükleme yok",
+        "yerel kurulum",
+        "şirket verisi içeride"
+      ],
+      "ipuclari": [
+        "`emanet/yerel.py`",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Ziyaretçi kendi çağrı verisini siteye…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Veri dışarı çıkmaz: kendi verinle yerelde"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-15",
+      "tur": "yaz",
+      "soru": "Neden yapay zekâ (LLM) yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Görev sınıflandırma; etiketli geçmiş çağrılar var. Klasik model milisaniyede, ücretsiz, kurum içinde ve ölçülebilir çalışıyor; çağrı metni dış servise gitmiyor.",
+      "ozet": {
+        "konu": "Neden yapay zekâ (LLM) yok?",
+        "arka": "**Ne işe yarar:** Görev sınıflandırma; etiketli geçmiş çağrılar var. Klasik model milisaniyede, ücretsiz, kurum içinde ve ölçülebilir çalışıyor; çağrı metni dış servise gitmiyor.\n\n**Alternatifler:** Dil modeli çözüm notlarını özetlemek ya da soru sorup öneri veren bir ajan katmanı için eklenebilir; \"bu sürümde olmayanlar\" listesinde.",
+        "nerede": "",
+        "ne": "Görev sınıflandırma; etiketli geçmiş çağrılar var. Klasik model milisaniyede, ücretsiz, kurum içinde ve ölçülebilir çalışıyor; çağrı metni dış servise gitmiyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Dil modeli çözüm notlarını özetlemek ya da soru sorup öneri veren bir ajan katmanı için eklenebilir; \"bu sürümde olmayanlar\" listesinde.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "sınıflandırma",
+        "ucuz ölçülebilir",
+        "veri dışarı çıkmaz",
+        "ajan sonra"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Görev sınıflandırma; etiketli geçmiş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden yapay zekâ (LLM) yok?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-15a",
+      "tur": "mulakatci",
+      "soru": "Neden yapay zekâ (LLM) yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Dil modeli çözüm notlarını özetlemek ya da soru sorup öneri veren bir ajan katmanı için eklenebilir; \"bu sürümde olmayanlar\" listesinde.",
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "sınıflandırma",
+        "ucuz ölçülebilir",
+        "veri dışarı çıkmaz",
+        "ajan sonra"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Görev sınıflandırma; etiketli geçmiş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Neden yapay zekâ (LLM) yok?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-16",
+      "tur": "yaz",
+      "soru": "Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef \"tek kişinin analiz aracı\".",
+      "ozet": {
+        "konu": "Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?",
+        "arka": "**Ne işe yarar:** Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef \"tek kişinin analiz aracı\".",
+        "nerede": "",
+        "ne": "Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef \"tek kişinin analiz aracı\".",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tek kişinin aracı",
+        "OIDC SSO",
+        "roller",
+        "risk haritası hassas"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Demo ziyaretçi alanıyla çalışıyor;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-16s",
+      "tur": "senaryo",
+      "soru": "Kurum Emanet'i 50 kişilik destek ekibiyle kullanmak istiyor. Ne eklenir?",
+      "cevap": "Kimlik: kurumun Entra ID'siyle tek oturum (parola tutulmaz); roller: çağrı açan, çözen, yönetici, İK (risk haritasını herkes görmemeli: kişi bazlı bilgi hassas); denetim izi; ziyaretçi kopyası yerine tek kurum veritabanı; kişisel veri saklama süresi.",
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tek kişinin aracı",
+        "OIDC SSO",
+        "roller",
+        "risk haritası hassas"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Demo ziyaretçi alanıyla çalışıyor;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-17",
+      "tur": "yaz",
+      "soru": "Bildirim ve Teams: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çözen kişi çağrıyı açana eksik bilgiyi sorar, onay alınır, otomasyon kendisi kurar (8 reçete). Bu sürümde Teams, Intune ve Active Directory bağlantıları simülasyon. Senin projelerinde: `PROJE.md` → \"Gerçek Teams bağlantısı nasıl kurulur?\" bölümü kurulum adımlarını yazıyor.",
+      "ozet": {
+        "konu": "Bildirim ve Teams",
+        "arka": "**Ne işe yarar:** Çözen kişi çağrıyı açana eksik bilgiyi sorar, onay alınır, otomasyon kendisi kurar (8 reçete). Bu sürümde Teams, Intune ve Active Directory bağlantıları simülasyon.\n\n**Senin projelerinde:** `PROJE.md` → \"Gerçek Teams bağlantısı nasıl kurulur?\" bölümü kurulum adımlarını yazıyor.",
+        "nerede": "",
+        "ne": "Çözen kişi çağrıyı açana eksik bilgiyi sorar, onay alınır, otomasyon kendisi kurar (8 reçete). Bu sürümde Teams, Intune ve Active Directory bağlantıları simülasyon.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "`PROJE.md` → \"Gerçek Teams bağlantısı nasıl kurulur?\" bölümü kurulum adımlarını yazıyor.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "emanet/otomasyon.webp",
+            "alt": "Otomatik çözümler: reçeteler ve onay akışı"
+          }
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "soru sorma",
+        "onay",
+        "8 reçete",
+        "simülasyon"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Çözen kişi çağrıyı açana eksik bilgiyi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Bildirim ve Teams"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-18",
+      "tur": "yaz",
+      "soru": "Mobil: neden ayrı uygulama yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çağrı açmak bir form; telefonda tarayıcıdan açılıyor. Mağaza uygulaması dağıtım ve bakım yükü getirirdi.",
+      "ozet": {
+        "konu": "Mobil: neden ayrı uygulama yok?",
+        "arka": "**Ne işe yarar:** Çağrı açmak bir form; telefonda tarayıcıdan açılıyor. Mağaza uygulaması dağıtım ve bakım yükü getirirdi.",
+        "nerede": "",
+        "ne": "Çağrı açmak bir form; telefonda tarayıcıdan açılıyor. Mağaza uygulaması dağıtım ve bakım yükü getirirdi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "form",
+        "tarayıcı yeter",
+        "mağaza yükü"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Çağrı açmak bir form; telefonda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Mobil: neden ayrı uygulama yok?"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-19",
+      "tur": "yaz",
+      "soru": "Yük testi ve kapasite: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Rol senaryosu: çağrı açan menüden girer, sorunu yazar, öneriyi bekler, konuyu seçer, soruları cevaplar, çağrıyı açar. 100 etkin kullanıcıda p95 53 ms, 200'de 517 ms, 500'de 4,1 sn; hata yok, bellek en çok 613/768 MB. Darboğaz tek uvicorn süreci. Senin projelerinde: Yük altında kullanıcı gibi deneyen ajan, ekran değişirken geç gelen cevabın yeni ekranı ezdiği bir yarış hatası buldu; `gezinti` numarasıyla tek noktada çözüldü. Dikkat: 500 kişinin bu hızla çağrı açması 2,5 dakikada 3.700 çağrı demek; gerçek depoda günde birkaç yüz. Bu bir hata değil kapasite bilgisi; kurum belgesinde `workers=2` önerisi yazıldı.",
+      "ozet": {
+        "konu": "Yük testi ve kapasite",
+        "arka": "**Ne işe yarar:** Rol senaryosu: çağrı açan menüden girer, sorunu yazar, öneriyi bekler, konuyu seçer, soruları cevaplar, çağrıyı açar. 100 etkin kullanıcıda p95 53 ms, 200'de 517 ms, 500'de 4,1 sn; hata yok, bellek en çok 613/768 MB. Darboğaz tek uvicorn süreci.\n\n**Senin projelerinde:** Yük altında kullanıcı gibi deneyen ajan, ekran değişirken geç gelen cevabın yeni ekranı ezdiği bir yarış hatası buldu; `gezinti` numarasıyla tek noktada çözüldü.\n\n**Dikkat:** 500 kişinin bu hızla çağrı açması 2,5 dakikada 3.700 çağrı demek; gerçek depoda günde birkaç yüz. Bu bir hata değil kapasite bilgisi; kurum belgesinde `workers=2` önerisi yazıldı.",
+        "nerede": "",
+        "ne": "Rol senaryosu: çağrı açan menüden girer, sorunu yazar, öneriyi bekler, konuyu seçer, soruları cevaplar, çağrıyı açar. 100 etkin kullanıcıda p95 53 ms, 200'de 517 ms, 500'de 4,1 sn; hata yok, bellek en çok 613/768 MB. Darboğaz tek uvicorn süreci.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Yük altında kullanıcı gibi deneyen ajan, ekran değişirken geç gelen cevabın yeni ekranı ezdiği bir yarış hatası buldu; `gezinti` numarasıyla tek noktada çözüldü.",
+        "dikkat": "500 kişinin bu hızla çağrı açması 2,5 dakikada 3.700 çağrı demek; gerçek depoda günde birkaç yüz. Bu bir hata değil kapasite bilgisi; kurum belgesinde `workers=2` önerisi yazıldı.",
+        "sayilar": [
+          [
+            "100 etkin kullanıcı p95",
+            "53 ms"
+          ],
+          [
+            "200 kullanıcı p95",
+            "517 ms"
+          ],
+          [
+            "500 kullanıcı p95",
+            "4,1 sn"
+          ],
+          [
+            "En çok bellek",
+            "613 / 768 MB"
+          ]
+        ]
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Kalite",
+      "anahtar": [
+        "p95 53 ms 100 kişi",
+        "tek uvicorn",
+        "kapasite bilgisi",
+        "yarış hatası"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Kalite",
+        "Emanet + Usta proje dosyası › Kalite",
+        "Rol senaryosu: çağrı açan menüden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Yük testi ve kapasite"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-20",
+      "tur": "yaz",
+      "soru": "Sınırlar ve sonraki adımlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok. Dikkat: Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.",
+      "ozet": {
+        "konu": "Sınırlar ve sonraki adımlar",
+        "arka": "**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok.\n\n**Dikkat:** Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.",
+        "nerede": "",
+        "ne": "Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle."
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Kalite",
+      "anahtar": [
+        "canlı bağlantı yok",
+        "kurgusal veri",
+        "yöntem gösterir"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Kalite",
+        "Emanet + Usta proje dosyası › Kalite",
+        "Bakım sistemiyle canlı bağlantı yok…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Sınırlar ve sonraki adımlar"
+        }
+      ]
+    }
+  ]
+}

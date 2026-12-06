@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.1.0 |
-| **Son doğrulama** | 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
+| **Son doğrulama** | 2026-12-05 · Kalite rehberleri: çizimler yerine Pexels fotoğrafları ve Kalkan ekranları, sayfa içi araçlar (RPN hesaplayıcı, 8D formu, balık kılçığı + 5 Neden); 390 ve 1300 px, CSV ve yazdırma denendi |
 | **Test** | Derleme, iç bağlantı, sağlık listesi, proje durum kartları (`site-kontrolu.yml`) |
 | **Demo** | https://ysfdurak.com/ |
 | **Yayın** | Cloudflare Workers (`npm run deploy`) |

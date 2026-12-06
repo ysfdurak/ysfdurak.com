@@ -4,12 +4,14 @@ import { readFileSync } from 'node:fs';
 const gunSiniri = Number(process.argv[process.argv.indexOf('--gun') + 1]) || 120;
 const projeler = readFileSync('src/data/projects.ts', 'utf8');
 const durum = readFileSync('src/data/durum.ts', 'utf8');
+const guvence = readFileSync('src/data/guvence.ts', 'utf8');
 const sluglar = [...projeler.matchAll(/^    slug: '([^']+)'/gm)].map((m) => m[1]);
 const tarih = durum.match(/const DENETIM = '(\d{4}-\d{2}-\d{2})'/)?.[1];
 const hata = [];
 for (const s of sluglar) {
   const re = new RegExp(`^  (?:'${s}'|${s}): \\{(.*)$`, 'm');
   const satir = durum.match(re)?.[1];
+  if (!new RegExp(`^  (?:'${s}'|${s}): \\{$`, 'm').test(guvence)) hata.push(`${s}: güvence kaydı yok (src/data/guvence.ts)`);
   if (!satir) { hata.push(`${s}: durum kaydı yok (src/data/durum.ts)`); continue; }
   const d = satir.match(/dogrulama: (?:'(\d{4}-\d{2}-\d{2})'|DENETIM)/);
   const gun = d ? d[1] || tarih : null;

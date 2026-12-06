@@ -226,6 +226,10 @@ Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu: hepsi `POST /api/iade` �
    oynatılır. Ret hata sayılmaz, özette ayrı satırdır ("iş kuralı reddi … bağımlı N yazma gönderilmedi").
    *İlk deneme uygun değildi:* reddedince turun kalanını tamamen atlamak hatayı sıfırladı ama yükü üçte bire düşürdü (100.800 → 31.202
    istek): ekipman alamayan çalışan uygulamadan çıkmaz. Yalnız bağımlı yazmaları atlayınca yük %95'te kaldı.
+   *Durum koduyla ret (Diyalog, 5 Aralık 2026):* reddin yanıtında bakılacak alan yoksa uç `@durum` ile verilir
+   (`/api/oturum>@503`): aynı anda açık oturum sınırı dolduğunda dönen 503 "yoğun" hata değil ret sayılır ve o oturumun soruları
+   gönderilmez (önceden sorular 400 alıp hata oranını %10'a çıkarıyordu). Yalnız bilerek konmuş bir sınırın kodu yazılmalı; 503'ün
+   tümünü ret saymak gerçek bir çöküşü gizler, bu yüzden uca bağlıdır.
 2. **1000 sanal kullanıcı aynı kişiydi.** Kayıt tek çalışanla alınır (sicil 20042); tohumdaki 600 çalışan hiç kullanılmıyordu. Zimmet
    doğrulanmış PIN'i kişi başına önbellekte tuttuğu için scrypt neredeyse hiç çalışmıyor, ölçüm iyimser çıkıyordu. **`kisi`**
    (`--kisi sicil=20001-20600`, parçalara `--kisi-kaydir`): her sanal kullanıcı gövdedeki alana aralıktan kendi değerini koyar.
@@ -248,7 +252,7 @@ ekranları gezer ve her ekranda aynı denemeleri yapar. İlk örneği Pusula'da 
 | `gezgin` | her rolle her ekran | yakalanmamış JS hatası, 5xx (yüksek); konsol hatası, ekranda `undefined`/`NaN`/`Failed to fetch`/`Traceback` (orta) |
 | `form` | ekrandaki metin kutusuna `<img onerror>`, 5000 karakter, emoji+Türkçe+RTL, yalnız boşluk; sonra ekranlar yeniden gezilir | kaydedilen HTML çalışırsa kritik (CSP açıkken, gerçek kullanıcı gibi) |
 | `telefon` | 360 px + %125 yazı | yatay taşma, 32 px'ten küçük dokunma alanı (etiket ve görünmez `::after` kenarı sayılır) (düşük) |
-| `baglanti` | ekran adımı sırasında tüm fetch/xhr düşürülür | ham metin (orta), hiç uyarı yok (düşük); Türkçe uyarı geçer; çevrimdışı kuyruklu ekran bilgi |
+| `baglanti` | ekran adımı sırasında tüm fetch/xhr düşürülür | ham metin (orta), hiç uyarı yok (düşük; düşen yollar, adımın hatası ve ekranın sonu yazılır); Türkçe uyarı geçer; çevrimdışı kuyruklu ekran bilgi; adım gezginde de takıldıysa ölçülemedi (bilgi) |
 | `kotu_niyet` | gezintide görülen yazma istekleri bozuk JSON ve 2 MB gövdeyle | 5xx (yüksek); başka siteden (Origin) kabul bilgi |
 
 - **Ne zaman:** iş akışı her gece hedef işinde, kullanıcılar gelip yük tepeye çıkınca (`YAYILMA` sn sonra) ajanı da başlatır (`AJAN=1`;

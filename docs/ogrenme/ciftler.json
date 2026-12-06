@@ -1,0 +1,300 @@
+{
+  "surum": 1,
+  "proje": "ysfdurak.com",
+  "ad": "Dosya ve görev eşleştirmeleri",
+  "aciklama": "Projeler kitabında proje ünitelerinin Eşleştir oyunu: dosya → ne yaptığı. Her satırın kaynağı proje belgesindeki dosya tablosu.",
+  "uniteler": [],
+  "sorular": [],
+  "ciftler": [
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/api.py",
+      "sag": "Dış kat: güvenlik, ziyaretçi seçimi ve FastAPI uçları",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/api.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/ogrenme.py",
+      "sag": "Konu ve kişi modeli, kalite ağırlığı, paylaştırma kuralı",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/ogrenme.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/usta.py",
+      "sag": "Konu önerisi, yönlendirme (izin, vardiya, çırak), çağrı açma ve kapatma",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/usta.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/otomasyon.py",
+      "sag": "8 reçete, Teams akışı, toplu arıza, kapanış teyidi",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/otomasyon.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/risk.py",
+      "sag": "Risk puanı, ya giderse, eğitim planı, tek kişiye kalanlar",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/risk.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/takvim.py",
+      "sag": "Eğitim planını haftalara ve günlere yerleştirir",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/takvim.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/takip.py",
+      "sag": "İzin kontrolü, plan takibi, devir dosyası, risk seyri",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/takip.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/degisim.py",
+      "sag": "Sistem geçişi, yeni personel, ayrılış",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/degisim.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "emanet/yerel.py",
+      "sag": "Kendi verinle yerel kurulum ve rapor",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `emanet/yerel.py` |"
+      }
+    },
+    {
+      "proje": "Emanet + Usta",
+      "sol": "web/app.js",
+      "sag": "Bütün ekranlar; her değer kac() ile kaçışlanır",
+      "kaynak": {
+        "depo": "emanet",
+        "dosya": "docs/PROJE.md",
+        "alinti": "| `web/app.js` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/workflow.ts",
+      "sag": "applyCommand: kabul, ret, devir, kazanç gibi 50'ye yakın komut",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/workflow.ts`"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/model.ts",
+      "sag": "Veri türleri, aşamalar, canSee (kim neyi görür), anonimi gizleme",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/model.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "app/api/command/route.ts",
+      "sag": "Komut ucu: oturum, origin, boyut sınırı, sürüm denetimi",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `app/api/command/route.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/server.ts",
+      "sag": "Veritabanı, şifre özeti, oturum çerezi",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/server.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "worker/index.ts",
+      "sag": "Worker giriş noktası: güvenlik başlıkları, dil yönlendirmesi, gece görevi",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `worker/index.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/vitrin.ts",
+      "sag": "Canlı demo: ziyaretçiye özel alan, günlük sınır, gece sıfırlama",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/vitrin.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/similar.ts",
+      "sag": "Benzer öneri: ilk 5 harfle kök, eş anlamlılar, Jaccard",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/similar.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/rewards.ts",
+      "sag": "Puandan ve kazançtan ödül önerisi; İK onayı",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/rewards.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/proposal-import.ts",
+      "sag": "Eski önerileri Excel/CSV ile aktarma (csvSafe)",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/proposal-import.ts` |"
+      }
+    },
+    {
+      "proje": "İvme",
+      "sol": "lib/mcp-tools.ts",
+      "sag": "5 salt okuma MCP aracı (bekleyen işler, öneri detayı…)",
+      "kaynak": {
+        "depo": "ivme-oneri-kaizen",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "| `lib/mcp-tools.ts`"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/pbix.js",
+      "sag": "PBIX'i dört adımda açar (ZIP, Xpress9, ABF, metadata)",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "`web/js/pbix.js` dört adımda çalışır"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/core.js",
+      "sag": "DOM'a, ağa, diske dokunmayan çekirdek; giriş listesi alır",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "Hepsi `web/js/core.js` içinde."
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/clean.js",
+      "sag": "Aslına dokunmadan temizlenmiş yeni dosya üretir",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "`web/js/clean.js` aslına dokunmadan yeni bir dosya üretir."
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "mcp/files.mjs",
+      "sag": "MCP sunucusu için dosyaları diskten okur",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "- MCP sunucusu (diskten okur, `mcp/files.mjs`),"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "mcp/server.mjs",
+      "sag": "Aynı çekirdeği Claude'a dokuz araçla açar",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "`mcp/server.mjs`, aynı çekirdeği Claude'a dokuz araçla açar"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/lineage.js",
+      "sag": "M kodunda 25 bağlayıcı kalıbıyla veri kaynağını bulur",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "**`lineage.js` → `sourcesOfM`:**"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/explain.js",
+      "sag": "Küçük DAX ayrıştırıcı; tanımadığı formülü hiç açıklamaz",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "**`explain.js`:** Küçük bir DAX ayrıştırıcı"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/diagram.js",
+      "sag": "Model diyagramı: olgular ortada, boyutlar uzaklığa göre yanlarda",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "**`diagram.js`:** Olgu tablosu"
+      }
+    },
+    {
+      "proje": "Measure Sieve",
+      "sol": "web/js/docgen.js",
+      "sag": "Devir belgesini (Markdown ve HTML) tek ara yapıdan üretir",
+      "kaynak": {
+        "depo": "measure-sieve",
+        "dosya": "docs/PROJE_REHBERI.md",
+        "alinti": "**`docgen.js`:** Belge içeriği tek bir ara yapıdan"
+      }
+    }
+  ]
+}

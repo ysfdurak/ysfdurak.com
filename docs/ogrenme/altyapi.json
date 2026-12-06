@@ -1,0 +1,968 @@
+{
+  "surum": 1,
+  "proje": "ysfdurak.com",
+  "ad": "Ortak altyapı",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "Projelerden bağımsız altyapı: GitHub, Cloudflare, VPS, güvenlik, MCP, izleme, kurum kurulumu. Kaynak alıntıları tools/ogrenme-kontrol.mjs ile denetlenir.",
+  "uniteler": [
+    {
+      "id": "u1",
+      "ad": "GitHub"
+    },
+    {
+      "id": "u2",
+      "ad": "Cloudflare"
+    },
+    {
+      "id": "u3",
+      "ad": "VPS"
+    },
+    {
+      "id": "u4",
+      "ad": "Güvenlik temeli"
+    },
+    {
+      "id": "u5",
+      "ad": "MCP"
+    },
+    {
+      "id": "u6",
+      "ad": "Yük ve izleme"
+    },
+    {
+      "id": "u7",
+      "ad": "Kuruma hazır"
+    }
+  ],
+  "sorular": [
+    {
+      "id": "al-01",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Her GitHub Actions iş akışında üst düzey permissions neden yazılıyor? pull_request_target neden yok, kullanıcı metni run: içine neden doğrudan yazılmıyor?",
+      "cevap": "Varsayılan izinler geniş olabilir; her iş akışı yalnız ihtiyacı olanı alır (çoğunlukla contents: read). pull_request_target, dışarıdan gelen PR'ın kodunu ana deponun yetkileriyle çalıştırabildiği için yok. Issue başlığı gibi kullanıcı metni run: içine doğrudan yazılırsa komut enjeksiyonu olur; bu yüzden env: ile değişken olarak verilir.",
+      "anahtar": [
+        "permissions",
+        "contents: read",
+        "pull_request_target",
+        "enjeksiyon",
+        "env"
+      ],
+      "ipuclari": [
+        ".github/workflows/",
+        "GUVENLIK_TEMELI.md › 1. Her depo",
+        "Varsayılan izinler geniş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Her iş akışında üst düzey `permissions:` (çoğunlukla `contents: read`)"
+        }
+      ]
+    },
+    {
+      "id": "al-02",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Dependabot ne yapar, hangi dosyayla açılır, PR geldiğinde ne yaparsın?",
+      "cevap": "`.github/dependabot.yml` npm/pip bağımlılıklarını ve GitHub Actions sürümlerini haftalık tarar; güncelleme ya da güvenlik düzeltmesi için PR açar. Hesap düzeyinde uyarılar ve güvenlik güncellemeleri açık. PR'ın testleri yeşilse birleştirilir; ana sürüm değişikliğinde (ör. Node 22 → 26) önce ne bozulabileceğine bakılır.",
+      "anahtar": [
+        "dependabot.yml",
+        "haftalık",
+        "PR",
+        "test|yeşil"
+      ],
+      "ipuclari": [
+        ".github/dependabot.yml",
+        "GUVENLIK_TEMELI.md › 1. Her depo",
+        ".github/dependabot.yml npm/pip bağımlılıklarını…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "`.github/dependabot.yml` (npm/pip ve GitHub Actions, haftalık)"
+        }
+      ]
+    },
+    {
+      "id": "al-03",
+      "unite": "u1",
+      "tur": "senaryo",
+      "soru": "Cloudflare'deki derleme başarısız oldu ama site açılıyor ve sağlık kontrolü yeşil. Nasıl fark edersin?",
+      "cevap": "Başarısız derleme yayınlanmaz, site eski sürümde sessizce kalır; sağlık kontrolü 200 aldığı için bunu görmez. Bu yüzden Cloudflare'de yayımlanan her depoda cf-derleme.yml çağıran bir iş akışı var: derleme kırmızıysa 'derleme' etiketli issue açar, yeşil olunca kapatır. Haftalık güvenlik taraması --derleme ile yedek kontrol yapar. Ders 26 Kasım 2026'da geçersiz bir derleme anahtarıyla yaşandı.",
+      "anahtar": [
+        "eski sürüm",
+        "cf-derleme",
+        "issue",
+        "sağlık kontrolü görmez|200"
+      ],
+      "ipuclari": [
+        ".github/workflows/cf-derleme.yml",
+        "GUVENLIK_TEMELI.md › 1. Her depo",
+        "Başarısız derleme yayınlanmaz,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Başarısız derleme yayınlanmaz, site eski sürümde sessizce kalır"
+        }
+      ]
+    },
+    {
+      "id": "al-04",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "Bir projenin yeni sürümü nasıl çıkar? Adımları sırayla söyle.",
+      "cevap": "1) main'e birleştir (testler ve Docker duman testi yeşil). 2) Sürümü üç yerde güncelle: package.json, uygulama içi sabit, CHANGELOG.md. 3) git tag vX.Y.Z && git push origin vX.Y.Z; Sürüm paketi iş akışı Release'i oluşturur (ghcr.io imajı, internetsiz imaj arşivi, kaynak, kurulum kiti, SHA256SUMS). 4) sunucu/olcum/surumler.json güncellenir ve VPS'te kurulum-olcum.sh. İlk Release'ten sonra ghcr paketi bir kez Public yapılır.",
+      "anahtar": [
+        "üç yer",
+        "git tag",
+        "Release",
+        "SHA256",
+        "Public"
+      ],
+      "ipuclari": [
+        "docs/KURUMA_HAZIR.md",
+        "KURUMA_HAZIR.md › 3. Yeni sürüm",
+        "1) main'e birleştir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/KURUMA_HAZIR.md",
+          "alinti": "`git tag vX.Y.Z && git push origin vX.Y.Z`"
+        }
+      ]
+    },
+    {
+      "id": "al-05",
+      "unite": "u1",
+      "tur": "bozarak",
+      "soru": "İvme'de sürümü package.json'da 1.0.3 yaptın ama CHANGELOG.md'ye [1.0.3] başlığını yazmayı unuttun. Etiketi gönderince ne olur?",
+      "cevap": "Sürüm paketi iş akışındaki 'Sürüm tutarlılığı' adımı düşer ve paket hiç üretilmez. Üç yer (package.json, lib/surum.ts, CHANGELOG.md) aynı olmak zorunda; yanlış etiketli bir paketin kuruma gitmesini önleyen bir poka-yoke.",
+      "anahtar": [
+        "hiç üretilmez|üretilmez",
+        "tutarlılık",
+        "CHANGELOG",
+        "poka-yoke"
+      ],
+      "ipuclari": [
+        ".github/workflows/surum.yml",
+        "İvme Ders 4 › Adım 3",
+        "Sürüm paketi iş…"
+      ],
+      "kaynak": [
+        {
+          "depo": "ivme-oneri-kaizen",
+          "dosya": "docs/dersler/04-yayin-ve-kurulum-kiti.md",
+          "alinti": "Biri eksikse paket **hiç üretilmez**."
+        }
+      ]
+    },
+    {
+      "id": "al-06",
+      "unite": "u1",
+      "tur": "yaz",
+      "soru": "GitHub zamanlanmış işleri neden kendiliğinden durdurabilir, ne yaparsın?",
+      "cevap": "Depoda 60 gün hiç değişiklik olmazsa GitHub zamanlanmış işleri durdurur ve e-postayla haber verir. O e-posta gelirse Actions sekmesinden tek tıkla yeniden açılır. Ayrıca zamanlama yoğun saatlerde birkaç dakika kayabilir.",
+      "anahtar": [
+        "60 gün",
+        "durdurur",
+        "Actions",
+        "kayabilir"
+      ],
+      "ipuclari": [
+        "docs/IZLEME.md",
+        "IZLEME.md › Bilmen gerekenler",
+        "Depoda 60 gün…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/IZLEME.md",
+          "alinti": "**60 gün kuralı:**"
+        }
+      ]
+    },
+    {
+      "id": "al-07",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "ysfdurak.com nasıl yayınlanıyor? Sunucu var mı?",
+      "cevap": "Kod GitHub'da durur. main'e değişiklik gelince Cloudflare fark eder ve npm run build çalıştırır. Astro tüm sayfaları düz HTML'e çevirip dist/'e yazar; Cloudflare Workers bu klasörü dünyadaki sunucularından yayınlar (wrangler.jsonc). Sunucu, veritabanı, giriş yok; ücretsiz, hızlı, bakımsız ve SEO için en iyi durum.",
+      "anahtar": [
+        "main",
+        "build",
+        "Astro",
+        "düz HTML|HTML",
+        "Workers"
+      ],
+      "ipuclari": [
+        "wrangler.jsonc",
+        "NASIL-CALISIR.md › Büyük resim",
+        "Kod GitHub'da durur.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/NASIL-CALISIR.md",
+          "alinti": "Astro tüm sayfaları düz HTML dosyalarına çevirir"
+        }
+      ]
+    },
+    {
+      "id": "al-08",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "Turuncu bulut ne demek? cloudflare-kaynak.sh neden var, ufw bunu neden yapamaz?",
+      "cevap": "Turuncu bulut, DNS kaydının Cloudflare vekilinden geçtiği demek; ziyaretçi sunucunun gerçek IP'sini görmez. cloudflare-kaynak.sh 80/443'e yalnız Cloudflare adreslerinden gelen trafiği kabul ettirir; IP'yi bilen biri Cloudflare korumasını atlayamaz. ufw yapamaz çünkü Docker'ın açtığı portlar ufw'yi atlar; kural Docker'ın DOCKER-USER zincirine yazılır. Önce bütün kayıtlar turuncu olmalı; geri alma --kaldir.",
+      "anahtar": [
+        "vekil|proxy",
+        "gerçek IP",
+        "DOCKER-USER",
+        "ufw"
+      ],
+      "ipuclari": [
+        "sunucu/cloudflare-kaynak.sh",
+        "sunucu/README.md › Güvenlik sertleştirme",
+        "Turuncu bulut, DNS…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "ufw bunu yapamaz: Docker'ın açtığı portlar ufw'yi atlar"
+        }
+      ]
+    },
+    {
+      "id": "al-09",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "Caddy HTTPS sertifikasını nasıl alıyor? Cloudflare'de SSL modu neden Full (strict)?",
+      "cevap": "Caddy sertifikayı Cloudflare DNS doğrulamasıyla alır; bunun için 'Edit zone DNS' yetkili bir API token'ı sunucuda sunucu/altyapi/.env'de durur, GitHub'a girmez. Full (strict) modunda Cloudflare ile sunucu arasındaki bağlantı da şifreli ve sertifikası doğrulanmış olur; Flexible'da bu ara yol şifresiz kalırdı.",
+      "anahtar": [
+        "DNS doğrulama",
+        "token",
+        ".env",
+        "Full (strict)",
+        "şifreli"
+      ],
+      "ipuclari": [
+        "sunucu/altyapi/Caddyfile",
+        "sunucu/README.md › 2. aşama",
+        "Caddy sertifikayı Cloudflare…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "Sertifikayı Cloudflare DNS doğrulamasıyla alır"
+        },
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "SSL/TLS modu **Full (strict)**"
+        }
+      ]
+    },
+    {
+      "id": "al-10",
+      "unite": "u2",
+      "tur": "senaryo",
+      "soru": "Bir sabah sağlık kontrolünde bütün adresler aynı anda HTTP 403 verdi. Kesinti mi?",
+      "cevap": "Büyük olasılıkla değil: Cloudflare'in bot koruması GitHub sunucularını bot sanmıştır. Cloudflare → Security → WAF'ta ysfdurak-saglik-kontrolu kullanıcı ajanına izin kuralı eklenir. Ayrımın ipucu: tek bir proje değil, hepsi aynı anda ve aynı kodla düşüyor.",
+      "anahtar": [
+        "bot koruması",
+        "WAF",
+        "kullanıcı ajanı|ysfdurak-saglik-kontrolu",
+        "hepsi aynı anda"
+      ],
+      "ipuclari": [
+        "scripts/saglik-kontrolu.mjs",
+        "IZLEME.md › Bilmen gerekenler",
+        "Büyük olasılıkla değil:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/IZLEME.md",
+          "alinti": "**Cloudflare bot koruması:**"
+        }
+      ]
+    },
+    {
+      "id": "al-11",
+      "unite": "u2",
+      "tur": "yaz",
+      "soru": "Ziyaretçi ysfdurak.com/ yazınca Türkçe ya da İngilizce sayfaya nasıl gidiyor? Neden bütün site Worker'dan geçmiyor?",
+      "cevap": "Kök adresi worker/kok.js karşılar: tarayıcı dili Türkçeyse /tr/, başkaysa /en/, dil bilgisi yoksa (Googlebot) /tr/. Worker yalnız kök adreste çalışır (wrangler.jsonc → run_worker_first); diğer bütün sayfalar doğrudan statik dosyadan sunulur, böylece hız ve maliyet etkilenmez.",
+      "anahtar": [
+        "kok.js",
+        "tarayıcı dili",
+        "run_worker_first",
+        "statik"
+      ],
+      "ipuclari": [
+        "worker/kok.js",
+        "NASIL-CALISIR.md › Kök adres ve dil",
+        "Kök adresi worker/kok.js…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/NASIL-CALISIR.md",
+          "alinti": "`ysfdurak.com/` adresini `worker/kok.js` karşılar"
+        }
+      ]
+    },
+    {
+      "id": "al-12",
+      "unite": "u2",
+      "tur": "bozarak",
+      "soru": "Bir Cloudflare Worker uygulamasında güvenlik başlıklarını yalnız _headers dosyasına yazdın. Ne eksik kalır?",
+      "cevap": "_headers yalnız statik dosyalara uygulanır; Worker'ın ürettiği dinamik yanıtlar (API, sunucuda üretilen sayfa) başlıksız gider. Bu yüzden Worker yanıtları CSP ve güvenlik başlıklarını kodda da alır.",
+      "anahtar": [
+        "_headers",
+        "statik",
+        "dinamik",
+        "kodda"
+      ],
+      "ipuclari": [
+        "worker/",
+        "GUVENLIK_TEMELI.md › 2. Her web sayfası",
+        "_headers yalnız statik…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Cloudflare Worker yanıtları başlıkları kodda da alır"
+        }
+      ]
+    },
+    {
+      "id": "al-13",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "VPS'in ilk kurulum betiği (ilk-kurulum.sh) hangi adımları yapar? En az beşini neden'iyle say.",
+      "cevap": "SSH anahtarıyla giriş; sistem güncellemesi ve İstanbul saat dilimi; günlük işler için sudo yetkili yusuf kullanıcısı (root değil); root girişini ve şifreyle girişi kapatma (kaba kuvveti boşa çıkarır); güvenlik duvarında yalnız 22, 80, 443; otomatik güvenlik güncellemeleri ve fail2ban (çok hatalı deneyen IP engellenir); 2 GB swap (bellek anlık dolarsa çökmesin).",
+      "anahtar": [
+        "anahtar",
+        "root",
+        "22",
+        "fail2ban",
+        "swap"
+      ],
+      "ipuclari": [
+        "sunucu/ilk-kurulum.sh",
+        "sunucu/README.md › ilk-kurulum.sh",
+        "SSH anahtarıyla giriş;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "| 5 | Root girişini ve şifreyle girişi kapatır |"
+        }
+      ]
+    },
+    {
+      "id": "al-14",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Caddy'nin sunucudaki rolü ne? Projeler neden kendi portunu dışarı açmıyor?",
+      "cevap": "Caddy sunucunun tek giriş kapısı: 80/443'ü yalnız o dinler ve isteği alt alan adına göre doğru konteynere iletir (altyapi/Caddyfile). Projeler web adlı Docker ağına katılır, port açmaz; böylece güvenlik duvarının dışında kalan bir kapı oluşmaz. Caddy ayrıca HSTS, nosniff gibi başlıkları ekler ve Server başlığını gizler.",
+      "anahtar": [
+        "tek giriş|80/443",
+        "alt alan adı",
+        "web ağı|web",
+        "port açmaz"
+      ],
+      "ipuclari": [
+        "sunucu/altyapi/Caddyfile",
+        "sunucu/README.md › 2. aşama",
+        "Caddy sunucunun tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "**Caddy**, sunucunun tek giriş kapısıdır"
+        }
+      ]
+    },
+    {
+      "id": "al-15",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Ortak PostgreSQL nasıl düzenlendi? Yeni projeye veritabanı nasıl açılır?",
+      "cevap": "PostgreSQL 18 tek konteynerde çalışır; her proje kendi veritabanını ve kullanıcısını alır: bash ~/ysfdurak.com/sunucu/db-olustur.sh <proje>. Veritabanı db adlı iç ağda durur, internete hiç açılmaz; yalnız bu ağa katılan proje konteynerleri bağlanabilir.",
+      "anahtar": [
+        "tek konteyner",
+        "kendi veritabanı|kendi kullanıcı",
+        "db-olustur.sh",
+        "iç ağ"
+      ],
+      "ipuclari": [
+        "sunucu/db-olustur.sh",
+        "sunucu/README.md › 3. aşama",
+        "PostgreSQL 18 tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "Veritabanı `db` adlı **iç ağda** durur"
+        }
+      ]
+    },
+    {
+      "id": "al-16",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Gece yedeği nasıl çalışıyor? Nerede, ne kadar saklanıyor, neden şifreli?",
+      "cevap": "Her gece 03:30'da tüm veritabanları sıkıştırılır, bütünlüğü kontrol edilir ve R2'ye gönderilir. Sunucuda 7 gün, R2'de 30 gün saklanır. R2'ye rclone crypt ile istemci tarafında şifreli gider; sunucudaki dosyaları yalnız root okur (umask 077). Döküm parola özetleri ve e-postalar içerdiği için R2 anahtarı sızsa bile okunamamalı. İki şifre parola yöneticisinde; onlarsız yedek açılmaz. Elle: sudo ysf-yedek.",
+      "anahtar": [
+        "03:30",
+        "7 gün",
+        "30 gün",
+        "rclone crypt|şifreli",
+        "ysf-yedek"
+      ],
+      "ipuclari": [
+        "sunucu/yedek.sh",
+        "sunucu/README.md › 3. aşama ve sertleştirme",
+        "Her gece 03:30'da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "her gece 03:30'da tüm veritabanları sıkıştırılır"
+        }
+      ]
+    },
+    {
+      "id": "al-17",
+      "unite": "u3",
+      "tur": "senaryo",
+      "soru": "VPS tamamen kayboldu. Veritabanını nereden ve nasıl geri getirirsin?",
+      "cevap": "Başka bir bilgisayarda rclone'a R2 anahtarını ve yedek-sifrele.sh'in gösterdiği iki şifreyi verirsin (rclone config → crypt, uzak alan r2:<bucket>/sifreli, dosya adı şifreleme kapalı). Sonra dosyayı bulup rclone cat ile indirir, zcat ile açıp psql'e verirsin. İki şifre kaybolduysa yedek açılamaz; bu yüzden parola yöneticisinde durmaları şart.",
+      "anahtar": [
+        "rclone",
+        "R2 anahtarı",
+        "iki şifre",
+        "psql|zcat"
+      ],
+      "ipuclari": [
+        "sunucu/yedek-sifrele.sh",
+        "sunucu/README.md › 3. aşama",
+        "Başka bir bilgisayarda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "Sunucu tamamen kaybolduysa başka bir bilgisayarda rclone'a R2 anahtarını"
+        }
+      ]
+    },
+    {
+      "id": "al-18",
+      "unite": "u3",
+      "tur": "bozarak",
+      "soru": "İki projenin compose dosyası aynı klasörde ve ikisinde de proje adı yazmıyor (ikisi de deploy). Birinde docker compose down dersen ne olur?",
+      "cevap": "Compose proje adını klasörden türetir; ikisi aynı 'deploy' adını paylaşır. Birinde down ya da --remove-orphans ötekinin konteynerini de durdurabilir. Bu yüzden her compose'ta name: açık yazılır (destek, pusula, diyalog); veri birimi adları korunarak geçildi.",
+      "anahtar": [
+        "deploy",
+        "proje adı|name",
+        "remove-orphans|down",
+        "öteki|durdur"
+      ],
+      "ipuclari": [
+        "deploy/docker-compose.ortak.yml",
+        "sunucu/README.md › Güvenlik sertleştirme",
+        "Compose proje adını…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "sunucu/README.md",
+          "alinti": "Destek ve Pusula aynı `deploy` adını paylaşıyordu"
+        }
+      ]
+    },
+    {
+      "id": "al-19",
+      "unite": "u3",
+      "tur": "senaryo",
+      "soru": "Sağlık kontrolü 'Kesinti: pusula' issue'su açtı. Sunucuda ilk bakacağın üç komut ne?",
+      "cevap": "ssh ysf ile bağlan; sudo docker ps ile konteyner çalışıyor mu, unhealthy mi bak; sudo docker logs --tail 50 pusula ile son hata satırlarını oku; gerekirse cd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose up -d ile altyapıyı yeniden kaldır. Cloudflare'de çalışan uygulamalarda ise Workers & Pages'te son dağıtıma bakılır.",
+      "anahtar": [
+        "docker ps",
+        "docker logs",
+        "unhealthy",
+        "compose up"
+      ],
+      "ipuclari": [
+        "docs/IZLEME.md",
+        "IZLEME.md › Kesinti olunca ilk bakılacaklar",
+        "ssh ysf ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/IZLEME.md",
+          "alinti": "sudo docker logs --tail 50 pusula"
+        }
+      ]
+    },
+    {
+      "id": "al-20",
+      "unite": "u3",
+      "tur": "yaz",
+      "soru": "Compose'taki init: true ne işe yarar? Neden eklendi?",
+      "cevap": "Konteynerde PID 1 olarak tini çalışır ve bitmiş alt süreçleri toplar; yoksa zombie süreçler birikir. Kasım 2026'da Destek'te zombie süreç görüldüğü için uygulama servislerine eklendi (Caddy ve PostgreSQL hariç).",
+      "anahtar": [
+        "PID 1",
+        "tini",
+        "zombie",
+        "Destek"
+      ],
+      "ipuclari": [
+        "deploy/docker-compose.ortak.yml",
+        "GUVENLIK_TEMELI.md › 4. Konteyner ve VPS",
+        "Konteynerde PID 1…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "`init: true` ile PID 1 tini olur"
+        }
+      ]
+    },
+    {
+      "id": "al-21",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "CSP (içerik güvenlik politikası) ne yapar? default-src 'self' ile default-src 'none' farkı ne?",
+      "cevap": "Tarayıcıya sayfanın hangi kaynaktan betik, stil, bağlantı yükleyebileceğini söyler. XSS olsa bile veri dışarı gönderilemez (connect-src yalnız gereken adresler) ve sayfa başka sitede çerçevelenemez (frame-ancestors 'none'). 'self' yalnız kendi adresine izin verir; 'none' hiçbir şeye izin vermez ve betik çalıştırmayan sayfalar (ör. indirilen devir belgesi) için en sıkı politikadır.",
+      "anahtar": [
+        "XSS",
+        "connect-src",
+        "'self'",
+        "'none'",
+        "frame-ancestors"
+      ],
+      "ipuclari": [
+        "public/_headers",
+        "GUVENLIK_TEMELI.md › 2. Her web sayfası",
+        "Tarayıcıya sayfanın hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "XSS olsa bile veri dışarı gönderilemez"
+        }
+      ]
+    },
+    {
+      "id": "al-22",
+      "unite": "u4",
+      "tur": "senaryo",
+      "soru": "Bir kullanıcı içe aktardığı yedek dosyasında kayıt kimliğine \"><img onerror=…> yazmış. Kimlik ekranda data-id özniteliğine giriyor. Ne olur, kural ne?",
+      "cevap": "Kaçışlanmazsa özniteliği kapatıp betik çalıştırır (XSS). Kural: HTML özniteliğine giden her değer, kimlikler dahil, esc()'ten geçer; içe aktarılan kayıtta kimlik biçimi denetlenir, bozuksa yenisi verilir; etkin HTML içeren yedek reddedilir. İngilizce Atölyesi ve Duruş'ta bulundu (Kasım 2026); zehir_gezgin.py bunu otomatik dener.",
+      "anahtar": [
+        "esc",
+        "kimlik",
+        "XSS",
+        "zehir_gezgin"
+      ],
+      "ipuclari": [
+        "araclar/guvenlik/zehir_gezgin.py",
+        "GUVENLIK_TEMELI.md › 2. Her web sayfası",
+        "Kaçışlanmazsa özniteliği kapatıp…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Yedek dosyası, taşıma bağlantısı ya da yapıştırılan liste kimliğe"
+        }
+      ]
+    },
+    {
+      "id": "al-23",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "CSV dışa aktarırken neden bazı hücrelerin başına ' ekleniyor? Sayılar neden etkilenmiyor?",
+      "cevap": "=, +, -, @, sekme ya da satır başıyla başlayan metin Excel'de formül olarak çalışabilir (CSV injection); başına ' eklenince metin kalır. -5 ya da 1.250,75 gibi gerçek sayılar olduğu gibi bırakılır, yoksa sayı olmaktan çıkarlardı.",
+      "anahtar": [
+        "CSV injection|formül enjeksiyonu",
+        "=",
+        "'",
+        "sayılar"
+      ],
+      "ipuclari": [
+        "docs/GUVENLIK_TEMELI.md",
+        "GUVENLIK_TEMELI.md › 2. Her web sayfası",
+        "=, +, -,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Excel'de formül enjeksiyonu (CSV injection)"
+        }
+      ]
+    },
+    {
+      "id": "al-24",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Hız sınırı için istemcinin IP'sini nereden alıyorsun? X-Forwarded-For'a neden doğrudan güvenmiyorsun?",
+      "cevap": "Başlığı herkes yazabilir; sahte X-Forwarded-For ile hız sınırı atlatılır. Kural: X-Forwarded-For yalnız özel ağdan (Caddy) gelirse, CF-Connecting-IP yalnız Cloudflare aralıklarından gelirse kabul edilir. Python servislerinde uvicorn proxy_headers=False; başlığı gercek_ip.py yorumlar.",
+      "anahtar": [
+        "X-Forwarded-For",
+        "CF-Connecting-IP",
+        "güvenilen vekil|özel ağ",
+        "sahte"
+      ],
+      "ipuclari": [
+        "gercek_ip.py",
+        "GUVENLIK_TEMELI.md › 3. Sunucu uygulaması",
+        "Başlığı herkes yazabilir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "İstemci IP'si yalnız güvenilen vekilden"
+        }
+      ]
+    },
+    {
+      "id": "al-25",
+      "unite": "u4",
+      "tur": "bozarak",
+      "soru": "Bir FastAPI servisinde /docs ve /openapi.json açık bırakılırsa ne sakıncası var?",
+      "cevap": "Swagger sayfası dış CDN'den betik yükler (CSP ve KVKK sorunu) ve şema saldırgana bütün uçların haritasını verir. Bu yüzden docs_url, redoc_url ve openapi_url None yapılır; tara.py bunu py-docs kuralıyla denetler.",
+      "anahtar": [
+        "CDN",
+        "harita|şema",
+        "docs_url",
+        "py-docs"
+      ],
+      "ipuclari": [
+        "sablonlar/python-servis/",
+        "GUVENLIK_TEMELI.md › 3b. Python",
+        "Swagger sayfası dış…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Swagger dış CDN'den betik yükler"
+        }
+      ]
+    },
+    {
+      "id": "al-26",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Haftalık güvenlik taraması (tara.py) çıkış kodları ne anlatır? 'Denetim tamamlanamadı' neden ayrı?",
+      "cevap": "0 tam ve temiz, 1 orta ya da YÜKSEK bulgu, 2 tamamlanamadı. npm audit okunamazsa (ağ, zaman aşımı, bozuk çıktı) depo 'temiz' sayılmaz, ayrı listelenir. Açık 'guvenlik' issue'su yalnız 0'da kapanır, 2'de yorum düşer. Neden: önceden okunamayan denetim depoyu sessizce temiz gösteriyor, issue kendiliğinden kapanabiliyordu.",
+      "anahtar": [
+        "0",
+        "1",
+        "2",
+        "tamamlanamadı",
+        "sessizce temiz"
+      ],
+      "ipuclari": [
+        "araclar/guvenlik/tara.py",
+        "GUVENLIK_TEMELI.md › Tarama sonucu nasıl okunur",
+        "0 tam ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Çıkış kodu: 0 tam ve temiz"
+        }
+      ]
+    },
+    {
+      "id": "al-27",
+      "unite": "u4",
+      "tur": "yaz",
+      "soru": "Sitedeki e-posta adresi neden sayfaya düz yazılmıyor? Cloudflare'in e-posta gizleme özelliğine neden güvenilmiyor?",
+      "cevap": "Yeni site listeleri ve toplayıcı botlar düz adresi alıp spam gönderir (Aralık 2026'da yaşandı). Adres kodlu öznitelik + küçük betikle gösterilir (Eposta.astro); CI derlenmiş çıktıda düz adres arar. Cloudflare Email Address Obfuscation Workers/statik sunumda uygulanmayabilir, uygulandığında ETag'i bozar.",
+      "anahtar": [
+        "bot|spam",
+        "Eposta.astro",
+        "CI",
+        "ETag"
+      ],
+      "ipuclari": [
+        "src/components/Eposta.astro",
+        "GUVENLIK_TEMELI.md › 2. Her web sayfası",
+        "Yeni site listeleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "E-posta adresi HTML'e düz yazılmaz"
+        }
+      ]
+    },
+    {
+      "id": "al-28",
+      "unite": "u5",
+      "tur": "yaz",
+      "soru": "MCP anahtarları sunucuda nasıl saklanıyor ve karşılaştırılıyor? Neden?",
+      "cevap": "Bellekte düz değil SHA-256 özeti olarak durur; gelen anahtar hmac.compare_digest ile sabit sürede karşılaştırılır. Böylece bellek dökümünden anahtar okunmaz ve karşılaştırma süresinden anahtar tahmin edilemez (zamanlama saldırısı). MCP sunucusu durumsuz çalışır.",
+      "anahtar": [
+        "SHA-256",
+        "compare_digest",
+        "sabit süre|zamanlama",
+        "durumsuz|stateless"
+      ],
+      "ipuclari": [
+        "mcp_sunucu.py",
+        "GUVENLIK_TEMELI.md › 3b. Python",
+        "Bellekte düz değil…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "Bellekte SHA-256 özeti, `hmac.compare_digest`"
+        }
+      ]
+    },
+    {
+      "id": "al-29",
+      "unite": "u5",
+      "tur": "yaz",
+      "soru": "OAuth'lu MCP bağlantılarında hangi kurallar var?",
+      "cevap": "PKCE zorunlu; kodlar tek kullanımlık; anahtarlar özetle saklanır; yenilemede eski anahtar kapanır; kaldırılan bağlantı hemen geçersiz olur; istemci kaydı sınırı kalıcı olarak doldurulamaz. Amaç anahtar çalınmasını ve kötüye kullanımı önlemek.",
+      "anahtar": [
+        "PKCE",
+        "tek kullanımlık",
+        "özet",
+        "yenileme|eski anahtar"
+      ],
+      "ipuclari": [
+        "docs/GUVENLIK_TEMELI.md",
+        "GUVENLIK_TEMELI.md › 3. Sunucu uygulaması",
+        "PKCE zorunlu; kodlar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "OAuth/MCP: PKCE zorunlu"
+        }
+      ]
+    },
+    {
+      "id": "al-30",
+      "unite": "u5",
+      "tur": "mulakatci",
+      "soru": "Projelerinde MCP var ama kurum kurulumunda neden varsayılan kapalı? Neden MCP'li ve MCP'siz iki ayrı paket yapmadın?",
+      "cevap": "Kurum verisinin bir yapay zekâ servisine gidip gitmeyeceğine kurum karar vermeli; kapalı başlamak BT onayını kolaylaştırır. Tek paket, MCP bir ayarla açılır (Emanet'te EMANET_MCP=0 varsayılan; açıksa anahtar ister, anahtar yoksa uç 404). İki ayrı paket iki bakım, iki test ve hangisinin kurulduğu karışıklığı demekti.",
+      "anahtar": [
+        "kurum karar|BT onay",
+        "tek paket",
+        "ayar|EMANET_MCP",
+        "iki bakım"
+      ],
+      "ipuclari": [
+        "emanet/api.py › MCP_ACIK",
+        "Emanet api.py",
+        "Kurum verisinin bir…"
+      ],
+      "kaynak": [
+        {
+          "depo": "emanet",
+          "dosya": "emanet/api.py",
+          "alinti": "varsayılan KAPALI"
+        }
+      ]
+    },
+    {
+      "id": "al-31",
+      "unite": "u6",
+      "tur": "yaz",
+      "soru": "Kesinti izleme yanlış alarmı nasıl önlüyor? Üç kuralı söyle.",
+      "cevap": "Bir adres 3 kez, 15 saniye arayla denenir; tek dalgalanma alarm üretmez. 15 saniyede cevap yoksa sorunlu, 5 saniyeden uzunsa yalnız 'yavaş'. Yönlendirmeden sonra varılan alan adı beklenenle aynı olmalı. Sayfa başlığında projenin isaret metni aranır; boş sayfa ya da hata sayfası 200 dönse de yakalanır.",
+      "anahtar": [
+        "3 kez",
+        "15 sn|15 saniye",
+        "alan adı",
+        "isaret|başlık"
+      ],
+      "ipuclari": [
+        "scripts/saglik-kontrolu.mjs",
+        "IZLEME.md › Yanlış alarmı önleyen kurallar",
+        "Bir adres 3…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/IZLEME.md",
+          "alinti": "Bir adres **3 kez** (15 sn arayla) denenir"
+        }
+      ]
+    },
+    {
+      "id": "al-32",
+      "unite": "u6",
+      "tur": "mulakatci",
+      "soru": "İzlemeyi neden sunucuya Uptime Kuma kurarak değil de GitHub Actions ile yaptın?",
+      "cevap": "Sunucu çökerse üzerindeki izleyici de çöker, tam haber almak istediğin anda susar. GitHub Actions sunucunun dışında çalışır, açık depoda ücretsiz, ayarlar kodda durur ve projects.ts'e eklenen yeni proje kendiliğinden izlenir. Dış servisler de çalışırdı ama ayrı hesap ve panel demekti.",
+      "anahtar": [
+        "çökerse|izleyen de çöker",
+        "dışında",
+        "ücretsiz",
+        "kodda|projects.ts"
+      ],
+      "ipuclari": [
+        ".github/workflows/saglik-kontrolu.yml",
+        "IZLEME.md › Neden bu yöntem?",
+        "Sunucu çökerse üzerindeki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/IZLEME.md",
+          "alinti": "Sunucu çökerse izleyen de çöker"
+        }
+      ]
+    },
+    {
+      "id": "al-33",
+      "unite": "u6",
+      "tur": "yaz",
+      "soru": "Ortak yük testi ne zaman, nerede ve nasıl çalışıyor? Canlı sunucuya yük biniyor mu?",
+      "cevap": "Her gece 03:17'de (Türkiye) GitHub Actions'ta çalışır. Canlı sunucuya dokunmaz: projeler GitHub makinesinde VPS'teki bellek sınırlarıyla kurulur. Hedef projeye 1000 eşzamanlı gerçekçi kullanıcı, komşu kipinde ayrıca her komşuya 150 kullanıcı verilir; yük tepedeyken bir ajan kullanıcı gibi dener. Sonuçları sabah zamanlanmış görev okur, eşik aşılırsa bildirir.",
+      "anahtar": [
+        "03:17",
+        "canlıya dokunmaz|GitHub makinesi",
+        "1000",
+        "150|komşu",
+        "bellek sınır"
+      ],
+      "ipuclari": [
+        ".github/workflows/ortak-yuk-testi.yml",
+        "ortak-yuk-testi.yml başı",
+        "Her gece 03:17'de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": ".github/workflows/ortak-yuk-testi.yml",
+          "alinti": "Canlı sunucuya dokunmaz: projeler GitHub makinesinde VPS'teki bellek sınırlarıyla kurulur."
+        }
+      ]
+    },
+    {
+      "id": "al-34",
+      "unite": "u6",
+      "tur": "yaz",
+      "soru": "Cloudflare'de ya da Pages'te duran sitelerin 'yük testi' nedir?",
+      "cevap": "Bu sitelerde asıl yük kullanıcının telefonunda: indirilen boyut ve açılış süresi. istemci-performans iş akışı canlı sitelerde telefon taklidi ve yavaş 4G ile Lighthouse ölçer; her site 3 kez ölçülür, ortanca yazılır. Her gün 04:41'de yalnız değişen siteler, Pazartesi hepsi. Ölçüm servisi Lighthouse'u saymaz.",
+      "anahtar": [
+        "telefon",
+        "Lighthouse",
+        "yavaş 4G|4G",
+        "04:41",
+        "Pazartesi"
+      ],
+      "ipuclari": [
+        ".github/workflows/istemci-performans.yml",
+        "istemci-performans.yml başı",
+        "Bu sitelerde asıl…"
+      ],
+      "kaynak": [
+        {
+          "dosya": ".github/workflows/istemci-performans.yml",
+          "alinti": "Canlı sitelerde telefon taklidi + yavaş 4G ile Lighthouse ölçümü"
+        }
+      ]
+    },
+    {
+      "id": "al-35",
+      "unite": "u6",
+      "tur": "yaz",
+      "soru": "Ortak kullanım ölçümü hangi projelerde var, hangilerinde bilerek yok? Kural ne?",
+      "cevap": "'Veri dışarı gitmez' sözü vermeyen her projede baştan vardır; söz veren projede (Sırdaş, Duruş, Measure Sieve gibi) hiç yoktur. Karar sunucu/olcum/kapsam.json'da tutulur, tarama iki yönü de denetler (söz veren projede ölçüm adresi YÜKSEK bulgu). Yükleyici yalnız resmî demo adresinde çalışır; kurum kurulumu dışarı istek atmaz. Otomatik ziyaretler ve ?olcum=kapat sayılmaz.",
+      "anahtar": [
+        "söz",
+        "kapsam.json",
+        "demo adresi",
+        "kurum"
+      ],
+      "ipuclari": [
+        "sunucu/olcum/kapsam.json",
+        "GUVENLIK_TEMELI.md › 6. Kullanım ölçümü",
+        "'Veri dışarı gitmez'…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/GUVENLIK_TEMELI.md",
+          "alinti": "**\"veri dışarı gitmez\" sözü vermeyen her projede ortak ölçüm baştan vardır.**"
+        }
+      ]
+    },
+    {
+      "id": "al-36",
+      "unite": "u7",
+      "tur": "mulakatci",
+      "soru": "Kurumlar projeni kurarsa nasıl haberin oluyor? Neden gizli telemetri koymadın?",
+      "cevap": "İki parça: onaylı kurulum bildirimi (yönetici 'Bildir' demeden gitmez; proje, sürüm, rastgele kurulum kimliği, kurum adı) ve varsayılan kapalı sürüm kontrolü (yalnız proje + sürüm; sunucuda IP ve kimlik tutulmaz). İnternetsiz kurulumda e-postayla bildir. Gizli telemetri yok: kurum BT'si fark eder, KVKK açık rıza ister, güven bozulur. 'Varsayılan hâlde dışarıya hiçbir şey göndermez' BT onayını en hızlı alan cümle.",
+      "anahtar": [
+        "onaylı|Bildir",
+        "varsayılan kapalı",
+        "IP",
+        "KVKK",
+        "BT"
+      ],
+      "ipuclari": [
+        "sunucu/olcum/src/kurulum.js",
+        "KURUMA_HAZIR.md › 2. Haberleşme tasarımı",
+        "İki parça: onaylı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/KURUMA_HAZIR.md",
+          "alinti": "Neden gizli telemetri yok"
+        }
+      ]
+    },
+    {
+      "id": "al-37",
+      "unite": "u7",
+      "tur": "yaz",
+      "soru": "Kurulum kitindeki ağsız duman testi neyi kanıtlıyor?",
+      "cevap": "İmaj --network none ile başlatılır: açılış, giriş, kapalı geliştirme uçları, yedek ve yeniden başlatmada veri kalıcılığı denenir. Ağ yokken çalışması, 'dışarıya bir şey göndermez' sözünün testle kanıtı. CI'da her PR'da ve sürümde çalışır.",
+      "anahtar": [
+        "--network none|ağsız",
+        "veri kalıcı",
+        "dışarıya",
+        "her PR"
+      ],
+      "ipuclari": [
+        "kurulum/duman-testi.sh",
+        "KURUMA_HAZIR.md › 1. Her projede",
+        "İmaj --network none…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/KURUMA_HAZIR.md",
+          "alinti": "**Ağsız duman testi** (`--network none`)"
+        }
+      ]
+    },
+    {
+      "id": "al-38",
+      "unite": "u7",
+      "tur": "senaryo",
+      "soru": "Bir kurum 'docker pull ghcr.io/ysfdurak/… yetkisiz diyor' dedi. Sebep ne, nasıl düzeltirsin?",
+      "cevap": "İlk Release'ten sonra ghcr.io paketi varsayılan olarak özel kalır. GitHub → profil → Packages → <depo> → Package settings → Change visibility → Public bir kez yapılmalı. İnternetsiz kurumlar için Release'teki docker save arşivi de var.",
+      "anahtar": [
+        "Public",
+        "Package settings|Packages",
+        "bir kez",
+        "docker save|arşiv"
+      ],
+      "ipuclari": [
+        "github.com → Packages",
+        "KURUMA_HAZIR.md › 3. Yeni sürüm",
+        "İlk Release'ten sonra…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/KURUMA_HAZIR.md",
+          "alinti": "Yoksa kurumlar `docker pull` yapamaz."
+        }
+      ]
+    }
+  ]
+}

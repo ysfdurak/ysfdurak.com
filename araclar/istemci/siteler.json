@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Haftalık istemci performans testi (istemci-performans.yml) adresleri. Telefon taklidi + yavaş 4G (Lighthouse varsayılanı). tur: statik (Cloudflare/Pages), worker (arka ucu Cloudflare'de), vps. Yeni canlı proje buraya eklenir.",
+  "_aciklama": "İstemci performans testi (istemci-performans.yml) adresleri. Telefon taklidi + yavaş 4G (Lighthouse varsayılanı). Her gün yalnız yayın izi değişen siteler, Pazartesi hepsi ölçülür (araclar/istemci/sec.py); her site 3 ölçüm, ortanca. tur: statik (Cloudflare/Pages), worker (arka ucu Cloudflare'de), vps. Yeni canlı proje buraya eklenir.",
   "butce": { "ms": { "lcp": 4000, "tbt": 600 }, "kb": 2500, "puan": 70, "cls": 0.25 },
   "siteler": [
     ["ysfdurak.com", "https://ysfdurak.com/tr/", "statik"],
@@ -21,11 +21,14 @@
     ["kesit-python", "https://ysfdurak.github.io/kesit-python/", "statik"],
     ["kesit-istatistik", "https://ysfdurak.github.io/kesit-istatistik/", "statik"],
     ["kesit-excel", "https://ysfdurak.github.io/kesit-excel/", "statik"],
+    ["kivilcim", "https://ysfdurak.github.io/kivilcim-zihin-oyunlari/", "statik"],
     ["ivme", "https://ivme.ysfdurak.com/", "worker"],
     ["pusula", "https://pusula.ysfdurak.com/", "vps"],
     ["destek", "https://destek.ysfdurak.com/", "vps"],
     ["diyalog", "https://diyalog.ysfdurak.com/", "vps"],
     ["termin", "https://termin.ysfdurak.com/", "vps"],
-    ["nabiz", "https://nabiz.ysfdurak.com/", "vps"]
+    ["nabiz", "https://nabiz.ysfdurak.com/", "vps"],
+    ["zimmet", "https://zimmet.ysfdurak.com/", "vps"],
+    ["kalkan", "https://kalkan.ysfdurak.com/", "vps"]
   ]
 }

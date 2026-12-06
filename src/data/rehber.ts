@@ -41,6 +41,12 @@ export const REHBER_KUMELERI: RehberKume[] = [
     aciklama: 'Ekipman duruşlarını kayda geçirme, 6 büyük kayıp, OEE hesabı, Pareto, MTBF ve MTTR ile bakım aralığını veriye göre seçme.',
     arac: { ad: 'Nabız', url: 'https://nabiz.ysfdurak.com/' },
   },
+  {
+    id: 'kalite', no: '06', renk: 'teal',
+    baslik: 'Kalite ve Problem Çözme (FMEA, 8D, 5 Neden)',
+    aciklama: 'Hatayı olmadan öngörmek (FMEA), olmuş sorunu kalıcı çözmek (8D) ve kök nedeni veriyle bulmak (balık kılçığı, 5 Neden); depo örnekleriyle.',
+    arac: { ad: 'Kalkan', url: 'https://kalkan.ysfdurak.com/' },
+  },
 ];
 
 /** Dosya adı (uzantısız) → küme ve kartta gösterilen kısa konu etiketi. */
@@ -65,6 +71,9 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'star-teknigi-yetkinlik-mulakati': { kume: 'yalin', etiket: 'STAR Mülakat' },
   'makine-durus-analizi-oee': { kume: 'bakim', etiket: 'OEE & 6 Büyük Kayıp' },
   'mtbf-mttr-hesaplama': { kume: 'bakim', etiket: 'MTBF & MTTR' },
+  'fmea-nedir': { kume: 'kalite', etiket: 'RPN = Ş × O × S' },
+  '8d-nedir': { kume: 'kalite', etiket: '8D: D0–D8' },
+  '5-neden-balik-kilcigi': { kume: 'kalite', etiket: 'Balık Kılçığı & 5 Neden' },
 };
 
 export interface RehberYazi {

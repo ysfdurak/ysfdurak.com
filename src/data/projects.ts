@@ -463,8 +463,8 @@ export const PROJECTS: Project[] = [
       },
     },
     caseStudy: {
-      tr: { role: "Şirketimdeki öneri sisteminin sorunlarını gördüm ve İvme’yi “bir öneri sistemi nasıl olmalı” sorusuyla, şirkete ait hiçbir şey içermeyen genel bir ürün olarak tasarladım. Uygulanamayan önerinin kazanç adımına gitmemesi, devirlerin geri alınabilmesi, vardiya yerine lokasyon, öneri içeriğinin dış yapay zekâya hiç gitmemesi ve iki sürümlü yapı benim kararlarım; kod yapay zekâ (Claude) ile yazıldı." },
-      en: { role: "I saw the problems of the suggestion system at my company and designed İvme as a generic product around the question “how should a suggestion system work?”, with nothing taken from the company. Closing ideas that could not be implemented before the savings step, undoable handovers, location instead of shift, never sending proposal content to an external AI and the two-edition design are my decisions; the code was written with AI (Claude)." },
+      tr: { role: "Şirketimdeki öneri sisteminin sorunlarını gördüm ve İvme’yi “bir öneri sistemi nasıl olmalı” sorusuyla, şirkete ait hiçbir şey içermeyen genel bir ürün olarak tasarladım. Uygulanamayan önerinin kazanç adımına gitmemesi, devirlerin geri alınabilmesi, vardiya yerine lokasyon, öneri içeriğinin dış yapay zekâya hiç gitmemesi ve yapay zekâ bağlantısının kurumda varsayılan kapalı geldiği tek paket benim kararlarım; kod yapay zekâ (Claude) ile yazıldı." },
+      en: { role: "I saw the problems of the suggestion system at my company and designed İvme as a generic product around the question “how should a suggestion system work?”, with nothing taken from the company. Closing ideas that could not be implemented before the savings step, undoable handovers, location instead of shift, never sending proposal content to an external AI and a single package whose AI connection is off by default in company installs are my decisions; the code was written with AI (Claude)." },
     },
     name: 'İvme – Öneri ve Kaizen Merkezi',
     nameEn: 'İvme – Suggestion and Kaizen Centre',
@@ -527,7 +527,7 @@ export const PROJECTS: Project[] = [
         'Net kazanç (uygulama maliyeti düşülmüş), ağırlıklı puan kriterleri, puana göre otomatik ödül önerisi ve İK onayı',
         'Katılım istatistikleri ve yıl/ay filtreli rapor oluşturucu. Anonim öneri, kampanya, önce/sonra fotoğrafı, benzer öneri uyarısı',
         'Öneri sınıfları, nedenler, puan kriterleri, hedef süreler ve para birimi (TL, Euro, Dolar, Sterlin) Tanımlar ekranından değişir. Kullanıcılar ve eski öneriler Excel ile aktarılır, aktarım geri alınabilir',
-        'İki sürüm, ortak çekirdek: yalnız süreç ya da kurum içi yapay zekâya bağlanan salt okuma MCP katmanı. Öneri içeriği dış yapay zekâya gitmez',
+        'Tek paket: kurum içi yapay zekâya bağlanan salt okuma MCP katmanı bir ayarla açılır, kurumda varsayılan kapalı. Öneri içeriği dış yapay zekâya gitmez',
       ],
     },
     en: {
@@ -541,7 +541,7 @@ export const PROJECTS: Project[] = [
         'Net savings (after implementation cost), weighted scoring criteria, automatic reward proposals by score and HR approval',
         'Participation statistics and a report builder with year/month filters. Anonymous ideas, campaigns, before/after photos, similar-idea warnings',
         'Categories, reasons, scoring criteria, target times and currency (lira, euro, dollar, pound) are set in the admin screens. Users and past suggestions import from Excel, and imports can be undone',
-        'Two editions on one core: process only, or with a read-only MCP layer for in-house AI. Suggestion content never goes to an external AI',
+        'One package: a read-only MCP layer for in-house AI is switched on by a setting and is off by default in company installs. Suggestion content never goes to an external AI',
       ],
     },
   },

@@ -1,43 +1,79 @@
 # İstemci performansı: sunucusu VPS'te olmayan (Cloudflare/Pages) siteler için asıl yük kullanıcının telefonundadır.
-# Her hafta canlı sitelerde telefon taklidi + yavaş 4G ile Lighthouse ölçümü (sunucuya ek yük yok; ölçüm servisi Lighthouse'u saymaz).
-# Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu Pazartesi sabah kontrolü okur.
+# Canlı sitelerde telefon taklidi + yavaş 4G ile Lighthouse ölçümü (sunucuya ek yük yok; ölçüm servisi Lighthouse'u saymaz).
+# Her gün 04:41: yalnız yayın izi değişen siteler (araclar/istemci/sec.py). Pazartesi: tüm siteler (haftalık eğilim).
+# Her site 3 kez ölçülür, puanı ortanca olan ölçüm yazılır. Bulgu kuralı: araclar/istemci/ozet.py başı.
+# Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu sabah kontrolü günlükten okur.
 name: istemci-performans
 
 on:
   schedule:
-    - cron: '41 1 * * 1'   # Pazartesi 04:41 (TR)
+    - cron: '41 1 * * *'   # her gün 04:41 (TR); Pazartesi tam tarama
   workflow_dispatch:
-  push:   # adres listesi ya da bütçe değişince hemen ölç
+    inputs:
+      hepsi:
+        description: 'Değişmeyenler dahil tüm siteleri ölç'
+        type: boolean
+        default: true
+  push:   # adres listesi, bütçe ya da ölçüm kodu değişince hemen (tam) ölç
     paths: ['araclar/istemci/**', '.github/workflows/istemci-performans.yml']
 
 permissions:
   contents: read
 
+concurrency:
+  group: istemci-performans
+  cancel-in-progress: false
+
 jobs:
   olc:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Lighthouse
+      # Site başına son yayın izi ve son değerler. Önbellek 7 gün kullanılmazsa silinir; o zaman ilk koşu hepsini ölçer.
+      - name: Durumu geri yükle
+        uses: actions/cache/restore@v4
+        with:
+          path: durum.json
+          key: istemci-durum-${{ github.run_id }}
+          restore-keys: istemci-durum-
+      - name: Ölçülecek siteleri seç
+        env:
+          # Pazartesi, elle "hepsi" ve push koşusunda tüm siteler; diğer günler yalnız yayını değişenler
+          HEPSI: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.hepsi)) && '1' || '' }}
         run: |
           mkdir -p sonuc
-          python3 -c "import json; [print(a, u) for a, u, t in json.load(open('araclar/istemci/siteler.json'))['siteler']]" | while read -r ad url; do
+          [ -n "$HEPSI" ] || HEPSI=$([ "$(TZ=Europe/Istanbul date +%u)" = 1 ] && echo 1 || echo 0)
+          python3 araclar/istemci/sec.py araclar/istemci/siteler.json durum.json "$HEPSI" > sonuc/secilen.txt
+          cat sonuc/secilen.txt
+      - name: Lighthouse (site başına 3 ölçüm)
+        run: |
+          while read -r ad url; do
+            [ -n "$ad" ] || continue
             echo "::group::$ad"
-            # Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
-            for deneme in 1 2; do
-              npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$ad.json" \
-                --chrome-flags="--headless=new --no-sandbox" --quiet && break
-              rm -f "sonuc/$ad.json"; [ "$deneme" = 2 ] && echo "::warning::$ad ölçülemedi"
+            for n in 1 2 3; do
+              # Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
+              for deneme in 1 2; do
+                npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$ad-$n.json" \
+                  --chrome-flags="--headless=new --no-sandbox" --quiet && break
+                rm -f "sonuc/$ad-$n.json"
+              done
             done
+            ls sonuc/"$ad"-*.json >/dev/null 2>&1 || echo "::warning::$ad ölçülemedi"
             echo "::endgroup::"
-          done
+          done < sonuc/secilen.txt
       - name: Özet
         if: always()
-        run: python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc durum.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Durumu kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: durum.json
+          key: istemci-durum-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,4 +81,6 @@ jobs:
           path: |
             sonuc/ozet.md
             sonuc/ozet.json
+            sonuc/secilen.txt
+            durum.json
           retention-days: 90

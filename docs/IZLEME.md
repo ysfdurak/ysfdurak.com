@@ -43,6 +43,15 @@ Bir adres sorunluysa GitHub'da **"🔴 Kesinti: <proje>"** başlıklı, `kesinti
 - **Cloudflare bot koruması:** Bir gün tüm adresler aynı anda `HTTP 403` verirse bu genelde kesinti değil, Cloudflare'in GitHub sunucularını bot sanmasıdır. Cloudflare → Security → WAF'ta `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin kuralı eklenir.
 - **E-posta gelmiyorsa:** GitHub → Settings → Notifications → "Issues" bildirimlerinin e-postaya açık olduğunu ve depoyu "Watch" ettiğini kontrol et.
 
+## Zamanlanmış iş izleme (Aralık 2026)
+
+GitHub, 60 gün etkinlik olmayan depoda zamanlanmış iş akışlarını sessizce kapatır. `scripts/is-izleme.mjs` (iş akışı "Zamanlanmış iş izleme", her gün 07:37 TR) `araclar/guvenlik/depolar.txt`'teki bütün depolarda zamanlanmış iş akışlarına bakar:
+
+- Durumu `active` değilse (ör. `disabled_inactivity`) ya da son zamanlanmış çalışma beklenenden eskiyse (günlük iş 2 gün, haftalık 8 gün, aylık 32 gün) "⏸ Durdu: <depo · iş>" issue'su açar (etiket `durdu`), düzelince kapatır.
+- Yeni eklenen ya da zamanlaması yeni değişen iş, ilk süre dolana kadar sayılmaz.
+- Yeniden açmak: issue'daki bağlantı → **Enable workflow** → **Run workflow**.
+- Yerelde deneme: `GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs`
+
 ## Kesinti olunca ilk bakılacaklar
 
 ```bash
