@@ -154,4 +154,4 @@ import shutil
 GORSEL = D / "gorsel"
 if GORSEL.exists() and not str(CIKTI).startswith(str(D)):  # depodaki kopyaya görseller ikinci kez yazılmaz
     shutil.copytree(GORSEL, CIKTI / "gorsel", dirs_exist_ok=True)
-(CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False) + "\n", encoding="utf-8")
+(CIKTI / "projeler.json").write_text(json.dumps(kitap, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
