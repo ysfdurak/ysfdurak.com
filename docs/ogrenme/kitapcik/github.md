@@ -10,6 +10,15 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Nerede:** Depo → Code
 **Ne işe yarar:** Deponun dosyaları, dal seçici (main ve diğer dallar), README'nin gösterildiği ana sayfa. Bir dosyada satır numarasına tıklayınca o satırın bağlantısı (`#L36`) çıkar.
 **Senin projelerinde:** Ünite Atölyesi'ndeki "Kaynak" bağlantıları tam bu satır bağlantılarıdır (`blob/main/docs/HAKIMIYET.md#L36`). README'lerde TR/EN lisans bölümü ve "Kurumda kurulum" bölümü var.
+**Ağaç:** Depo (ysfdurak/ysfdurak.com)
+- Code: dosyalar, dallar, etiketler, README, Releases
+- Issues: işler ve hatalar, etiketler
+- Pull requests: değişiklik önerileri, inceleme, kontroller
+- Actions: iş akışları ve çalıştırmalar
+- Projects: pano
+- Security: Dependabot, gizli anahtar taraması, politika
+- Insights: trafik, katkı, bağımlılık grafiği
+- Settings: genel, dallar, gizli değerler, Pages, webhook
 **Anahtar:** dal|branch, README, satır bağlantısı|#L
 
 ### Releases (sürümler)
@@ -32,6 +41,7 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Ne işe yarar:** Yapılacak iş, hata ya da uyarı kaydı. Etiketle sınıflandırılır, kapatılınca geçmişte kalır.
 **Senin projelerinde:** Kayıtları çoğunlukla iş akışları açıp kapatıyor: `kesinti` (sağlık kontrolü, "🔴 Kesinti: <proje>"), `guvenlik` (haftalık tarama), `derleme` (Cloudflare derlemesi kırmızıysa). Düzelince kendileri kapanıyor ve süreyi yazıyor.
 **Senaryo:** Geçen ay hangi uygulamanın ne kadar süre çöktüğünü görmek istiyorsun. Nereye bakarsın? → ysfdurak.com deposunda Issues → `kesinti` etiketi, kapalılar dahil. Her kayıtta başlangıç zamanı ve süre yazıyor.
+**Akış:** Hata ya da iş fark edilir → Issue açılır (şablon, etiket, atanan) → dal açılır → PR açıklamasına Fixes #12 → PR birleşince issue kendiliğinden kapanır
 **Anahtar:** etiket, kesinti, guvenlik, derleme
 
 ## Pull requests sekmesi
@@ -40,6 +50,7 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Nerede:** Depo → Pull requests → New pull request (ya da dal gönderilince çıkan sarı şerit)
 **Ne işe yarar:** Bir dalı main'e birleştirme isteği. Files changed sekmesi farkları satır satır gösterir, satıra yorum yazılabilir.
 **Senin projelerinde:** Claude'un her değişikliği PR olarak geliyor; dal koruması main'e doğrudan göndermeyi kapatıyor.
+**Akış:** git switch -c dal → değişiklik ve commit → git push → GitHub'da Compare & pull request → açıklama ve inceleyen → Checks çalışır → inceleme: Approve ya da Request changes → birleştir (squash) → dalı sil
 **Anahtar:** dal, main, Files changed|fark
 
 ### Checks (kontroller) ve kırmızı/yeşil
@@ -53,6 +64,9 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Nerede:** PR'ın altı → Merge pull request düğmesi ve yanındaki ok
 **Ne işe yarar:** Merge commit dalın bütün commit'lerini korur. Squash hepsini tek commit'e indirir. Rebase commit'leri main'in üstüne dizer. "Automatically delete head branches" açıksa birleşen dal silinir.
 **Senin projelerinde:** Bugün dört PR "merge" ile birleşti; depolarında birleşen dal otomatik siliniyor. Bazı oturumlarda sistem Claude'un birleştirmesine izin vermediği için PR'ları sen birleştirdin.
+**Karşılaştırma:** Merge commit: dalın bütün commit'leri + birleştirme commit'i; geçmiş olduğu gibi kalır
+Squash and merge: dal tek commit olarak main'e girer; main geçmişi temiz; senin varsayılanın
+Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçmiş, birleştirme commit'i yok
 **Anahtar:** merge, squash, rebase, dal silme
 
 ## Actions sekmesi
@@ -63,6 +77,14 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Senin projelerinde:** ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 03:17 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da).
 **Dikkat:** cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`.
 **Senaryo:** Güvenlik taramasını Pazartesi'yi beklemeden şimdi çalıştırmak istiyorsun. Nasıl? → Actions → "Güvenlik taraması" → Run workflow. Bu düğme iş akışında workflow_dispatch varsa çıkar; komut satırından gh workflow run guvenlik-taramasi.yml.
+**Ağaç:** .github/workflows/test.yml
+- on: ne zaman (push, pull_request, schedule, workflow_dispatch)
+- permissions: hangi yetki (contents: read)
+- jobs: işler
+  - runs-on: ubuntu-latest (makine)
+  - steps: adımlar
+    - uses: actions/checkout (hazır eylem)
+    - run: npm ci && npm test (komut)
 **Anahtar:** on:, schedule|cron, workflow_dispatch, UTC
 
 ### Çalıştırmalar, günlükler ve yeniden çalıştırma
@@ -90,6 +112,7 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Ne işe yarar:** Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır.
 **Senin projelerinde:** Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta "Dependabot" satırı kırmızı).
 **Senaryo:** Termin'de Dependabot Node 22'den 26'ya PR açtı ama kırmızı. Ne yaparsın? → Kırmızının nedenine bakarım; 28 Kasım'da neden PR'ın eski main üzerinde olmasıydı. Aynı değişikliği güncel main üzerinde yeni PR olarak açıp test ve docker yeşil olunca birleştirdik, eskisini kapattık.
+**Akış:** Bağımlılıkta açık yayınlanır → Dependabot uyarısı (Security sekmesi) → güvenlik güncellemesi PR'ı → CI testleri → birleştirme → uyarı kendiliğinden kapanır
 **Anahtar:** Dependabot, açık|zafiyet, PR, dependabot.yml
 
 ### Gizli anahtar taraması (secret scanning)
@@ -104,6 +127,10 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Nerede:** Insights → Traffic; Insights → Dependency graph
 **Ne işe yarar:** Traffic son 14 günün görüntülenme, ziyaretçi ve klonlama sayısını, hangi siteden gelindiğini gösterir. Dependency graph bağımlılık ağacını gösterir.
 **Senin projelerinde:** Portföy görünürlüğü için: LinkedIn paylaşımından sonra hangi depoya bakıldığını Traffic'ten görürsün.
+**Karşılaştırma:** Traffic: 14 günlük ziyaret, klon, nereden gelindi
+Contributors: kim ne kadar commit
+Dependency graph: hangi paketlere bağlısın, kim sana bağlı
+Network: dalların ağ görünümü
 **Anahtar:** Traffic, 14 gün, ziyaretçi, bağımlılık
 
 ## Settings sekmesi (depo ayarları)
@@ -119,6 +146,7 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Ne işe yarar:** main'e kurallar koyar: doğrudan gönderim yok, PR zorunlu, belirli kontroller yeşil olmadan birleştirme yok.
 **Senin projelerinde:** 17 depoda 20 Kasım'da kuruldu: PR zorunlu, CI yeşil olmadan birleştirme yok. Termin'de hem test hem docker zorunlu. Dal koruması API'den her zaman kurulamadığı için bazı depolarda sen kurdun.
 **Senaryo:** Yeni açılan "otopano" deposuna dal koruması ekleyeceksin. Adımlar? → Settings → Branches → Add rule (ya da ruleset) → hedef main → "Require a pull request before merging" ve "Require status checks to pass" → zorunlu kontrol olarak test işini seç → kaydet.
+**Akış:** Biri main'e doğrudan push dener → kural seti: yalnız PR ile → PR açılır → zorunlu kontroller yeşil mi → gerekiyorsa onay var mı → birleştirme izni
 **Anahtar:** main, PR zorunlu, status checks|kontrol, ruleset
 
 ### Secrets and variables (Actions)
@@ -145,6 +173,14 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Nerede:** Profil → Settings → Password and authentication
 **Ne işe yarar:** İki adımlı doğrulama, geçiş anahtarları (passkey), kurtarma kodları.
 **Senin projelerinde:** İki adımlı doğrulama 20 Kasım'da açıldı. Kurtarma kodlarını parola yöneticisinde tut.
+**Ağaç:** Hesap Settings
+- Public profile: ad, fotoğraf, README
+- Password and authentication: parola, 2FA, passkey
+- SSH and GPG keys
+- Notifications
+- Applications: GitHub Apps, OAuth uygulamaları
+- Developer settings: kişisel erişim anahtarları
+- Billing: ücretli özellikler
 **Anahtar:** 2FA|iki adımlı, kurtarma kodları, passkey
 
 ### SSH anahtarları ve kişisel erişim anahtarları (tokens)
@@ -166,6 +202,10 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Nerede:** Terminal (`gh` komutu)
 **Ne işe yarar:** GitHub'ı komut satırından kullanır: `gh pr list/view/merge`, `gh run list/watch`, `gh workflow run <dosya>`, `gh api <adres>` (her REST ucunu doğrudan çağırır).
 **Senin projelerinde:** PR'lar ve birleştirmeler `gh api` ile yapılıyor: oluşturma `POST repos/ysfdurak/<depo>/pulls`, birleştirme `PUT .../pulls/<no>/merge`, kontrol sonuçları `.../commits/<dal>/check-runs`. `gh pr create` GraphQL kullandığı ve oturumda GraphQL kapalı olduğu için REST'e geçildi (`KOMUT_NOTLARI.md`).
+**Karşılaştırma:** gh pr: list, create, view, merge (PR işleri)
+gh run: list, view --log-failed, rerun (çalıştırmalar)
+gh workflow: list, run (iş akışını elle başlat)
+gh api: GitHub REST API'ye doğrudan istek
 **Anahtar:** gh api, REST, GraphQL, check-runs
 
 ## Depo açmak ve gezinmek
@@ -176,12 +216,17 @@ Bu el kitabı GitHub'ın bütün menülerini anlatır: kullandıklarımız da, h
 **Ne zaman:** Her yeni proje. Portföy için Public; müşteri ya da kişisel veri içeren iş için Private.
 **Senin projelerinde:** Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor.
 **Dikkat:** Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir.
+**Akış:** + → New repository → ad, açıklama, Public ya da Private → README, .gitignore şablonu, lisans → Create → Settings: dal koruması, Dependabot, gizli anahtar taraması → ilk iş akışı (test)
 **Anahtar:** Public Private, README .gitignore lisans, şablon depo
 
 ### Fork, Star, Watch
 **Nerede:** Deponun sağ üstü
 **Ne işe yarar:** Fork başkasının deposunun kendi hesabına kopyası; değişikliği oradan PR ile önerirsin (açık kaynak katkının yolu). Star yer imi ve beğeni. Watch bildirim düzeyi: tüm etkinlik, yalnız katıldıkların, yalnız sürümler.
 **Ne zaman:** Bir kütüphanede hata düzeltmek istersen Fork + PR; izlemek istediğin projeye Watch → Releases only.
+**Karşılaştırma:** Fork: depoyu kendi hesabına kopyalar; değişikliği PR ile önerirsin
+Star: yer imi ve beğeni
+Watch: bildirim düzeyi (tümü, katıldıkların, yalnız sürümler)
+Clone: depoyu bilgisayarına indirir
 **Anahtar:** fork kopya, PR ile öneri, star, watch düzeyi
 
 ### Code düğmesi: clone, zip, Codespaces
@@ -216,6 +261,10 @@ org:ysfdurak path:.github/workflows cron
 **Nerede:** PR → Files changed → Review changes
 **Ne işe yarar:** İnceleyen satıra yorum bırakır, sonunda üç karardan birini verir: Comment (yalnız yorum), Approve (onay), Request changes (değişiklik iste; dal kuralı varsa birleştirme kapanır). "Suggest changes" düğmesiyle satırın önerilen hâli yazılır, yazar tek tıkla kabul eder.
 **Ne zaman:** Ekipte en az bir kişinin onayı zorunlu tutulabilir (Settings → Rules).
+**Karşılaştırma:** Comment: yalnız yorum; birleştirmeye etkisi yok
+Approve: onay; zorunlu onay kuralını karşılar
+Request changes: değişiklik ister; kural varsa birleştirme kapanır
+Suggest changes: satırın önerilen hâli; yazar tek tıkla kabul eder
 **Anahtar:** Approve, Request changes, satır yorumu, önerilen değişiklik
 
 ### Draft PR ve inceleyen atama
@@ -251,6 +300,10 @@ git add . && git commit && git push
 **Nerede:** Depo ya da profil → Projects
 **Ne işe yarar:** Issue ve PR'ları pano (Kanban), tablo ya da zaman çizelgesi görünümünde toplar; özel alanlar (öncelik, tahmini süre) eklenir, issue durumu değişince kart kendiliğinden taşınır.
 **Alternatifler:** Jira, Trello, Pusula: GitHub Projects kodla iç içe işte pratik; kod dışı ekiplerde ayrı araç daha uygun.
+**Karşılaştırma:** Pano (Kanban): sütunlar Yapılacak, Sürüyor, Bitti
+Tablo: alanlar (öncelik, süre) ve süzgeç
+Zaman çizelgesi: tarih aralıkları
+Otomasyon: issue kapanınca kart Bitti'ye
 **Anahtar:** pano tablo zaman çizelgesi, özel alan, otomatik taşıma
 
 ### Wiki ve Discussions
@@ -298,6 +351,10 @@ git add . && git commit && git push
 **Nerede:** Settings → Developer settings → Personal access tokens
 **Ne işe yarar:** Program ve betiklerin senin adına API kullanması için. Fine-grained: yalnız seçilen depolar ve izinler, son kullanma tarihi zorunlu. Classic: geniş kapsamlı, eski yöntem.
 **Ne zaman:** Mümkünse fine-grained, en dar izin, kısa süre; iş bitince sil.
+**Karşılaştırma:** Fine-grained: seçilen depolar; ince izin; son kullanma tarihi zorunlu; önerilen
+Classic: kapsamlar geniş (repo, workflow); eski yöntem
+GitHub App: kurum ve uygulama için; anahtar kişiye bağlı değil
+SSH anahtarı: yalnız git push/pull; API'ye erişmez
 **Anahtar:** fine-grained, en dar izin, son kullanma, classic geniş
 
 ### Gist, profil README, GitHub Desktop, Copilot
@@ -309,4 +366,5 @@ git add . && git commit && git push
 **Nerede:** Etiketler ve Releases
 **Ne işe yarar:** Anlamsal sürümleme: YAMA yalnız düzeltme (1.0.1 → 1.0.2), ARA geriye uyumlu yeni özellik (1.1.0 → 1.2.0), ANA uyumsuz değişiklik (veri ya da kurulum biçimi değişti, 2.0.0).
 **Senin projelerinde:** İvme 1.1.0 tek paket, 1.2.0 boş başlangıç ve e-posta ayarı (yeni özellik, veri biçimi aynı).
+**Akış:** Düzeltme: 1.2.0 → 1.2.1 (YAMA) → yeni özellik, geriye uyumlu: 1.2.1 → 1.3.0 (ARA) → kurulum ya da veri biçimi değişti: 1.3.0 → 2.0.0 (ANA)
 **Anahtar:** yama düzeltme, ara özellik, ana uyumsuz

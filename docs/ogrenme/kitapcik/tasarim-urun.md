@@ -16,6 +16,10 @@ Bir uygulamanın teknik olarak doğru çalışması yetmez: kullanıcı ilk 10 s
 **Ne işe yarar:** Kullanıcının bugün ne yaptığına (Excel, e-posta, hazır ürün, hiçbir şey) göre neden bunu seçeceğinin cevabı. Farklılık çoğu zaman özellik sayısı değil: odak (tek işi çok iyi), veri gizliliği, kurulum kolaylığı, maliyet, yerel dil ve mevzuat, sahaya uyum.
 **Senin projelerinde:** Measure Sieve: dosya tarayıcıdan çıkmıyor ve kurulum yok (Measure Killer gibi araçlar kurulum ister); İvme: Türkçe süreç, KVKK'ya uygun anonimlik, kurumun kendi sunucusunda tek paket; Emanet: kişiye bağımlılığı verisiyle ölçmesi.
 **Senaryo:** Mülakatçı "Measure Killer zaten var, bunu neden yaptın?" diyor. → Karşılaştırmayı kullanıcının kısıtı üzerinden kur: kurum bilgisayarına program kurulamıyor ve dosya dışarı çıkamıyorsa tarayıcıda yerel çalışan araç tek seçenek; ayrıca devir belgesi ve soyağacı gibi işler kapsamda. Rakibin güçlü yanını da kabul et.
+**Karşılaştırma:** Odak: tek işi çok iyi yapmak
+Gizlilik: veri cihazdan ya da kurumdan çıkmaz
+Kurulum: tarayıcıda açılır ya da tek paket
+Yerellik: Türkçe, KVKK, sahaya uygun kurallar
 **Anahtar:** bugün ne yapıyor, odak, gizlilik, kurulum, yerellik
 
 ### En küçük işe yarar ürün (MVP) ve kapsam
@@ -41,6 +45,7 @@ Bir uygulamanın teknik olarak doğru çalışması yetmez: kullanıcı ilk 10 s
 **Nerede:** Her ekran
 **Ne işe yarar:** Göz önce en önemliye gitmeli: büyük başlık, tek belirgin ana düğme, ikincil işler sönük. Her şey kalınsa hiçbir şey kalın değildir.
 **Nasıl:** Ekranı bulanık görüntüle (ya da uzaktan bak): yine de ana eylem seçiliyorsa hiyerarşi doğru.
+**Akış:** Tek cümle amaç (bu ekran ne için) → tek belirgin ana düğme → önemli sayı ya da sonuç → ikincil işler sönük → ayrıntı açılır bölümde
 **Anahtar:** ana eylem tek, boyut ve renk, ikincil sönük
 
 ### Tutarlılık ve tasarım sistemi
@@ -89,4 +94,5 @@ Bir uygulamanın teknik olarak doğru çalışması yetmez: kullanıcı ilk 10 s
 **Nerede:** İlk arayüz bitince, yeni ekran eklenince
 **Ne işe yarar:** Teknik testin yakalayamadığını bulur: "ben burada ne yapacağım?" Roller görevlerle gezilir, ölçülür (390 ve 1350 px), bulgu önce tek cümlelik teşhisle sunulur.
 **Senin projelerinde:** `kullanici-gozuyle-inceleme` becerisi her projede çalışıyor.
+**Akış:** Roller ve görevler yazılır → 390 ve 1350 px'te ölçülür (eylem sayısı, yükseklik) → görevle gezilir, takılan yerler not edilir → tek cümlelik teşhis → öncelikli bulgular → kullanıcı onayıyla uygulama → aynı görevlerle yeniden ölç
 **Anahtar:** görevle gez, ölç, teşhis, rol

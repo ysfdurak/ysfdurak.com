@@ -8,6 +8,7 @@ Projelerinde yapay zekâ üç farklı biçimde var: kodu yazan yardımcı (Claud
 **Nerede:** Claude, GPT, Gemini gibi modeller
 **Ne işe yarar:** Çok büyük miktarda metinle eğitilmiş, verilen metnin devamını kelime parçası (token) token tahmin eden bir model. "Anlama" bu tahminin çok iyi olmasından doğar: soru, bağlam ve talimatı okuyup en olası iyi cevabı üretir.
 **Dikkat:** Model bilmediği şeyi de akıcı bir dille uydurabilir (halüsinasyon). Bu yüzden önemli bilgi kaynaktan doğrulanır, sayılar hesapla üretilir, model "kaynakta yoksa söyle" diye yönlendirilir.
+**Akış:** Metin tokenlara bölünür → model her adımda bir sonraki tokenın olasılıklarını hesaplar → birini seçer, metne ekler → durma koşuluna kadar tekrar → cevap; bilgi bağlamda yoksa uydurabilir
 **Anahtar:** token tahmini, bağlam, halüsinasyon, kaynaktan doğrula
 
 ### Token, bağlam penceresi ve maliyet
@@ -48,6 +49,7 @@ print(cevap.content[0].text)
 **Nerede:** Bilgi bankası ve doküman sohbeti uygulamaları
 **Ne işe yarar:** Soruya göre ilgili belge parçaları aranır (anahtar kelime ya da gömme benzerliği), modele yalnız onlar verilir, model cevabı bu parçalardan kurar ve kaynak gösterir. Modeli yeniden eğitmeden kendi belgelerinle çalışmanın yolu.
 **Alternatifler:** Modeli ince ayarla eğitmek (pahalı, bilgi güncellenince yeniden gerekir); bütün belgeyi bağlama koymak (küçük belgede basit, büyükte pahalı).
+**Akış:** Belgeler parçalara bölünür → her parçanın gömme vektörü hesaplanır → soru gelir, sorunun vektörü → en yakın parçalar bulunur → modele soru + yalnız o parçalar → cevap ve kaynak gösterimi
 **Anahtar:** ara sonra cevapla, kaynak göster, yeniden eğitim yok
 
 ### Gömme (embedding) ve benzerlik
@@ -64,6 +66,10 @@ print(cevap.content[0].text)
 **Ne işe yarar:** Kural tabanlı: kuralı biliyorsan en ucuz, açıklanabilir ve tutarlı yol. Klasik makine öğrenmesi (sınıflandırma, regresyon): geçmiş veriden örüntü öğrenir, hızlı ve ucuz çalışır, ölçülebilir. Dil modeli: serbest metni anlamak, üretmek, özetlemek; esnek ama pahalı, yavaş ve her seferinde biraz farklı.
 **Senin projelerinde:** Emanet konu ve kişi önerisini scikit-learn ile geçmiş çağrılardan öğreniyor (klasik ML; başarısı zaman bazlı ölçülüyor). İvme'de puanlama ve ödül kurallı. Aday Atölyesi bilerek yapay zekâ çağırmıyor: aday metni modele gitmiyor, kullanıcı başına maliyet yok. Diyalog ise serbest konuşma gerektirdiği için dil modeli kullanıyor.
 **Senaryo:** Mülakatçı "neden Emanet'te ChatGPT kullanmadın?" diyor. → Görev sınıflandırma: çağrı metninden konu ve kişi önermek. Geçmiş çağrılar etiketli olduğu için klasik model bunu milisaniyede, kurum içinde, ücretsiz ve ölçülebilir başarıyla yapıyor; veri dışarı çıkmıyor. Dil modeli serbest metin üretimi gerektiğinde (ör. çözüm notunu özetlemek) eklenebilir.
+**Karşılaştırma:** Kural tabanlı: ucuz, açıklanabilir, tutarlı; kural bilinmeli (İvme puanlama, Measure Sieve)
+Klasik makine öğrenmesi: geçmiş veriden öğrenir; hızlı, ölçülebilir; etiketli veri ister (Emanet)
+Dil modeli: serbest metin anlar ve üretir; esnek; pahalı, yavaş, her seferinde biraz farklı (Diyalog)
+Hiç yapay zekâ: kullanıcı metni dışarı gitmez; maliyet yok (Aday Atölyesi)
 **Anahtar:** kural ucuz açıklanabilir, klasik ML ölçülebilir, LLM esnek pahalı, veri dışarı çıkmaz
 
 ### Kurum verisi ve dış yapay zekâ

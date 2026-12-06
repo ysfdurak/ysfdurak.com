@@ -9,6 +9,14 @@
 **Ne işe yarar:** Hesap şunlar için gerekir: kişiler arası paylaşım, cihazlar arası eşitleme, yetki (kim neyi görür), denetim izi (kim ne yaptı). Gerekmiyorsa hesapsız çalışmak hem kullanıcı hem güvenlik için daha iyi: kayıt formu yok, sızacak parola yok, kişisel veri yok.
 **Senin projelerinde:** Aday Atölyesi ve Kesit uygulamaları hesapsız (kayıt tarayıcıda). İvme, Pusula, Emanet'in kurum kullanımı hesaplı. Canlı demolar hesap yerine ziyaretçiye özel alanla çalışıyor.
 **Senaryo:** Hesapsız bir aracına "kullanıcı hesabı ekleyelim" dendi. Ne değişir? → Sunucu ve veritabanı gerekir (statikten VPS'e ya da Workers'a); parola özeti, oturum çerezi, parola sıfırlama e-postası, hesap silme (KVKK), giriş deneme sınırı, gizlilik metni; destek yükü ("şifremi unuttum"). Çoğu zaman hafif yol: hesap yerine dışa/içe aktarma dosyası ya da paylaşım bağlantısı; ya da kendi parolanı tutmayıp Google/Microsoft ile giriş.
+**Ağaç:** Hesap eklemek ne getirir?
+- Sunucu ve veritabanı (statikten çıkış)
+- Parola özeti ya da Google/Microsoft ile giriş
+- Oturum çerezi, çıkış, süre
+- Parola sıfırlama e-postası
+- Roller ve yetki
+- Hesap silme ve KVKK metni
+- Destek yükü (şifremi unuttum)
 **Anahtar:** paylaşım eşitleme yetki iz, hesapsız daha güvenli, bedeli
 
 ### Parola saklamak: özet (hash)
@@ -22,6 +30,7 @@
 **Ne işe yarar:** Giriş bir kez yapılır; sunucu rastgele bir oturum belirteci üretir, veritabanına (özetini) yazar, tarayıcıya HttpOnly çerez olarak verir. Sonraki isteklerde çerez kimliği taşır. Çıkışta ve süre dolunca belirteç geçersiz olur.
 **Alternatifler:** JWT: imzalı, sunucuda kayıt gerektirmeyen belirteç; ölçekte pratik ama geri çağırmak (anında çıkış) zor. Tek sunuculu uygulamada veritabanı oturumu daha basit ve güvenli.
 **Senin projelerinde:** İvme: HttpOnly + Secure + SameSite=Strict çerez, belirteç veritabanında özetle.
+**Akış:** Giriş: kullanıcı adı + parola → sunucu parola özetini karşılaştırır → rastgele oturum belirteci üretir, özetini veritabanına yazar → HttpOnly çerez olarak tarayıcıya → sonraki isteklerde çerez → çıkışta ya da süre dolunca belirteç silinir
 **Anahtar:** oturum belirteci, HttpOnly çerez, süre, JWT geri çağırma zor
 
 ### Google/Microsoft ile giriş (OAuth, OpenID Connect)
@@ -30,6 +39,10 @@
 **Ne zaman:** Kurum kullanımı (SSO), parola sıfırlama yükünden kurtulmak.
 **Senin projelerinde:** Pusula Google ile giriş kullanıyor; Claude'un Pusula'ya erişimi OAuth 2.1 ile yetkilendiriliyor (PKCE zorunlu, kodlar tek kullanımlık).
 **Dikkat:** Kimlik sağlayıcının döndürdüğü hata metnini sayfaya yazma (içerik sahteciliği); yönlendirme adresini sabit listeyle denetle.
+**Karşılaştırma:** Kendi parolan: tam kontrol; parola saklama, sıfırlama ve sızıntı riski sende
+Google/Microsoft ile giriş: parola tutmazsın; kurumda tek oturum (SSO); sağlayıcıya bağımlılık
+Sihirli bağlantı (e-postaya kod): parola yok; e-posta erişimi şart
+Passkey: parola yok, cihazdaki anahtar; en güçlü, destek yeni
 **Anahtar:** parolayı tutmazsın, SSO, PKCE, yönlendirme adresi
 
 ### Roller ve yetki

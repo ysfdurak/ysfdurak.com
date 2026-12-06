@@ -8,6 +8,11 @@ Bir projenin çalıştığını nereden biliyorsun? Birim testleri kodu, duman t
 **Nerede:** Emanet `python -m pytest -q`; Measure Sieve `cd mcp && npm test`; İvme `./scripts/test.sh`
 **Ne işe yarar:** Küçük bir parçayı (bir işlevi) bilinen girdilerle çalıştırıp beklenen sonucu karşılaştırır. Hata kodu değişikliğinden hemen sonra yakalanır.
 **Senin projelerinde:** Measure Sieve'de `tests/explain.test.mjs` 20 ölçülük doğruluk setiyle DAX açıklayıcısını sınar. İvme'de `tests/anonimlik.test.ts` anonim önerenin adının hiçbir yerde görünmediğini denetler.
+**Ağaç:** Test piramidi
+- Uçtan uca (az): Playwright ile gerçek tarayıcı
+- Entegrasyon (orta): API ve veritabanı birlikte
+- Birim (çok): tek işlev, milisaniyeler
+- Ek katmanlar: yük testi, duman testi, kaynak denetimi, güvenlik taraması
 **Anahtar:** işlev, beklenen sonuç, pytest, npm test
 
 ### CI: her PR'da testler
@@ -42,6 +47,7 @@ Bir projenin çalıştığını nereden biliyorsun? Birim testleri kodu, duman t
 **Ne işe yarar:** İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir.
 **Senin projelerinde:** Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.
 **Senaryo:** Yük testinde tek başına hedef sorunsuz, komşu kipinde yanıt süreleri iki katına çıkıyor. Ne anlama gelir? → Proje kendi başına yetiyor ama ortak sunucuda kaynak paylaşımı (işlemci, ortak PostgreSQL) darboğaz. Hangi kabın tepeye vurduğuna bak: bellek sınırı mı, veritabanı bağlantısı mı, işlemci mi.
+**Akış:** 12 gerçek tarayıcı rol senaryolarını gezer → trafik HAR dosyasına kaydedilir → 1000 sanal kullanıcıya dağıtılır → 300 saniyeye yayılarak gelirler (vardiya başı) → düşünme süreleriyle oynatılır → p95, hata, bellek ölçülür → komşu kipinde diğer projeler de yükte
 **Anahtar:** HAR, 1000 kullanıcı, yayılma, komşu kipi
 
 ### İstemci performansı (Lighthouse)
@@ -79,6 +85,7 @@ powershell -ExecutionPolicy Bypass -File tools\desktop-e2e-kur.ps1 -Simdi     # 
 ```
 **Senin projelerinde:** Measure Sieve'in Desktop testi oturum açılışından 2 dakika sonra bir kez çalışıp kendini siliyor; Kesit SQL paketi yerel SQL Server 2019'da kurulup kontrol toplamları doğrulandı; Türkçe Excel işlev adları Office dil paketiyle sınandı.
 **Dikkat:** Kurum bilgisayarında yapılacak testte gerçek veri kullanılmaz; sentetik veriyle denenir, sonuç kaydı tutulur.
+**Akış:** desktop-e2e-kur.ps1 -Simdi → zamanlanmış görev kurulur → oturum açılışından 2 dakika sonra Power BI Desktop açılır → köprü bağlanır, sayılar ölçülür → rapor açılır → görev kendini siler
 **Anahtar:** Desktop, Excel, SQL Server, zamanlanmış görev, sentetik veri
 
 ### Kullanıcı gibi deneyen ajan

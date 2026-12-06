@@ -17,6 +17,7 @@ ssh ysf "uptime"             # bağlanmadan tek komut çalıştır, sonucu getir
 ```
 **Senin projelerinde:** Sunucuya yalnız anahtarla `yusuf` kullanıcısı girer; şifreyle ve root ile giriş kapalı. `ssh ysf` kısaltması `C:\Users\<ad>\.ssh\config` dosyasında tanımlı.
 **Dikkat:** İlk bağlanışta "authenticity of host" sorusu gelir; sunucunun parmak izini kabul edersin. Sunucu yeniden kurulursa bu iz değişir ve SSH uyarır: `ssh-keygen -R SUNUCU_IP` ile eski izi silersin.
+**Akış:** PowerShell'de ssh ysf → ~/.ssh/config'te ysf = IP + kullanıcı + anahtar → sunucu genel anahtarı authorized_keys'te arar → eşleşirse uçbirim açılır → komutlar sunucuda çalışır → exit
 **Anahtar:** ssh, kullanıcı@IP, config kısaltması, exit
 
 ### SSH anahtarı üretmek ve sunucuya koymak
@@ -104,6 +105,7 @@ curl -fsS https://emanet.ysfdurak.com/healthz
 ```
 **Dikkat:** Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.
 **Senaryo:** Güncellemeden sonra site 502 veriyor. Sırayla neye bakarsın? → `sudo docker ps` (kap ayakta mı, yeniden başlayıp duruyor mu), `sudo docker logs --tail 50 <kap>` (açılış hatası: eksik ayar, veritabanı), kap ayaktaysa Caddy'nin onu bulup bulamadığı (aynı ağda mı, adı doğru mu). Hızlı geri dönüş: `git checkout <önceki commit>` ve yeniden derle.
+**Akış:** git pull (yeni kod) → docker compose up -d --build (yeni imaj, kap yeniden oluşur) → docker logs (açılış hatası var mı) → curl /healthz (200 mü) → sorun varsa önceki commit'e dön ve yeniden derle
 **Anahtar:** git pull, up -d --build, docker logs, healthz
 
 ### Servisler: systemctl ve journalctl
@@ -133,6 +135,10 @@ sudo docker system df    # Docker'ın kapladığı yer
 ```
 **Senaryo:** Disk %95 doldu. Önce nereye bakarsın? → `sudo docker system df` (eski imajlar ve derleme önbelleği en sık suçlu; `sudo docker image prune` ile kullanılmayan imajlar silinir), sonra kayıt dosyaları (`/var/log`, Docker kayıtları) ve yedek klasörü. Kap kayıtlarına boyut sınırı konmadıysa sınır koy.
 **Senin projelerinde:** Docker kayıtlarına sınır `kayit-siniri.sh` ile kondu; yedekler sunucuda 7 gün tutuluyor.
+**Karşılaştırma:** Disk: df -h; du -sh ~/* | sort -h; docker system df
+Bellek: free -h; docker stats --no-stream
+İşlemci: htop; uptime (yük ortalaması)
+Kayıt: journalctl -p err; docker logs --tail
 **Anahtar:** df -h, free -h, htop, docker system df
 
 ### Dosya izinleri ve sahiplik
@@ -174,6 +180,7 @@ bash ilk-kurulum.sh
 ```
 **Senin projelerinde:** `sunucu/ilk-kurulum.sh` bu adımları sırayla yapar; sonra `kurulum-2-docker.sh` ve `kurulum-3-veritabani.sh`.
 **Dikkat:** İnternetten indirilen betiği okumadan `curl ... | bash` ile çalıştırma.
+**Akış:** root ile ilk giriş → sudo yetkili kullanıcı aç → anahtarla giriş → root ve parola girişini kapat → ufw: yalnız 22, 80, 443 → otomatik güvenlik güncellemeleri → fail2ban → swap → Docker kurulumu
 **Anahtar:** sudo kullanıcı, root kapalı, ufw, fail2ban, swap
 
 ### Güvenlik duvarı: ufw ve Docker istisnası
@@ -213,6 +220,13 @@ sudo docker logs --tail 30 caddy
 ```
 **Alternatifler:** Nginx (en yaygın, ama sertifika için ayrı araç ve daha uzun ayar), Traefik (Docker etiketlerinden kendisi bulur; büyük kurulumda pratik, küçükte karmaşık). Caddy kısa ayar ve otomatik HTTPS için seçildi.
 **Senin projelerinde:** Sertifika Cloudflare DNS doğrulamasıyla alınıyor (`acme_dns cloudflare`); `trusted_proxies` yalnız Cloudflare aralıklarından gelen `CF-Connecting-IP`'ye güveniyor.
+**Ağaç:** İnternet (443)
+- Cloudflare (proxy, WAF)
+  - Caddy (tek kapı, HTTPS, başlıklar)
+    - emanet.ysfdurak.com → emanet:8000
+    - pusula.ysfdurak.com → pusula:3000
+    - nabiz.ysfdurak.com → nabiz:8000
+    - … her proje kendi kabında, port dışarı açık değil
 **Anahtar:** tek kapı, alan adına göre yönlendirme, otomatik HTTPS, reverse_proxy
 
 ### Yedek: 3-2-1 kuralı
@@ -241,6 +255,10 @@ tail -50 /var/log/ysf-yedek.log        # son yedeğin sonucu
 **Ne işe yarar:** Paylaşımlı hosting ucuz ama kısıtlı (yalnız PHP gibi hazır ortamlar). VPS tam kontrol: istediğin dili, veritabanını, arka plan işini çalıştırırsın, bakımı sende. Sunucusuz (Cloudflare Workers, Vercel) bakım istemez, kullanım kadar ödenir, ama uzun süren iş, büyük bellek ve kalıcı bağlantı sınırlıdır.
 **Ne zaman:** Kalıcı veri, giriş, sürekli çalışan arka plan işi, Python kütüphaneleri (scikit-learn) gerekiyorsa VPS; çoğu iş tarayıcıda dönüyorsa statik; istek-cevap ağırlıklı ve küçük veriyse Workers.
 **Senin projelerinde:** Emanet (Python + scikit-learn, model eğitimi), Pusula, Nabız VPS'te; İvme ve Measure Sieve Cloudflare'de; Kesit uygulamaları statik.
+**Karşılaştırma:** Statik: maliyet yok; bakım yok; veri tarayıcıda; giriş ve ortak veri yok
+Sunucusuz (Workers): yönetim yok; kendiliğinden ölçek; kısa işlem; Python sınırlı
+VPS: tam kontrol; arka plan işi ve ağır kütüphane; bakım ve güvenlik sende; sabit aylık ücret
+Masaüstü: yerel dosya ve Office; internetsiz; kurulum ve güncelleme dağıtımı
 **Anahtar:** tam kontrol, bakım sende, sunucusuz sınırlar, statik
 
 ### Ortam değişkenleri ve .env

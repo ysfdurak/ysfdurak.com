@@ -47,7 +47,15 @@
         "nasil": "```powershell\nssh yusuf@SUNUCU_IP          # uzun yol\nssh ysf                      # ~/.ssh/config'teki kısaltmayla\nssh ysf \"uptime\"             # bağlanmadan tek komut çalıştır, sonucu getir\n```",
         "alternatif": "",
         "proje": "Sunucuya yalnız anahtarla `yusuf` kullanıcısı girer; şifreyle ve root ile giriş kapalı. `ssh ysf` kısaltması `C:\\Users\\<ad>\\.ssh\\config` dosyasında tanımlı.",
-        "dikkat": "İlk bağlanışta \"authenticity of host\" sorusu gelir; sunucunun parmak izini kabul edersin. Sunucu yeniden kurulursa bu iz değişir ve SSH uyarır: `ssh-keygen -R SUNUCU_IP` ile eski izi silersin."
+        "dikkat": "İlk bağlanışta \"authenticity of host\" sorusu gelir; sunucunun parmak izini kabul edersin. Sunucu yeniden kurulursa bu iz değişir ve SSH uyarır: `ssh-keygen -R SUNUCU_IP` ile eski izi silersin.",
+        "akis": [
+          "PowerShell'de ssh ysf",
+          "~/.ssh/config'te ysf = IP + kullanıcı + anahtar",
+          "sunucu genel anahtarı authorized_keys'te arar",
+          "eşleşirse uçbirim açılır",
+          "komutlar sunucuda çalışır",
+          "exit"
+        ]
       },
       "unite": "vps",
       "bolum": "Bağlanma",
@@ -472,7 +480,14 @@
         "nasil": "```powershell\n# Senin sunucunda: kurulum betiği hem ilk kurulum hem güncellemedir (tekrar çalıştırmak güvenli)\nssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-emanet.sh\"\n```\nElle aynı iş:\n```bash\ncd ~/emanet && git pull\ncd deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build\nsudo docker logs --tail 20 emanet\ncurl -fsS https://emanet.ysfdurak.com/healthz\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin."
+        "dikkat": "Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.",
+        "akis": [
+          "git pull (yeni kod)",
+          "docker compose up -d --build (yeni imaj, kap yeniden oluşur)",
+          "docker logs (açılış hatası var mı)",
+          "curl /healthz (200 mü)",
+          "sorun varsa önceki commit'e dön ve yeniden derle"
+        ]
       },
       "unite": "vps",
       "bolum": "Günlük işler",
@@ -631,7 +646,38 @@
         "nasil": "```bash\ndf -h                    # disklerde boş yer\ndu -sh ~/* | sort -h     # klasör boyutları\nfree -h                  # bellek ve swap\nhtop                     # canlı işlemci ve bellek (q ile çık)\nsudo docker system df    # Docker'ın kapladığı yer\n```",
         "alternatif": "",
         "proje": "Docker kayıtlarına sınır `kayit-siniri.sh` ile kondu; yedekler sunucuda 7 gün tutuluyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Disk",
+            "maddeler": [
+              "df -h",
+              "du -sh ~/* | sort -h",
+              "docker system df"
+            ]
+          },
+          {
+            "baslik": "Bellek",
+            "maddeler": [
+              "free -h",
+              "docker stats --no-stream"
+            ]
+          },
+          {
+            "baslik": "İşlemci",
+            "maddeler": [
+              "htop",
+              "uptime (yük ortalaması)"
+            ]
+          },
+          {
+            "baslik": "Kayıt",
+            "maddeler": [
+              "journalctl -p err",
+              "docker logs --tail"
+            ]
+          }
+        ]
       },
       "unite": "vps",
       "bolum": "Günlük işler",
@@ -882,7 +928,18 @@
         "nasil": "```bash\nssh root@SUNUCU_IP\ncurl -fsSL https://raw.githubusercontent.com/ysfdurak/ysfdurak.com/main/sunucu/ilk-kurulum.sh -o ilk-kurulum.sh\nless ilk-kurulum.sh      # önce oku, q ile çık\nbash ilk-kurulum.sh\n```",
         "alternatif": "",
         "proje": "`sunucu/ilk-kurulum.sh` bu adımları sırayla yapar; sonra `kurulum-2-docker.sh` ve `kurulum-3-veritabani.sh`.",
-        "dikkat": "İnternetten indirilen betiği okumadan `curl ... | bash` ile çalıştırma."
+        "dikkat": "İnternetten indirilen betiği okumadan `curl ... | bash` ile çalıştırma.",
+        "akis": [
+          "root ile ilk giriş",
+          "sudo yetkili kullanıcı aç",
+          "anahtarla giriş",
+          "root ve parola girişini kapat",
+          "ufw: yalnız 22, 80, 443",
+          "otomatik güvenlik güncellemeleri",
+          "fail2ban",
+          "swap",
+          "Docker kurulumu"
+        ]
       },
       "unite": "vps",
       "bolum": "Güvenlik ve dayanıklılık",
@@ -1083,7 +1140,38 @@
         "nasil": "```text\nemanet.ysfdurak.com {\n    import uygulama emanet:8000\n}\n```\n```bash\ncd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose restart caddy\nsudo docker logs --tail 30 caddy\n```",
         "alternatif": "Nginx (en yaygın, ama sertifika için ayrı araç ve daha uzun ayar), Traefik (Docker etiketlerinden kendisi bulur; büyük kurulumda pratik, küçükte karmaşık). Caddy kısa ayar ve otomatik HTTPS için seçildi.",
         "proje": "Sertifika Cloudflare DNS doğrulamasıyla alınıyor (`acme_dns cloudflare`); `trusted_proxies` yalnız Cloudflare aralıklarından gelen `CF-Connecting-IP`'ye güveniyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "İnternet (443)",
+          "alt": [
+            {
+              "ad": "Cloudflare (proxy, WAF)",
+              "alt": [
+                {
+                  "ad": "Caddy (tek kapı, HTTPS, başlıklar)",
+                  "alt": [
+                    {
+                      "ad": "emanet.ysfdurak.com → emanet:8000",
+                      "alt": []
+                    },
+                    {
+                      "ad": "pusula.ysfdurak.com → pusula:3000",
+                      "alt": []
+                    },
+                    {
+                      "ad": "nabiz.ysfdurak.com → nabiz:8000",
+                      "alt": []
+                    },
+                    {
+                      "ad": "… her proje kendi kabında, port dışarı açık değil",
+                      "alt": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "unite": "vps",
       "bolum": "Güvenlik ve dayanıklılık",
@@ -1308,7 +1396,44 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Emanet (Python + scikit-learn, model eğitimi), Pusula, Nabız VPS'te; İvme ve Measure Sieve Cloudflare'de; Kesit uygulamaları statik.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Statik",
+            "maddeler": [
+              "maliyet yok",
+              "bakım yok",
+              "veri tarayıcıda",
+              "giriş ve ortak veri yok"
+            ]
+          },
+          {
+            "baslik": "Sunucusuz (Workers)",
+            "maddeler": [
+              "yönetim yok",
+              "kendiliğinden ölçek",
+              "kısa işlem",
+              "Python sınırlı"
+            ]
+          },
+          {
+            "baslik": "VPS",
+            "maddeler": [
+              "tam kontrol",
+              "arka plan işi ve ağır kütüphane",
+              "bakım ve güvenlik sende",
+              "sabit aylık ücret"
+            ]
+          },
+          {
+            "baslik": "Masaüstü",
+            "maddeler": [
+              "yerel dosya ve Office",
+              "internetsiz",
+              "kurulum ve güncelleme dağıtımı"
+            ]
+          }
+        ]
       },
       "unite": "vps",
       "bolum": "Kavramlar",
@@ -1415,7 +1540,32 @@
         "nasil": "```bash\nsudo docker images                 # makinedeki imajlar\nsudo docker ps                     # çalışan kaplar\nsudo docker ps -a                  # durmuş olanlar dahil\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Kabın içinde elle yaptığın değişiklik (dosya düzenleme, paket kurma) kap yeniden oluşunca kaybolur. Kalıcı değişiklik Dockerfile'a ya da birime yazılır."
+        "dikkat": "Kabın içinde elle yaptığın değişiklik (dosya düzenleme, paket kurma) kap yeniden oluşunca kaybolur. Kalıcı değişiklik Dockerfile'a ya da birime yazılır.",
+        "agac": {
+          "ad": "İmaj (salt okunur tarif)",
+          "alt": [
+            {
+              "ad": "Katman: python:3.12-slim (taban)",
+              "alt": []
+            },
+            {
+              "ad": "Katman: pip install (bağımlılıklar, önbellekten)",
+              "alt": []
+            },
+            {
+              "ad": "Katman: COPY . . (kod, en sık değişen)",
+              "alt": []
+            },
+            {
+              "ad": "Kap 1 (çalışan kopya) → birim: /veri",
+              "alt": []
+            },
+            {
+              "ad": "Kap 2 (aynı imajdan ikinci kopya)",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "docker",
       "bolum": "Temel kavramlar",
@@ -1751,7 +1901,14 @@
         "nasil": "```bash\nsudo docker logs --tail 50 emanet        # son kayıtlar (açılış hatası burada)\nsudo docker exec -it emanet sh           # kabın içinde kabuk (exit ile çık)\nsudo docker stats --no-stream            # işlemci, bellek, sınıra yakınlık\nsudo docker inspect emanet --format '{{.State.Health.Status}} {{.RestartCount}}'\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "docker ps: kap ayakta mı, Restarting mi",
+          "docker logs --tail 50: açılış hatası",
+          "docker inspect: OOMKilled, RestartCount, Health",
+          "docker stats: bellek sınıra yakın mı",
+          "docker exec -it: içeride dosya ve ayar"
+        ]
       },
       "unite": "docker",
       "bolum": "İşletme",
@@ -2083,7 +2240,39 @@
         "nasil": "",
         "alternatif": "Doğrudan kurulum (en az katman, ama sürüm çakışması ve elle bakım); Kubernetes (çok sunuculu ölçek için; tek VPS'te gereksiz karmaşa); sunucusuz (bakım yok ama sınırlı).",
         "proje": "Tek VPS'te 10'dan fazla proje Python, Node ve farklı sürümlerle aynı anda çalışıyor; Docker olmadan bu yönetilemezdi. Kurumlara teslimde de aynı imaj kullanılıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Doğrudan kurulum",
+            "maddeler": [
+              "en az katman",
+              "projeler ortak sürüme bağımlı",
+              "elle bakım"
+            ]
+          },
+          {
+            "baslik": "Docker",
+            "maddeler": [
+              "her proje kendi kutusunda",
+              "aynı imaj kuruma gider",
+              "compose ile tek komut"
+            ]
+          },
+          {
+            "baslik": "Kubernetes",
+            "maddeler": [
+              "çok sunuculu ölçek",
+              "tek VPS'te gereksiz karmaşa"
+            ]
+          },
+          {
+            "baslik": "Sunucusuz",
+            "maddeler": [
+              "bakım yok",
+              "uzun iş ve büyük bellek sınırlı"
+            ]
+          }
+        ]
       },
       "unite": "docker",
       "bolum": "İşletme",
@@ -2150,7 +2339,30 @@
         "nasil": "```sql\nCREATE TABLE cagri (\n  id INTEGER PRIMARY KEY,\n  konu_id INTEGER NOT NULL REFERENCES konu(id),\n  acilis TEXT NOT NULL,\n  durum TEXT NOT NULL DEFAULT 'acik'\n);\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "konu (id, ad, kritiklik)",
+          "alt": [
+            {
+              "ad": "cagri (id, konu_id → konu.id, acilis, durum)",
+              "alt": [
+                {
+                  "ad": "cozum_notu (id, cagri_id → cagri.id, metin)",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "kisi (id, ad)",
+              "alt": [
+                {
+                  "ad": "cagri.cozen_id → kisi.id",
+                  "alt": []
+                }
+              ]
+            }
+          ]
+        }
       },
       "unite": "veritabani",
       "bolum": "Temeller",
@@ -2453,7 +2665,43 @@
         "nasil": "",
         "alternatif": "PostgreSQL: çok sayıda eş zamanlı yazan, birden çok uygulama sunucusu, gelişmiş türler (JSON sorguları, tam metin) gerekiyorsa. Fark: SQLite'ta aynı anda yalnız bir yazan olur (okuyanlar beklemez, WAL kipinde), PostgreSQL'de satır düzeyinde kilit.",
         "proje": "Emanet, Pusula, Arıza Defteri, Zimmet, Nabız SQLite. Neden: her proje tek kapta, kullanıcı sayısı yüzlerle, yazmalar kısa; yedek ve kurum teslimi basit (tek dosya). Gece yük testi bu yapıyı 1000 eş zamanlı kullanıcıyla sınıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "SQLite",
+            "maddeler": [
+              "tek dosya",
+              "sunucu yok",
+              "tek yazan (WAL ile okuyan beklemez)",
+              "yedek = dosya kopyası"
+            ]
+          },
+          {
+            "baslik": "PostgreSQL",
+            "maddeler": [
+              "ayrı servis",
+              "çok bağlantı ve satır kilidi",
+              "kullanıcı ve yetki",
+              "pg_dump ile yedek"
+            ]
+          },
+          {
+            "baslik": "Cloudflare D1",
+            "maddeler": [
+              "yönetilen SQLite",
+              "Workers'tan env.DB",
+              "Time Travel 30 gün",
+              "sunucu yok"
+            ]
+          },
+          {
+            "baslik": "Belge veritabanı (MongoDB)",
+            "maddeler": [
+              "esnek yapı",
+              "birleştirme ve tutarlılık zayıf"
+            ]
+          }
+        ]
       },
       "unite": "veritabani",
       "bolum": "Motorlar",
@@ -2803,7 +3051,16 @@
         "nasil": "```bash\nsudo zcat /var/backups/postgres/<dosya>.sql.gz | sudo docker exec -i postgres psql -U admin   # PostgreSQL geri yükleme\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Geri yüklemeyi canlının üzerine değil önce ayrı bir yere yap; neyi kaybedeceğini gör."
+        "dikkat": "Geri yüklemeyi canlının üzerine değil önce ayrı bir yere yap; neyi kaybedeceğini gör.",
+        "akis": [
+          "Gece 03:30 yedek betiği",
+          "SQLite .backup ve pg_dump",
+          "sıkıştır",
+          "rclone crypt ile şifrele",
+          "R2'ye gönder (30 gün)",
+          "sunucuda 7 gün tut",
+          "geri yüklemeyi ayrı yerde dene"
+        ]
       },
       "unite": "veritabani",
       "bolum": "İşletme",
@@ -2912,7 +3169,33 @@
         "nasil": "",
         "alternatif": "",
         "proje": "VPS'teki her proje için bir A kaydı açıldı: pusula, destek, diyalog, emanet, ariza, nabiz, kalkan, zimmet, termin, olcum alt adları VPS'in IP'sine gider. Workers projelerinde (İvme, Measure Sieve, Kıyas gibi) kaydı Cloudflare kendisi oluşturur: Worker'a özel alan adı bağlayınca DNS kaydı otomatik açılır.",
-        "dikkat": "Yeni VPS projesinde sıra: önce A kaydı (proxy açık), sonra Caddyfile bloğu, sonra kurulum betiği. Sıra tersine olursa Caddy sertifika alamaz."
+        "dikkat": "Yeni VPS projesinde sıra: önce A kaydı (proxy açık), sonra Caddyfile bloğu, sonra kurulum betiği. Sıra tersine olursa Caddy sertifika alamaz.",
+        "kars": [
+          {
+            "baslik": "A",
+            "maddeler": [
+              "ad → IPv4 adresi (sunucu)"
+            ]
+          },
+          {
+            "baslik": "AAAA",
+            "maddeler": [
+              "ad → IPv6 adresi"
+            ]
+          },
+          {
+            "baslik": "CNAME",
+            "maddeler": [
+              "ad → başka bir ad (takma ad)"
+            ]
+          },
+          {
+            "baslik": "TXT",
+            "maddeler": [
+              "doğrulama ve e-posta kuralları (SPF, DKIM, DMARC)"
+            ]
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Alan adı ve DNS",
@@ -2979,7 +3262,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Bütün kayıtlar turuncu olmalı. 23 Kasım'da diyalog ve destek kayıtlarını kontrol ettin; `cloudflare-kaynak.sh` 80/443'ü yalnız Cloudflare adreslerine açtığı için gri bir kayıt bu betikten sonra çalışmaz.",
-        "dikkat": "Gri bulutla bırakılan kayıt sunucunun IP'sini herkese gösterir."
+        "dikkat": "Gri bulutla bırakılan kayıt sunucunun IP'sini herkese gösterir.",
+        "akis": [
+          "Ziyaretçi emanet.ysfdurak.com yazar",
+          "DNS Cloudflare'in IP'sini verir (turuncu bulut)",
+          "Cloudflare: HTTPS, WAF, bot koruması, önbellek",
+          "isteği sunucunun gerçek IP'sine iletir",
+          "Caddy",
+          "uygulama"
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Alan adı ve DNS",
@@ -3086,7 +3377,38 @@
         "nasil": "",
         "alternatif": "",
         "proje": "VPS için Full (strict) seçildi (`sunucu/README.md`, 2. aşama). Caddy gerçek sertifika aldığı için strict sorunsuz çalışıyor.",
-        "dikkat": "Flexible ile Caddy'nin HTTPS yönlendirmesi birleşince sonsuz yönlendirme döngüsü olur."
+        "dikkat": "Flexible ile Caddy'nin HTTPS yönlendirmesi birleşince sonsuz yönlendirme döngüsü olur.",
+        "kars": [
+          {
+            "baslik": "Off",
+            "maddeler": [
+              "şifre yok",
+              "kullanılmaz"
+            ]
+          },
+          {
+            "baslik": "Flexible",
+            "maddeler": [
+              "ziyaretçi-Cloudflare şifreli",
+              "Cloudflare-sunucu düz",
+              "güvensiz, yönlendirme döngüsü yapabilir"
+            ]
+          },
+          {
+            "baslik": "Full",
+            "maddeler": [
+              "iki yol şifreli",
+              "sunucu sertifikası doğrulanmaz"
+            ]
+          },
+          {
+            "baslik": "Full (strict)",
+            "maddeler": [
+              "iki yol şifreli ve sunucu sertifikası geçerli olmalı",
+              "senin ayarın"
+            ]
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "SSL/TLS ve sertifikalar",
@@ -3236,7 +3558,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "`IZLEME.md`'ye göre sağlık kontrolü bir gün bütün adreslerde 403 alırsa, `ysfdurak-saglik-kontrolu` kullanıcı ajanına izin veren bir kural eklenir.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "İstek Cloudflare'e gelir",
+          "WAF kuralları sırayla: ülke, yol, kullanıcı ajanı, hız",
+          "eşleşen kural: engelle, meydan okuma (challenge) ya da kaydet",
+          "geçen istek sunucuya",
+          "Security Events'te iz"
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Güvenlik",
@@ -3385,7 +3714,39 @@
         "nasil": "",
         "alternatif": "",
         "proje": "25 Kasım'da \"Respect Existing Headers\" yapıldı; böylece API yanıtlarındaki `no-store` ve sürümlü dosyaların uzun önbelleği uygulamanın kararıyla çalışıyor.",
-        "dikkat": "Cloudflare kendi süresini dayatırsa yeni sürüm yayınlandığında ziyaretçi eski dosyayı görebilir."
+        "dikkat": "Cloudflare kendi süresini dayatırsa yeni sürüm yayınlandığında ziyaretçi eski dosyayı görebilir.",
+        "kars": [
+          {
+            "baslik": "Tarayıcı önbelleği",
+            "maddeler": [
+              "ziyaretçinin cihazında",
+              "Browser Cache TTL ve Cache-Control belirler"
+            ]
+          },
+          {
+            "baslik": "Kenar önbelleği (CDN)",
+            "maddeler": [
+              "Cloudflare veri merkezinde",
+              "statik dosyalar",
+              "Purge ile boşalır"
+            ]
+          },
+          {
+            "baslik": "Uygulama önbelleği",
+            "maddeler": [
+              "sunucu belleğinde",
+              "hesap sonucu",
+              "veri değişince geçersiz"
+            ]
+          },
+          {
+            "baslik": "Önbelleğe alınmaz",
+            "maddeler": [
+              "kişisel veri",
+              "Cache-Control: no-store"
+            ]
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Önbellek ve kurallar",
@@ -3549,7 +3910,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "ysfdurak.com, İvme (ivme ve ivme-en iki ayrı proje), Measure Sieve, Kıyas, Sorgu Haritası, Sentetik, Teşvik, Sırdaş, Zaman Etüdü, Duruş, Aday ve İngilizce Atölyesi böyle yayında. Kesit uygulamaları ise GitHub Pages'te. PR'lardaki \"Workers Builds: <ad>\" kontrol satırı bu derlemedir.",
-        "dikkat": "Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar."
+        "dikkat": "Derleme kırmızıysa site eski sürümde kalır ve sağlık kontrolü bunu görmez; bu yüzden `cf-derleme.yml` kırmızı derlemede issue açar.",
+        "akis": [
+          "GitHub'a push",
+          "Cloudflare GitHub App olayı alır",
+          "Workers Builds: npm ci ve derleme",
+          "yeni sürüm yayına çıkar",
+          "Deployments'ta listelenir",
+          "sorun olursa Rollback ile önceki sürüme"
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Workers & Pages (kod çalıştırma)",
@@ -3931,7 +4300,25 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Caddy için \"Edit zone DNS\" (yalnız ysfdurak.com), R2 yedek için bucket token'ı, Workers Builds'in kendi anahtarı, kurulum bildiriminin e-postası için \"Email Sending: Edit\".",
-        "dikkat": "Global API Key kullanma; her iş için ayrı, en dar yetkili token."
+        "dikkat": "Global API Key kullanma; her iş için ayrı, en dar yetkili token.",
+        "kars": [
+          {
+            "baslik": "API Token (önerilen)",
+            "maddeler": [
+              "seçilen hesap ve alan adı",
+              "seçilen izin (ör. DNS düzenle)",
+              "süre ve IP sınırı verilebilir"
+            ]
+          },
+          {
+            "baslik": "Global API Key",
+            "maddeler": [
+              "hesabın her şeyine erişir",
+              "sızarsa her şey gider",
+              "kullanma"
+            ]
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Hesap ve erişim",
@@ -3998,7 +4385,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Hâkimiyet Atölyesi kapsamında web girişi için önerildi; şu an Ünite Atölyesi claude.ai hesabıyla açıldığı için gerekmedi.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Kullanıcı korunan adrese gider",
+          "Cloudflare Access giriş ister (e-posta kodu ya da kurum hesabı)",
+          "kural tutarsa geçiş belirteci",
+          "istek uygulamaya ulaşır; tutmazsa uygulama isteği hiç görmez"
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Hesap ve erişim",
@@ -4080,7 +4473,40 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Projelerin çoğu Workers Builds ile yayınlandığı için deploy elle çalıştırılmıyor; elle kullanılanlar secret put ve d1 execute. İvme'nin Docker kurulumunda wrangler yerel kipte çalışıyor ve geliştirme gezgini kapatıldı (`X_LOCAL_EXPLORER=false`).",
-        "dikkat": "Yerel kipteki geliştirme gezgini veritabanını okuyup yazmaya açar; kurumda kapalı olmalı."
+        "dikkat": "Yerel kipteki geliştirme gezgini veritabanını okuyup yazmaya açar; kurumda kapalı olmalı.",
+        "agac": {
+          "ad": "wrangler",
+          "alt": [
+            {
+              "ad": "login / whoami (hesap)",
+              "alt": []
+            },
+            {
+              "ad": "dev (yerelde çalıştır)",
+              "alt": []
+            },
+            {
+              "ad": "deploy (yayınla)",
+              "alt": []
+            },
+            {
+              "ad": "tail (canlı günlük)",
+              "alt": []
+            },
+            {
+              "ad": "secret put (gizli değer)",
+              "alt": []
+            },
+            {
+              "ad": "d1 execute / d1 export (veritabanı)",
+              "alt": []
+            },
+            {
+              "ad": "r2 object put / get (nesne depolama)",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "cloudflare",
       "bolum": "Komut satırı: wrangler",

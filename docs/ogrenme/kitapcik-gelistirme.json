@@ -47,7 +47,44 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Ünite Atölyesi'ndeki \"Kaynak\" bağlantıları tam bu satır bağlantılarıdır (`blob/main/docs/HAKIMIYET.md#L36`). README'lerde TR/EN lisans bölümü ve \"Kurumda kurulum\" bölümü var.",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "Depo (ysfdurak/ysfdurak.com)",
+          "alt": [
+            {
+              "ad": "Code: dosyalar, dallar, etiketler, README, Releases",
+              "alt": []
+            },
+            {
+              "ad": "Issues: işler ve hatalar, etiketler",
+              "alt": []
+            },
+            {
+              "ad": "Pull requests: değişiklik önerileri, inceleme, kontroller",
+              "alt": []
+            },
+            {
+              "ad": "Actions: iş akışları ve çalıştırmalar",
+              "alt": []
+            },
+            {
+              "ad": "Projects: pano",
+              "alt": []
+            },
+            {
+              "ad": "Security: Dependabot, gizli anahtar taraması, politika",
+              "alt": []
+            },
+            {
+              "ad": "Insights: trafik, katkı, bağımlılık grafiği",
+              "alt": []
+            },
+            {
+              "ad": "Settings: genel, dallar, gizli değerler, Pages, webhook",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "github",
       "bolum": "Code sekmesi",
@@ -196,7 +233,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Kayıtları çoğunlukla iş akışları açıp kapatıyor: `kesinti` (sağlık kontrolü, \"🔴 Kesinti: <proje>\"), `guvenlik` (haftalık tarama), `derleme` (Cloudflare derlemesi kırmızıysa). Düzelince kendileri kapanıyor ve süreyi yazıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Hata ya da iş fark edilir",
+          "Issue açılır (şablon, etiket, atanan)",
+          "dal açılır",
+          "PR açıklamasına Fixes #12",
+          "PR birleşince issue kendiliğinden kapanır"
+        ]
       },
       "unite": "github",
       "bolum": "Issues sekmesi",
@@ -263,7 +307,18 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Claude'un her değişikliği PR olarak geliyor; dal koruması main'e doğrudan göndermeyi kapatıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "git switch -c dal",
+          "değişiklik ve commit",
+          "git push",
+          "GitHub'da Compare & pull request",
+          "açıklama ve inceleyen",
+          "Checks çalışır",
+          "inceleme: Approve ya da Request changes",
+          "birleştir (squash)",
+          "dalı sil"
+        ]
       },
       "unite": "github",
       "bolum": "Pull requests sekmesi",
@@ -371,7 +426,31 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Bugün dört PR \"merge\" ile birleşti; depolarında birleşen dal otomatik siliniyor. Bazı oturumlarda sistem Claude'un birleştirmesine izin vermediği için PR'ları sen birleştirdin.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Merge commit",
+            "maddeler": [
+              "dalın bütün commit'leri + birleştirme commit'i",
+              "geçmiş olduğu gibi kalır"
+            ]
+          },
+          {
+            "baslik": "Squash and merge",
+            "maddeler": [
+              "dal tek commit olarak main'e girer",
+              "main geçmişi temiz",
+              "senin varsayılanın"
+            ]
+          },
+          {
+            "baslik": "Rebase and merge",
+            "maddeler": [
+              "dalın commit'leri main'in ucuna tek tek yazılır",
+              "düz geçmiş, birleştirme commit'i yok"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Pull requests sekmesi",
@@ -413,7 +492,42 @@
         "nasil": "",
         "alternatif": "",
         "proje": "ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 03:17 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da).",
-        "dikkat": "cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`."
+        "dikkat": "cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`.",
+        "agac": {
+          "ad": ".github/workflows/test.yml",
+          "alt": [
+            {
+              "ad": "on: ne zaman (push, pull_request, schedule, workflow_dispatch)",
+              "alt": []
+            },
+            {
+              "ad": "permissions: hangi yetki (contents: read)",
+              "alt": []
+            },
+            {
+              "ad": "jobs: işler",
+              "alt": [
+                {
+                  "ad": "runs-on: ubuntu-latest (makine)",
+                  "alt": []
+                },
+                {
+                  "ad": "steps: adımlar",
+                  "alt": [
+                    {
+                      "ad": "uses: actions/checkout (hazır eylem)",
+                      "alt": []
+                    },
+                    {
+                      "ad": "run: npm ci && npm test (komut)",
+                      "alt": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "unite": "github",
       "bolum": "Actions sekmesi",
@@ -605,7 +719,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta \"Dependabot\" satırı kırmızı).",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Bağımlılıkta açık yayınlanır",
+          "Dependabot uyarısı (Security sekmesi)",
+          "güvenlik güncellemesi PR'ı",
+          "CI testleri",
+          "birleştirme",
+          "uyarı kendiliğinden kapanır"
+        ]
       },
       "unite": "github",
       "bolum": "Security sekmesi",
@@ -714,7 +836,33 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Portföy görünürlüğü için: LinkedIn paylaşımından sonra hangi depoya bakıldığını Traffic'ten görürsün.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Traffic",
+            "maddeler": [
+              "14 günlük ziyaret, klon, nereden gelindi"
+            ]
+          },
+          {
+            "baslik": "Contributors",
+            "maddeler": [
+              "kim ne kadar commit"
+            ]
+          },
+          {
+            "baslik": "Dependency graph",
+            "maddeler": [
+              "hangi paketlere bağlısın, kim sana bağlı"
+            ]
+          },
+          {
+            "baslik": "Network",
+            "maddeler": [
+              "dalların ağ görünümü"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Insights sekmesi",
@@ -797,7 +945,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "17 depoda 20 Kasım'da kuruldu: PR zorunlu, CI yeşil olmadan birleştirme yok. Termin'de hem test hem docker zorunlu. Dal koruması API'den her zaman kurulamadığı için bazı depolarda sen kurdun.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Biri main'e doğrudan push dener",
+          "kural seti: yalnız PR ile",
+          "PR açılır",
+          "zorunlu kontroller yeşil mi",
+          "gerekiyorsa onay var mı",
+          "birleştirme izni"
+        ]
       },
       "unite": "github",
       "bolum": "Settings sekmesi (depo ayarları)",
@@ -989,7 +1145,40 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İki adımlı doğrulama 20 Kasım'da açıldı. Kurtarma kodlarını parola yöneticisinde tut.",
-        "dikkat": ""
+        "dikkat": "",
+        "agac": {
+          "ad": "Hesap Settings",
+          "alt": [
+            {
+              "ad": "Public profile: ad, fotoğraf, README",
+              "alt": []
+            },
+            {
+              "ad": "Password and authentication: parola, 2FA, passkey",
+              "alt": []
+            },
+            {
+              "ad": "SSH and GPG keys",
+              "alt": []
+            },
+            {
+              "ad": "Notifications",
+              "alt": []
+            },
+            {
+              "ad": "Applications: GitHub Apps, OAuth uygulamaları",
+              "alt": []
+            },
+            {
+              "ad": "Developer settings: kişisel erişim anahtarları",
+              "alt": []
+            },
+            {
+              "ad": "Billing: ücretli özellikler",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "github",
       "bolum": "Hesap ayarları (profil → Settings)",
@@ -1113,7 +1302,33 @@
         "nasil": "",
         "alternatif": "",
         "proje": "PR'lar ve birleştirmeler `gh api` ile yapılıyor: oluşturma `POST repos/ysfdurak/<depo>/pulls`, birleştirme `PUT .../pulls/<no>/merge`, kontrol sonuçları `.../commits/<dal>/check-runs`. `gh pr create` GraphQL kullandığı ve oturumda GraphQL kapalı olduğu için REST'e geçildi (`KOMUT_NOTLARI.md`).",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "gh pr",
+            "maddeler": [
+              "list, create, view, merge (PR işleri)"
+            ]
+          },
+          {
+            "baslik": "gh run",
+            "maddeler": [
+              "list, view --log-failed, rerun (çalıştırmalar)"
+            ]
+          },
+          {
+            "baslik": "gh workflow",
+            "maddeler": [
+              "list, run (iş akışını elle başlat)"
+            ]
+          },
+          {
+            "baslik": "gh api",
+            "maddeler": [
+              "GitHub REST API'ye doğrudan istek"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Komut satırı: git ve gh",
@@ -1155,7 +1370,16 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor.",
-        "dikkat": "Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir."
+        "dikkat": "Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir.",
+        "akis": [
+          "+",
+          "New repository",
+          "ad, açıklama, Public ya da Private",
+          "README, .gitignore şablonu, lisans",
+          "Create",
+          "Settings: dal koruması, Dependabot, gizli anahtar taraması",
+          "ilk iş akışı (test)"
+        ]
       },
       "unite": "github",
       "bolum": "Depo açmak ve gezinmek",
@@ -1196,7 +1420,34 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Fork",
+            "maddeler": [
+              "depoyu kendi hesabına kopyalar",
+              "değişikliği PR ile önerirsin"
+            ]
+          },
+          {
+            "baslik": "Star",
+            "maddeler": [
+              "yer imi ve beğeni"
+            ]
+          },
+          {
+            "baslik": "Watch",
+            "maddeler": [
+              "bildirim düzeyi (tümü, katıldıkların, yalnız sürümler)"
+            ]
+          },
+          {
+            "baslik": "Clone",
+            "maddeler": [
+              "depoyu bilgisayarına indirir"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Depo açmak ve gezinmek",
@@ -1430,7 +1681,37 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Comment",
+            "maddeler": [
+              "yalnız yorum",
+              "birleştirmeye etkisi yok"
+            ]
+          },
+          {
+            "baslik": "Approve",
+            "maddeler": [
+              "onay",
+              "zorunlu onay kuralını karşılar"
+            ]
+          },
+          {
+            "baslik": "Request changes",
+            "maddeler": [
+              "değişiklik ister",
+              "kural varsa birleştirme kapanır"
+            ]
+          },
+          {
+            "baslik": "Suggest changes",
+            "maddeler": [
+              "satırın önerilen hâli",
+              "yazar tek tıkla kabul eder"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "İş birliği",
@@ -1663,7 +1944,33 @@
         "nasil": "",
         "alternatif": "Jira, Trello, Pusula: GitHub Projects kodla iç içe işte pratik; kod dışı ekiplerde ayrı araç daha uygun.",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Pano (Kanban)",
+            "maddeler": [
+              "sütunlar Yapılacak, Sürüyor, Bitti"
+            ]
+          },
+          {
+            "baslik": "Tablo",
+            "maddeler": [
+              "alanlar (öncelik, süre) ve süzgeç"
+            ]
+          },
+          {
+            "baslik": "Zaman çizelgesi",
+            "maddeler": [
+              "tarih aralıkları"
+            ]
+          },
+          {
+            "baslik": "Otomasyon",
+            "maddeler": [
+              "issue kapanınca kart Bitti'ye"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Planlama ve topluluk",
@@ -2016,7 +2323,39 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Fine-grained",
+            "maddeler": [
+              "seçilen depolar",
+              "ince izin",
+              "son kullanma tarihi zorunlu",
+              "önerilen"
+            ]
+          },
+          {
+            "baslik": "Classic",
+            "maddeler": [
+              "kapsamlar geniş (repo, workflow)",
+              "eski yöntem"
+            ]
+          },
+          {
+            "baslik": "GitHub App",
+            "maddeler": [
+              "kurum ve uygulama için",
+              "anahtar kişiye bağlı değil"
+            ]
+          },
+          {
+            "baslik": "SSH anahtarı",
+            "maddeler": [
+              "yalnız git push/pull",
+              "API'ye erişmez"
+            ]
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Diğer ayarlar ve ürünler",
@@ -2100,7 +2439,15 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme 1.1.0 tek paket, 1.2.0 boş başlangıç ve e-posta ayarı (yeni özellik, veri biçimi aynı).",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Düzeltme: 1.2.0",
+          "1.2.1 (YAMA)",
+          "yeni özellik, geriye uyumlu: 1.2.1",
+          "1.3.0 (ARA)",
+          "kurulum ya da veri biçimi değişti: 1.3.0",
+          "2.0.0 (ANA)"
+        ]
       },
       "unite": "github",
       "bolum": "Diğer ayarlar ve ürünler",
@@ -2415,7 +2762,17 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Çalışma alanı (dosyayı düzenlersin)",
+          "git add",
+          "Sahne (bir sonraki commit'e girecekler)",
+          "git commit",
+          "Yerel depo (geçmiş)",
+          "git push",
+          "Uzak depo (GitHub)",
+          "git pull ile diğer bilgisayara"
+        ]
       },
       "unite": "git-komut-satiri",
       "bolum": "Git",
@@ -2686,7 +3043,36 @@
         "nasil": "",
         "alternatif": "",
         "proje": "ysfdurak.com'un Site kontrolü `npm ci` ile başlıyor; Measure Sieve testleri `mcp` klasöründe `npm ci && npm test`.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "npm install",
+            "maddeler": [
+              "kurar, kilit dosyasını güncelleyebilir",
+              "geliştirirken"
+            ]
+          },
+          {
+            "baslik": "npm ci",
+            "maddeler": [
+              "kilit dosyasına birebir",
+              "uyuşmazsa hata",
+              "CI ve sunucuda"
+            ]
+          },
+          {
+            "baslik": "pnpm install --frozen-lockfile",
+            "maddeler": [
+              "pnpm'de npm ci karşılığı"
+            ]
+          },
+          {
+            "baslik": "pip install --require-hashes",
+            "maddeler": [
+              "Python'da özet tutmayan paketi reddeder"
+            ]
+          }
+        ]
       },
       "unite": "git-komut-satiri",
       "bolum": "Paket yöneticileri",
@@ -2876,7 +3262,33 @@
         "nasil": "",
         "alternatif": "",
         "proje": "VPS kurulum betikleri curl ile indirilip less ile okunuyor; yayından sonra `curl -I https://<proje>.ysfdurak.com` ile CSP ve HSTS başlıkları kontrol edilebilir.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "curl -I adres",
+            "maddeler": [
+              "yalnız başlıklar (CSP, HSTS)"
+            ]
+          },
+          {
+            "baslik": "curl -fsSL adres -o dosya",
+            "maddeler": [
+              "güvenli indirme"
+            ]
+          },
+          {
+            "baslik": "curl -d veri adres",
+            "maddeler": [
+              "POST gönder"
+            ]
+          },
+          {
+            "baslik": "curl -v adres",
+            "maddeler": [
+              "ayrıntılı, bağlantı adımları"
+            ]
+          }
+        ]
       },
       "unite": "git-komut-satiri",
       "bolum": "Terminal araçları",
@@ -3067,7 +3479,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "`(Get-FileHash .\\dosya.zip).Hash.ToLower()`: Get-FileHash bir nesne döndürür, `.Hash` alanı alınır, küçük harfe çevrilir (SHA256SUMS küçük harf yazar).",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Get-Process (süreç nesneleri)",
+          "Where-Object CPU -gt 100 (süz)",
+          "Sort-Object CPU -Descending (sırala)",
+          "Select-Object Name, CPU -First 5 (alan seç)",
+          "ekranda tablo"
+        ]
       },
       "unite": "powershell-windows",
       "bolum": "PowerShell'in temeli",
@@ -3387,7 +3806,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme Ders 4 \"Kendin dene B\": 3.12.2026'da çalıştırıldı, sonuç OK.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Release'ten zip ve SHA256SUMS.txt indir",
+          "Get-FileHash ile özet hesapla",
+          "küçük harfe çevir",
+          "SHA256SUMS'taki satırla karşılaştır",
+          "aynıysa dosya bozulmamış ve değiştirilmemiş"
+        ]
       },
       "unite": "powershell-windows",
       "bolum": "Sık kullanılan komutlar",
@@ -3702,7 +4128,33 @@
         "nasil": "```powershell\nssh ysf \"uptime && df -h / && free -h\"                       # sağlık özeti\nssh ysf \"sudo docker ps --format 'table {{.Names}}\\t{{.Status}}'\"   # kaplar\nssh ysf \"sudo docker logs --tail 30 pusula\"                  # bir projenin kaydı\nssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-pusula.sh\"   # projeyi güncelle\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "sudo parola sorarsa tek komut kipinde takılır; `ssh -t ysf \"sudo ...\"` ile uçbirim açılır."
+        "dikkat": "sudo parola sorarsa tek komut kipinde takılır; `ssh -t ysf \"sudo ...\"` ile uçbirim açılır.",
+        "kars": [
+          {
+            "baslik": "Sağlık",
+            "maddeler": [
+              "ssh ysf \"uptime && df -h / && free -h\""
+            ]
+          },
+          {
+            "baslik": "Kaplar",
+            "maddeler": [
+              "ssh ysf \"sudo docker ps\""
+            ]
+          },
+          {
+            "baslik": "Kayıt",
+            "maddeler": [
+              "ssh ysf \"sudo docker logs --tail 30 pusula\""
+            ]
+          },
+          {
+            "baslik": "Güncelle",
+            "maddeler": [
+              "ssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-pusula.sh\""
+            ]
+          }
+        ]
       },
       "unite": "powershell-windows",
       "bolum": "Sunucu işleri PowerShell'den",
@@ -4113,7 +4565,30 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İngilizce menülü Excel'de `FormulaLocal = \"=EĞER(...)\"` #NAME? verdi: belirleyici olan Office görüntü dili, bölge ayarı değil. 191 Türkçe işlev adı, Office Türkçe dil paketi kurulup Excel geçici olarak Türkçe yapılarak doğrulandı (27 Kasım).",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": ".Formula",
+            "maddeler": [
+              "İngilizce işlev adı ve virgül",
+              "her Excel'de aynı",
+              "makroda önerilen"
+            ]
+          },
+          {
+            "baslik": ".FormulaLocal",
+            "maddeler": [
+              "Excel'in görüntü diline göre (Türkçe: EĞER ve noktalı virgül)",
+              "dil değişince bozulur"
+            ]
+          },
+          {
+            "baslik": ".Formula2",
+            "maddeler": [
+              "dinamik dizi formülleri (Excel 365)"
+            ]
+          }
+        ]
       },
       "unite": "powershell-windows",
       "bolum": "Windows'ta testler",
@@ -4197,7 +4672,41 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Measure Sieve PBIX'in modelini tarayıcıda açıyor (Xpress9 → ABF → metadata.sqlitedb) ama veri satırlarını okumuyor ve PBIX'e hiç yazmıyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "PBIX",
+            "maddeler": [
+              "ZIP",
+              "model ikili ve veriyle",
+              "tek dosya"
+            ]
+          },
+          {
+            "baslik": "PBIT",
+            "maddeler": [
+              "şablon",
+              "verisiz",
+              "model JSON (TMSL)"
+            ]
+          },
+          {
+            "baslik": "PBIP-TMSL",
+            "maddeler": [
+              "klasör",
+              "model tek model.bim",
+              "Git'e uygun"
+            ]
+          },
+          {
+            "baslik": "PBIP-TMDL",
+            "maddeler": [
+              "klasör",
+              "her tablo ayrı metin dosyası",
+              "Git farkı okunur"
+            ]
+          }
+        ]
       },
       "unite": "powerbi",
       "bolum": "Dosya biçimleri",
@@ -4365,7 +4874,14 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Measure Sieve portu bu dosyadan buluyor; Store sürümünde kök klasör farklı.",
-        "dikkat": ""
+        "dikkat": "",
+        "akis": [
+          "Power BI Desktop dosyayı açar",
+          "arkada msmdsrv (Analysis Services) başlar",
+          "rastgele port seçer ve msmdsrv.port.txt'ye yazar",
+          "dış araç (DAX Studio, Tabular Editor, Measure Sieve) localhost:port'a bağlanır",
+          "ADOMD ile sorgu, TOM ile model"
+        ]
       },
       "unite": "powerbi",
       "bolum": "Desktop açıkken arkada ne var",

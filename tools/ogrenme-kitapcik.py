@@ -34,7 +34,7 @@ GRUPLAR = {
 ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl": "nasil", "Alternatifler": "alternatif",
         "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar",
         # hata defteri alanları
-        "Ekran": "ekran", "Akış": "akis", "Sayılar": "sayilar",
+        "Ekran": "ekran", "Akış": "akis", "Sayılar": "sayilar", "Ağaç": "agac", "Karşılaştırma": "kars",
         "Ne oldu": "olay", "Kök neden": "kok", "Nasıl yakalandı": "yakalama", "Düzeltme": "duzeltme", "Kural": "kural", "Koruma": "koruma"}
 ETIKET = {"nerede": "Nerede", "ne": "Ne işe yarar", "zaman": "Ne zaman", "nasil": "Nasıl", "alternatif": "Alternatifler",
           "proje": "Senin projelerinde", "dikkat": "Dikkat", "olay": "Ne oldu", "kok": "Kök neden", "yakalama": "Nasıl yakalandı",
@@ -117,6 +117,24 @@ def banka(dosya, ad, onek, kitapciklar):
                     ozet["ekran"] = ekran
                 if k.get("akis"):
                     ozet["akis"] = [x.strip() for x in re.split(r"\s*→\s*", " ".join(k["akis"].split())) if x.strip()]
+                if k.get("agac"):  # girintili "- " satırları, ilk satır kök
+                    satirlar = [x for x in k["agac"].splitlines() if x.strip()]
+                    kok = {"ad": satirlar[0].strip().lstrip("- "), "alt": []}
+                    yigin = [(-1, kok)]
+                    for x in satirlar[1:]:
+                        d = (len(x) - len(x.lstrip(" "))) // 2
+                        dug = {"ad": x.strip().lstrip("- ").strip(), "alt": []}
+                        while yigin[-1][0] >= d:
+                            yigin.pop()
+                        yigin[-1][1]["alt"].append(dug); yigin.append((d, dug))
+                    ozet["agac"] = kok
+                if k.get("kars"):  # "Başlık: madde; madde" satırları, en çok 4 sütun
+                    sut = []
+                    for x in k["kars"].splitlines():
+                        bas, _, mad = x.strip().lstrip("- ").partition(":")
+                        if bas.strip() and mad.strip():
+                            sut.append({"baslik": bas.strip(), "maddeler": [m.strip() for m in mad.split(";") if m.strip()]})
+                    ozet["kars"] = sut[:4]
                 if k.get("sayilar"):
                     ozet["sayilar"] = [[a.strip(), b.strip()] for a, _, b in (x.partition("=") for x in k["sayilar"].split(";")) if a.strip() and b.strip()]
                 if hata:

@@ -16,6 +16,11 @@ CREATE TABLE cagri (
   durum TEXT NOT NULL DEFAULT 'acik'
 );
 ```
+**Ağaç:** konu (id, ad, kritiklik)
+- cagri (id, konu_id → konu.id, acilis, durum)
+  - cozum_notu (id, cagri_id → cagri.id, metin)
+- kisi (id, ad)
+  - cagri.cozen_id → kisi.id
 **Anahtar:** tablo, birincil anahtar, yabancı anahtar, NOT NULL
 
 ### İndeks
@@ -68,6 +73,10 @@ con.execute(f"SELECT * FROM kisi WHERE ad = '{ad}'")        # yanlış: ad = "x'
 **Alternatifler:** PostgreSQL: çok sayıda eş zamanlı yazan, birden çok uygulama sunucusu, gelişmiş türler (JSON sorguları, tam metin) gerekiyorsa. Fark: SQLite'ta aynı anda yalnız bir yazan olur (okuyanlar beklemez, WAL kipinde), PostgreSQL'de satır düzeyinde kilit.
 **Senin projelerinde:** Emanet, Pusula, Arıza Defteri, Zimmet, Nabız SQLite. Neden: her proje tek kapta, kullanıcı sayısı yüzlerle, yazmalar kısa; yedek ve kurum teslimi basit (tek dosya). Gece yük testi bu yapıyı 1000 eş zamanlı kullanıcıyla sınıyor.
 **Senaryo:** Mülakatçı "neden PostgreSQL değil SQLite?" diye soruyor. → Ölçek ve işletme maliyeti: tek sunucu, yüzlerce kullanıcı, kısa yazma işlemleri için SQLite yeterli ve bakım istemiyor; yedek tek dosya, kurum kurulumu ek servis istemiyor. Yazma yoğunluğu ya da birden çok uygulama sunucusu gerekirse PostgreSQL'e geçiş yolu açık (SQL standart, sorgular parametreli).
+**Karşılaştırma:** SQLite: tek dosya; sunucu yok; tek yazan (WAL ile okuyan beklemez); yedek = dosya kopyası
+PostgreSQL: ayrı servis; çok bağlantı ve satır kilidi; kullanıcı ve yetki; pg_dump ile yedek
+Cloudflare D1: yönetilen SQLite; Workers'tan env.DB; Time Travel 30 gün; sunucu yok
+Belge veritabanı (MongoDB): esnek yapı; birleştirme ve tutarlılık zayıf
 **Anahtar:** tek dosya, sunucusuz, tek yazan, yedek kolay
 
 ### SQLite WAL kipi
@@ -118,6 +127,7 @@ sudo docker exec -it postgres psql -U admin -l             # veritabanlarını l
 sudo zcat /var/backups/postgres/<dosya>.sql.gz | sudo docker exec -i postgres psql -U admin   # PostgreSQL geri yükleme
 ```
 **Dikkat:** Geri yüklemeyi canlının üzerine değil önce ayrı bir yere yap; neyi kaybedeceğini gör.
+**Akış:** Gece 03:30 yedek betiği → SQLite .backup ve pg_dump → sıkıştır → rclone crypt ile şifrele → R2'ye gönder (30 gün) → sunucuda 7 gün tut → geri yüklemeyi ayrı yerde dene
 **Anahtar:** .backup, pg_dump, Time Travel, ayrı yere geri yükle
 
 ### Veri modeli tasarlarken sorulacaklar

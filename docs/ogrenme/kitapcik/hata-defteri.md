@@ -14,6 +14,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Düzeltme:** Eğitim örnekleri çözüm kalitesiyle (süre) ağırlıklandırıldı; kime verileceğine açık kural (iş yükü, paylaştırma) karar veriyor.
 **Kural:** Geçmiş davranıştan öğrenen her modelde sor: etiket gerçekten istediğim şeyi mi ölçüyor, yoksa geçmişteki alışkanlığı mı? Model yetkinliği söylesin, karar okunabilir kuralda kalsın.
 **Koruma:** `HAKIMIYET.md` 2b bölümü; paylaştırma kuralı Öğrenme ekranından açılıp kapatılabiliyor.
+**Akış:** Hata bulunur (test, kullanıcı, ajan, denetim) → kök neden yazılır → düzeltme → genel kural → otomatik koruma (test, tarama, CI) → aynı kök neden tekrar ederse koruma bir basamak güçlenir
 **Anahtar:** etiket yanlılığı, kalite ağırlığı, model ve kural ayrı
 
 ### Eğitim planı yanlış amaca göre en iyiliyordu
