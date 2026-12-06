@@ -142,6 +142,8 @@ test('proje özeti: ekran süreleri, huni, kaynak, geri bildirim', async () => {
   assert.equal(ob.kisi, 2);
   assert.equal(ob.ortSn, 30);
   assert.equal(s.ortOturumDk, Math.round((90000 / 2 / 60000) * 10) / 10);
+  assert.equal(s.ortOturumSn, 45);
+  assert.deepEqual(s.kurulu, { kisi: 0, oturum: 0, toplamDk: 0, ortOturumSn: 0 });
   assert.deepEqual(s.huni.map((h) => h.kisi), [1, 1, 1, 0, 0, 2]);
   assert.equal(s.olaylar.find((o) => o.olay === 'islem:create').ad, 'Öneri gönderdi');
   assert.ok(!s.olaylar.some((o) => ['ekran', 'sure', 'oturum:basla'].includes(o.olay)));
@@ -268,4 +270,21 @@ test('dış okuyucu: anahtar yoksa istek atmaz, varsa Bearer ve gün gönderir',
   assert.equal(istekler.length, 0);
   assert.deepEqual(await disOkuyucu({ PA: 'gizli' }, { fetchFn: sahte })(ayar, 90), { ziyaretci: 1 });
   assert.deepEqual(istekler[0], ['http://pusula:8080/ic/istatistik.json?gun=90', 'Bearer gizli']);
+});
+
+test('kurulu uygulama (PWA) oturumları ayrı özetlenir', async () => {
+  await gonder('/v1/olay', { p: 'ivme', z: Z2, o: 'oturum-pwa-0003', d: 'tr', c: 'mobil', k: 'pwa', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'overview' }, { a: 'sure', s: 'overview', t: 70000 }] });
+  const s = await (await yonetim('/yonetim/p/ivme.json?gun=30')).json();
+  assert.deepEqual(s.kurulu, { kisi: 1, oturum: 1, toplamDk: 1.2, ortOturumSn: 70 });
+  const html = await (await yonetim('/yonetim/p/ivme?gun=30')).text();
+  assert.match(html, /Kurulu uygulama/);
+  assert.match(html, /1 dk 10 sn/);
+});
+
+test('süre yazımı', async () => {
+  const { sureYaz } = await import('../src/yonetim.js');
+  assert.equal(sureYaz(0), '0 sn');
+  assert.equal(sureYaz(45), '45 sn');
+  assert.equal(sureYaz(120), '2 dk');
+  assert.equal(sureYaz(130), '2 dk 10 sn');
 });

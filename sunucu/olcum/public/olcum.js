@@ -108,6 +108,8 @@
     try {
       var u = new URLSearchParams(location.search).get('utm_source');
       if (u) return temiz(u);
+      // Telefona/bilgisayara kurulmuş uygulama (PWA) penceresi: kaynak "pwa", panelde kurulu kullanım ayrıca görünür.
+      if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) return 'pwa';
       if (!document.referrer) return '';
       var h = new URL(document.referrer).hostname.replace(/^www\./, '');
       return h === location.hostname ? '' : h;
@@ -120,6 +122,9 @@
   }
   function gonder(cikis) {
     if (!kimlik()) return void (kuyruk.length = 0);
+    // Sayfayı açıp hiç kaydırmadan, dokunmadan, tuşa basmadan çıkan ziyaret (çoğunlukla tarayıcı kimliğiyle gelen bot)
+    // sayılmaz: ilk gerçek etkileşime kadar olaylar bekletilir, etkileşim olmadan sayfa kapanırsa atılır.
+    if (!insan) { if (cikis) kuyruk.length = 0; return; }
     while (kuyruk.length) {
       var govde = paket(kuyruk.splice(0, 50));
       // text/plain: tarayıcı ön kontrol (preflight) isteği atmaz; sunucu yine Origin'e bakar.
@@ -130,8 +135,14 @@
 
   // --- Aktif süre: sekme görünürken ve kişi son 60 sn içinde etkileşimdeyken sayılır ---
   var ekranAdi = null, birikim = 0, sonTik = Date.now();
-  var etkilesim = function () { sonHareket = Date.now(); if (ziyaretci && izin()) yaz(oturumDepo, 'olcum_sh', String(sonHareket)); };
-  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (t) { addEventListener(t, etkilesim, { passive: true, capture: true }); });
+  var insan = false;
+  var etkilesim = function (e) {
+    sonHareket = Date.now();
+    if (ziyaretci && izin()) yaz(oturumDepo, 'olcum_sh', String(sonHareket));
+    // Yalnız güvenilir (kullanıcının ürettiği) olay ilk etkileşim sayılır; ilk etkileşimde bekleyen olaylar gönderilir.
+    if (e && e.isTrusted && !insan) { insan = true; setTimeout(function () { gonder(false); }, 0); }
+  };
+  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove', 'wheel'].forEach(function (t) { addEventListener(t, etkilesim, { passive: true, capture: true }); });
   etkilesim();
   function tik() {
     var simdi = Date.now();
