@@ -361,6 +361,12 @@
         "alternatif": "",
         "proje": "Ünite Atölyesi'ndeki \"Kaynak\" bağlantıları tam bu satır bağlantılarıdır (`blob/main/docs/HAKIMIYET.md#L36`). README'lerde TR/EN lisans bölümü ve \"Kurumda kurulum\" bölümü var.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-depo-ana.webp",
+            "alt": "ysfdurak.com deposu: üstte sekmeler (Code, Issues, Pull requests, Actions, Security and quality, Insights, Settings), ortada klasörler ve her birindeki son commit, sağda About, Releases, Contributors"
+          }
+        ],
         "agac": {
           "ad": "Depo (ysfdurak/ysfdurak.com)",
           "alt": [
@@ -621,6 +627,12 @@
         "alternatif": "",
         "proje": "Claude'un her değişikliği PR olarak geliyor; dal koruması main'e doğrudan göndermeyi kapatıyor.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-pr-dosyalar.webp",
+            "alt": "Files changed: solda değişen dosyalar, sağda kırmızı (silinen) ve yeşil (eklenen) satırlar"
+          }
+        ],
         "akis": [
           "git switch -c dal",
           "değişiklik ve commit",
@@ -672,7 +684,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Tipik satırlar: `test` (birim ve entegrasyon testleri), `docker` (imaj ve ağsız duman testi), `durum` (DURUM.md kontrolü), `kontrol` (site derleme ve bağlantı), `Workers Builds: <ad>` (Cloudflare derlemesi). Ünite Atölyesi soru bankalarının kaynak denetimi de test/kontrol işinin bir adımı.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-pr-checks.webp",
+            "alt": "Checks: bu PR'da üç kontrol (Cloudflare derlemesi, Durum belgesi, Site kontrolü); birine tıklayınca adımları ve günlüğü açılır"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Pull requests sekmesi",
@@ -806,6 +824,12 @@
         "alternatif": "",
         "proje": "ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 03:17 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da).",
         "dikkat": "cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`.",
+        "ekran": [
+          {
+            "src": "ortak/github-actions.webp",
+            "alt": "Actions: solda iş akışları (Güvenlik taraması, istemci-performans, ortak-yuk-testi, Sağlık kontrolü, Site kontrolü…), sağda bütün çalıştırmalar, tetikleyen olay ve süre"
+          }
+        ],
         "agac": {
           "ad": ".github/workflows/test.yml",
           "alt": [
@@ -1019,8 +1043,8 @@
       "cevap": "Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır. Senin projelerinde: Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta \"Dependabot\" satırı kırmızı).",
       "ozet": {
         "konu": "Dependabot uyarıları ve güvenlik güncellemeleri",
-        "arka": "**Nerede:** Security → Dependabot alerts; Settings → Code security; dosya `.github/dependabot.yml`\n\n**Ne işe yarar:** Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır.\n\n**Senin projelerinde:** Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta \"Dependabot\" satırı kırmızı).",
-        "nerede": "Security → Dependabot alerts; Settings → Code security; dosya `.github/dependabot.yml`",
+        "arka": "**Nerede:** Security and quality → Dependabot; Settings → Advanced Security; dosya `.github/dependabot.yml`\n\n**Ne işe yarar:** Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır.\n\n**Senin projelerinde:** Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta \"Dependabot\" satırı kırmızı).",
+        "nerede": "Security and quality → Dependabot; Settings → Advanced Security; dosya `.github/dependabot.yml`",
         "ne": "Bağımlılıklardaki bilinen açıkları listeler ve düzelten sürüm için PR açar. `dependabot.yml` ayrıca haftalık sürüm güncellemesi PR'ları açtırır.",
         "olay": "",
         "kok": "",
@@ -1033,6 +1057,12 @@
         "alternatif": "",
         "proje": "Hesap düzeyinde bütün depolarda açık (20 Kasım). ysfdurak.com'da npm ve GitHub Actions Pazartesi kontrol ediliyor, küçük güncellemeler tek PR'da gruplanıyor. İvme'de 4 Aralık'tan beri minimatch, cross-spawn ve terser güvenlik güncellemesi kurulamıyor (Actions'ta \"Dependabot\" satırı kırmızı).",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-guvenlik.webp",
+            "alt": "Security and quality → Overview: Dependabot uyarıları ve gizli anahtar taraması açık, kod taraması kurulmamış, güvenlik politikası yok"
+          }
+        ],
         "akis": [
           "Bağımlılıkta açık yayınlanır",
           "Dependabot uyarısı (Security sekmesi)",
@@ -1043,7 +1073,7 @@
         ]
       },
       "unite": "github",
-      "bolum": "Security sekmesi",
+      "bolum": "Security and quality sekmesi",
       "anahtar": [
         "Dependabot",
         "açık|zafiyet",
@@ -1051,8 +1081,8 @@
         "dependabot.yml"
       ],
       "ipuclari": [
-        "Security → Dependabot alerts; Settings → Code security; dosya `.github/dependabot.yml`",
-        "GitHub › Security sekmesi",
+        "Security and quality → Dependabot; Settings → Advanced Security; dosya `.github/dependabot.yml`",
+        "GitHub › Security and quality sekmesi",
         "Bağımlılıklardaki bilinen açıkları…"
       ],
       "kaynak": [
@@ -1068,7 +1098,7 @@
       "soru": "Termin'de Dependabot Node 22'den 26'ya PR açtı ama kırmızı. Ne yaparsın?",
       "cevap": "Kırmızının nedenine bakarım; 28 Kasım'da neden PR'ın eski main üzerinde olmasıydı. Aynı değişikliği güncel main üzerinde yeni PR olarak açıp test ve docker yeşil olunca birleştirdik, eskisini kapattık.",
       "unite": "github",
-      "bolum": "Security sekmesi",
+      "bolum": "Security and quality sekmesi",
       "anahtar": [
         "Dependabot",
         "açık|zafiyet",
@@ -1076,8 +1106,8 @@
         "dependabot.yml"
       ],
       "ipuclari": [
-        "Security → Dependabot alerts; Settings → Code security; dosya `.github/dependabot.yml`",
-        "GitHub › Security sekmesi",
+        "Security and quality → Dependabot; Settings → Advanced Security; dosya `.github/dependabot.yml`",
+        "GitHub › Security and quality sekmesi",
         "Bağımlılıklardaki bilinen açıkları…"
       ],
       "kaynak": [
@@ -1094,8 +1124,8 @@
       "cevap": "Depoya yanlışlıkla gönderilen anahtarları (API anahtarı, token) bulur; push protection açıksa gönderimi baştan engeller. Senin projelerinde: Anahtarlar yalnız sunucudaki `.env` dosyalarında ve Cloudflare/GitHub gizli değişkenlerinde; `.gitignore`'da `.env` var. Tarama ikinci emniyet kemeri.",
       "ozet": {
         "konu": "Gizli anahtar taraması (secret scanning)",
-        "arka": "**Nerede:** Security → Secret scanning; Settings → Code security\n\n**Ne işe yarar:** Depoya yanlışlıkla gönderilen anahtarları (API anahtarı, token) bulur; push protection açıksa gönderimi baştan engeller.\n\n**Senin projelerinde:** Anahtarlar yalnız sunucudaki `.env` dosyalarında ve Cloudflare/GitHub gizli değişkenlerinde; `.gitignore`'da `.env` var. Tarama ikinci emniyet kemeri.",
-        "nerede": "Security → Secret scanning; Settings → Code security",
+        "arka": "**Nerede:** Security and quality → Secret scanning; Settings → Advanced Security\n\n**Ne işe yarar:** Depoya yanlışlıkla gönderilen anahtarları (API anahtarı, token) bulur; push protection açıksa gönderimi baştan engeller.\n\n**Senin projelerinde:** Anahtarlar yalnız sunucudaki `.env` dosyalarında ve Cloudflare/GitHub gizli değişkenlerinde; `.gitignore`'da `.env` var. Tarama ikinci emniyet kemeri.",
+        "nerede": "Security and quality → Secret scanning; Settings → Advanced Security",
         "ne": "Depoya yanlışlıkla gönderilen anahtarları (API anahtarı, token) bulur; push protection açıksa gönderimi baştan engeller.",
         "olay": "",
         "kok": "",
@@ -1110,7 +1140,7 @@
         "dikkat": ""
       },
       "unite": "github",
-      "bolum": "Security sekmesi",
+      "bolum": "Security and quality sekmesi",
       "anahtar": [
         "anahtar|token",
         "push protection",
@@ -1118,8 +1148,8 @@
         ".gitignore"
       ],
       "ipuclari": [
-        "Security → Secret scanning; Settings → Code security",
-        "GitHub › Security sekmesi",
+        "Security and quality → Secret scanning; Settings → Advanced Security",
+        "GitHub › Security and quality sekmesi",
         "Depoya yanlışlıkla gönderilen…"
       ],
       "kaynak": [
@@ -1150,6 +1180,12 @@
         "alternatif": "",
         "proje": "Portföy görünürlüğü için: LinkedIn paylaşımından sonra hangi depoya bakıldığını Traffic'ten görürsün.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-trafik.webp",
+            "alt": "Insights → Traffic: son 14 günde klonlanma ve ziyaretçi grafikleri; klon sayısı ziyaretçiden çok yüksekse kaynağı genelde otomatik işlerdir (CI, tarama)"
+          }
+        ],
         "kars": [
           {
             "baslik": "Traffic",
@@ -1217,7 +1253,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Bütün portföy depolarında birleşen dal otomatik siliniyor. Teşvik deposunun adı burada `tesvik-laboratuvari` olarak düzeltildi.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-ayarlar.webp",
+            "alt": "Settings → General: solda bütün ayar menüsü (Access, Code and automation, Security), sağda depo adı ve varsayılan dal"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Settings sekmesi (depo ayarları)",
@@ -1259,6 +1301,12 @@
         "alternatif": "",
         "proje": "17 depoda 20 Kasım'da kuruldu: PR zorunlu, CI yeşil olmadan birleştirme yok. Termin'de hem test hem docker zorunlu. Dal koruması API'den her zaman kurulamadığı için bazı depolarda sen kurdun.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-dal-kurallari.webp",
+            "alt": "Settings → Branches: klasik koruma kuralı yok, çünkü bu depoda main \"main koruması\" adlı kural setiyle (Rulesets) korunuyor; GitHub da kural setlerini öneriyor"
+          }
+        ],
         "akis": [
           "Biri main'e doğrudan push dener",
           "kural seti: yalnız PR ile",
@@ -1333,7 +1381,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Diyalog'un uzman karşılaştırmasında `ANTHROPIC_API_KEY` gibi anahtarlar gerektiğinde buraya konur, koda değil.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-gizli-degerler.webp",
+            "alt": "Secrets and variables: bu depoda gizli değer yok; iş akışları yalnız GitHub'ın kendi verdiği GITHUB_TOKEN'ı kullanıyor"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Settings sekmesi (depo ayarları)",

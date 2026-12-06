@@ -1,5 +1,7 @@
 # Çekilecek ekran görüntüleri
 
+Durum (6 Aralık 2026): işaretli olanlar çekildi ve `docs/ogrenme/gorsel/ortak/` altında. Çekim yöntemi: Claude masaüstü uygulamasının tarayıcı panosu, 1280×800 görünüm; çekmeden önce sayfadaki e-posta, IP ve hesap kimlikleri betikle gizlendi.
+
 Kural: Ekran görüntülerini kullanıcıdan istemiyoruz. Bilgisayar (Claude in Chrome ya da masaüstü bağlantısı) bağlı olduğunda Claude bu listeyi kendisi çeker, maskeler, `docs/ogrenme/gorsel/ortak/` altına `.webp` olarak koyar ve ilgili kitapçık maddesine `**Ekran:**` satırı ekler. Bağlantı yoksa liste bekler; bir sonraki bağlantıda ilk iş budur.
 
 ## Maskeleme (depo herkese açık)
@@ -11,25 +13,25 @@ Görüntüde şunlar görünmez; çekmeden önce sayfada gizlenir ya da sonra bu
 Hiçbir ayar değiştirilmez, hiçbir düğmeye basılmaz: yalnız sayfa açılır ve görüntü alınır.
 
 ## Cloudflare (dash.cloudflare.com)
-- [ ] Hesap ana sayfası ve sol menü (hesap düzeyi menüler açık)
-- [ ] ysfdurak.com Overview ve sol menü (alan adı düzeyi)
-- [ ] DNS → Records (turuncu ve gri bulut)
-- [ ] SSL/TLS → Overview (Full strict)
-- [ ] Security → Security rules
-- [ ] Caching → Configuration
-- [ ] Rules → Overview
-- [ ] Compute & AI → Workers & Pages listesi ve bir Worker'ın Settings sekmesi
-- [ ] Storage & databases → D1 ve R2
-- [ ] Manage account → Audit logs, Notifications
+- [x] Hesap ana sayfası ve sol menü (hesap düzeyi menüler açık)
+- [x] ysfdurak.com Overview ve sol menü (alan adı düzeyi)
+- [x] DNS → Records (turuncu ve gri bulut)
+- [x] SSL/TLS → Overview (Full strict)
+- [x] Security → Security rules
+- [x] Caching → Configuration
+- [x] Rules → Overview
+- [x] Compute & AI → Workers & Pages listesi ve bir Worker'ın Settings sekmesi
+- [x] Storage & databases → D1 ve R2
+- [x] Manage account → Audit logs, Notifications
 - [ ] Profil → API Tokens (değerler gizli)
 
 ## GitHub (github.com/ysfdurak)
-- [ ] Depo ana sayfası: Code sekmesi, dallar, README
-- [ ] Pull requests: bir PR'ın Conversation, Commits, Checks, Files changed sekmeleri
-- [ ] Actions: iş akışı listesi ve bir çalışmanın adımları
-- [ ] Security: Dependabot ve code scanning
-- [ ] Settings: General, Branches (kurallar), Secrets and variables, Pages
-- [ ] Insights: Traffic
+- [x] Depo ana sayfası: Code sekmesi, dallar, README
+- [x] Pull requests: bir PR'ın Conversation, Commits, Checks, Files changed sekmeleri
+- [x] Actions: iş akışı listesi ve bir çalışmanın adımları
+- [x] Security: Dependabot ve code scanning
+- [x] Settings: General, Branches (kurallar), Secrets and variables, Pages
+- [x] Insights: Traffic
 - [ ] Hesap Settings: SSH keys, Developer settings → tokens (değerler gizli)
 
 ## Sunucu ve Windows
