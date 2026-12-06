@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.1.0 |
-| **Son doğrulama** | 2026-12-06 · Tutanak aracına "Pusula'ya aktar" bağlantısı (Pusula demosu, `#tutanak=`; Pusula PR #45 ile birlikte); rehberden Pusula'ya uçtan uca tarayıcı testi: 4 aksiyon iş oldu, 2 sorumlu eşleşti, konsol hatası yok. |
+| **Son doğrulama** | 2026-12-06 · Excel kümesi (DÜŞEYARA, özet tablo; formüller Kesit Excel motorunda doğrulandı) ve tutanak aracına "Pusula'ya aktar" (Pusula PR #45 yayında); rehberden Pusula'ya uçtan uca test temiz, iç bağlantılar kırık yok. |
 | **Test** | Derleme, iç bağlantı, sağlık listesi, proje durum kartları (`site-kontrolu.yml`) |
 | **Demo** | https://ysfdurak.com/ |
 | **Yayın** | Cloudflare Workers (`npm run deploy`) |
