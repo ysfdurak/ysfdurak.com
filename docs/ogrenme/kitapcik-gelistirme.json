@@ -444,7 +444,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İvme Release'inde kaynak zip'i, Docker imaj arşivi (internetsiz kurulum için `docker save` çıktısı), kurulum kiti ve `SHA256SUMS.txt` var. Zaman Etüdü'nün eski sürümlerini (v2.2.2 ve öncesi) bu sayfadan sildin. Duruş ve ShiftFlow'un Windows kurulum dosyaları da Releases'ta.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-releases.webp",
+            "alt": "İvme'nin Releases sayfası: v1.2.0 Latest, etiket, commit ve sürüm notu (güncelleme komutları dahil); solda bütün sürümler ve Tags"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Code sekmesi",
@@ -553,6 +559,12 @@
         "alternatif": "",
         "proje": "Kayıtları çoğunlukla iş akışları açıp kapatıyor: `kesinti` (sağlık kontrolü, \"🔴 Kesinti: <proje>\"), `guvenlik` (haftalık tarama), `derleme` (Cloudflare derlemesi kırmızıysa). Düzelince kendileri kapanıyor ve süreyi yazıyor.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-issues.webp",
+            "alt": "Issues: solda kendi görünümlerin (atananlar, açtıkların), ortada süzgeç kutusu ve açık kayıtlar; güvenlik taramasının otomatik açtığı kayıt \"guvenlik\" etiketiyle"
+          }
+        ],
         "akis": [
           "Hata ya da iş fark edilir",
           "Issue açılır (şablon, etiket, atanan)",
@@ -931,7 +943,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Sağlık kontrolünün özet sayfasında bütün adreslerin tablosu ve cevap süreleri var; gece yük testinin sonuçlarını sabah zamanlanmış görev okuyor.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-actions-calistirma.webp",
+            "alt": "Bir çalıştırma: ne tetikledi (push), hangi commit, durum, süre; altta işler (kontrol) ve tıklayınca adım adım günlük; sağ üstte Re-run all jobs"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Actions sekmesi",
@@ -1428,7 +1446,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-pages.webp",
+            "alt": "ysfdurak.github.io deposunda Pages: site yayında, kaynak \"Deploy from a branch\", dal main ve kök klasör; altta özel alan adı ve Enforce HTTPS"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Settings sekmesi (depo ayarları)",
@@ -1513,6 +1537,12 @@
         "alternatif": "",
         "proje": "İki adımlı doğrulama 20 Kasım'da açıldı. Kurtarma kodlarını parola yöneticisinde tut.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-2fa.webp",
+            "alt": "Password and authentication: iki adımlı doğrulamada uygulama ve GitHub Mobile kurulu; SMS önerilmiyor (\"Less secure\"); GitHub katkı yapan hesaplarda 2FA'yı zorunlu tutuyor"
+          }
+        ],
         "agac": {
           "ad": "Hesap Settings",
           "alt": [
@@ -1586,7 +1616,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Dal korumasını kurmak için geçici bir \"dal-korumasi-gecici\" anahtarı açılıp iş bitince silindi.",
-        "dikkat": "İş bitince geçici anahtarı sil; süresiz ve bütün depolara yetkili anahtar açma."
+        "dikkat": "İş bitince geçici anahtarı sil; süresiz ve bütün depolara yetkili anahtar açma.",
+        "ekran": [
+          {
+            "src": "ortak/github-tokenlar.webp",
+            "alt": "Developer settings → Fine-grained tokens: liste boş; dal koruması için açılan geçici anahtarın silindiği buradan doğrulanır"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Hesap ayarları (profil → Settings)",
@@ -1628,7 +1664,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Kesinti issue'ları e-postayla gelir; gelmiyorsa Issues bildirimlerinin açık olduğuna ve depoyu Watch ettiğine bakılır (`IZLEME.md`).",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-bildirim-ayarlari.webp",
+            "alt": "Notifications: bildirim e-postası, izlenen depolar ve katıldığın konuşmalar için GitHub ve e-posta; hangi olayların e-postayla geleceği"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Hesap ayarları (profil → Settings)",
@@ -1651,6 +1693,880 @@
     },
     {
       "id": "kg-github-28",
+      "tur": "yaz",
+      "soru": "Commits ve Branches listeleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Commits geçmişi tarih, yazar ve dala göre süzer. \"Verified\" commit'in imzalı olduğunu gösterir (GitHub'ın web arayüzünde ya da imzalı anahtarla yapılmış). Branches hangi dalın eski kaldığını (Stale), hangisinin birleşmeyi beklediğini gösterir; birleşmiş eski dallar buradan silinir. Senin projelerinde: `yuk-testi/...` dalları gece yük testlerinin dallarıdır; birleştirilmez, iş bitince silinebilir. Dikkat: \"Behind 31\" dalın main'in 31 commit gerisinde olduğu demektir; böyle bir dalda PR açılırsa önce main ile güncellenmesi gerekir.",
+      "ozet": {
+        "konu": "Commits ve Branches listeleri",
+        "arka": "**Nerede:** Code → commit sayısı (382 Commits); Code → dal sayısı (Branches) ya da `/branches`\n\n**Ne işe yarar:** Commits geçmişi tarih, yazar ve dala göre süzer. \"Verified\" commit'in imzalı olduğunu gösterir (GitHub'ın web arayüzünde ya da imzalı anahtarla yapılmış). Branches hangi dalın eski kaldığını (Stale), hangisinin birleşmeyi beklediğini gösterir; birleşmiş eski dallar buradan silinir.\n\n**Senin projelerinde:** `yuk-testi/...` dalları gece yük testlerinin dallarıdır; birleştirilmez, iş bitince silinebilir.\n\n**Dikkat:** \"Behind 31\" dalın main'in 31 commit gerisinde olduğu demektir; böyle bir dalda PR açılırsa önce main ile güncellenmesi gerekir.",
+        "nerede": "Code → commit sayısı (382 Commits); Code → dal sayısı (Branches) ya da `/branches`",
+        "ne": "Commits geçmişi tarih, yazar ve dala göre süzer. \"Verified\" commit'in imzalı olduğunu gösterir (GitHub'ın web arayüzünde ya da imzalı anahtarla yapılmış). Branches hangi dalın eski kaldığını (Stale), hangisinin birleşmeyi beklediğini gösterir; birleşmiş eski dallar buradan silinir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "`yuk-testi/...` dalları gece yük testlerinin dallarıdır; birleştirilmez, iş bitince silinebilir.",
+        "dikkat": "\"Behind 31\" dalın main'in 31 commit gerisinde olduğu demektir; böyle bir dalda PR açılırsa önce main ile güncellenmesi gerekir.",
+        "ekran": [
+          {
+            "src": "ortak/github-dallar.webp",
+            "alt": "Branches: varsayılan dal ve senin dalların; her dalın main'den kaç commit geride/ileride olduğu, kontrol durumu ve çöp kutusu"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Depoda diğer sayfalar",
+      "anahtar": [
+        "commit geçmişi",
+        "Verified",
+        "Behind Ahead",
+        "Stale dal"
+      ],
+      "ipuclari": [
+        "Code → commit sayısı (382 Commits); Code → dal sayısı (Branches) ya da `/branches`",
+        "GitHub › Depoda diğer sayfalar",
+        "Commits geçmişi tarih, yazar ve dala…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Commits ve Branches listeleri"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-29",
+      "tur": "yaz",
+      "soru": "Projects ve Wiki: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Projects: Issue ve PR'ları pano (kanban), tablo ya da zaman çizelgesi olarak planlama aracı; alanlar (öncelik, tahmin, sprint) eklenir. Wiki: depoya bağlı ayrı bir belge sitesi, kod gibi PR'dan geçmez. Senin projelerinde: İkisi de kullanılmıyor: iş takibi Rota sayfasında ve Pusula'da, belgeler depodaki `docs/` klasöründe (PR ve gözden geçirmeden geçsin diye). Boş Wiki ve Projects ayarlardan kapatılabilir.",
+      "ozet": {
+        "konu": "Projects ve Wiki",
+        "arka": "**Nerede:** Depo → Projects; Depo → Wiki\n\n**Ne işe yarar:** Projects: Issue ve PR'ları pano (kanban), tablo ya da zaman çizelgesi olarak planlama aracı; alanlar (öncelik, tahmin, sprint) eklenir. Wiki: depoya bağlı ayrı bir belge sitesi, kod gibi PR'dan geçmez.\n\n**Senin projelerinde:** İkisi de kullanılmıyor: iş takibi Rota sayfasında ve Pusula'da, belgeler depodaki `docs/` klasöründe (PR ve gözden geçirmeden geçsin diye). Boş Wiki ve Projects ayarlardan kapatılabilir.",
+        "nerede": "Depo → Projects; Depo → Wiki",
+        "ne": "Projects: Issue ve PR'ları pano (kanban), tablo ya da zaman çizelgesi olarak planlama aracı; alanlar (öncelik, tahmin, sprint) eklenir. Wiki: depoya bağlı ayrı bir belge sitesi, kod gibi PR'dan geçmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İkisi de kullanılmıyor: iş takibi Rota sayfasında ve Pusula'da, belgeler depodaki `docs/` klasöründe (PR ve gözden geçirmeden geçsin diye). Boş Wiki ve Projects ayarlardan kapatılabilir.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "docs/ klasörü",
+            "maddeler": [
+              "kodla aynı PR'da değişir",
+              "sürümlenir",
+              "bizim tercihimiz"
+            ]
+          },
+          {
+            "baslik": "Wiki",
+            "maddeler": [
+              "hızlı düzenleme",
+              "gözden geçirme yok",
+              "ayrı geçmiş"
+            ]
+          },
+          {
+            "baslik": "Projects",
+            "maddeler": [
+              "planlama panosu",
+              "Issue ve PR'lar kart olur",
+              "ekip işi"
+            ]
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Depoda diğer sayfalar",
+      "anahtar": [
+        "Projects pano",
+        "Wiki ayrı belge",
+        "docs/ tercih"
+      ],
+      "ipuclari": [
+        "Depo → Projects; Depo → Wiki",
+        "GitHub › Depoda diğer sayfalar",
+        "Projects: Issue ve PR'ları pano…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Projects ve Wiki"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-30",
+      "tur": "yaz",
+      "soru": "Insights: Pulse, Contributors, Community, Network, Actions metrikleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Pulse bir haftanın özetidir (ekip toplantısı öncesi). Community standards README, lisans, katkı rehberi, davranış kuralları gibi dosyaların varlığını denetler. Network dalların çizgi grafiği. Actions usage metrics hangi iş akışının ne kadar dakika harcadığını gösterir; ücretli dakika aşımında ilk bakılacak yer.",
+      "ozet": {
+        "konu": "Insights: Pulse, Contributors, Community, Network, Actions metrikleri",
+        "arka": "**Nerede:** Depo → Insights → Pulse, Contributors, Community, Community standards, Commits, Code frequency, Network, Forks, Actions usage metrics, Actions performance metrics\n\n**Ne işe yarar:** Pulse bir haftanın özetidir (ekip toplantısı öncesi). Community standards README, lisans, katkı rehberi, davranış kuralları gibi dosyaların varlığını denetler. Network dalların çizgi grafiği. Actions usage metrics hangi iş akışının ne kadar dakika harcadığını gösterir; ücretli dakika aşımında ilk bakılacak yer.",
+        "nerede": "Depo → Insights → Pulse, Contributors, Community, Community standards, Commits, Code frequency, Network, Forks, Actions usage metrics, Actions performance metrics",
+        "ne": "Pulse bir haftanın özetidir (ekip toplantısı öncesi). Community standards README, lisans, katkı rehberi, davranış kuralları gibi dosyaların varlığını denetler. Network dalların çizgi grafiği. Actions usage metrics hangi iş akışının ne kadar dakika harcadığını gösterir; ücretli dakika aşımında ilk bakılacak yer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-insights-pulse.webp",
+            "alt": "Pulse: seçilen dönemde birleştirilen PR (71), açılan ve kapanan Issue'lar, commit sayısı, eklenen ve silinen satırlar, en çok commit atanlar"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Depoda diğer sayfalar",
+      "anahtar": [
+        "Pulse haftalık özet",
+        "Community standards",
+        "Actions dakikası"
+      ],
+      "ipuclari": [
+        "Depo → Insights → Pulse, Contributors, Community, Community standards, Commits, Code frequency, Network, Forks,…",
+        "GitHub › Depoda diğer sayfalar",
+        "Pulse bir haftanın özetidir (ekip…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Insights: Pulse, Contributors, Community, Network, Actions metrikleri"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-31",
+      "tur": "yaz",
+      "soru": "Collaborators, Moderation ve sudo kipi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Collaborators depoya kişi davet eder ve rol verir (Read, Triage, Write, Maintain, Admin). Moderation herkese açık depoda yorum ve etkileşim sınırları koyar (ör. yeni hesaplar 24 saat yorum yapamasın). Kişi ekleme, silme, anahtar görme gibi hassas işlerde GitHub \"sudo kipi\"ne girer ve parolayı ya da passkey'i yeniden ister; bir süre sonra tekrar sorar. Dikkat: En dar rolü ver: dokümana katkı için Triage ya da Write yeter, Admin depo silmeyi de kapsar.",
+      "ozet": {
+        "konu": "Collaborators, Moderation ve sudo kipi",
+        "arka": "**Nerede:** Settings → Collaborators; Settings → Moderation\n\n**Ne işe yarar:** Collaborators depoya kişi davet eder ve rol verir (Read, Triage, Write, Maintain, Admin). Moderation herkese açık depoda yorum ve etkileşim sınırları koyar (ör. yeni hesaplar 24 saat yorum yapamasın). Kişi ekleme, silme, anahtar görme gibi hassas işlerde GitHub \"sudo kipi\"ne girer ve parolayı ya da passkey'i yeniden ister; bir süre sonra tekrar sorar.\n\n**Dikkat:** En dar rolü ver: dokümana katkı için Triage ya da Write yeter, Admin depo silmeyi de kapsar.",
+        "nerede": "Settings → Collaborators; Settings → Moderation",
+        "ne": "Collaborators depoya kişi davet eder ve rol verir (Read, Triage, Write, Maintain, Admin). Moderation herkese açık depoda yorum ve etkileşim sınırları koyar (ör. yeni hesaplar 24 saat yorum yapamasın). Kişi ekleme, silme, anahtar görme gibi hassas işlerde GitHub \"sudo kipi\"ne girer ve parolayı ya da passkey'i yeniden ister; bir süre sonra tekrar sorar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "En dar rolü ver: dokümana katkı için Triage ya da Write yeter, Admin depo silmeyi de kapsar.",
+        "ekran": [
+          {
+            "src": "ortak/github-sudo.webp",
+            "alt": "Hassas bir ayar sayfasında (Collaborators) GitHub kimliği yeniden doğrulatıyor: passkey, GitHub Mobile, doğrulama uygulaması ya da e-posta kodu"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Settings: geri kalan menüler",
+      "anahtar": [
+        "rol",
+        "Read Write Admin",
+        "sudo kipi",
+        "etkileşim sınırı"
+      ],
+      "ipuclari": [
+        "Settings → Collaborators; Settings → Moderation",
+        "GitHub › Settings: geri kalan menüler",
+        "Collaborators depoya kişi davet eder…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Collaborators, Moderation ve sudo kipi"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-32",
+      "tur": "yaz",
+      "soru": "Tags ve sürüm etiketleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Etiket (tag) belli bir commit'e kalıcı ad verir (`v1.2.0`). Release bir etiketin üstüne not ve dosya ekler. Etiket kuralları `v*` gibi etiketlerin silinmesini ya da yeniden yazılmasını engeller. Senin projelerinde: Masaüstü sürümleri `v1.4.1` gibi etiketlerle yayımlanıyor; etiketi iş akışı kendisi oluşturuyor.",
+      "ozet": {
+        "konu": "Tags ve sürüm etiketleri",
+        "arka": "**Nerede:** Settings → Tags (etiket koruma kuralları); Code → Tags\n\n**Ne işe yarar:** Etiket (tag) belli bir commit'e kalıcı ad verir (`v1.2.0`). Release bir etiketin üstüne not ve dosya ekler. Etiket kuralları `v*` gibi etiketlerin silinmesini ya da yeniden yazılmasını engeller.\n\n**Senin projelerinde:** Masaüstü sürümleri `v1.4.1` gibi etiketlerle yayımlanıyor; etiketi iş akışı kendisi oluşturuyor.",
+        "nerede": "Settings → Tags (etiket koruma kuralları); Code → Tags",
+        "ne": "Etiket (tag) belli bir commit'e kalıcı ad verir (`v1.2.0`). Release bir etiketin üstüne not ve dosya ekler. Etiket kuralları `v*` gibi etiketlerin silinmesini ya da yeniden yazılmasını engeller.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Masaüstü sürümleri `v1.4.1` gibi etiketlerle yayımlanıyor; etiketi iş akışı kendisi oluşturuyor.",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Settings: geri kalan menüler",
+      "anahtar": [
+        "tag kalıcı ad",
+        "Release üstüne not",
+        "etiket koruma"
+      ],
+      "ipuclari": [
+        "Settings → Tags (etiket koruma kuralları); Code → Tags",
+        "GitHub › Settings: geri kalan menüler",
+        "Etiket (tag) belli bir commit'e kalıcı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Tags ve sürüm etiketleri"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-33",
+      "tur": "yaz",
+      "soru": "Actions ayarları: izinler, saklama süresi, fork onayı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hangi dış eylemlerin çalışabileceği, varsayılan `GITHUB_TOKEN` yetkisi (salt okuma önerilir), çatallanmış (fork) depolardan gelen PR'larda iş akışının onaysız çalışıp çalışmayacağı, günlüklerin kaç gün saklanacağı. Runners kendi makinende iş çalıştırmak içindir. Dikkat: Herkese açık depoda \"fork PR'larında onay iste\" açık kalmalı; yoksa yabancı biri iş akışında kod çalıştırabilir.",
+      "ozet": {
+        "konu": "Actions ayarları: izinler, saklama süresi, fork onayı",
+        "arka": "**Nerede:** Settings → Actions → General (Runners, Policies, OIDC alt menüleri)\n\n**Ne işe yarar:** Hangi dış eylemlerin çalışabileceği, varsayılan `GITHUB_TOKEN` yetkisi (salt okuma önerilir), çatallanmış (fork) depolardan gelen PR'larda iş akışının onaysız çalışıp çalışmayacağı, günlüklerin kaç gün saklanacağı. Runners kendi makinende iş çalıştırmak içindir.\n\n**Dikkat:** Herkese açık depoda \"fork PR'larında onay iste\" açık kalmalı; yoksa yabancı biri iş akışında kod çalıştırabilir.",
+        "nerede": "Settings → Actions → General (Runners, Policies, OIDC alt menüleri)",
+        "ne": "Hangi dış eylemlerin çalışabileceği, varsayılan `GITHUB_TOKEN` yetkisi (salt okuma önerilir), çatallanmış (fork) depolardan gelen PR'larda iş akışının onaysız çalışıp çalışmayacağı, günlüklerin kaç gün saklanacağı. Runners kendi makinende iş çalıştırmak içindir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Herkese açık depoda \"fork PR'larında onay iste\" açık kalmalı; yoksa yabancı biri iş akışında kod çalıştırabilir.",
+        "ekran": [
+          {
+            "src": "ortak/github-actions-ayarlari.webp",
+            "alt": "Actions permissions: hangi eylemlerin kullanılabileceği, eylemlerin tam SHA ile sabitlenmesini zorunlu kılma, günlük ve çıktıların saklama süresi (90 gün)"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Settings: geri kalan menüler",
+      "anahtar": [
+        "izinli eylemler",
+        "SHA sabitleme",
+        "saklama 90 gün",
+        "fork onayı",
+        "runner"
+      ],
+      "ipuclari": [
+        "Settings → Actions → General (Runners, Policies, OIDC alt menüleri)",
+        "GitHub › Settings: geri kalan menüler",
+        "Hangi dış eylemlerin çalışabileceği,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Actions ayarları: izinler, saklama süresi, fork onayı"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-34",
+      "tur": "yaz",
+      "soru": "Webhooks ve Environments: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Webhook: depoda olay olunca (push, PR, release) verdiğin adrese POST isteği gönderir. Environment: \"production\" gibi bir ortam için yayından önce onaylayan kişi, bekleme süresi, yalnız belli dallardan yayın ve ortama özel gizli değerler. Ne zaman: Bir kurum kurulumunda canlıya çıkışı bir yöneticinin onaylaması istenirse Environment; kendi sunucun her push'ta bir şey yapsın istenirse webhook.",
+      "ozet": {
+        "konu": "Webhooks ve Environments",
+        "arka": "**Nerede:** Settings → Webhooks; Settings → Environments\n\n**Ne işe yarar:** Webhook: depoda olay olunca (push, PR, release) verdiğin adrese POST isteği gönderir. Environment: \"production\" gibi bir ortam için yayından önce onaylayan kişi, bekleme süresi, yalnız belli dallardan yayın ve ortama özel gizli değerler.\n\n**Ne zaman:** Bir kurum kurulumunda canlıya çıkışı bir yöneticinin onaylaması istenirse Environment; kendi sunucun her push'ta bir şey yapsın istenirse webhook.",
+        "nerede": "Settings → Webhooks; Settings → Environments",
+        "ne": "Webhook: depoda olay olunca (push, PR, release) verdiğin adrese POST isteği gönderir. Environment: \"production\" gibi bir ortam için yayından önce onaylayan kişi, bekleme süresi, yalnız belli dallardan yayın ve ortama özel gizli değerler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "Bir kurum kurulumunda canlıya çıkışı bir yöneticinin onaylaması istenirse Environment; kendi sunucun her push'ta bir şey yapsın istenirse webhook.",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-ortamlar.webp",
+            "alt": "Environments: ortam tanımlı değil; ortam yayına onay ve ortama özel gizli değer gerektiğinde açılır"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Settings: geri kalan menüler",
+      "anahtar": [
+        "webhook POST",
+        "environment onay",
+        "ortam gizli değeri"
+      ],
+      "ipuclari": [
+        "Settings → Webhooks; Settings → Environments",
+        "GitHub › Settings: geri kalan menüler",
+        "Webhook: depoda olay olunca (push, PR,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Webhooks ve Environments"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-35",
+      "tur": "yaz",
+      "soru": "Copilot, Codespaces ve Advanced Security: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Copilot: depoda yapay zekâ kod incelemesi ve ajan ayarları. Codespaces: tarayıcıda çalışan geliştirme ortamı (makine türü, ön derleme). Advanced Security: bağımlılık grafiği, Dependabot uyarıları ve güvenlik güncellemeleri, gizli anahtar taraması ve itme koruması (push protection), kod taraması (CodeQL), özel güvenlik açığı bildirimi. Ne zaman: Herkese açık depolarda kod taraması ücretsizdir; açmak için \"Set up\" → Default yeterli. Özel açık bildirimini açmak, açığı bulan kişinin herkese açık Issue yerine sana gizli yazmasını sağlar.",
+      "ozet": {
+        "konu": "Copilot, Codespaces ve Advanced Security",
+        "arka": "**Nerede:** Settings → Copilot; Settings → Codespaces; Settings → Advanced Security\n\n**Ne işe yarar:** Copilot: depoda yapay zekâ kod incelemesi ve ajan ayarları. Codespaces: tarayıcıda çalışan geliştirme ortamı (makine türü, ön derleme). Advanced Security: bağımlılık grafiği, Dependabot uyarıları ve güvenlik güncellemeleri, gizli anahtar taraması ve itme koruması (push protection), kod taraması (CodeQL), özel güvenlik açığı bildirimi.\n\n**Ne zaman:** Herkese açık depolarda kod taraması ücretsizdir; açmak için \"Set up\" → Default yeterli. Özel açık bildirimini açmak, açığı bulan kişinin herkese açık Issue yerine sana gizli yazmasını sağlar.",
+        "nerede": "Settings → Copilot; Settings → Codespaces; Settings → Advanced Security",
+        "ne": "Copilot: depoda yapay zekâ kod incelemesi ve ajan ayarları. Codespaces: tarayıcıda çalışan geliştirme ortamı (makine türü, ön derleme). Advanced Security: bağımlılık grafiği, Dependabot uyarıları ve güvenlik güncellemeleri, gizli anahtar taraması ve itme koruması (push protection), kod taraması (CodeQL), özel güvenlik açığı bildirimi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "Herkese açık depolarda kod taraması ücretsizdir; açmak için \"Set up\" → Default yeterli. Özel açık bildirimini açmak, açığı bulan kişinin herkese açık Issue yerine sana gizli yazmasını sağlar.",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-gelismis-guvenlik.webp",
+            "alt": "Advanced Security: özel güvenlik açığı bildirimi (kapalı), bağımlılık grafiği (açık), Dependabot uyarıları (açık), zararlı paket uyarıları (kapalı); aşağıda gizli anahtar ve kod taraması"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Settings: geri kalan menüler",
+      "anahtar": [
+        "CodeQL",
+        "push protection",
+        "özel açık bildirimi",
+        "zararlı paket uyarısı"
+      ],
+      "ipuclari": [
+        "Settings → Copilot; Settings → Codespaces; Settings → Advanced Security",
+        "GitHub › Settings: geri kalan menüler",
+        "Copilot: depoda yapay zekâ kod…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Copilot, Codespaces ve Advanced Security"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-36",
+      "tur": "yaz",
+      "soru": "Deploy keys: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tek bir depoya erişen SSH anahtarı (ör. sunucunun özel depoyu çekmesi için); varsayılan salt okuma. GitHub artık daha ince yetki için GitHub App öneriyor. Senin projelerinde: Kullanılmıyor: sunucudaki betikler herkese açık depoları HTTPS ile çekiyor.",
+      "ozet": {
+        "konu": "Deploy keys",
+        "arka": "**Nerede:** Settings → Deploy keys\n\n**Ne işe yarar:** Tek bir depoya erişen SSH anahtarı (ör. sunucunun özel depoyu çekmesi için); varsayılan salt okuma. GitHub artık daha ince yetki için GitHub App öneriyor.\n\n**Senin projelerinde:** Kullanılmıyor: sunucudaki betikler herkese açık depoları HTTPS ile çekiyor.",
+        "nerede": "Settings → Deploy keys",
+        "ne": "Tek bir depoya erişen SSH anahtarı (ör. sunucunun özel depoyu çekmesi için); varsayılan salt okuma. GitHub artık daha ince yetki için GitHub App öneriyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kullanılmıyor: sunucudaki betikler herkese açık depoları HTTPS ile çekiyor.",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Settings: geri kalan menüler",
+      "anahtar": [
+        "depo başına SSH",
+        "salt okuma",
+        "GitHub App önerisi"
+      ],
+      "ipuclari": [
+        "Settings → Deploy keys",
+        "GitHub › Settings: geri kalan menüler",
+        "Tek bir depoya erişen SSH anahtarı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Deploy keys"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-37",
+      "tur": "yaz",
+      "soru": "Public profile, Account, Appearance: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Public profile ziyaretçinin gördüğü bilgiler (ad, tanıtım, site, sosyal bağlantılar); profil README'si ayrı bir depoyla (`ysfdurak/ysfdurak`) yapılır. Account kullanıcı adını değiştirme, hesabı silme ve dışa aktarma. Appearance tema, Accessibility klavye kısayolları ve hareket ayarları. Ne zaman: Portföy için profile ad, unvan ve ysfdurak.com bağlantısı yazılır; boş ad ve tanıtım işe alımcıya eksik görünür. Dikkat: Kullanıcı adı değişirse eski depo adresleri bir süre yönlenir ama site, rozet ve belgelerdeki bağlantılar güncellenmelidir.",
+      "ozet": {
+        "konu": "Public profile, Account, Appearance",
+        "arka": "**Nerede:** Profil → Settings → Public profile; Account; Appearance; Accessibility\n\n**Ne işe yarar:** Public profile ziyaretçinin gördüğü bilgiler (ad, tanıtım, site, sosyal bağlantılar); profil README'si ayrı bir depoyla (`ysfdurak/ysfdurak`) yapılır. Account kullanıcı adını değiştirme, hesabı silme ve dışa aktarma. Appearance tema, Accessibility klavye kısayolları ve hareket ayarları.\n\n**Ne zaman:** Portföy için profile ad, unvan ve ysfdurak.com bağlantısı yazılır; boş ad ve tanıtım işe alımcıya eksik görünür.\n\n**Dikkat:** Kullanıcı adı değişirse eski depo adresleri bir süre yönlenir ama site, rozet ve belgelerdeki bağlantılar güncellenmelidir.",
+        "nerede": "Profil → Settings → Public profile; Account; Appearance; Accessibility",
+        "ne": "Public profile ziyaretçinin gördüğü bilgiler (ad, tanıtım, site, sosyal bağlantılar); profil README'si ayrı bir depoyla (`ysfdurak/ysfdurak`) yapılır. Account kullanıcı adını değiştirme, hesabı silme ve dışa aktarma. Appearance tema, Accessibility klavye kısayolları ve hareket ayarları.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "Portföy için profile ad, unvan ve ysfdurak.com bağlantısı yazılır; boş ad ve tanıtım işe alımcıya eksik görünür.",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kullanıcı adı değişirse eski depo adresleri bir süre yönlenir ama site, rozet ve belgelerdeki bağlantılar güncellenmelidir.",
+        "ekran": [
+          {
+            "src": "ortak/github-hesap-profil.webp",
+            "alt": "Hesap ayarlarının sol menüsü ve Public profile: ad, herkese görünen e-posta, kısa tanıtım, bağlantılar, profil fotoğrafı"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Hesap ayarları: geri kalan menüler",
+      "anahtar": [
+        "profil",
+        "profil README",
+        "kullanıcı adı değişimi"
+      ],
+      "ipuclari": [
+        "Profil → Settings → Public profile; Account; Appearance; Accessibility",
+        "GitHub › Hesap ayarları: geri kalan menüler",
+        "Public profile ziyaretçinin gördüğü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Public profile, Account, Appearance"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-38",
+      "tur": "yaz",
+      "soru": "Emails, Sessions, Credentials: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Emails: hesaptaki adresler ve \"e-postamı gizli tut\" (commit'lerde `...@users.noreply.github.com` kullanılır). Sessions: açık oturumlar ve GitHub Mobile cihazları; tanımadığın oturumu buradan kapatırsın. Credentials: passkey ve güvenlik anahtarları gibi kayıtlı kimlik bilgileri. Dikkat: \"Block command line pushes that expose my email\" açık olursa gerçek adresli commit gönderimi reddedilir; çözüm noreply adresini `git config user.email` olarak yazmaktır.",
+      "ozet": {
+        "konu": "Emails, Sessions, Credentials",
+        "arka": "**Nerede:** Settings → Emails; Sessions; Credentials\n\n**Ne işe yarar:** Emails: hesaptaki adresler ve \"e-postamı gizli tut\" (commit'lerde `...@users.noreply.github.com` kullanılır). Sessions: açık oturumlar ve GitHub Mobile cihazları; tanımadığın oturumu buradan kapatırsın. Credentials: passkey ve güvenlik anahtarları gibi kayıtlı kimlik bilgileri.\n\n**Dikkat:** \"Block command line pushes that expose my email\" açık olursa gerçek adresli commit gönderimi reddedilir; çözüm noreply adresini `git config user.email` olarak yazmaktır.",
+        "nerede": "Settings → Emails; Sessions; Credentials",
+        "ne": "Emails: hesaptaki adresler ve \"e-postamı gizli tut\" (commit'lerde `...@users.noreply.github.com` kullanılır). Sessions: açık oturumlar ve GitHub Mobile cihazları; tanımadığın oturumu buradan kapatırsın. Credentials: passkey ve güvenlik anahtarları gibi kayıtlı kimlik bilgileri.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"Block command line pushes that expose my email\" açık olursa gerçek adresli commit gönderimi reddedilir; çözüm noreply adresini `git config user.email` olarak yazmaktır."
+      },
+      "unite": "github",
+      "bolum": "Hesap ayarları: geri kalan menüler",
+      "anahtar": [
+        "noreply e-posta",
+        "oturum kapatma",
+        "passkey"
+      ],
+      "ipuclari": [
+        "Settings → Emails; Sessions; Credentials",
+        "GitHub › Hesap ayarları: geri kalan menüler",
+        "Emails: hesaptaki adresler ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Emails, Sessions, Credentials"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-39",
+      "tur": "yaz",
+      "soru": "Applications ve Developer settings: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "GitHub App depolara izinle bağlanan uygulamadır (Cloudflare'in derlemesi, Claude'un PR açması). Configure içinde \"All repositories\" yerine \"Only select repositories\" seçilerek erişim daraltılır. Developer settings kendi uygulamanı ya da kişisel erişim anahtarını oluşturduğun yerdir. Senin projelerinde: Yeni bir depo açıldığında Cloudflare ya da Claude o depoyu görmüyorsa sebep çoğunlukla buradaki depo listesidir: Configure → depoyu ekle.",
+      "ozet": {
+        "konu": "Applications ve Developer settings",
+        "arka": "**Nerede:** Settings → Applications (Installed GitHub Apps, Authorized GitHub Apps, Authorized OAuth Apps); Settings → Developer settings\n\n**Ne işe yarar:** GitHub App depolara izinle bağlanan uygulamadır (Cloudflare'in derlemesi, Claude'un PR açması). Configure içinde \"All repositories\" yerine \"Only select repositories\" seçilerek erişim daraltılır. Developer settings kendi uygulamanı ya da kişisel erişim anahtarını oluşturduğun yerdir.\n\n**Senin projelerinde:** Yeni bir depo açıldığında Cloudflare ya da Claude o depoyu görmüyorsa sebep çoğunlukla buradaki depo listesidir: Configure → depoyu ekle.",
+        "nerede": "Settings → Applications (Installed GitHub Apps, Authorized GitHub Apps, Authorized OAuth Apps); Settings → Developer settings",
+        "ne": "GitHub App depolara izinle bağlanan uygulamadır (Cloudflare'in derlemesi, Claude'un PR açması). Configure içinde \"All repositories\" yerine \"Only select repositories\" seçilerek erişim daraltılır. Developer settings kendi uygulamanı ya da kişisel erişim anahtarını oluşturduğun yerdir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Yeni bir depo açıldığında Cloudflare ya da Claude o depoyu görmüyorsa sebep çoğunlukla buradaki depo listesidir: Configure → depoyu ekle.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-uygulamalar.webp",
+            "alt": "Kurulu GitHub uygulamaları: ChatGPT Codex Connector, Claude ve Cloudflare Workers and Pages; her birinin Configure düğmesiyle hangi depolara erişeceği seçilir"
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Hesap ayarları: geri kalan menüler",
+      "anahtar": [
+        "GitHub App",
+        "Configure",
+        "seçili depolar",
+        "Developer settings"
+      ],
+      "ipuclari": [
+        "Settings → Applications (Installed GitHub Apps, Authorized GitHub Apps, Authorized OAuth Apps); Settings → Developer…",
+        "GitHub › Hesap ayarları: geri kalan menüler",
+        "GitHub App depolara izinle bağlanan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Applications ve Developer settings"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-40",
+      "tur": "yaz",
+      "soru": "Billing, Repositories, Packages, Security log: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Billing: plan, Actions dakikaları, Packages ve Codespaces kullanımı, harcama sınırları. Repositories: bütün depoların listesi ve silinen depoları geri getirme (90 gün). Packages: ghcr.io imajları. Security log: hesabındaki güvenlikle ilgili her olay (giriş, anahtar oluşturma, uygulama yetkisi, 2FA değişikliği); \"Export\" ile indirilir.",
+      "ozet": {
+        "konu": "Billing, Repositories, Packages, Security log",
+        "arka": "**Nerede:** Settings → Billing and licensing; Repositories; Packages; Security log\n\n**Ne işe yarar:** Billing: plan, Actions dakikaları, Packages ve Codespaces kullanımı, harcama sınırları. Repositories: bütün depoların listesi ve silinen depoları geri getirme (90 gün). Packages: ghcr.io imajları. Security log: hesabındaki güvenlikle ilgili her olay (giriş, anahtar oluşturma, uygulama yetkisi, 2FA değişikliği); \"Export\" ile indirilir.",
+        "nerede": "Settings → Billing and licensing; Repositories; Packages; Security log",
+        "ne": "Billing: plan, Actions dakikaları, Packages ve Codespaces kullanımı, harcama sınırları. Repositories: bütün depoların listesi ve silinen depoları geri getirme (90 gün). Packages: ghcr.io imajları. Security log: hesabındaki güvenlikle ilgili her olay (giriş, anahtar oluşturma, uygulama yetkisi, 2FA değişikliği); \"Export\" ile indirilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "github",
+      "bolum": "Hesap ayarları: geri kalan menüler",
+      "anahtar": [
+        "Actions dakikası",
+        "silinen depoyu geri getir",
+        "Security log"
+      ],
+      "ipuclari": [
+        "Settings → Billing and licensing; Repositories; Packages; Security log",
+        "GitHub › Hesap ayarları: geri kalan menüler",
+        "Billing: plan, Actions dakikaları,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Billing, Repositories, Packages, Security log"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-40s",
+      "tur": "senaryo",
+      "soru": "Bir sabah tanımadığın bir PR görüyorsun ve \"anahtarım mı çalındı?\" diye düşünüyorsun. Nereye bakarsın?",
+      "cevap": "Settings → Security log: son anahtar oluşturma, uygulama yetkilendirme ve girişler; şüpheli bir şey varsa Sessions'tan oturumu kapat, Developer settings'ten anahtarları sil, parolayı ve 2FA'yı yenile.",
+      "unite": "github",
+      "bolum": "Hesap ayarları: geri kalan menüler",
+      "anahtar": [
+        "Actions dakikası",
+        "silinen depoyu geri getir",
+        "Security log"
+      ],
+      "ipuclari": [
+        "Settings → Billing and licensing; Repositories; Packages; Security log",
+        "GitHub › Hesap ayarları: geri kalan menüler",
+        "Billing: plan, Actions dakikaları,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Billing, Repositories, Packages, Security log"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-41",
+      "tur": "yaz",
+      "soru": "PR'da kontrol kırmızı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kırmızı kontrol \"birleştirme\" düğmesini kilitler (kural seti testleri zorunlu tutuyor). Senin projelerinde: \"Workers Builds\" adlı Cloudflare önizleme kontrolü dallarda kırmızı olabilir; zorunlu kontrol değildir, nedeni önizleme ayarıdır (Cloudflare kitapçığında anlatıldı).",
+      "ozet": {
+        "konu": "PR'da kontrol kırmızı",
+        "arka": "**Ne işe yarar:** Kırmızı kontrol \"birleştirme\" düğmesini kilitler (kural seti testleri zorunlu tutuyor).\n\n**Senin projelerinde:** \"Workers Builds\" adlı Cloudflare önizleme kontrolü dallarda kırmızı olabilir; zorunlu kontrol değildir, nedeni önizleme ayarıdır (Cloudflare kitapçığında anlatıldı).",
+        "nerede": "",
+        "ne": "Kırmızı kontrol \"birleştirme\" düğmesini kilitler (kural seti testleri zorunlu tutuyor).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "\"Workers Builds\" adlı Cloudflare önizleme kontrolü dallarda kırmızı olabilir; zorunlu kontrol değildir, nedeni önizleme ayarıdır (Cloudflare kitapçığında anlatıldı).",
+        "dikkat": "",
+        "akis": [
+          "PR",
+          "Checks",
+          "kırmızı iş",
+          "kırmızı adım",
+          "günlüğün son 30 satırı",
+          "hata bizim kodumuzda mı (test, derleme) yoksa geçici mi (ağ, zaman aşımı)",
+          "kodsa düzelt ve aynı dala gönder; geçiciyse Re-run failed jobs"
+        ]
+      },
+      "unite": "github",
+      "bolum": "Sorun giderme: şu olursa şuna bak",
+      "anahtar": [
+        "Checks",
+        "günlüğün sonu",
+        "Re-run",
+        "zorunlu kontrol"
+      ],
+      "ipuclari": [
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "Kırmızı kontrol \"birleştirme\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### PR'da kontrol kırmızı"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-42",
+      "tur": "yaz",
+      "soru": "Push reddedildi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Gönderimin reddedilme mesajı nedeni söyler; en sık dört neden var.",
+      "ozet": {
+        "konu": "Push reddedildi",
+        "arka": "**Ne işe yarar:** Gönderimin reddedilme mesajı nedeni söyler; en sık dört neden var.",
+        "nerede": "",
+        "ne": "Gönderimin reddedilme mesajı nedeni söyler; en sık dört neden var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "protected branch",
+            "maddeler": [
+              "main'e doğrudan gönderim yasak",
+              "dala gönder ve PR aç"
+            ]
+          },
+          {
+            "baslik": "non-fast-forward (rejected)",
+            "maddeler": [
+              "uzakta senin olmayan commit var",
+              "önce `git pull --rebase`"
+            ]
+          },
+          {
+            "baslik": "push protection",
+            "maddeler": [
+              "gönderimde gizli anahtar bulundu",
+              "anahtarı commit'ten çıkar ve iptal et"
+            ]
+          },
+          {
+            "baslik": "403 / Permission denied",
+            "maddeler": [
+              "yetki yok",
+              "token süresi, depo erişimi ya da yanlış hesap"
+            ]
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Sorun giderme: şu olursa şuna bak",
+      "anahtar": [
+        "protected branch",
+        "non-fast-forward",
+        "push protection",
+        "403"
+      ],
+      "ipuclari": [
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "Gönderimin reddedilme mesajı nedeni…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Push reddedildi"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-43",
+      "tur": "yaz",
+      "soru": "Zamanlanmış iş çalışmadı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`schedule` ile çalışan iş akışları zamanında başlamayabilir. Senin projelerinde: `is-izleme.yml` her gün iş akışlarının son çalışmasına bakıp geciken varsa Issue açıyor; bu sorun böyle yakalanıyor.",
+      "ozet": {
+        "konu": "Zamanlanmış iş çalışmadı",
+        "arka": "**Ne işe yarar:** `schedule` ile çalışan iş akışları zamanında başlamayabilir.\n\n**Senin projelerinde:** `is-izleme.yml` her gün iş akışlarının son çalışmasına bakıp geciken varsa Issue açıyor; bu sorun böyle yakalanıyor.",
+        "nerede": "",
+        "ne": "`schedule` ile çalışan iş akışları zamanında başlamayabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "`is-izleme.yml` her gün iş akışlarının son çalışmasına bakıp geciken varsa Issue açıyor; bu sorun böyle yakalanıyor.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Birkaç dakika geç başladı",
+            "maddeler": [
+              "normal",
+              "GitHub yoğunlukta zamanlanmış işleri geciktirir"
+            ]
+          },
+          {
+            "baslik": "Hiç çalışmadı",
+            "maddeler": [
+              "60 gün etkinlik olmayan depoda zamanlanmış işler durur",
+              "Actions'ta \"Enable workflow\""
+            ]
+          },
+          {
+            "baslik": "Yalnız main'de çalışır",
+            "maddeler": [
+              "cron yalnız varsayılan daldaki dosyadan okunur"
+            ]
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Sorun giderme: şu olursa şuna bak",
+      "anahtar": [
+        "gecikme normal",
+        "60 gün kuralı",
+        "varsayılan dal"
+      ],
+      "ipuclari": [
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "`schedule` ile çalışan iş akışları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Zamanlanmış iş çalışmadı"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-44",
+      "tur": "yaz",
+      "soru": "Cloudflare ya da Claude yeni depoyu görmüyor: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uygulama depoya erişemiyorsa derleme başlamaz ya da Claude dal açamaz.",
+      "ozet": {
+        "konu": "Cloudflare ya da Claude yeni depoyu görmüyor",
+        "arka": "**Ne işe yarar:** Uygulama depoya erişemiyorsa derleme başlamaz ya da Claude dal açamaz.",
+        "nerede": "",
+        "ne": "Uygulama depoya erişemiyorsa derleme başlamaz ya da Claude dal açamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Settings",
+          "Applications",
+          "ilgili uygulama",
+          "Configure",
+          "Repository access",
+          "depoyu ekle",
+          "Save",
+          "uygulamada yeniden dene"
+        ]
+      },
+      "unite": "github",
+      "bolum": "Sorun giderme: şu olursa şuna bak",
+      "anahtar": [
+        "GitHub App erişimi",
+        "Configure",
+        "seçili depolar"
+      ],
+      "ipuclari": [
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "GitHub › Sorun giderme: şu olursa şuna bak",
+        "Uygulama depoya erişemiyorsa derleme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Cloudflare ya da Claude yeni depoyu görmüyor"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-45",
       "tur": "yaz",
       "soru": "gh CLI: pr, run, workflow ve api: ne işe yarar, ne zaman kullanılır?",
       "cevap": "GitHub'ı komut satırından kullanır: `gh pr list/view/merge`, `gh run list/watch`, `gh workflow run <dosya>`, `gh api <adres>` (her REST ucunu doğrudan çağırır). Senin projelerinde: PR'lar ve birleştirmeler `gh api` ile yapılıyor: oluşturma `POST repos/ysfdurak/<depo>/pulls`, birleştirme `PUT .../pulls/<no>/merge`, kontrol sonuçları `.../commits/<dal>/check-runs`. `gh pr create` GraphQL kullandığı ve oturumda GraphQL kapalı olduğu için REST'e geçildi (`KOMUT_NOTLARI.md`).",
@@ -1718,7 +2634,7 @@
       ]
     },
     {
-      "id": "kg-github-29",
+      "id": "kg-github-46",
       "tur": "yaz",
       "soru": "Yeni depo (New repository): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depo adı, açıklama, görünürlük (Public herkese açık, Private yalnız davet edilenler), başlangıç dosyaları (README, .gitignore şablonu, lisans) seçilir. \"Template repository\" olarak işaretli bir depodan da başlatılabilir. Ne zaman: Her yeni proje. Portföy için Public; müşteri ya da kişisel veri içeren iş için Private. Senin projelerinde: Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor. Dikkat: Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir.",
@@ -1738,6 +2654,12 @@
         "alternatif": "",
         "proje": "Yeni projeler lisans (PolyForm Shield), `.gitignore` ve README'nin TR/EN lisans bölümüyle açılıyor.",
         "dikkat": "Public depoya bir kez giren gizli bilgi silinse bile geçmişte kalır; anahtarı iptal etmek gerekir.",
+        "ekran": [
+          {
+            "src": "ortak/github-yeni-depo.webp",
+            "alt": "Create a new repository: sahip ve ad, açıklama, görünürlük (Public), README, .gitignore ve lisans seçimleri"
+          }
+        ],
         "akis": [
           "+",
           "New repository",
@@ -1768,7 +2690,7 @@
       ]
     },
     {
-      "id": "kg-github-30",
+      "id": "kg-github-47",
       "tur": "yaz",
       "soru": "Fork, Star, Watch: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Fork başkasının deposunun kendi hesabına kopyası; değişikliği oradan PR ile önerirsin (açık kaynak katkının yolu). Star yer imi ve beğeni. Watch bildirim düzeyi: tüm etkinlik, yalnız katıldıkların, yalnız sürümler. Ne zaman: Bir kütüphanede hata düzeltmek istersen Fork + PR; izlemek istediğin projeye Watch → Releases only.",
@@ -1837,7 +2759,7 @@
       ]
     },
     {
-      "id": "kg-github-31",
+      "id": "kg-github-48",
       "tur": "yaz",
       "soru": "Code düğmesi: clone, zip, Codespaces: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Depoyu bilgisayara almak: HTTPS adresi (`git clone https://...`), SSH adresi (`git@github.com:...`, anahtarla), GitHub Desktop ile aç, ZIP indir (git geçmişi olmadan). Codespaces sekmesi tarayıcıda bulut geliştirme ortamı açar.",
@@ -1879,7 +2801,7 @@
       ]
     },
     {
-      "id": "kg-github-32",
+      "id": "kg-github-49",
       "tur": "yaz",
       "soru": "Dosya geçmişi, blame, kalıcı bağlantı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "History dosyanın değiştiği commit'leri listeler. Blame her satırı en son kimin, hangi commit'le değiştirdiğini gösterir (\"bu satır neden böyle?\" sorusunun cevabı). Satır numarasına tıklayınca `#L36` bağlantısı oluşur; `y` tuşu bağlantıyı commit'e sabitler (dosya değişse de aynı satırı gösterir). Senin projelerinde: Ünite Atölyesi'ndeki \"Kaynak\" bağlantıları bu satır bağlantıları.",
@@ -1898,7 +2820,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Ünite Atölyesi'ndeki \"Kaynak\" bağlantıları bu satır bağlantıları.",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-blame.webp",
+            "alt": "README.md'nin Blame görünümü: solda her satır bloğunu en son değiştiren commit ve tarihi, sağda satırlar; üstte History"
+          }
+        ]
       },
       "unite": "github",
       "bolum": "Depo açmak ve gezinmek",
@@ -1921,7 +2849,7 @@
       ]
     },
     {
-      "id": "kg-github-33",
+      "id": "kg-github-50",
       "tur": "yaz",
       "soru": "Klavye kısayolları ve github.dev: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`t` dosya ara, `.` (nokta) depoyu tarayıcıda VS Code görünümünde açar (github.dev; kurulum yok, kod çalıştırmaz ama düzenleyip commit edebilir), `?` bütün kısayolları gösterir, `/` arama.",
@@ -1962,7 +2890,7 @@
       ]
     },
     {
-      "id": "kg-github-34",
+      "id": "kg-github-51",
       "tur": "yaz",
       "soru": "Kod arama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tüm GitHub'da ya da bir depoda kod arar. Süzgeçler: `repo:ysfdurak/emanet`, `path:docs/`, `language:python`, `\"tam ifade\"`.",
@@ -2004,7 +2932,7 @@
       ]
     },
     {
-      "id": "kg-github-34n",
+      "id": "kg-github-51n",
       "tur": "yaz",
       "soru": "Kod arama: adım adım nasıl yaparsın?",
       "cevap": "```text\nrepo:ysfdurak/ivme-oneri-kaizen canSee\norg:ysfdurak path:.github/workflows cron\n```",
@@ -2029,7 +2957,7 @@
       ]
     },
     {
-      "id": "kg-github-35",
+      "id": "kg-github-52",
       "tur": "yaz",
       "soru": "PR incelemesi: Approve, Request changes, önerilen değişiklik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İnceleyen satıra yorum bırakır, sonunda üç karardan birini verir: Comment (yalnız yorum), Approve (onay), Request changes (değişiklik iste; dal kuralı varsa birleştirme kapanır). \"Suggest changes\" düğmesiyle satırın önerilen hâli yazılır, yazar tek tıkla kabul eder. Ne zaman: Ekipte en az bir kişinin onayı zorunlu tutulabilir (Settings → Rules).",
@@ -2101,7 +3029,7 @@
       ]
     },
     {
-      "id": "kg-github-36",
+      "id": "kg-github-53",
       "tur": "yaz",
       "soru": "Draft PR ve inceleyen atama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Taslak PR \"henüz hazır değil, ama görün\" der; birleştirilemez, hazır olunca \"Ready for review\" denir. Reviewers inceleme ister, Assignees işin sahibini gösterir.",
@@ -2143,7 +3071,7 @@
       ]
     },
     {
-      "id": "kg-github-37",
+      "id": "kg-github-54",
       "tur": "yaz",
       "soru": "Birleştirme çakışması (merge conflict): ne işe yarar, ne zaman kullanılır?",
       "cevap": "İki dal aynı satırı farklı değiştirmişse git hangisinin kalacağını bilemez. Basit çakışma \"Resolve conflicts\" düğmesiyle tarayıcıda çözülür; işaretler (`<<<<<<<`, `=======`, `>>>>>>>`) arasındaki doğru hâl bırakılır. Senin projelerinde: İvme 1.0.3 dalı main 1.1.0'a geçince sürüm satırlarında çakıştı; içerik 1.2.0 olarak birleştirildi.",
@@ -2185,7 +3113,7 @@
       ]
     },
     {
-      "id": "kg-github-37n",
+      "id": "kg-github-54n",
       "tur": "yaz",
       "soru": "Birleştirme çakışması (merge conflict): adım adım nasıl yaparsın?",
       "cevap": "```bash\ngit switch dalim && git fetch origin && git merge origin/main\n# çakışan dosyaları düzenle, işaretleri sil\ngit add . && git commit && git push\n```",
@@ -2210,7 +3138,7 @@
       ]
     },
     {
-      "id": "kg-github-38",
+      "id": "kg-github-55",
       "tur": "yaz",
       "soru": "Issue'yu PR'a bağlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Açıklamaya `Fixes #12` ya da `Closes #12` yazılırsa PR birleşince 12 numaralı issue kendiliğinden kapanır ve ikisi birbirine bağlanır.",
@@ -2251,7 +3179,7 @@
       ]
     },
     {
-      "id": "kg-github-39",
+      "id": "kg-github-56",
       "tur": "yaz",
       "soru": "Issue şablonları, kilometre taşları, kapatma nedeni: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Şablon, hata bildiren kişiye doldurması gereken alanları sorar (adımlar, beklenen, olan). Milestone issue'ları bir sürüme toplar ve ilerleme yüzdesi gösterir. Issue kapatılırken \"completed\" ya da \"not planned\" seçilir.",
@@ -2292,7 +3220,7 @@
       ]
     },
     {
-      "id": "kg-github-40",
+      "id": "kg-github-57",
       "tur": "yaz",
       "soru": "Projects (proje panosu): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Issue ve PR'ları pano (Kanban), tablo ya da zaman çizelgesi görünümünde toplar; özel alanlar (öncelik, tahmini süre) eklenir, issue durumu değişince kart kendiliğinden taşınır.",
@@ -2359,7 +3287,7 @@
       ]
     },
     {
-      "id": "kg-github-40a",
+      "id": "kg-github-57a",
       "tur": "mulakatci",
       "soru": "Projects (proje panosu): başka hangi yollar var, neden bu?",
       "cevap": "Jira, Trello, Pusula: GitHub Projects kodla iç içe işte pratik; kod dışı ekiplerde ayrı araç daha uygun.",
@@ -2383,7 +3311,7 @@
       ]
     },
     {
-      "id": "kg-github-41",
+      "id": "kg-github-58",
       "tur": "yaz",
       "soru": "Wiki ve Discussions: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Wiki depodan ayrı belgeler; Discussions soru-cevap ve fikir forumu (issue gibi iş takibi değil). Senin projelerinde: Belgeler `docs/` klasöründe tutuluyor: kodla aynı PR'da güncelleniyor ve kaynak denetimi onları okuyabiliyor. Wiki bunu yapamazdı.",
@@ -2424,7 +3352,7 @@
       ]
     },
     {
-      "id": "kg-github-42",
+      "id": "kg-github-59",
       "tur": "yaz",
       "soru": "Security policy ve güvenlik bildirimleri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`SECURITY.md` açığı bulanın nasıl haber vereceğini yazar. Private vulnerability reporting açıksa kişi açığı herkese açık issue yerine gizli bildirir. Code scanning (CodeQL) kodda bilinen hata kalıplarını tarar.",
@@ -2465,7 +3393,7 @@
       ]
     },
     {
-      "id": "kg-github-43",
+      "id": "kg-github-60",
       "tur": "yaz",
       "soru": "Insights: Contributors, Commits, Network: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kim ne kadar katkı vermiş, haftalık commit grafiği, dalların ağ görünümü, bağımlılık grafiği.",
@@ -2506,7 +3434,7 @@
       ]
     },
     {
-      "id": "kg-github-44",
+      "id": "kg-github-61",
       "tur": "yaz",
       "soru": "Settings → General: Danger Zone: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Görünürlük değiştirme, depoyu başka hesaba aktarma (Transfer), arşivleme (salt okunur olur, iş akışları durur), silme. Ne zaman: Biten ama saklanacak projede Archive; Delete bütün issue, PR ve geçmişi götürür (kişisel depolar kısa bir süre Settings → Repositories → Deleted repositories altından geri yüklenebilir, ama buna güvenme).",
@@ -2547,7 +3475,7 @@
       ]
     },
     {
-      "id": "kg-github-45",
+      "id": "kg-github-62",
       "tur": "yaz",
       "soru": "Collaborators ve roller: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kişisel depoda davet edilen kişi yazabilir. Kuruluş (Organization) depolarında roller ayrıntılı: Read, Triage, Write, Maintain, Admin.",
@@ -2588,7 +3516,7 @@
       ]
     },
     {
-      "id": "kg-github-46",
+      "id": "kg-github-63",
       "tur": "yaz",
       "soru": "Environments ve Deploy keys: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Environment (ör. production) kendi gizli değerleri ve onay kuralıyla gelir: \"üretime yayından önce şu kişi onaylasın\". Deploy key tek depoya erişen SSH anahtarıdır; sunucunun özel depoyu çekmesi için. Senin projelerinde: Depolar herkese açık olduğu için sunucu anahtarsız `git pull` yapıyor; deploy key gerekmedi.",
@@ -2629,7 +3557,7 @@
       ]
     },
     {
-      "id": "kg-github-47",
+      "id": "kg-github-64",
       "tur": "yaz",
       "soru": "GitHub Apps ve OAuth uygulamaları: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dış hizmetlerin hesabına erişimi. GitHub App seçilen depolara, ince izinlerle kurulur; OAuth uygulaması senin adına davranır. Erişimi buradan kaldırırsın. Senin projelerinde: Cloudflare ve Claude bu yolla bağlı; Cloudflare derlemeleri GitHub App'in yolladığı olaylarla tetikleniyor.",
@@ -2671,7 +3599,7 @@
       ]
     },
     {
-      "id": "kg-github-48",
+      "id": "kg-github-65",
       "tur": "yaz",
       "soru": "Kişisel erişim anahtarı: fine-grained ve classic: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Program ve betiklerin senin adına API kullanması için. Fine-grained: yalnız seçilen depolar ve izinler, son kullanma tarihi zorunlu. Classic: geniş kapsamlı, eski yöntem. Ne zaman: Mümkünse fine-grained, en dar izin, kısa süre; iş bitince sil.",
@@ -2745,7 +3673,7 @@
       ]
     },
     {
-      "id": "kg-github-49",
+      "id": "kg-github-66",
       "tur": "yaz",
       "soru": "Gist, profil README, GitHub Desktop, Copilot: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gist tek dosyalık paylaşım (kod parçası, not). Kullanıcı adınla aynı adlı depodaki README profil sayfanın üstünde görünür. GitHub Desktop komut satırı olmadan commit, dal, PR. Copilot editörde kod öneren yapay zekâ.",
@@ -2787,7 +3715,7 @@
       ]
     },
     {
-      "id": "kg-github-50",
+      "id": "kg-github-67",
       "tur": "yaz",
       "soru": "Sürüm numarası: ANA.ARA.YAMA: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Anlamsal sürümleme: YAMA yalnız düzeltme (1.0.1 → 1.0.2), ARA geriye uyumlu yeni özellik (1.1.0 → 1.2.0), ANA uyumsuz değişiklik (veri ya da kurulum biçimi değişti, 2.0.0). Senin projelerinde: İvme 1.1.0 tek paket, 1.2.0 boş başlangıç ve e-posta ayarı (yeni özellik, veri biçimi aynı).",
@@ -2836,7 +3764,7 @@
       ]
     },
     {
-      "id": "kg-github-51",
+      "id": "kg-github-68",
       "tur": "yaz",
       "soru": "1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot: ne işe yarar, ne zaman kullanılır?",
       "cevap": "GitHub hesabında iki adımlı doğrulama açıldı. Hesap düzeyinde (Settings → Code security) Dependabot alerts ve Dependabot security updates bütün depolar için açıldı: açıklı bir bağımlılık bulununca e-posta gelir ve güncelleme PR'ı kendiliğinden açılır.",
@@ -2877,7 +3805,7 @@
       ]
     },
     {
-      "id": "kg-github-52",
+      "id": "kg-github-69",
       "tur": "yaz",
       "soru": "2. 17 depoya dal koruması: geçici token ve PowerShell betiği: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bütün depoların `main` dalına aynı kural kondu: PR zorunlu, testler yeşil olmadan birleştirme yok, zorla gönderme ve dal silme kapalı, birleşen dal kendiliğinden silinir. 17 depoyu tek tek tıklamak yerine PowerShell betiği (`kur.ps1` ve depo başına kural dosyası) kullanıldı. Betik için yalnız \"Administration: Read and write\" yetkili, 7 günlük ince ayarlı (fine-grained) bir token üretildi; iş bitince token silindi. Dikkat: Bu oturumdaki bağlantı dal korumasını ve depo oluşturmayı API'den yapamıyor (403). Yeni depoyu kullanıcı boş açar; korumayı ya betik ya da web arayüzü kurar.",
@@ -2928,7 +3856,7 @@
       ]
     },
     {
-      "id": "kg-github-53",
+      "id": "kg-github-70",
       "tur": "yaz",
       "soru": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yeni üç depoda kural elle kuruldu ve Claude API ile doğruladı. Dikkat: Kural eklenip Save/Create'e basılmadan sayfadan çıkılırsa kaydedilmez. Telefonda GitHub uygulamasında bu ayarlar yok; tarayıcıda masaüstü sitesi açılır.",
@@ -2970,7 +3898,7 @@
       ]
     },
     {
-      "id": "kg-github-53n",
+      "id": "kg-github-70n",
       "tur": "yaz",
       "soru": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz): adım adım nasıl yaparsın?",
       "cevap": "Branch name pattern `main` → Require a pull request before merging (onay sayısı istenmez: tek kişi) → Require status checks to pass → arama kutusuna `test` yazıp seç → Create. Ardından Settings → General → Pull Requests → Automatically delete head branches.",
@@ -2995,7 +3923,7 @@
       ]
     },
     {
-      "id": "kg-github-54",
+      "id": "kg-github-71",
       "tur": "yaz",
       "soru": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Duruş ve Video İş Etüdü'nün Windows sürümleri önce git etiketi göndererek yayımlanıyordu; bilgisayarda git ile uğraşmamak için iş akışına elle tetikleme eklendi: Actions → Masaüstü (Windows) → Run workflow → `surum` kutusuna `v1.4.1`. İş akışı sürümün `package.json` ile aynı olduğunu denetler, etiketi ve Release'i kendisi oluşturur. ShiftFlow'da ise Release formu doldurulmuş bağlantıyla açılıp yalnız \"Publish release\"e basılır. Dikkat: Bu oturum Release oluşturamıyor ve etiket gönderemiyor; yayın düğmesine kullanıcı basar.",
@@ -3036,7 +3964,7 @@
       ]
     },
     {
-      "id": "kg-github-54n",
+      "id": "kg-github-71n",
       "tur": "yaz",
       "soru": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak: adım adım nasıl yaparsın?",
       "cevap": "```text\nhttps://github.com/ysfdurak/ShiftFlow/releases/new?tag=v3.11.1&target=main&title=ShiftFlow%20v3.11.1\n```",
@@ -3060,7 +3988,7 @@
       ]
     },
     {
-      "id": "kg-github-55",
+      "id": "kg-github-72",
       "tur": "yaz",
       "soru": "5. GitHub Pages'i açmak ve depo bilgileri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kesit Excel'de Pages, bilgisayara bağlıyken Claude tarafından tarayıcıdan açıldı: Settings → Pages → Branch `main`, klasör `/ (root)` → Save. Depolarda About'taki dişliden açıklama ve site adresi yazıldı; boş Wiki ve Projects kapatıldı.",
@@ -3101,7 +4029,7 @@
       ]
     },
     {
-      "id": "kg-github-56",
+      "id": "kg-github-73",
       "tur": "yaz",
       "soru": "6. Dependabot PR'larıyla çalışmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dependabot'un açtığı PR testleri geçerse birleştirildi. Eski tabana dayanan PR'a `@dependabot rebase` yorumu yazılarak güncellendi. Büyük sürüm atlayan bir öneri (Emanet'te yeni Python imajı) CI Docker imajını denemediği için kapatılıp Dependabot yalnız yama sürümlerini önerecek şekilde ayarlandı.",
@@ -3142,7 +4070,7 @@
       ]
     },
     {
-      "id": "kg-github-56n",
+      "id": "kg-github-73n",
       "tur": "yaz",
       "soru": "6. Dependabot PR'larıyla çalışmak: adım adım nasıl yaparsın?",
       "cevap": "```yaml\n# .github/dependabot.yml içinde (örnek biçim)\nignore:\n  - dependency-name: \"python\"\n    update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\n```",

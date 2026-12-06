@@ -112,6 +112,7 @@ Full (strict): iki yol şifreli ve sunucu sertifikası geçerli olmalı; senin a
 
 ### Edge Certificates: Always Use HTTPS, HSTS
 **Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates
+**Ekran:** ortak/cf-edge-sertifika.webp | Edge Certificates: paylaşılan evrensel sertifika ve her Worker özel alan adı için Cloudflare'in kendiliğinden ürettiği "Advanced" sertifikalar (butce, tesvik, kiyas…), her biri yenilenme tarihiyle
 **Ne işe yarar:** Ziyaretçiyle Cloudflare arasındaki sertifikayı Cloudflare kendisi verir ve yeniler. Always Use HTTPS http isteğini https'e çevirir. HSTS tarayıcıya "bu siteye bir daha yalnız HTTPS ile gel" der.
 **Senin projelerinde:** HSTS başlığı ayrıca Caddy'de ve Worker yanıtlarında da gönderiliyor (`GUVENLIK_TEMELI.md` 2 ve 4).
 **Dikkat:** HSTS bir kez açılıp tarayıcılara yayıldıktan sonra kapatmak aylar sürer; HTTPS'siz alt adres kalmamalı.
@@ -137,6 +138,7 @@ Full (strict): iki yol şifreli ve sunucu sertifikası geçerli olmalı; senin a
 
 ### Bot koruması ve Security Events
 **Nerede:** ysfdurak.com → Security → Settings (Bot fight mode); Security → Analytics (engellenen istekler)
+**Ekran:** ortak/cf-guvenlik-ayarlari.webp | Security → Settings: ayarlar tehdit türüne göre gruplu (API abuse, Bot traffic, Client side abuse, DDoS); Cloudflare'in yönetilen kural seti ücretsiz planda da hep açık
 **Ne işe yarar:** Bot Fight Mode bilinen bot desenlerine zorluk sayfası gösterir. Security → Analytics hangi isteğin hangi kural yüzünden engellendiğini listeler; yanlış engeli burada bulursun.
 **Senin projelerinde:** Otomatik testler ve ölçüm betiği bot gibi görünebilir; engel olursa Events'te kural adı görünür.
 **Anahtar:** Bot Fight, Events|olaylar, engellendi
@@ -199,6 +201,7 @@ Uygulama önbelleği: sunucu belleğinde; hesap sonucu; veri değişince geçers
 
 ### Değişkenler ve gizli değerler (Variables and Secrets)
 **Nerede:** Worker → Settings → Variables and Secrets; komut satırında `npx wrangler secret put AD`
+**Ekran:** ortak/cf-worker-ayarlar.webp | ysfdurak-com Worker'ının Settings sekmesi: sağda bölümler (Variables and secrets, Bindings, Observability, Runtime, Builds, Trigger events, General, Danger zone); günlükler (Logs) kapalı
 **Ne işe yarar:** Kodun okuduğu ayarları kod dışında tutar. Değişken herkesin görebileceği ayar, secret ise bir kez yazılıp bir daha gösterilmeyen gizli değer.
 **Senin projelerinde:** İvme kurum kurulumunda `IVME_DEMO=0` ve `npx wrangler secret put IVME_ILK_SIFRE` (en az 12 karakter) gerekiyor; yoksa uygulama açılmıyor. Demo ayarları (`IVME_VITRIN`) `wrangler.jsonc`'de.
 **Dikkat:** Gizli değeri `wrangler.jsonc`'ye yazma; açık depoda herkes görür.
@@ -206,6 +209,7 @@ Uygulama önbelleği: sunucu belleğinde; hesap sonucu; veri değişince geçers
 
 ### Derlemeler, yayınlar ve geri alma (Deployments)
 **Nerede:** Worker → Deployments (ve Builds)
+**Ekran:** ortak/cf-worker-yayinlar.webp | Deployments: etkin sürüm trafiğin %100'ünü alıyor; altta her birleştirmenin derlemesi, durumu (Ready), süresi ve dalı; satırın ⋯ menüsünden eski sürüme dönülür
 **Ne işe yarar:** Her yayının listesi; derleme günlüğü, hangi commit'ten çıktığı ve bir önceki sürüme tek tıkla geri dönme (rollback).
 **Senin projelerinde:** 26 Kasım'da geçersiz derleme anahtarı yüzünden derlemeler düştü; nedeni Builds günlüğünde görünüyordu.
 **Senaryo:** Yeni yayından sonra İvme demosu hata veriyor, düzeltme bir saat sürecek. Ne yaparsın? → Worker → Deployments'tan bir önceki sürüme rollback; düzeltme PR'ı birleşince yeni yayın yine en üste geçer.
@@ -227,6 +231,7 @@ Uygulama önbelleği: sunucu belleğinde; hesap sonucu; veri değişince geçers
 
 ### R2 (nesne depolama)
 **Nerede:** Hesap → Storage & databases → R2 Object Storage → bucket; R2 → Manage API tokens
+**Ekran:** ortak/cf-r2.webp | R2: bu ayki işlem sayıları ve toplam 743 kB depolama, faturalanan kullanım 0 $; hesap kimliği gizlendi
 **Ne işe yarar:** Dosya (nesne) saklama; S3 ile uyumlu. Çıkış (indirme) ücreti yok.
 **Senin projelerinde:** VPS'in gece yedekleri `ysfdurak-yedek` bucket'ına gidiyor; yalnız o bucket'a "Object Read & Write" yetkili token var. Yedekler rclone crypt ile şifreli, 30 gün saklanıyor.
 **Dikkat:** Token'ı bütün hesaba değil tek bucket'a sınırla.
@@ -299,6 +304,7 @@ Global API Key: hesabın her şeyine erişir; sızarsa her şey gider; kullanma
 
 ### DNS Settings: DNSSEC ve CNAME düzleştirme
 **Nerede:** ysfdurak.com → DNS → Settings
+**Ekran:** ortak/cf-dns-ayarlar.webp | DNS → Settings: Cloudflare'in verdiği iki ad sunucusu (alan adı kaydında bunlar yazılı olmalı), altta DNSSEC, çoklu imzalayıcı ve çoklu sağlayıcı ayarları
 **Ne işe yarar:** DNSSEC DNS cevaplarını imzalar; araya giren biri sahte IP veremez (alan adı kayıt firmasına DS kaydı eklenir; alan adı Cloudflare'den alındıysa tek tık). CNAME düzleştirme kök alan adında (`ysfdurak.com`) CNAME kullanmayı mümkün kılar. DNS → Analytics hangi kayda ne kadar sorgu geldiğini gösterir.
 **Dikkat:** Alan adını başka kayıt firmasına taşırken önce DNSSEC kapatılır, yoksa site erişilemez olabilir.
 **Anahtar:** DNSSEC imza, DS kaydı, CNAME düzleştirme, taşımadan önce kapat
@@ -311,6 +317,7 @@ Global API Key: hesabın her şeyine erişir; sızarsa her şey gider; kullanma
 
 ### DMARC Management
 **Nerede:** ysfdurak.com → Email → DMARC Management
+**Ekran:** ortak/cf-dmarc.webp | DMARC Management: DMARC kaydı yok (N/A), SPF "soft fail" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management
 **Ne işe yarar:** Alan adın adına kimlerin e-posta gönderdiğini raporlardan gösterir; sahte gönderimleri (phishing) görmeni ve DMARC politikasını `none` → `quarantine` → `reject` diye sıkılaştırmanı sağlar.
 **Akış:** SPF: hangi sunucular gönderebilir → DKIM: e-posta imzalı mı → DMARC: ikisi tutmazsa ne yapılsın (none, quarantine, reject) ve rapor nereye → DMARC Management raporları okur
 **Anahtar:** SPF, DKIM, DMARC politikası, sahte gönderim
@@ -325,6 +332,7 @@ Global API Key: hesabın her şeyine erişir; sızarsa her şey gider; kullanma
 
 ### Security Overview, Analytics ve Web assets
 **Nerede:** ysfdurak.com → Security → Overview, Analytics, Account Abuse Protection, Web assets
+**Ekran:** ortak/cf-guvenlik-ozet.webp | Security Overview: henüz tarama yapılmamış; öneriler listesinde Bot Fight Mode'u açmak (orta) ve AI Labyrinth (düşük) bekliyor
 **Ne işe yarar:** Overview önerileri ve yanlış ayarları tek yerde toplar ("şu kural açık değil"). Analytics bütün istekleri ve engellenenleri örnek kayıtlarla gösterir; bir kayıttan doğrudan kural oluşturulur. Web assets Cloudflare'in keşfettiği adresleri (API uçları dahil) listeler; hangisinin korunması gerektiğini söylersin.
 **Anahtar:** öneriler, örnek kayıttan kural, uç keşfi
 
@@ -366,13 +374,17 @@ IP Access ve Lists: belli IP, ağ ya da ülke; en basit
 
 ### Traffic ve Network
 **Nerede:** ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); → Network
-**Ne işe yarar:** Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar. Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC.
-**Ne zaman:** Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Health Checks kesinti izlemenin ikinci yolu olabilir.
+**Ekran:** ortak/cf-ag.webp | Network: IPv6 açık, gRPC kapalı, WebSockets açık; altta Pseudo IPv4 ve diğerleri
+**Ekran:** ortak/cf-saglik-kontrolu.webp | Health Checks: ücretsiz planda hak sıfır (Pro gerekir); artık Smart Shield'in parçası
+**Ne işe yarar:** Load Balancing: birden çok sunucu arasında yük dağıtır, sağlıksız olanı devreden çıkarır (ücretli). Health Checks: sunucunu dışarıdan yoklar ve e-posta atar (ücretsiz planda hak yok, Pro gerekir). Waiting Room: çok yoğunlukta ziyaretçiyi sıraya alır (bilet satışı gibi). Argo: daha hızlı ağ yolu (ücretli). Network: HTTP/3, WebSockets (sürekli bağlantı), IPv6, en büyük yükleme boyutu (ücretsiz planda 100 MB), gRPC.
+**Ne zaman:** Tek VPS'te Load Balancing gereksiz; ikinci sunucu eklenince gerekir. Kesinti izleme bizde GitHub Actions'taki sağlık kontrolüyle yapılıyor; Health Checks ücretli planla ikinci yol olabilir.
 **Dikkat:** 100 MB yükleme sınırı büyük dosya kabul eden projelerde (video) Cloudflare'den geçen yüklemeyi keser.
 **Anahtar:** Load Balancing, Health Checks, Waiting Room, 100 MB sınır, WebSockets
 
 ### AI Crawl Control, Agent Readiness, Workers Routes, Hotlink koruması
 **Nerede:** ysfdurak.com → AI Crawl Control; Agent Readiness; Workers Routes; Security → Settings (Hotlink Protection)
+**Ekran:** ortak/cf-ai-tarayici.webp | AI Crawl Control: son 7 günde yapay zekâ tarayıcılarından yaklaşık 5.650 istek; en çok okunan adres pusula.ysfdurak.com/mcp, isteklerin 2.970'i Claude-User'dan
+**Ekran:** ortak/cf-worker-rotalari.webp | Workers Routes: rota yok; projeler Worker'a rota yerine özel alan adıyla (Custom Domain) bağlı
 **Ne işe yarar:** Hotlink Protection (başka sitenin senin görsellerini kendi sayfasında göstermesini engeller). AI Crawl Control: yapay zekâ tarayıcılarının (GPTBot, ClaudeBot vb.) siteni okumasını izler, izin verir ya da engeller; `robots.txt`'i yönetir. Agent Readiness: sitenin yapay zekâ ajanlarına hazırlığı (sayfaları Markdown olarak sunma, WebMCP, deneme alanı). Workers Routes: bir adres kalıbını (`ysfdurak.com/api/*`) bir Worker'a bağlar.
 **Anahtar:** Hotlink Protection, AI tarayıcıları, robots.txt, route kalıbı
 
@@ -427,6 +439,8 @@ Hyperdrive: dış PostgreSQL; var olan veritabanına bağlanmak
 
 ### Domains: alan adı kaydı ve taşıma
 **Nerede:** Hesap → Domains → Overview, Registrations, Transfers
+**Ekran:** ortak/cf-alan-adlari.webp | Domains → Overview: ysfdurak.com etkin, 4 güvenlik önerisi var
+**Ekran:** ortak/cf-kayitlar.webp | Registrations: ysfdurak.com etkin, otomatik yenileme açık, bitiş 10 Kasım 2027; kişi bilgileri (WHOIS) varsayılan gizli
 **Ne işe yarar:** Alan adını maliyet fiyatına (kâr payı eklemeden) satın alma, başka firmadan taşıma, yenileme ve kilit. Kayıtlı kişi bilgileri (WHOIS) gizli tutulur.
 **Senin projelerinde:** ysfdurak.com Cloudflare'de; otomatik yenileme açık olmalı, kart süresi dolarsa alan adı ve bütün projeler düşer.
 **Dikkat:** Taşıma için eski firmada kilit açılır ve yetki kodu alınır; son 60 günde kaydedilen ya da taşınan alan adı tekrar taşınamaz.
@@ -446,6 +460,214 @@ Hyperdrive: dış PostgreSQL; var olan veritabanına bağlanmak
 **Ne işe yarar:** Authentication: iki adımlı doğrulama (uygulama kodu, güvenlik anahtarı) ve kurtarma kodları. Active sessions: açık oturumlar, uzaktan kapatma. Login events: hangi giriş ne zaman nereden. General: dil, saat dilimi, görünüm, klavye kısayolları. API credentials: kişisel anahtarlar (yukarıda).
 **Dikkat:** Cloudflare hesabı ele geçirilirse bütün alan adı ve projeler gider: iki adımlı doğrulama zorunlu, kurtarma kodları parola yöneticisinde.
 **Anahtar:** 2FA, kurtarma kodu, Sessions, hesap = her şey
+
+## Rehber: alan adı menüleri, şunu yaparsan ne olur
+
+### Overview ve hızlı işlemler
+**Nerede:** ysfdurak.com → Overview (sağ sütunda hızlı işlemler, API bölümünde Zone ID)
+**Ne işe yarar:** Alan adının durumu (Active ya da Pending), son 24 saatin trafiği ve en sık kullanılan düğmeler. Pending ise ad sunucuları henüz Cloudflare'e çevrilmemiştir ve hiçbir ayar etkili değildir.
+**Karşılaştırma:** Under Attack Mode aç: herkes birkaç saniyelik tarayıcı denetiminden geçer; API, MCP, izleme betikleri bozulur; saldırı bitince kapat
+Development Mode aç: 3 saat önbellek devre dışı; değişiklik hemen görünür, sunucuya yük artar; kendiliğinden kapanır
+Pause Cloudflare: proxy durur, trafik doğrudan sunucuya gider; bizim sunucu yalnız Cloudflare'i kabul ettiği için siteler açılmaz
+Remove site: alan adı hesaptan çıkar; DNS kayıtları silinir, bütün siteler düşer
+**Dikkat:** "Pause" ve "Remove" düğmeleri en tehlikeli iki düğmedir; bizim kurulumda ikisi de bütün projeleri kapatır.
+**Anahtar:** Active Pending, Under Attack geçici, Development Mode 3 saat, Pause ve Remove tehlikeli
+
+### AI Crawl Control ve Agent Readiness
+**Nerede:** ysfdurak.com → AI Crawl Control (Overview, Metrics, Security, Optimization, Preferences); Agent Readiness (Overview, AI Playground, Markdown for Agents, WebMCP)
+**Ne işe yarar:** Yapay zekâ şirketlerinin tarayıcılarını (GPTBot, ClaudeBot, Claude-User, Applebot vb.) görür ve her biri için izin ver, engelle ya da ücret iste (Pay per crawl) kararı verdirir. Agent Readiness sitenin ajanlara hazırlığını ölçer: sayfayı Markdown olarak sunma (Pro), WebMCP, deneme alanı.
+**Karşılaştırma:** Bir tarayıcıyı engelle: o şirketin modeli siteni okuyamaz; içerik korunur ama yapay zekâ aramalarında görünürlük azalır
+Bot Preference Sync aç: robots.txt'in başına Cloudflare'deki kararlar eklenir
+İzin ver (varsayılan): içerik okunur; trafik ve sunucu yükü artar
+**Senin projelerinde:** Son 7 günde yaklaşık 5.650 yapay zekâ isteği geldi; en çok okunan adres `pusula.ysfdurak.com/mcp`, isteklerin yarısından fazlası Claude-User (kullanıcının Claude üzerinden bağlandığı MCP trafiği). Bu trafiği engellemek Pusula'nın Claude bağlantısını keser.
+**Senaryo:** Claude'daki Pusula bağlayıcısı birden "bağlanamıyor" diyor, site tarayıcıda açılıyor. Nereye bakarsın? → AI Crawl Control → Claude-User engellenmiş mi; Security → Analytics'te `/mcp` isteklerine ne olmuş (Block, Challenge); bot kuralları ve Bot fight mode MCP istemcisini de bot sanabilir.
+**Anahtar:** yapay zekâ tarayıcıları, izin engel ücret, Claude-User MCP, robots.txt
+
+### Analytics ve Observability (alan adı)
+**Nerede:** ysfdurak.com → Analytics; Observability → Logs, Traces, Logpush, Dashboards
+**Ne işe yarar:** Analytics: ziyaretçi, istek, önbellek oranı, ülke, durum kodu. Observability: istek kayıtları (planına göre sınırlı), Logpush ile kayıtları R2 ya da başka depoya sürekli aktarma.
+**Senaryo:** "Site bugün yavaş" şikâyeti geldi. Hangi sırayla bakarsın? → Analytics'te istek sayısı ani artmış mı (saldırı ya da tarayıcı) → durum kodlarında 5xx var mı (sunucu) → önbellek oranı düşmüş mü (bir kural önbelleği kapatmış) → sonra sunucuda `docker stats`.
+**Anahtar:** istek ve durum kodu, önbellek oranı, Logpush, sıra: trafik → hata → önbellek → sunucu
+
+### DNS Records: kayıt ekleme, silme, bulut
+**Nerede:** ysfdurak.com → DNS → Records
+**Ne işe yarar:** Her alt alan adının nereye gideceği. Değişiklik saniyeler içinde Cloudflare'de etkili olur; dünyadaki önbelleklerden silinmesi TTL kadar (Auto = 5 dk) sürebilir.
+**Karşılaştırma:** VPS projesinin A kaydını sil: o site 1016 hatası verir; sunucudaki uygulama çalışmaya devam eder
+Turuncu bulutu griye çevir: sunucu IP'si görünür; bizim güvenlik duvarı yalnız Cloudflare'i kabul ettiği için site zaman aşımına düşer
+Worker'ın özel alan adı kaydını elle sil: Worker'ın Domains sekmesindeki bağlantı kopar; geri eklemek için Worker → Domains
+MX ya da TXT (SPF, DKIM) kaydını sil: e-posta gelmez ya da gönderilen posta spam'e düşer
+**Dikkat:** Kayıt silmeden önce Export ile yedek al (BIND dosyası); yanlış silinen kayıt Import ile geri gelir.
+**Anahtar:** kayıt etkisi saniyeler, TTL, griye çevirme, Export yedek
+
+### DNS Settings: ad sunucuları ve DNSSEC
+**Nerede:** ysfdurak.com → DNS → Settings
+**Ne işe yarar:** Cloudflare'in verdiği iki ad sunucusu, DNSSEC, çoklu sağlayıcı. Alan adı Cloudflare'de kayıtlı olduğu için ad sunucuları zaten doğru ve DNSSEC tek tıkla açılabilir.
+**Karşılaştırma:** DNSSEC aç: DNS cevapları imzalanır, sahte cevap verilemez; taşıma öncesi kapatılması gerekir
+DNSSEC kapat: imza kalkar; ad sunucusu değişiminde zorunlu adım
+Ad sunucularını değiştir (kayıt firmasında): bütün DNS başka yere geçer; Cloudflare ayarları devre dışı kalır
+**Anahtar:** iki ad sunucusu, DNSSEC aç kapat, taşıma sırası
+
+### Email: Routing, Sending, DMARC, Email Security
+**Nerede:** ysfdurak.com → Email → Email Sending, Email Routing, DMARC Management, Email Security
+**Ne işe yarar:** Routing gelen postayı yönlendirir; Sending Worker'dan posta gönderir; DMARC kimin senin adına posta gönderdiğini raporlar; Email Security kurum posta kutularını oltalamaya karşı tarar (Zero Trust ürünü).
+**Senin projelerinde:** DMARC kaydı yok, SPF "soft fail" (`~all`), DKIM var. Bu durumda başkası `@ysfdurak.com` adına sahte posta gönderebilir ve bazı alıcılar senin gerçek postanı da şüpheli sayabilir.
+**Nasıl:** DNS → Add record → TXT, ad `_dmarc`, değer ilk adım olarak yalnız izleme:
+```text
+v=DMARC1; p=none; rua=mailto:RAPOR_ADRESI
+```
+Raporlar birkaç hafta temizse `p=quarantine`, sonra `p=reject`.
+**Senaryo:** Sitenin iletişim formundan giden posta alıcıda spam'e düşüyor. Nereye bakarsın? → Email → DMARC Management'ta SPF, DKIM, DMARC durumu; gönderen servis SPF kaydında var mı; DKIM imzası tutuyor mu; DMARC yoksa ekle.
+**Anahtar:** SPF soft fail, DKIM, DMARC p=none ilk adım, spam
+
+### SSL/TLS: mod, kenar sertifikaları, köken sertifikası
+**Nerede:** ysfdurak.com → SSL/TLS → Overview, Edge Certificates, Client Certificates, Origin Server, Custom Hostnames
+**Ne işe yarar:** Overview şifreleme modunu seçer. Edge Certificates ziyaretçinin gördüğü sertifikalar ve ayarlar (Always Use HTTPS, HSTS, en düşük TLS sürümü, otomatik HTTPS yeniden yazma). Origin Server, Cloudflare'in yalnız kendisinin güvendiği 15 yıllık köken sertifikasını üretir (bizde Caddy Let's Encrypt kullandığı için gerekmiyor).
+**Karşılaştırma:** Modu Flexible yap: Cloudflare sunucuya HTTP ile gider; Caddy HTTPS'e yönlendirir; ERR_TOO_MANY_REDIRECTS döngüsü
+Modu Full yap: sertifika doğrulanmaz; çalışır ama araya girmeye açık
+Full (strict) (bizimki): sertifika geçerli olmalı; Caddy sertifika alamazsa 526
+HSTS aç: tarayıcı aylarca yalnız HTTPS dener; geri almak zordur, tüm alt alan adları HTTPS'e hazır değilse açma
+**Senin projelerinde:** Her Worker özel alan adı için Cloudflare kendiliğinden bir "Advanced" kenar sertifikası üretiyor ve yeniliyor; elle bir şey yapılmıyor.
+**Anahtar:** Flexible döngü, Full strict, HSTS geri alınmaz, otomatik kenar sertifikası
+
+### Security: Overview, Analytics, Web assets, Account Abuse Protection
+**Nerede:** ysfdurak.com → Security → Overview, Analytics, Account Abuse Protection, Web assets
+**Ne işe yarar:** Overview öneri listesi ve isteğe bağlı güvenlik taraması (Scan now). Analytics her isteğin hangi kuraldan geçtiğini ve ne olduğunu gösterir: asıl hata ayıklama ekranı. Account Abuse Protection giriş ve kayıt sayfalarında sızdırılmış parola ve hesap ele geçirme denemelerini algılar. Web assets keşfedilen uçları (API) listeler.
+**Senin projelerinde:** Öneri listesinde Bot Fight Mode'u açmak ve AI Labyrinth bekliyor; ikisi de kapalı. Bot Fight Mode MCP ve izleme isteklerini engelleyebileceği için bilinçli olarak açılmadı.
+**Senaryo:** Bir kullanıcı "403, erişim engellendi" ekran görüntüsü gönderdi, Ray ID yazıyor. Ne yaparsın? → Security → Analytics → süzgece Ray ID'yi yaz → hangi kural (custom, managed, bot, rate limit) ve hangi eylem → kural yanlışsa kuralı daralt ya da o yol için atlama (skip) kuralı ekle.
+**Anahtar:** Scan now, Analytics Ray ID, hangi kural, atlama kuralı
+
+### Security rules ve Settings: kural, hız sınırı, bot
+**Nerede:** ysfdurak.com → Security → Security rules; Security → Settings
+**Ne işe yarar:** Security rules: özel kurallar (5 hak), hız sınırı (1 hak), yönetilen kurallar (ücretli). Settings: Bot fight mode, tarayıcı bütünlük denetimi, Challenge passage süresi, e-posta gizleme, hotlink koruması, Cloudflare'in her planda açık yönetilen kural seti.
+**Karşılaştırma:** Ülke engelle (custom rule): o ülkeden herkes 1020 alır; yurt dışındaki işe alımcı da
+Hız sınırı koy (/giris için dakikada 10): aşan IP 429 ya da 1015 alır; uygulamanın kendi sınırına ek kapı
+Bot fight mode aç: otomatik istemciler meydan okuma alır; GitHub Actions sağlık kontrolü ve MCP istemcileri bozulabilir
+Kuralın eylemini Log yap (ücretli) ya da önce dar yolla dene: engellemeden ne yakalayacağını gör
+**Anahtar:** 1020 engel, 429 1015 hız, bot fight yan etkisi, önce dar dene
+
+### Speed: Observatory, RUM, ayarlar, Smart Shield
+**Nerede:** ysfdurak.com → Speed → Observatory, Origin Analytics, Real user monitoring, Synthetic monitoring, Settings, Smart Shield
+**Ne işe yarar:** Observatory Lighthouse testi ve öneriler; RUM gerçek ziyaretçilerin süreleri; Origin Analytics köken sunucunun cevap süreleri; Smart Shield kökeni koruma paketi (bağlantı havuzu, sağlık kontrolü). Settings sıkıştırma ve protokol iyileştirmeleri.
+**Karşılaştırma:** Rocket Loader aç: betikler ertelenir; sıkı CSP'li sayfalarda (bizim projeler) betikler bozulabilir
+Early Hints aç: tarayıcı kaynakları erken ister; zararsız, küçük kazanç
+Bir iyileştirme sonrası sayfa bozuldu: önce o ayarı kapat, sonra Development Mode ile önbelleği atla
+**Anahtar:** Observatory, RUM, Rocket Loader ve CSP, Smart Shield
+
+### Caching: Overview, Configuration, Cache Rules, Tiered Cache, Cache Reserve
+**Nerede:** ysfdurak.com → Caching → Overview, Configuration, Cache Rules, Tiered Cache, Cache Reserve
+**Ne işe yarar:** Configuration: temizleme (Purge), bayatlatma (Invalidate), önbellek düzeyi, tarayıcı önbellek süresi, Always Online. Cache Rules: hangi adres ne kadar saklanır. Tiered Cache: veri merkezleri önce birbirine sorar. Cache Analytics ücretli planlarda.
+**Karşılaştırma:** Purge Everything: bütün önbellek silinir; birkaç dakika sunucuya yük artar
+Custom Purge (adres ya da önek): yalnız değişen dosya; tercih edilen yol
+"Cache Everything" kuralı: HTML de saklanır; giriş gerektiren sayfalarda başkasının sayfası görünebilir, kişisel sayfalarda kullanma
+**Senaryo:** Yeni sürüm yayına çıktı ama bazı kullanıcılar eski sayfayı görüyor. Nereye bakarsın? → Cevap başlığında `cf-cache-status: HIT` mı → hangi Cache Rule saklıyor → değişen dosyalar için Custom Purge; kalıcı çözüm dosya adına sürüm eklemek (`app.3f2a.js`) ve HTML'i kısa saklamak.
+**Anahtar:** Purge, cf-cache-status, Cache Everything riski, sürümlü dosya adı
+
+### Rules: yönlendirme, dönüştürme, yapılandırma, köken, sıkıştırma
+**Nerede:** ysfdurak.com → Rules → Overview, Redirect Rules, Rule simulator, Snippets, Cloud Connector, Page Rules, Settings
+**Ne işe yarar:** Bütün kural türleri tek listede sırayla çalışır; aynı şeyi değiştiren iki kuraldan sonuncusu kazanır. Rule simulator bir isteğin hangi kurallardan geçeceğini önceden gösterir.
+**Karşılaştırma:** Redirect rule yanlış hedefle: sonsuz yönlendirme ya da 404; önce simülatörde dene
+Configuration rule: belli adreste bir ayarı kapatır; bizde Pusula'da e-posta gizleme ve otomatik HTTPS yeniden yazma kapalı (ETag için)
+Origin rule: isteği başka porta ya da sunucuya yollar; yanlışsa 52x hataları
+Page Rules: eski yöntem, yeni kural türlerine taşınması öneriliyor; ikisi çakışırsa yeni kurallar önce çalışır
+**Senin projelerinde:** Etkin iki kural: www'den ana adrese 301 yönlendirmesi ve Pusula'nın yapılandırma kuralı.
+**Anahtar:** sıra önemli, simülatör, Configuration rule, Page Rules eski
+
+### Workers Routes, Error Pages, Network, Traffic, Web3
+**Nerede:** ysfdurak.com → Workers Routes; Error Pages; Network; Traffic; Web3
+**Ne işe yarar:** Workers Routes adres kalıbını Worker'a bağlar (bizde boş; özel alan adı kullanılıyor). Error Pages Cloudflare'in 5xx ve engel sayfalarını kendi tasarımınla değiştirir. Network: IPv6, WebSockets, gRPC, en büyük yükleme. Traffic: Argo, yük dengeleme, sağlık kontrolü (Pro), bekleme odası. Web3: IPFS ve Ethereum geçitleri.
+**Karşılaştırma:** WebSockets kapat: canlı bağlantı kullanan sayfalar (SSE değil, WebSocket) kopar; bizde açık
+IPv6 açık bırakılır: IPv6 ziyaretçi Cloudflare'e IPv6 ile gelir, Cloudflare sunucuna IPv4 ile gider; kapatmanın faydası yok
+100 MB'tan büyük yükleme: ücretsiz planda Cloudflare 413 döner; büyük dosyayı parçala ya da doğrudan R2'ye yükle
+**Anahtar:** Routes boş, Error Pages, WebSockets açık, 100 MB 413
+
+## Rehber: hesap menüleri, şunu yaparsan ne olur
+
+### Domains: kayıt, yenileme, taşıma
+**Nerede:** Hesap → Domains → Overview, Registrations, Transfers
+**Ne işe yarar:** Hesaptaki alan adları ve güvenlik önerileri; Cloudflare'den alınan alan adlarının yenilemesi, kişi bilgileri, kilit; başka firmadan taşıma.
+**Senin projelerinde:** ysfdurak.com etkin, otomatik yenileme açık, bitiş 10 Kasım 2027.
+**Karşılaştırma:** Otomatik yenilemeyi kapat: süre bitince alan adı askıya alınır, bütün projeler düşer, kısa bir kurtarma süresi sonra başkası alabilir
+Kayıtlı kart geçersiz: yenileme başarısız olur; Cloudflare e-posta atar, Billing'den kartı güncelle
+Alan adını başka firmaya taşı: önce DNSSEC kapat, kilidi aç, yetki kodunu al
+**Anahtar:** otomatik yenileme açık, 10 Kasım 2027, kart, taşıma sırası
+
+### Compute: Worker sekmeleri ve ayarları
+**Nerede:** Hesap → Compute → Workers & Pages → bir Worker → Overview, Metrics, Deployments, Observability, Issues, Domains, Access, Settings
+**Ne işe yarar:** Metrics istek, hata ve işlemci süresi. Deployments sürümler ve geri dönüş. Domains özel alan adları ve workers.dev adresi. Access Worker'ın önüne giriş kapısı. Settings: değişkenler ve gizli değerler, bağlamalar (D1, R2, KV), günlükler, çalışma zamanı (uyumluluk tarihi), derleme (Git bağlantısı, dal kontrolü, derleme ve yayın komutları), tetikleyiciler (cron, kuyruk, e-posta), silme.
+**Karşılaştırma:** Deployments'ta eski sürüme dön (Rollback): saniyeler içinde eski kod yayında; D1'deki veri değişikliği geri gelmez
+Settings → Builds → Disconnect: GitHub gönderimleri artık yayın yapmaz ("Manually deployed")
+Observability → Logs aç: hata ayıklarken gerekli; ücretsiz planda günlük kayıt hakkı sınırlı
+Workers.dev adresini kapat: yalnız özel alan adından erişilir; önizleme adresleri etkilenebilir
+**Senin projelerinde:** ysfdurak-com Worker'ında günlükler kapalı, bağlama yok, derleme ysfdurak/ysfdurak.com deposuna bağlı. Her birleştirme Deployments'ta yeni bir sürüm olarak görünüyor.
+**Anahtar:** Rollback, Disconnect, Logs, Bindings, uyumluluk tarihi
+
+### AI, Storage & databases, Images & Stream, Realtime
+**Nerede:** Hesap → AI; Storage & databases; Images & Stream; Realtime
+**Ne işe yarar:** Ürünlerin listesi ve kullanımı (her birinin ayrıntısı yukarıdaki maddelerde). Burada asıl bakılacak şey kullanım ve sınır: D1'de veritabanı sayısı (10), okunan ve yazılan satır; R2'de işlem sayısı ve depolama; Workers'ta günlük 100.000 istek.
+**Karşılaştırma:** Ücretsiz sınır aşılırsa (Workers): o gün için istekler hata alır; ücretli plan ya da ertesi gün
+D1 veritabanını sil: geri dönüş yoktur (Time Travel süresi dışında); önce dışa aktar
+R2 kovasını sil: içindeki bütün dosyalar gider; yedekler orada duruyorsa yedek de gider
+Budget Alert ekle: kullanım belirli tutarı geçince e-posta; ücretli plana geçtiysen ilk iş
+**Anahtar:** kullanım ve sınır, silme geri dönmez, Budget Alert
+
+### Application security, Zero Trust, Networking, Threats & defense
+**Nerede:** Hesap → Application security; Zero Trust; Networking; Threats & defense
+**Ne işe yarar:** Hesap düzeyinde güvenlik: Security insights bütün alan adlarını tarar; Turnstile insan doğrulaması; Zero Trust çalışan erişimi (Access, Gateway, cihazlar); Networking tüneller ve kurum ağları; Threats & defense tehdit istihbaratı ve bir IP ya da alan adını sorgulama (Investigate).
+**Senaryo:** Sunucu kayıtlarında aynı IP'den binlerce giriş denemesi görüyorsun. Cloudflare'de ne yaparsın? → Threats & defense → Investigate ile IP'yi sorgula → kötü amaçlıysa alan adı → Security rules → o IP'yi engelleyen özel kural ya da giriş adresine hız sınırı.
+**Anahtar:** Security insights, Investigate, Tunnel, Zero Trust
+
+### Settings: üyeler, anahtarlar, uyarılar, denetim kaydı
+**Nerede:** Sol alt Settings → User settings ve Account settings
+**Ne işe yarar:** Hesabın anahtarları, üyeleri, uyarıları ve denetim kaydı; buradaki bir değişiklik bütün projeleri etkileyebilir.
+**Karşılaştırma:** API anahtarını sil: o anahtarı kullanan iş anında durur (bizde Caddy'nin sertifika yenilemesi ve Workers derlemeleri)
+Üye ekle: rol neyse onu yapabilir; en dar rolü ver
+Alerts kur: SSL süresi, DDoS, kullanım, Worker hata oranı için e-posta; bir sorunu kullanıcıdan önce öğrenirsin
+2FA kapat: hesap yalnız parolaya kalır; hiçbir zaman kapatma
+**Dikkat:** API anahtarını silmeden önce nerede kullanıldığını bul (sunucuda `sunucu/altyapi/.env`, Worker derleme anahtarı); yoksa sertifika yenilemesi 60-90 gün sonra sessizce bozulur.
+**Anahtar:** anahtar silme etkisi, Alerts, en dar rol, 2FA
+
+## Hata rehberi: belirtiden menüye
+
+### 52x: Cloudflare sunucuya ulaşamıyor
+**Ne işe yarar:** 52x kodları sorunun Cloudflare ile köken (VPS) arasında olduğunu söyler; Cloudflare çalışıyor, arka taraf sorunlu.
+**Karşılaştırma:** 521 bağlantı reddedildi: Caddy ya da Docker kapalı; `sudo docker ps`
+522 zaman aşımı: sunucu kapalı, donmuş ya da güvenlik duvarı Cloudflare IP'lerini atıyor; `cloudflare-kaynak.sh --durum`
+524 100 sn'de cevap yok: uygulama takıldı ya da uzun bir işlem; uygulama günlüğü, uzun işi arka plana al
+525 / 526 SSL: sunucuda o alan adının sertifikası yok ya da geçersiz; Caddy günlüğünde `acme`, DNS token'ı geçerli mi
+**Senaryo:** Bütün VPS projeleri aynı anda 522 veriyor, Cloudflare'deki statik site açılıyor. İlk ne yaparsın? → `ssh ysf` çalışıyor mu (çalışmıyorsa sunucu kapalı, Contabo paneli) → çalışıyorsa güvenlik duvarı: Cloudflare IP listesi değişmiş olabilir, `cloudflare-kaynak.sh` yeniden çalıştırılır.
+**Anahtar:** 521 kapalı, 522 zaman aşımı, 524 yavaş, 525 526 sertifika
+
+### 1xxx: DNS, kural ve Worker hataları
+**Karşılaştırma:** 1016 Origin DNS error: kaydın hedefi çözülemiyor; DNS → Records'ta kayıt silinmiş ya da yanlış
+1020 Access denied: bir güvenlik kuralı engelledi; Security → Analytics'te Ray ID ile kural
+1101 Worker threw exception: Worker kodu hata verdi; Worker → Observability (Logs açık olmalı) ya da `npx wrangler tail`
+1102 / 1015: Worker kaynak sınırını aştı ya da hız sınırına takıldı; işlemci süresi ve kural
+**Ne işe yarar:** 1xxx kodları Cloudflare'in kendi katmanında (DNS, kural, Worker) olan sorunları söyler; sunucuya hiç gidilmemiştir.
+**Anahtar:** 1016 DNS, 1020 kural, 1101 Worker hatası, Ray ID
+
+### Tarayıcı hataları: yönlendirme döngüsü, sertifika, eski sayfa
+**Karşılaştırma:** ERR_TOO_MANY_REDIRECTS: SSL modu Flexible ve sunucu HTTPS'e yönlendiriyor; modu Full (strict) yap
+NET::ERR_CERT_COMMON_NAME_INVALID: alt alan adı için kenar sertifikası yok (çok düzeyli alt alan adı ya da kayıt gri bulut); Edge Certificates
+Eski sayfa görünüyor: önbellek (cf-cache-status: HIT); Custom Purge ya da Development Mode
+DNS_PROBE_FINISHED_NXDOMAIN: kayıt yok ya da alan adı süresi dolmuş; DNS Records ve Domains → Registrations
+**Ne işe yarar:** Tarayıcının hata kodu hangi menüye bakılacağını söyler.
+**Anahtar:** Flexible döngü, sertifika adı, cf-cache-status, NXDOMAIN
+
+### Derleme ve yayın hataları (Workers Builds)
+**Karşılaştırma:** GitHub'a gönderdim, yayına çıkmadı: Worker "Manually deployed"; Settings → Builds → Git repository bağla
+Derleme "name mismatch" ile düştü: panodaki Worker adı ile `wrangler.jsonc` içindeki `name` farklı
+main yeşil, dallar kırmızı: önizleme ayarı (`previews`) ya da önizleme için D1/R2 yok; gerekmiyorsa Branch control'den dal derlemelerini kapat
+Derleme geçti, site hata veriyor: Deployments'ta önceki sürüme Rollback, sonra günlükten nedeni bul
+**Ne işe yarar:** Derleme sorununun yeri: Worker → Deployments ve Builds; derleme kaydının son 50 satırı.
+**Anahtar:** Manually deployed, name mismatch, previews, Rollback
+
+### E-posta ve alan adı sorunları
+**Karşılaştırma:** iletisim@ adresine posta gelmiyor: Email Routing etkin mi, MX kayıtları duruyor mu, hedef adres doğrulanmış mı
+Giden posta spam'e düşüyor: SPF, DKIM, DMARC (DMARC Management)
+Alan adı süresi dolmak üzere e-postası: Domains → Registrations, otomatik yenileme ve kart
+Google Search Console doğrulaması kayboldu: DNS'te Google TXT kaydı silinmiş
+**Ne işe yarar:** E-posta ve alan adı sorunları siteyi değil iletişimi bozar; sessiz kalır, bu yüzden Alerts ve DMARC raporları önemlidir.
+**Anahtar:** Email Routing MX, SPF DKIM DMARC, otomatik yenileme, doğrulama TXT
 
 ## Bizim yaptıklarımız: Cloudflare'de adım adım
 
