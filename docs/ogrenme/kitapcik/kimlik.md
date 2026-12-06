@@ -115,3 +115,12 @@ CREATE TABLE denetim (
 ```
 **Dikkat:** Denetim kaydına parola, belirteç ya da gereksiz kişisel veri yazılmaz; saklama süresi belirlenir.
 **Anahtar:** kim ne zaman ne, yalnız ekleme, kurum ister, saklama süresi
+
+## Bizim yaptıklarımız: Pusula'ya Google ile giriş
+
+### Google Cloud'da OAuth istemcisi açmak
+**Nerede:** console.cloud.google.com → yeni proje (Pusula) → API'ler ve Hizmetler / Google Auth Platform
+**Ne işe yarar:** Pusula'da parola saklamamak için giriş Google hesabıyla yapıldı. Google'a "bu uygulama kullanıcı adına kimlik soracak" diye tanıtmak için bir OAuth istemcisi açıldı.
+**Akış:** OAuth izin ekranı: kullanıcı türü Harici, uygulama adı, destek e-postası → kapsamlar: openid, email, profile (temel kapsamlar, Google incelemesi gerekmez) → Kitle: "Test" durumunda yalnız eklenen test kullanıcıları girer, herkes için "Uygulamayı yayınla" → Kimlik bilgileri → OAuth istemci kimliği → Web uygulaması → yetkili yönlendirme adresi https://pusula.ysfdurak.com/auth/callback → istemci kimliği ve gizli anahtar sunucudaki .env'e
+**Dikkat:** Yönlendirme adresi bir karakter bile farklıysa Google `redirect_uri_mismatch` hatası verir. İstemci gizli anahtarı parola gibidir: depoya ve sohbete girmez. Pusula'ya eklenmemiş bir Google hesabı giriş yapsa da içeri alınmaz: kimlik Google'da, yetki Pusula'da.
+**Anahtar:** OAuth istemcisi, temel kapsamlar, Test ve Yayınla, yönlendirme adresi birebir, kimlik Google yetki uygulama

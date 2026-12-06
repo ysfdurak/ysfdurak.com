@@ -32,6 +32,8 @@ GRUPLAR = {
     "kitapcik-proje-measure-sieve.json": ("Measure Sieve proje dosyası", "pm", ["projeler/measure-sieve"]),
 }
 ORTAK_EN_AZ = 14
+# Konuşmalarda üzerinde işlem yaptığımız araçlar: işlem kaydı bölümü zorunlu.
+ISLEM_KAYDI = {"vps", "cloudflare", "github", "powershell-windows", "yapay-zeka", "kimlik", "mcp"}
 ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl": "nasil", "Alternatifler": "alternatif",
         "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar",
         # hata defteri alanları
@@ -95,6 +97,8 @@ def banka(dosya, ad, onek, kitapciklar):
             madde = sum(len(b_["konular"]) for b_ in bolumler)
             if not bolumler or not bolumler[0]["ad"].startswith("Sıfırdan"):
                 raise SystemExit(f"{kad}: ortak kitapçık '## Sıfırdan: …' bölümüyle başlamalı (A'dan Z'ye konu anlatımı)")
+            if kad in ISLEM_KAYDI and not any(b_["ad"].startswith("Bizim yaptıklarımız") for b_ in bolumler):
+                raise SystemExit(f"{kad}: '## Bizim yaptıklarımız: …' bölümü yok; konuşmalarda yapılan işlemleri yaz")
             if madde < ORTAK_EN_AZ:
                 raise SystemExit(f"{kad}: ortak kitapçıkta {madde} madde var, en az {ORTAK_EN_AZ} olmalı; konuyu genişlet")
         kisa = re.sub(r" (kitapçığı|el kitabı)$", "", baslik)

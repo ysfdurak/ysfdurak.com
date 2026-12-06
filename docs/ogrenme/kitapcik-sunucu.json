@@ -2081,6 +2081,411 @@
       ]
     },
     {
+      "id": "ks-vps-28",
+      "tur": "yaz",
+      "soru": "1. Sunucuyu seçmek ve ölçerek karar vermek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucu Contabo Cloud VPS 6 (6 vCPU, 12 GB RAM, 200 GB SSD, Ubuntu). Büyütme ya da uzun sözleşme önerilmeden önce ölçüldü: `free -h`, `docker stats`, `top`, `uptime` çıktıları RAM'in yaklaşık %15'inin, diskin %8'inin, işlemcinin %1'inin kullanıldığını gösterdi; büyütmeye gerek olmadığına karar verildi. Contabo desteğine sorularak 12 ayın peşin yenilenmesiyle (108 €) fiyatın Aralık 2027'ye kadar sabitlenebildiği, ileride bir üst pakete IP ve veri kaybı olmadan geçilebildiği öğrenildi. Yeni sunucuya taşınmak yılda yaklaşık 16 € kazandıracaktı; taşıma riskine değmedi.",
+      "ozet": {
+        "konu": "1. Sunucuyu seçmek ve ölçerek karar vermek",
+        "arka": "**Ne işe yarar:** Sunucu Contabo Cloud VPS 6 (6 vCPU, 12 GB RAM, 200 GB SSD, Ubuntu). Büyütme ya da uzun sözleşme önerilmeden önce ölçüldü: `free -h`, `docker stats`, `top`, `uptime` çıktıları RAM'in yaklaşık %15'inin, diskin %8'inin, işlemcinin %1'inin kullanıldığını gösterdi; büyütmeye gerek olmadığına karar verildi. Contabo desteğine sorularak 12 ayın peşin yenilenmesiyle (108 €) fiyatın Aralık 2027'ye kadar sabitlenebildiği, ileride bir üst pakete IP ve veri kaybı olmadan geçilebildiği öğrenildi. Yeni sunucuya taşınmak yılda yaklaşık 16 € kazandıracaktı; taşıma riskine değmedi.",
+        "nerede": "",
+        "ne": "Sunucu Contabo Cloud VPS 6 (6 vCPU, 12 GB RAM, 200 GB SSD, Ubuntu). Büyütme ya da uzun sözleşme önerilmeden önce ölçüldü: `free -h`, `docker stats`, `top`, `uptime` çıktıları RAM'in yaklaşık %15'inin, diskin %8'inin, işlemcinin %1'inin kullanıldığını gösterdi; büyütmeye gerek olmadığına karar verildi. Contabo desteğine sorularak 12 ayın peşin yenilenmesiyle (108 €) fiyatın Aralık 2027'ye kadar sabitlenebildiği, ileride bir üst pakete IP ve veri kaybı olmadan geçilebildiği öğrenildi. Yeni sunucuya taşınmak yılda yaklaşık 16 € kazandıracaktı; taşıma riskine değmedi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "RAM kullanımı",
+            "%15"
+          ],
+          [
+            "Disk",
+            "%8"
+          ],
+          [
+            "İşlemci",
+            "%1"
+          ],
+          [
+            "Peşin 12 ay",
+            "108 €"
+          ]
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "önce ölç sonra büyüt",
+        "peşin yenileme",
+        "taşıma riski"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Sunucu Contabo Cloud VPS 6 (6 vCPU, 12…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 1. Sunucuyu seçmek ve ölçerek karar vermek"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-29",
+      "tur": "yaz",
+      "soru": "2. Kurulum betikleri sırayla: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucuda elle ayar yapılmadı; her adım depoda bir betik oldu, böylece sunucu bozulursa aynı sırayla yeniden kurulur. Senin projelerinde: Bütün betikler `ysfdurak.com` deposunun `sunucu/` klasöründe, sunucuda `~/ysfdurak.com` olarak klonlu.",
+      "ozet": {
+        "konu": "2. Kurulum betikleri sırayla",
+        "arka": "**Ne işe yarar:** Sunucuda elle ayar yapılmadı; her adım depoda bir betik oldu, böylece sunucu bozulursa aynı sırayla yeniden kurulur.\n\n**Senin projelerinde:** Bütün betikler `ysfdurak.com` deposunun `sunucu/` klasöründe, sunucuda `~/ysfdurak.com` olarak klonlu.",
+        "nerede": "",
+        "ne": "Sunucuda elle ayar yapılmadı; her adım depoda bir betik oldu, böylece sunucu bozulursa aynı sırayla yeniden kurulur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Bütün betikler `ysfdurak.com` deposunun `sunucu/` klasöründe, sunucuda `~/ysfdurak.com` olarak klonlu.",
+        "dikkat": "",
+        "akis": [
+          "ilk-kurulum.sh: yusuf kullanıcısı, SSH anahtarı ve sertleştirme, ufw, fail2ban, otomatik güvenlik güncellemeleri, swap",
+          "kurulum-2-docker.sh: Docker, web ve db ağları, Caddy",
+          "kurulum-3-veritabani.sh: PostgreSQL, rclone, gece yedeği",
+          "db-olustur.sh: projeye ayrı veritabanı ve kullanıcı",
+          "kurulum-<proje>.sh: projeyi kur ya da güncelle",
+          "cloudflare-kaynak.sh: 80/443 yalnız Cloudflare'den",
+          "kayit-siniri.sh: Docker günlük sınırı"
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "elle ayar yok",
+        "betik sırası",
+        "yeniden kurulabilir sunucu"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Sunucuda elle ayar yapılmadı; her adım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 2. Kurulum betikleri sırayla"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-30",
+      "tur": "yaz",
+      "soru": "3. Zombi süreç sorunu ve init: true: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Destek Merkezi kabında ölmüş ama kaydı silinmemiş (zombi) süreçler birikiyordu. Kök neden: kabın içinde 1 numaralı süreç uygulamanın kendisiydi ve çocuk süreçlerin kaydını toplamıyordu. Önce Destek'te elle, sonra 11 projenin `compose` dosyasına `init: true` eklenerek kalıcı düzeltildi: Docker küçük bir başlatıcı (tini) koyar, o toplar. Güvenlik tarama aracına da bu satırı arayan bir kural eklendi.",
+      "ozet": {
+        "konu": "3. Zombi süreç sorunu ve init: true",
+        "arka": "**Ne işe yarar:** Destek Merkezi kabında ölmüş ama kaydı silinmemiş (zombi) süreçler birikiyordu. Kök neden: kabın içinde 1 numaralı süreç uygulamanın kendisiydi ve çocuk süreçlerin kaydını toplamıyordu. Önce Destek'te elle, sonra 11 projenin `compose` dosyasına `init: true` eklenerek kalıcı düzeltildi: Docker küçük bir başlatıcı (tini) koyar, o toplar. Güvenlik tarama aracına da bu satırı arayan bir kural eklendi.\n\n**Nasıl:** ```bash\nps -eo stat,pid,ppid,comm | awk '$1 ~ /^Z/'   # zombi süreçleri listele\n```",
+        "nerede": "",
+        "ne": "Destek Merkezi kabında ölmüş ama kaydı silinmemiş (zombi) süreçler birikiyordu. Kök neden: kabın içinde 1 numaralı süreç uygulamanın kendisiydi ve çocuk süreçlerin kaydını toplamıyordu. Önce Destek'te elle, sonra 11 projenin `compose` dosyasına `init: true` eklenerek kalıcı düzeltildi: Docker küçük bir başlatıcı (tini) koyar, o toplar. Güvenlik tarama aracına da bu satırı arayan bir kural eklendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nps -eo stat,pid,ppid,comm | awk '$1 ~ /^Z/'   # zombi süreçleri listele\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "zombi süreç",
+        "PID 1",
+        "init: true",
+        "tarama kuralı"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Destek Merkezi kabında ölmüş ama kaydı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 3. Zombi süreç sorunu ve init: true"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-30n",
+      "tur": "yaz",
+      "soru": "3. Zombi süreç sorunu ve init: true: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nps -eo stat,pid,ppid,comm | awk '$1 ~ /^Z/'   # zombi süreçleri listele\n```",
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "zombi süreç",
+        "PID 1",
+        "init: true",
+        "tarama kuralı"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Destek Merkezi kabında ölmüş ama kaydı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 3. Zombi süreç sorunu ve init: true"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-31",
+      "tur": "yaz",
+      "soru": "4. Çekirdek güncellemesi sonrası yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Güvenlik güncellemesi yeni çekirdek getirince `/var/run/reboot-required` dosyası oluştu ve sunucu yeniden başlatıldı. Kaplar `restart: unless-stopped` olduğu için 13 kabın hepsi kendiliğinden geri geldi. Bağlanırken `ssh vps` \"bulunamadı\" dedi, çünkü o ad `~/.ssh/config`'te tanımlı değildi; Contabo'nun verdiği sunucu adıyla bağlanıldı ve kısayol eklendi. `<IP>` yer tutucusunu işaretleriyle yazmak bash'te \"syntax error near unexpected token newline\" hatası verdi. Dikkat: Belgelerdeki `<...>` bir yer tutucudur; içine gerçek değer işaretler olmadan yazılır.",
+      "ozet": {
+        "konu": "4. Çekirdek güncellemesi sonrası yeniden başlatma",
+        "arka": "**Ne işe yarar:** Güvenlik güncellemesi yeni çekirdek getirince `/var/run/reboot-required` dosyası oluştu ve sunucu yeniden başlatıldı. Kaplar `restart: unless-stopped` olduğu için 13 kabın hepsi kendiliğinden geri geldi. Bağlanırken `ssh vps` \"bulunamadı\" dedi, çünkü o ad `~/.ssh/config`'te tanımlı değildi; Contabo'nun verdiği sunucu adıyla bağlanıldı ve kısayol eklendi. `<IP>` yer tutucusunu işaretleriyle yazmak bash'te \"syntax error near unexpected token newline\" hatası verdi.\n\n**Nasıl:** ```bash\ncat /var/run/reboot-required 2>/dev/null || echo \"yeniden başlatma gerekmiyor\"\nsudo reboot\ndocker ps --format 'table {{.Names}}\\t{{.Status}}' | sort   # geri geldi mi\n```\n\n**Dikkat:** Belgelerdeki `<...>` bir yer tutucudur; içine gerçek değer işaretler olmadan yazılır.",
+        "nerede": "",
+        "ne": "Güvenlik güncellemesi yeni çekirdek getirince `/var/run/reboot-required` dosyası oluştu ve sunucu yeniden başlatıldı. Kaplar `restart: unless-stopped` olduğu için 13 kabın hepsi kendiliğinden geri geldi. Bağlanırken `ssh vps` \"bulunamadı\" dedi, çünkü o ad `~/.ssh/config`'te tanımlı değildi; Contabo'nun verdiği sunucu adıyla bağlanıldı ve kısayol eklendi. `<IP>` yer tutucusunu işaretleriyle yazmak bash'te \"syntax error near unexpected token newline\" hatası verdi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ncat /var/run/reboot-required 2>/dev/null || echo \"yeniden başlatma gerekmiyor\"\nsudo reboot\ndocker ps --format 'table {{.Names}}\\t{{.Status}}' | sort   # geri geldi mi\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Belgelerdeki `<...>` bir yer tutucudur; içine gerçek değer işaretler olmadan yazılır."
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "reboot-required",
+        "unless-stopped",
+        "ssh kısayolu",
+        "yer tutucu"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Güvenlik güncellemesi yeni çekirdek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 4. Çekirdek güncellemesi sonrası yeniden başlatma"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-31n",
+      "tur": "yaz",
+      "soru": "4. Çekirdek güncellemesi sonrası yeniden başlatma: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ncat /var/run/reboot-required 2>/dev/null || echo \"yeniden başlatma gerekmiyor\"\nsudo reboot\ndocker ps --format 'table {{.Names}}\\t{{.Status}}' | sort   # geri geldi mi\n```",
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "reboot-required",
+        "unless-stopped",
+        "ssh kısayolu",
+        "yer tutucu"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Güvenlik güncellemesi yeni çekirdek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 4. Çekirdek güncellemesi sonrası yeniden başlatma"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-32",
+      "tur": "yaz",
+      "soru": "5. Yük testinde bulunan iki darboğaz: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "300 sanal kullanıcılı k6 testinde Caddy işlemcisi %80-98'e çıktı. Neden: Pusula'nın 828 KB'lık tek dosyalık arayüzü her istekte yeniden sıkıştırılıyordu. Pusula açılışta sayfayı bir kez br ve gzip ile sıkıştırıp ETag eklemeye başladı (sayfa yaklaşık 257 KB'a indi). İkinci bulgu: Arıza Defteri'nin dakikalık hız sınırı, Nabız ve Nabız Analiz'in iç ağdan gelen isteklerini de kesiyordu; iç ağ istekleri sınırdan muaf tutuldu.",
+      "ozet": {
+        "konu": "5. Yük testinde bulunan iki darboğaz",
+        "arka": "**Ne işe yarar:** 300 sanal kullanıcılı k6 testinde Caddy işlemcisi %80-98'e çıktı. Neden: Pusula'nın 828 KB'lık tek dosyalık arayüzü her istekte yeniden sıkıştırılıyordu. Pusula açılışta sayfayı bir kez br ve gzip ile sıkıştırıp ETag eklemeye başladı (sayfa yaklaşık 257 KB'a indi). İkinci bulgu: Arıza Defteri'nin dakikalık hız sınırı, Nabız ve Nabız Analiz'in iç ağdan gelen isteklerini de kesiyordu; iç ağ istekleri sınırdan muaf tutuldu.",
+        "nerede": "",
+        "ne": "300 sanal kullanıcılı k6 testinde Caddy işlemcisi %80-98'e çıktı. Neden: Pusula'nın 828 KB'lık tek dosyalık arayüzü her istekte yeniden sıkıştırılıyordu. Pusula açılışta sayfayı bir kez br ve gzip ile sıkıştırıp ETag eklemeye başladı (sayfa yaklaşık 257 KB'a indi). İkinci bulgu: Arıza Defteri'nin dakikalık hız sınırı, Nabız ve Nabız Analiz'in iç ağdan gelen isteklerini de kesiyordu; iç ağ istekleri sınırdan muaf tutuldu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Arayüz",
+            "828 KB (ham)"
+          ],
+          [
+            "Sıkıştırılmış",
+            "~257 KB (br)"
+          ],
+          [
+            "Test",
+            "300 kullanıcı (ilk tur)"
+          ]
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "önceden sıkıştırma",
+        "ETag 304",
+        "iç ağ hız sınırı muafiyeti"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "300 sanal kullanıcılı k6 testinde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 5. Yük testinde bulunan iki darboğaz"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-33",
+      "tur": "yaz",
+      "soru": "6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "1000 kullanıcılık denemede binlerce \"istek zaman aşımı\" görüldü. Sunucu ve Caddy kayıtlarında bunların hiçbirinin karşılığı yoktu; Caddy'de yalnız birkaç zararsız MCP bağlantı kaydı vardı. Sonuç: tek bir ev bilgisayarı ve ev bağlantısı aynı anda bu kadar bağlantı açamıyordu; darboğaz test eden taraftaydı. Büyük testler artık gece GitHub Actions'tan (`ortak-yuk-testi.yml`) çalışıyor.",
+      "ozet": {
+        "konu": "6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?",
+        "arka": "**Ne işe yarar:** 1000 kullanıcılık denemede binlerce \"istek zaman aşımı\" görüldü. Sunucu ve Caddy kayıtlarında bunların hiçbirinin karşılığı yoktu; Caddy'de yalnız birkaç zararsız MCP bağlantı kaydı vardı. Sonuç: tek bir ev bilgisayarı ve ev bağlantısı aynı anda bu kadar bağlantı açamıyordu; darboğaz test eden taraftaydı. Büyük testler artık gece GitHub Actions'tan (`ortak-yuk-testi.yml`) çalışıyor.",
+        "nerede": "",
+        "ne": "1000 kullanıcılık denemede binlerce \"istek zaman aşımı\" görüldü. Sunucu ve Caddy kayıtlarında bunların hiçbirinin karşılığı yoktu; Caddy'de yalnız birkaç zararsız MCP bağlantı kaydı vardı. Sonuç: tek bir ev bilgisayarı ve ev bağlantısı aynı anda bu kadar bağlantı açamıyordu; darboğaz test eden taraftaydı. Büyük testler artık gece GitHub Actions'tan (`ortak-yuk-testi.yml`) çalışıyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "istemci darboğazı",
+        "kayıtlarla karşılaştır",
+        "testi veri merkezinden çalıştır"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "1000 kullanıcılık denemede binlerce…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-33s",
+      "tur": "senaryo",
+      "soru": "Yük testi hata gösteriyor ama sunucu kayıtları temiz. Ne düşünürsün?",
+      "cevap": "Hatalar sunucuya hiç ulaşmamış olabilir: test eden makinenin bağlantı sınırı, ev ağı ya da istemci zaman aşımı. Sunucu kayıtlarıyla karşılaştırmadan sunucuyu suçlama.",
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "istemci darboğazı",
+        "kayıtlarla karşılaştır",
+        "testi veri merkezinden çalıştır"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "1000 kullanıcılık denemede binlerce…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-34",
+      "tur": "yaz",
+      "soru": "7. Geçmiş verisi 360 günden 1095 güne: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.",
+      "ozet": {
+        "konu": "7. Geçmiş verisi 360 günden 1095 güne",
+        "arka": "**Ne işe yarar:** Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.",
+        "nerede": "",
+        "ne": "Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "GECMIS_GUN",
+        "ANALIZ_GUN",
+        "3 yıl",
+        ".env güncelleme"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Arıza Defteri'nin örnek veri üretimi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 7. Geçmiş verisi 360 günden 1095 güne"
+        }
+      ]
+    },
+    {
       "id": "ks-docker-01",
       "tur": "yaz",
       "soru": "\"Benim bilgisayarımda çalışıyordu\" sorunu: ne işe yarar, ne zaman kullanılır?",
@@ -7342,6 +7747,383 @@
         {
           "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
           "alinti": "### Profil: kimlik doğrulama ve tercihler"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-55",
+      "tur": "yaz",
+      "soru": "1. Alan adını almak (Kasım 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi. Dikkat: Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.",
+      "ozet": {
+        "konu": "1. Alan adını almak (Kasım 2026)",
+        "arka": "**Nerede:** domains.cloudflare.com → arama → satın alma\n\n**Ne işe yarar:** ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi.\n\n**Dikkat:** Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.",
+        "nerede": "domains.cloudflare.com → arama → satın alma",
+        "ne": "ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar."
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "Cloudflare Registrar",
+        "maliyet fiyatı",
+        "yenileme aynı",
+        "hosting ayrı"
+      ],
+      "ipuclari": [
+        "domains.cloudflare.com → arama → satın alma",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "ysfdurak.com Cloudflare Registrar'dan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 1. Alan adını almak (Kasım 2026)"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-56",
+      "tur": "yaz",
+      "soru": "2. Sitenin ilk yayını: GitHub Pages ve gri bulut: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
+      "ozet": {
+        "konu": "2. Sitenin ilk yayını: GitHub Pages ve gri bulut",
+        "arka": "**Ne işe yarar:** Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
+        "nerede": "",
+        "ne": "Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "dört A kaydı",
+        "www CNAME",
+        "gri bulut",
+        "GitHub sertifikası"
+      ],
+      "ipuclari": [
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Site önce GitHub Pages'teydi.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 2. Sitenin ilk yayını: GitHub Pages ve gri bulut"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-56s",
+      "tur": "senaryo",
+      "soru": "GitHub Pages'e bağlı alan adında turuncu bulut açarsan ne olur?",
+      "cevap": "GitHub alan adının kendisine geldiğini doğrulayamaz, sertifika üretemez; site sertifika hatası verir.",
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "dört A kaydı",
+        "www CNAME",
+        "gri bulut",
+        "GitHub sertifikası"
+      ],
+      "ipuclari": [
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Site önce GitHub Pages'teydi.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 2. Sitenin ilk yayını: GitHub Pages ve gri bulut"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-57",
+      "tur": "yaz",
+      "soru": "3. Siteyi Workers'a taşımak ve Git'e bağlamak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu. Dikkat: Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
+      "ozet": {
+        "konu": "3. Siteyi Workers'a taşımak ve Git'e bağlamak",
+        "arka": "**Nerede:** Compute & AI → Workers & Pages → Create → Import a repository\n\n**Ne işe yarar:** Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu.\n\n**Dikkat:** Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
+        "nerede": "Compute & AI → Workers & Pages → Create → Import a repository",
+        "ne": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır."
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "Import a repository",
+        "wrangler name aynı",
+        "Custom domain",
+        "Manually deployed"
+      ],
+      "ipuclari": [
+        "Compute & AI → Workers & Pages → Create → Import a repository",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Site Astro ile yeniden yazılınca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 3. Siteyi Workers'a taşımak ve Git'e bağlamak"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-58",
+      "tur": "yaz",
+      "soru": "4. www'yi ana adrese yönlendirmek, Google'a tanıtmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
+      "ozet": {
+        "konu": "4. www'yi ana adrese yönlendirmek, Google'a tanıtmak",
+        "arka": "**Ne işe yarar:** `www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
+        "nerede": "",
+        "ne": "`www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "www yönlendirme",
+        "Search Console TXT",
+        "site haritası",
+        "Web Analytics"
+      ],
+      "ipuclari": [
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "`www.ysfdurak.com` ile gelen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 4. www'yi ana adrese yönlendirmek, Google'a tanıtmak"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-59",
+      "tur": "yaz",
+      "soru": "5. VPS alt alan adları, Full (strict) ve DNS token'ı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı. Dikkat: Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
+      "ozet": {
+        "konu": "5. VPS alt alan adları, Full (strict) ve DNS token'ı",
+        "arka": "**Ne işe yarar:** Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı.\n\n**Dikkat:** Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
+        "nerede": "",
+        "ne": "Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
+        "akis": [
+          "DNS'e A kaydı (turuncu)",
+          "SSL/TLS Full (strict)",
+          "Edit zone DNS token",
+          "sunucuda kurulum betiği token'ı sorar",
+          "Caddy geçici TXT kaydıyla sertifika alır",
+          "site açılır"
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "proje başına A kaydı",
+        "Full strict",
+        "Edit zone DNS token",
+        "token sohbete yazılmaz"
+      ],
+      "ipuclari": [
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Sunucu kurulunca her proje için bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 5. VPS alt alan adları, Full (strict) ve DNS token'ı"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-60",
+      "tur": "yaz",
+      "soru": "6. Pusula için Configuration Rule: ETag'i korumak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı. Dikkat: Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.",
+      "ozet": {
+        "konu": "6. Pusula için Configuration Rule: ETag'i korumak",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Configuration Rules → Create rule\n\n**Ne işe yarar:** Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı.\n\n**Nasıl:** ```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```\n\n**Dikkat:** Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.",
+        "nerede": "ysfdurak.com → Rules → Configuration Rules → Create rule",
+        "ne": "Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır."
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "Configuration Rule",
+        "Email Obfuscation ETag siler",
+        "yalnız bir alt alan adı",
+        "curl ile doğrula"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Rules → Configuration Rules → Create rule",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Yük testinde Pusula'nın sayfası artık…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 6. Pusula için Configuration Rule: ETag'i korumak"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-60n",
+      "tur": "yaz",
+      "soru": "6. Pusula için Configuration Rule: ETag'i korumak: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```",
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "Configuration Rule",
+        "Email Obfuscation ETag siler",
+        "yalnız bir alt alan adı",
+        "curl ile doğrula"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Rules → Configuration Rules → Create rule",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Yük testinde Pusula'nın sayfası artık…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 6. Pusula için Configuration Rule: ETag'i korumak"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-61",
+      "tur": "yaz",
+      "soru": "7. Önizleme derlemeleri neden kırmızıydı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.",
+      "ozet": {
+        "konu": "7. Önizleme derlemeleri neden kırmızıydı?",
+        "arka": "**Ne işe yarar:** İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.\n\n**Alternatifler:** Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
+        "nerede": "",
+        "ne": "İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "main deploy dal preview",
+        "previews bölümü",
+        "önizleme D1 ve R2",
+        "Branch control"
+      ],
+      "ipuclari": [
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "İvme ve Aday Atölyesi'nde `main`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 7. Önizleme derlemeleri neden kırmızıydı?"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-61a",
+      "tur": "mulakatci",
+      "soru": "7. Önizleme derlemeleri neden kırmızıydı?: başka hangi yollar var, neden bu?",
+      "cevap": "Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
+      "unite": "cloudflare",
+      "bolum": "Bizim yaptıklarımız: Cloudflare'de adım adım",
+      "anahtar": [
+        "main deploy dal preview",
+        "previews bölümü",
+        "önizleme D1 ve R2",
+        "Branch control"
+      ],
+      "ipuclari": [
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "Cloudflare › Bizim yaptıklarımız: Cloudflare'de adım adım",
+        "İvme ve Aday Atölyesi'nde `main`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### 7. Önizleme derlemeleri neden kırmızıydı?"
         }
       ]
     }

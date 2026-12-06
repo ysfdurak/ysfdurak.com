@@ -359,3 +359,49 @@ grep MCP ~/emanet/.env           # tek ayarı görmek
 nano .env                        # düzenle (Ctrl+O kaydet, Ctrl+X çık)
 ```
 **Anahtar:** ayar koddan ayrı, .env depoya girmez, .env.example
+
+## Bizim yaptıklarımız: sunucunun hikâyesi
+
+### 1. Sunucuyu seçmek ve ölçerek karar vermek
+**Ne işe yarar:** Sunucu Contabo Cloud VPS 6 (6 vCPU, 12 GB RAM, 200 GB SSD, Ubuntu). Büyütme ya da uzun sözleşme önerilmeden önce ölçüldü: `free -h`, `docker stats`, `top`, `uptime` çıktıları RAM'in yaklaşık %15'inin, diskin %8'inin, işlemcinin %1'inin kullanıldığını gösterdi; büyütmeye gerek olmadığına karar verildi. Contabo desteğine sorularak 12 ayın peşin yenilenmesiyle (108 €) fiyatın Aralık 2027'ye kadar sabitlenebildiği, ileride bir üst pakete IP ve veri kaybı olmadan geçilebildiği öğrenildi. Yeni sunucuya taşınmak yılda yaklaşık 16 € kazandıracaktı; taşıma riskine değmedi.
+**Sayılar:** RAM kullanımı = %15; Disk = %8; İşlemci = %1; Peşin 12 ay = 108 €
+**Anahtar:** önce ölç sonra büyüt, peşin yenileme, taşıma riski
+
+### 2. Kurulum betikleri sırayla
+**Ne işe yarar:** Sunucuda elle ayar yapılmadı; her adım depoda bir betik oldu, böylece sunucu bozulursa aynı sırayla yeniden kurulur.
+**Akış:** ilk-kurulum.sh: yusuf kullanıcısı, SSH anahtarı ve sertleştirme, ufw, fail2ban, otomatik güvenlik güncellemeleri, swap → kurulum-2-docker.sh: Docker, web ve db ağları, Caddy → kurulum-3-veritabani.sh: PostgreSQL, rclone, gece yedeği → db-olustur.sh: projeye ayrı veritabanı ve kullanıcı → kurulum-<proje>.sh: projeyi kur ya da güncelle → cloudflare-kaynak.sh: 80/443 yalnız Cloudflare'den → kayit-siniri.sh: Docker günlük sınırı
+**Senin projelerinde:** Bütün betikler `ysfdurak.com` deposunun `sunucu/` klasöründe, sunucuda `~/ysfdurak.com` olarak klonlu.
+**Anahtar:** elle ayar yok, betik sırası, yeniden kurulabilir sunucu
+
+### 3. Zombi süreç sorunu ve init: true
+**Ne işe yarar:** Destek Merkezi kabında ölmüş ama kaydı silinmemiş (zombi) süreçler birikiyordu. Kök neden: kabın içinde 1 numaralı süreç uygulamanın kendisiydi ve çocuk süreçlerin kaydını toplamıyordu. Önce Destek'te elle, sonra 11 projenin `compose` dosyasına `init: true` eklenerek kalıcı düzeltildi: Docker küçük bir başlatıcı (tini) koyar, o toplar. Güvenlik tarama aracına da bu satırı arayan bir kural eklendi.
+**Nasıl:**
+```bash
+ps -eo stat,pid,ppid,comm | awk '$1 ~ /^Z/'   # zombi süreçleri listele
+```
+**Anahtar:** zombi süreç, PID 1, init: true, tarama kuralı
+
+### 4. Çekirdek güncellemesi sonrası yeniden başlatma
+**Ne işe yarar:** Güvenlik güncellemesi yeni çekirdek getirince `/var/run/reboot-required` dosyası oluştu ve sunucu yeniden başlatıldı. Kaplar `restart: unless-stopped` olduğu için 13 kabın hepsi kendiliğinden geri geldi. Bağlanırken `ssh vps` "bulunamadı" dedi, çünkü o ad `~/.ssh/config`'te tanımlı değildi; Contabo'nun verdiği sunucu adıyla bağlanıldı ve kısayol eklendi. `<IP>` yer tutucusunu işaretleriyle yazmak bash'te "syntax error near unexpected token newline" hatası verdi.
+**Nasıl:**
+```bash
+cat /var/run/reboot-required 2>/dev/null || echo "yeniden başlatma gerekmiyor"
+sudo reboot
+docker ps --format 'table {{.Names}}\t{{.Status}}' | sort   # geri geldi mi
+```
+**Dikkat:** Belgelerdeki `<...>` bir yer tutucudur; içine gerçek değer işaretler olmadan yazılır.
+**Anahtar:** reboot-required, unless-stopped, ssh kısayolu, yer tutucu
+
+### 5. Yük testinde bulunan iki darboğaz
+**Ne işe yarar:** 300 sanal kullanıcılı k6 testinde Caddy işlemcisi %80-98'e çıktı. Neden: Pusula'nın 828 KB'lık tek dosyalık arayüzü her istekte yeniden sıkıştırılıyordu. Pusula açılışta sayfayı bir kez br ve gzip ile sıkıştırıp ETag eklemeye başladı (sayfa yaklaşık 257 KB'a indi). İkinci bulgu: Arıza Defteri'nin dakikalık hız sınırı, Nabız ve Nabız Analiz'in iç ağdan gelen isteklerini de kesiyordu; iç ağ istekleri sınırdan muaf tutuldu.
+**Sayılar:** Arayüz = 828 KB (ham); Sıkıştırılmış = ~257 KB (br); Test = 300 kullanıcı (ilk tur)
+**Anahtar:** önceden sıkıştırma, ETag 304, iç ağ hız sınırı muafiyeti
+
+### 6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?
+**Ne işe yarar:** 1000 kullanıcılık denemede binlerce "istek zaman aşımı" görüldü. Sunucu ve Caddy kayıtlarında bunların hiçbirinin karşılığı yoktu; Caddy'de yalnız birkaç zararsız MCP bağlantı kaydı vardı. Sonuç: tek bir ev bilgisayarı ve ev bağlantısı aynı anda bu kadar bağlantı açamıyordu; darboğaz test eden taraftaydı. Büyük testler artık gece GitHub Actions'tan (`ortak-yuk-testi.yml`) çalışıyor.
+**Senaryo:** Yük testi hata gösteriyor ama sunucu kayıtları temiz. Ne düşünürsün? → Hatalar sunucuya hiç ulaşmamış olabilir: test eden makinenin bağlantı sınırı, ev ağı ya da istemci zaman aşımı. Sunucu kayıtlarıyla karşılaştırmadan sunucuyu suçlama.
+**Anahtar:** istemci darboğazı, kayıtlarla karşılaştır, testi veri merkezinden çalıştır
+
+### 7. Geçmiş verisi 360 günden 1095 güne
+**Ne işe yarar:** Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.
+**Anahtar:** GECMIS_GUN, ANALIZ_GUN, 3 yıl, .env güncelleme

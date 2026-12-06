@@ -242,3 +242,34 @@ curl.exe -sI https://ivme.ysfdurak.com      # Windows'taki gerçek curl (PowerSh
 **Ne işe yarar:** SSMS SQL Server'ın arayüzü; sqlcmd aynı işi komut satırından yapar (`-S .` yerel sunucu, `-E` Windows oturumuyla giriş, `-i` dosyadan çalıştır, `-Q` tek sorgu).
 **Senin projelerinde:** 28 Kasım'da Kesit SQL'in Anadolu Market paketi yerel SQL Server 2019'da (`kesit_test` veritabanı, Turkish_CI_AS harmanlaması) kurulup satır sayıları ve kontrol toplamları doğrulandı; veritabanı sonra silindi. İşte SQL erişimin olmadığı için gerçek şirket sorguları yerine bu yol kullanılıyor.
 **Anahtar:** SSMS, sqlcmd, -S, Turkish_CI_AS
+
+## Bizim yaptıklarımız: PowerShell'den yapılan işler
+
+### 1. Sunucunun adresini unutunca: known_hosts'tan bulmak
+**Ne işe yarar:** Bağlandığın her sunucunun adresi bilgisayarındaki `known_hosts` dosyasına yazılır. Yeniden başlatmadan sonra `ssh vps` çalışmayınca adres buradan bulundu, sonra kalıcı kısayol eklendi.
+**Nasıl:**
+```powershell
+Get-Content $env:USERPROFILE\.ssh\known_hosts | ForEach-Object { ($_ -split ' ')[0] } | Sort-Object -Unique
+Add-Content $env:USERPROFILE\.ssh\config "`nHost vps`n  HostName SUNUCU_ADRESI`n  User yusuf"
+ssh vps
+```
+**Dikkat:** PowerShell'de satır sonu `` `n `` ile yazılır (ters tırnak); bash'teki `\n` değil.
+**Anahtar:** known_hosts, ~/.ssh/config, Host kısayolu, `n satır sonu
+
+### 2. Yük testini kendi bilgisayarından çalıştırmak (üç pencere)
+**Ne işe yarar:** k6 testleri bilgisayardan çalıştırılırken sunucu aynı anda izlendi. Windows Terminal'de üç sekme: ikisi sunucuya bağlı, biri yerel.
+**Karşılaştırma:** Sekme 1 (sunucu): `docker stats` ile kap başına işlemci ve bellek
+Sekme 2 (sunucu): `top` ile toplam yük
+Sekme 3 (bilgisayar, ssh yok): `cd $env:USERPROFILE\Downloads` ve `k6 run yuk-testi-v3.js`
+**Dikkat:** Yeni sekmede önceki `ssh` komutunu yukarı okla getirebilirsin. Testin anahtarı gibi gizli değerler `-e ANAHTAR=...` ile verilir, sohbete yazılmaz.
+**Anahtar:** üç sekme, docker stats ve top, k6 run, -e ile gizli değer
+
+### 3. Takılan işlemi durdurmak ve geçici klonu silmek
+**Ne işe yarar:** Bir git işlemi PowerShell'de takılınca Ctrl+C ile durduruldu, Temp'teki yarım klon silindi; sonra aynı iş tarayıcıdan yapılacak şekilde değiştirildi.
+**Nasıl:**
+```powershell
+cd $env:TEMP
+Remove-Item -Recurse -Force durus-ergonomi
+```
+**Dikkat:** `Remove-Item -Recurse -Force` geri dönüşüm kutusuna atmaz, kalıcı siler; yolu iki kez kontrol et.
+**Anahtar:** Ctrl+C, Remove-Item -Recurse, kalıcı silme

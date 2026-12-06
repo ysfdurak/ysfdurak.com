@@ -190,8 +190,8 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** "Derinlik" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi.
 **Nasıl yakalandı:** Kullanıcı bildirdi.
 **Düzeltme:** Her ortak kitapçığa "Sıfırdan" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`).
-**Kural:** Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele.
-**Koruma:** `tools/ogrenme-kitapcik.py` ortak kitapçık "## Sıfırdan" ile başlamıyorsa ya da 14 maddeden azsa üretimi durdurur.
+**Kural:** Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve "Bizim yaptıklarımız" bölümüne nedeni ve dersiyle yazılır.
+**Koruma:** `tools/ogrenme-kitapcik.py` ortak kitapçık "## Sıfırdan" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) "## Bizim yaptıklarımız" bölümü yoksa üretimi durdurur.
 **Anahtar:** A'dan Z'ye, Sıfırdan bölümü, en az 14 madde, ekranı Claude çeker
 
 ## Arayüz
