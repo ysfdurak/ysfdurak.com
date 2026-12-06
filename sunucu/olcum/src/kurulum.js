@@ -84,7 +84,7 @@ export async function kurulumlar(db) {
 export async function surumOzeti(db, gun) {
   return (await db.query(
     `SELECT proje, surum, SUM(adet)::int AS soru, COUNT(*)::int AS gun_sayisi, MAX(gun) AS son
-     FROM surum_sayim WHERE gun >= to_char((now() - ($1 || ' days')::interval) AT TIME ZONE '${TZ}', 'YYYY-MM-DD')
+     FROM surum_sayim WHERE gun >= to_char((now() - (($1::int - 1) || ' days')::interval) AT TIME ZONE '${TZ}', 'YYYY-MM-DD')
      GROUP BY proje, surum ORDER BY proje, surum DESC`,
     [String(gun)],
   )).rows;

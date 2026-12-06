@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { timingSafeEqual } from 'node:crypto';
 import * as depo from './depo.js';
-import { anaSayfa, projeSayfasi, disProjeSayfasi } from './yonetim.js';
+import { anaSayfa, projeSayfasi, disProjeSayfasi, DONEMLER } from './yonetim.js';
 import { disSatir } from './dis.js';
 import * as kurulum from './kurulum.js';
 
@@ -11,7 +11,6 @@ const KIMLIK = /^[A-Za-z0-9_-]{8,64}$/;
 // Otomatik ziyaretler ölçüme girmez: Claude'un sayfa kontrolleri ve testleri, otomatik/başsız tarayıcılar, botlar.
 // İstemci (public/olcum.js) de aynı kalıpla hiç göndermez; bu satır eski betik ya da doğrudan istek için ikinci kapı.
 export const OTOMASYON = /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider|python-requests|curl\/|wget|node-fetch|undici|Go-http-client|axios/i;
-const GUNLER = [7, 30, 90, 180];
 
 /** "https://*.ysfdurak.com" gibi kalıpları kökenle eşleştirir. */
 export function kokenUyar(koken, kaliplar) {
@@ -211,7 +210,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
 
       if (yol === '/yonetim' || yol.startsWith('/yonetim/')) {
         if (!yonetimDenetle(req, res)) return;
-        const gun = GUNLER.includes(Number(url.searchParams.get('gun'))) ? Number(url.searchParams.get('gun')) : 30;
+        const gun = DONEMLER.includes(Number(url.searchParams.get('gun'))) ? Number(url.searchParams.get('gun')) : 30;
         // Referrer-Policy: same-origin. "no-referrer" olsaydı tarayıcı kendi formumuzun gönderiminde Origin: null yollar,
         // aşağıdaki CSRF denetimi de gerçek kaydı reddederdi. same-origin dış sitelere adres sızdırmaz.
         const ozelBaslik = { 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" };
@@ -244,7 +243,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           const [ic, ...dis] = await Promise.all([depo.genelOzet(db, gun), ...disler.map((k) => disOku(projeler[k], gun))]);
           return [...ic.filter((r) => !disler.includes(r.proje)), ...disler.map((k, i) => disSatir(k, dis[i]))];
         };
-        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun) }), ozelBaslik);
+        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun), botTemizligi: await depo.botTemizligi(db) }), ozelBaslik);
         if (yol === '/yonetim/kurulumlar.json') return yanit(res, 200, await kurulum.kurulumlar(db), ozelBaslik);
         if (yol === '/yonetim/ozet.json') return yanit(res, 200, await genel(), ozelBaslik);
         const p = yol.match(/^\/yonetim\/p\/([a-z0-9_-]+)(\.json)?$/);
