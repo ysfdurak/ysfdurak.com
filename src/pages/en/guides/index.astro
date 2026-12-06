@@ -1,0 +1,67 @@
+---
+// English guides list. Guides live in src/pages/en/guides/*.md; groups and their tools in src/data/guides-en.ts.
+import Base from '../../../layouts/Base.astro';
+import { GUIDE_GROUPS_EN, guidesEn } from '../../../data/guides-en';
+
+const guides = guidesEn();
+---
+
+<Base
+  lang="en"
+  title="Guides"
+  description="Step-by-step engineering guides with worked warehouse examples: REBA, the NIOSH lifting equation, WBGT heat stress and Yamazumi line balancing, each paired with a free tool."
+  path="/en/guides/"
+  altPath="/tr/rehber/"
+>
+  <div class="wrap">
+    <header class="sayfa-bas">
+      <p class="kicker">Engineering guides</p>
+      <h1>Guides</h1>
+      <p class="lead">Practical methods from warehouse and operations work, explained step by step with numbers you can check. Each group links to a free tool that runs in your browser and does the calculation for you. More guides are available in Turkish.</p>
+    </header>
+
+    {GUIDE_GROUPS_EN.map((g) => (
+      <section class="rehber-kume" id={g.id} data-renk={g.colour}>
+        <div class="rehber-kume-bas">
+          <span class="kume-no" aria-hidden="true">{g.no}</span>
+          <div class="rehber-kume-metin">
+            <h2>{g.title}</h2>
+            <p>{g.summary}</p>
+          </div>
+          <a class="arac-hap" href={g.tool.url}><span>{g.tool.name}</span><span class="ac">Open tool ↗</span></a>
+        </div>
+        <div class="grid uc">
+          {guides.filter((y) => y.group === g.id).map((y) => (
+            <a class="card rehber-kart" href={y.url}>
+              <span class="rehber-kart-ust"><span class="no-rozet">{y.topic}</span><span class="dk">{y.minutes} min</span></span>
+              <h3>{y.title}</h3>
+              <p>{y.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<!-- Kart ve küme görünümü Türkçe rehber listesiyle aynı (src/pages/tr/rehber/index.astro); birini değiştirirsen ötekini de değiştir. -->
+<style>
+  .rehber-suz { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+  .sekmeler-satir { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .rehber-suz .arama-kutu { min-width: min(320px, 100%); }
+  .rehber-kume { margin-top: 2rem; padding: 1.8rem; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 6%, var(--bg-soft)), transparent 55%); scroll-margin-top: 90px; }
+  .rehber-kume-bas { display: grid; grid-template-columns: auto 1fr auto; gap: 1.1rem; align-items: start; padding-bottom: 1.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+  .kume-no { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; font-family: var(--mono); font-weight: 700; color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); border: 1px solid color-mix(in srgb, var(--k) 30%, transparent); }
+  .rehber-kume-metin h2 { margin: 0.1rem 0 0.35rem; font-size: 1.3rem; }
+  .rehber-kume-metin p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 46rem; }
+  .arac-hap { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.3rem 0.3rem 0.3rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--ink); font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+  .arac-hap .ac { padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--btn-bg); color: var(--btn-ink); }
+  .arac-hap:hover { border-color: var(--ink-soft); }
+  @media (max-width: 760px) { .rehber-kume-bas { grid-template-columns: auto 1fr; } .arac-hap { grid-column: 1 / -1; justify-self: start; } .rehber-kume { padding: 1.2rem; } }
+  .rehber-kart { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .rehber-kart-ust { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .rehber-kart .dk { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+  .rehber-kart h3 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 0.5rem; }
+  .rehber-kart p { font-size: 0.9rem; line-height: 1.55; }
+  .rehber-kart:hover h3 { color: var(--accent); }
+</style>

@@ -4,6 +4,7 @@ title: "Isı stresi ve WBGT nasıl hesaplanır? İş yüküne göre referans de�
 description: "WBGT ile ısı stresi değerlendirmesi: iç ve dış ortam formülleri, iş yüküne ve ısıya alışmaya göre referans değerler, yükleme rampası örneği ve önlemler."
 updated: "2026-11-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/wbgt-heat-stress/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "Sıcaklık ölçümlerini ve iş yükünü girin; WBGT ve referans değerle karşılaştırma otomatik hesaplansın."

@@ -4,6 +4,7 @@ title: "REBA nedir, nasıl hesaplanır? Adım adım örnek"
 description: "REBA ergonomik risk analizi adım adım: gövde, boyun, bacak, kol ve bilek puanları, yük, kavrama ve aktivite. Depo örneğiyle hesap ve risk düzeyleri."
 updated: "2026-11-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/reba-assessment/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "REBA'yı fotoğraf veya videodan açıları otomatik bularak hesaplayın. Kurulum ve hesap yok."
