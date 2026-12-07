@@ -3766,6 +3766,842 @@
     {
       "id": "kg-github-68",
       "tur": "yaz",
+      "soru": "Settings → General: Features ve Pull Requests düğmeleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Deponun adı, varsayılan dalı ve hangi sekmelerin açık olacağı bu sayfada seçilir. PR'ların hangi yollarla birleştirileceği de burada belirlenir. Dikkat: Görünürlüğü Private yapmak ücretsiz Actions dakikalarını bitirir (Billing maddesine bak). Kesinti izleme, yük testi ve Lighthouse işleri bu depoda çalışıyor.",
+      "ozet": {
+        "konu": "Settings → General: Features ve Pull Requests düğmeleri",
+        "arka": "**Nerede:** Depo → Settings → General\n\n**Ne işe yarar:** Deponun adı, varsayılan dalı ve hangi sekmelerin açık olacağı bu sayfada seçilir. PR'ların hangi yollarla birleştirileceği de burada belirlenir.\n\n**Dikkat:** Görünürlüğü Private yapmak ücretsiz Actions dakikalarını bitirir (Billing maddesine bak). Kesinti izleme, yük testi ve Lighthouse işleri bu depoda çalışıyor.",
+        "nerede": "Depo → Settings → General",
+        "ne": "Deponun adı, varsayılan dalı ve hangi sekmelerin açık olacağı bu sayfada seçilir. PR'ların hangi yollarla birleştirileceği de burada belirlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Görünürlüğü Private yapmak ücretsiz Actions dakikalarını bitirir (Billing maddesine bak). Kesinti izleme, yük testi ve Lighthouse işleri bu depoda çalışıyor.",
+        "ekran": [
+          {
+            "src": "ortak/github-ayarlar.webp",
+            "alt": "Settings → General: solda bütün ayar menüsü, sağda depo adı, varsayılan dal ve özellik düğmeleri"
+          }
+        ],
+        "agac": {
+          "ad": "General sayfası",
+          "alt": [
+            {
+              "ad": "Repository name [bizde: ysfdurak.com]: adı değiştirirsen GitHub eski adresi yeni adrese yönlendirir. Ama Cloudflare derlemesindeki depo bağlantısı yeniden kontrol edilmeli",
+              "alt": []
+            },
+            {
+              "ad": "Template repository [bizde: kapalı]: açılırsa depo \"şablon\" olur ve başkaları ondan yeni depo üretebilir",
+              "alt": []
+            },
+            {
+              "ad": "Default branch [bizde: main]: PR'ların varsayılan hedefi. Değiştirirsen kural seti ve iş akışlarındaki `main` adlarını da değiştirmek gerekir",
+              "alt": []
+            },
+            {
+              "ad": "Releases → Enable release immutability [bizde: kapalı]: yayımlanan sürümün dosyalarının sonradan değiştirilmesini engeller",
+              "alt": []
+            },
+            {
+              "ad": "Features",
+              "alt": [
+                {
+                  "ad": "Wikis [bizde: açık; Restrict editing to collaborators only: açık]: wiki sekmesi; yalnız yetkili kişiler düzenler",
+                  "alt": []
+                },
+                {
+                  "ad": "Issues [bizde: açık]: kesinti ve güvenlik tarama işleri issue açtığı için açık kalmalı",
+                  "alt": []
+                },
+                {
+                  "ad": "Sponsorships [kapalı], Discussions [kapalı], Projects [açık]",
+                  "alt": []
+                },
+                {
+                  "ad": "Preserve this repository [bizde: açık]: herkese açık depoyu GitHub Arctic Code Vault gibi arşiv programlarına dahil eder",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Pull Requests",
+              "alt": [
+                {
+                  "ad": "Allow merge commits [açık, mesaj: Default message], Allow squash merging [açık, başlık: commit ya da PR başlığı, gövde: commit mesajları], Allow rebase merging [açık]: üç birleştirme yolu da açık. Biz squash kullanıyoruz",
+                  "alt": []
+                },
+                {
+                  "ad": "Always suggest updating pull request branches [kapalı]: dal main'in gerisinde kalınca \"Update branch\" önerir",
+                  "alt": []
+                },
+                {
+                  "ad": "Allow auto-merge [kapalı]: açılırsa PR, kontroller geçince kendiliğinden birleşir. Biz bekleme döngüsüyle aynı işi elle yapıyoruz",
+                  "alt": []
+                },
+                {
+                  "ad": "Automatically delete head branches [açık]: PR birleşince dal silinir; dal listesi temiz kalır",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Commits → Require contributors to sign off on web-based commits [kapalı]",
+              "alt": []
+            },
+            {
+              "ad": "Archives → Include Git LFS objects in archives [kapalı]",
+              "alt": []
+            },
+            {
+              "ad": "Pushes → Limit how many branches and tags can be updated in a single push [kapalı]",
+              "alt": []
+            },
+            {
+              "ad": "Issues → Auto-close issues with merged linked pull requests [açık]: PR açıklamasında `Closes #12` yazarsan issue kendiliğinden kapanır",
+              "alt": []
+            },
+            {
+              "ad": "Danger Zone: görünürlüğü değiştirme, sahibini aktarma, arşivleme, silme. Hepsi onay ister. Silme geri alınamaz",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "General",
+        "Features",
+        "Allow squash merging",
+        "Automatically delete head branches",
+        "Auto-close issues",
+        "Danger Zone"
+      ],
+      "ipuclari": [
+        "Depo → Settings → General",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Deponun adı, varsayılan dalı ve hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Settings → General: Features ve Pull Requests düğmeleri"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-69",
+      "tur": "yaz",
+      "soru": "Rulesets → \"main koruması\": her seçenek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kural seti, bir dala hangi koşullarda yazılabileceğini belirler. Enforcement status üç değer alır. Active kuralı uygular. Evaluate yalnız kaydeder ve engellemez. Disabled kuralı kapatır. Bypass list, kurala uymak zorunda olmayan kişi ve uygulamaları gösterir.",
+      "ozet": {
+        "konu": "Rulesets → \"main koruması\": her seçenek",
+        "arka": "**Nerede:** Depo → Settings → Rulesets → main koruması (id 27716440)\n\n**Ne işe yarar:** Kural seti, bir dala hangi koşullarda yazılabileceğini belirler. Enforcement status üç değer alır. Active kuralı uygular. Evaluate yalnız kaydeder ve engellemez. Disabled kuralı kapatır. Bypass list, kurala uymak zorunda olmayan kişi ve uygulamaları gösterir.",
+        "nerede": "Depo → Settings → Rulesets → main koruması (id 27716440)",
+        "ne": "Kural seti, bir dala hangi koşullarda yazılabileceğini belirler. Enforcement status üç değer alır. Active kuralı uygular. Evaluate yalnız kaydeder ve engellemez. Disabled kuralı kapatır. Bypass list, kurala uymak zorunda olmayan kişi ve uygulamaları gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-kural-seti.webp",
+            "alt": "Kural seti \"main koruması\": Active, hedef varsayılan dal (main); silmeyi ve zorla göndermeyi engelleyen kurallar"
+          }
+        ],
+        "agac": {
+          "ad": "main koruması [Active, bypass listesi boş, hedef: varsayılan dal]",
+          "alt": [
+            {
+              "ad": "Restrict creations [kapalı] ve Restrict updates [kapalı]: yalnız bypass listesindekiler dal oluşturabilir ya da güncelleyebilir",
+              "alt": []
+            },
+            {
+              "ad": "Restrict deletions [açık]: main silinemez",
+              "alt": []
+            },
+            {
+              "ad": "Require linear history [kapalı]: merge commit'i yasaklar, yalnız squash ya da rebase kalır",
+              "alt": []
+            },
+            {
+              "ad": "Require deployments to succeed [kapalı]: bir ortama yayının başarılı olmasını şart koşar",
+              "alt": []
+            },
+            {
+              "ad": "Require signed commits [kapalı]: imzasız commit main'e giremez",
+              "alt": []
+            },
+            {
+              "ad": "Require a pull request before merging [açık]",
+              "alt": [
+                {
+                  "ad": "Required approvals [0]: tek kişilik depoda onay şartı konamaz, çünkü kendi PR'ını onaylayamazsın",
+                  "alt": []
+                },
+                {
+                  "ad": "Dismiss stale approvals [kapalı], Require review from Code Owners [kapalı], Require approval of the most recent push [kapalı], Require conversation resolution [kapalı]",
+                  "alt": []
+                },
+                {
+                  "ad": "Allowed merge methods [Merge, Squash, Rebase]",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Require status checks to pass [açık]: zorunlu kontrol `kontrol` (Site kontrolü iş akışının işi). \"Require branches to be up to date\" [kapalı]: dal main'in gerisinde olsa da birleşebilir",
+              "alt": []
+            },
+            {
+              "ad": "Block force pushes [açık]: main'in geçmişi yeniden yazılamaz",
+              "alt": []
+            },
+            {
+              "ad": "Require code scanning results [kapalı], Require code quality results [kapalı], Restrict code coverage [kapalı], Automatically request Copilot code review [kapalı]",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "Ruleset",
+        "Enforcement Active",
+        "Bypass list",
+        "Restrict deletions",
+        "Block force pushes",
+        "Required status checks",
+        "kontrol"
+      ],
+      "ipuclari": [
+        "Depo → Settings → Rulesets → main koruması (id 27716440)",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Kural seti, bir dala hangi koşullarda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Rulesets → \"main koruması\": her seçenek"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-69s",
+      "tur": "senaryo",
+      "soru": "PR'da \"Merging is blocked\" yazıyor. Nereye bakarsın?",
+      "cevap": "PR'ın Checks bölümünde `kontrol` işi kırmızı ya da henüz bitmemiş olabilir. Kural seti bu işin geçmesini şart koşuyor. Kırmızıysa kaydını aç, sorunu düzelt, yeni commit gönder.",
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "Ruleset",
+        "Enforcement Active",
+        "Bypass list",
+        "Restrict deletions",
+        "Block force pushes",
+        "Required status checks",
+        "kontrol"
+      ],
+      "ipuclari": [
+        "Depo → Settings → Rulesets → main koruması (id 27716440)",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Kural seti, bir dala hangi koşullarda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Rulesets → \"main koruması\": her seçenek"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-70",
+      "tur": "yaz",
+      "soru": "Actions → General: izinler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir. Senin projelerinde: İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor. Dikkat: Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni \"yalnız GitHub'ın eylemleri\" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.",
+      "ozet": {
+        "konu": "Actions → General: izinler",
+        "arka": "**Nerede:** Depo → Settings → Actions → General\n\n**Ne işe yarar:** İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.\n\n**Senin projelerinde:** İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.\n\n**Dikkat:** Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni \"yalnız GitHub'ın eylemleri\" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.",
+        "nerede": "Depo → Settings → Actions → General",
+        "ne": "İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.",
+        "dikkat": "Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni \"yalnız GitHub'ın eylemleri\" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.",
+        "ekran": [
+          {
+            "src": "ortak/github-actions-ayarlari.webp",
+            "alt": "Actions permissions: hangi eylemlerin kullanılabileceği, eylemlerin tam SHA ile sabitlenmesi ve iş akışı izinleri"
+          }
+        ],
+        "agac": {
+          "ad": "Actions izinleri",
+          "alt": [
+            {
+              "ad": "Actions permissions [bizde: Allow all actions and reusable workflows]: her eylem kullanılabilir. Daraltmak için \"Allow … and select non-…\" seçilir, ardından \"Allow actions created by GitHub\" [kapalı] ve \"Marketplace verified creators\" [kapalı] işaretlenir",
+              "alt": []
+            },
+            {
+              "ad": "Require actions to be pinned to a full-length commit SHA [kapalı]: `actions/checkout@v7` yerine 40 karakterlik commit kimliği ister; etiket sonradan değiştirilse de çalışan kod değişmez",
+              "alt": []
+            },
+            {
+              "ad": "Approval for running fork pull request workflows [bizde: Require approval for first-time contributors]: ilk kez katkı yapanın PR'ında iş akışları onay bekler",
+              "alt": []
+            },
+            {
+              "ad": "Workflow permissions [bizde: Read repository contents and packages permissions]: `GITHUB_TOKEN` varsayılan olarak yalnız okur; yazması gereken iş akışı kendi `permissions:` bölümünde ister",
+              "alt": []
+            },
+            {
+              "ad": "Allow GitHub Actions to create and approve pull requests [açık]: tanıtım videosu iş akışı sonucu PR olarak açtığı için gerekli",
+              "alt": []
+            },
+            {
+              "ad": "Artifact and log retention [90 gün]",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "Actions permissions",
+        "pinned SHA",
+        "Workflow permissions",
+        "GITHUB_TOKEN read",
+        "create pull requests",
+        "retention 90"
+      ],
+      "ipuclari": [
+        "Depo → Settings → Actions → General",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "İş akışlarının hangi hazır eylemleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Actions → General: izinler"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-71",
+      "tur": "yaz",
+      "soru": "Advanced Security: her satır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "GitHub'ın depoyu güvenlik açısından taradığı bütün özellikler burada açılıp kapatılır. Herkese açık depolarda bunların çoğu ücretsizdir. Senin projelerinde: Kendi güvenlik taramamız her pazartesi bütün depoları aynı kurallarla tarıyor (`guvenlik-taramasi.yml`, `docs/GUVENLIK_TEMELI.md`). GitHub'ın özellikleri bunu tamamlıyor.",
+      "ozet": {
+        "konu": "Advanced Security: her satır",
+        "arka": "**Nerede:** Depo → Settings → Advanced Security\n\n**Ne işe yarar:** GitHub'ın depoyu güvenlik açısından taradığı bütün özellikler burada açılıp kapatılır. Herkese açık depolarda bunların çoğu ücretsizdir.\n\n**Senin projelerinde:** Kendi güvenlik taramamız her pazartesi bütün depoları aynı kurallarla tarıyor (`guvenlik-taramasi.yml`, `docs/GUVENLIK_TEMELI.md`). GitHub'ın özellikleri bunu tamamlıyor.",
+        "nerede": "Depo → Settings → Advanced Security",
+        "ne": "GitHub'ın depoyu güvenlik açısından taradığı bütün özellikler burada açılıp kapatılır. Herkese açık depolarda bunların çoğu ücretsizdir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kendi güvenlik taramamız her pazartesi bütün depoları aynı kurallarla tarıyor (`guvenlik-taramasi.yml`, `docs/GUVENLIK_TEMELI.md`). GitHub'ın özellikleri bunu tamamlıyor.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-gelismis-guvenlik.webp",
+            "alt": "Advanced Security: özel güvenlik açığı bildirimi (kapalı), bağımlılık grafiği ve Dependabot satırları"
+          }
+        ],
+        "agac": {
+          "ad": "Advanced Security",
+          "alt": [
+            {
+              "ad": "Private vulnerability reporting [kapalı]: dışarıdan biri bir açık bulursa sana herkese açık issue yerine gizli bildirim gönderebilir",
+              "alt": []
+            },
+            {
+              "ad": "Dependency graph [açık]: depo hangi paketleri kullanıyor",
+              "alt": []
+            },
+            {
+              "ad": "Automatic dependency submission [kapalı]: derleme sırasında ortaya çıkan bağımlılıkları da bildirir",
+              "alt": []
+            },
+            {
+              "ad": "Dependabot alerts [açık]: kullanılan bir pakette açık çıkınca uyarır",
+              "alt": []
+            },
+            {
+              "ad": "Malware alerts [kapalı]: bağımlılıklarda zararlı paket çıkarsa uyarır",
+              "alt": []
+            },
+            {
+              "ad": "Dependabot auto-triage rules [1 kural etkin]: bazı uyarıları kendiliğinden kapatır ya da erteler",
+              "alt": []
+            },
+            {
+              "ad": "Dependabot security updates [açık]: açığı kapatan sürüm için kendiliğinden PR açar",
+              "alt": []
+            },
+            {
+              "ad": "Grouped security updates [kapalı]: aynı paket yöneticisindeki güncellemeleri tek PR'da toplar",
+              "alt": []
+            },
+            {
+              "ad": "Dependabot version updates: `.github/dependabot.yml` ile çalışıyor (\"Edit dependabot.yml\")",
+              "alt": []
+            },
+            {
+              "ad": "CodeQL analysis [kurulmamış, \"Set up\"]: kodda açık arar (JavaScript, TypeScript, Python, Actions). Herkese açık depoda ücretsiz",
+              "alt": []
+            },
+            {
+              "ad": "AI Scan for repositories / pull requests, Scan for AI applications [kapalı]: yapay zekâ kredisi harcar",
+              "alt": []
+            },
+            {
+              "ad": "Copilot Autofix [açık]: CodeQL kurulu olmadığı için bugün işlemiyor",
+              "alt": []
+            },
+            {
+              "ad": "Protection rules: kod taraması kontrolünün hangi önem seviyesinde başarısız sayılacağı (High or higher / Only errors)",
+              "alt": []
+            },
+            {
+              "ad": "Secret Protection [açık]: depoya yanlışlıkla konan anahtarları bulur. Push protection [açık]: anahtar içeren gönderimi baştan engeller",
+              "alt": []
+            }
+          ]
+        },
+        "kars": [
+          {
+            "baslik": "Kendi taramamız",
+            "maddeler": [
+              "başlıklar, lisans, CSP, npm audit / pip-audit",
+              "bütün depolar tek raporda"
+            ]
+          },
+          {
+            "baslik": "CodeQL",
+            "maddeler": [
+              "kodun akışını izler (ör. kullanıcı girdisi süzülmeden sorguya gidiyor mu)",
+              "kendi taramamızın yakalamadığı türden"
+            ]
+          },
+          {
+            "baslik": "Push protection",
+            "maddeler": [
+              "anahtar sızmadan önce durdurur",
+              "sızdıktan sonra bulmaktan daha iyidir"
+            ]
+          }
+        ]
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "Private vulnerability reporting",
+        "Dependabot alerts",
+        "security updates",
+        "CodeQL",
+        "Secret Protection",
+        "Push protection"
+      ],
+      "ipuclari": [
+        "Depo → Settings → Advanced Security",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "GitHub'ın depoyu güvenlik açısından…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Advanced Security: her satır"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-72",
+      "tur": "yaz",
+      "soru": "Secrets, Environments, Pages, Webhooks, Deploy keys, Branches, GitHub Apps: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bu sayfaların hepsi bizde boş ya da tek satırlık. Her birinin ne zaman dolacağını bilmek yeterli.",
+      "ozet": {
+        "konu": "Secrets, Environments, Pages, Webhooks, Deploy keys, Branches, GitHub Apps",
+        "arka": "**Nerede:** Depo → Settings → ilgili menüler\n\n**Ne işe yarar:** Bu sayfaların hepsi bizde boş ya da tek satırlık. Her birinin ne zaman dolacağını bilmek yeterli.",
+        "nerede": "Depo → Settings → ilgili menüler",
+        "ne": "Bu sayfaların hepsi bizde boş ya da tek satırlık. Her birinin ne zaman dolacağını bilmek yeterli.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/github-uygulamalar.webp",
+            "alt": "Kurulu GitHub uygulamaları: ChatGPT Codex Connector, Claude ve Cloudflare Workers and Pages"
+          }
+        ],
+        "agac": {
+          "ad": "Bizde durum (7 Aralık 2026)",
+          "alt": [
+            {
+              "ad": "Secrets and variables → Actions [gizli değer yok, ortam gizli değeri yok]: iş akışları yalnız GitHub'ın kendi verdiği `GITHUB_TOKEN`'ı kullanıyor. Dışarıdaki bir servise yazacak iş akışı gerekirse anahtar buraya konur; çatallardan (fork) gelen PR'lara verilmez",
+              "alt": []
+            },
+            {
+              "ad": "Environments [yok]: \"New environment\" ile ortam açılır; yayına onay şartı ve ortama özel gizli değer için gerekir",
+              "alt": []
+            },
+            {
+              "ad": "Pages [kapalı, kaynak None]: site Cloudflare'de yayında olduğu için GitHub Pages kullanılmıyor",
+              "alt": []
+            },
+            {
+              "ad": "Webhooks [yok]: \"Add webhook\" bir olayda başka bir adrese POST gönderir. Cloudflare bağlantısı GitHub App ile kurulu olduğu için gerek yok",
+              "alt": []
+            },
+            {
+              "ad": "Deploy keys [yok]: tek depoya erişen SSH anahtarı. Sunucu depoyu çekecekse kullanılır; parolası olmadığı için sunucu ele geçirilirse risklidir",
+              "alt": []
+            },
+            {
+              "ad": "Branches → klasik koruma kuralı [yok]: koruma kural setiyle yapılıyor",
+              "alt": []
+            },
+            {
+              "ad": "GitHub Apps [3]: ChatGPT Codex Connector, Claude, Cloudflare Workers and Pages; her birinin \"Configure\" düğmesi hangi depolara erişeceğini seçtirir",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "Actions secrets",
+        "Environments",
+        "Pages None",
+        "Webhooks",
+        "Deploy keys",
+        "GitHub Apps Configure"
+      ],
+      "ipuclari": [
+        "Depo → Settings → ilgili menüler",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Bu sayfaların hepsi bizde boş ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Secrets, Environments, Pages, Webhooks, Deploy keys, Branches, GitHub Apps"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-73",
+      "tur": "yaz",
+      "soru": "Hesap: Password and authentication: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesaba giriş yöntemleri ve iki adımlı doğrulama burada yönetilir. Dikkat: SMS'i ekleme. GitHub da sayfada \"Less secure\" diye uyarıyor, çünkü SMS ele geçirilebilir.",
+      "ozet": {
+        "konu": "Hesap: Password and authentication",
+        "arka": "**Nerede:** Profil → Settings → Password and authentication\n\n**Ne işe yarar:** Hesaba giriş yöntemleri ve iki adımlı doğrulama burada yönetilir.\n\n**Dikkat:** SMS'i ekleme. GitHub da sayfada \"Less secure\" diye uyarıyor, çünkü SMS ele geçirilebilir.",
+        "nerede": "Profil → Settings → Password and authentication",
+        "ne": "Hesaba giriş yöntemleri ve iki adımlı doğrulama burada yönetilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "SMS'i ekleme. GitHub da sayfada \"Less secure\" diye uyarıyor, çünkü SMS ele geçirilebilir.",
+        "ekran": [
+          {
+            "src": "ortak/github-2fa.webp",
+            "alt": "Password and authentication: iki adımlı doğrulamada uygulama ve GitHub Mobile kurulu; SMS önerilmiyor"
+          }
+        ],
+        "agac": {
+          "ad": "Giriş ve doğrulama (bizde)",
+          "alt": [
+            {
+              "ad": "Sign in methods: e-posta (1 doğrulanmış), parola (kurulu), passkey (1), Google (bağlı), Apple (bağlı değil)",
+              "alt": []
+            },
+            {
+              "ad": "Two-factor authentication [kurulu]: doğrulama uygulaması ve GitHub Mobile (1 cihaz). SMS ve güvenlik anahtarı eklenmemiş. GitHub, katkıların nedeniyle 7 Ocak 2027'den itibaren iki adımlı doğrulamayı zorunlu yapacağını yazıyor; bizde zaten açık",
+              "alt": []
+            },
+            {
+              "ad": "Preferred 2FA method: girişte önce sorulacak yöntem (uygulama, passkey ya da GitHub Mobile)",
+              "alt": []
+            },
+            {
+              "ad": "Recovery codes [görüntülenmiş]: telefon kaybolursa hesaba girmenin tek yolu; çevrimdışı bir yerde saklanmalı",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "passkey",
+        "2FA",
+        "GitHub Mobile",
+        "Authenticator app",
+        "Recovery codes",
+        "SMS önerilmez"
+      ],
+      "ipuclari": [
+        "Profil → Settings → Password and authentication",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Hesaba giriş yöntemleri ve iki adımlı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Hesap: Password and authentication"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-74",
+      "tur": "yaz",
+      "soru": "Hesap: Emails ve Notifications: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Emails sayfası hesaba bağlı e-postaları ve bunların gizliliğini yönetir. Notifications sayfası hangi olayın nereye (GitHub, e-posta) bildirileceğini belirler. Dikkat: GitHub sayfada \"tek e-postan var, yedek ekle\" diye uyarıyor. Google hesabına erişimi kaybedersen parola sıfırlama da o adrese gidiyor. İkinci bir doğrulanmış e-posta ekleyip \"Backup email address\" yapmak hesabı kurtarmayı kolaylaştırır.",
+      "ozet": {
+        "konu": "Hesap: Emails ve Notifications",
+        "arka": "**Nerede:** Profil → Settings → Emails; Profil → Settings → Notifications\n\n**Ne işe yarar:** Emails sayfası hesaba bağlı e-postaları ve bunların gizliliğini yönetir. Notifications sayfası hangi olayın nereye (GitHub, e-posta) bildirileceğini belirler.\n\n**Dikkat:** GitHub sayfada \"tek e-postan var, yedek ekle\" diye uyarıyor. Google hesabına erişimi kaybedersen parola sıfırlama da o adrese gidiyor. İkinci bir doğrulanmış e-posta ekleyip \"Backup email address\" yapmak hesabı kurtarmayı kolaylaştırır.",
+        "nerede": "Profil → Settings → Emails; Profil → Settings → Notifications",
+        "ne": "Emails sayfası hesaba bağlı e-postaları ve bunların gizliliğini yönetir. Notifications sayfası hangi olayın nereye (GitHub, e-posta) bildirileceğini belirler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "GitHub sayfada \"tek e-postan var, yedek ekle\" diye uyarıyor. Google hesabına erişimi kaybedersen parola sıfırlama da o adrese gidiyor. İkinci bir doğrulanmış e-posta ekleyip \"Backup email address\" yapmak hesabı kurtarmayı kolaylaştırır.",
+        "ekran": [
+          {
+            "src": "ortak/github-bildirim-ayarlari.webp",
+            "alt": "Notifications: bildirim e-postası, izlenen depolar ve katıldığın konuşmalar için nereye bildirim gideceği"
+          }
+        ],
+        "agac": {
+          "ad": "Bizde",
+          "alt": [
+            {
+              "ad": "Emails: tek doğrulanmış e-posta (Google'a bağlı, birincil). Backup email address: ayrı bir yedek adres yok",
+              "alt": []
+            },
+            {
+              "ad": "Keep my email addresses private [açık]: web'deki commit'lerde gerçek adres yerine GitHub'ın `noreply` adresi kullanılır",
+              "alt": []
+            },
+            {
+              "ad": "Block command line pushes that expose my email [açık]: komut satırından gerçek adresle yapılan commit'i engeller",
+              "alt": []
+            },
+            {
+              "ad": "Notifications → Watching ve Participating: GitHub + e-posta",
+              "alt": []
+            },
+            {
+              "ad": "Customize email updates: Reviews, Pushes, Comments",
+              "alt": []
+            },
+            {
+              "ad": "Actions: GitHub + e-posta, yalnız başarısız iş akışları. Kesinti ve tarama haberleri bu yolla geliyor",
+              "alt": []
+            },
+            {
+              "ad": "Dependabot alerts: GitHub, e-posta ve CLI; haftalık özet e-postası",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "Keep my email private",
+        "noreply",
+        "Backup email",
+        "Notifications",
+        "Failed workflows only"
+      ],
+      "ipuclari": [
+        "Profil → Settings → Emails; Profil → Settings → Notifications",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Emails sayfası hesaba bağlı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Hesap: Emails ve Notifications"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-75",
+      "tur": "yaz",
+      "soru": "Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir. Dikkat: Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan \"Revoke\" ile kaldır.",
+      "ozet": {
+        "konu": "Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar",
+        "arka": "**Nerede:** Profil → Settings → SSH and GPG keys / Applications / Developer settings\n\n**Ne işe yarar:** SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.\n\n**Dikkat:** Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan \"Revoke\" ile kaldır.",
+        "nerede": "Profil → Settings → SSH and GPG keys / Applications / Developer settings",
+        "ne": "SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan \"Revoke\" ile kaldır.",
+        "ekran": [
+          {
+            "src": "ortak/github-oauth.webp",
+            "alt": "Authorized OAuth Apps: GitHub Android (son 2 haftada kullanıldı) ve Perplexity (hiç kullanılmadı)"
+          }
+        ],
+        "agac": {
+          "ad": "Bizde",
+          "alt": [
+            {
+              "ad": "SSH keys [yok], GPG keys [yok], Vigilant mode [kapalı]: git işlemleri HTTPS ve `gh` ile yapılıyor",
+              "alt": []
+            },
+            {
+              "ad": "Installed GitHub Apps [3]: depo ayarlarındakiyle aynı",
+              "alt": []
+            },
+            {
+              "ad": "Authorized OAuth Apps [2]: GitHub Android (son 2 haftada kullanıldı), Perplexity (hiç kullanılmadı)",
+              "alt": []
+            },
+            {
+              "ad": "Personal access tokens: Fine-grained [yok], Tokens (classic) [yok]",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "SSH keys",
+        "GPG",
+        "Vigilant mode",
+        "Authorized OAuth Apps",
+        "Revoke",
+        "Fine-grained tokens"
+      ],
+      "ipuclari": [
+        "Profil → Settings → SSH and GPG keys / Applications / Developer settings",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "SSH and GPG keys sayfasında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-76",
+      "tur": "yaz",
+      "soru": "Hesap: Billing and licensing: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Planı (GitHub Free), aylık ölçülen kullanımı ve ücretsiz kotaları gösterir. \"Usage by products\" sekmeleri Actions, Codespaces, Advanced Security, Git LFS, Models, Packages ve Spark kullanımını ayırır. \"Manage budgets\" harcama sınırı koyar. Senin projelerinde: Kesinti izleme (10 dakikada bir), gece yük testi ve Lighthouse işleri ysfdurak.com deposunda çalıştığı için kullanımın çoğu orada. Depo herkese açık olduğu sürece bunun karşılığı ödenmiyor. Dikkat: ysfdurak.com deposu özel (Private) yapılırsa bu kullanım 12 dolarlık kotayı birkaç günde aşar ve fatura çıkar. Görünürlüğü değiştirmeden önce bu sayfaya bak ve \"Manage budgets\" ile 0 dolarlık sınır koy.",
+      "ozet": {
+        "konu": "Hesap: Billing and licensing",
+        "arka": "**Nerede:** Profil → Settings → Billing and licensing → Overview\n\n**Ne işe yarar:** Planı (GitHub Free), aylık ölçülen kullanımı ve ücretsiz kotaları gösterir. \"Usage by products\" sekmeleri Actions, Codespaces, Advanced Security, Git LFS, Models, Packages ve Spark kullanımını ayırır. \"Manage budgets\" harcama sınırı koyar.\n\n**Senin projelerinde:** Kesinti izleme (10 dakikada bir), gece yük testi ve Lighthouse işleri ysfdurak.com deposunda çalıştığı için kullanımın çoğu orada. Depo herkese açık olduğu sürece bunun karşılığı ödenmiyor.\n\n**Dikkat:** ysfdurak.com deposu özel (Private) yapılırsa bu kullanım 12 dolarlık kotayı birkaç günde aşar ve fatura çıkar. Görünürlüğü değiştirmeden önce bu sayfaya bak ve \"Manage budgets\" ile 0 dolarlık sınır koy.",
+        "nerede": "Profil → Settings → Billing and licensing → Overview",
+        "ne": "Planı (GitHub Free), aylık ölçülen kullanımı ve ücretsiz kotaları gösterir. \"Usage by products\" sekmeleri Actions, Codespaces, Advanced Security, Git LFS, Models, Packages ve Spark kullanımını ayırır. \"Manage budgets\" harcama sınırı koyar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kesinti izleme (10 dakikada bir), gece yük testi ve Lighthouse işleri ysfdurak.com deposunda çalıştığı için kullanımın çoğu orada. Depo herkese açık olduğu sürece bunun karşılığı ödenmiyor.",
+        "dikkat": "ysfdurak.com deposu özel (Private) yapılırsa bu kullanım 12 dolarlık kotayı birkaç günde aşar ve fatura çıkar. Görünürlüğü değiştirmeden önce bu sayfaya bak ve \"Manage budgets\" ile 0 dolarlık sınır koy.",
+        "ekran": [
+          {
+            "src": "ortak/github-fatura.webp",
+            "alt": "Billing Overview: Aralık'ta 77,44 dolarlık ölçülen kullanım, 77,51 dolarlık indirimle sıfırlanıyor; plan GitHub Free"
+          }
+        ],
+        "sayilar": []
+      },
+      "unite": "github",
+      "bolum": "Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+      "anahtar": [
+        "GitHub Free",
+        "metered usage",
+        "public repo indirimi",
+        "Manage budgets",
+        "Actions minutes"
+      ],
+      "ipuclari": [
+        "Profil → Settings → Billing and licensing → Overview",
+        "GitHub › Düğme düğme: depo ve hesap ayarları (Aralık 2026)",
+        "Planı (GitHub Free), aylık ölçülen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### Hesap: Billing and licensing"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-77",
+      "tur": "yaz",
       "soru": "1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot: ne işe yarar, ne zaman kullanılır?",
       "cevap": "GitHub hesabında iki adımlı doğrulama açıldı. Hesap düzeyinde (Settings → Code security) Dependabot alerts ve Dependabot security updates bütün depolar için açıldı: açıklı bir bağımlılık bulununca e-posta gelir ve güncelleme PR'ı kendiliğinden açılır.",
       "ozet": {
@@ -3805,7 +4641,7 @@
       ]
     },
     {
-      "id": "kg-github-69",
+      "id": "kg-github-78",
       "tur": "yaz",
       "soru": "2. 17 depoya dal koruması: geçici token ve PowerShell betiği: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bütün depoların `main` dalına aynı kural kondu: PR zorunlu, testler yeşil olmadan birleştirme yok, zorla gönderme ve dal silme kapalı, birleşen dal kendiliğinden silinir. 17 depoyu tek tek tıklamak yerine PowerShell betiği (`kur.ps1` ve depo başına kural dosyası) kullanıldı. Betik için yalnız \"Administration: Read and write\" yetkili, 7 günlük ince ayarlı (fine-grained) bir token üretildi; iş bitince token silindi. Dikkat: Bu oturumdaki bağlantı dal korumasını ve depo oluşturmayı API'den yapamıyor (403). Yeni depoyu kullanıcı boş açar; korumayı ya betik ya da web arayüzü kurar.",
@@ -3856,7 +4692,7 @@
       ]
     },
     {
-      "id": "kg-github-70",
+      "id": "kg-github-79",
       "tur": "yaz",
       "soru": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yeni üç depoda kural elle kuruldu ve Claude API ile doğruladı. Dikkat: Kural eklenip Save/Create'e basılmadan sayfadan çıkılırsa kaydedilmez. Telefonda GitHub uygulamasında bu ayarlar yok; tarayıcıda masaüstü sitesi açılır.",
@@ -3898,7 +4734,7 @@
       ]
     },
     {
-      "id": "kg-github-70n",
+      "id": "kg-github-79n",
       "tur": "yaz",
       "soru": "3. Web arayüzünden dal koruması (Arıza Defteri, Nabız, Nabız Analiz): adım adım nasıl yaparsın?",
       "cevap": "Branch name pattern `main` → Require a pull request before merging (onay sayısı istenmez: tek kişi) → Require status checks to pass → arama kutusuna `test` yazıp seç → Create. Ardından Settings → General → Pull Requests → Automatically delete head branches.",
@@ -3923,7 +4759,7 @@
       ]
     },
     {
-      "id": "kg-github-71",
+      "id": "kg-github-80",
       "tur": "yaz",
       "soru": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Duruş ve Video İş Etüdü'nün Windows sürümleri önce git etiketi göndererek yayımlanıyordu; bilgisayarda git ile uğraşmamak için iş akışına elle tetikleme eklendi: Actions → Masaüstü (Windows) → Run workflow → `surum` kutusuna `v1.4.1`. İş akışı sürümün `package.json` ile aynı olduğunu denetler, etiketi ve Release'i kendisi oluşturur. ShiftFlow'da ise Release formu doldurulmuş bağlantıyla açılıp yalnız \"Publish release\"e basılır. Dikkat: Bu oturum Release oluşturamıyor ve etiket gönderemiyor; yayın düğmesine kullanıcı basar.",
@@ -3964,7 +4800,7 @@
       ]
     },
     {
-      "id": "kg-github-71n",
+      "id": "kg-github-80n",
       "tur": "yaz",
       "soru": "4. Masaüstü sürümlerini tarayıcıdan yayımlamak: adım adım nasıl yaparsın?",
       "cevap": "```text\nhttps://github.com/ysfdurak/ShiftFlow/releases/new?tag=v3.11.1&target=main&title=ShiftFlow%20v3.11.1\n```",
@@ -3988,7 +4824,7 @@
       ]
     },
     {
-      "id": "kg-github-72",
+      "id": "kg-github-81",
       "tur": "yaz",
       "soru": "5. GitHub Pages'i açmak ve depo bilgileri: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kesit Excel'de Pages, bilgisayara bağlıyken Claude tarafından tarayıcıdan açıldı: Settings → Pages → Branch `main`, klasör `/ (root)` → Save. Depolarda About'taki dişliden açıklama ve site adresi yazıldı; boş Wiki ve Projects kapatıldı.",
@@ -4029,7 +4865,7 @@
       ]
     },
     {
-      "id": "kg-github-73",
+      "id": "kg-github-82",
       "tur": "yaz",
       "soru": "6. Dependabot PR'larıyla çalışmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Dependabot'un açtığı PR testleri geçerse birleştirildi. Eski tabana dayanan PR'a `@dependabot rebase` yorumu yazılarak güncellendi. Büyük sürüm atlayan bir öneri (Emanet'te yeni Python imajı) CI Docker imajını denemediği için kapatılıp Dependabot yalnız yama sürümlerini önerecek şekilde ayarlandı.",
@@ -4070,7 +4906,7 @@
       ]
     },
     {
-      "id": "kg-github-73n",
+      "id": "kg-github-82n",
       "tur": "yaz",
       "soru": "6. Dependabot PR'larıyla çalışmak: adım adım nasıl yaparsın?",
       "cevap": "```yaml\n# .github/dependabot.yml içinde (örnek biçim)\nignore:\n  - dependency-name: \"python\"\n    update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\n```",
