@@ -20,7 +20,7 @@
   function yaz(anahtar, v) { try { localStorage.setItem(anahtar, JSON.stringify(v)); } catch (e) { /* gizli mod: sessizce geç */ } }
   function csvIndir(ad, satirlar) {
     var metin = '﻿' + satirlar.map(function (s) {
-      return s.map(function (h) { h = String(h == null ? '' : h); return /[;"\n]/.test(h) ? '"' + h.replace(/"/g, '""') + '"' : h; }).join(';');
+      return s.map(function (h) { h = String(h == null ? '' : h); if (/^[=+\-@\t\r]/.test(h)) h = "'" + h; /* Excel formül olarak çalıştırmasın */ return /[;"\n]/.test(h) ? '"' + h.replace(/"/g, '""') + '"' : h; }).join(';');
     }).join('\r\n');
     var a = el('a', { href: URL.createObjectURL(new Blob([metin], { type: 'text/csv;charset=utf-8' })), download: ad });
     document.body.appendChild(a); a.click();
