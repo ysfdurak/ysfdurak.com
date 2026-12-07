@@ -302,9 +302,9 @@ ssh-add ~\.ssh\id_ed25519                    # parolayı bir kez sorar
 - config [bizde: Host ysf, User yusuf, HostName maskeli]
 - id_ed25519 ve id_ed25519.pub [12 Kasım 2026'da oluşturuldu, parolalı]
 - known_hosts [son değişiklik 28 Kasım 2026]: sunucunun parmak izi burada
-- ssh-agent [bizde: Stopped, Disabled]: kapalı
+- ssh-agent [okunduğunda: Stopped, Disabled; 7 Aralık'ta açıldı: Running, Automatic]
 **Dikkat:** Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) "Permission denied (publickey)" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.
-**Senin projelerinde:** Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı.
+**Senin projelerinde:** 7 Aralık'ta açıldı (`10-adim6-ssh-agent-ac.cmd`): servis Running / Automatic, anahtar ajanda, `ssh -o BatchMode=yes ysf` parolasız bağlandı. Bu sayede çekirdek güncellemesinde betik sunucunun yeniden açılmasını kendisi bekleyip kontrol edebildi.
 **Anahtar:** ~/.ssh/config, Host ysf, passphrase, ssh-agent Disabled, BatchMode
 
 ### Profil, kodlama ve Türkçe harfler

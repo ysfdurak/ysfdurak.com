@@ -8026,10 +8026,10 @@
       "id": "kg-powershell-windows-32",
       "tur": "yaz",
       "soru": "SSH ayarı ve anahtar: ~/.ssh ve ssh-agent: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "`config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar. Senin projelerinde: Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı. Dikkat: Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
+      "cevap": "`config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar. Senin projelerinde: 7 Aralık'ta açıldı (`10-adim6-ssh-agent-ac.cmd`): servis Running / Automatic, anahtar ajanda, `ssh -o BatchMode=yes ysf` parolasız bağlandı. Bu sayede çekirdek güncellemesinde betik sunucunun yeniden açılmasını kendisi bekleyip kontrol edebildi. Dikkat: Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
       "ozet": {
         "konu": "SSH ayarı ve anahtar: ~/.ssh ve ssh-agent",
-        "arka": "**Nerede:** `C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent\n\n**Ne işe yarar:** `config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar.\n\n**Nasıl:** ```powershell\nGet-Content ~\\.ssh\\config                     # Host ysf → HostName (sunucu adresi), User yusuf\nGet-Service ssh-agent | Select Status, StartType\n# ajanı açmak (Yönetici PowerShell):\nSet-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent\nssh-add ~\\.ssh\\id_ed25519                    # parolayı bir kez sorar\n```\n\n**Senin projelerinde:** Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı.\n\n**Dikkat:** Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
+        "arka": "**Nerede:** `C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent\n\n**Ne işe yarar:** `config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar.\n\n**Nasıl:** ```powershell\nGet-Content ~\\.ssh\\config                     # Host ysf → HostName (sunucu adresi), User yusuf\nGet-Service ssh-agent | Select Status, StartType\n# ajanı açmak (Yönetici PowerShell):\nSet-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent\nssh-add ~\\.ssh\\id_ed25519                    # parolayı bir kez sorar\n```\n\n**Senin projelerinde:** 7 Aralık'ta açıldı (`10-adim6-ssh-agent-ac.cmd`): servis Running / Automatic, anahtar ajanda, `ssh -o BatchMode=yes ysf` parolasız bağlandı. Bu sayede çekirdek güncellemesinde betik sunucunun yeniden açılmasını kendisi bekleyip kontrol edebildi.\n\n**Dikkat:** Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
         "nerede": "`C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent",
         "ne": "`config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar.",
         "olay": "",
@@ -8041,7 +8041,7 @@
         "zaman": "",
         "nasil": "```powershell\nGet-Content ~\\.ssh\\config                     # Host ysf → HostName (sunucu adresi), User yusuf\nGet-Service ssh-agent | Select Status, StartType\n# ajanı açmak (Yönetici PowerShell):\nSet-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent\nssh-add ~\\.ssh\\id_ed25519                    # parolayı bir kez sorar\n```",
         "alternatif": "",
-        "proje": "Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı.",
+        "proje": "7 Aralık'ta açıldı (`10-adim6-ssh-agent-ac.cmd`): servis Running / Automatic, anahtar ajanda, `ssh -o BatchMode=yes ysf` parolasız bağlandı. Bu sayede çekirdek güncellemesinde betik sunucunun yeniden açılmasını kendisi bekleyip kontrol edebildi.",
         "dikkat": "Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
         "agac": {
           "ad": "Bizdeki durum",
@@ -8059,7 +8059,7 @@
               "alt": []
             },
             {
-              "ad": "ssh-agent [bizde: Stopped, Disabled]: kapalı",
+              "ad": "ssh-agent [okunduğunda: Stopped, Disabled; 7 Aralık'ta açıldı: Running, Automatic]",
               "alt": []
             }
           ]

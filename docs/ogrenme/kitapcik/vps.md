@@ -403,7 +403,7 @@ apt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket say�
 sudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)
 ```
 **Sayılar:** Bekleyen paket = 24; Yeniden başlatma = gerekmiyor
-**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
+**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. /boot'ta üç çekirdek duruyor (38, 44, 48); eskisi ileride `sudo apt autoremove` ile kalkar. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
 **Anahtar:** apt list --upgradable, reboot-required, güvenlik dışı paketler
 
 ### Yedek ve zamanlanmış işler: cron
@@ -498,5 +498,5 @@ docker ps --format 'table {{.Names}}\t{{.Status}}' | sort   # geri geldi mi
 
 ### 8. Salt okuma turu, bulgular ve bakım (7 Aralık 2026)
 **Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler "Komut komut" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler aynı gün kullanıcının onayıyla, her biri ayrı bir çift tıklanan betikle sırayla yapıldı; her betik önce ve sonra durumu yazdı: (1) ivme-deneme kaldırıldı: 13 kap, bellek 2,4 → 1,7 GB, 18787 kapandı; (2) derleme önbelleği: 10,39 GB; (3) kullanılmayan 4 imaj: 3,2 GB; disk 23 GB → 9,9 GB (%12 → %6); (4) 19 paket güncellendi, çekirdek bekliyor; (5) sudo okuması: ufw, sshd, fail2ban ve DOCKER-USER beklendiği gibi. İlk kaldırma denemesi hiçbir şey yapmadan bitti (hata defteri: compose proje adı).
-**Sayılar:** Kap = 14 → 13, hepsi sağlıklı; Disk = 23 GB → 9,9 GB; Boşaltılan = 10,39 GB önbellek + 3,2 GB imaj; Güncellenen = 19 paket; Bekleyen = 4 (çekirdek)
+**Sayılar:** Kap = 14 → 13, hepsi sağlıklı; Disk = 23 GB → 9,9 GB; Boşaltılan = 10,39 GB önbellek + 3,2 GB imaj; Güncellenen = 19 + 4 paket; Çekirdek = 7.0.0-44 → 7.0.0-48; Kesinti = 66 sn (ssh geri gelişi)
 **Anahtar:** salt okuma, öneri listesi, ivme-deneme, builder prune, sudo okumaları
