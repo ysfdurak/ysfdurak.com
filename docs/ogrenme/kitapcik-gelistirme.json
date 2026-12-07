@@ -4033,10 +4033,10 @@
       "id": "kg-github-70",
       "tur": "yaz",
       "soru": "Actions → General: izinler: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir. Senin projelerinde: İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor. Dikkat: Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni \"yalnız GitHub'ın eylemleri\" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.",
+      "cevap": "İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir. Senin projelerinde: İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor. Dikkat: İzin daraltıldıktan sonra listede olmayan bir eylemi (ör. `peaceiris/actions-gh-pages`) kullanan iş akışı \"not allowed\" hatasıyla başlamadan düşer. Böyle bir eylem gerçekten gerekiyorsa adı alttaki kutuya yazılır.",
       "ozet": {
         "konu": "Actions → General: izinler",
-        "arka": "**Nerede:** Depo → Settings → Actions → General\n\n**Ne işe yarar:** İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.\n\n**Senin projelerinde:** İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.\n\n**Dikkat:** Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni \"yalnız GitHub'ın eylemleri\" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.",
+        "arka": "**Nerede:** Depo → Settings → Actions → General\n\n**Ne işe yarar:** İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.\n\n**Senin projelerinde:** İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.\n\n**Dikkat:** İzin daraltıldıktan sonra listede olmayan bir eylemi (ör. `peaceiris/actions-gh-pages`) kullanan iş akışı \"not allowed\" hatasıyla başlamadan düşer. Böyle bir eylem gerçekten gerekiyorsa adı alttaki kutuya yazılır.",
         "nerede": "Depo → Settings → Actions → General",
         "ne": "İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.",
         "olay": "",
@@ -4049,7 +4049,7 @@
         "nasil": "",
         "alternatif": "",
         "proje": "İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.",
-        "dikkat": "Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni \"yalnız GitHub'ın eylemleri\" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.",
+        "dikkat": "İzin daraltıldıktan sonra listede olmayan bir eylemi (ör. `peaceiris/actions-gh-pages`) kullanan iş akışı \"not allowed\" hatasıyla başlamadan düşer. Böyle bir eylem gerçekten gerekiyorsa adı alttaki kutuya yazılır.",
         "ekran": [
           {
             "src": "ortak/github-actions-ayarlari.webp",
@@ -4060,7 +4060,7 @@
           "ad": "Actions izinleri",
           "alt": [
             {
-              "ad": "Actions permissions [bizde: Allow all actions and reusable workflows]: her eylem kullanılabilir. Daraltmak için \"Allow … and select non-…\" seçilir, ardından \"Allow actions created by GitHub\" [kapalı] ve \"Marketplace verified creators\" [kapalı] işaretlenir",
+              "ad": "Actions permissions [bizde: Allow ysfdurak, and select non-ysfdurak, actions; 7 Aralık 2026'dan önce Allow all actions]: yalnız kendi eylemlerimiz ve seçilen dış eylemler çalışır. \"Allow actions created by GitHub\" [açık]: `actions/checkout` gibi GitHub'ın kendi eylemleri. \"Marketplace verified creators\" [kapalı]. Altındaki kutuya tek tek izin verilecek eylemler de yazılabilir (bizde boş)",
               "alt": []
             },
             {
@@ -4139,7 +4139,7 @@
           "ad": "Advanced Security",
           "alt": [
             {
-              "ad": "Private vulnerability reporting [kapalı]: dışarıdan biri bir açık bulursa sana herkese açık issue yerine gizli bildirim gönderebilir",
+              "ad": "Private vulnerability reporting [açık, 7 Aralık 2026'dan beri]: dışarıdan biri bir açık bulursa sana herkese açık issue yerine gizli bildirim gönderebilir; bildirim Security sekmesindeki Advisories'e düşer",
               "alt": []
             },
             {
@@ -4155,7 +4155,7 @@
               "alt": []
             },
             {
-              "ad": "Malware alerts [kapalı]: bağımlılıklarda zararlı paket çıkarsa uyarır",
+              "ad": "Malware alerts [açık, 7 Aralık 2026'dan beri]: bağımlılıklarda zararlı paket çıkarsa uyarır",
               "alt": []
             },
             {
@@ -4175,7 +4175,7 @@
               "alt": []
             },
             {
-              "ad": "CodeQL analysis [kurulmamış, \"Set up\"]: kodda açık arar (JavaScript, TypeScript, Python, Actions). Herkese açık depoda ücretsiz",
+              "ad": "CodeQL analysis [Default setup, 7 Aralık 2026'dan beri]: kodda açık arar (GitHub Actions, JavaScript/TypeScript, Python). Her push ve PR'da ve haftada bir çalışır. Herkese açık depoda ücretsiz. Sonuçlar Security sekmesindeki Code scanning'e düşer",
               "alt": []
             },
             {
@@ -4183,7 +4183,7 @@
               "alt": []
             },
             {
-              "ad": "Copilot Autofix [açık]: CodeQL kurulu olmadığı için bugün işlemiyor",
+              "ad": "Copilot Autofix [açık]: CodeQL bulduğu açık için düzeltme önerir",
               "alt": []
             },
             {
@@ -4482,10 +4482,10 @@
       "id": "kg-github-75",
       "tur": "yaz",
       "soru": "Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir. Dikkat: Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan \"Revoke\" ile kaldır.",
+      "cevap": "SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir. Dikkat: Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Bu sayfaya birkaç ayda bir bak; satırda \"Never used\" yazan uygulamayı \"Revoke\" ile kaldır.",
       "ozet": {
         "konu": "Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar",
-        "arka": "**Nerede:** Profil → Settings → SSH and GPG keys / Applications / Developer settings\n\n**Ne işe yarar:** SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.\n\n**Dikkat:** Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan \"Revoke\" ile kaldır.",
+        "arka": "**Nerede:** Profil → Settings → SSH and GPG keys / Applications / Developer settings\n\n**Ne işe yarar:** SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.\n\n**Dikkat:** Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Bu sayfaya birkaç ayda bir bak; satırda \"Never used\" yazan uygulamayı \"Revoke\" ile kaldır.",
         "nerede": "Profil → Settings → SSH and GPG keys / Applications / Developer settings",
         "ne": "SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. \"Vigilant mode\" imzasız commit'leri \"Unverified\" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki \"…\" menüsünden ya da \"Revoke all\" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.",
         "olay": "",
@@ -4498,11 +4498,11 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan \"Revoke\" ile kaldır.",
+        "dikkat": "Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Bu sayfaya birkaç ayda bir bak; satırda \"Never used\" yazan uygulamayı \"Revoke\" ile kaldır.",
         "ekran": [
           {
             "src": "ortak/github-oauth.webp",
-            "alt": "Authorized OAuth Apps: GitHub Android (son 2 haftada kullanıldı) ve Perplexity (hiç kullanılmadı)"
+            "alt": "Authorized OAuth Apps (7 Aralık 2026, temizlikten önce): GitHub Android ve hiç kullanılmamış Perplexity"
           }
         ],
         "agac": {
@@ -4517,7 +4517,7 @@
               "alt": []
             },
             {
-              "ad": "Authorized OAuth Apps [2]: GitHub Android (son 2 haftada kullanıldı), Perplexity (hiç kullanılmadı)",
+              "ad": "Authorized OAuth Apps: GitHub Android (son 2 haftada kullanıldı). Hiç kullanılmamış Perplexity'nin erişimi 7 Aralık 2026'da kaldırıldı",
               "alt": []
             },
             {
@@ -4926,6 +4926,57 @@
         {
           "dosya": "docs/ogrenme/kitapcik/github.md",
           "alinti": "### 6. Dependabot PR'larıyla çalışmak"
+        }
+      ]
+    },
+    {
+      "id": "kg-github-83",
+      "tur": "yaz",
+      "soru": "7. Düğme düğme okuma ve dört düzeltme (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ayar sayfaları düğme düğme okunduğunda altı bulgu çıktı ve beşi aynı gün kapatıldı: - Hiç kullanılmamış Perplexity uygulamasının hesaba erişimi kaldırıldı (Yusuf). - Private vulnerability reporting açıldı. - Malware alerts açıldı. - CodeQL varsayılan kurulumla açıldı. - Actions izni \"bütün eylemler\"den \"kendi eylemlerimiz + GitHub'ın eylemleri\"ne daraltıldı. Altıncı bulgu, yani yedek e-posta eklemek, Yusuf'a kaldı, çünkü doğrulama e-postası ona gidiyor. Dikkat: Bu dört ayar yalnız ysfdurak.com deposuna uygulandı. Öbür depolarda Private vulnerability reporting, Malware alerts ve CodeQL ayrı ayrı açılmalı. Hesap düzeyinde Settings → Code security → Configurations bölümünde bir güvenlik yapılandırması oluşturulup bütün depolara bir kerede de uygulanabilir.",
+      "ozet": {
+        "konu": "7. Düğme düğme okuma ve dört düzeltme (7 Aralık 2026)",
+        "arka": "**Nerede:** ysfdurak.com deposu → Settings → Advanced Security ve Actions → General; hesap → Applications\n\n**Ne işe yarar:** Ayar sayfaları düğme düğme okunduğunda altı bulgu çıktı ve beşi aynı gün kapatıldı:\n- Hiç kullanılmamış Perplexity uygulamasının hesaba erişimi kaldırıldı (Yusuf).\n- Private vulnerability reporting açıldı.\n- Malware alerts açıldı.\n- CodeQL varsayılan kurulumla açıldı.\n- Actions izni \"bütün eylemler\"den \"kendi eylemlerimiz + GitHub'ın eylemleri\"ne daraltıldı.\n\nAltıncı bulgu, yani yedek e-posta eklemek, Yusuf'a kaldı, çünkü doğrulama e-postası ona gidiyor.\n\n**Dikkat:** Bu dört ayar yalnız ysfdurak.com deposuna uygulandı. Öbür depolarda Private vulnerability reporting, Malware alerts ve CodeQL ayrı ayrı açılmalı. Hesap düzeyinde Settings → Code security → Configurations bölümünde bir güvenlik yapılandırması oluşturulup bütün depolara bir kerede de uygulanabilir.",
+        "nerede": "ysfdurak.com deposu → Settings → Advanced Security ve Actions → General; hesap → Applications",
+        "ne": "Ayar sayfaları düğme düğme okunduğunda altı bulgu çıktı ve beşi aynı gün kapatıldı:\n- Hiç kullanılmamış Perplexity uygulamasının hesaba erişimi kaldırıldı (Yusuf).\n- Private vulnerability reporting açıldı.\n- Malware alerts açıldı.\n- CodeQL varsayılan kurulumla açıldı.\n- Actions izni \"bütün eylemler\"den \"kendi eylemlerimiz + GitHub'ın eylemleri\"ne daraltıldı.\n\nAltıncı bulgu, yani yedek e-posta eklemek, Yusuf'a kaldı, çünkü doğrulama e-postası ona gidiyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bu dört ayar yalnız ysfdurak.com deposuna uygulandı. Öbür depolarda Private vulnerability reporting, Malware alerts ve CodeQL ayrı ayrı açılmalı. Hesap düzeyinde Settings → Code security → Configurations bölümünde bir güvenlik yapılandırması oluşturulup bütün depolara bir kerede de uygulanabilir.",
+        "akis": [
+          "Sayfayı oku",
+          "bulguları listele",
+          "onay",
+          "panelden uygula (API yazmaya izin vermediği için)",
+          "değeri API'den ya da sayfayı yenileyip tekrar oku",
+          "bir sonraki PR'da iş akışlarının hâlâ çalıştığını gör"
+        ]
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "Private vulnerability reporting",
+        "Malware alerts",
+        "CodeQL default",
+        "Actions izni daraltma",
+        "OAuth temizliği"
+      ],
+      "ipuclari": [
+        "ysfdurak.com deposu → Settings → Advanced Security ve Actions → General; hesap → Applications",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "Ayar sayfaları düğme düğme okunduğunda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 7. Düğme düğme okuma ve dört düzeltme (7 Aralık 2026)"
         }
       ]
     },
