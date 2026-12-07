@@ -569,6 +569,162 @@ SSH anahtarı: yalnız git push/pull; API'ye erişmez
 **Akış:** Düzeltme: 1.2.0 → 1.2.1 (YAMA) → yeni özellik, geriye uyumlu: 1.2.1 → 1.3.0 (ARA) → kurulum ya da veri biçimi değişti: 1.3.0 → 2.0.0 (ANA)
 **Anahtar:** yama düzeltme, ara özellik, ana uyumsuz
 
+## Düğme düğme: depo ve hesap ayarları (Aralık 2026)
+
+Bu bölüm GitHub'daki ayar sayfalarını düğme düğme anlatır: her düğmenin ne yaptığı, hangi değerleri aldığı ve bizde ne ayarlı olduğu. Depo ayarları ysfdurak.com deposundan okundu; öbür depolar da aynı kalıpla açıldığı için büyük ölçüde aynıdır. Değerler 7 Aralık 2026'da okundu ve hiçbiri değiştirilmedi.
+
+### Settings → General: Features ve Pull Requests düğmeleri
+**Nerede:** Depo → Settings → General
+**Ekran:** ortak/github-ayarlar.webp | Settings → General: solda bütün ayar menüsü, sağda depo adı, varsayılan dal ve özellik düğmeleri
+**Ne işe yarar:** Deponun adı, varsayılan dalı ve hangi sekmelerin açık olacağı bu sayfada seçilir. PR'ların hangi yollarla birleştirileceği de burada belirlenir.
+**Ağaç:** General sayfası
+- Repository name [bizde: ysfdurak.com]: adı değiştirirsen GitHub eski adresi yeni adrese yönlendirir. Ama Cloudflare derlemesindeki depo bağlantısı yeniden kontrol edilmeli
+- Template repository [bizde: kapalı]: açılırsa depo "şablon" olur ve başkaları ondan yeni depo üretebilir
+- Default branch [bizde: main]: PR'ların varsayılan hedefi. Değiştirirsen kural seti ve iş akışlarındaki `main` adlarını da değiştirmek gerekir
+- Releases → Enable release immutability [bizde: kapalı]: yayımlanan sürümün dosyalarının sonradan değiştirilmesini engeller
+- Features
+  - Wikis [bizde: açık; Restrict editing to collaborators only: açık]: wiki sekmesi; yalnız yetkili kişiler düzenler
+  - Issues [bizde: açık]: kesinti ve güvenlik tarama işleri issue açtığı için açık kalmalı
+  - Sponsorships [kapalı], Discussions [kapalı], Projects [açık]
+  - Preserve this repository [bizde: açık]: herkese açık depoyu GitHub Arctic Code Vault gibi arşiv programlarına dahil eder
+- Pull Requests
+  - Allow merge commits [açık, mesaj: Default message], Allow squash merging [açık, başlık: commit ya da PR başlığı, gövde: commit mesajları], Allow rebase merging [açık]: üç birleştirme yolu da açık. Biz squash kullanıyoruz
+  - Always suggest updating pull request branches [kapalı]: dal main'in gerisinde kalınca "Update branch" önerir
+  - Allow auto-merge [kapalı]: açılırsa PR, kontroller geçince kendiliğinden birleşir. Biz bekleme döngüsüyle aynı işi elle yapıyoruz
+  - Automatically delete head branches [açık]: PR birleşince dal silinir; dal listesi temiz kalır
+- Commits → Require contributors to sign off on web-based commits [kapalı]
+- Archives → Include Git LFS objects in archives [kapalı]
+- Pushes → Limit how many branches and tags can be updated in a single push [kapalı]
+- Issues → Auto-close issues with merged linked pull requests [açık]: PR açıklamasında `Closes #12` yazarsan issue kendiliğinden kapanır
+- Danger Zone: görünürlüğü değiştirme, sahibini aktarma, arşivleme, silme. Hepsi onay ister. Silme geri alınamaz
+**Dikkat:** Görünürlüğü Private yapmak ücretsiz Actions dakikalarını bitirir (Billing maddesine bak). Kesinti izleme, yük testi ve Lighthouse işleri bu depoda çalışıyor.
+**Anahtar:** General, Features, Allow squash merging, Automatically delete head branches, Auto-close issues, Danger Zone
+
+### Rulesets → "main koruması": her seçenek
+**Nerede:** Depo → Settings → Rulesets → main koruması (id 27716440)
+**Ekran:** ortak/github-kural-seti.webp | Kural seti "main koruması": Active, hedef varsayılan dal (main); silmeyi ve zorla göndermeyi engelleyen kurallar
+**Ne işe yarar:** Kural seti, bir dala hangi koşullarda yazılabileceğini belirler. Enforcement status üç değer alır. Active kuralı uygular. Evaluate yalnız kaydeder ve engellemez. Disabled kuralı kapatır. Bypass list, kurala uymak zorunda olmayan kişi ve uygulamaları gösterir.
+**Ağaç:** main koruması [Active, bypass listesi boş, hedef: varsayılan dal]
+- Restrict creations [kapalı] ve Restrict updates [kapalı]: yalnız bypass listesindekiler dal oluşturabilir ya da güncelleyebilir
+- Restrict deletions [açık]: main silinemez
+- Require linear history [kapalı]: merge commit'i yasaklar, yalnız squash ya da rebase kalır
+- Require deployments to succeed [kapalı]: bir ortama yayının başarılı olmasını şart koşar
+- Require signed commits [kapalı]: imzasız commit main'e giremez
+- Require a pull request before merging [açık]
+  - Required approvals [0]: tek kişilik depoda onay şartı konamaz, çünkü kendi PR'ını onaylayamazsın
+  - Dismiss stale approvals [kapalı], Require review from Code Owners [kapalı], Require approval of the most recent push [kapalı], Require conversation resolution [kapalı]
+  - Allowed merge methods [Merge, Squash, Rebase]
+- Require status checks to pass [açık]: zorunlu kontrol `kontrol` (Site kontrolü iş akışının işi). "Require branches to be up to date" [kapalı]: dal main'in gerisinde olsa da birleşebilir
+- Block force pushes [açık]: main'in geçmişi yeniden yazılamaz
+- Require code scanning results [kapalı], Require code quality results [kapalı], Restrict code coverage [kapalı], Automatically request Copilot code review [kapalı]
+**Senaryo:** PR'da "Merging is blocked" yazıyor. Nereye bakarsın? → PR'ın Checks bölümünde `kontrol` işi kırmızı ya da henüz bitmemiş olabilir. Kural seti bu işin geçmesini şart koşuyor. Kırmızıysa kaydını aç, sorunu düzelt, yeni commit gönder.
+**Anahtar:** Ruleset, Enforcement Active, Bypass list, Restrict deletions, Block force pushes, Required status checks, kontrol
+
+### Actions → General: izinler
+**Nerede:** Depo → Settings → Actions → General
+**Ekran:** ortak/github-actions-ayarlari.webp | Actions permissions: hangi eylemlerin kullanılabileceği, eylemlerin tam SHA ile sabitlenmesi ve iş akışı izinleri
+**Ne işe yarar:** İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.
+**Ağaç:** Actions izinleri
+- Actions permissions [bizde: Allow all actions and reusable workflows]: her eylem kullanılabilir. Daraltmak için "Allow … and select non-…" seçilir, ardından "Allow actions created by GitHub" [kapalı] ve "Marketplace verified creators" [kapalı] işaretlenir
+- Require actions to be pinned to a full-length commit SHA [kapalı]: `actions/checkout@v7` yerine 40 karakterlik commit kimliği ister; etiket sonradan değiştirilse de çalışan kod değişmez
+- Approval for running fork pull request workflows [bizde: Require approval for first-time contributors]: ilk kez katkı yapanın PR'ında iş akışları onay bekler
+- Workflow permissions [bizde: Read repository contents and packages permissions]: `GITHUB_TOKEN` varsayılan olarak yalnız okur; yazması gereken iş akışı kendi `permissions:` bölümünde ister
+- Allow GitHub Actions to create and approve pull requests [açık]: tanıtım videosu iş akışı sonucu PR olarak açtığı için gerekli
+- Artifact and log retention [90 gün]
+**Senin projelerinde:** İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.
+**Dikkat:** Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni "yalnız GitHub'ın eylemleri" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.
+**Anahtar:** Actions permissions, pinned SHA, Workflow permissions, GITHUB_TOKEN read, create pull requests, retention 90
+
+### Advanced Security: her satır
+**Nerede:** Depo → Settings → Advanced Security
+**Ekran:** ortak/github-gelismis-guvenlik.webp | Advanced Security: özel güvenlik açığı bildirimi (kapalı), bağımlılık grafiği ve Dependabot satırları
+**Ne işe yarar:** GitHub'ın depoyu güvenlik açısından taradığı bütün özellikler burada açılıp kapatılır. Herkese açık depolarda bunların çoğu ücretsizdir.
+**Ağaç:** Advanced Security
+- Private vulnerability reporting [kapalı]: dışarıdan biri bir açık bulursa sana herkese açık issue yerine gizli bildirim gönderebilir
+- Dependency graph [açık]: depo hangi paketleri kullanıyor
+- Automatic dependency submission [kapalı]: derleme sırasında ortaya çıkan bağımlılıkları da bildirir
+- Dependabot alerts [açık]: kullanılan bir pakette açık çıkınca uyarır
+- Malware alerts [kapalı]: bağımlılıklarda zararlı paket çıkarsa uyarır
+- Dependabot auto-triage rules [1 kural etkin]: bazı uyarıları kendiliğinden kapatır ya da erteler
+- Dependabot security updates [açık]: açığı kapatan sürüm için kendiliğinden PR açar
+- Grouped security updates [kapalı]: aynı paket yöneticisindeki güncellemeleri tek PR'da toplar
+- Dependabot version updates: `.github/dependabot.yml` ile çalışıyor ("Edit dependabot.yml")
+- CodeQL analysis [kurulmamış, "Set up"]: kodda açık arar (JavaScript, TypeScript, Python, Actions). Herkese açık depoda ücretsiz
+- AI Scan for repositories / pull requests, Scan for AI applications [kapalı]: yapay zekâ kredisi harcar
+- Copilot Autofix [açık]: CodeQL kurulu olmadığı için bugün işlemiyor
+- Protection rules: kod taraması kontrolünün hangi önem seviyesinde başarısız sayılacağı (High or higher / Only errors)
+- Secret Protection [açık]: depoya yanlışlıkla konan anahtarları bulur. Push protection [açık]: anahtar içeren gönderimi baştan engeller
+**Senin projelerinde:** Kendi güvenlik taramamız her pazartesi bütün depoları aynı kurallarla tarıyor (`guvenlik-taramasi.yml`, `docs/GUVENLIK_TEMELI.md`). GitHub'ın özellikleri bunu tamamlıyor.
+**Karşılaştırma:** Kendi taramamız: başlıklar, lisans, CSP, npm audit / pip-audit; bütün depolar tek raporda
+CodeQL: kodun akışını izler (ör. kullanıcı girdisi süzülmeden sorguya gidiyor mu); kendi taramamızın yakalamadığı türden
+Push protection: anahtar sızmadan önce durdurur; sızdıktan sonra bulmaktan daha iyidir
+**Anahtar:** Private vulnerability reporting, Dependabot alerts, security updates, CodeQL, Secret Protection, Push protection
+
+### Secrets, Environments, Pages, Webhooks, Deploy keys, Branches, GitHub Apps
+**Nerede:** Depo → Settings → ilgili menüler
+**Ekran:** ortak/github-uygulamalar.webp | Kurulu GitHub uygulamaları: ChatGPT Codex Connector, Claude ve Cloudflare Workers and Pages
+**Ne işe yarar:** Bu sayfaların hepsi bizde boş ya da tek satırlık. Her birinin ne zaman dolacağını bilmek yeterli.
+**Ağaç:** Bizde durum (7 Aralık 2026)
+- Secrets and variables → Actions [gizli değer yok, ortam gizli değeri yok]: iş akışları yalnız GitHub'ın kendi verdiği `GITHUB_TOKEN`'ı kullanıyor. Dışarıdaki bir servise yazacak iş akışı gerekirse anahtar buraya konur; çatallardan (fork) gelen PR'lara verilmez
+- Environments [yok]: "New environment" ile ortam açılır; yayına onay şartı ve ortama özel gizli değer için gerekir
+- Pages [kapalı, kaynak None]: site Cloudflare'de yayında olduğu için GitHub Pages kullanılmıyor
+- Webhooks [yok]: "Add webhook" bir olayda başka bir adrese POST gönderir. Cloudflare bağlantısı GitHub App ile kurulu olduğu için gerek yok
+- Deploy keys [yok]: tek depoya erişen SSH anahtarı. Sunucu depoyu çekecekse kullanılır; parolası olmadığı için sunucu ele geçirilirse risklidir
+- Branches → klasik koruma kuralı [yok]: koruma kural setiyle yapılıyor
+- GitHub Apps [3]: ChatGPT Codex Connector, Claude, Cloudflare Workers and Pages; her birinin "Configure" düğmesi hangi depolara erişeceğini seçtirir
+**Anahtar:** Actions secrets, Environments, Pages None, Webhooks, Deploy keys, GitHub Apps Configure
+
+### Hesap: Password and authentication
+**Nerede:** Profil → Settings → Password and authentication
+**Ekran:** ortak/github-2fa.webp | Password and authentication: iki adımlı doğrulamada uygulama ve GitHub Mobile kurulu; SMS önerilmiyor
+**Ne işe yarar:** Hesaba giriş yöntemleri ve iki adımlı doğrulama burada yönetilir.
+**Ağaç:** Giriş ve doğrulama (bizde)
+- Sign in methods: e-posta (1 doğrulanmış), parola (kurulu), passkey (1), Google (bağlı), Apple (bağlı değil)
+- Two-factor authentication [kurulu]: doğrulama uygulaması ve GitHub Mobile (1 cihaz). SMS ve güvenlik anahtarı eklenmemiş. GitHub, katkıların nedeniyle 7 Ocak 2027'den itibaren iki adımlı doğrulamayı zorunlu yapacağını yazıyor; bizde zaten açık
+- Preferred 2FA method: girişte önce sorulacak yöntem (uygulama, passkey ya da GitHub Mobile)
+- Recovery codes [görüntülenmiş]: telefon kaybolursa hesaba girmenin tek yolu; çevrimdışı bir yerde saklanmalı
+**Dikkat:** SMS'i ekleme. GitHub da sayfada "Less secure" diye uyarıyor, çünkü SMS ele geçirilebilir.
+**Anahtar:** passkey, 2FA, GitHub Mobile, Authenticator app, Recovery codes, SMS önerilmez
+
+### Hesap: Emails ve Notifications
+**Nerede:** Profil → Settings → Emails; Profil → Settings → Notifications
+**Ekran:** ortak/github-bildirim-ayarlari.webp | Notifications: bildirim e-postası, izlenen depolar ve katıldığın konuşmalar için nereye bildirim gideceği
+**Ne işe yarar:** Emails sayfası hesaba bağlı e-postaları ve bunların gizliliğini yönetir. Notifications sayfası hangi olayın nereye (GitHub, e-posta) bildirileceğini belirler.
+**Ağaç:** Bizde
+- Emails: tek doğrulanmış e-posta (Google'a bağlı, birincil). Backup email address: ayrı bir yedek adres yok
+- Keep my email addresses private [açık]: web'deki commit'lerde gerçek adres yerine GitHub'ın `noreply` adresi kullanılır
+- Block command line pushes that expose my email [açık]: komut satırından gerçek adresle yapılan commit'i engeller
+- Notifications → Watching ve Participating: GitHub + e-posta
+- Customize email updates: Reviews, Pushes, Comments
+- Actions: GitHub + e-posta, yalnız başarısız iş akışları. Kesinti ve tarama haberleri bu yolla geliyor
+- Dependabot alerts: GitHub, e-posta ve CLI; haftalık özet e-postası
+**Dikkat:** GitHub sayfada "tek e-postan var, yedek ekle" diye uyarıyor. Google hesabına erişimi kaybedersen parola sıfırlama da o adrese gidiyor. İkinci bir doğrulanmış e-posta ekleyip "Backup email address" yapmak hesabı kurtarmayı kolaylaştırır.
+**Anahtar:** Keep my email private, noreply, Backup email, Notifications, Failed workflows only
+
+### Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar
+**Nerede:** Profil → Settings → SSH and GPG keys / Applications / Developer settings
+**Ekran:** ortak/github-oauth.webp | Authorized OAuth Apps: GitHub Android (son 2 haftada kullanıldı) ve Perplexity (hiç kullanılmadı)
+**Ne işe yarar:** SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. "Vigilant mode" imzasız commit'leri "Unverified" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki "…" menüsünden ya da "Revoke all" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.
+**Ağaç:** Bizde
+- SSH keys [yok], GPG keys [yok], Vigilant mode [kapalı]: git işlemleri HTTPS ve `gh` ile yapılıyor
+- Installed GitHub Apps [3]: depo ayarlarındakiyle aynı
+- Authorized OAuth Apps [2]: GitHub Android (son 2 haftada kullanıldı), Perplexity (hiç kullanılmadı)
+- Personal access tokens: Fine-grained [yok], Tokens (classic) [yok]
+**Dikkat:** Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan "Revoke" ile kaldır.
+**Anahtar:** SSH keys, GPG, Vigilant mode, Authorized OAuth Apps, Revoke, Fine-grained tokens
+
+### Hesap: Billing and licensing
+**Nerede:** Profil → Settings → Billing and licensing → Overview
+**Ekran:** ortak/github-fatura.webp | Billing Overview: Aralık'ta 77,44 dolarlık ölçülen kullanım, 77,51 dolarlık indirimle sıfırlanıyor; plan GitHub Free
+**Ne işe yarar:** Planı (GitHub Free), aylık ölçülen kullanımı ve ücretsiz kotaları gösterir. "Usage by products" sekmeleri Actions, Codespaces, Advanced Security, Git LFS, Models, Packages ve Spark kullanımını ayırır. "Manage budgets" harcama sınırı koyar.
+**Sayılar:** 77,44 $ | Aralık'ta ölçülen kullanım (büyük kısmı Actions)
+0 $ | ödenecek tutar; herkese açık depoların Actions kullanımı ücretsiz sayılıyor
+60,19 $ | bu kullanımın ysfdurak.com deposundaki kısmı
+12 $ | özel depolar için ayda dahil Actions hesaplama kotası (bizde 0 kullanılmış)
+**Senin projelerinde:** Kesinti izleme (10 dakikada bir), gece yük testi ve Lighthouse işleri ysfdurak.com deposunda çalıştığı için kullanımın çoğu orada. Depo herkese açık olduğu sürece bunun karşılığı ödenmiyor.
+**Dikkat:** ysfdurak.com deposu özel (Private) yapılırsa bu kullanım 12 dolarlık kotayı birkaç günde aşar ve fatura çıkar. Görünürlüğü değiştirmeden önce bu sayfaya bak ve "Manage budgets" ile 0 dolarlık sınır koy.
+**Anahtar:** GitHub Free, metered usage, public repo indirimi, Manage budgets, Actions minutes
+
 ## Bizim yaptıklarımız: GitHub hesabında adım adım
 
 ### 1. Hesap güvenliği: iki adımlı doğrulama ve Dependabot

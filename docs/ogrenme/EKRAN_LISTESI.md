@@ -38,6 +38,8 @@ Hiçbir ayar değiştirilmez, hiçbir düğmeye basılmaz: yalnız sayfa açıl�
 - [x] Insights: Traffic
 - [x] Hesap Settings: SSH keys, Developer settings → tokens (değerler gizli)
 
+- [x] Billing Overview ve Authorized OAuth Apps (7 Aralık 2026)
+
 ## Sunucu ve Windows
 - [ ] PowerShell'den `ssh ysf` ile bağlanmış terminal (IP gizli)
 - [ ] `docker ps` ve `docker stats` çıktısı
