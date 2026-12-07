@@ -9585,6 +9585,12 @@
         "alternatif": "",
         "proje": "HSTS başlığını Caddy ve Worker yanıtları zaten gönderiyor, bu yüzden Cloudflare'deki HSTS düğmesine gerek kalmadı.",
         "dikkat": "Always Use HTTPS açılmadan önce, ilk kez http:// ile gelen ziyaretçiyi yalnız uygulama yönlendirirse korunuyordu; HSTS başlığı da ancak ilk HTTPS ziyaretinden sonra işe yarar. Ayarın çalıştığını PowerShell'de denetle: `curl.exe -sI http://ysfdurak.com`. Çıktıda `301` ve `Location: https://ysfdurak.com/` görmelisin. Ayar Caddy'nin sertifika almasını bozmaz, çünkü Caddy sahipliği HTTP ile değil DNS kaydıyla kanıtlıyor.",
+        "ekran": [
+          {
+            "src": "ortak/cf-edge-sertifika-2.webp",
+            "alt": "Edge Certificates (7 Aralık 2026): Always Use HTTPS açık, HSTS Cloudflare'de açılmamış (başlığı kod gönderiyor), en düşük TLS 1.2"
+          }
+        ],
         "agac": {
           "ad": "Edge Certificates",
           "alt": [
@@ -9796,6 +9802,12 @@
         "alternatif": "",
         "proje": "",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-ag.webp",
+            "alt": "Network: IPv6 açık, gRPC kapalı, WebSockets açık; altta Pseudo IPv4 ve diğerleri"
+          }
+        ],
         "agac": {
           "ad": "Network",
           "alt": [
@@ -9913,6 +9925,12 @@
         "alternatif": "",
         "proje": "Statik siteler Workers Static Assets ile yayınlanıyor; her yayında dosya adları değiştiği için temizlemeye pek gerek kalmıyor.",
         "dikkat": "Purge ve Invalidate, Worker'ın kendi önbelleğini (Workers Cache) etkilemez. Onu Worker kodu `ctx.cache.purge()` ile temizler.",
+        "ekran": [
+          {
+            "src": "ortak/cf-onbellek.webp",
+            "alt": "Caching → Configuration: önbelleği tamamen ya da seçerek temizleme (Purge), bayat işaretleme (Invalidate) ve önbellek düzeyi"
+          }
+        ],
         "agac": {
           "ad": "Caching Configuration",
           "alt": [
@@ -10096,6 +10114,12 @@
         "alternatif": "",
         "proje": "",
         "dikkat": "Rocket Loader ve 0-RTT dışındakiler zararsızdır. Açarsan PageSpeed ölçümünü önce ve sonra karşılaştır.",
+        "ekran": [
+          {
+            "src": "ortak/cf-hiz-ayarlari.webp",
+            "alt": "Speed Settings: üstte önerilen ayarları tek tıkla açan düğme, altında ölçüm, görsel, içerik ve protokol bölümleri"
+          }
+        ],
         "agac": {
           "ad": "Speed Settings",
           "alt": [
@@ -10289,10 +10313,10 @@
       "id": "ks-cloudflare-86",
       "tur": "yaz",
       "soru": "DNS → Settings: DNSSEC: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler. Senin projelerinde: DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum \"Pending\" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir. Dikkat: DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
+      "cevap": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler. Senin projelerinde: DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi. Durum bir gün \"Pending\" kaldı, 7 Aralık'ta \"Active\" oldu. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir. Dikkat: DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
       "ozet": {
         "konu": "DNS → Settings: DNSSEC",
-        "arka": "**Nerede:** ysfdurak.com → DNS → Settings\n\n**Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.\n\n**Senin projelerinde:** DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum \"Pending\" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.\n\n**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
+        "arka": "**Nerede:** ysfdurak.com → DNS → Settings\n\n**Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.\n\n**Senin projelerinde:** DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi. Durum bir gün \"Pending\" kaldı, 7 Aralık'ta \"Active\" oldu. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.\n\n**Dikkat:** DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
         "nerede": "ysfdurak.com → DNS → Settings",
         "ne": "DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. \"Enable DNSSEC\" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.",
         "olay": "",
@@ -10304,8 +10328,14 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "",
-        "proje": "DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum \"Pending\" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.",
+        "proje": "DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi. Durum bir gün \"Pending\" kaldı, 7 Aralık'ta \"Active\" oldu. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.",
         "dikkat": "DNSSEC açıkken alan adını başka kayıt firmasına taşıyacaksan önce DNSSEC'i kapat. Yoksa taşıma sırasında site erişilemez olur. Durumu öğrenmek için PowerShell'de `Resolve-DnsName ysfdurak.com -Type DS -Server 1.1.1.1` çalıştır; etkinleşince bir DS kaydı döner.",
+        "ekran": [
+          {
+            "src": "ortak/cf-dns-ayarlar.webp",
+            "alt": "DNS → Settings: Cloudflare'in verdiği iki ad sunucusu (alan adı kaydında bunlar yazılı olmalı), altta DNSSEC, çoklu imzalayıcı ve çoklu sağlayıcı ayarları"
+          }
+        ],
         "kars": [
           {
             "baslik": "Kapalı",
@@ -10371,6 +10401,12 @@
         "alternatif": "",
         "proje": "",
         "dikkat": "DDoS dışındaki düğmeler varsayılan güvenlik ayarlarıdır ve bölgeyi kapatmaz. Bir düğmeyi açtıktan sonra MCP bağlantısını ve yük testini mutlaka bir kez dene.",
+        "ekran": [
+          {
+            "src": "ortak/cf-guvenlik-ayarlari.webp",
+            "alt": "Security → Settings: ayarlar tehdit türüne göre gruplu (API abuse, Bot traffic, Client side abuse, DDoS); Cloudflare'in yönetilen kural seti ücretsiz planda da hep açık"
+          }
+        ],
         "agac": {
           "ad": "Security Settings",
           "alt": [
@@ -10487,6 +10523,12 @@
         "alternatif": "",
         "proje": "Güvenlik başlıkları Caddy ve Worker'da kodla gönderiliyor (`GUVENLIK_TEMELI.md`), bu yüzden düğmeler kapalı. Aynı başlığın iki yerden farklı değerle gelmesi de önlenmiş oluyor.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-yonetilen-donusumler.webp",
+            "alt": "Managed Transforms: istek başlıkları için hazır düğmeler, hepsi kapalı; \"True-Client-IP\" düğmesi soluk, çünkü \"Remove visitor IP headers\" ile birlikte açılamıyor"
+          }
+        ],
         "agac": {
           "ad": "Managed Transforms (bizde hepsi kapalı)",
           "alt": [
@@ -10618,10 +10660,10 @@
       "id": "ks-cloudflare-90",
       "tur": "yaz",
       "soru": "Rules → Overview: kural türleri: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur. Senin projelerinde: Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor. Dikkat: Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
+      "cevap": "Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur. Senin projelerinde: İki kural etkin. Redirect Rules'ta \"Redirect from WWW to root\": `www.` ile gelen her isteği 301 ile ana adrese yönlendiriyor (\"Bizim yaptıklarımız\" 4. madde). Configuration Rules'ta \"pusula-etag\": yalnız pusula.ysfdurak.com için Automatic HTTPS Rewrites ve Email Obfuscation'ı kapatıyor; bu ikisi HTML'i değiştirdiği için ETag başlığını siliyordu (\"Bizim yaptıklarımız\" 5. madde). Başlık ve önbellek işlerinin geri kalanı Worker kodunda ve Caddy'de yapılıyor. Dikkat: Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
       "ozet": {
         "konu": "Rules → Overview: kural türleri",
-        "arka": "**Nerede:** ysfdurak.com → Rules → Overview\n\n**Ne işe yarar:** Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.\n\n**Senin projelerinde:** Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor.\n\n**Dikkat:** Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
+        "arka": "**Nerede:** ysfdurak.com → Rules → Overview\n\n**Ne işe yarar:** Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.\n\n**Senin projelerinde:** İki kural etkin. Redirect Rules'ta \"Redirect from WWW to root\": `www.` ile gelen her isteği 301 ile ana adrese yönlendiriyor (\"Bizim yaptıklarımız\" 4. madde). Configuration Rules'ta \"pusula-etag\": yalnız pusula.ysfdurak.com için Automatic HTTPS Rewrites ve Email Obfuscation'ı kapatıyor; bu ikisi HTML'i değiştirdiği için ETag başlığını siliyordu (\"Bizim yaptıklarımız\" 5. madde). Başlık ve önbellek işlerinin geri kalanı Worker kodunda ve Caddy'de yapılıyor.\n\n**Dikkat:** Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
         "nerede": "ysfdurak.com → Rules → Overview",
         "ne": "Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. \"Create rule\" boş bir kural açar, \"Templates\" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.",
         "olay": "",
@@ -10633,10 +10675,16 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "",
-        "proje": "Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor.",
+        "proje": "İki kural etkin. Redirect Rules'ta \"Redirect from WWW to root\": `www.` ile gelen her isteği 301 ile ana adrese yönlendiriyor (\"Bizim yaptıklarımız\" 4. madde). Configuration Rules'ta \"pusula-etag\": yalnız pusula.ysfdurak.com için Automatic HTTPS Rewrites ve Email Obfuscation'ı kapatıyor; bu ikisi HTML'i değiştirdiği için ETag başlığını siliyordu (\"Bizim yaptıklarımız\" 5. madde). Başlık ve önbellek işlerinin geri kalanı Worker kodunda ve Caddy'de yapılıyor.",
         "dikkat": "Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.",
+        "ekran": [
+          {
+            "src": "ortak/cf-kurallar.webp",
+            "alt": "Rules → Overview: www yönlendirmesi ve Pusula yapılandırma kuralı etkin"
+          }
+        ],
         "agac": {
-          "ad": "Kural türleri (bizde hepsi boş)",
+          "ad": "Kural türleri (bizde 2 kural etkin, gerisi boş)",
           "alt": [
             {
               "ad": "Redirect Rules: bir adresi başka bir adrese yönlendirir (301/302). \"Go to Bulk Redirects\" binlerce yönlendirmeyi listeyle yönetir",
@@ -10825,6 +10873,12 @@
         "alternatif": "",
         "proje": "Hiç route yok. Bütün siteler Worker'ın \"Custom domain\" özelliğiyle bağlı.",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-worker-rotalari.webp",
+            "alt": "Workers Routes: rota yok; projeler Worker'a rota yerine özel alan adıyla (Custom Domain) bağlı"
+          }
+        ],
         "kars": [
           {
             "baslik": "Custom domain (bizim yol)",
@@ -10890,6 +10944,12 @@
         "alternatif": "",
         "proje": "Tek VPS olduğu için yük dengeleme anlamsız. Kesinti izleme Health Checks yerine GitHub Actions ile yapılıyor: her 10 dakikada bir bütün canlı adresler dışarıdan açılıyor ve sorun varsa GitHub'da issue açılıyor (`docs/IZLEME.md`).",
         "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-saglik-kontrolu.webp",
+            "alt": "Health Checks: ücretsiz planda hak sıfır (Pro gerekir); artık Smart Shield'in parçası"
+          }
+        ],
         "agac": {
           "ad": "Traffic (bizde hiçbiri açık değil)",
           "alt": [
@@ -11087,7 +11147,13 @@
         "nasil": "",
         "alternatif": "",
         "proje": "Custom rules 0/5, rate limiting 0/1. Hız sınırı uygulamaların kendi kodunda tutuluyor (`docs/GUVENLIK_TEMELI.md`).",
-        "dikkat": ""
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-guvenlik-kurallari.webp",
+            "alt": "Security rules: ücretsiz planda 5 özel kural ve 1 hız sınırı kuralı hakkı; yönetilen kurallar ücretli plan ister. Aralık 2026'da hiç özel kural yok."
+          }
+        ]
       },
       "unite": "cloudflare",
       "bolum": "Düğme düğme: kalan sayfalar ve hesap sayfaları (Aralık 2026)",
@@ -11157,6 +11223,12 @@
         "alternatif": "",
         "proje": "",
         "dikkat": "Compatibility date'i ileri almak çalışma ortamının davranışını değiştirebilir. Bu tarih `wrangler.jsonc` ile birlikte değiştirilir ve önce önizlemede denenir. Build watch paths'i daraltırsan (ör. yalnız `src/*`) yalnız belge değiştiren gönderimler derleme başlatmaz.",
+        "ekran": [
+          {
+            "src": "ortak/cf-worker-ayarlar.webp",
+            "alt": "ysfdurak-com Worker'ının Settings sekmesi: sağda bölümler (Variables and secrets, Bindings, Observability, Runtime, Builds, Trigger events, General, Danger zone); günlükler (Logs) kapalı"
+          }
+        ],
         "agac": {
           "ad": "Worker Settings",
           "alt": [
@@ -11265,6 +11337,12 @@
         "alternatif": "",
         "proje": "ysfdurak-yedek, VPS'te her gece 03:30'da alınan veritabanı yedeklerini 30 gün tutuyor (`sunucu/README.md`). Aday Atölyesi kovaları uygulamanın dosyaları ve önizlemesi için.",
         "dikkat": "Kovada \"Public access\" açarsan içindeki her dosya bağlantıyı bilen herkese açık olur. Yedek kovasında hep kapalı kalmalı.",
+        "ekran": [
+          {
+            "src": "ortak/cf-r2.webp",
+            "alt": "R2: bu ayki işlem sayıları ve toplam 743 kB depolama, faturalanan kullanım 0 $; hesap kimliği gizlendi"
+          }
+        ],
         "sayilar": []
       },
       "unite": "cloudflare",
@@ -11310,6 +11388,12 @@
         "alternatif": "",
         "proje": "ivme-db, ivme-en-db ve aday-atolyesi-db canlı veritabanları. `-onizleme-db` ile bitenler dal önizlemeleri için açılan boş kopyalar (\"Bizim yaptıklarımız\" 7. madde).",
         "dikkat": "Ücretsiz planda 10 veritabanı sınırı var ve her yeni proje için canlı ve önizleme olmak üzere 2 veritabanı gerekiyor. 4 boş yer kaldı. Yeni projede ilk iş bu sayıya bakmak olmalı.",
+        "ekran": [
+          {
+            "src": "ortak/cf-d1.webp",
+            "alt": "D1: 6 veritabanı (ücretsiz planda 10), okunan ve yazılan satır, toplam boyut ve faturalanan kullanım"
+          }
+        ],
         "sayilar": []
       },
       "unite": "cloudflare",
@@ -11335,6 +11419,1003 @@
     },
     {
       "id": "ks-cloudflare-101",
+      "tur": "yaz",
+      "soru": "Overview: alan adının ana sayfası: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Alan adının son 24 saat, 7 gün ya da 30 günlük özetini gösterir: tekil ziyaretçi, toplam istek, önbellekten verilen yüzde, sunulan veri. Altında hızlı ayarlar, bağlı Worker'lar, alan adı kaydı ve DNS kurulum türü (Full) bulunur. Senin projelerinde: Bağlı Worker'lar listede görünüyor (\"Show all connections\" hepsini açar). Kayıt kuruluşu Cloudflare, yenileme 11 Ekim 2027.",
+      "ozet": {
+        "konu": "Overview: alan adının ana sayfası",
+        "arka": "**Nerede:** ysfdurak.com (alan adına tıklayınca açılan ilk sayfa)\n\n**Ne işe yarar:** Alan adının son 24 saat, 7 gün ya da 30 günlük özetini gösterir: tekil ziyaretçi, toplam istek, önbellekten verilen yüzde, sunulan veri. Altında hızlı ayarlar, bağlı Worker'lar, alan adı kaydı ve DNS kurulum türü (Full) bulunur.\n\n**Senin projelerinde:** Bağlı Worker'lar listede görünüyor (\"Show all connections\" hepsini açar). Kayıt kuruluşu Cloudflare, yenileme 11 Ekim 2027.",
+        "nerede": "ysfdurak.com (alan adına tıklayınca açılan ilk sayfa)",
+        "ne": "Alan adının son 24 saat, 7 gün ya da 30 günlük özetini gösterir: tekil ziyaretçi, toplam istek, önbellekten verilen yüzde, sunulan veri. Altında hızlı ayarlar, bağlı Worker'lar, alan adı kaydı ve DNS kurulum türü (Full) bulunur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Bağlı Worker'lar listede görünüyor (\"Show all connections\" hepsini açar). Kayıt kuruluşu Cloudflare, yenileme 11 Ekim 2027.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-alan-ozet.webp",
+            "alt": "ysfdurak.com Overview: solda alan adı düzeyindeki menü, ortada son 24 saatin ziyaretçi, istek ve önbellekten karşılanma oranı (%69)"
+          }
+        ],
+        "agac": {
+          "ad": "Overview hızlı ayarları (bizde hepsi kapalı)",
+          "alt": [
+            {
+              "ad": "Under Attack Mode: her ziyaretçiye birkaç saniyelik tarayıcı denetimi gösterir. Yalnız saldırı sırasında açılır; açık kalırsa MCP istemcileri ve izleme betikleri takılır",
+              "alt": []
+            },
+            {
+              "ad": "Development Mode: 3 saat önbelleği atlar (Caching → Configuration'daki düğmenin aynısı)",
+              "alt": []
+            },
+            {
+              "ad": "Enable Bot Preference Sync: AI Crawl Control ayarlarını robots.txt dosyasının başına ekler",
+              "alt": []
+            },
+            {
+              "ad": "Precursor: otomasyonu davranışa bakarak zaman içinde tespit eder",
+              "alt": []
+            },
+            {
+              "ad": "Markdown for Agents ve Search for Agents: yapay zekâ ajanlarına özel sunum; Pro gerektirir",
+              "alt": []
+            }
+          ]
+        },
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Overview",
+        "Under Attack Mode",
+        "Unique Visitors",
+        "Percent Cached",
+        "Bot Preference Sync"
+      ],
+      "ipuclari": [
+        "ysfdurak.com (alan adına tıklayınca açılan ilk sayfa)",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Alan adının son 24 saat, 7 gün ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Overview: alan adının ana sayfası"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-101s",
+      "tur": "senaryo",
+      "soru": "Bir sabah istek sayısı birden on katına çıkmış. İlk nereye bakarsın?",
+      "cevap": "Security → Analytics'te isteklerin hangi IP'den ve hangi yoldan geldiğine. Gerçek bir saldırıysa Under Attack Mode'u geçici olarak aç, geçince kapat.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Overview",
+        "Under Attack Mode",
+        "Unique Visitors",
+        "Percent Cached",
+        "Bot Preference Sync"
+      ],
+      "ipuclari": [
+        "ysfdurak.com (alan adına tıklayınca açılan ilk sayfa)",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Alan adının son 24 saat, 7 gün ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Overview: alan adının ana sayfası"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-102",
+      "tur": "yaz",
+      "soru": "Analytics ve Observability → Logs: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Analytics sayfasında sekmeler var: Requests, Visitors, Performance, Security, Cache, Origin, DNS ve Rules. \"Add filter\" ile tek bir alt adres, ülke ya da durum kodu seçilir. Logs sayfası istekleri tek tek gösterir: zaman, yöntem, alt adres, yol, durum kodu, önbellek durumu ve ülke. Arama kutusu kendi sorgu dilini kullanır (\"Query language help\"). Senin projelerinde: Logs sayfası, bir kullanıcının \"hata aldım\" dediği anı bulmak için en hızlı yerdir: alt adresi ve saati süz, durum koduna bak.",
+      "ozet": {
+        "konu": "Analytics ve Observability → Logs",
+        "arka": "**Nerede:** ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs\n\n**Ne işe yarar:** Analytics sayfasında sekmeler var: Requests, Visitors, Performance, Security, Cache, Origin, DNS ve Rules. \"Add filter\" ile tek bir alt adres, ülke ya da durum kodu seçilir. Logs sayfası istekleri tek tek gösterir: zaman, yöntem, alt adres, yol, durum kodu, önbellek durumu ve ülke. Arama kutusu kendi sorgu dilini kullanır (\"Query language help\").\n\n**Senin projelerinde:** Logs sayfası, bir kullanıcının \"hata aldım\" dediği anı bulmak için en hızlı yerdir: alt adresi ve saati süz, durum koduna bak.",
+        "nerede": "ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs",
+        "ne": "Analytics sayfasında sekmeler var: Requests, Visitors, Performance, Security, Cache, Origin, DNS ve Rules. \"Add filter\" ile tek bir alt adres, ülke ya da durum kodu seçilir. Logs sayfası istekleri tek tek gösterir: zaman, yöntem, alt adres, yol, durum kodu, önbellek durumu ve ülke. Arama kutusu kendi sorgu dilini kullanır (\"Query language help\").",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Logs sayfası, bir kullanıcının \"hata aldım\" dediği anı bulmak için en hızlı yerdir: alt adresi ve saati süz, durum koduna bak.",
+        "dikkat": "",
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Analytics sekmeleri",
+        "Logs",
+        "Add filter",
+        "Query language",
+        "4xx",
+        "5xx"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Analytics sayfasında sekmeler var:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Analytics ve Observability → Logs"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-102s",
+      "tur": "senaryo",
+      "soru": "Kullanıcı saat 14:05'te Pusula'da hata aldığını söylüyor. Ne yaparsın?",
+      "cevap": "Observability → Logs → Add filter → Host = pusula.ysfdurak.com, zamanı 14:00-14:10 seç. 5xx varsa sorun sunucuda; 4xx ise istek ya da yetki tarafında.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Analytics sekmeleri",
+        "Logs",
+        "Add filter",
+        "Query language",
+        "4xx",
+        "5xx"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Analytics sayfasında sekmeler var:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Analytics ve Observability → Logs"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-103",
+      "tur": "yaz",
+      "soru": "DNS → Records: kayıt listesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Alan adındaki bütün DNS kayıtlarının listesi. Her satırda tür, ad, içerik, proxy durumu ve TTL görünür. Satıra tıklayınca \"Edit\" ile düzenlenir. Üstteki Recommendations kutusu eksik ya da riskli kayıtları önerir. \"Add record\" formu \"DNS → Records: kayıt ekleme formu\" maddesinde anlatıldı. Senin projelerinde: VPS projelerinin A kayıtları turuncu bulutla (Proxied) duruyor. Dikkat: Liste içerik sütununda sunucu IP'sini gösterir. Ekran görüntüsü paylaşmadan önce bu sütunu maskele.",
+      "ozet": {
+        "konu": "DNS → Records: kayıt listesi",
+        "arka": "**Nerede:** ysfdurak.com → DNS → Records\n\n**Ne işe yarar:** Alan adındaki bütün DNS kayıtlarının listesi. Her satırda tür, ad, içerik, proxy durumu ve TTL görünür. Satıra tıklayınca \"Edit\" ile düzenlenir. Üstteki Recommendations kutusu eksik ya da riskli kayıtları önerir. \"Add record\" formu \"DNS → Records: kayıt ekleme formu\" maddesinde anlatıldı.\n\n**Senin projelerinde:** VPS projelerinin A kayıtları turuncu bulutla (Proxied) duruyor.\n\n**Dikkat:** Liste içerik sütununda sunucu IP'sini gösterir. Ekran görüntüsü paylaşmadan önce bu sütunu maskele.",
+        "nerede": "ysfdurak.com → DNS → Records",
+        "ne": "Alan adındaki bütün DNS kayıtlarının listesi. Her satırda tür, ad, içerik, proxy durumu ve TTL görünür. Satıra tıklayınca \"Edit\" ile düzenlenir. Üstteki Recommendations kutusu eksik ya da riskli kayıtları önerir. \"Add record\" formu \"DNS → Records: kayıt ekleme formu\" maddesinde anlatıldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "VPS projelerinin A kayıtları turuncu bulutla (Proxied) duruyor.",
+        "dikkat": "Liste içerik sütununda sunucu IP'sini gösterir. Ekran görüntüsü paylaşmadan önce bu sütunu maskele.",
+        "ekran": [
+          {
+            "src": "ortak/cf-dns.webp",
+            "alt": "DNS → Records: sunucu projelerinin A kayıtları turuncu bulutla (Proxied); 200 kayıt hakkından 34'ü kullanılıyor; üstte DMARC kaydı eksik uyarısı. IP adresleri gizlendi."
+          }
+        ],
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "DNS Records",
+        "Proxied",
+        "200 kayıt sınırı",
+        "Recommendations"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → DNS → Records",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Alan adındaki bütün DNS kayıtlarının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### DNS → Records: kayıt listesi"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-104",
+      "tur": "yaz",
+      "soru": "Email → DMARC Management: rapor ekranı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Alan adı adına kimlerin e-posta gönderdiğini gösterir. \"Email record overview\" bölümünde dört kutu var: DMARC politikası, SPF, DKIM ve BIMI. \"View analysis\" ayrıntıya gider. Alttaki raporlar gönderen servise ya da tarihe göre süzülür.",
+      "ozet": {
+        "konu": "Email → DMARC Management: rapor ekranı",
+        "arka": "**Nerede:** ysfdurak.com → Email → DMARC Management\n\n**Ne işe yarar:** Alan adı adına kimlerin e-posta gönderdiğini gösterir. \"Email record overview\" bölümünde dört kutu var: DMARC politikası, SPF, DKIM ve BIMI. \"View analysis\" ayrıntıya gider. Alttaki raporlar gönderen servise ya da tarihe göre süzülür.",
+        "nerede": "ysfdurak.com → Email → DMARC Management",
+        "ne": "Alan adı adına kimlerin e-posta gönderdiğini gösterir. \"Email record overview\" bölümünde dört kutu var: DMARC politikası, SPF, DKIM ve BIMI. \"View analysis\" ayrıntıya gider. Alttaki raporlar gönderen servise ya da tarihe göre süzülür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-dmarc.webp",
+            "alt": "DMARC Management (6 Aralık 2026, kayıt eklenmeden önce): DMARC kaydı yok (N/A), SPF \"soft fail\" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management"
+          }
+        ],
+        "agac": {
+          "ad": "Email record overview (7 Aralık 2026)",
+          "alt": [
+            {
+              "ad": "DMARC policy: None (uyarı). Rapor topluyor, sahte postayı engellemiyor; raporlar temiz gelince quarantine yapılacak",
+              "alt": []
+            },
+            {
+              "ad": "SPF policy: Soft fail (uyarı). Listede olmayan gönderen \"şüpheli\" sayılır ama reddedilmez",
+              "alt": []
+            },
+            {
+              "ad": "DKIM in use: Yes. Postalar imzalı",
+              "alt": []
+            },
+            {
+              "ad": "BIMI in use: No. Gelen kutusunda logo göstermek için; DMARC en az quarantine olmadan çalışmaz",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "DMARC Management",
+        "SPF soft fail",
+        "DKIM",
+        "BIMI",
+        "View analysis"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Email → DMARC Management",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Alan adı adına kimlerin e-posta…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Email → DMARC Management: rapor ekranı"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-104s",
+      "tur": "senaryo",
+      "soru": "Raporlarda tanımadığın bir servisin ysfdurak.com adına posta gönderdiği görünüyor. Ne anlama gelir?",
+      "cevap": "Ya unuttuğun bir servis (form, bülten) ya da sahte gönderim. Senin servisinse SPF'e ekle; değilse quarantine'e geçmenin zamanı gelmiştir.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "DMARC Management",
+        "SPF soft fail",
+        "DKIM",
+        "BIMI",
+        "View analysis"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Email → DMARC Management",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Alan adı adına kimlerin e-posta…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Email → DMARC Management: rapor ekranı"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-105",
+      "tur": "yaz",
+      "soru": "SSL/TLS → Custom Hostnames ve Security → Account Abuse Protection: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Custom Hostnames, \"Cloudflare for SaaS\" özelliğidir. Müşterilerinin kendi alan adını (ör. `destek.firma.com`) senin uygulamana bağlamasını sağlar; Cloudflare her biri için sertifika üretir. İlk 100 alan adı ücretsiz. Account Abuse Protection sahte hesap açma ve hesap ele geçirme davranışlarını işaretler; şimdilik yalnız Enterprise müşterilerine açık (\"Request access\"). Senin projelerinde: İkisi de kapalı. Custom Hostnames, projeleri kurumlara kendi alan adlarıyla sunmak istediğinde açılacak özelliktir.",
+      "ozet": {
+        "konu": "SSL/TLS → Custom Hostnames ve Security → Account Abuse Protection",
+        "arka": "**Nerede:** ysfdurak.com → SSL/TLS → Custom Hostnames; ysfdurak.com → Security → Account Abuse Protection\n\n**Ne işe yarar:** Custom Hostnames, \"Cloudflare for SaaS\" özelliğidir. Müşterilerinin kendi alan adını (ör. `destek.firma.com`) senin uygulamana bağlamasını sağlar; Cloudflare her biri için sertifika üretir. İlk 100 alan adı ücretsiz. Account Abuse Protection sahte hesap açma ve hesap ele geçirme davranışlarını işaretler; şimdilik yalnız Enterprise müşterilerine açık (\"Request access\").\n\n**Senin projelerinde:** İkisi de kapalı. Custom Hostnames, projeleri kurumlara kendi alan adlarıyla sunmak istediğinde açılacak özelliktir.",
+        "nerede": "ysfdurak.com → SSL/TLS → Custom Hostnames; ysfdurak.com → Security → Account Abuse Protection",
+        "ne": "Custom Hostnames, \"Cloudflare for SaaS\" özelliğidir. Müşterilerinin kendi alan adını (ör. `destek.firma.com`) senin uygulamana bağlamasını sağlar; Cloudflare her biri için sertifika üretir. İlk 100 alan adı ücretsiz. Account Abuse Protection sahte hesap açma ve hesap ele geçirme davranışlarını işaretler; şimdilik yalnız Enterprise müşterilerine açık (\"Request access\").",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İkisi de kapalı. Custom Hostnames, projeleri kurumlara kendi alan adlarıyla sunmak istediğinde açılacak özelliktir.",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Cloudflare for SaaS",
+        "Custom Hostnames",
+        "100 ücretsiz",
+        "Account Abuse Protection"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → SSL/TLS → Custom Hostnames; ysfdurak.com → Security → Account Abuse Protection",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Custom Hostnames, \"Cloudflare for…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### SSL/TLS → Custom Hostnames ve Security → Account Abuse Protection"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-106",
+      "tur": "yaz",
+      "soru": "Security → Overview ve Analytics: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Overview'da \"Scan now\" düğmesi alan adının güvenlik açıklarını tarar. \"Security action items\" listesi önerileri öncelik etiketiyle gösterir. Altında son 30 günün trafik özeti ve \"Detection tools\" bölümünde hangi korumanın çalıştığı yer alır. Analytics sayfasında Traffic, Events ve Sessions sekmeleri var. Hangi isteklerin engellendiği, en çok gelen IP'ler ve örnek istek kayıtları burada görünür. \"Create security rule\" düğmesi süzdüğün trafikten doğrudan kural yazar. Senin projelerinde: Detection tools'ta \"Bot traffic 0/1\" ve \"Precursor 0/1\" çalışıyor; bunlar Bot Fight Mode ile Precursor'un kapalı olmasından. Web app exploits, DDoS, API abuse ve Fraud protection çalışıyor.",
+      "ozet": {
+        "konu": "Security → Overview ve Analytics",
+        "arka": "**Nerede:** ysfdurak.com → Security → Overview / Analytics\n\n**Ne işe yarar:** Overview'da \"Scan now\" düğmesi alan adının güvenlik açıklarını tarar. \"Security action items\" listesi önerileri öncelik etiketiyle gösterir. Altında son 30 günün trafik özeti ve \"Detection tools\" bölümünde hangi korumanın çalıştığı yer alır. Analytics sayfasında Traffic, Events ve Sessions sekmeleri var. Hangi isteklerin engellendiği, en çok gelen IP'ler ve örnek istek kayıtları burada görünür. \"Create security rule\" düğmesi süzdüğün trafikten doğrudan kural yazar.\n\n**Senin projelerinde:** Detection tools'ta \"Bot traffic 0/1\" ve \"Precursor 0/1\" çalışıyor; bunlar Bot Fight Mode ile Precursor'un kapalı olmasından. Web app exploits, DDoS, API abuse ve Fraud protection çalışıyor.",
+        "nerede": "ysfdurak.com → Security → Overview / Analytics",
+        "ne": "Overview'da \"Scan now\" düğmesi alan adının güvenlik açıklarını tarar. \"Security action items\" listesi önerileri öncelik etiketiyle gösterir. Altında son 30 günün trafik özeti ve \"Detection tools\" bölümünde hangi korumanın çalıştığı yer alır. Analytics sayfasında Traffic, Events ve Sessions sekmeleri var. Hangi isteklerin engellendiği, en çok gelen IP'ler ve örnek istek kayıtları burada görünür. \"Create security rule\" düğmesi süzdüğün trafikten doğrudan kural yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Detection tools'ta \"Bot traffic 0/1\" ve \"Precursor 0/1\" çalışıyor; bunlar Bot Fight Mode ile Precursor'un kapalı olmasından. Web app exploits, DDoS, API abuse ve Fraud protection çalışıyor.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-guvenlik-ozet.webp",
+            "alt": "Security Overview: henüz tarama yapılmamış; öneriler listesinde Bot Fight Mode'u açmak (orta) ve AI Labyrinth (düşük) bekliyor"
+          }
+        ],
+        "agac": {
+          "ad": "Security action items (7 Aralık 2026)",
+          "alt": [
+            {
+              "ad": "Bot Fight Mode öner (orta): bilerek kapalı; MCP ve izleme betikleri yüzünden",
+              "alt": []
+            },
+            {
+              "ad": "AI Labyrinth öner (düşük): AI Crawl Control'de tarayıcı başına engel tercih edildi",
+              "alt": []
+            },
+            {
+              "ad": "No DMARC record (düşük): artık geçersiz, kayıt 6 Aralık'ta eklendi; listede bir süre kalıyor",
+              "alt": []
+            },
+            {
+              "ad": "Security.txt öner (düşük): güvenlik araştırmacılarının sana ulaşacağı `/.well-known/security.txt` dosyası",
+              "alt": []
+            }
+          ]
+        },
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Security Overview",
+        "Scan now",
+        "action items",
+        "Detection tools",
+        "Security Analytics",
+        "Create security rule"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Security → Overview / Analytics",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Overview'da \"Scan now\" düğmesi alan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Security → Overview ve Analytics"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-107",
+      "tur": "yaz",
+      "soru": "Security → Web assets: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "API uçlarını (Operations) tanıyıp korumak için kullanılır. Operations sekmesi uçları listeler; \"Discovery\" trafikten uçları kendisi bulur. Schema validation, gelen isteğin API şemasına uyup uymadığına bakar. Client-side resources sayfadaki betikleri izler ve ücretli plandadır. Senin projelerinde: Hiç uç eklenmemiş. İstek doğrulama uygulamaların kendi kodunda yapılıyor.",
+      "ozet": {
+        "konu": "Security → Web assets",
+        "arka": "**Nerede:** ysfdurak.com → Security → Web assets\n\n**Ne işe yarar:** API uçlarını (Operations) tanıyıp korumak için kullanılır. Operations sekmesi uçları listeler; \"Discovery\" trafikten uçları kendisi bulur. Schema validation, gelen isteğin API şemasına uyup uymadığına bakar. Client-side resources sayfadaki betikleri izler ve ücretli plandadır.\n\n**Senin projelerinde:** Hiç uç eklenmemiş. İstek doğrulama uygulamaların kendi kodunda yapılıyor.",
+        "nerede": "ysfdurak.com → Security → Web assets",
+        "ne": "API uçlarını (Operations) tanıyıp korumak için kullanılır. Operations sekmesi uçları listeler; \"Discovery\" trafikten uçları kendisi bulur. Schema validation, gelen isteğin API şemasına uyup uymadığına bakar. Client-side resources sayfadaki betikleri izler ve ücretli plandadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Hiç uç eklenmemiş. İstek doğrulama uygulamaların kendi kodunda yapılıyor.",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Web assets",
+        "Operations",
+        "Discovery",
+        "Schema validation",
+        "Client-side resources"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Security → Web assets",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "API uçlarını (Operations) tanıyıp…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Security → Web assets"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-108",
+      "tur": "yaz",
+      "soru": "Speed → Observatory, Real user monitoring, Synthetic monitoring: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Observatory hız özetini ve önerileri tek sayfada toplar. Gösterdikleri: Core Web Vitals (LCP, INP, CLS), ilk bayta kadar geçen süre (TTFB) ve önbellek oranı. Real user monitoring (RUM) bu ölçüleri gerçek ziyaretçilerin tarayıcısından toplar. Synthetic monitoring seçtiğin adresi Cloudflare'in bir makinesinden açıp ölçer. \"Run browser test\" tek sefer çalıştırır; tekrarlı test de kurulabilir. Senin projelerinde: Speed → Settings'te RUM (Web analytics) \"Enabled\" görünüyor, ama Real user monitoring sayfasında son 24 saatte 0 ziyaret var ve Core Web Vitals \"No data\". Yani ölçüm betiği sayfalara eklenmiyor ya da çalışmıyor; nedeni henüz incelenmedi. Sitelerin güvenlik başlığı (CSP) dışarıdan gelen betiği engelliyor olabilir. Sayfa hızı GitHub Actions'taki haftalık istemci performansı işiyle ölçülüyor. Observatory'nin tek önerisi Smart Shield.",
+      "ozet": {
+        "konu": "Speed → Observatory, Real user monitoring, Synthetic monitoring",
+        "arka": "**Nerede:** ysfdurak.com → Speed → Observatory / Real user monitoring / Synthetic monitoring\n\n**Ne işe yarar:** Observatory hız özetini ve önerileri tek sayfada toplar. Gösterdikleri: Core Web Vitals (LCP, INP, CLS), ilk bayta kadar geçen süre (TTFB) ve önbellek oranı. Real user monitoring (RUM) bu ölçüleri gerçek ziyaretçilerin tarayıcısından toplar. Synthetic monitoring seçtiğin adresi Cloudflare'in bir makinesinden açıp ölçer. \"Run browser test\" tek sefer çalıştırır; tekrarlı test de kurulabilir.\n\n**Senin projelerinde:** Speed → Settings'te RUM (Web analytics) \"Enabled\" görünüyor, ama Real user monitoring sayfasında son 24 saatte 0 ziyaret var ve Core Web Vitals \"No data\". Yani ölçüm betiği sayfalara eklenmiyor ya da çalışmıyor; nedeni henüz incelenmedi. Sitelerin güvenlik başlığı (CSP) dışarıdan gelen betiği engelliyor olabilir. Sayfa hızı GitHub Actions'taki haftalık istemci performansı işiyle ölçülüyor. Observatory'nin tek önerisi Smart Shield.",
+        "nerede": "ysfdurak.com → Speed → Observatory / Real user monitoring / Synthetic monitoring",
+        "ne": "Observatory hız özetini ve önerileri tek sayfada toplar. Gösterdikleri: Core Web Vitals (LCP, INP, CLS), ilk bayta kadar geçen süre (TTFB) ve önbellek oranı. Real user monitoring (RUM) bu ölçüleri gerçek ziyaretçilerin tarayıcısından toplar. Synthetic monitoring seçtiğin adresi Cloudflare'in bir makinesinden açıp ölçer. \"Run browser test\" tek sefer çalıştırır; tekrarlı test de kurulabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Speed → Settings'te RUM (Web analytics) \"Enabled\" görünüyor, ama Real user monitoring sayfasında son 24 saatte 0 ziyaret var ve Core Web Vitals \"No data\". Yani ölçüm betiği sayfalara eklenmiyor ya da çalışmıyor; nedeni henüz incelenmedi. Sitelerin güvenlik başlığı (CSP) dışarıdan gelen betiği engelliyor olabilir. Sayfa hızı GitHub Actions'taki haftalık istemci performansı işiyle ölçülüyor. Observatory'nin tek önerisi Smart Shield.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "RUM",
+            "maddeler": [
+              "gerçek ziyaretçi, gerçek cihaz",
+              "ziyaretçinin tarayıcısına küçük bir betik ekler"
+            ]
+          },
+          {
+            "baslik": "Synthetic",
+            "maddeler": [
+              "tek makine, tekrar edilebilir",
+              "değişiklik öncesi ve sonrasını kıyaslamak için"
+            ]
+          },
+          {
+            "baslik": "Bizim yol (GitHub Actions)",
+            "maddeler": [
+              "ayarlar kodda, her hafta aynı koşul"
+            ]
+          }
+        ],
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Observatory",
+        "Core Web Vitals",
+        "RUM",
+        "Synthetic monitoring",
+        "Run browser test"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Speed → Observatory / Real user monitoring / Synthetic monitoring",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Observatory hız özetini ve önerileri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Speed → Observatory, Real user monitoring, Synthetic monitoring"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-109",
+      "tur": "yaz",
+      "soru": "Speed → Origin Analytics: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cloudflare'in senin sunucuna (kökene) bağlanırken ne yaşadığını gösterir: bağlantı başarısı, yanıt süresi, hata oranı. Altında TCP/TLS bağlantı süreleri ve en çok istenen uçların tablosu var. Bu sayfa yalnız turuncu bulutlu, kökene giden trafiği gösterir; Worker'ları kapsamaz. Senin projelerinde: En çok istenen uçlar Pusula ve Emanet'in `/mcp` adresleri. Diyalog'da `/index.php` isteklerinin yarısı 4xx alıyor; bu istekler PHP sitesi arayan otomatik tarayıcılardan geliyor, siteyle ilgili bir sorun değil.",
+      "ozet": {
+        "konu": "Speed → Origin Analytics",
+        "arka": "**Nerede:** ysfdurak.com → Speed → Origin Analytics\n\n**Ne işe yarar:** Cloudflare'in senin sunucuna (kökene) bağlanırken ne yaşadığını gösterir: bağlantı başarısı, yanıt süresi, hata oranı. Altında TCP/TLS bağlantı süreleri ve en çok istenen uçların tablosu var. Bu sayfa yalnız turuncu bulutlu, kökene giden trafiği gösterir; Worker'ları kapsamaz.\n\n**Senin projelerinde:** En çok istenen uçlar Pusula ve Emanet'in `/mcp` adresleri. Diyalog'da `/index.php` isteklerinin yarısı 4xx alıyor; bu istekler PHP sitesi arayan otomatik tarayıcılardan geliyor, siteyle ilgili bir sorun değil.",
+        "nerede": "ysfdurak.com → Speed → Origin Analytics",
+        "ne": "Cloudflare'in senin sunucuna (kökene) bağlanırken ne yaşadığını gösterir: bağlantı başarısı, yanıt süresi, hata oranı. Altında TCP/TLS bağlantı süreleri ve en çok istenen uçların tablosu var. Bu sayfa yalnız turuncu bulutlu, kökene giden trafiği gösterir; Worker'ları kapsamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "En çok istenen uçlar Pusula ve Emanet'in `/mcp` adresleri. Diyalog'da `/index.php` isteklerinin yarısı 4xx alıyor; bu istekler PHP sitesi arayan otomatik tarayıcılardan geliyor, siteyle ilgili bir sorun değil.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ortak/cf-koken-analizi.webp",
+            "alt": "Origin Analytics (7 gün): kökene bağlantı %99,5, P95 yanıt süresi yaklaşık 700 ms, tek bir 502; sağda yanıt sınıflarının dağılımı"
+          }
+        ],
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Origin Analytics",
+        "P95",
+        "502 Bad Gateway",
+        "TCP/TLS handshake",
+        "Top endpoints"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Speed → Origin Analytics",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Cloudflare'in senin sunucuna (kökene)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Speed → Origin Analytics"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-109s",
+      "tur": "senaryo",
+      "soru": "Origin Analytics'te 502 sayısı birden artmış. Ne anlama gelir?",
+      "cevap": "Cloudflare sunucuya ulaştı ama Caddy arkasındaki uygulama cevap vermedi. Sunucuda `docker ps` ile kabın çalışıp çalışmadığına bak.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Origin Analytics",
+        "P95",
+        "502 Bad Gateway",
+        "TCP/TLS handshake",
+        "Top endpoints"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Speed → Origin Analytics",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Cloudflare'in senin sunucuna (kökene)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Speed → Origin Analytics"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-110",
+      "tur": "yaz",
+      "soru": "AI Crawl Control → Optimization: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yapay zekâ asistanlarının içeriğini nasıl kullandığını gösterir. \"AI Answer retrievals\" bir asistanın cevap verirken sayfayı kaç kez okuduğunu sayar. \"Demand signals\" asistanların erişmek isteyip erişemediği yolları listeler. \"Check your site\" ajan uyumluluğunu test eder, \"Setup AI Search\" içeriği doğal dilde aranabilir yapar. Senin projelerinde: En çok okunan yollar `/mcp` uçları. Demand signals'ta `/.env.bak`, `/backup.sql.gz` ve `/wp-config.php` gibi yollar da var. Bunlar gizli dosya arayan tarayıcılardır; sitelerde bu dosyalar yok, istekler 404 alıyor. Dikkat: Demand signals'ta bir projenin gerçek sayfası çıkıyorsa, ajanların o sayfaya ulaşamadığını gösterir. Yetki ya da yönlendirme ayarına bak.",
+      "ozet": {
+        "konu": "AI Crawl Control → Optimization",
+        "arka": "**Nerede:** ysfdurak.com → AI Crawl Control → Optimization\n\n**Ne işe yarar:** Yapay zekâ asistanlarının içeriğini nasıl kullandığını gösterir. \"AI Answer retrievals\" bir asistanın cevap verirken sayfayı kaç kez okuduğunu sayar. \"Demand signals\" asistanların erişmek isteyip erişemediği yolları listeler. \"Check your site\" ajan uyumluluğunu test eder, \"Setup AI Search\" içeriği doğal dilde aranabilir yapar.\n\n**Senin projelerinde:** En çok okunan yollar `/mcp` uçları. Demand signals'ta `/.env.bak`, `/backup.sql.gz` ve `/wp-config.php` gibi yollar da var. Bunlar gizli dosya arayan tarayıcılardır; sitelerde bu dosyalar yok, istekler 404 alıyor.\n\n**Dikkat:** Demand signals'ta bir projenin gerçek sayfası çıkıyorsa, ajanların o sayfaya ulaşamadığını gösterir. Yetki ya da yönlendirme ayarına bak.",
+        "nerede": "ysfdurak.com → AI Crawl Control → Optimization",
+        "ne": "Yapay zekâ asistanlarının içeriğini nasıl kullandığını gösterir. \"AI Answer retrievals\" bir asistanın cevap verirken sayfayı kaç kez okuduğunu sayar. \"Demand signals\" asistanların erişmek isteyip erişemediği yolları listeler. \"Check your site\" ajan uyumluluğunu test eder, \"Setup AI Search\" içeriği doğal dilde aranabilir yapar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "En çok okunan yollar `/mcp` uçları. Demand signals'ta `/.env.bak`, `/backup.sql.gz` ve `/wp-config.php` gibi yollar da var. Bunlar gizli dosya arayan tarayıcılardır; sitelerde bu dosyalar yok, istekler 404 alıyor.",
+        "dikkat": "Demand signals'ta bir projenin gerçek sayfası çıkıyorsa, ajanların o sayfaya ulaşamadığını gösterir. Yetki ya da yönlendirme ayarına bak.",
+        "ekran": [
+          {
+            "src": "ortak/cf-ai-optimizasyon.webp",
+            "alt": "Optimization: solda en çok okunan yollar (/mcp uçları), sağda erişilemeyen istekler; /.env.bak ve /.git/HEAD arayan tarayıcılar"
+          }
+        ],
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "AI Answer retrievals",
+        "Demand signals",
+        "Check your site",
+        "AI Search"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → AI Crawl Control → Optimization",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Yapay zekâ asistanlarının içeriğini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### AI Crawl Control → Optimization"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-111",
+      "tur": "yaz",
+      "soru": "Agent Readiness → Overview ve Rules → Rule simulator: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Agent Readiness Overview siteyi yapay zekâ ajanları açısından tarar (\"Rescan\") ve öneriler verir. Cloudflare önerilerin yapay zekâ ile üretildiğini ve yanlış olabileceğini not düşüyor. Rule simulator (beta) bir adres ve istek koşulları girdiğinde, Cloudflare'in o isteğe hangi kural ve ayarları uygulayacağını gösterir; gerçek trafiğe dokunmaz. Senin projelerinde: Kural olmadığı için simülatör bugün yalnız bölge ayarlarını gösterir. Kural eklendiğinde yayına almadan önce burada denenmeli.",
+      "ozet": {
+        "konu": "Agent Readiness → Overview ve Rules → Rule simulator",
+        "arka": "**Nerede:** ysfdurak.com → Agent Readiness → Overview; ysfdurak.com → Rules → Rule simulator\n\n**Ne işe yarar:** Agent Readiness Overview siteyi yapay zekâ ajanları açısından tarar (\"Rescan\") ve öneriler verir. Cloudflare önerilerin yapay zekâ ile üretildiğini ve yanlış olabileceğini not düşüyor. Rule simulator (beta) bir adres ve istek koşulları girdiğinde, Cloudflare'in o isteğe hangi kural ve ayarları uygulayacağını gösterir; gerçek trafiğe dokunmaz.\n\n**Senin projelerinde:** Kural olmadığı için simülatör bugün yalnız bölge ayarlarını gösterir. Kural eklendiğinde yayına almadan önce burada denenmeli.",
+        "nerede": "ysfdurak.com → Agent Readiness → Overview; ysfdurak.com → Rules → Rule simulator",
+        "ne": "Agent Readiness Overview siteyi yapay zekâ ajanları açısından tarar (\"Rescan\") ve öneriler verir. Cloudflare önerilerin yapay zekâ ile üretildiğini ve yanlış olabileceğini not düşüyor. Rule simulator (beta) bir adres ve istek koşulları girdiğinde, Cloudflare'in o isteğe hangi kural ve ayarları uygulayacağını gösterir; gerçek trafiğe dokunmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Kural olmadığı için simülatör bugün yalnız bölge ayarlarını gösterir. Kural eklendiğinde yayına almadan önce burada denenmeli.",
+        "dikkat": ""
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Agent Readiness",
+        "Rescan",
+        "Rule simulator",
+        "kural denemesi"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Agent Readiness → Overview; ysfdurak.com → Rules → Rule simulator",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Agent Readiness Overview siteyi yapay…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Agent Readiness → Overview ve Rules → Rule simulator"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-112",
+      "tur": "yaz",
+      "soru": "Caching → Overview ve Access: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Caching Overview önbellek performansını gösterir. Ayrıntılı Cache Analytics (eksik, süresi dolmuş, hiç önbelleğe alınamayan dosyalar) ücretli planlarda açılır. Access, uygulamanın önüne giriş ekranı koyar: kimlik sağlayıcısı (Google, Microsoft vb.) ile giriş, çok adımlı doğrulama, cihaz kontrolü. Uygulamada kod değişikliği gerekmez. Senin projelerinde: Access kurulmamış. Yönetim sayfaları uygulamaların kendi girişiyle korunuyor.",
+      "ozet": {
+        "konu": "Caching → Overview ve Access",
+        "arka": "**Nerede:** ysfdurak.com → Caching → Overview; ysfdurak.com → Access\n\n**Ne işe yarar:** Caching Overview önbellek performansını gösterir. Ayrıntılı Cache Analytics (eksik, süresi dolmuş, hiç önbelleğe alınamayan dosyalar) ücretli planlarda açılır. Access, uygulamanın önüne giriş ekranı koyar: kimlik sağlayıcısı (Google, Microsoft vb.) ile giriş, çok adımlı doğrulama, cihaz kontrolü. Uygulamada kod değişikliği gerekmez.\n\n**Senin projelerinde:** Access kurulmamış. Yönetim sayfaları uygulamaların kendi girişiyle korunuyor.",
+        "nerede": "ysfdurak.com → Caching → Overview; ysfdurak.com → Access",
+        "ne": "Caching Overview önbellek performansını gösterir. Ayrıntılı Cache Analytics (eksik, süresi dolmuş, hiç önbelleğe alınamayan dosyalar) ücretli planlarda açılır. Access, uygulamanın önüne giriş ekranı koyar: kimlik sağlayıcısı (Google, Microsoft vb.) ile giriş, çok adımlı doğrulama, cihaz kontrolü. Uygulamada kod değişikliği gerekmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Access kurulmamış. Yönetim sayfaları uygulamaların kendi girişiyle korunuyor.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "WAF",
+            "maddeler": [
+              "isteğin içeriğine bakar, kimin geldiğini bilmez"
+            ]
+          },
+          {
+            "baslik": "Access",
+            "maddeler": [
+              "kimin geldiğini doğrular",
+              "giriş yapmayan kökene hiç ulaşamaz"
+            ]
+          },
+          {
+            "baslik": "Bizim yol",
+            "maddeler": [
+              "her uygulamanın kendi girişi",
+              "kurum kurulumunda Access bir seçenek olabilir"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Cache Analytics",
+        "Access",
+        "kimlik sağlayıcı",
+        "Zero Trust"
+      ],
+      "ipuclari": [
+        "ysfdurak.com → Caching → Overview; ysfdurak.com → Access",
+        "Cloudflare › Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)",
+        "Caching Overview önbellek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Caching → Overview ve Access"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-113",
+      "tur": "yaz",
+      "soru": "Workers & Pages: uygulama listesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesaptaki bütün Worker'ları listeler. Her satırda uygulamanın adı, alan adı, bağlı GitHub deposu ve son yayının commit mesajı görünür. \"Create application\" yeni Worker açar. Sayfanın altında hesap kimliği ve workers.dev alt alanı yazar. \"Set up Zero Trust\" ile Worker'lara giriş zorunluluğu konabilir. Senin projelerinde: Her satırda yayını tetikleyen commit görünüyor. Bir yayının çıkıp çıkmadığını anlamak için ilk bakılacak yer burası. Dikkat: Günlük 100.000 istek sınırı bütün Worker'ların toplamıdır. MCP trafiği artarsa ilk dolacak sınır bu olur.",
+      "ozet": {
+        "konu": "Workers & Pages: uygulama listesi",
+        "arka": "**Nerede:** Compute → Workers & Pages\n\n**Ne işe yarar:** Hesaptaki bütün Worker'ları listeler. Her satırda uygulamanın adı, alan adı, bağlı GitHub deposu ve son yayının commit mesajı görünür. \"Create application\" yeni Worker açar. Sayfanın altında hesap kimliği ve workers.dev alt alanı yazar. \"Set up Zero Trust\" ile Worker'lara giriş zorunluluğu konabilir.\n\n**Senin projelerinde:** Her satırda yayını tetikleyen commit görünüyor. Bir yayının çıkıp çıkmadığını anlamak için ilk bakılacak yer burası.\n\n**Dikkat:** Günlük 100.000 istek sınırı bütün Worker'ların toplamıdır. MCP trafiği artarsa ilk dolacak sınır bu olur.",
+        "nerede": "Compute → Workers & Pages",
+        "ne": "Hesaptaki bütün Worker'ları listeler. Her satırda uygulamanın adı, alan adı, bağlı GitHub deposu ve son yayının commit mesajı görünür. \"Create application\" yeni Worker açar. Sayfanın altında hesap kimliği ve workers.dev alt alanı yazar. \"Set up Zero Trust\" ile Worker'lara giriş zorunluluğu konabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Her satırda yayını tetikleyen commit görünüyor. Bir yayının çıkıp çıkmadığını anlamak için ilk bakılacak yer burası.",
+        "dikkat": "Günlük 100.000 istek sınırı bütün Worker'ların toplamıdır. MCP trafiği artarsa ilk dolacak sınır bu olur.",
+        "ekran": [
+          {
+            "src": "ortak/cf-workers.webp",
+            "alt": "Workers & Pages: her proje bir uygulama, yanında bağlı GitHub deposu ve son derleme; üstte günlük 100.000 istek hakkından kullanılan"
+          }
+        ],
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Workers & Pages",
+        "Create application",
+        "100k istek",
+        "workers.dev"
+      ],
+      "ipuclari": [
+        "Compute → Workers & Pages",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Hesaptaki bütün Worker'ları listeler.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Workers & Pages: uygulama listesi"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-114",
+      "tur": "yaz",
+      "soru": "KV, Queues, Hyperdrive, Workers AI, AI Gateway, Turnstile: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bunlar Worker'lara bağlanabilen yapı taşlarıdır. Hiçbiri kullanılmıyor, ama ne zaman işe yarayacaklarını bilmek gerekir.",
+      "ozet": {
+        "konu": "KV, Queues, Hyperdrive, Workers AI, AI Gateway, Turnstile",
+        "arka": "**Nerede:** Storage & databases → Workers KV / Postgres & MySQL (Hyperdrive); Compute → Queues; AI → Workers AI / AI Gateway; Protect & connect → Turnstile\n\n**Ne işe yarar:** Bunlar Worker'lara bağlanabilen yapı taşlarıdır. Hiçbiri kullanılmıyor, ama ne zaman işe yarayacaklarını bilmek gerekir.",
+        "nerede": "Storage & databases → Workers KV / Postgres & MySQL (Hyperdrive); Compute → Queues; AI → Workers AI / AI Gateway; Protect & connect → Turnstile",
+        "ne": "Bunlar Worker'lara bağlanabilen yapı taşlarıdır. Hiçbiri kullanılmıyor, ama ne zaman işe yarayacaklarını bilmek gerekir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Yapı taşları (bizde hepsi boş)",
+          "alt": [
+            {
+              "ad": "Workers KV: anahtar-değer deposu; çok okunan, az değişen veri (ayar, önbellek) için. \"Create a KV namespace\"",
+              "alt": []
+            },
+            {
+              "ad": "Queues: kuyruk; uzun işleri (e-posta gönderme, rapor üretme) arka plana atmak için. Ücretsiz planda günde 10.000 işlem",
+              "alt": []
+            },
+            {
+              "ad": "Hyperdrive: var olan PostgreSQL ya da MySQL veritabanına Worker'dan hızlı bağlanmak için. Günde 100.000 sorgu ücretsiz. VPS'teki ortak PostgreSQL'e Worker'dan erişmek gerekirse yol bu",
+              "alt": []
+            },
+            {
+              "ad": "Workers AI: Cloudflare'in kendi makinelerinde çalışan yapay zekâ modelleri (metin, ses, görüntü)",
+              "alt": []
+            },
+            {
+              "ad": "AI Gateway: yapay zekâ isteklerini tek yerden geçirip kaydeder, önbelleğe alır, sınırlar; ilk istekte \"default\" adıyla kendiliğinden kurulur",
+              "alt": []
+            },
+            {
+              "ad": "Turnstile: CAPTCHA yerine geçen, ziyaretçiye çoğu zaman bir şey çözdürmeyen bot doğrulaması. \"Add widget manually\" ile kurulur",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "KV",
+        "Queues",
+        "Hyperdrive",
+        "Workers AI",
+        "AI Gateway",
+        "Turnstile"
+      ],
+      "ipuclari": [
+        "Storage & databases → Workers KV / Postgres & MySQL (Hyperdrive); Compute → Queues; AI → Workers AI / AI Gateway;…",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Bunlar Worker'lara bağlanabilen yapı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### KV, Queues, Hyperdrive, Workers AI, AI Gateway, Turnstile"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-114s",
+      "tur": "senaryo",
+      "soru": "Bir projenin form sayfasına bot kayıtları yağıyor. Hangisini kullanırsın?",
+      "cevap": "Turnstile. Widget oluştur, formun sayfasına ekle, sunucuda `siteverify` ile doğrula.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "KV",
+        "Queues",
+        "Hyperdrive",
+        "Workers AI",
+        "AI Gateway",
+        "Turnstile"
+      ],
+      "ipuclari": [
+        "Storage & databases → Workers KV / Postgres & MySQL (Hyperdrive); Compute → Queues; AI → Workers AI / AI Gateway;…",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Bunlar Worker'lara bağlanabilen yapı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### KV, Queues, Hyperdrive, Workers AI, AI Gateway, Turnstile"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-115",
+      "tur": "yaz",
+      "soru": "Hesap üyeleri, iki adımlı doğrulama ve API token'ları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Members sayfası hesaba kimlerin girebildiğini ve rollerini gösterir; \"Invite members\" ile kişi eklenir. Authentication sayfasında iki adımlı doğrulama yöntemleri seçilir: donanım anahtarı, telefon uygulaması (TOTP) ya da e-posta kodu. API Tokens sayfası betiklerin ve derlemelerin Cloudflare'e erişmek için kullandığı anahtarları listeler. \"Create token\" yeni anahtar üretir; her satırdaki menüden anahtar yenilenir ya da silinir. Senin projelerinde: Giriş Google hesabıyla (Social login) yapılıyor. **Cloudflare'in kendi iki adımlı doğrulaması kapalı (Inactive).** `caddy-sunucu-dns` token'ını VPS'teki Caddy, Let's Encrypt sertifikası alırken DNS kaydı yazmak için kullanıyor. Dikkat: Google hesabında iki adımlı doğrulama açık olsa bile Cloudflare'inkini de açmak önerilir. Hesapta alan adı, DNS ve bütün yayınlar var. Açmak için telefonun gerekir; yol: Authentication → Mobile App Authentication → Set up. Gösterilen kurtarma kodlarını güvenli bir yere kaydet.",
+      "ozet": {
+        "konu": "Hesap üyeleri, iki adımlı doğrulama ve API token'ları",
+        "arka": "**Nerede:** Manage account → Members; profil menüsü → Access Management → Authentication; profil menüsü → API Tokens\n\n**Ne işe yarar:** Members sayfası hesaba kimlerin girebildiğini ve rollerini gösterir; \"Invite members\" ile kişi eklenir. Authentication sayfasında iki adımlı doğrulama yöntemleri seçilir: donanım anahtarı, telefon uygulaması (TOTP) ya da e-posta kodu. API Tokens sayfası betiklerin ve derlemelerin Cloudflare'e erişmek için kullandığı anahtarları listeler. \"Create token\" yeni anahtar üretir; her satırdaki menüden anahtar yenilenir ya da silinir.\n\n**Senin projelerinde:** Giriş Google hesabıyla (Social login) yapılıyor. **Cloudflare'in kendi iki adımlı doğrulaması kapalı (Inactive).** `caddy-sunucu-dns` token'ını VPS'teki Caddy, Let's Encrypt sertifikası alırken DNS kaydı yazmak için kullanıyor.\n\n**Dikkat:** Google hesabında iki adımlı doğrulama açık olsa bile Cloudflare'inkini de açmak önerilir. Hesapta alan adı, DNS ve bütün yayınlar var. Açmak için telefonun gerekir; yol: Authentication → Mobile App Authentication → Set up. Gösterilen kurtarma kodlarını güvenli bir yere kaydet.",
+        "nerede": "Manage account → Members; profil menüsü → Access Management → Authentication; profil menüsü → API Tokens",
+        "ne": "Members sayfası hesaba kimlerin girebildiğini ve rollerini gösterir; \"Invite members\" ile kişi eklenir. Authentication sayfasında iki adımlı doğrulama yöntemleri seçilir: donanım anahtarı, telefon uygulaması (TOTP) ya da e-posta kodu. API Tokens sayfası betiklerin ve derlemelerin Cloudflare'e erişmek için kullandığı anahtarları listeler. \"Create token\" yeni anahtar üretir; her satırdaki menüden anahtar yenilenir ya da silinir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Giriş Google hesabıyla (Social login) yapılıyor. **Cloudflare'in kendi iki adımlı doğrulaması kapalı (Inactive).** `caddy-sunucu-dns` token'ını VPS'teki Caddy, Let's Encrypt sertifikası alırken DNS kaydı yazmak için kullanıyor.",
+        "dikkat": "Google hesabında iki adımlı doğrulama açık olsa bile Cloudflare'inkini de açmak önerilir. Hesapta alan adı, DNS ve bütün yayınlar var. Açmak için telefonun gerekir; yol: Authentication → Mobile App Authentication → Set up. Gösterilen kurtarma kodlarını güvenli bir yere kaydet.",
+        "sayilar": []
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Members",
+        "Super admin",
+        "2FA",
+        "TOTP",
+        "Social login",
+        "API Tokens",
+        "build token",
+        "caddy-sunucu-dns"
+      ],
+      "ipuclari": [
+        "Manage account → Members; profil menüsü → Access Management → Authentication; profil menüsü → API Tokens",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Members sayfası hesaba kimlerin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Hesap üyeleri, iki adımlı doğrulama ve API token'ları"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-115s",
+      "tur": "senaryo",
+      "soru": "`caddy-sunucu-dns` token'ını yanlışlıkla sildin. Ne olur?",
+      "cevap": "Siteler hemen bozulmaz. Ama Caddy sertifikayı yenileyemez; sertifikanın süresi dolunca (en geç 90 gün) siteler sertifika hatası vermeye başlar. Yeni token oluştur (yalnız Zone.DNS Edit yetkisiyle) ve sunucudaki Caddy ayarına yaz.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Members",
+        "Super admin",
+        "2FA",
+        "TOTP",
+        "Social login",
+        "API Tokens",
+        "build token",
+        "caddy-sunucu-dns"
+      ],
+      "ipuclari": [
+        "Manage account → Members; profil menüsü → Access Management → Authentication; profil menüsü → API Tokens",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Members sayfası hesaba kimlerin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Hesap üyeleri, iki adımlı doğrulama ve API token'ları"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-116",
       "tur": "yaz",
       "soru": "1. Alan adını almak (Kasım 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi. Dikkat: Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.",
@@ -11376,7 +12457,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-102",
+      "id": "ks-cloudflare-117",
       "tur": "yaz",
       "soru": "2. Sitenin ilk yayını: GitHub Pages ve gri bulut: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
@@ -11418,7 +12499,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-102s",
+      "id": "ks-cloudflare-117s",
       "tur": "senaryo",
       "soru": "GitHub Pages'e bağlı alan adında turuncu bulut açarsan ne olur?",
       "cevap": "GitHub alan adının kendisine geldiğini doğrulayamaz, sertifika üretemez; site sertifika hatası verir.",
@@ -11443,7 +12524,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-103",
+      "id": "ks-cloudflare-118",
       "tur": "yaz",
       "soru": "3. Siteyi Workers'a taşımak ve Git'e bağlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu. Dikkat: Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
@@ -11485,7 +12566,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-104",
+      "id": "ks-cloudflare-119",
       "tur": "yaz",
       "soru": "4. www'yi ana adrese yönlendirmek, Google'a tanıtmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
@@ -11527,7 +12608,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-105",
+      "id": "ks-cloudflare-120",
       "tur": "yaz",
       "soru": "5. VPS alt alan adları, Full (strict) ve DNS token'ı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı. Dikkat: Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
@@ -11577,7 +12658,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-106",
+      "id": "ks-cloudflare-121",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı. Dikkat: Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.",
@@ -11619,7 +12700,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-106n",
+      "id": "ks-cloudflare-121n",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```",
@@ -11644,7 +12725,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-107",
+      "id": "ks-cloudflare-122",
       "tur": "yaz",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.",
@@ -11686,7 +12767,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-107a",
+      "id": "ks-cloudflare-122a",
       "tur": "mulakatci",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: başka hangi yollar var, neden bu?",
       "cevap": "Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
@@ -11711,7 +12792,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-108",
+      "id": "ks-cloudflare-123",
       "tur": "yaz",
       "soru": "8. DMARC kaydı (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi. Dikkat: p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",
@@ -11765,7 +12846,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-109",
+      "id": "ks-cloudflare-124",
       "tur": "yaz",
       "soru": "9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Panodaki bütün sayfalar düğme düğme okununca üç eksik çıktı ve hepsi aynı gün düzeltildi. Always Use HTTPS kapalıydı, açıldı. En düşük TLS sürümü 1.0'dı, 1.2 yapıldı. DNSSEC kapalıydı, açıldı. Bir bulguya dokunulmadı: Cloudflare'in HSTS düğmesi kapalı kaldı, çünkü HSTS başlığını Caddy ve Worker zaten gönderiyor. Dikkat: DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.",
@@ -11800,7 +12881,7 @@
       "anahtar": [
         "Always Use HTTPS açık",
         "TLS 1.2",
-        "DNSSEC Pending",
+        "DNSSEC Active",
         "HSTS kodda",
         "ikinci yol"
       ],
@@ -11817,7 +12898,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-109s",
+      "id": "ks-cloudflare-124s",
       "tur": "senaryo",
       "soru": "TLS 1.2'ye geçtikten sonra eski bir el terminali siteyi açamıyor. Ne yaparsın?",
       "cevap": "Önce terminalin işletim sistemi güncellenebilir mi, ona bak. Güncellenemiyorsa ve bu cihaz şartsa ayarı geçici olarak 1.1'e indir ve bunu karar olarak yaz.",
@@ -11826,7 +12907,7 @@
       "anahtar": [
         "Always Use HTTPS açık",
         "TLS 1.2",
-        "DNSSEC Pending",
+        "DNSSEC Active",
         "HSTS kodda",
         "ikinci yol"
       ],

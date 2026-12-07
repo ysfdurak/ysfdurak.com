@@ -24,6 +24,10 @@ Hiçbir ayar değiştirilmez, hiçbir düğmeye basılmaz: yalnız sayfa açıl�
 - [x] Storage & databases → D1 ve R2
 - [x] Manage account → Audit logs, Notifications
 - [x] Profil → API Tokens (değerler gizli)
+- [x] Edge Certificates, düzeltmeden sonra (7 Aralık 2026)
+- [x] Speed → Settings, Rules → Managed Transforms
+- [x] Speed → Origin Analytics, AI Crawl Control → Optimization
+- [ ] Bilerek çekilmedi: Observability → Logs ve Security → Analytics örnek kayıtları (ziyaretçi IP'leri), Authentication sayfası (giriş yöntemleri)
 
 ## GitHub (github.com/ysfdurak)
 - [x] Depo ana sayfası: Code sekmesi, dallar, README

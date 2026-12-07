@@ -675,6 +675,7 @@ Bu bölüm her sayfadaki düğmeleri, açma-kapama düğmelerini ve seçim kutul
 
 ### SSL/TLS → Edge Certificates: bütün düğmeler
 **Nerede:** ysfdurak.com → SSL/TLS → Edge Certificates
+**Ekran:** ortak/cf-edge-sertifika-2.webp | Edge Certificates (7 Aralık 2026): Always Use HTTPS açık, HSTS Cloudflare'de açılmamış (başlığı kod gönderiyor), en düşük TLS 1.2
 **Ne işe yarar:** Ziyaretçinin tarayıcısıyla Cloudflare arasındaki HTTPS bağlantısının kurallarını belirler. Sertifikalar bu sayfada listelenir, şifreleme sürümü ve yönlendirme ayarları da burada yapılır.
 **Ağaç:** Edge Certificates
 - Order an advanced certificate: ücretli (Advanced Certificate Manager); sertifikayı kendin seçersin (CA, süre, alan adları). Bizde yok; Worker özel alan adlarının sertifikasını Cloudflare kendisi üretiyor
@@ -711,6 +712,7 @@ Client sertifikası (mTLS): yalnız sertifikası olan cihaz girer; kurum içi AP
 
 ### Network: bütün düğmeler
 **Nerede:** ysfdurak.com → Network
+**Ekran:** ortak/cf-ag.webp | Network: IPv6 açık, gRPC kapalı, WebSockets açık; altta Pseudo IPv4 ve diğerleri
 **Ne işe yarar:** Cloudflare'in hangi bağlantı türlerini kabul edeceğini ve kökene hangi bilgileri ekleyeceğini belirler.
 **Ağaç:** Network
 - IPv6 Compatibility [bizde: açık, kilitli]: IPv6 ile gelen ziyaretçiyi kabul eder, kökene IPv4 ile gider; ücretsiz planda panodan kapatılamıyor
@@ -728,6 +730,7 @@ Client sertifikası (mTLS): yalnız sertifikası olan cihaz girer; kurum içi AP
 
 ### Caching → Configuration: bütün düğmeler
 **Nerede:** ysfdurak.com → Caching → Configuration
+**Ekran:** ortak/cf-onbellek.webp | Caching → Configuration: önbelleği tamamen ya da seçerek temizleme (Purge), bayat işaretleme (Invalidate) ve önbellek düzeyi
 **Ne işe yarar:** Cloudflare'in önbelleğini temizleme düğmeleri ve önbelleğin genel davranışı bu sayfadadır.
 **Ağaç:** Caching Configuration
 - Custom Purge: seçtiğin URL'leri, alt adresleri (hostname), ön ekleri ya da etiketleri önbellekten siler. Sonraki istek kökene gider
@@ -757,6 +760,7 @@ Generic Global / Regional: Enterprise seçenekleri
 
 ### Speed → Settings: bütün düğmeler
 **Nerede:** ysfdurak.com → Speed → Settings
+**Ekran:** ortak/cf-hiz-ayarlari.webp | Speed Settings: üstte önerilen ayarları tek tıkla açan düğme, altında ölçüm, görsel, içerik ve protokol bölümleri
 **Ne işe yarar:** Sayfanın daha hızlı açılması için Cloudflare'in yapabileceği iyileştirmeleri açıp kapatır. "Enable recommended" düğmesi önerilen ayarları tek seferde açar.
 **Ağaç:** Speed Settings
 - Speed Brain [bizde: kapalı]: kullanıcının tıklayacağı sonraki sayfayı tarayıcıya önceden yükletir (Speculation Rules)
@@ -795,8 +799,9 @@ Generic Global / Regional: Enterprise seçenekleri
 
 ### DNS → Settings: DNSSEC
 **Nerede:** ysfdurak.com → DNS → Settings
+**Ekran:** ortak/cf-dns-ayarlar.webp | DNS → Settings: Cloudflare'in verdiği iki ad sunucusu (alan adı kaydında bunlar yazılı olmalı), altta DNSSEC, çoklu imzalayıcı ve çoklu sağlayıcı ayarları
 **Ne işe yarar:** DNSSEC, DNS yanıtlarını imzalar. Böylece araya giren biri sahte bir IP döndüremez. "Enable DNSSEC" düğmesi imzalamayı başlatır. Alan adı Cloudflare Registrar'da olduğu için gereken DS kaydını Cloudflare kayıt kuruluşuna kendisi ekler.
-**Senin projelerinde:** DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi; Cloudflare 24 saat içinde etkinleştiriyor, o süre boyunca durum "Pending" görünür. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.
+**Senin projelerinde:** DNSSEC 6 Aralık 2026'da açıldı ve imzalama algoritması 13 (ECDSA P-256) seçildi. Durum bir gün "Pending" kaldı, 7 Aralık'ta "Active" oldu. DNS → Settings sayfası o gün boş yüklendiği için ayar Domains → Registrations → ysfdurak.com → Settings → Enable DNSSEC yolundan yapıldı. Multi-signer DNSSEC ve Multi-provider DNS de kapalı; bunlar DNS'i birden çok sağlayıcıda tutanlar içindir.
 **Karşılaştırma:** Kapalı: DNS yanıtı imzasız; zehirleme saldırısına karşı ek koruma yok
 Açık (bizde): yanıtlar imzalı; Registrar Cloudflare olduğu için tek tık
 Multi-signer / Multi-provider: DNS'i iki sağlayıcıda tutanlar için; bize gerekmez
@@ -805,6 +810,7 @@ Multi-signer / Multi-provider: DNS'i iki sağlayıcıda tutanlar için; bize ger
 
 ### Security → Settings: bütün düğmeler
 **Nerede:** ysfdurak.com → Security → Settings
+**Ekran:** ortak/cf-guvenlik-ayarlari.webp | Security → Settings: ayarlar tehdit türüne göre gruplu (API abuse, Bot traffic, Client side abuse, DDoS); Cloudflare'in yönetilen kural seti ücretsiz planda da hep açık
 **Ne işe yarar:** Bölgenin bütün güvenlik ayarları burada gruplanmıştır: API abuse, Bot traffic, DDoS attacks, Client-side abuse ve diğerleri. Her grupta "Show all … settings" düğmesi tam listeyi açar.
 **Ağaç:** Security Settings
 - DDoS koruması [her zaman açık, kilitli]: HTTP ve ağ katmanı DDoS kuralları; kapatılamaz. "Configure overrides" ile yalnız hassasiyeti değiştirilebilir
@@ -823,6 +829,7 @@ Multi-signer / Multi-provider: DNS'i iki sağlayıcıda tutanlar için; bize ger
 
 ### Rules → Settings: Managed Transforms
 **Nerede:** ysfdurak.com → Rules → Settings → Managed Transforms
+**Ekran:** ortak/cf-yonetilen-donusumler.webp | Managed Transforms: istek başlıkları için hazır düğmeler, hepsi kapalı; "True-Client-IP" düğmesi soluk, çünkü "Remove visitor IP headers" ile birlikte açılamıyor
 **Ne işe yarar:** Hazır başlık ekleme ve silme düğmeleridir. Kural yazmadan, istek kökene giderken ya da yanıt ziyaretçiye dönerken başlıkları değiştirir.
 **Ağaç:** Managed Transforms (bizde hepsi kapalı)
 - İstek başlıkları (kökene giden)
@@ -853,7 +860,7 @@ Bu bölüm önceki bölümün devamıdır: alan adının geri kalan sayfaları i
 ### Rules → Overview: kural türleri
 **Nerede:** ysfdurak.com → Rules → Overview
 **Ne işe yarar:** Bölgedeki bütün kuralları türlerine göre tek sayfada gösterir. "Create rule" boş bir kural açar, "Templates" hazır örneklerden başlatır. Kurallar sırayla, ilkten sona çalışır. İki kural aynı şeyi değiştirirse sonuncunun dediği olur.
-**Ağaç:** Kural türleri (bizde hepsi boş)
+**Ağaç:** Kural türleri (bizde 2 kural etkin, gerisi boş)
 - Redirect Rules: bir adresi başka bir adrese yönlendirir (301/302). "Go to Bulk Redirects" binlerce yönlendirmeyi listeyle yönetir
 - URL Rewrite Rules: ziyaretçi adres değişikliğini görmez, kökene farklı bir yol gider
 - Configuration Rules: belirli adreslerde bölge ayarını değiştirir (ör. yalnız /api'de Browser integrity check kapalı)
@@ -862,7 +869,8 @@ Bu bölüm önceki bölümün devamıdır: alan adının geri kalan sayfaları i
 - Cache Rules ve Cache Response Rules: neyin, ne kadar süre önbelleğe alınacağı
 - Compression Rules: hangi sıkıştırmanın (gzip, Brotli, Zstandard) kullanılacağı
 - Trace rules: bir isteğin hangi kurallardan geçtiğini izlemek için işaretler
-**Senin projelerinde:** Hiç kural yok. Yönlendirme, başlık ve önbellek işleri Worker kodunda ve Caddy'de yapılıyor, bu yüzden davranış depoda görünüyor ve gözden geçirilebiliyor.
+**Senin projelerinde:** İki kural etkin. Redirect Rules'ta "Redirect from WWW to root": `www.` ile gelen her isteği 301 ile ana adrese yönlendiriyor ("Bizim yaptıklarımız" 4. madde). Configuration Rules'ta "pusula-etag": yalnız pusula.ysfdurak.com için Automatic HTTPS Rewrites ve Email Obfuscation'ı kapatıyor; bu ikisi HTML'i değiştirdiği için ETag başlığını siliyordu ("Bizim yaptıklarımız" 5. madde). Başlık ve önbellek işlerinin geri kalanı Worker kodunda ve Caddy'de yapılıyor.
+**Ekran:** ortak/cf-kurallar.webp | Rules → Overview: www yönlendirmesi ve Pusula yapılandırma kuralı etkin
 **Dikkat:** Aynı işi hem kuralla hem kodla yaparsan hata ararken iki yere bakmak gerekir. Bir yeri seç ve proje dokümanına yaz.
 **Anahtar:** Create rule, Templates, Redirect Rules, Origin Rules, Configuration Rules, sıra, son kural kazanır
 
@@ -885,6 +893,7 @@ Snippets: kod gerekir ama ücretli; ücretsiz planda aynı işi Worker yapar
 
 ### Workers Routes: route ile özel alan adı farkı
 **Nerede:** ysfdurak.com → Workers Routes
+**Ekran:** ortak/cf-worker-rotalari.webp | Workers Routes: rota yok; projeler Worker'a rota yerine özel alan adıyla (Custom Domain) bağlı
 **Ne işe yarar:** Bir adres kalıbını (ör. `ysfdurak.com/api/*`) bir Worker'a bağlar. Bu kalıba gelen istekte önce Worker çalışır. "Add route" yeni bağlantı ekler, "Manage Workers" Worker listesine gider.
 **Senin projelerinde:** Hiç route yok. Bütün siteler Worker'ın "Custom domain" özelliğiyle bağlı.
 **Karşılaştırma:** Custom domain (bizim yol): alt adresin tamamı Worker'ındır; DNS kaydını ve sertifikayı Cloudflare kendisi kurar
@@ -894,6 +903,7 @@ Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koya
 
 ### Traffic ve Web3: ücretli trafik ürünleri
 **Nerede:** ysfdurak.com → Traffic (Argo Smart Routing, Load Balancing, Health Checks, Waiting Room); Web3
+**Ekran:** ortak/cf-saglik-kontrolu.webp | Health Checks: ücretsiz planda hak sıfır (Pro gerekir); artık Smart Shield'in parçası
 **Ne işe yarar:** Argo Smart Routing trafiği Cloudflare ağında en hızlı yoldan taşır. Load Balancing birden çok sunucu arasında yük dağıtır. Health Checks sunucu çökünce haber verir. Waiting Room ani kalabalıkta ziyaretçiyi sıraya alır.
 **Ağaç:** Traffic (bizde hiçbiri açık değil)
 - Argo Smart Routing: kullanıma göre ücretli; panoda ilk GB için ayda 5 dolar, sonraki her GB 0,10 dolar yazıyor; "Activate Argo"
@@ -924,6 +934,7 @@ Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koya
 
 ### Security → Security rules
 **Nerede:** ysfdurak.com → Security → Security rules
+**Ekran:** ortak/cf-guvenlik-kurallari.webp | Security rules: ücretsiz planda 5 özel kural ve 1 hız sınırı kuralı hakkı; yönetilen kurallar ücretli plan ister. Aralık 2026'da hiç özel kural yok.
 **Ne işe yarar:** Kendi güvenlik kurallarını yazdığın yer. "Create rule" yeni bir kural açar. Kural türleri dört grupta toplanır. Custom rules belirli bir koşulda engeller ya da doğrulama gösterir. Rate limiting rules bir IP'den belli süredeki istek sayısını sınırlar. Managed rules Cloudflare'in hazır WAF kurallarıdır; tam set ücretli planda açılır ("Upgrade plan"). Response rules yanıta göre işlem yapar. "Go to detection settings" ve "Go to web application exploits settings" ilgili ayar gruplarına gider.
 **Senin projelerinde:** Custom rules 0/5, rate limiting 0/1. Hız sınırı uygulamaların kendi kodunda tutuluyor (`docs/GUVENLIK_TEMELI.md`).
 **Senaryo:** Bir IP giriş sayfasını dakikada yüzlerce kez deniyor. Panoda ne yaparsın? → Create rule → Rate limiting rule. Yol `/api/giris`, eşik dakikada 20 istek, işlem Block. Ücretsiz plandaki tek rate limit hakkı bu iş için ayrılır.
@@ -931,6 +942,7 @@ Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koya
 
 ### Worker ayarları: ysfdurak-com → Settings
 **Nerede:** Compute → Workers & Pages → ysfdurak-com → Settings
+**Ekran:** ortak/cf-worker-ayarlar.webp | ysfdurak-com Worker'ının Settings sekmesi: sağda bölümler (Variables and secrets, Bindings, Observability, Runtime, Builds, Trigger events, General, Danger zone); günlükler (Logs) kapalı
 **Ne işe yarar:** Bir Worker'ın çalışma ayarlarının hepsi bu sayfadadır. Production ve Previews sekmeleri canlı sürümle önizleme sürümünü ayrı ayarlatır.
 **Ağaç:** Worker Settings
 - Runtime variables and secrets: "Add variable" ile ortam değişkeni ya da gizli değer (Secret) ekler. Secret bir kez yazılır ve bir daha okunamaz
@@ -946,6 +958,7 @@ Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koya
 
 ### R2 Object Storage: kovalar
 **Nerede:** Storage & databases → R2 Object Storage → Overview
+**Ekran:** ortak/cf-r2.webp | R2: bu ayki işlem sayıları ve toplam 743 kB depolama, faturalanan kullanım 0 $; hesap kimliği gizlendi
 **Ne işe yarar:** Dosya ve nesne deposudur; dışarı veri çıkışına ücret alınmaz. "Create bucket" yeni kova açar. "Manage API Tokens" S3 uyumlu erişim anahtarı üretir; S3 API adresi hesap kimliğiyle başlar. "Add Budget Alert" belirlenen harcama aşılınca e-posta gönderir.
 **Sayılar:** 3 | kova: aday-atolyesi-dosyalar, aday-atolyesi-onizleme, ysfdurak-yedek (EU bölgesinde)
 55 | ysfdurak-yedek'teki nesne sayısı (toplam 743 kB)
@@ -956,6 +969,7 @@ Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koya
 
 ### D1 SQLite Database: veritabanları ve sınırlar
 **Nerede:** Storage & databases → D1 SQLite Database
+**Ekran:** ortak/cf-d1.webp | D1: 6 veritabanı (ücretsiz planda 10), okunan ve yazılan satır, toplam boyut ve faturalanan kullanım
 **Ne işe yarar:** Worker'ların kullandığı SQLite veritabanlarıdır. "Create Database" yeni veritabanı açar. "Daily" ve "This month" kullanımı gün ya da ay olarak gösterir. Bir satıra tıklayınca tablolar, sorgu konsolu, Time Travel (geçmiş bir ana dönme) ve ayarlar açılır.
 **Sayılar:** 6 / 10 | veritabanı sayısı ve ücretsiz plan sınırı
 26 / 5M | bugün okunan satır ve ücretsiz günlük sınır
@@ -964,6 +978,172 @@ Route ne zaman: var olan bir sunucunun önüne yalnız bir yol için Worker koya
 **Senin projelerinde:** ivme-db, ivme-en-db ve aday-atolyesi-db canlı veritabanları. `-onizleme-db` ile bitenler dal önizlemeleri için açılan boş kopyalar ("Bizim yaptıklarımız" 7. madde).
 **Dikkat:** Ücretsiz planda 10 veritabanı sınırı var ve her yeni proje için canlı ve önizleme olmak üzere 2 veritabanı gerekiyor. 4 boş yer kaldı. Yeni projede ilk iş bu sayıya bakmak olmalı.
 **Anahtar:** D1, Create Database, Time Travel, 10 veritabanı sınırı, satır okuma ve yazma sınırı
+
+## Düğme düğme: genel bakış, analiz ve izleme sayfaları (Aralık 2026)
+
+Bu bölüm önceki iki bölümden geriye kalan alan adı sayfalarını anlatır. Bu sayfaların çoğu ayar değil gösterge içerir. Her birinde neye bakılacağını ve bir sayı garip görünürse ne anlama geldiğini yazdım. Değerler 6-7 Aralık 2026'da panodan okundu.
+
+### Overview: alan adının ana sayfası
+**Nerede:** ysfdurak.com (alan adına tıklayınca açılan ilk sayfa)
+**Ekran:** ortak/cf-alan-ozet.webp | ysfdurak.com Overview: solda alan adı düzeyindeki menü, ortada son 24 saatin ziyaretçi, istek ve önbellekten karşılanma oranı (%69)
+**Ne işe yarar:** Alan adının son 24 saat, 7 gün ya da 30 günlük özetini gösterir: tekil ziyaretçi, toplam istek, önbellekten verilen yüzde, sunulan veri. Altında hızlı ayarlar, bağlı Worker'lar, alan adı kaydı ve DNS kurulum türü (Full) bulunur.
+**Sayılar:** 963 | 24 saatte tekil ziyaretçi (5-6 Aralık)
+7.43k | 24 saatte istek
+%69 | önbellekten verilen istek oranı
+**Ağaç:** Overview hızlı ayarları (bizde hepsi kapalı)
+- Under Attack Mode: her ziyaretçiye birkaç saniyelik tarayıcı denetimi gösterir. Yalnız saldırı sırasında açılır; açık kalırsa MCP istemcileri ve izleme betikleri takılır
+- Development Mode: 3 saat önbelleği atlar (Caching → Configuration'daki düğmenin aynısı)
+- Enable Bot Preference Sync: AI Crawl Control ayarlarını robots.txt dosyasının başına ekler
+- Precursor: otomasyonu davranışa bakarak zaman içinde tespit eder
+- Markdown for Agents ve Search for Agents: yapay zekâ ajanlarına özel sunum; Pro gerektirir
+**Senin projelerinde:** Bağlı Worker'lar listede görünüyor ("Show all connections" hepsini açar). Kayıt kuruluşu Cloudflare, yenileme 11 Ekim 2027.
+**Senaryo:** Bir sabah istek sayısı birden on katına çıkmış. İlk nereye bakarsın? → Security → Analytics'te isteklerin hangi IP'den ve hangi yoldan geldiğine. Gerçek bir saldırıysa Under Attack Mode'u geçici olarak aç, geçince kapat.
+**Anahtar:** Overview, Under Attack Mode, Unique Visitors, Percent Cached, Bot Preference Sync
+
+### Analytics ve Observability → Logs
+**Nerede:** ysfdurak.com → Analytics; ysfdurak.com → Observability → Logs
+**Ne işe yarar:** Analytics sayfasında sekmeler var: Requests, Visitors, Performance, Security, Cache, Origin, DNS ve Rules. "Add filter" ile tek bir alt adres, ülke ya da durum kodu seçilir. Logs sayfası istekleri tek tek gösterir: zaman, yöntem, alt adres, yol, durum kodu, önbellek durumu ve ülke. Arama kutusu kendi sorgu dilini kullanır ("Query language help").
+**Sayılar:** 7.54k | 24 saatte istek (önceki güne göre %51 az)
+%0,05 | 5xx (sunucu hatası) oranı
+1.4k | 24 saatte 4xx yanıt; çoğu olmayan adresleri deneyen tarayıcılar
+**Senin projelerinde:** Logs sayfası, bir kullanıcının "hata aldım" dediği anı bulmak için en hızlı yerdir: alt adresi ve saati süz, durum koduna bak.
+**Senaryo:** Kullanıcı saat 14:05'te Pusula'da hata aldığını söylüyor. Ne yaparsın? → Observability → Logs → Add filter → Host = pusula.ysfdurak.com, zamanı 14:00-14:10 seç. 5xx varsa sorun sunucuda; 4xx ise istek ya da yetki tarafında.
+**Anahtar:** Analytics sekmeleri, Logs, Add filter, Query language, 4xx, 5xx
+
+### DNS → Records: kayıt listesi
+**Nerede:** ysfdurak.com → DNS → Records
+**Ekran:** ortak/cf-dns.webp | DNS → Records: sunucu projelerinin A kayıtları turuncu bulutla (Proxied); 200 kayıt hakkından 34'ü kullanılıyor; üstte DMARC kaydı eksik uyarısı. IP adresleri gizlendi.
+**Ne işe yarar:** Alan adındaki bütün DNS kayıtlarının listesi. Her satırda tür, ad, içerik, proxy durumu ve TTL görünür. Satıra tıklayınca "Edit" ile düzenlenir. Üstteki Recommendations kutusu eksik ya da riskli kayıtları önerir. "Add record" formu "DNS → Records: kayıt ekleme formu" maddesinde anlatıldı.
+**Sayılar:** 35 / 200 | kullanılan DNS kaydı ve ücretsiz plan sınırı
+All set | Recommendations kutusunun durumu (öneri yok)
+**Senin projelerinde:** VPS projelerinin A kayıtları turuncu bulutla (Proxied) duruyor.
+**Dikkat:** Liste içerik sütununda sunucu IP'sini gösterir. Ekran görüntüsü paylaşmadan önce bu sütunu maskele.
+**Anahtar:** DNS Records, Proxied, 200 kayıt sınırı, Recommendations
+
+### Email → DMARC Management: rapor ekranı
+**Nerede:** ysfdurak.com → Email → DMARC Management
+**Ekran:** ortak/cf-dmarc.webp | DMARC Management (6 Aralık 2026, kayıt eklenmeden önce): DMARC kaydı yok (N/A), SPF "soft fail" uyarısı, DKIM kullanılıyor, BIMI yok; rapor toplamak için Enable DMARC Management
+**Ne işe yarar:** Alan adı adına kimlerin e-posta gönderdiğini gösterir. "Email record overview" bölümünde dört kutu var: DMARC politikası, SPF, DKIM ve BIMI. "View analysis" ayrıntıya gider. Alttaki raporlar gönderen servise ya da tarihe göre süzülür.
+**Ağaç:** Email record overview (7 Aralık 2026)
+- DMARC policy: None (uyarı). Rapor topluyor, sahte postayı engellemiyor; raporlar temiz gelince quarantine yapılacak
+- SPF policy: Soft fail (uyarı). Listede olmayan gönderen "şüpheli" sayılır ama reddedilmez
+- DKIM in use: Yes. Postalar imzalı
+- BIMI in use: No. Gelen kutusunda logo göstermek için; DMARC en az quarantine olmadan çalışmaz
+**Senaryo:** Raporlarda tanımadığın bir servisin ysfdurak.com adına posta gönderdiği görünüyor. Ne anlama gelir? → Ya unuttuğun bir servis (form, bülten) ya da sahte gönderim. Senin servisinse SPF'e ekle; değilse quarantine'e geçmenin zamanı gelmiştir.
+**Anahtar:** DMARC Management, SPF soft fail, DKIM, BIMI, View analysis
+
+### SSL/TLS → Custom Hostnames ve Security → Account Abuse Protection
+**Nerede:** ysfdurak.com → SSL/TLS → Custom Hostnames; ysfdurak.com → Security → Account Abuse Protection
+**Ne işe yarar:** Custom Hostnames, "Cloudflare for SaaS" özelliğidir. Müşterilerinin kendi alan adını (ör. `destek.firma.com`) senin uygulamana bağlamasını sağlar; Cloudflare her biri için sertifika üretir. İlk 100 alan adı ücretsiz. Account Abuse Protection sahte hesap açma ve hesap ele geçirme davranışlarını işaretler; şimdilik yalnız Enterprise müşterilerine açık ("Request access").
+**Senin projelerinde:** İkisi de kapalı. Custom Hostnames, projeleri kurumlara kendi alan adlarıyla sunmak istediğinde açılacak özelliktir.
+**Anahtar:** Cloudflare for SaaS, Custom Hostnames, 100 ücretsiz, Account Abuse Protection
+
+### Security → Overview ve Analytics
+**Nerede:** ysfdurak.com → Security → Overview / Analytics
+**Ekran:** ortak/cf-guvenlik-ozet.webp | Security Overview: henüz tarama yapılmamış; öneriler listesinde Bot Fight Mode'u açmak (orta) ve AI Labyrinth (düşük) bekliyor
+**Ne işe yarar:** Overview'da "Scan now" düğmesi alan adının güvenlik açıklarını tarar. "Security action items" listesi önerileri öncelik etiketiyle gösterir. Altında son 30 günün trafik özeti ve "Detection tools" bölümünde hangi korumanın çalıştığı yer alır. Analytics sayfasında Traffic, Events ve Sessions sekmeleri var. Hangi isteklerin engellendiği, en çok gelen IP'ler ve örnek istek kayıtları burada görünür. "Create security rule" düğmesi süzdüğün trafikten doğrudan kural yazar.
+**Sayılar:** 308.21k | son 30 günde istek
+%0,72 | Cloudflare'in engellediği oran
+22 | son 24 saatte engellenen istek
+**Ağaç:** Security action items (7 Aralık 2026)
+- Bot Fight Mode öner (orta): bilerek kapalı; MCP ve izleme betikleri yüzünden
+- AI Labyrinth öner (düşük): AI Crawl Control'de tarayıcı başına engel tercih edildi
+- No DMARC record (düşük): artık geçersiz, kayıt 6 Aralık'ta eklendi; listede bir süre kalıyor
+- Security.txt öner (düşük): güvenlik araştırmacılarının sana ulaşacağı `/.well-known/security.txt` dosyası
+**Senin projelerinde:** Detection tools'ta "Bot traffic 0/1" ve "Precursor 0/1" çalışıyor; bunlar Bot Fight Mode ile Precursor'un kapalı olmasından. Web app exploits, DDoS, API abuse ve Fraud protection çalışıyor.
+**Anahtar:** Security Overview, Scan now, action items, Detection tools, Security Analytics, Create security rule
+
+### Security → Web assets
+**Nerede:** ysfdurak.com → Security → Web assets
+**Ne işe yarar:** API uçlarını (Operations) tanıyıp korumak için kullanılır. Operations sekmesi uçları listeler; "Discovery" trafikten uçları kendisi bulur. Schema validation, gelen isteğin API şemasına uyup uymadığına bakar. Client-side resources sayfadaki betikleri izler ve ücretli plandadır.
+**Senin projelerinde:** Hiç uç eklenmemiş. İstek doğrulama uygulamaların kendi kodunda yapılıyor.
+**Anahtar:** Web assets, Operations, Discovery, Schema validation, Client-side resources
+
+### Speed → Observatory, Real user monitoring, Synthetic monitoring
+**Nerede:** ysfdurak.com → Speed → Observatory / Real user monitoring / Synthetic monitoring
+**Ne işe yarar:** Observatory hız özetini ve önerileri tek sayfada toplar. Gösterdikleri: Core Web Vitals (LCP, INP, CLS), ilk bayta kadar geçen süre (TTFB) ve önbellek oranı. Real user monitoring (RUM) bu ölçüleri gerçek ziyaretçilerin tarayıcısından toplar. Synthetic monitoring seçtiğin adresi Cloudflare'in bir makinesinden açıp ölçer. "Run browser test" tek sefer çalıştırır; tekrarlı test de kurulabilir.
+**Sayılar:** 50 | ayda çalıştırılabilecek sentetik test
+5 | kurulabilecek tekrarlı test
+%70,9 | 7 günde önbellekten verilen oran (Observatory)
+**Senin projelerinde:** Speed → Settings'te RUM (Web analytics) "Enabled" görünüyor, ama Real user monitoring sayfasında son 24 saatte 0 ziyaret var ve Core Web Vitals "No data". Yani ölçüm betiği sayfalara eklenmiyor ya da çalışmıyor; nedeni henüz incelenmedi. Sitelerin güvenlik başlığı (CSP) dışarıdan gelen betiği engelliyor olabilir. Sayfa hızı GitHub Actions'taki haftalık istemci performansı işiyle ölçülüyor. Observatory'nin tek önerisi Smart Shield.
+**Karşılaştırma:** RUM: gerçek ziyaretçi, gerçek cihaz; ziyaretçinin tarayıcısına küçük bir betik ekler
+Synthetic: tek makine, tekrar edilebilir; değişiklik öncesi ve sonrasını kıyaslamak için
+Bizim yol (GitHub Actions): ayarlar kodda, her hafta aynı koşul
+**Anahtar:** Observatory, Core Web Vitals, RUM, Synthetic monitoring, Run browser test
+
+### Speed → Origin Analytics
+**Nerede:** ysfdurak.com → Speed → Origin Analytics
+**Ekran:** ortak/cf-koken-analizi.webp | Origin Analytics (7 gün): kökene bağlantı %99,5, P95 yanıt süresi yaklaşık 700 ms, tek bir 502; sağda yanıt sınıflarının dağılımı
+**Ne işe yarar:** Cloudflare'in senin sunucuna (kökene) bağlanırken ne yaşadığını gösterir: bağlantı başarısı, yanıt süresi, hata oranı. Altında TCP/TLS bağlantı süreleri ve en çok istenen uçların tablosu var. Bu sayfa yalnız turuncu bulutlu, kökene giden trafiği gösterir; Worker'ları kapsamaz.
+**Sayılar:** %99,5 | 7 günde kökene bağlantı başarısı
+697 ms | yanıt süresi P95 (isteklerin %95'i bundan hızlı)
+1 | 7 günde 502 (Bad Gateway) yanıtı
+**Senin projelerinde:** En çok istenen uçlar Pusula ve Emanet'in `/mcp` adresleri. Diyalog'da `/index.php` isteklerinin yarısı 4xx alıyor; bu istekler PHP sitesi arayan otomatik tarayıcılardan geliyor, siteyle ilgili bir sorun değil.
+**Senaryo:** Origin Analytics'te 502 sayısı birden artmış. Ne anlama gelir? → Cloudflare sunucuya ulaştı ama Caddy arkasındaki uygulama cevap vermedi. Sunucuda `docker ps` ile kabın çalışıp çalışmadığına bak.
+**Anahtar:** Origin Analytics, P95, 502 Bad Gateway, TCP/TLS handshake, Top endpoints
+
+### AI Crawl Control → Optimization
+**Nerede:** ysfdurak.com → AI Crawl Control → Optimization
+**Ekran:** ortak/cf-ai-optimizasyon.webp | Optimization: solda en çok okunan yollar (/mcp uçları), sağda erişilemeyen istekler; /.env.bak ve /.git/HEAD arayan tarayıcılar
+**Ne işe yarar:** Yapay zekâ asistanlarının içeriğini nasıl kullandığını gösterir. "AI Answer retrievals" bir asistanın cevap verirken sayfayı kaç kez okuduğunu sayar. "Demand signals" asistanların erişmek isteyip erişemediği yolları listeler. "Check your site" ajan uyumluluğunu test eder, "Setup AI Search" içeriği doğal dilde aranabilir yapar.
+**Sayılar:** 4k | AI cevap çekimi
+278 | erişilemeyen istek (Demand signals)
+**Senin projelerinde:** En çok okunan yollar `/mcp` uçları. Demand signals'ta `/.env.bak`, `/backup.sql.gz` ve `/wp-config.php` gibi yollar da var. Bunlar gizli dosya arayan tarayıcılardır; sitelerde bu dosyalar yok, istekler 404 alıyor.
+**Dikkat:** Demand signals'ta bir projenin gerçek sayfası çıkıyorsa, ajanların o sayfaya ulaşamadığını gösterir. Yetki ya da yönlendirme ayarına bak.
+**Anahtar:** AI Answer retrievals, Demand signals, Check your site, AI Search
+
+### Agent Readiness → Overview ve Rules → Rule simulator
+**Nerede:** ysfdurak.com → Agent Readiness → Overview; ysfdurak.com → Rules → Rule simulator
+**Ne işe yarar:** Agent Readiness Overview siteyi yapay zekâ ajanları açısından tarar ("Rescan") ve öneriler verir. Cloudflare önerilerin yapay zekâ ile üretildiğini ve yanlış olabileceğini not düşüyor. Rule simulator (beta) bir adres ve istek koşulları girdiğinde, Cloudflare'in o isteğe hangi kural ve ayarları uygulayacağını gösterir; gerçek trafiğe dokunmaz.
+**Senin projelerinde:** Kural olmadığı için simülatör bugün yalnız bölge ayarlarını gösterir. Kural eklendiğinde yayına almadan önce burada denenmeli.
+**Anahtar:** Agent Readiness, Rescan, Rule simulator, kural denemesi
+
+### Caching → Overview ve Access
+**Nerede:** ysfdurak.com → Caching → Overview; ysfdurak.com → Access
+**Ne işe yarar:** Caching Overview önbellek performansını gösterir. Ayrıntılı Cache Analytics (eksik, süresi dolmuş, hiç önbelleğe alınamayan dosyalar) ücretli planlarda açılır. Access, uygulamanın önüne giriş ekranı koyar: kimlik sağlayıcısı (Google, Microsoft vb.) ile giriş, çok adımlı doğrulama, cihaz kontrolü. Uygulamada kod değişikliği gerekmez.
+**Senin projelerinde:** Access kurulmamış. Yönetim sayfaları uygulamaların kendi girişiyle korunuyor.
+**Karşılaştırma:** WAF: isteğin içeriğine bakar, kimin geldiğini bilmez
+Access: kimin geldiğini doğrular; giriş yapmayan kökene hiç ulaşamaz
+Bizim yol: her uygulamanın kendi girişi; kurum kurulumunda Access bir seçenek olabilir
+**Anahtar:** Cache Analytics, Access, kimlik sağlayıcı, Zero Trust
+
+## Düğme düğme: hesap sayfaları (Aralık 2026)
+
+Bu bölüm alan adına değil hesabın tamamına ait sayfaları anlatır. Değerler 7 Aralık 2026'da okundu.
+
+### Workers & Pages: uygulama listesi
+**Nerede:** Compute → Workers & Pages
+**Ekran:** ortak/cf-workers.webp | Workers & Pages: her proje bir uygulama, yanında bağlı GitHub deposu ve son derleme; üstte günlük 100.000 istek hakkından kullanılan
+**Ne işe yarar:** Hesaptaki bütün Worker'ları listeler. Her satırda uygulamanın adı, alan adı, bağlı GitHub deposu ve son yayının commit mesajı görünür. "Create application" yeni Worker açar. Sayfanın altında hesap kimliği ve workers.dev alt alanı yazar. "Set up Zero Trust" ile Worker'lara giriş zorunluluğu konabilir.
+**Sayılar:** 15 | Worker sayısı
+61 / 100,000 | bugünkü istek ve ücretsiz günlük sınır
+38 / 200,000 | bugünkü gözlem kaydı ve ücretsiz günlük sınır
+**Senin projelerinde:** Her satırda yayını tetikleyen commit görünüyor. Bir yayının çıkıp çıkmadığını anlamak için ilk bakılacak yer burası.
+**Dikkat:** Günlük 100.000 istek sınırı bütün Worker'ların toplamıdır. MCP trafiği artarsa ilk dolacak sınır bu olur.
+**Anahtar:** Workers & Pages, Create application, 100k istek, workers.dev
+
+### KV, Queues, Hyperdrive, Workers AI, AI Gateway, Turnstile
+**Nerede:** Storage & databases → Workers KV / Postgres & MySQL (Hyperdrive); Compute → Queues; AI → Workers AI / AI Gateway; Protect & connect → Turnstile
+**Ne işe yarar:** Bunlar Worker'lara bağlanabilen yapı taşlarıdır. Hiçbiri kullanılmıyor, ama ne zaman işe yarayacaklarını bilmek gerekir.
+**Ağaç:** Yapı taşları (bizde hepsi boş)
+- Workers KV: anahtar-değer deposu; çok okunan, az değişen veri (ayar, önbellek) için. "Create a KV namespace"
+- Queues: kuyruk; uzun işleri (e-posta gönderme, rapor üretme) arka plana atmak için. Ücretsiz planda günde 10.000 işlem
+- Hyperdrive: var olan PostgreSQL ya da MySQL veritabanına Worker'dan hızlı bağlanmak için. Günde 100.000 sorgu ücretsiz. VPS'teki ortak PostgreSQL'e Worker'dan erişmek gerekirse yol bu
+- Workers AI: Cloudflare'in kendi makinelerinde çalışan yapay zekâ modelleri (metin, ses, görüntü)
+- AI Gateway: yapay zekâ isteklerini tek yerden geçirip kaydeder, önbelleğe alır, sınırlar; ilk istekte "default" adıyla kendiliğinden kurulur
+- Turnstile: CAPTCHA yerine geçen, ziyaretçiye çoğu zaman bir şey çözdürmeyen bot doğrulaması. "Add widget manually" ile kurulur
+**Senaryo:** Bir projenin form sayfasına bot kayıtları yağıyor. Hangisini kullanırsın? → Turnstile. Widget oluştur, formun sayfasına ekle, sunucuda `siteverify` ile doğrula.
+**Anahtar:** KV, Queues, Hyperdrive, Workers AI, AI Gateway, Turnstile
+
+### Hesap üyeleri, iki adımlı doğrulama ve API token'ları
+**Nerede:** Manage account → Members; profil menüsü → Access Management → Authentication; profil menüsü → API Tokens
+**Ne işe yarar:** Members sayfası hesaba kimlerin girebildiğini ve rollerini gösterir; "Invite members" ile kişi eklenir. Authentication sayfasında iki adımlı doğrulama yöntemleri seçilir: donanım anahtarı, telefon uygulaması (TOTP) ya da e-posta kodu. API Tokens sayfası betiklerin ve derlemelerin Cloudflare'e erişmek için kullandığı anahtarları listeler. "Create token" yeni anahtar üretir; her satırdaki menüden anahtar yenilenir ya da silinir.
+**Sayılar:** 1 | hesap üyesi (Super admin)
+15 | API token: 14'ü Workers Builds'in her proje için kendi açtığı derleme token'ı, 1'i `caddy-sunucu-dns`
+**Senin projelerinde:** Giriş Google hesabıyla (Social login) yapılıyor. **Cloudflare'in kendi iki adımlı doğrulaması kapalı (Inactive).** `caddy-sunucu-dns` token'ını VPS'teki Caddy, Let's Encrypt sertifikası alırken DNS kaydı yazmak için kullanıyor.
+**Dikkat:** Google hesabında iki adımlı doğrulama açık olsa bile Cloudflare'inkini de açmak önerilir. Hesapta alan adı, DNS ve bütün yayınlar var. Açmak için telefonun gerekir; yol: Authentication → Mobile App Authentication → Set up. Gösterilen kurtarma kodlarını güvenli bir yere kaydet.
+**Senaryo:** `caddy-sunucu-dns` token'ını yanlışlıkla sildin. Ne olur? → Siteler hemen bozulmaz. Ama Caddy sertifikayı yenileyemez; sertifikanın süresi dolunca (en geç 90 gün) siteler sertifika hatası vermeye başlar. Yeni token oluştur (yalnız Zone.DNS Edit yetkisiyle) ve sunucudaki Caddy ayarına yaz.
+**Anahtar:** Members, Super admin, 2FA, TOTP, Social login, API Tokens, build token, caddy-sunucu-dns
 
 ## Bizim yaptıklarımız: Cloudflare'de adım adım
 
@@ -1022,5 +1202,5 @@ curl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ 
 **Akış:** Sayfayı oku → bulguyu listele → kullanıcı onayı → ayarı değiştir → sayfayı yenileyip değeri tekrar oku → siteleri aç (ysfdurak.com, ivme, pusula) → kitapçığa yaz
 **Dikkat:** DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.
 **Senaryo:** TLS 1.2'ye geçtikten sonra eski bir el terminali siteyi açamıyor. Ne yaparsın? → Önce terminalin işletim sistemi güncellenebilir mi, ona bak. Güncellenemiyorsa ve bu cihaz şartsa ayarı geçici olarak 1.1'e indir ve bunu karar olarak yaz.
-**Anahtar:** Always Use HTTPS açık, TLS 1.2, DNSSEC Pending, HSTS kodda, ikinci yol
+**Anahtar:** Always Use HTTPS açık, TLS 1.2, DNSSEC Active, HSTS kodda, ikinci yol
 
