@@ -8,6 +8,8 @@
 import Base from './Base.astro';
 import { SITE } from '../data/site';
 import Eposta from '../components/Eposta.astro';
+import { REHBER_ESLEME, REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
+import { GUIDE_GROUPS_EN, guidesEn } from '../data/guides-en';
 
 const { frontmatter: fm } = Astro.props;
 const path = Astro.url.pathname;
@@ -16,6 +18,40 @@ const L = lang === 'en'
   ? { crumb: 'Guides', crumbUrl: '/en/guides/', updated: 'Updated', locale: 'en-GB', tryFree: 'Try it free', project: 'Project page', shot: 'screenshot', errTitle: 'Spotted a mistake?', errText: 'If something in this guide needs fixing, write to me:', subject: 'Guide: ' }
   : { crumb: 'Rehber', crumbUrl: '/tr/rehber/', updated: 'Güncelleme', locale: 'tr-TR', tryFree: 'Ücretsiz dene', project: 'Proje sayfası', shot: 'ekran görüntüsü', errTitle: 'Bir hata mı gördünüz?', errText: 'Yazıda düzeltilmesi gereken bir yer varsa yazın:', subject: 'Rehber: ' };
 const url = new URL(path, SITE.url).href;
+
+// İlgili rehberler: aynı kümeden (EN: aynı gruptan) sıradaki 3 rehber, sona gelince başa döner.
+// Böylece her rehber kümesindeki diğerlerinden eşit sayıda iç bağlantı alır; küme küçükse sıradaki kümeden tamamlanır.
+type Ilgili = { url: string; title: string; etiket: string; dakika: number };
+const ilgili: Ilgili[] = (() => {
+  const halka = <T,>(liste: T[], i: number, n: number) => Array.from({ length: Math.min(n, liste.length - 1) }, (_, k) => liste[(i + 1 + k) % liste.length]);
+  if (lang === 'tr') {
+    const sira = Object.keys(REHBER_ESLEME);
+    const hepsi = rehberYazilari().sort((a, b) => sira.indexOf(a.ad) - sira.indexOf(b.ad));
+    const ben = hepsi.find((y) => y.url === path);
+    if (!ben) return [];
+    const kumeler = REHBER_KUMELERI.map((k) => k.id);
+    const ayni = hepsi.filter((y) => y.kume === ben.kume);
+    let sec = halka(ayni, ayni.indexOf(ben), 3);
+    for (let k = 1; sec.length < 3 && k < kumeler.length; k++) {
+      const sonraki = kumeler[(kumeler.indexOf(ben.kume) + k) % kumeler.length];
+      sec = sec.concat(hepsi.filter((y) => y.kume === sonraki).slice(0, 3 - sec.length));
+    }
+    return sec.map((y) => ({ url: y.url, title: y.title, etiket: y.etiket, dakika: y.dakika }));
+  }
+  const gruplar = GUIDE_GROUPS_EN.map((g) => g.id);
+  const hepsi = guidesEn();
+  const ben = hepsi.find((y) => y.url === path);
+  if (!ben) return [];
+  const ayni = hepsi.filter((y) => y.group === ben.group);
+  let sec = halka(ayni, ayni.indexOf(ben), 3);
+  for (let k = 1; sec.length < 3 && k < gruplar.length; k++) {
+    const sonraki = gruplar[(gruplar.indexOf(ben.group) + k) % gruplar.length];
+    sec = sec.concat(hepsi.filter((y) => y.group === sonraki).slice(0, 3 - sec.length));
+  }
+  return sec.map((y) => ({ url: y.url, title: y.title, etiket: y.topic, dakika: y.minutes }));
+})();
+const ilgiliBaslik = lang === 'en' ? 'Related guides' : 'İlgili rehberler';
+const dk = lang === 'en' ? 'min' : 'dk';
 const updated = new Date(fm.updated + 'T00:00:00Z');
 const updatedText = updated.toLocaleDateString(L.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -59,6 +95,23 @@ const jsonLd = {
           <p><strong>{fm.tool.name}</strong> · {fm.tool.cta}</p>
           <p class="tool-links"><a class="btn primary" href={fm.tool.url}>{L.tryFree}</a></p>
         </aside>
+      )
+    }
+    {
+      ilgili.length > 0 && (
+        <nav class="ilgili-rehber" aria-label={ilgiliBaslik}>
+          <h2>{ilgiliBaslik}</h2>
+          <ul>
+            {ilgili.map((y) => (
+              <li>
+                <a href={y.url}>
+                  <span class="ilgili-ust">{y.etiket} · {y.dakika} {dk}</span>
+                  <span class="ilgili-baslik">{y.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )
     }
     <section class="note">
