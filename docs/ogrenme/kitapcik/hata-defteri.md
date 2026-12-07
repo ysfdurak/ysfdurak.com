@@ -24,6 +24,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Alan uzmanı gözüyle sonucu okurken: "en kritik konu neden planda yok?"
 **Düzeltme:** Amaç yeşil sınırının üzerindeki riski düşürmeye öncelik verecek şekilde değişti; 60 saatle kırmızı konu kalmıyor.
 **Kural:** Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: "bir uzman bu planı onaylar mı?" Amaç işlevi iş hedefini birebir yansıtmalı.
+**Koruma:** `emanet/tests/test_emanet.py::test_altmis_saatle_kirmizi_kalmaz` (60 saatte kırmızı konu kalmaz) ve `test_plan_butceyi_asmaz_ve_riski_dusurur`.
 **Anahtar:** amaç işlevi, sonucu anlamla oku, uzman onayı
 
 ### Kişi gidince risk düşüyordu
@@ -43,6 +44,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Alan uzmanı bakışı: "bu konuları biliyoruz ama sistem bilmiyor diyor."
 **Düzeltme:** 90 günde 9'dan az çağrı alan konularda eşik 2.
 **Kural:** Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?
+**Koruma:** `emanet/tests/test_emanet.py::test_seyrek_konuda_yetkin_esigi_iki` (`yetkin_esigi(8) == 2`, `yetkin_esigi(9) == 3`; emanet #18).
 **Anahtar:** sabit eşik, seyrek konu, dağılıma bak
 
 ### Sahada uygulanamayan eğitim takvimi
@@ -62,6 +64,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Düzeltme:** 0.7.2: sütun ölçünün tablosunda aranıyor; bulunursa bilgi düzeyinde "tablo adını yazın" önerisi çıkıyor (`pbiUnqualifiedCol`). Regresyon testi eklendi.
 **Kural:** Yeni bir gerçek dosyada "yüksek" bulgu çıkınca önce birini elle modelle (TMDL) karşılaştır. Aynı alan raporun soy ağacında görünüyorsa kural yanlış alarm veriyordur.
 **Anahtar:** yanlış alarm, tablo adsız sütun, ölçünün tablosu, TMDL ile karşılaştır
+
+### Kurumda bütün çalışanlar aynı anda kilitleniyordu
+**Nerede:** Emanet, Zimmet, Nabız, Kalkan · giriş, PIN ve istek sınırları (emanet #15 ve kardeş PR'lar)
+**Ne oldu:** Kurumda herkes tek dış IP'den (şirket NAT'ı) ya da aynı kiosk tabletinden geliyor. Zimmet 31. PIN'de, Nabız 6. girişte, Kalkan 11. girişte kilitleniyordu; Emanet'te bütün şirket aynı dakikalık istek kotasını paylaşıyordu.
+**Kök neden:** Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar "bir IP = bir kişi" varsayımıyla kurulmuştu.
+**Nasıl yakalandı:** Kurum senaryosunu düşünürken. Yük testi bu sınırları atladığı için görünmüyordu; oysa testin kendisi (1000 kişi, tek IP) tam bir NAT'tı.
+**Düzeltme:** IP sınırı yalnız yanlış denemeyi sayıyor; kişi başına kilit aynen duruyor. Kurum kipinde IP başına kotalar genişledi ve ortam değişkeniyle ayarlanıyor. Yük testi bu sınırları artık atlamıyor.
+**Kural:** Kaba kuvvet koruması yanlış tahmini saymalı, başarılı girişi değil. Kurumda "bir IP = bir kişi" değildir. Testin atladığı koruma, testin bulamayacağı hatadır.
+**Koruma:** `emanet/tests/test_api.py::test_kurumda_ip_siniri_nat_icin_genis` ve diğer projelerdeki "tek IP'den vardiya başı" testleri (eski kodda başarısız olduğu doğrulandı); gece yük testi sınırları atlamıyor.
+**Anahtar:** NAT, kaba kuvvet sınırı, yanlış denemeyi say, testin atladığı koruma
 
 ## Güvenlik ve gizlilik
 
@@ -158,6 +170,66 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra "gerçekten gitti mi" sayımı yap; hata vermemek işin yapıldığını göstermez.
 **Anahtar:** compose proje adı, -p, docker compose ls, sonrası sayım
 
+### Çok iş parçacıklı Python bellekte şişiyordu
+**Nerede:** Emanet · Docker kapsayıcısı (emanet #12)
+**Ne oldu:** Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü.
+**Kök neden:** glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu.
+**Nasıl yakalandı:** Ortak gece yük testi.
+**Düzeltme:** `MALLOC_ARENA_MAX=2` (150 kişide 748 → 329 MB); model eğitimi kilit dışında, aynı anda en çok 2; özet ve risk hesapları veri değişmedikçe önbellekten; eşzamanlı bağlantı sınırı.
+**Kural:** Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır.
+**Koruma:** Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.
+**Anahtar:** glibc arena, bellek sınırı, eşzamanlı eğitim sınırı
+
+### Demo alanı veritabanını her istekte açıp kapatmak
+**Nerede:** Zimmet, Kalkan · ziyaretçi demo alanları (zimmet #8, kalkan #8)
+**Ne oldu:** 1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu.
+**Kök neden:** Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık.
+**Nasıl yakalandı:** Ortak gece yük testi ve işlemci profili.
+**Düzeltme:** Demo alanları geçici kipte (TRUNCATE, synchronous=OFF); kurum dosyası WAL'da kalıyor. Zimmet p95 21 ms, Kalkan 6–9 ms, hata 0.
+**Kural:** Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme.
+**Koruma:** `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.
+**Anahtar:** SQLite WAL, synchronous, profil al
+
+### Tek dosyalık depolama ölçekte çöktü
+**Nerede:** Pusula · depolama ve eşitleme (pusula-is-takip #37)
+**Ne oldu:** 500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata.
+**Kök neden:** Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu.
+**Nasıl yakalandı:** Yük testi (Aralık 2026).
+**Düzeltme:** Fark eşitleme (değişiklik yoksa ~40 bayt), iş bazlı kayıt, alan ve ay başına depolama, kapanan işler için arşiv. 3 aylık veride %95 yanıt 400 ms altında.
+**Kural:** Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil.
+**Koruma:** Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.
+**Anahtar:** fark eşitleme, veri hacmiyle test, arşiv
+
+### Önizleme derlemesi üretim ayarını devraldı
+**Nerede:** İvme · `wrangler.jsonc` (ivme-oneri-kaizen #42)
+**Ne oldu:** `main` dışındaki dallarda Cloudflare derlemesi son adımda "previews block" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu.
+**Kök neden:** Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı.
+**Nasıl yakalandı:** PR'daki kırmızı Workers Builds kontrolü; derleme kaydı okunarak.
+**Düzeltme:** TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı.
+**Kural:** Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; "devralır" diye varsayılmaz. Kırmızı derleme kontrolü "derleme başarılı" yazsa da kaydın sonuna kadar okunur.
+**Koruma:** PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.
+**Anahtar:** önizleme ortamı, ayar devralma, derleme kaydını sonuna kadar oku
+
+### Ölçüm iş kuralı reddini hata saydı
+**Nerede:** ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)
+**Ne oldu:** Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu; hepsi "zaten iade edilmiş" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu.
+**Kök neden:** Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı.
+**Nasıl yakalandı:** Gece raporundaki hataların uç ve durum koduna göre dökümü.
+**Düzeltme:** İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı.
+**Kural:** Ölçüm "hata" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle.
+**Koruma:** Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.
+**Anahtar:** ölçüm hatası, iş kuralı reddi, gerçekçi sanal kullanıcı
+
+### "7 gün" aslında 8 günü kapsıyordu
+**Nerede:** ysfdurak.com · ortak ölçüm paneli (#187)
+**Ne oldu:** Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; "7 gün" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu.
+**Kök neden:** Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı.
+**Nasıl yakalandı:** Panel sayıları grafikle karşılaştırılırken.
+**Düzeltme:** Bütün dönemler Türkiye saatiyle takvim günü (Bugün, 3, 5, 7, 30… gün); yeni istemcideki bot kuralıyla eşleşen eski oturumlar silinmeden ayrılıyor, geri alınabiliyor.
+**Kural:** Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver.
+**Koruma:** `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).
+**Anahtar:** zaman penceresi, takvim günü, geriye dönük veri kuralı
+
 ## Bağımlılık ve CI
 
 ### Dependabot güvenlik güncellemeleri günlerce düştü
@@ -229,6 +301,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tools/ogrenme-kitapcik.py` ortak kitapçık "## Sıfırdan" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) "## Bizim yaptıklarımız" bölümü yoksa üretimi durdurur.
 **Anahtar:** A'dan Z'ye, Sıfırdan bölümü, en az 14 madde, ekranı Claude çeker
 
+### Soru bankası çok satırlı cevapları yarım aldı
+**Nerede:** Emanet · soru bankası üreteci (commit 8719b52)
+**Ne oldu:** `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.
+**Kök neden:** Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu.
+**Nasıl yakalandı:** Soru bankası okunurken.
+**Düzeltme:** Üreteç devam satırını 3 boşlukla da tanıyor.
+**Kural:** Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.
+**Koruma:** Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.
+**Anahtar:** girinti varsayımı, sessiz kesilme, girdi ve çıktıyı say
+
 ## Arayüz
 
 ### Kod bloğu kartı taşırıyordu
@@ -266,7 +348,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Gerçek dosyayla Windows testi.
 **Düzeltme:** Rapordaki benzersiz ad (`visual.json` › `name`).
 **Kural:** Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine "eksik alan" durumunu da koy.
-**Koruma:** Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).
+**Koruma:** `measure-sieve/tests/lineage.test.mjs` → "Windows bulguları: başlıksız iki kart ayrı görsel…" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).
 **Anahtar:** benzersiz kimlik, eksik alanlı test verisi
 
 ### İngilizce taraması Türkçe harfsiz metni kaçırdı
@@ -288,6 +370,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir dil özelliğinde "metin nereden ekrana çıkıyor" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör.
 **Koruma:** `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi).
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
+
+### Açılışta alt bilgi sayfayı kaydırıyordu
+**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)
+**Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu.
+**Kök neden:** İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.
+**Nasıl yakalandı:** Günlük istemci performansı ölçümü (canlı site, telefon, yavaş 4G).
+**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi.
+**Kural:** Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).
+**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).
+**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz
+
+### Bağlantı kopunca hata ya ham kaldı ya kayboldu
+**Nerede:** Nabız · `web/app.js` (nabiz #22, #25)
+**Ne oldu:** Bağlantı kopunca ekranda tarayıcının ham "Failed to fetch" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve "tekrar dene" için dokunulamadı.
+**Kök neden:** Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi.
+**Nasıl yakalandı:** Gece yük testindeki kullanıcı gibi deneyen ajan; ikinci hata iki gece üst üste aynı bulguyla.
+**Düzeltme:** Türkçe bağlantı iletileri; hata bildirimi dokunana ya da ekran değişene kadar kalıyor; açıkken sayfanın altında bildirim kadar boşluk bırakılıyor ve dokunulan düğme görünür alana kaydırılıyor.
+**Kural:** Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı.
+**Koruma:** `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.
+**Anahtar:** ağ hatası iletisi, kalıcı bildirim, sabit öğe neyi örtüyor
 
 ## Claude'un çalışma ortamı
 

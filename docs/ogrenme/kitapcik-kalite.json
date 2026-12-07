@@ -2935,10 +2935,10 @@
       "id": "kq-hata-defteri-02",
       "tur": "yaz",
       "soru": "Eğitim planı yanlış amaca göre en iyiliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
-      "cevap": "Ne oldu: Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı. Kök neden: Amaç işlevi \"toplam puan düşüşü\"ydü; birçok küçük düşüş tek büyük riskten değerli göründü. Düzeltme: Amaç yeşil sınırının üzerindeki riski düşürmeye öncelik verecek şekilde değişti; 60 saatle kırmızı konu kalmıyor. Kural: Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı.",
+      "cevap": "Ne oldu: Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı. Kök neden: Amaç işlevi \"toplam puan düşüşü\"ydü; birçok küçük düşüş tek büyük riskten değerli göründü. Düzeltme: Amaç yeşil sınırının üzerindeki riski düşürmeye öncelik verecek şekilde değişti; 60 saatle kırmızı konu kalmıyor. Kural: Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı. Koruma: `emanet/tests/test_emanet.py::test_altmis_saatle_kirmizi_kalmaz` (60 saatte kırmızı konu kalmaz) ve `test_plan_butceyi_asmaz_ve_riski_dusurur`.",
       "ozet": {
         "konu": "Eğitim planı yanlış amaca göre en iyiliyordu",
-        "arka": "**Nerede:** Emanet · `risk.py` → `egitim_plani`\n\n**Ne oldu:** Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı.\n\n**Kök neden:** Amaç işlevi \"toplam puan düşüşü\"ydü; birçok küçük düşüş tek büyük riskten değerli göründü.\n\n**Nasıl yakalandı:** Alan uzmanı gözüyle sonucu okurken: \"en kritik konu neden planda yok?\"\n\n**Düzeltme:** Amaç yeşil sınırının üzerindeki riski düşürmeye öncelik verecek şekilde değişti; 60 saatle kırmızı konu kalmıyor.\n\n**Kural:** Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı.",
+        "arka": "**Nerede:** Emanet · `risk.py` → `egitim_plani`\n\n**Ne oldu:** Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı.\n\n**Kök neden:** Amaç işlevi \"toplam puan düşüşü\"ydü; birçok küçük düşüş tek büyük riskten değerli göründü.\n\n**Nasıl yakalandı:** Alan uzmanı gözüyle sonucu okurken: \"en kritik konu neden planda yok?\"\n\n**Düzeltme:** Amaç yeşil sınırının üzerindeki riski düşürmeye öncelik verecek şekilde değişti; 60 saatle kırmızı konu kalmıyor.\n\n**Kural:** Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı.\n\n**Koruma:** `emanet/tests/test_emanet.py::test_altmis_saatle_kirmizi_kalmaz` (60 saatte kırmızı konu kalmaz) ve `test_plan_butceyi_asmaz_ve_riski_dusurur`.",
         "nerede": "Emanet · `risk.py` → `egitim_plani`",
         "ne": "Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı. Kök neden: Amaç işlevi \"toplam puan düşüşü\"ydü; birçok küçük düşüş tek büyük riskten değerli göründü. Kural: Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı.",
         "olay": "Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı.",
@@ -2946,7 +2946,7 @@
         "yakalama": "Alan uzmanı gözüyle sonucu okurken: \"en kritik konu neden planda yok?\"",
         "duzeltme": "Amaç yeşil sınırının üzerindeki riski düşürmeye öncelik verecek şekilde değişti; 60 saatle kırmızı konu kalmıyor.",
         "kural": "Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı.",
-        "koruma": "",
+        "koruma": "`emanet/tests/test_emanet.py::test_altmis_saatle_kirmizi_kalmaz` (60 saatte kırmızı konu kalmaz) ve `test_plan_butceyi_asmaz_ve_riski_dusurur`.",
         "zaman": "",
         "nasil": "",
         "alternatif": "",
@@ -2976,7 +2976,7 @@
       "id": "kq-hata-defteri-02k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Amaç işlevi \"toplam puan düşüşü\"ydü; birçok küçük düşüş tek büyük riskten değerli göründü. Ne yaparsın?",
-      "cevap": "Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı.",
+      "cevap": "Bir eniyileme yazınca sonucu sayıyla değil anlamıyla oku: \"bir uzman bu planı onaylar mı?\" Amaç işlevi iş hedefini birebir yansıtmalı. Koruma: `emanet/tests/test_emanet.py::test_altmis_saatle_kirmizi_kalmaz` (60 saatte kırmızı konu kalmaz) ve `test_plan_butceyi_asmaz_ve_riski_dusurur`.",
       "unite": "hata-defteri",
       "bolum": "Ürün ve iş mantığı",
       "anahtar": [
@@ -3065,10 +3065,10 @@
       "id": "kq-hata-defteri-04",
       "tur": "yaz",
       "soru": "Seyrek ama kritik konuda kimse yetkin görünmüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
-      "cevap": "Ne oldu: \"En az 3 çözüm\" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi. Kök neden: Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor. Düzeltme: 90 günde 9'dan az çağrı alan konularda eşik 2. Kural: Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?",
+      "cevap": "Ne oldu: \"En az 3 çözüm\" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi. Kök neden: Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor. Düzeltme: 90 günde 9'dan az çağrı alan konularda eşik 2. Kural: Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu? Koruma: `emanet/tests/test_emanet.py::test_seyrek_konuda_yetkin_esigi_iki` (`yetkin_esigi(8) == 2`, `yetkin_esigi(9) == 3`; emanet #18).",
       "ozet": {
         "konu": "Seyrek ama kritik konuda kimse yetkin görünmüyordu",
-        "arka": "**Nerede:** Emanet · risk puanı\n\n**Ne oldu:** \"En az 3 çözüm\" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi.\n\n**Kök neden:** Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor.\n\n**Nasıl yakalandı:** Alan uzmanı bakışı: \"bu konuları biliyoruz ama sistem bilmiyor diyor.\"\n\n**Düzeltme:** 90 günde 9'dan az çağrı alan konularda eşik 2.\n\n**Kural:** Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?",
+        "arka": "**Nerede:** Emanet · risk puanı\n\n**Ne oldu:** \"En az 3 çözüm\" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi.\n\n**Kök neden:** Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor.\n\n**Nasıl yakalandı:** Alan uzmanı bakışı: \"bu konuları biliyoruz ama sistem bilmiyor diyor.\"\n\n**Düzeltme:** 90 günde 9'dan az çağrı alan konularda eşik 2.\n\n**Kural:** Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?\n\n**Koruma:** `emanet/tests/test_emanet.py::test_seyrek_konuda_yetkin_esigi_iki` (`yetkin_esigi(8) == 2`, `yetkin_esigi(9) == 3`; emanet #18).",
         "nerede": "Emanet · risk puanı",
         "ne": "\"En az 3 çözüm\" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi. Kök neden: Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor. Kural: Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?",
         "olay": "\"En az 3 çözüm\" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi.",
@@ -3076,7 +3076,7 @@
         "yakalama": "Alan uzmanı bakışı: \"bu konuları biliyoruz ama sistem bilmiyor diyor.\"",
         "duzeltme": "90 günde 9'dan az çağrı alan konularda eşik 2.",
         "kural": "Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?",
-        "koruma": "",
+        "koruma": "`emanet/tests/test_emanet.py::test_seyrek_konuda_yetkin_esigi_iki` (`yetkin_esigi(8) == 2`, `yetkin_esigi(9) == 3`; emanet #18).",
         "zaman": "",
         "nasil": "",
         "alternatif": "",
@@ -3106,7 +3106,7 @@
       "id": "kq-hata-defteri-04k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor. Ne yaparsın?",
-      "cevap": "Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu?",
+      "cevap": "Sabit eşik koyarken dağılıma bak: seyrek ve sık durumlar aynı eşiği kaldırıyor mu? Koruma: `emanet/tests/test_emanet.py::test_seyrek_konuda_yetkin_esigi_iki` (`yetkin_esigi(8) == 2`, `yetkin_esigi(9) == 3`; emanet #18).",
       "unite": "hata-defteri",
       "bolum": "Ürün ve iş mantığı",
       "anahtar": [
@@ -3261,6 +3261,73 @@
     {
       "id": "kq-hata-defteri-07",
       "tur": "yaz",
+      "soru": "Kurumda bütün çalışanlar aynı anda kilitleniyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Kurumda herkes tek dış IP'den (şirket NAT'ı) ya da aynı kiosk tabletinden geliyor. Zimmet 31. PIN'de, Nabız 6. girişte, Kalkan 11. girişte kilitleniyordu; Emanet'te bütün şirket aynı dakikalık istek kotasını paylaşıyordu. Kök neden: Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar \"bir IP = bir kişi\" varsayımıyla kurulmuştu. Düzeltme: IP sınırı yalnız yanlış denemeyi sayıyor; kişi başına kilit aynen duruyor. Kurum kipinde IP başına kotalar genişledi ve ortam değişkeniyle ayarlanıyor. Yük testi bu sınırları artık atlamıyor. Kural: Kaba kuvvet koruması yanlış tahmini saymalı, başarılı girişi değil. Kurumda \"bir IP = bir kişi\" değildir. Testin atladığı koruma, testin bulamayacağı hatadır. Koruma: `emanet/tests/test_api.py::test_kurumda_ip_siniri_nat_icin_genis` ve diğer projelerdeki \"tek IP'den vardiya başı\" testleri (eski kodda başarısız olduğu doğrulandı); gece yük testi sınırları atlamıyor.",
+      "ozet": {
+        "konu": "Kurumda bütün çalışanlar aynı anda kilitleniyordu",
+        "arka": "**Nerede:** Emanet, Zimmet, Nabız, Kalkan · giriş, PIN ve istek sınırları (emanet #15 ve kardeş PR'lar)\n\n**Ne oldu:** Kurumda herkes tek dış IP'den (şirket NAT'ı) ya da aynı kiosk tabletinden geliyor. Zimmet 31. PIN'de, Nabız 6. girişte, Kalkan 11. girişte kilitleniyordu; Emanet'te bütün şirket aynı dakikalık istek kotasını paylaşıyordu.\n\n**Kök neden:** Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar \"bir IP = bir kişi\" varsayımıyla kurulmuştu.\n\n**Nasıl yakalandı:** Kurum senaryosunu düşünürken. Yük testi bu sınırları atladığı için görünmüyordu; oysa testin kendisi (1000 kişi, tek IP) tam bir NAT'tı.\n\n**Düzeltme:** IP sınırı yalnız yanlış denemeyi sayıyor; kişi başına kilit aynen duruyor. Kurum kipinde IP başına kotalar genişledi ve ortam değişkeniyle ayarlanıyor. Yük testi bu sınırları artık atlamıyor.\n\n**Kural:** Kaba kuvvet koruması yanlış tahmini saymalı, başarılı girişi değil. Kurumda \"bir IP = bir kişi\" değildir. Testin atladığı koruma, testin bulamayacağı hatadır.\n\n**Koruma:** `emanet/tests/test_api.py::test_kurumda_ip_siniri_nat_icin_genis` ve diğer projelerdeki \"tek IP'den vardiya başı\" testleri (eski kodda başarısız olduğu doğrulandı); gece yük testi sınırları atlamıyor.",
+        "nerede": "Emanet, Zimmet, Nabız, Kalkan · giriş, PIN ve istek sınırları (emanet #15 ve kardeş PR'lar)",
+        "ne": "Kurumda herkes tek dış IP'den (şirket NAT'ı) ya da aynı kiosk tabletinden geliyor. Zimmet 31. PIN'de, Nabız 6. girişte, Kalkan 11. girişte kilitleniyordu; Emanet'te bütün şirket aynı dakikalık istek kotasını paylaşıyordu. Kök neden: Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar \"bir IP = bir kişi\" varsayımıyla kurulmuştu. Kural: Kaba kuvvet koruması yanlış tahmini saymalı, başarılı girişi değil. Kurumda \"bir IP = bir kişi\" değildir. Testin atladığı koruma, testin bulamayacağı hatadır.",
+        "olay": "Kurumda herkes tek dış IP'den (şirket NAT'ı) ya da aynı kiosk tabletinden geliyor. Zimmet 31. PIN'de, Nabız 6. girişte, Kalkan 11. girişte kilitleniyordu; Emanet'te bütün şirket aynı dakikalık istek kotasını paylaşıyordu.",
+        "kok": "Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar \"bir IP = bir kişi\" varsayımıyla kurulmuştu.",
+        "yakalama": "Kurum senaryosunu düşünürken. Yük testi bu sınırları atladığı için görünmüyordu; oysa testin kendisi (1000 kişi, tek IP) tam bir NAT'tı.",
+        "duzeltme": "IP sınırı yalnız yanlış denemeyi sayıyor; kişi başına kilit aynen duruyor. Kurum kipinde IP başına kotalar genişledi ve ortam değişkeniyle ayarlanıyor. Yük testi bu sınırları artık atlamıyor.",
+        "kural": "Kaba kuvvet koruması yanlış tahmini saymalı, başarılı girişi değil. Kurumda \"bir IP = bir kişi\" değildir. Testin atladığı koruma, testin bulamayacağı hatadır.",
+        "koruma": "`emanet/tests/test_api.py::test_kurumda_ip_siniri_nat_icin_genis` ve diğer projelerdeki \"tek IP'den vardiya başı\" testleri (eski kodda başarısız olduğu doğrulandı); gece yük testi sınırları atlamıyor.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Ürün ve iş mantığı",
+      "anahtar": [
+        "NAT",
+        "kaba kuvvet sınırı",
+        "yanlış denemeyi say",
+        "testin atladığı koruma"
+      ],
+      "ipuclari": [
+        "Emanet, Zimmet, Nabız, Kalkan · giriş, PIN ve istek sınırları (emanet #15 ve kardeş PR'lar)",
+        "Hata defteri › Ürün ve iş mantığı",
+        "Kurumda herkes tek dış IP'den (şirket…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Kurumda bütün çalışanlar aynı anda kilitleniyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-07k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar \"bir IP = bir kişi\" varsayımıyla kurulmuştu. Ne yaparsın?",
+      "cevap": "Kaba kuvvet koruması yanlış tahmini saymalı, başarılı girişi değil. Kurumda \"bir IP = bir kişi\" değildir. Testin atladığı koruma, testin bulamayacağı hatadır. Koruma: `emanet/tests/test_api.py::test_kurumda_ip_siniri_nat_icin_genis` ve diğer projelerdeki \"tek IP'den vardiya başı\" testleri (eski kodda başarısız olduğu doğrulandı); gece yük testi sınırları atlamıyor.",
+      "unite": "hata-defteri",
+      "bolum": "Ürün ve iş mantığı",
+      "anahtar": [
+        "NAT",
+        "kaba kuvvet sınırı",
+        "yanlış denemeyi say",
+        "testin atladığı koruma"
+      ],
+      "ipuclari": [
+        "Emanet, Zimmet, Nabız, Kalkan · giriş, PIN ve istek sınırları (emanet #15 ve kardeş PR'lar)",
+        "Hata defteri › Ürün ve iş mantığı",
+        "Kurumda herkes tek dış IP'den (şirket…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Kurumda bütün çalışanlar aynı anda kilitleniyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-08",
+      "tur": "yaz",
       "soru": "Yönetici anonim önerenin ödülünü görebiliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Anonim önerinin ödül kaydında alıcı sistem yöneticisine görünüyordu; devir kayıtları da kimliği ele verebiliyordu. KVKK bilgilendirmesi \"yalnız İK\" diyordu. Kök neden: Görünürlük kuralı öneri kaydına uygulanmış, yan kayıtlara (ödül, devir) uygulanmamıştı. Düzeltme: `redactSideRecords` yan kayıtları da süzüyor; alıcı yalnız İK'ya ve önerenin kendisine görünüyor. Kural: Gizlilik kuralı ana kayıtla bitmez: aynı bilgiyi taşıyan her yan kayıt (geçmiş, bildirim, ödül, rapor, MCP) aynı süzgeçten geçmeli. Söz verilen metin (KVKK) ile kod karşılaştırılır. Koruma: `tests/anonimlik.test.ts` (öneri kopyası, ödül, devir, pano, rapor, tanınma).",
       "ozet": {
@@ -3300,7 +3367,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-07k",
+      "id": "kq-hata-defteri-08k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Görünürlük kuralı öneri kaydına uygulanmış, yan kayıtlara (ödül, devir) uygulanmamıştı. Ne yaparsın?",
       "cevap": "Gizlilik kuralı ana kayıtla bitmez: aynı bilgiyi taşıyan her yan kayıt (geçmiş, bildirim, ödül, rapor, MCP) aynı süzgeçten geçmeli. Söz verilen metin (KVKK) ile kod karşılaştırılır. Koruma: `tests/anonimlik.test.ts` (öneri kopyası, ödül, devir, pano, rapor, tanınma).",
@@ -3324,7 +3391,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-08",
+      "id": "kq-hata-defteri-09",
       "tur": "yaz",
       "soru": "Docker portları güvenlik duvarını atlıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: ufw'de kapalı görünen bir port, Docker kabı yayınladığı için dışarıdan erişilebilir olabiliyordu. Kök neden: Docker kendi iptables kurallarını yazar; ufw bunları süzmez. Düzeltme: Uygulama kapları port yayınlamıyor, yalnız Caddy 80/443 dinliyor; 80/443 `DOCKER-USER` zincirinde yalnız Cloudflare IP'lerine açık. Kural: \"Güvenlik duvarında kapalı\" demek yetmez; dışarıdan gerçekten deneyerek doğrula. Kaplarda `ports:` yazılmaz. Koruma: Haftalık tarama `compose-port` kuralı (port tüm arayüzlere açıksa YÜKSEK); `sunucu/cloudflare-kaynak.sh`.",
@@ -3365,7 +3432,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-08k",
+      "id": "kq-hata-defteri-09k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Docker kendi iptables kurallarını yazar; ufw bunları süzmez. Ne yaparsın?",
       "cevap": "\"Güvenlik duvarında kapalı\" demek yetmez; dışarıdan gerçekten deneyerek doğrula. Kaplarda `ports:` yazılmaz. Koruma: Haftalık tarama `compose-port` kuralı (port tüm arayüzlere açıksa YÜKSEK); `sunucu/cloudflare-kaynak.sh`.",
@@ -3389,7 +3456,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-09",
+      "id": "kq-hata-defteri-10",
       "tur": "yaz",
       "soru": "Tarama boş depoyu temiz sayıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: ShiftFlow tarama listesinde yoktu; npm denetimi okunamayınca depo sessizce \"temiz\" görünüyor, açık güvenlik issue'su kendiliğinden kapanabiliyordu. Kök neden: \"Bulgu yok\" ile \"denetlenemedi\" aynı sonuç sayılıyordu. Düzeltme: Rapor beklenen, taranan ve atlanan depoları ayrı sayıyor; denetim okunamazsa çıkış kodu 2 ve issue kapanmıyor. Kural: Bir denetimin sessizliğini başarı sayma: \"kaç şeye baktın?\" sayısı her raporda yazmalı; yeni depo eklenince tarama listesine de eklenir. Koruma: Taramanın Kapsam bölümü ve çıkış kodu 2.",
@@ -3430,7 +3497,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-09k",
+      "id": "kq-hata-defteri-10k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Bulgu yok\" ile \"denetlenemedi\" aynı sonuç sayılıyordu. Ne yaparsın?",
       "cevap": "Bir denetimin sessizliğini başarı sayma: \"kaç şeye baktın?\" sayısı her raporda yazmalı; yeni depo eklenince tarama listesine de eklenir. Koruma: Taramanın Kapsam bölümü ve çıkış kodu 2.",
@@ -3454,7 +3521,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-10",
+      "id": "kq-hata-defteri-11",
       "tur": "yaz",
       "soru": "Cloudflare e-posta gizlemeye güvenmek: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: E-posta adresi HTML'e düz yazılıp Cloudflare'in \"Email Address Obfuscation\" özelliğine güvenildi; Workers ve statik sunumda her zaman uygulanmıyor. Kök neden: Bir platform özelliğinin her yolda çalıştığı varsayıldı. Düzeltme: Adres kodlu öznitelik ve küçük betikle yazılıyor (`Eposta.astro`). Kural: Güvenlik ve gizlilik özelliğinin çalıştığını varsayma, çıktıda doğrula. Koruma: CI derlenmiş çıktıda düz adres arıyor.",
@@ -3495,7 +3562,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-10k",
+      "id": "kq-hata-defteri-11k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Bir platform özelliğinin her yolda çalıştığı varsayıldı. Ne yaparsın?",
       "cevap": "Güvenlik ve gizlilik özelliğinin çalıştığını varsayma, çıktıda doğrula. Koruma: CI derlenmiş çıktıda düz adres arıyor.",
@@ -3519,7 +3586,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-11",
+      "id": "kq-hata-defteri-12",
       "tur": "yaz",
       "soru": "Aynı compose adı başka projeyi durdurabiliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İki proje aynı `deploy` compose adını paylaşıyordu; birinde `down` ya da `--remove-orphans` ötekini durdurabilirdi. Kök neden: Compose proje adı klasör adından türetiliyor. Düzeltme: Her compose dosyasında `name:` açıkça yazılı. Kural: Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı. Koruma: Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).",
@@ -3560,7 +3627,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-11k",
+      "id": "kq-hata-defteri-12k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adı klasör adından türetiliyor. Ne yaparsın?",
       "cevap": "Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı. Koruma: Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).",
@@ -3584,7 +3651,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-12",
+      "id": "kq-hata-defteri-13",
       "tur": "yaz",
       "soru": "Yük altında kullanımdaki veritabanı bağlantısı kapanıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ziyaretçi kopyası bağlantı sınırı (40) aşılınca en eski bağlantı hemen kapatılıyordu; o kopyayı kullanan eş zamanlı istek kapanmış bağlantıya düşebiliyordu. Kök neden: Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu. Düzeltme: Bağlantı kullanım sayacı; ara katman yanıt bitince bırakıyor, kullanımdaki kopya kapatılmıyor. Kural: Paylaşılan bir kaynağı (bağlantı, dosya) kapatan her kod \"şu an kullanan var mı?\" sorusunu sormalı. Bir projede bulunan eşzamanlılık hatası aynı şablonu kullanan diğer projelerde de aranır. Koruma: `tests/test_api.py::test_ziyaretci_baglantisi_kullanimdayken_kapanmaz`; gece yük testi.",
@@ -3625,7 +3692,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-12k",
+      "id": "kq-hata-defteri-13k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu. Ne yaparsın?",
       "cevap": "Paylaşılan bir kaynağı (bağlantı, dosya) kapatan her kod \"şu an kullanan var mı?\" sorusunu sormalı. Bir projede bulunan eşzamanlılık hatası aynı şablonu kullanan diğer projelerde de aranır. Koruma: `tests/test_api.py::test_ziyaretci_baglantisi_kullanimdayken_kapanmaz`; gece yük testi.",
@@ -3649,7 +3716,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-13",
+      "id": "kq-hata-defteri-14",
       "tur": "yaz",
       "soru": "Geç gelen cevap yeni ekranı eziyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Biri yoksa\" ekranı sunucuya soru sorarken kullanıcı başka ekrana geçerse eski ekranın kodu cevap gelince olmayan öğeye yazmaya çalışıyor (\"Cannot set properties of null\") ya da yeni ekranı eziyordu. Kök neden: Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu. Düzeltme: Her ekran geçişi bir `gezinti` numarası artırıyor; cevap geldiğinde numara değiştiyse bırakılıyor. Kural: Ekrana yazan her eşzamansız işlem, başlarken hangi ekran için başladığını hatırlamalı. Yavaş ağda hızlı ekran geçişiyle dene. Koruma: Gece yük testindeki ajan.",
@@ -3690,7 +3757,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-13k",
+      "id": "kq-hata-defteri-14k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu. Ne yaparsın?",
       "cevap": "Ekrana yazan her eşzamansız işlem, başlarken hangi ekran için başladığını hatırlamalı. Yavaş ağda hızlı ekran geçişiyle dene. Koruma: Gece yük testindeki ajan.",
@@ -3714,7 +3781,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-14",
+      "id": "kq-hata-defteri-15",
       "tur": "yaz",
       "soru": "Zamanlanmış iş akışları sessizce duruyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Depoda 60 gün etkinlik olmayınca GitHub zamanlanmış iş akışlarını kapatır; sağlık kontrolü gibi işler haber vermeden durabilir. Risk izleme kurulurken fark edilip belgeye yazıldı. Kök neden: Platform kuralı bilinmiyordu. Düzeltme: Uyarı e-postası gelince iş akışı Actions'tan yeniden açılıyor (`IZLEME.md`). Kural: \"Kendiliğinden çalışan\" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür. Koruma: `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için \"⏸ Durdu\" issue'su açar.",
@@ -3755,7 +3822,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-14k",
+      "id": "kq-hata-defteri-15k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Platform kuralı bilinmiyordu. Ne yaparsın?",
       "cevap": "\"Kendiliğinden çalışan\" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür. Koruma: `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için \"⏸ Durdu\" issue'su açar.",
@@ -3779,7 +3846,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-15",
+      "id": "kq-hata-defteri-16",
       "tur": "yaz",
       "soru": "cron saat dilimi karışıklığı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Sunucudaki cron İstanbul saatiyle, GitHub Actions cron UTC ile çalışıyor; aynı \"03:00\" iki yerde farklı saat demek. Zamanlamalar yazılırken bu karışıklık riski belgelere not edildi. Kök neden: İki sistemin varsayılan saat dilimi farklı. Kural: Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`). Koruma: Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).",
@@ -3820,7 +3887,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-15k",
+      "id": "kq-hata-defteri-16k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: İki sistemin varsayılan saat dilimi farklı. Ne yaparsın?",
       "cevap": "Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`). Koruma: Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).",
@@ -3844,7 +3911,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-16",
+      "id": "kq-hata-defteri-17",
       "tur": "yaz",
       "soru": "compose down hiçbir şey yapmadan bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı. Kök neden: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Düzeltme: `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı. Kural: compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
@@ -3886,7 +3953,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-16k",
+      "id": "kq-hata-defteri-17k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Ne yaparsın?",
       "cevap": "compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
@@ -3911,7 +3978,397 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-17",
+      "id": "kq-hata-defteri-18",
+      "tur": "yaz",
+      "soru": "Çok iş parçacıklı Python bellekte şişiyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü. Kök neden: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Düzeltme: `MALLOC_ARENA_MAX=2` (150 kişide 748 → 329 MB); model eğitimi kilit dışında, aynı anda en çok 2; özet ve risk hesapları veri değişmedikçe önbellekten; eşzamanlı bağlantı sınırı. Kural: Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır. Koruma: Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
+      "ozet": {
+        "konu": "Çok iş parçacıklı Python bellekte şişiyordu",
+        "arka": "**Nerede:** Emanet · Docker kapsayıcısı (emanet #12)\n\n**Ne oldu:** Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü.\n\n**Kök neden:** glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu.\n\n**Nasıl yakalandı:** Ortak gece yük testi.\n\n**Düzeltme:** `MALLOC_ARENA_MAX=2` (150 kişide 748 → 329 MB); model eğitimi kilit dışında, aynı anda en çok 2; özet ve risk hesapları veri değişmedikçe önbellekten; eşzamanlı bağlantı sınırı.\n\n**Kural:** Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır.\n\n**Koruma:** Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
+        "nerede": "Emanet · Docker kapsayıcısı (emanet #12)",
+        "ne": "Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü. Kök neden: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Kural: Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır.",
+        "olay": "Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü.",
+        "kok": "glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu.",
+        "yakalama": "Ortak gece yük testi.",
+        "duzeltme": "`MALLOC_ARENA_MAX=2` (150 kişide 748 → 329 MB); model eğitimi kilit dışında, aynı anda en çok 2; özet ve risk hesapları veri değişmedikçe önbellekten; eşzamanlı bağlantı sınırı.",
+        "kural": "Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır.",
+        "koruma": "Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "glibc arena",
+        "bellek sınırı",
+        "eşzamanlı eğitim sınırı"
+      ],
+      "ipuclari": [
+        "Emanet · Docker kapsayıcısı (emanet #12)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Ortak sunucu yük testinde (bellek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Çok iş parçacıklı Python bellekte şişiyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-18k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Ne yaparsın?",
+      "cevap": "Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır. Koruma: Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "glibc arena",
+        "bellek sınırı",
+        "eşzamanlı eğitim sınırı"
+      ],
+      "ipuclari": [
+        "Emanet · Docker kapsayıcısı (emanet #12)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Ortak sunucu yük testinde (bellek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Çok iş parçacıklı Python bellekte şişiyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-19",
+      "tur": "yaz",
+      "soru": "Demo alanı veritabanını her istekte açıp kapatmak: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: 1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu. Kök neden: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Düzeltme: Demo alanları geçici kipte (TRUNCATE, synchronous=OFF); kurum dosyası WAL'da kalıyor. Zimmet p95 21 ms, Kalkan 6–9 ms, hata 0. Kural: Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme. Koruma: `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
+      "ozet": {
+        "konu": "Demo alanı veritabanını her istekte açıp kapatmak",
+        "arka": "**Nerede:** Zimmet, Kalkan · ziyaretçi demo alanları (zimmet #8, kalkan #8)\n\n**Ne oldu:** 1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu.\n\n**Kök neden:** Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık.\n\n**Nasıl yakalandı:** Ortak gece yük testi ve işlemci profili.\n\n**Düzeltme:** Demo alanları geçici kipte (TRUNCATE, synchronous=OFF); kurum dosyası WAL'da kalıyor. Zimmet p95 21 ms, Kalkan 6–9 ms, hata 0.\n\n**Kural:** Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme.\n\n**Koruma:** `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
+        "nerede": "Zimmet, Kalkan · ziyaretçi demo alanları (zimmet #8, kalkan #8)",
+        "ne": "1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu. Kök neden: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Kural: Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme.",
+        "olay": "1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu.",
+        "kok": "Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık.",
+        "yakalama": "Ortak gece yük testi ve işlemci profili.",
+        "duzeltme": "Demo alanları geçici kipte (TRUNCATE, synchronous=OFF); kurum dosyası WAL'da kalıyor. Zimmet p95 21 ms, Kalkan 6–9 ms, hata 0.",
+        "kural": "Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme.",
+        "koruma": "`tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "SQLite WAL",
+        "synchronous",
+        "profil al"
+      ],
+      "ipuclari": [
+        "Zimmet, Kalkan · ziyaretçi demo alanları (zimmet #8, kalkan #8)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "1000 kişide Zimmet'te p95 372–534 ms,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Demo alanı veritabanını her istekte açıp kapatmak"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-19k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Ne yaparsın?",
+      "cevap": "Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme. Koruma: `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "SQLite WAL",
+        "synchronous",
+        "profil al"
+      ],
+      "ipuclari": [
+        "Zimmet, Kalkan · ziyaretçi demo alanları (zimmet #8, kalkan #8)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "1000 kişide Zimmet'te p95 372–534 ms,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Demo alanı veritabanını her istekte açıp kapatmak"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-20",
+      "tur": "yaz",
+      "soru": "Tek dosyalık depolama ölçekte çöktü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: 500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata. Kök neden: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Düzeltme: Fark eşitleme (değişiklik yoksa ~40 bayt), iş bazlı kayıt, alan ve ay başına depolama, kapanan işler için arşiv. 3 aylık veride %95 yanıt 400 ms altında. Kural: Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil. Koruma: Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
+      "ozet": {
+        "konu": "Tek dosyalık depolama ölçekte çöktü",
+        "arka": "**Nerede:** Pusula · depolama ve eşitleme (pusula-is-takip #37)\n\n**Ne oldu:** 500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata.\n\n**Kök neden:** Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu.\n\n**Nasıl yakalandı:** Yük testi (Aralık 2026).\n\n**Düzeltme:** Fark eşitleme (değişiklik yoksa ~40 bayt), iş bazlı kayıt, alan ve ay başına depolama, kapanan işler için arşiv. 3 aylık veride %95 yanıt 400 ms altında.\n\n**Kural:** Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil.\n\n**Koruma:** Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
+        "nerede": "Pusula · depolama ve eşitleme (pusula-is-takip #37)",
+        "ne": "500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata. Kök neden: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Kural: Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil.",
+        "olay": "500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata.",
+        "kok": "Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu.",
+        "yakalama": "Yük testi (Aralık 2026).",
+        "duzeltme": "Fark eşitleme (değişiklik yoksa ~40 bayt), iş bazlı kayıt, alan ve ay başına depolama, kapanan işler için arşiv. 3 aylık veride %95 yanıt 400 ms altında.",
+        "kural": "Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil.",
+        "koruma": "Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "fark eşitleme",
+        "veri hacmiyle test",
+        "arşiv"
+      ],
+      "ipuclari": [
+        "Pusula · depolama ve eşitleme (pusula-is-takip #37)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "500 eşzamanlı kişide eski yapı 1…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Tek dosyalık depolama ölçekte çöktü"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-20k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Ne yaparsın?",
+      "cevap": "Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil. Koruma: Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "fark eşitleme",
+        "veri hacmiyle test",
+        "arşiv"
+      ],
+      "ipuclari": [
+        "Pusula · depolama ve eşitleme (pusula-is-takip #37)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "500 eşzamanlı kişide eski yapı 1…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Tek dosyalık depolama ölçekte çöktü"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-21",
+      "tur": "yaz",
+      "soru": "Önizleme derlemesi üretim ayarını devraldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: `main` dışındaki dallarda Cloudflare derlemesi son adımda \"previews block\" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu. Kök neden: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Düzeltme: TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı. Kural: Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur. Koruma: PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.",
+      "ozet": {
+        "konu": "Önizleme derlemesi üretim ayarını devraldı",
+        "arka": "**Nerede:** İvme · `wrangler.jsonc` (ivme-oneri-kaizen #42)\n\n**Ne oldu:** `main` dışındaki dallarda Cloudflare derlemesi son adımda \"previews block\" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu.\n\n**Kök neden:** Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı.\n\n**Nasıl yakalandı:** PR'daki kırmızı Workers Builds kontrolü; derleme kaydı okunarak.\n\n**Düzeltme:** TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı.\n\n**Kural:** Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur.\n\n**Koruma:** PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.",
+        "nerede": "İvme · `wrangler.jsonc` (ivme-oneri-kaizen #42)",
+        "ne": "`main` dışındaki dallarda Cloudflare derlemesi son adımda \"previews block\" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu. Kök neden: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Kural: Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur.",
+        "olay": "`main` dışındaki dallarda Cloudflare derlemesi son adımda \"previews block\" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu.",
+        "kok": "Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı.",
+        "yakalama": "PR'daki kırmızı Workers Builds kontrolü; derleme kaydı okunarak.",
+        "duzeltme": "TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı.",
+        "kural": "Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur.",
+        "koruma": "PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "önizleme ortamı",
+        "ayar devralma",
+        "derleme kaydını sonuna kadar oku"
+      ],
+      "ipuclari": [
+        "İvme · `wrangler.jsonc` (ivme-oneri-kaizen #42)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "`main` dışındaki dallarda Cloudflare…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Önizleme derlemesi üretim ayarını devraldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-21k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Ne yaparsın?",
+      "cevap": "Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur. Koruma: PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "önizleme ortamı",
+        "ayar devralma",
+        "derleme kaydını sonuna kadar oku"
+      ],
+      "ipuclari": [
+        "İvme · `wrangler.jsonc` (ivme-oneri-kaizen #42)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "`main` dışındaki dallarda Cloudflare…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Önizleme derlemesi üretim ayarını devraldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-22",
+      "tur": "yaz",
+      "soru": "Ölçüm iş kuralı reddini hata saydı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Zimmet kurum kipi her gece %2–3 \"hata\" gösteriyordu; hepsi \"zaten iade edilmiş\" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu. Kök neden: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Düzeltme: İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı. Kural: Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle. Koruma: Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.",
+      "ozet": {
+        "konu": "Ölçüm iş kuralı reddini hata saydı",
+        "arka": "**Nerede:** ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)\n\n**Ne oldu:** Zimmet kurum kipi her gece %2–3 \"hata\" gösteriyordu; hepsi \"zaten iade edilmiş\" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu.\n\n**Kök neden:** Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı.\n\n**Nasıl yakalandı:** Gece raporundaki hataların uç ve durum koduna göre dökümü.\n\n**Düzeltme:** İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı.\n\n**Kural:** Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle.\n\n**Koruma:** Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.",
+        "nerede": "ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)",
+        "ne": "Zimmet kurum kipi her gece %2–3 \"hata\" gösteriyordu; hepsi \"zaten iade edilmiş\" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu. Kök neden: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Kural: Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle.",
+        "olay": "Zimmet kurum kipi her gece %2–3 \"hata\" gösteriyordu; hepsi \"zaten iade edilmiş\" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu.",
+        "kok": "Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı.",
+        "yakalama": "Gece raporundaki hataların uç ve durum koduna göre dökümü.",
+        "duzeltme": "İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı.",
+        "kural": "Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle.",
+        "koruma": "Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "ölçüm hatası",
+        "iş kuralı reddi",
+        "gerçekçi sanal kullanıcı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Zimmet kurum kipi her gece %2–3 \"hata\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ölçüm iş kuralı reddini hata saydı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-22k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Ne yaparsın?",
+      "cevap": "Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle. Koruma: Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "ölçüm hatası",
+        "iş kuralı reddi",
+        "gerçekçi sanal kullanıcı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Zimmet kurum kipi her gece %2–3 \"hata\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ölçüm iş kuralı reddini hata saydı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-23",
+      "tur": "yaz",
+      "soru": "\"7 gün\" aslında 8 günü kapsıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; \"7 gün\" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu. Kök neden: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Düzeltme: Bütün dönemler Türkiye saatiyle takvim günü (Bugün, 3, 5, 7, 30… gün); yeni istemcideki bot kuralıyla eşleşen eski oturumlar silinmeden ayrılıyor, geri alınabiliyor. Kural: Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver. Koruma: `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
+      "ozet": {
+        "konu": "\"7 gün\" aslında 8 günü kapsıyordu",
+        "arka": "**Nerede:** ysfdurak.com · ortak ölçüm paneli (#187)\n\n**Ne oldu:** Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; \"7 gün\" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu.\n\n**Kök neden:** Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı.\n\n**Nasıl yakalandı:** Panel sayıları grafikle karşılaştırılırken.\n\n**Düzeltme:** Bütün dönemler Türkiye saatiyle takvim günü (Bugün, 3, 5, 7, 30… gün); yeni istemcideki bot kuralıyla eşleşen eski oturumlar silinmeden ayrılıyor, geri alınabiliyor.\n\n**Kural:** Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver.\n\n**Koruma:** `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
+        "nerede": "ysfdurak.com · ortak ölçüm paneli (#187)",
+        "ne": "Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; \"7 gün\" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu. Kök neden: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Kural: Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver.",
+        "olay": "Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; \"7 gün\" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu.",
+        "kok": "Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı.",
+        "yakalama": "Panel sayıları grafikle karşılaştırılırken.",
+        "duzeltme": "Bütün dönemler Türkiye saatiyle takvim günü (Bugün, 3, 5, 7, 30… gün); yeni istemcideki bot kuralıyla eşleşen eski oturumlar silinmeden ayrılıyor, geri alınabiliyor.",
+        "kural": "Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver.",
+        "koruma": "`test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "zaman penceresi",
+        "takvim günü",
+        "geriye dönük veri kuralı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · ortak ölçüm paneli (#187)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Paneldeki dönemler kayan 24 saatle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### \"7 gün\" aslında 8 günü kapsıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-23k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Ne yaparsın?",
+      "cevap": "Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver. Koruma: `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "zaman penceresi",
+        "takvim günü",
+        "geriye dönük veri kuralı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · ortak ölçüm paneli (#187)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Paneldeki dönemler kayan 24 saatle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### \"7 gün\" aslında 8 günü kapsıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-24",
       "tur": "yaz",
       "soru": "Dependabot güvenlik güncellemeleri günlerce düştü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: cross-spawn (kritik) ve minimatch yamaları 4 Aralık'tan beri kurulamadı; 5 güvenlik uyarısı açık kaldı. Kök neden: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Düzeltme: Yalnız o güvenlik sürümleri için `minimumReleaseAgeExclude`, ve override'lar. Kural: Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -3952,7 +4409,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-17k",
+      "id": "kq-hata-defteri-24k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Ne yaparsın?",
       "cevap": "Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -3976,7 +4433,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-18",
+      "id": "kq-hata-defteri-25",
       "tur": "yaz",
       "soru": "Eski Python'da kurulum anlaşılmaz hatayla bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi. Kök neden: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Düzeltme: `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler. Kural: Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. Koruma: `calistir.bat` sürüm denetimi.",
@@ -4017,7 +4474,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-18k",
+      "id": "kq-hata-defteri-25k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Ne yaparsın?",
       "cevap": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. Koruma: `calistir.bat` sürüm denetimi.",
@@ -4041,7 +4498,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19",
+      "id": "kq-hata-defteri-26",
       "tur": "yaz",
       "soru": "Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: CI'daki tarayıcı testi üç kez sayfa hazır olmadan zaman aşımına düştü; yeniden çalıştırınca geçiyordu. Kök neden: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Düzeltme: Sayfa bir kez yeniden yüklenir; ikinci denemede de olmazsa konsol hatalarıyla birlikte düşer. Kural: Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
@@ -4082,7 +4539,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19k",
+      "id": "kq-hata-defteri-26k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Ne yaparsın?",
       "cevap": "Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
@@ -4106,7 +4563,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20",
+      "id": "kq-hata-defteri-27",
       "tur": "yaz",
       "soru": "Belgelerde eskimiş sayılar: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Model başarı oranları, öneri kapasitesi (≈600 → ölçülen ≈800) ve PBIX satırı belgelerde eski hâlleriyle duruyordu; site İvme'yi hâlâ \"iki sürüm\" diye anlatıyordu. Kök neden: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Düzeltme: Sayılar yeniden ölçüldü (üç farklı tarihte aynı sonuç) ve bütün belgelerde eşitlendi. Kural: Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -4147,7 +4604,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20k",
+      "id": "kq-hata-defteri-27k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Ne yaparsın?",
       "cevap": "Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -4171,7 +4628,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21",
+      "id": "kq-hata-defteri-28",
       "tur": "yaz",
       "soru": "Doğrulanmamış iddia el kitabına giriyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İlk taslakta İvme'nin çakışmada \"kayıt değişti\" mesajı verdiği yazıldı (kod 409 döndürüyor); bir projenin yük testinde darboğazın işlemci olduğu yazıldı (ölçüm yoktu); bir Windows testi dersi başka bir dersle karıştırıldı. Kök neden: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Düzeltme: İddialar kodla düzeltildi ya da çıkarıldı. Kural: \"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.",
@@ -4212,7 +4669,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21k",
+      "id": "kq-hata-defteri-28k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Ne yaparsın?",
       "cevap": "\"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.",
@@ -4236,7 +4693,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22",
+      "id": "kq-hata-defteri-29",
       "tur": "yaz",
       "soru": "Yeni ürün kararı bütün belgelere yayılmadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"İki sürüm\" kararı \"tek paket, MCP varsayılan kapalı\" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti. Kök neden: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. Kural: Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.",
@@ -4277,7 +4734,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22k",
+      "id": "kq-hata-defteri-29k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. Ne yaparsın?",
       "cevap": "Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.",
@@ -4301,7 +4758,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23",
+      "id": "kq-hata-defteri-30",
       "tur": "yaz",
       "soru": "Ortak kitapçıklar yüzeysel kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi. Kök neden: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Düzeltme: Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`). Kural: Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -4343,7 +4800,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23k",
+      "id": "kq-hata-defteri-30k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Ne yaparsın?",
       "cevap": "Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -4368,7 +4825,72 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24",
+      "id": "kq-hata-defteri-31",
+      "tur": "yaz",
+      "soru": "Soru bankası çok satırlı cevapları yarım aldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Düzeltme: Üreteç devam satırını 3 boşlukla da tanıyor. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+      "ozet": {
+        "konu": "Soru bankası çok satırlı cevapları yarım aldı",
+        "arka": "**Nerede:** Emanet · soru bankası üreteci (commit 8719b52)\n\n**Ne oldu:** `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.\n\n**Kök neden:** Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu.\n\n**Nasıl yakalandı:** Soru bankası okunurken.\n\n**Düzeltme:** Üreteç devam satırını 3 boşlukla da tanıyor.\n\n**Kural:** Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.\n\n**Koruma:** Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+        "nerede": "Emanet · soru bankası üreteci (commit 8719b52)",
+        "ne": "`HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.",
+        "olay": "`HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.",
+        "kok": "Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu.",
+        "yakalama": "Soru bankası okunurken.",
+        "duzeltme": "Üreteç devam satırını 3 boşlukla da tanıyor.",
+        "kural": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.",
+        "koruma": "Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "girinti varsayımı",
+        "sessiz kesilme",
+        "girdi ve çıktıyı say"
+      ],
+      "ipuclari": [
+        "Emanet · soru bankası üreteci (commit 8719b52)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "`HAKIMIYET.md`'den üretilen soru…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Soru bankası çok satırlı cevapları yarım aldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-31k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Ne yaparsın?",
+      "cevap": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "girinti varsayımı",
+        "sessiz kesilme",
+        "girdi ve çıktıyı say"
+      ],
+      "ipuclari": [
+        "Emanet · soru bankası üreteci (commit 8719b52)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "`HAKIMIYET.md`'den üretilen soru…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Soru bankası çok satırlı cevapları yarım aldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-32",
       "tur": "yaz",
       "soru": "Kod bloğu kartı taşırıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Uzun komut satırı içeren kart ekranın dışına taştı, metnin başı kesildi. Kök neden: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Düzeltme: Kart içeriğine `min-width: 0`, kod bloğuna yatay kaydırma. Kural: Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -4409,7 +4931,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24k",
+      "id": "kq-hata-defteri-32k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Ne yaparsın?",
       "cevap": "Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -4433,7 +4955,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25",
+      "id": "kq-hata-defteri-33",
       "tur": "yaz",
       "soru": "Numara dairesi yazının üstüne biniyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi. Kök neden: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Düzeltme: İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü. Kural: Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -4474,7 +4996,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25k",
+      "id": "kq-hata-defteri-33k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Ne yaparsın?",
       "cevap": "Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -4498,7 +5020,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-26",
+      "id": "kq-hata-defteri-34",
       "tur": "yaz",
       "soru": "Aynı kelime iki ekranda farklı sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Görsel\" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı \"hangisi?\" der. Kök neden: Aynı sözcük iki farklı tanımla kullanılıyordu. Düzeltme: Sayı değiştirilmedi, fark adlandırıldı (\"metin kutusu, resim ya da şekil\"). Kural: Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -4538,7 +5060,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-26k",
+      "id": "kq-hata-defteri-34k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı sözcük iki farklı tanımla kullanılıyordu. Ne yaparsın?",
       "cevap": "Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -4561,13 +5083,13 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-27",
+      "id": "kq-hata-defteri-35",
       "tur": "yaz",
       "soru": "Başlıksız iki kart tek görsel sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
-      "cevap": "Ne oldu: Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Düzeltme: Rapordaki benzersiz ad (`visual.json` › `name`). Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
+      "cevap": "Ne oldu: Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Düzeltme: Rapordaki benzersiz ad (`visual.json` › `name`). Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: `measure-sieve/tests/lineage.test.mjs` → \"Windows bulguları: başlıksız iki kart ayrı görsel…\" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
       "ozet": {
         "konu": "Başlıksız iki kart tek görsel sayılıyordu",
-        "arka": "**Nerede:** Measure Sieve · `visualKey`\n\n**Ne oldu:** Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti.\n\n**Kök neden:** Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı.\n\n**Nasıl yakalandı:** Gerçek dosyayla Windows testi.\n\n**Düzeltme:** Rapordaki benzersiz ad (`visual.json` › `name`).\n\n**Kural:** Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy.\n\n**Koruma:** Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
+        "arka": "**Nerede:** Measure Sieve · `visualKey`\n\n**Ne oldu:** Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti.\n\n**Kök neden:** Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı.\n\n**Nasıl yakalandı:** Gerçek dosyayla Windows testi.\n\n**Düzeltme:** Rapordaki benzersiz ad (`visual.json` › `name`).\n\n**Kural:** Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy.\n\n**Koruma:** `measure-sieve/tests/lineage.test.mjs` → \"Windows bulguları: başlıksız iki kart ayrı görsel…\" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
         "nerede": "Measure Sieve · `visualKey`",
         "ne": "Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy.",
         "olay": "Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti.",
@@ -4575,7 +5097,7 @@
         "yakalama": "Gerçek dosyayla Windows testi.",
         "duzeltme": "Rapordaki benzersiz ad (`visual.json` › `name`).",
         "kural": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy.",
-        "koruma": "Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
+        "koruma": "`measure-sieve/tests/lineage.test.mjs` → \"Windows bulguları: başlıksız iki kart ayrı görsel…\" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
         "zaman": "",
         "nasil": "",
         "alternatif": "",
@@ -4601,10 +5123,10 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-27k",
+      "id": "kq-hata-defteri-35k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Ne yaparsın?",
-      "cevap": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
+      "cevap": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: `measure-sieve/tests/lineage.test.mjs` → \"Windows bulguları: başlıksız iki kart ayrı görsel…\" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
       "unite": "hata-defteri",
       "bolum": "Arayüz",
       "anahtar": [
@@ -4624,7 +5146,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-28",
+      "id": "kq-hata-defteri-36",
       "tur": "yaz",
       "soru": "İngilizce taraması Türkçe harfsiz metni kaçırdı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ekransız tarama \"Türkçe kalan yok\" dedi; kullanıcının bilgisayarında \"Temizle\" sekmesi, \"Rapor paketleri\", seçim kutusu seçenekleri, veri kümesi alt satırları ve komut paleti Türkçe çıktı. Kök neden: Tarama yalnız Türkçe harf (ç, ğ, ı…) içeren metni arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" bu harfleri içermiyor. Seçim kutuları ve listeler de taranmıyordu. Düzeltme: Tarama ekrandaki metni kaynak koddaki metinlerle de karşılaştırıyor, seçim kutularını ve listeleri de geziyor; bulunanlar sözlüğe eklendi. Kural: \"Kalan yok\" diyen bir taramaya güvenmeden önce onu bilerek bozup (bir sözlük satırını silip) yakaladığını gör. Çeviri denetimi harf değil kaynak metin ölçütüyle yapılır. Koruma: `tools/dil_tarama.py` + `tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).",
@@ -4665,7 +5187,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-28k",
+      "id": "kq-hata-defteri-36k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tarama yalnız Türkçe harf (ç, ğ, ı…) içeren metni arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" bu harfleri içermiyor. Seçim kutuları ve listeler de taranmıyordu. Ne yaparsın?",
       "cevap": "\"Kalan yok\" diyen bir taramaya güvenmeden önce onu bilerek bozup (bir sözlük satırını silip) yakaladığını gör. Çeviri denetimi harf değil kaynak metin ölçütüyle yapılır. Koruma: `tools/dil_tarama.py` + `tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).",
@@ -4689,7 +5211,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-29",
+      "id": "kq-hata-defteri-37",
       "tur": "yaz",
       "soru": "Makro düğme yazıları çevrilmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Dil düğmesi \"mesajlar ve düğmeler İngilizce\" diyordu ama panel düğmeleri ve ay listesi Türkçe kaldı; sentetik test iletisi de çevrilmiyordu. Kök neden: Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı. Düzeltme: Düğme yazıları ve ay listesi `T()` ile; eksik rapor başlıkları sözlüğe eklendi. Kural: Bir dil özelliğinde \"metin nereden ekrana çıkıyor\" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör. Koruma: `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi).",
@@ -4730,7 +5252,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-29k",
+      "id": "kq-hata-defteri-37k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı. Ne yaparsın?",
       "cevap": "Bir dil özelliğinde \"metin nereden ekrana çıkıyor\" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör. Koruma: `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi).",
@@ -4754,7 +5276,139 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-30",
+      "id": "kq-hata-defteri-38",
+      "tur": "yaz",
+      "soru": "Açılışta alt bilgi sayfayı kaydırıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız \"yükleniyor\" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Kök neden: İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu. Düzeltme: Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Kural: Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26). Koruma: Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).",
+      "ozet": {
+        "konu": "Açılışta alt bilgi sayfayı kaydırıyordu",
+        "arka": "**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)\n\n**Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız \"yükleniyor\" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu.\n\n**Kök neden:** İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.\n\n**Nasıl yakalandı:** Günlük istemci performansı ölçümü (canlı site, telefon, yavaş 4G).\n\n**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi.\n\n**Kural:** Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).\n\n**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).",
+        "nerede": "Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)",
+        "ne": "Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız \"yükleniyor\" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Kök neden: İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu. Kural: Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).",
+        "olay": "Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız \"yükleniyor\" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu.",
+        "kok": "İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.",
+        "yakalama": "Günlük istemci performansı ölçümü (canlı site, telefon, yavaş 4G).",
+        "duzeltme": "Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi.",
+        "kural": "Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).",
+        "koruma": "Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Arayüz",
+      "anahtar": [
+        "CLS",
+        "yer ayır",
+        "yavaş ağda ölç",
+        "yamayı kaynağa da yaz"
+      ],
+      "ipuclari": [
+        "Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)",
+        "Hata defteri › Arayüz",
+        "Telefonda yavaş ağda CLS 0,41–0,44…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Açılışta alt bilgi sayfayı kaydırıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-38k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu. Ne yaparsın?",
+      "cevap": "Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26). Koruma: Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).",
+      "unite": "hata-defteri",
+      "bolum": "Arayüz",
+      "anahtar": [
+        "CLS",
+        "yer ayır",
+        "yavaş ağda ölç",
+        "yamayı kaynağa da yaz"
+      ],
+      "ipuclari": [
+        "Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)",
+        "Hata defteri › Arayüz",
+        "Telefonda yavaş ağda CLS 0,41–0,44…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Açılışta alt bilgi sayfayı kaydırıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-39",
+      "tur": "yaz",
+      "soru": "Bağlantı kopunca hata ya ham kaldı ya kayboldu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Bağlantı kopunca ekranda tarayıcının ham \"Failed to fetch\" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve \"tekrar dene\" için dokunulamadı. Kök neden: Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi. Düzeltme: Türkçe bağlantı iletileri; hata bildirimi dokunana ya da ekran değişene kadar kalıyor; açıkken sayfanın altında bildirim kadar boşluk bırakılıyor ve dokunulan düğme görünür alana kaydırılıyor. Kural: Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı. Koruma: `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.",
+      "ozet": {
+        "konu": "Bağlantı kopunca hata ya ham kaldı ya kayboldu",
+        "arka": "**Nerede:** Nabız · `web/app.js` (nabiz #22, #25)\n\n**Ne oldu:** Bağlantı kopunca ekranda tarayıcının ham \"Failed to fetch\" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve \"tekrar dene\" için dokunulamadı.\n\n**Kök neden:** Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi.\n\n**Nasıl yakalandı:** Gece yük testindeki kullanıcı gibi deneyen ajan; ikinci hata iki gece üst üste aynı bulguyla.\n\n**Düzeltme:** Türkçe bağlantı iletileri; hata bildirimi dokunana ya da ekran değişene kadar kalıyor; açıkken sayfanın altında bildirim kadar boşluk bırakılıyor ve dokunulan düğme görünür alana kaydırılıyor.\n\n**Kural:** Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı.\n\n**Koruma:** `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.",
+        "nerede": "Nabız · `web/app.js` (nabiz #22, #25)",
+        "ne": "Bağlantı kopunca ekranda tarayıcının ham \"Failed to fetch\" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve \"tekrar dene\" için dokunulamadı. Kök neden: Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi. Kural: Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı.",
+        "olay": "Bağlantı kopunca ekranda tarayıcının ham \"Failed to fetch\" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve \"tekrar dene\" için dokunulamadı.",
+        "kok": "Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi.",
+        "yakalama": "Gece yük testindeki kullanıcı gibi deneyen ajan; ikinci hata iki gece üst üste aynı bulguyla.",
+        "duzeltme": "Türkçe bağlantı iletileri; hata bildirimi dokunana ya da ekran değişene kadar kalıyor; açıkken sayfanın altında bildirim kadar boşluk bırakılıyor ve dokunulan düğme görünür alana kaydırılıyor.",
+        "kural": "Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı.",
+        "koruma": "`tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Arayüz",
+      "anahtar": [
+        "ağ hatası iletisi",
+        "kalıcı bildirim",
+        "sabit öğe neyi örtüyor"
+      ],
+      "ipuclari": [
+        "Nabız · `web/app.js` (nabiz #22, #25)",
+        "Hata defteri › Arayüz",
+        "Bağlantı kopunca ekranda tarayıcının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Bağlantı kopunca hata ya ham kaldı ya kayboldu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-39k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi. Ne yaparsın?",
+      "cevap": "Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı. Koruma: `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.",
+      "unite": "hata-defteri",
+      "bolum": "Arayüz",
+      "anahtar": [
+        "ağ hatası iletisi",
+        "kalıcı bildirim",
+        "sabit öğe neyi örtüyor"
+      ],
+      "ipuclari": [
+        "Nabız · `web/app.js` (nabiz #22, #25)",
+        "Hata defteri › Arayüz",
+        "Bağlantı kopunca ekranda tarayıcının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Bağlantı kopunca hata ya ham kaldı ya kayboldu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-40",
       "tur": "yaz",
       "soru": "Sığ klonda \"unrelated histories\": ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bir PR dalı main ile birleştirilemedi: \"refusing to merge unrelated histories\". Kök neden: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Düzeltme: `git fetch --unshallow origin`, sonra birleştirme. Kural: Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -4795,7 +5449,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-30k",
+      "id": "kq-hata-defteri-40k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Ne yaparsın?",
       "cevap": "Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -4819,7 +5473,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-31",
+      "id": "kq-hata-defteri-41",
       "tur": "yaz",
       "soru": "gh pr create 403 veriyor: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `gh pr create` HTTP 403 ile düştü. Kök neden: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Düzeltme: REST: `gh api repos/<o>/<r>/pulls -f title=... -f head=... -f base=main -F body=@dosya`, birleştirme `PUT .../pulls/<no>/merge`. Kural: PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -4860,7 +5514,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-31k",
+      "id": "kq-hata-defteri-41k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Ne yaparsın?",
       "cevap": "PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -4884,7 +5538,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-32",
+      "id": "kq-hata-defteri-42",
       "tur": "yaz",
       "soru": "Önizlemede tıklamalar çalışmıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Playwright tıklamaları uygulama düğmelerinde etkisizdi, ekran değişmedi. Kök neden: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Düzeltme: Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı. Kural: Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -4924,7 +5578,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-32k",
+      "id": "kq-hata-defteri-42k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Ne yaparsın?",
       "cevap": "Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -4947,7 +5601,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-33",
+      "id": "kq-hata-defteri-43",
       "tur": "yaz",
       "soru": "Liste sayfası yüklenmeden \"boş\" denildi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kural listesi okunurken yalnız tablo başlıkları geldi ve kitapçığa \"bütün kural türleri boş\" yazıldı. Gerçekte iki kural etkindi: www yönlendirmesi ve pusula-etag. Hata ertesi gün, eski bir ekran görüntüsünün açıklaması yeni yazıyla çelişince fark edildi. Kök neden: Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu. Düzeltme: Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi. Kural: \"Boş\" ya da \"yok\" demek için sayfada açık bir boş durum metni (ör. \"No URL Rewrite Rules created\", \"You do not have any routes\") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.",
@@ -4988,7 +5642,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-33k",
+      "id": "kq-hata-defteri-43k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu. Ne yaparsın?",
       "cevap": "\"Boş\" ya da \"yok\" demek için sayfada açık bir boş durum metni (ör. \"No URL Rewrite Rules created\", \"You do not have any routes\") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.",
@@ -5012,7 +5666,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-34",
+      "id": "kq-hata-defteri-44",
       "tur": "yaz",
       "soru": ".cmd dosyasında Türkçe harfli yol: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Hata yaşanmadan önce fark edildi: `D:\\İndirilenler\\...` yolu .cmd içine yazılınca İ harfi konsolun kod sayfasına göre bozulabilir ve klasör bulunamaz. Kök neden: cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur. Düzeltme: Yol `%~dp0` (betiğin kendi klasörü) ile göreli verildi; .cmd içinde Türkçe harf kalmadı. Kural: .cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.",
@@ -5054,7 +5708,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-34k",
+      "id": "kq-hata-defteri-44k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur. Ne yaparsın?",
       "cevap": ".cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.",
@@ -5079,7 +5733,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-35",
+      "id": "kq-hata-defteri-45",
       "tur": "yaz",
       "soru": "Kontrol komutunda yanlış adres verildi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcıya `/saglik` adresiyle sağlık kontrolü verildi; Pusula'nın adresi `/healthz`, sayfa \"bulunamadı\" döndü. `/mcp` için 401 de hata sanılabilecek şekilde anlatılmadı (anahtarsız istekte 401 doğru cevap). Kök neden: Komut başka bir projenin alışkanlığından yazıldı; kodda adres aranmadı ve beklenen çıktı yazılmadı. Düzeltme: Doğru komutlar beklenen çıktılarıyla verildi. Kural: Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, \"4xx doğru cevap mı\" ayrıca söylenir. Koruma: `docs/ogrenme/KOMUT_NOTLARI.md` → \"Sağlık adresleri\" tablosu.",
@@ -5120,7 +5774,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-35k",
+      "id": "kq-hata-defteri-45k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut başka bir projenin alışkanlığından yazıldı; kodda adres aranmadı ve beklenen çıktı yazılmadı. Ne yaparsın?",
       "cevap": "Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, \"4xx doğru cevap mı\" ayrıca söylenir. Koruma: `docs/ogrenme/KOMUT_NOTLARI.md` → \"Sağlık adresleri\" tablosu.",
