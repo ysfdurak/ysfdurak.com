@@ -4981,6 +4981,67 @@
       ]
     },
     {
+      "id": "kg-github-84",
+      "tur": "yaz",
+      "soru": "8. CodeQL'in ilk taraması: 4 uyarı (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "CodeQL açıldıktan sonraki ilk taramada dört uyarı çıktı. Her biri \"gerçek mi, nerede çalışıyor\" sorusuyla tek tek incelendi. Dikkat: Uyarıyı kapatmadan önce kodun nerede çalıştığına bak: siteye çıkan sayfa mı, yerel araç mı, test mi? Yerel araçtaki açık bugün zararsız olsa da kod kopyalanıp başka bir yerde kullanılabilir. Düzeltmesi kolaysa düzelt.",
+      "ozet": {
+        "konu": "8. CodeQL'in ilk taraması: 4 uyarı (7 Aralık 2026)",
+        "arka": "**Nerede:** ysfdurak.com deposu → Security → Code scanning\n\n**Ne işe yarar:** CodeQL açıldıktan sonraki ilk taramada dört uyarı çıktı. Her biri \"gerçek mi, nerede çalışıyor\" sorusuyla tek tek incelendi.\n\n**Dikkat:** Uyarıyı kapatmadan önce kodun nerede çalıştığına bak: siteye çıkan sayfa mı, yerel araç mı, test mi? Yerel araçtaki açık bugün zararsız olsa da kod kopyalanıp başka bir yerde kullanılabilir. Düzeltmesi kolaysa düzelt.",
+        "nerede": "ysfdurak.com deposu → Security → Code scanning",
+        "ne": "CodeQL açıldıktan sonraki ilk taramada dört uyarı çıktı. Her biri \"gerçek mi, nerede çalışıyor\" sorusuyla tek tek incelendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Uyarıyı kapatmadan önce kodun nerede çalıştığına bak: siteye çıkan sayfa mı, yerel araç mı, test mi? Yerel araçtaki açık bugün zararsız olsa da kod kopyalanıp başka bir yerde kullanılabilir. Düzeltmesi kolaysa düzelt.",
+        "agac": {
+          "ad": "Uyarılar ve karar",
+          "alt": [
+            {
+              "ad": "#3 Client-side cross-site scripting ve #2 Client-side URL redirect (`araclar/tanitim/dongu.html`): tanıtım döngüsünü çizen sayfa, ayarlarını adresin `#` kısmından okuyor ve görsel adresini kontrolsüz kullanıyordu. Sayfa sitede yayımlanmıyor, yalnız video üretilirken yerelde açılıyor. Yine de düzeltildi: artık yalnız aynı kökenden görsel kabul ediliyor, sayılar sayıya çevriliyor, bozuk ayar sayfayı çökertmiyor. Üç durumla denendi: doğru ayar, dış adres ya da `javascript:` içeren ayar, bozuk metin",
+              "alt": []
+            },
+            {
+              "ad": "#4 Double escaping (`sablonlar/kurum-paketi/test/gercek-idp/keycloak.mjs`): HTML çözümü yanlış sıradaydı (önce `&amp;`), bu yüzden \"&amp;#61;\" iki kez çözülüyordu. Sıra düzeltildi: önce sayısal varlıklar, en son `&amp;`",
+              "alt": []
+            },
+            {
+              "ad": "#1 Incomplete URL substring sanitization (`araclar/guvenlik/tara.py`): yanlış alarm. Satır bir adresi doğrulamıyor, bir dosyanın içinde \"olcum.ysfdurak.com\" yazısı geçiyor mu diye bakıyor. Gerekçesi yazılarak \"False positive\" diye kapatıldı",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "github",
+      "bolum": "Bizim yaptıklarımız: GitHub hesabında adım adım",
+      "anahtar": [
+        "CodeQL ilk tarama",
+        "js/xss",
+        "client-side redirect",
+        "double escaping",
+        "false positive",
+        "gerekçeli kapatma"
+      ],
+      "ipuclari": [
+        "ysfdurak.com deposu → Security → Code scanning",
+        "GitHub › Bizim yaptıklarımız: GitHub hesabında adım adım",
+        "CodeQL açıldıktan sonraki ilk taramada…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/github.md",
+          "alinti": "### 8. CodeQL'in ilk taraması: 4 uyarı (7 Aralık 2026)"
+        }
+      ]
+    },
+    {
       "id": "kg-git-komut-satiri-01",
       "tur": "yaz",
       "soru": "Terminal, kabuk, komut satırı: aynı şey mi?: ne işe yarar, ne zaman kullanılır?",
