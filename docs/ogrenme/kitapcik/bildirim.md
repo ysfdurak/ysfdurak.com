@@ -113,3 +113,21 @@ WebSocket: iki yönlü; sohbet ve oyun; ters vekil ve Cloudflare'de ayar ister
 ### Bildirim tercihleri ve abonelikten çıkma
 **Ne işe yarar:** Kullanıcı hangi bildirimi hangi kanaldan alacağını seçebilmelidir; toplu e-postada tek tıkla abonelikten çıkma bağlantısı zorunluya yakın bir alışkanlıktır (büyük e-posta sağlayıcıları toplu gönderimde bunu ister). Ticari ileti göndermek ayrıca yasal izne bağlıdır (Türkiye'de İYS ve ETK düzenlemeleri); iş bildirimleri (görev atandı) bu kapsamda değildir.
 **Anahtar:** kanal seçimi, tek tıkla çık, ticari ileti izni, iş bildirimi ayrı
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Depolardan okunan gerçek kullanım (7 Aralık 2026).
+
+### ntfy: Diyalog ve Nabız
+**Nerede:** `server/bildirim.js` · ortam değişkeni `BILDIRIM_URL`
+**Ne işe yarar:** İki projede de aynı kalıp: `BILDIRIM_URL` adresine düz metin POST edilir. Adres ntfy.sh konusu olursa telefona anında bildirim gelir; düz metin kabul eden başka bir web kancası da olur. Değişken boşsa hiçbir şey gönderilmez.
+**Senin projelerinde:** Nabız'da şefe sabah özeti bu yolla gider; boşsa özet yalnız ekranda görünür.
+**Dikkat:** ntfy konusu herkese açık bir adrestir; konu adını tahmin edilemez yap ve bildirime kişisel veri koyma.
+**Anahtar:** BILDIRIM_URL, düz metin POST, ntfy konusu, boşsa gönderilmez
+
+### Server-Sent Events bizde ne için
+**Nerede:** Sunucu projelerinde `/mcp` adresi (`accept: application/json, text/event-stream`)
+**Ne işe yarar:** Projelerde görülen `text/event-stream` yanıtları kullanıcıya bildirim için değil; MCP'nin akış taşımasının (Streamable HTTP) parçası. Asistan uzun süren bir aracın ara sonuçlarını bu yolla alır.
+**Senin projelerinde:** Pusula'daki uygulama içi bildirimler (ör. size atanan iş) `notificationRules` kurallarıyla üretilir ve sayfada gösterilir; telefona gitmez.
+**Anahtar:** SSE = MCP taşıması, Streamable HTTP, uygulama içi bildirim, Web Push yok
+

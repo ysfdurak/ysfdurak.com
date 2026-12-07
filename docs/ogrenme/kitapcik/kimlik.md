@@ -116,6 +116,22 @@ CREATE TABLE denetim (
 **Dikkat:** Denetim kaydına parola, belirteç ya da gereksiz kişisel veri yazılmaz; saklama süresi belirlenir.
 **Anahtar:** kim ne zaman ne, yalnız ekleme, kurum ister, saklama süresi
 
+## Bizde gerçekte ne var (Aralık 2026)
+
+Depolar tarandı ve canlı sayfalar okundu (7 Aralık 2026).
+
+### Projelerde giriş nasıl yapılıyor
+**Nerede:** Sunucu projelerinin `server/` klasörü
+**Ne işe yarar:** Her projede ihtiyaca göre farklı yol seçildi; hepsinde ortak kurallar aynı: parola özetle saklanır, oturum çerezi HttpOnly ve SameSite.
+**Karşılaştırma:**
+- Kendi hesabı, parola scrypt ile özetli | Destek, Kalkan, Nabız, Zimmet | Node'un yerleşik scrypt'i; ek kütüphane yok
+- Google ile giriş (OAuth) + CSRF belirteci | Pusula | ayrıca asistan bağlantısı için OAuth (MCP)
+- Ziyaretçi oturumu (çerezle, parolasız) | Emanet | demo verisini ziyaretçiye ayırır
+- Hesap yok | Diyalog, Termin, Arıza Defteri, Cloudflare'deki projeler | giriş gerekmeyen iş için hesap açılmadı; Arıza Defteri'nde asistan bağlantısı anahtarla
+**Sayılar:** SameSite=Lax = Pusula, Kalkan, Nabız, Zimmet, Emanet; SameSite=Strict + Lax = Destek; Ana sayfada çerez gönderen site = 0 (24 site)
+**Dikkat:** Giriş gerektiren uçlar oturum yokken 401 dönüyor (Zimmet ve Kalkan'ın `/api/durum` ucu). Ana sayfaların hiçbirinin çerez göndermemesi, çerezin yalnız girişte oluştuğunu gösterir: çerez onayı penceresine gerek kalmaz.
+**Anahtar:** scrypt, HttpOnly, SameSite Lax, Google OAuth, CSRF, girişten önce çerez yok
+
 ## Bizim yaptıklarımız: Pusula'ya Google ile giriş
 
 ### Google Cloud'da OAuth istemcisi açmak

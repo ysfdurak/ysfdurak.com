@@ -171,3 +171,37 @@ curl -v adres: ayrıntılı, bağlantı adımları
 **Ne işe yarar:** `-e` bir komut başarısız olunca durur, `-u` tanımsız değişkende hata verir, `-o pipefail` borudaki herhangi bir hatayı yakalar.
 **Senin projelerinde:** Kurulum betikleri böyle başlıyor. İvme'nin `test.sh`'i bir birim testi düşünce duruyor; bu yüzden tek bir entegrasyon testini ayrıca çalıştırırsan eski derlemeyi sınayabilir.
 **Anahtar:** set -e, pipefail, durur
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Bilgisayardaki ve sunucudaki Git 7 Aralık 2026'da salt okuyan bir betikle okundu.
+
+### Windows'taki Git ayarları
+**Nerede:** `git config --list --show-origin` · global: `C:\Users\<kullanıcı>\.gitconfig` · sistem: Git'in kurulum klasörü
+**Ne işe yarar:** Git ayarı üç katmandadır: sistem (bütün kullanıcılar), global (sen), depo (yalnız o klasör). Alttaki üsttekini ezer. `--show-origin` her ayarın hangi dosyadan geldiğini gösterir.
+**Ağaç:** Bizdeki değerler
+- Sürüm [2.56.0.windows.4]
+- Global [yalnız user.email]: user.name tanımlı değil; commit yaparsan Git adı soracak ya da bilgisayar adını yazacak
+- core.autocrlf [true, sistemden]: dosyaları alırken satır sonunu CRLF'ye çevirir, gönderirken LF'ye geri çevirir. Windows'ta güvenli varsayılan
+- credential.helper [manager]: Git Credential Manager; GitHub'a ilk girişte tarayıcıdan giriş ister, belirteci Windows Kimlik Yöneticisi'nde saklar
+- Windows Kimlik Yöneticisi'nde GitHub kaydı [yok]: bu bilgisayardan henüz GitHub'a yazma yapılmamış
+- init.defaultbranch [master]: yeni depo "master" dalıyla açılır; bizim depolar "main" kullanıyor
+- pull.rebase [false]: `git pull` birleştirme (merge) yapar
+**Nasıl:**
+```powershell
+git config --global user.name "Yusuf Durak"
+git config --global init.defaultBranch main
+```
+**Dikkat:** Öneri, yapılmadı: ad satırı ve "main" varsayılanı. İkisi de yalnız bu bilgisayarda yeni commit ya da yeni depo açınca önem kazanır.
+**Anahtar:** --show-origin, sistem/global/depo katmanı, autocrlf true, credential manager, defaultBranch master
+
+### Sunucudaki depolar
+**Nerede:** Sunucuda `~/<proje>/` klasörleri
+**Ne işe yarar:** Her sunucu projesi GitHub'dan klonlanmış bir depodur; güncelleme `git pull` ve kabı yeniden kurmakla yapılır. Sunucuda elle dosya değiştirilmez: her değişiklik GitHub'dan gelmelidir, yoksa bir sonraki `git pull` çakışır.
+**Sayılar:** Depo = 11; Hepsinin dalı = main; Elle değiştirilmiş dosyası olan = 1 (diyalog-atolyesi, 4 dosya); Sunucu Git sürümü = 2.53.0; Sunucuda .gitconfig = yok (sunucudan commit yapılmıyor, doğru)
+**Dikkat:** diyalog-atolyesi'nde 4 dosya GitHub'daki hâlinden farklı. Neyin değiştiğine bakılmalı; büyük olasılıkla kurulumda oluşan bir dosya ya da elle yapılmış bir düzeltme. Bakmak için (yalnız okur):
+```bash
+ssh ysf 'cd ~/diyalog-atolyesi && git status --short && git diff --stat'
+```
+**Anahtar:** sunucuda elle değişiklik yapma, git status --porcelain, diyalog-atolyesi 4 dosya
+

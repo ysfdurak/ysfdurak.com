@@ -191,3 +191,48 @@ sudo zcat /var/backups/postgres/<dosya>.sql.gz | sudo docker exec -i postgres ps
 **Ne işe yarar:** Sonradan pahalıya düzelen kararlar: silme mi arşiv mi (kayıt silinince raporlar bozulur), geçmiş tutulacak mı (kim, ne zaman değiştirdi), kişisel veri nerede ve ne kadar süre, çok kiracılı mı (her kurum/ziyaretçi ayrı alan).
 **Senin projelerinde:** İvme'de her hareket kayda geçiyor (denetim izi), ödül kaydı kuralın o anki kopyasını saklıyor; ziyaretçi demolarında her ziyaretçiye ayrı alan.
 **Anahtar:** silme değil arşiv, denetim izi, kişisel veri süresi, ayrı alan
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Sunucudaki PostgreSQL 7 Aralık 2026'da salt okuyan bir betikle okundu (`docker exec postgres psql`). Yedek klasörü ve zamanlama dosyası yalnız root'a açık olduğu için okunamadı.
+
+### Ortak PostgreSQL'i kim kullanıyor
+**Nerede:** Sunucu · `postgres` kabı (postgres:18-alpine), yalnız `db` ağında
+**Ne işe yarar:** Kurulumda her proje için ayrı veritabanı ve kullanıcı açılabilsin diye ortak bir PostgreSQL kuruldu (`sunucu/db-olustur.sh <ad>`). Bugün onu yalnız ölçüm servisi kullanıyor; projelerin hepsi kendi SQLite dosyasında çalışıyor (mimari kitapçığı).
+**Sayılar:** Sürüm = PostgreSQL 18.6; Veritabanı = olcum (8,3 MB), postgres ve admin (boş, 7,7 MB); Toplam = 38 MB; En büyük tablo = olcum.olay (216 kB, 678 satır), olcum.olay_bot (206 satır); Bağlantı = 9 (çoğu PostgreSQL'in kendi arka plan süreçleri); Rol = admin (süper kullanıcı), olcum (yalnız kendi veritabanı)
+**Dikkat:** "Boş" veritabanı 7,7 MB tutar: bu, PostgreSQL'in her veritabanına koyduğu sistem kataloğudur, veri değil.
+**Anahtar:** ortak PostgreSQL, yalnız olcum, db-olustur.sh, SQLite projelerde, 38 MB
+
+### Ayarlar: varsayılanlar ve anlamları
+**Nerede:** `psql -c "select name, setting from pg_settings ..."`
+**Ne işe yarar:** Ayarların hepsi resmî imajın varsayılanı; bu boyutta bir veritabanı için doğru tercih.
+**Ağaç:** Bizdeki değerler
+- max_connections [100]: aynı anda en fazla 100 bağlantı; bugün 9 kullanılıyor
+- shared_buffers [128 MB]: PostgreSQL'in kendi önbelleği. Sunucuda 11 GB bellek var; veri 38 MB olduğu için büyütmeye gerek yok. Veri GB'lara çıkarsa belleğin dörtte birine kadar çıkarılır
+- work_mem [4 MB]: bir sıralama ya da birleştirme işlemine ayrılan bellek
+- password_encryption [scram-sha-256]: parolalar güncel yöntemle özetleniyor
+- ssl [off]: bağlantılar şifresiz, ama PostgreSQL dışarıya hiç açık değil (port yayınlanmamış), yalnız `db` ağındaki kaplar ulaşır
+- log_min_duration_statement [-1]: yavaş sorgu kaydı kapalı. Yük testinde yavaşlık aranırsa 500 ms yapılabilir
+- statement_timeout ve idle_in_transaction_session_timeout [0]: sınırsız; asılı kalan bir sorgu sonsuza kadar bekleyebilir
+- autovacuum [on]: silinen satırların yeri kendiliğinden geri kazanılıyor
+**Anahtar:** varsayılan ayar, shared_buffers, scram-sha-256, ssl off ama dışarı kapalı, statement_timeout 0
+
+### Erişim kuralları (pg_hba.conf)
+**Nerede:** Kabın içinde `$PGDATA/pg_hba.conf`
+**Ne işe yarar:** Kimin, nereden, hangi yöntemle bağlanabileceğini satır satır belirler; ilk eşleşen satır geçerlidir.
+**Ağaç:** Bizdeki kurallar
+- local (kabın içinden, dosya soketi) → trust: parolasız
+- host 127.0.0.1 ve ::1 (kabın kendi içinden) → trust: parolasız
+- host all all all → scram-sha-256: başka her yerden parolayla
+**Dikkat:** "trust" satırları resmî imajın varsayılanı ve yalnız kabın kendi içini kapsar; sunucuda `docker exec` yetkisi olan biri (docker grubu = root) zaten her şeyi yapabilir. Diğer kaplar `db` ağından parolayla bağlanır. Bu yüzden şu an risk değil, ama bilinmeli.
+**Anahtar:** pg_hba.conf, ilk eşleşen satır, trust yalnız kabın içi, scram-sha-256
+
+### Yedek
+**Nerede:** `/etc/cron.d/ysf-yedek` · `/usr/local/bin/ysf-yedek` · `/var/backups/postgres`
+**Ne işe yarar:** Her gece bütün veritabanları sıkıştırılmış döküm olarak alınır; son 7 gün sunucuda kalır, şifrelenmiş kopyası Cloudflare R2'ye gider (`sunucu/README.md`, 3. aşama). Geri yükleme komutları orada yazılı.
+**Dikkat:** Zamanlama dosyası ve yedek klasörü yalnız root'a açık; salt okuma betiği bu yüzden son yedeği göremedi. Yedeğin gerçekten çalıştığından emin olmanın tek yolu son dosyaya bakmak ve arada bir geri yüklemeyi denemektir:
+```bash
+ssh -t ysf 'sudo ls -lt /var/backups/postgres | head -3'
+```
+**Anahtar:** gece yedeği, 7 gün yerel, R2 şifreli, geri yüklemeyi dene
+

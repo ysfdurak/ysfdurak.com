@@ -125,3 +125,19 @@ Yerellik: Türkçe, KVKK, sahaya uygun kurallar
 **Senin projelerinde:** `kullanici-gozuyle-inceleme` becerisi her projede çalışıyor.
 **Akış:** Roller ve görevler yazılır → 390 ve 1350 px'te ölçülür (eylem sayısı, yükseklik) → görevle gezilir, takılan yerler not edilir → tek cümlelik teşhis → öncelikli bulgular → kullanıcı onayıyla uygulama → aynı görevlerle yeniden ölç
 **Anahtar:** görevle gez, ölç, teşhis, rol
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Depolardan sayılan gerçek durum (7 Aralık 2026).
+
+### Koyu tema ve iki dil
+**Nerede:** CSS'te `prefers-color-scheme`, kodda dil sözlüğü (i18n)
+**Ne işe yarar:** Koyu tema, cihazın ayarını izleyerek gece okunurluğu sağlar. İki dil, projeyi yabancı mülakatçıya ve kuruma açar.
+**Ağaç:** Bizdeki durum
+- Koyu temayı izleyen [13 proje]: Sorgu Haritası, Measure Sieve, Kıyas, Sırdaş, Teşvik, Sentetik Veri, İngilizce Atölyesi, Kesit, Diyalog, Kalkan, Nabız, Zimmet, Arıza Defteri
+- Kodunda dil seçimi olmayan, yalnız Türkçe [6 proje]: Emanet, Nabız, Nabız Analiz, Kalkan, Zimmet, Arıza Defteri; hedef kitle Türkiye'deki depo ve bakım ekipleri
+- Kesit bilerek yalnız Türkçe: Türkçe konuşan öğrenciler için
+- Diğerlerinde dil seçimi kodu var; hangisinin tam İngilizce sürümle sitede gösterildiği proje sayfasında yazar
+**Dikkat:** VS Code'da Sorgu Haritası raporunda Türkçe harfler kutu içinde göründü: VS Code güvenilmeyen klasörde ASCII dışındaki harfleri işaretler. Ürünün hatası değil, ama kullanıcı hata sanar; belgede açıklandı. Kullanıcının ekranında ne gördüğünü kendi gözünle kontrol etmek bu yüzden şart.
+**Anahtar:** prefers-color-scheme, i18n, hedef kitleye göre dil, kullanıcının gördüğü ekran
+
