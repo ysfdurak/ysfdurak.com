@@ -242,6 +242,25 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Haftalık güvenlik taraması açık uyarı sayısını raporluyor.
 **Anahtar:** minimumReleaseAge, istisna, aynı hafta
 
+### Eski Python'da kurulum anlaşılmaz hatayla bitti
+**Nerede:** ShiftFlow · `calistir.bat`
+**Ne oldu:** Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum "numpy bulunamadı" hatasıyla bitti; betik "internet bağlantısını kontrol edin" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi.
+**Kök neden:** Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil.
+**Nasıl yakalandı:** Kullanıcının bilgisayarında yapılan İngilizce denemesi (7 Aralık 2026).
+**Düzeltme:** `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler.
+**Kural:** Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.
+**Koruma:** `calistir.bat` sürüm denetimi.
+**Anahtar:** önkoşul denetimi, gerçek bilgisayar, açık hata mesajı
+
+### Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu
+**Nerede:** ShiftFlow · `web/e2e_test.py`
+**Ne oldu:** CI'daki tarayıcı testi üç kez sayfa hazır olmadan zaman aşımına düştü; yeniden çalıştırınca geçiyordu.
+**Kök neden:** Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız "SF" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu.
+**Düzeltme:** Sayfa bir kez yeniden yüklenir; ikinci denemede de olmazsa konsol hatalarıyla birlikte düşer.
+**Kural:** Aynı test "yeniden çalıştırınca geçti" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir.
+**Koruma:** `e2e_test.py` yeniden deneme ve konsol çıktısı.
+**Anahtar:** kararsız test, yeniden deneme, tanı bilgisi
+
 ## Belge ve içerik doğruluğu
 
 ### Belgelerde eskimiş sayılar
@@ -332,6 +351,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `measure-sieve/tests/lineage.test.mjs` → "Windows bulguları: başlıksız iki kart ayrı görsel…" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).
 **Anahtar:** benzersiz kimlik, eksik alanlı test verisi
 
+### İngilizce taraması Türkçe harfsiz metni kaçırdı
+**Nerede:** ShiftFlow masaüstü · İngilizce arayüz
+**Ne oldu:** Ekransız tarama "Türkçe kalan yok" dedi; kullanıcının bilgisayarında "Temizle" sekmesi, "Rapor paketleri", seçim kutusu seçenekleri, veri kümesi alt satırları ve komut paleti Türkçe çıktı.
+**Kök neden:** Tarama yalnız Türkçe harf (ç, ğ, ı…) içeren metni arıyordu; "Temizle", "Tip", "Rapor paketleri" bu harfleri içermiyor. Seçim kutuları ve listeler de taranmıyordu.
+**Nasıl yakalandı:** Windows 11'de gerçek kullanımla deneme.
+**Düzeltme:** Tarama ekrandaki metni kaynak koddaki metinlerle de karşılaştırıyor, seçim kutularını ve listeleri de geziyor; bulunanlar sözlüğe eklendi.
+**Kural:** "Kalan yok" diyen bir taramaya güvenmeden önce onu bilerek bozup (bir sözlük satırını silip) yakaladığını gör. Çeviri denetimi harf değil kaynak metin ölçütüyle yapılır.
+**Koruma:** `tools/dil_tarama.py` + `tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).
+**Anahtar:** yanlış negatif, taramayı boz ve dene, kaynak metin ölçütü
+
+### Makro düğme yazıları çevrilmedi
+**Nerede:** Bütçe Sapması · Excel makrosu (`MakroPanel`, `MakroMerkez`, `MakroAyarlar`)
+**Ne oldu:** Dil düğmesi "mesajlar ve düğmeler İngilizce" diyordu ama panel düğmeleri ve ay listesi Türkçe kaldı; sentetik test iletisi de çevrilmiyordu.
+**Kök neden:** Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı.
+**Nasıl yakalandı:** Windows Excel'de elle kurulumla deneme (7 Aralık 2026).
+**Düzeltme:** Düğme yazıları ve ay listesi `T()` ile; eksik rapor başlıkları sözlüğe eklendi.
+**Kural:** Bir dil özelliğinde "metin nereden ekrana çıkıyor" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör.
+**Koruma:** `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi).
+**Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
+
 ### Açılışta alt bilgi sayfayı kaydırıyordu
 **Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)
 **Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu.
@@ -393,3 +432,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Düzeltme:** Yol `%~dp0` (betiğin kendi klasörü) ile göreli verildi; .cmd içinde Türkçe harf kalmadı.
 **Kural:** .cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.
 **Anahtar:** %~dp0, kod sayfası 857, İ harfi, göreli yol
+
+### Kontrol komutunda yanlış adres verildi
+**Nerede:** Pusula · sunucu güncellemesi sonrası kontrol
+**Ne oldu:** Kullanıcıya `/saglik` adresiyle sağlık kontrolü verildi; Pusula'nın adresi `/healthz`, sayfa "bulunamadı" döndü. `/mcp` için 401 de hata sanılabilecek şekilde anlatılmadı (anahtarsız istekte 401 doğru cevap).
+**Kök neden:** Komut başka bir projenin alışkanlığından yazıldı; kodda adres aranmadı ve beklenen çıktı yazılmadı.
+**Nasıl yakalandı:** Kullanıcının ekran görüntüsü.
+**Düzeltme:** Doğru komutlar beklenen çıktılarıyla verildi.
+**Kural:** Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, "4xx doğru cevap mı" ayrıca söylenir.
+**Koruma:** `docs/ogrenme/KOMUT_NOTLARI.md` → "Sağlık adresleri" tablosu.
+**Anahtar:** adresi kodda ara, beklenen çıktı, 401 doğru olabilir

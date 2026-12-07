@@ -8,6 +8,7 @@ public/video/ altına yazar ve projects.ts'e video bloğunu ekler.
   python3 araclar/tanitim/uret.py --eksik          # videosu olmayan canlı projeler
   python3 araclar/tanitim/uret.py kiyas termin-olasiligi
   python3 araclar/tanitim/uret.py --kare kiyas     # yalnız kontrol kareleri (/tmp/tanitim_*.png)
+  python3 araclar/tanitim/uret.py --yalniz-en pusula   # yalnız İngilizce video ve döngü (İngilizce ekran görüntüleri gelince)
 
 Gerekenler: Node 22+, Python 3 + playwright + numpy, ffmpeg, Inter yazı tipi (fonts-inter).
 """
@@ -222,7 +223,8 @@ def blok_ekle(p, dosyalar):
 async def main():
     argv = sys.argv[1:]
     kare = '--kare' in argv
-    veri = json.loads(subprocess.run(['node', os.path.join(BURA, 'veri.mjs'), *[a for a in argv if a != '--kare']],
+    diller = ['en'] if '--yalniz-en' in argv else ['tr', 'en']
+    veri = json.loads(subprocess.run(['node', os.path.join(BURA, 'veri.mjs'), *[a for a in argv if a not in ('--kare', '--yalniz-en')]],
                                      cwd=KOK, capture_output=True, text=True, check=True).stdout)
     if not veri:
         print('Videosu eksik proje yok.')
@@ -239,7 +241,7 @@ async def main():
             ses = os.path.join(GECICI, 'muzik.wav')
             kisa = p['slug']
             dosyalar = {'tr': f'{kisa}-tanitim-tr', 'en': f'{kisa}-promo-en', 'ltr': f'{kisa}-dongu-tr', 'len': f'{kisa}-loop-en'}
-            for dil in ['tr', 'en']:
+            for dil in diller:
                 html = os.path.join(GECICI, f'{kisa}-{dil}.html')
                 open(html, 'w', encoding='utf-8').write(sayfa(p, dil))
                 url = f'{taban}/_gecici/{kisa}-{dil}.html'

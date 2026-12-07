@@ -25,7 +25,7 @@ KLASOR = KOK / "docs/ogrenme/kitapcik"
 GRUPLAR = {
     "kitapcik-sunucu.json": ("Sunucu ve altyapı", "ks", ["vps", "docker", "veritabani", "cloudflare"]),
     "kitapcik-gelistirme.json": ("Geliştirme araçları", "kg", ["github", "git-komut-satiri", "powershell-windows", "powerbi"]),
-    "kitapcik-mimari.json": ("Uygulama mimarisi", "km", ["mimari", "pwa-mobil", "bildirim", "kimlik", "api-http", "mcp", "yapay-zeka"]),
+    "kitapcik-mimari.json": ("Uygulama mimarisi", "km", ["mimari", "pwa-mobil", "bildirim", "kimlik", "api-http", "mcp", "yapay-zeka", "ceviri"]),
     "kitapcik-kalite.json": ("Kalite, güvenlik ve tasarım", "kq", ["guvenlik", "testler", "tasarim-urun", "hata-defteri"]),
     "kitapcik-proje-emanet.json": ("Emanet proje dosyası", "pe", ["projeler/emanet"]),
     "kitapcik-proje-ivme.json": ("İvme proje dosyası", "pi", ["projeler/ivme"]),
