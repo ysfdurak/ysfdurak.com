@@ -442,3 +442,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, "4xx doğru cevap mı" ayrıca söylenir.
 **Koruma:** `docs/ogrenme/KOMUT_NOTLARI.md` → "Sağlık adresleri" tablosu.
 **Anahtar:** adresi kodda ara, beklenen çıktı, 401 doğru olabilir
+
+### Programın kendi çıktısı kaynak sanıldı
+**Nerede:** ShiftFlow · açık raporu tanıma (`engine/autorun.py`)
+**Ne oldu:** Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma "Birden çok uygun rapor" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu.
+**Kök neden:** Tanıma "sütun başlıkları uyuyor mu?" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi.
+**Nasıl yakalandı:** Windows'ta gerçek Excel (COM) ile uçtan uca deneme, ikinci çalıştırma (7 Aralık 2026).
+**Düzeltme:** Akışın çıktı klasöründeki kitaplar aday sayılmıyor.
+**Kural:** Bir şeyi "girdiye benziyor mu" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır.
+**Koruma:** `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).
+**Anahtar:** kendi çıktısını girdi sanma, ikinci çalıştırma, sahte nesnenin göremediği durum

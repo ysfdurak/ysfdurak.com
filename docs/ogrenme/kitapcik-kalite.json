@@ -5796,6 +5796,71 @@
           "alinti": "### Kontrol komutunda yanlış adres verildi"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-46",
+      "tur": "yaz",
+      "soru": "Programın kendi çıktısı kaynak sanıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma \"Birden çok uygun rapor\" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu. Kök neden: Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi. Düzeltme: Akışın çıktı klasöründeki kitaplar aday sayılmıyor. Kural: Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır. Koruma: `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).",
+      "ozet": {
+        "konu": "Programın kendi çıktısı kaynak sanıldı",
+        "arka": "**Nerede:** ShiftFlow · açık raporu tanıma (`engine/autorun.py`)\n\n**Ne oldu:** Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma \"Birden çok uygun rapor\" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu.\n\n**Kök neden:** Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi.\n\n**Nasıl yakalandı:** Windows'ta gerçek Excel (COM) ile uçtan uca deneme, ikinci çalıştırma (7 Aralık 2026).\n\n**Düzeltme:** Akışın çıktı klasöründeki kitaplar aday sayılmıyor.\n\n**Kural:** Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır.\n\n**Koruma:** `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).",
+        "nerede": "ShiftFlow · açık raporu tanıma (`engine/autorun.py`)",
+        "ne": "Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma \"Birden çok uygun rapor\" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu. Kök neden: Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi. Kural: Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır.",
+        "olay": "Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma \"Birden çok uygun rapor\" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu.",
+        "kok": "Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi.",
+        "yakalama": "Windows'ta gerçek Excel (COM) ile uçtan uca deneme, ikinci çalıştırma (7 Aralık 2026).",
+        "duzeltme": "Akışın çıktı klasöründeki kitaplar aday sayılmıyor.",
+        "kural": "Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır.",
+        "koruma": "`tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "kendi çıktısını girdi sanma",
+        "ikinci çalıştırma",
+        "sahte nesnenin göremediği durum"
+      ],
+      "ipuclari": [
+        "ShiftFlow · açık raporu tanıma (`engine/autorun.py`)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Rapor oluştur sonrası çıktı Excel'de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Programın kendi çıktısı kaynak sanıldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-46k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi. Ne yaparsın?",
+      "cevap": "Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır. Koruma: `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "kendi çıktısını girdi sanma",
+        "ikinci çalıştırma",
+        "sahte nesnenin göremediği durum"
+      ],
+      "ipuclari": [
+        "ShiftFlow · açık raporu tanıma (`engine/autorun.py`)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Rapor oluştur sonrası çıktı Excel'de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Programın kendi çıktısı kaynak sanıldı"
+        }
+      ]
     }
   ]
 }
