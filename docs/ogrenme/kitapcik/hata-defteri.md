@@ -367,8 +367,8 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı.
 **Nasıl yakalandı:** Windows Excel'de elle kurulumla deneme (7 Aralık 2026).
 **Düzeltme:** Düğme yazıları ve ay listesi `T()` ile; eksik rapor başlıkları sözlüğe eklendi.
-**Kural:** Bir dil özelliğinde "metin nereden ekrana çıkıyor" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör.
-**Koruma:** `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi).
+**Kural:** Bir dil özelliğinde "metin nereden ekrana çıkıyor" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Sayıyla birleştirilen metin ayrı bir çıkış noktasıdır: çeviri sözlüğü sabit metni değil şablonu tanımalı. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör.
+**Koruma:** `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi). Aynı gün ikinci tur: İngilizce "Create report" sonunda panel durum satırı "Tamamlandı. 5 dosya; 96 uyarı." Türkçe kaldı; ileti `T()`'den geçiyordu ama sayılarla birleştirildiği için sözlükte iki sayılı şablon (`{n} dosya; {n} uyarı`) gerekiyordu. Denetim artık sayıyla birleştirilen `PanelDurum` iletilerinin şablonunu da arıyor (bütçe PR #28).
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
 
 ### Açılışta alt bilgi sayfayı kaydırıyordu
