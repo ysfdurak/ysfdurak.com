@@ -259,3 +259,12 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Düzeltme:** Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı.
 **Kural:** Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.
 **Anahtar:** JS tıklaması, önizleme çerçevesi
+
+### Liste sayfası yüklenmeden "boş" denildi
+**Nerede:** Cloudflare paneli · Rules → Overview okuması (6 Aralık 2026)
+**Ne oldu:** Kural listesi okunurken yalnız tablo başlıkları geldi ve kitapçığa "bütün kural türleri boş" yazıldı. Gerçekte iki kural etkindi: www yönlendirmesi ve pusula-etag. Hata ertesi gün, eski bir ekran görüntüsünün açıklaması yeni yazıyla çelişince fark edildi.
+**Kök neden:** Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu.
+**Düzeltme:** Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi.
+**Kural:** "Boş" ya da "yok" demek için sayfada açık bir boş durum metni (ör. "No URL Rewrite Rules created", "You do not have any routes") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.
+**Anahtar:** boş durum metni, geç yüklenen tablo, eski kayıtla karşılaştır
+
