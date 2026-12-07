@@ -26,7 +26,10 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 ## Değişiklikten önce yerelde
 ```bash
 python3 -m unittest araclar/guvenlik/test_tara.py araclar/windows/test_excel_hazirla.py
-bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh
+bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh
+bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
+python3 sunucu/olcum/test/tarayici_hata_test.py && python3 araclar/gorsel/test_gorsel.py   # Playwright Chromium ister
+(cd sunucu/olcum && npm ci && npm test)
 python3 tools/hata-defteri-kontrol.py
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
 npm ci && npm run build

@@ -100,6 +100,51 @@ Kötü test: kodun iç yapısına bağlı; saat, ağ ya da sıraya bağlı; hata
 **Senin projelerinde:** `scripts/saglik-kontrolu.mjs` çalışıyor; Cloudflare derleme bildirimi de kırmızı derlemede `derleme` issue'su açıyor.
 **Anahtar:** 10 dakika, canlı, derleme issue
 
+### Görsel fark testi (ekran görüntüsü karşılaştırma)
+**Nerede:** ysfdurak.com → Actions → gorsel-fark (her gün 05:23); `araclar/gorsel/gorsel.py`, liste `araclar/istemci/siteler.json`
+**Ne işe yarar:** Sayfanın ilk ekranını bir tarayıcıyla çekip bir önceki çekimle piksel piksel karşılaştırır; değişen pikselleri kırmızıyla gösteren bir fark görüntüsü üretir. Ayrıca iki hatayı görüntüye bakmadan yakalar: telefonda sayfanın ekrandan geniş olması (yatay taşma; hangi öğenin taştığını da söyler) ve konsol hatası.
+**Ne zaman:** Arayüz hatası teknik testlerden geçip gözle bulunuyorsa. Birim testi "fonksiyon doğru sonuç veriyor mu" diye sorar; görsel test "ekran hâlâ aynı mı görünüyor" diye sorar.
+**Nasıl:**
+```bash
+pip install playwright pillow && python -m playwright install chromium
+python3 araclar/istemci/sec.py araclar/istemci/siteler.json /dev/null 1 > /dev/null   # yayın izleri → sonuc/izler.json
+python3 araclar/gorsel/gorsel.py araclar/istemci/siteler.json sonuc/izler.json onceki yeni
+python3 araclar/gorsel/test_gorsel.py   # aracın kendi testi: taşan, hata atan, her koşuda değişen sayfa
+```
+**Alternatifler:** Playwright'ın `toHaveScreenshot` karşılaştırması (her depoda ayrı kurulum ve depoda saklanan referans görüntüler; 30 depo için ağır), Percy/Chromatic gibi ücretli servisler (hesap, ücret, görüntüler başka şirkette). Tek iş akışı bütün canlı siteleri aynı listeden çeker; referans görüntü önbellekte durur, depoya girmez.
+**Senin projelerinde:** 28 site × 2 görünüm (390 ve 1280 px). Yeni yayından sonraki değişim bulgu değildir, "gözden geçir" olarak fark görüntüsüyle gelir. Yayın izi (sayfanın HTML'i ve dosyaları) değişmediği hâlde görünüm değişiyorsa bu şüphelidir (dış kaynak, önbellek, bozulan yazı tipi) ve üst üste iki koşuda sürerse bulgudur. Her gün değişen alanlar (tarih, rastgele örnek) `araclar/gorsel/maske.json`'da gizlenir.
+**Dikkat:** Telefon taklidinde tarayıcı, taşan içeriği sığdırmak için pencereyi genişletir: `innerWidth` 390 değil 939 olur. Taşma `document.documentElement.clientWidth` ile ölçülür (hata defteri). Animasyonlar kapatılmazsa her çekim farklı çıkar.
+**Senaryo:** Fark görüntüsünde bütün metin kırmızı ama yayın değişmemiş. Ne olabilir? → Yazı tipi dosyası yüklenmemiş ve yedek yazı tipine düşülmüş; metin aynı, şekli farklı. Konsolda yazı tipi isteği hatası aranır.
+**Anahtar:** fark görüntüsü, yayın izi, yatay taşma, clientWidth, maske, üst üste iki
+
+### Canlıda hata yakalama (tarayıcı hataları)
+**Nerede:** `sunucu/olcum/public/olcum.js` (sürüm 5) → `olcum.ysfdurak.com/yonetim` → proje → "Tarayıcı hataları"
+**Ne işe yarar:** Kullanıcının ekranında patlayan JavaScript hatasını (`window.onerror`, yakalanmamış Promise reddi) kaydeder; yeni bir hata ilk görüldüğünde telefona haber verir. Testler yalnız denenen yolu kapsar; gerçek kullanıcı denenmemiş yoldan geçer.
+**Ne zaman:** Ürün canlıya çıktığı andan itibaren. Bu olmadan hatayı ancak kullanıcı yazarsa öğrenirsin; çoğu kullanıcı yazmaz, çıkar gider.
+**Nasıl:** Ölçüm betiği yüklü her projede kendiliğinden çalışır, ek kod gerekmez. Panelde hata satırı: ileti, `dosya:satır:sütun`, ekran, adet, mobil adet, son görülme.
+**Alternatifler:** Sentry, Bugsnag gibi hazır servisler (zengin: yığın izi, sürüm, kullanıcı oturumu tekrarı; ama veri başka şirkete gider, gizlilik sayfası ve çerez/aydınlatma yükü büyür, ücretsiz kota sınırlı). Kendi servisimiz yeterince bilgi verir ve kişiye bağlanmaz.
+**Senin projelerinde:** Yalnız sitenin ve ölçüm betiğinin kendi dosyalarındaki hatalar alınır; eklenti, reklam ve "Script error." atılır, ağ kopması gürültü sayılır. İletideki tırnak içi metin kod adına benzemiyorsa silinir (JSON.parse hatası girilen metni gösterir); e-posta, adres ve uzun sayılar hiç saklanmaz. Pusula kendi ölçümünü kullanır; "veri cihazdan çıkmaz" sözü veren projelerde (Duruş, Sırdaş, Measure Sieve, ShiftFlow) ölçüm de hata kaydı da yoktur.
+**Dikkat:** Gizlilik sayfası toplanan veriyi listeler; yeni bir veri türü eklenince sayfa da aynı PR'da güncellenir (bu değişiklikte "Uygulama hataları" maddesi eklendi).
+**Senaryo:** Panelde aynı hata 40 kez, hepsi mobil. Ne yaparsın? → Ekran ve satır bilgisiyle telefon görünümünde o ekranı açar, hatayı yerelde yeniden üretir, düzeltir, düzeltmeyi bir testle korur ve hata defterine yazarsın.
+**Anahtar:** window.onerror, unhandledrejection, kendi köken, ileti temizliği, ilk görülünce haber
+
+### Geri yükleme provası (yedek gerçekten açılıyor mu?)
+**Nerede:** Sunucuda `sudo ysf-prova` (her ayın 1'i 04:17), sonuç `sudo ysf-prova durum`; betik `sunucu/geri-yukleme-provasi.sh`
+**Ne işe yarar:** R2'deki en son gece yedeğini geçici, internete kapalı bir PostgreSQL kabına açar; her veritabanındaki her tablonun satır sayısını canlıyla karşılaştırır; açmanın kaç dakika sürdüğünü ölçer. Sonuç telefona gelir.
+**Ne zaman:** Yedek alan her sistemde, düzenli olarak. Yedeğin alındığını görmek yetmez: bozuk, eksik ya da şifresi kaybolmuş yedek felaket günü fark edilir.
+**Nasıl:**
+```bash
+bash ~/ysfdurak.com/sunucu/kurulum-prova.sh   # kurulum + ilk prova (bir kez)
+sudo ysf-prova --yerel                        # R2 yerine sunucudaki son yedekle
+sudo ysf-prova durum                          # son sonuç (tarih, süre, kaç veritabanı/tablo/satır)
+bash sunucu/test/geri-yukleme-provasi.test.sh # betiğin testi: gerçek PostgreSQL, sahte docker
+```
+**Alternatifler:** Yedeği elle ara sıra açmak (unutulur, kanıt kalmaz), yönetilen veritabanı hizmetinin otomatik yedeği (aylık ücret, tek sunucudaki 11 projeyi taşımak gerekir). Aylık otomatik prova ucuz ve kanıt bırakır.
+**Senin projelerinde:** Başarısızlık sayılan durumlar: yedek 48 saatten eski (gece yedeği durmuş), gzip bozuk, geri yüklemede SQL hatası, canlıda olan veritabanı ya da tablo yedekte yok, canlıda dolu tablo yedekte boş. Nöbetçi ayrıca gece yedeği 26 saati, prova 35 günü geçerse haber verir: hata veren iş kendini bildirir, hiç çalışmayan iş bildiremez.
+**Dikkat:** Prova canlı veritabanına yazmaz; ayrı kapta, `--network none` ile çalışır ve bitince kap ve birimi silinir. Bellek 1 GB ile sınırlıdır.
+**Senaryo:** Prova "canlıda dolu, yedekte boş: olcum.public.olay" dedi. Ne olabilir? → Döküm sırasında o tablo kilitliydi ya da döküm yarıda kesildi; gece yedeği kaydına (`/var/log/ysf-yedek.log`) bakılır, yedek elle yeniden alınıp prova `--yerel` ile tekrarlanır.
+**Anahtar:** açılamayan yedek yedek değildir, ağsız geçici kap, satır karşılaştırma, felaket süresi, nöbetçi tazelik
+
 ### Kaynak denetimi (soru bankaları)
 **Nerede:** `node tools/ogrenme-kontrol.mjs`; her depodaki test iş akışı
 **Ne işe yarar:** Hâkimiyet sorularındaki her kaynak alıntısının belirtilen dosyada aynen geçip geçmediğine bakar. Kod ya da belge değişip soru eskirse CI kırmızıya döner.

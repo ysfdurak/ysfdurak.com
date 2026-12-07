@@ -43,6 +43,18 @@ Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, c
 
 Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
 
+## Tarayıcı hataları (Aralık 2026)
+
+Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. `olcum.js` (sürüm 5) pencerenin `error` ve `unhandledrejection` olaylarını dinler ve hatayı `hata` olayı olarak gönderir: `{ a: 'hata', s: ekran, m: ileti, f: 'app.js:120:5' }`.
+
+- **Ne alınmaz:** başka kökenden dosyaların hataları (tarayıcı eklentisi, reklam, "Script error."), ağ kopması (`Failed to fetch`, `AbortError`) ve `ResizeObserver loop` gürültüsü. Bir sayfadan en çok 5 farklı hata gider; aynı hata bir kez.
+- **Saklama:** `hata` tablosu (proje, ekran, ileti, dosya:satır:sütun, cihaz, imza); ziyaretçi ya da oturum kolonu **yok**. Olay tablosuna ayrıca iletisiz bir `hata` olayı yazılır; "kaç kişi hatayla karşılaştı" buradan sayılır. 180 günde silinir.
+- **İleti temizliği (`depo.hataMetni`):** tırnak içindeki metin yalnız kod adına benziyorsa kalır (`'kayitlar'`), değilse `"…"` olur (JSON.parse hatası girilen metni gösterir); e-posta, adres ve 3+ basamaklı sayı silinir; 160 karakter.
+- **Haber:** bir projede daha önce görülmemiş hata (aynı ileti + dosya:satır) ilk kez gelince `KURULUM_HABER_URL` (ntfy) ve e-posta kanalına kısa haber gider; günde en çok 10.
+- **Panel:** ana tabloda "Hata" sütunu (farklı ileti sayısı), proje sayfasında "Tarayıcı hataları" bölümü.
+- **Kapsamayanlar:** kendi ölçümü olan projeler (Pusula) ve ölçümsüz "söz" projeleri (Duruş, Sırdaş, Measure Sieve, ShiftFlow); `olcum.js` yüklenmeden önce olan hata.
+- **Testler:** `test/hata.test.js` (temizlik, saklama, haber, panel) ve `test/tarayici_hata_test.py` (gerçek Chromium: kendi hatası gider; eklenti, başka site ve ağ gürültüsü gitmez; 5 sınırı).
+
 ## Gizlilik kararları (neden böyle?)
 
 | Karar | Neden |
@@ -52,6 +64,7 @@ Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber 
 | Ölçüm kapalıyken (DNT, GPC, `?olcum=kapat`) tarayıcıya kimlik yazılmaz; kapatınca var olan kimlik silinir. Geri bildirim kimliksiz gider, her kayıt tek kullanımlık takma ad alır ve huniye girmez | Kapalı demek gerçekten kapalı: tarayıcıda izlenebilir bir iz kalmaz (denetim D09) |
 | IP adresi saklanmaz | Yalnızca hız sınırları için bellekte sayılır (olay: 1 dk, geri bildirim: 10 dk, hatalı giriş: 15 dk) |
 | İçerik yok | "Öneri gönderdi" yazılır, önerinin metni yazılmaz. Duruş ve Zaman Etüdü'nde video hiçbir zaman gönderilmez |
+| Tarayıcı hatasının iletisi | Kişiye bağlanmadan, içindeki kullanıcı metni silinerek saklanır; amaç hatayı kullanıcı yazmadan görmek |
 | Tek istisna: site içi arama kelimesi | Ziyaretçiye bağlanmadan, kişisel veri gibi görünen metin elenerek saklanır; amaç aranıp bulunamayan konuyu görmek |
 | Do Not Track / Global Privacy Control açıksa ölçüm yok | Kişinin tarayıcıdaki tercihine uyulur; geri bildirim yine çalışır |
 | Geri bildirimde e-posta yalnızca "bana dönebilirsiniz" işaretlenirse | Varsayılan anonimdir |

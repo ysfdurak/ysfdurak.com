@@ -76,6 +76,18 @@ export async function kur(db) {
       sonuc INTEGER NOT NULL DEFAULT 0
     );
     CREATE INDEX IF NOT EXISTS arama_proje_at ON arama (proje, at);
+    CREATE TABLE IF NOT EXISTS hata (
+      id BIGSERIAL PRIMARY KEY,
+      at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      proje TEXT NOT NULL,
+      ekran TEXT,
+      mesaj TEXT NOT NULL,
+      yer TEXT NOT NULL DEFAULT '',
+      cihaz TEXT,
+      imza TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS hata_proje_at ON hata (proje, at);
+    CREATE INDEX IF NOT EXISTS hata_proje_imza ON hata (proje, imza);
   `;
   // Komutlar tek tek çalıştırılır (bazı sürücüler tek istekte birden çok komutu kabul etmez).
   for (const komut of sema.split(';').map((k) => k.trim()).filter(Boolean)) await db.query(komut);
@@ -113,10 +125,34 @@ export function aramaTerimi(ham) {
 }
 
 /**
+ * Tarayıcı hatasının iletisi (Aralık 2026, "canlıda sessiz hata"). İleti koddan gelir ama içine kullanıcının verisi
+ * karışabilir (ör. JSON.parse hatası girilen metnin başını gösterir). Bu yüzden: tırnak içindeki metin yalnız kod adına
+ * (değişken, alan adı) benziyorsa kalır, yoksa "…" olur; adres, e-posta ve 3+ basamaklı sayı silinir; 160 karakter.
+ * Hata kaydı ziyaretçiye bağlanmaz (ayrı tablo, kimlik kolonu yok).
+ */
+export function hataMetni(ham) {
+  let t = String(ham ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 400);
+  if (!t) return null;
+  t = t
+    .replace(/(['"`])(.*?)\1/g, (_, q, ic) => (/^[A-Za-z_$][\w$.]{0,40}$/.test(ic) ? q + ic + q : q + '…' + q))
+    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '<e-posta>')
+    .replace(/\b(?:https?|blob|data|file):\S+/gi, '<adres>')
+    .replace(/\d{3,}/g, '#');
+  return t.slice(0, 160).trim() || null;
+}
+
+/** Hatanın yeri: yalnız dosya adı ve satır:sütun (ör. "app.js:120:5"); klasör, sorgu ve alan adı atılır. */
+export function hataYeri(ham) {
+  const m = String(ham ?? '').match(/([A-Za-z0-9._-]{1,60})(?:[?#][^:]*)?(?::(\d{1,7}))?(?::(\d{1,7}))?\s*$/);
+  if (!m) return '';
+  return m[1] + (m[2] ? ':' + m[2] : '') + (m[3] ? ':' + m[3] : '');
+}
+
+/**
  * Bir tarayıcı paketindeki olayları yazar.
  * paket = { p: proje, z: ziyaretçi, o: oturum, d: dil, c: cihaz, k: kaynak, e: [{ a: ad, s: ekran, t: süre_ms }] }
  */
-export async function olaylariYaz(db, tuz, paket) {
+export async function olaylariYaz(db, tuz, paket, { yeniHata = () => {} } = {}) {
   const ziyaretci = takmaAd(tuz, paket.z);
   const oturum = takmaAd(tuz, 'o:' + paket.o);
   const dil = ['tr', 'en'].includes(paket.d) ? paket.d : null;
@@ -133,6 +169,16 @@ export async function olaylariYaz(db, tuz, paket) {
         const sonuc = Number.isFinite(e.n) ? Math.max(0, Math.min(9999, Math.round(e.n))) : 0;
         await db.query('INSERT INTO arama (proje, terim, sonuc) VALUES ($1,$2,$3)', [paket.p, terim, sonuc]);
       }
+    }
+    if (ad === 'hata') {
+      // İletisi temizlenemeyen hata olay olarak da sayılmaz; aynı sayfadan en çok 5 hata gelir (olcum.js).
+      const mesaj = hataMetni(e.m);
+      if (!mesaj) continue;
+      const yer = hataYeri(e.f);
+      const imza = createHmac('sha256', 'hata').update(mesaj + '|' + yer.replace(/:\d+$/, '')).digest('base64url').slice(0, 16);
+      const { rows } = await db.query('SELECT 1 FROM hata WHERE proje = $1 AND imza = $2 LIMIT 1', [paket.p, imza]);
+      await db.query('INSERT INTO hata (proje, ekran, mesaj, yer, cihaz, imza) VALUES ($1,$2,$3,$4,$5,$6)', [paket.p, ekran, mesaj, yer, cihaz, imza]);
+      if (!rows.length) yeniHata({ proje: paket.p, ekran, mesaj, yer });
     }
     const sure = Number.isFinite(e.t) ? Math.max(0, Math.min(Math.round(e.t), 6 * 3600e3)) : null;
     await db.query(
@@ -215,6 +261,7 @@ export async function temizle(db, gun) {
   await db.query(`DELETE FROM olay_bot WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   await db.query(`DELETE FROM geri_bildirim WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   await db.query(`DELETE FROM arama WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
+  await db.query(`DELETE FROM hata WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   // Kurulum kayıtları süreyle silinmez (yöneticinin onayıyla gönderilmiş iletişim kaydı; silme isteğiyle elle silinir).
   await surumSayimTemizle(db, gun);
 }
@@ -243,6 +290,8 @@ export async function genelOzet(db, gun) {
     [String(gun)],
   );
   const kanalRows = (await db.query(kanalSql(`at >= ${donemBasi(1)}`), [String(gun)])).rows;
+  const hataRows = (await db.query(`SELECT proje, count(*) AS adet, count(DISTINCT imza) AS tur FROM hata WHERE at >= ${donemBasi(1)} GROUP BY proje`, [String(gun)])).rows;
+  const hataMap = new Map(hataRows.map((r) => [r.proje, { adet: sayi(r.adet), tur: sayi(r.tur) }]));
   const fbMap = new Map(fb.rows.map((r) => [r.proje, r]));
   const gdMap = new Map(geriDonen.rows.map((r) => [r.proje, sayi(r.adet)]));
   return rows.map((r) => {
@@ -258,6 +307,7 @@ export async function genelOzet(db, gun) {
       geriBildirim: f ? sayi(f.adet) : 0,
       yeniGeriBildirim: f ? sayi(f.yeni) : 0,
       ortPuan: f && f.puan != null ? Math.round(Number(f.puan) * 10) / 10 : null,
+      hata: hataMap.get(r.proje) || { adet: 0, tur: 0 },
       son: r.son,
     };
   });
@@ -287,7 +337,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   );
   const olayRows = await q(
     `SELECT ad, count(*) AS adet, count(DISTINCT ziyaretci) AS kisi FROM olay
-     WHERE ${aralik} AND ad NOT IN ('ekran', 'sure', 'oturum:basla') GROUP BY ad ORDER BY count(DISTINCT ziyaretci) DESC, count(*) DESC`,
+     WHERE ${aralik} AND ad NOT IN ('ekran', 'sure', 'oturum:basla', 'hata') GROUP BY ad ORDER BY count(DISTINCT ziyaretci) DESC, count(*) DESC`,
   );
   const kaynakRows = await q(
     `SELECT COALESCE(NULLIF(kaynak, ''), 'doğrudan') AS kaynak, count(DISTINCT oturum) AS oturum FROM olay
@@ -301,6 +351,13 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
      FROM olay o JOIN k ON k.oturum = o.oturum WHERE o.proje = $1 AND o.at >= ${donemBasi(2)}`,
   );
   const kanalRows = await q(kanalSql(aralik));
+  // Tarayıcı hataları: aynı ileti ve dosya tek satır; etkilenen kişi olay tablosundaki "hata" olayından (ileti olmadan).
+  const hataRows = await q(
+    `SELECT mesaj, min(yer) AS yer, count(*) AS adet, max(ekran) AS ekran, min(at) AS ilk, max(at) AS son,
+       count(*) FILTER (WHERE cihaz = 'mobil') AS mobil
+     FROM hata WHERE ${aralik} GROUP BY imza, mesaj ORDER BY max(at) DESC LIMIT 30`,
+  );
+  const [hataKisi] = await q(`SELECT count(DISTINCT ziyaretci) AS kisi FROM olay WHERE ${aralik} AND ad = 'hata'`);
   const cihazRows = await q(
     `SELECT cihaz, count(DISTINCT ziyaretci) AS kisi FROM olay WHERE ${aralik} AND cihaz IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`,
   );
@@ -317,7 +374,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     const kosullar = [];
     const params = [...p];
     for (const parca of ifade.split('|')) {
-      if (parca === '*islem') kosullar.push(`ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim')`);
+      if (parca === '*islem') kosullar.push(`ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:')) {
         params.push(parca.slice(6));
@@ -371,6 +428,10 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
       ortSn: sayi(r.goruntulenme) ? Math.round(sayi(r.sure) / sayi(r.goruntulenme) / 1000) : 0,
     })),
     olaylar: olayRows.map((r) => ({ olay: r.ad, ad: olayAdi(r.ad), kisi: sayi(r.kisi), adet: sayi(r.adet) })),
+    hatalar: {
+      kisi: sayi(hataKisi?.kisi),
+      liste: hataRows.map((r) => ({ mesaj: r.mesaj, yer: r.yer, adet: sayi(r.adet), mobil: sayi(r.mobil), ekran: r.ekran ? ekranAdi(r.ekran) : '', ilk: r.ilk, son: r.son })),
+    },
     huni,
     kaynaklar: kaynakRows.map((r) => ({ kaynak: r.kaynak, oturum: sayi(r.oturum) })),
     cihazlar: cihazRows.map((r) => ({ cihaz: r.cihaz, kisi: sayi(r.kisi) })),

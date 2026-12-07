@@ -85,6 +85,8 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
   // Kurum kurulumlarından gelen sunucu istekleri: bildirim saatte, sürüm sorusu dakikada sınırlı.
   const bildirimSiniri = pencere(60 * 60e3, kurulumSiniri);
   const surumSiniri = pencere(60e3, 30);
+  // Yeni tarayıcı hatası haberi: aynı hata bir kez, toplamda günde en çok 10 haber (hata seli telefonu boğmasın).
+  const hataHaberi = pencere(24 * 3600e3, 10);
   // Caddy, CF-Connecting-IP'yi yalnızca Cloudflare'den gelen isteklerde korur, diğerlerinde gerçek IP ile yeniden yazar.
   const ipBul = (req) => String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
 
@@ -195,7 +197,13 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           if (!KIMLIK.test(String(b.o)) || !Array.isArray(b.e)) return yanit(res, 400, { hata: 'Geçersiz istek.' }, cors);
           // Sessizce yok sayılır (istemci yeniden denemesin diye 200).
           if (OTOMASYON.test(String(req.headers['user-agent'] || ''))) return yanit(res, 200, { ok: true, adet: 0 }, cors);
-          const adet = await depo.olaylariYaz(db, tuz, b);
+          const adet = await depo.olaylariYaz(db, tuz, b, {
+            yeniHata: (h) => {
+              if (hataHaberi.say('gun')) return;
+              const ad = projeler[h.proje]?.ad || h.proje;
+              haberVer(`Yeni tarayıcı hatası · ${ad}${h.ekran ? ' · ' + h.ekran : ''}: ${h.mesaj}${h.yer ? ' (' + h.yer + ')' : ''}`).catch(() => {});
+            },
+          });
           return yanit(res, 200, { ok: true, adet }, cors);
         }
         if (yol === '/v1/geri-bildirim') {

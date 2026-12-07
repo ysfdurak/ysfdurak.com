@@ -1,0 +1,86 @@
+"""gorsel.py testi: yerel sunucuda dört sayfa (sabit, taşan, hata atan, her koşuda değişen) ve üç koşu.
+Çalıştırma: python3 araclar/gorsel/test_gorsel.py   (Playwright Chromium ve Pillow gerekir)
+"""
+import http.server
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import threading
+
+BURASI = pathlib.Path(__file__).parent
+SAYAC = {'n': 0}
+KALIP = '<!doctype html><html lang="tr"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;font:16px sans-serif">{}</body></html>'
+SAYFALAR = {
+    '/sabit': '<h1>Sabit sayfa</h1><p>Hiçbir şey değişmez.</p>',
+    '/tasan': '<h1>Taşan</h1><pre class="kod" style="white-space:pre">' + 'x' * 120 + '</pre>',
+    '/hata': '<h1>Hata</h1><script>null.kaydet()</script>',
+}
+
+
+class Isleyici(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == '/degisen':
+            SAYAC['n'] += 1
+            renk = ['#c00', '#0a0', '#00c', '#aa0'][SAYAC['n'] % 4]
+            govde = f'<div style="height:400px;background:{renk}"></div>'
+        else:
+            govde = SAYFALAR.get(self.path, '<h1>yok</h1>')
+        b = KALIP.format(govde).encode()
+        self.send_response(200 if self.path in SAYFALAR or self.path == '/degisen' else 404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(b)
+
+    def log_message(self, *a):
+        pass
+
+
+def kos(d, izler, onceki, cikti):
+    (d / 'izler.json').write_text(json.dumps(izler))
+    r = subprocess.run([sys.executable, str(BURASI / 'gorsel.py'), str(d / 'siteler.json'), str(d / 'izler.json'), str(onceki), str(cikti)],
+                       capture_output=True, text=True, timeout=300)
+    return r.returncode, json.loads((cikti / 'ozet.json').read_text())
+
+
+def main():
+    sunucu = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Isleyici)
+    threading.Thread(target=sunucu.serve_forever, daemon=True).start()
+    a = f'http://127.0.0.1:{sunucu.server_address[1]}'
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / 'siteler.json').write_text(json.dumps({'siteler': [['sabit', a + '/sabit', 'statik'], ['tasan', a + '/tasan', 'statik'],
+                                                             ['hata', a + '/hata', 'statik'], ['degisen', a + '/degisen', 'statik']]}))
+    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1'}
+    sorun = []
+
+    k1, o1 = kos(d, iz, d / 'yok', d / 'k1')
+    b1 = '\n'.join(o1['bulgular'])
+    if k1 != 1: sorun.append(f'1. koşu çıkış {k1}, beklenen 1')
+    if 'tasan (telefon): yatay taşma' not in b1 or 'pre.kod' not in b1: sorun.append('taşma ya da taşan öğe yakalanmadı')
+    if 'hata (telefon): konsol hatası' not in b1: sorun.append('konsol hatası yakalanmadı')
+    if 'sabit' in b1: sorun.append('sabit sayfa bulgu verdi')
+    if 'tasan (masaustu): yatay taşma' in b1: sorun.append('masaüstünde taşma yanlış alarm')
+
+    _, o2 = kos(d, iz, d / 'k1', d / 'k2')
+    if not any('degisen' in g and 'izleniyor' in g for g in o2['gozden']): sorun.append('yayın aynıyken ilk değişim "izleniyor" olmadı')
+    if any('degisen' in b for b in o2['bulgular']): sorun.append('tek seferlik değişim bulgu sayıldı')
+    if any('sabit' in x for x in o2['bulgular'] + o2['gozden']): sorun.append('sabit sayfa değişti göründü')
+
+    _, o3 = kos(d, iz, d / 'k2', d / 'k3')
+    if not any('degisen' in b and 'üst üste' in b for b in o3['bulgular']): sorun.append('yayın aynıyken üst üste değişim bulgu olmadı')
+    if not (d / 'k3' / 'degisen-telefon-fark.png').exists(): sorun.append('fark görüntüsü yazılmadı')
+
+    _, o4 = kos(d, {**iz, 'degisen': 'i2'}, d / 'k3', d / 'k4')
+    if any('degisen' in b for b in o4['bulgular']): sorun.append('yeni yayındaki değişim bulgu sayıldı')
+    if not any('degisen' in g and 'yeni yayın' in g for g in o4['gozden']): sorun.append('yeni yayın değişimi gözden geçir listesine girmedi')
+
+    sunucu.shutdown()
+    for s in sorun:
+        print('HATA ', s)
+    print('görsel fark testi: ' + ('sorun var' if sorun else 'tamam'))
+    sys.exit(1 if sorun else 0)
+
+
+if __name__ == '__main__':
+    main()
