@@ -1,0 +1,33 @@
+# ysfdurak.com: Claude oturumları için
+
+Bu depo portföy sitesinin yanında bütün projelerin ortak altyapısını taşır: güvenlik taraması (`araclar/guvenlik/`),
+sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/ogrenme/kitapcik/`). Yanıtlar Türkçe.
+
+## İşe başlarken
+- `docs/ogrenme/kitapcik/hata-defteri.md`: proje adıyla ve işin bölümüyle ara, uyan kuralları işe baştan koy.
+- Yeni hata düzeltilince deftere yaz. Her kayıtta **Koruma** olur (test, betik, tarama kuralı ya da iş akışı);
+  otomatikleşmiyorsa nedeni yazılır. `python3 tools/hata-defteri-kontrol.py` her PR'da bunu denetler.
+
+## Claude'un çalışma ortamı (hata defterinin aynı adlı bölümünden)
+- **PR işleri:** `gh pr create` 403 verir (GraphQL kapalı). `bash araclar/claude/pr.sh ac <başlık> <açıklama-dosyası>`,
+  `pr.sh guncelle` (sığ klonu derinleştirip main'i dala alır), `pr.sh birlestir <no>` (kontroller yeşilse).
+- **Excel:** Kullanıcının bilgisayarındaki Excel'e uzaktan metin yazma; pano güvenilir değil, iki kez komşu hücreler
+  ezildi. Dosyayı `python3 araclar/windows/excel_hazirla.py <kaynak> <yazilacaklar.json> <çıktı>` ile burada hazırla,
+  bilgisayara kopyala, dosya seçimini fareyle yap.
+- **Önizleme:** Playwright tıklaması etkisizse aynı yolu tekrarlama; `el.click()` ile sayfa içinden tıkla, sonucu sayfadan oku.
+- **"Boş" ya da "yok" yazmadan önce:** sayfada açık boş durum metni görülmeli (geç yüklenen tablolar başlıkla gelir).
+  Kitapçığa yazılacaksa ekran görüntüsüyle ve eski kayıtla karşılaştırarak.
+- **PowerShell 5.1:** sayfa içeriği okunacaksa `Accept-Encoding: br` gönderme (Brotli açılamaz); "hiçbirinde yok"
+  sonucunu bir örnekte başka yoldan doğrula.
+- **Windows .cmd/.bat:** Türkçe harfli sabit yol yazma; `%~dp0`. Türkçe metin gerekiyorsa .ps1.
+- **Sunucuda kaldırma:** `cd <klasör> && docker compose down` başka adla kurulmuş projede sessizce hiçbir şey yapmaz.
+  `sudo bash sunucu/proje-kaldir.sh <NAME>` (ad `docker compose ls -a`'dan).
+
+## Değişiklikten önce yerelde
+```bash
+python3 -m unittest araclar/guvenlik/test_tara.py araclar/windows/test_excel_hazirla.py
+bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh
+python3 tools/hata-defteri-kontrol.py
+python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
+npm ci && npm run build
+```
