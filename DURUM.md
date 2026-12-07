@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.1.0 |
-| **Son doğrulama** | 2026-12-07 · Gizlilik sayfasına (TR/EN) Termin Olasılığı'nın Claude bağlantısı maddesi: proje verisi yalnız bellekte işlenir, saklanmaz, giriş yok (Claude bağlayıcı dizini başvurusu için). Derleme temiz. |
+| **Son doğrulama** | 2026-12-07 · Bütçe Sapması ve ShiftFlow tarayıcı demoları İngilizce: proje sayfalarında “For Turkish speakers” etiketi kaldırıldı, Dene bağlantısı ?lang ekler. Derleme temiz. |
 | **Test** | Derleme, iç bağlantı, sağlık listesi, proje durum kartları (`site-kontrolu.yml`) |
 | **Demo** | https://ysfdurak.com/ |
 | **Yayın** | Cloudflare Workers (`npm run deploy`) |

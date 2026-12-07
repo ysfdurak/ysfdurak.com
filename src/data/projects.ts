@@ -1443,11 +1443,11 @@ export const PROJECTS: Project[] = [
     download: 'https://github.com/ysfdurak/ShiftFlow/releases/latest',
     demo: {
       tr: 'Kurulum ve hesap gerekmez. “Örnek akışı kur” sentetik vardiya verisi ve personel listesiyle hazır bir akış kurar: adımları tek tek önizleyin, farklı yazılmış değerleri düzeltin, “Yeni günün verisiyle çalıştır” ile aynı adımları ertesi günün verisinde deneyin ve sonucu biçimli Excel olarak indirin. Kendi CSV ya da Excel dosyanızı da yükleyebilirsiniz; hesaplama tarayıcınızda (Python, Pyodide) yapılır, dosya hiçbir sunucuya gitmez. Açık Excel’den okuma, Outlook taslağı, zamanlama ve arşiv yalnız Windows sürümünde.',
-      en: 'No install or account needed. “Örnek akışı kur” (build the sample flow) sets up a ready flow with synthetic shift data and a staff list: preview each step, fix values spelled differently, re-run the same steps on the next day’s data and download the result as a formatted Excel file. You can also load your own CSV or Excel file; everything runs in your browser (Python via Pyodide) and the file never leaves it. Reading from open Excel workbooks, Outlook drafts, scheduling and the archive are Windows-only. The demo interface is in Turkish.',
+      en: 'No install or account needed; the demo opens in English. “Set up the sample flow” sets up a ready flow with synthetic shift data and a staff list: preview each step, fix values spelled differently, re-run the same steps on the next day’s data and download the result as a formatted Excel file. You can also load your own CSV or Excel file; everything runs in your browser (Python via Pyodide) and the file never leaves it. Reading from open Excel workbooks, Outlook drafts, scheduling and the archive are Windows-only. Sample data, column names and Excel function names stay in Turkish, as in the WMS reports the app reads.',
     },
     repo: GH + 'ShiftFlow',
     og: '/img/shiftflow/og.jpg',
-    turkishOnly: { en: 'The interface and guides are in Turkish; it reads Turkish-language WMS reports and Excel formulas.' },
+    langParam: true, // tarayıcı demosu ?lang=tr|en okur (web/i18n.js)
     tech: ['Python', 'PySide6 (Qt)', 'pandas', 'openpyxl', 'Pyodide (WebAssembly)', 'PyInstaller', 'GitHub Actions (Windows)'],
     shots: [
       { src: '/img/shiftflow/is-akisi.webp', w: 1366, h: 768, alt: { tr: 'ShiftFlow iş akışı: solda veri kümeleri ve sırayla uygulanan işlem adımları, sağda seçili adımın sonucu', en: 'ShiftFlow workflow: datasets and ordered steps on the left, the result of the selected step on the right' } },
@@ -1512,7 +1512,7 @@ export const PROJECTS: Project[] = [
     isaret: 'Bütçe Sapması',
     repo: GH + 'butce-sapmasi-rapor-otomasyonu',
     og: '/img/butce-sapmasi/og.jpg',
-    turkishOnly: { en: 'Built for Turkish monthly-closing files: the interface, report sheets and the synthetic sample data are in Turkish.' },
+    langParam: true, // demo ve masaüstü ?lang=tr|en okur (python/web/i18n.js); Excel raporları Türkçe
     tech: ['Python', 'Pyodide (tarayıcıda Python)', 'openpyxl', 'Excel VBA', 'Power Query'],
     shots: [
       { src: '/img/butce-sapmasi/genel-durum.webp', w: 1440, h: 1000, alt: { tr: 'Bütçe Sapması genel durum: en büyük üç bütçe aşımı, bütçe ve gerçekleşen tutarlar, sapma oranı', en: 'Budget variance overview: the three largest overruns, budget and actual totals, variance rate' } },
@@ -1542,8 +1542,8 @@ export const PROJECTS: Project[] = [
       },
     },
     demo: {
-      tr: 'Giriş gerekmez. Sentetik veriyle açılır; Python kodu tarayıcında çalışır, dosyalar hiçbir yere gönderilmez. İlk açılışta Python motoru indirilir (yaklaşık 10 saniye).',
-      en: 'No sign-in. Opens with synthetic data; the Python code runs in your browser and files are not sent anywhere. The first visit downloads the Python engine (about 10 seconds).',
+      tr: 'Giriş gerekmez. Sentetik veriyle açılır; Python kodu tarayıcında çalışır, dosyalar hiçbir yere gönderilmez. İlk açılışta Python motoru indirilir (yaklaşık 10 saniye). Arayüz Türkçe ve İngilizce; üretilen Excel raporları Türkçedir.',
+      en: 'No sign-in. Opens with synthetic data; the Python code runs in your browser and files are not sent anywhere. The first visit downloads the Python engine (about 10 seconds). The interface is in English and Turkish; the generated Excel reports and the source file names stay in Turkish.',
     },
     tr: {
       tagline: 'Aylık kapanışta bütçe sapmasını kaynak Excel’lerden hesaplayan, en büyük aşımları ve açıklama ihtiyacını öne çıkaran raporlama otomasyonu.',
