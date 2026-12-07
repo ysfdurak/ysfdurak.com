@@ -243,6 +243,87 @@ curl.exe -sI https://ivme.ysfdurak.com      # Windows'taki gerçek curl (PowerSh
 **Senin projelerinde:** 28 Kasım'da Kesit SQL'in Anadolu Market paketi yerel SQL Server 2019'da (`kesit_test` veritabanı, Turkish_CI_AS harmanlaması) kurulup satır sayıları ve kontrol toplamları doğrulandı; veritabanı sonra silindi. İşte SQL erişimin olmadığı için gerçek şirket sorguları yerine bu yol kullanılıyor.
 **Anahtar:** SSMS, sqlcmd, -S, Turkish_CI_AS
 
+## Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)
+
+Bu bölüm, deneme bilgisayarından (Windows 11) 7 Aralık 2026'da `bilgi.ps1` betiğiyle okunan gerçek değerleri komut komut anlatır. Her maddede komut, çıktının ne demek olduğu ve bizdeki değer var. Kişisel yollar ve adresler maskelendi. Okumada çıkan bulgular önerileriyle yazıldı; hiçbiri sorulmadan değiştirilmedi.
+
+### Sürüm ve çalıştırma politikası: $PSVersionTable ve Get-ExecutionPolicy
+**Nerede:** PowerShell
+**Ne işe yarar:** `$PSVersionTable` hangi PowerShell'in açık olduğunu gösterir. `Get-ExecutionPolicy -List` betik çalıştırma kuralını beş kapsamda ayrı ayrı gösterir; geçerli olan, listede yukarıdan aşağı ilk tanımlı olandır.
+**Nasıl:**
+```powershell
+$PSVersionTable.PSVersion          # 5.1.x ise Windows PowerShell, 7.x ise PowerShell 7
+Get-ExecutionPolicy -List          # MachinePolicy, UserPolicy, Process, CurrentUser, LocalMachine
+```
+**Ağaç:** Bizdeki değerler
+- PSVersion [bizde: 5.1.22621, PSEdition Desktop]: Windows'la gelen PowerShell. PowerShell 7 kurulu değil
+- ExecutionPolicy [bizde: hepsi Undefined]: hiçbir kapsamda tanım yok, bu durumda Windows'un varsayılanı Restricted geçerli olur; çift tıkla `.ps1` çalışmaz
+- Process [Bypass]: yalnız `.cmd` dosyamız `-ExecutionPolicy Bypass` ile açtığı o pencerede geçerliydi; pencere kapanınca kalkar
+- Windows [bizde: 11 Home Single Language 10.0.22631, 64 bit, arayüz tr-TR, ek dil en-US]
+**Dikkat:** Politikayı kalıcı açmak yerine `.cmd` ile tek seferlik Bypass kullanmak daha güvenli: başka yerden inen bir betik kendiliğinden çalışmaz.
+**Senin projelerinde:** Bütün Windows testleri (`hazirla.ps1`, `bilgi.ps1`, `bilgi-vps.ps1`) bu yüzden yanlarındaki `.cmd` dosyasıyla çift tıklanarak çalıştı.
+**Anahtar:** $PSVersionTable, Get-ExecutionPolicy -List, Undefined = Restricted, tek seferlik Bypass
+
+### Araçlar nerede: Get-Command
+**Nerede:** PowerShell
+**Ne işe yarar:** `Get-Command ad` bir komutun hangi dosyadan çalıştığını söyler. Aynı ad birden çok yerde varsa ilk bulunan çalışır; yanlış sürüm sorunlarının çoğu buradan anlaşılır.
+**Nasıl:**
+```powershell
+'git','gh','ssh','winget','node','python','code','docker','wsl' | ForEach-Object {
+  $c = Get-Command $_ -ErrorAction SilentlyContinue
+  '{0,-8} {1}' -f $_, $(if ($c) { $c.Source } else { '(yok)' })   # 5.1'de ?? işleci yok
+}
+```
+**Ağaç:** Bizdeki araçlar
+- git [bizde: 2.56.0, Program Files\Git]
+- ssh, scp [bizde: OpenSSH 9.5p1, Windows'un kendi OpenSSH'ı, System32\OpenSSH]
+- winget [bizde: 1.29.380]
+- node [bizde: v24.22.3, D:\node.exe]: kurulum değil, tek dosya D sürücüsünün köküne konmuş. npm de `D:\npm.ps1`
+- code [bizde: kullanıcı kurulumu, AppData\Local\Programs\Microsoft VS Code]
+- wsl [var]: Linux alt sistemi komutu mevcut
+- python [bizde: yalnız WindowsApps takma adı]: gerçek Python yok. `python` yazınca Microsoft Store'u açan bir kısayol çalışır ve "Python bulunamadı" der
+- gh, docker, wrangler [yok]
+**Dikkat:** `python` komutunun "var" görünmesi yanıltıcı: `Get-Command python` WindowsApps altını gösteriyorsa Python kurulu değildir. Kurmak için `winget install Python.Python.3.13`, sonra Ayarlar → Uygulamalar → Gelişmiş → Uygulama yürütme diğer adları'ndan python.exe takma adını kapat.
+**Senin projelerinde:** ShiftFlow ve Pit Duvarı gibi Python projelerini bu bilgisayarda kaynaktan çalıştırmak için Python gerekir; Windows paketleri (.exe) Python istemez.
+**Anahtar:** Get-Command, WindowsApps takma adı, D:\node.exe, gh yok, docker yok
+
+### SSH ayarı ve anahtar: ~/.ssh ve ssh-agent
+**Nerede:** `C:\Users\<kullanıcı>\.ssh\` · Hizmetler (services.msc) → OpenSSH Authentication Agent
+**Ne işe yarar:** `config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar.
+**Nasıl:**
+```powershell
+Get-Content ~\.ssh\config                     # Host ysf → HostName (sunucu adresi), User yusuf
+Get-Service ssh-agent | Select Status, StartType
+# ajanı açmak (Yönetici PowerShell):
+Set-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent
+ssh-add ~\.ssh\id_ed25519                    # parolayı bir kez sorar
+```
+**Ağaç:** Bizdeki durum
+- config [bizde: Host ysf, User yusuf, HostName maskeli]
+- id_ed25519 ve id_ed25519.pub [12 Kasım 2026'da oluşturuldu, parolalı]
+- known_hosts [son değişiklik 28 Kasım 2026]: sunucunun parmak izi burada
+- ssh-agent [bizde: Stopped, Disabled]: kapalı
+**Dikkat:** Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) "Permission denied (publickey)" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.
+**Senin projelerinde:** Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı.
+**Anahtar:** ~/.ssh/config, Host ysf, passphrase, ssh-agent Disabled, BatchMode
+
+### Profil, kodlama ve Türkçe harfler
+**Nerede:** `$PROFILE` · `[Console]::OutputEncoding`
+**Ne işe yarar:** Profil her açılışta çalışan betiktir. Konsol kodlaması, programların yazdığı Türkçe harflerin doğru görünüp görünmeyeceğini belirler.
+**Nasıl:**
+```powershell
+Test-Path $PROFILE                                   # bizde: False (profil yok)
+[Console]::OutputEncoding                            # Windows PowerShell 5.1'de çoğu zaman OEM 857
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new()   # o pencere için UTF-8
+```
+**Ağaç:** Bizde görülenler
+- Profil [yok]: önerilen kısayollar ("PowerShell profili" maddesi) henüz yazılmadı
+- Kültür [tr-TR]: tarih `12.11.2026`, ondalık virgül; betik çıktısında sayılar buna göre görünür
+- Kodlama sorunu: sunucudaki `git log` çıktısı "uyarılar" yerine "uyar─▒lar" diye geldi. Sunucu UTF-8 yolladı, konsol OEM kod sayfasıyla okudu
+- Türkçe yol: `D:\İndirilenler` içindeki İ harfi `.cmd` dosyasında kod sayfasına göre bozulabilir; bu yüzden `.cmd` dosyalarında yol `%~dp0` (dosyanın kendi klasörü) ile verildi
+**Dikkat:** Kalıcı çözüm profile `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` satırını eklemek ya da PowerShell 7 kullanmaktır (7 varsayılan olarak UTF-8).
+**Anahtar:** $PROFILE yok, OEM 857, UTF-8, %~dp0, uyar─▒lar
+
 ## Bizim yaptıklarımız: PowerShell'den yapılan işler
 
 ### 1. Sunucunun adresini unutunca: known_hosts'tan bulmak
@@ -273,3 +354,13 @@ Remove-Item -Recurse -Force durus-ergonomi
 ```
 **Dikkat:** `Remove-Item -Recurse -Force` geri dönüşüm kutusuna atmaz, kalıcı siler; yolu iki kez kontrol et.
 **Anahtar:** Ctrl+C, Remove-Item -Recurse, kalıcı silme
+
+### 4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026)
+**Ne işe yarar:** Bilgisayar ve sunucu bilgisi elle tek tek sorulmadı; üç betik hazırlandı ve kullanıcı yalnız çift tıkladı. `1-sorgu-haritasi-hazirla.cmd` eklentiyi kurup deneme klasörlerini açtı. `2-bilgi-topla.cmd` Windows bilgisini, `3-vps-bilgi.cmd` sunucu bilgisini topladı. Çıktılardaki adresler ve e-postalar betik içinde maskelendi, sonra dosya Claude'a geri aktarıldı. İlk sunucu denemesi ssh-agent kapalı olduğu için düştü; ikinci betik etkileşimliydi, parolayı kullanıcı yazdı.
+**Nasıl:**
+```bat
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0bilgi.ps1"
+```
+**Senaryo:** Uzaktaki birinden bilgisayar bilgisi istiyorsun ama o kişi komut yazmak istemiyor. Ne yaparsın? → Salt okuyan bir `.ps1` yaz, yanına onu Bypass ile açan bir `.cmd` koy, çıktıyı maskeleyerek dosyaya yazdır. Kişi yalnız çift tıklar; sen dosyayı okursun.
+**Anahtar:** .cmd + .ps1, salt okuma, maskeleme, BatchMode düştü, etkileşimli ssh

@@ -185,3 +185,88 @@ Docker: her proje kendi kutusunda; aynı imaj kuruma gider; compose ile tek komu
 Kubernetes: çok sunuculu ölçek; tek VPS'te gereksiz karmaşa
 Sunucusuz: bakım yok; uzun iş ve büyük bellek sınırlı
 **Anahtar:** izolasyon, sürüm çakışması, Kubernetes gereksiz, aynı imaj kuruma
+
+## Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)
+
+Bu bölüm sunucudaki Docker'ı 7 Aralık 2026'da okunan gerçek değerlerle komut komut anlatır. Komutlar salt okur; temizlik komutları yalnız öneri olarak yazıldı.
+
+### Kaplar: docker ps
+**Nerede:** Sunucu
+**Ne işe yarar:** Çalışan kapları, imajlarını, durumlarını ve yayınlanan portlarını listeler. "(healthy)" kabın kendi sağlık denetiminin geçtiğini gösterir.
+**Nasıl:**
+```bash
+docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+```
+**Ağaç:** Bizdeki 14 kap
+- Projeler [termin, pusula, destek, diyalog, olcum, emanet, zimmet, kalkan, nabiz, nabiz-analiz, ariza-defteri]: hepsi healthy; portları yalnız iç ağda (8080 ya da 8000/tcp), dışarıya yayın yok
+- caddy [altyapi-caddy]: dışarıya açık tek kap; 80 ve 443 (HTTP/3 için 443/udp da). Bütün projelere trafiği o dağıtır
+- postgres [postgres:18-alpine]: ortak veritabanı, healthy, yalnız iç ağda 5432
+- ivme-deneme-ivme-1 [ghcr.io/ysfdurak/ivme-oneri-kaizen:1.0.2]: kurulum kitinin denemesi; tek başına 18787 portunu sunucunun bir adresine yayınlıyor
+**Dikkat:** Projelerin dışarıya port açmaması doğru tasarım: dış dünya yalnız Caddy'yi görür. ivme-deneme bu kuralın dışında kalan tek kap. `docker port ivme-deneme-ivme-1` ile hangi adrese bağlı olduğuna bakılmalı: 127.0.0.1 ise yalnız sunucunun içinden erişilir, 0.0.0.0 ise dışarı açıktır.
+**Anahtar:** docker ps, healthy, yalnız Caddy dışarıda, iç ağ portu, ivme-deneme
+
+### Bellek ve işlemci: docker stats
+**Nerede:** Sunucu
+**Ne işe yarar:** Her kabın anlık işlemci yüzdesini ve bellek kullanımını, compose dosyasında verilen sınıra (LIMIT) oranla gösterir. %100 işlemci bir çekirdeğin tamamı demektir.
+**Nasıl:**
+```bash
+docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}'
+```
+**Sayılar:** ivme-deneme = 753,6 / 768 MiB (%98); nabiz-analiz = 155 / 384 MiB (%40); nabiz = 93 / 320 MiB (%29); ariza-defteri = 77 / 256 MiB (%30); emanet = 177 / 768 MiB (%23); olcum = 43 / 192 MiB (%22); pusula = 48 MiB / 1 GiB (%5); termin işlemci = %128,8 (anlık)
+**Dikkat:** Sınırına dayanan kap (ivme-deneme, %98) bellek isteyince çekirdek onu öldürür (OOM) ve kap yeniden başlar. Henüz yeniden başlama yok ama deneme kabı zaten silinecek. termin'in %128'i tek anlık ölçüm: Monte Carlo benzetimi birden çok çekirdek kullanır; sürekli yüksekse bakılır. caddy ve postgres'te sınır yok (11,68 GiB = bütün bellek); ortak hizmetler olduğu için bilerek böyle.
+**Anahtar:** docker stats, MEM %, sınır, OOM, anlık ölçüm
+
+### Yeniden başlatma politikası: docker inspect
+**Nerede:** Sunucu
+**Ne işe yarar:** Kabın kaç kez çöküp yeniden başladığını ve hangi politikayla başlatıldığını gösterir. `unless-stopped`: sunucu açılınca ya da kap çökünce yeniden başlar; elle durdurulduysa başlamaz.
+**Nasıl:**
+```bash
+docker inspect -f '{{.Name}} restart={{.RestartCount}} policy={{.HostConfig.RestartPolicy.Name}} start={{.State.StartedAt}}' $(docker ps -q)
+```
+**Sayılar:** RestartCount = 14 kabın hepsinde 0; Politika = hepsinde unless-stopped; En eski başlangıç = postgres, 28 Kasım; Bugün yenilenen = termin, pusula, destek, diyalog, caddy
+**Anahtar:** RestartCount, unless-stopped, StartedAt
+
+### Disk: docker system df, imajlar ve derleme önbelleği
+**Nerede:** Sunucu
+**Ne işe yarar:** Docker'ın diskte ne kadar yer tuttuğunu dört başlıkta gösterir. RECLAIMABLE silinebilecek kısımdır: hiçbir kabın kullanmadığı imajlar ve hiçbir derlemenin kullanmadığı önbellek.
+**Nasıl:**
+```bash
+docker system df
+docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+```
+**Sayılar:** İmajlar = 17 imaj, 6,0 GB, 1,75 GB boşaltılabilir; Derleme önbelleği = 662 kayıt, 12,0 GB, 10,4 GB boşaltılabilir; Birimler = 12 birim, 93 MB, hepsi kullanımda; Kullanılmayan imajlar = ivme 1.0.1 (1,59 GB), deploy-pusula (377 MB), deploy-destek (332 MB)
+**Dikkat:** Temizlik önerisi (yapılmadı, onayınla yapılır):
+`docker builder prune -f` derleme önbelleğini siler; bir sonraki derleme biraz yavaşlar, sonra yeniden dolar.
+`docker image prune -a` kapsız bütün imajları siler; ivme 1.0.1 ile eski deploy-pusula ve deploy-destek imajları gider. Çalışan kaplara dokunmaz.
+Birimlere (`volume prune`) dokunulmamalı: projelerin verisi oradadır.
+**Anahtar:** system df, RECLAIMABLE, builder prune, image prune -a, volume prune yapma
+
+### Ağlar, birimler ve compose projeleri
+**Nerede:** Sunucu
+**Ne işe yarar:** Ağ, hangi kapların birbirini görebileceğini belirler. Birim verinin kap silinince de kaldığı yerdir. `docker compose ls` hangi compose dosyasından hangi projenin çalıştığını gösterir.
+**Nasıl:**
+```bash
+docker network ls; docker volume ls; docker compose ls
+```
+**Ağaç:** Bizdeki yapı
+- Ağlar
+  - web: Caddy ve projeler; Caddy projelere adla ulaşır
+  - db: postgres ve onu kullanan projeler; Caddy bu ağda değil, veritabanına dışarıdan yol yok
+  - ivme-deneme_default: deneme kitinin kendi ağı, öbürlerinden ayrı
+- Birimler [12]: altyapi_caddy_data (sertifikalar), altyapi_pgdata (ortak veritabanı) ve her projenin kendi veri birimi
+- Compose projeleri [13]
+  - altyapi (caddy + postgres) ve olcum: `~/ysfdurak.com/sunucu/` altında
+  - 10 proje: her biri kendi deposunda `deploy/docker-compose.ortak.yml`
+  - ivme-deneme: `~/ivme-deneme/ivme-1.0.2-kurulum-kiti/compose.yml`
+**Dikkat:** Eski adlı iki birim (`deploy_pusula-data`, `deploy_destek-data`) hâlâ kullanımda: projeler taşınırken veri kaybolmasın diye eski birim adları korundu. Adlarını değiştirmek veri taşıma gerektirir; bırakmak daha güvenli.
+**Anahtar:** web ağı, db ağı, birim = veri, compose ls, deploy/docker-compose.ortak.yml
+
+## Bizim yaptıklarımız
+
+### 1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)
+**Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor):
+1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.
+2. `docker builder prune -f`: 10,4 GB geri gelir.
+3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.
+**Senaryo:** Disk dolmaya başladı. İlk neye bakarsın? → `docker system df`. Çoğu zaman yer derleme önbelleği ve eski imajlardadır; ikisi de güvenle silinir. Birimlere dokunma.
+**Anahtar:** docker system df, kurulum kiti denemesi, onaylı temizlik

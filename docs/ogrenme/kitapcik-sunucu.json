@@ -2083,6 +2083,465 @@
     {
       "id": "ks-vps-28",
       "tur": "yaz",
+      "soru": "Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Beş komut sunucunun kimliğini ve ne kadar dolu olduğunu söyler. load average son 1, 5 ve 15 dakikadaki ortalama iş kuyruğudur; çekirdek sayısının altında kalması rahat demektir. Dikkat: Bellek boşken takasın 663 MiB kullanılmış olması tek başına sorun değildir: çekirdek uzun süre dokunulmayan sayfaları takasa atar. Sorun, takas kullanımı sürekli artıyorsa ya da `vmstat 1` çıktısında si/so sütunları sürekli sıfırdan büyükse başlar.",
+      "ozet": {
+        "konu": "Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df",
+        "arka": "**Nerede:** Sunucu (ssh ysf)\n\n**Ne işe yarar:** Beş komut sunucunun kimliğini ve ne kadar dolu olduğunu söyler. load average son 1, 5 ve 15 dakikadaki ortalama iş kuyruğudur; çekirdek sayısının altında kalması rahat demektir.\n\n**Nasıl:** ```bash\nlsb_release -ds; uname -r      # işletim sistemi ve çekirdek\nuptime                         # ne zamandır açık, yük ortalaması\nnproc; free -h; df -h /        # çekirdek, bellek, disk\n```\n\n**Dikkat:** Bellek boşken takasın 663 MiB kullanılmış olması tek başına sorun değildir: çekirdek uzun süre dokunulmayan sayfaları takasa atar. Sorun, takas kullanımı sürekli artıyorsa ya da `vmstat 1` çıktısında si/so sütunları sürekli sıfırdan büyükse başlar.",
+        "nerede": "Sunucu (ssh ysf)",
+        "ne": "Beş komut sunucunun kimliğini ve ne kadar dolu olduğunu söyler. load average son 1, 5 ve 15 dakikadaki ortalama iş kuyruğudur; çekirdek sayısının altında kalması rahat demektir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nlsb_release -ds; uname -r      # işletim sistemi ve çekirdek\nuptime                         # ne zamandır açık, yük ortalaması\nnproc; free -h; df -h /        # çekirdek, bellek, disk\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bellek boşken takasın 663 MiB kullanılmış olması tek başına sorun değildir: çekirdek uzun süre dokunulmayan sayfaları takasa atar. Sorun, takas kullanımı sürekli artıyorsa ya da `vmstat 1` çıktısında si/so sütunları sürekli sıfırdan büyükse başlar.",
+        "sayilar": [
+          [
+            "Sistem",
+            "Ubuntu 26.04.1 LTS, çekirdek 7.0.0-44"
+          ],
+          [
+            "Açık kalma",
+            "8 gün 22 saat"
+          ],
+          [
+            "Yük",
+            "1,40 / 0,86 / 0,94 (6 çekirdekte rahat)"
+          ],
+          [
+            "Bellek",
+            "11 GiB, 2,4 kullanılan, 9,2 kullanılabilir"
+          ],
+          [
+            "Takas",
+            "2 GiB, 663 MiB kullanılmış"
+          ],
+          [
+            "Disk",
+            "193 GB, %12 dolu (171 GB boş)"
+          ]
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "lsb_release",
+        "uptime",
+        "load average",
+        "free -h",
+        "df -h",
+        "takas"
+      ],
+      "ipuclari": [
+        "Sunucu (ssh ysf)",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Beş komut sunucunun kimliğini ve ne…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-28n",
+      "tur": "yaz",
+      "soru": "Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nlsb_release -ds; uname -r      # işletim sistemi ve çekirdek\nuptime                         # ne zamandır açık, yük ortalaması\nnproc; free -h; df -h /        # çekirdek, bellek, disk\n```",
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "lsb_release",
+        "uptime",
+        "load average",
+        "free -h",
+        "df -h",
+        "takas"
+      ],
+      "ipuclari": [
+        "Sunucu (ssh ysf)",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Beş komut sunucunun kimliğini ve ne…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-29",
+      "tur": "yaz",
+      "soru": "Servisler: systemctl is-active / is-enabled: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`is-active` servisin şu an çalışıp çalışmadığını, `is-enabled` açılışta kendiliğinden başlayıp başlamayacağını söyler.",
+      "ozet": {
+        "konu": "Servisler: systemctl is-active / is-enabled",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** `is-active` servisin şu an çalışıp çalışmadığını, `is-enabled` açılışta kendiliğinden başlayıp başlamayacağını söyler.\n\n**Nasıl:** ```bash\nfor s in ssh docker unattended-upgrades fail2ban cron; do\n  echo \"$s $(systemctl is-active $s) $(systemctl is-enabled $s)\"; done\n```",
+        "nerede": "Sunucu",
+        "ne": "`is-active` servisin şu an çalışıp çalışmadığını, `is-enabled` açılışta kendiliğinden başlayıp başlamayacağını söyler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nfor s in ssh docker unattended-upgrades fail2ban cron; do\n  echo \"$s $(systemctl is-active $s) $(systemctl is-enabled $s)\"; done\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Bizdeki servisler",
+          "alt": [
+            {
+              "ad": "ssh [active, disabled]: \"disabled\" endişe verici görünür ama değil. Ubuntu 24.04'ten beri ssh soket etkinleştirmesiyle çalışır: `ssh.socket` 22. portu dinler, bağlantı gelince servisi başlatır",
+              "alt": []
+            },
+            {
+              "ad": "docker [active, enabled]",
+              "alt": []
+            },
+            {
+              "ad": "unattended-upgrades [active, enabled]: güvenlik güncellemeleri kendiliğinden kurulur (`APT::Periodic::Unattended-Upgrade \"1\"`)",
+              "alt": []
+            },
+            {
+              "ad": "fail2ban [active, enabled]: tekrarlanan hatalı girişleri yasaklar",
+              "alt": []
+            },
+            {
+              "ad": "cron [active, enabled]",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "is-active",
+        "is-enabled",
+        "ssh.socket",
+        "unattended-upgrades",
+        "fail2ban"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "`is-active` servisin şu an çalışıp…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Servisler: systemctl is-active / is-enabled"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-29n",
+      "tur": "yaz",
+      "soru": "Servisler: systemctl is-active / is-enabled: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nfor s in ssh docker unattended-upgrades fail2ban cron; do\n  echo \"$s $(systemctl is-active $s) $(systemctl is-enabled $s)\"; done\n```",
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "is-active",
+        "is-enabled",
+        "ssh.socket",
+        "unattended-upgrades",
+        "fail2ban"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "`is-active` servisin şu an çalışıp…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Servisler: systemctl is-active / is-enabled"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-30",
+      "tur": "yaz",
+      "soru": "Güncellemeler ve yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir. Dikkat: unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+      "ozet": {
+        "konu": "Güncellemeler ve yeniden başlatma",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.\n\n**Nasıl:** ```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```\n\n**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+        "nerede": "Sunucu",
+        "ne": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+        "sayilar": [
+          [
+            "Bekleyen paket",
+            "24"
+          ],
+          [
+            "Yeniden başlatma",
+            "gerekmiyor"
+          ]
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "apt list --upgradable",
+        "reboot-required",
+        "güvenlik dışı paketler"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Bekleyen paket sayısını ve çekirdek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Güncellemeler ve yeniden başlatma"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-30n",
+      "tur": "yaz",
+      "soru": "Güncellemeler ve yeniden başlatma: adım adım nasıl yaparsın?",
+      "cevap": "```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```",
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "apt list --upgradable",
+        "reboot-required",
+        "güvenlik dışı paketler"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Bekleyen paket sayısını ve çekirdek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Güncellemeler ve yeniden başlatma"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-31",
+      "tur": "yaz",
+      "soru": "Yedek ve zamanlanmış işler: cron: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kullanıcının kendi crontab'ı ile sistemin `/etc/cron.d/` dosyaları ayrı yerlerdedir. Bizim yedek işi sistem tarafında, root'a ait. Dikkat: \"Son yedek\" satırı boş geldi: yedek dosyalarının durduğu yer yusuf kullanıcısıyla okunamadı. Yedeğin gerçekten çalıştığını görmek için `sudo ls -lt <yedek klasörü> | head` bakılmalı.",
+      "ozet": {
+        "konu": "Yedek ve zamanlanmış işler: cron",
+        "arka": "**Nerede:** `/etc/cron.d/` · `/usr/local/bin/ysf-yedek`\n\n**Ne işe yarar:** Kullanıcının kendi crontab'ı ile sistemin `/etc/cron.d/` dosyaları ayrı yerlerdedir. Bizim yedek işi sistem tarafında, root'a ait.\n\n**Nasıl:** ```bash\ncrontab -l                      # bizde: no crontab for yusuf\nls /etc/cron.d                  # e2scrub_all, staticroute, ysf-yedek\ncat /etc/cron.d/ysf-yedek       # ne zaman çalıştığı\nls -l /usr/local/bin/ysf-yedek  # betik: root'a ait, 2905 bayt, 23 Kasım\n```\n\n**Dikkat:** \"Son yedek\" satırı boş geldi: yedek dosyalarının durduğu yer yusuf kullanıcısıyla okunamadı. Yedeğin gerçekten çalıştığını görmek için `sudo ls -lt <yedek klasörü> | head` bakılmalı.",
+        "nerede": "`/etc/cron.d/` · `/usr/local/bin/ysf-yedek`",
+        "ne": "Kullanıcının kendi crontab'ı ile sistemin `/etc/cron.d/` dosyaları ayrı yerlerdedir. Bizim yedek işi sistem tarafında, root'a ait.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ncrontab -l                      # bizde: no crontab for yusuf\nls /etc/cron.d                  # e2scrub_all, staticroute, ysf-yedek\ncat /etc/cron.d/ysf-yedek       # ne zaman çalıştığı\nls -l /usr/local/bin/ysf-yedek  # betik: root'a ait, 2905 bayt, 23 Kasım\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"Son yedek\" satırı boş geldi: yedek dosyalarının durduğu yer yusuf kullanıcısıyla okunamadı. Yedeğin gerçekten çalıştığını görmek için `sudo ls -lt <yedek klasörü> | head` bakılmalı."
+      },
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "crontab -l",
+        "/etc/cron.d",
+        "ysf-yedek",
+        "root betiği"
+      ],
+      "ipuclari": [
+        "`/etc/cron.d/` · `/usr/local/bin/ysf-yedek`",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Kullanıcının kendi crontab'ı ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Yedek ve zamanlanmış işler: cron"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-31n",
+      "tur": "yaz",
+      "soru": "Yedek ve zamanlanmış işler: cron: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ncrontab -l                      # bizde: no crontab for yusuf\nls /etc/cron.d                  # e2scrub_all, staticroute, ysf-yedek\ncat /etc/cron.d/ysf-yedek       # ne zaman çalıştığı\nls -l /usr/local/bin/ysf-yedek  # betik: root'a ait, 2905 bayt, 23 Kasım\n```",
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "crontab -l",
+        "/etc/cron.d",
+        "ysf-yedek",
+        "root betiği"
+      ],
+      "ipuclari": [
+        "`/etc/cron.d/` · `/usr/local/bin/ysf-yedek`",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Kullanıcının kendi crontab'ı ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Yedek ve zamanlanmış işler: cron"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-32",
+      "tur": "yaz",
+      "soru": "Kullanıcı ve yetki: id: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`id` kullanıcının hangi gruplarda olduğunu gösterir; grup yetkiyi belirler. Dikkat: `last` komutu kurulu değil (Ubuntu 26.04'te ayrı pakette). Son girişleri görmek için `journalctl -u ssh --since \"-7d\" | grep Accepted` (sudo gerekebilir).",
+      "ozet": {
+        "konu": "Kullanıcı ve yetki: id",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** `id` kullanıcının hangi gruplarda olduğunu gösterir; grup yetkiyi belirler.\n\n**Dikkat:** `last` komutu kurulu değil (Ubuntu 26.04'te ayrı pakette). Son girişleri görmek için `journalctl -u ssh --since \"-7d\" | grep Accepted` (sudo gerekebilir).",
+        "nerede": "Sunucu",
+        "ne": "`id` kullanıcının hangi gruplarda olduğunu gösterir; grup yetkiyi belirler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "`last` komutu kurulu değil (Ubuntu 26.04'te ayrı pakette). Son girişleri görmek için `journalctl -u ssh --since \"-7d\" | grep Accepted` (sudo gerekebilir).",
+        "agac": {
+          "ad": "yusuf (uid 1001)",
+          "alt": [
+            {
+              "ad": "sudo [üye]: parolayla yönetici komutu çalıştırabilir",
+              "alt": []
+            },
+            {
+              "ad": "docker [üye]: `docker` komutunu sudo olmadan çalıştırır. Docker grubu fiilen root yetkisi demektir; bu grupta yalnız güvendiğin hesap olmalı",
+              "alt": []
+            },
+            {
+              "ad": "users",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "id",
+        "sudo grubu",
+        "docker grubu = root",
+        "last yok"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "`id` kullanıcının hangi gruplarda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kullanıcı ve yetki: id"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-33",
+      "tur": "yaz",
+      "soru": "sudo ile bakılması gerekenler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı. Dikkat: Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim.",
+      "ozet": {
+        "konu": "sudo ile bakılması gerekenler",
+        "arka": "**Nerede:** Sunucu (etkileşimli ssh, parolayı sen yazarsın)\n\n**Ne işe yarar:** Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı.\n\n**Nasıl:** ```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```\n\n**Dikkat:** Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim.",
+        "nerede": "Sunucu (etkileşimli ssh, parolayı sen yazarsın)",
+        "ne": "Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim."
+      },
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "ufw status",
+        "sshd -T",
+        "DOCKER-USER",
+        "ss -tlnp"
+      ],
+      "ipuclari": [
+        "Sunucu (etkileşimli ssh, parolayı sen yazarsın)",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Üç önemli ayar yalnız sudo ile okunur.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### sudo ile bakılması gerekenler"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-33n",
+      "tur": "yaz",
+      "soru": "sudo ile bakılması gerekenler: adım adım nasıl yaparsın?",
+      "cevap": "```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```",
+      "unite": "vps",
+      "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "ufw status",
+        "sshd -T",
+        "DOCKER-USER",
+        "ss -tlnp"
+      ],
+      "ipuclari": [
+        "Sunucu (etkileşimli ssh, parolayı sen yazarsın)",
+        "Linux sunucu (VPS) › Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
+        "Üç önemli ayar yalnız sudo ile okunur.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### sudo ile bakılması gerekenler"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-34",
+      "tur": "yaz",
       "soru": "1. Sunucuyu seçmek ve ölçerek karar vermek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu Contabo Cloud VPS 6 (6 vCPU, 12 GB RAM, 200 GB SSD, Ubuntu). Büyütme ya da uzun sözleşme önerilmeden önce ölçüldü: `free -h`, `docker stats`, `top`, `uptime` çıktıları RAM'in yaklaşık %15'inin, diskin %8'inin, işlemcinin %1'inin kullanıldığını gösterdi; büyütmeye gerek olmadığına karar verildi. Contabo desteğine sorularak 12 ayın peşin yenilenmesiyle (108 €) fiyatın Aralık 2027'ye kadar sabitlenebildiği, ileride bir üst pakete IP ve veri kaybı olmadan geçilebildiği öğrenildi. Yeni sunucuya taşınmak yılda yaklaşık 16 € kazandıracaktı; taşıma riskine değmedi.",
       "ozet": {
@@ -2140,7 +2599,7 @@
       ]
     },
     {
-      "id": "ks-vps-29",
+      "id": "ks-vps-35",
       "tur": "yaz",
       "soru": "2. Kurulum betikleri sırayla: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucuda elle ayar yapılmadı; her adım depoda bir betik oldu, böylece sunucu bozulursa aynı sırayla yeniden kurulur. Senin projelerinde: Bütün betikler `ysfdurak.com` deposunun `sunucu/` klasöründe, sunucuda `~/ysfdurak.com` olarak klonlu.",
@@ -2190,7 +2649,7 @@
       ]
     },
     {
-      "id": "ks-vps-30",
+      "id": "ks-vps-36",
       "tur": "yaz",
       "soru": "3. Zombi süreç sorunu ve init: true: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Destek Merkezi kabında ölmüş ama kaydı silinmemiş (zombi) süreçler birikiyordu. Kök neden: kabın içinde 1 numaralı süreç uygulamanın kendisiydi ve çocuk süreçlerin kaydını toplamıyordu. Önce Destek'te elle, sonra 11 projenin `compose` dosyasına `init: true` eklenerek kalıcı düzeltildi: Docker küçük bir başlatıcı (tini) koyar, o toplar. Güvenlik tarama aracına da bu satırı arayan bir kural eklendi.",
@@ -2232,7 +2691,7 @@
       ]
     },
     {
-      "id": "ks-vps-30n",
+      "id": "ks-vps-36n",
       "tur": "yaz",
       "soru": "3. Zombi süreç sorunu ve init: true: adım adım nasıl yaparsın?",
       "cevap": "```bash\nps -eo stat,pid,ppid,comm | awk '$1 ~ /^Z/'   # zombi süreçleri listele\n```",
@@ -2257,7 +2716,7 @@
       ]
     },
     {
-      "id": "ks-vps-31",
+      "id": "ks-vps-37",
       "tur": "yaz",
       "soru": "4. Çekirdek güncellemesi sonrası yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Güvenlik güncellemesi yeni çekirdek getirince `/var/run/reboot-required` dosyası oluştu ve sunucu yeniden başlatıldı. Kaplar `restart: unless-stopped` olduğu için 13 kabın hepsi kendiliğinden geri geldi. Bağlanırken `ssh vps` \"bulunamadı\" dedi, çünkü o ad `~/.ssh/config`'te tanımlı değildi; Contabo'nun verdiği sunucu adıyla bağlanıldı ve kısayol eklendi. `<IP>` yer tutucusunu işaretleriyle yazmak bash'te \"syntax error near unexpected token newline\" hatası verdi. Dikkat: Belgelerdeki `<...>` bir yer tutucudur; içine gerçek değer işaretler olmadan yazılır.",
@@ -2299,7 +2758,7 @@
       ]
     },
     {
-      "id": "ks-vps-31n",
+      "id": "ks-vps-37n",
       "tur": "yaz",
       "soru": "4. Çekirdek güncellemesi sonrası yeniden başlatma: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncat /var/run/reboot-required 2>/dev/null || echo \"yeniden başlatma gerekmiyor\"\nsudo reboot\ndocker ps --format 'table {{.Names}}\\t{{.Status}}' | sort   # geri geldi mi\n```",
@@ -2324,7 +2783,7 @@
       ]
     },
     {
-      "id": "ks-vps-32",
+      "id": "ks-vps-38",
       "tur": "yaz",
       "soru": "5. Yük testinde bulunan iki darboğaz: ne işe yarar, ne zaman kullanılır?",
       "cevap": "300 sanal kullanıcılı k6 testinde Caddy işlemcisi %80-98'e çıktı. Neden: Pusula'nın 828 KB'lık tek dosyalık arayüzü her istekte yeniden sıkıştırılıyordu. Pusula açılışta sayfayı bir kez br ve gzip ile sıkıştırıp ETag eklemeye başladı (sayfa yaklaşık 257 KB'a indi). İkinci bulgu: Arıza Defteri'nin dakikalık hız sınırı, Nabız ve Nabız Analiz'in iç ağdan gelen isteklerini de kesiyordu; iç ağ istekleri sınırdan muaf tutuldu.",
@@ -2379,7 +2838,7 @@
       ]
     },
     {
-      "id": "ks-vps-33",
+      "id": "ks-vps-39",
       "tur": "yaz",
       "soru": "6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "1000 kullanıcılık denemede binlerce \"istek zaman aşımı\" görüldü. Sunucu ve Caddy kayıtlarında bunların hiçbirinin karşılığı yoktu; Caddy'de yalnız birkaç zararsız MCP bağlantı kaydı vardı. Sonuç: tek bir ev bilgisayarı ve ev bağlantısı aynı anda bu kadar bağlantı açamıyordu; darboğaz test eden taraftaydı. Büyük testler artık gece GitHub Actions'tan (`ortak-yuk-testi.yml`) çalışıyor.",
@@ -2420,7 +2879,7 @@
       ]
     },
     {
-      "id": "ks-vps-33s",
+      "id": "ks-vps-39s",
       "tur": "senaryo",
       "soru": "Yük testi hata gösteriyor ama sunucu kayıtları temiz. Ne düşünürsün?",
       "cevap": "Hatalar sunucuya hiç ulaşmamış olabilir: test eden makinenin bağlantı sınırı, ev ağı ya da istemci zaman aşımı. Sunucu kayıtlarıyla karşılaştırmadan sunucuyu suçlama.",
@@ -2444,7 +2903,7 @@
       ]
     },
     {
-      "id": "ks-vps-34",
+      "id": "ks-vps-40",
       "tur": "yaz",
       "soru": "7. Geçmiş verisi 360 günden 1095 güne: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.",
@@ -2482,6 +2941,67 @@
         {
           "dosya": "docs/ogrenme/kitapcik/vps.md",
           "alinti": "### 7. Geçmiş verisi 360 günden 1095 güne"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-41",
+      "tur": "yaz",
+      "soru": "8. Salt okuma turu ve bulgular (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.",
+      "ozet": {
+        "konu": "8. Salt okuma turu ve bulgular (7 Aralık 2026)",
+        "arka": "**Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.",
+        "nerede": "",
+        "ne": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Kap",
+            "14, hepsi sağlıklı"
+          ],
+          [
+            "Yeniden başlama",
+            "0"
+          ],
+          [
+            "Boşaltılabilir",
+            "10,4 GB önbellek + 1,7 GB imaj"
+          ],
+          [
+            "Bekleyen güncelleme",
+            "24"
+          ]
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Bizim yaptıklarımız: sunucunun hikâyesi",
+      "anahtar": [
+        "salt okuma",
+        "öneri listesi",
+        "ivme-deneme",
+        "builder prune",
+        "sudo okumaları"
+      ],
+      "ipuclari": [
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Linux sunucu (VPS) › Bizim yaptıklarımız: sunucunun hikâyesi",
+        "Sunucu, PowerShell'den çalışan salt…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### 8. Salt okuma turu ve bulgular (7 Aralık 2026)"
         }
       ]
     },
@@ -3604,6 +4124,546 @@
         {
           "dosya": "docs/ogrenme/kitapcik/docker.md",
           "alinti": "### Docker mu, doğrudan kurulum mu?"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-17",
+      "tur": "yaz",
+      "soru": "Kaplar: docker ps: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışan kapları, imajlarını, durumlarını ve yayınlanan portlarını listeler. \"(healthy)\" kabın kendi sağlık denetiminin geçtiğini gösterir. Dikkat: Projelerin dışarıya port açmaması doğru tasarım: dış dünya yalnız Caddy'yi görür. ivme-deneme bu kuralın dışında kalan tek kap. `docker port ivme-deneme-ivme-1` ile hangi adrese bağlı olduğuna bakılmalı: 127.0.0.1 ise yalnız sunucunun içinden erişilir, 0.0.0.0 ise dışarı açıktır.",
+      "ozet": {
+        "konu": "Kaplar: docker ps",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Çalışan kapları, imajlarını, durumlarını ve yayınlanan portlarını listeler. \"(healthy)\" kabın kendi sağlık denetiminin geçtiğini gösterir.\n\n**Nasıl:** ```bash\ndocker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'\n```\n\n**Dikkat:** Projelerin dışarıya port açmaması doğru tasarım: dış dünya yalnız Caddy'yi görür. ivme-deneme bu kuralın dışında kalan tek kap. `docker port ivme-deneme-ivme-1` ile hangi adrese bağlı olduğuna bakılmalı: 127.0.0.1 ise yalnız sunucunun içinden erişilir, 0.0.0.0 ise dışarı açıktır.",
+        "nerede": "Sunucu",
+        "ne": "Çalışan kapları, imajlarını, durumlarını ve yayınlanan portlarını listeler. \"(healthy)\" kabın kendi sağlık denetiminin geçtiğini gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ndocker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Projelerin dışarıya port açmaması doğru tasarım: dış dünya yalnız Caddy'yi görür. ivme-deneme bu kuralın dışında kalan tek kap. `docker port ivme-deneme-ivme-1` ile hangi adrese bağlı olduğuna bakılmalı: 127.0.0.1 ise yalnız sunucunun içinden erişilir, 0.0.0.0 ise dışarı açıktır.",
+        "agac": {
+          "ad": "Bizdeki 14 kap",
+          "alt": [
+            {
+              "ad": "Projeler [termin, pusula, destek, diyalog, olcum, emanet, zimmet, kalkan, nabiz, nabiz-analiz, ariza-defteri]: hepsi healthy; portları yalnız iç ağda (8080 ya da 8000/tcp), dışarıya yayın yok",
+              "alt": []
+            },
+            {
+              "ad": "caddy [altyapi-caddy]: dışarıya açık tek kap; 80 ve 443 (HTTP/3 için 443/udp da). Bütün projelere trafiği o dağıtır",
+              "alt": []
+            },
+            {
+              "ad": "postgres [postgres:18-alpine]: ortak veritabanı, healthy, yalnız iç ağda 5432",
+              "alt": []
+            },
+            {
+              "ad": "ivme-deneme-ivme-1 [ghcr.io/ysfdurak/ivme-oneri-kaizen:1.0.2]: kurulum kitinin denemesi; tek başına 18787 portunu sunucunun bir adresine yayınlıyor",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "docker ps",
+        "healthy",
+        "yalnız Caddy dışarıda",
+        "iç ağ portu",
+        "ivme-deneme"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Çalışan kapları, imajlarını,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Kaplar: docker ps"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-17n",
+      "tur": "yaz",
+      "soru": "Kaplar: docker ps: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ndocker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'\n```",
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "docker ps",
+        "healthy",
+        "yalnız Caddy dışarıda",
+        "iç ağ portu",
+        "ivme-deneme"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Çalışan kapları, imajlarını,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Kaplar: docker ps"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-18",
+      "tur": "yaz",
+      "soru": "Bellek ve işlemci: docker stats: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her kabın anlık işlemci yüzdesini ve bellek kullanımını, compose dosyasında verilen sınıra (LIMIT) oranla gösterir. %100 işlemci bir çekirdeğin tamamı demektir. Dikkat: Sınırına dayanan kap (ivme-deneme, %98) bellek isteyince çekirdek onu öldürür (OOM) ve kap yeniden başlar. Henüz yeniden başlama yok ama deneme kabı zaten silinecek. termin'in %128'i tek anlık ölçüm: Monte Carlo benzetimi birden çok çekirdek kullanır; sürekli yüksekse bakılır. caddy ve postgres'te sınır yok (11,68 GiB = bütün bellek); ortak hizmetler olduğu için bilerek böyle.",
+      "ozet": {
+        "konu": "Bellek ve işlemci: docker stats",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Her kabın anlık işlemci yüzdesini ve bellek kullanımını, compose dosyasında verilen sınıra (LIMIT) oranla gösterir. %100 işlemci bir çekirdeğin tamamı demektir.\n\n**Nasıl:** ```bash\ndocker stats --no-stream --format 'table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\\t{{.MemPerc}}'\n```\n\n**Dikkat:** Sınırına dayanan kap (ivme-deneme, %98) bellek isteyince çekirdek onu öldürür (OOM) ve kap yeniden başlar. Henüz yeniden başlama yok ama deneme kabı zaten silinecek. termin'in %128'i tek anlık ölçüm: Monte Carlo benzetimi birden çok çekirdek kullanır; sürekli yüksekse bakılır. caddy ve postgres'te sınır yok (11,68 GiB = bütün bellek); ortak hizmetler olduğu için bilerek böyle.",
+        "nerede": "Sunucu",
+        "ne": "Her kabın anlık işlemci yüzdesini ve bellek kullanımını, compose dosyasında verilen sınıra (LIMIT) oranla gösterir. %100 işlemci bir çekirdeğin tamamı demektir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ndocker stats --no-stream --format 'table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\\t{{.MemPerc}}'\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sınırına dayanan kap (ivme-deneme, %98) bellek isteyince çekirdek onu öldürür (OOM) ve kap yeniden başlar. Henüz yeniden başlama yok ama deneme kabı zaten silinecek. termin'in %128'i tek anlık ölçüm: Monte Carlo benzetimi birden çok çekirdek kullanır; sürekli yüksekse bakılır. caddy ve postgres'te sınır yok (11,68 GiB = bütün bellek); ortak hizmetler olduğu için bilerek böyle.",
+        "sayilar": [
+          [
+            "ivme-deneme",
+            "753,6 / 768 MiB (%98)"
+          ],
+          [
+            "nabiz-analiz",
+            "155 / 384 MiB (%40)"
+          ],
+          [
+            "nabiz",
+            "93 / 320 MiB (%29)"
+          ],
+          [
+            "ariza-defteri",
+            "77 / 256 MiB (%30)"
+          ],
+          [
+            "emanet",
+            "177 / 768 MiB (%23)"
+          ],
+          [
+            "olcum",
+            "43 / 192 MiB (%22)"
+          ],
+          [
+            "pusula",
+            "48 MiB / 1 GiB (%5)"
+          ],
+          [
+            "termin işlemci",
+            "%128,8 (anlık)"
+          ]
+        ]
+      },
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "docker stats",
+        "MEM %",
+        "sınır",
+        "OOM",
+        "anlık ölçüm"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Her kabın anlık işlemci yüzdesini ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Bellek ve işlemci: docker stats"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-18n",
+      "tur": "yaz",
+      "soru": "Bellek ve işlemci: docker stats: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ndocker stats --no-stream --format 'table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\\t{{.MemPerc}}'\n```",
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "docker stats",
+        "MEM %",
+        "sınır",
+        "OOM",
+        "anlık ölçüm"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Her kabın anlık işlemci yüzdesini ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Bellek ve işlemci: docker stats"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-19",
+      "tur": "yaz",
+      "soru": "Yeniden başlatma politikası: docker inspect: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kabın kaç kez çöküp yeniden başladığını ve hangi politikayla başlatıldığını gösterir. `unless-stopped`: sunucu açılınca ya da kap çökünce yeniden başlar; elle durdurulduysa başlamaz.",
+      "ozet": {
+        "konu": "Yeniden başlatma politikası: docker inspect",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Kabın kaç kez çöküp yeniden başladığını ve hangi politikayla başlatıldığını gösterir. `unless-stopped`: sunucu açılınca ya da kap çökünce yeniden başlar; elle durdurulduysa başlamaz.\n\n**Nasıl:** ```bash\ndocker inspect -f '{{.Name}} restart={{.RestartCount}} policy={{.HostConfig.RestartPolicy.Name}} start={{.State.StartedAt}}' $(docker ps -q)\n```",
+        "nerede": "Sunucu",
+        "ne": "Kabın kaç kez çöküp yeniden başladığını ve hangi politikayla başlatıldığını gösterir. `unless-stopped`: sunucu açılınca ya da kap çökünce yeniden başlar; elle durdurulduysa başlamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ndocker inspect -f '{{.Name}} restart={{.RestartCount}} policy={{.HostConfig.RestartPolicy.Name}} start={{.State.StartedAt}}' $(docker ps -q)\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "RestartCount",
+            "14 kabın hepsinde 0"
+          ],
+          [
+            "Politika",
+            "hepsinde unless-stopped"
+          ],
+          [
+            "En eski başlangıç",
+            "postgres, 28 Kasım"
+          ],
+          [
+            "Bugün yenilenen",
+            "termin, pusula, destek, diyalog, caddy"
+          ]
+        ]
+      },
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "RestartCount",
+        "unless-stopped",
+        "StartedAt"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Kabın kaç kez çöküp yeniden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Yeniden başlatma politikası: docker inspect"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-19n",
+      "tur": "yaz",
+      "soru": "Yeniden başlatma politikası: docker inspect: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ndocker inspect -f '{{.Name}} restart={{.RestartCount}} policy={{.HostConfig.RestartPolicy.Name}} start={{.State.StartedAt}}' $(docker ps -q)\n```",
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "RestartCount",
+        "unless-stopped",
+        "StartedAt"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Kabın kaç kez çöküp yeniden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Yeniden başlatma politikası: docker inspect"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-20",
+      "tur": "yaz",
+      "soru": "Disk: docker system df, imajlar ve derleme önbelleği: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Docker'ın diskte ne kadar yer tuttuğunu dört başlıkta gösterir. RECLAIMABLE silinebilecek kısımdır: hiçbir kabın kullanmadığı imajlar ve hiçbir derlemenin kullanmadığı önbellek. Dikkat: Temizlik önerisi (yapılmadı, onayınla yapılır): `docker builder prune -f` derleme önbelleğini siler; bir sonraki derleme biraz yavaşlar, sonra yeniden dolar. `docker image prune -a` kapsız bütün imajları siler; ivme 1.0.1 ile eski deploy-pusula ve deploy-destek imajları gider. Çalışan kaplara dokunmaz. Birimlere (`volume prune`) dokunulmamalı: projelerin verisi oradadır.",
+      "ozet": {
+        "konu": "Disk: docker system df, imajlar ve derleme önbelleği",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Docker'ın diskte ne kadar yer tuttuğunu dört başlıkta gösterir. RECLAIMABLE silinebilecek kısımdır: hiçbir kabın kullanmadığı imajlar ve hiçbir derlemenin kullanmadığı önbellek.\n\n**Nasıl:** ```bash\ndocker system df\ndocker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'\n```\n\n**Dikkat:** Temizlik önerisi (yapılmadı, onayınla yapılır):\n`docker builder prune -f` derleme önbelleğini siler; bir sonraki derleme biraz yavaşlar, sonra yeniden dolar.\n`docker image prune -a` kapsız bütün imajları siler; ivme 1.0.1 ile eski deploy-pusula ve deploy-destek imajları gider. Çalışan kaplara dokunmaz.\nBirimlere (`volume prune`) dokunulmamalı: projelerin verisi oradadır.",
+        "nerede": "Sunucu",
+        "ne": "Docker'ın diskte ne kadar yer tuttuğunu dört başlıkta gösterir. RECLAIMABLE silinebilecek kısımdır: hiçbir kabın kullanmadığı imajlar ve hiçbir derlemenin kullanmadığı önbellek.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ndocker system df\ndocker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Temizlik önerisi (yapılmadı, onayınla yapılır):\n`docker builder prune -f` derleme önbelleğini siler; bir sonraki derleme biraz yavaşlar, sonra yeniden dolar.\n`docker image prune -a` kapsız bütün imajları siler; ivme 1.0.1 ile eski deploy-pusula ve deploy-destek imajları gider. Çalışan kaplara dokunmaz.\nBirimlere (`volume prune`) dokunulmamalı: projelerin verisi oradadır.",
+        "sayilar": [
+          [
+            "İmajlar",
+            "17 imaj, 6,0 GB, 1,75 GB boşaltılabilir"
+          ],
+          [
+            "Derleme önbelleği",
+            "662 kayıt, 12,0 GB, 10,4 GB boşaltılabilir"
+          ],
+          [
+            "Birimler",
+            "12 birim, 93 MB, hepsi kullanımda"
+          ],
+          [
+            "Kullanılmayan imajlar",
+            "ivme 1.0.1 (1,59 GB), deploy-pusula (377 MB), deploy-destek (332 MB)"
+          ]
+        ]
+      },
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "system df",
+        "RECLAIMABLE",
+        "builder prune",
+        "image prune -a",
+        "volume prune yapma"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Docker'ın diskte ne kadar yer…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Disk: docker system df, imajlar ve derleme önbelleği"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-20n",
+      "tur": "yaz",
+      "soru": "Disk: docker system df, imajlar ve derleme önbelleği: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ndocker system df\ndocker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'\n```",
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "system df",
+        "RECLAIMABLE",
+        "builder prune",
+        "image prune -a",
+        "volume prune yapma"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Docker'ın diskte ne kadar yer…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Disk: docker system df, imajlar ve derleme önbelleği"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-21",
+      "tur": "yaz",
+      "soru": "Ağlar, birimler ve compose projeleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ağ, hangi kapların birbirini görebileceğini belirler. Birim verinin kap silinince de kaldığı yerdir. `docker compose ls` hangi compose dosyasından hangi projenin çalıştığını gösterir. Dikkat: Eski adlı iki birim (`deploy_pusula-data`, `deploy_destek-data`) hâlâ kullanımda: projeler taşınırken veri kaybolmasın diye eski birim adları korundu. Adlarını değiştirmek veri taşıma gerektirir; bırakmak daha güvenli.",
+      "ozet": {
+        "konu": "Ağlar, birimler ve compose projeleri",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Ağ, hangi kapların birbirini görebileceğini belirler. Birim verinin kap silinince de kaldığı yerdir. `docker compose ls` hangi compose dosyasından hangi projenin çalıştığını gösterir.\n\n**Nasıl:** ```bash\ndocker network ls; docker volume ls; docker compose ls\n```\n\n**Dikkat:** Eski adlı iki birim (`deploy_pusula-data`, `deploy_destek-data`) hâlâ kullanımda: projeler taşınırken veri kaybolmasın diye eski birim adları korundu. Adlarını değiştirmek veri taşıma gerektirir; bırakmak daha güvenli.",
+        "nerede": "Sunucu",
+        "ne": "Ağ, hangi kapların birbirini görebileceğini belirler. Birim verinin kap silinince de kaldığı yerdir. `docker compose ls` hangi compose dosyasından hangi projenin çalıştığını gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\ndocker network ls; docker volume ls; docker compose ls\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Eski adlı iki birim (`deploy_pusula-data`, `deploy_destek-data`) hâlâ kullanımda: projeler taşınırken veri kaybolmasın diye eski birim adları korundu. Adlarını değiştirmek veri taşıma gerektirir; bırakmak daha güvenli.",
+        "agac": {
+          "ad": "Bizdeki yapı",
+          "alt": [
+            {
+              "ad": "Ağlar",
+              "alt": [
+                {
+                  "ad": "web: Caddy ve projeler; Caddy projelere adla ulaşır",
+                  "alt": []
+                },
+                {
+                  "ad": "db: postgres ve onu kullanan projeler; Caddy bu ağda değil, veritabanına dışarıdan yol yok",
+                  "alt": []
+                },
+                {
+                  "ad": "ivme-deneme_default: deneme kitinin kendi ağı, öbürlerinden ayrı",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Birimler [12]: altyapi_caddy_data (sertifikalar), altyapi_pgdata (ortak veritabanı) ve her projenin kendi veri birimi",
+              "alt": []
+            },
+            {
+              "ad": "Compose projeleri [13]",
+              "alt": [
+                {
+                  "ad": "altyapi (caddy + postgres) ve olcum: `~/ysfdurak.com/sunucu/` altında",
+                  "alt": []
+                },
+                {
+                  "ad": "10 proje: her biri kendi deposunda `deploy/docker-compose.ortak.yml`",
+                  "alt": []
+                },
+                {
+                  "ad": "ivme-deneme: `~/ivme-deneme/ivme-1.0.2-kurulum-kiti/compose.yml`",
+                  "alt": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "web ağı",
+        "db ağı",
+        "birim = veri",
+        "compose ls",
+        "deploy/docker-compose.ortak.yml"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Ağ, hangi kapların birbirini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Ağlar, birimler ve compose projeleri"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-21n",
+      "tur": "yaz",
+      "soru": "Ağlar, birimler ve compose projeleri: adım adım nasıl yaparsın?",
+      "cevap": "```bash\ndocker network ls; docker volume ls; docker compose ls\n```",
+      "unite": "docker",
+      "bolum": "Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+      "anahtar": [
+        "web ağı",
+        "db ağı",
+        "birim = veri",
+        "compose ls",
+        "deploy/docker-compose.ortak.yml"
+      ],
+      "ipuclari": [
+        "Sunucu",
+        "Docker › Komut komut: sunucudaki Docker'ın gerçek durumu (Aralık 2026)",
+        "Ağ, hangi kapların birbirini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### Ağlar, birimler ve compose projeleri"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-22",
+      "tur": "yaz",
+      "soru": "1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor): 1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir. 2. `docker builder prune -f`: 10,4 GB geri gelir. 3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.",
+      "ozet": {
+        "konu": "1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)",
+        "arka": "**Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor):\n1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.\n2. `docker builder prune -f`: 10,4 GB geri gelir.\n3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.",
+        "nerede": "",
+        "ne": "Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor):\n1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.\n2. `docker builder prune -f`: 10,4 GB geri gelir.\n3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "docker",
+      "bolum": "Bizim yaptıklarımız",
+      "anahtar": [
+        "docker system df",
+        "kurulum kiti denemesi",
+        "onaylı temizlik"
+      ],
+      "ipuclari": [
+        "Docker › Bizim yaptıklarımız",
+        "Docker › Bizim yaptıklarımız",
+        "Docker'ın bütün durumu tek betikle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### 1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "ks-docker-22s",
+      "tur": "senaryo",
+      "soru": "Disk dolmaya başladı. İlk neye bakarsın?",
+      "cevap": "`docker system df`. Çoğu zaman yer derleme önbelleği ve eski imajlardadır; ikisi de güvenle silinir. Birimlere dokunma.",
+      "unite": "docker",
+      "bolum": "Bizim yaptıklarımız",
+      "anahtar": [
+        "docker system df",
+        "kurulum kiti denemesi",
+        "onaylı temizlik"
+      ],
+      "ipuclari": [
+        "Docker › Bizim yaptıklarımız",
+        "Docker › Bizim yaptıklarımız",
+        "Docker'ın bütün durumu tek betikle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/docker.md",
+          "alinti": "### 1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)"
         }
       ]
     },
