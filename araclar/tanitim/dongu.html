@@ -4,7 +4,12 @@
 .s img{position:absolute;left:0;top:0;transform-origin:0 0}
 </style></head><body>
 <script>
-const cfg=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+// Yapılandırma adresin # kısmından gelir (uret.py). Yalnız aynı kökenden görsel kabul edilir, sayılar sayıya çevrilir:
+// adres elle değiştirilse bile başka siteden içerik yüklenemez (CodeQL js/xss, js/client-side-unvalidated-url-redirection).
+const ayniKok=s=>{try{const u=new URL(String(s),location.href);return u.origin===location.origin?u.pathname+u.search:null}catch(e){return null}};
+const sayi=v=>Number.isFinite(+v)?+v:0;
+let ham=[];try{ham=JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+const cfg=(Array.isArray(ham)?ham:[]).slice(0,3).map(c=>({src:ayniKok(c&&c.src),w:sayi(c.w),x0:sayi(c.x0),y0:sayi(c.y0),x1:sayi(c.x1),y1:sayi(c.y1),s0:sayi(c.s0)||1,s1:sayi(c.s1)||1})).filter(c=>c.src);
 const sh=cfg.map(c=>{const d=document.createElement('div');d.className='s';const i=document.createElement('img');i.src=c.src;d.appendChild(i);document.body.appendChild(d);return {d,i,c}});
 const io=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 const W=[[0,3.6],[3.3,6.9],[6.6,10.3]];

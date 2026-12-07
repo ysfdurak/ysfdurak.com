@@ -16,7 +16,8 @@ async function git(url, secenek = {}) {
   for (const c of r.headers.getSetCookie()) { const [kv] = c.split(';'); const i = kv.indexOf('='); cerez.set(kv.slice(0, i), kv.slice(i + 1)); }
   return r;
 }
-const cozHtml = (s) => s.replace(/&amp;/g, '&').replace(/&#x3d;|&#61;/gi, '=');
+// Önce sayısal varlıklar, en son &amp; çözülür; tersi "&amp;#61;" gibi metni iki kez çözer (CodeQL js/double-escaping).
+const cozHtml = (s) => s.replace(/&#x3d;|&#61;/gi, '=').replace(/&amp;/g, '&');
 
 try {
   const o = oidcOlustur({ issuer, istemci: 'kalkan', sir: 'cok-gizli-istemci-sirri-0123456789', donusUrl, kapsam: 'openid email profile' });

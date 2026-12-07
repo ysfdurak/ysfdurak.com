@@ -781,3 +781,13 @@ Altıncı bulgu, yani yedek e-posta eklemek, Yusuf'a kaldı, çünkü doğrulama
 **Akış:** Sayfayı oku → bulguları listele → onay → panelden uygula (API yazmaya izin vermediği için) → değeri API'den ya da sayfayı yenileyip tekrar oku → bir sonraki PR'da iş akışlarının hâlâ çalıştığını gör
 **Dikkat:** Bu dört ayar yalnız ysfdurak.com deposuna uygulandı. Öbür depolarda Private vulnerability reporting, Malware alerts ve CodeQL ayrı ayrı açılmalı. Hesap düzeyinde Settings → Code security → Configurations bölümünde bir güvenlik yapılandırması oluşturulup bütün depolara bir kerede de uygulanabilir.
 **Anahtar:** Private vulnerability reporting, Malware alerts, CodeQL default, Actions izni daraltma, OAuth temizliği
+
+### 8. CodeQL'in ilk taraması: 4 uyarı (7 Aralık 2026)
+**Nerede:** ysfdurak.com deposu → Security → Code scanning
+**Ne işe yarar:** CodeQL açıldıktan sonraki ilk taramada dört uyarı çıktı. Her biri "gerçek mi, nerede çalışıyor" sorusuyla tek tek incelendi.
+**Ağaç:** Uyarılar ve karar
+- #3 Client-side cross-site scripting ve #2 Client-side URL redirect (`araclar/tanitim/dongu.html`): tanıtım döngüsünü çizen sayfa, ayarlarını adresin `#` kısmından okuyor ve görsel adresini kontrolsüz kullanıyordu. Sayfa sitede yayımlanmıyor, yalnız video üretilirken yerelde açılıyor. Yine de düzeltildi: artık yalnız aynı kökenden görsel kabul ediliyor, sayılar sayıya çevriliyor, bozuk ayar sayfayı çökertmiyor. Üç durumla denendi: doğru ayar, dış adres ya da `javascript:` içeren ayar, bozuk metin
+- #4 Double escaping (`sablonlar/kurum-paketi/test/gercek-idp/keycloak.mjs`): HTML çözümü yanlış sıradaydı (önce `&amp;`), bu yüzden "&amp;#61;" iki kez çözülüyordu. Sıra düzeltildi: önce sayısal varlıklar, en son `&amp;`
+- #1 Incomplete URL substring sanitization (`araclar/guvenlik/tara.py`): yanlış alarm. Satır bir adresi doğrulamıyor, bir dosyanın içinde "olcum.ysfdurak.com" yazısı geçiyor mu diye bakıyor. Gerekçesi yazılarak "False positive" diye kapatıldı
+**Dikkat:** Uyarıyı kapatmadan önce kodun nerede çalıştığına bak: siteye çıkan sayfa mı, yerel araç mı, test mi? Yerel araçtaki açık bugün zararsız olsa da kod kopyalanıp başka bir yerde kullanılabilir. Düzeltmesi kolaysa düzelt.
+**Anahtar:** CodeQL ilk tarama, js/xss, client-side redirect, double escaping, false positive, gerekçeli kapatma
