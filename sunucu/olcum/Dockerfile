@@ -8,5 +8,5 @@ COPY public ./public
 COPY projeler.json surumler.json ./
 USER node
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:8080/saglik || exit 1
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:8080/healthz || exit 1
 CMD ["node", "src/sunucu.js"]

@@ -127,7 +127,8 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
       ? { 'Access-Control-Allow-Origin': koken, Vary: 'Origin', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' }
       : {};
     try {
-      if (yol === '/saglik') return yanit(res, 200, { ok: true });
+      // /healthz bütün projelerdeki ortak adres; /saglik eski adres, geri uyum için kalıyor.
+      if (yol === '/healthz' || yol === '/saglik') return yanit(res, 200, { ok: true });
 
       if (yol === '/olcum.js' && req.method === 'GET') {
         istemciKodu ??= await readFile(new URL('../public/olcum.js', import.meta.url), 'utf8');
