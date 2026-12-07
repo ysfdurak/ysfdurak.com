@@ -8492,6 +8492,77 @@
       ]
     },
     {
+      "id": "kg-powershell-windows-38",
+      "tur": "yaz",
+      "soru": "5. Otopano'nun Excel'de ilk gerçek denemesi (Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Otopano eklentisi (`Otopano.bas` → `Otopano_Kur`) Windows Excel'de örnek satış dosyasıyla (yildiz_satis_2025_2026.xlsx) uçtan uca denendi. Çalışanlar: \"Otomatik tasarla\" Türkçe özet sayfasını kurdu (toplam 307.253, önceki yıla göre +%20,1); \"Tüm grafikler\" 1014 grafiklik listeyi üretti; PDF dışa aktarımı Belgeler\\Otopano-kontrol klasörüne kaydetti. Dört bulgu çıktı; kaynak kod bu oturumda olmadığı için düzeltilmedi, depo açılınca ilk iş bunlar: 1. Bölge adının yazım farkları (\"İç Anadolu\", \"Ic Anadolu\", \"iç anadolu\", sonda boşluklu) ayrı bölge sayılıyor; ne birleştiriliyor ne uyarılıyor. Eşleşme hatası aracındaki \"boşluk ve Türkçe karakter\" denetimi gruplamaya da uygulanmalı. 2. TR/EN düğmesi yalnız Özet grubunun etiketlerini çeviriyor; diğer şerit grupları Türkçe kalıyor. 3. Korumalı bir özet sayfasında \"Otomatik tasarla\" Excel'in ham İngilizce hata penceresini gösteriyor; anlaşılır Türkçe uyarı gerekli. 4. \"Tüm grafikler\" yaklaşık 45 saniye Excel'i donduruyor ve ilerleme göstermiyor; durum çubuğunda sayaç ya da parça parça üretim gerekli. Senin projelerinde: Düzeltmek için `ysfdurak/otopano` deposunun açılması gerekiyor: https://github.com/new",
+      "ozet": {
+        "konu": "5. Otopano'nun Excel'de ilk gerçek denemesi (Aralık 2026)",
+        "arka": "**Ne işe yarar:** Otopano eklentisi (`Otopano.bas` → `Otopano_Kur`) Windows Excel'de örnek satış dosyasıyla (yildiz_satis_2025_2026.xlsx) uçtan uca denendi. Çalışanlar: \"Otomatik tasarla\" Türkçe özet sayfasını kurdu (toplam 307.253, önceki yıla göre +%20,1); \"Tüm grafikler\" 1014 grafiklik listeyi üretti; PDF dışa aktarımı Belgeler\\Otopano-kontrol klasörüne kaydetti. Dört bulgu çıktı; kaynak kod bu oturumda olmadığı için düzeltilmedi, depo açılınca ilk iş bunlar:\n1. Bölge adının yazım farkları (\"İç Anadolu\", \"Ic Anadolu\", \"iç anadolu\", sonda boşluklu) ayrı bölge sayılıyor; ne birleştiriliyor ne uyarılıyor. Eşleşme hatası aracındaki \"boşluk ve Türkçe karakter\" denetimi gruplamaya da uygulanmalı.\n2. TR/EN düğmesi yalnız Özet grubunun etiketlerini çeviriyor; diğer şerit grupları Türkçe kalıyor.\n3. Korumalı bir özet sayfasında \"Otomatik tasarla\" Excel'in ham İngilizce hata penceresini gösteriyor; anlaşılır Türkçe uyarı gerekli.\n4. \"Tüm grafikler\" yaklaşık 45 saniye Excel'i donduruyor ve ilerleme göstermiyor; durum çubuğunda sayaç ya da parça parça üretim gerekli.\n\n**Senin projelerinde:** Düzeltmek için `ysfdurak/otopano` deposunun açılması gerekiyor: https://github.com/new",
+        "nerede": "",
+        "ne": "Otopano eklentisi (`Otopano.bas` → `Otopano_Kur`) Windows Excel'de örnek satış dosyasıyla (yildiz_satis_2025_2026.xlsx) uçtan uca denendi. Çalışanlar: \"Otomatik tasarla\" Türkçe özet sayfasını kurdu (toplam 307.253, önceki yıla göre +%20,1); \"Tüm grafikler\" 1014 grafiklik listeyi üretti; PDF dışa aktarımı Belgeler\\Otopano-kontrol klasörüne kaydetti. Dört bulgu çıktı; kaynak kod bu oturumda olmadığı için düzeltilmedi, depo açılınca ilk iş bunlar:\n1. Bölge adının yazım farkları (\"İç Anadolu\", \"Ic Anadolu\", \"iç anadolu\", sonda boşluklu) ayrı bölge sayılıyor; ne birleştiriliyor ne uyarılıyor. Eşleşme hatası aracındaki \"boşluk ve Türkçe karakter\" denetimi gruplamaya da uygulanmalı.\n2. TR/EN düğmesi yalnız Özet grubunun etiketlerini çeviriyor; diğer şerit grupları Türkçe kalıyor.\n3. Korumalı bir özet sayfasında \"Otomatik tasarla\" Excel'in ham İngilizce hata penceresini gösteriyor; anlaşılır Türkçe uyarı gerekli.\n4. \"Tüm grafikler\" yaklaşık 45 saniye Excel'i donduruyor ve ilerleme göstermiyor; durum çubuğunda sayaç ya da parça parça üretim gerekli.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Düzeltmek için `ysfdurak/otopano` deposunun açılması gerekiyor: https://github.com/new",
+        "dikkat": ""
+      },
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "Otopano",
+        "gerçek Excel denemesi",
+        "yazım farkı",
+        "TR/EN şerit",
+        "korumalı sayfa",
+        "ilerleme göstergesi"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Otopano eklentisi (`Otopano.bas` →…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 5. Otopano'nun Excel'de ilk gerçek denemesi (Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-38s",
+      "tur": "senaryo",
+      "soru": "Eklenti senin bilgisayarında testlerden geçti ama gerçek Excel'de takıldı. Neden?",
+      "cevap": "Testler kurgulanmış veriyle çalışır; gerçek dosyada aynı değerin farklı yazımları, korumalı sayfalar ve büyük hacim olur. Bu yüzden her eklentiyi en az bir kez gerçek bir dosyayla ve gerçek Excel'de dene.",
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        "Otopano",
+        "gerçek Excel denemesi",
+        "yazım farkı",
+        "TR/EN şerit",
+        "korumalı sayfa",
+        "ilerleme göstergesi"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Otopano eklentisi (`Otopano.bas` →…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 5. Otopano'nun Excel'de ilk gerçek denemesi (Aralık 2026)"
+        }
+      ]
+    },
+    {
       "id": "kg-powerbi-01",
       "tur": "yaz",
       "soru": "Dört katman: veri al, modelle, hesapla, göster: ne işe yarar, ne zaman kullanılır?",

@@ -403,7 +403,7 @@ apt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket say�
 sudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)
 ```
 **Sayılar:** Bekleyen paket = 24; Yeniden başlatma = gerekmiyor
-**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. /boot'ta üç çekirdek duruyor (38, 44, 48); eskisi ileride `sudo apt autoremove` ile kalkar. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
+**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. Ardından `sudo apt autoremove` en eski çekirdeği (7.0.0-38) ve artık gerekmeyen 12 paketi kaldırdı; /boot'ta çalışan 48 ve yedek 44 kaldı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
 **Anahtar:** apt list --upgradable, reboot-required, güvenlik dışı paketler
 
 ### Yedek ve zamanlanmış işler: cron
@@ -443,7 +443,7 @@ sudo ss -tlnp                                 # hangi süreç hangi portu dinliy
 **Ağaç:** Bizde okunan (7 Aralık 2026, adım 5)
 - ufw [active; gelen: deny, giden: allow]: yalnız 22, 80 ve 443 açık (IPv4 ve IPv6)
 - sshd: port 22, permitrootlogin no, passwordauthentication no, kbdinteractiveauthentication no, pubkeyauthentication yes, maxauthtries 3, allowusers yusuf
-- x11forwarding [yes]: sunucuda grafik arayüz yok, kullanılmıyor; `no` yapmak küçük bir sıkılaştırma (öneri)
+- x11forwarding [okunduğunda yes; 7 Aralık'ta no]: sunucuda grafik arayüz yok. `/etc/ssh/sshd_config.d/90-x11-kapali.conf` dosyasına `X11Forwarding no` yazıldı, `sshd -t` denetiminden geçince `systemctl reload ssh` ile yüklendi; geçersiz olsaydı betik dosyayı silip geri alacaktı. Öbür ayarlar değişmedi, yeni bağlantı denendi
 - fail2ban [1 hapis: sshd]: o an 0 yasaklı; toplam 7331 hatalı deneme, 509 yasak. Sunucuya sürekli parola denemesi geliyor ve fail2ban bunları kesiyor
 - DOCKER-USER [CF-KAYNAK zincirine gidiyor]: Docker'ın açtığı 80 ve 443'e yalnız Cloudflare adreslerinden gelen istek geçer; sunucunun adresini bilen biri Cloudflare'i atlayıp doğrudan bağlanamaz
 - Dinleyen portlar: 22 sshd, 80 ve 443 docker-proxy (Caddy), 53 yalnız sunucunun kendi DNS çözücüsü

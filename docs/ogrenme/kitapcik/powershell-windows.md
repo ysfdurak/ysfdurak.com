@@ -364,3 +364,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0bilgi.ps1"
 ```
 **Senaryo:** Uzaktaki birinden bilgisayar bilgisi istiyorsun ama o kişi komut yazmak istemiyor. Ne yaparsın? → Salt okuyan bir `.ps1` yaz, yanına onu Bypass ile açan bir `.cmd` koy, çıktıyı maskeleyerek dosyaya yazdır. Kişi yalnız çift tıklar; sen dosyayı okursun.
 **Anahtar:** .cmd + .ps1, salt okuma, maskeleme, BatchMode düştü, etkileşimli ssh
+
+### 5. Otopano'nun Excel'de ilk gerçek denemesi (Aralık 2026)
+**Ne işe yarar:** Otopano eklentisi (`Otopano.bas` → `Otopano_Kur`) Windows Excel'de örnek satış dosyasıyla (yildiz_satis_2025_2026.xlsx) uçtan uca denendi. Çalışanlar: "Otomatik tasarla" Türkçe özet sayfasını kurdu (toplam 307.253, önceki yıla göre +%20,1); "Tüm grafikler" 1014 grafiklik listeyi üretti; PDF dışa aktarımı Belgeler\Otopano-kontrol klasörüne kaydetti. Dört bulgu çıktı; kaynak kod bu oturumda olmadığı için düzeltilmedi, depo açılınca ilk iş bunlar:
+1. Bölge adının yazım farkları ("İç Anadolu", "Ic Anadolu", "iç anadolu", sonda boşluklu) ayrı bölge sayılıyor; ne birleştiriliyor ne uyarılıyor. Eşleşme hatası aracındaki "boşluk ve Türkçe karakter" denetimi gruplamaya da uygulanmalı.
+2. TR/EN düğmesi yalnız Özet grubunun etiketlerini çeviriyor; diğer şerit grupları Türkçe kalıyor.
+3. Korumalı bir özet sayfasında "Otomatik tasarla" Excel'in ham İngilizce hata penceresini gösteriyor; anlaşılır Türkçe uyarı gerekli.
+4. "Tüm grafikler" yaklaşık 45 saniye Excel'i donduruyor ve ilerleme göstermiyor; durum çubuğunda sayaç ya da parça parça üretim gerekli.
+**Senaryo:** Eklenti senin bilgisayarında testlerden geçti ama gerçek Excel'de takıldı. Neden? → Testler kurgulanmış veriyle çalışır; gerçek dosyada aynı değerin farklı yazımları, korumalı sayfalar ve büyük hacim olur. Bu yüzden her eklentiyi en az bir kez gerçek bir dosyayla ve gerçek Excel'de dene.
+**Senin projelerinde:** Düzeltmek için `ysfdurak/otopano` deposunun açılması gerekiyor: https://github.com/new
+**Anahtar:** Otopano, gerçek Excel denemesi, yazım farkı, TR/EN şerit, korumalı sayfa, ilerleme göstergesi
+
