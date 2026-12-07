@@ -249,8 +249,10 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Kullanıcının bilgisayarında yapılan İngilizce denemesi (7 Aralık 2026).
 **Düzeltme:** `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler.
 **Kural:** Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.
-**Koruma:** `calistir.bat` sürüm denetimi.
-**Anahtar:** önkoşul denetimi, gerçek bilgisayar, açık hata mesajı
+**Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32).
+**Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. "Python var mı" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene.
+**Koruma:** `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.
+**Anahtar:** önkoşul denetimi, gerçek bilgisayar, açık hata mesajı, dersi bütün projelere yay
 
 ### Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu
 **Nerede:** ShiftFlow · `web/e2e_test.py`
