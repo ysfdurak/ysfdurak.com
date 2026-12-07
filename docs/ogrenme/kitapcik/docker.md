@@ -263,10 +263,11 @@ docker network ls; docker volume ls; docker compose ls
 
 ## Bizim yaptıklarımız
 
-### 1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)
-**Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor):
+### 1. Salt okuma turu ve onaylı temizlik (7 Aralık 2026)
+**Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler kullanıcının onayıyla aynı gün sırayla yapıldı:
 1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.
-2. `docker builder prune -f`: 10,4 GB geri gelir.
-3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.
+2. `docker builder prune -f`: 10,39 GB geri geldi (önbellek 12,0 → 1,6 GB).
+3. `docker image prune -a`: 4 imaj silindi (İvme 1.0.1 ve 1.0.2, deploy-pusula, deploy-destek), 3,2 GB. Deneme kalkınca 1.0.2 de kullanılmaz olduğu için beklenenden fazla çıktı.
+Sonuç: 13 kap sağlıklı, disk 23 GB → 9,9 GB.
 **Senaryo:** Disk dolmaya başladı. İlk neye bakarsın? → `docker system df`. Çoğu zaman yer derleme önbelleği ve eski imajlardadır; ikisi de güvenle silinir. Birimlere dokunma.
 **Anahtar:** docker system df, kurulum kiti denemesi, onaylı temizlik

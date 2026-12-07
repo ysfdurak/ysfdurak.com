@@ -150,6 +150,14 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** İki sistemin varsayılan saat dilimi farklı.
 **Anahtar:** UTC, yerel saat, yorum satırı
 
+### compose down hiçbir şey yapmadan bitti
+**Nerede:** Sunucu · ivme-deneme kaldırma (7 Aralık 2026)
+**Ne oldu:** `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı.
+**Kök neden:** Compose proje adını klasör adından türetir ("ivme-1.0.2-kurulum-kiti"). Kap "ivme-deneme" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı.
+**Düzeltme:** `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı.
+**Kural:** compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra "gerçekten gitti mi" sayımı yap; hata vermemek işin yapıldığını göstermez.
+**Anahtar:** compose proje adı, -p, docker compose ls, sonrası sayım
+
 ## Bağımlılık ve CI
 
 ### Dependabot güvenlik güncellemeleri günlerce düştü
