@@ -21,6 +21,19 @@ const uygulamaAdresleri = PROJECTS.map((p) => p.url)
 export default defineConfig({
   site: 'https://ysfdurak.com',
   trailingSlash: 'always',
+  // Satır içi betikler için özet (hash): her sayfanın <head>'ine, o sayfadaki betiklerin özetini taşıyan bir CSP meta etiketi eklenir.
+  // _headers'taki CSP ile birlikte uygulanır; script-src'de özet olduğu için 'unsafe-inline' artık etkisizdir.
+  security: {
+    csp: {
+      // Base.astro'daki iki is:inline betiğin özetleri (Astro is:inline betikleri kendisi özetlemez).
+      // Betiklerden birinin tek karakteri değişirse özet değişir: scripts/csp-kontrolu.mjs derlemeden sonra bunu yakalar.
+      scriptDirective: {
+        resources: ["'self'", 'https://olcum.ysfdurak.com'],
+        hashes: ['sha256-aj2/ph3TINtbU/+6sfMVGOFwJ1kvBd94X/cmEcFVpFM=', 'sha256-1ykPkMkrfpRfP+Zc6Z/XQfjYbqPuEyF95fwS7bHhA+E='],
+      },
+      styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
+    },
+  },
   i18n: {
     locales: ['tr', 'en'],
     defaultLocale: 'tr',
