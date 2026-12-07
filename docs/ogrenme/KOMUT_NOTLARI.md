@@ -25,3 +25,25 @@ Sunucu belgelerinde hem `ssh yusuf@SUNUCU_IP` hem `ssh ysf` geçer. İkincisi bi
 ## Neden önce indirip bakıyoruz: curl ile bash arasında less
 
 Kurulum betikleri `curl -fsSL <adres> | bash` biçiminde doğrudan çalıştırılabilirdi. Bunun yerine önce dosyaya indirilir (`-o`), `less` ile içine bakılır, sonra `bash` ile çalıştırılır. Nedeni: internetten gelen bir betiği görmeden yönetici yetkisiyle çalıştırmak, o adreste ne varsa onu çalıştırmak demektir. `-f` sunucu hata verirse boş dosya yerine hata döndürür, `-sS` ilerleme çubuğunu gizleyip hatayı gösterir, `-L` yönlendirmeyi izler.
+
+## Sağlık adresleri (7 Aralık 2026)
+
+Sunucu güncellemesinden sonra "uygulama ayakta mı" kontrolü. Adresler koddan alındı (`server/app.js`, `src/data/projects.ts` → `health`); yeni proje eklenince bu tablo da güncellenir. Kullanıcıya komut verirken adres önce kodda aranır (hata defteri: "Kontrol komutunda yanlış adres verildi").
+
+| Proje | Komut | Beklenen |
+|---|---|---|
+| Pusula | `curl -s https://pusula.ysfdurak.com/healthz` | `{"ok":true}` |
+| Emanet | `curl -s https://emanet.ysfdurak.com/healthz` | 200 |
+| Arıza Defteri | `curl -s https://ariza.ysfdurak.com/healthz` | 200 |
+| Nabız | `curl -s https://nabiz.ysfdurak.com/healthz` | 200 |
+| Termin Olasılığı | `curl -s https://termin.ysfdurak.com/healthz` | 200 |
+| Ölçüm servisi | `/saglik` (yalnız ölçüm servisinde; projelerde değil) | `{"ok":true}` |
+
+**401 hata değildir:** MCP adresleri (`/mcp`) anahtarsız isteğe 401 ve `WWW-Authenticate` başlığı döner; Claude bağlanırken bu cevapla giriş akışını başlatır. Ana sayfa (`/`) 200 dönmeli.
+
+Pusula'nın yeni sürümünün sunucuda olup olmadığı:
+
+```bash
+git -C ~/pusula-is-takip log -1 --oneline
+```
+

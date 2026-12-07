@@ -595,7 +595,7 @@ export const PROJECTS: Project[] = [
     },
     shots: [
       { src: '/img/pusula/ekip-panosu.webp', srcEn: '/img/pusula/ekip-panosu-en.webp', w: 1440, h: 900, alt: { tr: 'Pusula ekip panosu: açık, geciken, bugün teslim ve tamamlanan işler', en: 'Pusula team board: open, overdue, due today and completed tasks' } },
-      { src: '/img/pusula/claude-panom.webp', w: 1392, h: 1100, alt: { tr: "Claude sohbetinin içinde açılan Pusula panosu: Başla, Tamamla ve Ayrıntı düğmeleri", en: 'Pusula board opened inside a Claude chat, with Start, Complete and Details buttons' } },
+      { src: '/img/pusula/claude-panom.webp', srcEn: '/img/pusula/claude-panom-en.webp', w: 1392, h: 1100, alt: { tr: "Claude sohbetinin içinde açılan Pusula panosu: Başla, Tamamla ve Ayrıntı düğmeleri", en: 'Pusula board opened inside a Claude chat, with Start, Complete and Details buttons' } },
       { src: '/img/pusula/benim-panom.webp', srcEn: '/img/pusula/benim-panom-en.webp', w: 1440, h: 900, alt: { tr: 'Benim panom: kişinin bugünkü gündemi ve hızlı iş ekleme', en: 'My board: personal agenda for today and quick task entry' } },
     ],
     demo: {
@@ -1443,16 +1443,16 @@ export const PROJECTS: Project[] = [
     download: 'https://github.com/ysfdurak/ShiftFlow/releases/latest',
     demo: {
       tr: 'Kurulum ve hesap gerekmez. “Örnek akışı kur” sentetik vardiya verisi ve personel listesiyle hazır bir akış kurar: adımları tek tek önizleyin, farklı yazılmış değerleri düzeltin, “Yeni günün verisiyle çalıştır” ile aynı adımları ertesi günün verisinde deneyin ve sonucu biçimli Excel olarak indirin. Kendi CSV ya da Excel dosyanızı da yükleyebilirsiniz; hesaplama tarayıcınızda (Python, Pyodide) yapılır, dosya hiçbir sunucuya gitmez. Açık Excel’den okuma, Outlook taslağı, zamanlama ve arşiv yalnız Windows sürümünde.',
-      en: 'No install or account needed; the demo opens in English. “Set up the sample flow” sets up a ready flow with synthetic shift data and a staff list: preview each step, fix values spelled differently, re-run the same steps on the next day’s data and download the result as a formatted Excel file. You can also load your own CSV or Excel file; everything runs in your browser (Python via Pyodide) and the file never leaves it. Reading from open Excel workbooks, Outlook drafts, scheduling and the archive are Windows-only. Sample data, column names and Excel function names stay in Turkish, as in the WMS reports the app reads.',
+      en: 'No install or account needed; the demo opens in English. “Set up the sample flow” sets up a ready flow with synthetic shift data and a staff list: preview each step, fix values spelled differently, re-run the same steps on the next day’s data and download the result as a formatted Excel file. You can also load your own CSV or Excel file; everything runs in your browser (Python via Pyodide) and the file never leaves it. Reading from open Excel workbooks, Outlook drafts, scheduling and the archive are Windows-only. The Windows app switches to English under View → English interface, and formulas accept English Excel function names (IF, ROUND, VLOOKUP). Sample data and column names stay in Turkish, as in the WMS reports the app reads.',
     },
     repo: GH + 'ShiftFlow',
     og: '/img/shiftflow/og.jpg',
     langParam: true, // tarayıcı demosu ?lang=tr|en okur (web/i18n.js)
     tech: ['Python', 'PySide6 (Qt)', 'pandas', 'openpyxl', 'Pyodide (WebAssembly)', 'PyInstaller', 'GitHub Actions (Windows)'],
     shots: [
-      { src: '/img/shiftflow/is-akisi.webp', w: 1366, h: 768, alt: { tr: 'ShiftFlow iş akışı: solda veri kümeleri ve sırayla uygulanan işlem adımları, sağda seçili adımın sonucu', en: 'ShiftFlow workflow: datasets and ordered steps on the left, the result of the selected step on the right' } },
-      { src: '/img/shiftflow/excel-formulleri.webp', w: 980, h: 420, alt: { tr: 'Excel’den taşıma: raporun yanındaki formüllü sütunlar okunup ShiftFlow formülüne çevrilir ve Excel’in değerleriyle karşılaştırılır', en: 'Moving from Excel: formula columns next to the report are read, converted to ShiftFlow formulas and compared with Excel’s own values' } },
-      { src: '/img/shiftflow/gosterge-paneli.webp', w: 1100, h: 700, alt: { tr: 'Gösterge paneli: iş akışıyla kaydedilen ve her açılışta güncel sonuçtan hesaplanan kutucuklar', en: 'Dashboard: tiles saved with the workflow and recalculated from the latest result each time' } },
+      { src: '/img/shiftflow/is-akisi.webp', srcEn: '/img/shiftflow/is-akisi-en.webp', w: 1366, h: 768, alt: { tr: 'ShiftFlow iş akışı: solda veri kümeleri ve sırayla uygulanan işlem adımları, sağda seçili adımın sonucu', en: 'ShiftFlow workflow: datasets and ordered steps on the left, the result of the selected step on the right' } },
+      { src: '/img/shiftflow/excel-formulleri.webp', srcEn: '/img/shiftflow/excel-formulleri-en.webp', w: 980, h: 420, alt: { tr: 'Excel’den taşıma: raporun yanındaki formüllü sütunlar okunup ShiftFlow formülüne çevrilir ve Excel’in değerleriyle karşılaştırılır', en: 'Moving from Excel: formula columns next to the report are read, converted to ShiftFlow formulas and compared with Excel’s own values' } },
+      { src: '/img/shiftflow/gosterge-paneli.webp', srcEn: '/img/shiftflow/gosterge-paneli-en.webp', w: 1100, h: 700, alt: { tr: 'Gösterge paneli: iş akışıyla kaydedilen ve her açılışta güncel sonuçtan hesaplanan kutucuklar', en: 'Dashboard: tiles saved with the workflow and recalculated from the latest result each time' } },
     ],
     video: {
       src: '/video/shiftflow-tanitim-tr.mp4',
@@ -1463,16 +1463,18 @@ export const PROJECTS: Project[] = [
       h: 1920,
       caption: {
         tr: '27 saniyede ShiftFlow: rapor adımlarını bir kez kurmak, aynı değerin farklı yazılışlarını yakalayıp düzeltmek ve yeni günün verisiyle aynı akışı tek tıkla yeniden çalıştırmak. Görüntüler tarayıcı demosunun örnek verisinden.',
-        en: 'ShiftFlow in 27 seconds (Turkish interface, English captions): defining report steps once, catching different spellings of the same value and re-running the same flow on the next day’s data in one click. Footage from the browser demo’s sample data.',
+        en: 'ShiftFlow in 27 seconds, with the English interface: the workflow steps, formula columns moved from Excel and the dashboard. Footage from the app with its sample data.',
       },
       loop: {
         src: '/video/shiftflow-dongu-tr.mp4',
         poster: '/video/shiftflow-dongu-tr.webp',
+        srcEn: '/video/shiftflow-loop-en.mp4',
+        posterEn: '/video/shiftflow-loop-en.webp',
         w: 1280,
         h: 720,
         alt: {
           tr: 'ShiftFlow kısa döngü: yazım uyarısı, düzeltilmiş pivot ve yeni günün verisiyle çalışan adımlar',
-          en: 'ShiftFlow short loop: the spelling warning, the fixed pivot and the steps re-run on the next day’s data',
+          en: 'ShiftFlow short loop in English: workflow steps, formula columns from Excel and the dashboard',
         },
       },
     },
@@ -1512,12 +1514,12 @@ export const PROJECTS: Project[] = [
     isaret: 'Bütçe Sapması',
     repo: GH + 'butce-sapmasi-rapor-otomasyonu',
     og: '/img/butce-sapmasi/og.jpg',
-    langParam: true, // demo ve masaüstü ?lang=tr|en okur (python/web/i18n.js); Excel raporları Türkçe
+    langParam: true, // demo ve masaüstü ?lang=tr|en okur (python/web/i18n.js); Excel raporu da İngilizce seçilebilir
     tech: ['Python', 'Pyodide (tarayıcıda Python)', 'openpyxl', 'Excel VBA', 'Power Query'],
     shots: [
-      { src: '/img/butce-sapmasi/genel-durum.webp', w: 1440, h: 1000, alt: { tr: 'Bütçe Sapması genel durum: en büyük üç bütçe aşımı, bütçe ve gerçekleşen tutarlar, sapma oranı', en: 'Budget variance overview: the three largest overruns, budget and actual totals, variance rate' } },
-      { src: '/img/butce-sapmasi/sapma-oncelikleri.webp', w: 1440, h: 1000, alt: { tr: 'Sapma öncelikleri: brüt bütçe aşımı, aşan bölüm sayısı ve en büyük 10 aşım grafiği', en: 'Variance priorities: gross overrun, number of departments over budget and the 10 largest overruns' } },
-      { src: '/img/butce-sapmasi/bolum-analizi.webp', w: 1440, h: 1000, alt: { tr: 'Bölüm analizi: bölüm ve müdürlük bazında gerçekleşen, bütçe ve sapma', en: 'Department analysis: actual, budget and variance by department and directorate' } },
+      { src: '/img/butce-sapmasi/genel-durum.webp', srcEn: '/img/butce-sapmasi/genel-durum-en.webp', w: 1440, h: 1000, alt: { tr: 'Bütçe Sapması genel durum: en büyük üç bütçe aşımı, bütçe ve gerçekleşen tutarlar, sapma oranı', en: 'Budget variance overview: the three largest overruns, budget and actual totals, variance rate' } },
+      { src: '/img/butce-sapmasi/sapma-oncelikleri.webp', srcEn: '/img/butce-sapmasi/sapma-oncelikleri-en.webp', w: 1440, h: 1000, alt: { tr: 'Sapma öncelikleri: brüt bütçe aşımı, aşan bölüm sayısı ve en büyük 10 aşım grafiği', en: 'Variance priorities: gross overrun, number of departments over budget and the 10 largest overruns' } },
+      { src: '/img/butce-sapmasi/bolum-analizi.webp', srcEn: '/img/butce-sapmasi/bolum-analizi-en.webp', w: 1440, h: 1000, alt: { tr: 'Bölüm analizi: bölüm ve müdürlük bazında gerçekleşen, bütçe ve sapma', en: 'Department analysis: actual, budget and variance by department and directorate' } },
     ],
     video: {
       src: '/video/butce-tanitim-tr.mp4',
@@ -1528,16 +1530,18 @@ export const PROJECTS: Project[] = [
       h: 1920,
       caption: {
         tr: '27 saniyede Bütçe Sapması: bütçe, gerçekleşen ve geçen yıl karşılaştırması, öne çıkan aşımlar, bir kalemin hacim ve birim maliyet etkisiyle kaynağı, dip toplam ve revizyon kontrolleri. Görüntüler sentetik örnek veriden.',
-        en: 'Bütçe Sapması in 27 seconds (Turkish interface, English captions): budget vs actual vs last year, the largest overruns, one line traced to its volume and unit-cost effect and its source, plus total and revision checks. Footage from synthetic sample data.',
+        en: 'Bütçe Sapması in 27 seconds, with the English interface: the overview with the largest overruns, variance priorities and the department analysis. Footage from synthetic sample data.',
       },
       loop: {
         src: '/video/butce-dongu-tr.mp4',
         poster: '/video/butce-dongu-tr.webp',
+        srcEn: '/video/butce-loop-en.mp4',
+        posterEn: '/video/butce-loop-en.webp',
         w: 1280,
         h: 720,
         alt: {
           tr: 'Bütçe Sapması kısa döngü: genel durum, kalem ayrıntısı ve sapma öncelikleri',
-          en: 'Bütçe Sapması short loop: overview, line detail and variance priorities',
+          en: 'Bütçe Sapması short loop in English: overview, variance priorities and department analysis',
         },
       },
     },

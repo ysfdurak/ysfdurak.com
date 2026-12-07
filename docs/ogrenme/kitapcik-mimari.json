@@ -39,6 +39,11 @@
       "id": "yapay-zeka",
       "ad": "Yapay zekâ",
       "giris": "Projelerinde yapay zekâ üç farklı biçimde var: kodu yazan yardımcı (Claude), uygulamanın içinde çağrılan dil modeli (Diyalog), uygulamayı yapay zekâya açan kapı (MCP). Bir de \"yapay zekâ kullanmamak\" bilinçli bir karar olarak var: kural tabanlı ya da klasik makine öğrenmesi. Bu el kitabı nasıl çalıştığını ve ne zaman hangisinin seçileceğini anlatır."
+    },
+    {
+      "id": "ceviri",
+      "ad": "Çok dilli arayüz",
+      "giris": "Bir uygulamayı ikinci bir dilde sunmanın yolları: kod içinde çeviri anahtarları, ekrana çıkarken sözlükle çevirme, kalıplar (sayı, tarih, ad), sağdan sola diller, çevirinin test edilmesi. Kural: kullanıcının verisi (sütun adları, bölüm adları, girdiği metin) çevrilmez; yalnız uygulamanın kendi yazıları çevrilir. İkincisi: \"çevrildi\" demek için ekranı o dilde gerçekten açıp gezmek gerekir; tarama araçları yanılabilir."
     }
   ],
   "sorular": [
@@ -6276,6 +6281,821 @@
         {
           "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
           "alinti": "### API anahtarı, kredi ve harcama tavanı"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-01",
+      "tur": "yaz",
+      "soru": "i18n ve l10n: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki ayrı iş. **i18n** (internationalization, uluslararasılaştırma): kodu birden çok dile hazır hâle getirmek; yazıları koddan ayırmak, sayı ve tarihi biçimlendirilebilir yapmak. **l10n** (localization, yerelleştirme): belli bir dil ve bölge için içeriği hazırlamak; çeviri, para birimi, tarih biçimi, örnek veriler.",
+      "ozet": {
+        "konu": "i18n ve l10n",
+        "arka": "**Ne işe yarar:** İki ayrı iş. **i18n** (internationalization, uluslararasılaştırma): kodu birden çok dile hazır hâle getirmek; yazıları koddan ayırmak, sayı ve tarihi biçimlendirilebilir yapmak. **l10n** (localization, yerelleştirme): belli bir dil ve bölge için içeriği hazırlamak; çeviri, para birimi, tarih biçimi, örnek veriler.",
+        "nerede": "",
+        "ne": "İki ayrı iş. **i18n** (internationalization, uluslararasılaştırma): kodu birden çok dile hazır hâle getirmek; yazıları koddan ayırmak, sayı ve tarihi biçimlendirilebilir yapmak. **l10n** (localization, yerelleştirme): belli bir dil ve bölge için içeriği hazırlamak; çeviri, para birimi, tarih biçimi, örnek veriler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "i18n",
+            "maddeler": [
+              "bir kez yapılır",
+              "kod değişir",
+              "geliştiricinin işi"
+            ]
+          },
+          {
+            "baslik": "l10n",
+            "maddeler": [
+              "her dil için yapılır",
+              "sözlük ve ayar değişir",
+              "çevirmenin işi"
+            ]
+          }
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Sıfırdan: çeviri neden zor?",
+      "anahtar": [
+        "i18n kodu hazırlar",
+        "l10n dili doldurur",
+        "harf sayısı kısaltması (i + 18 harf + n)"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "İki ayrı iş. **i18n**…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### i18n ve l10n"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-02",
+      "tur": "yaz",
+      "soru": "Metin, yerel ayar ve veri ayrımı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ekranda üç tür yazı vardır: (1) uygulamanın yazıları (düğme, menü, hata iletisi) çevrilir; (2) yerel ayara bağlı biçimler (1.234,56 ya da 1,234.56; 07.12.2026 ya da 12/07/2026) dile göre değişir; (3) kullanıcının verisi (müdürlük adı, sütun başlığı, formül) olduğu gibi kalır. Senin projelerinde: Bütçe ve ShiftFlow'un tarayıcı arayüzünde veri taşıyan öğeler `translate=\"no\"` ile işaretlendi; çeviri betiği onlara dokunmuyor. ShiftFlow masaüstünde seçim kutularının değersiz öğeleri ve tablo hücreleri sarılmadı, çünkü orada sütun adları duruyor. Dikkat: En sık hata üçüncüyü çevirmektir: \"Toplama\" bir depo bölümünün adıysa \"Picking\" yapılırsa rapor kullanıcının kendi sistemiyle eşleşmez.",
+      "ozet": {
+        "konu": "Metin, yerel ayar ve veri ayrımı",
+        "arka": "**Ne işe yarar:** Ekranda üç tür yazı vardır: (1) uygulamanın yazıları (düğme, menü, hata iletisi) çevrilir; (2) yerel ayara bağlı biçimler (1.234,56 ya da 1,234.56; 07.12.2026 ya da 12/07/2026) dile göre değişir; (3) kullanıcının verisi (müdürlük adı, sütun başlığı, formül) olduğu gibi kalır.\n\n**Senin projelerinde:** Bütçe ve ShiftFlow'un tarayıcı arayüzünde veri taşıyan öğeler `translate=\"no\"` ile işaretlendi; çeviri betiği onlara dokunmuyor. ShiftFlow masaüstünde seçim kutularının değersiz öğeleri ve tablo hücreleri sarılmadı, çünkü orada sütun adları duruyor.\n\n**Dikkat:** En sık hata üçüncüyü çevirmektir: \"Toplama\" bir depo bölümünün adıysa \"Picking\" yapılırsa rapor kullanıcının kendi sistemiyle eşleşmez.",
+        "nerede": "",
+        "ne": "Ekranda üç tür yazı vardır: (1) uygulamanın yazıları (düğme, menü, hata iletisi) çevrilir; (2) yerel ayara bağlı biçimler (1.234,56 ya da 1,234.56; 07.12.2026 ya da 12/07/2026) dile göre değişir; (3) kullanıcının verisi (müdürlük adı, sütun başlığı, formül) olduğu gibi kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Bütçe ve ShiftFlow'un tarayıcı arayüzünde veri taşıyan öğeler `translate=\"no\"` ile işaretlendi; çeviri betiği onlara dokunmuyor. ShiftFlow masaüstünde seçim kutularının değersiz öğeleri ve tablo hücreleri sarılmadı, çünkü orada sütun adları duruyor.",
+        "dikkat": "En sık hata üçüncüyü çevirmektir: \"Toplama\" bir depo bölümünün adıysa \"Picking\" yapılırsa rapor kullanıcının kendi sistemiyle eşleşmez."
+      },
+      "unite": "ceviri",
+      "bolum": "Sıfırdan: çeviri neden zor?",
+      "anahtar": [
+        "uygulama yazısı çevrilir",
+        "biçim yerel ayara uyar",
+        "veri dokunulmaz"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Ekranda üç tür yazı vardır: (1)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Metin, yerel ayar ve veri ayrımı"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-03",
+      "tur": "yaz",
+      "soru": "Anahtar mı, kaynak metin mi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`). Senin projelerinde: Hepsinde kaynak metin yolu seçildi; kod Türkçe kaldı, İngilizce ekrana çıkarken sözlükle çevriliyor. Nedeni: projeler bitmiş ve çalışıyordu; yüzlerce metni anahtara çevirmek riskli ve uzundu.",
+      "ozet": {
+        "konu": "Anahtar mı, kaynak metin mi?",
+        "arka": "**Ne işe yarar:** Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`).\n\n**Alternatifler:** gettext (.po dosyaları), i18next, Qt Linguist (.ts dosyaları), ICU MessageFormat.\n\n**Senin projelerinde:** Hepsinde kaynak metin yolu seçildi; kod Türkçe kaldı, İngilizce ekrana çıkarken sözlükle çevriliyor. Nedeni: projeler bitmiş ve çalışıyordu; yüzlerce metni anahtara çevirmek riskli ve uzundu.",
+        "nerede": "",
+        "ne": "Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "gettext (.po dosyaları), i18next, Qt Linguist (.ts dosyaları), ICU MessageFormat.",
+        "proje": "Hepsinde kaynak metin yolu seçildi; kod Türkçe kaldı, İngilizce ekrana çıkarken sözlükle çevriliyor. Nedeni: projeler bitmiş ve çalışıyordu; yüzlerce metni anahtara çevirmek riskli ve uzundu.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Anahtar (`t(\"menu.save\")`)",
+            "maddeler": [
+              "kod dilden bağımsız",
+              "yeni projede baştan",
+              "eski kodu baştan yazmak gerekir"
+            ]
+          },
+          {
+            "baslik": "Kaynak metin (gettext tarzı)",
+            "maddeler": [
+              "eski koda sonradan eklenir",
+              "metin değişince anahtar da değişir"
+            ]
+          }
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Sıfırdan: çeviri neden zor?",
+      "anahtar": [
+        "anahtar baştan",
+        "kaynak metin sonradan",
+        "metin değişince sözlük de"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çeviriyi bağlamanın iki yolu var.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Anahtar mı, kaynak metin mi?"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-03a",
+      "tur": "mulakatci",
+      "soru": "Anahtar mı, kaynak metin mi?: başka hangi yollar var, neden bu?",
+      "cevap": "gettext (.po dosyaları), i18next, Qt Linguist (.ts dosyaları), ICU MessageFormat.",
+      "unite": "ceviri",
+      "bolum": "Sıfırdan: çeviri neden zor?",
+      "anahtar": [
+        "anahtar baştan",
+        "kaynak metin sonradan",
+        "metin değişince sözlük de"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çeviriyi bağlamanın iki yolu var.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Anahtar mı, kaynak metin mi?"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-04",
+      "tur": "yaz",
+      "soru": "Sayı ve tarihin dili: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Türkçede ondalık virgül, binlik nokta; İngilizcede tersi. Tarih gün.ay.yıl ya da ay/gün/yıl. Para biriminin yeri ve boşluğu da dile göre değişir. Senin projelerinde: Bütçe'nin tarayıcı arayüzü sayıları `window.BUTCE_LOCALE`'e göre biçimliyor. Excel raporlarında sayı bir hücre biçimidir; Excel onu kullanıcının kendi ayarıyla gösterir, bu yüzden raporda sayıya dokunulmadı. Dikkat: Sayıyı metin olarak birleştirip yazma (\"1.234 TL\"); biçimi en son, ekrana çıkarken uygula.",
+      "ozet": {
+        "konu": "Sayı ve tarihin dili",
+        "arka": "**Ne işe yarar:** Türkçede ondalık virgül, binlik nokta; İngilizcede tersi. Tarih gün.ay.yıl ya da ay/gün/yıl. Para biriminin yeri ve boşluğu da dile göre değişir.\n\n**Nasıl:** ```js\nnew Intl.NumberFormat(\"tr-TR\").format(1234.5)   // \"1.234,5\"\nnew Intl.NumberFormat(\"en-US\").format(1234.5)   // \"1,234.5\"\nnew Intl.DateTimeFormat(\"en-GB\").format(new Date(2026, 11, 7)) // \"07/12/2026\"\n```\n\n**Senin projelerinde:** Bütçe'nin tarayıcı arayüzü sayıları `window.BUTCE_LOCALE`'e göre biçimliyor. Excel raporlarında sayı bir hücre biçimidir; Excel onu kullanıcının kendi ayarıyla gösterir, bu yüzden raporda sayıya dokunulmadı.\n\n**Dikkat:** Sayıyı metin olarak birleştirip yazma (\"1.234 TL\"); biçimi en son, ekrana çıkarken uygula.",
+        "nerede": "",
+        "ne": "Türkçede ondalık virgül, binlik nokta; İngilizcede tersi. Tarih gün.ay.yıl ya da ay/gün/yıl. Para biriminin yeri ve boşluğu da dile göre değişir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```js\nnew Intl.NumberFormat(\"tr-TR\").format(1234.5)   // \"1.234,5\"\nnew Intl.NumberFormat(\"en-US\").format(1234.5)   // \"1,234.5\"\nnew Intl.DateTimeFormat(\"en-GB\").format(new Date(2026, 11, 7)) // \"07/12/2026\"\n```",
+        "alternatif": "",
+        "proje": "Bütçe'nin tarayıcı arayüzü sayıları `window.BUTCE_LOCALE`'e göre biçimliyor. Excel raporlarında sayı bir hücre biçimidir; Excel onu kullanıcının kendi ayarıyla gösterir, bu yüzden raporda sayıya dokunulmadı.",
+        "dikkat": "Sayıyı metin olarak birleştirip yazma (\"1.234 TL\"); biçimi en son, ekrana çıkarken uygula."
+      },
+      "unite": "ceviri",
+      "bolum": "Sıfırdan: çeviri neden zor?",
+      "anahtar": [
+        "Intl",
+        "yerel ayar",
+        "biçim en son"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Türkçede ondalık virgül, binlik nokta;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Sayı ve tarihin dili"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-04n",
+      "tur": "yaz",
+      "soru": "Sayı ve tarihin dili: adım adım nasıl yaparsın?",
+      "cevap": "```js\nnew Intl.NumberFormat(\"tr-TR\").format(1234.5)   // \"1.234,5\"\nnew Intl.NumberFormat(\"en-US\").format(1234.5)   // \"1,234.5\"\nnew Intl.DateTimeFormat(\"en-GB\").format(new Date(2026, 11, 7)) // \"07/12/2026\"\n```",
+      "unite": "ceviri",
+      "bolum": "Sıfırdan: çeviri neden zor?",
+      "anahtar": [
+        "Intl",
+        "yerel ayar",
+        "biçim en son"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
+        "Türkçede ondalık virgül, binlik nokta;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Sayı ve tarihin dili"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-05",
+      "tur": "yaz",
+      "soru": "Tarayıcıda: MutationObserver ile canlı çeviri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder. Dikkat: Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
+      "ozet": {
+        "konu": "Tarayıcıda: MutationObserver ile canlı çeviri",
+        "arka": "**Nerede:** Bütçe ve ShiftFlow tarayıcı demoları · `web/i18n.js`, `web/i18n-en.js`\n\n**Ne işe yarar:** Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder.\n\n**Dikkat:** Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
+        "nerede": "Bütçe ve ShiftFlow tarayıcı demoları · `web/i18n.js`, `web/i18n-en.js`",
+        "ne": "Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
+        "akis": [
+          "Uygulama Türkçe metin yazar",
+          "MutationObserver değişikliği bildirir",
+          "betik metni sözlükte arar (tam eşleşme",
+          "kalıp",
+          "parçalara bölme)",
+          "bulursa yerine yazar",
+          "`translate=\"no\"` işaretli öğeyi atlar"
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Ekranda çevirme yöntemleri",
+      "anahtar": [
+        "MutationObserver",
+        "sözlük",
+        "translate=\"no\"",
+        "öznitelik"
+      ],
+      "ipuclari": [
+        "Bütçe ve ShiftFlow tarayıcı demoları · `web/i18n.js`, `web/i18n-en.js`",
+        "Çok dilli arayüz › Ekranda çevirme yöntemleri",
+        "Sayfa her değiştiğinde (yeni kart,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Tarayıcıda: MutationObserver ile canlı çeviri"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-06",
+      "tur": "yaz",
+      "soru": "Masaüstünde: Qt yöntemlerini sarmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Pencereler kurulmadan önce Qt'nin metin yöntemleri (`QLabel.setText`, `QPushButton` kurucusu, `QAction`, menü, sekme, ipucu, ileti kutusu) sarılır; ekrana giden her metin önce `T()`'den geçer. Senin projelerinde: Dil, Görünüm menüsünden seçilir ve yeniden açılınca geçerli olur; çalışırken değiştirmek bütün pencereleri yeniden kurmayı gerektirirdi. Dikkat: Liste ve tablo öğeleri sarılmaz (veri taşır); bu yüzden veri kümesi listesinin alt satırı (\"Rapor · 40 satır\") ve komut paleti elle `dil.T()` ile çevrilir. Seçim kutusunda yalnız değeri ayrı saklanan öğeler (`addItem(metin, değer)`) çevrilir; değer koddadır, metin yalnız etikettir.",
+      "ozet": {
+        "konu": "Masaüstünde: Qt yöntemlerini sarmak",
+        "arka": "**Nerede:** ShiftFlow · `shiftflow/ui/dil.py`, `shiftflow/ui/dil_en.tsv`\n\n**Ne işe yarar:** Pencereler kurulmadan önce Qt'nin metin yöntemleri (`QLabel.setText`, `QPushButton` kurucusu, `QAction`, menü, sekme, ipucu, ileti kutusu) sarılır; ekrana giden her metin önce `T()`'den geçer.\n\n**Nasıl:** ```python\n# app.py: dil seçimi pencerelerden ÖNCE kurulur\ndil.set_language(dil.chosen_language(QSettings(\"ShiftFlow\", \"DataStudio\")))\nif dil.LANG == \"en\":\n    dil.install()\n```\n\n**Senin projelerinde:** Dil, Görünüm menüsünden seçilir ve yeniden açılınca geçerli olur; çalışırken değiştirmek bütün pencereleri yeniden kurmayı gerektirirdi.\n\n**Dikkat:** Liste ve tablo öğeleri sarılmaz (veri taşır); bu yüzden veri kümesi listesinin alt satırı (\"Rapor · 40 satır\") ve komut paleti elle `dil.T()` ile çevrilir. Seçim kutusunda yalnız değeri ayrı saklanan öğeler (`addItem(metin, değer)`) çevrilir; değer koddadır, metin yalnız etikettir.",
+        "nerede": "ShiftFlow · `shiftflow/ui/dil.py`, `shiftflow/ui/dil_en.tsv`",
+        "ne": "Pencereler kurulmadan önce Qt'nin metin yöntemleri (`QLabel.setText`, `QPushButton` kurucusu, `QAction`, menü, sekme, ipucu, ileti kutusu) sarılır; ekrana giden her metin önce `T()`'den geçer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```python\n# app.py: dil seçimi pencerelerden ÖNCE kurulur\ndil.set_language(dil.chosen_language(QSettings(\"ShiftFlow\", \"DataStudio\")))\nif dil.LANG == \"en\":\n    dil.install()\n```",
+        "alternatif": "",
+        "proje": "Dil, Görünüm menüsünden seçilir ve yeniden açılınca geçerli olur; çalışırken değiştirmek bütün pencereleri yeniden kurmayı gerektirirdi.",
+        "dikkat": "Liste ve tablo öğeleri sarılmaz (veri taşır); bu yüzden veri kümesi listesinin alt satırı (\"Rapor · 40 satır\") ve komut paleti elle `dil.T()` ile çevrilir. Seçim kutusunda yalnız değeri ayrı saklanan öğeler (`addItem(metin, değer)`) çevrilir; değer koddadır, metin yalnız etikettir."
+      },
+      "unite": "ceviri",
+      "bolum": "Ekranda çevirme yöntemleri",
+      "anahtar": [
+        "monkeypatch",
+        "pencereden önce kur",
+        "liste elle",
+        "değerli seçim kutusu"
+      ],
+      "ipuclari": [
+        "ShiftFlow · `shiftflow/ui/dil.py`, `shiftflow/ui/dil_en.tsv`",
+        "Çok dilli arayüz › Ekranda çevirme yöntemleri",
+        "Pencereler kurulmadan önce Qt'nin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Masaüstünde: Qt yöntemlerini sarmak"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-06n",
+      "tur": "yaz",
+      "soru": "Masaüstünde: Qt yöntemlerini sarmak: adım adım nasıl yaparsın?",
+      "cevap": "```python\n# app.py: dil seçimi pencerelerden ÖNCE kurulur\ndil.set_language(dil.chosen_language(QSettings(\"ShiftFlow\", \"DataStudio\")))\nif dil.LANG == \"en\":\n    dil.install()\n```",
+      "unite": "ceviri",
+      "bolum": "Ekranda çevirme yöntemleri",
+      "anahtar": [
+        "monkeypatch",
+        "pencereden önce kur",
+        "liste elle",
+        "değerli seçim kutusu"
+      ],
+      "ipuclari": [
+        "ShiftFlow · `shiftflow/ui/dil.py`, `shiftflow/ui/dil_en.tsv`",
+        "Çok dilli arayüz › Ekranda çevirme yöntemleri",
+        "Pencereler kurulmadan önce Qt'nin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Masaüstünde: Qt yöntemlerini sarmak"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-07",
+      "tur": "yaz",
+      "soru": "Excel makrosunda: T() ve sözlük modülü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "VBA'da hazır çeviri altyapısı yok. Her ileti, düğme yazısı ve liste öğesi `T(\"...\")` ile yazılır; Türkçe seçiliyken `T` metni olduğu gibi döndürür. Sözlük Python aracı tarafından VBA koduna üretilir (VBA dosyaları cp1254; diğer harfler `ChrW` ile). Dikkat: `T()` unutulan her çıkış noktası Türkçe kalır. Windows denemesinde düğme yazıları (`.Caption`) ve ay listesi bu yüzden Türkçe kalmıştı; artık CI'daki denetim `T(` olmadan `.Caption =` satırını hata sayıyor.",
+      "ozet": {
+        "konu": "Excel makrosunda: T() ve sözlük modülü",
+        "arka": "**Nerede:** Bütçe · `makro/vba/MakroDil.bas`, üretilen `MakroDilSozluk.bas`, kaynak `makro/dil/arayuz_en.tsv`\n\n**Ne işe yarar:** VBA'da hazır çeviri altyapısı yok. Her ileti, düğme yazısı ve liste öğesi `T(\"...\")` ile yazılır; Türkçe seçiliyken `T` metni olduğu gibi döndürür. Sözlük Python aracı tarafından VBA koduna üretilir (VBA dosyaları cp1254; diğer harfler `ChrW` ile).\n\n**Dikkat:** `T()` unutulan her çıkış noktası Türkçe kalır. Windows denemesinde düğme yazıları (`.Caption`) ve ay listesi bu yüzden Türkçe kalmıştı; artık CI'daki denetim `T(` olmadan `.Caption =` satırını hata sayıyor.",
+        "nerede": "Bütçe · `makro/vba/MakroDil.bas`, üretilen `MakroDilSozluk.bas`, kaynak `makro/dil/arayuz_en.tsv`",
+        "ne": "VBA'da hazır çeviri altyapısı yok. Her ileti, düğme yazısı ve liste öğesi `T(\"...\")` ile yazılır; Türkçe seçiliyken `T` metni olduğu gibi döndürür. Sözlük Python aracı tarafından VBA koduna üretilir (VBA dosyaları cp1254; diğer harfler `ChrW` ile).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "`T()` unutulan her çıkış noktası Türkçe kalır. Windows denemesinde düğme yazıları (`.Caption`) ve ay listesi bu yüzden Türkçe kalmıştı; artık CI'daki denetim `T(` olmadan `.Caption =` satırını hata sayıyor."
+      },
+      "unite": "ceviri",
+      "bolum": "Ekranda çevirme yöntemleri",
+      "anahtar": [
+        "T()",
+        "üretilen sözlük modülü",
+        "cp1254",
+        "Caption denetimi"
+      ],
+      "ipuclari": [
+        "Bütçe · `makro/vba/MakroDil.bas`, üretilen `MakroDilSozluk.bas`, kaynak `makro/dil/arayuz_en.tsv`",
+        "Çok dilli arayüz › Ekranda çevirme yöntemleri",
+        "VBA'da hazır çeviri altyapısı yok. Her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Excel makrosunda: T() ve sözlük modülü"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-08",
+      "tur": "yaz",
+      "soru": "Rapor dosyalarını çevirmek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Excel raporu her zaman Türkçe üretilir, kaydetmeden hemen önce sayfa adları ve etiketler çevrilir. Sayfa adı değişince formüllerdeki başvurular, veri doğrulama, koşullu biçim, tanımlı adlar ve grafik kaynakları da güncellenir. Senin projelerinde: Doğrulama: Türkçe ve İngilizce rapor LibreOffice'te yeniden hesaplanıp karşılaştırıldı; Python raporunda 102.696, Power Query şablonunda 236.726 formülün sonucu aynı. Dikkat: Formülün içinde anahtar olarak geçen bir metni (ör. \"Müdürlük toplamı\" satırını arayan EŞLEŞTİR) çevirirsen formül bozulur. Power Query şablonunda bu yüzden 538 formül farklı çıkmıştı; o metinler çeviri dışına alındı.",
+      "ozet": {
+        "konu": "Rapor dosyalarını çevirmek",
+        "arka": "**Nerede:** Bütçe · `python/rapor_dili.py`; makroda `RaporuCevir`\n\n**Ne işe yarar:** Excel raporu her zaman Türkçe üretilir, kaydetmeden hemen önce sayfa adları ve etiketler çevrilir. Sayfa adı değişince formüllerdeki başvurular, veri doğrulama, koşullu biçim, tanımlı adlar ve grafik kaynakları da güncellenir.\n\n**Senin projelerinde:** Doğrulama: Türkçe ve İngilizce rapor LibreOffice'te yeniden hesaplanıp karşılaştırıldı; Python raporunda 102.696, Power Query şablonunda 236.726 formülün sonucu aynı.\n\n**Dikkat:** Formülün içinde anahtar olarak geçen bir metni (ör. \"Müdürlük toplamı\" satırını arayan EŞLEŞTİR) çevirirsen formül bozulur. Power Query şablonunda bu yüzden 538 formül farklı çıkmıştı; o metinler çeviri dışına alındı.",
+        "nerede": "Bütçe · `python/rapor_dili.py`; makroda `RaporuCevir`",
+        "ne": "Excel raporu her zaman Türkçe üretilir, kaydetmeden hemen önce sayfa adları ve etiketler çevrilir. Sayfa adı değişince formüllerdeki başvurular, veri doğrulama, koşullu biçim, tanımlı adlar ve grafik kaynakları da güncellenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Doğrulama: Türkçe ve İngilizce rapor LibreOffice'te yeniden hesaplanıp karşılaştırıldı; Python raporunda 102.696, Power Query şablonunda 236.726 formülün sonucu aynı.",
+        "dikkat": "Formülün içinde anahtar olarak geçen bir metni (ör. \"Müdürlük toplamı\" satırını arayan EŞLEŞTİR) çevirirsen formül bozulur. Power Query şablonunda bu yüzden 538 formül farklı çıkmıştı; o metinler çeviri dışına alındı.",
+        "akis": [
+          "Türkçe rapor üretilir",
+          "sayfa adları eşlemeyle değişir",
+          "formül başvuruları güncellenir",
+          "etiket hücreleri sözlükle çevrilir",
+          "gizli kimlik sayfasına `dil=en` yazılır",
+          "okurken bu işaret görülünce rapor bellekte Türkçeye döndürülür"
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Ekranda çevirme yöntemleri",
+      "anahtar": [
+        "üret sonra çevir",
+        "başvuruları güncelle",
+        "dil işareti",
+        "formül eşitliği"
+      ],
+      "ipuclari": [
+        "Bütçe · `python/rapor_dili.py`; makroda `RaporuCevir`",
+        "Çok dilli arayüz › Ekranda çevirme yöntemleri",
+        "Excel raporu her zaman Türkçe…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Rapor dosyalarını çevirmek"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-09",
+      "tur": "yaz",
+      "soru": "Sayı ve adların kalıpla çevrilmesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"1.500 satır\" ile \"40 satır\" için ayrı sözlük satırı yazılmaz. Metindeki sayılar `{n}`, tırnaklı adlar `{q}`, aylar `{m}` yapılır; \"{n} satır\" anahtarı bulunur, karşılığı \"{n} rows\" yazılır, sayılar geri konur. Dikkat: Tarih \"2026-11-10\" tek sayı mı üç sayı mı? Her araçta aynı karar verilmeli; ShiftFlow'da önceki karakter rakamsa eksi işareti sayının parçası sayılmıyor (`{n}-{n}-{n}`).",
+      "ozet": {
+        "konu": "Sayı ve adların kalıpla çevrilmesi",
+        "arka": "**Ne işe yarar:** \"1.500 satır\" ile \"40 satır\" için ayrı sözlük satırı yazılmaz. Metindeki sayılar `{n}`, tırnaklı adlar `{q}`, aylar `{m}` yapılır; \"{n} satır\" anahtarı bulunur, karşılığı \"{n} rows\" yazılır, sayılar geri konur.\n\n**Nasıl:** ```text\n✓ Yüklendi (1.250 satır)   →  anahtar: ✓ Yüklendi ({n} satır)\n'Toplanan' için yeni ad:   →  anahtar: {q} için yeni ad:\n```\n\n**Dikkat:** Tarih \"2026-11-10\" tek sayı mı üç sayı mı? Her araçta aynı karar verilmeli; ShiftFlow'da önceki karakter rakamsa eksi işareti sayının parçası sayılmıyor (`{n}-{n}-{n}`).",
+        "nerede": "",
+        "ne": "\"1.500 satır\" ile \"40 satır\" için ayrı sözlük satırı yazılmaz. Metindeki sayılar `{n}`, tırnaklı adlar `{q}`, aylar `{m}` yapılır; \"{n} satır\" anahtarı bulunur, karşılığı \"{n} rows\" yazılır, sayılar geri konur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```text\n✓ Yüklendi (1.250 satır)   →  anahtar: ✓ Yüklendi ({n} satır)\n'Toplanan' için yeni ad:   →  anahtar: {q} için yeni ad:\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Tarih \"2026-11-10\" tek sayı mı üç sayı mı? Her araçta aynı karar verilmeli; ShiftFlow'da önceki karakter rakamsa eksi işareti sayının parçası sayılmıyor (`{n}-{n}-{n}`)."
+      },
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "{n} sayı",
+        "{q} ad",
+        "{m} ay",
+        "aynı kural her yerde"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "\"1.500 satır\" ile \"40 satır\" için ayrı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Sayı ve adların kalıpla çevrilmesi"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-09n",
+      "tur": "yaz",
+      "soru": "Sayı ve adların kalıpla çevrilmesi: adım adım nasıl yaparsın?",
+      "cevap": "```text\n✓ Yüklendi (1.250 satır)   →  anahtar: ✓ Yüklendi ({n} satır)\n'Toplanan' için yeni ad:   →  anahtar: {q} için yeni ad:\n```",
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "{n} sayı",
+        "{q} ad",
+        "{m} ay",
+        "aynı kural her yerde"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "\"1.500 satır\" ile \"40 satır\" için ayrı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Sayı ve adların kalıpla çevrilmesi"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-10",
+      "tur": "yaz",
+      "soru": "Bulunamayan metni parçalamak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tam eşleşme yoksa metin ayraçlarından bölünür ve parçalar ayrı aranır: satır sonu, \" · \", \" — \", \"; \", cümle sonu, \"ad: değer\". Başındaki durum işareti (✖ ⚠ ✓ ·) ve sonundaki üç nokta ayrılır. Dikkat: Sondaki nokta önce ayrılınca son cümle sözlükte noktasız aranır ve bulunamaz; ShiftFlow'da ara sonuç bandının son cümlesi bu yüzden Türkçe kalıyordu.",
+      "ozet": {
+        "konu": "Bulunamayan metni parçalamak",
+        "arka": "**Ne işe yarar:** Tam eşleşme yoksa metin ayraçlarından bölünür ve parçalar ayrı aranır: satır sonu, \" · \", \" — \", \"; \", cümle sonu, \"ad: değer\". Başındaki durum işareti (✖ ⚠ ✓ ·) ve sonundaki üç nokta ayrılır.\n\n**Dikkat:** Sondaki nokta önce ayrılınca son cümle sözlükte noktasız aranır ve bulunamaz; ShiftFlow'da ara sonuç bandının son cümlesi bu yüzden Türkçe kalıyordu.",
+        "nerede": "",
+        "ne": "Tam eşleşme yoksa metin ayraçlarından bölünür ve parçalar ayrı aranır: satır sonu, \" · \", \" — \", \"; \", cümle sonu, \"ad: değer\". Başındaki durum işareti (✖ ⚠ ✓ ·) ve sonundaki üç nokta ayrılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sondaki nokta önce ayrılınca son cümle sözlükte noktasız aranır ve bulunamaz; ShiftFlow'da ara sonuç bandının son cümlesi bu yüzden Türkçe kalıyordu."
+      },
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "ayraçla böl",
+        "işareti ayır",
+        "son cümlenin noktası"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Tam eşleşme yoksa metin ayraçlarından…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Bulunamayan metni parçalamak"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-11",
+      "tur": "yaz",
+      "soru": "Parça çevirinin tehlikesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Son çare olarak metnin içindeki bilinen ifadeler (\"@ sütun\" gibi) değiştirilir. Kısa ifadeler yanlış yerde eşleşir: \"@ sütun\" → \" columns\" kuralı \"sütunu\" kelimesini \"columnsu\" yaptı.",
+      "ozet": {
+        "konu": "Parça çevirinin tehlikesi",
+        "arka": "**Ne işe yarar:** Son çare olarak metnin içindeki bilinen ifadeler (\"@ sütun\" gibi) değiştirilir. Kısa ifadeler yanlış yerde eşleşir: \"@ sütun\" → \" columns\" kuralı \"sütunu\" kelimesini \"columnsu\" yaptı.\n\n**Kural:** Parça kuralı az ve uzun tutulur; tek kelimelik parça kuralı koyma.",
+        "nerede": "",
+        "ne": "Son çare olarak metnin içindeki bilinen ifadeler (\"@ sütun\" gibi) değiştirilir. Kısa ifadeler yanlış yerde eşleşir: \"@ sütun\" → \" columns\" kuralı \"sütunu\" kelimesini \"columnsu\" yaptı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "Parça kuralı az ve uzun tutulur; tek kelimelik parça kuralı koyma.",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "son çare",
+        "uzun ifade",
+        "tek kelime tehlikeli"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Son çare olarak metnin içindeki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Parça çevirinin tehlikesi"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-12",
+      "tur": "yaz",
+      "soru": "Çeviriyi test etmek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme. Senin projelerinde: ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler. Dikkat: İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör.",
+      "ozet": {
+        "konu": "Çeviriyi test etmek",
+        "arka": "**Ne işe yarar:** Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme.\n\n**Senin projelerinde:** ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler.\n\n**Dikkat:** İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör.",
+        "nerede": "",
+        "ne": "Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler.",
+        "dikkat": "İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör."
+      },
+      "unite": "ceviri",
+      "bolum": "Kalite",
+      "anahtar": [
+        "sözlük denetimi",
+        "ekran taraması",
+        "bozup dene",
+        "gerçek bilgisayar"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalite",
+        "Çok dilli arayüz › Kalite",
+        "Üç katman: (1) sözlük biçim denetimi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Çeviriyi test etmek"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-13",
+      "tur": "yaz",
+      "soru": "Dil seçimi nereden gelir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kullanıcının dili birkaç yerden okunabilir: adres (`?lang=en`), kayıtlı ayar, tarayıcının dili (`Accept-Language`), işletim sistemi dili. Senin projelerinde: Pusula'da tarayıcı dilinden otomatik seçim denendi ve geri alındı: şirket bilgisayarlarında tarayıcı çoğu zaman İngilizce, kullanıcı Türk. Dil adresle (`?lang=en`) ya da MCP aracında `dil` bağımsız değişkeniyle seçiliyor.",
+      "ozet": {
+        "konu": "Dil seçimi nereden gelir?",
+        "arka": "**Ne işe yarar:** Kullanıcının dili birkaç yerden okunabilir: adres (`?lang=en`), kayıtlı ayar, tarayıcının dili (`Accept-Language`), işletim sistemi dili.\n\n**Senin projelerinde:** Pusula'da tarayıcı dilinden otomatik seçim denendi ve geri alındı: şirket bilgisayarlarında tarayıcı çoğu zaman İngilizce, kullanıcı Türk. Dil adresle (`?lang=en`) ya da MCP aracında `dil` bağımsız değişkeniyle seçiliyor.",
+        "nerede": "",
+        "ne": "Kullanıcının dili birkaç yerden okunabilir: adres (`?lang=en`), kayıtlı ayar, tarayıcının dili (`Accept-Language`), işletim sistemi dili.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Pusula'da tarayıcı dilinden otomatik seçim denendi ve geri alındı: şirket bilgisayarlarında tarayıcı çoğu zaman İngilizce, kullanıcı Türk. Dil adresle (`?lang=en`) ya da MCP aracında `dil` bağımsız değişkeniyle seçiliyor.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Adres parametresi",
+            "maddeler": [
+              "paylaşılabilir bağlantı",
+              "demo ve vitrin için iyi"
+            ]
+          },
+          {
+            "baslik": "Kayıtlı ayar",
+            "maddeler": [
+              "kullanıcı bir kez seçer",
+              "masaüstü uygulama"
+            ]
+          },
+          {
+            "baslik": "Tarayıcı dili",
+            "maddeler": [
+              "kendiliğinden",
+              "İngilizce tarayıcılı Türk kullanıcıyı yanlış dile atar"
+            ]
+          }
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Kalite",
+      "anahtar": [
+        "adres",
+        "ayar",
+        "tarayıcı dili yanıltır"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalite",
+        "Çok dilli arayüz › Kalite",
+        "Kullanıcının dili birkaç yerden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Dil seçimi nereden gelir?"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-14",
+      "tur": "yaz",
+      "soru": "MCP yanıtlarında dil: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yapay zekâ aracı yanıtı hangi dilde alırsa kullanıcıya o dilde anlatma eğilimindedir. Her araca `dil` bağımsız değişkeni eklendi; varsayılan bağlantı adresindeki `?lang=en`, sonra demo dili, sonra Türkçe. Dikkat: Kimlik ve durum alanları (`id`, `email`, `durum`, `oncelik`) çevrilmez; model bunları sonraki çağrıda geri gönderir, çevrilirse eşleşmez.",
+      "ozet": {
+        "konu": "MCP yanıtlarında dil",
+        "arka": "**Nerede:** Pusula · `server/mcp.js`\n\n**Ne işe yarar:** Yapay zekâ aracı yanıtı hangi dilde alırsa kullanıcıya o dilde anlatma eğilimindedir. Her araca `dil` bağımsız değişkeni eklendi; varsayılan bağlantı adresindeki `?lang=en`, sonra demo dili, sonra Türkçe.\n\n**Dikkat:** Kimlik ve durum alanları (`id`, `email`, `durum`, `oncelik`) çevrilmez; model bunları sonraki çağrıda geri gönderir, çevrilirse eşleşmez.",
+        "nerede": "Pusula · `server/mcp.js`",
+        "ne": "Yapay zekâ aracı yanıtı hangi dilde alırsa kullanıcıya o dilde anlatma eğilimindedir. Her araca `dil` bağımsız değişkeni eklendi; varsayılan bağlantı adresindeki `?lang=en`, sonra demo dili, sonra Türkçe.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kimlik ve durum alanları (`id`, `email`, `durum`, `oncelik`) çevrilmez; model bunları sonraki çağrıda geri gönderir, çevrilirse eşleşmez."
+      },
+      "unite": "ceviri",
+      "bolum": "Kalite",
+      "anahtar": [
+        "dil bağımsız değişkeni",
+        "kimlik alanı çevrilmez",
+        "varsayılan zinciri"
+      ],
+      "ipuclari": [
+        "Pusula · `server/mcp.js`",
+        "Çok dilli arayüz › Kalite",
+        "Yapay zekâ aracı yanıtı hangi dilde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### MCP yanıtlarında dil"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-15",
+      "tur": "yaz",
+      "soru": "Hangi projeye İngilizce sürüm?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her proje çevrilmeye değmez; çeviri bakım yükü getirir (her yeni metin iki yerde). Senin projelerinde: Pusula, Bütçe Sapması, ShiftFlow İngilizce; Kesit, Aday ve İngilizce Atölyesi Türkçe kaldı (Türk kullanıcıya hitap ediyor). Yeni projede bu karar kapsam aşamasında konuşulur.",
+      "ozet": {
+        "konu": "Hangi projeye İngilizce sürüm?",
+        "arka": "**Ne işe yarar:** Her proje çevrilmeye değmez; çeviri bakım yükü getirir (her yeni metin iki yerde).\n\n**Senin projelerinde:** Pusula, Bütçe Sapması, ShiftFlow İngilizce; Kesit, Aday ve İngilizce Atölyesi Türkçe kaldı (Türk kullanıcıya hitap ediyor). Yeni projede bu karar kapsam aşamasında konuşulur.",
+        "nerede": "",
+        "ne": "Her proje çevrilmeye değmez; çeviri bakım yükü getirir (her yeni metin iki yerde).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Pusula, Bütçe Sapması, ShiftFlow İngilizce; Kesit, Aday ve İngilizce Atölyesi Türkçe kaldı (Türk kullanıcıya hitap ediyor). Yeni projede bu karar kapsam aşamasında konuşulur.",
+        "dikkat": "",
+        "kars": [
+          {
+            "baslik": "Çevir",
+            "maddeler": [
+              "hedef kitle dil bağımsız (iş takibi, Excel raporlama, depo araçları)",
+              "portföyde yabancı işverene gösterilecek"
+            ]
+          },
+          {
+            "baslik": "Çevirme",
+            "maddeler": [
+              "içerik Türkçeye ya da Türkiye'ye özgü (mevzuat, Türkçe ders, Türk kullanıcıya hitap eden eğitim)"
+            ]
+          },
+          {
+            "baslik": "Sonra",
+            "maddeler": [
+              "önce Türkçe ürün otursun, çeviri sonraki sürümde"
+            ]
+          }
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Kalite",
+      "anahtar": [
+        "bakım yükü",
+        "hedef kitle",
+        "kapsamda karar"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalite",
+        "Çok dilli arayüz › Kalite",
+        "Her proje çevrilmeye değmez; çeviri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Hangi projeye İngilizce sürüm?"
         }
       ]
     }
