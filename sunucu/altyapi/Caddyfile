@@ -25,6 +25,9 @@
 		?Referrer-Policy "strict-origin-when-cross-origin"
 		?Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 		?X-Frame-Options "DENY"
+		# Başka sitenin açtığı pencereyle bağı keser; uygulama kendisi göndermediyse eklenir (Destek, Pusula, Diyalog).
+		# Pusula'nın Google girişi açılır pencere değil yönlendirme olduğu için etkilenmez.
+		?Cross-Origin-Opener-Policy "same-origin"
 		-Server
 	}
 	reverse_proxy {args[0]} {
