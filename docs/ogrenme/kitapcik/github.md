@@ -571,7 +571,7 @@ SSH anahtarı: yalnız git push/pull; API'ye erişmez
 
 ## Düğme düğme: depo ve hesap ayarları (Aralık 2026)
 
-Bu bölüm GitHub'daki ayar sayfalarını düğme düğme anlatır: her düğmenin ne yaptığı, hangi değerleri aldığı ve bizde ne ayarlı olduğu. Depo ayarları ysfdurak.com deposundan okundu; öbür depolar da aynı kalıpla açıldığı için büyük ölçüde aynıdır. Değerler 7 Aralık 2026'da okundu ve hiçbiri değiştirilmedi.
+Bu bölüm GitHub'daki ayar sayfalarını düğme düğme anlatır: her düğmenin ne yaptığı, hangi değerleri aldığı ve bizde ne ayarlı olduğu. Depo ayarları ysfdurak.com deposundan okundu; öbür depolar da aynı kalıpla açıldığı için büyük ölçüde aynıdır. Değerler 7 Aralık 2026'da okundu. Okumada çıkan bulgulardan dördü aynı gün düzeltildi ("Bizim yaptıklarımız" son madde).
 
 ### Settings → General: Features ve Pull Requests düğmeleri
 **Nerede:** Depo → Settings → General
@@ -625,14 +625,14 @@ Bu bölüm GitHub'daki ayar sayfalarını düğme düğme anlatır: her düğmen
 **Ekran:** ortak/github-actions-ayarlari.webp | Actions permissions: hangi eylemlerin kullanılabileceği, eylemlerin tam SHA ile sabitlenmesi ve iş akışı izinleri
 **Ne işe yarar:** İş akışlarının hangi hazır eylemleri (action) kullanabileceği, dışarıdan gelen PR'ların nasıl çalıştırılacağı ve iş akışı anahtarının (`GITHUB_TOKEN`) varsayılan yetkisi burada seçilir.
 **Ağaç:** Actions izinleri
-- Actions permissions [bizde: Allow all actions and reusable workflows]: her eylem kullanılabilir. Daraltmak için "Allow … and select non-…" seçilir, ardından "Allow actions created by GitHub" [kapalı] ve "Marketplace verified creators" [kapalı] işaretlenir
+- Actions permissions [bizde: Allow ysfdurak, and select non-ysfdurak, actions; 7 Aralık 2026'dan önce Allow all actions]: yalnız kendi eylemlerimiz ve seçilen dış eylemler çalışır. "Allow actions created by GitHub" [açık]: `actions/checkout` gibi GitHub'ın kendi eylemleri. "Marketplace verified creators" [kapalı]. Altındaki kutuya tek tek izin verilecek eylemler de yazılabilir (bizde boş)
 - Require actions to be pinned to a full-length commit SHA [kapalı]: `actions/checkout@v7` yerine 40 karakterlik commit kimliği ister; etiket sonradan değiştirilse de çalışan kod değişmez
 - Approval for running fork pull request workflows [bizde: Require approval for first-time contributors]: ilk kez katkı yapanın PR'ında iş akışları onay bekler
 - Workflow permissions [bizde: Read repository contents and packages permissions]: `GITHUB_TOKEN` varsayılan olarak yalnız okur; yazması gereken iş akışı kendi `permissions:` bölümünde ister
 - Allow GitHub Actions to create and approve pull requests [açık]: tanıtım videosu iş akışı sonucu PR olarak açtığı için gerekli
 - Artifact and log retention [90 gün]
 **Senin projelerinde:** İş akışları yalnız GitHub'ın kendi eylemlerini kullanıyor (`actions/checkout`, `setup-node`, `setup-python`, `upload-artifact`, `cache`). Hepsi sürüm etiketiyle çağrılıyor.
-**Dikkat:** Bütün eylemler zaten GitHub'ın kendi eylemleri olduğu için izni "yalnız GitHub'ın eylemleri" ile daraltmak hiçbir işi bozmaz. Bu, ileride yanlışlıkla üçüncü taraf bir eylem eklenmesini engeller.
+**Dikkat:** İzin daraltıldıktan sonra listede olmayan bir eylemi (ör. `peaceiris/actions-gh-pages`) kullanan iş akışı "not allowed" hatasıyla başlamadan düşer. Böyle bir eylem gerçekten gerekiyorsa adı alttaki kutuya yazılır.
 **Anahtar:** Actions permissions, pinned SHA, Workflow permissions, GITHUB_TOKEN read, create pull requests, retention 90
 
 ### Advanced Security: her satır
@@ -640,18 +640,18 @@ Bu bölüm GitHub'daki ayar sayfalarını düğme düğme anlatır: her düğmen
 **Ekran:** ortak/github-gelismis-guvenlik.webp | Advanced Security: özel güvenlik açığı bildirimi (kapalı), bağımlılık grafiği ve Dependabot satırları
 **Ne işe yarar:** GitHub'ın depoyu güvenlik açısından taradığı bütün özellikler burada açılıp kapatılır. Herkese açık depolarda bunların çoğu ücretsizdir.
 **Ağaç:** Advanced Security
-- Private vulnerability reporting [kapalı]: dışarıdan biri bir açık bulursa sana herkese açık issue yerine gizli bildirim gönderebilir
+- Private vulnerability reporting [açık, 7 Aralık 2026'dan beri]: dışarıdan biri bir açık bulursa sana herkese açık issue yerine gizli bildirim gönderebilir; bildirim Security sekmesindeki Advisories'e düşer
 - Dependency graph [açık]: depo hangi paketleri kullanıyor
 - Automatic dependency submission [kapalı]: derleme sırasında ortaya çıkan bağımlılıkları da bildirir
 - Dependabot alerts [açık]: kullanılan bir pakette açık çıkınca uyarır
-- Malware alerts [kapalı]: bağımlılıklarda zararlı paket çıkarsa uyarır
+- Malware alerts [açık, 7 Aralık 2026'dan beri]: bağımlılıklarda zararlı paket çıkarsa uyarır
 - Dependabot auto-triage rules [1 kural etkin]: bazı uyarıları kendiliğinden kapatır ya da erteler
 - Dependabot security updates [açık]: açığı kapatan sürüm için kendiliğinden PR açar
 - Grouped security updates [kapalı]: aynı paket yöneticisindeki güncellemeleri tek PR'da toplar
 - Dependabot version updates: `.github/dependabot.yml` ile çalışıyor ("Edit dependabot.yml")
-- CodeQL analysis [kurulmamış, "Set up"]: kodda açık arar (JavaScript, TypeScript, Python, Actions). Herkese açık depoda ücretsiz
+- CodeQL analysis [Default setup, 7 Aralık 2026'dan beri]: kodda açık arar (GitHub Actions, JavaScript/TypeScript, Python). Her push ve PR'da ve haftada bir çalışır. Herkese açık depoda ücretsiz. Sonuçlar Security sekmesindeki Code scanning'e düşer
 - AI Scan for repositories / pull requests, Scan for AI applications [kapalı]: yapay zekâ kredisi harcar
-- Copilot Autofix [açık]: CodeQL kurulu olmadığı için bugün işlemiyor
+- Copilot Autofix [açık]: CodeQL bulduğu açık için düzeltme önerir
 - Protection rules: kod taraması kontrolünün hangi önem seviyesinde başarısız sayılacağı (High or higher / Only errors)
 - Secret Protection [açık]: depoya yanlışlıkla konan anahtarları bulur. Push protection [açık]: anahtar içeren gönderimi baştan engeller
 **Senin projelerinde:** Kendi güvenlik taramamız her pazartesi bütün depoları aynı kurallarla tarıyor (`guvenlik-taramasi.yml`, `docs/GUVENLIK_TEMELI.md`). GitHub'ın özellikleri bunu tamamlıyor.
@@ -703,14 +703,14 @@ Push protection: anahtar sızmadan önce durdurur; sızdıktan sonra bulmaktan d
 
 ### Hesap: SSH/GPG anahtarları, uygulamalar ve token'lar
 **Nerede:** Profil → Settings → SSH and GPG keys / Applications / Developer settings
-**Ekran:** ortak/github-oauth.webp | Authorized OAuth Apps: GitHub Android (son 2 haftada kullanıldı) ve Perplexity (hiç kullanılmadı)
+**Ekran:** ortak/github-oauth.webp | Authorized OAuth Apps (7 Aralık 2026, temizlikten önce): GitHub Android ve hiç kullanılmamış Perplexity
 **Ne işe yarar:** SSH and GPG keys sayfasında bilgisayardan GitHub'a parolasız bağlanma ve commit imzalama anahtarları durur. "Vigilant mode" imzasız commit'leri "Unverified" diye işaretler. Applications sayfasında hesabına erişim verdiğin uygulamalar listelenir; satırdaki "…" menüsünden ya da "Revoke all" ile erişim geri alınır. Developer settings → Personal access tokens, betiklerin API'ye girdiği anahtarları gösterir.
 **Ağaç:** Bizde
 - SSH keys [yok], GPG keys [yok], Vigilant mode [kapalı]: git işlemleri HTTPS ve `gh` ile yapılıyor
 - Installed GitHub Apps [3]: depo ayarlarındakiyle aynı
-- Authorized OAuth Apps [2]: GitHub Android (son 2 haftada kullanıldı), Perplexity (hiç kullanılmadı)
+- Authorized OAuth Apps: GitHub Android (son 2 haftada kullanıldı). Hiç kullanılmamış Perplexity'nin erişimi 7 Aralık 2026'da kaldırıldı
 - Personal access tokens: Fine-grained [yok], Tokens (classic) [yok]
-**Dikkat:** Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Perplexity'yi kullanmıyorsan "Revoke" ile kaldır.
+**Dikkat:** Hiç kullanılmamış bir uygulamanın hesaba erişimi açık durmamalı. Bu sayfaya birkaç ayda bir bak; satırda "Never used" yazan uygulamayı "Revoke" ile kaldır.
 **Anahtar:** SSH keys, GPG, Vigilant mode, Authorized OAuth Apps, Revoke, Fine-grained tokens
 
 ### Hesap: Billing and licensing
@@ -767,3 +767,17 @@ ignore:
     update-types: ["version-update:semver-major", "version-update:semver-minor"]
 ```
 **Anahtar:** test geçerse birleştir, @dependabot rebase, büyük sürüme ignore
+
+### 7. Düğme düğme okuma ve dört düzeltme (7 Aralık 2026)
+**Nerede:** ysfdurak.com deposu → Settings → Advanced Security ve Actions → General; hesap → Applications
+**Ne işe yarar:** Ayar sayfaları düğme düğme okunduğunda altı bulgu çıktı ve beşi aynı gün kapatıldı:
+- Hiç kullanılmamış Perplexity uygulamasının hesaba erişimi kaldırıldı (Yusuf).
+- Private vulnerability reporting açıldı.
+- Malware alerts açıldı.
+- CodeQL varsayılan kurulumla açıldı.
+- Actions izni "bütün eylemler"den "kendi eylemlerimiz + GitHub'ın eylemleri"ne daraltıldı.
+
+Altıncı bulgu, yani yedek e-posta eklemek, Yusuf'a kaldı, çünkü doğrulama e-postası ona gidiyor.
+**Akış:** Sayfayı oku → bulguları listele → onay → panelden uygula (API yazmaya izin vermediği için) → değeri API'den ya da sayfayı yenileyip tekrar oku → bir sonraki PR'da iş akışlarının hâlâ çalıştığını gör
+**Dikkat:** Bu dört ayar yalnız ysfdurak.com deposuna uygulandı. Öbür depolarda Private vulnerability reporting, Malware alerts ve CodeQL ayrı ayrı açılmalı. Hesap düzeyinde Settings → Code security → Configurations bölümünde bir güvenlik yapılandırması oluşturulup bütün depolara bir kerede de uygulanabilir.
+**Anahtar:** Private vulnerability reporting, Malware alerts, CodeQL default, Actions izni daraltma, OAuth temizliği
