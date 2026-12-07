@@ -1007,6 +1007,97 @@
       ]
     },
     {
+      "id": "kq-guvenlik-19",
+      "tur": "yaz",
+      "soru": "Canlı sitelerin güvenlik başlıkları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Başlıklar tarayıcıya \"bu sayfayı nasıl koru\" der. Hepsinin her sitede olması, tek bir sitede unutulanı kolay fark ettirir. Dikkat: Hiçbir ana sayfa çerez göndermiyor: giriş yapılmadan oturum çerezi oluşmuyor. Doğrusu bu.",
+      "ozet": {
+        "konu": "Canlı sitelerin güvenlik başlıkları",
+        "arka": "**Nerede:** Tarayıcıda F12 → Ağ → sayfa isteği → Yanıt başlıkları · ya da `curl -sI https://<site>`\n\n**Ne işe yarar:** Başlıklar tarayıcıya \"bu sayfayı nasıl koru\" der. Hepsinin her sitede olması, tek bir sitede unutulanı kolay fark ettirir.\n\n**Dikkat:** Hiçbir ana sayfa çerez göndermiyor: giriş yapılmadan oturum çerezi oluşmuyor. Doğrusu bu.",
+        "nerede": "Tarayıcıda F12 → Ağ → sayfa isteği → Yanıt başlıkları · ya da `curl -sI https://<site>`",
+        "ne": "Başlıklar tarayıcıya \"bu sayfayı nasıl koru\" der. Hepsinin her sitede olması, tek bir sitede unutulanı kolay fark ettirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Hiçbir ana sayfa çerez göndermiyor: giriş yapılmadan oturum çerezi oluşmuyor. Doğrusu bu.",
+        "agac": {
+          "ad": "Farklı olanlar",
+          "alt": [
+            {
+              "ad": "Sırdaş: CSP başlıkta değil, sayfanın içinde `<meta http-equiv>` etiketinde. Bilerek: dosya bilgisayardan da açılabilsin diye. Meta etiketi `frame-ancestors`'u desteklemez; onu X-Frame-Options DENY karşılıyor",
+              "alt": []
+            },
+            {
+              "ad": "Kesit (GitHub Pages): GitHub Pages başlık eklemeye izin vermez; CSP sayfalarda meta etiketiyle var, X-Frame-Options ve Permissions-Policy yok",
+              "alt": []
+            },
+            {
+              "ad": "Video Zaman Etüdü: X-Frame-Options yok; CSP'deki frame-ancestors aynı işi görüyorsa sorun değil, bakılmalı",
+              "alt": []
+            },
+            {
+              "ad": "`script-src 'unsafe-inline'`: ysfdurak.com, İvme, Pusula, Aday, İngilizce Atölyesi. Next.js ve tek dosyalık sayfalar satır içi betik kullanır; daha sıkı yol nonce (her istekte değişen anahtar) ya da özet (hash)",
+              "alt": []
+            },
+            {
+              "ad": "Cross-Origin-Opener-Policy: Destek, Pusula, Diyalog, Sırdaş ve Kesit'te yok",
+              "alt": []
+            }
+          ]
+        },
+        "sayilar": [
+          [
+            "HSTS",
+            "24 sitenin hepsinde (1 yıl"
+          ],
+          [
+            "X-Content-Type-Options nosniff",
+            "hepsinde"
+          ],
+          [
+            "Permissions-Policy",
+            "Kesit dışında hepsinde"
+          ],
+          [
+            "CSP başlığı",
+            "22 sitede"
+          ],
+          [
+            "X-Frame-Options",
+            "Zaman Etüdü ve Kesit dışında hepsinde"
+          ]
+        ]
+      },
+      "unite": "guvenlik",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "HSTS 24/24",
+        "meta CSP",
+        "GitHub Pages başlık koyamaz",
+        "unsafe-inline",
+        "nonce",
+        "COOP"
+      ],
+      "ipuclari": [
+        "Tarayıcıda F12 → Ağ → sayfa isteği → Yanıt başlıkları · ya da `curl -sI https://<site>`",
+        "Güvenlik › Bizde gerçekte ne var (Aralık 2026)",
+        "Başlıklar tarayıcıya \"bu sayfayı nasıl…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/guvenlik.md",
+          "alinti": "### Canlı sitelerin güvenlik başlıkları"
+        }
+      ]
+    },
+    {
       "id": "kq-testler-01",
       "tur": "yaz",
       "soru": "Test neden yazılır?: ne işe yarar, ne zaman kullanılır?",
@@ -1938,6 +2029,162 @@
       ]
     },
     {
+      "id": "kq-testler-18",
+      "tur": "yaz",
+      "soru": "Hangi projede kaç test var: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Test sayısı tek başına kalite ölçüsü değildir ama hangi projenin ne kadar korunduğunu gösterir. Sayılar her PR'da CI'da çalışır. Dikkat: Sorgu Haritası'nda 91 testin hepsi geçerken Store Sales dosyasında 13 yanlış alarm çıktı: testler kurgu veriyle yazılmıştı, gerçek dosyada tablo adı yazılmamış sütun yoktu. Gerçek bir örnek dosyayla bir deneme, en az bir birim testi kadar değerlidir; bulunan hata da hemen regresyon testine dönüştürüldü.",
+      "ozet": {
+        "konu": "Hangi projede kaç test var",
+        "arka": "**Nerede:** Her deponun `DURUM.md`'si ve `.github/workflows/` klasörü\n\n**Ne işe yarar:** Test sayısı tek başına kalite ölçüsü değildir ama hangi projenin ne kadar korunduğunu gösterir. Sayılar her PR'da CI'da çalışır.\n\n**Dikkat:** Sorgu Haritası'nda 91 testin hepsi geçerken Store Sales dosyasında 13 yanlış alarm çıktı: testler kurgu veriyle yazılmıştı, gerçek dosyada tablo adı yazılmamış sütun yoktu. Gerçek bir örnek dosyayla bir deneme, en az bir birim testi kadar değerlidir; bulunan hata da hemen regresyon testine dönüştürüldü.",
+        "nerede": "Her deponun `DURUM.md`'si ve `.github/workflows/` klasörü",
+        "ne": "Test sayısı tek başına kalite ölçüsü değildir ama hangi projenin ne kadar korunduğunu gösterir. Sayılar her PR'da CI'da çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sorgu Haritası'nda 91 testin hepsi geçerken Store Sales dosyasında 13 yanlış alarm çıktı: testler kurgu veriyle yazılmıştı, gerçek dosyada tablo adı yazılmamış sütun yoktu. Gerçek bir örnek dosyayla bir deneme, en az bir birim testi kadar değerlidir; bulunan hata da hemen regresyon testine dönüştürüldü.",
+        "sayilar": [
+          [
+            "ShiftFlow",
+            "421"
+          ],
+          [
+            "Emanet",
+            "169"
+          ],
+          [
+            "Pusula",
+            "119"
+          ],
+          [
+            "Sorgu Haritası",
+            "91"
+          ],
+          [
+            "Nabız",
+            "49"
+          ],
+          [
+            "Kalkan",
+            "44"
+          ],
+          [
+            "Arıza Defteri",
+            "35"
+          ],
+          [
+            "Nabız Analiz",
+            "34"
+          ],
+          [
+            "Zimmet",
+            "32"
+          ]
+        ]
+      },
+      "unite": "testler",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "test sayısı",
+        "DURUM.md",
+        "gerçek dosyayla deneme",
+        "regresyon testi"
+      ],
+      "ipuclari": [
+        "Her deponun `DURUM.md`'si ve `.github/workflows/` klasörü",
+        "Testler › Bizde gerçekte ne var (Aralık 2026)",
+        "Test sayısı tek başına kalite ölçüsü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Hangi projede kaç test var"
+        }
+      ]
+    },
+    {
+      "id": "kq-testler-19",
+      "tur": "yaz",
+      "soru": "Her depoda aynı iş akışları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depolar aynı kalıbı kullanır, böylece bir projede öğrenilen her yerde geçerlidir. Senin projelerinde: Playwright (tarayıcıyı programla gezen test) Emanet ve Pusula'da var.",
+      "ozet": {
+        "konu": "Her depoda aynı iş akışları",
+        "arka": "**Nerede:** `.github/workflows/`\n\n**Ne işe yarar:** Depolar aynı kalıbı kullanır, böylece bir projede öğrenilen her yerde geçerlidir.\n\n**Senin projelerinde:** Playwright (tarayıcıyı programla gezen test) Emanet ve Pusula'da var.",
+        "nerede": "`.github/workflows/`",
+        "ne": "Depolar aynı kalıbı kullanır, böylece bir projede öğrenilen her yerde geçerlidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Playwright (tarayıcıyı programla gezen test) Emanet ve Pusula'da var.",
+        "dikkat": "",
+        "agac": {
+          "ad": "Ortak iş akışları",
+          "alt": [
+            {
+              "ad": "test.yml / ci.yml / checks.yml: her PR'da testler",
+              "alt": []
+            },
+            {
+              "ad": "durum.yml: her depoda; DURUM.md'yi günceller",
+              "alt": []
+            },
+            {
+              "ad": "cf-derleme.yml: Cloudflare'e giden projelerde derleme denetimi",
+              "alt": []
+            },
+            {
+              "ad": "surum.yml: sürüm paketi (Sorgu Haritası, İvme, Destek)",
+              "alt": []
+            },
+            {
+              "ad": "windows.yml / masaustu.yml / windows-paket.yml: Windows paketi (ShiftFlow, Video Zaman Etüdü, Duruş, Destek)",
+              "alt": []
+            },
+            {
+              "ad": "yuk-testi.yml: Pusula'da; ortak gece yük testi ysfdurak.com'dan bütün sunucu projelerine çalışır",
+              "alt": []
+            },
+            {
+              "ad": "ortak.yml: Sorgu Haritası'nda; Measure Sieve ile ortak Power BI okuyucusunun aynı kaldığını denetler",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "testler",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "ortak iş akışı",
+        "durum.yml",
+        "ortak.yml",
+        "yuk-testi.yml",
+        "Playwright"
+      ],
+      "ipuclari": [
+        "`.github/workflows/`",
+        "Testler › Bizde gerçekte ne var (Aralık 2026)",
+        "Depolar aynı kalıbı kullanır, böylece…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/testler.md",
+          "alinti": "### Her depoda aynı iş akışları"
+        }
+      ]
+    },
+    {
       "id": "kq-tasarim-urun-01",
       "tur": "yaz",
       "soru": "Ürün yönetimi ne yapar?: ne işe yarar, ne zaman kullanılır?",
@@ -2855,6 +3102,69 @@
         {
           "dosya": "docs/ogrenme/kitapcik/tasarim-urun.md",
           "alinti": "### Kullanıcı gözüyle inceleme"
+        }
+      ]
+    },
+    {
+      "id": "kq-tasarim-urun-19",
+      "tur": "yaz",
+      "soru": "Koyu tema ve iki dil: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Koyu tema, cihazın ayarını izleyerek gece okunurluğu sağlar. İki dil, projeyi yabancı mülakatçıya ve kuruma açar. Dikkat: VS Code'da Sorgu Haritası raporunda Türkçe harfler kutu içinde göründü: VS Code güvenilmeyen klasörde ASCII dışındaki harfleri işaretler. Ürünün hatası değil, ama kullanıcı hata sanar; belgede açıklandı. Kullanıcının ekranında ne gördüğünü kendi gözünle kontrol etmek bu yüzden şart.",
+      "ozet": {
+        "konu": "Koyu tema ve iki dil",
+        "arka": "**Nerede:** CSS'te `prefers-color-scheme`, kodda dil sözlüğü (i18n)\n\n**Ne işe yarar:** Koyu tema, cihazın ayarını izleyerek gece okunurluğu sağlar. İki dil, projeyi yabancı mülakatçıya ve kuruma açar.\n\n**Dikkat:** VS Code'da Sorgu Haritası raporunda Türkçe harfler kutu içinde göründü: VS Code güvenilmeyen klasörde ASCII dışındaki harfleri işaretler. Ürünün hatası değil, ama kullanıcı hata sanar; belgede açıklandı. Kullanıcının ekranında ne gördüğünü kendi gözünle kontrol etmek bu yüzden şart.",
+        "nerede": "CSS'te `prefers-color-scheme`, kodda dil sözlüğü (i18n)",
+        "ne": "Koyu tema, cihazın ayarını izleyerek gece okunurluğu sağlar. İki dil, projeyi yabancı mülakatçıya ve kuruma açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "VS Code'da Sorgu Haritası raporunda Türkçe harfler kutu içinde göründü: VS Code güvenilmeyen klasörde ASCII dışındaki harfleri işaretler. Ürünün hatası değil, ama kullanıcı hata sanar; belgede açıklandı. Kullanıcının ekranında ne gördüğünü kendi gözünle kontrol etmek bu yüzden şart.",
+        "agac": {
+          "ad": "Bizdeki durum",
+          "alt": [
+            {
+              "ad": "Koyu temayı izleyen [13 proje]: Sorgu Haritası, Measure Sieve, Kıyas, Sırdaş, Teşvik, Sentetik Veri, İngilizce Atölyesi, Kesit, Diyalog, Kalkan, Nabız, Zimmet, Arıza Defteri",
+              "alt": []
+            },
+            {
+              "ad": "Kodunda dil seçimi olmayan, yalnız Türkçe [6 proje]: Emanet, Nabız, Nabız Analiz, Kalkan, Zimmet, Arıza Defteri; hedef kitle Türkiye'deki depo ve bakım ekipleri",
+              "alt": []
+            },
+            {
+              "ad": "Kesit bilerek yalnız Türkçe: Türkçe konuşan öğrenciler için",
+              "alt": []
+            },
+            {
+              "ad": "Diğerlerinde dil seçimi kodu var; hangisinin tam İngilizce sürümle sitede gösterildiği proje sayfasında yazar",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "tasarim-urun",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "prefers-color-scheme",
+        "i18n",
+        "hedef kitleye göre dil",
+        "kullanıcının gördüğü ekran"
+      ],
+      "ipuclari": [
+        "CSS'te `prefers-color-scheme`, kodda dil sözlüğü (i18n)",
+        "Tasarım ve ürün › Bizde gerçekte ne var (Aralık 2026)",
+        "Koyu tema, cihazın ayarını izleyerek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/tasarim-urun.md",
+          "alinti": "### Koyu tema ve iki dil"
         }
       ]
     },
@@ -5859,6 +6169,73 @@
         {
           "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
           "alinti": "### Programın kendi çıktısı kaynak sanıldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-47",
+      "tur": "yaz",
+      "soru": "PowerShell 5.1 Brotli'li sayfayı okuyamadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var. Kök neden: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı. Düzeltme: Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı. Kural: PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
+      "ozet": {
+        "konu": "PowerShell 5.1 Brotli'li sayfayı okuyamadı",
+        "arka": "**Nerede:** Windows · canlı site denetim betiği (7 Aralık 2026)\n\n**Ne oldu:** Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var.\n\n**Kök neden:** İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı.\n\n**Nasıl yakalandı:** Sonuç depodaki koda karşı kontrol edildi; iki yer çelişti.\n\n**Düzeltme:** Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı.\n\n**Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
+        "nerede": "Windows · canlı site denetim betiği (7 Aralık 2026)",
+        "ne": "Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var. Kök neden: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı. Kural: PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
+        "olay": "Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var.",
+        "kok": "İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı.",
+        "yakalama": "Sonuç depodaki koda karşı kontrol edildi; iki yer çelişti.",
+        "duzeltme": "Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı.",
+        "kural": "PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "Brotli",
+        "Invoke-WebRequest 5.1",
+        "Accept-Encoding",
+        "\"hiç yok\" sonucunu doğrula"
+      ],
+      "ipuclari": [
+        "Windows · canlı site denetim betiği (7 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Betik 24 sitenin hiçbirinde manifest…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### PowerShell 5.1 Brotli'li sayfayı okuyamadı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-47k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar… Ne yaparsın?",
+      "cevap": "PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "Brotli",
+        "Invoke-WebRequest 5.1",
+        "Accept-Encoding",
+        "\"hiç yok\" sonucunu doğrula"
+      ],
+      "ipuclari": [
+        "Windows · canlı site denetim betiği (7 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Betik 24 sitenin hiçbirinde manifest…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### PowerShell 5.1 Brotli'li sayfayı okuyamadı"
         }
       ]
     }

@@ -141,3 +141,21 @@ Eylem sürümü sabit: actions/checkout@v7 gibi
 **Senin projelerinde:** Yeni proje ilk gönderimden önce taramadan temiz çıkmalı ve `depolar.txt`'ye eklenmeli.
 **Dikkat:** Tarama `git ls-files` okur: dosyalar en az `git add` edilmemişse boş depo "temiz" görünür.
 **Anahtar:** tara.py, depolar.txt, çıkış 2, guvenlik issue
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+24 canlı sitenin ana sayfası 7 Aralık 2026'da Windows'tan istenip gelen güvenlik başlıkları okundu.
+
+### Canlı sitelerin güvenlik başlıkları
+**Nerede:** Tarayıcıda F12 → Ağ → sayfa isteği → Yanıt başlıkları · ya da `curl -sI https://<site>`
+**Ne işe yarar:** Başlıklar tarayıcıya "bu sayfayı nasıl koru" der. Hepsinin her sitede olması, tek bir sitede unutulanı kolay fark ettirir.
+**Sayılar:** HSTS = 24 sitenin hepsinde (1 yıl; ShiftFlow'da ayrıca includeSubDomains); X-Content-Type-Options nosniff = hepsinde; Permissions-Policy = Kesit dışında hepsinde; CSP başlığı = 22 sitede; X-Frame-Options = Zaman Etüdü ve Kesit dışında hepsinde
+**Ağaç:** Farklı olanlar
+- Sırdaş: CSP başlıkta değil, sayfanın içinde `<meta http-equiv>` etiketinde. Bilerek: dosya bilgisayardan da açılabilsin diye. Meta etiketi `frame-ancestors`'u desteklemez; onu X-Frame-Options DENY karşılıyor
+- Kesit (GitHub Pages): GitHub Pages başlık eklemeye izin vermez; CSP sayfalarda meta etiketiyle var, X-Frame-Options ve Permissions-Policy yok
+- Video Zaman Etüdü: X-Frame-Options yok; CSP'deki frame-ancestors aynı işi görüyorsa sorun değil, bakılmalı
+- `script-src 'unsafe-inline'`: ysfdurak.com, İvme, Pusula, Aday, İngilizce Atölyesi. Next.js ve tek dosyalık sayfalar satır içi betik kullanır; daha sıkı yol nonce (her istekte değişen anahtar) ya da özet (hash)
+- Cross-Origin-Opener-Policy: Destek, Pusula, Diyalog, Sırdaş ve Kesit'te yok
+**Dikkat:** Hiçbir ana sayfa çerez göndermiyor: giriş yapılmadan oturum çerezi oluşmuyor. Doğrusu bu.
+**Anahtar:** HSTS 24/24, meta CSP, GitHub Pages başlık koyamaz, unsafe-inline, nonce, COOP
+

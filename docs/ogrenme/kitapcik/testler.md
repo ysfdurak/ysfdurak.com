@@ -136,3 +136,29 @@ powershell -ExecutionPolicy Bypass -File tools\desktop-e2e-kur.ps1 -Simdi     # 
 **Nerede:** Test stratejisi
 **Ne işe yarar:** Tabanda çok sayıda hızlı birim testi, ortada daha az entegrasyon testi, tepede az sayıda yavaş uçtan uca (tarayıcı) test. Ters piramit (her şeyi tarayıcıyla test etmek) yavaş ve kırılgandır.
 **Anahtar:** çok birim, az uçtan uca, hızlı taban
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Depolardaki `DURUM.md` dosyalarından ve iş akışlarından okunan gerçek sayılar (7 Aralık 2026).
+
+### Hangi projede kaç test var
+**Nerede:** Her deponun `DURUM.md`'si ve `.github/workflows/` klasörü
+**Ne işe yarar:** Test sayısı tek başına kalite ölçüsü değildir ama hangi projenin ne kadar korunduğunu gösterir. Sayılar her PR'da CI'da çalışır.
+**Sayılar:** ShiftFlow = 421; Emanet = 169; Pusula = 119; Sorgu Haritası = 91; Nabız = 49; Kalkan = 44; Arıza Defteri = 35; Nabız Analiz = 34; Zimmet = 32
+**Dikkat:** Sorgu Haritası'nda 91 testin hepsi geçerken Store Sales dosyasında 13 yanlış alarm çıktı: testler kurgu veriyle yazılmıştı, gerçek dosyada tablo adı yazılmamış sütun yoktu. Gerçek bir örnek dosyayla bir deneme, en az bir birim testi kadar değerlidir; bulunan hata da hemen regresyon testine dönüştürüldü.
+**Anahtar:** test sayısı, DURUM.md, gerçek dosyayla deneme, regresyon testi
+
+### Her depoda aynı iş akışları
+**Nerede:** `.github/workflows/`
+**Ne işe yarar:** Depolar aynı kalıbı kullanır, böylece bir projede öğrenilen her yerde geçerlidir.
+**Ağaç:** Ortak iş akışları
+- test.yml / ci.yml / checks.yml: her PR'da testler
+- durum.yml: her depoda; DURUM.md'yi günceller
+- cf-derleme.yml: Cloudflare'e giden projelerde derleme denetimi
+- surum.yml: sürüm paketi (Sorgu Haritası, İvme, Destek)
+- windows.yml / masaustu.yml / windows-paket.yml: Windows paketi (ShiftFlow, Video Zaman Etüdü, Duruş, Destek)
+- yuk-testi.yml: Pusula'da; ortak gece yük testi ysfdurak.com'dan bütün sunucu projelerine çalışır
+- ortak.yml: Sorgu Haritası'nda; Measure Sieve ile ortak Power BI okuyucusunun aynı kaldığını denetler
+**Senin projelerinde:** Playwright (tarayıcıyı programla gezen test) Emanet ve Pusula'da var.
+**Anahtar:** ortak iş akışı, durum.yml, ortak.yml, yuk-testi.yml, Playwright
+

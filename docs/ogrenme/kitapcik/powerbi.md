@@ -123,3 +123,32 @@ PBIP-TMDL: klasör; her tablo ayrı metin dosyası; Git farkı okunur
 **Ne işe yarar:** RLS satırları kullanıcıya göre süzer, OLS tablo ya da sütunu gizler. Rol üyeleri dosyada değil Power BI Service'te atanır.
 **Senin projelerinde:** Measure Sieve 1.3.0 rol denetimi dört durumu bildiriyor: boş rol, her zaman doğru filtre, ilişkisiz tabloya filtre, Read dışı izin. Etkisiz rol paylaşımda sessiz veri sızıntısı demek.
 **Anahtar:** RLS, OLS, Service, boş rol
+
+## Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)
+
+Microsoft'un örnek dosyası Store Sales'in .pbix ve PBIP biçimleri, 7 Aralık 2026'da Sorgu Haritası ve Measure Sieve ile tarandı. Gerçek bir dosyanın neler öğrettiğini gösterir.
+
+### Modelin boyu
+**Nerede:** Store Sales.pbix · Store Sales.SemanticModel/definition/tables/*.tmdl
+**Ne işe yarar:** Aracın raporundaki ilk satırlar modelin ne kadar büyük olduğunu ve neyin kullanılmadığını söyler.
+**Sayılar:** Tablo = 7; Ölçü = 32; Görsel = 14; İlişki = 5; Kullanılmayan ölçü = 18; Kullanılmayan sütun = 31
+**Dikkat:** 32 ölçünün 18'i raporda hiçbir görselde kullanılmıyor. Örnek dosyada bu doğal; kendi raporunda böyle bir oran, modeli sadeleştirme fırsatıdır. Silmeden önce ölçünün başka ölçülerin içinde kullanılıp kullanılmadığına bak (Measure Sieve bunu soy ağacında gösterir).
+**Anahtar:** kullanılmayan ölçü, soy ağacı, sadeleştirme
+
+### Tablo adı yazılmamış sütun: [Sütun] mu, 'Tablo'[Sütun] mu?
+**Nerede:** Store tablosundaki ölçü: `AVERAGE([SellingAreaSize])`
+**Ne işe yarar:** DAX'ta köşeli parantezli bir ad hem ölçü hem sütun olabilir. Tablo adı yazılmamış sütunu Power BI ölçünün kendi tablosunda arar; ölçü çalışır. Ama ölçü başka tabloya taşınırsa ya da aynı adda bir ölçü eklenirse anlamı değişir ve okuyan kişi ikisini ayırt edemez.
+**Nasıl:**
+```
+Doğru alışkanlık:  ölçü  → [Toplam Satış]          (tablo adı yok)
+                   sütun → 'Store'[SellingAreaSize] (tablo adıyla)
+```
+**Senin projelerinde:** Sorgu Haritası 0.7.1 bu yazımı "modelde olmayan alan" sanıp 13 yanlış yüksek bulgu verdi; 0.7.2'de düzeltildi ve yerine bilgi düzeyinde "tablo adını yazın" önerisi geldi.
+**Anahtar:** tablo adsız sütun, ölçünün tablosu, 'Tablo'[Sütun], yaygın kural
+
+### İki araç birbirini doğrular
+**Nerede:** Sorgu Haritası (VS Code ve komut satırı) · Measure Sieve
+**Ne işe yarar:** Sorgu Haritası'nın Power BI okuyucusu Measure Sieve ile ortak koddur. Aynı dosyayı iki farklı yoldan tarayıp sayıları karşılaştırmak hatayı ortaya çıkarır: VS Code'daki tarama ile komut satırı aynı sayıları verdi (0 yüksek, 16 orta, 26 bilgi).
+**Senaryo:** Aracın verdiği bir "yüksek" bulguya güvenmeli misin? → Önce birini elle doğrula: modelin TMDL dosyasında o alan var mı, raporun soy ağacı onu gösteriyor mu? Rapor kendi içinde çelişiyorsa sorun araçtadır.
+**Anahtar:** ortak okuyucu, iki yoldan tarama, TMDL ile doğrulama
+

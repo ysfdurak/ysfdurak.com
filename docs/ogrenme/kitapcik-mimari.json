@@ -1060,6 +1060,228 @@
       ]
     },
     {
+      "id": "km-mimari-18",
+      "tur": "yaz",
+      "soru": "Projeler nerede çalışıyor: üç ev: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir projenin nerede çalışacağı, onun verisi olup olmadığına ve sürekli açık bir sürece ihtiyaç duyup duymadığına göre seçildi. Kural basit: kalıcı ortak veri ya da giriş varsa sunucu (VPS), yoksa Cloudflare.",
+      "ozet": {
+        "konu": "Projeler nerede çalışıyor: üç ev",
+        "arka": "**Nerede:** Her deponun kökü: `deploy/docker-compose.ortak.yml` varsa sunucu, `wrangler.jsonc` varsa Cloudflare\n\n**Ne işe yarar:** Bir projenin nerede çalışacağı, onun verisi olup olmadığına ve sürekli açık bir sürece ihtiyaç duyup duymadığına göre seçildi. Kural basit: kalıcı ortak veri ya da giriş varsa sunucu (VPS), yoksa Cloudflare.",
+        "nerede": "Her deponun kökü: `deploy/docker-compose.ortak.yml` varsa sunucu, `wrangler.jsonc` varsa Cloudflare",
+        "ne": "Bir projenin nerede çalışacağı, onun verisi olup olmadığına ve sürekli açık bir sürece ihtiyaç duyup duymadığına göre seçildi. Kural basit: kalıcı ortak veri ya da giriş varsa sunucu (VPS), yoksa Cloudflare.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "24 depo",
+          "alt": [
+            {
+              "ad": "Sunucu (VPS, Docker) [10 proje + ölçüm servisi = 11 kap]",
+              "alt": [
+                {
+                  "ad": "Pusula, Destek Merkezi, Diyalog, Termin, Emanet, Zimmet, Kalkan, Nabız, Nabız Analiz, Arıza Defteri",
+                  "alt": []
+                },
+                {
+                  "ad": "ölçüm servisi (olcum): ysfdurak.com deposunun `sunucu/olcum` klasöründe",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "Cloudflare (statik sayfa + Worker) [13 proje]",
+              "alt": [
+                {
+                  "ad": "Aday, İvme: Next.js uygulaması Worker'da, veri D1'de",
+                  "alt": []
+                },
+                {
+                  "ad": "Sorgu Haritası, Measure Sieve, Kıyas, Sırdaş, Teşvik, Sentetik Veri, Duruş, İngilizce Atölyesi, Video Zaman Etüdü, Bütçe demosu, ShiftFlow demosu: veri tarayıcıda kalır",
+                  "alt": []
+                }
+              ]
+            },
+            {
+              "ad": "GitHub Pages [1]: Kesit",
+              "alt": []
+            },
+            {
+              "ad": "Masaüstü paketi [5]: ShiftFlow ve Video Zaman Etüdü (Windows), Duruş (masaüstü), Destek Merkezi (Windows paketi), Bütçe (Excel VBA)",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "mimari",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "üç ev",
+        "VPS = kalıcı ortak veri",
+        "Cloudflare = tarayıcıda işlem",
+        "D1",
+        "Next.js on Workers"
+      ],
+      "ipuclari": [
+        "Her deponun kökü: `deploy/docker-compose.ortak.yml` varsa sunucu, `wrangler.jsonc` varsa Cloudflare",
+        "Uygulama mimarisi › Bizde gerçekte ne var (Aralık 2026)",
+        "Bir projenin nerede çalışacağı, onun…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Projeler nerede çalışıyor: üç ev"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-18s",
+      "tur": "senaryo",
+      "soru": "Yeni bir projede kullanıcı dosya yükleyip sonucu görecek, kayıt tutulmayacak. Nereye koyarsın?",
+      "cevap": "Cloudflare: dosya tarayıcıda işlenir, sunucu gerekmez, ücretsizdir ve kendiliğinden ölçeklenir. Ortak kayıt ve giriş eklenirse sunucuya taşınır.",
+      "unite": "mimari",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "üç ev",
+        "VPS = kalıcı ortak veri",
+        "Cloudflare = tarayıcıda işlem",
+        "D1",
+        "Next.js on Workers"
+      ],
+      "ipuclari": [
+        "Her deponun kökü: `deploy/docker-compose.ortak.yml` varsa sunucu, `wrangler.jsonc` varsa Cloudflare",
+        "Uygulama mimarisi › Bizde gerçekte ne var (Aralık 2026)",
+        "Bir projenin nerede çalışacağı, onun…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Projeler nerede çalışıyor: üç ev"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-19",
+      "tur": "yaz",
+      "soru": "Sunucudaki projelerin iç yapısı: çatısız Node ve iki Python: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucudaki Node projelerinin hiçbiri Express gibi bir çatı kullanmıyor. Node'un kendi `node:http` modülüyle küçük bir sunucu kuruluyor, veri Node'un yerleşik `node:sqlite` modülüyle her projenin kendi SQLite dosyasında tutuluyor. Bağımlılık neredeyse yok: çoğunda yalnız MCP kütüphanesi ve zod. Dikkat: Sunucuda ortak bir PostgreSQL var, ama projelerin çoğu onu değil kendi SQLite dosyasını kullanıyor. SQLite tek yazarlı küçük-orta yükte yeterli ve yedeği tek dosya. Çok sayıda eş zamanlı yazma gereken bir proje gelirse PostgreSQL'e geçilir; altyapı hazır (veritabanı kitapçığı).",
+      "ozet": {
+        "konu": "Sunucudaki projelerin iç yapısı: çatısız Node ve iki Python",
+        "arka": "**Nerede:** Sunucu projelerinin `server/` klasörü ve `package.json`'ı\n\n**Ne işe yarar:** Sunucudaki Node projelerinin hiçbiri Express gibi bir çatı kullanmıyor. Node'un kendi `node:http` modülüyle küçük bir sunucu kuruluyor, veri Node'un yerleşik `node:sqlite` modülüyle her projenin kendi SQLite dosyasında tutuluyor. Bağımlılık neredeyse yok: çoğunda yalnız MCP kütüphanesi ve zod.\n\n**Dikkat:** Sunucuda ortak bir PostgreSQL var, ama projelerin çoğu onu değil kendi SQLite dosyasını kullanıyor. SQLite tek yazarlı küçük-orta yükte yeterli ve yedeği tek dosya. Çok sayıda eş zamanlı yazma gereken bir proje gelirse PostgreSQL'e geçilir; altyapı hazır (veritabanı kitapçığı).",
+        "nerede": "Sunucu projelerinin `server/` klasörü ve `package.json`'ı",
+        "ne": "Sunucudaki Node projelerinin hiçbiri Express gibi bir çatı kullanmıyor. Node'un kendi `node:http` modülüyle küçük bir sunucu kuruluyor, veri Node'un yerleşik `node:sqlite` modülüyle her projenin kendi SQLite dosyasında tutuluyor. Bağımlılık neredeyse yok: çoğunda yalnız MCP kütüphanesi ve zod.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sunucuda ortak bir PostgreSQL var, ama projelerin çoğu onu değil kendi SQLite dosyasını kullanıyor. SQLite tek yazarlı küçük-orta yükte yeterli ve yedeği tek dosya. Çok sayıda eş zamanlı yazma gereken bir proje gelirse PostgreSQL'e geçilir; altyapı hazır (veritabanı kitapçığı).",
+        "kars": [
+          {
+            "baslik": "Node + node",
+            "maddeler": [
+              "http + node:sqlite | Pusula, Destek, Diyalog, Zimmet, Kalkan, Nabız, Arıza Defteri | az bağımlılık, hızlı açılış, saldırı yüzeyi küçük"
+            ]
+          },
+          {
+            "baslik": "Node + node",
+            "maddeler": [
+              "http, verisiz | Termin | hesap motoru",
+              "benzetimi çalıştırıp sonucu döner"
+            ]
+          }
+        ]
+      },
+      "unite": "mimari",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "çatısız Node",
+        "node:http",
+        "node:sqlite",
+        "FastAPI",
+        "Drizzle",
+        "bağımlılık azlığı"
+      ],
+      "ipuclari": [
+        "Sunucu projelerinin `server/` klasörü ve `package.json`'ı",
+        "Uygulama mimarisi › Bizde gerçekte ne var (Aralık 2026)",
+        "Sunucudaki Node projelerinin hiçbiri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### Sunucudaki projelerin iç yapısı: çatısız Node ve iki Python"
+        }
+      ]
+    },
+    {
+      "id": "km-mimari-20",
+      "tur": "yaz",
+      "soru": "İkili yapı (web + MCP) bizde nerede: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı çekirdek hem web arayüzüne hem yapay zekâ asistanına (MCP) hizmet eder. Projelerin yarısından fazlası böyle kuruldu.",
+      "ozet": {
+        "konu": "İkili yapı (web + MCP) bizde nerede",
+        "arka": "**Nerede:** `mcp/` klasörü ya da sunucuda `/mcp` adresi\n\n**Ne işe yarar:** Aynı çekirdek hem web arayüzüne hem yapay zekâ asistanına (MCP) hizmet eder. Projelerin yarısından fazlası böyle kuruldu.",
+        "nerede": "`mcp/` klasörü ya da sunucuda `/mcp` adresi",
+        "ne": "Aynı çekirdek hem web arayüzüne hem yapay zekâ asistanına (MCP) hizmet eder. Projelerin yarısından fazlası böyle kuruldu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "MCP'li projeler",
+          "alt": [
+            {
+              "ad": "Sunucuda `/mcp` adresi: Pusula ve Termin (MCP Apps: asistanın içinde ekran da açılır), Arıza Defteri, Diyalog, Kalkan, Nabız, Zimmet, Emanet",
+              "alt": []
+            },
+            {
+              "ad": "Yerel `mcp/` klasörü (bilgisayarda çalışır): Sorgu Haritası, Measure Sieve, Kıyas, Sırdaş, Teşvik, Sentetik Veri",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "mimari",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "ikili yapı",
+        "/mcp",
+        "MCP Apps",
+        "yerel MCP"
+      ],
+      "ipuclari": [
+        "`mcp/` klasörü ya da sunucuda `/mcp` adresi",
+        "Uygulama mimarisi › Bizde gerçekte ne var (Aralık 2026)",
+        "Aynı çekirdek hem web arayüzüne hem…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mimari.md",
+          "alinti": "### İkili yapı (web + MCP) bizde nerede"
+        }
+      ]
+    },
+    {
       "id": "km-pwa-mobil-01",
       "tur": "yaz",
       "soru": "Tarayıcı bir uygulama platformudur: ne işe yarar, ne zaman kullanılır?",
@@ -1914,6 +2136,66 @@
       ]
     },
     {
+      "id": "km-pwa-mobil-15",
+      "tur": "yaz",
+      "soru": "Hangi projeler çevrimdışı çalışır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Service worker, sayfanın dosyalarını önbelleğe alıp internet yokken de açılmasını sağlar. Manifest, telefonda \"ana ekrana ekle\" ile uygulama gibi açılmasını sağlar. Senin projelerinde: Duruş ve Sırdaş'a bir manifest eklemek onları telefonda kurulabilir yapar; ikisi de verisini bilgisayarda tuttuğu için PWA'ya çok uygun. Öneri. Dikkat: Canlı sayfalardaki denetim \"hiçbir sayfada yok\" dedi; yanlıştı. Windows PowerShell 5.1, Brotli ile sıkıştırılmış sayfayı açamadığı için sayfa içeriğini okuyamadı (hata defteri). Doğru sonuç depodan alındı.",
+      "ozet": {
+        "konu": "Hangi projeler çevrimdışı çalışır",
+        "arka": "**Nerede:** Depoda `sw.js` ve `navigator.serviceWorker.register` · `manifest.webmanifest`\n\n**Ne işe yarar:** Service worker, sayfanın dosyalarını önbelleğe alıp internet yokken de açılmasını sağlar. Manifest, telefonda \"ana ekrana ekle\" ile uygulama gibi açılmasını sağlar.\n\n**Senin projelerinde:** Duruş ve Sırdaş'a bir manifest eklemek onları telefonda kurulabilir yapar; ikisi de verisini bilgisayarda tuttuğu için PWA'ya çok uygun. Öneri.\n\n**Dikkat:** Canlı sayfalardaki denetim \"hiçbir sayfada yok\" dedi; yanlıştı. Windows PowerShell 5.1, Brotli ile sıkıştırılmış sayfayı açamadığı için sayfa içeriğini okuyamadı (hata defteri). Doğru sonuç depodan alındı.",
+        "nerede": "Depoda `sw.js` ve `navigator.serviceWorker.register` · `manifest.webmanifest`",
+        "ne": "Service worker, sayfanın dosyalarını önbelleğe alıp internet yokken de açılmasını sağlar. Manifest, telefonda \"ana ekrana ekle\" ile uygulama gibi açılmasını sağlar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Duruş ve Sırdaş'a bir manifest eklemek onları telefonda kurulabilir yapar; ikisi de verisini bilgisayarda tuttuğu için PWA'ya çok uygun. Öneri.",
+        "dikkat": "Canlı sayfalardaki denetim \"hiçbir sayfada yok\" dedi; yanlıştı. Windows PowerShell 5.1, Brotli ile sıkıştırılmış sayfayı açamadığı için sayfa içeriğini okuyamadı (hata defteri). Doğru sonuç depodan alındı.",
+        "agac": {
+          "ad": "Bizdeki durum",
+          "alt": [
+            {
+              "ad": "Service worker + manifest: İngilizce Atölyesi, Kesit; tam PWA, ana ekrana eklenebilir",
+              "alt": []
+            },
+            {
+              "ad": "Yalnız service worker: Duruş (yalnız web sürümünde; masaüstü sürümde gerek yok), Sırdaş, Video Zaman Etüdü; çevrimdışı açılır ama \"uygulama gibi kur\" önerisi çıkmaz",
+              "alt": []
+            },
+            {
+              "ad": "Hiçbiri: diğerleri; sunucu projeleri zaten internet ister",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "pwa-mobil",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "service worker",
+        "manifest",
+        "çevrimdışı",
+        "ana ekrana ekle",
+        "Brotli"
+      ],
+      "ipuclari": [
+        "Depoda `sw.js` ve `navigator.serviceWorker.register` · `manifest.webmanifest`",
+        "PWA ve mobil uygulama › Bizde gerçekte ne var (Aralık 2026)",
+        "Service worker, sayfanın dosyalarını…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/pwa-mobil.md",
+          "alinti": "### Hangi projeler çevrimdışı çalışır"
+        }
+      ]
+    },
+    {
       "id": "km-bildirim-01",
       "tur": "yaz",
       "soru": "Çekme ve itme (pull ve push): ne işe yarar, ne zaman kullanılır?",
@@ -2721,6 +3003,90 @@
         {
           "dosya": "docs/ogrenme/kitapcik/bildirim.md",
           "alinti": "### Bildirim tercihleri ve abonelikten çıkma"
+        }
+      ]
+    },
+    {
+      "id": "km-bildirim-15",
+      "tur": "yaz",
+      "soru": "ntfy: Diyalog ve Nabız: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki projede de aynı kalıp: `BILDIRIM_URL` adresine düz metin POST edilir. Adres ntfy.sh konusu olursa telefona anında bildirim gelir; düz metin kabul eden başka bir web kancası da olur. Değişken boşsa hiçbir şey gönderilmez. Senin projelerinde: Nabız'da şefe sabah özeti bu yolla gider; boşsa özet yalnız ekranda görünür. Dikkat: ntfy konusu herkese açık bir adrestir; konu adını tahmin edilemez yap ve bildirime kişisel veri koyma.",
+      "ozet": {
+        "konu": "ntfy: Diyalog ve Nabız",
+        "arka": "**Nerede:** `server/bildirim.js` · ortam değişkeni `BILDIRIM_URL`\n\n**Ne işe yarar:** İki projede de aynı kalıp: `BILDIRIM_URL` adresine düz metin POST edilir. Adres ntfy.sh konusu olursa telefona anında bildirim gelir; düz metin kabul eden başka bir web kancası da olur. Değişken boşsa hiçbir şey gönderilmez.\n\n**Senin projelerinde:** Nabız'da şefe sabah özeti bu yolla gider; boşsa özet yalnız ekranda görünür.\n\n**Dikkat:** ntfy konusu herkese açık bir adrestir; konu adını tahmin edilemez yap ve bildirime kişisel veri koyma.",
+        "nerede": "`server/bildirim.js` · ortam değişkeni `BILDIRIM_URL`",
+        "ne": "İki projede de aynı kalıp: `BILDIRIM_URL` adresine düz metin POST edilir. Adres ntfy.sh konusu olursa telefona anında bildirim gelir; düz metin kabul eden başka bir web kancası da olur. Değişken boşsa hiçbir şey gönderilmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Nabız'da şefe sabah özeti bu yolla gider; boşsa özet yalnız ekranda görünür.",
+        "dikkat": "ntfy konusu herkese açık bir adrestir; konu adını tahmin edilemez yap ve bildirime kişisel veri koyma."
+      },
+      "unite": "bildirim",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "BILDIRIM_URL",
+        "düz metin POST",
+        "ntfy konusu",
+        "boşsa gönderilmez"
+      ],
+      "ipuclari": [
+        "`server/bildirim.js` · ortam değişkeni `BILDIRIM_URL`",
+        "Bildirim › Bizde gerçekte ne var (Aralık 2026)",
+        "İki projede de aynı kalıp:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/bildirim.md",
+          "alinti": "### ntfy: Diyalog ve Nabız"
+        }
+      ]
+    },
+    {
+      "id": "km-bildirim-16",
+      "tur": "yaz",
+      "soru": "Server-Sent Events bizde ne için: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Projelerde görülen `text/event-stream` yanıtları kullanıcıya bildirim için değil; MCP'nin akış taşımasının (Streamable HTTP) parçası. Asistan uzun süren bir aracın ara sonuçlarını bu yolla alır. Senin projelerinde: Pusula'daki uygulama içi bildirimler (ör. size atanan iş) `notificationRules` kurallarıyla üretilir ve sayfada gösterilir; telefona gitmez.",
+      "ozet": {
+        "konu": "Server-Sent Events bizde ne için",
+        "arka": "**Nerede:** Sunucu projelerinde `/mcp` adresi (`accept: application/json, text/event-stream`)\n\n**Ne işe yarar:** Projelerde görülen `text/event-stream` yanıtları kullanıcıya bildirim için değil; MCP'nin akış taşımasının (Streamable HTTP) parçası. Asistan uzun süren bir aracın ara sonuçlarını bu yolla alır.\n\n**Senin projelerinde:** Pusula'daki uygulama içi bildirimler (ör. size atanan iş) `notificationRules` kurallarıyla üretilir ve sayfada gösterilir; telefona gitmez.",
+        "nerede": "Sunucu projelerinde `/mcp` adresi (`accept: application/json, text/event-stream`)",
+        "ne": "Projelerde görülen `text/event-stream` yanıtları kullanıcıya bildirim için değil; MCP'nin akış taşımasının (Streamable HTTP) parçası. Asistan uzun süren bir aracın ara sonuçlarını bu yolla alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Pusula'daki uygulama içi bildirimler (ör. size atanan iş) `notificationRules` kurallarıyla üretilir ve sayfada gösterilir; telefona gitmez.",
+        "dikkat": ""
+      },
+      "unite": "bildirim",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "SSE = MCP taşıması",
+        "Streamable HTTP",
+        "uygulama içi bildirim",
+        "Web Push yok"
+      ],
+      "ipuclari": [
+        "Sunucu projelerinde `/mcp` adresi (`accept: application/json, text/event-stream`)",
+        "Bildirim › Bizde gerçekte ne var (Aralık 2026)",
+        "Projelerde görülen `text/event-stream`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/bildirim.md",
+          "alinti": "### Server-Sent Events bizde ne için"
         }
       ]
     },
@@ -3562,6 +3928,65 @@
     },
     {
       "id": "km-kimlik-15",
+      "tur": "yaz",
+      "soru": "Projelerde giriş nasıl yapılıyor: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her projede ihtiyaca göre farklı yol seçildi; hepsinde ortak kurallar aynı: parola özetle saklanır, oturum çerezi HttpOnly ve SameSite. Dikkat: Giriş gerektiren uçlar oturum yokken 401 dönüyor (Zimmet ve Kalkan'ın `/api/durum` ucu). Ana sayfaların hiçbirinin çerez göndermemesi, çerezin yalnız girişte oluştuğunu gösterir: çerez onayı penceresine gerek kalmaz.",
+      "ozet": {
+        "konu": "Projelerde giriş nasıl yapılıyor",
+        "arka": "**Nerede:** Sunucu projelerinin `server/` klasörü\n\n**Ne işe yarar:** Her projede ihtiyaca göre farklı yol seçildi; hepsinde ortak kurallar aynı: parola özetle saklanır, oturum çerezi HttpOnly ve SameSite.\n\n**Dikkat:** Giriş gerektiren uçlar oturum yokken 401 dönüyor (Zimmet ve Kalkan'ın `/api/durum` ucu). Ana sayfaların hiçbirinin çerez göndermemesi, çerezin yalnız girişte oluştuğunu gösterir: çerez onayı penceresine gerek kalmaz.",
+        "nerede": "Sunucu projelerinin `server/` klasörü",
+        "ne": "Her projede ihtiyaca göre farklı yol seçildi; hepsinde ortak kurallar aynı: parola özetle saklanır, oturum çerezi HttpOnly ve SameSite.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Giriş gerektiren uçlar oturum yokken 401 dönüyor (Zimmet ve Kalkan'ın `/api/durum` ucu). Ana sayfaların hiçbirinin çerez göndermemesi, çerezin yalnız girişte oluştuğunu gösterir: çerez onayı penceresine gerek kalmaz.",
+        "kars": [],
+        "sayilar": [
+          [
+            "SameSite",
+            "Lax = Pusula, Kalkan, Nabız, Zimmet, Emanet"
+          ],
+          [
+            "SameSite",
+            "Strict + Lax = Destek"
+          ],
+          [
+            "Ana sayfada çerez gönderen site",
+            "0 (24 site)"
+          ]
+        ]
+      },
+      "unite": "kimlik",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "scrypt",
+        "HttpOnly",
+        "SameSite Lax",
+        "Google OAuth",
+        "CSRF",
+        "girişten önce çerez yok"
+      ],
+      "ipuclari": [
+        "Sunucu projelerinin `server/` klasörü",
+        "Kullanıcı hesabı ve kimlik › Bizde gerçekte ne var (Aralık 2026)",
+        "Her projede ihtiyaca göre farklı yol…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/kimlik.md",
+          "alinti": "### Projelerde giriş nasıl yapılıyor"
+        }
+      ]
+    },
+    {
+      "id": "km-kimlik-16",
       "tur": "yaz",
       "soru": "Google Cloud'da OAuth istemcisi açmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Pusula'da parola saklamamak için giriş Google hesabıyla yapıldı. Google'a \"bu uygulama kullanıcı adına kimlik soracak\" diye tanıtmak için bir OAuth istemcisi açıldı. Dikkat: Yönlendirme adresi bir karakter bile farklıysa Google `redirect_uri_mismatch` hatası verir. İstemci gizli anahtarı parola gibidir: depoya ve sohbete girmez. Pusula'ya eklenmemiş bir Google hesabı giriş yapsa da içeri alınmaz: kimlik Google'da, yetki Pusula'da.",
@@ -4556,6 +4981,189 @@
         {
           "dosya": "docs/ogrenme/kitapcik/api-http.md",
           "alinti": "### Microsoft Graph"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-17",
+      "tur": "yaz",
+      "soru": "Sağlık uçları: hepsi cevap veriyor, biçimleri farklı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İzleme ve yük testi bu adrese bakar; 200 dönüyorsa uygulama ayakta. Dikkat: Dört farklı biçim var. İzleme aracı yalnız durum koduna (200) baktığı için bugün sorun değil; ama yeni projede tek biçim seçmek iyi olur: `GET /healthz` → 200 ve `{\"ok\":true}`. Öneri; yapılmadı.",
+      "ozet": {
+        "konu": "Sağlık uçları: hepsi cevap veriyor, biçimleri farklı",
+        "arka": "**Nerede:** `https://<proje>.ysfdurak.com/healthz`\n\n**Ne işe yarar:** İzleme ve yük testi bu adrese bakar; 200 dönüyorsa uygulama ayakta.\n\n**Dikkat:** Dört farklı biçim var. İzleme aracı yalnız durum koduna (200) baktığı için bugün sorun değil; ama yeni projede tek biçim seçmek iyi olur: `GET /healthz` → 200 ve `{\"ok\":true}`. Öneri; yapılmadı.",
+        "nerede": "`https://<proje>.ysfdurak.com/healthz`",
+        "ne": "İzleme ve yük testi bu adrese bakar; 200 dönüyorsa uygulama ayakta.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Dört farklı biçim var. İzleme aracı yalnız durum koduna (200) baktığı için bugün sorun değil; ama yeni projede tek biçim seçmek iyi olur: `GET /healthz` → 200 ve `{\"ok\":true}`. Öneri; yapılmadı.",
+        "agac": {
+          "ad": "Bizdeki cevaplar",
+          "alt": [
+            {
+              "ad": "`{\"ok\":true}`: Pusula, Diyalog, Emanet, Zimmet, Kalkan, Nabız, Arıza Defteri",
+              "alt": []
+            },
+            {
+              "ad": "`ok` (düz metin): Destek",
+              "alt": []
+            },
+            {
+              "ad": "`{\"durum\":\"ok\"}`: Termin",
+              "alt": []
+            },
+            {
+              "ad": "`/saglik`: ölçüm servisi (olcum) farklı yol kullanıyor; `/healthz` 404 döner",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "api-http",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "/healthz",
+        "200",
+        "tek biçim",
+        "olcum /saglik"
+      ],
+      "ipuclari": [
+        "`https://<proje>.ysfdurak.com/healthz`",
+        "API ve HTTP › Bizde gerçekte ne var (Aralık 2026)",
+        "İzleme ve yük testi bu adrese bakar;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Sağlık uçları: hepsi cevap veriyor, biçimleri farklı"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-18",
+      "tur": "yaz",
+      "soru": "Korunan uç 401 döner: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Giriş gerektiren bir uç, oturum yokken 401 (kimliğini bilmiyorum) döner. Diyalog'un `/api/durum` ucu ise herkese açık; senaryo listesini döner. 404 dönenlerde bu adres hiç yok.",
+      "ozet": {
+        "konu": "Korunan uç 401 döner",
+        "arka": "**Nerede:** `https://zimmet.ysfdurak.com/api/durum` · `https://kalkan.ysfdurak.com/api/durum`\n\n**Ne işe yarar:** Giriş gerektiren bir uç, oturum yokken 401 (kimliğini bilmiyorum) döner. Diyalog'un `/api/durum` ucu ise herkese açık; senaryo listesini döner. 404 dönenlerde bu adres hiç yok.",
+        "nerede": "`https://zimmet.ysfdurak.com/api/durum` · `https://kalkan.ysfdurak.com/api/durum`",
+        "ne": "Giriş gerektiren bir uç, oturum yokken 401 (kimliğini bilmiyorum) döner. Diyalog'un `/api/durum` ucu ise herkese açık; senaryo listesini döner. 404 dönenlerde bu adres hiç yok.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "api-http",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "401 = giriş yok",
+        "403 = yetki yok",
+        "404 = uç yok"
+      ],
+      "ipuclari": [
+        "`https://zimmet.ysfdurak.com/api/durum` · `https://kalkan.ysfdurak.com/api/durum`",
+        "API ve HTTP › Bizde gerçekte ne var (Aralık 2026)",
+        "Giriş gerektiren bir uç, oturum yokken…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Korunan uç 401 döner"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-18s",
+      "tur": "senaryo",
+      "soru": "Bir uç 401 mi, 403 mü dönmeli?",
+      "cevap": "Kim olduğunu bilmiyorsam 401 (giriş yap); kim olduğunu biliyorum ama yetkin yoksa 403.",
+      "unite": "api-http",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "401 = giriş yok",
+        "403 = yetki yok",
+        "404 = uç yok"
+      ],
+      "ipuclari": [
+        "`https://zimmet.ysfdurak.com/api/durum` · `https://kalkan.ysfdurak.com/api/durum`",
+        "API ve HTTP › Bizde gerçekte ne var (Aralık 2026)",
+        "Giriş gerektiren bir uç, oturum yokken…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Korunan uç 401 döner"
+        }
+      ]
+    },
+    {
+      "id": "km-api-http-19",
+      "tur": "yaz",
+      "soru": "Cevap süreleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir isteğin baştan sona süresi: DNS, bağlantı, Cloudflare ve sunucu birlikte. Dikkat: Tek ölçüm; ev internetinden ve ilk istekte bağlantı kurma süresi de dahil. Asıl ölçü gece yük testi ve haftalık istemci performansıdır (testler kitapçığı).",
+      "ozet": {
+        "konu": "Cevap süreleri",
+        "arka": "**Nerede:** Windows'tan, ana sayfa isteği\n\n**Ne işe yarar:** Bir isteğin baştan sona süresi: DNS, bağlantı, Cloudflare ve sunucu birlikte.\n\n**Dikkat:** Tek ölçüm; ev internetinden ve ilk istekte bağlantı kurma süresi de dahil. Asıl ölçü gece yük testi ve haftalık istemci performansıdır (testler kitapçığı).",
+        "nerede": "Windows'tan, ana sayfa isteği",
+        "ne": "Bir isteğin baştan sona süresi: DNS, bağlantı, Cloudflare ve sunucu birlikte.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Tek ölçüm; ev internetinden ve ilk istekte bağlantı kurma süresi de dahil. Asıl ölçü gece yük testi ve haftalık istemci performansıdır (testler kitapçığı).",
+        "sayilar": [
+          [
+            "Cloudflare önbelleğinden gelenler (CF-Cache-Status HIT)",
+            "480–1030 ms"
+          ],
+          [
+            "Sunucu projeleri (DYNAMIC)",
+            "530–1240 ms"
+          ],
+          [
+            "En yavaş",
+            "Sorgu Haritası 2870 ms (ilk istek), Kesit 2280 ms (GitHub Pages)"
+          ]
+        ]
+      },
+      "unite": "api-http",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "CF-Cache-Status HIT/DYNAMIC",
+        "tek ölçüm",
+        "ilk istek yavaş"
+      ],
+      "ipuclari": [
+        "Windows'tan, ana sayfa isteği",
+        "API ve HTTP › Bizde gerçekte ne var (Aralık 2026)",
+        "Bir isteğin baştan sona süresi: DNS,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/api-http.md",
+          "alinti": "### Cevap süreleri"
         }
       ]
     },
@@ -6229,6 +6837,64 @@
     },
     {
       "id": "km-yapay-zeka-16",
+      "tur": "yaz",
+      "soru": "Üç tür yapay zekâ, üç proje: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Yapay zekâ\" tek bir şey değil. Projelerde iş neyse ona uyan tür seçildi. Dikkat: Projelerin büyük çoğunluğu (Sorgu Haritası, Measure Sieve, Sırdaş, Kıyas…) yapay zekâ kullanmıyor; kural tabanlı. Kural, sonucu aynı girdide her zaman aynı verir ve neden öyle olduğu gösterilebilir. Yapay zekâ yalnız kuralın yetmediği yerde kullanıldı.",
+      "ozet": {
+        "konu": "Üç tür yapay zekâ, üç proje",
+        "arka": "**Nerede:** Emanet `emanet/ogrenme.py` · Diyalog `server/config.js` · Duruş tarayıcı kodu\n\n**Ne işe yarar:** \"Yapay zekâ\" tek bir şey değil. Projelerde iş neyse ona uyan tür seçildi.\n\n**Dikkat:** Projelerin büyük çoğunluğu (Sorgu Haritası, Measure Sieve, Sırdaş, Kıyas…) yapay zekâ kullanmıyor; kural tabanlı. Kural, sonucu aynı girdide her zaman aynı verir ve neden öyle olduğu gösterilebilir. Yapay zekâ yalnız kuralın yetmediği yerde kullanıldı.",
+        "nerede": "Emanet `emanet/ogrenme.py` · Diyalog `server/config.js` · Duruş tarayıcı kodu",
+        "ne": "\"Yapay zekâ\" tek bir şey değil. Projelerde iş neyse ona uyan tür seçildi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Projelerin büyük çoğunluğu (Sorgu Haritası, Measure Sieve, Sırdaş, Kıyas…) yapay zekâ kullanmıyor; kural tabanlı. Kural, sonucu aynı girdide her zaman aynı verir ve neden öyle olduğu gösterilebilir. Yapay zekâ yalnız kuralın yetmediği yerde kullanıldı.",
+        "kars": [
+          {
+            "baslik": "Klasik makine öğrenmesi | Emanet | destek çağrısını geçmiş çağrılardan öğrenip yönlendirir",
+            "maddeler": [
+              "TF-IDF (metni sayılara çevirir) + lojistik regresyon",
+              "ucuz, açıklanabilir, sunucuda çalışır"
+            ]
+          },
+          {
+            "baslik": "Dil modeli API'si | Diyalog Atölyesi | konuşma karakteri ve değerlendirici",
+            "maddeler": [
+              "Anthropic API, varsayılan model claude-haiku-5-5 (ortam değişkeniyle değiştirilebilir)"
+            ]
+          }
+        ]
+      },
+      "unite": "yapay-zeka",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "TF-IDF",
+        "lojistik regresyon",
+        "claude-haiku-5-5",
+        "MediaPipe",
+        "kural tabanlı önce"
+      ],
+      "ipuclari": [
+        "Emanet `emanet/ogrenme.py` · Diyalog `server/config.js` · Duruş tarayıcı kodu",
+        "Yapay zekâ › Bizde gerçekte ne var (Aralık 2026)",
+        "\"Yapay zekâ\" tek bir şey değil.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/yapay-zeka.md",
+          "alinti": "### Üç tür yapay zekâ, üç proje"
+        }
+      ]
+    },
+    {
+      "id": "km-yapay-zeka-17",
       "tur": "yaz",
       "soru": "API anahtarı, kredi ve harcama tavanı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Diyalog Atölyesi'nin sunucusu Claude API'yi çağırıyor. Hesaba 100 $ kredi yüklendi; kart eklenmedi ve otomatik yükleme kapalı bırakıldı: kredi bitince harcama kendiliğinden durur, sürpriz fatura olmaz. Anahtar `diyalog-sunucu` adıyla oluşturuldu (hangi anahtarın nerede kullanıldığı belli olsun diye), sohbete yazılmadan kurulum betiğine yapıştırıldı. Sonra konsolda harcama tavanı ve uyarı da kondu. Dikkat: Uygulamadaki sınırlar ziyaretçinin IP'sine bakıyordu; güvenlik taramasında IP'nin taklit edilebildiği ve bu sınırın aşılabildiği bulundu. Düzeltme: gerçek IP yalnız istek Cloudflare'den geliyorsa `CF-Connecting-IP` başlığından alınıyor.",

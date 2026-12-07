@@ -452,3 +452,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir şeyi "girdiye benziyor mu" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır.
 **Koruma:** `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).
 **Anahtar:** kendi çıktısını girdi sanma, ikinci çalıştırma, sahte nesnenin göremediği durum
+
+### PowerShell 5.1 Brotli'li sayfayı okuyamadı
+**Nerede:** Windows · canlı site denetim betiği (7 Aralık 2026)
+**Ne oldu:** Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var.
+**Kök neden:** İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı.
+**Nasıl yakalandı:** Sonuç depodaki koda karşı kontrol edildi; iki yer çelişti.
+**Düzeltme:** Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı.
+**Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim "hiçbirinde yok" diyorsa bir örneği başka yoldan doğrula.
+**Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula
+

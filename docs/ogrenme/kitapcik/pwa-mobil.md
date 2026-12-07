@@ -110,3 +110,19 @@ Flutter: tek kod iki platform; Dart dili; kendi çizim motoru
 React Native: tek kod iki platform; JavaScript ve React; web ekibine yakın
 Sarmalama (Capacitor, TWA): var olan web uygulaması; en hızlı yol; web'in sınırları kalır
 **Anahtar:** yerel en güçlü, Flutter ve React Native tek kod, sarmalama en hızlı
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Depolar tarandı (7 Aralık 2026). Canlı sayfalardan da okunmak istendi ama ölçüm yanlış çıktı (aşağıda "Dikkat").
+
+### Hangi projeler çevrimdışı çalışır
+**Nerede:** Depoda `sw.js` ve `navigator.serviceWorker.register` · `manifest.webmanifest`
+**Ne işe yarar:** Service worker, sayfanın dosyalarını önbelleğe alıp internet yokken de açılmasını sağlar. Manifest, telefonda "ana ekrana ekle" ile uygulama gibi açılmasını sağlar.
+**Ağaç:** Bizdeki durum
+- Service worker + manifest: İngilizce Atölyesi, Kesit; tam PWA, ana ekrana eklenebilir
+- Yalnız service worker: Duruş (yalnız web sürümünde; masaüstü sürümde gerek yok), Sırdaş, Video Zaman Etüdü; çevrimdışı açılır ama "uygulama gibi kur" önerisi çıkmaz
+- Hiçbiri: diğerleri; sunucu projeleri zaten internet ister
+**Dikkat:** Canlı sayfalardaki denetim "hiçbir sayfada yok" dedi; yanlıştı. Windows PowerShell 5.1, Brotli ile sıkıştırılmış sayfayı açamadığı için sayfa içeriğini okuyamadı (hata defteri). Doğru sonuç depodan alındı.
+**Senin projelerinde:** Duruş ve Sırdaş'a bir manifest eklemek onları telefonda kurulabilir yapar; ikisi de verisini bilgisayarda tuttuğu için PWA'ya çok uygun. Öneri.
+**Anahtar:** service worker, manifest, çevrimdışı, ana ekrana ekle, Brotli
+

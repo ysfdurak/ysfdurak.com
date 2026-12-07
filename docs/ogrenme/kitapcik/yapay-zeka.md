@@ -120,6 +120,21 @@ Hiç yapay zekâ: kullanıcı metni dışarı gitmez; maliyet yok (Aday Atölyes
 **Senin projelerinde:** Hâkimiyet sorularının her kaynağı CI'da denetleniyor; belgelerdeki sayılar yeniden ölçülüp düzeltildi (Emanet model başarısı, İvme öneri ölçeği).
 **Anahtar:** test, kaynak denetimi, ölçüm, alan uzmanı
 
+## Bizde gerçekte ne var (Aralık 2026)
+
+Depolar tek tek açılarak yazıldı (7 Aralık 2026): hangi projede hangi tür yapay zekâ var ve neden o seçildi.
+
+### Üç tür yapay zekâ, üç proje
+**Nerede:** Emanet `emanet/ogrenme.py` · Diyalog `server/config.js` · Duruş tarayıcı kodu
+**Ne işe yarar:** "Yapay zekâ" tek bir şey değil. Projelerde iş neyse ona uyan tür seçildi.
+**Karşılaştırma:**
+- Klasik makine öğrenmesi | Emanet | destek çağrısını geçmiş çağrılardan öğrenip yönlendirir: TF-IDF (metni sayılara çevirir) + lojistik regresyon; ucuz, açıklanabilir, sunucuda çalışır
+- Dil modeli API'si | Diyalog Atölyesi | konuşma karakteri ve değerlendirici: Anthropic API, varsayılan model claude-haiku-5-5 (ortam değişkeniyle değiştirilebilir)
+- Tarayıcıda görüntü modeli | Duruş | MediaPipe ile videodan duruş noktaları; görüntü bilgisayardan çıkmaz
+- Claude içinde çalışan sayfa | İngilizce Atölyesi | claude.ai artifact'ı olarak çalışınca Claude'un sağladığı hızlı modeli kullanır; dışarıda bu özellik kapanır
+**Dikkat:** Projelerin büyük çoğunluğu (Sorgu Haritası, Measure Sieve, Sırdaş, Kıyas…) yapay zekâ kullanmıyor; kural tabanlı. Kural, sonucu aynı girdide her zaman aynı verir ve neden öyle olduğu gösterilebilir. Yapay zekâ yalnız kuralın yetmediği yerde kullanıldı.
+**Anahtar:** TF-IDF, lojistik regresyon, claude-haiku-5-5, MediaPipe, kural tabanlı önce
+
 ## Bizim yaptıklarımız: Anthropic API'yi bağlamak (Diyalog Atölyesi)
 
 ### API anahtarı, kredi ve harcama tavanı

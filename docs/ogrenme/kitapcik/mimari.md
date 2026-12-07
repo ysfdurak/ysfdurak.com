@@ -139,3 +139,42 @@ Modüler monolit: tek yayın ama iç sınırları belli modüller; çoğu ürün
 **Dikkat:** Kişisel veri içeren cevap önbelleğe alınmaz (`Cache-Control: no-store`); yeni yayından sonra eski JS dosyası önbellekte kalmasın diye dosya adına sürüm ya da özet eklenir.
 **Senin projelerinde:** Emanet modeli verinin parmak izini önbellek anahtarı yapıyor: veri değişmedikçe yeniden eğitmiyor.
 **Anahtar:** az değişen, no-store kişisel, sürümlü dosya adı, parmak izi
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Bu bölüm 24 proje deposu tek tek açılarak ve sunucudaki kaplar sayılarak yazıldı (7 Aralık 2026). Kavramların bizdeki karşılığını gösterir.
+
+### Projeler nerede çalışıyor: üç ev
+**Nerede:** Her deponun kökü: `deploy/docker-compose.ortak.yml` varsa sunucu, `wrangler.jsonc` varsa Cloudflare
+**Ne işe yarar:** Bir projenin nerede çalışacağı, onun verisi olup olmadığına ve sürekli açık bir sürece ihtiyaç duyup duymadığına göre seçildi. Kural basit: kalıcı ortak veri ya da giriş varsa sunucu (VPS), yoksa Cloudflare.
+**Ağaç:** 24 depo
+- Sunucu (VPS, Docker) [10 proje + ölçüm servisi = 11 kap]
+  - Pusula, Destek Merkezi, Diyalog, Termin, Emanet, Zimmet, Kalkan, Nabız, Nabız Analiz, Arıza Defteri
+  - ölçüm servisi (olcum): ysfdurak.com deposunun `sunucu/olcum` klasöründe
+- Cloudflare (statik sayfa + Worker) [13 proje]
+  - Aday, İvme: Next.js uygulaması Worker'da, veri D1'de
+  - Sorgu Haritası, Measure Sieve, Kıyas, Sırdaş, Teşvik, Sentetik Veri, Duruş, İngilizce Atölyesi, Video Zaman Etüdü, Bütçe demosu, ShiftFlow demosu: veri tarayıcıda kalır
+- GitHub Pages [1]: Kesit
+- Masaüstü paketi [5]: ShiftFlow ve Video Zaman Etüdü (Windows), Duruş (masaüstü), Destek Merkezi (Windows paketi), Bütçe (Excel VBA)
+**Senaryo:** Yeni bir projede kullanıcı dosya yükleyip sonucu görecek, kayıt tutulmayacak. Nereye koyarsın? → Cloudflare: dosya tarayıcıda işlenir, sunucu gerekmez, ücretsizdir ve kendiliğinden ölçeklenir. Ortak kayıt ve giriş eklenirse sunucuya taşınır.
+**Anahtar:** üç ev, VPS = kalıcı ortak veri, Cloudflare = tarayıcıda işlem, D1, Next.js on Workers
+
+### Sunucudaki projelerin iç yapısı: çatısız Node ve iki Python
+**Nerede:** Sunucu projelerinin `server/` klasörü ve `package.json`'ı
+**Ne işe yarar:** Sunucudaki Node projelerinin hiçbiri Express gibi bir çatı kullanmıyor. Node'un kendi `node:http` modülüyle küçük bir sunucu kuruluyor, veri Node'un yerleşik `node:sqlite` modülüyle her projenin kendi SQLite dosyasında tutuluyor. Bağımlılık neredeyse yok: çoğunda yalnız MCP kütüphanesi ve zod.
+**Karşılaştırma:**
+- Node + node:http + node:sqlite | Pusula, Destek, Diyalog, Zimmet, Kalkan, Nabız, Arıza Defteri | az bağımlılık, hızlı açılış, saldırı yüzeyi küçük
+- Node + node:http, verisiz | Termin | hesap motoru; benzetimi çalıştırıp sonucu döner
+- Python + FastAPI | Emanet (SQLite), Nabız Analiz | makine öğrenmesi ve veri analizi Python'da daha rahat
+- Next.js + Drizzle + D1 | Aday, İvme | sunucu yok; Cloudflare Worker'da çalışır
+**Dikkat:** Sunucuda ortak bir PostgreSQL var, ama projelerin çoğu onu değil kendi SQLite dosyasını kullanıyor. SQLite tek yazarlı küçük-orta yükte yeterli ve yedeği tek dosya. Çok sayıda eş zamanlı yazma gereken bir proje gelirse PostgreSQL'e geçilir; altyapı hazır (veritabanı kitapçığı).
+**Anahtar:** çatısız Node, node:http, node:sqlite, FastAPI, Drizzle, bağımlılık azlığı
+
+### İkili yapı (web + MCP) bizde nerede
+**Nerede:** `mcp/` klasörü ya da sunucuda `/mcp` adresi
+**Ne işe yarar:** Aynı çekirdek hem web arayüzüne hem yapay zekâ asistanına (MCP) hizmet eder. Projelerin yarısından fazlası böyle kuruldu.
+**Ağaç:** MCP'li projeler
+- Sunucuda `/mcp` adresi: Pusula ve Termin (MCP Apps: asistanın içinde ekran da açılır), Arıza Defteri, Diyalog, Kalkan, Nabız, Zimmet, Emanet
+- Yerel `mcp/` klasörü (bilgisayarda çalışır): Sorgu Haritası, Measure Sieve, Kıyas, Sırdaş, Teşvik, Sentetik Veri
+**Anahtar:** ikili yapı, /mcp, MCP Apps, yerel MCP
+
