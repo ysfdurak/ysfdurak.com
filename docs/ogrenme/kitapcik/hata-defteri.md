@@ -480,6 +480,15 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Ne oldu:** Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir "\n" yapıştırması komşu hücreyi ezmişti.
 **Kök neden:** Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir.
 **Nasıl yakalandı:** Yazmadan sonra alınan yakın görüntü.
-**Düzeltme:** Hücre F2 ile düzenleme kipine alınıp metin öyle yazılıyor; yapıştırma yalnız hücrenin içine gider. Her yazmadan sonra görüntüyle bakılıyor.
-**Kural:** Excel'e Türkçe/uzun metin yazarken önce F2 (düzenleme kipi), sonra metin, sonra Enter. Seçili hücreye doğrudan yapıştırma yapma; yazdıktan sonra bir alt satırı da kontrol et.
+**Düzeltme:** Önce F2 (düzenleme kipi) denendi; aynı akşam F2'li yazmada ve dosya penceresinin ad kutusunda bile panodan aynı eski tablo geldi: bilgisayarda panoyu geri yazan bir program var. Metinler artık Excel'e yazılmıyor; dosya Linux tarafında hazırlanıp bilgisayara kopyalanıyor, dosya seçimi fareyle yapılıyor.
+**Kural:** Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.
 **Anahtar:** F2 düzenleme kipi, pano, komşu hücre
+
+### PowerShell 5.1 Brotli'li sayfayı okuyamadı
+**Nerede:** Windows · canlı site denetim betiği (7 Aralık 2026)
+**Ne oldu:** Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var.
+**Kök neden:** İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı.
+**Nasıl yakalandı:** Sonuç depodaki koda karşı kontrol edildi; iki yer çelişti.
+**Düzeltme:** Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı.
+**Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim "hiçbirinde yok" diyorsa bir örneği başka yoldan doğrula.
+**Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula

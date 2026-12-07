@@ -5940,6 +5940,256 @@
       ]
     },
     {
+      "id": "ks-veritabani-20",
+      "tur": "yaz",
+      "soru": "Ortak PostgreSQL'i kim kullanıyor: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kurulumda her proje için ayrı veritabanı ve kullanıcı açılabilsin diye ortak bir PostgreSQL kuruldu (`sunucu/db-olustur.sh <ad>`). Bugün onu yalnız ölçüm servisi kullanıyor; projelerin hepsi kendi SQLite dosyasında çalışıyor (mimari kitapçığı). Dikkat: \"Boş\" veritabanı 7,7 MB tutar: bu, PostgreSQL'in her veritabanına koyduğu sistem kataloğudur, veri değil.",
+      "ozet": {
+        "konu": "Ortak PostgreSQL'i kim kullanıyor",
+        "arka": "**Nerede:** Sunucu · `postgres` kabı (postgres:18-alpine), yalnız `db` ağında\n\n**Ne işe yarar:** Kurulumda her proje için ayrı veritabanı ve kullanıcı açılabilsin diye ortak bir PostgreSQL kuruldu (`sunucu/db-olustur.sh <ad>`). Bugün onu yalnız ölçüm servisi kullanıyor; projelerin hepsi kendi SQLite dosyasında çalışıyor (mimari kitapçığı).\n\n**Dikkat:** \"Boş\" veritabanı 7,7 MB tutar: bu, PostgreSQL'in her veritabanına koyduğu sistem kataloğudur, veri değil.",
+        "nerede": "Sunucu · `postgres` kabı (postgres:18-alpine), yalnız `db` ağında",
+        "ne": "Kurulumda her proje için ayrı veritabanı ve kullanıcı açılabilsin diye ortak bir PostgreSQL kuruldu (`sunucu/db-olustur.sh <ad>`). Bugün onu yalnız ölçüm servisi kullanıyor; projelerin hepsi kendi SQLite dosyasında çalışıyor (mimari kitapçığı).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"Boş\" veritabanı 7,7 MB tutar: bu, PostgreSQL'in her veritabanına koyduğu sistem kataloğudur, veri değil.",
+        "sayilar": [
+          [
+            "Sürüm",
+            "PostgreSQL 18.6"
+          ],
+          [
+            "Veritabanı",
+            "olcum (8,3 MB), postgres ve admin (boş, 7,7 MB)"
+          ],
+          [
+            "Toplam",
+            "38 MB"
+          ],
+          [
+            "En büyük tablo",
+            "olcum.olay (216 kB, 678 satır), olcum.olay_bot (206 satır)"
+          ],
+          [
+            "Bağlantı",
+            "9 (çoğu PostgreSQL'in kendi arka plan süreçleri)"
+          ],
+          [
+            "Rol",
+            "admin (süper kullanıcı), olcum (yalnız kendi veritabanı)"
+          ]
+        ]
+      },
+      "unite": "veritabani",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "ortak PostgreSQL",
+        "yalnız olcum",
+        "db-olustur.sh",
+        "SQLite projelerde",
+        "38 MB"
+      ],
+      "ipuclari": [
+        "Sunucu · `postgres` kabı (postgres:18-alpine), yalnız `db` ağında",
+        "Veritabanı › Bizde gerçekte ne var (Aralık 2026)",
+        "Kurulumda her proje için ayrı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Ortak PostgreSQL'i kim kullanıyor"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-21",
+      "tur": "yaz",
+      "soru": "Ayarlar: varsayılanlar ve anlamları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ayarların hepsi resmî imajın varsayılanı; bu boyutta bir veritabanı için doğru tercih.",
+      "ozet": {
+        "konu": "Ayarlar: varsayılanlar ve anlamları",
+        "arka": "**Nerede:** `psql -c \"select name, setting from pg_settings ...\"`\n\n**Ne işe yarar:** Ayarların hepsi resmî imajın varsayılanı; bu boyutta bir veritabanı için doğru tercih.",
+        "nerede": "`psql -c \"select name, setting from pg_settings ...\"`",
+        "ne": "Ayarların hepsi resmî imajın varsayılanı; bu boyutta bir veritabanı için doğru tercih.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "agac": {
+          "ad": "Bizdeki değerler",
+          "alt": [
+            {
+              "ad": "max_connections [100]: aynı anda en fazla 100 bağlantı; bugün 9 kullanılıyor",
+              "alt": []
+            },
+            {
+              "ad": "shared_buffers [128 MB]: PostgreSQL'in kendi önbelleği. Sunucuda 11 GB bellek var; veri 38 MB olduğu için büyütmeye gerek yok. Veri GB'lara çıkarsa belleğin dörtte birine kadar çıkarılır",
+              "alt": []
+            },
+            {
+              "ad": "work_mem [4 MB]: bir sıralama ya da birleştirme işlemine ayrılan bellek",
+              "alt": []
+            },
+            {
+              "ad": "password_encryption [scram-sha-256]: parolalar güncel yöntemle özetleniyor",
+              "alt": []
+            },
+            {
+              "ad": "ssl [off]: bağlantılar şifresiz, ama PostgreSQL dışarıya hiç açık değil (port yayınlanmamış), yalnız `db` ağındaki kaplar ulaşır",
+              "alt": []
+            },
+            {
+              "ad": "log_min_duration_statement [-1]: yavaş sorgu kaydı kapalı. Yük testinde yavaşlık aranırsa 500 ms yapılabilir",
+              "alt": []
+            },
+            {
+              "ad": "statement_timeout ve idle_in_transaction_session_timeout [0]: sınırsız; asılı kalan bir sorgu sonsuza kadar bekleyebilir",
+              "alt": []
+            },
+            {
+              "ad": "autovacuum [on]: silinen satırların yeri kendiliğinden geri kazanılıyor",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "veritabani",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "varsayılan ayar",
+        "shared_buffers",
+        "scram-sha-256",
+        "ssl off ama dışarı kapalı",
+        "statement_timeout 0"
+      ],
+      "ipuclari": [
+        "`psql -c \"select name, setting from pg_settings ...\"`",
+        "Veritabanı › Bizde gerçekte ne var (Aralık 2026)",
+        "Ayarların hepsi resmî imajın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Ayarlar: varsayılanlar ve anlamları"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-22",
+      "tur": "yaz",
+      "soru": "Erişim kuralları (pg_hba.conf): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kimin, nereden, hangi yöntemle bağlanabileceğini satır satır belirler; ilk eşleşen satır geçerlidir. Dikkat: \"trust\" satırları resmî imajın varsayılanı ve yalnız kabın kendi içini kapsar; sunucuda `docker exec` yetkisi olan biri (docker grubu = root) zaten her şeyi yapabilir. Diğer kaplar `db` ağından parolayla bağlanır. Bu yüzden şu an risk değil, ama bilinmeli.",
+      "ozet": {
+        "konu": "Erişim kuralları (pg_hba.conf)",
+        "arka": "**Nerede:** Kabın içinde `$PGDATA/pg_hba.conf`\n\n**Ne işe yarar:** Kimin, nereden, hangi yöntemle bağlanabileceğini satır satır belirler; ilk eşleşen satır geçerlidir.\n\n**Dikkat:** \"trust\" satırları resmî imajın varsayılanı ve yalnız kabın kendi içini kapsar; sunucuda `docker exec` yetkisi olan biri (docker grubu = root) zaten her şeyi yapabilir. Diğer kaplar `db` ağından parolayla bağlanır. Bu yüzden şu an risk değil, ama bilinmeli.",
+        "nerede": "Kabın içinde `$PGDATA/pg_hba.conf`",
+        "ne": "Kimin, nereden, hangi yöntemle bağlanabileceğini satır satır belirler; ilk eşleşen satır geçerlidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"trust\" satırları resmî imajın varsayılanı ve yalnız kabın kendi içini kapsar; sunucuda `docker exec` yetkisi olan biri (docker grubu = root) zaten her şeyi yapabilir. Diğer kaplar `db` ağından parolayla bağlanır. Bu yüzden şu an risk değil, ama bilinmeli.",
+        "agac": {
+          "ad": "Bizdeki kurallar",
+          "alt": [
+            {
+              "ad": "local (kabın içinden, dosya soketi) → trust: parolasız",
+              "alt": []
+            },
+            {
+              "ad": "host 127.0.0.1 ve ::1 (kabın kendi içinden) → trust: parolasız",
+              "alt": []
+            },
+            {
+              "ad": "host all all all → scram-sha-256: başka her yerden parolayla",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "veritabani",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "pg_hba.conf",
+        "ilk eşleşen satır",
+        "trust yalnız kabın içi",
+        "scram-sha-256"
+      ],
+      "ipuclari": [
+        "Kabın içinde `$PGDATA/pg_hba.conf`",
+        "Veritabanı › Bizde gerçekte ne var (Aralık 2026)",
+        "Kimin, nereden, hangi yöntemle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Erişim kuralları (pg_hba.conf)"
+        }
+      ]
+    },
+    {
+      "id": "ks-veritabani-23",
+      "tur": "yaz",
+      "soru": "Yedek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her gece bütün veritabanları sıkıştırılmış döküm olarak alınır; son 7 gün sunucuda kalır, şifrelenmiş kopyası Cloudflare R2'ye gider (`sunucu/README.md`, 3. aşama). Geri yükleme komutları orada yazılı. Dikkat: Zamanlama dosyası ve yedek klasörü yalnız root'a açık; salt okuma betiği bu yüzden son yedeği göremedi. Yedeğin gerçekten çalıştığından emin olmanın tek yolu son dosyaya bakmak ve arada bir geri yüklemeyi denemektir: (komut bloğu)",
+      "ozet": {
+        "konu": "Yedek",
+        "arka": "**Nerede:** `/etc/cron.d/ysf-yedek` · `/usr/local/bin/ysf-yedek` · `/var/backups/postgres`\n\n**Ne işe yarar:** Her gece bütün veritabanları sıkıştırılmış döküm olarak alınır; son 7 gün sunucuda kalır, şifrelenmiş kopyası Cloudflare R2'ye gider (`sunucu/README.md`, 3. aşama). Geri yükleme komutları orada yazılı.\n\n**Dikkat:** Zamanlama dosyası ve yedek klasörü yalnız root'a açık; salt okuma betiği bu yüzden son yedeği göremedi. Yedeğin gerçekten çalıştığından emin olmanın tek yolu son dosyaya bakmak ve arada bir geri yüklemeyi denemektir:\n```bash\nssh -t ysf 'sudo ls -lt /var/backups/postgres | head -3'\n```",
+        "nerede": "`/etc/cron.d/ysf-yedek` · `/usr/local/bin/ysf-yedek` · `/var/backups/postgres`",
+        "ne": "Her gece bütün veritabanları sıkıştırılmış döküm olarak alınır; son 7 gün sunucuda kalır, şifrelenmiş kopyası Cloudflare R2'ye gider (`sunucu/README.md`, 3. aşama). Geri yükleme komutları orada yazılı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Zamanlama dosyası ve yedek klasörü yalnız root'a açık; salt okuma betiği bu yüzden son yedeği göremedi. Yedeğin gerçekten çalıştığından emin olmanın tek yolu son dosyaya bakmak ve arada bir geri yüklemeyi denemektir:\n```bash\nssh -t ysf 'sudo ls -lt /var/backups/postgres | head -3'\n```"
+      },
+      "unite": "veritabani",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "gece yedeği",
+        "7 gün yerel",
+        "R2 şifreli",
+        "geri yüklemeyi dene"
+      ],
+      "ipuclari": [
+        "`/etc/cron.d/ysf-yedek` · `/usr/local/bin/ysf-yedek` · `/var/backups/postgres`",
+        "Veritabanı › Bizde gerçekte ne var (Aralık 2026)",
+        "Her gece bütün veritabanları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/veritabani.md",
+          "alinti": "### Yedek"
+        }
+      ]
+    },
+    {
       "id": "ks-cloudflare-01",
       "tur": "yaz",
       "soru": "Sitenin önündeki vekil (proxy): ne işe yarar, ne zaman kullanılır?",

@@ -141,3 +141,32 @@ Web kancası imzası: gelen isteğin gerçekten o hizmetten geldiğini kanıtlar
 **Ne işe yarar:** Microsoft 365 verisine (posta, kullanıcılar, Teams) açılan API. Uygulama kaydı bir istemci kimliği ve gizli değer alır; izinler (ör. `User.Read.All`, Application) yönetici onayıyla verilir.
 **Senin projelerinde:** İvme 1.2.0: e-posta Graph ile gönderilebiliyor ve "Microsoft 365'ten getir" kişileri rehberden alıyor; bunun için User.Read.All (Application) izni gerekiyor. Gizli değerler cevaplarda hiç dönmüyor.
 **Anahtar:** Graph, uygulama kaydı, User.Read.All, yönetici onayı
+
+## Bizde gerçekte ne var (Aralık 2026)
+
+Canlı sitelere ve sunucu projelerinin sağlık uçlarına 7 Aralık 2026'da Windows'tan istek atıldı.
+
+### Sağlık uçları: hepsi cevap veriyor, biçimleri farklı
+**Nerede:** `https://<proje>.ysfdurak.com/healthz`
+**Ne işe yarar:** İzleme ve yük testi bu adrese bakar; 200 dönüyorsa uygulama ayakta.
+**Ağaç:** Bizdeki cevaplar
+- `{"ok":true}`: Pusula, Diyalog, Emanet, Zimmet, Kalkan, Nabız, Arıza Defteri
+- `ok` (düz metin): Destek
+- `{"durum":"ok"}`: Termin
+- `/saglik`: ölçüm servisi (olcum) farklı yol kullanıyor; `/healthz` 404 döner
+**Dikkat:** Dört farklı biçim var. İzleme aracı yalnız durum koduna (200) baktığı için bugün sorun değil; ama yeni projede tek biçim seçmek iyi olur: `GET /healthz` → 200 ve `{"ok":true}`. Öneri; yapılmadı.
+**Anahtar:** /healthz, 200, tek biçim, olcum /saglik
+
+### Korunan uç 401 döner
+**Nerede:** `https://zimmet.ysfdurak.com/api/durum` · `https://kalkan.ysfdurak.com/api/durum`
+**Ne işe yarar:** Giriş gerektiren bir uç, oturum yokken 401 (kimliğini bilmiyorum) döner. Diyalog'un `/api/durum` ucu ise herkese açık; senaryo listesini döner. 404 dönenlerde bu adres hiç yok.
+**Senaryo:** Bir uç 401 mi, 403 mü dönmeli? → Kim olduğunu bilmiyorsam 401 (giriş yap); kim olduğunu biliyorum ama yetkin yoksa 403.
+**Anahtar:** 401 = giriş yok, 403 = yetki yok, 404 = uç yok
+
+### Cevap süreleri
+**Nerede:** Windows'tan, ana sayfa isteği
+**Ne işe yarar:** Bir isteğin baştan sona süresi: DNS, bağlantı, Cloudflare ve sunucu birlikte.
+**Sayılar:** Cloudflare önbelleğinden gelenler (CF-Cache-Status HIT) = 480–1030 ms; Sunucu projeleri (DYNAMIC) = 530–1240 ms; En yavaş = Sorgu Haritası 2870 ms (ilk istek), Kesit 2280 ms (GitHub Pages)
+**Dikkat:** Tek ölçüm; ev internetinden ve ilk istekte bağlantı kurma süresi de dahil. Asıl ölçü gece yük testi ve haftalık istemci performansıdır (testler kitapçığı).
+**Anahtar:** CF-Cache-Status HIT/DYNAMIC, tek ölçüm, ilk istek yavaş
+

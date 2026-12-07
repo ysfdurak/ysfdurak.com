@@ -6233,6 +6233,171 @@
       ]
     },
     {
+      "id": "kg-git-komut-satiri-24",
+      "tur": "yaz",
+      "soru": "Windows'taki Git ayarları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Git ayarı üç katmandadır: sistem (bütün kullanıcılar), global (sen), depo (yalnız o klasör). Alttaki üsttekini ezer. `--show-origin` her ayarın hangi dosyadan geldiğini gösterir. Dikkat: Öneri, yapılmadı: ad satırı ve \"main\" varsayılanı. İkisi de yalnız bu bilgisayarda yeni commit ya da yeni depo açınca önem kazanır.",
+      "ozet": {
+        "konu": "Windows'taki Git ayarları",
+        "arka": "**Nerede:** `git config --list --show-origin` · global: `C:\\Users\\<kullanıcı>\\.gitconfig` · sistem: Git'in kurulum klasörü\n\n**Ne işe yarar:** Git ayarı üç katmandadır: sistem (bütün kullanıcılar), global (sen), depo (yalnız o klasör). Alttaki üsttekini ezer. `--show-origin` her ayarın hangi dosyadan geldiğini gösterir.\n\n**Nasıl:** ```powershell\ngit config --global user.name \"Yusuf Durak\"\ngit config --global init.defaultBranch main\n```\n\n**Dikkat:** Öneri, yapılmadı: ad satırı ve \"main\" varsayılanı. İkisi de yalnız bu bilgisayarda yeni commit ya da yeni depo açınca önem kazanır.",
+        "nerede": "`git config --list --show-origin` · global: `C:\\Users\\<kullanıcı>\\.gitconfig` · sistem: Git'in kurulum klasörü",
+        "ne": "Git ayarı üç katmandadır: sistem (bütün kullanıcılar), global (sen), depo (yalnız o klasör). Alttaki üsttekini ezer. `--show-origin` her ayarın hangi dosyadan geldiğini gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\ngit config --global user.name \"Yusuf Durak\"\ngit config --global init.defaultBranch main\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Öneri, yapılmadı: ad satırı ve \"main\" varsayılanı. İkisi de yalnız bu bilgisayarda yeni commit ya da yeni depo açınca önem kazanır.",
+        "agac": {
+          "ad": "Bizdeki değerler",
+          "alt": [
+            {
+              "ad": "Sürüm [2.56.0.windows.4]",
+              "alt": []
+            },
+            {
+              "ad": "Global [yalnız user.email]: user.name tanımlı değil; commit yaparsan Git adı soracak ya da bilgisayar adını yazacak",
+              "alt": []
+            },
+            {
+              "ad": "core.autocrlf [true, sistemden]: dosyaları alırken satır sonunu CRLF'ye çevirir, gönderirken LF'ye geri çevirir. Windows'ta güvenli varsayılan",
+              "alt": []
+            },
+            {
+              "ad": "credential.helper [manager]: Git Credential Manager; GitHub'a ilk girişte tarayıcıdan giriş ister, belirteci Windows Kimlik Yöneticisi'nde saklar",
+              "alt": []
+            },
+            {
+              "ad": "Windows Kimlik Yöneticisi'nde GitHub kaydı [yok]: bu bilgisayardan henüz GitHub'a yazma yapılmamış",
+              "alt": []
+            },
+            {
+              "ad": "init.defaultbranch [master]: yeni depo \"master\" dalıyla açılır; bizim depolar \"main\" kullanıyor",
+              "alt": []
+            },
+            {
+              "ad": "pull.rebase [false]: `git pull` birleştirme (merge) yapar",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "git-komut-satiri",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "--show-origin",
+        "sistem/global/depo katmanı",
+        "autocrlf true",
+        "credential manager",
+        "defaultBranch master"
+      ],
+      "ipuclari": [
+        "`git config --list --show-origin` · global: `C:\\Users\\<kullanıcı>\\.gitconfig` · sistem: Git'in kurulum klasörü",
+        "Git ve komut satırı › Bizde gerçekte ne var (Aralık 2026)",
+        "Git ayarı üç katmandadır: sistem…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Windows'taki Git ayarları"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-24n",
+      "tur": "yaz",
+      "soru": "Windows'taki Git ayarları: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\ngit config --global user.name \"Yusuf Durak\"\ngit config --global init.defaultBranch main\n```",
+      "unite": "git-komut-satiri",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "--show-origin",
+        "sistem/global/depo katmanı",
+        "autocrlf true",
+        "credential manager",
+        "defaultBranch master"
+      ],
+      "ipuclari": [
+        "`git config --list --show-origin` · global: `C:\\Users\\<kullanıcı>\\.gitconfig` · sistem: Git'in kurulum klasörü",
+        "Git ve komut satırı › Bizde gerçekte ne var (Aralık 2026)",
+        "Git ayarı üç katmandadır: sistem…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Windows'taki Git ayarları"
+        }
+      ]
+    },
+    {
+      "id": "kg-git-komut-satiri-25",
+      "tur": "yaz",
+      "soru": "Sunucudaki depolar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her sunucu projesi GitHub'dan klonlanmış bir depodur; güncelleme `git pull` ve kabı yeniden kurmakla yapılır. Sunucuda elle dosya değiştirilmez: her değişiklik GitHub'dan gelmelidir, yoksa bir sonraki `git pull` çakışır. Dikkat: diyalog-atolyesi'nde 4 dosya GitHub'daki hâlinden farklı. Neyin değiştiğine bakılmalı; büyük olasılıkla kurulumda oluşan bir dosya ya da elle yapılmış bir düzeltme. Bakmak için (yalnız okur): (komut bloğu)",
+      "ozet": {
+        "konu": "Sunucudaki depolar",
+        "arka": "**Nerede:** Sunucuda `~/<proje>/` klasörleri\n\n**Ne işe yarar:** Her sunucu projesi GitHub'dan klonlanmış bir depodur; güncelleme `git pull` ve kabı yeniden kurmakla yapılır. Sunucuda elle dosya değiştirilmez: her değişiklik GitHub'dan gelmelidir, yoksa bir sonraki `git pull` çakışır.\n\n**Dikkat:** diyalog-atolyesi'nde 4 dosya GitHub'daki hâlinden farklı. Neyin değiştiğine bakılmalı; büyük olasılıkla kurulumda oluşan bir dosya ya da elle yapılmış bir düzeltme. Bakmak için (yalnız okur):\n```bash\nssh ysf 'cd ~/diyalog-atolyesi && git status --short && git diff --stat'\n```",
+        "nerede": "Sunucuda `~/<proje>/` klasörleri",
+        "ne": "Her sunucu projesi GitHub'dan klonlanmış bir depodur; güncelleme `git pull` ve kabı yeniden kurmakla yapılır. Sunucuda elle dosya değiştirilmez: her değişiklik GitHub'dan gelmelidir, yoksa bir sonraki `git pull` çakışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "diyalog-atolyesi'nde 4 dosya GitHub'daki hâlinden farklı. Neyin değiştiğine bakılmalı; büyük olasılıkla kurulumda oluşan bir dosya ya da elle yapılmış bir düzeltme. Bakmak için (yalnız okur):\n```bash\nssh ysf 'cd ~/diyalog-atolyesi && git status --short && git diff --stat'\n```",
+        "sayilar": [
+          [
+            "Depo",
+            "11"
+          ],
+          [
+            "Hepsinin dalı",
+            "main"
+          ],
+          [
+            "Elle değiştirilmiş dosyası olan",
+            "1 (diyalog-atolyesi, 4 dosya)"
+          ],
+          [
+            "Sunucu Git sürümü",
+            "2.53.0"
+          ],
+          [
+            "Sunucuda .gitconfig",
+            "yok (sunucudan commit yapılmıyor, doğru)"
+          ]
+        ]
+      },
+      "unite": "git-komut-satiri",
+      "bolum": "Bizde gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "sunucuda elle değişiklik yapma",
+        "git status --porcelain",
+        "diyalog-atolyesi 4 dosya"
+      ],
+      "ipuclari": [
+        "Sunucuda `~/<proje>/` klasörleri",
+        "Git ve komut satırı › Bizde gerçekte ne var (Aralık 2026)",
+        "Her sunucu projesi GitHub'dan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/git-komut-satiri.md",
+          "alinti": "### Sunucudaki depolar"
+        }
+      ]
+    },
+    {
       "id": "kg-powershell-windows-01",
       "tur": "yaz",
       "soru": "Hangi PowerShell?: ne işe yarar, ne zaman kullanılır?",
@@ -9430,6 +9595,205 @@
         {
           "dosya": "docs/ogrenme/kitapcik/powerbi.md",
           "alinti": "### Güvenlik rolleri (RLS, OLS)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-17",
+      "tur": "yaz",
+      "soru": "Modelin boyu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aracın raporundaki ilk satırlar modelin ne kadar büyük olduğunu ve neyin kullanılmadığını söyler. Dikkat: 32 ölçünün 18'i raporda hiçbir görselde kullanılmıyor. Örnek dosyada bu doğal; kendi raporunda böyle bir oran, modeli sadeleştirme fırsatıdır. Silmeden önce ölçünün başka ölçülerin içinde kullanılıp kullanılmadığına bak (Measure Sieve bunu soy ağacında gösterir).",
+      "ozet": {
+        "konu": "Modelin boyu",
+        "arka": "**Nerede:** Store Sales.pbix · Store Sales.SemanticModel/definition/tables/*.tmdl\n\n**Ne işe yarar:** Aracın raporundaki ilk satırlar modelin ne kadar büyük olduğunu ve neyin kullanılmadığını söyler.\n\n**Dikkat:** 32 ölçünün 18'i raporda hiçbir görselde kullanılmıyor. Örnek dosyada bu doğal; kendi raporunda böyle bir oran, modeli sadeleştirme fırsatıdır. Silmeden önce ölçünün başka ölçülerin içinde kullanılıp kullanılmadığına bak (Measure Sieve bunu soy ağacında gösterir).",
+        "nerede": "Store Sales.pbix · Store Sales.SemanticModel/definition/tables/*.tmdl",
+        "ne": "Aracın raporundaki ilk satırlar modelin ne kadar büyük olduğunu ve neyin kullanılmadığını söyler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "32 ölçünün 18'i raporda hiçbir görselde kullanılmıyor. Örnek dosyada bu doğal; kendi raporunda böyle bir oran, modeli sadeleştirme fırsatıdır. Silmeden önce ölçünün başka ölçülerin içinde kullanılıp kullanılmadığına bak (Measure Sieve bunu soy ağacında gösterir).",
+        "sayilar": [
+          [
+            "Tablo",
+            "7"
+          ],
+          [
+            "Ölçü",
+            "32"
+          ],
+          [
+            "Görsel",
+            "14"
+          ],
+          [
+            "İlişki",
+            "5"
+          ],
+          [
+            "Kullanılmayan ölçü",
+            "18"
+          ],
+          [
+            "Kullanılmayan sütun",
+            "31"
+          ]
+        ]
+      },
+      "unite": "powerbi",
+      "bolum": "Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+      "anahtar": [
+        "kullanılmayan ölçü",
+        "soy ağacı",
+        "sadeleştirme"
+      ],
+      "ipuclari": [
+        "Store Sales.pbix · Store Sales.SemanticModel/definition/tables/*.tmdl",
+        "Power BI dosyaları › Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+        "Aracın raporundaki ilk satırlar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Modelin boyu"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-18",
+      "tur": "yaz",
+      "soru": "Tablo adı yazılmamış sütun: [Sütun] mu, 'Tablo'[Sütun] mu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "DAX'ta köşeli parantezli bir ad hem ölçü hem sütun olabilir. Tablo adı yazılmamış sütunu Power BI ölçünün kendi tablosunda arar; ölçü çalışır. Ama ölçü başka tabloya taşınırsa ya da aynı adda bir ölçü eklenirse anlamı değişir ve okuyan kişi ikisini ayırt edemez. Senin projelerinde: Sorgu Haritası 0.7.1 bu yazımı \"modelde olmayan alan\" sanıp 13 yanlış yüksek bulgu verdi; 0.7.2'de düzeltildi ve yerine bilgi düzeyinde \"tablo adını yazın\" önerisi geldi.",
+      "ozet": {
+        "konu": "Tablo adı yazılmamış sütun: [Sütun] mu, 'Tablo'[Sütun] mu?",
+        "arka": "**Nerede:** Store tablosundaki ölçü: `AVERAGE([SellingAreaSize])`\n\n**Ne işe yarar:** DAX'ta köşeli parantezli bir ad hem ölçü hem sütun olabilir. Tablo adı yazılmamış sütunu Power BI ölçünün kendi tablosunda arar; ölçü çalışır. Ama ölçü başka tabloya taşınırsa ya da aynı adda bir ölçü eklenirse anlamı değişir ve okuyan kişi ikisini ayırt edemez.\n\n**Nasıl:** ```\nDoğru alışkanlık:  ölçü  → [Toplam Satış]          (tablo adı yok)\n                   sütun → 'Store'[SellingAreaSize] (tablo adıyla)\n```\n\n**Senin projelerinde:** Sorgu Haritası 0.7.1 bu yazımı \"modelde olmayan alan\" sanıp 13 yanlış yüksek bulgu verdi; 0.7.2'de düzeltildi ve yerine bilgi düzeyinde \"tablo adını yazın\" önerisi geldi.",
+        "nerede": "Store tablosundaki ölçü: `AVERAGE([SellingAreaSize])`",
+        "ne": "DAX'ta köşeli parantezli bir ad hem ölçü hem sütun olabilir. Tablo adı yazılmamış sütunu Power BI ölçünün kendi tablosunda arar; ölçü çalışır. Ama ölçü başka tabloya taşınırsa ya da aynı adda bir ölçü eklenirse anlamı değişir ve okuyan kişi ikisini ayırt edemez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```\nDoğru alışkanlık:  ölçü  → [Toplam Satış]          (tablo adı yok)\n                   sütun → 'Store'[SellingAreaSize] (tablo adıyla)\n```",
+        "alternatif": "",
+        "proje": "Sorgu Haritası 0.7.1 bu yazımı \"modelde olmayan alan\" sanıp 13 yanlış yüksek bulgu verdi; 0.7.2'de düzeltildi ve yerine bilgi düzeyinde \"tablo adını yazın\" önerisi geldi.",
+        "dikkat": ""
+      },
+      "unite": "powerbi",
+      "bolum": "Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+      "anahtar": [
+        "tablo adsız sütun",
+        "ölçünün tablosu",
+        "'Tablo'[Sütun]",
+        "yaygın kural"
+      ],
+      "ipuclari": [
+        "Store tablosundaki ölçü: `AVERAGE([SellingAreaSize])`",
+        "Power BI dosyaları › Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+        "DAX'ta köşeli parantezli bir ad hem…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Tablo adı yazılmamış sütun: [Sütun] mu, 'Tablo'[Sütun] mu?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-18n",
+      "tur": "yaz",
+      "soru": "Tablo adı yazılmamış sütun: [Sütun] mu, 'Tablo'[Sütun] mu?: adım adım nasıl yaparsın?",
+      "cevap": "```\nDoğru alışkanlık:  ölçü  → [Toplam Satış]          (tablo adı yok)\n                   sütun → 'Store'[SellingAreaSize] (tablo adıyla)\n```",
+      "unite": "powerbi",
+      "bolum": "Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+      "anahtar": [
+        "tablo adsız sütun",
+        "ölçünün tablosu",
+        "'Tablo'[Sütun]",
+        "yaygın kural"
+      ],
+      "ipuclari": [
+        "Store tablosundaki ölçü: `AVERAGE([SellingAreaSize])`",
+        "Power BI dosyaları › Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+        "DAX'ta köşeli parantezli bir ad hem…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### Tablo adı yazılmamış sütun: [Sütun] mu, 'Tablo'[Sütun] mu?"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-19",
+      "tur": "yaz",
+      "soru": "İki araç birbirini doğrular: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sorgu Haritası'nın Power BI okuyucusu Measure Sieve ile ortak koddur. Aynı dosyayı iki farklı yoldan tarayıp sayıları karşılaştırmak hatayı ortaya çıkarır: VS Code'daki tarama ile komut satırı aynı sayıları verdi (0 yüksek, 16 orta, 26 bilgi).",
+      "ozet": {
+        "konu": "İki araç birbirini doğrular",
+        "arka": "**Nerede:** Sorgu Haritası (VS Code ve komut satırı) · Measure Sieve\n\n**Ne işe yarar:** Sorgu Haritası'nın Power BI okuyucusu Measure Sieve ile ortak koddur. Aynı dosyayı iki farklı yoldan tarayıp sayıları karşılaştırmak hatayı ortaya çıkarır: VS Code'daki tarama ile komut satırı aynı sayıları verdi (0 yüksek, 16 orta, 26 bilgi).",
+        "nerede": "Sorgu Haritası (VS Code ve komut satırı) · Measure Sieve",
+        "ne": "Sorgu Haritası'nın Power BI okuyucusu Measure Sieve ile ortak koddur. Aynı dosyayı iki farklı yoldan tarayıp sayıları karşılaştırmak hatayı ortaya çıkarır: VS Code'daki tarama ile komut satırı aynı sayıları verdi (0 yüksek, 16 orta, 26 bilgi).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "powerbi",
+      "bolum": "Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+      "anahtar": [
+        "ortak okuyucu",
+        "iki yoldan tarama",
+        "TMDL ile doğrulama"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası (VS Code ve komut satırı) · Measure Sieve",
+        "Power BI dosyaları › Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+        "Sorgu Haritası'nın Power BI okuyucusu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### İki araç birbirini doğrular"
+        }
+      ]
+    },
+    {
+      "id": "kg-powerbi-19s",
+      "tur": "senaryo",
+      "soru": "Aracın verdiği bir \"yüksek\" bulguya güvenmeli misin?",
+      "cevap": "Önce birini elle doğrula: modelin TMDL dosyasında o alan var mı, raporun soy ağacı onu gösteriyor mu? Rapor kendi içinde çelişiyorsa sorun araçtadır.",
+      "unite": "powerbi",
+      "bolum": "Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+      "anahtar": [
+        "ortak okuyucu",
+        "iki yoldan tarama",
+        "TMDL ile doğrulama"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası (VS Code ve komut satırı) · Measure Sieve",
+        "Power BI dosyaları › Bizde gerçekte ne var: Store Sales denemesi (Aralık 2026)",
+        "Sorgu Haritası'nın Power BI okuyucusu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powerbi.md",
+          "alinti": "### İki araç birbirini doğrular"
         }
       ]
     }
