@@ -12417,6 +12417,180 @@
     {
       "id": "ks-cloudflare-116",
       "tur": "yaz",
+      "soru": "Zero Trust (Cloudflare One): menü haritası: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Zero Trust, bir şirketin çalışanlarını, iç uygulamalarını ve ağını VPN kullanmadan korumak için kullanılan ürün ailesidir. Temel fikir şudur: kimse ağın içinde diye güvenilir sayılmaz, her istek kimlik ve cihaz kontrolünden geçer. Alan adı menüsündeki Access ve Workers'taki \"Set up Zero Trust\" düğmesi de buraya bağlanır. Senin projelerinde: Kurulmamış. Her alt sayfa \"Welcome to Cloudflare Zero Trust → Get started\" ekranına yönlendiriyor, bu yüzden düğme düzeyinde okunamadı. \"Get started\" bir takım adı (`<ad>.cloudflareaccess.com`) ve plan seçtirir. Ücretsiz plan var; kurulum hesapta bir organizasyon oluşturur. Dikkat: Kurum kurulumlarında (kurulum kiti) şirketin kendi Zero Trust'ı varsa uygulamayı Access arkasına koymak, ayrı bir giriş sistemi kurmaktan daha ucuzdur. Bu yüzden kurulum belgesinde seçenek olarak yazılmalı.",
+      "ozet": {
+        "konu": "Zero Trust (Cloudflare One): menü haritası",
+        "arka": "**Nerede:** Hesap menüsü → Protect & connect → Zero Trust (adres `…/one/overview`)\n\n**Ne işe yarar:** Zero Trust, bir şirketin çalışanlarını, iç uygulamalarını ve ağını VPN kullanmadan korumak için kullanılan ürün ailesidir. Temel fikir şudur: kimse ağın içinde diye güvenilir sayılmaz, her istek kimlik ve cihaz kontrolünden geçer. Alan adı menüsündeki Access ve Workers'taki \"Set up Zero Trust\" düğmesi de buraya bağlanır.\n\n**Alternatifler:** Tunnel: VPS'in 80/443 portlarını kapatıp trafiği yalnız Cloudflare'den almak için en güçlü yol. Tunnel kurmadan aynı korumaya yaklaşmanın yolu `sunucu/cloudflare-kaynak.sh` betiği: 80/443'ü yalnız Cloudflare IP aralıklarına açar (isteğe bağlı adım, `sunucu/README.md`).\n\n**Senin projelerinde:** Kurulmamış. Her alt sayfa \"Welcome to Cloudflare Zero Trust → Get started\" ekranına yönlendiriyor, bu yüzden düğme düzeyinde okunamadı. \"Get started\" bir takım adı (`<ad>.cloudflareaccess.com`) ve plan seçtirir. Ücretsiz plan var; kurulum hesapta bir organizasyon oluşturur.\n\n**Dikkat:** Kurum kurulumlarında (kurulum kiti) şirketin kendi Zero Trust'ı varsa uygulamayı Access arkasına koymak, ayrı bir giriş sistemi kurmaktan daha ucuzdur. Bu yüzden kurulum belgesinde seçenek olarak yazılmalı.",
+        "nerede": "Hesap menüsü → Protect & connect → Zero Trust (adres `…/one/overview`)",
+        "ne": "Zero Trust, bir şirketin çalışanlarını, iç uygulamalarını ve ağını VPN kullanmadan korumak için kullanılan ürün ailesidir. Temel fikir şudur: kimse ağın içinde diye güvenilir sayılmaz, her istek kimlik ve cihaz kontrolünden geçer. Alan adı menüsündeki Access ve Workers'taki \"Set up Zero Trust\" düğmesi de buraya bağlanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tunnel: VPS'in 80/443 portlarını kapatıp trafiği yalnız Cloudflare'den almak için en güçlü yol. Tunnel kurmadan aynı korumaya yaklaşmanın yolu `sunucu/cloudflare-kaynak.sh` betiği: 80/443'ü yalnız Cloudflare IP aralıklarına açar (isteğe bağlı adım, `sunucu/README.md`).",
+        "proje": "Kurulmamış. Her alt sayfa \"Welcome to Cloudflare Zero Trust → Get started\" ekranına yönlendiriyor, bu yüzden düğme düzeyinde okunamadı. \"Get started\" bir takım adı (`<ad>.cloudflareaccess.com`) ve plan seçtirir. Ücretsiz plan var; kurulum hesapta bir organizasyon oluşturur.",
+        "dikkat": "Kurum kurulumlarında (kurulum kiti) şirketin kendi Zero Trust'ı varsa uygulamayı Access arkasına koymak, ayrı bir giriş sistemi kurmaktan daha ucuzdur. Bu yüzden kurulum belgesinde seçenek olarak yazılmalı.",
+        "agac": {
+          "ad": "Zero Trust menüsü (panodaki adlarıyla)",
+          "alt": [
+            {
+              "ad": "Insights & Logs: kim, ne zaman, hangi uygulamaya girdi; panolar ve kayıtlar",
+              "alt": []
+            },
+            {
+              "ad": "Team & Resources: Application library, Devices (WARP istemcisi kurulu cihazlar), Users",
+              "alt": []
+            },
+            {
+              "ad": "Access controls: Applications (korunacak uygulamalar), Policies (kim girebilir kuralları), MCP Portals, Targets (SSH/RDP hedefleri), Service credentials (makineler arası erişim anahtarları), Access settings",
+              "alt": []
+            },
+            {
+              "ad": "Traffic controls: Resolvers & Proxies, Firewall policies, Resolver policies (DNS süzme), Egress policies (çıkış IP'si), Traffic settings",
+              "alt": []
+            },
+            {
+              "ad": "Data loss prevention: hassas verinin (kart numarası, kimlik no) dışarı çıkmasını yakalayan profiller ve tarama",
+              "alt": []
+            },
+            {
+              "ad": "Cloud Workload Security ve Cloud & SaaS findings: bulut hesaplarındaki yanlış ayarları bulur",
+              "alt": []
+            },
+            {
+              "ad": "Email security: kurumsal e-postadaki oltalama ve zararlı ekleri yakalar",
+              "alt": []
+            },
+            {
+              "ad": "Browser isolation: riskli siteleri Cloudflare'in sunucusunda açıp kullanıcıya yalnız görüntüsünü gösterir",
+              "alt": []
+            },
+            {
+              "ad": "Reusable components ve Integrations: listeler, etiketler, cihaz kontrolleri, kimlik sağlayıcıları (Google, Microsoft Entra, GitHub)",
+              "alt": []
+            },
+            {
+              "ad": "Networking → Tunnels: sunucuyu internete port açmadan bağlayan `cloudflared` tünelleri",
+              "alt": []
+            }
+          ]
+        },
+        "kars": [
+          {
+            "baslik": "Bugünkü yol",
+            "maddeler": [
+              "sunucu portu açık (isteğe bağlı olarak yalnız Cloudflare'e), Caddy ve uygulama girişi korur"
+            ]
+          },
+          {
+            "baslik": "Access eklenirse",
+            "maddeler": [
+              "yönetim sayfalarının önüne Google girişi",
+              "uygulamada kod değişmez"
+            ]
+          },
+          {
+            "baslik": "Tunnel eklenirse",
+            "maddeler": [
+              "sunucuda açık port kalmaz",
+              "`cloudflared` kabı çalışmak zorunda"
+            ]
+          }
+        ]
+      },
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Zero Trust",
+        "Cloudflare One",
+        "Access",
+        "Tunnel",
+        "cloudflared",
+        "Gateway",
+        "WARP",
+        "DLP",
+        "Get started"
+      ],
+      "ipuclari": [
+        "Hesap menüsü → Protect & connect → Zero Trust (adres `…/one/overview`)",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Zero Trust, bir şirketin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Zero Trust (Cloudflare One): menü haritası"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-116a",
+      "tur": "mulakatci",
+      "soru": "Zero Trust (Cloudflare One): menü haritası: başka hangi yollar var, neden bu?",
+      "cevap": "Tunnel: VPS'in 80/443 portlarını kapatıp trafiği yalnız Cloudflare'den almak için en güçlü yol. Tunnel kurmadan aynı korumaya yaklaşmanın yolu `sunucu/cloudflare-kaynak.sh` betiği: 80/443'ü yalnız Cloudflare IP aralıklarına açar (isteğe bağlı adım, `sunucu/README.md`).",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Zero Trust",
+        "Cloudflare One",
+        "Access",
+        "Tunnel",
+        "cloudflared",
+        "Gateway",
+        "WARP",
+        "DLP",
+        "Get started"
+      ],
+      "ipuclari": [
+        "Hesap menüsü → Protect & connect → Zero Trust (adres `…/one/overview`)",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Zero Trust, bir şirketin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Zero Trust (Cloudflare One): menü haritası"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-116s",
+      "tur": "senaryo",
+      "soru": "Bir kurum, Pusula'nın yönetim ekranına yalnız kendi çalışanlarının girmesini istiyor. En az kodla nasıl yapılır?",
+      "cevap": "Zero Trust → Access controls → Applications → Self-hosted: alan adı `pusula.firma.com/yonetim`, politika \"e-postası @firma.com ile bitenler\", kimlik sağlayıcı Microsoft Entra.",
+      "unite": "cloudflare",
+      "bolum": "Düğme düğme: hesap sayfaları (Aralık 2026)",
+      "anahtar": [
+        "Zero Trust",
+        "Cloudflare One",
+        "Access",
+        "Tunnel",
+        "cloudflared",
+        "Gateway",
+        "WARP",
+        "DLP",
+        "Get started"
+      ],
+      "ipuclari": [
+        "Hesap menüsü → Protect & connect → Zero Trust (adres `…/one/overview`)",
+        "Cloudflare › Düğme düğme: hesap sayfaları (Aralık 2026)",
+        "Zero Trust, bir şirketin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/cloudflare.md",
+          "alinti": "### Zero Trust (Cloudflare One): menü haritası"
+        }
+      ]
+    },
+    {
+      "id": "ks-cloudflare-117",
+      "tur": "yaz",
       "soru": "1. Alan adını almak (Kasım 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "ysfdurak.com Cloudflare Registrar'dan alındı. Seçim nedeni: Cloudflare fiyata kâr eklemiyor ve yenileme fiyatı ilk yılla aynı kalıyor; GoDaddy gibi firmalar ilk yılı ucuz verip yenilemede iki katından fazla istiyordu. Ayrıca DNS zaten Cloudflare'de olacağı için ayrı bir taşıma gerekmedi. Dikkat: Alan adını hosting firmasından değil ayrı bir kayıt firmasından almak, hosting değişince adresin yerinde kalmasını sağlar.",
       "ozet": {
@@ -12457,7 +12631,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-117",
+      "id": "ks-cloudflare-118",
       "tur": "yaz",
       "soru": "2. Sitenin ilk yayını: GitHub Pages ve gri bulut: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site önce GitHub Pages'teydi. ysfdurak.com'u ona bağlamak için DNS'e GitHub'ın dört IP'sine giden dört `A` kaydı (`@`) ve `www` için `ysfdurak.github.io`'ya `CNAME` eklendi. Bütün kayıtlar gri bulut (DNS only) yapıldı, çünkü turuncu bulut açıkken GitHub kendi SSL sertifikasını veremiyordu.",
@@ -12499,7 +12673,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-117s",
+      "id": "ks-cloudflare-118s",
       "tur": "senaryo",
       "soru": "GitHub Pages'e bağlı alan adında turuncu bulut açarsan ne olur?",
       "cevap": "GitHub alan adının kendisine geldiğini doğrulayamaz, sertifika üretemez; site sertifika hatası verir.",
@@ -12524,7 +12698,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-118",
+      "id": "ks-cloudflare-119",
       "tur": "yaz",
       "soru": "3. Siteyi Workers'a taşımak ve Git'e bağlamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Site Astro ile yeniden yazılınca Cloudflare Workers'a taşındı: GitHub hesabı bağlandı (yalnız seçilen depoya izin), derleme `npm run build`, yayın `npx wrangler deploy`. Settings → Domains & Routes'tan `ysfdurak.com` ve `www` özel alan adı olarak eklendi; Cloudflare DNS kaydını ve sertifikayı kendisi oluşturdu. Dikkat: Panodaki proje adı, depodaki `wrangler.jsonc` içindeki `name` ile birebir aynı olmalı; değilse derleme hata verir. Bir projede \"Manually deployed\" yazıyorsa GitHub'a gönderim yayına çıkmaz: Settings → Build → Git repository'den depo bağlanır.",
@@ -12566,7 +12740,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-119",
+      "id": "ks-cloudflare-120",
       "tur": "yaz",
       "soru": "4. www'yi ana adrese yönlendirmek, Google'a tanıtmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`www.ysfdurak.com` ile gelen ziyaretçiyi tek adrese toplamak için yönlendirme kuralı kuruldu. Google Search Console'da \"Alan adı\" mülkü eklendi, doğrulama Cloudflare üzerinden yapıldı (gerekirse `TXT` kaydıyla), `sitemap-index.xml` gönderildi. Cloudflare Web Analytics çerezsiz ziyaretçi ölçümü için açıldı.",
@@ -12608,7 +12782,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-120",
+      "id": "ks-cloudflare-121",
       "tur": "yaz",
       "soru": "5. VPS alt alan adları, Full (strict) ve DNS token'ı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu kurulunca her proje için bir `A` kaydı açıldı (`app`, `pusula`, `diyalog`, `olcum` ve diğerleri), hepsi turuncu bulutlu. SSL/TLS modu Full (strict) yapıldı. Caddy'nin sertifikayı DNS doğrulamasıyla alabilmesi için Profil → API Tokens → \"Edit zone DNS\" şablonuyla, yalnız ysfdurak.com'a yetkili bir token üretildi; token sohbete yazılmadan doğrudan sunucuya yapıştırıldı. Dikkat: Turuncu bulut SSH'yi geçirmez: sunucuya alan adıyla değil IP'yle ya da `~/.ssh/config` kısayoluyla bağlanılır.",
@@ -12658,7 +12832,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-121",
+      "id": "ks-cloudflare-122",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yük testinde Pusula'nın sayfası artık sunucuda önceden sıkıştırılıp ETag ile gönderiliyordu, ama dışarıdan bakınca ETag görünmüyordu. Neden: Cloudflare'in Email Obfuscation ve Automatic HTTPS Rewrites özellikleri HTML'i değiştirdiği için ETag'i siliyordu. `pusula-etag` adlı kural, Hostname `pusula.ysfdurak.com` için bu iki ayarı kapattı; sonra `curl` ile `etag:` satırının geldiği doğrulandı. Dikkat: Ayarı bütün alan adında değil, yalnız gereken alt alan adında kapatmak için Configuration Rule kullanılır.",
@@ -12700,7 +12874,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-121n",
+      "id": "ks-cloudflare-122n",
       "tur": "yaz",
       "soru": "6. Pusula için Configuration Rule: ETag'i korumak: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncurl -s -o /dev/null -D - -H 'Accept-Encoding: br' https://pusula.ysfdurak.com/ | grep -i etag\n```",
@@ -12725,7 +12899,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-122",
+      "id": "ks-cloudflare-123",
       "tur": "yaz",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İvme ve Aday Atölyesi'nde `main` derlemesi başarılıyken dal derlemeleri hep başarısızdı. `main`'in son adımı `wrangler deploy`, dallarınki önizleme yüklemesiydi; Cloudflare önizlemeleri yeni yönteme geçirince `wrangler.jsonc`'de `previews` bölümü ve önizleme için ayrı D1 veritabanları ile R2 kovası gerekti.",
@@ -12767,7 +12941,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-122a",
+      "id": "ks-cloudflare-123a",
       "tur": "mulakatci",
       "soru": "7. Önizleme derlemeleri neden kırmızıydı?: başka hangi yollar var, neden bu?",
       "cevap": "Önizleme gerekmiyorsa Settings → Build → Branch control'den \"Builds for non-production branches\" kapatılır; testler zaten GitHub'da çalışıyor.",
@@ -12792,7 +12966,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-123",
+      "id": "ks-cloudflare-124",
       "tur": "yaz",
       "soru": "8. DMARC kaydı (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Panodaki güvenlik önerisi ve DMARC ekranı alan adında DMARC kaydı olmadığını gösteriyordu: başkası `@ysfdurak.com` adına posta gönderse alıcı sunucuya ne yapacağı söylenmiyordu. Enable DMARC Management sihirbazı kayıt olmadığını gördü ve varsayılan kaydı önerdi; içerik kontrol edildi (p=none, raporlar Cloudflare'e) ve eklendi. Dikkat: p=none ile başlamak bilinçli: doğrudan reject yapılsaydı SPF'te unutulmuş bir gönderen (ör. bir form servisi) varsa o servisin postaları kaybolurdu.",
@@ -12846,7 +13020,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-124",
+      "id": "ks-cloudflare-125",
       "tur": "yaz",
       "soru": "9. Düğme düğme okuma ve üç düzeltme (6 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Panodaki bütün sayfalar düğme düğme okununca üç eksik çıktı ve hepsi aynı gün düzeltildi. Always Use HTTPS kapalıydı, açıldı. En düşük TLS sürümü 1.0'dı, 1.2 yapıldı. DNSSEC kapalıydı, açıldı. Bir bulguya dokunulmadı: Cloudflare'in HSTS düğmesi kapalı kaldı, çünkü HSTS başlığını Caddy ve Worker zaten gönderiyor. Dikkat: DNSSEC'in DNS → Settings sayfası o gün boş yüklendi. Aynı ayar alan adı kayıt sayfasında da bulunur. Panoda bir sayfa açılmıyorsa ayarın ikinci yerini ara.",
@@ -12898,7 +13072,7 @@
       ]
     },
     {
-      "id": "ks-cloudflare-124s",
+      "id": "ks-cloudflare-125s",
       "tur": "senaryo",
       "soru": "TLS 1.2'ye geçtikten sonra eski bir el terminali siteyi açamıyor. Ne yaparsın?",
       "cevap": "Önce terminalin işletim sistemi güncellenebilir mi, ona bak. Güncellenemiyorsa ve bu cihaz şartsa ayarı geçici olarak 1.1'e indir ve bunu karar olarak yaz.",

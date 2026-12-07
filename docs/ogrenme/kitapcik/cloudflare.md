@@ -1145,6 +1145,29 @@ Bu bölüm alan adına değil hesabın tamamına ait sayfaları anlatır. Değer
 **Senaryo:** `caddy-sunucu-dns` token'ını yanlışlıkla sildin. Ne olur? → Siteler hemen bozulmaz. Ama Caddy sertifikayı yenileyemez; sertifikanın süresi dolunca (en geç 90 gün) siteler sertifika hatası vermeye başlar. Yeni token oluştur (yalnız Zone.DNS Edit yetkisiyle) ve sunucudaki Caddy ayarına yaz.
 **Anahtar:** Members, Super admin, 2FA, TOTP, Social login, API Tokens, build token, caddy-sunucu-dns
 
+### Zero Trust (Cloudflare One): menü haritası
+**Nerede:** Hesap menüsü → Protect & connect → Zero Trust (adres `…/one/overview`)
+**Ne işe yarar:** Zero Trust, bir şirketin çalışanlarını, iç uygulamalarını ve ağını VPN kullanmadan korumak için kullanılan ürün ailesidir. Temel fikir şudur: kimse ağın içinde diye güvenilir sayılmaz, her istek kimlik ve cihaz kontrolünden geçer. Alan adı menüsündeki Access ve Workers'taki "Set up Zero Trust" düğmesi de buraya bağlanır.
+**Ağaç:** Zero Trust menüsü (panodaki adlarıyla)
+- Insights & Logs: kim, ne zaman, hangi uygulamaya girdi; panolar ve kayıtlar
+- Team & Resources: Application library, Devices (WARP istemcisi kurulu cihazlar), Users
+- Access controls: Applications (korunacak uygulamalar), Policies (kim girebilir kuralları), MCP Portals, Targets (SSH/RDP hedefleri), Service credentials (makineler arası erişim anahtarları), Access settings
+- Traffic controls: Resolvers & Proxies, Firewall policies, Resolver policies (DNS süzme), Egress policies (çıkış IP'si), Traffic settings
+- Data loss prevention: hassas verinin (kart numarası, kimlik no) dışarı çıkmasını yakalayan profiller ve tarama
+- Cloud Workload Security ve Cloud & SaaS findings: bulut hesaplarındaki yanlış ayarları bulur
+- Email security: kurumsal e-postadaki oltalama ve zararlı ekleri yakalar
+- Browser isolation: riskli siteleri Cloudflare'in sunucusunda açıp kullanıcıya yalnız görüntüsünü gösterir
+- Reusable components ve Integrations: listeler, etiketler, cihaz kontrolleri, kimlik sağlayıcıları (Google, Microsoft Entra, GitHub)
+- Networking → Tunnels: sunucuyu internete port açmadan bağlayan `cloudflared` tünelleri
+**Senin projelerinde:** Kurulmamış. Her alt sayfa "Welcome to Cloudflare Zero Trust → Get started" ekranına yönlendiriyor, bu yüzden düğme düzeyinde okunamadı. "Get started" bir takım adı (`<ad>.cloudflareaccess.com`) ve plan seçtirir. Ücretsiz plan var; kurulum hesapta bir organizasyon oluşturur.
+**Alternatifler:** Tunnel: VPS'in 80/443 portlarını kapatıp trafiği yalnız Cloudflare'den almak için en güçlü yol. Tunnel kurmadan aynı korumaya yaklaşmanın yolu `sunucu/cloudflare-kaynak.sh` betiği: 80/443'ü yalnız Cloudflare IP aralıklarına açar (isteğe bağlı adım, `sunucu/README.md`).
+**Karşılaştırma:** Bugünkü yol: sunucu portu açık (isteğe bağlı olarak yalnız Cloudflare'e), Caddy ve uygulama girişi korur
+Access eklenirse: yönetim sayfalarının önüne Google girişi; uygulamada kod değişmez
+Tunnel eklenirse: sunucuda açık port kalmaz; `cloudflared` kabı çalışmak zorunda
+**Dikkat:** Kurum kurulumlarında (kurulum kiti) şirketin kendi Zero Trust'ı varsa uygulamayı Access arkasına koymak, ayrı bir giriş sistemi kurmaktan daha ucuzdur. Bu yüzden kurulum belgesinde seçenek olarak yazılmalı.
+**Senaryo:** Bir kurum, Pusula'nın yönetim ekranına yalnız kendi çalışanlarının girmesini istiyor. En az kodla nasıl yapılır? → Zero Trust → Access controls → Applications → Self-hosted: alan adı `pusula.firma.com/yonetim`, politika "e-postası @firma.com ile bitenler", kimlik sağlayıcı Microsoft Entra.
+**Anahtar:** Zero Trust, Cloudflare One, Access, Tunnel, cloudflared, Gateway, WARP, DLP, Get started
+
 ## Bizim yaptıklarımız: Cloudflare'de adım adım
 
 ### 1. Alan adını almak (Kasım 2026)
