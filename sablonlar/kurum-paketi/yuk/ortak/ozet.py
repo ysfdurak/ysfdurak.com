@@ -25,7 +25,11 @@ if (S / "kaynak.csv").exists():
         if len(satir) < 4:
             continue
         _, ad, cpu, mem = satir[:4]
-        kaynak.setdefault(ad, []).append((float(cpu.rstrip("%") or 0), mib(mem.split("/")[0])))
+        try:  # kap durmuşken docker stats "--" yazar; o örnek atlanır, özet yine yazılır
+            c = float(cpu.strip().rstrip("%") or 0)
+        except ValueError:
+            continue
+        kaynak.setdefault(ad, []).append((c, mib(mem.split("/")[0])))
 
 satirlar = [f"## Yük testi · {kip} · hedef {hedef}", "", "| Proje | Kullanıcı | İstek | p50 | p95 | p99 | Hata | En çok bellek / sınır | Ort. işlemci | Kap durumu | İstemci gecikmesi p99 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for p in acik:
