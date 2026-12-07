@@ -32,6 +32,14 @@ const KIMLIK = '3f2b8c1e-5d4a-4c7b-9e1f-0a2b3c4d5e6f';
 const bildir = (govde) => fetch(adres + '/kurulum/v1/bildir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) });
 const yonetim = (yol) => fetch(adres + yol, { headers: { Authorization: 'Basic ' + Buffer.from('yusuf:' + SIFRE).toString('base64') } });
 
+test('sağlık: /healthz ortak adres, /saglik geri uyum', async () => {
+  for (const yol of ['/healthz', '/saglik']) {
+    const r = await fetch(adres + yol);
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { ok: true });
+  }
+});
+
 test('sürüm karşılaştırma', () => {
   assert.equal(yeniMi('1.10.0', '1.9.9'), true);
   assert.equal(yeniMi('1.0.0', '1.0.0'), false);
