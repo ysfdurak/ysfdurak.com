@@ -2275,10 +2275,10 @@
       "id": "ks-vps-30",
       "tur": "yaz",
       "soru": "Güncellemeler ve yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir. Dikkat: unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+      "cevap": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir. Dikkat: unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. /boot'ta üç çekirdek duruyor (38, 44, 48); eskisi ileride `sudo apt autoremove` ile kalkar. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
       "ozet": {
         "konu": "Güncellemeler ve yeniden başlatma",
-        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.\n\n**Nasıl:** ```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```\n\n**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.\n\n**Nasıl:** ```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```\n\n**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. /boot'ta üç çekirdek duruyor (38, 44, 48); eskisi ileride `sudo apt autoremove` ile kalkar. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
         "nerede": "Sunucu",
         "ne": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.",
         "olay": "",
@@ -2291,7 +2291,7 @@
         "nasil": "```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+        "dikkat": "unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. /boot'ta üç çekirdek duruyor (38, 44, 48); eskisi ileride `sudo apt autoremove` ile kalkar. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
         "sayilar": [
           [
             "Bekleyen paket",
@@ -3013,11 +3013,15 @@
           ],
           [
             "Güncellenen",
-            "19 paket"
+            "19 + 4 paket"
           ],
           [
-            "Bekleyen",
-            "4 (çekirdek)"
+            "Çekirdek",
+            "7.0.0-44 → 7.0.0-48"
+          ],
+          [
+            "Kesinti",
+            "66 sn (ssh geri gelişi)"
           ]
         ]
       },
