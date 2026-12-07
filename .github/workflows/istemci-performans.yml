@@ -35,7 +35,7 @@ jobs:
           node-version: '24'
       # Site başına son yayın izi ve son değerler. Önbellek 7 gün kullanılmazsa silinir; o zaman ilk koşu hepsini ölçer.
       - name: Durumu geri yükle
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: durum.json
           key: istemci-durum-${{ github.run_id }}
@@ -70,7 +70,7 @@ jobs:
         run: python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc durum.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Durumu kaydet
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: durum.json
           key: istemci-durum-${{ github.run_id }}
