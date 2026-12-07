@@ -360,6 +360,89 @@ nano .env                        # düzenle (Ctrl+O kaydet, Ctrl+X çık)
 ```
 **Anahtar:** ayar koddan ayrı, .env depoya girmez, .env.example
 
+## Komut komut: sunucuda gerçekte ne var (Aralık 2026)
+
+Bu bölüm sunucudan 7 Aralık 2026'da salt okuyan bir betikle (`bilgi-vps.ps1`, PowerShell'den `ssh ysf 'bash -s'`) alınan değerleri komut komut anlatır. sudo parolası gerektiren üç okuma yapılamadı; onlar "sudo ile bak" diye ayrıca yazıldı. Bulgular önerileriyle birlikte; hiçbiri sorulmadan değiştirilmedi.
+
+### Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df
+**Nerede:** Sunucu (ssh ysf)
+**Ne işe yarar:** Beş komut sunucunun kimliğini ve ne kadar dolu olduğunu söyler. load average son 1, 5 ve 15 dakikadaki ortalama iş kuyruğudur; çekirdek sayısının altında kalması rahat demektir.
+**Nasıl:**
+```bash
+lsb_release -ds; uname -r      # işletim sistemi ve çekirdek
+uptime                         # ne zamandır açık, yük ortalaması
+nproc; free -h; df -h /        # çekirdek, bellek, disk
+```
+**Sayılar:** Sistem = Ubuntu 26.04.1 LTS, çekirdek 7.0.0-44; Açık kalma = 8 gün 22 saat; Yük = 1,40 / 0,86 / 0,94 (6 çekirdekte rahat); Bellek = 11 GiB, 2,4 kullanılan, 9,2 kullanılabilir; Takas = 2 GiB, 663 MiB kullanılmış; Disk = 193 GB, %12 dolu (171 GB boş)
+**Dikkat:** Bellek boşken takasın 663 MiB kullanılmış olması tek başına sorun değildir: çekirdek uzun süre dokunulmayan sayfaları takasa atar. Sorun, takas kullanımı sürekli artıyorsa ya da `vmstat 1` çıktısında si/so sütunları sürekli sıfırdan büyükse başlar.
+**Anahtar:** lsb_release, uptime, load average, free -h, df -h, takas
+
+### Servisler: systemctl is-active / is-enabled
+**Nerede:** Sunucu
+**Ne işe yarar:** `is-active` servisin şu an çalışıp çalışmadığını, `is-enabled` açılışta kendiliğinden başlayıp başlamayacağını söyler.
+**Nasıl:**
+```bash
+for s in ssh docker unattended-upgrades fail2ban cron; do
+  echo "$s $(systemctl is-active $s) $(systemctl is-enabled $s)"; done
+```
+**Ağaç:** Bizdeki servisler
+- ssh [active, disabled]: "disabled" endişe verici görünür ama değil. Ubuntu 24.04'ten beri ssh soket etkinleştirmesiyle çalışır: `ssh.socket` 22. portu dinler, bağlantı gelince servisi başlatır
+- docker [active, enabled]
+- unattended-upgrades [active, enabled]: güvenlik güncellemeleri kendiliğinden kurulur (`APT::Periodic::Unattended-Upgrade "1"`)
+- fail2ban [active, enabled]: tekrarlanan hatalı girişleri yasaklar
+- cron [active, enabled]
+**Anahtar:** is-active, is-enabled, ssh.socket, unattended-upgrades, fail2ban
+
+### Güncellemeler ve yeniden başlatma
+**Nerede:** Sunucu
+**Ne işe yarar:** Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.
+**Nasıl:**
+```bash
+apt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı
+[ -f /var/run/reboot-required ] && echo gerekli || echo hayir
+sudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)
+```
+**Sayılar:** Bekleyen paket = 24; Yeniden başlatma = gerekmiyor
+**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
+**Anahtar:** apt list --upgradable, reboot-required, güvenlik dışı paketler
+
+### Yedek ve zamanlanmış işler: cron
+**Nerede:** `/etc/cron.d/` · `/usr/local/bin/ysf-yedek`
+**Ne işe yarar:** Kullanıcının kendi crontab'ı ile sistemin `/etc/cron.d/` dosyaları ayrı yerlerdedir. Bizim yedek işi sistem tarafında, root'a ait.
+**Nasıl:**
+```bash
+crontab -l                      # bizde: no crontab for yusuf
+ls /etc/cron.d                  # e2scrub_all, staticroute, ysf-yedek
+cat /etc/cron.d/ysf-yedek       # ne zaman çalıştığı
+ls -l /usr/local/bin/ysf-yedek  # betik: root'a ait, 2905 bayt, 23 Kasım
+```
+**Dikkat:** "Son yedek" satırı boş geldi: yedek dosyalarının durduğu yer yusuf kullanıcısıyla okunamadı. Yedeğin gerçekten çalıştığını görmek için `sudo ls -lt <yedek klasörü> | head` bakılmalı.
+**Anahtar:** crontab -l, /etc/cron.d, ysf-yedek, root betiği
+
+### Kullanıcı ve yetki: id
+**Nerede:** Sunucu
+**Ne işe yarar:** `id` kullanıcının hangi gruplarda olduğunu gösterir; grup yetkiyi belirler.
+**Ağaç:** yusuf (uid 1001)
+- sudo [üye]: parolayla yönetici komutu çalıştırabilir
+- docker [üye]: `docker` komutunu sudo olmadan çalıştırır. Docker grubu fiilen root yetkisi demektir; bu grupta yalnız güvendiğin hesap olmalı
+- users
+**Dikkat:** `last` komutu kurulu değil (Ubuntu 26.04'te ayrı pakette). Son girişleri görmek için `journalctl -u ssh --since "-7d" | grep Accepted` (sudo gerekebilir).
+**Anahtar:** id, sudo grubu, docker grubu = root, last yok
+
+### sudo ile bakılması gerekenler
+**Nerede:** Sunucu (etkileşimli ssh, parolayı sen yazarsın)
+**Ne işe yarar:** Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı.
+**Nasıl:**
+```bash
+ssh -t ysf
+sudo ufw status verbose                       # güvenlik duvarı: açık portlar
+sudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi
+sudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural
+sudo ss -tlnp                                 # hangi süreç hangi portu dinliyor
+```
+**Dikkat:** Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim.
+**Anahtar:** ufw status, sshd -T, DOCKER-USER, ss -tlnp
+
 ## Bizim yaptıklarımız: sunucunun hikâyesi
 
 ### 1. Sunucuyu seçmek ve ölçerek karar vermek
@@ -405,3 +488,8 @@ docker ps --format 'table {{.Names}}\t{{.Status}}' | sort   # geri geldi mi
 ### 7. Geçmiş verisi 360 günden 1095 güne
 **Ne işe yarar:** Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.
 **Anahtar:** GECMIS_GUN, ANALIZ_GUN, 3 yıl, .env güncelleme
+
+### 8. Salt okuma turu ve bulgular (7 Aralık 2026)
+**Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler "Komut komut" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.
+**Sayılar:** Kap = 14, hepsi sağlıklı; Yeniden başlama = 0; Boşaltılabilir = 10,4 GB önbellek + 1,7 GB imaj; Bekleyen güncelleme = 24
+**Anahtar:** salt okuma, öneri listesi, ivme-deneme, builder prune, sudo okumaları

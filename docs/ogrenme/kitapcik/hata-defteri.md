@@ -55,6 +55,14 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `kullanici-gozuyle-inceleme` becerisinde alan uzmanı adımı.
 **Anahtar:** saha kısıtı, kişi başı sınır, alan uzmanı
 
+### Sorgu Haritası: kendi tablosundaki sütun "olmayan alan" sayıldı
+**Nerede:** Sorgu Haritası 0.7.1 · Power BI model kuralları (7 Aralık 2026)
+**Ne oldu:** Microsoft'un Store Sales örneğinde 13 "yüksek" önemde "Modelde olmayan alana başvuru" bulgusu çıktı. Hepsi yanlış alarmdı; ölçüler Power BI'da çalışıyor.
+**Kök neden:** Ölçüde tablo adı yazılmadan kullanılan sütun (`AVERAGE([SellingAreaSize])`) yalnız ölçü adlarında arandı. Power BI böyle bir adı ölçünün kendi tablosunda da arar.
+**Düzeltme:** 0.7.2: sütun ölçünün tablosunda aranıyor; bulunursa bilgi düzeyinde "tablo adını yazın" önerisi çıkıyor (`pbiUnqualifiedCol`). Regresyon testi eklendi.
+**Kural:** Yeni bir gerçek dosyada "yüksek" bulgu çıkınca önce birini elle modelle (TMDL) karşılaştır. Aynı alan raporun soy ağacında görünüyorsa kural yanlış alarm veriyordur.
+**Anahtar:** yanlış alarm, tablo adsız sütun, ölçünün tablosu, TMDL ile karşılaştır
+
 ## Güvenlik ve gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
@@ -268,3 +276,10 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** "Boş" ya da "yok" demek için sayfada açık bir boş durum metni (ör. "No URL Rewrite Rules created", "You do not have any routes") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.
 **Anahtar:** boş durum metni, geç yüklenen tablo, eski kayıtla karşılaştır
 
+### .cmd dosyasında Türkçe harfli yol
+**Nerede:** Windows · çift tıklanan .cmd betikleri (önleyici kayıt, 7 Aralık 2026)
+**Ne oldu:** Hata yaşanmadan önce fark edildi: `D:\İndirilenler\...` yolu .cmd içine yazılınca İ harfi konsolun kod sayfasına göre bozulabilir ve klasör bulunamaz.
+**Kök neden:** cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur.
+**Düzeltme:** Yol `%~dp0` (betiğin kendi klasörü) ile göreli verildi; .cmd içinde Türkçe harf kalmadı.
+**Kural:** .cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.
+**Anahtar:** %~dp0, kod sayfası 857, İ harfi, göreli yol

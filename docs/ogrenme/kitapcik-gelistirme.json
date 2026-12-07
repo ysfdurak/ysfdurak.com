@@ -7831,6 +7831,380 @@
     {
       "id": "kg-powershell-windows-30",
       "tur": "yaz",
+      "soru": "Sürüm ve çalıştırma politikası: $PSVersionTable ve Get-ExecutionPolicy: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`$PSVersionTable` hangi PowerShell'in açık olduğunu gösterir. `Get-ExecutionPolicy -List` betik çalıştırma kuralını beş kapsamda ayrı ayrı gösterir; geçerli olan, listede yukarıdan aşağı ilk tanımlı olandır. Senin projelerinde: Bütün Windows testleri (`hazirla.ps1`, `bilgi.ps1`, `bilgi-vps.ps1`) bu yüzden yanlarındaki `.cmd` dosyasıyla çift tıklanarak çalıştı. Dikkat: Politikayı kalıcı açmak yerine `.cmd` ile tek seferlik Bypass kullanmak daha güvenli: başka yerden inen bir betik kendiliğinden çalışmaz.",
+      "ozet": {
+        "konu": "Sürüm ve çalıştırma politikası: $PSVersionTable ve Get-ExecutionPolicy",
+        "arka": "**Nerede:** PowerShell\n\n**Ne işe yarar:** `$PSVersionTable` hangi PowerShell'in açık olduğunu gösterir. `Get-ExecutionPolicy -List` betik çalıştırma kuralını beş kapsamda ayrı ayrı gösterir; geçerli olan, listede yukarıdan aşağı ilk tanımlı olandır.\n\n**Nasıl:** ```powershell\n$PSVersionTable.PSVersion          # 5.1.x ise Windows PowerShell, 7.x ise PowerShell 7\nGet-ExecutionPolicy -List          # MachinePolicy, UserPolicy, Process, CurrentUser, LocalMachine\n```\n\n**Senin projelerinde:** Bütün Windows testleri (`hazirla.ps1`, `bilgi.ps1`, `bilgi-vps.ps1`) bu yüzden yanlarındaki `.cmd` dosyasıyla çift tıklanarak çalıştı.\n\n**Dikkat:** Politikayı kalıcı açmak yerine `.cmd` ile tek seferlik Bypass kullanmak daha güvenli: başka yerden inen bir betik kendiliğinden çalışmaz.",
+        "nerede": "PowerShell",
+        "ne": "`$PSVersionTable` hangi PowerShell'in açık olduğunu gösterir. `Get-ExecutionPolicy -List` betik çalıştırma kuralını beş kapsamda ayrı ayrı gösterir; geçerli olan, listede yukarıdan aşağı ilk tanımlı olandır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\n$PSVersionTable.PSVersion          # 5.1.x ise Windows PowerShell, 7.x ise PowerShell 7\nGet-ExecutionPolicy -List          # MachinePolicy, UserPolicy, Process, CurrentUser, LocalMachine\n```",
+        "alternatif": "",
+        "proje": "Bütün Windows testleri (`hazirla.ps1`, `bilgi.ps1`, `bilgi-vps.ps1`) bu yüzden yanlarındaki `.cmd` dosyasıyla çift tıklanarak çalıştı.",
+        "dikkat": "Politikayı kalıcı açmak yerine `.cmd` ile tek seferlik Bypass kullanmak daha güvenli: başka yerden inen bir betik kendiliğinden çalışmaz.",
+        "agac": {
+          "ad": "Bizdeki değerler",
+          "alt": [
+            {
+              "ad": "PSVersion [bizde: 5.1.22621, PSEdition Desktop]: Windows'la gelen PowerShell. PowerShell 7 kurulu değil",
+              "alt": []
+            },
+            {
+              "ad": "ExecutionPolicy [bizde: hepsi Undefined]: hiçbir kapsamda tanım yok, bu durumda Windows'un varsayılanı Restricted geçerli olur; çift tıkla `.ps1` çalışmaz",
+              "alt": []
+            },
+            {
+              "ad": "Process [Bypass]: yalnız `.cmd` dosyamız `-ExecutionPolicy Bypass` ile açtığı o pencerede geçerliydi; pencere kapanınca kalkar",
+              "alt": []
+            },
+            {
+              "ad": "Windows [bizde: 11 Home Single Language 10.0.22631, 64 bit, arayüz tr-TR, ek dil en-US]",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "$PSVersionTable",
+        "Get-ExecutionPolicy -List",
+        "Undefined = Restricted",
+        "tek seferlik Bypass"
+      ],
+      "ipuclari": [
+        "PowerShell",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "`$PSVersionTable` hangi PowerShell'in…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Sürüm ve çalıştırma politikası: $PSVersionTable ve Get-ExecutionPolicy"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-30n",
+      "tur": "yaz",
+      "soru": "Sürüm ve çalıştırma politikası: $PSVersionTable ve Get-ExecutionPolicy: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\n$PSVersionTable.PSVersion          # 5.1.x ise Windows PowerShell, 7.x ise PowerShell 7\nGet-ExecutionPolicy -List          # MachinePolicy, UserPolicy, Process, CurrentUser, LocalMachine\n```",
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "$PSVersionTable",
+        "Get-ExecutionPolicy -List",
+        "Undefined = Restricted",
+        "tek seferlik Bypass"
+      ],
+      "ipuclari": [
+        "PowerShell",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "`$PSVersionTable` hangi PowerShell'in…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Sürüm ve çalıştırma politikası: $PSVersionTable ve Get-ExecutionPolicy"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-31",
+      "tur": "yaz",
+      "soru": "Araçlar nerede: Get-Command: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`Get-Command ad` bir komutun hangi dosyadan çalıştığını söyler. Aynı ad birden çok yerde varsa ilk bulunan çalışır; yanlış sürüm sorunlarının çoğu buradan anlaşılır. Senin projelerinde: ShiftFlow ve Pit Duvarı gibi Python projelerini bu bilgisayarda kaynaktan çalıştırmak için Python gerekir; Windows paketleri (.exe) Python istemez. Dikkat: `python` komutunun \"var\" görünmesi yanıltıcı: `Get-Command python` WindowsApps altını gösteriyorsa Python kurulu değildir. Kurmak için `winget install Python.Python.3.13`, sonra Ayarlar → Uygulamalar → Gelişmiş → Uygulama yürütme diğer adları'ndan python.exe takma adını kapat.",
+      "ozet": {
+        "konu": "Araçlar nerede: Get-Command",
+        "arka": "**Nerede:** PowerShell\n\n**Ne işe yarar:** `Get-Command ad` bir komutun hangi dosyadan çalıştığını söyler. Aynı ad birden çok yerde varsa ilk bulunan çalışır; yanlış sürüm sorunlarının çoğu buradan anlaşılır.\n\n**Nasıl:** ```powershell\n'git','gh','ssh','winget','node','python','code','docker','wsl' | ForEach-Object {\n  $c = Get-Command $_ -ErrorAction SilentlyContinue\n  '{0,-8} {1}' -f $_, $(if ($c) { $c.Source } else { '(yok)' })   # 5.1'de ?? işleci yok\n}\n```\n\n**Senin projelerinde:** ShiftFlow ve Pit Duvarı gibi Python projelerini bu bilgisayarda kaynaktan çalıştırmak için Python gerekir; Windows paketleri (.exe) Python istemez.\n\n**Dikkat:** `python` komutunun \"var\" görünmesi yanıltıcı: `Get-Command python` WindowsApps altını gösteriyorsa Python kurulu değildir. Kurmak için `winget install Python.Python.3.13`, sonra Ayarlar → Uygulamalar → Gelişmiş → Uygulama yürütme diğer adları'ndan python.exe takma adını kapat.",
+        "nerede": "PowerShell",
+        "ne": "`Get-Command ad` bir komutun hangi dosyadan çalıştığını söyler. Aynı ad birden çok yerde varsa ilk bulunan çalışır; yanlış sürüm sorunlarının çoğu buradan anlaşılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\n'git','gh','ssh','winget','node','python','code','docker','wsl' | ForEach-Object {\n  $c = Get-Command $_ -ErrorAction SilentlyContinue\n  '{0,-8} {1}' -f $_, $(if ($c) { $c.Source } else { '(yok)' })   # 5.1'de ?? işleci yok\n}\n```",
+        "alternatif": "",
+        "proje": "ShiftFlow ve Pit Duvarı gibi Python projelerini bu bilgisayarda kaynaktan çalıştırmak için Python gerekir; Windows paketleri (.exe) Python istemez.",
+        "dikkat": "`python` komutunun \"var\" görünmesi yanıltıcı: `Get-Command python` WindowsApps altını gösteriyorsa Python kurulu değildir. Kurmak için `winget install Python.Python.3.13`, sonra Ayarlar → Uygulamalar → Gelişmiş → Uygulama yürütme diğer adları'ndan python.exe takma adını kapat.",
+        "agac": {
+          "ad": "Bizdeki araçlar",
+          "alt": [
+            {
+              "ad": "git [bizde: 2.56.0, Program Files\\Git]",
+              "alt": []
+            },
+            {
+              "ad": "ssh, scp [bizde: OpenSSH 9.5p1, Windows'un kendi OpenSSH'ı, System32\\OpenSSH]",
+              "alt": []
+            },
+            {
+              "ad": "winget [bizde: 1.29.380]",
+              "alt": []
+            },
+            {
+              "ad": "node [bizde: v24.22.3, D:\\node.exe]: kurulum değil, tek dosya D sürücüsünün köküne konmuş. npm de `D:\\npm.ps1`",
+              "alt": []
+            },
+            {
+              "ad": "code [bizde: kullanıcı kurulumu, AppData\\Local\\Programs\\Microsoft VS Code]",
+              "alt": []
+            },
+            {
+              "ad": "wsl [var]: Linux alt sistemi komutu mevcut",
+              "alt": []
+            },
+            {
+              "ad": "python [bizde: yalnız WindowsApps takma adı]: gerçek Python yok. `python` yazınca Microsoft Store'u açan bir kısayol çalışır ve \"Python bulunamadı\" der",
+              "alt": []
+            },
+            {
+              "ad": "gh, docker, wrangler [yok]",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "Get-Command",
+        "WindowsApps takma adı",
+        "D:\\node.exe",
+        "gh yok",
+        "docker yok"
+      ],
+      "ipuclari": [
+        "PowerShell",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "`Get-Command ad` bir komutun hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Araçlar nerede: Get-Command"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-31n",
+      "tur": "yaz",
+      "soru": "Araçlar nerede: Get-Command: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\n'git','gh','ssh','winget','node','python','code','docker','wsl' | ForEach-Object {\n  $c = Get-Command $_ -ErrorAction SilentlyContinue\n  '{0,-8} {1}' -f $_, $(if ($c) { $c.Source } else { '(yok)' })   # 5.1'de ?? işleci yok\n}\n```",
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "Get-Command",
+        "WindowsApps takma adı",
+        "D:\\node.exe",
+        "gh yok",
+        "docker yok"
+      ],
+      "ipuclari": [
+        "PowerShell",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "`Get-Command ad` bir komutun hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Araçlar nerede: Get-Command"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-32",
+      "tur": "yaz",
+      "soru": "SSH ayarı ve anahtar: ~/.ssh ve ssh-agent: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar. Senin projelerinde: Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı. Dikkat: Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
+      "ozet": {
+        "konu": "SSH ayarı ve anahtar: ~/.ssh ve ssh-agent",
+        "arka": "**Nerede:** `C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent\n\n**Ne işe yarar:** `config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar.\n\n**Nasıl:** ```powershell\nGet-Content ~\\.ssh\\config                     # Host ysf → HostName (sunucu adresi), User yusuf\nGet-Service ssh-agent | Select Status, StartType\n# ajanı açmak (Yönetici PowerShell):\nSet-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent\nssh-add ~\\.ssh\\id_ed25519                    # parolayı bir kez sorar\n```\n\n**Senin projelerinde:** Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı.\n\n**Dikkat:** Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
+        "nerede": "`C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent",
+        "ne": "`config` dosyası kısa adı (Host) gerçek adrese ve kullanıcıya bağlar. `id_ed25519` özel anahtardır ve parolası (passphrase) vardır. ssh-agent açıksa parolayı oturum başına bir kez sorar; kapalıysa her bağlantıda sorar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\nGet-Content ~\\.ssh\\config                     # Host ysf → HostName (sunucu adresi), User yusuf\nGet-Service ssh-agent | Select Status, StartType\n# ajanı açmak (Yönetici PowerShell):\nSet-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent\nssh-add ~\\.ssh\\id_ed25519                    # parolayı bir kez sorar\n```",
+        "alternatif": "",
+        "proje": "Ajanı açmak her `ssh ysf` komutunda parola yazmayı kaldırır. Öneri; yapılmadı.",
+        "dikkat": "Ajan kapalı olduğu için `ssh -o BatchMode=yes` (parola sormayan kip) \"Permission denied (publickey)\" verdi. Anahtar doğru, yalnız parolayı soracak kimse yoktu. Bu yüzden sunucu bilgisi betiği etkileşimli çalıştırıldı.",
+        "agac": {
+          "ad": "Bizdeki durum",
+          "alt": [
+            {
+              "ad": "config [bizde: Host ysf, User yusuf, HostName maskeli]",
+              "alt": []
+            },
+            {
+              "ad": "id_ed25519 ve id_ed25519.pub [12 Kasım 2026'da oluşturuldu, parolalı]",
+              "alt": []
+            },
+            {
+              "ad": "known_hosts [son değişiklik 28 Kasım 2026]: sunucunun parmak izi burada",
+              "alt": []
+            },
+            {
+              "ad": "ssh-agent [bizde: Stopped, Disabled]: kapalı",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "~/.ssh/config",
+        "Host ysf",
+        "passphrase",
+        "ssh-agent Disabled",
+        "BatchMode"
+      ],
+      "ipuclari": [
+        "`C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "`config` dosyası kısa adı (Host)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### SSH ayarı ve anahtar: ~/.ssh ve ssh-agent"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-32n",
+      "tur": "yaz",
+      "soru": "SSH ayarı ve anahtar: ~/.ssh ve ssh-agent: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\nGet-Content ~\\.ssh\\config                     # Host ysf → HostName (sunucu adresi), User yusuf\nGet-Service ssh-agent | Select Status, StartType\n# ajanı açmak (Yönetici PowerShell):\nSet-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent\nssh-add ~\\.ssh\\id_ed25519                    # parolayı bir kez sorar\n```",
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "~/.ssh/config",
+        "Host ysf",
+        "passphrase",
+        "ssh-agent Disabled",
+        "BatchMode"
+      ],
+      "ipuclari": [
+        "`C:\\Users\\<kullanıcı>\\.ssh\\` · Hizmetler (services.msc) → OpenSSH Authentication Agent",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "`config` dosyası kısa adı (Host)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### SSH ayarı ve anahtar: ~/.ssh ve ssh-agent"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-33",
+      "tur": "yaz",
+      "soru": "Profil, kodlama ve Türkçe harfler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Profil her açılışta çalışan betiktir. Konsol kodlaması, programların yazdığı Türkçe harflerin doğru görünüp görünmeyeceğini belirler. Dikkat: Kalıcı çözüm profile `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` satırını eklemek ya da PowerShell 7 kullanmaktır (7 varsayılan olarak UTF-8).",
+      "ozet": {
+        "konu": "Profil, kodlama ve Türkçe harfler",
+        "arka": "**Nerede:** `$PROFILE` · `[Console]::OutputEncoding`\n\n**Ne işe yarar:** Profil her açılışta çalışan betiktir. Konsol kodlaması, programların yazdığı Türkçe harflerin doğru görünüp görünmeyeceğini belirler.\n\n**Nasıl:** ```powershell\nTest-Path $PROFILE                                   # bizde: False (profil yok)\n[Console]::OutputEncoding                            # Windows PowerShell 5.1'de çoğu zaman OEM 857\n[Console]::OutputEncoding = [Text.UTF8Encoding]::new()   # o pencere için UTF-8\n```\n\n**Dikkat:** Kalıcı çözüm profile `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` satırını eklemek ya da PowerShell 7 kullanmaktır (7 varsayılan olarak UTF-8).",
+        "nerede": "`$PROFILE` · `[Console]::OutputEncoding`",
+        "ne": "Profil her açılışta çalışan betiktir. Konsol kodlaması, programların yazdığı Türkçe harflerin doğru görünüp görünmeyeceğini belirler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```powershell\nTest-Path $PROFILE                                   # bizde: False (profil yok)\n[Console]::OutputEncoding                            # Windows PowerShell 5.1'de çoğu zaman OEM 857\n[Console]::OutputEncoding = [Text.UTF8Encoding]::new()   # o pencere için UTF-8\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kalıcı çözüm profile `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` satırını eklemek ya da PowerShell 7 kullanmaktır (7 varsayılan olarak UTF-8).",
+        "agac": {
+          "ad": "Bizde görülenler",
+          "alt": [
+            {
+              "ad": "Profil [yok]: önerilen kısayollar (\"PowerShell profili\" maddesi) henüz yazılmadı",
+              "alt": []
+            },
+            {
+              "ad": "Kültür [tr-TR]: tarih `12.11.2026`, ondalık virgül; betik çıktısında sayılar buna göre görünür",
+              "alt": []
+            },
+            {
+              "ad": "Kodlama sorunu: sunucudaki `git log` çıktısı \"uyarılar\" yerine \"uyar─▒lar\" diye geldi. Sunucu UTF-8 yolladı, konsol OEM kod sayfasıyla okudu",
+              "alt": []
+            },
+            {
+              "ad": "Türkçe yol: `D:\\İndirilenler` içindeki İ harfi `.cmd` dosyasında kod sayfasına göre bozulabilir; bu yüzden `.cmd` dosyalarında yol `%~dp0` (dosyanın kendi klasörü) ile verildi",
+              "alt": []
+            }
+          ]
+        }
+      },
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "$PROFILE yok",
+        "OEM 857",
+        "UTF-8",
+        "%~dp0",
+        "uyar─▒lar"
+      ],
+      "ipuclari": [
+        "`$PROFILE` · `[Console]::OutputEncoding`",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "Profil her açılışta çalışan betiktir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Profil, kodlama ve Türkçe harfler"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-33n",
+      "tur": "yaz",
+      "soru": "Profil, kodlama ve Türkçe harfler: adım adım nasıl yaparsın?",
+      "cevap": "```powershell\nTest-Path $PROFILE                                   # bizde: False (profil yok)\n[Console]::OutputEncoding                            # Windows PowerShell 5.1'de çoğu zaman OEM 857\n[Console]::OutputEncoding = [Text.UTF8Encoding]::new()   # o pencere için UTF-8\n```",
+      "unite": "powershell-windows",
+      "bolum": "Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+      "anahtar": [
+        "$PROFILE yok",
+        "OEM 857",
+        "UTF-8",
+        "%~dp0",
+        "uyar─▒lar"
+      ],
+      "ipuclari": [
+        "`$PROFILE` · `[Console]::OutputEncoding`",
+        "PowerShell ve Windows › Komut komut: bu bilgisayarda gerçekte ne var (Aralık 2026)",
+        "Profil her açılışta çalışan betiktir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### Profil, kodlama ve Türkçe harfler"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-34",
+      "tur": "yaz",
       "soru": "1. Sunucunun adresini unutunca: known_hosts'tan bulmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bağlandığın her sunucunun adresi bilgisayarındaki `known_hosts` dosyasına yazılır. Yeniden başlatmadan sonra `ssh vps` çalışmayınca adres buradan bulundu, sonra kalıcı kısayol eklendi. Dikkat: PowerShell'de satır sonu `` `n `` ile yazılır (ters tırnak); bash'teki `\\n` değil.",
       "ozet": {
@@ -7871,7 +8245,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-30n",
+      "id": "kg-powershell-windows-34n",
       "tur": "yaz",
       "soru": "1. Sunucunun adresini unutunca: known_hosts'tan bulmak: adım adım nasıl yaparsın?",
       "cevap": "```powershell\nGet-Content $env:USERPROFILE\\.ssh\\known_hosts | ForEach-Object { ($_ -split ' ')[0] } | Sort-Object -Unique\nAdd-Content $env:USERPROFILE\\.ssh\\config \"`nHost vps`n  HostName SUNUCU_ADRESI`n  User yusuf\"\nssh vps\n```",
@@ -7896,7 +8270,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-31",
+      "id": "kg-powershell-windows-35",
       "tur": "yaz",
       "soru": "2. Yük testini kendi bilgisayarından çalıştırmak (üç pencere): ne işe yarar, ne zaman kullanılır?",
       "cevap": "k6 testleri bilgisayardan çalıştırılırken sunucu aynı anda izlendi. Windows Terminal'de üç sekme: ikisi sunucuya bağlı, biri yerel. Dikkat: Yeni sekmede önceki `ssh` komutunu yukarı okla getirebilirsin. Testin anahtarı gibi gizli değerler `-e ANAHTAR=...` ile verilir, sohbete yazılmaz.",
@@ -7958,7 +8332,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-32",
+      "id": "kg-powershell-windows-36",
       "tur": "yaz",
       "soru": "3. Takılan işlemi durdurmak ve geçici klonu silmek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir git işlemi PowerShell'de takılınca Ctrl+C ile durduruldu, Temp'teki yarım klon silindi; sonra aynı iş tarayıcıdan yapılacak şekilde değiştirildi. Dikkat: `Remove-Item -Recurse -Force` geri dönüşüm kutusuna atmaz, kalıcı siler; yolu iki kez kontrol et.",
@@ -7999,7 +8373,7 @@
       ]
     },
     {
-      "id": "kg-powershell-windows-32n",
+      "id": "kg-powershell-windows-36n",
       "tur": "yaz",
       "soru": "3. Takılan işlemi durdurmak ve geçici klonu silmek: adım adım nasıl yaparsın?",
       "cevap": "```powershell\ncd $env:TEMP\nRemove-Item -Recurse -Force durus-ergonomi\n```",
@@ -8019,6 +8393,101 @@
         {
           "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
           "alinti": "### 3. Takılan işlemi durdurmak ve geçici klonu silmek"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-37",
+      "tur": "yaz",
+      "soru": "4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bilgisayar ve sunucu bilgisi elle tek tek sorulmadı; üç betik hazırlandı ve kullanıcı yalnız çift tıkladı. `1-sorgu-haritasi-hazirla.cmd` eklentiyi kurup deneme klasörlerini açtı. `2-bilgi-topla.cmd` Windows bilgisini, `3-vps-bilgi.cmd` sunucu bilgisini topladı. Çıktılardaki adresler ve e-postalar betik içinde maskelendi, sonra dosya Claude'a geri aktarıldı. İlk sunucu denemesi ssh-agent kapalı olduğu için düştü; ikinci betik etkileşimliydi, parolayı kullanıcı yazdı.",
+      "ozet": {
+        "konu": "4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026)",
+        "arka": "**Ne işe yarar:** Bilgisayar ve sunucu bilgisi elle tek tek sorulmadı; üç betik hazırlandı ve kullanıcı yalnız çift tıkladı. `1-sorgu-haritasi-hazirla.cmd` eklentiyi kurup deneme klasörlerini açtı. `2-bilgi-topla.cmd` Windows bilgisini, `3-vps-bilgi.cmd` sunucu bilgisini topladı. Çıktılardaki adresler ve e-postalar betik içinde maskelendi, sonra dosya Claude'a geri aktarıldı. İlk sunucu denemesi ssh-agent kapalı olduğu için düştü; ikinci betik etkileşimliydi, parolayı kullanıcı yazdı.\n\n**Nasıl:** ```bat\n@echo off\npowershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0bilgi.ps1\"\n```",
+        "nerede": "",
+        "ne": "Bilgisayar ve sunucu bilgisi elle tek tek sorulmadı; üç betik hazırlandı ve kullanıcı yalnız çift tıkladı. `1-sorgu-haritasi-hazirla.cmd` eklentiyi kurup deneme klasörlerini açtı. `2-bilgi-topla.cmd` Windows bilgisini, `3-vps-bilgi.cmd` sunucu bilgisini topladı. Çıktılardaki adresler ve e-postalar betik içinde maskelendi, sonra dosya Claude'a geri aktarıldı. İlk sunucu denemesi ssh-agent kapalı olduğu için düştü; ikinci betik etkileşimliydi, parolayı kullanıcı yazdı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bat\n@echo off\npowershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0bilgi.ps1\"\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        ".cmd + .ps1",
+        "salt okuma",
+        "maskeleme",
+        "BatchMode düştü",
+        "etkileşimli ssh"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bilgisayar ve sunucu bilgisi elle tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-37n",
+      "tur": "yaz",
+      "soru": "4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026): adım adım nasıl yaparsın?",
+      "cevap": "```bat\n@echo off\npowershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0bilgi.ps1\"\n```",
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        ".cmd + .ps1",
+        "salt okuma",
+        "maskeleme",
+        "BatchMode düştü",
+        "etkileşimli ssh"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bilgisayar ve sunucu bilgisi elle tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026)"
+        }
+      ]
+    },
+    {
+      "id": "kg-powershell-windows-37s",
+      "tur": "senaryo",
+      "soru": "Uzaktaki birinden bilgisayar bilgisi istiyorsun ama o kişi komut yazmak istemiyor. Ne yaparsın?",
+      "cevap": "Salt okuyan bir `.ps1` yaz, yanına onu Bypass ile açan bir `.cmd` koy, çıktıyı maskeleyerek dosyaya yazdır. Kişi yalnız çift tıklar; sen dosyayı okursun.",
+      "unite": "powershell-windows",
+      "bolum": "Bizim yaptıklarımız: PowerShell'den yapılan işler",
+      "anahtar": [
+        ".cmd + .ps1",
+        "salt okuma",
+        "maskeleme",
+        "BatchMode düştü",
+        "etkileşimli ssh"
+      ],
+      "ipuclari": [
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "PowerShell ve Windows › Bizim yaptıklarımız: PowerShell'den yapılan işler",
+        "Bilgisayar ve sunucu bilgisi elle tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/powershell-windows.md",
+          "alinti": "### 4. Çift tıklanan betiklerle bilgisayar ve sunucu okuması (Aralık 2026)"
         }
       ]
     },
