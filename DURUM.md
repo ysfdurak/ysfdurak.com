@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.1.0 |
-| **Son doğrulama** | 2026-12-07 · Rehberlerin sonunda "İlgili rehberler" kutusu (aynı kümeden sıradaki 3 rehber, halka düzeninde; küme küçükse sonraki kümeden tamamlanır; EN rehberlerde aynı grup): 30 rehberin hepsi en az bir iç bağlantı alıyor; derleme, bağlantı kontrolü, 390/1350 px tarayıcı testi temiz. |
+| **Son doğrulama** | 2026-12-07 · Gizlilik sayfasına (TR/EN) Termin Olasılığı'nın Claude bağlantısı maddesi: proje verisi yalnız bellekte işlenir, saklanmaz, giriş yok (Claude bağlayıcı dizini başvurusu için). Derleme temiz. |
 | **Test** | Derleme, iç bağlantı, sağlık listesi, proje durum kartları (`site-kontrolu.yml`) |
 | **Demo** | https://ysfdurak.com/ |
 | **Yayın** | Cloudflare Workers (`npm run deploy`) |

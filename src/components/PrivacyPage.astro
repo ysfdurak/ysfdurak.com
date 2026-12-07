@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const tr = lang === 'tr';
 const path = tr ? '/tr/gizlilik/' : '/en/privacy/';
 const alt = tr ? '/en/privacy/' : '/tr/gizlilik/';
-const updated = '06.12.2026';
+const updated = '07.12.2026';
 // Uygulama bazında özet: veri nerede durur, kim görür, ne zaman silinir. Bir uygulamanın veri akışı değişirse burayı da güncelle.
 const ozet: { app: string; url: string; where: [string, string]; who: [string, string]; del: [string, string] }[] = [
   { app: 'Pusula', url: 'https://pusula.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (demo alanı sana özel)', 'Only you (your own demo space)'], del: ['7 gün sonra', 'After 7 days'] },
@@ -64,6 +64,7 @@ const L = tr ? 0 : 1;
 
         <h2>2. Tarayıcıda çalışan araçlar</h2>
         <p>Tarayıcıda çalışan araçlarda girdiğiniz veriler tarayıcınızda işlenir ve sunucuya gönderilmez.</p>
+        <p><strong>Termin Olasılığı'nın Claude bağlantısı (termin.ysfdurak.com/mcp, isteğe bağlı):</strong> Termin'i Claude'a bağlarsanız Claude'un gönderdiği proje bilgisi (iş adları, süre tahminleri, tarihler) yalnızca hesap için sunucu belleğinde işlenir, yanıt döndükten sonra tutulmaz ve hiçbir yere kaydedilmez. Giriş yoktur; ad, e-posta ya da hesap bilgisi alınmaz. Sunucu Almanya'dadır. Beklenmeyen bir hata olursa yalnızca hatanın teknik kaydı tutulur, proje içeriği yazılmaz; ters vekil sunucunun IP adresi gibi teknik kayıtları güvenlik için kısa süre tutulabilir. Claude'a yazdıklarınız Anthropic'in kendi gizlilik kurallarına tabidir.</p>
 
         <h2>3. Uygulama içi kullanım ölçümü ve geri bildirim (olcum.ysfdurak.com)</h2>
         <p>Canlı demolarda, uygulamayı geliştirmek için hangi ekranların açıldığı ve hangi işlemlerin denendiği ölçülür. Şu an bu sitede (ysfdurak.com) ve İvme, Diyalog Atölyesi, Video İş Etüdü (tarayıcı), Kıvılcım, Aday Atölyesi, Destek Merkezi, Emanet + Usta, Arıza Defteri, Nabız, Kalkan, Zimmet, Termin Olasılığı, Bütçe Sapması (tarayıcı) ve İngilizce Atölyesi'nde açıktır; yalnızca bu resmî adreslerde çalışır. Şirketlere ya da kendi sunucusuna kurulan kopyalarda bu ölçüm yoktur. Sırdaş, Duruş, Measure Sieve ve ShiftFlow'da ölçüm bilerek yoktur: bu araçlar dosyanın ya da verinin cihazından çıkmayacağını söz verir.</p>
@@ -163,6 +164,7 @@ const L = tr ? 0 : 1;
 
         <h2>2. Browser-based tools</h2>
         <p>In tools that run in your browser, the data you enter is processed in your browser and never sent to a server.</p>
+        <p><strong>Termin's Claude connection (termin.ysfdurak.com/mcp, optional):</strong> If you connect Termin to Claude, the project information Claude sends (task names, duration estimates, dates) is processed in server memory only to calculate the result; it is not kept after the response and is never stored. There is no sign-in, and no name, email or account data is received. The server is in Germany. If an unexpected error occurs, only a technical error record is kept, without project content; the reverse proxy may keep technical records such as IP addresses for a short time for security. What you write to Claude is subject to Anthropic's own privacy terms.</p>
 
         <h2>3. In-app usage measurement and feedback (olcum.ysfdurak.com)</h2>
         <p>In the live demos, which screens are opened and which actions are tried is measured to improve the apps. It is currently on for this site (ysfdurak.com) and in the İvme, Diyalog Atölyesi, Video Work Study (browser), Kıvılcım, Aday Atölyesi, Destek Merkezi, Emanet + Usta, Arıza Defteri, Nabız, Kalkan, Zimmet, Deadline Odds (Termin Olasılığı) and Budget Variance (browser) demos and in İngilizce Atölyesi, and only at those official addresses. Copies installed for companies or on your own server do not include it. Sırdaş, Duruş, Measure Sieve and ShiftFlow deliberately have no measurement: these tools promise that your file or data stays on your device.</p>
