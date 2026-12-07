@@ -75,6 +75,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `emanet/tests/test_api.py::test_kurumda_ip_siniri_nat_icin_genis` ve diğer projelerdeki "tek IP'den vardiya başı" testleri (eski kodda başarısız olduğu doğrulandı); gece yük testi sınırları atlamıyor.
 **Anahtar:** NAT, kaba kuvvet sınırı, yanlış denemeyi say, testin atladığı koruma
 
+### Aynı sayfayı okuyan ikinci yol korumayı atladı
+**Nerede:** Bütçe Sapması · Python (`butce.py`, `model.py`, `birim.py`, `workspace.py`)
+**Ne oldu:** Maliyet sayfasının en üstüne iki satır eklenince kaynak okuması konumu kendisi bulup uyarıyordu, ama personel/işlem adedi, birim maliyet ve hesap izleme aynı sayfayı ayardaki sabit konumla yeniden okuyup "Bütçe başlığı bulunamadı: EZ58" verdi; bütün uygulama açılmadı.
+**Kök neden:** Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu.
+**Nasıl yakalandı:** Windows'ta kaynak kopyasıyla canlı kontrol (CANLI_KONTROL madde 16, 7 Aralık 2026). Birim testleri yalnız kaynak okumasını sınıyordu.
+**Düzeltme:** `butce.sheet_columns` tek giriş noktası; dört yol da onu kullanıyor.
+**Kural:** Bir koruma (konum bulma, doğrulama, izin) eklenince aynı veriye giden bütün yolları ara (`grep` ile çağıranlar) ve hepsini tek fonksiyondan geçir. Testi tek fonksiyona değil, kullanıcının gördüğü uçtan uca sonuca yaz.
+**Koruma:** `python/tests/test_kaymis_sayfa.py` (düzeltme olmadan düşüyor).
+**Anahtar:** tek giriş noktası, bütün çağıranlar, uçtan uca test
+
+### Hatırlanan bozuk ayar uygulamayı açılmaz yaptı
+**Nerede:** Bütçe Sapması · Python (`app.py`)
+**Ne oldu:** Son kullanılan ayar Excel'i hatırlanıyor. O dosyada önemlilik oranı 10 yapılınca uygulama bir daha hiç açılmadı; konsolda ham hata vardı, kullanıcı başka ayar seçecek ekrana ulaşamadı.
+**Kök neden:** "Hatırla" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu.
+**Nasıl yakalandı:** Windows canlı kontrolü (madde 14), uygulama yeniden başlatılınca.
+**Düzeltme:** Hatırlanan ayar açılmazsa örnek ayarlarla açılır, ekranın üstünde ne olduğu ve ne yapılacağı yazar. Açıkça verilen bozuk ayar hâlâ hata verir.
+**Kural:** Uygulamanın hatırladığı her şey (son dosya, son klasör, kayıtlı görünüm) bozulmuş olabilir; açılış onun yüzünden kilitlenmemeli, güvenli varsayılanla açılıp nedenini söylemeli.
+**Koruma:** `python/tests/test_baslangic_ayar.py`.
+**Anahtar:** hatırlanan durum, güvenli varsayılan, açılışta kilitlenme
+
 ## Güvenlik ve gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
@@ -249,8 +269,10 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Kullanıcının bilgisayarında yapılan İngilizce denemesi (7 Aralık 2026).
 **Düzeltme:** `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler.
 **Kural:** Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.
-**Koruma:** `calistir.bat` sürüm denetimi.
-**Anahtar:** önkoşul denetimi, gerçek bilgisayar, açık hata mesajı
+**Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32).
+**Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. "Python var mı" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene.
+**Koruma:** `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.
+**Anahtar:** önkoşul denetimi, gerçek bilgisayar, açık hata mesajı, dersi bütün projelere yay
 
 ### Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu
 **Nerede:** ShiftFlow · `web/e2e_test.py`
@@ -453,6 +475,15 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).
 **Anahtar:** kendi çıktısını girdi sanma, ikinci çalıştırma, sahte nesnenin göremediği durum
 
+### Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar)
+**Nerede:** Windows'ta Excel makrosu testi (Yorum İnceleme sayfası)
+**Ne oldu:** Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir "\n" yapıştırması komşu hücreyi ezmişti.
+**Kök neden:** Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir.
+**Nasıl yakalandı:** Yazmadan sonra alınan yakın görüntü.
+**Düzeltme:** Önce F2 (düzenleme kipi) denendi; aynı akşam F2'li yazmada ve dosya penceresinin ad kutusunda bile panodan aynı eski tablo geldi: bilgisayarda panoyu geri yazan bir program var. Metinler artık Excel'e yazılmıyor; dosya Linux tarafında hazırlanıp bilgisayara kopyalanıyor, dosya seçimi fareyle yapılıyor.
+**Kural:** Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.
+**Anahtar:** F2 düzenleme kipi, pano, komşu hücre
+
 ### PowerShell 5.1 Brotli'li sayfayı okuyamadı
 **Nerede:** Windows · canlı site denetim betiği (7 Aralık 2026)
 **Ne oldu:** Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var.
@@ -461,4 +492,3 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Düzeltme:** Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı.
 **Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim "hiçbirinde yok" diyorsa bir örneği başka yoldan doğrula.
 **Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula
-

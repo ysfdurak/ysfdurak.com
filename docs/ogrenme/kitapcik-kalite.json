@@ -3638,6 +3638,136 @@
     {
       "id": "kq-hata-defteri-08",
       "tur": "yaz",
+      "soru": "Aynı sayfayı okuyan ikinci yol korumayı atladı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Maliyet sayfasının en üstüne iki satır eklenince kaynak okuması konumu kendisi bulup uyarıyordu, ama personel/işlem adedi, birim maliyet ve hesap izleme aynı sayfayı ayardaki sabit konumla yeniden okuyup \"Bütçe başlığı bulunamadı: EZ58\" verdi; bütün uygulama açılmadı. Kök neden: Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu. Düzeltme: `butce.sheet_columns` tek giriş noktası; dört yol da onu kullanıyor. Kural: Bir koruma (konum bulma, doğrulama, izin) eklenince aynı veriye giden bütün yolları ara (`grep` ile çağıranlar) ve hepsini tek fonksiyondan geçir. Testi tek fonksiyona değil, kullanıcının gördüğü uçtan uca sonuca yaz. Koruma: `python/tests/test_kaymis_sayfa.py` (düzeltme olmadan düşüyor).",
+      "ozet": {
+        "konu": "Aynı sayfayı okuyan ikinci yol korumayı atladı",
+        "arka": "**Nerede:** Bütçe Sapması · Python (`butce.py`, `model.py`, `birim.py`, `workspace.py`)\n\n**Ne oldu:** Maliyet sayfasının en üstüne iki satır eklenince kaynak okuması konumu kendisi bulup uyarıyordu, ama personel/işlem adedi, birim maliyet ve hesap izleme aynı sayfayı ayardaki sabit konumla yeniden okuyup \"Bütçe başlığı bulunamadı: EZ58\" verdi; bütün uygulama açılmadı.\n\n**Kök neden:** Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu.\n\n**Nasıl yakalandı:** Windows'ta kaynak kopyasıyla canlı kontrol (CANLI_KONTROL madde 16, 7 Aralık 2026). Birim testleri yalnız kaynak okumasını sınıyordu.\n\n**Düzeltme:** `butce.sheet_columns` tek giriş noktası; dört yol da onu kullanıyor.\n\n**Kural:** Bir koruma (konum bulma, doğrulama, izin) eklenince aynı veriye giden bütün yolları ara (`grep` ile çağıranlar) ve hepsini tek fonksiyondan geçir. Testi tek fonksiyona değil, kullanıcının gördüğü uçtan uca sonuca yaz.\n\n**Koruma:** `python/tests/test_kaymis_sayfa.py` (düzeltme olmadan düşüyor).",
+        "nerede": "Bütçe Sapması · Python (`butce.py`, `model.py`, `birim.py`, `workspace.py`)",
+        "ne": "Maliyet sayfasının en üstüne iki satır eklenince kaynak okuması konumu kendisi bulup uyarıyordu, ama personel/işlem adedi, birim maliyet ve hesap izleme aynı sayfayı ayardaki sabit konumla yeniden okuyup \"Bütçe başlığı bulunamadı: EZ58\" verdi; bütün uygulama açılmadı. Kök neden: Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu. Kural: Bir koruma (konum bulma, doğrulama, izin) eklenince aynı veriye giden bütün yolları ara (`grep` ile çağıranlar) ve hepsini tek fonksiyondan geçir. Testi tek fonksiyona değil, kullanıcının gördüğü uçtan uca sonuca yaz.",
+        "olay": "Maliyet sayfasının en üstüne iki satır eklenince kaynak okuması konumu kendisi bulup uyarıyordu, ama personel/işlem adedi, birim maliyet ve hesap izleme aynı sayfayı ayardaki sabit konumla yeniden okuyup \"Bütçe başlığı bulunamadı: EZ58\" verdi; bütün uygulama açılmadı.",
+        "kok": "Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu.",
+        "yakalama": "Windows'ta kaynak kopyasıyla canlı kontrol (CANLI_KONTROL madde 16, 7 Aralık 2026). Birim testleri yalnız kaynak okumasını sınıyordu.",
+        "duzeltme": "`butce.sheet_columns` tek giriş noktası; dört yol da onu kullanıyor.",
+        "kural": "Bir koruma (konum bulma, doğrulama, izin) eklenince aynı veriye giden bütün yolları ara (`grep` ile çağıranlar) ve hepsini tek fonksiyondan geçir. Testi tek fonksiyona değil, kullanıcının gördüğü uçtan uca sonuca yaz.",
+        "koruma": "`python/tests/test_kaymis_sayfa.py` (düzeltme olmadan düşüyor).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Ürün ve iş mantığı",
+      "anahtar": [
+        "tek giriş noktası",
+        "bütün çağıranlar",
+        "uçtan uca test"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması · Python (`butce.py`, `model.py`, `birim.py`, `workspace.py`)",
+        "Hata defteri › Ürün ve iş mantığı",
+        "Maliyet sayfasının en üstüne iki satır…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Aynı sayfayı okuyan ikinci yol korumayı atladı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-08k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu. Ne yaparsın?",
+      "cevap": "Bir koruma (konum bulma, doğrulama, izin) eklenince aynı veriye giden bütün yolları ara (`grep` ile çağıranlar) ve hepsini tek fonksiyondan geçir. Testi tek fonksiyona değil, kullanıcının gördüğü uçtan uca sonuca yaz. Koruma: `python/tests/test_kaymis_sayfa.py` (düzeltme olmadan düşüyor).",
+      "unite": "hata-defteri",
+      "bolum": "Ürün ve iş mantığı",
+      "anahtar": [
+        "tek giriş noktası",
+        "bütün çağıranlar",
+        "uçtan uca test"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması · Python (`butce.py`, `model.py`, `birim.py`, `workspace.py`)",
+        "Hata defteri › Ürün ve iş mantığı",
+        "Maliyet sayfasının en üstüne iki satır…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Aynı sayfayı okuyan ikinci yol korumayı atladı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-09",
+      "tur": "yaz",
+      "soru": "Hatırlanan bozuk ayar uygulamayı açılmaz yaptı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Son kullanılan ayar Excel'i hatırlanıyor. O dosyada önemlilik oranı 10 yapılınca uygulama bir daha hiç açılmadı; konsolda ham hata vardı, kullanıcı başka ayar seçecek ekrana ulaşamadı. Kök neden: \"Hatırla\" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu. Düzeltme: Hatırlanan ayar açılmazsa örnek ayarlarla açılır, ekranın üstünde ne olduğu ve ne yapılacağı yazar. Açıkça verilen bozuk ayar hâlâ hata verir. Kural: Uygulamanın hatırladığı her şey (son dosya, son klasör, kayıtlı görünüm) bozulmuş olabilir; açılış onun yüzünden kilitlenmemeli, güvenli varsayılanla açılıp nedenini söylemeli. Koruma: `python/tests/test_baslangic_ayar.py`.",
+      "ozet": {
+        "konu": "Hatırlanan bozuk ayar uygulamayı açılmaz yaptı",
+        "arka": "**Nerede:** Bütçe Sapması · Python (`app.py`)\n\n**Ne oldu:** Son kullanılan ayar Excel'i hatırlanıyor. O dosyada önemlilik oranı 10 yapılınca uygulama bir daha hiç açılmadı; konsolda ham hata vardı, kullanıcı başka ayar seçecek ekrana ulaşamadı.\n\n**Kök neden:** \"Hatırla\" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu.\n\n**Nasıl yakalandı:** Windows canlı kontrolü (madde 14), uygulama yeniden başlatılınca.\n\n**Düzeltme:** Hatırlanan ayar açılmazsa örnek ayarlarla açılır, ekranın üstünde ne olduğu ve ne yapılacağı yazar. Açıkça verilen bozuk ayar hâlâ hata verir.\n\n**Kural:** Uygulamanın hatırladığı her şey (son dosya, son klasör, kayıtlı görünüm) bozulmuş olabilir; açılış onun yüzünden kilitlenmemeli, güvenli varsayılanla açılıp nedenini söylemeli.\n\n**Koruma:** `python/tests/test_baslangic_ayar.py`.",
+        "nerede": "Bütçe Sapması · Python (`app.py`)",
+        "ne": "Son kullanılan ayar Excel'i hatırlanıyor. O dosyada önemlilik oranı 10 yapılınca uygulama bir daha hiç açılmadı; konsolda ham hata vardı, kullanıcı başka ayar seçecek ekrana ulaşamadı. Kök neden: \"Hatırla\" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu. Kural: Uygulamanın hatırladığı her şey (son dosya, son klasör, kayıtlı görünüm) bozulmuş olabilir; açılış onun yüzünden kilitlenmemeli, güvenli varsayılanla açılıp nedenini söylemeli.",
+        "olay": "Son kullanılan ayar Excel'i hatırlanıyor. O dosyada önemlilik oranı 10 yapılınca uygulama bir daha hiç açılmadı; konsolda ham hata vardı, kullanıcı başka ayar seçecek ekrana ulaşamadı.",
+        "kok": "\"Hatırla\" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu.",
+        "yakalama": "Windows canlı kontrolü (madde 14), uygulama yeniden başlatılınca.",
+        "duzeltme": "Hatırlanan ayar açılmazsa örnek ayarlarla açılır, ekranın üstünde ne olduğu ve ne yapılacağı yazar. Açıkça verilen bozuk ayar hâlâ hata verir.",
+        "kural": "Uygulamanın hatırladığı her şey (son dosya, son klasör, kayıtlı görünüm) bozulmuş olabilir; açılış onun yüzünden kilitlenmemeli, güvenli varsayılanla açılıp nedenini söylemeli.",
+        "koruma": "`python/tests/test_baslangic_ayar.py`.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Ürün ve iş mantığı",
+      "anahtar": [
+        "hatırlanan durum",
+        "güvenli varsayılan",
+        "açılışta kilitlenme"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması · Python (`app.py`)",
+        "Hata defteri › Ürün ve iş mantığı",
+        "Son kullanılan ayar Excel'i…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Hatırlanan bozuk ayar uygulamayı açılmaz yaptı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-09k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Hatırla\" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu. Ne yaparsın?",
+      "cevap": "Uygulamanın hatırladığı her şey (son dosya, son klasör, kayıtlı görünüm) bozulmuş olabilir; açılış onun yüzünden kilitlenmemeli, güvenli varsayılanla açılıp nedenini söylemeli. Koruma: `python/tests/test_baslangic_ayar.py`.",
+      "unite": "hata-defteri",
+      "bolum": "Ürün ve iş mantığı",
+      "anahtar": [
+        "hatırlanan durum",
+        "güvenli varsayılan",
+        "açılışta kilitlenme"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması · Python (`app.py`)",
+        "Hata defteri › Ürün ve iş mantığı",
+        "Son kullanılan ayar Excel'i…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Hatırlanan bozuk ayar uygulamayı açılmaz yaptı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-10",
+      "tur": "yaz",
       "soru": "Yönetici anonim önerenin ödülünü görebiliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Anonim önerinin ödül kaydında alıcı sistem yöneticisine görünüyordu; devir kayıtları da kimliği ele verebiliyordu. KVKK bilgilendirmesi \"yalnız İK\" diyordu. Kök neden: Görünürlük kuralı öneri kaydına uygulanmış, yan kayıtlara (ödül, devir) uygulanmamıştı. Düzeltme: `redactSideRecords` yan kayıtları da süzüyor; alıcı yalnız İK'ya ve önerenin kendisine görünüyor. Kural: Gizlilik kuralı ana kayıtla bitmez: aynı bilgiyi taşıyan her yan kayıt (geçmiş, bildirim, ödül, rapor, MCP) aynı süzgeçten geçmeli. Söz verilen metin (KVKK) ile kod karşılaştırılır. Koruma: `tests/anonimlik.test.ts` (öneri kopyası, ödül, devir, pano, rapor, tanınma).",
       "ozet": {
@@ -3677,7 +3807,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-08k",
+      "id": "kq-hata-defteri-10k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Görünürlük kuralı öneri kaydına uygulanmış, yan kayıtlara (ödül, devir) uygulanmamıştı. Ne yaparsın?",
       "cevap": "Gizlilik kuralı ana kayıtla bitmez: aynı bilgiyi taşıyan her yan kayıt (geçmiş, bildirim, ödül, rapor, MCP) aynı süzgeçten geçmeli. Söz verilen metin (KVKK) ile kod karşılaştırılır. Koruma: `tests/anonimlik.test.ts` (öneri kopyası, ödül, devir, pano, rapor, tanınma).",
@@ -3701,7 +3831,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-09",
+      "id": "kq-hata-defteri-11",
       "tur": "yaz",
       "soru": "Docker portları güvenlik duvarını atlıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: ufw'de kapalı görünen bir port, Docker kabı yayınladığı için dışarıdan erişilebilir olabiliyordu. Kök neden: Docker kendi iptables kurallarını yazar; ufw bunları süzmez. Düzeltme: Uygulama kapları port yayınlamıyor, yalnız Caddy 80/443 dinliyor; 80/443 `DOCKER-USER` zincirinde yalnız Cloudflare IP'lerine açık. Kural: \"Güvenlik duvarında kapalı\" demek yetmez; dışarıdan gerçekten deneyerek doğrula. Kaplarda `ports:` yazılmaz. Koruma: Haftalık tarama `compose-port` kuralı (port tüm arayüzlere açıksa YÜKSEK); `sunucu/cloudflare-kaynak.sh`.",
@@ -3742,7 +3872,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-09k",
+      "id": "kq-hata-defteri-11k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Docker kendi iptables kurallarını yazar; ufw bunları süzmez. Ne yaparsın?",
       "cevap": "\"Güvenlik duvarında kapalı\" demek yetmez; dışarıdan gerçekten deneyerek doğrula. Kaplarda `ports:` yazılmaz. Koruma: Haftalık tarama `compose-port` kuralı (port tüm arayüzlere açıksa YÜKSEK); `sunucu/cloudflare-kaynak.sh`.",
@@ -3766,7 +3896,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-10",
+      "id": "kq-hata-defteri-12",
       "tur": "yaz",
       "soru": "Tarama boş depoyu temiz sayıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: ShiftFlow tarama listesinde yoktu; npm denetimi okunamayınca depo sessizce \"temiz\" görünüyor, açık güvenlik issue'su kendiliğinden kapanabiliyordu. Kök neden: \"Bulgu yok\" ile \"denetlenemedi\" aynı sonuç sayılıyordu. Düzeltme: Rapor beklenen, taranan ve atlanan depoları ayrı sayıyor; denetim okunamazsa çıkış kodu 2 ve issue kapanmıyor. Kural: Bir denetimin sessizliğini başarı sayma: \"kaç şeye baktın?\" sayısı her raporda yazmalı; yeni depo eklenince tarama listesine de eklenir. Koruma: Taramanın Kapsam bölümü ve çıkış kodu 2.",
@@ -3807,7 +3937,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-10k",
+      "id": "kq-hata-defteri-12k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Bulgu yok\" ile \"denetlenemedi\" aynı sonuç sayılıyordu. Ne yaparsın?",
       "cevap": "Bir denetimin sessizliğini başarı sayma: \"kaç şeye baktın?\" sayısı her raporda yazmalı; yeni depo eklenince tarama listesine de eklenir. Koruma: Taramanın Kapsam bölümü ve çıkış kodu 2.",
@@ -3831,7 +3961,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-11",
+      "id": "kq-hata-defteri-13",
       "tur": "yaz",
       "soru": "Cloudflare e-posta gizlemeye güvenmek: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: E-posta adresi HTML'e düz yazılıp Cloudflare'in \"Email Address Obfuscation\" özelliğine güvenildi; Workers ve statik sunumda her zaman uygulanmıyor. Kök neden: Bir platform özelliğinin her yolda çalıştığı varsayıldı. Düzeltme: Adres kodlu öznitelik ve küçük betikle yazılıyor (`Eposta.astro`). Kural: Güvenlik ve gizlilik özelliğinin çalıştığını varsayma, çıktıda doğrula. Koruma: CI derlenmiş çıktıda düz adres arıyor.",
@@ -3872,7 +4002,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-11k",
+      "id": "kq-hata-defteri-13k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Bir platform özelliğinin her yolda çalıştığı varsayıldı. Ne yaparsın?",
       "cevap": "Güvenlik ve gizlilik özelliğinin çalıştığını varsayma, çıktıda doğrula. Koruma: CI derlenmiş çıktıda düz adres arıyor.",
@@ -3896,7 +4026,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-12",
+      "id": "kq-hata-defteri-14",
       "tur": "yaz",
       "soru": "Aynı compose adı başka projeyi durdurabiliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İki proje aynı `deploy` compose adını paylaşıyordu; birinde `down` ya da `--remove-orphans` ötekini durdurabilirdi. Kök neden: Compose proje adı klasör adından türetiliyor. Düzeltme: Her compose dosyasında `name:` açıkça yazılı. Kural: Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı. Koruma: Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).",
@@ -3937,7 +4067,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-12k",
+      "id": "kq-hata-defteri-14k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adı klasör adından türetiliyor. Ne yaparsın?",
       "cevap": "Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı. Koruma: Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).",
@@ -3961,7 +4091,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-13",
+      "id": "kq-hata-defteri-15",
       "tur": "yaz",
       "soru": "Yük altında kullanımdaki veritabanı bağlantısı kapanıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ziyaretçi kopyası bağlantı sınırı (40) aşılınca en eski bağlantı hemen kapatılıyordu; o kopyayı kullanan eş zamanlı istek kapanmış bağlantıya düşebiliyordu. Kök neden: Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu. Düzeltme: Bağlantı kullanım sayacı; ara katman yanıt bitince bırakıyor, kullanımdaki kopya kapatılmıyor. Kural: Paylaşılan bir kaynağı (bağlantı, dosya) kapatan her kod \"şu an kullanan var mı?\" sorusunu sormalı. Bir projede bulunan eşzamanlılık hatası aynı şablonu kullanan diğer projelerde de aranır. Koruma: `tests/test_api.py::test_ziyaretci_baglantisi_kullanimdayken_kapanmaz`; gece yük testi.",
@@ -4002,7 +4132,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-13k",
+      "id": "kq-hata-defteri-15k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu. Ne yaparsın?",
       "cevap": "Paylaşılan bir kaynağı (bağlantı, dosya) kapatan her kod \"şu an kullanan var mı?\" sorusunu sormalı. Bir projede bulunan eşzamanlılık hatası aynı şablonu kullanan diğer projelerde de aranır. Koruma: `tests/test_api.py::test_ziyaretci_baglantisi_kullanimdayken_kapanmaz`; gece yük testi.",
@@ -4026,7 +4156,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-14",
+      "id": "kq-hata-defteri-16",
       "tur": "yaz",
       "soru": "Geç gelen cevap yeni ekranı eziyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Biri yoksa\" ekranı sunucuya soru sorarken kullanıcı başka ekrana geçerse eski ekranın kodu cevap gelince olmayan öğeye yazmaya çalışıyor (\"Cannot set properties of null\") ya da yeni ekranı eziyordu. Kök neden: Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu. Düzeltme: Her ekran geçişi bir `gezinti` numarası artırıyor; cevap geldiğinde numara değiştiyse bırakılıyor. Kural: Ekrana yazan her eşzamansız işlem, başlarken hangi ekran için başladığını hatırlamalı. Yavaş ağda hızlı ekran geçişiyle dene. Koruma: Gece yük testindeki ajan.",
@@ -4067,7 +4197,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-14k",
+      "id": "kq-hata-defteri-16k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu. Ne yaparsın?",
       "cevap": "Ekrana yazan her eşzamansız işlem, başlarken hangi ekran için başladığını hatırlamalı. Yavaş ağda hızlı ekran geçişiyle dene. Koruma: Gece yük testindeki ajan.",
@@ -4091,7 +4221,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-15",
+      "id": "kq-hata-defteri-17",
       "tur": "yaz",
       "soru": "Zamanlanmış iş akışları sessizce duruyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Depoda 60 gün etkinlik olmayınca GitHub zamanlanmış iş akışlarını kapatır; sağlık kontrolü gibi işler haber vermeden durabilir. Risk izleme kurulurken fark edilip belgeye yazıldı. Kök neden: Platform kuralı bilinmiyordu. Düzeltme: Uyarı e-postası gelince iş akışı Actions'tan yeniden açılıyor (`IZLEME.md`). Kural: \"Kendiliğinden çalışan\" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür. Koruma: `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için \"⏸ Durdu\" issue'su açar.",
@@ -4132,7 +4262,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-15k",
+      "id": "kq-hata-defteri-17k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Platform kuralı bilinmiyordu. Ne yaparsın?",
       "cevap": "\"Kendiliğinden çalışan\" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür. Koruma: `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için \"⏸ Durdu\" issue'su açar.",
@@ -4156,7 +4286,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-16",
+      "id": "kq-hata-defteri-18",
       "tur": "yaz",
       "soru": "cron saat dilimi karışıklığı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Sunucudaki cron İstanbul saatiyle, GitHub Actions cron UTC ile çalışıyor; aynı \"03:00\" iki yerde farklı saat demek. Zamanlamalar yazılırken bu karışıklık riski belgelere not edildi. Kök neden: İki sistemin varsayılan saat dilimi farklı. Kural: Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`). Koruma: Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).",
@@ -4197,7 +4327,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-16k",
+      "id": "kq-hata-defteri-18k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: İki sistemin varsayılan saat dilimi farklı. Ne yaparsın?",
       "cevap": "Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`). Koruma: Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).",
@@ -4221,7 +4351,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-17",
+      "id": "kq-hata-defteri-19",
       "tur": "yaz",
       "soru": "compose down hiçbir şey yapmadan bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı. Kök neden: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Düzeltme: `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı. Kural: compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
@@ -4263,7 +4393,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-17k",
+      "id": "kq-hata-defteri-19k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Ne yaparsın?",
       "cevap": "compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
@@ -4288,7 +4418,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-18",
+      "id": "kq-hata-defteri-20",
       "tur": "yaz",
       "soru": "Çok iş parçacıklı Python bellekte şişiyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü. Kök neden: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Düzeltme: `MALLOC_ARENA_MAX=2` (150 kişide 748 → 329 MB); model eğitimi kilit dışında, aynı anda en çok 2; özet ve risk hesapları veri değişmedikçe önbellekten; eşzamanlı bağlantı sınırı. Kural: Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır. Koruma: Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
@@ -4329,7 +4459,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-18k",
+      "id": "kq-hata-defteri-20k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Ne yaparsın?",
       "cevap": "Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır. Koruma: Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
@@ -4353,7 +4483,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19",
+      "id": "kq-hata-defteri-21",
       "tur": "yaz",
       "soru": "Demo alanı veritabanını her istekte açıp kapatmak: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu. Kök neden: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Düzeltme: Demo alanları geçici kipte (TRUNCATE, synchronous=OFF); kurum dosyası WAL'da kalıyor. Zimmet p95 21 ms, Kalkan 6–9 ms, hata 0. Kural: Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme. Koruma: `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
@@ -4394,7 +4524,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19k",
+      "id": "kq-hata-defteri-21k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Ne yaparsın?",
       "cevap": "Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme. Koruma: `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
@@ -4418,7 +4548,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20",
+      "id": "kq-hata-defteri-22",
       "tur": "yaz",
       "soru": "Tek dosyalık depolama ölçekte çöktü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata. Kök neden: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Düzeltme: Fark eşitleme (değişiklik yoksa ~40 bayt), iş bazlı kayıt, alan ve ay başına depolama, kapanan işler için arşiv. 3 aylık veride %95 yanıt 400 ms altında. Kural: Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil. Koruma: Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
@@ -4459,7 +4589,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20k",
+      "id": "kq-hata-defteri-22k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Ne yaparsın?",
       "cevap": "Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil. Koruma: Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
@@ -4483,7 +4613,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21",
+      "id": "kq-hata-defteri-23",
       "tur": "yaz",
       "soru": "Önizleme derlemesi üretim ayarını devraldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `main` dışındaki dallarda Cloudflare derlemesi son adımda \"previews block\" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu. Kök neden: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Düzeltme: TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı. Kural: Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur. Koruma: PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.",
@@ -4524,7 +4654,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21k",
+      "id": "kq-hata-defteri-23k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Ne yaparsın?",
       "cevap": "Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur. Koruma: PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.",
@@ -4548,7 +4678,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22",
+      "id": "kq-hata-defteri-24",
       "tur": "yaz",
       "soru": "Ölçüm iş kuralı reddini hata saydı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Zimmet kurum kipi her gece %2–3 \"hata\" gösteriyordu; hepsi \"zaten iade edilmiş\" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu. Kök neden: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Düzeltme: İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı. Kural: Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle. Koruma: Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.",
@@ -4589,7 +4719,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22k",
+      "id": "kq-hata-defteri-24k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Ne yaparsın?",
       "cevap": "Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle. Koruma: Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.",
@@ -4613,7 +4743,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23",
+      "id": "kq-hata-defteri-25",
       "tur": "yaz",
       "soru": "\"7 gün\" aslında 8 günü kapsıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; \"7 gün\" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu. Kök neden: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Düzeltme: Bütün dönemler Türkiye saatiyle takvim günü (Bugün, 3, 5, 7, 30… gün); yeni istemcideki bot kuralıyla eşleşen eski oturumlar silinmeden ayrılıyor, geri alınabiliyor. Kural: Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver. Koruma: `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
@@ -4654,7 +4784,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23k",
+      "id": "kq-hata-defteri-25k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Ne yaparsın?",
       "cevap": "Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver. Koruma: `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
@@ -4678,7 +4808,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24",
+      "id": "kq-hata-defteri-26",
       "tur": "yaz",
       "soru": "Dependabot güvenlik güncellemeleri günlerce düştü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: cross-spawn (kritik) ve minimatch yamaları 4 Aralık'tan beri kurulamadı; 5 güvenlik uyarısı açık kaldı. Kök neden: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Düzeltme: Yalnız o güvenlik sürümleri için `minimumReleaseAgeExclude`, ve override'lar. Kural: Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -4719,7 +4849,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24k",
+      "id": "kq-hata-defteri-26k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Ne yaparsın?",
       "cevap": "Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -4743,21 +4873,21 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25",
+      "id": "kq-hata-defteri-27",
       "tur": "yaz",
       "soru": "Eski Python'da kurulum anlaşılmaz hatayla bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
-      "cevap": "Ne oldu: Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi. Kök neden: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Düzeltme: `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler. Kural: Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. Koruma: `calistir.bat` sürüm denetimi.",
+      "cevap": "Ne oldu: Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi. Kök neden: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Düzeltme: `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler. Kural: Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. **Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32). **Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene. Koruma: `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
       "ozet": {
         "konu": "Eski Python'da kurulum anlaşılmaz hatayla bitti",
-        "arka": "**Nerede:** ShiftFlow · `calistir.bat`\n\n**Ne oldu:** Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi.\n\n**Kök neden:** Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil.\n\n**Nasıl yakalandı:** Kullanıcının bilgisayarında yapılan İngilizce denemesi (7 Aralık 2026).\n\n**Düzeltme:** `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler.\n\n**Kural:** Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.\n\n**Koruma:** `calistir.bat` sürüm denetimi.",
+        "arka": "**Nerede:** ShiftFlow · `calistir.bat`\n\n**Ne oldu:** Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi.\n\n**Kök neden:** Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil.\n\n**Nasıl yakalandı:** Kullanıcının bilgisayarında yapılan İngilizce denemesi (7 Aralık 2026).\n\n**Düzeltme:** `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler.\n\n**Kural:** Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.\n**Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32).\n**Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene.\n\n**Koruma:** `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
         "nerede": "ShiftFlow · `calistir.bat`",
-        "ne": "Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi. Kök neden: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Kural: Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.",
+        "ne": "Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi. Kök neden: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Kural: Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.\n**Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32).\n**Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene.",
         "olay": "Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi.",
         "kok": "Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil.",
         "yakalama": "Kullanıcının bilgisayarında yapılan İngilizce denemesi (7 Aralık 2026).",
         "duzeltme": "`calistir.bat` önce sürümü denetler, eskiyse açıkça söyler.",
-        "kural": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.",
-        "koruma": "`calistir.bat` sürüm denetimi.",
+        "kural": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap.\n**Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32).\n**Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene.",
+        "koruma": "`calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
         "zaman": "",
         "nasil": "",
         "alternatif": "",
@@ -4769,7 +4899,8 @@
       "anahtar": [
         "önkoşul denetimi",
         "gerçek bilgisayar",
-        "açık hata mesajı"
+        "açık hata mesajı",
+        "dersi bütün projelere yay"
       ],
       "ipuclari": [
         "ShiftFlow · `calistir.bat`",
@@ -4784,16 +4915,17 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25k",
+      "id": "kq-hata-defteri-27k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Ne yaparsın?",
-      "cevap": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. Koruma: `calistir.bat` sürüm denetimi.",
+      "cevap": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. **Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32). **Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene. Koruma: `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
       "unite": "hata-defteri",
       "bolum": "Bağımlılık ve CI",
       "anahtar": [
         "önkoşul denetimi",
         "gerçek bilgisayar",
-        "açık hata mesajı"
+        "açık hata mesajı",
+        "dersi bütün projelere yay"
       ],
       "ipuclari": [
         "ShiftFlow · `calistir.bat`",
@@ -4808,7 +4940,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-26",
+      "id": "kq-hata-defteri-28",
       "tur": "yaz",
       "soru": "Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: CI'daki tarayıcı testi üç kez sayfa hazır olmadan zaman aşımına düştü; yeniden çalıştırınca geçiyordu. Kök neden: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Düzeltme: Sayfa bir kez yeniden yüklenir; ikinci denemede de olmazsa konsol hatalarıyla birlikte düşer. Kural: Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
@@ -4849,7 +4981,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-26k",
+      "id": "kq-hata-defteri-28k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Ne yaparsın?",
       "cevap": "Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
@@ -4873,7 +5005,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-27",
+      "id": "kq-hata-defteri-29",
       "tur": "yaz",
       "soru": "Belgelerde eskimiş sayılar: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Model başarı oranları, öneri kapasitesi (≈600 → ölçülen ≈800) ve PBIX satırı belgelerde eski hâlleriyle duruyordu; site İvme'yi hâlâ \"iki sürüm\" diye anlatıyordu. Kök neden: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Düzeltme: Sayılar yeniden ölçüldü (üç farklı tarihte aynı sonuç) ve bütün belgelerde eşitlendi. Kural: Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -4914,7 +5046,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-27k",
+      "id": "kq-hata-defteri-29k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Ne yaparsın?",
       "cevap": "Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -4938,7 +5070,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-28",
+      "id": "kq-hata-defteri-30",
       "tur": "yaz",
       "soru": "Doğrulanmamış iddia el kitabına giriyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İlk taslakta İvme'nin çakışmada \"kayıt değişti\" mesajı verdiği yazıldı (kod 409 döndürüyor); bir projenin yük testinde darboğazın işlemci olduğu yazıldı (ölçüm yoktu); bir Windows testi dersi başka bir dersle karıştırıldı. Kök neden: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Düzeltme: İddialar kodla düzeltildi ya da çıkarıldı. Kural: \"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.",
@@ -4979,7 +5111,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-28k",
+      "id": "kq-hata-defteri-30k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Ne yaparsın?",
       "cevap": "\"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.",
@@ -5003,7 +5135,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-29",
+      "id": "kq-hata-defteri-31",
       "tur": "yaz",
       "soru": "Yeni ürün kararı bütün belgelere yayılmadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"İki sürüm\" kararı \"tek paket, MCP varsayılan kapalı\" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti. Kök neden: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. Kural: Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.",
@@ -5044,7 +5176,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-29k",
+      "id": "kq-hata-defteri-31k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. Ne yaparsın?",
       "cevap": "Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.",
@@ -5068,7 +5200,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-30",
+      "id": "kq-hata-defteri-32",
       "tur": "yaz",
       "soru": "Ortak kitapçıklar yüzeysel kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi. Kök neden: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Düzeltme: Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`). Kural: Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -5110,7 +5242,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-30k",
+      "id": "kq-hata-defteri-32k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Ne yaparsın?",
       "cevap": "Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -5135,7 +5267,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-31",
+      "id": "kq-hata-defteri-33",
       "tur": "yaz",
       "soru": "Soru bankası çok satırlı cevapları yarım aldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Düzeltme: Üreteç devam satırını 3 boşlukla da tanıyor. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
@@ -5176,7 +5308,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-31k",
+      "id": "kq-hata-defteri-33k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Ne yaparsın?",
       "cevap": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
@@ -5200,7 +5332,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-32",
+      "id": "kq-hata-defteri-34",
       "tur": "yaz",
       "soru": "Kod bloğu kartı taşırıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Uzun komut satırı içeren kart ekranın dışına taştı, metnin başı kesildi. Kök neden: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Düzeltme: Kart içeriğine `min-width: 0`, kod bloğuna yatay kaydırma. Kural: Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -5241,7 +5373,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-32k",
+      "id": "kq-hata-defteri-34k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Ne yaparsın?",
       "cevap": "Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -5265,7 +5397,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-33",
+      "id": "kq-hata-defteri-35",
       "tur": "yaz",
       "soru": "Numara dairesi yazının üstüne biniyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi. Kök neden: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Düzeltme: İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü. Kural: Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -5306,7 +5438,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-33k",
+      "id": "kq-hata-defteri-35k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Ne yaparsın?",
       "cevap": "Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -5330,7 +5462,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-34",
+      "id": "kq-hata-defteri-36",
       "tur": "yaz",
       "soru": "Aynı kelime iki ekranda farklı sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Görsel\" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı \"hangisi?\" der. Kök neden: Aynı sözcük iki farklı tanımla kullanılıyordu. Düzeltme: Sayı değiştirilmedi, fark adlandırıldı (\"metin kutusu, resim ya da şekil\"). Kural: Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -5370,7 +5502,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-34k",
+      "id": "kq-hata-defteri-36k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı sözcük iki farklı tanımla kullanılıyordu. Ne yaparsın?",
       "cevap": "Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -5393,7 +5525,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-35",
+      "id": "kq-hata-defteri-37",
       "tur": "yaz",
       "soru": "Başlıksız iki kart tek görsel sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Düzeltme: Rapordaki benzersiz ad (`visual.json` › `name`). Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: `measure-sieve/tests/lineage.test.mjs` → \"Windows bulguları: başlıksız iki kart ayrı görsel…\" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -5433,7 +5565,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-35k",
+      "id": "kq-hata-defteri-37k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Ne yaparsın?",
       "cevap": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: `measure-sieve/tests/lineage.test.mjs` → \"Windows bulguları: başlıksız iki kart ayrı görsel…\" testi (aynı sayfada başlıksız iki kart birleşmez); gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -5456,7 +5588,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-36",
+      "id": "kq-hata-defteri-38",
       "tur": "yaz",
       "soru": "İngilizce taraması Türkçe harfsiz metni kaçırdı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ekransız tarama \"Türkçe kalan yok\" dedi; kullanıcının bilgisayarında \"Temizle\" sekmesi, \"Rapor paketleri\", seçim kutusu seçenekleri, veri kümesi alt satırları ve komut paleti Türkçe çıktı. Kök neden: Tarama yalnız Türkçe harf (ç, ğ, ı…) içeren metni arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" bu harfleri içermiyor. Seçim kutuları ve listeler de taranmıyordu. Düzeltme: Tarama ekrandaki metni kaynak koddaki metinlerle de karşılaştırıyor, seçim kutularını ve listeleri de geziyor; bulunanlar sözlüğe eklendi. Kural: \"Kalan yok\" diyen bir taramaya güvenmeden önce onu bilerek bozup (bir sözlük satırını silip) yakaladığını gör. Çeviri denetimi harf değil kaynak metin ölçütüyle yapılır. Koruma: `tools/dil_tarama.py` + `tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).",
@@ -5497,7 +5629,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-36k",
+      "id": "kq-hata-defteri-38k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tarama yalnız Türkçe harf (ç, ğ, ı…) içeren metni arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" bu harfleri içermiyor. Seçim kutuları ve listeler de taranmıyordu. Ne yaparsın?",
       "cevap": "\"Kalan yok\" diyen bir taramaya güvenmeden önce onu bilerek bozup (bir sözlük satırını silip) yakaladığını gör. Çeviri denetimi harf değil kaynak metin ölçütüyle yapılır. Koruma: `tools/dil_tarama.py` + `tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).",
@@ -5521,7 +5653,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-37",
+      "id": "kq-hata-defteri-39",
       "tur": "yaz",
       "soru": "Makro düğme yazıları çevrilmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Dil düğmesi \"mesajlar ve düğmeler İngilizce\" diyordu ama panel düğmeleri ve ay listesi Türkçe kaldı; sentetik test iletisi de çevrilmiyordu. Kök neden: Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı. Düzeltme: Düğme yazıları ve ay listesi `T()` ile; eksik rapor başlıkları sözlüğe eklendi. Kural: Bir dil özelliğinde \"metin nereden ekrana çıkıyor\" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Sayıyla birleştirilen metin ayrı bir çıkış noktasıdır: çeviri sözlüğü sabit metni değil şablonu tanımalı. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör. Koruma: `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi). Aynı gün ikinci tur: İngilizce \"Create report\" sonunda panel durum satırı \"Tamamlandı. 5 dosya; 96 uyarı.\" Türkçe kaldı; ileti `T()`'den geçiyordu ama sayılarla birleştirildiği için sözlükte iki sayılı şablon (`{n} dosya; {n} uyarı`) gerekiyordu. Denetim artık sayıyla birleştirilen `PanelDurum` iletilerinin şablonunu da arıyor (bütçe PR #28).",
@@ -5562,7 +5694,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-37k",
+      "id": "kq-hata-defteri-39k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı. Ne yaparsın?",
       "cevap": "Bir dil özelliğinde \"metin nereden ekrana çıkıyor\" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Sayıyla birleştirilen metin ayrı bir çıkış noktasıdır: çeviri sözlüğü sabit metni değil şablonu tanımalı. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör. Koruma: `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi). Aynı gün ikinci tur: İngilizce \"Create report\" sonunda panel durum satırı \"Tamamlandı. 5 dosya; 96 uyarı.\" Türkçe kaldı; ileti `T()`'den geçiyordu ama sayılarla birleştirildiği için sözlükte iki sayılı şablon (`{n} dosya; {n} uyarı`) gerekiyordu. Denetim artık sayıyla birleştirilen `PanelDurum` iletilerinin şablonunu da arıyor (bütçe PR #28).",
@@ -5586,7 +5718,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-38",
+      "id": "kq-hata-defteri-40",
       "tur": "yaz",
       "soru": "Açılışta alt bilgi sayfayı kaydırıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız \"yükleniyor\" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Kök neden: İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu. Düzeltme: Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Kural: Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26). Koruma: Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).",
@@ -5628,7 +5760,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-38k",
+      "id": "kq-hata-defteri-40k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu. Ne yaparsın?",
       "cevap": "Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26). Koruma: Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).",
@@ -5653,7 +5785,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-39",
+      "id": "kq-hata-defteri-41",
       "tur": "yaz",
       "soru": "Bağlantı kopunca hata ya ham kaldı ya kayboldu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bağlantı kopunca ekranda tarayıcının ham \"Failed to fetch\" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve \"tekrar dene\" için dokunulamadı. Kök neden: Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi. Düzeltme: Türkçe bağlantı iletileri; hata bildirimi dokunana ya da ekran değişene kadar kalıyor; açıkken sayfanın altında bildirim kadar boşluk bırakılıyor ve dokunulan düğme görünür alana kaydırılıyor. Kural: Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı. Koruma: `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.",
@@ -5694,7 +5826,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-39k",
+      "id": "kq-hata-defteri-41k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi. Ne yaparsın?",
       "cevap": "Kalıcı ya da sabit konumlu bir öğe eklenince altında kalan ne var diye telefonda bak. Hata iletisi kullanıcı ne yapmalı sorusunu cevaplamalı. Koruma: `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.",
@@ -5718,7 +5850,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-40",
+      "id": "kq-hata-defteri-42",
       "tur": "yaz",
       "soru": "Sığ klonda \"unrelated histories\": ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bir PR dalı main ile birleştirilemedi: \"refusing to merge unrelated histories\". Kök neden: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Düzeltme: `git fetch --unshallow origin`, sonra birleştirme. Kural: Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -5759,7 +5891,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-40k",
+      "id": "kq-hata-defteri-42k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Ne yaparsın?",
       "cevap": "Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -5783,7 +5915,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-41",
+      "id": "kq-hata-defteri-43",
       "tur": "yaz",
       "soru": "gh pr create 403 veriyor: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `gh pr create` HTTP 403 ile düştü. Kök neden: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Düzeltme: REST: `gh api repos/<o>/<r>/pulls -f title=... -f head=... -f base=main -F body=@dosya`, birleştirme `PUT .../pulls/<no>/merge`. Kural: PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -5824,7 +5956,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-41k",
+      "id": "kq-hata-defteri-43k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Ne yaparsın?",
       "cevap": "PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -5848,7 +5980,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-42",
+      "id": "kq-hata-defteri-44",
       "tur": "yaz",
       "soru": "Önizlemede tıklamalar çalışmıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Playwright tıklamaları uygulama düğmelerinde etkisizdi, ekran değişmedi. Kök neden: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Düzeltme: Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı. Kural: Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -5888,7 +6020,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-42k",
+      "id": "kq-hata-defteri-44k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Ne yaparsın?",
       "cevap": "Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -5911,7 +6043,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-43",
+      "id": "kq-hata-defteri-45",
       "tur": "yaz",
       "soru": "Liste sayfası yüklenmeden \"boş\" denildi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kural listesi okunurken yalnız tablo başlıkları geldi ve kitapçığa \"bütün kural türleri boş\" yazıldı. Gerçekte iki kural etkindi: www yönlendirmesi ve pusula-etag. Hata ertesi gün, eski bir ekran görüntüsünün açıklaması yeni yazıyla çelişince fark edildi. Kök neden: Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu. Düzeltme: Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi. Kural: \"Boş\" ya da \"yok\" demek için sayfada açık bir boş durum metni (ör. \"No URL Rewrite Rules created\", \"You do not have any routes\") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.",
@@ -5952,7 +6084,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-43k",
+      "id": "kq-hata-defteri-45k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu. Ne yaparsın?",
       "cevap": "\"Boş\" ya da \"yok\" demek için sayfada açık bir boş durum metni (ör. \"No URL Rewrite Rules created\", \"You do not have any routes\") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.",
@@ -5976,7 +6108,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-44",
+      "id": "kq-hata-defteri-46",
       "tur": "yaz",
       "soru": ".cmd dosyasında Türkçe harfli yol: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Hata yaşanmadan önce fark edildi: `D:\\İndirilenler\\...` yolu .cmd içine yazılınca İ harfi konsolun kod sayfasına göre bozulabilir ve klasör bulunamaz. Kök neden: cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur. Düzeltme: Yol `%~dp0` (betiğin kendi klasörü) ile göreli verildi; .cmd içinde Türkçe harf kalmadı. Kural: .cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.",
@@ -6018,7 +6150,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-44k",
+      "id": "kq-hata-defteri-46k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur. Ne yaparsın?",
       "cevap": ".cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.",
@@ -6043,7 +6175,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-45",
+      "id": "kq-hata-defteri-47",
       "tur": "yaz",
       "soru": "Kontrol komutunda yanlış adres verildi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcıya `/saglik` adresiyle sağlık kontrolü verildi; Pusula'nın adresi `/healthz`, sayfa \"bulunamadı\" döndü. `/mcp` için 401 de hata sanılabilecek şekilde anlatılmadı (anahtarsız istekte 401 doğru cevap). Kök neden: Komut başka bir projenin alışkanlığından yazıldı; kodda adres aranmadı ve beklenen çıktı yazılmadı. Düzeltme: Doğru komutlar beklenen çıktılarıyla verildi. Kural: Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, \"4xx doğru cevap mı\" ayrıca söylenir. Koruma: `docs/ogrenme/KOMUT_NOTLARI.md` → \"Sağlık adresleri\" tablosu.",
@@ -6084,7 +6216,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-45k",
+      "id": "kq-hata-defteri-47k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut başka bir projenin alışkanlığından yazıldı; kodda adres aranmadı ve beklenen çıktı yazılmadı. Ne yaparsın?",
       "cevap": "Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, \"4xx doğru cevap mı\" ayrıca söylenir. Koruma: `docs/ogrenme/KOMUT_NOTLARI.md` → \"Sağlık adresleri\" tablosu.",
@@ -6108,7 +6240,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-46",
+      "id": "kq-hata-defteri-48",
       "tur": "yaz",
       "soru": "Programın kendi çıktısı kaynak sanıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma \"Birden çok uygun rapor\" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu. Kök neden: Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi. Düzeltme: Akışın çıktı klasöründeki kitaplar aday sayılmıyor. Kural: Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır. Koruma: `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).",
@@ -6149,7 +6281,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-46k",
+      "id": "kq-hata-defteri-48k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tanıma \"sütun başlıkları uyuyor mu?\" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi. Ne yaparsın?",
       "cevap": "Bir şeyi \"girdiye benziyor mu\" diye tanıyan her özellikte programın kendi çıktısının da ona benzediğini varsay ve dışarıda bırak. Uçtan uca denemeyi bir kez değil, çıktı açıkken ikinci kez de çalıştır. Koruma: `tests/test_ui_reports.py` → `test_own_output_workbook_is_not_a_source` (düzeltme olmadan düşüyor).",
@@ -6173,7 +6305,72 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-47",
+      "id": "kq-hata-defteri-49",
+      "tur": "yaz",
+      "soru": "Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir \"\\n\" yapıştırması komşu hücreyi ezmişti. Kök neden: Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir. Düzeltme: Önce F2 (düzenleme kipi) denendi; aynı akşam F2'li yazmada ve dosya penceresinin ad kutusunda bile panodan aynı eski tablo geldi: bilgisayarda panoyu geri yazan bir program var. Metinler artık Excel'e yazılmıyor; dosya Linux tarafında hazırlanıp bilgisayara kopyalanıyor, dosya seçimi fareyle yapılıyor. Kural: Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.",
+      "ozet": {
+        "konu": "Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar)",
+        "arka": "**Nerede:** Windows'ta Excel makrosu testi (Yorum İnceleme sayfası)\n\n**Ne oldu:** Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir \"\\n\" yapıştırması komşu hücreyi ezmişti.\n\n**Kök neden:** Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir.\n\n**Nasıl yakalandı:** Yazmadan sonra alınan yakın görüntü.\n\n**Düzeltme:** Önce F2 (düzenleme kipi) denendi; aynı akşam F2'li yazmada ve dosya penceresinin ad kutusunda bile panodan aynı eski tablo geldi: bilgisayarda panoyu geri yazan bir program var. Metinler artık Excel'e yazılmıyor; dosya Linux tarafında hazırlanıp bilgisayara kopyalanıyor, dosya seçimi fareyle yapılıyor.\n\n**Kural:** Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.",
+        "nerede": "Windows'ta Excel makrosu testi (Yorum İnceleme sayfası)",
+        "ne": "Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir \"\\n\" yapıştırması komşu hücreyi ezmişti. Kök neden: Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir. Kural: Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.",
+        "olay": "Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir \"\\n\" yapıştırması komşu hücreyi ezmişti.",
+        "kok": "Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir.",
+        "yakalama": "Yazmadan sonra alınan yakın görüntü.",
+        "duzeltme": "Önce F2 (düzenleme kipi) denendi; aynı akşam F2'li yazmada ve dosya penceresinin ad kutusunda bile panodan aynı eski tablo geldi: bilgisayarda panoyu geri yazan bir program var. Metinler artık Excel'e yazılmıyor; dosya Linux tarafında hazırlanıp bilgisayara kopyalanıyor, dosya seçimi fareyle yapılıyor.",
+        "kural": "Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "F2 düzenleme kipi",
+        "pano",
+        "komşu hücre"
+      ],
+      "ipuclari": [
+        "Windows'ta Excel makrosu testi (Yorum İnceleme sayfası)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Türkçe karakterli metin hücreye pano…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-49k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir. Ne yaparsın?",
+      "cevap": "Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "F2 düzenleme kipi",
+        "pano",
+        "komşu hücre"
+      ],
+      "ipuclari": [
+        "Windows'ta Excel makrosu testi (Yorum İnceleme sayfası)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Türkçe karakterli metin hücreye pano…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-50",
       "tur": "yaz",
       "soru": "PowerShell 5.1 Brotli'li sayfayı okuyamadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var. Kök neden: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı. Düzeltme: Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı. Kural: PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
@@ -6215,7 +6412,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-47k",
+      "id": "kq-hata-defteri-50k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar… Ne yaparsın?",
       "cevap": "PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula.",
