@@ -1065,10 +1065,10 @@ All set | Recommendations kutusunun durumu (öneri yok)
 **Sayılar:** 50 | ayda çalıştırılabilecek sentetik test
 5 | kurulabilecek tekrarlı test
 %70,9 | 7 günde önbellekten verilen oran (Observatory)
-**Senin projelerinde:** Speed → Settings'te RUM (Web analytics) "Enabled" görünüyor, ama Real user monitoring sayfasında son 24 saatte 0 ziyaret var ve Core Web Vitals "No data". Yani ölçüm betiği sayfalara eklenmiyor ya da çalışmıyor; nedeni henüz incelenmedi. Sitelerin güvenlik başlığı (CSP) dışarıdan gelen betiği engelliyor olabilir. Sayfa hızı GitHub Actions'taki haftalık istemci performansı işiyle ölçülüyor. Observatory'nin tek önerisi Smart Shield.
+**Senin projelerinde:** Speed → Settings'te RUM (Web analytics) "Enabled" görünüyor, ama hiç ölçüm gelmiyor; Core Web Vitals "No data". 7 Aralık 2026'da nedeni incelendi ve iki ayrı engel bulundu. Birincisi, Cloudflare ölçüm betiğini (`static.cloudflareinsights.com/beacon.min.js`) sayfalara eklemiyor; ne ysfdurak.com'un ne de Pusula'nın HTML'inde bu betik var. İkincisi, eklense bile sitelerin güvenlik başlığı (CSP) yalnız kendi adresine ve `olcum.ysfdurak.com`'a izin veriyor, bu yüzden tarayıcı betiği engellerdi. Ziyaretçi sayımı zaten kendi ölçüm servisimizle (`olcum.ysfdurak.com`) yapılıyor. Sayfa hızı da GitHub Actions'taki `istemci-performans` işiyle ölçülüyor: Lighthouse telefon taklidi ve yavaş 4G ile, her gün yalnız değişen siteleri, pazartesi bütün siteleri ölçüyor. Bu yüzden Cloudflare RUM'u çalıştırmak için CSP'ye üçüncü taraf adresi eklemek gerekmiyor. Ayar açık kalsa da zararı yok, sadece bir şey ölçmüyor.
 **Karşılaştırma:** RUM: gerçek ziyaretçi, gerçek cihaz; ziyaretçinin tarayıcısına küçük bir betik ekler
 Synthetic: tek makine, tekrar edilebilir; değişiklik öncesi ve sonrasını kıyaslamak için
-Bizim yol (GitHub Actions): ayarlar kodda, her hafta aynı koşul
+Bizim yol (GitHub Actions + ölçüm servisi): Lighthouse her gün aynı koşulda; gerçek ziyaret sayısı kendi servisimizde
 **Anahtar:** Observatory, Core Web Vitals, RUM, Synthetic monitoring, Run browser test
 
 ### Speed → Origin Analytics

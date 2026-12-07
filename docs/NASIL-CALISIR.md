@@ -123,4 +123,6 @@ Hiçbir şey yazmamalı. Tarayıcıda `view-source:https://ysfdurak.com/en/` iç
 
 ## Analitik
 
-Cloudflare Web Analytics, Cloudflare panelinden açılır ve koda bir şey eklemeden çalışır (çerezsiz).
+Ziyaret ve kullanım ölçümü kendi ölçüm servisimizle yapılır (`olcum.ysfdurak.com`, ayrıntı: `sunucu/olcum/README.md`). Sayfa hızı her gün GitHub Actions'taki `istemci-performans` işiyle (Lighthouse) ölçülür.
+
+Cloudflare Web Analytics (RUM) panelde "Enabled" görünse de ölçüm göndermez (7 Aralık 2026). Bunun iki nedeni var: Cloudflare ölçüm betiğini sayfalara eklemiyor, eklese bile CSP yalnız kendi adresimize ve `olcum.ysfdurak.com`'a izin verdiği için tarayıcı betiği engellerdi. Çalıştırmak istenirse `beacon.min.js` betiği sayfaya elle eklenir ve CSP'ye `static.cloudflareinsights.com` (script-src) ile `cloudflareinsights.com` (connect-src) yazılır. Bugün bu yapılmıyor, çünkü aynı işi ölçüm servisi zaten görüyor.
