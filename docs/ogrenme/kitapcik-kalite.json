@@ -3846,6 +3846,73 @@
     {
       "id": "kq-hata-defteri-16",
       "tur": "yaz",
+      "soru": "compose down hiçbir şey yapmadan bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı. Kök neden: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Düzeltme: `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı. Kural: compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
+      "ozet": {
+        "konu": "compose down hiçbir şey yapmadan bitti",
+        "arka": "**Nerede:** Sunucu · ivme-deneme kaldırma (7 Aralık 2026)\n\n**Ne oldu:** `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı.\n\n**Kök neden:** Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı.\n\n**Düzeltme:** `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı.\n\n**Kural:** compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
+        "nerede": "Sunucu · ivme-deneme kaldırma (7 Aralık 2026)",
+        "ne": "`cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı. Kök neden: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Kural: compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
+        "olay": "`cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı.",
+        "kok": "Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı.",
+        "yakalama": "",
+        "duzeltme": "`docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı.",
+        "kural": "compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "compose proje adı",
+        "-p",
+        "docker compose ls",
+        "sonrası sayım"
+      ],
+      "ipuclari": [
+        "Sunucu · ivme-deneme kaldırma (7 Aralık 2026)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "`cd…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### compose down hiçbir şey yapmadan bitti"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-16k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Ne yaparsın?",
+      "cevap": "compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "compose proje adı",
+        "-p",
+        "docker compose ls",
+        "sonrası sayım"
+      ],
+      "ipuclari": [
+        "Sunucu · ivme-deneme kaldırma (7 Aralık 2026)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "`cd…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### compose down hiçbir şey yapmadan bitti"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-17",
+      "tur": "yaz",
       "soru": "Dependabot güvenlik güncellemeleri günlerce düştü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: cross-spawn (kritik) ve minimatch yamaları 4 Aralık'tan beri kurulamadı; 5 güvenlik uyarısı açık kaldı. Kök neden: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Düzeltme: Yalnız o güvenlik sürümleri için `minimumReleaseAgeExclude`, ve override'lar. Kural: Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
       "ozet": {
@@ -3885,7 +3952,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-16k",
+      "id": "kq-hata-defteri-17k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Ne yaparsın?",
       "cevap": "Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -3909,7 +3976,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-17",
+      "id": "kq-hata-defteri-18",
       "tur": "yaz",
       "soru": "Belgelerde eskimiş sayılar: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Model başarı oranları, öneri kapasitesi (≈600 → ölçülen ≈800) ve PBIX satırı belgelerde eski hâlleriyle duruyordu; site İvme'yi hâlâ \"iki sürüm\" diye anlatıyordu. Kök neden: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Düzeltme: Sayılar yeniden ölçüldü (üç farklı tarihte aynı sonuç) ve bütün belgelerde eşitlendi. Kural: Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -3950,7 +4017,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-17k",
+      "id": "kq-hata-defteri-18k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Ne yaparsın?",
       "cevap": "Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -3974,7 +4041,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-18",
+      "id": "kq-hata-defteri-19",
       "tur": "yaz",
       "soru": "Doğrulanmamış iddia el kitabına giriyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İlk taslakta İvme'nin çakışmada \"kayıt değişti\" mesajı verdiği yazıldı (kod 409 döndürüyor); bir projenin yük testinde darboğazın işlemci olduğu yazıldı (ölçüm yoktu); bir Windows testi dersi başka bir dersle karıştırıldı. Kök neden: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Düzeltme: İddialar kodla düzeltildi ya da çıkarıldı. Kural: \"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.",
@@ -4015,7 +4082,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-18k",
+      "id": "kq-hata-defteri-19k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Ne yaparsın?",
       "cevap": "\"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.",
@@ -4039,7 +4106,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19",
+      "id": "kq-hata-defteri-20",
       "tur": "yaz",
       "soru": "Yeni ürün kararı bütün belgelere yayılmadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"İki sürüm\" kararı \"tek paket, MCP varsayılan kapalı\" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti. Kök neden: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. Kural: Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.",
@@ -4080,7 +4147,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-19k",
+      "id": "kq-hata-defteri-20k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. Ne yaparsın?",
       "cevap": "Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.",
@@ -4104,7 +4171,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20",
+      "id": "kq-hata-defteri-21",
       "tur": "yaz",
       "soru": "Ortak kitapçıklar yüzeysel kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi. Kök neden: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Düzeltme: Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`). Kural: Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -4146,7 +4213,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-20k",
+      "id": "kq-hata-defteri-21k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Ne yaparsın?",
       "cevap": "Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -4171,7 +4238,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21",
+      "id": "kq-hata-defteri-22",
       "tur": "yaz",
       "soru": "Kod bloğu kartı taşırıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Uzun komut satırı içeren kart ekranın dışına taştı, metnin başı kesildi. Kök neden: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Düzeltme: Kart içeriğine `min-width: 0`, kod bloğuna yatay kaydırma. Kural: Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -4212,7 +4279,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-21k",
+      "id": "kq-hata-defteri-22k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor. Ne yaparsın?",
       "cevap": "Kod, tablo ve uzun kelime içeren her bileşeni 390 px'te dene; ızgara ve esnek kutuda taşan öğeye `min-width: 0`. Koruma: Kullanıcı gözüyle incelemede 390 px ölçümü.",
@@ -4236,7 +4303,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22",
+      "id": "kq-hata-defteri-23",
       "tur": "yaz",
       "soru": "Numara dairesi yazının üstüne biniyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi. Kök neden: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Düzeltme: İnfografikteki kural sol boşluğu 42 px bıraktı, daire küçültüldü. Kural: Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -4277,7 +4344,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-22k",
+      "id": "kq-hata-defteri-23k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü. Ne yaparsın?",
       "cevap": "Bir bileşenin sıkıştırılmış sürümünü yazarken `::before` ya da mutlak konumlu süsün yerini koru; her görünümü (Özet, Tek bakışta, Kitap) ayrı ayrı 390 px'te gör. Koruma: Kullanıcı gözüyle incelemede her görünüm sekmesi için ayrı ekran görüntüsü.",
@@ -4301,7 +4368,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23",
+      "id": "kq-hata-defteri-24",
       "tur": "yaz",
       "soru": "Aynı kelime iki ekranda farklı sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Görsel\" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı \"hangisi?\" der. Kök neden: Aynı sözcük iki farklı tanımla kullanılıyordu. Düzeltme: Sayı değiştirilmedi, fark adlandırıldı (\"metin kutusu, resim ya da şekil\"). Kural: Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -4341,7 +4408,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-23k",
+      "id": "kq-hata-defteri-24k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı sözcük iki farklı tanımla kullanılıyordu. Ne yaparsın?",
       "cevap": "Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.",
@@ -4364,7 +4431,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24",
+      "id": "kq-hata-defteri-25",
       "tur": "yaz",
       "soru": "Başlıksız iki kart tek görsel sayılıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Görsel \"rapor + sayfa + tür + başlık\" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti. Kök neden: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Düzeltme: Rapordaki benzersiz ad (`visual.json` › `name`). Kural: Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -4404,7 +4471,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-24k",
+      "id": "kq-hata-defteri-25k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı. Ne yaparsın?",
       "cevap": "Kimlik için kaynakta zaten var olan benzersiz alanı kullan; test verisine \"eksik alan\" durumunu da koy. Koruma: Gerçek dosya testleri (`GERCEK_DOSYA_TESTLERI.md`).",
@@ -4427,7 +4494,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25",
+      "id": "kq-hata-defteri-26",
       "tur": "yaz",
       "soru": "Sığ klonda \"unrelated histories\": ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bir PR dalı main ile birleştirilemedi: \"refusing to merge unrelated histories\". Kök neden: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Düzeltme: `git fetch --unshallow origin`, sonra birleştirme. Kural: Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -4468,7 +4535,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-25k",
+      "id": "kq-hata-defteri-26k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu. Ne yaparsın?",
       "cevap": "Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.",
@@ -4492,7 +4559,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-26",
+      "id": "kq-hata-defteri-27",
       "tur": "yaz",
       "soru": "gh pr create 403 veriyor: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `gh pr create` HTTP 403 ile düştü. Kök neden: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Düzeltme: REST: `gh api repos/<o>/<r>/pulls -f title=... -f head=... -f base=main -F body=@dosya`, birleştirme `PUT .../pulls/<no>/merge`. Kural: PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -4533,7 +4600,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-26k",
+      "id": "kq-hata-defteri-27k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı. Ne yaparsın?",
       "cevap": "PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.",
@@ -4557,7 +4624,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-27",
+      "id": "kq-hata-defteri-28",
       "tur": "yaz",
       "soru": "Önizlemede tıklamalar çalışmıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Playwright tıklamaları uygulama düğmelerinde etkisizdi, ekran değişmedi. Kök neden: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Düzeltme: Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı. Kural: Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -4597,7 +4664,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-27k",
+      "id": "kq-hata-defteri-28k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu. Ne yaparsın?",
       "cevap": "Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.",
@@ -4620,7 +4687,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-28",
+      "id": "kq-hata-defteri-29",
       "tur": "yaz",
       "soru": "Liste sayfası yüklenmeden \"boş\" denildi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kural listesi okunurken yalnız tablo başlıkları geldi ve kitapçığa \"bütün kural türleri boş\" yazıldı. Gerçekte iki kural etkindi: www yönlendirmesi ve pusula-etag. Hata ertesi gün, eski bir ekran görüntüsünün açıklaması yeni yazıyla çelişince fark edildi. Kök neden: Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu. Düzeltme: Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi. Kural: \"Boş\" ya da \"yok\" demek için sayfada açık bir boş durum metni (ör. \"No URL Rewrite Rules created\", \"You do not have any routes\") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.",
@@ -4661,7 +4728,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-28k",
+      "id": "kq-hata-defteri-29k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu. Ne yaparsın?",
       "cevap": "\"Boş\" ya da \"yok\" demek için sayfada açık bir boş durum metni (ör. \"No URL Rewrite Rules created\", \"You do not have any routes\") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.",
@@ -4685,7 +4752,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-29",
+      "id": "kq-hata-defteri-30",
       "tur": "yaz",
       "soru": ".cmd dosyasında Türkçe harfli yol: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Hata yaşanmadan önce fark edildi: `D:\\İndirilenler\\...` yolu .cmd içine yazılınca İ harfi konsolun kod sayfasına göre bozulabilir ve klasör bulunamaz. Kök neden: cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur. Düzeltme: Yol `%~dp0` (betiğin kendi klasörü) ile göreli verildi; .cmd içinde Türkçe harf kalmadı. Kural: .cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.",
@@ -4727,7 +4794,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-29k",
+      "id": "kq-hata-defteri-30k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur. Ne yaparsın?",
       "cevap": ".cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.",

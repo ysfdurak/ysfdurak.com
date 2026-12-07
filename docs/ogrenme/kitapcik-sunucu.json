@@ -2275,10 +2275,10 @@
       "id": "ks-vps-30",
       "tur": "yaz",
       "soru": "Güncellemeler ve yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir. Dikkat: unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+      "cevap": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir. Dikkat: unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
       "ozet": {
         "konu": "Güncellemeler ve yeniden başlatma",
-        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.\n\n**Nasıl:** ```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```\n\n**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+        "arka": "**Nerede:** Sunucu\n\n**Ne işe yarar:** Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.\n\n**Nasıl:** ```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```\n\n**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
         "nerede": "Sunucu",
         "ne": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir.",
         "olay": "",
@@ -2291,7 +2291,7 @@
         "nasil": "```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
+        "dikkat": "unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
         "sayilar": [
           [
             "Bekleyen paket",
@@ -2476,10 +2476,10 @@
       "id": "ks-vps-33",
       "tur": "yaz",
       "soru": "sudo ile bakılması gerekenler: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı. Dikkat: Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim.",
+      "cevap": "Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı. Dikkat: ufw Docker'ın açtığı portları tek başına koruyamaz; Docker kuralları ufw'den önce işler. Bu yüzden asıl koruma DOCKER-USER zinciridir. Bizde bu kural var.",
       "ozet": {
         "konu": "sudo ile bakılması gerekenler",
-        "arka": "**Nerede:** Sunucu (etkileşimli ssh, parolayı sen yazarsın)\n\n**Ne işe yarar:** Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı.\n\n**Nasıl:** ```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```\n\n**Dikkat:** Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim.",
+        "arka": "**Nerede:** Sunucu (etkileşimli ssh, parolayı sen yazarsın)\n\n**Ne işe yarar:** Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı.\n\n**Nasıl:** ```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```\n\n**Dikkat:** ufw Docker'ın açtığı portları tek başına koruyamaz; Docker kuralları ufw'den önce işler. Bu yüzden asıl koruma DOCKER-USER zinciridir. Bizde bu kural var.",
         "nerede": "Sunucu (etkileşimli ssh, parolayı sen yazarsın)",
         "ne": "Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı.",
         "olay": "",
@@ -2492,7 +2492,36 @@
         "nasil": "```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim."
+        "dikkat": "ufw Docker'ın açtığı portları tek başına koruyamaz; Docker kuralları ufw'den önce işler. Bu yüzden asıl koruma DOCKER-USER zinciridir. Bizde bu kural var.",
+        "agac": {
+          "ad": "Bizde okunan (7 Aralık 2026, adım 5)",
+          "alt": [
+            {
+              "ad": "ufw [active; gelen: deny, giden: allow]: yalnız 22, 80 ve 443 açık (IPv4 ve IPv6)",
+              "alt": []
+            },
+            {
+              "ad": "sshd: port 22, permitrootlogin no, passwordauthentication no, kbdinteractiveauthentication no, pubkeyauthentication yes, maxauthtries 3, allowusers yusuf",
+              "alt": []
+            },
+            {
+              "ad": "x11forwarding [yes]: sunucuda grafik arayüz yok, kullanılmıyor; `no` yapmak küçük bir sıkılaştırma (öneri)",
+              "alt": []
+            },
+            {
+              "ad": "fail2ban [1 hapis: sshd]: o an 0 yasaklı; toplam 7331 hatalı deneme, 509 yasak. Sunucuya sürekli parola denemesi geliyor ve fail2ban bunları kesiyor",
+              "alt": []
+            },
+            {
+              "ad": "DOCKER-USER [CF-KAYNAK zincirine gidiyor]: Docker'ın açtığı 80 ve 443'e yalnız Cloudflare adreslerinden gelen istek geçer; sunucunun adresini bilen biri Cloudflare'i atlayıp doğrudan bağlanamaz",
+              "alt": []
+            },
+            {
+              "ad": "Dinleyen portlar: 22 sshd, 80 ve 443 docker-proxy (Caddy), 53 yalnız sunucunun kendi DNS çözücüsü",
+              "alt": []
+            }
+          ]
+        }
       },
       "unite": "vps",
       "bolum": "Komut komut: sunucuda gerçekte ne var (Aralık 2026)",
@@ -2500,6 +2529,8 @@
         "ufw status",
         "sshd -T",
         "DOCKER-USER",
+        "CF-KAYNAK",
+        "fail2ban 509 yasak",
         "ss -tlnp"
       ],
       "ipuclari": [
@@ -2525,6 +2556,8 @@
         "ufw status",
         "sshd -T",
         "DOCKER-USER",
+        "CF-KAYNAK",
+        "fail2ban 509 yasak",
         "ss -tlnp"
       ],
       "ipuclari": [
@@ -2947,13 +2980,13 @@
     {
       "id": "ks-vps-41",
       "tur": "yaz",
-      "soru": "8. Salt okuma turu ve bulgular (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.",
+      "soru": "8. Salt okuma turu, bulgular ve bakım (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler aynı gün kullanıcının onayıyla, her biri ayrı bir çift tıklanan betikle sırayla yapıldı; her betik önce ve sonra durumu yazdı: (1) ivme-deneme kaldırıldı: 13 kap, bellek 2,4 → 1,7 GB, 18787 kapandı; (2) derleme önbelleği: 10,39 GB; (3) kullanılmayan 4 imaj: 3,2 GB; disk 23 GB → 9,9 GB (%12 → %6); (4) 19 paket güncellendi, çekirdek bekliyor; (5) sudo okuması: ufw, sshd, fail2ban ve DOCKER-USER beklendiği gibi. İlk kaldırma denemesi hiçbir şey yapmadan bitti (hata defteri: compose proje adı).",
       "ozet": {
-        "konu": "8. Salt okuma turu ve bulgular (7 Aralık 2026)",
-        "arka": "**Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.",
+        "konu": "8. Salt okuma turu, bulgular ve bakım (7 Aralık 2026)",
+        "arka": "**Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler aynı gün kullanıcının onayıyla, her biri ayrı bir çift tıklanan betikle sırayla yapıldı; her betik önce ve sonra durumu yazdı: (1) ivme-deneme kaldırıldı: 13 kap, bellek 2,4 → 1,7 GB, 18787 kapandı; (2) derleme önbelleği: 10,39 GB; (3) kullanılmayan 4 imaj: 3,2 GB; disk 23 GB → 9,9 GB (%12 → %6); (4) 19 paket güncellendi, çekirdek bekliyor; (5) sudo okuması: ufw, sshd, fail2ban ve DOCKER-USER beklendiği gibi. İlk kaldırma denemesi hiçbir şey yapmadan bitti (hata defteri: compose proje adı).",
         "nerede": "",
-        "ne": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.",
+        "ne": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler aynı gün kullanıcının onayıyla, her biri ayrı bir çift tıklanan betikle sırayla yapıldı; her betik önce ve sonra durumu yazdı: (1) ivme-deneme kaldırıldı: 13 kap, bellek 2,4 → 1,7 GB, 18787 kapandı; (2) derleme önbelleği: 10,39 GB; (3) kullanılmayan 4 imaj: 3,2 GB; disk 23 GB → 9,9 GB (%12 → %6); (4) 19 paket güncellendi, çekirdek bekliyor; (5) sudo okuması: ufw, sshd, fail2ban ve DOCKER-USER beklendiği gibi. İlk kaldırma denemesi hiçbir şey yapmadan bitti (hata defteri: compose proje adı).",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -2968,19 +3001,23 @@
         "sayilar": [
           [
             "Kap",
-            "14, hepsi sağlıklı"
+            "14 → 13, hepsi sağlıklı"
           ],
           [
-            "Yeniden başlama",
-            "0"
+            "Disk",
+            "23 GB → 9,9 GB"
           ],
           [
-            "Boşaltılabilir",
-            "10,4 GB önbellek + 1,7 GB imaj"
+            "Boşaltılan",
+            "10,39 GB önbellek + 3,2 GB imaj"
           ],
           [
-            "Bekleyen güncelleme",
-            "24"
+            "Güncellenen",
+            "19 paket"
+          ],
+          [
+            "Bekleyen",
+            "4 (çekirdek)"
           ]
         ]
       },
@@ -3001,7 +3038,7 @@
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/vps.md",
-          "alinti": "### 8. Salt okuma turu ve bulgular (7 Aralık 2026)"
+          "alinti": "### 8. Salt okuma turu, bulgular ve bakım (7 Aralık 2026)"
         }
       ]
     },
@@ -4605,13 +4642,13 @@
     {
       "id": "ks-docker-22",
       "tur": "yaz",
-      "soru": "1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor): 1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir. 2. `docker builder prune -f`: 10,4 GB geri gelir. 3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.",
+      "soru": "1. Salt okuma turu ve onaylı temizlik (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler kullanıcının onayıyla aynı gün sırayla yapıldı: 1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir. 2. `docker builder prune -f`: 10,39 GB geri geldi (önbellek 12,0 → 1,6 GB). 3. `docker image prune -a`: 4 imaj silindi (İvme 1.0.1 ve 1.0.2, deploy-pusula, deploy-destek), 3,2 GB. Deneme kalkınca 1.0.2 de kullanılmaz olduğu için beklenenden fazla çıktı. Sonuç: 13 kap sağlıklı, disk 23 GB → 9,9 GB.",
       "ozet": {
-        "konu": "1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)",
-        "arka": "**Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor):\n1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.\n2. `docker builder prune -f`: 10,4 GB geri gelir.\n3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.",
+        "konu": "1. Salt okuma turu ve onaylı temizlik (7 Aralık 2026)",
+        "arka": "**Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler kullanıcının onayıyla aynı gün sırayla yapıldı:\n1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.\n2. `docker builder prune -f`: 10,39 GB geri geldi (önbellek 12,0 → 1,6 GB).\n3. `docker image prune -a`: 4 imaj silindi (İvme 1.0.1 ve 1.0.2, deploy-pusula, deploy-destek), 3,2 GB. Deneme kalkınca 1.0.2 de kullanılmaz olduğu için beklenenden fazla çıktı.\nSonuç: 13 kap sağlıklı, disk 23 GB → 9,9 GB.",
         "nerede": "",
-        "ne": "Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler (onay bekliyor):\n1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.\n2. `docker builder prune -f`: 10,4 GB geri gelir.\n3. `docker image prune -a`: yaklaşık 1,7 GB geri gelir.",
+        "ne": "Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler kullanıcının onayıyla aynı gün sırayla yapıldı:\n1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.\n2. `docker builder prune -f`: 10,39 GB geri geldi (önbellek 12,0 → 1,6 GB).\n3. `docker image prune -a`: 4 imaj silindi (İvme 1.0.1 ve 1.0.2, deploy-pusula, deploy-destek), 3,2 GB. Deneme kalkınca 1.0.2 de kullanılmaz olduğu için beklenenden fazla çıktı.\nSonuç: 13 kap sağlıklı, disk 23 GB → 9,9 GB.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -4639,7 +4676,7 @@
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/docker.md",
-          "alinti": "### 1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)"
+          "alinti": "### 1. Salt okuma turu ve onaylı temizlik (7 Aralık 2026)"
         }
       ]
     },
@@ -4663,7 +4700,7 @@
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/docker.md",
-          "alinti": "### 1. Salt okuma turu ve temizlik önerileri (7 Aralık 2026)"
+          "alinti": "### 1. Salt okuma turu ve onaylı temizlik (7 Aralık 2026)"
         }
       ]
     },

@@ -403,7 +403,7 @@ apt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket say�
 sudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)
 ```
 **Sayılar:** Bekleyen paket = 24; Yeniden başlatma = gerekmiyor
-**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; 24 paket büyük olasılıkla güvenlik dışı güncellemeler. Ayda bir elle `apt upgrade` yapmak iyi olur. Öneri; yapılmadı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
+**Dikkat:** unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.
 **Anahtar:** apt list --upgradable, reboot-required, güvenlik dışı paketler
 
 ### Yedek ve zamanlanmış işler: cron
@@ -440,8 +440,15 @@ sudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi
 sudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural
 sudo ss -tlnp                                 # hangi süreç hangi portu dinliyor
 ```
-**Dikkat:** Beklenen: ufw'de yalnız 22, 80, 443; sshd'de passwordauthentication no, permitrootlogin no. Farklıysa birlikte düzeltelim.
-**Anahtar:** ufw status, sshd -T, DOCKER-USER, ss -tlnp
+**Ağaç:** Bizde okunan (7 Aralık 2026, adım 5)
+- ufw [active; gelen: deny, giden: allow]: yalnız 22, 80 ve 443 açık (IPv4 ve IPv6)
+- sshd: port 22, permitrootlogin no, passwordauthentication no, kbdinteractiveauthentication no, pubkeyauthentication yes, maxauthtries 3, allowusers yusuf
+- x11forwarding [yes]: sunucuda grafik arayüz yok, kullanılmıyor; `no` yapmak küçük bir sıkılaştırma (öneri)
+- fail2ban [1 hapis: sshd]: o an 0 yasaklı; toplam 7331 hatalı deneme, 509 yasak. Sunucuya sürekli parola denemesi geliyor ve fail2ban bunları kesiyor
+- DOCKER-USER [CF-KAYNAK zincirine gidiyor]: Docker'ın açtığı 80 ve 443'e yalnız Cloudflare adreslerinden gelen istek geçer; sunucunun adresini bilen biri Cloudflare'i atlayıp doğrudan bağlanamaz
+- Dinleyen portlar: 22 sshd, 80 ve 443 docker-proxy (Caddy), 53 yalnız sunucunun kendi DNS çözücüsü
+**Dikkat:** ufw Docker'ın açtığı portları tek başına koruyamaz; Docker kuralları ufw'den önce işler. Bu yüzden asıl koruma DOCKER-USER zinciridir. Bizde bu kural var.
+**Anahtar:** ufw status, sshd -T, DOCKER-USER, CF-KAYNAK, fail2ban 509 yasak, ss -tlnp
 
 ## Bizim yaptıklarımız: sunucunun hikâyesi
 
@@ -489,7 +496,7 @@ docker ps --format 'table {{.Names}}\t{{.Status}}' | sort   # geri geldi mi
 **Ne işe yarar:** Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.
 **Anahtar:** GECMIS_GUN, ANALIZ_GUN, 3 yıl, .env güncelleme
 
-### 8. Salt okuma turu ve bulgular (7 Aralık 2026)
-**Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler "Komut komut" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler (hiçbiri yapılmadı): kurulum kiti denemesi ivme-deneme kaldırılsın (bellek sınırının %98'inde, ayrı port açıyor); 10,4 GB derleme önbelleği ve eski imajlar temizlensin; 24 güncelleme elle kurulsun; ufw ve sshd sudo ile bir kez kontrol edilsin.
-**Sayılar:** Kap = 14, hepsi sağlıklı; Yeniden başlama = 0; Boşaltılabilir = 10,4 GB önbellek + 1,7 GB imaj; Bekleyen güncelleme = 24
+### 8. Salt okuma turu, bulgular ve bakım (7 Aralık 2026)
+**Ne işe yarar:** Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler "Komut komut" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler aynı gün kullanıcının onayıyla, her biri ayrı bir çift tıklanan betikle sırayla yapıldı; her betik önce ve sonra durumu yazdı: (1) ivme-deneme kaldırıldı: 13 kap, bellek 2,4 → 1,7 GB, 18787 kapandı; (2) derleme önbelleği: 10,39 GB; (3) kullanılmayan 4 imaj: 3,2 GB; disk 23 GB → 9,9 GB (%12 → %6); (4) 19 paket güncellendi, çekirdek bekliyor; (5) sudo okuması: ufw, sshd, fail2ban ve DOCKER-USER beklendiği gibi. İlk kaldırma denemesi hiçbir şey yapmadan bitti (hata defteri: compose proje adı).
+**Sayılar:** Kap = 14 → 13, hepsi sağlıklı; Disk = 23 GB → 9,9 GB; Boşaltılan = 10,39 GB önbellek + 3,2 GB imaj; Güncellenen = 19 paket; Bekleyen = 4 (çekirdek)
 **Anahtar:** salt okuma, öneri listesi, ivme-deneme, builder prune, sudo okumaları
