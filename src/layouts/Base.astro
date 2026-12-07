@@ -174,7 +174,8 @@ const olcumSayfa = (() => {
       </div>
     </footer>
     <!-- Ölçüm: çerez yok, IP saklanmaz, DNT/GPC'ye uyar (sunucu/olcum/README.md). Sayfa adı kuyruğa önceden konur. -->
-    <script is:inline define:vars={{ olcumSayfa }}>(window.olcumKuyruk = window.olcumKuyruk || []).push(['ekran', olcumSayfa]);</script>
+    <!-- Betiğin içeriği her sayfada aynı (sayfa adı data-sayfa'da): CSP'deki tek özet (hash) hepsine yeter. -->
+    <script is:inline data-sayfa={olcumSayfa}>(window.olcumKuyruk = window.olcumKuyruk || []).push(['ekran', document.currentScript.dataset.sayfa]);</script>
     <script is:inline src="https://olcum.ysfdurak.com/olcum.js" data-proje="site" data-dugme="yok" defer></script>
     <script>
       // Uygulamaya geçiş: sayfadan bir uygulamaya (alt alan adı, GitHub Pages demosu), kaynak koduna ya da LinkedIn'e
