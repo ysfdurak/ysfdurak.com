@@ -114,6 +114,8 @@ sudo docker compose pull && sudo docker compose up -d   # hazır imajın yenisin
 sudo docker compose ps                  # bu dosyanın kapları
 sudo docker compose logs -f --tail 50   # canlı kayıt
 sudo docker compose down                # durdur ve sil (birimler kalır)
+sudo docker compose ls -a               # sunucudaki bütün compose projeleri ve gerçek adları (NAME)
+sudo bash sunucu/proje-kaldir.sh <NAME> # başka klasörden/adla kurulmuş projeyi kaldır ve gittiğini say
 sudo docker compose restart caddy       # tek kabı yeniden başlat
 ```
 **Senin projelerinde:** Her projede `name:` açıkça yazılı. Destek ve Pusula aynı `deploy` adını paylaştığında birinde `down` ötekini durdurabiliyordu; bu yüzden ad zorunlu.
@@ -265,7 +267,7 @@ docker network ls; docker volume ls; docker compose ls
 
 ### 1. Salt okuma turu ve onaylı temizlik (7 Aralık 2026)
 **Ne işe yarar:** Docker'ın bütün durumu tek betikle okundu. Sağlam olanlar: 14 kabın hepsi sağlıklı, sıfır yeniden başlama, projeler yalnız iç ağda, veritabanı Caddy'nin göremeyeceği ayrı ağda. Öneriler kullanıcının onayıyla aynı gün sırayla yapıldı:
-1. ivme-deneme kaldırılsın: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down`. Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. Birimi de silinecekse `-v` eklenir.
+1. ivme-deneme kaldırılsın: `sudo bash ~/ysfdurak.com/sunucu/proje-kaldir.sh ivme-deneme` (birimi de silinecekse `--birimler`). Kit denemesi bitti; bellek sınırının %98'inde ve tek başına port açıyor. İlk önerilen `cd <kit klasörü> && docker compose down` hatasız bitti ama hiçbir şey kaldırmadı: compose adı klasör adından türer, kap ise `ivme-deneme` adıyla kurulmuştu (hata defteri: "compose down hiçbir şey yapmadan bitti").
 2. `docker builder prune -f`: 10,39 GB geri geldi (önbellek 12,0 → 1,6 GB).
 3. `docker image prune -a`: 4 imaj silindi (İvme 1.0.1 ve 1.0.2, deploy-pusula, deploy-destek), 3,2 GB. Deneme kalkınca 1.0.2 de kullanılmaz olduğu için beklenenden fazla çıktı.
 Sonuç: 13 kap sağlıklı, disk 23 GB → 9,9 GB.

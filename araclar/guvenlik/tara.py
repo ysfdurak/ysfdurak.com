@@ -97,6 +97,21 @@ def tara(d, audit=False):
             if c.strip('\'"') != '*/10 * * * *':
                 b('düşük', 'cron-saat', f'cron {c} için yerel saat notu yok (ör. # 07:37 TR); Actions cron UTC çalışır', wf)
 
+    # --- Windows betikleri (hata defteri: ".cmd dosyasında Türkçe harfli yol", "PowerShell 5.1 Brotli'li sayfayı okuyamadı")
+    for f in F:
+        if f.startswith(ATLA):
+            continue
+        if f.lower().endswith(('.cmd', '.bat')):
+            for n, s in enumerate(oku(os.path.join(d, f)).splitlines(), 1):
+                yorum = re.match(r'\s*(@?rem\b|::)', s, re.I)
+                if not yorum and re.search(r'[^\x00-\x7F]', s):
+                    b('orta', 'cmd-turkce', 'cmd betiğinde ASCII dışı harf (kod sayfası 857 bozar); yol için %~dp0, Türkçe metin için .ps1', f'{f}:{n}')
+                    break
+        if f.lower().endswith('.ps1'):
+            for n, s in enumerate(oku(os.path.join(d, f)).splitlines(), 1):
+                if re.search(r'Accept-Encoding', s, re.I) and re.search(r'\bbr\b', s):
+                    b('orta', 'ps-brotli', 'PowerShell isteği Brotli (br) kabul ediyor; Windows PowerShell 5.1 içeriği açamaz', f'{f}:{n}')
+
     # --- Eski karar ifadeleri (hata defteri: "Yeni ürün kararı bütün belgelere yayılmadı")
     for f, n, yeni, satir in eski_karar.denetle(d, depo):
         b('orta', 'eski-karar', f'Değişmiş kararın eski ifadesi (yenisi: {yeni}): {satir[:80]}', f'{f}:{n}')

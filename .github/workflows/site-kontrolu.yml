@@ -34,6 +34,14 @@ jobs:
         run: node tools/ogrenme-kontrol.mjs
       - name: Eski karar ifadeleri (hata defteri)
         run: python3 araclar/guvenlik/eski_karar.py .
+      - name: Hata defteri (her kaydın kuralı ve otomatik ya da gerekçeli koruması var)
+        run: python3 tools/hata-defteri-kontrol.py
+      - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
+        run: |
+          pip install --quiet pyyaml openpyxl
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/windows/test_excel_hazirla.py
+          bash sunucu/test/proje-kaldir.test.sh
+          bash araclar/claude/test_pr.sh
       - name: Ölçüm servisi testleri
         working-directory: sunucu/olcum
         run: npm ci && npm test

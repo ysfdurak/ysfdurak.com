@@ -1,6 +1,6 @@
 # Hata defteri
 
-Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve mümkünse bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına "(tekrar)" eklenir ve koruma güçlendirilir: kural yetmedi demektir.
+Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına "(tekrar)" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan "(tekrar)" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.
 
 Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Anahtar**. Mülakatta "bir hatanı anlat" sorusunun cevapları da burada.
 
@@ -63,6 +63,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Ölçüde tablo adı yazılmadan kullanılan sütun (`AVERAGE([SellingAreaSize])`) yalnız ölçü adlarında arandı. Power BI böyle bir adı ölçünün kendi tablosunda da arar.
 **Düzeltme:** 0.7.2: sütun ölçünün tablosunda aranıyor; bulunursa bilgi düzeyinde "tablo adını yazın" önerisi çıkıyor (`pbiUnqualifiedCol`). Regresyon testi eklendi.
 **Kural:** Yeni bir gerçek dosyada "yüksek" bulgu çıkınca önce birini elle modelle (TMDL) karşılaştır. Aynı alan raporun soy ağacında görünüyorsa kural yanlış alarm veriyordur.
+**Koruma:** `sorgu-haritasi/tests/powerbi.test.mjs` → "0.7.2: ölçüde tablo adsız sütun kendi tablosunda çözülür (Store Sales yanlış alarmı)"; her PR'da `test.yml` ile koşar.
 **Anahtar:** yanlış alarm, tablo adsız sütun, ölçünün tablosu, TMDL ile karşılaştır
 
 ### Kurumda bütün çalışanlar aynı anda kilitleniyordu
@@ -188,6 +189,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Compose proje adını klasör adından türetir ("ivme-1.0.2-kurulum-kiti"). Kap "ivme-deneme" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı.
 **Düzeltme:** `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı.
 **Kural:** compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra "gerçekten gitti mi" sayımı yap; hata vermemek işin yapıldığını göstermez.
+**Koruma:** `sunucu/proje-kaldir.sh <ad>`: adı `docker compose ls` listesinde arar, yoksa durur; kaldırdıktan sonra kap, ağ ve birim sayar, kalan varsa hata verir. `sunucu/test/proje-kaldir.test.sh` (sahte docker ile, sessizce hiçbir şey yapmayan `down` dahil) her PR'da koşar. `docker.md` kitapçığındaki aynı yanlış komut da düzeltildi.
 **Anahtar:** compose proje adı, -p, docker compose ls, sonrası sayım
 
 ### Çok iş parçacıklı Python bellekte şişiyordu
@@ -361,6 +363,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Aynı sözcük iki farklı tanımla kullanılıyordu.
 **Düzeltme:** Sayı değiştirilmedi, fark adlandırıldı ("metin kutusu, resim ya da şekil").
 **Kural:** Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.
+**Koruma:** Otomatikleşmiyor: aynı kelimenin iki ekranda farklı tanımla kullanıldığı koddan görünmez, anlam sorunudur. `kullanici-gozuyle-inceleme` becerisinin 7. adımı ekran planına terim sözlüğü yazdırır; yayın denetimi plana uymayan terimi bulgu sayar.
 **Anahtar:** tek tanım, farkı adlandır
 
 ### Başlıksız iki kart tek görsel sayılıyordu
@@ -380,7 +383,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Windows 11'de gerçek kullanımla deneme.
 **Düzeltme:** Tarama ekrandaki metni kaynak koddaki metinlerle de karşılaştırıyor, seçim kutularını ve listeleri de geziyor; bulunanlar sözlüğe eklendi.
 **Kural:** "Kalan yok" diyen bir taramaya güvenmeden önce onu bilerek bozup (bir sözlük satırını silip) yakaladığını gör. Çeviri denetimi harf değil kaynak metin ölçütüyle yapılır.
-**Koruma:** `tools/dil_tarama.py` + `tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).
+**Koruma:** `ShiftFlow/tools/dil_tarama.py` + `ShiftFlow/tests/test_ui_dil_tarama.py`: yeni bir arayüz yazısı sözlüğe eklenmezse test düşer (bir satır silinerek denendi, yakalıyor).
 **Anahtar:** yanlış negatif, taramayı boz ve dene, kaynak metin ölçütü
 
 ### Makro düğme yazıları çevrilmedi
@@ -390,7 +393,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Windows Excel'de elle kurulumla deneme (7 Aralık 2026).
 **Düzeltme:** Düğme yazıları ve ay listesi `T()` ile; eksik rapor başlıkları sözlüğe eklendi.
 **Kural:** Bir dil özelliğinde "metin nereden ekrana çıkıyor" listesini çıkar (ileti, düğme, liste, sayfa adı, hücre) ve her birini dene. Sayıyla birleştirilen metin ayrı bir çıkış noktasıdır: çeviri sözlüğü sabit metni değil şablonu tanımalı. Mesaj bir şey vaat ediyorsa (düğmeler İngilizce) o vaadi gerçekte gör.
-**Koruma:** `tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi). Aynı gün ikinci tur: İngilizce "Create report" sonunda panel durum satırı "Tamamlandı. 5 dosya; 96 uyarı." Türkçe kaldı; ileti `T()`'den geçiyordu ama sayılarla birleştirildiği için sözlükte iki sayılı şablon (`{n} dosya; {n} uyarı`) gerekiyordu. Denetim artık sayıyla birleştirilen `PanelDurum` iletilerinin şablonunu da arıyor (bütçe PR #28).
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi). Aynı gün ikinci tur: İngilizce "Create report" sonunda panel durum satırı "Tamamlandı. 5 dosya; 96 uyarı." Türkçe kaldı; ileti `T()`'den geçiyordu ama sayılarla birleştirildiği için sözlükte iki sayılı şablon (`{n} dosya; {n} uyarı`) gerekiyordu. Denetim artık sayıyla birleştirilen `PanelDurum` iletilerinin şablonunu da arıyor (bütçe PR #28).
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
 
 ### Açılışta alt bilgi sayfayı kaydırıyordu
@@ -421,6 +424,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu.
 **Düzeltme:** `git fetch --unshallow origin`, sonra birleştirme.
 **Kural:** Birleştirme ya da geçmiş gereken işten önce `git rev-parse --is-shallow-repository` bak; true ise unshallow.
+**Koruma:** `araclar/claude/pr.sh guncelle`: klon sığsa önce derinleştirir, sonra tabanı dala alır. `araclar/claude/test_pr.sh` her PR'da koşar; `CLAUDE.md` bu yolu gösterir.
 **Anahtar:** sığ klon, unshallow, ortak geçmiş
 
 ### gh pr create 403 veriyor
@@ -429,6 +433,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı.
 **Düzeltme:** REST: `gh api repos/<o>/<r>/pulls -f title=... -f head=... -f base=main -F body=@dosya`, birleştirme `PUT .../pulls/<no>/merge`.
 **Kural:** PR işleri `gh api` REST ile; açıklama tek tırnaklı kabuk metni yerine dosyadan (`-F body=@dosya`), yoksa kesme işareti kabuğu bozar.
+**Koruma:** `araclar/claude/pr.sh ac|birlestir`: REST ile açar, açıklamayı dosyadan alır, birleştirmeden önce kontrollerin yeşil olduğuna bakar. `CLAUDE.md` bu yolu gösterir.
 **Anahtar:** GraphQL kapalı, gh api REST, body dosyadan
 
 ### Önizlemede tıklamalar çalışmıyordu
@@ -437,6 +442,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu.
 **Düzeltme:** Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı.
 **Kural:** Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.
+**Koruma:** Otomatikleşmiyor: oturumun önizleme ortamına ait, depodaki koddan görünmez. `CLAUDE.md` → "Claude'un çalışma ortamı" bölümü; her oturumda yüklenir.
 **Anahtar:** JS tıklaması, önizleme çerçevesi
 
 ### Liste sayfası yüklenmeden "boş" denildi
@@ -445,6 +451,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu.
 **Düzeltme:** Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi.
 **Kural:** "Boş" ya da "yok" demek için sayfada açık bir boş durum metni (ör. "No URL Rewrite Rules created", "You do not have any routes") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.
+**Koruma:** Otomatikleşmiyor: dış panelin okunmasıdır. `CLAUDE.md` → "Claude'un çalışma ortamı": "boş/yok" yalnız sayfadaki açık boş durum metniyle yazılır ve kitapçığa ekran görüntüsüyle girer.
 **Anahtar:** boş durum metni, geç yüklenen tablo, eski kayıtla karşılaştır
 
 ### .cmd dosyasında Türkçe harfli yol
@@ -453,6 +460,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur.
 **Düzeltme:** Yol `%~dp0` (betiğin kendi klasörü) ile göreli verildi; .cmd içinde Türkçe harf kalmadı.
 **Kural:** .cmd dosyalarında sabit Türkçe yol yazma; `%~dp0` kullan, Türkçe metin gerekiyorsa işi .ps1'e bırak.
+**Koruma:** `araclar/guvenlik/tara.py` → `cmd-turkce` kuralı (orta): .cmd/.bat içinde yorum dışı ASCII dışı harf bulgu verir. `araclar/guvenlik/test_tara.py` bilerek bozulmuş dosyayla dener; 7 Aralık'ta 30 depoda bulgu yok.
 **Anahtar:** %~dp0, kod sayfası 857, İ harfi, göreli yol
 
 ### Kontrol komutunda yanlış adres verildi
@@ -482,6 +490,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Yazmadan sonra alınan yakın görüntü.
 **Düzeltme:** Önce F2 (düzenleme kipi) denendi; aynı akşam F2'li yazmada ve dosya penceresinin ad kutusunda bile panodan aynı eski tablo geldi: bilgisayarda panoyu geri yazan bir program var. Metinler artık Excel'e yazılmıyor; dosya Linux tarafında hazırlanıp bilgisayara kopyalanıyor, dosya seçimi fareyle yapılıyor.
 **Kural:** Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.
+**Koruma:** `araclar/windows/excel_hazirla.py`: metin bilgisayardaki Excel'e yazılmaz; dosya burada hazırlanır, hedef dışında tek hücre değiştiyse hata verir. `araclar/windows/test_excel_hazirla.py` (komşu hücre ezilmesini bilerek üretip yakalar) her PR'da koşar; `CLAUDE.md` bu yolu zorunlu kılar.
 **Anahtar:** F2 düzenleme kipi, pano, komşu hücre
 
 ### PowerShell 5.1 Brotli'li sayfayı okuyamadı
@@ -491,4 +500,5 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Sonuç depodaki koda karşı kontrol edildi; iki yer çelişti.
 **Düzeltme:** Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı.
 **Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim "hiçbirinde yok" diyorsa bir örneği başka yoldan doğrula.
+**Koruma:** `araclar/guvenlik/tara.py` → `ps-brotli` kuralı (orta): `Accept-Encoding` satırında `br` olan .ps1 bulgu verir. `araclar/guvenlik/test_tara.py` ile denenir.
 **Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula
