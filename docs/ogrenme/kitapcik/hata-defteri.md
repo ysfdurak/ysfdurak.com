@@ -641,3 +641,23 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim "hiçbirinde yok" diyorsa bir örneği başka yoldan doğrula.
 **Koruma:** `araclar/guvenlik/tara.py` → `ps-brotli` kuralı (orta): `Accept-Encoding` satırında `br` olan .ps1 bulgu verir. `araclar/guvenlik/test_tara.py` ile denenir.
 **Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula
+
+### PR açarken "422 head invalid"
+**Nerede:** Claude'un çalışma alanı · `araclar/claude/pr.sh ac` (İngilizce Atölyesi, 8 Aralık 2026)
+**Ne oldu:** `pr.sh ac` HTTP 422 `head invalid` ile düştü.
+**Kök neden:** Dal yerelde commit'liydi ama GitHub'a gönderilmemişti; API var olmayan dal için PR açamaz.
+**Nasıl yakalandı:** PR açma komutunun çıktısı.
+**Düzeltme:** `pr.sh ac` PR'dan önce `git push -u origin <dal>` çalıştırır (güncel dalda işlem yapmaz).
+**Kural:** PR açan araç dalın uzakta olduğunu kendisi sağlar; adımı insana ya da hatırlamaya bırakmaz.
+**Koruma:** `araclar/claude/test_pr.sh`: yerel uzak depoyla `ac` çalıştırılır, dalın uzağa gittiği denetlenir.
+**Anahtar:** 422 head invalid, dal gönderilmemiş, pr.sh ac
+
+### Ajan senaryosunda gizli sekmedeki alan
+**Nerede:** İngilizce Atölyesi · `tests/yuk/senaryo.py` (8 Aralık 2026)
+**Ne oldu:** Gece ajanının ilk koşusunda YDS rolü başlarken 30 sn bekleyip düştü; yazma adımı da "#wrta görünmüyor" dedi. Sonraki adımlar `icerikYukle is not defined` verdi.
+**Kök neden:** Hedef seçimi Profil'in "Ayarlar" sekmesinde, gizli bir kartta; yazma ekranı varsayılan olarak "Rehber" sekmesiyle açılıyor, metin kutusu "Yaz" sekmesinde. Başarısız adımdan sonraki yeniden yüklemede de betik yüklenmeden işlev çağrıldı.
+**Nasıl yakalandı:** Senaryo yayından önce yerelde dört personayla koşturuldu; "adım tamamlanamadı" bilgileri okundu.
+**Düzeltme:** Senaryo kullanıcı gibi önce Ayarlar sekmesine basıyor, yazma ekranını `'y'` sekmesiyle açıyor, derin ekrandan önce `icerikYukle`'nin tanımlı olmasını bekliyor.
+**Kural:** Ajan senaryosu yayından önce yerelde bir kez koşturulur; "adım tamamlanamadı" bilgisi sıfır olmadan gece işine eklenmez. Sabit süre değil koşul beklenir.
+**Koruma:** Gece `statik-ajan` işi: senaryo kırılırsa "adım tamamlanamadı" sabah kontrolünde görünür. Otomatik engel yok, çünkü ekran değişikliği meşru olabilir; senaryo o PR'da güncellenir.
+**Anahtar:** ajan senaryosu, gizli sekme, select hidden, wait_for_function

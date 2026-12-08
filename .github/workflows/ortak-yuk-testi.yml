@@ -96,3 +96,49 @@ jobs:
             sonuc/*/*.txt
             sonuc/ajan/kanit/*.png
           retention-days: 30
+
+  # Statik (sunucusuz) projelerde yük testi yoktur ama "kullanıcı gibi deneyen ajan" aynı gece koşar:
+  # proje GitHub makinesinde yerel sunucudan açılır (canlı siteye ve ölçüme dokunmaz), senaryosu projenin
+  # tests/yuk/senaryo.py dosyasındadır. Yeni statik proje: aşağıdaki include listesine bir satır.
+  statik-ajan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ad: ingilizce
+            repo: ysfdurak/ingilizce-ogrenme-atolyesi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          path: proje
+      - name: Playwright
+        run: |
+          python3 -m pip install -q playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Ajan
+        run: |
+          mkdir -p sonuc
+          (cd proje && python3 -m http.server 19100 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:19100/ >/dev/null && break; sleep 1; done
+          set +e
+          python3 sablonlar/kurum-paketi/yuk/ajan.py --adres http://127.0.0.1:19100/ --senaryo proje/tests/yuk/senaryo.py \
+            --cikti sonuc/ajan --etiket "statik · ${{ matrix.ad }}" --personalar gezgin,form,telefon,baglanti --sure 900 | tee sonuc/ajan.txt
+          echo "${PIPESTATUS[0]}" > sonuc/ajan-kod.txt
+      - name: Özet
+        if: always()
+        run: |
+          { echo "### Ajan · ${{ matrix.ad }} (statik)"; grep -E '^(BULGU|ÖZET)' sonuc/ajan.txt || echo "ajan çıktısı yok"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -f sonuc/ajan-kod.txt ] && [ "$(cat sonuc/ajan-kod.txt)" != 0 ]; then echo "::warning::Ajan kritik/yüksek bulgu buldu (${{ matrix.ad }} · statik; sonuc/ajan.txt)"; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ajan-${{ matrix.ad }}
+          path: |
+            sonuc/ajan.txt
+            sonuc/ajan/rapor.json
+            sonuc/ajan/kanit/*.png
+          retention-days: 30

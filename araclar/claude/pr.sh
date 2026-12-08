@@ -4,6 +4,7 @@
 # Hata defteri:
 #   "gh pr create 403 veriyor"            → PR açma ve birleştirme REST API ile, açıklama dosyadan.
 #   "Sığ klonda unrelated histories"       → main'i dala almadan önce sığ klon derinleştirilir.
+#   "PR açarken 422 head invalid"          → dal henüz gönderilmemiş; ac önce dalı gönderir.
 #
 # Kullanım (depo klasörünün içinden):
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar
@@ -20,6 +21,7 @@ case $KOMUT in
     [[ -s $DOSYA ]] || { echo "Açıklama dosyası boş ya da yok: $DOSYA" >&2; exit 1; }
     DAL=$(git rev-parse --abbrev-ref HEAD)
     [[ $DAL != "$TABAN" ]] || { echo "Taban dalındasın ($TABAN); önce bir dal aç." >&2; exit 1; }
+    git push -q -u origin "$DAL"   # gönderilmemiş dalla API "422 head invalid" verir; güncel dalda işlem yapmaz
     gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" --jq '.number, .html_url'
     ;;
   guncelle)
