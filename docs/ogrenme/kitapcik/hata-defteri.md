@@ -481,7 +481,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Prova kurulumunda bildirim kanalı denenirken.
 **Düzeltme:** Nöbetçi kuruldu, telefon konuya abone oldu (deneme bildirimi geldi). `kurulum-prova.sh` bildirim adresi yoksa durup nöbetçi kurulumunu gösteriyor.
 **Kural:** Bir izleme ya da bildirim aracı yazıldığında "kuruldu ve deneme bildirimi telefona geldi" görülmeden iş bitmiş sayılmaz. Bildirime dayanan her yeni iş, kurulumda bildirim kanalını denetler.
-**Koruma:** `sunucu/kurulum-prova.sh` bildirim adresi denetimi. Otomatikleşmeyen kısım: nöbetçinin kendisi durursa bunu bildiremez (dışarıdan kalp atışı denetimi henüz yok; öneri olarak kullanıcıya iletildi, 8 Aralık).
+**Koruma:** `sunucu/kurulum-prova.sh` bildirim adresi denetimi. Nöbetçinin kendisi durursa: her ölçümde kalp atışı yazar (`sunucu/nobetci.sh` → `kalp`), `scripts/saglik-kontrolu.mjs` 10 dakikada bir `app.ysfdurak.com/nobetci`'yi okur, 30 dakikadan eskiyse "kesinti" issue'su açar; `scripts/kalp.test.mjs` ve `sunucu/test/nobetci-yedek.test.sh` her PR'da koşar.
 **Anahtar:** izleyeni izlemek, kurulmamış nöbetçi, deneme bildirimi, kalp atışı
 
 ### Telefon taklidinde taşma görünmüyordu
