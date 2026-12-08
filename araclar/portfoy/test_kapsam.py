@@ -53,3 +53,19 @@ class Kapsam(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Sayilar(unittest.TestCase):
+    def test_fark_ve_tutarli(self):
+        import sayilar
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'k'))
+        with open(os.path.join(d, 'k', 'm.json'), 'w') as f:
+            json.dump({'a': {'ders': 159}}, f)
+        idd = [{'ad': 'x', 'site': 'K: ([0-9.]+) ders', 'depo': 'k', 'kaynak': {'dosya': 'm.json', 'json': 'a.ders'}}]
+        fark, ok = sayilar.denetle(d, 'K: 158 ders', idd)
+        self.assertEqual(fark[0][1:3], (158, 159))
+        fark, ok = sayilar.denetle(d, 'K: 159 ders', idd)
+        self.assertEqual((fark, ok), ([], []))
+        fark, ok = sayilar.denetle(d, 'metin değişti', idd)
+        self.assertTrue(ok)

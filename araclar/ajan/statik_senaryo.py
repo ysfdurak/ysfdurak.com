@@ -18,7 +18,17 @@ def basla(sayfa, adres, rol):
 
 def ana(sayfa):
     sayfa.goto(ADRES[id(sayfa)])
-    sayfa.wait_for_selector("h1, header, main")
+    # Her uygulama h1/header/main kullanmaz (Kesit: yan menü + düğmeler); görünür bir başlık ya da menü yeter
+    sayfa.wait_for_selector("h1:visible, header:visible, main:visible, nav:visible, [role=main]:visible, aside:visible")
+
+
+def gez(sayfa):
+    """Menüdeki ilk birkaç ekranı açar: genel senaryo da yalnız açılış ekranına bakmasın (Aralık 2026)."""
+    ana(sayfa)
+    menu = sayfa.locator("nav button:visible, aside button:visible, nav a[href^='#']:visible, aside a[href^='#']:visible")
+    for i in range(1, min(menu.count(), 5)):
+        menu.nth(i).click()
+        sayfa.wait_for_timeout(800)
 
 
 def ornek(sayfa):
@@ -29,4 +39,4 @@ def ornek(sayfa):
         sayfa.wait_for_timeout(1200)
 
 
-ADIMLAR = {"ziyaretci": [("ana", ana), ("ornek", ornek)]}
+ADIMLAR = {"ziyaretci": [("ana", ana), ("ornek", ornek), ("gez", gez)]}

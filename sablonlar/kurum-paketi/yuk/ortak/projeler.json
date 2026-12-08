@@ -80,7 +80,8 @@
       "kap": "ariza-defteri",
       "port": 8080,
       "mem": "256m",
-      "env": {}
+      "env": {},
+      "senaryo": "tests/yuk/senaryo.py"
     },
     "nabiz-analiz": {
       "depo": "ysfdurak/nabiz-analiz",
@@ -116,7 +117,8 @@
       },
       "k6": {
         "senaryo": "tools/yuk-testi/senaryo.js"
-      }
+      },
+      "ajan_senaryo": "tests/yuk/senaryo.py"
     },
     "termin": {
       "depo": "ysfdurak/termin-olasiligi",
@@ -243,7 +245,8 @@
       },
       "k6": {
         "senaryo": "tools/yuk-testi/senaryo.js"
-      }
+      },
+      "ajan_senaryo": "tests/yuk/senaryo.py"
     }
   }
 }

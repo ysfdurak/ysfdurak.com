@@ -44,6 +44,11 @@ bulgu olur.
 | 16 | İstemci performans bütçesi | arayüzlü | `kapsam.py` → `istemci` |
 | 17 | Ölçüm kararı (ölçülür / söz / diğer) | tümü | `kapsam.py` → `olcum` |
 | 18 | Zamanlanmış iş gerçekten çalışıyor | zamanlanmış işi olan | `scripts/is-izleme.mjs` (her gün, `durdu` issue'su) |
+| 19 | Sitede/belgede yazan sayı içerikle aynı | sayı yazan her proje | `araclar/portfoy/sayilar.py` (haftalık); yeni sayı → `sayilar.json` |
+| 20 | Tanıtım videosu güncel (TR + EN) | sitede kartı olan | `araclar/portfoy/video.py` (aylık tur): 45 gün + 10 commit ya da 40 commit |
+| 21 | Aynı iş her projede aynı adla | arayüzlü | `araclar/portfoy/sozluk.py` (aylık tur); kanonu verilen kavram `ortak-sozluk` kuralına taşınır |
+| 22 | Durum tablosu: sürümler, İngilizce, kurum kiti, yük, gece + komşu, ajan, video | tümü | `araclar/portfoy/matris.py` → `docs/PORTFOY_DURUMU.md` (aylık tur) |
+| 23 | Gece testinde yük + ajan + komşu | vps, worker | `ortak-yuk-testi.yml` hedefleri; ajan girişi `senaryo` ya da `ajan_senaryo` |
 
 ## Kural: atlanan denetim bulgudur
 
@@ -75,3 +80,16 @@ Tarama ve incelemede her bulgu iki etiketten birini taşır:
   390 ve 1350 px'te menü etiketlerini listele, farkı yaz.
 - Ortak terimler `ortak-sozluk` kuralına girer; yeni bir ortak terim çıkınca kurala eklenir.
 - Ölçülen demo: gizlilik bağlantısı görünür yerde (madde 9).
+
+## Yeni proje: fikir aşamasında söylenecekler (kod yazılmadan)
+
+Kullanıcı yeni bir fikir anlattığında Claude ilk yanıtta, sorulmadan şunları kısa ve gerekçeli söyler:
+
+1. **Avantaj / dezavantaj:** kime ne kazandırır, nerede zorlanır (veri bulma, kullanıcıyı ikna, bakım yükü).
+2. **Sektör karşılığı:** piyasadaki benzer ürünler (ad ve ne yaptıkları), bizimkinin farkı; pazar/işveren gözünde değeri, portföyde neyi gösterir.
+3. **Mimari ve riskleri:** barındırma (statik / Worker / VPS / masaüstü), veri saklama ve büyüme öngörüsü. Örnekler: "büyüme bekliyorsak tarayıcı deposu (localStorage) yetmez", "çok kullanıcılı yazma varsa SQLite tek dosya kilidi darboğaz olur, PostgreSQL", "D1 tek veritabanı: vitrin trafiğinde sınır", "yapay zekâ çağrısı: maliyet ve kötüye kullanım sınırı", "kişisel veri: KVKK, aydınlatma". Seçilen mimarinin hangi büyüklükte kırılacağı yazılır.
+4. **İngilizce sürüm kararı** (hedef kitle, potansiyel, maliyet).
+5. **Kurum kiti, yük testi, ajan senaryosu, ölçüm, video:** bu tablodaki her satır yeni projeye baştan girer (`envanter.json` kaydı ilk PR'da).
+6. **Pilot kullanıcı:** kimle denenecek (kendi ekibi, bir tanıdık şirket, öğrenci), ne ölçülecek, geri bildirim nasıl toplanacak.
+7. **Tekrar ziyaret:** ziyaretçiyi geri getirecek ne var (ilerleme kaydı, günlük görev, haftalık yeni içerik, paylaşılabilir sonuç, e-posta/RSS, "kaldığın yerden devam"); yoksa öner.
+8. **Tutarlılık:** ortak görünüm ve ortak terimler (`sozluk.json`); yeni ortak terim çıkarsa oraya eklenir.

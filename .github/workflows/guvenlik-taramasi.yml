@@ -58,6 +58,9 @@ jobs:
           set +e
           python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md
           k=$?
+          # Sitede yazan sayılar içerikle aynı mı (Kesit ders/alıştırma sayıları vb.)
+          python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md; s=$?
+          [ "$s" != 0 ] && k=1
           { echo; cat kapsam.md; } >> rapor.md
           cat kapsam.md >> "$GITHUB_STEP_SUMMARY"
           # Kapsam eksiği issue'yu açık tutar (tarama temiz olsa bile).
