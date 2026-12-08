@@ -410,7 +410,7 @@
       "unite": "u3",
       "tur": "yaz",
       "soru": "Gece yedeği nasıl çalışıyor? Nerede, ne kadar saklanıyor, neden şifreli?",
-      "cevap": "Her gece 03:30'da tüm veritabanları sıkıştırılır, bütünlüğü kontrol edilir ve R2'ye gönderilir. Sunucuda 7 gün, R2'de 30 gün saklanır. R2'ye rclone crypt ile istemci tarafında şifreli gider; sunucudaki dosyaları yalnız root okur (umask 077). Döküm parola özetleri ve e-postalar içerdiği için R2 anahtarı sızsa bile okunamamalı. İki şifre parola yöneticisinde; onlarsız yedek açılmaz. Elle: sudo ysf-yedek.",
+      "cevap": "Her gece 03:30'da tüm PostgreSQL veritabanları ve SQLite kullanan uygulamaların (Pusula, Arıza, Nabız, Kalkan, Zimmet, Destek, Emanet) tutarlı kopyaları sıkıştırılır, bütünlüğü kontrol edilir ve R2'ye gönderilir. Sunucuda 7 gün, R2'de 30 gün saklanır. R2'ye rclone crypt ile istemci tarafında şifreli gider; sunucudaki dosyaları yalnız root okur (umask 077). Döküm parola özetleri ve e-postalar içerdiği için R2 anahtarı sızsa bile okunamamalı. İki şifre parola yöneticisinde; onlarsız yedek açılmaz. Elle: sudo ysf-yedek.",
       "anahtar": [
         "03:30",
         "7 gün",
@@ -426,7 +426,7 @@
       "kaynak": [
         {
           "dosya": "sunucu/README.md",
-          "alinti": "her gece 03:30'da tüm veritabanları sıkıştırılır"
+          "alinti": "her gece 03:30'da tüm PostgreSQL veritabanları ve SQLite kullanan uygulamaların"
         }
       ]
     },
