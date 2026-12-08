@@ -34,6 +34,8 @@ jobs:
         run: node tools/ogrenme-kontrol.mjs
       - name: Eski karar ifadeleri (hata defteri)
         run: python3 araclar/guvenlik/eski_karar.py .
+      - name: Güvenlik taraması (bu depo; orta ve üstü bulgu PR'ı durdurur)
+        run: python3 araclar/guvenlik/tara.py .
       - name: Hata defteri (her kaydın kuralı ve otomatik ya da gerekçeli koruması var)
         run: python3 tools/hata-defteri-kontrol.py
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)

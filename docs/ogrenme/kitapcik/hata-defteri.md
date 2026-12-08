@@ -426,6 +426,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/test/geri-yukleme-provasi.test.sh`: sahte `docker run` resmî imaj gibi kullanıcı adında veritabanı kurar, canlıda `admin` vardır; tablosuz veritabanı eksikliği ayrı durum. Kurulumdaki adres denetimi `sunucu/kurulum-prova.sh` içinde.
 **Anahtar:** POSTGRES_DB, imajın kendiliğinden kurduğu veritabanı, sahte test eksik taklit, bildirim kanalı yok
 
+### Ortak depo kendi PR'larında taranmıyordu
+**Nerede:** ysfdurak.com · `.github/workflows/site-kontrolu.yml` (8 Aralık 2026)
+**Ne oldu:** Geri yükleme provası testine `umask 077`'siz bir yedek dökümü girdi; güvenlik taraması bunu orta bulgu sayıyordu ama PR yeşildi. Pazartesi haftalık taramada kırmızı olacaktı.
+**Kök neden:** `tara.py` bütün portföy depolarını haftada bir tarıyor, ama taramanın kendi deposu PR anında taranmıyordu; yalnız eski karar denetimi çalışıyordu.
+**Nasıl yakalandı:** Claude'un yerel denetim listesinde `tara.py .` çıktısı, PR açıldıktan sonra okunurken.
+**Düzeltme:** Test `umask 077` ile çalışıyor; site kontrolüne `tara.py .` adımı eklendi.
+**Kural:** Haftalık tarananı PR anında da tara; bulgu çıkacaksa birleşmeden önce çıksın. Yerel denetim çıktısının her satırı PR açmadan önce okunur.
+**Koruma:** `.github/workflows/site-kontrolu.yml` → "Güvenlik taraması (bu depo)" adımı orta ve üstü bulguda PR'ı durdurur.
+**Anahtar:** kendi deposunu tarama, PR anında, haftalık kırmızı, umask 077
+
 ### Telefon taklidinde taşma görünmüyordu
 **Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (7 Aralık 2026, yazılırken)
 **Ne oldu:** 120 karakterlik kod bloğu 390 px ekrandan taşıyordu ama araç "taşma yok" dedi.

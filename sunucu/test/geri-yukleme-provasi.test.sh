@@ -3,6 +3,7 @@
 # kümesini (canlı ve prova) yönetir; betiğin geri yükleme ve karşılaştırma mantığı gerçek veritabanında çalışır.
 # Gereken: PostgreSQL sunucu programları (Ubuntu: /usr/lib/postgresql/<sürüm>/bin). Çalıştırma: bash sunucu/test/geri-yukleme-provasi.test.sh
 set -uo pipefail
+umask 077   # test dökümleri de yalnız sahibine açık (tara.py yedek kuralı)
 BURASI=$(cd "$(dirname "$0")" && pwd)
 BETIK=$BURASI/../geri-yukleme-provasi.sh
 PGBIN=$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)
