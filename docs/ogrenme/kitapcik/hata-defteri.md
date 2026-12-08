@@ -126,6 +126,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Bütçe Sapması deposunda `vba_araclari.py kontrol` modül değişip sürüm artmazsa düşer; `test_vba_araclari.py` betikteki gerçek `SurumOku`/`SurumSira` kodunu Windows'ta `cscript` ile sınar (CI kurulum-vbs işi).
 **Anahtar:** sürüm düşürme, downgrade, Kurulum.vbs, VBA modülü, güncelleme
 
+### Power Query yüklemesi betikle (COM) başlatılınca Excel dakikalarca takıldı
+**Nerede:** Bütçe Sapması · Power Pivot kurulum betiği `Model_Kur.ps1` (PR #23, Windows denemesi 8 Aralık 2026)
+**Ne oldu:** Betik veri modeli tablolarını `Connections.Add2` ile yükletirken Excel tablo başına dakikalarca bekledi; gizli Excel'de hiç bitmedi. Görünür Excel'de "Microsoft Excel başka bir uygulamanın OLE eylemini tamamlamasını bekliyor" iletisi çıktı. Aynı sorgu Excel menüsünden (Yükle › Veri Modeli) 45 sn'de 26.208 satır yükledi.
+**Kök neden:** İki katman. (1) Model tabloları ayrı bir ana sorguya başvuruyordu; her tablo ana sorgunun 22 bloğunu yeniden hesaplıyor, gizlilik denetimi de ara belleği bölüyordu. (2) Düzeltmeden sonra da kaldı: yükleme dışarıdan (COM çağrısı içinde) başlatılınca Excel, Power Query'nin ayrı işlemiyle konuşurken bekleme kipine giriyor; hafif tabloda da takıldı. Belgedeki "~5 dakika" hiç ölçülmemişti.
+**Nasıl yakalandı:** Gerçek bilgisayarda kurulum; sonra aynı sorguyu menüden ve betikle yükleyip süreleri karşılaştırarak.
+**Düzeltme:** Yol bırakıldı (PR kapatıldı); mevcut Python, Power Query şablonu ve makro paketi yeterli bulundu. Bulgular ve kısmi düzeltmeler PR dalında.
+**Kural:** Power Query yüklemesini betikle (COM, `Connections.Add2`, `Refresh`) başlatma; kurulum betiği yalnız yapıyı kursun, veriyi kullanıcı Excel'in kendi Veri › Tümünü Yenile'siyle yüklesin. Belgeye yazılan süre gerçek bilgisayarda ölçülmeden yazılmasın; CI'daki motor süresi Excel'deki süreyi göstermez.
+**Koruma:** Otomatikleşmiyor: Excel ve COM davranışı CI'da (Windows runner'da masaüstü Excel yok) çalıştırılamaz. Bunun yerine Bütçe deposunda `.ps1` dosyaları CI'da Windows PowerShell 5.1 ile ayrıştırılır ve kullanıcı betiklerinde UTF-8 BOM denetlenir (PR #23 dalı); kurulum betiği değişince Windows'ta süre ölçümü canlı kontrol listesine madde olarak yazılır.
+**Anahtar:** Power Pivot, Power Query, COM otomasyonu, OLE eylemi bekleniyor, Connections.Add2, Expression.Evaluate, Formula.Firewall
+
 ### Doğru öğrenilen dilbilgisi konusu bir daha sorulmuyordu
 **Nerede:** İngilizce Atölyesi · tekrar sistemi (8 Aralık 2026)
 **Ne oldu:** Kelimeler FSRS-6 ile, dilbilgisi, deyim ve diğer bölümler sabit aralıkla (10 dk, 1, 3, 7, 21 gün) tekrar ediliyordu. Dilbilgisinde yalnız yanlış yapılan soru kuyruğa giriyor, beş doğrudan sonra siliniyordu: üniteyi %100 bitiren öğrencinin konusu aylar sonra unutulsa da hiç geri gelmiyordu. Yeni kelime sayısı da bekleyen tekrara bakmıyordu.
