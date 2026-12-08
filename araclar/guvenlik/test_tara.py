@@ -115,3 +115,52 @@ class PortfoyAralikKurallari(unittest.TestCase):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
         yerel = re.sub(r"const VARSAYILAN_DB = .*", "const VARSAYILAN_DB = join(process.env.DATA_DIR || '/data', 'kalkan.db');", sablon)
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'tools/yedek.mjs': yerel})})
+
+
+class KararKurallari(unittest.TestCase):
+    """Aralık 2026 kararları kural oldu: SECURITY.md, tek Node sürümü, azaltılmış hareket, [hidden], saat dilimi,
+    gizlilik bağlantısı. Her kural önce bozuk örnekte bulgu vermeli, düzeltilmiş örnekte susmalı."""
+
+    def k(self, dosyalar):
+        return {k for k, _ in kurallar(dosyalar)}
+
+    def test_security_md(self):
+        self.assertIn('security-md', self.k({'README.md': 'x'}))
+        self.assertNotIn('security-md', self.k({'SECURITY.md': 'x'}))
+
+    def test_node_surumu(self):
+        akis = ".github/workflows/ci.yml"
+        self.assertIn('node-surumu', self.k({akis: "    with:\n      node-version: 22\n"}))
+        self.assertNotIn('node-surumu', self.k({akis: "    with:\n      node-version: 26\n"}))
+
+    def test_azaltilmis_hareket(self):
+        self.assertIn('azaltilmis-hareket', self.k({'a.css': '.x{animation: don 1s}'}))
+        self.assertNotIn('azaltilmis-hareket', self.k({'a.css': '.x{animation: don 1s}@media (prefers-reduced-motion: reduce){.x{animation:none}}'}))
+
+    def test_hidden_ezme(self):
+        d = {'a.css': '.kutu{display:flex}', 'index.html': '<div class="kutu" hidden></div>'}
+        self.assertIn('hidden-ezme', self.k(d))
+        d['a.css'] += '[hidden]{display:none!important}'
+        self.assertNotIn('hidden-ezme', self.k(d))
+        self.assertNotIn('hidden-ezme', self.k({'a.css': '.k{display:flex;overflow: hidden }'}))
+
+    def test_saat_dilimi_yalniz_sunucuda(self):
+        py = {'app/zaman.py': 'import datetime\nbugun = datetime.date.today()\n'}
+        self.assertIn('saat-dilimi', self.k({**py, 'Dockerfile': 'FROM python'}))
+        self.assertNotIn('saat-dilimi', self.k(py))  # masaüstü: yerel saat doğrudur
+        self.assertNotIn('saat-dilimi', self.k({**py, 'Dockerfile': 'FROM python', 'app/__init__.py': "os.environ['TZ']='<+03>-3'; time.tzset()\n"}))
+
+    def test_gizlilik_baglantisi(self):
+        d = {'index.html': '<script src="https://olcum.ysfdurak.com/o.js"></script>'}
+        self.assertIn('gizlilik-baglantisi', self.k(d))
+        d['index.html'] += '<a href="https://ysfdurak.com/tr/gizlilik/">Gizlilik</a>'
+        self.assertNotIn('gizlilik-baglantisi', self.k(d))
+
+    def test_suresi_dolan_istisna(self):
+        tara.ISTISNA['deneme-depo'] = [{'kural': 'lisans', 'neden': 'x', 'bitis': '2020-01-01'}]
+        try:
+            self.assertFalse(tara.istisna_mi('deneme-depo', 'lisans', '', bugun='2026-12-08'))
+            self.assertIn(('deneme-depo', 'lisans', '', '2020-01-01'), tara.SURESI_DOLAN)
+            self.assertTrue(tara.istisna_mi('deneme-depo', 'lisans', '', bugun='2019-12-31'))
+        finally:
+            del tara.ISTISNA['deneme-depo']

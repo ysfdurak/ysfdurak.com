@@ -1,0 +1,345 @@
+{
+  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}.",
+  "depolar": {
+    "ysfdurak.com": {
+      "tur": [
+        "statik",
+        "vps"
+      ],
+      "istemci": "ysfdurak.com",
+      "ajan": "ysfdurak.com",
+      "yuk": [
+        "olcum"
+      ],
+      "veri": true,
+      "yedek_adi": "postgres"
+    },
+    "ysfdurak.github.io": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kesit-merkez",
+      "ajan": "kesit-merkez"
+    },
+    "aday_atolyesi": {
+      "tur": [
+        "worker"
+      ],
+      "istemci": "aday",
+      "ajan": "depo",
+      "yuk": [
+        "depo:.github/workflows/yuk-testi.yml"
+      ]
+    },
+    "ivme-oneri-kaizen": {
+      "tur": [
+        "worker"
+      ],
+      "istemci": "ivme",
+      "ajan": "depo",
+      "yuk": [
+        "ivme"
+      ],
+      "muaf": {
+        "ajan": {
+          "gerekce": "İvme'nin tarayıcı senaryosu (tests/yuk/senaryo.py) henüz yok; k6 yükü var",
+          "bitis": "2027-01-31"
+        }
+      }
+    },
+    "pusula-is-takip": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "pusula",
+      "ajan": "depo:tests/ajan",
+      "yuk": [
+        "pusula"
+      ],
+      "veri": true,
+      "yedek_adi": "pusula"
+    },
+    "destek-merkezi": {
+      "tur": [
+        "vps",
+        "masaustu"
+      ],
+      "istemci": "destek",
+      "ajan": "depo",
+      "yuk": [
+        "destek"
+      ],
+      "veri": true,
+      "yedek_adi": "destek"
+    },
+    "diyalog-atolyesi": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "diyalog",
+      "ajan": "depo",
+      "yuk": [
+        "diyalog"
+      ],
+      "veri": false
+    },
+    "termin-olasiligi": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "termin",
+      "ajan": "depo",
+      "yuk": [
+        "termin"
+      ],
+      "veri": false
+    },
+    "nabiz": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "nabiz",
+      "ajan": "depo",
+      "yuk": [
+        "nabiz",
+        "nabiz-kurum"
+      ],
+      "veri": true,
+      "yedek_adi": "nabiz"
+    },
+    "zimmet": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "zimmet",
+      "ajan": "depo",
+      "yuk": [
+        "zimmet",
+        "zimmet-kurum"
+      ],
+      "veri": true,
+      "yedek_adi": "zimmet"
+    },
+    "kalkan": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "kalkan",
+      "ajan": "depo",
+      "yuk": [
+        "kalkan",
+        "kalkan-kurum"
+      ],
+      "veri": true,
+      "yedek_adi": "kalkan"
+    },
+    "emanet": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "emanet",
+      "ajan": "depo",
+      "yuk": [
+        "emanet",
+        "emanet-kurum"
+      ],
+      "veri": true,
+      "yedek_adi": "emanet"
+    },
+    "ariza-defteri": {
+      "tur": [
+        "vps"
+      ],
+      "istemci": "ariza",
+      "ajan": "depo",
+      "yuk": [
+        "ariza-defteri"
+      ],
+      "veri": true,
+      "yedek_adi": "ariza-defteri",
+      "muaf": {
+        "ajan": {
+          "gerekce": "Tarayıcı testleri var (tests/tarayici) ama ortak ajan senaryosu (tests/yuk/senaryo.py) pilot yayından (16 Aralık) sonra yazılacak",
+          "bitis": "2027-01-15"
+        }
+      }
+    },
+    "nabiz-analiz": {
+      "tur": [
+        "vps"
+      ],
+      "yuk": [
+        "nabiz-analiz"
+      ],
+      "veri": false,
+      "muaf": {
+        "istemci": {
+          "gerekce": "Arayüzü yok; yalnız iç ağda (http://nabiz-analiz:8000), Nabız üzerinden"
+        },
+        "ajan": {
+          "gerekce": "Arayüzü yok"
+        }
+      }
+    },
+    "kiyas": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kiyas",
+      "ajan": "kiyas"
+    },
+    "sorgu-haritasi": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "sorgu-haritasi",
+      "ajan": "sorgu-haritasi"
+    },
+    "sentetik-veri-atolyesi": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "sentetik",
+      "ajan": "sentetik"
+    },
+    "tesvik-laboratuvari": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "tesvik",
+      "ajan": "tesvik"
+    },
+    "measure-sieve": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "measure-sieve",
+      "ajan": "measure-sieve"
+    },
+    "sirdas": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "sirdas",
+      "ajan": "sirdas"
+    },
+    "durus-ergonomi": {
+      "tur": [
+        "statik",
+        "masaustu"
+      ],
+      "istemci": "durus",
+      "ajan": "durus"
+    },
+    "video-zaman-etudu": {
+      "tur": [
+        "statik",
+        "masaustu"
+      ],
+      "istemci": "zaman-etudu",
+      "ajan": "zaman-etudu"
+    },
+    "butce-sapmasi-rapor-otomasyonu": {
+      "tur": [
+        "statik",
+        "masaustu"
+      ],
+      "istemci": "butce",
+      "ajan": "butce"
+    },
+    "kivilcim-zihin-oyunlari": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kivilcim",
+      "ajan": "kivilcim"
+    },
+    "kesit-sql": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kesit-sql",
+      "ajan": "kesit-sql",
+      "muaf": {
+        "durum": {
+          "gerekce": "DURUM.md kaynak dalında (main yalnız yayın dosyalarını taşır); tools/durum-kontrol.mjs kaynakta CI'da"
+        }
+      }
+    },
+    "kesit-python": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kesit-python",
+      "ajan": "kesit-python",
+      "muaf": {
+        "durum": {
+          "gerekce": "DURUM.md kaynak dalında (main yalnız yayın dosyalarını taşır); tools/durum-kontrol.mjs kaynakta CI'da"
+        }
+      }
+    },
+    "kesit-powerbi": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kesit-powerbi",
+      "ajan": "kesit-powerbi",
+      "muaf": {
+        "durum": {
+          "gerekce": "DURUM.md kaynak dalında (main yalnız yayın dosyalarını taşır); tools/durum-kontrol.mjs kaynakta CI'da"
+        }
+      }
+    },
+    "kesit-istatistik": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kesit-istatistik",
+      "ajan": "kesit-istatistik"
+    },
+    "kesit-excel": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "kesit-excel",
+      "ajan": "kesit-excel"
+    },
+    "ingilizce-ogrenme-atolyesi": {
+      "tur": [
+        "statik"
+      ],
+      "istemci": "ingilizce",
+      "ajan": "depo",
+      "muaf": {
+        "klon": {
+          "gerekce": "Bu oturumun erişimi yok; proje kendi sohbetinde yürüyor (kullanıcı Aralık 2026 turunda kapsam dışı tuttu). Haftalık tarama herkese açık klonlar",
+          "bitis": "2027-01-15"
+        }
+      }
+    },
+    "ShiftFlow": {
+      "tur": [
+        "statik",
+        "masaustu"
+      ],
+      "istemci": "shiftflow",
+      "ajan": "shiftflow"
+    },
+    "unite-atolyesi": {
+      "tur": [
+        "gizli"
+      ],
+      "muaf": {
+        "istemci": {
+          "gerekce": "Kişisel claude.ai artifact'i; herkese açık adresi yok"
+        },
+        "ajan": {
+          "gerekce": "Kişisel artifact; görünüm denetimi artifact görüntüleyicisinde elle"
+        },
+        "guvenlik": {
+          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py"
+        }
+      }
+    }
+  }
+}
