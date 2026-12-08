@@ -1,10 +1,11 @@
 {
-  "_aciklama": "Projeler arası aynı iş, aynı ad. Her kavramın 'kanon' adı ve projelerde görülen diğer adları. kanon null ise karar bekliyor (aylık turda sorulur). araclar/portfoy/sozluk.py hangi projenin hangi adı kullandığını raporlar. Karar verilen kavram tara.py 'ortak-sozluk' kuralına taşınır ve bulgu olur.",
+  "_aciklama": "Projeler arası aynı iş, aynı ad. kanon: kullanılacak ad (ya da izinli adlar listesi); null ise karar bekliyor (aylık turda sorulur). adlar: projelerde görülen bütün adlar. Kanonu olan kavramda kanon dışı ad tara.py 'ortak-ad' kuralında bulgu olur. Ders içerikleri (ders/, govde/, c<n>.js, interview.js) sayılmaz: orada başka bir ürünün menü adı anlatılıyor olabilir.",
   "kavramlar": [
-    {"kavram": "Geri bildirim bağlantısı", "kanon": null, "adlar": ["Geri bildirim ver", "Sorun bildir", "Görüş bildir"]},
-    {"kavram": "Tabloyu dosyaya alma", "kanon": null, "adlar": ["Excel'e aktar", "Dışa aktar", "CSV indir", "Excel olarak indir"]},
-    {"kavram": "Yardım sayfası", "kanon": null, "adlar": ["Nasıl çalışır?", "Nasıl çalışır", "Yardım", "Kılavuz"]},
-    {"kavram": "Örnek veriyle başlama", "kanon": null, "adlar": ["Örnek veriyle dene", "Örnekle dene", "Örnek yükle", "Örnek veri yükle", "Demo verisi"]},
+    {"kavram": "Geri bildirim bağlantısı", "kanon": "Geri bildirim ver", "adlar": ["Geri bildirim ver", "Görüş bildir"], "karar": "Kullanıcı, 9 Aralık 2026"},
+    {"kavram": "İçerikteki hatayı bildirme (ders, soru)", "kanon": "Sorun bildir", "adlar": ["Sorun bildir", "Hata bildir"], "karar": "Geri bildirimden ayrı iş: belirli bir içerik için sorun kaydı açar"},
+    {"kavram": "Tabloyu dosyaya alma", "kanon": ["Excel'e aktar", "Excel'e aktar (CSV)", "CSV indir", "PDF indir", "Tümünü Excel'e aktar"], "adlar": ["Excel'e aktar", "Excel'e aktar (CSV)", "CSV indir", "PDF indir", "Tümünü Excel'e aktar", "Excel indir", "Excel olarak indir", "Tümü tek Excel"], "karar": "Kullanıcı, 9 Aralık 2026: düğme dosyanın gerçek türünü söyler. Gerçek .xlsx → Excel'e aktar; Excel'e hazır CSV (UTF-8 BOM + noktalı virgül) → Excel'e aktar (CSV); başka araç için ham veri → CSV indir; rapor → PDF indir. Birden çok biçim sunan menünün üst düğmesi 'Dışa aktar' olabilir, alt kalemler bu kurala uyar."},
+    {"kavram": "Yardım sayfası", "kanon": "Nasıl çalışır?", "adlar": ["Nasıl çalışır?", "Kılavuz"], "karar": "Kullanıcı, 9 Aralık 2026. Masaüstü uygulamanın işletim sistemi menüsündeki 'Yardım' platform alışkanlığıdır, sayılmaz; 'Nasıl çalışır' başlığı (soru işaretsiz) bölüm başlığıdır."},
+    {"kavram": "Örnek veriyle başlama", "kanon": "Örnek veriyle dene", "adlar": ["Örnek veriyle dene", "Örnekle dene", "Örnek veri yükle", "Demo verisi"], "karar": "Kullanıcı, 9 Aralık 2026"},
     {"kavram": "Her şeyi sıfırlama", "kanon": null, "adlar": ["Sıfırla", "Baştan başla"]},
     {"kavram": "Kaynak kod bağlantısı", "kanon": "Kaynak kod", "adlar": ["Kaynak kod", "Kaynak kodu", "Kaynak Kod"]}
   ]

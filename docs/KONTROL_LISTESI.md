@@ -46,7 +46,8 @@ bulgu olur.
 | 18 | Zamanlanmış iş gerçekten çalışıyor | zamanlanmış işi olan | `scripts/is-izleme.mjs` (her gün, `durdu` issue'su) |
 | 19 | Sitede/belgede yazan sayı içerikle aynı | sayı yazan her proje | `araclar/portfoy/sayilar.py` (haftalık); yeni sayı → `sayilar.json` |
 | 20 | Tanıtım videosu güncel (TR + EN) | sitede kartı olan | `araclar/portfoy/video.py` (aylık tur): 45 gün + 10 commit ya da 40 commit |
-| 21 | Aynı iş her projede aynı adla | arayüzlü | `araclar/portfoy/sozluk.py` (aylık tur); kanonu verilen kavram `ortak-sozluk` kuralına taşınır |
+| 21 | Aynı iş her projede aynı adla (Geri bildirim ver, Nasıl çalışır?, Örnek veriyle dene); dışa aktarma düğmesi dosya türünü söyler (Excel'e aktar / Excel'e aktar (CSV) / CSV indir / PDF indir) | arayüzlü | `tara.py` → `ortak-ad`, `disa-aktarma-adi` (haftalık); `sozluk.py` karar bekleyenleri aylık turda sorar |
+| 24 | Derleme artığı depoda yok (`__pycache__`, `.pyc`, `.DS_Store`) | tümü | `tara.py` → `derleme-artigi` |
 | 22 | Durum tablosu: sürümler, İngilizce, kurum kiti, yük, gece + komşu, ajan, video | tümü | `araclar/portfoy/matris.py` → `docs/PORTFOY_DURUMU.md` (aylık tur) |
 | 23 | Gece testinde yük + ajan + komşu | vps, worker | `ortak-yuk-testi.yml` hedefleri; ajan girişi `senaryo` ya da `ajan_senaryo` |
 

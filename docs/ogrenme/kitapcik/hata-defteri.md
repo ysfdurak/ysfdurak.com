@@ -813,6 +813,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `statik-ajan.yml` kapsam düşükse uyarı verir; ajan.py "kapsam" bulgusu (orta) üretir.
 **Anahtar:** statik ajan, genel senaryo, kapsam, Kesit
 
+### Python önbellek dosyası (__pycache__) depoya girdi
+**Nerede:** İvme, Arıza Defteri (bu tur), Diyalog (önceden) · `tests/yuk/__pycache__/*.pyc` (9 Aralık 2026)
+**Ne oldu:** Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi.
+**Kök neden:** Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı.
+**Nasıl yakalandı:** Commit sonrası dosya listesine bakarken.
+**Düzeltme:** Üç depoda dosya çıkarıldı ve `.gitignore`'a eklendi.
+**Kural:** Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur.
+**Koruma:** `araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.
+**Anahtar:** pycache, derleme artığı, gitignore, git add -A
+
+### Aynı iş projelerde farklı adlarla görünüyordu
+**Nerede:** Portföy geneli · dışa aktarma, yardım, geri bildirim düğmeleri (9 Aralık 2026)
+**Ne oldu:** Aynı iş "Excel'e aktar", "Dışa aktar", "Excel indir", "Tümü tek Excel" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya "Excel'e aktar" diyordu; Pusula JSON yedeğine "Kayıtları dışa aktar" diyordu; Duruş yardıma "Kılavuz" diyordu.
+**Kök neden:** Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi.
+**Nasıl yakalandı:** Kullanıcının "aynı şey farklı adlarla görünmesin" isteği üzerine `sozluk.py` raporu.
+**Düzeltme:** Kanon kararları (kullanıcı): Geri bildirim ver, Nasıl çalışır?, Örnek veriyle dene; düğme dosyanın türünü söyler (Excel'e aktar / Excel'e aktar (CSV) / CSV indir / PDF indir). 11 depoda etiketler ve İngilizce karşılıkları düzeltildi.
+**Kural:** Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.
+**Koruma:** `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz "Excel'e aktar"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.
+**Anahtar:** ortak ad, sözlük, dışa aktarma, Excel'e aktar, CSV, tutarlılık
+
 ### Statik HTML taraması sunucunun eklediği etiketleri görmedi
 **Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
 **Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi "yok" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.

@@ -8891,6 +8891,144 @@
     {
       "id": "kq-hata-defteri-82",
       "tur": "yaz",
+      "soru": "Python önbellek dosyası (__pycache__) depoya girdi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi. Kök neden: Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı. Düzeltme: Üç depoda dosya çıkarıldı ve `.gitignore`'a eklendi. Kural: Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur. Koruma: `araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.",
+      "ozet": {
+        "konu": "Python önbellek dosyası (__pycache__) depoya girdi",
+        "arka": "**Nerede:** İvme, Arıza Defteri (bu tur), Diyalog (önceden) · `tests/yuk/__pycache__/*.pyc` (9 Aralık 2026)\n\n**Ne oldu:** Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi.\n\n**Kök neden:** Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı.\n\n**Nasıl yakalandı:** Commit sonrası dosya listesine bakarken.\n\n**Düzeltme:** Üç depoda dosya çıkarıldı ve `.gitignore`'a eklendi.\n\n**Kural:** Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur.\n\n**Koruma:** `araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.",
+        "nerede": "İvme, Arıza Defteri (bu tur), Diyalog (önceden) · `tests/yuk/__pycache__/*.pyc` (9 Aralık 2026)",
+        "ne": "Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi. Kök neden: Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı. Kural: Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur.",
+        "olay": "Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi.",
+        "kok": "Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı.",
+        "yakalama": "Commit sonrası dosya listesine bakarken.",
+        "duzeltme": "Üç depoda dosya çıkarıldı ve `.gitignore`'a eklendi.",
+        "kural": "Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur.",
+        "koruma": "`araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "pycache",
+        "derleme artığı",
+        "gitignore",
+        "git add -A"
+      ],
+      "ipuclari": [
+        "İvme, Arıza Defteri (bu tur), Diyalog (önceden) · `tests/yuk/__pycache__/*.pyc` (9 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Ajan senaryosu yerelde çalıştırılınca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Python önbellek dosyası (__pycache__) depoya girdi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-82k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı. Ne yaparsın?",
+      "cevap": "Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur. Koruma: `araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "pycache",
+        "derleme artığı",
+        "gitignore",
+        "git add -A"
+      ],
+      "ipuclari": [
+        "İvme, Arıza Defteri (bu tur), Diyalog (önceden) · `tests/yuk/__pycache__/*.pyc` (9 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Ajan senaryosu yerelde çalıştırılınca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Python önbellek dosyası (__pycache__) depoya girdi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-83",
+      "tur": "yaz",
+      "soru": "Aynı iş projelerde farklı adlarla görünüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Aynı iş \"Excel'e aktar\", \"Dışa aktar\", \"Excel indir\", \"Tümü tek Excel\" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya \"Excel'e aktar\" diyordu; Pusula JSON yedeğine \"Kayıtları dışa aktar\" diyordu; Duruş yardıma \"Kılavuz\" diyordu. Kök neden: Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi. Düzeltme: Kanon kararları (kullanıcı): Geri bildirim ver, Nasıl çalışır?, Örnek veriyle dene; düğme dosyanın türünü söyler (Excel'e aktar / Excel'e aktar (CSV) / CSV indir / PDF indir). 11 depoda etiketler ve İngilizce karşılıkları düzeltildi. Kural: Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler. Koruma: `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz \"Excel'e aktar\"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.",
+      "ozet": {
+        "konu": "Aynı iş projelerde farklı adlarla görünüyordu",
+        "arka": "**Nerede:** Portföy geneli · dışa aktarma, yardım, geri bildirim düğmeleri (9 Aralık 2026)\n\n**Ne oldu:** Aynı iş \"Excel'e aktar\", \"Dışa aktar\", \"Excel indir\", \"Tümü tek Excel\" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya \"Excel'e aktar\" diyordu; Pusula JSON yedeğine \"Kayıtları dışa aktar\" diyordu; Duruş yardıma \"Kılavuz\" diyordu.\n\n**Kök neden:** Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi.\n\n**Nasıl yakalandı:** Kullanıcının \"aynı şey farklı adlarla görünmesin\" isteği üzerine `sozluk.py` raporu.\n\n**Düzeltme:** Kanon kararları (kullanıcı): Geri bildirim ver, Nasıl çalışır?, Örnek veriyle dene; düğme dosyanın türünü söyler (Excel'e aktar / Excel'e aktar (CSV) / CSV indir / PDF indir). 11 depoda etiketler ve İngilizce karşılıkları düzeltildi.\n\n**Kural:** Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.\n\n**Koruma:** `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz \"Excel'e aktar\"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.",
+        "nerede": "Portföy geneli · dışa aktarma, yardım, geri bildirim düğmeleri (9 Aralık 2026)",
+        "ne": "Aynı iş \"Excel'e aktar\", \"Dışa aktar\", \"Excel indir\", \"Tümü tek Excel\" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya \"Excel'e aktar\" diyordu; Pusula JSON yedeğine \"Kayıtları dışa aktar\" diyordu; Duruş yardıma \"Kılavuz\" diyordu. Kök neden: Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi. Kural: Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.",
+        "olay": "Aynı iş \"Excel'e aktar\", \"Dışa aktar\", \"Excel indir\", \"Tümü tek Excel\" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya \"Excel'e aktar\" diyordu; Pusula JSON yedeğine \"Kayıtları dışa aktar\" diyordu; Duruş yardıma \"Kılavuz\" diyordu.",
+        "kok": "Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi.",
+        "yakalama": "Kullanıcının \"aynı şey farklı adlarla görünmesin\" isteği üzerine `sozluk.py` raporu.",
+        "duzeltme": "Kanon kararları (kullanıcı): Geri bildirim ver, Nasıl çalışır?, Örnek veriyle dene; düğme dosyanın türünü söyler (Excel'e aktar / Excel'e aktar (CSV) / CSV indir / PDF indir). 11 depoda etiketler ve İngilizce karşılıkları düzeltildi.",
+        "kural": "Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.",
+        "koruma": "`tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz \"Excel'e aktar\"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ortak ad",
+        "sözlük",
+        "dışa aktarma",
+        "Excel'e aktar",
+        "CSV",
+        "tutarlılık"
+      ],
+      "ipuclari": [
+        "Portföy geneli · dışa aktarma, yardım, geri bildirim düğmeleri (9 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Aynı iş \"Excel'e aktar\", \"Dışa aktar\",…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Aynı iş projelerde farklı adlarla görünüyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-83k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi. Ne yaparsın?",
+      "cevap": "Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler. Koruma: `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz \"Excel'e aktar\"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ortak ad",
+        "sözlük",
+        "dışa aktarma",
+        "Excel'e aktar",
+        "CSV",
+        "tutarlılık"
+      ],
+      "ipuclari": [
+        "Portföy geneli · dışa aktarma, yardım, geri bildirim düğmeleri (9 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Aynı iş \"Excel'e aktar\", \"Dışa aktar\",…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Aynı iş projelerde farklı adlarla görünüyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-84",
+      "tur": "yaz",
       "soru": "Statik HTML taraması sunucunun eklediği etiketleri görmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti. Kök neden: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Düzeltme: Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi. Kural: \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
       "ozet": {
@@ -8930,7 +9068,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-82k",
+      "id": "kq-hata-defteri-84k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Ne yaparsın?",
       "cevap": "\"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
@@ -8954,7 +9092,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-83",
+      "id": "kq-hata-defteri-85",
       "tur": "yaz",
       "soru": "Arka planda ffmpeg hiç bitmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu. Kök neden: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Düzeltme: ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`. Kural: Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir. Koruma: İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
@@ -8996,7 +9134,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-83k",
+      "id": "kq-hata-defteri-85k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Ne yaparsın?",
       "cevap": "Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir. Koruma: İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
@@ -9021,7 +9159,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-84",
+      "id": "kq-hata-defteri-86",
       "tur": "yaz",
       "soru": "OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Tanıma \"bağlantını kontrol et\" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi. Kök neden: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Düzeltme: Çekirdek dosyası uygulamada seçilir (`ocrSimd()`, SIMD varsa simd-lstm, yoksa lstm) ve tam yolla verilir. Kural: Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene. Koruma: `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
@@ -9064,7 +9202,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-84k",
+      "id": "kq-hata-defteri-86k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Ne yaparsın?",
       "cevap": "Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene. Koruma: `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
@@ -9090,7 +9228,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-85",
+      "id": "kq-hata-defteri-87",
       "tur": "yaz",
       "soru": "Test sabit tıklama sayısıyla ilerliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı. Kök neden: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Düzeltme: Döngü koşul bekler: oturum bitene kadar (en çok 3 × soru sayısı) devam eder. Kural: Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü). Koruma: Testin kendisi; CI'da her PR'da çalışır.",
@@ -9131,7 +9269,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-85k",
+      "id": "kq-hata-defteri-87k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Ne yaparsın?",
       "cevap": "Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü). Koruma: Testin kendisi; CI'da her PR'da çalışır.",
@@ -9155,7 +9293,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-86",
+      "id": "kq-hata-defteri-88",
       "tur": "yaz",
       "soru": "Gizlilik sayfası eski barındırmayı anlatıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü \"Site GitHub Pages üzerindedir\" diyordu. Kök neden: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Düzeltme: Cloudflare ve gizlilik politikası bağlantısı yazıldı. Kural: Barındırma değişikliğinde gizlilik sayfası da listeye girer. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
@@ -9197,7 +9335,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-86k",
+      "id": "kq-hata-defteri-88k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Ne yaparsın?",
       "cevap": "Barındırma değişikliğinde gizlilik sayfası da listeye girer. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",

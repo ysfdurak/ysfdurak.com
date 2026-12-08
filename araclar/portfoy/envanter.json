@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar.",
+  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar. ingilizce.durum 'planli': karar verildi, yapılacak. site_karti: sitede kartı olmayan projenin kart kararı.",
   "depolar": {
     "ysfdurak.com": {
       "tur": [
@@ -152,8 +152,9 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)"
+        "durum": "planli",
+        "degerlendirme": "soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)",
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
       },
       "kurum": {
         "durum": "kismi",
@@ -199,12 +200,18 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: TPM evrensel; Arıza Defteri ve Nabız Analiz ile birlikte (pilottan sonra)"
+        "durum": "planli",
+        "degerlendirme": "TPM evrensel; Arıza Defteri ve Nabız Analiz ile birlikte (pilottan sonra)",
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
       },
       "kurum": {
         "durum": "kismi",
         "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+      },
+      "site_karti": {
+        "durum": "planli",
+        "tarih": "2026-12-17",
+        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "zimmet": {
@@ -224,12 +231,18 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: zimmet takibi evrensel (pilottan sonra, düşük efor)"
+        "durum": "planli",
+        "degerlendirme": "zimmet takibi evrensel (pilottan sonra, düşük efor)",
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
       },
       "kurum": {
         "durum": "kismi",
         "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+      },
+      "site_karti": {
+        "durum": "planli",
+        "tarih": "2026-12-17",
+        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "kalkan": {
@@ -249,12 +262,17 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Düşük öncelik: Fine-Kinney evrensel ama İSG mevzuat atıfları Türkiye'ye özgü"
+        "durum": "gerekmez",
+        "degerlendirme": "Kullanıcı kararı (9 Aralık 2026): Türk İSG mevzuatına bağlı, İngilizce yapılmayacak"
       },
       "kurum": {
         "durum": "kismi",
         "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+      },
+      "site_karti": {
+        "durum": "planli",
+        "tarih": "2026-12-17",
+        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "emanet": {
@@ -274,12 +292,18 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: kişiye bağımlılık riski evrensel; Usta çağrı modeli Türkçe metinle eğitildi (orta efor)"
+        "durum": "planli",
+        "degerlendirme": "kişiye bağımlılık riski evrensel; Usta çağrı modeli Türkçe metinle eğitildi (orta efor)",
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
       },
       "kurum": {
         "durum": "kismi",
         "eksik": "Docker, kurum kipi ve KURULUM.md var; Release kurulum kiti yok"
+      },
+      "site_karti": {
+        "durum": "planli",
+        "tarih": "2026-12-10",
+        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "ariza-defteri": {
@@ -304,12 +328,18 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: Nabız ile birlikte"
+        "durum": "planli",
+        "degerlendirme": "Nabız ile birlikte",
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
       },
       "kurum": {
         "durum": "kismi",
         "eksik": "Docker var; kurum kipi, KURULUM.md ve Release kiti yok"
+      },
+      "site_karti": {
+        "durum": "planli",
+        "tarih": "2026-12-17",
+        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "nabiz-analiz": {
@@ -333,12 +363,18 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: rapor metinleri, Nabız ile birlikte"
+        "durum": "planli",
+        "degerlendirme": "rapor metinleri, Nabız ile birlikte",
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
       },
       "kurum": {
         "durum": "kismi",
         "eksik": "Docker var; KURULUM.md ve Release kiti yok"
+      },
+      "site_karti": {
+        "durum": "planli",
+        "tarih": "2026-12-17",
+        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "kiyas": {
@@ -520,12 +556,16 @@
         "telefon (PWA)"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Olsa iyi: oyunların çoğu dilden bağımsız; kelime oyunları Türkçe kalır (düşük-orta efor)"
+        "durum": "gerekmez",
+        "degerlendirme": "Kullanıcı kararı (9 Aralık 2026): İngilizce sürüm yapılmayacak"
       },
       "kurum": {
         "durum": "yok",
         "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      },
+      "site_karti": {
+        "durum": "yok",
+        "not": "Kullanıcı kararı 9 Aralık 2026: sitede kart açılmayacak"
       }
     },
     "kesit-sql": {

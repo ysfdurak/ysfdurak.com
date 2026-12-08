@@ -13,6 +13,8 @@ import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UZANTI = ('.html', '.js', '.jsx', '.ts', '.tsx', '.astro', '.mjs')
+# Ders içerikleri ve çeviri sözlükleri sayılmaz (başka ürünün menüsü anlatılıyor olabilir)
+ICERIK = r'(^|/)(node_modules|vendor|dist|tests?|ders|govde|desktop)/|(^|/)c\d+\.js$|interview\.js$|kesit\.js$|\.min\.js$|i18n.*en|/en\.json$|(^|/)en/'
 
 
 def kullanim(depolar, kavramlar):
@@ -47,12 +49,14 @@ def main():
     sapma = 0
     for k in kavramlar:
         adlar = s[k['kavram']]
-        if len(adlar) <= 1:
+        kanon_ = k['kanon'] if isinstance(k['kanon'], list) else [k['kanon']] if k['kanon'] else []
+        if len(adlar) <= 1 and all(a in kanon_ for a in adlar):
             continue
-        durum = f"kanon: **{k['kanon']}**" if k['kanon'] else 'kanon: _karar bekliyor_'
+        kanon = k['kanon'] if isinstance(k['kanon'], list) else [k['kanon']] if k['kanon'] else []
+        durum = f"kanon: **{' / '.join(kanon)}**" if kanon else 'kanon: _karar bekliyor_'
         print(f"- **{k['kavram']}** ({durum})")
         for ad, depolar in sorted(adlar.items(), key=lambda x: -len(x[1])):
-            isaret = ' ⚠' if k['kanon'] and ad != k['kanon'] else ''
+            isaret = ' ⚠' if kanon and ad not in kanon else ''
             sapma += bool(isaret) * len(depolar)
             print(f"  - \"{ad}\"{isaret}: {', '.join(depolar)}")
     print(f"\nKanondan sapan kullanım: {sapma}")
