@@ -73,8 +73,12 @@ for p in $ACIK; do
   echo "::group::imaj $p"
   # Ağ (npm/pip) bir kez takılabilir: bir kez daha dene; yine olmazsa yalnız boştaki bir komşuysa onsuz devam et
   # klasor: Dockerfile alt klasördeyse (ör. ysfdurak.com/sunucu/olcum)
+  # dockerfile: Dockerfile kökte değilse (ör. İvme kurulum/Dockerfile), yol bağlama göre; build_args: --build-arg A=B
   ctx="$ISYERI/$p/$(q 'print(d[sys.argv[1]].get("klasor",""))' "$p")"
-  if ! docker build -q -t "yuk-$p" "$ctx" && ! { sleep 10; docker build -q -t "yuk-$p" "$ctx"; }; then
+  bargs=()
+  df=$(q 'print(d[sys.argv[1]].get("dockerfile",""))' "$p"); [ -n "$df" ] && bargs+=(-f "$ctx/$df")
+  while IFS= read -r a; do [ -n "$a" ] && bargs+=(--build-arg "$a"); done < <(q 'print("\n".join(f"{k}={v}" for k,v in d[sys.argv[1]].get("build_args",{}).items()))' "$p")
+  if ! docker build -q "${bargs[@]}" -t "yuk-$p" "$ctx" && ! { sleep 10; docker build -q "${bargs[@]}" -t "yuk-$p" "$ctx"; }; then
     echo "::endgroup::"
     if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p imajı kurulamadı"; exit 1; fi
     echo "::warning::komşu $p imajı kurulamadı, onsuz devam"; ACIK=$(echo " $ACIK " | sed "s/ $p / /; s/^ //; s/ $//"); continue

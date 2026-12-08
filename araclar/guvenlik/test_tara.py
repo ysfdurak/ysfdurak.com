@@ -7,6 +7,7 @@ temiz geçtiğini görür. "Kalan yok" diyen bir taramaya güvenmeden önce onu 
 Çalıştırma: python3 -m unittest araclar/guvenlik/test_tara.py
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -87,3 +88,30 @@ class DanismaIstisnasi(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PortfoyAralikKurallari(unittest.TestCase):
+    """Aralık 2026 portföy taraması: satır içi CSP, ortak sözlük, şablon kopyası sapması."""
+    SAYFA = '<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'{ek}"></head><body>' + 'x' * 200 + '</body></html>'
+
+    def test_unsafe_inline_yakalanir(self):
+        r = {k for k, _ in kurallar({'index.html': self.SAYFA.format(ek=" 'unsafe-inline'")})}
+        self.assertIn('csp-satir-ici', r)
+
+    def test_self_serbest(self):
+        r = {k for k, _ in kurallar({'index.html': self.SAYFA.format(ek='')})}
+        self.assertNotIn('csp-satir-ici', r)
+
+    def test_sozluk_kaynak_kodu(self):
+        self.assertIn('ortak-sozluk', {k for k, _ in kurallar({'web/app.js': "const t = 'Kaynak kodu';\n"})})
+        self.assertNotIn('ortak-sozluk', {k for k, _ in kurallar({'web/app.js': "const t = 'Kaynak kod';\n// Kaynak kodu okunur\n"})})
+
+    def test_kopya_sapma(self):
+        sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/csv.js'), encoding='utf-8').read()
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
+        self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
+
+    def test_kopya_proje_sabiti_serbest(self):
+        sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
+        yerel = re.sub(r"const VARSAYILAN_DB = .*", "const VARSAYILAN_DB = join(process.env.DATA_DIR || '/data', 'kalkan.db');", sablon)
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'tools/yedek.mjs': yerel})})

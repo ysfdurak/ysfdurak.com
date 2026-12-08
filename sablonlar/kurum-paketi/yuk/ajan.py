@@ -15,6 +15,14 @@ Personalar:
   baglanti     ekran adımı sırasında tüm fetch/xhr istekleri düşürülür: ekranda Türkçe bir uyarı var mı, ham metin mi?
   kotu_niyet   gezinti sırasında görülen yazma istekleri bozuk JSON ve 2 MB gövdeyle yeniden gönderilir (5xx olmamalı);
                başka siteden (Origin) gelen yazma isteğinin kabulü bilgi olarak raporlanır
+  erisim       her ekranda axe-core (ciddi/kritik ihlaller): etiketsiz düğme, görünen metinle uyuşmayan ad, karşıtlık…
+               AXE_JS ortam değişkeni axe.min.js yolunu verir (npm i axe-core); yoksa persona atlanır
+  dosya        ekranlardaki dosya seçicilere boş, bozuk, sıkıştırma bombası, Latin-5 kodlu ve 25 MB dosya verilir: sayfa
+               donmamalı, hata yakalanmalı, ekranda ham metin değil Türkçe bir ileti olmalı (varsayılan listede değil;
+               dosya işleyen projelerde --personalar ile açılır)
+
+Kapsam eşiği (Aralık 2026): bütün personalarda denenen ekran adımlarının %80'inden azına ulaşırsa "orta" bulgu yazılır. Eskiden
+tamamlanamayan adımlar yalnız bilgi sayılıyordu; senaryo eskiyince ajan her gece "0 bulgu" diyerek ekranı hiç görmüyordu.
 
 Kullanım:
   python yuk/ajan.py --adres http://127.0.0.1:19001/ --senaryo ../kalkan/tests/yuk/senaryo.py --cikti sonuc/ajan \
@@ -40,6 +48,7 @@ from pathlib import Path
 from playwright.sync_api import Error as PwError
 from playwright.sync_api import sync_playwright
 
+KAPSAM_ESIGI = 0.8
 HAM = re.compile(
     r"Failed to fetch|NetworkError|Load failed|Unexpected token|is not valid JSON|TypeError|ReferenceError|"
     r"Internal Server Error|Traceback \(most recent|\bundefined\b|\bNaN\b|\[object Object\]"
@@ -74,6 +83,9 @@ class Ajan:
         self.anahtarlar: set[str] = set()
         self.yazmalar: dict[str, dict] = {}  # "POST /api/x" -> istek örneği
         self.takilan: dict[str, str] = {}  # "rol/adım" -> ağ bozulmadan da tamamlanamayan adımın hatası
+        self.planlanan = 0  # bütün personalarda denenen ekran adımı (kapsam eşiği için)
+        self.tamamlanan = 0
+        self.atlanan: list[str] = []  # süre dolduğu için denenmeyen personalar
         self.bitis = time.time() + a.sure
         spec = importlib.util.spec_from_file_location("senaryo", a.senaryo)
         self.sen = importlib.util.module_from_spec(spec)
@@ -109,7 +121,7 @@ class Ajan:
         g = genislik or getattr(self.sen, "ROL_EKRAN", {}).get(rol, 1280)
         # Yazı büyütme (%125) satır içi stil ister; projelerin CSP'si (style-src 'self') bunu doğru olarak engeller.
         # CSP yalnız telefon personasında atlanır; form personasında açık kalır ki XSS gerçek kullanıcı gibi ölçülsün.
-        bag = tarayici.new_context(viewport={"width": g, "height": 800}, locale="tr-TR", timezone_id="Europe/Istanbul",
+        bag = tarayici.new_context(ignore_https_errors=self.a.adres.startswith("https://localhost"), viewport={"width": g, "height": 800}, locale="tr-TR", timezone_id="Europe/Istanbul",
                                    extra_http_headers=baslik, bypass_csp=bool(yazi))
         bag.set_default_timeout(30000)  # yük altında ekran geç gelebilir: koşul beklenir, süre değil
         sayfa = bag.new_page()
@@ -151,8 +163,10 @@ class Ajan:
         return (f"{type(e).__name__}: {bas}" + (f" · {bekle}" if bekle else ""))[:sinir]
 
     def adim(self, sayfa, ad, fn, rol=None):
+        self.planlanan += 1
         try:
             fn(sayfa)
+            self.tamamlanan += 1
             return True
         except Exception as e:  # adım tamamlanamadı: yük altında zaman aşımı olabilir, bulgu değil bilgi
             ozet = self.hata_ozeti(e)
@@ -314,6 +328,122 @@ class Ajan:
                 pass
         bag.close()
 
+    def dosya_ornekleri(self):
+        """Dosya işleyen ekranlar için uç örnekler (geçici klasörde üretilir)."""
+        import tempfile
+        import zipfile
+        k = Path(tempfile.mkdtemp(prefix="ajan-dosya-"))
+        (k / "bos.xlsx").write_bytes(b"")
+        (k / "bozuk.xlsx").write_bytes(b"PK\x03\x04" + os.urandom(4000))
+        with zipfile.ZipFile(k / "bomba.xlsx", "w", zipfile.ZIP_DEFLATED) as z:  # ~300 KB, açılınca ~300 MB
+            z.writestr("[Content_Types].xml", "<Types/>")
+            z.writestr("xl/worksheets/sheet1.xml", b"0" * 300_000_000)
+        (k / "latin5.csv").write_bytes("Ürün;Şube;Tutar\nİŞÇİ GÜVENLİĞİ;Çorlu;1.250,50\n".encode("iso-8859-9"))
+        with open(k / "buyuk.csv", "w", encoding="utf-8") as f:
+            f.write("tarih;bolum;tutar\n")
+            satir = "2026-12-01;Depo;123,45\n"
+            f.write(satir * (25_000_000 // len(satir)))
+        return k
+
+    TETIK = re.compile(r"dosya|içe aktar|yükle|seç|\baç\b|import|open|upload|browse", re.I)
+
+    def dosya_tetikleri(self, sayfa):
+        """Dosya seçiciyi açan öğeler. Gizli <input type=file> çoğunlukla bir düğmenin tıklamasıyla, o anda eklenen
+        dinleyiciyle okunur; gizli girdiye doğrudan dosya vermek hiçbir şeyi tetiklemez (Aralık 2026: Zaman Etüdü'nde
+        yanlış "ekranda değişiklik yok" bulgusu). Bu yüzden kullanıcı gibi düğmeye basılır ve açılan seçiciye dosya verilir."""
+        adaylar = sayfa.locator("button:visible, label:visible, [role=button]:visible, input[type=file]:visible").filter(has_text=self.TETIK)
+        gorunur = sayfa.locator("input[type=file]:visible")
+        return [("girdi", i) for i in range(min(gorunur.count(), 3))] + [("dugme", i) for i in range(min(adaylar.count(), 6))]
+
+    def dosya_ver(self, sayfa, tur, i, yol):
+        if tur == "girdi":
+            sayfa.locator("input[type=file]:visible").nth(i).set_input_files(str(yol), timeout=5000)
+            return "dosya girdisi"
+        el = sayfa.locator("button:visible, label:visible, [role=button]:visible, input[type=file]:visible").filter(has_text=self.TETIK).nth(i)
+        ad = (el.inner_text(timeout=2000) or "").strip().split("\n")[0][:30]
+        with sayfa.expect_file_chooser(timeout=2000) as fc:
+            el.click(timeout=3000)
+        fc.value.set_files(str(yol))
+        return ad
+
+    def dosya(self, tarayici):
+        ornekler = self.dosya_ornekleri()
+        ileti = re.compile(r"dosya|okunamad|desteklenm|bozuk|boş|büyük|geçersiz|açılamad|hata|sınır|tanınmad|bulunamad|görünmüyor", re.I)
+        for rol in self.sen.ROLLER:
+            if time.time() > self.bitis:
+                return
+            bag, sayfa = self.oturum(tarayici, rol)
+            denenen = 0
+            for ad, fn in self.adimlar(rol):
+                if not self.adim(sayfa, ad, fn):
+                    continue
+                for tur, i in self.dosya_tetikleri(sayfa):
+                    for yol in sorted(ornekler.iterdir()):
+                        if not self.adim(sayfa, ad, fn):
+                            break
+                        once = sayfa.locator("body").inner_text(timeout=5000)
+                        try:
+                            tetik = self.dosya_ver(sayfa, tur, i, yol)
+                        except PwError:
+                            break  # bu öğe dosya seçici açmıyor
+                        t0 = time.time()
+                        try:  # sayfa donduysa (sıkıştırma bombası, ana iş parçacığında dev dosya) bu çağrı yanıt vermez
+                            sayfa.wait_for_function("() => true", timeout=20000)
+                        except PwError:
+                            self.bulgu("yüksek", "dosya", f"{yol.name} seçilince sayfa 20 sn yanıt vermedi ({rol}/{ad} · {tetik})", sayfa,
+                                       beklenen="Boyut/oran sınırı ile reddedilmeli ya da işçide (worker) işlenmeli")
+                            break
+                        sayfa.wait_for_timeout(1500)
+                        sonra = sayfa.locator("body").inner_text(timeout=5000)
+                        self.ekran_denetle("dosya", sayfa, f"{rol}/{ad}/{tetik}/{yol.name}")
+                        denenen += 1
+                        if yol.name not in ("bos.xlsx", "bozuk.xlsx", "bomba.xlsx"):
+                            continue
+                        yeni = "\n".join(s for s in sonra.splitlines() if s.strip() and s not in once.splitlines())
+                        if not yeni:
+                            self.bulgu("düşük", "dosya", f"{yol.name} seçildi, ekranda hiçbir şey değişmedi ({rol}/{ad} · {tetik})", sayfa,
+                                       beklenen="Dosyanın okunamadığını söyleyen Türkçe ileti", gercek=f"{time.time() - t0:.1f} sn sonra değişiklik yok")
+                        elif not ileti.search(yeni):
+                            self.bilgi(f"dosya: {yol.name} sonrası yeni metin dosya iletisine benzemiyor ({rol}/{ad} · {tetik}): {yeni[:80]}")
+            if denenen:
+                self.gecti("dosya", f"{rol}: {denenen} uç dosya denendi")
+            else:
+                self.bilgi(f"dosya: {rol} rolünde dosya seçici açan öğe bulunamadı")
+            bag.close()
+
+    def erisim(self, tarayici):
+        yol = os.environ.get("AXE_JS", "")
+        if not yol or not os.path.isfile(yol):
+            self.bilgi("erisim: AXE_JS (axe.min.js yolu) verilmedi, denenmedi")
+            return
+        axe = Path(yol).read_text(encoding="utf-8")
+        gorulen = set()
+        for rol in self.sen.ROLLER:
+            if time.time() > self.bitis:
+                return
+            for genislik in (1280, 390):
+                bag, sayfa = self.oturum(tarayici, rol, genislik=genislik, yazi="100%")  # yazi: CSP atlanır (axe satır içi eklenir)
+                for ad, fn in self.adimlar(rol):
+                    if not self.adim(sayfa, ad, fn):
+                        continue
+                    try:
+                        sayfa.add_script_tag(content=axe)
+                        ihlal = sayfa.evaluate("""async () => (await axe.run(document, {resultTypes: ['violations']})).violations
+                            .filter(v => ['serious', 'critical'].includes(v.impact))
+                            .map(v => [v.id, v.help, v.nodes.length, v.nodes[0].html.slice(0, 120)])""")
+                    except PwError as e:
+                        self.bilgi(f"erisim: {rol}/{ad} denetlenemedi ({str(e)[:80]})")
+                        continue
+                    for kural, yardim, n, ornek in ihlal:
+                        if kural in gorulen:
+                            continue
+                        gorulen.add(kural)
+                        self.bulgu("orta", "erisim", f"Erişilebilirlik: {kural} ({rol}/{ad}, {genislik} px)", sayfa,
+                                   beklenen=yardim, gercek=f"{n} öğe; ilki: {ornek}")
+                bag.close()
+        if not gorulen:
+            self.gecti("erisim", "ciddi/kritik axe ihlali yok (1280 ve 390 px)")
+
     def kotu_niyet(self, tarayici):
         if not self.yazmalar:
             self.bilgi("kotu_niyet: gezintide yazma isteği görülmedi, denenmedi")
@@ -348,14 +478,25 @@ class Ajan:
             for ad in self.a.personalar.split(","):
                 if time.time() > self.bitis:
                     self.bilgi(f"süre doldu ({self.a.sure} sn): {ad} ve sonrası denenmedi")
+                    self.atlanan = self.a.personalar.split(",")[self.a.personalar.split(",").index(ad):]
                     break
                 try:
                     getattr(self, ad)(tarayici)
-                except Exception as e:  # bir persona çökse de diğerleri koşsun
+                except Exception as e:  # bir persona çökse de diğerleri koşsun; ama sessiz kalmaz (kapsam kaybı)
                     self.bilgi(f"{ad} personası yarıda kaldı: {type(e).__name__}: {str(e)[:150]}")
+                    self.bulgu("orta", "kapsam", f"{ad} personası yarıda kaldı", beklenen="Persona sonuna kadar koşmalı",
+                               gercek=f"{type(e).__name__}: {str(e)[:150]}")
             tarayici.close()
+        oran = self.tamamlanan / self.planlanan if self.planlanan else None
+        if oran is not None and oran < KAPSAM_ESIGI:
+            self.bulgu("orta", "kapsam", f"Ajan denenen ekran adımlarının yalnız %{oran * 100:.0f}'ine ulaşabildi ({self.tamamlanan}/{self.planlanan})",
+                       beklenen=f"En az %{KAPSAM_ESIGI * 100:.0f}: senaryo seçicileri güncel mi, deneme alanı sınırı mı, anahtar verildi mi?",
+                       gercek="; ".join(f"{k}: {v[:90]}" for k, v in list(self.takilan.items())[:3]))
+        if self.atlanan:
+            self.bulgu("düşük", "kapsam", f"Süre doldu, denenmeyen persona: {', '.join(self.atlanan)}",
+                       beklenen="--sure artırılmalı ya da persona listesi daraltılmalı")
         agir = sum(1 for b in self.bulgular if b["seviye"] in ("kritik", "yüksek"))
-        rapor = {"tarih": time.strftime("%Y-%m-%dT%H:%M:%S"), "adres": self.a.adres, "etiket": self.a.etiket, "senaryo": self.a.senaryo,
+        rapor = {"kapsam": {"planlanan": self.planlanan, "tamamlanan": self.tamamlanan, "atlanan": self.atlanan},"tarih": time.strftime("%Y-%m-%dT%H:%M:%S"), "adres": self.a.adres, "etiket": self.a.etiket, "senaryo": self.a.senaryo,
                  "bulgu": len(self.bulgular), "agir": agir, "gecen": len(self.gecenler),
                  "bulgular": self.bulgular, "gecenler": self.gecenler, "bilgiler": self.bilgiler}
         (self.cikti / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
