@@ -34,6 +34,15 @@
       "ifade": "%93\\s*/\\s*%80",
       "yeni": "ölçülen model başarısı (HAKIMIYET.md tablosu)",
       "tarih": "2026-12-04"
+    },
+    {
+      "depolar": [
+        "ingilizce-ogrenme-atolyesi",
+        "ysfdurak.com"
+      ],
+      "ifade": "10 (dakika|dk|minutes)[^.\\n]{0,25}1, 3, 7",
+      "yeni": "tek FSRS-6 tekrar motoru: aralık cevaplara göre kişiye özel (8.12.2026)",
+      "tarih": "2026-12-08"
     }
   ]
 }

@@ -136,6 +136,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Otomatikleşmiyor: Excel ve COM davranışı CI'da (Windows runner'da masaüstü Excel yok) çalıştırılamaz. Bunun yerine Bütçe deposunda `.ps1` dosyaları CI'da Windows PowerShell 5.1 ile ayrıştırılır ve kullanıcı betiklerinde UTF-8 BOM denetlenir (PR #23 dalı); kurulum betiği değişince Windows'ta süre ölçümü canlı kontrol listesine madde olarak yazılır.
 **Anahtar:** Power Pivot, Power Query, COM otomasyonu, OLE eylemi bekleniyor, Connections.Add2, Expression.Evaluate, Formula.Firewall
 
+### Doğru öğrenilen dilbilgisi konusu bir daha sorulmuyordu
+**Nerede:** İngilizce Atölyesi · tekrar sistemi (8 Aralık 2026)
+**Ne oldu:** Kelimeler FSRS-6 ile, dilbilgisi, deyim ve diğer bölümler sabit aralıkla (10 dk, 1, 3, 7, 21 gün) tekrar ediliyordu. Dilbilgisinde yalnız yanlış yapılan soru kuyruğa giriyor, beş doğrudan sonra siliniyordu: üniteyi %100 bitiren öğrencinin konusu aylar sonra unutulsa da hiç geri gelmiyordu. Yeni kelime sayısı da bekleyen tekrara bakmıyordu.
+**Kök neden:** Her bölüm kendi tekrar kuyruğuyla eklendi; "öğrenilen her şey unutulur" varsayımı yalnız kelimeye uygulandı.
+**Nasıl yakalandı:** Öğrenme deneyimi incelemesi (kodda tekrar kurallarının tablosu çıkarıldı).
+**Düzeltme:** Bütün türler tek FSRS kartı; dilbilgisinde birim konu (her tekrarda ünitenin başka sorusu); not soru türü ve süreden; tekrar borcu büyükken yeni kelime azalır.
+**Kural:** Öğrenme uygulamasında yeni bir alıştırma bölümü eklenince "doğru bilineni ne zaman tekrar soruyoruz?" sorusu cevaplanır; tekrar motoru tektir, bölüm kendi kuyruğunu kurmaz.
+**Koruma:** `ingilizce-ogrenme-atolyesi/tests/tekrar_motoru_test.py` (göç, karışık oturum, ders içi sınama, deneme yanlışı) ve `ingilizce-ogrenme-atolyesi/tools/fsrs-kontrol.mjs` her PR'da koşar.
+**Anahtar:** aralıklı tekrar, FSRS, sabit aralık, konu kartı, tekrar borcu
+
 ## Güvenlik ve gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
@@ -355,13 +365,15 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.
 **Anahtar:** kodda ara, doğrulanacak, uydurma yok
 
-### Yeni ürün kararı bütün belgelere yayılmadı
+### Yeni ürün kararı bütün belgelere yayılmadı (tekrar)
 **Nerede:** İvme · tek paket kararı
 **Ne oldu:** "İki sürüm" kararı "tek paket, MCP varsayılan kapalı" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti.
 **Kök neden:** Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu.
+**Tekrar (8 Aralık 2026):** İngilizce Atölyesi kelime tekrarını sabit kutulardan FSRS-6'ya geçirdi (30 Kasım) ama ders sonu ekranı, Tekrar ekranı, kelime gücü açıklaması, İngilizce tur ve README "10 dakika, 1, 3, 7, 21 gün" demeye devam etti. Kullanıcı gözüyle inceleme buldu; ifade `eski-kararlar.json`'a eklendi.
+**İkinci tekrar (8 Aralık 2026, aynı gün):** Kural yalnız uygulama deposunu tarıyordu; site proje metni (`projects.ts` iki madde ve bir ekran açıklaması) ve tanıtım videosu eski aralıkları anlatmaya devam etti. Tanıtım videosu yenilenirken görüldü.
 **Kural:** Ürün kararı değiştiğinde bir "nerelerde anlatılıyor" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir.
-**Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.
-**Anahtar:** karar kopyaları, site projects.ts, liste çıkar
+**Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar. İkinci tekrardan sonra güçlendirildi: ysfdurak.com'da her karar, `depolar` listesinde site olmasa da `src/data/projects.ts`'de aranır (`test_eski_karar.py`, CI'da). Tanıtım videosu metni `projects.ts`'den üretildiği için o da kapsanır; eski video yeniden üretilmeden kalabilir, bu yüzden kural listesine "tanıtım videosunu yeniden üret" maddesi eklendi.
+**Anahtar:** karar kopyaları, site projects.ts, liste çıkar, tanıtım videosu
 
 ### Ortak kitapçıklar yüzeysel kaldı
 **Nerede:** Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)
@@ -554,6 +566,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` (görünür öğe tıklanınca değişiklik yok bulgusu) ve Diyalog `tests/yuk/senaryo.py` ":visible" seçicisi CI'da.
 **Anahtar:** hidden özniteliği, display ezmesi, özgüllük
 
+### Gizlenen bildirim telefonda alt menünün üstünde kalıyordu
+**Nerede:** İngilizce Atölyesi · `index.html` bildirim (`.gmt`) stili (8 Aralık 2026)
+**Ne oldu:** "Dersler yükleniyor…" bildirimi kaybolduktan sonra da telefonda alt menünün üstünde görünüyordu; menü yazılarının bir kısmını örtüyordu.
+**Kök neden:** Gizli durum `translate(-50%,160%)` ile aşağı kaydırılıyordu; telefonda bildirim alt menünün 86 px üstüne konduğu için %160'lık kayma onu ekrandan çıkarmaya yetmedi. Kaydırma bildirimin kendi yüksekliğine göre, konum ise ekranın altına göre hesaplanıyordu.
+**Nasıl yakalandı:** Kullanıcı gözüyle incelemede 390 px ekran görüntüleri. Önceki kontrol `offsetParent` ile görünürlük arıyordu; sabit konumlu öğede `offsetParent` boş olduğu için "görünmüyor" sandı.
+**Düzeltme:** Gizli bildirime `visibility:hidden` ve `pointer-events:none` (geçiş bitince).
+**Kural:** Kaydırarak gizlenen öğe ayrıca `visibility:hidden` olur; görünürlük `getBoundingClientRect` ve `getComputedStyle` ile ölçülür, `offsetParent` sabit konumlu öğede kullanılmaz.
+**Koruma:** `ingilizce-ogrenme-atolyesi/tests/akis_test.py` 390 px'te bildirim kuyruğu boşalınca bildirimin görünmediğini denetler.
+**Anahtar:** toast, translate, alt menü, offsetParent, position fixed
+
 ## Claude'un çalışma ortamı
 
 ### Sığ klonda "unrelated histories"
@@ -680,3 +702,23 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Ajan kullanıcının yolunu izler: dosya düğmeyle seçilir, gizli girdiye doğrudan yazılmaz.
 **Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` dosya_tetikleri; `.github/workflows/statik-ajan.yml` dosya personasıyla koşar.
 **Anahtar:** dosya seçici, gizli girdi, yanlış alarm
+
+### PR açarken "422 head invalid"
+**Nerede:** Claude'un çalışma alanı · `araclar/claude/pr.sh ac` (İngilizce Atölyesi, 8 Aralık 2026)
+**Ne oldu:** `pr.sh ac` HTTP 422 `head invalid` ile düştü.
+**Kök neden:** Dal yerelde commit'liydi ama GitHub'a gönderilmemişti; API var olmayan dal için PR açamaz.
+**Nasıl yakalandı:** PR açma komutunun çıktısı.
+**Düzeltme:** `pr.sh ac` PR'dan önce `git push -u origin <dal>` çalıştırır (güncel dalda işlem yapmaz).
+**Kural:** PR açan araç dalın uzakta olduğunu kendisi sağlar; adımı insana ya da hatırlamaya bırakmaz.
+**Koruma:** `araclar/claude/test_pr.sh`: yerel uzak depoyla `ac` çalıştırılır, dalın uzağa gittiği denetlenir.
+**Anahtar:** 422 head invalid, dal gönderilmemiş, pr.sh ac
+
+### Ajan senaryosunda gizli sekmedeki alan
+**Nerede:** İngilizce Atölyesi · `tests/yuk/senaryo.py` (8 Aralık 2026)
+**Ne oldu:** Gece ajanının ilk koşusunda YDS rolü başlarken 30 sn bekleyip düştü; yazma adımı da "#wrta görünmüyor" dedi. Sonraki adımlar `icerikYukle is not defined` verdi.
+**Kök neden:** Hedef seçimi Profil'in "Ayarlar" sekmesinde, gizli bir kartta; yazma ekranı varsayılan olarak "Rehber" sekmesiyle açılıyor, metin kutusu "Yaz" sekmesinde. Başarısız adımdan sonraki yeniden yüklemede de betik yüklenmeden işlev çağrıldı.
+**Nasıl yakalandı:** Senaryo yayından önce yerelde dört personayla koşturuldu; "adım tamamlanamadı" bilgileri okundu.
+**Düzeltme:** Senaryo kullanıcı gibi önce Ayarlar sekmesine basıyor, yazma ekranını `'y'` sekmesiyle açıyor, derin ekrandan önce `icerikYukle`'nin tanımlı olmasını bekliyor.
+**Kural:** Ajan senaryosu yayından önce yerelde bir kez koşturulur; "adım tamamlanamadı" bilgisi sıfır olmadan gece işine eklenmez. Sabit süre değil koşul beklenir.
+**Koruma:** Gece `statik-ajan` işi: senaryo kırılırsa "adım tamamlanamadı" sabah kontrolünde görünür. Otomatik engel yok, çünkü ekran değişikliği meşru olabilir; senaryo o PR'da güncellenir.
+**Anahtar:** ajan senaryosu, gizli sekme, select hidden, wait_for_function
