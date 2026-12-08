@@ -762,3 +762,43 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** "Sayfada X yok" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.
 **Koruma:** Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → "Claude'un çalışma ortamı" maddesiyle aynı ilke: "yok" demek için çalışan sayfaya bak.
 **Anahtar:** statik tarama, sunucu tarafı etiket, yanlış pozitif
+
+### Arka planda ffmpeg hiç bitmedi
+**Nerede:** Claude'un çalışma alanı · İngilizce Atölyesi `tools/dogal-ses.py` (8 Aralık 2026)
+**Ne oldu:** Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu.
+**Kök neden:** ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi.
+**Nasıl yakalandı:** Dosya sayısının dakikalarca artmadığı görüldü.
+**Düzeltme:** ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`.
+**Kural:** Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir.
+**Koruma:** İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt "ffmpeg, arka plan" aramasıyla bulunur.
+**Anahtar:** ffmpeg, -nostdin, arka plan, takıldı
+
+### OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi
+**Nerede:** İngilizce Atölyesi · Kamerayla kelime (tesseract.js 7, 8 Aralık 2026)
+**Ne oldu:** Tanıma "bağlantını kontrol et" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi.
+**Kök neden:** Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı "relaxed SIMD" destekliyorsa üçüncü dosyayı seçiyordu.
+**Nasıl yakalandı:** Yayından önce Chrome'da gerçek bir görüntüyle tanıma denendi.
+**Düzeltme:** Çekirdek dosyası uygulamada seçilir (`ocrSimd()`, SIMD varsa simd-lstm, yoksa lstm) ve tam yolla verilir.
+**Kural:** Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene.
+**Koruma:** `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı ("reluctant", "hypothesis").
+**Anahtar:** tesseract.js, wasm, relaxed simd, vendor, kısmi dağıtım
+
+### Test sabit tıklama sayısıyla ilerliyordu
+**Nerede:** İngilizce Atölyesi · `tests/tekrar_motoru_test.py` (8 Aralık 2026)
+**Ne oldu:** Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı.
+**Kök neden:** Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu.
+**Nasıl yakalandı:** Yeni özellik sonrası test kırmızı oldu; değişiklik geri alınınca da aynı aralıklı hata görüldü.
+**Düzeltme:** Döngü koşul bekler: oturum bitene kadar (en çok 3 × soru sayısı) devam eder.
+**Kural:** Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü).
+**Koruma:** Testin kendisi; CI'da her PR'da çalışır.
+**Anahtar:** aralıklı test, flaky, koşul bekle
+
+### Gizlilik sayfası eski barındırmayı anlatıyordu
+**Nerede:** İngilizce Atölyesi · `hakkinda.html` (8 Aralık 2026)
+**Ne oldu:** Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü "Site GitHub Pages üzerindedir" diyordu.
+**Kök neden:** Barındırma kararı değişince "nerelerde anlatılıyor" listesine gizlilik sayfası girmemişti.
+**Nasıl yakalandı:** Yeni gizlilik maddeleri (mikrofon, kamera) eklenirken okundu.
+**Düzeltme:** Cloudflare ve gizlilik politikası bağlantısı yazıldı.
+**Kural:** Barındırma değişikliğinde gizlilik sayfası da listeye girer.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json`: "GitHub Pages üzerindedir" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.
+**Anahtar:** gizlilik, barındırma, GitHub Pages, Cloudflare
