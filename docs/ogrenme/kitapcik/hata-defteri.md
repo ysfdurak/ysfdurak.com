@@ -742,3 +742,23 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Ajan senaryosu yayından önce yerelde bir kez koşturulur; "adım tamamlanamadı" bilgisi sıfır olmadan gece işine eklenmez. Sabit süre değil koşul beklenir.
 **Koruma:** Gece `statik-ajan` işi: senaryo kırılırsa "adım tamamlanamadı" sabah kontrolünde görünür. Otomatik engel yok, çünkü ekran değişikliği meşru olabilir; senaryo o PR'da güncellenir.
 **Anahtar:** ajan senaryosu, gizli sekme, select hidden, wait_for_function
+
+### Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)
+**Nerede:** Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)
+**Ne oldu:** Aday'da ajan "0 bulgu" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir "bilgi" satırıydı.
+**Kök neden:** Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama "önkoşulu yok, atla" yolu ayrı bir dalda kalmıştı.
+**Nasıl yakalandı:** Aday ajan çıktısındaki bilgi satırları elle okunurken.
+**Düzeltme:** İstenen persona önkoşulu yüzünden koşmazsa "orta" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok).
+**Kural:** İstenen her denetim ya koşar ya bulgu üretir; "atlandı" bilgi satırı temiz sonucun içinde kaybolur.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.
+**Anahtar:** atlanan persona, önkoşul, temiz rapor yanılgısı
+
+### Statik HTML taraması sunucunun eklediği etiketleri görmedi
+**Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
+**Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi "yok" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.
+**Kök neden:** Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı.
+**Nasıl yakalandı:** Karar uygulanırken her projenin sunucu kodu açılınca.
+**Düzeltme:** Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.
+**Kural:** "Sayfada X yok" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.
+**Koruma:** Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → "Claude'un çalışma ortamı" maddesiyle aynı ilke: "yok" demek için çalışan sayfaya bak.
+**Anahtar:** statik tarama, sunucu tarafı etiket, yanlış pozitif

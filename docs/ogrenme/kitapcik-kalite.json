@@ -8418,6 +8418,136 @@
           "alinti": "### Ajan senaryosunda gizli sekmedeki alan"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-75",
+      "tur": "yaz",
+      "soru": "Ajan istenen personayı atlayıp temiz rapor verdi (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı. Kök neden: Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı. Düzeltme: İstenen persona önkoşulu yüzünden koşmazsa \"orta\" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok). Kural: İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur. Koruma: `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+      "ozet": {
+        "konu": "Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)",
+        "arka": "**Nerede:** Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)\n\n**Ne oldu:** Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı.\n\n**Kök neden:** Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı.\n\n**Nasıl yakalandı:** Aday ajan çıktısındaki bilgi satırları elle okunurken.\n\n**Düzeltme:** İstenen persona önkoşulu yüzünden koşmazsa \"orta\" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok).\n\n**Kural:** İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur.\n\n**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+        "nerede": "Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)",
+        "ne": "Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı. Kök neden: Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı. Kural: İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur.",
+        "olay": "Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı.",
+        "kok": "Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı.",
+        "yakalama": "Aday ajan çıktısındaki bilgi satırları elle okunurken.",
+        "duzeltme": "İstenen persona önkoşulu yüzünden koşmazsa \"orta\" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok).",
+        "kural": "İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur.",
+        "koruma": "`sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "atlanan persona",
+        "önkoşul",
+        "temiz rapor yanılgısı"
+      ],
+      "ipuclari": [
+        "Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Aday'da ajan \"0 bulgu\" dedi;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-75k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı. Ne yaparsın?",
+      "cevap": "İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur. Koruma: `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "atlanan persona",
+        "önkoşul",
+        "temiz rapor yanılgısı"
+      ],
+      "ipuclari": [
+        "Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Aday'da ajan \"0 bulgu\" dedi;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-76",
+      "tur": "yaz",
+      "soru": "Statik HTML taraması sunucunun eklediği etiketleri görmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti. Kök neden: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Düzeltme: Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi. Kural: \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+      "ozet": {
+        "konu": "Statik HTML taraması sunucunun eklediği etiketleri görmedi",
+        "arka": "**Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)\n\n**Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.\n\n**Kök neden:** Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı.\n\n**Nasıl yakalandı:** Karar uygulanırken her projenin sunucu kodu açılınca.\n\n**Düzeltme:** Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.\n\n**Kural:** \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.\n\n**Koruma:** Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+        "nerede": "Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)",
+        "ne": "Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti. Kök neden: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Kural: \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.",
+        "olay": "Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.",
+        "kok": "Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı.",
+        "yakalama": "Karar uygulanırken her projenin sunucu kodu açılınca.",
+        "duzeltme": "Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.",
+        "kural": "\"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.",
+        "koruma": "Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "statik tarama",
+        "sunucu tarafı etiket",
+        "yanlış pozitif"
+      ],
+      "ipuclari": [
+        "Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tarama Destek, Pusula ve Aday'da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Statik HTML taraması sunucunun eklediği etiketleri görmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-76k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Ne yaparsın?",
+      "cevap": "\"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "statik tarama",
+        "sunucu tarafı etiket",
+        "yanlış pozitif"
+      ],
+      "ipuclari": [
+        "Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tarama Destek, Pusula ve Aday'da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Statik HTML taraması sunucunun eklediği etiketleri görmedi"
+        }
+      ]
     }
   ]
 }

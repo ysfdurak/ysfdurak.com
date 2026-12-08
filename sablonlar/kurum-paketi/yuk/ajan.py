@@ -414,7 +414,9 @@ class Ajan:
     def erisim(self, tarayici):
         yol = os.environ.get("AXE_JS", "")
         if not yol or not os.path.isfile(yol):
-            self.bilgi("erisim: AXE_JS (axe.min.js yolu) verilmedi, denenmedi")
+            # İstenen persona koşmadıysa temiz rapor yanıltır (hata defteri: "Ajan bir personası çökünce kapsam sessizce düştü")
+            self.bulgu("orta", "kapsam", "erisim personası denenmedi: AXE_JS (axe.min.js yolu) yok",
+                       beklenen="npm i axe-core; AXE_JS=<yol>/node_modules/axe-core/axe.min.js", gercek=yol or "boş")
             return
         axe = Path(yol).read_text(encoding="utf-8")
         gorulen = set()
