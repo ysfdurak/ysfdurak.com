@@ -830,26 +830,6 @@
       "proje": "sentetik-veri-atolyesi",
       "canli_url": "https://sentetik.ysfdurak.com/",
       "repo": "ysfdurak/sentetik-veri-atolyesi"
-    },
-    {
-      "id": "risk-analizi-atolyesi",
-      "ad": {
-        "tr": "Risk Analizi Atölyesi",
-        "en": "Risk Analysis Workshop"
-      },
-      "aciklama": {
-        "tr": "Fine Kinney ve L tipi matris yöntemleriyle iş yeri risk analizi yapmaya ve raporlamaya yardım eden araç.",
-        "en": "A tool that helps carry out and report workplace risk assessments with the Fine Kinney and L-type matrix methods."
-      },
-      "durum": "fikir",
-      "yayinda": false,
-      "son_guncelleme": "2026-12-04",
-      "durum_notu": {
-        "tr": "Sıradaki proje olarak seçildi; kapsam hazırlanacak",
-        "en": "Chosen as the next project; scope to be drafted"
-      },
-      "ozel_not": "",
-      "kume": "operasyon"
     }
   ]
 }
