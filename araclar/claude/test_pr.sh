@@ -16,3 +16,11 @@ echo 4 > "$T/kaynak/d4"; git -C "$T/kaynak" add -A; git -C "$T/kaynak" commit -q
 (cd "$T/klon" && bash "$BETIK" guncelle main >/dev/null)
 [[ -f $T/klon/d4 && -f $T/klon/dal ]] && echo "ok   sığ klonda main dala alındı" || { echo "HATA: birleştirme olmadı"; exit 1; }
 [[ $(git -C "$T/klon" rev-parse --is-shallow-repository) == false ]] && echo "ok   klon derinleştirildi" || { echo "HATA: hâlâ sığ"; exit 1; }
+# ac: dal gönderilmeden PR açılmaya çalışılınca API 422 veriyordu (Aralık 2026). ac önce dalı göndermeli.
+gh() { echo 1; }; export -f gh
+git init -q --bare "$T/uzak.git"; git clone -q "file://$T/uzak.git" "$T/ac" 2>/dev/null
+echo a > "$T/ac/a"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm a; git -C "$T/ac" push -q origin main
+git -C "$T/ac" checkout -qb yeni; echo b > "$T/ac/b"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm b
+echo aciklama > "$T/aciklama.md"
+(cd "$T/ac" && bash "$BETIK" ac "deneme" "$T/aciklama.md" >/dev/null)
+git -C "$T/uzak.git" rev-parse -q --verify refs/heads/yeni >/dev/null && echo "ok   ac dalı önce gönderdi" || { echo "HATA: ac dalı göndermedi"; exit 1; }
