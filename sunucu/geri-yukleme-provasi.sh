@@ -76,9 +76,11 @@ YAS=$(( ( $(date +%s) - $(date -d "$ZAMAN" +%s) ) / 3600 ))
 (( YAS <= EN_ESKI_SAAT )) || dur "en son yedek $YAS saat önce alınmış ($(basename "$YEDEK")); gece yedeği çalışmıyor olabilir"
 
 # 2) Geçici kap: canlıyla aynı imaj, ağsız, bellek sınırlı; anonim birim kapla birlikte silinir.
+# POSTGRES_DB=postgres: imaj varsayılanda kullanıcı adında (admin) bir veritabanı açar; yedek de "CREATE DATABASE admin"
+# içerdiği için bu, geri yüklemede "database admin already exists" hatası verir (8 Aralık 2026 ilk canlı prova).
 IMAJ=$($DOCKER inspect -f '{{.Config.Image}}' "$CANLI") || dur "canlı veritabanı kabı ($CANLI) bulunamadı"
 $DOCKER rm -fv "$PROVA" >/dev/null 2>&1 || true
-$DOCKER run -d --name "$PROVA" --network none --memory 1g -e POSTGRES_USER=admin -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$IMAJ" >/dev/null \
+$DOCKER run -d --name "$PROVA" --network none --memory 1g -e POSTGRES_USER=admin -e POSTGRES_DB=postgres -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$IMAJ" >/dev/null \
   || dur "geçici kap başlatılamadı ($IMAJ)"
 for _ in $(seq "${PROVA_BEKLE:-90}"); do
   $DOCKER logs "$PROVA" 2>&1 | grep -q 'PostgreSQL init process complete' && $DOCKER exec "$PROVA" pg_isready -U admin -q && break

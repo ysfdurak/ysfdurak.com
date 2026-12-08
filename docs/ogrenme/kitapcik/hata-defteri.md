@@ -252,6 +252,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).
 **Anahtar:** zaman penceresi, takvim günü, geriye dönük veri kuralı
 
+### Geri yükleme provası "database admin already exists" ile düştü
+**Nerede:** Sunucu · `sunucu/geri-yukleme-provasi.sh` (ysf-prova), ilk canlı çalıştırma (8 Aralık 2026)
+**Ne oldu:** Prova "geri yüklemede 1 hata: ERROR: database "admin" already exists" diyerek başarısız oldu. Yedek sağlamdı; sorun provanın kurulumundaydı.
+**Kök neden:** Resmî postgres imajı `POSTGRES_DB` verilmezse kullanıcı adıyla (admin) bir veritabanı da açar. pg_dumpall yedeği de `CREATE DATABASE admin` içerdiği için geçici kapta aynı ad ikinci kez oluşturulmaya çalışıldı. Testteki sahte Docker bu varsayılanı taklit etmiyordu; CI yeşildi ama gerçek imajda düştü.
+**Nasıl yakalandı:** Kurulumdan sonra elle çalıştırılan ilk canlı prova.
+**Düzeltme:** Prova kabı `-e POSTGRES_DB=postgres` ile açılıyor; yedek admin veritabanını kendisi kuruyor.
+**Kural:** Bir dış imajı ya da servisi sahte nesneyle taklit ederken onun varsayılan davranışlarını (kendiliğinden açtığı veritabanı, kullanıcı, dosya) da taklit et. Kurulum betiğinden sonra gerçek ortamda bir kez elle çalıştırmadan "hazır" deme.
+**Koruma:** `sunucu/test/geri-yukleme-provasi.test.sh`: sahte `docker run` artık imaj gibi admin veritabanını açıyor ve canlı kümede de admin veritabanı var; düzeltme olmadan "sağlam yedek açılır" adımı düşüyor. Her PR'da koşar.
+**Anahtar:** pg_dumpall, POSTGRES_DB varsayılanı, sahte nesnenin göremediği durum, ilk canlı çalıştırma
+
 ## Bağımlılık ve CI
 
 ### Dependabot güvenlik güncellemeleri günlerce düştü

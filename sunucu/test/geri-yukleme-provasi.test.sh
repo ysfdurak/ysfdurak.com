@@ -24,9 +24,12 @@ case $1 in
   inspect) echo "postgres:18-alpine" ;;
   rm) [[ -d $T/prova ]] && { pgu "$PGBIN/pg_ctl" -D "$T/prova" -m immediate stop >/dev/null 2>&1; rm -rf "$T/prova"; } ; true ;;
   run)
+    # Gerçek postgres imajı gibi: POSTGRES_DB verilmezse POSTGRES_USER adında (admin) bir veritabanı da açılır.
+    vt=admin; for a in "$@"; do [[ $a == POSTGRES_DB=* ]] && vt=${a#POSTGRES_DB=}; done
     sahip "$T/prova"
     pgu "$PGBIN/initdb" -D "$T/prova" -U admin -A trust >/dev/null &&
-    pgu "$PGBIN/pg_ctl" -D "$T/prova" -o "-p 55432 -k $T -c listen_addresses=''" -l "$T/prova.log" -w start >/dev/null && echo kimlik ;;
+    pgu "$PGBIN/pg_ctl" -D "$T/prova" -o "-p 55432 -k $T -c listen_addresses=''" -l "$T/prova.log" -w start >/dev/null &&
+    { [[ $vt == postgres ]] || pgu "$PGBIN/psql" -h "$T" -p 55432 -U admin -d postgres -qc "CREATE DATABASE $vt"; } && echo kimlik ;;
   logs) echo "PostgreSQL init process complete; ready for start up." ;;
   exec)
     shift; [[ $1 == -i ]] && shift
@@ -43,7 +46,8 @@ sahip "$T/canli"
 pgu "$PGBIN/initdb" -D "$T/canli" -U admin -A trust >/dev/null
 pgu "$PGBIN/pg_ctl" -D "$T/canli" -o "-p 55431 -k $T -c listen_addresses=''" -l "$T/canli.log" -w start >/dev/null
 q() { pgu "$PGBIN/psql" -h "$T" -p 55431 -U admin -q -v ON_ERROR_STOP=1 "$@"; }
-q -d postgres -c "CREATE DATABASE ivme" -c "CREATE DATABASE olcum"
+# Canlı kap da imajla açıldığı için admin veritabanı var; pg_dumpall bunu da "CREATE DATABASE admin" ile yedekler.
+q -d postgres -c "CREATE DATABASE admin" -c "CREATE DATABASE ivme" -c "CREATE DATABASE olcum"
 q -d ivme -c "CREATE TABLE oneri (id serial PRIMARY KEY, baslik text); INSERT INTO oneri (baslik) SELECT 'öneri ' || g FROM generate_series(1, 120) g"
 q -d olcum -c "CREATE TABLE olay (id serial, ad text); INSERT INTO olay (ad) SELECT 'ekran' FROM generate_series(1, 500)"
 yedek_al() { # $1 dosya adındaki zaman (date -d biçimi)
