@@ -96,6 +96,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `python/tests/test_baslangic_ayar.py`.
 **Anahtar:** hatırlanan durum, güvenli varsayılan, açılışta kilitlenme
 
+### Disk dolunca kullanıcıya "Beklenmeyen hata: SerialisationError" gösterildi
+**Nerede:** ShiftFlow · Excel'e aktarma, Windows exe denemesi (8 Aralık 2026)
+**Ne oldu:** 150 bin satırlık tablo D: sürücüsüne kaydedilirken "Beklenmeyen bir hata oluştu. Hata: SerialisationError" çıktı. Kullanıcı ne yapacağını anlayamazdı.
+**Kök neden:** C: dolu idi. openpyxl dosyayı önce Windows geçici klasörüne (C:) yazar; lxml yazıcısı diske yazamayınca OSError değil SerialisationError fırlatır. Kod yalnız PermissionError'ı (dosya açık) tanıyordu.
+**Nasıl yakalandı:** Gerçek bilgisayarda büyük dosya denemesi; günlükte yalnız "SerialisationError at serializer.pxi" vardı, C:'nin 0 bayt boş olduğu Dosya Gezgini'nden görüldü.
+**Düzeltme:** Disk dolu (ENOSPC, Windows 39/112, SerialisationError) anlaşılır iletiyle bildiriliyor; çıktı başka sürücüye kaydedilse de C:'de yer gerektiği söyleniyor, yarım kalan boş dosya siliniyor (ShiftFlow #28).
+**Kural:** Dosya yazan her yolda disk dolu durumunu ayrıca yakala ve kullanıcının diliyle söyle. Kütüphanenin hata türüne güvenme: alttaki yazıcı OSError yerine kendi türünü verebilir. Geçici dosyanın nereye yazıldığını iletide belirt.
+**Koruma:** `tests/test_output_format.py` → `test_disk_dolu_anlasilir_ileti` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** disk dolu, ENOSPC, lxml SerialisationError, openpyxl geçici dosya, C: sürücüsü
+
+### İki açık uygulama aynı kurtarma klasörüne yazdı
+**Nerede:** ShiftFlow · otomatik yedek (kurtarma), Windows exe denemesi (8 Aralık 2026)
+**Ne oldu:** Kaynak koddan açılmış bir ShiftFlow açıkken exe de açılınca günlüğe 5–20 sn'de bir "Otomatik yedek alınamadı: FileExistsError / PermissionError / FileNotFoundError" yazıldı; birinin temizliği ötekinin yedeğini siliyordu.
+**Kök neden:** Kurtarma klasörü sabit bir yoldu ve sahibi yoktu; tek örnek varsayımı hiçbir yerde zorlanmıyordu. Testler de tek süreçte çalıştığı için çakışmayı göremiyordu.
+**Nasıl yakalandı:** Gerçek bilgisayarda `%LOCALAPPDATA%\ShiftFlow\shiftflow.log` okunarak; görev çubuğunda iki ShiftFlow penceresi.
+**Düzeltme:** Klasör işletim sistemi kilidiyle bir örneğe ait; ikinci örnek kendi klasörünü (kurtarma_2) kullanıyor; açılışta yalnız sahibi kapanmış yedek öneriliyor (ShiftFlow #29).
+**Kural:** Kullanıcı başına ortak bir klasöre yazan her masaüstü özelliği (yedek, önbellek, kilit) "aynı uygulama iki kez açılırsa?" sorusunu cevaplamalı: tek örnek zorla ya da sahipli klasör kullan.
+**Koruma:** `tests/test_recovery.py` → `test_iki_acik_ornek_birbirinin_yedegini_bozmaz` (ShiftFlow).
+**Anahtar:** çoklu örnek, dosya kilidi, msvcrt.locking, fcntl.flock, otomatik yedek
+
 ## Güvenlik ve gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
