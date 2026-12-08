@@ -67,5 +67,13 @@ jobs:
         run: python3 araclar/gorsel/test_gorsel.py
       - name: Geri yükleme provası (gerçek PostgreSQL)
         run: bash sunucu/test/geri-yukleme-provasi.test.sh
-      - name: Nöbetçi yedek ve prova tazeliği
-        run: bash sunucu/test/nobetci-yedek.test.sh
+      - name: Nöbetçi yedek, prova tazeliği ve kalp atışı
+        run: |
+          bash sunucu/test/nobetci-yedek.test.sh
+          node --test scripts/kalp.test.mjs
+      # Bozuk Caddyfile bütün siteleri düşürür: sunucudaki imajın aynısıyla (Cloudflare eklentili) doğrulanır.
+      - name: Caddyfile doğrulama
+        run: |
+          docker build -q -t ysf-caddy sunucu/altyapi/caddy
+          docker run --rm -e CF_API_TOKEN=deneme-belirteci -v "$PWD/sunucu/altyapi/Caddyfile:/etc/caddy/Caddyfile:ro" ysf-caddy \
+            caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile

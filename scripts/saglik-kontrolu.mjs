@@ -5,6 +5,7 @@
 // Yerelde deneme (issue açmaz):  node scripts/saglik-kontrolu.mjs
 // Hedef listesini doğrula:        node scripts/saglik-kontrolu.mjs --liste
 import { PROJECTS } from '../src/data/projects.ts';
+import { kalpYasi } from './kalp.mjs';
 
 // ── Kontrol edilecek adresler ────────────────────────────────────────
 // Her hedef için:
@@ -17,6 +18,9 @@ const SABIT = [
   { ad: 'ysfdurak.com (EN)', url: 'https://ysfdurak.com/en/', baslik: 'Yusuf Durak' },
   { ad: 'Site haritası', url: 'https://ysfdurak.com/sitemap-index.xml', icerik: '<sitemap' },
   { ad: 'Sunucu (VPS)', url: 'https://app.ysfdurak.com/', icerik: 'çalışıyor' },
+  // Nöbetçi her 10 dakikada kalp atışı yazar; 30 dakikadan eskiyse nöbetçi (ya da cron) durmuştur ve sunucu sorunları
+  // telefona gitmez (hata defteri: "Nöbetçi kurulu sanılıyordu, hiç kurulmamıştı").
+  { ad: 'Nöbetçi (sunucu izleme) kalp atışı', url: 'https://app.ysfdurak.com/nobetci', icerik: 'nobetci ', kalpDk: 30 },
   // Canlı olup henüz projects.ts'te kartı olmayan uygulamalar
   { ad: 'Diyalog Atölyesi', url: 'https://diyalog.ysfdurak.com/', baslik: 'Diyalog' },
   { ad: 'Diyalog Atölyesi · sağlık', url: 'https://diyalog.ysfdurak.com/healthz', icerik: '"ok":true' },
@@ -74,6 +78,12 @@ async function tekKontrol(h) {
       }
     }
     if (h.icerik && !govde.includes(h.icerik)) return { ok: false, ms, neden: `Sayfa açıldı ama beklenen içerik yok (“${h.icerik}”)` };
+    if (h.kalpDk) {
+      const yas = kalpYasi(govde);
+      if (yas == null) return { ok: false, ms, neden: 'Kalp atışı okunamadı' };
+      if (yas > h.kalpDk) return { ok: false, ms, neden: `Son kalp atışı ${yas} dakika önce (sınır ${h.kalpDk} dk): nöbetçi ya da cron durmuş olabilir` };
+      return { ok: true, ms, neden: `Kalp atışı ${yas} dk önce` };
+    }
     return { ok: true, ms, neden: `HTTP ${r.status}${r.redirected ? ` → ${varis.pathname}` : ''}` };
   } catch (e) {
     const ms = Date.now() - t0;

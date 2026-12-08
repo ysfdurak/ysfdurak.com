@@ -12,6 +12,8 @@ services:
       CF_API_TOKEN: ${CF_API_TOKEN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Nöbetçinin kalp atışı dosyası (yalnız bu klasör, salt okunur; nobetci.sh → kalp)
+      - /var/lib/ysf-kalp:/srv/kalp:ro
       - caddy_data:/data
       - caddy_config:/config
     security_opt:

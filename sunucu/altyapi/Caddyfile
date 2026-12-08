@@ -40,7 +40,16 @@
 # Test adresi: sunucu ayakta mı?
 app.ysfdurak.com {
 	header Content-Type "text/plain; charset=utf-8"
-	respond "ysfdurak.com sunucusu çalışıyor" 200
+	# Nöbetçinin kalp atışı: "nobetci <epoch> <zaman>"; GitHub kesinti izleme 30 dakikadan eskiyse issue açar.
+	handle /nobetci {
+		header Cache-Control "no-store"
+		root * /srv/kalp
+		rewrite * /nobetci.txt
+		file_server
+	}
+	handle {
+		respond "ysfdurak.com sunucusu çalışıyor" 200
+	}
 }
 
 # Pusula: iş ve ekip takibi + MCP (github.com/ysfdurak/pusula-is-takip)

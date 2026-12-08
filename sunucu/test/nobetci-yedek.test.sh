@@ -20,4 +20,11 @@ rm -f "$T/yedek/"*; rm -rf "$T/kok"
 bak "hiç yedek yok: haber" "Gece yedeği alınmadı"
 touch "$T/yedek/tum-veritabanlari_y.sql.gz"; touch -d "40 days ago" "$T/son.json"
 bak "prova 35 günden eski: haber" "Geri yükleme provası çalışmıyor"
+# Kalp atışı (8 Aralık): her ölçümde yazılır, Docker cevap vermese bile (nöbetçi yaşıyor demektir)
+export NOBETCI_KALP_YER=$T/kalp
+mkdir -p "$T/bin"; printf '#!/bin/sh\nexit 1\n' > "$T/bin/docker"; chmod +x "$T/bin/docker"
+PATH=$T/bin:$PATH bash "$BETIK" >/dev/null 2>&1
+if grep -qE '^nobetci [0-9]{9,} ' "$T/kalp/nobetci.txt" 2>/dev/null && [[ $(stat -c %a "$T/kalp/nobetci.txt") == 644 ]]; then
+  echo "ok   kalp atışı yazıldı (herkes okuyabilir, Caddy kabı için)"
+else echo "HATA kalp atışı yok: $(cat "$T/kalp/nobetci.txt" 2>&1)"; HATA=1; fi
 exit $HATA

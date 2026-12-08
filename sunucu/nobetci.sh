@@ -33,8 +33,17 @@ haber() { # $1 başlık, $2 metin, $3 öncelik (3 normal, 4 yüksek)
 oku() { cat "$DURUM/$1" 2>/dev/null || echo "${2:-}"; }
 yaz() { echo "$2" > "$DURUM/$1"; }
 
+# Kalp atışı (8 Aralık 2026): nöbetçi durursa kendisi bildiremez. Her ölçümde tek satırlık dosya yazılır; Caddy yalnız
+# bu dosyayı https://app.ysfdurak.com/nobetci adresinde sunar, GitHub'daki kesinti izleme 30 dakikadan eskiyse issue açar.
+KALP_YER=${NOBETCI_KALP_YER:-/var/lib/ysf-kalp}
+kalp() {
+  mkdir -p "$KALP_YER" && chmod 755 "$KALP_YER"
+  echo "nobetci $(date +%s) $(date -Is)" > "$KALP_YER/.nobetci.tmp" && chmod 644 "$KALP_YER/.nobetci.tmp" && mv "$KALP_YER/.nobetci.tmp" "$KALP_YER/nobetci.txt"
+}
+
 olc() {
   local simdi; simdi=$(date -u +%FT%TZ)
+  kalp || true
   local satirlar
   satirlar=$(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' 2>/dev/null) || { haber "Nöbetçi: Docker cevap vermiyor" "docker stats çalışmadı ($simdi)."; return; }
   while read -r kap kullanim _ sinir; do
