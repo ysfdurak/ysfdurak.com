@@ -464,6 +464,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `.github/workflows/site-kontrolu.yml` → "Güvenlik taraması (bu depo)" adımı orta ve üstü bulguda PR'ı durdurur.
 **Anahtar:** kendi deposunu tarama, PR anında, haftalık kırmızı, umask 077
 
+### Prova yedekten sonra eklenen tabloyu kayıp saydı
+**Nerede:** Sunucu · `sunucu/geri-yukleme-provasi.sh` (8 Aralık 2026, VPS'teki ikinci prova)
+**Ne oldu:** Yedek hatasız açıldı ama prova "yedekte olmayan tablo: olcum.public.hata" diyerek başarısız oldu.
+**Kök neden:** Tablo aynı sabah (ölçüm servisi güncellemesiyle) kurulmuştu; gece yedeği ondan önce alınmıştı. Betik "yedekten sonra eklenen" ile "yedekten düşen" tabloyu ayırmıyordu. Yeni özellik yayınlandığı gün prova her seferinde yanlış alarm verirdi.
+**Nasıl yakalandı:** VPS'te kurulum sırasındaki ilk prova.
+**Düzeltme:** Canlıda 20'den az satırı olan eksik tablo ya da veritabanı "yedekten sonra eklenmiş olabilir" uyarısıyla geçer (sonraki provada yedekte olmalı); dolu olan eksik yine başarısızlıktır.
+**Kural:** Bir anlık görüntüyü (yedek) canlıyla karşılaştıran denetim, iki an arasında meşru olarak değişebilecekleri (yeni tablo, yeni veritabanı, büyüyen satır) ayırmalı; yoksa her yayın günü alarm verir ve alarm ciddiye alınmaz olur.
+**Koruma:** `sunucu/test/geri-yukleme-provasi.test.sh`: yedekten sonra eklenen 3 satırlı tablo ve boş veritabanı uyarıyla tamam; 25 satırlı eksik veritabanı başarısız.
+**Anahtar:** anlık görüntü ve canlı arasındaki meşru fark, yanlış alarm, yeni tablo, eşik 20
+
+### Nöbetçi kurulu sanılıyordu, hiç kurulmamıştı
+**Nerede:** Sunucu · `sunucu/kurulum-nobetci.sh` (8 Aralık 2026)
+**Ne oldu:** Geri yükleme provası sonucu "bildirim adresi yok" dedi. Kontrol edince nöbetçinin (çöküş, kesinti, bellek, disk bildirimi) sunucuya hiç kurulmadığı görüldü; o güne kadar çökme olsa telefona haber gitmeyecekti.
+**Kök neden:** Nöbetçi betiği depoda ve README'de vardı ama kurulumu kullanıcının yapacakları listesine girmemişti; hiçbir şey "nöbetçi çalışıyor mu?" diye bakmıyordu. İzleyen şey izlenmiyordu.
+**Nasıl yakalandı:** Prova kurulumunda bildirim kanalı denenirken.
+**Düzeltme:** Nöbetçi kuruldu, telefon konuya abone oldu (deneme bildirimi geldi). `kurulum-prova.sh` bildirim adresi yoksa durup nöbetçi kurulumunu gösteriyor.
+**Kural:** Bir izleme ya da bildirim aracı yazıldığında "kuruldu ve deneme bildirimi telefona geldi" görülmeden iş bitmiş sayılmaz. Bildirime dayanan her yeni iş, kurulumda bildirim kanalını denetler.
+**Koruma:** `sunucu/kurulum-prova.sh` bildirim adresi denetimi. Otomatikleşmeyen kısım: nöbetçinin kendisi durursa bunu bildiremez (dışarıdan kalp atışı denetimi henüz yok; öneri olarak kullanıcıya iletildi, 8 Aralık).
+**Anahtar:** izleyeni izlemek, kurulmamış nöbetçi, deneme bildirimi, kalp atışı
+
 ### Telefon taklidinde taşma görünmüyordu
 **Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (7 Aralık 2026, yazılırken)
 **Ne oldu:** 120 karakterlik kod bloğu 390 px ekrandan taşıyordu ama araç "taşma yok" dedi.

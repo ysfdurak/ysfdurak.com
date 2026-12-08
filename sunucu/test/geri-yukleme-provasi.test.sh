@@ -72,9 +72,16 @@ bekle "sağlam yedek açılır ve canlıyla tutar" 0 '"sonuc": "tamam"'
 grep -q '3 veritabanı, 2 tablo, 620 satır' "$T/durum/son.json" && echo "ok   özet sayıları doğru" || { echo "HATA özet: $(cat "$T/durum/son.json")"; HATA=1; }
 [[ ! -d $T/prova ]] && echo "ok   geçici kap silindi" || { echo "HATA geçici kap kaldı"; HATA=1; }
 
+# 8 Aralık: yedekten sonra kurulan az satırlı tablo/veritabanı kayıp değil, uyarıyla tamam
 q -d postgres -c "CREATE DATABASE bos_yeni"
-bekle "canlıdaki boş veritabanı yedekte yoksa başarısız" 1 'yedekte olmayan veritabanı: bos_yeni'
+q -d olcum -c "CREATE TABLE hata (id int); INSERT INTO hata SELECT generate_series(1, 3)"
+bekle "yedekten sonra eklenen az satırlı tablo ve boş veritabanı: uyarıyla tamam" 0 'yedekten sonra eklenmiş olabilir.*bos_yeni, olcum.public.hata'
 q -d postgres -c "DROP DATABASE bos_yeni"
+q -d olcum -c "DROP TABLE hata"
+q -d postgres -c "CREATE DATABASE dolu_yeni"
+q -d dolu_yeni -c "CREATE TABLE t (id int); INSERT INTO t SELECT generate_series(1, 25)"
+bekle "canlıda dolu veritabanı yedekte yoksa başarısız" 1 'yedekte olmayan veritabanı: dolu_yeni'
+q -d postgres -c "DROP DATABASE dolu_yeni"
 
 q -d ivme -c "CREATE TABLE yeni_tablo (id int); INSERT INTO yeni_tablo SELECT generate_series(1, 30)"
 bekle "canlıdaki tablo yedekte yoksa başarısız" 1 'yedekte olmayan tablo: ivme.public.yeni_tablo'

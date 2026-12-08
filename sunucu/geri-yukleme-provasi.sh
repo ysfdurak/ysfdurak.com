@@ -117,7 +117,14 @@ c, p = oku(sys.argv[1]), oku(sys.argv[2])
 eksik_vt = sorted({v for v, _ in c} - {v for v, _ in p})
 vt = len({v for v, _ in c})
 c = {k: n for k, n in c.items() if k[1] != '*'}
-eksik = sorted(k for k in c if k not in p and k[0] not in eksik_vt)
+# Yedekten sonra eklenen tablo ya da veritabanı (ör. 8 Aralık: hata tablosu sabah kuruldu, yedek gece alınmıştı)
+# kayıp değildir. Canlıda az satırı (<20) olan eksik "yeni olabilir" uyarısı olur; dolu olan eksik yine başarısızlık.
+vt_satir = {v: sum(n for (x, _), n in c.items() if x == v) for v in eksik_vt}
+yeni_vt = [v for v in eksik_vt if vt_satir[v] < 20]
+eksik_vt = [v for v in eksik_vt if vt_satir[v] >= 20]
+eksik_hepsi = sorted(k for k in c if k not in p and k[0] not in eksik_vt + yeni_vt)
+yeni = [k for k in eksik_hepsi if c[k] < 20]
+eksik = [k for k in eksik_hepsi if c[k] >= 20]
 bos = sorted(k for k in c if k in p and c[k] >= 20 and p[k] == 0)
 tc, tp = sum(c.values()), sum(p.get(k, 0) for k in c)
 oran = tp / tc if tc else 1
@@ -127,7 +134,11 @@ if eksik: sorun.append('yedekte olmayan tablo: ' + ', '.join(f'{v}.{t}' for v, t
 if bos: sorun.append('canlıda dolu, yedekte boş: ' + ', '.join(f'{v}.{t}' for v, t in bos[:5]))
 if oran < 0.5: sorun.append(f'yedekteki satırların canlıya oranı yalnız %{oran * 100:.0f}')
 satir = f'{tp:,}'.replace(',', '.')
-print(('SORUN|' + '; '.join(sorun)) if sorun else f'TAMAM|{vt} veritabanı, {len(c)} tablo, {satir} satır (canlıya oranı %{oran * 100:.0f})')
+uyari = ''
+if yeni_vt or yeni:
+    adlar = yeni_vt + [f'{v}.{t}' for v, t in yeni]
+    uyari = f'; yedekten sonra eklenmiş olabilir (canlıda <20 satır, sonraki provada yedekte olmalı): {", ".join(adlar[:5])}' + (f' (+{len(adlar) - 5})' if len(adlar) > 5 else '')
+print(('SORUN|' + '; '.join(sorun)) if sorun else f'TAMAM|{vt} veritabanı, {len(c)} tablo, {satir} satır (canlıya oranı %{oran * 100:.0f}){uyari}')
 PY
 )
 [[ $RAPOR == TAMAM\|* ]] || dur "${RAPOR#SORUN|}"
