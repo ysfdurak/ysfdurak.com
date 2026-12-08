@@ -28,6 +28,7 @@ OLCUM_ADRES = re.compile(r'\s*https://olcum\.ysfdurak\.com')
 # Kurum kopyasında dışarıya veri gönderen üçüncü taraf betikler de çıkar: sayaç (GoatCounter vb.) ve yorum (giscus)
 IZLEME = re.compile(r'<script\b[^>]*\b(?:src|data-goatcounter)=["\'][^"\']*(gc\.zgo\.at|goatcounter|giscus\.app|plausible\.io|googletagmanager|google-analytics)[^"\']*["\'][^>]*>\s*</script>', re.I)
 IZLEME_ADRES = re.compile(r'\s*https://(?:[a-z0-9-]+\.)?(?:gc\.zgo\.at|goatcounter\.com|giscus\.app)')
+KALINTI = re.compile(r'olcum\.ysfdurak\.com|gc\.zgo\.at|goatcounter\.com|giscus\.app')
 KENDI = re.compile(r'(^|\.)ysfdurak\.(com|github\.io)$')
 # Sayfa yükü olan adresler: src=, <link ... href=> (stil, ikon, önyükleme), url(), import()/fetch(), cdn adresleri.
 # <a href> gezinme bağlantısıdır (ders kaynağı, belge), yük değil; sayılmaz.
@@ -76,7 +77,8 @@ def kalinti(hedef):
         for d in dosyalar:
             if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md'):
                 t = open(os.path.join(kok, d), encoding='utf-8', errors='ignore').read()
-                if 'olcum.ysfdurak.com' in t or re.search(r'gc\.zgo\.at|giscus\.app', t):
+                # İçerik taraması (URL doğrulaması değil): kurum kopyasında hiçbir yerde ölçüm/izleme adresi kalmamalı
+                if KALINTI.search(t):
                     bul.append(os.path.relpath(os.path.join(kok, d), hedef))
     return bul
 
