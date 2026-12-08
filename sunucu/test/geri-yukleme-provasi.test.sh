@@ -3,6 +3,7 @@
 # kümesini (canlı ve prova) yönetir; betiğin geri yükleme ve karşılaştırma mantığı gerçek veritabanında çalışır.
 # Gereken: PostgreSQL sunucu programları (Ubuntu: /usr/lib/postgresql/<sürüm>/bin). Çalıştırma: bash sunucu/test/geri-yukleme-provasi.test.sh
 set -uo pipefail
+umask 077   # test dökümleri de yalnız sahibine açık (tara.py yedek kuralı)
 BURASI=$(cd "$(dirname "$0")" && pwd)
 BETIK=$BURASI/../geri-yukleme-provasi.sh
 PGBIN=$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)
@@ -24,12 +25,15 @@ case $1 in
   inspect) echo "postgres:18-alpine" ;;
   rm) [[ -d $T/prova ]] && { pgu "$PGBIN/pg_ctl" -D "$T/prova" -m immediate stop >/dev/null 2>&1; rm -rf "$T/prova"; } ; true ;;
   run)
-    # Gerçek postgres imajı gibi: POSTGRES_DB verilmezse POSTGRES_USER adında (admin) bir veritabanı da açılır.
-    vt=admin; for a in "$@"; do [[ $a == POSTGRES_DB=* ]] && vt=${a#POSTGRES_DB=}; done
+    # Resmî imaj gibi: POSTGRES_DB verilmezse POSTGRES_USER adında boş bir veritabanı da kurar (8 Aralık hatası).
+    kul=postgres; vt=
+    for a in "$@"; do case $a in POSTGRES_USER=*) kul=${a#*=} ;; POSTGRES_DB=*) vt=${a#*=} ;; esac; done
+    vt=${vt:-$kul}
     sahip "$T/prova"
     pgu "$PGBIN/initdb" -D "$T/prova" -U admin -A trust >/dev/null &&
-    pgu "$PGBIN/pg_ctl" -D "$T/prova" -o "-p 55432 -k $T -c listen_addresses=''" -l "$T/prova.log" -w start >/dev/null &&
-    { [[ $vt == postgres ]] || pgu "$PGBIN/psql" -h "$T" -p 55432 -U admin -d postgres -qc "CREATE DATABASE $vt"; } && echo kimlik ;;
+    pgu "$PGBIN/pg_ctl" -D "$T/prova" -o "-p 55432 -k $T -c listen_addresses=''" -l "$T/prova.log" -w start >/dev/null || exit 1
+    [[ $vt == postgres ]] || pgu "$PGBIN/psql" -h "$T" -p 55432 -U admin -d postgres -qc "CREATE DATABASE \"$vt\"" || exit 1
+    echo kimlik ;;
   logs) echo "PostgreSQL init process complete; ready for start up." ;;
   exec)
     shift; [[ $1 == -i ]] && shift
@@ -46,7 +50,7 @@ sahip "$T/canli"
 pgu "$PGBIN/initdb" -D "$T/canli" -U admin -A trust >/dev/null
 pgu "$PGBIN/pg_ctl" -D "$T/canli" -o "-p 55431 -k $T -c listen_addresses=''" -l "$T/canli.log" -w start >/dev/null
 q() { pgu "$PGBIN/psql" -h "$T" -p 55431 -U admin -q -v ON_ERROR_STOP=1 "$@"; }
-# Canlı kap da imajla açıldığı için admin veritabanı var; pg_dumpall bunu da "CREATE DATABASE admin" ile yedekler.
+# Canlıdaki gibi: imaj kurulumunda oluşan "admin" veritabanı da var
 q -d postgres -c "CREATE DATABASE admin" -c "CREATE DATABASE ivme" -c "CREATE DATABASE olcum"
 q -d ivme -c "CREATE TABLE oneri (id serial PRIMARY KEY, baslik text); INSERT INTO oneri (baslik) SELECT 'öneri ' || g FROM generate_series(1, 120) g"
 q -d olcum -c "CREATE TABLE olay (id serial, ad text); INSERT INTO olay (ad) SELECT 'ekran' FROM generate_series(1, 500)"
@@ -65,8 +69,12 @@ bekle() { # $1 ad, $2 beklenen çıkış, $3 son.json'da aranacak metin
 
 yedek_al "1 hour ago" >/dev/null
 bekle "sağlam yedek açılır ve canlıyla tutar" 0 '"sonuc": "tamam"'
-grep -q '2 veritabanı, 2 tablo, 620 satır' "$T/durum/son.json" && echo "ok   özet sayıları doğru" || { echo "HATA özet: $(cat "$T/durum/son.json")"; HATA=1; }
+grep -q '3 veritabanı, 2 tablo, 620 satır' "$T/durum/son.json" && echo "ok   özet sayıları doğru" || { echo "HATA özet: $(cat "$T/durum/son.json")"; HATA=1; }
 [[ ! -d $T/prova ]] && echo "ok   geçici kap silindi" || { echo "HATA geçici kap kaldı"; HATA=1; }
+
+q -d postgres -c "CREATE DATABASE bos_yeni"
+bekle "canlıdaki boş veritabanı yedekte yoksa başarısız" 1 'yedekte olmayan veritabanı: bos_yeni'
+q -d postgres -c "DROP DATABASE bos_yeni"
 
 q -d ivme -c "CREATE TABLE yeni_tablo (id int); INSERT INTO yeni_tablo SELECT generate_series(1, 30)"
 bekle "canlıdaki tablo yedekte yoksa başarısız" 1 'yedekte olmayan tablo: ivme.public.yeni_tablo'

@@ -7,6 +7,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 for p in docker rclone python3 openssl; do command -v "$p" >/dev/null || { echo "Eksik program: $p" >&2; exit 1; }; done
 sudo test -f /etc/ysf-yedek.env || { echo "Önce yedek kurulmalı: bash ~/ysfdurak.com/sunucu/kurulum-3-veritabani.sh" >&2; exit 1; }
+# Sonuç telefona gitmezse prova sessiz kalır (8 Aralık ilk kurulumda "BİLDİRİM (adres yok)"): bildirim adresi şart.
+if ! sudo grep -qs '^NOBETCI_URL=https://' /etc/ysf-nobetci.env; then
+  echo "Bildirim adresi yok (/etc/ysf-nobetci.env). Önce nöbetçiyi kur, telefonda gösterdiği konuya abone ol:" >&2
+  echo "  bash ~/ysfdurak.com/sunucu/kurulum-nobetci.sh" >&2
+  exit 1
+fi
 
 sudo install -m 755 geri-yukleme-provasi.sh /usr/local/bin/ysf-prova
 sudo install -m 755 nobetci.sh /usr/local/bin/ysf-nobetci   # yedek ve prova tazeliği denetimi nöbetçide
