@@ -343,6 +343,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `e2e_test.py` yeniden deneme ve konsol çıktısı.
 **Anahtar:** kararsız test, yeniden deneme, tanı bilgisi
 
+### Konteyner UTC iken vardiya 3 saat kaydı
+**Nerede:** Emanet · `datetime.now()` ile vardiya ve gün sınırı (`emanet/ogrenme.py` vardiya_bul) (8 Aralık 2026)
+**Ne oldu:** Konteynerde TZ yoktu; 08:00-10:59 arasında açılan çağrı "gece" vardiyasına, gece yarısından sonraki üç saat önceki güne yazılıyordu. Testler geliştirme makinesinin saat diliminde koştuğu için görmedi.
+**Kök neden:** Python imajı UTC; Node projelerinde saat dilimi koda açık yazılmıştı (Europe/Istanbul), Emanet yerel saate güveniyordu.
+**Nasıl yakalandı:** Aralık 2026 geniş taramasında "saat dilimi nerede belirleniyor" sorusuyla depolar karşılaştırılırken.
+**Düzeltme:** `emanet/__init__.py` TZ boşsa POSIX '<+03>-3' kurar (ince imajda zoneinfo dosyası gerekmez); kurum TZ verirse o geçerli.
+**Kural:** Yerel saate bağlı her hesap (vardiya, gün sınırı, gece işi) saat dilimini kodda ya da imajda açıkça kurar; test TZ=UTC ortamında da koşar.
+**Koruma:** Emanet `tests/test_saat_dilimi.py` (TZ'siz ve TZ=UTC alt süreçte) her PR'da pytest ile koşar.
+**Anahtar:** saat dilimi, UTC konteyner, vardiya kayması, TZ
+
 ## Belge ve içerik doğruluğu
 
 ### Belgelerde eskimiş sayılar
