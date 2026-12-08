@@ -43,6 +43,10 @@ Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, c
 
 Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
 
+## Otomatik ziyaretler (8 Aralık 2026 güncellemesi)
+
+Tarayıcıdaki (`public/olcum.js` → `OTOMASYON`) ve sunucudaki (`src/uygulama.js` → `OTOMASYON`) otomatik araç listesi **birebir aynıdır**; test farklılaşmayı yakalar. Liste adında "bot" geçmeyen araçları da içerir: Search Console'un "dizine eklenmesini iste" ve "canlı URL'yi test et" denetimi (`Google-InspectionTool`) sayfayı telefon ve masaüstünde açıp etkileşim üretir; 8 Aralık'ta 26 sahte ziyaret ve sıfır süre yazmıştı. Search Console'dan istek gönderilen gün ziyaret sayıları buna göre okunur.
+
 ## Tarayıcı hataları (Aralık 2026)
 
 Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. `olcum.js` (sürüm 5) pencerenin `error` ve `unhandledrejection` olaylarını dinler ve hatayı `hata` olayı olarak gönderir: `{ a: 'hata', s: ekran, m: ileti, f: 'app.js:120:5' }`.

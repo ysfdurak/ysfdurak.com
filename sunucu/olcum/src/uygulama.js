@@ -10,7 +10,9 @@ import * as kurulum from './kurulum.js';
 const KIMLIK = /^[A-Za-z0-9_-]{8,64}$/;
 // Otomatik ziyaretler ölçüme girmez: Claude'un sayfa kontrolleri ve testleri, otomatik/başsız tarayıcılar, botlar.
 // İstemci (public/olcum.js) de aynı kalıpla hiç göndermez; bu satır eski betik ya da doğrudan istek için ikinci kapı.
-export const OTOMASYON = /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider|python-requests|curl\/|wget|node-fetch|undici|Go-http-client|axios/i;
+// Adında "bot" geçmeyen araçlar da (Google-InspectionTool, GoogleOther, ChatGPT-User…): 8 Aralık 2026'da Search
+// Console denetimi 26 sahte ziyaret yazdı. public/olcum.js'teki liste bununla BİREBİR aynı olmalı (test denetler).
+export const OTOMASYON = /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider|python-requests|curl\/|wget|node-fetch|undici|Go-http-client|axios|Google-|GoogleOther|Mediapartners-Google|APIs-Google|FeedFetcher|BingPreview|facebookexternalhit|meta-externalagent|ChatGPT-User|Perplexity-User|MistralAI-User|PTST\/|GTmetrix|Pingdom|Site24x7|StatusCake/i;
 
 /** "https://*.ysfdurak.com" gibi kalıpları kökenle eşleştirir. */
 export function kokenUyar(koken, kaliplar) {
