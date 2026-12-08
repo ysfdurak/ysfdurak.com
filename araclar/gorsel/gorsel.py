@@ -1,0 +1,147 @@
+"""Görsel fark testi: canlı sitelerin ilk ekranını telefonda (390 px) ve masaüstünde (1280 px) çeker, bir önceki çekimle
+karşılaştırır ve iki hatayı görüntüye bakmadan yakalar: yatay taşma ve konsol hatası.
+
+Neden (Aralık 2026): hata defterindeki arayüz hatalarının çoğu (taşan kod kartı, yazının üstüne binen numara dairesi,
+açılışta kayan alt bilgi) teknik testlerden geçmiş, gözle bulunmuştu. Bu iş gözün yaptığını her gün tekrarlar.
+
+Kullanım: python3 gorsel.py siteler.json izler.json onceki/ sonuc/
+  siteler.json : araclar/istemci/siteler.json (aynı liste; yeni canlı proje oraya eklenir)
+  izler.json   : sitenin bugünkü yayın izi (araclar/istemci/sec.py yazar); izi aynı olup görünümü değişen site şüphelidir
+  onceki/      : bir önceki çekimler ve durum.json (iş akışında önbellekten gelir; yoksa ilk çekim)
+  sonuc/       : yeni çekimler (bir sonraki koşunun "önceki"si), fark görüntüleri, ozet.md, ozet.json
+  maske.json   : (bu klasörde) site başına gizlenecek CSS seçicileri: tarih, rastgele örnek gibi her gün değişen alanlar
+Bulgu (çıkış kodu 1):
+  - 390 px'te yatay taşma (sayfa ekrandan geniş) ya da konsol/sayfa hatası ya da 400+ yanıt;
+  - yayın izi değişmediği hâlde ilk ekran %FARK_ESIK'ten fazla değişti ve bu üst üste iki koşuda sürdü.
+Yeni yayından sonraki değişim bulgu değildir: fark görüntüsü "gözden geçir" diye özete girer.
+"""
+import json
+import pathlib
+import sys
+
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+
+GENISLIK = {'telefon': (390, 844), 'masaustu': (1280, 800)}
+FARK_ESIK = 1.0  # yüzde
+UA = 'ysfdurak-gorsel-fark/1 (+https://ysfdurak.com) HeadlessChrome'
+SAKIN = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'
+TASMA_JS = """() => {
+  const g = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
+  if (sw <= g + 1) return null;
+  // Taşanlar: ekranın sağından çıkan ya da içeriği kutusundan taşan (overflow görünür) öğeler; en içtekiler asıl nedendir.
+  const tasan = [...document.querySelectorAll('body *')].filter(e => {
+    const st = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (!r.width || st.position === 'fixed') return false;
+    return r.right > g + 1 || (e.scrollWidth > e.clientWidth + 1 && st.overflowX === 'visible');
+  }).filter((e, _, a) => !a.some(c => c !== e && e.contains(c))).slice(0, 3)
+    .map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : ''));
+  return { genislik: sw, ekran: g, tasan };
+}"""
+
+
+def fark_yuzde(a_yol, b_yol, fark_yol):
+    a, b = Image.open(a_yol).convert('RGB'), Image.open(b_yol).convert('RGB')
+    if a.size != b.size:
+        return 100.0
+    f = ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 16 else 0)
+    yuzde = 100.0 * sum(f.histogram()[255:]) / (a.width * a.height)
+    if yuzde > FARK_ESIK:
+        kirmizi = Image.new('RGB', a.size, (230, 30, 30))
+        Image.composite(kirmizi, b, f).save(fark_yol)
+    return round(yuzde, 2)
+
+
+def cek(tarayici, ad, adres, maske, cikti):
+    sonuc = {}
+    for gorunum, (w, h) in GENISLIK.items():
+        c = tarayici.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=gorunum == 'telefon',
+                                 has_touch=gorunum == 'telefon', reduced_motion='reduce', user_agent=UA, locale='tr-TR',
+                                 timezone_id='Europe/Istanbul')
+        s = c.new_page()
+        hatalar = []
+        s.on('pageerror', lambda e: hatalar.append(str(e).splitlines()[0][:200]))
+        s.on('console', lambda m: m.type == 'error' and hatalar.append(m.text.splitlines()[0][:200]))
+        kayit = {'hatalar': hatalar}
+        try:
+            y = s.goto(adres, wait_until='load', timeout=45000)
+            kayit['durum'] = y.status if y else None
+            try:
+                s.wait_for_load_state('networkidle', timeout=15000)
+            except Exception:
+                pass
+            s.add_style_tag(content=SAKIN + ''.join(f'{m}{{visibility:hidden!important}}' for m in maske))
+            s.wait_for_timeout(1500)
+            if gorunum == 'telefon':
+                kayit['tasma'] = s.evaluate(TASMA_JS)
+            s.screenshot(path=str(cikti / f'{ad}-{gorunum}.png'))
+        except Exception as e:
+            kayit['acilmadi'] = f'{type(e).__name__}: {str(e).splitlines()[0][:160]}'
+        c.close()
+        sonuc[gorunum] = kayit
+    return sonuc
+
+
+def main():
+    siteler = json.load(open(sys.argv[1], encoding='utf-8'))['siteler']
+    try:
+        izler = json.load(open(sys.argv[2]))
+    except Exception:
+        izler = {}
+    onceki, cikti = pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4])
+    cikti.mkdir(parents=True, exist_ok=True)
+    try:
+        durum = json.load(open(onceki / 'durum.json'))
+    except Exception:
+        durum = {}
+    maske_yol = pathlib.Path(__file__).with_name('maske.json')
+    maskeler = json.load(open(maske_yol, encoding='utf-8')) if maske_yol.exists() else {}
+    yeni_durum, bulgular, gozden, satirlar = {}, [], [], []
+    with sync_playwright() as p:
+        t = p.chromium.launch()
+        for ad, adres, *_ in siteler:
+            r = cek(t, ad, adres, maskeler.get(ad, []), cikti)
+            iz, eski = izler.get(ad), durum.get(ad, {})
+            ayni_yayin = iz is not None and iz == eski.get('iz')
+            yd = {'iz': iz}
+            for gorunum, k in r.items():
+                etiket = f'{ad} ({gorunum})'
+                if k.get('acilmadi'):
+                    bulgular.append(f'{etiket}: açılmadı: {k["acilmadi"]}')
+                    continue
+                if k.get('durum') and k['durum'] >= 400:
+                    bulgular.append(f'{etiket}: HTTP {k["durum"]}')
+                if k.get('tasma'):
+                    tm = k['tasma']
+                    bulgular.append(f'{etiket}: yatay taşma {tm["genislik"]} px > {tm["ekran"]} px; taşan: {", ".join(tm["tasan"]) or "?"}')
+                for h in dict.fromkeys(k['hatalar']):
+                    bulgular.append(f'{etiket}: konsol hatası: {h}')
+                once, simdi = onceki / f'{ad}-{gorunum}.png', cikti / f'{ad}-{gorunum}.png'
+                fark = fark_yuzde(once, simdi, cikti / f'{ad}-{gorunum}-fark.png') if once.exists() else None
+                say = 0
+                if fark is not None and fark > FARK_ESIK:
+                    if ayni_yayin:
+                        say = eski.get(gorunum, 0) + 1
+                        (bulgular if say >= 2 else gozden).append(
+                            f'{etiket}: yayın değişmeden ilk ekran %{fark} değişti' + (f' ({say}. koşu üst üste)' if say >= 2 else ' (izleniyor)'))
+                    else:
+                        gozden.append(f'{etiket}: yeni yayın, ilk ekran %{fark} değişti: fark görüntüsüne bak')
+                yd[gorunum] = say
+                satirlar.append(f'| {ad} | {gorunum} | {"–" if fark is None else "%" + str(fark)} | {len(k["hatalar"])} | {"var" if k.get("tasma") else "–"} |')
+            yeni_durum[ad] = yd
+        t.close()
+    json.dump(yeni_durum, open(cikti / 'durum.json', 'w'), indent=1)
+    md = ['## Görsel fark testi', '', f'{len(siteler)} site × 2 görünüm. Bulgu: {len(bulgular)} · gözden geçir: {len(gozden)}', '']
+    if bulgular:
+        md += ['### Bulgular', ''] + [f'- {b}' for b in bulgular] + ['']
+    if gozden:
+        md += ['### Gözden geçir (fark görüntüleri iş çıktısında: kırmızı = değişen piksel)', ''] + [f'- {g}' for g in gozden] + ['']
+    md += ['| Site | Görünüm | Fark | Konsol hatası | Taşma |', '|---|---|---|---|---|'] + satirlar
+    (cikti / 'ozet.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+    json.dump({'bulgular': bulgular, 'gozden': gozden}, open(cikti / 'ozet.json', 'w'), ensure_ascii=False, indent=1)
+    print('\n'.join(md))
+    sys.exit(1 if bulgular else 0)
+
+
+if __name__ == '__main__':
+    main()

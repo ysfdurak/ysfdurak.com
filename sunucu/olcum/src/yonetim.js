@@ -48,13 +48,14 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], 
       return `<tr><td><a href="/yonetim/p/${encodeURIComponent(k)}?gun=${gun}">${kac(a.ad || k)}</a>${notu}</td>
 <td class="sag">${o.ziyaretci ?? 0}</td><td class="sag">${o.geriDonen ?? 0}</td><td class="sag" style="white-space:nowrap">${o.kanallar ? kanalKisa(o.kanallar) : '–'}</td><td class="sag">${o.ortOturumSn == null ? '–' : sureYaz(o.ortOturumSn)}</td>
 <td class="sag">${o.geriBildirim ?? 0}${o.yeniGeriBildirim ? ` <span class="etiket yeni">${o.yeniGeriBildirim} yeni</span>` : ''}</td>
-<td class="sag">${o.ortPuan ?? '–'}</td></tr>`;
+<td class="sag">${o.ortPuan ?? '–'}</td>
+<td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : a.dis ? '–' : '0'}</td></tr>`;
     })
     .join('');
   return sayfa(
     'Projeler',
     `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}${botNotu(botTemizligi)}
-<div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Oturumların mobil ve masaüstü tarayıcı payı; kurulu uygulamadan açılan oturum sayısı">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th></tr>${satirlar}</table></div>
+<div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Oturumların mobil ve masaüstü tarayıcı payı; kurulu uygulamadan açılan oturum sayısı">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th><th class="sag" title="Tarayıcıda yakalanan JavaScript hatası (farklı ileti sayısı)">Hata</th></tr>${satirlar}</table></div>
 <p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>
 ${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
   );
@@ -140,6 +141,13 @@ export function projeSayfasi(ad, s) {
         )
         .join('')
     : bos(2, 'Henüz geri bildirim yok.');
+  const h = s.hatalar || { kisi: 0, liste: [] };
+  const hatalar = h.liste.length
+    ? h.liste
+        .map((x) => `<tr><td><code>${kac(x.mesaj)}</code><div class="alt">${x.yer ? kac(x.yer) : 'yer bilinmiyor'}${x.ekran ? ' · Ekran: ' + kac(x.ekran) : ''}</div></td>
+<td class="sag">${x.adet}${x.mobil ? `<div class="alt">${x.mobil} mobil</div>` : ''}</td><td class="sag" style="white-space:nowrap">${kac(tarihYaz(x.son))}</td></tr>`)
+        .join('')
+    : bos(3, 'Bu dönemde tarayıcı hatası yakalanmadı.');
   return sayfa(
     ad,
     `<p class="alt"><a href="/yonetim?gun=${s.gun}">← Projeler</a></p><h1>${kac(ad)}</h1>${donemSec(yol, s.gun)}
@@ -153,6 +161,8 @@ export function projeSayfasi(ad, s) {
 ${s.site ? siteBolumu(s.site) : ''}
 <h2>İşlemler: neleri denediler?</h2><table><tr><th>İşlem</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${olaylar}</table>
 <h2>Nereden geldiler, nasıl açtılar?</h2><table><tr><td>Kaynak</td><td>${liste(s.kaynaklar, 'kaynak')}</td></tr><tr><td>Cihaz</td><td>${liste(s.cihazlar, 'cihaz')}</td></tr><tr><td>Dil</td><td>${liste(s.diller, 'dil')}</td></tr></table>
+<h2>Tarayıcı hataları: kullanıcının ekranında ne patladı?</h2><p class="alt">${h.kisi ? `Bu dönemde ${h.kisi} kişi en az bir hatayla karşılaştı.` : ''} Yalnız ileti ve dosya:satır saklanır; iletideki kullanıcı metni "…" ile silinir, kişiyle ilişkilendirilmez. Yeni bir hata ilk görüldüğünde telefona haber gelir.</p>
+<div class="tablo-kaydir"><table><tr><th>Hata</th><th class="sag">Adet</th><th class="sag">Son</th></tr>${hatalar}</table></div>
 <h2>Geri bildirimler</h2><p class="alt">Durumu "Uygulandı" yapıp ne değiştirdiğini yazarsan, bu kayıt vaka sayfasındaki "geri bildirimden değişikliğe" bölümünün kaynağı olur.</p>
 <div class="tablo-kaydir"><table>${fb}</table></div>
 <p class="alt"><a href="${yol}.json?gun=${s.gun}">JSON</a></p>`,

@@ -45,3 +45,25 @@ jobs:
       - name: Ölçüm servisi testleri
         working-directory: sunucu/olcum
         run: npm ci && npm test
+
+  altyapi:
+    # Ortak altyapının gerçek tarayıcı ve gerçek PostgreSQL isteyen testleri (ayrı iş: site kontrolünü yavaşlatmasın)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Playwright ve Pillow
+        run: |
+          pip install --quiet playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Ölçüm betiği tarayıcı hatası yakalama (gerçek Chromium)
+        run: python3 sunucu/olcum/test/tarayici_hata_test.py
+      - name: Görsel fark testi (yerel sayfalarla)
+        run: python3 araclar/gorsel/test_gorsel.py
+      - name: Geri yükleme provası (gerçek PostgreSQL)
+        run: bash sunucu/test/geri-yukleme-provasi.test.sh
+      - name: Nöbetçi yedek ve prova tazeliği
+        run: bash sunucu/test/nobetci-yedek.test.sh

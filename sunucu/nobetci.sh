@@ -8,6 +8,7 @@
 #   ysf-nobetci            → bir ölçüm al, gerekirse haber ver (cron bunu çağırır)
 #   ysf-nobetci ozet [gün] → son N günün özeti (varsayılan 14): bellek eğrisi, çöküşler, sağlık kesintileri
 #   ysf-nobetci olaylar    → kaydedilen çöküş olaylarını listele (her biri son günlük satırlarıyla)
+#   ysf-nobetci yedek      → yalnız gece yedeği ve geri yükleme provası tazeliğini denetle
 #   ysf-nobetci dene       → telefona deneme bildirimi gönder
 set -uo pipefail
 [[ -f /etc/ysf-nobetci.env ]] && source /etc/ysf-nobetci.env
@@ -108,12 +109,36 @@ olc() {
     yaz disk.gun "$(date +%F)"
   fi
 
+  yedek_denetle
+
   # Eski kayıtları ayıkla (günde bir kez): kayıt dosyası büyümesin.
   if [[ $(oku ayikla.gun) != $(date +%F) ]]; then
     local sinir; sinir=$(date -u -d "-$SAKLA_GUN days" +%FT%TZ)
     awk -F, -v s="$sinir" 'NR==1 || $1 >= s' "$KAYIT" > "$KAYIT.yeni" && mv "$KAYIT.yeni" "$KAYIT"
     find "$OLAY" -name '*.log' -mtime +"$SAKLA_GUN" -delete
     yaz ayikla.gun "$(date +%F)"
+  fi
+}
+
+# Yedek ve prova tazeliği (Aralık 2026, hata defteri: "Zamanlanmış iş akışları sessizce duruyordu"): gece yedeği ya da
+# aylık geri yükleme provası hiç çalışmazsa kimse haber vermiyordu; hata veren iş kendi bildirir, duran iş bildiremez.
+YEDEK_YER=${NOBETCI_YEDEK_YER:-/var/backups/postgres}
+PROVA_DOSYA=${NOBETCI_PROVA_DOSYA:-/var/lib/ysf-prova/son.json}
+yedek_denetle() {
+  local gun; gun=$(date +%F)
+  local son; son=$(ls -1t "$YEDEK_YER"/tum-veritabanlari_*.sql.gz 2>/dev/null | head -1)
+  local yas=999
+  [[ -n $son ]] && yas=$(( ( $(date +%s) - $(stat -c %Y "$son") ) / 3600 ))
+  if (( yas > 26 )) && [[ $(oku yedek.gun) != "$gun" ]]; then
+    haber "Gece yedeği alınmadı" "Son yedek: ${son:+$(basename "$son"), }$yas saat önce. Kayıt: sudo tail -30 /var/log/ysf-yedek.log"
+    yaz yedek.gun "$gun"
+  fi
+  if [[ -f $PROVA_DOSYA ]]; then
+    local pyas=$(( ( $(date +%s) - $(stat -c %Y "$PROVA_DOSYA") ) / 86400 ))
+    if (( pyas > 35 )) && [[ $(oku prova.gun) != "$gun" ]]; then
+      haber "Geri yükleme provası çalışmıyor" "Son prova $pyas gün önce. Elle: sudo ysf-prova ; zamanlama: cat /etc/cron.d/ysf-prova" 3
+      yaz prova.gun "$gun"
+    fi
   fi
 }
 
@@ -160,7 +185,8 @@ ozet() {
 case "${1:-}" in
   ozet) ozet "${2:-14}" ;;
   olaylar) for f in "$OLAY"/*-*.log; do [[ -e $f && $f != */kurulumlar.log ]] || continue; echo "=== $(basename "$f")"; head -45 "$f"; echo; done; [[ -f $OLAY/kurulumlar.log ]] && { echo "=== kurulumlar"; tail -20 "$OLAY/kurulumlar.log"; } ;;
+  yedek) yedek_denetle ;;
   dene) haber "Nöbetçi çalışıyor" "Deneme bildirimi: $(hostname), $(date '+%d.%m.%Y %H:%M')." 3; echo "Gönderildi." ;;
   "") olc ;;
-  *) echo "Kullanım: ysf-nobetci [ozet [gün] | olaylar | dene]" >&2; exit 2 ;;
+  *) echo "Kullanım: ysf-nobetci [ozet [gün] | olaylar | yedek | dene]" >&2; exit 2 ;;
 esac

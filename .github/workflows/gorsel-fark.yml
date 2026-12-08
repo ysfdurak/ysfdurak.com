@@ -1,0 +1,65 @@
+# Görsel fark testi: canlı sitelerin ilk ekranı telefonda (390 px) ve masaüstünde (1280 px) her gün çekilir, bir önceki
+# çekimle karşılaştırılır; yatay taşma ve konsol hatası görüntüye bakılmadan yakalanır (araclar/gorsel/gorsel.py başı).
+# Adresler: araclar/istemci/siteler.json (istemci performansıyla aynı liste). Bulgu varsa iş kırmızı olur (GitHub e-postası);
+# yeni yayındaki görünüm değişimi bulgu değildir, fark görüntüsü "gözden geçir" olarak özete ve iş çıktısına girer.
+name: gorsel-fark
+
+on:
+  schedule:
+    - cron: '23 2 * * *'   # her gün 05:23 (TR) = 02:23 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['araclar/gorsel/**', '.github/workflows/gorsel-fark.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gorsel-fark
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Playwright ve Pillow
+        run: |
+          pip install --quiet playwright pillow
+          python -m playwright install --with-deps chromium
+      # Bir önceki çekimler ve site başına durum. 7 gün kullanılmazsa silinir; o zaman ilk çekim yalnız taşma ve hata bakar.
+      - name: Önceki çekimleri geri yükle
+        uses: actions/cache/restore@v6
+        with:
+          path: onceki
+          key: gorsel-fark-${{ github.run_id }}
+          restore-keys: gorsel-fark-
+      - name: Yayın izleri
+        run: |
+          mkdir -p sonuc
+          python3 araclar/istemci/sec.py araclar/istemci/siteler.json /dev/null 1 > /dev/null
+      - name: Çek ve karşılaştır
+        id: cek
+        run: python3 araclar/gorsel/gorsel.py araclar/istemci/siteler.json sonuc/izler.json onceki yeni
+      - name: Özet
+        if: always()
+        run: cat yeni/ozet.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Çekimleri sakla (bir sonraki koşunun "önceki"si)
+        if: always()
+        run: rm -rf onceki && mv yeni onceki
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: onceki
+          key: gorsel-fark-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gorsel-fark
+          path: onceki
+          retention-days: 14

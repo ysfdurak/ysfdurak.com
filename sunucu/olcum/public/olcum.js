@@ -185,6 +185,36 @@
     ekle({ a: 'ara', s: ekranAdi, m: terim, n: Math.max(0, Math.min(9999, Number(sonuc) || 0)) });
   }
 
+  // --- Tarayıcı hataları (Aralık 2026): kullanıcının ekranında patlayan JavaScript hatası sessiz kalmasın ---
+  // Yalnız bu sitenin ve olcum.js'in dosyalarındaki hatalar sayılır; eklentiler ve başka sitelerin betikleri ("Script error.")
+  // atılır. Ağ kopması ve ResizeObserver uyarısı gibi kullanıcının elinde olmayan gürültü de atılır. İleti kısaltılır,
+  // tırnak içindeki metin sunucuda kod adına benzemiyorsa silinir. Bir sayfadan en çok 5 farklı hata gider.
+  var hataGorulen = {}, hataAdet = 0;
+  var GURULTU = /Failed to fetch|NetworkError|Load failed|AbortError|ResizeObserver loop|Script error/i;
+  function bizim(dosya) {
+    try { var o = new URL(dosya, location.href).origin; return o === location.origin || o === new URL(ADRES).origin; } catch (e) { return false; }
+  }
+  function yerAl(dosya, satir, sutun) {
+    return dosya ? String(dosya).split(/[?#]/)[0].split('/').pop().slice(0, 60) + (satir ? ':' + satir + (sutun ? ':' + sutun : '') : '') : '';
+  }
+  function hataBildir(ileti, yer) {
+    ileti = String(ileti || '').replace(/\s+/g, ' ').slice(0, 300);
+    if (!ileti || GURULTU.test(ileti) || hataAdet >= 5 || hataGorulen[ileti + '|' + yer]) return;
+    hataGorulen[ileti + '|' + yer] = 1;
+    hataAdet++;
+    ekle({ a: 'hata', s: ekranAdi, m: ileti, f: yer });
+  }
+  addEventListener('error', function (e) {
+    // Yakalama değil kabarcık evresi: resim/betik yükleme hataları pencereye ulaşmaz, yalnız çalışan kod hataları gelir.
+    if (e && e.message && e.filename && bizim(e.filename)) hataBildir(e.message, yerAl(e.filename, e.lineno, e.colno));
+  });
+  addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason;
+    var cerceve = r && r.stack && String(r.stack).match(/((?:https?:)?\/\/[^\s)]+?):(\d+):(\d+)/);
+    if (!cerceve || !bizim(cerceve[1])) return;
+    hataBildir((r.name || 'Error') + ': ' + (r.message || ''), yerAl(cerceve[1], cerceve[2], cerceve[3]));
+  });
+
   // --- Geri bildirim penceresi (Shadow DOM: uygulamanın stilleriyle çakışmaz) ---
   var kok, golge, pencere, sonOdak;
   var CSS = ':host{all:initial;--renk:' + RENK + '}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}' +
@@ -371,7 +401,7 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 4,
+    surum: 5,
     ekran: ekran,
     olay: olay,
     ara: ara,

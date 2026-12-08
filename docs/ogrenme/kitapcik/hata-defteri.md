@@ -416,6 +416,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.
 **Anahtar:** ağ hatası iletisi, kalıcı bildirim, sabit öğe neyi örtüyor
 
+### Telefon taklidinde taşma görünmüyordu
+**Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (7 Aralık 2026, yazılırken)
+**Ne oldu:** 120 karakterlik kod bloğu 390 px ekrandan taşıyordu ama araç "taşma yok" dedi.
+**Kök neden:** Telefon taklidinde (`is_mobile`) Chrome, taşan içeriği sığdırmak için pencereyi genişletir: `innerWidth` 390 değil 939 oldu, sayfa genişliğiyle eşitlendi. Taşan `pre` kutusunun kendisi 390 px kaldı; taşan, kutunun içeriğiydi.
+**Nasıl yakalandı:** Aracın kendi testi (bilerek taşan sayfa).
+**Düzeltme:** Ekran genişliği `document.documentElement.clientWidth` ile ölçülüyor; taşan öğe "kutudan çıkan" ya da "içeriği kutusundan taşan" en içteki öğe olarak raporlanıyor.
+**Kural:** Telefon görünümünde genişlik `innerWidth` ile değil `clientWidth` ile ölçülür. Bir denetim aracı yazarken önce onu bilerek bozulmuş örnekle dene.
+**Koruma:** `araclar/gorsel/test_gorsel.py` (taşan sayfa, öğe adıyla) her PR'da koşar.
+**Anahtar:** is_mobile, innerWidth büyür, clientWidth, en içteki taşan öğe
+
+### Test başka bir filtre yüzünden geçiyordu
+**Nerede:** Ölçüm betiği hata yakalama testi · `sunucu/olcum/test/tarayici_hata_test.py` (7 Aralık 2026)
+**Ne oldu:** "Başka kökenden dosyanın hatası gönderilmez" kuralı bilerek silindi; test yine geçti.
+**Kök neden:** Testteki başka site hatası tarayıcıda "Script error." olarak, dosya adı olmadan geliyordu; onu kökenden önce "gürültü" süzgeci atıyordu. Denenen kural hiç devreye girmiyordu.
+**Nasıl yakalandı:** Testi bilerek bozup kırmızıya dönüp dönmediğine bakarken.
+**Düzeltme:** Ayrı bir durum eklendi: dosya adı başka kökenden (tarayıcı eklentisi) olan hata. Kural silinince test artık kırmızı.
+**Kural:** Birden çok süzgeç arka arkaya çalışıyorsa her süzgeç için yalnız onu tetikleyen ayrı bir girdi yaz; her kuralı bir kez bilerek bozup testin kırmızıya döndüğünü gör.
+**Koruma:** `sunucu/olcum/test/tarayici_hata_test.py` → "eklenti hatası gönderildi" denetimi her PR'da koşar.
+**Anahtar:** süzgeç sırası, yanlış nedenle geçen test, bilerek boz
+
 ## Claude'un çalışma ortamı
 
 ### Sığ klonda "unrelated histories"
