@@ -84,7 +84,7 @@ jobs:
           # Ajan kritik/yüksek bulguda 1 ile çıkar: iş başarısız olmaz, uyarı düşer (sabah kontrolü günlükten okur)
           if [ -f sonuc/ajan-kod.txt ] && [ "$(cat sonuc/ajan-kod.txt)" != 0 ]; then echo "::warning::Ajan yük altında kritik/yüksek bulgu buldu (${{ matrix.hedef }} · ${{ matrix.kip }}; sonuc/ajan.txt)"; fi
           [ -f sonuc/ajan.txt ] && { echo '::group::ajan'; cat sonuc/ajan.txt; echo '::endgroup::'; } || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: yuk-${{ matrix.hedef }}-${{ matrix.kip }}
