@@ -75,5 +75,5 @@ jobs:
       - name: Caddyfile doğrulama
         run: |
           docker build -q -t ysf-caddy sunucu/altyapi/caddy
-          docker run --rm -e CF_API_TOKEN=deneme-belirteci -v "$PWD/sunucu/altyapi/Caddyfile:/etc/caddy/Caddyfile:ro" ysf-caddy \
+          docker run --rm -e CF_API_TOKEN=denemedenemedenemedenemedenemedenemedene -v "$PWD/sunucu/altyapi/Caddyfile:/etc/caddy/Caddyfile:ro" ysf-caddy \
             caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
