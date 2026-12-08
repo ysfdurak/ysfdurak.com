@@ -135,13 +135,5 @@
       "yer": "^(kesit\\.js|app/practice\\.js)$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
     }
-  ],
-  "unite-atolyesi": [
-    {
-      "kural": "csp",
-      "yer": "^uygulama/index\\.html$",
-      "bitis": "2027-01-31",
-      "neden": "Uygulama claude.ai artifact'i olarak açılıyor; çalışma ortamının eklediği betikle CSP uyumu denenmeden etiket konmaz. kaynak-kod/yap.py etiket eklenince özeti kendisi yazar. Karar maddesi, Aralık 2026."
-    }
   ]
 }
