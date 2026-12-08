@@ -5197,7 +5197,7 @@
         "dikkat": ""
       },
       "unite": "hata-defteri",
-      "bolum": "Bağımlılık ve CI",
+      "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
         "minimumReleaseAge",
         "istisna",
@@ -5205,7 +5205,7 @@
       ],
       "ipuclari": [
         "İvme · `pnpm-workspace.yaml`",
-        "Hata defteri › Bağımlılık ve CI",
+        "Hata defteri › Sunucu, yük ve yayın",
         "cross-spawn (kritik) ve minimatch…"
       ],
       "kaynak": [
@@ -5221,7 +5221,7 @@
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Ne yaparsın?",
       "cevap": "Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
       "unite": "hata-defteri",
-      "bolum": "Bağımlılık ve CI",
+      "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
         "minimumReleaseAge",
         "istisna",
@@ -5229,7 +5229,7 @@
       ],
       "ipuclari": [
         "İvme · `pnpm-workspace.yaml`",
-        "Hata defteri › Bağımlılık ve CI",
+        "Hata defteri › Sunucu, yük ve yayın",
         "cross-spawn (kritik) ve minimatch…"
       ],
       "kaynak": [
@@ -5262,7 +5262,7 @@
         "dikkat": ""
       },
       "unite": "hata-defteri",
-      "bolum": "Bağımlılık ve CI",
+      "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
         "önkoşul denetimi",
         "gerçek bilgisayar",
@@ -5271,7 +5271,7 @@
       ],
       "ipuclari": [
         "ShiftFlow · `calistir.bat`",
-        "Hata defteri › Bağımlılık ve CI",
+        "Hata defteri › Sunucu, yük ve yayın",
         "Windows denemesinde bilgisayardaki…"
       ],
       "kaynak": [
@@ -5287,7 +5287,7 @@
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Ne yaparsın?",
       "cevap": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. **Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32). **Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene. Koruma: `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
       "unite": "hata-defteri",
-      "bolum": "Bağımlılık ve CI",
+      "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
         "önkoşul denetimi",
         "gerçek bilgisayar",
@@ -5296,7 +5296,7 @@
       ],
       "ipuclari": [
         "ShiftFlow · `calistir.bat`",
-        "Hata defteri › Bağımlılık ve CI",
+        "Hata defteri › Sunucu, yük ve yayın",
         "Windows denemesinde bilgisayardaki…"
       ],
       "kaynak": [
@@ -5329,7 +5329,7 @@
         "dikkat": ""
       },
       "unite": "hata-defteri",
-      "bolum": "Bağımlılık ve CI",
+      "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
         "kararsız test",
         "yeniden deneme",
@@ -5337,7 +5337,7 @@
       ],
       "ipuclari": [
         "ShiftFlow · `web/e2e_test.py`",
-        "Hata defteri › Bağımlılık ve CI",
+        "Hata defteri › Sunucu, yük ve yayın",
         "CI'daki tarayıcı testi üç kez sayfa…"
       ],
       "kaynak": [
@@ -5353,7 +5353,7 @@
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Ne yaparsın?",
       "cevap": "Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
       "unite": "hata-defteri",
-      "bolum": "Bağımlılık ve CI",
+      "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
         "kararsız test",
         "yeniden deneme",
@@ -5361,7 +5361,7 @@
       ],
       "ipuclari": [
         "ShiftFlow · `web/e2e_test.py`",
-        "Hata defteri › Bağımlılık ve CI",
+        "Hata defteri › Sunucu, yük ve yayın",
         "CI'daki tarayıcı testi üç kez sayfa…"
       ],
       "kaynak": [
@@ -7005,6 +7005,73 @@
     {
       "id": "kq-hata-defteri-54",
       "tur": "yaz",
+      "soru": "Excel'de hücreye gitmek isterken formül çubuğuna yazıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Bir hücreyi seçmek için ekranın üst kısmına tıklandı; tıklama formül çubuğuna düştü, ardından Ad kutusuna yazılması gereken \"D97\" A90'ın formülüne eklenip kaydedildi. Hücre \"#####\" gösterince fark edildi ve Ctrl+Z ile geri alındı. Kök neden: Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı. Düzeltme: Hücreye gitmek için yalnız Ad kutusu kullanılıyor; her yazmadan sonra formül çubuğu ve hücre yakın görüntüyle denetleniyor. Kural: Excel'de bir hücreye gitmek için hücreye ya da çubuğa tıklama; Ad kutusuna adresi yaz. Yazmadan önce odağın nerede olduğunu (Ad kutusu adresi, düzenleme kipi işaretleri) görüntüyle doğrula. Koruma: `araclar/windows/excel_hazirla.py` yolu (metin Excel'e yazılmaz) ve bu kayıt; elle gezinmede kontrol adımı.",
+      "ozet": {
+        "konu": "Excel'de hücreye gitmek isterken formül çubuğuna yazıldı",
+        "arka": "**Nerede:** Windows · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)\n\n**Ne oldu:** Bir hücreyi seçmek için ekranın üst kısmına tıklandı; tıklama formül çubuğuna düştü, ardından Ad kutusuna yazılması gereken \"D97\" A90'ın formülüne eklenip kaydedildi. Hücre \"#####\" gösterince fark edildi ve Ctrl+Z ile geri alındı.\n\n**Kök neden:** Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı.\n\n**Nasıl yakalandı:** Yazmadan sonra alınan yakın görüntü.\n\n**Düzeltme:** Hücreye gitmek için yalnız Ad kutusu kullanılıyor; her yazmadan sonra formül çubuğu ve hücre yakın görüntüyle denetleniyor.\n\n**Kural:** Excel'de bir hücreye gitmek için hücreye ya da çubuğa tıklama; Ad kutusuna adresi yaz. Yazmadan önce odağın nerede olduğunu (Ad kutusu adresi, düzenleme kipi işaretleri) görüntüyle doğrula.\n\n**Koruma:** `araclar/windows/excel_hazirla.py` yolu (metin Excel'e yazılmaz) ve bu kayıt; elle gezinmede kontrol adımı.",
+        "nerede": "Windows · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)",
+        "ne": "Bir hücreyi seçmek için ekranın üst kısmına tıklandı; tıklama formül çubuğuna düştü, ardından Ad kutusuna yazılması gereken \"D97\" A90'ın formülüne eklenip kaydedildi. Hücre \"#####\" gösterince fark edildi ve Ctrl+Z ile geri alındı. Kök neden: Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı. Kural: Excel'de bir hücreye gitmek için hücreye ya da çubuğa tıklama; Ad kutusuna adresi yaz. Yazmadan önce odağın nerede olduğunu (Ad kutusu adresi, düzenleme kipi işaretleri) görüntüyle doğrula.",
+        "olay": "Bir hücreyi seçmek için ekranın üst kısmına tıklandı; tıklama formül çubuğuna düştü, ardından Ad kutusuna yazılması gereken \"D97\" A90'ın formülüne eklenip kaydedildi. Hücre \"#####\" gösterince fark edildi ve Ctrl+Z ile geri alındı.",
+        "kok": "Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı.",
+        "yakalama": "Yazmadan sonra alınan yakın görüntü.",
+        "duzeltme": "Hücreye gitmek için yalnız Ad kutusu kullanılıyor; her yazmadan sonra formül çubuğu ve hücre yakın görüntüyle denetleniyor.",
+        "kural": "Excel'de bir hücreye gitmek için hücreye ya da çubuğa tıklama; Ad kutusuna adresi yaz. Yazmadan önce odağın nerede olduğunu (Ad kutusu adresi, düzenleme kipi işaretleri) görüntüyle doğrula.",
+        "koruma": "`araclar/windows/excel_hazirla.py` yolu (metin Excel'e yazılmaz) ve bu kayıt; elle gezinmede kontrol adımı.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "formül çubuğu",
+        "Ad kutusu",
+        "odak",
+        "Ctrl+Z"
+      ],
+      "ipuclari": [
+        "Windows · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Bir hücreyi seçmek için ekranın üst…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Excel'de hücreye gitmek isterken formül çubuğuna yazıldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-54k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı. Ne yaparsın?",
+      "cevap": "Excel'de bir hücreye gitmek için hücreye ya da çubuğa tıklama; Ad kutusuna adresi yaz. Yazmadan önce odağın nerede olduğunu (Ad kutusu adresi, düzenleme kipi işaretleri) görüntüyle doğrula. Koruma: `araclar/windows/excel_hazirla.py` yolu (metin Excel'e yazılmaz) ve bu kayıt; elle gezinmede kontrol adımı.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "formül çubuğu",
+        "Ad kutusu",
+        "odak",
+        "Ctrl+Z"
+      ],
+      "ipuclari": [
+        "Windows · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Bir hücreyi seçmek için ekranın üst…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Excel'de hücreye gitmek isterken formül çubuğuna yazıldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-55",
+      "tur": "yaz",
       "soru": "PowerShell 5.1 Brotli'li sayfayı okuyamadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var. Kök neden: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı. Düzeltme: Sonuç depodan alındı; kitapçığa yanlış değer yazılmadı. Kural: PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula. Koruma: `araclar/guvenlik/tara.py` → `ps-brotli` kuralı (orta): `Accept-Encoding` satırında `br` olan .ps1 bulgu verir. `araclar/guvenlik/test_tara.py` ile denenir.",
       "ozet": {
@@ -7045,7 +7112,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-54k",
+      "id": "kq-hata-defteri-55k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar… Ne yaparsın?",
       "cevap": "PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim \"hiçbirinde yok\" diyorsa bir örneği başka yoldan doğrula. Koruma: `araclar/guvenlik/tara.py` → `ps-brotli` kuralı (orta): `Accept-Encoding` satırında `br` olan .ps1 bulgu verir. `araclar/guvenlik/test_tara.py` ile denenir.",

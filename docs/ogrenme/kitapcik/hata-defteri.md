@@ -252,8 +252,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).
 **Anahtar:** zaman penceresi, takvim günü, geriye dönük veri kuralı
 
-## Bağımlılık ve CI
-
 ### Dependabot güvenlik güncellemeleri günlerce düştü
 **Nerede:** İvme · `pnpm-workspace.yaml`
 **Ne oldu:** cross-spawn (kritik) ve minimatch yamaları 4 Aralık'tan beri kurulamadı; 5 güvenlik uyarısı açık kaldı.
@@ -532,6 +530,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Kullanıcının bilgisayarında pano güvenilir değildir. Uzun metni Excel'e yazmak yerine dosyayı hazırlayıp kopyala; yazmak şartsa F2 ile hücre içine yaz ve her yazmadan sonra hücreyi ve bir alt satırı görüntüyle kontrol et.
 **Koruma:** `araclar/windows/excel_hazirla.py`: metin bilgisayardaki Excel'e yazılmaz; dosya burada hazırlanır, hedef dışında tek hücre değiştiyse hata verir. `araclar/windows/test_excel_hazirla.py` (komşu hücre ezilmesini bilerek üretip yakalar) her PR'da koşar; `CLAUDE.md` bu yolu zorunlu kılar.
 **Anahtar:** F2 düzenleme kipi, pano, komşu hücre
+
+### Excel'de hücreye gitmek isterken formül çubuğuna yazıldı
+**Nerede:** Windows · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)
+**Ne oldu:** Bir hücreyi seçmek için ekranın üst kısmına tıklandı; tıklama formül çubuğuna düştü, ardından Ad kutusuna yazılması gereken "D97" A90'ın formülüne eklenip kaydedildi. Hücre "#####" gösterince fark edildi ve Ctrl+Z ile geri alındı.
+**Kök neden:** Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı.
+**Nasıl yakalandı:** Yazmadan sonra alınan yakın görüntü.
+**Düzeltme:** Hücreye gitmek için yalnız Ad kutusu kullanılıyor; her yazmadan sonra formül çubuğu ve hücre yakın görüntüyle denetleniyor.
+**Kural:** Excel'de bir hücreye gitmek için hücreye ya da çubuğa tıklama; Ad kutusuna adresi yaz. Yazmadan önce odağın nerede olduğunu (Ad kutusu adresi, düzenleme kipi işaretleri) görüntüyle doğrula.
+**Koruma:** `araclar/windows/excel_hazirla.py` yolu (metin Excel'e yazılmaz) ve bu kayıt; elle gezinmede kontrol adımı.
+**Anahtar:** formül çubuğu, Ad kutusu, odak, Ctrl+Z
 
 ### PowerShell 5.1 Brotli'li sayfayı okuyamadı
 **Nerede:** Windows · canlı site denetim betiği (7 Aralık 2026)
