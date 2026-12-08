@@ -116,6 +116,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_recovery.py` → `test_iki_acik_ornek_birbirinin_yedegini_bozmaz` (ShiftFlow).
 **Anahtar:** çoklu örnek, dosya kilidi, msvcrt.locking, fcntl.flock, otomatik yedek
 
+### Eski paketin kurulum betiği yeni dosyayı uyarısız eski sürüme döndürdü
+**Nerede:** Bütçe Sapması · Excel makrosu, `Kurulum.vbs` güncelleme yolu (8 Aralık 2026)
+**Ne oldu:** Paketin `vba` klasöründe bir önceki günün modülleri dururken betik "güncelle" ile çalıştırıldı; elle alınmış düzeltmeler (İngilizce düğme yazıları) sessizce geri gitti, düğmeler Türkçeye döndü.
+**Kök neden:** Betik "paketteki modüller her zaman yenidir" varsayıyordu; ne pakette ne dosyada karşılaştırılabilir bir sürüm vardı.
+**Nasıl yakalandı:** Canlı kontrolde önce/sonra dosya karşılaştırması: hücreler aynı ama düğme yazıları farklı; paketteki `MakroPanel.bas` depodakiyle farklı çıktı.
+**Düzeltme:** `MakroOrtak.MAKRO_SURUM`; betik dosyadaki sürüm paketten yeniyse varsayılanı Hayır olan bir soru sorar (Bütçe #39).
+**Kural:** Bir dosyanın içine kod kuran her güncelleyici (makro, eklenti, şablon) yazmadan önce "kurduğum sürüm mevcut olandan eski mi?" diye bakmalı; sürüm elle artırılıyorsa CI unutulmasını yakalamalı.
+**Koruma:** Bütçe Sapması deposunda `vba_araclari.py kontrol` modül değişip sürüm artmazsa düşer; `test_vba_araclari.py` betikteki gerçek `SurumOku`/`SurumSira` kodunu Windows'ta `cscript` ile sınar (CI kurulum-vbs işi).
+**Anahtar:** sürüm düşürme, downgrade, Kurulum.vbs, VBA modülü, güncelleme
+
 ## Güvenlik ve gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
