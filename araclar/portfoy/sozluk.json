@@ -1,0 +1,11 @@
+{
+  "_aciklama": "Projeler arası aynı iş, aynı ad. Her kavramın 'kanon' adı ve projelerde görülen diğer adları. kanon null ise karar bekliyor (aylık turda sorulur). araclar/portfoy/sozluk.py hangi projenin hangi adı kullandığını raporlar. Karar verilen kavram tara.py 'ortak-sozluk' kuralına taşınır ve bulgu olur.",
+  "kavramlar": [
+    {"kavram": "Geri bildirim bağlantısı", "kanon": null, "adlar": ["Geri bildirim ver", "Sorun bildir", "Görüş bildir"]},
+    {"kavram": "Tabloyu dosyaya alma", "kanon": null, "adlar": ["Excel'e aktar", "Dışa aktar", "CSV indir", "Excel olarak indir"]},
+    {"kavram": "Yardım sayfası", "kanon": null, "adlar": ["Nasıl çalışır?", "Nasıl çalışır", "Yardım", "Kılavuz"]},
+    {"kavram": "Örnek veriyle başlama", "kanon": null, "adlar": ["Örnek veriyle dene", "Örnekle dene", "Örnek yükle", "Örnek veri yükle", "Demo verisi"]},
+    {"kavram": "Her şeyi sıfırlama", "kanon": null, "adlar": ["Sıfırla", "Baştan başla"]},
+    {"kavram": "Kaynak kod bağlantısı", "kanon": "Kaynak kod", "adlar": ["Kaynak kod", "Kaynak kodu", "Kaynak Kod"]}
+  ]
+}

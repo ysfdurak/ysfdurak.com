@@ -7,7 +7,7 @@ name: statik-ajan
 
 on:
   schedule:
-    - cron: '23 2 * * 1'   # Pazartesi 05:23 (TR)
+    - cron: '23 2 * * *'   # her gece 05:23 TR = 02:23 UTC (gece yük testiyle aynı gece; Aralık 2026: haftalıktan geceliğe)
   workflow_dispatch:
   push:
     paths: ['araclar/ajan/**', 'sablonlar/kurum-paketi/yuk/ajan.py', '.github/workflows/statik-ajan.yml']
@@ -63,7 +63,9 @@ jobs:
           P=gezgin,telefon,erisim
           [ "${{ matrix.site.dosya }}" = true ] && P=$P,dosya
           set +e
-          python3 sablonlar/kurum-paketi/yuk/ajan.py --adres http://127.0.0.1:8765/ --senaryo araclar/ajan/statik_senaryo.py \
+          # Projenin kendi senaryosu (tests/yuk/senaryo.py) varsa o, yoksa genel statik senaryo
+          SEN=araclar/ajan/statik_senaryo.py; [ -f hedef/tests/yuk/senaryo.py ] && SEN=hedef/tests/yuk/senaryo.py
+          python3 sablonlar/kurum-paketi/yuk/ajan.py --adres http://127.0.0.1:8765/ --senaryo "$SEN" \
             --cikti sonuc --sure 900 --personalar "$P" --etiket "${{ matrix.site.ad }} · statik" | tee sonuc.txt
           kod=${PIPESTATUS[0]}
           grep -E '^(BULGU|ÖZET)' sonuc.txt >> "$GITHUB_STEP_SUMMARY" || true

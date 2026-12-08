@@ -783,6 +783,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** CI'daki kapsam ve güvenlik taraması her seferinde taze `--depth 1` klonla çalışır; yerel çalıştırma yalnız aday listesi verir (`docs/KONTROL_LISTESI.md` → doğrulanmış/aday).
 **Anahtar:** eski klon, yanlış pozitif, kapsam
 
+### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
+**Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
+**Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.
+**Kök neden:** Sayı sitede elle yazılıyor, içerik büyüdükçe kimse karşılaştırmıyordu; aynı sayı dört ayrı dosyada geçiyordu.
+**Nasıl yakalandı:** Kullanıcının "kontrollerde sayıları içerikle karşılaştır" isteği üzerine yazılan karşılaştırma ilk çalıştırmada.
+**Düzeltme:** Sayılar içerik dosyalarından alınıp düzeltildi (TR ve EN); karşılaştırma haftalık taramaya bağlandı.
+**Kural:** Sitede ya da belgede yazan her sayı, projenin makinece okunan bir kaynağına (içerik manifesti, sayım testi) bağlanır; yeni sayı yazılınca `araclar/portfoy/sayilar.json`'a satırı eklenir.
+**Koruma:** `araclar/portfoy/sayilar.py` haftalık güvenlik taramasında (fark varsa issue açık kalır) ve aylık turda; testi `test_kapsam.py` → `Sayilar`.
+**Anahtar:** sayı tutarsızlığı, ders sayısı, iddia = kanıt, Kesit
+
+### Gece testinde ajan k6 ile ölçülen projelere hiç girmiyordu
+**Nerede:** ysfdurak.com `sablonlar/kurum-paketi/yuk/ortak/calistir.sh` · Destek, İvme, Arıza (8 Aralık 2026)
+**Ne oldu:** Kullanıcı gibi deneyen ajan yalnız `senaryo` alanı olan hedeflerde koşuyordu. Yükü k6 ile ölçülen Destek'in tarayıcı senaryosu vardı ama ajan hiç girmiyordu; İvme ve Arıza'nın senaryosu yoktu, Arıza, Pusula ve İvme gece hedefleri arasında da değildi.
+**Kök neden:** Yük senaryosu ile ajanın giriş senaryosu aynı alana bağlanmıştı; k6'ya geçen projede ajan sessizce düştü.
+**Nasıl yakalandı:** Kullanıcının "her projede ajan senaryosu var mı, gece testinde hepsi komşularıyla denensin" kontrolünde.
+**Düzeltme:** `ajan_senaryo` alanı; Arıza ve İvme'ye senaryo (İvme'de ilk koşu iki küçük dokunma alanı buldu); Pusula, Arıza ve İvme gece hedeflerine eklendi; statik ajan haftalıktan geceliğe alındı ve projenin kendi senaryosunu kullanıyor.
+**Kural:** Her arayüzlü proje gece testinde hem yük hem ajan alır; ajanın giriş yolu yükün ölçüm aracından bağımsızdır.
+**Koruma:** `araclar/portfoy/matris.py` her projenin gece ve ajan durumunu tabloya döker (aylık tur); `kapsam.py` ajan senaryosu dosyasını depoda arar.
+**Anahtar:** ajan, gece yük testi, k6, komşu yük, kapsam
+
+### Genel statik senaryo yalnız h1/header/main bekliyordu
+**Nerede:** ysfdurak.com `araclar/ajan/statik_senaryo.py` · Kesit SQL, Python, Power BI (8 Aralık 2026)
+**Ne oldu:** Statik ajan bu üç sitede "kapsam düşük" uyardı: açılış ekranında h1, header ya da main yoktu, adımların yarısı zaman aşımına düştü; ajan yalnız açılış ekranını görüyordu.
+**Kök neden:** Genel senaryo belirli bir sayfa iskeletini varsayıyordu ve menüdeki ekranlara hiç gitmiyordu.
+**Nasıl yakalandı:** Statik ajanın kapsam uyarısı (PR #241'in kontrolleri).
+**Düzeltme:** Görünür başlık, menü ya da kenar çubuğundan biri yeterli; yeni `gez` adımı menüdeki ilk ekranları açar. Üç Kesit sitesi ve üç diğer statik sitede yeniden denendi.
+**Kural:** Genel senaryo sayfa iskeleti varsaymaz; kapsam uyarısı veren site için önce genel senaryo, yetmezse projenin `tests/yuk/senaryo.py` dosyası.
+**Koruma:** `statik-ajan.yml` kapsam düşükse uyarı verir; ajan.py "kapsam" bulgusu (orta) üretir.
+**Anahtar:** statik ajan, genel senaryo, kapsam, Kesit
+
 ### Statik HTML taraması sunucunun eklediği etiketleri görmedi
 **Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
 **Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi "yok" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.

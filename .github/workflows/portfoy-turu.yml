@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
       - name: Depoları klonla (kapsam denetimi depo içine de bakar)
         run: |
           mkdir -p ../depolar
@@ -35,7 +38,14 @@ jobs:
             --jq '.[] | select(.fork|not) | select(.archived|not) | .name' > hesap.txt || : > hesap.txt
           python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md || true
           gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" > issues.json
+          python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md || true
           python3 araclar/portfoy/tur.py --issues issues.json --kapsam kapsam.md > tur.md
+          # Projeler arası ad tutarlılığı ve tanıtım videosu güncelliği: karar soruları
+          { echo; python3 araclar/portfoy/sozluk.py --depolar ../depolar || true; } >> tur.md
+          node --experimental-strip-types --no-warnings araclar/portfoy/projeler.mjs > projeler.json
+          { echo; GITHUB_TOKEN="$GH_TOKEN" python3 araclar/portfoy/video.py projeler.json || true; } >> tur.md
+          # Proje başına durum tablosu (sürümler, İngilizce, kurum kiti, yük, gece, ajan, video)
+          { echo; python3 araclar/portfoy/matris.py --projeler projeler.json; } >> tur.md
           cat tur.md >> "$GITHUB_STEP_SUMMARY"
       - name: Issue aç
         env:

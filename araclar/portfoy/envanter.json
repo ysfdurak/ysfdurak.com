@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}.",
+  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar.",
   "depolar": {
     "ysfdurak.com": {
       "tur": [
@@ -12,14 +12,35 @@
         "olcum"
       ],
       "veri": true,
-      "yedek_adi": "postgres"
+      "yedek_adi": "postgres",
+      "surumler": [
+        "tarayıcı"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Portföy sitesi"
+      }
     },
     "ysfdurak.github.io": {
       "tur": [
         "statik"
       ],
       "istemci": "kesit-merkez",
-      "ajan": "kesit-merkez"
+      "ajan": "kesit-merkez",
+      "surumler": [
+        "tarayıcı"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Kesit giriş sayfası"
+      }
     },
     "aday_atolyesi": {
       "tur": [
@@ -29,7 +50,19 @@
       "ajan": "depo",
       "yuk": [
         "depo:.github/workflows/yuk-testi.yml"
-      ]
+      ],
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)"
+      ],
+      "ingilizce": {
+        "durum": "kismi",
+        "degerlendirme": "Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Worker: İvme gibi iki yol (kurumun Cloudflare hesabı ya da Docker'da workerd), KURULUM.md ve Release kiti gerekir"
+      }
     },
     "ivme-oneri-kaizen": {
       "tur": [
@@ -45,6 +78,17 @@
           "gerekce": "İvme'nin tarayıcı senaryosu (tests/yuk/senaryo.py) henüz yok; k6 yükü var",
           "bitis": "2027-01-31"
         }
+      },
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "hazir"
       }
     },
     "pusula-is-takip": {
@@ -57,7 +101,18 @@
         "pusula"
       ],
       "veri": true,
-      "yedek_adi": "pusula"
+      "yedek_adi": "pusula",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker ve pilot kurulum belgesi var; Release kurulum kiti ve kurum kipi belgesi yok"
+      }
     },
     "destek-merkezi": {
       "tur": [
@@ -70,7 +125,17 @@
         "destek"
       ],
       "veri": true,
-      "yedek_adi": "destek"
+      "yedek_adi": "destek",
+      "surumler": [
+        "tarayıcı",
+        "masaüstü (Access istemcisi)"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "hazir"
+      }
     },
     "diyalog-atolyesi": {
       "tur": [
@@ -81,7 +146,19 @@
       "yuk": [
         "diyalog"
       ],
-      "veri": false
+      "veri": false,
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker var; yapay zekâ anahtarı kurumdan, KURULUM.md ve Release kiti yok"
+      }
     },
     "termin-olasiligi": {
       "tur": [
@@ -92,7 +169,18 @@
       "yuk": [
         "termin"
       ],
-      "veri": false
+      "veri": false,
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker ve KURULUM.md var; Release kurulum kiti yok"
+      }
     },
     "nabiz": {
       "tur": [
@@ -105,7 +193,19 @@
         "nabiz-kurum"
       ],
       "veri": true,
-      "yedek_adi": "nabiz"
+      "yedek_adi": "nabiz",
+      "surumler": [
+        "tarayıcı (telefon öncelikli)",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: TPM evrensel; Arıza Defteri ve Nabız Analiz ile birlikte (pilottan sonra)"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+      }
     },
     "zimmet": {
       "tur": [
@@ -118,7 +218,19 @@
         "zimmet-kurum"
       ],
       "veri": true,
-      "yedek_adi": "zimmet"
+      "yedek_adi": "zimmet",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: zimmet takibi evrensel (pilottan sonra, düşük efor)"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+      }
     },
     "kalkan": {
       "tur": [
@@ -131,7 +243,19 @@
         "kalkan-kurum"
       ],
       "veri": true,
-      "yedek_adi": "kalkan"
+      "yedek_adi": "kalkan",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Düşük öncelik: Fine-Kinney evrensel ama İSG mevzuat atıfları Türkiye'ye özgü"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+      }
     },
     "emanet": {
       "tur": [
@@ -144,7 +268,19 @@
         "emanet-kurum"
       ],
       "veri": true,
-      "yedek_adi": "emanet"
+      "yedek_adi": "emanet",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: kişiye bağımlılık riski evrensel; Usta çağrı modeli Türkçe metinle eğitildi (orta efor)"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker, kurum kipi ve KURULUM.md var; Release kurulum kiti yok"
+      }
     },
     "ariza-defteri": {
       "tur": [
@@ -162,6 +298,18 @@
           "gerekce": "Tarayıcı testleri var (tests/tarayici) ama ortak ajan senaryosu (tests/yuk/senaryo.py) pilot yayından (16 Aralık) sonra yazılacak",
           "bitis": "2027-01-15"
         }
+      },
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: Nabız ile birlikte"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker var; kurum kipi, KURULUM.md ve Release kiti yok"
       }
     },
     "nabiz-analiz": {
@@ -179,6 +327,18 @@
         "ajan": {
           "gerekce": "Arayüzü yok"
         }
+      },
+      "surumler": [
+        "Python servisi",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: rapor metinleri, Nabız ile birlikte"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Docker var; KURULUM.md ve Release kiti yok"
       }
     },
     "kiyas": {
@@ -186,42 +346,110 @@
         "statik"
       ],
       "istemci": "kiyas",
-      "ajan": "kiyas"
+      "ajan": "kiyas",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "sorgu-haritasi": {
       "tur": [
         "statik"
       ],
       "istemci": "sorgu-haritasi",
-      "ajan": "sorgu-haritasi"
+      "ajan": "sorgu-haritasi",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Release ve KURULUM.md var; sitede \"Kurumunuzda kurun\" alanı yok"
+      }
     },
     "sentetik-veri-atolyesi": {
       "tur": [
         "statik"
       ],
       "istemci": "sentetik",
-      "ajan": "sentetik"
+      "ajan": "sentetik",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "tesvik-laboratuvari": {
       "tur": [
         "statik"
       ],
       "istemci": "tesvik",
-      "ajan": "tesvik"
+      "ajan": "tesvik",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "measure-sieve": {
       "tur": [
         "statik"
       ],
       "istemci": "measure-sieve",
-      "ajan": "measure-sieve"
+      "ajan": "measure-sieve",
+      "surumler": [
+        "tarayıcı",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "sirdas": {
       "tur": [
         "statik"
       ],
       "istemci": "sirdas",
-      "ajan": "sirdas"
+      "ajan": "sirdas",
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)",
+        "MCP",
+        "Excel eklentisi (yapımda, PR #17)"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "durus-ergonomi": {
       "tur": [
@@ -229,7 +457,19 @@
         "masaustu"
       ],
       "istemci": "durus",
-      "ajan": "durus"
+      "ajan": "durus",
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)",
+        "Windows"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Kurulum ve taşınabilir exe var; kurum dağıtım notu ve KURULUM.md yok"
+      }
     },
     "video-zaman-etudu": {
       "tur": [
@@ -237,7 +477,18 @@
         "masaustu"
       ],
       "istemci": "zaman-etudu",
-      "ajan": "zaman-etudu"
+      "ajan": "zaman-etudu",
+      "surumler": [
+        "tarayıcı",
+        "Windows"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Windows zip var; kurum dağıtım notu ve KURULUM.md yok"
+      }
     },
     "butce-sapmasi-rapor-otomasyonu": {
       "tur": [
@@ -245,14 +496,37 @@
         "masaustu"
       ],
       "istemci": "butce",
-      "ajan": "butce"
+      "ajan": "butce",
+      "surumler": [
+        "tarayıcı (demo)",
+        "Windows (Python + Excel makrosu)"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Masaüstü: Python paketi ve Excel makrolu kitap için Release, kurum dağıtım notu ve KURULUM.md gerekir"
+      }
     },
     "kivilcim-zihin-oyunlari": {
       "tur": [
         "statik"
       ],
       "istemci": "kivilcim",
-      "ajan": "kivilcim"
+      "ajan": "kivilcim",
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)"
+      ],
+      "ingilizce": {
+        "durum": "yok",
+        "degerlendirme": "Olsa iyi: oyunların çoğu dilden bağımsız; kelime oyunları Türkçe kalır (düşük-orta efor)"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "kesit-sql": {
       "tur": [
@@ -264,6 +538,18 @@
         "durum": {
           "gerekce": "DURUM.md kaynak dalında (main yalnız yayın dosyalarını taşır); tools/durum-kontrol.mjs kaynakta CI'da"
         }
+      },
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
       }
     },
     "kesit-python": {
@@ -276,6 +562,19 @@
         "durum": {
           "gerekce": "DURUM.md kaynak dalında (main yalnız yayın dosyalarını taşır); tools/durum-kontrol.mjs kaynakta CI'da"
         }
+      },
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
       }
     },
     "kesit-powerbi": {
@@ -288,6 +587,18 @@
         "durum": {
           "gerekce": "DURUM.md kaynak dalında (main yalnız yayın dosyalarını taşır); tools/durum-kontrol.mjs kaynakta CI'da"
         }
+      },
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
       }
     },
     "kesit-istatistik": {
@@ -295,14 +606,39 @@
         "statik"
       ],
       "istemci": "kesit-istatistik",
-      "ajan": "kesit-istatistik"
+      "ajan": "kesit-istatistik",
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "kesit-excel": {
       "tur": [
         "statik"
       ],
       "istemci": "kesit-excel",
-      "ajan": "kesit-excel"
+      "ajan": "kesit-excel",
+      "surumler": [
+        "tarayıcı",
+        "telefon (PWA)",
+        "MCP"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+      }
     },
     "ingilizce-ogrenme-atolyesi": {
       "tur": [
@@ -315,6 +651,17 @@
           "gerekce": "Bu oturumun erişimi yok; proje kendi sohbetinde yürüyor (kullanıcı Aralık 2026 turunda kapsam dışı tuttu). Haftalık tarama herkese açık klonlar",
           "bitis": "2027-01-15"
         }
+      },
+      "surumler": [
+        "tarayıcı"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Türkçe konuşana İngilizce öğretir"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Statik: dist zip + iç ağ rehberi gerekir"
       }
     },
     "ShiftFlow": {
@@ -323,7 +670,18 @@
         "masaustu"
       ],
       "istemci": "shiftflow",
-      "ajan": "shiftflow"
+      "ajan": "shiftflow",
+      "surumler": [
+        "Windows",
+        "tarayıcı (demo)"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "kismi",
+        "eksik": "Windows paketi var; kurum dağıtım notu (sessiz kurulum, Intune) ve KURULUM.md yok"
+      }
     },
     "unite-atolyesi": {
       "tur": [
@@ -339,6 +697,17 @@
         "guvenlik": {
           "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py"
         }
+      },
+      "surumler": [
+        "claude.ai yapıtı"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "AÖF dersleri için, kişisel"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Kişisel"
       }
     }
   }

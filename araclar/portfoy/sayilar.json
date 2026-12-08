@@ -1,0 +1,21 @@
+{
+  "_aciklama": "Sitede yazan sayı ↔ projenin kendi kaynağındaki sayı. araclar/portfoy/sayilar.py karşılaştırır (haftalık güvenlik taramasında ve aylık turda). site: projects.ts'te sayıyı yakalayan desen (ilk grup). kaynak: depodaki makinece okunan dosya (json yolu) ya da README deseni. README de bir iddiadır; içerik dosyası varsa o tercih edilir. yer: sayının yazdığı dosya başka depodaysa {depo, dosya} (varsayılan ysfdurak.com/src/data/projects.ts).",
+  "iddialar": [
+    {"ad": "Kesit SQL ders", "site": "Kesit SQL: ([0-9.]+) ders", "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}},
+    {"ad": "Kesit SQL alıştırma", "site": "Kesit SQL: [0-9.]+ ders ve ([0-9.]+) alıştırma", "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "([0-9.]+) alıştırma"}},
+    {"ad": "Kesit Power BI ders", "site": "Kesit Power BI: ([0-9.]+) ders", "depo": "kesit-powerbi", "kaynak": {"dosya": "content-manifest.json", "json": "lessons"}},
+    {"ad": "Kesit Power BI alıştırma", "site": "Kesit Power BI: [0-9.]+ ders ve ([0-9.]+) alıştırma", "depo": "kesit-powerbi", "kaynak": {"dosya": "content-manifest.json", "json": "lessonExercises"}},
+    {"ad": "Kesit Python ders", "site": "Kesit Python: ([0-9.]+) ders", "depo": "kesit-python", "kaynak": {"dosya": "release-manifest.json", "json": "counts.lessons"}},
+    {"ad": "Kesit Python alıştırma", "site": "Kesit Python: [0-9.]+ ders ve ([0-9.]+) alıştırma", "depo": "kesit-python", "kaynak": {"dosya": "release-manifest.json", "json": "counts.exercises"}},
+    {"ad": "Kesit İstatistik ders", "site": "Kesit İstatistik: [0-9]+ modülde ([0-9.]+) ders", "depo": "kesit-istatistik", "kaynak": {"dosya": "README.md", "desen": "([0-9.]+) ders"}},
+    {"ad": "Kesit Excel ders", "site": "Kesit Excel: ([0-9.]+) ders", "depo": "kesit-excel", "kaynak": {"dosya": "README.md", "desen": "([0-9.]+) ders, [0-9.]+ denetlenen alıştırma"}},
+    {"ad": "Kesit Excel alıştırma", "site": "Kesit Excel: [0-9.]+ ders ve ([0-9.]+) alıştırma", "depo": "kesit-excel", "kaynak": {"dosya": "README.md", "desen": "[0-9.]+ ders, ([0-9.]+) denetlenen alıştırma"}},
+    {"ad": "Kesit merkez vaka: SQL ders", "site": "SQL ([0-9.]+) ders ve", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}},
+    {"ad": "Kesit merkez vaka: SQL alıştırma", "site": "SQL [0-9.]+ ders ve ([0-9.]+) alıştırma", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "([0-9.]+) alıştırma"}},
+    {"ad": "Kesit merkez vaka: Power BI ders", "site": "Power BI ([0-9.]+) ders ve", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-powerbi", "kaynak": {"dosya": "content-manifest.json", "json": "lessons"}},
+    {"ad": "Kesit merkez vaka: Power BI alıştırma", "site": "Power BI [0-9.]+ ders ve ([0-9.]+) alıştırma", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-powerbi", "kaynak": {"dosya": "content-manifest.json", "json": "lessonExercises"}},
+    {"ad": "Kesit merkez vaka: Python ders", "site": "Python ([0-9.]+) ders ve", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-python", "kaynak": {"dosya": "release-manifest.json", "json": "counts.lessons"}},
+    {"ad": "Kesit merkez vaka: Python alıştırma", "site": "Python [0-9.]+ ders ve ([0-9.]+) alıştırma", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-python", "kaynak": {"dosya": "release-manifest.json", "json": "counts.exercises"}},
+    {"ad": "Kesit mülakat notu: SQL ders", "site": "Kesit SQL'de ([0-9.]+) ders", "yer": {"depo": "ysfdurak.github.io", "dosya": "docs/MULAKAT.md"}, "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}}
+  ]
+}

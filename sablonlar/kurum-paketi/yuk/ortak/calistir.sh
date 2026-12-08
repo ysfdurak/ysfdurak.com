@@ -27,7 +27,7 @@ KAYIT_KULLANICI="${KAYIT_KULLANICI:-12}"
 KAYIT_SURE="${KAYIT_SURE:-120}"
 PARCA="${PARCA:-4}"
 # AJAN=1: kullanıcılar gelip yük tepeye çıkınca (YAYILMA sn sonra) hedefte kullanıcı gibi deneyen ajan da koşar (../ajan.py).
-# Yalnız senaryo.py'si olan hedeflerde (k6'lı Pusula'nın ajanı kendi deposunda: tests/ajan, yuk-testi.yml).
+# Senaryosu (ajan_senaryo ya da senaryo) olan hedeflerde (k6'lı Pusula'nın ajanı kendi deposunda: tests/ajan, yuk-testi.yml).
 AJAN="${AJAN:-0}"
 # Denenecek dallar: ortam değişkeni ya da (test dalında) dallar.txt; ana dalda dosya yoktur
 DALLAR="${DALLAR:-$(tr -d ' \n' < "$BURASI/dallar.txt" 2>/dev/null || true)}"
@@ -236,7 +236,8 @@ PY
 done
 # Kullanıcı gibi deneyen ajan: yük tepedeyken hedefte (senaryosuyla girer, uç durumları dener)
 AJAN_PID=
-hsen=$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$HEDEF")
+# ajan_senaryo: yükü k6 ile ölçülen projelerde (Destek, İvme) ajanın tarayıcı girişi; yoksa yük senaryosu kullanılır
+hsen=$(q 'print(d[sys.argv[1]].get("ajan_senaryo") or d[sys.argv[1]].get("senaryo",""))' "$HEDEF")
 if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
   eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$HEDEF")"
   ( sleep "$YAYILMA"
