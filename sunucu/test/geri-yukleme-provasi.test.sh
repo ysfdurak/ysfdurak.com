@@ -35,6 +35,7 @@ case $1 in
     [[ $vt == postgres ]] || pgu "$PGBIN/psql" -h "$T" -p 55432 -U admin -d postgres -qc "CREATE DATABASE \"$vt\"" || exit 1
     echo kimlik ;;
   logs) echo "PostgreSQL init process complete; ready for start up." ;;
+  ps) printf '%s\n' postgres ${SAHTE_KAPLAR:-} ;;
   exec)
     shift; [[ $1 == -i ]] && shift
     read -r _ port < <(kume "$1") || { echo "kap yok: $1" >&2; exit 1; }
@@ -99,4 +100,19 @@ bekle "yedek 48 saatten eskiyse başarısız (gece yedeği durmuş)" 1 'saat ön
 
 Y=$(yedek_al "1 hour ago"); head -c 200 "$Y" > "$Y.y" && mv "$Y.y" "$Y"
 bekle "bozuk gzip başarısız" 1 'yedek bozuk'
+# SQLite uygulamaları (Aralık 2026): gece yedeğinin bıraktığı <uygulama>_<zaman>.db.gz dosyaları da açılıp denetlenir
+sqlite_yedek() { # $1 uygulama, $2 zaman, $3 satır
+  local f; f="$T/yedek/${1}_$(date -d "$2" +%Y-%m-%d_%H%M).db"
+  python3 -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); c.execute('CREATE TABLE etiket(id INTEGER PRIMARY KEY, ad TEXT)'); c.executemany('INSERT INTO etiket(ad) VALUES (?)', [('e',)]*int(sys.argv[2])); c.commit()" "$f" "$3"
+  gzip -f "$f"
+}
+yedek_al "1 hour ago" >/dev/null
+sqlite_yedek nabiz "2 hours ago" 250
+export SAHTE_KAPLAR="nabiz kalkan"
+bekle "SQLite yedeği açılır ve özete girer; yedeği olmayan uygulama not düşülür" 0 'SQLite: nabiz (1 tablo, 250 satır).*yedeği olmayan.*kalkan'
+rm -f "$T/yedek/"nabiz_*; sqlite_yedek nabiz "3 days ago" 250
+bekle "SQLite yedeği 48 saatten eskiyse başarısız" 1 'nabiz yedeği .* saat önce alınmış'
+rm -f "$T/yedek/"nabiz_*; echo bozuk > "$T/yedek/nabiz_$(date +%Y-%m-%d_%H%M).db.gz"
+bekle "bozuk SQLite yedeği başarısız" 1 'nabiz yedeği bozuk'
+unset SAHTE_KAPLAR
 exit $HATA

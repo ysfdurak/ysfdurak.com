@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '26'
       # Site başına son yayın izi ve son değerler. Önbellek 7 gün kullanılmazsa silinir; o zaman ilk koşu hepsini ölçer.
       - name: Durumu geri yükle
         uses: actions/cache/restore@v6

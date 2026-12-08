@@ -8418,6 +8418,404 @@
           "alinti": "### Ajan senaryosunda gizli sekmedeki alan"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-75",
+      "tur": "yaz",
+      "soru": "Ajan istenen personayı atlayıp temiz rapor verdi (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı. Kök neden: Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı. Düzeltme: İstenen persona önkoşulu yüzünden koşmazsa \"orta\" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok). Kural: İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur. Koruma: `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+      "ozet": {
+        "konu": "Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)",
+        "arka": "**Nerede:** Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)\n\n**Ne oldu:** Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı.\n\n**Kök neden:** Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı.\n\n**Nasıl yakalandı:** Aday ajan çıktısındaki bilgi satırları elle okunurken.\n\n**Düzeltme:** İstenen persona önkoşulu yüzünden koşmazsa \"orta\" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok).\n\n**Kural:** İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur.\n\n**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+        "nerede": "Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)",
+        "ne": "Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı. Kök neden: Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı. Kural: İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur.",
+        "olay": "Aday'da ajan \"0 bulgu\" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir \"bilgi\" satırıydı.",
+        "kok": "Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı.",
+        "yakalama": "Aday ajan çıktısındaki bilgi satırları elle okunurken.",
+        "duzeltme": "İstenen persona önkoşulu yüzünden koşmazsa \"orta\" kapsam bulgusu yazılır; Aday'da axe ayrıca koşturuldu (ihlal yok).",
+        "kural": "İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur.",
+        "koruma": "`sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "atlanan persona",
+        "önkoşul",
+        "temiz rapor yanılgısı"
+      ],
+      "ipuclari": [
+        "Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Aday'da ajan \"0 bulgu\" dedi;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-75k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama \"önkoşulu yok, atla\" yolu ayrı bir dalda kalmıştı. Ne yaparsın?",
+      "cevap": "İstenen her denetim ya koşar ya bulgu üretir; \"atlandı\" bilgi satırı temiz sonucun içinde kaybolur. Koruma: `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "atlanan persona",
+        "önkoşul",
+        "temiz rapor yanılgısı"
+      ],
+      "ipuclari": [
+        "Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Aday'da ajan \"0 bulgu\" dedi;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-76",
+      "tur": "yaz",
+      "soru": "Statik HTML taraması sunucunun eklediği etiketleri görmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti. Kök neden: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Düzeltme: Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi. Kural: \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+      "ozet": {
+        "konu": "Statik HTML taraması sunucunun eklediği etiketleri görmedi",
+        "arka": "**Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)\n\n**Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.\n\n**Kök neden:** Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı.\n\n**Nasıl yakalandı:** Karar uygulanırken her projenin sunucu kodu açılınca.\n\n**Düzeltme:** Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.\n\n**Kural:** \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.\n\n**Koruma:** Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+        "nerede": "Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)",
+        "ne": "Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti. Kök neden: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Kural: \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.",
+        "olay": "Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.",
+        "kok": "Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı.",
+        "yakalama": "Karar uygulanırken her projenin sunucu kodu açılınca.",
+        "duzeltme": "Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.",
+        "kural": "\"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.",
+        "koruma": "Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "statik tarama",
+        "sunucu tarafı etiket",
+        "yanlış pozitif"
+      ],
+      "ipuclari": [
+        "Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tarama Destek, Pusula ve Aday'da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Statik HTML taraması sunucunun eklediği etiketleri görmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-76k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Ne yaparsın?",
+      "cevap": "\"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "statik tarama",
+        "sunucu tarafı etiket",
+        "yanlış pozitif"
+      ],
+      "ipuclari": [
+        "Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tarama Destek, Pusula ve Aday'da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Statik HTML taraması sunucunun eklediği etiketleri görmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-77",
+      "tur": "yaz",
+      "soru": "Arka planda ffmpeg hiç bitmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu. Kök neden: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Düzeltme: ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`. Kural: Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir. Koruma: İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
+      "ozet": {
+        "konu": "Arka planda ffmpeg hiç bitmedi",
+        "arka": "**Nerede:** Claude'un çalışma alanı · İngilizce Atölyesi `tools/dogal-ses.py` (8 Aralık 2026)\n\n**Ne oldu:** Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu.\n\n**Kök neden:** ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi.\n\n**Nasıl yakalandı:** Dosya sayısının dakikalarca artmadığı görüldü.\n\n**Düzeltme:** ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`.\n\n**Kural:** Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir.\n\n**Koruma:** İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
+        "nerede": "Claude'un çalışma alanı · İngilizce Atölyesi `tools/dogal-ses.py` (8 Aralık 2026)",
+        "ne": "Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu. Kök neden: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Kural: Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir.",
+        "olay": "Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu.",
+        "kok": "ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi.",
+        "yakalama": "Dosya sayısının dakikalarca artmadığı görüldü.",
+        "duzeltme": "ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`.",
+        "kural": "Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir.",
+        "koruma": "İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ffmpeg",
+        "-nostdin",
+        "arka plan",
+        "takıldı"
+      ],
+      "ipuclari": [
+        "Claude'un çalışma alanı · İngilizce Atölyesi `tools/dogal-ses.py` (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Ses üretimi arka planda 8 dosyadan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Arka planda ffmpeg hiç bitmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-77k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Ne yaparsın?",
+      "cevap": "Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir. Koruma: İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ffmpeg",
+        "-nostdin",
+        "arka plan",
+        "takıldı"
+      ],
+      "ipuclari": [
+        "Claude'un çalışma alanı · İngilizce Atölyesi `tools/dogal-ses.py` (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Ses üretimi arka planda 8 dosyadan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Arka planda ffmpeg hiç bitmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-78",
+      "tur": "yaz",
+      "soru": "OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Tanıma \"bağlantını kontrol et\" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi. Kök neden: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Düzeltme: Çekirdek dosyası uygulamada seçilir (`ocrSimd()`, SIMD varsa simd-lstm, yoksa lstm) ve tam yolla verilir. Kural: Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene. Koruma: `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
+      "ozet": {
+        "konu": "OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi",
+        "arka": "**Nerede:** İngilizce Atölyesi · Kamerayla kelime (tesseract.js 7, 8 Aralık 2026)\n\n**Ne oldu:** Tanıma \"bağlantını kontrol et\" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi.\n\n**Kök neden:** Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu.\n\n**Nasıl yakalandı:** Yayından önce Chrome'da gerçek bir görüntüyle tanıma denendi.\n\n**Düzeltme:** Çekirdek dosyası uygulamada seçilir (`ocrSimd()`, SIMD varsa simd-lstm, yoksa lstm) ve tam yolla verilir.\n\n**Kural:** Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene.\n\n**Koruma:** `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
+        "nerede": "İngilizce Atölyesi · Kamerayla kelime (tesseract.js 7, 8 Aralık 2026)",
+        "ne": "Tanıma \"bağlantını kontrol et\" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi. Kök neden: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Kural: Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene.",
+        "olay": "Tanıma \"bağlantını kontrol et\" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi.",
+        "kok": "Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu.",
+        "yakalama": "Yayından önce Chrome'da gerçek bir görüntüyle tanıma denendi.",
+        "duzeltme": "Çekirdek dosyası uygulamada seçilir (`ocrSimd()`, SIMD varsa simd-lstm, yoksa lstm) ve tam yolla verilir.",
+        "kural": "Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene.",
+        "koruma": "`tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "tesseract.js",
+        "wasm",
+        "relaxed simd",
+        "vendor",
+        "kısmi dağıtım"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · Kamerayla kelime (tesseract.js 7, 8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tanıma \"bağlantını kontrol et\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-78k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Ne yaparsın?",
+      "cevap": "Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene. Koruma: `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "tesseract.js",
+        "wasm",
+        "relaxed simd",
+        "vendor",
+        "kısmi dağıtım"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · Kamerayla kelime (tesseract.js 7, 8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tanıma \"bağlantını kontrol et\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-79",
+      "tur": "yaz",
+      "soru": "Test sabit tıklama sayısıyla ilerliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı. Kök neden: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Düzeltme: Döngü koşul bekler: oturum bitene kadar (en çok 3 × soru sayısı) devam eder. Kural: Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü). Koruma: Testin kendisi; CI'da her PR'da çalışır.",
+      "ozet": {
+        "konu": "Test sabit tıklama sayısıyla ilerliyordu",
+        "arka": "**Nerede:** İngilizce Atölyesi · `tests/tekrar_motoru_test.py` (8 Aralık 2026)\n\n**Ne oldu:** Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı.\n\n**Kök neden:** Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu.\n\n**Nasıl yakalandı:** Yeni özellik sonrası test kırmızı oldu; değişiklik geri alınınca da aynı aralıklı hata görüldü.\n\n**Düzeltme:** Döngü koşul bekler: oturum bitene kadar (en çok 3 × soru sayısı) devam eder.\n\n**Kural:** Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü).\n\n**Koruma:** Testin kendisi; CI'da her PR'da çalışır.",
+        "nerede": "İngilizce Atölyesi · `tests/tekrar_motoru_test.py` (8 Aralık 2026)",
+        "ne": "Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı. Kök neden: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Kural: Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü).",
+        "olay": "Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı.",
+        "kok": "Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu.",
+        "yakalama": "Yeni özellik sonrası test kırmızı oldu; değişiklik geri alınınca da aynı aralıklı hata görüldü.",
+        "duzeltme": "Döngü koşul bekler: oturum bitene kadar (en çok 3 × soru sayısı) devam eder.",
+        "kural": "Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü).",
+        "koruma": "Testin kendisi; CI'da her PR'da çalışır.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "aralıklı test",
+        "flaky",
+        "koşul bekle"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · `tests/tekrar_motoru_test.py` (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tekrar oturumu testi yaklaşık dört…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Test sabit tıklama sayısıyla ilerliyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-79k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Ne yaparsın?",
+      "cevap": "Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü). Koruma: Testin kendisi; CI'da her PR'da çalışır.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "aralıklı test",
+        "flaky",
+        "koşul bekle"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · `tests/tekrar_motoru_test.py` (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Tekrar oturumu testi yaklaşık dört…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Test sabit tıklama sayısıyla ilerliyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-80",
+      "tur": "yaz",
+      "soru": "Gizlilik sayfası eski barındırmayı anlatıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü \"Site GitHub Pages üzerindedir\" diyordu. Kök neden: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Düzeltme: Cloudflare ve gizlilik politikası bağlantısı yazıldı. Kural: Barındırma değişikliğinde gizlilik sayfası da listeye girer. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
+      "ozet": {
+        "konu": "Gizlilik sayfası eski barındırmayı anlatıyordu",
+        "arka": "**Nerede:** İngilizce Atölyesi · `hakkinda.html` (8 Aralık 2026)\n\n**Ne oldu:** Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü \"Site GitHub Pages üzerindedir\" diyordu.\n\n**Kök neden:** Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti.\n\n**Nasıl yakalandı:** Yeni gizlilik maddeleri (mikrofon, kamera) eklenirken okundu.\n\n**Düzeltme:** Cloudflare ve gizlilik politikası bağlantısı yazıldı.\n\n**Kural:** Barındırma değişikliğinde gizlilik sayfası da listeye girer.\n\n**Koruma:** `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
+        "nerede": "İngilizce Atölyesi · `hakkinda.html` (8 Aralık 2026)",
+        "ne": "Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü \"Site GitHub Pages üzerindedir\" diyordu. Kök neden: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Kural: Barındırma değişikliğinde gizlilik sayfası da listeye girer.",
+        "olay": "Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü \"Site GitHub Pages üzerindedir\" diyordu.",
+        "kok": "Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti.",
+        "yakalama": "Yeni gizlilik maddeleri (mikrofon, kamera) eklenirken okundu.",
+        "duzeltme": "Cloudflare ve gizlilik politikası bağlantısı yazıldı.",
+        "kural": "Barındırma değişikliğinde gizlilik sayfası da listeye girer.",
+        "koruma": "`araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "gizlilik",
+        "barındırma",
+        "GitHub Pages",
+        "Cloudflare"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · `hakkinda.html` (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Site Cloudflare Workers'a taşınmıştı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Gizlilik sayfası eski barındırmayı anlatıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-80k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Ne yaparsın?",
+      "cevap": "Barındırma değişikliğinde gizlilik sayfası da listeye girer. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "gizlilik",
+        "barındırma",
+        "GitHub Pages",
+        "Cloudflare"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · `hakkinda.html` (8 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Site Cloudflare Workers'a taşınmıştı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Gizlilik sayfası eski barındırmayı anlatıyordu"
+        }
+      ]
     }
   ]
 }
