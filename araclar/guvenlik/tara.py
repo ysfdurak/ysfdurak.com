@@ -15,7 +15,7 @@ Not: dosya listesi `git ls-files`'tan gelir; yeni depoda dosyalar en az `git add
 bu durumda sonuç "temiz" sayılmaz ve açık issue kapatılmaz).
 İstisnalar: araclar/guvenlik/istisnalar.json (her istisna gerekçesiyle).
 """
-import json, os, re, subprocess, sys, urllib.request
+import datetime, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eski_karar  # noqa: E402  (aynı klasör)
 from collections import Counter
@@ -59,9 +59,19 @@ def dosyalar(d):
     return [f for f in r.stdout.split('\n') if f]
 
 
-def istisna_mi(depo, kural, yer):
+SURESI_DOLAN = []  # (depo, kural, yer, bitis): bitişi geçmiş istisna artık korumaz, bulgu olur (Aralık 2026)
+
+
+def istisna_mi(depo, kural, yer, bugun=None):
+    """Bitiş tarihi ('bitis') olan istisna yalnız o güne kadar geçerlidir; tarihi geçince kural yeniden bulgu verir ve
+    raporda 'süresi dolan istisna' satırı çıkar. Böylece kabul edilen her risk belli aralıkla yeniden değerlendirilir."""
+    bugun = bugun or datetime.date.today().isoformat()
     for i in ISTISNA.get(depo, []) + ISTISNA.get('*', []):
         if i['kural'] == kural and re.search(i.get('yer', '.*'), yer or ''):
+            if i.get('bitis') and i['bitis'] < bugun:
+                if (depo, kural, i.get('yer', ''), i['bitis']) not in SURESI_DOLAN:
+                    SURESI_DOLAN.append((depo, kural, i.get('yer', ''), i['bitis']))
+                continue
             return True
     return False
 
@@ -131,6 +141,35 @@ def tara(d, audit=False):
         m = SECRET.search(oku(os.path.join(d, f)))
         if m:
             b('YÜKSEK', 'gizli-anahtar', f'Olası gizli anahtar ({m.group(0)[:10]}…)', f)
+
+    # --- Aralık 2026 kararlarından gelen kurallar (docs/KONTROL_LISTESI.md)
+    if not any(os.path.exists(os.path.join(d, x)) for x in ('SECURITY.md', '.github/SECURITY.md')):
+        b('düşük', 'security-md', 'SECURITY.md yok: güvenlik açığının nasıl bildirileceği yazılmamış (şablon: sablonlar/guvenlik/SECURITY.md)')
+    metin = {f: oku(os.path.join(d, f)) for f in F if not f.startswith(ATLA) and not f.endswith(IKILI)}
+    for f, s in metin.items():
+        if f.startswith('.github/workflows/') or f in ('.nvmrc', '.node-version'):
+            for m in re.finditer(r"node-version:\s*['\"]?(\d+)" if f.startswith('.github') else r'^v?(\d+)', s, re.M):
+                if m.group(1) != '26':
+                    b('düşük', 'node-surumu', f'Node {m.group(1)}: portföy tek sürüm (26) kullanır', f)
+    css = {f: s for f, s in metin.items() if f.endswith(('.css', '.html', '.astro', '.svelte', '.vue'))}
+    hareketli = [f for f, s in css.items() if re.search(r'@keyframes|animation\s*:|scroll-behavior\s*:\s*smooth', s)]
+    if hareketli and not any('prefers-reduced-motion' in s for s in metin.values()):
+        b('düşük', 'azaltilmis-hareket', 'Animasyon var ama prefers-reduced-motion yok (hareket hassasiyeti olan kullanıcı)', hareketli[0])
+    gizleme = [f for f, s in metin.items() if f.endswith(('.html', '.js', '.jsx', '.ts', '.tsx', '.astro', '.svelte', '.vue'))
+               and re.search(r'<[a-zA-Z][^<>]*\shidden(\s|>|=\{)|\.hidden\s*=|(set|toggle)Attribute\(\s*[\'"]hidden', s)]
+    if gizleme and any(re.search(r'\bdisplay\s*:\s*(flex|grid|block|inline-flex)', s) for s in css.values()) and \
+            not any(re.search(r'\[hidden\][^{]*\{[^}]*display\s*:\s*none', s) for s in metin.values()):
+        b('düşük', 'hidden-ezme', 'hidden özniteliği kullanılıyor ama [hidden]{display:none!important} kuralı yok: display veren sınıf öğeyi gösterebilir', gizleme[0])
+    sunucu = any(re.search(r'(^|/)(Dockerfile|compose\.ya?ml|docker-compose\.ya?ml)$', f) for f in F)
+    tz_var = any(re.search(r'tzset\(|ZoneInfo|timezone\.utc|\bTZ\s*[=:]', s) for s in metin.values())
+    if sunucu and not tz_var:
+        for f, s in metin.items():
+            if f.endswith('.py') and not re.search(r'(^|/)(tests?|testler)/|(^|/)test_[^/]*$|_test\.py$', f) and \
+                    re.search(r'datetime\.(now|today)\(\s*\)|date\.today\(\s*\)', s):
+                b('düşük', 'saat-dilimi', 'Sunucuda saat dilimi belirtilmeden şimdiki zaman: konteyner UTC ise gün sınırı 3 saat kayar', f)
+    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in s and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
+    if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
+        b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
     # --- GitHub Actions
     for wf in [f for f in F if f.startswith('.github/workflows/')]:
@@ -512,6 +551,10 @@ def main():
               ]
     if eksik_depo:
         satir.append(f'- Listede olup taranmayan: {", ".join(eksik_depo)}')
+    if SURESI_DOLAN:
+        satir += ['', '## Süresi dolan istisnalar (yeniden değerlendir)', '']
+        satir += [f'- **{d}** `{k}` ({y or "tüm depo"}): bitiş {b}' for d, k, y, b in SURESI_DOLAN]
+        toplam['orta'] += len(SURESI_DOLAN)
     if EKSIK:
         satir += ['', '## Denetim tamamlanamadı', '']
         satir += [f'- **{d}** `{y}`: {n}' for d, y, n in EKSIK]

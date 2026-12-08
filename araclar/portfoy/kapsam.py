@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Portföy kapsam denetimi (Aralık 2026): her tarama, türüne uyan HER depoya uygulanıyor mu?
+
+Kullanıcının kuralı: bir tarama yalnız belirli bir kısma değil tüm portföye yapılır; tür farklıysa test farklıdır
+(VPS'e ortak yük testi, Cloudflare'dekilere istemci ve k6, masaüstüne büyük veri), ama sonunda her depo kapsanır.
+
+Kaynak: araclar/portfoy/envanter.json (tek envanter). Denetlenen listeler:
+  tümü     → araclar/guvenlik/depolar.txt (haftalık güvenlik), sunucu/olcum/kapsam.json (ölçüm kararı)
+  statik   → araclar/istemci/siteler.json (istemci performansı), araclar/ajan/statik.json (ajan)
+  worker   → istemci + depoda k6/yük iş akışı + ajan (depoda)
+  vps      → istemci (arayüzü varsa) + ortak yük testi kaydı (projeler.json) + depoda tests/yuk/senaryo.py,
+             veri tutuyorsa sunucu/yedek.sh'te (pusula ve postgres ayrı yollarla)
+Depoların içine de bakılır (--depolar <klasör>, klonlanmış depolar): SECURITY.md, DURUM.md, dependabot.yml,
+'depo' diye yazılan ajan ve yük dosyaları. --hesap <dosya>: hesaptaki depo adları (satır başına bir); envantere
+girmemiş depo bulgu olur (yeni depo açıldı, hiçbir taramaya girmedi).
+
+Muafiyet: envanterde "muaf": {tarama: {gerekce, bitis}}. Gerekçesiz muafiyet ve tarihi geçmiş muafiyet bulgudur.
+Çıkış: 0 tam kapsam · 1 eksik var. Atlanan denetim de bulgu sayılır (sessiz geçme yok).
+"""
+import datetime
+import json
+import os
+import re
+import sys
+
+KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+YOL = lambda *p: os.path.join(KOK, *p)
+
+
+def oku_json(*p):
+    with open(YOL(*p), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def secenek(ad):
+    for i, a in enumerate(sys.argv):
+        if a == f"--{ad}" and i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+        if a.startswith(f"--{ad}="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def listeler():
+    depolar_txt = {x.strip() for x in open(YOL("araclar/guvenlik/depolar.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")}
+    k = oku_json("sunucu/olcum/kapsam.json")
+    olcum = set(k.get("olculen", [])) | set(k.get("soz", [])) | set(k.get("diger", {}) if isinstance(k.get("diger"), dict) else k.get("diger", []))
+    istemci = {s[0] if isinstance(s, list) else s.get("ad") for s in oku_json("araclar/istemci/siteler.json")["siteler"]}
+    ajan = {s["ad"] for s in oku_json("araclar/ajan/statik.json")["siteler"]}
+    yuk = set(oku_json("sablonlar/kurum-paketi/yuk/ortak/projeler.json")["projeler"])
+    yedek = set(re.findall(r"^\s+\[([a-z-]+)\]=", open(YOL("sunucu/yedek.sh"), encoding="utf-8").read(), re.M)) | {"pusula", "postgres"}
+    return depolar_txt, olcum, istemci, ajan, yuk, yedek
+
+
+def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=True):
+    bugun = bugun or datetime.date.today().isoformat()
+    depolar_txt, olcum, istemci, ajan, yuk, yedek = listeler()
+    bulgular = []
+
+    def bul(depo, tarama, ne):
+        bulgular.append((depo, tarama, ne))
+
+    for depo, b in envanter.items():
+        tur = set(b.get("tur", []))
+        muaf = b.get("muaf", {})
+        for t, m in muaf.items():
+            if not (m or {}).get("gerekce"):
+                bul(depo, t, "muafiyetin gerekçesi yok")
+            if (m or {}).get("bitis") and m["bitis"] < bugun:
+                bul(depo, t, f"muafiyetin süresi {m['bitis']} tarihinde doldu: yeniden değerlendir")
+
+        def gerek(tarama, kosul, ne):
+            if tarama in muaf and not (muaf[tarama].get("bitis") and muaf[tarama]["bitis"] < bugun):
+                return
+            if not kosul:
+                bul(depo, tarama, ne)
+
+        gerek("guvenlik", depo in depolar_txt or depo == "ysfdurak.com", "haftalık güvenlik taramasında yok (araclar/guvenlik/depolar.txt)")
+        gerek("olcum", depo in olcum, "ölçüm kararı yok (sunucu/olcum/kapsam.json)")
+        arayuzlu = tur & {"statik", "worker", "vps"}
+        if arayuzlu:
+            gerek("istemci", b.get("istemci") in istemci, "istemci performans testinde yok (araclar/istemci/siteler.json)")
+            a = b.get("ajan")
+            gerek("ajan", a == "depo" or (a or "").startswith("depo:") or a in ajan, "kullanıcı gibi gezen ajanda yok (araclar/ajan/statik.json ya da depoda senaryo)")
+        if tur & {"vps", "worker"}:
+            kayitlar = b.get("yuk", [])
+            gerek("yuk", bool(kayitlar), "yük testi tanımı yok")
+            for y in kayitlar:
+                if not y.startswith("depo:"):
+                    gerek("yuk", y in yuk, f"ortak yük testinde '{y}' kaydı yok (projeler.json)")
+        if "vps" in tur:
+            gerek("veri", "veri" in b, "sunucuda kalıcı veri tutup tutmadığı yazılmamış (envanter 'veri')")
+            if b.get("veri"):
+                gerek("yedek", b.get("yedek_adi") in yedek, "veri tutuyor ama gece yedeğinde yok (sunucu/yedek.sh)")
+
+        if depo_klasoru:
+            d = os.path.join(depo_klasoru, depo)
+            if not os.path.isdir(d):
+                if "gizli" not in tur:
+                    gerek("klon", False, "depo klonlanamadı: içi denetlenemedi")
+                continue
+            var = lambda *p: os.path.exists(os.path.join(d, *p))
+            gerek("security", var("SECURITY.md") or var(".github", "SECURITY.md"), "SECURITY.md yok")
+            gerek("durum", var("DURUM.md"), "DURUM.md yok")
+            gerek("dependabot", var(".github", "dependabot.yml"), "dependabot.yml yok")
+            if b.get("ajan") == "depo":
+                gerek("ajan", var("tests", "yuk", "senaryo.py"), "ajan 'depo' denmiş ama tests/yuk/senaryo.py yok")
+            elif (b.get("ajan") or "").startswith("depo:"):
+                gerek("ajan", var(*b["ajan"][5:].split("/")), f"ajan yolu yok: {b['ajan'][5:]}")
+            for y in b.get("yuk", []):
+                if y.startswith("depo:"):
+                    gerek("yuk", var(*y[5:].split("/")), f"yük tanımı yok: {y[5:]}")
+
+    if hesap is not None:
+        for depo in sorted(set(hesap) - set(envanter)):
+            bul(depo, "envanter", "hesapta var ama envanterde yok: hiçbir taramaya girmiyor (araclar/portfoy/envanter.json)")
+    for depo in sorted(depolar_txt - set(envanter)) if tum_envanter else []:
+        bul(depo, "envanter", "güvenlik listesinde var ama envanterde yok")
+    return bulgular
+
+
+def main():
+    env = oku_json("araclar/portfoy/envanter.json")["depolar"]
+    hesap_yol = secenek("hesap")
+    hesap = [x.strip() for x in open(hesap_yol, encoding="utf-8") if x.strip()] if hesap_yol else None
+    bulgular = denetle(env, secenek("depolar"), hesap)
+    print("# Portföy kapsam denetimi\n")
+    print(f"Envanter: {len(env)} depo. Hesap listesi: {'verildi' if hesap is not None else 'verilmedi (yalnız envanter)'}. "
+          f"Depo içi: {'denetlendi' if secenek('depolar') else 'denetlenmedi'}.\n")
+    if not bulgular:
+        print("Tam kapsam: her depo türüne uyan her taramada.")
+        return 0
+    for depo, tarama, ne in bulgular:
+        print(f"- **{depo}** [{tarama}] {ne}")
+    print(f"\nToplam {len(bulgular)} eksik.")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

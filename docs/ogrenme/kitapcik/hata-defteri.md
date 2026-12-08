@@ -753,6 +753,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` erisim önkoşul bulgusu; iş akışları (`.github/workflows/statik-ajan.yml`, Aday yuk-testi.yml) axe'yi kurup AXE_JS verir.
 **Anahtar:** atlanan persona, önkoşul, temiz rapor yanılgısı
 
+### Karar commit başlığında yazılıydı ama beş depoda uygulanmamıştı
+**Nerede:** Kıvılcım, Aday, Bütçe, İvme, Video Zaman · gizlilik bağlantısı kararı (8 Aralık 2026)
+**Ne oldu:** "Aralık 2026 kararları: … gizlilik bağlantısı" başlıklı commit'ler birleşti; ama bu beş depoda bağlantı hiç eklenmemişti (Kıvılcım'da commit yalnız SECURITY.md'yi taşıyordu).
+**Kök neden:** Ortak başlıklı toplu commit, her deponun gerçekte hangi maddeyi aldığını göstermiyordu; karar "yapıldı" diye işaretlendi, depo içi kanıt aranmadı.
+**Nasıl yakalandı:** Yeni `tara.py` kuralı `gizlilik-baglantisi` (ölçüm betiği var, arayüzde gizlilik bağlantısı yok) ilk portföy çalıştırmasında.
+**Düzeltme:** Beş depoya bağlantı eklendi (PR'lar: Kıvılcım #16, Aday #45, Bütçe #42, Video Zaman #35, İvme #49).
+**Kural:** Bir karar "uygulandı" sayılmadan önce kanıt komutu her depoda çalıştırılır; commit başlığı kanıt değildir. Toplu kararın her maddesi bir tarama kuralına ya da kapsam denetimine bağlanır (`docs/KONTROL_LISTESI.md`).
+**Koruma:** `araclar/guvenlik/tara.py` → `gizlilik-baglantisi` (testi `test_tara.py` → `KararKurallari`); haftalık güvenlik taraması.
+**Anahtar:** karar uygulanmadı, commit başlığı, gizlilik bağlantısı, kanıt komutu
+
+### Tarama listeleri birbirinden ayrıştı, bazı depolar hiçbir taramaya girmiyordu
+**Nerede:** ysfdurak.com · `depolar.txt`, `siteler.json`, `statik.json`, `projeler.json`, `kapsam.json` (8 Aralık 2026)
+**Ne oldu:** Emanet ve Arıza istemci performans testinde yoktu; beş Kesit sitesi, ShiftFlow demosu ve portföy sitesi kullanıcı gibi gezen ajanda yoktu; Ünite güvenlik listesinde yoktu. Her liste ayrı elle tutuluyordu ve tarama "temiz" diyordu, çünkü yalnız listedekilere bakıyordu.
+**Kök neden:** Tek bir depo envanteri yoktu; yeni proje eklendiğinde her listeye ayrı ayrı eklenmesi hatırlamaya bırakılmıştı.
+**Nasıl yakalandı:** Kullanıcının "tarama tüm portföye yapılmalı, tür farklıysa test farklı ama sonunda hepsi" kuralı üzerine listeler karşılaştırılınca.
+**Düzeltme:** Tek envanter `araclar/portfoy/envanter.json` (tür, her taramadaki adı, gerekçeli ve süreli muafiyet); eksik kayıtlar eklendi; statik ajan derleme isteyen siteleri (Astro, ShiftFlow web) derleyip geziyor.
+**Kural:** Yeni depo önce envantere girer. Muafiyet gerekçesiz olamaz; bitişi geçen muafiyet bulgudur. Kapsam denetimi hesaptaki depo listesini de okur: envantere girmemiş depo bulgu olur.
+**Koruma:** `araclar/portfoy/kapsam.py` haftalık güvenlik taramasında (`guvenlik-taramasi.yml`, eksik varsa issue açık kalır) ve aylık portföy turunda; `test_kapsam.py` her PR'da gerçek envanterin listelerle uyumunu denetler.
+**Anahtar:** kapsam, envanter, tarama listesi, yeni depo, muafiyet
+
+### Eski yerel klon "SECURITY.md yok" dedi
+**Nerede:** Sırdaş · kapsam denetimi yerel çalıştırması (8 Aralık 2026)
+**Ne oldu:** Yerel Sırdaş klonu `main`'in gerisindeydi; kapsam denetimi SECURITY.md yok dedi, gereksiz bir dal açıldı. Dosya birleşmiş PR #16 ile zaten main'deydi.
+**Kök neden:** Depo içi denetim klonun güncelliğini sınamadan çalıştı.
+**Nasıl yakalandı:** Commit "değişiklik yok" deyince.
+**Düzeltme:** Klonlar `git fetch` + `--ff-only` ile güncellendi, denetim yeniden çalıştırıldı.
+**Kural:** Depo içi denetimden önce bütün klonlar `origin`'e getirilir; CI'da her çalıştırma taze klon kullanır.
+**Koruma:** CI'daki kapsam ve güvenlik taraması her seferinde taze `--depth 1` klonla çalışır; yerel çalıştırma yalnız aday listesi verir (`docs/KONTROL_LISTESI.md` → doğrulanmış/aday).
+**Anahtar:** eski klon, yanlış pozitif, kapsam
+
 ### Statik HTML taraması sunucunun eklediği etiketleri görmedi
 **Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
 **Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi "yok" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.

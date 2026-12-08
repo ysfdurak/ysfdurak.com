@@ -1,0 +1,55 @@
+"""kapsam.py testleri: eksik kapsamı yakalıyor mu, muafiyeti doğru uyguluyor mu?
+
+Çalıştırma: python3 -m unittest araclar/portfoy/test_kapsam.py
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kapsam  # noqa: E402
+
+ENV = json.load(open(os.path.join(kapsam.KOK, 'araclar/portfoy/envanter.json'), encoding='utf-8'))['depolar']
+
+
+class Kapsam(unittest.TestCase):
+    def test_gercek_envanter_listelerle_uyumlu(self):
+        # Depo içi bakılmadan (listeler ve envanter) tam kapsam beklenir: yeni bir liste kaydı silinirse kırmızı olur.
+        self.assertEqual(kapsam.denetle(ENV, bugun='2026-12-08'), [])
+
+    def test_hesaptaki_yeni_depo_bulgu(self):
+        b = kapsam.denetle(ENV, hesap=list(ENV) + ['yeni-proje'], bugun='2026-12-08')
+        self.assertIn(('yeni-proje', 'envanter'), {(d, t) for d, t, _ in b})
+
+    def test_listede_olmayan_statik_bulgu(self):
+        env = {'deneme': {'tur': ['statik'], 'istemci': 'yok-boyle', 'ajan': 'yok-boyle'}}
+        tarama = {t for _, t, _ in kapsam.denetle(env, bugun='2026-12-08', tum_envanter=False)}
+        self.assertTrue({'guvenlik', 'olcum', 'istemci', 'ajan'} <= tarama)
+
+    def test_vps_veri_yedek(self):
+        env = {'deneme': {'tur': ['vps'], 'istemci': 'kalkan', 'ajan': 'depo', 'yuk': ['kalkan'], 'veri': True, 'yedek_adi': 'yok'}}
+        self.assertIn('yedek', {t for _, t, _ in kapsam.denetle(env, bugun='2026-12-08', tum_envanter=False)})
+
+    def test_muafiyet_ve_suresi(self):
+        env = {'deneme': {'tur': ['masaustu'], 'muaf': {'guvenlik': {'gerekce': 'x', 'bitis': '2027-01-01'}, 'olcum': {'gerekce': 'x'}}}}
+        self.assertEqual(kapsam.denetle(env, bugun='2026-12-08', tum_envanter=False), [])
+        b = kapsam.denetle(env, bugun='2027-02-01', tum_envanter=False)
+        self.assertTrue(any('süresi' in n for _, _, n in b))
+        self.assertIn('guvenlik', {t for _, t, _ in b})
+
+    def test_gerekcesiz_muafiyet(self):
+        env = {'deneme': {'tur': ['masaustu'], 'muaf': {'guvenlik': {}, 'olcum': {'gerekce': 'x'}}}}
+        self.assertTrue(any('gerekçe' in n for _, _, n in kapsam.denetle(env, bugun='2026-12-08', tum_envanter=False)))
+
+    def test_depo_ici(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'deneme'))
+        env = {'deneme': {'tur': ['masaustu'], 'muaf': {'guvenlik': {'gerekce': 'x'}, 'olcum': {'gerekce': 'x'}}}}
+        t = {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-08', tum_envanter=False)}
+        self.assertEqual(t, {'security', 'durum', 'dependabot'})
+
+
+if __name__ == '__main__':
+    unittest.main()

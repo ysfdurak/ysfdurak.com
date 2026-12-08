@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Haftalık statik ajan (statik-ajan.yml): her depo GitHub makinesinde klonlanır, klasor yerel sunucuyla açılır, gezgin + telefon + dosya personaları koşar. dosya=false: projede dosya seçici yok.",
+  "_aciklama": "Haftalık statik ajan (statik-ajan.yml): her depo GitHub makinesinde klonlanır, klasor yerel sunucuyla açılır, gezgin + telefon + dosya personaları koşar. dosya=false: projede dosya seçici yok. derle: sunmadan önce depo kökünde çalışan derleme komutu (ör. Astro, ShiftFlow web). Aralık 2026: envanterdeki her statik depo burada (araclar/portfoy/kapsam.py denetler).",
   "siteler": [
     {"ad": "kiyas", "depo": "ysfdurak/kiyas", "klasor": "web", "dosya": true},
     {"ad": "sorgu-haritasi", "depo": "ysfdurak/sorgu-haritasi", "klasor": "web", "dosya": true},
@@ -10,6 +10,14 @@
     {"ad": "durus", "depo": "ysfdurak/durus-ergonomi", "klasor": ".", "dosya": true},
     {"ad": "zaman-etudu", "depo": "ysfdurak/video-zaman-etudu", "klasor": "Web", "dosya": true},
     {"ad": "butce", "depo": "ysfdurak/butce-sapmasi-rapor-otomasyonu", "klasor": "demo", "dosya": true},
-    {"ad": "kivilcim", "depo": "ysfdurak/kivilcim-zihin-oyunlari", "klasor": ".", "dosya": false}
+    {"ad": "kivilcim", "depo": "ysfdurak/kivilcim-zihin-oyunlari", "klasor": ".", "dosya": false},
+    {"ad": "kesit-merkez", "depo": "ysfdurak/ysfdurak.github.io", "klasor": ".", "dosya": false},
+    {"ad": "kesit-sql", "depo": "ysfdurak/kesit-sql", "klasor": ".", "dosya": false},
+    {"ad": "kesit-python", "depo": "ysfdurak/kesit-python", "klasor": ".", "dosya": true},
+    {"ad": "kesit-powerbi", "depo": "ysfdurak/kesit-powerbi", "klasor": ".", "dosya": true},
+    {"ad": "kesit-istatistik", "depo": "ysfdurak/kesit-istatistik", "klasor": "docs", "dosya": true},
+    {"ad": "kesit-excel", "depo": "ysfdurak/kesit-excel", "klasor": "docs", "dosya": false},
+    {"ad": "shiftflow", "depo": "ysfdurak/ShiftFlow", "klasor": "web/dist", "dosya": true, "derle": "python3 web/build_web.py"},
+    {"ad": "ysfdurak.com", "depo": "ysfdurak/ysfdurak.com", "klasor": "dist", "dosya": false, "derle": "npm ci --no-audit --no-fund && npm run build"}
   ]
 }

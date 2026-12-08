@@ -29,6 +29,8 @@
     ["termin", "https://termin.ysfdurak.com/", "vps"],
     ["nabiz", "https://nabiz.ysfdurak.com/", "vps"],
     ["zimmet", "https://zimmet.ysfdurak.com/", "vps"],
-    ["kalkan", "https://kalkan.ysfdurak.com/", "vps"]
+    ["kalkan", "https://kalkan.ysfdurak.com/", "vps"],
+    ["emanet", "https://emanet.ysfdurak.com/", "vps"],
+    ["ariza", "https://ariza.ysfdurak.com/", "vps"]
   ]
 }

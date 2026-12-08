@@ -1,0 +1,49 @@
+# Aylık portföy turu: bütün otomatik taramaların (güvenlik + kapsam, iş izleme, derleme, ajan, yük, istemci, durum)
+# açık bulgularını, süresi dolacak istisna/muafiyetleri ve kapsam denetimini tek "karar listesi" issue'sunda toplar.
+# Aynı gün çalışan zamanlanmış görev (Claude) bu issue'yu okur ve kararları kullanıcıya evet/hayır sorusu olarak sorar.
+# Kaynak: araclar/portfoy/tur.py · envanter: araclar/portfoy/envanter.json
+name: Portföy turu
+
+on:
+  schedule:
+    - cron: '29 5 1 * *'   # her ayın 1'i 08:29 TR = 05:29 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  tur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Depoları klonla (kapsam denetimi depo içine de bakar)
+        run: |
+          mkdir -p ../depolar
+          while read -r d; do
+            [ -z "$d" ] && continue
+            git clone -q --depth 1 "https://github.com/ysfdurak/$d.git" "../depolar/$d" || echo "::warning::$d klonlanamadı"
+          done < araclar/guvenlik/depolar.txt
+          ln -s "$GITHUB_WORKSPACE" ../depolar/ysfdurak.com
+      - name: Kapsam ve açık bulgular
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate 'users/ysfdurak/repos?per_page=100&type=owner' \
+            --jq '.[] | select(.fork|not) | select(.archived|not) | .name' > hesap.txt || : > hesap.txt
+          python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md || true
+          gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" > issues.json
+          python3 araclar/portfoy/tur.py --issues issues.json --kapsam kapsam.md > tur.md
+          cat tur.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue aç
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create portfoy-turu --color 0E8A16 --description "Aylık portföy turu: karar listesi" 2>/dev/null || true
+          # Önceki ayın turu kapanır (kararlar yeni listeye taşındı); yeni tur açılır.
+          for n in $(gh issue list --label portfoy-turu --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Yeni ay turu açıldı; açık kalan kararlar oraya taşındı."
+          done
+          gh issue create --title "Portföy turu $(date -u +%Y-%m)" --label portfoy-turu --body-file tur.md

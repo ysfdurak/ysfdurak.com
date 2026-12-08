@@ -12,6 +12,7 @@ on:
     paths:
       - 'araclar/guvenlik/**'
       - '.github/workflows/guvenlik-taramasi.yml'
+      - 'araclar/portfoy/**'
 
 permissions:
   contents: read
@@ -45,11 +46,27 @@ jobs:
           python3 araclar/guvenlik/tara.py --audit --derleme --beklenen=araclar/guvenlik/depolar.txt --atlanan=atlanan.txt ../depolar/* > rapor.md
           echo "kod=$?" >> "$GITHUB_OUTPUT"
           cat rapor.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Portföy kapsamı (her depo türüne uyan her taramada mı?)
+        id: kapsam
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Hesaptaki herkese açık, arşivlenmemiş, çatal olmayan depolar: envantere girmemiş yeni depo bulgu olur.
+          gh api --paginate 'users/ysfdurak/repos?per_page=100&type=owner' \
+            --jq '.[] | select(.fork|not) | select(.archived|not) | .name' > hesap.txt || : > hesap.txt
+          [ -s hesap.txt ] || echo "::warning::Hesap listesi okunamadı: yalnız envanter denetlendi"
+          set +e
+          python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md
+          k=$?
+          { echo; cat kapsam.md; } >> rapor.md
+          cat kapsam.md >> "$GITHUB_STEP_SUMMARY"
+          # Kapsam eksiği issue'yu açık tutar (tarama temiz olsa bile).
+          if [ "$k" != 0 ] && [ "${{ steps.tara.outputs.kod }}" = 0 ]; then echo "kod=1" >> "$GITHUB_OUTPUT"; else echo "kod=${{ steps.tara.outputs.kod }}" >> "$GITHUB_OUTPUT"; fi
       - name: Issue aç / güncelle / kapat
         if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          KOD: ${{ steps.tara.outputs.kod }}
+          KOD: ${{ steps.kapsam.outputs.kod }}
         run: |
           gh label create guvenlik --color B60205 --description "Haftalık güvenlik taraması" 2>/dev/null || true
           ACIK=$(gh issue list --label guvenlik --state open --json number --jq '.[0].number')
