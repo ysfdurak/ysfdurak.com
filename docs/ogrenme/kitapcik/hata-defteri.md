@@ -416,6 +416,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/tarayici/duman_test.py` (bağlantı yokken düğmenin altında bildirim kadar yer olmalı; düzeltmeden önce düşüyordu); gece ajanı.
 **Anahtar:** ağ hatası iletisi, kalıcı bildirim, sabit öğe neyi örtüyor
 
+### Geri yükleme provası "admin veritabanı zaten var" dedi
+**Nerede:** Sunucu · `sunucu/geri-yukleme-provasi.sh` (8 Aralık 2026, VPS'teki ilk prova)
+**Ne oldu:** Yedek sağlamdı ama ilk prova "database admin already exists" hatasıyla başarısız oldu. Aynı kurulumda sonuç telefona da gitmedi ("BİLDİRİM (adres yok)").
+**Kök neden:** Resmî PostgreSQL imajı `POSTGRES_USER=admin` verilince `admin` adında boş bir veritabanı da kurar; yedekteki "CREATE DATABASE admin" onunla çakıştı. Testteki sahte Docker bu davranışı taklit etmiyordu, test yeşildi. Ayrıca tablosuz veritabanları sayılmıyordu; boş bir veritabanı yedekte olmasa fark edilmezdi. Bildirim adresi dosyası (`/etc/ysf-nobetci.env`) sunucuda yoktu ve kurulum bunu denetlemiyordu.
+**Nasıl yakalandı:** VPS'te ilk gerçek çalıştırma.
+**Düzeltme:** Geçici kap `POSTGRES_DB=postgres` ile başlıyor; `admin` de yedekten geliyor ve karşılaştırılıyor. Tablosuz veritabanı da sayılıyor. `kurulum-prova.sh` bildirim adresi yoksa durup nöbetçi kurulumunu gösteriyor.
+**Kural:** Bir dış programın yerine sahte (taklit) koyan test, o programın kendiliğinden yaptıklarını da taklit etmeli (imaj kurulumda ne oluşturur?). Sonucu bildirim olan iş, bildirim kanalı yoksa kurulumda durmalı.
+**Koruma:** `sunucu/test/geri-yukleme-provasi.test.sh`: sahte `docker run` resmî imaj gibi kullanıcı adında veritabanı kurar, canlıda `admin` vardır; tablosuz veritabanı eksikliği ayrı durum. Kurulumdaki adres denetimi `sunucu/kurulum-prova.sh` içinde.
+**Anahtar:** POSTGRES_DB, imajın kendiliğinden kurduğu veritabanı, sahte test eksik taklit, bildirim kanalı yok
+
 ### Telefon taklidinde taşma görünmüyordu
 **Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (7 Aralık 2026, yazılırken)
 **Ne oldu:** 120 karakterlik kod bloğu 390 px ekrandan taşıyordu ama araç "taşma yok" dedi.
