@@ -63,9 +63,9 @@ if [[ ${1:-} == --yerel ]]; then
 else
   source /etc/ysf-yedek.env
   if [[ "${RCLONE_CONFIG_R2S_TYPE:-}" == crypt ]]; then KOK="r2s:"; else KOK="r2:$R2_BUCKET/"; fi
-  AD=$(rclone lsf "${KOK}postgres/" --files-only --s3-no-check-bucket | grep '^tum-veritabanlari_.*\.sql\.gz$' | sort | tail -1) || true
+  AD=$(rclone lsf -q "${KOK}postgres/" --files-only --s3-no-check-bucket | grep '^tum-veritabanlari_.*\.sql\.gz$' | sort | tail -1) || true
   [[ -n $AD ]] || dur "R2'de yedek bulunamadı (${KOK}postgres/)"
-  rclone copy "${KOK}postgres/$AD" "$GECICI/" --s3-no-check-bucket || dur "R2'den indirilemedi: $AD"
+  rclone copy -q "${KOK}postgres/$AD" "$GECICI/" --s3-no-check-bucket || dur "R2'den indirilemedi: $AD"
   YEDEK="$GECICI/$AD"
   KAYNAK="R2"
 fi
@@ -76,9 +76,11 @@ YAS=$(( ( $(date +%s) - $(date -d "$ZAMAN" +%s) ) / 3600 ))
 (( YAS <= EN_ESKI_SAAT )) || dur "en son yedek $YAS saat önce alınmış ($(basename "$YEDEK")); gece yedeği çalışmıyor olabilir"
 
 # 2) Geçici kap: canlıyla aynı imaj, ağsız, bellek sınırlı; anonim birim kapla birlikte silinir.
+#    POSTGRES_DB=postgres: imaj yoksa kullanıcı adında ("admin") boş bir veritabanı kurar; yedekteki "admin" onunla
+#    çakışıyordu (8 Aralık ilk prova, hata defteri). Böylece admin de yedekten gelir ve karşılaştırılır.
 IMAJ=$($DOCKER inspect -f '{{.Config.Image}}' "$CANLI") || dur "canlı veritabanı kabı ($CANLI) bulunamadı"
 $DOCKER rm -fv "$PROVA" >/dev/null 2>&1 || true
-$DOCKER run -d --name "$PROVA" --network none --memory 1g -e POSTGRES_USER=admin -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$IMAJ" >/dev/null \
+$DOCKER run -d --name "$PROVA" --network none --memory 1g -e POSTGRES_USER=admin -e POSTGRES_DB=postgres -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$IMAJ" >/dev/null \
   || dur "geçici kap başlatılamadı ($IMAJ)"
 for _ in $(seq "${PROVA_BEKLE:-90}"); do
   $DOCKER logs "$PROVA" 2>&1 | grep -q 'PostgreSQL init process complete' && $DOCKER exec "$PROVA" pg_isready -U admin -q && break
@@ -95,6 +97,7 @@ HATALAR=$(grep 'ERROR:' "$GECICI/hata.log" | grep -v 'role "admin" already exist
 sayim() { # $1 kap → "vt|şema.tablo|satır" satırları
   local vt
   for vt in $($DOCKER exec "$1" psql -U admin -d postgres -At -c "SELECT datname FROM pg_database WHERE NOT datistemplate AND datname <> 'postgres' ORDER BY 1"); do
+    echo "$vt|*|0"   # tablosuz veritabanı da sayılsın
     echo "SELECT format('SELECT %L, %L, count(*) FROM %I.%I', current_database(), schemaname || '.' || tablename, schemaname, tablename)
           FROM pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1 \gexec" \
       | $DOCKER exec -i "$1" psql -U admin -d "$vt" -At -F '|'
@@ -112,6 +115,8 @@ def oku(y):
     return d
 c, p = oku(sys.argv[1]), oku(sys.argv[2])
 eksik_vt = sorted({v for v, _ in c} - {v for v, _ in p})
+vt = len({v for v, _ in c})
+c = {k: n for k, n in c.items() if k[1] != '*'}
 eksik = sorted(k for k in c if k not in p and k[0] not in eksik_vt)
 bos = sorted(k for k in c if k in p and c[k] >= 20 and p[k] == 0)
 tc, tp = sum(c.values()), sum(p.get(k, 0) for k in c)
@@ -121,7 +126,6 @@ if eksik_vt: sorun.append('yedekte olmayan veritabanı: ' + ', '.join(eksik_vt))
 if eksik: sorun.append('yedekte olmayan tablo: ' + ', '.join(f'{v}.{t}' for v, t in eksik[:5]) + (f' (+{len(eksik) - 5})' if len(eksik) > 5 else ''))
 if bos: sorun.append('canlıda dolu, yedekte boş: ' + ', '.join(f'{v}.{t}' for v, t in bos[:5]))
 if oran < 0.5: sorun.append(f'yedekteki satırların canlıya oranı yalnız %{oran * 100:.0f}')
-vt = len({v for v, _ in c})
 satir = f'{tp:,}'.replace(',', '.')
 print(('SORUN|' + '; '.join(sorun)) if sorun else f'TAMAM|{vt} veritabanı, {len(c)} tablo, {satir} satır (canlıya oranı %{oran * 100:.0f})')
 PY
