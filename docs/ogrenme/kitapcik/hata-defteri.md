@@ -126,6 +126,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Bütçe Sapması deposunda `vba_araclari.py kontrol` modül değişip sürüm artmazsa düşer; `test_vba_araclari.py` betikteki gerçek `SurumOku`/`SurumSira` kodunu Windows'ta `cscript` ile sınar (CI kurulum-vbs işi).
 **Anahtar:** sürüm düşürme, downgrade, Kurulum.vbs, VBA modülü, güncelleme
 
+### Doğru öğrenilen dilbilgisi konusu bir daha sorulmuyordu
+**Nerede:** İngilizce Atölyesi · tekrar sistemi (8 Aralık 2026)
+**Ne oldu:** Kelimeler FSRS-6 ile, dilbilgisi, deyim ve diğer bölümler sabit aralıkla (10 dk, 1, 3, 7, 21 gün) tekrar ediliyordu. Dilbilgisinde yalnız yanlış yapılan soru kuyruğa giriyor, beş doğrudan sonra siliniyordu: üniteyi %100 bitiren öğrencinin konusu aylar sonra unutulsa da hiç geri gelmiyordu. Yeni kelime sayısı da bekleyen tekrara bakmıyordu.
+**Kök neden:** Her bölüm kendi tekrar kuyruğuyla eklendi; "öğrenilen her şey unutulur" varsayımı yalnız kelimeye uygulandı.
+**Nasıl yakalandı:** Öğrenme deneyimi incelemesi (kodda tekrar kurallarının tablosu çıkarıldı).
+**Düzeltme:** Bütün türler tek FSRS kartı; dilbilgisinde birim konu (her tekrarda ünitenin başka sorusu); not soru türü ve süreden; tekrar borcu büyükken yeni kelime azalır.
+**Kural:** Öğrenme uygulamasında yeni bir alıştırma bölümü eklenince "doğru bilineni ne zaman tekrar soruyoruz?" sorusu cevaplanır; tekrar motoru tektir, bölüm kendi kuyruğunu kurmaz.
+**Koruma:** `ingilizce-ogrenme-atolyesi/tests/tekrar_motoru_test.py` (göç, karışık oturum, ders içi sınama, deneme yanlışı) ve `ingilizce-ogrenme-atolyesi/tools/fsrs-kontrol.mjs` her PR'da koşar.
+**Anahtar:** aralıklı tekrar, FSRS, sabit aralık, konu kartı, tekrar borcu
+
 ## Güvenlik ve gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
@@ -335,10 +345,11 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.
 **Anahtar:** kodda ara, doğrulanacak, uydurma yok
 
-### Yeni ürün kararı bütün belgelere yayılmadı
+### Yeni ürün kararı bütün belgelere yayılmadı (tekrar)
 **Nerede:** İvme · tek paket kararı
 **Ne oldu:** "İki sürüm" kararı "tek paket, MCP varsayılan kapalı" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti.
 **Kök neden:** Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu.
+**Tekrar (8 Aralık 2026):** İngilizce Atölyesi kelime tekrarını sabit kutulardan FSRS-6'ya geçirdi (30 Kasım) ama ders sonu ekranı, Tekrar ekranı, kelime gücü açıklaması, İngilizce tur ve README "10 dakika, 1, 3, 7, 21 gün" demeye devam etti. Kullanıcı gözüyle inceleme buldu; ifade `eski-kararlar.json`'a eklendi.
 **Kural:** Ürün kararı değiştiğinde bir "nerelerde anlatılıyor" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir.
 **Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.
 **Anahtar:** karar kopyaları, site projects.ts, liste çıkar
@@ -513,6 +524,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Birden çok süzgeç arka arkaya çalışıyorsa her süzgeç için yalnız onu tetikleyen ayrı bir girdi yaz; her kuralı bir kez bilerek bozup testin kırmızıya döndüğünü gör.
 **Koruma:** `sunucu/olcum/test/tarayici_hata_test.py` → "eklenti hatası gönderildi" denetimi her PR'da koşar.
 **Anahtar:** süzgeç sırası, yanlış nedenle geçen test, bilerek boz
+
+### Gizlenen bildirim telefonda alt menünün üstünde kalıyordu
+**Nerede:** İngilizce Atölyesi · `index.html` bildirim (`.gmt`) stili (8 Aralık 2026)
+**Ne oldu:** "Dersler yükleniyor…" bildirimi kaybolduktan sonra da telefonda alt menünün üstünde görünüyordu; menü yazılarının bir kısmını örtüyordu.
+**Kök neden:** Gizli durum `translate(-50%,160%)` ile aşağı kaydırılıyordu; telefonda bildirim alt menünün 86 px üstüne konduğu için %160'lık kayma onu ekrandan çıkarmaya yetmedi. Kaydırma bildirimin kendi yüksekliğine göre, konum ise ekranın altına göre hesaplanıyordu.
+**Nasıl yakalandı:** Kullanıcı gözüyle incelemede 390 px ekran görüntüleri. Önceki kontrol `offsetParent` ile görünürlük arıyordu; sabit konumlu öğede `offsetParent` boş olduğu için "görünmüyor" sandı.
+**Düzeltme:** Gizli bildirime `visibility:hidden` ve `pointer-events:none` (geçiş bitince).
+**Kural:** Kaydırarak gizlenen öğe ayrıca `visibility:hidden` olur; görünürlük `getBoundingClientRect` ve `getComputedStyle` ile ölçülür, `offsetParent` sabit konumlu öğede kullanılmaz.
+**Koruma:** `ingilizce-ogrenme-atolyesi/tests/akis_test.py` 390 px'te bildirim kuyruğu boşalınca bildirimin görünmediğini denetler.
+**Anahtar:** toast, translate, alt menü, offsetParent, position fixed
 
 ## Claude'un çalışma ortamı
 
