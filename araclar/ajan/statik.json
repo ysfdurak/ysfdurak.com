@@ -1,0 +1,15 @@
+{
+  "_aciklama": "Haftalık statik ajan (statik-ajan.yml): her depo GitHub makinesinde klonlanır, klasor yerel sunucuyla açılır, gezgin + telefon + dosya personaları koşar. dosya=false: projede dosya seçici yok.",
+  "siteler": [
+    {"ad": "kiyas", "depo": "ysfdurak/kiyas", "klasor": "web", "dosya": true},
+    {"ad": "sorgu-haritasi", "depo": "ysfdurak/sorgu-haritasi", "klasor": "web", "dosya": true},
+    {"ad": "sentetik", "depo": "ysfdurak/sentetik-veri-atolyesi", "klasor": "web", "dosya": false},
+    {"ad": "tesvik", "depo": "ysfdurak/tesvik-laboratuvari", "klasor": "web", "dosya": true},
+    {"ad": "measure-sieve", "depo": "ysfdurak/measure-sieve", "klasor": "web", "dosya": true},
+    {"ad": "sirdas", "depo": "ysfdurak/sirdas", "klasor": ".", "dosya": true},
+    {"ad": "durus", "depo": "ysfdurak/durus-ergonomi", "klasor": ".", "dosya": true},
+    {"ad": "zaman-etudu", "depo": "ysfdurak/video-zaman-etudu", "klasor": "Web", "dosya": true},
+    {"ad": "butce", "depo": "ysfdurak/butce-sapmasi-rapor-otomasyonu", "klasor": "demo", "dosya": true},
+    {"ad": "kivilcim", "depo": "ysfdurak/kivilcim-zihin-oyunlari", "klasor": ".", "dosya": false}
+  ]
+}

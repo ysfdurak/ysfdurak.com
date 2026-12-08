@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. Alan yerine '@durum' yazılırsa ('/api/oturum>@503') o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık oturum sınırı). kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. Alan yerine '@durum' yazılırsa ('/api/oturum>@503') o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık oturum sınırı). kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır). dockerfile: Dockerfile kökte değilse yolu (ör. İvme kurulum/Dockerfile; bağlam yine depo kökü); build_args: imaj derleme değişkenleri (İvme YUK_TESTI=1 ile canlı demo ayarlarında derlenir).",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -225,6 +225,24 @@
       },
       "k6": {
         "senaryo": "sablonlar/kurum-paketi/yuk/ortak/senaryolar/olcum.js"
+      }
+    },
+    "ivme": {
+      "depo": "ysfdurak/ivme-oneri-kaizen",
+      "kap": "ivme",
+      "port": 8787,
+      "mem": "768m",
+      "yalniz_hedef": true,
+      "_not": "Canlı demo Cloudflare Workers'ta; bu ölçüm kurum kurulumundaki tek konteyneri (workerd + SQLite) yükler. VPS'te değil, komşu olarak açılmaz.",
+      "dockerfile": "kurulum/Dockerfile",
+      "build_args": {
+        "YUK_TESTI": "1"
+      },
+      "env": {
+        "IVME_ILK_SIFRE": "yuk-testi-sifre-2026"
+      },
+      "k6": {
+        "senaryo": "tools/yuk-testi/senaryo.js"
       }
     }
   }

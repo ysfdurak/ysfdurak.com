@@ -21,14 +21,27 @@
     }
   ],
   "termin-olasiligi": [
-    {"kural": "csp", "yer": "^index\\.html$", "neden": "Sayfa Node sunucusundan CSP başlığıyla verilir (server/guvenlik.ts → CSP_UYGULAMA; tests/sunucu.test.ts denetler)."},
-    {"kural": "csp", "yer": "^src/mcp-app/egri\\.html$", "neden": "MCP App: Claude'un korumalı çerçevesinde, ev sahibinin CSP'siyle çalışır; kendi meta etiketi ev sahibiyle çakışır."}
+    {
+      "kural": "csp",
+      "yer": "^index\\.html$",
+      "neden": "Sayfa Node sunucusundan CSP başlığıyla verilir (server/guvenlik.ts → CSP_UYGULAMA; tests/sunucu.test.ts denetler)."
+    },
+    {
+      "kural": "csp",
+      "yer": "^src/mcp-app/egri\\.html$",
+      "neden": "MCP App: Claude'un korumalı çerçevesinde, ev sahibinin CSP'siyle çalışır; kendi meta etiketi ev sahibiyle çakışır."
+    }
   ],
   "pusula-is-takip": [
     {
       "kural": "csp",
       "yer": "^src/mcp-app/panom\\.html$",
       "neden": "MCP App: Claude'un korumalı çerçevesinde, ev sahibinin CSP'siyle çalışır; kendi meta etiketi ev sahibiyle çakışır."
+    },
+    {
+      "kural": "csp-satir-ici",
+      "yer": "^index\\.html$",
+      "neden": "Sunucu her yanıtta CSP başlığını satır içi betiğin SHA-256 özetiyle gönderir (server/app.js satirIciBetikOzetleri, tests/server/csp-ozet.test.js). Meta ile başlık birlikte uygulanır, kesişim geçerlidir: etkin politika özetlidir. Meta yalnız ilk derleme denetimi içindir."
     }
   ],
   "butce-sapmasi-rapor-otomasyonu": [
@@ -42,7 +55,9 @@
     {
       "kural": "npm-audit-danisma",
       "yer": "^mcp/package-lock\\.json$",
-      "danisma": ["GHSA-c6wh-w8c3-cv3g"],
+      "danisma": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ],
       "bitis": "2027-03-01",
       "neden": "glob'un 'ignore' deseni açığı yalnız archiver'ın dizin tarama (glob) yolunda; Sırdaş MCP exceljs'i yalnız bellekte xlsx.load/writeBuffer ile kullanır (JSZip), archiver'a hiç gitmez. exceljs 4.4.0 archiver ^5'e bağlı; archiver 6 ve üstü akış yazıcısını bozuyor (8 Aralık 2026'da denendi). exceljs yeni sürüm çıkarınca ya da bitiş tarihinde yeniden bak."
     },
@@ -55,6 +70,11 @@
       "kural": "dis-betik",
       "yer": "^eklenti/",
       "neden": "Office eklentisi Microsoft'un office.js kitaplığını kendi adresinden yüklemek zorundadır (Office kuralı)."
+    },
+    {
+      "kural": "csp-satir-ici",
+      "yer": "^eklenti/gorev\\.html$",
+      "neden": "Office eklentisi görev bölmesi: Office.js satır içi başlatma ister ve Windows Excel'de denenmeden özet politikasına geçirilmez (Mac/Windows Office WebView farkı). Karar maddesi, Aralık 2026 taraması."
     }
   ],
   "aday_atolyesi": [
@@ -62,6 +82,11 @@
       "kural": "oznitelik-kacis",
       "yer": "^web/(app\\.js|workspace-ux\\.js|modules/(mizac/report|rol/app|zihin/app)\\.js)$",
       "neden": "Kimlikler koddaki sabit listelerden (DIMS, roleTemplates, kategoriler, Positions) ya da koddan üretilen görevlerden gelir; yedek içe aktarma (core.js validateBackup) on…=, <script> ve javascript: içeren her metni reddeder. Gezginle denetlendi (Kasım 2026)."
+    },
+    {
+      "kural": "csp-satir-ici",
+      "yer": "_headers",
+      "neden": "Next.js (App Router) sayfaya satır içi hidrasyon betiği koyar; 'unsafe-inline' kaldırmak istek başına nonce üreten ara katman ister (Cloudflare Workers'ta statik sayfa önbelleğini bozar). Karar: Aralık 2026 portföy taraması karar listesi."
     }
   ],
   "kivilcim-zihin-oyunlari": [
@@ -76,6 +101,11 @@
       "kural": "sabit-parola",
       "yer": "^lib/server\\.ts$",
       "neden": "Kaizen123! yalnız demo kurulumunda (IVME_DEMO açık, giriş ekranında yazılı). Şirket kurulumunda (IVME_DEMO=0) yönetici şifresi IVME_ILK_SIFRE gizli değerinden gelir, tanımsızsa uygulama açılmaz."
+    },
+    {
+      "kural": "csp-satir-ici",
+      "yer": "_headers",
+      "neden": "Next.js (App Router) sayfaya satır içi hidrasyon betiği koyar; 'unsafe-inline' kaldırmak istek başına nonce üreten ara katman ister (Cloudflare Workers'ta statik sayfa önbelleğini bozar). Karar: Aralık 2026 portföy taraması karar listesi."
     }
   ],
   "ShiftFlow": [
@@ -90,6 +120,28 @@
       "kural": "pip-ozet",
       "yer": "^docs/(advanced|business|business-v7)/requirements\\.txt$",
       "neden": "Kesit İstatistik ders paketlerindeki örnek gereksinim dosyaları: öğrenci kendi bilgisayarında kurar, sunucuda çalışan uygulama yok. Doğrudan paketler sürümle sabit ve pip-audit'ten geçiyor; özet listesi (binlerce satır, platforma göre değişir) öğrenciyi zorlar."
+    }
+  ],
+  "kesit-python": [
+    {
+      "kural": "ortak-sozluk",
+      "yer": "^app\\.js$",
+      "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    }
+  ],
+  "kesit-powerbi": [
+    {
+      "kural": "ortak-sozluk",
+      "yer": "^(kesit\\.js|app/practice\\.js)$",
+      "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    }
+  ],
+  "unite-atolyesi": [
+    {
+      "kural": "csp",
+      "yer": "^uygulama/index\\.html$",
+      "bitis": "2027-01-31",
+      "neden": "Uygulama claude.ai artifact'i olarak açılıyor; çalışma ortamının eklediği betikle CSP uyumu denenmeden etiket konmaz. kaynak-kod/yap.py etiket eklenince özeti kendisi yazar. Karar maddesi, Aralık 2026."
     }
   ]
 }

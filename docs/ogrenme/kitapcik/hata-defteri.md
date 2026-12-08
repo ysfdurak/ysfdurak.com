@@ -175,6 +175,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** CI derlenmiş çıktıda düz adres arıyor.
 **Anahtar:** platform varsayımı, çıktıda doğrula, CI arama
 
+### CSP'de 'unsafe-inline' ilk sürümden beri kaldı
+**Nerede:** Kesit SQL/Python/Power BI/İstatistik, vaka sayfaları, Kesit merkezi, Pusula, Sırdaş, Duruş, Bütçe demosu (8 Aralık 2026)
+**Ne oldu:** Hepsinde CSP vardı ama script-src 'unsafe-inline' içeriyordu: kaydedilmiş bir XSS'e karşı ikinci savunma hattı fiilen kapalıydı. Bütçe demosunda satır içi betik bile yoktu, izin boşuna duruyordu.
+**Kök neden:** İlk sürümde satır içi betik (açılış çubuğu, servis çalışanı kaydı, "İçeriğe geç" onclick) vardı; kolay yol olarak izin verildi ve tarama kuralı yalnız "CSP var mı" diye baktı.
+**Nasıl yakalandı:** Aralık 2026 portföy taramasında tara.py'ye eklenen csp-satir-ici kuralı 18 dosya buldu.
+**Düzeltme:** Satır içi betiklerin SHA-256 özeti derlemede ya da betikle CSP'ye yazıldı (Kesit ghpack/ghhead, vaka ortak.py, csp-ozet.mjs, Pusula sunucusu, Sırdaş ve Duruş build.mjs); satır içi onclick'ler olay dinleyicisine çevrildi.
+**Kural:** CSP'de script-src 'unsafe-inline' yazılmaz; satır içi betik gerekiyorsa özeti üretim adımında yazılır ve satır içi olay işleyicisi (onclick=) hiç kullanılmaz. Açılan yazdırma penceresi de sayfanın CSP'sini devralır.
+**Koruma:** `araclar/guvenlik/tara.py` csp-satir-ici kuralı (haftalık tarama) + `araclar/guvenlik/test_tara.py`; depolardaki csp-ozet.mjs (kaynağı `sablonlar/guvenlik/csp-ozet.mjs`) CI adımı özet eskirse durur.
+**Anahtar:** unsafe-inline, sha256 özeti, satır içi işleyici, ikinci savunma hattı
+
 ## Sunucu, yük ve yayın
 
 ### Aynı compose adı başka projeyi durdurabiliyordu
@@ -524,6 +534,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/olcum/test/tarayici_hata_test.py` → "eklenti hatası gönderildi" denetimi her PR'da koşar.
 **Anahtar:** süzgeç sırası, yanlış nedenle geçen test, bilerek boz
 
+### Ekran okuyucu metni kaydırma kabından kaçtı, sayfa yana kaydı
+**Nerede:** Destek Merkezi · tablo kabı (`app/globals.css` .table-scroll) (8 Aralık 2026)
+**Ne oldu:** 391–495 px telefonlarda sayfa yatay kayıyordu; tablo kendi kabında kaydırılabilir görünse de.
+**Kök neden:** position:absolute olan .sr-only öğe, kaydırma kabının (overflow:auto) değil ilk konumlu atanın kutusuna göre yerleşiyordu; kabın taşmasından kaçıp sayfayı genişletti.
+**Nasıl yakalandı:** Ortak ajanın telefon personası (yatay taşma ölçümü) 390 ve 414 px'te.
+**Düzeltme:** .table-scroll'a position:relative; dar ekranda üst çubuk sadeleştirildi.
+**Kural:** Kaydırma kabı (overflow:auto) içinde konumlu öğe varsa kabın kendisi position:relative olur; telefon genişliğinde scrollWidth ölçülür, göz kararı yetmez.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` telefon personası (scrollWidth > genişlik bulgusu) Destek'te haftalık `ajan.yml` ile koşar; `tests/arayuz.test.mjs` kuralı denetler.
+**Anahtar:** sr-only, overflow kabı, absolute konum, yatay taşma
+
+### CSS display, hidden özniteliğini ezdi
+**Nerede:** Diyalog Atölyesi · senaryo listesi "Daha fazla" düğmesi ve süzülen kartlar (8 Aralık 2026)
+**Ne oldu:** Süzgeçle gizlenen kartlar ve gizli olması gereken düğme ekranda kaldı.
+**Kök neden:** Sınıfa verilen display:flex/block kuralı, tarayıcının [hidden] için verdiği display:none'dan daha özgüldü.
+**Nasıl yakalandı:** Ortak ajanın gezgin personası "görünür ama tıklanınca hiçbir şey değişmiyor" adımı.
+**Düzeltme:** `.daha-fazla[hidden]{display:none}`; sayfalama hidden yerine görünürlüğü tek fonksiyonda yönetiyor.
+**Kural:** display veren her bileşen sınıfı için `[hidden]{display:none}` yazılır ya da genel `[hidden]{display:none!important}` stil sayfasında bulunur.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` (görünür öğe tıklanınca değişiklik yok bulgusu) ve Diyalog `tests/yuk/senaryo.py` ":visible" seçicisi CI'da.
+**Anahtar:** hidden özniteliği, display ezmesi, özgüllük
+
 ## Claude'un çalışma ortamı
 
 ### Sığ klonda "unrelated histories"
@@ -620,3 +650,33 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** PowerShell 5.1'de sayfa içeriği okunacaksa `Accept-Encoding` gönderme (ya da yalnız gzip), ya da PowerShell 7 kullan. Bir denetim "hiçbirinde yok" diyorsa bir örneği başka yoldan doğrula.
 **Koruma:** `araclar/guvenlik/tara.py` → `ps-brotli` kuralı (orta): `Accept-Encoding` satırında `br` olan .ps1 bulgu verir. `araclar/guvenlik/test_tara.py` ile denenir.
 **Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula
+
+### Ajan bir personası çökünce kapsam sessizce düştü
+**Nerede:** Ortak ajan · `sablonlar/kurum-paketi/yuk/ajan.py` (8 Aralık 2026)
+**Ne oldu:** Bir persona (form) ilk adımda istisnayla durdu; rapor "0 bulgu, temiz" dedi. Planlanan adımların üçte biri koşmuştu.
+**Kök neden:** Persona hataları yakalanıp loglanıyordu ama raporda kapsam (planlanan / tamamlanan adım) yoktu; temiz rapor ile yarım koşu ayırt edilemiyordu.
+**Nasıl yakalandı:** Statik sitelerde ilk toplu koşuda süreler beklenenden kısa gelince.
+**Düzeltme:** Her persona planlanan ve tamamlanan adımı sayar; KAPSAM_ESIGI (%80) altı ve persona çöküşü "orta" kapsam bulgusu olur, raporda "kapsam" alanı var.
+**Kural:** Otomatik denetimin "temiz" sonucu, ne kadarını koştuğunu da söylemeli; yarım koşu temiz sayılmaz.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` KAPSAM_ESIGI denetimi; `.github/workflows/statik-ajan.yml` raporu artefakt olarak saklar.
+**Anahtar:** sessiz kapsam kaybı, yarım koşu, temiz rapor yanılgısı
+
+### Statik site alt yolda sunulunca sahte 404'ler çıktı
+**Nerede:** Ajanla statik site taraması (Sırdaş, Duruş, Bütçe, Kesit…) (8 Aralık 2026)
+**Ne oldu:** Siteler tek bir kökten alt klasör olarak sunulunca kütüphaneler ve simgeler 404 verdi; ajan bunları bulgu sandı.
+**Kök neden:** Siteler kök göreli yollar (/vendor/…, /favicon.svg) kullanıyor; canlıda kendi alan adlarının kökünde duruyorlar.
+**Nasıl yakalandı:** Aynı 404'ün canlı sitede olmaması.
+**Düzeltme:** Her site kendi klasöründen, kökten ayrı portta sunuluyor.
+**Kural:** Statik siteyi test ederken canlıdaki kök yapısını kur; alt yolda sunup çıkan 404'ü bulgu sayma.
+**Koruma:** `araclar/ajan/statik.json` her site için ayrı klasör ve kök verir; `.github/workflows/statik-ajan.yml` siteyi kökten sunar.
+**Anahtar:** kök göreli yol, alt yolda sunma, sahte 404
+
+### Gizli dosya girdisi ajanda sahte bulgu üretti
+**Nerede:** Ortak ajan dosya personası (8 Aralık 2026)
+**Ne oldu:** Görünmeyen `<input type=file>`'lara doğrudan dosya verildi; uygulama tepki vermeyince "dosya işlenmiyor" bulgusu yazıldı.
+**Kök neden:** Gerçek kullanıcı dosyayı düğmeyle seçer; gizli girdinin change dinleyicisi düğmenin açtığı seçiciye bağlıydı.
+**Nasıl yakalandı:** Bulgunun elle tekrarında düğmeyle yükleme çalıştı.
+**Düzeltme:** Persona düğmeye basıp dosya seçicisini (expect_file_chooser) bekliyor; yalnız görünür girdilere doğrudan dosya veriyor.
+**Kural:** Ajan kullanıcının yolunu izler: dosya düğmeyle seçilir, gizli girdiye doğrudan yazılmaz.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ajan.py` dosya_tetikleri; `.github/workflows/statik-ajan.yml` dosya personasıyla koşar.
+**Anahtar:** dosya seçici, gizli girdi, yanlış alarm

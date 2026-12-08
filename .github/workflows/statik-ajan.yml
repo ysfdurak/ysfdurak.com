@@ -1,0 +1,70 @@
+# Statik araçlarda kullanıcı gibi deneyen ajan (sablonlar/kurum-paketi/yuk/ajan.py).
+# Sunucu projeleri ajanı gece yük testinde koşar (ortak-yuk-testi.yml); statik araçların (Kıyas, Sorgu Haritası, Sırdaş…)
+# ajanı yoktu. Her depo GitHub makinesinde klonlanır, yayımlanan klasör KÖKTEN sunulur (alt yolda mutlak yollar kırılır:
+# Aralık 2026'da Sırdaş ve Duruş'ta yanlış 404 bulgusu), gezgin + telefon (+ dosya işleyenlerde dosya) personaları koşar.
+# Liste: araclar/ajan/statik.json. Canlı siteye dokunmaz.
+name: statik-ajan
+
+on:
+  schedule:
+    - cron: '23 2 * * 1'   # Pazartesi 05:23 (TR)
+  workflow_dispatch:
+  push:
+    paths: ['araclar/ajan/**', 'sablonlar/kurum-paketi/yuk/ajan.py', '.github/workflows/statik-ajan.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: statik-ajan
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      siteler: ${{ steps.p.outputs.siteler }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "siteler=$(python3 -c "import json; print(json.dumps(json.load(open('araclar/ajan/statik.json'))['siteler']))")" >> "$GITHUB_OUTPUT"
+
+  ajan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.plan.outputs.siteler) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright
+        run: |
+          python3 -m pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+          npm i --no-save --prefix /tmp/axe axe-core@4 >/dev/null && echo "AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+      - name: Depoyu klonla ve kökten sun
+        run: |
+          git clone -q --depth 1 "https://github.com/${{ matrix.site.depo }}.git" hedef
+          (cd "hedef/${{ matrix.site.klasor }}" && python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8765/ && break; sleep 1; done
+      - name: Ajan
+        run: |
+          P=gezgin,telefon,erisim
+          [ "${{ matrix.site.dosya }}" = true ] && P=$P,dosya
+          set +e
+          python3 sablonlar/kurum-paketi/yuk/ajan.py --adres http://127.0.0.1:8765/ --senaryo araclar/ajan/statik_senaryo.py \
+            --cikti sonuc --sure 900 --personalar "$P" --etiket "${{ matrix.site.ad }} · statik" | tee sonuc.txt
+          kod=${PIPESTATUS[0]}
+          grep -E '^(BULGU|ÖZET)' sonuc.txt >> "$GITHUB_STEP_SUMMARY" || true
+          [ "$kod" = 0 ] || echo "::warning::${{ matrix.site.ad }}: ajan kritik/yüksek bulgu buldu"
+          grep -q '(kapsam)' sonuc.txt && echo "::warning::${{ matrix.site.ad }}: ajan kapsamı düşük (senaryo eskimiş olabilir)" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ajan-${{ matrix.site.ad }}
+          path: sonuc/
+          retention-days: 14

@@ -21,6 +21,24 @@ import eski_karar  # noqa: E402  (aynı klasör)
 from collections import Counter
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
+KOK = os.path.dirname(os.path.dirname(BURASI))  # ysfdurak.com deposunun kökü (şablonlar burada)
+# docs/ORTAK_ARAYUZ.md: (yasak biçim, doğru biçim). Yalnız görünen metinde geçen, başka anlamı olmayan biçimler.
+SOZLUK = [
+    (r'>\s*Kaynak kodu\s*<|[\'"]Kaynak kodu[\'"]', 'Kaynak kod'),
+    (r'>\s*Sorun bildir\b|[\'"]Sorun bildir\b', 'Geri bildirim'),
+]
+
+
+def kopya_ozu(t):
+    """Şablon ile kopyasını karşılaştırırken projeye özgü olması beklenen satırları dışarıda bırakır: yorum satırları
+    (kopya kendi kaynağını ve kullanımını yazar) ve VARSAYILAN_* sabitleri (ör. yedek.mjs'teki veritabanı adı)."""
+    ozu = []
+    for s in t.splitlines():
+        y = s.strip()
+        if not y or y.startswith(('//', '#', '*', '/*')) or re.match(r'(const|let|var)?\s*VARSAYILAN_[A-Z_]+\s*=', y):
+            continue
+        ozu.append(y)
+    return ozu
 ISTISNA = json.load(open(os.path.join(BURASI, 'istisnalar.json'), encoding='utf-8'))
 SIRA = ['YÜKSEK', 'orta', 'düşük', 'bilgi']
 SECRET = re.compile(r'(sk-ant-api[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|'
@@ -162,6 +180,38 @@ def tara(d, audit=False):
             b('orta', 'dis-betik', f'Dış adresten betik: {m.group(1)}', h)
         if re.search(r'<a [^>]*target=["\']_blank["\'](?![^>]*noopener)(?![^>]*noreferrer)[^>]*>', t):
             b('düşük', 'noopener', 'target=_blank bağlantıda rel=noopener yok', h)
+        # Aralık 2026 portföy taraması: satır içi betiğe izin veren CSP, kaydedilmiş XSS'i (içe aktarılan yedek) durduramaz.
+        # Kesit Excel 'self' ile çalışıyor; yeni ve güncellenen sayfa aynı düzeye çekilir.
+        csp = re.search(r'Content-Security-Policy"\s+content="([^"]+)"', t)
+        if csp and re.search(r"script-src[^;]*'unsafe-inline'", csp.group(1)):
+            b('düşük', 'csp-satir-ici', "CSP satır içi betiğe izin veriyor (script-src 'unsafe-inline'); betikleri dosyaya taşı", h)
+    for m in re.finditer(r"Content-Security-Policy:[^\n]*script-src[^;\n]*'unsafe-inline'", hdr):
+        b('düşük', 'csp-satir-ici', "CSP satır içi betiğe izin veriyor (script-src 'unsafe-inline'); betikleri dosyaya taşı", '_headers')
+
+    # --- Ortak arayüz sözlüğü (docs/ORTAK_ARAYUZ.md): aynı şey her projede aynı adla görünür
+    for h in [f for f in F if f.endswith(('.html', '.js', '.mjs', '.jsx', '.ts', '.tsx')) and not f.startswith(ATLA + ('tools/', 'araclar/', 'tests/', 'test/', 'docs/'))
+              and not f.endswith('.min.js')]:
+        t = oku(os.path.join(d, h))
+        for yanlis, dogru in SOZLUK:
+            if re.search(yanlis, t):
+                b('düşük', 'ortak-sozluk', f'Ortak sözlük dışı arayüz terimi; "{dogru}" kullan', h)
+                break
+
+    # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı
+    for f in F:
+        if f.startswith(ATLA) or not f.endswith(('.js', '.mjs', '.py')):
+            continue
+        bas = '\n'.join(oku(os.path.join(d, f)).splitlines()[:5])
+        m = re.search(r'Kaynak:\s*ysfdurak\.com/(sablonlar/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)
+        if not m or depo == 'ysfdurak.com':
+            continue
+        kaynak = os.path.join(KOK, m.group(1))
+        if os.path.isdir(kaynak):
+            kaynak = os.path.join(kaynak, os.path.basename(f))
+        if not os.path.isfile(kaynak):
+            continue
+        if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
+            b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
 
     # --- Cloudflare: başlık dosyası ve yayımlanan klasör
     wr = oku(os.path.join(d, 'wrangler.jsonc')) + oku(os.path.join(d, 'wrangler.toml'))

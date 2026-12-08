@@ -1,0 +1,34 @@
+/* Ortak arayüz tokenları (docs/ORTAK_ARAYUZ.md). Kaynak: ysfdurak.com/sablonlar/ortak-arayuz/ortak.css
+   Projeye kopyalanır; <html data-aile="arac|saha|kesit"> ile aile seçilir. Yazı dosyaları projede yerel tutulur
+   (dış yazı tipi sunucusu yok: CSP font-src 'self'). */
+:root {
+  --oy-yazi: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --oy-yazi-kod: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --oy-zemin: #edf2f4;
+  --oy-kart: #ffffff;
+  --oy-metin: #17262e;
+  --oy-soluk: #50626b;          /* 4.5:1 üstü kontrast (#fff ve zemin üzerinde) */
+  --oy-cizgi: #d5dde1;
+  --oy-vurgu: #0b6478;          /* birincil düğme */
+  --oy-vurgu-metin: #ffffff;
+  --oy-iyi: #1f7a4d;
+  --oy-uyari: #9a5b00;
+  --oy-kotu: #b3261e;
+  --oy-yaricap: 10px;
+  --oy-dokunma: 44px;           /* telefonda en küçük dokunma alanı (ajan 32 px altını bulgu sayar) */
+  --oy-bosluk: 16px;
+}
+html[data-aile="saha"] {
+  --oy-yazi: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --oy-zemin: #f4f3ef;
+  --oy-vurgu: #17365c;
+}
+html[data-aile="kesit"] {
+  --oy-zemin: #eef1f4;
+  --oy-vurgu: #c62f27;
+}
+@media (pointer: coarse) {
+  button, [role="button"], .oy-dokunma { min-height: var(--oy-dokunma); }
+}
+.oy-altbilgi { font: 13px/1.6 var(--oy-yazi); color: var(--oy-soluk); }
+.oy-altbilgi a { color: inherit; }
