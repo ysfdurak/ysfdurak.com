@@ -57,5 +57,33 @@ class PsBrotli(unittest.TestCase):
         self.assertFalse([x for x in r if x[0] == 'ps-brotli'])
 
 
+class DanismaIstisnasi(unittest.TestCase):
+    """npm audit danışma düzeyinde istisna (8 Aralık 2026, Sırdaş: exceljs'in kullanılmayan arşiv yolu)."""
+    V = {
+        'exceljs': {'severity': 'moderate', 'via': ['archiver']},
+        'archiver': {'severity': 'moderate', 'via': ['archiver-utils']},
+        'archiver-utils': {'severity': 'moderate', 'via': ['glob']},
+        'glob': {'severity': 'moderate', 'via': [{'url': 'https://github.com/advisories/GHSA-c6wh-w8c3-cv3g'}]},
+        'unzipper': {'severity': 'high', 'via': [{'url': 'https://github.com/advisories/GHSA-2756-j7rr-9464'}]},
+    }
+
+    def test_kabul_edilen_zincir_sayilmaz_yeni_acik_sayilir(self):
+        say = tara.audit_say(self.V, {'GHSA-c6wh-w8c3-cv3g'})
+        self.assertEqual(say.get('moderate', 0), 0)
+        self.assertEqual(say.get('high', 0), 1)
+
+    def test_kabul_yoksa_hepsi_sayilir(self):
+        self.assertEqual(tara.audit_say(self.V, set()).get('moderate'), 4)
+
+    def test_bitis_tarihi_gecince_istisna_duser(self):
+        eski = tara.ISTISNA
+        tara.ISTISNA = {'x': [{'kural': 'npm-audit-danisma', 'yer': 'a', 'danisma': ['GHSA-1'], 'bitis': '2027-01-01'}]}
+        try:
+            self.assertEqual(tara.kabul_edilen_danismalar('x', 'a', '2026-12-08'), {'GHSA-1'})
+            self.assertEqual(tara.kabul_edilen_danismalar('x', 'a', '2027-01-02'), set())
+        finally:
+            tara.ISTISNA = eski
+
+
 if __name__ == '__main__':
     unittest.main()
