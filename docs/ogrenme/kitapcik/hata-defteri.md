@@ -123,7 +123,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Canlı kontrolde önce/sonra dosya karşılaştırması: hücreler aynı ama düğme yazıları farklı; paketteki `MakroPanel.bas` depodakiyle farklı çıktı.
 **Düzeltme:** `MakroOrtak.MAKRO_SURUM`; betik dosyadaki sürüm paketten yeniyse varsayılanı Hayır olan bir soru sorar (Bütçe #39).
 **Kural:** Bir dosyanın içine kod kuran her güncelleyici (makro, eklenti, şablon) yazmadan önce "kurduğum sürüm mevcut olandan eski mi?" diye bakmalı; sürüm elle artırılıyorsa CI unutulmasını yakalamalı.
-**Koruma:** `tools/vba_araclari.py kontrol` modül değişip sürüm artmazsa düşer; `tools/test_vba_araclari.py` betikteki gerçek `SurumOku`/`SurumSira` kodunu Windows'ta `cscript` ile sınar (Bütçe Sapması).
+**Koruma:** Bütçe Sapması deposunda `vba_araclari.py kontrol` modül değişip sürüm artmazsa düşer; `test_vba_araclari.py` betikteki gerçek `SurumOku`/`SurumSira` kodunu Windows'ta `cscript` ile sınar (CI kurulum-vbs işi).
 **Anahtar:** sürüm düşürme, downgrade, Kurulum.vbs, VBA modülü, güncelleme
 
 ## Güvenlik ve gizlilik
