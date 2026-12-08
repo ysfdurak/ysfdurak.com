@@ -360,9 +360,10 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Ne oldu:** "İki sürüm" kararı "tek paket, MCP varsayılan kapalı" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti.
 **Kök neden:** Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu.
 **Tekrar (8 Aralık 2026):** İngilizce Atölyesi kelime tekrarını sabit kutulardan FSRS-6'ya geçirdi (30 Kasım) ama ders sonu ekranı, Tekrar ekranı, kelime gücü açıklaması, İngilizce tur ve README "10 dakika, 1, 3, 7, 21 gün" demeye devam etti. Kullanıcı gözüyle inceleme buldu; ifade `eski-kararlar.json`'a eklendi.
+**İkinci tekrar (8 Aralık 2026, aynı gün):** Kural yalnız uygulama deposunu tarıyordu; site proje metni (`projects.ts` iki madde ve bir ekran açıklaması) ve tanıtım videosu eski aralıkları anlatmaya devam etti. Tanıtım videosu yenilenirken görüldü.
 **Kural:** Ürün kararı değiştiğinde bir "nerelerde anlatılıyor" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir.
-**Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar.
-**Anahtar:** karar kopyaları, site projects.ts, liste çıkar
+**Koruma:** `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar. İkinci tekrardan sonra güçlendirildi: ysfdurak.com'da her karar, `depolar` listesinde site olmasa da `src/data/projects.ts`'de aranır (`test_eski_karar.py`, CI'da). Tanıtım videosu metni `projects.ts`'den üretildiği için o da kapsanır; eski video yeniden üretilmeden kalabilir, bu yüzden kural listesine "tanıtım videosunu yeniden üret" maddesi eklendi.
+**Anahtar:** karar kopyaları, site projects.ts, liste çıkar, tanıtım videosu
 
 ### Ortak kitapçıklar yüzeysel kaldı
 **Nerede:** Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)
