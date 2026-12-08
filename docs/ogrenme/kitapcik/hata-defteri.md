@@ -353,6 +353,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Emanet `tests/test_saat_dilimi.py` (TZ'siz ve TZ=UTC alt süreçte) her PR'da pytest ile koşar.
 **Anahtar:** saat dilimi, UTC konteyner, vardiya kayması, TZ
 
+### Hız sınırı testi dakika sınırında kırmızıya düştü
+**Nerede:** Termin Olasılığı · `tests/sunucu.test.ts` "MCP hız sınırı (429)" (8 Aralık 2026)
+**Ne oldu:** Kodla ilgisiz bir PR'da test bir kez kırmızı oldu: 65 isteğin sonuncusu 429 yerine 200 döndü.
+**Kök neden:** Sınır dakikalık kovada sayılıyor; istekler kova değişimine denk gelince iki kovaya bölündü, hiçbiri 60'ı aşmadı.
+**Nasıl yakalandı:** Portföy taraması PR'ının CI'ı.
+**Düzeltme:** Test 429 görülene dek en çok 130 istek gönderiyor (sınır en geç iki kovada aşılır).
+**Kural:** Zaman penceresine bağlı sınır testi pencere sınırına denk gelebilir; tam sayıda istek yerine "sınır aşılana dek, iki pencere kadar" dene.
+**Koruma:** Termin `tests/sunucu.test.ts` her PR'da koşar; aynı kalıp diğer hız sınırı testlerinde de aranır.
+**Anahtar:** dakikalık kova, pencere sınırı, kararsız test
+
 ## Belge ve içerik doğruluğu
 
 ### Belgelerde eskimiş sayılar
