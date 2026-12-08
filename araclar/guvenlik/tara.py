@@ -48,6 +48,40 @@ def istisna_mi(depo, kural, yer):
     return False
 
 
+def kabul_edilen_danismalar(depo, yer, bugun=None):
+    """npm audit için danışma (GHSA) düzeyinde istisna: {"kural": "npm-audit-danisma", "yer": "...", "danisma": [...],
+    "bitis": "YYYY-AA-GG", "neden": "..."}. Dosya düzeyindeki istisnadan farkı: aynı dosyada çıkan YENİ bir açık yine
+    bulgu olur. Bitiş tarihi geçince istisna düşer, açık yeniden görünür (karar yeniden verilsin)."""
+    import datetime
+    bugun = bugun or datetime.date.today().isoformat()
+    kabul = set()
+    for i in ISTISNA.get(depo, []):
+        if i['kural'] == 'npm-audit-danisma' and re.search(i.get('yer', '.*'), yer or '') and i.get('bitis', '9999') >= bugun:
+            kabul.update(i.get('danisma', []))
+    return kabul
+
+
+def audit_say(vulns, kabul):
+    """npm audit 'vulnerabilities' sözlüğünden önem başına sayı; kökündeki bütün danışmaları kabul edilmiş olanlar sayılmaz.
+    Dolaylı açık (via yalnız paket adı) kendi kökündeki danışmalara göre değerlendirilir."""
+    def kok(ad, gorulen=()):
+        v = vulns.get(ad) or {}
+        r = set()
+        for x in v.get('via', []):
+            if isinstance(x, dict):
+                r.add((x.get('url') or str(x.get('source'))).rstrip('/').split('/')[-1])
+            elif x not in gorulen:
+                r |= kok(x, gorulen + (ad,))
+        return r
+    say = Counter()
+    for ad, v in vulns.items():
+        k = kok(ad)
+        if k and k <= kabul:
+            continue
+        say[v.get('severity')] += 1
+    return say
+
+
 OLCUM = os.path.join(BURASI, '..', '..', 'sunucu', 'olcum')
 KAPSAM = json.load(open(os.path.join(OLCUM, 'kapsam.json'), encoding='utf-8'))
 PROJELER = {k for k in json.load(open(os.path.join(OLCUM, 'projeler.json'), encoding='utf-8')) if not k.startswith('_')}
@@ -319,7 +353,8 @@ def tara(d, audit=False):
                 j = json.loads(r.stdout)
                 if 'error' in j or 'metadata' not in j:
                     raise ValueError((j.get('error') or {}).get('summary') or 'npm audit çıktısında özet yok')
-                v = j['metadata'].get('vulnerabilities', {})
+                kabul = kabul_edilen_danismalar(depo, lock)
+                v = audit_say(j.get('vulnerabilities', {}), kabul) if kabul else j['metadata'].get('vulnerabilities', {})
             except (json.JSONDecodeError, ValueError, subprocess.TimeoutExpired, OSError) as e:
                 EKSIK.append((depo, lock, str(e).splitlines()[0][:160] if str(e) else type(e).__name__))
                 continue
