@@ -143,4 +143,39 @@ PY
 )
 [[ $RAPOR == TAMAM\|* ]] || dur "${RAPOR#SORUN|}"
 OZET="$KAYNAK yedeği $(basename "$YEDEK") ($YAS saat önce): ${RAPOR#TAMAM|}"
+
+# 5) SQLite uygulamaları (Aralık 2026): gece yedeğinin R2'ye gönderdiği en yeni kopya indirilir, açılır, bütünlüğü
+#    denetlenir. Sunucuda kabı çalışan bir uygulamanın yedeği bozuksa ya da 48 saatten eskiyse prova başarısız olur;
+#    hiç yedeği yoksa (ör. demo kipinde veritabanı tutmayan Kalkan) özete not düşülür.
+SQLITE_OK=(); SQLITE_YOK=()
+for UYG in ${PROVA_SQLITE:-pusula ariza-defteri nabiz kalkan zimmet destek emanet}; do
+  $DOCKER ps --format '{{.Names}}' 2>/dev/null | grep -qx "$UYG" || continue
+  DOSYA=""
+  if [[ $KAYNAK == sunucu ]]; then
+    DOSYA=$(ls -1t "$YEREL_YER/${UYG}_"*.db.gz 2>/dev/null | head -1) || true
+  else
+    AD=$(rclone lsf -q "${KOK}$UYG/" --files-only --s3-no-check-bucket 2>/dev/null | grep "^${UYG}_.*\.db\.gz$" | sort | tail -1) || true
+    if [[ -n $AD ]]; then rclone copy -q "${KOK}$UYG/$AD" "$GECICI/" --s3-no-check-bucket || dur "$UYG yedeği R2'den indirilemedi: $AD"; DOSYA="$GECICI/$AD"; fi
+  fi
+  [[ -n $DOSYA ]] || { SQLITE_YOK+=("$UYG"); continue; }
+  gzip -t "$DOSYA" || dur "$UYG yedeği bozuk (gzip): $(basename "$DOSYA")"
+  Z=$(basename "$DOSYA" | sed -E "s/^${UYG}_([0-9-]+)_([0-9]{2})([0-9]{2}).*/\1 \2:\3/")
+  Y=$(( ( $(date +%s) - $(date -d "$Z" +%s) ) / 3600 ))
+  (( Y <= EN_ESKI_SAAT )) || dur "$UYG yedeği $Y saat önce alınmış ($(basename "$DOSYA")); gece yedeği bu uygulamada çalışmıyor olabilir"
+  gunzip -c "$DOSYA" > "$GECICI/$UYG.db"
+  S=$(python3 - "$GECICI/$UYG.db" <<'PY'
+import sqlite3, sys
+c = sqlite3.connect(f'file:{sys.argv[1]}?mode=ro', uri=True)
+b = c.execute('PRAGMA integrity_check').fetchone()[0]
+t = [r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
+n = sum(c.execute(f'SELECT count(*) FROM "{x}"').fetchone()[0] for x in t)
+print(f'{b}|{len(t)}|{n}')
+PY
+) || dur "$UYG yedeği açılamadı"
+  [[ ${S%%|*} == ok ]] || dur "$UYG yedeğinde bütünlük hatası: ${S%%|*}"
+  IFS='|' read -r _ TB SA <<<"$S"
+  SQLITE_OK+=("$UYG ($TB tablo, $SA satır)")
+done
+if (( ${#SQLITE_OK[@]} )); then OZET="$OZET; SQLite: $(printf '%s, ' "${SQLITE_OK[@]}" | sed 's/, $//')"; fi
+if (( ${#SQLITE_YOK[@]} )); then OZET="$OZET; yedeği olmayan (veritabanı tutmuyor olabilir): ${SQLITE_YOK[*]}"; fi
 SONUC=tamam; NEDEN=""

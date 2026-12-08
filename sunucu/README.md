@@ -59,7 +59,7 @@ bash ~/ysfdurak.com/sunucu/kurulum-3-veritabani.sh
 - **PostgreSQL 18** tek konteynerde çalışır; her proje kendi veritabanını ve kullanıcısını alır: `bash ~/ysfdurak.com/sunucu/db-olustur.sh pusula`
 - Veritabanı `db` adlı **iç ağda** durur: internete hiç açılmaz, yalnızca bu ağa katılan proje konteynerleri bağlanabilir.
 - **Nöbetçi (izleme):** 10 dakikada bir her kabın belleği, yeniden başlama sayısı ve `/healthz` cevabı `/var/lib/ysf-nobetci/kayit.csv`'ye yazılır (120 gün). Çöküş (nedeni ve o anki günlük satırlarıyla), 20 dakikalık kesinti, bellek sınırına yaklaşma, durmuş kap, %85'i geçen disk, alınmayan gece yedeği ve aksayan aylık prova için telefona ntfy bildirimi gelir. Kurulum: `bash ~/ysfdurak.com/sunucu/kurulum-nobetci.sh`. Kararlılık kontrolü: `sudo ysf-nobetci ozet` (14 günlük bellek eğilimi, kesinti, çöküş sayısı); çöküş ayrıntısı: `sudo ysf-nobetci olaylar`. Neden: Docker çöken kabı sessizce yeniden başlattığı için çöküşler ancak elle bakınca, yalnız sayı olarak görünüyordu.
-- **Yedek:** her gece 03:30'da tüm veritabanları sıkıştırılır, bütünlüğü kontrol edilir, R2'ye gönderilir. Sunucuda 7 gün, R2'de 30 gün saklanır. Elle çalıştırmak: `sudo ysf-yedek`
+- **Yedek:** her gece 03:30'da tüm PostgreSQL veritabanları ve SQLite kullanan uygulamaların (Pusula, Arıza, Nabız, Kalkan, Zimmet, Destek, Emanet) tutarlı kopyaları sıkıştırılır, bütünlüğü kontrol edilir, R2'ye gönderilir. Sunucuda 7 gün, R2'de 30 gün saklanır. Elle çalıştırmak: `sudo ysf-yedek`
 - **Geri yükleme (sunucudaki son 7 gün):** `sudo zcat /var/backups/postgres/<dosya>.sql.gz | sudo docker exec -i postgres psql -U admin`
 - **Nöbetçinin kalp atışı (Aralık 2026):** nöbetçi her 10 dakikada `/var/lib/ysf-kalp/nobetci.txt` yazar; Caddy yalnız bu dosyayı `https://app.ysfdurak.com/nobetci` adresinde sunar. GitHub'daki kesinti izleme 30 dakikadan eski kalp atışında "kesinti" issue'su açar (e-posta gelir, sabah kontrolü de bildirir): izleyen de izleniyor. Kurulum: `bash ~/ysfdurak.com/sunucu/kurulum-kalp.sh` (Caddy ayarını önce doğrular). Caddyfile her PR'da sunucudaki Caddy imajıyla doğrulanır.
 - **Aylık geri yükleme provası (Aralık 2026):** her ayın 1'inde 04:17'de R2'deki en son yedek geçici, ağsız bir PostgreSQL kabına açılır; bütün veritabanları ve tablolar canlıyla satır satır karşılaştırılır, açma süresi ölçülür, sonuç telefona gelir. Kurulum: `bash ~/ysfdurak.com/sunucu/kurulum-prova.sh`. Son sonuç: `sudo ysf-prova durum`. Nöbetçi, gece yedeği 26 saatten eskiyse ya da prova 35 günden uzun süredir çalışmadıysa ayrıca haber verir. Neden: geri dönüş yalnız ilk yayında bir kez denenmişti; "açılamayan yedek yedek sayılmaz".
@@ -72,14 +72,14 @@ Her proje kendi deposunda durur. Konteyneri `web` ağına katılır, dışarıya
 | Proje | Adres | Kurulum / güncelleme | Veri |
 |---|---|---|---|
 | Pusula | pusula.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-pusula.sh` | SQLite, gece R2'ye yedeklenir |
-| Destek Merkezi | destek.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-destek.sh` | Ziyaretçi demo alanları (SQLite, 72 saatte silinir, yedek yok) |
+| Destek Merkezi | destek.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-destek.sh` | Ziyaretçi demo alanları (SQLite, 72 saatte silinir); ana veritabanı gece R2'ye yedeklenir |
 | Diyalog Atölyesi | diyalog.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-diyalog.sh` | Anthropic API; SQLite'ta yalnızca sayaçlar, yedek yok |
-| Arıza Defteri | ariza.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-ariza.sh` | SQLite; sentetik veri tarihten yeniden üretilebildiği için yedek yok (gerçek kayıt yazılmaya başlarsa yedeğe eklenir) |
-| Zimmet (ekipman) | zimmet.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-zimmet.sh` | SQLite; ziyaretçi demo alanları 24 saatte silinir, MCP vitrini her gün yeniden üretilir, yedek yok; MCP anahtarı `.env`'de |
-| Nabız | nabiz.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-nabiz.sh` (önce Arıza Defteri; soru sormaz) | SQLite; demo modunda ziyaretçi alanları 72 saatte silinir, vitrin her gün yeniden üretilir, yedek yok |
+| Arıza Defteri | ariza.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-ariza.sh` | SQLite; gece R2'ye yedeklenir (Aralık 2026: sentetik veri yeniden üretilebilir ama Nabız'dan kurum girişiyle düşen gerçek kayıtlar korunsun) |
+| Zimmet (ekipman) | zimmet.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-zimmet.sh` | SQLite; ziyaretçi demo alanları 24 saatte silinir, MCP vitrini her gün yeniden üretilir; kurum kipi veritabanı varsa gece R2'ye yedeklenir; MCP anahtarı `.env`'de |
+| Nabız | nabiz.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-nabiz.sh` (önce Arıza Defteri; soru sormaz) | SQLite; demo modunda ziyaretçi alanları 72 saatte silinir, vitrin her gün yeniden üretilir; ana veritabanı gece R2'ye yedeklenir |
 | Nabız Analiz (Python) | yalnız iç ağ (`http://nabiz-analiz:8000`) | `bash ~/ysfdurak.com/sunucu/kurulum-nabiz-analiz.sh` | Veri tutmaz; Arıza Defteri'nden okur; Caddy bloğu yok, Claude'a Nabız MCP'si üzerinden |
-| Emanet + Usta (Python) | emanet.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-emanet.sh` | SQLite; demo her gece yeniden üretilir, ziyaretçi kopyaları 24 saatte silinir, yedek yok; MCP anahtarı `.env`'de |
-| Kalkan (İSG) | kalkan.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-kalkan.sh` | SQLite; ziyaretçi demo alanları 24 saatte silinir, MCP vitrini her gün yeniden üretilir, yedek yok; MCP anahtarı `.env`'de |
+| Emanet + Usta (Python) | emanet.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-emanet.sh` | SQLite; demo her gece yeniden üretilir, ziyaretçi kopyaları 24 saatte silinir; ana veritabanı gece R2'ye yedeklenir; MCP anahtarı `.env`'de |
+| Kalkan (İSG) | kalkan.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-kalkan.sh` | SQLite; ziyaretçi demo alanları 24 saatte silinir, MCP vitrini her gün yeniden üretilir; kurum kipi veritabanı varsa gece R2'ye yedeklenir; MCP anahtarı `.env`'de |
 | Termin Olasılığı | termin.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-termin.sh` | Veri tutmaz (projeler ziyaretçinin tarayıcısında); açık, salt okunur MCP; yedek yok |
 | Ortak ölçüm ve geri bildirim | olcum.ysfdurak.com | `bash ~/ysfdurak.com/sunucu/kurulum-olcum.sh` | PostgreSQL `olcum`, gece R2'ye yedeklenir; ayrıntı `olcum/README.md` |
 
@@ -87,7 +87,7 @@ Yeni bir alt alan adı için önce Cloudflare DNS'te A kaydı açılır (sunucu 
 
 **Destek Merkezi**
 
-- Demo modunda gerçek veri tutmaz. Bu yüzden gece yedeğine eklenmedi.
+- Demo modunda gerçek veri tutmaz; yine de ana veritabanı Aralık 2026'dan beri gece yedeğinde (kurum kipine geçildiğinde hazır olsun, prova düzenli açsın).
 - Demo sayaçları: `sudo docker exec destek node server/demo-istatistik.mjs`
 - Ayrıntı: github.com/ysfdurak/destek-merkezi → `docs/SUNUCU_KURULUMU.md`
 
