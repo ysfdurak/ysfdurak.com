@@ -484,6 +484,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/kurulum-prova.sh` bildirim adresi denetimi. Nöbetçinin kendisi durursa: her ölçümde kalp atışı yazar (`sunucu/nobetci.sh` → `kalp`), `scripts/saglik-kontrolu.mjs` 10 dakikada bir `app.ysfdurak.com/nobetci`'yi okur, 30 dakikadan eskiyse "kesinti" issue'su açar; `scripts/kalp.test.mjs` ve `sunucu/test/nobetci-yedek.test.sh` her PR'da koşar.
 **Anahtar:** izleyeni izlemek, kurulmamış nöbetçi, deneme bildirimi, kalp atışı
 
+### Search Console denetimi ziyaretçi sayıldı, süre "sıfır" göründü
+**Nerede:** Ortak ölçüm · `sunucu/olcum/public/olcum.js`, `sunucu/olcum/src/uygulama.js` (8 Aralık 2026)
+**Ne oldu:** Sitede bir günde 26 ziyaret görünüyordu ama süreler sıfırdı; "süre ölçümü yine bozuldu" sanıldı. Sorgu, 26 oturumun hepsinin aynı olduğunu gösterdi: 2 olay, 0 saniye, doğrudan giriş, aynı saniyede bir masaüstü bir telefon, 45 saniye arayla 13 rehber sayfası.
+**Kök neden:** Aynı gün başka bir sohbette Search Console'dan bu 13 adres için "dizine eklenmesini iste" yapılmıştı. Google sayfayı `Google-InspectionTool` kimliğiyle telefon ve masaüstü görünümünde açıp çalıştırıyor; kimlikte "bot" geçmiyor ve etkileşim üretiyor. Süzgeç yalnız "bot", "crawler", "Headless" gibi kelimelere bakıyordu. Ayrıca tarayıcıdaki ve sunucudaki listeler ayrı yazılmış ve farklılaşmıştı.
+**Nasıl yakalandı:** Kullanıcı panelde fark etti; Claude önce kodu (süre gönderimi, CSP, sunucu yazımı) eledi, sonra oturum ve saat dağılımı sorgusu deseni gösterdi.
+**Düzeltme:** Adında "bot" geçmeyen araçlar eklendi (Google-*, GoogleOther, APIs-Google, BingPreview, facebookexternalhit, ChatGPT-User, Perplexity-User, PTST, GTmetrix…). Tarayıcı ve sunucu artık tek ve aynı listeyi kullanıyor. O günün 26 oturumu silinmeden `olay_bot` tablosuna taşındı.
+**Kural:** "Ölçüm bozuldu" demeden önce veriye bak: oturum başına olay sayısı, açık kalma süresi, cihaz ve saat dağılımı. Kusursuz düzenli desen (aynı saniyede çift, eşit aralık) insan değildir. Search Console'dan dizine ekleme ya da canlı test isteği gönderilen gün sayılar ona göre okunur. İki yerde tutulan aynı liste test ile eşitlenir.
+**Koruma:** `sunucu/olcum/test/olcum.test.js` → tarayıcı ve sunucu listesi birebir aynı olmalı; adında "bot" geçmeyen 15 kimlik yakalanmalı; gerçek Chrome, iPhone Safari ve LinkedIn uygulama içi tarayıcı yakalanmamalı. `sunucu/olcum/test/tarayici_otomatik_test.py` gerçek Chromium'da Google-InspectionTool'un hiçbir olay göndermediğini denetler (eski betikte birebir aynı 2 olayı üretip kırmızıya döndüğü görüldü).
+**Anahtar:** Google-InspectionTool, dizine ekleme isteği, sahte ziyaret, sıfır süre, adında bot geçmeyen tarayıcı, iki liste
+
 ### Telefon taklidinde taşma görünmüyordu
 **Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (7 Aralık 2026, yazılırken)
 **Ne oldu:** 120 karakterlik kod bloğu 390 px ekrandan taşıyordu ama araç "taşma yok" dedi.

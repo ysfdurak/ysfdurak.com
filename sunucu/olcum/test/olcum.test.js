@@ -66,6 +66,40 @@ test('olaylar yazılır; ham kimlik, IP ve içerik saklanmaz', async () => {
   assert.ok(!JSON.stringify(rows).includes('127.0.0.1'));
 });
 
+// Adında "bot" geçmeyen otomatik araçlar (8 Aralık 2026: Search Console'un "dizine eklenmesini iste" denetimi
+// 13 rehberi telefon + masaüstü açtı, 26 sahte ziyaret ve sıfır süre olarak sayıldı).
+const ADI_BOT_OLMAYAN = [
+  'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.122 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0;)',
+  'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)',
+  'Mozilla/5.0 (compatible; GoogleOther)',
+  'Mozilla/5.0 (Linux; Android 7.0; SM-G930V Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.125 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)',
+  'Mediapartners-Google',
+  'FeedFetcher-Google; (+http://www.google.com/feedfetcher.html)',
+  'APIs-Google (+https://developers.google.com/webmasters/APIs-Google.html)',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) BingPreview/1.0b',
+  'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+  'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+  'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot',
+  'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 PTST/250101.000000',
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 GTmetrix',
+  'Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)',
+];
+
+test('tarayıcıdaki ve sunucudaki otomatik ziyaret listeleri aynı kimlikleri yakalar', async () => {
+  const { readFileSync } = await import('node:fs');
+  const betik = readFileSync(new URL('../public/olcum.js', import.meta.url), 'utf8');
+  const kalip = betik.match(/var OTOMASYON = (\/.*\/i);/);
+  assert.ok(kalip, "olcum.js'te 'var OTOMASYON = /…/i;' satırı olmalı");
+  const istemci = new Function('return ' + kalip[1])();
+  const { OTOMASYON } = await import('../src/uygulama.js');
+  assert.equal(istemci.source, OTOMASYON.source, 'iki liste birebir aynı olmalı');
+  for (const ua of ADI_BOT_OLMAYAN) assert.ok(istemci.test(ua), ua);
+  assert.ok(!istemci.test('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'), 'gerçek Chrome');
+  assert.ok(!istemci.test('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'), 'gerçek iPhone Safari');
+  assert.ok(!istemci.test('Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 [LinkedInApp]'), 'LinkedIn uygulama içi tarayıcı (gerçek kişi)');
+});
+
 test('otomatik ziyaret (Claude, başsız tarayıcı, bot) ölçüme yazılmaz', async () => {
   const once = (await db.query('SELECT count(*)::int AS n FROM olay')).rows[0].n;
   for (const ua of [
@@ -74,6 +108,7 @@ test('otomatik ziyaret (Claude, başsız tarayıcı, bot) ölçüme yazılmaz', 
     'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)',
     'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
     'python-requests/2.32.3',
+    ...ADI_BOT_OLMAYAN,
   ]) {
     const r = await fetch(adres + '/v1/olay', { method: 'POST', headers: { 'Content-Type': 'text/plain', Origin: KOKEN, 'User-Agent': ua },
       body: JSON.stringify({ p: 'ivme', z: 'otomatik-ziyaretci-01', o: 'otomatik-oturum-001', e: [{ a: 'oturum:basla' }] }) });

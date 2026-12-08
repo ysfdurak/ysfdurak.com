@@ -62,7 +62,9 @@ jobs:
           pip install --quiet playwright pillow
           python -m playwright install --with-deps chromium
       - name: Ölçüm betiği tarayıcı hatası yakalama (gerçek Chromium)
-        run: python3 sunucu/olcum/test/tarayici_hata_test.py
+        run: |
+          python3 sunucu/olcum/test/tarayici_hata_test.py
+          python3 sunucu/olcum/test/tarayici_otomatik_test.py
       - name: Görsel fark testi (yerel sayfalarla)
         run: python3 araclar/gorsel/test_gorsel.py
       - name: Geri yükleme provası (gerçek PostgreSQL)

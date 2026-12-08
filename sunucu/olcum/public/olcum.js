@@ -70,8 +70,10 @@
     if (q === 'ac') { yaz(yerel, 'olcum_kapali', null); ortakKapat(false); }
   } catch (e) {}
   // Otomatik ziyaret: sunucudaki OTOMASYON kalıbıyla aynı (src/uygulama.js). Bu ziyaretlerde kimlik oluşmaz, olay gitmez.
+  // src/uygulama.js'teki OTOMASYON ile BİREBİR aynı (test/olcum.test.js denetler).
+  var OTOMASYON = /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider|python-requests|curl\/|wget|node-fetch|undici|Go-http-client|axios|Google-|GoogleOther|Mediapartners-Google|APIs-Google|FeedFetcher|BingPreview|facebookexternalhit|meta-externalagent|ChatGPT-User|Perplexity-User|MistralAI-User|PTST\/|GTmetrix|Pingdom|Site24x7|StatusCake/i;
   var otomatik = (function () {
-    try { return navigator.webdriver === true || /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider/i.test(navigator.userAgent || ''); } catch (e) { return false; }
+    try { return navigator.webdriver === true || OTOMASYON.test(navigator.userAgent || ''); } catch (e) { return false; }
   })();
   var izin = function () {
     return !otomatik && oku(yerel, 'olcum_kapali') !== '1' && !ortakKapali() && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
@@ -401,7 +403,7 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 5,
+    surum: 6,
     ekran: ekran,
     olay: olay,
     ara: ara,
