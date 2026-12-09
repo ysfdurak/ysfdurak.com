@@ -10,7 +10,7 @@
 | ivme-oneri-kaizen | worker | tarayıcı, telefon (PWA), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | pusula-is-takip | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | destek-merkezi | vps, masaustu | tarayıcı, masaüstü (Access istemcisi) | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
-| diyalog-atolyesi | vps | tarayıcı, MCP | ◷ planlı | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
+| diyalog-atolyesi | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | termin-olasiligi | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | nabiz | vps | tarayıcı (telefon öncelikli), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
 | zimmet | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
@@ -41,5 +41,4 @@
 
 - **aday_atolyesi** İngilizce: Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)
 - **aday_atolyesi** kurum kiti: Cloudflare yolu hazır (env.kurum + Access, Release kaynak paketi); Docker/workerd yolu yok
-- **diyalog-atolyesi** İngilizce: soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)
 - **ingilizce-ogrenme-atolyesi** kurum kiti: Statik: dist zip + iç ağ rehberi gerekir

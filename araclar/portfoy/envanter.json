@@ -152,10 +152,10 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "planli",
+        "durum": "var",
         "degerlendirme": "soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)",
-        "eksik": "163 senaryo, gösterilen içerik ~380 bin karakter: içerik yolu kullanıcı kararı bekliyor (arayüz + model İngilizce konuşur / senaryo çevirisi)"
+        "karar": "Kullanıcı, 9 Aralık 2026: hafifletilmiş B yolu (arayüz + senaryo özetleri çevrildi, model İngilizce konuşur); beta etiketiyle yayında (diyalog-atolyesi#38)",
+        "not": "Beta: İngilizce değerlendirme uzman setiyle karşılaştırılmadı; senaryo gizli bilgileri Türkçe, model aktarıyor; yapay zekâsız deneme kipinde bazı metinler Türkçe kalır"
       },
       "kurum": {
         "durum": "hazir",
