@@ -18,23 +18,23 @@
 | emanet | vps | tarayıcı, MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-10 sonrası |
 | ariza-defteri | vps | tarayıcı, MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
 | nabiz-analiz | vps | Python servisi, MCP | ◷ planlı | ◐ kısmi | yalnız komşu olarak açılır (kendi senaryosu yok) | ✓ komşu olarak her gece | — arayüz yok (API) | ◷ kart 2026-12-17 sonrası |
-| kiyas | statik | tarayıcı, MCP | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| sorgu-haritasi | statik | tarayıcı, MCP | ✓ var | ◐ kısmi | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| sentetik-veri-atolyesi | statik | tarayıcı, MCP | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| tesvik-laboratuvari | statik | tarayıcı, MCP | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| measure-sieve | statik | tarayıcı, MCP | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi (yapımda, PR #17) | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| durus-ergonomi | statik, masaustu | tarayıcı, telefon (PWA), Windows | ✓ var | ◐ kısmi | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| video-zaman-etudu | statik, masaustu | tarayıcı, Windows | ✓ var | ◐ kısmi | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| kiyas | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| sorgu-haritasi | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| sentetik-veri-atolyesi | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| tesvik-laboratuvari | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| measure-sieve | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi (yapımda, PR #17) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| durus-ergonomi | statik, masaustu | tarayıcı, telefon (PWA), Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| video-zaman-etudu | statik, masaustu | tarayıcı, Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | butce-sapmasi-rapor-otomasyonu | statik, masaustu | tarayıcı (demo), Windows (Python + Excel makrosu) | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| kivilcim-zihin-oyunlari | statik | tarayıcı, telefon (PWA) | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | — sitede kartı yok |
-| kesit-sql | statik | tarayıcı, telefon (PWA) | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| kesit-python | statik | tarayıcı, telefon (PWA), MCP | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| kesit-powerbi | statik | tarayıcı, telefon (PWA) | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| kesit-istatistik | statik | tarayıcı, telefon (PWA) | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| kesit-excel | statik | tarayıcı, telefon (PWA), MCP | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| kivilcim-zihin-oyunlari | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | — sitede kartı yok |
+| kesit-sql | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| kesit-python | statik | tarayıcı, telefon (PWA), MCP | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| kesit-powerbi | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| kesit-istatistik | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| kesit-excel | statik | tarayıcı, telefon (PWA), MCP | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | ingilizce-ogrenme-atolyesi | statik | tarayıcı | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ proje senaryosu | TR+EN |
-| ShiftFlow | statik, masaustu | Windows, tarayıcı (demo) | ✓ var | ◐ kısmi | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| ShiftFlow | statik, masaustu | Windows, tarayıcı (demo) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | unite-atolyesi | gizli | claude.ai yapıtı | — gerekmez | — gerekmez | — | — | — | — sitede kartı yok |
 
 ## Notlar
@@ -56,20 +56,5 @@
 - **ariza-defteri** kurum kiti: Docker var; kurum kipi, KURULUM.md ve Release kiti yok
 - **nabiz-analiz** İngilizce: rapor metinleri, Nabız ile birlikte
 - **nabiz-analiz** kurum kiti: Docker var; KURULUM.md ve Release kiti yok
-- **kiyas** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **sorgu-haritasi** kurum kiti: Release ve KURULUM.md var; sitede "Kurumunuzda kurun" alanı yok
-- **sentetik-veri-atolyesi** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **tesvik-laboratuvari** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **measure-sieve** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **sirdas** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **durus-ergonomi** kurum kiti: Kurulum ve taşınabilir exe var; kurum dağıtım notu ve KURULUM.md yok
-- **video-zaman-etudu** kurum kiti: Windows zip var; kurum dağıtım notu ve KURULUM.md yok
 - **butce-sapmasi-rapor-otomasyonu** kurum kiti: Masaüstü: Python paketi ve Excel makrolu kitap için Release, kurum dağıtım notu ve KURULUM.md gerekir
-- **kivilcim-zihin-oyunlari** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **kesit-sql** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **kesit-python** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **kesit-powerbi** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **kesit-istatistik** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
-- **kesit-excel** kurum kiti: Statik: Release'e dist zip + "iç ağdaki web sunucusuna kopyalayın" rehberi gerekir
 - **ingilizce-ogrenme-atolyesi** kurum kiti: Statik: dist zip + iç ağ rehberi gerekir
-- **ShiftFlow** kurum kiti: Windows paketi var; kurum dağıtım notu (sessiz kurulum, Intune) ve KURULUM.md yok
