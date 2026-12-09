@@ -33,11 +33,10 @@
 | kesit-powerbi | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | kesit-istatistik | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | kesit-excel | statik | tarayıcı, telefon (PWA), MCP | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| ingilizce-ogrenme-atolyesi | statik | tarayıcı | — gerekmez | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ proje senaryosu | TR+EN |
+| ingilizce-ogrenme-atolyesi | statik | tarayıcı | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ proje senaryosu | TR+EN |
 | ShiftFlow | statik, masaustu | Windows, tarayıcı (demo) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | unite-atolyesi | gizli | claude.ai yapıtı | — gerekmez | — gerekmez | — | — | — | — sitede kartı yok |
 
 ## Notlar
 
 - **aday_atolyesi** İngilizce: Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)
-- **ingilizce-ogrenme-atolyesi** kurum kiti: Statik: dist zip + iç ağ rehberi gerekir
