@@ -112,3 +112,11 @@ test('çevirmenin ürettiği metin başka metnin içinde çevrilmiş sayılır (
   assert.equal(g.T('Senaryo kaydedildi: ' + ad + '.'), 'Scenario saved: Incremental 50 moves.');
   assert.deepEqual(g.ceviriEksik(), []);
 });
+
+test('birimden önce Türkçe ondalık virgül noktaya döner; binlik ayırıcıya dokunulmaz (WDL, Aralık 2026)', () => {
+  const g = yukle({});
+  assert.equal(g.T('6,5 dk'), '6.5 min');
+  assert.equal(g.T('1,25 sa'), '1.25 h');
+  assert.equal(g.T('%12,5'), '12.5%');
+  assert.equal(g.T('106,909 m'), '106,909 m');
+});
