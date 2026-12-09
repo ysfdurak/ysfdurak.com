@@ -41,7 +41,7 @@ jobs:
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
         run: |
           pip install --quiet pyyaml openpyxl
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py
           bash sunucu/test/proje-kaldir.test.sh
           bash araclar/claude/test_pr.sh
       - name: Ölçüm servisi testleri

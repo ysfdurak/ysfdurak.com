@@ -832,6 +832,15 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.
 **Koruma:** `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz "Excel'e aktar"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.
 **Anahtar:** ortak ad, sözlük, dışa aktarma, Excel'e aktar, CSV, tutarlılık
+### PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda)
+**Nerede:** Kıvılcım (gizlilik bağlantısı), Duruş ve Sırdaş (ortak adlar) · `sw.js` (9 Aralık 2026)
+**Ne oldu:** Önbelleğe alınan sayfalar (index.html, i18n.js) değişti ama `sw.js`'teki CACHE adı aynı kaldı; telefona kurulmuş kullanıcılar eski sürümde kalacaktı. Üç depoda da kendi CI kapısı (`sw-kontrol.mjs`, `sw-surum.mjs`) PR'ı kırmızı yaptı.
+**Kök neden:** Portföy genelinde toplu metin değişikliği yapılırken her deponun yayın kuralları (PWA önbellek adı) bilinmiyordu; kapı yalnız CI'da, PR açıldıktan sonra çalışıyordu.
+**Nasıl yakalandı:** Depoların kendi CI kapıları.
+**Düzeltme:** Üç depoda CACHE adı yükseltildi. `araclar/claude/pr.sh ac` artık PR açmadan önce depodaki `tools/sw-kontrol.mjs` / `tools/sw-surum.mjs` kapısını ve derleme artığını yerelde çalıştırır; kırmızıysa dal gönderilmez.
+**Kural:** Toplu değişiklik yapılan her depoda önce o deponun yayın kapıları yerelde çalıştırılır; PWA'lı depoda sayfa değişince CACHE adı da değişir.
+**Koruma:** `araclar/claude/pr.sh` → `on_kontrol` (testi `araclar/claude/test_pr.sh`: kapı kırmızıyken ve derleme artığı varken PR açılmaz); depoların kendi CI kapıları.
+**Anahtar:** service worker, sw.js, CACHE, PWA, toplu değişiklik, pr.sh
 
 ### Statik HTML taraması sunucunun eklediği etiketleri görmedi
 **Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
