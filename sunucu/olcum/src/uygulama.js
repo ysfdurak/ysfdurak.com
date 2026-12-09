@@ -208,6 +208,10 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           });
           return yanit(res, 200, { ok: true, adet }, cors);
         }
+        if (yol === '/v1/unut') {
+          // Ölçüm kapatılınca (?olcum=kapat) tarayıcı kendi kimliğiyle gelir; o kimliğin geçmiş ziyaret kayıtları silinir.
+          return yanit(res, 200, { ok: true, silinen: await depo.unut(db, tuz, String(b.z)) }, cors);
+        }
         if (yol === '/v1/geri-bildirim') {
           try {
             await depo.geriBildirimYaz(db, tuz, b);

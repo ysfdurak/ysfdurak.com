@@ -19,6 +19,7 @@
  *   - Tarayıcıda "Do Not Track" ya da "Global Privacy Control" açıksa hiçbir olay gönderilmez (geri bildirim yine çalışır).
  *   - Adrese ?olcum=kapat eklenirse o tarayıcıda ölçüm kapanır (kendi denemelerin sayılmasın diye); ?olcum=ac açar.
  *     ysfdurak.com alanlarında tek sefer yeter: ayar üst alan adına çerezle yazılır, bütün alt alan adlarında geçerlidir.
+ *     Kapatınca o tarayıcının geçmiş ziyaret kayıtları da silinir (her alan adında, kapalıyken ilk girişte).
  *   - Otomatik tarayıcılar (Claude'un testleri, Playwright/Puppeteer/Selenium, başsız Chrome, Claude masaüstü uygulamasının
  *     tarayıcısı, arama botları) ölçülmez: navigator.webdriver ya da tarayıcı kimliğiyle tanınır. Sunucu da aynı kuralı uygular.
  */
@@ -63,7 +64,20 @@
     try { document.cookie = 'olcum_kapali=' + (k ? '1; max-age=157680000' : '; max-age=0') + '; path=/' + ustAlan + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) { /* çerez kapalı */ }
   };
   var yaz = function (d, k, v) { try { d && (v == null ? d.removeItem(k) : d.setItem(k, v)); } catch (e) {} };
-  function kimlikleriSil() { yaz(yerel, 'olcum_z', null); yaz(oturumDepo, 'olcum_o', null); yaz(oturumDepo, 'olcum_sh', null); }
+  // Kapatınca bu tarayıcının geçmiş ziyaret kayıtları da sunucudan silinir (kendi denemelerin istatistikte kalmasın).
+  // Kimlik her alan adında ayrı durduğu için silme, o alan adına ölçüm kapalıyken ilk girişte yapılır.
+  var unutGitti = false;
+  function kimlikleriSil() {
+    var z = oku(yerel, 'olcum_z');
+    if (z && !unutGitti) {
+      unutGitti = true;
+      try {
+        fetch(ADRES + '/v1/unut', { method: 'POST', body: JSON.stringify({ p: PROJE, z: z }), headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' })
+          .then(function (r) { if (r.ok) yaz(yerel, 'olcum_z', null); }).catch(function () {});
+      } catch (e) {}
+    }
+    yaz(oturumDepo, 'olcum_o', null); yaz(oturumDepo, 'olcum_sh', null);
+  }
   try {
     var q = new URLSearchParams(location.search).get('olcum');
     if (q === 'kapat') { yaz(yerel, 'olcum_kapali', '1'); ortakKapat(true); kimlikleriSil(); }
@@ -78,6 +92,8 @@
   var izin = function () {
     return !otomatik && oku(yerel, 'olcum_kapali') !== '1' && !ortakKapali() && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
   };
+  // Ölçüm kapalıyken bu alan adında eski kimlik kaldıysa (kapatma başka alan adında yapıldı): geçmişi sil.
+  if (!izin() && oku(yerel, 'olcum_z')) kimlikleriSil();
 
   // --- Kimlikler: ziyaretçi (kalıcı, rastgele) ve oturum (sekme, 30 dk hareketsizlikte yenilenir) ---
   var rastgele = function () {
@@ -403,7 +419,7 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 6,
+    surum: 7,
     ekran: ekran,
     olay: olay,
     ara: ara,
