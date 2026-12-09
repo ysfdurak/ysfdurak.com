@@ -754,8 +754,8 @@
         "MCP (salt okunur)"
       ],
       "ingilizce": {
-        "durum": "yok",
-        "degerlendirme": "Karar bekliyor: konu evrensel (depo yerleşimi, slotting, toplama); yabancı işveren ve kurum kitlesi için uygun görünüyor, arayüz metni tek yerde değil (maliyet orta)"
+        "durum": "planli",
+        "degerlendirme": "Karar (9 Aralık 2026): yapılsın; konu evrensel. Arayüz, 3B, rapor ve CSV İngilizce, warehouse-decision-lab#2 birleşince \"var\" yapılır"
       },
       "kurum": {
         "durum": "hazir"
