@@ -417,6 +417,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Arayüz
 
+### Excel web'de engellenen yeni pencere anlamsız hata verdi
+**Nerede:** Sırdaş Excel eklentisi, `eklenti/eklenti.js` → maskeli kopyayı açma (`Excel.createWorkbook`) (9 Aralık 2026)
+**Ne oldu:** Excel'in web sürümünde "Maskeli kopya oluştur"a basınca maskeleme bitti ama bölmede "Olmadı: Cannot read properties of undefined (reading 'location')" yazdı; yeni kitap açılmadı.
+**Kök neden:** Excel web maskeli kopyayı yeni pencerede açar. Tarayıcı açılır pencereyi engelleyince Office.js kendi içinde düşüyor ve eklenti bu ham metni olduğu gibi gösteriyordu. Masaüstü Excel'de yeni pencere sorunu yok; eklenti yalnız masaüstü düşünülerek yazılmıştı.
+**Nasıl yakalandı:** #17 (CSP) Excel web'de denenirken. Claude'un tarayıcı paneli açılır pencereleri engellediği için hata ortaya çıktı.
+**Düzeltme:** `eklenti/hata.js` → `pencereEngellendi(e)`: hata tanınır; kullanıcıya açılır pencerelere izin vermesi söylenir, pano izni varsa maskeli sayfa panoya kopyalanır (sirdas #20).
+**Kural:** Office eklentisinde her Office API çağrısının hatası kullanıcı diline çevrilir; ham Office.js metni ekrana çıkmaz. Eklenti hem masaüstünde hem web'de denenir: web'de yeni pencere, pano ve indirme izinleri tarayıcıya bağlıdır.
+**Koruma:** `test/eklenti-hata.test.js` (npm test, CI): Office.js'in gerçek hata metni tanınır, başka hatalar ayrılır, `hata.js` `eklenti.js`'ten önce yüklenir, iki dilde ileti var. Sahte Excel'de `window.__MOCK.popupEngel` ile uçtan uca denenebilir.
+**Anahtar:** Office eklentisi, Excel web, açılır pencere, popup, createWorkbook, Sırdaş
+
 ### Kod bloğu kartı taşırıyordu
 **Nerede:** Ünite Atölyesi · kartlar
 **Ne oldu:** Uzun komut satırı içeren kart ekranın dışına taştı, metnin başı kesildi.
