@@ -30,7 +30,8 @@
     "sirdas": "Maskelenecek veri cihazdan çıkmaz sözü",
     "sorgu-haritasi": "Sorgu ve şema cihazdan çıkmaz sözü; analitik yok",
     "tesvik-laboratuvari": "Hesap tarayıcıda yapılır, yüklenen döküm cihazdan çıkmaz sözü; analitik yok",
-    "ysfdurak.github.io": "Kesit merkez sayfası ve eski adres yönlendirmeleri: Kesit'in sözü"
+    "ysfdurak.github.io": "Kesit merkez sayfası ve eski adres yönlendirmeleri: Kesit'in sözü",
+    "warehouse-decision-lab": "Çevrimdışı tek dosya; sayfanın CSP'si ağ isteğini yasaklar (connect-src 'none'), veri tarayıcıda kalır"
   },
   "diger": {
     "ysfdurak.com": "Ölçüm servisinin kendisi burada; site Cloudflare Web Analytics kullanır",
