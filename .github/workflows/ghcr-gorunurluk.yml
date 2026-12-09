@@ -1,0 +1,43 @@
+# Kurum kurulum imajları herkese açık çekilebiliyor mu? (Aralık 2026)
+# Kurumlar compose.yml ile ghcr.io/ysfdurak/<proje> imajını girişsiz çeker. GitHub, kullanıcı hesabındaki yeni kap
+# paketini gizli açabilir; o zaman kurumda "docker compose pull" yetki hatası verir. Bu iş girişsiz (anonim) çekmeyi
+# dener; gizli olanı issue olarak açar. Herkese açık yapmak yalnız GitHub arayüzünden: paket → Package settings →
+# Change visibility → Public.
+name: ghcr görünürlük
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'   # Pazartesi 07:41 TR = 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  denetle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Anonim çekme denemesi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gizli=""
+          # yalnız sunucu kurulum kiti olan projeler (kitin üreticisindeki tablo, tek kaynak)
+          for p in $(python3 -c "import sys;sys.path.insert(0,'araclar/kurulum');import sunucu_kit_uret as s;print(' '.join(s.PROJELER))"); do
+            gh release view --repo ysfdurak/$p --json assets --jq '.assets[].name' 2>/dev/null | grep -q docker-imaji || { echo "$p: henüz yayın yok"; continue; }
+            t=$(curl -s "https://ghcr.io/token?scope=repository:ysfdurak/$p:pull" | python3 -c "import json,sys;print(json.load(sys.stdin).get('token',''))")
+            k=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $t" \
+              -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
+              "https://ghcr.io/v2/ysfdurak/$p/manifests/latest")
+            echo "$p: $k"
+            [ "$k" = 200 ] || gizli="$gizli $p"
+          done
+          if [ -n "$gizli" ]; then
+            { echo "Kurum kurulum imajları girişsiz çekilemiyor (gizli):"; for p in $gizli; do echo "- [$p](https://github.com/users/ysfdurak/packages/container/package/$p) → Package settings → Change visibility → **Public**"; done
+              echo; echo "Kurumlar \`docker compose pull\` ile bu imajları çeker; gizliyken yetki hatası alırlar. İnternetsiz yol (Release'teki imaj arşivi) etkilenmez."; } > govde.md
+            gh issue list --label ghcr --state open --json number --jq '.[].number' | grep -q . || gh issue create --title "ghcr: gizli kurum imajları" --label ghcr --body-file govde.md 2>/dev/null || { gh label create ghcr --color B60205 >/dev/null 2>&1; gh issue create --title "ghcr: gizli kurum imajları" --label ghcr --body-file govde.md; }
+            exit 1
+          fi
