@@ -22,6 +22,8 @@ jobs:
         run: node scripts/durum-kontrolu.mjs
       - name: Derle
         run: npm run build
+      - name: Kesit çapraz site haritası (sitemap-kesit.xml)
+        run: node --test scripts/kesit-haritasi.test.mjs
       - name: Satır içi betiklerin CSP özetleri
         run: node scripts/csp-kontrolu.mjs
       - name: E-posta adresi düz yazılmamış mı (bot koruması)
