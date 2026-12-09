@@ -810,7 +810,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** WDL'nin metin envanteri çıkarılırken yarım etiketler görüldü; düzeltilmiş araç portföydeki bütün çeviri kullanan projelerde çalıştırıldı.
 **Düzeltme:** `html_parcalari()`: tam ve yarım etiketler atılır, `title/placeholder/aria-label/alt` değerleri ayrıca denetlenir; SQL'deki `<`/`>` etiket sayılmaz; yer tutucu numarası karşılaştırmada önemsenmez (`numarasiz`). Emanet sözlüğüne 10 metin eklendi.
 **Kural:** Çeviri denetimi ekranda görünen her metni kapsar; ipucu ve ekran okuyucu etiketi de arayüz metnidir. Ortak araç değişince portföydeki bütün kopyalarda eski ve yeni sonuç karşılaştırılır.
-**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI adımı (her projede `tools/ceviri/` altındaki kopya).
+**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI adımı (her projedeki ceviri_kontrol.py kopyası).
 **Anahtar:** çeviri, i18n, placeholder, aria-label, title, HTML parçası, ceviri_kontrol
 
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
