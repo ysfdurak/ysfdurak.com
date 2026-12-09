@@ -813,6 +813,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI adımı (her projedeki ceviri_kontrol.py kopyası).
 **Anahtar:** çeviri, i18n, placeholder, aria-label, title, HTML parçası, ceviri_kontrol
 
+### Çeviri parça girdisi kelimenin içini değiştirdi, paragrafı yarım çevirdi
+**Nerede:** WDL İngilizce sürümü · sözlükteki `@parca:` girdileri (9 Aralık 2026)
+**Ne oldu:** "Sipariş satırı" İngilizce kipte "Sipariş rowsı" oldu; Parametreler ekranındaki paragrafın yarısı Türkçe kaldı.
+**Kök neden:** `@parca:satır` metnin içinde her yerde değişiklik yapar (kelimenin içinde de). Parça girdisi eşleşince çevirmen daha iyi yolları (desen, cümlelere bölme) denemeden yarım sonucu döndürür.
+**Nasıl yakalandı:** WDL'nin İngilizce kipte bütün ekranları gezen tarayıcı testi (görünen metinde Türkçe harf).
+**Düzeltme:** WDL sözlüğünde parça girdisi kalmadı; değişkene bitişik parça desene çevrildi (`'Son çalıştırma: ' + x` → `"Son çalıştırma: {0}"`). Çevirmen kendi ürettiği metni başka metnin içinde çevrilmiş sayar.
+**Kural:** Birleştirilen metin için parça değil desen yazılır; parça girdisi yalnız çok kelimeli ve noktalamalı olabilir. Yeni dil eklenince denetim yalnız statik kalmaz: dili açık tarayıcı testi bütün ekranları gezer.
+**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (tek kelimelik parça girdisi reddedilir) ve `araclar/ceviri/ceviri.test.mjs` (üretilen metin içeride çevrilmiş sayılır); WDL'de tarayıcı testinin İngilizce bölümü CI'da.
+**Anahtar:** çeviri, @parca, desen, yarım çeviri, İngilizce sürüm, WDL
+
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.

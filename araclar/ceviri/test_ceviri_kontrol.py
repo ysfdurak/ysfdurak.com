@@ -60,6 +60,16 @@ class Cikarma(unittest.TestCase):
         js = "h('text/html; charset=utf-8'); c('; Secure'); u('Intune / SCCM')"
         self.assertEqual(metinler(js), [])
 
+    def test_tek_kelimelik_parca_girdisi_reddedilir(self):
+        import json, tempfile
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'web'))
+        json.dump({'sozluk': 'web/en.js', 'kaynaklar': [], 'dokunma': [], 'dokunma_desen': []}, open(os.path.join(d, 'ceviri.json'), 'w'))
+        open(os.path.join(d, 'web/en.js'), 'w').write('window.CEVIRI_EN = {"@parca:satır": "rows", "@parca:Son çalıştırma: ": "Last run: "};')
+        bul, bos = c.tara(d)
+        self.assertEqual(len(bos), 1)
+        self.assertIn('satır', bos[0])
+
     def test_sql_karsilastirmasi_etiket_sayilmaz(self):
         js = "db.prepare(`SELECT COUNT(*) AS n FROM g WHERE a = ? AND alis < ? AND iade > ?\n ORDER BY g.tarih DESC`)"
         self.assertEqual(metinler(js), [])

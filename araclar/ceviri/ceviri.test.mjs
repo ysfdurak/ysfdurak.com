@@ -103,3 +103,12 @@ test('noscript içi çevrilmez ve eksik listesine düşmez (betik açıkken ham 
   assert.equal(metin.nodeValue, '<p class="x">JavaScript açık olmalı.</p>');
   assert.deepEqual(w.ceviriEksik(), []);
 });
+
+test('çevirmenin ürettiği metin başka metnin içinde çevrilmiş sayılır (WDL senaryo adı, Aralık 2026)', () => {
+  const g = yukle({ 'Artımlı {0} hareket': 'Incremental {0} moves', 'Senaryo: {0}': 'Scenario: {0}', 'Senaryo kaydedildi: {0}.': 'Scenario saved: {0}.' });
+  const ad = g.T('Artımlı 50 hareket');
+  assert.equal(ad, 'Incremental 50 moves');
+  assert.equal(g.T('Senaryo: ' + ad), 'Scenario: Incremental 50 moves');
+  assert.equal(g.T('Senaryo kaydedildi: ' + ad + '.'), 'Scenario saved: Incremental 50 moves.');
+  assert.deepEqual(g.ceviriEksik(), []);
+});

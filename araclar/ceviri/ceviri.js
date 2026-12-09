@@ -103,6 +103,8 @@
     // Tam eşleşme önce; " · " ile bölünmüş metin desenden önce parça parça çevrilir
     // (yoksa "{0}. vardiya" deseni "Ayşe Koç · 10101 · 1. vardiya"nın tamamını yutar)
     if (Object.prototype.hasOwnProperty.call(tam, s)) return tam[s];
+    // Çevirmenin kendi ürettiği metin (ör. T() ile önerilip kutuya yazılan ad) başka bir metnin içinde geçince de çevrilmiş sayılır
+    if (uretilen.has(s)) return s;
     if (dokunma(s)) return birimler(s);
     if (s.indexOf(' ·') === -1 && s.indexOf('· ') !== 0) {
       var r = cevirMetin(s);
