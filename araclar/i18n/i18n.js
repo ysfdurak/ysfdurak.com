@@ -148,6 +148,9 @@
     var EN = kat();
     if (Object.prototype.hasOwnProperty.call(EN, m)) return EN[m];
     if (!/[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/.test(m) || m.length > 2000) return m;
+    // Baştaki/sondaki boşluk korunur: ' ' + ad
+    var bosluk = /^(\s*)([\s\S]*?)(\s*)$/.exec(m);
+    if (bosluk[1] || bosluk[3]) return bosluk[1] + __d(bosluk[2]) + bosluk[3];
     if (dCache.has(m)) return dCache.get(m);
     if (!desenler) desenKur();
     var out = m;
@@ -165,6 +168,23 @@
     if (out === m) {
       var ek = /^(·\s+)?([\s\S]*?[^\s])(\s*\([\d\/., %]+\))?$/.exec(m);
       if (ek && (ek[1] || ek[3]) && ek[2] !== m) { var g = __d(ek[2]); if (g !== ek[2]) out = (ek[1] || '') + g + (ek[3] || ''); }
+    }
+    // Sıra numarası ("1. Ekipman uygun değil") ve sondaki parantez ("Ali Yılmaz (Çalışan)"): parçalar ayrı denenir
+    if (out === m) {
+      var sn = /^(\d+\.\s+)([\s\S]+)$/.exec(m);
+      if (sn) { var g1 = __d(sn[2]); if (g1 !== sn[2]) out = sn[1] + g1; }
+    }
+    if (out === m) {
+      var pr = /^([\s\S]*?\S)\s\(([^()]+)\)$/.exec(m);
+      if (pr) { var h = __d(pr[1]), ic = __d(pr[2]); if (h !== pr[1] || ic !== pr[2]) out = h + ' (' + ic + ')'; }
+    }
+    // Veri adı + sayı ("Küçük duruşlar 37%", "Forklift 3"): baştaki katalog anahtarı çevrilir, kalan yalnız sayı/simge
+    if (out === m) {
+      var ks = m.split(' ');
+      for (var i = ks.length - 1; i > 0; i--) {
+        var bas = ks.slice(0, i).join(' '), kalan = ks.slice(i).join(' ');
+        if (!/[A-Za-zÇĞİÖŞÜçğıöşü]{2,}/.test(kalan) && Object.prototype.hasOwnProperty.call(EN, bas)) { out = EN[bas] + ' ' + kalan; break; }
+      }
     }
     // Ayırıcıyla birleşmiş kısa parçalar ("Atandı → Kapalı", "Bakım · Gece"): her parça ayrı denenir
     if (out === m && /\s(→|·)\s/.test(m)) {

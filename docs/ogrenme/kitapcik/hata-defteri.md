@@ -893,6 +893,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Emanet `tests/test_ingilizce.py` İngilizce kipte çağrı açar ve otomasyon senaryosu çalıştırır, ekranda Türkçe kalmamalı; `araclar/i18n/i18n.test.mjs` ve `test_i18n_py.py` saklı metin desenini sınar.
 **Anahtar:** i18n, sunucu, contextvar, AsyncLocalStorage, saklı metin, veri dili, Emanet
 
+### Ekranda birleşen veri adları ve başka servisin cümleleri çevrilmeden kaldı
+**Nerede:** Arıza Defteri, Zimmet, Nabız anahtar tabanlı çeviri geçişi (9 Aralık 2026)
+**Ne oldu:** Statik denetim temizken İngilizce ekranda "Küçük duruşlar 37%", "Ali Yılmaz (Çalışan)", "forklift, konveyör hattı ve sorter", Arıza Defteri'nden gelen arıza adları ve Nabız Analiz'in öneri cümleleri Türkçe kaldı.
+**Kök neden:** Bu metinler kaynakta tek ileti değildir: veri adı sayıyla, parantezle ya da Türkçe bağlaçla birleşir, küçük harfe çevrilip katalogdaki büyük harfli anahtarla eşleşmez ya da başka bir servisten gelir; kaynak denetimi onları göremez.
+**Nasıl yakalandı:** Her projenin İngilizce tarayıcı testine eklenen "görünen metinde Türkçe harf" denetimi (kişi adları ve izinli özel adlar hariç).
+**Düzeltme:** `__d()` sona eklenmiş sayıyı, sıra numarasını, sondaki parantezi ve ayırıcıyla birleşmiş parçaları ayrı dener; öğe yardımcısı (`el()`) metin çocuğunu `__d()`'den geçirir; ad listesi `Intl.ListFormat`; küçültmeden önce `__d()`; başka servisin verisi `i18n.json` `harici_json`/`harici_metin` ile katalogda zorunlu.
+**Kural:** Çeviri yalnız kaynakta denetlenmez: ekranı dil açıkken gezen test, görünen metinde kaynak dilin harfini arar.
+**Koruma:** `araclar/i18n/i18n.test.mjs` (`__d` birleşik metin durumları); `i18n_kontrol.py` harici veri denetimi; Arıza Defteri, Zimmet ve Nabız tarayıcı duman testleri ile Diyalog `ingilizce_test.py` (CI) görünen metinde Türkçe harf arar.
+**Anahtar:** i18n, veri adı, liste bağlacı, ListFormat, harici veri, görünen metin testi, Nabız Analiz
+
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.

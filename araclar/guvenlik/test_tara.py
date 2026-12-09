@@ -111,6 +111,11 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
 
+    def test_kopya_sapma_ortak_ceviri(self):
+        kaynak = open(os.path.join(tara.KOK, 'araclar/i18n/i18n.js'), encoding='utf-8').read()
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak})})
+        self.assertIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak + '\nwindow.x = 1;\n'})})
+
     def test_kopya_proje_sabiti_serbest(self):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
         yerel = re.sub(r"const VARSAYILAN_DB = .*", "const VARSAYILAN_DB = join(process.env.DATA_DIR || '/data', 'kalkan.db');", sablon)

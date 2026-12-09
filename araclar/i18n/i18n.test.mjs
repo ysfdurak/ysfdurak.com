@@ -103,6 +103,11 @@ test('__d: saklı Türkçe metin katalog deseniyle çevrilir; parçalar ve sayı
   assert.deepEqual(g.i18nSunucuEksik(), ['Kullanıcının kendi yazdığı çağrı metni']);
   assert.equal(g.__d('Already English'), 'Already English');
   assert.equal(g.__d('Yedek yok → Yedek yok (2/3)'), 'No backup → No backup (2/3)');
+  assert.equal(g.__d(' Yedek yok'), ' No backup');
+  assert.equal(g.__d('Yedek yok 37%'), 'No backup 37%');
+  assert.equal(g.__d('Yedek yok ama var'), 'Yedek yok ama var');
+  assert.equal(g.__d('2. Yedek yok'), '2. No backup');
+  assert.equal(g.__d('Ali Yılmaz (Yedek yok)'), 'Ali Yılmaz (No backup)');
 });
 
 test('değer katalogda anahtarsa çevrilir; kelimeye yapışık yer tutucu desen olmaz', () => {

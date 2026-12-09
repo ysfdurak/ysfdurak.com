@@ -276,7 +276,7 @@ def tara(d, audit=False):
         if f.startswith(ATLA) or not f.endswith(('.js', '.mjs', '.py')):
             continue
         bas = '\n'.join(oku(os.path.join(d, f)).splitlines()[:5])
-        m = re.search(r'Kaynak:\s*ysfdurak\.com/(sablonlar/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)
+        m = re.search(r'Kaynak:\s*ysfdurak\.com/((?:sablonlar|araclar/i18n)/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)   # ortak çeviri kopyaları da
         if not m or depo == 'ysfdurak.com':
             continue
         kaynak = os.path.join(KOK, m.group(1))

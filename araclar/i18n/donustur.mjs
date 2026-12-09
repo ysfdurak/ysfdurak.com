@@ -35,8 +35,11 @@ const SINIFLAR = new Set();
 for (const d of (AYAR.css || [])) for (const f of globla(d)) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\.([a-zA-Z][\w-]*)/g)) SINIFLAR.add(m[1]);
 const DOKUNMA = new Set(AYAR.dokunma || []), DOKUNMA_D = (AYAR.dokunma_desen || []).map((d) => new RegExp(d));
 export function arayuzMetni(s) {
-  if (SINIFLAR.size && s.split(/\s+/).filter((k) => k && !/^\{\d+\}$/.test(k)).every((k) => SINIFLAR.has(k))) return false;
+  // Bütün kelimeleri CSS sınıfı olan dize sınıf listesidir; 'risk-{0}' gibi önek + yer tutucu da (risk-yuksek sınıfı varsa)
+  const sinifMi = (k) => SINIFLAR.has(k) || (/^[\w-]+-\{\d+\}$/.test(k) && [...SINIFLAR].some((c) => c.startsWith(k.replace(/\{\d+\}$/, ''))));
+  if (SINIFLAR.size && s.split(/\s+/).filter((k) => k && !/^\{\d+\}$/.test(k)).every(sinifMi)) return false;
   if (!s || !HARF.test(s) || s.length < 2) return false;
+  if (/^[MmLlHhVvCcQqAaZz]\s?(\{\d+\}|-?\d)/.test(s) && !/[a-z]{3,}/.test(s)) return false;   // SVG yolu
   // Boşluksuz, Türkçe harfsiz ve /, ?, =, & içeren: adres ya da sorgu ('kartlar?{0}', 'yer={0}')
   if (!TR.test(s) && !s.includes(' ') && /[/?=&]/.test(s.replace(/\{\d+\}/g, ''))) return false;
   // Yer tutucular çıkınca üç harfli bir kelime kalmıyorsa ek ya da kod parçasıdır ('{0}nd{1}n')
@@ -72,13 +75,16 @@ const HARIC_YONTEM = new Set(['querySelector', 'querySelectorAll', 'getElementBy
   'addEventListener', 'removeEventListener', 'indexOf', 'lastIndexOf', 'includes', 'startsWith', 'endsWith', 'split', 'replace', 'replaceAll', 'match', 'matchAll',
   'test', 'exec', 'closest', 'matches', 'getItem', 'setItem', 'removeItem', 'require', 'localeCompare', 'createElement', 'getContext', 'postMessage',
   'getSetting', 'setSetting', 'toLocaleString', 'toLocaleDateString', 'importScripts', 'fetch', 'log', 'warn', 'debug', 'info', 'error', 'time', 'timeEnd',
-  '__', '__a', '__c', '__n', '__v', '__d', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'toggle', 'contains', 'add', 'remove']);
+  '__', '__a', '__c', '__n', '__v', '__d', 'gonder', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'toggle', 'contains', 'add', 'remove']);
 const KARSILASTIR = new Set(['===', '!==', '==', '!=', 'in', 'instanceof', '<', '>', '<=', '>=']);
 
 function haricMi(node, ata) {
   const p = ata[ata.length - 2];
   if (!p) return false;
   if (p.type === 'Property' && p.key === node && !p.computed) return true;
+  // Öznitelik nesnesinde kod değerleri: { class: 'rozet risk-' + r, id: …, href: …, type: … }
+  const KOD_OZELLIK = new Set(['class', 'className', 'id', 'href', 'src', 'type', 'role', 'for', 'htmlFor', 'name', 'style', 'rel', 'target', 'method', 'action', 'lang', 'dir', 'value']);
+  if (p.type === 'Property' && p.value === node && !p.computed && KOD_OZELLIK.has(p.key.name || p.key.value)) return true;
   if (p.type === 'MemberExpression' && p.property === node) return true;
   if (p.type === 'SwitchCase' && p.test === node) return true;
   if (p.type === 'BinaryExpression' && KARSILASTIR.has(p.operator)) return true;
@@ -90,7 +96,7 @@ function haricMi(node, ata) {
   if ((p.type === 'CallExpression' || p.type === 'NewExpression') && p.arguments.includes(node)) {
     const c = p.callee, ad = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : '';
     // Genel adlar (add, remove, test…) yalnız yöntem çağrısında dışarıda: yerel add(sev, code, ids, msg) metin alır
-    const yalinIzinli = new Set(['require', '__', '__a', '__c', '__n', '__v', '__d', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'fetch', 'importScripts', 'getComputedStyle']);
+    const yalinIzinli = new Set(['log', 'gonder', 'require', '__', '__a', '__c', '__n', '__v', '__d', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'fetch', 'importScripts', 'getComputedStyle']);
     // Projeye özel: i18n.json "haric_cagri" (ör. api('cagri/' + id) — ilk argüman adrestir)
     if ((AYAR.haric_cagri || []).includes(ad) && p.arguments[0] === node) return true;
     if (HARIC_YONTEM.has(ad) && (c.type === 'MemberExpression' || yalinIzinli.has(ad))) {
@@ -235,7 +241,7 @@ function dosyaDonustur(dosya) {
       const hucre = o.arada && hucreMetni(t);
       if (!TR.test(t) && !t.includes(' ') && /[/?=&]/.test(t)) { for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n }); continue; }
       // Yer tutucular çıkınca 3 harfli kelime kalmayan parça ek ya da koddur ('{0}nd{1}n'); hücre metni ayrı kural
-      if (!hucre && !TR.test(t) && !/[A-Za-z]{3,}/.test(t.replace(/\{\d+\}/g, ' '))) { for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n }); continue; }
+      if (!hucre && !birim && !TR.test(t) && !/[A-Za-z]{3,}/.test(t.replace(/\{\d+\}/g, ' '))) { for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n }); continue; }
       if (!t || kodParcasi || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(t.replace(/\{\d+\}/g, '')) || !(birim || hucre || arayuzMetni(t) || arayuzMetni(t.replace(/\{\d+\}/g, ' ').replace(/\s+/g, ' ').trim())) || /\{\{|\}\}/.test(msg)) {
         for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n });
         continue;
