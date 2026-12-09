@@ -931,3 +931,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Sunucu betiği, kaptaki uygulamanın sürümüne bağlı bir araç çağırıyorsa aracın olmadığı (eski imaj) durumu ayrı ele alınır; kurulum sırası (önce uygulama, sonra betik) belgede yazılır.
 **Koruma:** `sunucu/test/yedek-sqlite.test.sh`: eski imaj (araç yok) ve demo kipi vakaları uyarı/atlandı verir, hata kodu yalnız gerçek hatada.
 **Anahtar:** yedek, SQLite, eski imaj, yedek.mjs, Destek demo, VPS
+
+### Kesit site haritaları Search Console'da haftalarca "Getirilemedi" kaldı
+**Nerede:** ysfdurak.github.io (Kesit SQL, Python, Power BI, İstatistik, Excel) · Search Console (26 Kasım - 9 Aralık 2026)
+**Ne oldu:** Altı site haritası gönderildiğinden beri "Getirilemedi, 0 sayfa" gösterdi; 740'tan fazla ders sayfası Google'a haritadan ulaşmadı, mülkte yalnız 1-2 sayfa dizinde göründü. 9 Aralık'ta yeniden gönderim de aynı sonucu verdi.
+**Kök neden:** Dosyalar sağlamdı (200, application/xml, geçerli adresler; Kesit SQL ana sayfası Google'da mevcut). Google'ın bu mülkte haritayı neden okumadığı görünmüyor; gönderimden sonra durumu izleyen bir adım olmadığı için 2 hafta fark edilmedi.
+**Nasıl yakalandı:** Search Console'da dizine ekleme taraması sırasında, Site Haritaları sayfasına bakınca.
+**Düzeltme:** Çapraz gönderim: ysfdurak.com derlemede canlı Kesit haritalarını okuyup `sitemap-kesit.xml` üretir (okuyamazsa `src/data/kesit-adresleri.txt` yedek listesi) ve `sitemap-index.xml`'e bağlar. İki site aynı Search Console hesabında doğrulanmış olduğu için Google buna izin verir; ysfdurak.com'un haritası sorunsuz okunuyor.
+**Kural:** Site haritası gönderildikten birkaç gün sonra Site Haritaları sayfasında "Başarılı" ve keşfedilen sayfa sayısı kontrol edilir; "Getirilemedi" bir haftayı geçerse yeniden göndermekle yetinilmez, okunan bir mülk üzerinden çapraz gönderim yapılır.
+**Koruma:** `scripts/kesit-haritasi.test.mjs` (site kontrolü iş akışında): derlemede `sitemap-kesit.xml` en az 100 adresle üretilir ve dizine bağlıdır. Search Console'daki okuma durumu otomatik denetlenemiyor (bu oturumdan API erişimi yok); 2-3 gün sonra elle bakılır.
+**Anahtar:** Search Console, site haritası, Getirilemedi, github.io, Kesit, çapraz gönderim, SEO
