@@ -1,0 +1,66 @@
+// Ortak çevirmenin kuralları (node --test araclar/ceviri/ceviri.test.mjs). Her vaka gerçek bir projede görülen metindir.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const kod = readFileSync(new URL('./ceviri.js', import.meta.url), 'utf8');
+function yukle(sozluk) {
+  const g = { CEVIRI_EN: sozluk, location: { search: '?lang=en', href: 'http://x/?lang=en' } };
+  g.localStorage = { setItem() {}, getItem() { return null; } };
+  g.document = { documentElement: {}, readyState: 'loading', title: '', addEventListener() {} };
+  g.MutationObserver = class { observe() {} };
+  g.URLSearchParams = URLSearchParams;
+  new Function('window', 'document', 'location', 'localStorage', 'MutationObserver', kod)(g, g.document, g.location, g.localStorage, g.MutationObserver);
+  return g;
+}
+const S = {
+  'Kaydet': 'Save', '{0}. vardiya': 'shift {0}', '{0} gerekir': '{0} required', 'Kişi': 'Person', 'Çalışan': 'Worker',
+  'Konveyör hattı': 'Conveyor line', 'Streç makinesi': 'Stretch wrapper', '{0} için aralık uzatılabilir.': 'The interval for {0} can be extended.',
+  '{0} {1}. adımda': '{0} at step {1}', 'Duruş': 'Downtime', '(%{0} az)': '({0}% less)', '{0} → {1}{2}.': '{0} → {1}{2}.',
+  'Bakım gecikti.': 'Maintenance overdue.', 'İki cümle. Tek anahtar.': 'Two sentences. One key.', 'Güvenilirlik: {0}. {1}': 'Reliability: {0}. {1}',
+  'aşınma': 'wear-out', '@dokunma': ['^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ][a-zçğıöşü]+$'],
+};
+
+test('tam eşleşme ve boşluk korunur', () => { assert.equal(yukle(S).T('  Kaydet '), '  Save '); });
+test('kişi adı · numara · vardiya: desen bütünü yutmaz', () => {
+  assert.equal(yukle(S).T('Ayşe Koç · 10101 · 1. vardiya'), 'Ayşe Koç · 10101 · shift 1');
+});
+test('sondaki ayırıcı ve parantezli ek', () => {
+  const w = yukle(S);
+  assert.equal(w.T('Ali Yılmaz (Çalışan)'), 'Ali Yılmaz (Worker)');
+  assert.equal(w.T('21.11 10:00 · Kaydet ·'), '21.11 10:00 · Save ·');
+});
+test('küçük harfli liste ve "ve"', () => {
+  assert.equal(yukle(S).T('Forklift, konveyör hattı ve streç makinesi için aralık uzatılabilir.').startsWith('The interval for'), false);
+  assert.equal(yukle({ ...S, Forklift: 'Forklift' }).T('Forklift, konveyör hattı ve streç makinesi için aralık uzatılabilir.'),
+    'The interval for Forklift, conveyor line and stretch wrapper can be extended.');
+});
+test('açgözlü desen: çok kelimeli ilk yer tutucu', () => {
+  assert.equal(yukle(S).T('Konveyör hattı 2. adımda'), 'Conveyor line at step 2');
+});
+test('yan yana yer tutucu: sayı + parantezli ek', () => { assert.equal(yukle(S).T('6.7 → 4.3 (%37 az).'), '6.7 → 4.3 (37% less).'); });
+test('birimler ve yüzde', () => {
+  const w = yukle(S);
+  assert.equal(w.T('Duruş: 26 sa'), 'Downtime: 26 h');
+  assert.equal(w.T('%99.8'), '99.8%');
+});
+test('cümle öbekleri: iki cümlelik anahtar bölünmez', () => {
+  assert.equal(yukle(S).T('İki cümle. Tek anahtar. Bakım gecikti.'), 'Two sentences. One key. Maintenance overdue.');
+});
+test('sondaki yer tutucu cümle taşıyabilir', () => {
+  assert.equal(yukle(S).T('Güvenilirlik: aşınma. Bakım gecikti.'), 'Reliability: wear-out. Maintenance overdue.');
+});
+test('çevrilemeyen Türkçe parça deseni geçersiz kılar ve eksik listesine düşer', () => {
+  const w = yukle(S);
+  assert.equal(w.T('Hız 2. adımda değil'), 'Hız 2. adımda değil');
+  assert.ok(w.ceviriEksik().includes('Hız 2. adımda değil'));
+  assert.equal(w.T('kaynak 3. adımda'), 'kaynak 3. adımda', 'Türkçe harfsiz kelime de çevrilmeden geçemez');
+});
+test('Türkçe kipte hiçbir şeye dokunmaz', () => {
+  const g = { CEVIRI_EN: S, location: { search: '' } };
+  g.localStorage = { setItem() {}, getItem() { return null; } };
+  g.document = { documentElement: {}, readyState: 'complete', title: '' };
+  new Function('window', 'document', 'location', 'localStorage', kod)(g, g.document, g.location, g.localStorage);
+  assert.equal(g.DIL, 'tr');
+  assert.equal(g.T('Kaydet'), 'Kaydet');
+});
