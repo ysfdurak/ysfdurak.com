@@ -803,6 +803,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** CI'daki kapsam ve güvenlik taraması her seferinde taze `--depth 1` klonla çalışır; yerel çalıştırma yalnız aday listesi verir (`docs/KONTROL_LISTESI.md` → doğrulanmış/aday).
 **Anahtar:** eski klon, yanlış pozitif, kapsam
 
+### Çeviri denetimi HTML etiketinin içindeki metni görmedi
+**Nerede:** Ortak çeviri denetimi `araclar/ceviri/ceviri_kontrol.py` · Emanet, WDL (9 Aralık 2026)
+**Ne oldu:** Emanet'te İngilizce kipte 10 ipucu ve ekran okuyucu etiketi Türkçe kalıyordu (`placeholder="örn. paketleme hattı 2"`, `aria-label="… devir saatini artır"`); denetim "çeviri tam" diyordu. WDL'ye İngilizce eklenirken yüzlerce `'<input title="…" value="' + v + '">Metin'` parçası çıktı.
+**Kök neden:** Denetim JS dizesindeki etiketleri `<…>` olarak bütünüyle atıyordu: etiketin nitelik değerleri de gidiyordu. `+` ile bölünmüş yarım etiketler ise hiç ayrıştırılmıyordu.
+**Nasıl yakalandı:** WDL'nin metin envanteri çıkarılırken yarım etiketler görüldü; düzeltilmiş araç portföydeki bütün çeviri kullanan projelerde çalıştırıldı.
+**Düzeltme:** `html_parcalari()`: tam ve yarım etiketler atılır, `title/placeholder/aria-label/alt` değerleri ayrıca denetlenir; SQL'deki `<`/`>` etiket sayılmaz; yer tutucu numarası karşılaştırmada önemsenmez (`numarasiz`). Emanet sözlüğüne 10 metin eklendi.
+**Kural:** Çeviri denetimi ekranda görünen her metni kapsar; ipucu ve ekran okuyucu etiketi de arayüz metnidir. Ortak araç değişince portföydeki bütün kopyalarda eski ve yeni sonuç karşılaştırılır.
+**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI'ında `tools/ceviri/ceviri_kontrol.py`.
+**Anahtar:** çeviri, i18n, placeholder, aria-label, title, HTML parçası, ceviri_kontrol
+
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.
