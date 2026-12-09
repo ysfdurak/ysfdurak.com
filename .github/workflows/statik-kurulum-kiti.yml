@@ -1,0 +1,97 @@
+# Statik (tarayıcıda çalışan) projeler için ortak kurulum kiti (Aralık 2026). Projeler kendi deposunda bu iş akışını çağırır:
+#
+#   # .github/workflows/kurulum-kiti.yml
+#   on: { workflow_dispatch: {} }
+#   permissions: { contents: write }
+#   jobs:
+#     kit:
+#       uses: ysfdurak/ysfdurak.com/.github/workflows/statik-kurulum-kiti.yml@main
+#       with: { ad: "Kıyas", klasor: web }
+#
+# Ne üretir (GitHub Release): <depo>-<sürüm>-web.zip (ölçüm/izleme çıkarılmış kurum kopyası + KURULUM.md + LICENSE.md +
+# web.config + nginx-ornek.conf + DIS-BAGLANTILAR.md), <depo>-<sürüm>-kaynak.zip, SHA256SUMS.txt.
+# Sürüm: DURUM.md'deki "| **Sürüm** | X |" satırı; sayı değilse tarih (YYYY.AA.GG). Aynı sürüm yayımlandıysa durur.
+# Paket betiği: araclar/kurulum/statik_paket.py · belge şablonu: sablonlar/kurulum-kiti/statik/KURULUM.md · docs/KURUMA_HAZIR.md
+name: Statik kurulum kiti (ortak)
+
+on:
+  workflow_call:
+    inputs:
+      ad:
+        description: Görünen ad (Release başlığı, belge)
+        required: true
+        type: string
+      klasor:
+        description: Yayın klasörü (depo kökünden; ör. web, docs, .)
+        required: true
+        type: string
+      derle:
+        description: Paketten önce çalışacak derleme komutu (isteğe bağlı)
+        required: false
+        type: string
+        default: ''
+      kurulum:
+        description: Kurulum belgesi yolu
+        required: false
+        type: string
+        default: KURULUM.md
+
+permissions:
+  contents: write
+
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ysfdurak/ysfdurak.com
+          path: .ortak
+          sparse-checkout: araclar/kurulum
+      - uses: actions/setup-node@v7
+        if: inputs.derle != ''
+        with:
+          node-version: 26
+      - name: Sürüm
+        id: s
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          [ -n "$S" ] || S=$(TZ=Europe/Istanbul date +%Y.%m.%d)
+          if gh release view "v$S" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış: DURUM.md sürümünü yükseltin"; exit 1; fi
+          test -f "${{ inputs.kurulum }}" || { echo "::error::${{ inputs.kurulum }} yok (şablon: ysfdurak.com/sablonlar/kurulum-kiti/statik/KURULUM.md)"; exit 1; }
+          echo "surum=$S" >> "$GITHUB_OUTPUT"
+      - name: Derleme
+        if: inputs.derle != ''
+        env:
+          DERLE: ${{ inputs.derle }}
+        run: bash -c "$DERLE"
+      - name: Paket
+        env:
+          AD: ${{ inputs.ad }}
+          KLASOR: ${{ inputs.klasor }}
+          KURULUM: ${{ inputs.kurulum }}
+        run: |
+          S=${{ steps.s.outputs.surum }}; D=${GITHUB_REPOSITORY#*/}
+          C="$RUNNER_TEMP/cikti"; W="$RUNNER_TEMP/web/$D-$S-web"; mkdir -p "$C"
+          python3 .ortak/araclar/kurulum/statik_paket.py "$KLASOR" "$W" --ad "$AD" --surum "$S" --kurulum "$KURULUM"
+          (cd "$RUNNER_TEMP/web" && zip -qr "$C/$D-$S-web.zip" "$D-$S-web")
+          git archive --format=zip --prefix="$D-$S/" -o "$C/$D-$S-kaynak.zip" HEAD
+          for z in "$C"/*.zip; do b=$(stat -c %s "$z"); [ "$b" -lt 104857600 ] || { echo "::error::$z çok büyük ($b bayt)"; exit 1; }; done
+          (cd "$C" && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          { echo "Kurum kurulum paketi: tarayıcıda çalışır, sunucu programı gerekmez."; echo
+            echo "- **Kurulum:** [$KURULUM](https://github.com/$GITHUB_REPOSITORY/blob/v$S/$KURULUM)"
+            echo "- **Doğrulama:** \`sha256sum -c SHA256SUMS.txt\`"
+            echo "- Kurum kopyasında ortak kullanım ölçümü ve sayaç/yorum betikleri yoktur; dış adresler paketteki \`DIS-BAGLANTILAR.md\`'de."
+            echo; echo "## Dış bağlantılar"; sed -n '/^|/,$p;/Dış adres yok/p' "$W/DIS-BAGLANTILAR.md"; } > notlar.md
+          echo "C=$C" >> "$GITHUB_ENV"
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AD: ${{ inputs.ad }}
+        run: |
+          S=${{ steps.s.outputs.surum }}
+          gh release create "v$S" "$C"/* --title "$AD $S" --notes-file notlar.md --target "$GITHUB_SHA"

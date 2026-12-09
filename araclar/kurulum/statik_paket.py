@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Statik (tarayıcıda çalışan) bir projeden kurum kurulum paketi klasörü hazırlar.
+
+Kullanım:
+  python3 araclar/kurulum/statik_paket.py <kaynak-klasör> <hedef-klasör> --ad "Kıyas" --surum 0.1.2 [--kurulum KURULUM.md]
+
+Ne yapar (docs/KURUMA_HAZIR.md, statik proje yolu):
+  1. Yayın klasörünü kopyalar (gizli dosyalar, node_modules, testler ve Cloudflare'e özgü dosyalar hariç).
+  2. Kurum kipi: ortak ölçüm (olcum.ysfdurak.com) betiklerini ve CSP'deki adresini çıkarır. Kurum kopyası dışarıya
+     ölçüm göndermez; bu kural paket içindeki DIS-BAGLANTILAR.md ile ve test_statik_paket.py ile kanıtlanır.
+  3. Cloudflare'in _headers dosyasındaki güvenlik başlıklarını IIS (web.config) ve nginx (nginx-ornek.conf) biçimine çevirir.
+  4. Sayfaların yüklediği dış adresleri (betik, stil, font, veri) DIS-BAGLANTILAR.md'ye yazar: BT "internetsiz çalışır mı,
+     neye izin vermeliyim?" sorusunun cevabı.
+  5. KURULUM.md ve LICENSE.md'yi pakete koyar.
+Çıkış: 0 tamam · 1 hata (ölçüm kalıntısı bulunduysa da 1: paket kuruma gidemez).
+"""
+import argparse
+import os
+import re
+import shutil
+import sys
+
+ATLA_KLASOR = {'dist', 'node_modules', '.git', '.github', 'tests', 'test', '.wrangler', '__pycache__', 'tools', 'araclar'}
+ATLA_DOSYA = {'wrangler.jsonc', 'wrangler.toml', '_redirects', '.DS_Store', 'package-lock.json'}
+METIN = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.webmanifest', '.svg', '.txt', '.md')
+OLCUM_BETIK = re.compile(r'<script\b[^>]*\bsrc=["\'][^"\']*(olcum\.ysfdurak\.com|/olcum\.js|olcum\.js)[^"\']*["\'][^>]*>\s*</script>', re.I)
+OLCUM_ADRES = re.compile(r'\s*https://olcum\.ysfdurak\.com')
+# Kurum kopyasında dışarıya veri gönderen üçüncü taraf betikler de çıkar: sayaç (GoatCounter vb.) ve yorum (giscus)
+IZLEME = re.compile(r'<script\b[^>]*\b(?:src|data-goatcounter)=["\'][^"\']*(gc\.zgo\.at|goatcounter|giscus\.app|plausible\.io|googletagmanager|google-analytics)[^"\']*["\'][^>]*>\s*</script>', re.I)
+IZLEME_ADRES = re.compile(r'\s*https://(?:[a-z0-9-]+\.)?(?:gc\.zgo\.at|goatcounter\.com|giscus\.app)')
+KALINTI = re.compile(r'olcum\.ysfdurak\.com|gc\.zgo\.at|goatcounter\.com|giscus\.app')
+KENDI = re.compile(r'(^|\.)ysfdurak\.(com|github\.io)$')
+# Sayfa yükü olan adresler: src=, <link ... href=> (stil, ikon, önyükleme), url(), import()/fetch(), cdn adresleri.
+# <a href> gezinme bağlantısıdır (ders kaynağı, belge), yük değil; sayılmaz.
+DIS = re.compile(r'''\bsrc=["'](https?://[^"'#?]+)|<link\b[^>]*\bhref=["'](https?://[^"'#?]+)|url\(\s*["']?(https?://[^"')]+)|(?:import|fetch)\(\s*["'`](https?://[^"'`]+)|["'](https?://cdn\.[^"']+)''')
+MIME = {'.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm', '.json': 'application/json',
+        '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif'}
+
+
+def kopyala(kaynak, hedef):
+    for kok, klasorler, dosyalar in os.walk(kaynak):
+        klasorler[:] = [k for k in klasorler if k not in ATLA_KLASOR and not k.startswith('.')]
+        goreli = os.path.relpath(kok, kaynak)
+        os.makedirs(os.path.join(hedef, goreli), exist_ok=True)
+        for d in dosyalar:
+            if d in ATLA_DOSYA or d.startswith('.') or d.endswith(('.pyc', '.map')):
+                continue
+            shutil.copy2(os.path.join(kok, d), os.path.join(hedef, goreli, d))
+
+
+def olcumu_cikar(hedef):
+    degisen = []
+    for kok, _, dosyalar in os.walk(hedef):
+        for d in dosyalar:
+            yol = os.path.join(kok, d)
+            if d == 'olcum.js':
+                # Yükleyici dosyası boş bir modülle değiştirilir: başka bir betik onu içe aktarıyorsa kırılmasın
+                open(yol, 'w', encoding='utf-8').write('// Kurum kurulumunda ortak ölçüm kapalıdır (statik_paket.py).\n')
+                degisen.append(os.path.relpath(yol, hedef))
+                continue
+            if not d.endswith(METIN) and d != '_headers':
+                continue
+            t = open(yol, encoding='utf-8', errors='surrogateescape').read()
+            y = OLCUM_BETIK.sub('', t)
+            y = OLCUM_ADRES.sub('', y)
+            y = IZLEME.sub('', y)
+            y = IZLEME_ADRES.sub('', y)
+            if y != t:
+                open(yol, 'w', encoding='utf-8', errors='surrogateescape').write(y)
+                degisen.append(os.path.relpath(yol, hedef))
+    return degisen
+
+
+def kalinti(hedef):
+    bul = []
+    for kok, _, dosyalar in os.walk(hedef):
+        for d in dosyalar:
+            if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md'):
+                t = open(os.path.join(kok, d), encoding='utf-8', errors='ignore').read()
+                # İçerik taraması (URL doğrulaması değil): kurum kopyasında hiçbir yerde ölçüm/izleme adresi kalmamalı
+                if KALINTI.search(t):
+                    bul.append(os.path.relpath(os.path.join(kok, d), hedef))
+    return bul
+
+
+def dis_baglantilar(hedef):
+    adresler = {}
+    for kok, _, dosyalar in os.walk(hedef):
+        for d in dosyalar:
+            if not d.endswith(('.html', '.htm', '.js', '.mjs', '.css')):
+                continue
+            t = open(os.path.join(kok, d), encoding='utf-8', errors='ignore').read()
+            for m in DIS.finditer(t):
+                u = next(g for g in m.groups() if g)
+                host = re.match(r'https?://([^/]+)', u).group(1)
+                if host in ('www.w3.org', 'schema.org', 'github.com') or KENDI.search(host) or \
+                        re.search(r'(^|\.)example(\.|$)|example\.com|@|(^|\.)kotu\.|evil', host):
+                    # ders metnindeki örnek adresler (cdn.example.com, kotu.site) yük değildir
+                    continue
+                adresler.setdefault(host, set()).add(os.path.relpath(os.path.join(kok, d), hedef))
+    return adresler
+
+
+def basliklar(hedef):
+    yol = os.path.join(hedef, '_headers')
+    if not os.path.exists(yol):
+        return {}
+    b, blok = {}, None
+    for satir in open(yol, encoding='utf-8'):
+        if not satir.strip():
+            continue
+        if not satir[0].isspace():
+            blok = satir.strip()
+            continue
+        if blok == '/*' and ':' in satir:
+            k, v = satir.strip().split(':', 1)
+            b[k.strip()] = v.strip()
+    return b
+
+
+def iis_nginx(hedef, b):
+    ekler = '\n'.join(f'        <add name="{k}" value="{v.replace(chr(34), "&quot;")}" />' for k, v in b.items())
+    mime = '\n'.join(f'      <remove fileExtension="{u}" />\n      <mimeMap fileExtension="{u}" mimeType="{m}" />' for u, m in MIME.items())
+    open(os.path.join(hedef, 'web.config'), 'w', encoding='utf-8').write(f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- IIS için: güvenlik başlıkları ve dosya türleri. Kurum kurulum paketiyle gelir (statik_paket.py). -->
+<configuration>
+  <system.webServer>
+    <staticContent>
+{mime}
+    </staticContent>
+    <httpProtocol>
+      <customHeaders>
+{ekler}
+      </customHeaders>
+    </httpProtocol>
+  </system.webServer>
+</configuration>
+''')
+    ng = '\n'.join(f'    add_header {k} "{v}" always;' for k, v in b.items())
+    tur = '\n'.join(f'        {m} {u[1:]};' for u, m in MIME.items())
+    open(os.path.join(hedef, 'nginx-ornek.conf'), 'w', encoding='utf-8').write(f'''# nginx için örnek: kökü bu klasöre çevirin. Kurum kurulum paketiyle gelir (statik_paket.py).
+server {{
+    listen 443 ssl;
+    server_name ornek.kurum.local;
+    root /var/www/uygulama;
+    index index.html;
+    types {{
+{tur}
+    }}
+{ng}
+    location / {{ try_files $uri $uri/ /index.html; }}
+}}
+''')
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('kaynak')
+    a.add_argument('hedef')
+    a.add_argument('--ad', required=True)
+    a.add_argument('--surum', required=True)
+    a.add_argument('--kurulum', default=None, help='KURULUM.md yolu (depo kökünden)')
+    a.add_argument('--lisans', default='LICENSE.md')
+    g = a.parse_args()
+    if os.path.exists(g.hedef):
+        shutil.rmtree(g.hedef)
+    kopyala(g.kaynak, g.hedef)
+    degisen = olcumu_cikar(g.hedef)
+    k = kalinti(g.hedef)
+    if k:
+        print('Ölçüm/izleme kalıntısı: ' + ', '.join(k), file=sys.stderr)
+        return 1
+    b = basliklar(g.hedef)
+    iis_nginx(g.hedef, b)
+    dis = dis_baglantilar(g.hedef)
+    satir = [f'# {g.ad} {g.surum}: sayfaların bağlandığı dış adresler', '',
+             'Bu liste paket hazırlanırken dosyalardan çıkarıldı. Boşsa uygulama internetsiz (yalnız kurum ağında) çalışır.',
+             'Doluysa: bu adreslere izin verin ya da dosyaları kurum ağına kopyalayıp adresleri değiştirin.', '',
+             'Kurum kopyasında ortak kullanım ölçümü (olcum.ysfdurak.com), sayaç ve yorum betikleri (GoatCounter, giscus) kapalıdır' + (f' (çıkarılan: {", ".join(sorted(degisen))})' if degisen else '') + '.', '']
+    if dis:
+        satir += ['| Adres | Nerede kullanılıyor |', '|---|---|']
+        satir += [f"| `{h}` | {', '.join(sorted(d)[:4])}{' …' if len(d) > 4 else ''} |" for h, d in sorted(dis.items())]
+    else:
+        satir.append('**Dış adres yok.**')
+    open(os.path.join(g.hedef, 'DIS-BAGLANTILAR.md'), 'w', encoding='utf-8').write('\n'.join(satir) + '\n')
+    for f in (g.kurulum, g.lisans):
+        if f and os.path.exists(f):
+            shutil.copy2(f, os.path.join(g.hedef, os.path.basename(f)))
+    print(f'{g.ad} {g.surum}: paket hazır ({g.hedef}); ölçüm çıkarılan dosya {len(degisen)}, dış adres {len(dis)}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

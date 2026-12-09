@@ -813,6 +813,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `statik-ajan.yml` kapsam düşükse uyarı verir; ajan.py "kapsam" bulgusu (orta) üretir.
 **Anahtar:** statik ajan, genel senaryo, kapsam, Kesit
 
+### PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda)
+**Nerede:** Kıvılcım (gizlilik bağlantısı), Duruş ve Sırdaş (ortak adlar) · `sw.js` (9 Aralık 2026)
+**Ne oldu:** Önbelleğe alınan sayfalar (index.html, i18n.js) değişti ama `sw.js`'teki CACHE adı aynı kaldı; telefona kurulmuş kullanıcılar eski sürümde kalacaktı. Üç depoda da kendi CI kapısı (`sw-kontrol.mjs`, `sw-surum.mjs`) PR'ı kırmızı yaptı.
+**Kök neden:** Portföy genelinde toplu metin değişikliği yapılırken her deponun yayın kuralları (PWA önbellek adı) bilinmiyordu; kapı yalnız CI'da, PR açıldıktan sonra çalışıyordu.
+**Nasıl yakalandı:** Depoların kendi CI kapıları.
+**Düzeltme:** Üç depoda CACHE adı yükseltildi. `araclar/claude/pr.sh ac` artık PR açmadan önce depodaki `tools/sw-kontrol.mjs` / `tools/sw-surum.mjs` kapısını ve derleme artığını yerelde çalıştırır; kırmızıysa dal gönderilmez.
+**Kural:** Toplu değişiklik yapılan her depoda önce o deponun yayın kapıları yerelde çalıştırılır; PWA'lı depoda sayfa değişince CACHE adı da değişir.
+**Koruma:** `araclar/claude/pr.sh` → `on_kontrol` (testi `araclar/claude/test_pr.sh`: kapı kırmızıyken ve derleme artığı varken PR açılmaz); depoların kendi CI kapıları.
+**Anahtar:** service worker, sw.js, CACHE, PWA, toplu değişiklik, pr.sh
+
 ### Statik HTML taraması sunucunun eklediği etiketleri görmedi
 **Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
 **Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi "yok" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.

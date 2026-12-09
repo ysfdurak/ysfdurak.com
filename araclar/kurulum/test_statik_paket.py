@@ -1,0 +1,55 @@
+"""statik_paket.py: kurum kopyası ölçüm/izleme göndermez, dış adresler listelenir, IIS/nginx dosyaları oluşur.
+
+Çalıştırma: python3 -m unittest araclar/kurulum/test_statik_paket.py
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+BETIK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'statik_paket.py')
+
+
+def paketle(dosyalar):
+    k, h = tempfile.mkdtemp(), tempfile.mkdtemp()
+    for yol, icerik in dosyalar.items():
+        os.makedirs(os.path.dirname(os.path.join(k, yol)) or k, exist_ok=True)
+        open(os.path.join(k, yol), 'w', encoding='utf-8').write(icerik)
+    hedef = os.path.join(h, 'paket')
+    r = subprocess.run([sys.executable, BETIK, k, hedef, '--ad', 'Deneme', '--surum', '1.0.0'], capture_output=True, text=True)
+    return r, hedef
+
+
+class StatikPaket(unittest.TestCase):
+    def test_olcum_ve_izleme_cikar(self):
+        html = ('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' https://olcum.ysfdurak.com https://gc.zgo.at">'
+                '<script defer src="https://olcum.ysfdurak.com/o.js"></script><script src="olcum.js"></script>'
+                '<script data-goatcounter="https://x.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><p>uygulama</p>')
+        r, h = paketle({'index.html': html, 'olcum.js': 'fetch("https://olcum.ysfdurak.com/v1")'})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        t = open(os.path.join(h, 'index.html'), encoding='utf-8').read()
+        self.assertNotIn('olcum.ysfdurak.com', t)
+        self.assertNotIn('gc.zgo.at', t)
+        self.assertIn('<p>uygulama</p>', t)
+        self.assertNotIn('olcum.ysfdurak.com', open(os.path.join(h, 'olcum.js'), encoding='utf-8').read())
+
+    def test_dis_adres_listesi(self):
+        r, h = paketle({'index.html': '<script src="https://cdn.jsdelivr.net/x.js"></script><a href="https://docs.scipy.org/">kaynak</a>',
+                        'ders.js': '"https://cdn.example.com/a.js"'})
+        d = open(os.path.join(h, 'DIS-BAGLANTILAR.md'), encoding='utf-8').read()
+        self.assertIn('cdn.jsdelivr.net', d)
+        self.assertNotIn('docs.scipy.org', d)  # gezinme bağlantısı yük değil
+        self.assertNotIn('cdn.example.com', d)  # ders metnindeki örnek
+
+    def test_iis_nginx_ve_haric(self):
+        r, h = paketle({'index.html': 'x', '_headers': '/*\n  X-Frame-Options: DENY\n', 'wrangler.jsonc': '{}',
+                        'tests/a.test.js': 'x', 'node_modules/p/i.js': 'x'})
+        self.assertIn('X-Frame-Options', open(os.path.join(h, 'web.config'), encoding='utf-8').read())
+        self.assertIn('add_header X-Frame-Options', open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read())
+        for yok in ('wrangler.jsonc', 'tests', 'node_modules'):
+            self.assertFalse(os.path.exists(os.path.join(h, yok)), yok)
+
+
+if __name__ == '__main__':
+    unittest.main()

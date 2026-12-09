@@ -24,3 +24,12 @@ git -C "$T/ac" checkout -qb yeni; echo b > "$T/ac/b"; git -C "$T/ac" add -A; git
 echo aciklama > "$T/aciklama.md"
 (cd "$T/ac" && bash "$BETIK" ac "deneme" "$T/aciklama.md" >/dev/null)
 git -C "$T/uzak.git" rev-parse -q --verify refs/heads/yeni >/dev/null && echo "ok   ac dalı önce gönderdi" || { echo "HATA: ac dalı göndermedi"; exit 1; }
+# ac: PR öncesi denetim (Aralık 2026). Derleme artığı ya da kapısı kırmızı olan depo PR açmamalı, dal gönderilmemeli.
+git -C "$T/ac" checkout -q main; git -C "$T/ac" checkout -qb artik
+mkdir -p "$T/ac/tests/__pycache__"; echo x > "$T/ac/tests/__pycache__/s.pyc"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm artik
+if (cd "$T/ac" && bash "$BETIK" ac "artik" "$T/aciklama.md" >/dev/null 2>&1); then echo "HATA: derleme artığıyla PR açıldı"; exit 1; fi
+git -C "$T/uzak.git" rev-parse -q --verify refs/heads/artik >/dev/null && { echo "HATA: artıklı dal gönderildi"; exit 1; } || echo "ok   derleme artığında PR açılmadı"
+git -C "$T/ac" checkout -q main; git -C "$T/ac" checkout -qb onbellek
+mkdir -p "$T/ac/tools"; echo 'process.exit(1)' > "$T/ac/tools/sw-kontrol.mjs"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm sw
+if (cd "$T/ac" && bash "$BETIK" ac "sw" "$T/aciklama.md" >/dev/null 2>&1); then echo "HATA: önbellek kapısı kırmızıyken PR açıldı"; exit 1; fi
+echo "ok   önbellek kapısı kırmızıyken PR açılmadı"
