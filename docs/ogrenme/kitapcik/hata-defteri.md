@@ -148,6 +148,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
+**Nerede:** Ortak ölçüm, `sunucu/olcum/public/olcum.js` (9 Aralık 2026, kullanıcı bildirdi)
+**Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı halde kendi ziyaretleri ölçüm panelinde görünmeye devam etti.
+**Kök neden:** 30 Kasım'dan önce kapatma yalnız açıldığı alt alan adının localStorage'ına yazılıyordu. Ortak çerez sonradan eklendi, ama eski bayrağı olan tarayıcılara yazılmadı; bu tarayıcı diğer projelerde (diyalog., emanet. ...) sayıldı. Ayrıca Chrome çerez ömrünü 400 günle sınırladığı için 5 yıllık çerez sessizce düşecekti. Kıvılcım ysfdurak.github.io'da olduğu için çerez oraya hiç ulaşamıyor.
+**Nasıl yakalandı:** Kullanıcı panelde kendi ziyaretlerini gördü; tarayıcı testi eski betikte "kapalı tarayıcı başka projede sayıldı" hatasını yeniden üretti.
+**Düzeltme:** olcum.js 7. Eski localStorage bayrağı görülünce ortak çerez yazılıyor, kapalı tarayıcıda çerez her ziyarette tazeleniyor. `olcum.durum()` eklendi. Gizlilik sayfasına durumu gösteren "Ölçümü kapat/aç" düğmesi kondu. github.io ve "her tarayıcı ayrı" notu belgeye yazıldı.
+**Kural:** Bir ayarın kapsamı genişletildiğinde (tek alan → bütün alanlar) eski kapsamda kaydedilmiş ayarlar yeni kapsama taşınır; yoksa eski kullanıcılar sessizce dışarıda kalır. Kalıcı çerezler tarayıcı sınırına (Chrome 400 gün) göre tazelenir. Kullanıcıya ayarın gerçekten uygulandığını gösteren bir durum ekranı olur.
+**Koruma:** `sunucu/olcum/test/tarayici_kapatma_test.py` (site kontrolü iş akışı, gerçek Chromium). Testte üç senaryo var: eski bayrağın çereze taşınması ve başka projede olay gitmemesi, çerezin tazelenmesi, açık tarayıcının sayılması.
+**Anahtar:** ölçüm, olcum=kapat, çerez, localStorage, alt alan adı, göç, 400 gün, gizlilik
+
 ### Yönetici anonim önerenin ödülünü görebiliyordu
 **Nerede:** İvme · `lib/model.ts` (denetim GH-009)
 **Ne oldu:** Anonim önerinin ödül kaydında alıcı sistem yöneticisine görünüyordu; devir kayıtları da kimliği ele verebiliyordu. KVKK bilgilendirmesi "yalnız İK" diyordu.
