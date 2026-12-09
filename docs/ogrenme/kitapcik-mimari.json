@@ -7054,10 +7054,10 @@
       "id": "km-ceviri-03",
       "tur": "yaz",
       "soru": "Anahtar mı, kaynak metin mi?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`). Senin projelerinde: Hepsinde kaynak metin yolu seçildi; kod Türkçe kaldı, İngilizce ekrana çıkarken sözlükle çevriliyor. Nedeni: projeler bitmiş ve çalışıyordu; yüzlerce metni anahtara çevirmek riskli ve uzundu.",
+      "cevap": "Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`). Senin projelerinde: İlk sürümlerde kaynak metin ekrana çıkarken sözlükle çevriliyordu (DOM çevirmeni). Aralık 2026'da WDL, Emanet, Arıza Defteri, Diyalog, Nabız ve Zimmet **kaynak metin anahtarlı çağrıya** taşındı: kod yine Türkçe okunur ama her metin işaretli, `__('Kaydet')`. Böylece hem kod okunur kalır hem de denetim kaynaktan yapılabilir. Bütçe ve ShiftFlow'da ekran çevirisi sürüyor.",
       "ozet": {
         "konu": "Anahtar mı, kaynak metin mi?",
-        "arka": "**Ne işe yarar:** Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`).\n\n**Alternatifler:** gettext (.po dosyaları), i18next, Qt Linguist (.ts dosyaları), ICU MessageFormat.\n\n**Senin projelerinde:** Hepsinde kaynak metin yolu seçildi; kod Türkçe kaldı, İngilizce ekrana çıkarken sözlükle çevriliyor. Nedeni: projeler bitmiş ve çalışıyordu; yüzlerce metni anahtara çevirmek riskli ve uzundu.",
+        "arka": "**Ne işe yarar:** Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`).\n\n**Alternatifler:** gettext (.po dosyaları), i18next, Qt Linguist (.ts dosyaları), ICU MessageFormat.\n\n**Senin projelerinde:** İlk sürümlerde kaynak metin ekrana çıkarken sözlükle çevriliyordu (DOM çevirmeni). Aralık 2026'da WDL, Emanet, Arıza Defteri, Diyalog, Nabız ve Zimmet **kaynak metin anahtarlı çağrıya** taşındı: kod yine Türkçe okunur ama her metin işaretli, `__('Kaydet')`. Böylece hem kod okunur kalır hem de denetim kaynaktan yapılabilir. Bütçe ve ShiftFlow'da ekran çevirisi sürüyor.",
         "nerede": "",
         "ne": "Çeviriyi bağlamanın iki yolu var. **Anahtar:** kodda `t(\"menu.save\")` yazılır, her dilin dosyasında `menu.save` karşılığı vardır. **Kaynak metin:** kodda doğrudan Türkçe metin yazılır (`\"Kaydet\"`), İngilizce sözlük bu metni anahtar sayar (`\"Kaydet\" → \"Save\"`).",
         "olay": "",
@@ -7069,7 +7069,7 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "gettext (.po dosyaları), i18next, Qt Linguist (.ts dosyaları), ICU MessageFormat.",
-        "proje": "Hepsinde kaynak metin yolu seçildi; kod Türkçe kaldı, İngilizce ekrana çıkarken sözlükle çevriliyor. Nedeni: projeler bitmiş ve çalışıyordu; yüzlerce metni anahtara çevirmek riskli ve uzundu.",
+        "proje": "İlk sürümlerde kaynak metin ekrana çıkarken sözlükle çevriliyordu (DOM çevirmeni). Aralık 2026'da WDL, Emanet, Arıza Defteri, Diyalog, Nabız ve Zimmet **kaynak metin anahtarlı çağrıya** taşındı: kod yine Türkçe okunur ama her metin işaretli, `__('Kaydet')`. Böylece hem kod okunur kalır hem de denetim kaynaktan yapılabilir. Bütçe ve ShiftFlow'da ekran çevirisi sürüyor.",
         "dikkat": "",
         "kars": [
           {
@@ -7094,7 +7094,8 @@
       "anahtar": [
         "anahtar baştan",
         "kaynak metin sonradan",
-        "metin değişince sözlük de"
+        "metin değişince sözlük de",
+        "işaretli çağrı denetlenir"
       ],
       "ipuclari": [
         "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
@@ -7118,7 +7119,8 @@
       "anahtar": [
         "anahtar baştan",
         "kaynak metin sonradan",
-        "metin değişince sözlük de"
+        "metin değişince sözlük de",
+        "işaretli çağrı denetlenir"
       ],
       "ipuclari": [
         "Çok dilli arayüz › Sıfırdan: çeviri neden zor?",
@@ -7200,11 +7202,79 @@
     {
       "id": "km-ceviri-05",
       "tur": "yaz",
-      "soru": "Tarayıcıda: MutationObserver ile canlı çeviri: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder. Dikkat: Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
+      "soru": "Tarayıcıda: __() çağrısı ve katalog (anahtar tabanlı): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her arayüz metni kodda bir çağrıdır: `__('Plan kaydedildi.')`, değişkenle `__('{0} raf seçildi', [n])`. Türkçe kipte çağrı metni olduğu gibi döndürür (yalnız `{0}` yerine değeri koyar); İngilizce kipte katalogdan karşılığını bulur. Nitelik için `__a()` (HTML kaçışlı), aynı Türkçenin iki anlamı için `__c('raf katı', 'Kat')`. Statik HTML'de `<span data-i18n>Ekranlar</span>`. Dikkat: Metni `+` ile parçalama (`n + ' hata'`): İngilizcede ek değil kelime gelir ve çoğul seçilemez. Cümle ortasındaki `<b>` yer tutucudur, ayrı çağrı değil.",
       "ozet": {
-        "konu": "Tarayıcıda: MutationObserver ile canlı çeviri",
-        "arka": "**Nerede:** Bütçe ve ShiftFlow tarayıcı demoları · `web/i18n.js`, `web/i18n-en.js`\n\n**Ne işe yarar:** Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder.\n\n**Dikkat:** Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
+        "konu": "Tarayıcıda: __() çağrısı ve katalog (anahtar tabanlı)",
+        "arka": "**Nerede:** WDL, Emanet, Arıza Defteri, Diyalog, Nabız, Zimmet · ortak `ysfdurak.com/araclar/i18n/i18n.js`, projede `i18n-en.js` (katalog)\n\n**Ne işe yarar:** Her arayüz metni kodda bir çağrıdır: `__('Plan kaydedildi.')`, değişkenle `__('{0} raf seçildi', [n])`. Türkçe kipte çağrı metni olduğu gibi döndürür (yalnız `{0}` yerine değeri koyar); İngilizce kipte katalogdan karşılığını bulur. Nitelik için `__a()` (HTML kaçışlı), aynı Türkçenin iki anlamı için `__c('raf katı', 'Kat')`. Statik HTML'de `<span data-i18n>Ekranlar</span>`.\n\n**Dikkat:** Metni `+` ile parçalama (`n + ' hata'`): İngilizcede ek değil kelime gelir ve çoğul seçilemez. Cümle ortasındaki `<b>` yer tutucudur, ayrı çağrı değil.",
+        "nerede": "WDL, Emanet, Arıza Defteri, Diyalog, Nabız, Zimmet · ortak `ysfdurak.com/araclar/i18n/i18n.js`, projede `i18n-en.js` (katalog)",
+        "ne": "Her arayüz metni kodda bir çağrıdır: `__('Plan kaydedildi.')`, değişkenle `__('{0} raf seçildi', [n])`. Türkçe kipte çağrı metni olduğu gibi döndürür (yalnız `{0}` yerine değeri koyar); İngilizce kipte katalogdan karşılığını bulur. Nitelik için `__a()` (HTML kaçışlı), aynı Türkçenin iki anlamı için `__c('raf katı', 'Kat')`. Statik HTML'de `<span data-i18n>Ekranlar</span>`.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Metni `+` ile parçalama (`n + ' hata'`): İngilizcede ek değil kelime gelir ve çoğul seçilemez. Cümle ortasındaki `<b>` yer tutucudur, ayrı çağrı değil.",
+        "akis": [
+          "Kod `__('{0} hata', [3])` çağırır",
+          "dil `en`",
+          "katalogda `\"{0} hata\": \"{0, plural, one {# error} other {# errors}}\"`",
+          "çoğul seçilir",
+          "\"3 errors\". Katalogda yoksa metin Türkçe kalır ve `i18nEksik()` listesine düşer (test bunu okur)."
+        ],
+        "kars": [
+          {
+            "baslik": "Ekran çevirmeni (MutationObserver)",
+            "maddeler": [
+              "koda dokunmaz, hızlı kurulur",
+              "çoğulu, söz dizimini ve tuvale çizilen metni çözemez, eksik ancak ekranda görülür"
+            ]
+          },
+          {
+            "baslik": "`__()` çağrısı",
+            "maddeler": [
+              "her metin kodda işaretli",
+              "çoğul ve bağlam var",
+              "denetim kaynaktan yapılır",
+              "eski kodu taşımak için araç gerekir"
+            ]
+          }
+        ]
+      },
+      "unite": "ceviri",
+      "bolum": "Ekranda çevirme yöntemleri",
+      "anahtar": [
+        "__()",
+        "katalog",
+        "Türkçe metin anahtar",
+        "i18nEksik",
+        "data-i18n"
+      ],
+      "ipuclari": [
+        "WDL, Emanet, Arıza Defteri, Diyalog, Nabız, Zimmet · ortak `ysfdurak.com/araclar/i18n/i18n.js`, projede `i18n-en.js`…",
+        "Çok dilli arayüz › Ekranda çevirme yöntemleri",
+        "Her arayüz metni kodda bir çağrıdır:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Tarayıcıda: __() çağrısı ve katalog (anahtar tabanlı)"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-06",
+      "tur": "yaz",
+      "soru": "Tarayıcıda: MutationObserver ile canlı çeviri (eski yol): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder. Senin projelerinde: Altı projede bu yoldan `__()` çağrısına geçildi; nedenleri \"Çoğul, vurgu ve söz dizimi\" bölümünde. Haftalık tarama (`tara.py` → `eski-cevirmen`) bu yolu kullanan depoyu bulgu sayar. Dikkat: Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
+      "ozet": {
+        "konu": "Tarayıcıda: MutationObserver ile canlı çeviri (eski yol)",
+        "arka": "**Nerede:** Bütçe ve ShiftFlow tarayıcı demoları · `web/i18n.js`, `web/i18n-en.js`\n\n**Ne işe yarar:** Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder.\n\n**Senin projelerinde:** Altı projede bu yoldan `__()` çağrısına geçildi; nedenleri \"Çoğul, vurgu ve söz dizimi\" bölümünde. Haftalık tarama (`tara.py` → `eski-cevirmen`) bu yolu kullanan depoyu bulgu sayar.\n\n**Dikkat:** Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
         "nerede": "Bütçe ve ShiftFlow tarayıcı demoları · `web/i18n.js`, `web/i18n-en.js`",
         "ne": "Sayfa her değiştiğinde (yeni kart, tablo, ileti) tarayıcı haber verir; betik yeni metin düğümlerini sözlükle çevirir. Uygulama kodu Türkçe yazmaya devam eder.",
         "olay": "",
@@ -7216,7 +7286,7 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "",
-        "proje": "",
+        "proje": "Altı projede bu yoldan `__()` çağrısına geçildi; nedenleri \"Çoğul, vurgu ve söz dizimi\" bölümünde. Haftalık tarama (`tara.py` → `eski-cevirmen`) bu yolu kullanan depoyu bulgu sayar.",
         "dikkat": "Çeviri kendi yazdığı metni yeniden çevirmeye kalkmasın (sonsuz döngü); her metnin çevrildiği işaretlenir. `title`, `placeholder` gibi öznitelikler de çevrilmeli: ilk sürümde `textarea` ipuçları atlanmıştı.",
         "akis": [
           "Uygulama Türkçe metin yazar",
@@ -7244,12 +7314,12 @@
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/ceviri.md",
-          "alinti": "### Tarayıcıda: MutationObserver ile canlı çeviri"
+          "alinti": "### Tarayıcıda: MutationObserver ile canlı çeviri (eski yol)"
         }
       ]
     },
     {
-      "id": "km-ceviri-06",
+      "id": "km-ceviri-07",
       "tur": "yaz",
       "soru": "Masaüstünde: Qt yöntemlerini sarmak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Pencereler kurulmadan önce Qt'nin metin yöntemleri (`QLabel.setText`, `QPushButton` kurucusu, `QAction`, menü, sekme, ipucu, ileti kutusu) sarılır; ekrana giden her metin önce `T()`'den geçer. Senin projelerinde: Dil, Görünüm menüsünden seçilir ve yeniden açılınca geçerli olur; çalışırken değiştirmek bütün pencereleri yeniden kurmayı gerektirirdi. Dikkat: Liste ve tablo öğeleri sarılmaz (veri taşır); bu yüzden veri kümesi listesinin alt satırı (\"Rapor · 40 satır\") ve komut paleti elle `dil.T()` ile çevrilir. Seçim kutusunda yalnız değeri ayrı saklanan öğeler (`addItem(metin, değer)`) çevrilir; değer koddadır, metin yalnız etikettir.",
@@ -7291,7 +7361,7 @@
       ]
     },
     {
-      "id": "km-ceviri-06n",
+      "id": "km-ceviri-07n",
       "tur": "yaz",
       "soru": "Masaüstünde: Qt yöntemlerini sarmak: adım adım nasıl yaparsın?",
       "cevap": "```python\n# app.py: dil seçimi pencerelerden ÖNCE kurulur\ndil.set_language(dil.chosen_language(QSettings(\"ShiftFlow\", \"DataStudio\")))\nif dil.LANG == \"en\":\n    dil.install()\n```",
@@ -7316,7 +7386,7 @@
       ]
     },
     {
-      "id": "km-ceviri-07",
+      "id": "km-ceviri-08",
       "tur": "yaz",
       "soru": "Excel makrosunda: T() ve sözlük modülü: ne işe yarar, ne zaman kullanılır?",
       "cevap": "VBA'da hazır çeviri altyapısı yok. Her ileti, düğme yazısı ve liste öğesi `T(\"...\")` ile yazılır; Türkçe seçiliyken `T` metni olduğu gibi döndürür. Sözlük Python aracı tarafından VBA koduna üretilir (VBA dosyaları cp1254; diğer harfler `ChrW` ile). Dikkat: `T()` unutulan her çıkış noktası Türkçe kalır. Windows denemesinde düğme yazıları (`.Caption`) ve ay listesi bu yüzden Türkçe kalmıştı; artık CI'daki denetim `T(` olmadan `.Caption =` satırını hata sayıyor.",
@@ -7358,7 +7428,7 @@
       ]
     },
     {
-      "id": "km-ceviri-08",
+      "id": "km-ceviri-09",
       "tur": "yaz",
       "soru": "Rapor dosyalarını çevirmek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Excel raporu her zaman Türkçe üretilir, kaydetmeden hemen önce sayfa adları ve etiketler çevrilir. Sayfa adı değişince formüllerdeki başvurular, veri doğrulama, koşullu biçim, tanımlı adlar ve grafik kaynakları da güncellenir. Senin projelerinde: Doğrulama: Türkçe ve İngilizce rapor LibreOffice'te yeniden hesaplanıp karşılaştırıldı; Python raporunda 102.696, Power Query şablonunda 236.726 formülün sonucu aynı. Dikkat: Formülün içinde anahtar olarak geçen bir metni (ör. \"Müdürlük toplamı\" satırını arayan EŞLEŞTİR) çevirirsen formül bozulur. Power Query şablonunda bu yüzden 538 formül farklı çıkmıştı; o metinler çeviri dışına alındı.",
@@ -7408,7 +7478,7 @@
       ]
     },
     {
-      "id": "km-ceviri-09",
+      "id": "km-ceviri-10",
       "tur": "yaz",
       "soru": "Sayı ve adların kalıpla çevrilmesi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "\"1.500 satır\" ile \"40 satır\" için ayrı sözlük satırı yazılmaz. Metindeki sayılar `{n}`, tırnaklı adlar `{q}`, aylar `{m}` yapılır; \"{n} satır\" anahtarı bulunur, karşılığı \"{n} rows\" yazılır, sayılar geri konur. Dikkat: Tarih \"2026-11-10\" tek sayı mı üç sayı mı? Her araçta aynı karar verilmeli; ShiftFlow'da önceki karakter rakamsa eksi işareti sayının parçası sayılmıyor (`{n}-{n}-{n}`).",
@@ -7450,7 +7520,7 @@
       ]
     },
     {
-      "id": "km-ceviri-09n",
+      "id": "km-ceviri-10n",
       "tur": "yaz",
       "soru": "Sayı ve adların kalıpla çevrilmesi: adım adım nasıl yaparsın?",
       "cevap": "```text\n✓ Yüklendi (1.250 satır)   →  anahtar: ✓ Yüklendi ({n} satır)\n'Toplanan' için yeni ad:   →  anahtar: {q} için yeni ad:\n```",
@@ -7475,7 +7545,7 @@
       ]
     },
     {
-      "id": "km-ceviri-10",
+      "id": "km-ceviri-11",
       "tur": "yaz",
       "soru": "Bulunamayan metni parçalamak: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tam eşleşme yoksa metin ayraçlarından bölünür ve parçalar ayrı aranır: satır sonu, \" · \", \" — \", \"; \", cümle sonu, \"ad: değer\". Başındaki durum işareti (✖ ⚠ ✓ ·) ve sonundaki üç nokta ayrılır. Dikkat: Sondaki nokta önce ayrılınca son cümle sözlükte noktasız aranır ve bulunamaz; ShiftFlow'da ara sonuç bandının son cümlesi bu yüzden Türkçe kalıyordu.",
@@ -7516,7 +7586,7 @@
       ]
     },
     {
-      "id": "km-ceviri-11",
+      "id": "km-ceviri-12",
       "tur": "yaz",
       "soru": "Parça çevirinin tehlikesi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Son çare olarak metnin içindeki bilinen ifadeler (\"@ sütun\" gibi) değiştirilir. Kısa ifadeler yanlış yerde eşleşir: \"@ sütun\" → \" columns\" kuralı \"sütunu\" kelimesini \"columnsu\" yaptı.",
@@ -7557,13 +7627,127 @@
       ]
     },
     {
-      "id": "km-ceviri-12",
+      "id": "km-ceviri-13",
+      "tur": "yaz",
+      "soru": "Çoğul, vurgu ve söz dizimi (ICU MessageFormat): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Türkçede \"1 hata\", \"3 hata\"; İngilizcede \"1 error\", \"3 errors\". Sözlük tek bir karşılık verir, çoğulu bilemez. ICU MessageFormat bunu karşılığın içine yazar: `{0, plural, one {# error} other {# errors}}` (`#` sayının yeri). Seçim için `{0, select, ...}`. Dikkat: Türkçede fiil sonda, İngilizcede başta: `'… uyan ' + '<b>ilk</b>' + ' tipe aittir'` üç parça çevrilirse \"first\" cümlenin yanlış yerinde kalır. Vurgu cümlenin içindeyse tek ileti, etiket yer tutucu. WDL'de böyle 55 cümle bulundu (denetim artık bunu hata sayar).",
+      "ozet": {
+        "konu": "Çoğul, vurgu ve söz dizimi (ICU MessageFormat)",
+        "arka": "**Ne işe yarar:** Türkçede \"1 hata\", \"3 hata\"; İngilizcede \"1 error\", \"3 errors\". Sözlük tek bir karşılık verir, çoğulu bilemez. ICU MessageFormat bunu karşılığın içine yazar: `{0, plural, one {# error} other {# errors}}` (`#` sayının yeri). Seçim için `{0, select, ...}`.\n\n**Nasıl:** ```js\n__('{0} raf, {1} koridor', [r, k])\n// katalog: \"{0, plural, one {# rack} other {# racks}}, {1, plural, one {# aisle} other {# aisles}}\"\n__('Tanımlanırsa her adres kapsamı uyan {0}ilk{1} tipe aittir.', ['<b>', '</b>'])\n// katalog: \"If defined, each location belongs to the {0}first{1} type whose scope matches.\"\n```\n\n**Dikkat:** Türkçede fiil sonda, İngilizcede başta: `'… uyan ' + '<b>ilk</b>' + ' tipe aittir'` üç parça çevrilirse \"first\" cümlenin yanlış yerinde kalır. Vurgu cümlenin içindeyse tek ileti, etiket yer tutucu. WDL'de böyle 55 cümle bulundu (denetim artık bunu hata sayar).",
+        "nerede": "",
+        "ne": "Türkçede \"1 hata\", \"3 hata\"; İngilizcede \"1 error\", \"3 errors\". Sözlük tek bir karşılık verir, çoğulu bilemez. ICU MessageFormat bunu karşılığın içine yazar: `{0, plural, one {# error} other {# errors}}` (`#` sayının yeri). Seçim için `{0, select, ...}`.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```js\n__('{0} raf, {1} koridor', [r, k])\n// katalog: \"{0, plural, one {# rack} other {# racks}}, {1, plural, one {# aisle} other {# aisles}}\"\n__('Tanımlanırsa her adres kapsamı uyan {0}ilk{1} tipe aittir.', ['<b>', '</b>'])\n// katalog: \"If defined, each location belongs to the {0}first{1} type whose scope matches.\"\n```",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Türkçede fiil sonda, İngilizcede başta: `'… uyan ' + '<b>ilk</b>' + ' tipe aittir'` üç parça çevrilirse \"first\" cümlenin yanlış yerinde kalır. Vurgu cümlenin içindeyse tek ileti, etiket yer tutucu. WDL'de böyle 55 cümle bulundu (denetim artık bunu hata sayar)."
+      },
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "ICU",
+        "plural",
+        "select",
+        "#",
+        "vurgu yer tutucu",
+        "tek cümle tek ileti"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Türkçede \"1 hata\", \"3 hata\";…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Çoğul, vurgu ve söz dizimi (ICU MessageFormat)"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-13n",
+      "tur": "yaz",
+      "soru": "Çoğul, vurgu ve söz dizimi (ICU MessageFormat): adım adım nasıl yaparsın?",
+      "cevap": "```js\n__('{0} raf, {1} koridor', [r, k])\n// katalog: \"{0, plural, one {# rack} other {# racks}}, {1, plural, one {# aisle} other {# aisles}}\"\n__('Tanımlanırsa her adres kapsamı uyan {0}ilk{1} tipe aittir.', ['<b>', '</b>'])\n// katalog: \"If defined, each location belongs to the {0}first{1} type whose scope matches.\"\n```",
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "ICU",
+        "plural",
+        "select",
+        "#",
+        "vurgu yer tutucu",
+        "tek cümle tek ileti"
+      ],
+      "ipuclari": [
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "Türkçede \"1 hata\", \"3 hata\";…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Çoğul, vurgu ve söz dizimi (ICU MessageFormat)"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-14",
+      "tur": "yaz",
+      "soru": "Eski kodu taşımak: ayrıştırıcıyla dönüştürme: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "2.000 metni elle `__()` içine almak hem uzun hem hataya açık. Dönüştürücü JavaScript'i ayrıştırır (acorn: kodu ağaca çevirir), `'Toplam ' + n + ' adres'` zincirini tek iletiye (`__('Toplam {0} adres', [n])`) çevirir, HTML kuran dizede etiketleri bırakıp yalnız metni sarar, nesne anahtarına, karşılaştırmaya, `querySelector` argümanına dokunmaz; yalnız değişen aralığı yeniden yazar (magic-string), biçim bozulmaz. İngilizce kataloğu eski sözlükten, eski çevirmeni Node'da çalıştırarak üretir. Dikkat: Üretilen dosyayı yeniden üreten araç elle eklenen içeriği silmemeli: bir çalıştırmada katalog boşaldı ve 93 elle çeviri kayboldu. Araç artık kataloğu küçültmez; kullanılmayan girdiyi yalnız denetleyicinin `--temizle` seçeneği siler.",
+      "ozet": {
+        "konu": "Eski kodu taşımak: ayrıştırıcıyla dönüştürme",
+        "arka": "**Nerede:** `ysfdurak.com/araclar/i18n/donustur.mjs`, `birlestir.mjs`\n\n**Ne işe yarar:** 2.000 metni elle `__()` içine almak hem uzun hem hataya açık. Dönüştürücü JavaScript'i ayrıştırır (acorn: kodu ağaca çevirir), `'Toplam ' + n + ' adres'` zincirini tek iletiye (`__('Toplam {0} adres', [n])`) çevirir, HTML kuran dizede etiketleri bırakıp yalnız metni sarar, nesne anahtarına, karşılaştırmaya, `querySelector` argümanına dokunmaz; yalnız değişen aralığı yeniden yazar (magic-string), biçim bozulmaz. İngilizce kataloğu eski sözlükten, eski çevirmeni Node'da çalıştırarak üretir.\n\n**Dikkat:** Üretilen dosyayı yeniden üreten araç elle eklenen içeriği silmemeli: bir çalıştırmada katalog boşaldı ve 93 elle çeviri kayboldu. Araç artık kataloğu küçültmez; kullanılmayan girdiyi yalnız denetleyicinin `--temizle` seçeneği siler.",
+        "nerede": "`ysfdurak.com/araclar/i18n/donustur.mjs`, `birlestir.mjs`",
+        "ne": "2.000 metni elle `__()` içine almak hem uzun hem hataya açık. Dönüştürücü JavaScript'i ayrıştırır (acorn: kodu ağaca çevirir), `'Toplam ' + n + ' adres'` zincirini tek iletiye (`__('Toplam {0} adres', [n])`) çevirir, HTML kuran dizede etiketleri bırakıp yalnız metni sarar, nesne anahtarına, karşılaştırmaya, `querySelector` argümanına dokunmaz; yalnız değişen aralığı yeniden yazar (magic-string), biçim bozulmaz. İngilizce kataloğu eski sözlükten, eski çevirmeni Node'da çalıştırarak üretir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Üretilen dosyayı yeniden üreten araç elle eklenen içeriği silmemeli: bir çalıştırmada katalog boşaldı ve 93 elle çeviri kayboldu. Araç artık kataloğu küçültmez; kullanılmayan girdiyi yalnız denetleyicinin `--temizle` seçeneği siler."
+      },
+      "unite": "ceviri",
+      "bolum": "Kalıplar ve parçalama",
+      "anahtar": [
+        "AST",
+        "acorn",
+        "magic-string",
+        "codemod",
+        "katalog küçülmez"
+      ],
+      "ipuclari": [
+        "`ysfdurak.com/araclar/i18n/donustur.mjs`, `birlestir.mjs`",
+        "Çok dilli arayüz › Kalıplar ve parçalama",
+        "2.000 metni elle `__()` içine almak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/ceviri.md",
+          "alinti": "### Eski kodu taşımak: ayrıştırıcıyla dönüştürme"
+        }
+      ]
+    },
+    {
+      "id": "km-ceviri-15",
       "tur": "yaz",
       "soru": "Çeviriyi test etmek: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme. Senin projelerinde: ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler. Dikkat: İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör.",
+      "cevap": "Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme. Senin projelerinde: ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler. Dikkat: İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör. **Senin projelerinde (anahtar tabanlı):** `tools/i18n/i18n_kontrol.py` CI'da kaynaktan çalışır: koddaki her `__()` iletisi katalogda mı, `{0}` sayısı ve süslüler uyuyor mu, İngilizcede Türkçe harf var mı, `__()` dışında kalmış metin var mı (`<th>Ad</th>` gibi etiket arasındaki tek kelime dahil), vurguyla bölünmüş cümle var mı, statik HTML işaretli mi. Tarayıcı testi İngilizce kipte ekranları gezer ve hata yollarını (bozuk dosya, geçersiz girdi) bilerek tetikler; hata iletileri yalnız bir şey ters gidince çıkar.",
       "ozet": {
         "konu": "Çeviriyi test etmek",
-        "arka": "**Ne işe yarar:** Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme.\n\n**Senin projelerinde:** ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler.\n\n**Dikkat:** İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör.",
+        "arka": "**Ne işe yarar:** Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme.\n\n**Senin projelerinde:** ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler.\n\n**Dikkat:** İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör.\n**Senin projelerinde (anahtar tabanlı):** `tools/i18n/i18n_kontrol.py` CI'da kaynaktan çalışır: koddaki her `__()` iletisi katalogda mı, `{0}` sayısı ve süslüler uyuyor mu, İngilizcede Türkçe harf var mı, `__()` dışında kalmış metin var mı (`<th>Ad</th>` gibi etiket arasındaki tek kelime dahil), vurguyla bölünmüş cümle var mı, statik HTML işaretli mi. Tarayıcı testi İngilizce kipte ekranları gezer ve hata yollarını (bozuk dosya, geçersiz girdi) bilerek tetikler; hata iletileri yalnız bir şey ters gidince çıkar.",
         "nerede": "",
         "ne": "Üç katman: (1) sözlük biçim denetimi (boş karşılık, çift anahtar, bozuk JSON/TSV); (2) ekran taraması: uygulamayı İngilizce açıp ekranda Türkçe kalan metni listelemek; (3) gerçek bilgisayarda elle gezme.",
         "olay": "",
@@ -7576,7 +7760,7 @@
         "nasil": "",
         "alternatif": "",
         "proje": "ShiftFlow'da `tools/dil_tarama.py` bütün pencereleri açar; Türkçe harf içeren ya da kaynak koddaki bir metnin aynısı olan yazıyı bildirir. `tests/test_ui_dil_tarama.py` bunu kabul edilmiş veri listesiyle (`tests/dil_izinli.txt`) karşılaştırır. Bütçe'de `tools/dil-kontrol.mjs` tarayıcı sözlüğünü, `vba_araclari.py kontrol` makroyu denetler.",
-        "dikkat": "İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör."
+        "dikkat": "İlk ShiftFlow taraması yalnız Türkçe harf arıyordu; \"Temizle\", \"Tip\", \"Rapor paketleri\" gibi kelimeleri kaçırdı ve Windows denemesine kadar fark edilmedi. Bir taramaya güvenmeden önce onu bilerek bozup (sözlükten bir satır silip) yakaladığını gör.\n**Senin projelerinde (anahtar tabanlı):** `tools/i18n/i18n_kontrol.py` CI'da kaynaktan çalışır: koddaki her `__()` iletisi katalogda mı, `{0}` sayısı ve süslüler uyuyor mu, İngilizcede Türkçe harf var mı, `__()` dışında kalmış metin var mı (`<th>Ad</th>` gibi etiket arasındaki tek kelime dahil), vurguyla bölünmüş cümle var mı, statik HTML işaretli mi. Tarayıcı testi İngilizce kipte ekranları gezer ve hata yollarını (bozuk dosya, geçersiz girdi) bilerek tetikler; hata iletileri yalnız bir şey ters gidince çıkar."
       },
       "unite": "ceviri",
       "bolum": "Kalite",
@@ -7584,7 +7768,9 @@
         "sözlük denetimi",
         "ekran taraması",
         "bozup dene",
-        "gerçek bilgisayar"
+        "gerçek bilgisayar",
+        "kaynaktan denetim",
+        "hata yolunu tetikle"
       ],
       "ipuclari": [
         "Çok dilli arayüz › Kalite",
@@ -7599,7 +7785,7 @@
       ]
     },
     {
-      "id": "km-ceviri-13",
+      "id": "km-ceviri-16",
       "tur": "yaz",
       "soru": "Dil seçimi nereden gelir?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcının dili birkaç yerden okunabilir: adres (`?lang=en`), kayıtlı ayar, tarayıcının dili (`Accept-Language`), işletim sistemi dili. Senin projelerinde: Pusula'da tarayıcı dilinden otomatik seçim denendi ve geri alındı: şirket bilgisayarlarında tarayıcı çoğu zaman İngilizce, kullanıcı Türk. Dil adresle (`?lang=en`) ya da MCP aracında `dil` bağımsız değişkeniyle seçiliyor.",
@@ -7663,7 +7849,7 @@
       ]
     },
     {
-      "id": "km-ceviri-14",
+      "id": "km-ceviri-17",
       "tur": "yaz",
       "soru": "MCP yanıtlarında dil: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Yapay zekâ aracı yanıtı hangi dilde alırsa kullanıcıya o dilde anlatma eğilimindedir. Her araca `dil` bağımsız değişkeni eklendi; varsayılan bağlantı adresindeki `?lang=en`, sonra demo dili, sonra Türkçe. Dikkat: Kimlik ve durum alanları (`id`, `email`, `durum`, `oncelik`) çevrilmez; model bunları sonraki çağrıda geri gönderir, çevrilirse eşleşmez.",
@@ -7704,7 +7890,7 @@
       ]
     },
     {
-      "id": "km-ceviri-15",
+      "id": "km-ceviri-18",
       "tur": "yaz",
       "soru": "Hangi projeye İngilizce sürüm?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her proje çevrilmeye değmez; çeviri bakım yükü getirir (her yeni metin iki yerde). Senin projelerinde: Pusula, Bütçe Sapması, ShiftFlow İngilizce; Kesit, Aday ve İngilizce Atölyesi Türkçe kaldı (Türk kullanıcıya hitap ediyor). Yeni projede bu karar kapsam aşamasında konuşulur.",

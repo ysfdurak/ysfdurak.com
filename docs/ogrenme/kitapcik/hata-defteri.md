@@ -823,6 +823,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (tek kelimelik parça girdisi reddedilir) ve `araclar/ceviri/ceviri.test.mjs` (üretilen metin içeride çevrilmiş sayılır); WDL'de tarayıcı testinin İngilizce bölümü CI'da.
 **Anahtar:** çeviri, @parca, desen, yarım çeviri, İngilizce sürüm, WDL
 
+### DOM çevirmeni çoğulu ve söz dizimini çözemedi ("1 errors", bölünmüş cümle)
+**Nerede:** WDL, Emanet, Arıza Defteri, Diyalog, Nabız, Zimmet · ortak `araclar/ceviri` (DOM çevirmeni) (9 Aralık 2026)
+**Ne oldu:** İngilizce kipte "1 errors", "travel with the full backupand", `<b>` ile bölünmüş cümlede yanlış yerde duran kelime ("…matches the first type" yerine "first" cümlenin başında); eksik çeviri ancak ekranda görülünce anlaşılıyordu.
+**Kök neden:** Metin kaynakta Türkçe kalıp ekrana girince sözlükten çevriliyordu. Sözlük bir cümlenin parçalarını tek tek görür: sayının tekil/çoğul olduğunu, vurgunun cümlenin neresinde durduğunu bilemez. Değişkenli metin için desen tahmini gerekir.
+**Nasıl yakalandı:** Kullanıcının "sözlükle mi çeviriyoruz, bu yol sağlıklı mı?" sorusu; ardından WDL'de taşıma sırasında 55 bölünmüş cümle ve çoğul sayım bulundu.
+**Düzeltme:** Altı proje anahtar tabanlı çeviriye taşınıyor (`araclar/i18n`): Türkçe metin anahtar, `__('{0} hata', [n])`, İngilizcede ICU çoğul, vurgu yer tutucu (`{0}ilk{1}`). WDL'de 2.315 ileti, 95 çoğul (PR #3).
+**Kural:** İkinci dil baştan anahtar tabanlı kurulur; metin `+` ile parçalanmaz, sayıyla birleşen adın İngilizcesi çoğullu yazılır, cümle ortasındaki vurgu yer tutucudur.
+**Koruma:** `tara.py` → `eski-cevirmen` (DOM çevirmeni kalan depo bulgu) ve `i18n-denetimi` (i18n.json var ama CI'da denetim yok); `i18n_kontrol.py` vurguyla bölünmüş cümleyi hata sayar (`araclar/i18n/test_i18n_kontrol.py`); WDL tarayıcı testi "1 error / 2 errors" sayımını denetler.
+**Anahtar:** i18n, çeviri, çoğul, ICU, söz dizimi, MutationObserver, İngilizce sürüm
+
+### Katalog yeniden üretilince elle yazılan çeviriler silindi
+**Nerede:** WDL anahtar tabanlı çeviri geçişi · `araclar/i18n/donustur.mjs` (9 Aralık 2026)
+**Ne oldu:** Eski sözlük silindikten sonra dönüştürücü yeniden çalıştırılınca `i18n-en.js` boş katalogla yazıldı; elle çevrilen 93 ileti kayboldu (dosya henüz commit'lenmemişti).
+**Kök neden:** Araç kataloğu her çalışmada eski sözlükten baştan kuruyordu; mevcut katalogdaki girdileri okumuyor, çıktının girdiden küçük olup olmadığına bakmıyordu.
+**Nasıl yakalandı:** Sonraki denetimde 2.000'den fazla "katalogda karşılığı olmayan ileti".
+**Düzeltme:** Araç önce mevcut kataloğu okur, koddaki bütün iletileri toplar; katalog küçülecekse yazmaz ("katalog küçülüyor: yazılmadı"). Elle çeviriler ayrıca kalıcı bir dosyada tutuldu ve yeniden uygulandı. Kullanılmayan girdiyi yalnız `i18n_kontrol.py --temizle` siler.
+**Kural:** Üretilen ama elle de düzenlenen dosyayı yeniden üreten araç mevcut içeriği korur ve küçültmez; elle emek verilen ara çıktı ilk fırsatta commit'lenir.
+**Koruma:** `araclar/i18n/donustur.test.mjs` → "katalog hiçbir zaman küçülmez".
+**Anahtar:** katalog, üretilen dosya, veri kaybı, i18n, commit
+
+### Etiket arasındaki tek kelime çeviri denetiminden kaçtı
+**Nerede:** WDL · `<th>Ad</th>`, `<b>Kat:</b>`, `'genislik_cm:Genişlik cm'` (9 Aralık 2026)
+**Ne oldu:** Tablo başlıkları ve kısa etiketler İngilizce kipte Türkçe kaldı; statik denetim "temiz" dedi.
+**Kök neden:** Arayüz metni sezgisi tek kelimelik, küçük harfli ya da Türkçe harfsiz dizeyi kod sanıyordu (sınıf adı, anahtar). `'anahtar:Etiket'` biçimi de "anahtar" sayıldı.
+**Nasıl yakalandı:** WDL tarayıcı testinin İngilizce bölümü (ekrandaki metin katalogda yok).
+**Düzeltme:** İki etiket arasındaki kısa metin artık arayüz metni sayılır; kısaltma (SKU), birim (kg) ve dosya adı (wdl.html) hariç. Hem dönüştürücü hem denetleyici aynı kuralı kullanır. Etiketli dizi `[anahtar, __('Etiket')]` biçimine çevrildi.
+**Kural:** HTML'de etiketler arasında duran metin bağlamından dolayı metindir; sezgi kelime sayısına bakmaz.
+**Koruma:** `araclar/i18n/test_i18n_kontrol.py` → etiket arası tek kelime; `donustur.test.mjs` → hücredeki tek kelime sarılır, kısaltma sarılmaz.
+**Anahtar:** i18n, tablo başlığı, tek kelime, sezgisel denetim, çeviri
+
+### Betiğin çevirdiği metni statik çeviri ikinci kez çevirdi
+**Nerede:** WDL 3B görünüm · `src/3b/index.html` + `sahne.js` (9 Aralık 2026)
+**Ne oldu:** "Waiting for the plan…" ve "Stop motion" katalogda aranıp eksik sayıldı.
+**Kök neden:** Sayfa sonundaki betik, `DOMContentLoaded`'dan önce `data-i18n`'li öğeye `__()` ile İngilizce yazdı; sonra statik çeviri öğenin o anki metnini anahtar sanıp yeniden çevirmeye çalıştı.
+**Nasıl yakalandı:** WDL tarayıcı testi (`i18nEksik()` 3B çerçevede boş değildi).
+**Düzeltme:** Statik çeviri her öğeyi bir kez işler ve katalogda İngilizce karşılık olarak duran metne dokunmaz.
+**Kural:** Çeviri işlemi idempotent olmalı: aynı öğeye iki kez uygulanınca sonuç değişmez.
+**Koruma:** `araclar/i18n/i18n.test.mjs` → "statik öğe … ikinci kez çevrilmez".
+**Anahtar:** i18n, data-i18n, DOMContentLoaded, idempotent, 3B
+
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.

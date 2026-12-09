@@ -174,6 +174,13 @@ class OrtakAdKurallari(unittest.TestCase):
         self.assertIn('derleme-artigi', self.k({'tests/yuk/__pycache__/s.cpython-313.pyc': ''}))
         self.assertNotIn('derleme-artigi', self.k({'tests/yuk/senaryo.py': ''}))
 
+    def test_eski_cevirmen_ve_i18n_denetimi(self):
+        self.assertIn('eski-cevirmen', self.k({'web/ceviri.js': 'new MutationObserver(cevir)'}))
+        self.assertIn('eski-cevirmen', self.k({'ceviri.json': '{}'}))
+        self.assertNotIn('eski-cevirmen', self.k({'web/i18n.js': 'G.__ = function () {}'}))
+        self.assertIn('i18n-denetimi', self.k({'i18n.json': '{}'}))
+        self.assertNotIn('i18n-denetimi', self.k({'i18n.json': '{}', '.github/workflows/test.yml': 'run: python3 tools/i18n/i18n_kontrol.py'}))
+
     def test_ortak_ad(self):
         self.assertIn('ortak-ad', self.k({'web/app.js': "btn.textContent = 'Excel indir';"}))
         self.assertNotIn('ortak-ad', self.k({'web/app.js': "btn.textContent = 'Excel\\'e aktar';"}))

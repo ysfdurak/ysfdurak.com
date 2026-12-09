@@ -174,6 +174,12 @@ def tara(d, audit=False):
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
         b('düşük', 'derleme-artigi', f'Derleme/işletim sistemi artığı depoda ({len(artik)} dosya): .gitignore\'a ekle, git rm --cached', artik[0])
+    # İngilizce sürüm: DOM çevirmeni (araclar/ceviri) yerine anahtar tabanlı i18n (araclar/i18n); i18n varsa denetimi CI'da
+    if 'ceviri.json' in F or any(re.search(r'(^|/)ceviri\.js$', f) and not f.startswith('araclar/') and 'MutationObserver' in metin.get(f, '') for f in F):
+        b('orta', 'eski-cevirmen', 'DOM çevirmeni (ceviri.js) kullanılıyor: anahtar tabanlı çeviriye taşı (araclar/i18n/README.md)',
+          'ceviri.json' if 'ceviri.json' in F else next(f for f in F if f.endswith('ceviri.js')))
+    if 'i18n.json' in F and not any(f.startswith('.github/workflows/') and 'i18n_kontrol.py' in metin.get(f, '') for f in F):
+        b('orta', 'i18n-denetimi', "i18n.json var ama CI'da tools/i18n/i18n_kontrol.py çalışmıyor", 'i18n.json')
     # Ortak adlar (araclar/portfoy/sozluk.json): kanonu verilmiş kavramda kanon dışı ad bulgu olur; ders içerikleri sayılmaz
     try:
         _soz = json.load(open(os.path.join(KOK, 'araclar/portfoy/sozluk.json'), encoding='utf-8'))['kavramlar']

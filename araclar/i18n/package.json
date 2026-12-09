@@ -1,0 +1,11 @@
+{
+  "name": "ysf-i18n-donustur",
+  "private": true,
+  "description": "Tek seferlik geçiş aracı: arayüz metinlerini __() çağrısına dönüştürür (çalışma zamanı bağımlılığı değildir)",
+  "type": "module",
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "acorn-walk": "^8.3.4",
+    "magic-string": "^0.30.17"
+  }
+}
