@@ -803,6 +803,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** CI'daki kapsam ve güvenlik taraması her seferinde taze `--depth 1` klonla çalışır; yerel çalıştırma yalnız aday listesi verir (`docs/KONTROL_LISTESI.md` → doğrulanmış/aday).
 **Anahtar:** eski klon, yanlış pozitif, kapsam
 
+### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
+**Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
+**Ne oldu:** Denetim "kurum kiti 'hazır' yazıyor ama KURULUM.md yok" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya "yapılacak iş" olarak raporlandı.
+**Kök neden:** Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil.
+**Nasıl yakalandı:** Bulguyu düzeltmek için depo açılınca dosyanın zaten olduğu görüldü.
+**Düzeltme:** Arama `docs/` klasörünü de kapsıyor.
+**Kural:** Bir denetimin "yok" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar.
+**Koruma:** `araclar/portfoy/test_kapsam.py` → `test_kurulum_belgesi_docs_klasorunde` (CI'da).
+**Anahtar:** kapsam, yanlış pozitif, KURULUM.md, docs, kurum kiti
+
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.
