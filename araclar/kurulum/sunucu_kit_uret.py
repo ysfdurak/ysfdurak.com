@@ -43,7 +43,7 @@ PROJELER = {
         ayarlar=[('ARIZA_DEFTERI_URL', 'Arıza Defteri\'nin iç adresi (ör. `http://ariza-defteri:8080`)'), ('ANALIZ_GUN', 'Geriye kaç günlük veri (varsayılan 1095)')],
         ilk='**Kullanıcı hesabı yok:** Nabız uygulaması bu servisi iç ağdan çağırır.',
         veri_ac='kalıcı veri tutmaz; her istekte Arıza Defteri\'nden okur', disari='Yalnız tanımladığınız Arıza Defteri adresine (okuma).',
-        duman='ARIZA_DEFTERI_URL=http://ariza-defteri:8080', kaynak='1 çekirdek, 512 MB bellek', belge='docs/SUNUCU_KURULUMU.md'),
+        duman='ARIZA_DEFTERI_URL=http://ariza-defteri:8080', kaynak='1 çekirdek, 512 MB bellek', belge='docs/SUNUCU_KURULUMU.md', yollar='/healthz'),
     'diyalog-atolyesi': dict(ad='Diyalog Atölyesi', port=8080, aciklama='Soru sorma ve liderlik pratiği: yapay zekâ karakterleriyle konuşma ve geri bildirim.',
         ayarlar=[('APP_URL', 'HTTPS adres'), ('ANTHROPIC_API_KEY', 'Kurumun kendi Anthropic API anahtarı (konuşmalar için zorunlu)'), ('KREDI_USD', 'Aylık harcama sınırı (dolar); aşılınca yeni oturum açılmaz'), ('SITE_GUNLUK_OTURUM', 'Günlük toplam oturum sınırı')],
         ilk='**Hesap yok:** kurum içi adreste açılır; kullanımı ters vekilde (iç ağ, Windows kimlik doğrulaması) sınırlayın.',
@@ -121,6 +121,8 @@ def belge(a, p, depo_adi):
 def is_akisi(p):
     ek = '' if p['port'] == 8080 else f"\n      port: '{p['port']}'"
     ek += '' if p.get('veri', '/data') == '/data' else f"\n      veri_yolu: {p['veri']}"
+    if p.get('yollar'):
+        ek += f"\n      yollar: {p['yollar']}"
     duman = '\n'.join('        ' + s for s in p['duman'].splitlines())
     return f'''# Kurum kurulum kiti: GitHub → Actions → "Kurulum kiti" → Run workflow. İmajı ağsız duman testinden geçirir,
 # ghcr.io'ya gönderir, Release'e internetsiz imaj arşivi + kurulum kiti + kaynak koyar. Belge: kurulum/KURULUM.md
