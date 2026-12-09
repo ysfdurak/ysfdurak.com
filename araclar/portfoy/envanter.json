@@ -60,8 +60,8 @@
         "degerlendirme": "Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Cloudflare yolu hazır (env.kurum + Access, Release kaynak paketi); Docker/workerd yolu yok"
+        "durum": "hazir",
+        "not": "İki yol (0.24.0, 2026-12-09): A) kurumun Cloudflare hesabı + Access; B) kendi sunucusunda Docker (workerd), ters vekil + AUTH_PROXY_SECRET; imaj ağsız duman testinden geçer, ghcr.io + internetsiz arşiv Release'te"
       }
     },
     "ivme-oneri-kaizen": {
@@ -468,7 +468,7 @@
         "tarayıcı",
         "telefon (PWA)",
         "MCP",
-        "Excel eklentisi (yapımda, PR #17)"
+        "Excel eklentisi"
       ],
       "ingilizce": {
         "durum": "var"

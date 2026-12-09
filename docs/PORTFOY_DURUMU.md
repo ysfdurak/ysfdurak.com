@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | ysfdurak.com | statik, vps | tarayıcı | ✓ var | — gerekmez | 1000 kişi (ortak) | ✓ her gece | ✓ her gece (statik ajan) | — sitede kartı yok |
 | ysfdurak.github.io | statik | tarayıcı | — gerekmez | — gerekmez | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | — sitede kartı yok |
-| aday_atolyesi | worker | tarayıcı, telefon (PWA) | ◐ kısmi | ◐ kısmi | k6, depoda (haftalık) | haftalık, yalnız tek | ✓ proje senaryosu | TR+EN |
+| aday_atolyesi | worker | tarayıcı, telefon (PWA) | ◐ kısmi | ✓ hazır | k6, depoda (haftalık) | haftalık, yalnız tek | ✓ proje senaryosu | TR+EN |
 | ivme-oneri-kaizen | worker | tarayıcı, telefon (PWA), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | pusula-is-takip | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | destek-merkezi | vps, masaustu | tarayıcı, masaüstü (Access istemcisi) | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
@@ -23,7 +23,7 @@
 | sentetik-veri-atolyesi | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | tesvik-laboratuvari | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | measure-sieve | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi (yapımda, PR #17) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | durus-ergonomi | statik, masaustu | tarayıcı, telefon (PWA), Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | video-zaman-etudu | statik, masaustu | tarayıcı, Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | butce-sapmasi-rapor-otomasyonu | statik, masaustu | tarayıcı (demo), Windows (Python + Excel makrosu) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
@@ -40,5 +40,4 @@
 ## Notlar
 
 - **aday_atolyesi** İngilizce: Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)
-- **aday_atolyesi** kurum kiti: Cloudflare yolu hazır (env.kurum + Access, Release kaynak paketi); Docker/workerd yolu yok
 - **ingilizce-ogrenme-atolyesi** kurum kiti: Statik: dist zip + iç ağ rehberi gerekir
