@@ -941,3 +941,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** "Kullanıcının yazdığı metin" ile "kutunun arayüz metni" (ipucu, etiket) ayrı şeylerdir; atlama kuralı öğenin içeriğine uygulanır, kendi niteliklerine değil.
 **Koruma:** `araclar/ceviri/ceviri.test.mjs`: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate="no" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.
 **Anahtar:** çeviri, İngilizce, textarea, placeholder, noscript, Diyalog
+
+### Senaryo doğrulaması geçersiz sektörde tanımsız değişkenle çöktü
+**Nerede:** Diyalog Atölyesi `src/cekirdek/senaryolar.js` → `senaryoDogrula` (9 Aralık 2026, İngilizce sürüm çalışması sırasında)
+**Ne oldu:** Boş ya da metin olmayan `sektor` alanlı bir senaryo, anlaşılır doğrulama mesajı yerine `ReferenceError: hatalar is not defined` ile sunucuyu başlatmadı.
+**Kök neden:** Sektör denetimi sonradan eklenirken hata listesinin adı `h` yerine başka bir dosyadaki adla (`hatalar`) yazıldı; hiçbir senaryoda geçersiz sektör olmadığı için yol hiç çalışmadı.
+**Nasıl yakalandı:** İngilizce özet için senaryo yükleyicisi okunurken.
+**Düzeltme:** `h.push('"sektor" boş olmayan bir metin olmalı.')`.
+**Kural:** Doğrulamaya eklenen her yeni kural, onu tetikleyen bozuk örnekle birlikte test edilir; yalnız geçerli veriyle çalışan doğrulama yolu denenmemiş sayılır.
+**Koruma:** `tests/cekirdek.test.js` → "senaryo doğrulama: geçersiz sektör hata mesajı verir (çökmez)".
+**Anahtar:** doğrulama, senaryo, sektör, ReferenceError, Diyalog
