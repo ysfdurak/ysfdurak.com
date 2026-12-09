@@ -6,18 +6,18 @@
 |---|---|---|---|---|---|---|---|---|
 | ysfdurak.com | statik, vps | tarayıcı | ✓ var | — gerekmez | 1000 kişi (ortak) | ✓ her gece | ✓ her gece (statik ajan) | — sitede kartı yok |
 | ysfdurak.github.io | statik | tarayıcı | — gerekmez | — gerekmez | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | — sitede kartı yok |
-| aday_atolyesi | worker | tarayıcı, telefon (PWA) | ◐ kısmi | ✗ yok | k6, depoda (haftalık) | haftalık, yalnız tek | ✓ proje senaryosu | TR+EN |
+| aday_atolyesi | worker | tarayıcı, telefon (PWA) | ◐ kısmi | ◐ kısmi | k6, depoda (haftalık) | haftalık, yalnız tek | ✓ proje senaryosu | TR+EN |
 | ivme-oneri-kaizen | worker | tarayıcı, telefon (PWA), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
-| pusula-is-takip | vps | tarayıcı, MCP | ✓ var | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
+| pusula-is-takip | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | destek-merkezi | vps, masaustu | tarayıcı, masaüstü (Access istemcisi) | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
-| diyalog-atolyesi | vps | tarayıcı, MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
-| termin-olasiligi | vps | tarayıcı, MCP | ✓ var | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
-| nabiz | vps | tarayıcı (telefon öncelikli), MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
-| zimmet | vps | tarayıcı, MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
-| kalkan | vps | tarayıcı, MCP | — gerekmez | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
-| emanet | vps | tarayıcı, MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-10 sonrası |
-| ariza-defteri | vps | tarayıcı, MCP | ◷ planlı | ◐ kısmi | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
-| nabiz-analiz | vps | Python servisi, MCP | ◷ planlı | ◐ kısmi | yalnız komşu olarak açılır (kendi senaryosu yok) | ✓ komşu olarak her gece | — arayüz yok (API) | ◷ kart 2026-12-17 sonrası |
+| diyalog-atolyesi | vps | tarayıcı, MCP | ◷ planlı | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
+| termin-olasiligi | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
+| nabiz | vps | tarayıcı (telefon öncelikli), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
+| zimmet | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
+| kalkan | vps | tarayıcı, MCP | — gerekmez | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
+| emanet | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-10 sonrası |
+| ariza-defteri | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
+| nabiz-analiz | vps | Python servisi, MCP | ✓ var | ✓ hazır | yalnız komşu olarak açılır (kendi senaryosu yok) | ✓ komşu olarak her gece | — arayüz yok (API) | ◷ kart 2026-12-17 sonrası |
 | kiyas | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | sorgu-haritasi | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | sentetik-veri-atolyesi | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
@@ -26,7 +26,7 @@
 | sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi (yapımda, PR #17) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | durus-ergonomi | statik, masaustu | tarayıcı, telefon (PWA), Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | video-zaman-etudu | statik, masaustu | tarayıcı, Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| butce-sapmasi-rapor-otomasyonu | statik, masaustu | tarayıcı (demo), Windows (Python + Excel makrosu) | ✓ var | ✗ yok | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| butce-sapmasi-rapor-otomasyonu | statik, masaustu | tarayıcı (demo), Windows (Python + Excel makrosu) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | kivilcim-zihin-oyunlari | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | — sitede kartı yok |
 | kesit-sql | statik | tarayıcı, telefon (PWA) | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | kesit-python | statik | tarayıcı, telefon (PWA), MCP | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
@@ -40,21 +40,6 @@
 ## Notlar
 
 - **aday_atolyesi** İngilizce: Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)
-- **aday_atolyesi** kurum kiti: Worker: İvme gibi iki yol (kurumun Cloudflare hesabı ya da Docker'da workerd), KURULUM.md ve Release kiti gerekir
-- **pusula-is-takip** kurum kiti: Docker ve pilot kurulum belgesi var; Release kurulum kiti ve kurum kipi belgesi yok
+- **aday_atolyesi** kurum kiti: Cloudflare yolu hazır (env.kurum + Access, Release kaynak paketi); Docker/workerd yolu yok
 - **diyalog-atolyesi** İngilizce: soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)
-- **diyalog-atolyesi** kurum kiti: Docker var; yapay zekâ anahtarı kurumdan, KURULUM.md ve Release kiti yok
-- **termin-olasiligi** kurum kiti: Docker ve KURULUM.md var; Release kurulum kiti yok
-- **nabiz** İngilizce: TPM evrensel; Arıza Defteri ve Nabız Analiz ile birlikte (pilottan sonra)
-- **nabiz** kurum kiti: Docker ve kurum kipi var; KURULUM.md ve Release kiti yok
-- **zimmet** İngilizce: zimmet takibi evrensel (pilottan sonra, düşük efor)
-- **zimmet** kurum kiti: Docker ve kurum kipi var; KURULUM.md ve Release kiti yok
-- **kalkan** kurum kiti: Docker ve kurum kipi var; KURULUM.md ve Release kiti yok
-- **emanet** İngilizce: kişiye bağımlılık riski evrensel; Usta çağrı modeli Türkçe metinle eğitildi (orta efor)
-- **emanet** kurum kiti: Docker, kurum kipi ve KURULUM.md var; Release kurulum kiti yok
-- **ariza-defteri** İngilizce: Nabız ile birlikte
-- **ariza-defteri** kurum kiti: Docker var; kurum kipi, KURULUM.md ve Release kiti yok
-- **nabiz-analiz** İngilizce: rapor metinleri, Nabız ile birlikte
-- **nabiz-analiz** kurum kiti: Docker var; KURULUM.md ve Release kiti yok
-- **butce-sapmasi-rapor-otomasyonu** kurum kiti: Masaüstü: Python paketi ve Excel makrolu kitap için Release, kurum dağıtım notu ve KURULUM.md gerekir
 - **ingilizce-ogrenme-atolyesi** kurum kiti: Statik: dist zip + iç ağ rehberi gerekir

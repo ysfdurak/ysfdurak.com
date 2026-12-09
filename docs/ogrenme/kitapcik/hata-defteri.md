@@ -891,3 +891,33 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Barındırma değişikliğinde gizlilik sayfası da listeye girer.
 **Koruma:** `araclar/guvenlik/eski-kararlar.json`: "GitHub Pages üzerindedir" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.
 **Anahtar:** gizlilik, barındırma, GitHub Pages, Cloudflare
+
+### Kurulum kiti ayara bağlı sayaç betiğini "izleme kalıntısı" saydı
+**Nerede:** Kesit SQL, Python, Power BI statik kurulum kitleri (9 Aralık 2026)
+**Ne oldu:** Kit "Ölçüm/izleme kalıntısı: index.html, config.js" diyerek durdu; Release çıkmadı.
+**Kök neden:** Kalıntı denetimi GoatCounter/giscus adresini metnin her yerinde arıyordu. Kesit'te bu betikler yalnız `config.js`'te kod girilirse yükleniyor ve pakette ayar boş; yani kalıntı değil, kapalı bir seçenek.
+**Nasıl yakalandı:** İlk kit çalıştırması (GitHub Actions).
+**Düzeltme:** Doğrudan `<script src>` etiketi ve ortak ölçüm adresi paketi durdurur; ayara bağlı yükleyici `DIS-BAGLANTILAR.md`'ye "koşullu" diye yazılır (ysfdurak.com#247).
+**Kural:** Paket denetimi "adı geçiyor" ile "yükleniyor"u ayırır; yanlış alarm da hata kadar zarar verir (Release çıkmaz).
+**Koruma:** `araclar/kurulum/test_statik_paket.py` → `KosulluIzleme`: ayara bağlı betik paketi durdurmaz, doğrudan etiket çıkarılır.
+**Anahtar:** kurulum kiti, statik paket, GoatCounter, giscus, kalıntı
+
+### Arayüzsüz serviste duman testi ana sayfa bekledi
+**Nerede:** Nabız Analiz sunucu kurulum kiti (9 Aralık 2026)
+**Ne oldu:** Ağsız kapta duman testi `/` için 404 alıp durdu.
+**Kök neden:** Ortak iş akışı her sunucu projesinde `/healthz` ve `/` deniyordu; Nabız Analiz yalnız API.
+**Nasıl yakalandı:** İlk kit çalıştırması.
+**Düzeltme:** `sunucu-kurulum-kiti.yml`'ye `yollar` girdisi (varsayılan `/healthz /`); üreteç tablosunda Nabız Analiz için `yollar='/healthz'` (ysfdurak.com#247, nabiz-analiz#17).
+**Kural:** Ortak iş akışındaki varsayım her proje türüne uymuyorsa parametre olur, projeye özel kopya açılmaz.
+**Koruma:** `araclar/kurulum/sunucu_kit_uret.py` tablosundaki `yollar` alanı iş akışına yazılır; kit yeniden üretilince kaybolmaz.
+**Anahtar:** kurulum kiti, duman testi, healthz, API
+
+### Çeviri sözlüğündeki "iki büyük harfli kelime = kişi adı" kuralı birim adını sakladı
+**Nerede:** Emanet İngilizce sürümü (9 Aralık 2026)
+**Ne oldu:** "Depo Sistemleri" İngilizce ekranda Türkçe kaldı ama eksik listesine düşmedi.
+**Kök neden:** Kişi adlarını çevirmemek için `@dokunma` desenine `^Büyük küçük Büyük küçük$` konmuştu; iki kelimelik, ikisi de büyük harfle başlayan birim adı da desene uydu.
+**Nasıl yakalandı:** İngilizce risk ekranının görüntüsüne bakılırken.
+**Düzeltme:** Birim adı sözlüğe eklendi; Emanet'te tek kelimelik adlar kişi listesiyle sınırlandı.
+**Kural:** Dokunulmaz desen dar tutulur; geniş desen eksik çeviriyi gizler. Desen yazınca kaynakta desene uyan bütün metinler listelenip kişi adı olmayan var mı bakılır.
+**Koruma:** `araclar/ceviri/ceviri.test.mjs` (çevirmenin kuralları) ve her projede İngilizce tarayıcı testi; bu vaka ekran görüntüsünde bulundu, otomatik değil: kaynak metinden kişi adlarını ayırmak için kişi listesi projeye göre değişiyor.
+**Anahtar:** çeviri, İngilizce, dokunma, kişi adı, Emanet
