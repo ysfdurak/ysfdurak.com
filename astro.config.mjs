@@ -2,16 +2,20 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { PROJECTS } from './src/data/projects.ts';
+import { kesitHaritasi } from './scripts/kesit-haritasi.mjs';
 
 // Tek site haritası: Search Console'a yalnızca https://ysfdurak.com/sitemap-index.xml verilir.
 // - Sitenin kendi sayfaları (sitemap-0.xml)
 // - Alt alan adlarında çalışan uygulamaların giriş adresleri (projects.ts'teki url alanından otomatik)
 // - Kendi site haritası olan uygulamalar (aşağıdaki liste) dizine ek harita olarak bağlanır
-// Not: başka alan adındaki adresler (ör. ysfdurak.github.io) Google kuralı gereği buraya girmez.
+// - Kesit uygulamaları (ysfdurak.github.io): sitemap-kesit.xml, çapraz gönderim (iki site aynı Search Console
+//   hesabında doğrulanmış). github.io'nun kendi haritaları "Getirilemedi"de kaldığı için (Aralık 2026).
+//   Üretim: scripts/kesit-haritasi.mjs
 const KENDI_HARITASI = [
   'https://ingilizce-atolyesi.ysfdurak.com/sitemap.xml',
   'https://durus.ysfdurak.com/sitemap.xml',
   'https://sirdas.ysfdurak.com/sitemap.xml',
+  'https://ysfdurak.com/sitemap-kesit.xml',
 ];
 const uygulamaAdresleri = PROJECTS.map((p) => p.url)
   .filter((u) => u && /^https:\/\/[a-z0-9-]+\.ysfdurak\.com\//.test(u))
@@ -40,6 +44,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
   integrations: [
+    kesitHaritasi(),
     sitemap({
       i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR', en: 'en-US' } },
       filter: (page) => page !== 'https://ysfdurak.com/',
