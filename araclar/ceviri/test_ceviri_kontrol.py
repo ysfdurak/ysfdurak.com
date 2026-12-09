@@ -36,5 +36,11 @@ class Cikarma(unittest.TestCase):
         self.assertEqual(sorted(s), ['Canlı akış', 'Pano', 'Özet göstergeler'])
 
 
+    def test_python_fstring_ve_belge_dizesi(self):
+        py = 'def f(x):\n    """Belge dizesi atlanır burada."""\n    raise Hata(f"{x} kişi bulunamadı.")\n'
+        s = [x for x in c.metinler_py(py) if c.arayuz_metni(x, AYAR)]
+        self.assertEqual(s, ['{0} kişi bulunamadı.'])
+
+
 if __name__ == '__main__':
     unittest.main()

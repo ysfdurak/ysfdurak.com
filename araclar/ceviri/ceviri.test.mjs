@@ -56,6 +56,18 @@ test('çevrilemeyen Türkçe parça deseni geçersiz kılar ve eksik listesine d
   assert.ok(w.ceviriEksik().includes('Hız 2. adımda değil'));
   assert.equal(w.T('kaynak 3. adımda'), 'kaynak 3. adımda', 'Türkçe harfsiz kelime de çevrilmeden geçemez');
 });
+test('Türkçe sayı eki ve sözcük sözcük kısa metin', () => {
+  const w = yukle({ ...S, 'Çağrıların {0} {1} çözüyor': '{1} resolves {0} of the calls', Kas: 'Nov' });
+  assert.equal(w.T("Çağrıların %97'sini Elif Kaya çözüyor"), 'Elif Kaya resolves 97% of the calls');
+  assert.equal(w.T('11 Kas'), '11 Nov');
+});
+test('tırnak içi kullanıcı metni, İngilizce tarih, &amp; anahtarı', () => {
+  const w = yukle({ ...S, 'Vaka #{0}: “{1}” → {2}': 'Case #{0}: “{1}” → {2}', 'Ev &amp; Yaşam': 'Home &amp; Living' });
+  assert.equal(w.T('Vaka #5: “Yazıcı bozuk” → Kaydet'), 'Case #5: “Yazıcı bozuk” → Save');
+  assert.equal(w.T('Mon 1 Feb'), 'Mon 1 Feb');
+  assert.deepEqual(w.ceviriEksik(), []);
+  assert.equal(w.T('Ev & Yaşam'), 'Home & Living');
+});
 test('Türkçe kipte hiçbir şeye dokunmaz', () => {
   const g = { CEVIRI_EN: S, location: { search: '' } };
   g.localStorage = { setItem() {}, getItem() { return null; } };
