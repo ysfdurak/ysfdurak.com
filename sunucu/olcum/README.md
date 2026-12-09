@@ -65,7 +65,7 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 |---|---|
 | Google Analytics yok, kendi servisimiz | Üçüncü taraf çerez ve çerez onayı gerekmez, veri başka şirkete gitmez |
 | Çerez yok; tarayıcıda rastgele kimlik, sunucuda bir kez daha karıştırılır (HMAC) | Aynı kişinin geri dönüşü sayılır ama veritabanından kim olduğu çıkarılamaz |
-| Ölçüm kapalıyken (DNT, GPC, `?olcum=kapat`) tarayıcıya kimlik yazılmaz; kapatınca var olan kimlik silinir. Geri bildirim kimliksiz gider, her kayıt tek kullanımlık takma ad alır ve huniye girmez | Kapalı demek gerçekten kapalı: tarayıcıda izlenebilir bir iz kalmaz (denetim D09) |
+| Ölçüm kapalıyken (DNT, GPC, `?olcum=kapat`) tarayıcıya kimlik yazılmaz; kapatınca var olan kimlik ve o kimliğin geçmiş ziyaret kayıtları silinir (`/v1/unut`). Geri bildirim kimliksiz gider, her kayıt tek kullanımlık takma ad alır ve huniye girmez | Kapalı demek gerçekten kapalı: tarayıcıda izlenebilir bir iz kalmaz (denetim D09) |
 | IP adresi saklanmaz | Yalnızca hız sınırları için bellekte sayılır (olay: 1 dk, geri bildirim: 10 dk, hatalı giriş: 15 dk) |
 | İçerik yok | "Öneri gönderdi" yazılır, önerinin metni yazılmaz. Duruş ve Zaman Etüdü'nde video hiçbir zaman gönderilmez |
 | Tarayıcı hatasının iletisi | Kişiye bağlanmadan, içindeki kullanıcı metni silinerek saklanır; amaç hatayı kullanıcı yazmadan görmek |
@@ -75,9 +75,9 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 | 180 gün sonra silinir (`SAKLAMA_GUN`) | Veri süresiz tutulmaz |
 | Yalnızca vitrin demolarında açık | Şirket kurulumlarında servis hiç yüklenmez, çalışan takibi yapılmaz |
 
-**Kendi denemelerin sayılmasın:** [ysfdurak.com/tr/gizlilik](https://ysfdurak.com/tr/gizlilik/) sayfasındaki **Ölçümü kapat** düğmesine bas ya da herhangi bir ysfdurak.com adresinin sonuna `?olcum=kapat` ekleyip bir kez aç. Ayar üst alan adı çerezine yazılır, bütün ysfdurak.com projelerinde geçerlidir; `?olcum=ac` geri açar. Her tarayıcı ve cihaz için ayrı yapılır. Kıvılcım (ysfdurak.github.io) ayrı alan adında olduğu için orada ayrıca `?olcum=kapat` gerekir.
+**Kendi denemelerin sayılmasın:** [ysfdurak.com/tr/gizlilik](https://ysfdurak.com/tr/gizlilik/) sayfasındaki **Ölçümü kapat** düğmesine bas ya da herhangi bir ysfdurak.com adresinin sonuna `?olcum=kapat` ekleyip bir kez aç. Ayar üst alan adı çerezine yazılır, bütün ysfdurak.com projelerinde geçerlidir; `?olcum=ac` geri açar. Her tarayıcı ve cihaz için ayrı yapılır. Kapatınca o tarayıcının **geçmiş ziyaret kayıtları da silinir** (`/v1/unut`): kimlik her alan adında ayrı durduğu için silme, o alan adına kapalıyken ilk girişte yapılır. Geri bildirimler silinmez. Kıvılcım (ysfdurak.github.io) ayrı alan adında olduğu için orada ayrıca `?olcum=kapat` gerekir.
 
-**Kalıcılık (olcum.js 7, 9 Aralık 2026):** 30 Kasım'dan önce yapılan `?olcum=kapat` yalnız o alt alanın localStorage'ında kalıyordu; betik eski bayrağı görünce ortak çereze taşır. Chrome çerez ömrünü 400 günle sınırladığı için kapalı tarayıcıda çerez her ziyarette tazelenir. `olcum.durum()` bu tarayıcıdaki durumu verir (`acik`, `kapali`, `dnt`, `otomatik`). Koruma: `test/tarayici_kapatma_test.py` (site kontrolü iş akışı).
+**Kalıcılık (olcum.js 8, 9 Aralık 2026):** 30 Kasım'dan önce yapılan `?olcum=kapat` yalnız o alt alanın localStorage'ında kalıyordu; betik eski bayrağı görünce ortak çereze taşır. Chrome çerez ömrünü 400 günle sınırladığı için kapalı tarayıcıda çerez her ziyarette tazelenir. `olcum.durum()` bu tarayıcıdaki durumu verir (`acik`, `kapali`, `dnt`, `otomatik`). Koruma: `test/tarayici_kapatma_test.py` (site kontrolü iş akışı).
 
 ## Yeni bir projeyi bağlamak
 

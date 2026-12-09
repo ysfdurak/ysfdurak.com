@@ -1,4 +1,4 @@
-"""Ölçümü kapatan tarayıcı hiçbir ysfdurak.com projesinde sayılmaz (olcum.js 7, 9 Aralık 2026).
+"""Ölçümü kapatan tarayıcı hiçbir ysfdurak.com projesinde sayılmaz (olcum.js 8, 9 Aralık 2026).
 
 Bulunan hata: 30 Kasım 2026'dan önce ?olcum=kapat yalnız o alt alan adının localStorage'ına yazılıyordu. Ortak çerez
 olmadığı için site sahibinin ziyaretleri diğer projelerde sayılmaya devam etti. Ayrıca Chrome çerez ömrünü 400 günle

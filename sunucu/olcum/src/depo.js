@@ -190,6 +190,18 @@ export async function olaylariYaz(db, tuz, paket, { yeniHata = () => {} } = {}) 
   return yazilan;
 }
 
+/**
+ * Ölçümü kapatan tarayıcının geçmiş ziyaret kayıtlarını siler (sahibin kendi denemeleri istatistiği bozmasın).
+ * Kimlik yalnız o tarayıcıda durduğu için yalnız kendi kayıtlarını silebilir. Geri bildirimler silinmez (bilinçli gönderim).
+ */
+export async function unut(db, tuz, z) {
+  const ziyaretci = takmaAd(tuz, z);
+  const a = await db.query('DELETE FROM olay WHERE ziyaretci = $1', [ziyaretci]);
+  await db.query('CREATE TABLE IF NOT EXISTS olay_bot (LIKE olay)');
+  const b = await db.query('DELETE FROM olay_bot WHERE ziyaretci = $1', [ziyaretci]);
+  return (a.affectedRows ?? a.rowCount ?? 0) + (b.affectedRows ?? b.rowCount ?? 0);
+}
+
 export function geriBildirimDogrula(g) {
   const metin = String(g.m ?? '').trim();
   const puan = g.r === undefined || g.r === null || g.r === '' ? null : Number(g.r);
