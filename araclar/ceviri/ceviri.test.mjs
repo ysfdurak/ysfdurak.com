@@ -76,3 +76,30 @@ test('Türkçe kipte hiçbir şeye dokunmaz', () => {
   assert.equal(g.DIL, 'tr');
   assert.equal(g.T('Kaydet'), 'Kaydet');
 });
+
+// Basit öğe taklidi: tagName, nitelikler, ebeveyn
+function oge(tagName, nitelikler = {}, ebeveyn = null) {
+  const n = { ...nitelikler };
+  return { nodeType: 1, tagName, parentNode: ebeveyn, isContentEditable: false, type: n.type || '',
+    getAttribute: (k) => (k in n ? n[k] : null), setAttribute: (k, v) => { n[k] = v; }, nit: n };
+}
+test('metin kutusu: içerik atlanır, kendi placeholder ve aria-label metni çevrilir (Diyalog, Aralık 2026)', () => {
+  const w = yukle({ 'Sorunu yaz…': 'Type your question…', 'Soru': 'Question' });
+  const govde = oge('BODY');
+  const kutu = oge('TEXTAREA', { placeholder: 'Sorunu yaz…', 'aria-label': 'Soru' }, govde);
+  w.__ceviriDom.oge(kutu);
+  assert.equal(kutu.nit.placeholder, 'Type your question…');
+  assert.equal(kutu.nit['aria-label'], 'Question');
+  assert.equal(w.__ceviriDom.atla(kutu), true, 'kutunun içeriği (kullanıcı metni) yine atlanır');
+  const kapali = oge('TEXTAREA', { placeholder: 'Sorunu yaz…' }, oge('DIV', { translate: 'no' }, govde));
+  w.__ceviriDom.oge(kapali);
+  assert.equal(kapali.nit.placeholder, 'Sorunu yaz…', 'translate="no" ata öğede hâlâ geçerli');
+});
+test('noscript içi çevrilmez ve eksik listesine düşmez (betik açıkken ham HTML metnidir)', () => {
+  const w = yukle({});
+  const ns = oge('NOSCRIPT', {}, oge('BODY'));
+  const metin = { nodeType: 3, parentNode: ns, nodeValue: '<p class="x">JavaScript açık olmalı.</p>' };
+  w.__ceviriDom.metinDugumu(metin);
+  assert.equal(metin.nodeValue, '<p class="x">JavaScript açık olmalı.</p>');
+  assert.deepEqual(w.ceviriEksik(), []);
+});

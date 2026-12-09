@@ -932,6 +932,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/test/yedek-sqlite.test.sh`: eski imaj (araç yok) ve demo kipi vakaları uyarı/atlandı verir, hata kodu yalnız gerçek hatada.
 **Anahtar:** yedek, SQLite, eski imaj, yedek.mjs, Destek demo, VPS
 
+### Çevirmen metin kutusunun ipucunu ve noscript içeriğini yanlış ele aldı
+**Nerede:** Diyalog Atölyesi İngilizce sürümü, ortak çevirmen `araclar/ceviri/ceviri.js` (9 Aralık 2026)
+**Ne oldu:** İngilizce oturum ekranında soru kutusunun ipucu ("Sorunu yaz…") Türkçe kaldı ve eksik listesine de düşmedi. Ayrıca `ceviriEksik()` her sayfada `<noscript>` içindeki Türkçe cümleyi ham HTML olarak bildirdi.
+**Kök neden:** Kullanıcı metnine dokunmamak için `atla()` TEXTAREA'yı bütünüyle atlıyordu; öğenin kendi nitelikleri (placeholder, aria-label) de bu yüzden çevrilmedi. Betik açıkken `<noscript>` içeriği öğe değil düz metin olarak ayrıştırılır; çevirmen onu çevrilecek metin sandı.
+**Nasıl yakalandı:** İngilizce tarayıcı testinin ekran görüntüsüne bakılırken (ipucu) ve testin `ceviriEksik()` denetimiyle (noscript).
+**Düzeltme:** `atla(e, nitelik)`: metin kutusunun içeriği atlanır, kendi nitelikleri çevrilir; NOSCRIPT atlananlara eklendi.
+**Kural:** "Kullanıcının yazdığı metin" ile "kutunun arayüz metni" (ipucu, etiket) ayrı şeylerdir; atlama kuralı öğenin içeriğine uygulanır, kendi niteliklerine değil.
+**Koruma:** `araclar/ceviri/ceviri.test.mjs`: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate="no" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.
+**Anahtar:** çeviri, İngilizce, textarea, placeholder, noscript, Diyalog
+
+### Senaryo doğrulaması geçersiz sektörde tanımsız değişkenle çöktü
+**Nerede:** Diyalog Atölyesi `src/cekirdek/senaryolar.js` → `senaryoDogrula` (9 Aralık 2026, İngilizce sürüm çalışması sırasında)
+**Ne oldu:** Boş ya da metin olmayan `sektor` alanlı bir senaryo, anlaşılır doğrulama mesajı yerine `ReferenceError: hatalar is not defined` ile sunucuyu başlatmadı.
+**Kök neden:** Sektör denetimi sonradan eklenirken hata listesinin adı `h` yerine başka bir dosyadaki adla (`hatalar`) yazıldı; hiçbir senaryoda geçersiz sektör olmadığı için yol hiç çalışmadı.
+**Nasıl yakalandı:** İngilizce özet için senaryo yükleyicisi okunurken.
+**Düzeltme:** `h.push('"sektor" boş olmayan bir metin olmalı.')`.
+**Kural:** Doğrulamaya eklenen her yeni kural, onu tetikleyen bozuk örnekle birlikte test edilir; yalnız geçerli veriyle çalışan doğrulama yolu denenmemiş sayılır.
+**Koruma:** `tests/cekirdek.test.js` → "senaryo doğrulama: geçersiz sektör hata mesajı verir (çökmez)".
+**Anahtar:** doğrulama, senaryo, sektör, ReferenceError, Diyalog
+
 ### Kesit site haritaları Search Console'da haftalarca "Getirilemedi" kaldı
 **Nerede:** ysfdurak.github.io (Kesit SQL, Python, Power BI, İstatistik, Excel) · Search Console (26 Kasım - 9 Aralık 2026)
 **Ne oldu:** Altı site haritası gönderildiğinden beri "Getirilemedi, 0 sayfa" gösterdi; 740'tan fazla ders sayfası Google'a haritadan ulaşmadı, mülkte yalnız 1-2 sayfa dizinde göründü. 9 Aralık'ta yeniden gönderim de aynı sonucu verdi.
