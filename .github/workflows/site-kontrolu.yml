@@ -68,6 +68,7 @@ jobs:
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
           python3 sunucu/olcum/test/tarayici_otomatik_test.py
+          python3 sunucu/olcum/test/tarayici_unut_test.py
       - name: Görsel fark testi (yerel sayfalarla)
         run: python3 araclar/gorsel/test_gorsel.py
       - name: Geri yükleme provası (gerçek PostgreSQL)

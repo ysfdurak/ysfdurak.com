@@ -65,7 +65,7 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 |---|---|
 | Google Analytics yok, kendi servisimiz | Üçüncü taraf çerez ve çerez onayı gerekmez, veri başka şirkete gitmez |
 | Çerez yok; tarayıcıda rastgele kimlik, sunucuda bir kez daha karıştırılır (HMAC) | Aynı kişinin geri dönüşü sayılır ama veritabanından kim olduğu çıkarılamaz |
-| Ölçüm kapalıyken (DNT, GPC, `?olcum=kapat`) tarayıcıya kimlik yazılmaz; kapatınca var olan kimlik silinir. Geri bildirim kimliksiz gider, her kayıt tek kullanımlık takma ad alır ve huniye girmez | Kapalı demek gerçekten kapalı: tarayıcıda izlenebilir bir iz kalmaz (denetim D09) |
+| Ölçüm kapalıyken (DNT, GPC, `?olcum=kapat`) tarayıcıya kimlik yazılmaz; kapatınca var olan kimlik ve o kimliğin geçmiş ziyaret kayıtları silinir (`/v1/unut`). Geri bildirim kimliksiz gider, her kayıt tek kullanımlık takma ad alır ve huniye girmez | Kapalı demek gerçekten kapalı: tarayıcıda izlenebilir bir iz kalmaz (denetim D09) |
 | IP adresi saklanmaz | Yalnızca hız sınırları için bellekte sayılır (olay: 1 dk, geri bildirim: 10 dk, hatalı giriş: 15 dk) |
 | İçerik yok | "Öneri gönderdi" yazılır, önerinin metni yazılmaz. Duruş ve Zaman Etüdü'nde video hiçbir zaman gönderilmez |
 | Tarayıcı hatasının iletisi | Kişiye bağlanmadan, içindeki kullanıcı metni silinerek saklanır; amaç hatayı kullanıcı yazmadan görmek |
@@ -75,7 +75,7 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 | 180 gün sonra silinir (`SAKLAMA_GUN`) | Veri süresiz tutulmaz |
 | Yalnızca vitrin demolarında açık | Şirket kurulumlarında servis hiç yüklenmez, çalışan takibi yapılmaz |
 
-**Kendi denemelerin sayılmasın:** uygulama adresinin sonuna `?olcum=kapat` ekleyip bir kez aç. O tarayıcıda ölçüm kapanır; `?olcum=ac` geri açar.
+**Kendi denemelerin sayılmasın:** uygulama adresinin sonuna `?olcum=kapat` ekleyip bir kez aç. O tarayıcıda ölçüm kapanır; `?olcum=ac` geri açar. Ayar her tarayıcı ve cihazda ayrı yapılır (telefon, Chrome, Edge); ysfdurak.com alt alan adlarında tek sefer yeter, ysfdurak.github.io (Kıvılcım) ayrıca kapatılır. Kapatınca o tarayıcının **geçmiş ziyaret kayıtları da silinir** (`/v1/unut`): kimlik her alan adında ayrı durduğu için silme, o alan adına kapalıyken ilk girişte yapılır. Geri bildirimler silinmez.
 
 ## Yeni bir projeyi bağlamak
 

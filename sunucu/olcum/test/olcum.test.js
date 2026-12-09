@@ -405,3 +405,19 @@ test('cihaz ayrımı: mobil tarayıcı, masaüstü tarayıcı ve kurulu uygulama
   const ana = await (await yonetim('/yonetim?gun=30')).text();
   assert.match(ana, /%50 · %25 · 1 kurulu/);
 });
+
+test('ölçümü kapatan tarayıcının geçmiş ziyaretleri silinir (/v1/unut), başkasınınki kalır', async () => {
+  const K = 'https://emanet.ysfdurak.com';
+  const BEN = 'ziyaretci-ben-0009', O = 'ziyaretci-oteki-0010';
+  for (const z of [BEN, O]) {
+    assert.equal((await gonder('/v1/olay', { p: 'emanet', z, o: 'oturum-' + z, e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'risk' }] }, K)).status, 200);
+  }
+  const say = async () => (await db.query("SELECT count(*)::int AS n FROM olay WHERE proje = 'emanet'")).rows[0].n;
+  assert.equal(await say(), 4);
+  const r = await gonder('/v1/unut', { p: 'emanet', z: BEN }, K);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).silinen, 2);
+  assert.equal(await say(), 2, 'yalnız kapatan tarayıcının kayıtları gider');
+  assert.equal((await gonder('/v1/unut', { p: 'emanet', z: 'x' }, K)).status, 400, 'geçersiz kimlik');
+  assert.equal((await gonder('/v1/unut', { p: 'emanet', z: O }, 'https://kotu.com')).status, 403, 'izinsiz köken');
+});

@@ -971,3 +971,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Site haritası gönderildikten birkaç gün sonra Site Haritaları sayfasında "Başarılı" ve keşfedilen sayfa sayısı kontrol edilir; "Getirilemedi" bir haftayı geçerse yeniden göndermekle yetinilmez, okunan bir mülk üzerinden çapraz gönderim yapılır.
 **Koruma:** `scripts/kesit-haritasi.test.mjs` (site kontrolü iş akışında): derlemede `sitemap-kesit.xml` en az 100 adresle üretilir ve dizine bağlıdır. Search Console'daki okuma durumu otomatik denetlenemiyor (bu oturumdan API erişimi yok); 2-3 gün sonra elle bakılır.
 **Anahtar:** Search Console, site haritası, Getirilemedi, github.io, Kesit, çapraz gönderim, SEO
+
+### Ölçümü kapattıktan sonra da sahibin ziyaretleri istatistikte kaldı
+**Nerede:** Ortak ölçüm servisi · `sunucu/olcum/public/olcum.js` (9 Aralık 2026)
+**Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı hâlde Emanet'e ve siteye kendi girişleri panelde ziyaret olarak görünüyordu.
+**Kök neden:** Kapatma yalnız ileriye dönüktü: kapatmadan önce yazılmış kayıtlar kalıyordu. Kapatma ayarı her tarayıcıda ayrı tutuluyor (telefon, Chrome, Claude uygulamasından açılan bağlantı); kapatılmamış bir tarayıcıdan giriş sayılıyordu. Kimlik her alt alan adında ayrı olduğu için bir yerde kapatmak öbür alan adındaki eski kayıtları silmiyordu.
+**Nasıl yakalandı:** Kullanıcı panelde kendi ziyaretlerini gördü.
+**Düzeltme:** `/v1/unut`: ölçüm kapalıyken tarayıcıda eski kimlik varsa olcum.js onu sunucuya gönderir; sunucu o kimliğin geçmiş ziyaret olaylarını siler (geri bildirimler kalır), onay gelince tarayıcıdaki kimlik silinir. Her alan adında, kapalıyken ilk girişte çalışır. Gizlilik sayfası ve README güncellendi.
+**Kural:** Kapatma/vazgeçme düğmesi geçmişi de kapsamalı; "bundan sonra sayılmaz" yetmez. Ayar tarayıcıya bağlıysa her cihazda ayrı yapılacağı kullanıcıya açıkça söylenir.
+**Koruma:** `sunucu/olcum/test/olcum.test.js` (unut yalnız o kimliğin kayıtlarını siler, izinsiz köken reddedilir) ve `sunucu/olcum/test/tarayici_unut_test.py` (gerçek Chromium: başka alt alan adında kapatılmış tarayıcı olay göndermez, /v1/unut gönderir, kimliği siler); site kontrolü iş akışında.
+**Anahtar:** ölçüm, olcum=kapat, kendi ziyaretim, unut, geçmiş kayıt, çerez, alt alan adı
