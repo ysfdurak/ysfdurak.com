@@ -51,6 +51,15 @@ class Cikarma(unittest.TestCase):
         bulunan = [x for x in metinler(js) if 'kart' in x]
         self.assertEqual([c.numarasiz(x) for x in bulunan], ['{0} kart yazma saati'])
 
+    def test_turkce_harfsiz_noktalamali_metin(self):
+        # Türkçe harfi olmayan ama noktalamayla ayrılmış arayüz metni de yakalanır
+        js = "a('Aktif / pasif'); b('Kontrol (dk/palet)'); c('Kaydediliyor…'); d('Amaç:'); e('izinde / yok')"
+        self.assertEqual(sorted(metinler(js)), ['Aktif / pasif', 'Amaç:', 'Kaydediliyor…', 'Kontrol (dk/palet)', 'izinde / yok'])
+
+    def test_mime_cerez_ve_kisaltma_metin_degil(self):
+        js = "h('text/html; charset=utf-8'); c('; Secure'); u('Intune / SCCM')"
+        self.assertEqual(metinler(js), [])
+
     def test_sql_karsilastirmasi_etiket_sayilmaz(self):
         js = "db.prepare(`SELECT COUNT(*) AS n FROM g WHERE a = ? AND alis < ? AND iade > ?\n ORDER BY g.tarih DESC`)"
         self.assertEqual(metinler(js), [])
