@@ -246,10 +246,13 @@
   });
 
   var NITELIK = ['placeholder', 'title', 'aria-label', 'alt', 'data-ipucu'];
-  function atla(e) {
+  // nitelik: öğenin kendi nitelikleri soruluyor (placeholder, aria-label). Metin kutusunun İÇERİĞİ kullanıcınındır ve
+  // atlanır, ama kendi ipucu metni arayüzdür ve çevrilir. NOSCRIPT içi betik açıkken ham HTML metnidir; atlanır.
+  function atla(e, nitelik) {
     for (var x = e; x && x.nodeType === 1; x = x.parentNode) {
       var t = x.tagName;
-      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA' || t === 'CODE' || t === 'PRE') return true;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'CODE' || t === 'PRE' || t === 'NOSCRIPT') return true;
+      if (t === 'TEXTAREA' && !(nitelik && x === e)) return true;
       if (x.getAttribute('translate') === 'no' || x.isContentEditable) return true;
     }
     return false;
@@ -261,7 +264,7 @@
     }
   }
   function oge(e) {
-    if (atla(e)) return;
+    if (atla(e, true)) return;
     NITELIK.forEach(function (n) {
       var v = e.getAttribute(n);
       if (v) { var y = T(v); if (y !== v) e.setAttribute(n, y); }
@@ -294,6 +297,7 @@
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: NITELIK,
     });
   }
+  window.__ceviriDom = { atla: atla, oge: oge, metinDugumu: metinDugumu }; // yalnız testler için (ceviri.test.mjs)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla);
   else basla();
   // Gövde ayrıştırılırken eklenen içerik de DOMContentLoaded'dan önce çevrilsin diye gözlemci erken başlar

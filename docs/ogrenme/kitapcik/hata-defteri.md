@@ -931,3 +931,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Sunucu betiği, kaptaki uygulamanın sürümüne bağlı bir araç çağırıyorsa aracın olmadığı (eski imaj) durumu ayrı ele alınır; kurulum sırası (önce uygulama, sonra betik) belgede yazılır.
 **Koruma:** `sunucu/test/yedek-sqlite.test.sh`: eski imaj (araç yok) ve demo kipi vakaları uyarı/atlandı verir, hata kodu yalnız gerçek hatada.
 **Anahtar:** yedek, SQLite, eski imaj, yedek.mjs, Destek demo, VPS
+
+### Çevirmen metin kutusunun ipucunu ve noscript içeriğini yanlış ele aldı
+**Nerede:** Diyalog Atölyesi İngilizce sürümü, ortak çevirmen `araclar/ceviri/ceviri.js` (9 Aralık 2026)
+**Ne oldu:** İngilizce oturum ekranında soru kutusunun ipucu ("Sorunu yaz…") Türkçe kaldı ve eksik listesine de düşmedi. Ayrıca `ceviriEksik()` her sayfada `<noscript>` içindeki Türkçe cümleyi ham HTML olarak bildirdi.
+**Kök neden:** Kullanıcı metnine dokunmamak için `atla()` TEXTAREA'yı bütünüyle atlıyordu; öğenin kendi nitelikleri (placeholder, aria-label) de bu yüzden çevrilmedi. Betik açıkken `<noscript>` içeriği öğe değil düz metin olarak ayrıştırılır; çevirmen onu çevrilecek metin sandı.
+**Nasıl yakalandı:** İngilizce tarayıcı testinin ekran görüntüsüne bakılırken (ipucu) ve testin `ceviriEksik()` denetimiyle (noscript).
+**Düzeltme:** `atla(e, nitelik)`: metin kutusunun içeriği atlanır, kendi nitelikleri çevrilir; NOSCRIPT atlananlara eklendi.
+**Kural:** "Kullanıcının yazdığı metin" ile "kutunun arayüz metni" (ipucu, etiket) ayrı şeylerdir; atlama kuralı öğenin içeriğine uygulanır, kendi niteliklerine değil.
+**Koruma:** `araclar/ceviri/ceviri.test.mjs`: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate="no" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.
+**Anahtar:** çeviri, İngilizce, textarea, placeholder, noscript, Diyalog
