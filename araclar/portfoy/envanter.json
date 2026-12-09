@@ -391,8 +391,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "sorgu-haritasi": {
@@ -409,8 +408,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Release ve KURULUM.md var; sitede \"Kurumunuzda kurun\" alanı yok"
+        "durum": "hazir"
       }
     },
     "sentetik-veri-atolyesi": {
@@ -427,8 +425,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "tesvik-laboratuvari": {
@@ -445,8 +442,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "measure-sieve": {
@@ -463,8 +459,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "sirdas": {
@@ -483,8 +478,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "durus-ergonomi": {
@@ -503,8 +497,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Kurulum ve taşınabilir exe var; kurum dağıtım notu ve KURULUM.md yok"
+        "durum": "hazir"
       }
     },
     "video-zaman-etudu": {
@@ -522,8 +515,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Windows zip var; kurum dağıtım notu ve KURULUM.md yok"
+        "durum": "hazir"
       }
     },
     "butce-sapmasi-rapor-otomasyonu": {
@@ -560,8 +552,7 @@
         "degerlendirme": "Kullanıcı kararı (9 Aralık 2026): İngilizce sürüm yapılmayacak"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       },
       "site_karti": {
         "durum": "yok",
@@ -588,8 +579,7 @@
         "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "kesit-python": {
@@ -613,8 +603,7 @@
         "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "kesit-powerbi": {
@@ -637,8 +626,7 @@
         "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "kesit-istatistik": {
@@ -656,8 +644,7 @@
         "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "kesit-excel": {
@@ -676,8 +663,7 @@
         "degerlendirme": "Karar: hedef kitle Türkçe konuşanlar"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: Release'e dist zip + \"iç ağdaki web sunucusuna kopyalayın\" rehberi gerekir"
+        "durum": "hazir"
       }
     },
     "ingilizce-ogrenme-atolyesi": {
@@ -719,8 +705,7 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Windows paketi var; kurum dağıtım notu (sessiz kurulum, Intune) ve KURULUM.md yok"
+        "durum": "hazir"
       }
     },
     "unite-atolyesi": {

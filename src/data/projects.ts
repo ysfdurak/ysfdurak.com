@@ -163,6 +163,14 @@ export const PROJECTS: Project[] = [
   // ── Operasyon ve depo ────────────────────────────────────────────
   {
     slug: 'video-zaman-etudu',
+    kurulum: {
+      rehber: GH + 'video-zaman-etudu/blob/main/KURULUM.md',
+      paketler: GH + 'video-zaman-etudu/releases',
+      yollar: {
+        tr: ['Windows: sessiz kurulum, Intune / SCCM / GPO ile dağıtım', 'Veri bilgisayarda kalır', 'Paket SHA256 ile doğrulanır'],
+        en: ['Windows: silent install, deploy with Intune / SCCM / GPO', 'Data stays on the PC', 'Package verified with SHA256'],
+      },
+    },
     caseStudy: {
       tr: { role: "Şirkette kullanmak için başladım: kronometreyle yapılan etütte kaçan anı tekrar izleyememek ve sonuçları elle Excel’e geçirmek asıl sorundu. Windows ve tarayıcı olmak üzere iki sürüm, videonun bilgisayardan hiç çıkmaması ve ticari olmaması benim kararlarım; kod yapay zekâ (Claude) ile yazıldı. Kullanırken yetersiz bulduğum yerleri kullanıcı gözüyle inceletip bulguları sırayla düzelttirdim." },
       en: { role: "I started it for use at my company: in stopwatch studies a missed moment cannot be replayed and results are copied into Excel by hand. The two versions (Windows and browser), keeping the video on the computer and keeping it non-commercial are my decisions; the code was written with AI (Claude). Where I found it lacking in use, I had it reviewed from a user’s point of view and the findings fixed one by one." },
@@ -272,6 +280,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'durus-ergonomi-analizi',
+    kurulum: {
+      rehber: GH + 'durus-ergonomi/blob/main/KURULUM.md',
+      paketler: GH + 'durus-ergonomi/releases',
+      yollar: {
+        tr: ['Windows: sessiz kurulum, Intune / SCCM / GPO ile dağıtım', 'Veri bilgisayarda kalır', 'Paket SHA256 ile doğrulanır'],
+        en: ['Windows: silent install, deploy with Intune / SCCM / GPO', 'Data stays on the PC', 'Package verified with SHA256'],
+      },
+    },
     caseStudy: {
       tr: { role: "Bir iş istasyonunu videodan değerlendirecek tek bir yer istedim: bütün yaygın yöntemler, Excel formları ve hangi yöntemin seçileceğine rehberlik. Kapsam, web ve masaüstü sürümleri, Türkçe ve İngilizce arayüz, MCP gerekmediği ve senaryo özelliklerinin uygulamanın içinde olması benim kararlarım; kod yapay zekâ (Claude) ile yazıldı. İlk sürüm “Duruş” adıyla bir claude.ai sayfası olarak başladı." },
       en: { role: "I wanted one place to assess a workstation from video: all the common methods, Excel forms and guidance on which method to choose. The scope, the web and desktop versions, the English and Turkish interface, the decision that no MCP was needed and that scenarios belong inside the app are mine; the code was written with AI (Claude). The first version started as a claude.ai page called “Duruş”." },
@@ -827,6 +843,14 @@ export const PROJECTS: Project[] = [
 
   {
     slug: 'tesvik-laboratuvari',
+    kurulum: {
+      rehber: GH + 'tesvik-laboratuvari/blob/main/KURULUM.md',
+      paketler: GH + 'tesvik-laboratuvari/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     name: 'Teşvik Laboratuvarı',
     nameEn: 'Incentive Lab',
     category: 'ekip',
@@ -1023,6 +1047,14 @@ export const PROJECTS: Project[] = [
   // ── Veri ve raporlama ────────────────────────────────────────────
   {
     slug: 'sirdas-veri-maskeleme',
+    kurulum: {
+      rehber: GH + 'sirdas/blob/main/KURULUM.md',
+      paketler: GH + 'sirdas/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     name: 'Sırdaş – Veri Maskeleme',
     nameEn: 'Sırdaş – Data Masking',
     category: 'veri',
@@ -1132,6 +1164,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'kiyas',
+    kurulum: {
+      rehber: GH + 'kiyas/blob/main/KURULUM.md',
+      paketler: GH + 'kiyas/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     name: 'Kıyas',
     category: 'veri',
     hosting: 'static',
@@ -1225,6 +1265,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'sorgu-haritasi',
+    kurulum: {
+      rehber: GH + 'sorgu-haritasi/blob/main/docs/KURULUM.md',
+      paketler: GH + 'sorgu-haritasi/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     name: 'Sorgu Haritası',
     nameEn: 'Query Map',
     category: 'veri',
@@ -1340,6 +1388,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'sentetik-veri-atolyesi',
+    kurulum: {
+      rehber: GH + 'sentetik-veri-atolyesi/blob/main/KURULUM.md',
+      paketler: GH + 'sentetik-veri-atolyesi/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     name: 'Sentetik Veri Atölyesi',
     nameEn: 'Synthetic Data Workshop',
     category: 'veri',
@@ -1433,6 +1489,14 @@ export const PROJECTS: Project[] = [
   // ── Öğrenme ──────────────────────────────────────────────────────
   {
     slug: 'shiftflow',
+    kurulum: {
+      rehber: GH + 'ShiftFlow/blob/main/KURULUM.md',
+      paketler: GH + 'ShiftFlow/releases',
+      yollar: {
+        tr: ['Windows: sessiz kurulum, Intune / SCCM / GPO ile dağıtım', 'Veri bilgisayarda kalır', 'Paket SHA256 ile doğrulanır'],
+        en: ['Windows: silent install, deploy with Intune / SCCM / GPO', 'Data stays on the PC', 'Package verified with SHA256'],
+      },
+    },
     name: 'ShiftFlow Data Studio',
     nameEn: 'ShiftFlow Data Studio – Excel Report Workflows',
     category: 'veri',
@@ -1576,6 +1640,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'measure-sieve',
+    kurulum: {
+      rehber: GH + 'measure-sieve/blob/main/KURULUM.md',
+      paketler: GH + 'measure-sieve/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     name: 'Measure Sieve',
     category: 'veri',
     hosting: 'static',
@@ -1679,6 +1751,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'kesit',
+    kurulum: {
+      rehber: GH + 'kesit-sql/blob/main/KURULUM.md',
+      paketler: GH + 'kesit-sql/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; dış adresler listelenir', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; external addresses are listed', 'Package verified with SHA256'],
+      },
+    },
     caseStudy: {
       tr: { role: "SQL, Power BI ve Python uygulamalarını önce kendi çalışmam için yaptım, sonra kapsamı genişletip Kesit paketi olarak yayımladım; istatistik ve Excel uygulamaları sonradan eklendi. Hangi konuların, ortak veri setlerinin ve rol yollarının olacağına ben karar verdim; ders içeriği ve kod yapay zekâ (Claude) ile yazıldı." },
       en: { role: "I first built the SQL, Power BI and Python apps for my own study, then widened the scope and published them as the Kesit suite; the statistics and Excel apps came later. I decided the topics, the shared datasets and the role paths; the lesson content and the code were written with AI (Claude)." },
