@@ -682,8 +682,8 @@
         "degerlendirme": "Türkçe konuşana İngilizce öğretir"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Statik: dist zip + iç ağ rehberi gerekir"
+        "durum": "hazir",
+        "not": "Statik kurum paketi (2026-12-08, #30): kurulum/paketle.sh + IIS web.config / nginx.conf, rehber docs/KURUMA_HAZIR.md, Release kurum-YYYY-AA-GG (kurum-paketi.yml); Docker, veritabanı ve hesap gerekmez"
       }
     },
     "ShiftFlow": {

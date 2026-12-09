@@ -25,8 +25,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gizli=""
-          # yalnız sunucu kurulum kiti olan projeler (kitin üreticisindeki tablo, tek kaynak)
-          for p in $(python3 -c "import sys;sys.path.insert(0,'araclar/kurulum');import sunucu_kit_uret as s;print(' '.join(s.PROJELER))"); do
+          # sunucu kurulum kiti olan projeler (kitin üreticisindeki tablo, tek kaynak) + Docker yolu (Yol B) olan
+          # Worker projeleri: İvme ve Aday Atölyesi kendi kitleriyle imaj yayımlar, sunucu kiti tablosunda yoklar.
+          for p in $(python3 -c "import sys;sys.path.insert(0,'araclar/kurulum');import sunucu_kit_uret as s;print(' '.join(s.PROJELER))") ivme-oneri-kaizen aday_atolyesi; do
             gh release view --repo ysfdurak/$p --json assets --jq '.assets[].name' 2>/dev/null | grep -q docker-imaji || { echo "$p: henüz yayın yok"; continue; }
             t=$(curl -s "https://ghcr.io/token?scope=repository:ysfdurak/$p:pull" | python3 -c "import json,sys;print(json.load(sys.stdin).get('token',''))")
             k=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $t" \
