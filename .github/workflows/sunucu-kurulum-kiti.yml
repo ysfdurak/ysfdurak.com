@@ -1,0 +1,131 @@
+# Sunucuda (Docker) çalışan projeler için ortak kurum kurulum kiti (Aralık 2026). Proje deposunda çağrılır:
+#
+#   # .github/workflows/kurulum-kiti.yml
+#   on: { workflow_dispatch: {} }
+#   permissions: { contents: write, packages: write }
+#   jobs:
+#     kit:
+#       uses: ysfdurak/ysfdurak.com/.github/workflows/sunucu-kurulum-kiti.yml@main
+#       with:
+#         ad: Kalkan
+#         duman_ortami: |
+#           DEMO_MODE=false
+#           APP_URL=https://kalkan.kurum.test/
+#
+# Ne yapar (docs/KURUMA_HAZIR.md, Docker yolu):
+#   1. Sürüm: DURUM.md "| **Sürüm** | X |", yoksa package.json / pyproject, yoksa tarih. Aynı sürüm yayımlandıysa durur.
+#   2. İmajı derler ve AĞSIZ duman testi yapar: --network none, salt okunur kök, yetkiler kapalı, kurum ayarlarıyla
+#      başlar, HEALTHCHECK "healthy" olmalı ve /healthz ile / 200 vermeli. İnternetsiz çalıştığını kanıtlar.
+#   3. İmajı ghcr.io/ysfdurak/<depo>:<sürüm> ve :latest olarak gönderir.
+#   4. Release: internetsiz imaj arşivi (docker load), kurulum kiti (kurulum/ klasörü + LICENSE.md), kaynak zip, SHA256SUMS.
+# Kurulum kiti klasörü: kurulum/compose.yml, kurulum/.env.ornek, kurulum/KURULUM.md (şablon: sablonlar/kurulum-kiti/sunucu/).
+name: Sunucu kurulum kiti (ortak)
+
+on:
+  workflow_call:
+    inputs:
+      ad:
+        description: Görünen ad
+        required: true
+        type: string
+      duman_ortami:
+        description: Duman testinde kurum kipi ortam değişkenleri (satır başına AD=DEĞER)
+        required: false
+        type: string
+        default: ''
+      veri_yolu:
+        description: Kabın kalıcı veri klasörü
+        required: false
+        type: string
+        default: /data
+      port:
+        description: Kabın içindeki port
+        required: false
+        type: string
+        default: '8080'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Sürüm
+        id: s
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          [ -n "$S" ] || S=$( [ -f package.json ] && node -p "require('./package.json').version" 2>/dev/null || true)
+          [ -n "$S" ] || S=$(grep -m1 -oE '^version *= *"[0-9.]+"' pyproject.toml 2>/dev/null | grep -oE '[0-9.]+' || true)
+          [ -n "$S" ] || S=$(TZ=Europe/Istanbul date +%Y.%m.%d)
+          if gh release view "v$S" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış: sürümü yükseltin"; exit 1; fi
+          for f in kurulum/compose.yml kurulum/.env.ornek kurulum/KURULUM.md; do test -f "$f" || { echo "::error::$f yok (şablon: ysfdurak.com/sablonlar/kurulum-kiti/sunucu/)"; exit 1; }; done
+          D=${GITHUB_REPOSITORY#*/}; echo "surum=$S" >> "$GITHUB_OUTPUT"; echo "depo=${D,,}" >> "$GITHUB_OUTPUT"
+      - name: İmaj
+        run: docker build -t "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:${{ steps.s.outputs.surum }}" -t "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:latest" .
+      - name: Ağsız duman testi (kurum kipi)
+        env:
+          ORTAM: ${{ inputs.duman_ortami }}
+          VERI: ${{ inputs.veri_yolu }}
+          PORT_IC: ${{ inputs.port }}
+        run: |
+          IMAJ="ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:${{ steps.s.outputs.surum }}"; AD=duman-$$
+          printf '%s\n' "$ORTAM" | grep -E '^[A-Za-z_][A-Za-z0-9_]*=' > duman.env || : > duman.env
+          echo "PORT=$PORT_IC" >> duman.env
+          docker run -d --name "$AD" --network none --read-only --tmpfs /tmp:size=64m --cap-drop ALL \
+            --security-opt no-new-privileges:true --init -v "$AD:$VERI" --env-file duman.env "$IMAJ" >/dev/null
+          for i in $(seq 1 60); do
+            d=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}yok{{end}}' "$AD")
+            [ "$d" = healthy ] && break
+            [ "$(docker inspect -f '{{.State.Running}}' "$AD")" = true ] || { docker logs "$AD"; echo "::error::Kap durdu (kurum ayarları eksik olabilir)"; exit 1; }
+            sleep 2
+          done
+          [ "$d" = healthy ] || { docker logs "$AD"; echo "::error::Kap sağlıklı duruma geçmedi ($d)"; exit 1; }
+          # İstekler kabın içinden (ağ yok): Node imajında fetch, Python imajında urllib
+          for yol in /healthz /; do
+            docker exec "$AD" sh -c "if command -v node >/dev/null; then node -e \"fetch('http://127.0.0.1:$PORT_IC$yol').then(r=>{console.log(r.status);process.exit(r.status<400?0:1)}).catch(e=>{console.log(e.message);process.exit(1)})\"; else python3 -c \"import urllib.request,sys;r=urllib.request.urlopen('http://127.0.0.1:$PORT_IC$yol',timeout=5);print(r.status);sys.exit(0 if r.status<400 else 1)\"; fi" \
+              || { docker logs "$AD"; echo "::error::$yol başarısız"; exit 1; }
+          done
+          docker logs "$AD" 2>&1 | tail -20
+          docker rm -f "$AD" >/dev/null; docker volume rm "$AD" >/dev/null
+          echo "Ağsız, salt okunur, yetkisiz kapta kurum kipiyle açıldı; /healthz ve / yanıt verdi."
+      - name: İmajı ghcr.io'ya gönder
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:${{ steps.s.outputs.surum }}"
+          docker push "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:latest"
+      - name: Paketler
+        env:
+          AD: ${{ inputs.ad }}
+        run: |
+          S=${{ steps.s.outputs.surum }}; D=${{ steps.s.outputs.depo }}; C="$RUNNER_TEMP/cikti"; K="$RUNNER_TEMP/kit/$D-$S-kurulum-kiti"
+          mkdir -p "$C" "$K"
+          docker save "ghcr.io/ysfdurak/$D:$S" | gzip -9 > "$C/$D-$S-docker-imaji.tar.gz"
+          cp -r kurulum/. "$K/"; cp LICENSE.md "$K/" 2>/dev/null || true
+          sed -i "s/^SURUM=.*/SURUM=$S/" "$K/.env.ornek"
+          (cd "$RUNNER_TEMP/kit" && zip -qr "$C/$D-$S-kurulum-kiti.zip" "$D-$S-kurulum-kiti")
+          git archive --format=zip --prefix="$D-$S/" -o "$C/$D-$S-kaynak.zip" HEAD
+          b=$(stat -c %s "$C/$D-$S-kaynak.zip"); [ "$b" -lt 52428800 ] || { echo "::error::kaynak paketi çok büyük ($b)"; exit 1; }
+          (cd "$C" && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          cat > notlar.md <<NOT
+          Kurum kurulum paketi (Docker). Kurulum: [kurulum/KURULUM.md](https://github.com/$GITHUB_REPOSITORY/blob/v$S/kurulum/KURULUM.md)
+
+          - **İnternetli sunucu:** \`docker compose up -d\` imajı \`ghcr.io/ysfdurak/$D:$S\` adresinden çeker.
+          - **İnternetsiz sunucu:** \`gunzip -c $D-$S-docker-imaji.tar.gz | docker load\`, sonra aynı compose.
+          - **Doğrulama:** \`sha256sum -c SHA256SUMS.txt\`
+          - Bu sürüm CI'da ağsız (\`--network none\`), salt okunur ve yetkisiz bir kapta kurum kipiyle açıldı.
+          NOT
+          sed -i 's/^          //' notlar.md
+          echo "C=$C" >> "$GITHUB_ENV"
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AD: ${{ inputs.ad }}
+        run: gh release create "v${{ steps.s.outputs.surum }}" "$C"/* --repo "$GITHUB_REPOSITORY" --title "$AD ${{ steps.s.outputs.surum }}" --notes-file notlar.md --target "$GITHUB_SHA"
