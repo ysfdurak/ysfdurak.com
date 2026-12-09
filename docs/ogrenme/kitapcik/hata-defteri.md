@@ -921,3 +921,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Dokunulmaz desen dar tutulur; geniş desen eksik çeviriyi gizler. Desen yazınca kaynakta desene uyan bütün metinler listelenip kişi adı olmayan var mı bakılır.
 **Koruma:** `araclar/ceviri/ceviri.test.mjs` (çevirmenin kuralları) ve her projede İngilizce tarayıcı testi; bu vaka ekran görüntüsünde bulundu, otomatik değil: kaynak metinden kişi adlarını ayırmak için kişi listesi projeye göre değişiyor.
 **Anahtar:** çeviri, İngilizce, dokunma, kişi adı, Emanet
+
+### Yeni yedek betiği güncellenmemiş kaplarda araç aradı
+**Nerede:** VPS · `sunucu/yedek.sh` SQLite bölümü (9 Aralık 2026, ilk elle çalıştırma)
+**Ne oldu:** Arıza Defteri, Nabız, Kalkan ve Zimmet için "Cannot find module '/app/tools/yedek.mjs'", Destek için "kurulu bir çalışma alanı yok" yazdı; betik hata koduyla bitti. Pusula, Emanet ve PostgreSQL yedekleri alındı.
+**Kök neden:** Betik, kaplardaki uygulamaların yedek aracını içeren yeni sürümde olduğunu varsaydı; pilot projeler kararlılık sayacı için 16 Aralık'a kadar bilerek güncellenmiyor. Destek canlıda demo kipinde, ana dosyada yedeklenecek kalıcı veri yok.
+**Nasıl yakalandı:** Kullanıcı `sudo ysf-yedek` çıktısını yapıştırdı.
+**Düzeltme:** Eski imaj "UYARI … sonrası yedeklenir" diye yazılır ve sonda listelenir, hata sayılmaz; demo kipi "kalıcı veri yok, atlandı" olur. Gerçek yedek hatası hâlâ betiği durdurur.
+**Kural:** Sunucu betiği, kaptaki uygulamanın sürümüne bağlı bir araç çağırıyorsa aracın olmadığı (eski imaj) durumu ayrı ele alınır; kurulum sırası (önce uygulama, sonra betik) belgede yazılır.
+**Koruma:** `sunucu/test/yedek-sqlite.test.sh`: eski imaj (araç yok) ve demo kipi vakaları uyarı/atlandı verir, hata kodu yalnız gerçek hatada.
+**Anahtar:** yedek, SQLite, eski imaj, yedek.mjs, Destek demo, VPS

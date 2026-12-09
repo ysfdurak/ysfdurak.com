@@ -8,15 +8,17 @@ set -uo pipefail
 BURASI=$(cd "$(dirname "$0")" && pwd)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 export T
-mkdir -p "$T/bin" "$T/r2" "$T/yer" "$T/kap/nabiz/tools" "$T/kap/kalkan/tools" "$T/kap/zimmet/tools" "$T/veri/nabiz" "$T/veri/kalkan"
+mkdir -p "$T/kap/ariza-defteri" "$T/kap/destek/server" "$T/bin" "$T/r2" "$T/yer" "$T/kap/nabiz/tools" "$T/kap/kalkan/tools" "$T/kap/zimmet/tools" "$T/veri/nabiz" "$T/veri/kalkan"
 YM="$BURASI/../../sablonlar/kurum-paketi/node/yedek.mjs"
 [[ -f $YM ]] || { echo "yedek.mjs şablonu yok: $YM"; exit 1; }
+# destek: demo kipinde ana dosyada çalışma alanı yok; ariza-defteri: imaj eski, kapta yedek aracı yok
+printf '%s\n' "console.error('Hata: Dosyada kurulu bir çalışma alanı yok.'); process.exit(1)" > "$T/kap/destek/server/yedek.mjs"
 for k in nabiz kalkan zimmet; do sed "s/uygulama\.db/$k.db/g" "$YM" > "$T/kap/$k/tools/yedek.mjs"; done
 node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync(process.argv[1]);d.exec('CREATE TABLE etiket(id INTEGER PRIMARY KEY, ad TEXT)');for(let i=0;i<250;i++)d.prepare('INSERT INTO etiket(ad) VALUES (?)').run('kırmızı '+i);d.close()" "$T/veri/nabiz/nabiz.db"
 cat > "$T/bin/docker" <<'SAHTE'
 #!/usr/bin/env bash
 case $1 in
-  ps) printf '%s\n' postgres nabiz kalkan zimmet ;;
+  ps) printf '%s\n' postgres nabiz kalkan zimmet destek ariza-defteri ;;
   exec)
     kap=$2; shift 2
     if [[ $kap == postgres ]]; then echo "CREATE ROLE admin;"; exit 0; fi
@@ -43,6 +45,8 @@ ok() { if eval "$2"; then echo "ok   $1"; else echo "HATA $1"; sed 's/^/     /' 
 ok "bir uygulama başarısızsa betik hata koduyla biter" "[[ $k == 1 ]]"
 ok "zimmet hatası yazıldı" "grep -q 'zimmet: yedek alınamadı' '$T/cikti'"
 ok "kalkan veritabanı yok: atlandı, hata değil" "grep -q 'kalkan: veritabanı yok, atlandı' '$T/cikti'"
+ok "demo kipindeki destek atlandı, hata değil" "grep -q 'destek: demo kipi, kalıcı veri yok, atlandı' '$T/cikti' && ! grep -q 'destek: yedek alınamadı' '$T/cikti'"
+ok "eski imajlı ariza-defteri uyarı verir, hata değil" "grep -q 'UYARI ariza-defteri: kaptaki imaj eski' '$T/cikti' && grep -q 'Yedeklenemeyen (imaj eski): ariza-defteri' '$T/cikti' && ! grep -q 'ariza-defteri: yedek alınamadı' '$T/cikti'"
 ok "kabı olmayan uygulama (emanet) sessizce atlandı" "! grep -q emanet '$T/cikti'"
 f=$(ls "$T/r2/nabiz/"nabiz_*.db.gz 2>/dev/null | head -1)
 ok "nabız yedeği R2'ye gitti" "[[ -n '$f' ]]"

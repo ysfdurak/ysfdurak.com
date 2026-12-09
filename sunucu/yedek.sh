@@ -56,10 +56,18 @@ declare -A SQLITE_KOMUT=(
   [emanet]="python -c \"import os,sqlite3,time; os.makedirs('/tmp/ysf-yedek',exist_ok=True); h='/tmp/ysf-yedek/emanet-yedek-'+time.strftime('%Y%m%d-%H%M')+'.db'; s=sqlite3.connect('file:'+os.environ.get('EMANET_DB','/veri/emanet.db')+'?mode=ro',uri=True); d=sqlite3.connect(h); s.backup(d); d.close(); print('Yedek alındı: '+h)\""
 )
 SQLITE_HATA=0
+ESKI_IMAJ=""
 for UYG in "${!SQLITE_KOMUT[@]}"; do
   docker ps --format '{{.Names}}' | grep -qx "$UYG" || continue
   if ! CIKTI=$(docker exec "$UYG" sh -c "${SQLITE_KOMUT[$UYG]}" 2>&1); then
     if grep -q "bulunamadı" <<<"$CIKTI"; then echo "$UYG: veritabanı yok, atlandı"; continue; fi
+    # Destek canlıda demo kipinde: ziyaretçi alanları geçici, ana dosyada kurulu çalışma alanı yok → yedeklenecek veri yok
+    if grep -q "kurulu bir çalışma alanı yok" <<<"$CIKTI"; then echo "$UYG: demo kipi, kalıcı veri yok, atlandı"; continue; fi
+    # Kaptaki imaj yedek aracından eski (Aralık 2026: pilot projeler 16 Aralık'a kadar bilerek güncellenmiyor).
+    # Hata sayılmaz ama her gece görünür; uygulama güncellenince yedek kendiliğinden başlar.
+    if grep -q "Cannot find module.*yedek.mjs" <<<"$CIKTI"; then
+      echo "UYARI $UYG: kaptaki imaj eski, yedek aracı yok; 'bash sunucu/kurulum-$UYG.sh' sonrası yedeklenir"; ESKI_IMAJ="$ESKI_IMAJ $UYG"; continue
+    fi
     echo "$UYG: yedek alınamadı: $CIKTI" >&2; SQLITE_HATA=1; continue
   fi
   YOL=$(sed -n 's/^Yedek alındı: \([^ ]*\).*/\1/p' <<<"$CIKTI" | tail -1)
@@ -81,4 +89,5 @@ if [[ "$KOK" == r2s: ]]; then
 fi
 
 echo "$(date -Is) yedek tamam: $(basename "$DOSYA") ($(du -h "$DOSYA" | cut -f1))"
+[[ -z $ESKI_IMAJ ]] || echo "Yedeklenemeyen (imaj eski):$ESKI_IMAJ"
 (( SQLITE_HATA == 0 )) || { echo "En az bir SQLite yedeği alınamadı (yukarıya bak)" >&2; exit 1; }
