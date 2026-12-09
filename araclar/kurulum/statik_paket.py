@@ -28,6 +28,7 @@ OLCUM_ADRES = re.compile(r'\s*https://olcum\.ysfdurak\.com')
 # Kurum kopyasında dışarıya veri gönderen üçüncü taraf betikler de çıkar: sayaç (GoatCounter vb.) ve yorum (giscus)
 IZLEME = re.compile(r'<script\b[^>]*\b(?:src|data-goatcounter)=["\'][^"\']*(gc\.zgo\.at|goatcounter|giscus\.app|plausible\.io|googletagmanager|google-analytics)[^"\']*["\'][^>]*>\s*</script>', re.I)
 IZLEME_ADRES = re.compile(r'\s*https://(?:[a-z0-9-]+\.)?(?:gc\.zgo\.at|goatcounter\.com|giscus\.app)')
+OLCUM_ICERIK = re.compile(r'olcum\.ysfdurak\.com')
 KALINTI = re.compile(r'olcum\.ysfdurak\.com|gc\.zgo\.at|goatcounter\.com|giscus\.app')
 KENDI = re.compile(r'(^|\.)ysfdurak\.(com|github\.io)$')
 # Sayfa yükü olan adresler: src=, <link ... href=> (stil, ikon, önyükleme), url(), import()/fetch(), cdn adresleri.
@@ -72,15 +73,20 @@ def olcumu_cikar(hedef):
 
 
 def kalinti(hedef):
-    bul = []
+    """Kurum kopyasında kalmaması gerekenler: ortak ölçüm adresi her yerde; üçüncü taraf sayaç/yorum betiği ise
+    yalnız doğrudan yüklenen etiket olarak (<script src=...>). Kodda adı geçen ama yalnız ayarda kod girilince
+    yüklenen betikler (Kesit: config.js'te GoatCounter/giscus boş) "koşullu" diye DIS-BAGLANTILAR.md'ye yazılır."""
+    bul, kosullu = [], set()
     for kok, _, dosyalar in os.walk(hedef):
         for d in dosyalar:
             if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md'):
+                yol = os.path.relpath(os.path.join(kok, d), hedef)
                 t = open(os.path.join(kok, d), encoding='utf-8', errors='ignore').read()
-                # İçerik taraması (URL doğrulaması değil): kurum kopyasında hiçbir yerde ölçüm/izleme adresi kalmamalı
-                if KALINTI.search(t):
-                    bul.append(os.path.relpath(os.path.join(kok, d), hedef))
-    return bul
+                if OLCUM_ICERIK.search(t) or IZLEME.search(t):
+                    bul.append(yol)
+                elif KALINTI.search(t):
+                    kosullu.add(yol)
+    return bul, sorted(kosullu)
 
 
 def dis_baglantilar(hedef):
@@ -166,7 +172,7 @@ def main():
         shutil.rmtree(g.hedef)
     kopyala(g.kaynak, g.hedef)
     degisen = olcumu_cikar(g.hedef)
-    k = kalinti(g.hedef)
+    k, kosullu = kalinti(g.hedef)
     if k:
         print('Ölçüm/izleme kalıntısı: ' + ', '.join(k), file=sys.stderr)
         return 1
@@ -177,6 +183,9 @@ def main():
              'Bu liste paket hazırlanırken dosyalardan çıkarıldı. Boşsa uygulama internetsiz (yalnız kurum ağında) çalışır.',
              'Doluysa: bu adreslere izin verin ya da dosyaları kurum ağına kopyalayıp adresleri değiştirin.', '',
              'Kurum kopyasında ortak kullanım ölçümü (olcum.ysfdurak.com), sayaç ve yorum betikleri (GoatCounter, giscus) kapalıdır' + (f' (çıkarılan: {", ".join(sorted(degisen))})' if degisen else '') + '.', '']
+    if kosullu:
+        satir += [f"Koşullu: {', '.join(kosullu)} dosyalarında sayaç/yorum betiğinin adı geçiyor ama yalnız ayarda kod girilirse "
+                  "yüklenir; pakette ayar boş. Açmayın ya da kendi kurum sunucunuzu yazın.", '']
     if dis:
         satir += ['| Adres | Nerede kullanılıyor |', '|---|---|']
         satir += [f"| `{h}` | {', '.join(sorted(d)[:4])}{' …' if len(d) > 4 else ''} |" for h, d in sorted(dis.items())]
