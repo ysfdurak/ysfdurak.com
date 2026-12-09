@@ -60,8 +60,8 @@
         "degerlendirme": "Yalnız İngilizce tanıtım turu var; içerik Türk iş görüşmesine göre (karar: Türkçe kalır)"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Worker: İvme gibi iki yol (kurumun Cloudflare hesabı ya da Docker'da workerd), KURULUM.md ve Release kiti gerekir"
+        "durum": "kismi",
+        "eksik": "Cloudflare yolu hazır (env.kurum + Access, Release kaynak paketi); Docker/workerd yolu yok"
       }
     },
     "ivme-oneri-kaizen": {
@@ -110,8 +110,8 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker ve pilot kurulum belgesi var; Release kurulum kiti ve kurum kipi belgesi yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       }
     },
     "destek-merkezi": {
@@ -154,11 +154,12 @@
       "ingilizce": {
         "durum": "planli",
         "degerlendirme": "soru sorma ve liderlik pratiği evrensel; yapay zekâ karakterleri ve geri bildirim dili çevrilmeli (orta efor)",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
+        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)",
+        "eksik": "163 senaryo, gösterilen içerik ~380 bin karakter: içerik yolu kullanıcı kararı bekliyor (arayüz + model İngilizce konuşur / senaryo çevirisi)"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker var; yapay zekâ anahtarı kurumdan, KURULUM.md ve Release kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS; yapay zekâ anahtarı kurumdan"
       }
     },
     "termin-olasiligi": {
@@ -179,8 +180,8 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker ve KURULUM.md var; Release kurulum kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       }
     },
     "nabiz": {
@@ -200,13 +201,12 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "planli",
-        "degerlendirme": "TPM evrensel; Arıza Defteri ve Nabız Analiz ile birlikte (pilottan sonra)",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
+        "durum": "var",
+        "not": "Ortak çevirmen (araclar/ceviri) + CI denetimi + İngilizce duman testi (nabiz#31); API alanları, CSV ve MCP Türkçe"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
       "site_karti": {
         "durum": "planli",
@@ -231,13 +231,12 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "planli",
-        "degerlendirme": "zimmet takibi evrensel (pilottan sonra, düşük efor)",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
+        "durum": "var",
+        "not": "Ortak çevirmen (araclar/ceviri) + CI denetimi + İngilizce duman testi (zimmet#19); API alanları, CSV ve MCP Türkçe"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
       "site_karti": {
         "durum": "planli",
@@ -266,8 +265,8 @@
         "degerlendirme": "Kullanıcı kararı (9 Aralık 2026): Türk İSG mevzuatına bağlı, İngilizce yapılmayacak"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker ve kurum kipi var; KURULUM.md ve Release kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
       "site_karti": {
         "durum": "planli",
@@ -292,13 +291,12 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "planli",
-        "degerlendirme": "kişiye bağımlılık riski evrensel; Usta çağrı modeli Türkçe metinle eğitildi (orta efor)",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
+        "durum": "var",
+        "not": "Ortak çevirmen, ~2.300 metin, tests/test_ingilizce.py (emanet#22); çağrı metinleri ve Usta modeli Türkçe"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker, kurum kipi ve KURULUM.md var; Release kurulum kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
       "site_karti": {
         "durum": "planli",
@@ -328,13 +326,12 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "planli",
-        "degerlendirme": "Nabız ile birlikte",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
+        "durum": "var",
+        "not": "Ortak çevirmen (araclar/ceviri) + CI denetimi + İngilizce duman testi (ariza-defteri#21); API alanları, CSV ve MCP Türkçe"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker var; kurum kipi, KURULUM.md ve Release kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
       "site_karti": {
         "durum": "planli",
@@ -363,13 +360,12 @@
         "MCP"
       ],
       "ingilizce": {
-        "durum": "planli",
-        "degerlendirme": "rapor metinleri, Nabız ile birlikte",
-        "karar": "Kullanıcı, 9 Aralık 2026: yapılacak (pilot projelerde pilottan sonra)"
+        "durum": "var",
+        "not": "Arayüzsüz API; sınıf ve öneri cümleleri Nabız arayüzünde çevriliyor (nabiz#31), API JSON Türkçe"
       },
       "kurum": {
-        "durum": "kismi",
-        "eksik": "Docker var; KURULUM.md ve Release kiti yok"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
       "site_karti": {
         "durum": "planli",
@@ -533,8 +529,8 @@
         "durum": "var"
       },
       "kurum": {
-        "durum": "yok",
-        "eksik": "Masaüstü: Python paketi ve Excel makrolu kitap için Release, kurum dağıtım notu ve KURULUM.md gerekir"
+        "durum": "hazir",
+        "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       }
     },
     "kivilcim-zihin-oyunlari": {
