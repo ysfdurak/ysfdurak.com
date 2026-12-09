@@ -53,3 +53,17 @@ class StatikPaket(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class KosulluIzleme(unittest.TestCase):
+    def test_ayara_bagli_betik_paketi_durdurmaz(self):
+        # Kesit SQL: sayaç betiği yalnız config.js'te kod varsa yüklenir; pakette ayar boş → koşullu not, hata değil
+        r, h = paketle({'index.html': "<script>if(GC.code){sc.src='https://gc.zgo.at/count.js'}</script>",
+                        'config.js': "goatcounter: '' // https://KOD.goatcounter.com"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('Koşullu', open(os.path.join(h, 'DIS-BAGLANTILAR.md'), encoding='utf-8').read())
+
+    def test_dogrudan_etiket_durdurur_degil_cikarilir(self):
+        r, h = paketle({'index.html': '<script async src="//gc.zgo.at/count.js"></script>'})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn('gc.zgo.at', open(os.path.join(h, 'index.html'), encoding='utf-8').read())

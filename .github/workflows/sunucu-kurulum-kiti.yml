@@ -38,6 +38,11 @@ on:
         required: false
         type: string
         default: /data
+      yollar:
+        description: Duman testinde 200 beklenen yollar (boşlukla); arayüzsüz API servisinde yalnız /healthz
+        required: false
+        type: string
+        default: /healthz /
       port:
         description: Kabın içindeki port
         required: false
@@ -75,6 +80,7 @@ jobs:
           ORTAM: ${{ inputs.duman_ortami }}
           VERI: ${{ inputs.veri_yolu }}
           PORT_IC: ${{ inputs.port }}
+          YOLLAR: ${{ inputs.yollar }}
         run: |
           IMAJ="ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:${{ steps.s.outputs.surum }}"; AD=duman-$$
           printf '%s\n' "$ORTAM" | grep -E '^[A-Za-z_][A-Za-z0-9_]*=' > duman.env || : > duman.env
@@ -89,13 +95,13 @@ jobs:
           done
           [ "$d" = healthy ] || { docker logs "$AD"; echo "::error::Kap sağlıklı duruma geçmedi ($d)"; exit 1; }
           # İstekler kabın içinden (ağ yok): Node imajında fetch, Python imajında urllib
-          for yol in /healthz /; do
+          for yol in $YOLLAR; do
             docker exec "$AD" sh -c "if command -v node >/dev/null; then node -e \"fetch('http://127.0.0.1:$PORT_IC$yol').then(r=>{console.log(r.status);process.exit(r.status<400?0:1)}).catch(e=>{console.log(e.message);process.exit(1)})\"; else python3 -c \"import urllib.request,sys;r=urllib.request.urlopen('http://127.0.0.1:$PORT_IC$yol',timeout=5);print(r.status);sys.exit(0 if r.status<400 else 1)\"; fi" \
               || { docker logs "$AD"; echo "::error::$yol başarısız"; exit 1; }
           done
           docker logs "$AD" 2>&1 | tail -20
           docker rm -f "$AD" >/dev/null; docker volume rm "$AD" >/dev/null
-          echo "Ağsız, salt okunur, yetkisiz kapta kurum kipiyle açıldı; /healthz ve / yanıt verdi."
+          echo "Ağsız, salt okunur, yetkisiz kapta kurum kipiyle açıldı; $YOLLAR yanıt verdi."
       - name: İmajı ghcr.io'ya gönder
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
