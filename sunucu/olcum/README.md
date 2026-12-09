@@ -75,7 +75,9 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 | 180 gün sonra silinir (`SAKLAMA_GUN`) | Veri süresiz tutulmaz |
 | Yalnızca vitrin demolarında açık | Şirket kurulumlarında servis hiç yüklenmez, çalışan takibi yapılmaz |
 
-**Kendi denemelerin sayılmasın:** uygulama adresinin sonuna `?olcum=kapat` ekleyip bir kez aç. O tarayıcıda ölçüm kapanır; `?olcum=ac` geri açar. Ayar her tarayıcı ve cihazda ayrı yapılır (telefon, Chrome, Edge); ysfdurak.com alt alan adlarında tek sefer yeter, ysfdurak.github.io (Kıvılcım) ayrıca kapatılır. Kapatınca o tarayıcının **geçmiş ziyaret kayıtları da silinir** (`/v1/unut`): kimlik her alan adında ayrı durduğu için silme, o alan adına kapalıyken ilk girişte yapılır. Geri bildirimler silinmez.
+**Kendi denemelerin sayılmasın:** [ysfdurak.com/tr/gizlilik](https://ysfdurak.com/tr/gizlilik/) sayfasındaki **Ölçümü kapat** düğmesine bas ya da herhangi bir ysfdurak.com adresinin sonuna `?olcum=kapat` ekleyip bir kez aç. Ayar üst alan adı çerezine yazılır, bütün ysfdurak.com projelerinde geçerlidir; `?olcum=ac` geri açar. Her tarayıcı ve cihaz için ayrı yapılır. Kapatınca o tarayıcının **geçmiş ziyaret kayıtları da silinir** (`/v1/unut`): kimlik her alan adında ayrı durduğu için silme, o alan adına kapalıyken ilk girişte yapılır. Geri bildirimler silinmez. Kıvılcım (ysfdurak.github.io) ayrı alan adında olduğu için orada ayrıca `?olcum=kapat` gerekir.
+
+**Kalıcılık (olcum.js 8, 9 Aralık 2026):** 30 Kasım'dan önce yapılan `?olcum=kapat` yalnız o alt alanın localStorage'ında kalıyordu; betik eski bayrağı görünce ortak çereze taşır. Chrome çerez ömrünü 400 günle sınırladığı için kapalı tarayıcıda çerez her ziyarette tazelenir. `olcum.durum()` bu tarayıcıdaki durumu verir (`acik`, `kapali`, `dnt`, `otomatik`). Koruma: `test/tarayici_kapatma_test.py` (site kontrolü iş akışı).
 
 ## Yeni bir projeyi bağlamak
 

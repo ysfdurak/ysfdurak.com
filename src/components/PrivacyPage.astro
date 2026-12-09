@@ -72,8 +72,9 @@ const L = tr ? 0 : 1;
         <ul>
           <li><strong>Ne kaydedilir:</strong> Ekran ve işlem adları ("öneri gönderdi" gibi; önerinin metni değil), o ekranda geçen aktif süre, cihaz türü (mobil / masaüstü), arayüz dili ve sizi uygulamaya yönlendiren sitenin adı.</li>
           <li><strong>Kaydedilmez:</strong> Adınız, e-postanız, IP adresiniz, uygulamaya girdiğiniz içerik, yüklediğiniz dosya ya da video.</li>
-          <li><strong>Çerez yok:</strong> Tarayıcınızda rastgele bir kimlik saklanır; sunucu bunu bir kez daha karıştırarak kaydeder. Bu kimlik size bağlanamaz, yalnızca aynı ziyaretçinin geri dönüp dönmediğini sayar.</li>
-          <li><strong>Tercihiniz:</strong> Tarayıcınızda "Do Not Track" ya da "Global Privacy Control" açıksa hiçbir ölçüm gönderilmez. Adresin sonuna <code>?olcum=kapat</code> ekleyerek de o tarayıcıda ölçümü kapatabilirsiniz; o tarayıcının geçmiş ziyaret kayıtları da silinir.</li>
+          <li><strong>Ölçüm çerezi yok:</strong> Tarayıcınızda rastgele bir kimlik saklanır; sunucu bunu bir kez daha karıştırarak kaydeder. Bu kimlik size bağlanamaz, yalnızca aynı ziyaretçinin geri dönüp dönmediğini sayar. Ölçümü kapatırsanız yalnızca "kapalı" bilgisini taşıyan bir çerez (<code>olcum_kapali</code>) yazılır; ysfdurak.com'un bütün adreslerinde geçerlidir ve sunucuya kimlik götürmez.</li>
+          <li><strong>Tercihiniz:</strong> Tarayıcınızda "Do Not Track" ya da "Global Privacy Control" açıksa hiçbir ölçüm gönderilmez. Ölçümü bu tarayıcıda aşağıdaki düğmeyle ya da adresin sonuna <code>?olcum=kapat</code> ekleyerek kapatabilirsiniz; ayar her tarayıcı ve cihaz için ayrıdır ve o tarayıcının geçmiş ziyaret kayıtları da silinir. ysfdurak.github.io'daki Kıvılcım ayrı bir alan adında olduğu için orada bir kez daha <code>?olcum=kapat</code> gerekir.
+            <div class="olcum-ayar" data-dil="tr" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.8rem;margin-top:0.6rem"><span data-olcum-durum>Ölçüm durumu okunuyor…</span> <button type="button" class="btn kucuk" data-olcum-dugme hidden></button></div></li>
           <li><strong>Geri bildirim:</strong> Anonimdir; e-postanız yalnızca "Bana dönüş yapabilirsiniz" kutusunu işaretlerseniz saklanır.</li>
           <li><strong>Süre:</strong> Kayıtlar 180 gün sonra silinir.</li>
         </ul>
@@ -173,8 +174,9 @@ const L = tr ? 0 : 1;
         <ul>
           <li><strong>What is recorded:</strong> Screen and action names (such as "submitted a proposal", not the proposal's text), active time on that screen, device type (mobile / desktop), interface language and the name of the site that referred you.</li>
           <li><strong>Not recorded:</strong> Your name, email, IP address, anything you enter into the app, or files and videos you load.</li>
-          <li><strong>No cookies:</strong> A random ID is kept in your browser and scrambled again by the server before it is stored. It cannot be linked to you; it only tells whether the same visitor came back.</li>
-          <li><strong>Your choice:</strong> If "Do Not Track" or "Global Privacy Control" is on in your browser, nothing is sent. You can also add <code>?olcum=kapat</code> to the address to turn measurement off in that browser; that browser's past visit records are deleted too.</li>
+          <li><strong>No measurement cookies:</strong> A random ID is kept in your browser and scrambled again by the server before it is stored. It cannot be linked to you; it only tells whether the same visitor came back. If you turn measurement off, a single cookie (<code>olcum_kapali</code>) that only says "off" is written; it applies on every ysfdurak.com address and carries no ID to the server.</li>
+          <li><strong>Your choice:</strong> If "Do Not Track" or "Global Privacy Control" is on in your browser, nothing is sent. You can turn measurement off in this browser with the button below or by adding <code>?olcum=kapat</code> to the address; the setting is per browser and device, and that browser's past visit records are deleted too. Kıvılcım lives on ysfdurak.github.io, a separate domain, so it needs <code>?olcum=kapat</code> once more there.
+            <div class="olcum-ayar" data-dil="en" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.8rem;margin-top:0.6rem"><span data-olcum-durum>Reading measurement status…</span> <button type="button" class="btn kucuk" data-olcum-dugme hidden></button></div></li>
           <li><strong>Feedback:</strong> Anonymous; your email is stored only if you tick "You may contact me".</li>
           <li><strong>Retention:</strong> Records are deleted after 180 days.</li>
         </ul>
@@ -238,3 +240,26 @@ const L = tr ? 0 : 1;
     )}
   </article>
 </Base>
+
+<script>
+  // Gizlilik sayfasındaki ölçüm anahtarı (satır içi değil: Astro ayrı dosyaya derler, CSP özeti gerekmez): bu tarayıcıdaki durumu gösterir, tek tıkla kapatır/açar (olcum.js 7: olcum.durum()).
+  (function () {
+    const w = window as any;
+    var M: Record<string, Record<string, string>> = {
+      tr: { acik: 'Bu tarayıcıda ölçüm açık.', kapali: 'Bu tarayıcıda ölçüm kapalı (bütün ysfdurak.com adreslerinde).', dnt: 'Tarayıcınızın "Do Not Track / GPC" ayarı nedeniyle ölçüm gönderilmiyor.', otomatik: 'Otomatik tarayıcı: ölçülmez.', yok: 'Ölçüm betiği yüklenemedi (engelleyici olabilir); bu durumda ölçüm de gitmez.', kapat: 'Ölçümü kapat', ac: 'Ölçümü aç' },
+      en: { acik: 'Measurement is on in this browser.', kapali: 'Measurement is off in this browser (on every ysfdurak.com address).', dnt: 'Nothing is sent because of your browser’s Do Not Track / GPC setting.', otomatik: 'Automated browser: not measured.', yok: 'The measurement script did not load (perhaps blocked); nothing is sent then either.', kapat: 'Turn measurement off', ac: 'Turn measurement on' },
+    };
+    function goster() {
+      document.querySelectorAll<HTMLElement>('.olcum-ayar').forEach(function (k) {
+        var t = M[k.dataset.dil || 'tr'] || M.tr, yazi = k.querySelector('[data-olcum-durum]') as HTMLElement, d = k.querySelector('[data-olcum-dugme]') as HTMLButtonElement;
+        var o: string | null = w.olcum && w.olcum.durum ? w.olcum.durum() : null;
+        yazi.textContent = o ? t[o] || t.acik : t.yok;
+        d.hidden = !(o === 'acik' || o === 'kapali');
+        d.textContent = o === 'kapali' ? t.ac : t.kapat;
+        d.onclick = function () { if (o === 'kapali') w.olcum.ac(); else w.olcum.kapat(); goster(); };
+      });
+    }
+    var n = 0;
+    (function bekle() { if ((w.olcum && w.olcum.durum) || ++n > 40) goster(); else setTimeout(bekle, 100); })();
+  })();
+</script>

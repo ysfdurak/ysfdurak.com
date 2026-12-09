@@ -83,6 +83,12 @@
     if (q === 'kapat') { yaz(yerel, 'olcum_kapali', '1'); ortakKapat(true); kimlikleriSil(); }
     if (q === 'ac') { yaz(yerel, 'olcum_kapali', null); ortakKapat(false); }
   } catch (e) {}
+  // Kalıcılık (olcum.js 7, 9 Aralık 2026):
+  //  - Göç: 30 Kasım 2026'dan önce ?olcum=kapat yalnız o alt alan adının localStorage'ına yazılıyordu; ortak çerez yoksa
+  //    bu tarayıcı diğer projelerde sayılmaya devam ediyordu. Eski bayrak görülünce ortak çerez de yazılır.
+  //  - Tazeleme: Chrome çerez ömrünü 400 günle sınırlar (5 yıl yazsak da). Kapalı tarayıcıda her ziyarette çerez tazelenir.
+  var kendiKapali = function () { return oku(yerel, 'olcum_kapali') === '1' || ortakKapali(); };
+  try { if (kendiKapali()) { ortakKapat(true); kimlikleriSil(); } } catch (e) {}
   // Otomatik ziyaret: sunucudaki OTOMASYON kalıbıyla aynı (src/uygulama.js). Bu ziyaretlerde kimlik oluşmaz, olay gitmez.
   // src/uygulama.js'teki OTOMASYON ile BİREBİR aynı (test/olcum.test.js denetler).
   var OTOMASYON = /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Claude|Anthropic|Lighthouse|bot\b|crawler|spider|python-requests|curl\/|wget|node-fetch|undici|Go-http-client|axios|Google-|GoogleOther|Mediapartners-Google|APIs-Google|FeedFetcher|BingPreview|facebookexternalhit|meta-externalagent|ChatGPT-User|Perplexity-User|MistralAI-User|PTST\/|GTmetrix|Pingdom|Site24x7|StatusCake/i;
@@ -419,7 +425,14 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 7,
+    surum: 8,
+    // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
+    durum: function () {
+      if (kendiKapali()) return 'kapali';
+      if (otomatik) return 'otomatik';
+      if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return 'dnt';
+      return 'acik';
+    },
     ekran: ekran,
     olay: olay,
     ara: ara,
