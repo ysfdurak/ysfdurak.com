@@ -863,6 +863,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/i18n/i18n.test.mjs` → "statik öğe … ikinci kez çevrilmez".
 **Anahtar:** i18n, data-i18n, DOMContentLoaded, idempotent, 3B
 
+### Kimlik olarak da kullanılan metin çevrilince sunucu 500 verdi
+**Nerede:** Emanet anahtar tabanlı çeviri geçişi · `emanet/takip.py` izin kontrolü (9 Aralık 2026)
+**Ne oldu:** İngilizce kipte izin kontrolü 500 döndü: `KeyError: 'safe'`.
+**Kök neden:** `durum="güvenli"` hem ekranda görünen değer hem `sira = {"güvenli": 2}` sözlüğünde anahtardı. Dönüştürücü değeri `__()` ile sardı; İngilizcede "safe" oldu, sözlükte yoktu. İstemcide `x.durum === "güvenli"` karşılaştırması da aynı tuzağa düşerdi.
+**Nasıl yakalandı:** Emanet'in İngilizce tarayıcı testi (sayfa hatası) ve sunucu günlüğü.
+**Düzeltme:** Karşılaştırmada, sözlük anahtarında, köşeli parantez içinde (Python) ya da istemcide `===`/`case` ile geçen dize kimliktir; sarılmaz, veri değeri sayılır ve ekranda `__d()` çevirir. Emanet'te 14 yer geri alındı.
+**Kural:** Bir metin hem ekrana çıkıyor hem kodda karşılaştırılıyorsa çeviri gösterimde yapılır, değerin kendisinde değil.
+**Koruma:** `araclar/i18n/donustur_py.py` → `kimlik_dizeleri` (denetleyici de kullanır); `araclar/i18n/test_donustur_py.py` (sözlükte anahtar olan değer sarılmaz).
+**Anahtar:** i18n, kimlik, enum, KeyError, durum değeri, Emanet
+
+### Seçenek değeri görünen metindi: İngilizcede sunucuya İngilizce veri gitti
+**Nerede:** Emanet · `web/app.js` çağrı formu ve envanter seçimleri (9 Aralık 2026)
+**Ne oldu:** `<option>${kac(b)}</option>` değer niteliği olmadığı için seçilen değer görünen metindi; İngilizce kipte çağrının açan birimi "Shipping" olarak kaydedilirdi.
+**Kök neden:** Görünen metin ile gönderilen değer aynı yerden geliyordu; çeviri görünen metne uygulanınca değer de değişti. `sel.value = __('Sevkiyat')` aynı hatanın kod yolu.
+**Nasıl yakalandı:** Geçiş sırasında kod okuması (değer niteliksiz seçenek araması).
+**Düzeltme:** `value="${kacHam(b)}"` (çevrilmeyen kaçış); bütün `value=` ve `data-*=` niteliklerinde çevrilmeyen kaçış; `sel.value = 'Sevkiyat'`.
+**Kural:** Form değeri ve veri niteliği her dilde aynı kalır; yalnız görünen metin çevrilir.
+**Koruma:** `donustur.mjs` ve `i18n_kontrol.py` `.value = '…'` atamasını metin saymaz (sarılmaz, sarılmamış diye uyarmaz); Emanet `tests/test_ingilizce.py` yazma akışında açılan çağrıyı İngilizce kipte açar.
+**Anahtar:** i18n, option value, form değeri, veri bütünlüğü, Emanet
+
+### Sunucunun ürettiği ve sakladığı metin hangi dilde olmalı?
+**Nerede:** Emanet · otomasyon günlüğü, Teams mesajı, çözüm kartı (9 Aralık 2026)
+**Ne oldu:** İstek dili sunucuya taşınınca İngilizce kipte açılan bir çağrının otomasyon günlüğü veritabanına İngilizce yazılacaktı; Türkçe kullanıcı onu İngilizce görür, Usta'nın modeli de Türkçe metinle eğitilir.
+**Kök neden:** Dil isteğe bağlıdır, kayıt kalıcıdır. İstek dilinde üretilen metin kayda girince dil karışır.
+**Nasıl yakalandı:** Geçiş tasarımında veritabanına `__()` sonucu yazan çağrıların taranması (AST: `execute`, `_yaz`, `cagri_ac` argümanları).
+**Düzeltme:** Yazma istekleri Türkçe çalışır (okuma uçları ve `/simule` hariç); saklanan metin ekranda `__d()` ile katalogdaki `{0}`'lı iletilerden desenle çevrilir (sonda "(3/8)", ayırıcıyla birleşmiş parçalar dahil).
+**Kural:** Kayıt tek dilde tutulur; çeviri gösterimde yapılır.
+**Koruma:** Emanet `tests/test_ingilizce.py` İngilizce kipte çağrı açar ve otomasyon senaryosu çalıştırır, ekranda Türkçe kalmamalı; `araclar/i18n/i18n.test.mjs` ve `test_i18n_py.py` saklı metin desenini sınar.
+**Anahtar:** i18n, sunucu, contextvar, AsyncLocalStorage, saklı metin, veri dili, Emanet
+
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.

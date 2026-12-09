@@ -77,3 +77,36 @@ test('statik öğe: betik sayfa yüklenmeden __() ile yazdıysa ikinci kez çevr
   assert.equal(oge.nit['aria-label'], 'Stop motion');
   assert.deepEqual(g.i18nEksik(), []);
 });
+
+test('sunucu: dil istek başına (I18N_DIL); katalog sonradan yüklenebilir; __v veri değeri', () => {
+  const g = yukle({}, 'tr');
+  delete g.window; // sunucuda pencere yok gibi davran: dil kancası belirler
+  g.I18N_EN = { 'Kayıt bulunamadı.': 'Record not found.', '{0} kayıt': '{0, plural, one {# record} other {# records}}', 'Forklift arızası': 'Forklift failure' };
+  let d = 'tr'; g.I18N_DIL = () => d;
+  assert.equal(g.__('Kayıt bulunamadı.'), 'Kayıt bulunamadı.');
+  d = 'en';
+  assert.equal(g.__('Kayıt bulunamadı.'), 'Record not found.');
+  assert.equal(g.__('{0} kayıt', [1]), '1 record');
+  assert.equal(g.__('{0} kayıt', ['6,5']), '6.5 records');
+  assert.equal(g.__v('Forklift arızası'), 'Forklift failure');
+  assert.equal(g.__v('Kullanıcının yazdığı ad'), 'Kullanıcının yazdığı ad');
+  assert.deepEqual(g.i18nEksik(), []);
+});
+
+test('__d: saklı Türkçe metin katalog deseniyle çevrilir; parçalar ve sayı ekleri de', () => {
+  const g = yukle({ 'Roller atandı: {0}': 'Roles assigned: {0}', 'Çağrıların {0} {1} çözüyor': '{1} resolves {0} of calls',
+    '{0} kayıt': '{0, plural, one {# record} other {# records}}', 'Yedek yok': 'No backup', '{0} dk': '{0} min' });
+  assert.equal(g.__d('Roller atandı: Ali'), 'Roles assigned: Ali');
+  assert.equal(g.__d("Çağrıların %67'sini Deniz Aksoy çözüyor"), 'Deniz Aksoy resolves 67% of calls');
+  assert.equal(g.__d('Yedek yok'), 'No backup');
+  assert.equal(g.__d('Kullanıcının kendi yazdığı çağrı metni'), 'Kullanıcının kendi yazdığı çağrı metni');
+  assert.deepEqual(g.i18nSunucuEksik(), ['Kullanıcının kendi yazdığı çağrı metni']);
+  assert.equal(g.__d('Already English'), 'Already English');
+  assert.equal(g.__d('Yedek yok → Yedek yok (2/3)'), 'No backup → No backup (2/3)');
+});
+
+test('değer katalogda anahtarsa çevrilir; kelimeye yapışık yer tutucu desen olmaz', () => {
+  const g = yukle({ '{0} çözüyor': '{0} resolves it', 'Sorter arızası': 'Sorter failure', '{0} çözüm{1}': '{0} resolutions{1}' });
+  assert.equal(g.__('{0} çözüyor', ['Sorter arızası']), 'Sorter failure resolves it');
+  assert.equal(g.__d('Konuyu bilen çözümü baştan yazar'), 'Konuyu bilen çözümü baştan yazar');
+});

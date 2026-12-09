@@ -24,7 +24,7 @@ const AYAR = JSON.parse(fs.readFileSync(path.join(KOK, 'i18n.json'), 'utf8'));
 const TR = /[çğıöşüÇĞİÖŞÜ]/, HARF = /[A-Za-zÇĞİÖŞÜçğıöşü]/;
 const KOD = /=>|;(?! |$)|[{}]|^[.#[]|^\/|:\/\/|^\w+\(|\$\{|^--|^[a-z]+[A-Z]\w*$|\.(js|css|json|html|png|svg|py|csv)$|^[\w-]+:\{\d+\}|\w\/\{\d+\}|\$\{\d+\}\$/;
 const SINIF = /^[a-z0-9{}_]+(?:-[a-z0-9{}_-]+)?(?: [a-z0-9{}_]+(?:-[a-z0-9{}_-]+)?)*$/;
-const SQL = /\b(CREATE|SELECT|INSERT|UPDATE|DELETE FROM|NOT NULL|INTEGER|PRIMARY KEY|PRAGMA|ORDER BY|GROUP BY|LEFT JOIN)\b/;
+const SQL = /\b(CREATE|SELECT|INSERT|UPDATE|DELETE FROM|NOT NULL|INTEGER|PRIMARY KEY|PRAGMA|ORDER BY|GROUP BY|LEFT JOIN)\b|^\s*(AND|OR|WHERE) [\w.]+ ?(=|<|>|IN\b|IS\b|LIKE\b)/;
 function globla(desen) {
   const parca = desen.split('/'), dosya = parca.pop(), klasor = path.join(KOK, ...parca);
   if (!fs.existsSync(klasor)) return [];
@@ -37,6 +37,10 @@ const DOKUNMA = new Set(AYAR.dokunma || []), DOKUNMA_D = (AYAR.dokunma_desen || 
 export function arayuzMetni(s) {
   if (SINIFLAR.size && s.split(/\s+/).filter((k) => k && !/^\{\d+\}$/.test(k)).every((k) => SINIFLAR.has(k))) return false;
   if (!s || !HARF.test(s) || s.length < 2) return false;
+  // Boşluksuz, Türkçe harfsiz ve /, ?, =, & içeren: adres ya da sorgu ('kartlar?{0}', 'yer={0}')
+  if (!TR.test(s) && !s.includes(' ') && /[/?=&]/.test(s.replace(/\{\d+\}/g, ''))) return false;
+  // Yer tutucular çıkınca üç harfli bir kelime kalmıyorsa ek ya da kod parçasıdır ('{0}nd{1}n')
+  if (/\{\d+\}/.test(s) && !TR.test(s) && !/[A-Za-z]{3,}/.test(s.replace(/\{\d+\}/g, ' '))) return false;
   if (DOKUNMA.has(s) || DOKUNMA_D.some((r) => r.test(s))) return false;
   if (SQL.test(s)) return false;
   // Türkçe harfli ve en az üç kelimelik metin koddan gelmez: ";" ya da "." ile başlasa da arayüz metnidir
@@ -68,7 +72,7 @@ const HARIC_YONTEM = new Set(['querySelector', 'querySelectorAll', 'getElementBy
   'addEventListener', 'removeEventListener', 'indexOf', 'lastIndexOf', 'includes', 'startsWith', 'endsWith', 'split', 'replace', 'replaceAll', 'match', 'matchAll',
   'test', 'exec', 'closest', 'matches', 'getItem', 'setItem', 'removeItem', 'require', 'localeCompare', 'createElement', 'getContext', 'postMessage',
   'getSetting', 'setSetting', 'toLocaleString', 'toLocaleDateString', 'importScripts', 'fetch', 'log', 'warn', 'debug', 'info', 'error', 'time', 'timeEnd',
-  '__', '__a', '__c', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'toggle', 'contains', 'add', 'remove']);
+  '__', '__a', '__c', '__n', '__v', '__d', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'toggle', 'contains', 'add', 'remove']);
 const KARSILASTIR = new Set(['===', '!==', '==', '!=', 'in', 'instanceof', '<', '>', '<=', '>=']);
 
 function haricMi(node, ata) {
@@ -81,10 +85,14 @@ function haricMi(node, ata) {
   if (p.type === 'ImportDeclaration' || p.type === 'ExportNamedDeclaration') return true;
   if (p.type === 'ExpressionStatement' && p.directive) return true;
   if (p.type === 'TaggedTemplateExpression') return true;
+  // Form değeri veridir (sel.value = 'Sevkiyat'): çevrilirse sunucuya İngilizce gider
+  if (p.type === 'AssignmentExpression' && p.right === node && p.left.type === 'MemberExpression' && !p.left.computed && p.left.property.name === 'value') return true;
   if ((p.type === 'CallExpression' || p.type === 'NewExpression') && p.arguments.includes(node)) {
     const c = p.callee, ad = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : '';
     // Genel adlar (add, remove, test…) yalnız yöntem çağrısında dışarıda: yerel add(sev, code, ids, msg) metin alır
-    const yalinIzinli = new Set(['require', '__', '__a', '__c', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'fetch', 'importScripts', 'getComputedStyle']);
+    const yalinIzinli = new Set(['require', '__', '__a', '__c', '__n', '__v', '__d', 'T', 'cev', 'RegExp', 'Symbol', 'define', 'fetch', 'importScripts', 'getComputedStyle']);
+    // Projeye özel: i18n.json "haric_cagri" (ör. api('cagri/' + id) — ilk argüman adrestir)
+    if ((AYAR.haric_cagri || []).includes(ad) && p.arguments[0] === node) return true;
     if (HARIC_YONTEM.has(ad) && (c.type === 'MemberExpression' || yalinIzinli.has(ad))) {
       // setAttribute('title', 'Metin') ikinci argüman metindir; replace(..., 'metin') ikinci argüman metin olabilir
       if (ad === 'setAttribute' && p.arguments.indexOf(node) === 1) return false;
@@ -173,6 +181,7 @@ function tirnakla(s) { return "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'"
 const BASIT = new Set(['Identifier', 'MemberExpression', 'CallExpression', 'Literal', 'ThisExpression', 'TemplateLiteral', 'ArrayExpression', 'NewExpression']);
 
 const iletiler = new Map();   // msgid → [dosya]
+const modulRapor = [];       // sunucu dosyasında modül düzeyinde değişkenli metin (elle ele alınır)
 let degisen = 0;
 
 function dosyaDonustur(dosya) {
@@ -192,6 +201,12 @@ function dosyaDonustur(dosya) {
     if (haricMi(node, ata)) return;
     adaylar.push(node);
   });
+  // Sunucu dosyası (i18n.json "sunucu_kaynaklar"): modül düzeyindeki metin başlangıçta bir kez hesaplanır, o an istek
+  // dili yoktur. Değişkensiz olan __n() ile işaretlenir (gettext N_: metni değiştirmez, katalogda yer alır; gösterimde
+  // __d()/__v() ya da __() argümanı olarak çevrilir). Değişkenli olan rapor edilir.
+  const sunucu = (AYAR.sunucu_kaynaklar || []).some((d) => globla(d).includes(dosya));
+  const islevde = new Set();
+  if (sunucu) walk.fullAncestor(ast, (node, _s, ata) => { if (ata.slice(0, -1).some((a) => /Function/.test(a.type))) islevde.add(node); });
   adaylar.sort((a, b) => (a.end - a.start) - (b.end - b.start));
   const dosyaIleti = [];
   for (const n of adaylar) {
@@ -218,12 +233,18 @@ function dosyaDonustur(dosya) {
       // Türkçe kısa birimler ("{0} sn", "{0} dk", "TL/sa", "{0} adet") Türkçe harfsizdir ama arayüz metnidir
       const birim = /(?:^|[\s\d}/(])(?:sn|dk|sa|adet|gün)(?:$|[\s/).,·])/.test(t) && /\{\d+\}|\d/.test(t);
       const hucre = o.arada && hucreMetni(t);
+      if (!TR.test(t) && !t.includes(' ') && /[/?=&]/.test(t)) { for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n }); continue; }
+      // Yer tutucular çıkınca 3 harfli kelime kalmayan parça ek ya da koddur ('{0}nd{1}n'); hücre metni ayrı kural
+      if (!hucre && !TR.test(t) && !/[A-Za-z]{3,}/.test(t.replace(/\{\d+\}/g, ' '))) { for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n }); continue; }
       if (!t || kodParcasi || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(t.replace(/\{\d+\}/g, '')) || !(birim || hucre || arayuzMetni(t) || arayuzMetni(t.replace(/\{\d+\}/g, ' ').replace(/\s+/g, ' ').trim())) || /\{\{|\}\}/.test(msg)) {
         for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n });
         continue;
       }
       const bas = yalin.slice(0, yalin.indexOf(t)), son = yalin.slice(yalin.indexOf(t) + t.length);
-      parca.push({ k: 'lit', s: bas }); parca.push({ k: 'cagri', ad: '__', msg: t, args }); parca.push({ k: 'lit', s: son });
+      if (sunucu && !islevde.has(n)) {
+        if (args.length) { modulRapor.push(path.relative(KOK, dosya) + ': ' + t.slice(0, 70)); for (const q of o.p) parca.push(q.k === 'txt' ? { k: 'lit', s: q.s } : { k: 'expr', n: q.n }); continue; }
+        parca.push({ k: 'lit', s: bas }); parca.push({ k: 'cagri', ad: '__n', msg: t, args }); parca.push({ k: 'lit', s: son });
+      } else { parca.push({ k: 'lit', s: bas }); parca.push({ k: 'cagri', ad: '__', msg: t, args }); parca.push({ k: 'lit', s: son }); }
       dosyaIleti.push(t); ceviri = true;
     }
     if (!ceviri) continue;
@@ -305,17 +326,25 @@ const katalogYolu = AYAR.katalog && path.join(KOK, AYAR.katalog);
 if (katalogYolu && fs.existsSync(katalogYolu)) { const s = fs.readFileSync(katalogYolu, 'utf8'); Object.assign(katalog, JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1))); }
 const oncekiSayi = Object.keys(katalog).length;
 // Koddaki BÜTÜN __() iletileri (yalnız bu çalıştırmada dönüşenler değil) ve statik HTML metinleri
-const CAGRI = /\b(__a?|__c)\(\s*(?:('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*,\s*)?('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")/g;
+const CAGRI = /\b(__[an]?|__c)\(\s*(?:('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*,\s*)?('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")/g;
 const coz = (q) => q.slice(1, -1).replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, c) => c[0] === 'u' ? String.fromCharCode(parseInt(c.slice(1), 16)) : ({ n: '\n', r: '\r', t: '\t' })[c] || c);
 for (const d of AYAR.kaynaklar) for (const f of globla(d)) for (const m of fs.readFileSync(f, 'utf8').matchAll(CAGRI)) {
   if (m[1] === '__c' && !m[2]) continue;
   const msg = coz(m[3]); iletiEkle(m[1] === '__c' ? coz(m[2]) + '|' + msg : msg, f);
 }
+// Python sunucu kaynakları (donustur_py.py sardı) ve veri değerleri (donustur_py.py .i18n-veri.json'a yazar)
+for (const d of AYAR.py_kaynaklar || []) for (const f of globla(d)) for (const m of fs.readFileSync(f, 'utf8').matchAll(CAGRI)) {
+  if (m[1] === '__c' && !m[2]) continue;
+  iletiEkle(m[1] === '__c' ? coz(m[2]) + '|' + coz(m[3]) : coz(m[3]), f);
+}
+const veriYolu = path.join(KOK, '.i18n-veri.json');
+if (fs.existsSync(veriYolu)) for (const [m, f] of Object.entries(JSON.parse(fs.readFileSync(veriYolu, 'utf8')))) iletiEkle(m, path.join(KOK, f));
 for (const d of AYAR.html || []) for (const f of globla(d)) {
   const h = fs.readFileSync(f, 'utf8').replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi, '');
   for (const m of h.matchAll(/<title>([\s\S]*?)<\/title>/g)) if (arayuzMetni(m[1].trim())) iletiEkle(m[1].trim(), f);
-  for (const m of h.matchAll(/<[a-zA-Z][^>]*\sdata-i18n(?=[\s>])[^>]*>([^<]+)</g)) { const t = m[1].replace(/\s+/g, ' ').trim(); if (t) iletiEkle(t, f); }
-  for (const m of h.matchAll(/<[^>]*data-i18n-attr="([^"]*)"[^>]*>/g)) for (const a of m[1].split(/\s+/)) { const v = new RegExp('\\s' + a + '="([^"]+)"').exec(m[0]); if (v) iletiEkle(v[1].trim(), f); }
+  const varlik = (x) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  for (const m of h.matchAll(/<[a-zA-Z][^>]*\sdata-i18n(?=[\s>])[^>]*>([^<]+)</g)) { const t = varlik(m[1].replace(/\s+/g, ' ').trim()); if (t) iletiEkle(t, f); }
+  for (const m of h.matchAll(/<[^>]*data-i18n-attr="([^"]*)"[^>]*>/g)) for (const a of m[1].split(/\s+/)) { const v = new RegExp('\\s' + a + '="([^"]+)"').exec(m[0]); if (v) iletiEkle(varlik(v[1].trim()), f); }
 }
 const eskiVar = AYAR.eski_sozluk && fs.existsSync(path.join(KOK, AYAR.eski_sozluk));
 let g = null;
@@ -344,4 +373,5 @@ if (AYAR.katalog) {
   if (!DENE) { fs.mkdirSync(path.dirname(yol), { recursive: true }); fs.writeFileSync(yol, 'window.I18N_EN = ' + JSON.stringify(sirali, null, 1) + ';\n'); }
   fs.writeFileSync(path.join(KOK, '.i18n-eksik.json'), JSON.stringify(Object.fromEntries(eksik.map((m) => [m, [...iletiler.get(m)].join(', ')])), null, 1));
 }
+if (modulRapor.length) console.log('Sunucu modül düzeyinde değişkenli metin (' + modulRapor.length + '), elle ele alın:\n  ' + modulRapor.slice(0, 40).join('\n  '));
 console.log(`ileti ${iletiler.size} · değişen ifade ${degisen} · katalogda ${Object.keys(katalog).length} · çevrilemeyen ${eksik.length} (.i18n-eksik.json)` + (DENE ? ' · DENEME (dosya yazılmadı)' : ''));

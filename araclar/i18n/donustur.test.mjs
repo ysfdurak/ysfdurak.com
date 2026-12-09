@@ -57,3 +57,14 @@ test('birleştirici: vurguyla bölünmüş cümle tek ileti, karşılık parçal
   assert.match(oku(d), /__\('Önce \{0\}Kaydet\{1\} düğmesine basın\.', \['<b>', '<\/b>'\]\)/);
   assert.equal(katalog(d)['Önce {0}Kaydet{1} düğmesine basın.'], 'First press {0}Save{1} .');
 });
+
+test('sunucu dosyası: modül düzeyi metin __n() ile işaretlenir, işlev içindeki __()', () => {
+  const d = proje(`const DURUM = 'Kayıt bekliyor';
+function f(n) { return 'Toplam ' + n + ' kayıt bulundu'; }`);
+  const a = JSON.parse(fs.readFileSync(path.join(d, 'i18n.json'), 'utf8')); a.sunucu_kaynaklar = ['web/app.js'];
+  fs.writeFileSync(path.join(d, 'i18n.json'), JSON.stringify(a));
+  calistir('donustur.mjs', d);
+  const k = oku(d);
+  assert.match(k, /const DURUM = __n\('Kayıt bekliyor'\)/);
+  assert.match(k, /__\('Toplam \{0\} kayıt bulundu', \[n\]\)/);
+});
