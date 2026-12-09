@@ -171,6 +171,35 @@ def tara(d, audit=False):
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
+    artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
+    if artik:
+        b('düşük', 'derleme-artigi', f'Derleme/işletim sistemi artığı depoda ({len(artik)} dosya): .gitignore\'a ekle, git rm --cached', artik[0])
+    # Ortak adlar (araclar/portfoy/sozluk.json): kanonu verilmiş kavramda kanon dışı ad bulgu olur; ders içerikleri sayılmaz
+    try:
+        _soz = json.load(open(os.path.join(KOK, 'araclar/portfoy/sozluk.json'), encoding='utf-8'))['kavramlar']
+    except (OSError, ValueError):
+        _soz = []
+    _icerik = re.compile(r'(^|/)(ders|govde|desktop|en)/|(^|/)c\d+\.js$|interview\.js$|kesit\.js$|i18n.*en|/en\.json$')
+    for k in _soz:
+        kanon = k['kanon'] if isinstance(k['kanon'], list) else [k['kanon']] if k['kanon'] else []
+        if not kanon:
+            continue
+        for ad in k['adlar']:
+            if ad in kanon:
+                continue
+            desen = re.compile(r"[>'\"`]\s*" + re.escape(ad).replace("\\'", "\\\\?'") + r"\s*[<'\"`]")
+            for f, s in metin.items():
+                if f.endswith(('.html', '.js', '.jsx', '.ts', '.tsx', '.astro', '.mjs')) and not _icerik.search(f) and desen.search(s):
+                    b('düşük', 'ortak-ad', f'"{ad}" yerine ortak ad: {" / ".join(kanon)} ({k["kavram"]})', f)
+                    break
+    # Dışa aktarma dürüstlüğü: düz .csv veren bağlantıda "Excel'e aktar" yazıyorsa "(CSV)" eki gerekir
+    for f, s in metin.items():
+        if f.endswith(('.html', '.js', '.jsx', '.ts', '.tsx')) and not _icerik.search(f):
+            # Dosya .csv üretiyor/bağlıyor, hiç .xlsx üretmiyor ve düğme ekisiz "Excel'e aktar" diyorsa
+            if re.search(r"\.csv\b|text/csv", s) and not re.search(r"\.xlsx\b|spreadsheetml", s) and \
+                    re.search(r"Excel\\?'e aktar(?![a-zçğıöşü])(?!\s*\(CSV)", s):
+                b('düşük', 'disa-aktarma-adi', "CSV veren düğme 'Excel'e aktar' diyor: 'Excel'e aktar (CSV)' ya da 'CSV indir'", f)
+
     # --- GitHub Actions
     for wf in [f for f in F if f.startswith('.github/workflows/')]:
         t = oku(os.path.join(d, wf))

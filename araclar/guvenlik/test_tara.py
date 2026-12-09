@@ -164,3 +164,22 @@ class KararKurallari(unittest.TestCase):
             self.assertTrue(tara.istisna_mi('deneme-depo', 'lisans', '', bugun='2019-12-31'))
         finally:
             del tara.ISTISNA['deneme-depo']
+
+
+class OrtakAdKurallari(unittest.TestCase):
+    def k(self, dosyalar):
+        return {k for k, _ in kurallar(dosyalar)}
+
+    def test_derleme_artigi(self):
+        self.assertIn('derleme-artigi', self.k({'tests/yuk/__pycache__/s.cpython-313.pyc': ''}))
+        self.assertNotIn('derleme-artigi', self.k({'tests/yuk/senaryo.py': ''}))
+
+    def test_ortak_ad(self):
+        self.assertIn('ortak-ad', self.k({'web/app.js': "btn.textContent = 'Excel indir';"}))
+        self.assertNotIn('ortak-ad', self.k({'web/app.js': "btn.textContent = 'Excel\\'e aktar';"}))
+        self.assertNotIn('ortak-ad', self.k({'ders/menu/index.html': '<b>Kılavuz</b>'}))  # ders içeriği sayılmaz
+
+    def test_csv_excel_adi(self):
+        kotu = "el('a', { href: '/v1/disa/ozet.csv', download: '' }, 'Excel\\'e aktar')"
+        self.assertIn('disa-aktarma-adi', self.k({'web/app.js': kotu}))
+        self.assertNotIn('disa-aktarma-adi', self.k({'web/app.js': kotu.replace("aktar')", "aktar (CSV)')")}))

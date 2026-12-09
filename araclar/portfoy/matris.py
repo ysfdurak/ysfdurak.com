@@ -33,7 +33,7 @@ def main():
     for p in pj or []:
         for r in p['repos']:
             video[r] = ('TR+EN' if p['video'] and p['video'].get('srcEn') else 'TR' if p['video'] else 'yok', p['name'])
-    IK = {'var': '✓ var', 'kismi': '◐ kısmi', 'yok': '✗ yok', 'gerekmez': '— gerekmez'}
+    IK = {'var': '✓ var', 'kismi': '◐ kısmi', 'yok': '✗ yok', 'gerekmez': '— gerekmez', 'planli': '◷ planlı'}
     KK = {'hazir': '✓ hazır', 'kismi': '◐ kısmi', 'yok': '✗ yok', 'gerekmez': '— gerekmez'}
     s = ['# Portföy durum tablosu', '',
          'Üretilen dosya: `python3 araclar/portfoy/matris.py --projeler projeler.json`. Kaynak: `araclar/portfoy/envanter.json`. '
@@ -68,10 +68,11 @@ def main():
             aj = '✗ yok'
         ing = b.get('ingilizce', {})
         kur = b.get('kurum', {})
-        v = video.get(depo, ('— sitede kartı yok' if pj is not None else '?', ''))[0]
+        sk = b.get('site_karti') or {}
+        v = video.get(depo, (('◷ kart ' + sk['tarih'] + ' sonrası' if sk.get('durum') == 'planli' else '— sitede kartı yok') if pj is not None else '?', ''))[0]
         s.append(f"| {depo} | {', '.join(tur)} | {', '.join(b.get('surumler', []))} | {IK.get(ing.get('durum'), '?')} | "
                  f"{KK.get(kur.get('durum'), '?')} | {yk} | {gc} | {aj} | {v} |")
-        if ing.get('durum') in ('yok', 'kismi') and ing.get('degerlendirme'):
+        if ing.get('durum') in ('yok', 'kismi', 'planli') and ing.get('degerlendirme'):
             notlar.append(f"- **{depo}** İngilizce: {ing['degerlendirme']}")
         if kur.get('eksik') and kur.get('durum') in ('kismi', 'yok'):
             notlar.append(f"- **{depo}** kurum kiti: {kur['eksik']}")
