@@ -23,7 +23,7 @@
 | sentetik-veri-atolyesi | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | tesvik-laboratuvari | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | measure-sieve | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
-| sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi (yapımda, PR #17) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
+| sirdas | statik | tarayıcı, telefon (PWA), MCP, Excel eklentisi | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | durus-ergonomi | statik, masaustu | tarayıcı, telefon (PWA), Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | video-zaman-etudu | statik, masaustu | tarayıcı, Windows | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | butce-sapmasi-rapor-otomasyonu | statik, masaustu | tarayıcı (demo), Windows (Python + Excel makrosu) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
