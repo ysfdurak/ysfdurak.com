@@ -9,7 +9,7 @@ hedef=${1:?proje klasörü}; web=${2:-web}
 kaynak=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$hedef/$web" "$hedef/tools/i18n"
 cp "$kaynak/i18n.js" "$hedef/$web/i18n.js"
-cp "$kaynak/i18n_kontrol.py" "$kaynak/donustur_py.py" "$hedef/tools/i18n/"
+cp "$kaynak/i18n_kontrol.py" "$kaynak/donustur_py.py" "$kaynak/gorunen_turkce.js" "$hedef/tools/i18n/"
 [ -n "${3:-}" ] && cp "$kaynak/i18n.py" "$hedef/$3/i18n.py"
 # Node sunucusu varsa (server/): istek dili ara katmanı; server/i18n.js projeye özeldir (katalog yolu), kopyalanmaz
 [ -d "$hedef/server" ] && cp "$kaynak/i18n-sunucu.mjs" "$hedef/server/i18n-sunucu.mjs"
