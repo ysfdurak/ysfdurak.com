@@ -586,6 +586,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/kurulum-prova.sh` bildirim adresi denetimi. Nöbetçinin kendisi durursa: her ölçümde kalp atışı yazar (`sunucu/nobetci.sh` → `kalp`), `scripts/saglik-kontrolu.mjs` 10 dakikada bir `app.ysfdurak.com/nobetci`'yi okur, 30 dakikadan eskiyse "kesinti" issue'su açar; `scripts/kalp.test.mjs` ve `sunucu/test/nobetci-yedek.test.sh` her PR'da koşar.
 **Anahtar:** izleyeni izlemek, kurulmamış nöbetçi, deneme bildirimi, kalp atışı
 
+
+### Nöbetçi HTTP sunmayan kapları her ölçümde "kesinti" saydı
+**Nerede:** Sunucu · `sunucu/nobetci.sh` (10 Aralık 2026)
+**Ne oldu:** `ysf-nobetci ozet 14` postgres ve caddy için iki günde 278'er kesinti gösterdi; uygulamaların hiçbirinde kesinti yoktu. 14 günlük pilot kararlılık kontrolü bu tabloyla yapılacaktı.
+**Kök neden:** Nöbetçi açık portu olan her kaba `/healthz` soruyordu. Postgres 5432'de HTTP konuşmaz, Caddy'nin kendi `/healthz`'i yok; ikisi de her ölçümde "000" döndü. Yalnız 404 "sağlık adresi yok" sayılıyordu.
+**Nasıl yakalandı:** Pilot kararlılık kontrolünde özet tablosunu okurken (kullanıcı ekran görüntüsü).
+**Düzeltme:** HTTP sunmayan ortak kaplar (`NOBETCI_SAGLIK_ATLA`, varsayılan postgres ve caddy) sağlık denetimine girmez; özet de eski kayıttaki bu sahte kesintileri saymaz.
+**Kural:** Bir izleme yeni kurulduğunda ilk özet sıfır sorun göstermeli; "her ölçümde sorun" görünen satır gerçek kesinti değil ölçüm hatasıdır ve kural yazılmadan karar için kullanılmaz.
+**Koruma:** `sunucu/test/nobetci-yedek.test.sh` (postgres ve caddy'ye sağlık sorulmaz, eski kayıt özette sayılmaz; CI'da).
+**Anahtar:** nöbetçi, healthz, sahte kesinti, postgres, caddy, kararlılık
 ### Search Console denetimi ziyaretçi sayıldı, süre "sıfır" göründü
 **Nerede:** Ortak ölçüm · `sunucu/olcum/public/olcum.js`, `sunucu/olcum/src/uygulama.js` (8 Aralık 2026)
 **Ne oldu:** Sitede bir günde 26 ziyaret görünüyordu ama süreler sıfırdı; "süre ölçümü yine bozuldu" sanıldı. Sorgu, 26 oturumun hepsinin aynı olduğunu gösterdi: 2 olay, 0 saniye, doğrudan giriş, aynı saniyede bir masaüstü bir telefon, 45 saniye arayla 13 rehber sayfası.
