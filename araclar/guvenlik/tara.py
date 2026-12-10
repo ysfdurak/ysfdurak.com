@@ -25,7 +25,8 @@ KOK = os.path.dirname(os.path.dirname(BURASI))  # ysfdurak.com deposunun kökü 
 # docs/ORTAK_ARAYUZ.md: (yasak biçim, doğru biçim). Yalnız görünen metinde geçen, başka anlamı olmayan biçimler.
 SOZLUK = [
     (r'>\s*Kaynak kodu\s*<|[\'"]Kaynak kodu[\'"]', 'Kaynak kod'),
-    (r'>\s*Sorun bildir\b|[\'"]Sorun bildir\b', 'Geri bildirim'),
+    # "Sorun bildir" burada yasak değil: belirli bir içerikteki hatayı bildiren düğmenin ortak adı (araclar/portfoy/sozluk.json).
+    # Genel görüş formu "Geri bildirim"dir; bu ayrımı sözlük denetimi (ortak-ad) yapar.
 ]
 
 
