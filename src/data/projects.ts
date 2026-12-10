@@ -196,7 +196,7 @@ export const PROJECTS: Project[] = [
       { title: '7 israf nedir? İsraf çeşitleri ve örnekleri', url: '/tr/rehber/7-israf-nedir/' },
       { title: 'Zaman etüdü için video çekimi ve çalışan bilgilendirme şablonu', url: '/tr/rehber/zaman-etudu-video-cekimi-calisan-bilgilendirme/' },
     ],
-    tech: ['JavaScript', 'IndexedDB', 'C#', 'WPF', '.NET 8', 'SQLite', 'Excel (OpenXML)', 'Cloudflare Workers', 'GitHub Actions'],
+    tech: ['JavaScript', 'IndexedDB', 'C#', 'WPF', '.NET 10', 'SQLite', 'Excel (OpenXML)', 'Cloudflare Workers', 'GitHub Actions'],
     shots: [
       { src: '/img/video-zaman-etudu/olcum.webp', srcEn: '/img/video-zaman-etudu/olcum-en.webp', w: 1440, h: 900, alt: { tr: 'Ölçüm: gerçek bir kargo ayrıştırma videosunda adım adım zamanlama; adım düğmelerinde yeterlilik, zaman çizgisinde sınıf renkleri', en: 'Measure: step-by-step timing on real parcel-sorting footage; sufficiency on the step buttons, class colours on the timeline' } },
       { src: '/img/video-zaman-etudu/analiz.webp', srcEn: '/img/video-zaman-etudu/analiz-en.webp', w: 1440, h: 900, alt: { tr: 'Analiz: 5 çevrimde standart süre 4,955 sn, takt 4 sn ile doluluk %124, gereken gözlem sayısı ve çevrim değişkenliği', en: 'Analysis: over 5 cycles the standard time is 4.955 s, 124% of a 4 s takt, with required observations and cycle variation' } },
@@ -1937,7 +1937,7 @@ export const PROJECTS: Project[] = [
       solution: [
         'Kesit SQL: 296 ders ve 2.006 alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları',
         'Kesit Power BI: 159 ders ve 1.444 alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan 24 örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı',
-        'Kesit Python: 157 ders ve 3.265 alıştırma; tarayıcıda gerçek Python (Pyodide), otomasyondan makine öğrenmesine ve LLM uygulamalarına, 250 Arena problemi',
+        'Kesit Python: 158 ders ve 3.275 alıştırma; tarayıcıda gerçek Python (Pyodide), otomasyondan makine öğrenmesine ve LLM uygulamalarına, 250 Arena problemi',
         'Kesit İstatistik: 30 modülde 120 ders; her derste Kesit verisiyle 3 uygulamalı görev (360), ders başına Python defteri ve modül başına Excel kitabı; sonucu iş kararına çevirme, her açılışta yeni sayı üreten alıştırma atölyesi',
         'Kesit Excel: 167 ders ve 607 alıştırma; tarayıcıdaki Excel ızgarasında Türkçe formül adları, özet tablo, Power Query, veritabanı işlevleri, grafik, makro ve Çözücü; her dersin alıştırmaları Excel kitabı olarak da iner; işlev adları gerçek Türkçe Excel’de doğrulandı',
         'SQL, Power BI, Python ve İstatistik’te ortak kurgusal veri setleri (Anadolu Market, Ilgaz Bank, Kanat Havayolları, Lezzet Kurye, Pusula İK, Pedal İzmir); aynı soru farklı araçlarla çözülür',
@@ -1952,7 +1952,7 @@ export const PROJECTS: Project[] = [
       solution: [
         'Kesit SQL: 296 lessons and 2,006 exercises; an in-browser database, 7 dataset packs to install in your own database, six SQL dialects (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena and detective cases',
         'Kesit Power BI: 159 lessons and 1,444 exercises (including building visuals and models); a DAX-emulating engine with 260 functions, 24 sample reports explained step by step, a Desktop practice pack, PL-300 and DP-600 prep',
-        'Kesit Python: 157 lessons and 3,265 exercises; real Python in the browser (Pyodide), from automation to machine learning and LLM apps, 250 Arena problems',
+        'Kesit Python: 158 lessons and 3,275 exercises; real Python in the browser (Pyodide), from automation to machine learning and LLM apps, 250 Arena problems',
         'Kesit Statistics: 120 lessons in 30 modules; 3 hands-on tasks on Kesit data in every lesson (360), a Python notebook per lesson and an Excel workbook per module; turning results into business decisions, a practice workshop that generates new numbers each time',
         'Kesit Excel: 167 lessons and 607 exercises; Turkish formula names, pivots, Power Query, database functions, charts, macros and Solver on an in-browser Excel grid; each lesson’s exercises also download as an Excel workbook; function names verified in real Turkish Excel',
         'Shared fictional datasets across the SQL, Power BI, Python and Statistics apps (Anadolu Market, Ilgaz Bank, Kanat Airlines, Lezzet Kurye, Pusula HR, Pedal İzmir); the same question is solved with different tools',

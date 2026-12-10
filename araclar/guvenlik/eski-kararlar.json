@@ -52,6 +52,16 @@
       "ifade": "GitHub Pages üzerindedir",
       "yeni": "Cloudflare Workers üzerinde yayın (8.12.2026)",
       "tarih": "2026-12-08"
+    },
+    {
+      "depolar": [
+        "video-zaman-etudu",
+        "ysfdurak.com"
+      ],
+      "dosya": "(README\\.md|projects\\.ts|MULAKAT\\.md|MCP_PLANI\\.md|KURULUM\\.md)$",
+      "ifade": "\\.NET 8\\b",
+      "yeni": ".NET 10 (LTS); .NET 8 desteği 10.11.2026'da bitti (10.12.2026)",
+      "tarih": "2026-12-10"
     }
   ]
 }
