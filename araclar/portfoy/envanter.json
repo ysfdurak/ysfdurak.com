@@ -730,6 +730,36 @@
         "durum": "gerekmez",
         "eksik": "Kişisel"
       }
+    },
+    "warehouse-decision-lab": {
+      "tur": [
+        "gizli"
+      ],
+      "muaf": {
+        "istemci": {
+          "gerekce": "Özel depo, yayında değil; herkese açık adresi yok. Yayına alınınca statik türe geçer",
+          "bitis": "2027-03-31"
+        },
+        "ajan": {
+          "gerekce": "Özel depo; depodaki tarayıcı testi (tests/ui_smoke.py, 204 kontrol, telefon ve erişilebilirlik dahil) her PR'da koşar",
+          "bitis": "2027-03-31"
+        },
+        "guvenlik": {
+          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py (9 Aralık 2026: tek bulgu ölçüm kararıydı, giderildi)",
+          "bitis": "2027-03-31"
+        }
+      },
+      "surumler": [
+        "tarayıcı (çevrimdışı tek dosya)",
+        "MCP (salt okunur)"
+      ],
+      "ingilizce": {
+        "durum": "planli",
+        "degerlendirme": "Karar (9 Aralık 2026): yapılsın; konu evrensel. Arayüz, 3B, rapor ve CSV İngilizce, warehouse-decision-lab#2 birleşince \"var\" yapılır"
+      },
+      "kurum": {
+        "durum": "hazir"
+      }
     }
   }
 }
