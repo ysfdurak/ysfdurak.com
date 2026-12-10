@@ -870,7 +870,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** WDL'nin metin envanteri çıkarılırken yarım etiketler görüldü; düzeltilmiş araç portföydeki bütün çeviri kullanan projelerde çalıştırıldı.
 **Düzeltme:** `html_parcalari()`: tam ve yarım etiketler atılır, `title/placeholder/aria-label/alt` değerleri ayrıca denetlenir; SQL'deki `<`/`>` etiket sayılmaz; yer tutucu numarası karşılaştırmada önemsenmez (`numarasiz`). Emanet sözlüğüne 10 metin eklendi.
 **Kural:** Çeviri denetimi ekranda görünen her metni kapsar; ipucu ve ekran okuyucu etiketi de arayüz metnidir. Ortak araç değişince portföydeki bütün kopyalarda eski ve yeni sonuç karşılaştırılır.
-**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI adımı (her projedeki ceviri_kontrol.py kopyası).
+**Koruma:** Araç 10 Aralık 2026'da kaldırıldı (anahtar tabanlı çeviriye geçildi); bu sınıf hata artık oluşmuyor çünkü metin DOM'dan değil koddaki anahtardan çevriliyor. Güncel koruma: `araclar/i18n/test_i18n_kontrol.py` (CI) ve `araclar/guvenlik/tara.py` → `eski-cevirmen` (eski çevirmen geri gelirse haftalık tarama yakalar). Önceki koruma: eski araclar/ceviri/test_ceviri_kontrol.py (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI adımı (her projedeki ceviri_kontrol.py kopyası).
 **Anahtar:** çeviri, i18n, placeholder, aria-label, title, HTML parçası, ceviri_kontrol
 
 ### Çeviri parça girdisi kelimenin içini değiştirdi, paragrafı yarım çevirdi
@@ -880,7 +880,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** WDL'nin İngilizce kipte bütün ekranları gezen tarayıcı testi (görünen metinde Türkçe harf).
 **Düzeltme:** WDL sözlüğünde parça girdisi kalmadı; değişkene bitişik parça desene çevrildi (`'Son çalıştırma: ' + x` → `"Son çalıştırma: {0}"`). Çevirmen kendi ürettiği metni başka metnin içinde çevrilmiş sayar.
 **Kural:** Birleştirilen metin için parça değil desen yazılır; parça girdisi yalnız çok kelimeli ve noktalamalı olabilir. Yeni dil eklenince denetim yalnız statik kalmaz: dili açık tarayıcı testi bütün ekranları gezer.
-**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (tek kelimelik parça girdisi reddedilir) ve `araclar/ceviri/ceviri.test.mjs` (üretilen metin içeride çevrilmiş sayılır); WDL'de tarayıcı testinin İngilizce bölümü CI'da.
+**Koruma:** Araç 10 Aralık 2026'da kaldırıldı (anahtar tabanlı çeviriye geçildi); bu sınıf hata artık oluşmuyor çünkü metin DOM'dan değil koddaki anahtardan çevriliyor. Güncel koruma: `araclar/i18n/test_i18n_kontrol.py` (CI) ve `araclar/guvenlik/tara.py` → `eski-cevirmen` (eski çevirmen geri gelirse haftalık tarama yakalar). Önceki koruma: eski araclar/ceviri/test_ceviri_kontrol.py (tek kelimelik parça girdisi reddedilir) ve eski araclar/ceviri/ceviri.test.mjs (üretilen metin içeride çevrilmiş sayılır); WDL'de tarayıcı testinin İngilizce bölümü CI'da.
 **Anahtar:** çeviri, @parca, desen, yarım çeviri, İngilizce sürüm, WDL
 
 ### DOM çevirmeni çoğulu ve söz dizimini çözemedi ("1 errors", bölünmüş cümle)
@@ -1119,7 +1119,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** İngilizce risk ekranının görüntüsüne bakılırken.
 **Düzeltme:** Birim adı sözlüğe eklendi; Emanet'te tek kelimelik adlar kişi listesiyle sınırlandı.
 **Kural:** Dokunulmaz desen dar tutulur; geniş desen eksik çeviriyi gizler. Desen yazınca kaynakta desene uyan bütün metinler listelenip kişi adı olmayan var mı bakılır.
-**Koruma:** `araclar/ceviri/ceviri.test.mjs` (çevirmenin kuralları) ve her projede İngilizce tarayıcı testi; bu vaka ekran görüntüsünde bulundu, otomatik değil: kaynak metinden kişi adlarını ayırmak için kişi listesi projeye göre değişiyor.
+**Koruma:** Araç 10 Aralık 2026'da kaldırıldı (anahtar tabanlı çeviriye geçildi); bu sınıf hata artık oluşmuyor çünkü metin DOM'dan değil koddaki anahtardan çevriliyor. Güncel koruma: `araclar/i18n/test_i18n_kontrol.py` (CI) ve `araclar/guvenlik/tara.py` → `eski-cevirmen` (eski çevirmen geri gelirse haftalık tarama yakalar). Önceki koruma: eski araclar/ceviri/ceviri.test.mjs (çevirmenin kuralları) ve her projede İngilizce tarayıcı testi; bu vaka ekran görüntüsünde bulundu, otomatik değil: kaynak metinden kişi adlarını ayırmak için kişi listesi projeye göre değişiyor.
 **Anahtar:** çeviri, İngilizce, dokunma, kişi adı, Emanet
 
 ### Yeni yedek betiği güncellenmemiş kaplarda araç aradı
@@ -1139,7 +1139,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** İngilizce tarayıcı testinin ekran görüntüsüne bakılırken (ipucu) ve testin `ceviriEksik()` denetimiyle (noscript).
 **Düzeltme:** `atla(e, nitelik)`: metin kutusunun içeriği atlanır, kendi nitelikleri çevrilir; NOSCRIPT atlananlara eklendi.
 **Kural:** "Kullanıcının yazdığı metin" ile "kutunun arayüz metni" (ipucu, etiket) ayrı şeylerdir; atlama kuralı öğenin içeriğine uygulanır, kendi niteliklerine değil.
-**Koruma:** `araclar/ceviri/ceviri.test.mjs`: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate="no" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.
+**Koruma:** Araç 10 Aralık 2026'da kaldırıldı (anahtar tabanlı çeviriye geçildi); bu sınıf hata artık oluşmuyor çünkü metin DOM'dan değil koddaki anahtardan çevriliyor. Güncel koruma: `araclar/i18n/test_i18n_kontrol.py` (CI) ve `araclar/guvenlik/tara.py` → `eski-cevirmen` (eski çevirmen geri gelirse haftalık tarama yakalar). Önceki koruma: eski araclar/ceviri/ceviri.test.mjs: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate="no" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.
 **Anahtar:** çeviri, İngilizce, textarea, placeholder, noscript, Diyalog
 
 ### Senaryo doğrulaması geçersiz sektörde tanımsız değişkenle çöktü
