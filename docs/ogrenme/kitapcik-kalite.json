@@ -1043,7 +1043,7 @@
               "alt": []
             },
             {
-              "ad": "`script-src 'unsafe-inline'`: ysfdurak.com, İvme, Pusula, Aday, İngilizce Atölyesi. Next.js ve tek dosyalık sayfalar satır içi betik kullanır; daha sıkı yol nonce (her istekte değişen anahtar) ya da özet (hash)",
+              "ad": "`script-src 'unsafe-inline'`: İvme, Pusula, Aday, İngilizce Atölyesi. Next.js ve tek dosyalık sayfalar satır içi betik kullanır; daha sıkı yol nonce (her istekte değişen anahtar) ya da özet (hash). ysfdurak.com 10 Aralık 2026'da (#276) kaldırdı: derleme sonunda her sayfanın satır içi betiklerinin SHA-256 özeti `_headers`'a yazılıyor",
               "alt": []
             },
             {
@@ -6396,10 +6396,10 @@
       "id": "kq-hata-defteri-44",
       "tur": "yaz",
       "soru": "Soru bankası çok satırlı cevapları yarım aldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
-      "cevap": "Ne oldu: `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Düzeltme: Üreteç devam satırını 3 boşlukla da tanıyor. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+      "cevap": "Ne oldu: `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Düzeltme: Üreteç devam satırını 3 boşlukla da tanıyor. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: `emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).",
       "ozet": {
         "konu": "Soru bankası çok satırlı cevapları yarım aldı",
-        "arka": "**Nerede:** Emanet · soru bankası üreteci (commit 8719b52)\n\n**Ne oldu:** `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.\n\n**Kök neden:** Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu.\n\n**Nasıl yakalandı:** Soru bankası okunurken.\n\n**Düzeltme:** Üreteç devam satırını 3 boşlukla da tanıyor.\n\n**Kural:** Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.\n\n**Koruma:** Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+        "arka": "**Nerede:** Emanet · soru bankası üreteci (commit 8719b52)\n\n**Ne oldu:** `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.\n\n**Kök neden:** Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu.\n\n**Nasıl yakalandı:** Soru bankası okunurken.\n\n**Düzeltme:** Üreteç devam satırını 3 boşlukla da tanıyor.\n\n**Kural:** Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.\n\n**Koruma:** `emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).",
         "nerede": "Emanet · soru bankası üreteci (commit 8719b52)",
         "ne": "`HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.",
         "olay": "`HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.",
@@ -6407,7 +6407,7 @@
         "yakalama": "Soru bankası okunurken.",
         "duzeltme": "Üreteç devam satırını 3 boşlukla da tanıyor.",
         "kural": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.",
-        "koruma": "Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+        "koruma": "`emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).",
         "zaman": "",
         "nasil": "",
         "alternatif": "",
@@ -6437,7 +6437,7 @@
       "id": "kq-hata-defteri-44k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Ne yaparsın?",
-      "cevap": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.",
+      "cevap": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: `emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).",
       "unite": "hata-defteri",
       "bolum": "Belge ve içerik doğruluğu",
       "anahtar": [

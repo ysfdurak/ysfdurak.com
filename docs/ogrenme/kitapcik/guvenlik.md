@@ -154,7 +154,7 @@ Eylem sürümü sabit: actions/checkout@v7 gibi
 - Sırdaş: CSP başlıkta değil, sayfanın içinde `<meta http-equiv>` etiketinde. Bilerek: dosya bilgisayardan da açılabilsin diye. Meta etiketi `frame-ancestors`'u desteklemez; onu X-Frame-Options DENY karşılıyor
 - Kesit (GitHub Pages): GitHub Pages başlık eklemeye izin vermez; CSP sayfalarda meta etiketiyle var, X-Frame-Options ve Permissions-Policy yok
 - Video Zaman Etüdü: X-Frame-Options yok; CSP'deki frame-ancestors aynı işi görüyorsa sorun değil, bakılmalı
-- `script-src 'unsafe-inline'`: ysfdurak.com, İvme, Pusula, Aday, İngilizce Atölyesi. Next.js ve tek dosyalık sayfalar satır içi betik kullanır; daha sıkı yol nonce (her istekte değişen anahtar) ya da özet (hash)
+- `script-src 'unsafe-inline'`: İvme, Pusula, Aday, İngilizce Atölyesi. Next.js ve tek dosyalık sayfalar satır içi betik kullanır; daha sıkı yol nonce (her istekte değişen anahtar) ya da özet (hash). ysfdurak.com 10 Aralık 2026'da (#276) kaldırdı: derleme sonunda her sayfanın satır içi betiklerinin SHA-256 özeti `_headers`'a yazılıyor
 - Cross-Origin-Opener-Policy: Destek, Pusula, Diyalog, Sırdaş ve Kesit'te yok
 **Dikkat:** Hiçbir ana sayfa çerez göndermiyor: giriş yapılmadan oturum çerezi oluşmuyor. Doğrusu bu.
 **Anahtar:** HSTS 24/24, meta CSP, GitHub Pages başlık koyamaz, unsafe-inline, nonce, COOP

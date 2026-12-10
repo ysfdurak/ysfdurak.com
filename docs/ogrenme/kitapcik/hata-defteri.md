@@ -442,7 +442,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Soru bankası okunurken.
 **Düzeltme:** Üreteç devam satırını 3 boşlukla da tanıyor.
 **Kural:** Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı.
-**Koruma:** Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.
+**Koruma:** `emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).
 **Anahtar:** girinti varsayımı, sessiz kesilme, girdi ve çıktıyı say
 
 ### Yeni kurala var olan kural numarası verildi
