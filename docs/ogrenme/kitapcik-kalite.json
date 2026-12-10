@@ -1635,8 +1635,8 @@
       "cevap": "İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir. Senin projelerinde: Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
       "ozet": {
         "konu": "Yük testi: 1000 gerçekçi kullanıcı",
-        "arka": "**Nerede:** ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`\n\n**Ne işe yarar:** İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir.\n\n**Senin projelerinde:** Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
-        "nerede": "ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
+        "arka": "**Nerede:** ysfdurak.com → Actions → ortak-yuk-testi (her gece 01:07); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`\n\n**Ne işe yarar:** İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir.\n\n**Senin projelerinde:** Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.",
+        "nerede": "ysfdurak.com → Actions → ortak-yuk-testi (her gece 01:07); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
         "ne": "İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir.",
         "olay": "",
         "kok": "",
@@ -1668,7 +1668,7 @@
         "komşu kipi"
       ],
       "ipuclari": [
-        "ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
+        "ysfdurak.com → Actions → ortak-yuk-testi (her gece 01:07); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
         "Testler › Ekran ve kapasite",
         "İki katman: önce 12 gerçek tarayıcı…"
       ],
@@ -1693,7 +1693,7 @@
         "komşu kipi"
       ],
       "ipuclari": [
-        "ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
+        "ysfdurak.com → Actions → ortak-yuk-testi (her gece 01:07); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`",
         "Testler › Ekran ve kapasite",
         "İki katman: önce 12 gerçek tarayıcı…"
       ],
