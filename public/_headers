@@ -1,5 +1,6 @@
 # Güvenlik başlıkları (Cloudflare statik dosya katmanı). Site yalnızca kendi dosyalarını yükler;
 # CSP dış kaynağa veri gönderilmesini ve başka sitelerin sayfayı çerçeve içine almasını engeller.
+# Satır içi betiklerin özetleri (sha256) derleme sonunda script-src'ye eklenir (scripts/csp-basliklari.mjs).
 # Tek istisna kendi ölçüm servisimiz (olcum.ysfdurak.com): çerezsiz sayfa/arama/uygulamaya geçiş ölçümü (sunucu/olcum).
 /*
   X-Content-Type-Options: nosniff
@@ -8,4 +9,4 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://olcum.ysfdurak.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self' https://olcum.ysfdurak.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://olcum.ysfdurak.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self' https://olcum.ysfdurak.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
