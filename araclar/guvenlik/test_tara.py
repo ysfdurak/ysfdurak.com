@@ -111,6 +111,11 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
 
+    def test_kopya_sapma_ortak_ceviri(self):
+        kaynak = open(os.path.join(tara.KOK, 'araclar/i18n/i18n.js'), encoding='utf-8').read()
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak})})
+        self.assertIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak + '\nwindow.x = 1;\n'})})
+
     def test_kopya_proje_sabiti_serbest(self):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
         yerel = re.sub(r"const VARSAYILAN_DB = .*", "const VARSAYILAN_DB = join(process.env.DATA_DIR || '/data', 'kalkan.db');", sablon)
@@ -173,6 +178,13 @@ class OrtakAdKurallari(unittest.TestCase):
     def test_derleme_artigi(self):
         self.assertIn('derleme-artigi', self.k({'tests/yuk/__pycache__/s.cpython-313.pyc': ''}))
         self.assertNotIn('derleme-artigi', self.k({'tests/yuk/senaryo.py': ''}))
+
+    def test_eski_cevirmen_ve_i18n_denetimi(self):
+        self.assertIn('eski-cevirmen', self.k({'web/ceviri.js': 'new MutationObserver(cevir)'}))
+        self.assertIn('eski-cevirmen', self.k({'ceviri.json': '{}'}))
+        self.assertNotIn('eski-cevirmen', self.k({'web/i18n.js': 'G.__ = function () {}'}))
+        self.assertIn('i18n-denetimi', self.k({'i18n.json': '{}'}))
+        self.assertNotIn('i18n-denetimi', self.k({'i18n.json': '{}', '.github/workflows/test.yml': 'run: python3 tools/i18n/i18n_kontrol.py'}))
 
     def test_ortak_ad(self):
         self.assertIn('ortak-ad', self.k({'web/app.js': "btn.textContent = 'Excel indir';"}))
