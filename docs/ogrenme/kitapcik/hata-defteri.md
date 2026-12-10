@@ -1241,3 +1241,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir projenin compose dosyasında bellek sınırı ya da Node yığını değişirse aynı iş içinde `projeler.json` da güncellenir ve `python3 sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` yerelde 0 fark verir.
 **Koruma:** `sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` (ortak yük testinin plan adımı, `test_ayar_kontrol.py` site kontrolünde). Değişiklik başka depoda yapıldığında bu depodaki PR denetimi onu göremez; bu yüzden fark en geç o gece plan adımında yakalanır ve sabah kontrolü raporlar.
 **Anahtar:** yük testi, NODE_OPTIONS, max-old-space-size, ayar_kontrol, plan adımı, atlanan gece testi
+
+### GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı
+**Nerede:** Bütün depolar · `.github/workflows/*.yml` içindeki `schedule` (Aralık 2026)
+**Ne oldu:** 03:17'ye kurulu ortak yük testi 5–10 Aralık arasında 10:37 ile 17:30 arasında başladı; 10 dakikada bir koşması gereken sağlık kontrolü günde 1–2 kez koştu. Sabah kontrolü gece sonucunu bulamıyor ya da bir gün önceki sonucu okuyordu.
+**Kök neden:** GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı.
+**Nasıl yakalandı:** Sabah kontrolünde çalışmaların `created_at` saatleri cron saatiyle karşılaştırılınca.
+**Düzeltme:** Sunucuda tetikçi (`sunucu/tetik/tetik.py`, `ysf-tetik`): 5 dakikada bir `sunucu/tetik/takvim.txt`'e bakar, zamanı gelen iş akışını `workflow_dispatch` ile başlatır, başaramazsa telefona bildirir. GitHub'ın zamanlanmış koşusu yedek kaldı; ağır iş akışlarında `zaman` işi sunucunun son 20 saatte başlattığı koşu varsa yedeği atlar, eşzamanlılık grubu ayrı olduğu için yedek sunucunun koşusunu iptal etmez.
+**Kural:** Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır.
+**Koruma:** `sunucu/tetik/test_tetik.py` (site kontrolünde): zamanında tek tetikleme, Türkiye saati, bayat zamanın atlanması, hatada tek bildirim ve yeniden deneme; ayrıca bu depodaki her zamanlanmış iş akışının takvimde ve `workflow_dispatch`'li olduğunu denetler. Diğer depoların yeni iş akışları bu testin dışında: onlar için takvim elle güncellenir (depolar arası denetim yok).
+**Anahtar:** GitHub schedule gecikmesi, cron, workflow_dispatch, ysf-tetik, sunucudan tetikleme, gece testi

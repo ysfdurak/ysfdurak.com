@@ -25,7 +25,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 
 ## Değişiklikten önce yerelde
 ```bash
-python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py
+python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py
 node --test araclar/i18n/i18n.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
