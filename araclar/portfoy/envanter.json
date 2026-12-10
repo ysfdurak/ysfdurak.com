@@ -292,16 +292,11 @@
       ],
       "ingilizce": {
         "durum": "var",
-        "not": "Ortak çevirmen, ~2.300 metin, tests/test_ingilizce.py (emanet#22); çağrı metinleri ve Usta modeli Türkçe"
+        "not": "Anahtar tabanlı çeviri (~2.400 ileti), tests/test_ingilizce.py katalogdaki Türkçe kelime kümesiyle denetler (emanet#29); çağrı metinleri ve Usta modeli Türkçe"
       },
       "kurum": {
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
-      },
-      "site_karti": {
-        "durum": "planli",
-        "tarih": "2026-12-10",
-        "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
       }
     },
     "ariza-defteri": {

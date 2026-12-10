@@ -567,6 +567,88 @@ export const PROJECTS: Project[] = [
 
   // ── İş ve ekip ───────────────────────────────────────────────────
   {
+    slug: 'emanet',
+    kurulum: {
+      rehber: GH + 'emanet/blob/main/kurulum/KURULUM.md',
+      paketler: GH + 'emanet/releases',
+      yollar: {
+        tr: ['Kendi sunucusunda Docker (veri kurum ağında kalır)', 'İnternetsiz kurulum: imaj arşivi, SHA256 ile doğrulanır', 'Claude bağlantısı (MCP) kurumda varsayılan kapalı; açmak bir ayar'],
+        en: ['Your own server with Docker (data stays on your network)', 'Offline install: image archive, verified with SHA256', 'The Claude connection (MCP) is off by default in company installs; one setting turns it on'],
+      },
+    },
+    name: 'Emanet',
+    category: 'operasyon',
+    hosting: 'vps',
+    env: 'personal',
+    url: 'https://emanet.ysfdurak.com/',
+    langParam: true, // uygulama ?lang=en okur
+    isaret: 'Emanet',
+    health: '/healthz',
+    repo: GH + 'emanet',
+    tech: ['Python', 'FastAPI', 'scikit-learn', 'SQLite', 'MCP', 'Docker', 'Caddy'],
+    og: '/img/emanet/og.jpg',
+    ogEn: '/img/emanet/og-en.jpg',
+    shots: [
+      { src: '/img/emanet/bugun.webp', srcEn: '/img/emanet/bugun-en.webp', w: 1440, h: 900, alt: { tr: 'Bugün: yedeksiz kritik konular, sık arızalanan cihaz ve vardiya beklemesi; her satırdan yapılacak işe tek tıkla geçiş', en: 'Today: critical topics without backup, a device that keeps failing and shift waiting; each row opens the task in one click' } },
+      { src: '/img/emanet/risk.webp', srcEn: '/img/emanet/risk-en.webp', w: 1440, h: 900, alt: { tr: 'Risk haritası: son 90 günde işi fiilen kimin çözdüğüne göre en riskli konular; kâğıtta bilen ile pratikte çözen sayısı', en: 'Risk map: the riskiest topics by who actually resolved the work in the last 90 days; people who can do it on paper versus in practice' } },
+      { src: '/img/emanet/giderse.webp', srcEn: '/img/emanet/giderse-en.webp', w: 1440, h: 900, alt: { tr: 'Ya giderse: bir kişi 21 gün yokken yedeksiz kalan konu, kaç çağrının ona düşeceği ve beklenen ek bekleme', en: 'If someone is away: topics left without backup when one person is away for 21 days, how many calls would fall to them and the expected extra waiting' } },
+      { src: '/img/emanet/plan.webp', srcEn: '/img/emanet/plan-en.webp', w: 1440, h: 900, alt: { tr: 'Eğitim planı: 60 saatlik bütçeyle kırmızı konu sayısı 4’ten 0’a; kişi başı haftalık sınırla haftalara yayılmış takvim', en: 'Training plan: with a 60-hour budget, red topics drop from 4 to 0; a schedule spread over weeks with a weekly limit per person' } },
+      { src: '/img/emanet/cagri.webp', srcEn: '/img/emanet/cagri-en.webp', w: 1440, h: 900, alt: { tr: 'Çağrı aç (Usta): sorunu kendi cümlenle yaz, model konuyu tahmin eder; emin değilse sorar', en: 'Open a call (Usta): describe the problem in your own words and the model predicts the topic; when unsure, it asks' } },
+    ],
+    demo: {
+      tr: 'Hesap gerekmez. Kurgusal bir deponun (Yıldız Ev & Yaşam) 28 kişisi ve altı aylık çağrılarıyla açılır. “Bugün” ekranındaki 30 saniyelik turla başla: bir çağrı aç, bir kişi üç hafta yoksa neyin durduğunu gör, 60 saatlik eğitim planı çıkar. İlk değişiklikte sana ait bir kopya açılır; başka ziyaretçiler görmez, kopya 24 saat sonra silinir ve demo her gece yeniden üretilir.',
+      en: 'No account needed. It opens with 28 people and six months of calls from a fictional warehouse (Yıldız Ev & Yaşam). Start with the 30-second tour on the “Today” screen: open a call, see what stops if one person is away for three weeks, build a 60-hour training plan. Your first change opens a copy of your own; other visitors do not see it, it is deleted after 24 hours and the demo is regenerated every night.',
+    },
+    tr: {
+      tagline: 'Depoda bilgi tek kişide kalmasın: destek çağrılarını doğru kişiye yönlendiren, “o kişi giderse ne durur?” haritasını çıkaran ve çapraz eğitim planı öneren uygulama.',
+      problem:
+        'Depoda bazı işleri fiilen tek bir kişi çözer; kâğıtta üç kişi bilir görünür ama o kişi izne çıkınca ya da ayrılınca çağrılar beklemeye başlar. Destek çağrıları da çoğu zaman yanlış ekibe gider, çözüm yolu yazılmaz ve aynı sorun her seferinde baştan çözülür. Kimin neye bağlı olduğu ancak bir şey durduğunda ortaya çıkar.',
+      solution: [
+        'Usta: sorunu kendi cümlenle yazarsın, geçmiş çağrılardan öğrenen model konuyu tahmin eder (emin değilse sorar), vardiyada olan uygun kişiyi seçer ve sorunun daha önce nasıl çözüldüğünü gösterir',
+        'Yük tek kişiye yığılmaz: uzmanın üzerinde 3+ açık çağrı varsa ya da vardiyada konunun %60’ından fazlasını tek başına çözüyorsa çağrı konuyu bilen başka birine gider',
+        'Risk haritası beyana değil, son 90 günde işi fiilen kimin çözdüğüne dayanır: yedeksiz konu, yazılı çözüm, pratikten kopmuş yedek, vardiya boşluğu',
+        '“Ya giderse”: bir kişi belirli bir süre yoksa hangi konular yedeksiz kalır, kaç çağrı ona düşer, beklenen ek bekleme ne olur',
+        'Eğitim planı: verilen saat bütçesiyle riski en çok azaltan adımlar (çözümü karta yazmak, yeni kişi yetiştirmek, eski bilgiyi tazelemek); kişi başı haftalık sınırla haftalara yayılmış takvim ve takibi',
+        'Devir süreci: ayrılan kişinin işleri aşamalarla devredilir, her aşama gerçek çağrıyla ölçülür; çıkışa yetişme kontrolü ve tutanak',
+        'Otomasyon: kilit açma, kurulum talebi, toplu arıza gibi çağrılar üç seviyeli yetkiyle insansız çözülür; Teams, kimlik ve kurulum sistemleri demoda simüle edilir',
+        'Gerçek veriyle sınandı: bir BT şirketinin ServiceNow kaydı (24.905 olay) sütun adları değiştirilmeden yüklendi; puanlanan 286 konunun hepsinde sonuç ayrı bir hesapla aynı çıktı',
+        'Aynı çekirdek MCP sunucusu olarak da çalışır (28 araç); Türkçe ve İngilizce arayüz',
+      ],
+    },
+    en: {
+      tagline: 'Keep knowledge from staying with one person in the warehouse: an app that routes support calls to the right person, maps “what stops if that person leaves?” and suggests a cross-training plan.',
+      problem:
+        'In a warehouse some work is in practice resolved by a single person; on paper three people know it, but when that person goes on leave or quits, calls start waiting. Support calls often go to the wrong team, the fix is not written down and the same problem is solved from scratch every time. Who depends on whom only shows when something stops.',
+      solution: [
+        'Usta: you describe the problem in your own words; a model trained on past calls predicts the topic (asks when unsure), picks a suitable person on shift and shows how the problem was solved before',
+        'Work does not pile onto one person: if the expert has 3+ open calls or alone resolves more than 60% of the topic on that shift, the call goes to someone else who knows it',
+        'The risk map is based not on what people claim but on who actually resolved the work in the last 90 days: topics without backup, written solutions, backups out of practice, shift gaps',
+        '“If someone is away”: which topics are left without backup while one person is away, how many calls would fall to them and the expected extra waiting',
+        'Training plan: the steps that cut risk most within an hour budget (writing the fix on a card, training a new person, refreshing old knowledge); a schedule spread over weeks with a weekly limit per person, and tracking',
+        'Handover: a leaver’s work is handed over in stages, each stage measured with real calls; a check that it finishes before the last day, and a record',
+        'Automation: calls such as unlocking accounts, installation requests and mass outages are resolved without a person under three permission levels; Teams, identity and installation systems are simulated in the demo',
+        'Tested on real data: an IT company’s ServiceNow log (24,905 incidents) was loaded with its column names unchanged; for all 286 scored topics the result matched a separate calculation',
+        'The same core runs as an MCP server (28 tools); English and Turkish interface',
+      ],
+    },
+    decisions: {
+      tr: [
+        'Risk beyana değil kayda dayanır: “kim biliyor?” anketi yerine işi fiilen kimin çözdüğü sayılır; kâğıtta bilen ile pratikte çözen ayrı gösterilir',
+        'Usta ile Emanet birbirine karşı çalışmasın diye yönlendirme açık bir kuralla dengelenir: model “kime verilirdi”yi öğrenir, kural tek kişiye yığılmayı keser',
+        'Eğitim planı saat bütçesiyle kurulur ve depo gerçeğine uyar: personel iş varken uzun süre eğitime çekilemez, bu yüzden kısa oturumlar ve kişi başı haftalık sınır',
+        'Gerçek çağrı metinleri siteye yüklenmez; kendi verisiyle denemek isteyen uygulamayı kendi bilgisayarında ya da sunucusunda kurar, veri makineden çıkmaz',
+        'Kalıcı veri ve sürekli açık MCP sunucusu gerektiği için kendi sunucumda (VPS) konteynerde çalışır; kurumda MCP varsayılan kapalıdır',
+      ],
+      en: [
+        'Risk rests on records, not claims: instead of a “who knows this?” survey it counts who actually resolved the work; knowing on paper and resolving in practice are shown separately',
+        'So that Usta and Emanet do not work against each other, routing is balanced by an explicit rule: the model learns “who it would have gone to”, the rule stops work piling onto one person',
+        'The training plan is built on an hour budget and fits warehouse reality: staff cannot be pulled into training for long while there is work, hence short sessions and a weekly limit per person',
+        'Real call texts are never uploaded to the site; to try it with your own data you install the app on your own computer or server and the data never leaves the machine',
+        'It needs persistent data and an always-on MCP server, so it runs in a container on my own server (VPS); in company installs MCP is off by default',
+      ],
+    },
+  },
+  {
     slug: 'pusula',
     caseStudy: {
       tr: { role: "İşlerin e-posta, mesaj ve Excel arasında dağıldığını görüp şirkette birkaç kişiyle denemek için başladım. Neyin ekleneceği, neyin çıkarılacağı, Outlook’a uygun bildirimler, Google ile giriş ve MCP araç listesi benim kararlarım; kod yapay zekâ (Claude) ile yazıldı. Pusula, aynı çekirdek üzerinde web ve MCP ikili yapısını ilk kurduğum proje." },

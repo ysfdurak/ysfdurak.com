@@ -123,6 +123,16 @@ export const GUVENCE: Record<string, Guvence> = {
     yuk: TARAYICIDA,
     veri: CIHAZDA('Hesap gerekmez; veri bilgisayarınızdan çıkmaz.', 'No account needed; your data never leaves your computer.'),
   },
+  emanet: {
+    islev: test(184, 'Risk puanı gerçek bir ServiceNow kaydında ayrı bir hesapla karşılaştırıldı; İngilizce ekranlar tarayıcıyla gezilir.', 'The risk score was compared with a separate calculation on a real ServiceNow log; the English screens are browsed in a real browser.'),
+    guvenlik: GUVENLI('Ziyaretçiler birbirinin çağrılarını görmez; Claude bağlantısı (MCP) anahtar ister.', 'Visitors never see each other’s calls; the Claude connection (MCP) requires a key.'),
+    yuk: {
+      durum: 'sirada',
+      tr: 'Bir depoda aynı anda çoğu zaman birkaç düzine kişi kullanır. 500 kişi aynı anda kullanırken hata çıkmadı ama yavaşladı (yanıtların %95’i 4,1 sn içinde); 1000 kişilik ölçüm sırada.',
+      en: 'A warehouse usually has a few dozen people using it at once. With 500 people at once there were no errors but it slowed down (95% of responses within 4.1 s); the 1,000-user measurement is pending.',
+    },
+    veri: CIHAZDA('Demo verisi kurgusaldır; ilk değişiklikte açılan kopyanız 24 saat sonra silinir. Gerçek çağrı metinleri siteye yüklenmez.', 'Demo data is fictional; the copy opened on your first change is deleted after 24 hours. Real call texts are never uploaded to the site.'),
+  },
   'termin-olasiligi': {
     islev: test(36, 'Olasılık hesabı yapan motor ayrıca test edilir.', 'The engine that computes the probabilities is tested separately.'),
     guvenlik: GUVENLI(),
