@@ -12,7 +12,8 @@ import i18n  # noqa: E402
 KAT = {'Kayıt bulunamadı.': 'Record not found.', '{0} kayıt': '{0, plural, one {# record} other {# records}}',
        'Forklift arızası': 'Forklift failure', '{0} ile {1}': '{1} with {0}',
        'durum {0}': '{0, select, acik {open} other {closed}}', 'Roller atandı: {0}': 'Roles assigned: {0}',
-       'Çağrıların {0} {1} çözüyor': '{1} resolves {0} of calls', '{0} çözüm{1}': '{0} resolutions{1}'}
+       'Çağrıların {0} {1} çözüyor': '{1} resolves {0} of calls', '{0} çözüm{1}': '{0} resolutions{1}',
+       'En benzer {0} geçmiş çağrının {1} tanesini o çözmüş.': '{1} of the {0} most similar past calls were resolved by them.'}
 
 
 class Calisma(unittest.TestCase):
@@ -46,6 +47,10 @@ class Calisma(unittest.TestCase):
         self.assertEqual(i18n.desen_cevir("Çağrıların %67'sini Deniz Aksoy çözüyor"), 'Deniz Aksoy resolves 67% of calls')
         self.assertEqual(i18n.desen_cevir('Konuyu bilen çözümü yazar'), 'Konuyu bilen çözümü yazar')
         self.assertEqual(i18n.__('{0} ile {1}', ['Forklift arızası', 'Roller atandı: Ali']), 'Roles assigned: Ali with Forklift failure')
+        # art arda eklenmiş cümleler (Emanet atama nedeni): her cümle ayrı; katalogda olmayan cümle Türkçe kalır
+        self.assertEqual(i18n.desen_cevir('Roller atandı: Ali. En benzer 15 geçmiş çağrının 3 tanesini o çözmüş.'),
+                         'Roles assigned: Ali. 3 of the 15 most similar past calls were resolved by them.')
+        self.assertEqual(i18n.desen_cevir('Serbest not. İkinci cümle.'), 'Serbest not. İkinci cümle.')
         i18n.dil_geri_al(j)
 
     def test_eksik_listelenir(self):
