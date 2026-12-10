@@ -1171,3 +1171,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Dış bağlantı kontrolü "sayfa yok" ile "bu makineden ulaşılamıyor"u ayırır; ikincisi kırık sayılmaz ama raporda kalır.
 **Koruma:** `scripts/dis-baglanti-kontrolu.mjs` → `YURT_DISINA_KAPALI` ve `BAGLANTI` sınıflandırması (dış bağlantı iş akışı her pazartesi). Erişim engeli otomatik doğrulanamıyor: raporda "doğrulanamadı" görünen adres ayda bir tarayıcıdan elle açılır.
 **Anahtar:** dış bağlantı, kvkk.gov.tr, zaman aşımı, GitHub Actions, yurt dışı, is-izleme
+
+### Gece yük testi Pusula'yı canlıdan farklı bellek ayarıyla ölçtü
+**Nerede:** Ortak yük testi · `sablonlar/kurum-paketi/yuk/ortak/projeler.json` (9 Aralık 2026)
+**Ne oldu:** Pusula 1000 kişi ve 30 günlük veride "JavaScript heap out of memory" ile düştü, isteklerin %78'i hata. İki gece aynı sonuç "bulgu" diye raporlandı.
+**Kök neden:** Test kaydı Pusula'yı 512m kapta ve `NODE_OPTIONS`'sız açıyordu (Node yığını ~256 MB). Canlı `deploy/docker-compose.ortak.yml` 1g kap ve `--max-old-space-size=768` kullanıyordu. Ayar iki yerde elle tutuluyordu; canlı değişince test kaydı güncellenmedi. Aynı eksik kurum kitinde de vardı (`kurulum/compose.yml`'de `NODE_OPTIONS` yok).
+**Nasıl yakalandı:** Yük testinin günlüğü ile canlı compose dosyası karşılaştırılınca.
+**Düzeltme:** Test kaydı canlıyla aynı (ysfdurak.com #268), kurum kiti düzeltildi (pusula #58).
+**Kural:** Yük testi kabı projenin gerçek kurulum ayarıyla (bellek sınırı, Node yığını) açılır; ayar kopyalanmaz, karşılaştırılır.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` her ortak yük testinden önce (plan adımı) `mem` ve `--max-old-space-size` değerlerini depodaki compose dosyasıyla karşılaştırır, fark varsa testi durdurur; `test_ayar_kontrol.py` (site kontrolü) bu vakayı içerir.
+**Anahtar:** yük testi, bellek, NODE_OPTIONS, max-old-space-size, heap out of memory, Pusula, compose
