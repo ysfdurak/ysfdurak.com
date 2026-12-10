@@ -10,7 +10,8 @@ kuralı haftalık taramada yasak biçimleri yakalar.
 | Kavram | Kullan | Kullanma | Not |
 |---|---|---|---|
 | Depo bağlantısı | **Kaynak kod** | Kaynak kodu, GitHub, Source | İngilizce arayüzde *Source code* |
-| Görüş ve hata bildirimi | **Geri bildirim** | Sorun bildir, Görüş bildir | İngilizcede *Feedback* |
+| Genel görüş formu | **Geri bildirim** | Görüş bildir | İngilizcede *Feedback* |
+| Belirli bir içerikteki (ders, soru) hatayı bildirme | **Sorun bildir** | Hata bildir | Geri bildirimden ayrı iş: o içerik için kayıt açar (`araclar/portfoy/sozluk.json`, 9 Aralık 2026) |
 | Claude bağlantısı | **Claude ile kullan (MCP)** | MCP, Claude'a bağla | MCP'si olan her projede başlıkta |
 | Dil düğmesi (Türkçe arayüzde) | **English** | EN, TR EN, İngilizce | İngilizce arayüzde *Türkçe* |
 | Örnek veriyle açılış | **Örnek veriyle dene** | Demo, Örnek veri | Etiket: **Örnek veri** rozeti |

@@ -25,11 +25,13 @@ const gh = async (yol, secenek = {}) => {
   return r.status === 204 ? null : r.json();
 };
 
-// cron ifadesinden "en geç kaç günde bir çalışmalı" (bir gün pay ile)
+// cron ifadesinden "en geç kaç günde bir çalışmalı" (pay ile)
 function azamiGun(cron) {
   const [, , gun, , haftaGunu] = cron.trim().split(/\s+/);
   if (gun && gun !== '*' && !gun.startsWith('*/')) return 32;   // ayda bir
-  if (haftaGunu && haftaGunu !== '*') return 8;                 // haftada bir
+  // haftada bir: 10 gün. GitHub zamanlanmış çalışmayı saatlerce geciktirebiliyor ya da hiç başlatmıyor (7 Aralık 2026'da dış
+  // bağlantı kontrolü atlandı); 8 günlük eşik tek kaçan çalışmada alarm veriyordu. İki hafta üst üste kaçarsa yine yakalanır.
+  if (haftaGunu && haftaGunu !== '*') return 10;
   return 2;                                                      // günlük ya da daha sık
 }
 

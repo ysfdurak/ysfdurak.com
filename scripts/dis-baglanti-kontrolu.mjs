@@ -8,7 +8,8 @@
 //   🟠 başka yere : yönlendirme sonunda başka bir alan adına varıldı (ör. alt alan adı → github.io)
 //   🟡 yönlendirme: aynı alan adında farklı yola gidildi (genelde zararsız, adres güncellenebilir)
 //   ⚪ atlandı    : botları engelleyen siteler (LinkedIn) ya da mailto
-//   ⚪ doğrulanamadı: sunucunun sertifika zinciri eksik (ör. kvkk.gov.tr). Tarayıcılar eksik halkayı kendisi
+//   ⚪ doğrulanamadı: sunucunun sertifika zinciri eksik (ör. kvkk.gov.tr) ya da yurt dışı bağlantıyı kabul etmeyen
+//                   kamu sitesi (*.gov.tr, YURT_DISINA_KAPALI). Tarayıcılar eksik halkayı kendisi
 //                   tamamlayıp açar, Node açamaz; kırık sayılmaz, raporda elle bakılsın diye görünür.
 // https://ysfdurak.com/... ile yazılmış mutlak bağlantılar internete gidilmeden dist/ içinde aranır
 // (yeni eklenen sayfa henüz yayında olmadığı için canlıda 404 verir).
@@ -28,6 +29,12 @@ const BEKLENEN = [
   [/^https:\/\/aday\.ysfdurak\.com\/$/, /\/workspace$/], // Aday Atölyesi kök adresi çalışma alanına açılır
 ];
 const SERTIFIKA = /CERT|SIGNATURE|ISSUER|SELF_SIGNED/;
+// Yurt dışındaki veri merkezlerinden gelen bağlantıyı kabul etmeyen Türk kamu siteleri (GitHub makineleri ABD'de).
+// Bu sitelerde bağlantı kurulamaması (zaman aşımı, bağlantı reddi) sayfa kırık demek değildir: "doğrulanamadı" olur ve
+// raporda elle bakılsın diye görünür. 4xx/5xx yanıtı gelirse yine kırıktır. (10 Aralık 2026: kvkk.gov.tr iki koşuda
+// UND_ERR_CONNECT_TIMEOUT verdi; 30 Kasım'da sertifika nedeniyle "doğrulanamadı"ydı.)
+const YURT_DISINA_KAPALI = [/(^|\.)gov\.tr$/];
+const BAGLANTI = /CONNECT_TIMEOUT|ECONNREFUSED|ECONNRESET|ETIMEDOUT|zaman aşımı|UND_ERR_SOCKET/;
 const IZINLI_GECIS = [
   [/^github\.com$/, /^(codeload\.github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)$/],
 ];
@@ -108,7 +115,7 @@ const normal = (h) => h.replace(/^www\./, '');
 function sinifla(adres, sonuc) {
   const ilk = new URL(adres);
   if (ATLA.some((r) => r.test(ilk.hostname))) return 'atlandi';
-  if (sonuc.hata) return SERTIFIKA.test(sonuc.hata) ? 'dogrulanamadi' : 'kirik';
+  if (sonuc.hata) return SERTIFIKA.test(sonuc.hata) || (YURT_DISINA_KAPALI.some((r) => r.test(ilk.hostname)) && BAGLANTI.test(sonuc.hata)) ? 'dogrulanamadi' : 'kirik';
   const son = sonuc.zincir.at(-1);
   if (son.durum >= 400) return 'kirik';
   const varis = new URL(son.adres);
