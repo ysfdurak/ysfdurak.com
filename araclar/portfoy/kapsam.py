@@ -104,8 +104,9 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
             gerek("durum", var("DURUM.md"), "DURUM.md yok")
             gerek("dependabot", var(".github", "dependabot.yml"), "dependabot.yml yok")
             if (b.get("kurum") or {}).get("durum") == "hazir":
-                kurulum = [f for f in os.listdir(d) if f.upper().startswith("KURULUM")] + \
-                    [f for f in (os.listdir(os.path.join(d, "kurulum")) if os.path.isdir(os.path.join(d, "kurulum")) else []) if f.upper().startswith("KURULUM")]
+                # Rehber kökte, kurulum/ ya da docs/ altında olabilir (Sorgu Haritası docs/KURULUM.md kullanır).
+                kurulum = [f for k in ("", "kurulum", "docs") if os.path.isdir(os.path.join(d, k))
+                           for f in os.listdir(os.path.join(d, k)) if f.upper().startswith("KURULUM")]
                 gerek("kurum", bool(kurulum), "kurum kiti 'hazır' yazıyor ama KURULUM.md yok")
             if b.get("ajan") == "depo":
                 gerek("ajan", var("tests", "yuk", "senaryo.py"), "ajan 'depo' denmiş ama tests/yuk/senaryo.py yok")
