@@ -332,6 +332,18 @@ def tara(d, audit=False):
         import yaml
     except ImportError:
         yaml = None
+    def node_imaji(dc, s):
+        """Hizmetin imajı Node mu? build bağlamındaki Dockerfile'a, build yoksa compose'un yanındaki Dockerfile'a bakılır."""
+        kok = os.path.dirname(dc)
+        b_ = s.get('build')
+        if isinstance(b_, dict):
+            yol = os.path.join(kok, str(b_.get('context', '.')), str(b_.get('dockerfile', 'Dockerfile')))
+        elif b_ is not None:
+            yol = os.path.join(kok, str(b_), 'Dockerfile')
+        else:
+            yol = os.path.join(kok, 'Dockerfile')
+        yol = os.path.normpath(os.path.join(d, yol))
+        return os.path.isfile(yol) and bool(re.search(r'^FROM\s+\S*node:', oku(yol), re.M))
     for dc in [f for f in F if re.search(r'(^|/)(docker-)?compose[^/]*\.ya?ml$', f)]:
         t = oku(os.path.join(d, dc))
         if not yaml:
@@ -356,6 +368,19 @@ def tara(d, audit=False):
                 b('düşük', 'compose-bellek', f'{ad}: bellek sınırı yok', dc)
             if not (s.get('logging') or {}).get('options', {}).get('max-size'):
                 b('düşük', 'compose-kayit', f'{ad}: kayıt boyutu sınırı yok', dc)
+            # Node yığın tavanı (10 Aralık 2026, Arıza Defteri): tavan yazılmazsa Node sınırı sunucu belleğine göre
+            # seçer (256 MB'lık kapta 262 MB), belleği geç toplar ve kap sınıra vurur. Kap sınırının en çok %80'i.
+            if s.get('mem_limit') and node_imaji(dc, s):
+                ortam = s.get('environment') or {}
+                if isinstance(ortam, list):
+                    ortam = dict(str(x).split('=', 1) for x in ortam if '=' in str(x))
+                m = re.search(r'--max-old-space-size=(\d+)', str(ortam.get('NODE_OPTIONS', '')))
+                lim = str(s['mem_limit']).lower(); sayi = float(re.match(r'[\d.]+', lim).group())
+                sinir_mb = sayi * 1024 if lim.endswith('g') else sayi / 1048576 if lim.isdigit() else sayi
+                if not m:
+                    b('orta', 'compose-node-tavan', f'{ad}: NODE_OPTIONS --max-old-space-size yok (kap sınırı {int(sinir_mb)} MB; tavan sınırın ~%65\'i olmalı)', dc)
+                elif int(m.group(1)) > 0.8 * sinir_mb:
+                    b('orta', 'compose-node-tavan', f'{ad}: Node tavanı {m.group(1)} MB, kap sınırının %80\'inden büyük ({int(sinir_mb)} MB)', dc)
             for p in s.get('ports') or []:
                 p = str(p)
                 if not vekil and not p.startswith('127.'):
