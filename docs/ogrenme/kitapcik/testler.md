@@ -81,7 +81,7 @@ Kötü test: kodun iç yapısına bağlı; saat, ağ ya da sıraya bağlı; hata
 **Anahtar:** Chromium, tıkla, ekran görüntüsü, zehir gezgini
 
 ### Yük testi: 1000 gerçekçi kullanıcı
-**Nerede:** ysfdurak.com → Actions → ortak-yuk-testi (her gece 03:17); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`
+**Nerede:** ysfdurak.com → Actions → ortak-yuk-testi (her gece 01:07); `HEDEF=<proje> KULLANICI=1000 bash calistir.sh`
 **Ne işe yarar:** İki katman: önce 12 gerçek tarayıcı rol senaryolarıyla gezip trafiği HAR dosyasına kaydeder; sonra bu kayıtlar 1000 sanal kullanıcıya dağıtılıp gerçek düşünme süreleriyle oynatılır. Kullanıcılar 300 saniyeye yayılarak gelir (vardiya başı yığılması). Komşu kipinde VPS'teki diğer projeler de aynı anda yüklenir.
 **Senin projelerinde:** Kapların işlemci ve bellek kullanımı 5 saniyede bir kaydedilip özet yazılıyor. GitHub'ın makinesi 4 çekirdek, VPS 6 çekirdek olduğu için sonuçlar VPS'e göre kötümser.
 **Senaryo:** Yük testinde tek başına hedef sorunsuz, komşu kipinde yanıt süreleri iki katına çıkıyor. Ne anlama gelir? → Proje kendi başına yetiyor ama ortak sunucuda kaynak paylaşımı (işlemci, ortak PostgreSQL) darboğaz. Hangi kabın tepeye vurduğuna bak: bellek sınırı mı, veritabanı bağlantısı mı, işlemci mi.

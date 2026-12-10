@@ -26,7 +26,8 @@
       "mem": "384m",
       "env": {
         "DEMO_MAX": "5000",
-        "DEMO_PER_IP_HOUR": "100"
+        "DEMO_PER_IP_HOUR": "100",
+        "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -39,7 +40,8 @@
       "mem": "384m",
       "env": {
         "DEMO_MAX": "5000",
-        "DEMO_PER_IP_HOUR": "100"
+        "DEMO_PER_IP_HOUR": "100",
+        "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -55,7 +57,8 @@
         "DEMO_AZAMI_ALAN": "5000",
         "IP_GUNLUK_ALAN": "1000",
         "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
-        "ANALIZ_URL": "http://nabiz-analiz:8000"
+        "ANALIZ_URL": "http://nabiz-analiz:8000",
+        "NODE_OPTIONS": "--max-old-space-size=208"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -82,7 +85,9 @@
       "kap": "ariza-defteri",
       "port": 8080,
       "mem": "256m",
-      "env": {},
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=166"
+      },
       "senaryo": "tests/yuk/senaryo.py"
     },
     "nabiz-analiz": {
@@ -100,7 +105,8 @@
       "port": 8080,
       "mem": "384m",
       "env": {
-        "MODEL_MODE": "mock"
+        "MODEL_MODE": "mock",
+        "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -115,7 +121,8 @@
         "DEMO_MODE": "true",
         "DESTEK_BASE_URL": "https://destek.yuk.test/",
         "DEMO_MAX": "200",
-        "DEMO_PER_IP_HOUR": "1000000"
+        "DEMO_PER_IP_HOUR": "1000000",
+        "NODE_OPTIONS": "--max-old-space-size=332"
       },
       "k6": {
         "senaryo": "tools/yuk-testi/senaryo.js"
@@ -128,7 +135,8 @@
       "port": 8080,
       "mem": "384m",
       "env": {
-        "SAYFA_DAKIKADA": "10000000"
+        "SAYFA_DAKIKADA": "10000000",
+        "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "senaryo": "tests/yuk/senaryo.py"
     },
@@ -158,7 +166,8 @@
         "ANALIZ_URL": "http://nabiz-analiz:8000",
         "MOD": "kurum",
         "GIRIS": "site",
-        "SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
+        "SITE_SIFRESI": "yuk-testi-site-sifresi-2026",
+        "NODE_OPTIONS": "--max-old-space-size=208"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -180,7 +189,8 @@
       "mem": "384m",
       "env": {
         "DEMO_MODE": "false",
-        "BILDIRIM_KODU": "yuktesti2026"
+        "BILDIRIM_KODU": "yuktesti2026",
+        "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -200,7 +210,8 @@
       "mem": "384m",
       "env": {
         "DEMO_MODE": "false",
-        "KIOSK_KODU": "yuktestikiosk2026"
+        "KIOSK_KODU": "yuktestikiosk2026",
+        "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
@@ -225,7 +236,8 @@
       "pg": true,
       "env": {
         "YONETIM_SIFRE": "yuk-testi-yonetim-sifresi",
-        "ADRES_DENETIMI": "1"
+        "ADRES_DENETIMI": "1",
+        "NODE_OPTIONS": "--max-old-space-size=124"
       },
       "k6": {
         "senaryo": "sablonlar/kurum-paketi/yuk/ortak/senaryolar/olcum.js"
@@ -244,7 +256,8 @@
         "YUK_TESTI": "1"
       },
       "env": {
-        "IVME_ILK_SIFRE": "yuk-testi-sifre-2026"
+        "IVME_ILK_SIFRE": "yuk-testi-sifre-2026",
+        "NODE_OPTIONS": "--max-old-space-size=1331"
       },
       "k6": {
         "senaryo": "tools/yuk-testi/senaryo.js"
@@ -260,7 +273,8 @@
       "yalniz_hedef": true,
       "dockerfile": "kurulum/Dockerfile",
       "env": {
-        "IVME_ILK_SIFRE": "yuk-kurum-ilk-sifre-2026"
+        "IVME_ILK_SIFRE": "yuk-kurum-ilk-sifre-2026",
+        "NODE_OPTIONS": "--max-old-space-size=1331"
       },
       "kayit_env": {
         "YUK_KURUM_PAROLA": "yuk-kurum-parola-2026",

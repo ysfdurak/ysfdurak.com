@@ -4,9 +4,10 @@
 name: ortak-yuk-testi
 
 on:
-  # Her gece 03:17 (Türkiye) — varsayılan hedefler, tek ve komşu kipleri. Sonuçları sabah Claude okur.
+  # Her gece 01:07 (Türkiye) — varsayılan hedefler, tek ve komşu kipleri. Sonuçları sabah Claude okur.
+  # GitHub zamanlanmış çalışmaları bu depoda 7–14 saat geç başlatıyor (Aralık 2026); saat bu yüzden 03:17'den öne alındı.
   schedule:
-    - cron: '17 0 * * *'   # her gece 03:17 TR
+    - cron: '7 22 * * *'   # her gece 01:07 TR = 22:07 UTC
   workflow_dispatch:
     inputs:
       hedefler:

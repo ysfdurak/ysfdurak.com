@@ -16,7 +16,9 @@ SAYFALAR = {
     '/sabit': '<h1>Sabit sayfa</h1><p>Hiçbir şey değişmez.</p>',
     '/tasan': '<h1>Taşan</h1><pre class="kod" style="white-space:pre">' + 'x' * 120 + '</pre>',
     '/hata': '<h1>Hata</h1><script>null.kaydet()</script>',
+    '/csp': '<h1>Sıkı CSP</h1><p>Satır içi stile izin vermeyen site.</p>',
 }
+CSP = "default-src 'self'; style-src 'self'; script-src 'self'"
 
 
 class Isleyici(http.server.BaseHTTPRequestHandler):
@@ -30,6 +32,8 @@ class Isleyici(http.server.BaseHTTPRequestHandler):
         b = KALIP.format(govde).encode()
         self.send_response(200 if self.path in SAYFALAR or self.path == '/degisen' else 404)
         self.send_header('Content-Type', 'text/html; charset=utf-8')
+        if self.path == '/csp':
+            self.send_header('Content-Security-Policy', CSP)
         self.end_headers()
         self.wfile.write(b)
 
@@ -50,8 +54,9 @@ def main():
     a = f'http://127.0.0.1:{sunucu.server_address[1]}'
     d = pathlib.Path(tempfile.mkdtemp())
     (d / 'siteler.json').write_text(json.dumps({'siteler': [['sabit', a + '/sabit', 'statik'], ['tasan', a + '/tasan', 'statik'],
-                                                             ['hata', a + '/hata', 'statik'], ['degisen', a + '/degisen', 'statik']]}))
-    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1'}
+                                                             ['hata', a + '/hata', 'statik'], ['degisen', a + '/degisen', 'statik'],
+                                                             ['csp', a + '/csp', 'statik']]}))
+    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1', 'csp': 'i1'}
     sorun = []
 
     k1, o1 = kos(d, iz, d / 'yok', d / 'k1')
@@ -61,6 +66,7 @@ def main():
     if 'hata (telefon): konsol hatası' not in b1: sorun.append('konsol hatası yakalanmadı')
     if 'sabit' in b1: sorun.append('sabit sayfa bulgu verdi')
     if 'tasan (masaustu): yatay taşma' in b1: sorun.append('masaüstünde taşma yanlış alarm')
+    if 'csp' in b1: sorun.append("style-src 'self' kullanan site bulgu verdi (maske stili CSP'ye takıldı)")
 
     _, o2 = kos(d, iz, d / 'k1', d / 'k2')
     if not any('degisen' in g and 'izleniyor' in g for g in o2['gozden']): sorun.append('yayın aynıyken ilk değişim "izleniyor" olmadı')

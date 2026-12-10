@@ -132,7 +132,7 @@ Rebase and merge: dalın commit'leri main'in ucuna tek tek yazılır; düz geçm
 **Nerede:** Depo → Actions; dosyalar `.github/workflows/*.yml`
 **Ekran:** ortak/github-actions.webp | Actions: solda iş akışları (Güvenlik taraması, istemci-performans, ortak-yuk-testi, Sağlık kontrolü, Site kontrolü…), sağda bütün çalıştırmalar, tetikleyen olay ve süre
 **Ne işe yarar:** Olaya bağlı çalışan otomasyon. `on:` altında ne zaman çalışacağı yazar: `push`, `pull_request`, `schedule` (cron), `workflow_dispatch` (elle).
-**Senin projelerinde:** ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 03:17 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da).
+**Senin projelerinde:** ysfdurak.com'da: `saglik-kontrolu.yml` (10 dakikada bir), `ortak-yuk-testi.yml` (her gece 01:07 TR), `istemci-performans.yml` (her gün 04:41, Pazartesi tam), `guvenlik-taramasi.yml` (Pazartesi), `site-kontrolu.yml` (her PR'da).
 **Dikkat:** cron saatleri UTC'dir: 03:17 Türkiye = `17 0 * * *`.
 **Senaryo:** Güvenlik taramasını Pazartesi'yi beklemeden şimdi çalıştırmak istiyorsun. Nasıl? → Actions → "Güvenlik taraması" → Run workflow. Bu düğme iş akışında workflow_dispatch varsa çıkar; komut satırından gh workflow run guvenlik-taramasi.yml.
 **Ağaç:** .github/workflows/test.yml
