@@ -250,6 +250,28 @@
         "senaryo": "tools/yuk-testi/senaryo.js"
       },
       "ajan_senaryo": "tests/yuk/senaryo.py"
+    },
+    "ivme-kurum": {
+      "depo": "ysfdurak/ivme-oneri-kaizen",
+      "kap": "ivme-kurum",
+      "port": 8787,
+      "mem": "2g",
+      "_not_bellek": "Kurum compose.yml ile aynı (kurulum/compose.yml).",
+      "yalniz_hedef": true,
+      "dockerfile": "kurulum/Dockerfile",
+      "env": {
+        "IVME_ILK_SIFRE": "yuk-kurum-ilk-sifre-2026"
+      },
+      "kayit_env": {
+        "YUK_KURUM_PAROLA": "yuk-kurum-parola-2026",
+        "IVME_ILK_SIFRE": "yuk-kurum-ilk-sifre-2026"
+      },
+      "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
+      "tohum_dizin": "/uygulama",
+      "k6": {
+        "senaryo": "tools/yuk-testi/senaryo.js"
+      },
+      "_not": "Kurum kipi: kurum derlemesi (vitrin kapalı), tek çalışma alanı; tohum 1000 hesap açar (yk0001…), k6 bu hesaplarla girer. Bin kişi aynı kayda yazar: sürüm çakışması (409) ve bellek burada ölçülür."
     }
   }
 }
