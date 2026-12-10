@@ -596,6 +596,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir izleme yeni kurulduğunda ilk özet sıfır sorun göstermeli; "her ölçümde sorun" görünen satır gerçek kesinti değil ölçüm hatasıdır ve kural yazılmadan karar için kullanılmaz.
 **Koruma:** `sunucu/test/nobetci-yedek.test.sh` (postgres ve caddy'ye sağlık sorulmaz, eski kayıt özette sayılmaz; CI'da).
 **Anahtar:** nöbetçi, healthz, sahte kesinti, postgres, caddy, kararlılık
+
+### Node'un bellek tavanı kabın sınırından büyüktü
+**Nerede:** Sunucu · Arıza Defteri, ölçüm servisi, Nabız ve diğer Node kapları (10 Aralık 2026)
+**Ne oldu:** Nöbetçi özetinde Arıza Defteri'nin belleği iki günde 60 MB'tan 110 MB'a çıktı (sınır 256 MB). Artış uygulamanın kendi belleğindeydi (anon 97 MB, dosya önbelleği 13 MB) ve günde bir kez ağır bir istekle ~20 MB'lık basamaklar hâlinde geliyordu.
+**Kök neden:** Hiçbir compose dosyasında `--max-old-space-size` yoktu. Node yığın tavanını kap sınırına değil kendi varsayılanına göre seçti: Arıza Defteri'nde 262 MB (sınır 256), ölçüm servisinde 262 MB (sınır 192), Nabız'da 268 MB (sınır 320). Tavan sınırdan büyük olunca Node belleği toplamayı erteler, kap sınıra vurup bellek yetersizliğinden kapanır; yığın dışında SQLite, tamponlar ve kod da yer kaplar.
+**Nasıl yakalandı:** Pilot kararlılık kontrolünde nöbetçi özetindeki "ARTIYOR" satırı; ardından her kapta `v8.getHeapStatistics().heap_size_limit` ile kap sınırı karşılaştırıldı.
+**Düzeltme:** Node imajlı her hizmetin compose dosyalarına (ortak sunucu, tek sunucu ve kurum kiti) `NODE_OPTIONS: --max-old-space-size=<sınırın %65'i>` eklendi: 9 depo. Pusula'nın yük testiyle ölçülmüş 768/1024'ü korundu.
+**Kural:** Bellek sınırı verilen her Node kabının yığın tavanı da yazılır ve sınırın en çok %80'i olur; kalan pay yığın dışı bellek içindir. Bellek "artıyor" görününce önce uygulama belleği mi dosya önbelleği mi diye ayrılır (`memory.stat`: anon / file).
+**Koruma:** `araclar/guvenlik/tara.py` → `compose-node-tavan` (haftalık taramada bütün depolar; testi `test_tara.py` → `NodeTavani`, CI'da).
+**Anahtar:** Node, max-old-space-size, bellek sınırı, mem_limit, sızıntı şüphesi, nöbetçi, Arıza Defteri
 ### Search Console denetimi ziyaretçi sayıldı, süre "sıfır" göründü
 **Nerede:** Ortak ölçüm · `sunucu/olcum/public/olcum.js`, `sunucu/olcum/src/uygulama.js` (8 Aralık 2026)
 **Ne oldu:** Sitede bir günde 26 ziyaret görünüyordu ama süreler sıfırdı; "süre ölçümü yine bozuldu" sanıldı. Sorgu, 26 oturumun hepsinin aynı olduğunu gösterdi: 2 olay, 0 saniye, doğrudan giriş, aynı saniyede bir masaüstü bir telefon, 45 saniye arayla 13 rehber sayfası.

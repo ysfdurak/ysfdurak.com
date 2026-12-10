@@ -86,6 +86,28 @@ class DanismaIstisnasi(unittest.TestCase):
             tara.ISTISNA = eski
 
 
+
+class NodeTavani(unittest.TestCase):
+    """compose-node-tavan (10 Aralık 2026): Arıza Defteri 256 MB'lık kapta Node tavanı 262 MB'tı."""
+    DF = {'Dockerfile': 'FROM node:22-alpine\nCMD ["node", "server/index.js"]\n'}
+
+    def compose(self, ortam=''):
+        return ('services:\n  app:\n    build: ..\n    mem_limit: 256m\n' + ortam)
+
+    def test_tavan_yoksa_bulgu(self):
+        r = kurallar({**self.DF, 'deploy/compose.yml': self.compose()})
+        self.assertIn(('compose-node-tavan', 'deploy/compose.yml'), r)
+
+    def test_tavan_sinirin_ustundeyse_bulgu(self):
+        r = kurallar({**self.DF, 'deploy/compose.yml': self.compose('    environment:\n      NODE_OPTIONS: --max-old-space-size=262\n')})
+        self.assertIn(('compose-node-tavan', 'deploy/compose.yml'), r)
+
+    def test_uygun_tavan_ve_node_olmayan_kap_temiz(self):
+        r = kurallar({**self.DF, 'deploy/compose.yml': self.compose('    environment:\n      NODE_OPTIONS: --max-old-space-size=166\n')})
+        self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
+        r = kurallar({'Dockerfile': 'FROM python:3.12-slim\n', 'deploy/compose.yml': self.compose()})
+        self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
+
 if __name__ == '__main__':
     unittest.main()
 
