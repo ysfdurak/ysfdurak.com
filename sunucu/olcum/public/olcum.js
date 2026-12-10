@@ -282,7 +282,14 @@
       d.setAttribute('aria-label', METIN[dil()].dugme);
       d.innerHTML = '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="metin"></span>';
-      d.querySelector('.metin').textContent = METIN[dil()].dugme;
+      // Uygulama dili sonradan değiştirirse (ör. ?lang=en betik yüklendikten sonra <html lang> yazılır) düğme de değişir.
+      var etiketle = function () {
+        d.setAttribute('aria-label', METIN[dil()].dugme);
+        d.querySelector('.metin').textContent = METIN[dil()].dugme;
+      };
+      etiketle();
+      if (window.MutationObserver && !veri('dil'))
+        new MutationObserver(etiketle).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
       d.addEventListener('click', function () { ac(); });
       golge.appendChild(d);
       kaydirmadaGizle(d);

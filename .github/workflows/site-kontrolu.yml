@@ -71,6 +71,7 @@ jobs:
           python3 sunucu/olcum/test/tarayici_otomatik_test.py
           python3 sunucu/olcum/test/tarayici_unut_test.py
           python3 sunucu/olcum/test/tarayici_kapatma_test.py
+          python3 sunucu/olcum/test/tarayici_dil_test.py
       - name: Görsel fark testi (yerel sayfalarla)
         run: python3 araclar/gorsel/test_gorsel.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
