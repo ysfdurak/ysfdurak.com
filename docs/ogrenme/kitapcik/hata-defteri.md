@@ -146,6 +146,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `ingilizce-ogrenme-atolyesi/tests/tekrar_motoru_test.py` (göç, karışık oturum, ders içi sınama, deneme yanlışı) ve `ingilizce-ogrenme-atolyesi/tools/fsrs-kontrol.mjs` her PR'da koşar.
 **Anahtar:** aralıklı tekrar, FSRS, sabit aralık, konu kartı, tekrar borcu
 
+### Türkçe büyük harfli CSV başlığı reddedildi
+**Nerede:** WDL · `src/core/orders.js`, `stock.js`, `addressing.js` (CSV başlıkları); Emanet · `emanet/cagri_formu.py` envanter içe aktarma (9 Aralık 2026)
+**Ne oldu:** "SİPARİŞ_NO;ÜRÜN;MİKTAR" başlıklı sipariş dosyası "siparis_no sütunu yok" diye reddedildi; Emanet'te "DEMİRBAŞ NO", "TİP" başlıkları tanınmıyordu.
+**Kök neden:** Başlıklar `toLowerCase()` / `str.lower()` ile küçültülüp yalnız birkaç harf düzeltiliyordu. `'İ'` küçülünce tek harf değil "i" + birleşik nokta (U+0307) olur; `Ü`, `Ç` hiç ele alınmıyordu. Testler hep küçük harfli örnek dosyayla yazılmıştı.
+**Nasıl yakalandı:** WDL yayın öncesi denetiminde "sınır durumlar" bakışı (Türkçe büyük harf, BOM, baştaki sıfır); aynı kök neden portföyde aranınca Emanet'te de çıktı (Sorgu Haritası `fold.js` ile zaten doğruydu).
+**Düzeltme:** WDL `util.headerKey` (dört okuyucu tek fonksiyonda; BOM, boşluk, Türkçe harf); Emanet `_baslik` (emanet#25).
+**Kural:** Kullanıcının yüklediği dosyanın başlığı ya da kodu karşılaştırılırken tek bir normalleştirme fonksiyonu kullanılır ve testinde "İ", "Ü", BOM ve baştaki sıfır bulunur. `toLocaleLowerCase('tr')` tek başına çözüm değildir: İngilizce "ID" başlığını "ıd" yapar.
+**Koruma:** WDL `tests/unit.test.js` "CSV başlıkları Türkçe büyük harf…"; Emanet `tests/test_cagri_formu.py::test_envanter_turkce_buyuk_harfli_baslik` (her PR'da). Tarama kuralına çevrilmedi: başlık küçültme kalıbı serbest yazılıyor, kalıp araması çok yanlış alarm veriyor.
+**Anahtar:** Türkçe İ, birleşik nokta U+0307, CSV başlığı, sınır durum
+
+### Ara sıra düşen test, modelin ayıramadığı iki değeri ayrı ayrı bekliyordu
+**Nerede:** WDL · `tests/ui_smoke.py` "Kalibrasyon" kontrolü, `src/core/toolsKit.js` (9 Aralık 2026)
+**Ne oldu:** Kalibrasyonun sentetik kayıttan durak ve satır süresini ayrı ayrı geri bulması beklenen kontrol ara sıra düşüyordu (GitHub Actions'ta ilk çalışmada).
+**Kök neden:** Kayıtta çoğu durakta tek satır vardı; durak ve satır sayısı turdan tura birlikte değişiyor (ilişki ≈ 0,99) ve iki süre ayrıştırılamıyor, yalnız toplamları doğru çıkıyordu. Ekran da bunu söylemeden iki ayrı sayı gösteriyordu.
+**Nasıl yakalandı:** İlk CI çalışması kırmızı; daha önce yerelde "ara sıra düşüyor" diye not edilip bırakılmıştı.
+**Düzeltme:** Kalibrasyon iki sütunun ilişkisini ölçer, eşiği aşarsa "ayrı ayrı güvenilir değil, toplamı güvenilir" uyarısı verir (kural R16.6, eşik parametre); test ayrıştırılabilen değeri (toplam) denetler.
+**Kural:** Bir tahmin aracında birlikte değişen girdiler ayrı ayrı sonuç olarak gösterilmez; araç bunu ölçüp söyler. "Ara sıra düşüyor" notu kök neden aranmadan kapatılmaz.
+**Koruma:** WDL `tests/ui_smoke.py` 7 ve 7b kontrolleri (uyarı gösterilir) her PR'da; eşik `calib.collinear` parametresi.
+**Anahtar:** çoklu doğrusallık, ayrıştırılamazlık, kararsız test, kalibrasyon
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
@@ -425,6 +445,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Yok. Öneri: üreteç testinde her cevabın kaynaktaki son satırla bittiğini denetle.
 **Anahtar:** girinti varsayımı, sessiz kesilme, girdi ve çıktıyı say
 
+### Yeni kurala var olan kural numarası verildi
+**Nerede:** WDL · `docs/06-kural-setleri.md`, `src/core/timeModel.js` (9 Aralık 2026)
+**Ne oldu:** Duyarlılık tablosuna R10.11 numarası verildi; R10.11 açık bir kurala (Yorgunluk) aitti. Kodda ve ekranda yanlış kural numarası görünecekti.
+**Kök neden:** Numara belgeye bakılmadan "sıradaki" sanılarak verildi; belge testi yalnız kodda geçen numaranın belgede olduğunu denetliyor, adın uyduğunu değil.
+**Nasıl yakalandı:** Belgeye satır eklerken aynı numaranın dolu olduğu görüldü.
+**Düzeltme:** R10.12; belge–kod eşitleme kaydına yazıldı.
+**Kural:** Yeni kural numarası belgedeki son satırdan alınır ve satır önce belgeye eklenir, sonra koda yazılır.
+**Koruma:** WDL `tests/unit.test.js` "kural setleri: …koddaki her kural belgede" (numaranın varlığı). Ad uyumu otomatik denetlenmiyor: koddaki yorumlar serbest cümle, denemede 64 yorumdan 19'u yanlış alarm verdi.
+**Anahtar:** kural numarası, belge–kod eşitliği
+
 ## Arayüz
 
 ### Excel web'de engellenen yeni pencere anlamsız hata verdi
@@ -615,6 +645,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Kaydırarak gizlenen öğe ayrıca `visibility:hidden` olur; görünürlük `getBoundingClientRect` ve `getComputedStyle` ile ölçülür, `offsetParent` sabit konumlu öğede kullanılmaz.
 **Koruma:** `ingilizce-ogrenme-atolyesi/tests/akis_test.py` 390 px'te bildirim kuyruğu boşalınca bildirimin görünmediğini denetler.
 **Anahtar:** toast, translate, alt menü, offsetParent, position fixed
+
+### Telefonda menünün yalnız bir kalemi görünüyordu
+**Nerede:** WDL · üst menü (`index.html`, `src/ui/app.js`) (9 Aralık 2026)
+**Ne oldu:** 11 kalemli üst menüde 1350 px'te 8, 390 px'te yalnız 1 kalem görünüyordu; menü kaydırılabiliyordu ama kaydırma çubuğu gizliydi. Telefonda uygulamanın çoğuna ulaşılamıyordu.
+**Kök neden:** Menü ekran eklendikçe büyüdü; her ekleme masaüstünde denendi. Kontrol listesindeki "390 px'te menü etiketleri" maddesi bu projeye uygulanmamıştı.
+**Nasıl yakalandı:** Kullanıcı gözüyle denetimde 390 ve 1350 px ölçümü (görünen kalem sayısı).
+**Düzeltme:** Kalemler sığmayınca "☰ Menü" düğmesi çıkar, bütün ekranları gruplu listeler; ölçüm, sınıf kaldırılıp yapılır (gizliyken ölçmek "sığıyor" der).
+**Kural:** Menüye kalem eklendiğinde 390 px'te görünen kalem sayısı ölçülür; sığmayan kalem varsa erişim yolu (menü düğmesi) olmalı.
+**Koruma:** WDL `tests/ui_smoke.py` "Telefonda menü düğmesi görünür…", "Menü bütün ekranları gruplu listeler" (her PR'da).
+**Anahtar:** telefon menüsü, taşan gezinme, 390 px
 
 ## Claude'un çalışma ortamı
 
@@ -822,6 +862,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Birleştirilen metin için parça değil desen yazılır; parça girdisi yalnız çok kelimeli ve noktalamalı olabilir. Yeni dil eklenince denetim yalnız statik kalmaz: dili açık tarayıcı testi bütün ekranları gezer.
 **Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (tek kelimelik parça girdisi reddedilir) ve `araclar/ceviri/ceviri.test.mjs` (üretilen metin içeride çevrilmiş sayılır); WDL'de tarayıcı testinin İngilizce bölümü CI'da.
 **Anahtar:** çeviri, @parca, desen, yarım çeviri, İngilizce sürüm, WDL
+
+### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
+**Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
+**Ne oldu:** Denetim "kurum kiti 'hazır' yazıyor ama KURULUM.md yok" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya "yapılacak iş" olarak raporlandı.
+**Kök neden:** Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil.
+**Nasıl yakalandı:** Bulguyu düzeltmek için depo açılınca dosyanın zaten olduğu görüldü.
+**Düzeltme:** Arama `docs/` klasörünü de kapsıyor.
+**Kural:** Bir denetimin "yok" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar.
+**Koruma:** `araclar/portfoy/test_kapsam.py` → `test_kurulum_belgesi_docs_klasorunde` (CI'da).
+**Anahtar:** kapsam, yanlış pozitif, KURULUM.md, docs, kurum kiti
 
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
