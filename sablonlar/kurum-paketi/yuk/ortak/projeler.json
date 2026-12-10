@@ -5,11 +5,13 @@
       "depo": "ysfdurak/pusula-is-takip",
       "kap": "pusula",
       "port": 8080,
-      "mem": "512m",
+      "mem": "1g",
+      "_not_bellek": "Canlıdaki gibi (deploy/docker-compose.vps.yml): 1g kap, Node yığını 768 MB. 512m ve NODE_OPTIONS'sız kapta Node ~256 MB yığınla 1000 kişi + 30 gün veride heap OOM ile düşüyordu (9 Aralık 2026).",
       "env": {
         "AUTH_MODE": "dev",
         "NODE_ENV": "development",
-        "DATA_DIR": "/data"
+        "DATA_DIR": "/data",
+        "NODE_OPTIONS": "--max-old-space-size=768"
       },
       "k6": {
         "tohum": "tools/yuk-testi/tohum.mjs",
@@ -233,7 +235,8 @@
       "depo": "ysfdurak/ivme-oneri-kaizen",
       "kap": "ivme",
       "port": 8787,
-      "mem": "768m",
+      "mem": "2g",
+      "_not_bellek": "Kurum compose.yml ile aynı (ivme #52): 768m'de 1000 kişide OOM; yerel ölçümde workerd yükte 1,4 GB'a çıktı.",
       "yalniz_hedef": true,
       "_not": "Canlı demo Cloudflare Workers'ta; bu ölçüm kurum kurulumundaki tek konteyneri (workerd + SQLite) yükler. VPS'te değil, komşu olarak açılmaz.",
       "dockerfile": "kurulum/Dockerfile",
