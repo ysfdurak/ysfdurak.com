@@ -15,7 +15,7 @@
 | nabiz | vps | tarayıcı (telefon öncelikli), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
 | zimmet | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
 | kalkan | vps | tarayıcı, MCP | — gerekmez | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
-| emanet | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-10 sonrası |
+| emanet | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece · kurum kipi de | ✓ proje senaryosu, yük altında her gece | yok |
 | ariza-defteri | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | ◷ kart 2026-12-17 sonrası |
 | nabiz-analiz | vps | Python servisi, MCP | ✓ var | ✓ hazır | yalnız komşu olarak açılır (kendi senaryosu yok) | ✓ komşu olarak her gece | — arayüz yok (API) | ◷ kart 2026-12-17 sonrası |
 | kiyas | statik | tarayıcı, MCP | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
@@ -36,6 +36,7 @@
 | ingilizce-ogrenme-atolyesi | statik | tarayıcı | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ proje senaryosu | TR+EN |
 | ShiftFlow | statik, masaustu | Windows, tarayıcı (demo) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | unite-atolyesi | gizli | claude.ai yapıtı | — gerekmez | — gerekmez | — | — | — | — sitede kartı yok |
+| warehouse-decision-lab | gizli | tarayıcı (çevrimdışı tek dosya), MCP (salt okunur) | ✓ var | ✓ hazır | — | — | — | — sitede kartı yok |
 
 ## Notlar
 

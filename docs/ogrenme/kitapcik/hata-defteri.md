@@ -1151,3 +1151,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Kapatma/vazgeçme düğmesi geçmişi de kapsamalı; "bundan sonra sayılmaz" yetmez. Ayar tarayıcıya bağlıysa her cihazda ayrı yapılacağı kullanıcıya açıkça söylenir.
 **Koruma:** `sunucu/olcum/test/olcum.test.js` (unut yalnız o kimliğin kayıtlarını siler, izinsiz köken reddedilir) ve `sunucu/olcum/test/tarayici_unut_test.py` (gerçek Chromium: başka alt alan adında kapatılmış tarayıcı olay göndermez, /v1/unut gönderir, kimliği siler); site kontrolü iş akışında.
 **Anahtar:** ölçüm, olcum=kapat, kendi ziyaretim, unut, geçmiş kayıt, çerez, alt alan adı
+
+### İngilizce ekranda Türkçe harfsiz Türkçe kelimeler testten kaçtı
+**Nerede:** Emanet İngilizce sürümü · `web/app.js`, `emanet/risk.py`, `emanet/takip.py` (10 Aralık 2026)
+**Ne oldu:** İngilizce ekranlarda 20 ham metin Türkçe kaldı: "evening, gece shift", "yok"/"tek" rozetleri, "Atanan:", "Geride: kimse", "Neden?", "1 saat … 4 saat", "1 oturum", "Pazartesi–Cuma", "acil, dikkat, bilgi" gibi. İngilizce tarayıcı testi yeşildi, `i18n_kontrol.py` "Çeviri tam" diyordu.
+**Kök neden:** Metinler `__()` dışında ham yazılmıştı (seçenek listeleri, rozetler, "Etiket: " önekleri, vardiya adı sözlüğü). Tarayıcı testi çevrilmemiş metni yalnız Türkçe harfle (ç, ğ, ı, ö, ş, ü) arıyordu; Türkçe harfsiz kelimeler süzgeçten geçti. Kaynak denetleyicisi de ham ASCII metni ayırt edemiyor.
+**Nasıl yakalandı:** Site kartı için İngilizce ekran görüntüsü alınırken risk ekranında "gece" görüldü; test güçlendirilince kalan 19'u çıktı.
+**Düzeltme:** Hepsi `__()` ile sarıldı ve kataloğa eklendi; sayılı seçenekler `__('{0} oturum', [n])` gibi çoğul destekli desenle üretiliyor.
+**Kural:** Çevrilmemiş metin testi yalnız Türkçe harfe bakmaz; ekrandaki kelimeler kaynak metin kümesiyle karşılaştırılır (katalogdaki Türkçe metinde geçip hiçbir İngilizce karşılıkta geçmeyen kelime ekranda görünmemeli). Sabit kelime listesi de yetmez: ilk denenen liste ("gece, yok, saat…") 16 metni yine kaçırdı. Bu, `proje-yasam-dongusu` becerisindeki "yalnız Türkçe harf aramak yetmez" kuralının tekrarıdır: kural yazılıydı, testte uygulanmamıştı.
+**Koruma:** Emanet `tests/test_ingilizce.py` (`TR_KELIMELER`, katalogdan türetilir; emanet #29). Düzeltmeden önceki kodda düştüğü doğrulandı. Aynı ortak çeviriyi (araclar/i18n) kullanan WDL, Diyalog, Arıza Defteri, Nabız ve Zimmet'in tarayıcı testleri de aynı yöntemle güçlendirilmeli; pilotlar 16 Aralık'tan sonra. `i18n_kontrol.py`'nin 4. denetimi de katalog kelime kümesine bakacak şekilde güçlendirilmeli (henüz yapılmadı).
+**Anahtar:** çeviri, İngilizce, Türkçe harf, ham metin, kelime kümesi, gece, oturum, Emanet
