@@ -8,7 +8,7 @@ makinesinde koşar (statik ve sunucudaki bütün projeler); sunucu yalnız "şim
 
   ysf-tetik                     → zamanı gelmiş satırları tetikle (cron bunu çağırır)
   ysf-tetik dene                → anahtar her iş akışını görüyor mu; telefona deneme bildirimi
-  ysf-tetik simdi DEPO AKIS     → tek iş akışını hemen başlat (ör. ysf-tetik simdi ysfdurak.com ortak-yuk-testi.yml)
+  ysf-tetik simdi DEPO AKIS     → tek iş akışını hemen, takvimdeki girdileriyle başlat (ör. ysf-tetik simdi ysfdurak.com ortak-yuk-testi.yml)
   ysf-tetik durum               → son tetiklemeler ve bir sonraki zamanlar
 
 Kural: bir satırın her zaman dilimi (ör. 11 Aralık 01:07) en çok bir kez tetiklenir. Sunucu o saatte kapalıysa ve
@@ -18,6 +18,7 @@ Başarısız tetikleme telefona (nöbetçinin ntfy konusu) bildirilir ve pencere
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -60,12 +61,18 @@ def takvim_oku(yol=None):
         if not s:
             continue
         p = s.split()
-        if len(p) != 7:
-            raise ValueError(f'takvim {no}. satır: 7 alan olmalı (dakika saat gün ay haftagünü depo akış): {s}')
+        if len(p) < 7:
+            raise ValueError(f'takvim {no}. satır: en az 7 alan olmalı (dakika saat gün ay haftagünü depo akış): {s}')
+        girdiler = {}
+        for g in p[7:]:  # ad=deger: iş akışının workflow_dispatch girdisi (gece koşusu elle koşudan farklıysa)
+            if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_-]*=\S*', g):
+                raise ValueError(f'takvim {no}. satır: girdi ad=deger biçiminde olmalı: {g}')
+            ad, deger = g.split('=', 1)
+            girdiler[ad] = deger
         for alan in p[:5]:
             if alan != '*' and not all(x.isdigit() for x in alan.split(',')):
                 raise ValueError(f'takvim {no}. satır: yalnız *, sayı ya da virgüllü sayı: {alan}')
-        satirlar.append({'zaman': p[:5], 'depo': p[5], 'akis': p[6]})
+        satirlar.append({'zaman': p[:5], 'depo': p[5], 'akis': p[6], 'girdiler': girdiler})
     return satirlar
 
 
@@ -127,12 +134,13 @@ def ana_dal(depo):
     return _DAL[depo]
 
 
-def tetikle(depo, akis):
+def tetikle(depo, akis, girdiler=None):
     """(başarılı mı, açıklama)"""
     dal = ana_dal(depo)
     if not dal:
         return False, f'{depo}: depo okunamadı (anahtar bu depoyu görmüyor ya da ağ yok)'
-    kod, veri = istek('POST', f'/repos/{SAHIP}/{depo}/actions/workflows/{akis}/dispatches', {'ref': dal})
+    govde = {'ref': dal, **({'inputs': girdiler} if girdiler else {})}
+    kod, veri = istek('POST', f'/repos/{SAHIP}/{depo}/actions/workflows/{akis}/dispatches', govde)
     if kod == 204:
         return True, f'{depo}/{akis} başlatıldı ({dal})'
     return False, f'{depo}/{akis}: HTTP {kod} {(veri or {}).get("message", "")}'.rstrip()
@@ -187,7 +195,7 @@ def tur():
         anahtar = f'{s["depo"]}/{s["akis"]}@{z.isoformat(timespec="minutes")}'
         if anahtar in d['yapildi']:
             continue
-        ok, aciklama = tetikle(s['depo'], s['akis'])
+        ok, aciklama = tetikle(s['depo'], s['akis'], s['girdiler'])
         gunluk(('TAMAM ' if ok else 'HATA ') + aciklama + f' (zaman {z:%d.%m %H:%M})')
         if ok:
             d['yapildi'][anahtar] = an.isoformat()
@@ -245,7 +253,8 @@ def main(argv):
     if argv[0] == 'dene':
         return dene()
     if argv[0] == 'simdi' and len(argv) == 3:
-        ok, aciklama = tetikle(argv[1], argv[2])
+        girdiler = next((s['girdiler'] for s in takvim_oku() if (s['depo'], s['akis']) == (argv[1], argv[2])), None)
+        ok, aciklama = tetikle(argv[1], argv[2], girdiler)
         gunluk(('TAMAM ' if ok else 'HATA ') + aciklama + ' (elle)')
         print(aciklama)
         return 0 if ok else 1

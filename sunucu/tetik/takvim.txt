@@ -4,15 +4,17 @@
 # tetiklenmemiş satırı workflow_dispatch ile başlatır. İş akışı yine GitHub makinesinde koşar: statik ve sunucudaki
 # bütün projeler kapsanır; sunucu yalnız "şimdi başla" der.
 #
-# Biçim: dakika saat ayın-günü ay haftanın-günü  depo  iş-akışı-dosyası
+# Biçim: dakika saat ayın-günü ay haftanın-günü  depo  iş-akışı-dosyası  [ad=deger …]
 #   alanlar: * | sayı | virgüllü sayılar ; haftanın günü 0=Pazar … 1=Pazartesi … 6=Cumartesi
+#   ad=deger: workflow_dispatch girdisi. Elle koşuda varsayılanı gece koşusundan farklı olan iş akışlarında
+#   gece davranışı burada verilir (ör. Pusula elle 4 kademe koşar, gece yalnız 1000 kişi).
 # Yeni zamanlanmış iş akışı eklenince buraya da bir satır yazılır (test_tetik.py ysfdurak.com için denetler).
 # saglik-kontrolu.yml bilerek yok: sunucuyu DIŞARIDAN izler; sunucu düşerse onu tetikleyemezdi.
 
 # Her gece
-43 0 * * *    pusula-is-takip   yuk-testi.yml
+43 0 * * *    pusula-is-takip   yuk-testi.yml        kademeler=1000
 7 1 * * *     ysfdurak.com      ortak-yuk-testi.yml
-41 4 * * *    ysfdurak.com      istemci-performans.yml
+41 4 * * *    ysfdurak.com      istemci-performans.yml  hepsi=false   # Pazartesi tam taramayı iş akışı kendisi seçer
 23 5 * * *    ysfdurak.com      gorsel-fark.yml
 23 5 * * *    ysfdurak.com      statik-ajan.yml
 37 7 * * *    ysfdurak.com      is-izleme.yml

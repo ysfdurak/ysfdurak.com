@@ -69,7 +69,7 @@ class Tetik(unittest.TestCase):
         self.d = tempfile.mkdtemp()
         Sahte.istekler, Sahte.dispatch_kodu = [], 204
         (pathlib.Path(self.d) / 'takvim.txt').write_text(
-            '7 1 * * *  ysfdurak.com ortak-yuk-testi.yml\n47 5 * * 1  destek-merkezi ajan.yml  # pazartesi\n23 9 1 * *  kalkan durum.yml\n')
+            '7 1 * * *  ysfdurak.com ortak-yuk-testi.yml\n41 4 * * *  ysfdurak.com istemci-performans.yml hepsi=false\n47 5 * * 1  destek-merkezi ajan.yml  # pazartesi\n23 9 1 * *  kalkan durum.yml\n')
         self.eski = dict(os.environ)
         os.environ.update({'TETIK_KOK': self.d, 'TETIK_TAKVIM': str(pathlib.Path(self.d) / 'takvim.txt'), 'TETIK_API': self.adres,
                            'GITHUB_TOKEN': 'sahte', 'NOBETCI_URL': self.adres + '/konu', 'TETIK_ENV': '/yok'})
@@ -101,6 +101,19 @@ class Tetik(unittest.TestCase):
         self.assertEqual(len(self.dispatchler()), 1, 'aynı zaman dilimi ikinci kez tetiklendi')
         self.kos('2026-12-12T01:10:00+03:00')
         self.assertEqual(len(self.dispatchler()), 2, 'ertesi gece tetiklenmedi')
+
+    def test_girdiler_gonderilir(self):
+        self.kos('2026-12-11T04:45:00+03:00')
+        post = [i for i in Sahte.istekler if i[0] == 'POST' and 'istemci-performans' in i[1]]
+        self.assertEqual(post[0][2], {'ref': 'main', 'inputs': {'hepsi': 'false'}})
+        self.kos('2026-12-11T09:00:00+03:00', 'simdi', 'ysfdurak.com', 'istemci-performans.yml')
+        post = [i for i in Sahte.istekler if i[0] == 'POST' and 'istemci-performans' in i[1]]
+        self.assertEqual(post[-1][2]['inputs'], {'hepsi': 'false'}, 'elle başlatma takvimdeki girdiyi kullanmadı')
+
+    def test_gercek_takvim_okunur(self):
+        satirlar = yukle().takvim_oku(BURASI / 'takvim.txt')
+        pusula = [x for x in satirlar if (x['depo'], x['akis']) == ('pusula-is-takip', 'yuk-testi.yml')]
+        self.assertEqual(pusula[0]['girdiler'], {'kademeler': '1000'}, 'Pusula gece koşusu yalnız 1000 kişi olmalı')
 
     def test_saat_utc_degil_turkiye(self):
         # 01:07 TR = 22:07 UTC (önceki gün); UTC ile yazılmış an da aynı sonucu vermeli
@@ -147,6 +160,9 @@ class Tetik(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.kos('2026-12-11T01:10:00+03:00')
         (pathlib.Path(self.d) / 'takvim.txt').write_text('*/5 1 * * *  ysfdurak.com x.yml\n')
+        with self.assertRaises(ValueError):
+            self.kos('2026-12-11T01:10:00+03:00')
+        (pathlib.Path(self.d) / 'takvim.txt').write_text('5 1 * * *  ysfdurak.com x.yml hepsi\n')
         with self.assertRaises(ValueError):
             self.kos('2026-12-11T01:10:00+03:00')
 
