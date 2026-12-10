@@ -943,6 +943,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/i18n/i18n.test.mjs` (`__d` birleşik metin durumları); `i18n_kontrol.py` harici veri denetimi; Arıza Defteri, Zimmet ve Nabız tarayıcı duman testleri ile Diyalog `ingilizce_test.py` (CI) görünen metinde Türkçe harf arar.
 **Anahtar:** i18n, veri adı, liste bağlacı, ListFormat, harici veri, görünen metin testi, Nabız Analiz
 
+
+### Sarılmış tek kelime katalogda yoktu, denetim "tam" dedi
+**Nerede:** Zimmet, `web/app.js` boş liste metni · ortak `araclar/i18n/i18n_kontrol.py` (10 Aralık 2026)
+**Ne oldu:** PR'da yeşil olan Zimmet, birleştikten sonraki gün main'de kırmızıya döndü: İngilizce ekranda "Yok." kaldı. Kodda `__('Yok.')` vardı, katalogda yalnız "Yok" vardı.
+**Kök neden:** Denetleyici eksik iletiyi yalnız "arayüz metni gibi görünüyorsa" (birden çok kelime, büyük harf vb.) raporluyordu; tek kısa kelime bu süzgeçten geçmedi. Tarayıcı testi de metni yalnız liste boşken görüyordu ve belge bitiş uyarıları tarihe bağlı olduğu için PR günü liste doluydu.
+**Nasıl yakalandı:** main'deki CI (tarayıcı testinde `i18nEksik()` ve görünen metin denetimi).
+**Düzeltme:** `__()` ile sarılmış her harfli ileti katalogda aranır (`sarili_ileti`); yalnız harfsiz yer tutucular ve `dokunma` listesindeki özel adlar muaf. Zimmet kataloğuna "Yok." eklendi; araç altı projeye eşitlendi, başka eksik çıkmadı.
+**Kural:** Bir metni `__()` ile sarmak "bu çevrilecek" demektir; denetim sarılmış iletinin uzunluğuna ya da biçimine bakıp onu atlamaz. Veriye ya da tarihe bağlı görünen ekran durumu (boş liste, süresi dolan belge) testte sabit veriyle zorlanmazsa bir gün geçer, bir gün kalır.
+**Koruma:** `araclar/i18n/test_i18n_kontrol.py` → `test_sarili_tek_kelime_eksik` (CI'da); her projede aracın kopyası her PR'da çalışır (`araclar/i18n/esitle.sh` ile dağıtılır).
+**Anahtar:** i18n, katalog, tek kelime, boş durum, tarihe bağlı test, Zimmet
 ### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
 **Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
 **Ne oldu:** Denetim "kurum kiti 'hazır' yazıyor ama KURULUM.md yok" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya "yapılacak iş" olarak raporlandı.

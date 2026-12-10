@@ -39,6 +39,11 @@ class Denetim(unittest.TestCase):
         kod, cikti, _ = calistir("x = __('Kaydet');", {})
         self.assertEqual(kod, 1); self.assertIn('Kaydet', cikti)
 
+    def test_sarili_tek_kelime_eksik(self):
+        # Zimmet (10 Aralık 2026): __('Yok.') katalogda yoktu, denetim "tam" dedi; tarih değişince ekranda çıktı
+        kod, cikti, _ = calistir("x = __('Yok.'); y = __('{0}', [n]); z = __('SKU');", {'Yok': 'None'})
+        self.assertEqual(kod, 1); self.assertIn('Yok.', cikti); self.assertNotIn("'{0}'", cikti)
+
     def test_yer_tutucu_uyusmaz(self):
         kod, cikti, _ = calistir("x = __('{0} ile {1}', [a, b]);", {'{0} ile {1}': '{0} and'})
         self.assertEqual(kod, 1); self.assertIn('Yer tutucu', cikti)
