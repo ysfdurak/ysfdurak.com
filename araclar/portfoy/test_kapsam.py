@@ -50,6 +50,19 @@ class Kapsam(unittest.TestCase):
         t = {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-08', tum_envanter=False)}
         self.assertEqual(t, {'security', 'durum', 'dependabot'})
 
+    def test_kurulum_belgesi_docs_klasorunde(self):
+        # Sorgu Haritası rehberi docs/KURULUM.md'de tutuyordu; yalnız kök ve kurulum/ aranınca yanlış bulgu çıkıyordu.
+        d = tempfile.mkdtemp()
+        env = {'deneme': {'tur': ['masaustu'], 'kurum': {'durum': 'hazir'},
+                          'muaf': {'guvenlik': {'gerekce': 'x'}, 'olcum': {'gerekce': 'x'}}}}
+        os.makedirs(os.path.join(d, 'deneme'))
+        t = {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-08', tum_envanter=False)}
+        self.assertIn('kurum', t)
+        os.makedirs(os.path.join(d, 'deneme', 'docs'))
+        open(os.path.join(d, 'deneme', 'docs', 'KURULUM.md'), 'w').close()
+        t = {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-08', tum_envanter=False)}
+        self.assertNotIn('kurum', t)
+
 
 if __name__ == '__main__':
     unittest.main()

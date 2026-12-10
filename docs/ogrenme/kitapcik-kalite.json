@@ -9096,6 +9096,75 @@
     {
       "id": "kq-hata-defteri-85",
       "tur": "yaz",
+      "soru": "Kapsam denetimi docs/ altındaki kurulum rehberini görmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Denetim \"kurum kiti 'hazır' yazıyor ama KURULUM.md yok\" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya \"yapılacak iş\" olarak raporlandı. Kök neden: Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil. Düzeltme: Arama `docs/` klasörünü de kapsıyor. Kural: Bir denetimin \"yok\" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar. Koruma: `araclar/portfoy/test_kapsam.py` → `test_kurulum_belgesi_docs_klasorunde` (CI'da).",
+      "ozet": {
+        "konu": "Kapsam denetimi docs/ altındaki kurulum rehberini görmedi",
+        "arka": "**Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)\n\n**Ne oldu:** Denetim \"kurum kiti 'hazır' yazıyor ama KURULUM.md yok\" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya \"yapılacak iş\" olarak raporlandı.\n\n**Kök neden:** Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil.\n\n**Nasıl yakalandı:** Bulguyu düzeltmek için depo açılınca dosyanın zaten olduğu görüldü.\n\n**Düzeltme:** Arama `docs/` klasörünü de kapsıyor.\n\n**Kural:** Bir denetimin \"yok\" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar.\n\n**Koruma:** `araclar/portfoy/test_kapsam.py` → `test_kurulum_belgesi_docs_klasorunde` (CI'da).",
+        "nerede": "Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)",
+        "ne": "Denetim \"kurum kiti 'hazır' yazıyor ama KURULUM.md yok\" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya \"yapılacak iş\" olarak raporlandı. Kök neden: Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil. Kural: Bir denetimin \"yok\" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar.",
+        "olay": "Denetim \"kurum kiti 'hazır' yazıyor ama KURULUM.md yok\" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya \"yapılacak iş\" olarak raporlandı.",
+        "kok": "Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil.",
+        "yakalama": "Bulguyu düzeltmek için depo açılınca dosyanın zaten olduğu görüldü.",
+        "duzeltme": "Arama `docs/` klasörünü de kapsıyor.",
+        "kural": "Bir denetimin \"yok\" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar.",
+        "koruma": "`araclar/portfoy/test_kapsam.py` → `test_kurulum_belgesi_docs_klasorunde` (CI'da).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "kapsam",
+        "yanlış pozitif",
+        "KURULUM.md",
+        "docs",
+        "kurum kiti"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Denetim \"kurum kiti 'hazır' yazıyor…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-85k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil. Ne yaparsın?",
+      "cevap": "Bir denetimin \"yok\" bulgusu kullanıcıya iş olarak verilmeden önce bir örnekte dosya sistemine bakılarak doğrulanır; denetim aradığı yerleri tek listede tutar. Koruma: `araclar/portfoy/test_kapsam.py` → `test_kurulum_belgesi_docs_klasorunde` (CI'da).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "kapsam",
+        "yanlış pozitif",
+        "KURULUM.md",
+        "docs",
+        "kurum kiti"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Denetim \"kurum kiti 'hazır' yazıyor…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-86",
+      "tur": "yaz",
       "soru": "Sitedeki ders ve alıştırma sayıları içerikten geri kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı. Kök neden: Sayı sitede elle yazılıyor, içerik büyüdükçe kimse karşılaştırmıyordu; aynı sayı dört ayrı dosyada geçiyordu. Düzeltme: Sayılar içerik dosyalarından alınıp düzeltildi (TR ve EN); karşılaştırma haftalık taramaya bağlandı. Kural: Sitede ya da belgede yazan her sayı, projenin makinece okunan bir kaynağına (içerik manifesti, sayım testi) bağlanır; yeni sayı yazılınca `araclar/portfoy/sayilar.json`'a satırı eklenir. Koruma: `araclar/portfoy/sayilar.py` haftalık güvenlik taramasında (fark varsa issue açık kalır) ve aylık turda; testi `test_kapsam.py` → `Sayilar`.",
       "ozet": {
@@ -9136,7 +9205,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-85k",
+      "id": "kq-hata-defteri-86k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayı sitede elle yazılıyor, içerik büyüdükçe kimse karşılaştırmıyordu; aynı sayı dört ayrı dosyada geçiyordu. Ne yaparsın?",
       "cevap": "Sitede ya da belgede yazan her sayı, projenin makinece okunan bir kaynağına (içerik manifesti, sayım testi) bağlanır; yeni sayı yazılınca `araclar/portfoy/sayilar.json`'a satırı eklenir. Koruma: `araclar/portfoy/sayilar.py` haftalık güvenlik taramasında (fark varsa issue açık kalır) ve aylık turda; testi `test_kapsam.py` → `Sayilar`.",
@@ -9161,7 +9230,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-86",
+      "id": "kq-hata-defteri-87",
       "tur": "yaz",
       "soru": "Gece testinde ajan k6 ile ölçülen projelere hiç girmiyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı gibi deneyen ajan yalnız `senaryo` alanı olan hedeflerde koşuyordu. Yükü k6 ile ölçülen Destek'in tarayıcı senaryosu vardı ama ajan hiç girmiyordu; İvme ve Arıza'nın senaryosu yoktu, Arıza, Pusula ve İvme gece hedefleri arasında da değildi. Kök neden: Yük senaryosu ile ajanın giriş senaryosu aynı alana bağlanmıştı; k6'ya geçen projede ajan sessizce düştü. Düzeltme: `ajan_senaryo` alanı; Arıza ve İvme'ye senaryo (İvme'de ilk koşu iki küçük dokunma alanı buldu); Pusula, Arıza ve İvme gece hedeflerine eklendi; statik ajan haftalıktan geceliğe alındı ve projenin kendi senaryosunu kullanıyor. Kural: Her arayüzlü proje gece testinde hem yük hem ajan alır; ajanın giriş yolu yükün ölçüm aracından bağımsızdır. Koruma: `araclar/portfoy/matris.py` her projenin gece ve ajan durumunu tabloya döker (aylık tur); `kapsam.py` ajan senaryosu dosyasını depoda arar.",
@@ -9204,7 +9273,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-86k",
+      "id": "kq-hata-defteri-87k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Yük senaryosu ile ajanın giriş senaryosu aynı alana bağlanmıştı; k6'ya geçen projede ajan sessizce düştü. Ne yaparsın?",
       "cevap": "Her arayüzlü proje gece testinde hem yük hem ajan alır; ajanın giriş yolu yükün ölçüm aracından bağımsızdır. Koruma: `araclar/portfoy/matris.py` her projenin gece ve ajan durumunu tabloya döker (aylık tur); `kapsam.py` ajan senaryosu dosyasını depoda arar.",
@@ -9230,7 +9299,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-87",
+      "id": "kq-hata-defteri-88",
       "tur": "yaz",
       "soru": "Genel statik senaryo yalnız h1/header/main bekliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Statik ajan bu üç sitede \"kapsam düşük\" uyardı: açılış ekranında h1, header ya da main yoktu, adımların yarısı zaman aşımına düştü; ajan yalnız açılış ekranını görüyordu. Kök neden: Genel senaryo belirli bir sayfa iskeletini varsayıyordu ve menüdeki ekranlara hiç gitmiyordu. Düzeltme: Görünür başlık, menü ya da kenar çubuğundan biri yeterli; yeni `gez` adımı menüdeki ilk ekranları açar. Üç Kesit sitesi ve üç diğer statik sitede yeniden denendi. Kural: Genel senaryo sayfa iskeleti varsaymaz; kapsam uyarısı veren site için önce genel senaryo, yetmezse projenin `tests/yuk/senaryo.py` dosyası. Koruma: `statik-ajan.yml` kapsam düşükse uyarı verir; ajan.py \"kapsam\" bulgusu (orta) üretir.",
@@ -9272,7 +9341,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-87k",
+      "id": "kq-hata-defteri-88k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Genel senaryo belirli bir sayfa iskeletini varsayıyordu ve menüdeki ekranlara hiç gitmiyordu. Ne yaparsın?",
       "cevap": "Genel senaryo sayfa iskeleti varsaymaz; kapsam uyarısı veren site için önce genel senaryo, yetmezse projenin `tests/yuk/senaryo.py` dosyası. Koruma: `statik-ajan.yml` kapsam düşükse uyarı verir; ajan.py \"kapsam\" bulgusu (orta) üretir.",
@@ -9297,7 +9366,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-88",
+      "id": "kq-hata-defteri-89",
       "tur": "yaz",
       "soru": "Python önbellek dosyası (__pycache__) depoya girdi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi. Kök neden: Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı. Düzeltme: Üç depoda dosya çıkarıldı ve `.gitignore`'a eklendi. Kural: Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur. Koruma: `araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.",
@@ -9339,7 +9408,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-88k",
+      "id": "kq-hata-defteri-89k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı. Ne yaparsın?",
       "cevap": "Commit'ten önce `git diff --cached --stat` okunur; Python çalıştırılan her depoda `.gitignore`'da `__pycache__/` olur. Koruma: `araclar/guvenlik/tara.py` → `derleme-artigi` (`__pycache__`, `.pyc`, `.DS_Store`, `Thumbs.db`); testi `test_tara.py` → `OrtakAdKurallari`.",
@@ -9364,7 +9433,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-89",
+      "id": "kq-hata-defteri-90",
       "tur": "yaz",
       "soru": "Aynı iş projelerde farklı adlarla görünüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Aynı iş \"Excel'e aktar\", \"Dışa aktar\", \"Excel indir\", \"Tümü tek Excel\" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya \"Excel'e aktar\" diyordu; Pusula JSON yedeğine \"Kayıtları dışa aktar\" diyordu; Duruş yardıma \"Kılavuz\" diyordu. Kök neden: Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi. Düzeltme: Kanon kararları (kullanıcı): Geri bildirim ver, Nasıl çalışır?, Örnek veriyle dene; düğme dosyanın türünü söyler (Excel'e aktar / Excel'e aktar (CSV) / CSV indir / PDF indir). 11 depoda etiketler ve İngilizce karşılıkları düzeltildi. Kural: Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler. Koruma: `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz \"Excel'e aktar\"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.",
@@ -9408,7 +9477,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-89k",
+      "id": "kq-hata-defteri-90k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi. Ne yaparsın?",
       "cevap": "Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler. Koruma: `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz \"Excel'e aktar\"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.",
@@ -9435,7 +9504,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-90",
+      "id": "kq-hata-defteri-91",
       "tur": "yaz",
       "soru": "PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Önbelleğe alınan sayfalar (index.html, i18n.js) değişti ama `sw.js`'teki CACHE adı aynı kaldı; telefona kurulmuş kullanıcılar eski sürümde kalacaktı. Üç depoda da kendi CI kapısı (`sw-kontrol.mjs`, `sw-surum.mjs`) PR'ı kırmızı yaptı. Kök neden: Portföy genelinde toplu metin değişikliği yapılırken her deponun yayın kuralları (PWA önbellek adı) bilinmiyordu; kapı yalnız CI'da, PR açıldıktan sonra çalışıyordu. Düzeltme: Üç depoda CACHE adı yükseltildi. `araclar/claude/pr.sh ac` artık PR açmadan önce depodaki `tools/sw-kontrol.mjs` / `tools/sw-surum.mjs` kapısını ve derleme artığını yerelde çalıştırır; kırmızıysa dal gönderilmez. Kural: Toplu değişiklik yapılan her depoda önce o deponun yayın kapıları yerelde çalıştırılır; PWA'lı depoda sayfa değişince CACHE adı da değişir. Koruma: `araclar/claude/pr.sh` → `on_kontrol` (testi `araclar/claude/test_pr.sh`: kapı kırmızıyken ve derleme artığı varken PR açılmaz); depoların kendi CI kapıları.",
@@ -9479,7 +9548,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-90k",
+      "id": "kq-hata-defteri-91k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Portföy genelinde toplu metin değişikliği yapılırken her deponun yayın kuralları (PWA önbellek adı) bilinmiyordu; kapı yalnız CI'da, PR açıldıktan sonra çalışıyordu. Ne yaparsın?",
       "cevap": "Toplu değişiklik yapılan her depoda önce o deponun yayın kapıları yerelde çalıştırılır; PWA'lı depoda sayfa değişince CACHE adı da değişir. Koruma: `araclar/claude/pr.sh` → `on_kontrol` (testi `araclar/claude/test_pr.sh`: kapı kırmızıyken ve derleme artığı varken PR açılmaz); depoların kendi CI kapıları.",
@@ -9506,7 +9575,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-91",
+      "id": "kq-hata-defteri-92",
       "tur": "yaz",
       "soru": "Statik HTML taraması sunucunun eklediği etiketleri görmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi \"yok\" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti. Kök neden: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Düzeltme: Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi. Kural: \"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
@@ -9547,7 +9616,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-91k",
+      "id": "kq-hata-defteri-92k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı. Ne yaparsın?",
       "cevap": "\"Sayfada X yok\" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir. Koruma: Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → \"Claude'un çalışma ortamı\" maddesiyle aynı ilke: \"yok\" demek için çalışan sayfaya bak.",
@@ -9571,7 +9640,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-92",
+      "id": "kq-hata-defteri-93",
       "tur": "yaz",
       "soru": "Arka planda ffmpeg hiç bitmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu. Kök neden: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Düzeltme: ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`. Kural: Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir. Koruma: İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
@@ -9613,7 +9682,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-92k",
+      "id": "kq-hata-defteri-93k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi. Ne yaparsın?",
       "cevap": "Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir. Koruma: İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt \"ffmpeg, arka plan\" aramasıyla bulunur.",
@@ -9638,7 +9707,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-93",
+      "id": "kq-hata-defteri-94",
       "tur": "yaz",
       "soru": "OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Tanıma \"bağlantını kontrol et\" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi. Kök neden: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Düzeltme: Çekirdek dosyası uygulamada seçilir (`ocrSimd()`, SIMD varsa simd-lstm, yoksa lstm) ve tam yolla verilir. Kural: Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene. Koruma: `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
@@ -9681,7 +9750,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-93k",
+      "id": "kq-hata-defteri-94k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı \"relaxed SIMD\" destekliyorsa üçüncü dosyayı seçiyordu. Ne yaparsın?",
       "cevap": "Bir kütüphanenin dosyalarını kısmen dağıtıyorsan, kütüphanenin kendi dosya seçimini kapat ve hangi dosyanın yükleneceğini sen belirle; testte yalnız yüklemeyi değil gerçek işi dene. Koruma: `tests/sinav_konusma_test.py`: tuvale yazılan metin CI'daki Chrome'da tanınmalı (\"reluctant\", \"hypothesis\").",
@@ -9707,7 +9776,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-94",
+      "id": "kq-hata-defteri-95",
       "tur": "yaz",
       "soru": "Test sabit tıklama sayısıyla ilerliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı. Kök neden: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Düzeltme: Döngü koşul bekler: oturum bitene kadar (en çok 3 × soru sayısı) devam eder. Kural: Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü). Koruma: Testin kendisi; CI'da her PR'da çalışır.",
@@ -9748,7 +9817,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-94k",
+      "id": "kq-hata-defteri-95k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu. Ne yaparsın?",
       "cevap": "Testte sabit sayı ya da süre değil koşul beklenir (Pusula ajanı kuralının test sürümü). Koruma: Testin kendisi; CI'da her PR'da çalışır.",
@@ -9772,7 +9841,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-95",
+      "id": "kq-hata-defteri-96",
       "tur": "yaz",
       "soru": "Gizlilik sayfası eski barındırmayı anlatıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü \"Site GitHub Pages üzerindedir\" diyordu. Kök neden: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Düzeltme: Cloudflare ve gizlilik politikası bağlantısı yazıldı. Kural: Barındırma değişikliğinde gizlilik sayfası da listeye girer. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
@@ -9814,7 +9883,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-95k",
+      "id": "kq-hata-defteri-96k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Barındırma kararı değişince \"nerelerde anlatılıyor\" listesine gizlilik sayfası girmemişti. Ne yaparsın?",
       "cevap": "Barındırma değişikliğinde gizlilik sayfası da listeye girer. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"GitHub Pages üzerindedir\" ifadesi İngilizce Atölyesi'nin `hakkinda.html` dosyasında bulgu verir.",
@@ -9839,7 +9908,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-96",
+      "id": "kq-hata-defteri-97",
       "tur": "yaz",
       "soru": "Kurulum kiti ayara bağlı sayaç betiğini \"izleme kalıntısı\" saydı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kit \"Ölçüm/izleme kalıntısı: index.html, config.js\" diyerek durdu; Release çıkmadı. Kök neden: Kalıntı denetimi GoatCounter/giscus adresini metnin her yerinde arıyordu. Kesit'te bu betikler yalnız `config.js`'te kod girilirse yükleniyor ve pakette ayar boş; yani kalıntı değil, kapalı bir seçenek. Düzeltme: Doğrudan `<script src>` etiketi ve ortak ölçüm adresi paketi durdurur; ayara bağlı yükleyici `DIS-BAGLANTILAR.md`'ye \"koşullu\" diye yazılır (ysfdurak.com#247). Kural: Paket denetimi \"adı geçiyor\" ile \"yükleniyor\"u ayırır; yanlış alarm da hata kadar zarar verir (Release çıkmaz). Koruma: `araclar/kurulum/test_statik_paket.py` → `KosulluIzleme`: ayara bağlı betik paketi durdurmaz, doğrudan etiket çıkarılır.",
@@ -9882,7 +9951,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-96k",
+      "id": "kq-hata-defteri-97k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kalıntı denetimi GoatCounter/giscus adresini metnin her yerinde arıyordu. Kesit'te bu betikler yalnız `config.js`'te kod girilirse yükleniyor ve pakette ayar boş; yani kalıntı değil, kapalı bir… Ne yaparsın?",
       "cevap": "Paket denetimi \"adı geçiyor\" ile \"yükleniyor\"u ayırır; yanlış alarm da hata kadar zarar verir (Release çıkmaz). Koruma: `araclar/kurulum/test_statik_paket.py` → `KosulluIzleme`: ayara bağlı betik paketi durdurmaz, doğrudan etiket çıkarılır.",
@@ -9908,7 +9977,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-97",
+      "id": "kq-hata-defteri-98",
       "tur": "yaz",
       "soru": "Arayüzsüz serviste duman testi ana sayfa bekledi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ağsız kapta duman testi `/` için 404 alıp durdu. Kök neden: Ortak iş akışı her sunucu projesinde `/healthz` ve `/` deniyordu; Nabız Analiz yalnız API. Düzeltme: `sunucu-kurulum-kiti.yml`'ye `yollar` girdisi (varsayılan `/healthz /`); üreteç tablosunda Nabız Analiz için `yollar='/healthz'` (ysfdurak.com#247, nabiz-analiz#17). Kural: Ortak iş akışındaki varsayım her proje türüne uymuyorsa parametre olur, projeye özel kopya açılmaz. Koruma: `araclar/kurulum/sunucu_kit_uret.py` tablosundaki `yollar` alanı iş akışına yazılır; kit yeniden üretilince kaybolmaz.",
@@ -9950,7 +10019,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-97k",
+      "id": "kq-hata-defteri-98k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Ortak iş akışı her sunucu projesinde `/healthz` ve `/` deniyordu; Nabız Analiz yalnız API. Ne yaparsın?",
       "cevap": "Ortak iş akışındaki varsayım her proje türüne uymuyorsa parametre olur, projeye özel kopya açılmaz. Koruma: `araclar/kurulum/sunucu_kit_uret.py` tablosundaki `yollar` alanı iş akışına yazılır; kit yeniden üretilince kaybolmaz.",
@@ -9975,7 +10044,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-98",
+      "id": "kq-hata-defteri-99",
       "tur": "yaz",
       "soru": "Çeviri sözlüğündeki \"iki büyük harfli kelime = kişi adı\" kuralı birim adını sakladı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Depo Sistemleri\" İngilizce ekranda Türkçe kaldı ama eksik listesine düşmedi. Kök neden: Kişi adlarını çevirmemek için `@dokunma` desenine `^Büyük küçük Büyük küçük$` konmuştu; iki kelimelik, ikisi de büyük harfle başlayan birim adı da desene uydu. Düzeltme: Birim adı sözlüğe eklendi; Emanet'te tek kelimelik adlar kişi listesiyle sınırlandı. Kural: Dokunulmaz desen dar tutulur; geniş desen eksik çeviriyi gizler. Desen yazınca kaynakta desene uyan bütün metinler listelenip kişi adı olmayan var mı bakılır. Koruma: `araclar/ceviri/ceviri.test.mjs` (çevirmenin kuralları) ve her projede İngilizce tarayıcı testi; bu vaka ekran görüntüsünde bulundu, otomatik değil: kaynak metinden kişi adlarını ayırmak için kişi listesi projeye göre değişiyor.",
@@ -10018,7 +10087,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-98k",
+      "id": "kq-hata-defteri-99k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kişi adlarını çevirmemek için `@dokunma` desenine `^Büyük küçük Büyük küçük$` konmuştu; iki kelimelik, ikisi de büyük harfle başlayan birim adı da desene uydu. Ne yaparsın?",
       "cevap": "Dokunulmaz desen dar tutulur; geniş desen eksik çeviriyi gizler. Desen yazınca kaynakta desene uyan bütün metinler listelenip kişi adı olmayan var mı bakılır. Koruma: `araclar/ceviri/ceviri.test.mjs` (çevirmenin kuralları) ve her projede İngilizce tarayıcı testi; bu vaka ekran görüntüsünde bulundu, otomatik değil: kaynak metinden kişi adlarını ayırmak için kişi listesi projeye göre değişiyor.",
@@ -10044,7 +10113,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-99",
+      "id": "kq-hata-defteri-100",
       "tur": "yaz",
       "soru": "Yeni yedek betiği güncellenmemiş kaplarda araç aradı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Arıza Defteri, Nabız, Kalkan ve Zimmet için \"Cannot find module '/app/tools/yedek.mjs'\", Destek için \"kurulu bir çalışma alanı yok\" yazdı; betik hata koduyla bitti. Pusula, Emanet ve PostgreSQL yedekleri alındı. Kök neden: Betik, kaplardaki uygulamaların yedek aracını içeren yeni sürümde olduğunu varsaydı; pilot projeler kararlılık sayacı için 16 Aralık'a kadar bilerek güncellenmiyor. Destek canlıda demo kipinde, ana dosyada yedeklenecek kalıcı veri yok. Düzeltme: Eski imaj \"UYARI … sonrası yedeklenir\" diye yazılır ve sonda listelenir, hata sayılmaz; demo kipi \"kalıcı veri yok, atlandı\" olur. Gerçek yedek hatası hâlâ betiği durdurur. Kural: Sunucu betiği, kaptaki uygulamanın sürümüne bağlı bir araç çağırıyorsa aracın olmadığı (eski imaj) durumu ayrı ele alınır; kurulum sırası (önce uygulama, sonra betik) belgede yazılır. Koruma: `sunucu/test/yedek-sqlite.test.sh`: eski imaj (araç yok) ve demo kipi vakaları uyarı/atlandı verir, hata kodu yalnız gerçek hatada.",
@@ -10088,7 +10157,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-99k",
+      "id": "kq-hata-defteri-100k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Betik, kaplardaki uygulamaların yedek aracını içeren yeni sürümde olduğunu varsaydı; pilot projeler kararlılık sayacı için 16 Aralık'a kadar bilerek güncellenmiyor. Destek canlıda demo kipinde, ana… Ne yaparsın?",
       "cevap": "Sunucu betiği, kaptaki uygulamanın sürümüne bağlı bir araç çağırıyorsa aracın olmadığı (eski imaj) durumu ayrı ele alınır; kurulum sırası (önce uygulama, sonra betik) belgede yazılır. Koruma: `sunucu/test/yedek-sqlite.test.sh`: eski imaj (araç yok) ve demo kipi vakaları uyarı/atlandı verir, hata kodu yalnız gerçek hatada.",
@@ -10115,7 +10184,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-100",
+      "id": "kq-hata-defteri-101",
       "tur": "yaz",
       "soru": "Çevirmen metin kutusunun ipucunu ve noscript içeriğini yanlış ele aldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İngilizce oturum ekranında soru kutusunun ipucu (\"Sorunu yaz…\") Türkçe kaldı ve eksik listesine de düşmedi. Ayrıca `ceviriEksik()` her sayfada `<noscript>` içindeki Türkçe cümleyi ham HTML olarak bildirdi. Kök neden: Kullanıcı metnine dokunmamak için `atla()` TEXTAREA'yı bütünüyle atlıyordu; öğenin kendi nitelikleri (placeholder, aria-label) de bu yüzden çevrilmedi. Betik açıkken `<noscript>` içeriği öğe değil düz metin olarak ayrıştırılır; çevirmen onu çevrilecek metin sandı. Düzeltme: `atla(e, nitelik)`: metin kutusunun içeriği atlanır, kendi nitelikleri çevrilir; NOSCRIPT atlananlara eklendi. Kural: \"Kullanıcının yazdığı metin\" ile \"kutunun arayüz metni\" (ipucu, etiket) ayrı şeylerdir; atlama kuralı öğenin içeriğine uygulanır, kendi niteliklerine değil. Koruma: `araclar/ceviri/ceviri.test.mjs`: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate=\"no\" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.",
@@ -10159,7 +10228,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-100k",
+      "id": "kq-hata-defteri-101k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kullanıcı metnine dokunmamak için `atla()` TEXTAREA'yı bütünüyle atlıyordu; öğenin kendi nitelikleri (placeholder, aria-label) de bu yüzden çevrilmedi. Betik açıkken `<noscript>` içeriği öğe değil… Ne yaparsın?",
       "cevap": "\"Kullanıcının yazdığı metin\" ile \"kutunun arayüz metni\" (ipucu, etiket) ayrı şeylerdir; atlama kuralı öğenin içeriğine uygulanır, kendi niteliklerine değil. Koruma: `araclar/ceviri/ceviri.test.mjs`: metin kutusunun placeholder ve aria-label'ı çevrilir, içeriği ve translate=\"no\" atası korunur; noscript metni çevrilmez ve eksik listesine düşmez.",
@@ -10186,7 +10255,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-101",
+      "id": "kq-hata-defteri-102",
       "tur": "yaz",
       "soru": "Senaryo doğrulaması geçersiz sektörde tanımsız değişkenle çöktü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Boş ya da metin olmayan `sektor` alanlı bir senaryo, anlaşılır doğrulama mesajı yerine `ReferenceError: hatalar is not defined` ile sunucuyu başlatmadı. Kök neden: Sektör denetimi sonradan eklenirken hata listesinin adı `h` yerine başka bir dosyadaki adla (`hatalar`) yazıldı; hiçbir senaryoda geçersiz sektör olmadığı için yol hiç çalışmadı. Düzeltme: `h.push('\"sektor\" boş olmayan bir metin olmalı.')`. Kural: Doğrulamaya eklenen her yeni kural, onu tetikleyen bozuk örnekle birlikte test edilir; yalnız geçerli veriyle çalışan doğrulama yolu denenmemiş sayılır. Koruma: `tests/cekirdek.test.js` → \"senaryo doğrulama: geçersiz sektör hata mesajı verir (çökmez)\".",
@@ -10229,7 +10298,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-101k",
+      "id": "kq-hata-defteri-102k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sektör denetimi sonradan eklenirken hata listesinin adı `h` yerine başka bir dosyadaki adla (`hatalar`) yazıldı; hiçbir senaryoda geçersiz sektör olmadığı için yol hiç çalışmadı. Ne yaparsın?",
       "cevap": "Doğrulamaya eklenen her yeni kural, onu tetikleyen bozuk örnekle birlikte test edilir; yalnız geçerli veriyle çalışan doğrulama yolu denenmemiş sayılır. Koruma: `tests/cekirdek.test.js` → \"senaryo doğrulama: geçersiz sektör hata mesajı verir (çökmez)\".",
@@ -10255,7 +10324,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-102",
+      "id": "kq-hata-defteri-103",
       "tur": "yaz",
       "soru": "Kesit site haritaları Search Console'da haftalarca \"Getirilemedi\" kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Altı site haritası gönderildiğinden beri \"Getirilemedi, 0 sayfa\" gösterdi; 740'tan fazla ders sayfası Google'a haritadan ulaşmadı, mülkte yalnız 1-2 sayfa dizinde göründü. 9 Aralık'ta yeniden gönderim de aynı sonucu verdi. Kök neden: Dosyalar sağlamdı (200, application/xml, geçerli adresler; Kesit SQL ana sayfası Google'da mevcut). Google'ın bu mülkte haritayı neden okumadığı görünmüyor; gönderimden sonra durumu izleyen bir adım olmadığı için 2 hafta fark edilmedi. Düzeltme: Çapraz gönderim: ysfdurak.com derlemede canlı Kesit haritalarını okuyup `sitemap-kesit.xml` üretir (okuyamazsa `src/data/kesit-adresleri.txt` yedek listesi) ve `sitemap-index.xml`'e bağlar. İki site aynı Search Console hesabında doğrulanmış olduğu için Google buna izin verir; ysfdurak.com'un haritası sorunsuz okunuyor. Kural: Site haritası gönderildikten birkaç gün sonra Site Haritaları sayfasında \"Başarılı\" ve keşfedilen sayfa sayısı kontrol edilir; \"Getirilemedi\" bir haftayı geçerse yeniden göndermekle yetinilmez, okunan bir mülk üzerinden çapraz gönderim yapılır. Koruma: `scripts/kesit-haritasi.test.mjs` (site kontrolü iş akışında): derlemede `sitemap-kesit.xml` en az 100 adresle üretilir ve dizine bağlıdır. Search Console'daki okuma durumu otomatik denetlenemiyor (bu oturumdan API erişimi yok); 2-3 gün sonra elle bakılır.",
@@ -10300,7 +10369,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-102k",
+      "id": "kq-hata-defteri-103k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Dosyalar sağlamdı (200, application/xml, geçerli adresler; Kesit SQL ana sayfası Google'da mevcut). Google'ın bu mülkte haritayı neden okumadığı görünmüyor; gönderimden sonra durumu izleyen bir adım… Ne yaparsın?",
       "cevap": "Site haritası gönderildikten birkaç gün sonra Site Haritaları sayfasında \"Başarılı\" ve keşfedilen sayfa sayısı kontrol edilir; \"Getirilemedi\" bir haftayı geçerse yeniden göndermekle yetinilmez, okunan bir mülk üzerinden çapraz gönderim yapılır. Koruma: `scripts/kesit-haritasi.test.mjs` (site kontrolü iş akışında): derlemede `sitemap-kesit.xml` en az 100 adresle üretilir ve dizine bağlıdır. Search Console'daki okuma durumu otomatik denetlenemiyor (bu oturumdan API erişimi yok); 2-3 gün sonra elle bakılır.",
@@ -10328,7 +10397,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-103",
+      "id": "kq-hata-defteri-104",
       "tur": "yaz",
       "soru": "Ölçümü kapattıktan sonra da sahibin ziyaretleri istatistikte kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı `?olcum=kapat` yaptığı hâlde Emanet'e ve siteye kendi girişleri panelde ziyaret olarak görünüyordu. Kök neden: Kapatma yalnız ileriye dönüktü: kapatmadan önce yazılmış kayıtlar kalıyordu. Kapatma ayarı her tarayıcıda ayrı tutuluyor (telefon, Chrome, Claude uygulamasından açılan bağlantı); kapatılmamış bir tarayıcıdan giriş sayılıyordu. Kimlik her alt alan adında ayrı olduğu için bir yerde kapatmak öbür alan adındaki eski kayıtları silmiyordu. Düzeltme: `/v1/unut`: ölçüm kapalıyken tarayıcıda eski kimlik varsa olcum.js onu sunucuya gönderir; sunucu o kimliğin geçmiş ziyaret olaylarını siler (geri bildirimler kalır), onay gelince tarayıcıdaki kimlik silinir. Her alan adında, kapalıyken ilk girişte çalışır. Gizlilik sayfası ve README güncellendi. Kural: Kapatma/vazgeçme düğmesi geçmişi de kapsamalı; \"bundan sonra sayılmaz\" yetmez. Ayar tarayıcıya bağlıysa her cihazda ayrı yapılacağı kullanıcıya açıkça söylenir. Koruma: `sunucu/olcum/test/olcum.test.js` (unut yalnız o kimliğin kayıtlarını siler, izinsiz köken reddedilir) ve `sunucu/olcum/test/tarayici_unut_test.py` (gerçek Chromium: başka alt alan adında kapatılmış tarayıcı olay göndermez, /v1/unut gönderir, kimliği siler); site kontrolü iş akışında.",
@@ -10373,7 +10442,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-103k",
+      "id": "kq-hata-defteri-104k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kapatma yalnız ileriye dönüktü: kapatmadan önce yazılmış kayıtlar kalıyordu. Kapatma ayarı her tarayıcıda ayrı tutuluyor (telefon, Chrome, Claude uygulamasından açılan bağlantı); kapatılmamış bir… Ne yaparsın?",
       "cevap": "Kapatma/vazgeçme düğmesi geçmişi de kapsamalı; \"bundan sonra sayılmaz\" yetmez. Ayar tarayıcıya bağlıysa her cihazda ayrı yapılacağı kullanıcıya açıkça söylenir. Koruma: `sunucu/olcum/test/olcum.test.js` (unut yalnız o kimliğin kayıtlarını siler, izinsiz köken reddedilir) ve `sunucu/olcum/test/tarayici_unut_test.py` (gerçek Chromium: başka alt alan adında kapatılmış tarayıcı olay göndermez, /v1/unut gönderir, kimliği siler); site kontrolü iş akışında.",
