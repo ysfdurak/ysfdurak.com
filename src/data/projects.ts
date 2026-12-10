@@ -588,6 +588,30 @@ export const PROJECTS: Project[] = [
     tech: ['Python', 'FastAPI', 'scikit-learn', 'SQLite', 'MCP', 'Docker', 'Caddy'],
     og: '/img/emanet/og.jpg',
     ogEn: '/img/emanet/og-en.jpg',
+    video: {
+      src: '/video/emanet-tanitim-tr.mp4',
+      poster: '/video/emanet-tanitim-tr.webp',
+      srcEn: '/video/emanet-promo-en.mp4',
+      posterEn: '/video/emanet-promo-en.webp',
+      w: 1080,
+      h: 1920,
+      caption: {
+        tr: '28 saniyede Emanet: Depoda bilgi tek kişide kalmasın: destek çağrılarını doğru kişiye yönlendiren, “o kişi giderse ne durur?” haritasını çıkaran ve çapraz eğitim planı öneren uygulama.',
+        en: 'Emanet in 28 seconds: Keep knowledge from staying with one person in the warehouse: an app that routes support calls to the right person, maps “what stops if that person leaves?” and suggests a cross-training plan.',
+      },
+      loop: {
+        src: '/video/emanet-dongu-tr.mp4',
+        poster: '/video/emanet-dongu-tr.webp',
+        srcEn: '/video/emanet-loop-en.mp4',
+        posterEn: '/video/emanet-loop-en.webp',
+        w: 1280,
+        h: 720,
+        alt: {
+          tr: 'Emanet kısa döngü: bugün, risk haritası ve ya giderse',
+          en: 'Emanet short loop: today, risk map and if someone is away',
+        },
+      },
+    },
     shots: [
       { src: '/img/emanet/bugun.webp', srcEn: '/img/emanet/bugun-en.webp', w: 1440, h: 900, alt: { tr: 'Bugün: yedeksiz kritik konular, sık arızalanan cihaz ve vardiya beklemesi; her satırdan yapılacak işe tek tıkla geçiş', en: 'Today: critical topics without backup, a device that keeps failing and shift waiting; each row opens the task in one click' } },
       { src: '/img/emanet/risk.webp', srcEn: '/img/emanet/risk-en.webp', w: 1440, h: 900, alt: { tr: 'Risk haritası: son 90 günde işi fiilen kimin çözdüğüne göre en riskli konular; kâğıtta bilen ile pratikte çözen sayısı', en: 'Risk map: the riskiest topics by who actually resolved the work in the last 90 days; people who can do it on paper versus in practice' } },
