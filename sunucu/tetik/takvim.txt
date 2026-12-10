@@ -1,0 +1,61 @@
+# Sunucudan tetiklenen GitHub iş akışları (ysf-tetik okur; saatler TÜRKİYE saatidir).
+# Neden: GitHub zamanlanmış çalışmaları 7–14 saat geç başlatıyordu, 10 dakikalık sağlık kontrolü günde 1–2 kez
+# koşuyordu (Aralık 2026). Sunucu her 5 dakikada bu listeye bakar; zamanı gelmiş ve o zaman dilimi için henüz
+# tetiklenmemiş satırı workflow_dispatch ile başlatır. İş akışı yine GitHub makinesinde koşar: statik ve sunucudaki
+# bütün projeler kapsanır; sunucu yalnız "şimdi başla" der.
+#
+# Biçim: dakika saat ayın-günü ay haftanın-günü  depo  iş-akışı-dosyası  [ad=deger …]
+#   alanlar: * | sayı | virgüllü sayılar ; haftanın günü 0=Pazar … 1=Pazartesi … 6=Cumartesi
+#   ad=deger: workflow_dispatch girdisi. Elle koşuda varsayılanı gece koşusundan farklı olan iş akışlarında
+#   gece davranışı burada verilir (ör. Pusula elle 4 kademe koşar, gece yalnız 1000 kişi).
+# Yeni zamanlanmış iş akışı eklenince buraya da bir satır yazılır (test_tetik.py ysfdurak.com için denetler).
+# saglik-kontrolu.yml bilerek yok: sunucuyu DIŞARIDAN izler; sunucu düşerse onu tetikleyemezdi.
+
+# Her gece
+43 0 * * *    pusula-is-takip   yuk-testi.yml        kademeler=1000
+7 1 * * *     ysfdurak.com      ortak-yuk-testi.yml
+41 4 * * *    ysfdurak.com      istemci-performans.yml  hepsi=false   # Pazartesi tam taramayı iş akışı kendisi seçer
+23 5 * * *    ysfdurak.com      gorsel-fark.yml
+23 5 * * *    ysfdurak.com      statik-ajan.yml
+37 7 * * *    ysfdurak.com      is-izleme.yml
+
+# Pazartesi
+47 5 * * 1    destek-merkezi    ajan.yml
+53 5 * * 1    aday_atolyesi     yuk-testi.yml
+41 7 * * 1    ysfdurak.com      ghcr-gorunurluk.yml
+17 8 * * 1    ysfdurak.com      guvenlik-taramasi.yml
+17 8 * * 1    ysfdurak.github.io vaka-tutarlilik.yml
+17 9 * * 1    ysfdurak.com      dis-baglanti.yml
+
+# Her ayın 1'i
+29 8 1 * *    ysfdurak.com      portfoy-turu.yml
+23 9 1 * *    ysfdurak.com      durum.yml
+23 9 1 * *    pusula-is-takip   durum.yml
+23 9 1 * *    shiftflow         durum.yml
+23 9 1 * *    aday_atolyesi     durum.yml
+23 9 1 * *    ariza-defteri     durum.yml
+23 9 1 * *    butce-sapmasi-rapor-otomasyonu durum.yml
+23 9 1 * *    destek-merkezi    durum.yml
+23 9 1 * *    diyalog-atolyesi  durum.yml
+23 9 1 * *    durus-ergonomi    durum.yml
+23 9 1 * *    emanet            durum.yml
+23 9 1 * *    ingilizce-ogrenme-atolyesi durum.yml
+23 9 1 * *    ivme-oneri-kaizen durum.yml
+23 9 1 * *    kalkan            durum.yml
+23 9 1 * *    kesit-excel       durum.yml
+23 9 1 * *    kesit-istatistik  durum.yml
+23 9 1 * *    kivilcim-zihin-oyunlari durum.yml
+23 9 1 * *    kiyas             durum.yml
+23 9 1 * *    measure-sieve     durum.yml
+23 9 1 * *    nabiz             durum.yml
+23 9 1 * *    nabiz-analiz      durum.yml
+23 9 1 * *    sentetik-veri-atolyesi durum.yml
+23 9 1 * *    sirdas            durum.yml
+23 9 1 * *    sorgu-haritasi    durum.yml
+23 9 1 * *    termin-olasiligi  durum.yml
+23 9 1 * *    tesvik-laboratuvari durum.yml
+23 9 1 * *    video-zaman-etudu durum.yml
+23 9 1 * *    ysfdurak.github.io durum.yml
+23 9 1 * *    zimmet            durum.yml
+23 9 1 * *    warehouse-decision-lab durum.yml
+23 9 1 * *    unite-atolyesi    durum.yml

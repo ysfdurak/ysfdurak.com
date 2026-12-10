@@ -14,13 +14,35 @@ on:
 
 permissions:
   contents: read
+  actions: read      # zaman işi: sunucunun bugün başlattığı koşu var mı
 
 concurrency:
-  group: statik-ajan
-  cancel-in-progress: true
+  group: statik-ajan${{ github.event_name == 'schedule' && '-zaman' || '' }}
+  cancel-in-progress: true   # yedek zamanlanmış koşu sunucunun başlattığını iptal etmesin (ayrı grup)
 
 jobs:
+  # Sunucu (ysf-tetik, sunucu/tetik/takvim.txt) bu iş akışını zamanında başlatır. GitHub'ın saatlerce geciken
+  # zamanlanmış koşusu yalnız yedektir: son 20 saatte sunucunun başlattığı (workflow_dispatch) koşu varsa atlanır.
+  zaman:
+    runs-on: ubuntu-latest
+    outputs:
+      atla: ${{ steps.z.outputs.atla }}
+    steps:
+      - id: z
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wid=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .workflow_id)
+          son=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wid/runs?event=workflow_dispatch&per_page=1" --jq '.workflow_runs[0].created_at // empty')
+          if [ -n "$son" ] && [ $(( $(date +%s) - $(date -d "$son" +%s) )) -lt 72000 ]; then
+            echo "atla=1" >> "$GITHUB_OUTPUT"
+            echo "::notice::Sunucu bu iş akışını $son'da başlattı; geciken zamanlanmış koşu atlandı."
+          fi
+
   plan:
+    needs: zaman
+    if: needs.zaman.outputs.atla != '1'
     runs-on: ubuntu-latest
     outputs:
       siteler: ${{ steps.p.outputs.siteler }}
