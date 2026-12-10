@@ -12113,6 +12113,77 @@
           "alinti": "### Yığın tavanı canlıya eklendi, gece yük testi hiç koşmadı"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-125",
+      "tur": "yaz",
+      "soru": "GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: 03:17'ye kurulu ortak yük testi 5–10 Aralık arasında 10:37 ile 17:30 arasında başladı; 10 dakikada bir koşması gereken sağlık kontrolü günde 1–2 kez koştu. Sabah kontrolü gece sonucunu bulamıyor ya da bir gün önceki sonucu okuyordu. Kök neden: GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı. Düzeltme: Sunucuda tetikçi (`sunucu/tetik/tetik.py`, `ysf-tetik`): 5 dakikada bir `sunucu/tetik/takvim.txt`'e bakar, zamanı gelen iş akışını `workflow_dispatch` ile başlatır, başaramazsa telefona bildirir. GitHub'ın zamanlanmış koşusu yedek kaldı; ağır iş akışlarında `zaman` işi sunucunun son 20 saatte başlattığı koşu varsa yedeği atlar, eşzamanlılık grubu ayrı olduğu için yedek sunucunun koşusunu iptal etmez. Kural: Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır. Koruma: `sunucu/tetik/test_tetik.py` (site kontrolünde): zamanında tek tetikleme, Türkiye saati, bayat zamanın atlanması, hatada tek bildirim ve yeniden deneme; ayrıca bu depodaki her zamanlanmış iş akışının takvimde ve `workflow_dispatch`'li olduğunu denetler. Diğer depoların yeni iş akışları bu testin dışında: onlar için takvim elle güncellenir (depolar arası denetim yok).",
+      "ozet": {
+        "konu": "GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı",
+        "arka": "**Nerede:** Bütün depolar · `.github/workflows/*.yml` içindeki `schedule` (Aralık 2026)\n\n**Ne oldu:** 03:17'ye kurulu ortak yük testi 5–10 Aralık arasında 10:37 ile 17:30 arasında başladı; 10 dakikada bir koşması gereken sağlık kontrolü günde 1–2 kez koştu. Sabah kontrolü gece sonucunu bulamıyor ya da bir gün önceki sonucu okuyordu.\n\n**Kök neden:** GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı.\n\n**Nasıl yakalandı:** Sabah kontrolünde çalışmaların `created_at` saatleri cron saatiyle karşılaştırılınca.\n\n**Düzeltme:** Sunucuda tetikçi (`sunucu/tetik/tetik.py`, `ysf-tetik`): 5 dakikada bir `sunucu/tetik/takvim.txt`'e bakar, zamanı gelen iş akışını `workflow_dispatch` ile başlatır, başaramazsa telefona bildirir. GitHub'ın zamanlanmış koşusu yedek kaldı; ağır iş akışlarında `zaman` işi sunucunun son 20 saatte başlattığı koşu varsa yedeği atlar, eşzamanlılık grubu ayrı olduğu için yedek sunucunun koşusunu iptal etmez.\n\n**Kural:** Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır.\n\n**Koruma:** `sunucu/tetik/test_tetik.py` (site kontrolünde): zamanında tek tetikleme, Türkiye saati, bayat zamanın atlanması, hatada tek bildirim ve yeniden deneme; ayrıca bu depodaki her zamanlanmış iş akışının takvimde ve `workflow_dispatch`'li olduğunu denetler. Diğer depoların yeni iş akışları bu testin dışında: onlar için takvim elle güncellenir (depolar arası denetim yok).",
+        "nerede": "Bütün depolar · `.github/workflows/*.yml` içindeki `schedule` (Aralık 2026)",
+        "ne": "03:17'ye kurulu ortak yük testi 5–10 Aralık arasında 10:37 ile 17:30 arasında başladı; 10 dakikada bir koşması gereken sağlık kontrolü günde 1–2 kez koştu. Sabah kontrolü gece sonucunu bulamıyor ya da bir gün önceki sonucu okuyordu. Kök neden: GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı. Kural: Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır.",
+        "olay": "03:17'ye kurulu ortak yük testi 5–10 Aralık arasında 10:37 ile 17:30 arasında başladı; 10 dakikada bir koşması gereken sağlık kontrolü günde 1–2 kez koştu. Sabah kontrolü gece sonucunu bulamıyor ya da bir gün önceki sonucu okuyordu.",
+        "kok": "GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı.",
+        "yakalama": "Sabah kontrolünde çalışmaların `created_at` saatleri cron saatiyle karşılaştırılınca.",
+        "duzeltme": "Sunucuda tetikçi (`sunucu/tetik/tetik.py`, `ysf-tetik`): 5 dakikada bir `sunucu/tetik/takvim.txt`'e bakar, zamanı gelen iş akışını `workflow_dispatch` ile başlatır, başaramazsa telefona bildirir. GitHub'ın zamanlanmış koşusu yedek kaldı; ağır iş akışlarında `zaman` işi sunucunun son 20 saatte başlattığı koşu varsa yedeği atlar, eşzamanlılık grubu ayrı olduğu için yedek sunucunun koşusunu iptal etmez.",
+        "kural": "Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır.",
+        "koruma": "`sunucu/tetik/test_tetik.py` (site kontrolünde): zamanında tek tetikleme, Türkiye saati, bayat zamanın atlanması, hatada tek bildirim ve yeniden deneme; ayrıca bu depodaki her zamanlanmış iş akışının takvimde ve `workflow_dispatch`'li olduğunu denetler. Diğer depoların yeni iş akışları bu testin dışında: onlar için takvim elle güncellenir (depolar arası denetim yok).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "GitHub schedule gecikmesi",
+        "cron",
+        "workflow_dispatch",
+        "ysf-tetik",
+        "sunucudan tetikleme",
+        "gece testi"
+      ],
+      "ipuclari": [
+        "Bütün depolar · `.github/workflows/*.yml` içindeki `schedule` (Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "03:17'ye kurulu ortak yük testi 5–10…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-125k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı. Ne yaparsın?",
+      "cevap": "Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır. Koruma: `sunucu/tetik/test_tetik.py` (site kontrolünde): zamanında tek tetikleme, Türkiye saati, bayat zamanın atlanması, hatada tek bildirim ve yeniden deneme; ayrıca bu depodaki her zamanlanmış iş akışının takvimde ve `workflow_dispatch`'li olduğunu denetler. Diğer depoların yeni iş akışları bu testin dışında: onlar için takvim elle güncellenir (depolar arası denetim yok).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "GitHub schedule gecikmesi",
+        "cron",
+        "workflow_dispatch",
+        "ysf-tetik",
+        "sunucudan tetikleme",
+        "gece testi"
+      ],
+      "ipuclari": [
+        "Bütün depolar · `.github/workflows/*.yml` içindeki `schedule` (Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "03:17'ye kurulu ortak yük testi 5–10…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı"
+        }
+      ]
     }
   ]
 }
