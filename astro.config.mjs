@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { PROJECTS } from './src/data/projects.ts';
 import { kesitHaritasi } from './scripts/kesit-haritasi.mjs';
+import { cspBasliklari } from './scripts/csp-basliklari.mjs';
 
 // Tek site haritası: Search Console'a yalnızca https://ysfdurak.com/sitemap-index.xml verilir.
 // - Sitenin kendi sayfaları (sitemap-0.xml)
@@ -26,7 +27,7 @@ export default defineConfig({
   site: 'https://ysfdurak.com',
   trailingSlash: 'always',
   // Satır içi betikler için özet (hash): her sayfanın <head>'ine, o sayfadaki betiklerin özetini taşıyan bir CSP meta etiketi eklenir.
-  // _headers'taki CSP ile birlikte uygulanır; script-src'de özet olduğu için 'unsafe-inline' artık etkisizdir.
+  // _headers'taki CSP ile birlikte uygulanır; _headers'a derleme sonunda bütün sayfaların özetleri yazılır (csp-basliklari.mjs).
   security: {
     csp: {
       // Base.astro'daki iki is:inline betiğin özetleri (Astro is:inline betikleri kendisi özetlemez).
@@ -45,6 +46,7 @@ export default defineConfig({
   },
   integrations: [
     kesitHaritasi(),
+    cspBasliklari(),   // dist/_headers: script-src'ye sayfa özetlerinin birleşimi (scripts/csp-basliklari.mjs)
     sitemap({
       i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR', en: 'en-US' } },
       filter: (page) => page !== 'https://ysfdurak.com/',

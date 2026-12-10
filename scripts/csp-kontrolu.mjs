@@ -18,5 +18,16 @@ for (const f of dosyalar) {
     if (!meta[1].includes(ozet)) { console.error(`${f}: özeti CSP'de olmayan betik ${ozet}: ${m[2].trim().slice(0, 60)}`); eksik++; }
   }
 }
+// Başlık (dist/_headers) da her özeti içermeli ve 'unsafe-inline' taşımamalı: iki CSP birlikte uygulanır (kesişim)
+const baslik = readFileSync('dist/_headers', 'utf8').match(/Content-Security-Policy:[^\n]*script-src ([^;\n]*)/);
+if (!baslik) { console.error('dist/_headers: CSP script-src yok'); eksik++; }
+else {
+  if (baslik[1].includes("'unsafe-inline'")) { console.error("dist/_headers: script-src 'unsafe-inline' içeriyor"); eksik++; }
+  for (const f of dosyalar) {
+    const meta = readFileSync(f, 'utf8').match(/<meta http-equiv="content-security-policy" content="([^"]*)"/i);
+    for (const h of (meta ? meta[1] : '').match(/'sha256-[A-Za-z0-9+/=]+'/g) || [])
+      if (!baslik[1].includes(h)) { console.error(`dist/_headers: ${h} yok (${f})`); eksik++; break; }
+  }
+}
 if (eksik) { console.error(`\n${eksik} sorun. astro.config.mjs → security.csp.scriptDirective.hashes'i güncelle.`); process.exit(1); }
 console.log(`${dosyalar.length} sayfa: bütün satır içi betiklerin özeti CSP'de.`);
