@@ -43,7 +43,7 @@ jobs:
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
         run: |
           pip install --quiet pyyaml openpyxl
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/ceviri/test_ceviri_kontrol.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/ceviri/test_ceviri_kontrol.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py
           node --test araclar/ceviri/ceviri.test.mjs araclar/i18n/i18n.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh

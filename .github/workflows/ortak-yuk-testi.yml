@@ -42,6 +42,10 @@ jobs:
     outputs:
       hedefler: ${{ steps.p.outputs.hedefler }}
     steps:
+      - uses: actions/checkout@v4
+      # Test kabı ayarı (bellek, Node yığını) projenin gerçek kurulumuyla aynı olmalı; değilse test canlıyı ölçmez (Pusula, 9 Aralık 2026)
+      - name: Yük testi ayarı ↔ kurulum ayarı
+        run: python3 sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py
       - id: p
         env:
           H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum' }}
