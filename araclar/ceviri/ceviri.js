@@ -86,6 +86,9 @@
   function birimler(s) {
     // Türkçe sayı eki: %23’ü, %42'i, 3'ünde → ekler atılır (İngilizcede yüzde işareti sonra gelir)
     s = s.replace(/(%\s?\d+(?:[.,]\d+)?|\d+)[’'][a-zçğıöşü]+/g, '$1');
+    // Türkçe ondalık virgülü birimden önce noktaya: "6,5 dk" → "6.5 min". 1–2 basamak ondalıktır; 3 basamak binlik ayırıcıdır
+    // (İngilizce kipte toLocaleString en-GB biçimiyle "106,909 m" üretir), dokunulmaz.
+    s = s.replace(/(\d),(\d{1,2})(?=\s?(?:dk|sa|sn|m|cm|km|kg|L|m²|m³)(?![\wçğıöşü]))/g, '$1.$2').replace(/%\s?(\d+),(\d{1,2})\b/g, '%$1.$2');
     return s.replace(/(\d)\s?dk\b/g, '$1 min').replace(/(\d)\s?sa\b/g, '$1 h').replace(/(\d)\s?sn\b/g, '$1 s')
       .replace(/(\d+) kez\b/g, '$1×').replace(/%\s?(\d+(?:[.,]\d+)?)/g, '$1%');
   }
@@ -103,6 +106,8 @@
     // Tam eşleşme önce; " · " ile bölünmüş metin desenden önce parça parça çevrilir
     // (yoksa "{0}. vardiya" deseni "Ayşe Koç · 10101 · 1. vardiya"nın tamamını yutar)
     if (Object.prototype.hasOwnProperty.call(tam, s)) return tam[s];
+    // Çevirmenin kendi ürettiği metin (ör. T() ile önerilip kutuya yazılan ad) başka bir metnin içinde geçince de çevrilmiş sayılır
+    if (uretilen.has(s)) return s;
     if (dokunma(s)) return birimler(s);
     if (s.indexOf(' ·') === -1 && s.indexOf('· ') !== 0) {
       var r = cevirMetin(s);

@@ -843,6 +843,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** CI'daki kapsam ve güvenlik taraması her seferinde taze `--depth 1` klonla çalışır; yerel çalıştırma yalnız aday listesi verir (`docs/KONTROL_LISTESI.md` → doğrulanmış/aday).
 **Anahtar:** eski klon, yanlış pozitif, kapsam
 
+### Çeviri denetimi HTML etiketinin içindeki metni görmedi
+**Nerede:** Ortak çeviri denetimi `araclar/ceviri/ceviri_kontrol.py` · Emanet, WDL (9 Aralık 2026)
+**Ne oldu:** Emanet'te İngilizce kipte 10 ipucu ve ekran okuyucu etiketi Türkçe kalıyordu (`placeholder="örn. paketleme hattı 2"`, `aria-label="… devir saatini artır"`); denetim "çeviri tam" diyordu. WDL'ye İngilizce eklenirken yüzlerce `'<input title="…" value="' + v + '">Metin'` parçası çıktı.
+**Kök neden:** Denetim JS dizesindeki etiketleri `<…>` olarak bütünüyle atıyordu: etiketin nitelik değerleri de gidiyordu. `+` ile bölünmüş yarım etiketler ise hiç ayrıştırılmıyordu.
+**Nasıl yakalandı:** WDL'nin metin envanteri çıkarılırken yarım etiketler görüldü; düzeltilmiş araç portföydeki bütün çeviri kullanan projelerde çalıştırıldı.
+**Düzeltme:** `html_parcalari()`: tam ve yarım etiketler atılır, `title/placeholder/aria-label/alt` değerleri ayrıca denetlenir; SQL'deki `<`/`>` etiket sayılmaz; yer tutucu numarası karşılaştırmada önemsenmez (`numarasiz`). Emanet sözlüğüne 10 metin eklendi.
+**Kural:** Çeviri denetimi ekranda görünen her metni kapsar; ipucu ve ekran okuyucu etiketi de arayüz metnidir. Ortak araç değişince portföydeki bütün kopyalarda eski ve yeni sonuç karşılaştırılır.
+**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (birleştirilmiş HTML parçası, SQL karşılaştırması, parça yer tutucusu); projelerin CI adımı (her projedeki ceviri_kontrol.py kopyası).
+**Anahtar:** çeviri, i18n, placeholder, aria-label, title, HTML parçası, ceviri_kontrol
+
+### Çeviri parça girdisi kelimenin içini değiştirdi, paragrafı yarım çevirdi
+**Nerede:** WDL İngilizce sürümü · sözlükteki `@parca:` girdileri (9 Aralık 2026)
+**Ne oldu:** "Sipariş satırı" İngilizce kipte "Sipariş rowsı" oldu; Parametreler ekranındaki paragrafın yarısı Türkçe kaldı.
+**Kök neden:** `@parca:satır` metnin içinde her yerde değişiklik yapar (kelimenin içinde de). Parça girdisi eşleşince çevirmen daha iyi yolları (desen, cümlelere bölme) denemeden yarım sonucu döndürür.
+**Nasıl yakalandı:** WDL'nin İngilizce kipte bütün ekranları gezen tarayıcı testi (görünen metinde Türkçe harf).
+**Düzeltme:** WDL sözlüğünde parça girdisi kalmadı; değişkene bitişik parça desene çevrildi (`'Son çalıştırma: ' + x` → `"Son çalıştırma: {0}"`). Çevirmen kendi ürettiği metni başka metnin içinde çevrilmiş sayar.
+**Kural:** Birleştirilen metin için parça değil desen yazılır; parça girdisi yalnız çok kelimeli ve noktalamalı olabilir. Yeni dil eklenince denetim yalnız statik kalmaz: dili açık tarayıcı testi bütün ekranları gezer.
+**Koruma:** `araclar/ceviri/test_ceviri_kontrol.py` (tek kelimelik parça girdisi reddedilir) ve `araclar/ceviri/ceviri.test.mjs` (üretilen metin içeride çevrilmiş sayılır); WDL'de tarayıcı testinin İngilizce bölümü CI'da.
+**Anahtar:** çeviri, @parca, desen, yarım çeviri, İngilizce sürüm, WDL
+
 ### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
 **Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
 **Ne oldu:** Denetim "kurum kiti 'hazır' yazıyor ama KURULUM.md yok" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya "yapılacak iş" olarak raporlandı.
