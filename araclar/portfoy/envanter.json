@@ -754,8 +754,8 @@
         "MCP (salt okunur)"
       ],
       "ingilizce": {
-        "durum": "planli",
-        "degerlendirme": "Karar (9 Aralık 2026): yapılsın; konu evrensel. Arayüz, 3B, rapor ve CSV İngilizce, warehouse-decision-lab#2 birleşince \"var\" yapılır"
+        "durum": "var",
+        "degerlendirme": "Karar (9 Aralık 2026): yapılsın; konu evrensel. 10 Aralık 2026: warehouse-decision-lab#2 ve #3 (anahtar tabanlı çeviri) birleşti; arayüz, 3B, rapor ve CSV İngilizce"
       },
       "kurum": {
         "durum": "hazir"
