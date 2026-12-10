@@ -115,3 +115,12 @@ test('değer katalogda anahtarsa çevrilir; kelimeye yapışık yer tutucu desen
   assert.equal(g.__('{0} çözüyor', ['Sorter arızası']), 'Sorter failure resolves it');
   assert.equal(g.__d('Konuyu bilen çözümü baştan yazar'), 'Konuyu bilen çözümü baştan yazar');
 });
+
+test('art arda eklenmiş cümleler ayrı ayrı çevrilir (Emanet: atama nedeni)', () => {
+  const g = yukle({ 'İş yükü: {0} üzerinde {1} açık çağrı var; sıra beklemesin diye {2} seçildi.': 'Workload: {0} has {1} open calls; {2} was chosen.',
+    'En benzer {0} geçmiş çağrının {1} tanesini o çözmüş.': '{1} of the {0} most similar past calls were resolved by them.' });
+  g.dilSec && g.dilSec('en');
+  assert.equal(g.__d('İş yükü: Selin Koç üzerinde 3 açık çağrı var; sıra beklemesin diye Onur Yıldız seçildi. En benzer 15 geçmiş çağrının 3 tanesini o çözmüş.'),
+    'Workload: Selin Koç has 3 open calls; Onur Yıldız was chosen. 3 of the 15 most similar past calls were resolved by them.');
+  assert.equal(g.__d('Kullanıcının yazdığı not. İkinci cümle.'), 'Kullanıcının yazdığı not. İkinci cümle.');
+});
