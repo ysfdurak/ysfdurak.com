@@ -11,7 +11,7 @@ on:
     inputs:
       hedefler:
         description: 'Virgülle projeler (projeler.json adları)'
-        default: 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum'
+        default: 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,ivme-kurum,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum'
       kullanici:
         description: 'Hedef projede eşzamanlı kullanıcı'
         default: '1000'
@@ -44,7 +44,7 @@ jobs:
     steps:
       - id: p
         env:
-          H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum' }}
+          H: ${{ inputs.hedefler || 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,ivme-kurum,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum' }}
         run: echo "hedefler=$(python3 -c "import json,os; print(json.dumps([x.strip() for x in os.environ['H'].split(',') if x.strip()]))")" >> "$GITHUB_OUTPUT"
 
   yuk:
