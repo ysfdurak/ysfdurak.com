@@ -105,6 +105,8 @@ class PortfoyAralikKurallari(unittest.TestCase):
     def test_sozluk_kaynak_kodu(self):
         self.assertIn('ortak-sozluk', {k for k, _ in kurallar({'web/app.js': "const t = 'Kaynak kodu';\n"})})
         self.assertNotIn('ortak-sozluk', {k for k, _ in kurallar({'web/app.js': "const t = 'Kaynak kod';\n// Kaynak kodu okunur\n"})})
+        # İçerikteki hatayı bildiren düğmenin ortak adı "Sorun bildir"dir (sozluk.json); ortak-sozluk onu yasaklamaz
+        self.assertNotIn('ortak-sozluk', {k for k, _ in kurallar({'hakkinda.html': '<p>Sorunun yanındaki <b>Sorun bildir</b> bağlantısı</p>\n'})})
 
     def test_kopya_sapma(self):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/csv.js'), encoding='utf-8').read()
