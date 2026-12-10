@@ -457,6 +457,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Arayüz
 
+### İngilizce demoda aşama geçişi Türkçe kaldı
+**Nerede:** İvme · `lib/i18n.ts` → `composite()`, çalışanın "Önerilerin nerede?" kartı (10 Aralık 2026)
+**Ne oldu:** İngilizce demoda son işlem satırında "Bölüm değerlendirmesi → Aksiyon planlama · Zoe Roberts" yazıyordu; iki aşama adı da sözlükte vardı.
+**Kök neden:** Geçmiş kaydı Türkçe kodla saklanır ve ekranda çevrilir. Birleşik metin çevirisi " · " ve "Etiket: değer" parçalarını ayırıyordu ama " → " ile birleşmiş aşama geçişini ayırmıyordu.
+**Nasıl yakalandı:** Kullanıcı gözüyle inceleme becerisinin kör testi (İngilizce demonun üç ekranı); üç inceleme de buldu.
+**Düzeltme:** `composite()` " → " ile ayrılmış parçaları ayrı çevirir (ivme-oneri-kaizen PR). Aynı işte: kampanya bitişi "19.12.2026 until" yerine "until 19/12/2026" (`{0} tarihine kadar` kalıbı, `date()`), gecikmenin yanında hedef süre ("6 days overdue (target 7 days)", `lateLabel`), İngilizcede gizlilik bağlantısı `/en/privacy/`, örnek veride demo çalışanının adı tekil ve konum önerinin birimine uygun.
+**Kural:** Saklanan her geçmiş metni için İngilizce ekranda Türkçe harf kalmadığı veriyle denenir; yalnız sözlük kapsamı yetmez, çünkü birleşik metin sözlükte tek parça olarak yoktur.
+**Koruma:** `tests/i18n.test.ts` 5b: İngilizce vitrindeki bütün geçmiş kayıtları çevrilir ve hiçbirinde Türkçe harf kalmaz (ivme-oneri-kaizen CI, test betiği); 5c: demo çalışanının adı tekil, birim başına en fazla iki konum.
+**Anahtar:** i18n, geçmiş kaydı, aşama geçişi, birleşik metin, İvme, vitrin verisi
+
+### Geri bildirim düğmesi uygulamanın sonradan seçtiği dili izlemedi
+**Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · Video İş Etüdü İngilizce kip (10 Aralık 2026)
+**Ne oldu:** `?lang=en` ile açılan Video İş Etüdü'nde her şey İngilizceydi ama sağ alttaki düğme "Geri bildirim" yazıyordu.
+**Kök neden:** Betik düğmeyi kurarken dili bir kez `<html lang>`'dan okuyordu. Uygulama dili betik yüklendikten sonra değiştirdiği için düğme Türkçe kaldı.
+**Nasıl yakalandı:** Kullanıcı gözüyle inceleme becerisinin kör testi; İngilizce ekranın metninde Türkçe düğme.
+**Düzeltme:** Düğme `<html lang>` değişimini `MutationObserver` ile izleyip metnini ve `aria-label`'ını yeniler; `data-dil` açıkça verilmişse izlemez.
+**Kural:** Ortak bileşen dili bir kez okuyorsa uygulamanın sonradan dil değiştirmesini de karşılamalı; iki dilli projede dil düğmesine basıp ortak bileşenlere de bakılır.
+**Koruma:** `sunucu/olcum/test/tarayici_dil_test.py` (gerçek Chromium, `site-kontrolu.yml`): lang="tr" açılan sayfa "en" yapılınca düğme "Feedback" olur; `data-dil` sabitse değişmez. Düzeltme olmadan test başarısız olur.
+**Anahtar:** olcum.js, geri bildirim, i18n, html lang, MutationObserver, ortak bileşen, Video İş Etüdü
+
 ### Excel web'de engellenen yeni pencere anlamsız hata verdi
 **Nerede:** Sırdaş Excel eklentisi, `eklenti/eklenti.js` → maskeli kopyayı açma (`Excel.createWorkbook`) (9 Aralık 2026)
 **Ne oldu:** Excel'in web sürümünde "Maskeli kopya oluştur"a basınca maskeleme bitti ama bölmede "Olmadı: Cannot read properties of undefined (reading 'location')" yazdı; yeni kitap açılmadı.
@@ -707,6 +727,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** telefon menüsü, taşan gezinme, 390 px
 
 ## Claude'un çalışma ortamı
+
+### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
+**Nerede:** Claude'un çalışma alanı · tarayıcı paneli `read_page` (10 Aralık 2026)
+**Ne oldu:** İvme, Duruş ve Video İş Etüdü'nde kart biçimli düğmeler (`<button><b>Başlık</b><small>Açıklama</small></button>`) ağaçta adsız göründü. Bunu kullanıcı gözüyle inceleme testine "erişilebilir adı yok" diye girdi olarak verdim; yedi incelemenin yedisi bunu engelleyici bulgu saydı.
+**Kök neden:** Araç ağaçta yalnız doğrudan metni ve `aria-label`'ı ad olarak yazıyor; iç öğelerden hesaplanan adı göstermiyor. Gerçek ekran okuyucu bu düğmeleri içerikleriyle okur; sorun yoktu.
+**Nasıl yakalandı:** İvme'de düzeltme yapmak için koda bakınca düğmenin görünür metni olduğu görüldü; `outerHTML` ile üç projede doğrulandı.
+**Düzeltme:** Yanlış bulgu test girdisinden ve doğru cevap listesinden çıkarıldı; hiçbir projede kod değişmedi.
+**Kural:** Araç çıktısındaki "adsız düğme" bulgusu raporlanmadan önce `outerHTML` ya da `innerText` ile doğrulanır; doğrulanmadıysa "doğrulanmalı" diye yazılır, engelleyici sayılmaz.
+**Koruma:** Otomatikleşmiyor: araç Claude'un ortamında, depoda değil. Kural inceleme becerisinin kanıt kurallarına yazıldı (multi-lens-review → Evidence rules); bu kayıt `CLAUDE.md`'deki ortam notlarının kaynağıdır.
+**Anahtar:** read_page, erişilebilirlik ağacı, accessible name, yanlış bulgu, tarayıcı paneli, inceleme
 
 ### Sığ klonda "unrelated histories"
 **Nerede:** Claude'un çalışma alanı · git

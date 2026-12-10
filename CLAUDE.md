@@ -15,6 +15,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
   ezildi. Dosyayı `python3 araclar/windows/excel_hazirla.py <kaynak> <yazilacaklar.json> <çıktı>` ile burada hazırla,
   bilgisayara kopyala, dosya seçimini fareyle yap.
 - **Önizleme:** Playwright tıklaması etkisizse aynı yolu tekrarlama; `el.click()` ile sayfa içinden tıkla, sonucu sayfadan oku.
+- **Tarayıcı aracında adsız düğme:** `read_page` iç öğelerden gelen adı göstermez; raporlamadan önce `outerHTML` ile doğrula.
 - **"Boş" ya da "yok" yazmadan önce:** sayfada açık boş durum metni görülmeli (geç yüklenen tablolar başlıkla gelir).
   Kitapçığa yazılacaksa ekran görüntüsüyle ve eski kayıtla karşılaştırarak.
 - **PowerShell 5.1:** sayfa içeriği okunacaksa `Accept-Encoding: br` gönderme (Brotli açılamaz); "hiçbirinde yok"
@@ -29,7 +30,7 @@ python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_kar
 node --test araclar/i18n/i18n.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
-python3 sunucu/olcum/test/tarayici_hata_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py   # Playwright Chromium ister
+python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py   # Playwright Chromium ister
 (cd sunucu/olcum && npm ci && npm test)
 python3 tools/hata-defteri-kontrol.py
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
