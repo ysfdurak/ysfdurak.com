@@ -202,7 +202,7 @@
       ],
       "ingilizce": {
         "durum": "var",
-        "not": "Ortak çevirmen (araclar/ceviri) + CI denetimi + İngilizce duman testi (nabiz#31); API alanları, CSV ve MCP Türkçe"
+        "not": "Anahtar tabanlı çeviri (araclar/i18n, 10 Aralık 2026) + CI denetimi + İngilizce tarayıcı testi (ilk sürüm nabiz#31); API alanları, CSV ve MCP Türkçe"
       },
       "kurum": {
         "durum": "hazir",
@@ -232,7 +232,7 @@
       ],
       "ingilizce": {
         "durum": "var",
-        "not": "Ortak çevirmen (araclar/ceviri) + CI denetimi + İngilizce duman testi (zimmet#19); API alanları, CSV ve MCP Türkçe"
+        "not": "Anahtar tabanlı çeviri (araclar/i18n, 10 Aralık 2026) + CI denetimi + İngilizce tarayıcı testi (ilk sürüm zimmet#19); API alanları, CSV ve MCP Türkçe"
       },
       "kurum": {
         "durum": "hazir",
@@ -322,7 +322,7 @@
       ],
       "ingilizce": {
         "durum": "var",
-        "not": "Ortak çevirmen (araclar/ceviri) + CI denetimi + İngilizce duman testi (ariza-defteri#21); API alanları, CSV ve MCP Türkçe"
+        "not": "Anahtar tabanlı çeviri (araclar/i18n, 10 Aralık 2026) + CI denetimi + İngilizce tarayıcı testi (ilk sürüm ariza-defteri#21); API alanları, CSV ve MCP Türkçe"
       },
       "kurum": {
         "durum": "hazir",
