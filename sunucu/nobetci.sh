@@ -20,6 +20,10 @@ URL=${NOBETCI_URL:-}
 DISK_ESIK=${NOBETCI_DISK_ESIK:-85}       # kök diskte doluluk yüzdesi
 BELLEK_ESIK=${NOBETCI_BELLEK_ESIK:-90}   # kabın bellek sınırına göre yüzde (3 ölçüm üst üste)
 SAKLA_GUN=${NOBETCI_SAKLA_GUN:-120}
+# HTTP sunmayan ortak kaplar: postgres 5432'de, caddy 80/443'te kendi /healthz'i olmadan dinler. Bunlara /healthz
+# sorulursa her ölçüm "000" döner ve kesinti sayılır (10 Aralık 2026: iki günde 278 sahte kesinti). Caddy'nin
+# kendisi düşerse bütün siteler düşer; onu dışarıdaki kesinti izleme görür.
+SAGLIK_ATLA=" ${NOBETCI_SAGLIK_ATLA:-postgres caddy} "
 mkdir -p "$DURUM" "$OLAY"
 [[ -f $KAYIT ]] || echo "zaman,kap,bellek_mb,sinir_mb,yeniden,oom,saglik,saglik_ms" > "$KAYIT"
 
@@ -59,7 +63,7 @@ olc() {
     local ip port saglik="-" ms="-"
     ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$kap" | awk '{print $1}')
     port=$(docker inspect -f '{{range $p, $_ := .Config.ExposedPorts}}{{$p}} {{end}}' "$kap" | grep -o '^[0-9]*')
-    if [[ -n $ip && -n $port ]]; then
+    if [[ -n $ip && -n $port && $SAGLIK_ATLA != *" $kap "* ]]; then
       local sonuc
       sonuc=$(curl -s -o /dev/null -m 5 -w '%{http_code} %{time_total}' "http://$ip:$port/healthz" 2>/dev/null || echo "000 0")
       saglik=${sonuc% *}; ms=$(awk -v s="${sonuc#* }" 'BEGIN{printf "%d", s*1000}')
@@ -157,7 +161,7 @@ ozet() {
   echo
   # Çöküş sayısı olay dosyalarından: kap güncellenince Docker'ın sayacı sıfırlanır, olay dosyaları kalır.
   local cokus; cokus=$(find "$OLAY" -name '*-*.log' ! -name kurulumlar.log -newermt "-$gun days" -printf '%f\n' | sed -E 's/^[0-9TZ-]+-//; s/\.log$//' | sort | uniq -c | awk '{printf "%s=%s,", $2, $1}')
-  awk -F, -v bas="$bas" -v cokus="$cokus" '
+  awk -F, -v bas="$bas" -v cokus="$cokus" -v atla="$SAGLIK_ATLA" '
     NR == 1 || $1 < bas { next }
     {
       k = $2; n[k]++; mb = $3 + 0
@@ -170,7 +174,7 @@ ozet() {
       if (g == gun1[k]) { t1[k] += mb; s1[k]++ }
       if (g != songun[k]) { songun[k] = g; t2[k] = 0; s2[k] = 0 }
       t2[k] += mb; s2[k]++
-      if ($7 != "-" && $7 !~ /^2/) kesinti[k]++
+      if ($7 != "-" && $7 !~ /^2/ && index(atla, " " k " ") == 0) kesinti[k]++   # eski kayıttaki sahte kesintiler de sayılmaz
       if ($7 ~ /^2/ && $8 + 0 > ensaglik[k]) ensaglik[k] = $8 + 0
     }
     END {

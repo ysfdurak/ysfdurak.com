@@ -27,4 +27,27 @@ PATH=$T/bin:$PATH bash "$BETIK" >/dev/null 2>&1
 if grep -qE '^nobetci [0-9]{9,} ' "$T/kalp/nobetci.txt" 2>/dev/null && [[ $(stat -c %a "$T/kalp/nobetci.txt") == 644 ]]; then
   echo "ok   kalp atışı yazıldı (herkes okuyabilir, Caddy kabı için)"
 else echo "HATA kalp atışı yok: $(cat "$T/kalp/nobetci.txt" 2>&1)"; HATA=1; fi
+# Sağlık (10 Aralık): HTTP sunmayan postgres ve caddy'ye /healthz sorulmaz, kesinti sayılmaz; uygulama kabı sorulur
+rm -rf "$T/kok"; mkdir -p "$T/bin2"
+cat > "$T/bin2/docker" <<'SAHTE'
+#!/usr/bin/env bash
+case "$1 $*" in
+  stats*) printf '%s\n' 'postgres 62MiB / 11961MiB' 'caddy 20MiB / 256MiB' 'emanet 170MiB / 768MiB' ;;
+  *NetworkSettings*) echo 172.18.0.5 ;;
+  *ExposedPorts*) case "${@: -1}" in postgres) echo 5432/tcp ;; caddy) echo 80/tcp ;; *) echo 8000/tcp ;; esac ;;
+  *Id*) echo "id-${@: -1} 0 false 0 x" ;;
+  ps*) ;;
+  *) ;;
+esac
+SAHTE
+printf '#!/bin/sh\ncase "$*" in *:8000/*) echo "200 0.01" ;; *) echo "000 0" ; exit 7 ;; esac\n' > "$T/bin2/curl"
+chmod +x "$T/bin2/docker" "$T/bin2/curl"
+PATH=$T/bin2:$PATH bash "$BETIK" >/dev/null 2>&1
+if grep -q ',postgres,.*,-,-$' "$T/kok/kayit.csv" && grep -q ',caddy,.*,-,-$' "$T/kok/kayit.csv" && grep -q ',emanet,.*,200,' "$T/kok/kayit.csv"; then
+  echo "ok   postgres ve caddy'ye sağlık sorulmadı, uygulama kabına soruldu"
+else echo "HATA sağlık kaydı: $(cat "$T/kok/kayit.csv")"; HATA=1; fi
+echo "2026-12-09T00:00:00Z,postgres,62,11961,0,false,000,0" >> "$T/kok/kayit.csv"
+oz=$(PATH=$T/bin2:$PATH bash "$BETIK" ozet 14 2>&1)
+if grep -E '^postgres ' <<<"$oz" | grep -qE ' 0 0$'; then echo "ok   eski kayıttaki sahte kesinti özette sayılmadı"
+else echo "HATA özet: $(grep -E '^postgres ' <<<"$oz")"; HATA=1; fi
 exit $HATA
