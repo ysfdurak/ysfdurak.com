@@ -57,7 +57,9 @@ def cek(tarayici, ad, adres, maske, cikti):
     for gorunum, (w, h) in GENISLIK.items():
         c = tarayici.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=gorunum == 'telefon',
                                  has_touch=gorunum == 'telefon', reduced_motion='reduce', user_agent=UA, locale='tr-TR',
-                                 timezone_id='Europe/Istanbul')
+                                 timezone_id='Europe/Istanbul', bypass_csp=True)
+        # bypass_csp: maske ve SAKIN stili add_style_tag ile satır içi eklenir; sitelerin style-src 'self' kuralı
+        # bunu reddedip sayfayı "açılmadı" saydırıyordu (10 Aralık 2026). Yalnız ölçüm kabı içindir, siteyi değiştirmez.
         s = c.new_page()
         hatalar = []
         s.on('pageerror', lambda e: hatalar.append(str(e).splitlines()[0][:200]))

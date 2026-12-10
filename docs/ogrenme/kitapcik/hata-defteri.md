@@ -626,6 +626,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/gorsel/test_gorsel.py` (taşan sayfa, öğe adıyla) her PR'da koşar.
 **Anahtar:** is_mobile, innerWidth büyür, clientWidth, en içteki taşan öğe
 
+### Görsel fark testi sıkı CSP'li siteleri "açılmadı" saydı
+**Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (9 Aralık 2026, ilk zamanlanmış çalışma)
+**Ne oldu:** 30 sitenin 28 görünümü "açılmadı" bulgusu verdi; siteler aslında açıktı.
+**Kök neden:** Araç ekran görüntüsünden önce maske ve animasyon durdurma stilini `add_style_tag` ile satır içi ekliyor. Sitelerin `style-src 'self'` (Diyalog'da `default-src 'self'`) kuralı bu stili reddetti, hata sayfanın açılmaması gibi raporlandı. Aracın testi CSP başlığı göndermeyen yerel sayfalarla yazıldığı için görülmedi.
+**Nasıl yakalandı:** Sabah sistem kontrolünde, hata metninin aracın kendi çağrısını göstermesinden.
+**Düzeltme:** Ölçüm bağlamı `bypass_csp=True` ile açılıyor; sitelerin CSP'si değişmedi. Teste `style-src 'self'` gönderen bir sayfa eklendi; düzeltme olmadan test kırmızı.
+**Kural:** Siteye kendi stilini ya da betiğini ekleyen denetim aracı, gerçek sitelerdeki güvenlik başlıklarıyla (CSP) denenir; aracın kendi hatası sitenin hatası diye raporlanmaz.
+**Koruma:** `araclar/gorsel/test_gorsel.py` (CSP başlıklı sayfa bulgu vermemeli) her PR'da koşar.
+**Anahtar:** CSP, style-src, add_style_tag, bypass_csp, yanlış alarm, açılmadı
+
 ### Test başka bir filtre yüzünden geçiyordu
 **Nerede:** Ölçüm betiği hata yakalama testi · `sunucu/olcum/test/tarayici_hata_test.py` (7 Aralık 2026)
 **Ne oldu:** "Başka kökenden dosyanın hatası gönderilmez" kuralı bilerek silindi; test yine geçti.
@@ -1201,3 +1211,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Yük testi kabı projenin gerçek kurulum ayarıyla (bellek sınırı, Node yığını) açılır; ayar kopyalanmaz, karşılaştırılır.
 **Koruma:** `sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` her ortak yük testinden önce (plan adımı) `mem` ve `--max-old-space-size` değerlerini depodaki compose dosyasıyla karşılaştırır, fark varsa testi durdurur; `test_ayar_kontrol.py` (site kontrolü) bu vakayı içerir.
 **Anahtar:** yük testi, bellek, NODE_OPTIONS, max-old-space-size, heap out of memory, Pusula, compose
+
+### Yığın tavanı canlıya eklendi, gece yük testi hiç koşmadı
+**Nerede:** Ortak yük testi · `sablonlar/kurum-paketi/yuk/ortak/projeler.json` (10 Aralık 2026)
+**Ne oldu:** Gece testi plan adımında durdu, bütün yük işleri atlandı; o gece hiçbir proje ölçülmedi.
+**Kök neden:** Aynı gün 9 depoda ve ölçüm servisinde compose dosyalarına `--max-old-space-size` eklendi (Node'un bellek tavanı kaydı). Test kaydı güncellenmedi; 13 kayıtta yığın ayarı yoktu. Ayar denetimi (`ayar_kontrol.py`) farkı doğru yakaladı ve testi durdurdu: koruma çalıştı ama fark ancak gece görüldü.
+**Nasıl yakalandı:** Sabah sistem kontrolünde plan işinin günlüğü.
+**Düzeltme:** 13 kayda canlıdaki değerle `NODE_OPTIONS` eklendi (kap sınırının ~%65'i; İvme 1331 MB). `ayar_kontrol.py` 17 kayıtta 0 fark veriyor.
+**Kural:** Bir projenin compose dosyasında bellek sınırı ya da Node yığını değişirse aynı iş içinde `projeler.json` da güncellenir ve `python3 sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` yerelde 0 fark verir.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` (ortak yük testinin plan adımı, `test_ayar_kontrol.py` site kontrolünde). Değişiklik başka depoda yapıldığında bu depodaki PR denetimi onu göremez; bu yüzden fark en geç o gece plan adımında yakalanır ve sabah kontrolü raporlar.
+**Anahtar:** yük testi, NODE_OPTIONS, max-old-space-size, ayar_kontrol, plan adımı, atlanan gece testi
