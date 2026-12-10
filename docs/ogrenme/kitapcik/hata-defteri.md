@@ -597,6 +597,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/test/nobetci-yedek.test.sh` (postgres ve caddy'ye sağlık sorulmaz, eski kayıt özette sayılmaz; CI'da).
 **Anahtar:** nöbetçi, healthz, sahte kesinti, postgres, caddy, kararlılık
 
+### Görünen Türkçe denetimi rastgele plan kimliğini Türkçe kelime saydı
+**Nerede:** WDL main CI · ortak `araclar/i18n/gorunen_turkce.js` (10 Aralık 2026)
+**Ne oldu:** WDL #7 PR'da yeşildi, aynı kod main'de kırmızı oldu: plan listesindeki `plan_mxhj1bmo1_1zi7ri1dd` kimliği "çevrilmemiş Türkçe" sayıldı.
+**Kök neden:** Yardımcı metni harf öbeklerine bölüp katalogda yalnız Türkçe tarafta geçen kelimelerle karşılaştırıyor. Plan kimliği zaman damgası ve rastgele harflerden oluşuyor; bazı çalıştırmalarda içindeki bir öbek Türkçe bir kelimeye denk geldi. Sonuç rastgeleydi.
+**Nasıl yakalandı:** main'deki CI (birleştirmeden sonraki kontrol).
+**Düzeltme:** Rakam ya da alt çizgi içeren kelimeler kimlik sayılır ve denetime girmez; Türkçe harf denetimi yine bütün metne bakar. Araç WDL, Emanet ve Diyalog'a eşitlendi.
+**Kural:** Rastgele ya da zamana bağlı veri (kimlik, tarih, sayaç) içeren ekranı denetleyen test, o verinin içeriğine göre sonuç vermemeli; bir test PR'da yeşil, main'de kırmızıysa önce "girdi rastgele mi" diye bakılır.
+**Koruma:** `araclar/i18n/test_gorunen_turkce.py` (kimlik sayılmaz, gerçek Türkçe kelime yine yakalanır; CI'da gerçek Chromium ile).
+**Anahtar:** i18n, görünen Türkçe, kimlik, rastgele test, flaky, WDL
+
 ### Node'un bellek tavanı kabın sınırından büyüktü
 **Nerede:** Sunucu · Arıza Defteri, ölçüm servisi, Nabız ve diğer Node kapları (10 Aralık 2026)
 **Ne oldu:** Nöbetçi özetinde Arıza Defteri'nin belleği iki günde 60 MB'tan 110 MB'a çıktı (sınır 256 MB). Artış uygulamanın kendi belleğindeydi (anon 97 MB, dosya önbelleği 13 MB) ve günde bir kez ağır bir istekle ~20 MB'lık basamaklar hâlinde geliyordu.

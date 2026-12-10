@@ -73,6 +73,8 @@ jobs:
           python3 sunucu/olcum/test/tarayici_kapatma_test.py
       - name: Görsel fark testi (yerel sayfalarla)
         run: python3 araclar/gorsel/test_gorsel.py
+      - name: Görünen Türkçe yardımcısı (gerçek Chromium)
+        run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)
         run: bash sunucu/test/geri-yukleme-provasi.test.sh
       - name: Nöbetçi yedek, prova tazeliği ve kalp atışı

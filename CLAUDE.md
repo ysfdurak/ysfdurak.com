@@ -29,7 +29,7 @@ python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_kar
 node --test araclar/i18n/i18n.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
-python3 sunucu/olcum/test/tarayici_hata_test.py && python3 araclar/gorsel/test_gorsel.py   # Playwright Chromium ister
+python3 sunucu/olcum/test/tarayici_hata_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py   # Playwright Chromium ister
 (cd sunucu/olcum && npm ci && npm test)
 python3 tools/hata-defteri-kontrol.py
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
