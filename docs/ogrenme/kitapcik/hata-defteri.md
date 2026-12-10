@@ -1161,3 +1161,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Çevrilmemiş metin testi yalnız Türkçe harfe bakmaz; ekrandaki kelimeler kaynak metin kümesiyle karşılaştırılır (katalogdaki Türkçe metinde geçip hiçbir İngilizce karşılıkta geçmeyen kelime ekranda görünmemeli). Sabit kelime listesi de yetmez: ilk denenen liste ("gece, yok, saat…") 16 metni yine kaçırdı. Bu, `proje-yasam-dongusu` becerisindeki "yalnız Türkçe harf aramak yetmez" kuralının tekrarıdır: kural yazılıydı, testte uygulanmamıştı.
 **Koruma:** Emanet `tests/test_ingilizce.py` (`TR_KELIMELER`, katalogdan türetilir; emanet #29). Düzeltmeden önceki kodda düştüğü doğrulandı. Aynı ortak çeviriyi (araclar/i18n) kullanan WDL, Diyalog, Arıza Defteri, Nabız ve Zimmet'in tarayıcı testleri de aynı yöntemle güçlendirilmeli; pilotlar 16 Aralık'tan sonra. `i18n_kontrol.py`'nin 4. denetimi de katalog kelime kümesine bakacak şekilde güçlendirilmeli (henüz yapılmadı).
 **Anahtar:** çeviri, İngilizce, Türkçe harf, ham metin, kelime kümesi, gece, oturum, Emanet
+
+### Yurt dışından açılmayan kamu sitesi dış bağlantı kontrolünü durdurdu
+**Nerede:** ysfdurak.com · `scripts/dis-baglanti-kontrolu.mjs` (10 Aralık 2026)
+**Ne oldu:** Dış bağlantı kontrolü iki kvkk.gov.tr adresini "kırık" sayıp hata koduyla bitti; iki ayrı koşuda aynı sonuç. Aynı günlerde iş izleme de kontrolün 7 Aralık zamanlanmış çalışmasının hiç başlamadığını bildirdi (#263).
+**Kök neden:** GitHub makineleri yurt dışında; kvkk.gov.tr bu bağlantıları zaman aşımına düşürüyor. Betik yalnız sertifika hatasını "doğrulanamadı" sayıyordu, bağlantı kurulamamasını kırık sayıyordu. Ayrı sorun: haftalık işin izleme eşiği 8 gündü, GitHub'ın atladığı tek zamanlanmış çalışma alarm veriyordu.
+**Nasıl yakalandı:** #263 için kontrol elle başlatılınca.
+**Düzeltme:** `*.gov.tr` adreslerinde bağlantı kurulamaması "doğrulanamadı" (raporda görünür, kontrolü durdurmaz); yanıt gelip 4xx/5xx ise yine kırık. İş izlemede haftalık eşik 10 gün (#270).
+**Kural:** Dış bağlantı kontrolü "sayfa yok" ile "bu makineden ulaşılamıyor"u ayırır; ikincisi kırık sayılmaz ama raporda kalır.
+**Koruma:** `scripts/dis-baglanti-kontrolu.mjs` → `YURT_DISINA_KAPALI` ve `BAGLANTI` sınıflandırması (dış bağlantı iş akışı her pazartesi). Erişim engeli otomatik doğrulanamıyor: raporda "doğrulanamadı" görünen adres ayda bir tarayıcıdan elle açılır.
+**Anahtar:** dış bağlantı, kvkk.gov.tr, zaman aşımı, GitHub Actions, yurt dışı, is-izleme
