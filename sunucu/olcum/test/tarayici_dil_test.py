@@ -4,10 +4,11 @@ Bulunan hata: Video İş Etüdü'nde ?lang=en ile açılınca düğme "Geri bild
 <html lang> henüz "tr" idi; uygulama dili sonra "en" yaptı ama düğme yeniden etiketlenmedi.
 
 Senaryolar:
-  1. Sayfa lang="tr" açılır, düğme "Geri bildirim". Uygulama lang="en" yapınca düğme "Feedback" olur (metin ve aria-label).
+  1. Sayfa lang="tr" açılır, düğme "Geri bildirim ver". Uygulama lang="en" yapınca düğme "Give feedback" olur (metin ve aria-label).
   2. data-dil="tr" ile sabitlenmiş betikte <html lang> değişse de düğme Türkçe kalır (açık ayar her zaman kazanır).
 Çalıştırma: python3 sunucu/olcum/test/tarayici_dil_test.py
 """
+import json, os
 import pathlib
 import sys
 
@@ -48,11 +49,17 @@ def dene(b, sabit):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
+        # Düğme adı portföy sözlüğündeki kanonla aynı olmalı (Aralık 2026: köşe düğmesi "Geri bildirim" yazıyordu,
+        # projelerin kendi düğmeleri "Geri bildirim ver"; aynı iş iki adla görünüyordu).
+        kok = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        sozluk = json.load(open(os.path.join(kok, 'araclar', 'portfoy', 'sozluk.json'), encoding='utf-8'))
+        kanon = next(k for k in sozluk['kavramlar'] if k['kavram'] == 'Geri bildirim bağlantısı')
+        tr, en = kanon['kanon'], kanon['kanon_en']
         once, sonra = dene(b, '')
-        assert once == ['Geri bildirim', 'Geri bildirim'], once
-        assert sonra == ['Feedback', 'Feedback'], f'dil değişince düğme güncellenmedi: {sonra}'
+        assert once == [tr, tr], once
+        assert sonra == [en, en], f'dil değişince düğme güncellenmedi: {sonra}'
         once, sonra = dene(b, 'data-dil="tr"')
-        assert sonra == ['Geri bildirim', 'Geri bildirim'], f'data-dil sabitken düğme değişmemeli: {sonra}'
+        assert sonra == [tr, tr], f'data-dil sabitken düğme değişmemeli: {sonra}'
         b.close()
     print('olcum.js dil testi geçti: düğme sonradan değişen <html lang>\'ı izliyor; data-dil sabitse değişmiyor.')
 

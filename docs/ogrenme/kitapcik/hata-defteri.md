@@ -887,6 +887,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/i18n.test.ts` 5b: İngilizce vitrindeki bütün geçmiş kayıtları çevrilir ve hiçbirinde Türkçe harf kalmaz (ivme-oneri-kaizen CI, test betiği); 5c: demo çalışanının adı tekil, birim başına en fazla iki konum.
 **Anahtar:** i18n, geçmiş kaydı, aşama geçişi, birleşik metin, İvme, vitrin verisi
 
+### Ortak geri bildirim düğmesi sözlükteki kanon adı kullanmıyordu
+**Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · köşe düğmesi (14 Aralık 2026)
+**Ne oldu:** Video İş Etüdü ve diğer ölçülen projelerde köşe düğmesi "Geri bildirim / Feedback" yazıyordu; İvme ve Duruş'un kendi düğmeleri "Geri bildirim ver / Give feedback". Aynı iş iki adla görünüyordu.
+**Kök neden:** 9 Aralık'taki ad turu proje depolarını taradı; ortak betiğin içindeki metin `tara.py` `ortak-ad` kuralının kapsamında değildi. Sözlükte İngilizce kanon da yoktu.
+**Nasıl yakalandı:** Uzman geri bildirimi öncesi üç aracın geri bildirim yolu yerelde gerçek Chromium'la denenirken.
+**Düzeltme:** Düğme "Geri bildirim ver / Give feedback" (olcum.js 9); sözlüğe `kanon_en` eklendi.
+**Kural:** Ortak bileşenlerdeki kullanıcıya görünen adlar da sözlük kanonuna uyar; İngilizce karşılık da sözlükte tutulur.
+**Koruma:** `sunucu/olcum/test/tarayici_dil_test.py` düğme metnini `araclar/portfoy/sozluk.json` kanonundan (TR ve `kanon_en`) okuyup karşılaştırır; kanon değişip betik değişmezse test kırılır.
+**Anahtar:** olcum.js, geri bildirim, ortak ad, sözlük, kanon_en, tutarlılık
+
 ### Geri bildirim düğmesi uygulamanın sonradan seçtiği dili izlemedi
 **Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · Video İş Etüdü İngilizce kip (10 Aralık 2026)
 **Ne oldu:** `?lang=en` ile açılan Video İş Etüdü'nde her şey İngilizceydi ama sağ alttaki düğme "Geri bildirim" yazıyordu.
