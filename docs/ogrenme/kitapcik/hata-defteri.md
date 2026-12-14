@@ -1871,3 +1871,23 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Sayfada hem `<meta>` CSP hem sunucu başlığı varsa ikisi de izin vermeli; yeni bir form, bağlantı ya da bağlantı hedefi eklenince ikisi birlikte okunur. Düğme testi yalnız tıklamayı değil sonucu (isteğin gittiğini, sayfanın değiştiğini) bekler.
 **Koruma:** `tests/e2e/misafir.mjs` (CI `static-check.yml`): masaüstü, 390 px ve İngilizcede düğmeye basıp misafir alanının açıldığını, şeridi, konsol hatası ve 4xx/5xx olmadığını denetler.
 **Anahtar:** CSP, meta etiketi, form-action, sessiz engel, Pusula, girişsiz demo, tarayıcı testi
+
+### Geri bildirim penceresi kapanınca odak düğmeye dönmedi
+**Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)
+**Ne oldu:** `altyapi` işi main'de (#317 commit'i) "odak düğmeye dönmedi" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu.
+**Kök neden:** Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu.
+**Nasıl yakalandı:** main'deki kırmızı `altyapi` işi; sabit beklemeyi koşula çevirmek düzeltmedi, kod okundu.
+**Düzeltme:** `derinOdak()`: odak gölge köklerinde içe doğru izlenir; sayfada odak yoksa (tıklamada odak vermeyen tarayıcı, `geriBildirim.ac()`) düğmeye dönülür. Testte sabit bekleme (`wait_for_timeout(100)`) de koşula çevrildi.
+**Kural:** Gölge DOM'lu bileşende "odaktaki öğe" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.
+**Anahtar:** gölge DOM, shadowRoot, activeElement, odak, Escape, erişilebilirlik, aralıklı test, geri bildirim şablonu
+
+### Nabız kurum kiti kurumu demo kipinde açıyordu
+**Nerede:** `araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)
+**Ne oldu:** Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise "örnek/demo veri kapalı" diyordu. Demo kipinde kurum alanı ("ana") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.
+**Kök neden:** Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu.
+**Nasıl yakalandı:** Pusula'daki demo/kurum ayrımının diğer projelerde taranması; anahtarların kodda ve kitte karşılaştırılması.
+**Düzeltme:** KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü.
+**Kural:** Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.
+**Koruma:** `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.
+**Anahtar:** kurum kiti, demo kipi, MOD=demo, Nabız, vitrin, veri kaybı, sunucu_kit_uret, duman testi, NODE_OPTIONS

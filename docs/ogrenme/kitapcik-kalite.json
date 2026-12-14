@@ -16335,6 +16335,158 @@
           "alinti": "### Sayfanın kendi CSP etiketi form gönderimini sessizce engelledi"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-185",
+      "tur": "yaz",
+      "soru": "Geri bildirim penceresi kapanınca odak düğmeye dönmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: `altyapi` işi main'de (#317 commit'i) \"odak düğmeye dönmedi\" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu. Kök neden: Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu. Düzeltme: `derinOdak()`: odak gölge köklerinde içe doğru izlenir; sayfada odak yoksa (tıklamada odak vermeyen tarayıcı, `geriBildirim.ac()`) düğmeye dönülür. Testte sabit bekleme (`wait_for_timeout(100)`) de koşula çevrildi. Kural: Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.",
+      "ozet": {
+        "konu": "Geri bildirim penceresi kapanınca odak düğmeye dönmedi",
+        "arka": "**Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)\n\n**Ne oldu:** `altyapi` işi main'de (#317 commit'i) \"odak düğmeye dönmedi\" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu.\n\n**Kök neden:** Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu.\n\n**Nasıl yakalandı:** main'deki kırmızı `altyapi` işi; sabit beklemeyi koşula çevirmek düzeltmedi, kod okundu.\n\n**Düzeltme:** `derinOdak()`: odak gölge köklerinde içe doğru izlenir; sayfada odak yoksa (tıklamada odak vermeyen tarayıcı, `geriBildirim.ac()`) düğmeye dönülür. Testte sabit bekleme (`wait_for_timeout(100)`) de koşula çevrildi.\n\n**Kural:** Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır.\n\n**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.",
+        "nerede": "Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)",
+        "ne": "`altyapi` işi main'de (#317 commit'i) \"odak düğmeye dönmedi\" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu. Kök neden: Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu. Kural: Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır.",
+        "olay": "`altyapi` işi main'de (#317 commit'i) \"odak düğmeye dönmedi\" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu.",
+        "kok": "Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu.",
+        "yakalama": "main'deki kırmızı `altyapi` işi; sabit beklemeyi koşula çevirmek düzeltmedi, kod okundu.",
+        "duzeltme": "`derinOdak()`: odak gölge köklerinde içe doğru izlenir; sayfada odak yoksa (tıklamada odak vermeyen tarayıcı, `geriBildirim.ac()`) düğmeye dönülür. Testte sabit bekleme (`wait_for_timeout(100)`) de koşula çevrildi.",
+        "kural": "Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır.",
+        "koruma": "`sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "gölge DOM",
+        "shadowRoot",
+        "activeElement",
+        "odak",
+        "Escape",
+        "erişilebilirlik",
+        "aralıklı test",
+        "geri bildirim şablonu"
+      ],
+      "ipuclari": [
+        "Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "`altyapi` işi main'de (#317 commit'i)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Geri bildirim penceresi kapanınca odak düğmeye dönmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-185k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen,… Ne yaparsın?",
+      "cevap": "Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "gölge DOM",
+        "shadowRoot",
+        "activeElement",
+        "odak",
+        "Escape",
+        "erişilebilirlik",
+        "aralıklı test",
+        "geri bildirim şablonu"
+      ],
+      "ipuclari": [
+        "Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "`altyapi` işi main'de (#317 commit'i)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Geri bildirim penceresi kapanınca odak düğmeye dönmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-186",
+      "tur": "yaz",
+      "soru": "Nabız kurum kiti kurumu demo kipinde açıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise \"örnek/demo veri kapalı\" diyordu. Demo kipinde kurum alanı (\"ana\") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu. Kök neden: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu. Düzeltme: KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü. Kural: Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez. Koruma: `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",
+      "ozet": {
+        "konu": "Nabız kurum kiti kurumu demo kipinde açıyordu",
+        "arka": "**Nerede:** `araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)\n\n**Ne oldu:** Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise \"örnek/demo veri kapalı\" diyordu. Demo kipinde kurum alanı (\"ana\") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.\n\n**Kök neden:** Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu.\n\n**Nasıl yakalandı:** Pusula'daki demo/kurum ayrımının diğer projelerde taranması; anahtarların kodda ve kitte karşılaştırılması.\n\n**Düzeltme:** KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü.\n\n**Kural:** Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.\n\n**Koruma:** `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",
+        "nerede": "`araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)",
+        "ne": "Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise \"örnek/demo veri kapalı\" diyordu. Demo kipinde kurum alanı (\"ana\") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu. Kök neden: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu. Kural: Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.",
+        "olay": "Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise \"örnek/demo veri kapalı\" diyordu. Demo kipinde kurum alanı (\"ana\") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.",
+        "kok": "Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu.",
+        "yakalama": "Pusula'daki demo/kurum ayrımının diğer projelerde taranması; anahtarların kodda ve kitte karşılaştırılması.",
+        "duzeltme": "KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü.",
+        "kural": "Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.",
+        "koruma": "`araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "kurum kiti",
+        "demo kipi",
+        "MOD=demo",
+        "Nabız",
+        "vitrin",
+        "veri kaybı",
+        "sunucu_kit_uret",
+        "duman testi",
+        "NODE_OPTIONS"
+      ],
+      "ipuclari": [
+        "`araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Nabız'ın kurum kiti `MOD=demo` ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Nabız kurum kiti kurumu demo kipinde açıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-186k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi… Ne yaparsın?",
+      "cevap": "Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez. Koruma: `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "kurum kiti",
+        "demo kipi",
+        "MOD=demo",
+        "Nabız",
+        "vitrin",
+        "veri kaybı",
+        "sunucu_kit_uret",
+        "duman testi",
+        "NODE_OPTIONS"
+      ],
+      "ipuclari": [
+        "`araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Nabız'ın kurum kiti `MOD=demo` ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Nabız kurum kiti kurumu demo kipinde açıyordu"
+        }
+      ]
     }
   ]
 }
