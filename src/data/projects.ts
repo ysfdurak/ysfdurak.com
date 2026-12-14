@@ -627,6 +627,23 @@ export const PROJECTS: Project[] = [
       { src: '/img/emanet/plan.webp', srcEn: '/img/emanet/plan-en.webp', w: 1440, h: 900, alt: { tr: 'Eğitim planı: 60 saatlik bütçeyle kırmızı konu sayısı 4’ten 0’a; kişi başı haftalık sınırla haftalara yayılmış takvim', en: 'Training plan: with a 60-hour budget, red topics drop from 4 to 0; a schedule spread over weeks with a weekly limit per person' } },
       { src: '/img/emanet/cagri.webp', srcEn: '/img/emanet/cagri-en.webp', w: 1440, h: 900, alt: { tr: 'Çağrı aç (Usta): sorunu kendi cümlenle yaz, model konuyu tahmin eder; emin değilse sorar', en: 'Open a call (Usta): describe the problem in your own words and the model predicts the topic; when unsure, it asks' } },
     ],
+    mcp: {
+      url: 'https://emanet.ysfdurak.com/mcp',
+      tools: 20,
+      gorsel: false, // Claude içi ekran görüntüsü yok; uygulama görüntüleri galeride
+      lead: {
+        tr: "Emanet bir MCP sunucusu da sunar. Claude'a bağladığında hangi işlerin tek kişiye bağlı olduğunu, biri yokken ne olacağını, çağrıların nasıl çözüldüğünü ve riski en çok düşüren eğitim planını sohbetten sorabilirsin. Herkese açık bağlantı salt okunurdur ve sentetik demo verisiyle çalışır; giriş gerekmez.",
+        en: 'Emanet also runs an MCP server. Connect it to Claude to ask which work depends on one person, what happens when someone is away, how calls were solved and which training plan cuts the risk most. The public connection is read-only and uses synthetic demo data; no sign-in is needed.',
+      },
+      steps: {
+        tr: 'Claude → Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle|Ad: Emanet, adres: aşağıdaki MCP adresi|Bağlan (giriş ya da izin ekranı yok)|Yeni sohbette bir örnek dene',
+        en: 'Claude → Settings → Connectors → Add custom connector|Name: Emanet, URL: the MCP address below|Connect (no sign-in or consent screen)|Try an example in a new chat',
+      },
+      prompts: {
+        tr: ['Emanet’te hangi konular tek kişiye bağlı?', 'Elif iki hafta yoksa ne olur?', '“Yazıcı çevrimdışı” çağrıları daha önce nasıl çözüldü?', '40 saatlik bir çapraz eğitim planı öner'],
+        en: ['Which topics in Emanet depend on a single person?', 'What happens if Elif is away for two weeks?', 'How were “printer offline” calls solved before?', 'Suggest a 40-hour cross-training plan'],
+      },
+    },
     demo: {
       tr: 'Hesap gerekmez. Kurgusal bir deponun (Yıldız Ev & Yaşam) 28 kişisi ve altı aylık çağrılarıyla açılır. “Bugün” ekranındaki 30 saniyelik turla başla: bir çağrı aç, bir kişi üç hafta yoksa neyin durduğunu gör, 60 saatlik eğitim planı çıkar. İlk değişiklikte sana ait bir kopya açılır; başka ziyaretçiler görmez, kopya 24 saat sonra silinir ve demo her gece yeniden üretilir.',
       en: 'No account needed. It opens with 28 people and six months of calls from a fictional warehouse (Yıldız Ev & Yaşam). Start with the 30-second tour on the “Today” screen: open a call, see what stops if one person is away for three weeks, build a 60-hour training plan. Your first change opens a copy of your own; other visitors do not see it, it is deleted after 24 hours and the demo is regenerated every night.',
@@ -644,7 +661,7 @@ export const PROJECTS: Project[] = [
         'Devir süreci: ayrılan kişinin işleri aşamalarla devredilir, her aşama gerçek çağrıyla ölçülür; çıkışa yetişme kontrolü ve tutanak',
         'Otomasyon: kilit açma, kurulum talebi, toplu arıza gibi çağrılar üç seviyeli yetkiyle insansız çözülür; Teams, kimlik ve kurulum sistemleri demoda simüle edilir',
         'Gerçek veriyle sınandı: bir BT şirketinin ServiceNow kaydı (24.905 olay) sütun adları değiştirilmeden yüklendi; puanlanan 286 konunun hepsinde sonuç ayrı bir hesapla aynı çıktı',
-        'Aynı çekirdek MCP sunucusu olarak da çalışır (28 araç); Türkçe ve İngilizce arayüz',
+        'Aynı çekirdek MCP sunucusu olarak da çalışır (28 araç; herkese açık bağlantı salt okunur, 20 araç); Türkçe ve İngilizce arayüz',
       ],
     },
     en: {
@@ -660,7 +677,7 @@ export const PROJECTS: Project[] = [
         'Handover: a leaver’s work is handed over in stages, each stage measured with real calls; a check that it finishes before the last day, and a record',
         'Automation: calls such as unlocking accounts, installation requests and mass outages are resolved without a person under three permission levels; Teams, identity and installation systems are simulated in the demo',
         'Tested on real data: an IT company’s ServiceNow log (24,905 incidents) was loaded with its column names unchanged; for all 286 scored topics the result matched a separate calculation',
-        'The same core runs as an MCP server (28 tools); English and Turkish interface',
+        'The same core runs as an MCP server (28 tools; the public connection is read-only with 20 tools); English and Turkish interface',
       ],
     },
     decisions: {
