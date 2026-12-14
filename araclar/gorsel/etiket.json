@@ -1,3 +1,11 @@
 {
-  "_aciklama": "Site başına çalışan sayfada bulunması beklenmeyen etiketler (aciklama: meta description, paylasim: og:title). Her satırın nedeni yazılır; boş tutmak hedeftir."
+  "_aciklama": "Site başına çalışan sayfada bulunması beklenmeyen etiketler (aciklama: meta description, paylasim: og:title). Her satırın nedeni _neden'de yazılır; boş tutmak hedeftir.",
+  "_neden": "14.12.2026 ilk canlı denetim: bu yedi sitenin açıklama etiketi var, paylaşım başlığı (og:title) yok; kaynakta da yok (8 Aralık taraması yalnız açıklamaya bakmıştı). Eklenene kadar istisna; eklenen site buradan silinir.",
+  "shiftflow": ["paylasim"],
+  "kivilcim": ["paylasim"],
+  "nabiz": ["paylasim"],
+  "zimmet": ["paylasim"],
+  "kalkan": ["paylasim"],
+  "emanet": ["paylasim"],
+  "ariza": ["paylasim"]
 }
