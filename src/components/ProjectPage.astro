@@ -31,6 +31,7 @@ const shotSrc = (sh: { src: string; srcEn?: string }) => (lang === 'en' && sh.sr
 const pick = (a: string, b?: string) => (lang === 'en' && b ? b : a);
 const showVideo = p.video && (!p.video.lang || p.video.lang === lang);
 const loop = showVideo ? p.video?.loop : undefined;
+const mcpGorsel = !!p.mcp && p.mcp.gorsel !== false; // shots[1] yalnız Claude içi görüntüyse MCP kutusuna çıkar
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -223,7 +224,7 @@ const jsonLd = {
               <h3>{t('project.claudeTry')}</h3>
               <ul class="prompts">{p.mcp.prompts[lang].map((x) => <li>“{x}”</li>)}</ul>
             </div>
-            {p.shots && p.shots[1] && (
+            {mcpGorsel && p.shots && p.shots[1] && (
               <figure class="shot">
                 <img src={shotSrc(p.shots[1])} width={p.shots[1].w} height={p.shots[1].h} alt={p.shots[1].alt[lang]} loading="lazy" />
                 <figcaption>{p.shots[1].alt[lang]}</figcaption>
@@ -236,9 +237,9 @@ const jsonLd = {
 
     {
       // shots[1] MCP kutusunda gösterilir; MCP yoksa galeride yer alır. Üstte döngü videosu varsa shots[0] de galeriye iner.
-      p.shots && p.shots.filter((_, i) => (loop ? i !== 1 || !p.mcp : i > (p.mcp ? 1 : 0))).length > 0 && (
+      p.shots && p.shots.filter((_, i) => (loop ? i !== 1 || !mcpGorsel : i > (mcpGorsel ? 1 : 0))).length > 0 && (
         <section class="gallery">
-          {p.shots.filter((_, i) => (loop ? i !== 1 || !p.mcp : i > (p.mcp ? 1 : 0))).map((sh) => (
+          {p.shots.filter((_, i) => (loop ? i !== 1 || !mcpGorsel : i > (mcpGorsel ? 1 : 0))).map((sh) => (
             <figure class="shot">
               <img src={shotSrc(sh)} width={sh.w} height={sh.h} alt={sh.alt[lang]} loading="lazy" />
               <figcaption>{sh.alt[lang]}</figcaption>

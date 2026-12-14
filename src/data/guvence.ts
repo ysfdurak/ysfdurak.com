@@ -97,7 +97,7 @@ export const GUVENCE: Record<string, Guvence> = {
     veri: CIHAZDA('Demoda her ziyaretçinin ayrı alanı var; veriler her gece silinir, kimseye e-posta gitmez.', 'In the demo each visitor gets a separate space; data is deleted nightly and no email is sent.'),
   },
   pusula: {
-    islev: test(108, 'Claude (MCP) üzerinden iş açma ve atama uçtan uca denenir.', 'Creating and assigning tasks through Claude (MCP) is tested end to end.'),
+    islev: test(128, 'Claude (MCP) üzerinden iş açma ve atama uçtan uca denenir.', 'Creating and assigning tasks through Claude (MCP) is tested end to end.'),
     guvenlik: GUVENLI('Google girişi ve kimin neyi görebileceği ayrıca test edilir.', 'Google sign-in and who can see what are tested separately.'),
     yuk: {
       durum: 'gecti',
