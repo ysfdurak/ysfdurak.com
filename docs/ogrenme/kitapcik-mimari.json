@@ -5992,6 +5992,57 @@
       ]
     },
     {
+      "id": "km-mcp-16",
+      "tur": "yaz",
+      "soru": "Resmî MCP Registry'ye kayıt (Pusula, Termin): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Resmî MCP Registry (registry.modelcontextprotocol.io), MCP sunucularının ortak dizinidir. Kayıt Glama ve PulseMCP gibi dizinlere kendiliğinden geçer; VS Code ve GitHub'ın MCP listesi de buradan okur. Böylece sunucu, adresi bilinmeden bulunabilir. Dikkat: Gizli anahtar gerekmez: GitHub ad alanı (`io.github.<kullanıcı>`) iş akışının OIDC kimliğiyle kanıtlanır; izinler yalnız `contents: read` ve `id-token: write`. İş akışı bilerek elle çalışır: her sürümde değil, `server.json` değişince yayımlanır.",
+      "ozet": {
+        "konu": "Resmî MCP Registry'ye kayıt (Pusula, Termin)",
+        "arka": "**Nerede:** `server.json` ve `.github/workflows/mcp-kayit.yml` (pusula-is-takip #48, termin-olasiligi #10)\n\n**Ne işe yarar:** Resmî MCP Registry (registry.modelcontextprotocol.io), MCP sunucularının ortak dizinidir. Kayıt Glama ve PulseMCP gibi dizinlere kendiliğinden geçer; VS Code ve GitHub'ın MCP listesi de buradan okur. Böylece sunucu, adresi bilinmeden bulunabilir.\n\n**Dikkat:** Gizli anahtar gerekmez: GitHub ad alanı (`io.github.<kullanıcı>`) iş akışının OIDC kimliğiyle kanıtlanır; izinler yalnız `contents: read` ve `id-token: write`. İş akışı bilerek elle çalışır: her sürümde değil, `server.json` değişince yayımlanır.",
+        "nerede": "`server.json` ve `.github/workflows/mcp-kayit.yml` (pusula-is-takip #48, termin-olasiligi #10)",
+        "ne": "Resmî MCP Registry (registry.modelcontextprotocol.io), MCP sunucularının ortak dizinidir. Kayıt Glama ve PulseMCP gibi dizinlere kendiliğinden geçer; VS Code ve GitHub'ın MCP listesi de buradan okur. Böylece sunucu, adresi bilinmeden bulunabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Gizli anahtar gerekmez: GitHub ad alanı (`io.github.<kullanıcı>`) iş akışının OIDC kimliğiyle kanıtlanır; izinler yalnız `contents: read` ve `id-token: write`. İş akışı bilerek elle çalışır: her sürümde değil, `server.json` değişince yayımlanır.",
+        "akis": [
+          "`server.json` yazılır (ad alanı `io.github.ysfdurak/pusula`, uzak sunucu türü `streamable-http`, adres `https://pusula.ysfdurak.com/mcp`, en çok 100 karakterlik İngilizce açıklama, site ve depo bağlantısı)",
+          "Actions'ta \"MCP Registry kaydı\" elle çalıştırılır",
+          "`mcp-publisher` (sürümü sabit) `validate`",
+          "`login github-oidc`",
+          "`publish`"
+        ]
+      },
+      "unite": "mcp",
+      "bolum": "Bizim yaptıklarımız: kendi MCP sunucumuzu Claude'a bağlamak",
+      "anahtar": [
+        "MCP Registry",
+        "server.json",
+        "io.github ad alanı",
+        "github-oidc",
+        "mcp-publisher",
+        "keşfedilebilirlik"
+      ],
+      "ipuclari": [
+        "`server.json` ve `.github/workflows/mcp-kayit.yml` (pusula-is-takip #48, termin-olasiligi #10)",
+        "MCP › Bizim yaptıklarımız: kendi MCP sunucumuzu Claude'a bağlamak",
+        "Resmî MCP Registry…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/mcp.md",
+          "alinti": "### Resmî MCP Registry'ye kayıt (Pusula, Termin)"
+        }
+      ]
+    },
+    {
       "id": "km-yapay-zeka-01",
       "tur": "yaz",
       "soru": "Kavramların iç içe hali: ne işe yarar, ne zaman kullanılır?",
