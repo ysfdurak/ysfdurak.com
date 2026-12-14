@@ -141,7 +141,7 @@ def main():
     # Test kendi deneme listesini verir (GORSEL_BEKLENEN); gerçek liste site düzeldikçe boşalabilir.
     beklenen_yol = pathlib.Path(os.environ.get('GORSEL_BEKLENEN') or pathlib.Path(__file__).with_name('beklenen.json'))
     beklenenler = json.load(open(beklenen_yol, encoding='utf-8')) if beklenen_yol.exists() else {}
-    etiket_yol = pathlib.Path(__file__).with_name('etiket.json')
+    etiket_yol = pathlib.Path(os.environ.get('GORSEL_ETIKET') or pathlib.Path(__file__).with_name('etiket.json'))
     istisna = {k: v for k, v in json.load(open(etiket_yol, encoding='utf-8')).items() if not k.startswith('_')} if etiket_yol.exists() else {}
     yeni_durum, bulgular, gozden, satirlar = {}, [], [], []
     with sync_playwright() as p:
