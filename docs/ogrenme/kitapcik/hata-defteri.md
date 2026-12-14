@@ -329,7 +329,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Gece raporundaki hataların uç ve durum koduna göre dökümü.
 **Düzeltme:** İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı.
 **Kural:** Ölçüm "hata" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle.
-**Koruma:** Yok (yalnız belge: `sablonlar/kurum-paketi/README.md`). Öneri: `oynat.mjs` için iş kuralı reddi ve kişi dağıtımı birim testi.
+**Koruma:** `sablonlar/kurum-paketi/test/oynat.test.mjs` (`kurum-paketi.yml`, her PR'da): oynatıcı sahte sunucuya karşı çalışır; reddedilen teslimin iadesi gönderilmez (`atlanan` 3, sunucu iade görmez), ret hata sayılmaz, okumalar sürer (istek sayısı sabit), `--kisi` her sanal kullanıcıya ayrı sicil verir. `atlanan++; continue;` satırı kaldırılınca test düşüyor.
 **Anahtar:** ölçüm hatası, iş kuralı reddi, gerçekçi sanal kullanıcı
 
 ### "7 gün" aslında 8 günü kapsıyordu
