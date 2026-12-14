@@ -65,7 +65,15 @@ export interface Project {
   /** İngilizce paylaşım görseli (EN sayfada). Yoksa og kullanılır. */
   ogEn?: string;
   /** Projenin MCP adresi varsa "Claude'a bağla" bölümü gösterilir. */
-  mcp?: { url: string; tools: number; prompts: { tr: string[]; en: string[] }; /** false: shots[1] MCP kutusunda gösterilmez (Claude içi görüntü yoksa), galeride kalır. */ gorsel?: boolean };
+  mcp?: {
+    url: string;
+    tools: number;
+    /** Kutunun giriş cümlesi; projeye özgü (başka projenin adı geçmesin). */
+    lead: { tr: string; en: string };
+    /** Bağlanma adımları, | ile ayrılır; giriş/izin adımı projeye göre. */
+    steps: { tr: string; en: string };
+    prompts: { tr: string[]; en: string[] };
+    /** false: shots[1] MCP kutusunda gösterilmez (Claude içi görüntü yoksa), galeride kalır. */ gorsel?: boolean };
   /** Ziyaretçi demosu varsa kısa açıklaması. */
   demo?: { tr: string; en: string };
   /** İndirilebilir masaüstü sürümü varsa "Windows için indir" düğmesi gösterilir. */
@@ -726,7 +734,15 @@ export const PROJECTS: Project[] = [
     },
     mcp: {
       url: 'https://pusula.ysfdurak.com/mcp',
-      tools: 16,
+      tools: 15, // ziyaretçinin gördüğü: 13 iş aracı + pano + geri bildirim (kullanım istatistiği yalnız yöneticide)
+      lead: {
+        tr: "Pusula bir MCP sunucusu da sunar. Claude'a bağladığında sohbetten iş açabilir, durum değiştirebilir; panon sohbetin içinde tıklanabilir arayüz olarak açılır.",
+        en: 'Pusula also runs an MCP server. Connect it to Claude to create and update tasks from the chat; your board opens as a clickable UI inside the conversation.',
+      },
+      steps: {
+        tr: 'Claude → Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle|Ad: Pusula, adres: aşağıdaki MCP adresi|Bağlan → Google ile gir → izin ekranında İzin ver|Yeni sohbette bir örnek dene',
+        en: 'Claude → Settings → Connectors → Add custom connector|Name: Pusula, URL: the MCP address below|Connect → sign in with Google → Allow|Try an example in a new chat',
+      },
       prompts: {
         tr: ['Pusula\'da panomu göster', 'Bu hafta geciken işler neler?', "Yarın termin tarihli 'Rampa kapasitesi raporu' diye bir iş aç", 'Ekibin durumunu özetle'],
         en: ['Show my board in Pusula', 'Which tasks are overdue this week?', "Create a task 'Dock capacity report' due tomorrow", "Summarise the team's status"],
@@ -740,7 +756,7 @@ export const PROJECTS: Project[] = [
         'Kişisel pano, ekip panosu ve iş listesi: geciken, bugün teslim ve açık işler tek bakışta',
         'Termin değişiklikleri korunur: ilk hedef tarih ve tüm revizyonlar görünür kalır',
         'Aynı çekirdek iki kapıdan çalışır: web arayüzü ve MCP sunucusu. Kurallar ve yetkiler ikisinde de aynıdır',
-        "Claude'a bağlanınca 16 araçla iş açılır, durum değiştirilir; pano sohbetin içinde tıklanabilir arayüz olarak açılır",
+        "Claude'a bağlanınca 15 araçla (13 iş aracı, pano ve geri bildirim) iş açılır, durum değiştirilir; pano sohbetin içinde tıklanabilir arayüz olarak açılır",
         'Google ile giriş, OAuth 2.1 ile Claude yetkilendirmesi; üye yönetimi, silme ve ekler bilerek yapay zekâya açılmadı',
         'Ziyaretçilere kişiye özel, süreli demo alanı; kullanım ölçümü takma kimlikle ve içerik olmadan',
         'Türkçe ve İngilizce web arayüzü; demo alanı seçilen dilde açılır',
@@ -754,7 +770,7 @@ export const PROJECTS: Project[] = [
         'Personal board, team board and task list: overdue, due-today and open work at a glance',
         'Deadline changes are kept: the original target date and every revision stay visible',
         'One core, two doors: the web UI and an MCP server share the same rules and permissions',
-        'Connected to Claude, 16 tools create and update tasks, and the board opens as a clickable UI inside the chat',
+        'Connected to Claude, 15 tools (13 task tools, the board and feedback) create and update tasks, and the board opens as a clickable UI inside the chat',
         'Google sign-in and OAuth 2.1 for Claude; member management, deletion and attachments are deliberately not exposed to AI',
         'Visitors get a personal, time-limited demo workspace; usage is measured under a pseudonym and without content',
         'English and Turkish web interface; the demo workspace opens in the chosen language (Claude tools are in Turkish)',
@@ -1094,6 +1110,14 @@ export const PROJECTS: Project[] = [
     mcp: {
       url: 'https://termin.ysfdurak.com/mcp',
       tools: 6,
+      lead: {
+        tr: "Termin Olasılığı bir MCP sunucusu da sunar. Claude'a bağladığında örnek projelerin bitiş olasılığını sorabilir, termini en çok oynatan işleri görebilir ve senaryo deneyebilirsin; destekleyen istemcide olasılık eğrisi sohbetin içinde açılır. Giriş gerekmez, proje bilgisi saklanmaz.",
+        en: 'Deadline Odds also runs an MCP server. Connect it to Claude to ask for the chance of finishing a sample project on time, see which tasks move the deadline and try what-if scenarios; in supporting clients the probability curve opens inside the chat. No sign-in is needed and project data is not stored.',
+      },
+      steps: {
+        tr: 'Claude → Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle|Ad: Termin Olasılığı, adres: aşağıdaki MCP adresi|Bağlan (giriş ya da izin ekranı yok)|Yeni sohbette bir örnek dene',
+        en: 'Claude → Settings → Connectors → Add custom connector|Name: Deadline Odds, URL: the MCP address below|Connect (no sign-in or consent screen)|Try an example in a new chat',
+      },
       gorsel: false, // Termin'in Claude içi ekran görüntüsü yok; uygulama görüntüsü MCP kutusunda yanıltıcı
       prompts: {
         tr: ['Hangi örnek projeler var?', 'İade süreci projesi 22 Ocak’a yetişir mi?', 'Termini en çok hangi iş oynatıyor?'],
@@ -2050,6 +2074,18 @@ export const PROJECTS: Project[] = [
     },
   },
 ];
+// Koruma (hata defteri, 14 Aralık 2026): "Claude'a bağla" kutusu metni projeye özgüdür.
+// Bir projenin MCP giriş cümlesinde ya da adımlarında başka bir projenin adı geçerse derleme durur.
+for (const p of PROJECTS) {
+  if (!p.mcp) continue;
+  const metin = [p.mcp.lead.tr, p.mcp.lead.en, p.mcp.steps.tr, p.mcp.steps.en].join(' ');
+  for (const q of PROJECTS) {
+    if (q === p) continue;
+    for (const ad of [q.name, q.nameEn].filter(Boolean) as string[]) {
+      if (metin.includes(ad)) throw new Error(`projects.ts → ${p.slug}: MCP kutusunda başka projenin adı geçiyor ("${ad}")`);
+    }
+  }
+}
 
 /** Teknoloji etiketlerinin İngilizce sayfadaki karşılığı (yalnız Türkçe yazılmış olanlar). */
 const TECH_EN: Record<string, string> = {

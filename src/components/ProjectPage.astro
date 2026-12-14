@@ -216,10 +216,10 @@ const jsonLd = {
       p.mcp && (
         <section class="claude-box">
           <h2>{t('project.claude')}</h2>
-          <p>{t('project.claudeLead')}</p>
+          <p>{p.mcp.lead[lang]}</p>
           <div class="claude-grid">
             <div>
-              <ol>{t('project.claudeSteps').split('|').map((x) => <li>{x}</li>)}</ol>
+              <ol>{p.mcp.steps[lang].split('|').map((x) => <li>{x}</li>)}</ol>
               <p class="mcp-url"><span>MCP</span><code>{p.mcp.url}</code></p>
               <h3>{t('project.claudeTry')}</h3>
               <ul class="prompts">{p.mcp.prompts[lang].map((x) => <li>“{x}”</li>)}</ul>

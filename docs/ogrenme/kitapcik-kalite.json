@@ -13848,6 +13848,79 @@
           "alinti": "### GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-153",
+      "tur": "yaz",
+      "soru": "Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Termin Olasılığı sayfasının \"Claude'a bağla\" kutusunda \"Pusula bir MCP sunucusu da sunar\", \"Ad: Pusula\" ve \"Google ile gir\" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu. Kök neden: Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk \"durumları güncelle\" taramasında adresler kontrol edildi, metin okunmadı. Düzeltme: Giriş cümlesi ve adımlar `projects.ts` içinde her projenin `mcp.lead` ve `mcp.steps` alanına taşındı (zorunlu); Termin metni girişsiz bağlantıyı anlatır. `ui.ts`'teki ortak anahtarlar silindi. Kural: Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur. Koruma: `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.",
+      "ozet": {
+        "konu": "Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu",
+        "arka": "**Nerede:** ysfdurak.com · `src/components/ProjectPage.astro`, `src/i18n/ui.ts` (14 Aralık 2026)\n\n**Ne oldu:** Termin Olasılığı sayfasının \"Claude'a bağla\" kutusunda \"Pusula bir MCP sunucusu da sunar\", \"Ad: Pusula\" ve \"Google ile gir\" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu.\n\n**Kök neden:** Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk \"durumları güncelle\" taramasında adresler kontrol edildi, metin okunmadı.\n\n**Nasıl yakalandı:** Kullanıcı sayfada gördü.\n\n**Düzeltme:** Giriş cümlesi ve adımlar `projects.ts` içinde her projenin `mcp.lead` ve `mcp.steps` alanına taşındı (zorunlu); Termin metni girişsiz bağlantıyı anlatır. `ui.ts`'teki ortak anahtarlar silindi.\n\n**Kural:** Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur.\n\n**Koruma:** `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.",
+        "nerede": "ysfdurak.com · `src/components/ProjectPage.astro`, `src/i18n/ui.ts` (14 Aralık 2026)",
+        "ne": "Termin Olasılığı sayfasının \"Claude'a bağla\" kutusunda \"Pusula bir MCP sunucusu da sunar\", \"Ad: Pusula\" ve \"Google ile gir\" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu. Kök neden: Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk \"durumları güncelle\" taramasında adresler kontrol edildi, metin okunmadı. Kural: Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur.",
+        "olay": "Termin Olasılığı sayfasının \"Claude'a bağla\" kutusunda \"Pusula bir MCP sunucusu da sunar\", \"Ad: Pusula\" ve \"Google ile gir\" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu.",
+        "kok": "Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk \"durumları güncelle\" taramasında adresler kontrol edildi, metin okunmadı.",
+        "yakalama": "Kullanıcı sayfada gördü.",
+        "duzeltme": "Giriş cümlesi ve adımlar `projects.ts` içinde her projenin `mcp.lead` ve `mcp.steps` alanına taşındı (zorunlu); Termin metni girişsiz bağlantıyı anlatır. `ui.ts`'teki ortak anahtarlar silindi.",
+        "kural": "Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur.",
+        "koruma": "`src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "MCP kutusu",
+        "Claude'a bağla",
+        "ui.ts",
+        "ortak metin",
+        "Pusula",
+        "Termin",
+        "yanlış proje"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `src/components/ProjectPage.astro`, `src/i18n/ui.ts` (14 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Termin Olasılığı sayfasının \"Claude'a…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-153k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin… Ne yaparsın?",
+      "cevap": "Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur. Koruma: `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "MCP kutusu",
+        "Claude'a bağla",
+        "ui.ts",
+        "ortak metin",
+        "Pusula",
+        "Termin",
+        "yanlış proje"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `src/components/ProjectPage.astro`, `src/i18n/ui.ts` (14 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Termin Olasılığı sayfasının \"Claude'a…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu"
+        }
+      ]
     }
   ]
 }

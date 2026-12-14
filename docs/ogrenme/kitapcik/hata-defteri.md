@@ -1521,3 +1521,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Saatine güvenilmesi gereken iş GitHub `schedule`'a bırakılmaz; sunucudan tetiklenir. Yeni zamanlanmış iş akışı takvime de yazılır.
 **Koruma:** `sunucu/tetik/test_tetik.py` (site kontrolünde): zamanında tek tetikleme, Türkiye saati, bayat zamanın atlanması, hatada tek bildirim ve yeniden deneme; ayrıca bu depodaki her zamanlanmış iş akışının takvimde ve `workflow_dispatch`'li olduğunu denetler. Diğer depoların yeni iş akışları bu testin dışında: onlar için takvim elle güncellenir (depolar arası denetim yok).
 **Anahtar:** GitHub schedule gecikmesi, cron, workflow_dispatch, ysf-tetik, sunucudan tetikleme, gece testi
+
+### Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu
+**Nerede:** ysfdurak.com · `src/components/ProjectPage.astro`, `src/i18n/ui.ts` (14 Aralık 2026)
+**Ne oldu:** Termin Olasılığı sayfasının "Claude'a bağla" kutusunda "Pusula bir MCP sunucusu da sunar", "Ad: Pusula" ve "Google ile gir" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu.
+**Kök neden:** Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk "durumları güncelle" taramasında adresler kontrol edildi, metin okunmadı.
+**Nasıl yakalandı:** Kullanıcı sayfada gördü.
+**Düzeltme:** Giriş cümlesi ve adımlar `projects.ts` içinde her projenin `mcp.lead` ve `mcp.steps` alanına taşındı (zorunlu); Termin metni girişsiz bağlantıyı anlatır. `ui.ts`'teki ortak anahtarlar silindi.
+**Kural:** Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin "bu ikisi için de doğru mu" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur.
+**Koruma:** `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.
+**Anahtar:** MCP kutusu, Claude'a bağla, ui.ts, ortak metin, Pusula, Termin, yanlış proje
