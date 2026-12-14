@@ -93,7 +93,7 @@ jobs:
           grep -E '^(BULGU|ÖZET)' sonuc.txt >> "$GITHUB_STEP_SUMMARY" || true
           [ "$kod" = 0 ] || echo "::warning::${{ matrix.site.ad }}: ajan kritik/yüksek bulgu buldu"
           grep -q '(kapsam)' sonuc.txt && echo "::warning::${{ matrix.site.ad }}: ajan kapsamı düşük (senaryo eskimiş olabilir)" || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ajan-${{ matrix.site.ad }}
