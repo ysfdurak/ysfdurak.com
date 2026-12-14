@@ -170,7 +170,7 @@ async def kaydet(pg, url, w, h, n, render, cikti, ses=None):
 
 def poster(mp4, t, webp, olcek=None):
     vf = ['-vf', f'scale={olcek}:-1'] if olcek else []
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', mp4, '-frames:v', '1', *vf, '-c:v', 'libwebp', '-quality', '78', webp], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(t), '-i', mp4, '-frames:v', '1', *vf, '-c:v', 'libwebp', '-quality', '78', webp], check=True)
 
 
 def blok_ekle(p, dosyalar):

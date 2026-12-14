@@ -62,6 +62,14 @@
       "ifade": "\\.NET 8\\b",
       "yeni": ".NET 10 (LTS); .NET 8 desteği 10.11.2026'da bitti (10.12.2026)",
       "tarih": "2026-12-10"
+    },
+    {
+      "depolar": [
+        "ysfdurak.com"
+      ],
+      "ifade": "(Web Analytics|RUM)[^.]{0,80}(koda bir şey eklemeden|kendiliğinden|otomatik olarak) (çalışır|ölçer|toplar)|koda bir şey eklemeden çalışır",
+      "yeni": "Cloudflare RUM ölçüm göndermiyor (beacon eklenmiyor, CSP engeller); ziyaret ölçümü olcum.ysfdurak.com'da, hız Lighthouse işinde (7.12.2026)",
+      "tarih": "2026-12-07"
     }
   ]
 }

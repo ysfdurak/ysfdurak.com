@@ -34,6 +34,10 @@ jobs:
         run: node scripts/saglik-kontrolu.mjs --liste
       - name: Öğrenme soru bankaları (altyapı, komut defteri) kaynakları yerinde
         run: node tools/ogrenme-kontrol.mjs
+      - name: Kitapçık iddiaları kaynaklı, panel "boş" iddiaları gözlemli (hata defteri)
+        run: python3 tools/kitapcik-iddia-kontrol.py
+      - name: Sağlık adresleri tablosu kodla uyumlu (hata defteri)
+        run: node tools/komut-notlari-kontrol.mjs
       - name: Eski karar ifadeleri (hata defteri)
         run: python3 araclar/guvenlik/eski_karar.py .
       - name: Güvenlik taraması (bu depo; orta ve üstü bulgu PR'ı durdurur)
@@ -43,8 +47,8 @@ jobs:
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
         run: |
           pip install --quiet pyyaml openpyxl
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py
-          node --test araclar/i18n/i18n.test.mjs
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py tools/test_kitapcik_iddia.py
+          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh
           bash araclar/claude/test_pr.sh
@@ -74,6 +78,8 @@ jobs:
           python3 sunucu/olcum/test/tarayici_dil_test.py
       - name: Görsel fark testi (yerel sayfalarla)
         run: python3 araclar/gorsel/test_gorsel.py
+      - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
+        run: python3 -m unittest araclar/onizleme/test_tikla.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)

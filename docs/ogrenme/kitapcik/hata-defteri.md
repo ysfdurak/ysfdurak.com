@@ -53,7 +53,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Tasarım incelemesinde: "Usta ile Emanet birbirine karşı mı çalışıyor?" sorusu.
 **Düzeltme:** Eğitim örnekleri çözüm kalitesiyle (süre) ağırlıklandırıldı; kime verileceğine açık kural (iş yükü, paylaştırma) karar veriyor.
 **Kural:** Geçmiş davranıştan öğrenen her modelde sor: etiket gerçekten istediğim şeyi mi ölçüyor, yoksa geçmişteki alışkanlığı mı? Model yetkinliği söylesin, karar okunabilir kuralda kalsın.
-**Koruma:** `HAKIMIYET.md` 2b bölümü; paylaştırma kuralı Öğrenme ekranından açılıp kapatılabiliyor.
+**Koruma:** Emanet deposunda `tests/test_politika.py`: kalite ağırlığı hızlı çözüme fazla, yavaşa az ağırlık verir; paylaştırma baskın uzmandan konuyu bilen yedeğe verir; değerlendirmede politika yoğunlaşması modelinkinden yüksek olamaz; canlı yönlendirmede yük dengelenir ve kural kapatılabilir. `HAKIMIYET.md` 2b bölümü anlatır.
 **Akış:** Hata bulunur (test, kullanıcı, ajan, denetim) → kök neden yazılır → düzeltme → genel kural → otomatik koruma (test, tarama, CI) → aynı kök neden tekrar ederse koruma bir basamak güçlenir
 **Anahtar:** etiket yanlılığı, kalite ağırlığı, model ve kural ayrı
 
@@ -173,7 +173,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Gerçek bilgisayarda kurulum; sonra aynı sorguyu menüden ve betikle yükleyip süreleri karşılaştırarak.
 **Düzeltme:** Yol bırakıldı (PR kapatıldı); mevcut Python, Power Query şablonu ve makro paketi yeterli bulundu. Bulgular ve kısmi düzeltmeler PR dalında.
 **Kural:** Power Query yüklemesini betikle (COM, `Connections.Add2`, `Refresh`) başlatma; kurulum betiği yalnız yapıyı kursun, veriyi kullanıcı Excel'in kendi Veri › Tümünü Yenile'siyle yüklesin. Belgeye yazılan süre gerçek bilgisayarda ölçülmeden yazılmasın; CI'daki motor süresi Excel'deki süreyi göstermez.
-**Koruma:** Otomatikleşmiyor: Excel ve COM davranışı CI'da (Windows runner'da masaüstü Excel yok) çalıştırılamaz. Bunun yerine Bütçe deposunda `.ps1` dosyaları CI'da Windows PowerShell 5.1 ile ayrıştırılır ve kullanıcı betiklerinde UTF-8 BOM denetlenir (PR #23 dalı); kurulum betiği değişince Windows'ta süre ölçümü canlı kontrol listesine madde olarak yazılır.
+**Koruma:** Güvenlik taramasının `excel-com-yukleme` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `ExcelComYukleme`): `.ps1`, `.vbs`, `.bas` ve `.py` dosyalarında `Connections.Add2`, `RefreshAll()` ya da bağlantı/sorgu tablosu `Refresh` çağrısı orta bulgudur. Excel'in kendi süresi CI'da ölçülemez; kurulum betiği değişince Windows'ta süre ölçümü canlı kontrol listesine madde olarak yazılır.
 **Anahtar:** Power Pivot, Power Query, COM otomasyonu, OLE eylemi bekleniyor, Connections.Add2, Expression.Evaluate, Formula.Firewall
 
 ### Doğru öğrenilen dilbilgisi konusu bir daha sorulmuyordu
@@ -680,7 +680,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Panelde sıfır ziyaret görülünce inceleme (ysfdurak.com #194).
 **Düzeltme:** Ziyaret ölçümü kendi servisimizde (`olcum.ysfdurak.com`), sayfa hızı Lighthouse işinde kaldı; `NASIL-CALISIR.md` cümlesi düzeltildi.
 **Kural:** Panelde "açık" görünen bir ölçüm, veri geldiği görülmeden çalışıyor sayılmaz; bir haftalık sıfır, kurulum hatasıdır.
-**Koruma:** Otomatikleşmiyor: dış panelin okunmasıdır ve RUM kapatıldı. Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json`: "Web Analytics/RUM … koda bir şey eklemeden çalışır" türü iddia belgeye dönerse eski karar taraması bulgu verir (test: `test_eski_karar.py` → `test_rum_iddiasi_gercek_listeyle_yakalanir`). Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.
 **Anahtar:** Cloudflare RUM, beacon, CSP, sıfır veri, panelde açık
 
 ### Görsel fark testi her gece kırmızıydı, gerçek bulgu gürültüde kaldı
@@ -792,7 +792,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Yayından önce her iddiayı kodda ve belgede arama.
 **Düzeltme:** İddialar kodla düzeltildi ya da çıkarıldı.
 **Kural:** "Senin projelerinde" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır.
-**Koruma:** `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.
+**Koruma:** `tools/kitapcik-iddia-kontrol.py` (site kontrolü, her PR; test: `tools/test_kitapcik_iddia.py`): her "Senin projelerinde" paragrafı kod yolu, PR numarası, tarih ya da [doğrulanacak] gösterir. 14.12.2026'daki kaynaksız satırlar tabanda (`tools/kitapcik-iddia-taban.json`); yeni ya da değişen satır kurala uymalı, taban yalnız küçülür. Soru bankalarındaki alıntıları `tools/ogrenme-kontrol.mjs` koda karşı denetler.
 **Anahtar:** kodda ara, doğrulanacak, uydurma yok
 
 ### Yeni ürün kararı bütün belgelere yayılmadı (tekrar)
@@ -923,7 +923,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Aynı sözcük iki farklı tanımla kullanılıyordu.
 **Düzeltme:** Sayı değiştirilmedi, fark adlandırıldı ("metin kutusu, resim ya da şekil").
 **Kural:** Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.
-**Koruma:** Otomatikleşmiyor: aynı kelimenin iki ekranda farklı tanımla kullanıldığı koddan görünmez, anlam sorunudur. `kullanici-gozuyle-inceleme` becerisinin 7. adımı ekran planına terim sözlüğü yazdırır; yayın denetimi plana uymayan terimi bulgu sayar.
+**Koruma:** Measure Sieve deposunda `tests/lineage.test.mjs` → "Aynı kelime her ekranda aynı sayı": Belgele'deki görsel sayısı Sayfalar'dakine eşit, Temizle'nin toplamıyla fark adlandırılarak (metin kutusu, resim, şekil) eşleşir. Yeni terimler için `kullanici-gozuyle-inceleme` becerisinin terim sözlüğü adımı sürer.
 **Anahtar:** tek tanım, farkı adlandır
 
 ### Başlıksız iki kart tek görsel sayılıyordu
@@ -1195,7 +1195,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** İvme'de düzeltme yapmak için koda bakınca düğmenin görünür metni olduğu görüldü; `outerHTML` ile üç projede doğrulandı.
 **Düzeltme:** Yanlış bulgu test girdisinden ve doğru cevap listesinden çıkarıldı; hiçbir projede kod değişmedi.
 **Kural:** Araç çıktısındaki "adsız düğme" bulgusu raporlanmadan önce `outerHTML` ya da `innerText` ile doğrulanır; doğrulanmadıysa "doğrulanmalı" diye yazılır, engelleyici sayılmaz.
-**Koruma:** Otomatikleşmiyor: araç Claude'un ortamında, depoda değil. Kural inceleme becerisinin kanıt kurallarına yazıldı (multi-lens-review → Evidence rules); bu kayıt `CLAUDE.md`'deki ortam notlarının kaynağıdır.
+**Koruma:** Görsel fark testi (`araclar/gorsel/gorsel.py`, her gün; test: `araclar/gorsel/test_gorsel.py` → kart ve simge düğmesi): canlı sitelerde erişilebilir adı boş düğme ve bağlantıyı Chromium'un hesapladığı addan (iç öğelerden gelen ad dahil) bulur. Adsız düğme bulgusu artık tarayıcı aracından değil bu testten gelir; araç "adsız" derse önce `outerHTML` ile doğrulanır.
 **Anahtar:** read_page, erişilebilirlik ağacı, accessible name, yanlış bulgu, tarayıcı paneli, inceleme
 
 ### Sığ klonda "unrelated histories"
@@ -1222,7 +1222,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu.
 **Düzeltme:** Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı.
 **Kural:** Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.
-**Koruma:** Otomatikleşmiyor: oturumun önizleme ortamına ait, depodaki koddan görünmez. `CLAUDE.md` → "Claude'un çalışma ortamı" bölümü; her oturumda yüklenir.
+**Koruma:** `araclar/onizleme/tikla.py` (test: `araclar/onizleme/test_tikla.py`, site kontrolünün altyapı işinde gerçek Chromium ile): önce Playwright tıklaması, sayfa değişmezse `el.click()`, sonucu sayfadan okur ve hangi yolun işe yaradığını söyler. Önizlemede ve yerel denemede tıklama bu yardımcıyla yapılır (`CLAUDE.md` → "Claude'un çalışma ortamı").
 **Anahtar:** JS tıklaması, önizleme çerçevesi
 
 ### Liste sayfası yüklenmeden "boş" denildi
@@ -1231,7 +1231,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu.
 **Düzeltme:** Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi.
 **Kural:** "Boş" ya da "yok" demek için sayfada açık bir boş durum metni (ör. "No URL Rewrite Rules created", "You do not have any routes") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.
-**Koruma:** Otomatikleşmiyor: dış panelin okunmasıdır. `CLAUDE.md` → "Claude'un çalışma ortamı": "boş/yok" yalnız sayfadaki açık boş durum metniyle yazılır ve kitapçığa ekran görüntüsüyle girer.
+**Koruma:** `tools/kitapcik-iddia-kontrol.py` kural 2 (site kontrolü, her PR): Cloudflare, GitHub ve VPS kitapçıklarında "boş / kural yok / kullanılmıyor" diyen "Senin projelerinde" paragrafı gözlem tarihi, ekran görüntüsü ya da [doğrulanacak] taşımazsa bulgu. Panelin kendisi CI'dan okunamaz; okumada açık boş durum metni kuralı `CLAUDE.md`'de.
 **Anahtar:** boş durum metni, geç yüklenen tablo, eski kayıtla karşılaştır
 
 ### .cmd dosyasında Türkçe harfli yol
@@ -1250,7 +1250,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Kullanıcının ekran görüntüsü.
 **Düzeltme:** Doğru komutlar beklenen çıktılarıyla verildi.
 **Kural:** Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, "4xx doğru cevap mı" ayrıca söylenir.
-**Koruma:** `docs/ogrenme/KOMUT_NOTLARI.md` → "Sağlık adresleri" tablosu.
+**Koruma:** `tools/komut-notlari-kontrol.mjs` (site kontrolü, her PR; test: `tools/komut-notlari-kontrol.test.mjs`): `docs/ogrenme/KOMUT_NOTLARI.md` → "Sağlık adresleri" tablosundaki her yol Kaynak sütunundaki proje dosyasında geçmeli; `src/data/projects.ts`'te `health` alanı olan her proje tabloda aynı yolla bulunmalı. İlk çalıştırmada tabloda Destek eksikti, eklendi.
 **Anahtar:** adresi kodda ara, beklenen çıktı, 401 doğru olabilir
 
 ### Programın kendi çıktısı kaynak sanıldı
@@ -1569,7 +1569,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Karar uygulanırken her projenin sunucu kodu açılınca.
 **Düzeltme:** Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.
 **Kural:** "Sayfada X yok" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.
-**Koruma:** Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → "Claude'un çalışma ortamı" maddesiyle aynı ilke: "yok" demek için çalışan sayfaya bak.
+**Koruma:** Görsel fark testi (`araclar/gorsel/gorsel.py`, her gün; test: `araclar/gorsel/test_gorsel.py` → betiğin eklediği etiket bulgu değil, etiketsiz sayfa bulgu): canlı sitenin çalışan sayfasında (sunucunun döndürdüğü ve betiklerin kurduğu DOM) açıklama ve paylaşım başlığı etiketi aranır. İstisna `araclar/gorsel/etiket.json`'da nedeniyle yazılır.
 **Anahtar:** statik tarama, sunucu tarafı etiket, yanlış pozitif
 
 ### Arka planda ffmpeg hiç bitmedi
@@ -1579,7 +1579,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Dosya sayısının dakikalarca artmadığı görüldü.
 **Düzeltme:** ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`.
 **Kural:** Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir.
-**Koruma:** İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt "ffmpeg, arka plan" aramasıyla bulunur.
+**Koruma:** Güvenlik taramasının `ffmpeg-stdin` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `FfmpegStdin`): `-nostdin` olmadan ffmpeg çağrısı orta bulgudur (girdi borudan geliyorsa ya da yalnız sürüm sorgusuysa hariç). İlk taramada `araclar/tanitim/uret.py`'deki önizleme kare çağrısı bulundu, düzeltildi. İngilizce Atölyesi'nde `--kontrol` kipi CI'da eksik ses dosyasını yakalar.
 **Anahtar:** ffmpeg, -nostdin, arka plan, takıldı
 
 ### OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi

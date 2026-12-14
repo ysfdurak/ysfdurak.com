@@ -36,6 +36,14 @@ class Test(unittest.TestCase):
         d = self.depo('uygulama', {'README.md': 'sabit aralık\n', 'CHANGELOG.md': 'sabit aralık\n'})
         self.assertEqual([x[0] for x in eski_karar.denetle(d)], ['README.md'])
 
+    def test_rum_iddiasi_gercek_listeyle_yakalanir(self):
+        """Hata defteri "Cloudflare RUM panelde açık göründü ama hiç ölçmedi": iddia belgeye dönerse bulgu."""
+        eski_karar.KARARLAR = self.eski
+        d = self.depo('ysfdurak.com', {
+            'docs/NASIL-CALISIR.md': 'Cloudflare Web Analytics koda bir şey eklemeden çalışır.\n',
+            'docs/gecmis.md': 'Belgede "koda bir şey eklemeden çalışır" yazıyordu.\n'})
+        self.assertEqual([x[0] for x in eski_karar.denetle(d)], ['docs/NASIL-CALISIR.md'])
+
 
 if __name__ == '__main__':
     unittest.main()
