@@ -196,6 +196,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `test/pii-olcum.test.js` (Sırdaş, `npm test`): kolayda tür başına recall ≥ %95, zorda ≥ %75, olumsuz satırda yanlış alarm yok; numaralı sokak düzeltmesi geri alınınca düşüyor.
 **Anahtar:** recall ve kesinlik, etiketli ölçüm seti, plaka KM, numaralı sokak, kural tabanlı tespit
 
+### Vitrin verisi bazı günler hiç geciken etiket üretmedi, duman testi tarihe göre düştü
+**Nerede:** Nabız · vitrin örneği (`src/cekirdek/ornek.js`, 14 Aralık 2026)
+**Ne oldu:** Tarayıcı duman testi "Geciken" süzgecinde satır bekleyip 30 sn'de düştü. MCP v2 PR'ında görüldü ama `main`'de de aynıydı. Demo ziyaretçisi de o gün boş bir "Geciken" listesi görüyordu.
+**Kök neden:** Örnek her gün tarihle tohumlanıyor, kapanışlar rastgele. 14 Aralık'ta açık kırmızıların en eskisinin hedefi bugündü, geciken yoktu. Örneğin "gecikenler Murat Kaya'da birikir" sözü hiçbir yerde güvenceye alınmamıştı. Birim testleri sabit bir tarihte koştuğu için bunu göremedi.
+**Nasıl yakalandı:** Nabız #37'nin CI'ı; hata `main`'de yerelde tekrarlanınca PR'dan bağımsız olduğu anlaşıldı.
+**Düzeltme:** O gün geciken yoksa hedefi geçmiş en yeni kapalı sorter kırmızısı açık kalmış sayılıyor; seçim tarihe bağlı ve kararlı (Nabız #38).
+**Kural:** Tarihle tohumlanan demo verisinde, ekranın ya da testin dayandığı her durum (geciken, kırmızı, boş olmayan liste) her gün için güvenceye alınır ve birçok ardışık günde test edilir; tek bir sabit tarihte geçen test yetmez.
+**Koruma:** `tests/ornek.test.js` (Nabız, `npm test`): 90 ardışık günün her birinde en az bir geciken açık etiket; aynı gün aynı örnek. Düzeltme olmadan boş günleri listeleyerek düşüyor.
+**Anahtar:** tarihe bağlı test, tohumlu demo verisi, ardışık günler, flaky değil kök neden
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
