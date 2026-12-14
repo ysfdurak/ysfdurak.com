@@ -53,12 +53,29 @@ for (const depo of DEPOLAR) {
       continue;
     }
     const sinir = Math.min(...cronlar.map(azamiGun));
-    const son = await gh(`/repos/${SAHIP}/${depo}/actions/workflows/${wf.id}/runs?event=schedule&per_page=1`);
-    const run = son?.workflow_runs?.[0];
+    // Takvimdeki işi iki yol başlatır: GitHub'ın zamanlayıcısı (schedule) ve sunucudaki tetikçi (workflow_dispatch,
+    // sunucu/tetik, 10 Aralık 2026). İkisinden en yenisi sayılır; yalnız schedule'a bakmak tetikçi çalışırken
+    // GitHub'ın gecikmesini "durdu" diye raporlardı. Elle başlatılan çalışma da sayılır: iş çalışıyor demektir.
+    const [zam, tet] = await Promise.all(['schedule', 'workflow_dispatch'].map((olay) =>
+      gh(`/repos/${SAHIP}/${depo}/actions/workflows/${wf.id}/runs?event=${olay}&per_page=1`)));
+    const run = [zam?.workflow_runs?.[0], tet?.workflow_runs?.[0]].filter(Boolean)
+      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
     const gun = run ? (Date.now() - new Date(run.created_at).getTime()) / 864e5 : Infinity;
     const yeni = (Date.now() - new Date(wf.updated_at || wf.created_at).getTime()) / 864e5 < sinir; // yeni eklenen ya da zamanlaması yeni değişen iş
-    if (gun > sinir && !yeni) sorunlar.push({ ad, url: wf.html_url, neden: run ? `son zamanlanmış çalışma ${Math.floor(gun)} gün önce (beklenen en çok ${sinir} gün)` : 'hiç zamanlanmış çalışma yok' });
+    if (gun > sinir && !yeni) sorunlar.push({ ad, url: wf.html_url, neden: run ? `son çalışma (zamanlanmış ya da tetikçi) ${Math.floor(gun)} gün önce (beklenen en çok ${sinir} gün)` : 'hiç zamanlanmış çalışma yok' });
   }
+}
+
+// Tetikçi canlı mı? is-izleme.yml takvimde her gün var (sunucu/tetik/takvim.txt); sunucu onu her gün workflow_dispatch
+// ile başlatmalı. 2 günden eski ya da hiç yoksa tetikçi kurulmamış ya da durmuştur: işler GitHub'ın saatlerce geciken
+// zamanlayıcısına kalır (14 Aralık 2026: kurulum-tetik.sh hiç çalıştırılmamıştı, dört gün fark edilmedi).
+{
+  const tet = await gh(`/repos/${SAHIP}/ysfdurak.com/actions/workflows/is-izleme.yml/runs?event=workflow_dispatch&per_page=1`);
+  const son = tet?.workflow_runs?.[0];
+  const gun = son ? (Date.now() - new Date(son.created_at).getTime()) / 864e5 : Infinity;
+  if (gun > 2) sorunlar.push({ ad: 'Sunucu · Tetikçi (ysf-tetik)', url: `https://github.com/${SAHIP}/ysfdurak.com/blob/main/sunucu/kurulum-tetik.sh`,
+    neden: (son ? `tetikçinin başlattığı son iş ${Math.floor(gun)} gün önce` : 'tetikçinin başlattığı iş hiç yok') +
+      '. Sunucuda: `sudo /usr/local/bin/ysf-tetik durum` ve `tail /var/log/ysf-tetik.log`; kurulu değilse `bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh`.' });
 }
 
 console.log(`${DEPOLAR.length} depoda ${bakilan} zamanlanmış iş akışına bakıldı; ${sorunlar.length} sorun.`);

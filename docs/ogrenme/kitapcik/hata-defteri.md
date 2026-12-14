@@ -166,6 +166,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** WDL `tests/ui_smoke.py` 7 ve 7b kontrolleri (uyarı gösterilir) her PR'da; eşik `calib.collinear` parametresi.
 **Anahtar:** çoklu doğrusallık, ayrıştırılamazlık, kararsız test, kalibrasyon
 
+### Kendi çıktı raporu sonraki çalıştırmada kaynak adayı sayıldı
+**Nerede:** ShiftFlow · otomatik çalıştırma, kaynak rapor seçimi (`shiftflow/engine/autorun.py`, 7 Aralık 2026)
+**Ne oldu:** Rapor oluşturulduktan sonra Excel'de açık kalan çıktı kitabının Detay sayfası kaynağın sütunlarını taşıdığı için WMS raporu tanımına uyuyordu; sonraki her çalıştırma "Birden çok uygun rapor" diye soruyordu.
+**Kök neden:** Aday tarama açık bütün kitaplara bakıyordu; uygulamanın kendi ürettiği dosyayı ayırt eden bir kural yoktu. Testlerde çıktı hiç açık kalmadığı için görülmedi.
+**Nasıl yakalandı:** Windows'ta gerçek Excel (COM) denemesi.
+**Düzeltme:** Akışın çıktı klasöründeki kitaplar aday sayılmıyor (ShiftFlow #27).
+**Kural:** Girdiyi "şu şekle uyan her dosya" diye arayan her akış, kendi çıktısının da o şekle uyup uymadığını sor; çıktıyı adından ya da klasöründen tanı ve aday listesinden çıkar.
+**Koruma:** `tests/test_ui_reports.py::test_own_output_workbook_is_not_a_source` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** kendi çıktısını girdi sanma, aday tarama, açık Excel kitabı, COM
+
+### Power Query şablonunda boş Kaynak hücresi "0" gösterdi
+**Nerede:** Bütçe Sapması · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)
+**Ne oldu:** Eksik endeks uyarılarında Kaynak sütunu boş olması gereken satırlarda "0" yazıyordu; kullanıcı 0 numaralı bir kaynak var sanabilirdi.
+**Kök neden:** Excel'de INDEX boş hücreyi 0 olarak döndürür. Python benzetimi boş metin verdiği için iki taraf farklıydı.
+**Nasıl yakalandı:** Windows'ta gerçek Power Query ile canlı kontrol listesinin 27. maddesi denenirken.
+**Düzeltme:** Metin sütunlarının formülleri `&""` ile bitiyor; boş hücre boş metin kalıyor (Bütçe #37).
+**Kural:** Excel'de hücre başvurusu döndüren her metin formülünü `&""` ile bitir; benzetimle gerçek Excel'i boş hücre durumunda ayrıca karşılaştır.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/pqtest/sablon_dogrula.py` → `uyari_metin_formulu()` (Bütçe Sapması; eski şablonda 4 hücreyi yakalıyor, CI'da şablon doğrulamasıyla koşar).
+**Anahtar:** INDEX boş hücre 0, &"", Power Query şablonu, benzetim ile Excel farkı
+
+### Kişisel veri tespiti "KM" harfli plakayı ve numaralı sokağı kaçırdı
+**Nerede:** Sırdaş · otomatik kişisel veri tespiti (`src/core.js`, 14 Aralık 2026)
+**Ne oldu:** "35 KM 828" plaka sayılmıyordu; "Cumhuriyet Mahallesi 1203. Sokak No 4" adresi numaralı sokakta kesiliyor, kalan kısmı açık gidiyordu.
+**Kök neden:** Plaka kuralı birim karışmasın diye harf grubu "KM" olanları topluca atlıyordu. Adres kuralında sokak adı yalnız sözcük olabiliyordu; "1203." parçası ayırıcı listesinde yoktu. Tespitin ne kadar yakaladığını ölçen bir set yoktu, kural yalnız örnek cümlelerle denenmişti.
+**Nasıl yakalandı:** Türkçe ölçüm seti (114 satır) ilk kez çalıştırılınca; Güncellik Radarı 14 Aralık madde 1.
+**Düzeltme:** İki harfli plakada 3–4 hane geçerli olduğundan "KM" + 3–4 hane plaka sayılıyor; "1203. Sokak" tek parça (Sırdaş #23, 1.2.7).
+**Kural:** Kural tabanlı bir tespiti örnek cümleyle değil etiketli setle ölç; kolay biçimler için sıkı eşik, zor biçimler için kayıt tut. Birimle karışan bir kalıbı topluca atlamak yerine geçerli biçimin uzunluğuyla ayır.
+**Koruma:** `test/pii-olcum.test.js` (Sırdaş, `npm test`): kolayda tür başına recall ≥ %95, zorda ≥ %75, olumsuz satırda yanlış alarm yok; numaralı sokak düzeltmesi geri alınınca düşüyor.
+**Anahtar:** recall ve kesinlik, etiketli ölçüm seti, plaka KM, numaralı sokak, kural tabanlı tespit
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
@@ -224,6 +254,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** CSP'de script-src 'unsafe-inline' yazılmaz; satır içi betik gerekiyorsa özeti üretim adımında yazılır ve satır içi olay işleyicisi (onclick=) hiç kullanılmaz. Açılan yazdırma penceresi de sayfanın CSP'sini devralır.
 **Koruma:** `araclar/guvenlik/tara.py` csp-satir-ici kuralı (haftalık tarama) + `araclar/guvenlik/test_tara.py`; depolardaki csp-ozet.mjs (kaynağı `sablonlar/guvenlik/csp-ozet.mjs`) CI adımı özet eskirse durur.
 **Anahtar:** unsafe-inline, sha256 özeti, satır içi işleyici, ikinci savunma hattı
+
+### Araç kimliği HTML özniteliğine kaçışsız yazılıyordu
+**Nerede:** Kıvılcım · Çıkış Planı oyunu (`expansion.js`, 10 Aralık 2026)
+**Ne oldu:** Araç düğmesinin `data-onclick` ve `aria-label` öznitelikleri, kayıttan gelen `c.id` değeriyle kaçışsız kuruluyordu.
+**Kök neden:** Kimlikler bugün oyunun kendi ürettiği harfler olduğu için "güvenli" sayılmıştı; değerin nereden geldiğine değil bugünkü içeriğine bakılmıştı.
+**Nasıl yakalandı:** Güvenlik taramasının `oznitelik-kacis` kuralı (ysfdurak.com #213).
+**Düzeltme:** Öznitelik, harf, seçili satır ve ipucu `esc()` ile yazılıyor (Kıvılcım #18). Gerçek bir açık yoktu.
+**Kural:** Kayıttan ya da kullanıcıdan gelen her değer, bugün nereden geldiğine bakmadan HTML'e kaçışla yazılır; "şimdilik güvenli" değer yarın içe aktarılan veriden gelir.
+**Koruma:** `araclar/guvenlik/tara.py` `oznitelik-kacis` kuralı; `araclar/guvenlik/test_tara.py` → `OznitelikKacis` (kaçışsız kimlik yakalanır, `esc()` ile temiz).
+**Anahtar:** XSS, öznitelik kaçışı, esc, innerHTML, şimdilik güvenli
+
+### Beyaz liste .assetsignore güvenlik taramasında yanlış alarm verdi
+**Nerede:** ysfdurak.com · güvenlik taraması, `assetsignore` kuralı (4 Aralık 2026)
+**Ne oldu:** Bütçe deposu için ".git, .github, tools yayımlanıyor" bulgusu açıldı (#117); dosyalar aslında yayımlanmıyordu.
+**Kök neden:** Bütçe'nin `.assetsignore`'u beyaz liste biçimindeydi (`*` her şeyi dışlar, yalnız `!demo/` açılır). Tarayıcı yalnız adların tek tek yazılmasını arıyordu.
+**Nasıl yakalandı:** Açılan güvenlik issue'su gerçek depoyla karşılaştırılınca.
+**Düzeltme:** `*` varsa `!` ile açılmayan klasörler kapalı sayılıyor; yorum satırları atlanıyor (ysfdurak.com #155).
+**Kural:** Bir yapılandırma dosyasını denetleyen kural, o dosyanın bütün geçerli biçimlerini (kara liste, beyaz liste, yorum) bilmeli; yeni biçim görülünce önce gerçek depoyla doğrula, sonra kuralı genişlet.
+**Koruma:** `araclar/guvenlik/test_tara.py` → `AssetsignoreBeyazListe`: beyaz liste temiz geçer, `!tools/` ile açılan klasör ve boş dosya yakalanır; beyaz liste mantığı kapatılınca test düşüyor.
+**Anahtar:** .assetsignore, beyaz liste, yanlış alarm, Cloudflare static assets
+
+### CodeQL ilk taramada döngü sayfası ve test yardımcısında uyarı verdi
+**Nerede:** ysfdurak.com · `araclar/tanitim/dongu.html`, Keycloak test yardımcısı (7 Aralık 2026)
+**Ne oldu:** Tanıtım döngü sayfası ayardan gelen adresle başka kökenden görsel yükleyebiliyordu; Keycloak testinde HTML çözme sırası yanlıştı (çift çözme).
+**Kök neden:** İkisi de "yalnız iç araç" sayılıp girdi denetiminden geçirilmemişti.
+**Nasıl yakalandı:** CodeQL'in ilk taraması (#2, #3, #4); #1 (`tara.py`) yanlış alarm olarak gerekçesiyle kapatıldı.
+**Düzeltme:** Sayfa yalnız aynı kökenden görsel yüklüyor ve sayıları doğruluyor; çözme sırası düzeltildi (ysfdurak.com #199).
+**Kural:** İç araç da girdi alıyorsa (ayar, adres, HTML) aynı denetimden geçer. Tarayıcının yanlış alarmı panelde gerekçesiyle kapatılır, kod susturulmaz.
+**Koruma:** CodeQL (GitHub varsayılan kurulumu: actions, JavaScript/TypeScript, Python) her PR'da ve haftalık koşar; yeni uyarı PR kontrolünde görünür.
+**Anahtar:** CodeQL, aynı köken, çift HTML çözme, iç araç girdisi
 
 ## Sunucu, yük ve yayın
 
@@ -392,6 +452,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Zaman penceresine bağlı sınır testi pencere sınırına denk gelebilir; tam sayıda istek yerine "sınır aşılana dek, iki pencere kadar" dene.
 **Koruma:** Termin `tests/sunucu.test.ts` her PR'da koşar; aynı kalıp diğer hız sınırı testlerinde de aranır.
 **Anahtar:** dakikalık kova, pencere sınırı, kararsız test
+
+### Sınırı aşan gövdede 413 gitmeden bağlantı koptu
+**Nerede:** Diyalog Atölyesi · `readJson` (7 Aralık 2026)
+**Ne oldu:** 2 MB gövdeli `POST /api/oturum` ve iki uç daha yanıtsız kaldı (`ECONNRESET`); istemci neden reddedildiğini göremedi.
+**Kök neden:** Sınır (8 KB) aşılınca `req.destroy()` çağrılıyordu; 413 yanıtı yazılmadan bağlantı kesiliyordu. Var olan test bunu `.catch(() => ({ status: 413 }))` ile gizliyordu.
+**Nasıl yakalandı:** Ortak gece yük testinde kötü niyet personasıyla deneyen ajan (6 Aralık).
+**Düzeltme:** `Content-Length` sınırı aşıyorsa gövde okunmadan 413 dönüyor; boyutsuz gövde atılarak okunup 413 dönüyor, 512 KB'ı geçen akış yine kesiliyor; yanıt `Connection: close` ile (Diyalog #33).
+**Kural:** Reddi istemciye ulaştır, sonra bağlantıyı kapat. Test hatayı `catch` ile beklenen sonuca çevirmemeli: beklenen durum kodu gerçekten okunmalı.
+**Koruma:** `tests/sunucu.test.js` (Diyalog): 9 KB, 2 MB ve parçalı gövdede gerçek 413 bekler; eski kodda düşüyor.
+**Anahtar:** 413 Payload Too Large, req.destroy, ECONNRESET, testte catch ile gizleme
+
+### Cloudflare RUM panelde açık göründü ama hiç ölçmedi
+**Nerede:** ysfdurak.com · Cloudflare Web Analytics (RUM) (7 Aralık 2026)
+**Ne oldu:** Panelde RUM açık görünüyordu; hiçbir ölçüm gelmiyordu. Belgede "koda bir şey eklemeden çalışır" yazıyordu.
+**Kök neden:** Cloudflare beacon betiğini sayfalara eklemiyordu; eklese de sitelerin CSP başlığı betiği engellerdi.
+**Nasıl yakalandı:** Panelde sıfır ziyaret görülünce inceleme (ysfdurak.com #194).
+**Düzeltme:** Ziyaret ölçümü kendi servisimizde (`olcum.ysfdurak.com`), sayfa hızı Lighthouse işinde kaldı; `NASIL-CALISIR.md` cümlesi düzeltildi.
+**Kural:** Panelde "açık" görünen bir ölçüm, veri geldiği görülmeden çalışıyor sayılmaz; bir haftalık sıfır, kurulum hatasıdır.
+**Koruma:** Otomatikleşmiyor: dış panelin okunmasıdır ve RUM kapatıldı. Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.
+**Anahtar:** Cloudflare RUM, beacon, CSP, sıfır veri, panelde açık
+
+### Görsel fark testi her gece kırmızıydı, gerçek bulgu gürültüde kaldı
+**Nerede:** ysfdurak.com · ortak görsel fark testi (`araclar/gorsel/gorsel.py`, 14 Aralık 2026)
+**Ne oldu:** Test son 30 çalışmanın hiçbirinde yeşil olmadı. Bulguların çoğu yanlış alarmdı: Pusula ve Destek'te misafirin oturum sorgusuna dönen 401 konsol iletisi; Kıvılcım'da her gün değişen "günün oyunları"; Arıza Defteri'nde sentetik verinin saatler içinde değiştirdiği KPI ve akış. Diyalog'un telefonda gerçekten taşması bu kalabalıkta haftalarca fark edilmedi.
+**Kök neden:** Test, ilk eklendiğinde her site için "beklenen" durumları tanımlamadan bütün siteleri aynı ölçütle denetledi. Bulgular issue açmadığı için kırmızı iş akışı kimsenin önüne düşmedi.
+**Nasıl yakalandı:** Güncellik Radarı (14 Aralık) iş akışı kayıtlarını okurken.
+**Düzeltme:** `araclar/gorsel/beklenen.json`: site başına beklenen konsol iletisi, gerekçesiyle (sayfa hatası hiçbir zaman yok sayılmaz). `maske.json`'a Kıvılcım ve Arıza Defteri'nin her gün değişen alanları girdi (ysfdurak.com #287). Gerçek bulgu Diyalog'da düzeltildi (diyalog-atolyesi #46).
+**Kural:** Her gün kırmızı olan bir denetim, hiç olmayan denetimden kötüdür: yeni bir gerçek bulguyu saklar. Yeni denetim açılırken her site için beklenen durumlar gerekçesiyle tanımlanır; yanlış alarm ilk hafta içinde ya düzeltilir ya da gerekçeyle istisnaya yazılır.
+**Koruma:** `araclar/gorsel/test_gorsel.py` (`site-kontrolu.yml`): beklenen.json'daki 401 iletisi bulgu sayılmaz, aynı sayfa başka adla bulgu verir; maske ve taşma vakaları da denenir.
+**Anahtar:** yanlış alarm, alarm yorgunluğu, beklenen konsol iletisi, maske, görsel regresyon
+
+### Tetikçi kodu birleşti ama sunucuya kurulmadı
+**Nerede:** ysfdurak.com · `sunucu/tetik/`, `sunucu/kurulum-tetik.sh` (10–14 Aralık 2026)
+**Ne oldu:** Gece işlerini takvimdeki saatte başlatacak tetikçi (#283) birleşti; ama dört gün boyunca hiçbir iş akışı `workflow_dispatch` ile başlamadı. Gece işleri yine GitHub'ın zamanlayıcısıyla 10–14 saat geç koştu, Dış bağlantı kontrolü 13 gün zamanlanmış çalışmadı (#263).
+**Kök neden:** Kurulum sunucuda elle yapılacak bir adımdı (anahtar ister, `sudo`); PR birleşince iş bitmiş sayıldı. İş izleme yalnız `schedule` olayına baktığı için ne tetikçinin yokluğunu ne de tetikçinin başlattığı işleri görebiliyordu.
+**Nasıl yakalandı:** Güncellik Radarı (14 Aralık), iş akışı kayıtlarında olay türüne bakarken.
+**Düzeltme:** İş izleme artık `schedule` ve `workflow_dispatch` çalışmalarının en yenisine bakıyor; ayrıca tetikçinin her gün başlattığı `is-izleme.yml` 2 günden eskiyse "Sunucu · Tetikçi" sorununu açıyor. Kurulum kullanıcıda: `bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh`.
+**Kural:** Sunucuda elle kurulum isteyen bir değişiklik, PR birleşince değil kurulum yapılıp ilk çıktısı görülünce biter; PR açıklamasına "elle kalan" adımı yaz ve onu denetleyen bir izleme ekle.
+**Koruma:** `scripts/is-izleme.mjs` (`.github/workflows/is-izleme.yml`, her gün): tetikçinin başlattığı son iş 2 günden eskiyse "durdu" issue'su açar.
+**Anahtar:** elle kurulum adımı, workflow_dispatch, GitHub zamanlayıcı gecikmesi, izlemenin kör noktası
 
 ## Belge ve içerik doğruluğu
 
@@ -725,6 +825,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Menüye kalem eklendiğinde 390 px'te görünen kalem sayısı ölçülür; sığmayan kalem varsa erişim yolu (menü düğmesi) olmalı.
 **Koruma:** WDL `tests/ui_smoke.py` "Telefonda menü düğmesi görünür…", "Menü bütün ekranları gruplu listeler" (her PR'da).
 **Anahtar:** telefon menüsü, taşan gezinme, 390 px
+
+### Hızlı ekran değişiminde eski yanıt yeni ekranı ezdi
+**Nerede:** Emanet · "Ya giderse" ekranı (`app.js`, 10 Aralık 2026)
+**Ne oldu:** "Ya giderse" risk yanıtını beklerken eğitim planına geçen kullanıcının planı siliniyordu; İngilizce tarayıcı testi CI'da ara sıra `Cannot set properties of null` ile düşüyordu.
+**Kök neden:** `api()` eskiyen istek için `Eskidi` fırlatıyordu ama `CIZ.giderse` içindeki boş `catch` onu yutup sayfayı yine `#ana`'ya yazıyordu.
+**Nasıl yakalandı:** Ara sıra düşen test; teste eklenen ekran adı ve yığın satırı (#29) yeri gösterdi.
+**Düzeltme:** `catch` `Eskidi`'yi geri fırlatıyor; `bildir(err.message)` yapan 7 `catch` `Eskidi`'de boş bildirim göstermeden dönüyor (Emanet #33).
+**Kural:** "Boş kalsın" diye hatayı yutan `catch`, iptal ve eskime hatalarını geri fırlatmalı; ara sıra düşen test yarış durumunun işaretidir, yeniden çalıştırılıp geçilmez.
+**Koruma:** `tests/test_ekran_yarisi.py::test_ya_giderse_risk_beklerken_plana_gecince_plan_ezilmez` (yanıt 1,5 sn geciktirilir, düzeltmeden önce düştü) ve `test_api_hatasini_yutan_catch_eskidi_yi_geri_firlatir` (Emanet).
+**Anahtar:** yarış durumu, eskiyen istek, boş catch, flaky test
+
+### Dil düğmesi eklenince üst çubuk telefonda taştı
+**Nerede:** Diyalog Atölyesi · üst çubuk (`web/styles.css`, 14 Aralık 2026)
+**Ne oldu:** İngilizce sürümle gelen "English (beta)" düğmesi, marka ve "Kaynak kod" bağlantısıyla 390 px'e sığmadı; sayfa 429 px'e taşıp yatay kaydırma verdi.
+**Kök neden:** Üst çubuk tek satır varsayıyordu; dar ekran için yalnız "ysfdurak.com" bağlantısı gizleniyordu, yeni öğe bu hesaba girmedi.
+**Nasıl yakalandı:** Ortak görsel fark testi, 10–13 Aralık her gece (taşan öğe `button#dil.dil-dugmesi`).
+**Düzeltme:** 480 px ve altında üst çubuk iki satıra inebiliyor (Diyalog #46, 0.1.2); 320–1280 px, TR ve EN'de taşma yok.
+**Kural:** Üst çubuğa öğe ekleyen her değişiklik 320 ve 390 px'te iki dilde de denenir; tek satır varsayan çubuk dar ekranda sarılabilmeli.
+**Koruma:** `.github/workflows/gorsel-fark.yml` (`araclar/gorsel/gorsel.py`): her gece her canlı sitede 390 px yatay taşmayı ölçer ve taşan öğeyi adıyla yazar.
+**Anahtar:** yatay taşma, üst çubuk, flex-wrap, dil düğmesi, 390 px
+
+### Ayrı sayfadaki modüllerde ölçüm yüklenmedi
+**Nerede:** Aday Atölyesi · Zihin, Mizaç, Rol modülleri (`web/modules/*/index.html`, 4 Aralık 2026)
+**Ne oldu:** Bu üç modülde ne ziyaret ne süre ölçülüyordu; panelde hiç görünmüyorlardı.
+**Kök neden:** `olcum.js` yalnız ana uygulama sayfasında yükleniyordu; modüller ayrı HTML sayfası olduğu için ortak yükleyiciyi almıyordu.
+**Nasıl yakalandı:** Ölçüm panelinde modül ekranlarının hiç görünmemesi.
+**Düzeltme:** Üç sayfaya yükleyici eklendi; ekran adlarına modül öneki geldi (Aday #40).
+**Kural:** Ortak betik (ölçüm, çeviri, güvenlik) sayfa başına yükleniyorsa, "her sayfada var mı" bir testle denetlenir; yeni sayfa eklemek o testi kendiliğinden kapsar.
+**Koruma:** `tests/check-olcum-sayfalari.cjs` (Aday Atölyesi, `npm test`): `web/` altındaki her `.html` `olcum.js` yüklemeli; bir sayfadan silinince test sayfayı adıyla gösteriyor.
+**Anahtar:** ölçüm kapsamı, çok sayfalı uygulama, ortak betik
+
+### Excel meşgul uyarısı gerçek Excel'de çalışmadı
+**Nerede:** ShiftFlow · Excel'e aktarma, COM hata eşleme (8 Aralık 2026)
+**Ne oldu:** #28'de eklenen "Excel düzenleme kipinde, hücreden çıkın" iletisi gerçek Excel'de hiç çıkmadı; kullanıcı yine genel hata gördü.
+**Kök neden:** pywin32 `hresult`'u onluk sayı olarak verir; kod onaltılık metin (`0x800AC472`) arıyordu. Test sahte istisnayı kodun beklediği biçimde kurduğu için geçiyordu.
+**Nasıl yakalandı:** Windows'ta gerçek Excel denemesi.
+**Düzeltme:** `hresult` ve `excepinfo` `scode` sayısal karşılaştırılıyor; her COM reddi `shiftflow.log`'a yazılıyor (ShiftFlow #30).
+**Kural:** Dış kütüphanenin hata nesnesini taklit eden test, kütüphanenin gerçek biçimini kullanmalı; biçimden emin değilsen hata kodunu sayı olarak karşılaştır ve gelen değeri günlüğe yaz.
+**Koruma:** `tests/test_excel_com.py::test_meşgul_kodu_pywin32_bicimiyle` (ShiftFlow; pywin32'nin onluk negatif hresult biçimiyle).
+**Anahtar:** COM hresult, pywin32, onluk ve onaltılık, sahte istisna, Excel düzenleme kipi
 
 ## Claude'un çalışma ortamı
 

@@ -126,3 +126,10 @@ npx @modelcontextprotocol/inspector node sunucu.js   # stdio sunucusunu başlat�
 **Akış:** Ad ve adres gir (https://pusula.ysfdurak.com/mcp) → Bağlan → uygulamanın kendi giriş sayfası (Google) açılır → izin ekranında uygulama adını ve dönüş adresini (claude.ai) kontrol et → İzin ver → yeni sohbette dene
 **Dikkat:** İzin ekranında dönüş adresi claude.ai değilse izin verme. Bağlantı OAuth ile kurulur; Claude'a parola ya da kalıcı anahtar verilmez. Kurum kurulumlarında MCP varsayılan kapalıdır (`MCP_ENABLED=false`).
 **Anahtar:** özel bağlayıcı, /mcp adresi, OAuth izni, dönüş adresini kontrol et, kurumda kapalı
+
+### Resmî MCP Registry'ye kayıt (Pusula, Termin)
+**Nerede:** `server.json` ve `.github/workflows/mcp-kayit.yml` (pusula-is-takip #48, termin-olasiligi #10)
+**Ne işe yarar:** Resmî MCP Registry (registry.modelcontextprotocol.io), MCP sunucularının ortak dizinidir. Kayıt Glama ve PulseMCP gibi dizinlere kendiliğinden geçer; VS Code ve GitHub'ın MCP listesi de buradan okur. Böylece sunucu, adresi bilinmeden bulunabilir.
+**Akış:** `server.json` yazılır (ad alanı `io.github.ysfdurak/pusula`, uzak sunucu türü `streamable-http`, adres `https://pusula.ysfdurak.com/mcp`, en çok 100 karakterlik İngilizce açıklama, site ve depo bağlantısı) → Actions'ta "MCP Registry kaydı" elle çalıştırılır → `mcp-publisher` (sürümü sabit) `validate` → `login github-oidc` → `publish`
+**Dikkat:** Gizli anahtar gerekmez: GitHub ad alanı (`io.github.<kullanıcı>`) iş akışının OIDC kimliğiyle kanıtlanır; izinler yalnız `contents: read` ve `id-token: write`. İş akışı bilerek elle çalışır: her sürümde değil, `server.json` değişince yayımlanır.
+**Anahtar:** MCP Registry, server.json, io.github ad alanı, github-oidc, mcp-publisher, keşfedilebilirlik

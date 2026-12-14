@@ -34,6 +34,36 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class AssetsignoreBeyazListe(unittest.TestCase):
+    """Hata defteri "Beyaz liste .assetsignore yanlış alarm verdi" (ysfdurak.com #155): "*" + "!klasör" biçimi."""
+    def bul(self, ignore):
+        d = {'wrangler.jsonc': '{"assets": {"directory": "./"}}', 'tools/a.py': 'x\n', '.github/w.yml': 'x\n', 'demo/index.html': 'x\n'}
+        if ignore is not None:
+            d['.assetsignore'] = ignore
+        return {y for k, y in kurallar(d) if k == 'assetsignore'}
+
+    def test_beyaz_liste_kapali_sayilir(self):
+        self.assertEqual(self.bul('# yalnız demo\n*\n!demo/\n'), set())
+
+    def test_beyaz_listede_acilan_klasor_yakalanir(self):
+        self.assertTrue(self.bul('*\n!demo/\n!tools/\n'))
+
+    def test_bos_assetsignore_yakalanir(self):
+        self.assertTrue(self.bul(''))
+
+
+class OznitelikKacis(unittest.TestCase):
+    """Hata defteri "Araç kimliği HTML özniteliğine kaçışsız yazılıyordu" (Kıvılcım #18): oznitelik-kacis kuralı."""
+    def bul(self, satir):
+        return {y for k, y in kurallar({'web/app.js': 'el.innerHTML = `' + satir + '`;\n'}) if k == 'oznitelik-kacis'}
+
+    def test_kacissiz_kimlik_yakalanir(self):
+        self.assertTrue(self.bul('<button data-onclick="sec(${c.id})">${esc(c.ad)}</button>'))
+
+    def test_esc_ile_temiz(self):
+        self.assertEqual(self.bul('<button data-onclick="sec(${esc(c.id)})">${esc(c.ad)}</button>'), set())
+
+
 class CmdTurkce(unittest.TestCase):
     def test_turkce_yol_yakalanir(self):
         r = kurallar({'Baslat.cmd': '@echo off\r\ncd /d "D:\\İndirilenler\\uygulama"\r\n'})
