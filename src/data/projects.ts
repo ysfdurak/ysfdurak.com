@@ -757,8 +757,8 @@ export const PROJECTS: Project[] = [
       { src: '/img/pusula/benim-panom.webp', srcEn: '/img/pusula/benim-panom-en.webp', w: 1440, h: 900, alt: { tr: 'Benim panom: kişinin bugünkü gündemi ve hızlı iş ekleme', en: 'My board: personal agenda for today and quick task entry' } },
     ],
     demo: {
-      tr: 'Google hesabınla gir; sana ait, kurgusal bir depo ekibiyle dolu bir çalışma alanı açılır. Alan 7 gün sonra tümüyle silinir; gerçek kimseye e-posta gitmez.',
-      en: 'Sign in with Google and you get your own workspace with a fictional warehouse team; from this page the app and its sample data open in English. It is deleted entirely after 7 days and no email is sent to anyone.',
+      tr: 'Örnek veriyle dene: hesap istemeden sana ait, kurgusal bir depo ekibiyle dolu bir çalışma alanı açılır ve 24 saat sonra silinir. Google ile girersen alan 7 gün kalır ve Claude’a bağlayabilirsin. Gerçek kimseye e-posta gitmez.',
+      en: 'Try with sample data: no account needed, you get your own workspace with a fictional warehouse team, deleted after 24 hours; from this page the app and its sample data open in English. Sign in with Google to keep it for 7 days and connect Claude. No email is sent to anyone.',
     },
     mcp: {
       url: 'https://pusula.ysfdurak.com/mcp',

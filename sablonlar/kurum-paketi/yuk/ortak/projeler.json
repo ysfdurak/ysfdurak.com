@@ -11,8 +11,12 @@
         "AUTH_MODE": "dev",
         "NODE_ENV": "development",
         "DATA_DIR": "/data",
-        "NODE_OPTIONS": "--max-old-space-size=768"
+        "NODE_OPTIONS": "--max-old-space-size=768",
+        "DEMO_MODE": "true",
+        "DEMO_GUEST_MAX": "5000",
+        "DEMO_GUEST_PER_IP": "100"
       },
+      "_not_demo": "Canlıdaki gibi demo kipinde: k6 senaryosunun ziyaretçi kısmı girişsiz demo alanı açar (kişi/200 dakikada). Sanal ziyaretçiler tek makineden geldiği için IP ve toplam sınırı testte yüksek (14 Aralık 2026).",
       "k6": {
         "tohum": "tools/yuk-testi/tohum.mjs",
         "senaryo": "tools/yuk-testi/senaryo.js",
