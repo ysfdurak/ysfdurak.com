@@ -937,7 +937,7 @@ export const PROJECTS: Project[] = [
         'Sorun çözerken yöneticiler çoğu zaman nedeni baştan varsayar, evet/hayır ya da suçlayan sorular sorar ve asıl bilgiye ulaşamaz. Bu beceri toplantıda değil pratikle gelişir; genel bir sohbet botuyla çalışmak da işe yaramaz, çünkü bot her şeyi anlatır ve iki deneme karşılaştırılamaz.',
       solution: [
         'Senaryo, karakter ve gizli bilgiler: her bilginin bir açılma koşulu var; evet/hayır sorusu kısa, suçlayan soru savunmacı cevap alır',
-        '163 senaryo, her biri üç farklı kök nedenli (489 oturum); 8 yönetim alanı ve 5 sektör (depo ve lojistik, bankacılık, e-ticaret, pazarlama, perakende). Tekrar oynayışta oynanmamış kök neden gelir, rapor ezberlenemez; günün senaryosu sektörler arasında döner',
+        '166 senaryo, her biri üç farklı kök nedenli (498 oturum); 8 yönetim alanı ve 5 sektör (depo ve lojistik, bankacılık, e-ticaret, pazarlama, perakende). Tekrar oynayışta oynanmamış kök neden gelir, rapor ezberlenemez; günün senaryosu sektörler arasında döner',
         '5 soru hakkı, sonunda kök neden tahmini; gizli bilgiler ve kök neden oturum bitene kadar tarayıcıya hiç gönderilmez',
         'Beş boyutlu rubrik: üç boyut kodla, iki boyut yazılı ölçüte göre modelle puanlanır; toplam skor kodla hesaplanır, her soru etiketi raporda görünür',
         'Her soru için “şöyle sorabilirdin” önerisi ve zayıf soruyu yeniden deneme',
@@ -952,7 +952,7 @@ export const PROJECTS: Project[] = [
         'When solving problems, managers often assume the cause up front, ask yes/no or blaming questions and never reach the real information. The skill grows with practice, not in meetings, and a general chatbot does not help: it tells everything, and two attempts cannot be compared.',
       solution: [
         'Scenario, character and hidden facts: each fact has an unlock condition; a yes/no question gets a short answer, a blaming one gets a defensive one',
-        '163 scenarios, each with three different root causes (489 sessions), across 8 management areas and 5 sectors (warehousing and logistics, banking, e-commerce, marketing, retail). A replay brings a root cause you have not played, so the report cannot be memorised; the scenario of the day rotates across sectors',
+        '166 scenarios, each with three different root causes (498 sessions), across 8 management areas and 5 sectors (warehousing and logistics, banking, e-commerce, marketing, retail). A replay brings a root cause you have not played, so the report cannot be memorised; the scenario of the day rotates across sectors',
         '5 questions, then a root-cause guess; hidden facts and the root cause never reach the browser before the session ends',
         'Five-dimension rubric: three dimensions scored in code, two by the model against written criteria; the total is calculated in code and every question label shows in the report',
         'A “you could have asked” suggestion for every question, and a retry for weak ones',
@@ -1961,7 +1961,7 @@ export const PROJECTS: Project[] = [
         'Veri alanına geçmek isteyenler araçları dağınık, çoğu İngilizce kaynaklardan öğreniyor; kurulum ve hesap engeline takılıyor, yazdıkları kodun doğru olup olmadığını göremiyor. Dört aracı aynı iş senaryosu üzerinde birbirine bağlayan bir çalışma alanı da yok.',
       solution: [
         'Kesit SQL: 296 ders ve 2.006 alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları',
-        'Kesit Power BI: 159 ders ve 1.444 alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan 24 örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı',
+        'Kesit Power BI: 160 ders ve 1.450 alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan 24 örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı',
         'Kesit Python: 158 ders ve 3.275 alıştırma; tarayıcıda gerçek Python (Pyodide), otomasyondan makine öğrenmesine ve LLM uygulamalarına, 250 Arena problemi',
         'Kesit İstatistik: 30 modülde 120 ders; her derste Kesit verisiyle 3 uygulamalı görev (360), ders başına Python defteri ve modül başına Excel kitabı; sonucu iş kararına çevirme, her açılışta yeni sayı üreten alıştırma atölyesi',
         'Kesit Excel: 167 ders ve 607 alıştırma; tarayıcıdaki Excel ızgarasında Türkçe formül adları, özet tablo, Power Query, veritabanı işlevleri, grafik, makro ve Çözücü; her dersin alıştırmaları Excel kitabı olarak da iner; işlev adları gerçek Türkçe Excel’de doğrulandı',
@@ -1976,7 +1976,7 @@ export const PROJECTS: Project[] = [
         'People moving into data roles learn the tools from scattered, mostly English sources, get stuck on setup and sign-ups, and cannot tell whether their code is right. There is also no workspace that ties these tools together on the same business scenario.',
       solution: [
         'Kesit SQL: 296 lessons and 2,006 exercises; an in-browser database, 7 dataset packs to install in your own database, six SQL dialects (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena and detective cases',
-        'Kesit Power BI: 159 lessons and 1,444 exercises (including building visuals and models); a DAX-emulating engine with 260 functions, 24 sample reports explained step by step, a Desktop practice pack, PL-300 and DP-600 prep',
+        'Kesit Power BI: 160 lessons and 1,450 exercises (including building visuals and models); a DAX-emulating engine with 260 functions, 24 sample reports explained step by step, a Desktop practice pack, PL-300 and DP-600 prep',
         'Kesit Python: 158 lessons and 3,275 exercises; real Python in the browser (Pyodide), from automation to machine learning and LLM apps, 250 Arena problems',
         'Kesit Statistics: 120 lessons in 30 modules; 3 hands-on tasks on Kesit data in every lesson (360), a Python notebook per lesson and an Excel workbook per module; turning results into business decisions, a practice workshop that generates new numbers each time',
         'Kesit Excel: 167 lessons and 607 exercises; Turkish formula names, pivots, Power Query, database functions, charts, macros and Solver on an in-browser Excel grid; each lesson’s exercises also download as an Excel workbook; function names verified in real Turkish Excel',
