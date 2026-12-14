@@ -16,6 +16,8 @@ Arayüzü olan her projede kullanıcı görüşünü iletebilmeli (Aralık 2026 
 <script src="geri-bildirim.js" defer data-proje="Kıyas" data-depo="ysfdurak/kiyas" data-surum="1.2.0"></script>
 ```
 
+Betik derlemede sayfaya gömülüyorsa (tek dosya) ayarlar `<meta name="geri-bildirim" data-proje="…">` etiketine yazılır.
+
 CSP'de ek izin gerekmez (`script-src 'self'` yeter; stil gölge DOM'a CSSOM ile verilir). Hiçbir istek göndermez.
 
 | Ayar | Anlamı |

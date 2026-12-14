@@ -89,6 +89,17 @@ def main():
         assert pg.evaluate("window.geriBildirim.kapali") is True
         ctx.close()
 
+        # Tek dosyaya gömülen betik: ayar <meta name="geri-bildirim"> etiketinden okunur
+        global SAYFA
+        eski = SAYFA
+        SAYFA = SAYFA.replace('<title>', '<meta name="geri-bildirim" data-proje="WDL" data-adres="depo@firma.example"><title>').replace(' data-proje="Kıyas" data-depo="ysfdurak/kiyas" data-surum="1.2.0"', '')
+        ctx, pg, istek, hata = sayfa(b)
+        pg.evaluate("window.geriBildirim.ac()")
+        w = pg.evaluate(PENCERE)
+        assert w['eposta'].startswith('mailto:depo@firma.example?subject=WDL%20geri%20bildirimi'), w['eposta']
+        ctx.close()
+        SAYFA = eski
+
         ctx, pg, istek, hata = sayfa(b, 'data-dugme="yok"')
         assert pg.evaluate(DUGME) is None, 'data-dugme="yok" iken köşe düğmesi çıktı'
         pg.evaluate("window.geriBildirim.ac()")
