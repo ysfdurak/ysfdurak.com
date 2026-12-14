@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
+**Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
+**Ne oldu:** Usta öneri kartına konu isabeti (Ö-025) eklenirken örnek veride her çağrının ilk önerisinin final konuyla aynı olduğu görüldü; yorum "kural tabanlı sistem %88 doğru, kalanı yeniden atanmış" diyordu ama alan hep doğru konu yazıyordu. Gösterge her konuda %100 diyecek, kullanıcıya sahte güven verecekti.
+**Kök neden:** Üreteç `yeniden_atama` bayrağını %12 olasılıkla koyuyor, ilk öneri alanına ise koşulsuz final konuyu yazıyordu; bu alanı okuyan bir ekran olmadığı için tutarsızlık görünmüyordu.
+**Nasıl yakalandı:** Yeni gösterge yazılmadan önce örnek veride sayılar elle döküldü (her konu 30/30).
+**Düzeltme:** Yeniden atanan çağrıda ilk öneri aynı birimden komşu bir konu; ayrı tohumla (ana rastgele akış ve diğer 200 test değişmedi). Değişim yalnız anlamlıysa (≥ 10 puan ve iki oran z testi) "düştü/düzeldi" yazılır.
+**Kural:** Bir ölçü ilk kez bir alanı okuyacaksa önce o alanın örnek verideki dağılımı dökülür; hep aynı değeri taşıyan alan üreteç hatasıdır. Rastlantı oynamasına "değişti" denmez, anlamlılık sınanır.
+**Koruma:** `emanet/tests/test_isabet.py` (örnek veride isabet 0,6–1 arasında ve değişim yok; düşüş ve düzelme nedenleri; 10'dan az öneride oran yok), her PR'da.
+**Anahtar:** örnek veri, sahte güven, üreteç tutarlılığı, anlamlılık, Emanet
+
 ### Önce–sonra karşılaştırması farklı yöntemleri karşılaştırdı; yeniden ölçüm risk haritasına geçmedi
 **Nerede:** Duruş · önlem kartı, risk haritası, Fine-Kinney, PDF (14 Aralık 2026)
 **Ne oldu:** Önlem kartında "OWAS AC3 → RULA 2 iyileşti" yazıyordu; önce ve sonra farklı yöntemdi. Önleme bağlı yeniden ölçüm daha iyi çıkınca kart "iyileşti" diyordu ama risk haritası, risk tablosu, Fine-Kinney puanı ve PDF eski en kötü sonucu gösteriyor, önlem "gecikti" kalıyordu.
@@ -755,6 +765,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Belge ve içerik doğruluğu
 
+### Doğrulayıcıların ders listesi c28'de kaldı; iki ders dosyası hiç denetlenmedi
+**Nerede:** Kesit Power BI `kaynak` dalı · `tests/exval.js`, `snip.js`, `longest.js` ve 9 doğrulayıcı daha (14 Aralık 2026)
+**Ne oldu:** Yeni ders (olay-kpi, c31) eklenirken `exval` 443 alıştırma saydı; c31'in üç DAX alıştırması yoktu. Listeler elle yazılıydı ve `c28`'de bitiyordu: c29 ve c30 (Power BI ve MCP dahil) alıştırmaları ve kod blokları eklendikleri günden beri hiçbir doğrulayıcıdan geçmemişti.
+**Kök neden:** Yeni ders dosyası derleme listesine (`build/build.sh`) eklenirken doğrulayıcıların sabit listeleri unutuldu; NASIL.md "listelere de ekle" diyordu ama bu bir hatırlatmaydı.
+**Nasıl yakalandı:** Yeni dersin alıştırma sayısının doğrulayıcı çıktısında artmadığı görülünce.
+**Düzeltme:** 12 doğrulayıcıya `c29`, `c30`, `c31` eklendi; `exval` 497, `snip` 427 kod bloğu, hepsi temiz.
+**Kural:** Derleme listesi ile doğrulama listesi ayrı tutuluyorsa ikisi otomatik karşılaştırılır; "listeye eklemeyi unutma" notu koruma değildir.
+**Koruma:** `kesit-powerbi` `kaynak` dalı `tests/yolval.js`: `index.html`'deki her `cNN` ders dosyası `exval.js`, `snip.js` ve `longest.js` listelerinde yoksa SORUN verir (bozuk listeyle denendi). Diğer 9 doğrulayıcı için otomatik değil: yalnız bilgi amaçlı (dups, weak, claims…), ders alıştırmasını denetlemiyorlar.
+**Anahtar:** sabit liste, kapsam boşluğu, doğrulayıcı, Kesit Power BI
+
 ### Belgelerde eskimiş sayılar
 **Nerede:** Emanet `README.md`, `VAKA_NOTU.md`; İvme `README.md`, `MULAKAT.md`; Measure Sieve rehberi
 **Ne oldu:** Model başarı oranları, öneri kapasitesi (≈600 → ölçülen ≈800) ve PBIX satırı belgelerde eski hâlleriyle duruyordu; site İvme'yi hâlâ "iki sürüm" diye anlatıyordu.
@@ -816,6 +836,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kural numarası, belge–kod eşitliği
 
 ## Arayüz
+
+### Görüşme soruları İngilizce ekranda Türkçe kaldı
+**Nerede:** Emanet · devir süreci, `emanet/devir.py` `GORUSME_SORULARI` (14 Aralık 2026)
+**Ne oldu:** Bilgi aktarım görüşmesinin beş sorusu katalogda İngilizce karşılığıyla duruyordu ama İngilizce ekranda Türkçe görünüyordu.
+**Kök neden:** Sorular modül sabiti olarak tutuluyor ve yanıta olduğu gibi (`soru=q`) yazılıyordu; istek diliyle çeviren `veri()` (`__v`) çağrısı yoktu. Çeviri denetimi katalogda karşılığı olduğu için "tam" diyordu.
+**Nasıl yakalandı:** Ö-007 (bilgi türü, koşul, doğrulayan) eklenirken İngilizce telefon ekran görüntüsünde.
+**Düzeltme:** `soru=veri(q)`, yeni bilgi türü etiketleri de `veri()` ile; tutanaktaki konu adları da.
+**Kural:** Modül sabitindeki görünen metin yanıta yazılırken `veri()` ile geçer; katalogda bulunması çevrildiği anlamına gelmez, İngilizce istekte çıktı denetlenir.
+**Koruma:** `emanet/tests/test_devir.py::test_gorusme_sorulari_ingilizce_ekranda_cevrilir` (İngilizce istekte soru ve türde Türkçe harf yok), her PR'da.
+**Anahtar:** i18n, modül sabiti, veri(), katalogda var ama çevrilmiyor, Emanet
 
 ### Formlar örnek değerlerle açıldı ve dokunulmadan kaydedilebildi
 **Nerede:** Duruş · NIOSH, KIM, OCRA, Liberty Mutual ve diğer 15 form (14 Aralık 2026)
