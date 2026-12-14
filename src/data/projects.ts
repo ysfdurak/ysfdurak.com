@@ -918,24 +918,26 @@ export const PROJECTS: Project[] = [
     tech: ['JavaScript', 'Node.js', 'Anthropic API', 'SQLite', 'MCP', 'Docker'],
     og: '/img/diyalog-atolyesi/og.jpg',
     shots: [
-      { src: '/img/diyalog-atolyesi/oturum.webp', trOnly: true, w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
+      { src: '/img/diyalog-atolyesi/oturum.webp', srcEn: '/img/diyalog-atolyesi/oturum-en.webp', w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
       { src: '/img/diyalog-atolyesi/rapor.webp', srcEn: '/img/diyalog-atolyesi/rapor-en.webp', w: 840, h: 860, alt: { tr: 'Rapor: 100 üzerinden skor ve beş boyut (açık uçlu soru, derinleşme, varsayımsız soru, bilgi keşfi, sonuç)', en: 'Report: a score out of 100 and five dimensions (open questions, follow-through, assumption-free questions, discovery, conclusion)' } },
       { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', srcEn: '/img/diyalog-atolyesi/senaryolar-en.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: sektör ve alan filtreleri, günün senaryosu bir depo konusu, her kartta üç farklı kök neden', en: 'Home: play the scenario of the day or a sample session; sector and area filters, three root causes behind every scenario' } },
     ],
     video: {
       src: '/video/diyalog-tanitim-tr.mp4',
       poster: '/video/diyalog-tanitim-tr.webp',
-      srcEn: '/video/diyalog-promo-en.mp4',
-      posterEn: '/video/diyalog-promo-en.webp',
+      srcEn: '/video/diyalog-atolyesi-promo-en.mp4',
+      posterEn: '/video/diyalog-atolyesi-promo-en.webp',
       w: 1080,
       h: 1920,
       caption: {
         tr: '27 saniyede Diyalog Atölyesi: “Ekip isteksiz mi?” gibi yönlendirici bir soru yerine doğru soruyu sormak; senaryo seçimi, 5 soru hakkıyla oturum, beş boyutlu rapor ve “Şöyle sorabilirdin” önerisi. Görüntüler örnek oturumdan.',
-        en: 'Diyalog Atölyesi in 27 seconds (Turkish interface, English captions): choosing a scenario, a session with 5 questions, the five-dimension report and the “you could have asked” suggestion. Footage from the sample session.',
+        en: 'Diyalog Atölyesi in 28 seconds (English interface, beta): a session on the night-shift scenario, the five-dimension report and the scenario list with sector and area filters.',
       },
       loop: {
         src: '/video/diyalog-dongu-tr.mp4',
         poster: '/video/diyalog-dongu-tr.webp',
+        srcEn: '/video/diyalog-atolyesi-loop-en.mp4',
+        posterEn: '/video/diyalog-atolyesi-loop-en.webp',
         w: 1280,
         h: 720,
         alt: {
