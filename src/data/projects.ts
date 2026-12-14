@@ -163,6 +163,15 @@ export const HOSTING_LABEL: Record<Hosting, { tr: string; en: string }> = {
 
 const GH = 'https://github.com/ysfdurak/';
 
+/** Apache-2.0 ile açık kaynak olan depolar (geliştirici ve veri araçları, Aralık 2026 kararı). Diğerleri PolyForm Shield 1.0.0. */
+export const APACHE_DEPOLAR = ['sorgu-haritasi', 'measure-sieve', 'kiyas', 'sirdas', 'sentetik-veri-atolyesi', 'termin-olasiligi'];
+
+/** Projenin deposu Apache-2.0 mı? (tek depolu ve çok depolu projeler) */
+export function apacheMi(p: Project): boolean {
+  const adresler = [p.repo, ...(p.repos ?? []).map((r) => r.url)].filter(Boolean) as string[];
+  return adresler.length > 0 && adresler.every((u) => APACHE_DEPOLAR.some((d) => u.replace(/\/+$/, '').endsWith('/' + d)));
+}
+
 // Sitede yalnızca tamamlanmış ve yayına hazır projeler durur.
 // Pilotu süren ya da üzerinde çalışılan projeler (WDL, Sorter Studio, ShiftFlow, Mal Kabul,
 // Toplama Rotası, İşbaşı, Pit Duvarı, Bütçe Sapma, Ölçü Eleği (Measure Sieve olarak 25 Kasım'da geri döndü), Otopano, Örtü (Sırdaş olarak 18 Kasım'da geri döndü), Sunum Atölyesi,

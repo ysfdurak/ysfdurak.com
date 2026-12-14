@@ -66,7 +66,7 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
               : [['Needs and constraints', 'We look at your current Excel file or process together.'], ['Setup in your own environment', 'The tool runs on your computer or your internal server; your data stays inside. Setup packages are on GitHub.'], ['Verification', 'We compare your current reports with the tool’s output side by side.']]
             ).map(([b, a]) => <li><strong>{b}:</strong> {a}</li>)}
           </ol>
-          <p class="kucuk-not">{tr ? 'Kişisel, okul ve şirket içi kullanım ücretsizdir (PolyForm Shield 1.0.0).' : 'Personal, school and in-company use is free (PolyForm Shield 1.0.0).'}</p>
+          <p class="kucuk-not">{tr ? 'Kişisel, okul ve şirket içi kullanım ücretsizdir. Geliştirici ve veri araçları Apache-2.0 ile açık kaynak; diğer projeler PolyForm Shield 1.0.0.' : 'Personal, school and in-company use is free. Developer and data tools are open source under Apache-2.0; the other projects use PolyForm Shield 1.0.0.'}</p>
         </section>
       </aside>
     </div>

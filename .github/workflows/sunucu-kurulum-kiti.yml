@@ -114,7 +114,9 @@ jobs:
           S=${{ steps.s.outputs.surum }}; D=${{ steps.s.outputs.depo }}; C="$RUNNER_TEMP/cikti"; K="$RUNNER_TEMP/kit/$D-$S-kurulum-kiti"
           mkdir -p "$C" "$K"
           docker save "ghcr.io/ysfdurak/$D:$S" | gzip -9 > "$C/$D-$S-docker-imaji.tar.gz"
-          cp -r kurulum/. "$K/"; cp LICENSE.md "$K/" 2>/dev/null || true
+          cp -r kurulum/. "$K/"
+          for f in LICENSE.md LICENSE NOTICE; do [ -f "$f" ] && cp "$f" "$K/"; done
+          [ -f LICENSE.md ] || [ -f LICENSE ] || { echo "::error::Lisans dosyası yok (LICENSE.md ya da LICENSE): kit lisanssız çıkmaz"; exit 1; }
           sed -i "s/^SURUM=.*/SURUM=$S/" "$K/.env.ornek"
           (cd "$RUNNER_TEMP/kit" && zip -qr "$C/$D-$S-kurulum-kiti.zip" "$D-$S-kurulum-kiti")
           git archive --format=zip --prefix="$D-$S/" -o "$C/$D-$S-kaynak.zip" HEAD
