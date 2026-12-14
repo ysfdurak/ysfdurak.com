@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - run: node --test test/paket.test.mjs
+      - run: node --test test/paket.test.mjs test/oynat.test.mjs   # oynat: iş kuralı reddi ve kişi dağıtımı (hata defteri)
       - name: Sertifikalı sağlayıcıyla OIDC (oidc-provider 9)
         run: npm i --no-save --no-package-lock oidc-provider@9 && node test/gercek-idp/dogrula.mjs
       - uses: actions/setup-python@v7

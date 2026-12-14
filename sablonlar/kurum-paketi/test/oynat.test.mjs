@@ -1,0 +1,65 @@
+// node --test sablonlar/kurum-paketi/test/oynat.test.mjs
+// Hata defteri "Ölçüm iş kuralı reddini hata saydı" (Zimmet kurum, Aralık 2026): oynatıcı reddedilen teslimin iadesini
+// yine gönderiyordu ve sunucunun doğru 409'u "hata" sayılıyordu; 1000 sanal kullanıcı da aynı sicille giriyordu.
+// Bu test yuk/oynat.mjs'i sahte bir sunucuya karşı gerçekten çalıştırır.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createServer } from 'node:http';
+import { execFile } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const OYNAT = new URL('../yuk/oynat.mjs', import.meta.url).pathname;
+
+function sunucu() {
+  const goren = { teslimSicil: [], iade: 0, liste: 0 };
+  const srv = createServer((req, res) => {
+    let govde = '';
+    req.on('data', (c) => (govde += c));
+    req.on('end', () => {
+      const json = (o, durum = 200) => { res.writeHead(durum, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
+      if (req.method === 'GET' && req.url === '/api/liste') { goren.liste++; return json([]); }
+      if (req.method === 'POST' && req.url === '/api/teslim') { goren.teslimSicil.push(JSON.parse(govde).sicil); return json({ tamam: false, neden: 'ekipman başkasında' }); }
+      if (req.method === 'POST' && req.url === '/api/iade') { goren.iade++; return json({ hata: 'zaten iade edilmiş' }, 409); }
+      json({ hata: 'yok' }, 404);
+    });
+  });
+  return new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok({ srv, goren, adres: `http://127.0.0.1:${srv.address().port}` })));
+}
+
+// Tek çalışanla alınmış kayıt: liste → teslim (kayıtta başarılı) → iade → liste
+function har(adres) {
+  const t = Date.parse('2026-12-01T09:00:00Z');
+  const e = (i, method, yol, yanit, govde) => ({
+    startedDateTime: new Date(t + i * 1000).toISOString(),
+    request: { method, url: adres + yol, ...(govde ? { postData: { mimeType: 'application/json', text: JSON.stringify(govde) } } : {}) },
+    response: { status: 200, content: { mimeType: 'application/json', text: JSON.stringify(yanit) } },
+  });
+  return { log: { entries: [
+    e(0, 'GET', '/api/liste', []),
+    e(1, 'POST', '/api/teslim', { tamam: true }, { sicil: '20042', ekipman: 'FL-01' }),
+    e(2, 'POST', '/api/iade', { ok: true }, { sicil: '20042', ekipman: 'FL-01' }),
+    e(3, 'GET', '/api/liste', []),
+  ] } };
+}
+
+test('oynat: iş kuralı reddi hata sayılmaz, bağımlı yazma gönderilmez, okumalar sürer, kişiler ayrı', async () => {
+  const { srv, goren, adres } = await sunucu();
+  const dizin = mkdtempSync(join(tmpdir(), 'oynat-'));
+  const harDosyasi = join(dizin, 'kayit.har'), cikti = join(dizin, 'rapor.json');
+  writeFileSync(harDosyasi, JSON.stringify(har(adres)));
+  try {
+    await new Promise((ok, red) => execFile(process.execPath, [OYNAT, '--har', harDosyasi, '--adres', adres, '--kullanici', '3', '--yayilma', '0',
+      '--hiz', '1000', '--kisi', 'sicil=20001-20003', '--ret-alani', '/api/teslim>tamam', '--cikti', cikti], { timeout: 20_000 },
+    (err, out, hata) => (err ? red(new Error(err.message + '\n' + out + hata)) : ok())));
+    const r = JSON.parse(readFileSync(cikti, 'utf8'));
+    assert.equal(r.hata, 0, 'iş kuralı reddi hata sayıldı: ' + JSON.stringify(r.uclar));
+    assert.equal(r.ret, 3, 'her sanal kullanıcının teslimi ret olarak sayılmalı');
+    assert.equal(r.atlanan, 3, 'reddedilen teslimin iadesi atlanmalı');
+    assert.equal(goren.iade, 0, 'sunucu iade isteği görmemeli (gerçek ekranda o düğme yok)');
+    assert.equal(goren.liste, 6, 'okumalar atlanmamalı: yük düşmesin');
+    assert.equal(r.istek, 9, 'istek sayısı: 3 kullanıcı × (2 okuma + 1 teslim)');
+    assert.deepEqual([...goren.teslimSicil].sort(), ['20001', '20002', '20003'], '--kisi her sanal kullanıcıya ayrı sicil vermeli');
+  } finally { srv.close(); }
+});
