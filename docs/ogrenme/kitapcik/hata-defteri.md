@@ -553,6 +553,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Otomatik değil: senaryonun gerçekçiliği kodla denetlenemiyor. Senaryo başındaki açıklama oranları yazar; `kullanici-gozuyle-inceleme` alan uzmanı bakışında yük senaryosu da okunur.
 **Anahtar:** k6, yük senaryosu, oturum, giriş, PBKDF2, kurum kipi, gerçekçilik
 
+### Ajan yük testi kabına Host denetimi yüzünden giremedi
+**Nerede:** Destek Merkezi · `tests/yuk/senaryo.py`; ortak gece yük testi (14 Aralık 2026)
+**Ne oldu:** Ajan 9, 12 ve 13 Aralık'ta, tek ve komşu kipte, bütün personalarda "Örnek verilerle dene" düğmesini beklerken zaman aşımına düştü; 0 adım tamamlandı. k6 temizdi (hata 0, p95 3 ms).
+**Kök neden:** Kap `DESTEK_BASE_URL=https://destek.yuk.test/` ile ters vekil kipinde açılıyor, ajan `http://127.0.0.1:<port>/` adresinden geliyordu. Uygulama ayarlı adres dışındaki Host'a her istekte 421 döndüğü için sayfa hiç açılmadı. k6 bu engeli Host başlığıyla, haftalık `ajan.yml` önüne koyduğu vekille aşıyordu; gece ajanının önünde vekil yoktu. Senaryo 8 Aralık'ta eklendiğinden beri gece testinde hiç çalışmamıştı. Aynı nedenle `kotu_niyet` personasının istekleri de 421 alıp "geçti" sayılıyordu.
+**Nasıl yakalandı:** Sabah sistem kontrolünde ajan günlüğü; yerelde aynı ortam değişkenleriyle `curl` 421 döndü.
+**Düzeltme:** Senaryo 421 görünce tarayıcı isteklerini Caddy gibi aynı kaba Host ve X-Forwarded-Proto ile iletiyor; açık kalan "Yeni destek" penceresi menüden önce kapatılıyor (destek-merkezi #31). Ortak ajan 421 yanıtını artık "geçti" değil "uygulamaya ulaşmadı, ölçülemedi" bilgisi sayıyor.
+**Kural:** Ters vekil arkasında çalışan projenin ajan senaryosu, yük testinin kullandığı adres ve ortam değişkenleriyle yerelde baştan sona koşturulur; "düğme yok" denmeden önce sayfanın HTTP durumuna bakılır. Uygulamaya ulaşmayan istek denetimi geçmiş sayılmaz.
+**Koruma:** Destek `tests/yuk/test_senaryo.py` (gerçek Chromium, yük testi ortamıyla, `ajan.yml` her PR'da): her rolde 1280 ve 360 px'te bütün adımlar tamamlanmalı. `sablonlar/kurum-paketi/yuk/ajan.py` → `kotu_niyet` 421'i bilgi satırına yazar.
+**Anahtar:** ajan, ters vekil, Host denetimi, 421, DESTEK_BASE_URL, sahte geçti, senaryo
+
+### Yük senaryosu demonun günlük sınırını doldurdu, ajan giremedi
+**Nerede:** İvme · `tools/yuk-testi/senaryo.js`, `tests/yuk/senaryo.py` (14 Aralık 2026)
+**Ne oldu:** Üç gece (9, 12, 13 Aralık) ortak ajan `ivme` hedefinde bütün personalarda `main h1, main h2` için 30 sn bekleyip düştü; 0 geçen deneme.
+**Kök neden:** Vitrin k6 senaryosu her turda bütün çerezleri sildiği için her tur yeni ziyaretçi alanı açtı; 1000 sanal kişi günlük 1500 alan sınırını dakikalar içinde doldurdu (gece 18 902 "çok yoğun" reddi). Ajan 503 alıp giriş ekranında kaldı. Seçici giriş ekranında da eşleştiği için Playwright ilk eşleşen gizli başlığı bekledi ve gerçek neden görünmedi.
+**Nasıl yakalandı:** Sabah sistem kontrolü; yerelde yüksüz koşu girebildi, sınır doldurulunca hata birebir tekrarlandı.
+**Düzeltme:** k6 ziyaretçi alanı çerezini turlar arasında koruyor. Senaryo görünen başlığı ya da giriş uyarısını bekleyip uyarının metnini yazıyor, açık paneli kapatıyor, telefonda önce menüyü açıyor; sabit beklemeler koşula çevrildi. Ajanın içeri girince bulduğu üç hata da düzeltildi: bozuk JSON'a 500 yerine 400, ham "Failed to fetch" yerine Türkçe ileti, veri hiç yüklenmediyse menüye basınca sonsuz "Veriler yükleniyor…" (ivme-oneri-kaizen, ajan PR'ı).
+**Kural:** Yük üreticisi gerçek ziyaretçi gibi davranır: aynı tarayıcı aynı alana döner, iş kuralı sınırını yapay olarak doldurmaz. Ajan seçicisi `:visible` ve uygulama kabuğuna özgü yazılır; başarısızlık durumu (giriş uyarısı) da beklenip adıyla yazılır.
+**Koruma:** İvme `tests/yuk-senaryo.test.ts` (ikinci tur aynı alana dönmeli), `tests/bozuk-govde.integration.cjs`, `tests/hata-metni.test.ts` (CI); gece ajanı.
+**Anahtar:** ajan senaryosu, ilk eşleşen gizli öğe, günlük alan sınırı, çerez silme, k6, 503
+
 ### Bağımlı iki zaman ayrı ayrı alındı, CI aralıklı kırmızı
 **Nerede:** Aday Atölyesi · `web/modules/zihin/app.js` (14 Aralık 2026)
 **Ne oldu:** `check-zihin-assessment` bazen 2 400 001 ≠ 2 400 000 ile düştü; dependabot PR'ı (#53) sebepsiz kırmızı göründü.
@@ -936,14 +956,24 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_ekran_yarisi.py::test_ya_giderse_risk_beklerken_plana_gecince_plan_ezilmez` (yanıt 1,5 sn geciktirilir, düzeltmeden önce düştü) ve `test_api_hatasini_yutan_catch_eskidi_yi_geri_firlatir` (Emanet).
 **Anahtar:** yarış durumu, eskiyen istek, boş catch, flaky test
 
+### Oturumsuz ziyaretçinin açılışı konsola 401 yazdı
+**Nerede:** Pusula `src/App.jsx`, `server/app.js` (pusula-is-takip #63) · Destek Merkezi `app/ui.tsx`, `server/main.mjs` (destek-merkezi #31) (14 Aralık 2026)
+**Ne oldu:** Görsel fark testi 5 gün boyunca iki sitenin oturumsuz açılışında konsolda "Failed to load resource … 401" yakaladı. 13 Aralık'ta `beklenen.json`'a "uygulama hatası değil" diye yazılarak susturuldu.
+**Kök neden:** Arayüz oturum olup olmadığını korumalı uca (`/api/workspace`, `/api/state`) istek atıp dönen 401'e bakarak anlıyordu. Oturum çerezi HttpOnly olduğu için istemci önceden bilemiyor; beklenen bir durum (giriş ekranı) tarayıcıda hata yanıtıyla anlatılıyordu. Destek'te giriş ekranındayken 60 saniyelik yenileme de dakikada bir 401 üretiyordu.
+**Nasıl yakalandı:** `araclar/gorsel/gorsel.py` konsol denetimi; yerelde Playwright ile açılıştaki istekler izlendi. Ortak ajan "Failed to load resource" iletilerini elediği için göremedi.
+**Düzeltme:** Pusula'da açılış `GET /api/session`'a soruyor (oturumsuzda 200 ve `session:false`, oturumla alan listesi); Destek'te herkese açık `/api/startup` `oturum` alanını döner, `/api/state` yalnız oturum varken istenir, giriş ekranında yenileme yok. Korumalı uçlar ve `/mcp` yetkisiz isteğe 401 vermeye devam ediyor.
+**Kural:** Ziyaretçi için beklenen durum (oturum yok, boş liste) 2xx ve durum bilgisiyle söylenir; 401 yalnız korumalı kaynağa yetkisiz istekte döner. Arayüz korumalı ucu "deneyip" hataya bakarak karar vermez. Bir uyarıyı `beklenen.json`'a almadan önce gerçekten kaçınılmaz olup olmadığı sorulur.
+**Koruma:** Pusula `tests/e2e/pilot.mjs` (oturumsuz açılışta masaüstü ve 390 px'te konsol hatası ve 4xx/5xx yanıt yok) ve sunucu testleri; Destek `tests/yuk/test_senaryo.py` (ziyaretçi açılışı ve demodan çıkış sonrası konsol hatası ya da 4xx yok), `tests/demo.test.mjs`. İki sitenin `beklenen.json` satırı, düzeltmeler VPS'e çıkınca kaldırılır; kalırsa yeni bir 401 gerilemesini saklar.
+**Anahtar:** 401, Failed to load resource, oturumsuz açılış, HttpOnly, /api/session, /api/startup, beklenen.json, görsel fark testi
+
 ### Dil düğmesi eklenince üst çubuk telefonda taştı
 **Nerede:** Diyalog Atölyesi · üst çubuk (`web/styles.css`, 14 Aralık 2026)
 **Ne oldu:** İngilizce sürümle gelen "English (beta)" düğmesi, marka ve "Kaynak kod" bağlantısıyla 390 px'e sığmadı; sayfa 429 px'e taşıp yatay kaydırma verdi.
 **Kök neden:** Üst çubuk tek satır varsayıyordu; dar ekran için yalnız "ysfdurak.com" bağlantısı gizleniyordu, yeni öğe bu hesaba girmedi.
 **Nasıl yakalandı:** Ortak görsel fark testi, 10–13 Aralık her gece (taşan öğe `button#dil.dil-dugmesi`).
-**Düzeltme:** 480 px ve altında üst çubuk iki satıra inebiliyor (Diyalog #46, 0.1.2); 320–1280 px, TR ve EN'de taşma yok.
+**Düzeltme:** 480 px ve altında üst çubuk iki satıra inebiliyor (Diyalog #46, 0.1.2); 320–1280 px, TR ve EN'de taşma yok. Aynı ekranlarda 22–31 px kalan dokunma alanları büyütüldü: marka, üst bağlantılar ve "← Senaryolar" 44 px; "Neden bu puan?", "Diğer filtreler" ve "İçeriğe geç" en az 32 px (diyalog-atolyesi #44).
 **Kural:** Üst çubuğa öğe ekleyen her değişiklik 320 ve 390 px'te iki dilde de denenir; tek satır varsayan çubuk dar ekranda sarılabilmeli.
-**Koruma:** `.github/workflows/gorsel-fark.yml` (`araclar/gorsel/gorsel.py`): her gece her canlı sitede 390 px yatay taşmayı ölçer ve taşan öğeyi adıyla yazar.
+**Koruma:** `.github/workflows/gorsel-fark.yml` (`araclar/gorsel/gorsel.py`): her gece her canlı sitede 390 px yatay taşmayı ölçer ve taşan öğeyi adıyla yazar. Diyalog `tests/tarayici/telefon_test.py` her PR'da: TR ve EN, 360 px (%125 yazı), 390 ve 414 px, dört ekran; scrollWidth ≤ clientWidth ve dokunma alanı ≥ 32 px, eşiksiz (0.1.1'de 36, #46 sonrası 24 denetim kırmızıydı).
 **Anahtar:** yatay taşma, üst çubuk, flex-wrap, dil düğmesi, 390 px
 
 ### Ayrı sayfadaki modüllerde ölçüm yüklenmedi
