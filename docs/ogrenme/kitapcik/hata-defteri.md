@@ -1771,3 +1771,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; "sayfası var" ile "canlı" aynı şey sayılmaz.
 **Koruma:** `src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.
 **Anahtar:** canlı sayısı, ana sayfa, Rota, pilot, Emanet, iki kez sayım, PROJECTS.length
+
+### İngilizce sitede üç projenin kart görseli Türkçe ekrandı
+**Nerede:** ysfdurak.com · `public/img/kart/`, `src/data/projects.ts`, `src/components/ProjectPage.astro` (14 Aralık 2026)
+**Ne oldu:** İngilizce ana sayfada Diyalog Atölyesi ve Bütçe Sapması kartları Türkçe ekran gösteriyordu; ShiftFlow kartı da aynıydı. Diyalog'un İngilizce proje sayfasında ekran görüntüleri ve kısa döngü videosu Türkçeydi, sayfa uygulamayı "yalnız Türkçe" diye anlatıyordu; oysa uygulamanın İngilizce (beta) arayüzü vardı. Gizlilik tablosunda ve Rota'da İngilizce adı olan projeler Türkçe adla, teknoloji etiketlerinde üç Türkçe ifade duruyordu.
+**Kök neden:** Kart görseli üretilirken İngilizce ekran yoksa `-en.webp` olarak Türkçe dosyanın kopyası konmuştu; proje İngilizceleşince kart ve sayfa verisi yenilenmedi. Diyalog'a İngilizce arayüz eklenince sitedeki `turkishOnly` notu ve görseller gözden geçirilmedi. Dil denetimi yalnız metne bakıyordu, görsele değil.
+**Nasıl yakalandı:** Kullanıcı İngilizce sitede gördü.
+**Düzeltme:** Üç kart İngilizce ekranlardan yeniden üretildi (Diyalog: aynı "gece vardiyası" senaryosunun İngilizce raporu). Diyalog: `turkishOnly` kalktı, `langParam` eklendi (Dene düğmesi `?lang=en` açar), rapor ve ana ekranın İngilizcesi; deneme modunda çekilmiş İngilizce oturum ekranı vitrine uygun olmadığından `trOnly` ile İngilizce sayfada gizli. İngilizcesi olmayan döngü videosu İngilizce sayfada gösterilmez. Rota'da Deadline Odds, gizlilik tablosunda İngilizce adlar, üç teknoloji etiketine çeviri.
+**Kural:** Bir projeye İngilizce arayüz eklendiğinde sitedeki kart, ekran görüntüleri, videolar ve "yalnız Türkçe" notu aynı işte yenilenir. İngilizce görsel yoksa Türkçe dosya `-en` adıyla kopyalanmaz; görsel gizlenir ya da proje yalnız Türkçe işaretlenir.
+**Koruma:** `scripts/en-gorsel-kontrolu.mjs` (site kontrolü iş akışında): yalnız Türkçe olmayan her projede kart `-en` dosyası `-tr`'nin aynısıysa, ekran görüntüsünde `srcEn`/`trOnly` yoksa ya da tanıtım videosunun İngilizcesi yoksa PR durur.
+**Anahtar:** İngilizce site, kart görseli, Türkçe ekran, Diyalog Atölyesi, Bütçe Sapması, ShiftFlow, turkishOnly, srcEn, trOnly, döngü videosu

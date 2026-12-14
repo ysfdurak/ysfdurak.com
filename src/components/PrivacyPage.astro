@@ -13,7 +13,7 @@ const path = tr ? '/tr/gizlilik/' : '/en/privacy/';
 const alt = tr ? '/en/privacy/' : '/tr/gizlilik/';
 const updated = '07.12.2026';
 // Uygulama bazında özet: veri nerede durur, kim görür, ne zaman silinir. Bir uygulamanın veri akışı değişirse burayı da güncelle.
-const ozet: { app: string; url: string; where: [string, string]; who: [string, string]; del: [string, string] }[] = [
+const ozet: { app: string; appEn?: string; url: string; where: [string, string]; who: [string, string]; del: [string, string] }[] = [
   { app: 'Pusula', url: 'https://pusula.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (demo alanı sana özel)', 'Only you (your own demo space)'], del: ['7 gün sonra', 'After 7 days'] },
   { app: 'Destek Merkezi', url: 'https://destek.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (alan sana özel)', 'Only you (your own space)'], del: ['Son kullanımdan 3 gün sonra', '3 days after last use'] },
   { app: 'Aday Atölyesi', url: 'https://aday.ysfdurak.com/', where: ['Cloudflare (D1, R2); hazırlık kayıtların tarayıcında', 'Cloudflare (D1, R2); your preparation stays in your browser'], who: ['Yalnız sen (üç rol de tarayıcına özel alanda)', 'Only you (all three roles in a space tied to your browser)'], del: ['Her gece 03.00 (TSİ)', 'Every night at 03:00 (Turkey time)'] },
@@ -23,7 +23,7 @@ const ozet: { app: string; url: string; where: [string, string]; who: [string, s
   { app: 'Arıza Defteri', url: 'https://ariza.ysfdurak.com/', where: ['Sunucu (Almanya); ziyaretçi veri girmez', 'Server (Germany); visitors do not enter data'], who: ['Herkes (yalnız kurgusal kayıtlar)', 'Everyone (fictional records only)'], del: ['Ziyaretçi verisi yok', 'No visitor data'] },
   { app: 'Nabız', url: 'https://nabiz.ysfdurak.com/', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (deneme alanı sana özel)', 'Only you (your own trial space)'], del: ['72 saat sonra', 'After 72 hours'] },
   { app: 'Kalkan, Zimmet', url: '', where: ['Sunucu (Almanya)', 'Server (Germany)'], who: ['Yalnız sen (deneme alanı sana özel)', 'Only you (your own trial space)'], del: ['24 saat sonra', 'After 24 hours'] },
-  { app: 'Sırdaş, Duruş, Video İş Etüdü, Measure Sieve, ShiftFlow, Bütçe Sapması, Termin Olasılığı, Teşvik Laboratuvarı, Kıyas, Sorgu Haritası, Sentetik Veri Atölyesi, İngilizce Atölyesi', url: '', where: ['Yalnız tarayıcında ya da bilgisayarında (sayfa Cloudflare üzerinden açılır)', 'Only in your browser or on your computer (pages served via Cloudflare)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
+  { app: 'Sırdaş, Duruş, Video İş Etüdü, Measure Sieve, ShiftFlow, Bütçe Sapması, Termin Olasılığı, Teşvik Laboratuvarı, Kıyas, Sorgu Haritası, Sentetik Veri Atölyesi, İngilizce Atölyesi', appEn: 'Sırdaş, Duruş, Video Work Study, Measure Sieve, ShiftFlow, Budget Variance, Deadline Odds, Incentive Lab, Kıyas, Query Map, Synthetic Data Workshop, İngilizce Atölyesi', url: '', where: ['Yalnız tarayıcında ya da bilgisayarında (sayfa Cloudflare üzerinden açılır)', 'Only in your browser or on your computer (pages served via Cloudflare)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
   { app: 'Kesit, Kıvılcım', url: '', where: ['Yalnız tarayıcında (GitHub Pages üzerinden açılır)', 'Only in your browser (served from GitHub Pages)'], who: ['Yalnız sen', 'Only you'], del: ['Sen silene kadar (tarayıcı verisi)', 'Until you delete it (browser data)'] },
 ];
 const L = tr ? 0 : 1;
@@ -46,7 +46,7 @@ const L = tr ? 0 : 1;
             <thead><tr><th>{tr ? 'Uygulama' : 'App'}</th><th>{tr ? 'Veri nerede' : 'Where'}</th><th>{tr ? 'Kim görür' : 'Who sees it'}</th><th>{tr ? 'Ne zaman silinir' : 'When it is deleted'}</th></tr></thead>
             <tbody>
               {ozet.map((r) => (
-                <tr><td>{r.url ? <a href={r.url}>{r.app}</a> : r.app}</td><td>{r.where[L]}</td><td>{r.who[L]}</td><td>{r.del[L]}</td></tr>
+                <tr><td>{r.url ? <a href={r.url}>{L && r.appEn ? r.appEn : r.app}</a> : L && r.appEn ? r.appEn : r.app}</td><td>{r.where[L]}</td><td>{r.who[L]}</td><td>{r.del[L]}</td></tr>
               ))}
             </tbody>
           </table>
@@ -148,7 +148,7 @@ const L = tr ? 0 : 1;
             <thead><tr><th>{tr ? 'Uygulama' : 'App'}</th><th>{tr ? 'Veri nerede' : 'Where'}</th><th>{tr ? 'Kim görür' : 'Who sees it'}</th><th>{tr ? 'Ne zaman silinir' : 'When it is deleted'}</th></tr></thead>
             <tbody>
               {ozet.map((r) => (
-                <tr><td>{r.url ? <a href={r.url}>{r.app}</a> : r.app}</td><td>{r.where[L]}</td><td>{r.who[L]}</td><td>{r.del[L]}</td></tr>
+                <tr><td>{r.url ? <a href={r.url}>{L && r.appEn ? r.appEn : r.app}</a> : L && r.appEn ? r.appEn : r.app}</td><td>{r.where[L]}</td><td>{r.who[L]}</td><td>{r.del[L]}</td></tr>
               ))}
             </tbody>
           </table>

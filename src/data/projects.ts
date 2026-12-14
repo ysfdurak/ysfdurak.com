@@ -27,6 +27,8 @@ export interface Shot {
   src: string;
   /** İngilizce arayüzle çekilmiş görüntü (EN sayfada gösterilir). Yoksa src kullanılır. */
   srcEn?: string;
+  /** İngilizce sayfada gösterilmez (uygun İngilizce görüntü yoksa). */
+  trOnly?: boolean;
   w: number;
   h: number;
   alt: { tr: string; en: string };
@@ -906,21 +908,19 @@ export const PROJECTS: Project[] = [
     },
     name: 'Diyalog Atölyesi',
     category: 'ekip',
-    turkishOnly: {
-      en: 'Built for Turkish-speaking managers: the characters answer in Turkish and the questions are scored on Turkish phrasing, so the app stays in Turkish. “Watch the sample session” shows a finished report without an AI call.',
-    },
     featured: true,
     hosting: 'vps',
     env: 'session',
     url: 'https://diyalog.ysfdurak.com/',
+    langParam: true, // uygulama ?lang=en okur (İngilizce arayüz beta)
     isaret: 'Diyalog Atölyesi',
     repo: GH + 'diyalog-atolyesi',
     tech: ['JavaScript', 'Node.js', 'Anthropic API', 'SQLite', 'MCP', 'Docker'],
     og: '/img/diyalog-atolyesi/og.jpg',
     shots: [
-      { src: '/img/diyalog-atolyesi/oturum.webp', w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
-      { src: '/img/diyalog-atolyesi/rapor.webp', w: 840, h: 860, alt: { tr: 'Rapor: 100 üzerinden skor ve beş boyut (açık uçlu soru, derinleşme, varsayımsız soru, bilgi keşfi, sonuç)', en: 'Report: a score out of 100 and five dimensions (open questions, follow-up depth, no leading questions, facts uncovered, conclusion)' } },
-      { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: sektör ve alan filtreleri, günün senaryosu bir depo konusu, her kartta üç farklı kök neden', en: 'Scenarios: sector and area filters, a warehouse topic as the scenario of the day, three root causes on every card' } },
+      { src: '/img/diyalog-atolyesi/oturum.webp', trOnly: true, w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
+      { src: '/img/diyalog-atolyesi/rapor.webp', srcEn: '/img/diyalog-atolyesi/rapor-en.webp', w: 840, h: 860, alt: { tr: 'Rapor: 100 üzerinden skor ve beş boyut (açık uçlu soru, derinleşme, varsayımsız soru, bilgi keşfi, sonuç)', en: 'Report: a score out of 100 and five dimensions (open questions, follow-through, assumption-free questions, discovery, conclusion)' } },
+      { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', srcEn: '/img/diyalog-atolyesi/senaryolar-en.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: sektör ve alan filtreleri, günün senaryosu bir depo konusu, her kartta üç farklı kök neden', en: 'Home: play the scenario of the day or a sample session; sector and area filters, three root causes behind every scenario' } },
     ],
     video: {
       src: '/video/diyalog-tanitim-tr.mp4',
@@ -946,7 +946,7 @@ export const PROJECTS: Project[] = [
     },
     demo: {
       tr: 'Hesap gerekmez: bir senaryo seç, 5 soru sor, kök nedeni tahmin et; raporda her soru için “şöyle sorabilirdin” önerisi gelir. Günde 3 canlı oturum hakkın var. Yapay zekâ kullanmayan “Örnek oturumu izle” her zaman açık. Konuşma metni kaydedilmez, yalnızca anonim özet tutulur.',
-      en: 'No account needed: pick a scenario, ask 5 questions and guess the root cause; the report suggests a better way to ask each question. You get 3 live sessions a day, and “Örnek oturumu izle” (watch the sample session) works without an AI call. Conversations are not stored, only an anonymous summary. The interface is in Turkish.',
+      en: 'No account needed: pick a scenario, ask 5 questions and guess the root cause; the report suggests a better way to ask each question. You get 3 live sessions a day, and “See a sample session” works without an AI call. Conversations are not stored, only an anonymous summary. The English interface is in beta: the character speaks English and the report is written in English.',
     },
     tr: {
       tagline: 'Yöneticilerin doğru soru sormayı çalıştığı pratik alanı: karakter bildiğini ancak doğru soruya anlatır, sorular rubrikle puanlanır.',
@@ -2108,6 +2108,9 @@ for (const p of PROJECTS) {
 const TECH_EN: Record<string, string> = {
   'Access istemcisi': 'Access client',
   'DAX benzetim motoru': 'DAX emulation engine',
+  'Oyun kuramı (Nash dengesi)': 'Game theory (Nash equilibrium)',
+  'SQL ayrıştırıcı': 'SQL parser',
+  'Pyodide (tarayıcıda Python)': 'Pyodide (Python in the browser)',
 };
 export const techLabel = (t: string, lang: Lang) => (lang === 'en' ? TECH_EN[t] ?? t : t);
 /** Sayfanın diline göre proje adı. */
