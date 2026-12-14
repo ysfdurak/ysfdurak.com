@@ -17,12 +17,19 @@ SAYFALAR = {
     '/tasan': '<h1>Taşan</h1><pre class="kod" style="white-space:pre">' + 'x' * 120 + '</pre>',
     '/hata': '<h1>Hata</h1><script>null.kaydet()</script>',
     '/csp': '<h1>Sıkı CSP</h1><p>Satır içi stile izin vermeyen site.</p>',
+    '/oturum': '<h1>Giriş</h1><script>fetch("/api/oturum")</script>',
 }
 CSP = "default-src 'self'; style-src 'self'; script-src 'self'"
 
 
 class Isleyici(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == '/api/oturum':  # misafirin oturum sorgusu: 401, tarayıcı konsola "Failed to load resource" yazar
+            self.send_response(401)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(b'{"error":"oturum yok"}')
+            return
         if self.path == '/degisen':
             SAYAC['n'] += 1
             renk = ['#c00', '#0a0', '#00c', '#aa0'][SAYAC['n'] % 4]
@@ -55,8 +62,10 @@ def main():
     d = pathlib.Path(tempfile.mkdtemp())
     (d / 'siteler.json').write_text(json.dumps({'siteler': [['sabit', a + '/sabit', 'statik'], ['tasan', a + '/tasan', 'statik'],
                                                              ['hata', a + '/hata', 'statik'], ['degisen', a + '/degisen', 'statik'],
-                                                             ['csp', a + '/csp', 'statik']]}))
-    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1', 'csp': 'i1'}
+                                                             ['csp', a + '/csp', 'statik'],
+                                                             # beklenen.json'da "pusula" için 401 beklenir; aynı sayfa başka adla bulgu vermeli
+                                                             ['pusula', a + '/oturum', 'statik'], ['oturum', a + '/oturum', 'statik']]}))
+    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1', 'csp': 'i1', 'pusula': 'i1', 'oturum': 'i1'}
     sorun = []
 
     k1, o1 = kos(d, iz, d / 'yok', d / 'k1')
@@ -67,6 +76,8 @@ def main():
     if 'sabit' in b1: sorun.append('sabit sayfa bulgu verdi')
     if 'tasan (masaustu): yatay taşma' in b1: sorun.append('masaüstünde taşma yanlış alarm')
     if 'csp' in b1: sorun.append("style-src 'self' kullanan site bulgu verdi (maske stili CSP'ye takıldı)")
+    if 'pusula' in b1: sorun.append('beklenen.json\'daki 401 iletisi bulgu sayıldı')
+    if 'oturum (telefon): konsol hatası' not in b1 or '401' not in b1: sorun.append('beklenmeyen 401 konsol iletisi yakalanmadı')
 
     _, o2 = kos(d, iz, d / 'k1', d / 'k2')
     if not any('degisen' in g and 'izleniyor' in g for g in o2['gozden']): sorun.append('yayın aynıyken ilk değişim "izleniyor" olmadı')
