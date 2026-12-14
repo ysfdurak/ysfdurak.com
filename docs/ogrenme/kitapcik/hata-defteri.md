@@ -1215,7 +1215,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Kullanıcı ("hazır video kullanmıştık aslında"); depoda `data-demo` arandı.
 **Düzeltme:** Belge düzeltildi; asıl eksik (geri bildirim yolu) durus-ergonomi #55 ile eklendi.
 **Kural:** Bir projede bir özelliğin "olmadığı" ancak kaynakta aranarak (`grep`) ya da gerçek tarayıcıda o ekrana gidilerek söylenir; metin kazıması yalnız "var" kanıtı olabilir.
-**Koruma:** Otomatikleştirilemiyor (Claude'un değerlendirme adımı); `kullanici-gozuyle-inceleme` ve `proje-denetimi` bulgu şablonunda "yok" türü bulguya kaynak/tarayıcı kanıtı satırı zorunlu tutulur.
+**Koruma:** Otomatikleştirilemiyor (Claude'un değerlendirme adımı); kural bu defterde ve her proje işinin başında defter okunur (`proje-yasam-dongusu` 0. adım). Zayıf koruma: inceleme becerilerinin bulgu şablonuna kanıt satırı eklenmesi ayrıca önerildi.
 **Anahtar:** Firecrawl, kazıma, markdown, yok bulgusu, kanıt, örnek düğmesi, Duruş
 
 ### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
