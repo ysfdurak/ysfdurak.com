@@ -313,6 +313,10 @@ class KararKurallari(unittest.TestCase):
         self.assertIn('geri-bildirim-yolu', self.k({'Desktop/MainWindow.xaml': '<Window/>'}))
         self.assertIn('geri-bildirim-yolu', self.k({'web/index.html': '<h1>A</h1>', 'web/vendor/x.mjs': 'mailto:'}))   # kütüphanedeki eşleşme sayılmaz
         self.assertNotIn('geri-bildirim-yolu', self.k({'servis/app.py': 'print(1)'}))   # arayüzsüz servis
+        pyside = {'app/main_window.py': 'class P(QMainWindow): pass'}
+        self.assertIn('geri-bildirim-yolu', self.k(pyside))
+        self.assertNotIn('geri-bildirim-yolu', self.k({**pyside, 'app/geri_bildirim.py': 'u = f"mailto:{a}"'}))
+        self.assertIn('geri-bildirim-yolu', self.k({**pyside, 'tools/kontrol.py': 'issues/new'}))   # araçtaki eşleşme sayılmaz
         self.assertNotIn('geri-bildirim-yolu', self.k({'docs/index.html': '<h1>Belge</h1>'}))   # belge sayfası sayılmaz
 
     def test_suresi_dolan_istisna(self):

@@ -249,7 +249,7 @@ def tara(d, audit=False):
     arayuz = [f for f in F if not f.startswith(ATLA) and not re.search(r'(^|/)(docs|tests?|test|ornek|examples?|sablonlar)/', f)
               and (re.search(r'(^|/)index\.html$|\.xaml$|(^|/)app/page\.tsx$', f) or 'QMainWindow' in metin.get(f, ''))]
     yol_desen = re.compile(r'olcum\.ysfdurak|geri-bildirim\.js|geriBildirim|issues/new|mailto:|feedbackFormUrl|data-act="feedback"|geri_bildirim')
-    _disari = re.compile(r'(^|/)(node_modules|vendor|lib|dist|tests?)/|\.test\.|\.md$|\.py$')   # kopya kütüphane, test, belge, betik sayılmaz
+    _disari = re.compile(r'(^|/)(node_modules|vendor|lib|dist|tests?|tools?|araclar)/|\.test\.|(^|/)test_[^/]*\.py$|\.md$')   # kütüphane, test, araç, belge sayılmaz
     if arayuz and not any(yol_desen.search(t) for f, t in metin.items() if not _disari.search(f)):
         b('düşük', 'geri-bildirim-yolu', 'Arayüz var ama geri bildirim yolu yok: sablonlar/geri-bildirim (ağ isteği göndermez) ya da ortak ölçüm düğmesi', arayuz[0])
 
