@@ -64,9 +64,13 @@ def main():
         assert 'Kayıtların gönderilmez' in w['metin'], 'gizlilik notu yok'
         pg.keyboard.press('Escape')
         assert not pg.evaluate(PENCERE)['acik'], 'Escape kapatmadı'
-        assert pg.evaluate("document.activeElement.hasAttribute('data-geri-bildirim')"), 'odak düğmeye dönmedi'
+        # Odak, pencere kapandıktan sonra (close olayıyla) döner: anında değil, koşul beklenir (14 Aralık'ta aralıklı kırmızıydı)
+        try:
+            pg.wait_for_function("document.activeElement && document.activeElement.hasAttribute('data-geri-bildirim')", timeout=3000)
+        except Exception:
+            raise AssertionError('odak düğmeye dönmedi')
         pg.evaluate("document.documentElement.lang='en'")
-        pg.wait_for_timeout(100)
+        pg.wait_for_function("(() => { const r = document.querySelector('[data-geri-bildirim]').shadowRoot; return r && r.textContent.includes(%s); })()" % json.dumps(KANON['kanon_en']), timeout=3000)
         assert pg.evaluate(DUGME)[0] == KANON['kanon_en'], pg.evaluate(DUGME)
         pg.evaluate("window.geriBildirim.ac()")
         w = pg.evaluate(PENCERE)
