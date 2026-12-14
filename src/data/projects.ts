@@ -921,7 +921,7 @@ export const PROJECTS: Project[] = [
     hosting: 'vps',
     env: 'session',
     url: 'https://diyalog.ysfdurak.com/',
-    langParam: true, // uygulama ?lang=en okur (İngilizce arayüz beta)
+    langParam: true, // uygulama ?lang=en okur (İngilizce sürüm)
     isaret: 'Diyalog Atölyesi',
     repo: GH + 'diyalog-atolyesi',
     tech: ['JavaScript', 'Node.js', 'Anthropic API', 'SQLite', 'MCP', 'Docker'],
@@ -940,7 +940,7 @@ export const PROJECTS: Project[] = [
       h: 1920,
       caption: {
         tr: '27 saniyede Diyalog Atölyesi: “Ekip isteksiz mi?” gibi yönlendirici bir soru yerine doğru soruyu sormak; senaryo seçimi, 5 soru hakkıyla oturum, beş boyutlu rapor ve “Şöyle sorabilirdin” önerisi. Görüntüler örnek oturumdan.',
-        en: 'Diyalog Atölyesi in 28 seconds (English interface, beta): a session on the night-shift scenario, the five-dimension report and the scenario list with sector and area filters.',
+        en: 'Diyalog Atölyesi in 28 seconds (English version): a session on the night-shift scenario, the five-dimension report and the scenario list with sector and area filters.',
       },
       loop: {
         src: '/video/diyalog-dongu-tr.mp4',
@@ -957,7 +957,7 @@ export const PROJECTS: Project[] = [
     },
     demo: {
       tr: 'Hesap gerekmez: bir senaryo seç, 5 soru sor, kök nedeni tahmin et; raporda her soru için “şöyle sorabilirdin” önerisi gelir. Günde 3 canlı oturum hakkın var. Yapay zekâ kullanmayan “Örnek oturumu izle” her zaman açık. Konuşma metni kaydedilmez, yalnızca anonim özet tutulur.',
-      en: 'No account needed: pick a scenario, ask 5 questions and guess the root cause; the report suggests a better way to ask each question. You get 3 live sessions a day, and “See a sample session” works without an AI call. Conversations are not stored, only an anonymous summary. The English interface is in beta: the character speaks English and the report is written in English.',
+      en: 'No account needed: pick a scenario, ask 5 questions and guess the root cause; the report suggests a better way to ask each question. You get 3 live sessions a day, and “See a sample session” works without an AI call. Conversations are not stored, only an anonymous summary. In English, all 166 scenarios are fully translated: the character speaks English and the report is written in English.',
     },
     tr: {
       tagline: 'Yöneticilerin doğru soru sormayı çalıştığı pratik alanı: karakter bildiğini ancak doğru soruya anlatır, sorular rubrikle puanlanır.',
