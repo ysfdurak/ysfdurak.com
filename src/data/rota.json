@@ -785,8 +785,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-14",
       "durum_notu": {
-        "tr": "Yayında (0.7.4); sekiz SQL diyalekti, 38 SQL ve 7 Power BI model kuralı, VS Code eklentisi",
-        "en": "Live (0.7.4); eight SQL dialects, 38 SQL and 7 Power BI model rules, a VS Code extension"
+        "tr": "Yayında (0.7.4); sekiz SQL diyalekti, 38 SQL ve 8 Power BI model kuralı, VS Code eklentisi",
+        "en": "Live (0.7.4); eight SQL dialects, 38 SQL and 8 Power BI model rules, a VS Code extension"
       },
       "proje": "sorgu-haritasi",
       "canli_url": "https://sorgu-haritasi.ysfdurak.com/",
