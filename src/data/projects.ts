@@ -65,7 +65,7 @@ export interface Project {
   /** İngilizce paylaşım görseli (EN sayfada). Yoksa og kullanılır. */
   ogEn?: string;
   /** Projenin MCP adresi varsa "Claude'a bağla" bölümü gösterilir. */
-  mcp?: { url: string; tools: number; prompts: { tr: string[]; en: string[] } };
+  mcp?: { url: string; tools: number; prompts: { tr: string[]; en: string[] }; /** false: shots[1] MCP kutusunda gösterilmez (Claude içi görüntü yoksa), galeride kalır. */ gorsel?: boolean };
   /** Ziyaretçi demosu varsa kısa açıklaması. */
   demo?: { tr: string; en: string };
   /** İndirilebilir masaüstü sürümü varsa "Windows için indir" düğmesi gösterilir. */
@@ -726,7 +726,7 @@ export const PROJECTS: Project[] = [
     },
     mcp: {
       url: 'https://pusula.ysfdurak.com/mcp',
-      tools: 13,
+      tools: 16,
       prompts: {
         tr: ['Pusula\'da panomu göster', 'Bu hafta geciken işler neler?', "Yarın termin tarihli 'Rampa kapasitesi raporu' diye bir iş aç", 'Ekibin durumunu özetle'],
         en: ['Show my board in Pusula', 'Which tasks are overdue this week?', "Create a task 'Dock capacity report' due tomorrow", "Summarise the team's status"],
@@ -740,7 +740,7 @@ export const PROJECTS: Project[] = [
         'Kişisel pano, ekip panosu ve iş listesi: geciken, bugün teslim ve açık işler tek bakışta',
         'Termin değişiklikleri korunur: ilk hedef tarih ve tüm revizyonlar görünür kalır',
         'Aynı çekirdek iki kapıdan çalışır: web arayüzü ve MCP sunucusu. Kurallar ve yetkiler ikisinde de aynıdır',
-        "Claude'a bağlanınca 13 araçla iş açılır, durum değiştirilir; pano sohbetin içinde tıklanabilir arayüz olarak açılır",
+        "Claude'a bağlanınca 16 araçla iş açılır, durum değiştirilir; pano sohbetin içinde tıklanabilir arayüz olarak açılır",
         'Google ile giriş, OAuth 2.1 ile Claude yetkilendirmesi; üye yönetimi, silme ve ekler bilerek yapay zekâya açılmadı',
         'Ziyaretçilere kişiye özel, süreli demo alanı; kullanım ölçümü takma kimlikle ve içerik olmadan',
         'Türkçe ve İngilizce web arayüzü; demo alanı seçilen dilde açılır',
@@ -754,7 +754,7 @@ export const PROJECTS: Project[] = [
         'Personal board, team board and task list: overdue, due-today and open work at a glance',
         'Deadline changes are kept: the original target date and every revision stay visible',
         'One core, two doors: the web UI and an MCP server share the same rules and permissions',
-        'Connected to Claude, 13 tools create and update tasks, and the board opens as a clickable UI inside the chat',
+        'Connected to Claude, 16 tools create and update tasks, and the board opens as a clickable UI inside the chat',
         'Google sign-in and OAuth 2.1 for Claude; member management, deletion and attachments are deliberately not exposed to AI',
         'Visitors get a personal, time-limited demo workspace; usage is measured under a pseudonym and without content',
         'English and Turkish web interface; the demo workspace opens in the chosen language (Claude tools are in Turkish)',
@@ -1094,6 +1094,7 @@ export const PROJECTS: Project[] = [
     mcp: {
       url: 'https://termin.ysfdurak.com/mcp',
       tools: 6,
+      gorsel: false, // Termin'in Claude içi ekran görüntüsü yok; uygulama görüntüsü MCP kutusunda yanıltıcı
       prompts: {
         tr: ['Hangi örnek projeler var?', 'İade süreci projesi 22 Ocak’a yetişir mi?', 'Termini en çok hangi iş oynatıyor?'],
         en: ['Which sample projects are there?', 'Will the returns process project make 22 January?', 'Which task moves the deadline most?'],

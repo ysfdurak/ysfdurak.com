@@ -59,7 +59,7 @@ export const KANITLAR: Kanit[] = [
     },
     example: { url: 'https://pusula.ysfdurak.com/', label: { tr: 'Canlı demo (örnek depo ekibi)', en: 'Live demo (sample warehouse team)' } },
     metric: {
-      value: { tr: '89 test', en: '89 tests' },
+      value: { tr: '128 test', en: '128 tests' },
       label: { tr: 'her gönderimde; Claude (MCP) ile uçtan uca senaryo dahil', en: 'on every push, including an end-to-end scenario through Claude (MCP)' },
     },
     verified: {
