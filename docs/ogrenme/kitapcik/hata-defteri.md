@@ -406,6 +406,156 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (kısa dönemde hız ve hata oranı hedef aralığında; yıl ortası başlangıçta zam sayısı).
 **Anahtar:** kıdem, öğrenme eğrisi, zam takvimi, dönem sınırı, Sentetik Veri Atölyesi
 
+### Adı değişen sütun her sekmede başka adla göründü
+**Nerede:** Kıyas · `web/js/app.js` renderTable, `web/js/export.js` diffSheets, `web/js/i18n.js` summaryText, `mcp/server.mjs` (14 Aralık 2026)
+**Ne oldu:** Mart dosyasında "Tutar" sütununun adı "Tutar (TL)" olmuştu. Eklenenler sekmesi ve Excel'in Eklenenler sayfası "Tutar (TL)", Kalkanlar sekmesi ve sayfası "Tutar", Değişenler "Tutar (eski)" yazıyordu; aynı ölçü üç adla göründü, Excel'de sayfalar arası süzme ve karşılaştırma bozuldu.
+**Kök neden:** Her ekran adı kendi baktığı dosyanın sütunundan alıyordu (kalkan satır eski dosyadan, eklenen yeni dosyadan); "eşlenen sütunun görünen adı" diye tek bir kaynak yoktu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (günlük kullanıcı merceği, Excel çıktısını sayfa sayfa karşılaştırırken).
+**Düzeltme:** `pairName(res, k)`: eşlenen sütun sonuçta her yerde yeni sürümdeki adıyla görünür (özet, köprü, sekmeler, Excel sayfaları, MCP); eski adı farklıysa sekme başlığının ipucunda yazar. Eşleşmeyen sütun kendi adını korur.
+**Kural:** İki kaynaktan gelen aynı şeyin görünen adı tek bir fonksiyondan gelir; ekranlar ve dışa aktarım adı kendi veri kaynağından yeniden türetmez.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K42"; `kiyas/tests/arayuz_test.py` → "K42 Kalkanlar sekmesinde ölçü yeni adıyla".
+**Anahtar:** sütun adı, yeniden adlandırma, tek kaynak, dışa aktarım, Kıyas
+
+### Yinelenen anahtar uyarısı hangi anahtar olduğunu söylemedi
+**Nerede:** Kıyas · `core.diffTables`, `i18n.resultNotes` (14 Aralık 2026)
+**Ne oldu:** "Eski dosyada 1, yeni dosyada 1 yinelenen anahtar var; bunlar sırayla eşlendi" yazıyordu ama hangi anahtar olduğu ve tabloda "X1 · Tutar 50 → 70" satırının iki X1'den hangisi olduğu görünmüyordu; kullanıcı sonucu kaynak dosyada doğrulayamıyordu.
+**Kök neden:** Fark hesabı yinelenmeyi yalnız var/yok olarak döndürüyordu; tekrar sırası ve sayıları eşleştirme sırasında bilinip atılıyordu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (iki inceleyici ayrı ayrı; alan uzmanı merceği: aynı SKU'nun iki satırı depo dökümlerinde olağan).
+**Düzeltme:** `diff.dups` (anahtar, eski/yeni sayısı) ve eşlenen satırda `m.dup` (kaçıncı tekrar). Not anahtarları adıyla yazar ("X1 (eski 2, yeni 2 satır)"); Değişenler tablosunda anahtarın altında "1. tekrar · satır 2 → 2".
+**Kural:** Bir uyarı "sonucu kontrol et" diyorsa, neyi kontrol edeceğini (hangi kayıt, kaynakta hangi satır) da söyler; tahminle yapılan eşleştirme satır düzeyinde işaretlenir.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K51"; `kiyas/tests/arayuz_test.py` → "K51".
+**Anahtar:** yinelenen anahtar, sıra eşlemesi, izlenebilirlik, uyarı metni, Kıyas
+
+### Kısmen boş sütun bileşik anahtara hiç aday olmadı
+**Nerede:** Kıyas · `core.guessKey` (14 Aralık 2026)
+**Ne oldu:** "Grup" yinelenirken "Grup + Kod" satırları benzersiz kılıyordu, ama bir satırda Kod boş olduğu için araç "hiçbir kombinasyon benzersiz değil" deyip yinelenen "Grup" ile sırayla eşledi.
+**Kök neden:** Aday süzgeci (%2'den çok boş sütun aday olmaz) tek anahtar için konmuştu, bileşik anahtara da aynen uygulandı. Boş değer tek başına satırı tanımlamaz, ama dolu bir sütunun yanında ayırt edici olabilir.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (B inceleyicisi, ara toplamlı dosya). İncelemedeki dosya ara toplam düzeltmesiyle kendiliğinden çözüldü; gerçek veri satırında boş Kod ile aynı hata sürüyordu.
+**Düzeltme:** Tam aday bulunamazsa son adımda kısmen boş (%50'den az) sütunlar dolu bir adayla ikili olarak denenir.
+**Kural:** Tek öğe için konan uygunluk süzgeci birleşik yapıya (bileşik anahtar, çoklu filtre) taşınmadan önce orada da gerekli mi diye sorulur.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K72".
+**Anahtar:** anahtar tahmini, bileşik anahtar, boş değer, aday süzgeci, Kıyas
+
+### Ondalık sayısı değere göre değişti, toplamlar aynı cümlede farklı yazıldı
+**Nerede:** Kıyas · `i18n.summaryText`, köprü ve dağılım tablosu (14 Aralık 2026)
+**Ne oldu:** "1.131.547,65 → 1.100.559,7": aynı para sütununun iki toplamı aynı cümlede iki ve bir ondalıkla yazıldı; CSV'de "2.000,00" görünen sütunun toplamı "3.334,4" oldu.
+**Kök neden:** Sayı biçimi "en çok 2 ondalık" diyordu, "en az" değil; sondaki sıfır düşüyordu. Sütunun kendi hassasiyeti (kaynakta kaç ondalık) hiç ölçülmüyordu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (karar verici merceği: raporu yöneticiye götürecek kişi).
+**Düzeltme:** Sütun profiline `decimals` (kaynaktaki en çok ondalık, en çok 2); özet, köprü ve dağılım `fmtFixed` ile hep bu kadar ondalık yazar. Tam sayı sütunu ondalıksız kalır. Satır düzeyindeki değerler (iki ondalıkta aynı görünen farklı değerler, K10) olduğu gibi.
+**Kural:** Para ve miktar gibi ölçüler sabit ondalıkla yazılır; ondalık sayısı tek tek değerden değil sütundan (kaynağın hassasiyetinden) belirlenir.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K30".
+**Anahtar:** ondalık, sayı biçimi, Intl.NumberFormat, minimumFractionDigits, Kıyas
+
+### Yönetici ayrıldı, ekibi ayrılmış kişiye bağlı kaldı
+**Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/ik.js` devir döngüsü (14 Aralık 2026)
+**Ne oldu:** İK verisinde 10 aktif çalışanın `yonetici_id`'si işten ayrılmış birini gösteriyordu (ör. 57, 58, 60 → 67, ayrılış 2026-10-23). Bütünlük kontrolleri "hepsi geçti" dedi.
+**Kök neden:** Ayrılanın ekibini yeniden atayan döngü, "yerine gelen kişi dönem içinde başlıyorsa" koşulunun içine yazılmıştı. Dönemin son 2-6 haftasında ayrılan yöneticinin yerine kimse gelmediği için ekibi hiç yeniden atanmadı. Yabancı anahtar kontrolü yalnız "kayıt var mı" diye baktığı için ayrılmış kişiye bağlılık geçerli görünüyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki inceleyici ayrı ayrı; İK alan uzmanı gözü).
+**Düzeltme:** Ekip her ayrılışta yeniden atanıyor; yerine gelen kişi yalnız ek aday. Yeni kontrol: "Aktif çalışanın yöneticisi ayrılmış".
+**Kural:** Bir kayıt pasifleşince (ayrılan kişi, kapanan depo, silinen ürün) ona bağlı kayıtların temizliği, yerine yenisinin gelmesine bağlanmaz. Yabancı anahtar kontrolü "kayıt var mı" ile yetinmez; "bağlanılan kayıt o tarihte etkin mi" ayrıca denetlenir.
+**Koruma:** `sentetik-veri-atolyesi/tests/kalan-maddeler.test.mjs` (S25: 5 tohum × 2 boyutta ayrılmış yöneticiye bağlı aktif çalışan yok; kontrol elle bozulan veriyle 1 ihlal bulur).
+**Anahtar:** yönetici ataması, pasif kayıt, sarkan referans, yabancı anahtar, etkinlik tarihi, İK
+
+### Yaş kuralı yanlış güne göre uygulandı: 16 yaşında kayıt, 70 yaşında aktif çalışan
+**Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/eticaret.js` müşteri üretimi, `ik.js` işe alım (14 Aralık 2026)
+**Ne oldu:** 12 müşteri kayıt olduğunda 16-17 yaşındaydı ve sonra kredi kartıyla taksitli alışveriş yaptı. İK'da aktif bir çalışan dönem sonunda 70,7 yaşındaydı.
+**Kök neden:** Müşterinin yaşı sipariş yılına göre "en az 18" yapılıyordu; kayıt tarihi siparişten 400 güne kadar önce olabildiği için kayıt anındaki yaş 16-17 kalıyordu. İK'da yaş üst sınırı (62) işe giriş gününe uygulanıyordu; uzun kıdemli kişi dönem sonunda sınırı çok aşıyordu. İki kural da kuralın geçerli olduğu güne değil, kodda elde olan tarihe bağlanmıştı.
+**Nasıl yakalandı:** Çok gözlü tarama (e-ticaret ve İK alan uzmanı gözleri, birer inceleyici).
+**Düzeltme:** Müşteri yaşı kayıt yılına göre (kayıt yılı − doğum yılı ≥ 19; yalnız yıl tutulduğu için 18 yaş kesin dolmuş olur). İK'da yaş sınırı dönem sonuna göre: aktif çalışan 65'i geçmez. Sınırlar rastgele çekimden sonra uygulanıyor, diğer değerler kaymıyor. Yeni kontrol: "Müşteri kayıt olduğunda 18 yaşından küçük".
+**Kural:** Yaş, kıdem gibi tarihe bağlı bir sınır, kuralın anlamlı olduğu günde denetlenir (kayıt anı, dönem sonu, işlem günü); "üretim sırasında elde olan tarih" ile değil. Yalnız yıl saklanıyorsa sınır bir yıl paylı konur.
+**Koruma:** `sentetik-veri-atolyesi/tests/kalan-maddeler.test.mjs` (S61/S62/S63: 5 tohum × 2 boyutta kayıt yılı − doğum yılı ≥ 19; S25/S26: dönem sonunda aktif çalışan < 65 yaş, yaş testte bağımsız hesaplanır).
+**Anahtar:** yaş sınırı, referans tarihi, kayıt tarihi, dönem sonu, sentetik veri
+
+### Alıştırma için eklenen hata uzunluğundan belli oluyordu
+**Nerede:** Sentetik Veri Atölyesi · `web/js/kirlet.js` yetim kayıt (14 Aralık 2026)
+**Ne oldu:** Kirli sürümdeki "yetim kayıt" hatalarının hepsi 9 haneli sayıydı (923536840; gerçek müşteri numaraları 1-2.639). Öğrenci JOIN yazmadan, yalnız sayının uzunluğuna bakarak hepsini buluyordu; alıştırmanın amacı (yabancı anahtar denetimi) işlemiyordu.
+**Kök neden:** Hata eklenirken yalnız "kesinlikle var olmayan bir değer" şartı düşünüldü; değerin gerçek veriye benzemesi şartı yoktu. Test de yalnız "değer hedef tabloda yok mu" diye bakıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki inceleyici ayrı ayrı; veri öğrenen gözü).
+**Düzeltme:** Yetim anahtar hedef tablodaki en büyük anahtarın biraz üstü (silinmiş ya da henüz aktarılmamış kayıt gibi); hedef tablonun kirli sürümündeki değerlerle (yakın kopyaların yeni anahtarları dahil) çakışmaz. Metin anahtarda gerçek koda benzeyen kod (BRS, ADN…).
+**Kural:** Alıştırma ya da test için bilerek eklenen bir hata, gerçek hatanın biçimini taşır; uzunluk, aralık, biçim gibi önemsiz bir özellikten bulunabiliyorsa alıştırma ölçtüğünü ölçmez. Testte "hata gerçekten hata mı" ile birlikte "hata göze batmıyor mu" da denetlenir.
+**Koruma:** `sentetik-veri-atolyesi/tests/kalan-maddeler.test.mjs` (S54: 3 senaryoda yetim değer hedefin kirli sürümünde yok, en büyük anahtarın hemen üstünde ve basamak sayısı en çok bir fazla; metin anahtar 3 büyük harf).
+**Anahtar:** kirli veri, yetim kayıt, alıştırma tasarımı, inandırıcı hata, yabancı anahtar
+
+### İngilizce paketin dosya adları Türkçe kaldı (dil seçimi ikinci kez yarım uygulandı)
+**Nerede:** Sentetik Veri Atölyesi · `web/js/paket.js`, `disa.js`, `worker.js` (14 Aralık 2026)
+**Ne oldu:** 0.2.0'da İngilizce pakette cevap anahtarı, sözlük ve SQL İngilizceye çevrildi; ama zip `sentetik-eticaret-2026.zip`, içinde `tarif.json`, `eticaret.xlsx`, `*_ham.sql` ve `_ham` tablolar Türkçe kaldı.
+**Kök neden:** Dosya adları dört ayrı yerde (paket kökü, tarif, Excel, SQL, zip adı) ayrı ayrı yazılıyordu; dil yalnız içerikte ve klasör adlarında uygulanmıştı. Aynı sınıf hata ("İngilizce pakette anahtar ve sözlük Türkçe adlarla kaldı") bir önceki PR'da içerik için düzeltilmişti, adlar için düşünülmedi.
+**Nasıl yakalandı:** Çok gözlü tarama (İngilizce kullanıcı gözü); önceki düzeltmeden sonra açık kalan küme.
+**Düzeltme:** Bütün dosya ve klasör adları tek bir işlevden (`dosyaAdlari`, `paketAdi`) geliyor; İngilizcede `synthetic-*`, `recipe.json`, `clean/`, `dirty/`, `ecommerce.xlsx`, `*_raw.sql` (tablolar `*_raw`). Türkçe paket değişmedi; MCP de aynı işlevi kullanıyor.
+**Kural:** Dil seçimi bir paketi değiştiriyorsa içerik, dosya adı, klasör adı ve indirme adı tek bir ad tablosundan gelir; testte paketteki bütün yollar taranır ("Türkçe kelime kalmadı mı"), yalnız birkaç dosyanın içeriği değil.
+**Koruma:** `sentetik-veri-atolyesi/tests/kalan-maddeler.test.mjs` (S41: 3 senaryoda İngilizce paketin her yolu Türkçe sözcük içermez, Türkçe paket adları aynı), `sentetik-veri-atolyesi/tests/mcp.test.mjs` (İngilizce `veri_uret` klasörü), `sentetik-veri-atolyesi/tests/arayuz_test.py` (inen İngilizce zip'in bütün yolları).
+**Anahtar:** çeviri, dosya adı, İngilizce paket, tek kaynak ad tablosu, yarım yerelleştirme
+
+### Üretici betik güncellendi, ürettiği demo videosu eski adla kaldı
+**Nerede:** Video İş Etüdü · demo videoları (`demo/*.mp4`, `Web/demo/*.mp4`) (14 Aralık 2026)
+**Ne oldu:** Uygulama v1.10.2'de "Video İş Etüdü / Video Work Study" adını aldı. `Tools/DemoVideo/demo_video.py`'deki başlık da değişti. Videolar ise yeniden üretilmedi: demo karesinin üstünde hâlâ "VIDEO TIME STUDY / VİDEO ZAMAN ETÜDÜ" yazıyordu. Aynı demoda altı adımın hepsinin bitiş anı ve etüt bilgileri (operatör, istasyon, vardiya, tarih, gözlemci) boştu. Bu yüzden raporun bu alanları nasıl gösterdiği hiç görünmüyordu.
+**Kök neden:** İkili dosya (video) betikten elle üretiliyordu ve betikle arasında hiçbir denetim yoktu. Demo paketi ilk sürümden beri yalnız ölçümleri taşıyordu; yeni alanlar eklendikçe demo güncellenmedi.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme (tasarımcı ve karar verici merceği), C47, C48, C50.
+**Düzeltme:** Videolar yeniden üretildi; betik başlığı mp4'ün `title` etiketine de yazıyor. Demoda altı adımın bitiş anı ve örnek etüt bilgileri dolduruldu, iki dilde ve iki kopyada (video-zaman-etudu #42).
+**Kural:** Betikten üretilen ikili dosya (video, görsel, PDF) üretildiği betiğin bir izini içinde taşır ve bir test o izi betikle karşılaştırır; betik değişip dosya yeniden üretilmezse test kalır. Rapora yeni alan eklenince demo verisi de o alanı doldurur.
+**Koruma:** `video-zaman-etudu/Web/tests/v24.test.mjs` → "C50: demo videosunun başlığı üretici betikteki güncel başlıkla aynı" ve "C47/C48: iki dildeki demoda her adımın bitiş anı ve etüt bilgileri dolu"; `video-zaman-etudu/Checks/V2Checks.cs` → `Remaining`.
+**Anahtar:** üretilmiş dosya, demo videosu, eski ad, demo verisi eksik, Video İş Etüdü
+
+### Kapsam dışı süre dağılım kartından sessizce düştü
+**Nerede:** Video İş Etüdü · Analiz › "Ölçülen sürenin dağılımı", İyileştirme › Fikirler, Excel Özet (14 Aralık 2026)
+**Ne oldu:** Demonun tek NVA adımı Bekleme (2 sn) kapsam dışı işaretliydi. Kart "VA %64 · SVA %36" diyordu; NVA hiç görünmüyordu. Fikirler tablosunda Bekleme satırının Katkı ve Pay hücreleri boştu. Kullanıcı israfın nereye gittiğini ekrandan çıkaramıyordu.
+**Kök neden:** Dağılım ve katkı yalnız kapsam içi kayıtlardan hesaplanıyordu; süzgecin dışarıda bıraktığı miktar hiçbir yerde yazılmıyordu.
+**Nasıl yakalandı:** Kullanıcı gözüyle inceleme (alan uzmanı merceği), C19. Doğrulayıcı 25/39 = %64,1 hesabıyla yeniden üretti.
+**Düzeltme:** Kartın altında "Kapsam dışı (paylara katılmadı): 2,000 sn, ölçülen toplam sürede payı %5 · Bekleme" satırı eklendi. Fikirler'de "kapsam dışı · 2,000 sn ölçüldü" yazıyor. Excel'de iki satır ve bir sütun var. Hesap değişmedi; kapsam dışının paylara katılması kullanıcı kararına bırakıldı (video-zaman-etudu #42).
+**Kural:** Bir süzgeç veriyi bir sonuçtan çıkarıyorsa, çıkarılan miktar aynı sonucun yanında yazılır. Boş hücre "yok" ile "hesaba katılmadı"yı ayırmaz; hücrede nedeni yazılır.
+**Koruma:** `video-zaman-etudu/Web/tests/v24.test.mjs` → "C19" testleri; `video-zaman-etudu/Checks/V2Checks.cs` → `Remaining`; `video-zaman-etudu/Desktop/SelfTest.cs` → "C19 sınıf kartında kapsam dışı süre"; `video-zaman-etudu/Web/tests/e2e_chrome.py`.
+**Anahtar:** kapsam dışı, süzgeç, kaybolan veri, boş hücre, sınıf payı, Video İş Etüdü
+
+### Türkçe arayüzde iki terim, iki hitap ve adım adıyla aynı sekme adı
+**Nerede:** Video İş Etüdü · `Web/js/i18n.js` (Windows metinleri de buradan üretilir) (14 Aralık 2026)
+**Ne oldu:** Aynı nesneye bir yerde "çalışma" ("1 Çalışmalar", "Yeni çalışma başlat"), bir yerde "etüt" deniyordu. Metinlerin bir kısmı "sen" ("Kendin ölç", "Videonu seç"), çoğu "siz" ile yazılmıştı. Sekme "2 Hazırlık" ile demonun ilk adımı "Hazırlık" aynı adı taşıyordu; sahada "Hazırlık" çok sık bir adım adı olduğu için gerçek etütlerde de çakışacaktı.
+**Kök neden:** Metinler sürümler boyunca parça parça eklendi; terim ve hitap için yazılı bir kural ya da denetim yoktu. Sekme adı seçilirken kullanıcının veri olarak yazacağı adlar düşünülmedi.
+**Nasıl yakalandı:** Kullanıcı gözüyle inceleme (alan uzmanı, tasarımcı, ilk kez gelen merceği), C33, C34, C36.
+**Düzeltme:** "Etüt" tek terim, "siz" tek hitap. Sekmenin adı "2 Tanım" oldu ("Kurulum" Windows kurulumuyla karışırdı). Belgeler aynı adlarla güncellendi (video-zaman-etudu #42).
+**Kural:** Arayüz metinleri için terim ve hitap kuralı bir testte yazılı olur: yasak terim ve gayriresmî biçimler listelenir. Arayüz bölüm adları, kullanıcının veri olarak sık yazacağı adlarla (adım, kategori) çakışmamalı.
+**Koruma:** `video-zaman-etudu/Web/tests/v24.test.mjs` → "C33", "C34", "C36" testleri (sözlükte "çalışma" yok, gayriresmî biçim yok, sekme adı demo adımıyla aynı değil); `video-zaman-etudu/Web/tests/e2e_chrome.py` sekme adları.
+**Anahtar:** terim birliği, hitap, sen/siz, sekme adı çakışması, i18n, Video İş Etüdü
+
+### Videoyu yeniden bağlamak etüdün ilk video adını sildi
+**Nerede:** Video İş Etüdü · Ölçüm › Videoyu yeniden seç (tarayıcı ve Windows) (14 Aralık 2026)
+**Ne oldu:** Etüde adı farklı bir video bağlanınca (test.mp4 → test.webm) beklenen ad yenisiyle değişti. Dışa aktarılan paket "Beklenen dosya: test.webm" diyordu; etüdün ilk hangi videoyla ölçüldüğü kayboldu. Windows'ta ölçümsüz etütte farklı ad hiç sorulmuyordu.
+**Kök neden:** Kimlik niteliğindeki alan (video adı) yerinde değiştiriliyordu; eski değeri saklayan bir alan yoktu. Önceki düzeltmede soru yalnız tarayıcıya eklenmişti.
+**Nasıl yakalandı:** Kullanıcı gözüyle inceleme (günlük kullanıcı merceği), C51. İlk kısım #40'ta düzeldi, kalan kısım bu PR'da.
+**Düzeltme:** `OriginalVideoName`: ilk farklı bağlamada eski ad saklanıyor, ilk ada dönülünce siliniyor. Listede "yeni.mp4 (ilk: eski.mp4)", Excel Ayarlar'da ve pakette (isteğe bağlı, bozuksa yok sayılır) görünüyor. Windows'ta da ölçümsüz etütte soruluyor (video-zaman-etudu #42).
+**Kural:** Kaydın kaynağını tanımlayan bir alan (dosya adı, kod) değiştirilirken ilk değer saklanır. İki sürümlü uygulamada bir akış düzeltilince diğer sürümde de aynı akış aranır.
+**Koruma:** `video-zaman-etudu/Web/tests/v24.test.mjs` → "C51" testleri; `video-zaman-etudu/Checks/V2Checks.cs` → `Remaining` (ilk ad saklanır, pakette taşınır, bozuk değer yok sayılır); `video-zaman-etudu/Web/tests/e2e_chrome.py` → "C51 listede yeni video ve ilk ad".
+**Anahtar:** ilk değer, köken, video yeniden bağlama, iki sürüm eşitliği, Video İş Etüdü
+
+### İngilizce sürümde tarih gg/aa/yyyy çıktı; ABD okuru 1 Aralık'ı 12 Ocak okur
+**Nerede:** Duruş · önlem termini, kayıt tarihleri, PDF ve Excel raporları, `tools/i18n/build.mjs` (14 Aralık 2026)
+**Ne oldu:** İngilizce sayfada termin “Due: 01/12/2026 · overdue”, PDF'te “Date: 14/12/2026”, Excel hücrelerinde `dd/mm/yyyy` yazıyordu. ABD'li okur 01/12/2026'yı 12 Ocak anlar; gecikmiş bir önlem gelecek tarihli görünür.
+**Kök neden:** Derleme yerel ayarı yalnız `'tr-TR'` → `'en-GB'` olarak değiştiriyordu; `en-GB` sayısal biçimi gün/ay/yıl sırasını korur ama okur kitlesi belirsizdir. Değişimin uygulandığını denetleyen bir adım da yoktu (kaynakta satır değişse sessizce boşa düşerdi).
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme (karar verici merceği), PR #53 sonrası kalan madde olarak yeniden üretildi.
+**Düzeltme:** Tarihler tek ayardan (`DTF`) biçimlenir; İngilizce derlemede `{dateStyle:'medium'}` (“1 Dec 2026”), Excel'de `d mmm yyyy`. Derleme bu değişimleri bulamazsa ya da İngilizce betikte `'tr-TR'` kalırsa durur (durus-ergonomi, duzeltme/kalan-maddeler).
+**Kural:** Çok dilli çıktıda tarih ay adıyla yazılır; gün/ay sırası okura bırakılmaz. Derlemedeki her metin değişimi uygulandığını kendisi denetler.
+**Koruma:** `durus-ergonomi/tools/i18n/build.mjs` (değişim bulunamazsa derleme hatası, CI'da `kontroller.yml`) ve `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_tarih_kaynak_yuvarlama` (ekran, PDF, Excel stil dosyası; Türkçe `01.12.2026` kalır).
+**Anahtar:** tarih biçimi, i18n, en-GB, gg/aa/yyyy, Excel numFmt, Duruş
+
+### Rapordaki yöntem sınırlılıkları geliştirme notuydu; biri kaynağa da aykırıydı
+**Nerede:** Duruş · `LIB[].lim` (PDF “Yöntemler ve onay”), OCRA ve KIM-LHC form açıklamaları, ROSA alan yardımı (14 Aralık 2026)
+**Ne oldu:** PDF'e “2011 revize sürümün tabloları doğrulanamadı”, “derinlik ayarı ek puanı doğrulanamadı”, “30–35 ve 40 kg üzeri kadın yük puanları çıkarımla 100 alındı” gibi notlar basılıyordu. Sonuncusu yanlıştı: resmî BAuA KIM-LHC formunda (2019) bu satırlar zaten 100; hesap doğruydu, not yanlıştı. KIM-LHC duruş yardımında da formda yazılı olmayan bir özet (“sol blok dik ve hafif eğilmeli, sağ blok derin eğilme”) kaynak gibi duruyordu.
+**Kök neden:** Geliştirme sırasında kaynak okunurken tutulan notlar ürün metnine (sınırlılık alanına) taşındı; okurun ne yapacağı yerine geliştiricinin neyi doğrulayamadığı yazıldı. “Çıkarım” iddiası kaynağın kendisi yeniden açılmadan yazılmıştı.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme (karar verici merceği: rapor güvenilirliği); düzeltme sırasında BAuA formu yeniden açılınca yük tablosunun 100 içerdiği görüldü.
+**Düzeltme:** Sınırlılıklar uygulamanın ne yaptığını söyler (OCRA: klasik sürüm uygulanır, revize sürüm yok; ROSA: ek puan resmî formda var, yazılı açıklamada yok); yanlış KIM-LHC notu kaldırıldı; duruş satırları için “Kaynak yok: resmî form yalnız piktogram verir, Duruş piktogramları göstermez” açıkça yazıldı, formun KIM-ABP dipnotu öneri oldu.
+**Kural:** Rapora basılan sınırlılık metni okur için yazılır: uygulama ne yapıyor, kaynak ne diyor, okur neye dikkat etmeli. “Kaynakta yok / çıkarım yapıldı” yazmadan önce kaynağın kendisi yeniden açılır; kaynakta olmayan bir tanım ya da değer kaynak gibi sunulmaz, “kaynak yok” diye yazılır.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_tarih_kaynak_yuvarlama` (PDF ve `en/index.html` içinde “could not be verified”, “extrapolated” yok; KIM-LHC alanında “No written source”).
+**Anahtar:** sınırlılık, rapor, kaynak, KIM-LHC, BAuA, OCRA, ROSA, geliştirme notu, Duruş
+
+### OCRA puanı ekranda 6,7, CSV'de 6,65; bant yuvarlanmamış sayıyla seçiliyordu
+**Nerede:** Duruş · `FORMS.ocra.calc`, CSV ve raporlar (14 Aralık 2026)
+**Ne oldu:** Aynı OCRA kaydı ekranda ve PDF'te 6,7, CSV'de 6,65 görünüyordu. Bant ham sayıyla seçildiği için 7,54 gibi bir değer ekranda “7,5” yazıp sarı bantta görünebilirdi (yayımlanan bantlar ≤7,5 yeşil, 7,6–11 sarı).
+**Kök neden:** Sonuç nesnesinde iki ayrı sayı vardı: `v` iki ondalık, `txt` tek ondalık; bant ve dışa aktarma `v`'yi, ekran `txt`'yi kullanıyordu. PR #53 bulguyu düzeltilmiş saymıştı ama yeniden denenmemişti.
+**Nasıl yakalandı:** Kullanıcı gözüyle incelemede bulundu (C36); PR #53 sonrası ana dalda yeniden üretildi.
+**Düzeltme:** Puan hesapta bir kez yöntemin yayımlanan çözünürlüğüne (tek ondalık) yuvarlanır; ekran, bant, CSV ve raporlar aynı sayıyı kullanır.
+**Kural:** Bir sonucun tek sayısı olur: yöntemin bantları hangi çözünürlükte yayımlandıysa puan hesapta o çözünürlüğe bir kez yuvarlanır, bant ve dışa aktarma o sayıyı kullanır. “Düzeltildi” denen bulgu kapanmadan önce ana dalda yeniden denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_tarih_kaynak_yuvarlama` (OCRA CSV puanı ekrandaki sayıyla aynı).
+**Anahtar:** yuvarlama, tek sayı, CSV, OCRA, bant sınırı, Duruş
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti

@@ -17,13 +17,14 @@ depo() { git remote get-url origin | sed -E 's#(\.git)?$##; s#.*github\.com[:/]#
 
 # PR açmadan önce depoda kendi kapısı olan, sık unutulan denetimler (Aralık 2026: PWA önbellek adı üç depoda unutuldu,
 # Python önbellek dosyası iki PR'a girdi). Depoda betik yoksa atlanır.
+# Silinen artık (--diff-filter=d) engellenmez: depoya girmiş .pyc temizlenebilsin.
 on_kontrol() {
   local TABAN=$1
   git fetch -q origin "$TABAN" 2>/dev/null || true
   if [[ -f tools/sw-kontrol.mjs ]]; then node tools/sw-kontrol.mjs "origin/$TABAN" || { echo "PR açılmadı: sw.js CACHE adını yükselt." >&2; exit 1; }; fi
   if [[ -f tools/sw-surum.mjs ]]; then node tools/sw-surum.mjs --check || { echo "PR açılmadı: node tools/sw-surum.mjs çalıştır." >&2; exit 1; }; fi
   local artik
-  artik=$(git diff --name-only "origin/$TABAN...HEAD" 2>/dev/null | grep -E '(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$' || true)
+  artik=$(git diff --name-only --diff-filter=d "origin/$TABAN...HEAD" 2>/dev/null | grep -E '(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$' || true)
   [[ -z $artik ]] || { echo "PR açılmadı, derleme artığı: $artik" >&2; exit 1; }
 }
 
