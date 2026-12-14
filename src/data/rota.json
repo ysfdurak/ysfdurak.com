@@ -211,13 +211,13 @@
         "tr": "Kilit kişiye bağımlılık riskini haritalar: biri ayrılırsa hangi iş aksar, kim yedeklenmeli, çapraz eğitim nasıl planlanmalı. Sistem destek çağrılarını geçmiş çözümlerden öğrenerek doğru kişiye yönlendirir, bazılarını onayla kendisi çözer.",
         "en": "Maps key-person dependency risk: what breaks if someone leaves, who needs a backup and how to plan cross-training. Routes system support calls to the right person by learning from past solutions, and resolves some itself with approval."
       },
-      "durum": "pilot",
+      "durum": "canli",
       "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-12-14",
       "durum_notu": {
-        "tr": "Pilot: kendi sunucumda Türkçe ve İngilizce yayında; 14 günlük kararlılık ölçütü karşılandı, son ölçüt (5 dakikalık demo) bekliyor",
-        "en": "Pilot: live in Turkish and English on my own server; the 14-day stability criterion is met, the last criterion (a 5-minute demo) is pending"
+        "tr": "Kendi sunucumda Türkçe ve İngilizce yayında; çağrı yönlendirme ve kişiye bağımlılık riski örnek veriyle denenebilir",
+        "en": "Live in Turkish and English on my own server; call routing and key-person risk can be tried with sample data"
       },
       "ozel_not": "Usta adı kesinleşmedi. Site proje sayfası pilot bitince eklenecek.",
       "repo": "ysfdurak/emanet"
