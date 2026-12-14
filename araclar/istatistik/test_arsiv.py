@@ -175,6 +175,12 @@ class ArsivVeOrganik(unittest.TestCase):
         self.assertEqual(d["release"], {"toplam": 7, "biz": 2, "organik": 5})
         self.assertEqual([y["referrer"] for y in d["dis_yonlendiren"]], ["glama.ai"])
 
+    def test_github_yonlendirmesi_alan_adiyla_ayrilir(self):
+        self.assertTrue(arsiv.github_mi("github.com"))
+        self.assertTrue(arsiv.github_mi("gist.github.com"))
+        self.assertFalse(arsiv.github_mi("github.com.ornek.net"))
+        self.assertFalse(arsiv.github_mi("notgithub.com"))
+
     def test_rapor_sayilari_tabloyla_ayni(self):
         r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
         self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 7 | glama.ai 3 |", r)

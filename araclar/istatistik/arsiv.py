@@ -226,6 +226,12 @@ def birlestir(arsiv, anlik):
     return a
 
 
+def github_mi(alan):
+    """Yönlendiren GitHub'ın kendisi mi? Alan adı tam eşleşir; "github.com.ornek.net" GitHub sayılmaz."""
+    alan = (alan or "").strip().lower().rstrip(".")
+    return alan == "github.com" or alan.endswith(".github.com")
+
+
 def kendi_sayilari(kendi):
     """Elle yazılmış kayıtlar → {("paket"|"release"|"klon", hedef, gün): adet}."""
     s = {}
@@ -260,7 +266,7 @@ def organik(arsiv, kendi):
         rel = (son_anlik.get(ad) or {}).get("release") or {}
         rel_toplam = sum(rel.values())
         rel_biz = sum(n for (tur, hedef, _), n in elle.items() if tur == "release" and hedef.split("/")[0] == ad)
-        dis = [y for y in (son_anlik.get(ad) or {}).get("yonlendiren") or [] if not y["referrer"].startswith("github.com")]
+        dis = [y for y in (son_anlik.get(ad) or {}).get("yonlendiren") or [] if not github_mi(y["referrer"])]
         depolar[ad] = {"klon": klon, "ziyaret": d.get("ziyaret", {}),
                        "release": {"toplam": rel_toplam, "biz": min(rel_toplam, rel_biz),
                                    "organik": max(0, rel_toplam - rel_biz)},
