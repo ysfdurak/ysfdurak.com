@@ -26,7 +26,7 @@ KOK = os.path.dirname(os.path.dirname(BURASI))  # ysfdurak.com deposunun kökü 
 SOZLUK = [
     (r'>\s*Kaynak kodu\s*<|[\'"]Kaynak kodu[\'"]', 'Kaynak kod'),
     # "Sorun bildir" burada yasak değil: belirli bir içerikteki hatayı bildiren düğmenin ortak adı (araclar/portfoy/sozluk.json).
-    # Genel görüş formu "Geri bildirim"dir; bu ayrımı sözlük denetimi (ortak-ad) yapar.
+    # Genel görüş bağlantısı "Geri bildirim ver"dir; bu ayrımı sözlük denetimi (ortak-ad) yapar.
 ]
 
 
@@ -242,6 +242,16 @@ def tara(d, audit=False):
     olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in s and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
+
+    # Geri bildirim yolu (Aralık 2026 kararı): arayüzü olan her projede kullanıcı görüşünü iletebilmeli. Ölçülen projede
+    # ortak düğme (olcum.ysfdurak.com), sözlü projede ağ isteği göndermeyen şablon (sablonlar/geri-bildirim), masaüstünde
+    # Yardım menüsü; e-posta ya da GitHub konu bağlantısı da sayılır.
+    arayuz = [f for f in F if not f.startswith(ATLA) and not re.search(r'(^|/)(docs|tests?|test|ornek|examples?|sablonlar)/', f)
+              and (re.search(r'(^|/)index\.html$|\.xaml$|(^|/)app/page\.tsx$', f) or 'QMainWindow' in metin.get(f, ''))]
+    yol_desen = re.compile(r'olcum\.ysfdurak|geri-bildirim\.js|geriBildirim|issues/new|mailto:|feedbackFormUrl|data-act="feedback"|geri_bildirim')
+    _disari = re.compile(r'(^|/)(node_modules|vendor|lib|dist|tests?|tools?|araclar)/|\.test\.|(^|/)test_[^/]*\.py$|\.md$')   # kütüphane, test, araç, belge sayılmaz
+    if arayuz and not any(yol_desen.search(t) for f, t in metin.items() if not _disari.search(f)):
+        b('düşük', 'geri-bildirim-yolu', 'Arayüz var ama geri bildirim yolu yok: sablonlar/geri-bildirim (ağ isteği göndermez) ya da ortak ölçüm düğmesi', arayuz[0])
 
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
