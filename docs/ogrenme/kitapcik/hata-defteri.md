@@ -937,6 +937,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_geri_bildirim_sablonu_kalinti_sayilmaz` (gerçek şablonla paket çıkar; değiştirilmiş kopyada durur; `site-kontrolu.yml`).
 **Anahtar:** statik_paket.py, kurum paketi, kalıntı, geri-bildirim.js, yanlış pozitif, Kıvılcım
 
+### Yeni ortak betik sayfa başına bir istek ekledi, genel hız sınırı duman testinde 429 verdi
+**Nerede:** Nabız `server/app.js` genel istek sınırı (aynısı Kalkan, Zimmet, Arıza Defteri) · nabiz#40 CI (15 Aralık 2026)
+**Ne oldu:** Kurum kipine `geri-bildirim.js` eklenince Nabız'ın tarayıcı duman testi İngilizce turda `.kpi` / `.qr img` beklerken zaman aşımına uğradı; `/v1` istekleri 429 alıyordu.
+**Kök neden:** IP başına genel sınır (Nabız 90/dk) bellekten sunulan arayüz dosyalarını da sayıyordu. Her sayfa açılışı bir dosya daha istedi; sınıra yakın çalışan test aştı. Kurumda ekip tek NAT IP'sini paylaştığı için aynı durum sahada da olurdu.
+**Nasıl yakalandı:** PR CI'ı; yerelde ana dal geçti, dal varsayılan sınırla kaldı, `DAKIKALIK_ISTEK=1000` ile geçti.
+**Düzeltme:** GET/HEAD ile istenen ve bellekte duran arayüz dosyaları genel sınıra girmez; API girer. Nabız, Kalkan, Zimmet ve Arıza Defteri'ne aynı gün uygulandı.
+**Kural:** Ortak bir istemci betiği eklerken projenin istek sınırı sayfa başına istek sayısına göre yeniden düşünülür; sınır API'yi korur, statik dosyayı değil.
+**Koruma:** Nabız, Kalkan, Zimmet `tests/geri-bildirim.test.js` → düşük sınırla arayüz dosyaları hep 200, API 429 (her PR'da `npm test`); Nabız `tests/tarayici/duman_test.py` (CI) varsayılan sınırla çalışır.
+**Anahtar:** hız sınırı, 429, statik dosya, geri-bildirim.js, NAT, duman testi, Nabız, Kalkan, Zimmet, Arıza Defteri
+
 ### Excel web'de engellenen yeni pencere anlamsız hata verdi
 **Nerede:** Sırdaş Excel eklentisi, `eklenti/eklenti.js` → maskeli kopyayı açma (`Excel.createWorkbook`) (9 Aralık 2026)
 **Ne oldu:** Excel'in web sürümünde "Maskeli kopya oluştur"a basınca maskeleme bitti ama bölmede "Olmadı: Cannot read properties of undefined (reading 'location')" yazdı; yeni kitap açılmadı.
