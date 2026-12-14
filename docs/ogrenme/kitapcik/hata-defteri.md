@@ -6,6 +6,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Önce–sonra karşılaştırması farklı yöntemleri karşılaştırdı; yeniden ölçüm risk haritasına geçmedi
+**Nerede:** Duruş · önlem kartı, risk haritası, Fine-Kinney, PDF (14 Aralık 2026)
+**Ne oldu:** Önlem kartında "OWAS AC3 → RULA 2 iyileşti" yazıyordu; önce ve sonra farklı yöntemdi. Önleme bağlı yeniden ölçüm daha iyi çıkınca kart "iyileşti" diyordu ama risk haritası, risk tablosu, Fine-Kinney puanı ve PDF eski en kötü sonucu gösteriyor, önlem "gecikti" kalıyordu.
+**Kök neden:** Önce değeri kaydın en kötü yönteminden, sonra değeri yeni ölçümün ilk yönteminden alınıyordu. Güncel durum hesapları önlemden önceki kareleri de "en kötü" hesabına katıyordu.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme (inceleyici + bağımsız doğrulayıcı, canlı uygulamada uçtan uca).
+**Düzeltme:** Karşılaştırma tek yöntemle yapılır (`snapM`); önleme bağlı yeniden ölçüm güncel durum sayılır (`currentRecs`), haritada "yeniden ölçüldü" yazar (durus-ergonomi #53).
+**Kural:** Bir değer bir ekranda değişince, onu kullanan her ekranda (liste, harita, puan, PDF, Excel) aynı değeri gösterdiği uçtan uca denenir; önce–sonra karşılaştırması yalnız aynı yöntemle yapılır.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` (gerçek Chromium, `kontroller.yml`): önlem → yeniden ölçüm → harita, tablo, Fine-Kinney ve PDF aynı yöntemle ve yeni değerle.
+**Anahtar:** önce-sonra, yeniden ölçüm, risk haritası, yöntem tutarlılığı, Duruş
+
+### Fine-Kinney sıklığında yardım metni ile kod ayrıştı
+**Nerede:** Duruş · Fine-Kinney önerisi, Kılavuz, PDF notu (14 Aralık 2026)
+**Ne oldu:** Yardım metni "vardiyada 120 dk ve üstü = sürekli (F 10)" diyordu; 420 dk tekrarlı işi olan OCRA kaydı F 6 alıyordu. Kas-iskelet tehlikesinde şiddet hep 7 öneriliyordu; şiddet 1 ve 3'ün açıklaması neredeyse aynıydı.
+**Kök neden:** Kural iki yerde ayrı yazılmıştı (metin ve hesap); süre kaydın kendi alanından okunmuyordu.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme (alan uzmanı merceği); doğrulayıcı canlıda yeniden üretti.
+**Düzeltme:** Tek tablo `FK_FREQ` hem öneriyi hem metni üretir; süre kaydın kendi alanından alınır; yöntemin en üst risk bandında şiddet önerisi 15 ve gerekçesi yazılır; 1 ve 3 ayrıştı; "İSG uzmanı onaylamalıdır" notu eklendi (durus-ergonomi #53).
+**Kural:** Ekranda yazılı bir kural ile hesaplayan kod aynı veriden üretilir; kural metni elle ayrıca yazılmaz.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_fine_kinney` (420 dk OCRA → F 10, en üst bant → Ş 15 gerekçeli, Kılavuz bantları tablodan).
+**Anahtar:** Fine-Kinney, sıklık, şiddet, tek kaynak, yardım metni, Duruş
+
+### Yarım kalan son çevrim tam çevrim sayıldı; iç içe adımlar standart süreye iki kez girdi
+**Nerede:** Video İş Etüdü · Analiz, Özet, Excel, masaüstü (14 Aralık 2026)
+**Ne oldu:** 3 tam çevrim ve 4. çevrimin ilk adımıyla Özet "4 çevrim · değişkenlik %50,5" gösteriyordu. Demoda Tarama, Toplama'nın içinde yapıldığı hâlde standart süreye ayrıca eklendi: 16,824 sn; ortalama çevrim × hız × pay ile 13,9 sn çıkıyordu. "Yetersiz adım" sayısı listede 2, Analiz'de 1 idi.
+**Kök neden:** Çevrim istatistiği tamamlanmamış çevrimi ayırmıyordu; adımlar her zaman ardışık varsayılıp toplanıyordu; yeterlilik sayımı iki ekranda ayrı yazılmıştı.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme; sayılar ekrandaki diğer sayılardan yeniden hesaplandı.
+**Düzeltme:** Yarım çevrim istatistiğe girmez ve "yarım" diye görünür; adıma "eşzamanlı (iç iş)" işareti eklendi, işaretli adım çevrime eklenmez ve ayrıca gösterilir; ölçümde çakışma uyarısı; yeterlilik sayımı tek fonksiyon; pay yöntemi seçilebilir, yeni etütte × (1 + p), eski etütler ÷ (1 − p) ile kalır (video-zaman-etudu #40, #41).
+**Kural:** Ekranda gösterilen her sonuç, aynı ekrandaki girdilerden elle yeniden hesaplanabilmeli; hesaplanamıyorsa kuralı ekranda yazılı olmalı. Aynı sayı iki ekranda gösteriliyorsa tek fonksiyondan gelir.
+**Koruma:** `Web/tests/inceleme.test.mjs` (yarım çevrim, sayım tutarlılığı) ve `Web/tests/v23.test.mjs` (eşzamanlı adım, iki pay yöntemi, eski etüdün korunması) ve `Checks/` C# denetimleri; `Web/tests/e2e_chrome.py`.
+**Anahtar:** zaman etüdü, yarım çevrim, eşzamanlı iş, standart süre, pay formülü, yeterlilik, Video İş Etüdü
+
 ### Kişi modeli bağımlılığı besliyordu
 **Nerede:** Emanet · `emanet/ogrenme.py`
 **Ne oldu:** Usta'nın kişi modeli çağrıyı hep aynı uzmana öneriyordu; Emanet'in azaltmaya çalıştığı tek kişiye bağımlılığı artırıyordu.
@@ -606,6 +636,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kural numarası, belge–kod eşitliği
 
 ## Arayüz
+
+### Formlar örnek değerlerle açıldı ve dokunulmadan kaydedilebildi
+**Nerede:** Duruş · NIOSH, KIM, OCRA, Liberty Mutual ve diğer 15 form (14 Aralık 2026)
+**Ne oldu:** Formlar örnek değerlerle (NIOSH 12 kg, H 30, V 75…) açılıyordu; kullanıcı ölçmeden "Kaydet"e basınca örnek değerler gerçek değerlendirme gibi kaydediliyordu. Saha kaydından forma geçişte de ölçülmeyen alanlar örnek değerle kalıyordu.
+**Kök neden:** Örnek değerler alanların varsayılanı olarak tanımlanmıştı; boş/örnek ayrımı yoktu.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme ("acele eden kullanıcı" merceği).
+**Düzeltme:** Formlar boş açılır, "Örnek değerleri doldur" düğmesi örneği getirir ve sarı işaretler; zorunlu alan boşsa kayıt yerine alan altında uyarı (durus-ergonomi #53).
+**Kural:** Ölçüm girilen formlarda örnek değer varsayılan değer olmaz; örnek ayrı düğmeyle gelir ve görünür biçimde işaretlenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_bos_form` (16 form boş açılır, boş kayıt engellenir, saha → NIOSH eksik alanlar işaretli).
+**Anahtar:** örnek değer, varsayılan, form, sessiz kayıt, Duruş
+
+### İngilizce derlemede kod sanılıp atlanan Türkçe dizeler çevrilmedi
+**Nerede:** Duruş · `tools/i18n/segments.mjs`, CSV/Excel/PDF/yedek dosyası (14 Aralık 2026)
+**Ne oldu:** İngilizce risk haritasında sütun başlığı "Duruş", CSV başlıkları ve taraf değerleri ("sag"), "Eksik:" ve yedek dosyası adı Türkçe kalıyordu.
+**Kök neden:** Derleme, Türkçe harf içermeyen ya da kod parçasına benzeyen dizeleri atlıyor ve "çevrilmemiş 0" diyordu; dışa aktarma metinleri arayüz metni gibi ele alınmamıştı.
+**Nasıl yakalandı:** İki ajanlı kullanıcı gözüyle inceleme; inceleme betiği sayfa diline uymayan sözcükleri listeledi, doğrulayıcı dışa aktarılan dosyaları açtı.
+**Düzeltme:** Atlanan dizeler de sayılıyor; dışa aktarma ve dosya adları çeviri sisteminden geçiyor (durus-ergonomi #53).
+**Kural:** "Çevrilmemiş metin 0" denetimi atlanan dizeleri de saymalı; İngilizce testi ekranla yetinmez, indirilen dosyaları (CSV, Excel, PDF, yedek) da açar.
+**Koruma:** `segments.mjs` atlanan dize sayımı (CI'da 0 olmalı) ve `arayuz-test.py` İngilizce dosya denetimleri.
+**Anahtar:** i18n, dışa aktarma, CSV, PDF, Türkçe sızıntı, Duruş
 
 ### İngilizce demoda aşama geçişi Türkçe kaldı
 **Nerede:** İvme · `lib/i18n.ts` → `composite()`, çalışanın "Önerilerin nerede?" kartı (10 Aralık 2026)
