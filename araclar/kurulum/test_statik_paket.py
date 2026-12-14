@@ -42,7 +42,10 @@ class StatikPaket(unittest.TestCase):
         r, h = paketle({'index.html': '<script src="geri-bildirim.js" defer></script>', 'geri-bildirim.js': sablon})
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(open(os.path.join(h, 'geri-bildirim.js'), encoding='utf-8').read(), sablon)
-        r, _ = paketle({'index.html': '<p>x</p>', 'geri-bildirim.js': sablon + '\nfetch("https://olcum.ysfdurak.com/v1")'})
+        eski = sablon.replace('sonOdak = derinOdak();', 'sonOdak = document.activeElement;')   # şablonun önceki sürümü
+        r, _ = paketle({'index.html': '<p>x</p>', 'geri-bildirim.js': eski})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r, _ = paketle({'index.html': '<p>x</p>', 'geri-bildirim.js': sablon + "\nvar h = 'olcum.ysfdurak.com';"})
         self.assertEqual(r.returncode, 1)
         self.assertIn('kalıntısı: geri-bildirim.js', r.stderr)
 

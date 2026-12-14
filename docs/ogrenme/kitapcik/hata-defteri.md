@@ -932,9 +932,9 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Ne oldu:** `geri-bildirim.js` eklenmiş statik projenin kurum paketi "Ölçüm/izleme kalıntısı: geri-bildirim.js" diyerek çıkış kodu 1 ile durdu.
 **Kök neden:** Şablonun baş yorumu ortak ölçümün alan adını anıyor ("olcum.ysfdurak.com yerine budur"); `kalinti()` bu adı dosyanın herhangi bir yerinde arıyor. Şablonu taşıyan bütün statik projelerin (Duruş, Kıyas, İş Etüdü, İngilizce…) bir sonraki kurum paketi de aynı yerde duracaktı.
 **Nasıl yakalandı:** Kıvılcım'ın kurum paketi yerelde üretilip gerçek Chromium'da denenirken.
-**Düzeltme:** Şablonla bayt bayt aynı `geri-bildirim.js` kalıntı sayılmaz; değiştirilmiş kopya yine denetlenir (şablonun kendisi değişmedi, kopyalar `kopya-sapma` vermesin diye).
+**Düzeltme:** Başında şablon kaynağı yazan `geri-bildirim.js`'te ölçüm adı yalnız yorum satırlarında geçiyorsa kalıntı sayılmaz; kodda geçerse yine durdurur. İlk sürüm bayt bayt karşılaştırıyordu; aynı gün şablon güncellenince (#318) eski kopyalar yeniden duracaktı, sürümden bağımsız yapıldı. Şablonun kendisi değişmedi (kopyalar `kopya-sapma` vermesin diye).
 **Kural:** Ortak şablon eklenince onu işleyen paketleyici ve tarayıcılar o şablonla bir kez çalıştırılır; "dışarıya istek yok" diyen dosya da metninde adres geçirebilir.
-**Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_geri_bildirim_sablonu_kalinti_sayilmaz` (gerçek şablonla paket çıkar; değiştirilmiş kopyada durur; `site-kontrolu.yml`).
+**Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_geri_bildirim_sablonu_kalinti_sayilmaz` (gerçek şablonla ve önceki sürümüyle paket çıkar; kodunda ölçüm adı geçen kopyada durur; `site-kontrolu.yml`).
 **Anahtar:** statik_paket.py, kurum paketi, kalıntı, geri-bildirim.js, yanlış pozitif, Kıvılcım
 
 ### Yeni ortak betik sayfa başına bir istek ekledi, genel hız sınırı duman testinde 429 verdi

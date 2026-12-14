@@ -72,17 +72,21 @@ def olcumu_cikar(hedef):
     return degisen
 
 
-# Ağ isteği göndermeyen geri bildirim şablonu (sablonlar/geri-bildirim) açıklamasında ortak ölçümün adını anar; şablonla
-# birebir aynı kopya kalıntı sayılmaz (14 Aralık 2026: Kıvılcım kurum paketi bu yüzden kalıntı diye durdu). Değiştirilmiş
-# kopya yine denetlenir.
-SABLON_GB = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'sablonlar', 'geri-bildirim', 'geri-bildirim.js')
-
-
+# Ağ isteği göndermeyen geri bildirim şablonu (sablonlar/geri-bildirim) açıklamasında ortak ölçümün adını anar; bu
+# kopya kalıntı sayılmaz (14 Aralık 2026: Kıvılcım kurum paketi bu yüzden kalıntı diye durdu). Bayt bayt karşılaştırma
+# şablon her güncellendiğinde eski kopyaları yeniden durduruyordu: ad yalnız yorum satırlarında geçiyorsa geçer, kodda
+# geçiyorsa (değiştirilmiş kopya) yine durdurur.
 def sablon_kopyasi(yol):
+    if os.path.basename(yol) != 'geri-bildirim.js':
+        return False
     try:
-        return os.path.basename(yol) == 'geri-bildirim.js' and open(yol, 'rb').read() == open(SABLON_GB, 'rb').read()
+        satirlar = open(yol, encoding='utf-8', errors='ignore').read().splitlines()
     except OSError:
         return False
+    if not any('Kaynak: ysfdurak.com/sablonlar/geri-bildirim' in s for s in satirlar[:5]):
+        return False
+    kod = [s for s in satirlar if not s.strip().startswith(('//', '*', '/*'))]
+    return not any(OLCUM_ICERIK.search(s) or IZLEME.search(s) for s in kod)
 
 
 def kalinti(hedef):
