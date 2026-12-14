@@ -1,13 +1,4 @@
 {
   "_aciklama": "Görsel fark testinde site başına beklenen konsol iletileri (alt dize). Yalnız tarayıcının \"Failed to load resource\" gibi konsol iletilerine uygulanır; sayfa hatası (pageerror) hiçbir zaman yok sayılmaz. Her satırın nedeni _neden altında yazılır.",
-  "pusula": [
-    "the server responded with a status of 401"
-  ],
-  "destek": [
-    "the server responded with a status of 401"
-  ],
-  "_neden": {
-    "pusula": "Giriş ekranı açılınca oturum sorgusu (/api/workspace) misafir için 401 döner; tarayıcı bunu konsola yazar. Uygulama hatası değil (13 Aralık 2026, her gece).",
-    "destek": "Giriş ekranı açılınca oturum sorgusu misafir için 401 (AUTH) döner; tarayıcı bunu konsola yazar. Uygulama hatası değil (13 Aralık 2026, her gece)."
-  }
+  "_neden": {}
 }
