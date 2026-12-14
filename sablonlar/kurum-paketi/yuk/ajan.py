@@ -460,6 +460,9 @@ class Ajan:
                     y = istek.fetch(r["url"], method=r["method"], headers=tur, data=govde, timeout=30000)
                     if y.status >= 500:
                         self.bulgu("yüksek", "kotu_niyet", f"{ad} → sunucu hatası {y.status}: {k}", None, beklenen="4xx ile reddedilmeli", gercek=str(y.status))
+                    elif y.status == 421:
+                        # 421: istek uygulamaya hiç ulaşmadı (ters vekil kipinde Host denetimi). Geçti saymak sahte temiz rapor olur.
+                        self.bilgi(f"kotu_niyet: {k} {ad} → 421, uygulamaya ulaşmadı (Host denetimi); ölçülemedi")
                     else:
                         self.gecti("kotu_niyet", f"{k} {ad} → {y.status}")
                 except PwError as e:
