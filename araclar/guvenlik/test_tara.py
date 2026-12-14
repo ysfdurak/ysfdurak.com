@@ -306,6 +306,15 @@ class KararKurallari(unittest.TestCase):
         d['index.html'] += '<a href="https://ysfdurak.com/tr/gizlilik/">Gizlilik</a>'
         self.assertNotIn('gizlilik-baglantisi', self.k(d))
 
+    def test_geri_bildirim_yolu(self):
+        self.assertIn('geri-bildirim-yolu', self.k({'index.html': '<h1>Uygulama</h1>'}))
+        self.assertNotIn('geri-bildirim-yolu', self.k({'index.html': '<script src="geri-bildirim.js" defer></script>'}))
+        self.assertNotIn('geri-bildirim-yolu', self.k({'index.html': '<a href="mailto:iletisim@ysfdurak.com">Geri bildirim ver</a>'}))
+        self.assertIn('geri-bildirim-yolu', self.k({'Desktop/MainWindow.xaml': '<Window/>'}))
+        self.assertIn('geri-bildirim-yolu', self.k({'web/index.html': '<h1>A</h1>', 'web/vendor/x.mjs': 'mailto:'}))   # kütüphanedeki eşleşme sayılmaz
+        self.assertNotIn('geri-bildirim-yolu', self.k({'servis/app.py': 'print(1)'}))   # arayüzsüz servis
+        self.assertNotIn('geri-bildirim-yolu', self.k({'docs/index.html': '<h1>Belge</h1>'}))   # belge sayfası sayılmaz
+
     def test_suresi_dolan_istisna(self):
         tara.ISTISNA['deneme-depo'] = [{'kural': 'lisans', 'neden': 'x', 'bitis': '2020-01-01'}]
         try:
