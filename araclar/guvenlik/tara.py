@@ -197,7 +197,10 @@ def tara(d, audit=False):
 
     # --- Depo hijyeni
     if not any(os.path.exists(os.path.join(d, x)) for x in ('LICENSE.md', 'LICENSE')):
-        b('orta', 'lisans', 'Lisans dosyası yok (PolyForm Shield 1.0.0 beklenir)')
+        b('orta', 'lisans', 'Lisans dosyası yok (PolyForm Shield 1.0.0 ya da açık kaynak araçlarda Apache-2.0 beklenir)')
+    elif os.path.exists(os.path.join(d, 'LICENSE')) and 'Apache License' in open(os.path.join(d, 'LICENSE'), encoding='utf-8', errors='ignore').read(800) \
+            and not os.path.exists(os.path.join(d, 'NOTICE')):
+        b('orta', 'lisans', 'Apache-2.0 lisanslı depoda NOTICE dosyası yok (ad ve telif kopyalarda bununla taşınır)')
     if not os.path.exists(os.path.join(d, '.github/dependabot.yml')):
         b('düşük', 'dependabot', 'Bağımlılık botu (dependabot.yml) yok')
     if any(f.endswith(('package.json', 'requirements.txt', 'pyproject.toml')) for f in F) and '.env' not in oku(os.path.join(d, '.gitignore')):

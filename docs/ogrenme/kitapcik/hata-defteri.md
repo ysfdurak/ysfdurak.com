@@ -497,6 +497,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Kurum paketi lisans dosyası yoksa sessizce lisanssız çıkacaktı
+**Nerede:** Ortak kurulum kiti · `araclar/kurulum/statik_paket.py`, `.github/workflows/sunucu-kurulum-kiti.yml` (14 Aralık 2026)
+**Ne oldu:** Altı araç Apache-2.0'a geçerken lisans dosyasının adı `LICENSE.md`'den `LICENSE`'a değişti. Paketleyici yalnız `LICENSE.md`'yi arıyor, bulamazsa hiçbir şey demeden atlıyordu (`os.path.exists` / `|| true`); bir sonraki sürümün kurum paketi lisanssız ve NOTICE'sız çıkacaktı. Apache-2.0 dağıtılan kopyada NOTICE'ı şart koşar.
+**Kök neden:** Dosya adı sabit yazılmıştı ve eksik dosya hata değil "isteğe bağlı" sayılmıştı.
+**Nasıl yakalandı:** Lisans geçişinden önce `LICENSE.md` geçen bütün yerler tarandı; ortak iş akışları da tarandı.
+**Düzeltme:** Paketleyici `LICENSE.md` ya da `LICENSE`'ı bulur, NOTICE varsa ekler; ikisi de yoksa paket çıkmaz (çıkış 1). Sunucu kitinde de aynı. Tarayıcı Apache depoda NOTICE yoksa uyarır.
+**Kural:** Dağıtılan pakete girmesi zorunlu bir dosya (lisans, NOTICE) "yoksa atla" diye kopyalanmaz; yoksa iş durur. Dosya adı tek yerde sabit yazılmaz, bilinen adların listesi denenir.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_apache_lisans_ve_notice_pakete_girer`, `test_lisanssiz_paket_cikmaz`; `araclar/guvenlik/test_tara.py` → `ApacheNotice`; her PR'da.
+**Anahtar:** lisans, NOTICE, Apache-2.0, kurum paketi, sessiz atlama, kurulum kiti
+
 ### Aynı compose adı başka projeyi durdurabiliyordu
 **Nerede:** VPS · Destek ve Pusula `deploy/` klasörleri
 **Ne oldu:** İki proje aynı `deploy` compose adını paylaşıyordu; birinde `down` ya da `--remove-orphans` ötekini durdurabilirdi.

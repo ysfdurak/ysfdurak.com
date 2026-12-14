@@ -26,7 +26,7 @@ bulgu olur.
 
 | # | Madde | Tür | Kanıt / koruma |
 |---|---|---|---|
-| 1 | Lisans (PolyForm Shield 1.0.0) | tümü | `tara.py` → `lisans` |
+| 1 | Lisans (PolyForm Shield 1.0.0; açık kaynak araçlarda Apache-2.0 + NOTICE) | tümü | `tara.py` → `lisans` |
 | 2 | SECURITY.md (bildirim yolu) | tümü | `tara.py` → `security-md`; şablon `sablonlar/guvenlik/SECURITY.md` |
 | 3 | DURUM.md + `durum.yml` | tümü | `kapsam.py` → `durum`; `tools/durum-kontrol.mjs` |
 | 4 | Dependabot | tümü | `tara.py` → `dependabot` |

@@ -217,6 +217,18 @@ class NodeTavani(unittest.TestCase):
         r = kurallar({'Dockerfile': 'FROM python:3.12-slim\n', 'deploy/compose.yml': self.compose()})
         self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
 
+
+class ApacheNotice(unittest.TestCase):
+    """Apache-2.0 depoda NOTICE eksikse uyarır; Shield (LICENSE.md) depoda istemez."""
+    def test_apache_notice_yok(self):
+        self.assertIn('lisans', [k for k, *_ in kurallar({'LICENSE': 'Apache License\nVersion 2.0', 'index.html': '<p>x</p>'})])
+
+    def test_apache_notice_var(self):
+        self.assertNotIn('lisans', [k for k, *_ in kurallar({'LICENSE': 'Apache License', 'NOTICE': 'x', 'index.html': '<p>x</p>'})])
+
+    def test_shield_notice_istemez(self):
+        self.assertNotIn('lisans', [k for k, *_ in kurallar({'LICENSE.md': 'PolyForm Shield 1.0.0', 'index.html': '<p>x</p>'})])
+
 if __name__ == '__main__':
     unittest.main()
 

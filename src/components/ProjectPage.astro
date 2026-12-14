@@ -2,7 +2,7 @@
 // Proje sayfası şablonu. TR ve EN sayfaları bu bileşeni kullanır.
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
-import { CATEGORIES, HOSTING_LABEL, byCategory, hasFieldResult, liveHref, projectName, projectPath, techLabel, tryHref, type Lang, type Project } from '../data/projects';
+import { CATEGORIES, HOSTING_LABEL, apacheMi, byCategory, hasFieldResult, liveHref, projectName, projectPath, techLabel, tryHref, type Lang, type Project } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 import Eposta from './Eposta.astro';
@@ -277,7 +277,7 @@ const jsonLd = {
       <h2>{t('project.tech')}</h2>
       <p class="chips">{p.tech.map((x) => <span class="tag">{techLabel(x, lang)}</span>)}</p>
       {(p.repo || p.repos) && (
-        <p class="license-note">{t('project.license')} <Eposta lang={lang} konu={name} /></p>
+        <p class="license-note">{t(apacheMi(p) ? 'project.licenseApache' : 'project.license')} <Eposta lang={lang} konu={name} /></p>
       )}
     </section>
 

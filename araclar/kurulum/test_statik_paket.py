@@ -11,17 +11,30 @@ import unittest
 BETIK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'statik_paket.py')
 
 
-def paketle(dosyalar):
+def paketle(dosyalar, lisans=True):
     k, h = tempfile.mkdtemp(), tempfile.mkdtemp()
+    if lisans and not any(x in dosyalar for x in ('LICENSE.md', 'LICENSE')):
+        dosyalar = {**dosyalar, 'LICENSE.md': 'PolyForm Shield 1.0.0'}
     for yol, icerik in dosyalar.items():
         os.makedirs(os.path.dirname(os.path.join(k, yol)) or k, exist_ok=True)
         open(os.path.join(k, yol), 'w', encoding='utf-8').write(icerik)
     hedef = os.path.join(h, 'paket')
-    r = subprocess.run([sys.executable, BETIK, k, hedef, '--ad', 'Deneme', '--surum', '1.0.0'], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, BETIK, k, hedef, '--ad', 'Deneme', '--surum', '1.0.0'], capture_output=True, text=True, cwd=k)
     return r, hedef
 
 
 class StatikPaket(unittest.TestCase):
+    def test_apache_lisans_ve_notice_pakete_girer(self):
+        r, h = paketle({'index.html': '<p>x</p>', 'LICENSE': 'Apache License 2.0', 'NOTICE': 'Deneme\nCopyright 2026'})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.exists(os.path.join(h, 'LICENSE')))
+        self.assertTrue(os.path.exists(os.path.join(h, 'NOTICE')))
+
+    def test_lisanssiz_paket_cikmaz(self):
+        r, _ = paketle({'index.html': '<p>x</p>'}, lisans=False)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('Lisans dosyası bulunamadı', r.stderr)
+
     def test_olcum_ve_izleme_cikar(self):
         html = ('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' https://olcum.ysfdurak.com https://gc.zgo.at">'
                 '<script defer src="https://olcum.ysfdurak.com/o.js"></script><script src="olcum.js"></script>'
