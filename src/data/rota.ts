@@ -90,3 +90,20 @@ export function kumeOf(k: RotaKaydi): Category {
 
 /** Sayfada görünen kayıtlar. */
 export const YAYINDAKILER: RotaKaydi[] = (data.projeler as RotaKaydi[]).filter((k) => k.yayinda);
+
+/** Canlı sayılan proje sayfaları: Rota kaydı "canli" olanlar (kaydı olmayan proje sayfası canlı sayılır).
+ *  Ana sayfa ve küme sayıları bunu kullanır; böylece "canlı" sayısı Rota'daki Canlı sayısıyla aynı kalır
+ *  ve pilottaki bir projenin (ör. Emanet) sayfası hem canlı hem "yolda" diye iki kez sayılmaz. */
+export const CANLI_PROJELER = PROJECTS.filter((p) => {
+  const k = YAYINDAKILER.find((r) => r.proje === p.slug);
+  return !k || k.durum === 'canli';
+});
+
+// Koruma (hata defteri, 14 Aralık 2026): ana sayfadaki "canlı proje" sayısı Rota'daki Canlı sayısına eşit olmalı.
+// Eşit değilse ya canlı bir Rota kaydının "proje" bağı eksiktir ya da Rota'da kaydı olmayan bir proje sayfası vardır.
+{
+  const canliRota = YAYINDAKILER.filter((k) => k.durum === 'canli').length;
+  if (CANLI_PROJELER.length !== canliRota) {
+    throw new Error(`rota.ts → canlı sayısı tutarsız: ana sayfa ${CANLI_PROJELER.length}, Rota ${canliRota}. Canlı Rota kayıtlarının "proje" alanını ve Rota'da kaydı olmayan proje sayfalarını kontrol et.`);
+  }
+}

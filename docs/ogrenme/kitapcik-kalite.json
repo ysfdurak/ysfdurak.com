@@ -14069,7 +14069,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-153",
+      "id": "kq-hata-defteri-156",
       "tur": "yaz",
       "soru": "Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Termin Olasılığı sayfasının \"Claude'a bağla\" kutusunda \"Pusula bir MCP sunucusu da sunar\", \"Ad: Pusula\" ve \"Google ile gir\" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu. Kök neden: Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk \"durumları güncelle\" taramasında adresler kontrol edildi, metin okunmadı. Düzeltme: Giriş cümlesi ve adımlar `projects.ts` içinde her projenin `mcp.lead` ve `mcp.steps` alanına taşındı (zorunlu); Termin metni girişsiz bağlantıyı anlatır. `ui.ts`'teki ortak anahtarlar silindi. Kural: Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur. Koruma: `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.",
@@ -14114,7 +14114,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-153k",
+      "id": "kq-hata-defteri-156k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin… Ne yaparsın?",
       "cevap": "Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin \"bu ikisi için de doğru mu\" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur. Koruma: `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.",
@@ -14138,6 +14138,79 @@
         {
           "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
           "alinti": "### Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-157",
+      "tur": "yaz",
+      "soru": "Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Ana sayfa \"19 canlı proje\" diyordu, Rota'da Canlı 18'di. Pilottaki Emanet'in proje sayfası olduğu için ana sayfada canlı, Rota'da pilot sayılıyordu; aynı proje \"Rota'da yolda\" sayısında da vardı (iki kez sayım). Kök neden: Ana sayfa ve küme sayıları \"proje sayfası olan her şey canlıdır\" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı. Düzeltme: `rota.ts` → `CANLI_PROJELER`: Rota kaydı \"canli\" olan proje sayfaları. Ana sayfa ve küme kartları bunu kullanır; pilottaki proje yalnız \"yolda\" sayılır (18 canlı + 18 yolda = Rota'daki 36 kayıt). Kural: Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; \"sayfası var\" ile \"canlı\" aynı şey sayılmaz. Koruma: `src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.",
+      "ozet": {
+        "konu": "Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu",
+        "arka": "**Nerede:** ysfdurak.com · `src/components/HomePage.astro`, `src/data/kumeler.ts` (14 Aralık 2026)\n\n**Ne oldu:** Ana sayfa \"19 canlı proje\" diyordu, Rota'da Canlı 18'di. Pilottaki Emanet'in proje sayfası olduğu için ana sayfada canlı, Rota'da pilot sayılıyordu; aynı proje \"Rota'da yolda\" sayısında da vardı (iki kez sayım).\n\n**Kök neden:** Ana sayfa ve küme sayıları \"proje sayfası olan her şey canlıdır\" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı.\n\n**Nasıl yakalandı:** Kullanıcı ana sayfa ile Rota'yı karşılaştırınca.\n\n**Düzeltme:** `rota.ts` → `CANLI_PROJELER`: Rota kaydı \"canli\" olan proje sayfaları. Ana sayfa ve küme kartları bunu kullanır; pilottaki proje yalnız \"yolda\" sayılır (18 canlı + 18 yolda = Rota'daki 36 kayıt).\n\n**Kural:** Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; \"sayfası var\" ile \"canlı\" aynı şey sayılmaz.\n\n**Koruma:** `src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.",
+        "nerede": "ysfdurak.com · `src/components/HomePage.astro`, `src/data/kumeler.ts` (14 Aralık 2026)",
+        "ne": "Ana sayfa \"19 canlı proje\" diyordu, Rota'da Canlı 18'di. Pilottaki Emanet'in proje sayfası olduğu için ana sayfada canlı, Rota'da pilot sayılıyordu; aynı proje \"Rota'da yolda\" sayısında da vardı (iki kez sayım). Kök neden: Ana sayfa ve küme sayıları \"proje sayfası olan her şey canlıdır\" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı. Kural: Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; \"sayfası var\" ile \"canlı\" aynı şey sayılmaz.",
+        "olay": "Ana sayfa \"19 canlı proje\" diyordu, Rota'da Canlı 18'di. Pilottaki Emanet'in proje sayfası olduğu için ana sayfada canlı, Rota'da pilot sayılıyordu; aynı proje \"Rota'da yolda\" sayısında da vardı (iki kez sayım).",
+        "kok": "Ana sayfa ve küme sayıları \"proje sayfası olan her şey canlıdır\" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı.",
+        "yakalama": "Kullanıcı ana sayfa ile Rota'yı karşılaştırınca.",
+        "duzeltme": "`rota.ts` → `CANLI_PROJELER`: Rota kaydı \"canli\" olan proje sayfaları. Ana sayfa ve küme kartları bunu kullanır; pilottaki proje yalnız \"yolda\" sayılır (18 canlı + 18 yolda = Rota'daki 36 kayıt).",
+        "kural": "Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; \"sayfası var\" ile \"canlı\" aynı şey sayılmaz.",
+        "koruma": "`src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "canlı sayısı",
+        "ana sayfa",
+        "Rota",
+        "pilot",
+        "Emanet",
+        "iki kez sayım",
+        "PROJECTS.length"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `src/components/HomePage.astro`, `src/data/kumeler.ts` (14 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Ana sayfa \"19 canlı proje\" diyordu,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-157k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Ana sayfa ve küme sayıları \"proje sayfası olan her şey canlıdır\" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı. Ne yaparsın?",
+      "cevap": "Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; \"sayfası var\" ile \"canlı\" aynı şey sayılmaz. Koruma: `src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "canlı sayısı",
+        "ana sayfa",
+        "Rota",
+        "pilot",
+        "Emanet",
+        "iki kez sayım",
+        "PROJECTS.length"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `src/components/HomePage.astro`, `src/data/kumeler.ts` (14 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Ana sayfa \"19 canlı proje\" diyordu,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu"
         }
       ]
     }
