@@ -1208,6 +1208,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/claude/pr.sh` → `on_kontrol`: depoda `tests/artifact.cjs` ya da `tests/manifest.cjs` varsa çalıştırır, kırmızıysa dal gönderilmez.
 **Anahtar:** release-manifest, SHA-256, kapı yerelde, pr.sh, Kesit
 
+### Sayfa metni taramasıyla "örnek yok" denildi, oysa düğme vardı
+**Nerede:** Claude'un çalışma alanı · Firecrawl ile sayfa kontrolü, Duruş (14 Aralık 2026)
+**Ne oldu:** Uzman geri bildirimi öncesi kontrolde Duruş için "ana sayfa boş açılıyor, hazır örnek görünmüyor" diye yazdım. Oysa açılışta "▶ 1 dakikada örnekle dene" düğmesi gerçek bir kareyle REBA, RULA ve OWAS'ı hesaplıyor. Kullanıcı düzeltti.
+**Kök neden:** Sayfa metnine dönüştürülen kazımada (markdown) düğme metinleri ve tek sayfa uygulamanın gizli bölümleri eksik kalıyor; "görünmüyor" bulgusu kaynakta aranmadan yazıldı. (İçerikten gelen ad sorunuyla aynı aile: araç çıktısı ekranın kendisi değil.)
+**Nasıl yakalandı:** Kullanıcı ("hazır video kullanmıştık aslında"); depoda `data-demo` arandı.
+**Düzeltme:** Belge düzeltildi; asıl eksik (geri bildirim yolu) durus-ergonomi #55 ile eklendi.
+**Kural:** Bir projede bir özelliğin "olmadığı" ancak kaynakta aranarak (`grep`) ya da gerçek tarayıcıda o ekrana gidilerek söylenir; metin kazıması yalnız "var" kanıtı olabilir.
+**Koruma:** Otomatikleştirilemiyor (Claude'un değerlendirme adımı); kural bu defterde ve her proje işinin başında defter okunur (`proje-yasam-dongusu` 0. adım). Zayıf koruma: inceleme becerilerinin bulgu şablonuna kanıt satırı eklenmesi ayrıca önerildi.
+**Anahtar:** Firecrawl, kazıma, markdown, yok bulgusu, kanıt, örnek düğmesi, Duruş
+
 ### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
 **Nerede:** Claude'un çalışma alanı · tarayıcı paneli `read_page` (10 Aralık 2026)
 **Ne oldu:** İvme, Duruş ve Video İş Etüdü'nde kart biçimli düğmeler (`<button><b>Başlık</b><small>Açıklama</small></button>`) ağaçta adsız göründü. Bunu kullanıcı gözüyle inceleme testine "erişilebilir adı yok" diye girdi olarak verdim; yedi incelemenin yedisi bunu engelleyici bulgu saydı.
