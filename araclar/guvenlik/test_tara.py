@@ -319,6 +319,18 @@ class KararKurallari(unittest.TestCase):
         self.assertIn('geri-bildirim-yolu', self.k({**pyside, 'tools/kontrol.py': 'issues/new'}))   # araçtaki eşleşme sayılmaz
         self.assertNotIn('geri-bildirim-yolu', self.k({'docs/index.html': '<h1>Belge</h1>'}))   # belge sayfası sayılmaz
 
+    def test_kurum_geri_bildirim(self):
+        # Ortak ölçüm yalnız resmî demoda yüklenir; kurum kiti olan projede şablon kopyası da olmalı (15 Aralık 2026).
+        yukleyici = "if (location.hostname === 'x.ysfdurak.com') { s.src = 'https://olcum.ysfdurak.com/olcum.js'; }"
+        d = {'web/index.html': '<script src="app.js"></script>', 'web/app.js': yukleyici, 'kurulum/compose.yml': 'services: {}'}
+        self.assertIn('kurum-geri-bildirim', self.k(d))
+        self.assertNotIn('geri-bildirim-yolu', self.k(d))   # eski kural ölçüm betiğini yol sayıyordu: bu boşluk yakalanmıyordu
+        self.assertNotIn('kurum-geri-bildirim', self.k({**d, 'web/geri-bildirim.js': '/* şablon */'}))
+        self.assertIn('kurum-geri-bildirim', self.k({**d, 'node_modules/x/geri-bildirim.js': ''}))   # kütüphanedeki sayılmaz
+        self.assertNotIn('kurum-geri-bildirim', self.k({k: v for k, v in d.items() if not k.startswith('kurulum/')}))   # kurum kiti yok
+        ivme = {'app/page.tsx': 'x', 'app/olcum.ts': 's.src = ayar.url + "/olcum.js";', 'KURULUM.md': '# Kurulum'}
+        self.assertIn('kurum-geri-bildirim', self.k(ivme))
+
     def test_suresi_dolan_istisna(self):
         tara.ISTISNA['deneme-depo'] = [{'kural': 'lisans', 'neden': 'x', 'bitis': '2020-01-01'}]
         try:

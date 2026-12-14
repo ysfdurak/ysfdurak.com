@@ -35,6 +35,17 @@ class StatikPaket(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn('Lisans dosyası bulunamadı', r.stderr)
 
+    def test_geri_bildirim_sablonu_kalinti_sayilmaz(self):
+        # Şablon açıklamasında ortak ölçümün adı geçer; birebir kopya pakete girer, değiştirilmiş kopya durdurur.
+        sablon = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(BETIK))), 'sablonlar', 'geri-bildirim', 'geri-bildirim.js'), encoding='utf-8').read()
+        self.assertIn('olcum.ysfdurak.com', sablon)
+        r, h = paketle({'index.html': '<script src="geri-bildirim.js" defer></script>', 'geri-bildirim.js': sablon})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(open(os.path.join(h, 'geri-bildirim.js'), encoding='utf-8').read(), sablon)
+        r, _ = paketle({'index.html': '<p>x</p>', 'geri-bildirim.js': sablon + '\nfetch("https://olcum.ysfdurak.com/v1")'})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('kalıntısı: geri-bildirim.js', r.stderr)
+
     def test_olcum_ve_izleme_cikar(self):
         html = ('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' https://olcum.ysfdurak.com https://gc.zgo.at">'
                 '<script defer src="https://olcum.ysfdurak.com/o.js"></script><script src="olcum.js"></script>'
