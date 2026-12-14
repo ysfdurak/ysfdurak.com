@@ -55,6 +55,74 @@ def oku(p):
         return ''
 
 
+def jsonc_coz(t):
+    """wrangler.jsonc: dize içindeki "//" korunarak yorumlar ve sondaki virgüller atılır; çözülemezse None."""
+    o, i, n, dizede = [], 0, len(t), False
+    while i < n:
+        c = t[i]
+        if dizede:
+            o.append(c)
+            if c == '\\' and i + 1 < n:
+                o.append(t[i + 1]); i += 1
+            elif c == '"':
+                dizede = False
+        elif c == '"':
+            dizede = True; o.append(c)
+        elif t.startswith('//', i):
+            while i < n and t[i] != '\n':
+                i += 1
+            continue
+        elif t.startswith('/*', i):
+            j = t.find('*/', i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        else:
+            o.append(c)
+        i += 1
+    try:
+        return json.loads(re.sub(r',(\s*[}\]])', r'\1', ''.join(o)))
+    except ValueError:
+        return None
+
+
+BAGLAMA = ('d1_databases', 'r2_buckets', 'kv_namespaces')
+DIS_ADRES = re.compile(r'(OLCUM_URL|_PUBLIC_URL|_BILDIRIM_URL|_SURUM_URL)$')
+
+
+def onizleme_sorunlari(w):
+    """Hata defteri "Önizleme derlemesi üretim ayarını devraldı" (İvme #42). Ayarı ya da bağlaması olan her ortam
+    (kök ve env.*) kendi "previews" bölümünü açıkça yazar: üretim değişkenlerinin hepsi orada yeniden verilir,
+    veritabanı/kova üretimle paylaşılmaz, ölçüm ve dış bildirim adresleri boş kalır."""
+    sorun = []
+    ortamlar = [('kök', w)] + [(f'env.{k}', v) for k, v in (w.get('env') or {}).items() if isinstance(v, dict)]
+    for ad, o in ortamlar:
+        degisken = o.get('vars') or {}
+        bagli = [b for b in BAGLAMA if o.get(b)]
+        if not degisken and not bagli:
+            continue
+        p = o.get('previews')
+        if not isinstance(p, dict):
+            sorun.append(f'{ad}: "previews" bölümü yok; önizleme bu ortamın ayarını açıkça yazmalı')
+            continue
+        eksik = sorted(set(degisken) - set(p.get('vars') or {}))
+        if eksik:
+            sorun.append(f'{ad}: önizlemede yazılmayan değişken: {", ".join(eksik)}')
+        for b in BAGLAMA:
+            uretim = {x.get('database_name') or x.get('bucket_name') or x.get('id') for x in o.get(b) or [] if isinstance(x, dict)}
+            if not o.get(b):
+                continue
+            if not p.get(b):
+                sorun.append(f'{ad}: önizlemede {b} yok; üretim bağlaması devralınabilir')
+                continue
+            ortak = uretim & {x.get('database_name') or x.get('bucket_name') or x.get('id') for x in p[b] if isinstance(x, dict)}
+            if ortak - {None}:
+                sorun.append(f'{ad}: önizleme üretimle aynı {b} kullanıyor: {", ".join(sorted(ortak - {None}))}')
+        for k, v in (p.get('vars') or {}).items():
+            if DIS_ADRES.search(k) and str(v).strip():
+                sorun.append(f'{ad}: önizlemede {k} dolu; ölçüm/dış bildirim önizlemeden gitmemeli')
+    return sorun
+
+
 def dosyalar(d):
     r = subprocess.run(['git', 'ls-files'], cwd=d, capture_output=True, text=True)
     return [f for f in r.stdout.split('\n') if f]
@@ -297,6 +365,9 @@ def tara(d, audit=False):
                 b('düşük', 'baslik', f'{k} başlığı yok (_headers ya da Worker)')
         if 'frame-ancestors' not in kaynak and 'X-Frame-Options' not in kaynak:
             b('düşük', 'baslik', 'Çerçevelenme kapalı değil (frame-ancestors / X-Frame-Options)')
+        wj = jsonc_coz(oku(os.path.join(d, 'wrangler.jsonc'))) if os.path.isfile(os.path.join(d, 'wrangler.jsonc')) else None
+        for s_ in (onizleme_sorunlari(wj) if isinstance(wj, dict) else []):
+            b('orta', 'onizleme-ayar', s_, 'wrangler.jsonc')
         m = re.search(r'"directory"\s*:\s*"\./?"', wr)
         if m:
             satir = [l.strip() for l in oku(os.path.join(d, '.assetsignore')).splitlines() if l.strip() and not l.strip().startswith('#')]
