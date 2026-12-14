@@ -14,8 +14,8 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 - **Excel:** Kullanıcının bilgisayarındaki Excel'e uzaktan metin yazma; pano güvenilir değil, iki kez komşu hücreler
   ezildi. Dosyayı `python3 araclar/windows/excel_hazirla.py <kaynak> <yazilacaklar.json> <çıktı>` ile burada hazırla,
   bilgisayara kopyala, dosya seçimini fareyle yap.
-- **Önizleme:** Playwright tıklaması etkisizse aynı yolu tekrarlama; `el.click()` ile sayfa içinden tıkla, sonucu sayfadan oku.
-- **Tarayıcı aracında adsız düğme:** `read_page` iç öğelerden gelen adı göstermez; raporlamadan önce `outerHTML` ile doğrula.
+- **Önizleme:** Tıklamayı `araclar/onizleme/tikla.py` ile yap: Playwright tıklaması etkisizse sayfa içinden `el.click()` dener, sonucu sayfadan okur ve hangi yolun işlediğini söyler.
+- **Tarayıcı aracında adsız düğme:** `read_page` iç öğelerden gelen adı göstermez; raporlamadan önce `outerHTML` ile doğrula. Gerçek adsız düğme ve canlı sayfada eksik açıklama/paylaşım etiketi her gün `araclar/gorsel/gorsel.py`'den gelir.
 - **"Boş" ya da "yok" yazmadan önce:** sayfada açık boş durum metni görülmeli (geç yüklenen tablolar başlıkla gelir).
   Kitapçığa yazılacaksa ekran görüntüsüyle ve eski kayıtla karşılaştırarak.
 - **PowerShell 5.1:** sayfa içeriği okunacaksa `Accept-Encoding: br` gönderme (Brotli açılamaz); "hiçbirinde yok"
@@ -26,13 +26,13 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 
 ## Değişiklikten önce yerelde
 ```bash
-python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py
-node --test araclar/i18n/i18n.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs
+python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py tools/test_kitapcik_iddia.py
+node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
-python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py   # Playwright Chromium ister
+python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py araclar/onizleme/test_tikla.py   # Playwright Chromium ister
 (cd sunucu/olcum && npm ci && npm test)
-python3 tools/hata-defteri-kontrol.py
+python3 tools/hata-defteri-kontrol.py && python3 tools/kitapcik-iddia-kontrol.py && node tools/komut-notlari-kontrol.mjs
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
 npm ci && npm run build
 ```

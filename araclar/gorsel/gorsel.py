@@ -14,6 +14,12 @@ Kullanım: python3 gorsel.py siteler.json izler.json onceki/ sonuc/
 Bulgu (çıkış kodu 1):
   - 390 px'te yatay taşma (sayfa ekrandan geniş) ya da konsol/sayfa hatası ya da 400+ yanıt;
   - yayın izi değişmediği hâlde ilk ekran %FARK_ESIK'ten fazla değişti ve bu üst üste iki koşuda sürdü.
+  - masaüstünde çalışan sayfanın (sunucunun döndürdüğü ve betiklerin kurduğu DOM) açıklama ya da paylaşım başlığı etiketi
+    yok (hata defteri: "Statik HTML taraması sunucunun eklediği etiketleri görmedi": "yok" kararı depodaki dosyadan değil
+    çalışan sayfadan verilir; etiket.json'daki site/etiket istisnadır);
+  - masaüstünde erişilebilir adı boş düğme ya da bağlantı. Ad Chromium'un erişilebilirlik ağacından (iç öğelerden hesaplanan
+    ad dahil) okunur; Claude'un tarayıcı aracı iç öğe adını göstermediği için oradaki "adsız" yanlış alarm verebilir
+    (hata defteri: "Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi").
 Yeni yayından sonraki değişim bulgu değildir: fark görüntüsü "gözden geçir" diye özete girer.
 """
 import json
@@ -28,6 +34,34 @@ GENISLIK = {'telefon': (390, 844), 'masaustu': (1280, 800)}
 FARK_ESIK = 1.0  # yüzde
 UA = 'ysfdurak-gorsel-fark/1 (+https://ysfdurak.com) HeadlessChrome'
 SAKIN = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'
+ETIKET_JS = """() => {
+  const m = s => (document.querySelector(s)?.getAttribute('content') || '').trim();
+  return { aciklama: !!m('meta[name="description"]'), paylasim: !!(m('meta[property="og:title"]') || m('meta[name="og:title"]')) };
+}"""
+
+
+def adsizlar(sayfa, sinir=5):
+    """Chromium'un hesapladığı erişilebilir adı boş olan düğme ve bağlantılar (gizli olanlar hariç)."""
+    cdp = sayfa.context.new_cdp_session(sayfa)
+    try:
+        dugumler = cdp.send('Accessibility.getFullAXTree')['nodes']
+        sonuc = []
+        for n in dugumler:
+            rol = (n.get('role') or {}).get('value')
+            if n.get('ignored') or rol not in ('button', 'link') or ((n.get('name') or {}).get('value') or '').strip():
+                continue
+            try:
+                html = cdp.send('DOM.getOuterHTML', {'backendNodeId': n['backendDOMNodeId']})['outerHTML']
+            except Exception:
+                html = '?'
+            sonuc.append(f'{rol}: {" ".join(html.split())[:90]}')
+            if len(sonuc) >= sinir:
+                break
+        return sonuc
+    finally:
+        cdp.detach()
+
+
 TASMA_JS = """() => {
   const g = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
   if (sw <= g + 1) return null;
@@ -79,6 +113,9 @@ def cek(tarayici, ad, adres, maske, cikti, beklenen=()):
             s.wait_for_timeout(1500)
             if gorunum == 'telefon':
                 kayit['tasma'] = s.evaluate(TASMA_JS)
+            else:
+                kayit['etiket'] = s.evaluate(ETIKET_JS)
+                kayit['adsiz'] = adsizlar(s)
             s.screenshot(path=str(cikti / f'{ad}-{gorunum}.png'))
         except Exception as e:
             kayit['acilmadi'] = f'{type(e).__name__}: {str(e).splitlines()[0][:160]}'
@@ -104,6 +141,8 @@ def main():
     # Test kendi deneme listesini verir (GORSEL_BEKLENEN); gerçek liste site düzeldikçe boşalabilir.
     beklenen_yol = pathlib.Path(os.environ.get('GORSEL_BEKLENEN') or pathlib.Path(__file__).with_name('beklenen.json'))
     beklenenler = json.load(open(beklenen_yol, encoding='utf-8')) if beklenen_yol.exists() else {}
+    etiket_yol = pathlib.Path(os.environ.get('GORSEL_ETIKET') or pathlib.Path(__file__).with_name('etiket.json'))
+    istisna = {k: v for k, v in json.load(open(etiket_yol, encoding='utf-8')).items() if not k.startswith('_')} if etiket_yol.exists() else {}
     yeni_durum, bulgular, gozden, satirlar = {}, [], [], []
     with sync_playwright() as p:
         t = p.chromium.launch()
@@ -122,6 +161,11 @@ def main():
                 if k.get('tasma'):
                     tm = k['tasma']
                     bulgular.append(f'{etiket}: yatay taşma {tm["genislik"]} px > {tm["ekran"]} px; taşan: {", ".join(tm["tasan"]) or "?"}')
+                eksik = [e for e, var in (k.get('etiket') or {}).items() if not var and e not in istisna.get(ad, [])]
+                if eksik:
+                    bulgular.append(f'{etiket}: çalışan sayfada etiket yok: {", ".join(eksik)} (meta description / og:title)')
+                for a in k.get('adsiz') or []:
+                    bulgular.append(f'{etiket}: erişilebilir adı boş {a}')
                 for h in dict.fromkeys(k['hatalar']):
                     bulgular.append(f'{etiket}: konsol hatası: {h}')
                 once, simdi = onceki / f'{ad}-{gorunum}.png', cikti / f'{ad}-{gorunum}.png'

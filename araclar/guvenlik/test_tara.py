@@ -98,6 +98,39 @@ class OnizlemeAyari(unittest.TestCase):
         self.assertIn(('onizleme-ayar', 'wrangler.jsonc'), r)
 
 
+class ExcelComYukleme(unittest.TestCase):
+    """Hata defteri "Power Query yüklemesi betikle (COM) başlatılınca Excel dakikalarca takıldı" (Bütçe #23)."""
+    def bul(self, icerik, ad='kurulum/Model_Kur.ps1'):
+        return {y for k, y in kurallar({ad: icerik}) if k == 'excel-com-yukleme'}
+
+    def test_connections_add2_yakalanir(self):
+        self.assertEqual(self.bul('$wb = $xl.Workbooks.Open($yol)\n$c = $wb.Connections.Add2("Q", "", $baglanti, "Satis", 6, $true)\n'),
+                         {'kurulum/Model_Kur.ps1:2'})
+
+    def test_refreshall_yakalanir(self):
+        self.assertTrue(self.bul('wb = xl.Workbooks.Open(p)\nwb.RefreshAll()\n', 'tools/yukle.py'))
+
+    def test_yorum_ve_yapi_kurulumu_serbest(self):
+        self.assertEqual(self.bul('# $wb.RefreshAll() burada yapılmaz: kullanıcı Veri > Tümünü Yenile der\n$wb.Queries.Add("Satis", $m)\n'), set())
+
+
+class FfmpegStdin(unittest.TestCase):
+    """Hata defteri "Arka planda ffmpeg hiç bitmedi" (İngilizce Atölyesi tools/dogal-ses.py)."""
+    def bul(self, icerik, ad='tools/ses.py'):
+        return {y for k, y in kurallar({ad: icerik}) if k == 'ffmpeg-stdin'}
+
+    def test_nostdin_yoksa_yakalanir(self):
+        self.assertEqual(self.bul("import subprocess\nsubprocess.run(['ffmpeg', '-y', '-i', a, b], check=True)\n"), {'tools/ses.py:2'})
+
+    def test_kabukta_da_yakalanir(self):
+        self.assertTrue(self.bul('for f in *.wav; do\n  ffmpeg -y -i "$f" "${f%.wav}.ogg" &\ndone\n', 'tools/donustur.sh'))
+
+    def test_nostdin_ve_boru_girdisi_serbest(self):
+        self.assertEqual(self.bul("subprocess.run(['ffmpeg', '-nostdin', '-y', '-i', a, b])\n"
+                                  "p = subprocess.Popen(['ffmpeg', '-y', '-f', 'rawvideo', '-i', '-', c], stdin=PIPE)\n"
+                                  "subprocess.run(['ffmpeg', '-version'])\n"), set())
+
+
 class OznitelikKacis(unittest.TestCase):
     """Hata defteri "Araç kimliği HTML özniteliğine kaçışsız yazılıyordu" (Kıvılcım #18): oznitelik-kacis kuralı."""
     def bul(self, satir):

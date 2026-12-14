@@ -379,6 +379,34 @@ def tara(d, audit=False):
                 if os.path.exists(os.path.join(d, x)) and not kapali:
                     b('orta', 'assetsignore', f'Depo kökü yayımlanıyor ama .assetsignore "{x}" içermiyor')
 
+    # --- Excel'de Power Query yüklemesini betikle başlatma (hata defteri: "Power Query yüklemesi betikle (COM)
+    # başlatılınca Excel dakikalarca takıldı", Bütçe #23). Kurulum betiği yalnız yapıyı kurar; veriyi kullanıcı
+    # Excel'in Veri › Tümünü Yenile'siyle yükler. Yorum satırları sayılmaz.
+    for f in F:
+        if f.startswith(ATLA + ('araclar/guvenlik/',)) or not f.lower().endswith(('.ps1', '.vbs', '.bas', '.py')):
+            continue
+        for i, l in enumerate(oku(os.path.join(d, f)).splitlines(), 1):
+            if re.match(r"\s*(#|'|rem\b|//)", l, re.I):
+                continue
+            if re.search(r'\.Connections\.Add2\s*\(|\.RefreshAll\s*\(|\.(Connections|QueryTables|ListObjects)\b[^\n]*\.Refresh\b', l):
+                b('orta', 'excel-com-yukleme', 'Power Query/veri modeli yüklemesi betikle (COM) başlatılıyor; Excel beklemede takılır. '
+                  'Yapıyı kur, veriyi kullanıcı Veri › Tümünü Yenile ile yüklesin', f'{f}:{i}')
+
+    # --- ffmpeg standart girdiyi okur; arka planda ya da betikte -nostdin olmadan çağrılınca durur
+    # (hata defteri: "Arka planda ffmpeg hiç bitmedi"). Çağrı satırı ve sonraki 3 satırda -nostdin aranır.
+    for f in F:
+        if f.startswith(ATLA + ('araclar/guvenlik/',)) or not f.endswith(('.py', '.sh', '.mjs', '.js', '.ts', '.ps1', '.yml', '.yaml')):
+            continue
+        satirlar = oku(os.path.join(d, f)).splitlines()
+        for i, l in enumerate(satirlar):
+            if re.match(r'\s*(#|//)', l):
+                continue
+            if re.search(r"""(["'`]ffmpeg["'`]|(^|[\s;&|(])ffmpeg\s+-)""", l) and not re.search(r'''ffmpeg["'`]?,?\s*["'`]?-(version|encoders|codecs|filters)\b|which ffmpeg|command -v ffmpeg''', l):
+                pencere = '\n'.join(satirlar[i:i + 4])
+                # Girdi standart girdiden (boru) geliyorsa terminal okunmaz: '-i', '-' ya da pipe:0
+                if '-nostdin' not in pencere and not re.search(r"""-i['\"]?,?\s*['\"]?(-|pipe:0?)['\"\s,\]]""", pencere):
+                    b('orta', 'ffmpeg-stdin', 'ffmpeg -nostdin olmadan çağrılıyor; arka planda girdi beklerken takılır', f'{f}:{i + 1}')
+
     # --- JavaScript riskleri
     for f in F:
         if not f.endswith(('.js', '.mjs', '.ts', '.tsx', '.jsx')) or f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/')) or '.min.' in f:

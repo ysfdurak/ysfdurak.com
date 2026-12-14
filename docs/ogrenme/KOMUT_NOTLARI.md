@@ -28,16 +28,17 @@ Kurulum betikleri `curl -fsSL <adres> | bash` biçiminde doğrudan çalıştır�
 
 ## Sağlık adresleri (7 Aralık 2026)
 
-Sunucu güncellemesinden sonra "uygulama ayakta mı" kontrolü. Adresler koddan alındı (`server/app.js`, `src/data/projects.ts` → `health`); yeni proje eklenince bu tablo da güncellenir. Kullanıcıya komut verirken adres önce kodda aranır (hata defteri: "Kontrol komutunda yanlış adres verildi").
+Sunucu güncellemesinden sonra "uygulama ayakta mı" kontrolü. Adresler koddan alındı (`server/app.js`, `src/data/projects.ts` → `health`); yeni proje eklenince bu tablo da güncellenir. `tools/komut-notlari-kontrol.mjs` her PR'da denetler: adres yolu Kaynak sütunundaki dosyada geçmeli, `src/data/projects.ts`'te `health` alanı olan her proje tabloda olmalı ve yolu aynı olmalı. Kullanıcıya komut verirken adres önce kodda aranır (hata defteri: "Kontrol komutunda yanlış adres verildi").
 
-| Proje | Komut | Beklenen |
-|---|---|---|
-| Pusula | `curl -s https://pusula.ysfdurak.com/healthz` | `{"ok":true}` |
-| Emanet | `curl -s https://emanet.ysfdurak.com/healthz` | 200 |
-| Arıza Defteri | `curl -s https://ariza.ysfdurak.com/healthz` | 200 |
-| Nabız | `curl -s https://nabiz.ysfdurak.com/healthz` | 200 |
-| Termin Olasılığı | `curl -s https://termin.ysfdurak.com/healthz` | 200 |
-| Ölçüm servisi | `/saglik` (yalnız ölçüm servisinde; projelerde değil) | `{"ok":true}` |
+| Proje | Komut | Beklenen | Kaynak |
+|---|---|---|---|
+| Pusula | `curl -s https://pusula.ysfdurak.com/healthz` | `{"ok":true}` | `pusula-is-takip/server/app.js` |
+| Emanet | `curl -s https://emanet.ysfdurak.com/healthz` | 200 | `emanet/emanet/api.py` |
+| Arıza Defteri | `curl -s https://ariza.ysfdurak.com/healthz` | 200 | `ariza-defteri/server/app.js` |
+| Nabız | `curl -s https://nabiz.ysfdurak.com/healthz` | 200 | `nabiz/server/app.js` |
+| Termin Olasılığı | `curl -s https://termin.ysfdurak.com/healthz` | 200 | `termin-olasiligi/server/uygulama.ts` |
+| Destek Merkezi | `curl -s https://destek.ysfdurak.com/healthz` | 200 | `destek-merkezi/server/main.mjs` |
+| Ölçüm servisi | `curl -s https://olcum.ysfdurak.com/healthz` (eski `/saglik` da çalışır) | `{"ok":true}` | `ysfdurak.com/sunucu/olcum/src/uygulama.js` |
 
 **401 hata değildir:** MCP adresleri (`/mcp`) anahtarsız isteğe 401 ve `WWW-Authenticate` başlığı döner; Claude bağlanırken bu cevapla giriş akışını başlatır. Ana sayfa (`/`) 200 dönmeli.
 
