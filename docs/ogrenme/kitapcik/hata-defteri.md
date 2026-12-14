@@ -419,7 +419,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** PR'daki kırmızı Workers Builds kontrolü; derleme kaydı okunarak.
 **Düzeltme:** TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı.
 **Kural:** Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; "devralır" diye varsayılmaz. Kırmızı derleme kontrolü "derleme başarılı" yazsa da kaydın sonuna kadar okunur.
-**Koruma:** PR'daki Workers Builds kontrolü (derleme hatası için). Önizlemenin yanlış ayarı devralmasını yakalayan otomatik denetim yok.
+**Koruma:** PR'daki Workers Builds kontrolü (derleme hatası için) ve güvenlik taramasının `onizleme-ayar` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `OnizlemeAyari`): ayarı ya da bağlaması olan her ortamın (kök ve `env.*`) kendi `previews` bölümü olmalı, üretim değişkenlerinin hepsi orada yazılmalı, veritabanı ve kova üretimle paylaşılmamalı, ölçüm ve dış bildirim adresleri boş kalmalı. Kural ilk taramada Aday'ın kurum ortamında eksik önizleme bölümünü ve İvme önizlemesinde eksik bir değişkeni buldu (14.12.2026).
 **Anahtar:** önizleme ortamı, ayar devralma, derleme kaydını sonuna kadar oku
 
 ### Ölçüm iş kuralı reddini hata saydı

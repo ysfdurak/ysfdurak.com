@@ -52,6 +52,52 @@ class AssetsignoreBeyazListe(unittest.TestCase):
         self.assertTrue(self.bul(''))
 
 
+class OnizlemeAyari(unittest.TestCase):
+    """Hata defteri "Önizleme derlemesi üretim ayarını devraldı" (İvme #42): onizleme-ayar kuralı."""
+    DOGRU = """// yorum: "https://ornek" dizedeki // korunur
+{
+  "d1_databases": [{ "binding": "DB", "database_name": "x-db" }],
+  "vars": { "X_VITRIN": "1", "OLCUM_URL": "https://olcum.ysfdurak.com", },
+  "previews": {
+    "d1_databases": [{ "binding": "DB", "database_name": "x-onizleme-db" }],
+    "vars": { "X_VITRIN": "1", "OLCUM_URL": "" }
+  },
+  "env": { "kurum": {
+    "vars": { "X_VITRIN": "0" },
+    "d1_databases": [{ "binding": "DB", "database_name": "x-kurum-db" }],
+    "previews": { "vars": { "X_VITRIN": "0" }, "d1_databases": [{ "binding": "DB", "database_name": "x-kurum-onizleme-db" }] }
+  } }
+}"""
+
+    def sorun(self, metin):
+        return tara.onizleme_sorunlari(tara.jsonc_coz(metin))
+
+    def test_dogru_ayar_temiz(self):
+        self.assertEqual(self.sorun(self.DOGRU), [])
+
+    def test_kurum_ortaminda_previews_yoksa_yakalanir(self):
+        bozuk = self.DOGRU.replace('"previews": { "vars": { "X_VITRIN": "0" }, "d1_databases": [{ "binding": "DB", "database_name": "x-kurum-onizleme-db" }] }', '"triggers": {}')
+        self.assertTrue(any(s.startswith('env.kurum') and 'previews' in s for s in self.sorun(bozuk)))
+
+    def test_eksik_degisken_yakalanir(self):
+        bozuk = self.DOGRU.replace('"vars": { "X_VITRIN": "1", "OLCUM_URL": "" }', '"vars": { "OLCUM_URL": "" }')
+        self.assertTrue(any('X_VITRIN' in s for s in self.sorun(bozuk)))
+
+    def test_ayni_veritabani_yakalanir(self):
+        self.assertTrue(any('aynı' in s for s in self.sorun(self.DOGRU.replace('x-onizleme-db', 'x-db'))))
+
+    def test_onizlemede_olcum_adresi_yakalanir(self):
+        bozuk = self.DOGRU.replace('"OLCUM_URL": "" }', '"OLCUM_URL": "https://olcum.ysfdurak.com" }')
+        self.assertTrue(any('OLCUM_URL' in s for s in self.sorun(bozuk)))
+
+    def test_ayarsiz_statik_site_temiz(self):
+        self.assertEqual(self.sorun('{"assets": {"directory": "./"}, "previews": {}}'), [])
+
+    def test_tarama_kurali_baglantili(self):
+        r = kurallar({'wrangler.jsonc': '{"vars": {"A": "1"}, "assets": {"directory": "./dist"}}'})
+        self.assertIn(('onizleme-ayar', 'wrangler.jsonc'), r)
+
+
 class OznitelikKacis(unittest.TestCase):
     """Hata defteri "Araç kimliği HTML özniteliğine kaçışsız yazılıyordu" (Kıvılcım #18): oznitelik-kacis kuralı."""
     def bul(self, satir):
