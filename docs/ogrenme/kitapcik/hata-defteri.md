@@ -1028,6 +1028,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Claude'un çalışma ortamı
 
+### Kaynak dalının sürüm özetleri güncellenmeden PR açıldı
+**Nerede:** Kesit Power BI `kaynak` dalı · `release-manifest.json`, `tests/artifact.cjs` (14 Aralık 2026)
+**Ne oldu:** Yeni ders PR'ında (kesit-powerbi #46) değişen 16 kaynak dosyasının SHA-256 özetleri `release-manifest.json`'da eski kaldı; CI'daki "recovery" işi kırmızı döndü, birleştirme bekledi.
+**Kök neden:** `main` dalının özet denetimi (`tests/manifest.cjs`) yerelde çalıştırılmıştı ama `kaynak` dalının kendi denetimi (`tests/artifact.cjs`) çalıştırılmamıştı; `pr.sh` yalnız PWA kapılarını önden çalıştırıyordu.
+**Nasıl yakalandı:** Birleştirmeden önce PR kontrolleri okunurken.
+**Düzeltme:** Özetler güncellendi, CI yeşil, PR birleşti.
+**Kural:** Bir depoda sürüm özeti tutan dosya varsa, PR açmadan önce o deponun özet denetimi yerelde çalışır.
+**Koruma:** `araclar/claude/pr.sh` → `on_kontrol`: depoda `tests/artifact.cjs` ya da `tests/manifest.cjs` varsa çalıştırır, kırmızıysa dal gönderilmez.
+**Anahtar:** release-manifest, SHA-256, kapı yerelde, pr.sh, Kesit
+
 ### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
 **Nerede:** Claude'un çalışma alanı · tarayıcı paneli `read_page` (10 Aralık 2026)
 **Ne oldu:** İvme, Duruş ve Video İş Etüdü'nde kart biçimli düğmeler (`<button><b>Başlık</b><small>Açıklama</small></button>`) ağaçta adsız göründü. Bunu kullanıcı gözüyle inceleme testine "erişilebilir adı yok" diye girdi olarak verdim; yedi incelemenin yedisi bunu engelleyici bulgu saydı.
