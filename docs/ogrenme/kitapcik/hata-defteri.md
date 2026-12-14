@@ -503,6 +503,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/is-izleme.mjs` (`.github/workflows/is-izleme.yml`, her gün): tetikçinin başlattığı son iş 2 günden eskiyse "durdu" issue'su açar.
 **Anahtar:** elle kurulum adımı, workflow_dispatch, GitHub zamanlayıcı gecikmesi, izlemenin kör noktası
 
+### Satır bazlı depolamadan sonra da kurum kabı tıkandı: okuma yolları bütün veriyi geziyordu
+**Nerede:** İvme · `app/api/command/route.ts`, `app/api/state/route.ts`, `lib/store.ts` (14 Aralık 2026)
+**Ne oldu:** 2.0.0 satır depolamayla sürüm çakışması 2 192'den 0'a indi ama bin kişilik kurum testinde öneri, giriş ve liste p95 hâlâ 15–30 sn, bellek 4 GB'ı aştı.
+**Kök neden:** Kurum kabı tek iş parçacıklı workerd; her istekteki fazladan iş kuyruğa eklenir. Yeni öneri bütün önerileri (2 900 satır) okuyup çözümleyip kaydederken yeniden karşılaştırıyordu (~180 ms). Çalışanın listesi 5 öneri için hepsini çözümlüyordu. Her 30 sn'lik yoklama 1001 kişilik kullanıcı listesini (218 KB) okuyup gönderiyordu. Depolama satıra bölündü ama okuma yolları hâlâ "bütün alan" mantığındaydı.
+**Nasıl yakalandı:** İstek türü başına tek tek süre ölçümü (yük altında değil, boşta) ve iş hacmi (istek/sn) ölçümü.
+**Düzeltme:** Yeni öneri öneri okumaz; çalışana yalnız kimliğinin geçtiği satırlar okunur (kesin karar yine `canSee`); kullanıcı listesi tetikleyiciyle artan sürümle gider ve değişmediyse gönderilmez (ivme #59). k6: hata 3 034 → 82, öneri p95 30 → 0,66 sn, bellek tepesi 4,4 → 1,65 GB.
+**Kural:** Veri satıra bölününce her okuma yolu ayrı ayrı sorulur: "bu istek kaç satıra dokunuyor, kullanıcı sayısıyla mı büyüyor?". Bir isteğin süresi önce boşta ölçülür; yük testi yalnız toplamı gösterir.
+**Koruma:** `tests/satir-depolama.integration.cjs`: yeni öneri yazılırken çalışan SQL'ler kaydedilir, öneri verisini okuyan sorgu varsa test düşer; süzülmüş okumanın sonucu bütün öneriler üzerinde `canSee` ile aynı küme olmalı; kullanıcı listesi değişmeyince gönderilmez.
+**Anahtar:** İvme, workerd, tek iş parçacığı, okuma yolu, O(n), yeni öneri, canSee, kullanıcı listesi, uv, yük testi, kurum
+
+### Yük senaryosu bin kişiyi iki dakikada bir yeniden şifreyle soktu
+**Nerede:** İvme · `tools/yuk-testi/senaryo.js` (14 Aralık 2026)
+**Ne oldu:** Kurum kipindeki k6 senaryosu her turda oturumu silip şifreyle yeniden giriyordu. Bin kişi için saniyede ~8 PBKDF2 (100 000 tur) demekti; giriş süresi testin en büyük kalemiydi.
+**Kök neden:** Senaryo vitrin için yazılmıştı (her ziyaret yeni ziyaretçi, yeni alan). Kurum kipine geçerken bu varsayım taşındı; gerçekte çalışan vardiya başında bir kez girer, oturum 12 saat sürer.
+**Nasıl yakalandı:** Profilde giriş isteğinin sayısı ile oturum süresi karşılaştırılınca.
+**Düzeltme:** Kurum kipinde oturum turlar arasında korunur; her turda sayfa ve tam durum yine yüklenir (sekmeyi yeniden açma). Vitrin kipi değişmedi.
+**Kural:** Yük senaryosu her rol için "gerçekte günde kaç kez giriş, kaç kez sayfa açma, kaç yoklama" sorusuyla yazılır; kip değişince bu oranlar yeniden sorulur.
+**Koruma:** Otomatik değil: senaryonun gerçekçiliği kodla denetlenemiyor. Senaryo başındaki açıklama oranları yazar; `kullanici-gozuyle-inceleme` alan uzmanı bakışında yük senaryosu da okunur.
+**Anahtar:** k6, yük senaryosu, oturum, giriş, PBKDF2, kurum kipi, gerçekçilik
+
+### Bağımlı iki zaman ayrı ayrı alındı, CI aralıklı kırmızı
+**Nerede:** Aday Atölyesi · `web/modules/zihin/app.js` (14 Aralık 2026)
+**Ne oldu:** `check-zihin-assessment` bazen 2 400 001 ≠ 2 400 000 ile düştü; dependabot PR'ı (#53) sebepsiz kırmızı göründü.
+**Kök neden:** Sınavın başlangıcı ve bitişi iki ayrı `Date.now()` ile hesaplanıyordu; ikisi arasında milisaniye dönünce süre 1 ms uzuyordu.
+**Nasıl yakalandı:** Aynı commit'te bir koşu yeşil, öteki kırmızı.
+**Düzeltme:** Tek `now` alınıp üçü (başlangıç, bitiş, giriş) ondan hesaplandı (aday #59).
+**Kural:** Birbirinden hesaplanan zamanlar tek andan alınır. Aynı commit'te yeşil/kırmızı değişen test "tekrar çalıştır" ile geçiştirilmez, nedeni bulunur.
+**Koruma:** `tests/check-zihin-assessment.cjs` süreyi tam eşitlikle denetler; artık her koşuda aynı sonucu verir.
+**Anahtar:** Date.now, aralıklı test, flaky, zaman, Aday, dependabot
+
+### Miniflare 5 ve Vite eklentisi 2 yapılandırma biçimini değiştirdi
+**Nerede:** Aday Atölyesi · dependabot #55, #56 (14 Aralık 2026)
+**Ne oldu:** İki ana sürüm güncellemesi CI'ı kırdı: Miniflare 5 eski kısayol seçenekleri reddetti; `@cloudflare/vite-plugin` 2 `wrangler.jsonc`'yi okumayıp `cloudflare.config.ts` istedi.
+**Kök neden:** Cloudflare araçları yeni yapılandırma biçimine geçti (Aralık 2026). Ana sürüm güncellemesi kod değişikliği ister.
+**Nasıl yakalandı:** Dependabot PR'larının CI'ı.
+**Düzeltme:** Miniflare testi kurulu sürüme göre seçenek kurar (4 ve 5'te geçer, aday #59). Vite eklentisi 2 ayrı iş: canlı yayın yapılandırmasını değiştirir.
+**Kural:** Ana sürüm dependabot PR'ı kırmızıysa nedeni okunur; yapılandırma biçimi değişiyorsa aynı aracı kullanan diğer depolar da aynı gün listelenir.
+**Koruma:** Dependabot CI'ı (her ana sürüm PR'ında testler koşar); depolar arası tarama elle.
+**Anahtar:** Miniflare 5, vite-plugin 2, cloudflare.config.ts, cf migrate, dependabot, ana sürüm
+
 ## Belge ve içerik doğruluğu
 
 ### Belgelerde eskimiş sayılar
