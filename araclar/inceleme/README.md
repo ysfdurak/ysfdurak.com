@@ -41,3 +41,8 @@ Kıyas ve Sentetik Veri Atölyesi'nde beceri (örüntü + betik) ile iyi yazılm
 Daha önce tarananlar: ivme-oneri-kaizen, durus-ergonomi, video-zaman-etudu (tek incelemeci + doğrulayıcı; iki incelemeciyle yeniden tarama 22 Ara'da).
 
 Bir gün yetişmeyen proje ertesi günün başına geçer. İlerleme, ysfdurak.com deposundaki "Çok gözlü tarama: ilerleme" issue'sunda tutulur.
+
+## Zamanlanmış görev için notlar
+
+- Bir depoya push 403 verirse depo oturuma bağlı değildir: `add_repo` aracını (owner `ysfdurak`, access `push`) çağır, sonra var olan klondan yeniden push et.
+- PR'lar birleştirilmez; birleştirme kullanıcıdadır.
