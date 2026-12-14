@@ -23,6 +23,7 @@ Bulgu (çıkış kodu 1):
 Yeni yayından sonraki değişim bulgu değildir: fark görüntüsü "gözden geçir" diye özete girer.
 """
 import json
+import os
 import pathlib
 import sys
 
@@ -137,7 +138,8 @@ def main():
         durum = {}
     maske_yol = pathlib.Path(__file__).with_name('maske.json')
     maskeler = json.load(open(maske_yol, encoding='utf-8')) if maske_yol.exists() else {}
-    beklenen_yol = pathlib.Path(__file__).with_name('beklenen.json')
+    # Test kendi deneme listesini verir (GORSEL_BEKLENEN); gerçek liste site düzeldikçe boşalabilir.
+    beklenen_yol = pathlib.Path(os.environ.get('GORSEL_BEKLENEN') or pathlib.Path(__file__).with_name('beklenen.json'))
     beklenenler = json.load(open(beklenen_yol, encoding='utf-8')) if beklenen_yol.exists() else {}
     etiket_yol = pathlib.Path(__file__).with_name('etiket.json')
     istisna = {k: v for k, v in json.load(open(etiket_yol, encoding='utf-8')).items() if not k.startswith('_')} if etiket_yol.exists() else {}

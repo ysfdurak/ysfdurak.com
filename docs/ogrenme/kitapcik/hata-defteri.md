@@ -1153,7 +1153,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** `araclar/gorsel/gorsel.py` konsol denetimi; yerelde Playwright ile açılıştaki istekler izlendi. Ortak ajan "Failed to load resource" iletilerini elediği için göremedi.
 **Düzeltme:** Pusula'da açılış `GET /api/session`'a soruyor (oturumsuzda 200 ve `session:false`, oturumla alan listesi); Destek'te herkese açık `/api/startup` `oturum` alanını döner, `/api/state` yalnız oturum varken istenir, giriş ekranında yenileme yok. Korumalı uçlar ve `/mcp` yetkisiz isteğe 401 vermeye devam ediyor.
 **Kural:** Ziyaretçi için beklenen durum (oturum yok, boş liste) 2xx ve durum bilgisiyle söylenir; 401 yalnız korumalı kaynağa yetkisiz istekte döner. Arayüz korumalı ucu "deneyip" hataya bakarak karar vermez. Bir uyarıyı `beklenen.json`'a almadan önce gerçekten kaçınılmaz olup olmadığı sorulur.
-**Koruma:** Pusula `tests/e2e/pilot.mjs` (oturumsuz açılışta masaüstü ve 390 px'te konsol hatası ve 4xx/5xx yanıt yok) ve sunucu testleri; Destek `tests/yuk/test_senaryo.py` (ziyaretçi açılışı ve demodan çıkış sonrası konsol hatası ya da 4xx yok), `tests/demo.test.mjs`. İki sitenin `beklenen.json` satırı, düzeltmeler VPS'e çıkınca kaldırılır; kalırsa yeni bir 401 gerilemesini saklar.
+**Koruma:** Pusula `tests/e2e/pilot.mjs` (oturumsuz açılışta masaüstü ve 390 px'te konsol hatası ve 4xx/5xx yanıt yok) ve sunucu testleri; Destek `tests/yuk/test_senaryo.py` (ziyaretçi açılışı ve demodan çıkış sonrası konsol hatası ya da 4xx yok), `tests/demo.test.mjs`. İki sitenin `beklenen.json` satırı düzeltmeler VPS'e çıkınca (14 Aralık) kaldırıldı; görsel testin kendi testi artık gerçek listeye değil kendi deneme listesine (`GORSEL_BEKLENEN`) bakıyor, liste boşalınca da koruma çalışıyor.
 **Anahtar:** 401, Failed to load resource, oturumsuz açılış, HttpOnly, /api/session, /api/startup, beklenen.json, görsel fark testi
 
 ### Dil düğmesi eklenince üst çubuk telefonda taştı
@@ -1187,6 +1187,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** COM hresult, pywin32, onluk ve onaltılık, sahte istisna, Excel düzenleme kipi
 
 ## Claude'un çalışma ortamı
+
+### Kaynak dalının sürüm özetleri güncellenmeden PR açıldı
+**Nerede:** Kesit Power BI `kaynak` dalı · `release-manifest.json`, `tests/artifact.cjs` (14 Aralık 2026)
+**Ne oldu:** Yeni ders PR'ında (kesit-powerbi #46) değişen 16 kaynak dosyasının SHA-256 özetleri `release-manifest.json`'da eski kaldı; CI'daki "recovery" işi kırmızı döndü, birleştirme bekledi.
+**Kök neden:** `main` dalının özet denetimi (`tests/manifest.cjs`) yerelde çalıştırılmıştı ama `kaynak` dalının kendi denetimi (`tests/artifact.cjs`) çalıştırılmamıştı; `pr.sh` yalnız PWA kapılarını önden çalıştırıyordu.
+**Nasıl yakalandı:** Birleştirmeden önce PR kontrolleri okunurken.
+**Düzeltme:** Özetler güncellendi, CI yeşil, PR birleşti.
+**Kural:** Bir depoda sürüm özeti tutan dosya varsa, PR açmadan önce o deponun özet denetimi yerelde çalışır.
+**Koruma:** `araclar/claude/pr.sh` → `on_kontrol`: depoda `tests/artifact.cjs` ya da `tests/manifest.cjs` varsa çalıştırır, kırmızıysa dal gönderilmez.
+**Anahtar:** release-manifest, SHA-256, kapı yerelde, pr.sh, Kesit
 
 ### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
 **Nerede:** Claude'un çalışma alanı · tarayıcı paneli `read_page` (10 Aralık 2026)

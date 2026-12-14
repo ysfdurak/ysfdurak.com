@@ -3,6 +3,7 @@
 """
 import http.server
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -60,7 +61,7 @@ class Isleyici(http.server.BaseHTTPRequestHandler):
 def kos(d, izler, onceki, cikti):
     (d / 'izler.json').write_text(json.dumps(izler))
     r = subprocess.run([sys.executable, str(BURASI / 'gorsel.py'), str(d / 'siteler.json'), str(d / 'izler.json'), str(onceki), str(cikti)],
-                       capture_output=True, text=True, timeout=300)
+                       capture_output=True, text=True, timeout=300, env={**os.environ, 'GORSEL_BEKLENEN': str(d / 'beklenen.json'), 'GORSEL_ETIKET': str(d / 'etiket.json')})
     return r.returncode, json.loads((cikti / 'ozet.json').read_text())
 
 
@@ -69,14 +70,16 @@ def main():
     threading.Thread(target=sunucu.serve_forever, daemon=True).start()
     a = f'http://127.0.0.1:{sunucu.server_address[1]}'
     d = pathlib.Path(tempfile.mkdtemp())
+    # Gerçek beklenen.json'a bağlı kalmasın: deneme sitesi için kendi listesi.
+    (d / 'beklenen.json').write_text(json.dumps({'deneme401': ['the server responded with a status of 401']}))
     (d / 'siteler.json').write_text(json.dumps({'siteler': [['sabit', a + '/sabit', 'statik'], ['tasan', a + '/tasan', 'statik'],
                                                              ['hata', a + '/hata', 'statik'], ['degisen', a + '/degisen', 'statik'],
                                                              ['csp', a + '/csp', 'statik'],
-                                                             # beklenen.json'da "pusula" için 401 beklenir; aynı sayfa başka adla bulgu vermeli
-                                                             ['pusula', a + '/oturum', 'statik'], ['oturum', a + '/oturum', 'statik'],
+                                                             # deneme beklenen.json'da "deneme401" için 401 beklenir; aynı sayfa başka adla bulgu vermeli
+                                                             ['deneme401', a + '/oturum', 'statik'], ['oturum', a + '/oturum', 'statik'],
                                                              ['betik-etiket', a + '/betik-etiket', 'statik'], ['etiketsiz', a + '/etiketsiz', 'statik'],
                                                              ['kart', a + '/kart', 'statik'], ['adsiz', a + '/adsiz', 'statik']]}))
-    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1', 'csp': 'i1', 'pusula': 'i1', 'oturum': 'i1',
+    iz = {'sabit': 'i1', 'tasan': 'i1', 'hata': 'i1', 'degisen': 'i1', 'csp': 'i1', 'deneme401': 'i1', 'oturum': 'i1',
           'betik-etiket': 'i1', 'etiketsiz': 'i1', 'kart': 'i1', 'adsiz': 'i1'}
     sorun = []
 
@@ -88,7 +91,7 @@ def main():
     if 'sabit' in b1: sorun.append('sabit sayfa bulgu verdi')
     if 'tasan (masaustu): yatay taşma' in b1: sorun.append('masaüstünde taşma yanlış alarm')
     if 'csp' in b1: sorun.append("style-src 'self' kullanan site bulgu verdi (maske stili CSP'ye takıldı)")
-    if 'pusula' in b1: sorun.append('beklenen.json\'daki 401 iletisi bulgu sayıldı')
+    if 'deneme401' in b1: sorun.append('beklenen.json\'daki 401 iletisi bulgu sayıldı')
     if 'oturum (telefon): konsol hatası' not in b1 or '401' not in b1: sorun.append('beklenmeyen 401 konsol iletisi yakalanmadı')
     if 'betik-etiket' in b1: sorun.append('betiğin eklediği etiketler görülmedi (kaynak HTML okunmuş gibi)')
     if 'etiketsiz (masaustu): çalışan sayfada etiket yok: aciklama, paylasim' not in b1: sorun.append('eksik açıklama/paylaşım etiketi yakalanmadı')
