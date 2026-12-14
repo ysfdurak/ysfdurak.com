@@ -236,6 +236,156 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/ornek.test.js` (Nabız, `npm test`): 90 ardışık günün her birinde en az bir geciken açık etiket; aynı gün aynı örnek. Düzeltme olmadan boş günleri listeleyerek düşüyor.
 **Anahtar:** tarihe bağlı test, tohumlu demo verisi, ardışık günler, flaky değil kök neden
 
+### Okunamayan ya da ilgisiz dosya sessizce karşılaştırıldı, satırlar "Aynı" çıktı
+**Nerede:** Kıyas · `web/js/read.js` (readWorkbook), `web/js/core.js` (compare), arayüz (14 Aralık 2026)
+**Ne oldu:** Adı .xlsx'e çevrilmiş metin, PNG ya da boş çalışma kitabı hata vermeden "0 satır" okundu; öbür dosyanın her satırı "eklendi" göründü. Ortak sütunu olmayan iki dosyada satırlar sırayla eşlenip "2 Aynı" dendi; yeni sürümde ölçü sütunu kalkınca "İki sürüm aynı" yazdı.
+**Kök neden:** Okuyucu zip olmayan her şeyi CSV sayıyordu ve boş sonucu geçerli kabul ediyordu. Karşılaştırma "eşleşen sütun var mı, anahtar var mı" diye sormadan çalışıyordu; anahtar yokken bütün satırların anahtarı aynı ('') olduğundan sıra eşlemesine düşüyordu. "Aynı" yargısı yalnız satırlara bakıyor, kalkan sütunu görmüyordu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (iki bağımsız inceleyici + doğrulayıcı, kaos kullanıcısı ve alan uzmanı mercekleri).
+**Düzeltme:** `.xlsx/.xlsm` adlı zip olmayan dosya ve ikili içerik `notTable`, dolu hücresi olmayan dosya `empty` hatası; okunamayan dosya o tarafı boşaltır. Adı ya da ayarı tutan tek sütun yoksa `blocked: 'noCommon'`: sayı yerine "ortak sütun yok; karşılaştırılamaz" ve açık ayar paneli. Sütun farkı varsa "aynı" denmez, sütunlar adıyla yazılır (kiyas, duzeltme/cok-gozlu-tarama).
+**Kural:** Karşılaştırma aracı "fark yok" demeden önce karşılaştırmanın mümkün olduğunu (okunan veri, ortak sütun, anahtar) kanıtlar; kanıtlayamıyorsa sayı göstermez, nedenini söyler.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` (K01, K02, K05) ve `kiyas/tests/arayuz_test.py` (gerçek Chromium, CI "arayuz" işi).
+**Anahtar:** boş dosya, adı değişmiş dosya, ortak sütun yok, yanlış "aynı", Kıyas
+
+### Aynı "değişen satır" sayısı dört yerde dört kuralla hesaplandı
+**Nerede:** Kıyas · `diffTables` (çip, liste), `bridge` (özet cümlesi, köprü), `export.js` (Özet sayfası) (14 Aralık 2026)
+**Ne oldu:** Tolerans 5000 iken çip "8 Değişen", özet ve köprü "12 satırda değişiklik" diyordu; Excel Özet'te ikisi yan yana duruyordu ve tolerans hiç yazılmıyordu. 1e12 → 1e12+1 değişen satır köprüde sayılıp listede görünmüyordu. Yalnız adı değişen satır çipte sayılıp cümlede sayılmıyordu.
+**Kök neden:** Liste `tol + 1e-9 × büyüklük` ile, köprü ham `!==` ile karşılaştırıyordu; 1e-9 göreli pay 1e12'de 1000 ediyordu. "Değişen" sözcüğü çipte "herhangi bir sütun", cümlede "izlenen sütun" anlamındaydı.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (günlük kullanıcı ve karar verici mercekleri; iki inceleyici ayrı ayrı buldu).
+**Düzeltme:** Tek karşılaştırma fonksiyonu `numSame` (mutlak tolerans + yalnız kayan nokta gürültüsü kadar pay); köprü değişen satırı bununla sayar, tolerans içindeki tutar ayrı "Tolerans altı" adımıdır, köprü yine kapanır. Cümle sütunu adlandırır ("12 satırda Tutar değişti"). Excel Özet kullanılan toleransı, büyük/küçük harf ayarını, sayfayı ve sütun farkını yazar.
+**Kural:** Bir sayı birden çok yerde görünüyorsa tek fonksiyondan gelir; aynı sözcük farklı tanımla kullanılacaksa ölçtüğü şey adıyla yazılır. Kayan nokta karşılaştırmasında göreli pay yalnız gürültü kadar (≈1e-15) olur, iş kuralı toleransı mutlak ve görünürdür. Dışa aktarılan rapor, sonucu üreten ayarı da taşır.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` (K07, K08, K09, K11: köprü sayısı = listede ölçüsü değişen satır; Özet'te tolerans satırı); `kiyas/tests/arayuz_test.py` (tolerans 5000'de çip ve cümle).
+**Anahtar:** tek kaynak, tolerans, epsilon, kayan nokta, köprü, sayım tutarlılığı, Kıyas
+
+### Ara toplam satırı veri sayıldı, toplam iki kez arttı
+**Nerede:** Kıyas · `toTable` toplam satırı kuralı (14 Aralık 2026)
+**Ne oldu:** "Ara Toplam" satırı veri satırı olarak karşılaştırıldı: Tutar toplamı 350 yerine 650, değişiklik +60 yerine +120. Not "\"Toplam\" ile başlayan 2 satır" diyordu, oysa ayrılanlar "Genel Toplam"dı.
+**Kök neden:** Kural yalnız `^(genel )?toplam|^(grand )?total` arıyordu; "Ara/Alt Toplam", "Subtotal" ve Excel Alt Toplam komutunun yazdığı "<değer> Toplam" eksikti. Not metni kuralı anlatıyordu, ayrılan satırları değil.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (alan uzmanı merceği: ay sonu maliyet raporlarında ara toplam olağan).
+**Düzeltme:** `TOTAL_RE` ara/alt toplam, subtotal ve "… Toplam/Total" sonekini kapsar; `\b` ile "Toplama makinesi" gibi veri satırı ayrılmaz. Not ayrılan satırların etiketlerini yazar.
+**Kural:** Raporu okuyan araç toplam ve ara toplam satırlarını veri saymaz; bir satırı kıyas dışı bırakan her not, hangi satırları bıraktığını adıyla söyler (kuralı değil).
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K03 K04".
+**Anahtar:** ara toplam, alt toplam, subtotal, çift sayım, Kıyas
+
+### Bozuk ayar dosyası "Ayar uygulandı" deyip bütün eşleştirmeyi sildi
+**Nerede:** Kıyas · ayar yükleme (`app.js`), `core.missingNames` (14 Aralık 2026)
+**Ne oldu:** Dosyalarda olmayan sütun adlı `.kiyas.json` yüklenince "Ayar uygulandı" yazdı; bütün sütunlar "eşleşmesin" oldu, sonuç "69 Aynı" dedi ve anahtar onay kutuları kayboldu (yeniden seçilemedi).
+**Kök neden:** Ayar yalnız biçim olarak denetleniyordu (dizi, dize); adların bu dosyalarda olup olmadığına bakılmıyordu. Ayardan çıkmanın yolu yoktu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (kaos kullanıcısı merceği).
+**Düzeltme:** Yüklemeden önce `missingNames` ile eksik adlar bulunur; varsa ayar reddedilir, adlar yazılır, önceki ayar kalır. "Otomatik ayara dön" düğmesi eklendi.
+**Kural:** Dışarıdan gelen ayar uygulanmadan önce mevcut veriye karşı doğrulanır; uymuyorsa başarı mesajı yazılmaz, önceki durum korunur ve her zaman bir "varsayılana dön" yolu vardır. (Bkz. "Hatırlanan bozuk ayar uygulamayı açılmaz yaptı".)
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K15"; `kiyas/tests/arayuz_test.py` (kötü ayar reddedilir, eşleştirme korunur, sıfırlayınca anahtar kutuları geri gelir).
+**Anahtar:** ayar doğrulama, sessiz başarı, sıfırlama, Kıyas
+
+### Değersiz formül hücresi 0 okundu
+**Nerede:** Kıyas · `read.js` sheetRows (14 Aralık 2026)
+**Ne oldu:** Betikle ya da ERP ile yazılmış, Excel'de hiç açılmamış dosyada `<f>…</f><v></v>` hücreleri 0 okundu; eklenen satırın anahtarı ekranda ve Excel'de "0" göründü.
+**Kök neden:** Boş `<v>` için `Number('')` 0 döndürür; formülün hesaplanmış değeri olmadığı ayrıca ele alınmıyordu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (inceleyici openpyxl ile formüllü dosya üretti).
+**Düzeltme:** Formülü olup değeri olmayan hücre boş sayılır ve sayfa başına sayılır (`noValue`); arayüz ve MCP "Formülün değeri yok" notu verir.
+**Kural:** Dosya okuyucuda boş dize sayıya çevrilmez; "değer yok" ile "0" ayrı tutulur ve kullanıcıya söylenir.
+**Koruma:** `kiyas/tests/tarama-bulgulari.test.mjs` → "K64"; `kiyas/tests/arayuz_test.py` → "K64".
+**Anahtar:** formül, önbellek değeri, Number(''), xlsx okuyucu, Kıyas
+
+### Türkçe ondalık "3,5" tolerans alanında 35 oldu
+**Nerede:** Kıyas · ayar paneli tolerans alanı (14 Aralık 2026)
+**Ne oldu:** `type="number"` alana "3,5" yazınca değer 35 oldu; "-5" ve "abc" sessizce 0 yapıldı.
+**Kök neden:** Değer `Number(el.value)` ile okunuyordu; Türkçe ondalık virgül ve geçersiz girdi için mesaj yoktu.
+**Nasıl yakalandı:** Çok gözlü kullanıcı incelemesi (kaos kullanıcısı merceği).
+**Düzeltme:** Alan `type="text" inputmode="decimal"`; değer projenin `parseNumber`'ıyla arayüz diline göre okunur; negatif ya da sayı olmayan değer uyarı verir, önceki değer kalır.
+**Kural:** Sayı girişi uygulamanın kendi sayı okuyucusundan geçer (dosyadaki sayılarla aynı kural); geçersiz girdi sessizce varsayılana çevrilmez.
+**Koruma:** `kiyas/tests/arayuz_test.py` → "K21" (gerçek tarayıcıda "3,5" → 3,5; "-5" uyarı).
+**Anahtar:** Türkçe ondalık, input type number, sessiz düzeltme, Kıyas
+
+### Ayarlar değişti, ekrandaki ve inen veri eski ayarlarındı
+**Nerede:** Sentetik Veri Atölyesi · `web/js/app.js` (sonuç ve indirme, 14 Aralık 2026)
+**Ne oldu:** Senaryo Depo'ya ve Kirli sürüm Yok'a çevrilip yeniden üretilmeden "Zip olarak indir"e basılınca e-ticaret verisi ve `kirli/` klasörü indi; ekranda uyarı yoktu. Üretim hata verince (2019 tarihi, çok büyük boyut) önceki, ilgisiz sonuç ekranda ve indirilebilir kaldı.
+**Kök neden:** İndirme, Worker'daki son üretimi paketliyordu; formun o anki ayarlarıyla karşılaştıran bir durum yoktu. Hata yolunda Worker sonucu siliyor, ekran ise eski özeti göstermeye devam ediyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki inceleyici ayrı ayrı; ciddiyet 3).
+**Düzeltme:** Sonucu üreten tarifin imzası (sütun dili ve biçimler hariç) formla her değişiklikte karşılaştırılıyor; farklıysa sonuç "eski" diye işaretleniyor, "Yeniden üret" düğmesi çıkıyor, indirme kapanıyor. Üretim sürerken indirme kapalı; üretim hatasında eski sonuç ekrandan kalkıyor.
+**Kural:** Bir sonucu sonradan dışa aktaran her ekran, sonucun hangi girdilerle üretildiğini saklar ve dışa aktarmadan önce girdilerle karşılaştırır. Hata yolu, önceki başarılı sonucu "geçerli" bırakmaz. Hangi ayarın veriyi, hangisinin yalnız dışa aktarımı değiştirdiğini kodda ayır.
+**Koruma:** `sentetik-veri-atolyesi/tests/arayuz_test.py` (S01, S02: uyarı, indirme kilidi, inen zip'in içeriği), CI "Testler / arayuz" işi.
+**Anahtar:** eski sonuç, bayat veri, dışa aktarma, girdi imzası, hata yolu
+
+### Geçersiz ayar sessizce düzeltilip üretildi
+**Nerede:** Sentetik Veri Atölyesi · `web/js/uret.js` `tarifDuzelt`, `web/js/app.js`, tarif yükleme, `mcp/server.mjs` (14 Aralık 2026)
+**Ne oldu:** İade 999 → %30, -5 → %0; Özel boyut 5, 0, -100, boş → 10 sipariş; tohum -1 ve 1,5 → 1, boş → 0; boş Başlangıç → 2025-01-01; bütün hata türleri kaldırılınca 12 türün hepsi; hiç biçim seçilmeyince CSV+Excel+SQL; "uzay" senaryolu tarif → E-ticaret. Alan yazılan değeri göstermeye devam etti, ileti yoktu. Tohum 0 ile 1 aynı veriyi verdi. Özel 10.000.000 sekmeyi dakikalarca kilitleyip çökertti.
+**Kök neden:** Tek bir "düzelt" işlevi hem MCP'nin eksik alanını varsayılanla dolduruyor hem de kullanıcının yanlış girdisini sessizce kırpıyordu; ikisi ayrılmamıştı. Boyut sınırı yalnız üretimden sonra (satır sayısıyla) denetleniyordu. `Rng` 0 tohumunu 1'e çeviriyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (uç değer ve tarif yükleme denemeleri; ciddiyet 2).
+**Düzeltme:** `tarifSorunlari()`: verilmemiş alan varsayılan, verilmiş ama geçersiz alan sorun. Arayüz üretmeden önce sorar, alanı `aria-invalid` ile işaretler, nedeni ve aralığı yazar; geçersiz tarif yüklenmez; biçim/diyalekt seçilmeden indirme yapılmaz. Boyut üst sınırı satır sınırından türetilip üretimden önce denetleniyor (`anaSinir`). MCP aralık dışı ayarı hatayla döndürüyor. Tohum 0 kendi verisini veriyor.
+**Kural:** "Eksikse varsayılan" ile "yanlışsa düzelt" aynı işlev olmaz; yanlış girdi kullanıcıya söylenir. Ağır işten önce sınır denetlenir, sonra değil. Her girdi alanı için uç değer listesi dene: boş, 0, negatif, ondalık, çok büyük, metin.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` ("tarif doğrulaması", "tohum 0 ile 1"), `sentetik-veri-atolyesi/tests/arayuz_test.py` (S29-S35, S56, S57).
+**Anahtar:** sessiz düzeltme, girdi doğrulama, uç değer, tarif yükleme, tohum
+
+### Hata iletisi ve ayarların yarısı formun iç kaydırmasında saklı kaldı
+**Nerede:** Sentetik Veri Atölyesi · `web/app.css` `.ayar`, `web/index.html` (14 Aralık 2026)
+**Ne oldu:** 1366×900'de ayar formu yapışkan ve kendi içinde kayıyordu (scrollHeight 1245, clientHeight 874); Kirli sürüm, Tohum, Biçimler ve Sütun adları ilk görünümde yoktu, kaydırma işareti yoktu. "Başlangıç bitişten sonra olamaz" iletisi formun altında, 1122 px'te çıktı; kullanıcı düğmeye basınca hiçbir şey olmadı sandı.
+**Kök neden:** Formu yapışkan yapmak için iç kaydırma verilmişti; hata iletisi yapışkan eylem çubuğunun dışında, kaydırılan alanın en altındaydı.
+**Nasıl yakalandı:** Çok gözlü tarama (iki inceleyici; ciddiyet 2).
+**Düzeltme:** Form iç kaydırması kalktı (sayfa kayar); eylem çubuğu ekranın altına yapışıyor ve düğmeler, ilerleme, hata ve durum iletisi onun içinde. Hata gösterilince görünür alana getiriliyor.
+**Kural:** Bir eylemin sonucu (hata, onay) eylem düğmesinin hemen yanında ve görünür yerde çıkar. İç kaydırma kabı kullanılacaksa kaydırma işareti zorunlu; tercihen hiç kullanma. Testte "öğe görünür mü" yetmez, "ekranın içinde ve üstünde başka öğe yok mu" denetle.
+**Koruma:** `sentetik-veri-atolyesi/tests/arayuz_test.py` (S03, S04: iç kaydırma yok, düğme ve hata ekranın içinde).
+**Anahtar:** iç kaydırma, yapışkan form, görünmeyen hata, eylem çubuğu
+
+### İngilizce pakette cevap anahtarı ve sözlük Türkçe adlarla kaldı
+**Nerede:** Sentetik Veri Atölyesi · `web/js/disa.js` `anahtarCsv`, `web/js/paket.js` `sozlukMd`, `web/js/uret.js` kontrol adları (14 Aralık 2026)
+**Ne oldu:** Sütun adları İngilizce seçilince veri `product.csv` / `list_price` oldu, ama `error_key.csv` başlığı `satir_no,tablo,…` ve satırları `urun,liste_fiyati` kaldı; anahtar veriye bağlanamadı. Sözlükte "FK → kategori.kategori_id", tablo ve sütun açıklamaları, gerçekçilik kuralları, bütünlük kontrolü adları ("kategori: unique primary key") ve SQL açıklamaları ("-- department: 9 satır") Türkçe kaldı. İngilizce arayüzde sözlük sekmesi tamamen Türkçeydi.
+**Kök neden:** Dil seçimi yalnız sütun başlığı üretilen yerlerde uygulanmıştı; tablo/sütun adının metne gömüldüğü yerler (anahtar, FK metni, kontrol adı, açıklama) ham Türkçe adı kullanıyordu. Açıklamalar tek dilli dizeydi. Sözlük, arayüz dili yerine sütun diliyle bir kez üretiliyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki inceleyici; ciddiyet 3 ve 2).
+**Düzeltme:** Ad çevirici (`adCevir`) her çıktıda: anahtar CSV'si başlık, tablo, sütun ve not; sözlükte FK, "sonra" kuralı ve kontrol adları (`kontrolAdi`, şablonla). Tablo/sütun açıklamaları, gerçekçilik kuralları ve notlar `{tr, en}`; SQL açıklamaları katalogdan. Sözlük sekmesi anlatımı arayüz dilinde, adları sütun dilinde gösteriyor (dört birleşim Worker'da hazır).
+**Kural:** Bir ad seçilen dile çevriliyorsa, o adın geçtiği her çıktı yerini listele (başlık, ilişki metni, anahtar, kontrol adı, açıklama, yorum satırı) ve hepsini aynı çeviriciden geçir. "Anahtar veriye bağlanıyor mu" testini iki dilde de yap: anahtardaki her satırla veri dosyasındaki hücreyi bul.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (S05/S44: anahtar iki dilde CSV hücresine bağlanır; S06/S36: İngilizce sözlükte FK ve kontrol adları İngilizce, Türkçe harf yok; S38), `sentetik-veri-atolyesi/tests/i18n.test.mjs` (katalog eşitliği, koddaki her anahtar katalogda), `sentetik-veri-atolyesi/tests/arayuz_test.py` (İngilizce sözlük, anahtar, inen error_key.csv).
+**Anahtar:** i18n, çıktı yerleri, cevap anahtarı, veri sözlüğü, ad çevirisi
+
+### İngilizce SQL betiği ayrılmış sözcükle tablo kurdu
+**Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/eticaret.js`, `ik.js` İngilizce adlar, `web/js/disa.js` `sql` (14 Aralık 2026)
+**Ne oldu:** İngilizce sütun adlarıyla altı diyalektin hepsi `CREATE TABLE return (` ve `CREATE TABLE leave (` yazdı (tırnaksız); SQL Server ve MySQL'de RETURN, MySQL'de LEAVE ayrılmış, betik çalışmaz. Oracle'da `date` ve `level` sütunları da ayrılmış.
+**Kök neden:** İngilizce adlar okunurluğa göre seçilmiş, ayrılmış sözcük listesine karşı denetlenmemişti; test yalnız SQLite'ta (ayrılmış sözcüklere hoşgörülü) çalıştırıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (ciddiyet 3).
+**Düzeltme:** `return` → `return_request`, `leave` → `leave_request`, `date` → `issue_date`, `level` → `job_level`. Betikler gerçek PostgreSQL'de yüklendi.
+**Kural:** Birden çok SQL diyalekti üreten araçta her tablo ve sütun adı (her dilde) bütün diyalektlerin ayrılmış sözcük birleşimine karşı denetlenir. SQLite'ta çalışması diğer diyalektlerin kanıtı değildir.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (S39: SQL Server, MySQL 8, PostgreSQL, Oracle, BigQuery ayrılmış sözcük birleşimi; testte bağımsız liste).
+**Anahtar:** ayrılmış sözcük, SQL diyalekti, tablo adı, Oracle, MySQL
+
+### Kirli sürümde bulunacak bir hata olmayan "hatalar" ve sınırda anahtarsız kopyalar
+**Nerede:** Sentetik Veri Atölyesi · `web/js/kirlet.js` (14 Aralık 2026)
+**Ne oldu:** "Metin olarak sayı" kayıtlarının 33/159'unda kirli metin CSV'deki temiz yazımla aynıydı (1604,45 → 1604,45; 729,90 Türkçe CSV'de sıradan sayı). "Büyük-küçük harf" bazen Türkçe harfi de düşürdü (Özdemir → OZDEMIR). 0 indirim 0,01 yapılıp "aykırı" sayıldı. Gerçekten boş (NULL) kirli hücre anahtarda "NULL" yazıldı; "NULL" metni olan hücreden ayrılamadı. Ağır düzey büyük veride 200.000'de sessizce durdu; sınırdan sonra kopya satırlar veriye eklenip anahtara yazılmadı.
+**Kök neden:** Kirletme, değerin bellekteki hâline göre "farklı mı" diye bakıyordu, dosyada (CSV, iki dil) nasıl görüneceğine göre değil. Sınır denetimi hücre hataları için vardı, kopya satır ekleme yolunda yoktu.
+**Nasıl yakalandı:** Çok gözlü tarama (ciddiyet 3 ve 2).
+**Düzeltme:** Metin olarak sayı her zaman binlik ayırıcı, para birimi ya da boşlukla gruplama taşıyor (hiçbir dilde düz sayı değil); harf hatası yalnız harf büyüklüğünü değiştiriyor; 0 aykırı yapılmıyor; anahtarda NULL boş yazılıyor, not "Boş hücre (SQL ve JSON'da NULL)" ile '"NULL" yazılmış'ı ayırıyor; sınıra gelince kopya eklenmiyor, sınır ekranda ve sözlükte söyleniyor.
+**Kural:** Bir hatayı "eklendi" saymadan önce, kullanıcının göreceği dosyada (her dil ve biçimde) temiz değerden ayırt edilebildiğini denetle. Sınırı olan her ekleme yolunun hepsi aynı sınırı denetler; sınıra gelmek sessiz olmaz.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (S20/S21/S72: düz sayı kalıbı, harf korunumu, 0; S22: küçük sınırla anahtar uygulanınca temiz sürüme dönüş; S05/S44: boş NULL ve "NULL" metni).
+**Anahtar:** kirli veri, cevap anahtarı, ayırt edilebilirlik, NULL, sınır
+
+### Temiz İK verisinde çakışan izinler, izinde devamsızlık ve asgari ücretin altında ücret; kontroller "hepsi geçti" dedi
+**Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/ik.js` (14 Aralık 2026)
+**Ne oldu:** Aynı kişinin birebir aynı iki onaylı yıllık izni ve 217 çakışan onaylı izin vardı; 140 geç gelme/devamsızlık kaydı onaylı izin gününe düşüyordu. Dönem başında yarısı geçmiş hizmet yılının bütün izni dönemin ilk aylarına sıkışıp bir takvim yılında 36-37 güne çıkıyordu. 2026'da işe giren aktif çalışan 25.020 TL alıyordu (2023 bandından, zamsız). Doğrulama sekmesi bütün kontrollerin geçtiğini söylüyordu.
+**Kök neden:** İzin, devamsızlık ve ücret ayrı döngülerde üretiliyor, kişinin dolu günleri ortak tutulmuyordu; senaryo kontrolleri bu çakışmaları aramıyordu. Dönem içi işe alımın ücreti dönem başı bandından çekiliyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (indirilen CSV'lerle analiz; ciddiyet 3 ve 2).
+**Düzeltme:** Kişi başına dolu gün kümesi: izin çakışmıyor, onaylı izin gününe devamsızlık yazılmıyor; dönem başı ve sonunda kesilen hizmet yılının izni kalan süreyle orantılı; işe girenin başlangıç ücreti bandın o güne kadarki zamlarla güncellenmiş hâli. İki yeni kontrol ("Aynı kişinin izinleri çakışıyor", "Onaylı izin gününde geç gelme ya da devamsızlık"); hak kontrolü "hizmet yılı" adını aldı, sözlük takvim yılı farkını anlatıyor.
+**Kural:** Aynı kişi ya da kaynak üzerinde zaman aralığı üreten her tablo için "aynı kaynak aynı anda iki yerde olamaz" kontrolü yazılır; kontrol, bozulmuş veriyle bir kez denenip gerçekten yakaladığı görülür. Zamla büyüyen her değer, kaydın tarihine göre hesaplanır.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (S10/S11/S12: 12 tohumda çakışma, izinde devamsızlık, md. 53 hakkı testte bağımsız hesaplanır, kontrol bozuk veriyle denenir; S14: ücret alt sınırı bağımsız hesaplanır), `sentetik-veri-atolyesi/tests/core.test.mjs` (3 senaryo × 50 tohum, kontrol ihlali yok).
+**Anahtar:** çakışma, izin, devamsızlık, ücret bandı, zam, bütünlük kontrolü
+
+### Bir siparişin satırları saatler arayla, birkaç toplayıcıda ve iki depoda toplandı; iade edilen siparişin ödemesi onaylı kaldı
+**Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/depo.js`, `eticaret.js` (14 Aralık 2026)
+**Ne oldu:** Depo verisinde 14.050 siparişin 4.254'ü birden çok toplayıcıda, 1.763'ü iki depoda; en uzun sipariş 2.631 dakikaya yayılıyordu. E-ticarette tamamen iade edilen 161 siparişin ödemesi "Onaylandı" kaldı (iptallerinki "İade edildi" idi).
+**Kök neden:** Sipariş numarası bütün depo ve toplayıcılar için tek sayaçla, görev sırasından bağımsız artıyordu; boş zaman da satırların arasına rastgele dağıtılıyordu. İade sonucu sipariş durumuna yazılıyor, ödeme satırına yansıtılmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki inceleyici; ciddiyet 2).
+**Düzeltme:** Sipariş numarası toplayıcının görev dizisinde açılıyor; sipariş içi satırlar arası 5-40 sn yürüme, boş zaman yalnız siparişler arasına. Yeni kontrol: "Bir siparişin satırları birden çok toplayıcıda ya da depoda". Tam/kısmi iade ödemeyi "İade edildi"/"Kısmen iade edildi" yapıyor; yeni kontrol ödeme ve sipariş durumunu karşılaştırıyor.
+**Kural:** Bir iş nesnesinin (sipariş, iade) durumu değiştiğinde ona bağlı her tablonun durumu da aynı adımda güncellenir ve bunu bir kontrol denetler. Gruplanan kayıtların (siparişin satırları) zaman ve kaynak bütünlüğü üretici tarafından kurulur, sayaçla değil.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (S28/S17: sipariş tek toplayıcı ve depoda, en uzun sipariş 60 dk altı; S23: sipariş/ödeme durum çapraz tablosu).
+**Anahtar:** sipariş bütünlüğü, toplama, iade, ödeme durumu, çapraz kontrol
+
+### Cevap anahtarı süzgeci yalnız ekrana ilk gelen 500 kayıtta arıyordu; kirli hücrenin temiz değeri yalnız fareyle görünüyordu
+**Nerede:** Sentetik Veri Atölyesi · `web/js/worker.js`, `web/js/app.js` (14 Aralık 2026)
+**Ne oldu:** "Tarih sırası hatası 12" süzgecine basınca "İlk 0 kayıt gösteriliyor · toplam 12" yazdı, tablo boştu. Kirli önizlemede temiz değer yalnız `title` ile (fare üzerine gelince) görünüyordu; klavye, dokunma ve ekran okuyucu ulaşamıyordu. Doğrulamada hedef sapınca özet yine "hepsi geçti" diyordu ve tolerans yazmıyordu.
+**Kök neden:** Worker ana sayfaya anahtarın ilk 500 kaydını gönderiyor, süzgeç bunun içinde arıyordu. Bilgi yalnız `title` niteliğine konmuştu.
+**Nasıl yakalandı:** Çok gözlü tarama (ciddiyet 2).
+**Düzeltme:** Worker her tür için ilk 200 kaydı ayrıca gönderiyor. Kirli hücre bir düğme: tıklama, dokunma ve Tab ile tablonun altındaki satırda temiz değer yazıyor, ekran okuyucu metni düğmede. Doğrulama tablosunda tolerans sütunu, özette "N hedef toleransın dışında".
+**Kural:** Süzgeç, ekrana gönderilen örnekte değil, süzülen kümenin kendisinde çalışır (ya da her süzgeç değeri için ayrı örnek gelir). `title` ile verilen bilgi tek yol olamaz. Özet cümlesi ayrıntıdaki her "sapma" durumunu kapsar.
+**Koruma:** `sentetik-veri-atolyesi/tests/arayuz_test.py` (S08: süzgeç satır sayısı = min(200, toplam); S68: Tab ile temiz değer ve ekran okuyucu metni; S18: tolerans ve özet).
+**Anahtar:** süzgeç, örneklem, title, klavye erişimi, doğrulama özeti
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
