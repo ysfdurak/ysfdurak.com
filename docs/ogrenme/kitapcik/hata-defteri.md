@@ -1821,3 +1821,23 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir projeye İngilizce arayüz eklendiğinde sitedeki kart, ekran görüntüleri, videolar ve "yalnız Türkçe" notu aynı işte yenilenir. İngilizce görsel yoksa Türkçe dosya `-en` adıyla kopyalanmaz; görsel gizlenir ya da proje yalnız Türkçe işaretlenir. Bir veri alanı açıkça "arayüzde görünür" diye işaretlendiyse denetim o değerleri tahminle elemez.
 **Koruma:** `scripts/en-gorsel-kontrolu.mjs` (site kontrolü iş akışında): yalnız Türkçe olmayan her projede kart `-en` dosyası `-tr`'nin aynısıysa, ekran görüntüsünde `srcEn`/`trOnly` yoksa ya da tanıtım videosunun İngilizcesi yoksa PR durur. `araclar/i18n/test_i18n_kontrol.py` → `HariciAlan`: işaretli alandaki tireli değer ("E-ticaret") katalogda yoksa denetim kırmızı.
 **Anahtar:** İngilizce site, kart görseli, Türkçe ekran, Diyalog Atölyesi, Bütçe Sapması, ShiftFlow, turkishOnly, srcEn, trOnly, döngü videosu, E-ticaret, i18n_kontrol, harici_json_alanlar
+
+### Demo alanı açmak bütün alanları baştan yazıyordu (tekrar)
+**Nerede:** Pusula · `server/demo.js`, `server/store.js` (14 Aralık 2026, girişsiz demo işi)
+**Ne oldu:** Ziyaretçi demo alanı açılırken ve süresi dolan alanlar silinirken `persist(undefined, { all: true })` çağrılıyordu: her açılış bütün alanların bütün iş satırlarını silip yeniden yazıyordu. 200 kişilik tohum verisinde (6 000 iş) alan açma ortalama 94 ms sürüyordu; veri ve alan sayısı arttıkça büyüyordu. Google girişli demoda görünmüyordu, girişsiz demo her ziyaretçiye alan açacağı için iş başında fark edildi.
+**Kök neden:** Satır satır depolamaya geçişte (pusula #37) kayıt yolları alan bazlı yapıldı, demo modülündeki toplu yazım çağrısı gözden geçirilmedi. "Tek dosyalık depolama ölçekte çöktü" kaydıyla aynı kök neden: veri büyüdükçe maliyeti büyüyen işlem.
+**Nasıl yakalandı:** İş başında kod okuması (proje yaşam döngüsü, "önden bildir" adımı); ölçümle doğrulandı.
+**Düzeltme:** Açılışta yalnız yeni alan yazılır (`persist(id, { tasks })`); silmede yeni `store.dropSpaces(ids)` yalnız o alanların satır ve belgelerini siler. Alan açma ortalama 1,6 ms, p95 3,5 ms. Gece yük testi Pusula'yı canlıdaki gibi demo kipinde açıyor ve k6 senaryosunda girişsiz demo ziyaretçisi var (kişi/200 dakikada).
+**Kural:** Depolama düzeni değişince yalnız ana kayıt yolları değil, toplu yazım çağıran her yer (demo, temizlik, içe aktarma) aranır: `grep -n "all: true"`. Gece yük testi projeyi canlıdaki kipte (demo açık/kapalı) açar.
+**Koruma:** `tests/server/demo.test.js` → "demo alanı açmak yalnız o alanı yazar" (başka alanların satırları aynı rowid ile yerinde kalmalı); gece yük testi (`projeler.json` Pusula `DEMO_MODE=true`, Pusula deposunda `yuk-testi/senaryo.js` → `ziyaretci`, eşik `misafir_ac` p95 < 1,5 sn).
+**Anahtar:** Pusula, demo alanı, persist all, tam yazım, dropSpaces, girişsiz demo, veri büyüdükçe pahalanan işlem, yük testi kipi
+
+### Sayfanın kendi CSP etiketi form gönderimini sessizce engelledi
+**Nerede:** Pusula · `vite.config.js` (14 Aralık 2026, girişsiz demo düğmesi)
+**Ne oldu:** "Girişsiz demoyu aç" düğmesine basınca hiçbir şey olmadı: istek sunucuya hiç gitmedi. Sunucunun CSP başlığı `form-action 'self'` diyordu ama derlemenin sayfaya koyduğu `<meta>` CSP etiketi `form-action 'none'` idi; tarayıcı ikisini birlikte uygular, en katısı geçerli olur. Hata yalnız konsolda bir satırdı.
+**Kök neden:** Tek dosyalık derleme, internetsiz demolar için katı bir meta CSP ekliyordu; sunucu kipinde (pilot) de form gönderimini kapattı. Sunucu kipinde o güne kadar form yoktu (giriş bir bağlantıydı), bu yüzden görünmedi.
+**Nasıl yakalandı:** Yeni tarayıcı testi (`tests/e2e/misafir.mjs`) düğmeye basıp gezinme bekledi ve zaman aşımına düştü; istek günlüğünde POST yoktu, konsolda CSP iletisi vardı.
+**Düzeltme:** Pilot derlemesinde meta etiket `form-action 'self'`; tarayıcı içi demolarda `'none'` kalıyor.
+**Kural:** Sayfada hem `<meta>` CSP hem sunucu başlığı varsa ikisi de izin vermeli; yeni bir form, bağlantı ya da bağlantı hedefi eklenince ikisi birlikte okunur. Düğme testi yalnız tıklamayı değil sonucu (isteğin gittiğini, sayfanın değiştiğini) bekler.
+**Koruma:** `tests/e2e/misafir.mjs` (CI `static-check.yml`): masaüstü, 390 px ve İngilizcede düğmeye basıp misafir alanının açıldığını, şeridi, konsol hatası ve 4xx/5xx olmadığını denetler.
+**Anahtar:** CSP, meta etiketi, form-action, sessiz engel, Pusula, girişsiz demo, tarayıcı testi
