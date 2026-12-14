@@ -1,4 +1,4 @@
-# Kurum kurulum imajları herkese açık çekilebiliyor mu? (Aralık 2026)
+# Kurum kurulum imajları herkese açık çekilebiliyor mu? (Aralık 2026; indirme sayacına dokunmadan)
 # Kurumlar compose.yml ile ghcr.io/ysfdurak/<proje> imajını girişsiz çeker. GitHub, kullanıcı hesabındaki yeni kap
 # paketini gizli açabilir; o zaman kurumda "docker compose pull" yetki hatası verir. Bu iş girişsiz (anonim) çekmeyi
 # dener; gizli olanı issue olarak açar. Herkese açık yapmak yalnız GitHub arayüzünden: paket → Package settings →
@@ -30,9 +30,10 @@ jobs:
           for p in $(python3 -c "import sys;sys.path.insert(0,'araclar/kurulum');import sunucu_kit_uret as s;print(' '.join(s.PROJELER))") ivme-oneri-kaizen aday_atolyesi; do
             gh release view --repo ysfdurak/$p --json assets --jq '.assets[].name' 2>/dev/null | grep -q docker-imaji || { echo "$p: henüz yayın yok"; continue; }
             t=$(curl -s "https://ghcr.io/token?scope=repository:ysfdurak/$p:pull" | python3 -c "import json,sys;print(json.load(sys.stdin).get('token',''))")
+            # Etiket listesi: manifest GET'i GitHub'da paket indirmesi sayılır ve organik sayıyı bozar (hata defteri:
+            # "Kendi denetimimiz paket indirme sayacını şişirdi"). Gizli pakette anonim jeton etiketleri okuyamaz.
             k=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $t" \
-              -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
-              "https://ghcr.io/v2/ysfdurak/$p/manifests/latest")
+              "https://ghcr.io/v2/ysfdurak/$p/tags/list")
             echo "$p: $k"
             [ "$k" = 200 ] || gizli="$gizli $p"
           done

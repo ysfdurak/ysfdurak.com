@@ -497,6 +497,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu
+**Nerede:** ysfdurak.com · `.github/workflows/ghcr-gorunurluk.yml`, bütün ghcr paketleri (14 Aralık 2026)
+**Ne oldu:** Termin ve Pusula paketleri 6 günde 2'şer indirme gösteriyordu. Paket sayfasındaki günlük döküm ikisinin de 9 Aralık'ta olduğunu, o gün ghcr görünürlük denetiminin iki kez elle çalıştırıldığını gösterdi: indirmelerin tamamı bizdendi. Depo klonları da aynı sorunu taşıyor: her CI işi ve her Cloudflare Workers Builds derlemesi bir klon sayılıyor.
+**Kök neden:** Denetim "imaj herkese açık mı" sorusunu manifesti GET ile çekerek soruyordu; GitHub bunu indirme sayar. Sayaçların kimin ürettiği ayrılmadan okunuyordu.
+**Nasıl yakalandı:** Kullanıcı paket indirmelerinden organik kullanıcıyı ayırmak istedi; sayfadaki 30 günlük döküm iş akışı çalışmalarıyla karşılaştırıldı.
+**Düzeltme:** Denetim etiket listesine (`/v2/<paket>/tags/list`) geçti; indirme sayılmaz, gizli pakette yine yetki hatası verir. `araclar/istatistik/arsiv.py` her gün sayaçları arşivler ve bizim ürettiğimizi (CI işleri, Workers Builds, denetim çalışmaları, `kendi-indirmeler.json` kayıtları) çıkarıp organik sayıyı yazar.
+**Kural:** Kendi paketimizi, Release dosyamızı ya da imajımızı otomatik indiren hiçbir iş yazılmaz; gerekiyorsa `kendi-indirmeler.json`'a kural eklenir. Elle indirme yapılırsa (deneme, kurum provası) aynı dosyaya bir satır yazılır.
+**Koruma:** `araclar/istatistik/test_arsiv.py` → `SayaciSisirenOtomasyonYok`: iş akışları, şablonlar, sunucu betikleri ve araçlarda manifest GET'i, `docker pull ghcr.io/ysfdurak/…`, `gh release download` ve Release indirme adresi arar; her PR'da (site-kontrolu).
+**Anahtar:** organik kullanım, indirme sayacı, ghcr, klon, CI, ölçüm
+
 ### Kurum paketi lisans dosyası yoksa sessizce lisanssız çıkacaktı
 **Nerede:** Ortak kurulum kiti · `araclar/kurulum/statik_paket.py`, `.github/workflows/sunucu-kurulum-kiti.yml` (14 Aralık 2026)
 **Ne oldu:** Altı araç Apache-2.0'a geçerken lisans dosyasının adı `LICENSE.md`'den `LICENSE`'a değişti. Paketleyici yalnız `LICENSE.md`'yi arıyor, bulamazsa hiçbir şey demeden atlıyordu (`os.path.exists` / `|| true`); bir sonraki sürümün kurum paketi lisanssız ve NOTICE'sız çıkacaktı. Apache-2.0 dağıtılan kopyada NOTICE'ı şart koşar.

@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""GitHub istatistik arşivi ve organik kullanım tahmini (Aralık 2026).
+
+Neden: GitHub ziyaret ve klon sayılarını yalnız 14 gün, paket indirmelerinin günlük dökümünü 30 gün gösterir;
+sonrası kaybolur. Ayrıca sayaçların bir kısmını kendimiz şişiririz: CI her çalışmada depoyu klonlar, Cloudflare
+Workers Builds her push'ta klonlar, haftalık ghcr denetimi imaj manifestini çekerek paket indirmesi sayılır
+(14 Aralık 2026'ya kadar Termin ve Pusula'nın 2'şer indirmesinin ikisi de bizdendi). Bu araç her gün:
+
+  1. Hesabın açık depolarının ziyaret/klon (günlük), yönlendiren siteler, popüler sayfalar, yıldız, çatal,
+     Release dosyası indirmeleri ve ghcr paket indirmelerini (günlük, sayfadan) toplar,
+  2. aynı gün bizim ürettiğimiz trafiği sayar: Actions işleri, Workers Builds, ghcr denetim çalışmaları,
+     kendi-indirmeler.json'daki elle yazılmış kayıtlar,
+  3. arşive ekler (eski günler korunur, açık pencere günleri güncellenir) ve RAPOR.md'yi yazar:
+     toplam / bizden / organik.
+
+Çalıştırma (istatistik deposunun iş akışı, sablonlar/istatistik/arsiv.yml):
+  GH_TRAFIK=<ince ayarlı jeton> python3 arsiv.py --veri veri --kendi kendi-indirmeler.json --rapor RAPOR.md
+Jeton izinleri (salt okunur): Administration (trafik uçları bunu ister), Actions, Metadata; bütün açık depolar.
+Ağ yok, test: python3 -m unittest araclar/istatistik/test_arsiv.py
+"""
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+KULLANICI = "ysfdurak"
+API = "https://api.github.com"
+WEB = "https://github.com"
+SURUM = 1
+
+
+# ---------------------------------------------------------------- sayfa çözümleme (ağsız, testli)
+
+def paket_sayfasi_coz(metin):
+    """ghcr paket sayfası → {"toplam": int|None, "gunluk": {"YYYY-MM-DD": n}}.
+    Toplam `<h3 title="N">` içinde tam sayı olarak durur (ekranda 1.2k yazsa da başlıkta tam değer var).
+    Son 30 günün dökümü küçük çubuk grafikte `data-date` + `data-merge-count` olarak gelir."""
+    toplam = None
+    m = re.search(r"Total downloads\s*</span>\s*<h3[^>]*\btitle=\"([\d,\.]+)\"", metin)
+    if m:
+        toplam = int(re.sub(r"[^\d]", "", m.group(1)))
+    gunluk = {}
+    for etiket in re.findall(r"<rect\b[^>]*>", metin):
+        t = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', etiket)
+        s = re.search(r'data-merge-count="(\d+)"', etiket)
+        if t and s:
+            gunluk[t.group(1)] = int(s.group(1))
+    return {"toplam": toplam, "gunluk": gunluk}
+
+
+def paket_listesi_coz(metin, kullanici=KULLANICI):
+    """Profilin Packages sekmesi → kap paketi adları (sırası korunur, tekrar yok)."""
+    adlar = []
+    for ad in re.findall(rf"/users/{re.escape(kullanici)}/packages/container/package/([A-Za-z0-9_.-]+)", metin):
+        ad = html.unescape(ad)
+        if ad not in adlar:
+            adlar.append(ad)
+    return adlar
+
+
+# ---------------------------------------------------------------- ağ
+
+class Ag:
+    """GitHub REST ve web sayfaları. Hata ayıklamak kolay olsun diye yalnız urllib."""
+
+    def __init__(self, jeton, bekle=0.2):
+        self.jeton = jeton
+        self.bekle = bekle
+
+    def _iste(self, url, json_mu=True):
+        basliklar = {"User-Agent": "ysfdurak-istatistik"}
+        if json_mu:
+            basliklar.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+            if self.jeton:
+                basliklar["Authorization"] = f"Bearer {self.jeton}"
+        for deneme in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=basliklar), timeout=30) as y:
+                    govde = y.read().decode("utf-8")
+                    time.sleep(self.bekle)
+                    return (json.loads(govde) if json_mu else govde), y.headers.get("Link", "")
+            except urllib.error.HTTPError as e:
+                if e.code in (502, 503, 504) and deneme < 2:
+                    time.sleep(3 * (deneme + 1))
+                    continue
+                raise
+
+    def api(self, yol):
+        return self._iste(API + yol)[0]
+
+    def api_hepsi(self, yol, anahtar=None):
+        """Sayfalı uçları sonuna kadar okur (Link: rel="next")."""
+        url, sonuc = API + yol, []
+        while url:
+            veri, link = self._iste(url)
+            sonuc.extend(veri[anahtar] if anahtar else veri)
+            m = re.search(r'<([^>]+)>;\s*rel="next"', link or "")
+            url = m.group(1) if m else None
+        return sonuc
+
+    def sayfa(self, yol):
+        return self._iste(WEB + yol, json_mu=False)[0]
+
+
+# ---------------------------------------------------------------- toplama
+
+def gun(zaman):
+    return zaman[:10]
+
+
+def depo_topla(ag, depo, bugun, gunler):
+    """Tek depo: GitHub'ın verdiği her şey + o günlerde bizim ürettiğimiz klonlar."""
+    tam = f"{KULLANICI}/{depo['name']}"
+    k = {"yildiz": depo.get("stargazers_count", 0), "catal": depo.get("forks_count", 0),
+         "izleyen": depo.get("subscribers_count", depo.get("watchers_count", 0)),
+         "acik_konu": depo.get("open_issues_count", 0)}
+    hatalar = []
+
+    def dene(ad, f, varsayilan):
+        try:
+            return f()
+        except urllib.error.HTTPError as e:  # bir uç kapalıysa öbürleri yine toplanır, rapora yazılır
+            hatalar.append(f"{ad}: HTTP {e.code}")
+            return varsayilan
+
+    g = dene("ziyaret", lambda: ag.api(f"/repos/{tam}/traffic/views"), {"views": []})
+    c = dene("klon", lambda: ag.api(f"/repos/{tam}/traffic/clones"), {"clones": []})
+    k["ziyaret"] = {gun(x["timestamp"]): {"sayi": x["count"], "tekil": x["uniques"]} for x in g.get("views", [])}
+    k["klon"] = {gun(x["timestamp"]): {"sayi": x["count"], "tekil": x["uniques"]} for x in c.get("clones", [])}
+    k["yonlendiren"] = dene("yönlendiren", lambda: ag.api(f"/repos/{tam}/traffic/popular/referrers"), [])
+    k["sayfalar"] = [{"yol": x["path"], "sayi": x["count"], "tekil": x["uniques"]}
+                     for x in dene("sayfa", lambda: ag.api(f"/repos/{tam}/traffic/popular/paths"), [])]
+    k["release"] = {}
+    for r in dene("release", lambda: ag.api_hepsi(f"/repos/{tam}/releases?per_page=100"), []):
+        for a in r.get("assets", []):
+            k["release"][f"{r['tag_name']}/{a['name']}"] = a.get("download_count", 0)
+
+    # Bizim klonlarımız: Actions işleri (her iş en az bir checkout) + Workers Builds (her push'ta klonlar).
+    otomatik = {}
+    for t in gunler:
+        calismalar = dene("actions", lambda: ag.api_hepsi(f"/repos/{tam}/actions/runs?created={t}&per_page=100",
+                                                         "workflow_runs"), [])
+        isler, shalar = 0, set()
+        for r in calismalar:
+            isler += len(dene("işler", lambda: ag.api_hepsi(f"/repos/{tam}/actions/runs/{r['id']}/jobs?per_page=100",
+                                                         "jobs"), []))
+            shalar.add(r["head_sha"])
+        workers = 0
+        for sha in shalar:
+            kosular = dene("workers", lambda: ag.api(f"/repos/{tam}/commits/{sha}/check-runs?per_page=100"),
+                           {"check_runs": []})
+            workers += sum(1 for x in kosular.get("check_runs", [])
+                           if x.get("name", "").startswith("Workers Builds") and gun(x.get("started_at") or t) == t)
+        otomatik[t] = {"actions_is": isler, "workers": workers}
+    k["otomatik"] = otomatik
+    if hatalar:
+        k["hatalar"] = hatalar
+    return k
+
+
+def paketleri_topla(ag):
+    adlar, sayfa_no = [], 1
+    while sayfa_no <= 10:
+        yeni = [a for a in paket_listesi_coz(ag.sayfa(f"/{KULLANICI}?tab=packages&page={sayfa_no}")) if a not in adlar]
+        if not yeni:
+            break
+        adlar += yeni
+        sayfa_no += 1
+    return {ad: paket_sayfasi_coz(ag.sayfa(f"/users/{KULLANICI}/packages/container/package/{ad}")) for ad in adlar}
+
+
+def denetim_calismalari(ag, kurallar, gunler):
+    """kendi-indirmeler.json'daki "is_akisi" kuralları: o iş akışının her çalışması her pakete N indirme yazar."""
+    sonuc = {}
+    for kural in kurallar:
+        depo, akis = kural["is_akisi"].split(":")
+        for t in gunler:
+            if kural.get("bitis") and t > kural["bitis"]:
+                continue
+            n = len(ag.api_hepsi(f"/repos/{KULLANICI}/{depo}/actions/workflows/{akis}/runs?created={t}&per_page=100",
+                                 "workflow_runs"))
+            if n:
+                sonuc.setdefault(t, 0)
+                sonuc[t] += n * kural.get("calisma_basina", 1)
+    return sonuc
+
+
+def topla(ag, bugun, kendi):
+    gunler = [(dt.date.fromisoformat(bugun) - dt.timedelta(days=i)).isoformat() for i in range(2)]  # dün + bugün
+    depolar = [d for d in ag.api_hepsi(f"/users/{KULLANICI}/repos?type=owner&per_page=100")
+               if not d.get("private") and not d.get("fork") and not d.get("archived")]
+    return {
+        "surum": SURUM, "tarih": bugun,
+        "depolar": {d["name"]: depo_topla(ag, d, bugun, gunler) for d in sorted(depolar, key=lambda d: d["name"])},
+        "paketler": paketleri_topla(ag),
+        "paket_denetimi": denetim_calismalari(ag, kendi.get("kurallar", []), gunler),
+    }
+
+
+# ---------------------------------------------------------------- arşiv (saf)
+
+def birlestir(arsiv, anlik):
+    """Günlük değerler güne göre üzerine yazılır (GitHub bugünü gün içinde günceller); eski günler korunur.
+    Birikimli değerler (yıldız, Release, paket toplamı) o günün anlık görüntüsü olarak saklanır."""
+    a = arsiv or {"surum": SURUM, "depolar": {}, "paketler": {}, "paket_denetimi": {}, "anlik": {}}
+    t = anlik["tarih"]
+    for ad, k in anlik["depolar"].items():
+        d = a["depolar"].setdefault(ad, {"ziyaret": {}, "klon": {}, "otomatik": {}})
+        for alan in ("ziyaret", "klon", "otomatik"):
+            d.setdefault(alan, {}).update(k.get(alan, {}))
+        a["anlik"].setdefault(t, {})[ad] = {x: k.get(x) for x in
+                                           ("yildiz", "catal", "izleyen", "acik_konu", "release", "yonlendiren",
+                                            "sayfalar")}
+    for ad, p in anlik["paketler"].items():
+        d = a["paketler"].setdefault(ad, {"gunluk": {}, "toplam": {}})
+        d["gunluk"].update(p["gunluk"])
+        if p["toplam"] is not None:
+            d["toplam"][t] = p["toplam"]
+    a.setdefault("paket_denetimi", {}).update(anlik.get("paket_denetimi", {}))
+    return a
+
+
+def kendi_sayilari(kendi):
+    """Elle yazılmış kayıtlar → {("paket"|"release"|"klon", hedef, gün): adet}."""
+    s = {}
+    for k in kendi.get("kayitlar", []):
+        anahtar = (k["tur"], k["hedef"], k["tarih"])
+        s[anahtar] = s.get(anahtar, 0) + k["adet"]
+    return s
+
+
+def organik(arsiv, kendi):
+    """Depo ve paket başına toplam / bizden / organik. Organik hiçbir zaman sıfırın altına inmez."""
+    elle = kendi_sayilari(kendi)
+    denetim = arsiv.get("paket_denetimi", {})
+    paketler = {}
+    for ad, p in arsiv.get("paketler", {}).items():
+        gunler = {}
+        for t, n in sorted(p["gunluk"].items()):
+            biz = denetim.get(t, 0) + elle.get(("paket", ad, t), 0)
+            gunler[t] = {"toplam": n, "biz": min(n, biz), "organik": max(0, n - biz)}
+        paketler[ad] = gunler
+    depolar = {}
+    son_anlik = arsiv["anlik"][max(arsiv["anlik"])] if arsiv.get("anlik") else {}
+    for ad, d in arsiv.get("depolar", {}).items():
+        klon = {}
+        for t, x in sorted(d.get("klon", {}).items()):
+            o = d.get("otomatik", {}).get(t)
+            biz = (o["actions_is"] + o["workers"]) if o else None  # bilinmiyorsa organik de bilinmez
+            if biz is not None:
+                biz += elle.get(("klon", ad, t), 0)
+            klon[t] = {"toplam": x["sayi"], "tekil": x["tekil"], "biz": biz,
+                       "organik": None if biz is None else max(0, x["sayi"] - biz)}
+        rel = (son_anlik.get(ad) or {}).get("release") or {}
+        rel_toplam = sum(rel.values())
+        rel_biz = sum(n for (tur, hedef, _), n in elle.items() if tur == "release" and hedef.split("/")[0] == ad)
+        dis = [y for y in (son_anlik.get(ad) or {}).get("yonlendiren") or [] if not y["referrer"].startswith("github.com")]
+        depolar[ad] = {"klon": klon, "ziyaret": d.get("ziyaret", {}),
+                       "release": {"toplam": rel_toplam, "biz": min(rel_toplam, rel_biz),
+                                   "organik": max(0, rel_toplam - rel_biz)},
+                       "dis_yonlendiren": dis}
+    return {"paketler": paketler, "depolar": depolar}
+
+
+def rapor(arsiv, kendi, bugun, pencere=30):
+    o = organik(arsiv, kendi)
+    bas = (dt.date.fromisoformat(bugun) - dt.timedelta(days=pencere - 1)).isoformat()
+    toplam = lambda gunler, alan: sum((v[alan] or 0) for t, v in gunler.items() if t >= bas)
+    son = arsiv["anlik"].get(max(arsiv["anlik"])) if arsiv.get("anlik") else {}
+    satirlar = [f"# GitHub kullanım raporu ({bugun}, son {pencere} gün)", "",
+                "Organik = toplam − bizim ürettiğimiz (CI işleri, Workers Builds, ghcr denetimi, elle yazılan kayıtlar).",
+                "Ziyarette sahibi ayırmak mümkün değil; organik ziyaretin en güvenilir işareti GitHub dışından gelen "
+                "yönlendirmedir (son sütun).", "",
+                "## Paketler (ghcr, günlük döküm sayfadan)", "", "| Paket | Toplam | Bizden | Organik |", "|---|---:|---:|---:|"]
+    for ad, g in sorted(o["paketler"].items()):
+        satirlar.append(f"| {ad} | {toplam(g, 'toplam')} | {toplam(g, 'biz')} | **{toplam(g, 'organik')}** |")
+    satirlar += ["", "## Depolar", "",
+                 "| Depo | Yıldız | Tekil ziyaretçi (günlerin toplamı) | Klon | Klon bizden | Klon organik | Release organik | Dış yönlendiren (14 gün) |",
+                 "|---|---:|---:|---:|---:|---:|---:|---|"]
+    for ad, d in sorted(o["depolar"].items()):
+        z = {t: v for t, v in d["ziyaret"].items() if t >= bas}
+        k = {t: v for t, v in d["klon"].items() if t >= bas}
+        bilinmeyen = any(v["organik"] is None for v in k.values())
+        dis = ", ".join(f"{y['referrer']} {y['count']}" for y in d["dis_yonlendiren"][:4]) or "–"
+        yildiz = (son.get(ad) or {}).get("yildiz", "–")
+        satirlar.append(f"| {ad} | {yildiz} | {sum(v['tekil'] for v in z.values())} | {toplam(k, 'toplam')} | "
+                        f"{toplam(k, 'biz')} | **{toplam(k, 'organik')}{'+?' if bilinmeyen else ''}** | "
+                        f"**{d['release']['organik']}** / {d['release']['toplam']} | {dis} |")
+    satirlar += ["", "`+?`: bazı günlerin CI sayısı arşiv başlamadan önceye ait, o günler organiğe katılmadı.",
+                 "Klon organiği bir üst sınırdır: Dependabot, Glama gibi dizinler ve Claude oturumlarının klonları "
+                 "ayrılamaz.", ""]
+    return "\n".join(satirlar)
+
+
+# ---------------------------------------------------------------- giriş
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--veri", required=True, help="arşiv klasörü (arsiv.json ve anlik/ burada)")
+    p.add_argument("--kendi", required=True, help="kendi-indirmeler.json")
+    p.add_argument("--rapor", required=True)
+    p.add_argument("--bugun", default=dt.datetime.now(dt.timezone.utc).date().isoformat())
+    a = p.parse_args(argv)
+    jeton = os.environ.get("GH_TRAFIK")
+    if not jeton:
+        print("GH_TRAFIK yok: trafik uçları yönetici okuma izni olan jeton ister.", file=sys.stderr)
+        return 2
+    with open(a.kendi, encoding="utf-8") as f:
+        kendi = json.load(f)
+    anlik = topla(Ag(jeton), a.bugun, kendi)
+    os.makedirs(os.path.join(a.veri, "anlik"), exist_ok=True)
+    with open(os.path.join(a.veri, "anlik", f"{a.bugun}.json"), "w", encoding="utf-8") as f:
+        json.dump(anlik, f, ensure_ascii=False, indent=1, sort_keys=True)
+    yol = os.path.join(a.veri, "arsiv.json")
+    arsiv = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else None
+    arsiv = birlestir(arsiv, anlik)
+    with open(yol, "w", encoding="utf-8") as f:
+        json.dump(arsiv, f, ensure_ascii=False, indent=1, sort_keys=True)
+    with open(a.rapor, "w", encoding="utf-8") as f:
+        f.write(rapor(arsiv, kendi, a.bugun))
+    hatali = {ad: k["hatalar"] for ad, k in anlik["depolar"].items() if k.get("hatalar")}
+    if hatali:
+        print("Toplanamayan uçlar (jeton izni?):", json.dumps(hatali, ensure_ascii=False), file=sys.stderr)
+        return 1 if len(hatali) == len(anlik["depolar"]) else 0
+    print(f"{len(anlik['depolar'])} depo, {len(anlik['paketler'])} paket arşivlendi.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
