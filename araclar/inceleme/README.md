@@ -25,17 +25,17 @@ Kıyas ve Sentetik Veri Atölyesi'nde beceri (örüntü + betik) ile iyi yazılm
 5. Kör puan: aynı kök neden tek hata; ciddiyet 3/2/1.
 6. **Ciddi hatalar (3 ve 2) aynı gün düzeltilir** (PR, testle). Görünüm hataları (1) toplu PR'da toplanır. Ürün kararı gerektirenler kullanıcıya sorulur. Düzeltilen her hata `docs/ogrenme/kitapcik/hata-defteri.md`'ye yazılır; yeni bir örüntü çıkarsa `references/patterns.md`'ye eklenir.
 
-## Takvim (her gün en az 3 büyük ya da 5'e kadar küçük proje; etkisi büyük olan önce)
+## Takvim (her gün en az 3 büyük ya da 5'e kadar küçük proje; etkisi büyük olan önce; kullanıcının öne aldıkları 14 Ara: ShiftFlow, Bütçe Sapması, Ölçü Eleği, Sırdaş, Pusula, Destek Merkezi)
 
 | Gün | Projeler |
 |---|---|
 | 14 Ara | kiyas, sentetik-veri-atolyesi (tarandı; ciddi hataların düzeltmesi) |
-| 15 Ara | ysfdurak.com (site), pusula-is-takip, emanet |
-| 16 Ara | warehouse-decision-lab, nabiz (+nabiz-analiz API'si), destek-merkezi |
-| 17 Ara | ariza-defteri, zimmet, kalkan |
-| 18 Ara | diyalog-atolyesi, termin-olasiligi, aday_atolyesi, ShiftFlow |
-| 19 Ara | butce-sapmasi-rapor-otomasyonu, sorgu-haritasi, tesvik-laboratuvari, measure-sieve |
-| 20 Ara | sirdas, kesit-sql, kesit-python, kesit-powerbi, ysfdurak.github.io |
+| 15 Ara | pusula-is-takip, destek-merkezi, ShiftFlow |
+| 16 Ara | butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (site) |
+| 17 Ara | emanet, warehouse-decision-lab, nabiz (+nabiz-analiz API'si) |
+| 18 Ara | ariza-defteri, zimmet, kalkan |
+| 19 Ara | diyalog-atolyesi, termin-olasiligi, aday_atolyesi, sorgu-haritasi |
+| 20 Ara | tesvik-laboratuvari, kesit-sql, kesit-python, kesit-powerbi, ysfdurak.github.io |
 | 21 Ara | kesit-istatistik, kesit-excel, ingilizce-ogrenme-atolyesi, kivilcim-zihin-oyunlari, unite-atolyesi |
 
 Daha önce tarananlar: ivme-oneri-kaizen, durus-ergonomi, video-zaman-etudu (tek incelemeci + doğrulayıcı; iki incelemeciyle yeniden tarama 22 Ara'da).
