@@ -1561,3 +1561,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir projeye özgü olabilecek metin ortak arayüz metnine yazılmaz; ikinci proje aynı bileşeni kullanmaya başlayınca bileşendeki her metin "bu ikisi için de doğru mu" diye okunur. MCP denetiminde yalnız adres değil, kutunun bütün metni okunur.
 **Koruma:** `src/data/projects.ts` sonundaki denetim: bir projenin MCP kutusu metninde başka bir projenin adı geçerse derleme durur.
 **Anahtar:** MCP kutusu, Claude'a bağla, ui.ts, ortak metin, Pusula, Termin, yanlış proje
+
+### Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu
+**Nerede:** ysfdurak.com · `src/components/HomePage.astro`, `src/data/kumeler.ts` (14 Aralık 2026)
+**Ne oldu:** Ana sayfa "19 canlı proje" diyordu, Rota'da Canlı 18'di. Pilottaki Emanet'in proje sayfası olduğu için ana sayfada canlı, Rota'da pilot sayılıyordu; aynı proje "Rota'da yolda" sayısında da vardı (iki kez sayım).
+**Kök neden:** Ana sayfa ve küme sayıları "proje sayfası olan her şey canlıdır" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı.
+**Nasıl yakalandı:** Kullanıcı ana sayfa ile Rota'yı karşılaştırınca.
+**Düzeltme:** `rota.ts` → `CANLI_PROJELER`: Rota kaydı "canli" olan proje sayfaları. Ana sayfa ve küme kartları bunu kullanır; pilottaki proje yalnız "yolda" sayılır (18 canlı + 18 yolda = Rota'daki 36 kayıt).
+**Kural:** Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; "sayfası var" ile "canlı" aynı şey sayılmaz.
+**Koruma:** `src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.
+**Anahtar:** canlı sayısı, ana sayfa, Rota, pilot, Emanet, iki kez sayım, PROJECTS.length

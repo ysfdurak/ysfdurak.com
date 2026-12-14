@@ -1,7 +1,7 @@
 // Dört çözüm kümesi: numara, renk ve kısa açıklama. Ad ve adres parçası projects.ts → CATEGORIES'tedir.
 // Sayılar (kaç canlı, kaç Rota kaydı) her derlemede verilerden hesaplanır; elle yazılmaz.
 import { CATEGORIES, PROJECTS, type Category, type Lang } from './projects';
-import { YAYINDAKILER, kumeOf } from './rota';
+import { CANLI_PROJELER, YAYINDAKILER, kumeOf } from './rota';
 
 export interface Kume {
   id: Category;
@@ -47,6 +47,6 @@ export const kumeSlug = (id: Category, lang: Lang) => (lang === 'tr' ? CATEGORIE
 export const kumeBul = (id: Category) => KUMELER.find((k) => k.id === id)!;
 
 /** Kümedeki canlı (sitede sayfası olan) proje sayısı. */
-export const canliSayisi = (id: Category) => PROJECTS.filter((p) => p.category === id).length;
+export const canliSayisi = (id: Category) => CANLI_PROJELER.filter((p) => p.category === id).length;
 /** Kümede Rota'da görünen ama henüz canlı olmayan kayıt sayısı (pilot, geliştiriliyor, beklemede, fikir). */
 export const rotaSayisi = (id: Category) => YAYINDAKILER.filter((k) => k.durum !== 'canli' && kumeOf(k) === id).length;

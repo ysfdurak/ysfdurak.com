@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 import KanitKartlari from './KanitKartlari.astro';
 import { PROJECTS, featured, projectName, tryHref, type Lang } from '../data/projects';
 import { KUMELER, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
-import { YAYINDAKILER } from '../data/rota';
+import { CANLI_PROJELER, YAYINDAKILER } from '../data/rota';
 import { REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
@@ -17,7 +17,7 @@ const tr = lang === 'tr';
 const t = useT(lang);
 const other: Lang = tr ? 'en' : 'tr';
 const projectsHref = NAV[lang].projects;
-const total = PROJECTS.length;
+const total = CANLI_PROJELER.length; // Rota'daki Canlı sayısıyla aynı (pilottaki proje sayfası yolda sayılır)
 const rehberler = tr ? rehberYazilari() : [];
 // Sayılar dürüst: canlı projeler ayrı, Rota'da yolda olanlar (pilot, geliştirme, bekleyen, fikir) ayrı. Her biri bir sayfaya gider.
 const yolda = YAYINDAKILER.filter((k) => k.durum !== 'canli').length;
