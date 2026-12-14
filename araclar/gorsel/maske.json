@@ -1,3 +1,19 @@
 {
-  "_aciklama": "Görsel fark testinde site başına gizlenecek CSS seçicileri (her gün değişen tarih, rastgele örnek gibi). Örnek: \"ysfdurak.com\": [\".son-guncelleme\"]"
+  "_aciklama": "Görsel fark testinde site başına gizlenecek CSS seçicileri (her gün değişen tarih, rastgele örnek gibi). Örnek: \"ysfdurak.com\": [\".son-guncelleme\"]",
+  "kivilcim": [
+    ".weekly",
+    ".dailyCard",
+    ".cardGrid"
+  ],
+  "ariza": [
+    ".kpi strong",
+    ".kpi-not",
+    "ol.akis",
+    "ul.bulgular",
+    "ul.kimler"
+  ],
+  "_neden": {
+    "kivilcim": "Ana sayfa her gün başka oyunları öne çıkarır (dailyIds, hafta şeridi, kart sırası): yayın aynıyken ilk ekran %2-7 değişiyordu (13 Aralık 2026).",
+    "ariza": "Canlı demo sentetik kayıt üretir: KPI sayıları, canlı akış ve \"Dikkat çekenler\" saatler içinde değişir (%7-13, 13 Aralık 2026). İskelet ve başlıklar ölçülmeye devam eder."
+  }
 }

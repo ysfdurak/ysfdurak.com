@@ -10,6 +10,7 @@ Kullanım: python3 gorsel.py siteler.json izler.json onceki/ sonuc/
   onceki/      : bir önceki çekimler ve durum.json (iş akışında önbellekten gelir; yoksa ilk çekim)
   sonuc/       : yeni çekimler (bir sonraki koşunun "önceki"si), fark görüntüleri, ozet.md, ozet.json
   maske.json   : (bu klasörde) site başına gizlenecek CSS seçicileri: tarih, rastgele örnek gibi her gün değişen alanlar
+  beklenen.json: (bu klasörde) site başına beklenen konsol iletileri (ör. misafirin oturum sorgusuna 401); sayfa hatası hariç
 Bulgu (çıkış kodu 1):
   - 390 px'te yatay taşma (sayfa ekrandan geniş) ya da konsol/sayfa hatası ya da 400+ yanıt;
   - yayın izi değişmediği hâlde ilk ekran %FARK_ESIK'ten fazla değişti ve bu üst üste iki koşuda sürdü.
@@ -52,7 +53,7 @@ def fark_yuzde(a_yol, b_yol, fark_yol):
     return round(yuzde, 2)
 
 
-def cek(tarayici, ad, adres, maske, cikti):
+def cek(tarayici, ad, adres, maske, cikti, beklenen=()):
     sonuc = {}
     for gorunum, (w, h) in GENISLIK.items():
         c = tarayici.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=gorunum == 'telefon',
@@ -63,7 +64,8 @@ def cek(tarayici, ad, adres, maske, cikti):
         s = c.new_page()
         hatalar = []
         s.on('pageerror', lambda e: hatalar.append(str(e).splitlines()[0][:200]))
-        s.on('console', lambda m: m.type == 'error' and hatalar.append(m.text.splitlines()[0][:200]))
+        # Beklenen konsol iletisi (beklenen.json) bulgu değildir; sayfa hatası (pageerror) her zaman bulgudur.
+        s.on('console', lambda m: m.type == 'error' and not any(b in m.text for b in beklenen) and hatalar.append(m.text.splitlines()[0][:200]))
         kayit = {'hatalar': hatalar}
         try:
             y = s.goto(adres, wait_until='load', timeout=45000)
@@ -98,11 +100,13 @@ def main():
         durum = {}
     maske_yol = pathlib.Path(__file__).with_name('maske.json')
     maskeler = json.load(open(maske_yol, encoding='utf-8')) if maske_yol.exists() else {}
+    beklenen_yol = pathlib.Path(__file__).with_name('beklenen.json')
+    beklenenler = json.load(open(beklenen_yol, encoding='utf-8')) if beklenen_yol.exists() else {}
     yeni_durum, bulgular, gozden, satirlar = {}, [], [], []
     with sync_playwright() as p:
         t = p.chromium.launch()
         for ad, adres, *_ in siteler:
-            r = cek(t, ad, adres, maskeler.get(ad, []), cikti)
+            r = cek(t, ad, adres, maskeler.get(ad, []), cikti, tuple(beklenenler.get(ad, [])))
             iz, eski = izler.get(ad), durum.get(ad, {})
             ayni_yayin = iz is not None and iz == eski.get('iz')
             yd = {'iz': iz}
