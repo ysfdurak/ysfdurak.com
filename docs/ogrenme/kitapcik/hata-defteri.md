@@ -386,6 +386,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sentetik-veri-atolyesi/tests/arayuz_test.py` (S08: süzgeç satır sayısı = min(200, toplam); S68: Tab ile temiz değer ve ekran okuyucu metni; S18: tolerans ve özet).
 **Anahtar:** süzgeç, örneklem, title, klavye erişimi, doğrulama özeti
 
+### Kısa dönemde bütün kadro "yeni başlayan" sayıldı, Ocak zammı iki kez uygulandı
+**Nerede:** Sentetik Veri Atölyesi · depo kadro üretimi ve İK ücret zaman çizelgesi (14 Aralık 2026)
+**Ne oldu:** Depo dönemi boyuta bağlanınca (Küçük 1 ay) dönem başındaki toplayıcıların hepsi öğrenme eğrisinde göründü: hız %20 düşük, hata oranı 2,5 kat çıktı. İK'da dönem yıl ortasında başlayınca Ocak zammı iki kez işlendi.
+**Kök neden:** Kıdem, kişinin işe giriş tarihinden değil dönem başlangıcından sayılıyordu; zam takvimi dönem başını bir "Ocak" gibi ele alıyordu. Uzun varsayılan dönemde (22 ay) etki seyreldiği için görünmüyordu.
+**Nasıl yakalandı:** Kullanıcı kararıyla (dönemi boyuta bağla) yapılan değişikliğin doğrulamasında, kısa dönemle üretilen verinin ölçüleri hedefle karşılaştırılırken.
+**Düzeltme:** Dönem başında çalışan kadroya dönemden önceki bir işe giriş tarihi verildi, kıdem bu tarihten sayılıyor; zam yalnız gerçek Ocak aylarında uygulanıyor (sentetik-veri-atolyesi#8).
+**Kural:** Zamana bağlı bir kural (kıdem, zam, izin hakkı) dönem sınırına değil gerçek takvim olayına bağlanır; varsayılan dönem değiştiğinde en kısa ve yıl ortasından başlayan dönemle ölçüler yeniden denetlenir.
+**Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (kısa dönemde hız ve hata oranı hedef aralığında; yıl ortası başlangıçta zam sayısı).
+**Anahtar:** kıdem, öğrenme eğrisi, zam takvimi, dönem sınırı, Sentetik Veri Atölyesi
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
