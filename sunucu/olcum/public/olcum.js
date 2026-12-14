@@ -43,10 +43,10 @@
     return /^en/i.test(d) ? 'en' : 'tr';
   };
   var METIN = {
-    tr: { dugme: 'Geri bildirim', baslik: 'Uygulama hakkında ne düşünüyorsunuz?', puan: 'Puanınız', ipucu: 'Neyi beğendiniz, neyi eksik ya da kafa karıştırıcı buldunuz?',
+    tr: { dugme: 'Geri bildirim ver', baslik: 'Uygulama hakkında ne düşünüyorsunuz?', puan: 'Puanınız', ipucu: 'Neyi beğendiniz, neyi eksik ya da kafa karıştırıcı buldunuz?',
       donus: 'Bana dönüş yapabilirsiniz', eposta: 'E-posta adresiniz', gonder: 'Gönder', kapat: 'Kapat', tesekkur: 'Teşekkürler! Geri bildiriminiz bana ulaştı.',
       not: 'Anonimdir. E-postanız yalnızca kutuyu işaretlerseniz saklanır.', hata: 'Gönderilemedi. Biraz sonra tekrar deneyin.', yildiz: ' yıldız' },
-    en: { dugme: 'Feedback', baslik: 'What do you think of this app?', puan: 'Your rating', ipucu: 'What did you like? What was missing or confusing?',
+    en: { dugme: 'Give feedback', baslik: 'What do you think of this app?', puan: 'Your rating', ipucu: 'What did you like? What was missing or confusing?',
       donus: 'You may contact me', eposta: 'Your email address', gonder: 'Send', kapat: 'Close', tesekkur: 'Thank you! Your feedback has reached me.',
       not: 'Anonymous. Your email is stored only if you tick the box.', hata: 'Could not send. Please try again shortly.', yildiz: ' star' },
   };
@@ -432,7 +432,7 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 8,
+    surum: 9,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';
