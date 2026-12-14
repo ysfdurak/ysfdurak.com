@@ -1,0 +1,20 @@
+{
+  "_aciklama": "Bizim yaptığımız indirmeler: arsiv.py bunları toplamdan çıkarıp organik sayıyı bulur. Kendi bilgisayarından ya da bir Claude oturumundan Release dosyası indirdiysen, imaj çektiysen ya da depoyu klonladıysan buraya bir satır ekle (tur: paket | release | klon; hedef: paket adı, '<depo>/<etiket>/<dosya>' ya da depo adı). Otomatik işler (CI, Workers Builds) sayıldığı için buraya yazılmaz. 'kurallar': bir iş akışının her çalışması her pakete indirme yazıyorsa (bitis: o davranışın kalktığı gün).",
+  "kurallar": [
+    {
+      "is_akisi": "ysfdurak.com:ghcr-gorunurluk.yml",
+      "calisma_basina": 1,
+      "bitis": "2026-12-14",
+      "neden": "Haftalık ghcr denetimi her paketin manifestini GET ile çekiyordu; GitHub bunu indirme sayıyor. 14 Aralık 2026'da etiket listesine (indirme sayılmaz) geçildi."
+    }
+  ],
+  "kayitlar": [
+    {
+      "tarih": "2026-12-14",
+      "tur": "release",
+      "hedef": "sorgu-haritasi/v0.7.4/sorgu-haritasi-0.7.4-web.zip",
+      "adet": 1,
+      "neden": "Claude: Apache geçişinden sonra paketin içinde LICENSE ve NOTICE var mı diye bakıldı."
+    }
+  ]
+}

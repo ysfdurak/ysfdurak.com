@@ -1,0 +1,248 @@
+"""İstatistik arşivi: sayfa çözümleme, birleştirme ve organik hesap (ağsız)."""
+import copy
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import urllib.error
+
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+KOK = os.path.dirname(os.path.dirname(KLASOR))
+sys.path.insert(0, KLASOR)
+import arsiv  # noqa: E402
+
+
+def ornek(ad):
+    with open(os.path.join(KLASOR, "ornek", ad), encoding="utf-8") as f:
+        return f.read()
+
+
+class SayfaCozumleme(unittest.TestCase):
+    def test_paket_sayfasi_gercek_ornek(self):
+        # 14 Aralık 2026'da Termin paketinin 2 indirmesi vardı, ikisi de 9 Aralık'taki iki ghcr denetim çalışması.
+        p = arsiv.paket_sayfasi_coz(ornek("paket-sayfasi.html"))
+        self.assertEqual(p["toplam"], 2)
+        self.assertEqual(len(p["gunluk"]), 30)
+        self.assertEqual(p["gunluk"]["2026-12-09"], 2)
+        self.assertEqual(sum(p["gunluk"].values()), 2)
+
+    def test_buyuk_sayi_basliktan_tam_okunur(self):
+        metin = '<span class="x">Total downloads</span>\n  <h3 title="1,234">1.2k</h3>'
+        self.assertEqual(arsiv.paket_sayfasi_coz(metin)["toplam"], 1234)
+
+    def test_sayac_yoksa_bilinmiyor_sifir_degil(self):
+        self.assertIsNone(arsiv.paket_sayfasi_coz("<html>değişmiş sayfa</html>")["toplam"])
+
+    def test_paket_listesi_tekrarsiz(self):
+        metin = ('<a href="/users/ysfdurak/packages/container/package/zimmet">'
+                 '<a href="https://github.com/users/ysfdurak/packages/container/package/zimmet">'
+                 '<a href="/users/ysfdurak/packages/container/package/aday_atolyesi">'
+                 '<a href="/users/baskasi/packages/container/package/yabanci">')
+        self.assertEqual(arsiv.paket_listesi_coz(metin), ["zimmet", "aday_atolyesi"])
+
+
+class SahteAg:
+    """GitHub'ı taklit eder; hangi uçların çağrıldığını kaydeder."""
+
+    def __init__(self, kapali=()):
+        self.kapali = set(kapali)
+        self.cagrilar = []
+
+    def _kontrol(self, yol):
+        self.cagrilar.append(yol)
+        for k in self.kapali:
+            if k in yol:
+                raise urllib.error.HTTPError(yol, 403, "yasak", {}, None)
+
+    def api(self, yol):
+        self._kontrol(yol)
+        if yol.endswith("/traffic/views"):
+            return {"views": [{"timestamp": "2026-12-13T00:00:00Z", "count": 10, "uniques": 3},
+                              {"timestamp": "2026-12-14T00:00:00Z", "count": 4, "uniques": 2}]}
+        if yol.endswith("/traffic/clones"):
+            return {"clones": [{"timestamp": "2026-12-13T00:00:00Z", "count": 9, "uniques": 4},
+                               {"timestamp": "2026-12-14T00:00:00Z", "count": 1, "uniques": 1}]}
+        if yol.endswith("/popular/referrers"):
+            return [{"referrer": "github.com", "count": 20, "uniques": 2},
+                    {"referrer": "glama.ai", "count": 3, "uniques": 2}]
+        if yol.endswith("/popular/paths"):
+            return [{"path": "/ysfdurak/kiyas", "title": "x", "count": 5, "uniques": 2}]
+        if "/check-runs" in yol:
+            return {"check_runs": [{"name": "Workers Builds: kiyas", "started_at": "2026-12-13T10:00:00Z"},
+                                   {"name": "test", "started_at": "2026-12-13T10:00:00Z"}]}
+        raise AssertionError(yol)
+
+    def api_hepsi(self, yol, anahtar=None):
+        self._kontrol(yol)
+        if yol.startswith("/users/ysfdurak/repos"):
+            return [{"name": "kiyas", "stargazers_count": 1, "forks_count": 0, "subscribers_count": 1,
+                     "open_issues_count": 0},
+                    {"name": "gizli", "private": True}, {"name": "catal", "fork": True}]
+        if "/releases" in yol:
+            return [{"tag_name": "v1", "assets": [{"name": "a.zip", "download_count": 7}]}]
+        if "/actions/workflows/" in yol:
+            return [{"id": 1}] if "created=2026-12-13" in yol else []
+        if "/actions/runs?" in yol:
+            return [{"id": 11, "head_sha": "abc"}, {"id": 12, "head_sha": "abc"}] if "created=2026-12-13" in yol else []
+        if yol.endswith("/jobs?per_page=100"):
+            return [{"id": 1}, {"id": 2}]
+        raise AssertionError(yol)
+
+    def sayfa(self, yol):
+        self.cagrilar.append(yol)
+        if "tab=packages&page=1" in yol:
+            return '<a href="/users/ysfdurak/packages/container/package/termin-olasiligi">'
+        if "tab=packages" in yol:
+            return '<a href="/users/ysfdurak/packages/container/package/termin-olasiligi">'
+        return ornek("paket-sayfasi.html")
+
+
+KENDI = {"kurallar": [{"is_akisi": "ysfdurak.com:ghcr-gorunurluk.yml", "calisma_basina": 1, "bitis": "2026-12-14"}],
+         "kayitlar": [{"tarih": "2026-12-14", "tur": "release", "hedef": "kiyas/v1/a.zip", "adet": 2},
+                      {"tarih": "2026-12-13", "tur": "klon", "hedef": "kiyas", "adet": 1}]}
+
+
+class Toplama(unittest.TestCase):
+    def test_yalniz_acik_ve_kendi_depolar(self):
+        a = arsiv.topla(SahteAg(), "2026-12-14", KENDI)
+        self.assertEqual(list(a["depolar"]), ["kiyas"])
+        self.assertEqual(list(a["paketler"]), ["termin-olasiligi"])
+
+    def test_otomatik_klonlar_sayilir(self):
+        k = arsiv.topla(SahteAg(), "2026-12-14", KENDI)["depolar"]["kiyas"]
+        # iki çalışma × iki iş = 4; iki çalışma aynı commit'te: Workers bir kez
+        self.assertEqual(k["otomatik"]["2026-12-13"], {"actions_is": 4, "workers": 1})
+        self.assertEqual(k["otomatik"]["2026-12-14"], {"actions_is": 0, "workers": 0})
+
+    def test_kapali_uc_hatasi_kaydedilir_digerleri_toplanir(self):
+        k = arsiv.topla(SahteAg(kapali=["/traffic/clones"]), "2026-12-14", KENDI)["depolar"]["kiyas"]
+        self.assertEqual(k["klon"], {})
+        self.assertEqual(len(k["ziyaret"]), 2)
+        self.assertIn("klon: HTTP 403", k["hatalar"])
+
+    def test_denetim_kurali_bitisten_sonra_sayilmaz(self):
+        kendi = copy.deepcopy(KENDI)
+        kendi["kurallar"][0]["bitis"] = "2026-12-12"
+        self.assertEqual(arsiv.topla(SahteAg(), "2026-12-14", kendi)["paket_denetimi"], {})
+
+
+class ArsivVeOrganik(unittest.TestCase):
+    def setUp(self):
+        self.anlik = arsiv.topla(SahteAg(), "2026-12-14", KENDI)
+
+    def test_birlestirme_eski_gunleri_korur_bugunu_gunceller(self):
+        a = arsiv.birlestir(None, self.anlik)
+        a["depolar"]["kiyas"]["ziyaret"]["2026-11-01"] = {"sayi": 99, "tekil": 9}  # 14 günü geçmiş gün
+        ikinci = copy.deepcopy(self.anlik)
+        ikinci["depolar"]["kiyas"]["ziyaret"]["2026-12-14"] = {"sayi": 8, "tekil": 5}
+        a = arsiv.birlestir(a, ikinci)
+        self.assertEqual(a["depolar"]["kiyas"]["ziyaret"]["2026-11-01"]["sayi"], 99)
+        self.assertEqual(a["depolar"]["kiyas"]["ziyaret"]["2026-12-14"]["sayi"], 8)
+
+    def test_paket_organik_denetim_cikarilir(self):
+        o = arsiv.organik(arsiv.birlestir(None, self.anlik), KENDI)
+        g = o["paketler"]["termin-olasiligi"]["2026-12-09"]
+        self.assertEqual(g["toplam"], 2)
+        # Sahte ağda denetim 13 Aralık'ta bir kez çalıştı; 9 Aralık'ın çalışmaları bu arşivden önce.
+        self.assertEqual(g["organik"], 2)
+        self.assertEqual(o["paketler"]["termin-olasiligi"]["2026-12-13"]["biz"], 0)
+
+    def test_gercek_durum_iki_denetim_iki_indirme_organik_sifir(self):
+        a = arsiv.birlestir(None, self.anlik)
+        a["paket_denetimi"]["2026-12-09"] = 2
+        g = arsiv.organik(a, KENDI)["paketler"]["termin-olasiligi"]["2026-12-09"]
+        self.assertEqual((g["toplam"], g["biz"], g["organik"]), (2, 2, 0))
+
+    def test_klon_organik_ve_sifirin_altina_inmez(self):
+        o = arsiv.organik(arsiv.birlestir(None, self.anlik), KENDI)["depolar"]["kiyas"]["klon"]
+        self.assertEqual(o["2026-12-13"], {"toplam": 9, "tekil": 4, "biz": 6, "organik": 3})  # 4 iş + 1 workers + 1 elle
+        a = arsiv.birlestir(None, self.anlik)
+        a["depolar"]["kiyas"]["otomatik"]["2026-12-14"] = {"actions_is": 5, "workers": 0}
+        self.assertEqual(arsiv.organik(a, KENDI)["depolar"]["kiyas"]["klon"]["2026-12-14"]["organik"], 0)
+
+    def test_ci_bilinmeyen_gunde_organik_uydurulmaz(self):
+        a = arsiv.birlestir(None, self.anlik)
+        a["depolar"]["kiyas"]["klon"]["2026-12-05"] = {"sayi": 30, "tekil": 3}
+        g = arsiv.organik(a, KENDI)["depolar"]["kiyas"]["klon"]["2026-12-05"]
+        self.assertIsNone(g["organik"])
+        self.assertIn("+?", arsiv.rapor(a, KENDI, "2026-12-14"))
+
+    def test_release_organik_ve_dis_yonlendiren(self):
+        d = arsiv.organik(arsiv.birlestir(None, self.anlik), KENDI)["depolar"]["kiyas"]
+        self.assertEqual(d["release"], {"toplam": 7, "biz": 2, "organik": 5})
+        self.assertEqual([y["referrer"] for y in d["dis_yonlendiren"]], ["glama.ai"])
+
+    def test_github_yonlendirmesi_alan_adiyla_ayrilir(self):
+        self.assertTrue(arsiv.github_mi("github.com"))
+        self.assertTrue(arsiv.github_mi("gist.github.com"))
+        self.assertFalse(arsiv.github_mi("github.com.ornek.net"))
+        self.assertFalse(arsiv.github_mi("notgithub.com"))
+
+    def test_rapor_sayilari_tabloyla_ayni(self):
+        r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
+        self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 7 | glama.ai 3 |", r)
+        self.assertIn("| termin-olasiligi | 2 | 0 | **2** |", r)
+
+
+class Komut(unittest.TestCase):
+    def test_jetonsuz_acik_hata(self):
+        with tempfile.TemporaryDirectory() as d:
+            ortam = {k: v for k, v in os.environ.items() if k != "GH_TRAFIK"}
+            r = subprocess.run([sys.executable, os.path.join(KLASOR, "arsiv.py"), "--veri", d, "--kendi",
+                                os.path.join(KLASOR, "kendi-indirmeler.json"), "--rapor", os.path.join(d, "R.md")],
+                               env=ortam, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("GH_TRAFIK", r.stderr)
+
+
+class KendiIndirmeKaydi(unittest.TestCase):
+    def test_kayitlar_gecerli(self):
+        with open(os.path.join(KLASOR, "kendi-indirmeler.json"), encoding="utf-8") as f:
+            k = json.load(f)
+        for x in k["kayitlar"]:
+            self.assertIn(x["tur"], ("paket", "release", "klon"))
+            self.assertRegex(x["tarih"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertGreater(x["adet"], 0)
+            self.assertTrue(x.get("neden"), x)
+        for x in k["kurallar"]:
+            self.assertRegex(x["is_akisi"], r"^[\w.-]+:[\w.-]+\.ya?ml$")
+            self.assertTrue(x.get("neden"))
+
+
+class SayaciSisirenOtomasyonYok(unittest.TestCase):
+    """Koruma (hata defteri: "Kendi denetimimiz paket indirme sayacını şişirdi"): iş akışları ve sunucu betikleri
+    bizim ghcr imajımızın manifestini GET etmez, imajı çekmez, Release dosyamızı indirmez. Gerekiyorsa
+    kendi-indirmeler.json'a kural yazılır ve satıra 'istatistik: kendi-indirmeler.json' notu konur."""
+
+    DESEN = re.compile(r"ghcr\.io/v2/ysfdurak/[^\s\"']*/manifests/|docker\s+(?:compose\s+)?pull\s+ghcr\.io/ysfdurak/|"
+                       r"gh\s+release\s+download\b[^\n]*ysfdurak/|github\.com/ysfdurak/[\w.-]+/releases/(?:latest/)?download/")
+
+    def test_tarama(self):
+        bulgular = []
+        for kok in (".github/workflows", "sablonlar", "sunucu", "araclar"):
+            for d, _, dosyalar in os.walk(os.path.join(KOK, kok)):
+                for ad in dosyalar:
+                    if not ad.endswith((".yml", ".yaml", ".sh", ".py", ".mjs", ".ps1")) or ad.startswith("test_"):
+                        continue
+                    yol = os.path.join(d, ad)
+                    with open(yol, encoding="utf-8", errors="ignore") as f:
+                        for no, satir in enumerate(f, 1):
+                            if self.DESEN.search(satir) and "istatistik: kendi-indirmeler.json" not in satir \
+                                    and not satir.lstrip().startswith(("#", "echo", "//")):
+                                bulgular.append(f"{os.path.relpath(yol, KOK)}:{no}: {satir.strip()[:120]}")
+        self.assertEqual(bulgular, [], "Organik sayıyı bozan otomatik indirme:\n" + "\n".join(bulgular))
+
+    def test_desen_yakalar(self):
+        for ornek_satir in ('curl "https://ghcr.io/v2/ysfdurak/kiyas/manifests/latest"',
+                            "docker pull ghcr.io/ysfdurak/pusula-is-takip:latest",
+                            "gh release download v1 --repo ysfdurak/kiyas",
+                            "curl -LO https://github.com/ysfdurak/kiyas/releases/latest/download/a.zip"):
+            self.assertTrue(self.DESEN.search(ornek_satir), ornek_satir)
+        self.assertFalse(self.DESEN.search('curl "https://ghcr.io/v2/ysfdurak/kiyas/tags/list"'))
+
+
+if __name__ == "__main__":
+    unittest.main()
