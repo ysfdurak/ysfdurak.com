@@ -22,6 +22,8 @@ jobs:
         run: node scripts/durum-kontrolu.mjs
       - name: Derle
         run: npm run build
+      - name: İngilizce sayfada Türkçe görsel yok (hata defteri)
+        run: node scripts/en-gorsel-kontrolu.mjs
       - name: Kesit çapraz site haritası (sitemap-kesit.xml)
         run: node --test scripts/kesit-haritasi.test.mjs
       - name: Satır içi betiklerin CSP özetleri

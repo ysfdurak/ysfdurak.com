@@ -246,7 +246,7 @@
       "id": "termin-olasiligi",
       "ad": {
         "tr": "Termin Olasılığı",
-        "en": "Termin Olasılığı"
+        "en": "Deadline Odds"
       },
       "aciklama": {
         "tr": "Proje bitiş tarihini tek bir tarih yerine olasılıklarla verir (ör. %80 ihtimalle şu tarih). Geçmiş tahmin sapmalarından öğrenir ve Monte Carlo simülasyonuyla çalışır; isteğe bağlı olarak Pusula'ya bağlanır.",
