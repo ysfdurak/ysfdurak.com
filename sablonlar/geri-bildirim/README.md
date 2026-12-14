@@ -31,6 +31,8 @@ CSP'de ek izin gerekmez (`script-src 'self'` yeter; stil gölge DOM'a CSSOM ile 
 | `data-dil` | `tr`/`en`; yoksa `<html lang>` izlenir |
 | `data-konum="sol"`, `data-renk` | Yerleşim ve renk |
 
+Masaüstü sarmalayıcı (Electron) kurum ayarını kendi ayar dosyasından okuyup `window.geriBildirim.ayarla({ adres })` ya da `ayarla({ kapali: true })` çağırır.
+
 Varsayılan adres Türkçede `iletisim@ysfdurak.com`, İngilizcede `contact@ysfdurak.com` (kurum adresi boşsa).
 
 ## Korumalar

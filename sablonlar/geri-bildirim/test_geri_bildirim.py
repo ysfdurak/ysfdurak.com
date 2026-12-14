@@ -84,6 +84,16 @@ def main():
         assert 'ysfdurak' not in w['metin'], 'kurum kurulumunda geliştirici adresi görünmemeli'
         ctx.close()
 
+        ctx, pg, istek, hata = sayfa(b)
+        pg.evaluate("window.geriBildirim.ayarla({adres: 'bt@firma.example'})")
+        pg.evaluate("window.geriBildirim.ac()")
+        w = pg.evaluate(PENCERE)
+        assert w['eposta'].startswith('mailto:bt@firma.example?') and w['github'] is None, 'ayarla() kurum adresini uygulamadı'
+        pg.keyboard.press('Escape')
+        pg.evaluate("window.geriBildirim.ayarla({kapali: true}); window.geriBildirim.ac()")
+        assert not pg.evaluate(PENCERE)['acik'] and pg.evaluate(DUGME) == [KANON['kanon'], False], 'ayarla({kapali}) düğmeyi gizlemedi'
+        ctx.close()
+
         ctx, pg, istek, hata = sayfa(b, 'data-kapali')
         assert pg.evaluate("document.querySelector('[data-geri-bildirim]')") is None, 'kapalıyken düğme çıktı'
         assert pg.evaluate("window.geriBildirim.kapali") is True
