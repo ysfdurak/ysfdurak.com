@@ -253,6 +253,15 @@ def tara(d, audit=False):
     if arayuz and not any(yol_desen.search(t) for f, t in metin.items() if not _disari.search(f)):
         b('düşük', 'geri-bildirim-yolu', 'Arayüz var ama geri bildirim yolu yok: sablonlar/geri-bildirim (ağ isteği göndermez) ya da ortak ölçüm düğmesi', arayuz[0])
 
+    # Kurum kurulumunda da geri bildirim yolu (15 Aralık 2026): ortak ölçüm düğmesi yalnız resmî demoda yüklenir. Kurum kiti
+    # olan projede ölçüm yükleyicisi varsa resmî demo dışı için ağ isteği göndermeyen şablonun kopyası da olmalı. Altı
+    # projede (İvme, Kalkan, Kıvılcım, Nabız, Termin, Zimmet) kurumda "Geri bildirim ver" hiç yoktu; geri-bildirim-yolu
+    # kuralı ölçüm betiğini yol saydığı için yakalamamıştı. Kendi kurum içi yolu olan proje istisnalar.json'a gerekçe yazar.
+    kurum_kiti = any(re.search(r'(^|/)kurulum/|(^|/)KURULUM\.md$', f) for f in F)
+    olcum_yukleyen = [f for f, s in metin.items() if not _disari.search(f) and re.search(r'olcum\.ysfdurak\.com/olcum\.js|"/olcum\.js"', s)]
+    if arayuz and kurum_kiti and olcum_yukleyen and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
+        b('düşük', 'kurum-geri-bildirim', 'Ortak ölçüm düğmesi yalnız resmî demoda; kurum kurulumunda "Geri bildirim ver" yolu yok: sablonlar/geri-bildirim kopyasını resmî demo dışında yükle', olcum_yukleyen[0])
+
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
         b('düşük', 'derleme-artigi', f'Derleme/işletim sistemi artığı depoda ({len(artik)} dosya): .gitignore\'a ekle, git rm --cached', artik[0])

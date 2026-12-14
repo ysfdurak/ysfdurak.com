@@ -72,6 +72,23 @@ def olcumu_cikar(hedef):
     return degisen
 
 
+# Ağ isteği göndermeyen geri bildirim şablonu (sablonlar/geri-bildirim) açıklamasında ortak ölçümün adını anar; bu
+# kopya kalıntı sayılmaz (14 Aralık 2026: Kıvılcım kurum paketi bu yüzden kalıntı diye durdu). Bayt bayt karşılaştırma
+# şablon her güncellendiğinde eski kopyaları yeniden durduruyordu: ad yalnız yorum satırlarında geçiyorsa geçer, kodda
+# geçiyorsa (değiştirilmiş kopya) yine durdurur.
+def sablon_kopyasi(yol):
+    if os.path.basename(yol) != 'geri-bildirim.js':
+        return False
+    try:
+        satirlar = open(yol, encoding='utf-8', errors='ignore').read().splitlines()
+    except OSError:
+        return False
+    if not any('Kaynak: ysfdurak.com/sablonlar/geri-bildirim' in s for s in satirlar[:5]):
+        return False
+    kod = [s for s in satirlar if not s.strip().startswith(('//', '*', '/*'))]
+    return not any(OLCUM_ICERIK.search(s) or IZLEME.search(s) for s in kod)
+
+
 def kalinti(hedef):
     """Kurum kopyasında kalmaması gerekenler: ortak ölçüm adresi her yerde; üçüncü taraf sayaç/yorum betiği ise
     yalnız doğrudan yüklenen etiket olarak (<script src=...>). Kodda adı geçen ama yalnız ayarda kod girilince
@@ -79,7 +96,7 @@ def kalinti(hedef):
     bul, kosullu = [], set()
     for kok, _, dosyalar in os.walk(hedef):
         for d in dosyalar:
-            if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md'):
+            if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md') and not sablon_kopyasi(os.path.join(kok, d)):
                 yol = os.path.relpath(os.path.join(kok, d), hedef)
                 t = open(os.path.join(kok, d), encoding='utf-8', errors='ignore').read()
                 if OLCUM_ICERIK.search(t) or IZLEME.search(t):
