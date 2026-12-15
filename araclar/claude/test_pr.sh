@@ -33,3 +33,10 @@ git -C "$T/ac" checkout -q main; git -C "$T/ac" checkout -qb onbellek
 mkdir -p "$T/ac/tools"; echo 'process.exit(1)' > "$T/ac/tools/sw-kontrol.mjs"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm sw
 if (cd "$T/ac" && bash "$BETIK" ac "sw" "$T/aciklama.md" >/dev/null 2>&1); then echo "HATA: önbellek kapısı kırmızıyken PR açıldı"; exit 1; fi
 echo "ok   önbellek kapısı kırmızıyken PR açılmadı"
+# Depoya girmiş artığı silen PR engellenmemeli (durus-ergonomi, 14 Aralık 2026).
+git -C "$T/ac" checkout -q main; git -C "$T/ac" checkout -qb eski-artik
+mkdir -p "$T/ac/eski/__pycache__"; echo x > "$T/ac/eski/__pycache__/e.pyc"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm eski
+git -C "$T/ac" push -q origin HEAD:main; git -C "$T/ac" checkout -qb artik-sil
+git -C "$T/ac" rm -rq eski; git -C "$T/ac" commit -qm sil
+(cd "$T/ac" && bash "$BETIK" ac "sil" "$T/aciklama.md" >/dev/null) || { echo "HATA: artığı silen PR engellendi"; exit 1; }
+echo "ok   artığı silen PR açıldı"

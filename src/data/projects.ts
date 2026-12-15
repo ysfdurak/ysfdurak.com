@@ -929,11 +929,11 @@ export const PROJECTS: Project[] = [
     shots: [
       { src: '/img/diyalog-atolyesi/oturum.webp', srcEn: '/img/diyalog-atolyesi/oturum-en.webp', w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
       { src: '/img/diyalog-atolyesi/rapor.webp', srcEn: '/img/diyalog-atolyesi/rapor-en.webp', w: 840, h: 860, alt: { tr: 'Rapor: 100 üzerinden skor ve beş boyut (açık uçlu soru, derinleşme, varsayımsız soru, bilgi keşfi, sonuç)', en: 'Report: a score out of 100 and five dimensions (open questions, follow-through, assumption-free questions, discovery, conclusion)' } },
-      { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', srcEn: '/img/diyalog-atolyesi/senaryolar-en.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: sektör ve alan filtreleri, günün senaryosu bir depo konusu, her kartta üç farklı kök neden', en: 'Home: play the scenario of the day or a sample session; sector and area filters, three root causes behind every scenario' } },
+      { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', srcEn: '/img/diyalog-atolyesi/senaryolar-en.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: 166 senaryo, sektör ve alan filtreleri, öne çıkan günün senaryosu, her kartta üç farklı kök neden', en: 'Home: play the scenario of the day or a sample session; sector and area filters, three root causes behind every scenario' } },
     ],
     video: {
-      src: '/video/diyalog-tanitim-tr.mp4',
-      poster: '/video/diyalog-tanitim-tr.webp',
+      src: '/video/diyalog-atolyesi-tanitim-tr.mp4',
+      poster: '/video/diyalog-atolyesi-tanitim-tr.webp',
       srcEn: '/video/diyalog-atolyesi-promo-en.mp4',
       posterEn: '/video/diyalog-atolyesi-promo-en.webp',
       w: 1080,
@@ -943,8 +943,8 @@ export const PROJECTS: Project[] = [
         en: 'Diyalog Atölyesi in 28 seconds (English version): a session on the night-shift scenario, the five-dimension report and the scenario list with sector and area filters.',
       },
       loop: {
-        src: '/video/diyalog-dongu-tr.mp4',
-        poster: '/video/diyalog-dongu-tr.webp',
+        src: '/video/diyalog-atolyesi-dongu-tr.mp4',
+        poster: '/video/diyalog-atolyesi-dongu-tr.webp',
         srcEn: '/video/diyalog-atolyesi-loop-en.mp4',
         posterEn: '/video/diyalog-atolyesi-loop-en.webp',
         w: 1280,
