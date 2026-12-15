@@ -2,7 +2,7 @@
 // Proje sayfası şablonu. TR ve EN sayfaları bu bileşeni kullanır.
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
-import { CATEGORIES, HOSTING_LABEL, byCategory, hasFieldResult, liveHref, projectName, projectPath, techLabel, tryHref, type Lang, type Project } from '../data/projects';
+import { CATEGORIES, HOSTING_LABEL, apacheMi, byCategory, hasFieldResult, liveHref, projectName, projectPath, techLabel, tryHref, type Lang, type Project } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 import Eposta from './Eposta.astro';
@@ -30,7 +30,10 @@ const shotSrc = (sh: { src: string; srcEn?: string }) => (lang === 'en' && sh.sr
 // Tanıtım videosu: EN sayfada İngilizce sürüm varsa o; döngü videosu en üstte ilk ekran görüntüsünün yerine geçer.
 const pick = (a: string, b?: string) => (lang === 'en' && b ? b : a);
 const showVideo = p.video && (!p.video.lang || p.video.lang === lang);
-const loop = showVideo ? p.video?.loop : undefined;
+// İngilizce sayfada Türkçe döngü videosu gösterilmez (uygulama yalnız Türkçe değilse); yerine ilk görsel çıkar.
+const loop = showVideo && !(lang === 'en' && !p.turkishOnly && !p.video?.loop?.srcEn) ? p.video?.loop : undefined;
+// İngilizce sayfada uygun İngilizce görüntüsü olmayan (trOnly) ekranlar atlanır.
+const shots = p.shots?.filter((sh) => !(lang === 'en' && sh.trOnly));
 const mcpGorsel = !!p.mcp && p.mcp.gorsel !== false; // shots[1] yalnız Claude içi görüntüyse MCP kutusuna çıkar
 
 const jsonLd = {
@@ -146,10 +149,10 @@ const jsonLd = {
     </script>
 
     {
-      !loop && p.shots && p.shots.length > 0 && (
+      !loop && shots && shots.length > 0 && (
         <figure class="shot hero-shot">
-          <img src={shotSrc(p.shots[0])} width={p.shots[0].w} height={p.shots[0].h} alt={p.shots[0].alt[lang]} fetchpriority="high" />
-          <figcaption>{p.shots[0].alt[lang]}</figcaption>
+          <img src={shotSrc(shots[0])} width={shots[0].w} height={shots[0].h} alt={shots[0].alt[lang]} fetchpriority="high" />
+          <figcaption>{shots[0].alt[lang]}</figcaption>
         </figure>
       )
     }
@@ -224,10 +227,10 @@ const jsonLd = {
               <h3>{t('project.claudeTry')}</h3>
               <ul class="prompts">{p.mcp.prompts[lang].map((x) => <li>“{x}”</li>)}</ul>
             </div>
-            {mcpGorsel && p.shots && p.shots[1] && (
+            {mcpGorsel && shots && shots[1] && (
               <figure class="shot">
-                <img src={shotSrc(p.shots[1])} width={p.shots[1].w} height={p.shots[1].h} alt={p.shots[1].alt[lang]} loading="lazy" />
-                <figcaption>{p.shots[1].alt[lang]}</figcaption>
+                <img src={shotSrc(shots[1])} width={shots[1].w} height={shots[1].h} alt={shots[1].alt[lang]} loading="lazy" />
+                <figcaption>{shots[1].alt[lang]}</figcaption>
               </figure>
             )}
           </div>
@@ -237,9 +240,9 @@ const jsonLd = {
 
     {
       // shots[1] MCP kutusunda gösterilir; MCP yoksa galeride yer alır. Üstte döngü videosu varsa shots[0] de galeriye iner.
-      p.shots && p.shots.filter((_, i) => (loop ? i !== 1 || !mcpGorsel : i > (mcpGorsel ? 1 : 0))).length > 0 && (
+      shots && shots.filter((_, i) => (loop ? i !== 1 || !mcpGorsel : i > (mcpGorsel ? 1 : 0))).length > 0 && (
         <section class="gallery">
-          {p.shots.filter((_, i) => (loop ? i !== 1 || !mcpGorsel : i > (mcpGorsel ? 1 : 0))).map((sh) => (
+          {shots.filter((_, i) => (loop ? i !== 1 || !mcpGorsel : i > (mcpGorsel ? 1 : 0))).map((sh) => (
             <figure class="shot">
               <img src={shotSrc(sh)} width={sh.w} height={sh.h} alt={sh.alt[lang]} loading="lazy" />
               <figcaption>{sh.alt[lang]}</figcaption>
@@ -277,7 +280,7 @@ const jsonLd = {
       <h2>{t('project.tech')}</h2>
       <p class="chips">{p.tech.map((x) => <span class="tag">{techLabel(x, lang)}</span>)}</p>
       {(p.repo || p.repos) && (
-        <p class="license-note">{t('project.license')} <Eposta lang={lang} konu={name} /></p>
+        <p class="license-note">{t(apacheMi(p) ? 'project.licenseApache' : 'project.license')} <Eposta lang={lang} konu={name} /></p>
       )}
     </section>
 

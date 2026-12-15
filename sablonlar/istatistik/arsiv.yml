@@ -1,0 +1,47 @@
+# GitHub istatistik arşivi (Aralık 2026). Bu dosya gizli ysfdurak/istatistik deposunda .github/workflows/arsiv.yml olarak
+# durur; kodu ysfdurak.com'dan (araclar/istatistik/) ham dosya olarak alır. Neden checkout değil: checkout bir git
+# klonudur ve ysfdurak.com'un klon sayısını her gün bir artırırdı; ham dosya indirmesi klon sayılmaz.
+#
+# Gizli anahtar TRAFIK_TOKEN: ince ayarlı jeton, bütün açık depolar, salt okunur Administration + Actions + Metadata.
+# Yazma bu deponun kendi GITHUB_TOKEN'ıyla (yalnız bu depoya). Jeton bitince iş "GH_TRAFIK" hatasıyla durur.
+name: İstatistik arşivi
+
+on:
+  schedule:
+    - cron: '43 21 * * *'   # her gece 00:43 TR = 21:43 UTC: GitHub günü UTC'ye göre kapatır, gün bitmeden son hâli
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arsiv
+  cancel-in-progress: false
+
+jobs:
+  arsivle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kodu al (ham dosya, klon sayılmaz)
+        run: |
+          mkdir -p kod
+          for f in arsiv.py kendi-indirmeler.json; do
+            curl -fsSL --retry 3 -o "kod/$f" "https://raw.githubusercontent.com/ysfdurak/ysfdurak.com/main/araclar/istatistik/$f"
+          done
+      - name: Topla ve arşivle
+        env:
+          GH_TRAFIK: ${{ secrets.TRAFIK_TOKEN }}
+        run: python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md
+      - name: Kaydet
+        run: |
+          git config user.name "istatistik-arsivi"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri RAPOR.md
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git commit -qm "Arşiv $(date -u +%F)"
+          git push -q
+      - name: Özet
+        if: always()
+        run: '[ -f RAPOR.md ] && cat RAPOR.md >> "$GITHUB_STEP_SUMMARY" || true'

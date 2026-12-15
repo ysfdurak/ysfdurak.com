@@ -8,10 +8,12 @@ temiz geçtiğini görür. "Kalan yok" diyen bir taramaya güvenmeden önce onu 
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tara  # noqa: E402
@@ -96,6 +98,39 @@ class OnizlemeAyari(unittest.TestCase):
     def test_tarama_kurali_baglantili(self):
         r = kurallar({'wrangler.jsonc': '{"vars": {"A": "1"}, "assets": {"directory": "./dist"}}'})
         self.assertIn(('onizleme-ayar', 'wrangler.jsonc'), r)
+
+
+class ExcelComYukleme(unittest.TestCase):
+    """Hata defteri "Power Query yüklemesi betikle (COM) başlatılınca Excel dakikalarca takıldı" (Bütçe #23)."""
+    def bul(self, icerik, ad='kurulum/Model_Kur.ps1'):
+        return {y for k, y in kurallar({ad: icerik}) if k == 'excel-com-yukleme'}
+
+    def test_connections_add2_yakalanir(self):
+        self.assertEqual(self.bul('$wb = $xl.Workbooks.Open($yol)\n$c = $wb.Connections.Add2("Q", "", $baglanti, "Satis", 6, $true)\n'),
+                         {'kurulum/Model_Kur.ps1:2'})
+
+    def test_refreshall_yakalanir(self):
+        self.assertTrue(self.bul('wb = xl.Workbooks.Open(p)\nwb.RefreshAll()\n', 'tools/yukle.py'))
+
+    def test_yorum_ve_yapi_kurulumu_serbest(self):
+        self.assertEqual(self.bul('# $wb.RefreshAll() burada yapılmaz: kullanıcı Veri > Tümünü Yenile der\n$wb.Queries.Add("Satis", $m)\n'), set())
+
+
+class FfmpegStdin(unittest.TestCase):
+    """Hata defteri "Arka planda ffmpeg hiç bitmedi" (İngilizce Atölyesi tools/dogal-ses.py)."""
+    def bul(self, icerik, ad='tools/ses.py'):
+        return {y for k, y in kurallar({ad: icerik}) if k == 'ffmpeg-stdin'}
+
+    def test_nostdin_yoksa_yakalanir(self):
+        self.assertEqual(self.bul("import subprocess\nsubprocess.run(['ffmpeg', '-y', '-i', a, b], check=True)\n"), {'tools/ses.py:2'})
+
+    def test_kabukta_da_yakalanir(self):
+        self.assertTrue(self.bul('for f in *.wav; do\n  ffmpeg -y -i "$f" "${f%.wav}.ogg" &\ndone\n', 'tools/donustur.sh'))
+
+    def test_nostdin_ve_boru_girdisi_serbest(self):
+        self.assertEqual(self.bul("subprocess.run(['ffmpeg', '-nostdin', '-y', '-i', a, b])\n"
+                                  "p = subprocess.Popen(['ffmpeg', '-y', '-f', 'rawvideo', '-i', '-', c], stdin=PIPE)\n"
+                                  "subprocess.run(['ffmpeg', '-version'])\n"), set())
 
 
 class OznitelikKacis(unittest.TestCase):
@@ -184,6 +219,18 @@ class NodeTavani(unittest.TestCase):
         r = kurallar({'Dockerfile': 'FROM python:3.12-slim\n', 'deploy/compose.yml': self.compose()})
         self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
 
+
+class ApacheNotice(unittest.TestCase):
+    """Apache-2.0 depoda NOTICE eksikse uyarır; Shield (LICENSE.md) depoda istemez."""
+    def test_apache_notice_yok(self):
+        self.assertIn('lisans', [k for k, *_ in kurallar({'LICENSE': 'Apache License\nVersion 2.0', 'index.html': '<p>x</p>'})])
+
+    def test_apache_notice_var(self):
+        self.assertNotIn('lisans', [k for k, *_ in kurallar({'LICENSE': 'Apache License', 'NOTICE': 'x', 'index.html': '<p>x</p>'})])
+
+    def test_shield_notice_istemez(self):
+        self.assertNotIn('lisans', [k for k, *_ in kurallar({'LICENSE.md': 'PolyForm Shield 1.0.0', 'index.html': '<p>x</p>'})])
+
 if __name__ == '__main__':
     unittest.main()
 
@@ -261,6 +308,31 @@ class KararKurallari(unittest.TestCase):
         d['index.html'] += '<a href="https://ysfdurak.com/tr/gizlilik/">Gizlilik</a>'
         self.assertNotIn('gizlilik-baglantisi', self.k(d))
 
+    def test_geri_bildirim_yolu(self):
+        self.assertIn('geri-bildirim-yolu', self.k({'index.html': '<h1>Uygulama</h1>'}))
+        self.assertNotIn('geri-bildirim-yolu', self.k({'index.html': '<script src="geri-bildirim.js" defer></script>'}))
+        self.assertNotIn('geri-bildirim-yolu', self.k({'index.html': '<a href="mailto:iletisim@ysfdurak.com">Geri bildirim ver</a>'}))
+        self.assertIn('geri-bildirim-yolu', self.k({'Desktop/MainWindow.xaml': '<Window/>'}))
+        self.assertIn('geri-bildirim-yolu', self.k({'web/index.html': '<h1>A</h1>', 'web/vendor/x.mjs': 'mailto:'}))   # kütüphanedeki eşleşme sayılmaz
+        self.assertNotIn('geri-bildirim-yolu', self.k({'servis/app.py': 'print(1)'}))   # arayüzsüz servis
+        pyside = {'app/main_window.py': 'class P(QMainWindow): pass'}
+        self.assertIn('geri-bildirim-yolu', self.k(pyside))
+        self.assertNotIn('geri-bildirim-yolu', self.k({**pyside, 'app/geri_bildirim.py': 'u = f"mailto:{a}"'}))
+        self.assertIn('geri-bildirim-yolu', self.k({**pyside, 'tools/kontrol.py': 'issues/new'}))   # araçtaki eşleşme sayılmaz
+        self.assertNotIn('geri-bildirim-yolu', self.k({'docs/index.html': '<h1>Belge</h1>'}))   # belge sayfası sayılmaz
+
+    def test_kurum_geri_bildirim(self):
+        # Ortak ölçüm yalnız resmî demoda yüklenir; kurum kiti olan projede şablon kopyası da olmalı (15 Aralık 2026).
+        yukleyici = "if (location.hostname === 'x.ysfdurak.com') { s.src = 'https://olcum.ysfdurak.com/olcum.js'; }"
+        d = {'web/index.html': '<script src="app.js"></script>', 'web/app.js': yukleyici, 'kurulum/compose.yml': 'services: {}'}
+        self.assertIn('kurum-geri-bildirim', self.k(d))
+        self.assertNotIn('geri-bildirim-yolu', self.k(d))   # eski kural ölçüm betiğini yol sayıyordu: bu boşluk yakalanmıyordu
+        self.assertNotIn('kurum-geri-bildirim', self.k({**d, 'web/geri-bildirim.js': '/* şablon */'}))
+        self.assertIn('kurum-geri-bildirim', self.k({**d, 'node_modules/x/geri-bildirim.js': ''}))   # kütüphanedeki sayılmaz
+        self.assertNotIn('kurum-geri-bildirim', self.k({k: v for k, v in d.items() if not k.startswith('kurulum/')}))   # kurum kiti yok
+        ivme = {'app/page.tsx': 'x', 'app/olcum.ts': 's.src = ayar.url + "/olcum.js";', 'KURULUM.md': '# Kurulum'}
+        self.assertIn('kurum-geri-bildirim', self.k(ivme))
+
     def test_suresi_dolan_istisna(self):
         tara.ISTISNA['deneme-depo'] = [{'kural': 'lisans', 'neden': 'x', 'bitis': '2020-01-01'}]
         try:
@@ -269,6 +341,33 @@ class KararKurallari(unittest.TestCase):
             self.assertTrue(tara.istisna_mi('deneme-depo', 'lisans', '', bugun='2019-12-31'))
         finally:
             del tara.ISTISNA['deneme-depo']
+
+
+class OlcumSozu(unittest.TestCase):
+    """15 Aralık 2026: "veri dışarı gitmez" sözü veren dokuz projede yanlış YÜKSEK alarm (şablonun başlık yorumu)."""
+    def bul(self, dosyalar):
+        with mock.patch.dict(tara.KAPSAM, {'soz': {'deneme-soz': 'cihazdan çıkmaz sözü'}}):
+            d = depo_kur(dosyalar)
+            yeni = os.path.join(os.path.dirname(d), 'deneme-soz')
+            os.rename(d, yeni)
+            try:
+                return {k for _, k, _, _ in tara.tara(yeni)[1]} & {'olcum-soz', 'gizlilik-baglantisi'}
+            finally:
+                shutil.rmtree(yeni)
+
+    def test_ortak_sablon_temiz(self):
+        sablon = open(os.path.join(tara.KOK, 'sablonlar/geri-bildirim/geri-bildirim.js'), encoding='utf-8').read()
+        self.assertIn('olcum.ysfdurak.com', sablon)   # adres yorumda duruyor; kural yine de susmalı
+        self.assertEqual(self.bul({'web/geri-bildirim.js': sablon, 'web/index.html': '<h1>x</h1>'}), set())
+
+    def test_gercek_adres_yakalanir(self):
+        for ad, kod in (('yükleyici', "s.src = 'https://olcum.ysfdurak.com/olcum.js';"),
+                        ('protokolsüz', "s.src = '//olcum.ysfdurak.com/olcum.js';"),
+                        ('satır sonu yorumu', "fetch(U); // olcum.ysfdurak.com"),
+                        ('yorumdan sonra kod', "/* ölçüm */ fetch('https://olcum.ysfdurak.com/v1');")):
+            with self.subTest(ad):
+                self.assertIn('olcum-soz', self.bul({'web/app.js': '// başlık\n' + kod + '\n'}))
+        self.assertIn('olcum-soz', self.bul({'web/index.html': '<!-- ölçüm --><script src="https://olcum.ysfdurak.com/olcum.js"></script>'}))
 
 
 class OrtakAdKurallari(unittest.TestCase):

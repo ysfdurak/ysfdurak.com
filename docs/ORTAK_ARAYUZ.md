@@ -18,7 +18,7 @@ kuralı haftalık taramada yasak biçimleri yakalar.
 | Deneme alanı bandı | **Deneme alanı: kayıtların yalnız sana görünür, N saatte silinir.** | | Sunucu projelerinde |
 | Bağlantı hatası | **Bağlantı yok; kaydedilmedi. Tekrar dene.** | Failed to fetch, Ağ hatası | Ajan `baglanti` personası denetler |
 | Gizlilik | **Gizlilik** | KVKK, Privacy | Alt bilgide |
-| Lisans | **PolyForm Shield 1.0.0** | Lisans: …, License | Alt bilgide |
+| Lisans | **PolyForm Shield 1.0.0** (açık kaynak araçlarda **Apache-2.0**) | Lisans: …, License | Alt bilgide |
 
 Rol adları (Masam, Gündemim, Vardiya, Bugün) projenin kendi işine bağlıdır; burada zorlanmaz. Kişisel başlangıç ekranının
 adının birleştirilmesi ayrı bir karardır (karar listesi, Aralık 2026).

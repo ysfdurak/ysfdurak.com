@@ -9,7 +9,7 @@ Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurul
 
 | Önlem | Neden |
 | --- | --- |
-| `LICENSE.md` (PolyForm Shield 1.0.0) ve README'de TR/EN lisans bölümü | Kullanım koşulları baştan belli |
+| `LICENSE.md` (PolyForm Shield 1.0.0; geliştirici ve veri araçlarında `LICENSE` Apache-2.0 + `NOTICE`, liste `src/data/projects.ts` → `APACHE_DEPOLAR`) ve README'de TR/EN lisans bölümü | Kullanım koşulları baştan belli |
 | `.github/dependabot.yml` (npm/pip ve GitHub Actions, haftalık) | Açıklı bağımlılık birikmez |
 | `.gitignore` içinde `.env`, `.env.*`, `node_modules/`, veri ve yedek klasörleri | Gizli bilgi ve kişisel veri depoya girmez |
 | Gizli anahtar yok: anahtarlar yalnız `.env`'de (sunucuda `umask 077`) ya da Cloudflare/GitHub gizli değişkenlerinde | Depo herkese açık |

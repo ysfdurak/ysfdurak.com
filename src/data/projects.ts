@@ -27,6 +27,8 @@ export interface Shot {
   src: string;
   /** İngilizce arayüzle çekilmiş görüntü (EN sayfada gösterilir). Yoksa src kullanılır. */
   srcEn?: string;
+  /** İngilizce sayfada gösterilmez (uygun İngilizce görüntü yoksa). */
+  trOnly?: boolean;
   w: number;
   h: number;
   alt: { tr: string; en: string };
@@ -162,6 +164,15 @@ export const HOSTING_LABEL: Record<Hosting, { tr: string; en: string }> = {
 };
 
 const GH = 'https://github.com/ysfdurak/';
+
+/** Apache-2.0 ile açık kaynak olan depolar (geliştirici ve veri araçları, Aralık 2026 kararı). Diğerleri PolyForm Shield 1.0.0. */
+export const APACHE_DEPOLAR = ['sorgu-haritasi', 'measure-sieve', 'kiyas', 'sirdas', 'sentetik-veri-atolyesi', 'termin-olasiligi'];
+
+/** Projenin deposu Apache-2.0 mı? (tek depolu ve çok depolu projeler) */
+export function apacheMi(p: Project): boolean {
+  const adresler = [p.repo, ...(p.repos ?? []).map((r) => r.url)].filter(Boolean) as string[];
+  return adresler.length > 0 && adresler.every((u) => APACHE_DEPOLAR.some((d) => u.replace(/\/+$/, '').endsWith('/' + d)));
+}
 
 // Sitede yalnızca tamamlanmış ve yayına hazır projeler durur.
 // Pilotu süren ya da üzerinde çalışılan projeler (WDL, Sorter Studio, ShiftFlow, Mal Kabul,
@@ -627,6 +638,23 @@ export const PROJECTS: Project[] = [
       { src: '/img/emanet/plan.webp', srcEn: '/img/emanet/plan-en.webp', w: 1440, h: 900, alt: { tr: 'Eğitim planı: 60 saatlik bütçeyle kırmızı konu sayısı 4’ten 0’a; kişi başı haftalık sınırla haftalara yayılmış takvim', en: 'Training plan: with a 60-hour budget, red topics drop from 4 to 0; a schedule spread over weeks with a weekly limit per person' } },
       { src: '/img/emanet/cagri.webp', srcEn: '/img/emanet/cagri-en.webp', w: 1440, h: 900, alt: { tr: 'Çağrı aç (Usta): sorunu kendi cümlenle yaz, model konuyu tahmin eder; emin değilse sorar', en: 'Open a call (Usta): describe the problem in your own words and the model predicts the topic; when unsure, it asks' } },
     ],
+    mcp: {
+      url: 'https://emanet.ysfdurak.com/mcp',
+      tools: 20,
+      gorsel: false, // Claude içi ekran görüntüsü yok; uygulama görüntüleri galeride
+      lead: {
+        tr: "Emanet bir MCP sunucusu da sunar. Claude'a bağladığında hangi işlerin tek kişiye bağlı olduğunu, biri yokken ne olacağını, çağrıların nasıl çözüldüğünü ve riski en çok düşüren eğitim planını sohbetten sorabilirsin. Herkese açık bağlantı salt okunurdur ve sentetik demo verisiyle çalışır; giriş gerekmez.",
+        en: 'Emanet also runs an MCP server. Connect it to Claude to ask which work depends on one person, what happens when someone is away, how calls were solved and which training plan cuts the risk most. The public connection is read-only and uses synthetic demo data; no sign-in is needed.',
+      },
+      steps: {
+        tr: 'Claude → Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle|Ad: Emanet, adres: aşağıdaki MCP adresi|Bağlan (giriş ya da izin ekranı yok)|Yeni sohbette bir örnek dene',
+        en: 'Claude → Settings → Connectors → Add custom connector|Name: Emanet, URL: the MCP address below|Connect (no sign-in or consent screen)|Try an example in a new chat',
+      },
+      prompts: {
+        tr: ['Emanet’te hangi konular tek kişiye bağlı?', 'Elif iki hafta yoksa ne olur?', '“Yazıcı çevrimdışı” çağrıları daha önce nasıl çözüldü?', '40 saatlik bir çapraz eğitim planı öner'],
+        en: ['Which topics in Emanet depend on a single person?', 'What happens if Elif is away for two weeks?', 'How were “printer offline” calls solved before?', 'Suggest a 40-hour cross-training plan'],
+      },
+    },
     demo: {
       tr: 'Hesap gerekmez. Kurgusal bir deponun (Yıldız Ev & Yaşam) 28 kişisi ve altı aylık çağrılarıyla açılır. “Bugün” ekranındaki 30 saniyelik turla başla: bir çağrı aç, bir kişi üç hafta yoksa neyin durduğunu gör, 60 saatlik eğitim planı çıkar. İlk değişiklikte sana ait bir kopya açılır; başka ziyaretçiler görmez, kopya 24 saat sonra silinir ve demo her gece yeniden üretilir.',
       en: 'No account needed. It opens with 28 people and six months of calls from a fictional warehouse (Yıldız Ev & Yaşam). Start with the 30-second tour on the “Today” screen: open a call, see what stops if one person is away for three weeks, build a 60-hour training plan. Your first change opens a copy of your own; other visitors do not see it, it is deleted after 24 hours and the demo is regenerated every night.',
@@ -644,7 +672,7 @@ export const PROJECTS: Project[] = [
         'Devir süreci: ayrılan kişinin işleri aşamalarla devredilir, her aşama gerçek çağrıyla ölçülür; çıkışa yetişme kontrolü ve tutanak',
         'Otomasyon: kilit açma, kurulum talebi, toplu arıza gibi çağrılar üç seviyeli yetkiyle insansız çözülür; Teams, kimlik ve kurulum sistemleri demoda simüle edilir',
         'Gerçek veriyle sınandı: bir BT şirketinin ServiceNow kaydı (24.905 olay) sütun adları değiştirilmeden yüklendi; puanlanan 286 konunun hepsinde sonuç ayrı bir hesapla aynı çıktı',
-        'Aynı çekirdek MCP sunucusu olarak da çalışır (28 araç); Türkçe ve İngilizce arayüz',
+        'Aynı çekirdek MCP sunucusu olarak da çalışır (28 araç; herkese açık bağlantı salt okunur, 20 araç); Türkçe ve İngilizce arayüz',
       ],
     },
     en: {
@@ -660,7 +688,7 @@ export const PROJECTS: Project[] = [
         'Handover: a leaver’s work is handed over in stages, each stage measured with real calls; a check that it finishes before the last day, and a record',
         'Automation: calls such as unlocking accounts, installation requests and mass outages are resolved without a person under three permission levels; Teams, identity and installation systems are simulated in the demo',
         'Tested on real data: an IT company’s ServiceNow log (24,905 incidents) was loaded with its column names unchanged; for all 286 scored topics the result matched a separate calculation',
-        'The same core runs as an MCP server (28 tools); English and Turkish interface',
+        'The same core runs as an MCP server (28 tools; the public connection is read-only with 20 tools); English and Turkish interface',
       ],
     },
     decisions: {
@@ -729,8 +757,8 @@ export const PROJECTS: Project[] = [
       { src: '/img/pusula/benim-panom.webp', srcEn: '/img/pusula/benim-panom-en.webp', w: 1440, h: 900, alt: { tr: 'Benim panom: kişinin bugünkü gündemi ve hızlı iş ekleme', en: 'My board: personal agenda for today and quick task entry' } },
     ],
     demo: {
-      tr: 'Google hesabınla gir; sana ait, kurgusal bir depo ekibiyle dolu bir çalışma alanı açılır. Alan 7 gün sonra tümüyle silinir; gerçek kimseye e-posta gitmez.',
-      en: 'Sign in with Google and you get your own workspace with a fictional warehouse team; from this page the app and its sample data open in English. It is deleted entirely after 7 days and no email is sent to anyone.',
+      tr: 'Örnek veriyle dene: hesap istemeden sana ait, kurgusal bir depo ekibiyle dolu bir çalışma alanı açılır ve 24 saat sonra silinir. Google ile girersen alan 7 gün kalır ve Claude’a bağlayabilirsin. Gerçek kimseye e-posta gitmez.',
+      en: 'Try with sample data: no account needed, you get your own workspace with a fictional warehouse team, deleted after 24 hours; from this page the app and its sample data open in English. Sign in with Google to keep it for 7 days and connect Claude. No email is sent to anyone.',
     },
     mcp: {
       url: 'https://pusula.ysfdurak.com/mcp',
@@ -889,36 +917,36 @@ export const PROJECTS: Project[] = [
     },
     name: 'Diyalog Atölyesi',
     category: 'ekip',
-    turkishOnly: {
-      en: 'Built for Turkish-speaking managers: the characters answer in Turkish and the questions are scored on Turkish phrasing, so the app stays in Turkish. “Watch the sample session” shows a finished report without an AI call.',
-    },
     featured: true,
     hosting: 'vps',
     env: 'session',
     url: 'https://diyalog.ysfdurak.com/',
+    langParam: true, // uygulama ?lang=en okur (İngilizce sürüm)
     isaret: 'Diyalog Atölyesi',
     repo: GH + 'diyalog-atolyesi',
     tech: ['JavaScript', 'Node.js', 'Anthropic API', 'SQLite', 'MCP', 'Docker'],
     og: '/img/diyalog-atolyesi/og.jpg',
     shots: [
-      { src: '/img/diyalog-atolyesi/oturum.webp', w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
-      { src: '/img/diyalog-atolyesi/rapor.webp', w: 840, h: 860, alt: { tr: 'Rapor: 100 üzerinden skor ve beş boyut (açık uçlu soru, derinleşme, varsayımsız soru, bilgi keşfi, sonuç)', en: 'Report: a score out of 100 and five dimensions (open questions, follow-up depth, no leading questions, facts uncovered, conclusion)' } },
-      { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: sektör ve alan filtreleri, günün senaryosu bir depo konusu, her kartta üç farklı kök neden', en: 'Scenarios: sector and area filters, a warehouse topic as the scenario of the day, three root causes on every card' } },
+      { src: '/img/diyalog-atolyesi/oturum.webp', srcEn: '/img/diyalog-atolyesi/oturum-en.webp', w: 840, h: 860, alt: { tr: 'Oturum: durum, rolün ve karşındaki kişi; açık uçlu sorular gizli bilgileri tek tek açıyor, 5 soru hakkı', en: 'Session: the situation, your role and the other person; open questions unlock hidden facts one by one, 5 questions allowed' } },
+      { src: '/img/diyalog-atolyesi/rapor.webp', srcEn: '/img/diyalog-atolyesi/rapor-en.webp', w: 840, h: 860, alt: { tr: 'Rapor: 100 üzerinden skor ve beş boyut (açık uçlu soru, derinleşme, varsayımsız soru, bilgi keşfi, sonuç)', en: 'Report: a score out of 100 and five dimensions (open questions, follow-through, assumption-free questions, discovery, conclusion)' } },
+      { src: '/img/diyalog-atolyesi/senaryolar-depo.webp', srcEn: '/img/diyalog-atolyesi/senaryolar-en.webp', w: 840, h: 900, alt: { tr: 'Senaryolar: sektör ve alan filtreleri, günün senaryosu bir depo konusu, her kartta üç farklı kök neden', en: 'Home: play the scenario of the day or a sample session; sector and area filters, three root causes behind every scenario' } },
     ],
     video: {
       src: '/video/diyalog-tanitim-tr.mp4',
       poster: '/video/diyalog-tanitim-tr.webp',
-      srcEn: '/video/diyalog-promo-en.mp4',
-      posterEn: '/video/diyalog-promo-en.webp',
+      srcEn: '/video/diyalog-atolyesi-promo-en.mp4',
+      posterEn: '/video/diyalog-atolyesi-promo-en.webp',
       w: 1080,
       h: 1920,
       caption: {
         tr: '27 saniyede Diyalog Atölyesi: “Ekip isteksiz mi?” gibi yönlendirici bir soru yerine doğru soruyu sormak; senaryo seçimi, 5 soru hakkıyla oturum, beş boyutlu rapor ve “Şöyle sorabilirdin” önerisi. Görüntüler örnek oturumdan.',
-        en: 'Diyalog Atölyesi in 27 seconds (Turkish interface, English captions): choosing a scenario, a session with 5 questions, the five-dimension report and the “you could have asked” suggestion. Footage from the sample session.',
+        en: 'Diyalog Atölyesi in 28 seconds (English version): a session on the night-shift scenario, the five-dimension report and the scenario list with sector and area filters.',
       },
       loop: {
         src: '/video/diyalog-dongu-tr.mp4',
         poster: '/video/diyalog-dongu-tr.webp',
+        srcEn: '/video/diyalog-atolyesi-loop-en.mp4',
+        posterEn: '/video/diyalog-atolyesi-loop-en.webp',
         w: 1280,
         h: 720,
         alt: {
@@ -929,7 +957,7 @@ export const PROJECTS: Project[] = [
     },
     demo: {
       tr: 'Hesap gerekmez: bir senaryo seç, 5 soru sor, kök nedeni tahmin et; raporda her soru için “şöyle sorabilirdin” önerisi gelir. Günde 3 canlı oturum hakkın var. Yapay zekâ kullanmayan “Örnek oturumu izle” her zaman açık. Konuşma metni kaydedilmez, yalnızca anonim özet tutulur.',
-      en: 'No account needed: pick a scenario, ask 5 questions and guess the root cause; the report suggests a better way to ask each question. You get 3 live sessions a day, and “Örnek oturumu izle” (watch the sample session) works without an AI call. Conversations are not stored, only an anonymous summary. The interface is in Turkish.',
+      en: 'No account needed: pick a scenario, ask 5 questions and guess the root cause; the report suggests a better way to ask each question. You get 3 live sessions a day, and “See a sample session” works without an AI call. Conversations are not stored, only an anonymous summary. In English, all 166 scenarios are fully translated: the character speaks English and the report is written in English.',
     },
     tr: {
       tagline: 'Yöneticilerin doğru soru sormayı çalıştığı pratik alanı: karakter bildiğini ancak doğru soruya anlatır, sorular rubrikle puanlanır.',
@@ -2091,6 +2119,9 @@ for (const p of PROJECTS) {
 const TECH_EN: Record<string, string> = {
   'Access istemcisi': 'Access client',
   'DAX benzetim motoru': 'DAX emulation engine',
+  'Oyun kuramı (Nash dengesi)': 'Game theory (Nash equilibrium)',
+  'SQL ayrıştırıcı': 'SQL parser',
+  'Pyodide (tarayıcıda Python)': 'Pyodide (Python in the browser)',
 };
 export const techLabel = (t: string, lang: Lang) => (lang === 'en' ? TECH_EN[t] ?? t : t);
 /** Sayfanın diline göre proje adı. */

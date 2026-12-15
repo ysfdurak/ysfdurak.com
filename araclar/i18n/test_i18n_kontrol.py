@@ -30,6 +30,25 @@ def calistir(kod, katalog, html=None, *ek):
         return r.returncode, r.stdout + r.stderr, son
 
 
+class HariciAlan(unittest.TestCase):
+    def test_tireli_sektor_adi_eksikse_yakalanir(self):
+        # "E-ticaret" CSS sınıfına benziyor; harici_json_alanlar ile işaretli alanda yine de çeviri istenir (Diyalog, Aralık 2026)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'web')); os.makedirs(os.path.join(d, 'senaryolar'))
+            yaz(os.path.join(d, 'web', 'app.js'), "x = __('Kaydet');")
+            yaz(os.path.join(d, 'senaryolar', 'a.json'), json.dumps({'sektor': 'E-ticaret', 'baslik': 'Gizli-kalsin'}))
+            ayar = {'kaynaklar': ['web/app.js'], 'katalog': 'web/i18n-en.js', 'dokunma': [], 'dokunma_desen': [],
+                    'harici_json': ['senaryolar/*.json'], 'harici_json_alanlar': ['sektor']}
+            yaz(os.path.join(d, 'i18n.json'), json.dumps(ayar))
+            yaz(os.path.join(d, 'web', 'i18n-en.js'), 'window.I18N_EN = {"Kaydet": "Save"};\n')
+            r = subprocess.run([sys.executable, ARAC], cwd=d, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout); self.assertIn('E-ticaret', r.stdout + r.stderr)
+            self.assertNotIn('Gizli-kalsin', r.stdout + r.stderr)   # işaretsiz alan sayılmaz
+            yaz(os.path.join(d, 'web', 'i18n-en.js'), 'window.I18N_EN = {"Kaydet": "Save", "E-ticaret": "E-commerce"};\n')
+            r = subprocess.run([sys.executable, ARAC], cwd=d, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
 class Denetim(unittest.TestCase):
     def test_temiz(self):
         kod, cikti, _ = calistir("el.innerHTML = '<b>' + __('{0} raf', [n]) + '</b>';", {'{0} raf': '{0, plural, one {# rack} other {# racks}}'})

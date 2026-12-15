@@ -53,7 +53,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Tasarım incelemesinde: "Usta ile Emanet birbirine karşı mı çalışıyor?" sorusu.
 **Düzeltme:** Eğitim örnekleri çözüm kalitesiyle (süre) ağırlıklandırıldı; kime verileceğine açık kural (iş yükü, paylaştırma) karar veriyor.
 **Kural:** Geçmiş davranıştan öğrenen her modelde sor: etiket gerçekten istediğim şeyi mi ölçüyor, yoksa geçmişteki alışkanlığı mı? Model yetkinliği söylesin, karar okunabilir kuralda kalsın.
-**Koruma:** `HAKIMIYET.md` 2b bölümü; paylaştırma kuralı Öğrenme ekranından açılıp kapatılabiliyor.
+**Koruma:** Emanet deposunda `tests/test_politika.py`: kalite ağırlığı hızlı çözüme fazla, yavaşa az ağırlık verir; paylaştırma baskın uzmandan konuyu bilen yedeğe verir; değerlendirmede politika yoğunlaşması modelinkinden yüksek olamaz; canlı yönlendirmede yük dengelenir ve kural kapatılabilir. `HAKIMIYET.md` 2b bölümü anlatır.
 **Akış:** Hata bulunur (test, kullanıcı, ajan, denetim) → kök neden yazılır → düzeltme → genel kural → otomatik koruma (test, tarama, CI) → aynı kök neden tekrar ederse koruma bir basamak güçlenir
 **Anahtar:** etiket yanlılığı, kalite ağırlığı, model ve kural ayrı
 
@@ -173,7 +173,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Gerçek bilgisayarda kurulum; sonra aynı sorguyu menüden ve betikle yükleyip süreleri karşılaştırarak.
 **Düzeltme:** Yol bırakıldı (PR kapatıldı); mevcut Python, Power Query şablonu ve makro paketi yeterli bulundu. Bulgular ve kısmi düzeltmeler PR dalında.
 **Kural:** Power Query yüklemesini betikle (COM, `Connections.Add2`, `Refresh`) başlatma; kurulum betiği yalnız yapıyı kursun, veriyi kullanıcı Excel'in kendi Veri › Tümünü Yenile'siyle yüklesin. Belgeye yazılan süre gerçek bilgisayarda ölçülmeden yazılmasın; CI'daki motor süresi Excel'deki süreyi göstermez.
-**Koruma:** Otomatikleşmiyor: Excel ve COM davranışı CI'da (Windows runner'da masaüstü Excel yok) çalıştırılamaz. Bunun yerine Bütçe deposunda `.ps1` dosyaları CI'da Windows PowerShell 5.1 ile ayrıştırılır ve kullanıcı betiklerinde UTF-8 BOM denetlenir (PR #23 dalı); kurulum betiği değişince Windows'ta süre ölçümü canlı kontrol listesine madde olarak yazılır.
+**Koruma:** Güvenlik taramasının `excel-com-yukleme` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `ExcelComYukleme`): `.ps1`, `.vbs`, `.bas` ve `.py` dosyalarında `Connections.Add2`, `RefreshAll()` ya da bağlantı/sorgu tablosu `Refresh` çağrısı orta bulgudur. Excel'in kendi süresi CI'da ölçülemez; kurulum betiği değişince Windows'ta süre ölçümü canlı kontrol listesine madde olarak yazılır.
 **Anahtar:** Power Pivot, Power Query, COM otomasyonu, OLE eylemi bekleniyor, Connections.Add2, Expression.Evaluate, Formula.Firewall
 
 ### Doğru öğrenilen dilbilgisi konusu bir daha sorulmuyordu
@@ -558,6 +558,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
+**Nerede:** `araclar/guvenlik/tara.py` → `olcum-soz`, `gizlilik-baglantisi` (15 Aralık 2026)
+**Ne oldu:** Haftalık tarama, ağ isteği göndermeyen geri bildirim düğmesini eklediğimiz gün Duruş, Kıyas, Sırdaş, WDL ve beş projede "ölçüm adresi var" diye YÜKSEK bulgu açtı. Hiçbirinde istek yoktu.
+**Kök neden:** Kural adresi dosyanın tamamında arıyordu; ortak şablon adresi yalnız başlık yorumunda ("ölçüm düğmesinin yerine budur") anıyor.
+**Nasıl yakalandı:** Açık tarama kaydı (ysfdurak.com #321) elle incelendi; şablonda ağ çağrısı olmadığı kodda görüldü.
+**Düzeltme:** Bütünü yorum olan satırlar aranmaz. Satır sonundaki yorum ve yorumdan sonra kod gelen satır aranmaya devam eder: şüphede kalan satır alarm verir.
+**Kural:** Yanlış YÜKSEK alarm da hatadır: gerçek sızıntı aralarında kaybolur. Ortak şablon değişince tarama kuralları o şablonla da koşulur.
+**Koruma:** `araclar/guvenlik/test_tara.py` → `OlcumSozu` (site kontrolü): gerçek şablon temiz geçer; yükleyici, protokolsüz adres, HTML etiketi ve yorumdan sonra gelen kod yakalanır.
+**Anahtar:** yanlış alarm, ölçüm, gizlilik sözü, tara.py, yorum satırı, geri-bildirim.js
+
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
 **Nerede:** Ortak ölçüm, `sunucu/olcum/public/olcum.js` (9 Aralık 2026, kullanıcı bildirdi)
 **Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı halde kendi ziyaretleri ölçüm panelinde görünmeye devam etti.
@@ -646,6 +656,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CodeQL, aynı köken, çift HTML çözme, iç araç girdisi
 
 ## Sunucu, yük ve yayın
+
+### Gece ajanı Destek'e dört gece giremedi: yük bütün demo alanlarını doldurmuştu (tekrar)
+**Nerede:** Destek Merkezi `tests/yuk/senaryo.py` · ortak `sablonlar/kurum-paketi/yuk/ajan.py`, `ortak/calistir.sh` (15 Aralık 2026)
+**Ne oldu:** 14 Aralık'taki düzeltmeden (421 Host denetimi, destek-merkezi #31) sonra ajan yine 0 adım attı; bu kez "Örnek verilerle dene"ye basıyor ama "Genel bakış" gelmiyordu. k6 tertemizdi (p95 3 ms).
+**Kök neden:** Ajan yük tepeye çıkınca (5. dakika) başlıyor; 1000 ziyaretçi 200 demo alanının (`DEMO_MAX`) hepsini ilk dakikada açtığı için sunucu ona 503 "Demo alanları şu an dolu" diyordu. Önceki düzeltme yüksüz denenmişti, bu yüzden ikinci engel görünmedi.
+**Nasıl yakalandı:** Sabah kontrolü; günlükte `POST /api/demo` 36.753 iş kuralı reddi ile ajanın takıldığı adım yan yana okundu.
+**Düzeltme:** Senaryoya isteğe bağlı `hazirla(adres)`: ajan yük başlamadan bir alan ayırır, `--bekle` kadar bekler, her persona aynı alana "Kaldığın yerden devam et" ile döner. `DEMO_MAX` gevşetilmedi.
+**Kural:** Yük altında koşan bir denetimin düzeltmesi, yükün ürettiği koşulda (kota dolu, sınır aşılmış) denenir; sınırlı kaynağa ihtiyacı olan denetim kaynağını yük başlamadan ayırır.
+**Koruma:** `destek-merkezi/tests/yuk/test_senaryo.py` → `test_demo_alanlari_dolunca_ayrilan_alanla_girer` (gerçek Chromium; alanlar 503'e kadar doldurulur, her rol iki kez girer), `ajan.yml` ile her PR'da; ortak taraf `sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py` (site kontrolü).
+**Anahtar:** Destek, ajan, demo alanı, DEMO_MAX, 503, yük testi, hazirla, kota
+
+### Zimmet demo alanını her açışta bütün şemayı yeniden derliyordu
+**Nerede:** Zimmet `server/store.js`, `server/alanlar.js` (15 Aralık 2026)
+**Ne oldu:** Dört gece üst üste yük testinin bir kipinde p95 9–14 ms yerine 399–609 ms çıktı, kip geceden geceye değişti ve ajan o kipte sayfayı 30 saniyede açamadı.
+**Kök neden:** 400'den çok etkin ziyaretçide bellekte açık tutulan 100 alan yetmiyor, neredeyse her istek SQLite dosyasını yeniden açıyor; her açılış da 20 `CREATE … IF NOT EXISTS` satırını yeniden derliyordu (işlemcinin %19'u). Tek çekirdeklik döngü sınırda çalıştığı için GitHub'ın yavaş makinesi geldiği gece taşıyordu: aynı iş iyi gecede 177 sn, kötü gecede 363 sn işlemci.
+**Nasıl yakalandı:** İyi ve kötü gecenin işlemci profilleri ile `TANI` satırları (olay döngüsü 21 ms'den 630 ms'ye) karşılaştırıldı.
+**Düzeltme:** Dosyanın şema özeti `PRAGMA user_version`'da tutulur, güncelse şema ve göç atlanır (açılış 0,28 → 0,15 ms); açık alan sınırı 200 (bellek ~22 MB artar, sınırın altında).
+**Kural:** "Makine farkı" denen dalgalanma aynı hedefte üç gece sürerse profil karşılaştırılır: yavaş makine yalnız sınırda çalışan kodu gösterir. Sık açılan veritabanında şema denetimi sürüm numarasıyla atlanır, numara şemadan türetilir.
+**Koruma:** `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.
+**Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
+
+### Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu
+**Nerede:** ysfdurak.com · `.github/workflows/ghcr-gorunurluk.yml`, bütün ghcr paketleri (14 Aralık 2026)
+**Ne oldu:** Termin ve Pusula paketleri 6 günde 2'şer indirme gösteriyordu. Paket sayfasındaki günlük döküm ikisinin de 9 Aralık'ta olduğunu, o gün ghcr görünürlük denetiminin iki kez elle çalıştırıldığını gösterdi: indirmelerin tamamı bizdendi. Depo klonları da aynı sorunu taşıyor: her CI işi ve her Cloudflare Workers Builds derlemesi bir klon sayılıyor.
+**Kök neden:** Denetim "imaj herkese açık mı" sorusunu manifesti GET ile çekerek soruyordu; GitHub bunu indirme sayar. Sayaçların kimin ürettiği ayrılmadan okunuyordu.
+**Nasıl yakalandı:** Kullanıcı paket indirmelerinden organik kullanıcıyı ayırmak istedi; sayfadaki 30 günlük döküm iş akışı çalışmalarıyla karşılaştırıldı.
+**Düzeltme:** Denetim etiket listesine (`/v2/<paket>/tags/list`) geçti; indirme sayılmaz, gizli pakette yine yetki hatası verir. `araclar/istatistik/arsiv.py` her gün sayaçları arşivler ve bizim ürettiğimizi (CI işleri, Workers Builds, denetim çalışmaları, `kendi-indirmeler.json` kayıtları) çıkarıp organik sayıyı yazar.
+**Kural:** Kendi paketimizi, Release dosyamızı ya da imajımızı otomatik indiren hiçbir iş yazılmaz; gerekiyorsa `kendi-indirmeler.json`'a kural eklenir. Elle indirme yapılırsa (deneme, kurum provası) aynı dosyaya bir satır yazılır.
+**Koruma:** `araclar/istatistik/test_arsiv.py` → `SayaciSisirenOtomasyonYok`: iş akışları, şablonlar, sunucu betikleri ve araçlarda manifest GET'i, `docker pull ghcr.io/ysfdurak/…`, `gh release download` ve Release indirme adresi arar; her PR'da (site-kontrolu).
+**Anahtar:** organik kullanım, indirme sayacı, ghcr, klon, CI, ölçüm
+
+### Kurum paketi lisans dosyası yoksa sessizce lisanssız çıkacaktı
+**Nerede:** Ortak kurulum kiti · `araclar/kurulum/statik_paket.py`, `.github/workflows/sunucu-kurulum-kiti.yml` (14 Aralık 2026)
+**Ne oldu:** Altı araç Apache-2.0'a geçerken lisans dosyasının adı `LICENSE.md`'den `LICENSE`'a değişti. Paketleyici yalnız `LICENSE.md`'yi arıyor, bulamazsa hiçbir şey demeden atlıyordu (`os.path.exists` / `|| true`); bir sonraki sürümün kurum paketi lisanssız ve NOTICE'sız çıkacaktı. Apache-2.0 dağıtılan kopyada NOTICE'ı şart koşar.
+**Kök neden:** Dosya adı sabit yazılmıştı ve eksik dosya hata değil "isteğe bağlı" sayılmıştı.
+**Nasıl yakalandı:** Lisans geçişinden önce `LICENSE.md` geçen bütün yerler tarandı; ortak iş akışları da tarandı.
+**Düzeltme:** Paketleyici `LICENSE.md` ya da `LICENSE`'ı bulur, NOTICE varsa ekler; ikisi de yoksa paket çıkmaz (çıkış 1). Sunucu kitinde de aynı. Tarayıcı Apache depoda NOTICE yoksa uyarır.
+**Kural:** Dağıtılan pakete girmesi zorunlu bir dosya (lisans, NOTICE) "yoksa atla" diye kopyalanmaz; yoksa iş durur. Dosya adı tek yerde sabit yazılmaz, bilinen adların listesi denenir.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_apache_lisans_ve_notice_pakete_girer`, `test_lisanssiz_paket_cikmaz`; `araclar/guvenlik/test_tara.py` → `ApacheNotice`; her PR'da.
+**Anahtar:** lisans, NOTICE, Apache-2.0, kurum paketi, sessiz atlama, kurulum kiti
 
 ### Aynı compose adı başka projeyi durdurabiliyordu
 **Nerede:** VPS · Destek ve Pusula `deploy/` klasörleri
@@ -830,7 +880,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Panelde sıfır ziyaret görülünce inceleme (ysfdurak.com #194).
 **Düzeltme:** Ziyaret ölçümü kendi servisimizde (`olcum.ysfdurak.com`), sayfa hızı Lighthouse işinde kaldı; `NASIL-CALISIR.md` cümlesi düzeltildi.
 **Kural:** Panelde "açık" görünen bir ölçüm, veri geldiği görülmeden çalışıyor sayılmaz; bir haftalık sıfır, kurulum hatasıdır.
-**Koruma:** Otomatikleşmiyor: dış panelin okunmasıdır ve RUM kapatıldı. Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json`: "Web Analytics/RUM … koda bir şey eklemeden çalışır" türü iddia belgeye dönerse eski karar taraması bulgu verir (test: `test_eski_karar.py` → `test_rum_iddiasi_gercek_listeyle_yakalanir`). Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.
 **Anahtar:** Cloudflare RUM, beacon, CSP, sıfır veri, panelde açık
 
 ### Görsel fark testi her gece kırmızıydı, gerçek bulgu gürültüde kaldı
@@ -942,7 +992,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Yayından önce her iddiayı kodda ve belgede arama.
 **Düzeltme:** İddialar kodla düzeltildi ya da çıkarıldı.
 **Kural:** "Senin projelerinde" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır.
-**Koruma:** `proje-dokumani` becerisinin dürüstlük bölümü; kaynak denetimi alıntıları.
+**Koruma:** `tools/kitapcik-iddia-kontrol.py` (site kontrolü, her PR; test: `tools/test_kitapcik_iddia.py`): her "Senin projelerinde" paragrafı kod yolu, PR numarası, tarih ya da [doğrulanacak] gösterir. 14.12.2026'daki kaynaksız satırlar tabanda (`tools/kitapcik-iddia-taban.json`); yeni ya da değişen satır kurala uymalı, taban yalnız küçülür. Soru bankalarındaki alıntıları `tools/ogrenme-kontrol.mjs` koda karşı denetler.
 **Anahtar:** kodda ara, doğrulanacak, uydurma yok
 
 ### Yeni ürün kararı bütün belgelere yayılmadı (tekrar)
@@ -987,6 +1037,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Arayüz
 
+### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
+**Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
+**Ne oldu:** 390 px ekranda "Geri bildirim ver" düğmesi alt gezinme çubuğundaki "Profil" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi.
+**Kök neden:** Düğme her sayfada alttan 16 px'e sabitti; şablon testinin sayfasında alt menü yoktu.
+**Nasıl yakalandı:** Gece koşan statik ajanın telefon personası "Profil"e tıklayamadı; `elementFromPoint` ile örten öğe bulundu.
+**Düzeltme:** Düğme, altında alta yapışık ve düğme/bağlantı içeren sabit bir çubuk varsa onun üstüne çıkar; çubuk sonradan çizilirse ya da gizlenirse yeri güncellenir. Bütün kopyalar eşitlendi.
+**Kural:** Sayfaya sonradan eklenen sabit (fixed) öğe, alt menüsü olan bir sayfada 390 px'te denenir; kontrol öğesinin görünmesi yetmez, ortasına gerçekten tıklanır.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince yerine dönüş, düz bildirimde yer değişmemesi. Kopyalar `tara.py` `kopya-sapma` ile bağlı.
+**Anahtar:** geri bildirim, alt menü, sabit öğe, telefon, 390 px, örtme, İngilizce Atölyesi, şablon
+
+### Türkçe ziyaretçi her açılışta kullanılmayan İngilizce kataloğu indiriyordu
+**Nerede:** Emanet `web/index.html` (15 Aralık 2026)
+**Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) 4025 ms ile bütçeyi (4000 ms) aştı.
+**Kök neden:** 234 KB'lık `i18n-en.js` dilden bağımsız, ilk boyamayı bekleten sırada yükleniyordu; arayüz büyüdükçe katalog da büyüdü.
+**Nasıl yakalandı:** Gece istemci performansı testi (yeni yayın aşımı).
+**Düzeltme:** `web/i18n-yukle.js` kataloğu yalnız dil İngilizceyse yükler; yerel ölçümde LCP 3,78 → 2,63 sn.
+**Kural:** Yalnız bir dilde ya da kipte gereken büyük dosya, o dil ya da kip seçilmeden indirilmez.
+**Koruma:** `emanet/tests/test_ingilizce.py` → `test_ingilizce_katalog_yalniz_ingilizcede_iner` (her PR); bütçeyi her gece `.github/workflows/istemci-performans.yml` ölçer.
+**Anahtar:** LCP, i18n, katalog, ilk açılış, Emanet, istemci performansı
+
 ### Görüşme soruları İngilizce ekranda Türkçe kaldı
 **Nerede:** Emanet · devir süreci, `emanet/devir.py` `GORUSME_SORULARI` (14 Aralık 2026)
 **Ne oldu:** Bilgi aktarım görüşmesinin beş sorusu katalogda İngilizce karşılığıyla duruyordu ama İngilizce ekranda Türkçe görünüyordu.
@@ -1027,6 +1097,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/i18n.test.ts` 5b: İngilizce vitrindeki bütün geçmiş kayıtları çevrilir ve hiçbirinde Türkçe harf kalmaz (ivme-oneri-kaizen CI, test betiği); 5c: demo çalışanının adı tekil, birim başına en fazla iki konum.
 **Anahtar:** i18n, geçmiş kaydı, aşama geçişi, birleşik metin, İvme, vitrin verisi
 
+### Ortak geri bildirim düğmesi sözlükteki kanon adı kullanmıyordu
+**Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · köşe düğmesi (14 Aralık 2026)
+**Ne oldu:** Video İş Etüdü ve diğer ölçülen projelerde köşe düğmesi "Geri bildirim / Feedback" yazıyordu; İvme ve Duruş'un kendi düğmeleri "Geri bildirim ver / Give feedback". Aynı iş iki adla görünüyordu.
+**Kök neden:** 9 Aralık'taki ad turu proje depolarını taradı; ortak betiğin içindeki metin `tara.py` `ortak-ad` kuralının kapsamında değildi. Sözlükte İngilizce kanon da yoktu.
+**Nasıl yakalandı:** Uzman geri bildirimi öncesi üç aracın geri bildirim yolu yerelde gerçek Chromium'la denenirken.
+**Düzeltme:** Düğme "Geri bildirim ver / Give feedback" (olcum.js 9); sözlüğe `kanon_en` eklendi.
+**Kural:** Ortak bileşenlerdeki kullanıcıya görünen adlar da sözlük kanonuna uyar; İngilizce karşılık da sözlükte tutulur.
+**Koruma:** `sunucu/olcum/test/tarayici_dil_test.py` düğme metnini `araclar/portfoy/sozluk.json` kanonundan (TR ve `kanon_en`) okuyup karşılaştırır; kanon değişip betik değişmezse test kırılır.
+**Anahtar:** olcum.js, geri bildirim, ortak ad, sözlük, kanon_en, tutarlılık
+
 ### Geri bildirim düğmesi uygulamanın sonradan seçtiği dili izlemedi
 **Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · Video İş Etüdü İngilizce kip (10 Aralık 2026)
 **Ne oldu:** `?lang=en` ile açılan Video İş Etüdü'nde her şey İngilizceydi ama sağ alttaki düğme "Geri bildirim" yazıyordu.
@@ -1036,6 +1116,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Ortak bileşen dili bir kez okuyorsa uygulamanın sonradan dil değiştirmesini de karşılamalı; iki dilli projede dil düğmesine basıp ortak bileşenlere de bakılır.
 **Koruma:** `sunucu/olcum/test/tarayici_dil_test.py` (gerçek Chromium, `site-kontrolu.yml`): lang="tr" açılan sayfa "en" yapılınca düğme "Feedback" olur; `data-dil` sabitse değişmez. Düzeltme olmadan test başarısız olur.
 **Anahtar:** olcum.js, geri bildirim, i18n, html lang, MutationObserver, ortak bileşen, Video İş Etüdü
+
+### Kurum kurulumunda "Geri bildirim ver" yoktu, tarama ölçüm betiğini yol saydı
+**Nerede:** İvme, Kalkan, Kıvılcım, Nabız, Termin, Zimmet · ölçüm yükleyicisi (15 Aralık 2026; 14 Aralık'ta aynı iş yedi projede yapıldı)
+**Ne oldu:** Altı projede ortak ölçüm düğmesi yalnız resmî demoda yükleniyordu; kurum kurulumunda ve yerel kopyada kullanıcının görüşünü iletecek hiçbir yol yoktu. İvme'de kenar çubuğundaki düğme ölçüm hazır değilse gizleniyordu.
+**Kök neden:** `geri-bildirim-yolu` kuralı `olcum.ysfdurak` geçen dosyayı yol sayıyordu; yükleyicinin yalnız resmî adreste çalıştığını bilmiyordu. 14 Aralık turu projeleri tek tek seçti, tarama eksik kalanları göstermedi.
+**Nasıl yakalandı:** Kullanıcının "turun son parçası" isteği; altı depo için ölçüm yükleyicisi tek tek okundu.
+**Düzeltme:** Resmî demo dışında `sablonlar/geri-bildirim` kopyası yüklenir. Sunucu projelerinde kurum hazır imaj kullandığı için adres ve kapatma ortamdan meta etiketine yazılır (`<PROJE>_GERI_BILDIRIM_ADRES`, `=kapali`); İvme'de `/api/auth` ile gelir; Kıvılcım'da meta etiketinde, alt bilgideki düğmeyle.
+**Kural:** Ölçüm yükleyicisi koşullu ise (yalnız resmî adres) aynı yerde kurum kipi dalı da yazılır; kurum hazır imajla kuruluyorsa ayar dosyada değil ortam değişkeninde olur. Kural yalnız seçilen projelere değil, kurum kiti olan bütün depolara aynı gün uygulanır.
+**Koruma:** `araclar/guvenlik/tara.py` → `kurum-geri-bildirim` (haftalık güvenlik taraması): kurum kiti ve ölçüm yükleyicisi olan arayüzlü depoda `geri-bildirim.js` kopyası yoksa bulgu. Test: `araclar/guvenlik/test_tara.py` → `test_kurum_geri_bildirim`; kural ana daldaki altı depoyu buldu, portföyün geri kalanında bulgu yok. Projelerde: `tests/geri-bildirim.test.js` (Kalkan, Nabız, Zimmet), `tests/sunucu.test.ts` (Termin), `tests/olcum.integration.cjs` (İvme).
+**Anahtar:** geri bildirim, kurum kurulumu, olcum.js, resmî demo, hostname, tara.py, kurum-geri-bildirim, ortam değişkeni
+
+### Statik kurum paketi geri bildirim şablonunu "ölçüm kalıntısı" sayıp durdu
+**Nerede:** `araclar/kurulum/statik_paket.py` → `kalinti()` · Kıvılcım kurum paketi (15 Aralık 2026)
+**Ne oldu:** `geri-bildirim.js` eklenmiş statik projenin kurum paketi "Ölçüm/izleme kalıntısı: geri-bildirim.js" diyerek çıkış kodu 1 ile durdu.
+**Kök neden:** Şablonun baş yorumu ortak ölçümün alan adını anıyor ("olcum.ysfdurak.com yerine budur"); `kalinti()` bu adı dosyanın herhangi bir yerinde arıyor. Şablonu taşıyan bütün statik projelerin (Duruş, Kıyas, İş Etüdü, İngilizce…) bir sonraki kurum paketi de aynı yerde duracaktı.
+**Nasıl yakalandı:** Kıvılcım'ın kurum paketi yerelde üretilip gerçek Chromium'da denenirken.
+**Düzeltme:** Başında şablon kaynağı yazan `geri-bildirim.js`'te ölçüm adı yalnız yorum satırlarında geçiyorsa kalıntı sayılmaz; kodda geçerse yine durdurur. İlk sürüm bayt bayt karşılaştırıyordu; aynı gün şablon güncellenince (#318) eski kopyalar yeniden duracaktı, sürümden bağımsız yapıldı. Şablonun kendisi değişmedi (kopyalar `kopya-sapma` vermesin diye).
+**Kural:** Ortak şablon eklenince onu işleyen paketleyici ve tarayıcılar o şablonla bir kez çalıştırılır; "dışarıya istek yok" diyen dosya da metninde adres geçirebilir.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_geri_bildirim_sablonu_kalinti_sayilmaz` (gerçek şablonla ve önceki sürümüyle paket çıkar; kodunda ölçüm adı geçen kopyada durur; `site-kontrolu.yml`).
+**Anahtar:** statik_paket.py, kurum paketi, kalıntı, geri-bildirim.js, yanlış pozitif, Kıvılcım
+
+### Yeni ortak betik sayfa başına bir istek ekledi, genel hız sınırı duman testinde 429 verdi
+**Nerede:** Nabız `server/app.js` genel istek sınırı (aynısı Kalkan, Zimmet, Arıza Defteri) · nabiz#40 CI (15 Aralık 2026)
+**Ne oldu:** Kurum kipine `geri-bildirim.js` eklenince Nabız'ın tarayıcı duman testi İngilizce turda `.kpi` / `.qr img` beklerken zaman aşımına uğradı; `/v1` istekleri 429 alıyordu.
+**Kök neden:** IP başına genel sınır (Nabız 90/dk) bellekten sunulan arayüz dosyalarını da sayıyordu. Her sayfa açılışı bir dosya daha istedi; sınıra yakın çalışan test aştı. Kurumda ekip tek NAT IP'sini paylaştığı için aynı durum sahada da olurdu.
+**Nasıl yakalandı:** PR CI'ı; yerelde ana dal geçti, dal varsayılan sınırla kaldı, `DAKIKALIK_ISTEK=1000` ile geçti.
+**Düzeltme:** GET/HEAD ile istenen ve bellekte duran arayüz dosyaları genel sınıra girmez; API girer. Nabız, Kalkan, Zimmet ve Arıza Defteri'ne aynı gün uygulandı.
+**Kural:** Ortak bir istemci betiği eklerken projenin istek sınırı sayfa başına istek sayısına göre yeniden düşünülür; sınır API'yi korur, statik dosyayı değil.
+**Koruma:** Nabız, Kalkan, Zimmet `tests/geri-bildirim.test.js` → düşük sınırla arayüz dosyaları hep 200, API 429 (her PR'da `npm test`); Nabız `tests/tarayici/duman_test.py` (CI) varsayılan sınırla çalışır.
+**Anahtar:** hız sınırı, 429, statik dosya, geri-bildirim.js, NAT, duman testi, Nabız, Kalkan, Zimmet, Arıza Defteri
 
 ### Excel web'de engellenen yeni pencere anlamsız hata verdi
 **Nerede:** Sırdaş Excel eklentisi, `eklenti/eklenti.js` → maskeli kopyayı açma (`Excel.createWorkbook`) (9 Aralık 2026)
@@ -1073,7 +1183,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Aynı sözcük iki farklı tanımla kullanılıyordu.
 **Düzeltme:** Sayı değiştirilmedi, fark adlandırıldı ("metin kutusu, resim ya da şekil").
 **Kural:** Ekranda aynı sözcük her yerde aynı tanımla kullanılır; farklı tanım gerekiyorsa farklı ad.
-**Koruma:** Otomatikleşmiyor: aynı kelimenin iki ekranda farklı tanımla kullanıldığı koddan görünmez, anlam sorunudur. `kullanici-gozuyle-inceleme` becerisinin 7. adımı ekran planına terim sözlüğü yazdırır; yayın denetimi plana uymayan terimi bulgu sayar.
+**Koruma:** Measure Sieve deposunda `tests/lineage.test.mjs` → "Aynı kelime her ekranda aynı sayı": Belgele'deki görsel sayısı Sayfalar'dakine eşit, Temizle'nin toplamıyla fark adlandırılarak (metin kutusu, resim, şekil) eşleşir. Yeni terimler için `kullanici-gozuyle-inceleme` becerisinin terim sözlüğü adımı sürer.
 **Anahtar:** tek tanım, farkı adlandır
 
 ### Başlıksız iki kart tek görsel sayılıyordu
@@ -1303,7 +1413,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** `araclar/gorsel/gorsel.py` konsol denetimi; yerelde Playwright ile açılıştaki istekler izlendi. Ortak ajan "Failed to load resource" iletilerini elediği için göremedi.
 **Düzeltme:** Pusula'da açılış `GET /api/session`'a soruyor (oturumsuzda 200 ve `session:false`, oturumla alan listesi); Destek'te herkese açık `/api/startup` `oturum` alanını döner, `/api/state` yalnız oturum varken istenir, giriş ekranında yenileme yok. Korumalı uçlar ve `/mcp` yetkisiz isteğe 401 vermeye devam ediyor.
 **Kural:** Ziyaretçi için beklenen durum (oturum yok, boş liste) 2xx ve durum bilgisiyle söylenir; 401 yalnız korumalı kaynağa yetkisiz istekte döner. Arayüz korumalı ucu "deneyip" hataya bakarak karar vermez. Bir uyarıyı `beklenen.json`'a almadan önce gerçekten kaçınılmaz olup olmadığı sorulur.
-**Koruma:** Pusula `tests/e2e/pilot.mjs` (oturumsuz açılışta masaüstü ve 390 px'te konsol hatası ve 4xx/5xx yanıt yok) ve sunucu testleri; Destek `tests/yuk/test_senaryo.py` (ziyaretçi açılışı ve demodan çıkış sonrası konsol hatası ya da 4xx yok), `tests/demo.test.mjs`. İki sitenin `beklenen.json` satırı, düzeltmeler VPS'e çıkınca kaldırılır; kalırsa yeni bir 401 gerilemesini saklar.
+**Koruma:** Pusula `tests/e2e/pilot.mjs` (oturumsuz açılışta masaüstü ve 390 px'te konsol hatası ve 4xx/5xx yanıt yok) ve sunucu testleri; Destek `tests/yuk/test_senaryo.py` (ziyaretçi açılışı ve demodan çıkış sonrası konsol hatası ya da 4xx yok), `tests/demo.test.mjs`. İki sitenin `beklenen.json` satırı düzeltmeler VPS'e çıkınca (14 Aralık) kaldırıldı; görsel testin kendi testi artık gerçek listeye değil kendi deneme listesine (`GORSEL_BEKLENEN`) bakıyor, liste boşalınca da koruma çalışıyor.
 **Anahtar:** 401, Failed to load resource, oturumsuz açılış, HttpOnly, /api/session, /api/startup, beklenen.json, görsel fark testi
 
 ### Dil düğmesi eklenince üst çubuk telefonda taştı
@@ -1338,6 +1448,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Claude'un çalışma ortamı
 
+### Kaynak dalının sürüm özetleri güncellenmeden PR açıldı
+**Nerede:** Kesit Power BI `kaynak` dalı · `release-manifest.json`, `tests/artifact.cjs` (14 Aralık 2026)
+**Ne oldu:** Yeni ders PR'ında (kesit-powerbi #46) değişen 16 kaynak dosyasının SHA-256 özetleri `release-manifest.json`'da eski kaldı; CI'daki "recovery" işi kırmızı döndü, birleştirme bekledi.
+**Kök neden:** `main` dalının özet denetimi (`tests/manifest.cjs`) yerelde çalıştırılmıştı ama `kaynak` dalının kendi denetimi (`tests/artifact.cjs`) çalıştırılmamıştı; `pr.sh` yalnız PWA kapılarını önden çalıştırıyordu.
+**Nasıl yakalandı:** Birleştirmeden önce PR kontrolleri okunurken.
+**Düzeltme:** Özetler güncellendi, CI yeşil, PR birleşti.
+**Kural:** Bir depoda sürüm özeti tutan dosya varsa, PR açmadan önce o deponun özet denetimi yerelde çalışır.
+**Koruma:** `araclar/claude/pr.sh` → `on_kontrol`: depoda `tests/artifact.cjs` ya da `tests/manifest.cjs` varsa çalıştırır, kırmızıysa dal gönderilmez.
+**Anahtar:** release-manifest, SHA-256, kapı yerelde, pr.sh, Kesit
+
+### Sayfa metni taramasıyla "örnek yok" denildi, oysa düğme vardı
+**Nerede:** Claude'un çalışma alanı · Firecrawl ile sayfa kontrolü, Duruş (14 Aralık 2026)
+**Ne oldu:** Uzman geri bildirimi öncesi kontrolde Duruş için "ana sayfa boş açılıyor, hazır örnek görünmüyor" diye yazdım. Oysa açılışta "▶ 1 dakikada örnekle dene" düğmesi gerçek bir kareyle REBA, RULA ve OWAS'ı hesaplıyor. Kullanıcı düzeltti.
+**Kök neden:** Sayfa metnine dönüştürülen kazımada (markdown) düğme metinleri ve tek sayfa uygulamanın gizli bölümleri eksik kalıyor; "görünmüyor" bulgusu kaynakta aranmadan yazıldı. (İçerikten gelen ad sorunuyla aynı aile: araç çıktısı ekranın kendisi değil.)
+**Nasıl yakalandı:** Kullanıcı ("hazır video kullanmıştık aslında"); depoda `data-demo` arandı.
+**Düzeltme:** Belge düzeltildi; asıl eksik (geri bildirim yolu) durus-ergonomi #55 ile eklendi.
+**Kural:** Bir projede bir özelliğin "olmadığı" ancak kaynakta aranarak (`grep`) ya da gerçek tarayıcıda o ekrana gidilerek söylenir; metin kazıması yalnız "var" kanıtı olabilir.
+**Koruma:** Otomatikleştirilemiyor (Claude'un değerlendirme adımı); kural bu defterde ve her proje işinin başında defter okunur (`proje-yasam-dongusu` 0. adım). Zayıf koruma: inceleme becerilerinin bulgu şablonuna kanıt satırı eklenmesi ayrıca önerildi.
+**Anahtar:** Firecrawl, kazıma, markdown, yok bulgusu, kanıt, örnek düğmesi, Duruş
+
 ### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
 **Nerede:** Claude'un çalışma alanı · tarayıcı paneli `read_page` (10 Aralık 2026)
 **Ne oldu:** İvme, Duruş ve Video İş Etüdü'nde kart biçimli düğmeler (`<button><b>Başlık</b><small>Açıklama</small></button>`) ağaçta adsız göründü. Bunu kullanıcı gözüyle inceleme testine "erişilebilir adı yok" diye girdi olarak verdim; yedi incelemenin yedisi bunu engelleyici bulgu saydı.
@@ -1345,7 +1475,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** İvme'de düzeltme yapmak için koda bakınca düğmenin görünür metni olduğu görüldü; `outerHTML` ile üç projede doğrulandı.
 **Düzeltme:** Yanlış bulgu test girdisinden ve doğru cevap listesinden çıkarıldı; hiçbir projede kod değişmedi.
 **Kural:** Araç çıktısındaki "adsız düğme" bulgusu raporlanmadan önce `outerHTML` ya da `innerText` ile doğrulanır; doğrulanmadıysa "doğrulanmalı" diye yazılır, engelleyici sayılmaz.
-**Koruma:** Otomatikleşmiyor: araç Claude'un ortamında, depoda değil. Kural inceleme becerisinin kanıt kurallarına yazıldı (multi-lens-review → Evidence rules); bu kayıt `CLAUDE.md`'deki ortam notlarının kaynağıdır.
+**Koruma:** Görsel fark testi (`araclar/gorsel/gorsel.py`, her gün; test: `araclar/gorsel/test_gorsel.py` → kart ve simge düğmesi): canlı sitelerde erişilebilir adı boş düğme ve bağlantıyı Chromium'un hesapladığı addan (iç öğelerden gelen ad dahil) bulur. Adsız düğme bulgusu artık tarayıcı aracından değil bu testten gelir; araç "adsız" derse önce `outerHTML` ile doğrulanır.
 **Anahtar:** read_page, erişilebilirlik ağacı, accessible name, yanlış bulgu, tarayıcı paneli, inceleme
 
 ### Sığ klonda "unrelated histories"
@@ -1372,7 +1502,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu.
 **Düzeltme:** Düğmeler sayfa içinden JavaScript ile tıklandı (`el.click()`), sonra ekran görüntüsü alındı.
 **Kural:** Önizlemede ilk tıklama etkisizse aynı yolu tekrar etme; JS tıklamasıyla dene ve sonucu sayfadan oku.
-**Koruma:** Otomatikleşmiyor: oturumun önizleme ortamına ait, depodaki koddan görünmez. `CLAUDE.md` → "Claude'un çalışma ortamı" bölümü; her oturumda yüklenir.
+**Koruma:** `araclar/onizleme/tikla.py` (test: `araclar/onizleme/test_tikla.py`, site kontrolünün altyapı işinde gerçek Chromium ile): önce Playwright tıklaması, sayfa değişmezse `el.click()`, sonucu sayfadan okur ve hangi yolun işe yaradığını söyler. Önizlemede ve yerel denemede tıklama bu yardımcıyla yapılır (`CLAUDE.md` → "Claude'un çalışma ortamı").
 **Anahtar:** JS tıklaması, önizleme çerçevesi
 
 ### Liste sayfası yüklenmeden "boş" denildi
@@ -1381,7 +1511,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kök neden:** Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu.
 **Düzeltme:** Sayfa 15 saniye beklenip satırlar (`tr`) tek tek okundu ve madde düzeltildi.
 **Kural:** "Boş" ya da "yok" demek için sayfada açık bir boş durum metni (ör. "No URL Rewrite Rules created", "You do not have any routes") görülmeli. Yalnız başlık satırı gelmesi boş anlamına gelmez. Yeni yazıyı aynı sayfanın eski ekran açıklamasıyla karşılaştır.
-**Koruma:** Otomatikleşmiyor: dış panelin okunmasıdır. `CLAUDE.md` → "Claude'un çalışma ortamı": "boş/yok" yalnız sayfadaki açık boş durum metniyle yazılır ve kitapçığa ekran görüntüsüyle girer.
+**Koruma:** `tools/kitapcik-iddia-kontrol.py` kural 2 (site kontrolü, her PR): Cloudflare, GitHub ve VPS kitapçıklarında "boş / kural yok / kullanılmıyor" diyen "Senin projelerinde" paragrafı gözlem tarihi, ekran görüntüsü ya da [doğrulanacak] taşımazsa bulgu. Panelin kendisi CI'dan okunamaz; okumada açık boş durum metni kuralı `CLAUDE.md`'de.
 **Anahtar:** boş durum metni, geç yüklenen tablo, eski kayıtla karşılaştır
 
 ### .cmd dosyasında Türkçe harfli yol
@@ -1400,7 +1530,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Kullanıcının ekran görüntüsü.
 **Düzeltme:** Doğru komutlar beklenen çıktılarıyla verildi.
 **Kural:** Kullanıcıya verilen her kontrol komutundaki adres ve yol kodda aranır (`grep '/healthz'`); her komutun yanına beklenen çıktı yazılır, "4xx doğru cevap mı" ayrıca söylenir.
-**Koruma:** `docs/ogrenme/KOMUT_NOTLARI.md` → "Sağlık adresleri" tablosu.
+**Koruma:** `tools/komut-notlari-kontrol.mjs` (site kontrolü, her PR; test: `tools/komut-notlari-kontrol.test.mjs`): `docs/ogrenme/KOMUT_NOTLARI.md` → "Sağlık adresleri" tablosundaki her yol Kaynak sütunundaki proje dosyasında geçmeli; `src/data/projects.ts`'te `health` alanı olan her proje tabloda aynı yolla bulunmalı. İlk çalıştırmada tabloda Destek eksikti, eklendi.
 **Anahtar:** adresi kodda ara, beklenen çıktı, 401 doğru olabilir
 
 ### Programın kendi çıktısı kaynak sanıldı
@@ -1719,7 +1849,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Karar uygulanırken her projenin sunucu kodu açılınca.
 **Düzeltme:** Yalnız gerçekten eksik iki sayfa düzeltildi; kullanıcıya yanlış sayılar açıkça bildirildi.
 **Kural:** "Sayfada X yok" bulgusu çalışan uygulamanın yanıtından (curl ya da tarayıcı) çıkarılır; kaynak dosya taraması yalnız aday listesi verir.
-**Koruma:** Otomatikleşmiyor (tek seferlik tarama betiği). `CLAUDE.md` → "Claude'un çalışma ortamı" maddesiyle aynı ilke: "yok" demek için çalışan sayfaya bak.
+**Koruma:** Görsel fark testi (`araclar/gorsel/gorsel.py`, her gün; test: `araclar/gorsel/test_gorsel.py` → betiğin eklediği etiket bulgu değil, etiketsiz sayfa bulgu): canlı sitenin çalışan sayfasında (sunucunun döndürdüğü ve betiklerin kurduğu DOM) açıklama ve paylaşım başlığı etiketi aranır. İstisna `araclar/gorsel/etiket.json`'da nedeniyle yazılır.
 **Anahtar:** statik tarama, sunucu tarafı etiket, yanlış pozitif
 
 ### Arka planda ffmpeg hiç bitmedi
@@ -1729,7 +1859,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Dosya sayısının dakikalarca artmadığı görüldü.
 **Düzeltme:** ffmpeg çağrılarına `-nostdin`, arka plan işine `< /dev/null`.
 **Kural:** Arka planda ya da betik içinde çalışan ffmpeg her zaman `-nostdin` ile çağrılır; uzun işlerde ilerleme bir sayaçla izlenir.
-**Koruma:** İngilizce Atölyesi deposundaki ses üreticisi bütün ffmpeg çağrılarında `-nostdin` kullanır; aynı betiğin `--kontrol` kipi CI'da eksik ses dosyasını yakalar. Genel otomatik koruma yok: ffmpeg çağrısı her projede farklı yerde; bu kayıt "ffmpeg, arka plan" aramasıyla bulunur.
+**Koruma:** Güvenlik taramasının `ffmpeg-stdin` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `FfmpegStdin`): `-nostdin` olmadan ffmpeg çağrısı orta bulgudur (girdi borudan geliyorsa ya da yalnız sürüm sorgusuysa hariç). İlk taramada `araclar/tanitim/uret.py`'deki önizleme kare çağrısı bulundu, düzeltildi. İngilizce Atölyesi'nde `--kontrol` kipi CI'da eksik ses dosyasını yakalar.
 **Anahtar:** ffmpeg, -nostdin, arka plan, takıldı
 
 ### OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi
@@ -1911,3 +2041,53 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Aynı kavramı gösteren iki sayı aynı kaynaktan hesaplanır; "sayfası var" ile "canlı" aynı şey sayılmaz.
 **Koruma:** `src/data/rota.ts` sonundaki denetim: ana sayfadaki canlı sayısı Rota'daki Canlı sayısına eşit değilse derleme durur.
 **Anahtar:** canlı sayısı, ana sayfa, Rota, pilot, Emanet, iki kez sayım, PROJECTS.length
+
+### İngilizce sitede üç projenin kart görseli Türkçe ekrandı
+**Nerede:** ysfdurak.com · `public/img/kart/`, `src/data/projects.ts`, `src/components/ProjectPage.astro` (14 Aralık 2026)
+**Ne oldu:** İngilizce ana sayfada Diyalog Atölyesi ve Bütçe Sapması kartları Türkçe ekran gösteriyordu; ShiftFlow kartı da aynıydı. Diyalog'un İngilizce proje sayfasında ekran görüntüleri ve kısa döngü videosu Türkçeydi, sayfa uygulamayı "yalnız Türkçe" diye anlatıyordu; oysa uygulamanın İngilizce (beta) arayüzü vardı. Gizlilik tablosunda ve Rota'da İngilizce adı olan projeler Türkçe adla, teknoloji etiketlerinde üç Türkçe ifade duruyordu.
+**Kök neden:** Kart görseli üretilirken İngilizce ekran yoksa `-en.webp` olarak Türkçe dosyanın kopyası konmuştu; proje İngilizceleşince kart ve sayfa verisi yenilenmedi. Diyalog'a İngilizce arayüz eklenince sitedeki `turkishOnly` notu ve görseller gözden geçirilmedi. Dil denetimi yalnız metne bakıyordu, görsele değil.
+**Nasıl yakalandı:** Kullanıcı İngilizce sitede gördü.
+**Düzeltme:** Üç kart İngilizce ekranlardan yeniden üretildi (Diyalog: aynı "gece vardiyası" senaryosunun İngilizce raporu). Diyalog: `turkishOnly` kalktı, `langParam` eklendi (Dene düğmesi `?lang=en` açar); oturum, rapor ve ana ekranın İngilizcesi güncel uygulamadan çekildi (yapay zekâsız yerel çalıştırmaya özgü "Trial mode" uyarısı çekimde gizlendi); İngilizce tanıtım videosu ve kısa döngü İngilizce ekranlarla yeniden üretildi, eski (Türkçe arayüzlü) İngilizce video kaldırıldı. İngilizcesi olmayan döngü videosu İngilizce sayfada gösterilmez; uygun İngilizce ekranı olmayan görüntü `trOnly` ile gizlenebilir. Rota'da Deadline Odds, gizlilik tablosunda İngilizce adlar, üç teknoloji etiketine çeviri. Çekim sırasında Diyalog'un İngilizce arayüzünde "E-ticaret" süzgecinin çevrilmediği görüldü: ortak denetleyici (`araclar/i18n/i18n_kontrol.py`) tireli değeri CSS sınıfı sanıp atlıyordu; `harici_json_alanlar` ile işaretli alanlar artık tahmine sokulmuyor, Diyalog kataloğuna "E-commerce" eklendi.
+**Kural:** Bir projeye İngilizce arayüz eklendiğinde sitedeki kart, ekran görüntüleri, videolar ve "yalnız Türkçe" notu aynı işte yenilenir. İngilizce görsel yoksa Türkçe dosya `-en` adıyla kopyalanmaz; görsel gizlenir ya da proje yalnız Türkçe işaretlenir. Bir veri alanı açıkça "arayüzde görünür" diye işaretlendiyse denetim o değerleri tahminle elemez.
+**Koruma:** `scripts/en-gorsel-kontrolu.mjs` (site kontrolü iş akışında): yalnız Türkçe olmayan her projede kart `-en` dosyası `-tr`'nin aynısıysa, ekran görüntüsünde `srcEn`/`trOnly` yoksa ya da tanıtım videosunun İngilizcesi yoksa PR durur. `araclar/i18n/test_i18n_kontrol.py` → `HariciAlan`: işaretli alandaki tireli değer ("E-ticaret") katalogda yoksa denetim kırmızı.
+**Anahtar:** İngilizce site, kart görseli, Türkçe ekran, Diyalog Atölyesi, Bütçe Sapması, ShiftFlow, turkishOnly, srcEn, trOnly, döngü videosu, E-ticaret, i18n_kontrol, harici_json_alanlar
+
+### Demo alanı açmak bütün alanları baştan yazıyordu (tekrar)
+**Nerede:** Pusula · `server/demo.js`, `server/store.js` (14 Aralık 2026, girişsiz demo işi)
+**Ne oldu:** Ziyaretçi demo alanı açılırken ve süresi dolan alanlar silinirken `persist(undefined, { all: true })` çağrılıyordu: her açılış bütün alanların bütün iş satırlarını silip yeniden yazıyordu. 200 kişilik tohum verisinde (6 000 iş) alan açma ortalama 94 ms sürüyordu; veri ve alan sayısı arttıkça büyüyordu. Google girişli demoda görünmüyordu, girişsiz demo her ziyaretçiye alan açacağı için iş başında fark edildi.
+**Kök neden:** Satır satır depolamaya geçişte (pusula #37) kayıt yolları alan bazlı yapıldı, demo modülündeki toplu yazım çağrısı gözden geçirilmedi. "Tek dosyalık depolama ölçekte çöktü" kaydıyla aynı kök neden: veri büyüdükçe maliyeti büyüyen işlem.
+**Nasıl yakalandı:** İş başında kod okuması (proje yaşam döngüsü, "önden bildir" adımı); ölçümle doğrulandı.
+**Düzeltme:** Açılışta yalnız yeni alan yazılır (`persist(id, { tasks })`); silmede yeni `store.dropSpaces(ids)` yalnız o alanların satır ve belgelerini siler. Alan açma ortalama 1,6 ms, p95 3,5 ms. Gece yük testi Pusula'yı canlıdaki gibi demo kipinde açıyor ve k6 senaryosunda girişsiz demo ziyaretçisi var (kişi/200 dakikada).
+**Kural:** Depolama düzeni değişince yalnız ana kayıt yolları değil, toplu yazım çağıran her yer (demo, temizlik, içe aktarma) aranır: `grep -n "all: true"`. Gece yük testi projeyi canlıdaki kipte (demo açık/kapalı) açar.
+**Koruma:** `tests/server/demo.test.js` → "demo alanı açmak yalnız o alanı yazar" (başka alanların satırları aynı rowid ile yerinde kalmalı); gece yük testi (`projeler.json` Pusula `DEMO_MODE=true`, Pusula deposunda `yuk-testi/senaryo.js` → `ziyaretci`, eşik `misafir_ac` p95 < 1,5 sn).
+**Anahtar:** Pusula, demo alanı, persist all, tam yazım, dropSpaces, girişsiz demo, veri büyüdükçe pahalanan işlem, yük testi kipi
+
+### Sayfanın kendi CSP etiketi form gönderimini sessizce engelledi
+**Nerede:** Pusula · `vite.config.js` (14 Aralık 2026, girişsiz demo düğmesi)
+**Ne oldu:** "Girişsiz demoyu aç" düğmesine basınca hiçbir şey olmadı: istek sunucuya hiç gitmedi. Sunucunun CSP başlığı `form-action 'self'` diyordu ama derlemenin sayfaya koyduğu `<meta>` CSP etiketi `form-action 'none'` idi; tarayıcı ikisini birlikte uygular, en katısı geçerli olur. Hata yalnız konsolda bir satırdı.
+**Kök neden:** Tek dosyalık derleme, internetsiz demolar için katı bir meta CSP ekliyordu; sunucu kipinde (pilot) de form gönderimini kapattı. Sunucu kipinde o güne kadar form yoktu (giriş bir bağlantıydı), bu yüzden görünmedi.
+**Nasıl yakalandı:** Yeni tarayıcı testi (`tests/e2e/misafir.mjs`) düğmeye basıp gezinme bekledi ve zaman aşımına düştü; istek günlüğünde POST yoktu, konsolda CSP iletisi vardı.
+**Düzeltme:** Pilot derlemesinde meta etiket `form-action 'self'`; tarayıcı içi demolarda `'none'` kalıyor.
+**Kural:** Sayfada hem `<meta>` CSP hem sunucu başlığı varsa ikisi de izin vermeli; yeni bir form, bağlantı ya da bağlantı hedefi eklenince ikisi birlikte okunur. Düğme testi yalnız tıklamayı değil sonucu (isteğin gittiğini, sayfanın değiştiğini) bekler.
+**Koruma:** `tests/e2e/misafir.mjs` (CI `static-check.yml`): masaüstü, 390 px ve İngilizcede düğmeye basıp misafir alanının açıldığını, şeridi, konsol hatası ve 4xx/5xx olmadığını denetler.
+**Anahtar:** CSP, meta etiketi, form-action, sessiz engel, Pusula, girişsiz demo, tarayıcı testi
+
+### Geri bildirim penceresi kapanınca odak düğmeye dönmedi
+**Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)
+**Ne oldu:** `altyapi` işi main'de (#317 commit'i) "odak düğmeye dönmedi" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu.
+**Kök neden:** Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu.
+**Nasıl yakalandı:** main'deki kırmızı `altyapi` işi; sabit beklemeyi koşula çevirmek düzeltmedi, kod okundu.
+**Düzeltme:** `derinOdak()`: odak gölge köklerinde içe doğru izlenir; sayfada odak yoksa (tıklamada odak vermeyen tarayıcı, `geriBildirim.ac()`) düğmeye dönülür. Testte sabit bekleme (`wait_for_timeout(100)`) de koşula çevrildi.
+**Kural:** Gölge DOM'lu bileşende "odaktaki öğe" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.
+**Anahtar:** gölge DOM, shadowRoot, activeElement, odak, Escape, erişilebilirlik, aralıklı test, geri bildirim şablonu
+
+### Nabız kurum kiti kurumu demo kipinde açıyordu
+**Nerede:** `araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)
+**Ne oldu:** Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise "örnek/demo veri kapalı" diyordu. Demo kipinde kurum alanı ("ana") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.
+**Kök neden:** Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu.
+**Nasıl yakalandı:** Pusula'daki demo/kurum ayrımının diğer projelerde taranması; anahtarların kodda ve kitte karşılaştırılması.
+**Düzeltme:** KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü.
+**Kural:** Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.
+**Koruma:** `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.
+**Anahtar:** kurum kiti, demo kipi, MOD=demo, Nabız, vitrin, veri kaybı, sunucu_kit_uret, duman testi, NODE_OPTIONS

@@ -26,7 +26,7 @@ KOK = os.path.dirname(os.path.dirname(BURASI))  # ysfdurak.com deposunun kökü 
 SOZLUK = [
     (r'>\s*Kaynak kodu\s*<|[\'"]Kaynak kodu[\'"]', 'Kaynak kod'),
     # "Sorun bildir" burada yasak değil: belirli bir içerikteki hatayı bildiren düğmenin ortak adı (araclar/portfoy/sozluk.json).
-    # Genel görüş formu "Geri bildirim"dir; bu ayrımı sözlük denetimi (ortak-ad) yapar.
+    # Genel görüş bağlantısı "Geri bildirim ver"dir; bu ayrımı sözlük denetimi (ortak-ad) yapar.
 ]
 
 
@@ -53,6 +53,14 @@ def oku(p):
         return open(p, encoding='utf-8', errors='ignore').read()
     except OSError:
         return ''
+
+
+def yorum_satirsiz(t, f=''):
+    """Bütünü yorum olan satırları atar (satır sonundaki yorum kalır: emin olunmayan satır denetimde kalsın). Ölçüm adresi
+    kuralları bunu kullanır: ağ isteği göndermeyen geri-bildirim.js, adresi yalnız başlık yorumunda andığı için dokuz projede
+    YÜKSEK alarm veriyordu (15 Aralık 2026)."""
+    isaret = ('#',) if f.endswith('.py') else ('//', '*', '/*', '<!--')
+    return '\n'.join(s for s in t.splitlines() if not (s.strip().startswith(isaret) and not re.search(r'(\*/|-->)\s*\S', s)))
 
 
 def jsonc_coz(t):
@@ -197,7 +205,10 @@ def tara(d, audit=False):
 
     # --- Depo hijyeni
     if not any(os.path.exists(os.path.join(d, x)) for x in ('LICENSE.md', 'LICENSE')):
-        b('orta', 'lisans', 'Lisans dosyası yok (PolyForm Shield 1.0.0 beklenir)')
+        b('orta', 'lisans', 'Lisans dosyası yok (PolyForm Shield 1.0.0 ya da açık kaynak araçlarda Apache-2.0 beklenir)')
+    elif os.path.exists(os.path.join(d, 'LICENSE')) and 'Apache License' in open(os.path.join(d, 'LICENSE'), encoding='utf-8', errors='ignore').read(800) \
+            and not os.path.exists(os.path.join(d, 'NOTICE')):
+        b('orta', 'lisans', 'Apache-2.0 lisanslı depoda NOTICE dosyası yok (ad ve telif kopyalarda bununla taşınır)')
     if not os.path.exists(os.path.join(d, '.github/dependabot.yml')):
         b('düşük', 'dependabot', 'Bağımlılık botu (dependabot.yml) yok')
     if any(f.endswith(('package.json', 'requirements.txt', 'pyproject.toml')) for f in F) and '.env' not in oku(os.path.join(d, '.gitignore')):
@@ -236,9 +247,28 @@ def tara(d, audit=False):
             if f.endswith('.py') and not re.search(r'(^|/)(tests?|testler)/|(^|/)test_[^/]*$|_test\.py$', f) and \
                     re.search(r'datetime\.(now|today)\(\s*\)|date\.today\(\s*\)', s):
                 b('düşük', 'saat-dilimi', 'Sunucuda saat dilimi belirtilmeden şimdiki zaman: konteyner UTC ise gün sınırı 3 saat kayar', f)
-    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in s and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
+    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in yorum_satirsiz(s, f) and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
+
+    # Geri bildirim yolu (Aralık 2026 kararı): arayüzü olan her projede kullanıcı görüşünü iletebilmeli. Ölçülen projede
+    # ortak düğme (olcum.ysfdurak.com), sözlü projede ağ isteği göndermeyen şablon (sablonlar/geri-bildirim), masaüstünde
+    # Yardım menüsü; e-posta ya da GitHub konu bağlantısı da sayılır.
+    arayuz = [f for f in F if not f.startswith(ATLA) and not re.search(r'(^|/)(docs|tests?|test|ornek|examples?|sablonlar)/', f)
+              and (re.search(r'(^|/)index\.html$|\.xaml$|(^|/)app/page\.tsx$', f) or 'QMainWindow' in metin.get(f, ''))]
+    yol_desen = re.compile(r'olcum\.ysfdurak|geri-bildirim\.js|geriBildirim|issues/new|mailto:|feedbackFormUrl|data-act="feedback"|geri_bildirim')
+    _disari = re.compile(r'(^|/)(node_modules|vendor|lib|dist|tests?|tools?|araclar)/|\.test\.|(^|/)test_[^/]*\.py$|\.md$')   # kütüphane, test, araç, belge sayılmaz
+    if arayuz and not any(yol_desen.search(t) for f, t in metin.items() if not _disari.search(f)):
+        b('düşük', 'geri-bildirim-yolu', 'Arayüz var ama geri bildirim yolu yok: sablonlar/geri-bildirim (ağ isteği göndermez) ya da ortak ölçüm düğmesi', arayuz[0])
+
+    # Kurum kurulumunda da geri bildirim yolu (15 Aralık 2026): ortak ölçüm düğmesi yalnız resmî demoda yüklenir. Kurum kiti
+    # olan projede ölçüm yükleyicisi varsa resmî demo dışı için ağ isteği göndermeyen şablonun kopyası da olmalı. Altı
+    # projede (İvme, Kalkan, Kıvılcım, Nabız, Termin, Zimmet) kurumda "Geri bildirim ver" hiç yoktu; geri-bildirim-yolu
+    # kuralı ölçüm betiğini yol saydığı için yakalamamıştı. Kendi kurum içi yolu olan proje istisnalar.json'a gerekçe yazar.
+    kurum_kiti = any(re.search(r'(^|/)kurulum/|(^|/)KURULUM\.md$', f) for f in F)
+    olcum_yukleyen = [f for f, s in metin.items() if not _disari.search(f) and re.search(r'olcum\.ysfdurak\.com/olcum\.js|"/olcum\.js"', s)]
+    if arayuz and kurum_kiti and olcum_yukleyen and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
+        b('düşük', 'kurum-geri-bildirim', 'Ortak ölçüm düğmesi yalnız resmî demoda; kurum kurulumunda "Geri bildirim ver" yolu yok: sablonlar/geri-bildirim kopyasını resmî demo dışında yükle', olcum_yukleyen[0])
 
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
@@ -378,6 +408,34 @@ def tara(d, audit=False):
                 kapali = x in satir or x + '/' in satir or (beyaz and x not in acik)
                 if os.path.exists(os.path.join(d, x)) and not kapali:
                     b('orta', 'assetsignore', f'Depo kökü yayımlanıyor ama .assetsignore "{x}" içermiyor')
+
+    # --- Excel'de Power Query yüklemesini betikle başlatma (hata defteri: "Power Query yüklemesi betikle (COM)
+    # başlatılınca Excel dakikalarca takıldı", Bütçe #23). Kurulum betiği yalnız yapıyı kurar; veriyi kullanıcı
+    # Excel'in Veri › Tümünü Yenile'siyle yükler. Yorum satırları sayılmaz.
+    for f in F:
+        if f.startswith(ATLA + ('araclar/guvenlik/',)) or not f.lower().endswith(('.ps1', '.vbs', '.bas', '.py')):
+            continue
+        for i, l in enumerate(oku(os.path.join(d, f)).splitlines(), 1):
+            if re.match(r"\s*(#|'|rem\b|//)", l, re.I):
+                continue
+            if re.search(r'\.Connections\.Add2\s*\(|\.RefreshAll\s*\(|\.(Connections|QueryTables|ListObjects)\b[^\n]*\.Refresh\b', l):
+                b('orta', 'excel-com-yukleme', 'Power Query/veri modeli yüklemesi betikle (COM) başlatılıyor; Excel beklemede takılır. '
+                  'Yapıyı kur, veriyi kullanıcı Veri › Tümünü Yenile ile yüklesin', f'{f}:{i}')
+
+    # --- ffmpeg standart girdiyi okur; arka planda ya da betikte -nostdin olmadan çağrılınca durur
+    # (hata defteri: "Arka planda ffmpeg hiç bitmedi"). Çağrı satırı ve sonraki 3 satırda -nostdin aranır.
+    for f in F:
+        if f.startswith(ATLA + ('araclar/guvenlik/',)) or not f.endswith(('.py', '.sh', '.mjs', '.js', '.ts', '.ps1', '.yml', '.yaml')):
+            continue
+        satirlar = oku(os.path.join(d, f)).splitlines()
+        for i, l in enumerate(satirlar):
+            if re.match(r'\s*(#|//)', l):
+                continue
+            if re.search(r"""(["'`]ffmpeg["'`]|(^|[\s;&|(])ffmpeg\s+-)""", l) and not re.search(r'''ffmpeg["'`]?,?\s*["'`]?-(version|encoders|codecs|filters)\b|which ffmpeg|command -v ffmpeg''', l):
+                pencere = '\n'.join(satirlar[i:i + 4])
+                # Girdi standart girdiden (boru) geliyorsa terminal okunmaz: '-i', '-' ya da pipe:0
+                if '-nostdin' not in pencere and not re.search(r"""-i['\"]?,?\s*['\"]?(-|pipe:0?)['\"\s,\]]""", pencere):
+                    b('orta', 'ffmpeg-stdin', 'ffmpeg -nostdin olmadan çağrılıyor; arka planda girdi beklerken takılır', f'{f}:{i + 1}')
 
     # --- JavaScript riskleri
     for f in F:
@@ -547,7 +605,7 @@ def tara(d, audit=False):
     ad = anahtar.get(depo.lower())
     uygulama = [f for f in F if f.endswith(('.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.json', '.jsonc', '.py'))
                 and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/', 'docs/')) and not f.endswith(IKILI)]
-    olcum_dosya = [f for f in uygulama if 'olcum.ysfdurak.com' in oku(os.path.join(d, f))]
+    olcum_dosya = [f for f in uygulama if re.search(r'\bolcum\.ysfdurak\.com\b', yorum_satirsiz(oku(os.path.join(d, f)), f))]
     if ad is None:
         b('orta', 'olcum-karar', 'Ölçüm kararı yok: sunucu/olcum/kapsam.json içinde "olculen" (proje kimliğiyle) ya da gerekçeyle "soz"/"diger" altına ekle', 'sunucu/olcum/kapsam.json')
     elif ad in kap[0]:

@@ -26,7 +26,7 @@ bulgu olur.
 
 | # | Madde | Tür | Kanıt / koruma |
 |---|---|---|---|
-| 1 | Lisans (PolyForm Shield 1.0.0) | tümü | `tara.py` → `lisans` |
+| 1 | Lisans (PolyForm Shield 1.0.0; açık kaynak araçlarda Apache-2.0 + NOTICE) | tümü | `tara.py` → `lisans` |
 | 2 | SECURITY.md (bildirim yolu) | tümü | `tara.py` → `security-md`; şablon `sablonlar/guvenlik/SECURITY.md` |
 | 3 | DURUM.md + `durum.yml` | tümü | `kapsam.py` → `durum`; `tools/durum-kontrol.mjs` |
 | 4 | Dependabot | tümü | `tara.py` → `dependabot` |
@@ -51,6 +51,7 @@ bulgu olur.
 | 24 | Derleme artığı depoda yok (`__pycache__`, `.pyc`, `.DS_Store`) | tümü | `tara.py` → `derleme-artigi` |
 | 22 | Durum tablosu: sürümler, İngilizce, kurum kiti, yük, gece + komşu, ajan, video | tümü | `araclar/portfoy/matris.py` → `docs/PORTFOY_DURUMU.md` (aylık tur) |
 | 23 | Gece testinde yük + ajan + komşu | vps, worker | `ortak-yuk-testi.yml` hedefleri; ajan girişi `senaryo` ya da `ajan_senaryo` |
+| 26 | Geri bildirim yolu, kurum kurulumunda da (resmî demoda ortak ölçüm düğmesi; dışında ağ isteği göndermeyen `sablonlar/geri-bildirim`, kurum adresi ve kapatma ayarlanabilir) | arayüzlü | `tara.py` → `geri-bildirim-yolu`, `kurum-geri-bildirim`, `kopya-sapma`; statik kurum paketi `statik_paket.py` |
 
 ## Kural: atlanan denetim bulgudur
 

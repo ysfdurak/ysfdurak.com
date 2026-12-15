@@ -11,7 +11,7 @@ Ne yapar (docs/KURUMA_HAZIR.md, statik proje yolu):
   3. Cloudflare'in _headers dosyasındaki güvenlik başlıklarını IIS (web.config) ve nginx (nginx-ornek.conf) biçimine çevirir.
   4. Sayfaların yüklediği dış adresleri (betik, stil, font, veri) DIS-BAGLANTILAR.md'ye yazar: BT "internetsiz çalışır mı,
      neye izin vermeliyim?" sorusunun cevabı.
-  5. KURULUM.md ve LICENSE.md'yi pakete koyar.
+  5. KURULUM.md'yi ve lisansı (LICENSE.md ya da LICENSE; Apache-2.0'da NOTICE da) pakete koyar; lisans yoksa durur.
 Çıkış: 0 tamam · 1 hata (ölçüm kalıntısı bulunduysa da 1: paket kuruma gidemez).
 """
 import argparse
@@ -72,6 +72,23 @@ def olcumu_cikar(hedef):
     return degisen
 
 
+# Ağ isteği göndermeyen geri bildirim şablonu (sablonlar/geri-bildirim) açıklamasında ortak ölçümün adını anar; bu
+# kopya kalıntı sayılmaz (14 Aralık 2026: Kıvılcım kurum paketi bu yüzden kalıntı diye durdu). Bayt bayt karşılaştırma
+# şablon her güncellendiğinde eski kopyaları yeniden durduruyordu: ad yalnız yorum satırlarında geçiyorsa geçer, kodda
+# geçiyorsa (değiştirilmiş kopya) yine durdurur.
+def sablon_kopyasi(yol):
+    if os.path.basename(yol) != 'geri-bildirim.js':
+        return False
+    try:
+        satirlar = open(yol, encoding='utf-8', errors='ignore').read().splitlines()
+    except OSError:
+        return False
+    if not any('Kaynak: ysfdurak.com/sablonlar/geri-bildirim' in s for s in satirlar[:5]):
+        return False
+    kod = [s for s in satirlar if not s.strip().startswith(('//', '*', '/*'))]
+    return not any(OLCUM_ICERIK.search(s) or IZLEME.search(s) for s in kod)
+
+
 def kalinti(hedef):
     """Kurum kopyasında kalmaması gerekenler: ortak ölçüm adresi her yerde; üçüncü taraf sayaç/yorum betiği ise
     yalnız doğrudan yüklenen etiket olarak (<script src=...>). Kodda adı geçen ama yalnız ayarda kod girilince
@@ -79,7 +96,7 @@ def kalinti(hedef):
     bul, kosullu = [], set()
     for kok, _, dosyalar in os.walk(hedef):
         for d in dosyalar:
-            if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md'):
+            if d.endswith(METIN) and d not in ('KURULUM.md', 'DIS-BAGLANTILAR.md', 'README.md') and not sablon_kopyasi(os.path.join(kok, d)):
                 yol = os.path.relpath(os.path.join(kok, d), hedef)
                 t = open(os.path.join(kok, d), encoding='utf-8', errors='ignore').read()
                 if OLCUM_ICERIK.search(t) or IZLEME.search(t):
@@ -166,7 +183,7 @@ def main():
     a.add_argument('--ad', required=True)
     a.add_argument('--surum', required=True)
     a.add_argument('--kurulum', default=None, help='KURULUM.md yolu (depo kökünden)')
-    a.add_argument('--lisans', default='LICENSE.md')
+    a.add_argument('--lisans', default=None, help='Lisans dosyası; verilmezse LICENSE.md ya da LICENSE (NOTICE varsa o da) alınır')
     g = a.parse_args()
     if os.path.exists(g.hedef):
         shutil.rmtree(g.hedef)
@@ -192,7 +209,11 @@ def main():
     else:
         satir.append('**Dış adres yok.**')
     open(os.path.join(g.hedef, 'DIS-BAGLANTILAR.md'), 'w', encoding='utf-8').write('\n'.join(satir) + '\n')
-    for f in (g.kurulum, g.lisans):
+    lisanslar = [g.lisans] if g.lisans else [f for f in ('LICENSE.md', 'LICENSE') if os.path.exists(f)]
+    if not lisanslar or not all(os.path.exists(f) for f in lisanslar):
+        print('Lisans dosyası bulunamadı (LICENSE.md ya da LICENSE): paket lisanssız çıkmaz.', file=sys.stderr)
+        return 1
+    for f in [g.kurulum, *lisanslar, 'NOTICE' if os.path.exists('NOTICE') else None]:
         if f and os.path.exists(f):
             shutil.copy2(f, os.path.join(g.hedef, os.path.basename(f)))
     print(f'{g.ad} {g.surum}: paket hazır ({g.hedef}); ölçüm çıkarılan dosya {len(degisen)}, dış adres {len(dis)}')
