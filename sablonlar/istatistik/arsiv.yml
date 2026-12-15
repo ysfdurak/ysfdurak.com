@@ -23,6 +23,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
+      - name: Depo gizli mi
+        # Trafik, yönlendiren siteler ve indirmeler herkese açık bir depoya yazılmasın.
+        run: |
+          [ "${{ github.event.repository.private }}" = "true" ] || { echo "::error::Bu depo herkese açık. Settings → General → Danger Zone → Change visibility → Private yapın."; exit 1; }
       - uses: actions/checkout@v7
       - name: Kodu al (ham dosya, klon sayılmaz)
         run: |
