@@ -1116,6 +1116,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/test/geri-yukleme-provasi.test.sh`: yedekten sonra eklenen 3 satırlı tablo ve boş veritabanı uyarıyla tamam; 25 satırlı eksik veritabanı başarısız.
 **Anahtar:** anlık görüntü ve canlı arasındaki meşru fark, yanlış alarm, yeni tablo, eşik 20
 
+### Dış sağlık kontrolü bir gün hiç çalışmadı, kesinti alarmsız geçti
+**Nerede:** ysfdurak.com · `.github/workflows/saglik-kontrolu.yml` (15 Aralık 2026)
+**Ne oldu:** Sunucuda kurulumlar yapılırken Arıza Defteri, Nabız, Kalkan, Zimmet ve Pusula en az 10 dakika dışarıdan 521 verdi (Cloudflare kaynağa bağlanamadı); içeriden hepsi 200'dü, Caddy yeniden başlayınca düzeldi. Hiçbir alarm çıkmadı.
+**Kök neden:** "10 dakikada bir" çalışması gereken dış kontrol GitHub'ın zamanlayıcısına bağlıydı ve 18 saattir hiç çalışmamıştı. Tetikçi onu bilerek başlatmıyor (sunucu düşerse başlatamazdı); nöbetçi kapları içeriden yokladığı için Caddy/Cloudflare yolundaki kesintiyi göremez.
+**Nasıl yakalandı:** Kullanıcı "son durumu kontrol et" deyince dışarıdan elle yoklanarak.
+**Düzeltme:** Aynı kontrol sitenin Worker'ında Cloudflare zamanlayıcısıyla 5 dakikada bir koşar (`worker/saglik.js`); durum tek bir kesinti issue'sunda tutulur, açılış/değişiklik/kapanış telefona ntfy ile gider. Hedef listesi GitHub kontrolüyle ortak (`scripts/saglik-hedefler.mjs`).
+**Kural:** Kesinti alarmı, izlediği şeyden ve gecikebilen tek bir zamanlayıcıdan bağımsız en az iki yoldan çalışır. "İçeride sağlam" dışarıda açık demek değildir; kurulumdan sonra adres dışarıdan yoklanır.
+**Koruma:** `scripts/saglik-hedefler.test.mjs` (her PR'da, site kontrolü): Worker'ın zamanlayıcıya bağlı olduğunu (`scheduled` ve `wrangler.jsonc` 5 dakikalık cron), 521'in düşmüş sayıldığını, alt istek bütçesini ve aynı kesintinin tekrar bildirilmediğini denetler.
+**Anahtar:** dış izleme, gecikmeli zamanlayıcı, 521, izleyeni izlemek, Cloudflare cron
+
 ### Nöbetçi kurulu sanılıyordu, hiç kurulmamıştı
 **Nerede:** Sunucu · `sunucu/kurulum-nobetci.sh` (8 Aralık 2026)
 **Ne oldu:** Geri yükleme provası sonucu "bildirim adresi yok" dedi. Kontrol edince nöbetçinin (çöküş, kesinti, bellek, disk bildirimi) sunucuya hiç kurulmadığı görüldü; o güne kadar çökme olsa telefona haber gitmeyecekti.

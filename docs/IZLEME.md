@@ -52,6 +52,31 @@ GitHub, 60 gün etkinlik olmayan depoda zamanlanmış iş akışlarını sessizc
 - Yeniden açmak: issue'daki bağlantı → **Enable workflow** → **Run workflow**.
 - Yerelde deneme: `GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs`
 
+## Cloudflare zamanlayıcısı (Aralık 2026)
+
+GitHub'ın zamanlayıcısı saatlerce gecikebiliyor: 14–15 Aralık 2026'da yukarıdaki kontrol 18 saat hiç çalışmadı, bu arada
+beş uygulama (Arıza, Nabız, Kalkan, Zimmet, Pusula) en az 10 dakika dışarıdan 521 verdi ve hiçbir alarm çıkmadı. Kaplar
+sağlam olduğu için sunucudaki nöbetçi de görmedi (içeriden yoklar). Bu yüzden aynı kontrol ikinci kez, sitenin kendi
+Worker'ında (`worker/saglik.js`, `wrangler.jsonc` → `triggers.crons`) **5 dakikada bir** Cloudflare'den çalışır.
+
+- Hedefler aynı listeden gelir (`scripts/saglik-hedefler.mjs` ← `projects.ts`); yalnız `ysfdurak.com`'un kendisi
+  çıkarılır (Worker düşerse zamanlayıcı da çalışmaz; onu GitHub'daki kontrol görür). İki kontrol birbirini yedekler.
+- Düşen adres 10 sn arayla iki kez daha denenir; ücretsiz planın 50 alt istek sınırı için kontrol en çok 42 istek kullanır.
+- Durum tek bir `kesinti` etiketli issue'da tutulur ("🔴 Kesinti (dış izleme): N adres"): açılınca, liste değişince ve
+  kapanınca telefona ntfy bildirimi gider; aynı kesinti her 5 dakikada yeniden bildirilmez.
+
+**Kurulum (bir kez, Cloudflare paneli):** Workers & Pages → `ysfdurak-com` → Settings → Variables and Secrets → Add,
+tür **Secret**:
+
+| Ad | Değer |
+| --- | --- |
+| `NTFY_URL` | Nöbetçinin konusu: sunucuda `sudo grep ^NOBETCI_URL /etc/ysf-nobetci.env` çıktısındaki `https://ntfy.sh/...` |
+| `GITHUB_TOKEN` | İnce ayarlı anahtar: yalnız `ysfdurak/ysfdurak.com`, **Issues: Read and write** |
+
+İkisi de yoksa Worker yalnız günlüğe yazar. `GITHUB_TOKEN` olmadan bildirim gitmez (durum tutulamadığı için her
+5 dakikada aynı alarmı göndermemek adına). Günlük: Workers → `ysfdurak-com` → Logs (her çalıştırmada
+"dış izleme: 30/30 çalışıyor" satırı). Test: `node --test scripts/saglik-hedefler.test.mjs`.
+
 ## Kesinti olunca ilk bakılacaklar
 
 ```bash
