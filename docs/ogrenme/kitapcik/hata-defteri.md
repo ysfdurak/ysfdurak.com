@@ -1385,6 +1385,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** WDL `tests/unit.test.js` "kural setleri: …koddaki her kural belgede" (numaranın varlığı). Ad uyumu otomatik denetlenmiyor: koddaki yorumlar serbest cümle, denemede 64 yorumdan 19'u yanlış alarm verdi.
 **Anahtar:** kural numarası, belge–kod eşitliği
 
+### REBA rehberi "Tabloda kesiştirilir" diyordu, tablo sayfada yoktu
+**Nerede:** ysfdurak.com · `reba-nasil-hesaplanir.md`, `reba-assessment.md`, iki NIOSH rehberi (15 Aralık 2026)
+**Ne oldu:** Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı "tablodan" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89).
+**Kök neden:** Rehberler Duruş'a yönlendirmek için yazılmıştı; "bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?" diye denenmedi.
+**Nasıl yakalandı:** Search Console'da REBA rehberinin "Tarandı, dizine eklenmedi" olduğu görülünce sayfa okunurken.
+**Düzeltme:** Tablolar, sayfa içi hesaplayıcı (`public/js/hesaplayicilar.js`), Excel ve PDF formlar, kaynakça.
+**Kural:** "Nasıl hesaplanır" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez.
+**Koruma:** `scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.
+**Anahtar:** rehber, REBA, NIOSH, tablo eksik, hesaplayıcı, form, Search Console, SEO
+
+### 300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı
+**Nerede:** İngilizce Atölyesi · `tools/yds-kelime-sayfalari.mjs` (Aralık 2026)
+**Ne oldu:** Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres "Keşfedildi, dizine eklenmedi" durumundaydı.
+**Kök neden:** Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı.
+**Nasıl yakalandı:** Search Console'daki dizin raporunda adresler türlerine göre sayılınca.
+**Düzeltme:** Yalnız gösterim alan 20 kelime dizine açık; 280'i `noindex,follow` taşır ve site haritasında yok. Sayfalar ziyaretçi için durur.
+**Kural:** Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür.
+**Koruma:** İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.
+**Anahtar:** SEO, noindex, site haritası, şablon sayfa, YDS, Keşfedildi dizine eklenmedi, Search Console
+
 ## Arayüz
 
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü

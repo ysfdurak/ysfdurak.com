@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "NIOSH kaldırma denklemi nasıl hesaplanır? RWL ve LI örneği"
-description: "Revize NIOSH kaldırma denklemi: önerilen ağırlık sınırı (RWL), kaldırma indeksi (LI), altı çarpan ve depo örneğiyle adım adım hesap."
-updated: "2026-11-16"
+title: "NIOSH kaldırma denklemi: hesaplayıcı, tablolar ve Excel formu"
+description: "NIOSH kaldırma denklemi hesaplayıcı: önerilen ağırlık sınırı (RWL), kaldırma indeksi (LI), altı çarpan, sıklık tablosu, ücretsiz Excel ve PDF form, depo örneği."
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/niosh-lifting-equation/"
 tool:
@@ -23,6 +23,13 @@ tool:
 > RWL = 23 kg × HM × VM × DM × AM × FM × CM
 >
 > LI = Yük ÷ RWL
+
+## NIOSH hesaplayıcı
+
+<div class="ka" data-hesap="niosh"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> yazdırılabilir NIOSH formu ve RWL ile LI’yi hesaplayan Excel dosyası. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a></p>
 
 ## Ne zaman kullanılır?
 
@@ -50,6 +57,34 @@ Her çarpan 0 ile 1 arasındadır. Koşul ideal olduğunda 1'dir; koşul kötül
 
 Sınırlar: H 63 cm'yi, V 175 cm'yi veya A 135°'yi aşarsa ilgili çarpan sıfır olur. Bu, işin denklemin kabul ettiği sınırların dışında olduğu anlamına gelir.
 
+### Sıklık çarpanı (FM) tablosu
+
+FM, dakikadaki kaldırma sayısı, toplam iş süresi ve ellerin yüksekliğiyle (V, cm) tablodan okunur. Dakikada 15’ten fazla kaldırmada FM sıfırdır.
+
+<div class="table-wrap" role="region" aria-label="NIOSH sıklık çarpanı" tabindex="0">
+
+| Kaldırma/dk | ≤ 1 sa, V < 75 | ≤ 1 sa, V ≥ 75 | 1–2 sa, V < 75 | 1–2 sa, V ≥ 75 | 2–8 sa, V < 75 | 2–8 sa, V ≥ 75 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ≤ 0,2 | 1,00 | 1,00 | 0,95 | 0,95 | 0,85 | 0,85 |
+| 0,5 | 0,97 | 0,97 | 0,92 | 0,92 | 0,81 | 0,81 |
+| 1 | 0,94 | 0,94 | 0,88 | 0,88 | 0,75 | 0,75 |
+| 2 | 0,91 | 0,91 | 0,84 | 0,84 | 0,65 | 0,65 |
+| 3 | 0,88 | 0,88 | 0,79 | 0,79 | 0,55 | 0,55 |
+| 4 | 0,84 | 0,84 | **0,72** | 0,72 | 0,45 | 0,45 |
+| 5 | 0,80 | 0,80 | 0,60 | 0,60 | 0,35 | 0,35 |
+| 6 | 0,75 | 0,75 | 0,50 | 0,50 | 0,27 | 0,27 |
+| 7 | 0,70 | 0,70 | 0,42 | 0,42 | 0,22 | 0,22 |
+| 8 | 0,60 | 0,60 | 0,35 | 0,35 | 0,18 | 0,18 |
+| 9 | 0,52 | 0,52 | 0,30 | 0,30 | 0,00 | 0,15 |
+| 10 | 0,45 | 0,45 | 0,26 | 0,26 | 0,00 | 0,13 |
+| 11 | 0,41 | 0,41 | 0,00 | 0,23 | 0,00 | 0,00 |
+| 12 | 0,37 | 0,37 | 0,00 | 0,21 | 0,00 | 0,00 |
+| 13 | 0,00 | 0,34 | 0,00 | 0,00 | 0,00 | 0,00 |
+| 14 | 0,00 | 0,31 | 0,00 | 0,00 | 0,00 | 0,00 |
+| 15 | 0,00 | 0,28 | 0,00 | 0,00 | 0,00 | 0,00 |
+
+</div>
+
 ## Örnek: alçak paletten konveyöre koli
 
 Çalışan, yerden 15 cm yükseklikteki paletten 12 kg'lık tutamaksız koliyi alıp 75 cm yükseklikteki konveyöre koyuyor. Koli gövdesinden 40 cm uzakta, alırken 30° dönüyor. Dakikada 4 kaldırma, işin toplam süresi 1–2 saat.
@@ -63,16 +98,16 @@ Sınırlar: H 63 cm'yi, V 175 cm'yi veya A 135°'yi aşarsa ilgili çarpan sıf�
 | --- | --- | --- |
 | HM | 25 ÷ 40 | 0,63 |
 | VM | 1 − 0,003 × \|15 − 75\| | 0,82 |
-| DM | 0,82 + 4,5 ÷ 60 | 0,90 |
+| DM | 0,82 + 4,5 ÷ 60 | 0,89 |
 | AM | 1 − 0,0032 × 30 | 0,90 |
 | FM | 4/dk, 1–2 saat, V < 75 | 0,72 |
 | CM | Orta kavrama, V < 75 | 0,95 |
 
-> RWL = 23 × 0,63 × 0,82 × 0,90 × 0,90 × 0,72 × 0,95 ≈ **6,5 kg**
+> RWL = 23 × 0,63 × 0,82 × 0,89 × 0,90 × 0,72 × 0,95 ≈ **6,5 kg**
 >
 > LI = 12 ÷ 6,5 ≈ **1,84**
 
-Bu koşullarda önerilen sınır 6,5 kg, kaldırılan yük bunun yaklaşık iki katı. **Risk artmış durumda, iyileştirme gerekli.**
+Bu koşullarda önerilen sınır 6,5 kg, kaldırılan yük bunun yaklaşık iki katı. **Risk artmış durumda, iyileştirme önerilir.**
 
 ## LI nasıl yorumlanır?
 
@@ -110,3 +145,8 @@ Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasa
 ## Hesabı uygulamada yapmak
 
 [Duruş](https://durus.ysfdurak.com/) NIOSH kaldırma denklemini ve karışık görevler için bileşik indeksi (CLI) hesaplar. En düşük çarpanları sıralayıp her biri için önlem önerir. Sonucu Excel veya PDF rapor olarak verir. Bu yazıdaki örnek, Duruş'un NIOSH hesabıyla doğrulandı.
+
+## Kaynaklar
+
+- Waters, T. R., Putz-Anderson, V. ve Garg, A. (1994). *Applications Manual for the Revised NIOSH Lifting Equation*. DHHS (NIOSH) Yayın No. 94-110.
+- Waters, T. R. ve ark. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. *Ergonomics*, 36(7), 749–776.

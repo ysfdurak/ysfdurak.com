@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
       - name: Proje durum kartları (aşama, son doğrulama ≤120 gün, kanıt, bilinen sınır)
         run: node scripts/durum-kontrolu.mjs
+      - name: Rehber hesaplayıcıları (rehberdeki örnekler, REBA tabloları, form dosyaları)
+        run: node --test scripts/hesaplayicilar.test.mjs
       - name: Derle
         run: npm run build
       - name: İngilizce sayfada Türkçe görsel yok (hata defteri)
