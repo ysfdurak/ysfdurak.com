@@ -605,7 +605,7 @@ def tara(d, audit=False):
     ad = anahtar.get(depo.lower())
     uygulama = [f for f in F if f.endswith(('.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.json', '.jsonc', '.py'))
                 and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/', 'docs/')) and not f.endswith(IKILI)]
-    olcum_dosya = [f for f in uygulama if 'olcum.ysfdurak.com' in yorum_satirsiz(oku(os.path.join(d, f)), f)]
+    olcum_dosya = [f for f in uygulama if re.search(r'\bolcum\.ysfdurak\.com\b', yorum_satirsiz(oku(os.path.join(d, f)), f))]
     if ad is None:
         b('orta', 'olcum-karar', 'Ölçüm kararı yok: sunucu/olcum/kapsam.json içinde "olculen" (proje kimliğiyle) ya da gerekçeyle "soz"/"diger" altına ekle', 'sunucu/olcum/kapsam.json')
     elif ad in kap[0]:
