@@ -30,7 +30,7 @@ Kıyas ve Sentetik Veri Atölyesi'nde beceri (örüntü + betik) ile iyi yazılm
 | Gün | Projeler |
 |---|---|
 | 14 Ara | kiyas, sentetik-veri-atolyesi (tarandı; ciddi hataların düzeltmesi) |
-| 15 Ara | pusula-is-takip, destek-merkezi, ShiftFlow |
+| 15 Ara | pusula-is-takip, destek-merkezi, ShiftFlow (tarandı; ciddi düzeltmeler yama olarak, depo izni yoktu) |
 | 16 Ara | butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (site) |
 | 17 Ara | emanet, warehouse-decision-lab, nabiz (+nabiz-analiz API'si) |
 | 18 Ara | ariza-defteri, zimmet, kalkan |
@@ -44,5 +44,6 @@ Bir gün yetişmeyen proje ertesi günün başına geçer. İlerleme, ysfdurak.c
 
 ## Zamanlanmış görev için notlar
 
-- Bir depoya push 403 verirse depo oturuma bağlı değildir: `add_repo` aracını (owner `ysfdurak`, access `push`) çağır, sonra var olan klondan yeniden push et.
+- İşe başlarken günün her deposuna yazma iznini dene: `gh api repos/ysfdurak/<depo> --jq .permissions.push`. Zamanlanmış koşu depo ekleyemez (`add_repo` yok); izin yoksa taramayı yap, düzeltmeleri `git format-patch` ile ysfdurak.com'da `inceleme/yamalar-<gün>` dalına koy ve kullanıcıya görevi bütün portföy depolarıyla yeniden kurmasını bildir (hata defteri: "Zamanlanmış tarama görevinin proje depolarına yazma izni yoktu").
+- Canlı sitede değil, yerelde: Pusula demosu `localhost` ile açılır (127.0.0.1'de demo düğmesi 403 verir); demoda günlük IP sınırı (`DEMO_GUEST_PER_IP`) doğrulayıcı için yükseltilir. Destek demosu `DESTEK_CONFIG` ile `demo.acik: true` içeren bir ayar dosyasıyla açılır (ortam değişkeni kipi HTTPS vekil ister).
 - PR'lar birleştirilmez; birleştirme kullanıcıdadır.

@@ -406,6 +406,176 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sentetik-veri-atolyesi/tests/tarama-bulgulari.test.mjs` (kısa dönemde hız ve hata oranı hedef aralığında; yıl ortası başlangıçta zam sayısı).
 **Anahtar:** kıdem, öğrenme eğrisi, zam takvimi, dönem sınırı, Sentetik Veri Atölyesi
 
+### Arşive giden işe bağlı engel her kaydı kilitledi
+**Nerede:** Pusula · `src/shared/workspaceModel.js`, `src/shared/workspaceService.js` (15 Aralık 2026)
+**Ne oldu:** Portföy demosunda ilk kayıt 22 kapanmış işi arşive taşıdı. İptal edilmiş p42'ye bağlı açık engel e2 arayüzden düştü ve sonraki her kayıt (hızlı ekleme, Başlat, Yeniden aç) 400 "Engel görevi aynı projede olmalı." aldı; yenileme de düzeltmedi. Hata alan kayıtta önceki "İş eklendi…" iletisi hatanın yanında kaldı.
+**Kök neden:** Yapı denetimi her kayıtta bütün engelleri yalnız aktif işlere karşı denetliyordu; arşivleme denetimden sonra yapıldığı için ilk kayıt geçiyor, sonrakiler düşüyordu. Görünürlük süzgeci de bağlı işi arşivde olan engeli gizliyordu. Arşiv (pusula #37) eklenirken engel–iş bağı gözden geçirilmemişti.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** `validateStructure` arşivdeki bağlı işi biliyor; değişmemiş eski engel kaydı kilitlemiyor, yeni ya da değişen engel yine denetleniyor; engel "Bağlı iş arşivde" diye görünüyor; kayıt başlarken eski başarı iletisi temizleniyor (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Bir kaydı arşive ya da başka depoya taşıyan işlem eklenince ona başvuran her kayıt (engel, bağımlılık, bildirim) aranır. Doğrulama yalnız değişen kaydı kilitler; başka bir kaydın eski durumu yeni kaydı engellemez.
+**Koruma:** `tests/server/arsiv-engel.test.js` → "portföy demosu: art arda kayıtlar başarılı; arşive giden işe bağlı açık engel kaybolmaz (M1, M8)"; `tests/e2e/misafir.mjs` → "başarısız kayıtta önceki "İş eklendi" iletisi görünmez" (pusula-is-takip; düzeltme olmadan düşüyor). Tarama örüntüsü: `araclar/inceleme/multi-lens-review/references/patterns.md` A5.
+**Anahtar:** Pusula, arşiv, engel, validateStructure, 400, Engel görevi aynı projede olmalı, kilitlenen kayıt, başarı iletisi
+
+### "Üye ekle" var olan üyeyi sessizce ezdi
+**Nerede:** Pusula · `src/shared/workspaceService.js` (15 Aralık 2026)
+**Ne oldu:** "YUSUF@example.test" ile "Üye ekle" denince ekran "Ekip üyesi kaydedildi" dedi ama kimse eklenmedi; Yusuf Durak'ın adı ve bölümü formdaki değerlerle ezildi, 5 ekip kartının yöneticisi değişti.
+**Kök neden:** Ekleme ile düzenleme aynı uçtan geçiyordu; adres küçük harfe çevrilince var olan üye bulunup formdaki verilerle güncelleniyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Ekleme formundan gelen adres var olan bir üyeninse istek "Bu e-posta zaten … adlı üyeye ait" hatasıyla reddediliyor; eşleştirme harf büyüklüğüne duyarsız (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** "Ekle" işlemi var olan kaydı güncellemez; çakışmayı açıkça söyler. Anahtar karşılaştırması saklarken kullanılan normalleştirmeyle aynı yapılır.
+**Koruma:** `tests/unit/uyeEkle.test.js` → "üye ekle: var olan e-posta (harf büyüklüğü farklı olsa da) reddedilir, üye ezilmez" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, üye ekle, e-posta, büyük/küçük harf, upsert, sessiz ezme
+
+### Arşiv kuralı yalnız ilk kayıtta uygulanınca sayılar sıçradı
+**Nerede:** Pusula · `server/demo.js`, `src/shared/workspaceService.js` (15 Aralık 2026)
+**Ne oldu:** Yeni portföy demosunda Arşiv "0 iş" diyordu ama 22 kapanmış iş 30 günü geçmişti. İlgisiz ilk kayıt bunları birden taşıdı: "108 toplam iş" 86'ya, bir projenin ilerlemesi 8/15'ten 7/14'e düştü.
+**Kök neden:** Arşivleme yalnız kayıtta ve saatlik taramada çalışıyordu; örnek alan eski tarihli veriyle açılıyor, kural ilk yazıma kadar uygulanmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Demo alanı açılırken arşiv kuralı hemen uygulanıyor (pusula-is-takip, dal claude/cok-gozlu-15-ara). Arşivdeki işlerin toplamlara ve dışa aktarıma girmesi ("Silinmez; raporlarda sayılır") ürün kararı olarak kullanıcıya soruldu.
+**Kural:** Zamana bağlı bir kural kaydın oluştuğu anda da uygulanır; görünen sayılar ilgisiz bir işlemin yan etkisiyle değişmez.
+**Koruma:** `tests/server/demo.test.js` → "portföy demosu: süresi dolmuş kapanmış işler alan açılırken arşivde; ilk kayıt sayıları değiştirmez (M7)" (pusula-is-takip; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` F4.
+**Anahtar:** Pusula, arşiv, 30 gün, demo alanı, archiveNow, sayı sıçraması, yan etki
+
+### Engeller 3 derken panolar 2 saydı
+**Nerede:** Pusula · `src/shared/taskRules.js`, `src/screens/RecordsPage.jsx`, `src/screens/TaskDrawer.jsx` (15 Aralık 2026)
+**Ne oldu:** Engeller ekranında 3 engel "Çözüm bekliyor" görünüyordu; proje kartları ve Ekip panosu "Engelli 2" sayıyordu. Üçüncü engel iptal edilmiş işe bağlıydı.
+**Kök neden:** Engeller ekranı yalnız `resolved` alanına bakıyordu; sayılar açık işe bağlı engeli sayıyordu. Aynı kavram iki ayrı kuralla hesaplanıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Ortak `blockerState` üç durum veriyor (çözüldü, çözüm bekliyor, bağlı iş kapandı); Engeller ekranı ve iş ayrıntısı bunu kullanıyor (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Aynı etiketle birden çok ekranda görünen sayı tek bir paylaşılan fonksiyondan gelir.
+**Koruma:** `tests/unit/engelSayimi.test.js` → "portföy verisi: "Çözüm bekliyor" engel sayısı, Engelli işler ve proje kartlarının toplamıyla aynı" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, engel, Engelli, sayım tutarlılığı, iptal edilmiş iş, blockerState
+
+### Excel'de engel notu boş, "Gecikti" hiç "Hayır" değil
+**Nerede:** Pusula · `src/lib/exportTasks.js`, `src/shared/exportRules.js` (15 Aralık 2026)
+**Ne oldu:** "Bekleme / engel notu" sütunu açık engeli olan işte bile boştu; "Gecikti" 42 satırda "Evet", 66 satırda boştu.
+**Kök neden:** Sütun yalnız `waitingNote` alanını yazıyordu, engeller ayrı listede duruyor; "Gecikti" için yanlış durumda boş dize dönüyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Sütun bekleme nedenini ve çözülmemiş engelleri yazıyor; "Gecikti" her satırda Evet ya da Hayır (tamamlanmış işte: termininden sonra mı bitti) (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Dışa aktarımdaki sütun, ekranda aynı adla gösterilen bilginin hepsini taşır. Evet/Hayır sütununda boş hücre olmaz.
+**Koruma:** `tests/unit/exportTasks.test.js` → "Excel: açık engel ve bekleme notu "Bekleme / engel notu" sütununda", "Excel: "Gecikti" her satırda Evet ya da Hayır" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, Excel, dışa aktarım, engel notu, Gecikti, Hayır
+
+### Tamamlanmış örnek işte tarih yoktu
+**Nerede:** Pusula · `src/shared/portfolio.json` (15 Aralık 2026)
+**Ne oldu:** Tamamlanmış görünen bir örnek işin tamamlanma tarihi yoktu (Excel "Tamamlanma" boş); oluşturma tarihi oturumun açıldığı an oluyordu.
+**Kök neden:** Veri setinde `createdAt` ve `completedAt` boştu; açılıştaki normalleştirme boş `createdAt`'i "şimdi" ile dolduruyor.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Yaklaşık tarih (27 Ekim 2026) kondu ve açıklamaya yazıldı; gerçek tarih kullanıcıya soruldu (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Örnek veride her işin sabit oluşturma tarihi, tamamlanan işin tamamlanma tarihi olur; bilinmiyorsa yaklaşık tarih açıkça not edilir.
+**Koruma:** `tests/server/portfoy.test.js` → "veri seti tutarlı: her işin sabit oluşturma tarihi, tamamlananın tamamlanma tarihi var (M47)" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, örnek veri, portföy, completedAt, createdAt, tutarlılık
+
+### Otomatik onay demo alanında hiç çalışmadı
+**Nerede:** Destek Merkezi · `server/demo.mjs`, `lib/domain.mjs` (15 Aralık 2026)
+**Ne oldu:** Süresi dolan kayıt "Onay bekliyor · Otomatik onay süresi doldu" olarak kaldı; yalnız "Kuralları çalıştır" ile onaylandı ve işlem geçmişine düğmeye basan kişinin adıyla yazıldı.
+**Kök neden:** Dakikalık zamanlayıcı yalnız ana veritabanını işliyordu, demo alanları ayrı dosyalardı. `runRules` olayı çağıranın adına kaydediyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Demo alanı okunduğunda kurallar dakikada en çok bir kez çalışıyor; otomatik onayın aktörü sabit `SYSTEM` (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Zamanlanmış iş her veri deposunda (demo alanları dahil) çalışır ya da okunurken tembel çalışır. Kendiliğinden olan işlemin aktörü tetikleyen kişi değil sistemdir.
+**Koruma:** `tests/demo.test.mjs` → "M1 demo alanı okunduğunda süresi dolan kayıt sistem onayı alır (Kuralları çalıştır gerekmez)"; `tests/cok-gozlu.test.mjs` → "M1 otomatik onay işlem geçmişinde düğmeye basana değil Sisteme yazılır" (destek-merkezi; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` F4.
+**Anahtar:** Destek, otomatik onay, zamanlayıcı, demo alanı, tembel çalıştırma, aktör Sistem
+
+### Örnek alanda karar vereni olmayan karar ve süresinden önce sistem onayı
+**Nerede:** Destek Merkezi · `lib/domain.mjs` (seed, sampleHistory), `lib/dashboard.mjs` (15 Aralık 2026)
+**Ne oldu:** Üç kararın karar vereni yoktu ve onay süresi raporu onları sessizce dışarıda bıraktı (26 ≠ 29). Sistem onayları bir yöneticiye yazılmış ve süresinden önce tarihliydi; iki kayıt girilmeden günler önce onaya gönderilmiş görünüyordu.
+**Kök neden:** Örnek üreteç alanları birbirinden bağımsız dolduruyordu; iş kuralları (karar ile zaman birlikte, sistem onayı süre dolunca) örnek veride uygulanmıyordu. Rapor eksik alanlı kaydı sessizce eliyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Örnek veri karar veren, kimlik ve zamanla üretiliyor; sistem onayı süre dolduğu anda veriliyor; gönderim girişten önce olamıyor; rapor dışarıda bıraktığı kaydı notta söylüyor (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Örnek veri uygulamanın iş kurallarını gerçek veri gibi sağlar. Rapor bir kaydı dışarıda bırakıyorsa bunu söyler.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M2/M3/M4 örnek alanda her karar karar verenle, tutarlı zamanla kaydedilir", "M3 onay süresi raporu karar verilen her kaydı sayar; dışarıda bıraktığını söyler" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, örnek veri, seed, karar veren, sistem onayı, zaman sırası, sessiz dışlama
+
+### Puantaj şablonu değiştirilmeden yüklenince gerçek puantajı ezdi
+**Nerede:** Destek Merkezi · `lib/import.mjs`, `lib/domain.mjs`, `app/ui.tsx`, `app/bulk.tsx` (15 Aralık 2026)
+**Ne oldu:** Şablonda bugünün tarihli, gerçek sicilli (1001, 1003, 1002) örnek satırlar vardı. Yüklenince bir personelin 07:30–18:30 kaydı "3,5 sa"ya düştü, bir başkası "İzinli" oldu.
+**Kök neden:** Örnek satırlar gerçek veriden ayırt edilemiyordu ve içe aktarma onları gerçek satır gibi kabul ediyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Örnek satırlar `ÖRNEK-…` sicilli; tarayıcı ve sunucu içe aktarması bunları reddediyor; toplu destek şablonu da aynı (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Şablondaki örnek satır gerçek kimlik taşımaz, açıkça işaretlenir ve içe aktarmada reddedilir.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M21 şablondaki örnek satırlar gerçek puantajı ezemez" (destek-merkezi; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` C6.
+**Anahtar:** Destek, şablon, örnek satır, içe aktarma, puantaj, veri ezme
+
+### Reddedilen uyumsuz kayıt raporda "Açık" göründü
+**Nerede:** Destek Merkezi · `lib/reports.mjs` (uyumsuz) (15 Aralık 2026)
+**Ne oldu:** Reddedilen kayıt raporun listesinde "Açık · Reddedildi" göründü; aynı raporun türe göre tablosu ve dönem özeti onu saymadı.
+**Kök neden:** Tek rapordaki üç yer üç ayrı dahil etme kuralı kullanıyordu; liste `isActive` süzgecini atlamıştı.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Liste ekran ve özetle aynı kuralı izliyor (aktif kayıt + uyumsuzluk nedeniyle iptal edilen); not bunu söylüyor (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Aynı kavramı sayan her yer (ekran, rapor tablosu, liste, özet) tek dahil etme kuralını paylaşır; test aynı veriden üretilen sayıların birbirini tuttuğunu denetler.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M30 reddedilen uyumsuz kayıt raporda, türe göre tabloda ve dönem özetinde aynı ele alınır" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, uyumsuz destek, reddedilen kayıt, tutarsız sayım, dahil etme kuralı
+
+### Birim raporunda aynı kayıt bir hücrede iki kez sayıldı
+**Nerede:** Destek Merkezi · `lib/dashboard.mjs` (byDept), `lib/reports.mjs` (15 Aralık 2026)
+**Ne oldu:** Bekleyen, reddedilen ve iptal sütunlarının toplamı gerçek sayının iki katıydı ve bu hiçbir yerde söylenmiyordu; üst düzeyde aynı birim içindeki kayıt aynı hücrede iki kez sayılıyordu.
+**Kök neden:** Hücre "veren kayıtlar + alan kayıtlar" diye toplanıyordu. Bölüm düzeyinde bu bilinçli bir sayım, ama üst düzeyde aynı kayıt iki tarafta da kalıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Hücre birimi ilgilendiren kayıtları bir kez sayıyor; not, sütun toplamının kayıt sayısı olmadığını söylüyor (destek-merkezi, dal claude/cok-gozlu-15-ara). Sütunların "veren olarak / alan olarak" ayrılması kullanıcıya soruldu.
+**Kural:** İki tarafı olan kaydı "veren + alan" diye toplarken aynı kaydın iki tarafta olup olamayacağı (toplama düzeyi) sorulur; satır toplamı kayıt sayısı değilse rapor bunu söyler.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M85 birim raporunda bir kayıt aynı hücrede iki kez sayılmaz; sütun toplamı notla açıklanır" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, çift sayım, birim raporu, hiyerarşi, toplama düzeyi
+
+### Excel "Girildi" UTC tarihini yazdı
+**Nerede:** Destek Merkezi · `lib/reports.mjs` (liste) (15 Aralık 2026)
+**Ne oldu:** Türkiye'de 00:00–03:00 arasında girilen kayıt Excel'de bir önceki gün görünüyordu; ekrandaki "Giriş" ile çelişiyordu.
+**Kök neden:** `createdAt.slice(0, 10)` ISO dizgisinin UTC tarihini alıyor; giriş gecikmesi doğru yardımcıyı (Europe/Istanbul) kullanıyordu, liste kullanmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, 15 Aralık 2026; tarayıcıda 00–03 penceresi gerektiği için yeniden üretilemedi, kod okumasıyla doğrulandı.
+**Düzeltme:** Girildi sütunu Türkiye tarihiyle yazılıyor (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** ISO zaman damgasından `.slice(0, 10)` ile tarih alınmaz; takvim günü her yerde aynı saat dilimli yardımcıyla hesaplanır. Test gece yarısı ile 03:00 arasındaki bir anla ve TZ=UTC ortamında da koşar.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M5 kayıt listesinin Girildi sütunu ve giriş gecikmesi Türkiye tarihine göre" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, UTC, Europe/Istanbul, slice(0,10), Excel, gün kayması
+
+### ISO tarih metni 11 Şubat okundu
+**Nerede:** ShiftFlow · `shiftflow/engine/values.py` (15 Aralık 2026)
+**Ne oldu:** CSV ya da Excel metin hücresindeki "2026-11-02 09:15" 11.02.2026 diye okundu; filtre değeri "2026-11-03" 11 Mart sayıldı ve filtre bütün satırları geçirdi. Uyarı çıkmadı.
+**Kök neden:** Bütün tarih çözümlemesi `pd.to_datetime(..., dayfirst=True)` ile yapılıyordu; pandas bu seçeneği ISO metne de uygulayıp yyyy-dd-mm okuyor.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** `values.parse_dates` yıl başta olanları ayrı çözüyor; okuma, filtre, tip dönüştür, gruplama, dönem filtresi ve formül bunu kullanıyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Gün başta okumayı açan kütüphane seçeneği tek başına kullanılmaz: ISO (yyyy-aa-gg) her zaman ayrı tanınır. Tarih okuyan her yol tek yardımcıdan geçer ve testte iki biçim yan yana denenir.
+**Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_iso_tarih_metni_yil_ay_gun_okunur`, `test_filtre_iso_tarih_degeri_yil_ay_gun` (ShiftFlow; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` C5.
+**Anahtar:** ShiftFlow, dayfirst, ISO 8601, yyyy-mm-dd, gün/ay karışması, sessiz yanlış tarih
+
+### Listede olmayan iki kişi tek satırda birleşti
+**Nerede:** ShiftFlow · `web/sfweb.py` örnek akış (15 Aralık 2026)
+**Ne oldu:** Personel listesinde olmayan P019 ve P020 "Listede yok / Listede yok" adıyla tek satırda (1.751 adet) toplandı; sıralamada tek kişi gibi göründü, Excel'e de öyle aktarıldı.
+**Kök neden:** Özet yalnız Eşleştir'den gelen ada göre grupluyordu; eşleşmeyenler aynı sabit metni aldığı için kimlikleri kayboldu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Grup anahtarına Personel ID eklendi (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Eşleştirmeyle gelen bir ada göre gruplarken kimlik de anahtara konur; "bulunamadı" sabiti grup değeri olarak birçok kaydı birleştirir.
+**Koruma:** `tests/test_web_bridge.py` → `test_demo_listede_olmayan_kisiler_ayri_kalir` (ShiftFlow; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` B6.
+**Anahtar:** ShiftFlow, eşleşmeyen kayıt, sabit yer tutucu, grup anahtarı, kimlik kaybı
+
+### Excel toplam satırı Adet/Saat oranını topladı
+**Nerede:** ShiftFlow · `shiftflow/engine/excel_out.py` (15 Aralık 2026)
+**Ne oldu:** "Toplam" satırı Adet/Saat ve Kg/Adet sütunlarına `SUBTOTAL(109,…)` yazdı (≈21.597,7); aynı satırda "Hata %" boştu.
+**Kök neden:** Toplanmayacak sütunlar adından tanınıyordu ve liste "/" ile yazılan birim başına oranları içermiyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** "/", "başına" ve "per" geçen sütunlar toplanmıyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Toplam satırı yalnız toplanabilir büyüklükleri toplar; yeni bir oran yazımı çıkınca listeye eklenir ve testle sabitlenir.
+**Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_toplam_satiri_birim_basina_oranlari_toplamaz` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, ALTTOPLAM, SUBTOTAL 109, oran toplamı, toplam satırı
+
+### İngilizce arayüzde "1,000" 1,0 okundu
+**Nerede:** ShiftFlow · `web/sfweb.py`, `web/app.js` (15 Aralık 2026)
+**Ne oldu:** İngilizce demoda "Toplanan Adet > 1,000" filtresi 186 satırın hepsini uyarısız geçirdi.
+**Kök neden:** Motor sayıları Türkçe kurala göre okuyor (virgül ondalık); arayüz dili İngilizce olunca kullanıcının yazdığı değer o dilin yazımıyla çözülmüyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** İngilizce arayüzde karşılaştırma değeri ve min/max'taki binlik virgül motora gitmeden kaldırılıyor; akış dilden bağımsız kalıyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Arayüz dili eklenince kullanıcının yazdığı sayı ve tarih o dilin yazımıyla çözülür ve kayda dilden bağımsız yazılır; çeviri katmanı girdiyi de kapsar.
+**Koruma:** `tests/test_web_bridge.py` → `test_ingilizce_binlik_virgul_bin_okunur` (ShiftFlow; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` C5.
+**Anahtar:** ShiftFlow, binlik ayırıcı, yerel ayar, ondalık virgül, i18n girdi
+
+### Adım kapatılınca bağlı özet eski sonucu gösterdi
+**Nerede:** ShiftFlow · `shiftflow/engine/session.py` `_final_sig` (15 Aralık 2026)
+**Ne oldu:** "Vardiya verisi"nde Eşleştir kapatıldı; Ad Soyad ve Ekip kalktığı hâlde "Personel performansı" ✓ ile eski adlı satırları gösterdi ve Excel'e aktardı.
+**Kök neden:** Bağlı kümenin önbellek anahtarı üst kümenin `_final_sig` değerinden kuruluyordu ve bu imza kapalı adımı, parametreleri ve katı doğrulamayı saymıyordu; `_compute` sayıyordu, iki imza ayrılmıştı.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** `_final_sig` `_compute` ile aynı parçalardan kuruluyor; özeti bozan kapatma açık iletiyle reddediliyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Önbellek anahtarı sonucu değiştiren her şeyi (açık/kapalı, parametre, kip) içerir; aynı imza iki yerde kuruluyorsa tek kaynaktan kurulur ya da eşitliği testle sabitlenir.
+**Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_adim_kapatilinca_bagli_ozet_eski_sonucu_gostermez` (ShiftFlow; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` A6.
+**Anahtar:** ShiftFlow, önbellek geçersizleştirme, bayat sonuç, bağımlı veri kümesi, imza
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
@@ -1216,7 +1386,37 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_excel_com.py::test_meşgul_kodu_pywin32_bicimiyle` (ShiftFlow; pywin32'nin onluk negatif hresult biçimiyle).
 **Anahtar:** COM hresult, pywin32, onluk ve onaltılık, sahte istisna, Excel düzenleme kipi
 
+### Yazdırılan kayıt listesi sağ sütunları kesti
+**Nerede:** Destek Merkezi · `app/globals.css`, `app/report-center.tsx`, `lib/reports.mjs` (15 Aralık 2026)
+**Ne oldu:** A4 yatay baskıda 20 sütunlu listede Tür'den sonraki sütunlar (Durum, Sınıf, Girildi, Karar, Gerekçe) kesildi.
+**Kök neden:** Ekran için yazılmış `table{white-space:nowrap}` baskıda da geçerliydi; tablo 2074 px, sayfa 1032 px'ti.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Baskıda hücre metni sarıyor, geniş tablo 7,5 pt basılıyor, üst birim sütunları gizleniyor (notla; Excel'de kalıyor); Chromium'da ölçülen genişlik 1032 px (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Ekranda yatay kaydırılan tablo kâğıtta kaydırılamaz; her yazdırılabilir tablo A4 yatayda tarayıcıda ölçülür (scrollWidth ≤ sayfa genişliği).
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M18 kayıt listesi baskıda üst birim sütunlarını gizler ve tablo sayfaya sığacak biçimde kayar" (destek-merkezi; düzeltme olmadan düşüyor). Gerçek genişlik ölçümü otomatik değil: düğüm testi Chromium istemiyor, ölçüm Playwright ile elle yapıldı.
+**Anahtar:** Destek, yazdırma, PDF, A4 yatay, white-space nowrap, kesilen sütun
+
+### Yenileme ve dil değişimi akışı uyarısız sildi
+**Nerede:** ShiftFlow · `web/app.js`, `web/i18n.js` (15 Aralık 2026)
+**Ne oldu:** F5 ya da "English" bağlantısı (tam sayfa gezinmesi) yüklenen veriyi ve bütün adımları sordurmadan sildi.
+**Kök neden:** Akış yalnız sekmenin belleğinde duruyor; ne `beforeunload` ne de dil bağlantısında onay vardı.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Veri varken `beforeunload` uyarısı çıkıyor, dil bağlantısı onay istiyor (ShiftFlow, dal claude/cok-gozlu-15-ara). Akışın oturumda saklanması kullanıcıya soruldu.
+**Kural:** Durumu yalnız bellekte tutan sayfada, sayfayı yeniden yükleyen her bağlantı ve yenileme veri varken önce sorar.
+**Koruma:** `tests/test_web_sayfa_cikis.py` → `test_akis_varken_yenileme_uyarir`, `test_dil_degisimi_onay_ister_ve_vazgecilince_akis_kalir` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, beforeunload, veri kaybı, dil değiştirme, tam sayfa gezinmesi
+
 ## Claude'un çalışma ortamı
+
+### Zamanlanmış tarama görevinin proje depolarına yazma izni yoktu
+**Nerede:** Çok gözlü tarama günlük görevi · pusula-is-takip, destek-merkezi, ShiftFlow (15 Aralık 2026)
+**Ne oldu:** Görev üç projeyi taradı ve ciddi hataları düzeltti, ama dalı gönderirken git vekili 403 verdi: oturuma yalnız ysfdurak.com, ivme-oneri-kaizen, durus-ergonomi ve video-zaman-etudu bağlıydı. Zamanlanmış koşu depo ekleyemediği için (`add_repo` yok) PR açılamadı; düzeltmeler yama olarak bırakıldı.
+**Kök neden:** Görev ilk kurulduğunda yalnız o günkü projelerin depoları bağlanmıştı; takvim sonraki günlere başka depolar ekledi. README'deki "403 alınca add_repo çağır" notu zamanlanmış koşuda işlemiyor.
+**Nasıl yakalandı:** İlk push denemesinde, tarama bittikten sonra.
+**Düzeltme:** Düzeltme dalları `git format-patch` ile ysfdurak.com'un `inceleme/yamalar-15-ara` dalına (`araclar/inceleme/yamalar/`) kondu; kullanıcıdan görevi bütün portföy depolarıyla yeniden kurması istendi.
+**Kural:** Zamanlanmış görev işe başlarken o günün bütün depolarına yazma iznini dener (`gh api repos/ysfdurak/<depo> --jq .permissions.push`); izin yoksa düzeltmeye başlamadan bildirir. Depo isteyen her takvim değişikliğinde görevin depo listesi de güncellenir.
+**Koruma:** Otomatikleşmiyor: depo listesi claude.ai'daki görev ayarında, depodan denetlenemez. İş akışı: `araclar/inceleme/README.md` → "Zamanlanmış görev için notlar" başta izin denemesini ister.
+**Anahtar:** zamanlanmış görev, depo izni, 403, git vekili, add_repo, yama
 
 ### Kaynak dalının sürüm özetleri güncellenmeden PR açıldı
 **Nerede:** Kesit Power BI `kaynak` dalı · `release-manifest.json`, `tests/artifact.cjs` (14 Aralık 2026)
