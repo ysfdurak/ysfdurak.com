@@ -16,6 +16,10 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **A4 · Written rule ≠ applied rule.** Help text says one rule ("≥120 min → continuous") and the code applies another. *Test:* take each rule stated in help, tooltips or method notes, build one case that sits on the boundary, check the result.
 
+**A5 · A record moved elsewhere leaves its references behind.** Archiving, moving to another store or soft-deleting a record hides everything linked to it (a blocker on an archived task disappears) or makes validation fail for every later save ("blocker task must be in the same project" after the first save). *Why it hides:* the first save after load works; only the second one fails. *Test:* create or wait for data old enough for the archive/expiry rule, then save three unrelated changes in a row and reload; check linked items (blockers, dependencies, comments) still show.
+
+**A6 · A derived result is not recomputed when an upstream switch changes.** Turning a step off, changing a parameter or a mode keeps the old cached summary, still marked OK, and exports it. *Test:* disable each upstream step or change its setting; every dependent summary must change or show an error, never stay green with old values.
+
 ## B. Numbers that do not add up
 
 **B1 · Result cannot be rebuilt from its inputs.** The headline result does not equal what the screen's own inputs give (mean × factors ≠ standard; parts ≠ total). Often caused by hidden overlaps, double counting or a different formula convention. *Test:* recompute every result from the inputs shown; write the arithmetic. If it does not reconcile, look for overlapping records, partial periods, hidden items.
@@ -28,6 +32,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **B5 · Rounding and display drift.** Same value shows 6.65 in an export and 6.6 on screen; payback 2.5 months shown as "3 months". *Test:* compare displayed values with exported raw values.
 
+**B6 · A placeholder value merges different things.** Unmatched lookups filled with one constant ("Not in list", "Unknown", "Other") become one group, so two unknown people read as one person in a ranking. *Test:* make two keys fail the lookup; check that grouped and exported results keep them apart.
+
 ## C. Input that is silently changed
 
 **C1 · Out-of-range values are clamped or dropped without a message.** −90° becomes 0, −300 cost becomes nothing, 30-hour shift accepted. *Why it hides:* the screen looks calm. **[auto]** *Test:* for every numeric field try −1, 0, a value just above the plausible maximum, a huge value, a decimal with the "other" separator; check the field value after blur and the result.
@@ -39,6 +45,10 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 **C4 · Example values saved as real data.** Forms open pre-filled with sample values and can be saved untouched; hand-offs from another screen fill some fields and leave sample values in the rest. *Test:* open each form and save without typing; follow each "analyse this" hand-off and check which fields really came from the source.
 
 **C5 · Duplicates and collisions accepted.** Same name, same code, same import twice, overlapping time ranges. *Test:* create the same thing twice; import the same file twice.
+
+**C5 · Date order and number separators guessed wrong.** ISO text "2026-11-02" read day-first as 11 February; "1,000" in an English UI read as 1.0; the screen shows a calm, wrong value. *Test:* in each UI language type and import ISO dates, dd.mm.yyyy dates, "1,000", "1.000" and "1,5"; check the parsed value shown back and the filter result count.
+
+**C6 · Template sample rows can overwrite real data.** A download template carries sample rows with real-looking IDs and today's date; uploading it unchanged silently replaces real records. *Test:* download every import template and upload it untouched into a workspace with data; nothing real may change.
 
 ## D. Language and wording
 
@@ -71,6 +81,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 **F2 · Comparisons of unrelated things.** "Compare before/after" accepts two studies with nothing in common and headlines a % change. *Test:* compare two unrelated items.
 
 **F3 · Fresh-start states.** Buttons for "selected item" shown when nothing exists; demo or tour text pointing to controls with another name. *Test:* clear storage and walk through as a first-time visitor.
+
+**F4 · Time-based rules run only when someone acts.** Automatic approval, archiving or expiry runs on a scheduler that skips some stores (demo workspaces) or only on the next save, so items sit "deadline passed" for ever and counts jump after an unrelated click. *Test:* find or create an item past its deadline; reload without pressing anything and check its state, then check whether the first unrelated save changes totals.
 
 ## G. Layout at phone width
 
