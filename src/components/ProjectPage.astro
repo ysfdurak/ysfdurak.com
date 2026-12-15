@@ -126,7 +126,8 @@ const jsonLd = {
 
     {/* Problem videodan önce: ziyaretçi önce "hangi sorun, kimin için" sorusunun cevabını görsün */}
     <section class="problem-kutu">
-      <h2>{t('project.problem')}</h2>
+      {/* Yan projede iş problemi çerçevesi zorlama durur: başlık "Neden yaptım?" (15 Aralık 2026). */}
+      <h2>{t(p.category === 'yan' ? 'project.why' : 'project.problem')}</h2>
       <p>{text.problem}</p>
     </section>
 
