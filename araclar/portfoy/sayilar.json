@@ -16,6 +16,7 @@
     {"ad": "Kesit merkez vaka: Power BI alıştırma", "site": "Power BI [0-9.]+ ders ve ([0-9.]+) alıştırma", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-powerbi", "kaynak": {"dosya": "content-manifest.json", "json": "lessonExercises"}},
     {"ad": "Kesit merkez vaka: Python ders", "site": "Python ([0-9.]+) ders ve", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-python", "kaynak": {"dosya": "release-manifest.json", "json": "counts.lessons"}},
     {"ad": "Kesit merkez vaka: Python alıştırma", "site": "Python [0-9.]+ ders ve ([0-9.]+) alıştırma", "yer": {"depo": "ysfdurak.github.io", "dosya": "vaka/index.html"}, "depo": "kesit-python", "kaynak": {"dosya": "release-manifest.json", "json": "counts.exercises"}},
-    {"ad": "Kesit mülakat notu: SQL ders", "site": "Kesit SQL'de ([0-9.]+) ders", "yer": {"depo": "ysfdurak.github.io", "dosya": "docs/MULAKAT.md"}, "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}}
+    {"ad": "Kesit mülakat notu: SQL ders", "site": "Kesit SQL'de ([0-9.]+) ders", "yer": {"depo": "ysfdurak.github.io", "dosya": "docs/MULAKAT.md"}, "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}},
+    {"ad": "Kıvılcım oyun", "site": "7 alanda ([0-9]+) kısa oyun", "depo": "kivilcim-zihin-oyunlari", "kaynak": {"dosya": "index.html", "desen": "Oyun kütüphanesi <small>([0-9]+)</small>"}}
   ]
 }

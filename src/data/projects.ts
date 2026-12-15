@@ -2,7 +2,7 @@
 // Proje sayfaları (/tr/projeler/<slug>/ ve /en/projects/<slug>/) otomatik üretilir.
 
 export type Lang = 'tr' | 'en';
-export type Category = 'operasyon' | 'ekip' | 'veri' | 'ogrenme';
+export type Category = 'operasyon' | 'ekip' | 'veri' | 'ogrenme' | 'yan';
 export type Hosting = 'static' | 'vps' | 'desktop' | 'windows' | 'repo' | 'external';
 
 export interface ProjectText {
@@ -119,10 +119,13 @@ export interface Project {
 
 export const CATEGORIES: Record<Category, { tr: string; en: string; trSlug: string; enSlug: string }> = {
   // Sıra sitede numaralı gösterilir (01 Operasyon, 02 Veri, 03 İş ve Ekip, 04 Öğrenme); renkler src/data/kumeler.ts'te.
+  // 05 Yan projeler (15 Aralık 2026 kararı): yalnız Projeler sayfasının sonunda; ana sayfa, Hakkımda ve alt bilgideki
+  // dört ana küme listesine girmez (KUMELER yalnız dördünü taşır, YAN_KUME ayrı).
   operasyon: { tr: 'Operasyon ve Depo', en: 'Operations and Warehouse', trSlug: 'operasyon', enSlug: 'operations' },
   veri: { tr: 'Veri ve Raporlama', en: 'Data and Reporting', trSlug: 'veri', enSlug: 'data' },
   ekip: { tr: 'İş ve Ekip', en: 'Work and Teams', trSlug: 'is-ve-ekip', enSlug: 'work-and-teams' },
   ogrenme: { tr: 'Öğrenme', en: 'Learning', trSlug: 'ogrenme', enSlug: 'learning' },
+  yan: { tr: 'Yan projeler', en: 'Side projects', trSlug: 'yan-projeler', enSlug: 'side-projects' },
 };
 
 export type Env = 'shared' | 'personal' | 'session' | 'device' | 'pc';
@@ -2098,6 +2101,92 @@ export const PROJECTS: Project[] = [
         'Business English (emails, meetings, presentations, negotiating), Interview English (with a STAR-method check) and role-plays answered by voice or by typing',
         'Original practice tests for YDS, e-YDS and YÖKDİL with a step-by-step solution and sentence breakdown for every question, 17 exam tactics, a question-type report, field study (health, social sciences, science) and a 4,702-entry exam glossary',
         'No account or server: progress stays in the browser and backs up to a file; installable on a phone (PWA)',
+      ],
+    },
+  },
+  {
+    slug: 'kivilcim',
+    kurulum: {
+      rehber: GH + 'kivilcim-zihin-oyunlari/blob/main/KURULUM.md',
+      paketler: GH + 'kivilcim-zihin-oyunlari/releases',
+      yollar: {
+        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; geri bildirim adresi kurum ayarlar ya da kapatır', 'Paket SHA256 ile doğrulanır'],
+        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; the organisation sets or turns off the feedback address', 'Package verified with SHA256'],
+      },
+    },
+    caseStudy: {
+      tr: { role: 'Kendi oyun molalarım için başladım, sonra 7 alanda 50 oyuna büyüttüm. Hangi alanların olacağı, 10 düzeyli zorluk ve yıldız eşikleri, hesap gerektirmeyen tasarım ve projeyi bu kapsamla kapatma kararı benden; kod yapay zekâ (Claude) ile yazıldı.' },
+      en: { role: 'I started it for my own short breaks and grew it to 50 games in 7 areas. The areas, the 10-level difficulty and star thresholds, the no-account design and the decision to close the project at this scope are mine; the code was written with AI (Claude).' },
+    },
+    name: 'Kıvılcım',
+    category: 'yan',
+    turkishOnly: {
+      en: 'The games rely on Turkish words, instructions and sounds (word hunt, odd one out, meaning match), so the app stays in Turkish. Most visual and number games need little reading.',
+    },
+    hosting: 'external',
+    env: 'device',
+    url: 'https://ysfdurak.github.io/kivilcim-zihin-oyunlari/',
+    isaret: 'Kıvılcım',
+    repo: GH + 'kivilcim-zihin-oyunlari',
+    tech: ['HTML', 'CSS', 'JavaScript', 'PWA'],
+    og: '/img/kivilcim/og.jpg',
+    video: {
+      src: '/video/kivilcim-tanitim-tr.mp4',
+      poster: '/video/kivilcim-tanitim-tr.webp',
+      srcEn: '/video/kivilcim-promo-en.mp4',
+      posterEn: '/video/kivilcim-promo-en.webp',
+      w: 1080,
+      h: 1920,
+      caption: {
+        tr: '28 saniyede Kıvılcım: Telefonda ve tarayıcıda çalışan, 7 alanda 50 kısa oyunluk bir zihin oyunları uygulaması; eğlence için.',
+        en: 'Kıvılcım in 28 seconds: A mind-games app with 50 short games in 7 areas that runs on phones and in the browser; made for fun.',
+      },
+      loop: {
+        src: '/video/kivilcim-dongu-tr.mp4',
+        poster: '/video/kivilcim-dongu-tr.webp',
+        srcEn: '/video/kivilcim-loop-en.mp4',
+        posterEn: '/video/kivilcim-loop-en.webp',
+        w: 1280,
+        h: 720,
+        alt: {
+          tr: 'Kıvılcım kısa döngü: bugün, oyun kütüphanesi ve çıkış planı',
+          en: 'Kıvılcım short loop: today, game library and exit plan',
+        },
+      },
+    },
+    shots: [
+      { src: '/img/kivilcim/bugun.webp', w: 1440, h: 900, alt: { tr: 'Bugün: günün üç oyunluk karışımı, haftalık seri ve az oynanan alanlardan öneriler', en: 'Today: the three-game daily mix, the weekly streak and picks from the areas you play least' } },
+      { src: '/img/kivilcim/oyun-kutuphanesi.webp', w: 1440, h: 900, alt: { tr: 'Oyun kütüphanesi: 50 oyun, alan süzgeçleri ve süre baskısı olmayan Sakin oyunlar', en: 'Game library: 50 games, area filters and calm games without time pressure' } },
+      { src: '/img/kivilcim/cikis-plani.webp', w: 1440, h: 900, alt: { tr: 'Çıkış Planı: doğrulanmış parkurda kırmızı araca yol açma; en az hamle sayısı baştan bilinir', en: 'Exit Plan: clear a path for the red car on a verified board; the minimum number of moves is known in advance' } },
+      { src: '/img/kivilcim/isaret-avi.webp', w: 1440, h: 900, alt: { tr: 'İşaret Avı: aranan işaretin aynısını yönüne dikkat ederek bulma', en: 'Symbol Hunt: find the exact match of the target symbol, watching its orientation' } },
+      { src: '/img/kivilcim/oyun-karti.webp', w: 1440, h: 900, alt: { tr: 'Oyun kartı: üç adımda kurallar, kaydedilmeyen deneme turu ve düzey ayarı', en: 'Game card: the rules in three steps, an unsaved practice round and level settings' } },
+    ],
+    demo: {
+      tr: 'Hesap gerekmez: aç ve günün üç oyunluk karışımına başla ya da kütüphaneden bir oyun seç. Her oyun kaydedilmeyen bir deneme turuyla denenebilir. İlerleme yalnız tarayıcında saklanır; telefona uygulama gibi kurulabilir.',
+      en: 'No account needed: open it and start the three-game daily mix, or pick a game from the library. Every game has an unsaved practice round. Progress stays in your browser; it can be installed on a phone like an app. The interface is in Turkish.',
+    },
+    tr: {
+      tagline: 'Telefonda ve tarayıcıda çalışan, 7 alanda 50 kısa oyunluk bir zihin oyunları uygulaması; eğlence için.',
+      problem:
+        'Kısa bir mola için açılan oyunların çoğu reklamla, hesap açtırmayla ya da sonsuz kaydırmayla dikkati dağıtıyor. Zorluğu kişiye göre ayarlanan, birkaç dakikada biten ve verisini dışarı göndermeyen bir oyun alanı yok.',
+      solution: [
+        'Hafıza, dikkat, işlem, strateji, sözel, uzamsal ve dinleme alanlarında 50 kısa oyun',
+        'Her oyunda 10 düzey: %85 ve üzeri başarı düzey atlatır, %55’in altı bir düzey geri götürür; ★ %60, ★★ %85, ★★★ %95',
+        'Günün üç oyunluk karışımı, haftalık seri, favoriler ve kendi seansını kurma; düzeyin ve yıldızların saklanır',
+        'Kaydedilmeyen deneme turu ve süre baskısı olmayan Sakin oyunlar',
+        'Hesap, reklam ve sunucu yok: ilerleme tarayıcıda saklanır, dosyaya yedeklenir; telefona kurulur ve çevrimdışı çalışır (PWA)',
+      ],
+    },
+    en: {
+      tagline: 'A mind-games app with 50 short games in 7 areas that runs on phones and in the browser; made for fun.',
+      problem:
+        'Most games you open for a short break pull you away with ads, sign-ups or endless scrolling. There was no small game space that adapts its difficulty to you, ends in a few minutes and keeps your data on your device.',
+      solution: [
+        '50 short games across memory, attention, arithmetic, strategy, verbal, spatial and listening',
+        '10 levels in every game: 85% or more moves you up, below 55% moves you down; ★ 60%, ★★ 85%, ★★★ 95%',
+        'A three-game daily mix, a weekly streak, favourites and your own session; your levels and stars are kept',
+        'An unsaved practice round and calm games without time pressure',
+        'No account, ads or server: progress stays in the browser and backs up to a file; installs on a phone and works offline (PWA)',
       ],
     },
   },

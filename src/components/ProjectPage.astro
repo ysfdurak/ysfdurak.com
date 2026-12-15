@@ -41,7 +41,7 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name,
   description: text.tagline,
-  applicationCategory: 'BusinessApplication',
+  applicationCategory: p.category === 'yan' ? 'GameApplication' : 'BusinessApplication',
   operatingSystem: p.hosting === 'desktop' ? 'Windows, Web' : 'Web',
   url: new URL(path, SITE.url).href,
   author: { '@type': 'Person', name: SITE.name, url: SITE.url },
@@ -80,7 +80,7 @@ const jsonLd = {
       {p.repo && <a class="btn" href={p.repo}>{t('project.code')}</a>}
       {p.repos?.map((r) => <a class="btn" href={r.url}>{t('project.code')} · {lang === 'en' && r.labelEn ? r.labelEn : r.label}</a>)}
       <span class="tag">{HOSTING_LABEL[p.hosting][lang]}</span>
-      {p.url && <span class="tag" title={t(hasFieldResult(p) ? 'evidence.field.title' : 'evidence.synthetic.title')}>{t(hasFieldResult(p) ? 'evidence.field' : 'evidence.synthetic')}</span>}
+      {p.url && p.category !== 'yan' && <span class="tag" title={t(hasFieldResult(p) ? 'evidence.field.title' : 'evidence.synthetic.title')}>{t(hasFieldResult(p) ? 'evidence.field' : 'evidence.synthetic')}</span>}
       {lang === 'en' && p.turkishOnly && <span class="tag">For Turkish speakers</span>}
       {p.mcp && <span class="tag">MCP · {p.mcp.tools} {t('project.claudeTools')}</span>}
       {p.kurulum && <span class="tag">{t('project.ready')}</span>}

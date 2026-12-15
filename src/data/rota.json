@@ -541,16 +541,18 @@
         "tr": "50 oyunlu zihin oyunları",
         "en": "Mind games, 50 games"
       },
-      "durum": "beklemede",
-      "kume": "ogrenme",
-      "yayinda": false,
+      "durum": "canli",
+      "kume": "yan",
+      "yayinda": true,
       "repo": "ysfdurak/kivilcim-zihin-oyunlari",
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Şimdilik kapatıldı; kullanıcı hesapları sunucuya geçişte ele alınacak",
-        "en": "Closed for now; user accounts to be revisited on the server"
+        "tr": "Tamamlandı (50 oyun); kullanıcı hesapları sunucuya geçişte ele alınacak",
+        "en": "Complete (50 games); user accounts to be revisited on the server"
       },
-      "ozel_not": ""
+      "ozel_not": "",
+      "proje": "kivilcim",
+      "canli_url": "https://ysfdurak.github.io/kivilcim-zihin-oyunlari/"
     },
     {
       "id": "vekil",
