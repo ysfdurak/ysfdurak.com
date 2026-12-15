@@ -2168,7 +2168,7 @@ export const PROJECTS: Project[] = [
     tr: {
       tagline: 'Telefonda ve tarayıcıda çalışan, 7 alanda 50 kısa oyunluk bir zihin oyunları uygulaması; eğlence için.',
       problem:
-        'Kısa bir mola için açılan oyunların çoğu reklamla, hesap açtırmayla ya da sonsuz kaydırmayla dikkati dağıtıyor. Zorluğu kişiye göre ayarlanan, birkaç dakikada biten ve verisini dışarı göndermeyen bir oyun alanı yok.',
+        'Kendi kısa molalarım için başladı: birkaç dakikada biten, reklamsız ve hesap istemeyen, zorluğu oynadıkça bana göre ayarlanan oyunlar istedim. Sonra hafızadan dinlemeye yedi alana ve 50 oyuna büyüdü.',
       solution: [
         'Hafıza, dikkat, işlem, strateji, sözel, uzamsal ve dinleme alanlarında 50 kısa oyun',
         'Her oyunda 10 düzey: %85 ve üzeri başarı düzey atlatır, %55’in altı bir düzey geri götürür; ★ %60, ★★ %85, ★★★ %95',
@@ -2180,7 +2180,7 @@ export const PROJECTS: Project[] = [
     en: {
       tagline: 'A mind-games app with 50 short games in 7 areas that runs on phones and in the browser; made for fun.',
       problem:
-        'Most games you open for a short break pull you away with ads, sign-ups or endless scrolling. There was no small game space that adapts its difficulty to you, ends in a few minutes and keeps your data on your device.',
+        'It started with my own short breaks: I wanted games that end in a few minutes, have no ads or sign-up, and adjust their difficulty as I play. It then grew to 50 games in seven areas, from memory to listening.',
       solution: [
         '50 short games across memory, attention, arithmetic, strategy, verbal, spatial and listening',
         '10 levels in every game: 85% or more moves you up, below 55% moves you down; ★ 60%, ★★ 85%, ★★★ 95%',
