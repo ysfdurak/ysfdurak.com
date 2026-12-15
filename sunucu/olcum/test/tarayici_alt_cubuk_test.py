@@ -38,7 +38,7 @@ def sayfa(b, ayar=''):
     s = c.new_page()
     hatalar = []
     s.on('pageerror', lambda e: hatalar.append(str(e)))
-    s.goto('https://ysfdurak.github.io/kivilcim-zihin-oyunlari/')
+    s.goto('https://kivilcim.ysfdurak.com/')
     return c, s, hatalar
 
 

@@ -7,7 +7,7 @@ export const SITE = {
   email: { tr: 'iletisim@ysfdurak.com', en: 'contact@ysfdurak.com' },
   github: 'https://github.com/ysfdurak',
   linkedin: 'https://www.linkedin.com/in/yusuf-durak',
-  kesit: 'https://ysfdurak.github.io/',
+  kesit: 'https://kesit.ysfdurak.com/',
   title: {
     tr: 'Operasyon, veri ve karar destek uygulamaları',
     en: 'Operations, data and decision-support tools',

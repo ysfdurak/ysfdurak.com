@@ -15,7 +15,7 @@ let db, tuz, acik = [];
 
 async function baslat(ek = {}) {
   const s = createServer(uygulamaOlustur({
-    db, tuz, projeler, kokenler: ['https://ysfdurak.com', 'https://*.ysfdurak.com', 'https://ysfdurak.github.io'], yonetim: { kullanici: 'y', sifre: 'test-sifresi-uzun-12' },
+    db, tuz, projeler, kokenler: ['https://ysfdurak.com', 'https://*.ysfdurak.com'], yonetim: { kullanici: 'y', sifre: 'test-sifresi-uzun-12' },
     dakikaSiniri: 1000, geriBildirimSiniri: 1000, haberVer: async (m) => { haberler.push(m); }, icAnahtar: () => ANAHTAR, ...ek,
   }));
   await new Promise((r) => s.listen(0, r));

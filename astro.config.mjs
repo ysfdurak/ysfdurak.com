@@ -9,7 +9,7 @@ import { cspBasliklari } from './scripts/csp-basliklari.mjs';
 // - Sitenin kendi sayfaları (sitemap-0.xml)
 // - Alt alan adlarında çalışan uygulamaların giriş adresleri (projects.ts'teki url alanından otomatik)
 // - Kendi site haritası olan uygulamalar (aşağıdaki liste) dizine ek harita olarak bağlanır
-// - Kesit uygulamaları (ysfdurak.github.io): sitemap-kesit.xml, çapraz gönderim (iki site aynı Search Console
+// - Kesit uygulamaları (kesit.ysfdurak.com): sitemap-kesit.xml, çapraz gönderim (iki site aynı Search Console
 //   hesabında doğrulanmış). github.io'nun kendi haritaları "Getirilemedi"de kaldığı için (Aralık 2026).
 //   Üretim: scripts/kesit-haritasi.mjs
 const KENDI_HARITASI = [

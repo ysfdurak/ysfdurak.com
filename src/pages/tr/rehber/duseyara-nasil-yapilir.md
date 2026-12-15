@@ -6,7 +6,7 @@ updated: "2026-12-06"
 tool:
   name: "Kesit Excel – Tarayıcıda Excel alıştırmaları"
   cta: "DÜŞEYARA'yı tarayıcıdaki Excel ızgarasında yaz; her alıştırma anında denetlenir, hatanın nedeni söylenir. Kurulum ve hesap yok."
-  url: "https://ysfdurak.github.io/kesit-excel/#ders/m5-d1"
+  url: "https://kesit.ysfdurak.com/excel/#ders/m5-d1"
   project: "/tr/projeler/kesit/"
   shot: "/img/kesit/excel-duseyara.webp"
 ---
@@ -111,4 +111,4 @@ KAÇINCI satır numarasını bulur, İNDİS o satırdaki değeri getirir. Dosyay
 
 **Birden fazla koşulla arama nasıl yapılır?** DÜŞEYARA tek koşulla arar. Koşulları bir yardımcı sütunda birleştirebilirsin (`=A2&"|"&B2`). Daha temiz yol, ÇAPRAZARA'da koşulları çarpmaktır: `=ÇAPRAZARA(1;(A:A=X)*(B:B=Y);C:C)`.
 
-DÜŞEYARA ile sütun sütun getirdiğin bilgiyi özetlemek istiyorsan sıradaki adım [özet tablo (pivot)](/tr/rehber/pivot-tablo-nasil-yapilir/). Arama ve eşleştirme konusunun tamamı, alıştırmalarıyla birlikte [Kesit Excel'in 5. modülünde](https://ysfdurak.github.io/kesit-excel/#dersler/m5): DÜŞEYARA, kademe tablosu, İNDİS+KAÇINCI ve ÇAPRAZARA. Her dersin alıştırmaları gerçek Excel'de çözmek için .xlsx olarak da iner.
+DÜŞEYARA ile sütun sütun getirdiğin bilgiyi özetlemek istiyorsan sıradaki adım [özet tablo (pivot)](/tr/rehber/pivot-tablo-nasil-yapilir/). Arama ve eşleştirme konusunun tamamı, alıştırmalarıyla birlikte [Kesit Excel'in 5. modülünde](https://kesit.ysfdurak.com/excel/#dersler/m5): DÜŞEYARA, kademe tablosu, İNDİS+KAÇINCI ve ÇAPRAZARA. Her dersin alıştırmaları gerçek Excel'de çözmek için .xlsx olarak da iner.

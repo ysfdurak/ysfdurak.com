@@ -146,7 +146,7 @@ Testler gerçek PostgreSQL yerine aynı SQL'i çalıştıran PGlite kullanır: k
 | İvme / İvme EN | ivme.ysfdurak.com, ivme-en.ysfdurak.com | `app/olcum.ts`; yalnız `IVME_VITRIN=1` iken, CSP de yalnız o zaman açılır |
 | Diyalog Atölyesi | diyalog.ysfdurak.com | `web/olcum.js` yükleyicisi, yalnız bu adreste |
 | Video İş Etüdü (tarayıcı) | zaman-etudu.ysfdurak.com | `Web/js/olcum.js`, yalnız bu adreste |
-| Kıvılcım | ysfdurak.github.io/kivilcim-zihin-oyunlari | `olcum.js`; `navigate()` geçişleri ekran olarak bildirilir |
+| Kıvılcım | kivilcim.ysfdurak.com | `olcum.js`; `navigate()` geçişleri ekran olarak bildirilir |
 | Aday Atölyesi | aday.ysfdurak.com | `web/olcum.js`, yalnız bu adreste; ekran = `#` sonrasının ilk parçası; düğme yerine menüde ve altbilgide "Geri bildirim ver" bağlantısı |
 | Destek Merkezi (demo) | destek.ysfdurak.com | Sunucu `public/olcum.js`'i yalnız `DEMO_MODE` iken sayfaya ekler ve CSP'yi o zaman açar; ekran = uygulamanın `page` değeri |
 | Emanet + Usta | emanet.ysfdurak.com | `web/app.js` başında yükleyici, yalnız bu adreste; ekran = sayfa adı (`git()` içinden `olc("ekran", sayfa)`) |

@@ -57,7 +57,7 @@ export const REHBER_KUMELERI: RehberKume[] = [
     id: 'excel', no: '08', renk: 'amber',
     baslik: 'Excel ve Veri Analizi',
     aciklama: 'DÜŞEYARA ile tablolar arası arama, özet tablo (pivot) ile formülsüz raporlama; depo ve sevkiyat örnekleri, motorda doğrulanmış formüller.',
-    arac: { ad: 'Kesit Excel', url: 'https://ysfdurak.github.io/kesit-excel/' },
+    arac: { ad: 'Kesit Excel', url: 'https://kesit.ysfdurak.com/excel/' },
   },
 ];
 
