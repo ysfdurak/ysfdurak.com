@@ -16560,6 +16560,87 @@
     {
       "id": "kq-hata-defteri-191",
       "tur": "yaz",
+      "soru": "Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Diyalog'a üç senaryo eklenip sayı 166 olduktan sonra sitedeki metinler 166'ya çekildi, ama Türkçe \"Senaryolar\" ekran görüntüsü ve ondan üretilen Türkçe tanıtım videosu süzgeçlerde hâlâ \"Bütün sektörler (163)\" ve \"Depo ve lojistik (122)\" gösteriyordu. İngilizce görseller aynı gün yeniden çekildiği için güncellerdi. Kök neden: Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları \"zaten var\" diye yeniden çekilmedi. Düzeltme: Türkçe ekran güncel uygulamadan (166 senaryo) yeniden çekildi; yerel çalıştırmaya özgü \"Deneme modu\" uyarısı ve köşedeki \"Geri bildirim ver\" düğmesi çekimde gizlendi. Türkçe tanıtım videosu ve döngü bu ekranla yeniden üretildi (`araclar/tanitim/uret.py --yalniz-tr`, yeni seçenek), eski dosyalar kaldırıldı. Görsel açıklaması \"günün senaryosu bir depo konusu\" diyordu; günün senaryosu her gün değiştiği için genel ifadeye çevrildi. Kural: İçerik sayısı (senaryo, ders, soru) değişen işte o sayıyı gösteren görseller ve videolar iki dilde birlikte yenilenir. Görsel açıklaması günden güne değişen içeriği (günün senaryosu) sabit bir şeymiş gibi anlatmaz. Koruma: Otomatik değil: görseldeki sayıyı okumak CI'da OCR (tesseract) ve Türkçe dil paketi ister, sitedeki görsellerin çoğunda sayı yok. Elle denetim komutu: `for f in public/img/<proje>/*.webp; do tesseract $f - -l tur --psm 11 | grep -o \"([0-9]\\{2,3\\})\"; done` ve videolar için `ffmpeg -i <video> -vf fps=1 kare-%02d.png` ardından aynı tarama. Video yenilemek için `araclar/tanitim/uret.py --yalniz-tr` / `--yalniz-en`.",
+      "ozet": {
+        "konu": "Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu",
+        "arka": "**Nerede:** ysfdurak.com · `public/img/diyalog-atolyesi/senaryolar-depo.webp`, `public/video/` (15 Aralık 2026)\n\n**Ne oldu:** Diyalog'a üç senaryo eklenip sayı 166 olduktan sonra sitedeki metinler 166'ya çekildi, ama Türkçe \"Senaryolar\" ekran görüntüsü ve ondan üretilen Türkçe tanıtım videosu süzgeçlerde hâlâ \"Bütün sektörler (163)\" ve \"Depo ve lojistik (122)\" gösteriyordu. İngilizce görseller aynı gün yeniden çekildiği için güncellerdi.\n\n**Kök neden:** Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları \"zaten var\" diye yeniden çekilmedi.\n\n**Nasıl yakalandı:** \"beta\" etiketi kalkınca Türkçe görsellerde eski düğme adı aranırken kareler OCR ile tarandı; \"beta\" yoktu, 163 çıktı.\n\n**Düzeltme:** Türkçe ekran güncel uygulamadan (166 senaryo) yeniden çekildi; yerel çalıştırmaya özgü \"Deneme modu\" uyarısı ve köşedeki \"Geri bildirim ver\" düğmesi çekimde gizlendi. Türkçe tanıtım videosu ve döngü bu ekranla yeniden üretildi (`araclar/tanitim/uret.py --yalniz-tr`, yeni seçenek), eski dosyalar kaldırıldı. Görsel açıklaması \"günün senaryosu bir depo konusu\" diyordu; günün senaryosu her gün değiştiği için genel ifadeye çevrildi.\n\n**Kural:** İçerik sayısı (senaryo, ders, soru) değişen işte o sayıyı gösteren görseller ve videolar iki dilde birlikte yenilenir. Görsel açıklaması günden güne değişen içeriği (günün senaryosu) sabit bir şeymiş gibi anlatmaz.\n\n**Koruma:** Otomatik değil: görseldeki sayıyı okumak CI'da OCR (tesseract) ve Türkçe dil paketi ister, sitedeki görsellerin çoğunda sayı yok. Elle denetim komutu: `for f in public/img/<proje>/*.webp; do tesseract $f - -l tur --psm 11 | grep -o \"([0-9]\\{2,3\\})\"; done` ve videolar için `ffmpeg -i <video> -vf fps=1 kare-%02d.png` ardından aynı tarama. Video yenilemek için `araclar/tanitim/uret.py --yalniz-tr` / `--yalniz-en`.",
+        "nerede": "ysfdurak.com · `public/img/diyalog-atolyesi/senaryolar-depo.webp`, `public/video/` (15 Aralık 2026)",
+        "ne": "Diyalog'a üç senaryo eklenip sayı 166 olduktan sonra sitedeki metinler 166'ya çekildi, ama Türkçe \"Senaryolar\" ekran görüntüsü ve ondan üretilen Türkçe tanıtım videosu süzgeçlerde hâlâ \"Bütün sektörler (163)\" ve \"Depo ve lojistik (122)\" gösteriyordu. İngilizce görseller aynı gün yeniden çekildiği için güncellerdi. Kök neden: Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları \"zaten var\" diye yeniden çekilmedi. Kural: İçerik sayısı (senaryo, ders, soru) değişen işte o sayıyı gösteren görseller ve videolar iki dilde birlikte yenilenir. Görsel açıklaması günden güne değişen içeriği (günün senaryosu) sabit bir şeymiş gibi anlatmaz.",
+        "olay": "Diyalog'a üç senaryo eklenip sayı 166 olduktan sonra sitedeki metinler 166'ya çekildi, ama Türkçe \"Senaryolar\" ekran görüntüsü ve ondan üretilen Türkçe tanıtım videosu süzgeçlerde hâlâ \"Bütün sektörler (163)\" ve \"Depo ve lojistik (122)\" gösteriyordu. İngilizce görseller aynı gün yeniden çekildiği için güncellerdi.",
+        "kok": "Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları \"zaten var\" diye yeniden çekilmedi.",
+        "yakalama": "\"beta\" etiketi kalkınca Türkçe görsellerde eski düğme adı aranırken kareler OCR ile tarandı; \"beta\" yoktu, 163 çıktı.",
+        "duzeltme": "Türkçe ekran güncel uygulamadan (166 senaryo) yeniden çekildi; yerel çalıştırmaya özgü \"Deneme modu\" uyarısı ve köşedeki \"Geri bildirim ver\" düğmesi çekimde gizlendi. Türkçe tanıtım videosu ve döngü bu ekranla yeniden üretildi (`araclar/tanitim/uret.py --yalniz-tr`, yeni seçenek), eski dosyalar kaldırıldı. Görsel açıklaması \"günün senaryosu bir depo konusu\" diyordu; günün senaryosu her gün değiştiği için genel ifadeye çevrildi.",
+        "kural": "İçerik sayısı (senaryo, ders, soru) değişen işte o sayıyı gösteren görseller ve videolar iki dilde birlikte yenilenir. Görsel açıklaması günden güne değişen içeriği (günün senaryosu) sabit bir şeymiş gibi anlatmaz.",
+        "koruma": "Otomatik değil: görseldeki sayıyı okumak CI'da OCR (tesseract) ve Türkçe dil paketi ister, sitedeki görsellerin çoğunda sayı yok. Elle denetim komutu: `for f in public/img/<proje>/*.webp; do tesseract $f - -l tur --psm 11 | grep -o \"([0-9]\\{2,3\\})\"; done` ve videolar için `ffmpeg -i <video> -vf fps=1 kare-%02d.png` ardından aynı tarama. Video yenilemek için `araclar/tanitim/uret.py --yalniz-tr` / `--yalniz-en`.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "Diyalog Atölyesi",
+        "senaryo sayısı",
+        "163",
+        "166",
+        "ekran görüntüsü",
+        "tanıtım videosu",
+        "OCR",
+        "tesseract",
+        "uret.py",
+        "yalniz-tr",
+        "günün senaryosu"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `public/img/diyalog-atolyesi/senaryolar-depo.webp`, `public/video/` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Diyalog'a üç senaryo eklenip sayı 166…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-191k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları \"zaten var\" diye yeniden çekilmedi. Ne yaparsın?",
+      "cevap": "İçerik sayısı (senaryo, ders, soru) değişen işte o sayıyı gösteren görseller ve videolar iki dilde birlikte yenilenir. Görsel açıklaması günden güne değişen içeriği (günün senaryosu) sabit bir şeymiş gibi anlatmaz. Koruma: Otomatik değil: görseldeki sayıyı okumak CI'da OCR (tesseract) ve Türkçe dil paketi ister, sitedeki görsellerin çoğunda sayı yok. Elle denetim komutu: `for f in public/img/<proje>/*.webp; do tesseract $f - -l tur --psm 11 | grep -o \"([0-9]\\{2,3\\})\"; done` ve videolar için `ffmpeg -i <video> -vf fps=1 kare-%02d.png` ardından aynı tarama. Video yenilemek için `araclar/tanitim/uret.py --yalniz-tr` / `--yalniz-en`.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "Diyalog Atölyesi",
+        "senaryo sayısı",
+        "163",
+        "166",
+        "ekran görüntüsü",
+        "tanıtım videosu",
+        "OCR",
+        "tesseract",
+        "uret.py",
+        "yalniz-tr",
+        "günün senaryosu"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `public/img/diyalog-atolyesi/senaryolar-depo.webp`, `public/video/` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Diyalog'a üç senaryo eklenip sayı 166…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-192",
+      "tur": "yaz",
       "soru": "Demo alanı açmak bütün alanları baştan yazıyordu (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ziyaretçi demo alanı açılırken ve süresi dolan alanlar silinirken `persist(undefined, { all: true })` çağrılıyordu: her açılış bütün alanların bütün iş satırlarını silip yeniden yazıyordu. 200 kişilik tohum verisinde (6 000 iş) alan açma ortalama 94 ms sürüyordu; veri ve alan sayısı arttıkça büyüyordu. Google girişli demoda görünmüyordu, girişsiz demo her ziyaretçiye alan açacağı için iş başında fark edildi. Kök neden: Satır satır depolamaya geçişte (pusula #37) kayıt yolları alan bazlı yapıldı, demo modülündeki toplu yazım çağrısı gözden geçirilmedi. \"Tek dosyalık depolama ölçekte çöktü\" kaydıyla aynı kök neden: veri büyüdükçe maliyeti büyüyen işlem. Düzeltme: Açılışta yalnız yeni alan yazılır (`persist(id, { tasks })`); silmede yeni `store.dropSpaces(ids)` yalnız o alanların satır ve belgelerini siler. Alan açma ortalama 1,6 ms, p95 3,5 ms. Gece yük testi Pusula'yı canlıdaki gibi demo kipinde açıyor ve k6 senaryosunda girişsiz demo ziyaretçisi var (kişi/200 dakikada). Kural: Depolama düzeni değişince yalnız ana kayıt yolları değil, toplu yazım çağıran her yer (demo, temizlik, içe aktarma) aranır: `grep -n \"all: true\"`. Gece yük testi projeyi canlıdaki kipte (demo açık/kapalı) açar. Koruma: `tests/server/demo.test.js` → \"demo alanı açmak yalnız o alanı yazar\" (başka alanların satırları aynı rowid ile yerinde kalmalı); gece yük testi (`projeler.json` Pusula `DEMO_MODE=true`, Pusula deposunda `yuk-testi/senaryo.js` → `ziyaretci`, eşik `misafir_ac` p95 < 1,5 sn).",
       "ozet": {
@@ -16604,7 +16685,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-191k",
+      "id": "kq-hata-defteri-192k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Satır satır depolamaya geçişte (pusula #37) kayıt yolları alan bazlı yapıldı, demo modülündeki toplu yazım çağrısı gözden geçirilmedi. \"Tek dosyalık depolama ölçekte çöktü\" kaydıyla aynı kök neden:… Ne yaparsın?",
       "cevap": "Depolama düzeni değişince yalnız ana kayıt yolları değil, toplu yazım çağıran her yer (demo, temizlik, içe aktarma) aranır: `grep -n \"all: true\"`. Gece yük testi projeyi canlıdaki kipte (demo açık/kapalı) açar. Koruma: `tests/server/demo.test.js` → \"demo alanı açmak yalnız o alanı yazar\" (başka alanların satırları aynı rowid ile yerinde kalmalı); gece yük testi (`projeler.json` Pusula `DEMO_MODE=true`, Pusula deposunda `yuk-testi/senaryo.js` → `ziyaretci`, eşik `misafir_ac` p95 < 1,5 sn).",
@@ -16633,7 +16714,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-192",
+      "id": "kq-hata-defteri-193",
       "tur": "yaz",
       "soru": "Sayfanın kendi CSP etiketi form gönderimini sessizce engelledi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Girişsiz demoyu aç\" düğmesine basınca hiçbir şey olmadı: istek sunucuya hiç gitmedi. Sunucunun CSP başlığı `form-action 'self'` diyordu ama derlemenin sayfaya koyduğu `<meta>` CSP etiketi `form-action 'none'` idi; tarayıcı ikisini birlikte uygular, en katısı geçerli olur. Hata yalnız konsolda bir satırdı. Kök neden: Tek dosyalık derleme, internetsiz demolar için katı bir meta CSP ekliyordu; sunucu kipinde (pilot) de form gönderimini kapattı. Sunucu kipinde o güne kadar form yoktu (giriş bir bağlantıydı), bu yüzden görünmedi. Düzeltme: Pilot derlemesinde meta etiket `form-action 'self'`; tarayıcı içi demolarda `'none'` kalıyor. Kural: Sayfada hem `<meta>` CSP hem sunucu başlığı varsa ikisi de izin vermeli; yeni bir form, bağlantı ya da bağlantı hedefi eklenince ikisi birlikte okunur. Düğme testi yalnız tıklamayı değil sonucu (isteğin gittiğini, sayfanın değiştiğini) bekler. Koruma: `tests/e2e/misafir.mjs` (CI `static-check.yml`): masaüstü, 390 px ve İngilizcede düğmeye basıp misafir alanının açıldığını, şeridi, konsol hatası ve 4xx/5xx olmadığını denetler.",
@@ -16678,7 +16759,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-192k",
+      "id": "kq-hata-defteri-193k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tek dosyalık derleme, internetsiz demolar için katı bir meta CSP ekliyordu; sunucu kipinde (pilot) de form gönderimini kapattı. Sunucu kipinde o güne kadar form yoktu (giriş bir bağlantıydı), bu… Ne yaparsın?",
       "cevap": "Sayfada hem `<meta>` CSP hem sunucu başlığı varsa ikisi de izin vermeli; yeni bir form, bağlantı ya da bağlantı hedefi eklenince ikisi birlikte okunur. Düğme testi yalnız tıklamayı değil sonucu (isteğin gittiğini, sayfanın değiştiğini) bekler. Koruma: `tests/e2e/misafir.mjs` (CI `static-check.yml`): masaüstü, 390 px ve İngilizcede düğmeye basıp misafir alanının açıldığını, şeridi, konsol hatası ve 4xx/5xx olmadığını denetler.",
@@ -16706,7 +16787,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-193",
+      "id": "kq-hata-defteri-194",
       "tur": "yaz",
       "soru": "Geri bildirim penceresi kapanınca odak düğmeye dönmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `altyapi` işi main'de (#317 commit'i) \"odak düğmeye dönmedi\" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu. Kök neden: Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu. Düzeltme: `derinOdak()`: odak gölge köklerinde içe doğru izlenir; sayfada odak yoksa (tıklamada odak vermeyen tarayıcı, `geriBildirim.ac()`) düğmeye dönülür. Testte sabit bekleme (`wait_for_timeout(100)`) de koşula çevrildi. Kural: Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.",
@@ -16752,7 +16833,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-193k",
+      "id": "kq-hata-defteri-194k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen,… Ne yaparsın?",
       "cevap": "Gölge DOM'lu bileşende \"odaktaki öğe\" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.",
@@ -16781,7 +16862,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-194",
+      "id": "kq-hata-defteri-195",
       "tur": "yaz",
       "soru": "Nabız kurum kiti kurumu demo kipinde açıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise \"örnek/demo veri kapalı\" diyordu. Demo kipinde kurum alanı (\"ana\") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu. Kök neden: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu. Düzeltme: KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü. Kural: Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez. Koruma: `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",
@@ -16828,7 +16909,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-194k",
+      "id": "kq-hata-defteri-195k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi… Ne yaparsın?",
       "cevap": "Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez. Koruma: `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",

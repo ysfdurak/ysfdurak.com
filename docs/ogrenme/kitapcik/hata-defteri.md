@@ -1902,6 +1902,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/en-gorsel-kontrolu.mjs` (site kontrolü iş akışında): yalnız Türkçe olmayan her projede kart `-en` dosyası `-tr`'nin aynısıysa, ekran görüntüsünde `srcEn`/`trOnly` yoksa ya da tanıtım videosunun İngilizcesi yoksa PR durur. `araclar/i18n/test_i18n_kontrol.py` → `HariciAlan`: işaretli alandaki tireli değer ("E-ticaret") katalogda yoksa denetim kırmızı.
 **Anahtar:** İngilizce site, kart görseli, Türkçe ekran, Diyalog Atölyesi, Bütçe Sapması, ShiftFlow, turkishOnly, srcEn, trOnly, döngü videosu, E-ticaret, i18n_kontrol, harici_json_alanlar
 
+### Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu
+**Nerede:** ysfdurak.com · `public/img/diyalog-atolyesi/senaryolar-depo.webp`, `public/video/` (15 Aralık 2026)
+**Ne oldu:** Diyalog'a üç senaryo eklenip sayı 166 olduktan sonra sitedeki metinler 166'ya çekildi, ama Türkçe "Senaryolar" ekran görüntüsü ve ondan üretilen Türkçe tanıtım videosu süzgeçlerde hâlâ "Bütün sektörler (163)" ve "Depo ve lojistik (122)" gösteriyordu. İngilizce görseller aynı gün yeniden çekildiği için güncellerdi.
+**Kök neden:** Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları "zaten var" diye yeniden çekilmedi.
+**Nasıl yakalandı:** "beta" etiketi kalkınca Türkçe görsellerde eski düğme adı aranırken kareler OCR ile tarandı; "beta" yoktu, 163 çıktı.
+**Düzeltme:** Türkçe ekran güncel uygulamadan (166 senaryo) yeniden çekildi; yerel çalıştırmaya özgü "Deneme modu" uyarısı ve köşedeki "Geri bildirim ver" düğmesi çekimde gizlendi. Türkçe tanıtım videosu ve döngü bu ekranla yeniden üretildi (`araclar/tanitim/uret.py --yalniz-tr`, yeni seçenek), eski dosyalar kaldırıldı. Görsel açıklaması "günün senaryosu bir depo konusu" diyordu; günün senaryosu her gün değiştiği için genel ifadeye çevrildi.
+**Kural:** İçerik sayısı (senaryo, ders, soru) değişen işte o sayıyı gösteren görseller ve videolar iki dilde birlikte yenilenir. Görsel açıklaması günden güne değişen içeriği (günün senaryosu) sabit bir şeymiş gibi anlatmaz.
+**Koruma:** Otomatik değil: görseldeki sayıyı okumak CI'da OCR (tesseract) ve Türkçe dil paketi ister, sitedeki görsellerin çoğunda sayı yok. Elle denetim komutu: `for f in public/img/<proje>/*.webp; do tesseract $f - -l tur --psm 11 | grep -o "([0-9]\{2,3\})"; done` ve videolar için `ffmpeg -i <video> -vf fps=1 kare-%02d.png` ardından aynı tarama. Video yenilemek için `araclar/tanitim/uret.py --yalniz-tr` / `--yalniz-en`.
+**Anahtar:** Diyalog Atölyesi, senaryo sayısı, 163, 166, ekran görüntüsü, tanıtım videosu, OCR, tesseract, uret.py, yalniz-tr, günün senaryosu
+
 ### Demo alanı açmak bütün alanları baştan yazıyordu (tekrar)
 **Nerede:** Pusula · `server/demo.js`, `server/store.js` (14 Aralık 2026, girişsiz demo işi)
 **Ne oldu:** Ziyaretçi demo alanı açılırken ve süresi dolan alanlar silinirken `persist(undefined, { all: true })` çağrılıyordu: her açılış bütün alanların bütün iş satırlarını silip yeniden yazıyordu. 200 kişilik tohum verisinde (6 000 iş) alan açma ortalama 94 ms sürüyordu; veri ve alan sayısı arttıkça büyüyordu. Google girişli demoda görünmüyordu, girişsiz demo her ziyaretçiye alan açacağı için iş başında fark edildi.

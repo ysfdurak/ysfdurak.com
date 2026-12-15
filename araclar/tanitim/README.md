@@ -27,6 +27,7 @@ Proje sayfası yayına hazırlanırken dikkat: ekran görüntüsü açıklamalar
 python3 araclar/tanitim/uret.py --kare kiyas      # yalnız kontrol kareleri: /tmp/tanitim_<slug>_<dil>_<sn>.png
 python3 araclar/tanitim/uret.py kiyas             # tek proje
 python3 araclar/tanitim/uret.py --eksik           # videosu olmayan bütün canlı projeler
+python3 araclar/tanitim/uret.py --yalniz-tr kiyas # yalnız Türkçe video ve döngü (Türkçe ekran yenilenince; --yalniz-en İngilizce için)
 ```
 
 Gerekenler: Node 22+, Python 3 (`playwright`, `numpy`), ffmpeg, Inter yazı tipi (`fonts-inter`).

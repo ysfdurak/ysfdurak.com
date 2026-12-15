@@ -9,6 +9,7 @@ public/video/ altına yazar ve projects.ts'e video bloğunu ekler.
   python3 araclar/tanitim/uret.py kiyas termin-olasiligi
   python3 araclar/tanitim/uret.py --kare kiyas     # yalnız kontrol kareleri (/tmp/tanitim_*.png)
   python3 araclar/tanitim/uret.py --yalniz-en pusula   # yalnız İngilizce video ve döngü (İngilizce ekran görüntüleri gelince)
+  python3 araclar/tanitim/uret.py --yalniz-tr pusula   # yalnız Türkçe video ve döngü (Türkçe ekran görüntüsü yenilenince)
 
 Gerekenler: Node 22+, Python 3 + playwright + numpy, ffmpeg, Inter yazı tipi (fonts-inter).
 """
@@ -223,8 +224,8 @@ def blok_ekle(p, dosyalar):
 async def main():
     argv = sys.argv[1:]
     kare = '--kare' in argv
-    diller = ['en'] if '--yalniz-en' in argv else ['tr', 'en']
-    veri = json.loads(subprocess.run(['node', os.path.join(BURA, 'veri.mjs'), *[a for a in argv if a not in ('--kare', '--yalniz-en')]],
+    diller = ['en'] if '--yalniz-en' in argv else ['tr'] if '--yalniz-tr' in argv else ['tr', 'en']
+    veri = json.loads(subprocess.run(['node', os.path.join(BURA, 'veri.mjs'), *[a for a in argv if a not in ('--kare', '--yalniz-en', '--yalniz-tr')]],
                                      cwd=KOK, capture_output=True, text=True, check=True).stdout)
     if not veri:
         print('Videosu eksik proje yok.')
