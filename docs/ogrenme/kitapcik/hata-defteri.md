@@ -866,6 +866,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `video-zaman-etudu/Web/tests/v24.test.mjs` (C12), `video-zaman-etudu/Web/tests/e2e_chrome.py`, `video-zaman-etudu/Checks/V2Checks.cs`.
 **Anahtar:** onay, değişiklik yönetimi, standart süre, Taslak, Zaman Etüdü
 
+### Ondalık hatası para dışı sütunlara da yazıldı
+**Nerede:** Sentetik Veri Atölyesi · International kirli veri üretimi (15 Aralık 2026)
+**Ne oldu:** 0.4.0'ın International e-ticaret kirli sürümünde "ondalık virgül/nokta ve para birimi karışması" hatası indirim oranına ("0,15 EUR") ve ağırlık sütununa ("12,50 USD") da yazılabiliyordu; cevap anahtarı bunları para hatası sayıyordu.
+**Kök neden:** Hata türü sayısal sütun seçerken sütunun anlamına (para mı, oran mı, ölçü mü) bakmıyordu.
+**Nasıl yakalandı:** Aynı hata türleri depo ve İK senaryolarına uyarlanırken çıktı sütun sütun okundu.
+**Düzeltme:** Para birimi içeren hatalar yalnız sözlükte para olarak işaretli sütunlara uygulanıyor (sentetik-veri-atolyesi#19).
+**Kural:** Kirli veri kuralı, uygulandığı sütunun anlam etiketini (para, oran, ölçü, kimlik) kontrol eder; anlamı olmayan hata üretmek sahte bir veri kalitesi dersi verir.
+**Koruma:** `sentetik-veri-atolyesi/tests/uluslararasi-depo-ik.test.mjs` (para hatası yalnız para sütunlarında).
+**Anahtar:** kirli veri, sütun anlamı, para birimi, Sentetik Veri Atölyesi
+
+### Uluslararası veride eğilim notu "bayram" dedi
+**Nerede:** Sentetik Veri Atölyesi · kısa dönemde günlük eğilim notu (15 Aralık 2026)
+**Ne oldu:** International bölgede kısa dönemli üretimde eğilim notu tatil günlerini Türkiye'ye özgü "bayram" sözcüğüyle anlatıyordu.
+**Kök neden:** Not metni Türkiye takviminin terimiyle sabit yazılmıştı; bölgeye göre seçilmiyordu.
+**Nasıl yakalandı:** Arayüz testi International depo bloğunda görünen metni denetlerken.
+**Düzeltme:** Not, bölgenin takviminden gelen tatil adını kullanıyor (sentetik-veri-atolyesi#19).
+**Kural:** Bölgeye bağlı her metin (tatil, para, kimlik, yasa) bölge verisinden gelir; yeni bölge eklenince arayüz testi o bölgede bütün senaryoları gezer.
+**Koruma:** `sentetik-veri-atolyesi/tests/arayuz_test.py` (International bloklarında görünen metin).
+**Anahtar:** bölge, tatil, metin, uluslararası, Sentetik Veri Atölyesi
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
