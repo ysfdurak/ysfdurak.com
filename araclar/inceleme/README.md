@@ -46,4 +46,5 @@ Bir gün yetişmeyen proje ertesi günün başına geçer. İlerleme, ysfdurak.c
 
 - İşe başlarken günün her deposuna yazma iznini dene: `gh api repos/ysfdurak/<depo> --jq .permissions.push`. Zamanlanmış koşu depo ekleyemez (`add_repo` yok); izin yoksa taramayı yap, düzeltmeleri `git format-patch` ile ysfdurak.com'da `inceleme/yamalar-<gün>` dalına koy ve kullanıcıya görevi bütün portföy depolarıyla yeniden kurmasını bildir (hata defteri: "Zamanlanmış tarama görevinin proje depolarına yazma izni yoktu").
 - Canlı sitede değil, yerelde: Pusula demosu `localhost` ile açılır (127.0.0.1'de demo düğmesi 403 verir); demoda günlük IP sınırı (`DEMO_GUEST_PER_IP`) doğrulayıcı için yükseltilir. Destek demosu `DESTEK_CONFIG` ile `demo.acik: true` içeren bir ayar dosyasıyla açılır (ortam değişkeni kipi HTTPS vekil ister).
+- Paralel alt ajanların her birine istemde kendi çalışma klasörünü ver (`<scratchpad>/<proje>/`); ortak scratchpad'de aynı adlı betik başka projeye yazdı (hata defteri: "Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı").
 - PR'lar birleştirilmez; birleştirme kullanıcıdadır.

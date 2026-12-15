@@ -576,6 +576,126 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_adim_kapatilinca_bagli_ozet_eski_sonucu_gostermez` (ShiftFlow; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` A6.
 **Anahtar:** ShiftFlow, önbellek geçersizleştirme, bayat sonuç, bağımlı veri kümesi, imza
 
+### Portföy demosu sabit tarihle açıldı: Benim panom boş, açık işlerin %86'sı gecikmiş
+**Nerede:** Pusula · `src/shared/portfolioData.js`, `src/shared/portfolio.json`, `server/demo.js` (15 Aralık 2026)
+**Ne oldu:** Ziyaretçi açılışta boş Benim panom gördü (49 açık işin hepsi Yusuf Durak'taydı). Ekip panosu "Geciken 42 · Bugün teslim 0 · Son 7 günde 0" diyordu. Fikir havuzunun 8 terminsiz fikri sahte terminle "Geciken" sayılıyordu.
+**Kök neden:** Örnek veri kaydedildiği günün tarihleriyle açılıyordu, demo kullanıcısına iş atanmamıştı, fikirlere veri setinde termin verilmişti.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Demo açılırken bütün tarihler aynı gün sayısı kadar kaydırılıyor; ziyaretçiye 5 iş atanıyor; fikirlerin termini kaldırıldı (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Demo verisi açılış gününe göre kurulur ve açılış ekranında demo kullanıcısının kendi işleri görünür. Söz verilmemiş işe termin yazılmaz.
+**Koruma:** `tests/server/portfoy.test.js` → "portföy demosu: tarihler açılış gününe göre…", "…Benim panom dolu açılır…", "Fikir havuzu: terminsiz fikirler gecikmiş sayılmaz…" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, demo, örnek veri, sabit tarih, göreli tarih, Benim panom boş, fikir havuzu
+
+### Pusula formları sunucu kuralını söylemedi: Bağlı iş, gizli Başlangıç, sınırsız tahmin, zorunlu termin
+**Nerede:** Pusula · `src/screens/ModalHost.jsx`, `src/App.jsx`, `src/shared/workspaceModel.js` (15 Aralık 2026)
+**Ne oldu:** Engel formunda "Bağlı iş" projeden bağımsız ~109 işlik aranamaz listeydi. Geçmiş terminli iş formda olmayan "Bitiş zamanı" iletisiyle reddedildi. Tahmini emek −30 ve 99 999 999 kabul edildi, yalnız "İstek işlenemedi." çıktı. "Her gün" tekrarında termin "isteğe bağlı" yazıyordu ama zorunluydu. "Termini revize et"te ön ayar "Mevcut termin"i de değiştirdi.
+**Kök neden:** Form seçenekleri, sınırları ve yardım metinleri sunucu kurallarından ayrı yazılmıştı; Başlangıç gizli alanda formun açıldığı anla doluyordu; "Mevcut termin" düzenlenen kopyadan okunuyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Bağlı iş yalnız seçilen projenin açık işleri ve aranabilir; Başlangıç termine uyuyor; min/max şemayla aynı; tekrar seçiliyken termin zorunlu; mevcut termin kayıttan okunuyor; iletiler formdaki alan adını kullanıyor (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Formdaki seçenekler, "zorunlu/isteğe bağlı" yazısı, min/max ve ileti sunucu kuralıyla aynı kaynaktan gelir. Gizli varsayılan görünür alanla çelişmez. "Mevcut" diye gösterilen değer kayıttan okunur.
+**Koruma:** `tests/unit/isFormu.test.js` (engel iletileri, otomatik başlangıç); `tests/e2e/smoke.mjs` → M11, M20, M21, M22, M60 denetimleri (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, iş formu, Bağlı iş, Başlangıç, geçmiş termin, estimatedMinutes, tekrar, Mevcut termin
+
+### Pusula araması Türkçe harfleri katlamadı
+**Nerede:** Pusula · `src/shared/search.js`, `src/components/GlobalSearch.jsx` (15 Aralık 2026)
+**Ne oldu:** "isbasi" ve "ISBASI" aramaları "Eşleşen iş yok." dedi; yalnız "işbaşı" buldu.
+**Kök neden:** Her arama kutusu kendi `toLocaleLowerCase('tr')` çağrısını yapıyordu; bu ş/s, ı/i eşlemez.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Tek `foldSearch` fonksiyonu; bütün arama kutuları onu kullanıyor (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Her arama kutusu aynı katlama fonksiyonunu kullanır; testinde I/ı/İ/i, ş, ü ve BOM bulunur.
+**Koruma:** `tests/unit/aramaKatlama.test.js`; `tests/e2e/smoke.mjs` → "Genel arama Türkçe harf katlar" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, arama, Türkçe harf, katlama, foldSearch
+
+### Ekip kartı ekip yöneticisini alan rolüyle aynı sözcükle yazdı
+**Nerede:** Pusula · `src/components/TeamHub.jsx` (15 Aralık 2026)
+**Ne oldu:** Bütün ekip kartları "Yönetici: Yusuf Durak" diyordu; kişi listesi onu "Ekip üyesi", ziyaretçiyi "Yönetici" gösteriyordu.
+**Kök neden:** Kart ekip yöneticisini (`team.leads`) alan rolüyle (`owner` = "Yönetici") aynı sözcükle yazıyordu; İngilizcede iki ayrı sözcük vardı, Türkçede yoktu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Kart "Ekip yöneticisi:" yazıyor (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** İki ayrı kavram aynı ekranda aynı sözcükle gösterilmez; çeviri kataloğunda iki karşılık varsa Türkçede de iki sözcük olur.
+**Koruma:** `tests/e2e/smoke.mjs` → "Ekip kartı lideri "Ekip yöneticisi" diye yazar…" (pusula-is-takip; düzeltme olmadan düşüyor).
+**Anahtar:** Pusula, Ekipler, Yönetici, ekip yöneticisi, terim çakışması
+
+### Aynı sayıyı farklı kuralla sayan ekranlar: genel bakış, kontrol listesi, personel raporu
+**Nerede:** Destek Merkezi · `app/ui.tsx`, `lib/domain.mjs`, `lib/dashboard.mjs` (15 Aralık 2026)
+**Ne oldu:** Genel bakış "Onay bekleyen 2", rozet ve gelen kutusu 1 diyordu. Gelecek tarihli planlı kayıt "Puantaj verisi yok" uyarısı verdi. Kontrol listesi geri çekilen kaydı gösterdi, başlık sayısı satırları tutmadı. Personel raporu bekleyen kaydın uyumsuzluğunu "kesinleşen" tablosunda saydı.
+**Kök neden:** Her yer kendi süzgecini kullanıyordu; eksik puantaj gün bitmeden uyarı sayılıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Kart "Senden onay bekleyen" ve rozetle aynı listeden; eksik puantaj uyarısı gün bitince; kontrol listesi yalnız etkin kayıtlar; personel sütunu yalnız kesinleşen kayıtlar (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Bir sayının etiketi ne saydığını söyler; aynı kavramı gösteren kart, rozet ve liste tek listeden beslenir. Henüz gelmesi gerekmeyen veri eksikliği uyarı sayılmaz.
+**Koruma:** `tests/yuk/test_senaryo.py` → `test_m6_genel_bakis_onay_sayisi_gelen_kutusuyla_ayni`; `tests/cok-gozlu.test.mjs` → "M33 …", "M52 …" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, tutarsız sayım, rozet, gelen kutusu, puantaj uyarısı, kesinleşen
+
+### Kayıt durumu kurallarında boşluklar: değişmeden yeniden onay, geçmişe planlanan kayıt, geçerli görünen eski karar
+**Nerede:** Destek Merkezi · `lib/domain.mjs`, `app/ui.tsx` (15 Aralık 2026)
+**Ne oldu:** Değişiklik yapılmadan "Onaya gönder" onaylı kaydı yeniden onaya düşürdü (Kesinleşen 23→22). Geçmiş tarihli "Planlanan" kayıt kabul edildi ve hiç kesinleşmedi. Geri çekilen kaydın ayrıntısında eski karar geçerliymiş gibi duruyordu.
+**Kök neden:** Kural tek yönlü yazılmıştı; gönderimde değişiklik aranmıyordu; ayrıntı ekranı alanları durumdan bağımsız basıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Değişiklik yoksa sunucu reddediyor, düğme kapalı; bitişi geçmiş destek planlanan girilemiyor; ayrıntı karar geçmişini sırayla veriyor (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Durum kuralı iki yönüyle yazılır. Yeniden gönderme değişiklik olmadan durumu bozmaz. Geçersizleşmiş bilgi "önceki" diye etiketlenir.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M14 …", "M27 …", "M16 …" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, onay, planlanan, gerçekleşen, simetrik kural, geri çekme, karar geçmişi
+
+### Destek listesi giriş sırasıyla geldi; başlık satırlı puantaj okunamadı
+**Nerede:** Destek Merkezi · `lib/domain.mjs` (sortSupports), `lib/import.mjs` (detectHeaderRow) (15 Aralık 2026)
+**Ne oldu:** "DESTEK / TARİH" sütunlu liste giriş sırasıyla geliyordu ve sıralama yoktu. Üstünde başlık satırı olan puantajda sütunlar "__EMPTY" diye geldi.
+**Kök neden:** Liste diziyi olduğu gibi gösteriyordu; içe aktarma ilk satırı başlık sayıyor ve kütüphane yer tutucu adlarını gösteriyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Liste destek tarihine göre sıralı, sıralama seçicisi var; başlık satırı bulunuyor ve seçilebiliyor, boş başlık "Sütun C" (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Bir sütunla açılan liste o sütuna göre sıralıdır ya da sırasını söyler. Kurum dosyasında başlık satırı ilk satır varsayılmaz; kütüphane yer tutucu adları gösterilmez.
+**Koruma:** `tests/yuk/test_senaryo.py` → `test_m24_kayit_listesi_destek_tarihine_gore_sirali`; `tests/cok-gozlu.test.mjs` → "M31 …" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, sıralama, puantaj, içe aktarma, başlık satırı, __EMPTY
+
+### WMS başlık satırı ve tek bozuk hücre sütun tipini bozdu
+**Nerede:** ShiftFlow · `shiftflow/engine/io.py`, `shiftflow/engine/values.py` (15 Aralık 2026)
+**Ne oldu:** Üstünde rapor adı olan dosyada başlık rapor adı sayıldı, bütün sütunlar metin oldu. Tek bir "xxx" ya da "TOPLAM" hücresi "Tarih"i uyarısız metne çevirdi.
+**Kök neden:** Okuma ilk dolu satırı başlık sayıyordu; tip tahmini "hepsi tarih değilse metin" kuralına bağlıydı ve bildirim yoktu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Demo yüklemesi masaüstünün `guess_header_row` tahminini kullanıyor ve atlananı bildiriyor; dolu hücrelerin ≥ %80'i tarihse sütun tarih kalıyor, okunamayanlar satır numarasıyla uyarılıyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Okuma, azınlıktaki aykırı değeri sessizce kurala çevirmez; aykırı değer satır numarasıyla bildirilir. Aynı tanıma mantığı masaüstü ve web'de tek yerden kullanılır.
+**Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_wms_baslik_satirlari_atlanir_gercek_baslik_bulunur`, `test_tarih_sutununda_tek_metin_hucre_sutunu_metne_cevirmez` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, başlık satırı, tip tahmini, sessiz metne dönüşme, TOPLAM satırı
+
+### ShiftFlow Excel'inde yazım uyarısı kayboldu, Genel Toplam filtreye girdi
+**Nerede:** ShiftFlow · `shiftflow/engine/excel_out.py`, `shiftflow/engine/session.py` (15 Aralık 2026)
+**Ne oldu:** Pivot "A Blok / A Blok  / a blok"u üç satır yazdı, dosyada not yoktu. "Bu adım için sorma" adımı ✓ yaptı. Otomatik filtre Genel Toplam'ı kapsadığı için sıralayınca toplam verinin arasına karıştı.
+**Kök neden:** Uyarılar yalnız ekranda yaşıyordu; "sorma" uyarıyı siliyordu; filtre aralığı son satıra kadar kuruluyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Açık ve yok sayılan uyarılar "Uyarılar" sayfasına yazılıyor; yok sayılan uyarı gri "!" ile gösteriliyor; filtre Genel Toplam'dan önce bitiyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Ekrandaki veri uyarısı çıktıya da gider. "Bir daha sorma" uyarıyı gizler, sorunu temiz göstermez. Toplam satırı filtre aralığının dışında kalır.
+**Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_pivot_genel_toplam_satiri_otomatik_filtre_disinda`, `test_yazim_uyarisi_excel_uyarilar_sayfasina_yazilir`, `test_bu_adim_icin_sorma_uyariyi_yok_sayildi_diye_tasir` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, AutoFilter, Genel Toplam, uyarı kaybı, bir daha sorma
+
+### Filtre ile Eşleştir farklı metin kuralı kullandı; saatli tarihte "eşittir" 0 satır verdi
+**Nerede:** ShiftFlow · `shiftflow/engine/operations.py` `condition_mask` (15 Aralık 2026)
+**Ne oldu:** "Bölge eşittir A Blok" 'a blok'u aldı ama 'A Blok 'u düşürdü; Eşleştir ikisini de eşledi. "Tarih eşittir 03.11.2026" saatli sütunda 0 satır verdi.
+**Kök neden:** Filtre yalnız küçük harfe çeviriyordu, kırpmıyordu; tarih karşılaştırması 00:00'ı arıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Filtre eq/ne harf ve baş/son boşluğu yok sayıyor, kural formda yazıyor; saatsiz değer günün tamamını eşleştiriyor ve bildiriyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Metin eşleştirme kuralı tek yerden tanımlanır, her adımda aynıdır ve kullanıcıya yazılır. Tarih-saat sütununda saatsiz değer gün olarak karşılaştırılır.
+**Koruma:** `tests/test_cok_gozlu_15_ara.py` → `test_filtre_esittir_ve_eslestir_ayni_metin_kurali`, `test_tarih_saat_sutununda_esittir_gunun_tamamini_eslestirir` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, büyük/küçük harf, baş/son boşluk, tarih-saat, gün karşılaştırması
+
+### İndirilen ShiftFlow akışı geri yüklenemedi
+**Nerede:** ShiftFlow · `web/sfweb.py`, `web/app.js` (15 Aralık 2026)
+**Ne oldu:** "Akışı indir" ile alınan JSON'u demoya geri açacak yol yoktu.
+**Kök neden:** Dışa aktarma eklenirken içe aktarma yazılmadı.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** "Akışı yükle" eklendi; eksik kaynaklar listeleniyor, dosya ya da örnek veri bağlanıyor (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** "İndir/dışa aktar" olan her biçimin geri yükleme yolu ve gidiş-dönüş testi olur.
+**Koruma:** `tests/test_web_bridge.py` → `test_akis_json_geri_yuklenir_ve_kaynak_baglanir`; `tests/test_web_klavye.py` → `test_indirilen_akis_geri_yuklenir` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, gidiş-dönüş, JSON içe aktarma, kaynak bağlama
+
+### Hata iletisi olmayan "üzerine yaz"ı önerdi; Eşleştir anahtarı Tarih'e düştü
+**Nerede:** ShiftFlow · `web/app.js` (15 Aralık 2026)
+**Ne oldu:** Ad çakışmasında ileti "'üzerine yaz'ı işaretleyin" dedi ama demo diyaloğunda böyle bir kutu yoktu. Eşleştir'de varsayılan anahtar ilk sütun (Tarih) olduğu için bütün satırlar eşleşmedi.
+**Kök neden:** Motor iletisi masaüstü diyaloğuna göre yazılmıştı; anahtar varsayılanı iki tablonun ortak sütununa bakmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** "Aynı adlı sütun varsa üzerine yaz" kutusu eklendi; anahtar varsayılanı ortak adlı sütun (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Hata iletisinin önerdiği her seçenek o ekranda bulunur; iki arayüz aynı motoru kullanıyorsa iletinin andığı denetim ikisinde de vardır.
+**Koruma:** `tests/test_web_klavye.py` → `test_ad_cakismasinda_uzerine_yaz_secenegi_var`, `test_eslestir_anahtari_varsayilani_ortak_adli_sutun` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, çıkmaz hata iletisi, üzerine yaz, varsayılan anahtar
+
 ## Güvenlik ve gizlilik
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
@@ -1436,7 +1556,47 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_web_sayfa_cikis.py` → `test_akis_varken_yenileme_uyarir`, `test_dil_degisimi_onay_ister_ve_vazgecilince_akis_kalir` (ShiftFlow; düzeltme olmadan düşüyor).
 **Anahtar:** ShiftFlow, beforeunload, veri kaybı, dil değiştirme, tam sayfa gezinmesi
 
+### Ekranların adresi yoktu; dil değişimi ve yenileme yeri sildi (Pusula, Destek)
+**Nerede:** Pusula `src/i18n.js`, `src/App.jsx` · Destek Merkezi `lib/route.mjs`, `app/ui.tsx`, `app/i18n.js` (15 Aralık 2026)
+**Ne oldu:** İki uygulamada da dil düğmesi ve yenileme kullanıcıyı ana ekrana döndürdü; Destek'te geri tuşu uygulamadan çıktı, seçili rapor, tarihler ve arama metni silindi. Pusula'da 390 px'te dil düğmesi ve "Oturumu kapat" hiç yoktu.
+**Kök neden:** Ekran yalnız bellekteki durumdaydı. Destek'in dil düğmesi aynı adrese `location.replace` yapıyordu; adreste `#` varken bu sayfayı yeniden yüklemez. Pusula'da telefonda gizlenen kenar çubuğu öğeleri telefon menüsüne taşınmamıştı.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Destek'te ekran, açık kayıt, rapor ve arama `#` adresinde (pushState/popstate), dil düğmesi `location.reload`; Pusula'da ekran adı `sessionStorage` ile dil değişimini aşıyor, telefon menüsüne dil ve çıkış eklendi (pusula-is-takip ve destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Her ekranın adresi olur; sayfayı yeniden yükleyen her eylem yeri geri kurar. Telefonda gizlenen her gezinme öğesinin telefon karşılığı olur.
+**Koruma:** Destek `tests/yuk/test_senaryo.py` → `test_m17_ekranin_adresi_var_yenileme_geri_ve_dil_yeri_korur`; Pusula `tests/e2e/smoke.mjs` → "Dil değişince bulunulan ekran korunur", `tests/e2e/misafir.mjs` → "telefon: menüde dil düğmesi ve "Oturumu kapat" var" (düzeltme olmadan düşüyor).
+**Anahtar:** yönlendirme, hash, pushState, dil değiştirme, yenileme, location.replace, 390 px, telefon menüsü
+
+### Klavye ve telefon erişimi: kilitlenen odak, açılmayan satır, taşan menü ve eylem satırı (ShiftFlow, Destek)
+**Nerede:** ShiftFlow `web/app.js`, `web/style.css` · Destek Merkezi `app/ui.tsx`, `app/globals.css` (15 Aralık 2026)
+**Ne oldu:** ShiftFlow demosunda Tab veri kümesi satırında kilitlendi, dosya yükleme klavyeyle açılmadı, adımlar Tab sırasında yoktu, diyalogdan odak kaçtı ve Escape odağı `<body>`'ye düşürdü; "+ Adım ekle" menüsü 1366x800'de ekranın üstüne taştı. Destek'te kayıt satırı Enter/Boşluk ile açılmadı; 390 px'te "Tümünü yazdır" kartın dışında kaldı.
+**Kök neden:** ShiftFlow'da `li.onkeydown = e => e.key==="Enter" && li.click()` Tab'da `false` döndürüp olayı iptal ediyordu; dosya seçici `hidden` input'lu `<label>`, adımlar odaklanamaz `li` idi; menü hep yukarı açılıyordu. Destek'te keydown varsayılanı engellemiyordu: açılan pencerenin Kapat düğmesi aynı tuşla tıklanıyordu; eylem satırı `flex-wrap`'sizdi.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Satırlar ve adımlar `<button>` + `aria-current`, dosya yükleme düğmeyle, diyalog odak tuzağı ve iadesiyle, menü görünür alana göre konumlanıyor (ShiftFlow); Enter/Boşluk `preventDefault` ile açıyor, eylem satırı sarıyor (Destek) (dal claude/cok-gozlu-15-ara).
+**Kural:** Tıklanabilir her öğe gerçek `<button>`/`<a>` olur; `on*` işleyici `a && b` döndürmez; odağı taşıyan klavye işleyicisi tuşun varsayılanını engeller; `role=dialog` odak tuzağı ve iadesiyle gelir; açılır menü konumunu açılırken hesaplar. Taşma ölçümü `scrollIntoView`'suz yapılır (gizli kabın içinde kaydırıp hatayı saklar).
+**Koruma:** ShiftFlow `tests/test_web_klavye.py` → `test_veri_kumesi_listesinde_tab_ilerler`, `test_dosya_yukleme_klavyeyle_acilir`, `test_adimlar_klavyeyle_secilir`, `test_diyalog_odagi_icinde_tutar_ve_escape_ile_geri_verir`, `test_adim_menusu_ekrana_sigar`; Destek `tests/yuk/test_senaryo.py` → `test_m34_kayit_satiri_klavyeyle_acilir`, `test_m19_raporlar_eylem_satiri_telefonda_sarar` (düzeltme olmadan düşüyor).
+**Anahtar:** klavye erişimi, odak kilidi, onkeydown return false, aria-modal, odak tuzağı, preventDefault, flex-wrap, menü taşması
+
+### Excel'e tarih, süre ve yüzde metin yazıldı; İngilizce arayüzde Dashboard Excel'i Türkçe indi
+**Nerede:** Destek Merkezi · `lib/excel.mjs`, `lib/reports.mjs`, `lib/dashboard.mjs` (15 Aralık 2026)
+**Ne oldu:** Excel'de tarih, süre ve oranlar metin hücresiydi ('%13,8'); Dashboard'da ret oranı biçimsiz ham sayıydı. İngilizce arayüzde Dashboard Excel'inin sayfa adları ve başlıkları Türkçeydi ("Bölüms" dahil).
+**Kök neden:** Satırlar ekran metniyle kuruluyor ve tür bilgisi olmadan yazılıyordu. Dashboard başlıkları nesne anahtarıydı; çeviri derlemesi (`ceviri/donustur.mjs`) nesne anahtarlarını gezmiyor, `docs/CEVIRI.md` ise çevirdiğini söylüyor.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Değerler `{type, value}` olarak taşınıp Excel'e biçimli hücre (`dd.mm.yyyy`, `[h]:mm`, `0.0%`) olarak yazılıyor; Dashboard dışa aktarımı `dashboardSheets` ile, başlıklar dizi içinde metin (destek-merkezi, dal claude/cok-gozlu-15-ara). Çeviri aracının nesne anahtarı davranışı kullanıcıya soruldu.
+**Kural:** Excel'e tarih, süre ve yüzde gerçek tür ve biçimle yazılır; test dosyayı geri okuyup hücre türünü denetler. Çevrilecek başlık nesne anahtarı olarak yazılmaz.
+**Koruma:** `tests/cok-gozlu.test.mjs` → "M23 Excel çıktısında tarih, süre ve yüzde gerçek sayı hücresi…", "M9 İngilizce arayüzde Dashboard Excel sayfa adları ve başlıkları İngilizce" (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, Excel, hücre türü, tarih metin, yüzde, i18n, nesne anahtarı
+
 ## Claude'un çalışma ortamı
+
+### Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı
+**Nerede:** Claude çalışma ortamı · oturum scratchpad'i, çok gözlü tarama düzeltme turu (15 Aralık 2026)
+**Ne oldu:** Aynı oturumda paralel çalışan Destek ve Pusula ajanları scratchpad'de ikisi de `cl.py` adını kullandı. Destek ajanı üzerine yazılmış Pusula betiğini çalıştırdı; Pusula'nın `CHANGELOG.md` dosyasına boş satırlar girdi ve biri commit'lendi.
+**Kök neden:** Scratchpad oturuma özel ama aynı oturumun alt ajanları arasında ortak; ajan istemleri alt klasör belirtmiyordu.
+**Nasıl yakalandı:** Komut stdin beklerken takıldı, ajan betiği okuyunca fark etti ve raporladı; satırlar ayrı commit'le kaldırıldı.
+**Düzeltme:** Ajan kendi dosyalarını projeye özel alt klasöre taşıdı; Pusula CHANGELOG'u düzeltildi.
+**Kural:** Paralel alt ajan istemine kendi çalışma klasörü yazılır (`<scratchpad>/<proje>/`); ajan başka ajanın betiğini ya da pid dosyasını çalıştırmaz.
+**Koruma:** İş akışı: `araclar/inceleme/README.md` → "Zamanlanmış görev için notlar" alt ajan klasör kuralı (otomatikleşmiyor: scratchpad ortaklığı araç düzeyinde).
+**Anahtar:** scratchpad, alt ajan, paralel, dosya adı çakışması, pid dosyası
 
 ### Zamanlanmış tarama görevinin proje depolarına yazma izni yoktu
 **Nerede:** Çok gözlü tarama günlük görevi · pusula-is-takip, destek-merkezi, ShiftFlow (15 Aralık 2026)
