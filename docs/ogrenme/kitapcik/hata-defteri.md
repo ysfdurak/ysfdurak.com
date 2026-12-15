@@ -846,6 +846,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_tarih_kaynak_yuvarlama` (OCRA CSV puanı ekrandaki sayıyla aynı).
 **Anahtar:** yuvarlama, tek sayı, CSV, OCRA, bant sınırı, Duruş
 
+### MCP aracı sayının ondalık sayısını sütunun sırasından aldı
+**Nerede:** Kıyas · `mcp/server.mjs` `farklari_listele` (eklenen ve kalkan satırlar) (15 Aralık 2026)
+**Ne oldu:** MCP'den listelenen eklenen/kalkan satırlarda sayılar sütunun kaçıncı sırada olduğu kadar ondalıkla yazıldı (3. sütundaki tutar 3 ondalıkla); ekranda aynı satır doğruydu.
+**Kök neden:** `values.map(show)` çağrısında `map` ikinci argüman olarak dizi indisini verir; `show(deger, ondalik)` bunu ondalık sayısı sandı. Ekran kendi biçimleyicisini kullandığı için fark yalnız MCP'de görünüyordu.
+**Nasıl yakalandı:** Yüzde sütunu kararını (K58) MCP'ye taşırken çıktılar ekranla karşılaştırıldı.
+**Düzeltme:** MCP ekranla aynı biçimleyiciyi kullanıyor, `map` ok fonksiyonuyla açık argüman veriyor (kiyas#9).
+**Kural:** İsteğe bağlı ikinci parametresi olan bir fonksiyon `map`/`forEach`'e doğrudan verilmez; aynı veri iki yüzeyde (ekran, MCP, dışa aktarım) tek biçimleyiciden geçer ve test ikisini karşılaştırır.
+**Koruma:** `kiyas/tests/mcp.test.mjs` (MCP çıktısındaki sayı biçimi ekranla aynı).
+**Anahtar:** map indeks, ondalık, MCP, tek biçimleyici, Kıyas
+
+### Onaylı etüt sessizce değişebiliyordu
+**Nerede:** Video Zaman Etüdü · Web `js/app.js` ve Windows `Core/StudyRules.cs` (15 Aralık 2026)
+**Ne oldu:** "Onaylandı · M. Yıldız" durumundaki etüde yeni ölçüm, düzeltme ya da silme yapılabiliyordu; standart süre değişiyor, Excel ve PDF yeni sayıyı yine "Onaylandı" başlığıyla basıyordu.
+**Kök neden:** Onay yalnız bir durum etiketiydi; standart süreyi etkileyen işlemler bu etikete bakmıyordu, yalnız bir not gösteriliyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme (C12); kural kullanıcı kararıyla seçildi (14 Aralık 2026: ilk değişiklikte Taslak'a düş).
+**Düzeltme:** Standart süreyi etkileyen ilk değişiklikten önce bir kez sorulur; onaylanırsa durum Taslak, onaylayan ve tarih silinir, nota "Onay kaldırıldı: tarih, onaylayan, neden" yazılır ve Excel ile pakette görünür (video-zaman-etudu#46, 1.11.1 / 2.3.1).
+**Kural:** Onay, onaylanan sayıyı değiştirebilen her işlemin önünde bir kapıdır; etiket olarak bırakılmaz. Sayıyı etkilemeyen işlemler (not, sıra, takt) soru sormaz.
+**Koruma:** `video-zaman-etudu/Web/tests/v24.test.mjs` (C12), `video-zaman-etudu/Web/tests/e2e_chrome.py`, `video-zaman-etudu/Checks/V2Checks.cs`.
+**Anahtar:** onay, değişiklik yönetimi, standart süre, Taslak, Zaman Etüdü
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
