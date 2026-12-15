@@ -16,7 +16,16 @@ KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 # Ortak: kurum kipinde açılışta ölçüm/bildirim yok, MCP kapalı
 KURUM = {'DEMO_MODE': 'false', 'MCP_ENABLED': 'false', 'BILDIRIM_URL': '', 'MCP_ACIK': '0', 'EMANET_MCP': '0',
-         'EMANET_ZIYARETCI': '0', 'SENTETIK': 'false', 'ISTATISTIK_OKUMA_ANAHTARI': ''}
+         'EMANET_ZIYARETCI': '0', 'SENTETIK': 'false', 'ISTATISTIK_OKUMA_ANAHTARI': '',
+         # Nabız'ın demo anahtarı MOD; listede yoktu ve kit MOD=demo ile çıktı: demo kipinde kurum alanı ("ana") her gün
+         # örnek veriyle baştan yazılır, kılavuzu izleyen kurumun verisi silinirdi (15 Aralık 2026, hata defteri).
+         'MOD': 'kurum', 'GIRIS': 'kisi'}
+# Kurum kopyasına taşınan kap ayarları (demo değil, çalışma ayarı)
+KAP_AYARI = {'NODE_OPTIONS'}
+# Her projenin demo/kurum anahtarı: kurum kitinde bu anahtar KURUM değerinde olmalı, duman testi de onunla koşmalı
+# (test_sunucu_kit.py). Yeni projede demo anahtarı başka bir adla gelirse buraya ve KURUM'a eklenir.
+DEMO_ANAHTARI = {'kalkan': 'DEMO_MODE', 'zimmet': 'DEMO_MODE', 'nabiz': 'MOD', 'ariza-defteri': 'SENTETIK',
+                 'emanet': 'EMANET_ZIYARETCI', 'pusula-is-takip': 'DEMO_MODE'}
 
 PROJELER = {
     'kalkan': dict(ad='Kalkan', port=8080, aciklama='İş güvenliği: ramak kala bildirimi (QR ile girişsiz), risk kaydı ve DÖF takibi.',
@@ -33,7 +42,8 @@ PROJELER = {
         ayarlar=[('APP_URL', 'HTTPS adres (ör. `https://nabiz.kurum.local/`)'), ('GIRIS', '`kisi` önerilir: herkes kendi hesabıyla'), ('ARIZA_DEFTERI_URL / ARIZA_YAZMA_ANAHTARI', 'İsteğe bağlı: arızalar Arıza Defteri\'ne de yazılsın'), ('ANALIZ_URL', 'İsteğe bağlı: Nabız Analiz servisi')],
         ilk='**Kullanıcılar:** depodaki `docs/SUNUCU_KURULUMU.md` → "Kişiye özel giriş".',
         veri_ac='nabiz.db', disari='Yalnız sizin tanımladığınız iç adreslere (Arıza Defteri, Nabız Analiz). Başka hiçbir yere.',
-        duman='DEMO_MODE=false\nAPP_URL=https://nabiz.kurum.test/', kaynak='1 çekirdek, 512 MB bellek yeter', belge='docs/SUNUCU_KURULUMU.md'),
+        ek_env={'GIRIS': 'kisi'},
+        duman='MOD=kurum\nGIRIS=kisi\nAPP_URL=https://nabiz.kurum.test/', kaynak='1 çekirdek, 512 MB bellek yeter', belge='docs/SUNUCU_KURULUMU.md'),
     'ariza-defteri': dict(ad='Arıza Defteri', port=8080, aciklama='Ortak arıza kaydı: uygulamalar API ile yazar, bakım ekibi panoyu izler.',
         ayarlar=[('APP_URL', 'HTTPS adres'), ('YAZMA_ANAHTARLARI', 'Kayıt yazacak uygulamaların anahtarları (virgülle): `openssl rand -hex 32`'), ('SENTETIK', '`false` (örnek veri üretilmez)')],
         ilk='**Kullanıcı hesabı yok:** pano iç ağda salt okunur; yazma yalnız anahtarla (API).',
@@ -77,7 +87,12 @@ def compose(depo, a, p):
         s.pop('networks', None)
         s['image'] = f'ghcr.io/ysfdurak/{adi}:${{SURUM:-latest}}'
         s['env_file'] = '.env'
-        s.pop('environment', None)  # demo ayarları (ör. EMANET_MCP: "1") kurum kopyasına girmez
+        # Demo ayarları (ör. EMANET_MCP: "1") kurum kopyasına girmez; çalışma ayarı (Node yığın tavanı) kalır.
+        # Eskiden ortam bütünüyle siliniyordu: kit yeniden üretilince NODE_OPTIONS kayboluyordu (15 Aralık 2026).
+        ortam = {k: v for k, v in (s.get('environment') or {}).items() if k in KAP_AYARI}
+        s.pop('environment', None)
+        if ortam:
+            s['environment'] = ortam
         s['ports'] = [f"127.0.0.1:${{PORT_DIS:-{p['port']}}}:{p['port']}"]
         s['restart'] = 'unless-stopped'
     bas = (f"# {p['ad']} · kurumun kendi sunucusunda (kurulum/KURULUM.md).\n#   cp .env.ornek .env && nano .env && docker compose up -d\n"
@@ -97,6 +112,11 @@ def env(depo, p):
         if m and m.group(1) in ('APP_URL',):
             s = f"APP_URL=https://{p['ad'].lower().split()[0].replace('ı', 'i')}.kurum.local/"
         satir.append(s)
+    # .env.example'da olmayan ama kurum kipinde gereken ayarlar (ör. Nabız GIRIS=kisi)
+    var = {re.match(r'^([A-Z_][A-Z0-9_]*)=', x).group(1) for x in satir if re.match(r'^([A-Z_][A-Z0-9_]*)=', x)}
+    ek = [f'{k}={v}' for k, v in (p.get('ek_env') or {}).items() if k not in var]
+    if ek:
+        satir += ['', '# --- Kurum kipi ---'] + ek
     bas = [f"# {p['ad']} kurum ayarları: .env olarak kopyalayın (cp .env.ornek .env). Ayrıntı: KURULUM.md",
            '# Kurum kipi: örnek/demo veri kapalı, Claude bağlantısı (MCP) kapalı, dışarıya bildirim yok.',
            'SURUM=latest', f"PORT_DIS={p['port']}", '']

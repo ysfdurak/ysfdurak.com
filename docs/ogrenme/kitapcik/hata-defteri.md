@@ -1087,6 +1087,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/olcum/test/tarayici_dil_test.py` (gerçek Chromium, `site-kontrolu.yml`): lang="tr" açılan sayfa "en" yapılınca düğme "Feedback" olur; `data-dil` sabitse değişmez. Düzeltme olmadan test başarısız olur.
 **Anahtar:** olcum.js, geri bildirim, i18n, html lang, MutationObserver, ortak bileşen, Video İş Etüdü
 
+### Kurum kurulumunda "Geri bildirim ver" yoktu, tarama ölçüm betiğini yol saydı
+**Nerede:** İvme, Kalkan, Kıvılcım, Nabız, Termin, Zimmet · ölçüm yükleyicisi (15 Aralık 2026; 14 Aralık'ta aynı iş yedi projede yapıldı)
+**Ne oldu:** Altı projede ortak ölçüm düğmesi yalnız resmî demoda yükleniyordu; kurum kurulumunda ve yerel kopyada kullanıcının görüşünü iletecek hiçbir yol yoktu. İvme'de kenar çubuğundaki düğme ölçüm hazır değilse gizleniyordu.
+**Kök neden:** `geri-bildirim-yolu` kuralı `olcum.ysfdurak` geçen dosyayı yol sayıyordu; yükleyicinin yalnız resmî adreste çalıştığını bilmiyordu. 14 Aralık turu projeleri tek tek seçti, tarama eksik kalanları göstermedi.
+**Nasıl yakalandı:** Kullanıcının "turun son parçası" isteği; altı depo için ölçüm yükleyicisi tek tek okundu.
+**Düzeltme:** Resmî demo dışında `sablonlar/geri-bildirim` kopyası yüklenir. Sunucu projelerinde kurum hazır imaj kullandığı için adres ve kapatma ortamdan meta etiketine yazılır (`<PROJE>_GERI_BILDIRIM_ADRES`, `=kapali`); İvme'de `/api/auth` ile gelir; Kıvılcım'da meta etiketinde, alt bilgideki düğmeyle.
+**Kural:** Ölçüm yükleyicisi koşullu ise (yalnız resmî adres) aynı yerde kurum kipi dalı da yazılır; kurum hazır imajla kuruluyorsa ayar dosyada değil ortam değişkeninde olur. Kural yalnız seçilen projelere değil, kurum kiti olan bütün depolara aynı gün uygulanır.
+**Koruma:** `araclar/guvenlik/tara.py` → `kurum-geri-bildirim` (haftalık güvenlik taraması): kurum kiti ve ölçüm yükleyicisi olan arayüzlü depoda `geri-bildirim.js` kopyası yoksa bulgu. Test: `araclar/guvenlik/test_tara.py` → `test_kurum_geri_bildirim`; kural ana daldaki altı depoyu buldu, portföyün geri kalanında bulgu yok. Projelerde: `tests/geri-bildirim.test.js` (Kalkan, Nabız, Zimmet), `tests/sunucu.test.ts` (Termin), `tests/olcum.integration.cjs` (İvme).
+**Anahtar:** geri bildirim, kurum kurulumu, olcum.js, resmî demo, hostname, tara.py, kurum-geri-bildirim, ortam değişkeni
+
+### Statik kurum paketi geri bildirim şablonunu "ölçüm kalıntısı" sayıp durdu
+**Nerede:** `araclar/kurulum/statik_paket.py` → `kalinti()` · Kıvılcım kurum paketi (15 Aralık 2026)
+**Ne oldu:** `geri-bildirim.js` eklenmiş statik projenin kurum paketi "Ölçüm/izleme kalıntısı: geri-bildirim.js" diyerek çıkış kodu 1 ile durdu.
+**Kök neden:** Şablonun baş yorumu ortak ölçümün alan adını anıyor ("olcum.ysfdurak.com yerine budur"); `kalinti()` bu adı dosyanın herhangi bir yerinde arıyor. Şablonu taşıyan bütün statik projelerin (Duruş, Kıyas, İş Etüdü, İngilizce…) bir sonraki kurum paketi de aynı yerde duracaktı.
+**Nasıl yakalandı:** Kıvılcım'ın kurum paketi yerelde üretilip gerçek Chromium'da denenirken.
+**Düzeltme:** Başında şablon kaynağı yazan `geri-bildirim.js`'te ölçüm adı yalnız yorum satırlarında geçiyorsa kalıntı sayılmaz; kodda geçerse yine durdurur. İlk sürüm bayt bayt karşılaştırıyordu; aynı gün şablon güncellenince (#318) eski kopyalar yeniden duracaktı, sürümden bağımsız yapıldı. Şablonun kendisi değişmedi (kopyalar `kopya-sapma` vermesin diye).
+**Kural:** Ortak şablon eklenince onu işleyen paketleyici ve tarayıcılar o şablonla bir kez çalıştırılır; "dışarıya istek yok" diyen dosya da metninde adres geçirebilir.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` → `test_geri_bildirim_sablonu_kalinti_sayilmaz` (gerçek şablonla ve önceki sürümüyle paket çıkar; kodunda ölçüm adı geçen kopyada durur; `site-kontrolu.yml`).
+**Anahtar:** statik_paket.py, kurum paketi, kalıntı, geri-bildirim.js, yanlış pozitif, Kıvılcım
+
+### Yeni ortak betik sayfa başına bir istek ekledi, genel hız sınırı duman testinde 429 verdi
+**Nerede:** Nabız `server/app.js` genel istek sınırı (aynısı Kalkan, Zimmet, Arıza Defteri) · nabiz#40 CI (15 Aralık 2026)
+**Ne oldu:** Kurum kipine `geri-bildirim.js` eklenince Nabız'ın tarayıcı duman testi İngilizce turda `.kpi` / `.qr img` beklerken zaman aşımına uğradı; `/v1` istekleri 429 alıyordu.
+**Kök neden:** IP başına genel sınır (Nabız 90/dk) bellekten sunulan arayüz dosyalarını da sayıyordu. Her sayfa açılışı bir dosya daha istedi; sınıra yakın çalışan test aştı. Kurumda ekip tek NAT IP'sini paylaştığı için aynı durum sahada da olurdu.
+**Nasıl yakalandı:** PR CI'ı; yerelde ana dal geçti, dal varsayılan sınırla kaldı, `DAKIKALIK_ISTEK=1000` ile geçti.
+**Düzeltme:** GET/HEAD ile istenen ve bellekte duran arayüz dosyaları genel sınıra girmez; API girer. Nabız, Kalkan, Zimmet ve Arıza Defteri'ne aynı gün uygulandı.
+**Kural:** Ortak bir istemci betiği eklerken projenin istek sınırı sayfa başına istek sayısına göre yeniden düşünülür; sınır API'yi korur, statik dosyayı değil.
+**Koruma:** Nabız, Kalkan, Zimmet `tests/geri-bildirim.test.js` → düşük sınırla arayüz dosyaları hep 200, API 429 (her PR'da `npm test`); Nabız `tests/tarayici/duman_test.py` (CI) varsayılan sınırla çalışır.
+**Anahtar:** hız sınırı, 429, statik dosya, geri-bildirim.js, NAT, duman testi, Nabız, Kalkan, Zimmet, Arıza Defteri
+
 ### Excel web'de engellenen yeni pencere anlamsız hata verdi
 **Nerede:** Sırdaş Excel eklentisi, `eklenti/eklenti.js` → maskeli kopyayı açma (`Excel.createWorkbook`) (9 Aralık 2026)
 **Ne oldu:** Excel'in web sürümünde "Maskeli kopya oluştur"a basınca maskeleme bitti ama bölmede "Olmadı: Cannot read properties of undefined (reading 'location')" yazdı; yeni kitap açılmadı.
@@ -2051,3 +2081,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Gölge DOM'lu bileşende "odaktaki öğe" `document.activeElement`'ten okunmaz, `shadowRoot.activeElement` ile içe inilir. Aralıklı kırmızı test yeniden çalıştırılıp geçti diye kapatılmaz: yerelde birkaç kez koşulur, oran bakılır.
 **Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.
 **Anahtar:** gölge DOM, shadowRoot, activeElement, odak, Escape, erişilebilirlik, aralıklı test, geri bildirim şablonu
+
+### Nabız kurum kiti kurumu demo kipinde açıyordu
+**Nerede:** `araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)
+**Ne oldu:** Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise "örnek/demo veri kapalı" diyordu. Demo kipinde kurum alanı ("ana") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.
+**Kök neden:** Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu.
+**Nasıl yakalandı:** Pusula'daki demo/kurum ayrımının diğer projelerde taranması; anahtarların kodda ve kitte karşılaştırılması.
+**Düzeltme:** KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü.
+**Kural:** Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.
+**Koruma:** `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.
+**Anahtar:** kurum kiti, demo kipi, MOD=demo, Nabız, vitrin, veri kaybı, sunucu_kit_uret, duman testi, NODE_OPTIONS
