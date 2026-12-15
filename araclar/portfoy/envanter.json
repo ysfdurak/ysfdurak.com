@@ -543,7 +543,8 @@
         "not": "Kullanıcı kararı 15 Aralık 2026 (9 Aralık'taki 'gerekmez' kararı değişti): anahtar tabanlı çeviri (~1.600 ileti), sözel oyunlarda İngilizce sözcük takımı (sozcukler.js); tests/ingilizce_test.py ve tests/dogru_yanit_test.py CI'da (kivilcim-zihin-oyunlari#21)"
       },
       "kurum": {
-        "durum": "hazir"
+        "durum": "gerekmez",
+        "eksik": "Kullanıcı kararı 15 Aralık 2026: oyun herkese açık sitede ve telefonda oynanıyor, veri cihazda kalıyor; kurum paketi gereksiz"
       },
       "site_karti": {
         "durum": "var",
