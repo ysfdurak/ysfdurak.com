@@ -698,6 +698,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
+**Nerede:** `araclar/guvenlik/tara.py` → `olcum-soz`, `gizlilik-baglantisi` (15 Aralık 2026)
+**Ne oldu:** Haftalık tarama, ağ isteği göndermeyen geri bildirim düğmesini eklediğimiz gün Duruş, Kıyas, Sırdaş, WDL ve beş projede "ölçüm adresi var" diye YÜKSEK bulgu açtı. Hiçbirinde istek yoktu.
+**Kök neden:** Kural adresi dosyanın tamamında arıyordu; ortak şablon adresi yalnız başlık yorumunda ("ölçüm düğmesinin yerine budur") anıyor.
+**Nasıl yakalandı:** Açık tarama kaydı (ysfdurak.com #321) elle incelendi; şablonda ağ çağrısı olmadığı kodda görüldü.
+**Düzeltme:** Bütünü yorum olan satırlar aranmaz. Satır sonundaki yorum ve yorumdan sonra kod gelen satır aranmaya devam eder: şüphede kalan satır alarm verir.
+**Kural:** Yanlış YÜKSEK alarm da hatadır: gerçek sızıntı aralarında kaybolur. Ortak şablon değişince tarama kuralları o şablonla da koşulur.
+**Koruma:** `araclar/guvenlik/test_tara.py` → `OlcumSozu` (site kontrolü): gerçek şablon temiz geçer; yükleyici, protokolsüz adres, HTML etiketi ve yorumdan sonra gelen kod yakalanır.
+**Anahtar:** yanlış alarm, ölçüm, gizlilik sözü, tara.py, yorum satırı, geri-bildirim.js
+
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
 **Nerede:** Ortak ölçüm, `sunucu/olcum/public/olcum.js` (9 Aralık 2026, kullanıcı bildirdi)
 **Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı halde kendi ziyaretleri ölçüm panelinde görünmeye devam etti.
@@ -786,6 +796,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CodeQL, aynı köken, çift HTML çözme, iç araç girdisi
 
 ## Sunucu, yük ve yayın
+
+### Gece ajanı Destek'e dört gece giremedi: yük bütün demo alanlarını doldurmuştu (tekrar)
+**Nerede:** Destek Merkezi `tests/yuk/senaryo.py` · ortak `sablonlar/kurum-paketi/yuk/ajan.py`, `ortak/calistir.sh` (15 Aralık 2026)
+**Ne oldu:** 14 Aralık'taki düzeltmeden (421 Host denetimi, destek-merkezi #31) sonra ajan yine 0 adım attı; bu kez "Örnek verilerle dene"ye basıyor ama "Genel bakış" gelmiyordu. k6 tertemizdi (p95 3 ms).
+**Kök neden:** Ajan yük tepeye çıkınca (5. dakika) başlıyor; 1000 ziyaretçi 200 demo alanının (`DEMO_MAX`) hepsini ilk dakikada açtığı için sunucu ona 503 "Demo alanları şu an dolu" diyordu. Önceki düzeltme yüksüz denenmişti, bu yüzden ikinci engel görünmedi.
+**Nasıl yakalandı:** Sabah kontrolü; günlükte `POST /api/demo` 36.753 iş kuralı reddi ile ajanın takıldığı adım yan yana okundu.
+**Düzeltme:** Senaryoya isteğe bağlı `hazirla(adres)`: ajan yük başlamadan bir alan ayırır, `--bekle` kadar bekler, her persona aynı alana "Kaldığın yerden devam et" ile döner. `DEMO_MAX` gevşetilmedi.
+**Kural:** Yük altında koşan bir denetimin düzeltmesi, yükün ürettiği koşulda (kota dolu, sınır aşılmış) denenir; sınırlı kaynağa ihtiyacı olan denetim kaynağını yük başlamadan ayırır.
+**Koruma:** `destek-merkezi/tests/yuk/test_senaryo.py` → `test_demo_alanlari_dolunca_ayrilan_alanla_girer` (gerçek Chromium; alanlar 503'e kadar doldurulur, her rol iki kez girer), `ajan.yml` ile her PR'da; ortak taraf `sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py` (site kontrolü).
+**Anahtar:** Destek, ajan, demo alanı, DEMO_MAX, 503, yük testi, hazirla, kota
+
+### Zimmet demo alanını her açışta bütün şemayı yeniden derliyordu
+**Nerede:** Zimmet `server/store.js`, `server/alanlar.js` (15 Aralık 2026)
+**Ne oldu:** Dört gece üst üste yük testinin bir kipinde p95 9–14 ms yerine 399–609 ms çıktı, kip geceden geceye değişti ve ajan o kipte sayfayı 30 saniyede açamadı.
+**Kök neden:** 400'den çok etkin ziyaretçide bellekte açık tutulan 100 alan yetmiyor, neredeyse her istek SQLite dosyasını yeniden açıyor; her açılış da 20 `CREATE … IF NOT EXISTS` satırını yeniden derliyordu (işlemcinin %19'u). Tek çekirdeklik döngü sınırda çalıştığı için GitHub'ın yavaş makinesi geldiği gece taşıyordu: aynı iş iyi gecede 177 sn, kötü gecede 363 sn işlemci.
+**Nasıl yakalandı:** İyi ve kötü gecenin işlemci profilleri ile `TANI` satırları (olay döngüsü 21 ms'den 630 ms'ye) karşılaştırıldı.
+**Düzeltme:** Dosyanın şema özeti `PRAGMA user_version`'da tutulur, güncelse şema ve göç atlanır (açılış 0,28 → 0,15 ms); açık alan sınırı 200 (bellek ~22 MB artar, sınırın altında).
+**Kural:** "Makine farkı" denen dalgalanma aynı hedefte üç gece sürerse profil karşılaştırılır: yavaş makine yalnız sınırda çalışan kodu gösterir. Sık açılan veritabanında şema denetimi sürüm numarasıyla atlanır, numara şemadan türetilir.
+**Koruma:** `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.
+**Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
 ### Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu
 **Nerede:** ysfdurak.com · `.github/workflows/ghcr-gorunurluk.yml`, bütün ghcr paketleri (14 Aralık 2026)
@@ -1146,6 +1176,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kural numarası, belge–kod eşitliği
 
 ## Arayüz
+
+### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
+**Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
+**Ne oldu:** 390 px ekranda "Geri bildirim ver" düğmesi alt gezinme çubuğundaki "Profil" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi.
+**Kök neden:** Düğme her sayfada alttan 16 px'e sabitti; şablon testinin sayfasında alt menü yoktu.
+**Nasıl yakalandı:** Gece koşan statik ajanın telefon personası "Profil"e tıklayamadı; `elementFromPoint` ile örten öğe bulundu.
+**Düzeltme:** Düğme, altında alta yapışık ve düğme/bağlantı içeren sabit bir çubuk varsa onun üstüne çıkar; çubuk sonradan çizilirse ya da gizlenirse yeri güncellenir. Bütün kopyalar eşitlendi.
+**Kural:** Sayfaya sonradan eklenen sabit (fixed) öğe, alt menüsü olan bir sayfada 390 px'te denenir; kontrol öğesinin görünmesi yetmez, ortasına gerçekten tıklanır.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince yerine dönüş, düz bildirimde yer değişmemesi. Kopyalar `tara.py` `kopya-sapma` ile bağlı.
+**Anahtar:** geri bildirim, alt menü, sabit öğe, telefon, 390 px, örtme, İngilizce Atölyesi, şablon
+
+### Türkçe ziyaretçi her açılışta kullanılmayan İngilizce kataloğu indiriyordu
+**Nerede:** Emanet `web/index.html` (15 Aralık 2026)
+**Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) 4025 ms ile bütçeyi (4000 ms) aştı.
+**Kök neden:** 234 KB'lık `i18n-en.js` dilden bağımsız, ilk boyamayı bekleten sırada yükleniyordu; arayüz büyüdükçe katalog da büyüdü.
+**Nasıl yakalandı:** Gece istemci performansı testi (yeni yayın aşımı).
+**Düzeltme:** `web/i18n-yukle.js` kataloğu yalnız dil İngilizceyse yükler; yerel ölçümde LCP 3,78 → 2,63 sn.
+**Kural:** Yalnız bir dilde ya da kipte gereken büyük dosya, o dil ya da kip seçilmeden indirilmez.
+**Koruma:** `emanet/tests/test_ingilizce.py` → `test_ingilizce_katalog_yalniz_ingilizcede_iner` (her PR); bütçeyi her gece `.github/workflows/istemci-performans.yml` ölçer.
+**Anahtar:** LCP, i18n, katalog, ilk açılış, Emanet, istemci performansı
 
 ### Görüşme soruları İngilizce ekranda Türkçe kaldı
 **Nerede:** Emanet · devir süreci, `emanet/devir.py` `GORUSME_SORULARI` (14 Aralık 2026)

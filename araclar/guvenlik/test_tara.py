@@ -8,10 +8,12 @@ temiz geçtiğini görür. "Kalan yok" diyen bir taramaya güvenmeden önce onu 
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tara  # noqa: E402
@@ -339,6 +341,33 @@ class KararKurallari(unittest.TestCase):
             self.assertTrue(tara.istisna_mi('deneme-depo', 'lisans', '', bugun='2019-12-31'))
         finally:
             del tara.ISTISNA['deneme-depo']
+
+
+class OlcumSozu(unittest.TestCase):
+    """15 Aralık 2026: "veri dışarı gitmez" sözü veren dokuz projede yanlış YÜKSEK alarm (şablonun başlık yorumu)."""
+    def bul(self, dosyalar):
+        with mock.patch.dict(tara.KAPSAM, {'soz': {'deneme-soz': 'cihazdan çıkmaz sözü'}}):
+            d = depo_kur(dosyalar)
+            yeni = os.path.join(os.path.dirname(d), 'deneme-soz')
+            os.rename(d, yeni)
+            try:
+                return {k for _, k, _, _ in tara.tara(yeni)[1]} & {'olcum-soz', 'gizlilik-baglantisi'}
+            finally:
+                shutil.rmtree(yeni)
+
+    def test_ortak_sablon_temiz(self):
+        sablon = open(os.path.join(tara.KOK, 'sablonlar/geri-bildirim/geri-bildirim.js'), encoding='utf-8').read()
+        self.assertIn('olcum.ysfdurak.com', sablon)   # adres yorumda duruyor; kural yine de susmalı
+        self.assertEqual(self.bul({'web/geri-bildirim.js': sablon, 'web/index.html': '<h1>x</h1>'}), set())
+
+    def test_gercek_adres_yakalanir(self):
+        for ad, kod in (('yükleyici', "s.src = 'https://olcum.ysfdurak.com/olcum.js';"),
+                        ('protokolsüz', "s.src = '//olcum.ysfdurak.com/olcum.js';"),
+                        ('satır sonu yorumu', "fetch(U); // olcum.ysfdurak.com"),
+                        ('yorumdan sonra kod', "/* ölçüm */ fetch('https://olcum.ysfdurak.com/v1');")):
+            with self.subTest(ad):
+                self.assertIn('olcum-soz', self.bul({'web/app.js': '// başlık\n' + kod + '\n'}))
+        self.assertIn('olcum-soz', self.bul({'web/index.html': '<!-- ölçüm --><script src="https://olcum.ysfdurak.com/olcum.js"></script>'}))
 
 
 class OrtakAdKurallari(unittest.TestCase):

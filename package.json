@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
-    "astro": "^7.4.14"
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "astro": "^7.5.0"
   },
   "devDependencies": {
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "svgo": {

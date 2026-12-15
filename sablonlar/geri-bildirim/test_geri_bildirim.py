@@ -6,6 +6,8 @@ Denetlenenler:
   3. <html lang> sonradan "en" olunca düğme İngilizceye döner; pencere İngilizce adresi verir.
   4. Kurum ayarı: data-adres kendi adresine gider, GitHub düğmesi çıkmaz; data-kapali hiçbir şey göstermez.
   5. Escape pencereyi kapatır, odak düğmeye döner.
+  6. Telefonda alta sabitlenmiş gezinme çubuğunun sekmeleri düğmenin altında kalmaz (sonradan çizilen çubuk dahil);
+     çubuk gizlenince düğme yerine döner, çubuk olmayan sayfada ve düz bildirimde yeri değişmez.
 Çalıştırma: python3 sablonlar/geri-bildirim/test_geri_bildirim.py   (Playwright Chromium ister)
 """
 import json
@@ -119,8 +121,38 @@ def main():
         pg.evaluate("window.geriBildirim.ac()")
         assert pg.evaluate(PENCERE)['acik'], 'uygulamanın kendi düğmesinden açılmadı'
         ctx.close()
+
+        # Alt gezinme çubuğu (15 Aralık 2026, İngilizce Atölyesi: düğme "Profil" sekmesini örtüyordu)
+        alt = "innerHeight - document.querySelector('[data-geri-bildirim]').shadowRoot.querySelector('.dugme').getBoundingClientRect().bottom"
+
+        def bekle(px):   # sıkı CSP'de wait_for_function dize değerlendiremez: Python'dan yoklanır
+            for _ in range(30):
+                if pg.evaluate(alt) == px:
+                    return
+                pg.wait_for_timeout(100)
+            raise AssertionError(f'düğme altta {px} px olmalıydı, {pg.evaluate(alt)} px')
+
+        ctx, pg, istek, hata = sayfa(b)
+        pg.set_viewport_size({'width': 390, 'height': 844})
+        pg.wait_for_timeout(600)
+        assert pg.evaluate(alt) == 16, 'çubuk yokken düğmenin yeri değişmemeli'
+        pg.evaluate("""() => { const t = document.createElement('div'); t.id = 'bildirim'; t.textContent = 'Kaydedildi';
+          t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:50px'; document.body.append(t); }""")
+        pg.wait_for_timeout(600)
+        assert pg.evaluate(alt) == 16, 'düğmesiz bildirim çubuk sayıldı'
+        pg.evaluate("""() => { document.getElementById('bildirim').remove(); const n = document.createElement('nav'); n.id = 'alt';
+          n.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:70px;display:flex';
+          for (const a of ['Bugün', 'Keşfet', 'Profil']) { const d = document.createElement('button'); d.textContent = a; d.style.flex = 1; d.onclick = () => { window.son = a; }; n.append(d); }
+          document.body.append(n); }""")
+        bekle(86)
+        pg.get_by_role('button', name='Profil').click(timeout=3000)   # Playwright örtülen öğeye tıklamaz
+        assert pg.evaluate("window.son") == 'Profil'
+        pg.evaluate("document.getElementById('alt').hidden = true; document.getElementById('alt').style.display = 'none'")
+        bekle(16)
+        assert not hata, f'sayfa hatası: {hata}'
+        ctx.close()
         b.close()
-    print('geri-bildirim.js testi geçti: CSP altında görünür, kanon ad, dış istek yok, iki dil, kurum adresi ve kapatma.')
+    print('geri-bildirim.js testi geçti: CSP altında görünür, kanon ad, dış istek yok, iki dil, kurum adresi ve kapatma, alt menü örtülmez.')
 
 
 if __name__ == '__main__':
