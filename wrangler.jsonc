@@ -10,6 +10,9 @@
     "run_worker_first": ["/"],
     "not_found_handling": "404-page"
   },
+  // Dış kesinti izleme (worker/saglik.js): GitHub'ın zamanlayıcısından bağımsız, 5 dakikada bir. Gizli değerler
+  // (NTFY_URL, GITHUB_TOKEN) Cloudflare panelinden verilir; ayrıntı docs/IZLEME.md.
+  "triggers": { "crons": ["*/5 * * * *"] },
   // PR önizlemeleri (Workers Builds → npx wrangler preview) bu bölümü ister. Proje yalnızca statik
   // dosya sunduğu için önizlemenin ayrı bir ayarı yok; bölüm bilerek boş.
   "previews": {}

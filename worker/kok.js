@@ -1,4 +1,7 @@
-// Yalnız kök adres (/) için çalışan küçük Worker: ziyaretçiyi tarayıcı diline göre /tr/ ya da /en/'ye gönderir.
+import { zamanlanmis } from './saglik.js';
+
+// Bu Worker iki iş yapar: (1) zamanlayıcıyla dış kesinti izleme (worker/saglik.js, 5 dakikada bir);
+// (2) yalnız kök adres (/) için: ziyaretçiyi tarayıcı diline göre /tr/ ya da /en/'ye gönderir.
 // Diğer bütün adresler doğrudan statik dosyalardan sunulur (wrangler.jsonc → assets.run_worker_first: ["/"]).
 // Kural: Accept-Language'de Türkçe, İngilizceden önce (ya da tek başına) geliyorsa /tr/, başka her dilde /en/.
 // Dil bilgisi yoksa (Googlebot gibi) /tr/: site varsayılan olarak Türkçedir.
@@ -18,6 +21,9 @@ export function dilSec(acceptLanguage) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(zamanlanmis(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/') return env.ASSETS.fetch(request);
