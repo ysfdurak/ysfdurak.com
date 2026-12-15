@@ -33,3 +33,12 @@ python3 araclar/tanitim/uret.py --yalniz-tr kiyas # yalnız Türkçe video ve d�
 Gerekenler: Node 22+, Python 3 (`playwright`, `numpy`), ffmpeg, Inter yazı tipi (`fonts-inter`).
 
 Elle hazırlanmış, gerçek ölçümlü tanıtımlar (Video İş Etüdü, Duruş vb.) bu araçla üzerine yazılmaz.
+
+## Konu anlatımı (YouTube)
+
+`anlatim/reba.py`: "REBA nasıl hesaplanır?" (TR/EN, 1920×1080, ~92 sn). Ekranları Duruş'tan kendisi çeker, puanları ekrandan okur; Duruş değişince yeniden çalıştırmak yeter. Video depoya konmaz (YouTube'a yüklenir); yanında bölüm zamanları ve kapak görseli üretir.
+
+```bash
+python3 araclar/tanitim/anlatim/reba.py ../durus-ergonomi /tmp/anlatim --kare   # yalnız sahne görüntüleri
+python3 araclar/tanitim/anlatim/reba.py ../durus-ergonomi /tmp/anlatim
+```
