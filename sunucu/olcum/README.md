@@ -47,6 +47,16 @@ Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber 
 
 Tarayıcıdaki (`public/olcum.js` → `OTOMASYON`) ve sunucudaki (`src/uygulama.js` → `OTOMASYON`) otomatik araç listesi **birebir aynıdır**; test farklılaşmayı yakalar. Liste adında "bot" geçmeyen araçları da içerir: Search Console'un "dizine eklenmesini iste" ve "canlı URL'yi test et" denetimi (`Google-InspectionTool`) sayfayı telefon ve masaüstünde açıp etkileşim üretir; 8 Aralık'ta 26 sahte ziyaret ve sıfır süre yazmıştı. Search Console'dan istek gönderilen gün ziyaret sayıları buna göre okunur.
 
+## Geri bildirim haberi (15 Aralık 2026)
+
+Görüş gelince kaydedilmekle kalmaz, haber de gider: "Yeni geri bildirim · Kalkan (İSG) · 4/5 · ekran: Masam · cevap bekliyor".
+
+- **Kapsam:** ortak `olcum.js` düğmesini kullanan bütün projeler ve site; kendi kaydını tutan Pusula iç ağdan `POST /ic/geri-bildirim-haberi` ile haber ister (anahtar: `PUSULA_ISTATISTIK_ANAHTARI`; Caddy `/ic/*` yolunu dışarıya 404 verir). "Veri cihazdan çıkmaz" projelerinde görüş zaten ziyaretçinin kendi e-postasıyla ya da GitHub'dan gelir. Kurum kurulumlarının görüşleri buraya gelmez.
+- **Kanal:** `KURULUM_HABER_URL` (ntfy) ve/veya e-posta (`src/haber.js`). ntfy adresi boşsa `kurulum-olcum.sh` nöbetçinin konusunu yazar ve her kurulumda bir deneme haberi gönderir. Elle: `sudo docker exec olcum node src/haber-dene.js`.
+- **Haberde ne yok:** görüşün metni ve e-posta adresi (ntfy dış servis). İkisi yönetim sayfasında.
+- **Sınır:** günde 20 haber, hata haberlerinden ayrı; sonuncusu sınırın dolduğunu söyler. Otomatik tarayıcı görüşü haber vermez. Kayıt sınırdan etkilenmez.
+- **Testler:** `test/geri-bildirim-haberi.test.js`, `sunucu/test/kurulum-olcum.test.sh`.
+
 ## Tarayıcı hataları (Aralık 2026)
 
 Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. `olcum.js` (sürüm 5) pencerenin `error` ve `unhandledrejection` olaylarını dinler ve hatayı `hata` olayı olarak gönderir: `{ a: 'hata', s: ekran, m: ileti, f: 'app.js:120:5' }`.

@@ -21455,6 +21455,152 @@
     {
       "id": "kq-hata-defteri-260",
       "tur": "yaz",
+      "soru": "Geri bildirim kaydedildi ama kimseye haber gitmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Kullanıcı Pusula'da \"Geri bildirim ver\" ile deneme yazdı, e-posta bekledi, gelmedi. Görüş veritabanındaydı; ama ne Pusula ne de 14 projenin kullandığı ortak servis yeni görüşte haber veriyordu. Gerçek bir ziyaretçi yazsaydı panel açılmadıkça görülmeyecekti. Kök neden: Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. \"Kaydedildi\" testi vardı, \"haber gitti\" testi yoktu. Düzeltme: Ortak servis her yeni görüşte haber verir (proje, puan, ekran; metin ve e-posta yok; günde en çok 20). Pusula iç ağdan `/ic/geri-bildirim-haberi` ile aynı kanala bağlandı. Kanal boşsa `kurulum-olcum.sh` nöbetçinin telefon konusunu yazar, her kurulumda deneme haberi gönderir, gitmezse uyarır. Kural: Ziyaretçinin bize yazdığı her yol (görüş, bildirim, başvuru) için \"kaydedildi\" yetmez, \"haber gitti\" de test edilir. Yeni haber türü eklenirken aynı servisteki öteki olaylar da gözden geçirilir. Koruma: `sunucu/olcum/test/geri-bildirim-haberi.test.js` (site kontrolü): `projeler.json`'daki her proje için haber çıktığını ve metnin sızmadığını dener, yeni proje kendiliğinden girer. `sunucu/test/kurulum-olcum.test.sh`: .env adımları ve uyarı. Pusula `tests/server/analytics.test.js`.",
+      "ozet": {
+        "konu": "Geri bildirim kaydedildi ama kimseye haber gitmedi",
+        "arka": "**Nerede:** Ortak ölçüm servisi `sunucu/olcum` ve Pusula `server/analytics.js` (15 Aralık 2026)\n\n**Ne oldu:** Kullanıcı Pusula'da \"Geri bildirim ver\" ile deneme yazdı, e-posta bekledi, gelmedi. Görüş veritabanındaydı; ama ne Pusula ne de 14 projenin kullandığı ortak servis yeni görüşte haber veriyordu. Gerçek bir ziyaretçi yazsaydı panel açılmadıkça görülmeyecekti.\n\n**Kök neden:** Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. \"Kaydedildi\" testi vardı, \"haber gitti\" testi yoktu.\n\n**Nasıl yakalandı:** Kullanıcı kendi denedi.\n\n**Düzeltme:** Ortak servis her yeni görüşte haber verir (proje, puan, ekran; metin ve e-posta yok; günde en çok 20). Pusula iç ağdan `/ic/geri-bildirim-haberi` ile aynı kanala bağlandı. Kanal boşsa `kurulum-olcum.sh` nöbetçinin telefon konusunu yazar, her kurulumda deneme haberi gönderir, gitmezse uyarır.\n\n**Kural:** Ziyaretçinin bize yazdığı her yol (görüş, bildirim, başvuru) için \"kaydedildi\" yetmez, \"haber gitti\" de test edilir. Yeni haber türü eklenirken aynı servisteki öteki olaylar da gözden geçirilir.\n\n**Koruma:** `sunucu/olcum/test/geri-bildirim-haberi.test.js` (site kontrolü): `projeler.json`'daki her proje için haber çıktığını ve metnin sızmadığını dener, yeni proje kendiliğinden girer. `sunucu/test/kurulum-olcum.test.sh`: .env adımları ve uyarı. Pusula `tests/server/analytics.test.js`.",
+        "nerede": "Ortak ölçüm servisi `sunucu/olcum` ve Pusula `server/analytics.js` (15 Aralık 2026)",
+        "ne": "Kullanıcı Pusula'da \"Geri bildirim ver\" ile deneme yazdı, e-posta bekledi, gelmedi. Görüş veritabanındaydı; ama ne Pusula ne de 14 projenin kullandığı ortak servis yeni görüşte haber veriyordu. Gerçek bir ziyaretçi yazsaydı panel açılmadıkça görülmeyecekti. Kök neden: Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. \"Kaydedildi\" testi vardı, \"haber gitti\" testi yoktu. Kural: Ziyaretçinin bize yazdığı her yol (görüş, bildirim, başvuru) için \"kaydedildi\" yetmez, \"haber gitti\" de test edilir. Yeni haber türü eklenirken aynı servisteki öteki olaylar da gözden geçirilir.",
+        "olay": "Kullanıcı Pusula'da \"Geri bildirim ver\" ile deneme yazdı, e-posta bekledi, gelmedi. Görüş veritabanındaydı; ama ne Pusula ne de 14 projenin kullandığı ortak servis yeni görüşte haber veriyordu. Gerçek bir ziyaretçi yazsaydı panel açılmadıkça görülmeyecekti.",
+        "kok": "Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. \"Kaydedildi\" testi vardı, \"haber gitti\" testi yoktu.",
+        "yakalama": "Kullanıcı kendi denedi.",
+        "duzeltme": "Ortak servis her yeni görüşte haber verir (proje, puan, ekran; metin ve e-posta yok; günde en çok 20). Pusula iç ağdan `/ic/geri-bildirim-haberi` ile aynı kanala bağlandı. Kanal boşsa `kurulum-olcum.sh` nöbetçinin telefon konusunu yazar, her kurulumda deneme haberi gönderir, gitmezse uyarır.",
+        "kural": "Ziyaretçinin bize yazdığı her yol (görüş, bildirim, başvuru) için \"kaydedildi\" yetmez, \"haber gitti\" de test edilir. Yeni haber türü eklenirken aynı servisteki öteki olaylar da gözden geçirilir.",
+        "koruma": "`sunucu/olcum/test/geri-bildirim-haberi.test.js` (site kontrolü): `projeler.json`'daki her proje için haber çıktığını ve metnin sızmadığını dener, yeni proje kendiliğinden girer. `sunucu/test/kurulum-olcum.test.sh`: .env adımları ve uyarı. Pusula `tests/server/analytics.test.js`.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "geri bildirim",
+        "haber",
+        "ntfy",
+        "e-posta gelmedi",
+        "sessiz kayıt",
+        "olcum",
+        "Pusula"
+      ],
+      "ipuclari": [
+        "Ortak ölçüm servisi `sunucu/olcum` ve Pusula `server/analytics.js` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Kullanıcı Pusula'da \"Geri bildirim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Geri bildirim kaydedildi ama kimseye haber gitmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-260k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. \"Kaydedildi\" testi vardı, \"haber gitti\" testi yoktu. Ne yaparsın?",
+      "cevap": "Ziyaretçinin bize yazdığı her yol (görüş, bildirim, başvuru) için \"kaydedildi\" yetmez, \"haber gitti\" de test edilir. Yeni haber türü eklenirken aynı servisteki öteki olaylar da gözden geçirilir. Koruma: `sunucu/olcum/test/geri-bildirim-haberi.test.js` (site kontrolü): `projeler.json`'daki her proje için haber çıktığını ve metnin sızmadığını dener, yeni proje kendiliğinden girer. `sunucu/test/kurulum-olcum.test.sh`: .env adımları ve uyarı. Pusula `tests/server/analytics.test.js`.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "geri bildirim",
+        "haber",
+        "ntfy",
+        "e-posta gelmedi",
+        "sessiz kayıt",
+        "olcum",
+        "Pusula"
+      ],
+      "ipuclari": [
+        "Ortak ölçüm servisi `sunucu/olcum` ve Pusula `server/analytics.js` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Kullanıcı Pusula'da \"Geri bildirim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Geri bildirim kaydedildi ama kimseye haber gitmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-261",
+      "tur": "yaz",
+      "soru": "Misafirin \"bana dönebilirsiniz\" kutusu teknik adresi kaydediyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Girişsiz demoda kutuyu işaretleyen kişinin kaydına `misafir-…@misafir.example.test` yazıldı. Ziyaretçi cevap bekler, ona ulaşmanın yolu yoktu. Kök neden: Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi. Düzeltme: Misafir kutuyu işaretleyince e-posta alanı açılır; sunucu teknik adresi iletişim adresi saymaz, geçerli adres yoksa açık ileti döner. Eski kayıtlardaki teknik adres gösterilmez. Kural: Yeni bir oturum türü (misafir, servis hesabı) eklenince oturum e-postasını okuyan her yer listelenir: gösterim, iletişim, bildirim, yetki. Koruma: Pusula `tests/server/analytics.test.js` → \"misafir geri bildirimi: teknik adres kaydedilmez\" ve `tests/e2e/misafir.mjs` (CI).",
+      "ozet": {
+        "konu": "Misafirin \"bana dönebilirsiniz\" kutusu teknik adresi kaydediyordu",
+        "arka": "**Nerede:** Pusula · `FeedbackButton.jsx`, `server/analytics.js` (15 Aralık 2026)\n\n**Ne oldu:** Girişsiz demoda kutuyu işaretleyen kişinin kaydına `misafir-…@misafir.example.test` yazıldı. Ziyaretçi cevap bekler, ona ulaşmanın yolu yoktu.\n\n**Kök neden:** Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi.\n\n**Nasıl yakalandı:** Kullanıcının deneme kaydına bakarken.\n\n**Düzeltme:** Misafir kutuyu işaretleyince e-posta alanı açılır; sunucu teknik adresi iletişim adresi saymaz, geçerli adres yoksa açık ileti döner. Eski kayıtlardaki teknik adres gösterilmez.\n\n**Kural:** Yeni bir oturum türü (misafir, servis hesabı) eklenince oturum e-postasını okuyan her yer listelenir: gösterim, iletişim, bildirim, yetki.\n\n**Koruma:** Pusula `tests/server/analytics.test.js` → \"misafir geri bildirimi: teknik adres kaydedilmez\" ve `tests/e2e/misafir.mjs` (CI).",
+        "nerede": "Pusula · `FeedbackButton.jsx`, `server/analytics.js` (15 Aralık 2026)",
+        "ne": "Girişsiz demoda kutuyu işaretleyen kişinin kaydına `misafir-…@misafir.example.test` yazıldı. Ziyaretçi cevap bekler, ona ulaşmanın yolu yoktu. Kök neden: Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi. Kural: Yeni bir oturum türü (misafir, servis hesabı) eklenince oturum e-postasını okuyan her yer listelenir: gösterim, iletişim, bildirim, yetki.",
+        "olay": "Girişsiz demoda kutuyu işaretleyen kişinin kaydına `misafir-…@misafir.example.test` yazıldı. Ziyaretçi cevap bekler, ona ulaşmanın yolu yoktu.",
+        "kok": "Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi.",
+        "yakalama": "Kullanıcının deneme kaydına bakarken.",
+        "duzeltme": "Misafir kutuyu işaretleyince e-posta alanı açılır; sunucu teknik adresi iletişim adresi saymaz, geçerli adres yoksa açık ileti döner. Eski kayıtlardaki teknik adres gösterilmez.",
+        "kural": "Yeni bir oturum türü (misafir, servis hesabı) eklenince oturum e-postasını okuyan her yer listelenir: gösterim, iletişim, bildirim, yetki.",
+        "koruma": "Pusula `tests/server/analytics.test.js` → \"misafir geri bildirimi: teknik adres kaydedilmez\" ve `tests/e2e/misafir.mjs` (CI).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "misafir",
+        "girişsiz demo",
+        "teknik adres",
+        "iletişim",
+        "geri bildirim",
+        "example.test",
+        "Pusula"
+      ],
+      "ipuclari": [
+        "Pusula · `FeedbackButton.jsx`, `server/analytics.js` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Girişsiz demoda kutuyu işaretleyen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Misafirin \"bana dönebilirsiniz\" kutusu teknik adresi kaydediyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-261k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi. Ne yaparsın?",
+      "cevap": "Yeni bir oturum türü (misafir, servis hesabı) eklenince oturum e-postasını okuyan her yer listelenir: gösterim, iletişim, bildirim, yetki. Koruma: Pusula `tests/server/analytics.test.js` → \"misafir geri bildirimi: teknik adres kaydedilmez\" ve `tests/e2e/misafir.mjs` (CI).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "misafir",
+        "girişsiz demo",
+        "teknik adres",
+        "iletişim",
+        "geri bildirim",
+        "example.test",
+        "Pusula"
+      ],
+      "ipuclari": [
+        "Pusula · `FeedbackButton.jsx`, `server/analytics.js` (15 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Girişsiz demoda kutuyu işaretleyen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Misafirin \"bana dönebilirsiniz\" kutusu teknik adresi kaydediyordu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-262",
+      "tur": "yaz",
       "soru": "Nabız kurum kiti kurumu demo kipinde açıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise \"örnek/demo veri kapalı\" diyordu. Demo kipinde kurum alanı (\"ana\") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu. Kök neden: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu. Düzeltme: KURUM'a `MOD=kurum`, Nabız'a `GIRIS=kisi` (eksikse eklenir); duman testi `MOD=kurum` ile koşuyor; `DEMO_ANAHTARI` her projenin demo anahtarını tutuyor; compose'ta yalnız kap ayarları (`KAP_AYARI`: NODE_OPTIONS) kalıyor. Nabız kiti yeniden üretildi ve kit ayarlarıyla yerelde `mod: kurum` açıldığı görüldü. Kural: Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez. Koruma: `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",
       "ozet": {
@@ -21500,7 +21646,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-260k",
+      "id": "kq-hata-defteri-262k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi… Ne yaparsın?",
       "cevap": "Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez. Koruma: `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.",

@@ -43,14 +43,30 @@ if ! grep -q '^PUSULA_ISTATISTIK_ANAHTARI=.\+' .env; then
 fi
 ANAHTAR=$(grep '^PUSULA_ISTATISTIK_ANAHTARI=' .env | cut -d= -f2)
 PUSULA_ENV=~/pusula-is-takip/.env
-if [[ -f $PUSULA_ENV ]] && ! grep -qx "ISTATISTIK_OKUMA_ANAHTARI=$ANAHTAR" $PUSULA_ENV; then
-  sed -i '/^ISTATISTIK_OKUMA_ANAHTARI=/d' $PUSULA_ENV && echo "ISTATISTIK_OKUMA_ANAHTARI=$ANAHTAR" >> $PUSULA_ENV
+# Pusula kendi geri bildirimini tutar; yeni görüş gelince haberi bu servis verir (iç ağ, aynı anahtar).
+HABER_SATIRI=GERI_BILDIRIM_HABER_URL=http://olcum:8080/ic/geri-bildirim-haberi
+if [[ -f $PUSULA_ENV ]] && ! { grep -qx "ISTATISTIK_OKUMA_ANAHTARI=$ANAHTAR" $PUSULA_ENV && grep -qx "$HABER_SATIRI" $PUSULA_ENV; }; then
+  sed -i -e '/^ISTATISTIK_OKUMA_ANAHTARI=/d' -e '/^GERI_BILDIRIM_HABER_URL=/d' $PUSULA_ENV
+  [[ -z $(tail -c1 $PUSULA_ENV) ]] || echo >> $PUSULA_ENV   # son satır satır sonuyla bitmiyorsa yapışmasın
+  printf '%s\n' "ISTATISTIK_OKUMA_ANAHTARI=$ANAHTAR" "$HABER_SATIRI" >> $PUSULA_ENV
   (cd ~/pusula-is-takip/deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build)
-  echo "Pusula'ya okuma anahtarı yazıldı ve Pusula yeniden başlatıldı."
+  echo "Pusula'ya okuma anahtarı ve geri bildirim haber adresi yazıldı, Pusula yeniden başlatıldı."
 elif [[ ! -f $PUSULA_ENV ]]; then
   echo "Not: Pusula kurulu değil; panelde 'ulaşılamadı' görünür. Pusula'yı kurduktan sonra bu betiği yeniden çalıştır."
 fi
 unset ANAHTAR
+
+# Haber kanalı boşsa nöbetçinin telefon konusu kullanılır (kullanıcı zaten abone): görüş gelince sessiz kalmasın.
+if ! grep -q '^KURULUM_HABER_URL=.\+' .env; then
+  NOBETCI=$(sudo grep -s '^NOBETCI_URL=https://' /etc/ysf-nobetci.env | cut -d= -f2- || true)
+  if [[ -n $NOBETCI ]]; then
+    sed -i '/^KURULUM_HABER_URL=/d' .env
+    [[ -z $(tail -c1 .env) ]] || echo >> .env
+    echo "KURULUM_HABER_URL=$NOBETCI" >> .env
+    echo "Haber kanalı: nöbetçinin telefon konusu kullanılacak."
+  fi
+  unset NOBETCI
+fi
 
 echo "== 3/4 Ölçüm servisi derleniyor ve başlatılıyor =="
 sudo docker compose up -d --build
@@ -63,6 +79,9 @@ for i in {1..30}; do
   sleep 2
 done
 sudo docker logs --tail 5 olcum
+echo
+echo "== Haber kanalı denemesi (telefona/e-postaya 'Deneme' gelmeli) =="
+sudo docker exec olcum node src/haber-dene.js || echo "UYARI: geri bildirim gelince HABER GELMEZ. Kayıtlar yine yönetim sayfasında. Çözüm: bash ~/ysfdurak.com/sunucu/kurulum-nobetci.sh, sonra bu betiği yeniden çalıştır."
 echo
 echo "TAMAM. Yönetim sayfası: https://olcum.ysfdurak.com/yonetim"
 if [[ $YENI == 1 ]]; then

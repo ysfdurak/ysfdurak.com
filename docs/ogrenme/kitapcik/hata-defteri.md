@@ -2592,6 +2592,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü, `altyapi`): Escape sonrası odağın düğmeye döndüğünü koşulla bekler; düzeltmeden önce yerelde 5'te 4 kırmızı, sonra 8'de 8 yeşil. Kopyalar `tara.py` `kopya-sapma` kuralıyla şablona bağlı: eski kopyası kalan depo haftalık taramada bulgu verir.
 **Anahtar:** gölge DOM, shadowRoot, activeElement, odak, Escape, erişilebilirlik, aralıklı test, geri bildirim şablonu
 
+### Geri bildirim kaydedildi ama kimseye haber gitmedi
+**Nerede:** Ortak ölçüm servisi `sunucu/olcum` ve Pusula `server/analytics.js` (15 Aralık 2026)
+**Ne oldu:** Kullanıcı Pusula'da "Geri bildirim ver" ile deneme yazdı, e-posta bekledi, gelmedi. Görüş veritabanındaydı; ama ne Pusula ne de 14 projenin kullandığı ortak servis yeni görüşte haber veriyordu. Gerçek bir ziyaretçi yazsaydı panel açılmadıkça görülmeyecekti.
+**Kök neden:** Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. "Kaydedildi" testi vardı, "haber gitti" testi yoktu.
+**Nasıl yakalandı:** Kullanıcı kendi denedi.
+**Düzeltme:** Ortak servis her yeni görüşte haber verir (proje, puan, ekran; metin ve e-posta yok; günde en çok 20). Pusula iç ağdan `/ic/geri-bildirim-haberi` ile aynı kanala bağlandı. Kanal boşsa `kurulum-olcum.sh` nöbetçinin telefon konusunu yazar, her kurulumda deneme haberi gönderir, gitmezse uyarır.
+**Kural:** Ziyaretçinin bize yazdığı her yol (görüş, bildirim, başvuru) için "kaydedildi" yetmez, "haber gitti" de test edilir. Yeni haber türü eklenirken aynı servisteki öteki olaylar da gözden geçirilir.
+**Koruma:** `sunucu/olcum/test/geri-bildirim-haberi.test.js` (site kontrolü): `projeler.json`'daki her proje için haber çıktığını ve metnin sızmadığını dener, yeni proje kendiliğinden girer. `sunucu/test/kurulum-olcum.test.sh`: .env adımları ve uyarı. Pusula `tests/server/analytics.test.js`.
+**Anahtar:** geri bildirim, haber, ntfy, e-posta gelmedi, sessiz kayıt, olcum, Pusula
+
+### Misafirin "bana dönebilirsiniz" kutusu teknik adresi kaydediyordu
+**Nerede:** Pusula · `FeedbackButton.jsx`, `server/analytics.js` (15 Aralık 2026)
+**Ne oldu:** Girişsiz demoda kutuyu işaretleyen kişinin kaydına `misafir-…@misafir.example.test` yazıldı. Ziyaretçi cevap bekler, ona ulaşmanın yolu yoktu.
+**Kök neden:** Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi.
+**Nasıl yakalandı:** Kullanıcının deneme kaydına bakarken.
+**Düzeltme:** Misafir kutuyu işaretleyince e-posta alanı açılır; sunucu teknik adresi iletişim adresi saymaz, geçerli adres yoksa açık ileti döner. Eski kayıtlardaki teknik adres gösterilmez.
+**Kural:** Yeni bir oturum türü (misafir, servis hesabı) eklenince oturum e-postasını okuyan her yer listelenir: gösterim, iletişim, bildirim, yetki.
+**Koruma:** Pusula `tests/server/analytics.test.js` → "misafir geri bildirimi: teknik adres kaydedilmez" ve `tests/e2e/misafir.mjs` (CI).
+**Anahtar:** misafir, girişsiz demo, teknik adres, iletişim, geri bildirim, example.test, Pusula
+
 ### Nabız kurum kiti kurumu demo kipinde açıyordu
 **Nerede:** `araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)
 **Ne oldu:** Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise "örnek/demo veri kapalı" diyordu. Demo kipinde kurum alanı ("ana") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.

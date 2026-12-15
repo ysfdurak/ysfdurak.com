@@ -1,5 +1,6 @@
-// Yeni kurum kurulumu gelince "haber ver" kanalları. Her kanal isteğe bağlı ve birbirinden bağımsız;
-// biri hata verirse diğeri yine gönderilir. Haberde yalnız kurum adı, proje ve sürüm bulunur.
+// "Haber ver" kanalları: yeni kurum kurulumu, yeni tarayıcı hatası ve yeni geri bildirim. Her kanal isteğe bağlı ve
+// birbirinden bağımsız; biri hata verirse diğeri yine gönderilir. ntfy dış servistir: habere geri bildirimin metni ve
+// e-posta adresi yazılmaz (yalnız proje, puan, ekran); tamamı yönetim sayfasında okunur.
 //
 //  ntfy (anlık telefon bildirimi): KURULUM_HABER_URL=https://ntfy.sh/<konu>
 //  E-posta (Cloudflare Email Service, REST API; Worker gerekmez):
@@ -30,7 +31,7 @@ export function haberci(ortam, { getir = fetch, gunluk = console } = {}) {
           from: kimden,
           to: kime,
           subject: metin.slice(0, 150),
-          text: `${metin}\n\nAyrıntı: https://olcum.ysfdurak.com/yonetim (Kurum kurulumları)\n`,
+          text: `${metin}\n\nAyrıntı: https://olcum.ysfdurak.com/yonetim\n`,
         }),
         signal: AbortSignal.timeout(8000),
       });
