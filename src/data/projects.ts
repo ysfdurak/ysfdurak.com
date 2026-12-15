@@ -1991,7 +1991,7 @@ export const PROJECTS: Project[] = [
       problem:
         'Veri alanına geçmek isteyenler araçları dağınık, çoğu İngilizce kaynaklardan öğreniyor; kurulum ve hesap engeline takılıyor, yazdıkları kodun doğru olup olmadığını göremiyor. Dört aracı aynı iş senaryosu üzerinde birbirine bağlayan bir çalışma alanı da yok.',
       solution: [
-        'Kesit SQL: 296 ders ve 2.006 alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları',
+        'Kesit SQL: 296 ders ve 2.009 alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları',
         'Kesit Power BI: 160 ders ve 1.450 alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan 24 örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı',
         'Kesit Python: 158 ders ve 3.275 alıştırma; tarayıcıda gerçek Python (Pyodide), otomasyondan makine öğrenmesine ve LLM uygulamalarına, 250 Arena problemi',
         'Kesit İstatistik: 30 modülde 120 ders; her derste Kesit verisiyle 3 uygulamalı görev (360), ders başına Python defteri ve modül başına Excel kitabı; sonucu iş kararına çevirme, her açılışta yeni sayı üreten alıştırma atölyesi',
@@ -2006,7 +2006,7 @@ export const PROJECTS: Project[] = [
       problem:
         'People moving into data roles learn the tools from scattered, mostly English sources, get stuck on setup and sign-ups, and cannot tell whether their code is right. There is also no workspace that ties these tools together on the same business scenario.',
       solution: [
-        'Kesit SQL: 296 lessons and 2,006 exercises; an in-browser database, 7 dataset packs to install in your own database, six SQL dialects (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena and detective cases',
+        'Kesit SQL: 296 lessons and 2,009 exercises; an in-browser database, 7 dataset packs to install in your own database, six SQL dialects (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena and detective cases',
         'Kesit Power BI: 160 lessons and 1,450 exercises (including building visuals and models); a DAX-emulating engine with 260 functions, 24 sample reports explained step by step, a Desktop practice pack, PL-300 and DP-600 prep',
         'Kesit Python: 158 lessons and 3,275 exercises; real Python in the browser (Pyodide), from automation to machine learning and LLM apps, 250 Arena problems',
         'Kesit Statistics: 120 lessons in 30 modules; 3 hands-on tasks on Kesit data in every lesson (360), a Python notebook per lesson and an Excel workbook per module; turning results into business decisions, a practice workshop that generates new numbers each time',

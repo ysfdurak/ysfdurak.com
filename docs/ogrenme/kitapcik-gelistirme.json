@@ -1430,10 +1430,10 @@
       "id": "kg-github-23",
       "tur": "yaz",
       "soru": "Pages (GitHub Pages): ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir. Senin projelerinde: Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.",
+      "cevap": "Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir. Senin projelerinde: Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) 15 Aralık 2026'ya kadar Pages'te yayınlandı; Kesit Excel için main dalı, kök klasör (/) seçilmişti. Şimdi Cloudflare Workers'ta: `kesit.ysfdurak.com`. Pages açık duruyor, çünkü eski `ysfdurak.github.io` adresini açanları yeni adrese oradaki `tasima.js` götürüyor.",
       "ozet": {
         "konu": "Pages (GitHub Pages)",
-        "arka": "**Nerede:** Settings → Pages\n\n**Ne işe yarar:** Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir.\n\n**Senin projelerinde:** Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.",
+        "arka": "**Nerede:** Settings → Pages\n\n**Ne işe yarar:** Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir.\n\n**Senin projelerinde:** Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) 15 Aralık 2026'ya kadar Pages'te yayınlandı; Kesit Excel için main dalı, kök klasör (/) seçilmişti. Şimdi Cloudflare Workers'ta: `kesit.ysfdurak.com`. Pages açık duruyor, çünkü eski `ysfdurak.github.io` adresini açanları yeni adrese oradaki `tasima.js` götürüyor.",
         "nerede": "Settings → Pages",
         "ne": "Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir.",
         "olay": "",
@@ -1445,7 +1445,7 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "",
-        "proje": "Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.",
+        "proje": "Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) 15 Aralık 2026'ya kadar Pages'te yayınlandı; Kesit Excel için main dalı, kök klasör (/) seçilmişti. Şimdi Cloudflare Workers'ta: `kesit.ysfdurak.com`. Pages açık duruyor, çünkü eski `ysfdurak.github.io` adresini açanları yeni adrese oradaki `tasima.js` götürüyor.",
         "dikkat": "",
         "ekran": [
           {

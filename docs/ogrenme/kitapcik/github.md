@@ -225,7 +225,7 @@ Network: dalların ağ görünümü
 **Nerede:** Settings → Pages
 **Ekran:** ortak/github-pages.webp | ysfdurak.github.io deposunda Pages: site yayında, kaynak "Deploy from a branch", dal main ve kök klasör; altta özel alan adı ve Enforce HTTPS
 **Ne işe yarar:** Depodaki statik dosyaları `kullanici.github.io/depo/` adresinde yayınlar. Kaynak olarak dal ve klasör seçilir.
-**Senin projelerinde:** Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) Pages'te; Kesit Excel için main dalı, kök klasör (/) seçildi: `ysfdurak.github.io/kesit-excel/`. Merkez sayfa `ysfdurak.github.io` deposu.
+**Senin projelerinde:** Kesit uygulamaları (SQL, Power BI, Python, İstatistik, Excel) 15 Aralık 2026'ya kadar Pages'te yayınlandı; Kesit Excel için main dalı, kök klasör (/) seçilmişti. Şimdi Cloudflare Workers'ta: `kesit.ysfdurak.com`. Pages açık duruyor, çünkü eski `ysfdurak.github.io` adresini açanları yeni adrese oradaki `tasima.js` götürüyor.
 **Anahtar:** github.io, dal, kök klasör, statik
 
 ### Webhooks, Environments, Deploy keys, Collaborators
