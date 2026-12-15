@@ -1014,7 +1014,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Yayından önce `wrangler dev` ile yollar denenirken 307 görüldü; sonra gerçek Chrome'da çevrimdışı açılış denendi.
 **Düzeltme:** Kabuk yalnız `./` adıyla önbelleğe alınıyor. Kıvılcım'ın `sw-surum.mjs` betiği `./` için `index.html` içeriğini özetliyor.
 **Kural:** Service worker sayfa kabuğunu `./` adıyla tutar. Barındırma değişince yollar yeni ortamın yerel sürümünde, çevrimdışı açılış gerçek tarayıcıda denenir.
-**Koruma:** Kıvılcım `tools/sw-surum.mjs --check` (CI) kabuğun özetini denetler. Kesit'te otomatik değil: depolarda tarayıcılı çevrimdışı test yok; altı uygulama bu taşımada elle çalıştırılan testle denendi.
+**Koruma:** `kivilcim-zihin-oyunlari/tools/sw-surum.mjs --check` (CI) kabuğun özetini denetler. Kesit'te otomatik değil: depolarda tarayıcılı çevrimdışı test yok; altı uygulama bu taşımada elle çalıştırılan testle denendi.
 **Anahtar:** service worker, index.html, 307, yönlendirme, çevrimdışı, Cloudflare, wrangler dev, taşıma, Kıvılcım, Kesit
 
 ### Toplu adres değişimi Pusula'nın demo bağlantısını da Kesit adresine çevirdi
