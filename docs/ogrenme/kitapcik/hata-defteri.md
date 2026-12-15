@@ -546,6 +546,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/test_web_bridge.py` → `test_demo_listede_olmayan_kisiler_ayri_kalir` (ShiftFlow; düzeltme olmadan düşüyor). Tarama örüntüsü: `patterns.md` B6.
 **Anahtar:** ShiftFlow, eşleşmeyen kayıt, sabit yer tutucu, grup anahtarı, kimlik kaybı
 
+### Tarayıcı demosu masaüstünden geri kaldı, iki arayüzün Excel çıktısı ayrıştı
+**Nerede:** ShiftFlow · `web/app.js`, `shiftflow/engine/session.py` (15 Aralık 2026)
+**Ne oldu:** Motorun 28 adımından 14'ünün demoda formu yoktu (Birleştir, Dönem filtresi, Kural tablosu…); masaüstünde kurulan çok koşullu filtre demoda düzenlenemiyordu. Tarama düzeltmeleri yalnız demoya girdiği için "Rapor bilgisi" sayfası, bütün adım uyarıları ve İngilizce Excel etiketleri yalnız demoda vardı; aynı akış iki arayüzde farklı kitap üretiyordu.
+**Kök neden:** Ortak motorun üstündeki iki arayüz ayrı ayrı geliştirildi; bir yüze eklenen özelliğin öteki yüzde karşılığını arayan bir denetim yoktu. Demoya özgü kod (`sfweb.py`) masaüstünün kullanmadığı yardımcılar biriktirdi.
+**Nasıl yakalandı:** Kullanıcının "masaüstünü çalıştıralım" adımında kod karşılaştırması (motor `REGISTRY` ↔ demo `OPS`), 15 Aralık 2026.
+**Düzeltme:** Demoya 15 adım ve çok koşullu filtre; Excel etiketleri ortak modülde (`engine/excel_en.py`); masaüstü çıktısı demoyla aynı sayfaları yazar (ShiftFlow #39, 3.14.0). Kullanıcı kararı: iki arayüz her zaman eşit.
+**Kural:** Aynı motoru iki yüzle sunan projede bir yüze eklenen işlev aynı işte öteki yüze de eklenir ya da bilinçli fark olarak belgeye yazılır. Eşitlik, listeler karşılaştırılarak test edilir; ortak çıktı (Excel, rapor) iki yoldan üretilip karşılaştırılır.
+**Koruma:** `tests/test_esitleme.py` → `test_motorun_her_adimi_demoda_var`, `test_masaustu_ve_demo_ayni_ek_sayfalar` (ShiftFlow; motora formsuz adım eklenirse ya da iki kitap ayrışırsa düşüyor), `tests/test_web_esitleme.py` (formlar gerçek tıklamayla, İngilizcede Türkçe kalmaz).
+**Anahtar:** ShiftFlow, masaüstü, tarayıcı demosu, Pyodide, özellik eşitliği, iki arayüz, ayrışma, Excel çıktısı
+
 ### Excel toplam satırı Adet/Saat oranını topladı
 **Nerede:** ShiftFlow · `shiftflow/engine/excel_out.py` (15 Aralık 2026)
 **Ne oldu:** "Toplam" satırı Adet/Saat ve Kg/Adet sütunlarına `SUBTOTAL(109,…)` yazdı (≈21.597,7); aynı satırda "Hata %" boştu.
