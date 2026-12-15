@@ -242,10 +242,10 @@ AJAN_PID=
 hsen=$(q 'print(d[sys.argv[1]].get("ajan_senaryo") or d[sys.argv[1]].get("senaryo",""))' "$HEDEF")
 if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
   eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$HEDEF")"
-  ( sleep "$YAYILMA"
-    echo "Ajan başladı: $(date +%T) ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
+  # Ajan hemen açılır ama yalnız hazırlık yapar (senaryonun hazirla()'sı: demo alanını yük doldurmadan ayırır), sonra YAYILMA bekler
+  ( echo "Ajan hazırlığı: $(date +%T), deneme $YAYILMA sn sonra ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
     PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
-      --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --sure $(( YAYILMA * 2 )) > "$SONUC/ajan.txt" 2>&1
+      --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --bekle "$YAYILMA" --sure $(( YAYILMA * 2 )) > "$SONUC/ajan.txt" 2>&1
     echo $? > "$SONUC/ajan-kod.txt" ) &
   AJAN_PID=$!
 fi

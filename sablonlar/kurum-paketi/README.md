@@ -258,6 +258,7 @@ ekranları gezer ve her ekranda aynı denemeleri yapar. İlk örneği Pusula'da 
 - **Ne zaman:** iş akışı her gece hedef işinde, kullanıcılar gelip yük tepeye çıkınca (`YAYILMA` sn sonra) ajanı da başlatır (`AJAN=1`;
   elle çalıştırmada `ajan` kutusu). Sonuç: özetin sonunda "Kullanıcı gibi deneyen ajan" bölümü, `sonuc/ajan/rapor.json`,
   ekran görüntüleri `sonuc/ajan/kanit/`. Kritik/yüksek bulguda iş başarısız olmaz, `::warning` düşer; sabah kontrolü okur.
+- **Hazırlık (isteğe bağlı):** senaryoda `hazirla(adres)` varsa yük başlamadan bir kez çağrılır (ör. demo alanı ayırmak), sonra `--bekle` sn beklenir.
 - **Yerelde:** `python sablonlar/kurum-paketi/yuk/ajan.py --adres http://127.0.0.1:8080/ --senaryo ../zimmet/tests/yuk/senaryo.py --cikti tmp/ajan [--anahtar $YUK_TESTI_ANAHTARI]`
 - **Yanlış alarm kuralları:** sabit süre değil koşul beklenir (senaryonun kendi beklemeleri, 30 sn üst sınır); aynı kök neden
   tek bulgu; tamamlanamayan adım bulgu değil bilgidir (yük altında zaman aşımı olabilir). Yalnız bir gece görülen bulgu sabah
