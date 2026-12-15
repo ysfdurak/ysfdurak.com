@@ -62,8 +62,8 @@
       "repo": "ysfdurak/destek-merkezi",
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Kendi sunucumda yayında",
-        "en": "Live on my own server"
+        "tr": "Yeni: onay ekranında süre ve çakışma uyarıları, kendi bölümünün devam durumu (kodlar gizli)",
+        "en": "New: hours and overlap warnings on approval, attendance for your own department (codes hidden)"
       },
       "ozel_not": "Proje hâkimiyet rehberi konuşulacak."
     },
@@ -106,8 +106,8 @@
       "repo": "ysfdurak/pusula-is-takip",
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Girişsiz demoyla yayında; kalıcı kullanım için Google ile giriş, Claude bağlantısı",
-        "en": "Live with a no-sign-in demo; Google sign-in for lasting use, Claude connection"
+        "tr": "Yeni: girişsiz demoda örnek depo ekibi, projelere aşama (fikir, beklemede), Excel'de arşiv sayfası. Google ile giriş ve Claude bağlantısı sürüyor",
+        "en": "New: a sample warehouse team in the no-sign-in demo, project stages (idea, on hold), an archive sheet in Excel. Google sign-in and the Claude connection remain"
       },
       "ozel_not": "Demo alanı, kullanım analitiği ve uygulama içi geri bildirim isteniyor."
     },
@@ -301,8 +301,8 @@
       "repo": "ysfdurak/ShiftFlow",
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Windows sürümü (3.12.0) indirilebilir; tarayıcı demosu yayında, Python tarayıcıda çalışıyor ve veri cihazdan çıkmıyor",
-        "en": "Windows release (3.12.0) available; the browser demo is live, running Python in the browser so data never leaves the device"
+        "tr": "Tarayıcı demosunda yeni: vardiya günü filtresi, TOPLAM satırını tek tıkla çıkarma, kaldığın yerden devam. Windows sürümü 3.12.0 indirilebilir; veri cihazdan çıkmıyor",
+        "en": "New in the browser demo: shift-day filter, one-click removal of the TOTAL row, resume where you left off. Windows release 3.12.0 is available; data never leaves the device"
       }
     },
     {
