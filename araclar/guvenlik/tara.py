@@ -55,6 +55,14 @@ def oku(p):
         return ''
 
 
+def yorum_satirsiz(t, f=''):
+    """Bütünü yorum olan satırları atar (satır sonundaki yorum kalır: emin olunmayan satır denetimde kalsın). Ölçüm adresi
+    kuralları bunu kullanır: ağ isteği göndermeyen geri-bildirim.js, adresi yalnız başlık yorumunda andığı için dokuz projede
+    YÜKSEK alarm veriyordu (15 Aralık 2026)."""
+    isaret = ('#',) if f.endswith('.py') else ('//', '*', '/*', '<!--')
+    return '\n'.join(s for s in t.splitlines() if not (s.strip().startswith(isaret) and not re.search(r'(\*/|-->)\s*\S', s)))
+
+
 def jsonc_coz(t):
     """wrangler.jsonc: dize içindeki "//" korunarak yorumlar ve sondaki virgüller atılır; çözülemezse None."""
     o, i, n, dizede = [], 0, len(t), False
@@ -239,7 +247,7 @@ def tara(d, audit=False):
             if f.endswith('.py') and not re.search(r'(^|/)(tests?|testler)/|(^|/)test_[^/]*$|_test\.py$', f) and \
                     re.search(r'datetime\.(now|today)\(\s*\)|date\.today\(\s*\)', s):
                 b('düşük', 'saat-dilimi', 'Sunucuda saat dilimi belirtilmeden şimdiki zaman: konteyner UTC ise gün sınırı 3 saat kayar', f)
-    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in s and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
+    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in yorum_satirsiz(s, f) and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
@@ -597,7 +605,7 @@ def tara(d, audit=False):
     ad = anahtar.get(depo.lower())
     uygulama = [f for f in F if f.endswith(('.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.json', '.jsonc', '.py'))
                 and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/', 'docs/')) and not f.endswith(IKILI)]
-    olcum_dosya = [f for f in uygulama if 'olcum.ysfdurak.com' in oku(os.path.join(d, f))]
+    olcum_dosya = [f for f in uygulama if re.search(r'\bolcum\.ysfdurak\.com\b', yorum_satirsiz(oku(os.path.join(d, f)), f))]
     if ad is None:
         b('orta', 'olcum-karar', 'Ölçüm kararı yok: sunucu/olcum/kapsam.json içinde "olculen" (proje kimliğiyle) ya da gerekçeyle "soz"/"diger" altına ekle', 'sunucu/olcum/kapsam.json')
     elif ad in kap[0]:
