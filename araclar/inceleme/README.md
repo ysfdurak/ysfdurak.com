@@ -30,7 +30,7 @@ Kıyas ve Sentetik Veri Atölyesi'nde beceri (örüntü + betik) ile iyi yazılm
 | Gün | Projeler |
 |---|---|
 | 14 Ara | kiyas, sentetik-veri-atolyesi (tarandı; ciddi hataların düzeltmesi) |
-| 15 Ara | pusula-is-takip, destek-merkezi, ShiftFlow (tarandı; ciddi düzeltmeler yama olarak, depo izni yoktu) |
+| 15 Ara | pusula-is-takip, destek-merkezi, ShiftFlow (tarandı; düzeltmeler birleşti; aday ve karar listeleri `sonuclar/2026-12-15/`) |
 | 16 Ara | butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (site) |
 | 17 Ara | emanet, warehouse-decision-lab, nabiz (+nabiz-analiz API'si) |
 | 18 Ara | ariza-defteri, zimmet, kalkan |
