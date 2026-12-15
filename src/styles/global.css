@@ -696,6 +696,18 @@ dialog.ara-pencere[open] { display: flex; }
   .guide .ka-omurga::before { display: none; }
   .guide .ka-bas { flex: 1 1 auto; }
 }
+/* Rehber hesaplayıcıları (public/js/hesaplayicilar.js) */
+.guide .ka-genis, .guide .ka-bolum { grid-column: 1 / -1; }
+.guide .ka-bolum { margin: 0.6rem 0 0; font-weight: 800; color: var(--accent); }
+.guide .ka-isaret { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.4; padding: 0.3rem 0; min-height: 24px; }
+.guide .ka-isaret input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.1rem 0 0; accent-color: var(--accent); }
+.guide .ka-dokum { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 1rem; font-size: 0.92rem; }
+.guide .ka-dokum:empty { display: none; }
+.guide .ka-dokum dt { font-weight: 700; }
+.guide .ka-dokum dd { margin: 0; }
+.guide .form-indir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.guide .reba-tablo td, .guide .reba-tablo th { text-align: center; padding: 0.35rem 0.45rem; white-space: nowrap; }
+.guide .reba-tablo td strong { display: inline-block; min-width: 1.6rem; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
 #ka-baski { display: none; }
 @media print {
   body.ka-yazdir > *:not(#ka-baski) { display: none !important; }

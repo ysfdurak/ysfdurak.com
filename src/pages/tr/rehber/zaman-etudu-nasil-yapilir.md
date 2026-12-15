@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Zaman etüdü nasıl yapılır? Standart süre hesaplama (örnekli)"
-description: "Zaman etüdü adım adım: işi adımlara bölme, gözlem sayısını t dağılımıyla belirleme, tempo ve toleransla normal ve standart süreyi hesaplama. Örnek hesaplı."
-updated: "2026-11-16"
+title: "Zaman etüdü nasıl yapılır? Standart süre hesaplayıcı ve örnek"
+description: "Zaman etüdü adım adım: gözlemleri yapıştır, ortalama, gözlem yeterliliği (t dağılımı), normal ve standart süre hesaplansın. Tempo, tolerans ve depo örneği."
+updated: "2026-12-15"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -19,7 +19,12 @@ tool:
   <figcaption>Kronometreyle kaçan an geri gelmez; videoyla ölçüm adım sınırlarını kare kare bulmayı sağlar.</figcaption>
 </figure>
 
-Aşağıda her adımı, bir depo işi üzerinden gerçek sayılarla anlatıyorum.
+## Standart süre hesaplayıcı
+
+<div class="ka" data-hesap="sure"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
+
+Aşağıda her adımı, bir depo işi üzerinden sayılarla anlatıyorum.
 
 ## Zaman etüdü ne işe yarar?
 
@@ -126,3 +131,7 @@ Kronometreyle yapılan etütte gözlemci aynı anda izler, ölçer ve not alır.
 - Sonucu, videoyla birlikte ekibe gösterebilirsiniz.
 
 Yukarıdaki hesapların hepsini (gözlem yeterliliği, tempo, tolerans, standart süre, Excel çıktısı) [Video İş Etüdü](https://zaman-etudu.ysfdurak.com/) ile tarayıcıda yapabilirsiniz. Uygulama ücretsiz, kurulum ve hesap gerektirmiyor; video bilgisayarınızdan çıkmıyor.
+
+## Kaynaklar
+
+- Kanawaty, G. (ed.) (1992). *Introduction to Work Study* (4. baskı). Uluslararası Çalışma Örgütü (ILO).

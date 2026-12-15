@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Isı stresi ve WBGT nasıl hesaplanır? İş yüküne göre referans değerler"
+title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve referans değerler"
 description: "WBGT ile ısı stresi değerlendirmesi: iç ve dış ortam formülleri, iş yüküne ve ısıya alışmaya göre referans değerler, yükleme rampası örneği ve önlemler."
-updated: "2026-11-16"
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/wbgt-heat-stress/"
 tool:
@@ -19,6 +19,11 @@ tool:
   <img src="/img/rehber/isi-stresi/yukleme-rampasi.webp" width="1200" height="800" alt="Güneş alan bir depo cephesinde yan yana yükleme rampası kapıları" loading="lazy" decoding="async" />
   <figcaption>Güneş alan rampa kapıları ve ısınan metal yüzeyler ışınım yoluyla ısı yükünü artırır.</figcaption>
 </figure>
+
+## WBGT hesaplayıcı
+
+<div class="ka" data-hesap="wbgt"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
 
 ## WBGT nasıl hesaplanır?
 

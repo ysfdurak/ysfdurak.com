@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "How to do a REBA assessment: step-by-step scoring with a worked example"
-description: "REBA (Rapid Entire Body Assessment) step by step: trunk, neck, legs, arm and wrist scores, load, coupling and activity, Tables A, B and C, risk levels and a before-and-after warehouse example."
-updated: "2026-12-06"
+title: "REBA assessment: free calculator, worksheet and step-by-step example"
+description: "REBA (Rapid Entire Body Assessment) calculator, free Excel and PDF worksheet, full Tables A, B and C, risk levels and a before-and-after warehouse example."
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 topic: "REBA scoring"
 group: "ergonomics"
@@ -15,7 +15,7 @@ tool:
   shot: "/img/durus/analiz-en.webp"
 ---
 
-**Short answer:** REBA (Rapid Entire Body Assessment) scores how risky a working posture is for the musculoskeletal system, looking at the whole body. The trunk, neck and legs are scored as Group A; the upper arm, forearm and wrist as Group B. Load, coupling and activity scores are added on top. The final score runs from 1 to 15, and **8 or more means high risk**: the posture should be investigated and changed soon.
+**Short answer:** REBA stands for Rapid Entire Body Assessment. It scores how risky a working posture is for the musculoskeletal system, looking at the whole body. The trunk, neck and legs are scored as Group A; the upper arm, forearm and wrist as Group B. Load, coupling and activity scores are added on top. The final score runs from 1 to 15, and **8 or more means high risk**: the posture should be investigated and changed soon.
 
 <figure class="rehber-gorsel rehber-foto">
   <img src="/img/rehber/reba/koli-yukleme.webp" width="1200" height="800" alt="Two workers loading cardboard boxes into a van" loading="lazy" decoding="async" />
@@ -23,6 +23,13 @@ tool:
 </figure>
 
 Below, every step is worked through with one example: a warehouse worker picking a carton from a low pallet.
+
+## REBA calculator
+
+<div class="ka" data-hesap="reba"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Free worksheet:</strong> a printable REBA assessment worksheet and an Excel version that calculates the score before and after a fix. <a class="btn kucuk" href="/dosya/reba-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-worksheet.pdf" download>PDF</a></p>
 
 ## When to use REBA
 
@@ -64,7 +71,14 @@ The worker picks a 12 kg carton from a pallet about 15 cm above the floor:
 
 **In the example:** trunk 45° → **3**, neck 25° → **2**, legs on both feet (1) plus knees at 40° (+1) → **2**.
 
-These three scores are looked up in REBA **Table A**. For this example Table A gives **5**.
+These three scores are looked up in **Table A**: the row is the trunk score, the column is the neck score and, below it, the legs score. Trunk 3, neck 2, legs 2 → **5**.
+
+<div class="table-wrap reba-tablo" role="region" aria-label="REBA Table A" tabindex="0">
+<table id="tablo-a">
+<thead><tr><th rowspan="2">Trunk ↓ · legs →</th><th colspan="4">Neck 1</th><th colspan="4">Neck 2</th><th colspan="4">Neck 3</th></tr><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>1</td><td>2</td><td>3</td><td>4</td><td>3</td><td>3</td><td>5</td><td>6</td></tr><tr><th scope="row">2</th><td>2</td><td>3</td><td>4</td><td>5</td><td>3</td><td>4</td><td>5</td><td>6</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th scope="row">3</th><td>2</td><td>4</td><td>5</td><td>6</td><td>4</td><td><strong>5</strong></td><td>6</td><td>7</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th scope="row">4</th><td>3</td><td>5</td><td>6</td><td>7</td><td>5</td><td>6</td><td>7</td><td>8</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th scope="row">5</th><td>4</td><td>6</td><td>7</td><td>8</td><td>6</td><td>7</td><td>8</td><td>9</td><td>7</td><td>8</td><td>9</td><td>9</td></tr></tbody>
+</table>
+</div>
 
 ### Load score
 
@@ -104,7 +118,14 @@ These three scores are looked up in REBA **Table A**. For this example Table A g
 
 **In the example:** upper arm 50° → **3**, forearm 110° → **2**, wrist 20° → **2**.
 
-These scores are looked up in **Table B**, which gives **5** here.
+These scores are looked up in **Table B**: the row is the upper arm, the column is the forearm and, below it, the wrist. Upper arm 3, forearm 2, wrist 2 → **5**.
+
+<div class="table-wrap reba-tablo" role="region" aria-label="REBA Table B" tabindex="0">
+<table id="tablo-b">
+<thead><tr><th rowspan="2">Upper arm ↓ · wrist →</th><th colspan="3">Forearm 1</th><th colspan="3">Forearm 2</th></tr><tr><th>1</th><th>2</th><th>3</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>2</td><td>2</td><td>1</td><td>2</td><td>3</td></tr><tr><th scope="row">2</th><td>1</td><td>2</td><td>3</td><td>2</td><td>3</td><td>4</td></tr><tr><th scope="row">3</th><td>3</td><td>4</td><td>5</td><td>4</td><td><strong>5</strong></td><td>5</td></tr><tr><th scope="row">4</th><td>4</td><td>5</td><td>5</td><td>5</td><td>6</td><td>7</td></tr><tr><th scope="row">5</th><td>6</td><td>7</td><td>8</td><td>7</td><td>8</td><td>8</td></tr><tr><th scope="row">6</th><td>7</td><td>8</td><td>8</td><td>8</td><td>9</td><td>9</td></tr></tbody>
+</table>
+</div>
 
 ### Coupling score
 
@@ -123,7 +144,14 @@ A carton without handles → **+1**. **Score B = 5 + 1 = 6**.
 
 ## Step 3. Table C and the activity score
 
-Score A and Score B are combined in **Table C**. For Score A 7 and Score B 6, Table C gives **9**.
+Score A (row) and Score B (column) are combined in **Table C**. Score A 7 and Score B 6 → **9**.
+
+<div class="table-wrap reba-tablo" role="region" aria-label="REBA Table C" tabindex="0">
+<table id="tablo-c">
+<thead><tr><th>Score A ↓ · B →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>7</td><td>7</td></tr><tr><th scope="row">2</th><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td><td>5</td><td>6</td><td>6</td><td>7</td><td>7</td><td>8</td></tr><tr><th scope="row">3</th><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>7</td><td>8</td><td>8</td><td>8</td></tr><tr><th scope="row">4</th><td>3</td><td>4</td><td>4</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td><td>9</td></tr><tr><th scope="row">5</th><td>4</td><td>4</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><th scope="row">6</th><td>6</td><td>6</td><td>6</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><th scope="row">7</th><td>7</td><td>7</td><td>7</td><td>8</td><td>9</td><td><strong>9</strong></td><td>9</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td></tr><tr><th scope="row">8</th><td>8</td><td>8</td><td>8</td><td>9</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td></tr><tr><th scope="row">9</th><td>9</td><td>9</td><td>9</td><td>10</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td><td>12</td><td>12</td><td>12</td></tr><tr><th scope="row">10</th><td>10</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td><td>11</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr><tr><th scope="row">11</th><td>11</td><td>11</td><td>11</td><td>11</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr><tr><th scope="row">12</th><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr></tbody>
+</table>
+</div>
 
 Finally, add the activity score, +1 for each of these:
 
@@ -192,3 +220,7 @@ The risk is halved but still medium. The next step could be a lighter carton or 
 Measuring angles on the floor with a goniometer is slow. Picking a frame from a video and marking the joints is faster and leaves a record.
 
 [Duruş](https://durus.ysfdurak.com/en/) does this in the browser: it finds the joint points in the image, measures the angles, scores REBA, RULA and OWAS together and exports an Excel or PDF report. The image never leaves your device and there is nothing to install. The worked example in this guide was checked against Duruş's REBA tables.
+
+## References
+
+- Hignett, S. and McAtamney, L. (2000). Rapid Entire Body Assessment (REBA). *Applied Ergonomics*, 31(2), 201–205.

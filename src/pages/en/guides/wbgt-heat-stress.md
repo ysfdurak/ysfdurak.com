@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "How to calculate WBGT for heat stress: formulas, reference values and a worked example"
-description: "WBGT heat stress assessment step by step: indoor and outdoor formulas, reference values by workload and acclimatisation (ISO 7243), a summer loading-dock example and the controls that bring it back under the limit."
-updated: "2026-12-06"
+title: "WBGT calculator: heat stress limits by workload, formulas and a worked example"
+description: "Free WBGT calculator with ISO 7243 reference values by workload and acclimatisation, indoor and outdoor formulas, a loading-dock example and the controls that help."
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 topic: "WBGT heat stress"
 group: "ergonomics"
@@ -21,6 +21,11 @@ tool:
   <img src="/img/rehber/isi-stresi/yukleme-rampasi.webp" width="1200" height="800" alt="Row of loading dock doors on a sunlit warehouse wall" loading="lazy" decoding="async" />
   <figcaption>Sun-facing dock doors and hot metal surfaces add radiant heat that a normal thermometer does not show.</figcaption>
 </figure>
+
+## WBGT calculator
+
+<div class="ka" data-hesap="wbgt"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
 
 ## How WBGT is calculated
 
@@ -103,3 +108,7 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 ## Doing the calculation in an app
 
 [Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. Noise exposure, vibration and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
+
+## References
+
+- ISO 7243:2017. *Ergonomics of the thermal environment: assessment of heat stress using the WBGT index*.

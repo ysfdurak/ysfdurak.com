@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "How to use the NIOSH lifting equation: RWL and lifting index with a worked example"
-description: "The revised NIOSH lifting equation step by step: the six multipliers, recommended weight limit (RWL), lifting index (LI), how to read the result and which change lowers the risk most, with a warehouse example."
-updated: "2026-12-06"
+title: "NIOSH lifting equation: free RWL and lifting index calculator, worksheet and example"
+description: "Free NIOSH lifting equation calculator and worksheet (Excel, PDF): RWL, lifting index, the six multipliers, the full frequency table and a warehouse example."
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 topic: "NIOSH RWL & LI"
 group: "ergonomics"
@@ -25,6 +25,13 @@ tool:
 > RWL = 23 kg × HM × VM × DM × AM × FM × CM
 >
 > LI = Load ÷ RWL
+
+## NIOSH lifting calculator
+
+<div class="ka" data-hesap="niosh"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Free worksheet:</strong> a printable NIOSH worksheet and an Excel version that calculates RWL and LI. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a></p>
 
 ## When to use it
 
@@ -51,6 +58,34 @@ Each multiplier is between 0 and 1. It equals 1 when the condition is ideal and 
 </div>
 
 Limits: if H is over 63 cm (25 in), V over 175 cm (70 in) or A over 135°, the multiplier becomes 0. That means the task is outside the range the equation covers and should be redesigned.
+
+### Frequency multiplier (FM) table
+
+Read FM from the lifts per minute, the total duration and the hand height (V, cm). Above 15 lifts a minute FM is 0.
+
+<div class="table-wrap" role="region" aria-label="NIOSH frequency multiplier" tabindex="0">
+
+| Lifts/min | ≤ 1 h, V < 75 | ≤ 1 h, V ≥ 75 | 1–2 h, V < 75 | 1–2 h, V ≥ 75 | 2–8 h, V < 75 | 2–8 h, V ≥ 75 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ≤ 0.2 | 1.00 | 1.00 | 0.95 | 0.95 | 0.85 | 0.85 |
+| 0.5 | 0.97 | 0.97 | 0.92 | 0.92 | 0.81 | 0.81 |
+| 1 | 0.94 | 0.94 | 0.88 | 0.88 | 0.75 | 0.75 |
+| 2 | 0.91 | 0.91 | 0.84 | 0.84 | 0.65 | 0.65 |
+| 3 | 0.88 | 0.88 | 0.79 | 0.79 | 0.55 | 0.55 |
+| 4 | 0.84 | 0.84 | **0.72** | 0.72 | 0.45 | 0.45 |
+| 5 | 0.80 | 0.80 | 0.60 | 0.60 | 0.35 | 0.35 |
+| 6 | 0.75 | 0.75 | 0.50 | 0.50 | 0.27 | 0.27 |
+| 7 | 0.70 | 0.70 | 0.42 | 0.42 | 0.22 | 0.22 |
+| 8 | 0.60 | 0.60 | 0.35 | 0.35 | 0.18 | 0.18 |
+| 9 | 0.52 | 0.52 | 0.30 | 0.30 | 0.00 | 0.15 |
+| 10 | 0.45 | 0.45 | 0.26 | 0.26 | 0.00 | 0.13 |
+| 11 | 0.41 | 0.41 | 0.00 | 0.23 | 0.00 | 0.00 |
+| 12 | 0.37 | 0.37 | 0.00 | 0.21 | 0.00 | 0.00 |
+| 13 | 0.00 | 0.34 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 14 | 0.00 | 0.31 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 15 | 0.00 | 0.28 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+</div>
 
 ## Worked example: from a low pallet to a conveyor
 
@@ -123,3 +158,8 @@ One change brings the task under the limit. Switching to a crate with handles lo
 ## Doing the calculation in an app
 
 [Duruş](https://durus.ysfdurak.com/en/) calculates the NIOSH lifting equation and the composite index for mixed tasks, ranks the weakest multipliers with a suggested control for each, and lets you test scenarios before changing the workplace. Results export to Excel or PDF. The example in this guide was checked against Duruş.
+
+## References
+
+- Waters, T. R., Putz-Anderson, V. and Garg, A. (1994). *Applications Manual for the Revised NIOSH Lifting Equation*. DHHS (NIOSH) Publication No. 94-110.
+- Waters, T. R. et al. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. *Ergonomics*, 36(7), 749–776.

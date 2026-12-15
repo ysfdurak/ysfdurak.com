@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Takt zamanı nedir, nasıl hesaplanır? Örnekli anlatım"
-description: "Takt zamanı = kullanılabilir çalışma süresi ÷ müşteri talebi. Hesaplama, çevrim süresiyle farkı, gereken operatör sayısı ve depo örneği."
-updated: "2026-11-16"
+title: "Takt zamanı nedir, nasıl hesaplanır? Hesaplayıcı ve örnek"
+description: "Takt zamanı = kullanılabilir süre ÷ talep. Sayfa içi hesaplayıcıyla takt ve gereken kişi sayısı, çevrim süresiyle farkı, sık hatalar ve depo örneği."
+updated: "2026-12-15"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -22,6 +22,11 @@ tool:
 > Takt zamanı = Kullanılabilir çalışma süresi ÷ Talep
 
 Vardiyada 25.200 saniye çalışılabiliyor ve 1.800 koli çıkması gerekiyorsa takt **14 saniyedir**. İşi 14 saniyeden uzun süren bir istasyon talebe yetişemez.
+
+## Takt zamanı hesaplayıcı
+
+<div class="ka" data-hesap="takt"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
 
 ## Kullanılabilir süre nasıl bulunur?
 
@@ -74,3 +79,7 @@ Bir koli için tüm adımların toplam standart süresi 50 saniye olsun (koli ku
 ## Takt hesabını ölçümle birleştirmek
 
 [Video İş Etüdü](https://zaman-etudu.ysfdurak.com/) adım sürelerini videodan ölçer, standart süreyi hesaplar ve takt süresini girdiğinizde istasyonun doluluk oranını ve gereken operatör sayısını gösterir. Yamazumi grafiğiyle işi takta göre otomatik dağıtabilirsiniz. Uygulama ücretsizdir, kurulum gerektirmez.
+
+## Kaynaklar
+
+- Rother, M. ve Shook, J. (1999). *Learning to See*. Lean Enterprise Institute.
