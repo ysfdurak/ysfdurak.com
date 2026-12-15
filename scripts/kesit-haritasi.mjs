@@ -1,9 +1,9 @@
-// Kesit uygulamaları (ysfdurak.github.io) için ysfdurak.com üzerinden site haritası.
+// Kesit uygulamaları (kesit.ysfdurak.com; Aralık 2026 ortasına kadar ysfdurak.github.io) için ysfdurak.com üzerinden site haritası.
 //
 // Neden: ysfdurak.github.io mülkünde gönderilen site haritaları Search Console'da haftalarca
 // "Getirilemedi" kaldı (26 Kasım - 9 Aralık 2026), dosyalar sağlam olduğu hâlde. ysfdurak.com'un
 // haritası ise sorunsuz okunuyor. Google, aynı hesapta doğrulanmış iki site için "çapraz gönderim"e
-// izin verir: ysfdurak.com'daki bir harita github.io adreslerini listeleyebilir.
+// izin verir: ysfdurak.com'daki bir harita kesit.ysfdurak.com adreslerini listeleyebilir.
 //
 // Derlemede canlı Kesit haritaları okunur; okunamazsa src/data/kesit-adresleri.txt yedek listesi
 // kullanılır. Çıktı: dist/sitemap-kesit.xml (sitemap-index.xml buna bağlanır, astro.config.mjs).
@@ -13,15 +13,15 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 export const KESIT_HARITALARI = [
-  'https://ysfdurak.github.io/sitemap-ana.xml',
-  'https://ysfdurak.github.io/kesit-sql/sitemap.xml',
-  'https://ysfdurak.github.io/kesit-python/sitemap.xml',
-  'https://ysfdurak.github.io/kesit-powerbi/sitemap.xml',
-  'https://ysfdurak.github.io/kesit-istatistik/sitemap.xml',
-  'https://ysfdurak.github.io/kesit-excel/sitemap.xml',
+  'https://kesit.ysfdurak.com/sitemap-ana.xml',
+  'https://kesit.ysfdurak.com/sql/sitemap.xml',
+  'https://kesit.ysfdurak.com/python/sitemap.xml',
+  'https://kesit.ysfdurak.com/powerbi/sitemap.xml',
+  'https://kesit.ysfdurak.com/istatistik/sitemap.xml',
+  'https://kesit.ysfdurak.com/excel/sitemap.xml',
 ];
 const YEDEK = new URL('../src/data/kesit-adresleri.txt', import.meta.url);
-const ON_EK = 'https://ysfdurak.github.io/';
+const ON_EK = 'https://kesit.ysfdurak.com/';
 
 export function adresleriAyikla(xml) {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]

@@ -1007,6 +1007,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Cloudflare'e taşınan PWA çevrimdışı açılmazdı: index.html yönlendirmesi önbelleğe giriyordu
+**Nerede:** Kıvılcım ve beş Kesit uygulamasının `sw.js` dosyaları · GitHub Pages'ten Cloudflare'e geçiş (15 Aralık 2026)
+**Ne oldu:** Cloudflare `/index.html` isteğini 307 ile klasör adresine yönlendirir; GitHub Pages yönlendirmez. Service worker'lar kabuğu `index.html` adıyla önbelleğe alıyordu. Kıvılcım'ın kurulumu yönlendirilmiş yanıtı reddediyor, Kesit'te ise çevrimdışı gezinme yönlendirilmiş yanıtla açılamıyordu.
+**Kök neden:** Aynı dosyanın iki adresi (`./` ve `index.html`) eşdeğer sanıldı. Bu, barındırmaya bağlı bir davranıştır.
+**Nasıl yakalandı:** Yayından önce `wrangler dev` ile yollar denenirken 307 görüldü; sonra gerçek Chrome'da çevrimdışı açılış denendi.
+**Düzeltme:** Kabuk yalnız `./` adıyla önbelleğe alınıyor. Kıvılcım'ın `sw-surum.mjs` betiği `./` için `index.html` içeriğini özetliyor.
+**Kural:** Service worker sayfa kabuğunu `./` adıyla tutar. Barındırma değişince yollar yeni ortamın yerel sürümünde, çevrimdışı açılış gerçek tarayıcıda denenir.
+**Koruma:** `kivilcim-zihin-oyunlari/tools/sw-surum.mjs --check` (CI) kabuğun özetini denetler. Kesit'te otomatik değil: depolarda tarayıcılı çevrimdışı test yok; altı uygulama bu taşımada elle çalıştırılan testle denendi.
+**Anahtar:** service worker, index.html, 307, yönlendirme, çevrimdışı, Cloudflare, wrangler dev, taşıma, Kıvılcım, Kesit
+
+### Toplu adres değişimi Pusula'nın demo bağlantısını da Kesit adresine çevirdi
+**Nerede:** ysfdurak.com `src/data/projects.ts`, `public/js/kalite-araclari.js` (15 Aralık 2026)
+**Ne oldu:** Eski kök adresi değiştiren kural, aynı kökte duran `pusula-is-takip` bağlantısını da var olmayan `kesit.ysfdurak.com/pusula-is-takip/` adresine çevirdi.
+**Kök neden:** Kural kök adresi eşledi, ama o kökün altında başka projelerin de durduğu hesaba katılmadı.
+**Nasıl yakalandı:** Değişiklik özeti satır satır okunurken, yayından önce.
+**Düzeltme:** İki bağlantı geri alındı. Değişen bütün depolarda yeni alan adının altındaki ilk yol adları sayılıp yalnız beklenenlerin kaldığı görüldü.
+**Kural:** Toplu adres değişiminden sonra yeni adreslerin ayrı ayrı listesi çıkarılır ve her biri beklenen hedeflerle karşılaştırılır.
+**Koruma:** `dis-baglanti` işi (her site PR'ı) açılmayan adreste kırmızı döner.
+**Anahtar:** toplu değişim, regex, github.io, Pusula, ölü bağlantı, adres taşıma
+
 ### Gece ajanı Destek'e dört gece giremedi: yük bütün demo alanlarını doldurmuştu (tekrar)
 **Nerede:** Destek Merkezi `tests/yuk/senaryo.py` · ortak `sablonlar/kurum-paketi/yuk/ajan.py`, `ortak/calistir.sh` (15 Aralık 2026)
 **Ne oldu:** 14 Aralık'taki düzeltmeden (421 Host denetimi, destek-merkezi #31) sonra ajan yine 0 adım attı; bu kez "Örnek verilerle dene"ye basıyor ama "Genel bakış" gelmiyordu. k6 tertemizdi (p95 3 ms).

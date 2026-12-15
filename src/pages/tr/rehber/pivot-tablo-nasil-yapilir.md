@@ -6,7 +6,7 @@ updated: "2026-12-06"
 tool:
   name: "Kesit Excel – Özet tablo atölyesi"
   cta: "Tarayıcıda özet tablo kur; her pivot hücresine tıklayınca aynı sonucu veren ÇOKETOPLA formülünü gör. Alıştırmalar anında denetlenir."
-  url: "https://ysfdurak.github.io/kesit-excel/#ders/m10-d1"
+  url: "https://kesit.ysfdurak.com/excel/#ders/m10-d1"
   project: "/tr/projeler/kesit/"
   shot: "/img/kesit/excel-ozet-tablo.webp"
 ---
@@ -133,4 +133,4 @@ Raporun düzeni sabitse ve yenilemeyi unutma riski istemiyorsan formül iyi bir 
 
 **Özet tabloyu bozmadan başkasına nasıl gönderirim?** Sayfayı korurken koruma penceresinde "Özet Tablo ve Özet Grafik kullan" iznini açık bırakırsan alıcı dilimleyiciyi kullanabilir ama formülleri değiştiremez.
 
-Özet tablonun bütün özellikleri (sütun alanı ve filtre, tarih gruplama, yüzde, fark ve değişen toplam, İlk 10 filtresi, hesaplanmış alan) alıştırmalarıyla birlikte [Kesit Excel'in 10. modülünde](https://ysfdurak.github.io/kesit-excel/#dersler/m10). Her alıştırmayı gerçek Excel'de çözmek için .xlsx kitabı da indirebilirsin.
+Özet tablonun bütün özellikleri (sütun alanı ve filtre, tarih gruplama, yüzde, fark ve değişen toplam, İlk 10 filtresi, hesaplanmış alan) alıştırmalarıyla birlikte [Kesit Excel'in 10. modülünde](https://kesit.ysfdurak.com/excel/#dersler/m10). Her alıştırmayı gerçek Excel'de çözmek için .xlsx kitabı da indirebilirsin.

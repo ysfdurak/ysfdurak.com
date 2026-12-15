@@ -146,7 +146,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "canli_url": "https://ysfdurak.github.io/",
+      "canli_url": "https://kesit.ysfdurak.com/",
       "repo": "ysfdurak/kesit-sql",
       "son_guncelleme": "2026-12-14",
       "durum_notu": {
@@ -552,7 +552,7 @@
       },
       "ozel_not": "",
       "proje": "kivilcim",
-      "canli_url": "https://ysfdurak.github.io/kivilcim-zihin-oyunlari/"
+      "canli_url": "https://kivilcim.ysfdurak.com/"
     },
     {
       "id": "vekil",

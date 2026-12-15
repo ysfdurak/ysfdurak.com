@@ -21,7 +21,7 @@ export const SABIT = [
   // Canlı olup henüz projects.ts'te kartı olmayan uygulamalar
   { ad: 'Diyalog Atölyesi', url: 'https://diyalog.ysfdurak.com/', baslik: 'Diyalog' },
   { ad: 'Diyalog Atölyesi · sağlık', url: 'https://diyalog.ysfdurak.com/healthz', icerik: '"ok":true' },
-  { ad: 'Kıvılcım', url: 'https://ysfdurak.github.io/kivilcim-zihin-oyunlari/', baslik: 'Kıvılcım' },
+  { ad: 'Kıvılcım', url: 'https://kivilcim.ysfdurak.com/', baslik: 'Kıvılcım' },
 ];
 
 export function hedefleriKur(PROJECTS) {
