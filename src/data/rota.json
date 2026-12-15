@@ -1,5 +1,5 @@
 {
-  "son_tarama": "2026-12-14",
+  "son_tarama": "2026-12-15",
   "projeler": [
     {
       "id": "video-zaman-etudu",
@@ -16,7 +16,7 @@
       "yayinda": true,
       "canli_url": "https://zaman-etudu.ysfdurak.com/",
       "repo": "ysfdurak/video-zaman-etudu",
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Windows sürümü 2.2.7 yayında; gizlilik öncelikli yol haritasının 1. aşaması (güven ve gizlilik) sürüyor",
         "en": "Windows release 2.2.7 is out; phase 1 (trust and privacy) of a privacy-first roadmap is under way"
@@ -38,7 +38,7 @@
       "yayinda": true,
       "canli_url": "https://durus.ysfdurak.com/",
       "repo": "ysfdurak/durus-ergonomi",
-      "son_guncelleme": "2026-12-10",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Türkçe ve İngilizce yayında",
         "en": "Live in Turkish and English"
@@ -60,7 +60,7 @@
       "yayinda": true,
       "canli_url": "https://destek.ysfdurak.com/",
       "repo": "ysfdurak/destek-merkezi",
-      "son_guncelleme": "2026-12-10",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Kendi sunucumda yayında",
         "en": "Live on my own server"
@@ -82,10 +82,10 @@
       "yayinda": true,
       "canli_url": "https://ivme.ysfdurak.com/",
       "repo": "ysfdurak/ivme-oneri-kaizen",
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Türkçe ve İngilizce canlı demo yayında",
-        "en": "Live demo in Turkish and English"
+        "tr": "Türkçe ve İngilizce canlı demo yayında; kurulum kiti 2.0.0",
+        "en": "Live demo in Turkish and English; install kit 2.0.0"
       },
       "ozel_not": "Para birimi ayardan seçilebilir olacak."
     },
@@ -104,10 +104,10 @@
       "yayinda": true,
       "canli_url": "https://pusula.ysfdurak.com/",
       "repo": "ysfdurak/pusula-is-takip",
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Google ile giriş ve Claude bağlantısıyla yayında",
-        "en": "Live with Google sign-in and Claude connection"
+        "tr": "Girişsiz demoyla yayında; kalıcı kullanım için Google ile giriş, Claude bağlantısı",
+        "en": "Live with a no-sign-in demo; Google sign-in for lasting use, Claude connection"
       },
       "ozel_not": "Demo alanı, kullanım analitiği ve uygulama içi geri bildirim isteniyor."
     },
@@ -126,7 +126,7 @@
       "yayinda": true,
       "canli_url": "https://aday.ysfdurak.com/",
       "repo": "ysfdurak/aday_atolyesi",
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Canlı demo yayında",
         "en": "Live demo"
@@ -170,7 +170,7 @@
       "yayinda": true,
       "canli_url": "https://ingilizce-atolyesi.ysfdurak.com/",
       "repo": "ysfdurak/ingilizce-ogrenme-atolyesi",
-      "son_guncelleme": "2026-12-10",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında; tek tekrar sistemi, Tekrar → Yeni → Uygula günlük planı ve YDS/YÖKDİL süre ve puan tahmini eklendi",
         "en": "Live; one shared review system, a Review → New → Apply daily plan, and YDS/YÖKDİL timing and score estimates added"
@@ -193,7 +193,7 @@
       "yayinda": true,
       "canli_url": "https://diyalog.ysfdurak.com/",
       "repo": "ysfdurak/diyalog-atolyesi",
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Canlı; 166 senaryo, her biri üç kök nedenli, 5 sektör; İngilizce sürümde 166 senaryonun tamamı çevrildi. Sırada: yeni sektör senaryolarını gerçek modelle denemek",
         "en": "Live; 166 scenarios with three root causes each, across 5 sectors; all scenarios fully available in English. Next: testing the new sector scenarios with the real model"
@@ -214,7 +214,7 @@
       "durum": "canli",
       "kume": "ekip",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Kendi sunucumda Türkçe ve İngilizce yayında; çağrı yönlendirme ve kişiye bağımlılık riski örnek veriyle denenebilir",
         "en": "Live in Turkish and English on my own server; call routing and key-person risk can be tried with sample data"
@@ -254,10 +254,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-10",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Yayında (0.2.1); kendi sunucumda, Claude’a bağlanabilir (MCP)",
-        "en": "Live (0.2.1); on my own server, can be connected to Claude (MCP)"
+        "tr": "Yayında (0.2.2); kendi sunucumda, Claude’a bağlanabilir (MCP)",
+        "en": "Live (0.2.2); on my own server, can be connected to Claude (MCP)"
       },
       "ozel_not": "Pusula'ya isteğe bağlı bağlantı.",
       "proje": "termin-olasiligi",
@@ -299,7 +299,7 @@
       "yayinda": true,
       "canli_url": "https://shiftflow.ysfdurak.com/",
       "repo": "ysfdurak/ShiftFlow",
-      "son_guncelleme": "2026-12-10",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Windows sürümü (3.12.0) indirilebilir; tarayıcı demosu yayında, Python tarayıcıda çalışıyor ve veri cihazdan çıkmıyor",
         "en": "Windows release (3.12.0) available; the browser demo is live, running Python in the browser so data never leaves the device"
@@ -318,7 +318,7 @@
       "durum": "canli",
       "yayinda": true,
       "repo": "ysfdurak/butce-sapmasi-rapor-otomasyonu",
-      "son_guncelleme": "2026-12-09",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Tarayıcı demosu yayında; Excel makrosu bakım modunda, yeni özellikler Python ve Power Query sürümünde",
         "en": "Browser demo is live; the Excel macro is in maintenance mode, new features go to the Python and Power Query versions"
@@ -361,7 +361,7 @@
       "yayinda": true,
       "canli_url": "https://sirdas.ysfdurak.com/",
       "repo": "ysfdurak/sirdas",
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında (1.2.7): Excel eklentisi, biçimi koruyan Excel, Word, PowerPoint, JSON/XML ve PDF desteği; eski adı Örtü",
         "en": "Live (1.2.7): Excel add-in, formatting-preserving Excel, Word, PowerPoint, JSON/XML and PDF support; formerly called Örtü"
@@ -482,7 +482,7 @@
       "durum": "canli",
       "kume": "veri",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında (1.3.2): Temizle ve Belgele modları. Kullanılmayan measure’ları bulup temizlenmiş kopyayı doğruluyor; veri soyağacı, ilişki diyagramı, measure açıklamaları ve devir belgesi üretiyor. PBIX dosyalarını tarayıcıda okuyor",
         "en": "Live (1.3.2): Clean up and Document modes. Finds unused measures and verifies the cleaned copy; produces data lineage, a relationship diagram, measure explanations and a handover document. Reads PBIX files in the browser"
@@ -545,7 +545,7 @@
       "kume": "ogrenme",
       "yayinda": false,
       "repo": "ysfdurak/kivilcim-zihin-oyunlari",
-      "son_guncelleme": "2026-12-10",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Şimdilik kapatıldı; kullanıcı hesapları sunucuya geçişte ele alınacak",
         "en": "Closed for now; user accounts to be revisited on the server"
@@ -605,7 +605,7 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Pilot: Arıza Defteri, Nabız ve Nabız Analiz kendi sunucumda Türkçe ve İngilizce canlı; 3 yıllık gerçekçi veriyle çalışıyor, Android telefonda denendi",
         "en": "Pilot: Arıza Defteri, Nabız and Nabız Analiz are live in Turkish and English on my own server, running on three years of realistic data and tested on an Android phone"
@@ -626,7 +626,7 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Pilot: demo kendi sunucumda yayında; İSG uzmanı onayı bekleniyor",
         "en": "Pilot: the demo is live on my own server; awaiting review by an occupational safety expert"
@@ -666,7 +666,7 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Pilot: demo kendi sunucumda Türkçe ve İngilizce yayında; saha ve İK/İSG görüşü bekleniyor",
         "en": "Pilot: the demo is live in Turkish and English on my own server; awaiting feedback from the floor and HR/safety"
@@ -762,7 +762,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında (0.1.1)",
         "en": "Live (0.1.1)"
@@ -783,7 +783,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında (0.7.4); sekiz SQL diyalekti, 38 SQL ve 8 Power BI model kuralı, VS Code eklentisi",
         "en": "Live (0.7.4); eight SQL dialects, 38 SQL and 8 Power BI model rules, a VS Code extension"
@@ -804,7 +804,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında (0.1.2)",
         "en": "Live (0.1.2)"
@@ -825,7 +825,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-14",
+      "son_guncelleme": "2026-12-15",
       "durum_notu": {
         "tr": "Yayında (0.1.1); e-ticaret, depo ve İK senaryoları",
         "en": "Live (0.1.1); e-commerce, warehouse and HR scenarios"
