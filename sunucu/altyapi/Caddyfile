@@ -102,5 +102,7 @@ termin.ysfdurak.com {
 
 # Ortak ölçüm ve geri bildirim: tüm uygulamalar olayları buraya gönderir, yönetim /yonetim (sunucu/olcum)
 olcum.ysfdurak.com {
+	# /ic/: yalnız iç ağ (Pusula yeni geri bildirimi http://olcum:8080'e doğrudan haber verir); dışarıdan hiç açılmaz
+	respond /ic/* 404
 	import uygulama olcum:8080
 }

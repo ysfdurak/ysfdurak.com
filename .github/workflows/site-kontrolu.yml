@@ -91,6 +91,7 @@ jobs:
       - name: Nöbetçi yedek, prova tazeliği ve kalp atışı
         run: |
           bash sunucu/test/nobetci-yedek.test.sh
+          bash sunucu/test/kurulum-olcum.test.sh
           bash sunucu/test/yedek-sqlite.test.sh   # gece yedeği: SQLite uygulamaları R2'ye (Aralık 2026)
           node --test scripts/kalp.test.mjs
           node --test scripts/saglik-hedefler.test.mjs   # Cloudflare zamanlayıcısındaki dış izleme (Aralık 2026)

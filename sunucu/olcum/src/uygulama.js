@@ -1,7 +1,7 @@
 // HTTP katmanı: tarayıcıdan gelen olay/geri bildirim istekleri ve şifreli yönetim sayfaları.
 // Sunucu (src/sunucu.js) ve testler aynı işleyiciyi kullanır.
 import { readFile } from 'node:fs/promises';
-import { timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import * as depo from './depo.js';
 import { anaSayfa, projeSayfasi, disProjeSayfasi, DONEMLER } from './yonetim.js';
 import { disSatir } from './dis.js';
@@ -56,9 +56,11 @@ async function govdeOku(req, sinir = 16 * 1024) {
  * @param {(ayar: object, gun: number) => Promise<object|null>} [o.disOku]  kendi ölçümü olan projelerin özetini okur (dis.js)
  * @param {object} [o.surumler]          surumler.json içeriği (kurum kurulumlarının sürüm kontrolü)
  * @param {(metin: string) => Promise<void>} [o.haberVer]  yeni kurulum bildiriminde kısa bildirim (ör. ntfy); kurum adı dışında kişisel veri göndermez
+ * @param {(ayar: object) => string} [o.icAnahtar]  kendi geri bildirimini tutan projenin iç ağ anahtarı (Pusula); boşsa uç kapalı
+ * @param {number} [o.gbHaberSiniri]      günde en çok geri bildirim haberi (kayıt her zaman yapılır)
  * @param {number} [o.kurulumSiniri]      IP başına saatte en çok kurulum bildirimi
  */
-export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null, surumler = {}, haberVer = async () => {}, kurulumSiniri = 10 }) {
+export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null, surumler = {}, haberVer = async () => {}, icAnahtar = () => '', gbHaberSiniri = 20, kurulumSiniri = 10 }) {
   let istemciKodu = null;
 
   /** Bellekte kayan pencere sayacı: anahtar başına `sure` ms içinde en çok `sinir` sayım. */
@@ -89,6 +91,23 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
   const surumSiniri = pencere(60e3, 30);
   // Yeni tarayıcı hatası haberi: aynı hata bir kez, toplamda günde en çok 10 haber (hata seli telefonu boğmasın).
   const hataHaberi = pencere(24 * 3600e3, 10);
+  // Geri bildirim haberi: günde en çok `gbHaberSiniri`; hata haberlerinden ayrı sayılır (hata seli görüşü gizlemesin).
+  // Son haber sınırın dolduğunu söyler. Haberde metin ve e-posta yok: ntfy dış servis, görüş yönetim sayfasında okunur.
+  const gbHaberi = pencere(24 * 3600e3, gbHaberSiniri);
+  function geriBildirimHaberi(ayar, { puan, ekran, kanal, cevapIstiyor }) {
+    if (gbHaberi.doldu('gun')) return;
+    gbHaberi.say('gun');
+    const e = ekran ? depo.temizAd(ekran) : '';
+    const parca = [
+      `Yeni geri bildirim · ${ayar.ad}`,
+      puan ? `${puan}/5` : 'puansız',
+      e && `ekran: ${ayar.ekranlar?.[e] || e}`,
+      kanal === 'claude' && "Claude'dan",
+      cevapIstiyor && 'cevap bekliyor',
+    ].filter(Boolean).join(' · ');
+    const son = gbHaberi.doldu('gun') ? ` (bugünkü ${gbHaberSiniri} haber sınırı doldu; yenileri yönetim sayfasında)` : '';
+    haberVer(parca + son).catch(() => {});
+  }
   // Caddy, CF-Connecting-IP'yi yalnızca Cloudflare'den gelen isteklerde korur, diğerlerinde gerçek IP ile yeniden yazar.
   const ipBul = (req) => String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
 
@@ -146,6 +165,24 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           'X-Content-Type-Options': 'nosniff',
         });
         return res.end(istemciKodu);
+      }
+
+      // Kendi geri bildirimini tutan uygulama (Pusula) yeni görüşü buradan haber verir. Yalnız iç ağ: Caddy /ic/* yolunu
+      // dışarıya kapatır; ayrıca okuma anahtarı gerekir. Metin ve e-posta istenmez, gelse de kullanılmaz.
+      if (yol === '/ic/geri-bildirim-haberi' && req.method === 'POST') {
+        let b;
+        try {
+          b = JSON.parse(await govdeOku(req, 2 * 1024));
+        } catch {
+          return yanit(res, 404, { hata: 'Bulunamadı.' });
+        }
+        const ayar = typeof b?.p === 'string' && Object.hasOwn(projeler, b.p) ? projeAyari(projeler, b.p) : null;
+        const anahtar = ayar?.dis ? String(icAnahtar(ayar)) : '';
+        const ozet = (s) => createHash('sha256').update(s).digest();
+        const gelen = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+        if (anahtar.length < 32 || !timingSafeEqual(ozet(gelen), ozet(anahtar))) return yanit(res, 404, { hata: 'Bulunamadı.' });
+        geriBildirimHaberi(ayar, { puan: Number.isInteger(b.r) && b.r >= 1 && b.r <= 5 ? b.r : null, ekran: b.s, kanal: b.k, cevapIstiyor: b.c === true });
+        return yanit(res, 200, { ok: true });
       }
 
       if (yol === '/kurulum/v1/bildir') {
@@ -217,6 +254,10 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
             await depo.geriBildirimYaz(db, tuz, b);
           } catch (e) {
             return yanit(res, 400, { hata: e.message }, cors);
+          }
+          // Otomatik tarayıcı (gece ajanı, testler) görüşü kaydedilir ama telefonu çaldırmaz.
+          if (!OTOMASYON.test(String(req.headers['user-agent'] || ''))) {
+            geriBildirimHaberi(ayar, { puan: Number(b.r) || null, ekran: b.s, cevapIstiyor: !!b.i });
           }
           return yanit(res, 200, { ok: true }, cors);
         }

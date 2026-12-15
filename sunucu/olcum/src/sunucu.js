@@ -28,8 +28,10 @@ const isle = uygulamaOlustur({
   yonetim: { kullanici: ortam.YONETIM_KULLANICI || 'yusuf', sifre: ortam.YONETIM_SIFRE },
   disOku: disOkuyucu(ortam),
   surumler,
-  // Yeni kurulum bildirimi gelince isteğe bağlı haber: ntfy ve/veya e-posta (src/haber.js).
+  // Yeni kurulum, tarayıcı hatası ve geri bildirim gelince isteğe bağlı haber: ntfy ve/veya e-posta (src/haber.js).
   haberVer: haber.haberVer,
+  // Kendi geri bildirimini tutan uygulama (Pusula) iç ağdan bu anahtarla haber ister.
+  icAnahtar: (ayar) => ortam[ayar?.dis?.anahtar] || '',
 });
 
 // Saklama süresi dolan olay ve geri bildirimler günde iki kez silinir.
@@ -38,6 +40,6 @@ temizlik();
 setInterval(temizlik, 12 * 3600e3).unref();
 
 const port = Number(ortam.PORT) || 8080;
-createServer(isle).listen(port, () => console.log(`Ölçüm servisi çalışıyor: :${port} · saklama ${saklamaGun} gün · ${Object.keys(projeler).filter((k) => !k.startsWith('_')).length} proje · kurulum haberi: ${haber.kanallar.join(', ') || 'kapalı'}`));
+createServer(isle).listen(port, () => console.log(`Ölçüm servisi çalışıyor: :${port} · saklama ${saklamaGun} gün · ${Object.keys(projeler).filter((k) => !k.startsWith('_')).length} proje · haber kanalı: ${haber.kanallar.join(', ') || 'kapalı'}`));
 
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => db.end().finally(() => process.exit(0)));
