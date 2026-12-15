@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar. ingilizce.durum 'planli': karar verildi, yapılacak. site_karti: sitede kartı olmayan projenin kart kararı.",
+  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz), belge (yalnız metin; çalışan uygulama yok). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar. ingilizce.durum 'planli': karar verildi, yapılacak. site_karti: sitede kartı olmayan projenin kart kararı.",
   "depolar": {
     "ysfdurak.com": {
       "tur": [
@@ -754,6 +754,61 @@
       },
       "kurum": {
         "durum": "hazir"
+      }
+    },
+    "istatistik": {
+      "tur": [
+        "gizli"
+      ],
+      "muaf": {
+        "guvenlik": {
+          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar. Arşivi yazan kod ve iş akışı şablonu bu depoda (araclar/istatistik, sablonlar/istatistik) ve burada taranır"
+        }
+      },
+      "surumler": [
+        "gece arşivi (uygulama yok)"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Arayüzü yok"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Kişisel istatistik arşivi"
+      },
+      "site_karti": {
+        "durum": "gerekmez",
+        "gerekce": "Portföy projesi değil"
+      }
+    },
+    "ysfdurak": {
+      "tur": [
+        "belge"
+      ],
+      "muaf": {
+        "guvenlik": {
+          "gerekce": "GitHub profil README'si; uygulama ve bağımlılık yok. Kod eklenirse tür değişir ve taramaya girer",
+          "bitis": "2027-03-31"
+        },
+        "klon": {
+          "gerekce": "GitHub profil README'si; uygulama ve bağımlılık yok. Kod eklenirse tür değişir ve taramaya girer",
+          "bitis": "2027-03-31"
+        }
+      },
+      "surumler": [
+        "GitHub profil sayfası"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Uygulama değil, profil metni"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Profil sayfası"
+      },
+      "site_karti": {
+        "durum": "gerekmez",
+        "gerekce": "Portföy projesi değil"
       }
     }
   }
