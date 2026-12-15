@@ -33,10 +33,12 @@ CSP'de ek izin gerekmez (`script-src 'self'` yeter; stil gölge DOM'a CSSOM ile 
 
 Masaüstü sarmalayıcı (Electron) kurum ayarını kendi ayar dosyasından okuyup `window.geriBildirim.ayarla({ adres })` ya da `ayarla({ kapali: true })` çağırır.
 
+Ekranın altına sabitlenmiş gezinme çubuğu varsa köşe düğmesi kendiliğinden onun üstüne çıkar; ayar gerekmez.
+
 Varsayılan adres Türkçede `iletisim@ysfdurak.com`, İngilizcede `contact@ysfdurak.com` (kurum adresi boşsa).
 
 ## Korumalar
 
 - `test_geri_bildirim.py` (gerçek Chromium, `site-kontrolu.yml`): sıkı CSP altında görünür, ad sözlük kanonuyla aynı,
-  dış istek yok, iki dil, kurum adresi, kapatma, Escape ve odak.
+  dış istek yok, iki dil, kurum adresi, kapatma, Escape ve odak, alt gezinme çubuğunu örtmeme.
 - `tara.py` → `geri-bildirim-yolu`: arayüzü olan depoda hiçbir geri bildirim yolu yoksa bulgu; `kopya-sapma`: kopya şablondan ayrılırsa bulgu.

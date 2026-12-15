@@ -28,6 +28,8 @@ Kullanım:
   python yuk/ajan.py --adres http://127.0.0.1:19001/ --senaryo ../kalkan/tests/yuk/senaryo.py --cikti sonuc/ajan \
       [--anahtar $YUK_TESTI_ANAHTARI] [--etiket "1000 kişi yük altında"] [--sure 600]
 
+Senaryoda hazirla(adres) varsa en başta bir kez çağrılır (ör. demo alanını yük gelmeden ayırmak); --bekle sn sonra denemeye geçilir.
+
 Çıktı: <cikti>/rapor.json, <cikti>/kanit/NN.png ve konsolda "BULGU [seviye] (persona) başlık" satırları + "ÖZET: …".
 Çıkış kodu: kritik ya da yüksek bulgu varsa 1.
 
@@ -477,7 +479,21 @@ class Ajan:
                 pass
         bag.close()
 
+    def hazirla(self):
+        """Senaryonun isteğe bağlı hazirla(adres) işlevi yük başlamadan çalışır, sonra --bekle kadar beklenir. Demo alanı
+        sayısı sınırlı projede (Destek: 200) yük alanların hepsini doldurduğu için ajan içeri giremiyordu (15 Aralık 2026)."""
+        if hasattr(self.sen, "hazirla"):
+            try:
+                self.sen.hazirla(self.a.adres)
+                self.bilgi("hazırlık yapıldı (senaryo hazirla)")
+            except Exception as e:  # hazırlık olmadan da denenir; içeri giremezse persona bulgusu yazılır
+                self.bilgi(f"hazırlık yapılamadı: {self.hata_ozeti(e)}")
+        if self.a.bekle:
+            time.sleep(self.a.bekle)
+        self.bitis = time.time() + self.a.sure  # bekleme, deneme süresinden yemez
+
     def calistir(self):
+        self.hazirla()
         with sync_playwright() as p:
             tarayici = p.chromium.launch(**({"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}))
             for ad in self.a.personalar.split(","):
@@ -517,6 +533,7 @@ def main():
     ap.add_argument("--anahtar", default="", help="YUK_TESTI_ANAHTARI (deneme alanı sınırlarına takılmamak için)")
     ap.add_argument("--etiket", default="")
     ap.add_argument("--sure", type=int, default=600, help="en çok süre (sn)")
+    ap.add_argument("--bekle", type=int, default=0, help="hazırlıktan sonra denemeye başlamadan beklenecek süre (sn); yük tepeye çıksın diye")
     ap.add_argument("--personalar", default="gezgin,form,telefon,baglanti,kotu_niyet")
     a = ap.parse_args()
     if not a.adres.endswith("/"):
