@@ -88,10 +88,10 @@ def uret(b, kok, dil):
         gir = ['-framerate', '30', '-i', str(d / f's{i:02d}.png')] + (['-framerate', '30', '-i', str(d / f's{i-1:02d}.png')] if i else [])
         tek = f'format=yuv420p,loop=-1:1,trim=end_frame={n},setpts=N/30/TB'
         fl = f'[0]{tek},fade=t=in:st=0:d=0.5[v]' if not i else f'[0]{tek}[a];[1]format=yuv420p,loop=-1:1,trim=end_frame={gk},setpts=N/30/TB[b];[b][a]xfade=transition=fade:duration={GECIS - 1/30:.4f}:offset=0,trim=end_frame={n}[v]'
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *gir, '-filter_complex', fl, '-map', '[v]', '-r', '30', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(gecici)], check=True); gecici.rename(f); parcalar.append(f)
+        subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *gir, '-filter_complex', fl, '-map', '[v]', '-r', '30', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(gecici)], check=True); gecici.rename(f); parcalar.append(f)
     (d / 'liste.txt').write_text(''.join(f"file '{f}'\n" for f in parcalar)); T = sum(s[0] for s in S)
     subprocess.run([sys.executable, str(BURASI.parent / 'muzik.py'), str(d / 'muzik.wav'), str(T), json.dumps([[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]), '[]', '7'], check=True)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(d / 'liste.txt'), '-i', str(d / 'muzik.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=0.45', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(ad)], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(d / 'liste.txt'), '-i', str(d / 'muzik.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=0.45', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(ad)], check=True)
     zaman, t = [], 0
     for s in S:
         if s[1] or t == 0: zaman.append(f'{t // 60}:{t % 60:02d} {s[2]}')
