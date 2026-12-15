@@ -546,8 +546,8 @@
         "durum": "hazir"
       },
       "site_karti": {
-        "durum": "yok",
-        "not": "Kullanıcı kararı 9 Aralık 2026: sitede kart açılmayacak"
+        "durum": "var",
+        "not": "Kullanıcı kararı 15 Aralık 2026: sitede açıldı, Projeler sayfasında ayrı 'Yan projeler' bölümünde (ana sayfa seçkisine girmez)"
       }
     },
     "kesit-sql": {

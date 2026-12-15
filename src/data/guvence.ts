@@ -197,6 +197,12 @@ export const GUVENCE: Record<string, Guvence> = {
     yuk: TARAYICIDA,
     veri: CIHAZDA('İlerlemeniz yalnız tarayıcınızda saklanır; hesap gerekmez.', 'Your progress stays in your browser; no account needed.'),
   },
+  kivilcim: {
+    islev: { durum: 'gecti', tr: '50 oyunun hepsi her güncellemede gerçek Chrome’da açılıp erişilebilirlik için taranır; gece ajanı telefon ve masaüstünde gezer.', en: 'All 50 games are opened in real Chrome and scanned for accessibility on every update; a nightly agent browses on phone and desktop.' },
+    guvenlik: GUVENLI(),
+    yuk: TARAYICIDA,
+    veri: CIHAZDA('İlerlemeniz yalnız tarayıcınızda saklanır; hesap gerekmez.', 'Your progress stays in your browser; no account needed.'),
+  },
 };
 
 export const guvenceBul = (slug: string): Guvence | undefined => GUVENCE[slug];

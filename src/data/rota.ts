@@ -51,8 +51,8 @@ for (const k of data.projeler as RotaKaydi[]) {
     if (!k[alan]?.tr || !k[alan]?.en) hata(`${alan} için TR ve EN dolu olmalı`);
   }
   if (k.proje && !slugs.has(k.proje)) hata(`proje "${k.proje}" projects.ts içinde yok`);
-  if (!k.proje && !k.kume) hata('proje sayfası olmayan kayıtta "kume" zorunlu (operasyon | veri | ekip | ogrenme)');
-  if (k.kume && !['operasyon', 'veri', 'ekip', 'ogrenme'].includes(k.kume)) hata(`geçersiz kume "${k.kume}"`);
+  if (!k.proje && !k.kume) hata('proje sayfası olmayan kayıtta "kume" zorunlu (operasyon | veri | ekip | ogrenme | yan)');
+  if (k.kume && !['operasyon', 'veri', 'ekip', 'ogrenme', 'yan'].includes(k.kume)) hata(`geçersiz kume "${k.kume}"`);
 }
 if (!tarih.test(data.son_tarama)) throw new Error('rota.json → son_tarama YYYY-AA-GG olmalı');
 

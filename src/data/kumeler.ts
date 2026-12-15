@@ -7,7 +7,7 @@ export interface Kume {
   id: Category;
   no: string; // "01"
   /** CSS'te var(--k-<renk>) olarak kullanılır. */
-  renk: 'teal' | 'blue' | 'purple' | 'amber';
+  renk: 'teal' | 'blue' | 'purple' | 'amber' | 'rose';
   aciklama: { tr: string; en: string };
 }
 
@@ -42,9 +42,15 @@ export const KUMELER: Kume[] = [
   },
 ];
 
+/** Yan projeler: Projeler sayfasının sonunda ayrı bölüm. KUMELER'e girmez; ana sayfa, Hakkımda ve alt bilgi dört ana kümeyi gösterir. */
+export const YAN_KUME: Kume = {
+  id: 'yan', no: '05', renk: 'rose',
+  aciklama: { tr: 'İş dışı, kişisel projeler', en: 'Personal projects outside work' },
+};
+
 export const kumeAd = (id: Category, lang: Lang) => CATEGORIES[id][lang];
 export const kumeSlug = (id: Category, lang: Lang) => (lang === 'tr' ? CATEGORIES[id].trSlug : CATEGORIES[id].enSlug);
-export const kumeBul = (id: Category) => KUMELER.find((k) => k.id === id)!;
+export const kumeBul = (id: Category) => [...KUMELER, YAN_KUME].find((k) => k.id === id)!;
 
 /** Kümedeki canlı (sitede sayfası olan) proje sayısı. */
 export const canliSayisi = (id: Category) => CANLI_PROJELER.filter((p) => p.category === id).length;
