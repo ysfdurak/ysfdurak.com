@@ -242,7 +242,7 @@
   // --- Geri bildirim penceresi (Shadow DOM: uygulamanın stilleriyle çakışmaz) ---
   var kok, golge, pencere, sonOdak;
   var CSS = ':host{all:initial;--renk:' + RENK + '}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}' +
-    '.dugme{position:fixed;bottom:16px;z-index:2147483000;border:0;border-radius:999px;padding:10px 16px;background:var(--renk);color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
+    '.dugme{position:fixed;bottom:calc(16px + var(--yukari,0px));z-index:2147483000;border:0;border-radius:999px;padding:10px 16px;background:var(--renk);color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '.dugme:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #7cc39b;outline-offset:2px}' +
     // Dar ekranda yalnız simge (48 px yuvarlak): içerikle çakışan alan küçülür. Aşağı kaydırırken gizlenir, yukarı kaydırınca ya da durunca geri gelir.
     '.dugme{display:inline-flex;align-items:center;gap:6px;transition:transform .2s ease,opacity .2s ease}.ikon{display:none;width:22px;height:22px}' +
@@ -295,6 +295,50 @@
       kaydirmadaGizle(d);
     }
     document.body.appendChild(kok);
+    if (DUGME) altCubuguIzle(golge.querySelector('.dugme'));
+  }
+
+  // Alt gezinme çubuğu: telefonda ekranın altına sabitlenmiş menü varsa köşe düğmesi onun üstüne çıkar. Yoksa menünün son
+  // sekmesini örtüyordu (Kıvılcım'da resmî demoda alt menü, 15 Aralık 2026; aynı düzeltme sablonlar/geri-bildirim'de #323).
+  // Düğmenin normal yerinin altında ne olduğuna bakılır; yalnız alt kenara yapışık, düğme ya da bağlantı içeren, ekranın
+  // üçte birinden alçak sabit kutu çubuk sayılır (tam ekran pencere ve düz bildirim sayılmaz).
+  function altCubuguIzle(d) {
+    var yukari = 0, bekleyen = 0;
+    function altCubuk() {
+      var y = d.getBoundingClientRect(), en = window.innerWidth, boy = window.innerHeight, ust = boy;
+      if (!y.width || !document.elementsFromPoint) return yukari;
+      // Kaydırırken gizlenen düğme aşağı kaymış olur; ölçüm onun normal yerine göre yapılır.
+      var alt = boy - 16 - yukari;
+      [y.left + 2, y.left + y.width / 2, y.right - 2].forEach(function (x) {
+        [boy - 4, alt - y.height / 2, alt - y.height + 2].forEach(function (dy) {
+          document.elementsFromPoint(Math.min(en - 1, Math.max(0, x)), Math.max(0, dy)).forEach(function (e) {
+            for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+              if (e === kok) return;
+              var k = getComputedStyle(e).position;
+              if (k !== 'fixed' && k !== 'sticky') continue;
+              var r = e.getBoundingClientRect();
+              if (r.bottom >= boy - 24 && r.height <= boy / 3 && e.querySelector('a,button,[role="tab"]')) ust = Math.min(ust, r.top);
+              return;
+            }
+          });
+        });
+      });
+      return Math.max(0, Math.round(boy - ust));
+    }
+    function yerlestir() {
+      bekleyen = 0;
+      if (!d.isConnected) return;
+      var yeni = altCubuk();
+      if (yeni !== yukari) { yukari = yeni; kok.style.setProperty('--yukari', yeni + 'px'); }
+    }
+    // Menü sonradan çizilebilir ya da ekranla birlikte gizlenebilir: değişiklikler toplanıp en çok 400 ms'de bir bakılır.
+    function iste() { if (!bekleyen) bekleyen = setTimeout(yerlestir, 400); }
+    yerlestir();
+    window.addEventListener('resize', iste);
+    window.addEventListener('load', iste);
+    try {
+      new MutationObserver(iste).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    } catch (e) { /* eski tarayıcı: açılışta ve boyut değişince bakılır */ }
   }
 
   // Yalnız dar ekranda: aşağı kaydırırken düğme içeriğin üstünden çekilir; yukarı kaydırınca, sayfa başına

@@ -1377,6 +1377,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince yerine dönüş, düz bildirimde yer değişmemesi. Kopyalar `tara.py` `kopya-sapma` ile bağlı.
 **Anahtar:** geri bildirim, alt menü, sabit öğe, telefon, 390 px, örtme, İngilizce Atölyesi, şablon
 
+### Geri bildirim düğmesi telefonda alt menüyü örttü (tekrar: resmî demo, olcum.js)
+**Nerede:** `sunucu/olcum/public/olcum.js` · Kıvılcım resmî demosu (15 Aralık 2026)
+**Ne oldu:** Bir önceki kayıtta şablon düzeltilmişti, ama resmî demolarda köşe düğmesini `olcum.js` çiziyor. Kıvılcım'da 390 px'te düğme (üst kenar 780 px) alt menünün (775 px) üstüne biniyordu.
+**Kök neden:** Aynı düğmenin iki uygulaması var (resmî demo için `olcum.js`, kurum için şablon). Düzeltme yalnız birine yapıldı; iki dosya birbirinin kopyası olmadığı için `kopya-sapma` farkı göremez.
+**Nasıl yakalandı:** Kıvılcım'ı sitede açmadan önceki kontrolde, telefon görünümünde.
+**Düzeltme:** Şablondaki alt çubuk izleyicisi `olcum.js`'e taşındı. Kaydırırken gizlenen düğme aşağı kaydığı için ölçüm düğmenin normal yerine göre yapılıyor. Yerel Kıvılcım'da düğme 711–759 px'e çıktı, menü 775 px'ten başlıyor.
+**Kural:** Geri bildirim düğmesinde yapılan her düzeltme iki dosyaya birlikte yapılır: `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js`. Birinin testine giren senaryo ötekinin testine de girer.
+**Koruma:** `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (site kontrolünde, şablon testinin yanında): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince dönüş, düz bildirimde yer değişmemesi, `data-dugme="yok"` iken hata olmaması. İki dosyayı tek kaynağa indirmek bu turda yapılmadı: resmî betik ölçüm de taşıyor, şablon ağ isteği göndermemeli.
+**Anahtar:** geri bildirim, alt menü, olcum.js, resmî demo, iki uygulama, Kıvılcım, telefon, 390 px
+
 ### Türkçe ziyaretçi her açılışta kullanılmayan İngilizce kataloğu indiriyordu
 **Nerede:** Emanet `web/index.html` (15 Aralık 2026)
 **Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) 4025 ms ile bütçeyi (4000 ms) aştı.
