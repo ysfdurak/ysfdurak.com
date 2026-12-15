@@ -44,7 +44,7 @@ def main():
     for depo, b in env.items():
         tur = b.get('tur', [])
         yuk = b.get('yuk') or []
-        if 'gizli' in tur:
+        if {'gizli', 'belge'} & set(tur):
             yk, gc, aj = '—', '—', '—'
         elif {'vps', 'worker'} & set(tur):
             adlar = [y for y in yuk if not y.startswith('depo:')]
@@ -56,7 +56,7 @@ def main():
         else:
             yk, gc = 'istemci performansı (her gün)', '— (sunucusuz)'
         a = b.get('ajan')
-        if 'gizli' in tur:
+        if {'gizli', 'belge'} & set(tur):
             aj = '—'
         elif a == 'depo' or (a or '').startswith('depo:'):
             aj = '✓ proje senaryosu' + (', yük altında her gece' if {'vps', 'worker'} & set(tur) and any(y in gece for y in yuk) else '')
