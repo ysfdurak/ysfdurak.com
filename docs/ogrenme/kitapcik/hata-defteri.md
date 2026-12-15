@@ -1586,6 +1586,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tests/cok-gozlu.test.mjs` → "M23 Excel çıktısında tarih, süre ve yüzde gerçek sayı hücresi…", "M9 İngilizce arayüzde Dashboard Excel sayfa adları ve başlıkları İngilizce" (destek-merkezi; düzeltme olmadan düşüyor).
 **Anahtar:** Destek, Excel, hücre türü, tarih metin, yüzde, i18n, nesne anahtarı
 
+### Sözlükte karşılığı olmayan Türkçe metin İngilizcede sessizce Türkçe kaldı (Pusula)
+**Nerede:** Pusula · `src/shared/i18n/en.json`, `ceviri/vite-ceviri.js`, `src/screens/SettingsPage.jsx`, `src/screens/ArchivePage.jsx` (15 Aralık 2026)
+**Ne oldu:** İngilizce arayüzde Ayarlar'daki Arşiv bölümü, Arşiv ekranı, kenar çubuğundaki "Arşiv" ve sonradan eklenen sunucu iletileri Türkçe kaldı; arşiv özelliğiyle (#37) gelen metinlerin hiçbiri sözlükte yoktu.
+**Kök neden:** Derleme yalnız sözlükte karşılığı olan metni çeviriyor, olmayanı uyarısız bırakıyor. Eksikleri listeleyen `ceviri/cikar.js` hiçbir testte ya da CI'da çalışmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** 33 karşılık eklendi, değişkenli metinler kalıba çevrildi (pusula-is-takip, dal claude/cok-gozlu-15-ara).
+**Kural:** Sözlüğe dayalı çeviride "eksik karşılık" bir test hatasıdır; yeni ekran sözlük güncellenmeden birleşmez.
+**Koruma:** `tests/unit/i18n.test.js` → "arayüzdeki Türkçe harfli her metnin İngilizce karşılığı var" (pusula-is-takip; düzeltme olmadan düşüyor). Türkçe harf içermeyen metinler ("Geri al") bu testle yakalanmaz; onlar için `ceviri/cikar.js` elle çalıştırılır.
+**Anahtar:** Pusula, i18n, en.json, eksik çeviri, cikar.js, sessiz Türkçe
+
+### Kısa sözlük girdisi koddaki kimliği ya da kullanıcının sütun adını çevirdi (Destek, ShiftFlow)
+**Nerede:** Destek Merkezi `lib/i18n/en.json`, `ceviri/donustur.mjs` · ShiftFlow `web/i18n.js`, `web/build_web.py` (15 Aralık 2026)
+**Ne oldu:** Destek'te işlem geçmişi için eklenen "personel" anahtarı İngilizce derlemede Personel raporunun kimliğini 'staff' yaptı; dil değişince adresteki `rapor=personel` Dönem özetine döndü; "mola" ve "vardiya" içe aktarma eş adlarını çevirdi. ShiftFlow'da masaüstü sözlüğü demoya eklenince "'Tarih' sütununda…" iletisi "'Date'" diye çevrildi, kullanıcının sütun adı değişti.
+**Kök neden:** İki derleme de sözlükte anahtarı olan her dizeyi bağlamına bakmadan çeviriyor; kimlik, eş ad, kullanıcı verisi ve arayüz metni ayrılmıyor. Tek sözcüklük girdiler veriyle ve kodla çakıştı.
+**Nasıl yakalandı:** Çok gözlü tarama düzeltme turunda, 15 Aralık 2026 (Destek'te M17 adres testi düştü; ShiftFlow'da dil denetimi örneği).
+**Düzeltme:** Destek'te çakışan anahtarlar kaldırıldı, alan adları çalışma anında çevriliyor; ShiftFlow'da `build_web.py` motor sözlüğünden yalnız ileti cümlelerini (yer tutuculu ya da ≥ 30 karakter) alıyor (dal claude/cok-gozlu-15-ara). Destek'te önceden var olan dört eş ad ("gün", "başlangıç", "bitiş", "saat") kullanıcıya soruldu.
+**Kural:** Sözlüğe tek sözcüklük ya da küçük harfli anahtar eklemeden önce kodda aynı dize kimlik, eş ad ya da veri olarak geçiyor mu diye bakılır; kimlikler sözlükte anahtar olamaz. Sözlük birleştirilince kullanıcı verisi örnekleriyle "değişmedi" denetimi yapılır.
+**Koruma:** Destek `tests/cok-gozlu-1.test.mjs` → "Sözlük kod kimliklerini (rapor, adres, içe aktarma eş adı) çevirmez"; `ShiftFlow/tools/dil-kontrol.mjs` → "Vardiya verisi / Toplanan Adet / 'Tarih' değişmez" örnekleri (düzeltme olmadan düşüyor).
+**Anahtar:** i18n, derleme çevirisi, sözlük çakışması, kimlik, eş ad, kullanıcı verisi çevrildi
+
+### Saklanan veri metni arayüz diline geçmedi (Destek)
+**Nerede:** Destek Merkezi · `lib/org.mjs` (düzey adları), `app/ui.tsx` (işlem geçmişi) (15 Aralık 2026)
+**Ne oldu:** Türkçe açılan alan İngilizceye geçince "All bölüms", "Bölüm level support", "Örnek çalışma alanı hazırlandı" görünüyordu; Türkçe geçmişte de "önceki durum: approved" gibi iç kodlar vardı.
+**Kök neden:** Düzey adları ve geçmiş olayları veri olarak alanın açıldığı dilde saklanıyor, ekranda çevrilmiyordu; İngilizce çoğul kuralı Türkçe sözcüğe "s" ekliyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** Düzey adı ve geçmiş satırı ekranda sözlükle çevriliyor (`__tVeri`, `eventLine`); Türkçe harfli ada "s" eklenmiyor; iç kodlar adlarıyla gösteriliyor (destek-merkezi, dal claude/cok-gozlu-15-ara).
+**Kural:** Dili değişebilen alanda saklanan sabit metin (düzey adı, olay adı, durum kodu) ekrana çeviriden geçerek yazılır; test alan bir dilde açılıp öbür dile geçilerek yapılır.
+**Koruma:** `tests/cok-gozlu-1.test.mjs` → "M7/M36 …", "M8/M72 …"; `tests/yuk/test_senaryo.py` → `test_m7_m8_turkce_alan_ingilizceye_gecince_duzey_adlari_gecmis_ve_baslik_ingilizce` (destek-merkezi; düzeltme olmadan düşüyor).
+**Anahtar:** Destek, i18n, veri metni, dil değişimi, çoğul, işlem geçmişi
+
+### Eksik sütun hatası düzenlemede "yeni dosyada kontrol edin" dedi (ShiftFlow)
+**Nerede:** ShiftFlow · `shiftflow/engine/session.py` `_commit` (15 Aralık 2026)
+**Ne oldu:** Adım silme, adım taşıma ve formüldeki yazım hatası "Rapor biçimi değişmiş olabilir; sütun adının yeni dosyada farklı yazılıp yazılmadığını kontrol edin" dedi; yeni dosya yoktu. Adım açıklaması iletide iki kez yazıyordu.
+**Kök neden:** Yeni dosyayla çalıştırma için yazılmış hata sınıfı düzenleme sırasında olduğu gibi gösteriliyordu; sarmalayan hata iç hatanın etiketini tekrarlıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama (iki incelemeci + doğrulayıcı), 15 Aralık 2026.
+**Düzeltme:** `_edit_error` iletiyi düzenleme bağlamına göre kuruyor (hangi özet ya da adım hangi sütunu kullanıyor, sütunu üreten adım sonra mı geliyor, "Bunu mu demek istediniz") (ShiftFlow, dal claude/cok-gozlu-15-ara).
+**Kural:** Aynı hata farklı bağlamlarda çıkıyorsa ileti bağlamı söyler; iletinin önerdiği eylem o anda yapılabilir olmalı.
+**Koruma:** `tests/test_cok_gozlu_c1.py` → `test_adim_silme_ve_formul_hatasi_baglamina_gore_anlatilir` (ShiftFlow; düzeltme olmadan düşüyor).
+**Anahtar:** ShiftFlow, MissingColumnError, bağlam, yanıltıcı ileti
+
 ## Claude'un çalışma ortamı
 
 ### Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı
