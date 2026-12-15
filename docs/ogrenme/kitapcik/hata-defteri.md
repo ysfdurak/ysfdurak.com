@@ -408,6 +408,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
+**Nerede:** `araclar/guvenlik/tara.py` → `olcum-soz`, `gizlilik-baglantisi` (15 Aralık 2026)
+**Ne oldu:** Haftalık tarama, ağ isteği göndermeyen geri bildirim düğmesini eklediğimiz gün Duruş, Kıyas, Sırdaş, WDL ve beş projede "ölçüm adresi var" diye YÜKSEK bulgu açtı. Hiçbirinde istek yoktu.
+**Kök neden:** Kural adresi dosyanın tamamında arıyordu; ortak şablon adresi yalnız başlık yorumunda ("ölçüm düğmesinin yerine budur") anıyor.
+**Nasıl yakalandı:** Açık tarama kaydı (ysfdurak.com #321) elle incelendi; şablonda ağ çağrısı olmadığı kodda görüldü.
+**Düzeltme:** Bütünü yorum olan satırlar aranmaz. Satır sonundaki yorum ve yorumdan sonra kod gelen satır aranmaya devam eder: şüphede kalan satır alarm verir.
+**Kural:** Yanlış YÜKSEK alarm da hatadır: gerçek sızıntı aralarında kaybolur. Ortak şablon değişince tarama kuralları o şablonla da koşulur.
+**Koruma:** `araclar/guvenlik/test_tara.py` → `OlcumSozu` (site kontrolü): gerçek şablon temiz geçer; yükleyici, protokolsüz adres, HTML etiketi ve yorumdan sonra gelen kod yakalanır.
+**Anahtar:** yanlış alarm, ölçüm, gizlilik sözü, tara.py, yorum satırı, geri-bildirim.js
+
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
 **Nerede:** Ortak ölçüm, `sunucu/olcum/public/olcum.js` (9 Aralık 2026, kullanıcı bildirdi)
 **Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı halde kendi ziyaretleri ölçüm panelinde görünmeye devam etti.
