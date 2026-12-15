@@ -1,0 +1,86 @@
+---
+// Eğitmenler için: rehberler, formlar ve uygulamalarla derste kullanılabilecek hazır uygulamalar.
+// Beklenen sonuçlar scripts/hesaplayicilar.test.mjs'teki rehber örnekleriyle aynıdır; değişirse burayı da güncelle.
+import Base from '../../../layouts/Base.astro';
+import Eposta from '../../../components/Eposta.astro';
+
+const uygulamalar = [
+  {
+    ad: 'Fotoğraftan REBA', ders: 'Ergonomi, iş sağlığı ve güvenliği', sure: '40 dakika, 2 kişilik gruplar',
+    adim: [
+      'Her grup yazdırılmış REBA formunu alır ve Duruş’taki örnek kareyi elle puanlar (yük 12 kg, orta kavrama, dakikada 4’ten fazla tekrar).',
+      'Sonra aynı kareyi Duruş’ta açıp noktaları otomatik buldurur ve kendi puanıyla karşılaştırır.',
+      'Gövde 20°, diz 10° olacak şekilde bir önlem senaryosu kurar ve önlemin ne olabileceğini yazar.',
+    ],
+    sonuc: 'Duruş’un ölçtüğü açılarla REBA 10, senaryoda 6. Gruplar arasındaki fark, gözle açı tahmininin etkisini tartışmak için kullanılır.',
+    bag: [['REBA rehberi', '/tr/rehber/reba-nasil-hesaplanir/'], ['Yazdırılabilir form', '/dosya/reba-formu.pdf'], ['Duruş', 'https://durus.ysfdurak.com/']],
+  },
+  {
+    ad: 'Standart süre ve gözlem sayısı', ders: 'İş etüdü', sure: '30 dakika, bireysel',
+    adim: [
+      'Rehberdeki 10 gözlemle ortalama, standart sapma ve bağıl hata elde hesaplanır.',
+      'Tempo %105 ve tolerans %12 ile normal ve standart süre bulunur, hesaplayıcıyla kontrol edilir.',
+      'Hedef hata ±%5’ten ±%2’ye indirilir: kaç gözlem gerekir ve bu neden maliyetlidir?',
+    ],
+    sonuc: 'Ortalama 12,39 sn, standart süre 14,78 sn. ±%2 için yaklaşık 27 gözlem gerekir.',
+    bag: [['Zaman etüdü rehberi', '/tr/rehber/zaman-etudu-nasil-yapilir/'], ['Video İş Etüdü', 'https://zaman-etudu.ysfdurak.com/']],
+  },
+  {
+    ad: 'Paketleme hattını dengele', ders: 'Üretim planlama, yalın üretim', sure: '40 dakika, 4 kişilik gruplar',
+    adim: [
+      'Yedi adımlı paketleme hattının süreleri ve 14 saniyelik takt verilir; gruplar işi dört kişiye dağıtır.',
+      'Her grup istasyon yüklerini hesaplayıcıya girip denge verimini ve darboğazı okur.',
+      'Sonuçlar karşılaştırılır: aynı verimi veren farklı dağıtımlar var mı?',
+    ],
+    sonuc: 'Başlangıç dağılımı %55, rehberdeki çözüm %86. Saatlik çıktı 164’ten 257 koliye çıkar.',
+    bag: [['Hat dengeleme rehberi', '/tr/rehber/hat-dengeleme-yamazumi/'], ['Takt zamanı rehberi', '/tr/rehber/takt-zamani-nedir/']],
+  },
+  {
+    ad: 'Atölye için Fine-Kinney tablosu', ders: 'İş sağlığı ve güvenliği', sure: '45 dakika, 3-4 kişilik gruplar',
+    adim: [
+      'Gruplar okulun atölyesinde ya da laboratuvarında en az beş tehlike belirler.',
+      'Olasılık, frekans ve şiddet puanları Excel tablosunda listeden seçilir; risk puanı ve sınıfı hesaplanır.',
+      'En yüksek iki risk için önlem yazılır ve kalan risk yeniden puanlanır.',
+    ],
+    sonuc: 'Tek doğru cevap yoktur. Aynı tehlikeye farklı puan veren grupların gerekçesi tartışılır.',
+    bag: [['Fine-Kinney rehberi', '/tr/rehber/fine-kinney-risk-analizi/'], ['Excel tablosu', '/dosya/fine-kinney-tablosu.xlsx']],
+  },
+  {
+    ad: 'Aynı veriyle SQL, Excel ve Power BI', ders: 'Veri analizi, veritabanı', sure: 'Dönem boyunca',
+    adim: [
+      'Kesit’te dersler ve alıştırmalar tarayıcıda açılır; öğrenci hesap açmaz, program kurmaz.',
+      'Öğrenci kendi veritabanında çalışmak isterse Kesit SQL’den veri paketini indirir.',
+    ],
+    sonuc: 'İlerleme öğrencinin kendi tarayıcısında tutulur; eğitmen paneli yoktur.',
+    bag: [['Kesit', 'https://ysfdurak.github.io/']],
+  },
+];
+---
+
+<Base lang="tr" title="Eğitmenler için ücretsiz ders uygulamaları: iş etüdü, ergonomi, İSG" titleSuffix={false}
+  description="Endüstri mühendisliği, iş etüdü, ergonomi ve İSG derslerinde kullanılabilecek beş hazır uygulama: form, hesaplayıcı, örnek veri ve beklenen sonuçlarla." path="/tr/egitmenler/">
+  <article class="wrap project guide">
+    <p class="crumb"><a href="/tr/rehber/">Rehber</a></p>
+    <h1>Derste kullanabileceğiniz uygulamalar</h1>
+    <div class="prose">
+      <p>Sitedeki rehberler, formlar ve uygulamalar derslerde <strong>izin almadan ve ücretsiz</strong> kullanılabilir. Aşağıda süresi, adımları ve beklenen sonucu belli beş uygulama var. Uygulamalar tarayıcıda çalışır; kurulum ve öğrenci hesabı gerekmez.</p>
+      {uygulamalar.map((u, i) => (
+        <section>
+          <h2>{i + 1}. {u.ad}</h2>
+          <p><strong>Ders:</strong> {u.ders}<br /><strong>Süre:</strong> {u.sure}</p>
+          <ol>{u.adim.map((a) => <li>{a}</li>)}</ol>
+          <p><strong>Beklenen sonuç:</strong> {u.sonuc}</p>
+          <p class="form-indir">{u.bag.map(([ad, url]) => <a class="btn kucuk" href={url}>{ad}</a>)}</p>
+        </section>
+      ))}
+      <h2>Bilmeniz gerekenler</h2>
+      <ul>
+        <li>Örnek veriler sentetiktir. Uygulamalardaki puanlar karar destek içindir; uzman değerlendirmesinin yerine geçmez.</li>
+        <li>Öğrenciler işyerinde ya da atölyede kişi görüntüsü çekecekse önce izin alın. <a href="/tr/rehber/zaman-etudu-video-cekimi-calisan-bilgilendirme/">Çalışan bilgilendirme şablonu</a> yardımcı olur.</li>
+        <li>Duruş ve Video İş Etüdü’nde görüntü öğrencinin cihazında kalır.</li>
+      </ul>
+      <h2>Derste kullandınız mı?</h2>
+      <p>Neyin işe yaradığını ve neyin eksik kaldığını yazarsanız sonraki sürümü ona göre düzeltirim: <Eposta lang="tr" konu="Derste kullanım" /></p>
+    </div>
+  </article>
+</Base>

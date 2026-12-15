@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Hat dengeleme nedir? Yamazumi grafiği ve denge verimi (örnekli)"
 description: "Hat dengeleme adım adım: takt zamanı, en az istasyon sayısı, denge verimi ve Yamazumi grafiği. Darboğazı olan bir paketleme hattının yeniden dengelenmesi örneği."
-updated: "2026-11-16"
+updated: "2026-12-15"
 image: "/img/video-zaman-etudu/og.jpg"
 alt: "/en/guides/yamazumi-line-balancing/"
 tool:
@@ -19,6 +19,11 @@ tool:
   <img src="/img/rehber/hat-dengeleme/koli-bantlama.webp" width="1200" height="900" alt="Depodaki paketleme masasında koliyi bantlayan bir çalışan" loading="lazy" decoding="async" />
   <figcaption>Paketleme hattında her istasyonun yükü takta ne kadar yakınsa hat o kadar dengelidir.</figcaption>
 </figure>
+
+## Hat dengeleme hesaplayıcı
+
+<div class="ka" data-hesap="hat"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
 
 ## Temel hesaplar
 

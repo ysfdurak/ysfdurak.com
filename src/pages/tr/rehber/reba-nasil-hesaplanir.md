@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "REBA nedir, nasıl hesaplanır? Adım adım örnek"
-description: "REBA ergonomik risk analizi adım adım: gövde, boyun, bacak, kol ve bilek puanları, yük, kavrama ve aktivite. Depo örneğiyle hesap ve risk düzeyleri."
-updated: "2026-11-16"
+title: "REBA nedir, nasıl hesaplanır? Tablolar, hesaplayıcı ve Excel formu"
+description: "REBA adım adım: Tablo A, B ve C, sayfa içi hesaplayıcı, ücretsiz Excel ve PDF form, depo örneği, risk düzeyleri ve önlem sonrası karşılaştırma."
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/reba-assessment/"
 tool:
@@ -21,6 +21,13 @@ tool:
 </figure>
 
 Aşağıda her adımı, bir depo çalışanının alçak paletten koli alması örneğiyle hesaplıyorum.
+
+## REBA hesaplayıcı
+
+<div class="ka" data-hesap="reba"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> yazdırılabilir REBA formu ve kendisi hesaplayan Excel dosyası (önce ve sonra sütunlu). <a class="btn kucuk" href="/dosya/reba-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-formu.pdf" download>PDF</a></p>
 
 ## REBA ne zaman kullanılır?
 
@@ -58,7 +65,14 @@ Daha çok masa başı ve üst ekstremite ağırlıklı işlerde RULA, tekrarlı 
 
 **Örnekte:** gövde 45° → **3**, boyun 25° → **2**, bacak iki ayakta (1) + diz 40° (+1) → **2**.
 
-Bu üç puan REBA'nın **Tablo A**'sında kesiştirilir. Örnekte Tablo A sonucu **5**.
+Bu üç puan **Tablo A**’da kesiştirilir: satırda gövde, sütunda boyun ve altında bacak puanı. Örnekte gövde 3, boyun 2, bacak 2 → **5**.
+
+<div class="table-wrap reba-tablo" role="region" aria-label="REBA Tablo A" tabindex="0">
+<table id="tablo-a">
+<thead><tr><th rowspan="2">Gövde ↓ · bacak →</th><th colspan="4">Boyun 1</th><th colspan="4">Boyun 2</th><th colspan="4">Boyun 3</th></tr><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>1</td><td>2</td><td>3</td><td>4</td><td>3</td><td>3</td><td>5</td><td>6</td></tr><tr><th scope="row">2</th><td>2</td><td>3</td><td>4</td><td>5</td><td>3</td><td>4</td><td>5</td><td>6</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th scope="row">3</th><td>2</td><td>4</td><td>5</td><td>6</td><td>4</td><td><strong>5</strong></td><td>6</td><td>7</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th scope="row">4</th><td>3</td><td>5</td><td>6</td><td>7</td><td>5</td><td>6</td><td>7</td><td>8</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th scope="row">5</th><td>4</td><td>6</td><td>7</td><td>8</td><td>6</td><td>7</td><td>8</td><td>9</td><td>7</td><td>8</td><td>9</td><td>9</td></tr></tbody>
+</table>
+</div>
 
 ### Yük puanı
 
@@ -90,7 +104,14 @@ Bu üç puan REBA'nın **Tablo A**'sında kesiştirilir. Örnekte Tablo A sonucu
 
 **Örnekte:** üst kol 50° → **3**, ön kol 110° → **2**, bilek 20° → **2**.
 
-Bu üç puan **Tablo B**'de kesiştirilir. Örnekte Tablo B sonucu **5**.
+Bu üç puan **Tablo B**’de kesiştirilir: satırda üst kol, sütunda ön kol ve altında bilek puanı. Örnekte üst kol 3, ön kol 2, bilek 2 → **5**.
+
+<div class="table-wrap reba-tablo" role="region" aria-label="REBA Tablo B" tabindex="0">
+<table id="tablo-b">
+<thead><tr><th rowspan="2">Üst kol ↓ · bilek →</th><th colspan="3">Ön kol 1</th><th colspan="3">Ön kol 2</th></tr><tr><th>1</th><th>2</th><th>3</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>2</td><td>2</td><td>1</td><td>2</td><td>3</td></tr><tr><th scope="row">2</th><td>1</td><td>2</td><td>3</td><td>2</td><td>3</td><td>4</td></tr><tr><th scope="row">3</th><td>3</td><td>4</td><td>5</td><td>4</td><td><strong>5</strong></td><td>5</td></tr><tr><th scope="row">4</th><td>4</td><td>5</td><td>5</td><td>5</td><td>6</td><td>7</td></tr><tr><th scope="row">5</th><td>6</td><td>7</td><td>8</td><td>7</td><td>8</td><td>8</td></tr><tr><th scope="row">6</th><td>7</td><td>8</td><td>8</td><td>8</td><td>9</td><td>9</td></tr></tbody>
+</table>
+</div>
 
 ### Kavrama puanı
 
@@ -105,7 +126,14 @@ Tutamaksız koli → **+1**. **Skor B = 5 + 1 = 6**.
 
 ## 3. Tablo C ve aktivite puanı
 
-Skor A ile Skor B, REBA'nın **Tablo C**'sinde kesiştirilir. Skor A 7 ve Skor B 6 için Tablo C sonucu **9**.
+Skor A (satır) ile Skor B (sütun) **Tablo C**’de kesiştirilir. Skor A 7 ve Skor B 6 → **9**.
+
+<div class="table-wrap reba-tablo" role="region" aria-label="REBA Tablo C" tabindex="0">
+<table id="tablo-c">
+<thead><tr><th>Skor A ↓ · B →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>7</td><td>7</td></tr><tr><th scope="row">2</th><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td><td>5</td><td>6</td><td>6</td><td>7</td><td>7</td><td>8</td></tr><tr><th scope="row">3</th><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>7</td><td>8</td><td>8</td><td>8</td></tr><tr><th scope="row">4</th><td>3</td><td>4</td><td>4</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td><td>9</td></tr><tr><th scope="row">5</th><td>4</td><td>4</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><th scope="row">6</th><td>6</td><td>6</td><td>6</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><th scope="row">7</th><td>7</td><td>7</td><td>7</td><td>8</td><td>9</td><td><strong>9</strong></td><td>9</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td></tr><tr><th scope="row">8</th><td>8</td><td>8</td><td>8</td><td>9</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td></tr><tr><th scope="row">9</th><td>9</td><td>9</td><td>9</td><td>10</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td><td>12</td><td>12</td><td>12</td></tr><tr><th scope="row">10</th><td>10</td><td>10</td><td>10</td><td>11</td><td>11</td><td>11</td><td>11</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr><tr><th scope="row">11</th><td>11</td><td>11</td><td>11</td><td>11</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr><tr><th scope="row">12</th><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr></tbody>
+</table>
+</div>
 
 Son olarak aktivite puanı eklenir, her biri +1:
 
@@ -171,3 +199,7 @@ Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (d
 Açıları sahada açıölçerle ölçmek zordur. Fotoğraf veya videodan bir kare seçip eklem noktalarını işaretlemek daha hızlıdır ve kayıt olarak saklanabilir.
 
 [Duruş](https://durus.ysfdurak.com/) bu işi tarayıcıda yapar: eklem noktalarını görüntüden otomatik bulur, açıları ölçer, REBA, RULA ve OWAS'ı birlikte puanlar ve sonucu Excel ya da PDF rapor olarak verir. Görüntü cihazınızdan çıkmaz, kurulum ve hesap gerekmez. Bu yazıdaki örnek hesap da Duruş'un REBA tablolarıyla doğrulandı.
+
+## Kaynaklar
+
+- Hignett, S. ve McAtamney, L. (2000). Rapid Entire Body Assessment (REBA). *Applied Ergonomics*, 31(2), 201–205.

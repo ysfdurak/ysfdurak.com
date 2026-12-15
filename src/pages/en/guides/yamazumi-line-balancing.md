@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Line balancing with a Yamazumi chart: takt time, balance efficiency and a worked example"
-description: "Line balancing step by step: takt time, minimum number of stations, balance efficiency and the Yamazumi chart, with a packing line rebalanced from 164 to 257 cartons an hour without adding people."
-updated: "2026-12-06"
+title: "Yamazumi chart and line balancing: meaning, calculator and worked example"
+description: "What a Yamazumi chart means and how to balance a line: balance efficiency calculator, takt time, minimum stations and a packing line raised from 164 to 257 cartons an hour."
+updated: "2026-12-15"
 image: "/img/video-zaman-etudu/og.jpg"
 topic: "Yamazumi & balance efficiency"
 group: "time-study"
@@ -15,12 +15,17 @@ tool:
   shot: "/img/video-zaman-etudu/yamazumi-en.webp"
 ---
 
-**Short answer:** Line balancing means sharing the steps of a job between stations or people so that no one's load exceeds the **takt time** and the loads are as even as possible. The most loaded station sets the speed of the whole line. A station loaded above takt is a **bottleneck**: the line cannot keep up with demand. Stations loaded far below takt spend part of every cycle waiting. A **Yamazumi chart** (Japanese for "stacked up") shows each station's steps as stacked blocks against a takt line, so the imbalance is visible at a glance.
+**Short answer:** Line balancing means sharing the steps of a job between stations or people so that no one's load exceeds the **takt time** and the loads are as even as possible. The most loaded station sets the speed of the whole line. A station loaded above takt is a **bottleneck**: the line cannot keep up with demand. Stations loaded far below takt spend part of every cycle waiting. A **Yamazumi chart** (from the Japanese for "stack up") shows each station's steps as stacked blocks against a takt line, so the imbalance is visible at a glance.
 
 <figure class="rehber-gorsel rehber-foto">
   <img src="/img/rehber/hat-dengeleme/koli-bantlama.webp" width="1200" height="900" alt="Worker taping a carton at a warehouse packing table" loading="lazy" decoding="async" />
   <figcaption>On a packing line, the closer each station's load is to takt, the better balanced the line is.</figcaption>
 </figure>
+
+## Line balance calculator
+
+<div class="ka" data-hesap="hat"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
 
 ## The basic calculations
 

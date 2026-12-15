@@ -13202,6 +13202,154 @@
     {
       "id": "kq-hata-defteri-141",
       "tur": "yaz",
+      "soru": "REBA rehberi \"Tabloda kesiştirilir\" diyordu, tablo sayfada yoktu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı \"tablodan\" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89). Kök neden: Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi. Düzeltme: Tablolar, sayfa içi hesaplayıcı (`public/js/hesaplayicilar.js`), Excel ve PDF formlar, kaynakça. Kural: \"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez. Koruma: `scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.",
+      "ozet": {
+        "konu": "REBA rehberi \"Tabloda kesiştirilir\" diyordu, tablo sayfada yoktu",
+        "arka": "**Nerede:** ysfdurak.com · `reba-nasil-hesaplanir.md`, `reba-assessment.md`, iki NIOSH rehberi (15 Aralık 2026)\n\n**Ne oldu:** Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı \"tablodan\" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89).\n\n**Kök neden:** Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi.\n\n**Nasıl yakalandı:** Search Console'da REBA rehberinin \"Tarandı, dizine eklenmedi\" olduğu görülünce sayfa okunurken.\n\n**Düzeltme:** Tablolar, sayfa içi hesaplayıcı (`public/js/hesaplayicilar.js`), Excel ve PDF formlar, kaynakça.\n\n**Kural:** \"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez.\n\n**Koruma:** `scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.",
+        "nerede": "ysfdurak.com · `reba-nasil-hesaplanir.md`, `reba-assessment.md`, iki NIOSH rehberi (15 Aralık 2026)",
+        "ne": "Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı \"tablodan\" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89). Kök neden: Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi. Kural: \"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez.",
+        "olay": "Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı \"tablodan\" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89).",
+        "kok": "Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi.",
+        "yakalama": "Search Console'da REBA rehberinin \"Tarandı, dizine eklenmedi\" olduğu görülünce sayfa okunurken.",
+        "duzeltme": "Tablolar, sayfa içi hesaplayıcı (`public/js/hesaplayicilar.js`), Excel ve PDF formlar, kaynakça.",
+        "kural": "\"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez.",
+        "koruma": "`scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "rehber",
+        "REBA",
+        "NIOSH",
+        "tablo eksik",
+        "hesaplayıcı",
+        "form",
+        "Search Console",
+        "SEO"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `reba-nasil-hesaplanir.md`, `reba-assessment.md`, iki NIOSH rehberi (15 Aralık 2026)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Rehber Tablo A, B ve C'nin sonucunu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### REBA rehberi \"Tabloda kesiştirilir\" diyordu, tablo sayfada yoktu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-139k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi. Ne yaparsın?",
+      "cevap": "\"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez. Koruma: `scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.",
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "rehber",
+        "REBA",
+        "NIOSH",
+        "tablo eksik",
+        "hesaplayıcı",
+        "form",
+        "Search Console",
+        "SEO"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `reba-nasil-hesaplanir.md`, `reba-assessment.md`, iki NIOSH rehberi (15 Aralık 2026)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Rehber Tablo A, B ve C'nin sonucunu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### REBA rehberi \"Tabloda kesiştirilir\" diyordu, tablo sayfada yoktu"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-140",
+      "tur": "yaz",
+      "soru": "300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres \"Keşfedildi, dizine eklenmedi\" durumundaydı. Kök neden: Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı. Düzeltme: Yalnız gösterim alan 20 kelime dizine açık; 280'i `noindex,follow` taşır ve site haritasında yok. Sayfalar ziyaretçi için durur. Kural: Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür. Koruma: İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.",
+      "ozet": {
+        "konu": "300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı",
+        "arka": "**Nerede:** İngilizce Atölyesi · `tools/yds-kelime-sayfalari.mjs` (Aralık 2026)\n\n**Ne oldu:** Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres \"Keşfedildi, dizine eklenmedi\" durumundaydı.\n\n**Kök neden:** Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı.\n\n**Nasıl yakalandı:** Search Console'daki dizin raporunda adresler türlerine göre sayılınca.\n\n**Düzeltme:** Yalnız gösterim alan 20 kelime dizine açık; 280'i `noindex,follow` taşır ve site haritasında yok. Sayfalar ziyaretçi için durur.\n\n**Kural:** Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür.\n\n**Koruma:** İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.",
+        "nerede": "İngilizce Atölyesi · `tools/yds-kelime-sayfalari.mjs` (Aralık 2026)",
+        "ne": "Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres \"Keşfedildi, dizine eklenmedi\" durumundaydı. Kök neden: Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı. Kural: Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür.",
+        "olay": "Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres \"Keşfedildi, dizine eklenmedi\" durumundaydı.",
+        "kok": "Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı.",
+        "yakalama": "Search Console'daki dizin raporunda adresler türlerine göre sayılınca.",
+        "duzeltme": "Yalnız gösterim alan 20 kelime dizine açık; 280'i `noindex,follow` taşır ve site haritasında yok. Sayfalar ziyaretçi için durur.",
+        "kural": "Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür.",
+        "koruma": "İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "SEO",
+        "noindex",
+        "site haritası",
+        "şablon sayfa",
+        "YDS",
+        "Keşfedildi dizine eklenmedi",
+        "Search Console"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · `tools/yds-kelime-sayfalari.mjs` (Aralık 2026)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Aynı şablondan 300 YDS kelime sayfası…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### 300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-140k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı. Ne yaparsın?",
+      "cevap": "Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür. Koruma: İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.",
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "SEO",
+        "noindex",
+        "site haritası",
+        "şablon sayfa",
+        "YDS",
+        "Keşfedildi dizine eklenmedi",
+        "Search Console"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi · `tools/yds-kelime-sayfalari.mjs` (Aralık 2026)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Aynı şablondan 300 YDS kelime sayfası…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### 300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-141",
+      "tur": "yaz",
       "soru": "Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 390 px ekranda \"Geri bildirim ver\" düğmesi alt gezinme çubuğundaki \"Profil\" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi. Kök neden: Düğme her sayfada alttan 16 px'e sabitti; şablon testinin sayfasında alt menü yoktu. Düzeltme: Düğme, altında alta yapışık ve düğme/bağlantı içeren sabit bir çubuk varsa onun üstüne çıkar; çubuk sonradan çizilirse ya da gizlenirse yeri güncellenir. Bütün kopyalar eşitlendi. Kural: Sayfaya sonradan eklenen sabit (fixed) öğe, alt menüsü olan bir sayfada 390 px'te denenir; kontrol öğesinin görünmesi yetmez, ortasına gerçekten tıklanır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince yerine dönüş, düz bildirimde yer değişmemesi. Kopyalar `tara.py` `kopya-sapma` ile bağlı.",
       "ozet": {

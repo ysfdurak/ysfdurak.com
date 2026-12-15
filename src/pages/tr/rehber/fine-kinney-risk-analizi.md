@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Fine-Kinney risk analizi nasıl yapılır? Puan tabloları ve depo örneği"
-description: "Fine-Kinney yöntemi: Risk = Olasılık × Frekans × Şiddet. Puan tabloları, risk sınıfları, 5×5 matrisle farkı ve depodan iki örnekle adım adım hesap."
-updated: "2026-11-16"
+title: "Fine-Kinney risk analizi: hesaplayıcı, puan tabloları ve Excel örneği"
+description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, olasılık, frekans ve şiddet tabloları, ücretsiz Excel ve PDF form, depodan iki örnek ve 5×5 matris farkı."
+updated: "2026-12-15"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
@@ -22,6 +22,13 @@ tool:
 > Risk = Olasılık × Frekans × Şiddet
 
 Olasılık zararın ne kadar muhtemel olduğunu, frekans çalışanın tehlikeye ne sıklıkla maruz kaldığını, şiddet zarar gerçekleşirse sonucun ne kadar ağır olacağını gösterir. Sonuç 20'nin altındaysa risk kabul edilebilir, **400 ve üzerindeyse tolerans gösterilemez**: önlem hemen alınmalıdır, gerekirse iş durdurulur. Türkiye'de iş sağlığı ve güvenliği risk değerlendirmesinde en yaygın kullanılan yöntemlerden biridir.
+
+## Fine-Kinney hesaplayıcı
+
+<div class="ka" data-hesap="fk"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
+<script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> 40 satırlık, risk puanını ve sınıfını hesaplayan Excel tablosu ve yazdırılabilir PDF. <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.pdf" download>PDF</a></p>
 
 ## Puan tabloları
 
@@ -128,3 +135,8 @@ Sık tekrarlanan işlerde (ergonomi, gürültü, kimyasal maruziyet) frekans ön
 ## Ergonomik riskleri tabloya dönüştürmek
 
 [Duruş](https://durus.ysfdurak.com/), istasyonlarda yaptığınız ergonomi analizlerinden (REBA, RULA, NIOSH, OCRA ve diğerleri) Fine-Kinney ya da 5×5 risk tablosu oluşturur. Olasılık analiz sonucundan, frekans görev süresinden, şiddet tehlike türünden başlangıç değeri olarak önerilir; uzman her satırı işyerine göre düzeltir. Önlemleri ve önlem sonrası yeniden ölçümü takip eder, tabloyu PDF rapora ekler.
+
+## Kaynaklar
+
+- Fine, W. T. (1971). Mathematical evaluations for controlling hazards. *Journal of Safety Research*, 3(4), 157–166.
+- Kinney, G. F. ve Wiruth, A. D. (1976). *Practical Risk Analysis for Safety Management*. NWC TP 5865.
