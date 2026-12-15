@@ -2106,14 +2106,6 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'kivilcim',
-    kurulum: {
-      rehber: GH + 'kivilcim-zihin-oyunlari/blob/main/KURULUM.md',
-      paketler: GH + 'kivilcim-zihin-oyunlari/releases',
-      yollar: {
-        tr: ['Kurum ağındaki web sunucusuna kopyalanır (IIS, nginx); sunucu programı gerekmez', 'Kurum kopyasında kullanım ölçümü yok; geri bildirim adresi kurum ayarlar ya da kapatır', 'Paket SHA256 ile doğrulanır'],
-        en: ['Copy to any internal web server (IIS, nginx); no server program needed', 'No usage analytics in the organisation copy; the organisation sets or turns off the feedback address', 'Package verified with SHA256'],
-      },
-    },
     caseStudy: {
       tr: { role: 'Kendi oyun molalarım için başladım, sonra 7 alanda 50 oyuna büyüttüm. Hangi alanların olacağı, 10 düzeyli zorluk ve yıldız eşikleri, hesap gerektirmeyen tasarım ve projeyi bu kapsamla kapatma kararı benden; kod yapay zekâ (Claude) ile yazıldı.' },
       en: { role: 'I started it for my own short breaks and grew it to 50 games in 7 areas. The areas, the 10-level difficulty and star thresholds, the no-account design and the decision to close the project at this scope are mine; the code was written with AI (Claude).' },
