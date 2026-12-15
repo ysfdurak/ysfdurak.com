@@ -265,6 +265,9 @@ function dosyaDonustur(dosya) {
     if (kod.length > 1 && !(n.type === 'BinaryExpression')) yeni = '(' + yeni + ')';
     // İlk iki öğe ifade ise ('a' yok) sayı toplaması olmasın: başa boş dize
     if (kod.length > 1 && kod[0].lit === undefined && kod[1].lit === undefined) yeni = (n.type === 'BinaryExpression' ? "'' + " : "('' + ") + yeni.replace(/^\(/, '');
+    // Önündeki karakter bir tanımlayıcıya aitse (return'Metin' → return__('Metin')) araya boşluk girer; yoksa iki
+    // sözcük birleşip yeni bir ad olur ve sayfa ReferenceError verir (Kıvılcım, 15 Aralık 2026).
+    if (n.start > 0 && /[\w$]/.test(kaynak[n.start - 1]) && /^[\w$(]/.test(yeni)) yeni = ' ' + yeni;
     ms.overwrite(n.start, n.end, yeni);
     degisen++;
   }

@@ -68,3 +68,12 @@ function f(n) { return 'Toplam ' + n + ' kayıt bulundu'; }`);
   assert.match(k, /const DURUM = __n\('Kayıt bekliyor'\)/);
   assert.match(k, /__\('Toplam \{0\} kayıt bulundu', \[n\]\)/);
 });
+
+test('return\'Metin\': sarılan ifade önündeki anahtar sözcüğe yapışmaz (Kıvılcım, 15 Aralık 2026)', () => {
+  const d = proje(`function f(id){if(id==='a')return'{n} şerit · hız'.replace('{n}',3);return'Kısa tur 60 saniye'}`);
+  calistir('donustur.mjs', d);
+  const k = oku(d);
+  assert.doesNotMatch(k, /return__/);
+  assert.match(k, /return __\('Kısa tur 60 saniye'\)/);
+  new Function(k);   // sözdizimi bozulmadı
+});

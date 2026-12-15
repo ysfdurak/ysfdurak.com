@@ -2234,6 +2234,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, veri adı, liste bağlacı, ListFormat, harici veri, görünen metin testi, Nabız Analiz
 
 
+### Dönüştürücü return'Metin'i return__('Metin') yaptı
+**Nerede:** `araclar/i18n/donustur.mjs` · Kıvılcım İngilizce sürümü (15 Aralık 2026)
+**Ne oldu:** Sıkıştırılmış kodda `return'…'` (anahtar sözcükle dize arasında boşluk yok) `return__('…')` oldu. Bu tek bir ad gibi okunduğu için oyun açılırken `ReferenceError: return__ is not defined` çıktı (Dikkat Pisti, düzey özeti).
+**Kök neden:** Araç ifadeyi kaynak aralığıyla değiştiriyordu, ama önündeki karaktere bakmıyordu. Dize tırnakla başladığı için önceden ayrı duruyordu; `__(` ise bir tanımlayıcıya yapışır.
+**Nasıl yakalandı:** Dönüşümden hemen sonra Türkçe erişilebilirlik testinde (50 oyun açılıyor) bir oyun açılamadı.
+**Düzeltme:** Önceki karakter harf, rakam, `_` ya da `$` ise yeni ifadenin önüne boşluk konuyor. Kıvılcım'daki iki yer elle düzeltildi.
+**Kural:** Kodu metin olarak yeniden yazan araç, yazdığı parçanın komşu karakterle yeni bir sözcük oluşturmadığını denetler. Dönüşümden sonra ilk iş sözdizimi denetimi ve uygulamanın bütün ekranlarını açan test çalıştırmaktır.
+**Koruma:** `araclar/i18n/donustur.test.mjs` "return'Metin'" testi (site kontrolünde); düzeltme olmadan kırmızı olduğu denendi.
+**Anahtar:** donustur, i18n, return, sıkıştırılmış kod, ReferenceError, Kıvılcım
+
+### İngilizce ekranda Türkçe kaldı, çeviri denetimi "tam" dedi (büyük harfli kısa sözcük, ad özelliği, yamalanan metin)
+**Nerede:** Kıvılcım İngilizce sürümü (15 Aralık 2026)
+**Ne oldu:** `i18n_kontrol.py` "çeviri tam" derken ekranda Türkçe metin kaldı. İlk tarama 40'tan fazla Türkçe metin buldu: oyun adları, "TUR 1", "KALAN", "ONAY", "EVET/HAYIR", "SAYI TEK Mİ, ÇİFT Mİ?", SVG içindeki "KAT", nota adı "Sol" ("Left" diye çevrildi). Ayrıca Türkçe açıklamalara sonradan uygulanan düzeltmeler İngilizcede eşleşmedi; bunun sonucunda İngilizce metin eski kuralı anlattı.
+**Kök neden:** Denetleyici ve dönüştürücü yalnız ASCII büyük harfli dizeyi (TEK, ONAY) kod sayıyor. `name:` özelliğini ve kimlik gibi kullanılan adları sarmıyor. Kodun Türkçe metin üzerinde yaptığı `.replace()` yamalarını göremiyor. Aynı Türkçe sözcüğün iki anlamı olabiliyor (Sol: yön ve nota; Orta: düzey ve kule).
+**Nasıl yakalandı:** Ekranı açıp görünen metne bakan test (`gorunen_turkce.js`) bütün oyunlarda çalıştırıldı.
+**Düzeltme:** Görünen metinler sarıldı. Kimlik gibi taşınan adlar en sonda bir kez çevriliyor (`ceviri-son.js`). Yamalanan açıklamaların İngilizcesi son anlamıyla yazıldı. İki anlamlı sözcükler bağlamla çevriliyor (`__c('kule','Orta')`), notalar dile göre ayrı dizi.
+**Kural:** İngilizce sürüm statik denetimle "bitti" sayılmaz. Bütün ekranları ve her oyunun kartını, ilk ekranını ve ilk yanıtını İngilizce açan görünen metin testi CI'da olur. Metni ekranda gösterip yanıtla da karşılaştıran oyunlarda doğru yanıtın iki dilde de doğru sayıldığı ayrıca denenir.
+**Koruma:** Kıvılcım `tests/ingilizce_test.py` ve `tests/dogru_yanit_test.py` (CI). Denetleyicinin büyük harf kuralı değiştirilmedi: kısa ASCII büyük harfli dizeler (CSS, kod, birim) çoğunlukla gerçekten koddur; ayırt etmek için ekrana bakmak gerekir.
+**Anahtar:** i18n, görünen Türkçe, büyük harf, name özelliği, replace yaması, bağlam, Kıvılcım
+
+### Katalog temizliği, kodda adla çağrılan iletileri sildi
+**Nerede:** `i18n_kontrol.py --temizle` · Kıvılcım (15 Aralık 2026)
+**Ne oldu:** Kullanılmayan iletiler temizlenince oyun ve kategori adları da silindi. Bu adlar `__(g.name)` ile çağrılıyordu. Ekranda bütün adlar Türkçeye döndü, denetleyici yine "tam" dedi.
+**Kök neden:** Denetleyici yalnız kodda yazılı duran iletiyi görüyor. Değişkenle çağrılan ileti ona göre kullanılmıyor.
+**Nasıl yakalandı:** Temizlikten sonra İngilizce görünen metin testi kırmızı oldu.
+**Düzeltme:** Adla çağrılan iletiler `i18n.json` → `harici_metin` listesine yazıldı; denetleyici bu listeyi kullanılan sayıyor ve katalogda olmasını şart koşuyor.
+**Kural:** `__(değişken)` ile çevrilen her metin `harici_metin`'e girer. `--temizle`'den sonra görünen metin testi yeniden çalıştırılır.
+**Koruma:** `harici_metin` (i18n_kontrol eksik sayar) ve Kıvılcım `tests/ingilizce_test.py` (CI).
+**Anahtar:** i18n, temizle, harici_metin, dinamik anahtar, Kıvılcım
+
 ### Sarılmış tek kelime katalogda yoktu, denetim "tam" dedi
 **Nerede:** Zimmet, `web/app.js` boş liste metni · ortak `araclar/i18n/i18n_kontrol.py` (10 Aralık 2026)
 **Ne oldu:** PR'da yeşil olan Zimmet, birleştikten sonraki gün main'de kırmızıya döndü: İngilizce ekranda "Yok." kaldı. Kodda `__('Yok.')` vardı, katalogda yalnız "Yok" vardı.
