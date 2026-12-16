@@ -39,6 +39,18 @@ Her projede:
 
 Yarım kalan ya da önceden taranan projeler (kullanıcı kararı) en sona kalır.
 
+## Katmanlar (16 Aralık 2026, kullanıcı kararı)
+
+| Katman | Ne zaman | Ne yapar |
+|---|---|---|
+| **1. Kesin kurallar** | her PR | `sablonlar/ekran-testleri` (sekiz bölüm) ve `tara.py` › `kosmayan-test`. Bulgu PR'ı durdurur |
+| **2. Görüntüyle inceleme** | arayüz değişince | Ekranlar 360 ve 1366 pikselde çekilir, aşağıdaki sorular sorulur. Sonuç "aday"dır, kullanıcıya gider, PR'ı durdurmaz |
+| **3. Gerçek cihaz** | yayından önce | Excel, kullanıcının bilgisayarında Claude tarafından açılır; telefonda kamera ve paylaşım için iki dakikalık liste |
+
+2. katmanın soruları: Çizimden ne yapılacağı anlaşılıyor mu? Yöntem bu işe uyuyor mu? Bu alan gerekli mi, hangi sonucu değiştiriyor?
+Yalnız bir sektöre mi hitap ediyor? Aynı şey iki yerde mi? Kullanıcının yakaladığı her yeni sorun önce 1. katmana kural, olmuyorsa
+2. katmana soru olur. 2. katman önce Duruş'ta denenir; kullanıcının itiraz listesiyle kaçını bulduğu sayılır.
+
 ## Akış (iki incelemeci + doğrulayıcı; 14–17 Aralık projeleri böyle tarandı)
 
 1. Uygulamayı yerelde çalıştır (statik: `python3 -m http.server`; VPS: projenin README/KURULUM adımları, gerekirse docker ya da yerel PostgreSQL).

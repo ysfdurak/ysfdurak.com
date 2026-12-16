@@ -98,6 +98,8 @@ jobs:
         run: python3 araclar/gorsel/test_gorsel.py
       - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/onizleme/test_tikla.py
+      - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium)
+        run: python3 -m unittest sablonlar/ekran-testleri/test_duzen.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)

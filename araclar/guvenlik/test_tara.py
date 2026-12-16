@@ -258,6 +258,17 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
 
+    def test_kosmayan_test(self):
+        def var(akis, **ek):
+            return 'kosmayan-test' in {k for k, _ in kurallar({'.github/workflows/t.yml': akis, 'tests/a.test.mjs': '1', **ek})}
+        self.assertTrue(var('run: npm run build'))
+        for akis in ('run: node --test tests/', 'run: node --test tests/*.test.mjs', 'run: node --test tests/a.test.mjs', 'run: node --test'):
+            self.assertFalse(var(akis + '\n'), akis)
+        self.assertFalse(var('run: npm test', **{'package.json': '{"scripts":{"test":"node --test tests/"}}'}))
+        elle = 'def test_bir(): pass\ndef test_iki(): pass\nfor t in (test_bir,): t()\n'
+        self.assertTrue(var('run: node --test && python3 e2e/test_x.py\n', **{'e2e/test_x.py': elle}))
+        self.assertFalse(var('run: node --test && python3 e2e/test_x.py\n', **{'e2e/test_x.py': elle + 'test_iki()\n'}))
+
     def test_kopya_sapma_ortak_ceviri(self):
         kaynak = open(os.path.join(tara.KOK, 'araclar/i18n/i18n.js'), encoding='utf-8').read()
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak})})
