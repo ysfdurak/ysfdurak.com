@@ -53,13 +53,15 @@ const core = `${repo}/blob/main/Web/js/core.js`;
             <tr><td>Gözlem yeterliliği</td><td>Bağıl hata % = t × s ÷ (√n × ortalama) × 100. t: Student-t, iki taraflı, n − 1 serbestlik derecesi (varsayılan %95 güven). Hedef hataya (varsayılan ±%5) eşit ya da küçükse "Yeterli". n &lt; 2 ise hesaplanmaz.</td></tr>
             <tr><td>Gereken gözlem</td><td>Aynı formül, hedef hatayı sağlayan en küçük n için yinelemeli çözülür.</td></tr>
             <tr><td>Baz süre</td><td>Ortalama ya da "tekrarlanan düşük süre": süreler 100 ms gruplara yuvarlanır, en kalabalık grubun (eşitlikte ortalaması düşük olanın) ham ortalaması alınır.</td></tr>
-            <tr><td>Normal süre</td><td>Baz × tempo ÷ 100. Tempo genel, adıma özel ya da kayıt başına verilebilir.</td></tr>
-            <tr><td>Standart süre</td><td>Normal ÷ (1 − tolerans ÷ 100). Tolerans kalemleri toplanır.</td></tr>
+            <tr><td>Normal süre</td><td>Baz × tempo ÷ 100. Tempo genel, adıma özel ya da kayıt başına verilebilir. Türü "Makine" olan adıma genel tempo uygulanmaz: makinenin hızı operatöre bağlı değildir.</td></tr>
+            <tr><td>Standart süre</td><td>Yeni etütte tolerans normal sürenin yüzdesidir: Normal × (1 + tolerans ÷ 100). Vardiyanın yüzdesi olarak da seçilebilir: Normal ÷ (1 − tolerans ÷ 100); eski etütler bu kuralla kalır. Analiz ekranı hangisini kullandığını yazar. Tempo ve tolerans onaylanana kadar sonuç "standart süre" diye gösterilmez.</td></tr>
+            <tr><td>Önerilen çevrim</td><td>En az 10 (kararlı işte 5); işin süresine göre General Electric tablosundaki sayı da gösterilir. Altında kalan sonuç "Ön sonuç" diye işaretlenir. İş örneklemesinde hedef en az 30 gözlemdir.</td></tr>
+            <tr><td>Kayıp ve ölçüm hatası</td><td>Kayıp (ör. araya giren bekleme) standart süreye girmez ama NVA payında görünür. Ölçüm hatası hiçbir hesaba girmez.</td></tr>
             <tr><td>Seyrek iş</td><td>Her N çevrimde bir yapılan işin çevrime katkısı = standart ÷ N.</td></tr>
             <tr><td>Paralel işler</td><td>Çevrimin geçen süresi aralıkların birleşimidir (çakışma bir kez sayılır); iş yükü sürelerin toplamıdır.</td></tr>
           </tbody>
         </table>
-        <p><strong>Örnek (demo etüdü):</strong> "Toplama" adımı 5, 6 ve 5 saniye ölçülmüş. Ortalama 5,333 sn; tempo %110 ile normal süre 5,333 × 1,10 = 5,867 sn; tolerans %15 ile standart süre 5,867 ÷ 0,85 = <strong>6,902 sn</strong>.</p>
+        <p><strong>Örnek (demo etüdü):</strong> "Toplama" adımı 5, 6 ve 5 saniye ölçülmüş. Ortalama 5,333 sn; tempo %110 ile normal süre 5,333 × 1,10 = 5,867 sn; demo eski kuralla kayıtlı olduğu için tolerans %15 ile standart süre 5,867 ÷ 0,85 = <strong>6,902 sn</strong>. Aynı değerler yeni bir etütte 5,867 × 1,15 = 6,747 sn verir.</p>
 
         <h2>Doğrulama</h2>
         <p>Uygulamanın iki sürümü var: tarayıcı (JavaScript) ve Windows (C#). İkisi de aynı ortak test dosyasıyla sınanıyor: <strong>61 hesap örneği, 175 t değeri ve 86 paket senaryosu</strong>. Her kod gönderiminde iki sürüm aynı sonucu vermek zorunda; vermezse yayın durur. Test dosyası herkese açık: <a href={parity}><code>Shared/esdeger-ornekler.json</code></a>.</p>
@@ -102,13 +104,15 @@ const core = `${repo}/blob/main/Web/js/core.js`;
             <tr><td>Sample sufficiency</td><td>Relative error % = t × s ÷ (√n × mean) × 100. t: two-sided Student-t with n − 1 degrees of freedom (default 95% confidence). "Sufficient" if at or below the target error (default ±5%). Not calculated when n &lt; 2.</td></tr>
             <tr><td>Required observations</td><td>The same formula, solved iteratively for the smallest n that meets the target error.</td></tr>
             <tr><td>Base time</td><td>Mean, or "repeated low time": durations are rounded into 100 ms groups and the raw mean of the largest group (the lower one on a tie) is used.</td></tr>
-            <tr><td>Normal time</td><td>Base × pace ÷ 100. Pace can be global, per step or per record.</td></tr>
-            <tr><td>Standard time</td><td>Normal ÷ (1 − allowance ÷ 100). Allowance parts are added up.</td></tr>
+            <tr><td>Normal time</td><td>Base × pace ÷ 100. Pace can be global, per step or per record. The global pace is not applied to steps of type "Machine": machine speed does not depend on the operator.</td></tr>
+            <tr><td>Standard time</td><td>In a new study the allowance is a percentage of normal time: Normal × (1 + allowance ÷ 100). It can also be set as a percentage of the shift: Normal ÷ (1 − allowance ÷ 100); older studies keep that rule. The Analysis screen states which one is used. Until pace and allowance are confirmed, the result is not called "standard time".</td></tr>
+            <tr><td>Recommended cycles</td><td>At least 10 (5 for stable work); the number from the General Electric table for the job's duration is shown too. Results below that are marked "Preliminary". Work sampling needs at least 30 observations.</td></tr>
+            <tr><td>Lost time and measuring errors</td><td>Lost time (e.g. an interruption) does not enter the standard time but shows up in the NVA share. A measuring error enters no calculation.</td></tr>
             <tr><td>Occasional tasks</td><td>Contribution of a task done once every N cycles = standard ÷ N.</td></tr>
             <tr><td>Parallel work</td><td>A cycle's elapsed time is the union of its intervals (overlap counted once); workload is the sum of durations.</td></tr>
           </tbody>
         </table>
-        <p><strong>Example (demo study):</strong> the "Picking" step measured 5, 6 and 5 seconds. Mean 5.333 s; with 110% pace the normal time is 5.333 × 1.10 = 5.867 s; with a 15% allowance the standard time is 5.867 ÷ 0.85 = <strong>6.902 s</strong>.</p>
+        <p><strong>Example (demo study):</strong> the "Picking" step measured 5, 6 and 5 seconds. Mean 5.333 s; with 110% pace the normal time is 5.333 × 1.10 = 5.867 s; the demo is stored with the older rule, so with a 15% allowance the standard time is 5.867 ÷ 0.85 = <strong>6.902 s</strong>. The same values in a new study give 5.867 × 1.15 = 6.747 s.</p>
 
         <h2>Verification</h2>
         <p>The app has two versions: browser (JavaScript) and Windows (C#). Both are tested against the same shared file: <strong>61 calculation cases, 175 t values and 86 package scenarios</strong>. On every code push both versions must give identical results, or the release stops. The test file is public: <a href={parity}><code>Shared/esdeger-ornekler.json</code></a>.</p>

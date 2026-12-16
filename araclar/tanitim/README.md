@@ -32,7 +32,7 @@ python3 araclar/tanitim/uret.py --yalniz-tr kiyas # yalnız Türkçe video ve d�
 
 Gerekenler: Node 22+, Python 3 (`playwright`, `numpy`), ffmpeg, Inter yazı tipi (`fonts-inter`).
 
-Elle hazırlanmış, gerçek ölçümlü tanıtımlar (Video İş Etüdü, Duruş vb.) bu araçla üzerine yazılmaz.
+Elle hazırlanmış, gerçek ölçümlü tanıtımlar (Video İş Etüdü, Duruş vb.) bu araçla üzerine yazılmaz. Video İş Etüdü tanıtımının kaynağı: `is-etudu/`.
 
 ## Konu anlatımı (YouTube)
 
