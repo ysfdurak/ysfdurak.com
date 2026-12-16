@@ -69,8 +69,8 @@ Operatör paleti streç makinesine getiriyor, makineyi başlatıyor ve makine sa
 Aynı kişi ve aynı makineyle çevrim **107 saniyeden 82 saniyeye** iniyor: saatte yaklaşık 34 yerine **44 palet**. Bekleme 45 saniyeden 20 saniyeye düşüyor; kalan 20 saniye, makine sararken yapılabilecek başka bir iş için kullanılabilir.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/standart-is/vze-kombinasyon.webp" title="Büyük boyutta aç"><img src="/img/rehber/standart-is/vze-kombinasyon.webp" width="1400" height="356" alt="Video İş Etüdü standart iş kombinasyon tablosu: adımların zaman çizelgesi ve 6 saniyelik takt çizgisi" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün standart iş kombinasyon tablosu (demo etüdü, sentetik veri): bu demoda beş adımın hepsi el işi olduğu için çubuklar düz ve arka arkaya. Makine, yürüme ve bekleme seçilince alttaki açıklamadaki çizgi türleriyle çizilir; kırmızı çizgi takt.</figcaption>
+  <a href="/img/rehber/standart-is/vze-kombinasyon.webp" title="Büyük boyutta aç"><img src="/img/rehber/standart-is/vze-kombinasyon.webp" width="1400" height="406" alt="Video İş Etüdü standart iş kombinasyon tablosu: adımların zaman çizelgesi ve 6 saniyelik takt çizgisi" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün standart iş kombinasyon tablosu (demo etüdü, sentetik veri): bu demoda adımların hepsi el işi olduğu için çubuklar düz. Tarama, toplamanın içinde yapılan eşzamanlı bir iştir; bu yüzden onunla üst üste görünür ve operatör süresine ayrıca eklenmez. Makine, yürüme ve bekleme seçilince alttaki açıklamadaki çizgi türleriyle çizilir; kırmızı çizgi takt.</figcaption>
 </figure>
 
 ## Ne zaman kullanılır?
