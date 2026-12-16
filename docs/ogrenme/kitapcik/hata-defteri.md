@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Gece yarısından sonra otomatik çözüm hiç başlamadı
+**Nerede:** Emanet · toplu arıza denetimi ve örnek veri (17 Aralık 2026, 00.13)
+**Ne oldu:** Yeni yazıcı çağrıları tek arıza sayılıp birleşti, otomatik çözüm denenmedi; iki test yalnız 00.00–06.30 arasında kırmızıydı.
+**Kök neden:** "Son 60 dakikadaki çağrılar" sorgusunda yalnız alt sınır vardı. Örnek veride bugünün sabahına yazılmış açık çağrılar gece gelecekte kalıyor ve sayılıyordu.
+**Nasıl yakalandı:** Testler ilk kez gece koşturulunca.
+**Düzeltme:** Sorguya üst sınır (şimdi) eklendi.
+**Kural:** Zaman penceresi her zaman iki uçludur. Saate bağlı iş, gece yarısından hemen sonrası için de denenir.
+**Koruma:** Emanet `tests/test_degisim.py` › `test_gelecekteki_cagri_toplu_arizaya_sayilmaz`, her PR'da, saatten bağımsız.
+**Anahtar:** gece yarısı, zaman penceresi, örnek veri, kararsız test, Emanet
+
 ### “Oturarak” seçiminin koyduğu bilgi başka iş türüne sessizce taşındı
 **Nerede:** Duruş · iş türü seçimi, `workAdj`, OWAS (16 Aralık 2026)
 **Ne oldu:** Önce “Oturarak”, sonra “Çok sayıda duruş” seçilince bacak bilgisi “oturuyor” kalıyordu. Koli alan çalışanın OWAS kategorisi 3 yerine 2 çıkıyordu.
@@ -2076,6 +2086,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
 ## Arayüz
+
+### Sayfayı kaydırınca sayı alanındaki değer değişti (tekrar: Duruş)
+**Nerede:** Duruş'ta kullanıcı gördü; Emanet (eğitim planı, hedefler), Nabız (duruş süresi), WDL (hız ve süre parametreleri) (16 Aralık 2026)
+**Ne oldu:** Sayı alanı odaktayken fare tekerleği değeri bir adım değiştiriyordu: forklift hızı 2,2'den 1,2'ye, duruş 301'den 300 dakikaya.
+**Kök neden:** Tarayıcının varsayılan davranışı. Duruş'ta düzeltilince aynı gün diğer projelerde aranmadı.
+**Nasıl yakalandı:** Duruş'un kuralı ortak araca taşınıp üç projede koşturulunca.
+**Düzeltme:** Odaktaki sayı alanında tekerlek dönerse alan odaktan çıkar, değer aynı kalır.
+**Kural:** Bir projede görülen arayüz hatası o gün kurala çevrilir ve kural arayüzlü bütün projelerde çalıştırılır.
+**Koruma:** `sablonlar/ekran-testleri` › `duzen`, projelerde her PR'da.
+**Anahtar:** sayı alanı, tekerlek, number, Duruş, Emanet, Nabız, WDL
+
+### İngilizce ekran telefonda tek sözcüklük sütuna sıkıştı
+**Nerede:** Emanet · Otomatik çözümler, 360 piksel (16 Aralık 2026)
+**Ne oldu:** "Convert to a draft automated solution" düğmesi satırı doldurdu; yanındaki adımlar her satırda bir sözcükle uzadı.
+**Kök neden:** Düzen yalnız Türkçe metinle ve 390 pikselde denenmişti; İngilizce düğme yazısı daha uzun.
+**Nasıl yakalandı:** Ekran testlerinin `duzen` bölümü; Duruş'ta da bazı taşmalar yalnız İngilizcede çıktı.
+**Düzeltme:** Dar ekranda düğme alta iner.
+**Kural:** Telefon düzeni iki dilde ve 360 pikselde denenir.
+**Koruma:** `sablonlar/ekran-testleri` › `duzen` (varsayılanı iki dil, iki genişlik), her PR'da.
+**Anahtar:** taşma, telefon, 360, İngilizce, düğme, Emanet
 
 ### Sınama 390 pikselde temizdi, 360 pikselde yazılar taşıyordu
 **Nerede:** Duruş · gürültü, titreşim, ısı stresi, HAL, Liberty Mutual, ROSA, yardım (16 Aralık 2026)

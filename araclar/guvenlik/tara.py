@@ -194,6 +194,35 @@ PROJELER = {k for k in json.load(open(os.path.join(OLCUM, 'projeler.json'), enco
 EKSIK = []  # (depo, dosya, neden): denetimi tamamlanamayanlar
 
 
+TEST_DOSYASI = re.compile(r'(^|/)(test_[^/]+\.(py|sh)|[^/]+[._-]test\.(py|mjs|cjs|js|ts|sh))$')
+
+
+def kosmayan_testler(d, F):
+    """İş akışlarından başlayıp çağrılan betikleri izler; test dosyası adıyla, klasörüyle ya da toplu koşucuyla anılmalı."""
+    metin = '\n'.join(oku(os.path.join(d, f)) for f in F if f.startswith('.github/workflows/') or os.path.basename(f) in ('package.json', 'Makefile'))
+    if '.github/workflows/' not in '\n'.join(F):
+        return []   # CI'ı olmayan depo başka kuralın konusu
+    for _ in range(3):   # iş akışı → betik → betiğin çağırdığı
+        yeni = [f for f in F if f.endswith(('.sh', '.py', '.mjs', '.js', '.ps1')) and len(os.path.basename(f)) > 6
+                and os.path.basename(f) in metin and f'\0{f}\0' not in metin]
+        if not yeni:
+            break
+        metin += ''.join(f'\0{f}\0\n' + oku(os.path.join(d, f)) for f in yeni)
+    bos = []
+    for f in F:
+        if not TEST_DOSYASI.search(f) or f.startswith(ATLA) or 'node_modules/' in f:
+            continue
+        ad, klasor = os.path.basename(f), os.path.dirname(f)
+        toplu = r'pytest|unittest discover' if f.endswith('.py') else r'vitest|jest|playwright test' if f.endswith(('.ts', '.js', '.mjs', '.cjs')) else r'(?!)'
+        son = re.escape(klasor.split('/')[-1]) if klasor else r'\.'
+        if ad not in metin and not re.search(toplu, metin) and not re.search(rf'--test(\s+[^\s"]+)*\s+"?\'?(\./)?([\w./-]*/)?{son}/?(\*|["\s\']|$)|--test\s*["\n&]', metin) \
+                and not re.search(rf'{son}/[\w.-]*\*[\w.*-]*', metin):
+            bos.append(f)
+        elif f.endswith('.py') and not re.search(r'unittest|pytest|globals\(\)|vars\(\)', (ic := oku(os.path.join(d, f)))) and not re.search(r'pytest', metin):
+            bos += [f'{f}:{x}' for x in re.findall(r'^def (test_\w+)', ic, re.M) if len(re.findall(rf'\b{x}\b', ic)) == 1]   # elle tutulan listeye yazılmamış
+    return bos
+
+
 def tara(d, audit=False):
     depo = os.path.basename(os.path.abspath(d))
     F = dosyalar(d)
@@ -385,6 +414,10 @@ def tara(d, audit=False):
             continue
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
+
+    # --- Yazılmış ama hiçbir iş akışının çalıştırmadığı test dosyası: yeşil görünür, hiçbir şeyi korumaz
+    for f in kosmayan_testler(d, F):
+        b('orta', 'kosmayan-test', 'Test dosyasını hiçbir iş akışı ya da paket betiği çalıştırmıyor', f)
 
     # --- Cloudflare: başlık dosyası ve yayımlanan klasör
     wr = oku(os.path.join(d, 'wrangler.jsonc')) + oku(os.path.join(d, 'wrangler.toml'))

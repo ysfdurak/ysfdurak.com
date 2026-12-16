@@ -2,7 +2,7 @@
 
 Birim testleri parçaları tek tek dener. Çok gözlü taramada (Aralık 2026) çıkan ciddi hatalar ise parçaların **arasındaydı**:
 Emanet'te 225 test yeşilken eğitim planı izinli kişiye oturum yazıyor, İngilizcede ilk tepki süresi boş çıkıyordu.
-Bu araç çalışan uygulamayı tarayıcıda açar ve beş soruyu sorar:
+Bu araç çalışan uygulamayı tarayıcıda açar ve sekiz soruyu sorar:
 
 | Bölüm | Soru | Emanet'te yakaladığı |
 |---|---|---|
@@ -11,6 +11,18 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve beş soruyu sorar:
 | `gecersiz` | 0, eksi, boş, geçmiş/gelecek tarih sessizce değişiyor mu? | "0 gün" 21 gün hesaplandı |
 | `taslak` | Yazılan metin yenileyince, dil değişince duruyor mu? | çağrı metni siliniyordu |
 | `rastgele` | Rastgele iş yapılırken hep doğru olması gereken kurallar tutuyor mu? | izinli güne eğitim yazılıyordu |
+| `duzen` | Her ekran telefonda (360) ve bilgisayarda, iki dilde düzgün mü? | İngilizcede adımlar tek sözcüklük sütuna sıkışıyordu |
+| `bos` | Dokunulmamış form kaydediliyor mu, nedeni söyleniyor mu? | (kural; Duruş'ta boş Nordik anketi "şikâyet yok" sayılıyordu) |
+| `dosya` | İndirilen Excel/CSV'de metin yazılmış sayı, `undefined`, `NaN` var mı? | (Duruş'un İngilizce Excel'inde var) |
+
+`duzen` her ekranda altı şeye bakar: taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
+"fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
+içeriği örtmesi. Bilerek yana kayan tablo, üç noktayla kısaltılan yazı ve kaybolan bildirim sayılmaz.
+
+**Sınavı (Aralık 2026):** Duruş'un 15 Aralık sürümünde koşturuldu. Kullanıcının gördüğü taşan ekranların, tekerlekle değişen
+alanların, yazısız ölçeklerin, galeriye izin vermeyen fotoğraf alanının ve Excel'deki metin sayıların hepsini buldu.
+Düzeltilmiş sürümde iki yeni sorun çıkardı. Bulamadıkları yargı konuları: yöntemin işe uymaması, gereksiz alan,
+anlaşılmayan çizim. Onlar için `araclar/inceleme/README.md` › Katmanlar.
 
 ## Projeye ekleme
 
@@ -30,6 +42,9 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve beş soruyu sorar:
   "dil": ["#ozet", {"sayfa": "#rapor", "adimlar": [{"ac_hepsi": 1}], "yoksay": ["v\\d+\\.\\d+"], "izin": 0}],
   "gecersiz": [{"ad": "Gün", "sayfa": "#plan", "alan": "#gun", "degerler": ["0", "-1", ""], "gonder": "#hesapla"}],
   "taslak": [{"ad": "Not", "sayfa": "#not", "alan": "#metin", "deger": "deneme", "olaylar": ["yenile", "dil"]}],
+  "duzen": ["#ozet", {"sayfa": "#form", "adimlar": [{"ac_hepsi": 1}]}], "duzen_haric": "", "olcek_haric": "#adet",
+  "bos": [{"ad": "Kayıt", "sayfa": "#yeni", "gonder": "#kaydet", "degismez": "() => localStorage.length"}],
+  "dosya": [{"ad": "Rapor", "sayfa": "#ozet", "indir": "#excel", "metin_kalsin": ["^47\\d+$"]}],
   "rastgele": [{"ad": "İş akışı", "adet": 25,
     "eylemler": [{"ad": "iş aç", "agirlik": 3, "js": "async () => { /* window.__r(n): tohumlu 0..n-1 */ }"}],
     "kurallar": [{"ad": "toplam tutar", "js": "async () => true || 'neden'"}]}]
