@@ -27,13 +27,14 @@ CSP'de ek izin gerekmez (`script-src 'self'` yeter; stil gölge DOM'a CSSOM ile 
 | `data-surum` | E-posta gövdesine yazılan sürüm |
 | `data-adres` | **Kurum kurulumu:** kendi adresiniz. Yazılınca GitHub düğmesi ve geliştirici adresi gizlenir |
 | `data-kapali` | Kurum geri bildirimi kapatmak isterse: hiçbir şey görünmez |
-| `data-dugme="yok"` | Köşe düğmesi yok; uygulama kendi düğmesinden `window.geriBildirim.ac()` çağırır |
+| `data-dugme="yok"` | Düğme yok; uygulama kendi düğmesinden `window.geriBildirim.ac()` çağırır |
 | `data-dil` | `tr`/`en`; yoksa `<html lang>` izlenir |
 | `data-konum="sol"`, `data-renk` | Yerleşim ve renk |
 
 Masaüstü sarmalayıcı (Electron) kurum ayarını kendi ayar dosyasından okuyup `window.geriBildirim.ayarla({ adres })` ya da `ayarla({ kapali: true })` çağırır.
 
-Ekranın altına sabitlenmiş gezinme çubuğu varsa köşe düğmesi kendiliğinden onun üstüne çıkar; ayar gerekmez.
+Düğme içeriğin üstünde yüzmez: önce üst çubukta (`header` ya da kısa `nav`) son düğmenin yanına girer, telefonda yalnız simge olur;
+çubukta yer yoksa sayfanın sonuna iner. Yalnız kaydırılmayan ekranda köşede durur ve alt gezinme çubuğunun üstünde kalır. Ayar gerekmez.
 
 Varsayılan adres Türkçede `iletisim@ysfdurak.com`, İngilizcede `contact@ysfdurak.com` (kurum adresi boşsa).
 

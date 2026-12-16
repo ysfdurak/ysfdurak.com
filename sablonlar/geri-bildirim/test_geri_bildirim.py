@@ -6,8 +6,8 @@ Denetlenenler:
   3. <html lang> sonradan "en" olunca düğme İngilizceye döner; pencere İngilizce adresi verir.
   4. Kurum ayarı: data-adres kendi adresine gider, GitHub düğmesi çıkmaz; data-kapali hiçbir şey göstermez.
   5. Escape pencereyi kapatır, odak düğmeye döner.
-  6. Telefonda alta sabitlenmiş gezinme çubuğunun sekmeleri düğmenin altında kalmaz (sonradan çizilen çubuk dahil);
-     çubuk gizlenince düğme yerine döner, çubuk olmayan sayfada ve düz bildirimde yeri değişmez.
+  6. Düğme içeriğin üstünde yüzmez: geniş ekranda üst çubukta yazıyla, telefonda simgeyle, sığmazsa sayfa sonunda durur;
+     sayfayı yana taşırmaz. Kaydırılmayan ekranda köşededir ve alt menünün sekmelerini örtmez.
 Çalıştırma: python3 sablonlar/geri-bildirim/test_geri_bildirim.py   (Playwright Chromium ister)
 """
 import json
@@ -27,7 +27,7 @@ SAYFA = """<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <title>Deneme</title></head><body><h1>Deneme</h1><button id="baska">Başka</button>
 <script src="/geri-bildirim.js" defer data-proje="Kıyas" data-depo="ysfdurak/kiyas" data-surum="1.2.0" {ek}></script></body></html>"""
 
-DUGME = "(()=>{const k=document.querySelector('[data-geri-bildirim]'); const b=k&&k.shadowRoot.querySelector('.dugme'); return b?[b.getAttribute('aria-label'), b.getBoundingClientRect().width>0]:null})()"
+DUGME = "(()=>{const k=document.querySelector('[data-geri-bildirim-dugme]'); const b=k&&k.shadowRoot.querySelector('.dugme'); return b?[b.getAttribute('aria-label'), b.getBoundingClientRect().width>0]:null})()"
 PENCERE = """(()=>{const r=document.querySelector('[data-geri-bildirim]').shadowRoot, p=r.querySelector('.perde');
   const a=s=>{const e=r.querySelector('[data-yol="'+s+'"]'); return e?(e.getAttribute('href')||e.textContent):null};
   return {acik:!p.hidden, eposta:a('eposta'), github:a('github'), baslik:(r.querySelector('h2')||{}).textContent, metin:p.innerText}})()"""
@@ -45,7 +45,7 @@ def sayfa(b, ek=''):
     pg.on('console', lambda m: hata.append(m.text) if m.type == 'error' else None)
     pg.goto('http://deneme.test/')
     pg.wait_for_function("window.geriBildirim")
-    pg.wait_for_timeout(100)
+    pg.wait_for_timeout(900)   # düğme, sayfa çizildikten sonra yerine konur
     return ctx, pg, istek, hata
 
 
@@ -56,8 +56,8 @@ def main():
         ctx, pg, istek, hata = sayfa(b)
         d = pg.evaluate(DUGME)
         assert d == [KANON['kanon'], True], f'düğme görünür ve kanon adlı değil: {d}'
-        assert pg.evaluate("getComputedStyle(document.querySelector('[data-geri-bildirim]').shadowRoot.querySelector('.dugme')).position") == 'fixed', 'stil CSP altında uygulanmadı'
-        pg.locator('[data-geri-bildirim] .dugme').click()   # gerçek tıklama (gölge DOM'u deler)
+        assert pg.evaluate("getComputedStyle(document.querySelector('[data-geri-bildirim-dugme]').shadowRoot.querySelector('.dugme')).borderTopLeftRadius") == '999px', 'stil CSP altında uygulanmadı'
+        pg.locator('[data-geri-bildirim-dugme] .dugme').click()   # gerçek tıklama (gölge DOM'u deler)
         w = pg.evaluate(PENCERE)
         assert w['acik'] and w['baslik'] == KANON['kanon'], w
         assert w['eposta'].startswith('mailto:iletisim@ysfdurak.com?subject=K%C4%B1yas%20geri%20bildirimi'), w['eposta']
@@ -68,11 +68,11 @@ def main():
         assert not pg.evaluate(PENCERE)['acik'], 'Escape kapatmadı'
         # Odak, pencere kapandıktan sonra (close olayıyla) döner: anında değil, koşul beklenir (14 Aralık'ta aralıklı kırmızıydı)
         try:
-            pg.wait_for_function("document.activeElement && document.activeElement.hasAttribute('data-geri-bildirim')", timeout=3000)
+            pg.wait_for_function("document.activeElement && document.activeElement.hasAttribute('data-geri-bildirim-dugme')", timeout=3000)
         except Exception:
             raise AssertionError('odak düğmeye dönmedi')
         pg.evaluate("document.documentElement.lang='en'")
-        pg.wait_for_function("(() => { const r = document.querySelector('[data-geri-bildirim]').shadowRoot; return r && r.textContent.includes(%s); })()" % json.dumps(KANON['kanon_en']), timeout=3000)
+        pg.wait_for_function("(() => { const r = document.querySelector('[data-geri-bildirim-dugme]').shadowRoot; return r && r.textContent.includes(%s); })()" % json.dumps(KANON['kanon_en']), timeout=3000)
         assert pg.evaluate(DUGME)[0] == KANON['kanon_en'], pg.evaluate(DUGME)
         pg.evaluate("window.geriBildirim.ac()")
         w = pg.evaluate(PENCERE)
@@ -122,33 +122,41 @@ def main():
         assert pg.evaluate(PENCERE)['acik'], 'uygulamanın kendi düğmesinden açılmadı'
         ctx.close()
 
-        # Alt gezinme çubuğu (15 Aralık 2026, İngilizce Atölyesi: düğme "Profil" sekmesini örtüyordu)
-        alt = "innerHeight - document.querySelector('[data-geri-bildirim]').shadowRoot.querySelector('.dugme').getBoundingClientRect().bottom"
+        # Yer (Aralık 2026): düğme içeriğin üstünde yüzmez; çubukta yer varsa oraya, yoksa sayfa sonuna konur
+        yer = "document.querySelector('[data-geri-bildirim-dugme]').getAttribute('data-yer')"
 
-        def bekle(px):   # sıkı CSP'de wait_for_function dize değerlendiremez: Python'dan yoklanır
-            for _ in range(30):
-                if pg.evaluate(alt) == px:
+        def bekle(deger):
+            for _ in range(40):
+                if pg.evaluate(yer) == deger:
                     return
                 pg.wait_for_timeout(100)
-            raise AssertionError(f'düğme altta {px} px olmalıydı, {pg.evaluate(alt)} px')
+            raise AssertionError(f'düğme {deger} yerinde olmalıydı: {pg.evaluate(yer)}')
 
+        CUBUK = """(dar) => { document.querySelector('header')?.remove(); const h = document.createElement('header');
+          h.style.cssText = 'display:flex;gap:8px;align-items:center;height:56px';
+          h.innerHTML = '<b id="ad">Uygulama</b><button id="dil">English</button>'; h.querySelector('#ad').style.flex = dar ? '0 0 270px' : '1';
+          h.querySelector('#dil').style.flex = '0 0 auto'; document.body.prepend(h);
+          const u = document.createElement('div'); u.style.height = '2000px'; document.body.append(u); }"""
+        for gen, dar, beklenen in ((1350, False, 'cubuk'), (390, False, 'simge'), (390, True, 'son')):
+            ctx, pg, istek, hata = sayfa(b)
+            pg.set_viewport_size({'width': gen, 'height': 844})
+            pg.evaluate(CUBUK, dar)
+            bekle(beklenen)
+            assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), f'{gen}: düğme sayfayı yana taşırdı'
+            assert not hata, f'sayfa hatası: {hata}'
+            ctx.close()
+
+        # Kaydırılmayan ekranda köşede durur ve alt menünün son sekmesini örtmez (15 Aralık 2026, İngilizce Atölyesi)
         ctx, pg, istek, hata = sayfa(b)
         pg.set_viewport_size({'width': 390, 'height': 844})
-        pg.wait_for_timeout(600)
-        assert pg.evaluate(alt) == 16, 'çubuk yokken düğmenin yeri değişmemeli'
-        pg.evaluate("""() => { const t = document.createElement('div'); t.id = 'bildirim'; t.textContent = 'Kaydedildi';
-          t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:50px'; document.body.append(t); }""")
-        pg.wait_for_timeout(600)
-        assert pg.evaluate(alt) == 16, 'düğmesiz bildirim çubuk sayıldı'
-        pg.evaluate("""() => { document.getElementById('bildirim').remove(); const n = document.createElement('nav'); n.id = 'alt';
+        pg.evaluate("""() => { const n = document.createElement('nav'); n.id = 'alt';
           n.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:70px;display:flex';
           for (const a of ['Bugün', 'Keşfet', 'Profil']) { const d = document.createElement('button'); d.textContent = a; d.style.flex = 1; d.onclick = () => { window.son = a; }; n.append(d); }
           document.body.append(n); }""")
-        bekle(86)
+        pg.wait_for_timeout(1200)
+        assert pg.evaluate(yer) in ('kose', 'son'), pg.evaluate(yer)
         pg.get_by_role('button', name='Profil').click(timeout=3000)   # Playwright örtülen öğeye tıklamaz
         assert pg.evaluate("window.son") == 'Profil'
-        pg.evaluate("document.getElementById('alt').hidden = true; document.getElementById('alt').style.display = 'none'")
-        bekle(16)
         assert not hata, f'sayfa hatası: {hata}'
         ctx.close()
         b.close()
