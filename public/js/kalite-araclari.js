@@ -44,8 +44,11 @@
     kok.appendChild(el('p', { class: 'ka-not', text: 'Girdiğin bilgiler yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez.' }));
     return govde;
   }
-  function tablo(basliklar, satirlar) {
-    return el('table', null, [
+  // Örnek, doldurulmuş formun üzerine sormadan yazılmaz (temizle düğmeleriyle aynı onay).
+  function ornekOnayi(dolu) { return !dolu || window.confirm('Yazdıkların silinip yerine örnek gelsin mi?'); }
+  function kunye() { return el('p', { class: 'ka-kunye', text: 'İş / istasyon: ____________________   Hazırlayan: ____________________   Tarih: ' + trTarih(gunEkle(0)) }); }
+  function tablo(basliklar, satirlar, sinif) {
+    return el('table', sinif ? { class: sinif } : null, [
       el('thead', null, [el('tr', null, basliklar.map(function (b) { return el('th', { text: b }); }))]),
       el('tbody', null, satirlar.map(function (s) { return el('tr', null, s.map(function (h) { return el('td', { text: String(h) }); })); }))
     ]);
@@ -58,15 +61,18 @@
     d: ['1 · Sistem kesin engeller (ör. zorunlu barkod)', '2 · Otomatik kontrol hemen yakalar', '3 · Otomatik kontrol sonradan yakalar', '4 · Her üründe ölçüm (ör. tartım)', '5 · Her üründe gözle kontrol', '6 · Gözle kontrol, yoğunlukta atlanabilir', '7 · Rastgele örnekleme', '8 · Yalnız müşteri bildirirse', '9 · Kontrol var ama bu hatayı görmez', '10 · Kontrol yok']
   };
   var RPN_ORNEK = [
-    { adim: 'Ürünü al', hata: 'Yanlış ürün', etki: 'Müşteriye yanlış ürün, iade', s: 7, neden: 'Benzer ambalajlar yan yana', o: 6, kontrol: 'Paketlemede gözle kontrol', d: 6 },
-    { adim: 'Ürünü al', hata: 'Eksik adet', etki: 'Eksik teslimat, şikâyet', s: 6, neden: 'Koli içi adet etikette yok', o: 5, kontrol: 'Paketlemede tartım yok', d: 7 },
-    { adim: 'Araca koy', hata: 'Hasarlı ürün', etki: 'İade, ürün kaybı', s: 5, neden: 'Ağır ürün hafifin üstünde', o: 4, kontrol: 'Paketlemede gözle kontrol', d: 4 },
-    { adim: 'Paketlemeye bırak', hata: 'Yanlış masaya bırakma', etki: 'Gecikme', s: 3, neden: 'Masa numarası görünmüyor', o: 3, kontrol: 'Paketlemeci fark ediyor', d: 2 }
+    { adim: 'Ürünü al', hata: 'Yanlış ürün', etki: 'Müşteriye yanlış ürün, iade', s: 7, neden: 'Benzer ambalajlar yan yana', o: 6, kontrol: 'Paketlemede gözle kontrol', d: 6, onlem: 'El terminalinde barkod okutma zorunlu; benzer ürünler ayrı göze', sorumlu: 'Süreç sorumlusu', gun: 14, ys: 7, yo: 4, yd: 1 },
+    { adim: 'Ürünü al', hata: 'Eksik adet', etki: 'Eksik teslimat, şikâyet', s: 6, neden: 'Koli içi adet etikette yok', o: 5, kontrol: 'Paketlemede rastgele sayım', d: 7, onlem: 'Gözde adet etiketi; paketlemede tartım kontrolü', sorumlu: 'Vardiya amiri', gun: 7, ys: 6, yo: 3, yd: 4 },
+    { adim: 'Araca koy', hata: 'Hasarlı ürün', etki: 'İade, ürün kaybı', s: 5, neden: 'Ağır ürün hafifin üstünde', o: 4, kontrol: 'Paketlemede gözle kontrol', d: 6 },
+    { adim: 'Paketlemeye bırak', hata: 'Yanlış masaya bırakma', etki: 'Gecikme', s: 3, neden: 'Masa numarası görünmüyor', o: 3, kontrol: 'Paketlemeci her kolide masa numarasına bakıyor', d: 5 }
   ];
+  // Eşikler bu aracın kabulüdür, standart değildir; ekranda ve rehberde yazar.
+  var ESIK = { yuksek: 200, orta: 100 };
+  var ESIK_NOT = 'Bu aracın sınırları: RPN ' + ESIK.yuksek + ' ve üstü yüksek, ' + ESIK.orta + '–' + (ESIK.yuksek - 1) + ' orta, altı düşük; şiddet 9–10 her zaman yüksek. Evrensel bir eşik yoktur, kurumunun eşiği varsa onu kullan.';
   function oncelik(s, rpn) {
     if (s >= 9) return { sinif: 'yuksek', metin: 'Yüksek öncelik: şiddet 9–10. RPN ne olursa olsun önlem alın.' };
-    if (rpn >= 200) return { sinif: 'yuksek', metin: 'Yüksek öncelik: önlem, sorumlu ve tarih belirleyin.' };
-    if (rpn >= 100) return { sinif: 'orta', metin: 'Orta öncelik: önlem planlayın, bir sonraki gözden geçirmede bakın.' };
+    if (rpn >= ESIK.yuksek) return { sinif: 'yuksek', metin: 'Yüksek öncelik: önlem, sorumlu ve tarih belirleyin.' };
+    if (rpn >= ESIK.orta) return { sinif: 'orta', metin: 'Orta öncelik: önlem planlayın, bir sonraki gözden geçirmede bakın.' };
     return { sinif: 'dusuk', metin: 'Düşük öncelik: mevcut kontrolle izleyin.' };
   }
   function rpnAraci(kok) {
@@ -92,9 +98,13 @@
       alan('Saptanabilirlik (S)', secim('d'), 'Bugünkü kontrol hatayı müşteriden önce yakalar mı? 10 = hiç yakalamaz.')
     ]));
     govde.appendChild(sonuc);
+    govde.appendChild(el('p', { class: 'ka-ipucu', text: ESIK_NOT }));
     var tabloKap = el('div', { class: 'table-wrap ka-tablo', role: 'region', 'aria-label': 'FMEA satırları', tabindex: '0' });
     govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
-      dugme('Satırı tabloya ekle', ekle, true), dugme('Örneği yükle', function () { satirlar = RPN_ORNEK.slice(); kaydet(); }),
+      dugme('Satırı tabloya ekle', ekle, true), dugme('Örneği yükle', function () {
+        if (!ornekOnayi(satirlar.length)) return;
+        satirlar = RPN_ORNEK.map(function (r) { var k = Object.assign({}, r); if (k.gun) k.termin = isGunuEkle(k.gun); delete k.gun; return k; }); kaydet();
+      }),
       dugme('Excel\'e indir (CSV)', function () { csvIndir('fmea.csv', csvSatirlari()); }), dugme('Yazdır', function () { yazdir(kok, ozet()); }),
       dugme('Tabloyu temizle', function () { if (!satirlar.length || window.confirm('Tablodaki tüm satırlar silinsin mi?')) { satirlar = []; kaydet(); } })
     ]));
@@ -112,6 +122,23 @@
     }
     function sirali() { return satirlar.map(function (r, i) { return { r: r, i: i, rpn: r.s * r.o * r.d }; }).sort(function (a, b) { return b.rpn - a.rpn || b.r.s - a.r.s; }); }
     function kaydet() { yaz(ANAHTAR, satirlar); ciz(); }
+    function yeniRpn(r) { return r.ys && r.yo && r.yd ? r.ys * r.yo * r.yd : ''; }
+    function yeniPuan(r) { return r.ys || r.yo || r.yd ? [r.ys, r.yo, r.yd].map(function (p) { return p || '–'; }).join(' · ') : ''; }
+    // Her satırın altında: önlem, sorumlu, termin ve önlem sonrası puanlar. Yazarken tablo yeniden çizilmez (odak kaybolmasın).
+    function onlemSatiri(r) {
+      var ozetEl = el('summary');
+      function basla() { var n = yeniRpn(r); ozetEl.textContent = r.onlem ? 'Önlem: ' + r.onlem + ' · ' + (r.sorumlu || 'sorumlu yok') + ' · ' + (trTarih(r.termin) || 'termin yok') + (n ? ' · yeni RPN ' + n : '') : 'Önlem, sorumlu, termin ve yeni puan ekle'; }
+      function girdi(ad, tur, uz) { var i = el('input', { type: tur, name: ad, maxlength: String(uz || 160) }); i.value = r[ad] || ''; i.addEventListener('input', function () { r[ad] = i.value; yaz(ANAHTAR, satirlar); basla(); }); return i; }
+      function puan(ad, kaynak) {
+        var s = el('select', { name: ad }, [el('option', { value: '', text: 'Henüz yok' })].concat(OLCEK[kaynak].map(function (t, i) { return el('option', { value: String(i + 1), text: t }); })));
+        s.value = r[ad] ? String(r[ad]) : ''; s.addEventListener('change', function () { r[ad] = +s.value || ''; yaz(ANAHTAR, satirlar); basla(); }); return s;
+      }
+      basla();
+      return el('tr', { class: 'ka-onlem' }, [el('td', { colspan: '6' }, [el('details', null, [ozetEl, el('div', { class: 'ka-izgara' }, [
+        alan('Önlem', girdi('onlem', 'text', 200)), alan('Sorumlu', girdi('sorumlu', 'text', 60)), alan('Termin', girdi('termin', 'date')),
+        alan('Yeni şiddet (Ş)', puan('ys', 's')), alan('Yeni olasılık (O)', puan('yo', 'o')), alan('Yeni saptanabilirlik (S)', puan('yd', 'd'), 'Yeni puanları önlem uygulanıp etkisi görülünce gir.')
+      ])])])]);
+    }
     function ciz() {
       if (!satirlar.length) { tabloKap.replaceChildren(el('p', { class: 'ka-bos', text: 'Henüz satır yok. Yukarıdan bir hata türü ekle ya da örneği yükle.' })); return; }
       var tb = el('tbody');
@@ -124,15 +151,21 @@
           el('td', null, [el('span', { class: 'ka-rozet ' + on.sinif, text: String(x.rpn) })]),
           el('td', null, [el('button', { type: 'button', class: 'ka-sil', 'aria-label': x.r.hata + ' satırını sil', text: '×', onclick: function () { satirlar.splice(x.i, 1); kaydet(); } })])
         ]));
+        tb.appendChild(onlemSatiri(x.r));
       });
       tabloKap.replaceChildren(el('table', null, [el('thead', null, [el('tr', null, ['Hata türü', 'Etki (Ş)', 'Neden (O)', 'Mevcut kontrol (S)', 'RPN', ''].map(function (b) { return el('th', { text: b }); }))]), tb]));
     }
     function csvSatirlari() {
-      return [['Süreç adımı', 'Hata türü', 'Etki', 'Ş', 'Neden', 'O', 'Mevcut kontrol', 'S', 'RPN', 'Öncelik']].concat(sirali().map(function (x) {
-        return [x.r.adim, x.r.hata, x.r.etki, x.r.s, x.r.neden, x.r.o, x.r.kontrol, x.r.d, x.rpn, oncelik(x.r.s, x.rpn).metin];
+      return [['Süreç adımı', 'Hata türü', 'Etki', 'Ş', 'Neden', 'O', 'Mevcut kontrol', 'S', 'RPN', 'Öncelik', 'Önlem', 'Sorumlu', 'Termin', 'Yeni Ş', 'Yeni O', 'Yeni S', 'Yeni RPN']].concat(sirali().map(function (x) {
+        return [x.r.adim, x.r.hata, x.r.etki, x.r.s, x.r.neden, x.r.o, x.r.kontrol, x.r.d, x.rpn, oncelik(x.r.s, x.rpn).metin, x.r.onlem, x.r.sorumlu, trTarih(x.r.termin), x.r.ys, x.r.yo, x.r.yd, yeniRpn(x.r)];
       }));
     }
-    function ozet() { var c = csvSatirlari(); return el('div', null, [el('h2', { text: 'FMEA tablosu' }), tablo(c[0], c.slice(1))]); }
+    function ozet() {
+      var c = csvSatirlari();
+      return el('div', null, [el('h2', { text: 'FMEA tablosu' }), kunye(), tablo(c[0].slice(0, 10), c.slice(1).map(function (r) { return r.slice(0, 10); })), el('p', { text: ESIK_NOT }),
+        el('h3', { text: 'Önlemler ve önlem sonrası puanlar' }),
+        tablo(['Hata türü', 'Önlem', 'Sorumlu', 'Termin', 'Yeni Ş · O · S', 'Yeni RPN'], sirali().map(function (x) { return [x.r.hata, x.r.onlem || '', x.r.sorumlu || '', trTarih(x.r.termin), yeniPuan(x.r), yeniRpn(x.r)]; }), 'ka-onlemler')]);
+    }
     hesapla(); ciz();
   }
 
@@ -167,7 +200,7 @@
     baslik.addEventListener('input', kaydet);
     govde.appendChild(durum); govde.appendChild(liste);
     govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
-      dugme('Örneği doldur', function () { baslik.value = 'Cam ve seramikte hasarlı koli şikâyeti'; ADIMLAR.forEach(function (a) { kutular[a[0]].value = a[3]; }); kaydet(); }),
+      dugme('Örneği doldur', function () { if (!ornekOnayi(baslik.value.trim() || ADIMLAR.some(function (a) { return dolu(a[0]); }))) return; baslik.value = 'Cam ve seramikte hasarlı koli şikâyeti'; ADIMLAR.forEach(function (a) { kutular[a[0]].value = a[3]; }); kaydet(); }),
       dugme('Excel\'e indir (CSV)', function () { csvIndir('8d.csv', csvSatirlari()); }, true), dugme('Yazdır', function () { yazdir(kok, ozet()); }),
       dugme('Formu temizle', function () { if (window.confirm('Form temizlensin mi?')) { baslik.value = ''; ADIMLAR.forEach(function (a) { kutular[a[0]].value = ''; }); kaydet(); } })
     ]));
@@ -192,7 +225,7 @@
     }
     function csvSatirlari() { return [['Adım', 'Başlık', 'İçerik'], ['', '8D konusu', baslik.value]].concat(ADIMLAR.map(function (a) { return [a[0], a[1], kutular[a[0]].value]; })); }
     function ozet() {
-      var d = el('div', null, [el('h2', { text: '8D raporu: ' + (baslik.value || 'konu girilmedi') })]);
+      var d = el('div', null, [el('h2', { text: '8D raporu: ' + (baslik.value || 'konu girilmedi') }), kunye()]);
       ADIMLAR.forEach(function (a) { d.appendChild(el('h3', { text: a[0] + ' · ' + a[1] })); d.appendChild(el('p', { text: kutular[a[0]].value || '–' })); });
       return d;
     }
@@ -235,7 +268,9 @@
     var durum = el('div', { class: 'ka-sonuc', 'aria-live': 'polite' });
     govde.appendChild(durum);
     govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
-      dugme('Örneği yükle', function () { veri = JSON.parse(JSON.stringify(BK_ORNEK)); doldur(); kaydet(); }),
+      dugme('Örneği yükle', function () {
+        if (!ornekOnayi(veri.dogrulandi || Object.keys(g).some(function (k) { return k !== 'dogrulandi' && g[k].value.trim(); }) || veri.zincir.some(function (z) { return z && z.trim(); }))) return;
+        veri = JSON.parse(JSON.stringify(BK_ORNEK)); doldur(); kaydet(); }),
       dugme('Excel\'e indir (CSV)', function () { csvIndir('kok-neden.csv', csvSatirlari()); }, true), dugme('Yazdır', function () { yazdir(kok, ozet()); }),
       dugme('Temizle', function () { if (window.confirm('Çalışma temizlensin mi?')) { veri = { zincir: [] }; doldur(); kaydet(); } })
     ]));
@@ -305,7 +340,7 @@
       return r;
     }
     function ozet() {
-      var d = el('div', null, [el('h2', { text: 'Kök neden analizi: ' + (veri.problem || 'problem girilmedi') })]);
+      var d = el('div', null, [el('h2', { text: 'Kök neden analizi: ' + (veri.problem || 'problem girilmedi') }), kunye()]);
       var kopya = sema.cloneNode(true); d.appendChild(kopya);
       var c = csvSatirlari(); d.appendChild(tablo(c[0], c.slice(1).filter(function (s) { return s[0] !== 'Balık kılçığı'; })));
       return d;
@@ -329,6 +364,9 @@
   };
   function yerelIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function gunEkle(n) { var d = new Date(); d.setDate(d.getDate() + n); return yerelIso(d); }
+  // Örnek tarihler hafta sonuna düşmesin: n iş günü sonrası ve bugünden sonraki ilk cuma.
+  function isGunuEkle(n) { var d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return yerelIso(d); }
+  function gelecekCuma() { return gunEkle(((5 - new Date().getDay() + 7) % 7) || 7); }
   function trTarih(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
   function tutanakAraci(kok) {
     var ANAHTAR = 'ka-tutanak-v1';
@@ -366,8 +404,10 @@
     govde.appendChild(durum);
     govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
       dugme('Örneği yükle', function () {
+        if (!ornekOnayi(veri.aksiyonlar.length || ALANLAR.some(function (k) { return g[k].value.trim(); }))) return;
         veri = JSON.parse(JSON.stringify(TT_ORNEK)); veri.tarih = gunEkle(0);
-        veri.aksiyonlar.forEach(function (x, i) { x.termin = gunEkle([2, 3, 4, 1][i]); });
+        // Sayım aksiyonu "cuma kapanıştan önce" kararını uygular: termini de cumadır.
+        veri.aksiyonlar.forEach(function (x, i) { x.termin = [isGunuEkle(2), isGunuEkle(3), gelecekCuma(), isGunuEkle(1)][i]; });
         doldur(); kaydet();
       }),
       dugme('Yazdır / PDF', function () { yazdir(kok, ozet()); }, true),
@@ -475,7 +515,7 @@
       return tablo(['Bilgi', ''], [
         ['Toplantı', v.ad || ''], ['Tarih / saat', [trTarih(v.tarih), v.saat].filter(Boolean).join(' ')], ['Yer', v.yer || ''],
         ['Yöneten', v.yoneten || ''], ['Yazan', v.yazan || ''], ['Katılanlar', v.katilan || ''], ['Katılmayanlar', v.katilmayan || '']
-      ]);
+      ], 'ka-bilgi' + (bos ? ' ka-bosform' : ''));
     }
     function ozet() {
       var d = el('div', null, [el('h2', { text: 'Toplantı tutanağı' }), bilgiTablosu(false)]);
@@ -489,9 +529,9 @@
     }
     function bosSablon() {
       var d = el('div', null, [el('h2', { text: 'Toplantı tutanağı' }), bilgiTablosu(true), el('h3', { text: 'Görüşülenler ve kararlar' })]);
-      d.appendChild(tablo(['No', 'Konu', 'Karar / sonuç'], [1, 2, 3, 4, 5].map(function (n) { return [n, '', '']; })));
+      d.appendChild(tablo(['No', 'Konu', 'Karar / sonuç'], [1, 2, 3, 4, 5].map(function (n) { return [n, '', '']; }), 'ka-bosform ka-gundem'));
       d.appendChild(el('h3', { text: 'Aksiyonlar' }));
-      d.appendChild(tablo(['No', 'İş (ne yapılacak?)', 'Sorumlu (tek kişi)', 'Termin', 'Durum'], [1, 2, 3, 4, 5, 6].map(function (n) { return [n, '', '', '', '']; })));
+      d.appendChild(tablo(['No', 'İş (ne yapılacak?)', 'Sorumlu (tek kişi)', 'Termin', 'Durum'], [1, 2, 3, 4, 5, 6].map(function (n) { return [n, '', '', '', '']; }), 'ka-bosform ka-aksiyon'));
       d.appendChild(el('p', { class: 'ka-imza', text: 'Yöneten: ____________________     Yazan: ____________________' }));
       return d;
     }
