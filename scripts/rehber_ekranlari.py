@@ -98,7 +98,7 @@ def form(g, k, deger, satir=None):
     # Alanlar adımlara dağılmış: değer bulunduğu adımda girilir.
     adimlar = g.locator('#fSteps button:visible')
     if 'rows.2.L' in deger:
-        g.locator('#fFields button:has-text("ekle")').first.click()
+        g.locator('#fFields button:has-text("ekle"), #fFields button:has-text("Add")').first.click()
     kalan = dict(deger)
     for i in range(max(1, adimlar.count())):
         if adimlar.count():
@@ -209,31 +209,31 @@ def calistir(b, kok, en):
             cek(g, 'rehber/reba/durus-senaryo', ['#pScen .scen'], 0)
             g.click('#pScen button:has-text("Senaryodan çık")')
             g.wait_for_timeout(200)
-            # Aynı kare, iş türü değişince RULA ve OWAS
-            adim(g, 1); g.click('[data-work="fixed"]'); adim(g, 5); dokum_ac(g)
-            bekle(g, r'RULA 7\b', 'RULA rehberi')
-            cek(g, 'rehber/rula-reba/durus-rula-puan', SON, 0)
-            adim(g, 1); g.click('[data-work="many"]'); adim(g, 5); dokum_ac(g)
-            bekle(g, '2-1-4-2.*kategorisi 3', 'OWAS rehberi')
-            kare_ve_sonuc(g, 'rehber/owas/durus-owas-kod', ['#cv', *SON])
+        # Aynı kare, iş türü değişince RULA ve OWAS
+        adim(g, 1); g.click('[data-work="fixed"]'); adim(g, 5); dokum_ac(g)
+        bekle(g, r'RULA 7\b', 'RULA rehberi')
+        cek(g, f'rehber/rula-reba/durus-rula-puan{s}', SON, 0)
+        adim(g, 1); g.click('[data-work="many"]'); adim(g, 5); dokum_ac(g)
+        bekle(g, '(?i)2-1-4-2.*' + ('category 3' if en else 'kategorisi 3'), 'OWAS rehberi')
+        kare_ve_sonuc(g, f'rehber/owas/durus-owas-kod{s}', ['#cv', *SON])
 
     if var('isi'):
         form(g, 'heat', {'tnw': '26', 'tg': '38', 'M': '415'})
         dokum_ac(g)
         bekle(g, nk('29,6').replace('.', r'\.') + '.*' + nk('26,6').replace('.', r'\.'), 'WBGT rehberi')
         cek(g, f'rehber/isi-stresi/durus-wbgt{s}', ['#fResult'])
-    if var('gurultu') and not en:
+    if var('gurultu'):
         form(g, 'noise', {'rows.0.L': '90', 'rows.0.T': '3', 'rows.1.L': '82', 'rows.1.T': '3', 'rows.2.L': '70', 'rows.2.T': '2'})
         dokum_ac(g)
-        bekle(g, '86,4', 'gürültü rehberi')
-        cek(g, 'rehber/gurultu/durus-gurultu', ['#fResult'])
-    if var('rosa') and not en:
+        bekle(g, nk('86,4'), 'gürültü rehberi')
+        cek(g, f'rehber/gurultu/durus-gurultu{s}', ['#fResult'])
+    if var('rosa'):
         # Rehberdeki planlama uzmanı örneği ("Önce" sütunu)
         form(g, 'rosa', {'sh': '3', 'shNa': True, 'ar': '2b', 'bk': '2c', 'chD': '1', 'mo': '2', 'moDoc': True, 'moD': '1', 'ph': '1', 'phNk': True,
                          'phD': '0', 'ms': '2', 'msDf': True, 'msD': '1', 'kb': '2', 'kbHi': True, 'kbD': '1'})
         dokum_ac(g)
-        bekle(g, 'sandalye 5, çevre birimleri 6', 'ROSA rehberi')
-        cek(g, 'rehber/ofis-ergonomisi/durus-rosa', ['#fResult'])
+        bekle(g, r'(?i)chair 5.*6' if en else 'sandalye 5, çevre birimleri 6', 'ROSA rehberi')
+        cek(g, f'rehber/ofis-ergonomisi/durus-rosa{s}', ['#fResult'])
     if hata:
         raise SystemExit('Sayfa hatası: ' + '; '.join(hata))
     ctx.close()

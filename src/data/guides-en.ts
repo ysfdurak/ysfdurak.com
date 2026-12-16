@@ -16,8 +16,8 @@ export interface GuideEn {
 export const GUIDE_GROUPS_EN = [
   {
     id: 'ergonomics', no: '01', colour: 'blue',
-    title: 'Ergonomics and heat stress',
-    summary: 'Scoring posture, lifting and heat exposure with REBA, the NIOSH lifting equation and WBGT, with warehouse examples worked step by step.',
+    title: 'Ergonomics, noise and heat',
+    summary: 'Scoring posture, lifting, desk work, noise and heat with REBA, RULA, OWAS, ROSA, the NIOSH lifting equation and WBGT, plus Fine-Kinney risk scoring. Each guide has a worked example and a free worksheet.',
     tool: { name: 'Duruş', url: 'https://durus.ysfdurak.com/en/' },
   },
   {

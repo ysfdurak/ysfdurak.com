@@ -29,7 +29,7 @@ Below, every step is worked through with one example: a warehouse worker picking
 <div class="ka" data-hesap="reba"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a printable REBA assessment worksheet and an Excel version that calculates the score before and after a fix. <a class="btn kucuk" href="/dosya/reba-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a printable one-page REBA form with angle drawings, and an Excel version of the same form. Tick the rows that apply; the scores, the table cells and the risk level fill in by themselves. <a class="btn kucuk" href="/dosya/reba-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-worksheet.pdf" download>PDF</a></p>
 
 ## When to use REBA
 
@@ -37,7 +37,7 @@ Below, every step is worked through with one example: a warehouse worker picking
 - To turn "this job looks bad" into a number and set priorities between jobs.
 - To check whether an improvement really lowered the risk (before and after).
 
-For seated work dominated by the arms, RULA usually fits better. For repeated lifting, the [NIOSH lifting equation](/en/guides/niosh-lifting-equation/) looks at the load in more detail.
+For seated work dominated by the arms, [RULA](/en/guides/rula-assessment/) usually fits better. For repeated lifting, the [NIOSH lifting equation](/en/guides/niosh-lifting-equation/) looks at the load in more detail.
 
 ## The example posture
 

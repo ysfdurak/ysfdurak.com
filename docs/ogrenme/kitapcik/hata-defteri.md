@@ -2097,6 +2097,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_excel_sayi`, her PR'da.
 **Anahtar:** Excel, metin sayı, yeşil üçgen, ExcelJS, Duruş
 
+### Rehberdeki form, uygulamadaki formdan başkaydı
+**Nerede:** ysfdurak.com rehberleri · REBA, RULA, OWAS ve ROSA formları (16 Aralık 2026)
+**Ne oldu:** Duruş'un formu sahadaki basılı düzene göre yenilenmişti; rehberden indirilen form ise ayrı bir düzendeydi ve İngilizcesi eksikti.
+**Kök neden:** Aynı belge iki yerde ayrı ayrı çizildi; rehber formu yazılırken uygulamadaki form üreticisi kullanılmadı.
+**Nasıl yakalandı:** Kullanıcı “bizim hazırladığımız formlar, değil mi?” diye sorunca iki form yan yana konuldu.
+**Düzeltme:** Boş PDF ve hesaplayan Excel, Duruş'un kendi form modelinden üretiliyor (TR/EN).
+**Kural:** Bir belge hem uygulamada hem sitede varsa tek yerden üretilir; ikinci bir düzen yazılmaz.
+**Koruma:** `scripts/rehber_formlari_durus.py` formu uygulamadan alır; `scripts/test_rehber_formlari.py` bölüm sayısını, boşluğunu ve rastgele girdilerle hesabını her PR'da sınar.
+**Anahtar:** form, şablon, çift kaynak, rehber, Excel, PDF, İngilizce, Duruş
+
 ### Sadeleştirme, yeni kullanıcının videoyu taramasını kilitledi
 **Nerede:** Duruş 2.0.0 · Videoyu tara (16 Aralık 2026)
 **Ne oldu:** Yeni kullanıcı taramayı başlatamıyordu: program yer adı istiyor, ekranda yer adı yazılacak alan bulunmuyordu.

@@ -4,6 +4,7 @@ title: "Gürültü maruziyeti nasıl hesaplanır? LEX,8h örneği ve Excel formu
 description: "Günlük gürültü maruziyeti LEX,8h hesabı, Gürültü Yönetmeliği'ndeki 80, 85 ve 87 dB(A) değerleri, 3 dB kuralı ve depo örneğiyle önlem etkisi."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/noise-exposure-calculation/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "Gün içindeki ses düzeylerini ve süreleri girin; LEX,8h, eylem değerleri ve en büyük katkı otomatik hesaplansın."
