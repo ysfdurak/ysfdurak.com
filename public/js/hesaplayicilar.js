@@ -4,6 +4,40 @@
 (function (kok) {
   'use strict';
 
+  // ---------- sayı okuma ve yazma ----------
+  // TR: virgül ondalık, nokta binlik (1.800 = 1800; sayfanın kendisi de böyle yazar). Tek noktalı 1.5 ondalık kabul edilir.
+  // EN: nokta ondalık, virgül binlik (1,800 = 1800). 13,5 sayı sayılmaz. Binlik okunan değer ekranda ayrıca yazılır (binlikMi).
+  var BINLIK_TR = /^[-−]?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/, BINLIK_EN = /^[-−]?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/;
+  function binlikMi(m, en) { return (en ? BINLIK_EN : BINLIK_TR).test(String(m).trim()); }
+  function sayiOku(m, en) {
+    m = String(m).trim();
+    if (binlikMi(m, en)) m = en ? m.replace(/,/g, '') : m.replace(/\./g, '');
+    if (!en) m = m.replace(',', '.');
+    m = m.replace('−', '-');
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(m) ? Number(m) : NaN;
+  }
+  // Çok değerli alan: boşluk, satır, noktalı virgül ya da "virgül + boşluk" ayırır. Bitişik virgül hiçbir zaman sessizce
+  // ayırıcı sayılmaz (EN'de 13,5 iki istasyona bölünüyordu). hata: okunamayan ilk parça ve nedeni.
+  function liste(m, en) {
+    var p = String(m).split(/,(?=\s|$)|[\s;]+/).filter(Boolean), deger = [], binlik = [], hata = null;
+    p.forEach(function (x) {
+      var bitisik = en ? /,/.test(x) : /,.*,/.test(x), v = bitisik ? NaN : sayiOku(x, en);
+      if (isNaN(v) && !hata) hata = { parca: x, neden: bitisik ? 'virgul' : 'sayi' };
+      if (!isNaN(v) && binlikMi(x, en)) binlik.push([x, v]);
+      deger.push(v);
+    });
+    return { deger: deger, binlik: binlik, hata: hata };
+  }
+  // Ekranda kaç ondalık gerekir? Değer bir sınırın üstündeyse yuvarlanmış hali de üstünde görünmeli (LI 1,003 → "1,00" ile
+  // "risk artmış" yan yana yazılmasın). En çok 6 ondalık; kayan nokta farkı (1e-9) sınıra eşit sayılır.
+  function basamak(v, sinir, h) {
+    if (!isFinite(v)) return h;
+    var f = function (x, l) { return Math.abs(x - l) < 1e-9 ? 0 : x > l ? 1 : -1; };
+    for (; h < 6; h++) { var y = Number(v.toFixed(h)); if (sinir.every(function (l) { return f(y, l) === f(v, l); })) break; }
+    return h;
+  }
+  function esitle(v, l) { return Math.abs(v - l) < 1e-9 ? l : v; }
+
   // ---------- hesap çekirdeği ----------
   // REBA tabloları: Hignett ve McAtamney (2000). [boyun][gövde][bacak], [ön kol][üst kol][bilek], [Skor A][Skor B]
   var REBA_A = [[[1,2,3,4],[2,3,4,5],[2,4,5,6],[3,5,6,7],[4,6,7,8]],[[1,2,3,4],[3,4,5,6],[4,5,6,7],[5,6,7,8],[6,7,8,9]],[[3,3,5,6],[4,5,6,7],[5,6,7,8],[6,7,8,9],[7,8,9,9]]];
@@ -30,6 +64,7 @@
     };
     NIOSH_FM.forEach(function (r) { if (r[0] === g.F) m.FM = r[1 + g.sure * 2 + (g.V >= 75 ? 1 : 0)]; });
     var rwl = 23 * m.HM * m.VM * m.DM * m.AM * m.FM * m.CM, li = rwl > 0 ? g.kg / rwl : Infinity;
+    [1, 2, 3].forEach(function (l) { li = esitle(li, l); });
     return { m: m, rwl: rwl, li: li, duzey: li <= 1 ? 1 : li <= 2 ? 2 : li <= 3 ? 3 : 4 };
   }
   function fk(g) {
@@ -38,8 +73,9 @@
   }
   function wbgt(g) {
     var w = g.gunes ? 0.7 * g.tnw + 0.2 * g.tg + 0.1 * g.ta : 0.7 * g.tnw + 0.3 * g.tg;
-    var ref = g.alisik ? 56.7 - 11.5 * Math.log10(g.M) : 59.9 - 14.1 * Math.log10(g.M), fark = w - ref;
-    return { wbgt: w, ref: ref, fark: fark, duzey: fark <= -2 ? 1 : fark <= 0 ? 2 : fark <= 2 ? 3 : 4 };
+    var ref = g.alisik ? 56.7 - 11.5 * Math.log10(g.M) : 59.9 - 14.1 * Math.log10(g.M), fark = esitle(w - ref, 0);
+    // Yaş termometre buharlaşmayla serinler; glob ve kuru değerin üstünde okunuyorsa ölçüm ya da alan karışmıştır.
+    return { supheli: g.tnw > g.tg || (!!g.gunes && g.tnw > g.ta), wbgt: w, ref: ref, fark: fark, duzey: fark <= -2 ? 1 : fark <= 0 ? 2 : fark <= 2 ? 3 : 4 };
   }
   function takt(g) {
     var sn = (g.vardiya * 60 - g.durus) * 60, t = sn / g.talep, kisi = g.is > 0 ? g.is / t : null;
@@ -64,9 +100,9 @@
   }
   function hat(g) {
     var top = g.yuk.reduce(function (a, b) { return a + b; }, 0), enb = Math.max.apply(null, g.yuk);
-    return { toplam: top, darbogaz: enb, sira: g.yuk.indexOf(enb) + 1, verim: top / (g.yuk.length * enb), enAz: Math.ceil(top / g.takt - 1e-9), saatlik: 3600 / enb, taktUstu: g.yuk.filter(function (y) { return y > g.takt; }).length };
+    return { toplam: top, darbogaz: enb, sira: g.yuk.indexOf(enb) + 1, verim: top / (g.yuk.length * enb), enAz: Math.ceil(top / g.takt - 1e-9), saatlik: 3600 / enb, taktUstu: g.yuk.filter(function (y) { return y > g.takt + 1e-9; }).length };
   }
-  var H = { REBA_A: REBA_A, REBA_B: REBA_B, REBA_C: REBA_C, NIOSH_FM: NIOSH_FM, reba: reba, niosh: niosh, fk: fk, wbgt: wbgt, takt: takt, sure: sure, hat: hat, tDeger: tDeger };
+  var H = { REBA_A: REBA_A, REBA_B: REBA_B, REBA_C: REBA_C, NIOSH_FM: NIOSH_FM, reba: reba, niosh: niosh, fk: fk, wbgt: wbgt, takt: takt, sure: sure, hat: hat, tDeger: tDeger, sayiOku: sayiOku, binlikMi: binlikMi, liste: liste, basamak: basamak };
   kok.YsfHesap = H;
   if (typeof document === 'undefined') return;
 
@@ -78,15 +114,17 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
-  function s(v, h) { return isFinite(v) ? v.toLocaleString(EN ? 'en-GB' : 'tr-TR', { minimumFractionDigits: h, maximumFractionDigits: h }) : '∞'; }
-  function sayi(m) { m = String(m).trim(); if (!EN) m = m.replace(',', '.'); return m === '' ? NaN : Number(m); }
+  function s(v, h) { if (Number(Math.abs(v).toFixed(h)) === 0) v = 0; /* "-0,0" yazma */ return isFinite(v) ? v.toLocaleString(EN ? 'en-GB' : 'tr-TR', { minimumFractionDigits: h, maximumFractionDigits: h }) : '∞'; }
+  // Sınırlardan birinin yakınında gereken kadar ondalıkla yaz
+  function ss(v, h, sinir) { return s(v, basamak(v, sinir, h)); }
+  function sade(v, enCok) { return v.toLocaleString(EN ? 'en-GB' : 'tr-TR', { maximumFractionDigits: enCok }); }
   function olay(ad) { (kok.olcumKuyruk = kok.olcumKuyruk || []).push(['olay', 'arac:' + ad]); }
   var RENK = ['dusuk', 'dusuk', 'orta', 'yuksek', 'yuksek'];
 
   // Alan türleri: sec (seçenekler [değer, metin]), kutu (işaretliyse 1), say (sayı, en az/en çok), metin (çok satır)
   var sec = function (ad, etiket, secenek, v, ipucu) { return { tur: 'sec', ad: ad, etiket: etiket, secenek: secenek, v: v, ipucu: ipucu }; };
   var kutu = function (ad, etiket, v) { return { tur: 'kutu', ad: ad, etiket: etiket, v: v || 0 }; };
-  var say = function (ad, etiket, v, enaz, encok, ipucu) { return { tur: 'say', ad: ad, etiket: etiket, v: v, enaz: enaz, encok: encok, ipucu: ipucu }; };
+  var say = function (ad, etiket, v, enaz, encok, ipucu, ek) { return Object.assign({ tur: 'say', ad: ad, etiket: etiket, v: v, enaz: enaz, encok: encok, ipucu: ipucu }, ek); }; // ek.tam: tam sayı ister; ek.kosul(form): false ise alan kapalı ve denetlenmez
   var baslik = function (m) { return { tur: 'baslik', etiket: m }; };
 
   var KAVRAMA3 = [[0, D('İyi: tutamaklı kasa', 'Good: handles or easy grip')], [1, D('Orta: tutamak yok ama kavranabiliyor', 'Fair: no handles but can be gripped')], [2, D('Kötü: büyük, kaygan ya da düzensiz', 'Poor: bulky, slippery or irregular')]];
@@ -96,7 +134,7 @@
       alan: [
         baslik(D('Grup A: gövde, boyun, bacaklar', 'Group A: trunk, neck, legs')),
         sec('govde', D('Gövde', 'Trunk'), [[1, D('Dik', 'Upright')], [2, D('0–20° öne ya da arkaya', '0–20° forward or backward')], [3, D('20–60° öne, ya da 20°’den fazla arkaya', '20–60° forward, or more than 20° backward')], [4, D('60°’den fazla öne', 'More than 60° forward')]], 1),
-        sec('boyun', D('Boyun', 'Neck'), [[1, D('0–20° öne', '0–20° forward')], [2, D('20°’den fazla öne ya da arkaya', 'More than 20° forward, or any extension')]], 1),
+        sec('boyun', D('Boyun', 'Neck'), [[1, D('0–20° öne', '0–20° forward')], [2, D('20°’den fazla öne ya da arkaya herhangi bir eğilme', 'More than 20° forward, or any extension')]], 1),
         sec('bacak', D('Bacaklar', 'Legs'), [[1, D('İki bacağa eşit yük, yürüyor ya da oturuyor', 'Weight on both legs, walking or sitting')], [2, D('Tek bacakta ya da dengesiz', 'One leg or unstable')]], 1),
         sec('diz', D('Dizler', 'Knees'), [[0, D('Düz ya da 30°’den az bükük', 'Straight or bent less than 30°')], [1, D('30–60° bükük', 'Bent 30–60°')], [2, D('60°’den fazla bükük (oturmuyorsa)', 'Bent more than 60° (not sitting)')]], 0),
         sec('yuk', D('Yük', 'Load'), [[0, D('5 kg’dan az', 'Less than 5 kg (11 lb)')], [1, D('5–10 kg', '5–10 kg (11–22 lb)')], [2, D('10 kg’dan fazla', 'More than 10 kg (22 lb)')]], 0),
@@ -113,7 +151,7 @@
       ornek: { govde: 3, boyun: 2, bacak: 1, diz: 1, yuk: 2, ustKol: 3, onKol: 2, bilek: 2, kavrama: 1, tekrar: 1 },
       hesap: function (g) {
         var r = reba(g);
-        return { ana: 'REBA = ' + r.skor, renk: RENK[r.duzey], rozet: [D('Önemsiz risk: önlem gerekmiyor', 'Negligible risk: no action needed'), D('Düşük risk: önlem gerekebilir', 'Low risk: change may be needed'), D('Orta risk: inceleme ve önlem gerekli', 'Medium risk: investigate, change soon'), D('Yüksek risk: kısa sürede inceleme ve değişiklik', 'High risk: investigate and change soon'), D('Çok yüksek risk: hemen değişiklik', 'Very high risk: change now')][r.duzey],
+        return { ana: 'REBA = ' + r.skor, renk: RENK[r.duzey], rozet: [D('Önemsiz risk: önlem gerekmiyor', 'Negligible risk: no action needed'), D('Düşük risk: önlem gerekebilir', 'Low risk: change may be needed'), D('Orta risk: inceleme ve önlem gerekli', 'Medium risk: investigate, change needed'), D('Yüksek risk: kısa sürede inceleme ve değişiklik', 'High risk: investigate and change soon'), D('Çok yüksek risk: hemen değişiklik', 'Very high risk: change now')][r.duzey],
           satir: [
             [D('Tablo A', 'Table A'), D('gövde ', 'trunk ') + r.govde + D(', boyun ', ', neck ') + r.boyun + D(', bacak ', ', legs ') + r.bacak + ' → ' + r.tabloA],
             [D('Skor A', 'Score A'), r.tabloA + ' + ' + D('yük ', 'load ') + r.yuk + ' = ' + r.A],
@@ -129,7 +167,7 @@
         say('V', D('V · Ellerin yerden yüksekliği (cm)', 'V · Hand height above the floor (cm)'), 75, 0, 250), say('D', D('D · Dikey taşıma mesafesi (cm)', 'D · Vertical travel (cm)'), 25, 0, 250),
         say('A', D('A · Gövde dönme açısı (°)', 'A · Trunk twist angle (°)'), 0, 0, 180),
         sec('F', D('Dakikadaki kaldırma sayısı', 'Lifts per minute'), NIOSH_FM.map(function (r) { return [r[0], r[0] === 0.2 ? D('0,2 ya da daha az', '0.2 or less') : s(r[0], r[0] < 1 ? 1 : 0)]; }).concat([[16, D('15’ten fazla', 'More than 15')]]), 1),
-        sec('sure', D('Toplam süre', 'Total duration'), [[0, D('1 saate kadar', 'Up to 1 hour')], [1, D('1–2 saat', '1–2 hours')], [2, D('2–8 saat', '2–8 hours')]], 0), sec('kavrama', D('Kavrama', 'Coupling'), KAVRAMA3, 0)
+        sec('sure', D('Toplam süre', 'Total duration'), [[0, D('1 saate kadar', 'Up to 1 hour')], [1, D('1–2 saat', '1–2 hours')], [2, D('2–8 saat', '2–8 hours')]], 0, D('Kısa sınıflar toparlanma ister: kaldırmadan sonra hafif iş ya da dinlenme, 1 saate kadar olan işte sürenin en az 1,2 katı, 1–2 saatlik işte en az 0,3 katı. Yoksa uzun sınıfı seç.', 'The shorter classes need recovery: light work or rest after the lifting of at least 1.2 times the work time (up to 1 hour) or 0.3 times (1–2 hours). Without it, pick the longer class.')), sec('kavrama', D('Kavrama', 'Coupling'), KAVRAMA3, 0)
       ],
       ornek: { kg: 12, H: 40, V: 15, D: 60, A: 30, F: 4, sure: 1, kavrama: 1 },
       hesap: function (g) {
@@ -137,7 +175,7 @@
         var ONLEM = { HM: D('yükü vücuda yaklaştır', 'bring the load closer to the body'), VM: D('alım yüksekliğini bel hizasına getir', 'bring the pick height to knuckle height'), DM: D('başlangıç ve varış yüksekliğini yaklaştır', 'bring origin and destination heights together'), AM: D('gövde dönmesini kaldır', 'remove the twist'), FM: D('sıklığı ya da süreyi azalt', 'reduce the frequency or the duration'), CM: D('tutamaklı kasa kullan', 'use a crate with handles') };
         var sat = k.map(function (x) { return [x, s(r.m[x], 2)]; });
         if (r.m[enk] < 1) sat.push([D('Önce bunu düzelt', 'Fix this first'), enk + ': ' + ONLEM[enk]]);
-        return { ana: 'RWL = ' + s(r.rwl, 1) + ' kg · LI = ' + s(r.li, 2), renk: r.duzey === 1 ? 'dusuk' : r.duzey === 4 ? 'yuksek' : 'orta', satir: sat,
+        return { ana: 'RWL = ' + s(r.rwl, 1) + ' kg · LI = ' + ss(r.li, 2, [1, 2, 3]), renk: r.duzey === 1 ? 'dusuk' : r.duzey === 4 ? 'yuksek' : 'orta', satir: sat,
           rozet: r.rwl === 0 ? D('Ölçü denklemin sınırları dışında: iş yeniden tasarlanmalı', 'Outside the limits of the equation: redesign the task') : [D('Çoğu çalışan için kabul edilebilir', 'Acceptable for most healthy workers'), D('Risk artmış: iyileştirme önerilir', 'Increased risk: improvement recommended'), D('Risk artmış: iyileştirme gerekli', 'Increased risk: improvement needed'), D('Yüksek risk: iş yeniden tasarlanmalı', 'High risk: redesign the task')][r.duzey - 1] };
       }
     },
@@ -149,44 +187,44 @@
         sec('S', D('Şiddet', 'Severity'), [[1, '1 · Önemsiz, ilk yardım'], [3, '3 · Hafif, iş günü kaybı yok'], [7, '7 · Önemli, iş günü kaybı'], [15, '15 · Ciddi, uzun tedavi'], [40, '40 · Ölüm'], [100, '100 · Birden fazla ölüm']], 1)
       ],
       ornek: { O: 3, F: 6, S: 40 },
-      hesap: function (g) { var r = fk(g); return { ana: 'Risk = ' + s(g.O, g.O < 1 ? 1 : 0) + ' × ' + s(g.F, g.F < 1 ? 1 : 0) + ' × ' + g.S + ' = ' + s(r.risk, r.risk % 1 ? 1 : 0), renk: RENK[r.duzey], rozet: ['Önemsiz: mevcut kontroller sürdürülür', 'Olası: gözetim altında tut, önlem planla', 'Önemli: planlı önlem al', 'Yüksek: kısa sürede önlem al', 'Tolerans gösterilemez: hemen önlem, gerekirse işi durdur'][r.duzey], satir: [] }; }
+      hesap: function (g) { var r = fk(g); return { ana: 'Risk = ' + sade(g.O, 1) + ' × ' + sade(g.F, 1) + ' × ' + g.S + ' = ' + sade(r.risk, 2), renk: RENK[r.duzey], rozet: ['Önemsiz: mevcut kontroller sürdürülür', 'Olası: gözetim altında tut, önlem planla', 'Önemli: planlı önlem al', 'Yüksek: kısa sürede önlem al', 'Tolerans gösterilemez: hemen önlem, gerekirse işi durdur'][r.duzey], satir: [] }; }
     },
     wbgt: {
       ad: D('WBGT hesaplayıcı', 'WBGT calculator'), alt: D('Ölçümleri ve iş yükünü gir; referans değerle farkı gör.', 'Enter the readings and the workload to compare WBGT with the ISO 7243 reference value.'),
       alan: [
         sec('gunes', D('Ortam', 'Environment'), [[0, D('İç ortam ya da gölge', 'Indoors or in the shade')], [1, D('Güneş altında', 'Outdoors in direct sun')]], 0),
         say('tnw', D('Doğal yaş termometre (°C)', 'Natural wet-bulb (°C)'), 24, -20, 60), say('tg', D('Glob termometre (°C)', 'Globe temperature (°C)'), 32, -20, 100),
-        say('ta', D('Kuru termometre (°C)', 'Dry-bulb, shaded (°C)'), 30, -20, 60, D('Yalnız güneş altında kullanılır', 'Only used in direct sun')),
+        say('ta', D('Kuru termometre (°C)', 'Dry-bulb, shaded (°C)'), 30, -20, 60, D('Yalnız güneş altında kullanılır', 'Only used in direct sun'), { kosul: function (f) { return !!f.gunes; } }),
         sec('M', D('İş yükü', 'Workload'), [[115, D('Dinlenme', 'Resting')], [180, D('Hafif', 'Light')], [300, D('Orta', 'Moderate')], [415, D('Ağır', 'Heavy')], [520, D('Çok ağır', 'Very heavy')]], 300),
         sec('alisik', D('Isıya alışma', 'Acclimatisation'), [[1, D('Isıya alışık', 'Acclimatised')], [0, D('Alışık değil (yeni başlayan, izinden dönen)', 'Not acclimatised (new or returning)')]], 1)
       ],
       ornek: { gunes: 0, tnw: 26, tg: 38, ta: 33, M: 415, alisik: 1 },
-      hesap: function (g) { var r = wbgt(g); return { ana: 'WBGT = ' + s(r.wbgt, 1) + ' °C', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey], rozet: ['', D('Referans değerin altında', 'Below the reference value'), D('Referans değere yakın: su, gölge, izleme', 'Close to the reference value: water, shade, monitoring'), D('Referans aşıldı: önlem gerekli', 'Reference exceeded: controls needed'), D('Referans belirgin aşıldı: işi hafiflet, ayrıntılı değerlendir', 'Clearly exceeded: reduce the work, assess in detail')][r.duzey], satir: [[D('Referans değer', 'Reference value'), s(r.ref, 1) + ' °C'], [D('Fark', 'Difference'), (r.fark > 0 ? '+' : '') + s(r.fark, 1) + ' °C']] }; }
+      hesap: function (g) { var r = wbgt(g), h = basamak(r.fark, [0, -2, 2], 1); return { uyari: r.supheli ? D('Yaş termometre glob ya da kuru değerden yüksek: değerler karışmış olabilir, ölçümü kontrol et.', 'The wet-bulb reading is above the globe or dry-bulb reading: the values may be swapped, check the measurement.') : '', ana: 'WBGT = ' + s(r.wbgt, h) + ' °C', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey], rozet: ['', D('Referans değerin altında', 'Below the reference value'), D('Referans değere yakın: su, gölge, izleme', 'Close to the reference value: water, shade, monitoring'), D('Referans aşıldı: önlem gerekli', 'Reference exceeded: controls needed'), D('Referans belirgin aşıldı: işi hafiflet, ayrıntılı değerlendir', 'Clearly exceeded: reduce the work, assess in detail')][r.duzey], satir: [[D('Referans değer', 'Reference value'), s(r.ref, h) + ' °C'], [D('Fark', 'Difference'), (r.fark > 0 ? '+' : '') + s(r.fark, h) + ' °C']] }; }
     },
     takt: {
       ad: D('Takt zamanı hesaplayıcı', 'Takt time calculator'), alt: D('Vardiya ve talebi gir; takt ve gereken kişi sayısı çıksın.', 'Enter the shift and the demand to get takt time and the number of people.'),
-      alan: [say('vardiya', D('Vardiya (saat)', 'Shift (hours)'), 8, 0.5, 24), say('durus', D('Planlı duruşlar (dakika)', 'Planned stops (minutes)'), 60, 0, 1000, D('Mola, toplantı, planlı temizlik ve bakım; arıza ve bekleme girmez', 'Breaks, meetings, planned cleaning; not breakdowns or waiting')), say('talep', D('Vardiyadaki talep (adet)', 'Demand per shift (units)'), 1800, 1, 1e7), say('is', D('Bir adedin toplam standart süresi (sn)', 'Total work content per unit (s)'), 50, 0, 1e6, D('Bilmiyorsan 0 bırak', 'Leave 0 if unknown'))],
+      alan: [say('vardiya', D('Vardiya (saat)', 'Shift (hours)'), 8, 0.5, 24), say('durus', D('Planlı duruşlar (dakika)', 'Planned stops (minutes)'), 60, 0, 1000, D('Mola, toplantı, planlı temizlik ve bakım; arıza ve bekleme girmez', 'Breaks, meetings, planned cleaning; not breakdowns or waiting')), say('talep', D('Vardiyadaki talep (adet)', 'Demand per shift (units)'), 1800, 1, 1e7, '', { tam: true }), say('is', D('Bir adedin toplam standart süresi (sn)', 'Total work content per unit (s)'), 50, 0, 1e6, D('Bilmiyorsan 0 bırak', 'Leave 0 if unknown'))],
       ornek: { vardiya: 8, durus: 60, talep: 1800, is: 50 },
       dogrula: function (g) { return g.vardiya * 60 <= g.durus ? D('Planlı duruşlar vardiyadan uzun olamaz.', 'Planned stops cannot be longer than the shift.') : ''; },
-      hesap: function (g) { var r = takt(g), x = [[D('Kullanılabilir süre', 'Available time'), s(r.sure, 0) + D(' sn', ' s')]]; if (r.kisi != null) x.push([D('Gereken kişi', 'People needed'), s(r.kisi, 1) + ' → ' + r.kisiTam]); return { ana: 'Takt = ' + s(r.takt, r.takt < 100 ? 1 : 0) + D(' sn / adet', ' s per unit'), renk: 'dusuk', rozet: D('Saatte ', '') + s(3600 / r.takt, 0) + D(' adet çıkmalı', ' units an hour needed'), satir: x }; }
+      hesap: function (g) { var r = takt(g), x = [[D('Kullanılabilir süre', 'Available time'), s(r.sure, 0) + D(' sn', ' s')]]; if (r.kisi != null) x.push([D('Gereken kişi', 'People needed'), ss(r.kisi, 1, [r.kisiTam - 1, r.kisiTam]) + ' → ' + s(r.kisiTam, 0)]); return { ana: 'Takt = ' + s(r.takt, r.takt < 1 ? 3 : r.takt < 100 ? 1 : 0) + D(' sn / adet', ' s per unit'), renk: 'dusuk', rozet: D('Saatte ', '') + s(3600 / r.takt, 0) + D(' adet çıkmalı', ' units an hour needed'), satir: x }; }
     },
     sure: {
       ad: D('Standart süre hesaplayıcı', 'Standard time calculator'), alt: D('Gözlemleri yapıştır; ortalama, gözlem yeterliliği ve standart süre çıksın.', 'Paste your observations to get the mean, sample size check and standard time.'),
       alan: [
-        { tur: 'metin', ad: 'gozlem', etiket: D('Gözlemler (saniye)', 'Observations (seconds)'), v: '12,4  11,8  13,1  12,0  12,7', ipucu: D('Boşluk, noktalı virgül ya da satırla ayır; ondalık virgül kullanabilirsin', 'Separate with spaces or new lines') },
+        { tur: 'metin', ad: 'gozlem', etiket: D('Gözlemler (saniye)', 'Observations (seconds)'), v: '12,4  11,8  13,1  12,0  12,7', ipucu: D('Boşluk, noktalı virgül ya da satırla ayır; ondalık virgül kullanabilirsin', 'Separate with spaces or new lines; use a dot for decimals') },
         say('tempo', D('Tempo puanı (%)', 'Performance rating (%)'), 100, 40, 200), say('tolerans', D('Tolerans (%)', 'Allowance (%)'), 12, 0, 60),
         sec('guven', D('Güven düzeyi', 'Confidence level'), [[0.9, D('%90', '90%')], [0.95, D('%95', '95%')], [0.99, D('%99', '99%')]], 0.95), sec('hedef', D('Kabul edilen hata', 'Accepted error'), [[0.02, '±' + D('%2', '2%')], [0.05, '±' + D('%5', '5%')], [0.1, '±' + D('%10', '10%')]], 0.05)
       ],
       ornek: { gozlem: '12,4  11,8  13,1  12,0  12,7  11,5  12,9  13,4  12,2  11,9', tempo: 105, tolerans: 12, guven: 0.95, hedef: 0.05 },
-      dogrula: function (g) { return g.gozlem.length < 2 ? D('En az 2 gözlem gir.', 'Enter at least 2 observations.') : g.gozlem.some(function (x) { return !(x > 0); }) ? D('Gözlemlerde sayı olmayan ya da sıfır değer var.', 'One of the observations is not a positive number.') : ''; },
+      dogrula: function (g) { return g.gozlem.length < 2 ? D('En az 2 gözlem gir.', 'Enter at least 2 observations.') : g.gozlem.some(function (x) { return !(x > 0); }) ? D('Gözlemler sıfırdan büyük olmalı.', 'Every observation must be greater than zero.') : ''; },
       hesap: function (g) { var r = sure(g); return { ana: D('Standart süre = ', 'Standard time = ') + s(r.standart, 2) + D(' sn', ' s'), renk: r.yeter ? 'dusuk' : 'orta', rozet: r.yeter ? D('Gözlem sayısı yeterli', 'Enough observations') : D('Gözlem yetersiz: yaklaşık ', 'Not enough: about ') + (r.gerek >= 2000 ? '2000+' : r.gerek) + D(' gözlem gerekir', ' observations needed'), satir: [[D('Gözlem', 'Observations'), String(r.n)], [D('Ortalama', 'Mean'), s(r.ort, 2) + D(' sn', ' s')], [D('Standart sapma', 'Standard deviation'), s(r.s, 2) + D(' sn', ' s')], [D('Bağıl hata', 'Relative error'), (EN ? '' : '%') + s(r.hata * 100, 1) + (EN ? '%' : '')], [D('Normal süre', 'Normal time'), s(r.normal, 2) + D(' sn', ' s')]] }; }
     },
     hat: {
       ad: D('Hat dengeleme hesaplayıcı', 'Line balance calculator'), alt: D('Her kişinin ya da istasyonun yükünü gir; darboğaz ve denge verimi çıksın.', 'Enter the load of each person or station to find the bottleneck and the balance efficiency.'),
-      alan: [{ tur: 'metin', ad: 'yuk', etiket: D('İstasyon yükleri (saniye, sırayla)', 'Station loads (seconds, in order)'), v: '13  22  5  8', ipucu: D('Boşluk ya da satırla ayır', 'Separate with spaces or new lines') }, say('takt', D('Takt zamanı (sn)', 'Takt time (s)'), 14, 0.1, 1e6)],
+      alan: [{ tur: 'metin', ad: 'yuk', etiket: D('İstasyon yükleri (saniye, sırayla)', 'Station loads (seconds, in order)'), v: '13  22  5  8', ipucu: D('Boşluk ya da satırla ayır; ondalık virgül kullanabilirsin', 'Separate with spaces or new lines; use a dot for decimals') }, say('takt', D('Takt zamanı (sn)', 'Takt time (s)'), 14, 0.1, 1e6)],
       ornek: { yuk: '13  13  14  8', takt: 14 }, ornekAd: D('Dengelenmiş örnek', 'Rebalanced example'),
       dogrula: function (g) { return !g.yuk.length || g.yuk.some(function (x) { return !(x > 0); }) ? D('Her istasyon için sıfırdan büyük bir süre gir.', 'Enter a positive time for every station.') : ''; },
-      hesap: function (g) { var r = hat(g), y = (EN ? '' : '%') + s(r.verim * 100, 0) + (EN ? '%' : ''); return { ana: D('Denge verimi = ', 'Balance efficiency = ') + y, renk: r.taktUstu ? 'yuksek' : 'dusuk', rozet: r.taktUstu ? r.taktUstu + D(' istasyon taktın üstünde', r.taktUstu === 1 ? ' station over takt' : ' stations over takt') : D('Bütün istasyonlar takta yetişiyor', 'Every station meets takt'), satir: [[D('Darboğaz', 'Bottleneck'), D('istasyon ', 'station ') + r.sira + ', ' + s(r.darbogaz, 1) + D(' sn', ' s')], [D('Saatlik çıktı', 'Output per hour'), s(r.saatlik, 0)], [D('En az istasyon', 'Minimum stations'), String(r.enAz)]] }; }
+      hesap: function (g) { var r = hat(g), y = (EN ? '' : '%') + ss(r.verim * 100, 0, [100]) + (EN ? '%' : ''); return { ana: D('Denge verimi = ', 'Balance efficiency = ') + y, renk: r.taktUstu ? 'yuksek' : 'dusuk', rozet: r.taktUstu ? r.taktUstu + D(' istasyon taktın üstünde', r.taktUstu === 1 ? ' station over takt' : ' stations over takt') : D('Bütün istasyonlar takta yetişiyor', 'Every station meets takt'), satir: [[r.taktUstu ? D('Darboğaz', 'Bottleneck') : D('En yüklü istasyon', 'Busiest station'), D('istasyon ', 'station ') + r.sira + ', ' + ss(r.darbogaz, 1, [g.takt]) + D(' sn', ' s')], [D('Saatlik çıktı', 'Output per hour'), s(r.saatlik, 0)], [D('Okunan istasyon', 'Stations read'), String(g.yuk.length)], [D('En az istasyon', 'Minimum stations'), String(r.enAz)]] }; }
     }
   };
 
@@ -209,32 +247,47 @@
     var ornek = el('button', { type: 'button', class: 'btn kucuk', text: A.ornekAd || D('Rehberdeki örneği yükle', 'Load the example from this guide') });
     var yazdirD = el('button', { type: 'button', class: 'btn kucuk', text: D('Yazdır', 'Print') });
     govde.append(izgara, sonuc, dokum, el('div', { class: 'ka-dugmeler' }, [ornek, yazdirD]), el('p', { class: 'ka-not', text: D('Hesap bu sayfada yapılır; girdiğin değerler kaydedilmez ve gönderilmez.', 'Everything is calculated on this page; your values are not stored or sent.') }));
-    function koy(a, v) { if (a.tur === 'kutu') g[a.ad].checked = !!v; else g[a.ad].value = a.tur === 'say' && !EN ? String(v).replace('.', ',') : EN && a.tur === 'metin' ? String(v).replace(/,/g, '.') : String(v); }
+    function koy(a, v) { if (a.tur === 'kutu') g[a.ad].checked = !!v; else g[a.ad].value = a.tur === 'say' && !EN ? String(v).replace('.', ',') : EN && a.tur === 'metin' ? String(v).replace(/,/g, '.') : String(v); if (a.tur === 'metin') g[a.ad].setAttribute('data-koyulan', g[a.ad].value); }
     function oku() {
-      var v = {}, hata = '';
+      var v = {}, hata = '', binlik = [];
+      var yaz = function (x) { return sade(x, 6); };
       A.alan.forEach(function (a) {
         if (a.tur === 'baslik') return;
-        var n = g[a.ad], kotu = false;
+        var n = g[a.ad], sorun = '';
+        if (a.kosul) { n.disabled = !a.kosul(v); if (n.disabled) { n.removeAttribute('aria-invalid'); v[a.ad] = 0; return; } }
         if (a.tur === 'kutu') v[a.ad] = n.checked ? 1 : 0;
         else if (a.tur === 'sec') v[a.ad] = Number(n.value);
-        else if (a.tur === 'metin') v[a.ad] = n.value.split(EN ? /[\s;,]+/ : /[\s;]+/).filter(Boolean).map(sayi);
-        else { v[a.ad] = sayi(n.value); kotu = !(v[a.ad] >= a.enaz && v[a.ad] <= a.encok); if (kotu && !hata) hata = a.etiket + ': ' + D(s(a.enaz, a.enaz % 1 ? 1 : 0) + ' ile ' + s(a.encok, 0) + ' arasında bir sayı gir.', 'enter a number between ' + s(a.enaz, a.enaz % 1 ? 1 : 0) + ' and ' + s(a.encok, 0) + '.'); }
-        if (kotu) n.setAttribute('aria-invalid', 'true'); else n.removeAttribute('aria-invalid');
+        else if (a.tur === 'metin') {
+          var l = liste(n.value, EN); v[a.ad] = l.deger; binlik = binlik.concat(l.binlik);
+          if (l.hata) sorun = '“' + l.hata.parca + '”: ' + (l.hata.neden === 'virgul' ? D('değerleri virgülle değil boşluk ya da ; ile ayır.', 'use a dot for decimals (13.5) and separate the values with spaces.') : D('sayı olarak okunamadı.', 'not a number.'));
+        } else {
+          v[a.ad] = sayiOku(n.value, EN); if (binlikMi(n.value, EN)) binlik.push([n.value.trim(), v[a.ad]]);
+          if (EN && isNaN(v[a.ad]) && /^\s*-?\d+,\d+\s*$/.test(n.value)) sorun = 'use a dot for decimals (' + n.value.trim().replace(',', '.') + ').';
+          else if (!(v[a.ad] >= a.enaz && v[a.ad] <= a.encok)) sorun = D(yaz(a.enaz) + ' ile ' + yaz(a.encok) + ' arasında bir sayı gir.', 'enter a number between ' + yaz(a.enaz) + ' and ' + yaz(a.encok) + '.');
+          else if (a.tam && v[a.ad] % 1) sorun = D('tam sayı gir.', 'enter a whole number.');
+        }
+        if (sorun) { n.setAttribute('aria-invalid', 'true'); if (!hata) hata = a.etiket + ': ' + sorun; } else n.removeAttribute('aria-invalid');
       });
-      return { v: v, hata: hata || (A.dogrula ? A.dogrula(v) : '') };
+      // Binlik okunan değer saklanmaz: 1.275 ile 1,275'i karıştıran kullanıcı nasıl okunduğunu sonucun yanında görür.
+      var not = binlik.length ? D('Nokta binlik ayırıcı sayıldı: ', 'Comma read as a thousands separator: ') + binlik.slice(0, 3).map(function (x) { return x[0] + ' = ' + String(x[1]).replace('.', EN ? '.' : ','); }).join('; ') + (binlik.length > 3 ? '…' : '') + D('. Ondalık için virgül kullan.', '. Use a dot for decimals.') : '';
+      return { v: v, hata: hata || (A.dogrula ? A.dogrula(v) : ''), not: not };
     }
     function ciz() {
       var o = oku(); dokum.replaceChildren();
-      if (o.hata) { sonuc.replaceChildren(el('span', { class: 'ka-rozet orta', text: o.hata })); return; }
+      if (o.hata) { sonuc.replaceChildren(el('span', { class: 'ka-rozet orta', text: o.hata }), o.not ? el('span', { class: 'ka-rozet orta', text: o.not }) : ''); return; }
       var r = A.hesap(o.v);
       sonuc.replaceChildren(el('span', { class: 'ka-rpn', text: r.ana }), el('span', { class: 'ka-rozet ' + r.renk, text: r.rozet }));
+      [r.uyari, o.not].forEach(function (m) { if (m) sonuc.appendChild(el('span', { class: 'ka-rozet orta', text: m })); });
       r.satir.forEach(function (x) { dokum.append(el('dt', { text: x[0] }), el('dd', { text: x[1] })); });
     }
     govde.addEventListener('input', function () { if (!kullanildi) { kullanildi = true; olay(ad + '-kullan'); } ciz(); });
-    ornek.addEventListener('click', function () { A.alan.forEach(function (a) { if (a.tur !== 'baslik') koy(a, a.ad in A.ornek ? A.ornek[a.ad] : a.v); }); olay(ad + '-ornek'); ciz(); });
+    ornek.addEventListener('click', function () {
+      var yapisik = A.alan.some(function (a) { return a.tur === 'metin' && g[a.ad].value.trim() && g[a.ad].getAttribute('data-koyulan') !== g[a.ad].value; });
+      if (yapisik && !kok.confirm(D('Girdiğin değerlerin yerine örnek gelsin mi?', 'Replace the values you entered with the example?'))) return;
+      A.alan.forEach(function (a) { if (a.tur !== 'baslik') koy(a, a.ad in A.ornek ? A.ornek[a.ad] : a.v); }); olay(ad + '-ornek'); ciz(); });
     yazdirD.addEventListener('click', function () {
-      var b = el('div', { id: 'ka-baski' }, [el('h2', { text: A.ad })]), t = el('table', {}, []);
-      A.alan.forEach(function (a) { if (a.tur === 'baslik') return; var n = g[a.ad], m = a.tur === 'sec' ? n.options[n.selectedIndex].text : a.tur === 'kutu' ? (n.checked ? D('Evet', 'Yes') : D('Hayır', 'No')) : n.value; t.appendChild(el('tr', {}, [el('td', { text: a.etiket }), el('td', { text: m })])); });
+      var b = el('div', { id: 'ka-baski' }, [el('h2', { text: A.ad }), el('p', { class: 'ka-kunye', text: D('İş / istasyon: ____________________   Değerlendiren: ____________________   Tarih: ', 'Job / station: ____________________   Assessor: ____________________   Date: ') + new Date().toLocaleDateString(EN ? 'en-GB' : 'tr-TR') })]), t = el('table', {}, []);
+      A.alan.forEach(function (a) { if (a.tur === 'baslik' || g[a.ad].disabled) return; var n = g[a.ad], m = a.tur === 'sec' ? n.options[n.selectedIndex].text : a.tur === 'kutu' ? (n.checked ? D('Evet', 'Yes') : D('Hayır', 'No')) : n.value; t.appendChild(el('tr', {}, [el('td', { text: a.etiket }), el('td', { text: m })])); });
       b.append(t, el('p', { text: sonuc.textContent ? Array.from(sonuc.children).map(function (c) { return c.textContent; }).join(' · ') : '' }), dokum.cloneNode(true), el('p', { text: location.origin + location.pathname }));
       document.body.appendChild(b); document.body.classList.add('ka-yazdir'); olay(ad + '-yazdir');
       var bitir = function () { document.body.classList.remove('ka-yazdir'); b.remove(); kok.removeEventListener('afterprint', bitir); };
