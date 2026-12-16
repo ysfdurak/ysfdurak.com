@@ -27,7 +27,7 @@ Aşağıda her adımı, bir depo çalışanının alçak paletten koli alması �
 <div class="ka" data-hesap="reba"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> yazdırılabilir REBA formu ve kendisi hesaplayan Excel dosyası (önce ve sonra sütunlu). <a class="btn kucuk" href="/dosya/reba-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> açı çizimli, yazdırılabilir tek sayfalık REBA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/reba-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-formu.pdf" download>PDF</a></p>
 
 ## REBA ne zaman kullanılır?
 

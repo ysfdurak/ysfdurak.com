@@ -98,7 +98,7 @@ def form(g, k, deger, satir=None):
     # Alanlar adımlara dağılmış: değer bulunduğu adımda girilir.
     adimlar = g.locator('#fSteps button:visible')
     if 'rows.2.L' in deger:
-        g.locator('#fFields button:has-text("ekle")').first.click()
+        g.locator('#fFields button:has-text("ekle"), #fFields button:has-text("Add")').first.click()
     kalan = dict(deger)
     for i in range(max(1, adimlar.count())):
         if adimlar.count():
@@ -209,31 +209,66 @@ def calistir(b, kok, en):
             cek(g, 'rehber/reba/durus-senaryo', ['#pScen .scen'], 0)
             g.click('#pScen button:has-text("Senaryodan çık")')
             g.wait_for_timeout(200)
-            # Aynı kare, iş türü değişince RULA ve OWAS
-            adim(g, 1); g.click('[data-work="fixed"]'); adim(g, 5); dokum_ac(g)
-            bekle(g, r'RULA 7\b', 'RULA rehberi')
-            cek(g, 'rehber/rula-reba/durus-rula-puan', SON, 0)
-            adim(g, 1); g.click('[data-work="many"]'); adim(g, 5); dokum_ac(g)
-            bekle(g, '2-1-4-2.*kategorisi 3', 'OWAS rehberi')
-            kare_ve_sonuc(g, 'rehber/owas/durus-owas-kod', ['#cv', *SON])
+        # Aynı kare, iş türü değişince RULA ve OWAS
+        adim(g, 1); g.click('[data-work="fixed"]'); adim(g, 5); dokum_ac(g)
+        bekle(g, r'RULA 7\b', 'RULA rehberi')
+        cek(g, f'rehber/rula-reba/durus-rula-puan{s}', SON, 0)
+        adim(g, 1); g.click('[data-work="many"]'); adim(g, 5); dokum_ac(g)
+        bekle(g, '(?i)2-1-4-2.*' + ('category 3' if en else 'kategorisi 3'), 'OWAS rehberi')
+        kare_ve_sonuc(g, f'rehber/owas/durus-owas-kod{s}', ['#cv', *SON])
 
     if var('isi'):
         form(g, 'heat', {'tnw': '26', 'tg': '38', 'M': '415'})
         dokum_ac(g)
         bekle(g, nk('29,6').replace('.', r'\.') + '.*' + nk('26,6').replace('.', r'\.'), 'WBGT rehberi')
         cek(g, f'rehber/isi-stresi/durus-wbgt{s}', ['#fResult'])
-    if var('gurultu') and not en:
+    if var('gurultu'):
         form(g, 'noise', {'rows.0.L': '90', 'rows.0.T': '3', 'rows.1.L': '82', 'rows.1.T': '3', 'rows.2.L': '70', 'rows.2.T': '2'})
         dokum_ac(g)
-        bekle(g, '86,4', 'gürültü rehberi')
-        cek(g, 'rehber/gurultu/durus-gurultu', ['#fResult'])
-    if var('rosa') and not en:
+        bekle(g, nk('86,4'), 'gürültü rehberi')
+        cek(g, f'rehber/gurultu/durus-gurultu{s}', ['#fResult'])
+    if var('rosa'):
         # Rehberdeki planlama uzmanı örneği ("Önce" sütunu)
         form(g, 'rosa', {'sh': '3', 'shNa': True, 'ar': '2b', 'bk': '2c', 'chD': '1', 'mo': '2', 'moDoc': True, 'moD': '1', 'ph': '1', 'phNk': True,
                          'phD': '0', 'ms': '2', 'msDf': True, 'msD': '1', 'kb': '2', 'kbHi': True, 'kbD': '1'})
         dokum_ac(g)
-        bekle(g, 'sandalye 5, çevre birimleri 6', 'ROSA rehberi')
-        cek(g, 'rehber/ofis-ergonomisi/durus-rosa', ['#fResult'])
+        bekle(g, r'(?i)chair 5.*6' if en else 'sandalye 5, çevre birimleri 6', 'ROSA rehberi')
+        cek(g, f'rehber/ofis-ergonomisi/durus-rosa{s}', ['#fResult'])
+    for k, yol, sayi, kart, desen in (
+            ('kim19', 'kim-kaldirma', {'n': '300', 'kg': '12'}, {'hd': '0', 'pw': '7', 'tw': '1', 'hc': '2', 'org': '2'}, r'80\b.*96\b'),
+            ('kimpp', 'kim-itme-cekme', {'kg': '600', 'dist': '1800'}, {'tm': 'dist', 'veh': 'drw', 'way': '0', 'slope': '0', 'turn': '1', 'pos': '5', 'org': '0'}, nk(r'42\b.*54,6'))):
+        if var('kim'):
+            git(g, 'tasks')
+            if g.is_hidden('#ftabs'):
+                g.click('#fTabsT')
+            if not g.is_visible(f'#ftabs [data-ftab="{k}"]'):
+                g.click('#advT')
+            g.click(f'#ftabs [data-ftab="{k}"]')
+            kalan = {**{f'[data-ff="{a}"]': v for a, v in sayi.items()}, **{f'[data-kv="{a}"][data-v="{v}"], [data-kl="{a}|{v}"]': None for a, v in kart.items()}}
+            adimlar = g.locator('#fSteps button:visible')
+            for i in range(max(1, adimlar.count())):
+                if adimlar.count():
+                    adimlar.nth(i).click()
+                for j in range(g.locator('#fFields [data-fzero]:visible, #fFields [data-kyok]:visible').count()):   # önce "yok", sonra uyanlar
+                    g.locator('#fFields [data-fzero]:visible, #fFields [data-kyok]:visible').nth(j).click()
+                for sec, v in [*kalan.items(), *kalan.items()]:   # ikinci geçiş: bir seçimin açtığı alanlar
+                    if sec not in kalan:
+                        continue
+                    e = g.locator('#fFields').locator(sec).locator('visible=true').first
+                    if not e.count():
+                        continue
+                    (e.click() if v is None else (e.fill(v), e.blur()))
+                    del kalan[sec]
+            if kalan:
+                raise SystemExit(f'{k}: alan bulunamadı {list(kalan)}')
+            if adimlar.count():
+                adimlar.last.click()
+            g.wait_for_timeout(200)
+            dokum_ac(g)
+            bekle(g, desen, k + ' rehberi')
+            g.evaluate("document.querySelectorAll('#fResult details.calc *').forEach(e=>{if(!e.children.length||e.querySelector('br'))e.innerHTML=e.innerHTML.replace(/<br>(Toplu seçildi|Selected in bulk|Bulk)[^<]*$/,'')})")
+            (IMG / 'rehber/kim').mkdir(exist_ok=True)
+            cek(g, f'rehber/kim/durus-{yol}{s}', ['#fResult'])
     if hata:
         raise SystemExit('Sayfa hatası: ' + '; '.join(hata))
     ctx.close()

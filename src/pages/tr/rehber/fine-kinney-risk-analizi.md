@@ -4,6 +4,7 @@ title: "Fine-Kinney risk analizi: hesaplayıcı, puan tabloları ve Excel örne�
 description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, olasılık, frekans ve şiddet tabloları, ücretsiz Excel ve PDF form, depodan iki örnek ve 5×5 matris farkı."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/fine-kinney-risk-assessment/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "Ergonomi analizlerinizi Fine-Kinney veya 5×5 risk tablosuna dönüştürün, önlemleri takip edin."
@@ -28,7 +29,7 @@ Olasılık zararın ne kadar muhtemel olduğunu, frekans çalışanın tehlikeye
 <div class="ka" data-hesap="fk"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> 40 satırlık, risk puanını ve sınıfını hesaplayan Excel tablosu ve yazdırılabilir PDF. <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> risk puanını ve sınıfını hesaplayan 40 satırlık Excel formu ve yazdırılabilir PDF. <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.pdf" download>PDF</a></p>
 
 ## Puan tabloları
 

@@ -29,14 +29,14 @@ tool:
 <div class="ka" data-hesap="niosh"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> yazdırılabilir NIOSH formu ve RWL ile LI’yi hesaplayan Excel dosyası. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> ölçü çizimli, tek sayfalık NIOSH formu ve aynı formun hesaplayan Excel’i. Ölçüleri yaz; çarpanlar, RWL ve LI kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a></p>
 
 ## Ne zaman kullanılır?
 
 - İki elle, gövdenin önünde, düzgün ve dengeli yapılan kaldırma ve indirme işlerinde.
 - Bir kaldırma işinin "çok mu ağır?" sorusunu ağırlık tek başına değil, koşullarıyla birlikte cevaplamak için.
 
-Tek elle kaldırma, oturarak kaldırma, itme-çekme ve taşıma (yürüyerek uzun mesafe) için uygun değildir. Bu durumlarda KIM veya Liberty Mutual (Snook) tabloları kullanılır.
+Tek elle kaldırma, oturarak kaldırma, itme-çekme ve taşıma (yürüyerek uzun mesafe) için uygun değildir. Bu durumlarda [KIM](/tr/rehber/kim-yontemi-kaldirma-tasima/) veya Liberty Mutual (Snook) tabloları kullanılır.
 
 ## Altı çarpan
 

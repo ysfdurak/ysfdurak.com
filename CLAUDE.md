@@ -32,7 +32,7 @@ bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash 
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
 python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 sunucu/olcum/test/tarayici_alt_cubuk_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py araclar/onizleme/test_tikla.py   # Playwright Chromium ister
 (cd sunucu/olcum && npm ci && npm test)
-node --test scripts/hesaplayicilar.test.mjs scripts/iddialar.test.mjs && python3 -m unittest scripts/test_rehber_formlari.py   # form değiştiyse önce python3 scripts/rehber_formlari.py (REBA, NIOSH, Fine-Kinney) ya da rehber_formlari_ergo.py (RULA, OWAS, ROSA, gürültü, WBGT)
+node --test scripts/hesaplayicilar.test.mjs scripts/iddialar.test.mjs && python3 -m unittest scripts/test_rehber_formlari.py   # form değiştiyse önce üretici: scripts/rehber_formlari_durus.py ../durus-ergonomi (ergonomi formlarının hepsi; Duruş'un formu değişince de), rehber_formlari.py (Fine-Kinney)
 python3 tools/hata-defteri-kontrol.py && python3 tools/kitapcik-iddia-kontrol.py && node tools/komut-notlari-kontrol.mjs
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
 npm ci && npm run build && python3 scripts/test_sayfa_davranisi.py   # Playwright Chromium ister

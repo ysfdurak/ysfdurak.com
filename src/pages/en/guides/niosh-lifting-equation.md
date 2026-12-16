@@ -31,14 +31,14 @@ tool:
 <div class="ka" data-hesap="niosh"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a printable NIOSH worksheet and an Excel version that calculates RWL and LI. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page NIOSH form with measurement drawings, and an Excel version of the same form. Enter the measurements; the multipliers, RWL and LI fill in by themselves. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a></p>
 
 ## When to use it
 
 - Two-handed lifting and lowering in front of the body, done smoothly, with good footing.
 - When the question is not just "is 12 kg heavy?" but "is 12 kg heavy **in these conditions**?"
 
-It is not designed for one-handed lifts, lifting while seated, pushing and pulling, or carrying over a distance. For those, use the Liberty Mutual (Snook) tables or the German KIM methods.
+It is not designed for one-handed lifts, lifting while seated, pushing and pulling, or carrying over a distance. For those, use the [Key Indicator Method (KIM)](/en/guides/kim-lifting-holding-carrying/) or the Liberty Mutual (Snook) tables or the German KIM methods.
 
 ## The six multipliers
 

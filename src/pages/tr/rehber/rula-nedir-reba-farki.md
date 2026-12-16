@@ -4,6 +4,7 @@ title: "RULA nedir, nasıl hesaplanır? Excel formu ve REBA ile farkı"
 description: "RULA puanları, adım adım örnek hesap, ücretsiz Excel ve PDF form, eylem düzeyleri ve REBA ile farkı: hangi işte hangisi seçilmeli?"
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/rula-assessment/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "İş türünü seçin, uygun yöntem açılsın: oturarak ve sabit istasyonda RULA, kaldırma ve hareketli işte REBA."
@@ -19,7 +20,7 @@ tool:
   <figcaption>Kolların yoğun çalıştığı işlerde RULA, tüm vücudun çalıştığı işlerde REBA daha açıklayıcıdır.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> RULA skorunu hesaplayan Excel dosyası (önce ve sonra sütunlu) ve açı çizimli, yazdırılabilir tek sayfa. <a class="btn kucuk" href="/dosya/rula-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> açı çizimli, yazdırılabilir tek sayfalık RULA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rula-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-formu.pdf" download>PDF</a></p>
 
 ## RULA nasıl puanlanır?
 
@@ -57,7 +58,7 @@ Her iki gruba ayrıca eklenir:
 3. **Boyun, gövde, bacaklar:** boyun 25° → 3, gövde 10° → 2, bacaklar dengeli → 1. Tablo B: **3**. Kas puanıyla **4**.
 4. Tablo C'de 5 ile 4 kesişir: **RULA 5**, kısa sürede değişiklik gerekli.
 
-Masa yükseltilip ürün yaklaştırılınca bilek düzelir (1), üst kol 20°'nin altına (1), boyun 10–20° arasına (2) ve gövde dike (1) gelir: **RULA 3**. Bu hesap formun “Örnek” sayfasında hazır durur.
+Masa yükseltilip ürün yaklaştırılınca bilek düzelir (1), üst kol 20°'nin altına (1), boyun 10–20° arasına (2) ve gövde dike (1) gelir: **RULA 3**. İki hesap da Excel formunun “Örnek” sayfalarında hazır durur.
 
 ## Eylem düzeyleri
 

@@ -4,6 +4,7 @@ title: "OWAS nedir? Duruş kodları, eylem kategorileri ve Excel formu"
 description: "OWAS yöntemi: sırt, kol, bacak ve yük kodları, eylem kategorisi, örnekler ve vardiya dağılımını hesaplayan ücretsiz Excel ve PDF gözlem formu."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/owas-method/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "“Çok sayıda duruş”u seçin; OWAS kodu ve kategorisi fotoğraf ya da video karesinden otomatik çıksın."
@@ -19,7 +20,7 @@ tool:
   <figcaption>Vardiya boyunca değişen duruşlar OWAS koduyla hızlıca kaydedilebilir.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> 50 gözlemlik Excel (kategoriyi ve vardiya dağılımını hesaplar) ve sahada elle doldurulacak tek sayfa. <a class="btn kucuk" href="/dosya/owas-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek duruş için değerlendirme formu ve gözlem çizelgesi (PDF, 2 sayfa); kategoriyi ve 50 gözlemin dağılımını hesaplayan Excel. <a class="btn kucuk" href="/dosya/owas-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-formu.pdf" download>PDF</a></p>
 
 ## Kodlar
 

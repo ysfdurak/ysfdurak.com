@@ -4,6 +4,7 @@ title: "Ofis ergonomisi ve ROSA: masa başı risk puanı, Excel formu"
 description: "Ofis ergonomisi kontrol noktaları ve ROSA (Rapid Office Strain Assessment) yöntemi: sandalye, ekran, telefon, fare ve klavye puanları, örnek hesap ve düzenleme önerileri."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/rosa-office-ergonomics/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "ROSA'yı form üzerinden hesaplayın; hangi bölümün puanı yükselttiğini ve ne yapılacağını görün."
@@ -19,7 +20,7 @@ tool:
   <figcaption>Ekran, klavye ve sandalye birbirine göre ayarlanmadıkça pahalı ekipman tek başına fark yaratmaz.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> ROSA skorunu hesaplayan Excel dosyası (önce ve sonra sütunlu) ve yazdırılabilir tek sayfa. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> puan tabloları üzerinde, yazdırılabilir tek sayfalık ROSA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a></p>
 
 ## Doğru masa başı düzeni
 
@@ -72,7 +73,7 @@ Günde 7 saat bilgisayar başında. Sandalye yüksekliği ayarlanamıyor ve ayak
 | Fare ve klavye | 6 |
 | **ROSA** | **6 → değişiklik gerekli** |
 
-Bu örnek Excel formunun “Örnek” sayfasında satır satır durur.
+Bu örnek, düzenlemeden önce ve sonra, Excel formunun “Örnek” sayfalarında işaretli durur.
 
 **Düzenleme:** dizüstü bilgisayar yükselticisi ile harici klavye ve fare (ikisi aynı yüzeyde), ayak desteği ve ayarlı sandalye, bel desteği, telefon için kulaklık. Kullanım süresi aynı kalsa da:
 
