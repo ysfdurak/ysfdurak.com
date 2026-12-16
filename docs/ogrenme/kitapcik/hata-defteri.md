@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Sonucu belirleyen alanlar hazır dolu açıldı
+**Nerede:** Kalkan, İvme, Termin Olasılığı, WDL, Teşvik Laboratuvarı, Destek Merkezi (16 Aralık 2026)
+**Ne oldu:** Kalkan'da yeni tehlike 3 × 6 × 15 = 270 "Esaslı" seçili açılıyor, ramak kala bildirimi bölgenin ilk riskine bağlanmaya hazır geliyordu (sorter bildirimi "eğimli rampa" riskine). İvme'de kaizen puanları ortada seçiliydi. Termin Olasılığı hiç süre girilmeden "yönetime söylenecek tarih" veriyordu. WDL'de hazır 250 TL/saat ile yıllık maliyet çıkıyordu.
+**Kök neden:** Form boş kalmasın diye konan örnek değer, kullanıcının verdiği kararla aynı görünüyordu; kaydetme kuralı değerin seçilip seçilmediğini bilmiyordu.
+**Nasıl yakalandı:** Video İş Etüdü'nde tempo %100 ve tolerans %0 ile "standart süre" çıktığı görülünce aynı soru bütün projelerde soruldu.
+**Düzeltme:** Puan, risk, süre ve maliyet boş başlar; seçilmeden kaydedilmez, sonuç yerine neyin eksik olduğu yazar. Teşvik'in özet cümlesi "Modele göre" diye başlar. Destek Merkezi'nin formu ayrı PR'da (vardiya ve saat toplamı olarak yeniden tasarlanıyor).
+**Kural:** Sonucu, puanı ya da kaydı değiştiren alan hazır değerle açılmaz. Örnek değer gerekiyorsa ayrı bir "örnek değerleri doldur" düğmesi ya da örnek proje vardır; varsayımla hesaplanan sonuç varsayım olduğunu söyler.
+**Koruma:** WDL'de saatlik maliyetin boş varsayılanı ve Teşvik'te "Modele göre" cümlesi birim testlerinde. Kalkan, İvme ve Termin'de formun boş açıldığı bu turda tarayıcıda elle denendi; bir alanın sonucu değiştirip değiştirmediğini betik bilemediği için genel bir tarama kuralı yazılmadı, `docs/KONTROL_LISTESI.md` "Kullanıcı gözüyle" maddesi olarak duruyor.
+**Anahtar:** varsayılan, hazır değer, ön seçim, Fine-Kinney, puan, tempo, saatlik maliyet, termin, boş başlangıç
+
 ### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
 **Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
 **Ne oldu:** Usta öneri kartına konu isabeti (Ö-025) eklenirken örnek veride her çağrının ilk önerisinin final konuyla aynı olduğu görüldü; yorum "kural tabanlı sistem %88 doğru, kalanı yeniden atanmış" diyordu ama alan hep doğru konu yazıyordu. Gösterge her konuda %100 diyecek, kullanıcıya sahte güven verecekti.
@@ -1916,6 +1926,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
 ## Arayüz
+
+### Geri bildirim düğmesi içeriğin üstünde yüzüyordu (tekrar: ortak düğme)
+**Nerede:** `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js` · bütün projeler (16 Aralık 2026)
+**Ne oldu:** Köşedeki sabit düğme Emanet'te bir seçim kutusunu, Destek Merkezi'nde "Onaya gönder"i, birçok projede kart metnini örtüyordu. Önceki iki düzeltme yalnız alt menüyü kurtarmıştı.
+**Kök neden:** Sabit konumlu düğme hangi sayfaya konursa konsun bir içeriğin üstündedir; istisna eklemek (alt menü, kaydırma) kök nedeni gidermez.
+**Nasıl yakalandı:** Bütün projelerin telefon görüntüleri yan yana konunca, kullanıcı gözüyle incelemede.
+**Düzeltme:** Düğme akışa girdi: üst çubukta yer varsa oraya (geniş ekranda yazıyla, telefonda simgeyle), yoksa sayfa sonuna. Çubuğu yükseltiyor ya da sayfayı taşırıyorsa o yer seçilmez. Yalnız kaydırılmayan ekranda köşede kalır ve alt menünün üstünde durur. Pencere ayrı kutudadır.
+**Kural:** Her sayfaya eklenen yardımcı düğme sabit konumla içeriğin üstüne konmaz; çubukta ya da akışta yer bulur. Yer arama, gerçek projelerde 390 ve 1350 px'te ölçülür.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (çubukta yazı, telefonda simge, dar çubukta sayfa sonu, yana taşma yok, alt menünün sekmesine gerçek tıklama) ve `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (uzun sayfada yüzmez). Kopyalar `tara.py` `kopya-sapma` ile bağlı.
+**Anahtar:** geri bildirim, sabit öğe, fixed, örtme, üst çubuk, altbilgi, telefon, olcum.js, şablon
 
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
