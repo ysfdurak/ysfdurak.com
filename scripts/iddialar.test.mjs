@@ -54,6 +54,18 @@ test('Video İş Etüdü: ölçülen uygulamanın yöntem sayfası ölçüm adre
   assert.ok(s.split('olcum.ysfdurak.com').length >= 5); assert.doesNotMatch(s, /connect-src 'self'|Only the app's own files|yalnızca uygulamanın kendi dosyaları/);
 });
 
+// Hata defteri: "Yöntem sayfası uygulamanın eski formülünü anlatıyordu" (16 Aralık 2026)
+test('Video İş Etüdü yöntem sayfası: iki tolerans formülü, makine adımı ve en az gözlem iki dilde', () => {
+  const [tr, en] = oku('src/components/ZamanEtuduYontem.astro').split('<h1>Method and privacy</h1>');
+  for (const x of ['Normal × (1 + tolerans ÷ 100)', 'Normal ÷ (1 − tolerans ÷ 100)', 'Türü "Makine"', 'en az 30 gözlem']) assert.ok(tr.includes(x), x);
+  for (const x of ['Normal × (1 + allowance ÷ 100)', 'Normal ÷ (1 − allowance ÷ 100)', 'type "Machine"', 'at least 30 observations']) assert.ok(en.includes(x), x);
+});
+
+test('Video İş Etüdü tanıtımının kaynağı depoda', () => {
+  const d = readdirSync('araclar/tanitim/is-etudu', { recursive: true }).map(String);
+  for (const x of ['veri.mjs', 'cek.py', 'cekdar.py', 'film.py', 'dongu.py', 'tr.html', 'en.html', 'kareler/a.webp']) assert.ok(d.includes(x), x);
+});
+
 test('Arama kutuları: büyük/küçük ve Türkçe harf fark etmez, kendi küçültmesini yazan sayfa yok', () => {
   for (const [m, q] of [['NIOSH kaldırma', 'niosh'], ['Ishikawa', 'ishikawa'], ['Fine-Kinney', 'FINE'], ['Gürültü', 'gurultu'], ['Power BI ölçü', 'power bi'], ['Nabız', 'NABIZ'], ['Sırdaş', 'sirdas'], ['Kıyas', 'kiyas'], ['Video İş Etüdü', 'VIDEO']]) assert.ok(eslesir(sade(m), q), `${m} / ${q}`);
   assert.ok(!eslesir(sade('REBA'), 'niosh'));

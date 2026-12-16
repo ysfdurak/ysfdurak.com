@@ -1307,6 +1307,76 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sirdas/test/gidis-donus.test.js` "20.000 satırlık yanıt tablosu" (yapıştırma). JSON yolu için ayrı süre testi yok: CI makinesinde süre oynadığı için eşik güvenilir değil.
 **Anahtar:** performans, karesel süre, dizin, JSON, geri açma
 
+### Onaylanmamış varsayılan, sonuç gibi gösterildi
+**Nerede:** Video İş Etüdü · Analiz, Excel, yazdırma, karşılaştırma (16 Aralık 2026)
+**Ne oldu:** Kullanıcı tempo ve toleransı hiç görmeden ölçümü bitirince ekran “standart süre” yazıyor, %0 toleransla saatlik kapasite ve takt yükü veriyordu. %0 bilinçli bir karar gibi görünüyordu.
+**Kök neden:** Varsayılan değer (%100 tempo, %0 tolerans) ile kullanıcının onayladığı değer aynı alanda duruyordu; “henüz karar verilmedi” durumu veri modelinde yoktu.
+**Nasıl yakalandı:** Kullanıcı gözüyle inceleme (ilk kez kullanan merceği).
+**Düzeltme:** Etüde `Basis` alanı eklendi (bekliyor / onaylandı). Onaya kadar sonuç “ortalama süre” ya da “geçici süre” diye görünür; kapasite ve takt yazılmaz. Excel, yazdırma, karşılaştırma ve İyileştirme aynı kuralı izler (video-zaman-etudu#47).
+**Kural:** Sonucu değiştiren bir varsayılan, kullanıcı onaylayana kadar sonuca adını veremez. “Girilmedi” ile “sıfır girildi” veri modelinde ayrı durur.
+**Koruma:** `video-zaman-etudu/Web/tests/v25.test.mjs`, `video-zaman-etudu/Checks/V2Checks.cs` (v2.4 satırları), Windows öz-denemesi.
+**Anahtar:** varsayılan değer, onay, tolerans, standart süre, Video İş Etüdü
+
+### Alan alan kopyalama yeni alanı düşürdü: “eşzamanlı iş” işareti silindi
+**Nerede:** Video İş Etüdü · Windows, etüt açma ve “Takta göre otomatik dağıt” (16 Aralık 2026)
+**Ne oldu:** Windows sürümünde etüt açılınca adımların “eşzamanlı iş” işareti kayboluyor, o adımın süresi standart süreye ekleniyordu. Kullanıcı hiçbir uyarı görmüyordu.
+**Kök neden:** `StepDef` iki yerde alan alan kopyalanıyordu. v2.3’te `Concurrent` alanı eklenince kopyalama satırları güncellenmedi; derleyici eksik alanı bildirmez.
+**Nasıl yakalandı:** Yeni özellik yazılırken kopyalama kodu okundu; testler yalnız hesabı ve paketi denediği için açıp kaydetme yolunu görmemişti.
+**Düzeltme:** Kopya tek yerde: `StepDef.Copy()` bütün alanları taşır (video-zaman-etudu#47). v2.3 ile kaydedilmiş etütlerde işaret Tanım’dan yeniden verilir; sürüm notunda yazılı.
+**Kural:** Veri nesnesi alan alan kopyalanmaz; kopya tek fonksiyondan gelir ve testte bütün alanları dolu bir örnekle karşılaştırılır. Yeni alan ekleyen PR, aç–kaydet–aç yolunu dener.
+**Koruma:** `video-zaman-etudu/Checks/V2Checks.cs` → “adım kopyası bütün alanları taşır”, `video-zaman-etudu/Desktop/SelfTest.cs`.
+**Anahtar:** kopyalama, yeni alan, veri kaybı, WPF, eşzamanlı iş, Video İş Etüdü
+
+### Tek gözlemle “hedeflenen kesinliğe ulaşıldı (±0)” yazdı
+**Nerede:** Video İş Etüdü · iş örneklemesi ve zaman etüdü yeterliliği (16 Aralık 2026)
+**Ne oldu:** İş örneklemesinde ilk gözlemden sonra “±0, 0 gözlem daha gerekir” çıkıyordu. Zaman etüdünde birbirinin aynı iki çevrim “yeterli” sayılıyordu.
+**Kök neden:** Normal yaklaşım p = %0 ya da %100 iken aralığı sıfır verir; aynı değerlerde standart sapma da sıfırdır. Formül doğru, uygulandığı koşul yanlıştı.
+**Nasıl yakalandı:** Ekran hiç bilmeyen biri gibi gezilirken, ilk tıklamadan sonra görüldü. Birim testleri ancak büyük örnekleri deniyordu.
+**Düzeltme:** Gösterilen hedef en az 30 gözlem (`sampleGoal`). Zaman etüdünde önerilen çevrim sayısına ulaşılmadan standart süre “Ön sonuç” diye işaretlenir (video-zaman-etudu#47).
+**Kural:** İstatistik ekranı en küçük girdilerle de denenir: 0, 1, 2 gözlem ve hepsi aynı değer. Yaklaşımın geçerlilik sınırı (en az n) kodda sabit olarak durur.
+**Koruma:** `video-zaman-etudu/Web/tests/v25.test.mjs`, `video-zaman-etudu/Web/tests/v26.test.mjs`, Windows öz-denemesi.
+**Anahtar:** güven aralığı, az gözlem, normal yaklaşım, sahte kesinlik, Video İş Etüdü
+
+### Makinenin süresi operatörün temposuyla çarpıldı
+**Nerede:** Video İş Etüdü · adım analizi, iki sürüm (16 Aralık 2026)
+**Ne oldu:** Etütte genel tempo %110 iken türü “Makine” olan adımın süresi de 1,10 ile çarpılıyordu. Makinenin hızı operatöre bağlı olmadığı için standart süre yanlış çıkıyordu.
+**Kök neden:** Adım türü yalnız standart iş tablosunda kullanılan bir etiketti; hesap bu bilgiye bakmıyordu.
+**Nasıl yakalandı:** Alan uzmanı gözüyle inceleme.
+**Düzeltme:** Makine adımında tempo %100’dür; adıma özel tempo girilirse o geçerlidir. Tolerans eklenir, kapatılabilir. Hesap değişikliği sürüm notunda yazılı (video-zaman-etudu#47).
+**Kural:** Kullanıcının girdiği bir nitelik (tür, sınıf) hesabı etkilemesi gereken her yerde kullanılır; yeni nitelik eklenirken “hangi formül buna bakmalı?” sorusu kapsam belgesinde cevaplanır.
+**Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs`, `video-zaman-etudu/Checks/V2Checks.cs` (v2.5 satırları).
+**Anahtar:** makine süresi, tempo, adım türü, standart süre, Video İş Etüdü
+
+### Tek işaret hem gerçek kaybı hem ölçüm hatasını anlattı
+**Nerede:** Video İş Etüdü · “kapsam dışı” (16 Aralık 2026)
+**Ne oldu:** Araya giren bekleme de yanlış basılan kayıt da “kapsam dışı” işaretleniyordu. Gerçek kayıp NVA payında görünmüyor, aracın göstermesi gereken israf gizleniyordu.
+**Kök neden:** İki ayrı anlam tek boole alana sığdırılmıştı. 14 Aralık’taki düzeltme yalnız miktarı yazmış, anlamı ayırmamıştı (bkz. “Kapsam dışı süre dağılım kartından sessizce düştü”).
+**Nasıl yakalandı:** Alan uzmanı gözüyle inceleme ve kullanıcının “zaman nereye gidiyor, anlamadım” sorusu.
+**Düzeltme:** İki işaret: *kayıp* (yaşandı, standarda girmez, NVA payında görünür) ve *ölçüm hatası* (hiç sayılmaz). Eski paketlerdeki işaret ölçüm hatası okunur (video-zaman-etudu#47).
+**Kural:** “Hesaptan çıkar” düğmesi nedeni de sorar; neden sonucu değiştiriyorsa iki ayrı değerdir.
+**Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs`, `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`.
+**Anahtar:** kapsam dışı, kayıp, ölçüm hatası, israf, Video İş Etüdü
+
+### Liste 40 gözlemli iş örneklemesine “Ölçüm yok” dedi
+**Nerede:** Video İş Etüdü · Etütler listesi, iki sürüm (16 Aralık 2026)
+**Ne oldu:** İş örneklemesi etüdü listede gözlem sayısı ne olursa olsun “0” ve “Ölçüm yok” görünüyordu. Kullanıcı çalışmasının silindiğini sanabilirdi. Hata iş örneklemesi eklendiğinden (v1.8) beri vardı; sitedeki ekran görüntüsünde bile duruyordu.
+**Kök neden:** Liste yalnız zaman etüdü kayıtlarını (`Observations`) sayıyordu. İkinci etüt türü gözlemlerini başka alanda (`Samples`) tutar; liste yeni türle hiç denenmedi.
+**Nasıl yakalandı:** Proje sayfasının ekran görüntüleri yenilenirken.
+**Düzeltme:** Sayı ve durum etüt türüne göre hesaplanır: “40 · 310 gözlem daha gerekli” (`measureCount`, `samplesLeft`; video-zaman-etudu#48, 1.13.1 / 2.5.1).
+**Kural:** Yeni bir kayıt türü eklenince, kayıtları sayan ya da “boş” diyen her ekran (liste, rapor, silme sorusu) o türle denenir. Yayımlanan ekran görüntüsü de okunur: içindeki sayılar doğru mu?
+**Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs`, `video-zaman-etudu/Web/tests/e2e_chrome.py` → “listede örnekleme gözlem sayısıyla görünür”, `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Desktop/SelfTest.cs`.
+**Anahtar:** boş durum, ikinci kayıt türü, liste, iş örneklemesi, ekran görüntüsü, Video İş Etüdü
+
+### Yöntem sayfası uygulamanın eski formülünü anlatıyordu
+**Nerede:** ysfdurak.com · `src/components/ZamanEtuduYontem.astro` (16 Aralık 2026)
+**Ne oldu:** Uygulama 1.11.0’dan beri yeni etütte toleransı normal sürenin yüzdesi sayar: Normal × (1 + p). Herkese açık yöntem sayfası yalnız eski kuralı, Normal ÷ (1 − p), yazıyordu. Sonucu elle denetleyen okur farklı sayı bulurdu.
+**Kök neden:** Formül iki depoda elle yazılı; sayfanın başındaki “aynı olmalı” notunu denetleyen bir test yoktu.
+**Nasıl yakalandı:** Proje sayfası güncellenirken sayfa kodla karşılaştırıldı.
+**Düzeltme:** İki yöntem ve hangisinin ne zaman geçerli olduğu yazıldı; makine adımı, önerilen çevrim sayısı ve kayıp / ölçüm hatası eklendi.
+**Kural:** Uygulamanın hesabı değişince yöntem sayfası aynı işte güncellenir; sayfadaki formül teste bağlanır.
+**Koruma:** `scripts/iddialar.test.mjs` → “Video İş Etüdü yöntem sayfası” (iki tolerans formülü, makine adımı ve en az gözlem iki dilde yazılı). Başka depodaki kod değişince test kendiliğinden kırılmaz; siteden o depoya erişim CI’da yok.
+**Anahtar:** formül, yöntem sayfası, belge sapması, tolerans, Video İş Etüdü
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
@@ -1825,6 +1895,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Miniflare 5, vite-plugin 2, cloudflare.config.ts, cf migrate, dependabot, ana sürüm
 
 ## Belge ve içerik doğruluğu
+
+### Rehber görselleri düzeltilmiş hesabın eski sonucunu göstermeye devam etti
+**Nerede:** ysfdurak.com · `public/img/rehber/*/vze-*.webp` ve 5 rehber yazısı (16 Aralık 2026)
+**Ne oldu:** Video İş Etüdü'nde eşzamanlı adımın iki kez toplanması 14 Aralık'ta düzeltildi (16,824 → 14,235 sn). Rehberlerdeki demo görüntüleri ve açıklamaları eski sayıyı, 4 istasyonu ve %61 denge verimini göstermeyi sürdürdü; israf payı hiç görünmüyordu.
+**Kök neden:** Hesap düzeltilirken sayının geçtiği yerler yalnız uygulama deposunda arandı. Görüntü içindeki sayı metin aramasına takılmaz.
+**Nasıl yakalandı:** Rehber görselleri yeni arayüzle yeniden çekilince.
+**Düzeltme:** Beş görsel, `alt` metinleri ve açıklamalar yenilendi; çekim betiği `araclar/tanitim/is-etudu/rehcek.py`.
+**Kural:** Demo sonucunu değiştiren her düzeltmede o uygulamanın sitedeki bütün görüntüleri (proje sayfası ve rehber) yeniden çekilir; eski sayı eski kararlar listesine yazılır.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json` (eski demo sayıları rehberde kalırsa tarama bulur). Yalnız metni yakalar; görüntünün içindeki sayıyı okuyan otomatik denetim yok, `alt` metni bu yüzden sayıyı da yazar.
+**Anahtar:** eski sayı, ekran görüntüsü, rehber, demo etüdü, alt metni, Video İş Etüdü
+
+### Tanıtım videosunun kaynağı yalnız bir sohbetin geçici klasöründeydi
+**Nerede:** ysfdurak.com · `public/video/zaman-etudu-*`, proje ekran görüntüleri (16 Aralık 2026)
+**Ne oldu:** Arayüz değişince görseller yenilenecekti; ölçüm kayıtları, sahne sayfası ve kareler depoda yoktu. Ölçümler eski sohbetin dökümünden, kareler yayındaki videodan geri çıkarıldı.
+**Kök neden:** Depoya yalnız çıktı (mp4, webp) konmuş, üreten dosyalar oturumun silinen çalışma klasöründe kalmıştı.
+**Nasıl yakalandı:** Yeni sürümün görselleri hazırlanırken.
+**Düzeltme:** Ölçüm verisi, dört kare, sahneler ve çekim betikleri `araclar/tanitim/is-etudu/` altına kondu.
+**Kural:** Elle hazırlanan görsel ya da video, yeniden üretmeye yeten kaynağıyla aynı PR'da depoya girer.
+**Koruma:** `scripts/iddialar.test.mjs` → “Video İş Etüdü tanıtımının kaynağı depoda”. Öteki elle hazırlanmış tanıtımlar için otomatik denetim yok: kaynakları depoda değil, zorunlu tutulursa yayın durur; her biri yenilenirken eklenecek.
+**Anahtar:** tanıtım videosu, üretim kaynağı, geçici klasör, ekran görüntüsü, Video İş Etüdü
 
 ### Doğrulayıcıların ders listesi c28'de kaldı; iki ders dosyası hiç denetlenmedi
 **Nerede:** Kesit Power BI `kaynak` dalı · `tests/exval.js`, `snip.js`, `longest.js` ve 9 doğrulayıcı daha (14 Aralık 2026)

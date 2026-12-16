@@ -16,10 +16,10 @@
       "yayinda": true,
       "canli_url": "https://zaman-etudu.ysfdurak.com/",
       "repo": "ysfdurak/video-zaman-etudu",
-      "son_guncelleme": "2026-12-15",
+      "son_guncelleme": "2026-12-16",
       "durum_notu": {
-        "tr": "Windows sürümü 2.2.7 yayında; gizlilik öncelikli yol haritasının 1. aşaması (güven ve gizlilik) sürüyor",
-        "en": "Windows release 2.2.7 is out; phase 1 (trust and privacy) of a privacy-first roadmap is under way"
+        "tr": "Tarayıcı 1.13.1 ve Windows 2.5.1 yayında: yöntem kartları, tempo ve tolerans onayı, bir etütte birden çok video. Sırada yeni ekranların Windows'ta elle denenmesi",
+        "en": "Browser 1.13.1 and Windows 2.5.1 are out: method cards, confirmed pace and allowance, several videos in one study. Next: trying the new screens by hand on Windows"
       },
       "ozel_not": "Sıradaki: yerel, salt okunur MCP (Seviye 1). Kullanım sınırı fikri sonra."
     },

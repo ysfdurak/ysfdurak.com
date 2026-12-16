@@ -78,7 +78,7 @@ const DOSYA_CIKMAZ = CIHAZDA('Hesap gerekmez; dosyalarınız bilgisayarınızdan
 
 export const GUVENCE: Record<string, Guvence> = {
   'video-zaman-etudu': {
-    islev: test(260, 'İstatistikler t/z tabloları ve Excel’in kendi sonuçlarıyla karşılaştırılır; Excel ve PDF raporları Windows’ta elle denendi.', 'Statistics are compared with t/z tables and Excel’s own results; Excel and PDF reports were tried by hand on Windows.'),
+    islev: test(272, 'İstatistikler t/z tabloları ve Excel’in kendi sonuçlarıyla karşılaştırılır; Excel ve PDF raporları Windows’ta elle denendi.', 'Statistics are compared with t/z tables and Excel’s own results; Excel and PDF reports were tried by hand on Windows.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Etütler yalnız tarayıcınızda saklanır; video hiçbir sunucuya yüklenmez.', 'Studies stay in your browser; the video is never uploaded to a server.'),

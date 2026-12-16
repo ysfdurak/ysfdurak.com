@@ -46,7 +46,7 @@ Zaman etüdü, eğitimli bir çalışanın bir işi normal temposunda, kabul edi
 | Koli bantlama | Bandı eline aldığı an | Bandı kestiği an |
 | Etiketleme | Etikete uzandığı an | Koliyi bantlı alana ittiği an |
 
-Sınırlar net değilse iki ölçüm aynı adımı farklı yerden başlatır ve sonuçlar karşılaştırılamaz. Bekleme, arıza veya başka bir işe geçiş gibi anları ayrı işaretleyin ve hesaba katmayın.
+Sınırlar net değilse iki ölçüm aynı adımı farklı yerden başlatır ve sonuçlar karşılaştırılamaz. Bekleme, arıza veya başka bir işe geçiş gibi anları ayrı işaretleyin ve standart süreye katmayın; ama kaydını tutun, çünkü kaybın nerede olduğunu bunlar gösterir.
 
 ## 2. Gözlem yapın ve ortalamayı bulun
 
@@ -109,8 +109,8 @@ Bazı kaynaklar toleransı `Normal × (1 + Tolerans)` biçiminde ekler. Bu yönt
 Bu yalnızca bantlama adımıdır. İstasyonun toplam standart süresi, adımların standart sürelerinin toplamıdır. Takt süresiyle (müsait çalışma süresi ÷ talep) karşılaştırarak kaç kişiye ihtiyaç olduğunu bulabilirsiniz.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" title="Büyük boyutta aç"><img src="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" width="1400" height="375" alt="Video İş Etüdü adım tablosu: her adım için gözlem sayısı, ortalama, tempo, normal süre, standart süre ve istatistiksel yeterlilik" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün adım tablosu (demo etüdü, sentetik veri): ortalama × tempo = normal süre, normal ÷ (1 − tolerans) = standart süre. Yeterlilik sütunu, gözlem sayısının yetip yetmediğini söyler.</figcaption>
+  <a href="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" title="Büyük boyutta aç"><img src="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" width="1400" height="493" alt="Video İş Etüdü adım tablosu: her adım için gözlem sayısı, ortalama, tempo, normal süre, standart süre ve istatistiksel yeterlilik" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün adım tablosu (demo etüdü, sentetik veri): ortalama × tempo = normal süre, normal ÷ (1 − tolerans) = standart süre (demo bu yöntemle kayıtlı; yeni etütte uygulama normal × (1 + tolerans) ile başlar, yöntem ayarlardan değişir). Yeterlilik sütunu, gözlem sayısının yetip yetmediğini söyler.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar
@@ -130,7 +130,7 @@ Kronometreyle yapılan etütte gözlemci aynı anda izler, ölçer ve not alır.
 - Paralel işleri ve beklemeleri ayırabilirsiniz.
 - Sonucu, videoyla birlikte ekibe gösterebilirsiniz.
 
-Yukarıdaki hesapların hepsini (gözlem yeterliliği, tempo, tolerans, standart süre, Excel çıktısı) [Video İş Etüdü](https://zaman-etudu.ysfdurak.com/) ile tarayıcıda yapabilirsiniz. Uygulama ücretsiz, kurulum ve hesap gerektirmiyor; video bilgisayarınızdan çıkmıyor.
+Yukarıdaki hesapların hepsini (gözlem yeterliliği, tempo, tolerans, standart süre, Excel çıktısı) [Video İş Etüdü](https://zaman-etudu.ysfdurak.com/) ile tarayıcıda yapabilirsiniz. Tolerans oranınızı bilmiyorsanız birkaç soruyla bir başlangıç oranı önerir; ölçüm sayısı yetmiyorsa sonucu "Ön sonuç" diye işaretler. Uygulama ücretsiz, kurulum ve hesap gerektirmiyor; video bilgisayarınızdan çıkmıyor.
 
 ## Kaynaklar
 
