@@ -329,7 +329,7 @@ export const PROJECTS: Project[] = [
     download: GH + 'durus-ergonomi/releases/latest',
     guides: [
       { title: 'REBA nedir, nasıl hesaplanır? Adım adım örnek', url: '/tr/rehber/reba-nasil-hesaplanir/' },
-      { title: 'RULA nedir? REBA ile farkı ve hangisi seçilmeli', url: '/tr/rehber/rula-nedir-reba-farki/' },
+      { title: 'RULA nedir, nasıl hesaplanır? REBA ile farkı', url: '/tr/rehber/rula-nedir-reba-farki/' },
       { title: 'NIOSH kaldırma denklemi nasıl hesaplanır?', url: '/tr/rehber/niosh-kaldirma-denklemi/' },
       { title: 'OWAS nedir? Duruş kodları ve eylem kategorileri', url: '/tr/rehber/owas-nedir/' },
       { title: 'Ofis ergonomisi ve ROSA yöntemi', url: '/tr/rehber/ofis-ergonomisi-rosa/' },
@@ -347,8 +347,8 @@ export const PROJECTS: Project[] = [
       w: 1920,
       h: 1080,
       caption: {
-        tr: '35 saniyede Duruş: gerçek bir depo videosunda koliyi yerden alıp kamyonete taşıyan çalışan. Video saniyede bir kare taranıyor, eklemler otomatik bulunuyor; yerden alımda gövde 82° öne eğik, 12 kg yükle REBA 10.',
-        en: 'Duruş in 35 seconds: a real warehouse video of a worker lifting a box from the floor and loading it into a van. The video is scanned one frame per second and the joints are found automatically; at the floor lift the trunk is 82° forward and REBA is 10 with a 12 kg load.',
+        tr: '43 saniyede Duruş: işi seç, videoyu tara, açıları kontrol et, sonucu gör. Gerçek bir depo görüntüsünde koliyi yerden alan çalışanın gövdesi 73° eğik; 12 kg yük ve tekrarla REBA 10. Palet yükselticiyle 6’ya iniyor.',
+        en: 'Duruş in 43 seconds: pick the work, scan the video, check the angles, get the result. In real warehouse footage the worker lifts a box from the floor with the trunk bent 73°; with a 12 kg load and repetition REBA is 10. With a pallet raiser it drops to 6.',
       },
       loop: {
         src: '/video/durus-dongu-tr.mp4',
@@ -358,8 +358,8 @@ export const PROJECTS: Project[] = [
         w: 1280,
         h: 720,
         alt: {
-          tr: 'Duruş kısa döngü: gerçek depo videosunun taranması ve yerden alımda REBA 10 sonucu',
-          en: 'Duruş short loop: scanning a real warehouse video and the REBA 10 result at the floor lift',
+          tr: 'Duruş kısa döngü: gerçek depo videosunun taranması, açılar, REBA 10 sonucu ve önlemle 6’ya inişi',
+          en: 'Duruş short loop: scanning a real warehouse video, the angles, the REBA 10 result and the drop to 6 after the fix',
         },
       },
     },

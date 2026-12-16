@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Ofis ergonomisi ve ROSA yöntemi: masa başı risk puanı nasıl hesaplanır?"
+title: "Ofis ergonomisi ve ROSA: masa başı risk puanı, Excel formu"
 description: "Ofis ergonomisi kontrol noktaları ve ROSA (Rapid Office Strain Assessment) yöntemi: sandalye, ekran, telefon, fare ve klavye puanları, örnek hesap ve düzenleme önerileri."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
@@ -18,6 +18,8 @@ tool:
   <img src="/img/rehber/ofis-ergonomisi/calisma-masasi.webp" width="1200" height="900" alt="Ahşap çalışma masası, monitör ve klavye" loading="lazy" decoding="async" />
   <figcaption>Ekran, klavye ve sandalye birbirine göre ayarlanmadıkça pahalı ekipman tek başına fark yaratmaz.</figcaption>
 </figure>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> ROSA skorunu hesaplayan Excel dosyası (önce ve sonra sütunlu) ve yazdırılabilir tek sayfa. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a></p>
 
 ## Doğru masa başı düzeni
 
@@ -69,6 +71,8 @@ Günde 7 saat bilgisayar başında. Sandalye yüksekliği ayarlanamıyor ve ayak
 | Ekran ve telefon | 4 |
 | Fare ve klavye | 6 |
 | **ROSA** | **6 → değişiklik gerekli** |
+
+Bu örnek Excel formunun “Örnek” sayfasında satır satır durur.
 
 **Düzenleme:** dizüstü bilgisayar yükselticisi ile harici klavye ve fare (ikisi aynı yüzeyde), ayak desteği ve ayarlı sandalye, bel desteği, telefon için kulaklık. Kullanım süresi aynı kalsa da:
 

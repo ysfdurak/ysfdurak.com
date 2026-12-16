@@ -23,26 +23,26 @@ def ekranlar(b, kok, dil, d):
     g.goto(kok + ('' if dil == 'tr' else 'en/'))
     kutu = lambda s: g.evaluate("s=>{const r=[...document.querySelectorAll(s)].find(e=>e.offsetParent).getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}", s)
     def kirp(ad, x, y, w, h): g.screenshot(path=str(d / f'{ad}.png'), clip={'x': x, 'y': y, 'width': w, 'height': h}, full_page=True)
-    g.add_style_tag(content='#toast,.toast{display:none!important}')   # bildirim balonu ekran görüntüsünü kapatmasın
-    g.click('[data-go="posture"]'); g.wait_for_timeout(400)
-    s = kutu('#pickBtn'); k = kutu('#noImgBtn'); kirp('kaynak', s[0] - 30, s[1] - 24, k[0] + k[2] - s[0] + 60, 108)
-    g.click('#sampleBtn'); g.wait_for_timeout(900); c = kutu('#step2 canvas' if g.query_selector('#step2 canvas') else 'canvas'); kirp('foto', *c)
+    g.add_style_tag(content='#toast,.pnav{display:none!important}header{position:static!important}')   # yapışkan çubuk ve balon kareye girmesin
+    adim = lambda n: (g.click(f'#psteps [data-pgo="{n}"]'), g.wait_for_timeout(250))
+    g.evaluate("location.hash='posture'"); g.wait_for_selector('#works'); g.wait_for_timeout(300)
+    g.set_viewport_size({'width': 620, 'height': 900}); g.wait_for_timeout(200); k = kutu('#works'); kirp('kaynak', k[0] - 10, k[1] - 10, k[2] + 20, k[3] + 20); g.set_viewport_size({'width': 1440, 'height': 900})
+    g.click('[data-work="lift"]'); g.wait_for_timeout(250); g.click('#sampleBtn'); g.wait_for_timeout(1200); kirp('foto', *kutu('#cv'))
     g.click('#autoBtn'); g.wait_for_function("document.querySelector('[data-ang=trunk]').placeholder!=='—'", timeout=60000); g.wait_for_timeout(500)
-    c = kutu('canvas'); kirp('nokta', *c)
-    a = kutu('#angTable'); kirp('aci', a[0] - 10, a[1] - 6, a[2] + 20, a[3] + 10)
+    kirp('nokta', *kutu('#cv')); a = kutu('#angTable'); satir = g.evaluate("[...document.querySelectorAll('#angTable tr')].slice(0,3).reduce((t,r)=>t+r.getBoundingClientRect().height,0)")
+    kirp('aci', a[0] - 10, a[1] - 6, a[2] + 20, satir + 10)
     aci = {k: g.evaluate(f"document.querySelector('[data-ang={k}]').placeholder") for k in ('trunk', 'ua', 'kn')}
-    g.fill('[data-adj="loadKg"]', '12'); g.select_option('[data-adj="coupling"]', '1'); g.check('[data-adj="actRepeat"]')
+    adim(4); g.fill('[data-adj="loadKg"]', '12'); g.select_option('[data-adj="coupling"]', '1'); g.locator('label[data-g="actRepeat"]').click()
     g.evaluate("document.activeElement.blur()"); g.wait_for_timeout(300)
-    y = kutu('[data-adj="loadKg"]'); g.evaluate('y=>scrollTo(0,y-300)', y[1]); g.wait_for_timeout(200); k = g.evaluate('scrollY')   # tam sayfa görüntüsünde alt kısmı örtülüyordu
-    g.screenshot(path=str(d / 'yuk.png'), clip={'x': a[0] - 10, 'y': y[1] - k - 34, 'width': a[2] + 20, 'height': 138})
-    y = kutu('[data-adj="actRepeat"]'); kirp('akt', a[0] - 10, y[1] - 64, a[2] + 20, 132)
-    sonuc = lambda: g.inner_text('#res_reba')
-    m = sonuc(); r = kutu('#res_reba'); g.evaluate("document.querySelectorAll('.gdlink').forEach(e=>e.remove())"); r = kutu('#res_reba'); kirp('sonuc', *r)
-    t = kutu('#pTips'); kirp('oneri', *t)
-    once = int(m.split()[0]); n = [int(x) for x in re.findall(r'(\d+)', m)]
-    g.click('[data-scgo=""]'); g.wait_for_timeout(400); g.fill('[data-ang="trunk"]', '20'); g.fill('[data-ang="kn"]', '10'); g.evaluate("document.activeElement.blur()")
-    g.wait_for_timeout(3500); sonra = int(sonuc().split()[0])
-    p = g.evaluate("(()=>{const r=document.querySelector('[data-sckeep]').closest('[id]').getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]})()"); kirp('senaryo', *p)
+    y = kutu('#fsYuk'); kirp('yuk', y[0] - 10, y[1] + 1, y[2] + 20, y[3] + 9)
+    y = kutu('.gts'); kirp('akt', y[0] - 10, y[1] - 10, y[2] + 20, y[3] + 20)
+    adim(5); g.evaluate("document.querySelectorAll('details.calc').forEach(d=>d.open=true)"); g.wait_for_timeout(200)
+    R = '[data-view=posture] .result:not(:empty)'; sonuc = lambda: g.locator('[data-view=posture] .result:visible').first.inner_text()
+    reba = lambda: int(re.search(r'REBA\s+(\d+)', sonuc()).group(1))
+    m = sonuc(); kirp('sonuc', *kutu(R)); kirp('oneri', *kutu('#pTips')); once = reba()
+    g.click('#pScen [data-scgo]'); g.wait_for_timeout(300)
+    for k, v in (('trunk', '20'), ('kn', '10')): g.fill(f'[data-ang="{k}"]', v); g.locator(f'[data-ang="{k}"]').blur()
+    g.wait_for_timeout(500); sonra = reba(); kirp('senaryo', *kutu('#pScen .scen'))
     g.context.close()
     if hata: raise SystemExit('Uygulamada hata: ' + '; '.join(hata))
     return {'aci': aci, 'metin': m, 'once': once, 'sonra': sonra}
@@ -53,7 +53,7 @@ def sahneler(dil, o):
     C = re.search(r'(?:Tablo C|Table C) (\d+)', o['metin']).group(1)
     return [  # (süre, adım, başlık, açıklama, görsel)
         (5, '', D('REBA nasıl hesaplanır?', 'How to do a REBA assessment'), D('Tek bir fotoğraftan, adım adım. Ücretsiz ve kurulum gerektirmeyen Duruş ile.', 'From one photo, step by step, with Duruş: free and nothing to install.'), None),
-        (8, '1', D('Fotoğrafı ya da videoyu seç', 'Choose a photo or video'), D('En iyi sonuç yandan çekilmiş, bütün vücudun göründüğü karede çıkar. İşin en zorlayıcı anını seç.', 'A side view with the whole body visible works best. Pick the hardest moment of the job.'), 'kaynak'),
+        (8, '1', D('İşi ve fotoğrafı seç', 'Pick the work and a photo'), D('Yük kaldırmada REBA açılır. En iyi sonuç yandan çekilmiş, bütün vücudun göründüğü karede çıkar.', 'Lifting opens REBA. A side view with the whole body visible works best.'), 'kaynak'),
         (6, '2', D('En zorlayıcı an', 'The hardest moment'), D('Bu örnekte çalışan, yerdeki koliyi kaldırıyor. Görüntü bilgisayarından çıkmaz.', 'Here the worker lifts a box from the floor. The image never leaves your computer.'), 'foto'),
         (8, '3', D('Eklem noktalarını bul', 'Find the joints'), D('“Noktaları otomatik bul” gövdeyi, kolu ve dizi işaretler. Kayan nokta varsa sürükleyip düzelt.', 'The app marks the trunk, arm and knee automatically. Drag any point that is off.'), 'nokta'),
         (9, '4', D('Açıları kontrol et', 'Check the angles'), D(f'Gövde {o["aci"]["trunk"]} eğik. REBA’da 60° üstü gövde en yüksek temel puanı alır: 4.', f'The trunk is bent {o["aci"]["trunk"]}. In REBA, more than 60° gets the highest basic trunk score: 4.'), 'aci'),
@@ -67,7 +67,7 @@ def sahneler(dil, o):
 CSS = """*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:Inter,sans-serif;color:#f2f7f6;background:#0c2b29;position:relative}
 .sol{position:absolute;left:96px;top:0;width:640px;height:1080px;display:flex;flex-direction:column;justify-content:center}.no{width:84px;height:84px;border-radius:50%;background:#f4b942;color:#0c2b29;font-size:44px;font-weight:800;display:grid;place-items:center;margin-bottom:36px}
 h1{font-size:66px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:30px;text-wrap:balance}p{font-size:36px;line-height:1.42;color:#d3e4e1}p b{color:#f4b942}
-.sag{position:absolute;left:808px;right:72px;top:90px;bottom:90px;display:grid;place-items:center}.sag img{width:1040px;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
+.sag{position:absolute;left:808px;right:72px;top:90px;bottom:90px;display:grid;place-items:center}.sag img{max-width:1040px;max-height:900px;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
 .tam .sol{width:1500px}.tam h1{font-size:112px}.tam p{font-size:46px;line-height:1.5}.im{position:absolute;right:72px;bottom:34px;font-size:22px;color:#8fb3ae}"""
 
 def uret(b, kok, dil):

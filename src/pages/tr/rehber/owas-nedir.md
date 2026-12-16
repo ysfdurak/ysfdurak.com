@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "OWAS nedir? Duruş kodları ve eylem kategorileri (örnekli)"
-description: "OWAS yöntemi: sırt, kol, bacak ve yük kodlarıyla dört haneli duruş kodu ve eylem kategorisi. Depo örnekleri ve REBA ile karşılaştırma."
+title: "OWAS nedir? Duruş kodları, eylem kategorileri ve Excel formu"
+description: "OWAS yöntemi: sırt, kol, bacak ve yük kodları, eylem kategorisi, örnekler ve vardiya dağılımını hesaplayan ücretsiz Excel ve PDF gözlem formu."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
@@ -18,6 +18,8 @@ tool:
   <img src="/img/rehber/owas/koli-tasima.webp" width="1200" height="800" alt="Depoda koli taşıyan iki çalışan" loading="lazy" decoding="async" />
   <figcaption>Vardiya boyunca değişen duruşlar OWAS koduyla hızlıca kaydedilebilir.</figcaption>
 </figure>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> 50 gözlemlik Excel (kategoriyi ve vardiya dağılımını hesaplar) ve sahada elle doldurulacak tek sayfa. <a class="btn kucuk" href="/dosya/owas-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-formu.pdf" download>PDF</a></p>
 
 ## Kodlar
 
@@ -90,7 +92,7 @@ Palet örneğinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) 10'dan 5'e inerken O
 OWAS'ın asıl gücü tek bir anı puanlamak değil, **vardiya boyunca duruşların dağılımını** çıkarmaktır:
 
 1. Gün içinde rastgele anlarda (ya da videodan seçilen karelerde) duruşu kodlayın. Yöntem için [iş örneklemesi rehberine](/tr/rehber/is-orneklemesi-nedir/) bakın.
-2. Her vücut bölgesi için her kodun zamanın yüzde kaçında görüldüğünü hesaplayın.
+2. Her vücut bölgesi için her kodun zamanın yüzde kaçında görüldüğünü hesaplayın. Excel formunun “Özet” sayfası bunu kendiliğinden yapar.
 3. Örneğin "sırt eğik" kodu günün büyük bölümünde görülüyorsa, önlem önceliği o bölgeye verilir.
 
 Böylece "bu iş genel olarak ne kadar zorlayıcı?" sorusu tek bir fotoğrafa değil, günün tamamına dayanarak cevaplanır.

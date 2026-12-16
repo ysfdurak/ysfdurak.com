@@ -1967,6 +1967,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_excel_sayi`, her PR'da.
 **Anahtar:** Excel, metin sayı, yeşil üçgen, ExcelJS, Duruş
 
+### Sadeleştirme, yeni kullanıcının videoyu taramasını kilitledi
+**Nerede:** Duruş 2.0.0 · Videoyu tara (16 Aralık 2026)
+**Ne oldu:** Yeni kullanıcı taramayı başlatamıyordu: program yer adı istiyor, ekranda yer adı yazılacak alan bulunmuyordu.
+**Kök neden:** Yer adı alanı son adıma taşındı; taramanın o alana bağlı olduğu gözden kaçtı. Eski kaydı olan tarayıcıda ad dolu geldiği için sorun görünmüyordu.
+**Nasıl yakalandı:** Tanıtım videosu için boş tarayıcıda gerçek bir görüntü tarattırılırken.
+**Düzeltme:** Yer adı alanı tarama kutusunun içinde de var (durus-ergonomi #64).
+**Kural:** Bir alan taşınınca ya da kaldırılınca onu okuyan her iş aranır; ana işler boş tarayıcıda baştan sona denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_video_tarama`, her PR'da gerçek kısa videoyla.
+**Anahtar:** sadeleştirme, zorunlu alan, ilk kullanım, boş tarayıcı, video tarama, Duruş
+
+### Uzun yer adı PDF formunu ikinci sayfaya taşırdı
+**Nerede:** Duruş 2.0.0 · PDF form (16 Aralık 2026)
+**Ne oldu:** Yer adı uzun yazılınca tek sayfalık form ikiye bölündü, fotoğraf ikinci sayfada tek başına kaldı.
+**Kök neden:** Yerleşim kısa örnek adla ayarlanmıştı; metnin satır atlaması hesaba katılmamıştı.
+**Nasıl yakalandı:** Tanıtım videosu için çekilen formda.
+**Düzeltme:** Form sığmazsa kademeli küçültülüp yeniden kuruluyor (durus-ergonomi #64).
+**Kural:** Tek sayfa sözü veren çıktı, en uzun gerçekçi girdilerle ve iki dilde sayfa sayısına bakılarak denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_uzun_yer_adi`, her PR'da.
+**Anahtar:** PDF, sayfa taşması, uzun metin, tek sayfa form, Duruş
+
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
 **Ne oldu:** 390 px ekranda "Geri bildirim ver" düğmesi alt gezinme çubuğundaki "Profil" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi.

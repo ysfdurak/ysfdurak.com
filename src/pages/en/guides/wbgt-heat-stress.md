@@ -27,6 +27,8 @@ tool:
 <div class="ka" data-hesap="wbgt"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
+<p class="form-indir"><strong>Free worksheet:</strong> an Excel file that calculates WBGT and the gap to the reference value, and a printable measurement sheet. <a class="btn kucuk" href="/dosya/wbgt-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-worksheet.pdf" download>PDF</a></p>
+
 ## How WBGT is calculated
 
 Three readings are used:

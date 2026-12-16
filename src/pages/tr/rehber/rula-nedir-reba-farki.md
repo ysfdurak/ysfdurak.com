@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "RULA nedir? REBA ile farkı ve hangisi seçilmeli"
-description: "RULA ergonomik risk analizi: puanlama mantığı, eylem düzeyleri ve REBA ile farkları. Aynı duruşun iki yöntemle hesaplandığı örneklerle hangi işte hangisinin seçileceği."
+title: "RULA nedir, nasıl hesaplanır? Excel formu ve REBA ile farkı"
+description: "RULA puanları, adım adım örnek hesap, ücretsiz Excel ve PDF form, eylem düzeyleri ve REBA ile farkı: hangi işte hangisi seçilmeli?"
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
@@ -19,6 +19,8 @@ tool:
   <figcaption>Kolların yoğun çalıştığı işlerde RULA, tüm vücudun çalıştığı işlerde REBA daha açıklayıcıdır.</figcaption>
 </figure>
 
+<p class="form-indir"><strong>Ücretsiz form:</strong> RULA skorunu hesaplayan Excel dosyası (önce ve sonra sütunlu) ve açı çizimli, yazdırılabilir tek sayfa. <a class="btn kucuk" href="/dosya/rula-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-formu.pdf" download>PDF</a></p>
+
 ## RULA nasıl puanlanır?
 
 Puanlama iki gruptan oluşur:
@@ -31,7 +33,31 @@ Her iki gruba ayrıca eklenir:
 - **Kas kullanımı:** Duruş 1 dakikadan uzun sabit tutuluyorsa ya da hareket dakikada 4 veya daha fazla tekrarlanıyorsa +1.
 - **Kuvvet ve yük:** 2 kg'ın altı 0. 2–10 kg arası 1, tekrarlıysa 2. 10 kg'ın üstü 2, tekrarlıysa 3. Ani kuvvet ya da darbe varsa 3.
 
-İki grubun sonucu son tabloda kesiştirilir ve RULA skoru bulunur.
+İki grubun sonucu son tabloda kesiştirilir ve RULA skoru bulunur. Üç tablonun tamamı formun içindedir.
+
+<div class="table-wrap" role="region" aria-label="RULA puan seçenekleri" tabindex="0">
+
+| Bölge | Puan | Ekler |
+| --- | --- | --- |
+| Üst kol | 1: ±20° · 2: 20°'den fazla geri ya da 20–45° ileri · 3: 45–90° · 4: 90°'den fazla | +1 omuz kalkık, +1 yana açık, −1 destekli |
+| Ön kol | 1: 60–100° bükük · 2: daha az ya da daha çok | +1 orta hattı geçiyor ya da yana açık |
+| Bilek | 1: düz · 2: 15°'ye kadar · 3: 15°'den fazla | +1 yana kırık; dönüş ayrıca 1 ya da 2 |
+| Boyun | 1: 0–10° · 2: 10–20° · 3: 20°'den fazla · 4: arkaya eğik | +1 dönük, +1 yana eğik |
+| Gövde | 1: dik · 2: 0–20° · 3: 20–60° · 4: 60°'den fazla | +1 dönük, +1 yana eğik |
+| Bacaklar | 1: destekli ve dengeli · 2: değil | |
+
+</div>
+
+### Örnek hesap: paketleme masası
+
+Çalışan ayakta, hareketi dakikada 4'ten fazla tekrarlıyor, ürünler 1 kg'ın altında.
+
+1. **Kol ve bilek:** üst kol 30° → 2, dirsek 70° → 1, bilek 20° ve yana kırık → 3 + 1 = 4, dönüş orta bölgede → 1. Tablo A: **4**.
+2. Tekrar için kas puanı +1, yük için 0 → kol-bilek skoru **5**.
+3. **Boyun, gövde, bacaklar:** boyun 25° → 3, gövde 10° → 2, bacaklar dengeli → 1. Tablo B: **3**. Kas puanıyla **4**.
+4. Tablo C'de 5 ile 4 kesişir: **RULA 5**, kısa sürede değişiklik gerekli.
+
+Masa yükseltilip ürün yaklaştırılınca bilek düzelir (1), üst kol 20°'nin altına (1), boyun 10–20° arasına (2) ve gövde dike (1) gelir: **RULA 3**. Bu hesap formun “Örnek” sayfasında hazır durur.
 
 ## Eylem düzeyleri
 

@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Gürültü maruziyeti nasıl hesaplanır? Günlük maruziyet (LEX,8h) örneği"
+title: "Gürültü maruziyeti nasıl hesaplanır? LEX,8h örneği ve Excel formu"
 description: "Günlük gürültü maruziyeti LEX,8h hesabı, Gürültü Yönetmeliği'ndeki 80, 85 ve 87 dB(A) değerleri, 3 dB kuralı ve depo örneğiyle önlem etkisi."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
@@ -22,6 +22,8 @@ tool:
 > LEX,8h = 10 × log₁₀ [ Σ (Tᵢ ÷ 8) × 10^(Lᵢ ÷ 10) ]
 
 Lᵢ her ortamda ölçülen eşdeğer ses düzeyi (LAeq, dB(A)), Tᵢ o ortamda geçen süredir (saat).
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> LEX,8h’yi, her ortamın payını ve eylem düzeyini hesaplayan Excel dosyası ve yazdırılabilir ölçüm sayfası. <a class="btn kucuk" href="/dosya/gurultu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/gurultu-formu.pdf" download>PDF</a></p>
 
 ## Desibel neden toplanmaz?
 
