@@ -295,6 +295,86 @@
         "dosya": "docs/PROJE_REHBERI.md",
         "alinti": "**`docgen.js`:** Belge içeriği tek bir ara yapıdan"
       }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "tools/i18n/source.html",
+      "sag": "Uygulamanın tamamı; düzenlenen tek dosya",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "├─ tools/i18n/source.html"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "tools/i18n/en.json",
+      "sag": "İngilizce sözlük",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "├─ tools/i18n/en.json"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "tools/i18n/extract.mjs",
+      "sag": "Yeni metinleri sözlüğe ekler",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "├─ tools/i18n/extract.mjs"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "tools/i18n/build.mjs",
+      "sag": "Türkçe ve İngilizce sayfayı üretir",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "├─ tools/i18n/build.mjs"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "desktop/",
+      "sag": "Windows masaüstü uygulaması (Electron)",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "├─ desktop/"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "FORMS",
+      "sag": "Yöntemler: alanlar ve hesap işlevi",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "| `FORMS` |"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "LIB",
+      "sag": "Yöntem kartları: süre, araç, ne zaman kullanılmaz",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "| `LIB` + yöntem bilgileri |"
+      }
+    },
+    {
+      "proje": "Duruş",
+      "sol": "AREA_OF",
+      "sag": "Yöntemin risk haritasındaki sütunu",
+      "kaynak": {
+        "depo": "durus-ergonomi",
+        "dosya": "docs/GELISTIRME.md",
+        "alinti": "| `AREA_OF` |"
+      }
     }
   ]
 }
