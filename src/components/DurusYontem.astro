@@ -54,7 +54,7 @@ const lib = `${repo}/tree/main/lib`;
             <tr><td>RULA</td><td>Üst ekstremite, oturarak ya da ayakta sabit işler</td><td>McAtamney ve Corlett (1993)</td></tr>
             <tr><td>OWAS</td><td>Duruş kodu ve eylem kategorisi</td><td>Karhu ve diğ. (1977)</td></tr>
             <tr><td>NIOSH</td><td>Kaldırma: önerilen ağırlık sınırı ve kaldırma indeksi</td><td>Revize NIOSH kaldırma denklemi (Waters ve diğ., 1993)</td></tr>
-            <tr><td>KIM</td><td>Kaldırma-taşıma ve itme-çekme</td><td>BAuA anahtar gösterge yöntemleri</td></tr>
+            <tr><td>KIM</td><td>Kaldırma-taşıma ve itme-çekme</td><td>BAuA anahtar gösterge yöntemleri (2019)</td></tr>
             <tr><td>Liberty Mutual</td><td>İtme, çekme, taşıma için kabul edilebilir kuvvet</td><td>Snook ve Ciriello tabloları</td></tr>
             <tr><td>OCRA, QEC, ROSA, Nordik anket</td><td>Tekrarlı işler, hızlı tarama, ofis, şikâyet anketi</td><td>Yöntemlerin yayımlanmış formları</td></tr>
           </tbody>
@@ -63,7 +63,7 @@ const lib = `${repo}/tree/main/lib`;
 
         <h2>Otomatik nokta bulma nasıl çalışıyor?</h2>
         <ul>
-          <li>Model görüntüde 33 vücut noktası bulur. Açılar bu noktalardan <strong>görüntü düzleminde</strong> (2B) hesaplanır.</li>
+          <li>Model görüntüde 33 vücut noktası bulur. Açılar bu noktalardan <strong>görüntü düzleminde</strong> (2B) hesaplanır. Kişi yandan görünmüyorsa modelin 3B tahmini kullanılır ve uygulama bunu ekranda yazar.</li>
           <li>Bu yüzden kamera, ölçülen açıya dik durmalıdır: gövde ve kol bükülmesi için yandan çekim en doğru sonucu verir. Çapraz açıdan çekilen görüntüde açılar olduğundan küçük çıkar.</li>
           <li>Bulunan noktalar elle düzeltilebilir. Uygulama sınıra yakın açılarda ve yandan görünmeyen durumlarda uyarır; son karar her zaman değerlendirmeyi yapan kişidedir.</li>
         </ul>
@@ -108,7 +108,7 @@ const lib = `${repo}/tree/main/lib`;
             <tr><td>RULA</td><td>Upper limbs, seated or standing fixed work</td><td>McAtamney and Corlett (1993)</td></tr>
             <tr><td>OWAS</td><td>Posture code and action category</td><td>Karhu et al. (1977)</td></tr>
             <tr><td>NIOSH</td><td>Lifting: recommended weight limit and lifting index</td><td>Revised NIOSH lifting equation (Waters et al., 1993)</td></tr>
-            <tr><td>KIM</td><td>Lifting-carrying and pushing-pulling</td><td>BAuA Key Indicator Methods</td></tr>
+            <tr><td>KIM</td><td>Lifting-carrying and pushing-pulling</td><td>BAuA Key Indicator Methods (2019)</td></tr>
             <tr><td>Liberty Mutual</td><td>Acceptable force for pushing, pulling, carrying</td><td>Snook and Ciriello tables</td></tr>
             <tr><td>OCRA, QEC, ROSA, Nordic questionnaire</td><td>Repetitive work, quick screening, office, symptom survey</td><td>The methods' published forms</td></tr>
           </tbody>
@@ -116,7 +116,7 @@ const lib = `${repo}/tree/main/lib`;
 
         <h2>How automatic point detection works</h2>
         <ul>
-          <li>The model finds 33 body points in the image. Angles are calculated from these points <strong>in the image plane</strong> (2D).</li>
+          <li>The model finds 33 body points in the image. Angles are calculated from these points <strong>in the image plane</strong> (2D). If the person is not seen from the side, the model's 3D estimate is used and the app says so on screen.</li>
           <li>So the camera should be perpendicular to the angle being measured: a side view gives the most accurate trunk and arm flexion. An image taken at an angle makes angles look smaller than they are.</li>
           <li>Detected points can be corrected by hand. The app warns about angles near a threshold and about views that are not from the side; the final call always rests with the assessor.</li>
         </ul>

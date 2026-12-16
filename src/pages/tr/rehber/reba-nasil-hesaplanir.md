@@ -146,8 +146,8 @@ Son olarak aktivite puanı eklenir, her biri +1:
 **REBA skoru = 9 + 1 = 10**
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/reba/durus-reba-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-reba-puan.webp" width="1051" height="1018" alt="Duruş REBA sonucu: gövde 4, boyun 1, bacak 2, Tablo A 5 artı yük 2 eşittir Skor A 7; üst kol 3, ön kol 2, bilek 1, Tablo B 4; Tablo C 8, REBA 8 yüksek risk" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş'un REBA dökümü aynı adımları izler (Grup A, Grup B, Tablo C, aktivite), ama girdileri yukarıdaki örnekten farklıdır: bu karede gövde 73° (4 puan), boyun 1, kavrama iyi (0) ve aktivite yok (0) seçili. Bu yüzden sonuç 10 değil 8. Altında puanı düşürecek önlemler sıralanır.</figcaption>
+  <a href="/img/rehber/reba/durus-reba-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-reba-puan.webp" width="1003" height="542" alt="Duruş REBA sonucu: gövde 4, boyun 1, bacak 2, Tablo A 5 artı yük 2 eşittir Skor A 7; üst kol 3, ön kol 2, bilek 1, Tablo B 4 artı kavrama 1 eşittir Skor B 5; Tablo C 9 artı aktivite 1 eşittir REBA 10, yüksek risk" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş'un hesap dökümü aynı adımları izler: Grup A, Grup B, Tablo C, aktivite. Bu karede açılar yukarıdaki örnekten biraz farklıdır (gövde 73°, 4 puan; boyun 0°, 1 puan; bilek 0°, 1 puan); yük, kavrama ve tekrar aynıdır. Sonuç yine REBA 10.</figcaption>
 </figure>
 
 ## 4. Risk düzeyini yorumlayın
@@ -178,13 +178,13 @@ Puan tablosu, riski en çok neyin artırdığını da gösterir. Örnekte gövde
 Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (daha küçük koli) ya da tutamaklı kasa kullanmak olabilir.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/reba/durus-poz-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-poz-analizi.webp" width="1400" height="542" alt="Duruş duruş analizi: yerdeki koliyi alan çalışanın fotoğrafı üzerinde eklem noktaları ve açılar; gövde 73, diz 47, üst kol 53 derece; REBA 8, RULA 7, OWAS AC3" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş'ta örnek kare: eklem noktaları otomatik bulunur, açılar fotoğrafın üzerinde ölçülür ve üç yöntemin puanı birlikte çıkar (yüz otomatik bulanıklaştırılmış).</figcaption>
+  <a href="/img/rehber/reba/durus-poz-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-poz-analizi.webp" width="1400" height="536" alt="Duruş duruş analizi: yerdeki koliyi alan çalışanın fotoğrafı üzerinde eklem noktaları ve açılar; gövde 73, diz 47, üst kol 53 derece; yanında REBA 10 ve hesap dökümü" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş'ta örnek kare: eklem noktaları otomatik bulunur, açılar fotoğrafın üzerinde ölçülür. Yük kaldırma işi seçildiği için sonuç REBA ile verilir (yüz bulanıklaştırılmış).</figcaption>
 </figure>
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/reba/durus-senaryo.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-senaryo.webp" width="1051" height="724" alt="Duruş senaryo karşılaştırması: gövde 73ten 20 dereceye, diz 47den 10 dereceye; REBA 8den 4e, RULA 7den 5e, OWAS AC3ten AC1e" loading="lazy" decoding="async" /></a>
-  <figcaption>Yukarıdaki fotoğraftaki iş palet yükseltici ile: gövde 20°, diz 10° olunca REBA 8'den 4'e iner (kavrama ve aktivite puanı eklenmeden; rehberdeki tablo bu puanları da saydığı için 10'dan 5'e iner). Önlem kararı, ölçülen önce ve sonra puanıyla verilir.</figcaption>
+  <a href="/img/rehber/reba/durus-senaryo.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-senaryo.webp" width="1003" height="632" alt="Duruş senaryo karşılaştırması: gövde 73ten 20 dereceye, diz 47den 10 dereceye; REBA 10dan 6ya, yüksek riskten orta riske" loading="lazy" decoding="async" /></a>
+  <figcaption>Yukarıdaki fotoğraftaki iş palet yükseltici ile: gövde 20°, diz 10° olunca REBA 10'dan 6'ya iner. Tabloda 5 çıkmasının nedeni, orada gövdenin yanında kolun da düzelmesidir (üst kol 30°, dirsek 80°). Önlem kararı, ölçülen önce ve sonra puanıyla verilir.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar
@@ -198,7 +198,7 @@ Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (d
 
 Açıları sahada açıölçerle ölçmek zordur. Fotoğraf veya videodan bir kare seçip eklem noktalarını işaretlemek daha hızlıdır ve kayıt olarak saklanabilir.
 
-[Duruş](https://durus.ysfdurak.com/) bu işi tarayıcıda yapar: eklem noktalarını görüntüden otomatik bulur, açıları ölçer, REBA, RULA ve OWAS'ı birlikte puanlar ve sonucu Excel ya da PDF rapor olarak verir. Görüntü cihazınızdan çıkmaz, kurulum ve hesap gerekmez. Bu yazıdaki örnek hesap da Duruş'un REBA tablolarıyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) bu işi tarayıcıda yapar: önce iş türünü sorar ve ona uyan yöntemi açar (yük kaldırma ve hareketli işte REBA, oturarak ya da sabit istasyonda RULA, çok sayıda duruşta OWAS). Eklem noktalarını görüntüden bulur, açıları ölçer ve sonucu tek sayfalık Excel ya da PDF form olarak verir. Fotoğraf yoksa açıları çizim üzerinden göz kararı seçebilirsiniz. Görüntü cihazınızdan çıkmaz, kurulum ve hesap gerekmez. Bu yazıdaki örnek hesap da Duruş'un REBA tablolarıyla doğrulandı.
 
 ## Kaynaklar
 

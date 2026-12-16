@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Gürültü maruziyeti nasıl hesaplanır? Günlük maruziyet (LEX,8h) örneği"
+title: "Gürültü maruziyeti nasıl hesaplanır? LEX,8h örneği ve Excel formu"
 description: "Günlük gürültü maruziyeti LEX,8h hesabı, Gürültü Yönetmeliği'ndeki 80, 85 ve 87 dB(A) değerleri, 3 dB kuralı ve depo örneğiyle önlem etkisi."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
@@ -22,6 +22,8 @@ tool:
 > LEX,8h = 10 × log₁₀ [ Σ (Tᵢ ÷ 8) × 10^(Lᵢ ÷ 10) ]
 
 Lᵢ her ortamda ölçülen eşdeğer ses düzeyi (LAeq, dB(A)), Tᵢ o ortamda geçen süredir (saat).
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> LEX,8h’yi, her ortamın payını ve eylem düzeyini hesaplayan Excel dosyası ve yazdırılabilir ölçüm sayfası. <a class="btn kucuk" href="/dosya/gurultu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/gurultu-formu.pdf" download>PDF</a></p>
 
 ## Desibel neden toplanmaz?
 
@@ -76,7 +78,7 @@ Kaynakta azaltma, rotasyondan daha etkili. Önlem sırası genel olarak şöyled
 4. **Kulak koruyucu:** diğer önlemlerden sonra, son çare olarak. Doğru takılması ve sürekli kullanılması şarttır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/gurultu/durus-gurultu.webp" title="Büyük boyutta aç"><img src="/img/rehber/gurultu/durus-gurultu.webp" width="1151" height="864" alt="Duruş gürültü formu: 90 dB(A) 3 saat, 82 dB(A) 3 saat, 70 dB(A) 2 saat; LEX,8h 86,4 dB(A), üst eylem değeri aşıldı" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/gurultu/durus-gurultu.webp" title="Büyük boyutta aç"><img src="/img/rehber/gurultu/durus-gurultu.webp" width="1143" height="500" alt="Duruş gürültü sonucu: 90 dB(A) 3 saat, 82 dB(A) 3 saat, 70 dB(A) 2 saat; LEX,8h 86,4 dB(A), üst eylem değeri aşıldı" loading="lazy" decoding="async" /></a>
   <figcaption>Bu rehberdeki örnek Duruş'un gürültü formunda: LEX,8h 86,4 dB(A). Formun dökümü, günlük enerjinin yüzde 86'sının sorterdaki 3 saatten geldiğini gösteriyor.</figcaption>
 </figure>
 
