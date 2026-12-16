@@ -70,6 +70,15 @@
       "ifade": "(Web Analytics|RUM)[^.]{0,80}(koda bir şey eklemeden|kendiliğinden|otomatik olarak) (çalışır|ölçer|toplar)|koda bir şey eklemeden çalışır",
       "yeni": "Cloudflare RUM ölçüm göndermiyor (beacon eklenmiyor, CSP engeller); ziyaret ölçümü olcum.ysfdurak.com'da, hız Lighthouse işinde (7.12.2026)",
       "tarih": "2026-12-07"
+    },
+    {
+      "depolar": [
+        "ysfdurak.com"
+      ],
+      "dosya": "(rehber|guides)/[^/]+\\.md$",
+      "ifade": "16[,.]8(24)? (saniye|sn|s)\\b|denge verimi yüzde 61|balance efficiency 60\\.9%",
+      "yeni": "Video İş Etüdü demosu: 14,235 sn, 3 istasyon, denge verimi %68,8 (eşzamanlı adım eklenmez)",
+      "tarih": "2026-12-16"
     }
   ]
 }

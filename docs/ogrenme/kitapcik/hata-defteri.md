@@ -1785,6 +1785,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Belge ve içerik doğruluğu
 
+### Rehber görselleri düzeltilmiş hesabın eski sonucunu göstermeye devam etti
+**Nerede:** ysfdurak.com · `public/img/rehber/*/vze-*.webp` ve 5 rehber yazısı (16 Aralık 2026)
+**Ne oldu:** Video İş Etüdü'nde eşzamanlı adımın iki kez toplanması 14 Aralık'ta düzeltildi (16,824 → 14,235 sn). Rehberlerdeki demo görüntüleri ve açıklamaları eski sayıyı, 4 istasyonu ve %61 denge verimini göstermeyi sürdürdü; israf payı hiç görünmüyordu.
+**Kök neden:** Hesap düzeltilirken sayının geçtiği yerler yalnız uygulama deposunda arandı. Görüntü içindeki sayı metin aramasına takılmaz.
+**Nasıl yakalandı:** Rehber görselleri yeni arayüzle yeniden çekilince.
+**Düzeltme:** Beş görsel, `alt` metinleri ve açıklamalar yenilendi; çekim betiği `araclar/tanitim/is-etudu/rehcek.py`.
+**Kural:** Demo sonucunu değiştiren her düzeltmede o uygulamanın sitedeki bütün görüntüleri (proje sayfası ve rehber) yeniden çekilir; eski sayı eski kararlar listesine yazılır.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json` (eski demo sayıları rehberde kalırsa tarama bulur). Yalnız metni yakalar; görüntünün içindeki sayıyı okuyan otomatik denetim yok, `alt` metni bu yüzden sayıyı da yazar.
+**Anahtar:** eski sayı, ekran görüntüsü, rehber, demo etüdü, alt metni, Video İş Etüdü
+
 ### Tanıtım videosunun kaynağı yalnız bir sohbetin geçici klasöründeydi
 **Nerede:** ysfdurak.com · `public/video/zaman-etudu-*`, proje ekran görüntüleri (16 Aralık 2026)
 **Ne oldu:** Arayüz değişince görseller yenilenecekti; ölçüm kayıtları, sahne sayfası ve kareler depoda yoktu. Ölçümler eski sohbetin dökümünden, kareler yayındaki videodan geri çıkarıldı.

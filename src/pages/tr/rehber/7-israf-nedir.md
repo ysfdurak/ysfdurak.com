@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "7 israf nedir? İsraf çeşitleri ve örnekleri (üretim, depo, ofis)"
 description: "Yalın üretimin 7 israfı ve 8. israf: her biri için üretim, depo ve ofisten israf örnekleri, israfı görme yolları, spagetti diyagramı, muda-mura-muri farkı ve kontrol listesi."
-updated: "2026-12-04"
+updated: "2026-12-16"
 published: "2026-11-16"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
@@ -148,8 +148,8 @@ Bir paketleme çevriminin adımları ölçüldü ve sınıflandırıldı:
 Katma değerli iş 46 saniyenin yalnızca **14 saniyesi (%30)**. Siparişi barkodla otomatik açmak, bant tabancasını sabit bir askıya almak ve etiketi bir önceki adımda yazdırmaya başlamak, kişi ve yatırım eklemeden 14 saniyelik israfı kaldırır. Çevrim **32 saniyeye** iner.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/7-israf/vze-cevrim-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/vze-cevrim-analizi.webp" width="1400" height="530" alt="Video İş Etüdü analiz ekranı: çevrim başına standart süre 16,8 saniye, ölçülen sürenin yüzde 64 katma değerli, yüzde 36 gerekli ama katma değersiz; adımların katkısı çubuk grafikte" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün analiz ekranı (demo etüdü, sentetik veri): her adım katma değerli (VA) ya da gerekli ama katma değersiz (SVA) diye sınıflanır; israf, çevrimin içinde görünür hâle gelir.</figcaption>
+  <a href="/img/rehber/7-israf/vze-cevrim-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/vze-cevrim-analizi.webp" width="1400" height="925" alt="Video İş Etüdü analiz ekranı: çevrim başına standart süre 14,2 saniye, ölçülen sürenin yüzde 61’i katma değerli, yüzde 34’ü gerekli ama katma değersiz, yüzde 5’i israf; adımların katkısı çubuk grafikte" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün analiz ekranı (demo etüdü, sentetik veri): her adım katma değerli (VA), gerekli ama katma değersiz (SVA) ya da israf (NVA) diye sınıflanır. Araya giren 2 saniyelik bekleme standart süreye girmez ama israf payında (%5) görünür.</figcaption>
 </figure>
 
 ## İsraf avı kontrol listesi
