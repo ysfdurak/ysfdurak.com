@@ -4,10 +4,12 @@
 """
 import os
 import sys
+import tempfile
 import unittest
+import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ekran_testleri import sayilar  # noqa: E402
+from ekran_testleri import dosya_sorunlari, sayilar  # noqa: E402
 
 
 class Sayilar(unittest.TestCase):
@@ -24,6 +26,20 @@ class Sayilar(unittest.TestCase):
 
     def test_tarih_ve_saat_sayilmaz(self):
         self.esit("16.12.2026 20:39 · 3 iş", "2026-12-16 20:41 · 3 tasks")
+
+    def test_excelde_metin_sayi_ve_sizinti(self):
+        def sorun(hucreler, **k):
+            with tempfile.TemporaryDirectory() as d:
+                yol = os.path.join(d, "a.xlsx")
+                with zipfile.ZipFile(yol, "w") as z:
+                    z.writestr("xl/worksheets/sheet1.xml", "<sheetData>" + "".join(
+                        f'<c r="A{i}" t="inlineStr"><is><t>{h}</t></is></c>' if isinstance(h, str) else f'<c r="A{i}"><v>{h}</v></c>'
+                        for i, h in enumerate(hucreler, 1)) + "</sheetData>")
+                return dosya_sorunlari(yol, "a.xlsx", **k)
+        self.assertIn("A2=0,78", sorun([12, "0,78", "Rampa"])[0])
+        self.assertIn("undefined", sorun(["undefined"])[0])
+        self.assertEqual(sorun([12, 0.78, "0012", "1234567890123", "3 adet"]), [], "kod ve birimli metin sayı değildir")
+        self.assertEqual(sorun(["4711"], metin_kalsin=["^4711$"]), [])
 
 
 if __name__ == "__main__":
