@@ -17,7 +17,7 @@ export const GUIDE_GROUPS_EN = [
   {
     id: 'ergonomics', no: '01', colour: 'blue',
     title: 'Ergonomics, noise and heat',
-    summary: 'Scoring posture, lifting, desk work, noise and heat with REBA, RULA, OWAS, ROSA, the NIOSH lifting equation and WBGT, plus Fine-Kinney risk scoring. Each guide has a worked example and a free worksheet.',
+    summary: 'Scoring posture, lifting, desk work, noise and heat with REBA, RULA, OWAS, ROSA, the Key Indicator Method (KIM), the NIOSH lifting equation and WBGT, plus Fine-Kinney risk scoring. Each guide has a worked example and a free worksheet.',
     tool: { name: 'Duruş', url: 'https://durus.ysfdurak.com/en/' },
   },
   {

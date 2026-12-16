@@ -37,7 +37,7 @@ window.bosForm=(k,acik)=>{
   M.bas=M.bas.map(([a,b,x])=>[a,'',x,'']); M.lok=''; return M;
 };
 window.formPdf=async(M,ad)=>{const pm=await loadPdf(); let o;
-  for(const y of [1,.96,.92,.88]){const D=modelPdfDoc({task:ad},[M],y,y); D.info.author='Yusuf Durak'; o=await new Promise((ok,no)=>{const r=pm.createPdf(D).getBase64(ok); if(r&&r.then)r.then(ok,no);}); if((atob(o).match(/\/Type\s*\/Page(?![a-z])/g)||[]).length===1)break;}
+  for(const [y,b] of [...(M.genis?[[1.12,5.5],[1.12,4.5],[1.12,3.5],[1.05,3.5],[1.05,2.8],[1,2.2],[1,1.6]]:[]),[1,0],[.96,0],[.92,0],[.88,0]]){const D=modelPdfDoc({task:ad},[M],y,y); if(b)D.content.filter(c=>c.columns).forEach(c=>c.columns.forEach(t=>{t.layout={...t.layout,paddingTop:()=>b,paddingBottom:()=>b-.3};})); D.info.author='Yusuf Durak'; o=await new Promise((ok,no)=>{const r=pm.createPdf(D).getBase64(ok); if(r&&r.then)r.then(ok,no);}); if((atob(o).match(/\/Type\s*\/Page(?![a-z])/g)||[]).length===1)break;}
   return o;};
 /* Excel: aynı form, formüllü. K = {k, en, sayfalar:[[ad, [[grup, satır],…] | null]], taban: base64 | null, adres} */
 window.formXlsx=async K=>{

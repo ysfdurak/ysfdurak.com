@@ -1,9 +1,9 @@
 """İndirilen formlar (public/dosya): formül sonuçları dosyada kayıtlı mı, örnekler rehberle aynı mı, yarım form sessiz mi?
 
 Çalıştırma: python3 -m unittest scripts/test_rehber_formlari.py   (openpyxl; LibreOffice varsa yarım doldurma da denenir)
-Üreticiler: rehber_formlari.py (NIOSH, Fine-Kinney), rehber_formlari_ergo.py (gürültü, WBGT), rehber_formlari_durus.py (REBA, RULA, OWAS, ROSA: Duruş'un kendi formu).
+Üreticiler: rehber_formlari_durus.py (ergonomi formları, Duruş'un kendi kalıbı), rehber_formlari.py (Fine-Kinney).
 """
-import json, random, re, shutil, subprocess, tempfile, unittest, zipfile
+import json, math, random, re, shutil, subprocess, tempfile, unittest, zipfile
 from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.utils import column_index_from_string
@@ -20,7 +20,7 @@ def ac(ad, **k): return load_workbook(DOSYA / ad, **k)
 class Kayitli(unittest.TestCase):
     def test_her_formulun_sonucu_dosyada(self):
         """Yeniden hesaplamayan görüntüleyici formül hücresini boş gösteriyordu: sonuç <v> olarak yazılı olmalı."""
-        self.assertEqual(len(XLSX), 16)
+        self.assertEqual(len(XLSX), 20)
         for yol in XLSX:
             f, v = load_workbook(yol), load_workbook(yol, data_only=True)
             n = 0
@@ -38,18 +38,17 @@ class Kayitli(unittest.TestCase):
         for k, bek in (('reba', (10, 5)), ('rula', (5, 3)), ('rosa', (6, 3)), ('owas', (3, 1))):
             for son, o in (('formu', ('Örnek önce', 'Örnek sonra')), ('worksheet', ('Example before', 'Example after'))):
                 w = ac(f'{k}-{son}.xlsx', data_only=True); self.assertEqual(tuple(w[x][SONUC[k]].value for x in o), bek, f'{k} {son}')
-        for ad, s in (('niosh-formu.xlsx', 'Örnek'), ('niosh-worksheet.xlsx', 'Example')):
-            w = ac(ad, data_only=True)[s]
-            self.assertEqual([round(w[h].value, 2) for h in ('C20', 'C21', 'D20', 'D21')], [6.52, 1.84, 12.99, 0.92], ad)
+        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([86.4], [81.4])), ('heat', 'cW cR cF', ([29.6, 26.6, 3], [27.8, 28.2, -0.4]))):
+            for ad, sayfalar in zip(EK[k], (('Örnek önce', 'Örnek sonra'), ('Example before', 'Example after'))):
+                w = ac(ad, data_only=True)
+                for x, b in zip(sayfalar, bek): self.assertEqual([round(w[x][HUCRE[ad]['c'][h]].value, 1 if k == 'heat' else 2) for h in sonuc.split()], b, f'{ad} {x}')
         w = ac('fine-kinney-tablosu.xlsx', data_only=True)['Örnek']
         self.assertEqual([w[h].value for h in ('H5', 'I5', 'P5', 'Q5', 'H6', 'P6', 'Q6')], [720, 'Tolerans gösterilemez', 120, 'Önemli', 420, 42, 'Olası'])
 
     def test_ergonomi_ornekleri_rehberdeki_sonuclar(self):
         """rehber_formlari_ergo.py: Gürültü, WBGT, OWAS çizelgesi ve Fine-Kinney (EN) örnekleri yazılardaki sayılarla aynı."""
         al = lambda ad, s, h: [ac(ad, data_only=True)[s][x].value for x in h.split()]
-        self.assertEqual(al('gurultu-formu.xlsx', 'Örnek', 'B15 E15'), [86.4, 81.4]); self.assertEqual(al('noise-worksheet.xlsx', 'Example', 'B15 E15'), [86.4, 81.4])
-        self.assertEqual([round(x * 100) for x in al('gurultu-formu.xlsx', 'Örnek', 'D6 D7 D8')], [86, 14, 1])
-        for ad, s in (('wbgt-formu.xlsx', 'Örnek'), ('wbgt-worksheet.xlsx', 'Example')): self.assertEqual([round(x, 1) for x in al(ad, s, 'C11 C12 C13 D11 D12 D13')], [29.6, 26.6, 3, 27.8, 28.2, -0.4], ad)
+        self.assertEqual([round(ac('gurultu-formu.xlsx', data_only=True)['Örnek önce'][HUCRE['gurultu-formu.xlsx']['c'][f'cp{i}']].value * 100) for i in range(3)], [86, 14, 1])
         self.assertEqual(al('owas-formu.xlsx', 'Örnek gözlem', 'H5 H6 H7 H8'), [3, 1, 2, 4]); self.assertEqual(al('owas-worksheet.xlsx', 'Example observations', 'H5 H6 H7 H8'), [3, 1, 2, 4])
         self.assertEqual(al('fine-kinney-worksheet.xlsx', 'Example', 'H5 P5 H6 P6'), [720, 120, 420, 42])
 
@@ -58,8 +57,21 @@ class Kayitli(unittest.TestCase):
         bag = {m for f in [*KOK.glob('src/pages/tr/rehber/*.md'), *KOK.glob('src/pages/en/guides/*.md')] for m in re.findall(r'href="/dosya/([^"]+)"', f.read_text(encoding='utf-8'))}
         self.assertEqual(bag, {f.name for f in DOSYA.iterdir()})
 
-    def test_sekme_ve_boyun_metni(self):
-        self.assertIn('Sıklık', ac('niosh-formu.xlsx').sheetnames)
+    def test_olculu_formlar_bos(self):
+        """KIM, NIOSH, gürültü, WBGT: ilk iki sayfada ölçü ve işaret yok, jeton kalmamış, sonuç boş."""
+        for k, adlar in EK.items():
+            for ad in adlar:
+                w, v = ac(ad), ac(ad, data_only=True)
+                for n in (0, 1):
+                    ws = w.worksheets[n]; H = HUCRE[ad]; metin = ' '.join(str(c.value) for r in ws.iter_rows() for c in r if c.value is not None)
+                    self.assertNotIn('§', metin, ad); self.assertTrue(all(ws[a].value is None for q, a in H['c'].items() if q[0] == 'g'), ad); self.assertTrue(all(ws[a].value is None for L in H['m'].values() for a in L), ad)
+                    self.assertTrue(all(v.worksheets[n][H['c'][q]].value in (None, '') for q in H['c'] if q in ('cSm', 'cSf', 'cLI', 'clex', 'cF')), ad)
+
+    def test_ingilizce_formda_turkce_yok(self):
+        for f in XLSX:
+            if f.name.endswith('worksheet.xlsx'):
+                metin = ' '.join(str(c.value) for ws in ac(f.name) for r in ws.iter_rows() for c in r if isinstance(c.value, str)).replace('Duruş', '')
+                self.assertEqual(re.findall(r'\w*[çğışöüÇĞİŞÖÜ]\w*|\bdk\b|\bsaat\b|\bKaynak\b', metin), [], f.name)
 
     def test_durus_formu_bos_ve_tam(self):
         """Boş form seçili satır, kişi adı ya da ölçü taşımaz; açı çizimleri ve işaret listesi yerinde."""
@@ -71,6 +83,8 @@ class Kayitli(unittest.TestCase):
                 with zipfile.ZipFile(DOSYA / ad) as z: self.assertEqual(len([x for x in z.namelist() if x.startswith('xl/media/')]) >= g, True, ad)
 
 
+HUCRE = json.loads((KOK / 'scripts/veri/form-hucreleri.json').read_text(encoding='utf-8'))
+EK = {'kim19': ('kim-kaldirma-formu.xlsx', 'kim-lifting-worksheet.xlsx'), 'kimpp': ('kim-itme-cekme-formu.xlsx', 'kim-pushing-pulling-worksheet.xlsx'), 'niosh': ('niosh-formu.xlsx', 'niosh-worksheet.xlsx'), 'noise': ('gurultu-formu.xlsx', 'noise-worksheet.xlsx'), 'heat': ('wbgt-formu.xlsx', 'wbgt-worksheet.xlsx')}
 SONUC = {'reba': 'T55', 'rula': 'W63', 'rosa': 'R74', 'owas': 'L9'}
 def isaret(ws): return sorted({c.coordinate for dv in ws.data_validations.dataValidation if '●' in (dv.formula1 or '') for q in dv.sqref.ranges for satir in ws.iter_rows(q.min_row, q.max_row, q.min_col, q.max_col) for c in satir}, key=lambda x: (column_index_from_string(re.match('[A-Z]+', x)[0]), int(re.search(r'\d+', x)[0])))
 def gruplar(ws):
@@ -98,8 +112,8 @@ class YarimForm(unittest.TestCase):
             return load_workbook(f'{g}/c/a.xlsx', data_only=True)
 
     def test_eksik_hucre_soylenir(self):
-        w = self.hesapla('niosh-worksheet.xlsx', 'NIOSH form', {f'C{6+i}': v for i, v in enumerate([12, 40, 15, 60, 30, 4, 2])})
-        self.assertEqual(w['C22'].value, 'empty cells: 1'); self.assertIn(w['D22'].value, (None, ''))
+        H = HUCRE['niosh-worksheet.xlsx']; w = self.hesapla('niosh-worksheet.xlsx', 'Before', {H['c']['g' + q]: v for q, v in zip('kg H V D A F'.split(), (12, 40, 15, 60, 30, 4))} | {H['m']['dur'][1]: 'x'})   # kavrama işaretlenmedi
+        self.assertEqual(w[H['c']['cLI']].value, 'missing: 1')
         for ad, metin in (('reba-formu.xlsx', 'işaretlenecek: 7'), ('reba-worksheet.xlsx', 'to mark: 7')):   # 8 bölümden biri işaretli
             w = ac(ad).sheetnames[0]; self.assertEqual(self.hesapla(ad, w, {'L17': 'x'})['T55'].value, metin)
         w = self.hesapla('fine-kinney-tablosu.xlsx', 'Risk tablosu', {'E5': 3, 'F5': 6})
@@ -135,6 +149,49 @@ class YarimForm(unittest.TestCase):
             for h, v in zip('DEFG', k): ws[f'{h}{r}'] = v
         b = self.ac_hesapla(wb); self.assertEqual({r: b['Gözlem'][f'H{r}'].value for r in bek}, bek)
         self.assertEqual([b['Özet'][f'B{6+i}'].value for i in range(4)], [list(bek.values()).count(i + 1) for i in range(4)])
+
+    def test_olculu_formlar_rastgele(self):
+        """KIM, NIOSH, gürültü ve WBGT Excel'i, yöntemin bağımsız yazılmış Python hesabıyla aynı sonucu verir."""
+        V = json.loads((KOK / 'scripts/veri/ergo-tablolar.json').read_text(encoding='utf-8')); R = random.Random(19); kis = lambda x, a, b: max(a, min(b, x)); yuv = lambda x, n: math.floor(x * 10**n + .5 + 1e-9) / 10**n
+        def ara(x, T):
+            if x <= T[0][0]: return 1
+            for (a, p), (b, q) in zip(T, T[1:]):
+                if x <= b: return p + (q - p) * (x - a) / (b - a)
+            return 10
+        def kim19(g, m):
+            n, kg, pw = g['n'], g['kg'], g['pw']; i = next(j for j, b in enumerate([5, 10, 15, 20, 25, 30, 35, 40, 1e9]) if kg <= b); u = [1 if j in m['un'] else 0 for j in range(10)]
+            ek = sum(max([0] + [p for h, p in zip('as', P) if m[f'ek{q}{h}']]) for q, P in enumerate(((1, 3), (1, 3), (.5, 1), (1, 2))))
+            t = [0, 2, 4][m['hd'][0]] + pw + min(6, ek) + max(u[0], 2*u[1]) + max(u[2], 2*u[3]) + u[4] + max(u[5], 2*u[6]) + u[7] + max(2*u[8], 5*u[9]) + [0, 2, 4][m['or'][0]]
+            return [yuv(ara(n, V['KIM_T']) * (L[i] + t), 1) for L in (V['KIM_M'], V['KIM_F'])]
+        def kimpp(g, m):
+            T = ara(g['dur'], V['KPP_DUR']) if 'dur' in g else ara(g['dist'], V['KPP_DIST']); v = g['veh']; i = next(j for j, b in enumerate([50, 100, 200, 300, 400, 600, 800, 1000, 1300, 1e9]) if g['kg'] <= b); L = V['KPP_LOAD'][i][v-1]; L = 100 if L is None else L
+            yol = 0 if v >= 9 else V['KPP_WAY'][m['way'][0]][0 if v == 1 else 1 if v <= 3 else 2] + max([0] + [[5, 10, 25][q] for q in m['egim']])
+            c = [1 if q in m['ck'] else 0 for q in range(6)]; x = min(4, 3*c[0] + max(c[1], 3*c[2]) + 3*c[3] + c[4] + 2*c[5]); a = min(4, sum([2, 3, 2, 2][q] for q in m['ar']))
+            b = T * (L + yol + x + a + [3, 5, 8][m['pos'][0]] + [0, 2, 4][m['or'][0]]) * (.7 if m['iki'] else 1); return [yuv(b, 1), yuv(b * 1.3, 1)]
+        def niosh(g, m):
+            H, W, D, A = (g[q] for q in 'HVDA'); c = m['cp'][0]
+            r = 23 * (1 if H <= 25 else 0 if H > 63 else 25/H) * (0 if W > 175 else 1 - .003*abs(W-75)) * (1 if D <= 25 else 0 if D > 175 else .82 + 4.5/D) * (0 if A > 135 else 1 - .0032*A) * next(q for q in V['NF'] if q[0] == g['F'])[1 + m['dur'][0]*2 + (W >= 75)] * (1 if c == 0 else (1 if W >= 75 else .95) if c == 1 else .9)
+            return ['∞' if r == 0 else g['kg'] / r]
+        def noise(g, m): return [yuv(10 * math.log10(sum(g[f'T{i}'] / 8 * 10**(g[f'L{i}'] / 10) for i in range(8) if f'L{i}' in g)), 1)]
+        def heat(g, m):
+            W = .7*g['tnw'] + (.2*g['tg'] + .1*g['ta'] if m['env'] == [1] else .3*g['tg']); M = [115, 180, 300, 415, 520][m['M'][0]]; return [W - (56.7 - 11.5*math.log10(M) if m['acc'] == [0] else 59.9 - 14.1*math.log10(M))]
+        tek, cok = (lambda n: [R.randrange(n)]), (lambda n, p=.25: [i for i in range(n) if R.random() < p])
+        girdi = {'kim19': lambda: ({'n': R.randint(1, 3000), 'kg': R.randint(6, 90) / 2, 'pw': R.choice([0, 3, 5, 7, 9, 10, 13, 15, 18, 20])}, {'hd': tek(3), 'or': tek(3), 'un': cok(10), **{f'ek{q}{h}': cok(1) for q in range(4) for h in 'as'}}),
+                 'kimpp': lambda: ({R.choice(['dist', 'dur']): R.randint(1, 600), 'kg': R.randint(10, 1500), 'veh': R.randint(1, 10)}, {'way': tek(5), 'egim': cok(3), 'ck': cok(6), 'ar': cok(4), 'pos': tek(3), 'or': tek(3), 'iki': cok(1)}),
+                 'niosh': lambda: ({'kg': R.randint(1, 40), 'H': R.randint(15, 66), 'V': R.randint(0, 180), 'D': R.randint(0, 178), 'A': R.randint(0, 140), 'F': R.choice([.2, .5, *range(1, 17)])}, {'cp': tek(3), 'dur': tek(3)}),
+                 'noise': lambda: ({q + str(i): v for i in range(R.randint(1, 8)) for q, v in (('L', R.randint(60, 110)), ('T', R.randint(1, 16) / 4))}, {}),
+                 'heat': lambda: ({'tnw': R.randint(150, 320) / 10, 'tg': R.randint(200, 500) / 10, 'ta': R.randint(200, 400) / 10}, {'env': tek(2), 'M': tek(5), 'acc': tek(2)})}
+        for k, f in (('kim19', kim19), ('kimpp', kimpp), ('niosh', niosh), ('noise', noise), ('heat', heat)):
+            wb = ac(EK[k][0]); ws = wb.worksheets[0]; H = HUCRE[EK[k][0]]; bek = {}
+            for q in range(60):
+                g, m = girdi[k](); y = wb.copy_worksheet(ws); y.title = f'k{q}'; bek[y.title] = f(g, m)
+                for a, v in g.items(): y[H['c']['g' + a]] = v
+                for a, L in m.items():
+                    for i in L: y[H['m'][a][i]] = '●'
+            b = self.ac_hesapla(wb)
+            for x, d in bek.items():
+                for h, v in zip({'kim19': ('cSm', 'cSf'), 'kimpp': ('cSm', 'cSf'), 'niosh': ('cLI',), 'noise': ('clex',), 'heat': ('cF',)}[k], d):
+                    s = b[x][H['c'][h]].value; self.assertTrue(s == v if isinstance(v, str) or isinstance(s, str) else abs(s - v) < (.051 if k.startswith('kim') and abs(v * 20 - round(v * 20)) < 1e-6 else 1e-6), f'{k} {x} {h}: {s} != {v}')
 
 
 if __name__ == '__main__':

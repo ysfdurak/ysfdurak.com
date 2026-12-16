@@ -234,6 +234,41 @@ def calistir(b, kok, en):
         dokum_ac(g)
         bekle(g, r'(?i)chair 5.*6' if en else 'sandalye 5, çevre birimleri 6', 'ROSA rehberi')
         cek(g, f'rehber/ofis-ergonomisi/durus-rosa{s}', ['#fResult'])
+    for k, yol, sayi, kart, desen in (
+            ('kim19', 'kim-kaldirma', {'n': '300', 'kg': '12'}, {'hd': '0', 'pw': '7', 'tw': '1', 'hc': '2', 'org': '2'}, r'80\b.*96\b'),
+            ('kimpp', 'kim-itme-cekme', {'kg': '600', 'dist': '1800'}, {'tm': 'dist', 'veh': 'drw', 'way': '0', 'slope': '0', 'turn': '1', 'pos': '5', 'org': '0'}, nk(r'42\b.*54,6'))):
+        if var('kim'):
+            git(g, 'tasks')
+            if g.is_hidden('#ftabs'):
+                g.click('#fTabsT')
+            if not g.is_visible(f'#ftabs [data-ftab="{k}"]'):
+                g.click('#advT')
+            g.click(f'#ftabs [data-ftab="{k}"]')
+            kalan = {**{f'[data-ff="{a}"]': v for a, v in sayi.items()}, **{f'[data-kv="{a}"][data-v="{v}"], [data-kl="{a}|{v}"]': None for a, v in kart.items()}}
+            adimlar = g.locator('#fSteps button:visible')
+            for i in range(max(1, adimlar.count())):
+                if adimlar.count():
+                    adimlar.nth(i).click()
+                for j in range(g.locator('#fFields [data-fzero]:visible, #fFields [data-kyok]:visible').count()):   # önce "yok", sonra uyanlar
+                    g.locator('#fFields [data-fzero]:visible, #fFields [data-kyok]:visible').nth(j).click()
+                for sec, v in [*kalan.items(), *kalan.items()]:   # ikinci geçiş: bir seçimin açtığı alanlar
+                    if sec not in kalan:
+                        continue
+                    e = g.locator('#fFields').locator(sec).locator('visible=true').first
+                    if not e.count():
+                        continue
+                    (e.click() if v is None else (e.fill(v), e.blur()))
+                    del kalan[sec]
+            if kalan:
+                raise SystemExit(f'{k}: alan bulunamadı {list(kalan)}')
+            if adimlar.count():
+                adimlar.last.click()
+            g.wait_for_timeout(200)
+            dokum_ac(g)
+            bekle(g, desen, k + ' rehberi')
+            g.evaluate("document.querySelectorAll('#fResult details.calc *').forEach(e=>{if(!e.children.length||e.querySelector('br'))e.innerHTML=e.innerHTML.replace(/<br>(Toplu seçildi|Selected in bulk|Bulk)[^<]*$/,'')})")
+            (IMG / 'rehber/kim').mkdir(exist_ok=True)
+            cek(g, f'rehber/kim/durus-{yol}{s}', ['#fResult'])
     if hata:
         raise SystemExit('Sayfa hatası: ' + '; '.join(hata))
     ctx.close()

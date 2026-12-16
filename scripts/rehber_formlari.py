@@ -1,8 +1,7 @@
-"""Rehberlerden indirilen formlar: public/dosya/*.xlsx ve *.pdf (NIOSH ve Fine-Kinney, TR/EN).
+"""Rehberlerden indirilen formlar: public/dosya/*.xlsx ve *.pdf (Fine-Kinney, TR/EN) ve ortak yardımcılar.
 
-REBA, RULA, OWAS ve ROSA Duruş'un kendi formudur (rehber_formlari_durus.py); gürültü ve WBGT rehber_formlari_ergo.py'de.
+Ergonomi formları rehber_formlari_durus.py'dedir; risk tablosu satır satır büyüdüğü için kendi düzenindedir, üst bilgi ve renkler aynıdır.
 
-Tablolar public/js/hesaplayicilar.js'teki çekirdekten okunur; form, sayfa hesaplayıcısı ve rehber aynı tabloyu kullanır.
 Formül sonuçları LibreOffice ile hesaplanıp dosyaya yazılır: yeniden hesaplamayan görüntüleyicide (telefon, önizleme) de görünür.
 Çalıştırma: python3 scripts/rehber_formlari.py   (openpyxl, playwright + Chromium, node, LibreOffice ister)
 """
@@ -18,10 +17,9 @@ from playwright.sync_api import sync_playwright
 
 KOK = Path(__file__).resolve().parent.parent
 CIKTI = KOK / 'public/dosya'
-T = json.loads(subprocess.check_output(['node', '-e', "require('vm').runInThisContext(require('fs').readFileSync('public/js/hesaplayicilar.js','utf8'));const{NIOSH_FM}=YsfHesap;console.log(JSON.stringify({FM:NIOSH_FM}))"], cwd=KOK))
 
-KOYU, ACIK, GIRDI = PatternFill('solid', fgColor='12304A'), PatternFill('solid', fgColor='E8F1F8'), PatternFill('solid', fgColor='FFF7D6')
-INCE = Side(style='thin', color='B8C4CE'); CERCEVE = Border(INCE, INCE, INCE, INCE)
+KOYU, ACIK, GIRDI = PatternFill('solid', fgColor='1B1F1D'), PatternFill('solid', fgColor='ECEEEA'), PatternFill('solid', fgColor='FFF8DF')
+INCE = Side(style='thin', color='8A928C'); CERCEVE = Border(INCE, INCE, INCE, INCE)
 RISK = {'d': 'C6EFCE', 'o': 'FFEB9C', 'y': 'F8CBAD'}
 
 def yaz(ws, h, v, kalin=False, dolgu=None, girdi=False, bicim=None, orta=False, renk='000000', boy=11, cerceve=True):
@@ -69,42 +67,6 @@ def eksik(aralik, n, dolu, en):
     """Form yarım doluysa boş bırakma: kaç hücrenin eksik olduğunu yaz. dolu: formla 0 olarak gelen hücre sayısı."""
     return f'IF(COUNT({aralik})={dolu},"",{'"empty cells: "' if en else '"boş hücre: "'}&({n}-COUNT({aralik})))'
 
-# ---------- NIOSH ----------
-def niosh_xlsx(dil):
-    en = dil == 'en'; D = lambda t, e: e if en else t
-    wb = Workbook(); tab = D('Sıklık', 'Frequency'); ref = f"'{tab}'"
-    alanlar = [(D('Yük (kg)', 'Load (kg)'), D('Kaldırılan nesnenin ağırlığı', 'Weight of the object (1 lb = 0.45 kg)'), 12, 12), (D('H · Yatay mesafe (cm)', 'H · Horizontal distance (cm)'), D('Ayak bileklerinin ortasından ellerin ortasına', 'Midpoint of the ankles to the hands (1 in = 2.54 cm)'), 40, 30), (D('V · El yüksekliği (cm)', 'V · Hand height (cm)'), D('Ellerin yerden yüksekliği, kaldırmanın başında', 'Hands above the floor at the origin'), 15, 72), (D('D · Dikey mesafe (cm)', 'D · Vertical travel (cm)'), D('Başlangıç ile varış yüksekliği farkı', 'Difference between origin and destination height'), 60, 25), (D('A · Dönme (°)', 'A · Twist (°)'), D('Gövdenin dönme açısı', 'Trunk twist angle'), 30, 0), (D('Kaldırma / dakika', 'Lifts per minute'), D('Listeden seç (0,2 = 5 dakikada bir)', 'Pick from the list (0.2 = once every 5 min)'), 4, 4), (D('Süre', 'Duration'), D('1: 1 saate kadar (ardından sürenin 1,2 katı toparlanma) · 2: 1–2 saat (0,3 katı) · 3: 2–8 saat; toparlanma yoksa 3', '1: up to 1 hour (then recovery of 1.2 × that time) · 2: 1–2 hours (0.3 ×) · 3: 2–8 hours; without recovery use 3'), 2, 2), (D('Kavrama', 'Coupling'), D('1 iyi · 2 orta · 3 kötü', '1 good · 2 fair · 3 poor'), 2, 2)]
-    def sayfa(ws, dolu):
-        ust(ws, D('NIOSH kaldırma denklemi formu', 'NIOSH lifting equation worksheet'), D('Sarı hücreleri doldur; önerilen ağırlık sınırı (RWL) ve kaldırma indeksi (LI) hesaplanır.', 'Fill in the yellow cells; the recommended weight limit (RWL) and lifting index (LI) are calculated.'), 'D')
-        yaz(ws, 'A3', D('İş / istasyon', 'Job / station'), True, ACIK); yaz(ws, 'B3', D('Alçak paletten konveyöre koli', 'Low pallet to conveyor') if dolu else None, girdi=True); ws.merge_cells('B3:D3')
-        yaz(ws, 'A4', D('Değerlendiren / tarih', 'Assessor / date'), True, ACIK); yaz(ws, 'B4', None, girdi=True); ws.merge_cells('B4:D4')
-        for h, b in zip('ABCD', [D('Ölçü', 'Measurement'), D('Nasıl alınır?', 'How to take it'), D('Önce', 'Before'), D('Sonra', 'After')]): yaz(ws, f'{h}5', b, True, KOYU, renk='FFFFFF', orta=h in 'CD')
-        sinir = [('decimal', 0.1, 200), ('decimal', 0, 200), ('decimal', 0, 250), ('decimal', 0, 250), ('decimal', 0, 180), None, ('whole', 1, 3), ('whole', 1, 3)]
-        for i, (ad, nasil, o, s) in enumerate(alanlar):
-            r = 6 + i; yaz(ws, f'A{r}', ad, True); yaz(ws, f'B{r}', nasil, boy=10); ws.row_dimensions[r].height = 44 if i == 6 else 18
-            dv = DataValidation(type='list', formula1=f'{ref}!$A$4:$A$21', allow_blank=True) if sinir[i] is None else DataValidation(type=sinir[i][0], operator='between', formula1=str(sinir[i][1]), formula2=str(sinir[i][2]), allow_blank=True)
-            dv.showErrorMessage = True; ws.add_data_validation(dv)
-            for h, v in (('C', o), ('D', s)): yaz(ws, f'{h}{r}', v if dolu else None, girdi=True, orta=True); dv.add(f'{h}{r}')
-        f = [('HM', lambda h: f'IF({h}7<=25,1,IF({h}7>63,0,25/{h}7))'), ('VM', lambda h: f'IF({h}8>175,0,1-0.003*ABS({h}8-75))'), ('DM', lambda h: f'IF({h}9<=25,1,IF({h}9>175,0,0.82+4.5/{h}9))'), ('AM', lambda h: f'IF({h}10>135,0,1-0.0032*{h}10)'),
-             ('FM', lambda h: f'INDEX({ref}!$B$4:$G$21,MATCH({h}11,{ref}!$A$4:$A$21,0),({h}12-1)*2+IF({h}8>=75,2,1))'), ('CM', lambda h: f'IF({h}13=1,1,IF({h}13=2,IF({h}8<75,0.95,1),0.9))'),
-             ('RWL (kg)', lambda h: f'23*{h}14*{h}15*{h}16*{h}17*{h}18*{h}19'), ('LI', lambda h: f'IF({h}20=0,"∞",{h}6/{h}20)'),
-             (D('Yorum', 'Reading'), lambda h: 'IF({0}="∞","{5}",IF({0}<=1,"{1}",IF({0}<=2,"{2}",IF({0}<=3,"{3}","{4}"))))'.format(f'{h}21', *D(['Kabul edilebilir', 'İyileştirme önerilir', 'İyileştirme gerekli', 'Yeniden tasarla', 'Sınır dışı'], ['Acceptable', 'Improvement advised', 'Improvement needed', 'Redesign', 'Out of range'])))]
-        acik = D(['Yatay çarpan', 'Dikey çarpan', 'Mesafe çarpanı', 'Dönme çarpanı', 'Sıklık çarpanı', 'Kavrama çarpanı', '23 × HM × VM × DM × AM × FM × CM', 'Yük ÷ RWL', 'En küçük çarpan, önce düzeltilecek koşuldur'], ['Horizontal multiplier', 'Vertical multiplier', 'Distance multiplier', 'Asymmetry multiplier', 'Frequency multiplier', 'Coupling multiplier', '23 × HM × VM × DM × AM × FM × CM', 'Load ÷ RWL', 'The smallest multiplier is the condition to fix first'])
-        for i, (ad, g) in enumerate(f):
-            r = 14 + i; yaz(ws, f'A{r}', ad, True, ACIK); yaz(ws, f'B{r}', acik[i], dolgu=ACIK, boy=10)
-            for h in 'CD': yaz(ws, f'{h}{r}', f'=IF(COUNT({h}6:{h}13)<8,{eksik(f"{h}6:{h}13", 8, 0, en) if i == 8 else chr(34) * 2},{g(h)})', i >= 6, ACIK, orta=True, bicim='0.0' if i == 6 else '0.00' if i > 6 else '0.000')
-        risk_rengi(ws, 'C21:D22', 'C$21', [('y', '#="∞"'), ('d', 'AND(ISNUMBER(#),#<=1)'), ('o', 'AND(ISNUMBER(#),#<=3)'), ('y', 'ISNUMBER(#)')])
-        yaz(ws, 'A24', D('Kaynak: NIOSH 94-110 (Waters ve ark., 1994). Form: ysfdurak.com/tr/rehber/niosh-kaldirma-denklemi', 'Source: NIOSH 94-110 (Waters et al., 1994). Form: ysfdurak.com/en/guides/niosh-lifting-equation'), boy=9, renk='5A6772', cerceve=False); ws.merge_cells('A24:D24')
-        for h, g in zip('ABCD', (28, 50, 20, 20)): ws.column_dimensions[h].width = g
-        ws.freeze_panes = 'A6'; baski(ws)
-    a = wb.active; a.title = D('NIOSH formu', 'NIOSH form'); sayfa(a, False); sayfa(wb.create_sheet(D('Örnek', 'Example')), True)
-    t = wb.create_sheet(tab); t['A1'] = D('Sıklık çarpanı (FM): süre ve el yüksekliğine göre', 'Frequency multiplier (FM) by duration and hand height'); t['A1'].font = Font(bold=True)
-    for i, b in enumerate([D('Kaldırma/dk', 'Lifts/min')] + [f'{s} · V {v} 75' for s in D(['≤1 sa', '1–2 sa', '2–8 sa'], ['≤1 h', '1–2 h', '2–8 h']) for v in ('<', '≥')]): yaz(t, f'{H(1+i)}3', b, True, ACIK, orta=True); t.column_dimensions[H(1+i)].width = 15
-    for i, r in enumerate(T['FM'] + [[16, 0, 0, 0, 0, 0, 0]]):
-        for k, v in enumerate(r): yaz(t, f'{H(1+k)}{4+i}', v, k == 0, orta=True, bicim='0.00' if k else None)
-    t['A23'] = D('16 = dakikada 15’ten fazla', '16 = more than 15 a minute'); baski(t)
-    sonuclu_kaydet(wb, CIKTI / D('niosh-formu.xlsx', 'niosh-worksheet.xlsx'))
-
 # ---------- Fine-Kinney ----------
 OLAS = [(0.2, 'Hemen hemen imkânsız'), (0.5, 'Zayıf ihtimal'), (1, 'Oldukça düşük ihtimal'), (3, 'Nadir ama olabilir'), (6, 'Kuvvetle muhtemel'), (10, 'Çok kuvvetli ihtimal')]
 FREK = [(0.5, 'Yılda bir ya da daha az'), (1, 'Yılda birkaç kez'), (2, 'Ayda bir'), (3, 'Haftada bir'), (6, 'Günde bir ya da birkaç kez'), (10, 'Sürekli, saatte birden fazla')]
@@ -127,6 +89,7 @@ def fk_xlsx(dil):
         for h, g in (('E3', D('Önlemden önce', 'Before controls')), ('M3', D('Önlemden sonra', 'After controls'))): yaz(ws, h, g, True, ACIK, orta=True)
         ws.merge_cells('E3:I3'); ws.merge_cells('M3:Q3')
         yaz(ws, 'A3', D('İşyeri / ekip / tarih', 'Site / team / date'), True, ACIK, boy=10); ws.merge_cells('A3:B3'); yaz(ws, 'C3', None, girdi=True); ws.merge_cells('C3:D3'); ws.row_dimensions[3].height = 20
+        ws['A1'].alignment = Alignment(horizontal='center', vertical='center'); ws['A1'].font = Font(name='Calibri', bold=True, size=18); ws['A1'].value = D('FINE-KINNEY RİSK DEĞERLENDİRME FORMU', 'FINE-KINNEY RISK ASSESSMENT FORM')
         for i, x in enumerate(b): yaz(ws, f'{H(i+1)}4', x, True, KOYU, renk='FFFFFF', orta=True)
         son = 4 + n
         for h, a in (('E', 'A'), ('F', 'D'), ('G', 'G')):
@@ -155,29 +118,23 @@ def fk_xlsx(dil):
     sonuclu_kaydet(wb, CIKTI / D('fine-kinney-tablosu.xlsx', 'fine-kinney-worksheet.xlsx'))
 
 # ---------- PDF (elle doldurmak için) ----------
-CSS = """@page{size:A4;margin:11mm 12mm}*{box-sizing:border-box}body{font:9.6pt/1.3 'DejaVu Sans','Liberation Sans',sans-serif;color:#14212c;margin:0}h1{font-size:15pt;margin:0 0 2mm}h2{font-size:10.5pt;margin:3mm 0 1mm;color:#12304a}
-.ust{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3mm;margin-bottom:2mm}.ust div{border-bottom:1px solid #8796a3;height:8mm;font-size:8pt;color:#51606c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #9fb0bd;padding:1mm 1.6mm;font-size:8.4pt;text-align:left}th{background:#e8f1f8}
-.k{width:14mm;background:#fff9e3}.s td,.s th{text-align:center;padding:.55mm;font-size:7.8pt}.iki{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.formul{border:1.5px solid #12304a;padding:2mm 3mm;margin:2mm 0;font-size:10pt}.dip{margin-top:3mm;font-size:7.6pt;color:#51606c}.kb{height:9.5mm}"""
+CSS = """@page{size:A4;margin:11mm 12mm}*{box-sizing:border-box}body{font:9.6pt/1.3 'DejaVu Sans','Liberation Sans',sans-serif;color:#1b1f1d;margin:0}h1{font-size:15pt;margin:0 0 2mm}h2{font-size:10.5pt;margin:3mm 0 1mm;color:#1b1f1d}
+.ust{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3mm;margin-bottom:2mm}.ust div{border-bottom:1px solid #8a928c;height:8mm;font-size:8pt;color:#51606c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #8a928c;padding:1mm 1.6mm;font-size:8.4pt;text-align:left}th{background:#eceeea}
+.k{width:14mm;background:#fff8df}.s td,.s th{text-align:center;padding:.55mm;font-size:7.8pt}.iki{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.formul{border:1.5px solid #1b1f1d;padding:2mm 3mm;margin:2mm 0;font-size:10pt}.dip{margin-top:3mm;font-size:7.6pt;color:#51606c}.kb{height:8.4mm}h1{text-align:center}.bas{margin-bottom:2.5mm}.bas th{width:44mm}.bas td{height:5.6mm}.ana tr:first-child th{background:#1b1f1d;color:#fff}h2{background:#1b1f1d;color:#fff;padding:.8mm 1.6mm;margin-bottom:0;font-size:9pt}"""
 def sk(bas, satir, sinif='s'): return f'<table class="{sinif}">' + (('<tr>' + ''.join(f'<th{o}>{x}</th>' for x, o in bas) + '</tr>') if bas else '') + ''.join('<tr>' + ''.join(f'<{"th" if i == 0 else "td"}>{x}</{"th" if i == 0 else "td"}>' for i, x in enumerate(r)) + '</tr>' for r in satir) + '</table>'
 def ust_h(D): return '<div class="ust">' + ''.join(f'<div>{x}</div>' for x in (D('İş / istasyon', 'Job / station'), D('Değerlendiren', 'Assessor'), D('Tarih', 'Date'))) + '</div>'
 def giris(D, l, b=None, ad=None): return '<table><tr><th>' + (ad or D('Bölge', 'Item')) + '</th><th>' + (b or D('Puan seçenekleri', 'Score options')) + '</th><th class="k">' + (D('Değer', 'Value') if b else D('Puan', 'Score')) + '</th></tr>' + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td class="k"></td></tr>' for a, b in l) + '</table>'
-def niosh_html(D):
-    v = lambda x: f'{x:.2f}' if not D('1', '') else f'{x:.2f}'.replace('.', ',')
-    n = lambda x: str(x) if not D('1', '') else str(x).replace('.', ',')
-    G = giris(D, [(D('Yük', 'Load'), 'kg'), ('H', D('Yatay mesafe, cm: ayak bileklerinin ortasından ellere', 'Horizontal distance, cm: midpoint of the ankles to the hands')), ('V', D('Ellerin yerden yüksekliği, cm', 'Hand height above the floor, cm')), ('D', D('Başlangıç ile varış yüksekliği farkı, cm', 'Vertical travel, cm')), ('A', D('Gövdenin dönme açısı, °', 'Trunk twist angle, °')), ('F', D('Dakikadaki kaldırma ve toplam süre. 1 saate kadar sınıfı ardından sürenin 1,2 katı, 1–2 saat sınıfı 0,3 katı toparlanma ister; yoksa 2–8 saat', 'Lifts per minute and total duration. The up-to-1-hour class needs recovery of 1.2 × that time afterwards, the 1–2 hour class 0.3 ×; otherwise use 2–8 hours')), (D('Kavrama', 'Coupling'), D('iyi / orta / kötü', 'good / fair / poor'))], D('Nasıl alınır?', 'How to take it'), D('Ölçü', 'Measurement'))
-    C = giris(D, [('HM', D('25 ÷ H (H 25’ten azsa 1; 63’ten fazlaysa 0)', '25 ÷ H (1 if H is under 25; 0 if over 63)')), ('VM', D('1 − 0,003 × |V − 75| (V 175’ten fazlaysa 0)', '1 − 0.003 × |V − 75| (0 if V is over 175)')), ('DM', D('0,82 + 4,5 ÷ D (D 25’ten azsa 1; 175’ten fazlaysa 0)', '0.82 + 4.5 ÷ D (1 if D is under 25; 0 if over 175)')), ('AM', D('1 − 0,0032 × A (A 135’ten fazlaysa 0)', '1 − 0.0032 × A (0 if A is over 135)')), ('FM', D('aşağıdaki tablodan', 'from the table below')), ('CM', D('iyi 1 · orta 0,95 (V ≥ 75 ise 1) · kötü 0,90', 'good 1 · fair 0.95 (1 if V ≥ 75) · poor 0.90'))], D('Hesap', 'Calculation'), D('Çarpan', 'Multiplier'))
-    F = sk([(D('Kaldırma/dk', 'Lifts/min'), ' rowspan=2')] + [(x, ' colspan=2') for x in D(['1 saate kadar', '1–2 saat', '2–8 saat'], ['Up to 1 hour', '1–2 hours', '2–8 hours'])], []).replace('</table>', '<tr>' + '<th>V &lt; 75</th><th>V ≥ 75</th>' * 3 + '</tr>' + ''.join('<tr><th>' + (D('≤ ', '≤ ') if r[0] == 0.2 else '') + n(r[0]) + '</th>' + ''.join(f'<td>{v(x)}</td>' for x in r[1:]) + '</tr>' for r in T['FM']) + '</table>')
-    return f"<h1>{D('NIOSH kaldırma denklemi formu', 'NIOSH lifting equation worksheet')}</h1>{ust_h(D)}<h2>{D('1. Ölçüler (kaldırmanın başladığı noktada)', '1. Measurements (at the origin of the lift)')}</h2>{G}<h2>{D('2. Çarpanlar', '2. Multipliers')}</h2>{C}<div class='formul'>RWL = 23 × HM ____ × VM ____ × DM ____ × AM ____ × FM ____ × CM ____ = <b>____ kg</b><br>LI = {D('Yük', 'Load')} ____ ÷ RWL ____ = <b>____</b></div><h2>{D('Sıklık çarpanı (FM)', 'Frequency multiplier (FM)')}</h2>{F}<p><b>{D('LI 1 ve altı: çoğu çalışan için kabul edilebilir · 1–2: iyileştirme önerilir · 2–3: iyileştirme gerekli · 3 üstü: işi yeniden tasarla', 'LI 1 or less: acceptable for most workers · 1–2: improvement recommended · 2–3: improvement needed · over 3: redesign the task')}</b></p><div class='dip'>{D('NIOSH 94-110 (Waters ve ark., 1994). Örnek ve hesaplayıcı: ysfdurak.com/tr/rehber/niosh-kaldirma-denklemi', 'NIOSH 94-110 (Waters et al., 1994). Worked example and calculator: ysfdurak.com/en/guides/niosh-lifting-equation')}</div>"
 def fk_html(D):
     V = D(FK_TR, FK_EN); n = lambda x: D(str(x).replace('.', ','), str(x))
     p = lambda ad, l: f'<div><h2>{ad}</h2>' + sk([], [[n(v), m] for v, m in l], '') + '</div>'
-    s = '<table><tr>' + ''.join(f'<th>{x}</th>' for x in D(('No', 'Bölüm / faaliyet', 'Tehlike ve olası sonuç', 'O', 'F', 'Ş', 'Risk', 'Önlem', 'Sorumlu / termin', 'Kalan risk'), ('No.', 'Area / activity', 'Hazard and possible outcome', 'P', 'F', 'S', 'Risk', 'Control', 'Owner / due', 'Residual risk'))) + '</tr>' + ''.join(f'<tr class="kb"><td>{i}</td><td style="width:32mm"></td><td style="width:62mm"></td><td style="width:11mm"></td><td style="width:11mm"></td><td style="width:11mm"></td><td style="width:15mm"></td><td style="width:60mm"></td><td style="width:30mm"></td><td></td></tr>' for i in range(1, 9)) + '</table>'
-    return f"<h1>{D('Fine-Kinney risk değerlendirme tablosu', 'Fine-Kinney risk assessment table')}</h1><div class='ust'>{''.join(f'<div>{x}</div>' for x in D(('İşyeri / bölüm', 'Değerlendirme ekibi', 'Tarih'), ('Site / department', 'Assessment team', 'Date')))}</div>{s}<div style='display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:3mm'>{p(D('Olasılık (O)', 'Probability (P)'), V['OLAS'])}{p(D('Frekans (F)', 'Frequency (F)'), V['FREK'])}{p(D('Şiddet (Ş)', 'Severity (S)'), V['SIDD'])}<div><h2>{D('Risk = O × F × Ş', 'Risk = P × F × S')}</h2>{sk([], [[a, b, c] for a, b, c in V['SINIF']], '')}</div></div><div class='dip'>{D('Fine (1971), Kinney ve Wiruth (1976). Örnek ve hesaplayıcı: ysfdurak.com/tr/rehber/fine-kinney-risk-analizi', 'Fine (1971), Kinney and Wiruth (1976). Worked examples: ysfdurak.com/en/guides/fine-kinney-risk-assessment')}</div>"
+    s = '<table class="ana"><tr>' + ''.join(f'<th>{x}</th>' for x in D(('No', 'Bölüm / faaliyet', 'Tehlike ve olası sonuç', 'O', 'F', 'Ş', 'Risk', 'Önlem', 'Sorumlu / termin', 'Kalan risk'), ('No.', 'Area / activity', 'Hazard and possible outcome', 'P', 'F', 'S', 'Risk', 'Control', 'Owner / due', 'Residual risk'))) + '</tr>' + ''.join(f'<tr class="kb"><td>{i}</td><td style="width:32mm"></td><td style="width:62mm"></td><td style="width:11mm"></td><td style="width:11mm"></td><td style="width:11mm"></td><td style="width:15mm"></td><td style="width:60mm"></td><td style="width:30mm"></td><td></td></tr>' for i in range(1, 9)) + '</table>'
+    ust_fk = "<table class='bas'>" + ''.join(f'<tr><th>{a}</th><td></td><th>{b}</th><td></td></tr>' for a, b in D([('İşyeri', 'Değerlendirmeyi yapanlar'), ('Bölüm / faaliyet', 'Tarih'), ('Lokasyon', 'İmza')], [('Site', 'Assessment team'), ('Department / activity', 'Date'), ('Location', 'Signature')])) + '</table>'
+    return f"<h1>{D('FINE-KINNEY RİSK DEĞERLENDİRME FORMU', 'FINE-KINNEY RISK ASSESSMENT FORM')}</h1>{ust_fk}{s}<div style='display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:3mm'>{p(D('Olasılık (O)', 'Probability (P)'), V['OLAS'])}{p(D('Frekans (F)', 'Frequency (F)'), V['FREK'])}{p(D('Şiddet (Ş)', 'Severity (S)'), V['SIDD'])}<div><h2>{D('Risk = O × F × Ş', 'Risk = P × F × S')}</h2>{sk([], [[a, b, c] for a, b, c in V['SINIF']], '')}</div></div><div class='dip'>{D('Fine (1971), Kinney ve Wiruth (1976). Örnek ve hesaplayıcı: ysfdurak.com/tr/rehber/fine-kinney-risk-analizi', 'Fine (1971), Kinney and Wiruth (1976). Worked examples: ysfdurak.com/en/guides/fine-kinney-risk-assessment')}</div>"
 def pdfler():
     tr, en = (lambda t, e: t), (lambda t, e: e)
     with sync_playwright() as pw:
         b = pw.chromium.launch(); s = b.new_page()
-        for ad, h, dil, yatay in (('niosh-formu', niosh_html(tr), 'tr', 0), ('niosh-worksheet', niosh_html(en), 'en', 0), ('fine-kinney-tablosu', fk_html(tr), 'tr', 1), ('fine-kinney-worksheet', fk_html(en), 'en', 1)):
+        for ad, h, dil, yatay in (('fine-kinney-tablosu', fk_html(tr), 'tr', 1), ('fine-kinney-worksheet', fk_html(en), 'en', 1)):
             baslik = h.split('<h1>')[1].split('</h1>')[0]
             s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik} | Yusuf Durak</title><style>{CSS.replace('size:A4', 'size:A4 landscape') if yatay else CSS}</style></head><body>{h}</body></html>")
             s.pdf(path=str(CIKTI / f'{ad}.pdf'), prefer_css_page_size=True, print_background=True, tagged=True)
@@ -185,6 +142,6 @@ def pdfler():
 
 if __name__ == '__main__':
     CIKTI.mkdir(parents=True, exist_ok=True)
-    for d in ('tr', 'en'): niosh_xlsx(d); fk_xlsx(d)
+    for d in ('tr', 'en'): fk_xlsx(d)
     pdfler()
     for f in sorted(CIKTI.iterdir()): print(f.name, f.stat().st_size)

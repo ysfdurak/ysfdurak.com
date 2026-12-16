@@ -25,7 +25,7 @@ tool:
 <div class="ka" data-hesap="wbgt"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> WBGT’yi ve referansla farkı hesaplayan Excel dosyası ve sahada doldurulacak ölçüm sayfası. <a class="btn kucuk" href="/dosya/wbgt-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık WBGT formu ve aynı formun hesaplayan Excel’i; gün içi 10 ölçüm için satır da var. <a class="btn kucuk" href="/dosya/wbgt-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-formu.pdf" download>PDF</a></p>
 
 ## WBGT nasıl hesaplanır?
 

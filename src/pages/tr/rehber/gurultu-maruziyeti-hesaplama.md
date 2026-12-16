@@ -24,7 +24,7 @@ tool:
 
 Lᵢ her ortamda ölçülen eşdeğer ses düzeyi (LAeq, dB(A)), Tᵢ o ortamda geçen süredir (saat).
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> LEX,8h’yi, her ortamın payını ve eylem düzeyini hesaplayan Excel dosyası ve yazdırılabilir ölçüm sayfası. <a class="btn kucuk" href="/dosya/gurultu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/gurultu-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık gürültü formu ve LEX,8h’yi, her ortamın payını ve eylem düzeyini hesaplayan Excel’i. <a class="btn kucuk" href="/dosya/gurultu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/gurultu-formu.pdf" download>PDF</a></p>
 
 ## Desibel neden toplanmaz?
 

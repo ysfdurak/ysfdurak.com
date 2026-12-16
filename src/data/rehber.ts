@@ -19,7 +19,7 @@ export const REHBER_KUMELERI: RehberKume[] = [
   },
   {
     id: 'ergonomi', no: '02', renk: 'blue',
-    baslik: 'Ergonomik Risk Analizi (REBA, RULA, NIOSH, OWAS, ROSA)',
+    baslik: 'Ergonomik Risk Analizi (REBA, RULA, KIM, NIOSH, OWAS, ROSA)',
     aciklama: 'Saha ve ofis istasyonlarında duruş ve ağırlık kaldırma risklerini uluslararası standartlarla adım adım puanlama.',
     arac: { ad: 'Duruş', url: 'https://durus.ysfdurak.com/' },
   },
@@ -72,6 +72,8 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'reba-nasil-hesaplanir': { kume: 'ergonomi', etiket: 'REBA Puanlama' },
   'rula-nedir-reba-farki': { kume: 'ergonomi', etiket: 'RULA & REBA Farkı' },
   'niosh-kaldirma-denklemi': { kume: 'ergonomi', etiket: 'RWL & Kaldırma İndeksi' },
+  'kim-yontemi-kaldirma-tasima': { kume: 'ergonomi', etiket: 'KIM Kaldırma & Taşıma' },
+  'kim-itme-cekme': { kume: 'ergonomi', etiket: 'KIM İtme & Çekme' },
   'owas-nedir': { kume: 'ergonomi', etiket: 'OWAS Duruş Kodları' },
   'ofis-ergonomisi-rosa': { kume: 'ergonomi', etiket: 'ROSA Ofis Ergonomisi' },
   'fine-kinney-risk-analizi': { kume: 'isg', etiket: 'R = O × F × Ş' },
