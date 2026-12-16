@@ -17,7 +17,8 @@ const guides = guidesEn();
     <header class="sayfa-bas">
       <p class="kicker">Engineering guides</p>
       <h1>Guides</h1>
-      <p class="lead">Practical methods from warehouse and operations work, explained step by step with numbers you can check. Each group links to a free tool that runs in your browser and does the calculation for you. More guides are available in Turkish.</p>
+      <p class="lead">Practical methods from warehouse and operations work, explained step by step with numbers you can check. Each group links to a free tool that runs in your browser and does the calculation for you. <a href="/tr/rehber/" hreflang="tr">More guides are available in Turkish.</a></p>
+      <p id="turkish-only" class="yalniz-tr">The page you came from has no English version yet. These are the guides available in English.</p>
     </header>
 
     {GUIDE_GROUPS_EN.map((g) => (
@@ -46,12 +47,14 @@ const guides = guidesEn();
 
 <!-- Kart ve küme görünümü Türkçe rehber listesiyle aynı (src/pages/tr/rehber/index.astro); birini değiştirirsen ötekini de değiştir. -->
 <style>
+  .yalniz-tr { display: none; margin: 1.2rem 0 0; padding: 0.7rem 1rem; border-left: 3px solid var(--accent); background: var(--bg-soft); scroll-margin-top: 400px; }
+  .yalniz-tr:target { display: block; }
   .rehber-suz { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
   .sekmeler-satir { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .rehber-suz .arama-kutu { min-width: min(320px, 100%); }
   .rehber-kume { margin-top: 2rem; padding: 1.8rem; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 6%, var(--bg-soft)), transparent 55%); scroll-margin-top: 90px; }
   .rehber-kume-bas { display: grid; grid-template-columns: auto 1fr auto; gap: 1.1rem; align-items: start; padding-bottom: 1.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
-  .kume-no { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; font-family: var(--mono); font-weight: 700; color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); border: 1px solid color-mix(in srgb, var(--k) 30%, transparent); }
+  .kume-no { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; font-family: var(--mono); font-weight: 700; color: var(--ky); background: color-mix(in srgb, var(--k) 12%, transparent); border: 1px solid color-mix(in srgb, var(--k) 30%, transparent); }
   .rehber-kume-metin h2 { margin: 0.1rem 0 0.35rem; font-size: 1.3rem; }
   .rehber-kume-metin p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 46rem; }
   .arac-hap { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.3rem 0.3rem 0.3rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--ink); font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }

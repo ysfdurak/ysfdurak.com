@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "MTBF ve MTTR nasıl hesaplanır? Arıza sıklığı, onarım süresi ve bakım aralığı"
 description: "MTBF ve MTTR formülleri, forklift filosu örneğiyle adım adım hesap, filo değerinde yapılan ortalama hatası, MTTR'yi parçalara ayırma ve bakım aralığını arıza davranışına göre seçme."
-updated: "2026-12-04"
+updated: "2026-12-16"
 image: "/img/rehber/mtbf-mttr/og.jpg"
 tool:
   name: "Nabız – TPM ve Bakım"
@@ -51,7 +51,7 @@ FL-03 hem en sık arızalanan hem de en uzun onarılan ekipman. İlk bakılacak 
 
 <figure class="rehber-gorsel">
   <a href="/img/rehber/mtbf-mttr/ariza-defteri-mtbf.webp" title="Büyük boyutta aç"><img src="/img/rehber/mtbf-mttr/ariza-defteri-mtbf.webp" width="1160" height="792" alt="Arıza Defteri ekipman tablosu: her forklift ve reach truck için arıza sayısı, duruş, MTTR, MTBF ve kullanılabilirlik" loading="lazy" decoding="async" /></a>
-  <figcaption>Arıza Defteri'nde ekipman bazında MTTR ve MTBF (deneme verisi, sentetik). Filo ortalaması tek başına yanıltır: tablo, ortalamayı aşağı çeken aracı satır satır gösterir.</figcaption>
+  <figcaption>Arıza Defteri'nde ekipman bazında MTTR ve MTBF (deneme verisi, sentetik). Filo ortalaması tek başına yanıltır: tablo, ortalamayı aşağı çeken aracı satır satır gösterir. Bu ekrandaki MTBF takvim süresiyle hesaplanmış (30 gün × 24 saat = 720 saat; tek arızada yaklaşık 715 saat). Aşağıda anlatıldığı gibi bu taban değeri olduğundan iyi gösterir; yukarıdaki tabloda planlı süre kullanıldı, iki değer karşılaştırılmaz.</figcaption>
 </figure>
 
 ### Filo değeri: ortalama alınmaz
@@ -70,17 +70,16 @@ Hangisini seçerseniz seçin, ekipmanlar ve aylar arasında aynı tabanı kullan
 
 ## MTTR'yi parçalarına ayırmak
 
-MTTR tek bir sayı olarak "teknisyen yavaş" gibi okunmaya açıktır. Oysa onarım süresinin büyük kısmı çoğu zaman anahtar elde çalışmak değil, beklemektir. Örneğin parça gerektiren arızalarda ortalama 95 dakikalık bir onarım şöyle dağılabilir:
+MTTR tek bir sayı olarak "teknisyen yavaş" gibi okunmaya açıktır. Oysa onarım süresinin büyük kısmı çoğu zaman anahtar elde çalışmak değil, beklemektir. Örneğin parça gerektiren arızalarda ortalama 95 dakikalık bir onarım şöyle dağılabilir. Yalnız 15 dakikası gerçek onarım; en büyük parça yedek parça beklemesi. Her parça farklı bir iyileştirmeye götürür:
 
-Her parça farklı bir iyileştirmeye götürür:
-
-| Parça | Nasıl kısalır |
-| --- | --- |
-| Haber verme | Operatörün arızayı telefondan, ekipmanın QR koduyla anında bildirmesi |
-| Teknisyenin gelmesi | Vardiyada nöbetçi teknisyen, arızanın önceliğe göre sıralanması |
-| Teşhis | Arıza tarifinin net olması (neden kodu, fotoğraf), geçmiş onarım notları |
-| Parça bekleme | Sık arızalanan parçalar için kritik yedek parça stoğu |
-| Onarım ve test | Standart onarım talimatı, doğru takım |
+| Parça | Süre | Nasıl kısalır |
+| --- | --- | --- |
+| Haber verme | 10 dk | Operatörün arızayı telefondan, ekipmanın QR koduyla anında bildirmesi |
+| Teknisyenin gelmesi | 15 dk | Vardiyada nöbetçi teknisyen, arızanın önceliğe göre sıralanması |
+| Teşhis | 20 dk | Arıza tarifinin net olması (neden kodu, fotoğraf), geçmiş onarım notları |
+| Parça bekleme | 30 dk | Sık arızalanan parçalar için kritik yedek parça stoğu |
+| Onarım ve test | 15 + 5 dk | Standart onarım talimatı, doğru takım |
+| **Toplam** | **95 dk** | |
 
 Bunu ölçmek için arıza kaydında yalnız başlangıç ve bitiş değil, **teknisyenin geldiği** ve **parçanın geldiği** saatler de tutulmalıdır.
 

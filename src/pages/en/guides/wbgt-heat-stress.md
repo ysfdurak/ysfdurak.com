@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "WBGT calculator: heat stress limits by workload, formulas and a worked example"
 description: "Free WBGT calculator with ISO 7243 reference values by workload and acclimatisation, indoor and outdoor formulas, a loading-dock example and the controls that help."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 topic: "WBGT heat stress"
 group: "ergonomics"
@@ -94,7 +94,7 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 ## Types of control
 
 1. **Environment:** ventilation, fans (air speed), shielding radiant sources, shade, spot cooling.
-2. **Workload:** mechanical aids, a slower pace. Moving the job down one workload class raises the reference value by roughly 1 to 2.5 °C.
+2. **Workload:** mechanical aids, a slower pace. Moving the job down one workload class raises the reference value by roughly 1 to 3 °C (see the table above).
 3. **Organisation:** work–rest cycles, a cool rest area, moving heavy jobs to cooler hours.
 4. **The person:** water and electrolytes, light and breathable clothing, and a gradual acclimatisation plan of one to two weeks for new starters and people returning from leave.
 

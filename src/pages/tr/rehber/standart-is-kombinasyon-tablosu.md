@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
 title: "Standart iş kombinasyon tablosu nedir? İnsan ve makine işini birlikte planlamak"
-description: "Standart iş kombinasyon tablosu: el işi, yürüme, makine işi ve beklemenin zaman çizelgesinde gösterilmesi. Streç sarma örneğiyle 95 saniyelik çevrimin 60 saniyeye inmesi."
-updated: "2026-11-16"
+description: "Standart iş kombinasyon tablosu: el işi, yürüme, makine işi ve beklemenin zaman çizelgesinde gösterilmesi. Streç sarma örneğiyle 107 saniyelik çevrimin 82 saniyeye inmesi."
+updated: "2026-12-16"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -35,7 +35,7 @@ Kurallar:
 
 ## Örnek: streç sarma istasyonu
 
-Operatör paleti streç makinesine getiriyor, makineyi başlatıyor ve makine sararken başında bekliyor. Sarma bitince etiketi yazdırıp yapıştırıyor, sonra bir sonraki paleti hazırlıyor.
+Operatör paleti streç makinesine getiriyor, makineyi başlatıyor ve makine sararken başında bekliyor. Sarma bitince etiketi yazdırıp yapıştırıyor, sarılı paleti makineden çıkarıyor, sonra bir sonraki paleti hazırlıyor.
 
 **Mevcut durum**
 
@@ -46,27 +46,31 @@ Operatör paleti streç makinesine getiriyor, makineyi başlatıyor ve makine sa
 | Streç sarma | Makine | 15 | 60 |
 | Makineyi izleme | Bekleme | 15 | 60 |
 | Etiket yazdırma ve yapıştırma | El işi | 60 | 80 |
-| Sonraki paleti hazırlama | El işi | 80 | 95 |
+| Sarılı paleti çıkarma | Yürüme | 80 | 92 |
+| Sonraki paleti hazırlama | El işi | 92 | 107 |
 
-> Çevrim süresi = **95 sn**. Operatör 45 saniye makineyi izleyerek bekliyor.
+> Çevrim süresi = **107 sn**. Operatör 45 saniye makineyi izleyerek bekliyor.
 
-**Yeni düzen:** etiketleme ve sonraki paleti hazırlama, makine sararken yapılıyor.
+**Yeni düzen:** etiketi yazdırma ve sonraki paleti hazırlama, makine sararken ve makinenin alanı dışında yapılıyor. Etiket, sarma bitip makine durunca yapıştırılıyor.
 
 | Adım | Tür | Başlangıç | Bitiş |
 | --- | --- | --- | --- |
 | Paleti makineye sürme | Yürüme | 0 | 12 |
 | Makineyi başlatma | El işi | 12 | 15 |
 | Streç sarma | Makine | 15 | 60 |
-| Etiket yazdırma ve yapıştırma | El işi | 15 | 35 |
-| Sonraki paleti hazırlama | El işi | 35 | 50 |
+| Etiketi yazdırma | El işi | 15 | 25 |
+| Sonraki paleti hazırlama | El işi | 25 | 40 |
+| Makineyi bekleme | Bekleme | 40 | 60 |
+| Etiketi yapıştırma | El işi | 60 | 70 |
+| Sarılı paleti çıkarma | Yürüme | 70 | 82 |
 
-> Operatörün işi 50 sn, makine 60 sn'de bitiyor. Çevrim süresi = **60 sn**.
+> Operatörün işi 62 sn, beklemesi 20 sn. Çevrim süresi = **82 sn**.
 
-Aynı kişi ve aynı makineyle çevrim **95 saniyeden 60 saniyeye** iniyor: saatte yaklaşık 38 yerine **60 palet**. Artık çevrimi makine belirliyor. Operatörün 10 saniyelik boşluğu, makine sararken yapılabilecek başka bir iş için kullanılabilir.
+Aynı kişi ve aynı makineyle çevrim **107 saniyeden 82 saniyeye** iniyor: saatte yaklaşık 34 yerine **44 palet**. Bekleme 45 saniyeden 20 saniyeye düşüyor; kalan 20 saniye, makine sararken yapılabilecek başka bir iş için kullanılabilir.
 
 <figure class="rehber-gorsel">
   <a href="/img/rehber/standart-is/vze-kombinasyon.webp" title="Büyük boyutta aç"><img src="/img/rehber/standart-is/vze-kombinasyon.webp" width="1400" height="356" alt="Video İş Etüdü standart iş kombinasyon tablosu: adımların zaman çizelgesi ve 6 saniyelik takt çizgisi" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün standart iş kombinasyon tablosu (demo etüdü, sentetik veri): el işi, yürüme ve makine süresi aynı zaman ekseninde; kırmızı çizgi takt.</figcaption>
+  <figcaption>Video İş Etüdü'nün standart iş kombinasyon tablosu (demo etüdü, sentetik veri): bu demoda beş adımın hepsi el işi olduğu için çubuklar düz ve arka arkaya. Makine, yürüme ve bekleme seçilince alttaki açıklamadaki çizgi türleriyle çizilir; kırmızı çizgi takt.</figcaption>
 </figure>
 
 ## Ne zaman kullanılır?

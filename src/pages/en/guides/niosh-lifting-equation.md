@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "NIOSH lifting equation: free RWL and lifting index calculator, worksheet and example"
 description: "Free NIOSH lifting equation calculator and worksheet (Excel, PDF): RWL, lifting index, the six multipliers, the full frequency table and a warehouse example."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 topic: "NIOSH RWL & LI"
 group: "ergonomics"
@@ -57,11 +57,19 @@ Each multiplier is between 0 and 1. It equals 1 when the condition is ideal and 
 
 </div>
 
-Limits: if H is over 63 cm (25 in), V over 175 cm (70 in) or A over 135°, the multiplier becomes 0. That means the task is outside the range the equation covers and should be redesigned.
+Limits: if H is over 63 cm (25 in), V over 175 cm (70 in), D over 175 cm (70 in) or A over 135°, the multiplier becomes 0. That means the task is outside the range the equation covers and should be redesigned.
 
 ### Frequency multiplier (FM) table
 
 Read FM from the lifts per minute, the total duration and the hand height (V, cm). Above 15 lifts a minute FM is 0.
+
+The duration class depends not only on the lifting time but also on the **recovery time** that follows it. Recovery means light work or rest after the lifting:
+
+- **Up to 1 hour:** at least 1.2 times the lifting time (54 minutes after 45 minutes of lifting).
+- **1–2 hours:** at least 0.3 times the lifting time (36 minutes after 2 hours).
+- **2–8 hours:** no extra condition beyond normal breaks.
+
+If recovery is shorter, add the lifting periods together and use the longer class. Do not use the 1-hour class for someone who lifts all day with short breaks: at 4 lifts a minute FM is 0.45, not 0.84.
 
 <div class="table-wrap" role="region" aria-label="NIOSH frequency multiplier" tabindex="0">
 
@@ -132,7 +140,7 @@ NIOSH itself only states that the risk rises above LI 1. The bands above are a c
 
 ## Which multiplier to fix first
 
-The smallest multiplier is the condition that raises the risk most. In the example the lowest values are **HM (0.63)**, **FM (0.72)** and **VM (0.82)**. Putting the pallet on a lift table improves three of them at once:
+The smallest multiplier is the condition that raises the risk most. In the example the lowest values are **HM (0.63)**, **FM (0.72)** and **VM (0.82)**. Putting the pallet on a lift table improves four multipliers at once. FM stays at 0.72, because frequency and duration do not change:
 
 - The carton comes up to about knuckle height (72 cm) → VM 0.99
 - The worker can get closer (H = 30 cm) → HM 0.83

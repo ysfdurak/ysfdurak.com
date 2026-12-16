@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Toplantı tutanağı nasıl yazılır? Örnek şablon ve aksiyon takibi"
 description: "Toplantı tutanağında hangi bilgiler olmalı, karar ve aksiyon nasıl yazılır, örnek depo toplantısı tutanağı, yazdırılabilir boş şablon ve aksiyonları bir sonraki toplantıya kadar takip etme yöntemi."
-updated: "2026-12-06"
+updated: "2026-12-16"
 tool:
   name: "Pusula – İş ve ekip takibi"
   cta: "Tutanaktaki her aksiyon sorumlusu, termini ve durumu olan bir iş olur; geciken işler ekip panosunda kendiliğinden görünür."
@@ -51,7 +51,7 @@ Bir aksiyon, toplantıya katılmamış biri okuduğunda bile **ne yapılacağı,
 
 | Zayıf | Neden zayıf? | Güçlü |
 | --- | --- | --- |
-| Sayım farkları takip edilecek | Fiil yok, sahip yok, tarih yok | C koridorunda farklı çıkan 12 lokasyonu yeniden say ve sonucu raporla · Can Öz · 12 Aralık |
+| Sayım farkları takip edilecek | Fiil yok, sahip yok, tarih yok | C koridorunda farklı çıkan 12 lokasyonu yeniden say ve sonucu raporla · Can Öz · 11 Aralık |
 | Rampa kapısı – bakım | Ne yapılacağı belli değil | Rampa 3 kapısının tamiri için servis tarihini kesinleştir · Mert Aras · 9 Aralık |
 | Geç yüklemeler incelenecek · Selin ve Murat | İki sahip, kimse sahip değil | B vardiyası geç yükleme nedenlerini sipariş bazında listele · Selin Aydın · 10 Aralık |
 | Müşteri hizmetleri bilgilendirilecek · en kısa sürede | "En kısa sürede" bir tarih değil | 16:00 sonrası sipariş kuralını müşteri hizmetlerine yazılı bildir · Deniz Yılmaz · 8 Aralık |

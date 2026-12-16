@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "REBA assessment: free calculator, worksheet and step-by-step example"
 description: "REBA (Rapid Entire Body Assessment) calculator, free Excel and PDF worksheet, full Tables A, B and C, risk levels and a before-and-after warehouse example."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 topic: "REBA scoring"
 group: "ergonomics"
@@ -171,7 +171,7 @@ Here the movement is repeated more than four times a minute → **+1**.
 | --- | --- | --- |
 | 1 | Negligible | None needed |
 | 2–3 | Low | Change may be needed |
-| 4–7 | Medium | Investigate, change soon |
+| 4–7 | Medium | Investigate; change needed |
 | 8–10 | High | Investigate and change soon |
 | 11–15 | Very high | Change now |
 

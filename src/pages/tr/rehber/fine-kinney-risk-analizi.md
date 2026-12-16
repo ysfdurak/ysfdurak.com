@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Fine-Kinney risk analizi: hesaplayıcı, puan tabloları ve Excel örneği"
 description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, olasılık, frekans ve şiddet tabloları, ücretsiz Excel ve PDF form, depodan iki örnek ve 5×5 matris farkı."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
@@ -70,9 +70,9 @@ Olasılık zararın ne kadar muhtemel olduğunu, frekans çalışanın tehlikeye
 | Risk puanı | Sınıf | Ne yapılmalı? |
 | --- | --- | --- |
 | 20'den az | Önemsiz | Önlem öncelikli değil; mevcut kontroller sürdürülür |
-| 20 – 70 | Olası | Gözetim altında tutulmalı, önlemler planlanmalı |
-| 70 – 200 | Önemli | Planlı önlem alınmalı |
-| 200 – 400 | Yüksek | Kısa sürede önlem alınmalı |
+| 20 ve üzeri, 70'ten az | Olası | Gözetim altında tutulmalı, önlemler planlanmalı |
+| 70 ve üzeri, 200'den az | Önemli | Planlı önlem alınmalı |
+| 200 ve üzeri, 400'den az | Yüksek | Kısa sürede önlem alınmalı |
 | 400 ve üzeri | Tolerans gösterilemez | Hemen önlem alınmalı, gerekirse iş durdurulmalı |
 
 ## Örnek 1: forklift ile yaya çarpışması
@@ -101,7 +101,7 @@ Risk hâlâ "önemli" sınıfında, çünkü şiddet değişmedi. Bir sonraki ad
 
 > Risk = 6 × 10 × 7 = **420 → Tolerans gösterilemez**
 
-**Önlem:** palet yükseltici (REBA 10 → 5, NIOSH LI 1,84 → 0,93) ve saatlik iş rotasyonu. Olasılık **1**'e, frekans **6**'ya iner:
+**Önlem:** palet yükseltici (REBA 10 → 5, NIOSH LI 1,84 → 0,92) ve saatlik iş rotasyonu. Olasılık **1**'e, frekans **6**'ya iner:
 
 > Risk = 1 × 6 × 7 = **42 → Olası**
 
@@ -109,7 +109,7 @@ Bu örnek, ergonomik analizin (REBA, NIOSH) risk değerlendirmesine nasıl girdi
 
 <figure class="rehber-gorsel">
   <a href="/img/rehber/fmea/kalkan-risk-kaydi.webp" title="Büyük boyutta aç"><img src="/img/rehber/fmea/kalkan-risk-kaydi.webp" width="1200" height="645" alt="Kalkan risk kaydı: her tehlike için bölge, olasılık, frekans, şiddet ve Fine-Kinney puanı ile risk sınıfı" loading="lazy" decoding="async" /></a>
-  <figcaption>Kalkan'da Fine-Kinney risk kaydı (deneme alanı, sentetik veri). Puan sınıfları: 20 altı önemsiz, 20–70 olası, 70–200 önemli, 200–400 yüksek, 400 ve üzeri tolerans gösterilemez.</figcaption>
+  <figcaption>Kalkan'da Fine-Kinney risk kaydı (deneme alanı, sentetik veri). Sınır puanı üst sınıfa girer. Ekrandaki “Esaslı”, bu rehberde “Yüksek” (200 ve üzeri, 400'den az) denen sınıftır.</figcaption>
 </figure>
 
 ## 5×5 matris ile farkı
