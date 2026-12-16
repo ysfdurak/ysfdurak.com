@@ -1377,6 +1377,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)
+**Nerede:** Kesit SQL · `index.html` (16 Aralık 2026)
+**Ne oldu:** Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı.
+**Kök neden:** csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce tarayıcıda açılmadı.
+**Nasıl yakalandı:** Aynı değişikliğin `kaynak` PR'ında recovery işi "CSP özeti eski" diye durdu.
+**Düzeltme:** Özet yeniden yazıldı, uygulama Chrome'da açılıp denendi ve yayınlandı.
+**Kural:** Satır içi betiği olan sayfada tek harf değişse bile özet yeniden yazılır. Denetim, canlıya çıkan dalda çalışmalı. İki dallı depoda önce `kaynak` PR'ı yeşil olur, sonra `main` birleştirilir.
+**Koruma:** csp-ozet.mjs adımı Kesit SQL, Power BI ve Python'un `main` CI'ına da eklendi; özet eskiyse PR durur.
+**Anahtar:** CSP özeti, kaynak ve main dalı, yeşil CI ama bozuk site
+
 ### Cloudflare'e taşınan PWA çevrimdışı açılmazdı: index.html yönlendirmesi önbelleğe giriyordu
 **Nerede:** Kıvılcım ve beş Kesit uygulamasının `sw.js` dosyaları · GitHub Pages'ten Cloudflare'e geçiş (15 Aralık 2026)
 **Ne oldu:** Cloudflare `/index.html` isteğini 307 ile klasör adresine yönlendirir; GitHub Pages yönlendirmez. Service worker'lar kabuğu `index.html` adıyla önbelleğe alıyordu. Kıvılcım'ın kurulumu yönlendirilmiş yanıtı reddediyor, Kesit'te ise çevrimdışı gezinme yönlendirilmiş yanıtla açılamıyordu.

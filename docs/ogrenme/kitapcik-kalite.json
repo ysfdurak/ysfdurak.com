@@ -13145,6 +13145,71 @@
     {
       "id": "kq-hata-defteri-138",
       "tur": "yaz",
+      "soru": "Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı. Kök neden: csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce tarayıcıda açılmadı. Düzeltme: Özet yeniden yazıldı, uygulama Chrome'da açılıp denendi ve yayınlandı. Kural: Satır içi betiği olan sayfada tek harf değişse bile özet yeniden yazılır. Denetim, canlıya çıkan dalda çalışmalı. İki dallı depoda önce `kaynak` PR'ı yeşil olur, sonra `main` birleştirilir. Koruma: csp-ozet.mjs adımı Kesit SQL, Power BI ve Python'un `main` CI'ına da eklendi; özet eskiyse PR durur.",
+      "ozet": {
+        "konu": "Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)",
+        "arka": "**Nerede:** Kesit SQL · `index.html` (16 Aralık 2026)\n\n**Ne oldu:** Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı.\n\n**Kök neden:** csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce tarayıcıda açılmadı.\n\n**Nasıl yakalandı:** Aynı değişikliğin `kaynak` PR'ında recovery işi \"CSP özeti eski\" diye durdu.\n\n**Düzeltme:** Özet yeniden yazıldı, uygulama Chrome'da açılıp denendi ve yayınlandı.\n\n**Kural:** Satır içi betiği olan sayfada tek harf değişse bile özet yeniden yazılır. Denetim, canlıya çıkan dalda çalışmalı. İki dallı depoda önce `kaynak` PR'ı yeşil olur, sonra `main` birleştirilir.\n\n**Koruma:** csp-ozet.mjs adımı Kesit SQL, Power BI ve Python'un `main` CI'ına da eklendi; özet eskiyse PR durur.",
+        "nerede": "Kesit SQL · `index.html` (16 Aralık 2026)",
+        "ne": "Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı. Kök neden: csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce tarayıcıda açılmadı. Kural: Satır içi betiği olan sayfada tek harf değişse bile özet yeniden yazılır. Denetim, canlıya çıkan dalda çalışmalı. İki dallı depoda önce `kaynak` PR'ı yeşil olur, sonra `main` birleştirilir.",
+        "olay": "Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı.",
+        "kok": "csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce tarayıcıda açılmadı.",
+        "yakalama": "Aynı değişikliğin `kaynak` PR'ında recovery işi \"CSP özeti eski\" diye durdu.",
+        "duzeltme": "Özet yeniden yazıldı, uygulama Chrome'da açılıp denendi ve yayınlandı.",
+        "kural": "Satır içi betiği olan sayfada tek harf değişse bile özet yeniden yazılır. Denetim, canlıya çıkan dalda çalışmalı. İki dallı depoda önce `kaynak` PR'ı yeşil olur, sonra `main` birleştirilir.",
+        "koruma": "csp-ozet.mjs adımı Kesit SQL, Power BI ve Python'un `main` CI'ına da eklendi; özet eskiyse PR durur.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "CSP özeti",
+        "kaynak ve main dalı",
+        "yeşil CI ama bozuk site"
+      ],
+      "ipuclari": [
+        "Kesit SQL · `index.html` (16 Aralık 2026)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Vaka notuna giden bağlantı, satır içi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-138k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce… Ne yaparsın?",
+      "cevap": "Satır içi betiği olan sayfada tek harf değişse bile özet yeniden yazılır. Denetim, canlıya çıkan dalda çalışmalı. İki dallı depoda önce `kaynak` PR'ı yeşil olur, sonra `main` birleştirilir. Koruma: csp-ozet.mjs adımı Kesit SQL, Power BI ve Python'un `main` CI'ına da eklendi; özet eskiyse PR durur.",
+      "unite": "hata-defteri",
+      "bolum": "Sunucu, yük ve yayın",
+      "anahtar": [
+        "CSP özeti",
+        "kaynak ve main dalı",
+        "yeşil CI ama bozuk site"
+      ],
+      "ipuclari": [
+        "Kesit SQL · `index.html` (16 Aralık 2026)",
+        "Hata defteri › Sunucu, yük ve yayın",
+        "Vaka notuna giden bağlantı, satır içi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-139",
+      "tur": "yaz",
       "soru": "Cloudflare'e taşınan PWA çevrimdışı açılmazdı: index.html yönlendirmesi önbelleğe giriyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Cloudflare `/index.html` isteğini 307 ile klasör adresine yönlendirir; GitHub Pages yönlendirmez. Service worker'lar kabuğu `index.html` adıyla önbelleğe alıyordu. Kıvılcım'ın kurulumu yönlendirilmiş yanıtı reddediyor, Kesit'te ise çevrimdışı gezinme yönlendirilmiş yanıtla açılamıyordu. Kök neden: Aynı dosyanın iki adresi (`./` ve `index.html`) eşdeğer sanıldı. Bu, barındırmaya bağlı bir davranıştır. Düzeltme: Kabuk yalnız `./` adıyla önbelleğe alınıyor. Kıvılcım'ın `sw-surum.mjs` betiği `./` için `index.html` içeriğini özetliyor. Kural: Service worker sayfa kabuğunu `./` adıyla tutar. Barındırma değişince yollar yeni ortamın yerel sürümünde, çevrimdışı açılış gerçek tarayıcıda denenir. Koruma: `kivilcim-zihin-oyunlari/tools/sw-surum.mjs --check` (CI) kabuğun özetini denetler. Kesit'te otomatik değil: depolarda tarayıcılı çevrimdışı test yok; altı uygulama bu taşımada elle çalıştırılan testle denendi.",
       "ozet": {
@@ -13191,7 +13256,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-138k",
+      "id": "kq-hata-defteri-139k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı dosyanın iki adresi (`./` ve `index.html`) eşdeğer sanıldı. Bu, barındırmaya bağlı bir davranıştır. Ne yaparsın?",
       "cevap": "Service worker sayfa kabuğunu `./` adıyla tutar. Barındırma değişince yollar yeni ortamın yerel sürümünde, çevrimdışı açılış gerçek tarayıcıda denenir. Koruma: `kivilcim-zihin-oyunlari/tools/sw-surum.mjs --check` (CI) kabuğun özetini denetler. Kesit'te otomatik değil: depolarda tarayıcılı çevrimdışı test yok; altı uygulama bu taşımada elle çalıştırılan testle denendi.",
@@ -13222,7 +13287,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-139",
+      "id": "kq-hata-defteri-140",
       "tur": "yaz",
       "soru": "Toplu adres değişimi Pusula'nın demo bağlantısını da Kesit adresine çevirdi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Eski kök adresi değiştiren kural, aynı kökte duran `pusula-is-takip` bağlantısını da var olmayan `kesit.ysfdurak.com/pusula-is-takip/` adresine çevirdi. Kök neden: Kural kök adresi eşledi, ama o kökün altında başka projelerin de durduğu hesaba katılmadı. Düzeltme: İki bağlantı geri alındı. Değişen bütün depolarda yeni alan adının altındaki ilk yol adları sayılıp yalnız beklenenlerin kaldığı görüldü. Kural: Toplu adres değişiminden sonra yeni adreslerin ayrı ayrı listesi çıkarılır ve her biri beklenen hedeflerle karşılaştırılır. Koruma: `dis-baglanti` işi (her site PR'ı) açılmayan adreste kırmızı döner.",
@@ -13266,7 +13331,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-139k",
+      "id": "kq-hata-defteri-140k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kural kök adresi eşledi, ama o kökün altında başka projelerin de durduğu hesaba katılmadı. Ne yaparsın?",
       "cevap": "Toplu adres değişiminden sonra yeni adreslerin ayrı ayrı listesi çıkarılır ve her biri beklenen hedeflerle karşılaştırılır. Koruma: `dis-baglanti` işi (her site PR'ı) açılmayan adreste kırmızı döner.",
@@ -13293,7 +13358,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-140",
+      "id": "kq-hata-defteri-141",
       "tur": "yaz",
       "soru": "Gece ajanı Destek'e dört gece giremedi: yük bütün demo alanlarını doldurmuştu (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 14 Aralık'taki düzeltmeden (421 Host denetimi, destek-merkezi #31) sonra ajan yine 0 adım attı; bu kez \"Örnek verilerle dene\"ye basıyor ama \"Genel bakış\" gelmiyordu. k6 tertemizdi (p95 3 ms). Kök neden: Ajan yük tepeye çıkınca (5. dakika) başlıyor; 1000 ziyaretçi 200 demo alanının (`DEMO_MAX`) hepsini ilk dakikada açtığı için sunucu ona 503 \"Demo alanları şu an dolu\" diyordu. Önceki düzeltme yüksüz denenmişti, bu yüzden ikinci engel görünmedi. Düzeltme: Senaryoya isteğe bağlı `hazirla(adres)`: ajan yük başlamadan bir alan ayırır, `--bekle` kadar bekler, her persona aynı alana \"Kaldığın yerden devam et\" ile döner. `DEMO_MAX` gevşetilmedi. Kural: Yük altında koşan bir denetimin düzeltmesi, yükün ürettiği koşulda (kota dolu, sınır aşılmış) denenir; sınırlı kaynağa ihtiyacı olan denetim kaynağını yük başlamadan ayırır. Koruma: `destek-merkezi/tests/yuk/test_senaryo.py` → `test_demo_alanlari_dolunca_ayrilan_alanla_girer` (gerçek Chromium; alanlar 503'e kadar doldurulur, her rol iki kez girer), `ajan.yml` ile her PR'da; ortak taraf `sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py` (site kontrolü).",
@@ -13339,7 +13404,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-140k",
+      "id": "kq-hata-defteri-141k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Ajan yük tepeye çıkınca (5. dakika) başlıyor; 1000 ziyaretçi 200 demo alanının (`DEMO_MAX`) hepsini ilk dakikada açtığı için sunucu ona 503 \"Demo alanları şu an dolu\" diyordu. Önceki düzeltme yüksüz… Ne yaparsın?",
       "cevap": "Yük altında koşan bir denetimin düzeltmesi, yükün ürettiği koşulda (kota dolu, sınır aşılmış) denenir; sınırlı kaynağa ihtiyacı olan denetim kaynağını yük başlamadan ayırır. Koruma: `destek-merkezi/tests/yuk/test_senaryo.py` → `test_demo_alanlari_dolunca_ayrilan_alanla_girer` (gerçek Chromium; alanlar 503'e kadar doldurulur, her rol iki kez girer), `ajan.yml` ile her PR'da; ortak taraf `sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py` (site kontrolü).",
@@ -13368,7 +13433,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-141",
+      "id": "kq-hata-defteri-142",
       "tur": "yaz",
       "soru": "Zimmet demo alanını her açışta bütün şemayı yeniden derliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Dört gece üst üste yük testinin bir kipinde p95 9–14 ms yerine 399–609 ms çıktı, kip geceden geceye değişti ve ajan o kipte sayfayı 30 saniyede açamadı. Kök neden: 400'den çok etkin ziyaretçide bellekte açık tutulan 100 alan yetmiyor, neredeyse her istek SQLite dosyasını yeniden açıyor; her açılış da 20 `CREATE … IF NOT EXISTS` satırını yeniden derliyordu (işlemcinin %19'u). Tek çekirdeklik döngü sınırda çalıştığı için GitHub'ın yavaş makinesi geldiği gece taşıyordu: aynı iş iyi gecede 177 sn, kötü gecede 363 sn işlemci. Düzeltme: Dosyanın şema özeti `PRAGMA user_version`'da tutulur, güncelse şema ve göç atlanır (açılış 0,28 → 0,15 ms); açık alan sınırı 200 (bellek ~22 MB artar, sınırın altında). Kural: \"Makine farkı\" denen dalgalanma aynı hedefte üç gece sürerse profil karşılaştırılır: yavaş makine yalnız sınırda çalışan kodu gösterir. Sık açılan veritabanında şema denetimi sürüm numarasıyla atlanır, numara şemadan türetilir. Koruma: `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.",
@@ -13415,7 +13480,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-141k",
+      "id": "kq-hata-defteri-142k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: 400'den çok etkin ziyaretçide bellekte açık tutulan 100 alan yetmiyor, neredeyse her istek SQLite dosyasını yeniden açıyor; her açılış da 20 `CREATE … IF NOT EXISTS` satırını yeniden derliyordu… Ne yaparsın?",
       "cevap": "\"Makine farkı\" denen dalgalanma aynı hedefte üç gece sürerse profil karşılaştırılır: yavaş makine yalnız sınırda çalışan kodu gösterir. Sık açılan veritabanında şema denetimi sürüm numarasıyla atlanır, numara şemadan türetilir. Koruma: `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.",
@@ -13445,7 +13510,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-142",
+      "id": "kq-hata-defteri-143",
       "tur": "yaz",
       "soru": "Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Termin ve Pusula paketleri 6 günde 2'şer indirme gösteriyordu. Paket sayfasındaki günlük döküm ikisinin de 9 Aralık'ta olduğunu, o gün ghcr görünürlük denetiminin iki kez elle çalıştırıldığını gösterdi: indirmelerin tamamı bizdendi. Depo klonları da aynı sorunu taşıyor: her CI işi ve her Cloudflare Workers Builds derlemesi bir klon sayılıyor. Kök neden: Denetim \"imaj herkese açık mı\" sorusunu manifesti GET ile çekerek soruyordu; GitHub bunu indirme sayar. Sayaçların kimin ürettiği ayrılmadan okunuyordu. Düzeltme: Denetim etiket listesine (`/v2/<paket>/tags/list`) geçti; indirme sayılmaz, gizli pakette yine yetki hatası verir. `araclar/istatistik/arsiv.py` her gün sayaçları arşivler ve bizim ürettiğimizi (CI işleri, Workers Builds, denetim çalışmaları, `kendi-indirmeler.json` kayıtları) çıkarıp organik sayıyı yazar. Kural: Kendi paketimizi, Release dosyamızı ya da imajımızı otomatik indiren hiçbir iş yazılmaz; gerekiyorsa `kendi-indirmeler.json`'a kural eklenir. Elle indirme yapılırsa (deneme, kurum provası) aynı dosyaya bir satır yazılır. Koruma: `araclar/istatistik/test_arsiv.py` → `SayaciSisirenOtomasyonYok`: iş akışları, şablonlar, sunucu betikleri ve araçlarda manifest GET'i, `docker pull ghcr.io/ysfdurak/…`, `gh release download` ve Release indirme adresi arar; her PR'da (site-kontrolu).",
@@ -13489,7 +13554,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-142k",
+      "id": "kq-hata-defteri-143k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Denetim \"imaj herkese açık mı\" sorusunu manifesti GET ile çekerek soruyordu; GitHub bunu indirme sayar. Sayaçların kimin ürettiği ayrılmadan okunuyordu. Ne yaparsın?",
       "cevap": "Kendi paketimizi, Release dosyamızı ya da imajımızı otomatik indiren hiçbir iş yazılmaz; gerekiyorsa `kendi-indirmeler.json`'a kural eklenir. Elle indirme yapılırsa (deneme, kurum provası) aynı dosyaya bir satır yazılır. Koruma: `araclar/istatistik/test_arsiv.py` → `SayaciSisirenOtomasyonYok`: iş akışları, şablonlar, sunucu betikleri ve araçlarda manifest GET'i, `docker pull ghcr.io/ysfdurak/…`, `gh release download` ve Release indirme adresi arar; her PR'da (site-kontrolu).",
@@ -13516,7 +13581,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-143",
+      "id": "kq-hata-defteri-144",
       "tur": "yaz",
       "soru": "Kurum paketi lisans dosyası yoksa sessizce lisanssız çıkacaktı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Altı araç Apache-2.0'a geçerken lisans dosyasının adı `LICENSE.md`'den `LICENSE`'a değişti. Paketleyici yalnız `LICENSE.md`'yi arıyor, bulamazsa hiçbir şey demeden atlıyordu (`os.path.exists` / `|| true`); bir sonraki sürümün kurum paketi lisanssız ve NOTICE'sız çıkacaktı. Apache-2.0 dağıtılan kopyada NOTICE'ı şart koşar. Kök neden: Dosya adı sabit yazılmıştı ve eksik dosya hata değil \"isteğe bağlı\" sayılmıştı. Düzeltme: Paketleyici `LICENSE.md` ya da `LICENSE`'ı bulur, NOTICE varsa ekler; ikisi de yoksa paket çıkmaz (çıkış 1). Sunucu kitinde de aynı. Tarayıcı Apache depoda NOTICE yoksa uyarır. Kural: Dağıtılan pakete girmesi zorunlu bir dosya (lisans, NOTICE) \"yoksa atla\" diye kopyalanmaz; yoksa iş durur. Dosya adı tek yerde sabit yazılmaz, bilinen adların listesi denenir. Koruma: `araclar/kurulum/test_statik_paket.py` → `test_apache_lisans_ve_notice_pakete_girer`, `test_lisanssiz_paket_cikmaz`; `araclar/guvenlik/test_tara.py` → `ApacheNotice`; her PR'da.",
@@ -13560,7 +13625,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-143k",
+      "id": "kq-hata-defteri-144k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Dosya adı sabit yazılmıştı ve eksik dosya hata değil \"isteğe bağlı\" sayılmıştı. Ne yaparsın?",
       "cevap": "Dağıtılan pakete girmesi zorunlu bir dosya (lisans, NOTICE) \"yoksa atla\" diye kopyalanmaz; yoksa iş durur. Dosya adı tek yerde sabit yazılmaz, bilinen adların listesi denenir. Koruma: `araclar/kurulum/test_statik_paket.py` → `test_apache_lisans_ve_notice_pakete_girer`, `test_lisanssiz_paket_cikmaz`; `araclar/guvenlik/test_tara.py` → `ApacheNotice`; her PR'da.",
@@ -13587,7 +13652,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-144",
+      "id": "kq-hata-defteri-145",
       "tur": "yaz",
       "soru": "Aynı compose adı başka projeyi durdurabiliyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İki proje aynı `deploy` compose adını paylaşıyordu; birinde `down` ya da `--remove-orphans` ötekini durdurabilirdi. Kök neden: Compose proje adı klasör adından türetiliyor. Düzeltme: Her compose dosyasında `name:` açıkça yazılı. Kural: Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı. Koruma: Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).",
@@ -13628,7 +13693,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-144k",
+      "id": "kq-hata-defteri-145k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adı klasör adından türetiliyor. Ne yaparsın?",
       "cevap": "Ortak sunucuda her şeyin adı açık ve tekil: compose adı, kap adı, birim adı, veritabanı. Koruma: Haftalık tarama `compose-ad` kuralı (deploy compose'unda `name:` yoksa bulgu).",
@@ -13652,7 +13717,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-145",
+      "id": "kq-hata-defteri-146",
       "tur": "yaz",
       "soru": "Yük altında kullanımdaki veritabanı bağlantısı kapanıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ziyaretçi kopyası bağlantı sınırı (40) aşılınca en eski bağlantı hemen kapatılıyordu; o kopyayı kullanan eş zamanlı istek kapanmış bağlantıya düşebiliyordu. Kök neden: Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu. Düzeltme: Bağlantı kullanım sayacı; ara katman yanıt bitince bırakıyor, kullanımdaki kopya kapatılmıyor. Kural: Paylaşılan bir kaynağı (bağlantı, dosya) kapatan her kod \"şu an kullanan var mı?\" sorusunu sormalı. Bir projede bulunan eşzamanlılık hatası aynı şablonu kullanan diğer projelerde de aranır. Koruma: `tests/test_api.py::test_ziyaretci_baglantisi_kullanimdayken_kapanmaz`; gece yük testi.",
@@ -13693,7 +13758,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-145k",
+      "id": "kq-hata-defteri-146k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu. Ne yaparsın?",
       "cevap": "Paylaşılan bir kaynağı (bağlantı, dosya) kapatan her kod \"şu an kullanan var mı?\" sorusunu sormalı. Bir projede bulunan eşzamanlılık hatası aynı şablonu kullanan diğer projelerde de aranır. Koruma: `tests/test_api.py::test_ziyaretci_baglantisi_kullanimdayken_kapanmaz`; gece yük testi.",
@@ -13717,7 +13782,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-146",
+      "id": "kq-hata-defteri-147",
       "tur": "yaz",
       "soru": "Geç gelen cevap yeni ekranı eziyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"Biri yoksa\" ekranı sunucuya soru sorarken kullanıcı başka ekrana geçerse eski ekranın kodu cevap gelince olmayan öğeye yazmaya çalışıyor (\"Cannot set properties of null\") ya da yeni ekranı eziyordu. Kök neden: Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu. Düzeltme: Her ekran geçişi bir `gezinti` numarası artırıyor; cevap geldiğinde numara değiştiyse bırakılıyor. Kural: Ekrana yazan her eşzamansız işlem, başlarken hangi ekran için başladığını hatırlamalı. Yavaş ağda hızlı ekran geçişiyle dene. Koruma: Gece yük testindeki ajan.",
@@ -13758,7 +13823,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-146k",
+      "id": "kq-hata-defteri-147k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu. Ne yaparsın?",
       "cevap": "Ekrana yazan her eşzamansız işlem, başlarken hangi ekran için başladığını hatırlamalı. Yavaş ağda hızlı ekran geçişiyle dene. Koruma: Gece yük testindeki ajan.",
@@ -13782,7 +13847,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-147",
+      "id": "kq-hata-defteri-148",
       "tur": "yaz",
       "soru": "Zamanlanmış iş akışları sessizce duruyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Depoda 60 gün etkinlik olmayınca GitHub zamanlanmış iş akışlarını kapatır; sağlık kontrolü gibi işler haber vermeden durabilir. Risk izleme kurulurken fark edilip belgeye yazıldı. Kök neden: Platform kuralı bilinmiyordu. Düzeltme: Uyarı e-postası gelince iş akışı Actions'tan yeniden açılıyor (`IZLEME.md`). Kural: \"Kendiliğinden çalışan\" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür. Koruma: `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için \"⏸ Durdu\" issue'su açar.",
@@ -13823,7 +13888,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-147k",
+      "id": "kq-hata-defteri-148k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Platform kuralı bilinmiyordu. Ne yaparsın?",
       "cevap": "\"Kendiliğinden çalışan\" her işin çalıştığını ayrıca izle: son çalışma zamanı da bir ölçüdür. Koruma: `scripts/is-izleme.mjs` (her gün 07:37 TR): bütün depolardaki zamanlanmış işlerin durumuna ve son çalışma zamanına bakar, duranlar için \"⏸ Durdu\" issue'su açar.",
@@ -13847,7 +13912,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-148",
+      "id": "kq-hata-defteri-149",
       "tur": "yaz",
       "soru": "cron saat dilimi karışıklığı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Sunucudaki cron İstanbul saatiyle, GitHub Actions cron UTC ile çalışıyor; aynı \"03:00\" iki yerde farklı saat demek. Zamanlamalar yazılırken bu karışıklık riski belgelere not edildi. Kök neden: İki sistemin varsayılan saat dilimi farklı. Kural: Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`). Koruma: Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).",
@@ -13888,7 +13953,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-148k",
+      "id": "kq-hata-defteri-149k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: İki sistemin varsayılan saat dilimi farklı. Ne yaparsın?",
       "cevap": "Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`). Koruma: Haftalık tarama `cron-saat` kuralı (yerel saat notu olmayan Actions cron satırı).",
@@ -13912,7 +13977,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-149",
+      "id": "kq-hata-defteri-150",
       "tur": "yaz",
       "soru": "compose down hiçbir şey yapmadan bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı. Kök neden: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Düzeltme: `docker compose -p ivme-deneme -f <yol>/compose.yml down -v`; betik sonrasında kap, ağ, birim ve port ayrıca sayıldı. Kural: compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez. Koruma: `sunucu/proje-kaldir.sh <ad>`: adı `docker compose ls` listesinde arar, yoksa durur; kaldırdıktan sonra kap, ağ ve birim sayar, kalan varsa hata verir. `sunucu/test/proje-kaldir.test.sh` (sahte docker ile, sessizce hiçbir şey yapmayan `down` dahil) her PR'da koşar. `docker.md` kitapçığındaki aynı yanlış komut da düzeltildi.",
@@ -13954,7 +14019,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-149k",
+      "id": "kq-hata-defteri-150k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Compose proje adını klasör adından türetir (\"ivme-1.0.2-kurulum-kiti\"). Kap \"ivme-deneme\" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı. Ne yaparsın?",
       "cevap": "compose'u başka klasörden ya da başka adla kurulmuş projede çalıştırırken adı `docker compose ls`'teki NAME sütunundan al ve `-p` ile ver. Silme komutundan sonra \"gerçekten gitti mi\" sayımı yap; hata vermemek işin yapıldığını göstermez. Koruma: `sunucu/proje-kaldir.sh <ad>`: adı `docker compose ls` listesinde arar, yoksa durur; kaldırdıktan sonra kap, ağ ve birim sayar, kalan varsa hata verir. `sunucu/test/proje-kaldir.test.sh` (sahte docker ile, sessizce hiçbir şey yapmayan `down` dahil) her PR'da koşar. `docker.md` kitapçığındaki aynı yanlış komut da düzeltildi.",
@@ -13979,7 +14044,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-150",
+      "id": "kq-hata-defteri-151",
       "tur": "yaz",
       "soru": "Çok iş parçacıklı Python bellekte şişiyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü. Kök neden: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Düzeltme: `MALLOC_ARENA_MAX=2` (150 kişide 748 → 329 MB); model eğitimi kilit dışında, aynı anda en çok 2; özet ve risk hesapları veri değişmedikçe önbellekten; eşzamanlı bağlantı sınırı. Kural: Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır. Koruma: Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
@@ -14020,7 +14085,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-150k",
+      "id": "kq-hata-defteri-151k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu. Ne yaparsın?",
       "cevap": "Python kapsayıcısında bellek sınırı varsa `MALLOC_ARENA_MAX` baştan ayarlanır. Pahalı işin (model eğitimi) aynı anda kaç kopyasının çalışabileceği sınırlanır. Koruma: Ortak gece yük testi (bellek sınırın %90'ını aşarsa ya da OOMKilled olursa bulgu); önbellek geçersizleştirme testi.",
@@ -14044,7 +14109,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-151",
+      "id": "kq-hata-defteri-152",
       "tur": "yaz",
       "soru": "Demo alanı veritabanını her istekte açıp kapatmak: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu. Kök neden: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Düzeltme: Demo alanları geçici kipte (TRUNCATE, synchronous=OFF); kurum dosyası WAL'da kalıyor. Zimmet p95 21 ms, Kalkan 6–9 ms, hata 0. Kural: Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme. Koruma: `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
@@ -14085,7 +14150,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-151k",
+      "id": "kq-hata-defteri-152k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık. Ne yaparsın?",
       "cevap": "Dayanıklılık ayarı verinin değerine göre seçilir: kalıcı kurum verisi WAL, her gece sıfırlanan demo verisi geçici kip. Yük altında yavaşlık varsa önce profil al, tahmin etme. Koruma: `tests/gecici-alan.test.js` (iki projede); ortak gece yük testi.",
@@ -14109,7 +14174,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-152",
+      "id": "kq-hata-defteri-153",
       "tur": "yaz",
       "soru": "Tek dosyalık depolama ölçekte çöktü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata. Kök neden: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Düzeltme: Fark eşitleme (değişiklik yoksa ~40 bayt), iş bazlı kayıt, alan ve ay başına depolama, kapanan işler için arşiv. 3 aylık veride %95 yanıt 400 ms altında. Kural: Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil. Koruma: Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
@@ -14150,7 +14215,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-152k",
+      "id": "kq-hata-defteri-153k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu. Ne yaparsın?",
       "cevap": "Veri büyüdükçe maliyeti büyüyen her işlemi (tam yenileme, tam yazma) baştan sor: 3 ay sonra da aynı mı? Yük testi gerçekçi veri hacmiyle yapılır, boş veritabanıyla değil. Koruma: Pusula gece yük testi (`yuk-testi.yml`, 1000 kişi kademesi); 9 yeni birim/sunucu testi.",
@@ -14174,7 +14239,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-153",
+      "id": "kq-hata-defteri-154",
       "tur": "yaz",
       "soru": "Önizleme derlemesi üretim ayarını devraldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `main` dışındaki dallarda Cloudflare derlemesi son adımda \"previews block\" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu. Kök neden: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Düzeltme: TR, EN ve kurum için ayrı `previews` bölümü: ayrı önizleme veritabanı, ölçüm ve arama etiketleri kapalı, kurumda demo kapalı. Kural: Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur. Koruma: PR'daki Workers Builds kontrolü (derleme hatası için) ve güvenlik taramasının `onizleme-ayar` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `OnizlemeAyari`): ayarı ya da bağlaması olan her ortamın (kök ve `env.*`) kendi `previews` bölümü olmalı, üretim değişkenlerinin hepsi orada yazılmalı, veritabanı ve kova üretimle paylaşılmamalı, ölçüm ve dış bildirim adresleri boş kalmalı. Kural ilk taramada Aday'ın kurum ortamında eksik önizleme bölümünü ve İvme önizlemesinde eksik bir değişkeni buldu (14.12.2026).",
@@ -14215,7 +14280,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-153k",
+      "id": "kq-hata-defteri-154k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı. Ne yaparsın?",
       "cevap": "Her yayın ortamının (üretim, önizleme, kurum) ayarı açıkça yazılır; \"devralır\" diye varsayılmaz. Kırmızı derleme kontrolü \"derleme başarılı\" yazsa da kaydın sonuna kadar okunur. Koruma: PR'daki Workers Builds kontrolü (derleme hatası için) ve güvenlik taramasının `onizleme-ayar` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `OnizlemeAyari`): ayarı ya da bağlaması olan her ortamın (kök ve `env.*`) kendi `previews` bölümü olmalı, üretim değişkenlerinin hepsi orada yazılmalı, veritabanı ve kova üretimle paylaşılmamalı, ölçüm ve dış bildirim adresleri boş kalmalı. Kural ilk taramada Aday'ın kurum ortamında eksik önizleme bölümünü ve İvme önizlemesinde eksik bir değişkeni buldu (14.12.2026).",
@@ -14239,7 +14304,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-154",
+      "id": "kq-hata-defteri-155",
       "tur": "yaz",
       "soru": "Ölçüm iş kuralı reddini hata saydı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Zimmet kurum kipi her gece %2–3 \"hata\" gösteriyordu; hepsi \"zaten iade edilmiş\" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu. Kök neden: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Düzeltme: İş kuralı reddinden sonra yalnız bağımlı yazmalar atlanıyor ve ret ayrı satırda gösteriliyor; `--kisi` her sanal kullanıcıya ayrı çalışan veriyor. İlk deneme turun kalanını atlıyordu ve yükü üçte bire düşürdüğü için bırakıldı. Kural: Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle. Koruma: `sablonlar/kurum-paketi/test/oynat.test.mjs` (`kurum-paketi.yml`, her PR'da): oynatıcı sahte sunucuya karşı çalışır; reddedilen teslimin iadesi gönderilmez (`atlanan` 3, sunucu iade görmez), ret hata sayılmaz, okumalar sürer (istek sayısı sabit), `--kisi` her sanal kullanıcıya ayrı sicil verir. `atlanan++; continue;` satırı kaldırılınca test düşüyor.",
@@ -14280,7 +14345,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-154k",
+      "id": "kq-hata-defteri-155k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı. Ne yaparsın?",
       "cevap": "Ölçüm \"hata\" dediğinde önce ölçümü sorgula: gerçek kullanıcı bu isteği gönderir miydi? Düzeltmenin yükü değiştirmediğini (istek sayısı) de denetle. Koruma: `sablonlar/kurum-paketi/test/oynat.test.mjs` (`kurum-paketi.yml`, her PR'da): oynatıcı sahte sunucuya karşı çalışır; reddedilen teslimin iadesi gönderilmez (`atlanan` 3, sunucu iade görmez), ret hata sayılmaz, okumalar sürer (istek sayısı sabit), `--kisi` her sanal kullanıcıya ayrı sicil verir. `atlanan++; continue;` satırı kaldırılınca test düşüyor.",
@@ -14304,7 +14369,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-155",
+      "id": "kq-hata-defteri-156",
       "tur": "yaz",
       "soru": "\"7 gün\" aslında 8 günü kapsıyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; \"7 gün\" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu. Kök neden: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Düzeltme: Bütün dönemler Türkiye saatiyle takvim günü (Bugün, 3, 5, 7, 30… gün); yeni istemcideki bot kuralıyla eşleşen eski oturumlar silinmeden ayrılıyor, geri alınabiliyor. Kural: Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver. Koruma: `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
@@ -14345,7 +14410,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-155k",
+      "id": "kq-hata-defteri-156k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı. Ne yaparsın?",
       "cevap": "Bir ekranda tek zaman tanımı olsun: sayı ile grafik aynı pencereyi kullanır. Veri kuralı değişince eski kayıtlara ne olacağına da karar ver. Koruma: `test/donem-bot.test.js` (dönem sınırları, bot ayırma, gerçek oturumlara dokunmama, geri alma).",
@@ -14369,7 +14434,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-156",
+      "id": "kq-hata-defteri-157",
       "tur": "yaz",
       "soru": "Dependabot güvenlik güncellemeleri günlerce düştü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: cross-spawn (kritik) ve minimatch yamaları 4 Aralık'tan beri kurulamadı; 5 güvenlik uyarısı açık kaldı. Kök neden: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Düzeltme: Yalnız o güvenlik sürümleri için `minimumReleaseAgeExclude`, ve override'lar. Kural: Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -14410,7 +14475,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-156k",
+      "id": "kq-hata-defteri-157k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu. Ne yaparsın?",
       "cevap": "Tedarik zinciri kuralı (bekleme süresi) koyarken güvenlik yamaları için bir istisna yolu tanımla; başarısız Dependabot PR'ı \"sonra bakarım\" listesine girmez, aynı hafta çözülür. Koruma: Haftalık güvenlik taraması açık uyarı sayısını raporluyor.",
@@ -14434,7 +14499,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-157",
+      "id": "kq-hata-defteri-158",
       "tur": "yaz",
       "soru": "Eski Python'da kurulum anlaşılmaz hatayla bitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum \"numpy bulunamadı\" hatasıyla bitti; betik \"internet bağlantısını kontrol edin\" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi. Kök neden: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Düzeltme: `calistir.bat` önce sürümü denetler, eskiyse açıkça söyler. Kural: Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. **Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32). **Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene. Koruma: `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
@@ -14476,7 +14541,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-157k",
+      "id": "kq-hata-defteri-158k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil. Ne yaparsın?",
       "cevap": "Kurulum betiği önkoşulları (dil sürümü, SSL, disk) paket indirmeden önce sırayla denetler ve her birine ayrı, anlaşılır mesaj verir. Bir Windows denemesini yalnız temiz CI makinesinde değil, kullanıcının gerçek bilgisayarında da yap. **Tekrarı (aynı gün, ikinci proje):** Bütçe Sapması'nın `Baslat.bat`'ı da aynı Anaconda'yı seçti; sürüm yeterliydi (3.9) ama Anaconda Prompt dışında açıldığı için `_sqlite3` DLL'i yüklenemedi ve kullanıcı ham traceback gördü. Ders yalnız ShiftFlow'a uygulanmış, öbür projelerin başlatıcılarına bakılmamıştı. Düzeltme: aday Python'lar `import sqlite3` ile denenip bozuk olan atlanıyor, hiçbiri çalışmazsa Anaconda Prompt ve python.org yolu yazılıyor (bütçe PR #32). **Kural eki:** Bir kurulum dersi çıkınca aynı türden başlatıcısı olan bütün projelerde (`calistir.bat`, `Baslat.bat`, `kurulum.bat`) aynı gün denetle. \"Python var mı\" yetmez; projenin kullandığı modül (sqlite3, ssl) gerçekten yükleniyor mu diye dene. Koruma: `calistir.bat` sürüm denetimi; Bütçe `Baslat.bat` modül denemesi ve `tests/test_bootstrap.py`.",
@@ -14501,7 +14566,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-158",
+      "id": "kq-hata-defteri-159",
       "tur": "yaz",
       "soru": "Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: CI'daki tarayıcı testi üç kez sayfa hazır olmadan zaman aşımına düştü; yeniden çalıştırınca geçiyordu. Kök neden: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Düzeltme: Sayfa bir kez yeniden yüklenir; ikinci denemede de olmazsa konsol hatalarıyla birlikte düşer. Kural: Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
@@ -14542,7 +14607,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-158k",
+      "id": "kq-hata-defteri-159k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız \"SF\" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu. Ne yaparsın?",
       "cevap": "Aynı test \"yeniden çalıştırınca geçti\" diye ikinci kez geçiştirilmez: ya kararsızlık giderilir ya da tanı bilgisi eklenir. Koruma: `e2e_test.py` yeniden deneme ve konsol çıktısı.",
@@ -14566,7 +14631,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-159",
+      "id": "kq-hata-defteri-160",
       "tur": "yaz",
       "soru": "Konteyner UTC iken vardiya 3 saat kaydı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Konteynerde TZ yoktu; 08:00-10:59 arasında açılan çağrı \"gece\" vardiyasına, gece yarısından sonraki üç saat önceki güne yazılıyordu. Testler geliştirme makinesinin saat diliminde koştuğu için görmedi. Kök neden: Python imajı UTC; Node projelerinde saat dilimi koda açık yazılmıştı (Europe/Istanbul), Emanet yerel saate güveniyordu. Düzeltme: `emanet/__init__.py` TZ boşsa POSIX '<+03>-3' kurar (ince imajda zoneinfo dosyası gerekmez); kurum TZ verirse o geçerli. Kural: Yerel saate bağlı her hesap (vardiya, gün sınırı, gece işi) saat dilimini kodda ya da imajda açıkça kurar; test TZ=UTC ortamında da koşar. Koruma: Emanet `tests/test_saat_dilimi.py` (TZ'siz ve TZ=UTC alt süreçte) her PR'da pytest ile koşar.",
@@ -14608,7 +14673,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-159k",
+      "id": "kq-hata-defteri-160k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Python imajı UTC; Node projelerinde saat dilimi koda açık yazılmıştı (Europe/Istanbul), Emanet yerel saate güveniyordu. Ne yaparsın?",
       "cevap": "Yerel saate bağlı her hesap (vardiya, gün sınırı, gece işi) saat dilimini kodda ya da imajda açıkça kurar; test TZ=UTC ortamında da koşar. Koruma: Emanet `tests/test_saat_dilimi.py` (TZ'siz ve TZ=UTC alt süreçte) her PR'da pytest ile koşar.",
@@ -14633,7 +14698,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-160",
+      "id": "kq-hata-defteri-161",
       "tur": "yaz",
       "soru": "Hız sınırı testi dakika sınırında kırmızıya düştü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kodla ilgisiz bir PR'da test bir kez kırmızı oldu: 65 isteğin sonuncusu 429 yerine 200 döndü. Kök neden: Sınır dakikalık kovada sayılıyor; istekler kova değişimine denk gelince iki kovaya bölündü, hiçbiri 60'ı aşmadı. Düzeltme: Test 429 görülene dek en çok 130 istek gönderiyor (sınır en geç iki kovada aşılır). Kural: Zaman penceresine bağlı sınır testi pencere sınırına denk gelebilir; tam sayıda istek yerine \"sınır aşılana dek, iki pencere kadar\" dene. Koruma: Termin `tests/sunucu.test.ts` her PR'da koşar; aynı kalıp diğer hız sınırı testlerinde de aranır.",
@@ -14674,7 +14739,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-160k",
+      "id": "kq-hata-defteri-161k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sınır dakikalık kovada sayılıyor; istekler kova değişimine denk gelince iki kovaya bölündü, hiçbiri 60'ı aşmadı. Ne yaparsın?",
       "cevap": "Zaman penceresine bağlı sınır testi pencere sınırına denk gelebilir; tam sayıda istek yerine \"sınır aşılana dek, iki pencere kadar\" dene. Koruma: Termin `tests/sunucu.test.ts` her PR'da koşar; aynı kalıp diğer hız sınırı testlerinde de aranır.",
@@ -14698,7 +14763,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-161",
+      "id": "kq-hata-defteri-162",
       "tur": "yaz",
       "soru": "Sınırı aşan gövdede 413 gitmeden bağlantı koptu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 2 MB gövdeli `POST /api/oturum` ve iki uç daha yanıtsız kaldı (`ECONNRESET`); istemci neden reddedildiğini göremedi. Kök neden: Sınır (8 KB) aşılınca `req.destroy()` çağrılıyordu; 413 yanıtı yazılmadan bağlantı kesiliyordu. Var olan test bunu `.catch(() => ({ status: 413 }))` ile gizliyordu. Düzeltme: `Content-Length` sınırı aşıyorsa gövde okunmadan 413 dönüyor; boyutsuz gövde atılarak okunup 413 dönüyor, 512 KB'ı geçen akış yine kesiliyor; yanıt `Connection: close` ile (Diyalog #33). Kural: Reddi istemciye ulaştır, sonra bağlantıyı kapat. Test hatayı `catch` ile beklenen sonuca çevirmemeli: beklenen durum kodu gerçekten okunmalı. Koruma: `tests/sunucu.test.js` (Diyalog): 9 KB, 2 MB ve parçalı gövdede gerçek 413 bekler; eski kodda düşüyor.",
@@ -14740,7 +14805,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-161k",
+      "id": "kq-hata-defteri-162k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sınır (8 KB) aşılınca `req.destroy()` çağrılıyordu; 413 yanıtı yazılmadan bağlantı kesiliyordu. Var olan test bunu `.catch(() => ({ status: 413 }))` ile gizliyordu. Ne yaparsın?",
       "cevap": "Reddi istemciye ulaştır, sonra bağlantıyı kapat. Test hatayı `catch` ile beklenen sonuca çevirmemeli: beklenen durum kodu gerçekten okunmalı. Koruma: `tests/sunucu.test.js` (Diyalog): 9 KB, 2 MB ve parçalı gövdede gerçek 413 bekler; eski kodda düşüyor.",
@@ -14765,7 +14830,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-162",
+      "id": "kq-hata-defteri-163",
       "tur": "yaz",
       "soru": "Cloudflare RUM panelde açık göründü ama hiç ölçmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Panelde RUM açık görünüyordu; hiçbir ölçüm gelmiyordu. Belgede \"koda bir şey eklemeden çalışır\" yazıyordu. Kök neden: Cloudflare beacon betiğini sayfalara eklemiyordu; eklese de sitelerin CSP başlığı betiği engellerdi. Düzeltme: Ziyaret ölçümü kendi servisimizde (`olcum.ysfdurak.com`), sayfa hızı Lighthouse işinde kaldı; `NASIL-CALISIR.md` cümlesi düzeltildi. Kural: Panelde \"açık\" görünen bir ölçüm, veri geldiği görülmeden çalışıyor sayılmaz; bir haftalık sıfır, kurulum hatasıdır. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"Web Analytics/RUM … koda bir şey eklemeden çalışır\" türü iddia belgeye dönerse eski karar taraması bulgu verir (test: `test_eski_karar.py` → `test_rum_iddiasi_gercek_listeyle_yakalanir`). Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.",
@@ -14808,7 +14873,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-162k",
+      "id": "kq-hata-defteri-163k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Cloudflare beacon betiğini sayfalara eklemiyordu; eklese de sitelerin CSP başlığı betiği engellerdi. Ne yaparsın?",
       "cevap": "Panelde \"açık\" görünen bir ölçüm, veri geldiği görülmeden çalışıyor sayılmaz; bir haftalık sıfır, kurulum hatasıdır. Koruma: `araclar/guvenlik/eski-kararlar.json`: \"Web Analytics/RUM … koda bir şey eklemeden çalışır\" türü iddia belgeye dönerse eski karar taraması bulgu verir (test: `test_eski_karar.py` → `test_rum_iddiasi_gercek_listeyle_yakalanir`). Ölçümün kendisi `sunucu/olcum/` testleriyle ve nöbetçinin servis denetimiyle korunuyor.",
@@ -14834,7 +14899,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-163",
+      "id": "kq-hata-defteri-164",
       "tur": "yaz",
       "soru": "Görsel fark testi her gece kırmızıydı, gerçek bulgu gürültüde kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Test son 30 çalışmanın hiçbirinde yeşil olmadı. Bulguların çoğu yanlış alarmdı: Pusula ve Destek'te misafirin oturum sorgusuna dönen 401 konsol iletisi; Kıvılcım'da her gün değişen \"günün oyunları\"; Arıza Defteri'nde sentetik verinin saatler içinde değiştirdiği KPI ve akış. Diyalog'un telefonda gerçekten taşması bu kalabalıkta haftalarca fark edilmedi. Kök neden: Test, ilk eklendiğinde her site için \"beklenen\" durumları tanımlamadan bütün siteleri aynı ölçütle denetledi. Bulgular issue açmadığı için kırmızı iş akışı kimsenin önüne düşmedi. Düzeltme: `araclar/gorsel/beklenen.json`: site başına beklenen konsol iletisi, gerekçesiyle (sayfa hatası hiçbir zaman yok sayılmaz). `maske.json`'a Kıvılcım ve Arıza Defteri'nin her gün değişen alanları girdi (ysfdurak.com #287). Gerçek bulgu Diyalog'da düzeltildi (diyalog-atolyesi #46). Kural: Her gün kırmızı olan bir denetim, hiç olmayan denetimden kötüdür: yeni bir gerçek bulguyu saklar. Yeni denetim açılırken her site için beklenen durumlar gerekçesiyle tanımlanır; yanlış alarm ilk hafta içinde ya düzeltilir ya da gerekçeyle istisnaya yazılır. Koruma: `araclar/gorsel/test_gorsel.py` (`site-kontrolu.yml`): beklenen.json'daki 401 iletisi bulgu sayılmaz, aynı sayfa başka adla bulgu verir; maske ve taşma vakaları da denenir.",
@@ -14877,7 +14942,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-163k",
+      "id": "kq-hata-defteri-164k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Test, ilk eklendiğinde her site için \"beklenen\" durumları tanımlamadan bütün siteleri aynı ölçütle denetledi. Bulgular issue açmadığı için kırmızı iş akışı kimsenin önüne düşmedi. Ne yaparsın?",
       "cevap": "Her gün kırmızı olan bir denetim, hiç olmayan denetimden kötüdür: yeni bir gerçek bulguyu saklar. Yeni denetim açılırken her site için beklenen durumlar gerekçesiyle tanımlanır; yanlış alarm ilk hafta içinde ya düzeltilir ya da gerekçeyle istisnaya yazılır. Koruma: `araclar/gorsel/test_gorsel.py` (`site-kontrolu.yml`): beklenen.json'daki 401 iletisi bulgu sayılmaz, aynı sayfa başka adla bulgu verir; maske ve taşma vakaları da denenir.",
@@ -14903,7 +14968,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-164",
+      "id": "kq-hata-defteri-165",
       "tur": "yaz",
       "soru": "Tetikçi kodu birleşti ama sunucuya kurulmadı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Gece işlerini takvimdeki saatte başlatacak tetikçi (#283) birleşti; ama dört gün boyunca hiçbir iş akışı `workflow_dispatch` ile başlamadı. Gece işleri yine GitHub'ın zamanlayıcısıyla 10–14 saat geç koştu, Dış bağlantı kontrolü 13 gün zamanlanmış çalışmadı (#263). Kök neden: Kurulum sunucuda elle yapılacak bir adımdı (anahtar ister, `sudo`); PR birleşince iş bitmiş sayıldı. İş izleme yalnız `schedule` olayına baktığı için ne tetikçinin yokluğunu ne de tetikçinin başlattığı işleri görebiliyordu. Düzeltme: İş izleme artık `schedule` ve `workflow_dispatch` çalışmalarının en yenisine bakıyor; ayrıca tetikçinin her gün başlattığı `is-izleme.yml` 2 günden eskiyse \"Sunucu · Tetikçi\" sorununu açıyor. Kurulum kullanıcıda: `bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh`. Kural: Sunucuda elle kurulum isteyen bir değişiklik, PR birleşince değil kurulum yapılıp ilk çıktısı görülünce biter; PR açıklamasına \"elle kalan\" adımı yaz ve onu denetleyen bir izleme ekle. Koruma: `scripts/is-izleme.mjs` (`.github/workflows/is-izleme.yml`, her gün): tetikçinin başlattığı son iş 2 günden eskiyse \"durdu\" issue'su açar.",
@@ -14945,7 +15010,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-164k",
+      "id": "kq-hata-defteri-165k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kurulum sunucuda elle yapılacak bir adımdı (anahtar ister, `sudo`); PR birleşince iş bitmiş sayıldı. İş izleme yalnız `schedule` olayına baktığı için ne tetikçinin yokluğunu ne de tetikçinin… Ne yaparsın?",
       "cevap": "Sunucuda elle kurulum isteyen bir değişiklik, PR birleşince değil kurulum yapılıp ilk çıktısı görülünce biter; PR açıklamasına \"elle kalan\" adımı yaz ve onu denetleyen bir izleme ekle. Koruma: `scripts/is-izleme.mjs` (`.github/workflows/is-izleme.yml`, her gün): tetikçinin başlattığı son iş 2 günden eskiyse \"durdu\" issue'su açar.",
@@ -14970,7 +15035,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-165",
+      "id": "kq-hata-defteri-166",
       "tur": "yaz",
       "soru": "Satır bazlı depolamadan sonra da kurum kabı tıkandı: okuma yolları bütün veriyi geziyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 2.0.0 satır depolamayla sürüm çakışması 2 192'den 0'a indi ama bin kişilik kurum testinde öneri, giriş ve liste p95 hâlâ 15–30 sn, bellek 4 GB'ı aştı. Kök neden: Kurum kabı tek iş parçacıklı workerd; her istekteki fazladan iş kuyruğa eklenir. Yeni öneri bütün önerileri (2 900 satır) okuyup çözümleyip kaydederken yeniden karşılaştırıyordu (~180 ms). Çalışanın listesi 5 öneri için hepsini çözümlüyordu. Her 30 sn'lik yoklama 1001 kişilik kullanıcı listesini (218 KB) okuyup gönderiyordu. Depolama satıra bölündü ama okuma yolları hâlâ \"bütün alan\" mantığındaydı. Düzeltme: Yeni öneri öneri okumaz; çalışana yalnız kimliğinin geçtiği satırlar okunur (kesin karar yine `canSee`); kullanıcı listesi tetikleyiciyle artan sürümle gider ve değişmediyse gönderilmez (ivme #59). k6: hata 3 034 → 82, öneri p95 30 → 0,66 sn, bellek tepesi 4,4 → 1,65 GB. Kural: Veri satıra bölününce her okuma yolu ayrı ayrı sorulur: \"bu istek kaç satıra dokunuyor, kullanıcı sayısıyla mı büyüyor?\". Bir isteğin süresi önce boşta ölçülür; yük testi yalnız toplamı gösterir. Koruma: `tests/satir-depolama.integration.cjs`: yeni öneri yazılırken çalışan SQL'ler kaydedilir, öneri verisini okuyan sorgu varsa test düşer; süzülmüş okumanın sonucu bütün öneriler üzerinde `canSee` ile aynı küme olmalı; kullanıcı listesi değişmeyince gönderilmez.",
@@ -15019,7 +15084,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-165k",
+      "id": "kq-hata-defteri-166k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kurum kabı tek iş parçacıklı workerd; her istekteki fazladan iş kuyruğa eklenir. Yeni öneri bütün önerileri (2 900 satır) okuyup çözümleyip kaydederken yeniden karşılaştırıyordu (~180 ms). Çalışanın… Ne yaparsın?",
       "cevap": "Veri satıra bölününce her okuma yolu ayrı ayrı sorulur: \"bu istek kaç satıra dokunuyor, kullanıcı sayısıyla mı büyüyor?\". Bir isteğin süresi önce boşta ölçülür; yük testi yalnız toplamı gösterir. Koruma: `tests/satir-depolama.integration.cjs`: yeni öneri yazılırken çalışan SQL'ler kaydedilir, öneri verisini okuyan sorgu varsa test düşer; süzülmüş okumanın sonucu bütün öneriler üzerinde `canSee` ile aynı küme olmalı; kullanıcı listesi değişmeyince gönderilmez.",
@@ -15051,7 +15116,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-166",
+      "id": "kq-hata-defteri-167",
       "tur": "yaz",
       "soru": "Yük senaryosu bin kişiyi iki dakikada bir yeniden şifreyle soktu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kurum kipindeki k6 senaryosu her turda oturumu silip şifreyle yeniden giriyordu. Bin kişi için saniyede ~8 PBKDF2 (100 000 tur) demekti; giriş süresi testin en büyük kalemiydi. Kök neden: Senaryo vitrin için yazılmıştı (her ziyaret yeni ziyaretçi, yeni alan). Kurum kipine geçerken bu varsayım taşındı; gerçekte çalışan vardiya başında bir kez girer, oturum 12 saat sürer. Düzeltme: Kurum kipinde oturum turlar arasında korunur; her turda sayfa ve tam durum yine yüklenir (sekmeyi yeniden açma). Vitrin kipi değişmedi. Kural: Yük senaryosu her rol için \"gerçekte günde kaç kez giriş, kaç kez sayfa açma, kaç yoklama\" sorusuyla yazılır; kip değişince bu oranlar yeniden sorulur. Koruma: Otomatik değil: senaryonun gerçekçiliği kodla denetlenemiyor. Senaryo başındaki açıklama oranları yazar; `kullanici-gozuyle-inceleme` alan uzmanı bakışında yük senaryosu da okunur.",
@@ -15096,7 +15161,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-166k",
+      "id": "kq-hata-defteri-167k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Senaryo vitrin için yazılmıştı (her ziyaret yeni ziyaretçi, yeni alan). Kurum kipine geçerken bu varsayım taşındı; gerçekte çalışan vardiya başında bir kez girer, oturum 12 saat sürer. Ne yaparsın?",
       "cevap": "Yük senaryosu her rol için \"gerçekte günde kaç kez giriş, kaç kez sayfa açma, kaç yoklama\" sorusuyla yazılır; kip değişince bu oranlar yeniden sorulur. Koruma: Otomatik değil: senaryonun gerçekçiliği kodla denetlenemiyor. Senaryo başındaki açıklama oranları yazar; `kullanici-gozuyle-inceleme` alan uzmanı bakışında yük senaryosu da okunur.",
@@ -15124,7 +15189,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-167",
+      "id": "kq-hata-defteri-168",
       "tur": "yaz",
       "soru": "Ajan yük testi kabına Host denetimi yüzünden giremedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Ajan 9, 12 ve 13 Aralık'ta, tek ve komşu kipte, bütün personalarda \"Örnek verilerle dene\" düğmesini beklerken zaman aşımına düştü; 0 adım tamamlandı. k6 temizdi (hata 0, p95 3 ms). Kök neden: Kap `DESTEK_BASE_URL=https://destek.yuk.test/` ile ters vekil kipinde açılıyor, ajan `http://127.0.0.1:<port>/` adresinden geliyordu. Uygulama ayarlı adres dışındaki Host'a her istekte 421 döndüğü için sayfa hiç açılmadı. k6 bu engeli Host başlığıyla, haftalık `ajan.yml` önüne koyduğu vekille aşıyordu; gece ajanının önünde vekil yoktu. Senaryo 8 Aralık'ta eklendiğinden beri gece testinde hiç çalışmamıştı. Aynı nedenle `kotu_niyet` personasının istekleri de 421 alıp \"geçti\" sayılıyordu. Düzeltme: Senaryo 421 görünce tarayıcı isteklerini Caddy gibi aynı kaba Host ve X-Forwarded-Proto ile iletiyor; açık kalan \"Yeni destek\" penceresi menüden önce kapatılıyor (destek-merkezi #31). Ortak ajan 421 yanıtını artık \"geçti\" değil \"uygulamaya ulaşmadı, ölçülemedi\" bilgisi sayıyor. Kural: Ters vekil arkasında çalışan projenin ajan senaryosu, yük testinin kullandığı adres ve ortam değişkenleriyle yerelde baştan sona koşturulur; \"düğme yok\" denmeden önce sayfanın HTTP durumuna bakılır. Uygulamaya ulaşmayan istek denetimi geçmiş sayılmaz. Koruma: Destek `tests/yuk/test_senaryo.py` (gerçek Chromium, yük testi ortamıyla, `ajan.yml` her PR'da): her rolde 1280 ve 360 px'te bütün adımlar tamamlanmalı. `sablonlar/kurum-paketi/yuk/ajan.py` → `kotu_niyet` 421'i bilgi satırına yazar.",
@@ -15169,7 +15234,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-167k",
+      "id": "kq-hata-defteri-168k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kap `DESTEK_BASE_URL=https://destek.yuk.test/` ile ters vekil kipinde açılıyor, ajan `http://127.0.0.1:<port>/` adresinden geliyordu. Uygulama ayarlı adres dışındaki Host'a her istekte 421 döndüğü… Ne yaparsın?",
       "cevap": "Ters vekil arkasında çalışan projenin ajan senaryosu, yük testinin kullandığı adres ve ortam değişkenleriyle yerelde baştan sona koşturulur; \"düğme yok\" denmeden önce sayfanın HTTP durumuna bakılır. Uygulamaya ulaşmayan istek denetimi geçmiş sayılmaz. Koruma: Destek `tests/yuk/test_senaryo.py` (gerçek Chromium, yük testi ortamıyla, `ajan.yml` her PR'da): her rolde 1280 ve 360 px'te bütün adımlar tamamlanmalı. `sablonlar/kurum-paketi/yuk/ajan.py` → `kotu_niyet` 421'i bilgi satırına yazar.",
@@ -15197,7 +15262,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-168",
+      "id": "kq-hata-defteri-169",
       "tur": "yaz",
       "soru": "Yük senaryosu demonun günlük sınırını doldurdu, ajan giremedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Üç gece (9, 12, 13 Aralık) ortak ajan `ivme` hedefinde bütün personalarda `main h1, main h2` için 30 sn bekleyip düştü; 0 geçen deneme. Kök neden: Vitrin k6 senaryosu her turda bütün çerezleri sildiği için her tur yeni ziyaretçi alanı açtı; 1000 sanal kişi günlük 1500 alan sınırını dakikalar içinde doldurdu (gece 18 902 \"çok yoğun\" reddi). Ajan 503 alıp giriş ekranında kaldı. Seçici giriş ekranında da eşleştiği için Playwright ilk eşleşen gizli başlığı bekledi ve gerçek neden görünmedi. Düzeltme: k6 ziyaretçi alanı çerezini turlar arasında koruyor. Senaryo görünen başlığı ya da giriş uyarısını bekleyip uyarının metnini yazıyor, açık paneli kapatıyor, telefonda önce menüyü açıyor; sabit beklemeler koşula çevrildi. Ajanın içeri girince bulduğu üç hata da düzeltildi: bozuk JSON'a 500 yerine 400, ham \"Failed to fetch\" yerine Türkçe ileti, veri hiç yüklenmediyse menüye basınca sonsuz \"Veriler yükleniyor…\" (ivme-oneri-kaizen #63). Kural: Yük üreticisi gerçek ziyaretçi gibi davranır: aynı tarayıcı aynı alana döner, iş kuralı sınırını yapay olarak doldurmaz. Ajan seçicisi `:visible` ve uygulama kabuğuna özgü yazılır; başarısızlık durumu (giriş uyarısı) da beklenip adıyla yazılır. Koruma: İvme `tests/yuk-senaryo.test.ts` (ikinci tur aynı alana dönmeli), `tests/bozuk-govde.integration.cjs`, `tests/hata-metni.test.ts` (CI); gece ajanı.",
@@ -15241,7 +15306,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-168k",
+      "id": "kq-hata-defteri-169k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Vitrin k6 senaryosu her turda bütün çerezleri sildiği için her tur yeni ziyaretçi alanı açtı; 1000 sanal kişi günlük 1500 alan sınırını dakikalar içinde doldurdu (gece 18 902 \"çok yoğun\" reddi).… Ne yaparsın?",
       "cevap": "Yük üreticisi gerçek ziyaretçi gibi davranır: aynı tarayıcı aynı alana döner, iş kuralı sınırını yapay olarak doldurmaz. Ajan seçicisi `:visible` ve uygulama kabuğuna özgü yazılır; başarısızlık durumu (giriş uyarısı) da beklenip adıyla yazılır. Koruma: İvme `tests/yuk-senaryo.test.ts` (ikinci tur aynı alana dönmeli), `tests/bozuk-govde.integration.cjs`, `tests/hata-metni.test.ts` (CI); gece ajanı.",
@@ -15268,7 +15333,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-169",
+      "id": "kq-hata-defteri-170",
       "tur": "yaz",
       "soru": "Bağımlı iki zaman ayrı ayrı alındı, CI aralıklı kırmızı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `check-zihin-assessment` bazen 2 400 001 ≠ 2 400 000 ile düştü; dependabot PR'ı (#53) sebepsiz kırmızı göründü. Kök neden: Sınavın başlangıcı ve bitişi iki ayrı `Date.now()` ile hesaplanıyordu; ikisi arasında milisaniye dönünce süre 1 ms uzuyordu. Düzeltme: Tek `now` alınıp üçü (başlangıç, bitiş, giriş) ondan hesaplandı (aday #59). Kural: Birbirinden hesaplanan zamanlar tek andan alınır. Aynı commit'te yeşil/kırmızı değişen test \"tekrar çalıştır\" ile geçiştirilmez, nedeni bulunur. Koruma: `tests/check-zihin-assessment.cjs` süreyi tam eşitlikle denetler; artık her koşuda aynı sonucu verir.",
@@ -15312,7 +15377,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-169k",
+      "id": "kq-hata-defteri-170k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sınavın başlangıcı ve bitişi iki ayrı `Date.now()` ile hesaplanıyordu; ikisi arasında milisaniye dönünce süre 1 ms uzuyordu. Ne yaparsın?",
       "cevap": "Birbirinden hesaplanan zamanlar tek andan alınır. Aynı commit'te yeşil/kırmızı değişen test \"tekrar çalıştır\" ile geçiştirilmez, nedeni bulunur. Koruma: `tests/check-zihin-assessment.cjs` süreyi tam eşitlikle denetler; artık her koşuda aynı sonucu verir.",
@@ -15339,7 +15404,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-170",
+      "id": "kq-hata-defteri-171",
       "tur": "yaz",
       "soru": "Miniflare 5 ve Vite eklentisi 2 yapılandırma biçimini değiştirdi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İki ana sürüm güncellemesi CI'ı kırdı: Miniflare 5 eski kısayol seçenekleri reddetti; `@cloudflare/vite-plugin` 2 `wrangler.jsonc`'yi okumayıp `cloudflare.config.ts` istedi. Kök neden: Cloudflare araçları yeni yapılandırma biçimine geçti (Aralık 2026). Ana sürüm güncellemesi kod değişikliği ister. Düzeltme: Miniflare testi kurulu sürüme göre seçenek kurar (4 ve 5'te geçer, aday #59). Vite eklentisi 2 ayrı iş: canlı yayın yapılandırmasını değiştirir. Kural: Ana sürüm dependabot PR'ı kırmızıysa nedeni okunur; yapılandırma biçimi değişiyorsa aynı aracı kullanan diğer depolar da aynı gün listelenir. Koruma: Dependabot CI'ı (her ana sürüm PR'ında testler koşar); depolar arası tarama elle.",
@@ -15383,7 +15448,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-170k",
+      "id": "kq-hata-defteri-171k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Cloudflare araçları yeni yapılandırma biçimine geçti (Aralık 2026). Ana sürüm güncellemesi kod değişikliği ister. Ne yaparsın?",
       "cevap": "Ana sürüm dependabot PR'ı kırmızıysa nedeni okunur; yapılandırma biçimi değişiyorsa aynı aracı kullanan diğer depolar da aynı gün listelenir. Koruma: Dependabot CI'ı (her ana sürüm PR'ında testler koşar); depolar arası tarama elle.",
@@ -15410,7 +15475,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-171",
+      "id": "kq-hata-defteri-172",
       "tur": "yaz",
       "soru": "Doğrulayıcıların ders listesi c28'de kaldı; iki ders dosyası hiç denetlenmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Yeni ders (olay-kpi, c31) eklenirken `exval` 443 alıştırma saydı; c31'in üç DAX alıştırması yoktu. Listeler elle yazılıydı ve `c28`'de bitiyordu: c29 ve c30 (Power BI ve MCP dahil) alıştırmaları ve kod blokları eklendikleri günden beri hiçbir doğrulayıcıdan geçmemişti. Kök neden: Yeni ders dosyası derleme listesine (`build/build.sh`) eklenirken doğrulayıcıların sabit listeleri unutuldu; NASIL.md \"listelere de ekle\" diyordu ama bu bir hatırlatmaydı. Düzeltme: 12 doğrulayıcıya `c29`, `c30`, `c31` eklendi; `exval` 497, `snip` 427 kod bloğu, hepsi temiz. Kural: Derleme listesi ile doğrulama listesi ayrı tutuluyorsa ikisi otomatik karşılaştırılır; \"listeye eklemeyi unutma\" notu koruma değildir. Koruma: `kesit-powerbi` `kaynak` dalı `tests/yolval.js`: `index.html`'deki her `cNN` ders dosyası `exval.js`, `snip.js` ve `longest.js` listelerinde yoksa SORUN verir (bozuk listeyle denendi). Diğer 9 doğrulayıcı için otomatik değil: yalnız bilgi amaçlı (dups, weak, claims…), ders alıştırmasını denetlemiyorlar.",
@@ -15452,7 +15517,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-171k",
+      "id": "kq-hata-defteri-172k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Yeni ders dosyası derleme listesine (`build/build.sh`) eklenirken doğrulayıcıların sabit listeleri unutuldu; NASIL.md \"listelere de ekle\" diyordu ama bu bir hatırlatmaydı. Ne yaparsın?",
       "cevap": "Derleme listesi ile doğrulama listesi ayrı tutuluyorsa ikisi otomatik karşılaştırılır; \"listeye eklemeyi unutma\" notu koruma değildir. Koruma: `kesit-powerbi` `kaynak` dalı `tests/yolval.js`: `index.html`'deki her `cNN` ders dosyası `exval.js`, `snip.js` ve `longest.js` listelerinde yoksa SORUN verir (bozuk listeyle denendi). Diğer 9 doğrulayıcı için otomatik değil: yalnız bilgi amaçlı (dups, weak, claims…), ders alıştırmasını denetlemiyorlar.",
@@ -15477,7 +15542,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-172",
+      "id": "kq-hata-defteri-173",
       "tur": "yaz",
       "soru": "Belgelerde eskimiş sayılar: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Model başarı oranları, öneri kapasitesi (≈600 → ölçülen ≈800) ve PBIX satırı belgelerde eski hâlleriyle duruyordu; site İvme'yi hâlâ \"iki sürüm\" diye anlatıyordu. Kök neden: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Düzeltme: Sayılar yeniden ölçüldü (üç farklı tarihte aynı sonuç) ve bütün belgelerde eşitlendi. Kural: Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -15518,7 +15583,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-172k",
+      "id": "kq-hata-defteri-173k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı. Ne yaparsın?",
       "cevap": "Bir sayıyı belgeye yazarken nereden ve ne zaman ölçüldüğünü yanına yaz; ürün kararı değişince (tek paket gibi) bütün belgelerde ve sitede ara (`grep`). Koruma: Hâkimiyet kaynak denetimi (alıntılar CI'da); haftalık radarın kitap kontrolü.",
@@ -15542,7 +15607,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-173",
+      "id": "kq-hata-defteri-174",
       "tur": "yaz",
       "soru": "Doğrulanmamış iddia el kitabına giriyordu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: İlk taslakta İvme'nin çakışmada \"kayıt değişti\" mesajı verdiği yazıldı (kod 409 döndürüyor); bir projenin yük testinde darboğazın işlemci olduğu yazıldı (ölçüm yoktu); bir Windows testi dersi başka bir dersle karıştırıldı. Kök neden: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Düzeltme: İddialar kodla düzeltildi ya da çıkarıldı. Kural: \"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `tools/kitapcik-iddia-kontrol.py` (site kontrolü, her PR; test: `tools/test_kitapcik_iddia.py`): her \"Senin projelerinde\" paragrafı kod yolu, PR numarası, tarih ya da [doğrulanacak] gösterir. 14.12.2026'daki kaynaksız satırlar tabanda (`tools/kitapcik-iddia-taban.json`); yeni ya da değişen satır kurala uymalı, taban yalnız küçülür. Soru bankalarındaki alıntıları `tools/ogrenme-kontrol.mjs` koda karşı denetler.",
@@ -15583,7 +15648,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-173k",
+      "id": "kq-hata-defteri-174k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu. Ne yaparsın?",
       "cevap": "\"Senin projelerinde\" satırındaki her sayı ve davranış kodda ya da belgede bulunmadan yazılmaz; bulunamazsa [doğrulanacak] denir ya da cümle çıkarılır. Koruma: `tools/kitapcik-iddia-kontrol.py` (site kontrolü, her PR; test: `tools/test_kitapcik_iddia.py`): her \"Senin projelerinde\" paragrafı kod yolu, PR numarası, tarih ya da [doğrulanacak] gösterir. 14.12.2026'daki kaynaksız satırlar tabanda (`tools/kitapcik-iddia-taban.json`); yeni ya da değişen satır kurala uymalı, taban yalnız küçülür. Soru bankalarındaki alıntıları `tools/ogrenme-kontrol.mjs` koda karşı denetler.",
@@ -15607,7 +15672,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-174",
+      "id": "kq-hata-defteri-175",
       "tur": "yaz",
       "soru": "Yeni ürün kararı bütün belgelere yayılmadı (tekrar): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: \"İki sürüm\" kararı \"tek paket, MCP varsayılan kapalı\" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti. Kök neden: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. **Tekrar (8 Aralık 2026):** İngilizce Atölyesi kelime tekrarını sabit kutulardan FSRS-6'ya geçirdi (30 Kasım) ama ders sonu ekranı, Tekrar ekranı, kelime gücü açıklaması, İngilizce tur ve README \"10 dakika, 1, 3, 7, 21 gün\" demeye devam etti. Kullanıcı gözüyle inceleme buldu; ifade `eski-kararlar.json`'a eklendi. **İkinci tekrar (8 Aralık 2026, aynı gün):** Kural yalnız uygulama deposunu tarıyordu; site proje metni (`projects.ts` iki madde ve bir ekran açıklaması) ve tanıtım videosu eski aralıkları anlatmaya devam etti. Tanıtım videosu yenilenirken görüldü. Kural: Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar. İkinci tekrardan sonra güçlendirildi: ysfdurak.com'da her karar, `depolar` listesinde site olmasa da `src/data/projects.ts`'de aranır (`test_eski_karar.py`, CI'da). Tanıtım videosu metni `projects.ts`'den üretildiği için o da kapsanır; eski video yeniden üretilmeden kalabilir, bu yüzden kural listesine \"tanıtım videosunu yeniden üret\" maddesi eklendi.",
@@ -15649,7 +15714,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-174k",
+      "id": "kq-hata-defteri-175k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu. **Tekrar (8 Aralık 2026):** İngilizce Atölyesi kelime tekrarını sabit kutulardan FSRS-6'ya geçirdi (30 Kasım) ama ders sonu ekranı,… Ne yaparsın?",
       "cevap": "Ürün kararı değiştiğinde bir \"nerelerde anlatılıyor\" listesi çıkar: README, proje rehberi, site (`projects.ts`), mülakat kartı, Hâkimiyet soruları, tanıtım videosu. Eski ifade `araclar/guvenlik/eski-kararlar.json`'a eklenir. Koruma: `eski_karar.py`: site kontrolünde her PR'da ve haftalık taramada bütün depolarda eski ifadeyi arar. İkinci tekrardan sonra güçlendirildi: ysfdurak.com'da her karar, `depolar` listesinde site olmasa da `src/data/projects.ts`'de aranır (`test_eski_karar.py`, CI'da). Tanıtım videosu metni `projects.ts`'den üretildiği için o da kapsanır; eski video yeniden üretilmeden kalabilir, bu yüzden kural listesine \"tanıtım videosunu yeniden üret\" maddesi eklendi.",
@@ -15674,7 +15739,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-175",
+      "id": "kq-hata-defteri-176",
       "tur": "yaz",
       "soru": "Ortak kitapçıklar yüzeysel kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi. Kök neden: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Düzeltme: Her ortak kitapçığa \"Sıfırdan\" bölümü; ince kitapçıklar genişletildi; çekilecek ekran görüntüleri listesi (`docs/ogrenme/EKRAN_LISTESI.md`). Kural: Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -15716,7 +15781,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-175k",
+      "id": "kq-hata-defteri-176k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: \"Derinlik\" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi. Ne yaparsın?",
       "cevap": "Ortak konu kitapçığı temelden ileriye bütün konuyu ve aracın bütün menülerini anlatır; kullanmadıklarımız da ne işe yaradığı ve ne zaman gerekeceğiyle yazılır. Ekran görüntüsünü kullanıcıdan isteme; bilgisayar bağlıyken kendin çek, maskele. Konuşmalarda yapılan işlemler (Cloudflare ayarı, sunucu komutu, GitHub ayarı) geçmiş sohbetlerde aranır ve \"Bizim yaptıklarımız\" bölümüne nedeni ve dersiyle yazılır. Koruma: `tools/ogrenme-kitapcik.py` ortak kitapçık \"## Sıfırdan\" ile başlamıyorsa, 14 maddeden azsa ya da işlem yaptığımız araçlarda (sunucu, Cloudflare, GitHub, PowerShell, yapay zekâ, kimlik, MCP) \"## Bizim yaptıklarımız\" bölümü yoksa üretimi durdurur.",
@@ -15741,7 +15806,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-176",
+      "id": "kq-hata-defteri-177",
       "tur": "yaz",
       "soru": "Soru bankası çok satırlı cevapları yarım aldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu. Kök neden: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Düzeltme: Üreteç devam satırını 3 boşlukla da tanıyor. Kural: Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: `emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).",
@@ -15782,7 +15847,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-176k",
+      "id": "kq-hata-defteri-177k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu. Ne yaparsın?",
       "cevap": "Metinden veri üreten her betik, kaynakta kaç öğe varsa çıktıda da o kadar olduğunu ve her öğenin sonuna kadar alındığını kendisi saymalı. Koruma: `emanet/tools/ogrenme-kontrol.mjs` (İvme ve Measure Sieve'de aynı kopya) her PR'da: kaynak belgede `## Cevaplar` bölümü varsa numaralı sorunun cevabı o maddenin tamamıyla (girintili devam satırları dahil) aynı olmalı; em-3'ün eski yarım cevabıyla bozularak denendi, düştü (emanet #36).",
@@ -15806,7 +15871,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-177",
+      "id": "kq-hata-defteri-178",
       "tur": "yaz",
       "soru": "Yeni kurala var olan kural numarası verildi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Duyarlılık tablosuna R10.11 numarası verildi; R10.11 açık bir kurala (Yorgunluk) aitti. Kodda ve ekranda yanlış kural numarası görünecekti. Kök neden: Numara belgeye bakılmadan \"sıradaki\" sanılarak verildi; belge testi yalnız kodda geçen numaranın belgede olduğunu denetliyor, adın uyduğunu değil. Düzeltme: R10.12; belge–kod eşitleme kaydına yazıldı. Kural: Yeni kural numarası belgedeki son satırdan alınır ve satır önce belgeye eklenir, sonra koda yazılır. Koruma: WDL `tests/unit.test.js` \"kural setleri: …koddaki her kural belgede\" (numaranın varlığı). Ad uyumu otomatik denetlenmiyor: koddaki yorumlar serbest cümle, denemede 64 yorumdan 19'u yanlış alarm verdi.",
@@ -15846,7 +15911,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-177k",
+      "id": "kq-hata-defteri-178k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Numara belgeye bakılmadan \"sıradaki\" sanılarak verildi; belge testi yalnız kodda geçen numaranın belgede olduğunu denetliyor, adın uyduğunu değil. Ne yaparsın?",
       "cevap": "Yeni kural numarası belgedeki son satırdan alınır ve satır önce belgeye eklenir, sonra koda yazılır. Koruma: WDL `tests/unit.test.js` \"kural setleri: …koddaki her kural belgede\" (numaranın varlığı). Ad uyumu otomatik denetlenmiyor: koddaki yorumlar serbest cümle, denemede 64 yorumdan 19'u yanlış alarm verdi.",
@@ -15869,7 +15934,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-178",
+      "id": "kq-hata-defteri-179",
       "tur": "yaz",
       "soru": "REBA rehberi \"Tabloda kesiştirilir\" diyordu, tablo sayfada yoktu: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı \"tablodan\" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89). Kök neden: Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi. Düzeltme: Tablolar, sayfa içi hesaplayıcı (`public/js/hesaplayicilar.js`), Excel ve PDF formlar, kaynakça. Kural: \"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez. Koruma: `scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.",
@@ -15915,7 +15980,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-178k",
+      "id": "kq-hata-defteri-179k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Rehberler Duruş'a yönlendirmek için yazılmıştı; \"bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?\" diye denenmedi. Ne yaparsın?",
       "cevap": "\"Nasıl hesaplanır\" rehberi, okuyanın kendi sayılarıyla sonuca varması için gereken bütün tablo ve formülleri içerir; uygulama bağlantısı eksik bilginin yerine geçmez. Koruma: `scripts/hesaplayicilar.test.mjs` (site kontrolü): rehberlerdeki örnek sonuçlar, basılı REBA tablolarının koddaki tablolarla aynılığı ve form dosyalarının varlığı.",
@@ -15944,7 +16009,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-179",
+      "id": "kq-hata-defteri-180",
       "tur": "yaz",
       "soru": "300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres \"Keşfedildi, dizine eklenmedi\" durumundaydı. Kök neden: Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı. Düzeltme: Yalnız gösterim alan 20 kelime dizine açık; 280'i `noindex,follow` taşır ve site haritasında yok. Sayfalar ziyaretçi için durur. Kural: Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür. Koruma: İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.",
@@ -15989,7 +16054,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-179k",
+      "id": "kq-hata-defteri-180k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı. Ne yaparsın?",
       "cevap": "Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür. Koruma: İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.",
@@ -16017,7 +16082,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-180",
+      "id": "kq-hata-defteri-181",
       "tur": "yaz",
       "soru": "Aynı iddia sitede iki farklı sayıyla yazıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Measure Sieve 22 ve 43 test, Sorgu Haritası aynı sayfada 89 ve 90 test yazıyordu. Emanet hem \"1000 kişide hata yok\" hem \"yük testi yapılmadı\" diyordu. Gizlilik politikasının ölçüm listelerinde beş uygulama yoktu. Kök neden: Aynı gerçek birden çok dosyada elle yazılıydı; biri güncellenince ötekiler kaldı. Düzeltme: Test sayısı `testSayisi()`, yük ve pilot listeleri `guvence.ts` ile `rota.json`, ölçüm listesi `kapsam.json`'dan üretiliyor. Kural: Bir sayı ya da liste ikinci bir yerde gerekiyorsa kopyalanmaz, kaynaktan üretilir. Koruma: `scripts/iddialar.test.mjs` (site kontrolü): elle yazılmış test sayısı, eksik uygulama adı ve küme farkı PR'ı durdurur. Sayının öteki depodaki gerçekle aynı olduğunu denetlemez, çünkü o testler bu depoda koşmaz; sayının tarihi (`TEST_GUNU`) sayfada yazar.",
@@ -16061,7 +16126,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-180k",
+      "id": "kq-hata-defteri-181k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı gerçek birden çok dosyada elle yazılıydı; biri güncellenince ötekiler kaldı. Ne yaparsın?",
       "cevap": "Bir sayı ya da liste ikinci bir yerde gerekiyorsa kopyalanmaz, kaynaktan üretilir. Koruma: `scripts/iddialar.test.mjs` (site kontrolü): elle yazılmış test sayısı, eksik uygulama adı ve küme farkı PR'ı durdurur. Sayının öteki depodaki gerçekle aynı olduğunu denetlemez, çünkü o testler bu depoda koşmaz; sayının tarihi (`TEST_GUNU`) sayfada yazar.",
@@ -16088,7 +16153,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-181",
+      "id": "kq-hata-defteri-182",
       "tur": "yaz",
       "soru": "Rehber metni görselinden ve kendi ölçeğinden ayrıştı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Pareto görselinde ilk sıra hidrolik kaçakken metin aküyü sıraladı; FMEA örneğinde aynı kontrol 6 ve 4 puan aldı; standart iş örneğinde etiket, makine paleti sararken yapıştırılıyordu; Türkçe REBA arkaya eğilen boyunda sınırı yanlış yazdı. Kök neden: Çizimler uygulama ekranlarıyla değiştirilirken çevredeki metin eski çizime göre kaldı. Örneklerin kendi kuralına uyduğu denetlenmiyordu. Düzeltme: Metin görsele uyduruldu, örnekler yeniden hesaplandı, REBA Hignett ve McAtamney (2000) ile düzeltildi. Kural: Görsel değişince altyazısı, önceki ve sonraki paragraf yeniden okunur. Örnek, sayfadaki kurala göre hesaplanır. Koruma: `scripts/hesaplayicilar.test.mjs` (FMEA çarpımları ve aynı kontrole aynı puan, OEE oranları, standart iş sırası, REBA ve NIOSH metinleri). Görseldeki sayılar makinece okunmadığı için görsel-metin uyumu otomatik denetlenmez.",
@@ -16134,7 +16199,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-181k",
+      "id": "kq-hata-defteri-182k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Çizimler uygulama ekranlarıyla değiştirilirken çevredeki metin eski çizime göre kaldı. Örneklerin kendi kuralına uyduğu denetlenmiyordu. Ne yaparsın?",
       "cevap": "Görsel değişince altyazısı, önceki ve sonraki paragraf yeniden okunur. Örnek, sayfadaki kurala göre hesaplanır. Koruma: `scripts/hesaplayicilar.test.mjs` (FMEA çarpımları ve aynı kontrole aynı puan, OEE oranları, standart iş sırası, REBA ve NIOSH metinleri). Görseldeki sayılar makinece okunmadığı için görsel-metin uyumu otomatik denetlenmez.",
@@ -16163,7 +16228,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-182",
+      "id": "kq-hata-defteri-183",
       "tur": "yaz",
       "soru": "Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: 390 px ekranda \"Geri bildirim ver\" düğmesi alt gezinme çubuğundaki \"Profil\" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi. Kök neden: Düğme her sayfada alttan 16 px'e sabitti; şablon testinin sayfasında alt menü yoktu. Düzeltme: Düğme, altında alta yapışık ve düğme/bağlantı içeren sabit bir çubuk varsa onun üstüne çıkar; çubuk sonradan çizilirse ya da gizlenirse yeri güncellenir. Bütün kopyalar eşitlendi. Kural: Sayfaya sonradan eklenen sabit (fixed) öğe, alt menüsü olan bir sayfada 390 px'te denenir; kontrol öğesinin görünmesi yetmez, ortasına gerçekten tıklanır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince yerine dönüş, düz bildirimde yer değişmemesi. Kopyalar `tara.py` `kopya-sapma` ile bağlı.",
@@ -16209,7 +16274,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-182k",
+      "id": "kq-hata-defteri-183k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Düğme her sayfada alttan 16 px'e sabitti; şablon testinin sayfasında alt menü yoktu. Ne yaparsın?",
       "cevap": "Sayfaya sonradan eklenen sabit (fixed) öğe, alt menüsü olan bir sayfada 390 px'te denenir; kontrol öğesinin görünmesi yetmez, ortasına gerçekten tıklanır. Koruma: `sablonlar/geri-bildirim/test_geri_bildirim.py` (site kontrolü): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince yerine dönüş, düz bildirimde yer değişmemesi. Kopyalar `tara.py` `kopya-sapma` ile bağlı.",
@@ -16238,7 +16303,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-183",
+      "id": "kq-hata-defteri-184",
       "tur": "yaz",
       "soru": "Geri bildirim düğmesi telefonda alt menüyü örttü (tekrar: resmî demo, olcum.js): ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Bir önceki kayıtta şablon düzeltilmişti, ama resmî demolarda köşe düğmesini `olcum.js` çiziyor. Kıvılcım'da 390 px'te düğme (üst kenar 780 px) alt menünün (775 px) üstüne biniyordu. Kök neden: Aynı düğmenin iki uygulaması var (resmî demo için `olcum.js`, kurum için şablon). Düzeltme yalnız birine yapıldı; iki dosya birbirinin kopyası olmadığı için `kopya-sapma` farkı göremez. Düzeltme: Şablondaki alt çubuk izleyicisi `olcum.js`'e taşındı. Kaydırırken gizlenen düğme aşağı kaydığı için ölçüm düğmenin normal yerine göre yapılıyor. Yerel Kıvılcım'da düğme 711–759 px'e çıktı, menü 775 px'ten başlıyor. Kural: Geri bildirim düğmesinde yapılan her düzeltme iki dosyaya birlikte yapılır: `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js`. Birinin testine giren senaryo ötekinin testine de girer. Koruma: `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (site kontrolünde, şablon testinin yanında): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince dönüş, düz bildirimde yer değişmemesi, `data-dugme=\"yok\"` iken hata olmaması. İki dosyayı tek kaynağa indirmek bu turda yapılmadı: resmî betik ölçüm de taşıyor, şablon ağ isteği göndermemeli.",
@@ -16284,7 +16349,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-183k",
+      "id": "kq-hata-defteri-184k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Aynı düğmenin iki uygulaması var (resmî demo için `olcum.js`, kurum için şablon). Düzeltme yalnız birine yapıldı; iki dosya birbirinin kopyası olmadığı için `kopya-sapma` farkı göremez. Ne yaparsın?",
       "cevap": "Geri bildirim düğmesinde yapılan her düzeltme iki dosyaya birlikte yapılır: `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js`. Birinin testine giren senaryo ötekinin testine de girer. Koruma: `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (site kontrolünde, şablon testinin yanında): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince dönüş, düz bildirimde yer değişmemesi, `data-dugme=\"yok\"` iken hata olmaması. İki dosyayı tek kaynağa indirmek bu turda yapılmadı: resmî betik ölçüm de taşıyor, şablon ağ isteği göndermemeli.",
@@ -16313,7 +16378,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-184",
+      "id": "kq-hata-defteri-185",
       "tur": "yaz",
       "soru": "İlk ekran betik ve API yanıtı bitene kadar boş kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) bütçeyi (4000 ms) aştı: Destek 5028, Emanet 4539, Kesit 4384 ms. Emanet bir gün önce katalog çıkarılarak \"düzeltilmişti\"; yerelde 2,63 sn ölçülmüş, canlıda 4,5 sn çıkmıştı. Kök neden: Emanet'te ve Destek'te sayfanın hiç değişmeyen metni bile `app.js` inip API yanıtları sırayla gelince çiziliyordu. Yerel ölçümde ağ gecikmesi olmadığı için bu zincir görünmedi. Kesit'te kartlar 100–160 KB'lık tam boy PNG gösteriyordu ve ilk kart `loading=\"lazy\"` idi. Düzeltme: Emanet'te menü, başlık ve giriş cümlesi HTML'de gelir. Destek demosunda giriş kartı derlemede aynı bileşenden üretilir, sunucu `/api/startup` yanıtıyla birlikte sayfaya koyar, React kartı devralır (silip yeniden çizince tarayıcı onu yeni öğe sayıyor, kazanç sıfır oluyordu). Kesit kartları 800 px WebP. Yerelde, 130 ms gecikmeyle: Emanet 2,43 → 1,19 sn, Destek 2,85 → 2,13 sn; Kesit (gecikmesiz) 3,90 → 2,25 sn. Kural: İlk ekranın değişmeyen metni HTML'de gelir; betik onu silmez, devralır. Açılış ölçümü yerelde ağ gecikmesiyle yapılır ve \"düzeldi\" demeden önce canlı gece ölçümüne bakılır. Koruma: `emanet/tests/test_acilis.py` (betiksiz görünür, uygulamanın çizdiğiyle aynı), `destek-merkezi/tests/demo.test.mjs` (kart HTML'de, dilinde), `ysfdurak.github.io/tools/kart-gorseli.py --kontrol` (kart görseli kaynağıyla güncel), her PR'da; bütçeyi her gece `.github/workflows/istemci-performans.yml` ölçer.",
