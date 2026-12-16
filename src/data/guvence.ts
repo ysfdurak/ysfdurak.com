@@ -149,7 +149,7 @@ export const GUVENCE: Record<string, Guvence> = {
     veri: CIHAZDA('Proje ve dosya sunucuya gitmez; projeler sizin tarayıcınızda saklanır.', 'Projects and files never go to the server; projects are stored in your browser.'),
   },
   'sirdas-veri-maskeleme': {
-    islev: test(50, 'Office dosyalarındaki gizli alanlar dahil bilinen sızıntı yollarına karşı denenir.', 'Tried against known leak paths, including hidden fields in Office files.'),
+    islev: test(165, 'Office dosyalarındaki gizli alanlar dahil bilinen sızıntı yollarına karşı denenir.', 'Tried against known leak paths, including hidden fields in Office files.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Hesap gerekmez; veri bilgisayarınızdan çıkmaz; araç hiçbir şeyi yapay zekâya göndermez.', 'No account needed; data never leaves your computer and the tool sends nothing to an AI.'),
@@ -179,13 +179,13 @@ export const GUVENCE: Record<string, Guvence> = {
     veri: CIHAZDA('Kendi dosyanızı yükleseniz de hesap tarayıcınızda yapılır; dosya hiçbir sunucuya gitmez.', 'Even with your own file, processing happens in your browser; the file never goes to a server.'),
   },
   'butce-sapmasi': {
-    islev: test(151, 'Python, Power Query ve Excel makrosu aynı veride kuruşu kuruşuna aynı sonucu verdi (Windows’ta gerçek Excel’de; makronun kendi testi 188/188).', 'Python, Power Query and the Excel macro gave the same result to the cent on the same data (in real Excel on Windows; the macro’s own test 188/188).'),
+    islev: test(193, 'Python, Power Query ve Excel makrosu aynı veride kuruşu kuruşuna aynı sonucu verdi (Windows’ta gerçek Excel’de; makronun kendi testi 188/188).', 'Python, Power Query and the Excel macro gave the same result to the cent on the same data (in real Excel on Windows; the macro’s own test 188/188).'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Demo sentetik veriyle açılır; dosyalar hiçbir yere gönderilmez.', 'The demo opens with synthetic data; files are not sent anywhere.'),
   },
   'measure-sieve': {
-    islev: test(44, 'Gerçek Power BI Desktop’ta uçtan uca 10/10 adım geçti; silmeden sonra rakamlar değişmiyor.', 'Passed 10/10 steps end to end in real Power BI Desktop; figures stay the same after removal.'),
+    islev: test(119, 'Gerçek Power BI Desktop’ta uçtan uca 10/10 adım geçti; silmeden sonra rakamlar değişmiyor.', 'Passed 10/10 steps end to end in real Power BI Desktop; figures stay the same after removal.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: DOSYA_CIKMAZ,
