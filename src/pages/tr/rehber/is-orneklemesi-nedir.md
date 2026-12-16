@@ -66,7 +66,7 @@ Yorum: operatörün zamanının yaklaşık beşte biri beklemeyle geçiyor. Bu o
 
 <figure class="rehber-gorsel">
   <a href="/img/video-zaman-etudu/is-orneklemesi.webp" title="Büyük boyutta aç"><img src="/img/video-zaman-etudu/is-orneklemesi.webp" width="1440" height="900" alt="Video İş Etüdü iş örneklemesi ekranı: gözlem kategorileri, payları ve güven aralıkları" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nde iş örneklemesi: rastgele anlarda yapılan gözlemler kategorilere ayrılır, her payın güven aralığı gözlem sayısıyla birlikte daralır.</figcaption>
+  <figcaption>Video İş Etüdü'nde iş örneklemesi: rastgele anlarda yapılan gözlemler kategorilere ayrılır, her payın güven aralığı gözlem sayısıyla birlikte daralır. Tekstil kontrol masasındaki bu kayıtta 40 gözlem var; ±5 puanlık hedef için 350 gerekiyor.</figcaption>
 </figure>
 
 ## 4. Kaç gözlem gerekir?

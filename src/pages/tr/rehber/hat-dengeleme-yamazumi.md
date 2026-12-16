@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Hat dengeleme nedir? Yamazumi grafiği ve denge verimi (örnekli)"
 description: "Hat dengeleme adım adım: takt zamanı, en az istasyon sayısı, denge verimi ve Yamazumi grafiği. Darboğazı olan bir paketleme hattının yeniden dengelenmesi örneği."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/video-zaman-etudu/og.jpg"
 alt: "/en/guides/yamazumi-line-balancing/"
 tool:
@@ -87,8 +87,8 @@ Adım sırası korunarak her kişiye takt dolana kadar adım verilir:
 Kişi sayısı değişmeden çıktı yaklaşık **%57 arttı**.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/hat-dengeleme/vze-yamazumi.webp" title="Büyük boyutta aç"><img src="/img/rehber/hat-dengeleme/vze-yamazumi.webp" width="1400" height="522" alt="Video İş Etüdü yamazumi grafiği: dört istasyon, takt 6 saniye; toplama adımının bulunduğu ikinci istasyon 6,9 saniyeyle taktı aşıyor, denge verimi yüzde 61" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün hat dengeleme ekranı (demo etüdü, sentetik veri): kesikli çizgi takt. Taktı aşan istasyon darboğazdır; iş bölünmeden ya da kısaltılmadan hat takti tutamaz.</figcaption>
+  <a href="/img/rehber/hat-dengeleme/vze-yamazumi.webp" title="Büyük boyutta aç"><img src="/img/rehber/hat-dengeleme/vze-yamazumi.webp" width="1400" height="642" alt="Video İş Etüdü yamazumi grafiği: üç istasyon, takt 6 saniye; toplama adımının bulunduğu ikinci istasyon 6,9 saniyeyle taktı aşıyor, denge verimi yüzde 69" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün hat dengeleme ekranı (demo etüdü, sentetik veri): kesikli çizgi takt. Taktı aşan istasyon darboğazdır; iş bölünmeden ya da kısaltılmadan hat taktı tutamaz. Tarama, toplama sırasında yapıldığı (eşzamanlı) için yüke ayrıca eklenmez.</figcaption>
 </figure>
 
 ## Dengeleme yetmediğinde

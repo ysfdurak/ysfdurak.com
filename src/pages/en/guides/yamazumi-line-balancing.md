@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Yamazumi chart and line balancing: meaning, calculator and worked example"
 description: "What a Yamazumi chart means and how to balance a line: balance efficiency calculator, takt time, minimum stations and a packing line raised from 164 to 257 cartons an hour."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/video-zaman-etudu/og.jpg"
 topic: "Yamazumi & balance efficiency"
 group: "time-study"
@@ -86,8 +86,8 @@ Each column is one station or person; its blocks are the steps assigned to it, s
 Colour the blocks as value-adding (VA), necessary but non-value-adding (NNVA) and waste (NVA), and the chart also shows where improvement will pay off. It is a good tool for a team discussion: everyone can see why a step should move.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/hat-dengeleme/vze-yamazumi-en.webp" title="Open full size"><img src="/img/rehber/hat-dengeleme/vze-yamazumi-en.webp" width="1400" height="539" alt="Video Work Study Yamazumi chart: four stations against a 6-second takt; station 2 with the picking step at 6.9 seconds is over takt, balance efficiency 60.9%" loading="lazy" decoding="async" /></a>
-  <figcaption>The line-balancing screen of Video Work Study (demo study, synthetic data). The dashed line is takt. Station 2 is over takt because one step, picking, is longer than takt on its own.</figcaption>
+  <a href="/img/rehber/hat-dengeleme/vze-yamazumi-en.webp" title="Open full size"><img src="/img/rehber/hat-dengeleme/vze-yamazumi-en.webp" width="1400" height="619" alt="Video Work Study Yamazumi chart: three stations against a 6-second takt; station 2 with the picking step at 6.9 seconds is over takt, balance efficiency 68.8%" loading="lazy" decoding="async" /></a>
+  <figcaption>The line-balancing screen of Video Work Study (demo study, synthetic data). The dashed line is takt. Station 2 is over takt because one step, picking, is longer than takt on its own. Scanning is done during picking (concurrent), so it is not added to the load.</figcaption>
 </figure>
 
 ## Rebalancing
