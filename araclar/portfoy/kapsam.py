@@ -124,6 +124,13 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
     return bulgular
 
 
+def ekran_testsiz(envanter, depo_klasoru):
+    """Ortak ekran testleri (sablonlar/ekran-testleri) henüz girmemiş arayüzlü depolar. Projelere sırayla, tarama PR'ıyla
+    ekleniyor (Aralık 2026); bitene kadar eksik sayılmaz, yalnız listelenir. Bitince denetle() içine alınmalı."""
+    return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps"} and "ekran" not in b.get("muaf", {})
+            and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "ekran", "ekran.json"))]
+
+
 def main():
     env = oku_json("araclar/portfoy/envanter.json")["depolar"]
     hesap_yol = secenek("hesap")
@@ -132,6 +139,9 @@ def main():
     print("# Portföy kapsam denetimi\n")
     print(f"Envanter: {len(env)} depo. Hesap listesi: {'verildi' if hesap is not None else 'verilmedi (yalnız envanter)'}. "
           f"Depo içi: {'denetlendi' if secenek('depolar') else 'denetlenmedi'}.\n")
+    if secenek("depolar"):
+        yok = ekran_testsiz(env, secenek("depolar"))
+        print(f"Ekran testi (tests/ekran) bekleyen: {', '.join(yok) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
         return 0
