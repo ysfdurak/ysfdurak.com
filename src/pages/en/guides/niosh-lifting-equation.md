@@ -119,7 +119,7 @@ A worker picks a 12 kg carton without handles from a pallet 15 cm above the floo
 In these conditions the recommended limit is 6.5 kg and the carton weighs almost twice that. **The risk is increased and the task should be improved.**
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/niosh/durus-niosh-sonuc-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-sonuc-en.webp" width="1151" height="945" alt="Duruş NIOSH result: lifting index 1.84, increased risk; HM 0.63, VM 0.82, DM 0.89, AM 0.90, FM 0.72, CM 0.95; RWL 6.52 kg" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/niosh/durus-niosh-sonuc-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-sonuc-en.webp" width="1400" height="467" alt="Duruş NIOSH result: lifting index 1.84, increased risk; HM 0.63, VM 0.82, DM 0.89, AM 0.90, FM 0.72, CM 0.95; RWL 6.52 kg" loading="lazy" decoding="async" /></a>
   <figcaption>The example in Duruş: RWL 6.52 kg and LI 1.84, with every multiplier shown so you can see which condition costs the most.</figcaption>
 </figure>
 
@@ -152,7 +152,7 @@ The smallest multiplier is the condition that raises the risk most. In the examp
 One change brings the task under the limit. Switching to a crate with handles lowers LI further, to about 0.88.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/niosh/durus-niosh-senaryo-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-senaryo-en.webp" width="1151" height="761" alt="Duruş scenario comparison: horizontal distance 40 to 30, hand height 15 to 72, vertical travel 60 to 25, twist 30 to 0; NIOSH lifting index 1.84 to 0.92" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/niosh/durus-niosh-senaryo-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-senaryo-en.webp" width="1095" height="705" alt="Duruş scenario comparison: horizontal distance 40 to 30, hand height 15 to 72, vertical travel 60 to 25, twist 30 to 0; NIOSH lifting index 1.84 to 0.92" loading="lazy" decoding="async" /></a>
   <figcaption>The lift-table scenario in Duruş: LI drops from 1.84 to 0.92. Several options can be compared side by side before anything is bought or moved.</figcaption>
 </figure>
 
@@ -165,7 +165,7 @@ One change brings the task under the limit. Switching to a crate with handles lo
 
 ## Doing the calculation in an app
 
-[Duruş](https://durus.ysfdurak.com/en/) calculates the NIOSH lifting equation and the composite index for mixed tasks, ranks the weakest multipliers with a suggested control for each, and lets you test scenarios before changing the workplace. Results export to Excel or PDF. The example in this guide was checked against Duruş.
+[Duruş](https://durus.ysfdurak.com/en/) calculates the NIOSH lifting equation and the composite index for mixed tasks, ranks the weakest multipliers with a suggested control for each, and lets you test scenarios before changing the workplace. Each measurement is shown on a drawing as you enter it. Results export as a one-page Excel or PDF form. The example in this guide was checked against Duruş.
 
 ## References
 

@@ -2,11 +2,11 @@
 layout: ../../../layouts/Guide.astro
 title: "OWAS nedir? Duruş kodları ve eylem kategorileri (örnekli)"
 description: "OWAS yöntemi: sırt, kol, bacak ve yük kodlarıyla dört haneli duruş kodu ve eylem kategorisi. Depo örnekleri ve REBA ile karşılaştırma."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
-  cta: "Fotoğraf veya videodan OWAS kodunu REBA ve RULA ile birlikte otomatik bulun."
+  cta: "“Çok sayıda duruş”u seçin; OWAS kodu ve kategorisi fotoğraf ya da video karesinden otomatik çıksın."
   url: "https://durus.ysfdurak.com/"
   project: "/tr/projeler/durus-ergonomi-analizi/"
   shot: "/img/durus/durus-analizi.webp"
@@ -81,8 +81,8 @@ Dört haneli kod, OWAS'ın sabit tablosunda bir kategoriye karşılık gelir.
 Palet örneğinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) 10'dan 5'e inerken OWAS 3. kategoriden 1. kategoriye iner. İki yöntem aynı yönde sonuç verir. OWAS daha kaba ama çok daha hızlıdır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/owas/durus-owas-kod.webp" title="Büyük boyutta aç"><img src="/img/rehber/owas/durus-owas-kod.webp" width="1051" height="1507" alt="Duruş OWAS ekranı: sırt 2 eğik, kollar 1 iki kol omuz altında, bacaklar 4 iki diz bükük, yük 2; duruş kodu 2-1-4-2, eylem kategorisi 3" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş, örnek karedeki koli alma duruşunu OWAS ile kodluyor: 2-1-4-2, kategori 3 (belirgin zararlı). Kodlar otomatik önerilir, gözlemci değiştirebilir.</figcaption>
+  <a href="/img/rehber/owas/durus-owas-kod.webp" title="Büyük boyutta aç"><img src="/img/rehber/owas/durus-owas-kod.webp" width="1400" height="536" alt="Duruş OWAS sonucu: eklem noktaları işaretli kare; sırt 2 eğik, kollar 1 iki kol omuz altında, bacaklar 4 iki diz bükük, yük 2; duruş kodu 2-1-4-2, eylem kategorisi 3" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş, örnek karedeki koli alma duruşunu OWAS ile kodluyor: 2-1-4-2, kategori 3 (belirgin zararlı). Kodlar açılardan otomatik önerilir; gözlemci bir önceki adımda değiştirebilir.</figcaption>
 </figure>
 
 ## OWAS'ı iş örneklemesiyle kullanmak
@@ -108,4 +108,4 @@ Ayrıntılı karşılaştırma için [RULA ve REBA farkı rehberine](/tr/rehber/
 
 ## Uygulamada OWAS
 
-[Duruş](https://durus.ysfdurak.com/) fotoğraf ya da video karesinden eklemleri bulur ve OWAS kodunu REBA ve RULA ile birlikte otomatik çıkarır. Videonun tamamını aralıklarla tarayarak vardiyadaki yüksek riskli süre payını da hesaplar. Bu yazıdaki kodlar ve kategoriler Duruş'un OWAS tablosuyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) iş türü olarak “Çok sayıda duruş” seçildiğinde fotoğraf ya da video karesinden eklemleri bulur ve OWAS kodunu otomatik çıkarır. Videonun tamamını aralıklarla tarayarak vardiyadaki yüksek riskli süre payını da hesaplar. Bu yazıdaki kodlar ve kategoriler Duruş'un OWAS tablosuyla doğrulandı.

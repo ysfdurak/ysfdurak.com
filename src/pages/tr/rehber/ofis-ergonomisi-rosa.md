@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Ofis ergonomisi ve ROSA yöntemi: masa başı risk puanı nasıl hesaplanır?"
 description: "Ofis ergonomisi kontrol noktaları ve ROSA (Rapid Office Strain Assessment) yöntemi: sandalye, ekran, telefon, fare ve klavye puanları, örnek hesap ve düzenleme önerileri."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
@@ -34,8 +34,8 @@ tool:
 </figure>
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1151" height="629" alt="Duruş ROSA formu sonucu: sandalye 3, çevre birimleri 2, ROSA 3, izlenmeli" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş'un ROSA formu sonucu nasıl hesapladığını gösterir: sandalye ve çevre birimleri ayrı puanlanır, büyük olan ROSA puanı olur; 5 ve üzeri eylem düzeyidir.</figcaption>
+  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1400" height="501" alt="Duruş ROSA sonucu: sandalye 5, çevre birimleri 6, ROSA 6, yüksek, ek değerlendirme gerekli" loading="lazy" decoding="async" /></a>
+  <figcaption>Aşağıdaki planlama uzmanı örneği Duruş'ta: sandalye 5, çevre birimleri 6, büyük olan ROSA puanı olur. 5 ve üzeri eylem düzeyidir.</figcaption>
 </figure>
 
 ## ROSA nasıl puanlanır?
@@ -89,4 +89,4 @@ En büyük kazancı, en yüksek puanlı bölüm olan fare ve klavye düzeni geti
 
 ## Ofis değerlendirmesini uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) ROSA'yı form üzerinden hesaplar, hangi bölümün puanı yükselttiğini gösterir ve düzenleme önerir. Puan gerekmiyorsa ofis kontrol listesi ve çalışma yüksekliği hesaplayıcısı da var. Bu yazıdaki örnek, Duruş'un ROSA hesabıyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) ROSA'yı adım adım sorar (sandalye, ekran, telefon, fare ve klavye), hangi bölümün puanı yükselttiğini gösterir ve düzenleme önerir. Masa yüksekliğini boya göre bulmak için çalışma yüksekliği hesaplayıcısı da var. Bu yazıdaki örnek, Duruş'un ROSA hesabıyla doğrulandı.

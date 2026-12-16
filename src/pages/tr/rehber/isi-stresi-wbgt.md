@@ -77,8 +77,8 @@ Referans değer belirgin biçimde aşıldı. Isıya alışık olmayan yeni bir �
 Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gerekir. En sıcak saatlerde iş-dinlenme döngüsü planlanmalıdır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1151" height="896" alt="Duruş ısı stresi formu: doğal yaş termometre 26, glob 38 derece; WBGT 29,6, ağır iş için referans 26,6; fark artı 3 derece" loading="lazy" decoding="async" /></a>
-  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor; form önlemleri de sıralıyor.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1143" height="532" alt="Duruş ısı stresi sonucu: WBGT 29,6 derece, ağır iş için referans 26,6; fark artı 3 derece, referans değer belirgin aşıldı" loading="lazy" decoding="async" /></a>
+  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor. Uygulama sonucun altında önlem önerir.</figcaption>
 </figure>
 
 ## Önlem türleri

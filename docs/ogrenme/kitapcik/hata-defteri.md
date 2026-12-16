@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### “Oturarak” seçiminin koyduğu bilgi başka iş türüne sessizce taşındı
+**Nerede:** Duruş · iş türü seçimi, `workAdj`, OWAS (16 Aralık 2026)
+**Ne oldu:** Önce “Oturarak”, sonra “Çok sayıda duruş” seçilince bacak bilgisi “oturuyor” kalıyordu. Koli alan çalışanın OWAS kategorisi 3 yerine 2 çıkıyordu.
+**Kök neden:** Seçimin kendi koyduğu varsayılan, kullanıcının girdiği bilgi gibi korunuyordu; koşul “Çok sayıda duruş”u atlıyordu.
+**Nasıl yakalandı:** Rehber görselleri yeni sürümden çekilirken ekrandaki sonuç rehberdeki sayıyla tutmadı.
+**Düzeltme:** Önceki iş türü “Oturarak” ise bacak bilgisi ayakta duruma döner; kullanıcının “Çok sayıda duruş”ta seçtiği oturma kalır (durus-ergonomi #64).
+**Kural:** Bir seçimin otomatik doldurduğu alan, seçim değişince geri alınır. Seçenekler arası geçişler yalnız ilk seçimle değil, ikinci seçimle de denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_is_turu_degisimi`, her PR'da.
+**Anahtar:** iş türü, varsayılan, sessiz taşınma, OWAS, Duruş
+
 ### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
 **Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
 **Ne oldu:** Usta öneri kartına konu isabeti (Ö-025) eklenirken örnek veride her çağrının ilk önerisinin final konuyla aynı olduğu görüldü; yorum "kural tabanlı sistem %88 doğru, kalanı yeniden atanmış" diyordu ama alan hep doğru konu yazıyordu. Gösterge her konuda %100 diyecek, kullanıcıya sahte güven verecekti.
@@ -1447,6 +1457,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Windows sürümü web'in gerisinde kaldı
+**Nerede:** Duruş · GitHub Releases, `masaustu.yml` (16 Aralık 2026)
+**Ne oldu:** Web her birleşmede yayımlanıyor, Windows sürümü ise elle etiket bekliyordu. Yayındaki 1.5.0, web'den eski sayfayı taşıyordu ve bunu gösteren bir uyarı yoktu.
+**Kök neden:** İki sürümün aynı olması kod düzeyinde sağlanmış, yayın düzeyinde hatırlamaya bırakılmıştı.
+**Nasıl yakalandı:** Kullanıcı “masaüstü ve tarayıcı aynı olsun” deyince yayımlanmış etiketle ana dal karşılaştırıldı.
+**Düzeltme:** Web içeriği değişip masaüstü sürümü artmadıysa PR durur; sürüm artmışsa birleşmede Windows sürümü kendiliğinden yayımlanır (durus-ergonomi #63).
+**Kural:** Aynı içeriği taşıyan iki dağıtım aynı olayla yayımlanır; biri elle kalıyorsa geride kaldığını söyleyen bir denetim olur.
+**Koruma:** `durus-ergonomi/tools/masaustu-esit.mjs` (her PR) ve `durus-ergonomi/tools/e2e/masaustu-test.mjs` (gerçek Electron penceresi tarayıcıyla karşılaştırılır).
+**Anahtar:** masaüstü, sürüm, yayın, Electron, eşitlik, Duruş
+
 ### Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)
 **Nerede:** Kesit SQL · `index.html` (16 Aralık 2026)
 **Ne oldu:** Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı.
@@ -1785,6 +1805,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Belge ve içerik doğruluğu
 
+### Uygulama sadeleşti, rehberler eski ekranı anlatmaya devam etti
+**Nerede:** ysfdurak.com · Duruş'u anlatan 10 rehber, proje sayfası, yöntem sayfası (16 Aralık 2026)
+**Ne oldu:** Duruş 2.0 işe uyan tek yöntemi açıyor; rehberler “REBA, RULA ve OWAS'ı birlikte puanlar” diyordu. Görseller eski arayüzdendi, bir rehber kaldırılan ofis kontrol listesini, proje sayfası kaldırılan rotasyon planını öneriyordu.
+**Kök neden:** Görseller elle çekilmişti; hangi ekranın hangi yazıda geçtiği ve yazıdaki sayının ekrandan geldiği hiçbir yerde yazılı değildi.
+**Nasıl yakalandı:** Birleştirmeden sonra kullanıcı rehberlerin güncellenmesini istedi; yazılar uygulamayla satır satır karşılaştırıldı.
+**Düzeltme:** Görseller betikle çekilir; betik yazıdaki sayıyı ekrandan okur, tutmazsa durur ve görsel boyutlarını yazıya işler. Eski ifadeler `eski-kararlar.json`'a eklendi.
+**Kural:** Uygulamanın ekranını gösteren her yazı görselini tek komutla yeniden üretebilmeli; arayüz değiştiren PR'ın son adımı bu komuttur.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json` (eski ifade tarama ve site kontrolünde bulgu olur), `scripts/rehber_ekranlari.py` (sayı tutmazsa hata verir; Duruş klonu istediği için elle çalıştırılır).
+**Anahtar:** rehber, ekran görüntüsü, eski ifade, Duruş
+
 ### Tanıtım videosunun kaynağı yalnız bir sohbetin geçici klasöründeydi
 **Nerede:** ysfdurak.com · `public/video/zaman-etudu-*`, proje ekran görüntüleri (16 Aralık 2026)
 **Ne oldu:** Arayüz değişince görseller yenilenecekti; ölçüm kayıtları, sahne sayfası ve kareler depoda yoktu. Ölçümler eski sohbetin dökümünden, kareler yayındaki videodan geri çıkarıldı.
@@ -1906,6 +1936,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
 ## Arayüz
+
+### Sınama 390 pikselde temizdi, 360 pikselde yazılar taşıyordu
+**Nerede:** Duruş · gürültü, titreşim, ısı stresi, HAL, Liberty Mutual, ROSA, yardım (16 Aralık 2026)
+**Ne oldu:** Kullanıcı telefonunda “kayan, sığmayan yazılar” gördü. Testler yalnız 390 pikselde ve formların ilk adımında taşma arıyordu.
+**Kök neden:** Taşma denetimi en dar yaygın telefonu ve adımların hepsini gezmiyordu.
+**Nasıl yakalandı:** Kullanıcı kendi telefonunda.
+**Düzeltme:** Dar ekran biçimleri düzeltildi; tarama 360 pikselde, iki dilde, bütün formların bütün adımlarını gezer (durus-ergonomi #63).
+**Kural:** Telefon denetimi 360 pikselde yapılır ve çok adımlı ekranda her adım açılır.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_tasma`, her PR'da.
+**Anahtar:** taşma, 360 piksel, telefon, adımlı form, Duruş
+
+### Excel'de sayılar metin yazıldı, köşelerinde uyarı üçgeni çıktı
+**Nerede:** Duruş · form çıktısı, NIOSH sıklığı ve çok görevli NIOSH görev numaraları (16 Aralık 2026)
+**Ne oldu:** LibreOffice'te temiz görünen form gerçek Excel'de yeşil “metin olarak saklanan sayı” uyarısı gösteriyordu.
+**Kök neden:** Yalnız ortalanmış hücreler sayıya çevriliyordu; sola yaslı sayılar metin kalıyordu.
+**Nasıl yakalandı:** Dosyalar kullanıcının bilgisayarındaki Excel'de açıldı.
+**Düzeltme:** Form gövdesindeki her yalın sayı, sayı olarak yazılır (durus-ergonomi #63).
+**Kural:** Excel çıktısında yalnız sayı içeren metin hücresi olmaz; biçim gerçek Excel'de en az bir kez açılır.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_excel_sayi`, her PR'da.
+**Anahtar:** Excel, metin sayı, yeşil üçgen, ExcelJS, Duruş
 
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)

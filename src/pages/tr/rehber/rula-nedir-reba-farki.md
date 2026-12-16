@@ -2,11 +2,11 @@
 layout: ../../../layouts/Guide.astro
 title: "RULA nedir? REBA ile farkı ve hangisi seçilmeli"
 description: "RULA ergonomik risk analizi: puanlama mantığı, eylem düzeyleri ve REBA ile farkları. Aynı duruşun iki yöntemle hesaplandığı örneklerle hangi işte hangisinin seçileceği."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
-  cta: "Aynı fotoğraftan REBA, RULA ve OWAS'ı birlikte hesaplayın, sonuçları yan yana görün."
+  cta: "İş türünü seçin, uygun yöntem açılsın: oturarak ve sabit istasyonda RULA, kaldırma ve hareketli işte REBA."
   url: "https://durus.ysfdurak.com/"
   project: "/tr/projeler/durus-ergonomi-analizi/"
   shot: "/img/durus/durus-analizi.webp"
@@ -77,8 +77,8 @@ RULA bu işi daha ciddi görür, çünkü riskin kaynağı bilek ve boyun. Bilek
 İki yöntem de alarm verir. Bu iş için REBA ve [NIOSH kaldırma denklemi](/tr/rehber/niosh-kaldirma-denklemi/) daha açıklayıcıdır: bacak, yük ve kavrama ayrıntısını da gösterir.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/rula-reba/durus-rula-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/rula-reba/durus-rula-puan.webp" width="1051" height="1304" alt="Duruş RULA sonucu: üst kol, ön kol ve bilek puanları ile boyun, gövde ve bacak puanları; RULA 7" loading="lazy" decoding="async" /></a>
-  <figcaption>Aynı karede Duruş'un RULA dökümü. RULA üst ekstremiteye, REBA tüm vücuda daha çok ağırlık verir; ikisi farklı çıktığında hangisinin işe uyduğunu ekran açıklar.</figcaption>
+  <a href="/img/rehber/rula-reba/durus-rula-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/rula-reba/durus-rula-puan.webp" width="1003" height="585" alt="Duruş RULA sonucu ve hesap dökümü: kol-bilek 7, boyun-gövde 9, RULA 7 yüksek risk" loading="lazy" decoding="async" /></a>
+  <figcaption>REBA rehberindeki koli alma karesi, iş türü “Ayakta, sabit istasyon” seçilince RULA ile puanlanır: 7. Gövde 60°'den fazla eğik olduğu için uygulama, bu duruşun RULA'ya uymayabileceğini ayrıca uyarır; bu iş için doğru seçim REBA'dır.</figcaption>
 </figure>
 
 ## Hangisini seçmeli?
@@ -88,6 +88,6 @@ RULA bu işi daha ciddi görür, çünkü riskin kaynağı bilek ve boyun. Bilek
 - Emin değilseniz ikisini birden hesaplayın. Farklı sonuç vermeleri, riskin vücudun hangi bölgesinde toplandığını gösterir.
 - Kaldırma işlerinde duruş yöntemlerine ek olarak NIOSH kaldırma denklemini kullanın.
 
-## İki yöntemi birlikte hesaplamak
+## İşe uyan yöntemle hesaplamak
 
-[Duruş](https://durus.ysfdurak.com/) aynı fotoğraf ya da video karesinden eklemleri bulur ve REBA, RULA ve OWAS'ı birlikte puanlar. Hangi bölgenin puanı yükselttiğini ve ne yapılabileceğini gösterir, sonucu Excel ve PDF rapor olarak verir. Kurulum ve hesap gerekmez.
+[Duruş](https://durus.ysfdurak.com/) önce işi sorar: oturarak ya da ayakta sabit istasyonda RULA, hareketli işte ve yük kaldırmada REBA açılır. Eklemleri fotoğraf ya da video karesinden bulur, hangi bölgenin puanı yükselttiğini ve ne yapılabileceğini gösterir, sonucu tek sayfalık Excel ya da PDF form olarak verir. İki yöntemi karşılaştırmak isterseniz aynı karede ilk adıma dönüp iş türünü değiştirmeniz yeterli; noktalar ve açılar korunur. Kurulum ve hesap gerekmez.

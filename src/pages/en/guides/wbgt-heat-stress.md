@@ -76,8 +76,8 @@ A July afternoon, manual loading on an enclosed dock. The dock doors face the su
 The reference value is clearly exceeded. For a new starter who is not acclimatised, the reference is 23.0 °C, so the margin grows to 6.6 °C.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt-en.webp" title="Open full size"><img src="/img/rehber/isi-stresi/durus-wbgt-en.webp" width="1151" height="896" alt="Duruş heat stress form: natural wet-bulb 26, globe 38 °C; WBGT 29.6, reference for heavy work 26.6, difference plus 3.0 °C, high risk" loading="lazy" decoding="async" /></a>
-  <figcaption>The same example in Duruş: WBGT 29.6 °C against a reference of 26.6 °C for heavy, acclimatised work. The form lists the controls that would bring it down.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt-en.webp" title="Open full size"><img src="/img/rehber/isi-stresi/durus-wbgt-en.webp" width="1143" height="532" alt="Duruş heat stress result: WBGT 29.6 °C, reference for heavy work 26.6, difference plus 3.0 °C, high risk" loading="lazy" decoding="async" /></a>
+  <figcaption>The same example in Duruş: WBGT 29.6 °C against a reference of 26.6 °C for heavy, acclimatised work. The app suggests controls below the result.</figcaption>
 </figure>
 
 **Controls:**

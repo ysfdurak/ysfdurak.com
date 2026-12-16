@@ -180,12 +180,12 @@ Here the movement is repeated more than four times a minute → **+1**.
 The example scores 10: **high risk**.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/reba/durus-poz-analizi-en.webp" title="Open full size"><img src="/img/rehber/reba/durus-poz-analizi-en.webp" width="1400" height="717" alt="Duruş posture analysis: joint points drawn on a photo of a worker lifting a box, trunk 73°, knee 47°, upper arm 53°; REBA 10 high risk, RULA 7, OWAS AC3" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/reba/durus-poz-analizi-en.webp" title="Open full size"><img src="/img/rehber/reba/durus-poz-analizi-en.webp" width="1400" height="536" alt="Duruş posture analysis: joint points drawn on a photo of a worker lifting a box, trunk 73°, knee 47°, upper arm 53°; next to it REBA 10, high risk, with the calculation breakdown" loading="lazy" decoding="async" /></a>
   <figcaption>Duruş's sample frame (face blurred): joint points are found automatically and the angles measured on the photo. With a 12 kg load, fair coupling and repetition, this posture also scores REBA 10.</figcaption>
 </figure>
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/reba/durus-reba-puan-en.webp" title="Open full size"><img src="/img/rehber/reba/durus-reba-puan-en.webp" width="995" height="209" alt="Duruş REBA breakdown: trunk 4, neck 1, legs 2, Table A 5 plus load 2 equals Score A 7; upper arm 3, forearm 2, wrist 1, Table B 4 plus coupling 1 equals Score B 5; Table C 9 plus activity 1 equals REBA 10" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/reba/durus-reba-puan-en.webp" title="Open full size"><img src="/img/rehber/reba/durus-reba-puan-en.webp" width="1003" height="542" alt="Duruş REBA breakdown: trunk 4, neck 1, legs 2, Table A 5 plus load 2 equals Score A 7; upper arm 3, forearm 2, wrist 1, Table B 4 plus coupling 1 equals Score B 5; Table C 9 plus activity 1 equals REBA 10" loading="lazy" decoding="async" /></a>
   <figcaption>The breakdown shows the same steps as this guide, so every score can be checked by hand.</figcaption>
 </figure>
 
@@ -219,7 +219,7 @@ The risk is halved but still medium. The next step could be a lighter carton or 
 
 Measuring angles on the floor with a goniometer is slow. Picking a frame from a video and marking the joints is faster and leaves a record.
 
-[Duruş](https://durus.ysfdurak.com/en/) does this in the browser: it finds the joint points in the image, measures the angles, scores REBA, RULA and OWAS together and exports an Excel or PDF report. The image never leaves your device and there is nothing to install. The worked example in this guide was checked against Duruş's REBA tables.
+[Duruş](https://durus.ysfdurak.com/en/) does this in the browser: it asks for the type of work first and opens the method that fits (REBA for lifting and moving work, RULA for seated or fixed stations, OWAS for many postures). It finds the joint points in the image, measures the angles and exports a one-page Excel or PDF form. Without a photo you can pick the angles by eye on the drawings. The image never leaves your device and there is nothing to install. The worked example in this guide was checked against Duruş's REBA tables.
 
 ## References
 
