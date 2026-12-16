@@ -51,6 +51,16 @@ Yarım kalan ya da önceden taranan projeler (kullanıcı kararı) en sona kalı
 Yalnız bir sektöre mi hitap ediyor? Aynı şey iki yerde mi? Kullanıcının yakaladığı her yeni sorun önce 1. katmana kural, olmuyorsa
 2. katmana soru olur. 2. katman önce Duruş'ta denenir; kullanıcının itiraz listesiyle kaçını bulduğu sayılır.
 
+### İkinci katman nasıl çalışır (Duruş'ta denendi: 14 itirazın 9'u tam, 3'ü yarım; `sonuclar/2026-12-17/durus-ikinci-katman/`)
+
+| Ajan | Gördüğü | Hangi projede |
+|---|---|---|
+| **Habersiz göz** | Yalnız ekran görüntüleri (360 ve 1366) ve çıktı dosyalarının görüntüsü. Kod, belge, sürüm notu yok | hepsi |
+| **İş kartları** | Önce uygulamaya bakmadan 6–10 farklı sektörden iş ve beklenen sonucu yazar, sonra uygulamada yürütür | yöntem ya da karar öneren projeler |
+| **Kaynak formla karşılaştırma** | Yöntemin özgün formu ile ekran ve çıktı | yöntemi olan projeler (Duruş, Kalkan, Termin, Teşvik) |
+
+Ajanlara kullanıcının önceki itirazları söylenmez. Bulgular aday listesi olur; ciddi olanlar önce yeniden üretilir.
+
 ## Akış (iki incelemeci + doğrulayıcı; 14–17 Aralık projeleri böyle tarandı)
 
 1. Uygulamayı yerelde çalıştır (statik: `python3 -m http.server`; VPS: projenin README/KURULUM adımları, gerekirse docker ya da yerel PostgreSQL).
