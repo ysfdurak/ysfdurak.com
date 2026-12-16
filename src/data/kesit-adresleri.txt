@@ -1,7 +1,6 @@
 # Kesit uygulamalarının (ysfdurak.github.io) site haritası adresleri: yedek liste.
 # Derlemede canlı haritalar okunamazsa bu liste kullanılır. Yenilemek için: node scripts/kesit-haritasi.mjs --yenile
 https://kesit.ysfdurak.com/
-https://kesit.ysfdurak.com/vaka/
 https://kesit.ysfdurak.com/projeler/teslimat/
 https://kesit.ysfdurak.com/sql/
 https://kesit.ysfdurak.com/sql/ders/
