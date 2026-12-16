@@ -6,6 +6,86 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Süren arıza duruşa girmedi, makine dururken kullanılabilirlik %100 göründü
+**Nerede:** Arıza Defteri · göstergeler (17 Aralık 2026)
+**Ne oldu:** Açık arızanın süresi hiçbir toplama girmiyordu; gece yarısını aşınca arıza listeden de düşüyordu. MTBF ise planlı süre yanlış alındığı için yaklaşık %37 yüksekti.
+**Kök neden:** Toplam yalnız kapanan kaydı alıyordu; özet ile üretim ucu iki ayrı planlı süre kullanıyordu. Testler açık kayıt yokken koşuyordu.
+**Nasıl yakalandı:** Çok gözlü tarama: göstergeler ham kayıttan yeniden hesaplandı, saat kaydırıldı.
+**Düzeltme:** Süren kayıt şu ana kadar sayılır; planlı süre tek yerden gelir.
+**Kural:** Süre toplayan gösterge süren kaydı ve dönem sınırını hesaba katar. Zamana bağlı uygulamanın testi olay sürerken koşar.
+**Koruma:** Arıza Defteri `tests/gosterge.test.js` ve sabit saatli `tests/ekran/sunucu.js`, her PR'da.
+**Anahtar:** MTBF, kullanılabilirlik, açık kayıt, gece yarısı, Arıza Defteri
+
+### Kurum kurulumunda demonun çalışma süresi gerçek veriye karıştı
+**Nerede:** Arıza Defteri · SENTETIK=false (17 Aralık 2026)
+**Ne oldu:** Gerçek veriyle çalışan kurulumda MTBF, demo üreticisinin çalışma süresinden hesaplandı; hiç girilmemiş bakımlar için gecikme uyarısı çıktı.
+**Kök neden:** Örnek veri üreticisinin katalogu, üretici kapalıyken de kaynak sayılıyordu.
+**Nasıl yakalandı:** Düzeltmeyi yapmamış ajan kurum ayarıyla çalıştırdı.
+**Düzeltme:** Üretici kapalıysa planlı süre açıkça yazılan varsayımdır, bakım kaydı yoksa "yok" denir.
+**Kural:** Demo verisi kapatılınca ondan türeyen her sayı da kapanır. Yeni gösterge kurum ayarıyla da sınanır.
+**Koruma:** Arıza Defteri `tests/gosterge.test.js` (SENTETIK=false sınamaları), her PR'da.
+**Anahtar:** kurum kurulumu, demo, sentetik veri, Arıza Defteri
+
+### Uygunsuz çıkan forklift "Zamanında" göründü ve teslim edildi
+**Nerede:** Zimmet · periyodik kontrol; Kalkan · kontroller (17 Aralık 2026)
+**Ne oldu:** Zimmet'te uygunsuz kontrol yalnız nota yazıldı, ekipman tek cümleyle yeniden açıldı. Kalkan'da bugünün tarihiyle girilen uygunsuz kontrol öğlene kadar yok sayıldı.
+**Kök neden:** Zimmet yalnız olumlu sonucun tarihini saklıyordu. Kalkan günü 12.00 anı olarak saklayıp o anki saatle karşılaştırıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, gece koşan incelemeciler.
+**Düzeltme:** Uygunsuz sonuç ayrı alanda tutulur, yalnız yeni uygun kontrol kaldırır; tarihler takvim günüyle karşılaştırılır.
+**Kural:** Denetimin olumsuz sonucu da durumdur, nota değil alana yazılır. Tarih alanı saatle değil takvim günüyle karşılaştırılır.
+**Koruma:** Zimmet `tests/kayit-dogrulugu.test.js`, Kalkan `tests/tarama18.test.js` (günün 24 saati), her PR'da.
+**Anahtar:** periyodik kontrol, takvim günü, saat dilimi, forklift, Zimmet, Kalkan
+
+### Anonim bildirenin adı denetim kaydında yazdı
+**Nerede:** Kalkan · ramak kala bildirimi (17 Aralık 2026)
+**Ne oldu:** "Adımı yazma" seçilen bildirimde kişi, denetim kaydında ve fotoğraf kaydında adıyla duruyordu.
+**Kök neden:** Bildirim kişiyi formdaki seçimden, denetim satırı oturumdan alıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, serbest incelemeci.
+**Düzeltme:** İkisi de bildirime yazılan kişiyi kullanır; eski satırlar ilk açılışta temizlenir. Eski yedeklerde ad kalır.
+**Kural:** Anonimlik sözü bütün tablolarda, dışa aktarmada, kancada ve MCP'de ad aranarak sınanır.
+**Koruma:** Kalkan `tests/tarama18.test.js` (T18-A1…A4) ve ekran testinin rastgele kuralı, her PR'da.
+**Anahtar:** gizlilik, anonim, denetim kaydı, KVKK, Kalkan
+
+### Çevrimdışı yazılan bildirim gönderilemeyince silindi
+**Nerede:** Kalkan · bekleyen bildirim kuyruğu (17 Aralık 2026)
+**Ne oldu:** Bağlantı yokken yazılan bildirim, oturum dolmuşsa ya da fotoğrafı bozuksa telefondan siliniyordu; aynı telefona başka amir girince onun adıyla gidiyordu.
+**Kök neden:** Kuyruk, ağ hatası dışındaki her yanıtta kaydı siliyordu ve yazanı saklamıyordu.
+**Nasıl yakalandı:** Düzeltmeyi yapmamış ajanın yeniden denetimi.
+**Düzeltme:** Kayıt yalnız sunucu "kaydedildi" deyince silinir; adlı bildirim yalnız yazanın oturumuyla gönderilir.
+**Kural:** Kullanıcının yazdığı metin, kaydedildiği onaylanmadan silinmez; bekleyen kayıt yazanını taşır.
+**Koruma:** Kalkan `kuyruk_test.py` (11 denetim), her PR'da.
+**Anahtar:** çevrimdışı, kuyruk, veri kaybı, oturum, Kalkan
+
+### Fotoğrafın sonuna eklenen konum verisi silinmiyordu
+**Nerede:** Kalkan ve Zimmet · `server/foto.js` (17 Aralık 2026)
+**Ne oldu:** Formda "konum ve cihaz bilgisi silinir" yazıyordu; görüntünün bitişinden sonra eklenmiş ikinci JPEG ya da EXIF bloğu dosyada kalıyordu.
+**Kök neden:** Temizlik, görüntü verisi başlayınca dosyanın kalanını olduğu gibi kopyalıyordu.
+**Nasıl yakalandı:** Yeniden denetimde, sonuna veri eklenmiş yapay dosyayla.
+**Düzeltme:** İlk görüntünün bitişinden sonrası atılır; diskteki eski fotoğraflar bir kez yeniden temizlenir. Gerçek telefon dosyasıyla denenmedi.
+**Kural:** Dosya temizliği "bilinen kötüyü sil" değil, "yalnız gerekeni bırak" diye yazılır.
+**Koruma:** Kalkan `tests/tarama18-yeniden.test.js` (T18Y-N4) ve Zimmet `tests/foto.test.js`, her PR'da.
+**Anahtar:** EXIF, konum, KVKK, fotoğraf, JPEG, Kalkan, Zimmet
+
+### Bir çalışan bütün vardiyanın bildirimini kapattı
+**Nerede:** Kalkan · bildirim sınırı (17 Aralık 2026)
+**Ne oldu:** Saatlik sınır IP başınaydı; aynı ağdaki ikinci çalışan ilk bildiriminde engellendi. Kurum şablonu sınırı 10'a indiriyordu.
+**Kök neden:** İşyerinde herkesin aynı ağ adresinden çıktığı düşünülmedi.
+**Nasıl yakalandı:** Aynı makineden çalışan iki incelemeci birbirini engelledi.
+**Düzeltme:** Sınır önce cihaza (20), sonra ağa (300) konur; eksik form sayılmaz.
+**Kural:** Sahadan gelen isteğin sınırı kişi ya da cihaz başına konur; ağ sınırı vardiya büyüklüğüne göre seçilir.
+**Koruma:** Kalkan `tests/tarama18.test.js` (T18-S1, S2), her PR'da; kurum şablonundaki değer için otomatik test yok, çünkü şablon elle doldurulur.
+**Anahtar:** hız sınırı, 429, NAT, kurum kurulumu, Kalkan
+
+### Ekran testi karşılama sayfasını denetleyip "temiz" dedi (tekrar: çalışmayan denetim)
+**Nerede:** sablonlar/ekran-testleri · Zimmet (17 Aralık 2026)
+**Ne oldu:** Saatlik deneme alanı sınırı dolunca dört ekran yerine karşılama sayfası açıldı; araç yine 0 bulgu yazdı.
+**Kök neden:** Hazırlık adımı, beklenen ekranın gelip gelmediğine bakmıyordu.
+**Nasıl yakalandı:** Ekran görüntülerinin başlığı tek tek yazdırılınca.
+**Düzeltme:** Hazırlık adımı beklenen öğe yoksa durur; yalnız bakan bölümler tek alanı paylaşır (`ortak_oturum`).
+**Kural:** Denetim önce doğru ekranda olduğunu kanıtlar; çalışamayan denetim temiz sayılmaz.
+**Koruma:** Projelerin `tests/ekran/ekran.json` hazırlık adımı hata fırlatır; kural `sablonlar/ekran-testleri/README.md`'de.
+**Anahtar:** ekran testi, sahte yeşil, hız sınırı, Zimmet
+
 ### Gece yarısından sonra otomatik çözüm hiç başlamadı
 **Nerede:** Emanet · toplu arıza denetimi ve örnek veri (17 Aralık 2026, 00.13)
 **Ne oldu:** Yeni yazıcı çağrıları tek arıza sayılıp birleşti, otomatik çözüm denenmedi; iki test yalnız 00.00–06.30 arasında kırmızıydı.
