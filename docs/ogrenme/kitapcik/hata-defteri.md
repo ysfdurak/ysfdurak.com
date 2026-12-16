@@ -1847,6 +1847,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (site kontrolünde, şablon testinin yanında): 390 px'te sonradan eklenen alt menünün son sekmesine gerçek tıklama, menü gizlenince dönüş, düz bildirimde yer değişmemesi, `data-dugme="yok"` iken hata olmaması. İki dosyayı tek kaynağa indirmek bu turda yapılmadı: resmî betik ölçüm de taşıyor, şablon ağ isteği göndermemeli.
 **Anahtar:** geri bildirim, alt menü, olcum.js, resmî demo, iki uygulama, Kıvılcım, telefon, 390 px
 
+### İlk ekran betik ve API yanıtı bitene kadar boş kaldı
+**Nerede:** Emanet `web/index.html`, Destek Merkezi `public/index.html`, Kesit ana sayfa `index.html` (16 Aralık 2026)
+**Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) bütçeyi (4000 ms) aştı: Destek 5028, Emanet 4539, Kesit 4384 ms. Emanet bir gün önce katalog çıkarılarak "düzeltilmişti"; yerelde 2,63 sn ölçülmüş, canlıda 4,5 sn çıkmıştı.
+**Kök neden:** Emanet'te ve Destek'te sayfanın hiç değişmeyen metni bile `app.js` inip API yanıtları sırayla gelince çiziliyordu. Yerel ölçümde ağ gecikmesi olmadığı için bu zincir görünmedi. Kesit'te kartlar 100–160 KB'lık tam boy PNG gösteriyordu ve ilk kart `loading="lazy"` idi.
+**Nasıl yakalandı:** Gece istemci performansı testi; neden, araya 130 ms gecikme koyan yerel vekille ve Lighthouse'un "en büyük öğe" kaydıyla bulundu.
+**Düzeltme:** Emanet'te menü, başlık ve giriş cümlesi HTML'de gelir. Destek demosunda giriş kartı derlemede aynı bileşenden üretilir, sunucu `/api/startup` yanıtıyla birlikte sayfaya koyar, React kartı devralır (silip yeniden çizince tarayıcı onu yeni öğe sayıyor, kazanç sıfır oluyordu). Kesit kartları 800 px WebP. Yerelde, 130 ms gecikmeyle: Emanet 2,43 → 1,19 sn, Destek 2,85 → 2,13 sn; Kesit (gecikmesiz) 3,90 → 2,25 sn.
+**Kural:** İlk ekranın değişmeyen metni HTML'de gelir; betik onu silmez, devralır. Açılış ölçümü yerelde ağ gecikmesiyle yapılır ve "düzeldi" demeden önce canlı gece ölçümüne bakılır.
+**Koruma:** `emanet/tests/test_acilis.py` (betiksiz görünür, uygulamanın çizdiğiyle aynı), `destek-merkezi/tests/demo.test.mjs` (kart HTML'de, dilinde), `ysfdurak.github.io/tools/kart-gorseli.py --kontrol` (kart görseli kaynağıyla güncel), her PR'da; bütçeyi her gece `.github/workflows/istemci-performans.yml` ölçer.
+**Anahtar:** LCP, ilk açılış, hazır HTML, hydrate, WebP, ağ gecikmesi, Emanet, Destek Merkezi, Kesit
+
 ### Türkçe ziyaretçi her açılışta kullanılmayan İngilizce kataloğu indiriyordu
 **Nerede:** Emanet `web/index.html` (15 Aralık 2026)
 **Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) 4025 ms ile bütçeyi (4000 ms) aştı.
