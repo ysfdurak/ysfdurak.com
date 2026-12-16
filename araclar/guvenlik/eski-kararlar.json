@@ -79,6 +79,25 @@
       "ifade": "16[,.]8(24)? (saniye|sn|s)\\b|denge verimi yüzde 61|balance efficiency 60\\.9%",
       "yeni": "Video İş Etüdü demosu: 14,235 sn, 3 istasyon, denge verimi %68,8 (eşzamanlı adım eklenmez)",
       "tarih": "2026-12-16"
+    },
+    {
+      "depolar": [
+        "durus-ergonomi",
+        "ysfdurak.com"
+      ],
+      "ifade": "REBA, RULA ve OWAS(['’]ı)? birlikte|REBA, RULA and OWAS (are scored )?together|üç yöntemin puanı birlikte",
+      "yeni": "iş türüne uyan tek yöntem açılır (RULA, REBA ya da OWAS)",
+      "tarih": "2026-12-16"
+    },
+    {
+      "depolar": [
+        "durus-ergonomi",
+        "ysfdurak.com"
+      ],
+      "dosya": "(src/(data/projects|pages|components)|README).*",
+      "ifade": "iş rotasyonu planı|job rotation plan|ofis kontrol listesi",
+      "yeni": "Duruş 2.0'da rotasyon planı, maliyet hesabı ve ofis kontrol listesi kalktı",
+      "tarih": "2026-12-16"
     }
   ]
 }

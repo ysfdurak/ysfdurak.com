@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Ofis ergonomisi ve ROSA yöntemi: masa başı risk puanı nasıl hesaplanır?"
+title: "Ofis ergonomisi ve ROSA: masa başı risk puanı, Excel formu"
 description: "Ofis ergonomisi kontrol noktaları ve ROSA (Rapid Office Strain Assessment) yöntemi: sandalye, ekran, telefon, fare ve klavye puanları, örnek hesap ve düzenleme önerileri."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 tool:
   name: "Duruş – Ergonomi Analizi"
@@ -19,6 +19,8 @@ tool:
   <figcaption>Ekran, klavye ve sandalye birbirine göre ayarlanmadıkça pahalı ekipman tek başına fark yaratmaz.</figcaption>
 </figure>
 
+<p class="form-indir"><strong>Ücretsiz form:</strong> ROSA skorunu hesaplayan Excel dosyası (önce ve sonra sütunlu) ve yazdırılabilir tek sayfa. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a></p>
+
 ## Doğru masa başı düzeni
 
 - **Sandalye:** dizler yaklaşık 90°, ayaklar yere basıyor. Diz arkası ile koltuk ucu arasında yaklaşık 8 cm boşluk. Bel desteği bel boşluğunda, sırt 95–110° yaslanıyor.
@@ -34,8 +36,8 @@ tool:
 </figure>
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1151" height="629" alt="Duruş ROSA formu sonucu: sandalye 3, çevre birimleri 2, ROSA 3, izlenmeli" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş'un ROSA formu sonucu nasıl hesapladığını gösterir: sandalye ve çevre birimleri ayrı puanlanır, büyük olan ROSA puanı olur; 5 ve üzeri eylem düzeyidir.</figcaption>
+  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1400" height="501" alt="Duruş ROSA sonucu: sandalye 5, çevre birimleri 6, ROSA 6, yüksek, ek değerlendirme gerekli" loading="lazy" decoding="async" /></a>
+  <figcaption>Aşağıdaki planlama uzmanı örneği Duruş'ta: sandalye 5, çevre birimleri 6, büyük olan ROSA puanı olur. 5 ve üzeri eylem düzeyidir.</figcaption>
 </figure>
 
 ## ROSA nasıl puanlanır?
@@ -70,6 +72,8 @@ Günde 7 saat bilgisayar başında. Sandalye yüksekliği ayarlanamıyor ve ayak
 | Fare ve klavye | 6 |
 | **ROSA** | **6 → değişiklik gerekli** |
 
+Bu örnek Excel formunun “Örnek” sayfasında satır satır durur.
+
 **Düzenleme:** dizüstü bilgisayar yükselticisi ile harici klavye ve fare (ikisi aynı yüzeyde), ayak desteği ve ayarlı sandalye, bel desteği, telefon için kulaklık. Kullanım süresi aynı kalsa da:
 
 | Bölüm | Önce | Sonra |
@@ -89,4 +93,4 @@ En büyük kazancı, en yüksek puanlı bölüm olan fare ve klavye düzeni geti
 
 ## Ofis değerlendirmesini uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) ROSA'yı form üzerinden hesaplar, hangi bölümün puanı yükselttiğini gösterir ve düzenleme önerir. Puan gerekmiyorsa ofis kontrol listesi ve çalışma yüksekliği hesaplayıcısı da var. Bu yazıdaki örnek, Duruş'un ROSA hesabıyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) ROSA'yı adım adım sorar (sandalye, ekran, telefon, fare ve klavye), hangi bölümün puanı yükselttiğini gösterir ve düzenleme önerir. Masa yüksekliğini boya göre bulmak için çalışma yüksekliği hesaplayıcısı da var. Bu yazıdaki örnek, Duruş'un ROSA hesabıyla doğrulandı.

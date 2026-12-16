@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve referans değerler"
+title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve Excel formu"
 description: "WBGT ile ısı stresi değerlendirmesi: iç ve dış ortam formülleri, iş yüküne ve ısıya alışmaya göre referans değerler, yükleme rampası örneği ve önlemler."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
@@ -24,6 +24,8 @@ tool:
 
 <div class="ka" data-hesap="wbgt"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> WBGT’yi ve referansla farkı hesaplayan Excel dosyası ve sahada doldurulacak ölçüm sayfası. <a class="btn kucuk" href="/dosya/wbgt-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-formu.pdf" download>PDF</a></p>
 
 ## WBGT nasıl hesaplanır?
 
@@ -77,8 +79,8 @@ Referans değer belirgin biçimde aşıldı. Isıya alışık olmayan yeni bir �
 Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gerekir. En sıcak saatlerde iş-dinlenme döngüsü planlanmalıdır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1151" height="896" alt="Duruş ısı stresi formu: doğal yaş termometre 26, glob 38 derece; WBGT 29,6, ağır iş için referans 26,6; fark artı 3 derece" loading="lazy" decoding="async" /></a>
-  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor; form önlemleri de sıralıyor.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1143" height="532" alt="Duruş ısı stresi sonucu: WBGT 29,6 derece, ağır iş için referans 26,6; fark artı 3 derece, referans değer belirgin aşıldı" loading="lazy" decoding="async" /></a>
+  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor. Uygulama sonucun altında önlem önerir.</figcaption>
 </figure>
 
 ## Önlem türleri

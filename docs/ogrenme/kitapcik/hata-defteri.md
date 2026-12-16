@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### “Oturarak” seçiminin koyduğu bilgi başka iş türüne sessizce taşındı
+**Nerede:** Duruş · iş türü seçimi, `workAdj`, OWAS (16 Aralık 2026)
+**Ne oldu:** Önce “Oturarak”, sonra “Çok sayıda duruş” seçilince bacak bilgisi “oturuyor” kalıyordu. Koli alan çalışanın OWAS kategorisi 3 yerine 2 çıkıyordu.
+**Kök neden:** Seçimin kendi koyduğu varsayılan, kullanıcının girdiği bilgi gibi korunuyordu; koşul “Çok sayıda duruş”u atlıyordu.
+**Nasıl yakalandı:** Rehber görselleri yeni sürümden çekilirken ekrandaki sonuç rehberdeki sayıyla tutmadı.
+**Düzeltme:** Önceki iş türü “Oturarak” ise bacak bilgisi ayakta duruma döner; kullanıcının “Çok sayıda duruş”ta seçtiği oturma kalır (durus-ergonomi #64).
+**Kural:** Bir seçimin otomatik doldurduğu alan, seçim değişince geri alınır. Seçenekler arası geçişler yalnız ilk seçimle değil, ikinci seçimle de denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_is_turu_degisimi`, her PR'da.
+**Anahtar:** iş türü, varsayılan, sessiz taşınma, OWAS, Duruş
+
 ### Rota depoyu baştan sona dolanıyordu; öneri tersine döndü
 **Nerede:** WDL · `src/core/network.js` (16 Aralık 2026)
 **Ne oldu:** Sevkiyatın yanındaki A08 rafı en uzak, en uzaktaki A01 yakın hesaplandı. Yıllık toplama maliyeti 201.637 TL çıktı, doğrusu 148.652 TL; öneri hızlı ürünleri yanlış koridora taşıyordu.
@@ -1577,6 +1587,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Windows sürümü web'in gerisinde kaldı
+**Nerede:** Duruş · GitHub Releases, `masaustu.yml` (16 Aralık 2026)
+**Ne oldu:** Web her birleşmede yayımlanıyor, Windows sürümü ise elle etiket bekliyordu. Yayındaki 1.5.0, web'den eski sayfayı taşıyordu ve bunu gösteren bir uyarı yoktu.
+**Kök neden:** İki sürümün aynı olması kod düzeyinde sağlanmış, yayın düzeyinde hatırlamaya bırakılmıştı.
+**Nasıl yakalandı:** Kullanıcı “masaüstü ve tarayıcı aynı olsun” deyince yayımlanmış etiketle ana dal karşılaştırıldı.
+**Düzeltme:** Web içeriği değişip masaüstü sürümü artmadıysa PR durur; sürüm artmışsa birleşmede Windows sürümü kendiliğinden yayımlanır (durus-ergonomi #63).
+**Kural:** Aynı içeriği taşıyan iki dağıtım aynı olayla yayımlanır; biri elle kalıyorsa geride kaldığını söyleyen bir denetim olur.
+**Koruma:** `durus-ergonomi/tools/masaustu-esit.mjs` (her PR) ve `durus-ergonomi/tools/e2e/masaustu-test.mjs` (gerçek Electron penceresi tarayıcıyla karşılaştırılır).
+**Anahtar:** masaüstü, sürüm, yayın, Electron, eşitlik, Duruş
+
 ### Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)
 **Nerede:** Kesit SQL · `index.html` (16 Aralık 2026)
 **Ne oldu:** Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı.
@@ -1915,6 +1935,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Belge ve içerik doğruluğu
 
+### Uygulama sadeleşti, rehberler eski ekranı anlatmaya devam etti
+**Nerede:** ysfdurak.com · Duruş'u anlatan 10 rehber, proje sayfası, yöntem sayfası (16 Aralık 2026)
+**Ne oldu:** Duruş 2.0 işe uyan tek yöntemi açıyor; rehberler “REBA, RULA ve OWAS'ı birlikte puanlar” diyordu. Görseller eski arayüzdendi, bir rehber kaldırılan ofis kontrol listesini, proje sayfası kaldırılan rotasyon planını öneriyordu.
+**Kök neden:** Görseller elle çekilmişti; hangi ekranın hangi yazıda geçtiği ve yazıdaki sayının ekrandan geldiği hiçbir yerde yazılı değildi.
+**Nasıl yakalandı:** Birleştirmeden sonra kullanıcı rehberlerin güncellenmesini istedi; yazılar uygulamayla satır satır karşılaştırıldı.
+**Düzeltme:** Görseller betikle çekilir; betik yazıdaki sayıyı ekrandan okur, tutmazsa durur ve görsel boyutlarını yazıya işler. Eski ifadeler `eski-kararlar.json`'a eklendi.
+**Kural:** Uygulamanın ekranını gösteren her yazı görselini tek komutla yeniden üretebilmeli; arayüz değiştiren PR'ın son adımı bu komuttur.
+**Koruma:** `araclar/guvenlik/eski-kararlar.json` (eski ifade tarama ve site kontrolünde bulgu olur), `scripts/rehber_ekranlari.py` (sayı tutmazsa hata verir; Duruş klonu istediği için elle çalıştırılır).
+**Anahtar:** rehber, ekran görüntüsü, eski ifade, Duruş
+
 ### Rehber görselleri düzeltilmiş hesabın eski sonucunu göstermeye devam etti
 **Nerede:** ysfdurak.com · `public/img/rehber/*/vze-*.webp` ve 5 rehber yazısı (16 Aralık 2026)
 **Ne oldu:** Video İş Etüdü'nde eşzamanlı adımın iki kez toplanması 14 Aralık'ta düzeltildi (16,824 → 14,235 sn). Rehberlerdeki demo görüntüleri ve açıklamaları eski sayıyı, 4 istasyonu ve %61 denge verimini göstermeyi sürdürdü; israf payı hiç görünmüyordu.
@@ -2046,6 +2076,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
 ## Arayüz
+
+### Sınama 390 pikselde temizdi, 360 pikselde yazılar taşıyordu
+**Nerede:** Duruş · gürültü, titreşim, ısı stresi, HAL, Liberty Mutual, ROSA, yardım (16 Aralık 2026)
+**Ne oldu:** Kullanıcı telefonunda “kayan, sığmayan yazılar” gördü. Testler yalnız 390 pikselde ve formların ilk adımında taşma arıyordu.
+**Kök neden:** Taşma denetimi en dar yaygın telefonu ve adımların hepsini gezmiyordu.
+**Nasıl yakalandı:** Kullanıcı kendi telefonunda.
+**Düzeltme:** Dar ekran biçimleri düzeltildi; tarama 360 pikselde, iki dilde, bütün formların bütün adımlarını gezer (durus-ergonomi #63).
+**Kural:** Telefon denetimi 360 pikselde yapılır ve çok adımlı ekranda her adım açılır.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_tasma`, her PR'da.
+**Anahtar:** taşma, 360 piksel, telefon, adımlı form, Duruş
+
+### Excel'de sayılar metin yazıldı, köşelerinde uyarı üçgeni çıktı
+**Nerede:** Duruş · form çıktısı, NIOSH sıklığı ve çok görevli NIOSH görev numaraları (16 Aralık 2026)
+**Ne oldu:** LibreOffice'te temiz görünen form gerçek Excel'de yeşil “metin olarak saklanan sayı” uyarısı gösteriyordu.
+**Kök neden:** Yalnız ortalanmış hücreler sayıya çevriliyordu; sola yaslı sayılar metin kalıyordu.
+**Nasıl yakalandı:** Dosyalar kullanıcının bilgisayarındaki Excel'de açıldı.
+**Düzeltme:** Form gövdesindeki her yalın sayı, sayı olarak yazılır (durus-ergonomi #63).
+**Kural:** Excel çıktısında yalnız sayı içeren metin hücresi olmaz; biçim gerçek Excel'de en az bir kez açılır.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_excel_sayi`, her PR'da.
+**Anahtar:** Excel, metin sayı, yeşil üçgen, ExcelJS, Duruş
+
+### Sadeleştirme, yeni kullanıcının videoyu taramasını kilitledi
+**Nerede:** Duruş 2.0.0 · Videoyu tara (16 Aralık 2026)
+**Ne oldu:** Yeni kullanıcı taramayı başlatamıyordu: program yer adı istiyor, ekranda yer adı yazılacak alan bulunmuyordu.
+**Kök neden:** Yer adı alanı son adıma taşındı; taramanın o alana bağlı olduğu gözden kaçtı. Eski kaydı olan tarayıcıda ad dolu geldiği için sorun görünmüyordu.
+**Nasıl yakalandı:** Tanıtım videosu için boş tarayıcıda gerçek bir görüntü tarattırılırken.
+**Düzeltme:** Yer adı alanı tarama kutusunun içinde de var (durus-ergonomi #64).
+**Kural:** Bir alan taşınınca ya da kaldırılınca onu okuyan her iş aranır; ana işler boş tarayıcıda baştan sona denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_video_tarama`, her PR'da gerçek kısa videoyla.
+**Anahtar:** sadeleştirme, zorunlu alan, ilk kullanım, boş tarayıcı, video tarama, Duruş
+
+### Uzun yer adı PDF formunu ikinci sayfaya taşırdı
+**Nerede:** Duruş 2.0.0 · PDF form (16 Aralık 2026)
+**Ne oldu:** Yer adı uzun yazılınca tek sayfalık form ikiye bölündü, fotoğraf ikinci sayfada tek başına kaldı.
+**Kök neden:** Yerleşim kısa örnek adla ayarlanmıştı; metnin satır atlaması hesaba katılmamıştı.
+**Nasıl yakalandı:** Tanıtım videosu için çekilen formda.
+**Düzeltme:** Form sığmazsa kademeli küçültülüp yeniden kuruluyor (durus-ergonomi #64).
+**Kural:** Tek sayfa sözü veren çıktı, en uzun gerçekçi girdilerle ve iki dilde sayfa sayısına bakılarak denenir.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_uzun_yer_adi`, her PR'da.
+**Anahtar:** PDF, sayfa taşması, uzun metin, tek sayfa form, Duruş
 
 ### Geri bildirim düğmesi içeriğin üstünde yüzüyordu (tekrar: ortak düğme)
 **Nerede:** `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js` · bütün projeler (16 Aralık 2026)

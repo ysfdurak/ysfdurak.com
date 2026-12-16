@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#0c2b29}
+body{font-family:Inter,sans-serif;color:#f2f7f6;position:relative}
+.s{position:absolute;inset:0;opacity:0}
+#f{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.kara{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,28,27,.92),rgba(7,28,27,.55))}
+.bant{position:absolute;left:0;right:0;bottom:0;padding:150px 96px 64px;background:linear-gradient(transparent,rgba(7,28,27,.9));font-size:54px;font-weight:700}
+.sol{position:absolute;left:96px;top:0;width:690px;height:1080px;display:flex;flex-direction:column;justify-content:center}
+.no{width:84px;height:84px;border-radius:50%;background:#f4b942;color:#0c2b29;font-size:44px;font-weight:800;display:grid;place-items:center;margin-bottom:34px}
+h1{font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin-bottom:28px;text-wrap:balance}p{font-size:41px;line-height:1.4;color:#d3e4e1;text-wrap:pretty}p b{color:#f4b942}
+.buyuk h1{font-size:150px;margin-bottom:34px}.buyuk p{font-size:52px}.buyuk{position:absolute;left:120px;right:120px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center}
+.sag{position:absolute;left:850px;right:80px;top:70px;bottom:70px;display:grid;place-items:center}
+.k{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff;overflow:hidden;position:relative}.k img{display:block;width:100%}
+.vur{position:absolute;border:7px solid #f4b942;border-radius:20px;opacity:0}
+</style><body></body><script>
+const D=(tr,en)=>L==='en'?en:tr, $=s=>document.querySelector(s), cl=x=>Math.max(0,Math.min(1,x)), ea=x=>1-Math.pow(1-cl(x),3);
+let L,V,S=[],N=0;
+window.kur=function(dil,v,kareSayisi){L=dil;V=v;N=kareSayisi; const e=f=>`e/${dil}/${f}.png`, tk=V.kare.length;
+  const enK=V.ozet.match(/REBA (\d+)/)[1], kay=V.ozet.match(/^(\d+)/)[1];
+  const sol=(n,h,p)=>`<div class="sol"><div class="no">${n}</div><h1>${h}</h1><p>${p}</p></div>`;
+  const s=[
+   [3.2,`<div class="kara"></div><div class="buyuk"><h1>Duruş</h1><p>${D('Bir iş videosundan ergonomi riskini adım adım bul.<br>Ücretsiz, kurulum ve hesap yok.','Find the ergonomic risk in a work video, step by step.<br>Free, nothing to install, no account.')}</p></div>`],
+   [5.2,`<div class="bant">${D('Gerçek iş: koli yerden alınıp araca konuyor','A real job: boxes go from the floor into a van')}</div>`],
+   [4.6,sol(1,D('İşi seç','Pick the work'),D('Uygulama işe uyan yöntemi açar. Yük kaldırmada REBA.','The app opens the method that fits. For lifting, that is REBA.'))+`<div class="sag"><div class="k" style="width:700px"><img src="${e('is')}"><div class="vur" id="vur"></div></div></div>`],
+   [5.6,sol(2,D('Videoyu tara','Scan the video'),D(`Her saniyeden bir kare alır, eklemleri kendisi bulur. Burada ${kay} karenin en kötüsü <b>REBA ${enK}</b>.`,`It takes one frame per second and finds the joints itself. Worst of ${kay} frames here: <b>REBA ${enK}</b>.`)+`<br><br>${D('Video cihazından çıkmaz.','The video never leaves your device.')}`)+`<div class="sag"><div class="k" style="width:980px;height:872px">${V.kare.map((_,i)=>`<img class="tr" src="${e('tara'+String(i).padStart(2,'0'))}" style="position:absolute;left:0;top:0">`).join('')}</div></div>`],
+   [5.6,sol(3,D('Açıları kontrol et','Check the angles'),D(`Gövde <b>${V.aci.trunk}</b>, diz <b>${V.aci.kn}</b>. Her açının kaç puan ettiği çizimde görünür; kayan noktayı sürükleyip düzeltirsin.`,`Trunk <b>${V.aci.trunk}</b>, knee <b>${V.aci.kn}</b>. The drawings show the score for each angle; drag any point that is off.`))+`<div class="sag" style="grid-template-columns:530px 440px;gap:20px"><div class="k" style="width:530px;height:700px"><img src="${e('ham')}" style="width:1050px;margin-left:-385px"><img id="nok" src="${e('nokta')}" style="width:1050px;position:absolute;left:-385px;top:0"></div><div class="k" style="width:440px;height:700px"><img id="aci" src="${e('aci')}"></div></div>`],
+   [5,sol(4,D(`Sonucu gör: REBA ${V.reba}`,`Get the result: REBA ${V.reba}`),D('Yük, kavrama ve tekrar eklenince yüksek risk. Puanın nereden geldiği ve önce neyin düzeltileceği yazar.','With load, grip and repetition added: high risk. It shows where the score comes from and what to fix first.'))+`<div class="sag"><div style="width:900px;display:grid;gap:30px"><div class="k" style="background:none"><img src="${e('sonuc')}"></div><div class="k" id="one"><img src="${e('oneri')}"></div></div></div>`],
+   [4.8,sol(5,D('Önlemi önce dene','Test the fix first'),D(`Koli palet yükselticiden alınsa: REBA <b>${V.reba} → ${V.sonra}</b>.`,`If the box came off a pallet raiser: REBA <b>${V.reba} → ${V.sonra}</b>.`))+`<div class="sag"><div class="k" style="width:960px"><img src="${e('senaryo')}"></div></div>`],
+   [4.8,sol(6,D('Formu tek sayfada al','Get it on one page'),D('Excel ya da PDF. İmzalayıp dosyaya koymaya hazır.','An Excel or PDF form, ready to sign and file.'))+`<div class="sag"><div class="k" style="width:900px;height:940px"><img id="frm" src="${e('form')}"></div></div>`],
+   [4,`<div class="kara"></div><div class="buyuk"><h1 style="font-size:118px">${D('durus.ysfdurak.com','durus.ysfdurak.com/en')}</h1><p>${D('Tarayıcıda, telefonda ve Windows’ta. Türkçe ve İngilizce.','In the browser, on the phone and on Windows. English and Turkish.')}</p><p style="font-size:30px;margin-top:60px;color:#9dbdb8">${D('Karar desteğidir; iş güvenliği uzmanının değerlendirmesinin yerine geçmez.','A decision aid; it does not replace an assessment by a safety specialist.')}</p></div>`]];
+  document.body.innerHTML='<img id="f">'+s.map(x=>`<div class="s">${x[1]}</div>`).join('');
+  let t=0; S=s.map((x,i)=>{const r={a:t,b:t+x[0],e:document.querySelectorAll('.s')[i]}; t+=x[0]; return r;});
+  const v2=$('#vur'); v2.style.cssText=`left:${V.is[0]*100}%;top:${V.is[1]*100}%;width:${V.is[2]*100}%;height:${V.is[3]*100}%`;
+  window.SAHNE=S.map(x=>[x.a,x.b]); return t;};
+window.render=function(t){const G=.4;
+  S.forEach((s,i)=>{const gir=i?cl((t-s.a-.16)/.3):1, cik=i<S.length-1?cl((t-s.b)/.16):0; /* önce eski yazı gider, sonra yenisi gelir */ s.e.style.opacity=t<s.a||t>=s.b+G?0:(i+1<S.length&&t>=s.b?1-cik:gir); s.e.style.transform='none'; const so=s.e.querySelector('.sol'), sa=s.e.querySelector('.sag'); if(so)so.style.transform=`translateY(${(1-ea((t-s.a)/.6))*36}px)`; if(sa)sa.style.transform=`translateY(${(1-ea((t-s.a-.1)/.7))*60}px) scale(${1+.012*cl((t-s.a)/(s.b-s.a))})`;});
+  // gerçek görüntü: açılışta bulanık, ikinci sahnede net, sonda bulanık
+  const f=$('#f'), u=t-S[1].a, son=t>=S[8].a-.1; const ac=t<S[1].b+G||son; f.style.opacity=ac?(t>S[1].b&&!son?1-cl((t-S[1].b)/G):son?ea((t-S[8].a)/G):1):0;
+  const ks=Math.round(Math.max(0,son?1.2:u<0?0:u*1.28+.2)*30), yol=`k/${String(Math.min(N,Math.max(1,ks+1))).padStart(4,'0')}.jpg`; if(ac&&!f.src.endsWith(yol))f.src=yol;
+  f.style.filter=son?'blur(14px)':`blur(${14*(1-cl((u+.2)/.5))}px)`; f.style.transform=son||u<.3?'scale(1.04)':'none';
+  const v=$('#vur'), q=t-S[2].a-1.5; v.style.opacity=cl(q/.25); v.style.transform=`scale(${1.12-.12*ea(q/.35)})`;
+  const T=document.querySelectorAll('.tr'), j=Math.min(T.length-1,Math.floor(Math.max(0,t-S[3].a-.6)/.36)); T.forEach((x,i)=>x.style.visibility=i===j?'visible':'hidden'); const sn=T[T.length-1]; sn.style.top=(j===T.length-1?-ea((t-S[3].a-.6-.36*j)/.5)*(sn.offsetHeight-872):0)+'px'; if(j<T.length-1)T[j].style.top=-(T[j].offsetHeight>872?T[j].offsetHeight-872:0)*0+'px';
+  $('#nok').style.opacity=cl((t-S[4].a-.9)/.4); const ac2=$('#aci'); ac2.style.transform=`translateY(${-(ac2.offsetHeight-700)*(x=>x*x*(3-2*x))(cl((t-S[4].a-1.8)/3))}px)`;
+  const o=$('#one'), w=ea((t-S[5].a-1.2)/.6); o.style.opacity=w; o.style.transform=`translateY(${(1-w)*40}px)`;
+  const m=$('#frm'); m.style.transform=`translateY(${-(m.offsetHeight-940)*(x=>x*x*(3-2*x))(cl((t-S[7].a-1.2)/2.8))}px)`;
+};
+</script>
