@@ -110,6 +110,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **F7 · Secrets in a file meant for sharing.** *Test:* plant fake passwords, keys and tokens in every text field of the input; search the screen, every download, the clipboard and any API or MCP output.
 
+**F8 · The fix breaks its neighbour.** A new helper assumes one value type, or a word list silences everything it does not know. *Test:* after a fix, run the touched function with input the fix was not about (null, true, empty, nested) and the same data under 15–20 different headers; an unknown case must be handled or announced, never skipped in silence.
+
 ## G. Layout at phone width
 
 **G1 · Navigation or tables wider than the screen.** Tabs or table columns off-screen with no scroll cue; long unbroken names stretching the page. **[auto]** *Test:* 390 px, every tab; paste a 300-character name without spaces.

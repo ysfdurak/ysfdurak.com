@@ -1156,6 +1156,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/test_rehber_formlari.py` (site kontrolü); yarım form denemesi LibreOffice ister, kurulu olmayan ortamda atlanır.
 **Anahtar:** openpyxl, data_only, kayıtlı sonuç, Excel formu, REBA, NIOSH, eksik hücre
 
+### Bir düzeltme null taşıyan bütün JSON dosyalarını maskelenemez yaptı
+**Nerede:** Sırdaş · `src/core.js` maskStruct → ownForm, `src/app.js` refresh (16 Aralık 2026)
+**Ne oldu:** Dosyada tek bir `null`, `true` ya da `false` varsa hiçbir şey gizlenmiyor, ekran "Henüz hiçbir şey gizlenmedi" diyordu.
+**Kök neden:** Önceki düzeltmenin eklediği yardımcı, her değerin metin olduğunu varsayıp `.trim()` çağırıyordu. Arayüz hatayı boş `catch` ile yutuyordu.
+**Nasıl yakalandı:** Düzeltmelerin üçüncü denetiminde, gerçek bir API yanıtına benzeyen dosyayla.
+**Düzeltme:** Tür denetimi; yarıda kalan hesap için ayrı ileti.
+**Kural:** JSON gezen her işlev altı türle denenir: metin, sayı, true/false, null, boş dizi, boş nesne. Boş `catch` sonucu "yapılacak bir şey yok" gibi gösteremez.
+**Koruma:** `sirdas/test/gidis-donus.test.js` P1 ve json 1-3; `sirdas/test/tarayici/duman_test.py` "hesap yarıda kalırsa söylenir".
+**Anahtar:** Sırdaş, JSON, null, true, trim, sessiz hata, catch, gerileme
+
+### Yapay zekânın eklediği sütun, başlık sözcük listesinde yoksa sessizce maskeli kalıyordu
+**Nerede:** Sırdaş · `src/core.js` answerColumns, judgeNumber (16 Aralık 2026)
+**Ne oldu:** "KDV %20" ya da "Pay (TL)" sütunu gerçek tutarın yanında ölçekli duruyor, hiçbir uyarı çıkmıyordu.
+**Kök neden:** Başlıkta "%" ya da "pay" görülünce sütun oran sayılıyor, oran da sessiz geçiliyordu. İlk düzeltme listeye sözcük eklemişti.
+**Nasıl yakalandı:** Denetçi aynı hesabı 18 ayrı başlıkla denedi.
+**Düzeltme:** Karar satırlardaki orana bakar; bağlanamayan sütun adıyla listelenir.
+**Kural:** Tanınmayan durumun varsayılanı sessizlik olamaz: ya işlenir ya söylenir. Sözcük listesi yalnız sıralama ya da öneri için kullanılır, susmak için değil.
+**Koruma:** `sirdas/test/gidis-donus.test.js` yanıt matrisi, `sirdas/mcp/ofis.test.mjs` "yanıt dosyası".
+**Anahtar:** türetilmiş sütun, KDV, başlık, sözcük listesi, sessiz hata, matris testi
+
+### Virgüllü CSV'de tek bir serbest metin hücresi bütün satırı kapatıyordu
+**Nerede:** Sırdaş · `src/core.js` tableAt (16 Aralık 2026)
+**Ne oldu:** "[AD_1],296772,ilk 3 ay" satırında ad açılıyor, tutar maskeli kalıyordu; alttaki satır doğruydu.
+**Kök neden:** Satırın CSV olup olmadığına hücrelerin içeriğine bakılarak karar veriliyordu.
+**Nasıl yakalandı:** Not sütunu olan CSV yanıtıyla; gidiş dönüş testi aynı yerde "₺19.167,11.05.2026" hatasını da buldu.
+**Düzeltme:** Başlık satırı tanınınca sonraki satırlar hücre sayısıyla ayrılır.
+**Kural:** Tablonun biçimi bir kez, başlıktan belirlenir; satır satır yeniden tahmin edilmez.
+**Koruma:** `sirdas/test/gidis-donus.test.js` tablo 1-4 (virgüllü) ve matris "csv + not".
+**Anahtar:** CSV, virgül, serbest metin, tırnak, noktalı virgül, gidiş dönüş
+
+### Geri açma süresi dosya büyüdükçe karesiyle artıyordu
+**Nerede:** Sırdaş · `src/core.js` restoreValue, tokenIndex (16 Aralık 2026)
+**Ne oldu:** 4.000 kayıtlı JSON yanıtı 30 saniyede açılıyordu.
+**Kök neden:** Etiket dizini her hücre için baştan kuruluyordu. Hız testi yalnız maskeleme yönünü ve yapıştırmayı ölçüyordu.
+**Nasıl yakalandı:** Yeni hız betiği JSON ve CSV geri açmayı da ölçünce.
+**Düzeltme:** Dizin dosya başına bir kez kurulur (`opts.T`): 0,2 saniye.
+**Kural:** Hız testi iki yönü de ve her dosya yolunu ölçer; iki ayrı boyutla bakılır, süre boyutla orantılı mı diye.
+**Koruma:** `sirdas/test/gidis-donus.test.js` "20.000 satırlık yanıt tablosu" (yapıştırma). JSON yolu için ayrı süre testi yok: CI makinesinde süre oynadığı için eşik güvenilir değil.
+**Anahtar:** performans, karesel süre, dizin, JSON, geri açma
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi

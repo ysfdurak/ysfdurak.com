@@ -51,4 +51,4 @@ Bir gün yetişmeyen proje ertesi günün başına geçer. İlerleme, ysfdurak.c
 - Bütçe demosu Pyodide'i CDN'den ister; buradan açılmaz. `npm i pyodide@<demo/worker.js'teki sürüm>` ile indir, demonun yanına koy, adrese `?pyodide=<yerel adres>/` ekle.
 - `wrangler dev` dış adrese takılıp asılı kalabilir; site için `dist/` klasörünü basit bir sunucuyla aç (`/` yönlendirmesi ve 404 sayfası ayrıca gerekir).
 - İncelemeciler ve doğrulayıcılar dondurulmuş bir kopyada çalışır; düzeltme ajanı depoda, kendi kapısında (port) çalışır. Alt ajanlar `pkill -f` ile ad üzerinden süreç öldürmez, yalnız kendi başlattığını durdurur.
-- Düzeltmeler bitince ciddiyet 3'leri, düzeltmeyi yapmamış taze bir ajana yeni sürümde yeniden denetlet. 16 Ara'da bu adım Sırdaş'ta 9, Measure Sieve'de 1 yeni ciddi sorun buldu.
+- Düzeltmeler bitince ciddiyet 3'leri, düzeltmeyi yapmamış taze bir ajana yeni sürümde yeniden denetlet. 16 Ara'da bu adım Sırdaş'ta 9, Measure Sieve'de 1 yeni ciddi sorun buldu; ikinci tekrarı, düzeltmenin kendisinin getirdiği bir gerilemeyi yakaladı (null içeren JSON).
