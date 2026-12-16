@@ -26,6 +26,7 @@ BANKALAR = [
     ("Emanet + Usta", "emanet", [D / "kitapcik-proje-emanet.json", H / "emanet/docs/ogrenme/sorular.json"], False),
     ("İvme", "ivme-oneri-kaizen", [D / "kitapcik-proje-ivme.json", H / "ivme-oneri-kaizen/docs/ogrenme/sorular.json"], False),
     ("Measure Sieve", "measure-sieve", [D / "kitapcik-proje-measure-sieve.json", H / "measure-sieve/docs/ogrenme/sorular.json"], False),
+    ("Duruş", "durus-ergonomi", [D / "kitapcik-proje-durus.json"], False),
 ]
 TUR = {"yaz": "Kendi cümlenle", "bosluk": "Boşluk", "bozarak": "Bozarak öğren", "senaryo": "Senaryo", "mulakatci": "Mülakatçı"}
 
