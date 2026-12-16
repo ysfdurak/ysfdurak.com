@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 DEPO, CIKTI = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(); BURASI = Path(__file__).resolve().parent
 CIKTI.mkdir(parents=True, exist_ok=True)
 webm = CIKTI / 'kaynak.webm'   # Playwright Chromium'u h264 açmaz
-if not webm.exists(): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(BURASI / 'kaynak.mp4'), '-c:v', 'libvpx-vp9', '-crf', '24', '-b:v', '0', '-row-mt', '1', '-cpu-used', '4', '-an', str(webm)], check=True)
+if not webm.exists(): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', str(BURASI / 'kaynak.mp4'), '-c:v', 'libvpx-vp9', '-crf', '24', '-b:v', '0', '-row-mt', '1', '-cpu-used', '4', '-an', str(webm)], check=True)
 
 class S(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.wasm': 'application/wasm'}
