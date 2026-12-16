@@ -16,6 +16,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_is_turu_degisimi`, her PR'da.
 **Anahtar:** iş türü, varsayılan, sessiz taşınma, OWAS, Duruş
 
+### Sonucu belirleyen alanlar hazır dolu açıldı
+**Nerede:** Kalkan, İvme, Termin Olasılığı, WDL, Teşvik Laboratuvarı, Destek Merkezi (16 Aralık 2026)
+**Ne oldu:** Kalkan'da yeni tehlike 3 × 6 × 15 = 270 "Esaslı" seçili açılıyor, ramak kala bildirimi bölgenin ilk riskine bağlanmaya hazır geliyordu (sorter bildirimi "eğimli rampa" riskine). İvme'de kaizen puanları ortada seçiliydi. Termin Olasılığı hiç süre girilmeden "yönetime söylenecek tarih" veriyordu. WDL'de hazır 250 TL/saat ile yıllık maliyet çıkıyordu.
+**Kök neden:** Form boş kalmasın diye konan örnek değer, kullanıcının verdiği kararla aynı görünüyordu; kaydetme kuralı değerin seçilip seçilmediğini bilmiyordu.
+**Nasıl yakalandı:** Video İş Etüdü'nde tempo %100 ve tolerans %0 ile "standart süre" çıktığı görülünce aynı soru bütün projelerde soruldu.
+**Düzeltme:** Puan, risk, süre ve maliyet boş başlar; seçilmeden kaydedilmez, sonuç yerine neyin eksik olduğu yazar. Teşvik'in özet cümlesi "Modele göre" diye başlar. Destek Merkezi'nin formu ayrı PR'da (vardiya ve saat toplamı olarak yeniden tasarlanıyor).
+**Kural:** Sonucu, puanı ya da kaydı değiştiren alan hazır değerle açılmaz. Örnek değer gerekiyorsa ayrı bir "örnek değerleri doldur" düğmesi ya da örnek proje vardır; varsayımla hesaplanan sonuç varsayım olduğunu söyler.
+**Koruma:** WDL'de saatlik maliyetin boş varsayılanı ve Teşvik'te "Modele göre" cümlesi birim testlerinde. Kalkan, İvme ve Termin'de formun boş açıldığı bu turda tarayıcıda elle denendi; bir alanın sonucu değiştirip değiştirmediğini betik bilemediği için genel bir tarama kuralı yazılmadı, `docs/KONTROL_LISTESI.md` "Kullanıcı gözüyle" maddesi olarak duruyor.
+**Anahtar:** varsayılan, hazır değer, ön seçim, Fine-Kinney, puan, tempo, saatlik maliyet, termin, boş başlangıç
+
 ### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
 **Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
 **Ne oldu:** Usta öneri kartına konu isabeti (Ö-025) eklenirken örnek veride her çağrının ilk önerisinin final konuyla aynı olduğu görüldü; yorum "kural tabanlı sistem %88 doğru, kalanı yeniden atanmış" diyordu ama alan hep doğru konu yazıyordu. Gösterge her konuda %100 diyecek, kullanıcıya sahte güven verecekti.
@@ -1276,6 +1286,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/iddialar.test.mjs` → “Video İş Etüdü yöntem sayfası” (iki tolerans formülü, makine adımı ve en az gözlem iki dilde yazılı). Başka depodaki kod değişince test kendiliğinden kırılmaz; siteden o depoya erişim CI’da yok.
 **Anahtar:** formül, yöntem sayfası, belge sapması, tolerans, Video İş Etüdü
 
+### Ekrandaki yüzdeler 100 etmedi (100,1 ve 101)
+**Nerede:** Video İş Etüdü · hat dengeleme özeti, Analiz ve iş örneklemesi sınıf kartı, iki sürüm (16 Aralık 2026)
+**Ne oldu:** “Denge verimi %68,8 · denge kaybı %31,3” (100,1) ve “VA %65 · SVA %23 · NVA %13” (101) yazıyordu. Hesap doğruydu ama elle toplayan kullanıcı sonuca güvenmez.
+**Kök neden:** Bir bütünün parçaları birbirinden habersiz yuvarlanıyordu (68,75 ve 31,25; 22,5 ve 12,5 hepsi yukarı).
+**Nasıl yakalandı:** Rehber görselleri yenilenirken sayılar toplandı; aynı kalıp aranınca sınıf payları da çıktı.
+**Düzeltme:** Ortak `roundShares` / `RoundShares`: hepsi aşağı yuvarlanır, kalan birim kesri en büyük olana verilir (video-zaman-etudu#49, 1.13.2 / 2.5.2). Excel ham değeri kullanır.
+**Kural:** Bir bütünü paylaşan yüzdeler tek fonksiyonla, birlikte yuvarlanır. Tümler değer (kayıp = 100 − verim) ayrı yuvarlanmaz.
+**Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs` (800 rastgele pay), `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`, Windows öz-denemesi. Öteki depolarda otomatik denetim yok: yüzde gösteren kodun biçimi projeden projeye değişiyor, kalıp `tara.py` kuralına indirgenemiyor.
+**Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
@@ -1986,6 +2006,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Tek sayfa sözü veren çıktı, en uzun gerçekçi girdilerle ve iki dilde sayfa sayısına bakılarak denenir.
 **Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_uzun_yer_adi`, her PR'da.
 **Anahtar:** PDF, sayfa taşması, uzun metin, tek sayfa form, Duruş
+
+### Geri bildirim düğmesi içeriğin üstünde yüzüyordu (tekrar: ortak düğme)
+**Nerede:** `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js` · bütün projeler (16 Aralık 2026)
+**Ne oldu:** Köşedeki sabit düğme Emanet'te bir seçim kutusunu, Destek Merkezi'nde "Onaya gönder"i, birçok projede kart metnini örtüyordu. Önceki iki düzeltme yalnız alt menüyü kurtarmıştı.
+**Kök neden:** Sabit konumlu düğme hangi sayfaya konursa konsun bir içeriğin üstündedir; istisna eklemek (alt menü, kaydırma) kök nedeni gidermez.
+**Nasıl yakalandı:** Bütün projelerin telefon görüntüleri yan yana konunca, kullanıcı gözüyle incelemede.
+**Düzeltme:** Düğme akışa girdi: üst çubukta yer varsa oraya (geniş ekranda yazıyla, telefonda simgeyle), yoksa sayfa sonuna. Çubuğu yükseltiyor ya da sayfayı taşırıyorsa o yer seçilmez. Yalnız kaydırılmayan ekranda köşede kalır ve alt menünün üstünde durur. Pencere ayrı kutudadır.
+**Kural:** Her sayfaya eklenen yardımcı düğme sabit konumla içeriğin üstüne konmaz; çubukta ya da akışta yer bulur. Yer arama, gerçek projelerde 390 ve 1350 px'te ölçülür.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (çubukta yazı, telefonda simge, dar çubukta sayfa sonu, yana taşma yok, alt menünün sekmesine gerçek tıklama) ve `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (uzun sayfada yüzmez). Kopyalar `tara.py` `kopya-sapma` ile bağlı.
+**Anahtar:** geri bildirim, sabit öğe, fixed, örtme, üst çubuk, altbilgi, telefon, olcum.js, şablon
 
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
