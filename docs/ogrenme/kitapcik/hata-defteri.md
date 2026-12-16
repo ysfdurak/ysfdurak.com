@@ -1276,6 +1276,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/iddialar.test.mjs` → “Video İş Etüdü yöntem sayfası” (iki tolerans formülü, makine adımı ve en az gözlem iki dilde yazılı). Başka depodaki kod değişince test kendiliğinden kırılmaz; siteden o depoya erişim CI’da yok.
 **Anahtar:** formül, yöntem sayfası, belge sapması, tolerans, Video İş Etüdü
 
+### Ekrandaki yüzdeler 100 etmedi (100,1 ve 101)
+**Nerede:** Video İş Etüdü · hat dengeleme özeti, Analiz ve iş örneklemesi sınıf kartı, iki sürüm (16 Aralık 2026)
+**Ne oldu:** “Denge verimi %68,8 · denge kaybı %31,3” (100,1) ve “VA %65 · SVA %23 · NVA %13” (101) yazıyordu. Hesap doğruydu ama elle toplayan kullanıcı sonuca güvenmez.
+**Kök neden:** Bir bütünün parçaları birbirinden habersiz yuvarlanıyordu (68,75 ve 31,25; 22,5 ve 12,5 hepsi yukarı).
+**Nasıl yakalandı:** Rehber görselleri yenilenirken sayılar toplandı; aynı kalıp aranınca sınıf payları da çıktı.
+**Düzeltme:** Ortak `roundShares` / `RoundShares`: hepsi aşağı yuvarlanır, kalan birim kesri en büyük olana verilir (video-zaman-etudu#49, 1.13.2 / 2.5.2). Excel ham değeri kullanır.
+**Kural:** Bir bütünü paylaşan yüzdeler tek fonksiyonla, birlikte yuvarlanır. Tümler değer (kayıp = 100 − verim) ayrı yuvarlanmaz.
+**Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs` (800 rastgele pay), `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`, Windows öz-denemesi. Öteki depolarda otomatik denetim yok: yüzde gösteren kodun biçimi projeden projeye değişiyor, kalıp `tara.py` kuralına indirgenemiyor.
+**Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
