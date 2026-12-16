@@ -5,9 +5,10 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import KanitKartlari from './KanitKartlari.astro';
 import { PROJECTS, featured, projectName, tryHref, type Lang } from '../data/projects';
-import { KUMELER, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
+import { KUMELER, YAN_KUME, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
 import { CANLI_PROJELER, YAYINDAKILER } from '../data/rota';
 import { REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
+import { guidesEn } from '../data/guides-en';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
 
@@ -80,6 +81,9 @@ const jsonLd = {
         </a>
       ))}
     </div>
+    {canliSayisi(YAN_KUME.id) > 0 && (
+      <p class="kume-yan">{tr ? 'Bunların dışında' : 'Outside these four:'} <a href={`${projectsHref}#${kumeSlug(YAN_KUME.id, lang)}`}>{canliSayisi(YAN_KUME.id)} {tr ? 'canlı yan proje' : canliSayisi(YAN_KUME.id) === 1 ? 'live side project' : 'live side projects'}</a>{tr ? ' var.' : '.'}</p>
+    )}
   </section>
 
   <div class="bant"><KanitKartlari lang={lang} /></div>
@@ -110,7 +114,7 @@ const jsonLd = {
         <div>
           <p class="kicker">Rehber → araç köprüsü</p>
           <h2 id="rehber-h">Uygulamalı mühendislik rehberleri</h2>
-          <p class="alt">Adım adım formüller ve örnek hesaplarla hazırlanan {rehberler.length} rehber, dört konu kümesinde ilgili ücretsiz araçlarla birlikte sunulur.</p>
+          <p class="alt">Adım adım formüller ve örnek hesaplarla hazırlanan {rehberler.length} rehber, {REHBER_KUMELERI.length} konu kümesinde ilgili ücretsiz araçlarla birlikte sunulur.</p>
         </div>
         <a class="btn kucuk" href="/tr/rehber/">{rehberler.length} rehberin tümü →</a>
       </div>
@@ -120,6 +124,29 @@ const jsonLd = {
             <a href={`/tr/rehber/#${k.id}`}>
               <span class="kume-no" aria-hidden="true">{k.no}</span>
               <span class="rk-metin"><strong>{k.baslik}</strong><span>{rehberler.filter((g) => g.kume === k.id).length} rehber · araç: {k.arac.ad}</span></span>
+              <span class="ok" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {!tr && (
+    <section class="wrap bolum" aria-labelledby="guides-h">
+      <div class="bolum-bas">
+        <div>
+          <p class="kicker">Engineering guides</p>
+          <h2 id="guides-h">Methods explained with numbers you can check</h2>
+          <p class="alt">Each guide has a calculator and a worked warehouse example.</p>
+        </div>
+        <a class="btn kucuk" href="/en/guides/">All guides →</a>
+      </div>
+      <ul class="rk-liste">
+        {guidesEn().map((g, i) => (
+          <li data-renk="teal">
+            <a href={g.url}>
+              <span class="kume-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="rk-metin"><strong>{g.topic}</strong><span>{g.minutes} min read</span></span>
               <span class="ok" aria-hidden="true">→</span>
             </a>
           </li>
@@ -148,5 +175,6 @@ const jsonLd = {
 <style>
   /* JS çalışmadan önce de yalnız öne çıkanlar görünsün (sayfa zıplamasın) */
   .vitrin-grid :global(.project-card:not([data-featured])) { display: none; }
+  .kume-yan { margin: 1.1rem 0 0; font-size: 0.93rem; color: var(--ink-soft); }
   .vitrin-grid.js :global(.project-card:not([data-featured])) { display: flex; }
 </style>

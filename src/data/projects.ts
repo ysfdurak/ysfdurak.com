@@ -1,6 +1,8 @@
 // Tüm projeler bu tek listede durur. Yeni proje eklemek = bu listeye bir kayıt eklemek.
 // Proje sayfaları (/tr/projeler/<slug>/ ve /en/projects/<slug>/) otomatik üretilir.
 
+import { testSayisi } from './guvence.ts'; // uzantı: bu dosya düz node ile de okunur (scripts/*.mjs)
+
 export type Lang = 'tr' | 'en';
 export type Category = 'operasyon' | 'ekip' | 'veri' | 'ogrenme' | 'yan';
 export type Hosting = 'static' | 'vps' | 'desktop' | 'windows' | 'repo' | 'external';
@@ -1450,13 +1452,13 @@ export const PROJECTS: Project[] = [
         { value: '103/103', label: 'TPC-DS sorgusunda tablo soyu bağımsız bir ayrıştırıcıyla (sqlglot) aynı' },
         { value: '12/12', label: 'Power BI dosyasında kullanılmayan ölçü ve sütun listesi Measure Sieve ile aynı (Microsoft\'un 7 .pbix örneği dahil)' },
         { value: '395', label: 'herkese açık gerçek SQL dosyası (7.336 ifade) çökmeden okundu' },
-        { value: '90', label: 'otomatik test her gönderimde; biri kırılırsa yayın durur' },
+        { value: String(testSayisi('sorgu-haritasi')), label: 'otomatik test her gönderimde; biri kırılırsa yayın durur' },
       ] },
       en: { results: [
         { value: '103/103', label: 'TPC-DS queries with table lineage identical to an independent parser (sqlglot)' },
         { value: '12/12', label: 'Power BI files with the same unused measure and column list as Measure Sieve (Microsoft\'s 7 .pbix samples included)' },
         { value: '395', label: 'public real-world SQL files (7,336 statements) read without a crash' },
-        { value: '90', label: 'automated tests on every push; if one breaks, the release stops' },
+        { value: String(testSayisi('sorgu-haritasi')), label: 'automated tests on every push; if one breaks, the release stops' },
       ] },
     },
     method: { tr: '/tr/projeler/sorgu-haritasi/yontem-ve-gizlilik/', en: '/en/projects/sorgu-haritasi/method-and-privacy/' },
@@ -1989,7 +1991,7 @@ export const PROJECTS: Project[] = [
     tr: {
       tagline: 'Veri işinin temel becerilerini (Excel, SQL, Power BI, Python, istatistik) Türkçe ve yaparak öğreten, tarayıcıda çalışan eğitim paketi.',
       problem:
-        'Veri alanına geçmek isteyenler araçları dağınık, çoğu İngilizce kaynaklardan öğreniyor; kurulum ve hesap engeline takılıyor, yazdıkları kodun doğru olup olmadığını göremiyor. Dört aracı aynı iş senaryosu üzerinde birbirine bağlayan bir çalışma alanı da yok.',
+        'Veri alanına geçmek isteyenler araçları dağınık, çoğu İngilizce kaynaklardan öğreniyor; kurulum ve hesap engeline takılıyor, yazdıkları kodun doğru olup olmadığını göremiyor. Bu araçları aynı iş senaryosu üzerinde birbirine bağlayan bir çalışma alanı da yok.',
       solution: [
         'Kesit SQL: 296 ders ve 2.009 alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları',
         'Kesit Power BI: 160 ders ve 1.450 alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan 24 örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı',
@@ -2203,6 +2205,7 @@ const TECH_EN: Record<string, string> = {
   'DAX benzetim motoru': 'DAX emulation engine',
   'Oyun kuramı (Nash dengesi)': 'Game theory (Nash equilibrium)',
   'SQL ayrıştırıcı': 'SQL parser',
+  'SQL (6 diyalekt)': 'SQL (6 dialects)',
   'Pyodide (tarayıcıda Python)': 'Pyodide (Python in the browser)',
 };
 export const techLabel = (t: string, lang: Lang) => (lang === 'en' ? TECH_EN[t] ?? t : t);

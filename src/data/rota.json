@@ -212,7 +212,6 @@
         "en": "Maps key-person dependency risk: what breaks if someone leaves, who needs a backup and how to plan cross-training. Routes system support calls to the right person by learning from past solutions, and resolves some itself with approval."
       },
       "durum": "canli",
-      "kume": "ekip",
       "yayinda": true,
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
@@ -613,6 +612,7 @@
         "en": "Pilot: Arıza Defteri, Nabız and Nabız Analiz are live in Turkish and English on my own server, running on three years of realistic data and tested on an Android phone"
       },
       "ozel_not": "Uygulama adı (Nabız) kesinleşmedi.",
+      "canli_url": "https://nabiz.ysfdurak.com/",
       "repo": "ysfdurak/nabiz"
     },
     {

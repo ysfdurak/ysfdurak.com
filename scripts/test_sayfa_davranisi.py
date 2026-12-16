@@ -1,0 +1,141 @@
+"""Derlenmiş sitede (dist) gerçek tarayıcı denemesi: hesaplayıcılar, rehber formları, aramalar, telefon düzeni.
+
+Çalıştırma: npm run build && python3 scripts/test_sayfa_davranisi.py   (Playwright Chromium ister)
+Tarih sabitlenir (15 Aralık 2026 Salı); dış adreslere istek atılmaz.
+"""
+import functools, http.server, re, threading, unittest
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+DIST = Path(__file__).resolve().parent.parent / 'dist'
+
+
+class Sessiz(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+
+class Sayfa(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        assert (DIST / 'tr/index.html').exists(), 'önce npm run build'
+        cls.srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Sessiz, directory=str(DIST)))
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        cls.kok = f'http://127.0.0.1:{cls.srv.server_port}'
+        cls.pw = sync_playwright().start(); cls.b = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls): cls.b.close(); cls.pw.stop(); cls.srv.shutdown(); cls.srv.server_close()
+
+    def setUp(self):
+        self.c = self.b.new_context(viewport={'width': 1280, 'height': 1000}, color_scheme='light', accept_downloads=True)
+        self.c.route(lambda u: not u.startswith(self.kok) and u.startswith('http'), lambda r: r.abort())
+        self.p = self.c.new_page(); self.p.clock.set_fixed_time('2026-12-15T09:00:00+03:00')
+        self.onay, self.cevap = [], False
+        self.p.on('dialog', lambda d: (self.onay.append(d.message), d.accept() if self.cevap else d.dismiss()))
+
+    def tearDown(self): self.c.close()
+    def git(self, yol): self.p.goto(self.kok + yol, wait_until='load'); return self.p
+    def sonuc(self): return self.p.locator('.ka-sonuc').first.inner_text() + ' ' + self.p.locator('.ka-dokum').inner_text()
+    def dugme(self, ad): self.p.get_by_role('button', name=ad, exact=True).first.click()
+
+    def test_binlik_ayirici(self):
+        self.git('/tr/rehber/takt-zamani-nedir/'); self.p.fill('[name=talep]', '1.800'); s = self.sonuc()
+        self.assertIn('14,0 sn', s); self.assertIn('1.800 = 1800', s)
+        self.p.fill('[name=talep]', '1,8'); self.assertIn('tam sayı', self.sonuc())
+        self.p.fill('[name=talep]', '1800'); self.p.fill('[name=is]', '42,3'); self.assertIn('3,02 → 4', self.sonuc())
+        self.git('/tr/rehber/hat-dengeleme-yamazumi/'); self.p.fill('[name=yuk]', '1.200 1.350'); self.p.fill('[name=takt]', '1.400'); self.assertIn('1.350,0 sn', self.sonuc())
+        self.git('/tr/rehber/zaman-etudu-nasil-yapilir/'); self.p.fill('[name=gozlem]', '1.250 1.300 1.275'); self.assertIn('1.275,00 sn', self.sonuc())
+        self.p.fill('[name=gozlem]', '12,4,11,8,13,1'); self.assertIn('virgülle değil boşluk', self.sonuc())
+
+    def test_ingilizce_ondalik_virgul(self):
+        self.git('/en/guides/yamazumi-line-balancing/'); self.p.fill('[name=yuk]', '13,5 12,5 14 8')
+        s = self.sonuc(); self.assertIn('use a dot for decimals', s); self.assertNotIn('%', s)
+        self.p.fill('[name=yuk]', '13.5 12.5 14 8'); s = self.sonuc(); self.assertIn('86%', s); self.assertIn('Busiest station', s); self.assertNotIn('Bottleneck', s)
+        self.git('/en/guides/niosh-lifting-equation/'); self.p.fill('[name=kg]', '1,5'); self.assertIn('use a dot for decimals (1.5)', self.sonuc())
+        self.assertIn('recovery', self.p.locator('.ka').inner_text())
+
+    def test_wbgt(self):
+        for yol, hata in (('/en/guides/wbgt-heat-stress/', 'between'), ('/tr/rehber/isi-stresi-wbgt/', 'arasında')):
+            self.git(yol); self.p.fill('[name=ta]', '') if self.p.locator('[name=ta]').is_enabled() else None
+            self.assertTrue(self.p.locator('[name=ta]').is_disabled()); self.assertIn('WBGT = 26', self.sonuc())
+            self.p.select_option('[name=gunes]', '1'); self.p.fill('[name=ta]', ''); self.assertIn(hata, self.sonuc())
+            self.p.select_option('[name=gunes]', '0'); self.assertIn('WBGT = 26', self.sonuc())
+        self.p.select_option('[name=M]', '415')
+        for tg in ('32,7', '32,6'):
+            self.p.fill('[name=tg]', tg); self.assertNotRegex(self.sonuc(), r'[+-]0,0 °C')
+        self.p.fill('[name=tnw]', '40'); self.p.fill('[name=tg]', '20'); self.assertIn('ölçümü kontrol et', self.sonuc())
+
+    def test_niosh_ve_fine_kinney_yuvarlama(self):
+        self.git('/tr/rehber/niosh-kaldirma-denklemi/'); self.dugme('Rehberdeki örneği yükle')
+        self.p.fill('[name=kg]', '6,54'); s = self.sonuc(); self.assertIn('Risk artmış', s); self.assertNotIn('LI = 1,00 ', s.replace('\n', ' ')); self.assertRegex(s, r'LI = 1,00\d')
+        self.git('/tr/rehber/fine-kinney-risk-analizi/'); self.p.select_option('[name=O]', '0.5'); self.p.select_option('[name=F]', '0.5'); self.assertIn('= 0,25', self.sonuc())
+
+    def test_ornek_sormadan_silmez(self):
+        for yol, secici, dugme in (('/tr/rehber/8d-nedir/', '.ka input[type=text]', 'Örneği doldur'), ('/tr/rehber/5-neden-balik-kilcigi/', '.ka input[type=text]', 'Örneği yükle'), ('/tr/rehber/toplanti-tutanagi-nasil-yazilir/', '.ka input[type=text]', 'Örneği yükle')):
+            self.git(yol); self.onay.clear(); self.cevap = False
+            self.dugme(dugme); self.assertEqual(self.onay, [], 'boş formda sormaz'); self.git('/tr/rehber/')
+            self.p.evaluate('localStorage.clear()'); self.git(yol); k = self.p.locator(secici).first; k.fill('Benim konum')
+            self.dugme(dugme); self.assertEqual(len(self.onay), 1, yol); self.assertEqual(k.input_value(), 'Benim konum')
+            self.cevap = True; self.dugme(dugme); self.assertNotEqual(k.input_value(), 'Benim konum')
+        self.git('/tr/rehber/fmea-nedir/'); self.onay.clear(); self.cevap = False; self.p.fill('[name=hata]', 'Kendi satırım'); self.dugme('Satırı tabloya ekle'); self.dugme('Örneği yükle')
+        self.assertEqual(len(self.onay), 1); self.assertIn('Kendi satırım', self.p.locator('.ka-tablo').inner_text())
+        self.git('/tr/rehber/zaman-etudu-nasil-yapilir/'); self.onay.clear(); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(self.onay, [])
+        self.p.fill('[name=gozlem]', '9 9 9'); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(len(self.onay), 1); self.assertEqual(self.p.input_value('[name=gozlem]'), '9 9 9')
+
+    def test_fmea_onlem_alanlari(self):
+        self.git('/tr/rehber/fmea-nedir/'); self.p.fill('[name=hata]', 'Yanlış ürün'); self.dugme('Satırı tabloya ekle')
+        self.assertIn('200 ve üstü yüksek', self.p.locator('.ka').inner_text())
+        self.p.locator('.ka-onlem summary').click(); self.p.fill('[name=onlem]', 'Barkod zorunlu'); self.p.fill('[name=sorumlu]', 'Can Öz'); self.p.fill('[name=termin]', '2026-12-22')
+        for ad, v in (('ys', '7'), ('yo', '4'), ('yd', '1')): self.p.select_option(f'[name={ad}]', v)
+        self.p.reload(); self.assertIn('Barkod zorunlu · Can Öz · 22.12.2026 · yeni RPN 28', self.p.locator('.ka-onlem summary').inner_text())
+        with self.p.expect_download() as i: self.dugme("Excel'e indir (CSV)")
+        csv = Path(i.value.path()).read_bytes().decode('utf-8-sig').split('\r\n')
+        self.assertTrue(csv[0].endswith('Önlem;Sorumlu;Termin;Yeni Ş;Yeni O;Yeni S;Yeni RPN')); self.assertTrue(csv[1].endswith('Barkod zorunlu;Can Öz;22.12.2026;7;4;1;28'), csv[1])
+
+    def test_tutanak_ornegi_ve_bos_sablon(self):
+        self.git('/tr/rehber/toplanti-tutanagi-nasil-yazilir/'); self.p.evaluate('window.print = () => {}')
+        for gun in range(14, 21):  # haftanın her günü: hafta sonu termin yok, sayım cuma
+            self.cevap = True; self.p.clock.set_fixed_time(f'2026-12-{gun}T09:00:00+03:00'); self.dugme('Örneği yükle')
+            t = re.findall(r'(\d\d)\.12\.2026', self.p.locator('.ka-tablo').inner_text()); self.assertEqual(len(t), 4)
+            for x in t: self.assertNotIn(int(x) % 7, (5, 6), f'{gun} Aralık: {x} hafta sonu')  # 19=Cmt, 20=Paz
+            self.assertEqual(int(t[2]) % 7, 4, 'cuma')
+        self.dugme('Boş şablonu yazdır'); self.p.emulate_media(media='print')
+        w = self.p.evaluate("[...document.querySelectorAll('#ka-baski table.ka-bilgi tr:nth-child(2) td')].map(x => x.getBoundingClientRect().width)")
+        self.assertLess(w[0] / sum(w), 0.35, w)
+
+    def test_aramalar_ve_dil_dugmesi(self):
+        self.git('/tr/rehber/')
+        for q in ('niosh', 'ishikawa', 'FINE', 'PIVOT', 'gurultu'): self.p.fill('.rehber-suz input', q); self.assertGreater(int(self.p.locator('.rehber-sonuc').inner_text().split()[0]), 0, q)
+        self.git('/tr/rota/')
+        for q in ('power bi', 'nabiz', 'sirdas', 'kiyas', 'VIDEO'): self.p.fill('.rota-suz input', q); self.assertGreater(int(self.p.locator('.rota-sonuc').inner_text().split()[0]), 0, q)
+        self.p.fill('.rota-suz input', ''); n = 0
+        for b in self.p.locator('[data-kume-sec]:not([data-kume-sec=""])').all(): b.click(); n += int(self.p.locator('.rota-sonuc').inner_text().split()[0])
+        self.assertEqual(n, self.p.locator('.rota-kart').count(), 'küme düğmeleri bütün kayıtları kapsar')
+        self.git('/tr/rehber/takt-zamani-nedir/'); self.p.locator('.site-header .lang').click(); self.p.wait_for_url('**/en/guides/#turkish-only'); self.assertTrue(self.p.locator('#turkish-only').is_visible())
+        self.git('/en/guides/'); self.assertFalse(self.p.locator('#turkish-only').is_visible())
+
+    def test_ana_sayfa_sayilari_ve_demo_dili(self):
+        for yol in ('/tr/', '/en/'):
+            self.git(yol); canli = int(self.p.locator('.hero-stats strong').first.inner_text())
+            n = sum(int(x.split()[0]) for x in self.p.locator('.kume-kart .kume-alt').all_inner_texts()) + int(self.p.locator('.kume-yan a').inner_text().split()[0])
+            self.assertEqual(n, canli, yol)
+        for a in self.p.locator('.kanit-card .try').all(): self.assertIn('lang=en', a.get_attribute('href'))
+        self.assertGreaterEqual(self.p.locator('main a[href^="/en/guides/"]').count(), 4); self.assertEqual(self.p.locator('footer a[href="/en/guides/"]').count(), 1)
+        self.git('/tr/'); self.assertRegex(self.p.locator('#rehber-h + .alt').inner_text(), r'8 konu kümesinde')
+
+    def test_bos_ileti_ve_bos_filtre(self):
+        self.git('/en/contact/'); self.p.locator('[data-eposta-ac]').click(); self.assertIn('short message', self.p.locator('.kopyalandi').inner_text()); self.assertEqual(self.p.locator('[name=mesaj]').get_attribute('aria-invalid'), 'true')
+        self.git('/tr/projeler/'); self.p.locator('[data-kat=yan]').click(); self.p.locator('[data-plat=sunucu]').click(); self.assertIn('uyan proje yok', self.p.locator('.filtre-sonuc').inner_text())
+        self.p.locator('[data-filtre-temizle]').click(); self.assertTrue(self.p.locator('.project-card').first.is_visible()); self.assertFalse(self.p.locator('[data-filtre-temizle]').is_visible())
+
+    def test_telefon_duzeni(self):
+        for w in (390, 360, 320):
+            self.p.set_viewport_size({'width': w, 'height': 800})
+            for yol in ('/tr/', '/en/', '/en/contact/', '/tr/iletisim/', '/tr/rota/', '/tr/projeler/', '/en/guides/niosh-lifting-equation/', '/tr/rehber/fmea-nedir/', '/en/privacy/'):
+                self.git(yol); g = self.p.evaluate("document.documentElement.scrollWidth"); self.assertLessEqual(g, w, f'{yol} {w} px yana kayıyor')
+                son = self.p.evaluate("[...document.querySelectorAll('.site-header nav a')].pop().getBoundingClientRect().right"); self.assertLessEqual(son, w, f'{yol} {w}: son menü öğesi görünmüyor')
+        self.git('/en/'); self.assertGreaterEqual(self.p.evaluate("document.querySelector('.bolum h2').getBoundingClientRect().left"), 16)
+
+
+if __name__ == '__main__':
+    unittest.main()

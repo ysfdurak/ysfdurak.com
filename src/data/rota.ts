@@ -52,6 +52,9 @@ for (const k of data.projeler as RotaKaydi[]) {
   }
   if (k.proje && !slugs.has(k.proje)) hata(`proje "${k.proje}" projects.ts içinde yok`);
   if (!k.proje && !k.kume) hata('proje sayfası olmayan kayıtta "kume" zorunlu (operasyon | veri | ekip | ogrenme | yan)');
+  // Aynı proje Projeler'de bir kümede, Rota'da başka kümede görünmesin (Emanet: 16 Aralık 2026).
+  const p = PROJECTS.find((x) => x.slug === k.proje);
+  if (p && k.kume && k.kume !== p.category) hata(`kume "${k.kume}", projects.ts'te ${p.slug} "${p.category}": "kume" alanını sil, küme projeden gelir`);
   if (k.kume && !['operasyon', 'veri', 'ekip', 'ogrenme', 'yan'].includes(k.kume)) hata(`geçersiz kume "${k.kume}"`);
 }
 if (!tarih.test(data.son_tarama)) throw new Error('rota.json → son_tarama YYYY-AA-GG olmalı');
@@ -82,10 +85,9 @@ export function tarihYaz(iso: string, lang: Lang) {
   });
 }
 
-/** Kaydın çözüm kümesi: varsa kendi alanı, yoksa bağlı projenin kategorisi. */
+/** Kaydın çözüm kümesi: proje sayfası varsa projenin kategorisi, yoksa kaydın kendi alanı. */
 export function kumeOf(k: RotaKaydi): Category {
-  if (k.kume) return k.kume;
-  return PROJECTS.find((p) => p.slug === k.proje)!.category;
+  return PROJECTS.find((p) => p.slug === k.proje)?.category ?? k.kume!;
 }
 
 /** Sayfada görünen kayıtlar. */

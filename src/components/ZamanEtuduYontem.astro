@@ -32,7 +32,7 @@ const core = `${repo}/blob/main/Web/js/core.js`;
         <h2>Videonuz bilgisayarınızdan çıkmaz</h2>
         <ul>
           <li><strong>Yükleme yok:</strong> Video tarayıcının içinde açılır ve oynatılır; hiçbir sunucuya, yapay zekâ servisine ya da bana gönderilmez.</li>
-          <li><strong>Tarayıcı kilidi:</strong> Sayfanın güvenlik politikası (<code>connect-src 'self'</code>) uygulamanın kendi adresi dışındaki her bağlantıyı engeller. Kodda bir hata olsa ya da biri gönderme kodu eklese bile tarayıcı isteği durdurur.</li>
+          <li><strong>Tarayıcı kilidi:</strong> Sayfanın güvenlik politikası (<code>connect-src</code>) yalnız iki adrese izin verir: uygulamanın kendi adresi ve anonim kullanım ölçümünün gittiği <code>olcum.ysfdurak.com</code>. Başka bir adrese gönderme kodu eklense bile tarayıcı isteği durdurur. Ölçüme ekran ve işlem adları gider; video, etüt ve girdiğiniz metinler gitmez. Ayrıntı ve kapatma düğmesi: <a href="/tr/gizlilik/">gizlilik politikası, 3. bölüm</a>.</li>
           <li><strong>Kamera, mikrofon ve konum kapalı:</strong> Uygulama bunlara erişemez.</li>
           <li><strong>İnternetsiz çalışır:</strong> Sayfa bir kez açıldıktan sonra bağlantı olmadan da etüt açılır, ölçülür, analiz edilir ve Excel'e aktarılır.</li>
           <li><strong>Etütler sizde:</strong> Tarayıcıda o tarayıcının yerel deposunda, Windows'ta bilgisayardaki bir dosyada saklanır. Başkasına gönderdiğiniz <code>.vzetud</code> paketinde yalnızca ölçümler bulunur; video ve klasör yolu yoktur.</li>
@@ -41,7 +41,7 @@ const core = `${repo}/blob/main/Web/js/core.js`;
         <h2>Kendiniz kontrol edin</h2>
         <ol>
           <li><strong>İnterneti kapatın:</strong> <a href={app}>Uygulamayı</a> bir kez açın, ardından Wi-Fi'yi kapatıp sayfayı yenileyin. Uygulama açılır; demo etüdü ve kendi videonuzla çalışmaya devam edersiniz.</li>
-          <li><strong>Ağ sekmesine bakın:</strong> Tarayıcıda F12 ile geliştirici araçlarını açın, <em>Network</em> (Ağ) sekmesine geçin. Videonuzu açın, birkaç ölçüm alın, Excel'e aktarın. Listede yalnızca uygulamanın kendi dosyaları görünür; videonuzu taşıyan bir istek yoktur.</li>
+          <li><strong>Ağ sekmesine bakın:</strong> Tarayıcıda F12 ile geliştirici araçlarını açın, <em>Network</em> (Ağ) sekmesine geçin. Videonuzu açın, birkaç ölçüm alın, Excel'e aktarın. Listede uygulamanın kendi dosyaları ve <code>olcum.ysfdurak.com</code>'a giden küçük kullanım kayıtları görünür; videonuzu taşıyan bir istek yoktur.</li>
           <li><strong>Kaynak koda bakın:</strong> Kodun tamamı <a href={repo}>GitHub'da açık</a>. Hesapların hepsi tek bir dosyada: <a href={core}><code>Web/js/core.js</code></a>.</li>
         </ol>
 
@@ -81,7 +81,7 @@ const core = `${repo}/blob/main/Web/js/core.js`;
         <h2>Your video never leaves your computer</h2>
         <ul>
           <li><strong>No upload:</strong> The video opens and plays inside the browser. It is never sent to a server, an AI service or to me.</li>
-          <li><strong>Browser lock:</strong> The page's security policy (<code>connect-src 'self'</code>) blocks every connection except to the app's own address. Even if the code had a bug or someone added upload code, the browser would stop the request.</li>
+          <li><strong>Browser lock:</strong> The page's security policy (<code>connect-src</code>) allows only two addresses: the app's own and <code>olcum.ysfdurak.com</code>, which receives anonymous usage counts. If someone added code that sends data anywhere else, the browser would stop the request. Usage counts contain screen and action names, never the video, the study or any text you type. Details and the off switch: <a href="/en/privacy/">privacy policy, section 3</a>.</li>
           <li><strong>No camera, microphone or location:</strong> The app cannot access them.</li>
           <li><strong>Works offline:</strong> Once the page has been opened, you can open, measure, analyse and export to Excel without a connection.</li>
           <li><strong>Your studies stay with you:</strong> In the browser's local storage, or in a file on your PC with the Windows version. A <code>.vzetud</code> package you send to someone contains only the measurements, never the video or folder paths.</li>
@@ -90,7 +90,7 @@ const core = `${repo}/blob/main/Web/js/core.js`;
         <h2>Check it yourself</h2>
         <ol>
           <li><strong>Turn off the internet:</strong> Open <a href={app}>the app</a> once, switch off Wi-Fi and reload. The app opens and you can keep working with the demo study or your own video.</li>
-          <li><strong>Watch the Network tab:</strong> Press F12 to open the developer tools and switch to <em>Network</em>. Open your video, take a few measurements, export to Excel. Only the app's own files appear; there is no request carrying your video.</li>
+          <li><strong>Watch the Network tab:</strong> Press F12 to open the developer tools and switch to <em>Network</em>. Open your video, take a few measurements, export to Excel. You will see the app's own files and small usage records sent to <code>olcum.ysfdurak.com</code>; there is no request carrying your video.</li>
           <li><strong>Read the source:</strong> All code is <a href={repo}>open on GitHub</a>. Every calculation lives in one file: <a href={core}><code>Web/js/core.js</code></a>.</li>
         </ol>
 
