@@ -16,7 +16,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** WDL `tests/unit.test.js` (paralel koridor; örnek depoda A08 < A01) ve `tests/ekran`, her PR'da.
 **Anahtar:** mesafe, yürüme ağı, simülasyon, elle hesap, WDL
 
-
 ### Koridoru silinen rafın satırları sessizce düştü, maliyet azalmış göründü (tekrar: eksik satır)
 **Nerede:** Warehouse Decision Lab, toplama simülasyonu (Aralık 2026, yeniden denetim).
 **Ne oldu:** Ana koridor bağlantısı silinince yolu kalmayan satırlar turdan çıktı, "bulunamayan" 0 kaldı; maliyet 151 bin TL'den 96 bine inmiş göründü.
@@ -116,6 +115,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Sayı alanında `|| varsayılan` kullanılmaz. Ekran yeniden çizilecekse kaydedilmemiş yazı korunur ya da sorulur.
 **Koruma:** `emanet/tests/test_cok_goz_ekran.py` M19, M29, M40–M42 ve `tests/ekran` içindeki `gecersiz` ve `taslak` bölümleri, her PR'da.
 **Anahtar:** 0, boş değer, || varsayılan, innerHTML, taslak, Emanet
+
+### Sonucu belirleyen alanlar hazır dolu açıldı
+**Nerede:** Kalkan, İvme, Termin Olasılığı, WDL, Teşvik Laboratuvarı, Destek Merkezi (16 Aralık 2026)
+**Ne oldu:** Kalkan'da yeni tehlike 3 × 6 × 15 = 270 "Esaslı" seçili açılıyor, ramak kala bildirimi bölgenin ilk riskine bağlanmaya hazır geliyordu (sorter bildirimi "eğimli rampa" riskine). İvme'de kaizen puanları ortada seçiliydi. Termin Olasılığı hiç süre girilmeden "yönetime söylenecek tarih" veriyordu. WDL'de hazır 250 TL/saat ile yıllık maliyet çıkıyordu.
+**Kök neden:** Form boş kalmasın diye konan örnek değer, kullanıcının verdiği kararla aynı görünüyordu; kaydetme kuralı değerin seçilip seçilmediğini bilmiyordu.
+**Nasıl yakalandı:** Video İş Etüdü'nde tempo %100 ve tolerans %0 ile "standart süre" çıktığı görülünce aynı soru bütün projelerde soruldu.
+**Düzeltme:** Puan, risk, süre ve maliyet boş başlar; seçilmeden kaydedilmez, sonuç yerine neyin eksik olduğu yazar. Teşvik'in özet cümlesi "Modele göre" diye başlar. Destek Merkezi'nin formu ayrı PR'da (vardiya ve saat toplamı olarak yeniden tasarlanıyor).
+**Kural:** Sonucu, puanı ya da kaydı değiştiren alan hazır değerle açılmaz. Örnek değer gerekiyorsa ayrı bir "örnek değerleri doldur" düğmesi ya da örnek proje vardır; varsayımla hesaplanan sonuç varsayım olduğunu söyler.
+**Koruma:** WDL'de saatlik maliyetin boş varsayılanı ve Teşvik'te "Modele göre" cümlesi birim testlerinde. Kalkan, İvme ve Termin'de formun boş açıldığı bu turda tarayıcıda elle denendi; bir alanın sonucu değiştirip değiştirmediğini betik bilemediği için genel bir tarama kuralı yazılmadı, `docs/KONTROL_LISTESI.md` "Kullanıcı gözüyle" maddesi olarak duruyor.
+**Anahtar:** varsayılan, hazır değer, ön seçim, Fine-Kinney, puan, tempo, saatlik maliyet, termin, boş başlangıç
 
 ### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
 **Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
@@ -1377,6 +1386,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/iddialar.test.mjs` → “Video İş Etüdü yöntem sayfası” (iki tolerans formülü, makine adımı ve en az gözlem iki dilde yazılı). Başka depodaki kod değişince test kendiliğinden kırılmaz; siteden o depoya erişim CI’da yok.
 **Anahtar:** formül, yöntem sayfası, belge sapması, tolerans, Video İş Etüdü
 
+### Ekrandaki yüzdeler 100 etmedi (100,1 ve 101)
+**Nerede:** Video İş Etüdü · hat dengeleme özeti, Analiz ve iş örneklemesi sınıf kartı, iki sürüm (16 Aralık 2026)
+**Ne oldu:** “Denge verimi %68,8 · denge kaybı %31,3” (100,1) ve “VA %65 · SVA %23 · NVA %13” (101) yazıyordu. Hesap doğruydu ama elle toplayan kullanıcı sonuca güvenmez.
+**Kök neden:** Bir bütünün parçaları birbirinden habersiz yuvarlanıyordu (68,75 ve 31,25; 22,5 ve 12,5 hepsi yukarı).
+**Nasıl yakalandı:** Rehber görselleri yenilenirken sayılar toplandı; aynı kalıp aranınca sınıf payları da çıktı.
+**Düzeltme:** Ortak `roundShares` / `RoundShares`: hepsi aşağı yuvarlanır, kalan birim kesri en büyük olana verilir (video-zaman-etudu#49, 1.13.2 / 2.5.2). Excel ham değeri kullanır.
+**Kural:** Bir bütünü paylaşan yüzdeler tek fonksiyonla, birlikte yuvarlanır. Tümler değer (kayıp = 100 − verim) ayrı yuvarlanmaz.
+**Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs` (800 rastgele pay), `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`, Windows öz-denemesi. Öteki depolarda otomatik denetim yok: yüzde gösteren kodun biçimi projeden projeye değişiyor, kalıp `tara.py` kuralına indirgenemiyor.
+**Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
@@ -2028,6 +2047,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Arayüz
 
+### Geri bildirim düğmesi içeriğin üstünde yüzüyordu (tekrar: ortak düğme)
+**Nerede:** `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js` · bütün projeler (16 Aralık 2026)
+**Ne oldu:** Köşedeki sabit düğme Emanet'te bir seçim kutusunu, Destek Merkezi'nde "Onaya gönder"i, birçok projede kart metnini örtüyordu. Önceki iki düzeltme yalnız alt menüyü kurtarmıştı.
+**Kök neden:** Sabit konumlu düğme hangi sayfaya konursa konsun bir içeriğin üstündedir; istisna eklemek (alt menü, kaydırma) kök nedeni gidermez.
+**Nasıl yakalandı:** Bütün projelerin telefon görüntüleri yan yana konunca, kullanıcı gözüyle incelemede.
+**Düzeltme:** Düğme akışa girdi: üst çubukta yer varsa oraya (geniş ekranda yazıyla, telefonda simgeyle), yoksa sayfa sonuna. Çubuğu yükseltiyor ya da sayfayı taşırıyorsa o yer seçilmez. Yalnız kaydırılmayan ekranda köşede kalır ve alt menünün üstünde durur. Pencere ayrı kutudadır.
+**Kural:** Her sayfaya eklenen yardımcı düğme sabit konumla içeriğin üstüne konmaz; çubukta ya da akışta yer bulur. Yer arama, gerçek projelerde 390 ve 1350 px'te ölçülür.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (çubukta yazı, telefonda simge, dar çubukta sayfa sonu, yana taşma yok, alt menünün sekmesine gerçek tıklama) ve `sunucu/olcum/test/tarayici_alt_cubuk_test.py` (uzun sayfada yüzmez). Kopyalar `tara.py` `kopya-sapma` ile bağlı.
+**Anahtar:** geri bildirim, sabit öğe, fixed, örtme, üst çubuk, altbilgi, telefon, olcum.js, şablon
+
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
 **Ne oldu:** 390 px ekranda "Geri bildirim ver" düğmesi alt gezinme çubuğundaki "Profil" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi.
@@ -2296,7 +2325,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Bir izleme ya da bildirim aracı yazıldığında "kuruldu ve deneme bildirimi telefona geldi" görülmeden iş bitmiş sayılmaz. Bildirime dayanan her yeni iş, kurulumda bildirim kanalını denetler.
 **Koruma:** `sunucu/kurulum-prova.sh` bildirim adresi denetimi. Nöbetçinin kendisi durursa: her ölçümde kalp atışı yazar (`sunucu/nobetci.sh` → `kalp`), `scripts/saglik-kontrolu.mjs` 10 dakikada bir `app.ysfdurak.com/nobetci`'yi okur, 30 dakikadan eskiyse "kesinti" issue'su açar; `scripts/kalp.test.mjs` ve `sunucu/test/nobetci-yedek.test.sh` her PR'da koşar.
 **Anahtar:** izleyeni izlemek, kurulmamış nöbetçi, deneme bildirimi, kalp atışı
-
 
 ### Nöbetçi HTTP sunmayan kapları her ölçümde "kesinti" saydı
 **Nerede:** Sunucu · `sunucu/nobetci.sh` (10 Aralık 2026)
@@ -2973,7 +3001,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Çeviri yalnız kaynakta denetlenmez: ekranı dil açıkken gezen test, görünen metinde kaynak dilin harfini arar.
 **Koruma:** `araclar/i18n/i18n.test.mjs` (`__d` birleşik metin durumları); `i18n_kontrol.py` harici veri denetimi; Arıza Defteri, Zimmet ve Nabız tarayıcı duman testleri ile Diyalog `ingilizce_test.py` (CI) görünen metinde Türkçe harf arar.
 **Anahtar:** i18n, veri adı, liste bağlacı, ListFormat, harici veri, görünen metin testi, Nabız Analiz
-
 
 ### Dönüştürücü return'Metin'i return__('Metin') yaptı
 **Nerede:** `araclar/i18n/donustur.mjs` · Kıvılcım İngilizce sürümü (15 Aralık 2026)

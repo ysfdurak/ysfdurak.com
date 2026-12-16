@@ -82,6 +82,9 @@ Tarama ve incelemede her bulgu iki etiketten birini taşır:
 
 - Aynı işin adı telefonda ve masaüstünde aynı olmalı (Aday: "Çalışma alanım" / "Çalışmam" ayrışması). Kontrol:
   390 ve 1350 px'te menü etiketlerini listele, farkı yaz.
+- Sonucu, puanı ya da kaydı değiştiren alan hazır değerle açılmaz (puan, risk, süre, maliyet). Kontrol: her formu hiç
+  dokunmadan kaydetmeyi dene; kaydediyorsa ya da sonuç gösteriyorsa bulgudur. Örnek değer ayrı düğmeyle dolar.
+- Her sayfaya eklenen yardımcı düğme sabit konumla içeriğin üstüne konmaz; üst çubukta ya da sayfa sonunda durur.
 - Ortak terimler `ortak-sozluk` kuralına girer; yeni bir ortak terim çıkınca kurala eklenir.
 - Ölçülen demo: gizlilik bağlantısı görünür yerde (madde 9).
 
