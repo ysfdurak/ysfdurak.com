@@ -1,6 +1,7 @@
 ---
 // Sorgu Haritası: yöntem, gizlilik ve doğrulama sayfası (TR/EN).
 // Sayılar depodaki docs/DESTEK_MATRISI.md, docs/DENETIM.md ve DURUM.md ile aynı tutulmalı (0.7.0, 2 Aralık 2026).
+import { testSayisi } from '../data/guvence';
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../data/projects';
 
@@ -68,7 +69,7 @@ const sieve = tr ? '/tr/projeler/measure-sieve/' : '/en/projects/measure-sieve/'
             <tr><td>Erişilebilirlik</td><td>axe taraması, telefon (390 px) ve masaüstü (1280 px)</td><td>0 ihlal</td></tr>
           </tbody>
         </table></div>
-        <p>Her kod gönderiminde 90 otomatik test çalışır; biri kırılırsa yayın durur. Ayrıntılar: <a href={matrix}>destek matrisi</a>.</p>
+        <p>Her kod gönderiminde {testSayisi('sorgu-haritasi')} otomatik test çalışır; biri kırılırsa yayın durur. Ayrıntılar: <a href={matrix}>destek matrisi</a>.</p>
 
         <h3>Doğrulamanın bulduğu hatalar</h3>
         <p>Bağımsız karşılaştırmanın amacı hata bulmaktır; bulunanlar açıkça kayıtlıdır (<a href={audit}>denetim kaydı</a>):</p>
@@ -129,7 +130,7 @@ const sieve = tr ? '/tr/projeler/measure-sieve/' : '/en/projects/measure-sieve/'
             <tr><td>Accessibility</td><td>axe scan on phone (390 px) and desktop (1280 px)</td><td>0 violations</td></tr>
           </tbody>
         </table></div>
-        <p>90 automated tests run on every push; if one breaks, the release stops. Details: <a href={matrix}>support matrix</a>.</p>
+        <p>{testSayisi('sorgu-haritasi')} automated tests run on every push; if one breaks, the release stops. Details: <a href={matrix}>support matrix</a>.</p>
 
         <h3>Bugs the validation found</h3>
         <p>The point of an independent comparison is to find bugs; the ones found are recorded openly (<a href={audit}>audit record</a>):</p>

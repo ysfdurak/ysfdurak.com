@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve referans değerler"
 description: "WBGT ile ısı stresi değerlendirmesi: iç ve dış ortam formülleri, iş yüküne ve ısıya alışmaya göre referans değerler, yükleme rampası örneği ve önlemler."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/wbgt-heat-stress/"
 tool:
@@ -40,7 +40,7 @@ Formülde en büyük ağırlığın yaş termometrede olduğuna dikkat edin: nem
 
 ## Referans değerler
 
-Referans değer iş yükü arttıkça düşer. Isıya alışık olmayanlar (yeni başlayanlar, izinden dönenler) için daha da düşüktür.
+Referans değer iş yükü arttıkça düşer. Isıya alışık olmayanlar (yeni başlayanlar, izinden dönenler) için daha da düşüktür. Aşağıdaki değerler, ISO 7243 referans eğrilerinden her iş yükü sınıfı için tipik bir metabolik hızda hesaplandı.
 
 | İş yükü | Örnek | Isıya alışık | Alışık değil |
 | --- | --- | --- | --- |
@@ -97,3 +97,7 @@ Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gereki
 ## Hesabı uygulamada yapmak
 
 [Duruş](https://durus.ysfdurak.com/) iç ve dış ortam için WBGT'yi hesaplar, iş yükü ve ısıya alışma durumuna göre referans değerle karşılaştırır ve önlem önerir. Gürültü, titreşim ve aydınlatma hesaplayıcıları da aynı yerde. Bu yazıdaki hesaplar Duruş'un WBGT hesabıyla aynı formül ve referans değerlerle yapıldı.
+
+## Kaynaklar
+
+- ISO 7243:2017. *Ergonomics of the thermal environment: assessment of heat stress using the WBGT index*.

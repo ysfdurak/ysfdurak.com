@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "REBA nedir, nasıl hesaplanır? Tablolar, hesaplayıcı ve Excel formu"
 description: "REBA adım adım: Tablo A, B ve C, sayfa içi hesaplayıcı, ücretsiz Excel ve PDF form, depo örneği, risk düzeyleri ve önlem sonrası karşılaştırma."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/reba-assessment/"
 tool:
@@ -56,7 +56,7 @@ Daha çok masa başı ve üst ekstremite ağırlıklı işlerde RULA, tekrarlı 
 | | 60°'den fazla öne | 4 |
 | | Dönük veya yana eğik ise | +1 |
 | Boyun | 0–20° öne | 1 |
-| | 20°'den fazla öne ya da arkaya | 2 |
+| | 20°'den fazla öne ya da arkaya herhangi bir eğilme | 2 |
 | | Dönük veya yana eğik ise | +1 |
 | Bacaklar | İki bacağa eşit yük, yürüyor veya oturuyor | 1 |
 | | Tek bacak üzerinde ya da dengesiz | 2 |
@@ -147,7 +147,7 @@ Son olarak aktivite puanı eklenir, her biri +1:
 
 <figure class="rehber-gorsel dar">
   <a href="/img/rehber/reba/durus-reba-puan.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-reba-puan.webp" width="1051" height="1018" alt="Duruş REBA sonucu: gövde 4, boyun 1, bacak 2, Tablo A 5 artı yük 2 eşittir Skor A 7; üst kol 3, ön kol 2, bilek 1, Tablo B 4; Tablo C 8, REBA 8 yüksek risk" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş'un REBA dökümü, bu rehberdeki adımların aynısını gösterir: Grup A, Grup B, Tablo C ve aktivite puanı. Altında puanı düşürecek önlemler sıralanır.</figcaption>
+  <figcaption>Duruş'un REBA dökümü aynı adımları izler (Grup A, Grup B, Tablo C, aktivite), ama girdileri yukarıdaki örnekten farklıdır: bu karede gövde 73° (4 puan), boyun 1, kavrama iyi (0) ve aktivite yok (0) seçili. Bu yüzden sonuç 10 değil 8. Altında puanı düşürecek önlemler sıralanır.</figcaption>
 </figure>
 
 ## 4. Risk düzeyini yorumlayın
@@ -184,7 +184,7 @@ Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (d
 
 <figure class="rehber-gorsel dar">
   <a href="/img/rehber/reba/durus-senaryo.webp" title="Büyük boyutta aç"><img src="/img/rehber/reba/durus-senaryo.webp" width="1051" height="724" alt="Duruş senaryo karşılaştırması: gövde 73ten 20 dereceye, diz 47den 10 dereceye; REBA 8den 4e, RULA 7den 5e, OWAS AC3ten AC1e" loading="lazy" decoding="async" /></a>
-  <figcaption>Aynı iş palet yükseltici ile: gövde 20°, diz 10° olunca REBA 8'den 4'e iner. Önlem kararı, ölçülen önce ve sonra puanıyla verilir.</figcaption>
+  <figcaption>Yukarıdaki fotoğraftaki iş palet yükseltici ile: gövde 20°, diz 10° olunca REBA 8'den 4'e iner (kavrama ve aktivite puanı eklenmeden; rehberdeki tablo bu puanları da saydığı için 10'dan 5'e iner). Önlem kararı, ölçülen önce ve sonra puanıyla verilir.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar

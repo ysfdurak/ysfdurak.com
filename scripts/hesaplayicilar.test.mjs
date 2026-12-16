@@ -79,3 +79,78 @@ test('Rehberde basılı REBA tabloları ve form bağlantıları koddaki gibi', (
     assert.ok(b.length >= 2, f); for (const x of b) assert.ok(existsSync('public' + x), x);
   }
 });
+
+test('Sayı okuma: Türkçede 1.800 binliktir, İngilizcede 13,5 sayı değildir (sessizce başka sayı olmaz)', () => {
+  const tr = { '1.800': 1800, '1.234.567,5': 1234567.5, '12,4': 12.4, '1.5': 1.5, '0.125': 0.125, '−3': -3, ' 42 ': 42 };
+  for (const [m, v] of Object.entries(tr)) assert.equal(H.sayiOku(m, false), v, m);
+  for (const m of ['', 'abc', '1e5', '0x10', '1,2,3', 'Infinity', '1.80,5,']) assert.ok(Number.isNaN(H.sayiOku(m, false)), m);
+  for (const [m, v] of Object.entries({ '1,800': 1800, '13.5': 13.5, '1,234.5': 1234.5 })) assert.equal(H.sayiOku(m, true), v, m);
+  for (const m of ['13,5', '1,5', '1,80']) assert.ok(Number.isNaN(H.sayiOku(m, true)), m);
+  assert.ok(H.binlikMi('1.800', false) && !H.binlikMi('1.5', false) && !H.binlikMi('0.125', false));
+  assert.equal(H.takt({ vardiya: 8, durus: 60, talep: H.sayiOku('1.800', false), is: 50 }).takt, 14);
+});
+
+test('Çok değerli alan: bitişik virgül ayırıcı sayılmaz, virgül + boşluk sayılır', () => {
+  const l = (m, en) => JSON.parse(JSON.stringify(H.liste(m, en)));
+  assert.deepEqual(l('1.200 1.350', false).deger, [1200, 1350]);
+  assert.deepEqual(l('1.200 1.350', false).binlik[0], ['1.200', 1200]);
+  assert.deepEqual(l('12,4, 11,8, 13,1', false).deger, [12.4, 11.8, 13.1]);
+  assert.equal(l('12,4,11,8,13,1', false).hata.neden, 'virgul');
+  assert.equal(l('13,5 12,5 14 8', true).hata.neden, 'virgul'); // eskiden 6 istasyon okunuyordu
+  assert.deepEqual(l('13.5, 12.5; 14\n8', true).deger, [13.5, 12.5, 14, 8]);
+  assert.equal(l('12 x', false).hata.neden, 'sayi');
+});
+
+test('Yuvarlama: ekrandaki sayı sınırın doğru tarafında görünür', () => {
+  const li = (kg) => H.niosh({ kg, H: 40, V: 15, D: 60, A: 30, F: 4, sure: 1, kavrama: 1 });
+  for (const [kg, s] of [[6.54, 1], [13.06, 2]]) { const r = li(kg); assert.ok(Number(r.li.toFixed(H.basamak(r.li, [1, 2, 3], 2))) > s, String(r.li)); }
+  assert.equal(H.basamak(1.84, [1, 2, 3], 2), 2);
+  const w = H.wbgt({ gunes: 0, tnw: 24, tg: 32.7, ta: 0, M: 415, alisik: 1 }); assert.equal(w.duzey, 3);
+  assert.ok(Number(w.fark.toFixed(H.basamak(w.fark, [0, -2, 2], 1))) > 0);
+  assert.equal(H.basamak(99.86, [100], 0), 1);
+});
+
+test('WBGT: yaş termometre glob değerinin üstündeyse ölçüm şüphelidir; kuru değer yalnız güneşte bakılır', () => {
+  const t = { M: 300, alisik: 1 };
+  assert.ok(H.wbgt({ ...t, gunes: 0, tnw: 40, tg: 20, ta: 30 }).supheli);
+  assert.ok(!H.wbgt({ ...t, gunes: 0, tnw: 26, tg: 38, ta: 0 }).supheli);
+  assert.ok(H.wbgt({ ...t, gunes: 1, tnw: 31, tg: 38, ta: 30 }).supheli);
+});
+
+test('NIOSH: D sınırı 175 cm; dört NIOSH metni sınırı ve toparlanmayı yazar', () => {
+  const g = { kg: 10, H: 30, V: 20, A: 0, F: 1, sure: 0, kavrama: 0 };
+  assert.ok(H.niosh({ ...g, D: 175 }).rwl > 0); assert.equal(H.niosh({ ...g, D: 176 }).rwl, 0);
+  const tr = readFileSync('src/pages/tr/rehber/niosh-kaldirma-denklemi.md', 'utf8'), en = readFileSync('src/pages/en/guides/niosh-lifting-equation.md', 'utf8');
+  assert.match(tr, /D 175 cm/); assert.match(en, /D over 175 cm/); assert.match(tr, /1,2 katı toparlanma/); assert.match(en, /1\.2 times/);
+  for (const m of [tr, en]) assert.ok(!/üçünü birden|three of them at once/.test(m));
+  assert.ok(!/0,93/.test(tr + readFileSync('src/pages/tr/rehber/fine-kinney-risk-analizi.md', 'utf8')), 'iyileştirilmiş örnek her yerde 0,92');
+});
+
+test('REBA: arkaya eğilen boyun 2 puan (Hignett ve McAtamney 2000), orta ve yüksek riskin eylemi ayrı', () => {
+  const tr = readFileSync('src/pages/tr/rehber/reba-nasil-hesaplanir.md', 'utf8'), en = readFileSync('src/pages/en/guides/reba-assessment.md', 'utf8'), js = readFileSync('public/js/hesaplayicilar.js', 'utf8');
+  for (const m of [tr, js]) assert.match(m, /fazla öne ya da arkaya herhangi bir eğilme/);
+  assert.match(en, /any extension/); assert.match(en, /\| 4–7 \| Medium \| Investigate; change needed \|/);
+});
+
+test('OEE ve FMEA rehberleri: örneklerin çarpımı tutar, aynı kontrol aynı puanı alır', () => {
+  const oee = readFileSync('src/pages/tr/rehber/makine-durus-analizi-oee.md', 'utf8');
+  assert.match(oee, /390 ÷ 450 = \*\*%86,7/); assert.match(oee, /320 ÷ 390 = \*\*%82,1/); yakin(390 / 450 * 320 / 390 * 156 / 160, 0.6933, 0.0001);
+  const fmea = readFileSync('src/pages/tr/rehber/fmea-nedir.md', 'utf8'), puan = {};
+  const satir = [...fmea.matchAll(/^\| [^|]+ \| [^|]+\((\d+)\) \| [^|]+\((\d+)\) \| ([^|(]+)\((\d+)\) \| \*\*(\d+)\*\* \|$/gm)];
+  assert.equal(satir.length, 4);
+  for (const [, s, o, k, d, rpn] of satir) { assert.equal(s * o * d, +rpn); assert.ok(!(k in puan) || puan[k] === d, k); puan[k] = d; }
+  const arac = readFileSync('public/js/kalite-araclari.js', 'utf8');
+  for (const [, , , k, d] of satir) assert.ok(arac.includes(`kontrol: '${k.trim()}', d: ${d}`), `araçtaki örnek rehberden farklı: ${k}`);
+  for (const [, s, o, d, rpn] of fmea.matchAll(/\| (\d+) · (\d+) · (\d+) \| \*\*(\d+)\*\* \|/g)) assert.equal(s * o * d, +rpn);
+});
+
+test('Standart iş örneği: makine çalışırken paletin yanında iş yok, çevrim son adımda biter', () => {
+  const m = readFileSync('src/pages/tr/rehber/standart-is-kombinasyon-tablosu.md', 'utf8').split('**Yeni düzen:**');
+  const adim = (x) => [...x.matchAll(/^\| ([^|]+) \| (El işi|Yürüme|Makine|Bekleme) \| (\d+) \| (\d+) \|$/gm)].map((a) => ({ ad: a[1], tur: a[2], b: +a[3], s: +a[4] }));
+  for (const [x, cevrim] of [[m[0], 107], [m[1], 82]]) {
+    const a = adim(x), makine = a.find((y) => y.tur === 'Makine');
+    assert.equal(Math.max(...a.map((y) => y.s)), cevrim); assert.ok(x.includes(`**${cevrim} sn**`));
+    for (const y of a) if (/yapıştırma|çıkarma/.test(y.ad)) assert.ok(y.b >= makine.s, y.ad);
+    assert.ok(a.some((y) => /çıkarma/.test(y.ad)));
+  }
+});

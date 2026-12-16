@@ -906,6 +906,296 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `sentetik-veri-atolyesi/tests/hdk-personel.test.mjs`: (1) tarih denetimi üreticiden bağımsız yapılır; varsayılan üç boyutta, 0.5.0'da hatalı çıkan tohumlarda (Küçük 1, 4, 7, 9, 12; Orta 11) ve kapanışı kapsayan dönemde HDK girişi < 2024-12-31 ve ayrılış ≥ giriş. (2) Yeni kontrol elle bozulan veride ihlali buluyor. (3) Personelin iki tarih sütunu ve yeni kontrol satırları hariç tutulunca veri, 0.5.0 koduyla alınmış anlık görüntüyle aynı çıkıyor. `sentetik-veri-atolyesi/web/js/senaryolar/depo.js` `kontroller()` iki yeni satırı ekranda ve MCP'de her üretimde gösteriyor. `sentetik-veri-atolyesi/tests/uluslararasi.test.mjs` depo anlık görüntüleriyle başka her değişikliği yakalıyor.
 **Anahtar:** kapalı depo, işe giriş, ayrılış tarihi, etkinlik aralığı, tarih üst sınırı, rastgele sayı akışı, anlık görüntü, bölgeler arası kontrol eşitliği, sentetik veri
 
+### Eksik kaynakta ekran "bütçe aşımı yok" dedi, rapor kısmi toplamı sonuç gibi yazdı
+**Nerede:** Bütçe Sapması · `python/model.py`, `python/analiz.py`, `python/butce.py`, `python/web/app.js` (16 Aralık 2026)
+**Ne oldu:** Bir maliyet hücresi boşken ya da bir dosya eksikken ekranda "aşım kaydı yok" ve 0 görünüyordu; OPEX / ciro eksik bölümler olmadan hesaplanıp daha iyi çıkıyordu (%19,36 yerine %14,46). Rapordaki Pano eksik bölümü 0 sayıp toplam yazıyor, kaynağı hiç olmayan müdürlüğün özeti "0 önemli sapma" diyordu.
+**Kök neden:** "Hesaplanamadı" ile "sıfır" aynı değere (boş liste, 0) indirgenmişti; her ekran ve sayfa eksikliği kendi bildiği gibi ele alıyordu. Excel'deki SUMIFS boş hücreyi 0 sayar.
+**Nasıl yakalandı:** Çok gözlü inceleme: örnek dosyada tek hücre boşaltıldı, bir dosya silindi, bütün sayfalar okundu.
+**Düzeltme:** Sıralama tam kayıtlarla yapılıyor, eksikler sayılıp adıyla yazılıyor. Kısmi tutar yalnız "11/12 bölümün toplamı" etiketiyle görünüyor. Pano formülü boş hücre varsa sonuç yazmıyor; eksik bölüm boş satır olarak ekleniyor. Hiç kaynak yoksa "Veri yok".
+**Kural:** Sonucu olan her kartta üç durum ayrıdır: sıfır, hesaplanamadı, kısmi. Kısmi oran gösterilmez; kısmi toplam kapsamı ve eksik adlarıyla yazılır. SUMIFS ile toplam veren sayfada boş hücre sayısı da sorulur.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/test_eksik_veri.py` (`BlankCellTests`, `MissingFileReportTests`) ve `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` (CI `demo-tarayici`).
+**Anahtar:** eksik veri, kısmi toplam, SUMIFS, sıfır, veri yok, OPEX, Pano, Bütçe Sapması
+
+### Yazılan açıklama dört ayrı yoldan sessizce kayboluyordu
+**Nerede:** Bütçe Sapması · `python/notes.py`, `python/jobs.py`, `python/butce.py`, `python/web/app.js` (16 Aralık 2026)
+**Ne oldu:** Dosyadan yükleme elle yazılan metnin üstüne yazıyordu; bütçesi değişen kalemin açıklaması rapordan düşüyordu; birleştirme grup ve toplam satırına yazılanı atıyordu; Escape yarım metni siliyordu. Hiçbirinde ileti yoktu.
+**Kök neden:** Her yol "geçersiz kaydı atla" diye yazılmıştı; atlanan kaydın kullanıcının emeği olduğu ve sonuçta sayılması gerektiği düşünülmemişti. `INSERT OR REPLACE` ve `continue` satırları sayaçsızdı.
+**Nasıl yakalandı:** Çok gözlü inceleme: metin yazılıp her akıştan geçirildi, sonunda bütün sayfalarda arandı.
+**Düzeltme:** Yükleme varsayılan olarak korur ve korunanları listeler; değişen tutarlı metin etiketle raporda kalır; grup ve toplam satırları birleşik sayfaya taşınır; pencere kapanmadan sorulur.
+**Kural:** Kullanıcının yazdığı metni işleyen her adım sonunda "kaç kayıt alındı, kaçı alınmadı, neden" der. Üzerine yazma varsayılan olmaz.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/test_eksik_veri.py` (`NoteTests`, `test_merge_keeps_group_and_total_comments`, `test_comment_with_changed_amount_stays_in_the_report_tagged`) ve `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` (Escape, ×, yükleme).
+**Anahtar:** açıklama kaybı, üzerine yazma, INSERT OR REPLACE, birleştirme, Escape, stale, Bütçe Sapması
+
+### Demo "kaydedildi" dedi, sayfa yenilenince her şey gitti
+**Nerede:** Bütçe Sapması · `demo/bridge.js`, `demo/worker.js`, `python/web/i18n.js` (16 Aralık 2026)
+**Ne oldu:** F5 ya da dil düğmesi açıklamaları, yüklenen dosyaları ve kayıtlı görünümleri siliyordu; her birinden önce "kaydedildi" yazmıştı.
+**Kök neden:** Masaüstü uygulaması diske yazar; demoda aynı kod Pyodide'in bellekteki diskine yazıyor. "Kaydedildi" metni ortak kullanılırken kalıcılık farkı yalnız belgede yazılıydı. Dil düğmesi sayfayı yeniden yüklüyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme: kaydet, yenile, dil değiştir sırası denendi.
+**Düzeltme:** Değişen dosyalar sekme oturumuyla IndexedDB'ye yazılıyor, açılışta geri yükleniyor; kapanan sekmeninki sonraki açılışta siliniyor (Web Locks). İleti "yalnız bu sekmede" diyor; dil düğmesi sayfayı ve seçimi taşıyor.
+**Kural:** Tarayıcıda çalışan demoda her "kaydedildi" iletisi, yenileme ve dil değişimiyle birlikte denenir. Kalıcılık yoksa ileti bunu söyler.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` (`temel`, `sekme`): yenileme, dil değişimi, yeni sekme ve kapanan sekmenin silinmesi.
+**Anahtar:** Pyodide, MEMFS, IndexedDB, yenileme, dil değişimi, demo, kaydedildi, Bütçe Sapması
+
+### Kaynaklar kaydedilir kaydedilmez "kaynak dosyaları değişmiş" uyarısı
+**Nerede:** Bütçe Sapması · `python/configuration.py` (16 Aralık 2026)
+**Ne oldu:** "Konumları kaydet ve yenile"den sonra hesap izi ve kalem ayrıntısı açılmıyor, kaynakların değiştiğini söylüyordu.
+**Kök neden:** Yeni ayar önce geçici dosyaya yazılıp yükleniyor, sonra asıl adın üstüne taşınıyor. Dosya izi geçici adı taşıyordu; içerik aynı olsa da karşılaştırma tutmuyordu. Aynı satırlar iki işlevde kopyaydı.
+**Nasıl yakalandı:** Çok gözlü inceleme: kaydetmenin hemen ardından hesap izi açıldı. Var olan testler yalnız sonucu okuyor, izi kullanmıyordu.
+**Düzeltme:** `configuration.adopt()` ayar satırının yolunu ve adını asıl dosyaya bağlar; içerik özeti korunur, gerçek değişiklik yine yakalanır.
+**Kural:** Geçici dosyayla doğrulayıp yerine koyan akışta nesnenin içinde kalan her yol (ad, iz, kimlik) tek yerde güncellenir; test, işlemden sonraki ilk gerçek kullanımı da dener.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/test_eksik_veri.py` → `test_trace_opens_right_after_saving_locations`.
+**Anahtar:** geçici dosya, parmak izi, os.replace, hesap izi, yanlış uyarı, Bütçe Sapması
+
+### Kontrol ekranı hatanın yerini yanlış, kendisini hiç göstermiyordu
+**Nerede:** Bütçe Sapması · `python/workspace.py`, `python/model.py`, `python/butce.py` (16 Aralık 2026)
+**Ne oldu:** Bütün dip toplam farkları aynı hücreyi (D18, tarih başlığı) gösteriyordu. Boş tutar, negatif adet, gideri olan ayda 0 işlem ve birimi yanlış ciro hiç listelenmiyordu. Rapor ise aynı temiz veriye "96 uyarı" diyordu ve dosya eksilince sayı düşüyordu.
+**Kök neden:** Okuma sırasında hücre adresi atılıyor, ekran ayardaki başlangıç hücresini yazıyordu. Uyarı sayısı, yapılacak işi değil satırları sayıyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme: bilerek bozulan hücrenin adresi ekranda arandı.
+**Düzeltme:** Okuyucu adresleri de döndürüyor; bulgular dosya, sayfa, hücre ve yapılacak işle yazılıyor. Sayfanın kendi dip toplamı kalemlerle karşılaştırılıyor. Bilgi satırları sayıdan çıktı.
+**Kural:** Kaynak hatası bildiren satır, bozulan hücrenin adresini söyler; test bunu hücreyi bozup adresi arayarak kanıtlar. Uyarı sayacı yalnız eylem gerektiren satırı sayar ve veri kötüleşince azalmaz.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/test_eksik_veri.py` (`WrongCellTests`, `RevenueTests`, uyarı sayısı testleri); `butce-sapmasi-rapor-otomasyonu/tools/pqtest/sablon_dogrula.py` sayıyı Power Query ile karşılaştırır.
+**Anahtar:** hücre adresi, kontrol merkezi, uyarı sayısı, dip toplam, negatif adet, ciro birimi, Bütçe Sapması
+
+### Rapordaki formüller Excel dışında boş görünüyordu
+**Nerede:** Bütçe Sapması · `python/butce.py`, `python/sonuc.py` (16 Aralık 2026)
+**Ne oldu:** Pano ve Gider Seçim Paneli, dosyayı yeniden hesaplamayan her okuyucuda boştu.
+**Kök neden:** openpyxl formülü yazar, sonucunu yazmaz. Doğrulama hep LibreOffice'te yeniden hesaplanarak yapıldığı için boşluk görülmedi.
+**Nasıl yakalandı:** Çok gözlü inceleme: dosya `data_only=True` ile okundu.
+**Düzeltme:** Raporun kullandığı formüller hesaplanıp sonucu `<v>` olarak yazılıyor; tanınmayan formül boş kalıyor.
+**Kural:** Formüllü dosya üreten her kod, dosyayı yeniden hesaplamadan okuyarak da sınanır. Yazılan sonuç ayrı bir hesap motoruyla karşılaştırılır.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/test_sonuc.py` ve `butce-sapmasi-rapor-otomasyonu/tools/sonuc_dogrula.py` (CI `powerquery-sablon`).
+**Anahtar:** openpyxl, data_only, önbellek, Korumalı Görünüm, fullCalcOnLoad, Bütçe Sapması
+
+### Süzgeçte "Tümü" ekranda başka, hesapta başka anlama geliyordu
+**Nerede:** Bütçe Sapması · `python/web/app.js` (16 Aralık 2026)
+**Ne oldu:** Yılda "Tümü" bütün yılları işaretli gösterip yalnız bütçe yılını hesaplıyordu; ayda başlık Ocak–Aralık, içerik Ocak–Ekim'di.
+**Kök neden:** Ekran `null` değerini "hepsi", sunucu "varsayılan" sayıyordu.
+**Nasıl yakalandı:** Ay farkı çok gözlü incelemede, yıl farkı düzeltme sırasında kod okunurken.
+**Düzeltme:** Yıl ve ayda açık liste gönderiliyor; boş değer iki tarafta aynı okunuyor.
+**Kural:** "Hepsi" ile "varsayılan" aynı boş değerle taşınmaz; test işaretli kutuları dönen seçimle karşılaştırır.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` ("Tümü" denemeleri).
+**Anahtar:** null, varsayılan, süzgeç, Tümü, Bütçe Sapması
+
+### Bütün olarak anılan ve filtreyi taşıyan tablolar "kullanılmıyor" göründü
+**Nerede:** Measure Sieve · `web/js/core.js`, Sorgu Haritası aynı çekirdeği kullanır (16 Aralık 2026)
+**Ne oldu:** `COUNTROWS('Senaryo')` kullanılan bir ölçüdeyken Senaryo tablosu silme adayıydı; kopya tabloyu gerçekten sildi ve "Doğrulama geçti" yazdı. Kar tanesi modelde Kategori ile Satış arasındaki Ürün ve Alt kategori de betikte siliniyordu.
+**Kök neden:** Bağımlılık grafiğinin düğümleri yalnız ölçü ve sütundu. Tablo, sütunlarından türetilen bir sonuçtu; doğrudan tabloya giden bağ (DAX'ta tablo adı, ilişki yolu, Power Query başvurusu) tutulacak yer bulamıyordu.
+**Nasıl yakalandı:** Çok gözlü denetimde elle hazırlanmış modellerle (M1, M2, M6, M25).
+**Düzeltme:** Tablo da grafiğin durağı oldu: bütün olarak anılma, hesaplanmış tablo formülü, Power Query kaynağı ve filtre yolu aynı yayılıma girer. Betik ve kopya tek `blockedUnits` kuralını kullanır.
+**Kural:** "Kullanılmıyor" diyen araçta, silinebilen her nesne türü grafikte kendi düğümüdür; biri ötekinden türetilmez. Yeni bir silme türü eklenirken "buna doğrudan kim başvurabilir?" listesi çıkarılır.
+**Koruma:** Measure Sieve `measure-sieve/tests/guvenli-silme.test.mjs` M1, M2, M6 testleri (CI); korumalar tek tek kapatıldığında ilgili testin kırmızıya döndüğü görüldü.
+**Anahtar:** Measure Sieve, Power BI, COUNTROWS, köprü tablo, kar tanesi, bağımlılık grafiği, silme adayı
+
+### Kullanım, okunmayan model köşesinde saklandı
+**Nerede:** Measure Sieve · `core.js`, `pbix.js` okuyucuları (16 Aralık 2026)
+**Ne oldu:** Takvim tanımı, hesaplama grubunun seçim ifadesi, gruplama sütunu, artımlı yenileme kuralı, dinamik M parametresi, toplama tablosu, telefon düzeni (`mobile.json`) ve nesne güvenliği okunmuyordu. Buralarda kullanılan öğe "görsellerde, filtrelerde ve formüllerde bulunamadı" diye listelendi.
+**Kök neden:** Okuyucu bildiği alanları alıp gerisini sessizce atıyordu. "Tanımadığım alan var" diyen bir işaret yoktu.
+**Nasıl yakalandı:** Çok gözlü denetimde TMSL'in başvuru taşıyan alanları tek tek denenerek (M4, M5, M11, M12, M13).
+**Düzeltme:** Sayılan alanlar okunuyor ve kullanım sayılıyor; hangi nedenle korunduğu satırda yazıyor.
+**Kural:** Silme kararı veren okuyucu, biçimin başvuru taşıyan bütün alanlarının listesine bakarak yazılır. Biçimin yeni sürümünde ilk iş bu listeyi karşılaştırmaktır.
+**Koruma:** `measure-sieve/tests/guvenli-silme.test.mjs` "M4 + M5 + M11 + M13" (TMSL ve TMDL) ve M12. Bilinmeyen yeni alanı kendiliğinden yakalayan bir denetim yok: şema sürümle birlikte yayımlanmıyor, bu yüzden haftalık güncellik taramasına bağlı.
+**Anahtar:** Measure Sieve, TMDL, TMSL, calendar, groupByColumns, refreshPolicy, mobile.json, OLS, okunmayan alan
+
+### Doğrulama "geçti" dedi, çünkü hatayı yapan bilgiyle denetliyordu
+**Nerede:** Measure Sieve · `web/js/clean.js` `verifyCopy` (16 Aralık 2026)
+**Ne oldu:** Kopyada tablosu olmayan formül, sütunu olmayan güvenlik izni ve çeviri varken beş onay işareti çıktı. Tersine, ayrı yüklenen rapor kopyaya katılmadığı için sağlam kopya "sorunlu" göründü; 28 öğeden 20'si kaldırılamadığı halde "seçilen öğeler kopyada yok" yazdı.
+**Kök neden:** Doğrulama, silme kararını veren çözümleyicinin aynısını çalıştırıyordu; onun görmediğini o da göremezdi. Maddelerin metni ise denetlediğinden fazlasını söylüyordu.
+**Nasıl yakalandı:** İndirilen kopyanın JSON'u elle açılarak (M1, M8, M9, M15, M17, M18).
+**Düzeltme:** Tablo başvuruları çözülüyor; silme kararından bağımsız bir madde eklendi (hiçbir kayıt olmayan öğeye işaret etmez). İlk taramadaki bütün raporlar yeniden katılıyor. Maddeler yalnız kanıtladığını söylüyor, aslında da kırık olanı ayrıca yazıyor.
+**Kural:** Doğrulama en az bir maddede kararı verenden bağımsız bir yol kullanır ve girdisi ilk taramayla aynıdır. Onay metni "ne denetlendi"yi söyler, "her şey yolunda"yı değil.
+**Koruma:** `measure-sieve/tests/guvenli-silme.test.mjs`: bilerek bozulmuş kopyanın yakalandığını gösteren iki test (M1, M8) ve M9, M15, M17, M18.
+**Anahtar:** Measure Sieve, doğrulama, verifyCopy, sahte onay, bağımsız denetim, kısmi başarı
+
+### Türkçe İ ve I ile yazılmış başvuru eşleşmedi
+**Nerede:** Measure Sieve · `core.js` `norm` (16 Aralık 2026)
+**Ne oldu:** `[satış iadesi]` yazan formül "Satış İadesi" ölçüsüne bağlanmadı; ölçü silme adayı oldu ve kopyadan silindi. Ayrıca yalnız İ/ı farkı olan iki ölçüden biri listeden düşebiliyordu.
+**Kök neden:** `toLowerCase()` dilden bağımsız: "İ" iki karaktere, "I" noktalı i'ye döner. Eşleme anahtarı aynı zamanda sözlük anahtarıydı, çakışan ikinci öğe siliniyordu.
+**Nasıl yakalandı:** Türkçe adlı denetim modeliyle (M3).
+**Düzeltme:** Önce aynen yazılan ad, yoksa İ/I/ı/i'yi bir sayan gevşek anahtar; bütün eşleşmeler kullanım sayılır. Sözlük çoklu değer tutar.
+**Kural:** Kullanıcı verisindeki adlar eşlenirken büyük/küçük harf kuralı kaynağın diline bağlıdır; bilinmiyorsa zararsız yönde (burada "kullanılıyor") genişletilir. Eşleme anahtarı, kaydı tutan tek anahtar olmaz.
+**Koruma:** `measure-sieve/tests/guvenli-silme.test.mjs` M3 (iki test).
+**Anahtar:** Measure Sieve, Türkçe, İ, ı, toLowerCase, büyük küçük harf, collation
+
+### Excel'e yapıştırılan formül tırnağını ve satırlarını kaybetti
+**Nerede:** Measure Sieve · "Tüm sonucu Excel için kopyala" (16 Aralık 2026)
+**Ne oldu:** `"Bölge: " & …` ile başlayan formülün tırnakları kayboldu; `//` yorumuyla başlayan formül tek satıra indi ve formülün tamamı yoruma döndü.
+**Kök neden:** Sekmeli metinde tırnak ve satır sonunun anlamı olduğu hesaba katılmadı; satırlar bozulmasın diye boşluğa çevrildi.
+**Nasıl yakalandı:** Pano içeriği Excel'in sekmeli okuma kuralıyla ayrıştırılarak (M43, M44).
+**Düzeltme:** `tsvCell`: sekme, satır sonu ya da tırnak içeren hücre tırnaklanır, iç tırnak ikilenir. Formül enjeksiyonu koruması kaldı.
+**Kural:** CSV/TSV üreten yer, alıcının okuma kuralıyla geri okunup aslıyla karşılaştırılır.
+**Koruma:** `measure-sieve/tests/guvenli-silme.test.mjs` "M43 + M44" (gidiş dönüş).
+**Anahtar:** TSV, Excel, pano, tırnak, satır sonu, Measure Sieve
+
+### Aynı öğe iki sekmede farklı sayıldı
+**Nerede:** Measure Sieve · Temizle, Tablolar sekmesi; devir belgesi özeti (16 Aralık 2026)
+**Ne oldu:** Tablolar "Satış 13/25 öğesi kullanılıyor" derken öbür sekmelerde aynı tablonun 16 öğesi kullanılıyordu. Devir belgesinin özeti 36, tablo satırı 37 ölçü yazıyordu.
+**Kök neden:** Her yer sayıyı kendi ölçütüyle çıkarıyordu: biri "içeriği kullanılan", öbürü "silinemeyen" öğeleri, biri raporda tanımlı ölçüyü katarak, öbürü katmadan.
+**Nasıl yakalandı:** Sekmelerdeki satırlar elle toplanıp karşılaştırılarak (M45, M55).
+**Düzeltme:** Tablo sayısı öğelerin durumundan; ölçü sayısı tek işlevden (`tableCounts`). Raporda tanımlı ölçü ayrı yazılıyor.
+**Kural:** Özet sayı, özetlediği listenin satırlarından hesaplanır; aynı sözcük iki ayrı süzgeçten geçmez.
+**Koruma:** `measure-sieve/tests/ekran-ve-belge.test.mjs` M45 ve M55.
+**Anahtar:** Measure Sieve, tutarsız sayı, özet, tablo, ölçü sayısı
+
+### Modelde karşılığı olmayan görsel "metin kutusu" sayıldı
+**Nerede:** Measure Sieve · Belgele, devir belgesi (16 Aralık 2026)
+**Ne oldu:** Alanı silinmiş bir kart sayfa listesinde yoktu; başlık onu "modelden veri kullanmayan metin kutusu, resim ya da şekil" diye saydı.
+**Kök neden:** Görsel listesi çözülebilen alanlardan türetiliyordu. Çözülemeyen, "kalan" grubuna düştü ve o grubun adı yanlış bir açıklama oldu.
+**Nasıl yakalandı:** Dosyadaki görseller sayılıp ekranla karşılaştırılarak (M52).
+**Düzeltme:** Eksik alanlı görsel listede kalıyor ve alanın adı yazılıyor; uyarı sayfa ve görsel adını söylüyor.
+**Kural:** "Geri kalanı şudur" diye adlandırılan farkın içinde çözülemeyen kayıt olup olmadığı denetlenir; çözülemeyen her zaman kendi adıyla görünür.
+**Koruma:** `measure-sieve/tests/ekran-ve-belge.test.mjs` "M52 + M53".
+**Anahtar:** Measure Sieve, görsel sayısı, eksik alan, kalan grup, metin kutusu
+
+### Ekran "liste gösteriliyor" dedi, liste yoktu
+**Nerede:** Measure Sieve · Belgele, Tablolar ve ilişkiler (16 Aralık 2026)
+**Ne oldu:** 40'tan fazla ilişkili tabloda diyagramın yerine liste geleceği yazıyordu; sayfada tek bir ilişki bile yoktu. Devir belgesinde de sütunlar ve hesaplanmış formüller hiç yoktu.
+**Kök neden:** Yedek yolun yalnız metni yazılmıştı. Küçük örnekle bakıldığında o dala hiç girilmiyordu.
+**Nasıl yakalandı:** 60 tablolu denetim modeliyle (M39) ve formül adları belgede aranarak (M29).
+**Düzeltme:** İlişki tablosu ekranda ve belgede aynı işlevden geliyor; belgeye sütun ve formül bölümü eklendi.
+**Kural:** Sınır aşılınca çalışan her yol, sınırı aşan girdiyle test edilir ve metnin söz verdiği içerik çıktıda aranır.
+**Koruma:** `measure-sieve/tests/ekran-ve-belge.test.mjs` M39 (45 tablo) ve M29.
+**Anahtar:** Measure Sieve, yedek yol, boş söz, ilişki listesi, sınır
+
+### Maskeleme genişlerken olağan adları ve çalışacak çıktıyı bozabilirdi
+**Nerede:** Ölçü Eleği (Measure Sieve) · `web/js/redact.js` (16 Aralık 2026)
+**Ne oldu:** "…key" ile biten her adı gizli saymak `CustomerKey`, `DateKey` ve `Anahtar Müşteri` değerlerini de *** yapardı; aynı işlev betiğe ve temizlenmiş kopyaya uygulansa ikisi de çalışmazdı.
+**Kök neden:** Veri ambarında "key" hem tablo anahtarı hem gizli anahtar demektir; tek bir düzenli ifade ayıramaz.
+**Nasıl yakalandı:** Düzeltme sırasında eldeki 76 deneme dosyasının 66 bin metni eski ve yeni hâliyle karşılaştırıldı; örnekler teste yazıldı.
+**Düzeltme:** Ad düzeyleri: kesin gizli, niteliği bilinmeyen, olağan veri anahtarı; son ikisinde yere ve değerin biçimine bakılır. DAX'ta yalnız metin ve yorum değişir. Betik ve kopya asıl sonucu kullanır; betikte gizliye benzeyen değer varsa uyarı çıkar.
+**Kural:** Maskeleme kuralı değişince iki liste birlikte denenir: gizlenmesi ve gizlenmemesi gerekenler. Çalıştırılacak ya da yeniden yüklenecek çıktı maskelenmez, uyarılır.
+**Koruma:** `measure-sieve/tests/gizli-bilgi.test.mjs`: "olağan adlar gizli sayılmaz", "olağan DAX, M ve açıklama hiç değişmez", "Temizlenmiş kopya … maskelenmez", "Betik maskelenmez".
+**Anahtar:** fazla maskeleme, CustomerKey, DateKey, KeyAccount, Anahtar Müşteri, Tabular Editor, temizlenmiş kopya
+
+### Seçilmemiş hücreler de yeniden yazılınca değerleri bozuldu
+**Nerede:** Sırdaş · excelMaskPreserve, maskStruct (16 Aralık 2026)
+**Ne oldu:** Süre hücresi 30:00 iken 54:00 iniyordu; JSON'daki 12345678901234567890 dosya açılır açılmaz …567000 oluyordu. İkisi de kullanıcının seçmediği alanlardı.
+**Kök neden:** Bütün hücreler tarih nesnesine, bütün JSON sayıları JavaScript sayısına çevrilip geri yazılıyordu. İki kütüphanenin 1900 başlangıcı farklı, JavaScript sayısı 16 haneyle sınırlı.
+**Nasıl yakalandı:** İndirilen dosyanın seri değerleri kaynakla karşılaştırıldı.
+**Düzeltme:** Değişmeyen hücreye dokunulmaz; süre hücreleri ayrı tanınır; bozulacak sayılar yazıldığı gibi taşınır.
+**Kural:** Dosya dönüştüren kod yalnız değiştirmesi gerekeni yazar. Dokunulmayan alanların birebir aynı kaldığı ayrıca test edilir.
+**Koruma:** `sirdas/mcp/ofis.test.mjs` "M22 + M66", `sirdas/test/acik-kalan.test.js` "M53".
+**Anahtar:** süre, [h]:mm, 1900, JSON, büyük sayı, gidiş dönüş
+
+### Yanıttaki her büyük sayı katsayıya bölünüyordu, küçük tutarlar maskeli kalıyordu
+**Nerede:** Sırdaş · `src/core.js` restoreText, restoreValue, restoreStruct (16 Aralık 2026)
+**Ne oldu:** Dokunulmamış özet sayfasındaki 45250 geri açınca 17766 oldu; telefon, satır numarası ve adet bölündü. 2000 TL ve 90 TL ise maskeli haliyle gerçek adın yanında kaldı. Ekran yalnız "12 hücre geri açıldı" diyordu.
+**Kök neden:** Sayının ölçeklenip ölçeklenmediği hiçbir yerde tutulmuyordu; başlık adının aynı olmasından ve "100 ve üstü" kuralından tahmin ediliyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme, bağımsız doğrulama; maskeli dosya değiştirilmeden geri açılıp kaynakla karşılaştırıldı.
+**Düzeltme:** Maskeleme ne gönderdiğini anahtara yazar (`key.rec`); geri açma ona bakar. Bağlanamayan sayı listelenir, seçim kullanıcıda.
+**Kural:** Bir dönüşümü geri alan kod, neyin dönüştürüldüğünü kayıttan bilir, çıktıya bakıp tahmin etmez. Bilinmiyorsa sessizce iki yoldan birini seçmez, gösterir.
+**Koruma:** `sirdas/test/geri-acma.test.js` (29 test; rastgele 60 tablo her katsayıda birebir döner), `sirdas/mcp/ofis.test.mjs` M13, M16.
+**Anahtar:** Sırdaş, geri açma, katsayı, ölçekleme, gönderim kaydı, belirsiz sayı, tahmin
+
+### Sırdaş kod sütununu ölçekliyor, iki müşteri tek koda düşüyordu
+**Nerede:** Sırdaş · `src/core.js` suggestAction, scaleText (16 Aralık 2026)
+**Ne oldu:** Müşteri No sütununa "katsayıyla ölçekle" öneriliyordu: 1003 ve 1004'ün ikisi de 720 oluyor, geri açınca 1003 iki kez dönüyordu.
+**Kök neden:** Sütunun türü yalnız "değerler sayı mı" diye bakılarak seçiliyordu; ölçeklenen metin sayı kaynağın ondalığına yuvarlanıyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme.
+**Düzeltme:** Başlığı No/Kod/ID olan ya da ardışık tam sayı sütunu etiketlenir, yüzde sütunu aralığa çevrilir; küçük sayı iki hane daha taşır, çakışma olursa bütün sütun.
+**Kural:** Sayı görünen her şey miktar değildir: kod, oran ve miktar ayrı ele alınır. Yuvarlayan dönüşümde farklı girdilerin farklı kaldığı test edilir.
+**Koruma:** `sirdas/test/geri-acma.test.js` "M23", "M56", "M63".
+**Anahtar:** kod sütunu, müşteri no, yuvarlama, çakışma, yüzde, varsayılan işlem
+
+### Yanıttaki para birimi ve virgül, komşu sayıya taşınıyordu
+**Nerede:** Sırdaş · `src/core.js` CUR_PRE, amountsIn, tableAt (16 Aralık 2026)
+**Ne oldu:** "296772 TL" satırından sonraki "2." sıra numarası 1 oluyor, "2026 yılında" 819,2'ye dönüyordu. "[OPERASYON_1],296772,14" satırında ad açılıyor, tutar maskeli kalıyordu ve bunu söyleyen yazı yoktu.
+**Kök neden:** Para birimi kuralı `\s` ile satır sonunu da boşluk sayıyordu; aynı TL iki sayıya birden sayılıyordu. Virgüllü satır tek metin gibi okunduğundan "296772,14" ondalık sayı sanılıyordu.
+**Nasıl yakalandı:** Düzeltmeleri yapmayan ikinci bir denetçi, yapay zekânın gerçekten yazdığı biçimlerle (numaralı liste, CSV) denedi.
+**Düzeltme:** `curBefore` ve `curAfter` aynı satıra ve kendi sayısına bakar; virgüllü tabloda her hücre ayrı okunur.
+**Kural:** Metin ayrıştıran kuralda `\s` satır sonunu da kapsar; "yanındaki" demek istiyorsan satır içi boşluk yaz. Bir ipucu tek sayıya aittir.
+**Koruma:** `sirdas/test/ikinci-inceleme.test.js` N1, N2 (dört katsayı, beş devam metni).
+**Anahtar:** Sırdaş, geri açma, para birimi, satır sonu, \s, CSV, virgül, numaralı liste
+
+### Yapıştırılan JSON yanıtı Türkçe sayı yazımıyla bozuluyordu
+**Nerede:** Sırdaş · `src/core.js` restoreText (16 Aralık 2026)
+**Ne oldu:** `"pay":0.565` `228,5` oluyor, JSON geçersizleşiyordu. Aynı içerik dosya olarak açılınca doğruydu.
+**Kök neden:** Metin yolu JSON'u düz yazı sayıyordu: 0.565 Türkçe binlik (565), sonuç Türkçe ondalıkla yazılıyordu.
+**Nasıl yakalandı:** İkinci denetim, aynı içeriği iki yoldan deneyerek.
+**Düzeltme:** Geçerli JSON parçaları ayrı yoldan okunur ve JSON yazımıyla geri yazılır.
+**Kural:** Aynı içerik iki yoldan giriyorsa (dosya, yapıştırma) sonuçları karşılaştıran test yazılır. Yapılandırılmış biçim bozulmadan çıkmalıdır; testte yeniden ayrıştırılır.
+**Koruma:** `sirdas/test/ikinci-inceleme.test.js` N4, N14: çıktı `JSON.parse` ile açılır.
+**Anahtar:** JSON, ondalık nokta, oran, yapıştırma, biçim bozulması
+
+### Eklenen KDV sütunu gerçek tutarın yanında maskeli kalıyordu
+**Nerede:** Sırdaş · excelRestore, docRestore, restoreStruct (16 Aralık 2026)
+**Ne oldu:** Gerçek 120000'in yanında KDV 59354,4 duruyordu (gerçeği 24000). Toplam satırı çevrilmiş, üstündekiler çevrilmemişti.
+**Kök neden:** Karar hücre hücre ve başlıktaki sözcüğe göre veriliyordu; "KDV" listede yoktu.
+**Nasıl yakalandı:** İkinci denetim: yanıt dosyasına hesaplanmış sütun eklenerek.
+**Düzeltme:** `answerColumns` sütunu bir bütün olarak, ölçekli sütunla oranına bakarak tanır; pay ayrı tutulur.
+**Kural:** Tabloda karar sütun düzeyinde verilir; sözcük listesi yerine verinin kendi ilişkisi kullanılır. Yarısı çevrilmiş sütun, hiç çevrilmemişten kötüdür.
+**Koruma:** `sirdas/test/ikinci-inceleme.test.js` N3, `sirdas/mcp/ofis.test.mjs` N3 (Excel, SheetJS, Word).
+**Anahtar:** KDV, türetilmiş sütun, oran, pay, geri açma, tutarlılık
+
+### XML etiket adında Türkçe harf olunca öğe metne dönüyordu
+**Nerede:** Sırdaş · `src/core.js` xmlScan (16 Aralık 2026)
+**Ne oldu:** `<Mavi_Köprü>1</Mavi_Köprü>` çıktıda `&lt;[AD_1]&gt;1…` oldu; geri açınca da öğe olmadı.
+**Kök neden:** Öğe adı `[A-Za-z_][\w.:-]*` ile aranıyordu; "ü" içeren etiket metin sanılıyordu.
+**Nasıl yakalandı:** İkinci denetim, gidiş dönüşte kaynakla karşılaştırma.
+**Düzeltme:** Unicode harf sınıfı (`\p{L}`).
+**Kural:** `\w` ve `[A-Za-z]` Türkçe harfi tanımaz; kullanıcı verisinden gelen ad için `\p{L}\p{N}` ve `u` bayrağı.
+**Koruma:** `sirdas/test/ikinci-inceleme.test.js` N14 + N15.
+**Anahtar:** XML, \w, Türkçe harf, unicode, düzenli ifade
+
+### Türkçe binlik ayırıcı ondalık okundu, İngilizce ondalık virgül iki istasyon oldu
+**Nerede:** ysfdurak.com · `public/js/hesaplayicilar.js` (16 Aralık 2026)
+**Ne oldu:** Takt hesaplayıcısına sayfanın yazdığı gibi "1.800" girilince talep 1,8 okundu, takt 14 sn yerine 14.000 sn çıktı. İngilizce hat dengelemede "13,5 12,5 14 8" dört yerine altı istasyon sayıldı. İkisinde de uyarı yoktu.
+**Kök neden:** Okuma `replace(',', '.')` ve `Number()` idi; İngilizcede virgül her durumda ayırıcı sayılıyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme (günlük kullanıcı, alan uzmanı), yerel kopyada bağımsız doğrulama.
+**Düzeltme:** `sayiOku` ve `liste` dile göre okur; bitişik virgül ayırıcı sayılmaz; binlik okunan değer sonucun yanında yazılır.
+**Kural:** Sayı alanı, sayfanın kendi yazdığı biçimi kabul eder. İki anlama gelen girdi ya reddedilir ya da nasıl okunduğu gösterilir.
+**Koruma:** `scripts/hesaplayicilar.test.mjs` ("Sayı okuma", "Çok değerli alan") ve `scripts/test_sayfa_davranisi.py` (site kontrolü); düzeltmeden önce kırmızı.
+**Anahtar:** binlik ayırıcı, ondalık virgül, sayı okuma, hesaplayıcı, takt, hat dengeleme
+
+### İndirilen Excel formları sonuçsuzdu ve yarım dolunca sustu
+**Nerede:** ysfdurak.com · `scripts/rehber_formlari.py`, `public/dosya/` (16 Aralık 2026)
+**Ne oldu:** Beş dosyanın bütün formül hücreleri kayıtlı sonuç taşımıyordu; yeniden hesaplamayan görüntüleyicide örnek sayfası boş kalırdı. REBA ve NIOSH formu tek hücre eksikken neden göstermeden boş kaldı.
+**Kök neden:** openpyxl formülü yazar, sonucunu hesaplamaz. Eksik girdi boş sonuca çevrilmişti.
+**Nasıl yakalandı:** Dosyalar `data_only=True` ile okunarak ve LibreOffice'te hesaplatılarak.
+**Düzeltme:** Üretici sonuçları LibreOffice'e hesaplatıp dosyaya yazıyor; eksik hücre sayısı yazılıyor; evet/hayır satırları 0 ile geliyor.
+**Kural:** openpyxl ile üretilen dosya, sonuçları kayıtlı olmadan yayımlanmaz. Eksik girdi sessiz boşluk değil, ileti verir.
+**Koruma:** `scripts/test_rehber_formlari.py` (site kontrolü); yarım form denemesi LibreOffice ister, kurulu olmayan ortamda atlanır.
+**Anahtar:** openpyxl, data_only, kayıtlı sonuç, Excel formu, REBA, NIOSH, eksik hücre
+
+### Bir düzeltme null taşıyan bütün JSON dosyalarını maskelenemez yaptı
+**Nerede:** Sırdaş · `src/core.js` maskStruct → ownForm, `src/app.js` refresh (16 Aralık 2026)
+**Ne oldu:** Dosyada tek bir `null`, `true` ya da `false` varsa hiçbir şey gizlenmiyor, ekran "Henüz hiçbir şey gizlenmedi" diyordu.
+**Kök neden:** Önceki düzeltmenin eklediği yardımcı, her değerin metin olduğunu varsayıp `.trim()` çağırıyordu. Arayüz hatayı boş `catch` ile yutuyordu.
+**Nasıl yakalandı:** Düzeltmelerin üçüncü denetiminde, gerçek bir API yanıtına benzeyen dosyayla.
+**Düzeltme:** Tür denetimi; yarıda kalan hesap için ayrı ileti.
+**Kural:** JSON gezen her işlev altı türle denenir: metin, sayı, true/false, null, boş dizi, boş nesne. Boş `catch` sonucu "yapılacak bir şey yok" gibi gösteremez.
+**Koruma:** `sirdas/test/gidis-donus.test.js` P1 ve json 1-3; `sirdas/test/tarayici/duman_test.py` "hesap yarıda kalırsa söylenir".
+**Anahtar:** Sırdaş, JSON, null, true, trim, sessiz hata, catch, gerileme
+
+### Yapay zekânın eklediği sütun, başlık sözcük listesinde yoksa sessizce maskeli kalıyordu
+**Nerede:** Sırdaş · `src/core.js` answerColumns, judgeNumber (16 Aralık 2026)
+**Ne oldu:** "KDV %20" ya da "Pay (TL)" sütunu gerçek tutarın yanında ölçekli duruyor, hiçbir uyarı çıkmıyordu.
+**Kök neden:** Başlıkta "%" ya da "pay" görülünce sütun oran sayılıyor, oran da sessiz geçiliyordu. İlk düzeltme listeye sözcük eklemişti.
+**Nasıl yakalandı:** Denetçi aynı hesabı 18 ayrı başlıkla denedi.
+**Düzeltme:** Karar satırlardaki orana bakar; bağlanamayan sütun adıyla listelenir.
+**Kural:** Tanınmayan durumun varsayılanı sessizlik olamaz: ya işlenir ya söylenir. Sözcük listesi yalnız sıralama ya da öneri için kullanılır, susmak için değil.
+**Koruma:** `sirdas/test/gidis-donus.test.js` yanıt matrisi, `sirdas/mcp/ofis.test.mjs` "yanıt dosyası".
+**Anahtar:** türetilmiş sütun, KDV, başlık, sözcük listesi, sessiz hata, matris testi
+
+### Virgüllü CSV'de tek bir serbest metin hücresi bütün satırı kapatıyordu
+**Nerede:** Sırdaş · `src/core.js` tableAt (16 Aralık 2026)
+**Ne oldu:** "[AD_1],296772,ilk 3 ay" satırında ad açılıyor, tutar maskeli kalıyordu; alttaki satır doğruydu.
+**Kök neden:** Satırın CSV olup olmadığına hücrelerin içeriğine bakılarak karar veriliyordu.
+**Nasıl yakalandı:** Not sütunu olan CSV yanıtıyla; gidiş dönüş testi aynı yerde "₺19.167,11.05.2026" hatasını da buldu.
+**Düzeltme:** Başlık satırı tanınınca sonraki satırlar hücre sayısıyla ayrılır.
+**Kural:** Tablonun biçimi bir kez, başlıktan belirlenir; satır satır yeniden tahmin edilmez.
+**Koruma:** `sirdas/test/gidis-donus.test.js` tablo 1-4 (virgüllü) ve matris "csv + not".
+**Anahtar:** CSV, virgül, serbest metin, tırnak, noktalı virgül, gidiş dönüş
+
+### Geri açma süresi dosya büyüdükçe karesiyle artıyordu
+**Nerede:** Sırdaş · `src/core.js` restoreValue, tokenIndex (16 Aralık 2026)
+**Ne oldu:** 4.000 kayıtlı JSON yanıtı 30 saniyede açılıyordu.
+**Kök neden:** Etiket dizini her hücre için baştan kuruluyordu. Hız testi yalnız maskeleme yönünü ve yapıştırmayı ölçüyordu.
+**Nasıl yakalandı:** Yeni hız betiği JSON ve CSV geri açmayı da ölçünce.
+**Düzeltme:** Dizin dosya başına bir kez kurulur (`opts.T`): 0,2 saniye.
+**Kural:** Hız testi iki yönü de ve her dosya yolunu ölçer; iki ayrı boyutla bakılır, süre boyutla orantılı mı diye.
+**Koruma:** `sirdas/test/gidis-donus.test.js` "20.000 satırlık yanıt tablosu" (yapıştırma). JSON yolu için ayrı süre testi yok: CI makinesinde süre oynadığı için eşik güvenilir değil.
+**Anahtar:** performans, karesel süre, dizin, JSON, geri açma
+
 ## Güvenlik ve gizlilik
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
@@ -1004,6 +1294,86 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** İç araç da girdi alıyorsa (ayar, adres, HTML) aynı denetimden geçer. Tarayıcının yanlış alarmı panelde gerekçesiyle kapatılır, kod susturulmaz.
 **Koruma:** CodeQL (GitHub varsayılan kurulumu: actions, JavaScript/TypeScript, Python) her PR'da ve haftalık koşar; yeni uyarı PR kontrolünde görünür.
 **Anahtar:** CodeQL, aynı köken, çift HTML çözme, iç araç girdisi
+
+### Bağlantı parolası devir belgesine yazıldı
+**Nerede:** Measure Sieve · Belgele, devir belgesi ve MCP `soyagaci` / `devir_belgesi` (16 Aralık 2026)
+**Ne oldu:** `pwd=…`, `?apikey=…` ve ApiKey parametresinin değeri Kaynaklar sekmesinde, Markdown ve HTML belgede düz metin göründü. Uyarı yalnız sunucu adı ve dosya yolundan söz ediyordu.
+**Kök neden:** Konum, M kodundan alınıp olduğu gibi gösterildi; "bu metin gizli bilgi taşıyabilir" sorusu sorulmadı. Belge paylaşılmak için üretiliyordu.
+**Nasıl yakalandı:** Denetimde içine sahte parola konmuş kaynak dosyasıyla (M10).
+**Düzeltme:** Maskeleme tek yerde, soyağacı kurulurken yapılır (`redactSecrets`); ekran, belge ve MCP maskelenmiş veriyi alır. Anahtar adı görünür kalır.
+**Kural:** Kullanıcının dosyasından alınıp başkasına gidecek bir çıktıya giren serbest metin, kaynağında maskelenir; her çıktı yerinde ayrı ayrı değil.
+**Koruma:** `measure-sieve/tests/kaynak-ve-belge.test.mjs` M10: on sahte gizli değer ekran HTML'inde, iki belgede ve gerçek MCP sunucusunun dört aracında aranır.
+**Anahtar:** Measure Sieve, parola, apikey, bağlantı dizesi, devir belgesi, maskeleme, MCP
+
+### Gizli bilgi maskelemesi yalnız bir çıktı yolunu ve bildiği adları kapsıyordu
+**Nerede:** Ölçü Eleği (Measure Sieve) · `web/js/redact.js`, eskiden `core.js` → `redactSecrets` (16 Aralık 2026)
+**Ne oldu:** Belge "parola ve anahtara benzeyen değerler *** ile gizlenir" diyordu; `AppKey`, `SubscriptionKey`, `Anahtar` parametreleri, `?anahtar=` ve Slack webhook adresi açık yazılıyordu. DAX formülü, rol filtresi ve açıklamadaki parola ekranda, devir belgesinde, Excel kopyasında ve MCP'de görünüyordu.
+**Kök neden:** Maskeleme soyağacı kurulurken, yalnız M kodu ve parametreye uygulanıyordu; öbür metinler çıktıya ham sonuçtan gidiyordu. Ad kuralı elle yazılmış birkaç kalıptı. Testlerin gizli değerleri de aynı kalıplardan seçilmişti.
+**Nasıl yakalandı:** Bağımsız yeniden kontrol: 37 parametre adı ve her metin alanına ayrı bir sahte gizli değer konup bütün çıktılarda arandı.
+**Düzeltme:** Tek kural dosyası ve `redactedView()`: ekran, Markdown, HTML, Excel kopyası ve MCP yalnız maskelenmiş görünümü okur. Ad kuralı sözcüğe bakar (TR/EN, bitişik, ayraçlı).
+**Kural:** Maskeleme veri kaynağında değil çıktı sınırında yapılır; yeni çıktı ya da yeni metin alanı eklenince sahte gizli değer o alana da konur. "Gizlenir" sözü, kural bir tahminse tahmin olduğunu söyler.
+**Koruma:** `measure-sieve/tests/gizli-bilgi.test.mjs` (CI `test.yml`): her metin alanına ayrı sahte değer, beş çıktı türünde arama; app.js ve server.mjs'de asıl sonucu okuyan yerlerin sayısı sabit. Görünüm devre dışı bırakılınca iki çıktı testi kırmızı.
+**Anahtar:** maskeleme, redact, parola, AppKey, webhook, DAX, RLS, devir belgesi, Excel, MCP, çıktı sınırı
+
+### Yeşil "açık kalan değer yok" yazısı, değer başka yazılışla açıkken çıkıyordu
+**Nerede:** Sırdaş · `src/core.js` maskBook, maskStruct, findLeaks (16 Aralık 2026)
+**Ne oldu:** Gizlenen "Blue Bridge" notta "BLUE BRIDGE", "Mavi Köprü" "Mavi Köprünün", 412345 ise "412.345 TL" olarak açık gidiyor, ekranda yeşil onay duruyordu. Gerçek ve ölçekli sayı yan yana kalınca gizli katsayı da bulunabiliyordu.
+**Kök neden:** Değer yalnız seçildiği yazılışla ve 3 harften uzunsa aranıyordu. Son kontrol aynı aramayı kullandığı, yayma açıkken hücrelere hiç bakmadığı için aynı körlüğü paylaşıyordu. Türkçe küçültme "BRIDGE"i "brıdge" yapıyordu. 5.000 değerden sonrası sessizce aranmıyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme, bağımsız doğrulama.
+**Düzeltme:** `makeFinder`: metin katlanarak, sayı ve tarih değeriyle aranır. Kesin eşleşme gizlenir, belirsiz olan yeriyle listelenir; son kontrol çıktının kendisini tarar.
+**Kural:** Güvence veren yazı, işi yapan kodun varsayımlarından bağımsız bir denetime dayanır. "Emin değilim" üçüncü bir sonuçtur ve onay sayılmaz.
+**Koruma:** `sirdas/test/acik-kalan.test.js`: 45 değer, 19 yazılış, 3 bağlam taraması; ilk yazılan 26 testin 25'i eski kodda kırmızıydı.
+**Anahtar:** Sırdaş, maskeleme, sızıntı, yeşil onay, büyük harf, i/ı, Türkçe ek, sayı biçimi, tarih
+
+### Word ve PowerPoint'te metin parçaları yapışık okununca ad bulunamıyordu
+**Nerede:** Sırdaş · `src/ofis.js` groupsOf, docInfo (16 Aralık 2026)
+**Ne oldu:** Satır sonuyla bölünen "Zümrüt / Konak" ile izlenen silmenin hemen ardından eklenen ad belgede açık kalıyordu. Üst bilgi, yorum ve konuşmacı notu ekranda hiç görünmeden dosyayla gidiyordu.
+**Kök neden:** Paragrafın bütün metin düğümleri tek dizgide birleştiriliyor, satır sonu ve sekme yok sayılıyordu. Ekran yalnız gövdeyi gösteriyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme; indirilen dosyanın XML'i açılarak.
+**Düzeltme:** Boşluk öğeleri metne girer; görünen, silinen ve alan kodu ayrı okunur; diğer bölümler ekranda başlıklarıyla gösterilir.
+**Kural:** Dosyayla giden her metin kullanıcıya gösterilir ya da sayılır. Belge onayı ekrandaki metne değil, indirilecek dosyanın taranmasına dayanır.
+**Koruma:** `sirdas/mcp/ofis.test.mjs` M9, M10, M11, M36; `sirdas/mcp/sizinti.test.mjs` korpusu; `sirdas/test/tarayici/duman_test.py`.
+**Anahtar:** Word, PowerPoint, w:br, izlenen değişiklik, üst bilgi, konuşmacı notu, scanOut
+
+### "1 görsel temizlendi" denirken resmin baytları dosyada duruyordu
+**Nerede:** Sırdaş · `src/ofis.js` excelMaskPreserve (16 Aralık 2026)
+**Ne oldu:** Excel görseli raporda silinmiş görünüyordu ama `xl/media/image1.png` aynen dosyadaydı. Grafik ve metin kutusu ise söylenmeden kayboluyordu.
+**Kök neden:** Yalnız sayfadaki başvuru siliniyor, rapor o silmeyi sayıyordu. ExcelJS'in yazmadığı parçalar hiç sayılmıyordu.
+**Nasıl yakalandı:** Çıktı zip'i açılıp dosya özeti karşılaştırıldı.
+**Düzeltme:** Çizim, resim, grafik ve tablo parçaları okumadan önce sökülür; `excelExtras` sayar, indirmeden önce ve sonra yazılır.
+**Kural:** "Temizlendi" yazısı bellekteki nesneden değil çıkan dosyadan doğrulanır.
+**Koruma:** `sirdas/mcp/ofis.test.mjs` "M5 + M51": çıkan zip'te media, drawing, chart parçası aranır.
+**Anahtar:** Excel, görsel, media, ExcelJS, grafik, metin kutusu, rapor
+
+### Örnek verinin anahtarı kullanıcının verisine karışıyordu
+**Nerede:** Sırdaş · `src/app.js` setBook, readFile, keyLoad (16 Aralık 2026)
+**Ne oldu:** Sayfa örnek tabloyla açılıyor; kullanıcı kendi metnini yapıştırınca örnekteki adlar anahtar defterinde kalıyor, yanıttaki gerçek 1.250.000 TL örneğin katsayısına bölünüyordu. Örnek yanıt da "yapay zekâ uydurmuş" uyarısı çıkarıyordu.
+**Kök neden:** Örnekten çıkış yalnız `sample = false` yapıyordu; anahtar, katsayı, tablo ve yanıt aynı durum nesnesinde kalıyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme, ilk ziyaretçi bakışı.
+**Düzeltme:** `leaveSample()`: örnekten çıkan her yol tek işlevden geçer ve oturumu sıfırlar.
+**Kural:** Örnek veri ayrı oturumdur. Örnekten çıkan her yol (yazma, yapıştırma, dosya, anahtar yükleme) aynı sıfırlamadan geçer.
+**Koruma:** `sirdas/test/tarayici/duman_test.py` "M12", "M48".
+**Anahtar:** örnek veri, demo, anahtar karışması, durum sızıntısı, ilk açılış
+
+### Belirsiz sayı bildirimi gerçek sayfa adını yapay zekâya yazıyordu
+**Nerede:** Sırdaş · `mcp/islemler.mjs` geriAcDosya, `src/ofis.js` excelRestore (16 Aralık 2026, aynı gün, yayımlanmadan)
+**Ne oldu:** Yeni "emin olunamayan" listesi yeri `ACME Müşteri!E4` diye veriyordu; MCP yanıtı yapay zekâya gittiği için gizlenen sayfa adı açılıyordu.
+**Kök neden:** Web ekranı için yazılan yer bilgisi MCP'de de aynen kullanıldı; MCP'de okuyan kullanıcı değil, yapay zekâ.
+**Nasıl yakalandı:** Kodun gözden geçirilmesi, ardından gerçek istemcili testle.
+**Düzeltme:** `maskedPlaces`: MCP yalnız maskeli sayfa adını yazar.
+**Kural:** MCP yanıtına eklenen her yeni alan "bunu yapay zekâ okuyacak" diye sızıntı taramasından geçer; test o alanı dolduran bir örnek içerir.
+**Koruma:** `sirdas/mcp/sunucu.test.mjs`: .xlsx ve .ods yanıtında yer bilgisi ve sondaki sızıntı taraması; düzeltmeden önce kırmızı.
+**Anahtar:** MCP, sızıntı, sayfa adı, emin_olunamayan, yer bilgisi
+
+### Excel sayı biçimi gizlenen adı taşıyordu
+**Nerede:** Sırdaş · `src/ofis.js` excelMaskPreserve, plainWorkbook (16 Aralık 2026)
+**Ne oldu:** `0" Zümrüt Konak"` biçimli hücre yeşil onay varken adı gösteriyordu. Biçimsiz çıktıda da SheetJS son okunan dosyanın biçimlerini yeni dosyaya yazıyordu.
+**Kök neden:** Biçim değer sayılmıyordu; son kontrol sayı hücresinin yalnız ham değerine bakıyordu. Kütüphanenin biçim tablosu modül genelinde ortaktı.
+**Nasıl yakalandı:** Çıkan dosyanın bütün XML parçaları aranarak; ikincisi ilk düzeltme tarayıcıda yeniden denenirken.
+**Düzeltme:** Biçimler taranır, ad etiketle değişir, hücre sayı kalır; çıktı kitabına boş biçim tablosu verilir.
+**Kural:** Sızıntı testi ekrana değil çıkan zip'in bütün parçalarına bakar ve dosyayı yazan her yol için ayrı çalışır. Modül genelinde durum tutan kütüphanede önceki dosyadan iz aranır.
+**Koruma:** `sirdas/mcp/ofis.test.mjs` N8: iki çıktı yolunda da bütün parçalar aranır.
+**Anahtar:** Excel, numFmt, styles.xml, SheetJS, SSF, ortak durum, sızıntı
 
 ## Sunucu, yük ve yayın
 
@@ -1424,6 +1794,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Şablondan üretilen sayfalar dizine küçük bir partiyle (20-30) açılır; gösterim geldikçe liste büyütülür.
 **Koruma:** İngilizce Atölyesi deposunda yds-dizin.json açık listesi; yds-kelime-sayfalari.mjs `--kontrol` adımı (o deponun CI'sı) sayfa, noindex ve site haritasının listeyle aynı olduğunu denetler.
 **Anahtar:** SEO, noindex, site haritası, şablon sayfa, YDS, Keşfedildi dizine eklenmedi, Search Console
+
+### Aynı iddia sitede iki farklı sayıyla yazıldı
+**Nerede:** ysfdurak.com · `kanit.ts`, `projects.ts`, `NasilCalisiyorum.astro`, `PrivacyPage.astro` (16 Aralık 2026)
+**Ne oldu:** Measure Sieve 22 ve 43 test, Sorgu Haritası aynı sayfada 89 ve 90 test yazıyordu. Emanet hem "1000 kişide hata yok" hem "yük testi yapılmadı" diyordu. Gizlilik politikasının ölçüm listelerinde beş uygulama yoktu.
+**Kök neden:** Aynı gerçek birden çok dosyada elle yazılıydı; biri güncellenince ötekiler kaldı.
+**Nasıl yakalandı:** Çok gözlü inceleme (karar verici, gizlilik merceği); testler depolarda yeniden koşuldu.
+**Düzeltme:** Test sayısı `testSayisi()`, yük ve pilot listeleri `guvence.ts` ile `rota.json`, ölçüm listesi `kapsam.json`'dan üretiliyor.
+**Kural:** Bir sayı ya da liste ikinci bir yerde gerekiyorsa kopyalanmaz, kaynaktan üretilir.
+**Koruma:** `scripts/iddialar.test.mjs` (site kontrolü): elle yazılmış test sayısı, eksik uygulama adı ve küme farkı PR'ı durdurur. Sayının öteki depodaki gerçekle aynı olduğunu denetlemez, çünkü o testler bu depoda koşmaz; sayının tarihi (`TEST_GUNU`) sayfada yazar.
+**Anahtar:** tek kaynak, test sayısı, yük testi, gizlilik politikası, kapsam.json, iddia
+
+### Rehber metni görselinden ve kendi ölçeğinden ayrıştı
+**Nerede:** ysfdurak.com · OEE, MTBF, REBA, FMEA, NIOSH, standart iş rehberleri (16 Aralık 2026)
+**Ne oldu:** Pareto görselinde ilk sıra hidrolik kaçakken metin aküyü sıraladı; FMEA örneğinde aynı kontrol 6 ve 4 puan aldı; standart iş örneğinde etiket, makine paleti sararken yapıştırılıyordu; Türkçe REBA arkaya eğilen boyunda sınırı yanlış yazdı.
+**Kök neden:** Çizimler uygulama ekranlarıyla değiştirilirken çevredeki metin eski çizime göre kaldı. Örneklerin kendi kuralına uyduğu denetlenmiyordu.
+**Nasıl yakalandı:** Alan uzmanı merceği; MTTR'nin eksik dakikaları git geçmişindeki özgün görselde bulundu.
+**Düzeltme:** Metin görsele uyduruldu, örnekler yeniden hesaplandı, REBA Hignett ve McAtamney (2000) ile düzeltildi.
+**Kural:** Görsel değişince altyazısı, önceki ve sonraki paragraf yeniden okunur. Örnek, sayfadaki kurala göre hesaplanır.
+**Koruma:** `scripts/hesaplayicilar.test.mjs` (FMEA çarpımları ve aynı kontrole aynı puan, OEE oranları, standart iş sırası, REBA ve NIOSH metinleri). Görseldeki sayılar makinece okunmadığı için görsel-metin uyumu otomatik denetlenmez.
+**Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
 ## Arayüz
 
@@ -1945,6 +2335,86 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Aynı hata farklı bağlamlarda çıkıyorsa ileti bağlamı söyler; iletinin önerdiği eylem o anda yapılabilir olmalı.
 **Koruma:** `tests/test_cok_gozlu_c1.py` → `test_adim_silme_ve_formul_hatasi_baglamina_gore_anlatilir` (ShiftFlow; düzeltme olmadan düşüyor).
 **Anahtar:** ShiftFlow, MissingColumnError, bağlam, yanıltıcı ileti
+
+### İngilizce ekranda sunucu iletileri Türkçe kaldı
+**Nerede:** Bütçe Sapması · `python/web/i18n.js`, `i18n-en.js` (16 Aralık 2026)
+**Ne oldu:** Hata ve sonuç iletileri, demo bandının iki sözcüğü İngilizce arayüzde Türkçeydi.
+**Kök neden:** Sözlük denetimi örnek ekran metinlerini sınıyordu; Python'dan gelen iletileri kimse listelemiyordu. Dosya adı geçen metnin tamamı "çevrilmez" sayılıyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme: İngilizce arayüzde hatalı girişler denendi.
+**Düzeltme:** İletiler sözlüğe eklendi; "etiket: dosya adı" metninde etiket çevriliyor, ad kalıyor.
+**Kural:** Ekran metni kodun neresinde doğuyorsa çeviri denetimi orayı tarar; örnek liste yetmez.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/dil-kontrol.mjs` (CI `demo`): Python kaynaklarındaki iletileri çıkarır, İngilizcesi olmayanda düşer.
+**Anahtar:** i18n, sunucu iletisi, ham hata, sözlük, dil denetimi, Bütçe Sapması
+
+### Yeniden çizilen sayfada klavye odağı kayboluyordu
+**Nerede:** Bütçe Sapması · `python/web/app.js` (16 Aralık 2026)
+**Ne oldu:** Sayfa değişince, grup açılınca ya da ay işaretlenince odak gövdeye düşüyordu.
+**Kök neden:** Bölge `innerHTML` ile baştan yazılıyor, odaktaki öğe siliniyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme: her işlemden sonra `document.activeElement` okundu.
+**Düzeltme:** Çizimden önce denetimin kimliği alınıyor, sonra aynısına odak veriliyor; sayfa değişince odak başlığa gidiyor.
+**Kural:** `innerHTML` ile yenilenen bölge odağı geri verir; test klavyeyle işlem yapıp odağı okur.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` (`klavye`).
+**Anahtar:** odak, klavye, innerHTML, activeElement, erişilebilirlik, Bütçe Sapması
+
+### Sabit genişlikli grafik kapanış ayını kesti, telefonda yazıyı 5 piksele indirdi
+**Nerede:** Bütçe Sapması · `python/web/app.js`, `python/web/style.css` (16 Aralık 2026)
+**Ne oldu:** Aylık grafikte son ay kart dışında kalıyor, telefonda çubuk adları okunmuyordu.
+**Kök neden:** SVG genişliği kartı ölçmeden sabit yazılmıştı; biri taşıyor, öteki `viewBox` ile küçülüyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme: 1440, 1280 ve 390 pikselde kutu ölçüleri okundu.
+**Düzeltme:** Grafik kartın ölçülen genişliğiyle çiziliyor; sığmazsa son aydan açılıyor.
+**Kural:** Grafik, kabının ölçülen genişliğiyle çizilir; test son etiketin görünürlüğünü ve yazının gerçek yüksekliğini ölçer.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` (`genislik`, `telefon`).
+**Anahtar:** SVG, viewBox, telefon, yatay kaydırma, son ay, Bütçe Sapması
+
+### İlişki çizgisi üçüncü tablonun arkasından geçti
+**Nerede:** Measure Sieve · `web/js/diagram.js` (16 Aralık 2026)
+**Ne oldu:** Api ile Native arasındaki çizgi Folder kutusunun arkasından geçiyor, Api–Folder ilişkisi gibi okunuyordu; pasif ilişkinin kesik çizgisi altında kaldı.
+**Kök neden:** Her çizgi iki kutunun ortasını doğrudan bağlıyordu; aradaki sütun ve aynı noktaya gelen öbür çizgiler hesaba katılmıyordu.
+**Nasıl yakalandı:** Dört tablonun tek sıraya dizildiği modelin ekran görüntüsüyle (M64).
+**Düzeltme:** Arada sütun varsa çizgi kutular arasındaki boşluktan dolaşıyor; aynı kenara gelenler yan yana diziliyor.
+**Kural:** Elle çizilen diyagramda "çizgi yabancı kutuya değmiyor" geometrik olarak test edilir; göz yalnız baktığı örneği görür.
+**Koruma:** `measure-sieve/tests/ekran-ve-belge.test.mjs` M64: çizgi üzerinden örneklenen noktalar kutularla karşılaştırılır.
+**Anahtar:** Measure Sieve, diyagram, SVG, çizgi, kutu, çakışma, pasif ilişki
+
+### Toplu seçim düğmesi ekranda görünmeyeni seçti
+**Nerede:** Measure Sieve · Temizle (16 Aralık 2026)
+**Ne oldu:** Arama sonucu boşken "Adayları seç" 9 öğeyi işaretledi. "Seçimi temizle" ise bakılmayan sekmelerin seçimini de sildi. "SATIŞ" araması "Satış"ı bulmadı.
+**Kök neden:** Liste ile düğme ayrı süzgeç kullanıyordu; düğmenin adı kapsamını söylemiyordu. Arama, çekirdekteki Türkçe harf eşlemesini değil düz `toLowerCase` kullanıyordu.
+**Nasıl yakalandı:** Arama kutusu doluyken düğmeler tek tek denenerek (M46, M70, M71).
+**Düzeltme:** Liste ve düğme aynı `listed` işlevini kullanıyor, arama `foldName` ile yapılıyor; düğme adları kapsamı söylüyor.
+**Kural:** Toplu işlem düğmesi yalnız kullanıcının o an gördüğü kümeye uygulanır; daha genişse adı bunu söyler.
+**Koruma:** `measure-sieve/tests/ekran-ve-belge.test.mjs` "M46 + M71"; düğmenin aynı süzgeci kullandığı kaynak kodda denetlenir.
+**Anahtar:** Measure Sieve, toplu seçim, arama, süzgeç, Türkçe büyük harf
+
+### Sayfa yenilenince anahtar uyarısız siliniyordu
+**Nerede:** Sırdaş · `src/app.js` (16 Aralık 2026)
+**Ne oldu:** Maskeli tablo kopyalandıktan sonra F5 ya da TR/EN geçişi anahtarı siliyor, gelen yanıt bir daha açılamıyordu. Düğme yerine Ctrl+C ile kopyalanan etiket ise sonraki metinde başka kişiye veriliyordu.
+**Kök neden:** Anahtar yalnız bellekte ve yalnız "Kopyala" düğmesinde işleniyordu; tarayıcının kendi yolları (yenileme, dil bağlantısı, Ctrl+C) düşünülmemişti.
+**Nasıl yakalandı:** Çok gözlü inceleme, gerçek tıklama ve yenilemeyle.
+**Düzeltme:** `copy` olayı anahtara işler; kaydedilmemiş anahtar varken `beforeunload` sorar; dil değişimi sayfayı yenilemez.
+**Kural:** Yalnız bellekte duran ve geri getirilemeyen her şey için üç yol denenir: yenile, dil değiştir, klavyeyle kopyala.
+**Koruma:** `sirdas/test/tarayici/duman_test.py` "M37", "M39", "M40".
+**Anahtar:** beforeunload, Ctrl+C, copy olayı, dil değişimi, veri kaybı, anahtar
+
+### "Örneği yükle" yazılanı sormadan sildi
+**Nerede:** ysfdurak.com · `public/js/kalite-araclari.js` (16 Aralık 2026)
+**Ne oldu:** FMEA, 5 Neden, 8D ve tutanak araçlarında örnek düğmesi doldurulmuş formu onaysız ve geri alınamaz biçimde ezdi; temizle düğmeleri ise soruyordu.
+**Kök neden:** Onay yalnız temizle düğmelerine eklenmişti; örnek yüklemek de var olanı siliyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme, tarayıcıda iletişim kutusu kaydı.
+**Düzeltme:** Form doluysa onay sorulur; hesaplayıcılarda yapıştırılmış liste de korunur.
+**Kural:** Kullanıcının yazdığını değiştiren her düğme, adı ne olursa olsun, dolu formda sorar ya da geri alınabilir.
+**Koruma:** `scripts/test_sayfa_davranisi.py` `test_ornek_sormadan_silmez`; düzeltmeden önce kırmızı.
+**Anahtar:** örnek yükle, veri kaybı, onay, form, FMEA, 8D, tutanak
+
+### Türkçe küçültme aramada "niosh"u bulamadı
+**Nerede:** ysfdurak.com · Rehber ve Rota arama kutuları (16 Aralık 2026)
+**Ne oldu:** "niosh" 0 rehber, "power bi", "nabiz", "VIDEO" 0 kayıt döndürdü; üst menü araması "niosh"u buluyordu.
+**Kök neden:** İki sayfa kendi `toLocaleLowerCase('tr-TR')` karşılaştırmasını yazmıştı: "NIOSH" "nıosh" oluyordu.
+**Nasıl yakalandı:** Çok gözlü inceleme, aynı sözcük büyük ve küçük harfle denenerek.
+**Düzeltme:** Tek işlev `src/data/sade.ts`; üç arama da onu kullanıyor.
+**Kural:** Aynı sitede bütün aramalar tek normalleştirme işlevini kullanır.
+**Koruma:** `scripts/iddialar.test.mjs` (arama kutulu sayfada `toLocaleLowerCase` yasak) ve `scripts/test_sayfa_davranisi.py`.
+**Anahtar:** arama, Türkçe harf, ı/i, toLocaleLowerCase, Rehber, Rota
 
 ## Claude'un çalışma ortamı
 

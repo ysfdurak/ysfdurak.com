@@ -5,7 +5,8 @@
 // bilmiyor, mülakatçı ise sayıdan çok nasıl düşünüldüğünü görmek istiyor (kullanıcı gözüyle inceleme, 4 Aralık 2026).
 // Veri: src/data/guvence.ts + src/data/durum.ts. Hikâyelerdeki sayılar bağlantılı PR'lardaki ölçümlerdir.
 import Base from '../layouts/Base.astro';
-import { PROJECTS, projectName, projectPath, type Lang } from '../data/projects';
+import { PLATFORM, PROJECTS, projectName, projectPath, type Lang } from '../data/projects';
+import { YAYINDAKILER } from '../data/rota';
 import { durumBul, tarihYaz } from '../data/durum';
 import { GUVENCE, KISA, SORU, TEST_GUNU, type Guvence, type Sonuc } from '../data/guvence';
 
@@ -20,7 +21,11 @@ const say = (f: (g: Guvence) => boolean) => satirlar.filter(({ g }) => f(g)).len
 const toplamTest = satirlar.reduce((t, { g }) => t + (g.islev.sayi ?? 0), 0);
 const n = (x: number) => x.toLocaleString(tr ? 'tr-TR' : 'en-GB');
 const temiz = say((g) => g.guvenlik.durum === 'gecti');
-const tarayicida = say((g) => g.yuk.durum === 'bilgi');
+// Sayılar ve adlar veriden: araç sayısı Projeler sayfasındaki süzgeçle, ölçülenler guvence.ts'le, pilottakiler Rota'yla aynıdır.
+const tarayicida = PROJECTS.filter((p) => PLATFORM[p.hosting].includes('tarayici')).length;
+const liste = new Intl.ListFormat(tr ? 'tr-TR' : 'en-GB', { type: 'conjunction' });
+const yukte = (s: Sonuc) => liste.format(satirlar.filter(({ g }) => g.yuk.durum === s).map(({ p }) => (p.slug === 'termin-olasiligi' ? (tr ? 'Termin Olasılığı (Claude bağlantısı)' : 'Deadline Odds (Claude connection)') : projectName(p, lang))));
+const pilotta = liste.format([['Zimmet', 'zimmet'], ['Kalkan', 'kalkan'], ['Nabız', 'tpm-ariza-defteri'], ['Emanet', 'emanet']].filter(([, id]) => YAYINDAKILER.find((k) => k.id === id)?.durum === 'pilot').map(([ad]) => ad));
 const ikon = (s: Sonuc) => (s === 'gecti' ? '✓' : s === 'sirada' ? '…' : 'i');
 const veriKisa = (en: string) =>
   /deleted/.test(en) ? (tr ? 'Ayrı demo alanı, silinir' : 'Own demo space, deleted') : tr ? 'Cihazınızda kalır' : 'Stays on your device';
@@ -35,7 +40,7 @@ const T = tr
       ilke: [
         [`${n(toplamTest)} otomatik test`, 'Kodu her değiştirdiğimde program kendi kendini dener: hesaplar doğru mu, ekranlar açılıyor mu. Bir test bozulursa yeni sürüm yayına çıkmaz.'],
         ['Her pazartesi güvenlik taraması', 'Bütün projeler haftada bir aynı kurallarla güvenlik taramasından geçer: bağlantı şifreli mi, tarayıcı korumaları açık mı, bilinen açığı olan bir parça var mı.'],
-        ['Gerçekçi yük, sonra 1000 kişi', 'Önce sahadaki gerçek kullanımı tahmin ederim (ör. 1000 çalışanlı bir depoda vardiya başında kioskta yüzlerce kişi, İSG bildiriminde aynı anda birkaç düzine). Sonra her sunucu uygulamasını 1000 kişiyle, aynı sunucudaki öteki projeler de yükteyken zorlarım. Amaç “1000 kişiyi kaldırır” demek değil; düşük yükte gizli kalan tasarım hatalarını görünür yapmak. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok.'],
+        ['Gerçekçi yük, sonra 1000 kişi', 'Önce sahadaki gerçek kullanımı tahmin ederim (ör. 1000 çalışanlı bir depoda vardiya başında kioskta yüzlerce kişi, İSG bildiriminde aynı anda birkaç düzine). Sonra sunucu uygulamalarını 1000 kişiyle zorlarım; aynı sunucuyu paylaşanları öteki projeler de yükteyken. Hangilerinin ölçüldüğü aşağıda yazılı. Amaç “1000 kişiyi kaldırır” demek değil; düşük yükte gizli kalan tasarım hatalarını görünür yapmak. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok (Termin Olasılığı’nın isteğe bağlı Claude bağlantısı dışında).'],
       ],
       hikayeH: 'Bu denemelerin bulduğu gerçek sorunlar',
       hikayeAlt: 'Yalnız yük değil: ölçümün kendisi, yan etkiler ve doğruluk. Her biri önce/sonra ölçümüyle; ayrıntı bağlantıdaki değişiklik kaydında.',
@@ -51,8 +56,9 @@ const T = tr
       yokH: 'Henüz yapılmayanlar',
       yok: [
         'Bağımsız kullanıcılarla test ve gerçek bir kurumda kullanım henüz yok.',
-        'Sitedeki sunucu projelerinden yalnız Pusula 1000 kişiyle ölçüldü; ötekilerin senaryoları yazılıyor. Yukarıdaki Zimmet, Kalkan, Nabız ve Emanet pilot aşamasında, siteye pilottan sonra gelecek.',
-        'Bazı kurallar uzman onayı bekliyor (ör. İSG kuralları, ergonomi puanları); her projenin sayfasında “Bilinen sınır” olarak yazılı.',
+        `1000 kişiyle ölçülenler: ${yukte('gecti')}. Sonucu henüz yayımlanmayanlar: ${yukte('sirada')}.`,
+        `Yukarıdaki ${pilotta} pilot aşamasında; proje sayfaları pilottan sonra gelecek.`,
+        'Bazı kurallar uzman onayı bekliyor (ör. İSG kuralları, ergonomi puanları); her projenin sayfasında, “Nasıl doğrulandı” bölümü açılınca “Bilinen sınır” olarak yazılı.',
       ],
       tumH: `Tüm projeler (${satirlar.length})`,
       tumAlt: `Güvenlik taraması ${temiz}/${satirlar.length} projede temiz olduğu için tabloda ayrıca gösterilmiyor. Test sayıları ${tarihYaz(TEST_GUNU, lang)} tarihli.`,
@@ -66,7 +72,7 @@ const T = tr
       ilke: [
         [`${n(toplamTest)} automated tests`, 'Every time I change the code, the program tests itself: are the calculations right, do the screens open. If a test breaks, the new version is not released.'],
         ['A security scan every Monday', 'All projects go through the same security scan each week: is the connection encrypted, are browser protections on, is any component known to be vulnerable.'],
-        ['Realistic load, then 1,000 users', 'First I estimate real usage (e.g. hundreds at a warehouse kiosk at shift start, a few dozen at once for safety reports). Then I push every server app to 1,000 users while the other projects on the same server are also under load. The point is not to claim “handles 1,000 users” but to expose design flaws that stay hidden at low load. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test.'],
+        ['Realistic load, then 1,000 users', 'First I estimate real usage (e.g. hundreds at a warehouse kiosk at shift start, a few dozen at once for safety reports). Then I push the server apps to 1,000 users; those sharing a server are tested while the other projects on it are also under load. Which ones have been measured is listed below. The point is not to claim “handles 1,000 users” but to expose design flaws that stay hidden at low load. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test (except the optional Claude connection of Deadline Odds).'],
       ],
       hikayeH: 'Real problems these checks found',
       hikayeAlt: 'Not just load: the measurement itself, side effects and correctness. Each with a before/after measurement; details in the linked change.',
@@ -82,8 +88,9 @@ const T = tr
       yokH: 'Not done yet',
       yok: [
         'No testing with independent users and no use in a real organization yet.',
-        'Of the server projects on this site, only Pusula has been measured with 1,000 users; scenarios for the others are being written. Zimmet, Kalkan, Nabız and Emanet above are in pilot and will join the site afterwards.',
-        'Some rules await expert review (e.g. safety rules, ergonomics scores); each project page lists these under “Known limit”.',
+        `Measured with 1,000 users: ${yukte('gecti')}. No published result yet: ${yukte('sirada')}.`,
+        `${pilotta} above are in pilot; their project pages will follow after the pilot.`,
+        'Some rules await expert review (e.g. safety rules, ergonomics scores); each project page lists these as “Known limit” inside the “How it was verified” panel.',
       ],
       tumH: `All projects (${satirlar.length})`,
       tumAlt: `The security scan is clean for ${temiz}/${satirlar.length} projects, so it is not repeated in the table. Test counts as of ${tarihYaz(TEST_GUNU, lang)}.`,
@@ -168,7 +175,7 @@ const T = tr
   .nasil-ilke p { margin: 0; font-size: 0.93rem; line-height: 1.6; }
   .nasil-hikaye { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0.9rem; }
   .nasil-hikaye section { padding: 1rem 1.15rem; display: flex; flex-direction: column; }
-  .nasil-hikaye .tur { margin: 0 0 0.3rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #0f766e; }
+  .nasil-hikaye .tur { margin: 0 0 0.3rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
   .nasil-hikaye h3 { margin: 0 0 0.6rem; font-size: 1.02rem; line-height: 1.4; }
   .nasil-hikaye p { margin: 0 0 0.6rem; font-size: 0.93rem; line-height: 1.6; }
   .nasil-hikaye .fark { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0 0 0.7rem; }

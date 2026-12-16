@@ -2,6 +2,7 @@
 // Problem → çalışan örnek → doğrulanan sonuç (nasıl doğrulandığı ve bağlantısı).
 // Her doğrulama bağlantısı herkese açık bir test ya da belgeye gider; iddia yalnız orada gösterilen kadardır.
 import type { Lang } from './projects';
+import { testSayisi } from './guvence';
 
 export interface Kanit {
   id: string;
@@ -42,8 +43,8 @@ export const KANITLAR: Kanit[] = [
       label: { tr: 'Python, Power Query ve Excel makrosu arasında, Windows’ta gerçek Excel’de', en: 'between Python, Power Query and the Excel macro, in real Excel on Windows' },
     },
     verified: {
-      tr: 'Üç sürüm Windows’ta gerçek Excel’de (Microsoft 365) aynı örnek veriyle çalıştırıldı; toplamlar kuruşu kuruşuna tuttu. Makronun kendi testi 188/188 geçti, Python tarafında her gönderimde 125 test çalışır.',
-      en: 'All three versions were run in real Excel (Microsoft 365) on Windows with the same sample data; totals matched to the cent. The macro’s own test passed 188/188, and 125 Python tests run on every push.',
+      tr: `Üç sürüm Windows’ta gerçek Excel’de (Microsoft 365) aynı örnek veriyle çalıştırıldı; toplamlar kuruşu kuruşuna tuttu. Makronun kendi testi 188/188 geçti, Python tarafında her gönderimde ${testSayisi('butce-sapmasi')} test çalışır.`,
+      en: `All three versions were run in real Excel (Microsoft 365) on Windows with the same sample data; totals matched to the cent. The macro’s own test passed 188/188, and ${testSayisi('butce-sapmasi')} Python tests run on every push.`,
     },
     proof: { url: GH + 'butce-sapmasi-rapor-otomasyonu/blob/main/docs/SURUM_NOTLARI.md', label: { tr: 'Windows Excel deneme kayıtları', en: 'Windows Excel test records' } },
     open: { tr: 'Gerçek kurum verisiyle pilot henüz yapılmadı.', en: 'No pilot with real company data yet.' },
@@ -59,7 +60,7 @@ export const KANITLAR: Kanit[] = [
     },
     example: { url: 'https://pusula.ysfdurak.com/', label: { tr: 'Canlı demo (örnek depo ekibi)', en: 'Live demo (sample warehouse team)' } },
     metric: {
-      value: { tr: '128 test', en: '128 tests' },
+      value: { tr: `${testSayisi('pusula')} test`, en: `${testSayisi('pusula')} tests` },
       label: { tr: 'her gönderimde; Claude (MCP) ile uçtan uca senaryo dahil', en: 'on every push, including an end-to-end scenario through Claude (MCP)' },
     },
     verified: {
@@ -84,8 +85,8 @@ export const KANITLAR: Kanit[] = [
       label: { tr: 'gerçek Power BI Desktop’ta otomatik uçtan uca testte geçti', en: 'passed in an automated end-to-end test in real Power BI Desktop' },
     },
     verified: {
-      tr: 'Okunan measure listesi Desktop’ınkiyle aynı; adaylar silindikten sonra rakamlar değişmiyor; temizlenmiş kopyalar Desktop’ta açılıyor. Her gönderimde 22 test çalışır.',
-      en: 'The measure list it reads matches Desktop’s; figures stay the same after the candidates are removed; cleaned copies open in Desktop. 22 tests run on every push.',
+      tr: `Okunan measure listesi Desktop’ınkiyle aynı; adaylar silindikten sonra rakamlar değişmiyor; temizlenmiş kopyalar Desktop’ta açılıyor. Her gönderimde ${testSayisi('measure-sieve')} test çalışır.`,
+      en: `The measure list it reads matches Desktop’s; figures stay the same after the candidates are removed; cleaned copies open in Desktop. ${testSayisi('measure-sieve')} tests run on every push.`,
     },
     proof: { url: GH + 'measure-sieve/blob/main/RELEASE_NOTES.md', label: { tr: 'Windows test kayıtları', en: 'Windows test records' } },
     open: { tr: 'Gerçek bir kurum raporuyla pilot henüz yapılmadı.', en: 'No pilot with a real company report yet.' },

@@ -4,7 +4,8 @@
 import Base from '../layouts/Base.astro';
 import { PROJECTS, projectPath, tryHref, type Lang } from '../data/projects';
 import { DURUMLAR, DURUM_ETIKET, SON_DEGISIKLIK, YAYINDAKILER, kumeOf, rotaGruplari, tarihYaz, type Durum } from '../data/rota';
-import { KUMELER, kumeAd, kumeBul } from '../data/kumeler';
+import { KUMELER, YAN_KUME, kumeAd, kumeBul } from '../data/kumeler';
+import { sade } from '../data/sade';
 import { NAV, useT } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -19,11 +20,13 @@ const desc = tr
   : 'Where my projects stand: live, in pilot, in development, on hold and ideas up next.';
 const GRUP: Record<Durum, { tr: [string, string]; en: [string, string] }> = {
   canli: { tr: ['Canlı ve kullanıma açık', 'Tarayıcıda ya da masaüstünde hemen denenebilen, doğrulama testleri tamamlanmış uygulamalar.'], en: ['Live and open to use', 'Apps you can try right now in the browser or on the desktop, with their verification tests done.'] },
-  pilot: { tr: ['Pilot / saha testi', 'Demosu yayında; gerçek kullanıma geçmeden önce deneniyor ve geri bildirimle iyileştiriliyor.'], en: ['Pilot / field test', 'The demo is live; being tried and improved with feedback before real use.'] },
+  pilot: { tr: ['Pilot / saha testi', 'Çalışan sürümü var; gerçek kullanıma geçmeden önce deneniyor ve geri bildirimle iyileştiriliyor. Herkese açık demosu olanlarda “Dene” bağlantısı bulunur.'], en: ['Pilot / field test', 'A working version exists and is being tried and improved with feedback before real use. Those with a public demo have a “Try it” link.'] },
   gelistiriliyor: { tr: ['Geliştiriliyor', 'Kapsamı belli, kodu yazılıyor; henüz herkese açık bir demosu yok.'], en: ['In development', 'Scope is set and code is being written; no public demo yet.'] },
   beklemede: { tr: ['Beklemede / modül adayı', 'Bilerek bekletilenler: bir ön koşul bekliyor ya da başka bir projeye modül olarak eklenebilir.'], en: ['On hold / module candidate', 'Paused on purpose: waiting on a prerequisite or may join another project as a module.'] },
   fikir: { tr: ['Fikir ve kapsam hazır', 'Sıradaki fikirler: problem ve kapsam yazıldı, geliştirme henüz başlamadı.'], en: ['Idea, scope ready', 'Ideas up next: problem and scope are written, development has not started.'] },
 };
+// Süzgeçte kayıtların bulunduğu her küme düğme olur; yoksa o kayıtlara süzgeçle ulaşılamaz (Kıvılcım, yan projeler).
+const suzKumeleri = [...KUMELER, YAN_KUME].filter((x) => YAYINDAKILER.some((k) => kumeOf(k) === x.id));
 const sayi = (d: Durum) => YAYINDAKILER.filter((k) => k.durum === d).length;
 // Telefonda sayfa çok uzamasın: bu aşamalar kapalı başlar (başlıktaki düğmeyle ya da süzme/arama ile açılır).
 const KAPALI: Durum[] = ['beklemede', 'fikir'];
@@ -50,7 +53,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
     <div class="rota-suz" hidden>
       <div class="sekmeler-satir" role="group" aria-label={tr ? 'Çözüm kümesi' : 'Solution area'}>
         <button type="button" class="cip" data-kume-sec="" aria-pressed="true">{tr ? 'Tüm kümeler' : 'All areas'}</button>
-        {KUMELER.map((k) => <button type="button" class="cip" data-kume-sec={k.id} aria-pressed="false"><span class="no">{k.no}</span>{kumeAd(k.id, lang)}</button>)}
+        {suzKumeleri.map((k) => <button type="button" class="cip" data-kume-sec={k.id} aria-pressed="false"><span class="no">{k.no}</span>{kumeAd(k.id, lang)}</button>)}
       </div>
       <label class="arama-kutu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -73,7 +76,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
             const dene = p?.url ? tryHref(p, lang) : k.canli_url;
             const kume = kumeBul(kumeOf(k));
             return (
-              <article class="card rota-kart" id={k.id} data-renk={kume.renk} data-kume={kume.id} data-ara={`${k.ad[lang]} ${k.aciklama[lang]} ${k.durum_notu[lang] ?? ''}`.toLocaleLowerCase(tr ? 'tr-TR' : 'en-US')}>
+              <article class="card rota-kart" id={k.id} data-renk={kume.renk} data-kume={kume.id} data-ara={sade(`${k.ad[lang]} ${k.aciklama[lang]} ${k.durum_notu[lang] ?? ''}`)}>
                 <div class="rota-ust">
                   <span class="kume-hap">{kumeAd(kume.id, lang)}</span>
                   <time datetime={k.son_guncelleme} title={tr ? 'Son hareket' : 'Last activity'}>{tarihYaz(k.son_guncelleme, lang)}</time>
@@ -97,6 +100,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
 </Base>
 
 <script>
+  import { eslesir } from '../data/sade';
   // Süzme: durum kutusu (tek seçim, tekrar tıklayınca kalkar) + küme çipi + metin araması.
   const suz = document.querySelector<HTMLElement>('.rota-suz');
   const kartlar = [...document.querySelectorAll<HTMLElement>('.rota-kart')];
@@ -121,7 +125,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
       let gorunen = 0;
       const grupUygun = !durum || g.dataset.grup === durum;
       for (const k of g.querySelectorAll<HTMLElement>('.rota-kart')) {
-        const ok = grupUygun && (!kume || k.dataset.kume === kume) && (!q || (k.dataset.ara ?? '').includes(q));
+        const ok = grupUygun && (!kume || k.dataset.kume === kume) && (!q || eslesir(k.dataset.ara ?? '', q));
         k.hidden = !ok;
         if (ok) gorunen++;
       }
@@ -136,7 +140,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
     suz.hidden = false;
     document.querySelectorAll<HTMLButtonElement>('[data-durum-sec]').forEach((b) => b.addEventListener('click', () => { durum = durum === b.dataset.durumSec ? '' : b.dataset.durumSec!; uygula(); }));
     document.querySelectorAll<HTMLButtonElement>('[data-kume-sec]').forEach((b) => b.addEventListener('click', () => { kume = b.dataset.kumeSec ?? ''; uygula(); }));
-    suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim().toLocaleLowerCase(tr ? 'tr-TR' : 'en-US'); uygula(); });
+    suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim(); uygula(); });
     // Aramadan gelen #kayit bağlantısı: kartı vurgula
     const hedef = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
     if (hedef?.classList.contains('rota-kart')) {
@@ -152,7 +156,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
   .rota-meta { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.8rem; }
   .durum-kutular { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 2rem 0 1.4rem; }
   @media (max-width: 900px) { .durum-kutular { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 560px) { .durum-kutular { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .durum-kutular { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .durum-kutu { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; text-align: left; font: inherit; color: var(--ink); cursor: pointer; border: 1px solid var(--line); }
   .durum-kutu strong { font-size: 2rem; font-weight: 800; line-height: 1.1; margin-top: 0.3rem; }
   .durum-kutu .etiket { font-size: 0.85rem; color: var(--ink-soft); }

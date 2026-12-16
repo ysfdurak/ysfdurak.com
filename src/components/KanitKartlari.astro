@@ -2,7 +2,7 @@
 // "Üç projede açık kanıt": görsel → beceri hapı → ad → problem (tek cümle) → büyük sonuç → nasıl doğrulandı → bağlantılar.
 // Kart renkleri sırayla mavi, mavi-mor tonlarında değil, her kartın kendi kümesinin rengidir (projects.ts → kategori).
 import { KANITLAR } from '../data/kanit';
-import { PROJECTS, type Lang } from '../data/projects';
+import { PROJECTS, tryHref, type Lang } from '../data/projects';
 import { kumeBul } from '../data/kumeler';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,6 +11,8 @@ const T = tr
   ? { k: 'Doğrulanabilir mühendislik', h: 'Üç projede açık kanıt', lead: 'Her biri çalışıyor ve nasıl doğrulandığı (test kodları ve sürüm notları) herkese açık.', demo: 'Demoyu aç', proof: 'Nasıl doğrulandı', note: 'Kanıtlar otomatik testler ve örnek veriyle yapılan denemelerdir; bağımsız kullanıcı testi henüz yapılmadı.' }
   : { k: 'Verifiable engineering', h: 'Open evidence from three projects', lead: 'Each one works, and how it was verified (tests and release notes) is public.', demo: 'Open demo', proof: 'How it was verified', note: 'The evidence is automated tests and runs on sample data; no independent user testing yet.' };
 const base = tr ? '/tr/projeler/' : '/en/projects/';
+// Demo adresi proje kartıyla aynı yerden gelir (dil parametresi ve girişsiz deneme adresi dahil).
+const demo = (k: (typeof KANITLAR)[number]) => { const p = PROJECTS.find((x) => x.slug === k.slug); return p?.url ? tryHref(p, lang) : k.example.url; };
 const renk = (slug?: string) => {
   const p = PROJECTS.find((x) => x.slug === slug);
   return p ? kumeBul(p.category).renk : 'teal';
@@ -38,7 +40,7 @@ const renk = (slug?: string) => {
         <p class="kanit-verified">{k.verified[lang]}</p>
         <div class="kanit-alt">
           <a class="card-link" href={k.proof.url} rel="noopener">{T.proof} ↗</a>
-          <a class="card-link try" href={k.example.url} rel="noopener">{T.demo} ↗</a>
+          <a class="card-link try" href={demo(k)} rel="noopener">{T.demo} ↗</a>
         </div>
       </article>
     ))}

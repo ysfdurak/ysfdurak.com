@@ -46,6 +46,7 @@ const platformlar = [
         {platformlar.map(([k, ad]) => <button type="button" class="cip" data-plat={k} aria-pressed="false">{ad}</button>)}
       </div>
       <p class="filtre-sonuc" aria-live="polite"></p>
+      <button type="button" class="btn kucuk" data-filtre-temizle hidden>{tr ? 'Filtreleri temizle' : 'Clear filters'}</button>
     </div>
     <p class="demo-not">{t('evidence.note')}</p>
 
@@ -69,6 +70,8 @@ const platformlar = [
     const bolumler = [...document.querySelectorAll<HTMLElement>('[data-kat-bolum]')];
     const katBtn = [...kutu.querySelectorAll<HTMLButtonElement>('[data-kat]')];
     const platBtn = [...kutu.querySelectorAll<HTMLButtonElement>('[data-plat]')];
+    const temizle = kutu.querySelector<HTMLButtonElement>('[data-filtre-temizle]')!;
+    temizle.addEventListener('click', () => { kat = ''; plat = ''; history.replaceState(null, '', location.pathname); uygula(); });
     let kat = '';
     let plat = '';
 
@@ -87,8 +90,9 @@ const platformlar = [
       katBtn.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.kat ?? '') === kat)));
       platBtn.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.plat ?? '') === plat)));
       sonuc.textContent = kat || plat
-        ? (tr ? `${n} proje gösteriliyor` : `Showing ${n} ${n === 1 ? 'project' : 'projects'}`)
+        ? n === 0 ? (tr ? 'Bu iki filtreye birden uyan proje yok.' : 'No project matches both filters.') : (tr ? `${n} proje gösteriliyor` : `Showing ${n} ${n === 1 ? 'project' : 'projects'}`)
         : '';
+      temizle.hidden = n > 0;
     };
 
     katBtn.forEach((x) => x.addEventListener('click', () => {

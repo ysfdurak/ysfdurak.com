@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "FMEA nedir? Hata türü ve etkileri analizi, RPN hesabı ve depo örneği"
 description: "FMEA adım adım: hata türü, etki, neden, mevcut kontrol; şiddet × olasılık × saptanabilirlik ile RPN, eylem önceliği, depo sipariş toplama örneği ve sık yapılan hatalar."
-updated: "2026-12-05"
+updated: "2026-12-16"
 tool:
   name: "Kalkan – Yaşayan risk değerlendirmesi"
   cta: "Riskleri kanıta bağlayın: ramak kala, saha turu ve periyodik kontrollerle risk kaydı ve düzeltici faaliyetler tek yerde."
@@ -46,7 +46,7 @@ Klasik yöntemde risk öncelik sayısı üç puanın çarpımıdır:
 
 Her puan 1–10 arasında olduğu için RPN 1 ile 1.000 arasındadır.
 
-**Kendin dene:** Aşağıdaki hesaplayıcıda bir hata türünü puanla; RPN ve öncelik anında hesaplanır. "Örneği yükle" bu rehberdeki sipariş toplama tablosunu getirir. Tabloyu Excel'e indirip ekibinle doldurmaya devam edebilirsin.
+**Kendin dene:** Aşağıdaki hesaplayıcıda bir hata türünü puanla; RPN ve öncelik anında hesaplanır. "Örneği yükle" bu rehberdeki sipariş toplama tablosunu getirir. Her satırın altına önlem, sorumlu, termin ve önlem sonrası puanları yazabilirsin; hepsi Excel dosyasına ve çıktıya geçer.
 
 <div class="ka" data-arac="rpn"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki örnek tablo yol gösterir.</p></div>
 <script src="/js/kalite-araclari.js" defer></script>
@@ -58,20 +58,20 @@ Her puan 1–10 arasında olduğu için RPN 1 ile 1.000 arasındadır.
 | Hata türü | Etki (Ş) | Neden (O) | Mevcut kontrol (S) | RPN |
 | --- | --- | --- | --- | --- |
 | Yanlış ürün (ürünü alma) | Müşteriye yanlış ürün, iade (7) | Benzer ambalajlar yan yana (6) | Paketlemede gözle kontrol (6) | **252** |
-| Eksik adet (ürünü alma) | Eksik teslimat, şikâyet (6) | Koli içi adet etikette yok (5) | Paketlemede tartım yok (7) | **210** |
-| Hasarlı ürün (araca koyma) | İade, ürün kaybı (5) | Ağır ürün hafifin üstünde (4) | Paketlemede gözle kontrol (4) | **80** |
-| Yanlış masaya bırakma | Gecikme (3) | Masa numarası görünmüyor (3) | Paketlemeci fark ediyor (2) | **18** |
+| Eksik adet (ürünü alma) | Eksik teslimat, şikâyet (6) | Koli içi adet etikette yok (5) | Paketlemede rastgele sayım (7) | **210** |
+| Hasarlı ürün (araca koyma) | İade, ürün kaybı (5) | Ağır ürün hafifin üstünde (4) | Paketlemede gözle kontrol (6) | **120** |
+| Yanlış masaya bırakma | Gecikme (3) | Masa numarası görünmüyor (3) | Paketlemeci her kolide masa numarasına bakıyor (5) | **45** |
 
 </div>
 
-İlk iki satır önceliklidir. Önlemler ve yeni puanlar:
+Aynı kontrol her satırda aynı puanı alır: “paketlemede gözle kontrol” yoğunlukta atlanabildiği için iki satırda da 6. İlk iki satır (RPN 200’ün üstünde) önceliklidir. Önlemler ve yeni puanlar:
 
 <div class="table-wrap" role="region" aria-label="Önlemler ve yeni puanlar" tabindex="0">
 
 | Hata türü | Önlem | Sorumlu | Yeni Ş · O · S | Yeni RPN |
 | --- | --- | --- | --- | --- |
-| Yanlış ürün | El terminalinde barkod okutma zorunlu; benzer ürünler ayrı göze | Süreç sorumlusu | 7 · 4 · 2 | **56** |
-| Eksik adet | Gözde adet etiketi; paketlemede tartım kontrolü | Vardiya amiri | 6 · 3 · 3 | **54** |
+| Yanlış ürün | El terminalinde barkod okutma zorunlu; benzer ürünler ayrı göze | Süreç sorumlusu | 7 · 4 · 1 | **28** |
+| Eksik adet | Gözde adet etiketi; paketlemede tartım kontrolü | Vardiya amiri | 6 · 3 · 4 | **72** |
 
 </div>
 
@@ -107,6 +107,6 @@ Bu yüzden otomotivde 2019'da yayımlanan AIAG-VDA FMEA el kitabı, RPN eşikler
 
 ## Sık sorulanlar
 
-**FMEA'da kaç RPN üstü önlem gerektirir?** Evrensel bir eşik yoktur. Kurumlar kendi eşiklerini koyar; eşikle birlikte şiddete de bakılmalıdır. Yukarıdaki kural (şiddet 9–10 her zaman ele alınır) iyi bir başlangıçtır.
+**FMEA'da kaç RPN üstü önlem gerektirir?** Evrensel bir eşik yoktur. Kurumlar kendi eşiklerini koyar; eşikle birlikte şiddete de bakılmalıdır. Bu sayfadaki hesaplayıcı örnek olarak 200 ve üstünü yüksek, 100–199’u orta, altını düşük öncelik sayar; bu bir standart değildir, kurumunuzun eşiği varsa onu kullanın. Yukarıdaki kural (şiddet 9–10 her zaman ele alınır) iyi bir başlangıçtır.
 
 **FMEA ile 8D arasındaki fark nedir?** FMEA hatayı **olmadan önce** öngörür; [8D](/tr/rehber/8d-nedir/) ise **olmuş** bir sorunu çözer. 8D'de bulunan kök neden, ilgili FMEA'ya geri yazılmalıdır.

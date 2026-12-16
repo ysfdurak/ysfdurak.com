@@ -31,7 +31,7 @@ Kıyas ve Sentetik Veri Atölyesi'nde beceri (örüntü + betik) ile iyi yazılm
 |---|---|
 | 14 Ara | kiyas, sentetik-veri-atolyesi (tarandı; ciddi hataların düzeltmesi) |
 | 15 Ara | pusula-is-takip, destek-merkezi, ShiftFlow (tarandı; düzeltmeler birleşti; aday ve karar listeleri `sonuclar/2026-12-15/`) |
-| 16 Ara | butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (site) |
+| 16 Ara | butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (site) (tarandı; listeler `sonuclar/2026-12-16/`) |
 | 17 Ara | emanet, warehouse-decision-lab, nabiz (+nabiz-analiz API'si) |
 | 18 Ara | ariza-defteri, zimmet, kalkan |
 | 19 Ara | diyalog-atolyesi, termin-olasiligi, aday_atolyesi, sorgu-haritasi |
@@ -48,3 +48,7 @@ Bir gün yetişmeyen proje ertesi günün başına geçer. İlerleme, ysfdurak.c
 - Canlı sitede değil, yerelde: Pusula demosu `localhost` ile açılır (127.0.0.1'de demo düğmesi 403 verir); demoda günlük IP sınırı (`DEMO_GUEST_PER_IP`) doğrulayıcı için yükseltilir. Destek demosu `DESTEK_CONFIG` ile `demo.acik: true` içeren bir ayar dosyasıyla açılır (ortam değişkeni kipi HTTPS vekil ister).
 - Paralel alt ajanların her birine istemde kendi çalışma klasörünü ver (`<scratchpad>/<proje>/`); ortak scratchpad'de aynı adlı betik başka projeye yazdı (hata defteri: "Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı").
 - PR'lar birleştirilmez; birleştirme kullanıcıdadır.
+- Bütçe demosu Pyodide'i CDN'den ister; buradan açılmaz. `npm i pyodide@<demo/worker.js'teki sürüm>` ile indir, demonun yanına koy, adrese `?pyodide=<yerel adres>/` ekle.
+- `wrangler dev` dış adrese takılıp asılı kalabilir; site için `dist/` klasörünü basit bir sunucuyla aç (`/` yönlendirmesi ve 404 sayfası ayrıca gerekir).
+- İncelemeciler ve doğrulayıcılar dondurulmuş bir kopyada çalışır; düzeltme ajanı depoda, kendi kapısında (port) çalışır. Alt ajanlar `pkill -f` ile ad üzerinden süreç öldürmez, yalnız kendi başlattığını durdurur.
+- Düzeltmeler bitince ciddiyet 3'leri, düzeltmeyi yapmamış taze bir ajana yeni sürümde yeniden denetlet. 16 Ara'da bu adım Sırdaş'ta 9, Measure Sieve'de 1 yeni ciddi sorun buldu; ikinci tekrarı, düzeltmenin kendisinin getirdiği bir gerilemeyi yakaladı (null içeren JSON).

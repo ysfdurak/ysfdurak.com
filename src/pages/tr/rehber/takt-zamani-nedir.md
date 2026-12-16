@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Takt zamanı nedir, nasıl hesaplanır? Hesaplayıcı ve örnek"
 description: "Takt zamanı = kullanılabilir süre ÷ talep. Sayfa içi hesaplayıcıyla takt ve gereken kişi sayısı, çevrim süresiyle farkı, sık hatalar ve depo örneği."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -68,7 +68,7 @@ Bir koli için tüm adımların toplam standart süresi 50 saniye olsun (koli ku
 
 > Gereken kişi = Toplam iş içeriği ÷ Takt = 50 ÷ 14 ≈ **3,6 → 4 kişi**
 
-3,6 sonucu, dört kişiden birinin tam dolu çalışmayacağını gösterir. İşi yeniden dağıtarak üç kişiyle yapılabilir mi, yoksa dördüncü kişiye başka bir iş mi verilmeli, karar buradan çıkar. İşin istasyonlara takta göre dağıtılmasına **hat dengeleme** denir. Sık kullanılan bir görsel araç, her kişinin iş yükünü takt çizgisiyle karşılaştıran **Yamazumi** grafiğidir.
+3,6 sonucu, dört kişiden birinin tam dolu çalışmayacağını gösterir. Üç kişi bu işi yalnız yeniden dağıtarak yetiştiremez: üç kişinin toplam süresi 3 × 14 = 42 saniyedir, iş içeriği 50 saniye. İş içeriği iyileştirmeyle 42 saniyeye inerse üç kişi yeter; inmezse dördüncü kişiye boşta kalan süresi için başka bir iş verilir. İşin istasyonlara takta göre dağıtılmasına **hat dengeleme** denir. Sık kullanılan bir görsel araç, her kişinin iş yükünü takt çizgisiyle karşılaştıran **Yamazumi** grafiğidir.
 
 ## Sık yapılan hatalar
 

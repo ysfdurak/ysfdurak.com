@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Zaman etüdü nasıl yapılır? Standart süre hesaplayıcı ve örnek"
 description: "Zaman etüdü adım adım: gözlemleri yapıştır, ortalama, gözlem yeterliliği (t dağılımı), normal ve standart süre hesaplansın. Tempo, tolerans ve depo örneği."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -110,7 +110,7 @@ Bu yalnızca bantlama adımıdır. İstasyonun toplam standart süresi, adımlar
 
 <figure class="rehber-gorsel">
   <a href="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" title="Büyük boyutta aç"><img src="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" width="1400" height="375" alt="Video İş Etüdü adım tablosu: her adım için gözlem sayısı, ortalama, tempo, normal süre, standart süre ve istatistiksel yeterlilik" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün adım tablosu (demo etüdü, sentetik veri): ortalama × tempo = normal süre, normal × (1 + tolerans) = standart süre. Yeterlilik sütunu, gözlem sayısının yetip yetmediğini söyler.</figcaption>
+  <figcaption>Video İş Etüdü'nün adım tablosu (demo etüdü, sentetik veri): ortalama × tempo = normal süre, normal ÷ (1 − tolerans) = standart süre. Yeterlilik sütunu, gözlem sayısının yetip yetmediğini söyler.</figcaption>
 </figure>
 
 ## Sık yapılan hatalar

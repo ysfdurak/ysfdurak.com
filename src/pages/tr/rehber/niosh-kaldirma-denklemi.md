@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "NIOSH kaldırma denklemi: hesaplayıcı, tablolar ve Excel formu"
 description: "NIOSH kaldırma denklemi hesaplayıcı: önerilen ağırlık sınırı (RWL), kaldırma indeksi (LI), altı çarpan, sıklık tablosu, ücretsiz Excel ve PDF form, depo örneği."
-updated: "2026-12-15"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/niosh-lifting-equation/"
 tool:
@@ -55,11 +55,19 @@ Her çarpan 0 ile 1 arasındadır. Koşul ideal olduğunda 1'dir; koşul kötül
 
 </div>
 
-Sınırlar: H 63 cm'yi, V 175 cm'yi veya A 135°'yi aşarsa ilgili çarpan sıfır olur. Bu, işin denklemin kabul ettiği sınırların dışında olduğu anlamına gelir.
+Sınırlar: H 63 cm'yi, V 175 cm'yi, D 175 cm'yi veya A 135°'yi aşarsa ilgili çarpan sıfır olur. Bu, işin denklemin kabul ettiği sınırların dışında olduğu anlamına gelir.
 
 ### Sıklık çarpanı (FM) tablosu
 
 FM, dakikadaki kaldırma sayısı, toplam iş süresi ve ellerin yüksekliğiyle (V, cm) tablodan okunur. Dakikada 15’ten fazla kaldırmada FM sıfırdır.
+
+Süre sınıfı yalnız kaldırma süresine değil, ardından gelen **toparlanmaya** da bağlıdır. Toparlanma, kaldırmadan sonra yapılan hafif iş ya da dinlenmedir:
+
+- **1 saate kadar:** kaldırma süresinin en az 1,2 katı toparlanma gerekir (45 dakika kaldırmadan sonra 54 dakika).
+- **1–2 saat:** en az 0,3 katı (2 saatten sonra 36 dakika).
+- **2–8 saat:** vardiyadaki olağan molalar dışında ek koşul yoktur.
+
+Toparlanma daha kısaysa kaldırma dönemleri toplanır ve uzun sınıf seçilir. Bütün gün kısa aralarla kaldıran biri için 1 saatlik sınıf kullanılmaz: dakikada 4 kaldırmada FM 0,84 yerine 0,45'tir.
 
 <div class="table-wrap" role="region" aria-label="NIOSH sıklık çarpanı" tabindex="0">
 
@@ -118,16 +126,18 @@ Bu koşullarda önerilen sınır 6,5 kg, kaldırılan yük bunun yaklaşık iki 
 | 2 < LI ≤ 3 | Risk artmış; iyileştirme gerekli |
 | LI > 3 | Yüksek risk; iş yeniden tasarlanmalı |
 
+NIOSH yalnız LI 1'in üstünde riskin arttığını söyler. Yukarıdaki bantlar öncelik vermek için yaygın kullanılan pratik bir okumadır.
+
 ## Hangi çarpanı düzeltmeli?
 
-En küçük çarpan, riski en çok artıran koşuldur. Örnekte en düşük değerler **HM (0,63)**, **FM (0,72)** ve **VM (0,82)**. Paletin yükseltici üzerine konması üçünü birden etkiler:
+En küçük çarpan, riski en çok artıran koşuldur. Örnekte en düşük değerler **HM (0,63)**, **FM (0,72)** ve **VM (0,82)**. Paletin yükseltici üzerine konması dört çarpanı birden iyileştirir. FM değişmez (0,72), çünkü sıklık ve süre aynı kalır:
 
-- Koli bel hizasına (70 cm) gelir → VM 0,99
+- Koli bel hizasına yakın bir yüksekliğe (72 cm) gelir → VM 0,99
 - Çalışan yüke yaklaşır (H = 30 cm) → HM 0,83
-- Başlangıç ve varış yükseklikleri yaklaşır (D < 25 cm) → DM 1,00
+- Başlangıç ve varış yükseklikleri yaklaşır (D ≤ 25 cm) → DM 1,00
 - Dönme ortadan kalkar → AM 1,00
 
-> Yeni RWL ≈ **12,9 kg**, LI = 12 ÷ 12,9 ≈ **0,93**
+> Yeni RWL ≈ **13,0 kg**, LI = 12 ÷ 13,0 ≈ **0,92**
 
 Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasaya geçilirse LI 0,88'e düşer.
 

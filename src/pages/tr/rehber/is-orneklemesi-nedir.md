@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "İş örneklemesi nedir? Gözlem sayısı ve güven aralığı (örnekli)"
 description: "İş örneklemesi (work sampling) adım adım: rastgele anlarda gözlem, kategori payları, güven aralığı ve gereken gözlem sayısı. Forklift operatörü örneğiyle hesap."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -85,7 +85,7 @@ En kalabalık kategori olan yükleme ve boşaltma için (p = 0,43, e = 0,05):
 
 ## 5. Sonucu kullanın
 
-Örnekte **zamanın %46'sı** (boş sürüş %27 + bekleme %19) katma değer üretmiyor. Sıradaki sorular:
+Örnekte **zamanın %46'sı** boş sürüş (%27) ve beklemeyle (%19) geçiyor. Mola, şarj gibi “Diğer” işler (%11) de eklenince katma değerli iş dışındaki pay %57 oluyor. Sıradaki sorular:
 
 - Bekleme en çok hangi saatlerde? Rampa planı ya da sipariş akışı mı neden oluyor?
 - Boş sürüş, depo yerleşimi veya görev atama yöntemiyle mi ilgili?

@@ -80,14 +80,23 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
     const email = [...atob(form.dataset.eposta!)].reverse().join('');
     const tr = form.dataset.lang !== 'en';
     const al = (n: string) => (form.querySelector(`[name="${n}"]`) as HTMLInputElement).value.trim();
+    const not = form.querySelector<HTMLElement>('.kopyalandi')!;
+    const mesaj = form.querySelector<HTMLTextAreaElement>('[name="mesaj"]')!;
+    mesaj.addEventListener('input', () => mesaj.removeAttribute('aria-invalid'));
     form.querySelector('[data-eposta-ac]')!.addEventListener('click', () => {
+      if (!al('mesaj')) {
+        mesaj.setAttribute('aria-invalid', 'true');
+        not.textContent = tr ? 'Önce kısaca ne istediğinizi yazın.' : 'Please write a short message first.';
+        mesaj.focus();
+        return;
+      }
+      not.textContent = '';
       const proje = al('proje');
       const konu = `${al('konu')}${proje ? ` – ${proje}` : ''}`;
       const ad = al('ad');
       const govde = `${al('mesaj')}${ad ? `\n\n${ad}` : ''}`;
       location.href = `mailto:${email}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(govde)}`;
     });
-    const not = form.querySelector<HTMLElement>('.kopyalandi')!;
     form.querySelector('[data-kopyala]')!.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(email); not.textContent = tr ? `${email} kopyalandı.` : `${email} copied.`; }
       catch { not.textContent = email; }
@@ -97,9 +106,10 @@ const projeler = PROJECTS.map((p) => projectName(p, lang)).sort((a, b) => a.loca
 
 <style>
   .iletisim-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 2rem; }
-  @media (max-width: 900px) { .iletisim-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .iletisim-grid { grid-template-columns: minmax(0, 1fr); } }
   .iletisim-form { padding: 1.8rem 2rem; display: grid; gap: 1rem; min-width: 0; }
-  .iletisim-form label { min-width: 0; }
+  .iletisim-form, .iletisim-yan { grid-template-columns: minmax(0, 1fr); }
+  .iletisim-form label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .iletisim-form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
   @media (max-width: 560px) { .iletisim-form { padding: 1.3rem 1.2rem; } }
   .iletisim-form h2, .iletisim-yan h2 { font-size: 1.2rem; margin: 0; }

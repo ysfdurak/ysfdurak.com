@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Makine duruş analizi nasıl yapılır? OEE ve 6 büyük kayıp (depo örneği)"
 description: "Ekipman duruşlarını kaydetme, 6 büyük kayıp, OEE hesabı (kullanılabilirlik × performans × kalite), kayıp şelalesi, Pareto, MTBF ve MTTR; reach truck örneğiyle adım adım."
-updated: "2026-12-03"
+updated: "2026-12-16"
 image: "/img/rehber/makine-durus/og.jpg"
 tool:
   name: "Nabız – TPM ve OEE"
@@ -80,27 +80,40 @@ Bir reach truck'ın 8 saatlik vardiya verisi:
 | Vardiya süresi | 480 dk |
 | Planlı bakım (vardiya başı kontrol dahil) | 30 dk |
 | **Planlı süre** | **450 dk** |
-| Duruşlar: arıza 40 + akü değişimi 20 + kayıtlı küçük duruş 10 | 70 dk |
-| **Çalışma süresi** | **380 dk** |
+| Duruşlar: arıza 40 + akü değişimi 20 | 60 dk |
+| **Çalışma süresi** | **390 dk** |
+| Kayıtlı küçük duruş (çalışma süresinin içinde; performansı düşürür) | 10 dk |
 | İdeal hız (standart rotada palet yerleştirme) | 30 palet/saat → 2 dk/palet |
 | Yapılan iş | 160 palet hareketi |
 | Hatalı iş (yanlış adres, hasarlı palet) | 4 |
 
 Hesap:
 
-1. **Kullanılabilirlik** = 380 ÷ 450 = **%84,4**
-2. **Performans** = 160 × 2 ÷ 380 = 320 ÷ 380 = **%84,2**
+1. **Kullanılabilirlik** = 390 ÷ 450 = **%86,7**
+2. **Performans** = 160 × 2 ÷ 390 = 320 ÷ 390 = **%82,1**
 3. **Kalite** = 156 ÷ 160 = **%97,5**
-4. **OEE** = 0,844 × 0,842 × 0,975 = **%69,3**
+4. **OEE** = 0,867 × 0,821 × 0,975 = **%69,3**
 
 Sağlama: 156 iyi iş × 2 dk = 312 dk değerli süre. 312 ÷ 450 = %69,3. Sonuç tutuyor.
 
+Küçük duruş 6 büyük kayıp tablosunda performans kaybıdır, bu yüzden kaydedilmiş olsa da çalışma süresinden düşülmez. Kurumunuz onu duruş sayıyorsa kullanılabilirlik düşer, performans yükselir, OEE aynı kalır; önemli olan her ay aynı kuralı uygulamaktır.
+
+**Kayıp şelalesi.** Aynı vardiya, planlı süreden değerli süreye:
+
+| Basamak | Kayıp | Kalan |
+| --- | --- | --- |
+| Planlı süre | | 450 dk |
+| Duruş (arıza, akü değişimi) | −60 dk | 390 dk |
+| Küçük duruş | −10 dk | 380 dk |
+| Hız kaybı | −60 dk | 320 dk |
+| Hatalı iş (4 palet × 2 dk) | −8 dk | **312 dk değerli süre** |
+
+Şelale, tek bir OEE sayısından daha çok şey söyler. Bu örnekte hız kaybı (60 dk) duruş kadar büyük. Yani ekipman çalışıyor ama ideal hızın altında. Nedeni yavaş mod, uzun yol, adres arama ya da kaydedilmemiş küçük duruşlar olabilir. Bunu bulmak için [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) ya da [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) yapılabilir.
+
 <figure class="rehber-gorsel dar">
   <a href="/img/rehber/makine-durus/nabiz-oee.webp" title="Büyük boyutta aç"><img src="/img/rehber/makine-durus/nabiz-oee.webp" width="780" height="1070" alt="Nabız kayıp ve OEE ekranı: depo OEE yüzde 77,7; kullanılabilirlik 99,7, performans 78,2, kalite 99,6" loading="lazy" decoding="async" /></a>
-  <figcaption>Nabız'ın OEE ekranı (deneme alanı, sentetik veri): OEE üç oranın çarpımıdır ve ekran en büyük kaybı düz cümleyle söyler. Bu örnekte kayıp duruşta değil, hızda.</figcaption>
+  <figcaption>Nabız'ın OEE ekranı (deneme alanı, sentetik veri): OEE üç oranın çarpımıdır ve ekran en büyük kaybı düz cümleyle söyler. Bu ekranda başka bir veri var (OEE %77,7); orada da en büyük kayıp duruşta değil, hızda.</figcaption>
 </figure>
-
-Şelale, tek bir OEE sayısından daha çok şey söyler. Bu örnekte hız kaybı (60 dk) neredeyse duruş kadar büyük. Yani ekipman çalışıyor ama ideal hızın altında. Nedeni yavaş mod, uzun yol, adres arama ya da kaydedilmemiş küçük duruşlar olabilir. Bunu bulmak için [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) ya da [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) yapılabilir.
 
 ### Depoda "ideal hız" nasıl belirlenir?
 
@@ -127,9 +140,12 @@ OEE neyin kaybedildiğini söyler. Pareto ise **nedenini** sıralar. 30 günlük
 
 Bu örnekte iyileştirme sırası açıktır:
 
-1. **Akü / şarj (310 dk):** Şarj planı vardiyaya göre mi yapılıyor? Vardiya ortasında akü bitiyorsa şarj odası düzeni ve akü sayısı gözden geçirilir.
-2. **Hidrolik kaçak (240 dk):** Tekrarlayan bir arızadır. Vardiya başı kontrol listesine "hortum ve bağlantıda yağ izi" maddesi eklenir, kaçak arıza olmadan yakalanır.
-3. **Lastik hasarı (150 dk):** Zemin kusurları ve rampa geçişleri incelenir.
+1. **Reach truck'ta hidrolik kaçak (13,2 saat, 4 kez, duruşun %42'si):** Tekrarlayan bir arızadır. Vardiya başı kontrol listesine "hortum ve bağlantıda yağ izi" maddesi eklenir, kaçak arıza olmadan yakalanır.
+2. **Sorter'da tray / klape arızası (3,2 saat, 2 kez):** Süresi uzun, sayısı az. Yedek klape stoğu ve değişim talimatı gözden geçirilir.
+3. **Forkliftte hidrolik kaçak (2,8 saat, tek arıza):** Aynı kontrol maddesi forkliftlere de eklenir.
+4. **Konveyörde bant kayması (2,6 saat, 5 kez):** Süresi kısa ama en sık tekrarlayan tür. Bant gerginliği ayarı bakım planına alınır.
+
+İlk sıra tek başına ikinci sıranın dört katı. Önce o çözülür, sonra Pareto yeniden çizilir.
 
 Her neden için kök neden analizi (5 Neden, balık kılçığı) ve bir A3 sayfası açılabilir. "Diğer" kalemi toplamın %10'unu geçiyorsa neden kodu listesi yetersizdir, yeni kod eklenmelidir.
 

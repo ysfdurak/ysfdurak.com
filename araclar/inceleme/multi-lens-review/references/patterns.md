@@ -20,6 +20,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **A6 · A derived result is not recomputed when an upstream switch changes.** Turning a step off, changing a parameter or a mode keeps the old cached summary, still marked OK, and exports it. *Test:* disable each upstream step or change its setting; every dependent summary must change or show an error, never stay green with old values.
 
+**A7 · Undo works from appearance, not from a record.** A tool that reverses its own change (unmask, restore, revert) decides by how a value looks, so it also changes values it never touched and misses small ones. *Test:* reverse the untouched output and compare it with the whole source, including parts nobody selected; then add a phone number, a quantity, a year, a percentage, a small amount and a total, and reverse again.
+
 ## B. Numbers that do not add up
 
 **B1 · Result cannot be rebuilt from its inputs.** The headline result does not equal what the screen's own inputs give (mean × factors ≠ standard; parts ≠ total). Often caused by hidden overlaps, double counting or a different formula convention. *Test:* recompute every result from the inputs shown; write the arithmetic. If it does not reconcile, look for overlapping records, partial periods, hidden items.
@@ -33,6 +35,12 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 **B5 · Rounding and display drift.** Same value shows 6.65 in an export and 6.6 on screen; payback 2.5 months shown as "3 months". *Test:* compare displayed values with exported raw values.
 
 **B6 · A placeholder value merges different things.** Unmatched lookups filled with one constant ("Not in list", "Unknown", "Other") become one group, so two unknown people read as one person in a ranking. *Test:* make two keys fail the lookup; check that grouped and exported results keep them apart.
+
+**B7 · Unknown shown as zero or "none".** Missing input gives "0", "no overruns", "no problems found", or a partial total presented as the result. *Why it hides:* the screen looks better than the truth. *Test:* blank one cell, then delete one source file; read every "0", "none" and "OK" on screen and in the report. Also compare the warning counter on clean and damaged data: if it goes down when data gets worse, it counts the wrong thing.
+
+**B8 · Rounding at a limit contradicts the verdict.** "LI = 1.00" beside "risk increased". *Test:* for each threshold, enter a value just above and just below it; the number shown must explain the verdict.
+
+**B9 · The "rest" group has a wrong name.** A count computed as a difference ("12 text boxes and images") hides items that could not be read. *Test:* put one broken item in the file and see where it is counted.
 
 ## C. Input that is silently changed
 
@@ -50,6 +58,16 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **C6 · Template sample rows can overwrite real data.** A download template carries sample rows with real-looking IDs and today's date; uploading it unchanged silently replaces real records. *Test:* download every import template and upload it untouched into a workspace with data; nothing real may change.
 
+**C7 · Untouched fields change.** Opening and saving alters data nobody selected (durations +24 h, long integers losing digits, wrong encoding). *Test:* select nothing or one field, export, and diff everything else against the source.
+
+**C8 · A harmless name on a destructive action.** "Load example" wipes a filled form without asking while "Clear" does ask. *Test:* fill the form, then press every button that could replace content, including examples, imports and language or page refresh.
+
+**C9 · Sample data leaks into the user's work.** After loading your own data, settings, ledgers, answers or warnings still come from the sample. *Test:* start on the sample, load your own file, then search every panel and export for sample values.
+
+**C10 · A hint spreads to its neighbour.** A unit, currency or heading hint also changes the next number. *Test:* put an unrelated number (list index, year, quantity) on the same line and on the next one.
+
+**C11 · State from the previous file stays in the next output.** *Test:* open a file with a marker text, process a different file, and search all parts of the output for the marker.
+
 ## D. Language and wording
 
 **D1 · Text in the wrong language.** Untranslated labels, toasts, status lines after switching language, and most often in **exports**: CSV headers, Excel sheet text, PDF footnotes, file names. **[auto]** *Test:* switch to the second language, visit every screen, download every file and search its text.
@@ -63,6 +81,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 **D5 · Claims the screen cannot back.** "Reviewed by the assessor" with no assessor; "11 most used methods" counting one method twice. *Test:* for every claim in copy, check what on screen supports it.
 
 **D6 · Pluralisation and number formats.** "1 actions", "%75" in English, dd/mm/yyyy for a US reader, comma decimals in one place and dots in another.
+
+**D7 · The text describes an older picture.** A screenshot or chart was replaced but the caption and nearby paragraphs still explain the old one. *Test:* read each figure's caption and the paragraphs around it against the figure, number by number.
 
 ## E. Dialogs, focus and keyboard
 
@@ -83,6 +103,14 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 **F3 · Fresh-start states.** Buttons for "selected item" shown when nothing exists; demo or tour text pointing to controls with another name. *Test:* clear storage and walk through as a first-time visitor.
 
 **F4 · Time-based rules run only when someone acts.** Automatic approval, archiving or expiry runs on a scheduler that skips some stores (demo workspaces) or only on the next save, so items sit "deadline passed" for ever and counts jump after an unrelated click. *Test:* find or create an item past its deadline; reload without pressing anything and check its state, then check whether the first unrelated save changes totals.
+
+**F5 · The check shares the blind spot of the work.** "Verified" or "nothing left open" uses the same rule as the step it checks, so it cannot see what that step missed. *Why it hides:* the green message is reassuring. *Test:* open the output outside the app and check it another way; or damage it on purpose and see whether the approval goes away.
+
+**F6 · An "unused / not found" list ignores places the tool does not read.** *Test:* list the places a use can hide, put one use in each, and see whether the item still lands on the list. After the fix, check the opposite: really unused items must still be found.
+
+**F7 · Secrets in a file meant for sharing.** *Test:* plant fake passwords, keys and tokens in every text field of the input; search the screen, every download, the clipboard and any API or MCP output.
+
+**F8 · The fix breaks its neighbour.** A new helper assumes one value type, or a word list silences everything it does not know. *Test:* after a fix, run the touched function with input the fix was not about (null, true, empty, nested) and the same data under 15–20 different headers; an unknown case must be handled or announced, never skipped in silence.
 
 ## G. Layout at phone width
 
