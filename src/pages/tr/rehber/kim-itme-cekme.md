@@ -16,7 +16,7 @@ tool:
 **Kısa cevap:** KIM itme-çekme, araba, transpalet ya da konteyner itip çekmenin bedensel yükünü **kuvvet ölçer kullanmadan** puanlar. Araç ve toplam ağırlık, zemin, çalışma koşulları, aracın durumu, duruş ve iş organizasyonu toplanır; günlük mesafe ya da süreden gelen **zaman ağırlığıyla çarpılır**. Kadın çalışan için sonuç 1,3 ile çarpılır. **50 ve üzeri belirgin artmış, 100 ve üzeri yüksek yüktür.**
 
 <figure class="rehber-gorsel rehber-foto">
-  <img src="/img/rehber/7-israf/el-arabasi.webp" width="1200" height="800" alt="Depoda yük arabası kullanan bir çalışan" loading="lazy" decoding="async" />
+  <img src="/img/rehber/7-israf/el-arabasi.webp" width="1200" height="800" alt="Depo koridorunda el transpaleti çeken bir çalışan" loading="lazy" decoding="async" />
   <figcaption>Aynı yük, araç ve zemine göre çok farklı puan alabilir.</figcaption>
 </figure>
 
@@ -32,10 +32,21 @@ Kadın çalışanda sonuç × 1,3; iki kişi birlikte itiyorsa × 0,7.
 
 <div class="table-wrap" role="region" aria-label="KIM itme-çekme zaman ağırlığı" tabindex="0">
 
-| Mesafe (m, en fazla) | 40 | 200 | 400 | 800 | 1200 | 1800 | 2500 | 4200 | 6300 | 8400 | 11000 | 15000 | 20000 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ya da süre (dk) | 1 | 5 | 10 | 20 | 30 | 45 | 60 | 100 | 150 | 210 | 270 | 360 | 480 |
-| Ağırlık | 1 | 1,5 | 2 | 2,5 | 3 | 3,5 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Mesafe (m, en fazla) | ya da süre (dk) | Ağırlık |
+| --- | --- | --- |
+| 40 | 1 | 1 |
+| 200 | 5 | 1,5 |
+| 400 | 10 | 2 |
+| 800 | 20 | 2,5 |
+| 1200 | 30 | 3 |
+| 1800 | 45 | 3,5 |
+| 2500 | 60 | 4 |
+| 4200 | 100 | 5 |
+| 6300 | 150 | 6 |
+| 8400 | 210 | 7 |
+| 11000 | 270 | 8 |
+| 15000 | 360 | 9 |
+| 20000 | 480 | 10 |
 
 </div>
 

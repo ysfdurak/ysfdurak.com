@@ -38,9 +38,21 @@ Yükü, yüksekliği ya da mesafesi belirgin farklı işleri ayrı ayrı puanlay
 
 <div class="table-wrap" role="region" aria-label="KIM zaman ağırlığı" tabindex="0">
 
-| Günlük sayı (en fazla) | 5 | 20 | 50 | 100 | 150 | 220 | 300 | 500 | 750 | 1000 | 1500 | 2000 | 2500 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ağırlık | 1 | 1,5 | 2 | 2,5 | 3 | 3,5 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Günlük sayı (en fazla) | Ağırlık |
+| --- | --- |
+| 5 | 1 |
+| 20 | 1,5 |
+| 50 | 2 |
+| 100 | 2,5 |
+| 150 | 3 |
+| 220 | 3,5 |
+| 300 | 4 |
+| 500 | 5 |
+| 750 | 6 |
+| 1000 | 7 |
+| 1500 | 8 |
+| 2000 | 9 |
+| 2500 | 10 |
 
 </div>
 

@@ -18,7 +18,7 @@ tool:
 **Short answer:** KIM pushing and pulling (KIM-PP) scores the physical load of moving carts, pallet trucks or containers **without a force gauge**. You add the ratings for the device and weight, route, working conditions, device properties, posture and work organisation, then **multiply by a time rating** based on the distance or time per day. For women the result is multiplied by 1.3. **50 or more is a substantially increased load, 100 or more a high load.**
 
 <figure class="rehber-gorsel rehber-foto">
-  <img src="/img/rehber/7-israf/el-arabasi.webp" width="1200" height="800" alt="A worker using a cart in a warehouse" loading="lazy" decoding="async" />
+  <img src="/img/rehber/7-israf/el-arabasi.webp" width="1200" height="800" alt="A worker pulling a hand pallet truck along a warehouse aisle" loading="lazy" decoding="async" />
   <figcaption>The same load can score very differently depending on the device and the floor.</figcaption>
 </figure>
 
@@ -34,10 +34,21 @@ Multiply by 1.3 for women, and by 0.7 if two people push together.
 
 <div class="table-wrap" role="region" aria-label="KIM-PP time rating" tabindex="0">
 
-| Distance (m, up to) | 40 | 200 | 400 | 800 | 1200 | 1800 | 2500 | 4200 | 6300 | 8400 | 11000 | 15000 | 20000 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| or time (min) | 1 | 5 | 10 | 20 | 30 | 45 | 60 | 100 | 150 | 210 | 270 | 360 | 480 |
-| Rating | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Distance (m, up to) | or time (min) | Rating |
+| --- | --- | --- |
+| 40 | 1 | 1 |
+| 200 | 5 | 1.5 |
+| 400 | 10 | 2 |
+| 800 | 20 | 2.5 |
+| 1200 | 30 | 3 |
+| 1800 | 45 | 3.5 |
+| 2500 | 60 | 4 |
+| 4200 | 100 | 5 |
+| 6300 | 150 | 6 |
+| 8400 | 210 | 7 |
+| 11000 | 270 | 8 |
+| 15000 | 360 | 9 |
+| 20000 | 480 | 10 |
 
 </div>
 

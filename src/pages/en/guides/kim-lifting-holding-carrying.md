@@ -40,9 +40,21 @@ Score jobs separately if the weight, height or distance differs clearly.
 
 <div class="table-wrap" role="region" aria-label="KIM time rating" tabindex="0">
 
-| Number per day (up to) | 5 | 20 | 50 | 100 | 150 | 220 | 300 | 500 | 750 | 1000 | 1500 | 2000 | 2500 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rating | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Number per day (up to) | Rating |
+| --- | --- |
+| 5 | 1 |
+| 20 | 1.5 |
+| 50 | 2 |
+| 100 | 2.5 |
+| 150 | 3 |
+| 220 | 3.5 |
+| 300 | 4 |
+| 500 | 5 |
+| 750 | 6 |
+| 1000 | 7 |
+| 1500 | 8 |
+| 2000 | 9 |
+| 2500 | 10 |
 
 </div>
 
