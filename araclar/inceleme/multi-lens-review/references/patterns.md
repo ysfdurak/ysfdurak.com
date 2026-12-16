@@ -22,6 +22,10 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **A7 · Undo works from appearance, not from a record.** A tool that reverses its own change (unmask, restore, revert) decides by how a value looks, so it also changes values it never touched and misses small ones. *Test:* reverse the untouched output and compare it with the whole source, including parts nobody selected; then add a phone number, a quantity, a year, a percentage, a small amount and a total, and reverse again.
 
+**A8 · Availability is recorded but nobody asks it.** Leave, resignation, scrapped or closed records live in one screen while the planner, router or rota in another keeps assigning them. *Why it hides:* each screen is right on its own. *Test:* record a leave and a leaving date, then look for that person in every schedule, suggestion and back-up list for those days.
+
+**A9 · Deactivating rewrites the past.** Retiring a person, device or topic removes its history from totals, demand rates and earlier points of a trend. *Test:* note totals and the trend table, deactivate the busiest record, compare: past values must not move.
+
 ## B. Numbers that do not add up
 
 **B1 · Result cannot be rebuilt from its inputs.** The headline result does not equal what the screen's own inputs give (mean × factors ≠ standard; parts ≠ total). Often caused by hidden overlaps, double counting or a different formula convention. *Test:* recompute every result from the inputs shown; write the arithmetic. If it does not reconcile, look for overlapping records, partial periods, hidden items.
@@ -83,6 +87,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 **D6 · Pluralisation and number formats.** "1 actions", "%75" in English, dd/mm/yyyy for a US reader, comma decimals in one place and dots in another.
 
 **D7 · The text describes an older picture.** A screenshot or chart was replaced but the caption and nearby paragraphs still explain the old one. *Test:* read each figure's caption and the paragraphs around it against the figure, number by number.
+
+**D8 · The number depends on the language.** A measure is empty or different in the other language because the code searches stored text with a translated word, or a default (start point, unit, sort) is picked by label. *Test:* open the same screen in both languages and compare every number, not just the words. **[auto: sablonlar/ekran-testleri, `dil`]**
 
 ## E. Dialogs, focus and keyboard
 

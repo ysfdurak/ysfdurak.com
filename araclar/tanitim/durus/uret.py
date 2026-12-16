@@ -22,7 +22,7 @@ with sync_playwright() as p:
             for t in sys.argv[sys.argv.index('--kare') + 1].split(','): ciz(float(t)); g.screenshot(path=str(C / f's_{dil}_{float(t):05.1f}.png'))
             print(dil, T, Z); continue
         ad, dongu = AD[dil]; ham = C / f'{dil}.gecici.mp4'
-        x = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow', '-pix_fmt', 'yuv420p', str(ham)], stdin=subprocess.PIPE)
+        x = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow', '-pix_fmt', 'yuv420p', str(ham)], stdin=subprocess.PIPE)
         for i in range(round(T * 30)): ciz(i / 30); x.stdin.write(g.screenshot(type='jpeg', quality=92))
         x.stdin.close(); assert x.wait() == 0
         subprocess.run([sys.executable, str(B.parent / 'muzik.py'), str(C / 'm.wav'), str(T), json.dumps([[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]), '[]', '11'], check=True)
