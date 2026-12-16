@@ -6,6 +6,117 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Rota depoyu baştan sona dolanıyordu; öneri tersine döndü
+**Nerede:** WDL · `src/core/network.js` (16 Aralık 2026)
+**Ne oldu:** Sevkiyatın yanındaki A08 rafı en uzak, en uzaktaki A01 yakın hesaplandı. Yıllık toplama maliyeti 201.637 TL çıktı, doğrusu 148.652 TL; öneri hızlı ürünleri yanlış koridora taşıyordu.
+**Kök neden:** Yan yana duran iki koridor, yürüme ağında yalnız tek "en yakın nokta"dan bağlanıyordu. Algoritma testleri ağın kendisini doğru kabul ediyordu.
+**Nasıl yakalandı:** Çok gözlü tarama: ekrandaki mesafe plandaki koordinatlardan elle hesaplanınca.
+**Düzeltme:** Paralel koridorlar ortak kenar boyunca her duraktan bağlanır.
+**Kural:** Mesafe, süre ve maliyet hesabında en az iki sonuç elle ölçülen değerle karşılaştırılır: en yakın ve en uzak nokta.
+**Koruma:** WDL `tests/unit.test.js` (paralel koridor; örnek depoda A08 < A01) ve `tests/ekran`, her PR'da.
+**Anahtar:** mesafe, yürüme ağı, simülasyon, elle hesap, WDL
+
+
+### Koridoru silinen rafın satırları sessizce düştü, maliyet azalmış göründü (tekrar: eksik satır)
+**Nerede:** Warehouse Decision Lab, toplama simülasyonu (Aralık 2026, yeniden denetim).
+**Ne oldu:** Ana koridor bağlantısı silinince yolu kalmayan satırlar turdan çıktı, "bulunamayan" 0 kaldı; maliyet 151 bin TL'den 96 bine inmiş göründü.
+**Kök neden:** "Adres ağa bağlı mı" soruldu, "başlangıçtan oraya yol var mı" sorulmadı. Aynı yerde başlangıç noktası en yakın koridora düz çizgiyle bağlanıyor, arada raf olup olmadığına bakılmıyordu.
+**Nasıl yakalandı:** Düzeltmeyi yapmamış ajan raf yerine koridor sildi.
+**Düzeltme:** Ulaşılamayan adres aday olmaz, satır bulunamayan sayılır; bağlantı raf kesmeyen en kısa yoldur.
+**Kural:** Bir hesaptan düşen her satır sayılır ve sonucun yanında yazılır. Silme denemesi bir nesne türüyle bitmez; sonucu besleyen her türle yapılır.
+**Koruma:** `tests/unit.test.js` (yolu kalmayan satır, raftan geçmeyen bağlantı, uç uca boşluk).
+**Anahtar:** sessiz düşme, rota, maliyet, silme, yeniden denetim
+
+### Aynı örnek veri iki dilde farklı sonuç verdi
+**Nerede:** WDL · varsayılan başlangıç noktası, MCP sunucusu (16 Aralık 2026)
+**Ne oldu:** Türkçede 106.909 m, İngilizcede 62.932 m yürüme çıktı.
+**Kök neden:** Varsayılan başlangıç, ekrandaki etiket metniyle seçiliyordu; İngilizcede başka nesne ilk sıraya geliyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, iki incelemeci de buldu.
+**Düzeltme:** Seçim nesne tipine göre yapılıyor; MCP'deki aynı kalıp da düzeltildi.
+**Kural:** Hesap ve varsayılan seçim, çevrilen metne bakmaz.
+**Koruma:** `tests/ekran` içindeki `dil` bölümü ve WDL birim testi, her PR'da.
+**Anahtar:** i18n, varsayılan, dil farkı, MCP, WDL
+
+### İş emrinin yarısı sahada uygulanamazdı
+**Nerede:** WDL · takas iş emri (16 Aralık 2026)
+**Ne oldu:** 1.845 taşımanın 922'sinde hedef adreste o anda başka palet vardı.
+**Kök neden:** Liste kazanca göre sıralanıyordu; adresin o anda dolu olup olmadığına bakılmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, serbest incelemeci listeyi sırayla uygulayınca.
+**Düzeltme:** Liste uygulanabilir sırada üretilir; döngü varsa geçici alan adımı yazılır (R6.19).
+**Kural:** Sahaya giden her liste testte baştan sona satır satır uygulanır; son durum hedefle aynı olmalı.
+**Koruma:** WDL `tests/unit.test.js` ve `tests/ekran` kuralı, her PR'da.
+**Anahtar:** iş emri, sıra, saha, takas, WDL
+
+### Fren arızası kayıtlıydı ama ekipman "hazır" göründü
+**Nerede:** Nabız · vardiya kontrolü (16 Aralık 2026)
+**Ne oldu:** Emniyet maddesinde "Sorun var" denip etiket açılmazsa hiçbir ekranda uyarı çıkmıyordu; ikinci kontrol sorunu siliyordu. Açık "çalışamıyor" etiketi olan ekipmana da "vardiyaya hazır" deniyordu.
+**Kök neden:** Durum yalnız etiketten okunuyordu. İki adımlı akışta (kontrol, sonra etiket) ikinci adım atılmayınca birincinin sonucu kullanılmıyordu. Liste, Özet ve kontrol sonucu duran ekipmanı ayrı koşullarla sayıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, iki incelemeci de buldu.
+**Düzeltme:** Tek `duranlar()` hesabı; etiketsiz emniyet sorunu ekipmanı durdurur, etiket ya da teknisyen/şef kontrolü kaldırır.
+**Kural:** İki adımlı akışta ikinci adım atılmazsa ne olduğu tasarlanır. İki ekranda görünen durum tek fonksiyondan gelir.
+**Koruma:** Nabız `tests/cok-goz.test.js` ve `tests/ekran`, her PR'da.
+**Anahtar:** emniyet, kontrol, etiket, yarım akış, Nabız
+
+### 30 günlük uyum %20 göründü: 7 günlük kayıt 30 güne bölündü (tekrar)
+**Nerede:** Nabız · Özet ekranı (16 Aralık 2026)
+**Ne oldu:** 7 günde 312/357 (%87) olan uyum, 30 gün seçilince 312/1530 (%20) oldu.
+**Kök neden:** Payda seçilen dönemden alınıyordu. Aynı hata daha önce 7 adım ekranında düzeltilmiş, Özet'te aranmamıştı.
+**Nasıl yakalandı:** Çok gözlü tarama, iki incelemeci de buldu.
+**Düzeltme:** Ortak `kayitliDonem()`: payda ilk kayıt gününden başlar.
+**Kural:** Dönemli oranda kaydın olmadığı gün paydaya girmez. Bir hesap hatası düzeltilince aynı hesap bütün ekranlarda aranır.
+**Koruma:** Nabız `tests/cok-goz.test.js` M4 ve `tests/ekran`, her PR'da.
+**Anahtar:** payda, dönem, uyum, oran, Nabız
+
+### 225 test yeşilken ekranlar birbirini tutmuyordu
+**Nerede:** Emanet (aynı açık bütün portföyde) · 16 Aralık 2026
+**Ne oldu:** Çok gözlü taramada 97 hata çıktı, 6'sı yanlış sayı ya da kayıp veriydi. Depodaki 225 testin hepsi geçiyordu.
+**Kök neden:** Testler parçaları tek tek ve doğru kullanımda deniyordu. Hatalar parçaların arasındaydı: takvimin "kişi o hafta yok" testi vardı ama plan, izin kaydını takvime hiç vermiyordu. İngilizce testi çeviri eksiğine bakıyordu, sayıya bakmıyordu. Kodu ve testi aynı göz yazdığı için aynı durum ikisinde de eksikti.
+**Nasıl yakalandı:** İki incelemeci ve bağımsız doğrulayıcı.
+**Düzeltme:** Ortak ekran testleri yazıldı (`sablonlar/ekran-testleri`): ekranlar arası aynı sayı, TR = EN sayıları, geçersiz değer, kaybolmayan taslak, rastgele kullanımda tutması gereken kurallar. Düzeltilmemiş Emanet'te 9 bulgu verdi.
+**Kural:** Yeni projede ve taramadan geçen her projede `tests/ekran/ekran.json` yazılır; bulunan her ciddi hata için bir denetim ya da kural eklenir. Beklentiyi kodu yazan değil, kodu görmeyen yazar.
+**Koruma:** `emanet/tests/test_ekran.py` her PR'da; testi olmayan depoları `araclar/portfoy/kapsam.py` "Ekran testi bekleyen" satırında listeler.
+**Anahtar:** ekran testi, parçalar arası, değişmez kural, rastgele kullanım, kör nokta
+
+### Takvim, izinli ve ayrılacak kişiye eğitim yazdı
+**Nerede:** Emanet · `emanet/risk.py`, `devir.py`, `takvim.py` (16 Aralık 2026)
+**Ne oldu:** 15–28 Aralık'ta izinli olan kişiye 21 Aralık'a eğitim yazıldı; 6 Ocak'ta ayrılan kişi 8 Mart'a kadar öğretmen göründü.
+**Kök neden:** İzin ve devir kayıtları ayrı tablolardaydı; plan ve devir takvimi bu tabloları hiç okumuyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, iki incelemeci de buldu.
+**Düzeltme:** İki takvim de kayıtlı izin günlerini alır; devri süren kişi plana öğretmen ya da öğrenen olarak girmez.
+**Kural:** Kişinin müsaitliğini değiştiren bir kayıt eklenince, kişi atayan her hesap (plan, devir, yönlendirme, yedek) tek tek gezilir.
+**Koruma:** `emanet/tests/test_cok_goz.py` M14–M16 ve `tests/ekran/ekran.json` "izinli güne eğitim yazılmaz" kuralı, her PR'da.
+**Anahtar:** izin, müsaitlik, takvim, eğitim planı, devir, Emanet
+
+### İngilizcede ölçü boş çıktı: veri çevrilmiş sözcükle aranıyordu
+**Nerede:** Emanet · `emanet/olcum.py` (16 Aralık 2026)
+**Ne oldu:** "İlk tepki" Türkçede 11 dakika, İngilizcede "-" idi.
+**Kök neden:** Veritabanındaki Türkçe olay metni `__('Atandı')` ile aranıyordu; İngilizce istekte bu "Assigned" oluyor ve hiçbir satır tutmuyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, iki dilin ekranı karşılaştırılınca.
+**Düzeltme:** Arama sabit anahtarla yapılıyor.
+**Kural:** Saklanan metin çeviriyle karşılaştırılmaz. Çeviri yalnız ekrana yazarken çağrılır.
+**Koruma:** `emanet/tests/test_cok_goz.py` M1 ve `tests/ekran` içindeki `dil` bölümü (aynı ekranın TR ve EN sayıları eşit), her PR'da.
+**Anahtar:** i18n, __(), ölçü, dil farkı, Emanet
+
+### Kişi ayrılınca geçmişi de silindi
+**Nerede:** Emanet · `emanet/risk.py`, `olcum.py` (16 Aralık 2026)
+**Ne oldu:** Ayrılan kişinin çağrıları toplamdan düştü: Sipariş dalgası 33 çözümden 1'e indi, risk grafiğinin geçmiş noktaları değişti. İlk düzeltme yalnız ölçü tablosunu kapattı; talep hesabındaki aynı hatayı yeniden denetim buldu.
+**Kök neden:** Sorgular yalnız `aktif=1` kişileri okuyordu. "Bugün kim çalışıyor" ile "geçmişte ne oldu" aynı süzgeçten geçiyordu.
+**Nasıl yakalandı:** Çok gözlü tarama ve düzeltmeyi yapmamış ajanın yeniden denetimi.
+**Düzeltme:** Pay ve yedek bugün çalışanlardan, talep ve toplam bütün kayıttan hesaplanır; geçmiş noktalar o günün çalışanlarıyla kurulur.
+**Kural:** Pasife alınan kayıt (kişi, cihaz, konu) geçmiş toplamdan düşmez. Pasif süzgeci eklenen her sorguda "bu soru bugünü mü, geçmişi mi soruyor" diye bakılır.
+**Koruma:** `emanet/tests/test_cok_goz.py` M3, M5, N1 ve `tests/ekran` kuralları "geçmişin risk puanı değişmez", "geçmişte çözülen çağrı sayısı azalmaz".
+**Anahtar:** ayrılık, pasif kayıt, geçmiş, toplam, talep, Emanet
+
+### 0 yazılınca başka sayıyla hesaplandı, yazılan cevap silindi
+**Nerede:** Emanet · `web/app.js` (16 Aralık 2026)
+**Ne oldu:** "0 gün" 21 gün gibi hesaplandı. Çağrı süresine 0 yazılınca 1.244 dakika kaydedildi. Devir görüşmesine yazılan cevap, başka bir kutu işaretlenince kayboldu.
+**Kök neden:** `+deger || varsayilan` kalıbı 0'ı boş sayar. `innerHTML` ile yeniden çizim, kaydedilmemiş yazıyı siler.
+**Nasıl yakalandı:** Çok gözlü tarama, kaos kullanıcısı.
+**Düzeltme:** Sayı kutuları sınırıyla okunur ve geçersizse söylenir; yeniden çizimden önce değişmiş kutular toplanıp yerine konur.
+**Kural:** Sayı alanında `|| varsayılan` kullanılmaz. Ekran yeniden çizilecekse kaydedilmemiş yazı korunur ya da sorulur.
+**Koruma:** `emanet/tests/test_cok_goz_ekran.py` M19, M29, M40–M42 ve `tests/ekran` içindeki `gecersiz` ve `taslak` bölümleri, her PR'da.
+**Anahtar:** 0, boş değer, || varsayılan, innerHTML, taslak, Emanet
+
 ### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
 **Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
 **Ne oldu:** Usta öneri kartına konu isabeti (Ö-025) eklenirken örnek veride her çağrının ilk önerisinin final konuyla aynı olduğu görüldü; yorum "kural tabanlı sistem %88 doğru, kalanı yeniden atanmış" diyordu ama alan hep doğru konu yazıyordu. Gösterge her konuda %100 diyecek, kullanıcıya sahte güven verecekti.

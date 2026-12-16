@@ -52,6 +52,7 @@ bulgu olur.
 | 22 | Durum tablosu: sürümler, İngilizce, kurum kiti, yük, gece + komşu, ajan, video | tümü | `araclar/portfoy/matris.py` → `docs/PORTFOY_DURUMU.md` (aylık tur) |
 | 23 | Gece testinde yük + ajan + komşu | vps, worker | `ortak-yuk-testi.yml` hedefleri; ajan girişi `senaryo` ya da `ajan_senaryo` |
 | 26 | Geri bildirim yolu, kurum kurulumunda da (resmî demoda ortak ölçüm düğmesi; dışında ağ isteği göndermeyen `sablonlar/geri-bildirim`, kurum adresi ve kapatma ayarlanabilir) | arayüzlü | `tara.py` → `geri-bildirim-yolu`, `kurum-geri-bildirim`, `kopya-sapma`; statik kurum paketi `statik_paket.py` |
+| 27 | Ekran testleri: ekranlar arası aynı sayı, TR = EN sayıları, geçersiz değerde uyarı, kaybolmayan taslak, rastgele kullanımda tutan kurallar | arayüzlü | `sablonlar/ekran-testleri`; projede `tests/ekran/`, her PR'da. Henüz girmeyenler `kapsam.py` çıktısında "Ekran testi bekleyen" satırında |
 
 ## Kural: atlanan denetim bulgudur
 
