@@ -112,7 +112,7 @@ export const GUVENCE: Record<string, Guvence> = {
     veri: CIHAZDA('Demo alanı tümüyle silinir: girişsiz denemede 24 saat, Google ile girişte 7 gün sonra. Gerçek kimseye e-posta gitmez.', 'The demo space is deleted entirely: after 24 hours without sign-in, after 7 days with Google sign-in. No email goes to anyone real.'),
   },
   'aday-atolyesi': {
-    islev: test({ dosya: 37 }, 'Adalet denetimi: 20 vaka ve 104 ölçütte tek bir toplam puan üretilmediği doğrulanır.', 'Fairness check: across 20 cases and 104 criteria, no single overall score is produced.'),
+    islev: test({ dosya: 42 }, 'Adalet denetimi: 20 vaka ve 104 ölçütte tek bir toplam puan üretilmediği doğrulanır.', 'Fairness check: across 20 cases and 104 criteria, no single overall score is produced.'),
     guvenlik: GUVENLI(),
     yuk: BULUTTA('sunucu hatası yok; okumalarda ortanca 72 ms, yoğunluk artarken %95’i 1,9 sn içinde.', 'no server errors; median read 72 ms, 95% within 1.9 s while load was rising.'),
     veri: CIHAZDA('Her ziyaretçi tarayıcısına özel ayrı alanda çalışır; kendi dosyanız yüklenmez, kayıtlar her gece silinir.', 'Each visitor works in a space private to their browser; your own files are not uploaded and records are deleted nightly.'),
