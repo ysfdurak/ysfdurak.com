@@ -27,8 +27,8 @@
 | Proje | İncelemeci bulgusu (ciddi) | Habersiz göz | Yeniden denetimde çıkan (ciddi) | Düzeltme |
 |---|---|---|---|---|
 | diyalog-atolyesi | P 29 (0) | 11 | 7 (0) | diyalog-atolyesi #57 |
-| termin-olasiligi | P 27 (7), F 25 (6) | 12 | 9 (2) | dal `claude/tarama-19` |
-| aday_atolyesi | P 30 (8) | 12 | 12 (1) | dal `claude/tarama-19` |
+| termin-olasiligi | P 27 (7), F 25 (6) | 12 | 9 (2) | termin-olasiligi #31 |
+| aday_atolyesi | P 30 (8) | 12 | 12 (1) | aday_atolyesi #68 |
 | sorgu-haritasi | P 30 (7) | 12 | 12 (4) | sorgu-haritasi #36 |
 
 - Termin'de ikinci incelemeci, P'nin ciddi saymadığı ya da görmediği iki ciddi hatayı ekledi (F4 iş silme, F5 yinelenen kod).
