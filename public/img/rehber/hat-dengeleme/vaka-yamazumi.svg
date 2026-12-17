@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 602" width="560" height="602" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="560" height="602" fill="#fff"/>
+<text x="16.0" y="52.0" font-weight="700" font-size="17">Ütü ×2</text>
+<rect x="16.0" y="60" width="329.0" height="28" rx="4" fill="#c9d3dd"/>
+<text x="437.1" y="81.0" font-weight="700" font-size="18">99 sn</text>
+<text x="16.0" y="114.0" font-weight="700" font-size="17">Çizim</text>
+<rect x="16.0" y="122" width="373.7" height="28" rx="4" fill="#c9d3dd"/>
+<text x="437.1" y="143.0" font-weight="700" font-size="18">113 sn</text>
+<text x="16.0" y="176.0" font-weight="700" font-size="17">Etiket, birinci omuz</text>
+<rect x="16.0" y="184" width="202.3" height="28" rx="4" fill="#1f5f8b"/>
+<text x="117.2" y="204.0" text-anchor="middle" font-size="15" fill="#fff">61</text>
+<rect x="220.3" y="184" width="125.3" height="28" rx="4" fill="#3f7fab"/>
+<text x="282.9" y="204.0" text-anchor="middle" font-size="15" fill="#fff">38</text>
+<text x="437.1" y="205.0" font-weight="700" font-size="18">99 sn</text>
+<text x="16.0" y="238.0" font-weight="700" font-size="17">Yaka biyesi, ikinci omuz, kol biyeleri ×2</text>
+<rect x="16.0" y="246" width="138.8" height="28" rx="4" fill="#1f5f8b"/>
+<text x="85.4" y="266.0" text-anchor="middle" font-size="15" fill="#fff">42</text>
+<rect x="156.8" y="246" width="67.0" height="28" rx="4" fill="#3f7fab"/>
+<text x="190.3" y="266.0" text-anchor="middle" font-size="15" fill="#fff">21</text>
+<rect x="225.8" y="246" width="182.3" height="28" rx="4" fill="#1f5f8b"/>
+<text x="317.0" y="266.0" text-anchor="middle" font-size="15" fill="#fff">55</text>
+<text x="437.1" y="267.0" font-weight="700" font-size="18">118 sn</text>
+<text x="16.0" y="300.0" font-weight="700" font-size="17">Yan kapama, etek reçme ×3</text>
+<rect x="16.0" y="308" width="290.7" height="28" rx="4" fill="#1f5f8b"/>
+<text x="161.3" y="328.0" text-anchor="middle" font-size="15" fill="#fff">88</text>
+<rect x="308.7" y="308" width="65.7" height="28" rx="4" fill="#3f7fab"/>
+<text x="341.5" y="328.0" text-anchor="middle" font-size="15" fill="#fff">20</text>
+<text x="437.1" y="329.0" font-weight="700" font-size="18">108 sn</text>
+<text x="16.0" y="362.0" font-weight="700" font-size="17">Tünel birleştirme</text>
+<rect x="16.0" y="370" width="322.7" height="28" rx="4" fill="#c9d3dd"/>
+<text x="437.1" y="391.0" font-weight="700" font-size="18">97 sn</text>
+<text x="16.0" y="424.0" font-weight="700" font-size="17">Beden tünel ×4</text>
+<rect x="16.0" y="432" width="342.5" height="28" rx="4" fill="#c9d3dd"/>
+<text x="437.1" y="453.0" font-weight="700" font-size="18">103 sn</text>
+<text x="16.0" y="486.0" font-weight="700" font-size="17">Kol ileri geri</text>
+<rect x="16.0" y="494" width="307.0" height="28" rx="4" fill="#c9d3dd"/>
+<text x="437.1" y="515.0" font-weight="700" font-size="18">93 sn</text>
+<text x="16.0" y="548.0" font-weight="700" font-size="17">Arma ×2</text>
+<rect x="16.0" y="556" width="363.5" height="28" rx="4" fill="#c9d3dd"/>
+<text x="437.1" y="577.0" font-weight="700" font-size="18">110 sn</text>
+<line x1="425.1" y1="28" x2="425.1" y2="592" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="425.1" y="20.0" text-anchor="middle" fill="#c2410c" font-weight="700" font-size="16">takt 123 sn</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 566" width="560" height="566" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e293b">
+<rect width="560" height="566" fill="#fff"/>
+<rect x="14" y="14" width="16" height="16" rx="3" fill="#c2410c"/><text x="38" y="28">İlk darboğaz</text>
+<rect x="14" y="42" width="16" height="16" rx="3" fill="#1f5f8b"/><text x="38" y="56">İkinci makineden sonraki darboğaz</text>
+<rect x="14" y="70" width="16" height="16" rx="3" fill="#c9d3dd"/><text x="38" y="84">Diğer istasyonlar</text>
+<text x="202" y="122" text-anchor="end">Tünel kırma (ütü)</text>
+<rect x="214" y="104" width="144.0" height="24" rx="3" fill="#c9d3dd"/>
+<text x="366.0" y="122">199</text>
+<text x="202" y="156" text-anchor="end">Ön tünel çizimi</text>
+<rect x="214" y="138" width="81.7" height="24" rx="3" fill="#c9d3dd"/>
+<text x="303.7" y="156">113</text>
+<text x="202" y="190" text-anchor="end">Etiket ve kart takma</text>
+<rect x="214" y="172" width="44.4" height="24" rx="3" fill="#c9d3dd"/>
+<text x="266.4" y="190">61</text>
+<text x="202" y="224" text-anchor="end">Birinci omuz çakma</text>
+<rect x="214" y="206" width="27.7" height="24" rx="3" fill="#c9d3dd"/>
+<text x="249.7" y="224">38</text>
+<text x="202" y="258" text-anchor="end">Yaka biyesi</text>
+<rect x="214" y="240" width="61.3" height="24" rx="3" fill="#c9d3dd"/>
+<text x="283.3" y="258">84</text>
+<text x="202" y="292" text-anchor="end">İkinci omuz çakma</text>
+<rect x="214" y="274" width="30.0" height="24" rx="3" fill="#c9d3dd"/>
+<text x="252.0" y="292">41</text>
+<text x="202" y="326" text-anchor="end">Kol biyeleri</text>
+<rect x="214" y="308" width="80.2" height="24" rx="3" fill="#c9d3dd"/>
+<text x="302.2" y="326">111</text>
+<text x="202" y="360" text-anchor="end">Yan kapama</text>
+<rect x="214" y="342" width="191.0" height="24" rx="3" fill="#1f5f8b"/>
+<text x="413.0" y="360" font-weight="700">263</text>
+<text x="202" y="394" text-anchor="end">Etek reçme</text>
+<rect x="214" y="376" width="44.2" height="24" rx="3" fill="#c9d3dd"/>
+<text x="266.2" y="394">61</text>
+<text x="202" y="428" text-anchor="end">Tünel dikişi birleştirme</text>
+<rect x="214" y="410" width="70.6" height="24" rx="3" fill="#c9d3dd"/>
+<text x="292.6" y="428">97</text>
+<text x="202" y="462" text-anchor="end">Beden tünel takma</text>
+<rect x="214" y="444" width="282.0" height="24" rx="3" fill="#fde3d3" stroke="#c2410c" stroke-dasharray="5 4"/>
+<rect x="214" y="444" width="149.9" height="24" rx="3" fill="#c2410c"/>
+<text x="371.9" y="462">2 makine: 207</text>
+<text x="504.0" y="462" font-weight="700">389</text>
+<text x="202" y="496" text-anchor="end">Kol ileri geri dikişi</text>
+<rect x="214" y="478" width="67.2" height="24" rx="3" fill="#c9d3dd"/>
+<text x="289.2" y="496">93</text>
+<text x="202" y="530" text-anchor="end">Arma dikişi</text>
+<rect x="214" y="512" width="159.0" height="24" rx="3" fill="#c9d3dd"/>
+<text x="381.0" y="530">219</text>
+</svg>
