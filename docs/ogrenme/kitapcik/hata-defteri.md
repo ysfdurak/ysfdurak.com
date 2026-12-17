@@ -53,7 +53,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Hoyrat kullanıcı testinin ilk koşusu.
 **Düzeltme:** `overflow-wrap: anywhere` gövdeye konur; sütun ve düğmeler kelimeye göre kalır.
 **Kural:** Kullanıcının yazdığı metin görünen her yerde boşluksuz uzun kelimeyle denenir.
-**Koruma:** Kalkan `.github/workflows/hoyrat.yml` → `hoyrat.py` `yazi` bölümü, haftalık ve elle.
+**Koruma:** Kalkan'daki haftalık "Hoyrat kullanıcı testi" iş akışı, `sablonlar/ekran-testleri/hoyrat.py` › `yazi` bölümü (elle de koşar).
 **Anahtar:** taşma, uzun metin, overflow-wrap, hoyrat test, Kalkan
 
 ### Fazla seçilen fotoğraflar söylenmeden atıldı
