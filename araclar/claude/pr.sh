@@ -5,11 +5,12 @@
 #   "gh pr create 403 veriyor"            → PR açma ve birleştirme REST API ile, açıklama dosyadan.
 #   "Sığ klonda unrelated histories"       → main'i dala almadan önce sığ klon derinleştirilir.
 #   "PR açarken 422 head invalid"          → dal henüz gönderilmemiş; ac önce dalı gönderir.
+#   "PR testler başlamadan birleşti"       → birlestir, beklenen iş akışları listede yoksa durur.
 #
 # Kullanım (depo klasörünün içinden):
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
-#   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # CI yeşilse birleştirir
+#   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
 # Depo adı `git remote get-url origin`'den okunur.
 set -euo pipefail
 KOMUT=${1:-}
@@ -30,6 +31,23 @@ on_kontrol() {
   local artik
   artik=$(git diff --name-only --diff-filter=d "origin/$TABAN...HEAD" 2>/dev/null | grep -E '(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$' || true)
   [[ -z $artik ]] || { echo "PR açılmadı, derleme artığı: $artik" >&2; exit 1; }
+}
+
+# Verilen commit'te her PR'da koşması gereken iş akışları: pull_request tetikli ve yol süzgeci (paths) olmayanlar.
+# Yol süzgeçli olan PR'ın dosyalarına göre hiç başlamayabilir; başlamışsa sonucu check-runs'ta denetlenir.
+beklenen_isler() {
+  local f
+  git ls-tree -r --name-only "$1" -- .github/workflows | { grep -E '\.ya?ml$' || true; } | while read -r f; do
+    git show "$1:$f" | awk '
+      /^on:.*[^a-z_]pull_request([^a-z_]|$)/ { var = 1 }
+      /^on:/ { icinde = 1; next }
+      /^[^ #]/ { icinde = 0 }
+      !icinde { next }
+      /^ +- *pull_request *(#.*)?$/ { var = 1 }
+      match($0, /^ +pull_request *:/) { var = 1; match($0, /^ +/); girinti = RLENGTH; blok = 1; if ($0 ~ /paths/) yol = 1; next }
+      blok && /[^ ]/ && $0 !~ /^ *#/ { match($0, /^ */); if (RLENGTH <= girinti) blok = 0; else if ($0 ~ /^ +paths(-ignore)? *:/) yol = 1 }
+      END { exit !(var && !yol) }' && echo "$f" || true
+  done
 }
 
 case $KOMUT in
@@ -57,7 +75,17 @@ case $KOMUT in
     KIRMIZI=$(gh api "repos/$(depo)/commits/$SHA/check-runs?per_page=100" \
       --jq '[.check_runs[] | select(.status != "completed" or (.conclusion | IN("success","skipped","neutral") | not)) | .name] | join(", ")')
     [[ -z $KIRMIZI ]] || { echo "Bekleyen ya da başarısız kontroller: $KIRMIZI" >&2; exit 1; }
-    gh api -X PUT "repos/$(depo)/pulls/$NO/merge" -f merge_method="$YOL" --jq .message
+    # Listede kırmızı olmaması yetmez: testler henüz listeye girmemiş olabilir (sorgu-haritasi #38, 17 Aralık 2026).
+    git fetch -q origin "$SHA"
+    BEKLENEN=$(beklenen_isler "$SHA")
+    if [[ -n $BEKLENEN ]]; then
+      YESIL=$(gh api "repos/$(depo)/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" \
+        --jq '[.workflow_runs[]] | group_by(.path)[] | max_by(.run_number) | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral"))) | .path')
+      EKSIK=$(grep -vxF -f <(echo "$YESIL") <<<"$BEKLENEN" || true)
+      [[ -z $EKSIK ]] || { echo "Birleştirilmedi, bu commit'te henüz yeşil bitmeyen iş akışı:" $EKSIK "(hiç başlamıyorsa PR'da çakışma olabilir)" >&2; exit 1; }
+    fi
+    # sha: denetimden sonra dala yeni commit geldiyse GitHub birleştirmeyi reddeder.
+    gh api -X PUT "repos/$(depo)/pulls/$NO/merge" -f merge_method="$YOL" -f sha="$SHA" --jq .message
     ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,14p' "$0"; exit 2 ;;
 esac
