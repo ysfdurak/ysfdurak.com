@@ -2173,6 +2173,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Dependabot CI'ı (her ana sürüm PR'ında testler koşar); depolar arası tarama elle.
 **Anahtar:** Miniflare 5, vite-plugin 2, cloudflare.config.ts, cf migrate, dependabot, ana sürüm
 
+### Atanmış işi başkası kapatabiliyordu; tarama "yapabiliyorum" diye geçti
+**Nerede:** Nabız · `src/cekirdek/kurallar.js`, `server/servis.js` (17 Aralık 2026, kullanıcının kör testi)
+**Ne oldu:** Sorumlusu bir teknisyene atanmış etiketi başka bir teknisyen kapatabiliyordu. Arıza duruşunu da operatör bitirebiliyordu ve kimin bitirdiği hiçbir yerde görünmüyordu. Çok gözlü tarama 76 bulgu çıkardı ama kullanıcının 16 maddesinden hiçbirini tam olarak yakalamadı.
+**Kök neden:** Yetki kuralı yalnız role bakıyordu, kayda bakmıyordu. Testteki kişilerin kodu yoktu; `undefined === undefined` olduğu için "açan kişi" koşulu her zaman doğru çıktı. İnceleme de "işlemi yapabiliyor muyum" gözüyle baktı, "bu kişi bunu yapabilmeli miydi" diye sormadı.
+**Nasıl yakalandı:** Kullanıcının telefonda 15 dakikalık kör testi.
+**Düzeltme:** Atanmışsa yalnız sorumlu ya da şef kapatır. Arıza duruşunu teknisyen ya da şef bitirir, bitiren kaydedilir (nabiz #49). İnceleme becerisine üç soru eklendi: yan etki, hata önleme, süreç gerçekliği. Alan özetine "sahada olamaz" listesi eklendi (#366).
+**Kural:** Yetki kuralı rolün yanında kayda da bakar: sorumlu kim, açan kim, kayıt hangi türde. Yetki testindeki kişilerin kodu gerçek olur; kodsuz nesneyle yazılan yetki testi her koşulu tesadüfen geçebilir.
+**Koruma:** `nabiz/tests/api.test.js` "kör test (17 Aralık 2026)" testi ve kodlu kişilerle `kurallar.test.js`. İnceleme yönteminde (`araclar/inceleme/multi-lens-review/SKILL.md` 3. adım) her yazan işlemde "engellenmeli miydi" sorusu.
+**Anahtar:** Nabız, yetki, sorumlu, etiket kapatma, duruş bitirme, kör test, alan uzmanı, undefined
+
 ## Belge ve içerik doğruluğu
 
 ### Uygulama sadeleşti, rehberler eski ekranı anlatmaya devam etti
