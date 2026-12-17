@@ -2335,6 +2335,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/hesaplayicilar.test.mjs` (FMEA çarpımları ve aynı kontrole aynı puan, OEE oranları, standart iş sırası, REBA ve NIOSH metinleri). Görseldeki sayılar makinece okunmadığı için görsel-metin uyumu otomatik denetlenmez.
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
+### Hangi uygulamanın neyi okuduğunu hafızadan yazdım
+**Nerede:** Arıza Defteri ve Nabız Tanımlar metinleri (17 Aralık 2026)
+**Ne oldu:** Ekranlara "Nabız, Emanet ve Nabız Analiz aynı listeyi kullanır" yazıldı. Emanet, Arıza Defteri'nin ana verisini okumuyor; kendi içe aktarılan bakım dökümüyle çalışıyor. Kullanıcıya da bu yanlış bilgiyle "Emanet'e de düşer" denmişti.
+**Kök neden:** Projeler arası bağ, koda bakılmadan proje hikâyesinden (aynı kurgusal şirket, aynı kodlar) çıkarıldı.
+**Nasıl yakalandı:** Değişikliğin yan etkisini denerken Emanet deposunda `ana-veriler` arandı, bulunamadı.
+**Düzeltme:** Metinler "Nabız ve Nabız Analiz" oldu (ariza-defteri #37, nabiz #55).
+**Kural:** "X şunu kullanır" cümlesi yazılmadan önce X'in deposunda o uç ya da dosya aranır (`grep -rn "/v1/ana-veriler"`). Bulunamazsa cümle yazılmaz.
+**Koruma:** Otomatikleşmedi: depolar arası bağ listesi yok. Öneri: ysfdurak.com'da projeler arası bağları tutan tek bir tablo ve onu depolardaki istemci koduyla karşılaştıran haftalık denetim.
+**Anahtar:** Emanet, Arıza Defteri, ana veri, projeler arası bağ, belge doğruluğu, hafızadan yazma
+
 ## Arayüz
 
 ### Kurum girişinde doğru şifreden sonra ekran takıldı
