@@ -46,6 +46,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Kalkan `tests/tarama18.test.js` (T18-A1…A4) ve ekran testinin rastgele kuralı, her PR'da.
 **Anahtar:** gizlilik, anonim, denetim kaydı, KVKK, Kalkan
 
+### Bir kişinin uzun yazısı herkesin ekranını bozdu
+**Nerede:** Kalkan · risk sayfası (17 Aralık 2026)
+**Ne oldu:** Boşluksuz 600 harflik metin kaydedilince sayfa, açan herkes için yaklaşık 5.200 piksel yana taştı.
+**Kök neden:** Metnin satır kıracağı yer yoktu; `overflow-wrap` yalnız telefon tablolarına yazılmıştı. Testler hep düzgün cümle kullanıyordu.
+**Nasıl yakalandı:** Hoyrat kullanıcı testinin ilk koşusu.
+**Düzeltme:** `overflow-wrap: anywhere` gövdeye konur; sütun ve düğmeler kelimeye göre kalır.
+**Kural:** Kullanıcının yazdığı metin görünen her yerde boşluksuz uzun kelimeyle denenir.
+**Koruma:** Kalkan'daki haftalık "Hoyrat kullanıcı testi" iş akışı, `sablonlar/ekran-testleri/hoyrat.py` › `yazi` bölümü (elle de koşar).
+**Anahtar:** taşma, uzun metin, overflow-wrap, hoyrat test, Kalkan
+
+### Fazla seçilen fotoğraflar söylenmeden atıldı
+**Nerede:** Kalkan · fotoğraf alanı (17 Aralık 2026)
+**Ne oldu:** 60 fotoğraf seçilince 3'ü gönderildi ve "bildirimin alındı" yazdı; kalanın gitmediği söylenmedi.
+**Kök neden:** Liste sınıra göre kesiliyordu, kesildiği ekrana yazılmıyordu.
+**Nasıl yakalandı:** Hoyrat kullanıcı testinin dosya bölümü.
+**Düzeltme:** Seçer seçmez sınır ve gidecek dosyaların adı yazılır; demodaki görsel seçicide de sınır söylenir.
+**Kural:** Kullanıcının verdiği bir şey alınmıyorsa, hangisinin alınmadığı o anda söylenir.
+**Koruma:** Kalkan `tests/tarayici/kuyruk_test.py`, her PR'da; `hoyrat.py` `dosya` bölümü, haftalık.
+**Anahtar:** dosya yükleme, sınır, sessiz kayıp, fotoğraf, Kalkan
+
 ### Çevrimdışı yazılan bildirim gönderilemeyince silindi
 **Nerede:** Kalkan · bekleyen bildirim kuyruğu (17 Aralık 2026)
 **Ne oldu:** Bağlantı yokken yazılan bildirim, oturum dolmuşsa ya da fotoğrafı bozuksa telefondan siliniyordu; aynı telefona başka amir girince onun adıyla gidiyordu.
