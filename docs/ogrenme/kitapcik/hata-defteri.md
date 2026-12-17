@@ -3065,6 +3065,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `nabiz/tests/v2.test.js` "ekipman OEE ayrıntısı": ekrana giden hesap girdilerinden oranlar yeniden kurulur ve ekrandakiyle aynı çıkmalı. İnceleme yönteminde alan uzmanı sorusu: "bu sayıyı neyle doğrularım?"
 **Anahtar:** Nabız, OEE, kısaltma, nasıl hesaplandı, açıklanabilirlik, bakım takvimi, kör test
 
+### Aynı ekranda iki bölüm aynı şeyi farklı söyledi
+**Nerede:** Arıza Defteri süzgeçli pano (17 Aralık 2026, yayından önce)
+**Ne oldu:** (1) "Kim çözüyor" kartı sorter için "2 kişi" derken "Dikkat çekenler" aynı tipe "tek kişiye bağımlılık" dedi: Murat Kaya %89, ikinci kişi %11'di. (2) Pareto'da çubuklar kendi ölçeğine büyütülmüştü; kümülatif çizginin ilk noktası (%35) aynı türün çubuğunun (%35) altında görünüyordu.
+**Kök neden:** İki yeni ölçü (düzenli çözen kişi, Pareto ölçeği) mevcut ölçülerle karşılaştırılmadan tasarlandı. Eşik (%10) ve ölçek "makul" diye seçildi, ekranda yan yana konunca çelişti.
+**Nasıl yakalandı:** 390 px ekran görüntüsüne alan uzmanı gözüyle bakılırken.
+**Düzeltme:** Eşik en az %15 pay ve en az 3 onarım oldu; Pareto'da çubuk ve çizgi aynı 0–%100 ölçeğe geçti (ariza-defteri #38).
+**Kural:** Aynı soruya cevap veren iki gösterge (bulgu ile kart, çubuk ile çizgi) aynı veriyle aynı sonucu vermeli. Yeni bir eşik konunca aynı kavramın başka yerdeki eşiğiyle karşılaştırılır.
+**Koruma:** `ariza-defteri/tests/pano.test.js` "kim çözüyor": %89/%11 dağılım tek kişi sayılır. Pareto ölçeği için otomatik koruma yok (görsel), ekran görüntüsüne bakmak yayın denetiminin adımı.
+**Anahtar:** Arıza Defteri, pano, Pareto, ölçek, kim çözüyor, tek kişi, tutarlılık, eşik
+
 ## Claude'un çalışma ortamı
 
 ### Testin "hiçbir şey denenmedi" uyarısı susturuldu (tekrar: çalışmayan denetim)
