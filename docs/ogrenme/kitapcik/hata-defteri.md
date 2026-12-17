@@ -3045,6 +3045,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/iddialar.test.mjs` (arama kutulu sayfada `toLocaleLowerCase` yasak) ve `scripts/test_sayfa_davranisi.py`.
 **Anahtar:** arama, Türkçe harf, ı/i, toLocaleLowerCase, Rehber, Rota
 
+### "Nasıl hesaplandı" genel formüldü; ekrandaki sayıya bağlanmıyordu
+**Nerede:** Nabız · Kayıp ve OEE, Bakım ekranları (17 Aralık 2026, kullanıcının kör testi)
+**Ne oldu:** OEE tablosu K/P/Ka kısaltmalarıyla, açıklama yalnız genel formülle verildi; kullanıcı ekrandaki %76,7'nin hangi sayılardan çıktığını göremedi. Ekipman için tarih aralığı ve vardiya seçilemiyordu. Bakım ekranında özet, öneri ve sayaç bilgisi tek paragraf hâlindeydi; takvim yalnız "sıradaki tarih"ti.
+**Kök neden:** Açıklama "yöntem anlatımı" diye yazıldı, "bu sayıyı doğrulat" diye değil. Ekranlar veri sahibinin (OEE hesaplayan) gözüyle kuruldu, sayıyı sorgulayan şefin gözüyle değil.
+**Nasıl yakalandı:** Kullanıcının kör testi; çok gözlü tarama yakalamadı.
+**Düzeltme:** Tam adlar; "Bu sayılar nasıl hesaplandı?" ekrandaki gerçek pay ve paydalarla; ekipman OEE ayrıntısı (tarih aralığı, vardiya, arızalar, kontroller) (nabiz #53). Bakım özeti madde madde, öneri kartı ayrı satırlar, 6 haftalık takvim, tipinden sapan ekipman (nabiz #54). Kontrol listesi tanımları şefe açıldı (nabiz #52).
+**Kural:** Ekranda bir oran gösteriliyorsa, onu oluşturan sayılar aynı ekranda açılabilir olur ve pay ÷ payda = sonuç biçiminde yazılır. Kısaltma tablo başlığında kullanılmaz. Bir bölümde üçten çok bilgi varsa paragraf değil satır/madde olur.
+**Koruma:** `nabiz/tests/v2.test.js` "ekipman OEE ayrıntısı": ekrana giden hesap girdilerinden oranlar yeniden kurulur ve ekrandakiyle aynı çıkmalı. İnceleme yönteminde alan uzmanı sorusu: "bu sayıyı neyle doğrularım?"
+**Anahtar:** Nabız, OEE, kısaltma, nasıl hesaplandı, açıklanabilirlik, bakım takvimi, kör test
+
 ## Claude'un çalışma ortamı
 
 ### Testin "hiçbir şey denenmedi" uyarısı susturuldu (tekrar: çalışmayan denetim)
@@ -3779,3 +3789,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Kurum kitinde her projenin kendi demo anahtarı adıyla denetlenir; ortak bir adın (DEMO_MODE) her projede geçerli olduğu varsayılmaz. Duman testi kurum kipinde koşar ve hangi kipte açıldığını kanıtlar. Üretici, elle eklenmiş çalışma ayarlarını silmez.
 **Koruma:** `araclar/kurulum/test_sunucu_kit.py` (site kontrolü): her projenin demo anahtarı kitte kurum değerinde, duman testi aynı değerle, demo kipi olan her sunucu projesi listede, `NODE_OPTIONS` korunuyor. Düzeltmeden önce 4 testten 4'ü kırmızıydı.
 **Anahtar:** kurum kiti, demo kipi, MOD=demo, Nabız, vitrin, veri kaybı, sunucu_kit_uret, duman testi, NODE_OPTIONS
+
+### Arka plandaki sunucuyu kapatırken yan servisi de kapattım
+**Nerede:** Claude'un çalışma ortamı (17 Aralık 2026, Nabız yerel denemesi)
+**Ne oldu:** `pkill -f server/index.js` ile Nabız'ı yeniden başlatırken aynı dosya adıyla çalışan Arıza Defteri de kapandı; ekran "Arıza Defteri'ne ulaşılamadı" dedi ve hata uygulamada sanıldı.
+**Kök neden:** Portföy projelerinin çoğu `server/index.js` ile açılıyor; desen yalnız bir süreci seçmiyor.
+**Nasıl yakalandı:** Arıza Defteri günlüğünde "SIGTERM alındı".
+**Düzeltme:** Süreç çalışma klasörüne göre seçildi (`readlink /proc/$p/cwd`).
+**Kural:** Süreç durdururken genel desenle değil, başlatırken alınan kimlikle ya da çalışma klasörüyle seç. "Servise ulaşılamadı" görünce önce o servisin ayakta olduğunu doğrula.
+**Koruma:** Otomatikleşmedi (yerel deneme ortamı); bu kayıt ve `proje-yasam-dongusu` başlangıç okuması.
+**Anahtar:** pkill, süreç, yerel test, Arıza Defteri, yanlış alarm
