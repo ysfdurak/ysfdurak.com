@@ -2335,6 +2335,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `scripts/hesaplayicilar.test.mjs` (FMEA çarpımları ve aynı kontrole aynı puan, OEE oranları, standart iş sırası, REBA ve NIOSH metinleri). Görseldeki sayılar makinece okunmadığı için görsel-metin uyumu otomatik denetlenmez.
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
+### Hangi uygulamanın neyi okuduğunu hafızadan yazdım
+**Nerede:** Arıza Defteri ve Nabız Tanımlar metinleri (17 Aralık 2026)
+**Ne oldu:** Ekranlara "Nabız, Emanet ve Nabız Analiz aynı listeyi kullanır" yazıldı. Emanet, Arıza Defteri'nin ana verisini okumuyor; kendi içe aktarılan bakım dökümüyle çalışıyor. Kullanıcıya da bu yanlış bilgiyle "Emanet'e de düşer" denmişti.
+**Kök neden:** Projeler arası bağ, koda bakılmadan proje hikâyesinden (aynı kurgusal şirket, aynı kodlar) çıkarıldı.
+**Nasıl yakalandı:** Değişikliğin yan etkisini denerken Emanet deposunda `ana-veriler` arandı, bulunamadı.
+**Düzeltme:** Metinler "Nabız ve Nabız Analiz" oldu (ariza-defteri #37, nabiz #55).
+**Kural:** "X şunu kullanır" cümlesi yazılmadan önce X'in deposunda o uç ya da dosya aranır (`grep -rn "/v1/ana-veriler"`). Bulunamazsa cümle yazılmaz.
+**Koruma:** Otomatikleşmedi: depolar arası bağ listesi yok. Öneri: ysfdurak.com'da projeler arası bağları tutan tek bir tablo ve onu depolardaki istemci koduyla karşılaştıran haftalık denetim.
+**Anahtar:** Emanet, Arıza Defteri, ana veri, projeler arası bağ, belge doğruluğu, hafızadan yazma
+
 ## Arayüz
 
 ### Telefonda tablo kelimeleri ortadan bölüyordu
@@ -3064,6 +3074,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Ekranda bir oran gösteriliyorsa, onu oluşturan sayılar aynı ekranda açılabilir olur ve pay ÷ payda = sonuç biçiminde yazılır. Kısaltma tablo başlığında kullanılmaz. Bir bölümde üçten çok bilgi varsa paragraf değil satır/madde olur.
 **Koruma:** `nabiz/tests/v2.test.js` "ekipman OEE ayrıntısı": ekrana giden hesap girdilerinden oranlar yeniden kurulur ve ekrandakiyle aynı çıkmalı. İnceleme yönteminde alan uzmanı sorusu: "bu sayıyı neyle doğrularım?"
 **Anahtar:** Nabız, OEE, kısaltma, nasıl hesaplandı, açıklanabilirlik, bakım takvimi, kör test
+
+### Aynı ekranda iki bölüm aynı şeyi farklı söyledi
+**Nerede:** Arıza Defteri süzgeçli pano (17 Aralık 2026, yayından önce)
+**Ne oldu:** (1) "Kim çözüyor" kartı sorter için "2 kişi" derken "Dikkat çekenler" aynı tipe "tek kişiye bağımlılık" dedi: Murat Kaya %89, ikinci kişi %11'di. (2) Pareto'da çubuklar kendi ölçeğine büyütülmüştü; kümülatif çizginin ilk noktası (%35) aynı türün çubuğunun (%35) altında görünüyordu.
+**Kök neden:** İki yeni ölçü (düzenli çözen kişi, Pareto ölçeği) mevcut ölçülerle karşılaştırılmadan tasarlandı. Eşik (%10) ve ölçek "makul" diye seçildi, ekranda yan yana konunca çelişti.
+**Nasıl yakalandı:** 390 px ekran görüntüsüne alan uzmanı gözüyle bakılırken.
+**Düzeltme:** Eşik en az %15 pay ve en az 3 onarım oldu; Pareto'da çubuk ve çizgi aynı 0–%100 ölçeğe geçti (ariza-defteri #38).
+**Kural:** Aynı soruya cevap veren iki gösterge (bulgu ile kart, çubuk ile çizgi) aynı veriyle aynı sonucu vermeli. Yeni bir eşik konunca aynı kavramın başka yerdeki eşiğiyle karşılaştırılır.
+**Koruma:** `ariza-defteri/tests/pano.test.js` "kim çözüyor": %89/%11 dağılım tek kişi sayılır. Pareto ölçeği için otomatik koruma yok (görsel), ekran görüntüsüne bakmak yayın denetiminin adımı.
+**Anahtar:** Arıza Defteri, pano, Pareto, ölçek, kim çözüyor, tek kişi, tutarlılık, eşik
 
 ## Claude'un çalışma ortamı
 
@@ -3809,3 +3829,23 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Süreç durdururken genel desenle değil, başlatırken alınan kimlikle ya da çalışma klasörüyle seç. "Servise ulaşılamadı" görünce önce o servisin ayakta olduğunu doğrula.
 **Koruma:** Otomatikleşmedi (yerel deneme ortamı); bu kayıt ve `proje-yasam-dongusu` başlangıç okuması.
 **Anahtar:** pkill, süreç, yerel test, Arıza Defteri, yanlış alarm
+
+### Arayüzü değiştirip tarayıcı duman testini yerelde koşmadan PR açtım
+**Nerede:** Claude'un çalışma ortamı · ariza-defteri #38 (17 Aralık 2026)
+**Ne oldu:** Pano yeniden kuruldu; `npm test` ve ekran testleri yerelde geçti ama `tests/tarayici/duman_test.py` koşulmadı. CI'da eski seçiciye (`#pareto li`) ve eski başlığa ("Son kayıtlar") takıldı; İngilizce kipte çevrilmemiş seçenekler de çıktı.
+**Kök neden:** Depodaki test komutlarının bir kısmı `npm test`in dışında (CI iş akışında ayrı adımlar); hangilerinin koşulacağı iş akışından değil hafızadan seçildi.
+**Nasıl yakalandı:** CI (Testler → Tarayıcı duman testi).
+**Düzeltme:** Duman testi yeni bölümlere göre güncellendi, eksik çeviriler eklendi; yerelde geçti.
+**Kural:** Arayüz değişikliğinde PR'dan önce `.github/workflows/*.yml` içindeki bütün test adımları yerelde koşulur (`grep -n "run:" .github/workflows/test.yml`), yalnız `npm test` değil.
+**Koruma:** CI zaten yakalıyor; bu kayıt yalnız boşa giden bir CI turunu önler. `proje-yasam-dongusu` başlangıç okumasında bu bölüm okunur.
+**Anahtar:** duman testi, CI, yerel test, arayüz, seçici, Arıza Defteri
+
+### Telefon taşması ve açılış kayması yerelde değil CI'da çıktı
+**Nerede:** Arıza Defteri süzgeçli pano (ariza-defteri #38, 17 Aralık 2026)
+**Ne oldu:** Yerelde 0 bulgu veren ekran testi CI'da üç turda üç ayrı taşma (360 px İngilizce: ızgara, yan sütun, "kim çözüyor" başlığı) ve 1280 px'te 0,10'u aşan açılış kayması buldu.
+**Kök neden:** Izgara ve esnek kutularda `min-width: 0` / `minmax(0, 1fr)` eksikti; yerel yazı tipi dar olduğu için taşma görünmedi, CI'nın yazı tipinde göründü. Kayma: kart notlarına yalnız yüklenirken 3 satır yer ayrılmıştı, yeni notlar tek satır olunca içerik yukarı kaydı; süzgeç özeti boş başlayıp sonra doluyordu.
+**Nasıl yakalandı:** CI ekran testleri ve `kayma_testi.py`.
+**Düzeltme:** Bütün ızgara sütunları `minmax(0, 1fr)`, kart başlıkları sarar; kart notu ve süzgeç özeti için kalıcı yer ayrıldı.
+**Kural:** Arayüz kuralındaki "taşan ızgara/esnek öğeye min-width: 0" yeni bileşende baştan uygulanır, ekran testi yerelde geçse de. Taşma yerelde aranırken yazı tipi büyütülerek de bakılır (`bypass_csp` ile 18–19 px). Yerelde `kayma_testi.py` de koşulur.
+**Koruma:** CI ekran testleri ve kayma testi zaten var; bu kayıt yerel denetim listesine yazı tipi büyütmeyi ekler.
+**Anahtar:** taşma, min-width, minmax, yazı tipi, CLS, düzen kayması, CI, Arıza Defteri
