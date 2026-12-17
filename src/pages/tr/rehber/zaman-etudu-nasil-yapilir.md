@@ -4,6 +4,7 @@ title: "Zaman etüdü nasıl yapılır? Standart süre hesaplayıcı ve örnek"
 description: "Zaman etüdü adım adım: gözlemleri yapıştır, ortalama, gözlem yeterliliği (t dağılımı), normal ve standart süre hesaplansın. Tempo, tolerans ve depo örneği."
 updated: "2026-12-17"
 image: "/img/video-zaman-etudu/og.jpg"
+alt: "/en/guides/time-study/"
 tool:
   name: "Video İş Etüdü"
   cta: "Bu yazıdaki hesapları videodan, kurulumsuz yapın. Video cihazınızdan çıkmaz."

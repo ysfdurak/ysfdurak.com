@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""İş etüdü rehberlerinin formları (TR): zaman etüdü, iş örneklemesi, hat dengeleme, balık kılçığı + 5 Neden.
+"""İş etüdü rehberlerinin formları (TR, EN; İngilizcesi en_ceviri.py sözlüğünden): zaman etüdü, iş örneklemesi, hat dengeleme, balık kılçığı + 5 Neden.
 
 Her formun boş hâli ve dikim hattı vakasıyla doldurulmuş örneği vardır. Ölçümler scripts/veri/dikim-hatti.json'dan gelir.
 Çalıştırma: python3 scripts/rehber_formlari_etut.py   (openpyxl, playwright + Chromium, LibreOffice ister)
 """
-import io, json
+import io, json, re
 from openpyxl import Workbook
 from openpyxl.formatting.rule import DataBarRule, FormulaRule
 from openpyxl.styles import PatternFill
@@ -13,6 +13,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from rehber_formlari import ACIK, CIKTI, CSS, KOK, KOYU, RISK, H, baski, sonuclu_kaydet, ust, yaz
+from en_ceviri import cevir_isaretleme, cevir_kitap
 from rehber_vaka_grafigi import kilcik
 
 V = json.loads((KOK / 'scripts/veri/dikim-hatti.json').read_text(encoding='utf-8'))
@@ -35,6 +36,11 @@ def dip(ws, r, son, m):
     yaz(ws, f'A{r}', m, renk='5A6772', boy=9, cerceve=False); ws.merge_cells(f'A{r}:{son}{r}'); ws.row_dimensions[r].height = 30
 
 
+EN_AD = {'zaman-etudu': 'time-study', 'is-orneklemesi': 'work-sampling', 'hat-dengeleme': 'line-balancing', 'balik-kilcigi': 'fishbone'}
+def kaydet(wb, ad):
+    sonuclu_kaydet(wb, CIKTI / f'{ad}-formu.xlsx'); cevir_kitap(wb); sonuclu_kaydet(wb, CIKTI / f'{EN_AD[ad]}-worksheet.xlsx')
+
+
 # ---------- Zaman etüdü ----------
 def zaman_xlsx():
     wb = Workbook()
@@ -45,7 +51,7 @@ def zaman_xlsx():
             etiket(ws, h, ad, hv, v, b)
         for a in ('C3:E3', 'F3:G3', 'H3:I3', 'J3:K3', 'L3:M3', 'N3:O3', 'P3:S3', 'T3:Y3'): ws.merge_cells(a)
         liste(ws, 'T3', '"Normal × (1 + tolerans),Normal ÷ (1 − tolerans)"'); ws.row_dimensions[3].height = 22
-        bas(ws, 4, ['No', 'Adım (başlangıç → bitiş anı)', *range(1, 21), 'Ölçüm', 'Ortalama', 'Std. sapma', 'Hata', 'Gereken ölçüm', 'Yeter mi?', 'Tempo', 'Standart süre'])
+        bas(ws, 4, ['No', 'Adım (başlangıç → bitiş anı)', *range(1, 21), 'Adet', 'Ortalama', 'Std. sapma', 'Hata', 'Gereken ölçüm', 'Yeter mi?', 'Tempo', 'Standart süre']); ws.row_dimensions[4].height = 30
         for i in range(15):
             r = 5 + i; a = V['adim'][i] if dolu and i < 13 else None; g = f'C{r}:V{r}'
             yaz(ws, f'A{r}', i + 1, orta=True); yaz(ws, f'B{r}', a and a['ad'], girdi=True, boy=10)
@@ -65,7 +71,7 @@ def zaman_xlsx():
     a = wb.active; a.title = 'Form'; sayfa(a, False); sayfa(wb.create_sheet('Örnek'), True)
     h = wb.create_sheet('Hesap'); yaz(h, 'A1', 'Gereken ölçüm için yardımcı tablo: t ÷ √n', True, cerceve=False); yaz(h, 'A2', 'Güven düzeyi formdan gelir. Bu sayfaya dokunma.', cerceve=False, boy=9); bas(h, 3, ['n', 't ÷ √n'])
     for n in range(2, 501): h[f'A{n + 2}'] = n; h[f'B{n + 2}'] = f'=TINV(1-Form!$J$3,A{n + 2}-1)/SQRT(A{n + 2})'
-    en(h, [12, 14]); h.sheet_state = 'hidden'; sonuclu_kaydet(wb, CIKTI / 'zaman-etudu-formu.xlsx')
+    en(h, [12, 14]); h.sheet_state = 'hidden'; kaydet(wb, 'zaman-etudu')
 
 
 # ---------- İş örneklemesi ----------
@@ -99,7 +105,7 @@ def ornekleme_xlsx():
         yaz(ws, 'F18', 'Gözlem anlarını önceden rastgele seç. Gördüğün ilk anı yaz, düzeltme. Nota nedenini yaz.', renk='5A6772', boy=9, cerceve=False); ws.merge_cells('F18:J20')
         yaz(ws, 'F21', KAYNAK + 'is-orneklemesi-nedir', renk='5A6772', boy=9, cerceve=False); ws.merge_cells('F21:J22')
         en(ws, [6, 9, 20, 26, 3, 20, 10, 16, 10, 10]); ws.freeze_panes = 'A5'; ws.print_title_rows = '4:4'; baski(ws)
-    a = wb.active; a.title = 'Form'; sayfa(a, False); sayfa(wb.create_sheet('Örnek'), True); sonuclu_kaydet(wb, CIKTI / 'is-orneklemesi-formu.xlsx')
+    a = wb.active; a.title = 'Form'; sayfa(a, False); sayfa(wb.create_sheet('Örnek'), True); kaydet(wb, 'is-orneklemesi')
 
 
 # ---------- Hat dengeleme ----------
@@ -130,7 +136,7 @@ def hat_xlsx():
         yaz(ws, 'J22', '=IF(SUM(G6:G20)<>SUM(C6:C25),"İstasyon numarası eksik adım var","")', renk='B42318', boy=10, cerceve=False); ws.merge_cells('J22:K25')
         dip(ws, 27, 'K', 'Aynı kişi iki işi yapabiliyorsa ikisine aynı istasyon numarasını ver. İş sırasını bozma: bir adım, kendinden önceki işin istasyonundan daha küçük numaralı istasyona verilemez. ' + KAYNAK + 'hat-dengeleme-yamazumi')
         en(ws, [5, 34, 10, 10, 3, 10, 10, 8, 12, 16, 24]); tek(ws)
-    a = wb.active; a.title = 'Form'; sayfa(a, None, None); sayfa(wb.create_sheet('Örnek önce'), hat_satir(False), [1] * 13); sayfa(wb.create_sheet('Örnek sonra'), hat_satir(True), KISI); sonuclu_kaydet(wb, CIKTI / 'hat-dengeleme-formu.xlsx')
+    a = wb.active; a.title = 'Form'; sayfa(a, None, None); sayfa(wb.create_sheet('Örnek önce'), hat_satir(False), [1] * 13); sayfa(wb.create_sheet('Örnek sonra'), hat_satir(True), KISI); kaydet(wb, 'hat-dengeleme')
 
 
 # ---------- Balık kılçığı ----------
@@ -171,7 +177,7 @@ def kilcik_xlsx():
         en(c, [26, 4, 26, 4, 26, 4, 30])
         for r in range(4, 16): c.row_dimensions[r].height = 5 if r in (9, 10) else 24
         tek(c)
-    a = wb.active; a.title = 'Form'; sayfa(a, False); sayfa(wb.create_sheet('Örnek'), True); sonuclu_kaydet(wb, CIKTI / 'balik-kilcigi-formu.xlsx')
+    a = wb.active; a.title = 'Form'; sayfa(a, False); sayfa(wb.create_sheet('Örnek'), True); kaydet(wb, 'balik-kilcigi')
 
 
 # ---------- PDF: 1. sayfa boş, 2. sayfa dolu örnek ----------
@@ -202,19 +208,25 @@ def kilcik_h(d):
     kan = [(a, *k) for a, k in KANIT.items()] if d else [(None,) * 4] * 4
     return sayfa_h('BALIK KILÇIĞI VE KÖK NEDEN FORMU', d, kunye(('Sorun', 'Ara stok yığılması' if d else ''), ('Katılanlar', ''), ('Tarih', '')) + cizim + tablo(['Olası neden', 'Ölçtük / gördük / tahmin', 'Eldeki kanıt', 'Sıradaki iş'], kan, '') + ('' if d else '<div style="height:2mm"></div>' + tablo(['1. Neden?', '2. Neden?', '3. Neden?', '4. Neden?', 'Kök neden'], [(None,) * 5]).replace('<td>', '<td style="height:13mm;width:20%">')), '5-neden-balik-kilcigi')
 def pdfler():
+    gorsel = KOK / 'public/img/rehber/formlar'; gorsel.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch(); s = b.new_page()
-        for ad, f in (('zaman-etudu-formu', zaman_h), ('is-orneklemesi-formu', ornekleme_h), ('hat-dengeleme-formu', hat_h), ('balik-kilcigi-formu', kilcik_h)):
-            h = f(False) + f(True); baslik = h.split('<h1>')[1].split('</h1>')[0]
-            s.set_content(f"<!doctype html><html lang='tr'><head><title>{baslik} | Yusuf Durak</title><style>{EK}</style></head><body>{h}</body></html>")
-            s.pdf(path=str(CIKTI / f'{ad}.pdf'), prefer_css_page_size=True, print_background=True, tagged=True)
-            if ad != 'balik-kilcigi-formu':
-                s.set_viewport_size({'width': 1060, 'height': 700}); s.set_content(f"<!doctype html><html lang='tr'><head><style>{EK}body{{padding:16px}}</style></head><body>{f(True)}</body></html>")
-                png = s.screenshot(full_page=True, scale='css'); yol = KOK / f'public/img/rehber/formlar/{ad}.webp'; yol.parent.mkdir(parents=True, exist_ok=True)
-                im = Image.open(io.BytesIO(png)); im.save(yol, 'WEBP', quality=82); print(yol.name, im.size)
+        for ad, f in (('zaman-etudu', zaman_h), ('is-orneklemesi', ornekleme_h), ('hat-dengeleme', hat_h), ('balik-kilcigi', kilcik_h)):
+            for dil in ('tr', 'en'):
+                ce = (lambda x: x) if dil == 'tr' else en_html
+                yol = f'{ad}-formu' if dil == 'tr' else f'{EN_AD[ad]}-worksheet'; h = ce(f(False) + f(True)); baslik = h.split('<h1>')[1].split('</h1>')[0]
+                s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik} | Yusuf Durak</title><style>{EK}</style></head><body>{h}</body></html>")
+                s.pdf(path=str(CIKTI / f'{yol}.pdf'), prefer_css_page_size=True, print_background=True, tagged=True)
+                if ad != 'balik-kilcigi':
+                    s.set_viewport_size({'width': 1060, 'height': 600}); s.set_content(f"<!doctype html><html lang='{dil}'><head><style>{EK}body{{padding:16px}}</style></head><body>{ce(f(True))}</body></html>")
+                    im = Image.open(io.BytesIO(s.screenshot(full_page=True))); im.save(gorsel / f'{yol}.webp', 'WEBP', quality=82); print(yol, im.size)
         b.close()
+def en_html(x):
+    stil = re.findall(r'<style>.*?</style>', x); x = re.sub(r'<style>.*?</style>', '<style></style>', x); x = cevir_isaretleme('>' + x + '<')[1:-1]
+    for k in stil: x = x.replace('<style></style>', k, 1)
+    return x
 
 
 if __name__ == '__main__':
     for f in (zaman_xlsx, ornekleme_xlsx, hat_xlsx, kilcik_xlsx, pdfler): f()
-    for ad in ('zaman-etudu', 'is-orneklemesi', 'hat-dengeleme', 'balik-kilcigi'): print(ad, *[(CIKTI / f'{ad}-formu.{u}').stat().st_size for u in ('xlsx', 'pdf')])
+    for ad, en in EN_AD.items(): print(ad, *[(CIKTI / x).stat().st_size for x in (f'{ad}-formu.xlsx', f'{ad}-formu.pdf', f'{en}-worksheet.xlsx', f'{en}-worksheet.pdf')])

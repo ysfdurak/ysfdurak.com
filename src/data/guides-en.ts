@@ -23,8 +23,14 @@ export const GUIDE_GROUPS_EN = [
   {
     id: 'time-study', no: '02', colour: 'teal',
     title: 'Time study and line balancing',
-    summary: 'Takt time, station loads, balance efficiency and the Yamazumi chart, with a packing line rebalanced from measured times.',
+    summary: 'Time study, work sampling, takt time, balance efficiency and the Yamazumi chart, worked through on one real 13-step sewing line, with free worksheets.',
     tool: { name: 'Video Work Study', url: 'https://zaman-etudu.ysfdurak.com/?lang=en' },
+  },
+  {
+    id: 'quality', no: '03', colour: 'purple',
+    title: 'Root cause analysis',
+    summary: 'Collecting possible causes with a fishbone diagram, checking them against evidence and asking why five times, with a worksheet you can fill in on the page.',
+    tool: { name: 'İvme', url: 'https://ivme-en.ysfdurak.com/' },
   },
 ] as const;
 

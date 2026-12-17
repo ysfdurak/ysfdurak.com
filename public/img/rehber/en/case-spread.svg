@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 384" width="560" height="384" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="560" height="384" fill="#fff"/>
+<line x1="64" y1="14" x2="64" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64.0" y="368.0" text-anchor="middle" fill="#475569">−30%</text>
+<line x1="172" y1="14" x2="172" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="172.0" y="368.0" text-anchor="middle" fill="#475569">−15%</text>
+<line x1="280" y1="14" x2="280" y2="344" stroke="#64748b" stroke-width="2"/>
+<text x="280.0" y="368.0" text-anchor="middle" fill="#475569">mean</text>
+<line x1="388" y1="14" x2="388" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="388.0" y="368.0" text-anchor="middle" fill="#475569">+15%</text>
+<line x1="496" y1="14" x2="496" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="496.0" y="368.0" text-anchor="middle" fill="#475569">+30%</text>
+<text x="20" y="36" font-weight="700" stroke="#fff" stroke-width="6" paint-order="stroke">Neck binding</text>
+<text x="540" y="36" font-weight="700" text-anchor="end" fill="#1f5f8b" stroke="#fff" stroke-width="6" paint-order="stroke">9 readings needed</text>
+<circle cx="184.7" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="216.5" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="216.5" cy="94" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="248.2" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="248.2" cy="94" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="248.2" cy="80" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="258.8" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="269.4" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="269.4" cy="94" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="290.6" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="290.6" cy="94" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="290.6" cy="80" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="301.2" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="301.2" cy="94" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="301.2" cy="80" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="311.8" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="322.4" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="322.4" cy="94" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="332.9" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<circle cx="375.3" cy="108" r="6.5" fill="#1f5f8b" fill-opacity=".8" stroke="#fff"/>
+<line x1="20" y1="116" x2="540" y2="116" stroke="#94a3b8"/>
+<text x="20" y="148" font-weight="700" stroke="#fff" stroke-width="6" paint-order="stroke">Shoulder tack</text>
+<text x="540" y="148" font-weight="700" text-anchor="end" fill="#c2410c" stroke="#fff" stroke-width="6" paint-order="stroke">27 readings needed</text>
+<circle cx="75.1" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="168.8" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="168.8" cy="206" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="215.6" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="215.6" cy="206" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="239.0" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="239.0" cy="206" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="239.0" cy="192" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="262.4" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="285.9" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="285.9" cy="206" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="309.3" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="309.3" cy="206" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="309.3" cy="192" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="309.3" cy="178" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="332.7" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="379.5" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="379.5" cy="206" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="426.3" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="449.8" cy="220" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<line x1="20" y1="228" x2="540" y2="228" stroke="#94a3b8"/>
+<text x="20" y="260" font-weight="700" stroke="#fff" stroke-width="6" paint-order="stroke">Join casing ends</text>
+<text x="540" y="260" font-weight="700" text-anchor="end" fill="#c2410c" stroke="#fff" stroke-width="6" paint-order="stroke">39 readings needed</text>
+<circle cx="119.8" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="156.6" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="156.6" cy="318" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="174.9" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="193.3" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="193.3" cy="318" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="202.4" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="211.6" cy="318" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="239.2" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="248.3" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="257.5" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="275.9" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="303.4" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="321.8" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="376.8" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="386.0" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="404.4" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="450.2" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="459.4" cy="318" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<circle cx="468.6" cy="332" r="6.5" fill="#c2410c" fill-opacity=".8" stroke="#fff"/>
+<line x1="20" y1="340" x2="540" y2="340" stroke="#94a3b8"/>
+</svg>

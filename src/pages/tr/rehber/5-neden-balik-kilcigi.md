@@ -3,6 +3,7 @@ layout: ../../../layouts/Guide.astro
 title: "5 Neden ve balık kılçığı (Ishikawa) diyagramı: kök neden analizi örneği"
 description: "Kök neden analizi adım adım: balık kılçığıyla olası nedenleri toplama, kanıtla eleme, 5 Neden ile derine inme. Dikim hattı vakası, Taiichi Ohno'nun duran makine örneği ve ücretsiz form."
 updated: "2026-12-17"
+alt: "/en/guides/fishbone-5-whys/"
 tool:
   name: "İvme – Öneri ve Kaizen Merkezi"
   cta: "Kök nedenden çıkan iyileştirmeyi öneri olarak kaydedin; sorumlusunu, tarihini ve kazancını takip edin."

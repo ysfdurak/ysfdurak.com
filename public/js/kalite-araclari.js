@@ -16,11 +16,12 @@
     (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
+  var EN = /^en/i.test(document.documentElement.lang || ''), D = function (t, e) { return EN ? e : t; };   // İngilizcesi olan araç: 5neden
   function oku(anahtar) { try { return JSON.parse(localStorage.getItem(anahtar) || 'null'); } catch (e) { return null; } }
   function yaz(anahtar, v) { try { localStorage.setItem(anahtar, JSON.stringify(v)); } catch (e) { /* gizli mod: sessizce geç */ } }
   function csvIndir(ad, satirlar) {
     var metin = '﻿' + satirlar.map(function (s) {
-      return s.map(function (h) { h = String(h == null ? '' : h); if (/^[=+\-@\t\r]/.test(h)) h = "'" + h; /* Excel formül olarak çalıştırmasın */ return /[;"\n]/.test(h) ? '"' + h.replace(/"/g, '""') + '"' : h; }).join(';');
+      return s.map(function (h) { h = String(h == null ? '' : h); if (/^[=+\-@\t\r]/.test(h)) h = "'" + h; /* Excel formül olarak çalıştırmasın */ return (EN ? /[,"\n]/ : /[;"\n]/).test(h) ? '"' + h.replace(/"/g, '""') + '"' : h; }).join(EN ? ',' : ';');
     }).join('\r\n');
     var a = el('a', { href: URL.createObjectURL(new Blob([metin], { type: 'text/csv;charset=utf-8' })), download: ad });
     document.body.appendChild(a); a.click();
@@ -41,12 +42,12 @@
     kok.replaceChildren();
     kok.appendChild(el('div', { class: 'ka-baslik' }, [el('strong', { text: baslik }), el('span', { text: aciklama })]));
     var govde = el('div', { class: 'ka-govde' }); kok.appendChild(govde);
-    kok.appendChild(el('p', { class: 'ka-not', text: 'Girdiğin bilgiler yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez.' }));
+    kok.appendChild(el('p', { class: 'ka-not', text: D('Girdiğin bilgiler yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez.', 'What you type stays in this browser and is never sent anywhere.') }));
     return govde;
   }
   // Örnek, doldurulmuş formun üzerine sormadan yazılmaz (temizle düğmeleriyle aynı onay).
-  function ornekOnayi(dolu) { return !dolu || window.confirm('Yazdıkların silinip yerine örnek gelsin mi?'); }
-  function kunye() { return el('p', { class: 'ka-kunye', text: 'İş / istasyon: ____________________   Hazırlayan: ____________________   Tarih: ' + trTarih(gunEkle(0)) }); }
+  function ornekOnayi(dolu) { return !dolu || window.confirm(D('Yazdıkların silinip yerine örnek gelsin mi?', 'Replace what you typed with the example?')); }
+  function kunye() { return el('p', { class: 'ka-kunye', text: D('İş / istasyon: ____________________   Hazırlayan: ____________________   Tarih: ' + trTarih(gunEkle(0)), 'Job / station: ____________________   Prepared by: ____________________   Date: ____________________') }); }
   function tablo(basliklar, satirlar, sinif) {
     return el('table', sinif ? { class: sinif } : null, [
       el('thead', null, [el('tr', null, basliklar.map(function (b) { return el('th', { text: b }); }))]),
@@ -233,53 +234,60 @@
   }
 
   // ---------- 3. Balık kılçığı + 5 Neden ----------
-  var DALLAR = [['insan', 'İnsan'], ['makine', 'Makine'], ['yontem', 'Yöntem'], ['malzeme', 'Malzeme'], ['olcum', 'Ölçüm'], ['cevre', 'Çevre']];
+  var DALLAR = [['insan', D('İnsan', 'People')], ['makine', D('Makine', 'Machine')], ['yontem', D('Yöntem', 'Method')], ['malzeme', D('Malzeme', 'Material')], ['olcum', D('Ölçüm', 'Measurement')], ['cevre', D('Çevre', 'Environment')]];
   // Zincir: Ohno (1988), Toyota Production System, s. 17. Dallardaki diğer olası nedenler örnek için eklendi.
-  var BK_ORNEK = {
+  var BK_ORNEK = !EN ? {
     problem: 'Makine durdu',
     insan: 'Yağ kontrolü atlanmış', makine: 'Yatak yağsız\nPompa mili aşınmış', yontem: 'Bakım planında pompa yok',
     malzeme: 'Yağa metal talaşı karışmış', olcum: 'Yağ basıncı izlenmiyor', cevre: 'Talaşlı ortam',
     zincir: ['Aşırı yük oluştu, sigorta attı', 'Yatak yeterince yağlanmıyor', 'Yağ pompası yeterince basmıyor', 'Pompa mili aşınmış, boşluk yapıyor', 'Süzgeç takılı değil, metal talaşı giriyor'],
     dogrulandi: true, kanit: 'Pompa söküldü: mil aşınmış, içinde metal talaşı var',
     onlem: 'Pompaya süzgeç tak (hemen); aynı tip makinelerde süzgeci kontrol et (kalıcı)'
+  } : {
+    problem: 'The machine stopped',
+    insan: 'Oil check skipped', makine: 'Bearing running dry\nPump shaft worn', yontem: 'Pump missing from the service plan',
+    malzeme: 'Metal scrap in the oil', olcum: 'Oil pressure not monitored', cevre: 'Scrap around the machine',
+    zincir: ['An overload blew the fuse', 'The bearing was short of lubrication', 'The oil pump was not drawing enough', 'The pump shaft was worn and loose', 'There was no strainer, so metal scrap got in'],
+    dogrulandi: true, kanit: 'Pump opened: worn shaft, metal scrap inside',
+    onlem: 'Fit a strainer to the pump (now); check the strainer on every similar machine (permanent)'
   };
   function besNedenAraci(kok) {
-    var ANAHTAR = 'ka-5neden-v1';
+    var ANAHTAR = 'ka-5neden-v1' + D('', '-en'), BK = D('Balık kılçığı', 'Fishbone');
     var veri = oku(ANAHTAR) || { zincir: [] };
-    var govde = kabuk(kok, 'Balık kılçığı ve 5 Neden', 'Olası nedenleri altı dala yaz, en güçlü olandan "neden?" diye sorarak kök nedene in.');
+    var govde = kabuk(kok, D('Balık kılçığı ve 5 Neden', 'Fishbone and 5 Whys'), D('Olası nedenleri altı dala yaz, en güçlü olandan "neden?" diye sorarak kök nedene in.', 'Write possible causes on six branches, then ask why from the strongest one down to the root cause.'));
     var g = {};
-    g.problem = el('input', { type: 'text', maxlength: '140', placeholder: 'ör. 3 numaralı makine bu ay 4 kez durdu' });
-    govde.appendChild(alan('Problem (ölçülebilir, kişiden bağımsız)', g.problem));
+    g.problem = el('input', { type: 'text', maxlength: '140', placeholder: D('ör. 3 numaralı makine bu ay 4 kez durdu', 'e.g. Machine 3 stopped 4 times this month') });
+    govde.appendChild(alan(D('Problem (ölçülebilir, kişiden bağımsız)', 'Problem (measurable, no names)'), g.problem));
     var dallar = el('div', { class: 'ka-izgara ka-dallar' });
     DALLAR.forEach(function (d) {
-      g[d[0]] = el('textarea', { rows: '2', maxlength: '600', placeholder: 'Her satıra bir olası neden' });
+      g[d[0]] = el('textarea', { rows: '2', maxlength: '600', placeholder: D('Her satıra bir olası neden', 'One possible cause per line') });
       dallar.appendChild(alan(d[1], g[d[0]]));
     });
     govde.appendChild(dallar);
     var sema = el('div', { class: 'ka-balik', role: 'img' });
     govde.appendChild(sema);
-    govde.appendChild(el('h4', { class: 'ka-ara', text: '5 Neden zinciri' }));
+    govde.appendChild(el('h4', { class: 'ka-ara', text: D('5 Neden zinciri', '5 Whys chain') }));
     var zincirKap = el('ol', { class: 'ka-zincir' });
     govde.appendChild(zincirKap);
     g.dogrulandi = el('input', { type: 'checkbox' });
-    g.kanit = el('input', { type: 'text', maxlength: '200', placeholder: 'ör. 4 duruşun 3’ünde pompa yağ basmıyordu' });
-    g.onlem = el('input', { type: 'text', maxlength: '200', placeholder: 'Kök nedeni ortadan kaldıran önlem' });
-    govde.appendChild(el('label', { class: 'ka-onay' }, [g.dogrulandi, ' Seçilen neden veriyle doğrulandı']));
-    govde.appendChild(el('div', { class: 'ka-izgara' }, [alan('Kanıt (hangi veri?)', g.kanit), alan('Önlem', g.onlem)]));
+    g.kanit = el('input', { type: 'text', maxlength: '200', placeholder: D('ör. 4 duruşun 3’ünde pompa yağ basmıyordu', 'e.g. the pump was dry in 3 of 4 stops') });
+    g.onlem = el('input', { type: 'text', maxlength: '200', placeholder: D('Kök nedeni ortadan kaldıran önlem', 'What removes the root cause') });
+    govde.appendChild(el('label', { class: 'ka-onay' }, [g.dogrulandi, D(' Seçilen neden veriyle doğrulandı', ' The chosen cause is verified with data')]));
+    govde.appendChild(el('div', { class: 'ka-izgara' }, [alan(D('Kanıt (hangi veri?)', 'Evidence (which data?)'), g.kanit), alan(D('Önlem', 'Countermeasure'), g.onlem)]));
     var durum = el('div', { class: 'ka-sonuc', 'aria-live': 'polite' });
     govde.appendChild(durum);
     govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
-      dugme('Örneği yükle', function () {
+      dugme(D('Örneği yükle', 'Load the example'), function () {
         if (!ornekOnayi(veri.dogrulandi || Object.keys(g).some(function (k) { return k !== 'dogrulandi' && g[k].value.trim(); }) || veri.zincir.some(function (z) { return z && z.trim(); }))) return;
         veri = JSON.parse(JSON.stringify(BK_ORNEK)); doldur(); kaydet(); }),
-      dugme('Excel\'e indir (CSV)', function () { csvIndir('kok-neden.csv', csvSatirlari()); }, true), dugme('Yazdır', function () { yazdir(kok, ozet()); }),
-      dugme('Temizle', function () { if (window.confirm('Çalışma temizlensin mi?')) { veri = { zincir: [] }; doldur(); kaydet(); } })
+      dugme(D('Excel\'e indir (CSV)', 'Download for Excel (CSV)'), function () { csvIndir(D('kok-neden.csv', 'root-cause.csv'), csvSatirlari()); }, true), dugme(D('Yazdır', 'Print'), function () { yazdir(kok, ozet()); }),
+      dugme(D('Temizle', 'Clear'), function () { if (window.confirm(D('Çalışma temizlensin mi?', 'Clear this worksheet?'))) { veri = { zincir: [] }; doldur(); kaydet(); } })
     ]));
-    var ekleDugme = dugme('+ Bir neden daha sor', function () { if (sorular.length < 7) { yeniSoru(''); etiketle(); sorular[sorular.length - 1].inp.focus(); } });
+    var ekleDugme = dugme(D('+ Bir neden daha sor', '+ Ask why once more'), function () { if (sorular.length < 7) { yeniSoru(''); etiketle(); sorular[sorular.length - 1].inp.focus(); } });
     zincirKap.after(ekleDugme);
     var sorular = [];
     function yeniSoru(v) {
-      var i = sorular.length, inp = el('input', { type: 'text', maxlength: '200', placeholder: 'Cevap' }), soru = el('span', { class: 'ka-soru' });
+      var i = sorular.length, inp = el('input', { type: 'text', maxlength: '200', placeholder: D('Cevap', 'Answer') }), soru = el('span', { class: 'ka-soru' });
       inp.value = v || '';
       inp.addEventListener('input', function () { veri.zincir[i] = inp.value; kaydet(); etiketle(); });
       sorular.push({ inp: inp, soru: soru });
@@ -287,7 +295,7 @@
       ekleDugme.hidden = sorular.length >= 7;
     }
     function etiketle() {
-      sorular.forEach(function (q, i) { var once = i === 0 ? (g.problem.value.trim() || 'Problem') : (sorular[i - 1].inp.value.trim() || '…'); q.soru.textContent = 'Neden: ' + once + '?'; });
+      sorular.forEach(function (q, i) { var once = i === 0 ? (g.problem.value.trim() || 'Problem') : (sorular[i - 1].inp.value.trim() || '…'); q.soru.textContent = D('Neden: ' + once + '?', 'Why: ' + once + '?'); });
     }
     function zincirCiz() {
       zincirKap.replaceChildren(); sorular = [];
@@ -298,7 +306,7 @@
     function liste(ad) { return (veri[ad] || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
     function semaCiz() {
       sema.replaceChildren();
-      sema.setAttribute('aria-label', 'Balık kılçığı: ' + (veri.problem || 'problem girilmedi'));
+      sema.setAttribute('aria-label', D('Balık kılçığı: ' + (veri.problem || 'problem girilmedi'), 'Fishbone: ' + (veri.problem || 'no problem entered')));
       var ust = el('div', { class: 'ka-balik-sira' }), alt = el('div', { class: 'ka-balik-sira' });
       DALLAR.forEach(function (d, i) {
         var ul = el('ul'); liste(d[0]).forEach(function (s) { ul.appendChild(el('li', { text: s })); });
@@ -312,13 +320,13 @@
     function kokNeden() { var z = veri.zincir.filter(function (s) { return s && s.trim(); }); return z.length ? z[z.length - 1] : ''; }
     function durumCiz() {
       var k = kokNeden(), n = veri.zincir.filter(function (s) { return s && s.trim(); }).length;
-      durum.replaceChildren(el('span', { class: 'ka-rpn', text: k ? 'Kök neden adayı: ' + k : 'Zinciri doldurdukça son cevap kök neden adayı olur.' }));
-      if (k && /insan hatası|dikkatsiz|ihmal|unuttu/i.test(k)) durum.appendChild(el('span', { class: 'ka-rozet orta', text: 'İnsan hatasında durma: sistem bu hataya neden izin verdi?' }));
-      if (k && /hava|yağmur|şans|tesadüf/i.test(k)) durum.appendChild(el('span', { class: 'ka-rozet orta', text: 'Kontrol dışı bir nedende durma: bir neden daha sor.' }));
-      if (k && n < 3) durum.appendChild(el('span', { class: 'ka-rozet orta', text: 'Zincir kısa: belirtiyi değil nedeni bulduğundan emin ol.' }));
-      if (k && !veri.dogrulandi) durum.appendChild(el('span', { class: 'ka-rozet orta', text: 'Henüz doğrulanmadı: veriyle desteklenmeden kök neden sayılmaz.' }));
-      if (k && veri.dogrulandi && !veri.onlem) durum.appendChild(el('span', { class: 'ka-rozet orta', text: 'Önlem boş: kök nedeni ortadan kaldıracak önlemi yaz.' }));
-      if (k && veri.dogrulandi && veri.onlem && n >= 3) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: 'Doğrulanmış kök neden ve önlem hazır. Önlemden sonra aynı ölçüye tekrar bak.' }));
+      durum.replaceChildren(el('span', { class: 'ka-rpn', text: k ? D('Kök neden adayı: ' + k, 'Root cause candidate: ' + k) : D('Zinciri doldurdukça son cevap kök neden adayı olur.', 'As you fill in the chain, the last answer becomes the root cause candidate.') }));
+      if (k && /insan hatası|dikkatsiz|ihmal|unuttu|human error|careless|negligen|forgot/i.test(k)) durum.appendChild(el('span', { class: 'ka-rozet orta', text: D('İnsan hatasında durma: sistem bu hataya neden izin verdi?', 'Do not stop at human error: why did the system allow it?') }));
+      if (k && /hava|yağmur|şans|tesadüf|\b(weather|rain|bad luck|chance)\b/i.test(k)) durum.appendChild(el('span', { class: 'ka-rozet orta', text: D('Kontrol dışı bir nedende durma: bir neden daha sor.', 'Do not stop at something outside your control: ask why once more.') }));
+      if (k && n < 3) durum.appendChild(el('span', { class: 'ka-rozet orta', text: D('Zincir kısa: belirtiyi değil nedeni bulduğundan emin ol.', 'Short chain: make sure this is a cause and not a symptom.') }));
+      if (k && !veri.dogrulandi) durum.appendChild(el('span', { class: 'ka-rozet orta', text: D('Henüz doğrulanmadı: veriyle desteklenmeden kök neden sayılmaz.', 'Not verified yet: without data it is not a root cause.') }));
+      if (k && veri.dogrulandi && !veri.onlem) durum.appendChild(el('span', { class: 'ka-rozet orta', text: D('Önlem boş: kök nedeni ortadan kaldıracak önlemi yaz.', 'No countermeasure yet: write what will remove the root cause.') }));
+      if (k && veri.dogrulandi && veri.onlem && n >= 3) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: D('Doğrulanmış kök neden ve önlem hazır. Önlemden sonra aynı ölçüye tekrar bak.', 'Verified root cause and countermeasure ready. Check the same measure again afterwards.') }));
     }
     function doldur() {
       ['problem', 'kanit', 'onlem'].concat(DALLAR.map(function (d) { return d[0]; })).forEach(function (k) { g[k].value = veri[k] || ''; });
@@ -334,16 +342,16 @@
     Object.keys(g).forEach(function (k) { g[k].addEventListener(k === 'dogrulandi' ? 'change' : 'input', kaydet); });
     g.problem.addEventListener('input', function () { etiketle(); });
     function csvSatirlari() {
-      var r = [['Bölüm', 'Madde', 'İçerik'], ['Problem', '', veri.problem || '']];
-      DALLAR.forEach(function (d) { liste(d[0]).forEach(function (s) { r.push(['Balık kılçığı', d[1], s]); }); });
-      veri.zincir.forEach(function (s, i) { if (s) r.push(['5 Neden', String(i + 1) + '. neden', s]); });
-      r.push(['Sonuç', 'Kök neden', kokNeden()], ['Sonuç', 'Veriyle doğrulandı', veri.dogrulandi ? 'Evet' : 'Hayır'], ['Sonuç', 'Kanıt', veri.kanit || ''], ['Sonuç', 'Önlem', veri.onlem || '']);
+      var r = [D(['Bölüm', 'Madde', 'İçerik'], ['Section', 'Item', 'Content']), ['Problem', '', veri.problem || '']];
+      DALLAR.forEach(function (d) { liste(d[0]).forEach(function (s) { r.push([BK, d[1], s]); }); });
+      veri.zincir.forEach(function (s, i) { if (s) r.push([D('5 Neden', '5 Whys'), D(String(i + 1) + '. neden', 'Why ' + (i + 1)), s]); });
+      var SN = D('Sonuç', 'Result'); r.push([SN, D('Kök neden', 'Root cause'), kokNeden()], [SN, D('Veriyle doğrulandı', 'Verified with data'), veri.dogrulandi ? D('Evet', 'Yes') : D('Hayır', 'No')], [SN, D('Kanıt', 'Evidence'), veri.kanit || ''], [SN, D('Önlem', 'Countermeasure'), veri.onlem || '']);
       return r;
     }
     function ozet() {
-      var d = el('div', null, [el('h2', { text: 'Kök neden analizi: ' + (veri.problem || 'problem girilmedi') }), kunye()]);
+      var d = el('div', null, [el('h2', { text: D('Kök neden analizi: ' + (veri.problem || 'problem girilmedi'), 'Root cause analysis: ' + (veri.problem || 'no problem entered')) }), kunye()]);
       var kopya = sema.cloneNode(true); d.appendChild(kopya);
-      var c = csvSatirlari(); d.appendChild(tablo(c[0], c.slice(1).filter(function (s) { return s[0] !== 'Balık kılçığı'; })));
+      var c = csvSatirlari(); d.appendChild(tablo(c[0], c.slice(1).filter(function (s) { return s[0] !== BK; })));
       return d;
     }
     doldur();
@@ -543,7 +551,8 @@
   // Ölçüm: hangi araç düğmesi kullanıldı (içerik değil, yalnız iş adı). Ölçüm kapalıysa kuyruk boşa düşer.
   var IS = { 'Örneği yükle': 'ornek', 'Örneği doldur': 'ornek', 'Yazdır': 'yazdir', 'Yazdır / PDF': 'yazdir', 'Excel\'e indir (CSV)': 'csv',
     'Aksiyonları Excel\'e indir (CSV)': 'csv', 'E-posta metnini kopyala': 'eposta', 'Boş şablonu yazdır': 'sablon',
-    'Satırı tabloya ekle': 'ekle', 'Aksiyonu ekle': 'ekle', '+ Bir neden daha sor': 'neden' };
+    'Satırı tabloya ekle': 'ekle', 'Aksiyonu ekle': 'ekle', '+ Bir neden daha sor': 'neden',
+    'Load the example': 'ornek', 'Print': 'yazdir', 'Download for Excel (CSV)': 'csv', '+ Ask why once more': 'neden' };
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('.ka[data-arac] button');
     if (!b) return;

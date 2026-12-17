@@ -4,6 +4,7 @@ title: "İş örneklemesi nedir? Gözlem sayısı ve güven aralığı (örnekli
 description: "İş örneklemesi (work sampling) adım adım: rastgele anlarda gözlem, kategori payları, güven aralığı ve gereken gözlem sayısı. Forklift operatörü örneğiyle hesap."
 updated: "2026-12-17"
 image: "/img/video-zaman-etudu/og.jpg"
+alt: "/en/guides/work-sampling/"
 tool:
   name: "Video İş Etüdü"
   cta: "İş örneklemesini videodan yapın: rastgele anlar, kategori payları ve gereken gözlem sayısı otomatik."

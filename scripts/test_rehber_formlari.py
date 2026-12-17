@@ -20,7 +20,7 @@ def ac(ad, **k): return load_workbook(DOSYA / ad, **k)
 class Kayitli(unittest.TestCase):
     def test_her_formulun_sonucu_dosyada(self):
         """Yeniden hesaplamayan görüntüleyici formül hücresini boş gösteriyordu: sonuç <v> olarak yazılı olmalı."""
-        self.assertEqual(len(XLSX), 24)
+        self.assertEqual(len(XLSX), 28)
         for yol in XLSX:
             f, v = load_workbook(yol), load_workbook(yol, data_only=True)
             n = 0
@@ -63,6 +63,20 @@ class Kayitli(unittest.TestCase):
         self.assertEqual(al('balik-kilcigi-formu.xlsx', 'Örnek çizim', 'G7 A4 A5'), ['Ara stok yığılması', 'Yerleşim', 'kötü yerleşim'])
         for ad, h in (('zaman-etudu-formu.xlsx', 'AA5 AB5 AD5 AD20'), ('is-orneklemesi-formu.xlsx', 'G14 G15'), ('hat-dengeleme-formu.xlsx', 'K3 I22 I23 I24 I25 J22')):
             self.assertTrue(all(x in (None, '') for x in al(ad, 'Form', h)), ad)
+
+    def test_etut_formlari_ingilizcesi_ayni_sonucu_verir(self):
+        """en_ceviri.py: İngilizce formun her sayısı Türkçesiyle aynı; formül metni ya da sayfa adı çevrilirken başvuru kopmamış."""
+        for tr, en in (('zaman-etudu', 'time-study'), ('is-orneklemesi', 'work-sampling'), ('hat-dengeleme', 'line-balancing'), ('balik-kilcigi', 'fishbone')):
+            a, b = ac(f'{tr}-formu.xlsx', data_only=True), ac(f'{en}-worksheet.xlsx', data_only=True); self.assertEqual(len(a.worksheets), len(b.worksheets)); n = 0
+            for x, y in zip(a.worksheets, b.worksheets):
+                for satir in x.iter_rows():
+                    for c in satir:
+                        v = y[c.coordinate].value; n += isinstance(c.value, (int, float))
+                        if isinstance(c.value, (int, float)): self.assertEqual(v, c.value, f'{en} {y.title}!{c.coordinate}')
+                        else: self.assertEqual(v in (None, ''), c.value in (None, ''), f'{en} {y.title}!{c.coordinate}')
+            self.assertTrue(n or tr == 'balik-kilcigi', en)
+        self.assertEqual([ac('time-study-worksheet.xlsx', data_only=True)['Example'][h].value for h in ('AB8', 'AB9')], ['No', 'Yes'])
+        self.assertEqual(ac('fishbone-worksheet.xlsx', data_only=True)['Example diagram']['G7'].value, 'Work piles up')
 
     def test_rehberlerdeki_form_baglantilari(self):
         """Sayfadaki her form bağlantısının dosyası var, her dosyanın bağlantısı var."""
