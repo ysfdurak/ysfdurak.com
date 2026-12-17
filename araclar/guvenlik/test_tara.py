@@ -36,6 +36,19 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class AuditKomutu(unittest.TestCase):
+    """Hata defteri "Paket taraması imaja giren araçları görmüyordu"."""
+    def test_imaj_butun_paketleri_aliyorsa_hepsi_denetlenir(self):
+        tam = 'COPY --from=derleme /kaynak/node_modules ./node_modules\n'
+        self.assertNotIn('--prod', tara.audit_komutu('pnpm-lock.yaml', [tam]))
+        self.assertNotIn('--omit=dev', tara.audit_komutu('package-lock.json', [tam]))
+
+    def test_ayiklanan_ya_da_imajsiz_depoda_yalniz_calisma_paketleri(self):
+        self.assertIn('--omit=dev', tara.audit_komutu('package-lock.json', []))
+        self.assertIn('--omit=dev', tara.audit_komutu('package-lock.json', ['RUN npm ci --omit=dev\nCOPY --from=d /a/node_modules ./node_modules\n']))
+        self.assertIn('--prod', tara.audit_komutu('pnpm-lock.yaml', []))
+
+
 class UrlTry(unittest.TestCase):
     """Hata defteri "Tek bir bozuk adres ölçüm servisini kapatıyordu": new URL(req.url) try dışında."""
     def bul(self, govde):

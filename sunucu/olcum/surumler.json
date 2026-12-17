@@ -1,9 +1,9 @@
 {
   "_aciklama": "Kurum kurulumlarının sürüm kontrolü (src/kurulum.js). Yeni sürüm yayınlanınca güncellenir; güvenlik düzeltmesiyse guvenlik: true. Uygulamadaki sürüm listesinin (lib/surum.ts) karşılığıdır.",
   "ivme": {
-    "surum": "2.0.2",
+    "surum": "2.0.3",
     "tarih": "2026-12-17",
-    "adres": "https://github.com/ysfdurak/ivme-oneri-kaizen/releases/tag/v2.0.2",
+    "adres": "https://github.com/ysfdurak/ivme-oneri-kaizen/releases/tag/v2.0.3",
     "guvenlik": true
   },
   "destek": {
