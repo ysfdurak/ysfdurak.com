@@ -36,6 +36,13 @@ Her projede:
 3. **Ayrı doğrulayıcı yok:** düzelten ajan her bulguyu önce kırmızı testle üretir; kırmızı olmuyorsa bulgu düşer.
 4. Ciddi düzeltmeleri **taze bir ajan yeniden dener**. Bu adım kalkmaz: Emanet'te "bitti" denen sürümde 7 yeni sorun buldu.
 5. Ciddi hatalar `tests/ekran/ekran.json`'a denetim ya da kural olarak eklenir.
+6. **Hoyrat kullanıcı testi** (`sablonlar/ekran-testleri/hoyrat.py`, 17 Aralık 2026 kullanıcı kararı: bütün projelere): her ekranda absürt
+   yazı, dosya yığma, art arda basma, sekmeler, rastgele hareket. İlk koşuda çıkan hatalar tarama PR'ında düzeltilir; sonra projede
+   haftalık `hoyrat.yml` olarak koşar. İncelemeciye bunları denememesi söylenir.
+
+Neyin işe yaradığı (Arıza Defteri, Zimmet, Kalkan; 17 Aralık 2026): ikinci incelemeci Kalkan'da P'nin kaçırdığı 2 ciddi hatayı buldu; iş
+kartları düzeltilen yeni hata eklemedi, ürün sorusu çıkardı (bu yüzden yalnız yöntem öneren projelerde); taze yeniden deneme 27 sorun buldu.
+Kullanıcının kör testi (Zimmet) hâlâ açık: tarama, kullanıcının gözünün yerini tuttuğunu henüz kanıtlamadı.
 
 Yarım kalan ya da önceden taranan projeler (kullanıcı kararı) en sona kalır.
 

@@ -31,11 +31,14 @@ Aynı ekran listesini (`duzen`) kullanır, ayrıca ayar istemez. Her ekranda abs
 | Bölüm | Ne yapar | Kırmızı sayılan |
 |---|---|---|
 | `yazi` | her alana 20.000 harf, boşluksuz 600 harf, emoji, HTML, `1e308`, 0001 yılı; sonra bütün düğmeler | taşan ekran, çalışan HTML, 5xx, söylenmeyen ret |
-| `dosya` | 60 dosya birden, 45 MB, boş, uzantısı yalan, 200 harfli ad | sessizce atılan dosya, kabul edilen sahte görsel |
+| `dosya` | alanın türüne göre: 60 görsel birden, 45 MB, boş, uzantısı yalan, 200 harfli ad; 200.000 satır ve bozuk CSV, Türkçe Excel (Windows-1254) CSV'si, yarım Excel, bozuk JSON, bozuk video | sessizce yutulan dosya, çöken sekme, bozulan Türkçe harf, kabul edilen sahte görsel |
 | `seri` | makul doldurulmuş formda her düğmeye art arda 10 kez | tek iş için birden çok kayıt |
 | `sekme` | aynı iş 4 sekmede aynı anda | 5xx, sayfa hatası, donma |
 | `maymun` | tohumlu rastgele: tıkla, yaz, geri, yenile, döndür, bağlantıyı kes | sayfa hatası, boş ekran, `undefined` |
 
+- **Dosya alanı düğmenin arkasındaysa** ayara yazılır, test gerçek kullanıcı yolundan gider:
+  `"hoyrat": {"dosya": [{"ad": "Yedek", "sayfa": "#kayit", "adimlar": [], "sec": "#dosya-sec", "kabul": "json", "gonder": "#yukle"}]}`. İlk koşuda
+  `--ayrinti` ile her dosyaya verilen cevap gözle okunur: yanlış ekranda koşan test de "0 bulgu" yazar.
 - Yalnız yerel adreste koşar; canlı siteye binlerce kayıt göndermez. Ayrıca bir yük testi değildir (k6 ayrı).
 - Yavaştır (Kalkan'da 15 ekran, dört bölüm paralel yaklaşık 8 dakika): PR'da değil, haftalık ve elle koşar (örnek: Kalkan `.github/workflows/hoyrat.yml`).
 - Demoda dosya alanı olmayan projede `dosya` bölümü kurum kipinde, ayrı ayarla koşar (Kalkan `hoyrat-kurum.json`).

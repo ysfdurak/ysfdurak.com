@@ -131,6 +131,12 @@ def ekran_testsiz(envanter, depo_klasoru):
             and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "ekran", "ekran.json"))]
 
 
+def hoyratsiz(envanter, depo_klasoru):
+    """Haftalık hoyrat kullanıcı testi (sablonlar/ekran-testleri/hoyrat.py) henüz girmemiş arayüzlü depolar; yalnız listelenir."""
+    return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps"} and "ekran" not in b.get("muaf", {})
+            and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, ".github", "workflows", "hoyrat.yml"))]
+
+
 def main():
     env = oku_json("araclar/portfoy/envanter.json")["depolar"]
     hesap_yol = secenek("hesap")
@@ -142,6 +148,7 @@ def main():
     if secenek("depolar"):
         yok = ekran_testsiz(env, secenek("depolar"))
         print(f"Ekran testi (tests/ekran) bekleyen: {', '.join(yok) or 'yok'}.\n")
+        print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
         return 0

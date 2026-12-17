@@ -53,6 +53,7 @@ bulgu olur.
 | 23 | Gece testinde yük + ajan + komşu | vps, worker | `ortak-yuk-testi.yml` hedefleri; ajan girişi `senaryo` ya da `ajan_senaryo` |
 | 26 | Geri bildirim yolu, kurum kurulumunda da (resmî demoda ortak ölçüm düğmesi; dışında ağ isteği göndermeyen `sablonlar/geri-bildirim`, kurum adresi ve kapatma ayarlanabilir) | arayüzlü | `tara.py` → `geri-bildirim-yolu`, `kurum-geri-bildirim`, `kopya-sapma`; statik kurum paketi `statik_paket.py` |
 | 27 | Ekran testleri: ekranlar arası aynı sayı, TR = EN sayıları, geçersiz değerde uyarı, kaybolmayan taslak, rastgele kullanımda tutan kurallar; telefonda taşma, tekerlekle değişen sayı, yazısız ölçek, çek/seç, örtülen içerik, boş form, indirilen dosya | arayüzlü | `sablonlar/ekran-testleri`; projede `tests/ekran/`, her PR'da. Henüz girmeyenler `kapsam.py` çıktısında "Ekran testi bekleyen" satırında |
+| 28 | Hoyrat kullanıcı testi: her ekranda absürt yazı, bozuk/dev/çok sayıda dosya, Türkçe Excel CSV'si, art arda basma, aynı anda dört sekme, rastgele hareket | arayüzlü | `sablonlar/ekran-testleri/hoyrat.py`; projede haftalık `.github/workflows/hoyrat.yml`. Henüz girmeyenler `kapsam.py` çıktısında "Hoyrat testi bekleyen" satırında |
 
 ## Kural: atlanan denetim bulgudur
 

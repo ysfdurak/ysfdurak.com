@@ -57,6 +57,9 @@ class Kapsam(unittest.TestCase):
         open(os.path.join(d, 'var', 'tests', 'ekran', 'ekran.json'), 'w').close()
         env = {'var': {'tur': ['vps']}, 'yok': {'tur': ['statik']}, 'masa': {'tur': ['masaustu']}}
         self.assertEqual(kapsam.ekran_testsiz(env, d), ['yok'])
+        os.makedirs(os.path.join(d, 'var', '.github', 'workflows'))
+        open(os.path.join(d, 'var', '.github', 'workflows', 'hoyrat.yml'), 'w').close()
+        self.assertEqual(kapsam.hoyratsiz(env, d), ['yok'])
 
     def test_kurulum_belgesi_docs_klasorunde(self):
         # Sorgu Haritası rehberi docs/KURULUM.md'de tutuyordu; yalnız kök ve kurulum/ aranınca yanlış bulgu çıkıyordu.

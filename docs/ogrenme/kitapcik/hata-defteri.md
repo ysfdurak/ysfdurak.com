@@ -46,6 +46,36 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** Kalkan `tests/tarama18.test.js` (T18-A1…A4) ve ekran testinin rastgele kuralı, her PR'da.
 **Anahtar:** gizlilik, anonim, denetim kaydı, KVKK, Kalkan
 
+### Türkçe Excel'in CSV'sinde adlar bozuldu, maskeleme kaçırabilirdi
+**Nerede:** Sırdaş 1.2.7 web ve MCP; aynısı Termin Olasılığı CSV yüklemesi (17 Aralık 2026)
+**Ne oldu:** Türkçe Excel'in "CSV" kaydı açılınca "Ayşe Yılmaz" bozuk harflerle göründü; bozuk ad tanınmadan maskesiz kalabilirdi.
+**Kök neden:** Dosya hep UTF-8 okunuyordu; Türkçe Windows'ta Excel CSV'yi Windows-1254 yazar.
+**Nasıl yakalandı:** Hoyrat testinin program dosyası denemesi kod okumaya götürdü.
+**Düzeltme:** Sıra: UTF-16 işareti, geçerli UTF-8, yoksa Windows-1254; metin olmayan dosya reddedilir.
+**Kural:** Kullanıcıdan gelen metin dosyası `file.text()` ile okunmaz, kodlaması denenir.
+**Koruma:** Sırdaş `test/core.test.js` (her PR'da); `sablonlar/ekran-testleri/hoyrat.py` › "Türkçe Excel kaydı" dosyası (haftalık).
+**Anahtar:** CSV, kodlama, Windows-1254, UTF-8, Türkçe harf, Excel, Sırdaş, Termin, KVKK
+
+### Çok uzun yanıt dosyası sekmeyi çökertti
+**Nerede:** Sırdaş 1.2.7 · Yanıt dosyasını aç (17 Aralık 2026)
+**Ne oldu:** 200.000 satırlık CSV verilince tarayıcı sekmesi kapandı.
+**Kök neden:** Metnin tamamı tek seferde ekrana çiziliyordu; dosya boyutu sınırı bunu durdurmuyordu.
+**Nasıl yakalandı:** Hoyrat testinin dosya bölümü.
+**Düzeltme:** Ekranda ilk 100.000 karakter görünür ve bu yazılır; Kopyala tamamını alır.
+**Kural:** Kullanıcı verisi kadar büyüyen liste ya da metin ekrana sınırla çizilir.
+**Koruma:** Sırdaş'taki haftalık "Hoyrat kullanıcı testi" iş akışı (`sablonlar/ekran-testleri/hoyrat.py`, 200.000 satır).
+**Anahtar:** bellek, çökme, büyük dosya, DOM, Sırdaş
+
+### Açılamayan dosya hiçbir şey söylemedi
+**Nerede:** Duruş 2.0.3 çalışma duruşu fotoğrafı · Video İş Etüdü 1.13.2 video seçimi (17 Aralık 2026)
+**Ne oldu:** Boş ya da bozuk dosya seçilince Duruş'ta ekran hiç değişmedi; Video İş Etüdü uyarıyı etüt oluşturulduktan sonra verdi.
+**Kök neden:** Görüntünün yalnız "yüklendi" olayı dinleniyordu, "yüklenemedi" olayı yoktu.
+**Nasıl yakalandı:** Hoyrat testinin dosya bölümü.
+**Düzeltme:** Hata olayı da dinlenir, seçildiği anda yazılır.
+**Kural:** Dosya, görsel ve video yüklemede hata olayı başarı olayıyla birlikte yazılır.
+**Koruma:** Duruş `tools/e2e/arayuz-test.py` (`test_acilmayan_foto`) ve Video İş Etüdü `Web/tests/e2e_chrome.py`, her PR'da.
+**Anahtar:** dosya seçimi, onerror, sessiz hata, Duruş, Video İş Etüdü
+
 ### Bir kişinin uzun yazısı herkesin ekranını bozdu
 **Nerede:** Kalkan · risk sayfası (17 Aralık 2026)
 **Ne oldu:** Boşluksuz 600 harflik metin kaydedilince sayfa, açan herkes için yaklaşık 5.200 piksel yana taştı.
