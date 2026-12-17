@@ -42,7 +42,10 @@ Her projede:
 
 Neyin işe yaradığı (Arıza Defteri, Zimmet, Kalkan; 17 Aralık 2026): ikinci incelemeci Kalkan'da P'nin kaçırdığı 2 ciddi hatayı buldu; iş
 kartları düzeltilen yeni hata eklemedi, ürün sorusu çıkardı (bu yüzden yalnız yöntem öneren projelerde); taze yeniden deneme 27 sorun buldu.
-Kullanıcının kör testi (Zimmet) hâlâ açık: tarama, kullanıcının gözünün yerini tuttuğunu henüz kanıtlamadı.
+Kullanıcının kör testi (Zimmet, 17 Aralık 2026, sürüyor): ilk 3 itirazdan 1'i listemizdeydi (aynı anda forklift ve reach truck; ürün
+sorusu diye bekletilmiş, düzeltilmemişti), 2'si hiç yoktu (kalabalık kişi listesi, başkası adına işlem). Tarama bu ölçüde kullanıcının
+gözünün yerini tutmuyor. Çıkan iki kural: F9 ve F10 desenleri; **sahada olamayacak bir şeye izin veren bulgu (ör. bir kişide iki araç)
+"ürün sorusu" diye bekletilmez**, düzeltilir ve PR'da kullanıcıya söylenir.
 
 Yarım kalan ya da önceden taranan projeler (kullanıcı kararı) en sona kalır.
 
@@ -59,7 +62,8 @@ Alan uzmanı her yazan işlemde üç soru daha sorar (17 Aralık 2026, Zimmet k�
 yapabiliyor muyum" gözüyle bakıyordu): **yan etki** (başka neyi değiştiriyor, geri alınınca o da dönüyor mu), **hata önleme** (yanlışı
 engelliyor mu, yoksa yalnız doğruya izin mi veriyor; alan özetindeki "sahada olamaz" listesi tek tek denenir), **süreç gerçekliği**
 (sahada kim, ne zaman, elinde ne varken yapıyor; kimlik nasıl doğrulanıyor, kayıt kimin sözüne dayanıyor).
-Yalnız bir sektöre mi hitap ediyor? Aynı şey iki yerde mi? Kullanıcının yakaladığı her yeni sorun önce 1. katmana kural, olmuyorsa
+Yalnız bir sektöre mi hitap ediyor? Aynı şey iki yerde mi? Bu kişi gerçekten kendisi mi, başkası adına işlem yapabilir mi? Listede 14 değil 200 kişi olsa kullanılır mı?
+Kullanıcının yakaladığı her yeni sorun önce 1. katmana kural, olmuyorsa
 2. katmana soru olur. 2. katman önce Duruş'ta denenir; kullanıcının itiraz listesiyle kaçını bulduğu sayılır.
 
 ### İkinci katman nasıl çalışır (Duruş'ta denendi: 14 itirazın 9'u tam, 3'ü yarım; `sonuclar/2026-12-17/durus-ikinci-katman/`)
