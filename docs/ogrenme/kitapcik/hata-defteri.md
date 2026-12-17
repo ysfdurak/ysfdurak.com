@@ -53,7 +53,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Hoyrat testinin program dosyası denemesi kod okumaya götürdü.
 **Düzeltme:** Sıra: UTF-16 işareti, geçerli UTF-8, yoksa Windows-1254; metin olmayan dosya reddedilir.
 **Kural:** Kullanıcıdan gelen metin dosyası `file.text()` ile okunmaz, kodlaması denenir.
-**Koruma:** Sırdaş `test/core.test.js` (her PR'da); `sablonlar/ekran-testleri/hoyrat.py` › "Türkçe Excel kaydı" dosyası (haftalık).
+**Koruma:** `sirdas/test/core.test.js` (her PR'da); `sablonlar/ekran-testleri/hoyrat.py` › "Türkçe Excel kaydı" dosyası (haftalık).
 **Anahtar:** CSV, kodlama, Windows-1254, UTF-8, Türkçe harf, Excel, Sırdaş, Termin, KVKK
 
 ### Çok uzun yanıt dosyası sekmeyi çökertti
@@ -73,7 +73,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Nasıl yakalandı:** Hoyrat testinin dosya bölümü.
 **Düzeltme:** Hata olayı da dinlenir, seçildiği anda yazılır.
 **Kural:** Dosya, görsel ve video yüklemede hata olayı başarı olayıyla birlikte yazılır.
-**Koruma:** Duruş `tools/e2e/arayuz-test.py` (`test_acilmayan_foto`) ve Video İş Etüdü `Web/tests/e2e_chrome.py`, her PR'da.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` (`test_acilmayan_foto`) ve `video-zaman-etudu/Web/tests/e2e_chrome.py`, her PR'da.
 **Anahtar:** dosya seçimi, onerror, sessiz hata, Duruş, Video İş Etüdü
 
 ### Bir kişinin uzun yazısı herkesin ekranını bozdu
