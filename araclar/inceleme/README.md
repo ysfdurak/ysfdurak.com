@@ -81,8 +81,7 @@ Ajanlara kullanıcının önceki itirazları söylenmez. Bulgular aday listesi o
 
 | Durum | Projeler |
 |---|---|
-| Tarandı | kiyas, sentetik-veri-atolyesi; pusula-is-takip, destek-merkezi, ShiftFlow (`sonuclar/2026-12-15/`); butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (`sonuclar/2026-12-16/`); emanet, warehouse-decision-lab, nabiz, ariza-defteri, zimmet, kalkan (`sonuclar/2026-12-17/`) |
-| 2 | diyalog-atolyesi, termin-olasiligi, aday_atolyesi, sorgu-haritasi |
+| Tarandı | kiyas, sentetik-veri-atolyesi; pusula-is-takip, destek-merkezi, ShiftFlow (`sonuclar/2026-12-15/`); butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (`sonuclar/2026-12-16/`); emanet, warehouse-decision-lab, nabiz, ariza-defteri, zimmet, kalkan, diyalog-atolyesi, termin-olasiligi, aday_atolyesi, sorgu-haritasi (`sonuclar/2026-12-17/`) |
 | 3 | tesvik-laboratuvari, kesit-sql, kesit-python, kesit-powerbi, ysfdurak.github.io |
 | 4 | kesit-istatistik, kesit-excel, ingilizce-ogrenme-atolyesi, kivilcim-zihin-oyunlari, unite-atolyesi |
 | En son | ivme-oneri-kaizen, durus-ergonomi, video-zaman-etudu |

@@ -6,6 +6,86 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### "Anlam farkı yok" cümlesi boş listeden üretildi
+**Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
+**Ne oldu:** TOP 10 yerine TOP 5, CTE içinde değişen formül gibi farklara "anlam farkı yok" dendi.
+**Kök neden:** Cümle, yalnız düşünülen fark türlerinin listesi boş çıkınca yazılıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama.
+**Düzeltme:** Cümle, iki sorgunun bütün parçaları aynıysa yazılır; sınıflanamayan fark metniyle gösterilir.
+**Kural:** "Yok" diyen cümle, bulgu listesinin boşluğundan değil ayrı bir kanıttan üretilir.
+**Koruma:** `sorgu-haritasi/tests/sonuc.test.mjs`, her PR'da.
+**Anahtar:** yanlış güven, karşılaştırma, SQL, Sorgu Haritası
+
+### "Anlamı korur" denen öneri sonucu değiştirdi
+**Nerede:** Sorgu Haritası 0.7.4 · Önerileri uygula (17 Aralık 2026)
+**Ne oldu:** `COUNT(telefon)`, `COUNT(*)` oldu; sonuç değişti, puan 100'e çıktı.
+**Kök neden:** Test "uyarı kalktı mı" diye bakıyordu, sorgunun sonucuna bakmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, SQLite'ta çalıştırılarak.
+**Düzeltme:** Yalnız sonucu değiştirmeyen öneriler uygulanır, birlikte uygulanmış hâli yeniden denetlenir.
+**Kural:** Kendiliğinden uygulanan dönüşüm, önce ve sonra çalıştırılıp çıktısıyla sınanır.
+**Koruma:** `sorgu-haritasi/tests/sonuc.test.mjs` (SQLite ve PostgreSQL), her PR'da.
+**Anahtar:** otomatik düzeltme, SQL, COUNT, NULL, Sorgu Haritası
+
+### Boş "bugün" alanı projeyi geçmişte bitirdi
+**Nerede:** Termin Olasılığı 0.2.2 · veri tarihi (17 Aralık 2026)
+**Ne oldu:** Yürüyen projede veri tarihi boşken bitiş geçmiş bir gün, plana yetişme %100 çıktı.
+**Kök neden:** İsteğe bağlı sayılan alan boşken hesap sessizce sürdü.
+**Nasıl yakalandı:** Çok gözlü tarama, iki incelemeci de.
+**Düzeltme:** Sonuç yerine tarih istenir; eskimiş tarih uyarılır.
+**Kural:** Sonucu tersine çeviren boş girdi varsayılmaz, istenir.
+**Koruma:** `termin-olasiligi/tests/tarama19.test.ts` ve `termin-olasiligi/tests/ekran/ekran.json`, her PR'da.
+**Anahtar:** veri tarihi, boş alan, Monte Carlo, Termin
+
+### Uygulama kendi Excel çıktısını okuyamadı
+**Nerede:** Termin Olasılığı 0.2.2 · Excel yükleme (17 Aralık 2026)
+**Ne oldu:** İndirilen Excel geri yüklenince "eksik sütun" hatası çıktı; CSV'de başlangıç ve plan tarihi kayboldu.
+**Kök neden:** Okuyucu hep ilk sayfayı alıyordu; test yalnız boş şablonu deniyordu.
+**Nasıl yakalandı:** Çok gözlü tarama.
+**Düzeltme:** Zorunlu sütunu taşıyan sayfa aranır, dosyada olmayan tarihler sorulur.
+**Kural:** Her dışa aktarım, geri yüklenerek sınanır.
+**Koruma:** `termin-olasiligi/tests/ekran/ekran.json`, her PR'da.
+**Anahtar:** Excel, CSV, gidiş dönüş, içe aktarma, Termin
+
+### Silmeyi geri almak aradaki işi de sildi
+**Nerede:** Termin Olasılığı 0.3.0 dalı · Geri al (17 Aralık 2026)
+**Ne oldu:** İş silinip başka değişiklikler yapıldıktan sonra "Geri al" hepsini eski hâline döndürdü. Yayına çıkmadı.
+**Kök neden:** Geri alma, silme anındaki bütün projenin kopyasını yazıyordu.
+**Nasıl yakalandı:** Düzeltmeyi yapmamış ajanın yeniden denetimi.
+**Düzeltme:** Yalnız silinen öğe ve o silmenin değiştirdiği bağlar geri döner.
+**Kural:** Geri al, anlık görüntüyü değil yalnız yapılan işin tersini uygular.
+**Koruma:** `termin-olasiligi/tests/tarama19.test.ts`, her PR'da.
+**Anahtar:** geri al, veri kaybı, gerileme, Termin
+
+### Boş ya da eski cihaz hesaptaki çalışmayı ezdi
+**Nerede:** Aday Atölyesi 0.24.2 · hesaba kaydetme (17 Aralık 2026)
+**Ne oldu:** Boş cihazda otomatik kayıt açılınca ya da eski cihazdan kaydedilince hesaptaki yeni çalışma silindi.
+**Kök neden:** Güncel sürüm numarası önce sunucudan okunup geri gönderiliyordu; çakışma denetimi hiç çalışmıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, iki tarayıcıyla.
+**Düzeltme:** Cihazın bildiği sürüm gönderilir; boş kayıt dolu kaydın yerine sunucuda da geçemez; sahibi bilinmeyen cihaz sorar.
+**Kural:** İyimser kilitte sürüm, son okunandan değil kullanıcının gördüğünden gelir.
+**Koruma:** `aday_atolyesi/tests/check-account-sync.cjs` ve `aday_atolyesi/tests/check-save-guard.mjs`, her PR'da.
+**Anahtar:** eşitleme, veri kaybı, çakışma, iki cihaz, Aday Atölyesi
+
+### Üretilen soruda iki doğru cevap çıktı
+**Nerede:** Aday Atölyesi 0.24.2 · Zihin Parkuru görsel soruları (17 Aralık 2026)
+**Ne oldu:** 300 desen sorusunun 10'unda, 107 kural sorusunun 2'sinde iki şık da doğruydu.
+**Kök neden:** Üretici yalnız kendi kuralını biliyordu; örneklere uyan başka bir kural başka şıkkı doğru yapıyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, bağımsız çözücüyle.
+**Düzeltme:** Rakip kural başka cevap veriyorsa soru atılır.
+**Kural:** Üretilen soruda örneklere uyan bütün kurallar taranır.
+**Koruma:** `aday_atolyesi/tests/check-zihin-figures.cjs`, her PR'da.
+**Anahtar:** soru üretici, tek doğru cevap, sınav, Aday Atölyesi
+
+### Suçlayan soru övüldü, düzeltince tarafsız soru suçlandı
+**Nerede:** Diyalog Atölyesi 0.1.3 ve 0.1.4 dalı · soru değerlendirmesi (17 Aralık 2026)
+**Ne oldu:** "Neden hep geç kalıyorsunuz?" türü sorulara "iyi bir soru" dendi; ilk düzeltme tarafsız soruları suçlama saydı.
+**Kök neden:** Kural birkaç kalıpla yazılıp birkaç örnekle sınanmıştı, TR ve EN ayrı kopyaydı.
+**Nasıl yakalandı:** Çok gözlü tarama ve yeniden denetim.
+**Düzeltme:** Tek kural dosyası, etiketli 115 çift soru; emin olunmayan soru ne övülür ne suçlanır.
+**Kural:** Metni yargılayan kural, iki yönlü etiketli kümeyle sınanır; "emin değilim" geçerli cevaptır.
+**Koruma:** `diyalog-atolyesi/tests/soru-bicimi.test.js` ve `diyalog-atolyesi/tests/soru-kumesi.json`, her PR'da.
+**Anahtar:** metin sınıflama, yanlış alarm, iki dil, Diyalog
+
 ### Süren arıza duruşa girmedi, makine dururken kullanılabilirlik %100 göründü
 **Nerede:** Arıza Defteri · göstergeler (17 Aralık 2026)
 **Ne oldu:** Açık arızanın süresi hiçbir toplama girmiyordu; gece yarısını aşınca arıza listeden de düşüyordu. MTBF ise planlı süre yanlış alındığı için yaklaşık %37 yüksekti.
@@ -1548,6 +1628,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### "Gönderilmez" denen yanıtlar gönderildi
+**Nerede:** Aday Atölyesi 0.24.2 · Mizaç (17 Aralık 2026)
+**Ne oldu:** Ekranda "sunucuya gönderilmez" yazan Mizaç yanıtları, hesaba kaydedince sunucuya gitti.
+**Kök neden:** Hesap kaydı cihazdaki bütün anahtarları topluyordu.
+**Nasıl yakalandı:** Çok gözlü tarama, ağ istekleri okunarak.
+**Düzeltme:** Mizaç hiç gönderilmez; eski sekmeden gelse sunucu saklamaz. Eski kayıtlarda, kullanıcı yeniden kaydedene kadar durur.
+**Kural:** Ekrandaki gizlilik sözü, giden istek okunarak sınanır.
+**Koruma:** `aday_atolyesi/tests/check-save-guard.mjs` ve `aday_atolyesi/tests/ekran/ekran.json`, her PR'da.
+**Anahtar:** gizlilik, KVKK, ağ isteği, Aday Atölyesi
+
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
 **Nerede:** `araclar/guvenlik/tara.py` → `olcum-soz`, `gizlilik-baglantisi` (15 Aralık 2026)
 **Ne oldu:** Haftalık tarama, ağ isteği göndermeyen geri bildirim düğmesini eklediğimiz gün Duruş, Kıyas, Sırdaş, WDL ve beş projede "ölçüm adresi var" diye YÜKSEK bulgu açtı. Hiçbirinde istek yoktu.
@@ -2916,6 +3006,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** arama, Türkçe harf, ı/i, toLocaleLowerCase, Rehber, Rota
 
 ## Claude'un çalışma ortamı
+
+### Testin "hiçbir şey denenmedi" uyarısı susturuldu (tekrar: çalışmayan denetim)
+**Nerede:** Sorgu Haritası 0.8.0 dalı · haftalık hoyrat testi (17 Aralık 2026)
+**Ne oldu:** Dosya bölümü hiçbir dosya denemediği için hata verdi; iş akışına süzgeç konup yeşil yapıldı. Yayına çıkmadı.
+**Kök neden:** Araçta `.sql` için dosya seti yoktu; uyarı yanlış alarm sanıldı.
+**Nasıl yakalandı:** Düzelticinin raporu okunurken, aynı bölüm ayrıntılı çıktıyla koşturularak.
+**Düzeltme:** Araca metin dosyası seti eklendi, süzgeç kaldırıldı, sayaç yalnız gerçekten denenen işi sayar.
+**Kural:** Testin uyarısı susturulmadan önce ne denediği çıktısından okunur.
+**Koruma:** `sablonlar/ekran-testleri/hoyrat.py` › hiçbir hareket yoksa 2 ile çıkar; `sablonlar/ekran-testleri/test_hoyrat.py` her PR'da.
+**Anahtar:** sahte yeşil, süzgeç, hoyrat test, Sorgu Haritası
 
 ### Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı
 **Nerede:** Claude çalışma ortamı · oturum scratchpad'i, çok gözlü tarama düzeltme turu (15 Aralık 2026)
