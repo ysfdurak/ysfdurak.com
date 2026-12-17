@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Öneriyi yazan kişi kendi önerisini kabul edebildi
+**Nerede:** İvme 2.0.3 · yönlendirme ve kabul (17 Aralık 2026)
+**Ne oldu:** Öneri, yazan kişiye yönlendirilebiliyor ve o da kabul edebiliyordu. Değerlendirme yetkisi olmayan çalışana da yönlendirilebiliyor, iki kişi arasında sınırsız gidip gelebiliyordu.
+**Kök neden:** Kabul yalnız "sorumlu bu kişi mi" diye bakıyordu; yönlendirme yalnız hesabın aktif olduğuna bakıyordu. İki eski testte yönetici kendi önerisini değerlendiriyordu ve bu doğru sayılıyordu.
+**Nasıl yakalandı:** Kullanıcının "bir öneri sisteminde asla olmaması gereken 3 şey" cevabı koda karşı çalıştırılınca; incelemeci ajan kullanılmadı.
+**Düzeltme:** Yönlendirme yalnız o aşamada yetkili kişiye, üçüncüsü üst sorumluya; öneren ve ortağı karar veremez (ivme-oneri-kaizen #75).
+**Kural:** Onaylı her akışta üç soru sınanır: alan kişi yetkili mi, kaydı açan kendi kaydını onaylayabiliyor mu, kayıt karar verilmeden kaç kez el değiştirebiliyor. Kendi kaydını onaylayan test, doğru davranış değil bulgudur.
+**Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts`, her PR'da.
+**Anahtar:** İvme, yetki, kendi önerisi, yönlendirme, onay, görevler ayrılığı, saha kuralı
+
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
 **Ne oldu:** TOP 10 yerine TOP 5, CTE içinde değişen formül gibi farklara "anlam farkı yok" dendi.
