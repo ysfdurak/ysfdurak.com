@@ -124,9 +124,25 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **G2 · Small targets.** Links and checkboxes below 24 × 24 px. **[auto]**
 
+## H. Method fit (found by a domain expert, missed by 102 verified findings)
+
+The app can be perfectly consistent and still answer with the wrong method. Reviewers who check consistency do not see it; only someone who knows when each method applies does. Source: Duruş, December 2026. An OHS expert's first comment ("RULA is for seated work, the app uses it on standing work too") led to a result-changing bug. The app scored every frame with REBA, RULA and OWAS and kept the worst, so a box-lifting example got Fine-Kinney 540 ("intolerable") instead of 126 with the right method.
+
+**H1 · The method is chosen silently.** The app runs several methods and keeps the worst, the first or an average, without asking what kind of work or case this is. *Test:* find every place where more than one method, formula or scale could apply. Does the app ask (task type, posture, material, sector) or does it decide? If it decides, by what rule, and is that rule shown?
+
+**H2 · A method used outside its validity range.** Each published method states what it is for: body posture, load range, frequency, duration, population, sector. *Test:* for every method, write its stated scope from the original source (author, year, form). Then make an input outside that scope (seated job in a standing method, 40 kg in a method valid to 25 kg, a 2-hour task in an 8-hour method). Does the app refuse, warn, or quietly give a number?
+
+**H3 · Scales and bands mixed across methods.** A score from one method is read with another method's bands, or mapped to a risk matrix (Fine-Kinney, 5×5, colours) by a rule the app invented. *Test:* list every mapping from a method score to a risk level or colour. For each, is it from the method's source, from a named workplace rule, or from nowhere? "From nowhere" is a finding; "the app's own rule" must be labelled so on screen and in reports.
+
+**H4 · Hidden defaults inside the method.** Allowances, frequency multipliers, coupling factors, rounding, cycle definitions or weightings are fixed in code with no source and no place to change them. *Test:* change the case so the hidden default matters (long task, poor grip, many repetitions) and compare with a hand calculation from the published method.
+
+**H5 · The written method and the computed method differ.** The guide, tooltip or report says one thing ("REBA, RULA and OWAS together", "allowance on the normal time"); the code does another. *Test:* for each method, read what the app says it does, then recompute one example by hand.
+
+How to run H without inventing: cite the source of every "valid for" claim (author, year, official form). If you cannot reach the source, write the item as a **Field hypothesis** ("ask an expert: is X valid for Y?"), not as a finding.
+
 ---
 
 ## How to use this list
 
-- Reviewer: after the persona tasks, go through A–G. For each pattern either write a candidate with a repro, or note "checked, nothing found" in the test log. Patterns A and B find the most serious bugs; spend time there.
+- Reviewer: after the persona tasks, go through A–H. For each pattern either write a candidate with a repro, or note "checked, nothing found" in the test log. Patterns A, B and H find the most serious bugs; spend time there.
 - Verifier: the patterns tell you what "Look for" means; they never replace reproducing the candidate yourself.

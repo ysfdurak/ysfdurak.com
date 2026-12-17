@@ -1626,6 +1626,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs` (800 rastgele pay), `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`, Windows öz-denemesi. Öteki depolarda otomatik denetim yok: yüzde gösteren kodun biçimi projeden projeye değişiyor, kalıp `tara.py` kuralına indirgenemiyor.
 **Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
 
+### Çok gözlü tarama yöntem uygunluğunu göremedi
+**Nerede:** araclar/inceleme çok gözlü tarama · Duruş (16–17 Aralık 2026)
+**Ne oldu:** Duruş iki incelemeci ve doğrulayıcıyla tarandı, 102 doğrulanmış hata bulundu. Uygulamanın REBA, RULA ve OWAS'ı her karede birlikte hesaplayıp en kötüsünü esas alması bu listede yoktu. Hatayı bir İSG uzmanının ilk yorumu ("RULA oturarak yapılan işler için") buldu. Örnek koli kaldırmada Fine-Kinney doğru yöntemle 126 yerine 540 çıkıyordu.
+**Kök neden:** İncelemeciler uygulamanın kendi içinde tutarlı olup olmadığına baktı: aynı sayı her yerde aynı mı, dil doğru mu, akış bozuluyor mu. "Bu yöntem bu işe uygun mu?" sorusu tarama becerisinde yoktu. Uygulama tutarlı biçimde yanlış olduğu için hiçbir tutarlılık kontrolü bunu yakalayamazdı.
+**Nasıl yakalandı:** Kullanıcının paylaştığı İSG uzmanı geri bildirimi.
+**Düzeltme:** Duruş'ta iş türü soruluyor ve yalnız uygun yöntem hesaplanıyor (Duruş 2.0). Taramaya yöntem uygunluğu örüntü grubu (H1–H5) ve alan uzmanı bakışına "yöntem uygun mu, kaynağın belirttiği aralıkta mı, kim seçiyor" sorusu eklendi. Serbest incelemecinin istemine de aynı soru girdi.
+**Kural:** Birden çok yöntem, formül ya da ölçek kullanan her uygulamada, her yöntemin kaynağında yazan geçerlilik aralığı yazılır ve aralık dışı bir girdiyle denenir. Seçim sessizce "en kötüsü" olamaz. Kaynağa ulaşılamıyorsa bulgu değil, uzmana sorulacak soru yazılır. Tutarlılık taraması alan uzmanı görüşünün yerini tutmaz; çekirdek projelerde dışarıdan uzman yorumu ayrıca istenir.
+**Koruma:** `araclar/inceleme/multi-lens-review/references/patterns.md` (H grubu) ve `araclar/inceleme/multi-lens-review/SKILL.md` (Method fit). Uzman yorumu otomatikleşemez; geri bildirim düğmesi her projede var.
+**Anahtar:** yöntem uygunluğu, geçerlilik aralığı, REBA, RULA, uzman görüşü, çok gözlü tarama
+
 ## Güvenlik ve gizlilik
 
 ### Paket taraması imaja giren araçları görmüyordu
