@@ -24,6 +24,24 @@ alanların, yazısız ölçeklerin, galeriye izin vermeyen fotoğraf alanının 
 Düzeltilmiş sürümde iki yeni sorun çıkardı. Bulamadıkları yargı konuları: yöntemin işe uymaması, gereksiz alan,
 anlaşılmayan çizim. Onlar için `araclar/inceleme/README.md` › Katmanlar.
 
+## Hoyrat kullanıcı (`hoyrat.py`)
+
+Aynı ekran listesini (`duzen`) kullanır, ayrıca ayar istemez. Her ekranda absürt şeyler yapar:
+
+| Bölüm | Ne yapar | Kırmızı sayılan |
+|---|---|---|
+| `yazi` | her alana 20.000 harf, boşluksuz 600 harf, emoji, HTML, `1e308`, 0001 yılı; sonra bütün düğmeler | taşan ekran, çalışan HTML, 5xx, söylenmeyen ret |
+| `dosya` | 60 dosya birden, 45 MB, boş, uzantısı yalan, 200 harfli ad | sessizce atılan dosya, kabul edilen sahte görsel |
+| `seri` | makul doldurulmuş formda her düğmeye art arda 10 kez | tek iş için birden çok kayıt |
+| `sekme` | aynı iş 4 sekmede aynı anda | 5xx, sayfa hatası, donma |
+| `maymun` | tohumlu rastgele: tıkla, yaz, geri, yenile, döndür, bağlantıyı kes | sayfa hatası, boş ekran, `undefined` |
+
+- Yalnız yerel adreste koşar; canlı siteye binlerce kayıt göndermez. Ayrıca bir yük testi değildir (k6 ayrı).
+- Yavaştır (Kalkan'da 15 ekran, dört bölüm paralel yaklaşık 8 dakika): PR'da değil, haftalık ve elle koşar (örnek: Kalkan `.github/workflows/hoyrat.yml`).
+- Demoda dosya alanı olmayan projede `dosya` bölümü kurum kipinde, ayrı ayarla koşar (Kalkan `hoyrat-kurum.json`).
+- Özet satırında "kabul edilen istek" 0 ise test yalnız hata iletilerini denemiştir; formu geçerli dolduran adım eklenir.
+- **Sınavı:** `test_hoyrat.py` bilerek bozulmuş sayfada sekiz hata türünü bulur, düzgün sayfada susar. Kalkan'da 17 Aralık 2026'da 3 hata buldu.
+
 ## Projeye ekleme
 
 1. `ekran_testleri.py` dosyasını projede `tests/ekran/` altına kopyala (kopya değiştirilmez; `tara.py` farkı bulur).
