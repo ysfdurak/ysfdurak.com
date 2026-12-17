@@ -1628,6 +1628,46 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### Aynı anda gönderilen PIN denemeleri kilidi aştı
+**Nerede:** Zimmet (PIN ve amir girişi), Kalkan (giriş), İvme (giriş) (17 Aralık 2026)
+**Ne oldu:** Aynı anda 99 yanlış PIN gönderilince kilit hiç devreye girmedi, 100. istekteki doğru PIN kabul edildi ve sayaç sıfırlandı. 5 denemelik sınır fiilen yoktu.
+**Kök neden:** Yük testinden sonra `scryptSync` arka plana (`await scrypt`) alındı. Sayaç özetten önce okunuyor, sonra "okunan + 1" yazılıyordu; araya giren bütün istekler aynı boş sayacı gördü. Hız düzeltmesi, eşzamanlı kodun verdiği gizli korumayı kaldırdı.
+**Nasıl yakalandı:** Elle güvenlik incelemesi. Testler denemeleri sırayla gönderdiği için yeşildi; otomatik tarama da göremedi.
+**Düzeltme:** Kilit özetten sonra bir daha sorulur, sayaç güncel değerinden artar (İvme'de tek SQL adımı); kilitliyken doğru parola da reddedilir.
+**Kural:** "Oku → bekle → yaz" arasında `await` varsa sayaç yarışa açıktır. Eşzamanlı kod eşzamansız yapılırken koruduğu şey (kilit, sınır, bakiye) yeniden sınanır.
+**Koruma:** `zimmet/tests/api.test.js`, `kalkan/tests/api.test.js`, `ivme-oneri-kaizen/tests/server.integration.cjs`: eşzamanlı yanlışlar + sonda doğru parola; `docs/GUVENLIK_TEMELI.md` 3. bölüm.
+**Anahtar:** yarış, race condition, TOCTOU, PIN, kilit, scrypt, await, kaba kuvvet, Zimmet, Kalkan, İvme
+
+### Kurum girişinde başkasının giriş bağlantısı oturum açıyordu
+**Nerede:** ortak `sablonlar/kurum-paketi/node/oidc.js` → Zimmet, Kalkan (17 Aralık 2026)
+**Ne oldu:** Saldırgan kendi hesabıyla girişi başlatıp dönüş adresini kurbana gönderirse kurban saldırganın hesabıyla içeri giriyordu; yazdığı kayıtlar o hesaba gidiyordu.
+**Kök neden:** `state` yalnız sunucudaki bekleyen listesinde aranıyordu, girişi başlatan tarayıcıya bağlı değildi. Pusula'da aynı koruma Kasım'dan beri vardı; şablon yazılırken taşınmadı.
+**Nasıl yakalandı:** İki projenin giriş kodu yan yana okunarak, sonra çerezsiz istekle kanıtlandı.
+**Düzeltme:** `oidc.js` sürüm 2: `state` ayrıca `oidc_state` çerezinde (HttpOnly, SameSite=Lax, 10 dk) aranır; `email_verified: false` gelen adres reddedilir.
+**Kural:** Bir projede bulunan güvenlik önlemi ortak şablona da yazılır; yeni şablon, aynı işi yapan en olgun projeyle karşılaştırılır.
+**Koruma:** `paket.test.mjs`, iki projede `tests/oidc.test.js`; kopyalar `kopya-sapma` taramasında.
+**Anahtar:** OIDC, state, giriş CSRF, oturum sabitleme, Entra, kurum girişi, şablon
+
+### Tek bir bozuk adres ölçüm servisini kapatıyordu
+**Nerede:** `sunucu/olcum/src/uygulama.js` (17 Aralık 2026)
+**Ne oldu:** Kimliksiz `GET //` isteği Node sürecini kapattı. Kap yeniden başlıyordu ama istek tekrarlanırsa servis sürekli düşerdi.
+**Kök neden:** `new URL(req.url)` `try` dışındaydı; eşzamansız işleyicide yakalanmayan hata süreci bitirir.
+**Nasıl yakalandı:** Elle inceleme, ham soketle kanıtlandı (`fetch` adresi düzelttiği için testler göremezdi).
+**Düzeltme:** Adres `try` içinde çözülür, 400 döner. `constructor` gibi adlar da artık proje sayılmıyor (`Object.hasOwn`).
+**Kural:** İstekten gelen her şey, adres satırı dahil, `try` içinde çözülür.
+**Koruma:** `sunucu/olcum/test/kurulum.test.js` (ham soket) ve `tara.py` `url-try` kuralı (bütün depolar, haftalık).
+**Anahtar:** çökme, DoS, new URL, unhandled rejection, ölçüm servisi, Node
+
+### Yedekteki seviye alanı ana sayfaya HTML olarak giriyordu
+**Nerede:** İngilizce Atölyesi · `S.lvl` (17 Aralık 2026)
+**Ne oldu:** Hazırlanmış yedek dosyasındaki seviye alanı sayfaya kaçışsız yazılıyordu. Canlıda CSP betiği durduruyor, ama sahte içerik eklenebiliyordu.
+**Kök neden:** Seviye hep A1–C2 olur varsayıldı; kayıt dışarıdan gelebiliyor.
+**Nasıl yakalandı:** `zehir_gezgin.py` yeniden çalıştırılınca (son çalıştırma Kasım'daydı).
+**Düzeltme:** Açılışta bilinen biçime uymayan seviye silinir.
+**Kural:** "Yalnız şu değerleri alır" denen kayıt alanı yüklenirken denetlenir.
+**Koruma:** `ingilizce-ogrenme-atolyesi/tests/tasima_test.py` J senaryosu.
+**Anahtar:** XSS, yedek, içe aktarma, localStorage, İngilizce Atölyesi
+
 ### "Gönderilmez" denen yanıtlar gönderildi
 **Nerede:** Aday Atölyesi 0.24.2 · Mizaç (17 Aralık 2026)
 **Ne oldu:** Ekranda "sunucuya gönderilmez" yazan Mizaç yanıtları, hesaba kaydedince sunucuya gitti.

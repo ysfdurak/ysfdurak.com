@@ -87,6 +87,8 @@ sunucu ──(TLS, istemci sırrı + code_verifier)──► token ucu ──►
 
 - **PKCE + state + nonce**: kod çalınsa da kullanılamaz (verifier sunucuda), başka bir girişin dönüşü kabul edilmez (state tek
   kullanımlık, 10 dk), jeton bu girişe aittir (nonce).
+- **`state` neden çerezde de aranıyor?** Sunucudaki liste "bu giriş bizde başladı" der, "bu tarayıcıda başladı" demez. Çerez
+  olmadan saldırgan kendi yarım giriş bağlantısını başkasına açtırıp onu kendi hesabıyla içeri alabilir (giriş CSRF'i).
 - **İmza neden doğrulanmıyor?** id_token tarayıcıdan değil, sunucunun TLS ile konuştuğu token ucundan gelir. OIDC Core 1.0
   §3.1.3.7/6 bu durumda TLS sunucu doğrulamasının imza yerine geçebileceğini söyler. Bu yüzden `OIDC_ISSUER` https olmak
   zorundadır ve `NODE_TLS_REJECT_UNAUTHORIZED` kapatılmamalıdır. (JWKS ile imza doğrulama bir kütüphane ya da 150 satır

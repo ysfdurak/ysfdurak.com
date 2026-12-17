@@ -97,3 +97,19 @@ test('bildirim hız sınırı', async () => {
   for (let i = 0; i < 3; i++) son = await bildir({ p: 'ivme' });
   assert.equal(son.status, 429);
 });
+
+test('çevrilemeyen adres ("//") servisi düşürmez; nesne alanı adları proje sayılmaz', async () => {
+  // fetch adresi düzeltir; bozuk istek satırı ancak ham soketle gider. 17 Aralık 2026'ya kadar bu tek istek süreci kapatıyordu.
+  const { connect } = await import('node:net');
+  const ilkSatir = await new Promise((ok, hata) => {
+    const s = connect(sunucu.address().port, '127.0.0.1', () => s.write('GET // HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n'));
+    s.once('data', (d) => ok(String(d).split('\r\n')[0]));
+    s.once('error', hata);
+  });
+  assert.match(ilkSatir, / 400 /);
+  assert.equal((await fetch(adres + '/healthz')).status, 200, 'servis ayakta');
+  for (const p of ['constructor', 'toString', '__proto__']) {
+    const r = await fetch(adres + '/v1/geri-bildirim', { method: 'POST', headers: { Origin: 'https://ivme.ysfdurak.com', 'Content-Type': 'application/json' }, body: JSON.stringify({ p, z: '', r: 5, m: 'deneme' }) });
+    assert.equal(r.status, 400, p);
+  }
+});

@@ -30,14 +30,15 @@ const mutlak = (l) => new URL(l, issuer).toString();
 
 try {
   const o = oidcOlustur({ issuer, istemci: 'kalkan', sir: 'cok-gizli-istemci-sirri-0123456789', donusUrl, kapsam: 'openid email profile groups' });
-  let r = await git(await o.baslat());
+  const yetki = await o.baslat();
+  let r = await git(yetki);
   // Giriş ve onay ekranları (oidc-provider'ın geliştirme etkileşimleri) → sonunda bizim dönüş adresimize yönlenir.
   for (let adim = 0; adim < 10; adim++) {
     const yer = r.headers.get('location');
     assert.ok(yer, `adım ${adim}: yönlendirme yok (HTTP ${r.status})`);
     if (yer.startsWith(donusUrl)) {
       const u = new URL(yer);
-      const k = await o.tamamla(Object.fromEntries(u.searchParams));
+      const k = await o.tamamla(Object.fromEntries(u.searchParams), new URL(yetki).searchParams.get('state'));
       assert.equal(k.eposta, 'ayse@firma.test');
       assert.equal(k.ad, 'Ayşe Koç');
       assert.equal(rolBul(k.gruplar, [['ISG-Uzman', 'uzman'], ['Herkes', 'calisan']]), 'uzman');

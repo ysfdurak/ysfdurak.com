@@ -36,6 +36,24 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class UrlTry(unittest.TestCase):
+    """Hata defteri "Tek bir bozuk adres ölçüm servisini kapatıyordu": new URL(req.url) try dışında."""
+    def bul(self, govde):
+        return {k for k, _ in kurallar({'server/app.js': govde}) if k == 'url-try'}
+
+    def test_korumasiz_adres_yakalanir(self):
+        self.assertEqual(self.bul("export async function isle(req, res) {\n  const url = new URL(req.url, 'http://x');\n}\n"), {'url-try'})
+
+    def test_try_ya_da_catch_temiz(self):
+        self.assertEqual(self.bul("async function isle(req, res) {\n  let url;\n  try { url = new URL(req.url, 'http://x'); } catch { return; }\n}\n"), set())
+        self.assertEqual(self.bul("async function handle(req, res) {\n  const url = new URL(req.url, 'http://x');\n}\nconst h = (req, res) => handle(req, res).catch(() => {});\n"), set())
+
+
+    def test_worker_ve_yardimci_islev_yanlis_alarm_vermez(self):
+        self.assertEqual(self.bul("export async function GET(req) {\n  const url = new URL(req.url);\n}\n"), set())
+        self.assertEqual(self.bul("function giris(html, req) {\n  const q = new URL(req.url, taban).searchParams;\n}\n"), set())
+
+
 class AssetsignoreBeyazListe(unittest.TestCase):
     """Hata defteri "Beyaz liste .assetsignore yanlış alarm verdi" (ysfdurak.com #155): "*" + "!klasör" biçimi."""
     def bul(self, ignore):

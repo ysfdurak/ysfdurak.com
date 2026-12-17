@@ -34,12 +34,12 @@ try {
   });
   const yer = r.headers.get('location');
   assert.ok(yer?.startsWith(donusUrl), `dönüş adresine yönlenmedi (HTTP ${r.status}, ${yer})`);
-  const k = await o.tamamla(Object.fromEntries(new URL(yer).searchParams));
+  const k = await o.tamamla(Object.fromEntries(new URL(yer).searchParams), new URL(yetki).searchParams.get('state'));
   assert.equal(k.eposta, 'ayse@firma.test');
   assert.equal(k.ad, 'Ayşe Koç');
   assert.equal(rolBul(k.gruplar, [['ISG-Uzman', 'uzman'], ['Herkes', 'calisan']]), 'uzman');
   // Aynı state ikinci kez kullanılamaz (yeniden oynatma)
-  await assert.rejects(() => o.tamamla(Object.fromEntries(new URL(yer).searchParams)));
+  await assert.rejects(() => o.tamamla(Object.fromEntries(new URL(yer).searchParams), new URL(yetki).searchParams.get('state')));
   console.log('keycloak: tamam', { eposta: k.eposta, gruplar: k.gruplar });
 } catch (e) {
   console.error('keycloak: HATA', e);
