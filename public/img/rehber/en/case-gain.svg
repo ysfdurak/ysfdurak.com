@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 206" width="560" height="206" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="560" height="206" fill="#fff"/>
+<text x="20.0" y="38.0" font-weight="700">Waist casing step</text>
+<rect x="20" y="50" width="387" height="42" rx="5" fill="#c2410c"/>
+<text x="419.2" y="80.0" font-weight="700" font-size="26">+88%</text>
+<text x="20.0" y="134.0" font-weight="700">Whole line</text>
+<rect x="20" y="146" width="211" height="42" rx="5" fill="#1f5f8b"/>
+<text x="243.2" y="176.0" font-weight="700" font-size="26">+48%</text>
+</svg>

@@ -44,9 +44,10 @@ const ilgili: Ilgili[] = (() => {
   if (!ben) return [];
   const ayni = hepsi.filter((y) => y.group === ben.group);
   let sec = halka(ayni, ayni.indexOf(ben), 3);
-  for (let k = 1; sec.length < 3 && k < gruplar.length; k++) {
-    const sonraki = gruplar[(gruplar.indexOf(ben.group) + k) % gruplar.length];
-    sec = sec.concat(hepsi.filter((y) => y.group === sonraki).slice(0, 3 - sec.length));
+  // Eksik kalırsa listedeki en yakın grup (kök neden → zaman etüdü; ergonomi değil)
+  const i = gruplar.indexOf(ben.group as typeof gruplar[number]);
+  for (const g of gruplar.filter((x) => x !== ben.group).sort((a, b) => Math.abs(gruplar.indexOf(a) - i) - Math.abs(gruplar.indexOf(b) - i) || gruplar.indexOf(b) - gruplar.indexOf(a))) {
+    sec = sec.concat(hepsi.filter((y) => y.group === g).slice(0, 3 - sec.length));
   }
   return sec.map((y) => ({ url: y.url, title: y.title, etiket: y.topic, dakika: y.minutes }));
 })();

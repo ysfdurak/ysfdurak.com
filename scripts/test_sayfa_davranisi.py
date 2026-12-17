@@ -82,6 +82,16 @@ class Sayfa(unittest.TestCase):
         self.git('/tr/rehber/zaman-etudu-nasil-yapilir/'); self.onay.clear(); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(self.onay, [])
         self.p.fill('[name=gozlem]', '9 9 9'); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(len(self.onay), 1); self.assertEqual(self.p.input_value('[name=gozlem]'), '9 9 9')
 
+    def test_ingilizce_5_neden_araci(self):
+        """Araç İngilizce sayfada bütünüyle İngilizce: yazılar, örnek, uyarılar ve CSV; Türkçe sayfanın kaydına karışmaz."""
+        self.git('/en/guides/fishbone-5-whys/'); self.dugme('Load the example'); ka = self.p.locator('.ka')
+        for m in ('Why: The machine stopped?', 'Verified root cause', 'People'): self.assertIn(m, ka.inner_text())
+        yazi = ka.inner_text() + ka.evaluate("k => [...k.querySelectorAll('input,textarea')].map(x => x.placeholder + x.value).join(' ')")
+        self.assertEqual(re.findall(r'\w*[çğışöüÇĞİŞÖÜ]\w*', yazi), [])
+        with self.p.expect_download() as i: self.dugme('Download for Excel (CSV)')
+        csv = Path(i.value.path()).read_bytes().decode('utf-8-sig'); self.assertEqual(i.value.suggested_filename, 'root-cause.csv'); self.assertTrue(csv.startswith('Section,Item,Content')); self.assertNotRegex(csv, r'[çğışöüÇĞİŞÖÜ]')
+        self.git('/tr/rehber/5-neden-balik-kilcigi/'); self.assertEqual(self.p.locator('.ka input[type=text]').first.input_value(), '')
+
     def test_fmea_onlem_alanlari(self):
         self.git('/tr/rehber/fmea-nedir/'); self.p.fill('[name=hata]', 'Yanlış ürün'); self.dugme('Satırı tabloya ekle')
         self.assertIn('200 ve üstü yüksek', self.p.locator('.ka').inner_text())
