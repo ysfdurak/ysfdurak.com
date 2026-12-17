@@ -187,6 +187,16 @@ def audit_say(vulns, kabul):
     return say
 
 
+def audit_komutu(lock, dockerfilelar):
+    """Paket denetiminin komutu. Geliştirme paketleri normalde sayılmaz; ama imaj derleme aşamasının node_modules'unu
+    olduğu gibi alıyorsa kuruma giderler ve sayılırlar (İvme 2.0.2: ws açığı yalnız imajdaydı, 17 Aralık 2026)."""
+    tam = any(re.search(r'COPY --from=\S+ \S*node_modules', t) and not re.search(r'--omit=dev|--prod\b|\bprune\b', t)
+              for t in dockerfilelar)
+    if lock.endswith('pnpm-lock.yaml'):
+        return ['npx', '--yes', 'pnpm', 'audit', '--json'] + ([] if tam else ['--prod'])
+    return ['npm', 'audit', '--json'] + ([] if tam else ['--omit=dev'])
+
+
 OLCUM = os.path.join(BURASI, '..', '..', 'sunucu', 'olcum')
 KAPSAM = json.load(open(os.path.join(OLCUM, 'kapsam.json'), encoding='utf-8'))
 PROJELER = {k for k in json.load(open(os.path.join(OLCUM, 'projeler.json'), encoding='utf-8')) if not k.startswith('_')}
@@ -414,6 +424,24 @@ def tara(d, audit=False):
             continue
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
+
+    # --- Node sunucusu: "GET //" adresi new URL'de hata atar. Ne try içinde ne de .catch ile sarılıysa yakalanmayan hata
+    # bütün süreci kapatır (ölçüm servisi, 17 Aralık 2026: kimliksiz tek istekle servis düşüyordu).
+    for f in F:
+        if f.startswith(ATLA) or not re.search(r'\.(m?js|ts)$', f) or re.search(r'(^|/)(tests?|tools|araclar|vendor|dist|sablonlar)/|\.(test|spec)\.', f):
+            continue
+        s = oku(os.path.join(d, f))
+        if re.search(r'handle\(req, res\)\s*\.catch\(|\bisle\(req, res\)\s*\.catch\(', s):
+            continue
+        L = s.splitlines()
+        for i, satir in enumerate(L):
+            # Yalnız göreli adres (ikinci değişken var): Worker ve service worker'da req.url zaten tam adrestir.
+            if not re.search(r'=\s*new URL\(req\.url\s*,', satir):
+                continue
+            # En yakın işlev başına kadar geri git; eşzamansız değilse çağıranın try'ı yakalar.
+            bas = next((j for j in range(i, -1, -1) if re.search(r'\bfunction\b|=>\s*\{\s*$', L[j])), 0)
+            if 'async' in L[bas] and not re.search(r'\btry\b', '\n'.join(L[bas:i + 1])):
+                b('YÜKSEK', 'url-try', 'İstek adresi try dışında çözülüyor: "GET //" yakalanmayan hatayla süreci kapatır', f'{f}:{i + 1}')
 
     # --- Yazılmış ama hiçbir iş akışının çalıştırmadığı test dosyası: yeşil görünür, hiçbir şeyi korumaz
     for f in kosmayan_testler(d, F):
@@ -658,10 +686,14 @@ def tara(d, audit=False):
     # --- Bağımlılık açıkları
     # npm audit okunamazsa (ağ, kayıt, bozuk çıktı, zaman aşımı) depo "temiz" sayılmaz: denetim tamamlanamadı olarak raporlanır.
     if audit:
-        for lock in [f for f in F if f.endswith('package-lock.json') and not f.startswith(ATLA)]:
+        for lock in [f for f in F if f.endswith(('package-lock.json', 'pnpm-lock.yaml')) and not f.startswith(ATLA)]:
             kl = os.path.join(d, os.path.dirname(lock))
             try:
-                r = subprocess.run(['npm', 'audit', '--omit=dev', '--json'], cwd=kl, capture_output=True, text=True, timeout=180)
+                # Kilit dosyasıyla aynı klasörün (ve kurulum/ altının) Dockerfile'ları
+                on = os.path.dirname(lock)
+                imajlar = [oku(os.path.join(d, f)) for f in F if os.path.basename(f) == 'Dockerfile'
+                           and os.path.dirname(f) in (on, os.path.join(on, 'kurulum'))]
+                r = subprocess.run(audit_komutu(lock, imajlar), cwd=kl, capture_output=True, text=True, timeout=180)
                 j = json.loads(r.stdout)
                 if 'error' in j or 'metadata' not in j:
                     raise ValueError((j.get('error') or {}).get('summary') or 'npm audit çıktısında özet yok')

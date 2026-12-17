@@ -23,6 +23,7 @@ Name the real-world work the app supports (e.g. "employee suggestion / kaizen pr
 - **Numbers**: typical magnitudes (savings per idea, volumes, rates) and how they are normally calculated or approved.
 - **Rules and roles**: who may approve what; what is regulated or audited.
 - **Failure modes**: how this process usually dies in real organisations.
+- **Cannot happen** (5–10 items): situations that are physically, legally or organisationally impossible on the floor (one person driving two trucks at once, an item in two places, an operator acting under someone else's name, a return before a hand-out, approving your own request). Step 3 tries every item.
 
 Mark each fact as `common practice` or `assumption`. These facts are your yardstick for the field-expert lens. If the user is the domain expert, they will correct the brief, which is a feature.
 
@@ -42,8 +43,15 @@ Personas (drop any that do not apply; add domain-specific ones):
 
 ## Step 3 — Field-expert lens (the differentiator)
 
-Check the screen against the field brief, item by item:
+Do not ask only "can I do what I came to do?". A screen that lets the job through is not yet correct: the expert asks whether it should have let it through. For every action that writes something, ask three questions:
+
+1. **Side effects:** what else does this change (another record, a counter, a report, a notification, a record in another system)? Is every change right, and does it undo when the action is undone or cancelled?
+2. **Error prevention:** does the system block the wrong action or only allow the right one? Try each "cannot happen" item from the brief, plus: acting for someone else, steps out of order, the same request twice at once. Allowed-but-impossible is a finding, not a product question.
+3. **Process reality:** who does this step on the floor, when, with what in their hands? How is their identity confirmed, and whose word is the record based on? What happens at shift change and on a shared device?
+
+Write each finding as "should have been blocked / should have changed X", not "I could do it". Then check the screen against the field brief, item by item:
 - **Flow order:** does the screen ask for things in the order work really happens?
+- **Method fit:** for every method, formula, scale and risk band the app uses, is it the right one for this case, used inside the range its source states, and chosen by the user or by a visible rule (never silently "the worst of several")? See patterns group H. Cite the source; if you cannot, it is a field hypothesis.
 - **Every number on screen:** where does it come from? Is the magnitude plausible? Is the unit/period stated? Invented or unexplained numbers shown as facts are findings.
 - **Clocks:** are waiting times, overdue rules and targets realistic for this domain?
 - **Roles:** does the right person see and do the right thing? Any step that in reality needs a different approver?
@@ -95,7 +103,7 @@ Run P and F in parallel as separate agents; neither may see the other's work. If
 
 **L4 — Data truth.** Recompute every number you can from the others on screen; write the arithmetic. Check that the same value has the same label and the same risk class everywhere.
 
-**L5 — Pattern sweep.** Go through every pattern in `references/patterns.md` (A–G). For each one write candidates, or one line in your notes "checked: nothing found". Groups A (values that do not travel) and B (numbers that do not add up) find the most serious bugs; spend time there.
+**L5 — Pattern sweep.** Go through every pattern in `references/patterns.md` (A–H). For each one write candidates, or one line in your notes "checked: nothing found". Groups A (values that do not travel) and B (numbers that do not add up) find the most serious bugs; spend time there.
 
 Spend your time on breadth: aim for 40–60 candidates, all screens and all roles the app offers. Do not polish wording; the verifier decides what survives.
 

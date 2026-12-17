@@ -26,6 +26,7 @@ export function kokenUyar(koken, kaliplar) {
 }
 
 function projeAyari(projeler, ad) {
+  if (!Object.hasOwn(projeler, ad)) return null; // "constructor" gibi adlar nesnenin kendi alanlarına düşmesin
   const a = projeler[ad];
   if (!a || ad.startsWith('_')) return null;
   return a.kopya ? { ...projeler[a.kopya], ...a, kopya: undefined } : a;
@@ -143,7 +144,10 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
   }
 
   return async function isle(req, res) {
-    const url = new URL(req.url, 'http://yerel');
+    // "//" gibi bir adres URL'ye çevrilemez. Bu satır try dışındayken tek bir "GET //" isteği yakalanmayan hatayla bütün
+    // servisi kapatıyordu (güvenlik turu, 17 Aralık 2026).
+    let url;
+    try { url = new URL(req.url, 'http://yerel'); } catch { return yanit(res, 400, { hata: 'Geçersiz adres.' }); }
     const yol = url.pathname;
     const koken = req.headers.origin;
     const cors = kokenUyar(koken, kokenler)

@@ -36,6 +36,37 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class AuditKomutu(unittest.TestCase):
+    """Hata defteri "Paket taraması imaja giren araçları görmüyordu"."""
+    def test_imaj_butun_paketleri_aliyorsa_hepsi_denetlenir(self):
+        tam = 'COPY --from=derleme /kaynak/node_modules ./node_modules\n'
+        self.assertNotIn('--prod', tara.audit_komutu('pnpm-lock.yaml', [tam]))
+        self.assertNotIn('--omit=dev', tara.audit_komutu('package-lock.json', [tam]))
+
+    def test_ayiklanan_ya_da_imajsiz_depoda_yalniz_calisma_paketleri(self):
+        self.assertIn('--omit=dev', tara.audit_komutu('package-lock.json', []))
+        self.assertIn('--omit=dev', tara.audit_komutu('package-lock.json', ['RUN npm ci --omit=dev\nCOPY --from=d /a/node_modules ./node_modules\n']))
+        self.assertIn('--prod', tara.audit_komutu('pnpm-lock.yaml', []))
+
+
+class UrlTry(unittest.TestCase):
+    """Hata defteri "Tek bir bozuk adres ölçüm servisini kapatıyordu": new URL(req.url) try dışında."""
+    def bul(self, govde):
+        return {k for k, _ in kurallar({'server/app.js': govde}) if k == 'url-try'}
+
+    def test_korumasiz_adres_yakalanir(self):
+        self.assertEqual(self.bul("export async function isle(req, res) {\n  const url = new URL(req.url, 'http://x');\n}\n"), {'url-try'})
+
+    def test_try_ya_da_catch_temiz(self):
+        self.assertEqual(self.bul("async function isle(req, res) {\n  let url;\n  try { url = new URL(req.url, 'http://x'); } catch { return; }\n}\n"), set())
+        self.assertEqual(self.bul("async function handle(req, res) {\n  const url = new URL(req.url, 'http://x');\n}\nconst h = (req, res) => handle(req, res).catch(() => {});\n"), set())
+
+
+    def test_worker_ve_yardimci_islev_yanlis_alarm_vermez(self):
+        self.assertEqual(self.bul("export async function GET(req) {\n  const url = new URL(req.url);\n}\n"), set())
+        self.assertEqual(self.bul("function giris(html, req) {\n  const q = new URL(req.url, taban).searchParams;\n}\n"), set())
+
+
 class AssetsignoreBeyazListe(unittest.TestCase):
     """Hata defteri "Beyaz liste .assetsignore yanlış alarm verdi" (ysfdurak.com #155): "*" + "!klasör" biçimi."""
     def bul(self, ignore):

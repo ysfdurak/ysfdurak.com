@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 278" width="560" height="278" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="560" height="278" fill="#fff"/>
+<text x="20.0" y="28.0" font-weight="700">Ortalama süre</text>
+<rect x="20.0" y="38" width="322.1" height="34" fill="#c9d3dd"/>
+<text x="352.1" y="62.0" font-weight="700" font-size="20">12,39 sn</text>
+<text x="20.0" y="104.0" font-weight="700">Normal süre (tempo %105)</text>
+<rect x="20.0" y="114" width="322.1" height="34" fill="#c9d3dd"/>
+<rect x="342.1" y="114" width="16.1" height="34" fill="#1f5f8b"/>
+<text x="368.3" y="138.0" font-weight="700" font-size="20">13,01 sn</text>
+<text x="20.0" y="180.0" font-weight="700">Standart süre (tolerans %12)</text>
+<rect x="20.0" y="190" width="322.1" height="34" fill="#c9d3dd"/>
+<rect x="342.1" y="190" width="16.1" height="34" fill="#1f5f8b"/>
+<rect x="358.3" y="190" width="46.0" height="34" fill="#c2410c"/>
+<text x="414.3" y="214.0" font-weight="700" font-size="20">14,78 sn</text>
+<rect x="20" y="246" width="18" height="18" rx="3" fill="#c9d3dd"/>
+<text x="46.0" y="261.0" >ölçülen</text>
+<rect x="150" y="246" width="18" height="18" rx="3" fill="#1f5f8b"/>
+<text x="176.0" y="261.0" >tempo farkı</text>
+<rect x="310" y="246" width="18" height="18" rx="3" fill="#c2410c"/>
+<text x="336.0" y="261.0" >tolerans</text>
+</svg>

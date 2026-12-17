@@ -47,6 +47,9 @@ Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurul
 | Oturum çerezi `HttpOnly; Secure; SameSite=Lax/Strict; Path`, süreli | Çerez çalınması, CSRF |
 | Durum değiştiren her istekte `Origin` denetimi (yoksa `Sec-Fetch-Site`) | CSRF |
 | İstek gövdesi sınırı (413), giriş denemesi ve API hız sınırı (429), hesap kilidi | Kaba kuvvet, kaynak tüketimi |
+| Parola ya da PIN özeti `await` ile hesaplanıyorsa kilit özetten **sonra bir daha** sorulur ve sayaç veritabanında tek adımda artar (`failures = failures + 1`); test: eşzamanlı 40 yanlış + sonda doğru parola → kilitli | Aynı anda gönderilen denemelerin hepsi sayacı boş görüp tek deneme sayılıyordu (Zimmet, Kalkan, İvme; 17 Aralık 2026) |
+| Kurum girişinde (OIDC) `state`, girişi başlatan tarayıcının çerezinde de aranır; yalnız sunucudaki listede olması yetmez | Saldırganın yarım bıraktığı giriş bağlantısı başkasını onun hesabıyla içeri alıyordu (giriş CSRF'i) |
+| `new URL(req.url, …)` `try` içinde (tarama: `url-try`) | `GET //` çevrilemez; yakalanmayan hata Node sürecini kapatır |
 | İstemci IP'si yalnız güvenilen vekilden: `X-Forwarded-For` yalnız özel ağdan, `CF-Connecting-IP` yalnız Cloudflare aralıklarından | Sahte başlıkla sınırları atlatma |
 | SQL yalnız parametreli; dosya yolu kullanıcıdan gelirse normalize edilip kök klasörde mi diye bakılır | Enjeksiyon, dizin gezme |
 | Beklenmeyen hatada kullanıcıya genel ileti, ayrıntı yalnız sunucu kaydında | Bilgi sızıntısı |

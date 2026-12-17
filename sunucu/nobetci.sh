@@ -161,7 +161,10 @@ ozet() {
   echo
   # Çöküş sayısı olay dosyalarından: kap güncellenince Docker'ın sayacı sıfırlanır, olay dosyaları kalır.
   local cokus; cokus=$(find "$OLAY" -name '*-*.log' ! -name kurulumlar.log -newermt "-$gun days" -printf '%f\n' | sed -E 's/^[0-9TZ-]+-//; s/\.log$//' | sort | uniq -c | awk '{printf "%s=%s,", $2, $1}')
-  awk -F, -v bas="$bas" -v cokus="$cokus" -v atla="$SAGLIK_ATLA" '
+  # Sınırı sunucunun belleğine eşit kap: compose'daki mem_limit uygulanmamış (17 Aralık 2026: postgres 1g yazıyordu,
+  # kap eski ayarla çalıştığı için sınırı 11961 MB, yani bütün sunucu görünüyordu).
+  local hostmb=${NOBETCI_HOST_MB:-}; [[ -n $hostmb ]] || hostmb=$(awk '/^MemTotal:/ {printf "%d", $2/1024}' /proc/meminfo 2>/dev/null || echo 0)
+  awk -F, -v bas="$bas" -v cokus="$cokus" -v atla="$SAGLIK_ATLA" -v hostmb="$hostmb" '
     NR == 1 || $1 < bas { next }
     {
       k = $2; n[k]++; mb = $3 + 0
@@ -183,7 +186,8 @@ ozet() {
         a = t1[k] / s1[k]; b = t2[k] / s2[k]; d = b - a
         e = (d > 0.15 * a && d > 20) ? "ARTIYOR" : (d < -0.15 * a ? "azalıyor" : "düz")
         y = 0; if (match("," cokus, "," k "=[0-9]+")) y = substr("," cokus, RSTART + length(k) + 2, RLENGTH - length(k) - 2)
-        printf "%-16s %6.0f MB %6.0f MB %6.0f MB %5.0f MB %10s %9d %d%s\n", k, a, b, enc[k], sinir[k], e, kesinti[k], y, (oom[k] == "true" ? " (son çöküş: bellek)" : "")
+        sinirsiz = (hostmb > 0 && sinir[k] + 0 >= 0.9 * hostmb)
+        printf "%-16s %6.0f MB %6.0f MB %6.0f MB %5.0f MB %10s %9d %d%s%s\n", k, a, b, enc[k], sinir[k], e, kesinti[k], y, (oom[k] == "true" ? " (son çöküş: bellek)" : ""), (sinirsiz ? " SINIRSIZ: compose sınırı uygulanmamış" : "")
       }
     }' "$KAYIT" | { read -r baslik; echo "$baslik"; sort; }
   echo
@@ -193,6 +197,7 @@ ozet() {
   echo
   echo "Okuma: EĞİLİM 'ARTIYOR' ise bellek ilk günden son güne %15'ten fazla arttı (sızıntı şüphesi); KESİNTİ /healthz'in"
   echo "cevap vermediği ölçüm sayısıdır (her biri ~10 dk). Kararlılık ölçütü: yeniden başlama 0, eğilim düz, en çok < 300 MB."
+  echo "SINIRSIZ: kabın sınırı sunucunun bütün belleği; compose'daki mem_limit için kabı yeniden kur (ör. altyapı: cd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose up -d)."
 }
 
 case "${1:-}" in

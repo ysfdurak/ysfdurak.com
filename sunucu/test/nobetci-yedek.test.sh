@@ -47,7 +47,10 @@ if grep -q ',postgres,.*,-,-$' "$T/kok/kayit.csv" && grep -q ',caddy,.*,-,-$' "$
   echo "ok   postgres ve caddy'ye sağlık sorulmadı, uygulama kabına soruldu"
 else echo "HATA sağlık kaydı: $(cat "$T/kok/kayit.csv")"; HATA=1; fi
 echo "2026-12-09T00:00:00Z,postgres,62,11961,0,false,000,0" >> "$T/kok/kayit.csv"
-oz=$(PATH=$T/bin2:$PATH bash "$BETIK" ozet 14 2>&1)
-if grep -E '^postgres ' <<<"$oz" | grep -qE ' 0 0$'; then echo "ok   eski kayıttaki sahte kesinti özette sayılmadı"
+oz=$(NOBETCI_HOST_MB=11961 PATH=$T/bin2:$PATH bash "$BETIK" ozet 14 2>&1)
+if grep -E '^postgres ' <<<"$oz" | grep -qE ' 0 0( SINIRSIZ.*)?$'; then echo "ok   eski kayıttaki sahte kesinti özette sayılmadı"
 else echo "HATA özet: $(grep -E '^postgres ' <<<"$oz")"; HATA=1; fi
+# Sınırı sunucu belleğine eşit kap SINIRSIZ işaretlenir, sınırlı kap işaretlenmez (17 Aralık 2026: postgres mem_limit uygulanmamıştı)
+if grep -E '^postgres ' <<<"$oz" | grep -q SINIRSIZ && ! grep -E '^caddy ' <<<"$oz" | grep -q SINIRSIZ; then echo "ok   uygulanmamış bellek sınırı özette işaretlendi"
+else echo "HATA SINIRSIZ işareti: $(grep -E '^(postgres|caddy) ' <<<"$oz")"; HATA=1; fi
 exit $HATA

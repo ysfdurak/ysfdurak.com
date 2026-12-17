@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 236" width="560" height="236" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="560" height="236" fill="#fff"/>
+<line x1="20" y1="20" x2="20" y2="196" stroke="#e2e8f0"/>
+<text x="20.0" y="222.0" text-anchor="middle" fill="#475569">%0</text>
+<line x1="120" y1="20" x2="120" y2="196" stroke="#e2e8f0"/>
+<text x="120.0" y="222.0" text-anchor="middle" fill="#475569">%10</text>
+<line x1="220" y1="20" x2="220" y2="196" stroke="#e2e8f0"/>
+<text x="220.0" y="222.0" text-anchor="middle" fill="#475569">%20</text>
+<line x1="320" y1="20" x2="320" y2="196" stroke="#e2e8f0"/>
+<text x="320.0" y="222.0" text-anchor="middle" fill="#475569">%30</text>
+<line x1="420" y1="20" x2="420" y2="196" stroke="#e2e8f0"/>
+<text x="420.0" y="222.0" text-anchor="middle" fill="#475569">%40</text>
+<line x1="520" y1="20" x2="520" y2="196" stroke="#e2e8f0"/>
+<text x="520.0" y="222.0" text-anchor="middle" fill="#475569">%50</text>
+<text x="20.0" y="48.0" font-weight="700">70 gözlem</text>
+<rect x="225.5" y="62" width="217.5" height="24" rx="12" fill="#c2410c"/>
+<circle cx="334.3" cy="74" r="6" fill="#fff"/>
+<text x="217.5" y="80.0" text-anchor="end">20,6</text>
+<text x="451.0" y="80.0" >42,3</text>
+<text x="20.0" y="134.0" font-weight="700">332 gözlem</text>
+<rect x="284.3" y="148" width="99.9" height="24" rx="12" fill="#1f5f8b"/>
+<circle cx="334.3" cy="160" r="6" fill="#fff"/>
+<text x="276.3" y="166.0" text-anchor="end">26,4</text>
+<text x="392.2" y="166.0" >36,4</text>
+</svg>

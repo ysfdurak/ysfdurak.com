@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { csv, hucre } from '../node/csv.js';
 import { imza, kancaAyari, kancaOlustur } from '../node/kanca.js';
-import { oidcAyari, oidcOlustur, rolBul } from '../node/oidc.js';
+import { adrestenState, oidcAyari, oidcOlustur, rolBul } from '../node/oidc.js';
 import { sahteIdp } from './sahte-idp.mjs';
 
 test('csv: BOM, noktalı virgül, CRLF, formül önleme, sayı', () => {
@@ -96,12 +96,14 @@ test('oidc: ayar denetimi ve grup → rol eşlemesi', () => {
   assert.equal(rolBul(['Baska'], b.esleme), null);
 });
 
-async function akis(idp, { stateBoz = false } = {}) {
+async function akis(idp, { stateBoz = false, cerez } = {}) {
   const o = oidcOlustur({ issuer: idp.adres, istemci: idp.istemci, sir: idp.sir, donusUrl: 'http://127.0.0.1:1/donus' });
   const giris = await o.baslat();
   const r = await fetch(giris, { redirect: 'manual' });
   const geri = new URL(r.headers.get('location'));
-  return o.tamamla({ code: geri.searchParams.get('code'), state: stateBoz ? 'uydurma' : geri.searchParams.get('state') });
+  const state = stateBoz ? 'uydurma' : geri.searchParams.get('state');
+  // Gerçekte çerezden gelir; burada girişi başlatan tarayıcıyı adrestenState taklit eder.
+  return o.tamamla({ code: geri.searchParams.get('code'), state }, cerez === undefined ? (stateBoz ? state : adrestenState(giris)) : cerez);
 }
 
 test('oidc: gerçek akış (PKCE, istemci sırrı, nonce) ve olumsuz durumlar', async () => {
@@ -111,6 +113,11 @@ test('oidc: gerçek akış (PKCE, istemci sırrı, nonce) ve olumsuz durumlar', 
     assert.equal(k.eposta, 'ayse@firma.test');
     assert.deepEqual(k.gruplar, ['ISG-Uzman']);
     await assert.rejects(akis(idp, { stateBoz: true }), /süresi doldu ya da tanınmadı/);
+    // Giriş CSRF'i: geçerli ama başka tarayıcıda başlatılmış giriş (çerez yok ya da farklı) kabul edilmez
+    for (const cerez of ['', null, 'baska-tarayicinin-state-degeri']) await assert.rejects(akis(idp, { cerez }), /bu tarayıcıda başlatılmadı/);
+    idp.durum.kullanici.email_verified = false;
+    await assert.rejects(akis(idp), /doğrulanmamış/);
+    delete idp.durum.kullanici.email_verified;
     for (const [bozuk, ileti] of [['aud', /aud/], ['nonce', /nonce/], ['iss', /iss/], ['exp', /süresi dolmuş/]]) {
       idp.durum.bozuk = bozuk;
       await assert.rejects(akis(idp), ileti, bozuk);
@@ -119,13 +126,13 @@ test('oidc: gerçek akış (PKCE, istemci sırrı, nonce) ve olumsuz durumlar', 
     const yanlisSir = oidcOlustur({ issuer: idp.adres, istemci: idp.istemci, sir: 'yanlis-sir', donusUrl: 'http://127.0.0.1:1/donus' });
     const r = await fetch(await yanlisSir.baslat(), { redirect: 'manual' });
     const g = new URL(r.headers.get('location'));
-    await assert.rejects(yanlisSir.tamamla({ code: g.searchParams.get('code'), state: g.searchParams.get('state') }), /jeton alınamadı/);
+    await assert.rejects(yanlisSir.tamamla({ code: g.searchParams.get('code'), state: g.searchParams.get('state') }, g.searchParams.get('state')), /jeton alınamadı/);
     // state tek kullanımlık
     const o = oidcOlustur({ issuer: idp.adres, istemci: idp.istemci, sir: idp.sir, donusUrl: 'http://127.0.0.1:1/donus' });
     const r2 = await fetch(await o.baslat(), { redirect: 'manual' });
     const g2 = new URL(r2.headers.get('location'));
-    await o.tamamla({ code: g2.searchParams.get('code'), state: g2.searchParams.get('state') });
-    await assert.rejects(o.tamamla({ code: g2.searchParams.get('code'), state: g2.searchParams.get('state') }), /tanınmadı/);
+    await o.tamamla({ code: g2.searchParams.get('code'), state: g2.searchParams.get('state') }, g2.searchParams.get('state'));
+    await assert.rejects(o.tamamla({ code: g2.searchParams.get('code'), state: g2.searchParams.get('state') }, g2.searchParams.get('state')), /tanınmadı/);
   } finally { await idp.kapat(); }
 });
 
