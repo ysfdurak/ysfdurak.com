@@ -15,8 +15,8 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve sekiz soruyu sorar:
 | `bos` | Dokunulmamış form kaydediliyor mu, nedeni söyleniyor mu? | (kural; Duruş'ta boş Nordik anketi "şikâyet yok" sayılıyordu) |
 | `dosya` | İndirilen Excel/CSV'de metin yazılmış sayı, `undefined`, `NaN` var mı? | (Duruş'un İngilizce Excel'inde var) |
 
-`duzen` her ekranda altı şeye bakar: taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
-"fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
+`duzen` her ekranda yedi şeye bakar: taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
+ekranda kalmış `null`/`undefined`/"[doğrulanacak…]", "fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
 içeriği örtmesi. Bilerek yana kayan tablo, üç noktayla kısaltılan yazı ve kaybolan bildirim sayılmaz.
 
 **Sınavı (Aralık 2026):** Duruş'un 15 Aralık sürümünde koşturuldu. Kullanıcının gördüğü taşan ekranların, tekerlekle değişen
@@ -53,6 +53,9 @@ anlaşılmayan çizim. Onlar için `araclar/inceleme/README.md` › Katmanlar.
 
 Adımlar: `tikla`, `yaz: [seçici, değer]`, `sec: [seçici, değer]`, `isaretle`, `git: "#ekran"`, `js`, `ac_hepsi`, `bekle: ms`.
 
+- **Ekran gerçekten açıldı mı:** giriş ya da deneme alanı isteyen uygulamada `hazirla`, beklenen öğe yoksa `throw new Error(...)` ile durur.
+  Aralık 2026: Zimmet'te saatlik alan sınırı dolunca dört ekran yerine karşılama sayfası denetlendi ve "0 bulgu" yazdı.
+- **`"ortak_oturum": true`:** yalnız bakan bölümler (`duzen`, `dil`) tek deneme alanını paylaşır; sınır dolmaz, koşu kısalır.
 - **Uyarı nasıl anlaşılır:** tarayıcının balonu, `aria-invalid` ya da ekrana yeni gelen uyarı cümlesi. Yalnız `min="1"` yetmez.
 - **Kaybetmek yerine sormak da olur:** `taslak`, çıkmadan önce onay soran uygulamayı geçerli sayar.
 - **Rastgele bölümü tohumludur.** Bulgu, tohumu ve son altı işi yazar; `--tohum` ile aynen tekrarlanır. PR'da sabit tohum,

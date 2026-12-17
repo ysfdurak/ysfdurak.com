@@ -15,7 +15,7 @@ from ekran_testleri import Kosu, sync_playwright  # noqa: E402
 
 BAS = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>body{margin:0}</style><main>"
 BOZUK = BAS + """
-<p style="width:500px">Telefona sığmayan uzun bir açıklama yazısı</p>
+<p>null</p><p>Süre 1 yıldır [doğrulanacak: uzmanla]</p><p style="width:500px">Telefona sığmayan uzun bir açıklama yazısı</p>
 <div id=dar style="width:80px;white-space:nowrap;overflow:hidden">Kutusunda kesilen uzun yazı</div>
 <input type=number id=kg value=12 onwheel="this.value--">
 <select id=borg><option value="">Seç<option>1 hafif<option>6<option>10 en ağır</select>
@@ -58,7 +58,7 @@ class Duzen(unittest.TestCase):
 
     def test_bozuk_sayfada_hepsi_bulunur(self):
         b = self.bulgular(BOZUK)
-        for iz in ("ekrandan 140 px", "#dar", "#kg: 12 →", "borg: 6", "çoklu seçim", "galeriden seçme yolu yok",
+        for iz in ("artık (tr, 360 px): [doğrulanacak: uzmanla] · null", "ekrandan 140 px", "#dar", "#kg: 12 →", "borg: 6", "çoklu seçim", "galeriden seçme yolu yok",
                    '"Fotoğraf seç" kamerayı açıyor', "#yardim şunu örtüyor", "hiç dokunulmadan kaydedildi"):
             self.assertIn(iz, b)
 
