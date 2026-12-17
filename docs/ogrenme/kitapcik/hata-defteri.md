@@ -2227,6 +2227,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_video_tarama`, her PR'da gerçek kısa videoyla.
 **Anahtar:** sadeleştirme, zorunlu alan, ilk kullanım, boş tarayıcı, video tarama, Duruş
 
+### "Kaydedildi" yazdı, kayıt listede yoktu
+**Nerede:** Duruş 2.0.2 · sonuç ekranı ve formlar, Kaydet (17 Aralık 2026)
+**Ne oldu:** Açık duran kayıt Kayıtlar'dan silinip ekranda yeniden kaydedilince "Kaydedildi" iletisi çıkıyor, kayıt listeye eklenmiyordu.
+**Kök neden:** Kayıt yolu "numarası varsa güncelle" diyordu; numaranın listede bulunmadığı durum yazılmamıştı. İleti, eklemenin gerçekleşip gerçekleşmediğine bakmadan gösteriliyordu.
+**Nasıl yakalandı:** Aynı gün bulunan sessiz kayıt hatalarından sonra kayıt yolu ters sırayla denendi: aç, sil, yeniden kaydet.
+**Düzeltme:** Kayıt bulunamazsa yeniden eklenir (durus-ergonomi #66, 2.0.3).
+**Kural:** "Bulunduysa güncelle" yazılan her yerde "bulunamadıysa" da yazılır. Kayıt sınaması iletiye değil, saklanan listeye bakar.
+**Koruma:** `durus-ergonomi/tools/e2e/arayuz-test.py` → `test_silinen_acik_kayit`, her PR'da; düzeltmeden önceki kodda kırmızıydı.
+**Anahtar:** kaydet, silinen kayıt, sessiz kayıp, güncelle ya da ekle, Duruş
+
 ### Uzun yer adı PDF formunu ikinci sayfaya taşırdı
 **Nerede:** Duruş 2.0.0 · PDF form (16 Aralık 2026)
 **Ne oldu:** Yer adı uzun yazılınca tek sayfalık form ikiye bölündü, fotoğraf ikinci sayfada tek başına kaldı.

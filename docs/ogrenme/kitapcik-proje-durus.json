@@ -1,0 +1,975 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Duruş proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-durus",
+      "ad": "Duruş proje dosyası",
+      "giris": "Duruş bir işin ergonomik riskini fotoğraftan, videodan ya da ölçümden hesaplar. Önce işi sorar, ona uyan yöntemi açar ve sahada kullanılan basılı formun aynısını PDF ya da Excel olarak verir. Kaynaklar: durus-ergonomi `docs/GELISTIRME.md`, `docs/MULAKAT.md`, `tools/i18n/source.html`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pd-projeler-durus-01",
+      "tur": "yaz",
+      "soru": "Duruş tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ekran tek soruyla açılır: ne analiz edeceksin? Duruş, yük kaldırma, itme-çekme, tekrarlı iş ya da ortam. Seçim, o işe uyan yöntemi açar.",
+      "ozet": {
+        "konu": "Duruş tek ekranda",
+        "arka": "**Nerede:** durus.ysfdurak.com → Analiz\n\n**Ne işe yarar:** Ekran tek soruyla açılır: ne analiz edeceksin? Duruş, yük kaldırma, itme-çekme, tekrarlı iş ya da ortam. Seçim, o işe uyan yöntemi açar.",
+        "nerede": "durus.ysfdurak.com → Analiz",
+        "ne": "Ekran tek soruyla açılır: ne analiz edeceksin? Duruş, yük kaldırma, itme-çekme, tekrarlı iş ya da ortam. Seçim, o işe uyan yöntemi açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "durus/baslangic.webp",
+            "alt": "Başlangıç: yöntem adı bilmeden iş seçilir"
+          }
+        ],
+        "sayilar": [
+          [
+            "Yöntem",
+            "21 (4'ü uzman yöntemi)"
+          ],
+          [
+            "Dil",
+            "2 (Türkçe ve İngilizce)"
+          ],
+          [
+            "Tarayıcı sınaması",
+            "29 (her değişiklikte)"
+          ],
+          [
+            "Sunucuya giden görüntü",
+            "0"
+          ]
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "iş seçilir",
+        "yöntem açılır",
+        "form çıkar",
+        "görüntü cihazda"
+      ],
+      "ipuclari": [
+        "durus.ysfdurak.com → Analiz",
+        "Duruş proje dosyası › Bir bakışta",
+        "Ekran tek soruyla açılır: ne analiz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Duruş tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ergonomi değerlendirmesi çoğunlukla kâğıtta, açılar göz kararı tahmin edilerek yapılıyor. Duruş açıyı görüntüden ölçer, tabloyu kendisi okur ve sonucu imzalanabilir forma yazar. Önlemi uygulamadan önce denemeyi de sağlar. Dikkat: Sonuç karar desteğidir; İSG uzmanının değerlendirmesinin yerine geçmez.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Ergonomi değerlendirmesi çoğunlukla kâğıtta, açılar göz kararı tahmin edilerek yapılıyor. Duruş açıyı görüntüden ölçer, tabloyu kendisi okur ve sonucu imzalanabilir forma yazar. Önlemi uygulamadan önce denemeyi de sağlar.\n\n**Dikkat:** Sonuç karar desteğidir; İSG uzmanının değerlendirmesinin yerine geçmez.",
+        "nerede": "",
+        "ne": "Ergonomi değerlendirmesi çoğunlukla kâğıtta, açılar göz kararı tahmin edilerek yapılıyor. Duruş açıyı görüntüden ölçer, tabloyu kendisi okur ve sonucu imzalanabilir forma yazar. Önlemi uygulamadan önce denemeyi de sağlar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sonuç karar desteğidir; İSG uzmanının değerlendirmesinin yerine geçmez."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Ürün",
+      "anahtar": [
+        "göz kararı açı",
+        "tablo okuma",
+        "imzalanabilir form",
+        "karar desteği"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Ürün",
+        "Duruş proje dosyası › Ürün",
+        "Ergonomi değerlendirmesi çoğunlukla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-03",
+      "tur": "yaz",
+      "soru": "Yanlış yöntem yanlış önceliğe götürür: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İş türü sorulur ve tek yöntem puanlar: oturarak ya da sabit istasyonda RULA, hareketli iş ve kaldırmada REBA, çok sayıda duruşta OWAS. Senin projelerinde: İlk sürüm her kareyi üç yöntemle puanlayıp en yükseğini risk tablosuna taşıyordu. Koli kaldırmada tabloya RULA giriyor, Fine-Kinney 126 yerine 540 görünüyordu. Bunu sen fark ettin.",
+      "ozet": {
+        "konu": "Yanlış yöntem yanlış önceliğe götürür",
+        "arka": "**Nerede:** `WORK`, `results(rec)`\n\n**Ne işe yarar:** İş türü sorulur ve tek yöntem puanlar: oturarak ya da sabit istasyonda RULA, hareketli iş ve kaldırmada REBA, çok sayıda duruşta OWAS.\n\n**Alternatifler:** Yalnız \"oturuyor mu?\" diye sormak: RULA ayakta, sabit montaj ve paketlemede de kullanıldığı için yetmezdi. Yöntemi kullanıcıya seçtirmek: yöntemi bilmeyen yanlış seçerdi.\n\n**Senin projelerinde:** İlk sürüm her kareyi üç yöntemle puanlayıp en yükseğini risk tablosuna taşıyordu. Koli kaldırmada tabloya RULA giriyor, Fine-Kinney 126 yerine 540 görünüyordu. Bunu sen fark ettin.",
+        "nerede": "`WORK`, `results(rec)`",
+        "ne": "İş türü sorulur ve tek yöntem puanlar: oturarak ya da sabit istasyonda RULA, hareketli iş ve kaldırmada REBA, çok sayıda duruşta OWAS.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Yalnız \"oturuyor mu?\" diye sormak: RULA ayakta, sabit montaj ve paketlemede de kullanıldığı için yetmezdi. Yöntemi kullanıcıya seçtirmek: yöntemi bilmeyen yanlış seçerdi.",
+        "proje": "İlk sürüm her kareyi üç yöntemle puanlayıp en yükseğini risk tablosuna taşıyordu. Koli kaldırmada tabloya RULA giriyor, Fine-Kinney 126 yerine 540 görünüyordu. Bunu sen fark ettin.",
+        "dikkat": "",
+        "akis": [
+          "İş türü",
+          "yöntem (RULA, REBA, OWAS)",
+          "puan",
+          "risk tablosu"
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Ürün",
+      "anahtar": [
+        "iş türü",
+        "RULA sabit iş",
+        "REBA hareketli iş",
+        "OWAS çok duruş",
+        "126 yerine 540"
+      ],
+      "ipuclari": [
+        "`WORK`, `results(rec)`",
+        "Duruş proje dosyası › Ürün",
+        "İş türü sorulur ve tek yöntem puanlar:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Yanlış yöntem yanlış önceliğe götürür"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-03a",
+      "tur": "mulakatci",
+      "soru": "Yanlış yöntem yanlış önceliğe götürür: başka hangi yollar var, neden bu?",
+      "cevap": "Yalnız \"oturuyor mu?\" diye sormak: RULA ayakta, sabit montaj ve paketlemede de kullanıldığı için yetmezdi. Yöntemi kullanıcıya seçtirmek: yöntemi bilmeyen yanlış seçerdi.",
+      "unite": "projeler-durus",
+      "bolum": "Ürün",
+      "anahtar": [
+        "iş türü",
+        "RULA sabit iş",
+        "REBA hareketli iş",
+        "OWAS çok duruş",
+        "126 yerine 540"
+      ],
+      "ipuclari": [
+        "`WORK`, `results(rec)`",
+        "Duruş proje dosyası › Ürün",
+        "İş türü sorulur ve tek yöntem puanlar:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Yanlış yöntem yanlış önceliğe götürür"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-03s",
+      "tur": "senaryo",
+      "soru": "İSG uzmanı \"ayakta paketleme yapan birine neden RULA açtın?\" diyor.",
+      "cevap": "RULA yalnız oturanlar için değildir. İş sabit istasyonda, yük az ve risk kol, bilek, boyunda; RULA bu bölgeleri daha ayrıntılı puanlar. Çalışan yürüyor ya da yük kaldırıyorsa REBA açılır.",
+      "unite": "projeler-durus",
+      "bolum": "Ürün",
+      "anahtar": [
+        "iş türü",
+        "RULA sabit iş",
+        "REBA hareketli iş",
+        "OWAS çok duruş",
+        "126 yerine 540"
+      ],
+      "ipuclari": [
+        "`WORK`, `results(rec)`",
+        "Duruş proje dosyası › Ürün",
+        "İş türü sorulur ve tek yöntem puanlar:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Yanlış yöntem yanlış önceliğe götürür"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-04",
+      "tur": "yaz",
+      "soru": "Sadeleştirme: alan kaldırmak da karardır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yöntem eklendikçe menüler çoğaldı. 2.0'da analiz dışında kalan ekranlar kaldırıldı: ofis kontrol listesi, rotasyon planı, maliyet hesabı, tekrarlayan menüler. Geriye Analiz ve Kayıtlar kaldı. Dikkat: Alan taşınırken onu okuyan her iş aranır. Yer adı alanı son adıma taşınınca yeni kullanıcı video taramayı başlatamamıştı.",
+      "ozet": {
+        "konu": "Sadeleştirme: alan kaldırmak da karardır",
+        "arka": "**Ne işe yarar:** Yöntem eklendikçe menüler çoğaldı. 2.0'da analiz dışında kalan ekranlar kaldırıldı: ofis kontrol listesi, rotasyon planı, maliyet hesabı, tekrarlayan menüler. Geriye Analiz ve Kayıtlar kaldı.\n\n**Alternatifler:** Alanları gizleyip ayara bağlamak: kod ve sınama yükü kalır, kimse bulamaz.\n\n**Dikkat:** Alan taşınırken onu okuyan her iş aranır. Yer adı alanı son adıma taşınınca yeni kullanıcı video taramayı başlatamamıştı.",
+        "nerede": "",
+        "ne": "Yöntem eklendikçe menüler çoğaldı. 2.0'da analiz dışında kalan ekranlar kaldırıldı: ofis kontrol listesi, rotasyon planı, maliyet hesabı, tekrarlayan menüler. Geriye Analiz ve Kayıtlar kaldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Alanları gizleyip ayara bağlamak: kod ve sınama yükü kalır, kimse bulamaz.",
+        "proje": "",
+        "dikkat": "Alan taşınırken onu okuyan her iş aranır. Yer adı alanı son adıma taşınınca yeni kullanıcı video taramayı başlatamamıştı."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Analiz ve Kayıtlar",
+        "rotasyon ve maliyet kalktı",
+        "gizlemek yetmez",
+        "alanı okuyan işler"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Ürün",
+        "Duruş proje dosyası › Ürün",
+        "Yöntem eklendikçe menüler çoğaldı.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Sadeleştirme: alan kaldırmak da karardır"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-04a",
+      "tur": "mulakatci",
+      "soru": "Sadeleştirme: alan kaldırmak da karardır: başka hangi yollar var, neden bu?",
+      "cevap": "Alanları gizleyip ayara bağlamak: kod ve sınama yükü kalır, kimse bulamaz.",
+      "unite": "projeler-durus",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Analiz ve Kayıtlar",
+        "rotasyon ve maliyet kalktı",
+        "gizlemek yetmez",
+        "alanı okuyan işler"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Ürün",
+        "Duruş proje dosyası › Ürün",
+        "Yöntem eklendikçe menüler çoğaldı.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Sadeleştirme: alan kaldırmak da karardır"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-05",
+      "tur": "yaz",
+      "soru": "Kareden puana: bir analizin yolu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "MediaPipe Pose eklemleri bulur; iki eklem arasındaki doğrunun dikeyle ya da komşu parçayla yaptığı açı hesaplanır. Açı puan bölgesine, bölgeler tabloya, tablo sonuca gider. Senin projelerinde: Koli kaldırma örneği: gövde 73°, 12 kg yük ve dakikada 4'ten fazla tekrar. Skor A 7, skor B 5, Tablo C 9, aktivite 1 → REBA 10. Her ara puan ekranda yazar; istersen kâğıtta izleyebilirsin. Dikkat: Kişi yandan görünmüyorsa açı kısa ölçülür. Nokta kayarsa puan da kayar; açının kaynağı bu yüzden formda yazar.",
+      "ozet": {
+        "konu": "Kareden puana: bir analizin yolu",
+        "arka": "**Nerede:** `tools/i18n/source.html`\n\n**Ne işe yarar:** MediaPipe Pose eklemleri bulur; iki eklem arasındaki doğrunun dikeyle ya da komşu parçayla yaptığı açı hesaplanır. Açı puan bölgesine, bölgeler tabloya, tablo sonuca gider.\n\n**Senin projelerinde:** Koli kaldırma örneği: gövde 73°, 12 kg yük ve dakikada 4'ten fazla tekrar. Skor A 7, skor B 5, Tablo C 9, aktivite 1 → REBA 10. Her ara puan ekranda yazar; istersen kâğıtta izleyebilirsin.\n\n**Dikkat:** Kişi yandan görünmüyorsa açı kısa ölçülür. Nokta kayarsa puan da kayar; açının kaynağı bu yüzden formda yazar.",
+        "nerede": "`tools/i18n/source.html`",
+        "ne": "MediaPipe Pose eklemleri bulur; iki eklem arasındaki doğrunun dikeyle ya da komşu parçayla yaptığı açı hesaplanır. Açı puan bölgesine, bölgeler tabloya, tablo sonuca gider.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Koli kaldırma örneği: gövde 73°, 12 kg yük ve dakikada 4'ten fazla tekrar. Skor A 7, skor B 5, Tablo C 9, aktivite 1 → REBA 10. Her ara puan ekranda yazar; istersen kâğıtta izleyebilirsin.",
+        "dikkat": "Kişi yandan görünmüyorsa açı kısa ölçülür. Nokta kayarsa puan da kayar; açının kaynağı bu yüzden formda yazar.",
+        "ekran": [
+          {
+            "src": "durus/acilar.webp",
+            "alt": "Açılar: noktalar sürüklenir, çizim hangi puan bölgesinde olduğunu gösterir"
+          },
+          {
+            "src": "durus/sonuc.webp",
+            "alt": "Sonuç: puan ve hesap dökümü"
+          }
+        ],
+        "akis": [
+          "Kare",
+          "eklem noktaları",
+          "açılar",
+          "gözlemler (yük, kavrama, tekrar)",
+          "Tablo A ve B",
+          "Tablo C",
+          "REBA"
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "eklem noktası",
+        "açı",
+        "puan bölgesi",
+        "Tablo A B C",
+        "hesap dökümü"
+      ],
+      "ipuclari": [
+        "`tools/i18n/source.html`",
+        "Duruş proje dosyası › Çalışma mantığı",
+        "MediaPipe Pose eklemleri bulur; iki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Kareden puana: bir analizin yolu"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-06",
+      "tur": "yaz",
+      "soru": "Adım adım form: KIM: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uzun form yerine her adımda bir soru ve resimli kartlar vardır; altta canlı puan durur. Arkada aynı seçim alanları saklı kaldığı için hesap, kayıt ve Excel kodu değişmedi. Senin projelerinde: KIM'in 2019 sürümü kullanılıyor. Sınırlar 10/25/50 yerine 20/50/100 olduğu için eski puanla karşılaştırılmaz.",
+      "ozet": {
+        "konu": "Adım adım form: KIM",
+        "arka": "**Nerede:** `KART`, `kartHTML`\n\n**Ne işe yarar:** Uzun form yerine her adımda bir soru ve resimli kartlar vardır; altta canlı puan durur. Arkada aynı seçim alanları saklı kaldığı için hesap, kayıt ve Excel kodu değişmedi.\n\n**Alternatifler:** Excel formunu olduğu gibi ekrana koymak: telefonda okunmazdı. Çözüm ikiye ayrıldı: ekran hızlı doldurmak, çıktı imza içindir.\n\n**Senin projelerinde:** KIM'in 2019 sürümü kullanılıyor. Sınırlar 10/25/50 yerine 20/50/100 olduğu için eski puanla karşılaştırılmaz.",
+        "nerede": "`KART`, `kartHTML`",
+        "ne": "Uzun form yerine her adımda bir soru ve resimli kartlar vardır; altta canlı puan durur. Arkada aynı seçim alanları saklı kaldığı için hesap, kayıt ve Excel kodu değişmedi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Excel formunu olduğu gibi ekrana koymak: telefonda okunmazdı. Çözüm ikiye ayrıldı: ekran hızlı doldurmak, çıktı imza içindir.",
+        "proje": "KIM'in 2019 sürümü kullanılıyor. Sınırlar 10/25/50 yerine 20/50/100 olduğu için eski puanla karşılaştırılmaz.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "durus/kim.webp",
+            "alt": "KIM kaldırma: adımlar ve canlı puan"
+          }
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "adım",
+        "kart",
+        "canlı puan",
+        "aynı alanlar",
+        "2019 sınırları"
+      ],
+      "ipuclari": [
+        "`KART`, `kartHTML`",
+        "Duruş proje dosyası › Çalışma mantığı",
+        "Uzun form yerine her adımda bir soru…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Adım adım form: KIM"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-06a",
+      "tur": "mulakatci",
+      "soru": "Adım adım form: KIM: başka hangi yollar var, neden bu?",
+      "cevap": "Excel formunu olduğu gibi ekrana koymak: telefonda okunmazdı. Çözüm ikiye ayrıldı: ekran hızlı doldurmak, çıktı imza içindir.",
+      "unite": "projeler-durus",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "adım",
+        "kart",
+        "canlı puan",
+        "aynı alanlar",
+        "2019 sınırları"
+      ],
+      "ipuclari": [
+        "`KART`, `kartHTML`",
+        "Duruş proje dosyası › Çalışma mantığı",
+        "Uzun form yerine her adımda bir soru…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Adım adım form: KIM"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-07",
+      "tur": "yaz",
+      "soru": "Önlemi uygulamadan denemek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Mevcut durum sabitlenir, değerler değiştirilir, iki puan yan yana durur. Beğenilen senaryo önleme dönüşür; sahada yeniden ölçülünce beklenen ile gerçekleşen karşılaştırılır. Senin projelerinde: Koliyi yerden almak yerine yükseltilmiş palet: gövde 73° → 20°, REBA 10 → 6. Dikkat: Senaryo tahmindir. Raporda \"tahmini senaryo\" ile \"sahada yeniden ölçülen\" ayrı yazılır.",
+      "ozet": {
+        "konu": "Önlemi uygulamadan denemek",
+        "arka": "**Nerede:** Sonuç → Önlemi dene\n\n**Ne işe yarar:** Mevcut durum sabitlenir, değerler değiştirilir, iki puan yan yana durur. Beğenilen senaryo önleme dönüşür; sahada yeniden ölçülünce beklenen ile gerçekleşen karşılaştırılır.\n\n**Senin projelerinde:** Koliyi yerden almak yerine yükseltilmiş palet: gövde 73° → 20°, REBA 10 → 6.\n\n**Dikkat:** Senaryo tahmindir. Raporda \"tahmini senaryo\" ile \"sahada yeniden ölçülen\" ayrı yazılır.",
+        "nerede": "Sonuç → Önlemi dene",
+        "ne": "Mevcut durum sabitlenir, değerler değiştirilir, iki puan yan yana durur. Beğenilen senaryo önleme dönüşür; sahada yeniden ölçülünce beklenen ile gerçekleşen karşılaştırılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Koliyi yerden almak yerine yükseltilmiş palet: gövde 73° → 20°, REBA 10 → 6.",
+        "dikkat": "Senaryo tahmindir. Raporda \"tahmini senaryo\" ile \"sahada yeniden ölçülen\" ayrı yazılır.",
+        "ekran": [
+          {
+            "src": "durus/senaryo.webp",
+            "alt": "Senaryo karşılaştırma: REBA 10'dan 6'ya"
+          }
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "mevcut durum sabit",
+        "10'dan 6'ya",
+        "tahmin ve ölçüm ayrı",
+        "önleme dönüşür"
+      ],
+      "ipuclari": [
+        "Sonuç → Önlemi dene",
+        "Duruş proje dosyası › Çalışma mantığı",
+        "Mevcut durum sabitlenir, değerler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Önlemi uygulamadan denemek"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-08",
+      "tur": "yaz",
+      "soru": "Neden tek HTML dosyası, neden sunucu yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz. Dikkat: Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor.",
+      "ozet": {
+        "konu": "Neden tek HTML dosyası, neden sunucu yok?",
+        "arka": "**Ne işe yarar:** Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz.\n\n**Alternatifler:** VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.\n\n**Dikkat:** Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor.",
+        "nerede": "",
+        "ne": "Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.",
+        "proje": "",
+        "dikkat": "Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "görüntü cihazda",
+        "sunucu yok",
+        "yedek dosyası",
+        "KVKK",
+        "bedeli ortak kayıt yok"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Çalışan görüntüsü hassas veridir. Her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Neden tek HTML dosyası, neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-08a",
+      "tur": "mulakatci",
+      "soru": "Neden tek HTML dosyası, neden sunucu yok?: başka hangi yollar var, neden bu?",
+      "cevap": "VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.",
+      "unite": "projeler-durus",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "görüntü cihazda",
+        "sunucu yok",
+        "yedek dosyası",
+        "KVKK",
+        "bedeli ortak kayıt yok"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Çalışan görüntüsü hassas veridir. Her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Neden tek HTML dosyası, neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-09",
+      "tur": "yaz",
+      "soru": "Aynı kod tarayıcıda, telefonda ve Windows'ta: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Windows sürümü Electron'dur ve web dosyalarını içine alır. CI iki tarafın aynı dosyalardan oluştuğunu denetler; web değişip masaüstü sürümü artmazsa kırmızı olur, ana dala gelince kurulum dosyası kendiliğinden yayımlanır.",
+      "ozet": {
+        "konu": "Aynı kod tarayıcıda, telefonda ve Windows'ta",
+        "arka": "**Nerede:** `desktop/hazirla.mjs`, `tools/masaustu-esit.mjs`\n\n**Ne işe yarar:** Windows sürümü Electron'dur ve web dosyalarını içine alır. CI iki tarafın aynı dosyalardan oluştuğunu denetler; web değişip masaüstü sürümü artmazsa kırmızı olur, ana dala gelince kurulum dosyası kendiliğinden yayımlanır.\n\n**Alternatifler:** Mağaza uygulaması: ayrı kod, onay süreci ve bakım. Telefonda aynı sayfa dar ekran düzeniyle açıldığı için istemedin.",
+        "nerede": "`desktop/hazirla.mjs`, `tools/masaustu-esit.mjs`",
+        "ne": "Windows sürümü Electron'dur ve web dosyalarını içine alır. CI iki tarafın aynı dosyalardan oluştuğunu denetler; web değişip masaüstü sürümü artmazsa kırmızı olur, ana dala gelince kurulum dosyası kendiliğinden yayımlanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Mağaza uygulaması: ayrı kod, onay süreci ve bakım. Telefonda aynı sayfa dar ekran düzeniyle açıldığı için istemedin.",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "source.html",
+          "extract ve build",
+          "index.html (TR) ve en/index.html",
+          "Cloudflare ve Electron"
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kaynak",
+        "Electron",
+        "eşitlik denetimi",
+        "kendiliğinden yayın",
+        "mağaza yok"
+      ],
+      "ipuclari": [
+        "`desktop/hazirla.mjs`, `tools/masaustu-esit.mjs`",
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Windows sürümü Electron'dur ve web…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Aynı kod tarayıcıda, telefonda ve Windows'ta"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-09a",
+      "tur": "mulakatci",
+      "soru": "Aynı kod tarayıcıda, telefonda ve Windows'ta: başka hangi yollar var, neden bu?",
+      "cevap": "Mağaza uygulaması: ayrı kod, onay süreci ve bakım. Telefonda aynı sayfa dar ekran düzeniyle açıldığı için istemedin.",
+      "unite": "projeler-durus",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kaynak",
+        "Electron",
+        "eşitlik denetimi",
+        "kendiliğinden yayın",
+        "mağaza yok"
+      ],
+      "ipuclari": [
+        "`desktop/hazirla.mjs`, `tools/masaustu-esit.mjs`",
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Windows sürümü Electron'dur ve web…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Aynı kod tarayıcıda, telefonda ve Windows'ta"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-10",
+      "tur": "yaz",
+      "soru": "Form bir kez tanımlı: Excel, PDF ve rehber: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Formun satırları tek modelde durur. Excel ve PDF bu modeli basar; sitedeki boş PDF ile hesaplayan Excel de aynı modelden üretilir. Senin projelerinde: Rehberdeki form önce ayrı çizilmişti. \"Şu andaki formlar bizim formlar mı?\" diye sorunca farklı oldukları ortaya çıktı.",
+      "ozet": {
+        "konu": "Form bir kez tanımlı: Excel, PDF ve rehber",
+        "arka": "**Nerede:** `formModels`, `addModelSheet`, `modelPdfDoc` · site `scripts/rehber_formlari_durus.py`\n\n**Ne işe yarar:** Formun satırları tek modelde durur. Excel ve PDF bu modeli basar; sitedeki boş PDF ile hesaplayan Excel de aynı modelden üretilir.\n\n**Senin projelerinde:** Rehberdeki form önce ayrı çizilmişti. \"Şu andaki formlar bizim formlar mı?\" diye sorunca farklı oldukları ortaya çıktı.",
+        "nerede": "`formModels`, `addModelSheet`, `modelPdfDoc` · site `scripts/rehber_formlari_durus.py`",
+        "ne": "Formun satırları tek modelde durur. Excel ve PDF bu modeli basar; sitedeki boş PDF ile hesaplayan Excel de aynı modelden üretilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Rehberdeki form önce ayrı çizilmişti. \"Şu andaki formlar bizim formlar mı?\" diye sorunca farklı oldukları ortaya çıktı.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "durus/form.webp",
+            "alt": "REBA formu: uygulamadaki çıktıyla aynı düzen, rehberden boş iner"
+          }
+        ],
+        "akis": [
+          "Form modeli",
+          "uygulamada dolu PDF ve Excel",
+          "sitede boş PDF ve hesaplayan Excel (TR, EN)"
+        ]
+      },
+      "unite": "projeler-durus",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek model",
+        "Excel PDF aynı",
+        "rehber üretilir",
+        "satır sayısı denetimi"
+      ],
+      "ipuclari": [
+        "`formModels`, `addModelSheet`, `modelPdfDoc` · site `scripts/rehber_formlari_durus.py`",
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Formun satırları tek modelde durur.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Form bir kez tanımlı: Excel, PDF ve rehber"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-10s",
+      "tur": "senaryo",
+      "soru": "Forma yeni bir satır ekledin. Rehberdeki form ne olur?",
+      "cevap": "Uygulamanın Excel'i ve PDF'i kendiliğinden güncellenir. Site üreticisi yeniden çalıştırılır; satır sayısı beklenenden farklıysa durur, sınamadaki sayı bilerek güncellenir.",
+      "unite": "projeler-durus",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek model",
+        "Excel PDF aynı",
+        "rehber üretilir",
+        "satır sayısı denetimi"
+      ],
+      "ipuclari": [
+        "`formModels`, `addModelSheet`, `modelPdfDoc` · site `scripts/rehber_formlari_durus.py`",
+        "Duruş proje dosyası › Mimari ve teknoloji",
+        "Formun satırları tek modelde durur.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Form bir kez tanımlı: Excel, PDF ve rehber"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-11",
+      "tur": "yaz",
+      "soru": "Çalışanın adı neden yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Puan işe aittir, kişiye değil. Ad uygulamada tutulmaz, çıktıda elle yazılır. Çekimden önce bilgilendirme ve onay istenir. Dikkat: Fotoğrafın kendisi de kişisel veridir. Telefondan bilgisayara aktarılan dosyada görüntü vardır; gönderim yolu kullanıcının sorumluluğundadır.",
+      "ozet": {
+        "konu": "Çalışanın adı neden yok?",
+        "arka": "**Ne işe yarar:** Puan işe aittir, kişiye değil. Ad uygulamada tutulmaz, çıktıda elle yazılır. Çekimden önce bilgilendirme ve onay istenir.\n\n**Dikkat:** Fotoğrafın kendisi de kişisel veridir. Telefondan bilgisayara aktarılan dosyada görüntü vardır; gönderim yolu kullanıcının sorumluluğundadır.",
+        "nerede": "",
+        "ne": "Puan işe aittir, kişiye değil. Ad uygulamada tutulmaz, çıktıda elle yazılır. Çekimden önce bilgilendirme ve onay istenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Fotoğrafın kendisi de kişisel veridir. Telefondan bilgisayara aktarılan dosyada görüntü vardır; gönderim yolu kullanıcının sorumluluğundadır."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "puan işe ait",
+        "ad elle yazılır",
+        "çekim onayı",
+        "fotoğraf kişisel veri"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Ürün kararları",
+        "Duruş proje dosyası › Ürün kararları",
+        "Puan işe aittir, kişiye değil. Ad…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Çalışanın adı neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-12",
+      "tur": "yaz",
+      "soru": "Başkasının formu ve çizimi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yöntem yayımlanmıştır, kullanılabilir; çizim ve sayfa tasarımı ise yayınlayana aittir. Duruş, BAuA puanlarını kullanır ama çizimlerin hepsi kendisine aittir ve formda resmî belge olmadığı yazar. EAWS tabloları lisanslı olduğu için hiç eklenmedi.",
+      "ozet": {
+        "konu": "Başkasının formu ve çizimi",
+        "arka": "**Ne işe yarar:** Yöntem yayımlanmıştır, kullanılabilir; çizim ve sayfa tasarımı ise yayınlayana aittir. Duruş, BAuA puanlarını kullanır ama çizimlerin hepsi kendisine aittir ve formda resmî belge olmadığı yazar. EAWS tabloları lisanslı olduğu için hiç eklenmedi.",
+        "nerede": "",
+        "ne": "Yöntem yayımlanmıştır, kullanılabilir; çizim ve sayfa tasarımı ise yayınlayana aittir. Duruş, BAuA puanlarını kullanır ama çizimlerin hepsi kendisine aittir ve formda resmî belge olmadığı yazar. EAWS tabloları lisanslı olduğu için hiç eklenmedi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-durus",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "yöntem serbest",
+        "çizim özgün",
+        "resmî belge değildir",
+        "EAWS lisanslı"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Ürün kararları",
+        "Duruş proje dosyası › Ürün kararları",
+        "Yöntem yayımlanmıştır, kullanılabilir;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Başkasının formu ve çizimi"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-13",
+      "tur": "yaz",
+      "soru": "Önemli uyarı ekranda kalmaz: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Form birinin elinden diğerine geçer; ekrandaki uyarıyı ikinci kişi görmez. Örnek değerle ya da eksik açıyla kaydedilen form bunu başlığında, Excel'de ve listelerde yazar.",
+      "ozet": {
+        "konu": "Önemli uyarı ekranda kalmaz",
+        "arka": "**Nerede:** `recUyari`\n\n**Ne işe yarar:** Form birinin elinden diğerine geçer; ekrandaki uyarıyı ikinci kişi görmez. Örnek değerle ya da eksik açıyla kaydedilen form bunu başlığında, Excel'de ve listelerde yazar.",
+        "nerede": "`recUyari`",
+        "ne": "Form birinin elinden diğerine geçer; ekrandaki uyarıyı ikinci kişi görmez. Örnek değerle ya da eksik açıyla kaydedilen form bunu başlığında, Excel'de ve listelerde yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-durus",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "form el değiştirir",
+        "örnek değer başlıkta",
+        "eksik açı listede"
+      ],
+      "ipuclari": [
+        "`recUyari`",
+        "Duruş proje dosyası › Ürün kararları",
+        "Form birinin elinden diğerine geçer;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Önemli uyarı ekranda kalmaz"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-14",
+      "tur": "yaz",
+      "soru": "Hesabın doğruluğu nasıl sınanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır. Dikkat: Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.",
+      "ozet": {
+        "konu": "Hesabın doğruluğu nasıl sınanıyor?",
+        "arka": "**Nerede:** `tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`\n\n**Ne işe yarar:** Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.\n\n**Dikkat:** Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.",
+        "nerede": "`tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`",
+        "ne": "Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "gerçek tarayıcı",
+        "60 rastgele girdi",
+        "bağımsız hesap",
+        "ölçüm farkı bilinmiyor"
+      ],
+      "ipuclari": [
+        "`tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`",
+        "Duruş proje dosyası › Kalite",
+        "Uygulama gerçek Chromium'da 29…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Hesabın doğruluğu nasıl sınanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-15",
+      "tur": "yaz",
+      "soru": "\"Kaydedildi\" demek yetmez: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kayıt yolunda iki sessiz hata bulundu. Diğer kolun değerlendirmesi eskisini siliyordu; açıkken listeden silinen kayıt yeniden kaydedilince \"Kaydedildi\" yazıyor ama eklenmiyordu.",
+      "ozet": {
+        "konu": "\"Kaydedildi\" demek yetmez",
+        "arka": "**Nerede:** `kaydetDurus`, `kaydetForm`\n\n**Ne işe yarar:** Kayıt yolunda iki sessiz hata bulundu. Diğer kolun değerlendirmesi eskisini siliyordu; açıkken listeden silinen kayıt yeniden kaydedilince \"Kaydedildi\" yazıyor ama eklenmiyordu.",
+        "nerede": "`kaydetDurus`, `kaydetForm`",
+        "ne": "Kayıt yolunda iki sessiz hata bulundu. Diğer kolun değerlendirmesi eskisini siliyordu; açıkken listeden silinen kayıt yeniden kaydedilince \"Kaydedildi\" yazıyor ama eklenmiyordu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "iletiye değil listeye bak",
+        "sırayı boz",
+        "diğer kol",
+        "silinen kayıt"
+      ],
+      "ipuclari": [
+        "`kaydetDurus`, `kaydetForm`",
+        "Duruş proje dosyası › Kalite",
+        "Kayıt yolunda iki sessiz hata bulundu.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### \"Kaydedildi\" demek yetmez"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-15s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"kayıt ekranını nasıl sınarsın?\" diyor.",
+      "cevap": "İletiye bakmam, listeye bakarım: kaydet, sayfayı yenile, kayıt orada mı? Sonra sırayı bozarım: aç, listeden sil, yeniden kaydet. İki hata da ileti doğru göründüğü için gözden kaçmıştı.",
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "iletiye değil listeye bak",
+        "sırayı boz",
+        "diğer kol",
+        "silinen kayıt"
+      ],
+      "ipuclari": [
+        "`kaydetDurus`, `kaydetForm`",
+        "Duruş proje dosyası › Kalite",
+        "Kayıt yolunda iki sessiz hata bulundu.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### \"Kaydedildi\" demek yetmez"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-16",
+      "tur": "yaz",
+      "soru": "Sınırlar ve sonraki adımlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kayıt tek cihazdadır, ekip aynı anda göremez. Kamera açısı yandan değilse sonuç zayıflar. Pilot kullanıcıyla sahada ölçüm karşılaştırması yapılmadı. Uygulama içi tarayıcılarda (ör. sohbet uygulamasının içinde) kamera yerine galeri açılabilir. Dikkat: İlk iş olarak ölçüm farkına bak: iki kişi, aynı on kare, puan farkı. En zor mülakat sorusunun cevabı budur.",
+      "ozet": {
+        "konu": "Sınırlar ve sonraki adımlar",
+        "arka": "**Ne işe yarar:** Kayıt tek cihazdadır, ekip aynı anda göremez. Kamera açısı yandan değilse sonuç zayıflar. Pilot kullanıcıyla sahada ölçüm karşılaştırması yapılmadı. Uygulama içi tarayıcılarda (ör. sohbet uygulamasının içinde) kamera yerine galeri açılabilir.\n\n**Dikkat:** İlk iş olarak ölçüm farkına bak: iki kişi, aynı on kare, puan farkı. En zor mülakat sorusunun cevabı budur.",
+        "nerede": "",
+        "ne": "Kayıt tek cihazdadır, ekip aynı anda göremez. Kamera açısı yandan değilse sonuç zayıflar. Pilot kullanıcıyla sahada ölçüm karşılaştırması yapılmadı. Uygulama içi tarayıcılarda (ör. sohbet uygulamasının içinde) kamera yerine galeri açılabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "İlk iş olarak ölçüm farkına bak: iki kişi, aynı on kare, puan farkı. En zor mülakat sorusunun cevabı budur."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "tek cihaz",
+        "yandan çekim",
+        "iki kişi aynı kare",
+        "galeri açılabilir"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Kalite",
+        "Duruş proje dosyası › Kalite",
+        "Kayıt tek cihazdadır, ekip aynı anda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Sınırlar ve sonraki adımlar"
+        }
+      ]
+    }
+  ]
+}
