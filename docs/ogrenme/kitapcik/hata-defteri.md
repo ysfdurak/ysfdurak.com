@@ -3819,3 +3819,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Süreç durdururken genel desenle değil, başlatırken alınan kimlikle ya da çalışma klasörüyle seç. "Servise ulaşılamadı" görünce önce o servisin ayakta olduğunu doğrula.
 **Koruma:** Otomatikleşmedi (yerel deneme ortamı); bu kayıt ve `proje-yasam-dongusu` başlangıç okuması.
 **Anahtar:** pkill, süreç, yerel test, Arıza Defteri, yanlış alarm
+
+### Arayüzü değiştirip tarayıcı duman testini yerelde koşmadan PR açtım
+**Nerede:** Claude'un çalışma ortamı · ariza-defteri #38 (17 Aralık 2026)
+**Ne oldu:** Pano yeniden kuruldu; `npm test` ve ekran testleri yerelde geçti ama `tests/tarayici/duman_test.py` koşulmadı. CI'da eski seçiciye (`#pareto li`) ve eski başlığa ("Son kayıtlar") takıldı; İngilizce kipte çevrilmemiş seçenekler de çıktı.
+**Kök neden:** Depodaki test komutlarının bir kısmı `npm test`in dışında (CI iş akışında ayrı adımlar); hangilerinin koşulacağı iş akışından değil hafızadan seçildi.
+**Nasıl yakalandı:** CI (Testler → Tarayıcı duman testi).
+**Düzeltme:** Duman testi yeni bölümlere göre güncellendi, eksik çeviriler eklendi; yerelde geçti.
+**Kural:** Arayüz değişikliğinde PR'dan önce `.github/workflows/*.yml` içindeki bütün test adımları yerelde koşulur (`grep -n "run:" .github/workflows/test.yml`), yalnız `npm test` değil.
+**Koruma:** CI zaten yakalıyor; bu kayıt yalnız boşa giden bir CI turunu önler. `proje-yasam-dongusu` başlangıç okumasında bu bölüm okunur.
+**Anahtar:** duman testi, CI, yerel test, arayüz, seçici, Arıza Defteri
