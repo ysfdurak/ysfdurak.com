@@ -63,3 +63,37 @@ test('oynat: iş kuralı reddi hata sayılmaz, bağımlı yazma gönderilmez, ok
     assert.deepEqual([...goren.teslimSicil].sort(), ['20001', '20002', '20003'], '--kisi her sanal kullanıcıya ayrı sicil vermeli');
   } finally { srv.close(); }
 });
+
+// Nabız (17 Aralık 2026): kayıttaki etiket ve duruş her turda aynen gönderiliyordu; sunucunun haklı 409'ları gece raporunda %5 hata oldu.
+test('oynat: =durum reddi sonraki yazmaları durdurmaz; --yeni-metin her istekte ayrı metin gönderir', async () => {
+  const goren = { durus: 0, kontrol: 0, metin: [] };
+  const srv = createServer((req, res) => {
+    let govde = '';
+    req.on('data', (c) => (govde += c));
+    req.on('end', () => {
+      const json = (o, durum = 200) => { res.writeHead(durum, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
+      const aciklama = JSON.parse(govde).aciklama;
+      if (req.url === '/v1/durus') { goren.durus++; return goren.durus > 1 ? json({ hata: 'çakışıyor' }, 409) : json({}, 201); }
+      if (req.url === '/v1/etiket') { const var_ = goren.metin.includes(aciklama); goren.metin.push(aciklama); return var_ ? json({ hata: 'benzer' }, 409) : json({}, 201); }
+      goren.kontrol++; json({}, 201);
+    });
+  });
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  const adres = `http://127.0.0.1:${srv.address().port}`;
+  const e = (i, yol, govde) => ({ startedDateTime: new Date(Date.parse('2026-12-01T09:00:00Z') + i * 1000).toISOString(),
+    request: { method: 'POST', url: adres + yol, postData: { mimeType: 'application/json', text: JSON.stringify(govde) } }, response: { status: 201, content: { mimeType: 'application/json', text: '{}' } } });
+  const dizin = mkdtempSync(join(tmpdir(), 'oynat-')), dosya = join(dizin, 'kayit.har'), cikti = join(dizin, 'rapor.json');
+  writeFileSync(dosya, JSON.stringify({ log: { entries: [e(0, '/v1/durus', { aciklama: 'Hat yavaşladı' }), e(1, '/v1/etiket', { aciklama: 'Yağ izi' }), e(2, '/v1/kontrol', { aciklama: null })] } }));
+  try {
+    await new Promise((ok, red) => execFile(process.execPath, [OYNAT, '--har', dosya, '--adres', adres, '--kullanici', '1', '--yayilma', '0', '--tur', '3',
+      '--hiz', '1000', '--ret-alani', '/v1/durus>=409', '--yeni-metin', 'aciklama', '--cikti', cikti], { timeout: 20_000 },
+    (err, out, hata) => (err ? red(new Error(err.message + '\n' + out + hata)) : ok())));
+    const r = JSON.parse(readFileSync(cikti, 'utf8'));
+    assert.equal(r.hata, 0, JSON.stringify(r.uclar));
+    assert.equal(r.ret, 2, 'çakışan iki duruş ret sayılmalı');
+    assert.equal(r.atlanan, 0, 'bağımsız redden sonra yazmalar sürmeli');
+    assert.equal(goren.kontrol, 3);
+    assert.equal(new Set(goren.metin).size, 3, 'her turda ayrı metin');
+    assert.ok(goren.metin.every((m) => m.startsWith('Yağ izi')));
+  } finally { srv.close(); }
+});
