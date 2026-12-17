@@ -1646,6 +1646,316 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs` (800 rastgele pay), `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`, Windows öz-denemesi. Öteki depolarda otomatik denetim yok: yüzde gösteren kodun biçimi projeden projeye değişiyor, kalıp `tara.py` kuralına indirgenemiyor.
 **Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
 
+### Makine süresi gereken operatör ve istasyon sayısına operatör işi gibi eklendi
+**Nerede:** Video İş Etüdü · `Web/js/advanced.js` (`lineBalance`, `autoBalance`), `Web/js/app.js` takt kartı, `Web/js/report.js`; Windows `Core/Advanced.cs`, `Desktop/MainWindow.Analysis.cs`, `Desktop/StudyExport.cs`
+**Ne oldu:** Yükle 10 sn (el), Pres 40 sn (makine), Boşalt 10 sn (el), %15 tolerans, takt 30 sn ile hat dengeleme 69 sn toplam, en az 3 istasyon ve "istasyon 1 taktı aşıyor"; Özet "Takt aşılıyor, gereken operatör 2,3" gösterdi. Aynı etüdün standart iş tablosunda operatör süresi 23 sn idi: tek operatör yeterdi.
+**Kök neden:** Adım türü yalnız standart iş tablosunda ve tempo kuralında kullanılıyordu; takt ve dengeleme hesapları "katkı toplamı"nı kullandı ve makine adımını ayırmadı. 16 Aralık'taki "Makinenin süresi operatörün temposuyla çarpıldı" kaydının kuralı ("nitelik hesabı etkilemesi gereken her yerde kullanılır") takt ve dengelemeye uygulanmamıştı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Gereken operatör, takt doluluğu, istasyon yükü, denge verimi, en az istasyon ve otomatik dengeleme yalnız operatör işiyle (`taktCheck` / `Advanced.TaktCheck`, `lineBalance`); makine adımı taktla ayrı karşılaştırılır ("Makine Pres: 46 sn, taktı aşıyor; operatör eklemek bunu çözmez"), Yamazumi çubuğunda yer almaz, Excel'de işaretli. Kaynak: Rother & Harris (2001), *Creating Continuous Flow*, "What Is the Work?" ve "Distributing the Work". Standart süre değişmedi (tarayıcı 1.13.4, Windows 2.5.3).
+**Kural:** Adım türü gibi bir nitelik eklenince ya da bir kural ona bakmaya başlayınca, aynı büyüklüğü (operatör işi) hesaplayan bütün ekranlar (Özet, dengeleme, standart iş, Excel) listelenir ve hepsi aynı fonksiyondan beslenir; standart iş tablosundaki operatör süresi ile takt kartındaki sayı eşit olmalı.
+**Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H1-1: 23 sn, 1 operatör, Pres taktı aşar; Excel satırları), `video-zaman-etudu/Shared/ek-alanlar.json` › `Yontem.Machine` ile `video-zaman-etudu/Checks/V2Checks.cs` (aynı sayılar C#'ta), `video-zaman-etudu/Web/tests/e2e_chrome.py` (takt 2,7: "Operatör işi 2,633 sn", "Makine Presle: 2,900 sn, taktı aşıyor").
+**Anahtar:** makine süresi, takt, gereken operatör, hat dengeleme, Yamazumi, iş içeriği, Video İş Etüdü
+
+### "Tekrarlanan düşük süre" en düşük tekrar eden süreyi değil en kalabalık grubu aldı
+**Nerede:** Video İş Etüdü · `Web/js/core.js` › `analyzeSteps`; Windows `Core/Study.cs` › `Analysis.Steps`
+**Ne oldu:** 10, 10, 12, 12, 12, 13 sn sürelerinde baz 12 sn çıktı. Toyota tanımına (en az iki kez görülen en düşük süre) göre 10 sn olmalıydı (+%20). Sonuç tablosu ve Excel "Tekrarlanan düşük süre / Repeated low time" diyordu; rehber "Toyota esinli" diye anlatıyordu.
+**Kök neden:** Gruplar önce kayıt sayısına göre sıralandı ve "en az 2 kayıtlı ilk grup" alındı; ad tanımı, kod ise modu anlattı. Kaynaktaki tanım koddan önce yazılmamıştı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Yeni ayar `Settings.RepeatedRule = "lowest"`: en az iki kaydı olan grupların en kısası (Rother & Harris 2001). Alanı olmayan eski etüt eski kuralla açılır, standart süresi değişmez; adı "En sık görülen süre (mod)" oldu. Baz süre yöntemi üç seçenekli. Eşdeğerlik dosyasındaki yöntem anahtarı korundu, ekrandaki çevirisi değişti (tarayıcı 1.13.4, Windows 2.5.3).
+**Kural:** Bir yöntemin ekrandaki adı bir kaynağın terimini çağrıştırıyorsa, o terimin kaynaktaki tanımı sayılı örnekle teste yazılır; kural değişirse kayıtlı etüt eski kuralla açılır ve eski kural dürüst adıyla görünür.
+**Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H5-2: 10 sn, eski etüt 12 sn, paket ve yerel kayıt), `video-zaman-etudu/Shared/ek-alanlar.json` › `Yontem.Repeated` ile `video-zaman-etudu/Checks/V2Checks.cs` (C# aynı paketi aynı metinle yazar).
+**Anahtar:** en düşük tekrar eden süre, lowest repeatable time, mod, Toyota, baz süre, göç, Video İş Etüdü
+
+### ILO tolerans önerisi ÷ (1 − p) etütte normal sürenin yüzdesi gibi yazılmadı
+**Nerede:** Video İş Etüdü · `Web/js/app.js` "Bu oranı yaz" (`al-apply`), demo paketleri; Windows `Desktop/MainWindow.Analysis.cs` › `ApplyAllowanceHelp`
+**Ne oldu:** Demoda (pay yöntemi alanı yok → ÷ (1 − p)) "ayakta" önerisi %11 yazılınca sonuç 12,100 ÷ 0,89 = 13,596 sn oldu; ILO tablosu normal sürenin yüzdesi olduğundan 12,100 × 1,11 = 13,431 sn olmalıydı (+%1,2; %20'de +%4,2). Aynı kutu "normal sürenin yüzdesi" diyordu.
+**Kök neden:** Öneri yalnız oran alanını dolduruyordu; oranın hangi tabana göre verildiği (normal süre) ile etüdün yöntemi (vardiya) karşılaştırılmıyordu. Demo paketi alanı taşımadığı için ilk izlenim eski yöntemle geliyordu.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** ÷ (1 − p) etütte kutuda uyarı çıkar; "Bu oranı yaz" önce pay yöntemini × (1 + p) yapmayı sorar, hayırda hiçbir şey değişmez. Oranı p ÷ (1 + p)'ye çevirmek seçilmedi: alana tablonun dışında bir sayı yazılır, kalem dökümü (5 + 6) tutmaz. Demo paketleri `AllowanceMethod: "normal"` taşır (13,915 sn). Kayıtlı etütler değişmedi. Kaynak: Niebel & Freivalds (2009) s. 367, 371; Kanawaty (ILO 1992) ST = NT × (1 + Σpay) (tarayıcı 1.13.4, Windows 2.5.3).
+**Kural:** Bir orana dayalı öneri, oranın kaynaktaki tabanını taşır; uygulama formülü başka tabandaysa sessizce yazmaz, ya sorar ya da çevirdiğini gösterir. Demo paketi yeni etütlerin varsayılanıyla aynı yöntemi kullanır.
+**Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H3-1: 13,431 sn; eski paket 12,1 ÷ 0,89), `video-zaman-etudu/Web/tests/e2e_chrome.py` (H3-1: uyarı, soru, hayır/evet yolları), `video-zaman-etudu/Checks/Program.cs` ve `video-zaman-etudu/Checks/V2Checks.cs` (demo × (1 + p)).
+**Anahtar:** ILO, tolerans, pay yöntemi, normal sürenin yüzdesi, vardiyanın yüzdesi, demo, Video İş Etüdü
+
+### Eşzamanlı adım VA / SVA / NVA paylarında iki kez sayıldı
+**Nerede:** Video İş Etüdü · `Web/js/core.js` › `classShares`; Windows `Core/StudyRules.cs` › `ClassShares`
+**Ne oldu:** Demoda Özet "VA %61 · SVA %34 · NVA %5" gösterdi; Tarama, içinde yapıldığı Toplama'nın üstüne ikinci kez eklendi (payda 41 sn, gerçek zaman 35 sn). Doğrusu VA %71 · SVA %23 · NVA %6.
+**Kök neden:** 14 Aralık'ta eşzamanlı adım standart süreden çıkarıldı, ama aynı süreyi toplayan pay hesabı aynı işte taranmadı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Paylar zaman çizelgesinden: eşzamanlı kaydın başka kayıtların içine düşen kısmı ev sahibinin sınıfında bir kez sayılır, dışarıda kalan kısmı kendi sınıfına girer; içeride kalan süre kartın altında yazar. Kaynak: Hines & Rich (1997), *IJOPM* 17(1) (tarayıcı 1.13.4, Windows 2.5.3).
+**Kural:** Bir süreyi "çift sayılmasın" diye bir hesaptan çıkaran düzeltme, o süreyi toplayan bütün fonksiyonları (standart, pay, kapasite, iyileştirme payı) aynı işte listeler; her biri için sayılı test yazılır.
+**Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H5-3: 71 · 23 · 6, taşan kısım), `video-zaman-etudu/Shared/ek-alanlar.json` › `Yontem.Shares` ile `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`.
+**Anahtar:** eşzamanlı iş, iç iş, sınıf payı, VA, NVA, çift sayım, Video İş Etüdü
+
+### Tempo kaynak ölçeğinin dışında uyarısız kabul edildi; yeterlilik tabanı belirsizdi
+**Nerede:** Video İş Etüdü · `Web/js/core.js` (`paceWarnings`), `Web/js/app.js`, `Web/js/report.js`; Windows `Core/StudyRules.cs` (`PaceWarnings`), `Desktop/MainWindow.Analysis.cs`, `Desktop/StudyExport.cs`
+**Ne oldu:** Genel tempo 1000 ya da 20 hiçbir uyarı olmadan standarda girdi (1000: normal süre gözlenenin 10 katı). Tekrar eden süre bazında "Yeterli" etiketi ortalamanın güven aralığına bakıyordu ama bunu söylemiyordu.
+**Kök neden:** Geçerlilik yalnız "0'dan büyük" diye denetlendi; kaynağın ölçeği (50–150) koda ve ekrana taşınmadı. Yeterlilik etiketi baz yöntemi değişince yeniden adlandırılmadı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** 50–150 dışı tempo (genel, adım, kayıt) kabul edilir ama tempo alanının altında ve yeterlilik kartında uyarılır; genel tempo 300'ü aşarsa "N katı, yazım hatası olabilir" de yazar (Niebel & Freivalds 2009, s. 362). Tekrar eden süre bazında yeterlilik "Yeterli (ortalamaya göre)" yazar; ekranda, Excel'de (iki sayfa) ve Windows'ta.
+**Kural:** Kaynağın geçerlilik aralığı olan her girdi aralık dışı bir değerle denenir; engellenmeyecekse uyarı ekranda ve çıktıda görünür. Bir istatistik etiketi hangi büyüklüğe aitse onu adıyla söyler.
+**Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H2-3, H2-2), `video-zaman-etudu/Shared/ek-alanlar.json` › `Yontem.Pace` ile `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py` (tempo 1000 ve 110).
+**Anahtar:** tempo, hız derecelendirmesi, 50–150, yeterlilik, güven aralığı, Video İş Etüdü
+
+### ILO önerisi erkek sütununu kullandı ve iki etmeni içermedi, ekran bunu söylemedi
+**Nerede:** Video İş Etüdü · `Web/js/i18n.js` › `w.al.source` (Windows aynı metni `Desktop/Metinler.json` üzerinden kullanır)
+**Ne oldu:** Öneri kutusu "ILO'nun önerdiği paylar" diyordu; değerler tablonun erkek sütunuydu (ayakta çalışan bir kadın için tablo %15, uygulama %11) ve tablodaki zihinsel yük (%1–8) ile usandırıcılık (%0–5) etmenleri soruda yoktu. Not yalnız ısı/nem ve gecikmeyi sayıyordu.
+**Kök neden:** Kaynak tablo kısmen kodlandı; kodlanmayan sütun ve satırlar kaynak notuna yazılmadı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Not iki dilde erkek sütununu, kadın sütunundaki farkı ve eksik iki etmeni yazar; formülü (× (1 + p)) gösterir. Kadın/erkek ya da "kişisel ihtiyaç" seçimi ve iki sorunun eklenmesi kullanıcı kararına bırakıldı (karar dosyası K1, K2).
+**Kural:** Bir kaynak tablonun bir kısmı uygulanınca, uygulanmayan sütun ve satırlar ekrandaki kaynak notunda adıyla yazılır.
+**Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H4-1 ve H5-1: iki dilde "erkek sütunu", "zihinsel yük", "usandırıcılık"), `video-zaman-etudu/Web/tests/metinler.test.mjs` (Windows metinleri aynı sözlükten).
+**Anahtar:** ILO, tolerans önerisi, erkek sütunu, zihinsel yük, usandırıcılık, kaynak notu, Video İş Etüdü
+
+### Ödül kuralı puana göre sıralanınca yüksek puan küçük ödül aldı
+**Nerede:** İvme · `lib/rewards.ts` → `validateRewardSettings`, `pickRule`; `app/reward-settings.tsx`
+**Ne oldu:** Kurallar (60 puan + 500.000 ₺ net → 1 maaş), (85 puan → 5.000 ₺) yazılınca 1.000.000 ₺ net kazançlı 90 puanlık öneri 5.000 ₺, 80 puanlık öneri 1 maaş aldı. Ekranda yalnız "kurallar puana göre sıralanır" yazıyordu.
+**Kök neden:** Kural iki boyutlu (puan ve net) şart taşıyordu, ama sıralama tek boyuta (puan eşiği) göre yapılıp "ilk uyan" alınıyordu. Sıra ödülün büyüklüğünü değil eşiği izliyordu; varsayılan kurallarda iki sıra çakıştığı için görünmedi.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Uyan kurallardan en yüksek kademe seçilir (maaş katı > tutar > hediye/belge, sonra değer); kayıt da kademeye göre sıralar. Editör hiç uygulanamayacak kuralı ve maaş katı/tutar karşılaştırmasını uyarır (`rewardRuleWarnings`). Gerekçe: JHRA (puan seviyesi) ve CalHR (net tasarrufun %20'si) modellerinde ödül puan ya da tasarruf arttıkça azalmaz. Verilmiş ödül kayıtları değişmedi.
+**Kural:** Birden çok şartlı kuraldan biri seçiliyorsa seçim, sonucun büyüklüğüne göre ve sıradan bağımsız yapılır; "puan/net arttıkça sonuç düşmez" özelliği rastgele kural setleriyle test edilir.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-uygunlugu.test.ts` bölüm 1 (rapor örneği 6 sırada, 300 rastgele kural setinde monotonluk, editör uyarıları), `ivme-oneri-kaizen/scripts/test.sh` ile her PR'da.
+**Anahtar:** ödül kuralı, monotonluk, kural sırası, ilk uyan, İvme
+
+### "Yıllık onaylı kazanç" kutusu aylık kazancı saymadı
+**Nerede:** İvme · `app/page.tsx` ana sayfa kazanç kutusu
+**Ne oldu:** Aylık 10.000 + tek seferlik 120.000 + yıllık 120.000 ₺ onaylı kazançta kutu 120.000, rapor oluşturucu "İlk yıl kazanç" 360.000 gösterdi. Demo verisinde aylık kayıt olmadığından iki sayı eşit görünüyordu.
+**Kök neden:** Kutu kendi süzgeciyle (`period === "Yıllık"`) toplama yapıyordu; rapor oluşturucu `gainFigures` kullanıyordu. Aynı sayının iki ayrı hesabı vardı ve demo verisi farkı ortaya çıkaracak durumu (aylık kazanç) içermiyordu.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Kutu "İlk yıl onaylı kazanç" oldu ve `approvedGainTotals` ile rapor oluşturucuyla aynı fonksiyonu (`gainFigures`) ve süzgeci (`hasApprovedGain`) kullanıyor. Demo verisinde KZ-2026-0099 aylık kazanca çevrildi (TR 14.000 ₺/ay, EN 700 $/ay; ilk yıl tutarı aynı).
+**Kural:** Ekranda iki yerde görünen aynı büyüklük tek fonksiyondan hesaplanır; demo verisi her hesap kolunu (aylık, yıllık, tek seferlik) en az bir kayıtla içerir.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-uygunlugu.test.ts` bölüm 2 (örnek 360.000; TR ve EN demoda aylık kayıt var ve kutu = rapor), her PR'da.
+**Anahtar:** KPI, dönem, aylık × 12, tutarlılık, demo verisi, İvme
+
+### "Uygulamaya alınan" ve "Hayata geçti" uygulaması süren öneriyi saydı
+**Nerede:** İvme · `lib/report-builder.ts`, `lib/dashboard.ts`, `lib/recognition.ts` (`IMPLEMENTED` listeleri)
+**Ne oldu:** Demoda "Uygulamaya alınan" 61/117 (%52) çıktı; uygulaması biten 39/117 (%33). Çalışan, "Uygulamada" bekleyen (sonra "Uygulanamadı" ile kapanabilen) öneri için "Hayata geçti" rozeti aldı.
+**Kök neden:** Aynı liste üç dosyada ayrı ayrı yazılmıştı ve ilk elemanı "Uygulamada" idi; "alınan" kelimesi ile "geçti" rozeti farklı anlamları aynı sayıya bağladı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** `lib/model.ts` → `IN_IMPLEMENTATION` ve `IMPLEMENTATION_DONE` tek tanım; rapor oluşturucuda "Uygulaması biten" ve yeni "Uygulaması süren", katılım tablosunda ve Tanınma'da iki ayrı sayı, rozet uygulama bitince.
+**Kural:** Durum kümesine dayanan sayımlar tek yerde tanımlanır; "uygulandı" anlamındaki etiket yalnız bitmiş aşamaları sayar.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-uygunlugu.test.ts` bölüm 4 (demoda 39/117 ve 22; rozet ve katılım), her PR'da.
+**Anahtar:** durum kümesi, uygulandı, rozet, oran, İvme
+
+### Parasal olmayan iyileştirmenin maliyeti net kazancı düşürdü
+**Nerede:** İvme · `lib/report-builder.ts` → `measure("net")`, `app/reports-page.tsx` "İlk yıl net ₺"
+**Ne oldu:** Maliyeti 20.000 ₺ olan iş güvenliği iyileştirmesi toplam nete −20.000 olarak girdi (360.000 yerine 340.000). Öneri detayı ise neti yalnız parasal kazançta gösteriyordu.
+**Kök neden:** Parasal olmayan kazancın tutarı 0'a zorlanıyor, `gainFigures` net = tutar − maliyet hesaplıyordu; toplamda tür ayrımı yapılmadı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Net toplamı yalnız parasal kazançlardan; maliyet sütunu bütün maliyeti gösterir, ipucu ve "Bu sayılar nasıl hesaplanır?" bunu yazar (CalHR 2019: ölçülemeyen ve güvenlik önerileri tasarruf hesabının dışında). `tests/round9.test.ts`'deki eski beklenti (−500) güncellendi.
+**Kural:** Tutar alanı zorla 0 olan kayıt türleri toplam "kazanç" ölçülerine eksi değer katmaz; ayrımı ekranda yazar.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-uygunlugu.test.ts` bölüm 3, `ivme-oneri-kaizen/tests/round9.test.ts`, her PR'da.
+**Anahtar:** net kazanç, parasal olmayan, maliyet, İvme
+
+### Gecikme takvim günüyle sayılıyor, ekranda yazmıyordu
+**Nerede:** İvme · `lib/model.ts` → `lateLabel`, `app/definition-lists.tsx`, `lib/notify.ts`, aşama tabloları
+**Ne oldu:** Cuma 17:00'de ön değerlendirmeye düşen öneri (hedef 3 gün) Salı 17:00'de "1 gün gecikti" oldu; arada 2 iş günü vardı ve ekran yalnız "gün" diyordu.
+**Kök neden:** Hesap takvim günüydü ama varsayım etiketlenmemişti; hedef sürelerin kaynağı yalnız kod yorumunda ("pilot varsayılanları") duruyordu.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** "hedef 3 takvim günü" (ekran ve e-posta), Tanımlar'da "hafta sonu ve tatil de sayılır; varsayılanlar uygulamanın başlangıç önerisi", tablolarda "Hedef (takvim günü)". İş günü sayımı kullanıcı kararına bırakıldı (`ivme_kararlar.md` K4).
+**Kural:** Süre ve gecikme gösteren her etiket birimini (takvim / iş günü) yazar; kaynaksız varsayılan ekranda "başlangıç önerisi" diye anılır.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-uygunlugu.test.ts` bölüm 5, `ivme-oneri-kaizen/tests/i18n.test.ts` (TR/EN metin), her PR'da.
+**Anahtar:** gecikme, takvim günü, iş günü, hedef süre, İvme
+
+### Ramak kala, mevzuatın istediği gözden geçirmeyi doğurmadı
+**Nerede:** Kalkan 0.3.2 · risk önerileri (`src/cekirdek/kurallar.js` › `oneriler`) (17 Aralık 2026)
+**Ne oldu:** R-11'e tek ramak kala bağlandı; risk kartında öneri yoktu, pano kuyruğu boştu. Öneri yalnız son 90 günde 3 ramak kala olunca doğuyordu; 1 ya da 2 olay hiç gözden geçirme getirmiyordu.
+**Kök neden:** Tetikleyici ürün sezgisiyle ("kanıt birikince sinyal ver") seçilmiş, mevzuattaki tetikleyiciyle karşılaştırılmamıştı. RD Yönetmeliği md. 12(2)(ç) ramak kala olayın kendisini (eşik 1) RD'nin tamamen ya da kısmen yenilenme nedeni sayar.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Son gözden geçirmeden sonra riske bağlanan her ramak kala "mevzuat" önerisi üretir (tarihi 90 günden eski olsa da); 3/90 kuralı "eğilim" uyarısı olarak kalır ve metni "Kalkan'ın eşiği, mevzuat değil" der. Sorgu (risk, islem_tarihi) dizinini kullanır; demo üreticisi arka plan ramak kalalarına uzmanın gözden geçirmesini yazar (üretici 2).
+**Kural:** Bir kural mevzuatın tetiklediği bir işi (yenileme, bildirim, gözden geçirme) temsil ediyorsa eşiği mevzuatın maddesinden okunur ve kodda madde numarasıyla yazılır; uygulamanın kendi eşiği ondan ayrı bir kural olarak durur ve ekranda "uygulamanın kuralı" diye etiketlenir.
+**Koruma:** `kalkan/tests/yontem.test.js` (B4: R-11'e tek ramak kala, 100 gün önceki olayın geç bağlanması), `kalkan/tests/uretici.test.js`, her PR'da.
+**Anahtar:** ramak kala, risk değerlendirmesi, mevzuat tetikleyicisi, md. 12(2)(ç), eşik, Kalkan
+
+### "Tolerans gösterilemez" riske bir yıllık termin sessizce kabul edildi
+**Nerede:** Kalkan 0.3.2 · DÖF açma (`server/servis.js` › `dofAc`), risk sınıfı eylem metni (`katalog.js` › `SINIFLAR`) (17 Aralık 2026)
+**Ne oldu:** R-01 6 × 6 × 15 = 540 yapıldı, 365 gün terminli mühendislik DÖF'ü uyarısız açıldı (D-009). Aynı ekranda bandın eylemi "İş durdurulur, hemen önlem" yazıyordu.
+**Kök neden:** Bandın eylemi yalnız metindi, termin kuralı sınıfa bakmıyordu. Metin de kaynaktan güçlüydü: Kinney ve Wiruth (1976) R > 400 için "consider discontinuing operation" der, mutlak durdurma demez.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** R > 400 riske 7 günden uzak terminli DÖF 409 uyarı verir ve en az 10 karakter gerekçe ister; gerekçe DÖF olayına ve denetim kaydına yazılır. Eylem metni "Faaliyetin durdurulması düşünülmeli" (K&W 1976 alıntısıyla). 7 gün Kalkan varsayılanı olarak etiketli; İSG uzmanı onayı karar dosyasında.
+**Kural:** Ekranda bir bandın eylemi yazıyorsa o eylemle çelişen işlem (uzak termin, düşük öncelik) en az uyarı ve gerekçe ister; eylem metni kaynağın ifadesinden güçlü yazılmaz ve kaynağı ekranda anılır.
+**Koruma:** `kalkan/tests/yontem.test.js` (B3: R-01 = 540, 365 gün termin; eylem metninde "İş durdurulur" yok), her PR'da.
+**Anahtar:** Fine-Kinney, tolerans gösterilemez, DÖF termini, kaynak ifadesi, Kinney Wiruth, Kalkan
+
+### "12 ay" 12 × 30,44 gün sayıldı; artık yılda kontrol bir gün erken "süresi geçti"
+**Nerede:** Kalkan 0.3.2 · periyodik kontrol (`src/cekirdek/kurallar.js` › `kontrolDurumu`) (17 Aralık 2026)
+**Ne oldu:** 01.03.2023'te yapılan yıllık kontrolün son günü 29.02.2024 hesaplandı; 01.03.2024'te durum "süresi geçti" oldu, ona dayanan riskin puan düşüşü `kontrol_sorunlu` ile reddedildi. Ekipman yasal olarak hâlâ süresindeydi.
+**Kök neden:** Ay ortalama gün sayısıyla çarpıldı; takvim aritmetiği yerine sabit gün uzunluğu kullanıldı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** `ayEkle`: Türkiye gününe göre takvim ayı ekler, hedef ayda olmayan gün ayın son gününe iner (29.02.2024 + 12 ay = 28.02.2025). Son geçerli gün yıldönümü günüdür (kalan 0).
+**Kural:** "N ay / N yıl" periyodu gün sayısına çevrilmez; takvim ayı eklenir ve test artık yıl, 29 Şubat ve yıldönümü gününü kapsar.
+**Koruma:** `kalkan/tests/yontem.test.js` (B7: 01.03.2023 → 01.03.2024 kalan 0, 02.03.2024 geçti; 29.02 → 28.02; gece yarısına yakın saat), her PR'da.
+**Anahtar:** periyodik kontrol, takvim ayı, artık yıl, 30.44, tarih aritmetiği, Kalkan
+
+### Belge, kaynağın söylemediğini söyledi (atıf, bent ve "değiştirilebilir" iddiası)
+**Nerede:** Kalkan 0.3.2 · `src/cekirdek/katalog.js`, `docs/KIYAS.md`, `docs/PROJE_REHBERI.md`, `tests/kiyas.test.js` (17 Aralık 2026)
+**Ne oldu:** Şiddet tablosu "Kinney ve Wiruth 1976'dan" diye anılıyordu ama etiketler K&W'nin değildi (K&W'de 15 = ölüm, Kalkan'da 40 = öldürücü kaza; "iş günü kaybı" iki tabloda farklı basamakta). İş kazası bildirimi "6331 md. 14/2-b"ye dayandırılıyordu (b bendi meslek hastalığı). Eşiklerin "ekranda varsayılan etiketiyle, uzman değiştirebilir" olduğu yazıyordu; ne etiket ne değiştirme yolu vardı.
+**Kök neden:** Atıflar ikincil kaynaktan ya da tasarım niyetinden yazıldı, birincil metinle ve koddaki gerçek davranışla karşılaştırılmadı; test yalnız sayıları sınıyordu, etiketi ve iddiayı değil.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** KIYAS.md §1b üç tabloyu yan yana koyar (tablo seçimi kullanıcı kararı, sayılar değişmedi); dayanak md. 14/2-a; "değiştirebilir" iddiası kaldırıldı, eşikler "Kalkan'ın varsayılanı, kodda sabit" diye yazıyor. Eğitim yönetmeliği atfı RG 02.04.2026/33212 ve md. 19 ile tamamlandı.
+**Kural:** Kodda ya da belgede bir kaynağa yapılan atıf (yazar-yıl, madde-bent) birincil metinle karşılaştırılır; "yapılabilir" diyen her belge cümlesinin arkasında o işi yapan bir ekran ya da uç nokta olur, yoksa cümle yazılmaz.
+**Koruma:** `kalkan/tests/yontem.test.js` (B1/B2: "Wiruth 1976'dan" yok; B9: "14/2-b" yok; B5: "uzman değiştirebilir" yok), her PR'da. Birincil metinle karşılaştırma otomatikleşmez (mevzuat sitesi CI'dan erişilemiyor); yöntem uygunluğu denetiminin H5 maddesi olarak yürür.
+**Anahtar:** atıf, kaynak, mevzuat, bent, H5, belge ile kod farkı, Fine-Kinney, Kalkan
+
+### Meslek hastalığından dönen operatöre forklift verildi (işe dönüş eğitimi yalnız iş kazasında vardı)
+**Nerede:** Zimmet · işe dönüş eğitimi şartı, 2. kapı (`src/cekirdek/katalog.js › EGITIM_SEBEPLERI`, `server/store.js` CHECK, `server/servis.js › egitimSartiEkle`, `web/app.js` Belgeler) (17 Aralık 2026)
+**Ne oldu:** Yeni İSG eğitim yönetmeliği (RG 02.04.2026, 33212; ikincil kaynaklara göre m. 19) iş kazası geçiren VEYA meslek hastalığına yakalanan çalışana işe dönüşte ilave eğitim ister. Zimmet'te sebep listesinde yalnız iş kazası vardı; meslek hastalığı için şart açılamıyordu (API 400, veritabanı CHECK de reddediyordu), forklift belgesi geçerli operatöre forklift veriliyordu. Kod yorumu meslek hastalığını doğru yazıyordu; tablo, kısıt ve ekran yazmıyordu.
+**Kök neden:** Mevzuat maddesi koda aktarılırken yorumdaki iki koşuldan yalnız biri sebep listesine girdi. Sebep listesi iki yerde (katalog ve SQL CHECK) elle tutuluyordu, aralarında denetim yoktu.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Ayrı sebep `meslek_hastaligi` (ilave eğitim). CHECK kısıtı göçle değişti: tablo yeni kısıtla yeniden kurulur, satırlar id'leriyle aynen taşınır, AUTOINCREMENT sayacı ve dizin korunur, tek işlemde. Ekran metni TR/EN "iş kazası ya da meslek hastalığı". Hükümler ÇSGB Uygulama Rehberi'yle (Nisan 2026, s. 10-11) doğrulandı; madde numaraları "ikincil kaynaklara göre m. 18 / m. 19" diye işaretli.
+**Kural:** Mevzuattaki "A veya B" koşulu koda alınırken her biri listede ayrı ayrı aranır. Değer listesi hem katalogda hem SQL CHECK'te duruyorsa ikisini karşılaştıran test olur. SQLite CHECK değişikliği yeniden kurma göçü ister; göç eski satırların id'sini ve AUTOINCREMENT sayacını korur.
+**Koruma:** `zimmet/tests/meslek-hastaligi.test.js` (CHECK listesi = `EGITIM_SEBEPLERI` anahtarları; 0.2.0 dosyasının göçünde satırlar, id'ler, sayaç, dizin, yabancı anahtar korunur; 2. kapı meslek hastalığında kapanır) ve `zimmet/tests/api.test.js` (meslek hastalığı şartı 201, iş kazasıyla birlikte açık olabilir, geçersiz sebep 400), her PR'da `npm test`.
+**Anahtar:** İSG eğitim yönetmeliği, meslek hastalığı, iş kazası, ilave eğitim, işe dönüş, CHECK kısıtı, SQLite göç, AUTOINCREMENT, Zimmet
+
+### MCP testi günün saatine göre kırmızıya dönüyordu
+**Nerede:** Zimmet · `tests/api.test.js` "MCP: anahtar ister, araçlar salt okuma, vitrin verisi döner" (17 Aralık 2026)
+**Ne oldu:** main'de değişiklik yokken test yerelde kırmızıydı: kayıp şüphesi sayısı 1 beklenirken 2 geldi.
+**Kök neden:** Test sunucusu gerçek saatle kuruluyordu; örnek verideki zimmetlerin kayıp şüphesine düşmesi günün saatine bağlı. Aynı dosyadaki demo testleri sabit saat (TR 10:00) veriyordu, MCP testi vermiyordu.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026 (düzeltme dalında tam test koşusu)
+**Düzeltme:** MCP testine de sabit saat (07:00 UTC) verildi.
+**Kural:** Örnek veriden sayı bekleyen her test sunucuyu sabit saatle kurar.
+**Koruma:** `zimmet/tests/api.test.js` (sabit saat), her PR'da `npm test`. Saatten bağımsızlık otomatik denetlenmiyor: gerçek saati kullanan testi bulan bir kural yok; `kayit-dogrulugu.test.js` gibi günün birkaç saatinde koşturma bu teste eklenmedi (MCP sunucusu açılışı pahalı değil, ileride eklenebilir).
+**Anahtar:** saat, sahte kırmızı, test, örnek veri, kayıp şüphesi, MCP, Zimmet
+
+### ILO pay önerisi tablonun tek sütununu kullandı; kişisel ihtiyaç ve duruş payı herkese birinci sütundan verildi
+**Nerede:** Video İş Etüdü · `Web/js/core.js` › `suggestAllowance`, `ALLOWANCE_FACTORS`; Windows `Core/StudyRules.cs` › `SuggestAllowance`; Analiz › "Oranı bilmiyorum" kutusu (iki sürüm)
+**Ne oldu:** Kaynak tablonun (ILO; Kanawaty 1992, Freivalds ve Niebel 2009) iki sütunu var; uygulama yalnız birincisini kullanıyordu. Ayakta çalışan ve ikinci sütunun geçerli olduğu bir iş için tablo 7 + 4 + 4 = %15 verirken öneri %11 çıkıyordu (normal 12,1 sn → 13,431 yerine 13,915 sn). v1.13.4'te yalnız ekrana "erkek sütunu" notu yazılmıştı.
+**Kök neden:** Tablo ikincil bir kaynaktan (İspanyolca Niebel-12, tek sütun) kodlandı; kaynağın asıl biçimi (iki sütun) kodlamadan önce doğrulanmadı. Sütunlar cinsiyet başlıklı olduğu için ayrım ilk sürümde hiç soru olarak düşünülmedi.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** "Kişisel ihtiyaç payı" sorusu (%5 / %7) tablonun sütununu seçer; etikette cinsiyet geçmez, etütte yalnız oran saklanır. İkinci sütunun farklı olduğu duruş satırları da bağlandı: ayakta 4, eğilerek +3 (Abu Bakar vd. Tablo 2, 3). Doğrulanamayan ikinci sütun satırları uydurulmadı: yük payı birinci sütundan alınır ve ekranda yazar, ikinci sütunda 20 kg üstü uyarı; tekdüzelik iki sütunda aynı. Sorular Bedensel / Ortam / Zihinsel başlıklarında, depodan örnekli; "Bu oranı yaz" cevapları isteğe bağlı `AllowanceAnswers` alanına yazar, Excel Özet'te kalem kalem (tarayıcı 1.14.1, Windows 2.6.1).
+**Kural:** Bir kaynak tablosu koda geçirilmeden önce asıl biçimi (sütunlar, birimler, baskı) en az iki kaynaktan karşılaştırılır; tablonun bir sütunu ya da satırı bilerek dışarıda bırakılıyorsa bu hem kodda hem ekranda yazar. Kişisel veri izlenimi veren bir ayrım (cinsiyet, yaş) gerekiyorsa veri değil, sonucu belirleyen değer (oran, sütun) sorulur.
+**Koruma:** `video-zaman-etudu/Web/tests/v28.test.mjs` (K1: %15, ikinci sütun duruş 0/4/7/11, 20 kg uyarısı; etiketlerde cinsiyet yok; K3 Excel satırları; K4 kayıtlı etüt aynı), `video-zaman-etudu/Shared/ek-alanlar.json` › `PayOnerisi` ile `video-zaman-etudu/Checks/V2Checks.cs` (örnekler C# ile aynı), `video-zaman-etudu/Desktop/SelfTest.cs` ("v2.6.1 tolerans önerisi kalem kalem").
+**Anahtar:** ILO, tolerans önerisi, kişisel ihtiyaç, tablo sütunu, erkek/kadın sütunu, KVKK, Video İş Etüdü
+
+### ILO önerisi zihinsel yük ve usandırıcılığı ne soruyor ne de "eksik" diye doğru anlatıyordu
+**Nerede:** Video İş Etüdü · `Web/index.html` öneri kutusu, `Web/js/i18n.js` › `w.al.source`, `w.al.noMental`; Windows `Desktop/MainWindow.Analysis.cs` › `BuildAllowanceHelp`
+**Ne oldu:** Tablonun 10 değişken etmeninden ikisi (zihinsel yük 1/4/8, usandırıcılık 0/2/5) öneride yoktu; kutu "ILO'nun önerdiği paylar" dediği için eksik görünmüyordu. Tekrarlı depo işinde öneri 5–13 puan düşük kalabiliyordu. v1.14.0'da iki soru olarak eklendi (depo örneği %14 → %23); kullanıcı aynı gün soruları istemedi: iki etmen yoruma çok açık, kararı kullanan kişi versin.
+**Kök neden:** Kapsam kaynağın satır listesiyle karşılaştırılmamıştı. Eklenirken de "soru mu, not mu" kararı kullanıcıya sorulmadan kapsam genişletildi; tekdüzelik ile usandırıcılığın ILO tanımındaki farkı (zihinsel yeti / vücut uzvu tekrarı) ancak eklerken okundu.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** v1.14.1 / v2.6.1: iki soru (ve ikinci sütundaki usandırıcılık değerleri) kaldırıldı; kutunun en altında tek kısa not: "ILO tablosundaki zihinsel yük ve usandırıcılık payları bu öneride yok; gerekiyorsa kendi tolerans (ya da tempo) değerinize ekleyin." Cevaplarında bu iki alan olan paket hata vermez, alanlar yok sayılır; tolerans ve standart süre aynı kalır. Depo örneği (ayakta, 8 kg) %14, ikinci sütunda %18.
+**Kural:** "Kaynağın önerdiği X" diyen ekran, kaynağın satırlarını taşır ya da taşımadıklarını adıyla söyler. Bir etmeni soruya çevirmek, not olarak bırakmak ya da tamamen dışarıda tutmak kapsam kararıdır; yöntemsel olarak doğru olsa da kullanıcıya önce seçenek olarak sunulur. Kaldırılan bir alan için eski kayıtlar sessizce ve hatasız açılır, sonuçları değişmez.
+**Koruma:** `video-zaman-etudu/Web/tests/v28.test.mjs` ("v1.14.1" testleri: iki soru yok ve cevap yok sayılır, %14 / %18, not kutunun en altında iki dilde, v1.14.0 paketi aynı tolerans ve sonuçla açılır), `video-zaman-etudu/Web/tests/e2e_chrome.py` ("v1.14.1 zihinsel yük ve usandırıcılık sorusu yok"), `video-zaman-etudu/Shared/ek-alanlar.json` › `PayOnerisi.Legacy` ile `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Desktop/SelfTest.cs`.
+**Anahtar:** ILO, zihinsel yük, usandırıcılık, tekdüzelik, kapsam kararı, kaldırılan alan, AllowanceAnswers, Video İş Etüdü
+
+### Puanın tabanı 0 değildi; ölçek değişince eşikler anlamını yitiriyordu
+**Nerede:** İvme · `lib/definitions.ts` → `scoreTotal`, `scoringOf`; `lib/rewards.ts`; `lib/recognition.ts` (rozet)
+**Ne oldu:** Puan = Σ(değer/ölçek × ağırlık)/Σağırlık × 100 idi; en küçük değer 1 olduğu için en kötü öneri ölçek 5'te 20, ölçek 3'te 33 alıyordu. Ödül eşikleri (85/70/50) ve rozet (80) ölçekten bağımsız sabitti.
+**Kök neden:** Uygulama kendi normalizasyonunu yazmıştı; kaynaklardaki yöntem (ölçüt tavanı + basamak puanı + sınıf) kullanılmamıştı, eşikler ölçeğe bağlanmamıştı.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Puan tablosu: ölçüt tavanları (varsayılan 40/40/20, toplam 100 zorunlu), basamak puanları (en düşük 0), A–E sınıfı (85/70/50/30/0). Ödül kuralları ve rozet sınıfa bağlı. 1-1-1 = 0 (eskiden 20), 4-4-4 = 75 / B (eskiden 80). Saklanan puan değişmez; `table: 2` taşımayan puan "eski tablo" diye ayrı görünür, sınıfa girmez, ortalamaya karışmaz. Kaynak: Obara/LCI 2018 (Kaizen Teian 2, JHRA), Neagoe & Klein 2009 s. 364, KalDer Kalite Çemberi ve Kaizen Ödülleri 2025 s. 5.
+**Kural:** 100 üzerinden puan veren her hesapta en kötü girdinin 0, en iyinin 100 verdiği sınanır; eşik kullanan kural (ödül, rozet) sabit sayıya değil puan tanımının kendisine (sınıf) bağlanır. Hesap yöntemi değişince eski kayıtlar yeni formülle sessizce yeniden hesaplanmaz, sürüm etiketiyle ayrı tutulur.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-kararlari.test.ts` K1a–K1g (taban 0, tavan toplamı, eski tablo, rozet, sınıflı ödül, uçtan uca), her PR'da `ivme-oneri-kaizen/scripts/test.sh`.
+**Anahtar:** puan tablosu, normalizasyon, taban, sınıf, eski kayıt, sürüm etiketi, İvme
+
+### Zaten uygulanmış küçük iyileştirme 8 aşamadan geçiyordu
+**Nerede:** İvme · `lib/workflow.ts` → `create`, `accept`, `rollback`
+**Ne oldu:** Çalışanın kendi yaptığı iyileştirme de aksiyon planlama ve uygulama dahil 8 aşamadan geçiyordu (hedef toplamı 56 gün); ayrı sayılmıyordu.
+**Kök neden:** Tek akış varsayımı; quick & easy kaizen (önce uygula, sonra yaz) türü modellenmemişti.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Formda "Zaten uyguladım"; bölüm sorumlusu kabulde "yerinde gördüm" seçerse aksiyon planlama ve uygulama atlanır (6 aşama), seçim zorunlu (seçimsiz kabul reddedilir). Kazanç girişi ve müdür onayı zorunlu kalır. Raporda "Hızlı kaizen" ölçüsü ve "Akış" kırılımı; uygulama aşamasına geri alınınca işaret kalkar.
+**Kural:** Bir aşamayı atlayan kısa yol, atlamayı yapan kişinin açık seçimini ister ve kaydı sayılabilir bırakır; atlanmaması gereken kontroller (onay) testle korunur.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-kararlari.test.ts` K2 (seçim zorunlu, 6 aşama, kazanç ve müdür onayı, rapor sayısı, geri alma).
+**Anahtar:** hızlı kaizen, aşama atlama, quick and easy kaizen, onay, İvme
+
+### Tek seferlik kazanç yinelenen kazançla aynı ödülü alıyordu
+**Nerede:** İvme · `lib/rewards.ts` → `pickRule`, `validateRewardSettings`; `app/reward-settings.tsx`
+**Ne oldu:** Puan 90, net 120.000 ₺: tek seferlik ve her yıl tekrar eden kazanç aynı "Yarım maaş" ödülünü alıyordu.
+**Kök neden:** Net eşik ilk yıl kazancıyla karşılaştırılıyor, dönem bilgisi kural seçimine girmiyordu.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Ödül kuralına "Kazanç dönemi: Hepsi / Yalnız yinelenen" şartı; varsayılan "Hepsi" (mevcut kurallar aynı). Yalnız yinelenen kural tek seferlik kazanca uygulanmaz (aynı örnekte tek seferlik → 5.000 ₺, yıllık → yarım maaş). Ödül kaydı dönemi ve kural kopyasını taşır, hesap izi denetler. Kaynak: CalHR 2019 (%5 / %20).
+**Kural:** Farklı nitelikteki tutarları (tek seferlik / yinelenen) aynı eşikle karşılaştıran kural, ayrımı kurumun seçebileceği açık bir şart olarak sunar; gizli katsayı kullanılmaz.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-kararlari.test.ts` K3.
+**Anahtar:** ödül kuralı, tek seferlik, yinelenen, kazanç dönemi, CalHR, İvme
+
+### Gecikme hafta sonunu da sayıyordu, iş günü seçeneği yoktu
+**Nerede:** İvme · `lib/model.ts` → `overdueDays`, `lateLabel`; `lib/definitions.ts` → `applyTargetDays`; Tanımlar
+**Ne oldu:** Cuma 17:00'de ön değerlendirmeye düşen öneri (hedef 3) Salı 17:00'de "1 gün gecikti" oluyordu; arada 2 iş günü vardı.
+**Kök neden:** Süre hesabı tek bir takvim günü fonksiyonuna (`age`) bağlıydı; kurumun çalışma takvimi modelde yoktu.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** `daysBetween` takvim / iş günü (hafta sonu ve kurumun tatil listesi düşülür, Türkiye saati); Tanımlar'da seçim ve tatil listesi (sabit resmî tatiller düğmeyle, 2429 sayılı Kanun; dini bayramlar kurumca girilir, `kurulum/TATILLER.md`, doğrulanmamış tarih konmadı). Varsayılan takvim günü. Etiketler birimi yazar ("hedef 3 iş günü"); pano, rapor, e-posta, MCP aynı fonksiyonu kullanır.
+**Kural:** Süre/gecikme hesabı tek fonksiyondan geçer ve birimini taşır; her yıl değişen tarih listesi (bayram) koda gömülmez, kaynaklı ve kurumca bakımı yapılan veri olur.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-kararlari.test.ts` K4 (Cuma→Salı 4 takvim / 2 iş günü, tatilli 1, geçersiz tarih).
+**Anahtar:** iş günü, takvim günü, tatil listesi, gecikme, İvme
+
+### MCP kazanç özeti farklı dönemleri ham tutarla topluyordu
+**Nerede:** İvme · `lib/mcp-tools.ts` → `kazanc_ozeti` (`bolume_gore`, `ture_gore`)
+**Ne oldu:** Aynı bölümde aylık 10.000 + yıllık 120.000 + tek seferlik 120.000 ₺ "250.000" diye toplanıyordu; ana sayfa ve rapor aynı kayıtlar için 360.000 gösteriyordu.
+**Kök neden:** Dönem kırılımı için doğru olan ham toplam, dönemleri karıştıran kırılımlarda da kullanılmıştı; ekrandaki hesap (`gainFigures`) MCP'ye taşınmamıştı (2.1.0 düzeltmesi yalnız ekranı kapsadı).
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026 (2.1.0 düzeltmesinde kapsam dışı not)
+**Düzeltme:** Tür ve bölüm kırılımları `ilk_yil_tl` (gainFigures.annual) ile; dönem kırılımı ham `tutar_tl` + `ilk_yil_tl`; `toplam_ilk_yil_tl` = ana sayfa kutusu.
+**Kural:** Bir hesap düzeltildiğinde aynı büyüklüğü üreten bütün yüzeyler (ekran, rapor, e-posta, MCP, dışa aktarım) aranır ve aynı fonksiyona bağlanır.
+**Koruma:** `ivme-oneri-kaizen/tests/yontem-kararlari.test.ts` K5 (360.000, ana sayfa kutusuyla eşitlik).
+**Anahtar:** MCP, toplama, dönem, ilk yıl kazancı, tek fonksiyon, İvme
+
+### Tanımlar telefonda yatay kayıyordu (Organizasyon tabloları)
+**Nerede:** İvme · `app/globals.css` → `.level-grid`
+**Ne oldu:** 390 px genişlikte Tanımlar sayfası 28 px yatay taşıyordu (Organizasyon düzeyi tabloları).
+**Kök neden:** `grid-template-columns: repeat(auto-fit, minmax(420px, 1fr))`; en küçük sütun ekrandan genişti.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026 (yeni puan tablosunun 390 px Playwright denetiminde sayfa genişliği ölçülürken)
+**Düzeltme:** `minmax(min(420px, 100%), 1fr)`.
+**Kural:** Grid sütunlarında sabit en küçük genişlik `min(Xpx, 100%)` ile yazılır.
+**Koruma:** Otomatik değil: Playwright betiği (`scrollWidth − clientWidth ≤ 1`) bu turda elle çalıştırıldı; ortak `araclar/gorsel/gorsel.py`'ye telefon genişliğinde taşma ölçümü eklenmesi önerilir.
+**Anahtar:** mobil, 390 px, yatay taşma, grid, minmax, İvme
+
+### Fine-Kinney etiketleri tek kaynaktan değildi; tablo değişince kayıtlı puanların anlamı sessizce kayabilirdi
+**Nerede:** Kalkan 0.3.3 · `src/cekirdek/katalog.js` (OLASILIK/FREKANS/SIDDET), `server/servis.js` (katalog) (17 Aralık 2026)
+**Ne oldu:** Şiddet etiketleri K&W 1976 ile Ankara ders notunun karışımıydı (Ş 7 "iş günü kaybı", Ş 15 "uzuv kaybı"). Etiket düzeltilince sayılar aynı kalıyor ama R-06 = 126 gibi kayıtlı bir puanın anlamı değişiyordu; bunu kimseye söyleyen yol yoktu.
+**Kök neden:** Etiketler koddaki sabit dizide, kaynaksız; etiket tablosu ile kayıtlı puan arasında "hangi tabloyla verildi" bağı tutulmuyordu.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Varsayılan Türkiye tablosu (Ankara Üni. açık ders notu, slayt 4 ve 11; kaynak puan formunda ve risk kartında). Kurum kendi etiketlerini yükler (değerler ve 20/70/200/400 sabit). Tablo değişince anlamı değişen basamaktaki riskler değişiklik anında dondurulup (meta `olcek_bekleyen`) uzmana bir kez listelenir; 0.3.3 dosyası ilk açılışta karma → Türkiye geçişi yapar (Ş 3, 7, 15). Puan ve sınıf değişmez; "Listeyi gördüm" denetim kaydına yazılır.
+**Kural:** Ölçek etiketi değiştiren her değişiklik kayıtlı puanları yeniden sınıflamaz; etkilenen kayıtları bir kez gösterir ve denetime yazar. Etiket tablosu kaynağıyla birlikte ekranda durur.
+**Koruma:** `kalkan/tests/kararlar.test.js` K1 (karma dosyada R-06 = 126 Önemli kalır ve listelenir; kurum tablosunda 0,1 basamağı reddedilir), her PR'da.
+**Anahtar:** Fine-Kinney, etiket, ölçek tablosu, sessiz yeniden sınıflama, sürüm geçişi, Kalkan
+
+### Eşikler değiştirilemiyordu; değiştirilebilir yapılınca mevzuat tetikleyicisi korunmalıydı
+**Nerede:** Kalkan 0.3.3 · `AYARLAR` (katalog), `kurallar.js` (dofDayanagi, onlemDogrula AYARLAR'ı doğrudan okuyordu), `servis.js` (17 Aralık 2026)
+**Ne oldu:** 3/90, 30, 90, 7 gibi Kalkan varsayılanları kodda sabitti; kurum prosedürü farklıysa uzmanın yolu yoktu. Bazı kurallar eşiği parametreyle değil genel sabitten okuyordu ("Önlem 90 günden eski" metni sayıyı elle yazıyordu).
+**Kök neden:** Ayarın kaynağı tek nokta değildi (sabit + metne gömülü sayı); ayar çalışma alanına bağlı değildi.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Uzman yetkili Ayarlar ekranı (8 eşik, `AYAR_TANIMLARI` aralıkları, tam sayı, gerekçe zorunlu, `ayar_degisti` denetim kaydı, varsayılana dönüş). Ayar alanın meta tablosunda (demoda ziyaretçinin kendi alanı). Kurallar eşiği parametreyle alır; metinler sayıyı ayardan yazar. Bilinmeyen anahtar reddedilir; "mevzuat" anahtarı özel iletiyle reddedilir: RD Yön. md. 12(2)(ç) önerisi ayar değildir.
+**Kural:** Değiştirilebilir eşik, kuralda parametre olarak dolaşır; metne sayı gömülmez; mevzuattan gelen tetikleyici ayar listesine girmez.
+**Koruma:** `kalkan/tests/kararlar.test.js` K2 (R-09'a 2 ramak kala: eşik 3 → eğilim yok, 2 → var; eşik 20'de mevzuat önerisi sürer; −5/99999/2,5 → 400; demoda başka alan etkilenmez), `kalkan/tests/yontem.test.js` B5 (belgede "kodda sabit" yok), her PR'da.
+**Anahtar:** eşik, ayar ekranı, denetim kaydı, md. 12(2)(ç), demo alanı, Kalkan
+
+### Esaslı bantta termin hiç sorgulanmıyordu
+**Nerede:** Kalkan 0.3.3 · `servis.dofAc`, `kurallar.terminUyarisi` (17 Aralık 2026)
+**Ne oldu:** R = 240 (Esaslı) riske 366 güne kadar terminli DÖF uyarısız açılıyordu; kaynaklar "birkaç ay içinde" (Ankara) ya da "hemen" der.
+**Kök neden:** Bant eylemi yalnız metin olarak ekrandaydı; termin kuralı yalnız R > 400'e bakıyordu.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** `esasliTerminUyarisi`: 200–400 riske 90 günden (ayar) uzak termin uyarı verir, engellemez; yanıtta, formda anlık ve denetim kaydında görünür. Ekranda kaynakların farklı söylediği yazar (Ankara "birkaç ay", bazı Türkçe kaynaklar "hemen", mevzuat gün vermez).
+**Kural:** Bandın eylemi ekranda yazıyorsa, o bandın ilgili alanı (termin) kuralla bağlanır; kaynak gün vermiyorsa sınır "Kalkan varsayılanı" diye etiketlenir.
+**Koruma:** `kalkan/tests/kararlar.test.js` K3 (R-02 = 240: 120 gün → uyarı, 90 gün → yok, ayar 30 → 60 gün uyarı), her PR'da.
+**Anahtar:** Fine-Kinney, esaslı, DÖF termini, uyarı, Kalkan
+
+### Belge RD'yi uzmanın tek imzası gibi anlatıyordu; puan kaydında ekip yoktu
+**Nerede:** Kalkan 0.3.3 · `docs/PROJE_REHBERI.md` (karar tablosu, mülakat cevabı), `puan_gecmisi` (17 Aralık 2026)
+**Ne oldu:** "Risk değerlendirmesi yasal olarak uzmanın imzasıdır" yazıyordu; RD Yönetmeliği md. 5–6 RD'yi işverenin kurduğu ekibe, md. 11(2) imzayı gerçekleştirenlerin hepsine verir. Kayıtta ekip kanıtı yoktu.
+**Kök neden:** Uygulamanın rol modeli (puanı uzman girer) yasal sorumluluk diye yazılmıştı.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Belgeler md. 5–6 ve 11(2)'ye göre düzeltildi (README, PROJE_REHBERI, alt bilgi). `puan_gecmisi.ekip` (JSON [{rol, ad}], md. 6 rolleri), puan değişikliği, gözden geçirme ve risk eklemede isteğe bağlı; geçmişte ve Excel'de "Değerlendirme ekibi (son kayıt)". Eski kayıtlarda boş (uydurulmaz). Onay akışı eklenmedi (karar).
+**Kural:** Uygulamanın kim-ne-yapar kararı belgede yasal sorumluluk diye yazılmaz; yasal dayanak madde numarasıyla yazılır.
+**Koruma:** `kalkan/tests/kararlar.test.js` K4 (ekip geçmişte ve CSV'de; geçersiz rol, 81 karakter ad, 13 kişi → 400; belgede "yasal olarak uzmanın imzası" yok), her PR'da.
+**Anahtar:** risk değerlendirmesi ekibi, md. 6, imza, belge ile kod farkı, Kalkan
+
+### Tehlike sınıfı ve RD geçerlilik tarihi yoktu; liste birincil kaynaktan alınamadı
+**Nerede:** Kalkan 0.3.3 · kurum ayarı, pano, risk CSV (17 Aralık 2026)
+**Ne oldu:** RD Yön. md. 11(1)(c) geçerlilik tarihi, md. 12(1) 2/4/6 yılda yenileme ister; Kalkan ikisini de hesaplamıyordu.
+**Kök neden:** Kapsam "yaşayan RD" iddiasını yasal takvimle bağlamamıştı.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026
+**Düzeltme:** Kurum ayarı: NACE (6 hane) → tehlike sınıfı (7 satırlık liste, yalnız iki ikincil kaynağın aynı sınıfı verdiği satırlar, ekranda "ikincil kaynaklara göre, doğrulanacak"); listede yoksa ya da uzman başka sınıf seçerse gerekçe ve denetim kaydı. RD tarihi → geçerlilik (takvim yılı, 29 Şubat → 28 Şubat), panoda geri sayım, CSV'de NACE / sınıf / RD tarihi / geçerlilik.
+**Kural:** Birincil metni okunamayan yasal liste uydurulmaz: yalnız iki bağımsız kaynakta aynı olan satır alınır, ekranda "ikincil kaynaklara göre" yazar, kalanı uzman elle seçer.
+**Koruma:** `kalkan/tests/kararlar.test.js` K5 (52.10.90 + 17.12.2025 → 17.12.2029, kalan 1096 gün; 52.10.04 + 29.02.2024 → 28.02.2026; "abc", "52.10", "99.99.99" reddi), K5/K6 (liste kaynağı metni). Birincil Ek-1 karşılaştırması otomatikleşmez (mevzuat sitesi erişilemiyor): yöntem uygunluğu denetiminin H5 maddesi.
+**Anahtar:** NACE, tehlike sınıfı, RD geçerlilik, md. 12(1), ikincil kaynak, Kalkan
+
+### Yeni form düğmesi ekran testinin "ilk düğme" varsayımını bozdu
+**Nerede:** Kalkan 0.4.0 geliştirme · `web/app.js` puan formu, `tests/ekran/ekran.json` (17 Aralık 2026)
+**Ne oldu:** Ekip alanındaki "Kişi ekle" düğmesi `.dugmeler` sınıfıyla puan formunda "Puanı değiştir"in önüne geçti; ekran testi "KKD uyarısı" ilk `.dugmeler` düğmesine bastığı için bulgu verdi.
+**Kök neden:** Test düğmeyi adla değil konumla buluyordu; yeni kap aynı sınıfı kullandı.
+**Nasıl yakalandı:** yöntem uygunluğu kararları, 17 Aralık 2026 (ekran testleri, yerel koşu)
+**Düzeltme:** Ekip düğmesinin kabı `.ekip-ekle` (formun ilk `.dugmeler` düğmesi yine kaydet). Ekran testi değiştirilmedi.
+**Kural:** Var olan formun içine alan eklerken, formun eylem düğmelerinin sınıfını yeni alt öğelerde kullanma.
+**Koruma:** `kalkan/tests/ekran/ekran.json` "KKD uyarısı kayıttan önce gelir" (CI'da her PR).
+**Anahtar:** ekran testi, seçici, düğme sırası, Kalkan
+
 ### Çok gözlü tarama yöntem uygunluğunu göremedi
 **Nerede:** araclar/inceleme çok gözlü tarama · Duruş (16–17 Aralık 2026)
 **Ne oldu:** Duruş iki incelemeci ve doğrulayıcıyla tarandı, 102 doğrulanmış hata bulundu. Uygulamanın REBA, RULA ve OWAS'ı her karede birlikte hesaplayıp en kötüsünü esas alması bu listede yoktu. Hatayı bir İSG uzmanının ilk yorumu ("RULA oturarak yapılan işler için") buldu. Örnek koli kaldırmada Fine-Kinney doğru yöntemle 126 yerine 540 çıkıyordu.
@@ -2424,6 +2734,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** "X şunu kullanır" cümlesi yazılmadan önce X'in deposunda o uç ya da dosya aranır (`grep -rn "/v1/ana-veriler"`). Bulunamazsa cümle yazılmaz.
 **Koruma:** Otomatikleşmedi: depolar arası bağ listesi yok. Öneri: ysfdurak.com'da projeler arası bağları tutan tek bir tablo ve onu depolardaki istemci koduyla karşılaştıran haftalık denetim.
 **Anahtar:** Emanet, Arıza Defteri, ana veri, projeler arası bağ, belge doğruluğu, hafızadan yazma
+
+### Senaryonun anlatıcısı eski periyodu kural gibi yazdı, yanlış pratiğin doğrusu raporda yoktu
+**Nerede:** Diyalog Atölyesi · `senaryolar/zorunlu-egitimler.json` (açılış ve üç varyant), `senaryolar-en/` karşılıkları (17 Aralık 2026)
+**Ne oldu:** Açılış metni depo çalışanlarının İSG eğitimlerini "yıllık" diye kural gibi sunuyordu; depolama çoğunlukla tehlikeli sınıfta, tekrar eğitimi 2 yılda bir. Varyantlarda eğitim tamamen çevrim içi, toplam dört saat ve (v2'de) molada ya da evde; yeni yönetmeliğe (RG 02.04.2026, sayı 33212) göre işyerine özgü riskler bölümü tehlikeli sınıfta yüz yüze (m. 12), tekrar eğitimi en az 8 ders saati (m. 4, m. 14), eğitim süresi mesaiden sayılır (m. 5–6). Rapor bunların hiçbirini söylemiyordu; bir İSG uzmanı içeriği "zaten mevzuata aykırı" diye okuyabilirdi, oyuncu da yanlış pratiği doğru sanabilirdi.
+**Kök neden:** Senaryo şemasında "doğrusu bu" diyecek bir yer yoktu; senaryo yalnız soru sorma becerisi için yazılmış, içerikteki kurallar mevzuatla karşılaştırılmamıştı. Anlatıcı sözü ile karakter sözü ayrılmamıştı.
+**Nasıl yakalandı:** yöntem uygunluğu denetimi (H grubu), 17 Aralık 2026
+**Düzeltme:** Açılış "bu dönemki" oldu (TR + EN özet). Yeni isteğe bağlı alan `mevzuat_notu` (`metin` + zorunlu `kaynak`); raporda "Mevzuat notu" bölümü, puana girmez. Üç varyantın her birine doğru kural ve madde numarasıyla not (TR + EN). Not karakter istemine ve değerlendiriciye gitmez; İngilizcesi eksikse sunucu başlamaz. Diyalog 0.1.5.
+**Kural:** Senaryoda gerilim yaratan yanlış pratik kalabilir, ama anlatıcının kural gibi sunduğu cümle mevzuata uymalı ve yanlış pratiğin doğrusu raporda kaynağıyla yazılmalı. Bu not puanlamaya (kök neden, değerlendirici istemi) karıştırılmaz.
+**Koruma:** `diyalog-atolyesi/tests/cekirdek.test.js` → "mevzuat notu" testleri (açılışta "yıllık" yok; her varyantta 2 yıl, 8 ders saati, 45+15 dk, yüz yüze ve kaynakta 33212 / m. 4, 12, 14; kaynaksız not reddedilir; İngilizcesi eksikse yükleyici durur; aynı oturum notlu ve notsuz TR/EN aynı puanı alır; API isteğinde not yok). Eski kodda 5'i kırmızı. `diyalog-atolyesi/tests/tarayici/duman_test.py` ve `diyalog-atolyesi/tests/tarayici/ingilizce_test.py` senaryoyu Chrome'da sonuna kadar oynayıp notu arar (CI).
+**Anahtar:** mevzuat, İSG eğitimi, 33212, senaryo içeriği, anlatıcı ve karakter, puanlama, Diyalog
 
 ## Arayüz
 
