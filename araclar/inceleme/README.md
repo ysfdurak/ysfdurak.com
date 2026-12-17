@@ -55,6 +55,10 @@ Yarım kalan ya da önceden taranan projeler (kullanıcı kararı) en sona kalı
 | **3. Gerçek cihaz** | yayından önce | Excel, kullanıcının bilgisayarında Claude tarafından açılır; telefonda kamera ve paylaşım için iki dakikalık liste |
 
 2. katmanın soruları: Çizimden ne yapılacağı anlaşılıyor mu? Yöntem bu işe uyuyor mu? Bu alan gerekli mi, hangi sonucu değiştiriyor?
+Alan uzmanı her yazan işlemde üç soru daha sorar (17 Aralık 2026, Zimmet kör testinden sonra kullanıcının tespiti: inceleme "istediğimi
+yapabiliyor muyum" gözüyle bakıyordu): **yan etki** (başka neyi değiştiriyor, geri alınınca o da dönüyor mu), **hata önleme** (yanlışı
+engelliyor mu, yoksa yalnız doğruya izin mi veriyor; alan özetindeki "sahada olamaz" listesi tek tek denenir), **süreç gerçekliği**
+(sahada kim, ne zaman, elinde ne varken yapıyor; kimlik nasıl doğrulanıyor, kayıt kimin sözüne dayanıyor).
 Yalnız bir sektöre mi hitap ediyor? Aynı şey iki yerde mi? Kullanıcının yakaladığı her yeni sorun önce 1. katmana kural, olmuyorsa
 2. katmana soru olur. 2. katman önce Duruş'ta denenir; kullanıcının itiraz listesiyle kaçını bulduğu sayılır.
 
