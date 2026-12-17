@@ -1988,6 +1988,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
+**Nerede:** Emanet + Usta (18 Aralık 2026)
+**Ne oldu:** Uygulamada kullanıcı kimliği yoktu. Çağrı açan kişi kendini değil bölümünü seçiyordu ve menüden bütün çağrıları, kişi bazlı ölçüleri ve "işi tek kişiye bağlı" etiketini açabiliyordu. Kurulum belgesi bunu "giriş ekranı yoktur, ters vekilde parola koyun" diye kabul etmişti; o parola da herkese aynı yetkiyi verirdi. "Açan" kutusu başkası adına çağrı açtırıyordu.
+**Kök neden:** Proje demo olarak tasarlandı; "kim neyi görür" sorusu kapsam belgesinde hiç sorulmadı. Güvenlik temeli giriş kodunu denetliyor, girişin hiç olmamasını ürün kararı sayıyordu.
+**Nasıl yakalandı:** Ürün sahibinin saha sorusu: "Çağrı açan çalışan bütün listeyi değil yalnız kendi çağrılarını görmeli." Teknik testler ve taramalar yakalamadı.
+**Düzeltme:** `emanet/yetki.py`: dört rol (çağrı açan yalnız kendi çağrıları, uzman ekibinin kuyruğu ve yalnız kendine atanana işlem, lider kendi ekibi, yönetici hepsi), kural sunucuda, kuralı yazılmamış uç yalnız yöneticiye. Açanın adı ve bölümü hesaptan gelir.
+**Kural:** Çok kullanıcılı her projede kapsam aşamasında bir yetki tablosu yazılır (rol × kayıt: görür / yapar); kural sunucuda uygulanır, menüden gizlemek yetmez. Varsayılan ret: yeni uç en dar role açılır. "Çalışan başkasının kaydını göremez" sahada olamaz listesine girer ve her rol için istekle denenir.
+**Koruma:** `emanet/tests/test_yetki.py` (çağrı açana açık uçlar sabit listeyle karşılaştırılır). Aynı soru sırayla Pusula, Destek Merkezi, Zimmet, Arıza Defteri ve Aday Atölyesi için ürün sahibiyle konuşulacak.
+**Anahtar:** yetki, rol, erişim denetimi, IDOR, kimlik, giriş, varsayılan ret, Emanet, Usta, çağrı
+
 ### Paket taraması imaja giren araçları görmüyordu
 **Nerede:** `araclar/guvenlik/tara.py`, İvme 2.0.2 Docker imajı (17 Aralık 2026)
 **Ne oldu:** Yeni çıkan kurum paketi, yüksek önemli açığı olan `ws` 8.22.2'yi taşıyordu; haftalık tarama "temiz" diyordu. Aynı gün 2.0.3 çıkarıldı.
