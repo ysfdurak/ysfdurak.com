@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Akış doğruydu, istisnalar sahipsizdi: ayrılan kişi, mükerrer, acil risk
+**Nerede:** İvme 2.0.3 · süreç kuralları (17 Aralık 2026)
+**Ne oldu:** İşten ayrılanın elindeki açık öneriler onda kalıyor, ayrılan önerene istenen revizyonu kimse tamamlayamıyordu. Birebir aynı öneri uyarısız kabul ediliyordu. Acil güvenlik riski normal sırada bekliyordu. Kazancı tek kişi onaylıyordu.
+**Kök neden:** Kurallar günlük akışa göre yazılmıştı. "Asla olmaması gereken ne?" sorusu da günlük akışı çağrıştırdı; istisnalar ikinci turda, hazır durumlara tepki verilince çıktı.
+**Nasıl yakalandı:** Kullanıcıya sekiz hazır saha durumu soruldu, cevaplar koda karşı çalıştırıldı.
+**Düzeltme:** İvme 2.1.0 (ivme-oneri-kaizen #75, #76).
+**Kural:** Süreç uygulamasında şu durumlar tek tek denenir: kişi ayrıldı, kişi izinde, aynı iş iki kez geldi, başkası adına işlem, acil durum, birim kapandı, işi yapan kendi işini onaylıyor. Alan uzmanından hatırlaması değil, hazır duruma tepki vermesi istenir.
+**Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts`, her PR'da.
+**Anahtar:** İvme, istisna, işten ayrılma, izin, mükerrer, acil risk, İSG, iki onay, saha kuralı
+
 ### Öneriyi yazan kişi kendi önerisini kabul edebildi
 **Nerede:** İvme 2.0.3 · yönlendirme ve kabul (17 Aralık 2026)
 **Ne oldu:** Öneri, yazan kişiye yönlendirilebiliyor ve o da kabul edebiliyordu. Değerlendirme yetkisi olmayan çalışana da yönlendirilebiliyor, iki kişi arasında sınırsız gidip gelebiliyordu.
