@@ -2337,6 +2337,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Arayüz
 
+### Telefonda tablo kelimeleri ortadan bölüyordu
+**Nerede:** ysfdurak.com · rehber tabloları (17 Aralık 2026)
+**Ne oldu:** 400 pikselden dar ekranda "Yerleştirme", "Bekleme", "%43,0" gibi kelime ve sayılar hücre içinde iki satıra kesiliyordu.
+**Kök neden:** Sayfa yana kaymasın diye hücrelere `overflow-wrap: anywhere` verilmişti. Bu ayar sütunun en dar genişliğini tek harfe indirir; tarayıcı da sütunu kelimeden dar yapar.
+**Nasıl yakalandı:** Yeni tabloların 390 piksel görüntüsüne bakılırken; sonra bütün rehberlerde kelime kelime ölçüldü.
+**Düzeltme:** `anywhere` kaldırıldı; sığmayan tablo kendi içinde yana kayar, sayfa kaymaz.
+**Kural:** Tabloyu dar ekrana sığdırmak için `overflow-wrap: anywhere` kullanılmaz; tablo kendi kabında kayar. Taşma denetimi kelime bölünmesini göstermez, ikisi ayrı ölçülür.
+**Koruma:** `scripts/test_sayfa_davranisi.py` (`test_rehber_tablosunda_kelime_bolunmez`), bütün rehberlerde 390 ve 360 pikselde, her PR'da.
+**Anahtar:** tablo, telefon, kelime bölünmesi, overflow-wrap, rehber, ysfdurak.com
+
 ### Kurum girişinde doğru şifreden sonra ekran takıldı
 **Nerede:** Nabız · `web/app.js` giriş ekranı (17 Aralık 2026)
 **Ne oldu:** Doğru şifreyle "Giriş"e basınca giriş ekranı açık kaldı; sayfa yenilenince uygulama açılıyordu. Gece yük testinde kurum kipinin 12 tarayıcısı ve 5 ajan personası girişte kaldı.

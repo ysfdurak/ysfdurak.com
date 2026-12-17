@@ -136,6 +136,19 @@ class Sayfa(unittest.TestCase):
                 son = self.p.evaluate("[...document.querySelectorAll('.site-header nav a')].pop().getBoundingClientRect().right"); self.assertLessEqual(son, w, f'{yol} {w}: son menü öğesi görünmüyor')
         self.git('/en/'); self.assertGreaterEqual(self.p.evaluate("document.querySelector('.bolum h2').getBoundingClientRect().left"), 16)
 
+    def test_rehber_tablosunda_kelime_bolunmez(self):
+        """Telefonda harflerden oluşan kelime satır ortasında kesilmez ("Yerleştir-me"); tire ve aralıktan geçmek serbest."""
+        bolunen = r"""() => { const o = []; for (const t of document.querySelectorAll('.guide table')) { const g = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+          while (g.nextNode()) for (const m of g.currentNode.data.matchAll(/[\p{L}\d%.,]+/gu)) { const r = document.createRange(); r.setStart(g.currentNode, m.index); r.setEnd(g.currentNode, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) o.push(m[0]); } } return o; }"""
+        yollar = sorted('/' + str(f.parent.relative_to(DIST)) + '/' for d in ('tr/rehber', 'en/guides') for f in (DIST / d).glob('*/index.html'))
+        self.assertGreater(len(yollar), 30)
+        for w in (390, 360):
+            self.p.set_viewport_size({'width': w, 'height': 800})
+            for yol in yollar:
+                self.git(yol); self.assertEqual(self.p.evaluate(bolunen), [], f'{yol} {w} px')
+                self.assertLessEqual(self.p.evaluate('document.documentElement.scrollWidth'), w, f'{yol} {w} px yana kayıyor')
+
 
 if __name__ == '__main__':
     unittest.main()
