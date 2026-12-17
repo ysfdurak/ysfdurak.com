@@ -1992,6 +1992,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** PR'daki Workers Builds kontrolü (derleme hatası için) ve güvenlik taramasının `onizleme-ayar` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `OnizlemeAyari`): ayarı ya da bağlaması olan her ortamın (kök ve `env.*`) kendi `previews` bölümü olmalı, üretim değişkenlerinin hepsi orada yazılmalı, veritabanı ve kova üretimle paylaşılmamalı, ölçüm ve dış bildirim adresleri boş kalmalı. Kural ilk taramada Aday'ın kurum ortamında eksik önizleme bölümünü ve İvme önizlemesinde eksik bir değişkeni buldu (14.12.2026).
 **Anahtar:** önizleme ortamı, ayar devralma, derleme kaydını sonuna kadar oku
 
+### Yeni özellik ekipman kartını yavaşlattı, girişteki hata bunu gizledi
+**Nerede:** Nabız kurum kipi · `server/servis.js` → `duranlar`, `etiketsizler` (17 Aralık 2026)
+**Ne oldu:** 1000 kişide p95 10 saniyeye, işlemci %97'ye çıktı. Bir gece önce aynı test p95 2 ms göstermişti: girişte takılan kayıt asıl ekranlara hiç gitmiyordu.
+**Kök neden:** "Ekipman duruyor mu, etiketi açılmamış sorun var mı" sorusu her kartta bütün ekipmanın açık etiketlerini ve sorunlu kontrollerini birkaç kez baştan okuyordu. Deneme alanı küçük olduğu için görünmedi; kurumda kayıt büyüdükçe yavaşlıyor.
+**Nasıl yakalandı:** Giriş düzelince elle başlatılan yük testi ve işlemci profili (%50 etiketler, %16 kontroller).
+**Düzeltme:** Yalnız o ekipmanın ilgili kayıtları okunur, sayımlar hafif sorgularla yapılır, kısmi dizinler eklendi. 4.000 kontrol ve 3.000 etikette kart 44 ms'den 2 ms'ye, 500 kişide p95 864 ms'den 18 ms'ye indi.
+**Kural:** Yük testinde süre birden düşerse sevinmeden istek sayısına bak: 30.000 istek, önceki gecenin 139.000'i yanında ölçüm değildir. Her ekranda çalışan yeni hesap dolu kurum verisiyle de ölçülür.
+**Koruma:** Nabız `tests/yuk-olcegi.test.js`, her PR'da: 200 rastgele alanda hızlı hesap tam hesapla aynı, dolu alanda kart 20 ms altında. Eski kodda düşüyor.
+**Anahtar:** yük testi, istek sayısı, maskelenen hata, tam tarama, kurum kipi, Nabız
+
 ### Yeni iş kuralı gece ölçümünde %5 hata göründü
 **Nerede:** Nabız · ortak yük testi (`oynat.mjs`, Nabız `tests/yuk/senaryo.py`) (17 Aralık 2026)
 **Ne oldu:** Nabız demo kipinde hata oranı bir gecede %0'dan %5'e çıktı. 8.832 hatanın hepsi 409'du: çakışan duruş ve aynı sorun için ikinci etiket.
@@ -2617,14 +2627,14 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
 
 ### Açılışta alt bilgi sayfayı kaydırıyordu (tekrar)
-**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13); tekrar: Sorgu Haritası, Arıza Defteri (17 Aralık 2026)
+**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13); tekrar: Sorgu Haritası, Arıza Defteri, Nabız (17 Aralık 2026)
 **Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Sorgu Haritası'nda (0,21–0,26) ayrıca tanıtım cümlesi HTML'de boştu, betik doldurunca giriş kutusu 135 px indi. Arıza Defteri'nde (telefonda 0,51, bilgisayarda 0,64) boş listeler dolunca alttaki kartlar ekrandan çıktı.
 **Kök neden:** İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.
 **Nasıl yakalandı:** Günlük istemci performansı ölçümü (canlı site, telefon, yavaş 4G).
-**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Sorgu Haritası'nda Türkçe metin HTML'e yazıldı, `main` ilk sonuca kadar ekran boyu (`acilis` sınıfı): 0,21 → 0,006. Arıza Defteri'nde listeler veri gelene kadar dolu boylarını tutar (`yukleniyor` sınıfı): 0,51 → 0,015.
+**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Sorgu Haritası'nda Türkçe metin HTML'e yazıldı, `main` ilk sonuca kadar ekran boyu (`acilis` sınıfı): 0,21 → 0,006. Arıza Defteri'nde listeler veri gelene kadar dolu boylarını tutar (`yukleniyor` sınıfı): 0,51 → 0,015. Nabız'da ilk ekran gelene kadar `main` ekran boyu: 0,22 → 0,06.
 **Kural:** Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).
-**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi). Sorgu Haritası ve Arıza Defteri'nde ayrıca `tests/ekran/kayma_testi.py`, her PR'da: yavaş ağda telefon ve masaüstü CLS'i 0,1'i geçerse düşer.
-**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz, Sorgu Haritası, Arıza Defteri
+**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi). Sorgu Haritası, Arıza Defteri ve Nabız'da ayrıca `tests/ekran/kayma_testi.py`, her PR'da: yavaş ağda telefon ve masaüstü CLS'i 0,1'i geçerse düşer.
+**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz, Sorgu Haritası, Arıza Defteri, Nabız
 
 ### Bağlantı kopunca hata ya ham kaldı ya kayboldu
 **Nerede:** Nabız · `web/app.js` (nabiz #22, #25)
