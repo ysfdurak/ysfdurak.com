@@ -230,6 +230,10 @@ Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu: hepsi `POST /api/iade` �
    (`/api/oturum>@503`): aynı anda açık oturum sınırı dolduğunda dönen 503 "yoğun" hata değil ret sayılır ve o oturumun soruları
    gönderilmez (önceden sorular 400 alıp hata oranını %10'a çıkarıyordu). Yalnız bilerek konmuş bir sınırın kodu yazılmalı; 503'ün
    tümünü ret saymak gerçek bir çöküşü gizler, bu yüzden uca bağlıdır.
+   *Bağımsız ret ve yeni metin (Nabız, 17 Aralık 2026):* `/v1/durus>=409` da rettir ama sonraki yazmalar o kayda bağlı olmadığı için
+   gönderilir. `yeni_metin` (`--yeni-metin aciklama`) metin alanına her istekte kısa ek koyar; aynı cümle yinelenince sunucu haklı olarak
+   "zaten açık etiket var" diyordu.
+
 2. **1000 sanal kullanıcı aynı kişiydi.** Kayıt tek çalışanla alınır (sicil 20042); tohumdaki 600 çalışan hiç kullanılmıyordu. Zimmet
    doğrulanmış PIN'i kişi başına önbellekte tuttuğu için scrypt neredeyse hiç çalışmıyor, ölçüm iyimser çıkıyordu. **`kisi`**
    (`--kisi sicil=20001-20600`, parçalara `--kisi-kaydir`): her sanal kullanıcı gövdedeki alana aralıktan kendi değerini koyar.

@@ -219,6 +219,7 @@ PY
   if [ "$p" != "$HEDEF" ]; then n=$KOMSU; tur=$((TUR + 1)); fi
   yk=$(q 'print(d[sys.argv[1]].get("yeni_kimlik",""))' "$p")
   ra=$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$p")
+  ym=$(q 'print(d[sys.argv[1]].get("yeni_metin",""))' "$p")
   ki=$(q 'print(d[sys.argv[1]].get("kisi",""))' "$p")
   # Yük üreticisi tek süreçte doyabilir (ölçülen süre istemcinin olur): hedef PARCA sürece bölünür
   parca=1; [ "$p" = "$HEDEF" ] && parca=$PARCA
@@ -232,7 +233,7 @@ PY
   fi
   for i in $(seq 1 "$parca"); do
     NODE "$YUK/oynat.mjs" --har "$hars" --adres "$adres" --kullanici $((n / parca)) --yayilma "$YAYILMA" \
-      --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} ${ra:+--ret-alani "$ra"} ${ki:+--kisi "$ki" --kisi-kaydir $(( (i - 1) * (n / parca) ))} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
+      --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} ${ra:+--ret-alani "$ra"} ${ym:+--yeni-metin "$ym"} ${ki:+--kisi "$ki" --kisi-kaydir $(( (i - 1) * (n / parca) ))} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
     PIDLER+=($!)
   done
 done

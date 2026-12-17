@@ -1992,6 +1992,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** PR'daki Workers Builds kontrolü (derleme hatası için) ve güvenlik taramasının `onizleme-ayar` kuralı (`araclar/guvenlik/tara.py`, test: `test_tara.py` → `OnizlemeAyari`): ayarı ya da bağlaması olan her ortamın (kök ve `env.*`) kendi `previews` bölümü olmalı, üretim değişkenlerinin hepsi orada yazılmalı, veritabanı ve kova üretimle paylaşılmamalı, ölçüm ve dış bildirim adresleri boş kalmalı. Kural ilk taramada Aday'ın kurum ortamında eksik önizleme bölümünü ve İvme önizlemesinde eksik bir değişkeni buldu (14.12.2026).
 **Anahtar:** önizleme ortamı, ayar devralma, derleme kaydını sonuna kadar oku
 
+### Yeni iş kuralı gece ölçümünde %5 hata göründü
+**Nerede:** Nabız · ortak yük testi (`oynat.mjs`, Nabız `tests/yuk/senaryo.py`) (17 Aralık 2026)
+**Ne oldu:** Nabız demo kipinde hata oranı bir gecede %0'dan %5'e çıktı. 8.832 hatanın hepsi 409'du: çakışan duruş ve aynı sorun için ikinci etiket.
+**Kök neden:** Sunucuya mükerrer kayıt kuralı eklendi, yük senaryosu eski kaldı: aynı ekipmana aynı dakikalarda duruş yazıyordu. Oynatıcı da kayıttaki aynı cümleyi üç tur yineliyordu.
+**Nasıl yakalandı:** Gece raporundaki hataların uç ve durum koduna göre dökümü; tarayıcı katmanında duruş adımının zaman aşımı.
+**Düzeltme:** Senaryo duruşu ayrı zaman dilimlerine yazar, dilim doluysa kullanıcı gibi saati düzeltir. Oynatıcı metne her istekte ek koyar (`yeni_metin`) ve bağımsız reddi (`=409`) ayrı sayar; sonraki yazmalar sürer. İstek sayısı değişmedi (yerelde 4.026 → 4.026), hata %5,66'dan 0'a indi.
+**Kural:** Mükerrer ya da çakışma kuralı eklenince yük senaryosu da güncellenir. Yalnız beklenen uç ve durum kodu ret sayılır; öteki 4xx'ler hata kalır.
+**Koruma:** `sablonlar/kurum-paketi/test/oynat.test.mjs` (`kurum-paketi.yml`, her PR'da): bağımsız redden sonra yazmalar sürer, her turda ayrı metin gider.
+**Anahtar:** ölçüm hatası, 409, çakışma, yük senaryosu, oynatma, Nabız
+
 ### Ölçüm iş kuralı reddini hata saydı
 **Nerede:** ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)
 **Ne oldu:** Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu; hepsi "zaten iade edilmiş" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu.
@@ -2307,6 +2317,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Arayüz
 
+### Kurum girişinde doğru şifreden sonra ekran takıldı
+**Nerede:** Nabız · `web/app.js` giriş ekranı (17 Aralık 2026)
+**Ne oldu:** Doğru şifreyle "Giriş"e basınca giriş ekranı açık kaldı; sayfa yenilenince uygulama açılıyordu. Gece yük testinde kurum kipinin 12 tarayıcısı ve 5 ajan personası girişte kaldı.
+**Kök neden:** Geç gelen yanıt yeni ekranı bozmasın diye, ekran numarası değişince okuma yanıtları yok sayılıyordu. Giriş `location.hash`'i değiştirip numarayı artırıyor; bir ekrana değil uygulamaya ait olan `/v1/baslangic` yanıtı da bayat sayıldı ve hiç dönmedi.
+**Nasıl yakalandı:** Ortak gece yük testi (nabiz-kurum); sonra kurum kipinde gerçek tarayıcıyla, düzeltmeli ve düzeltmesiz denendi.
+**Düzeltme:** `/v1/baslangic` ekrandan bağımsız istek (`ekransiz`); ekran değişse de beklenir.
+**Kural:** Yanıtı ekrana göre yok sayan koruma, uygulama genelindeki istekleri (oturum, açılış verisi) kapsamaz. Ortak istek işlevi değişince giriş akışı da gerçek tarayıcıda denenir.
+**Koruma:** Nabız `tests/tarayici/giris_test.py`, her PR'da: site şifresi ve kişi PIN'i kiplerinde giriş yapar. Düzeltme olmadan düşüyor.
+**Anahtar:** giriş, bayat yanıt, hashchange, location.hash, kurum kipi, Nabız
+
 ### Sayfayı kaydırınca sayı alanındaki değer değişti (tekrar: Duruş)
 **Nerede:** Duruş'ta kullanıcı gördü; Emanet (eğitim planı, hedefler), Nabız (duruş süresi), WDL (hız ve süre parametreleri) (16 Aralık 2026)
 **Ne oldu:** Sayı alanı odaktayken fare tekerleği değeri bir adım değiştiriyordu: forklift hızı 2,2'den 1,2'ye, duruş 301'den 300 dakikaya.
@@ -2596,15 +2616,15 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/vba_araclari.py kontrol`: `T(` olmadan `.Caption =` ve sabit metinli `MsgBox` CI'da hata (bilerek bozularak denendi). Aynı gün ikinci tur: İngilizce "Create report" sonunda panel durum satırı "Tamamlandı. 5 dosya; 96 uyarı." Türkçe kaldı; ileti `T()`'den geçiyordu ama sayılarla birleştirildiği için sözlükte iki sayılı şablon (`{n} dosya; {n} uyarı`) gerekiyordu. Denetim artık sayıyla birleştirilen `PanelDurum` iletilerinin şablonunu da arıyor (bütçe PR #28).
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
 
-### Açılışta alt bilgi sayfayı kaydırıyordu
-**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13)
-**Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu.
+### Açılışta alt bilgi sayfayı kaydırıyordu (tekrar)
+**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13); tekrar: Sorgu Haritası (17 Aralık 2026)
+**Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Sorgu Haritası'nda (0,21–0,26) ayrıca tanıtım cümlesi HTML'de boştu, betik doldurunca giriş kutusu 135 px indi.
 **Kök neden:** İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.
 **Nasıl yakalandı:** Günlük istemci performansı ölçümü (canlı site, telefon, yavaş 4G).
-**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi.
+**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Sorgu Haritası'nda Türkçe metin HTML'e yazıldı, `main` ilk sonuca kadar ekran boyu (`acilis` sınıfı): 0,21 → 0,006.
 **Kural:** Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).
-**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi).
-**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz
+**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi). Sorgu Haritası'nda ayrıca `tests/ekran/kayma_testi.py`, her PR'da: yavaş ağda telefon ve masaüstü CLS'i 0,1'i geçerse düşer.
+**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz, Sorgu Haritası
 
 ### Bağlantı kopunca hata ya ham kaldı ya kayboldu
 **Nerede:** Nabız · `web/app.js` (nabiz #22, #25)
