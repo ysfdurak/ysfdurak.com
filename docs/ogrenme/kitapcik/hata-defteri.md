@@ -2617,14 +2617,14 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
 
 ### Açılışta alt bilgi sayfayı kaydırıyordu (tekrar)
-**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13); tekrar: Sorgu Haritası (17 Aralık 2026)
-**Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Sorgu Haritası'nda (0,21–0,26) ayrıca tanıtım cümlesi HTML'de boştu, betik doldurunca giriş kutusu 135 px indi.
+**Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13); tekrar: Sorgu Haritası, Arıza Defteri (17 Aralık 2026)
+**Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Sorgu Haritası'nda (0,21–0,26) ayrıca tanıtım cümlesi HTML'de boştu, betik doldurunca giriş kutusu 135 px indi. Arıza Defteri'nde (telefonda 0,51, bilgisayarda 0,64) boş listeler dolunca alttaki kartlar ekrandan çıktı.
 **Kök neden:** İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.
 **Nasıl yakalandı:** Günlük istemci performansı ölçümü (canlı site, telefon, yavaş 4G).
-**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Sorgu Haritası'nda Türkçe metin HTML'e yazıldı, `main` ilk sonuca kadar ekran boyu (`acilis` sınıfı): 0,21 → 0,006.
+**Düzeltme:** Açılış iletisi dururken `#main` ekran yüksekliğini kaplıyor; Measure Sieve'de sonuç kutusuna ilk çizime kadar en az yükseklik veriliyor. CLS 0'a ya da 0,01'e indi. Sorgu Haritası'nda Türkçe metin HTML'e yazıldı, `main` ilk sonuca kadar ekran boyu (`acilis` sınıfı): 0,21 → 0,006. Arıza Defteri'nde listeler veri gelene kadar dolu boylarını tutar (`yukleniyor` sınıfı): 0,51 → 0,015.
 **Kural:** Sonradan dolan her alana içerik gelmeden yer ayır. Hızı ve kaymayı yavaş ağda ölç, yerelde değil. Yayın yaması derlenmiş dosyaya yapılırsa aynı değişiklik kaynağa da yazılır: Kesit Python'da kural yalnız derlenmiş `index.html`'deydi ve her derleme onu siliyordu (7 Aralık'ta `kaynak/index.html`'e taşındı, kesit-python #26).
-**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi). Sorgu Haritası'nda ayrıca `tests/ekran/kayma_testi.py`, her PR'da: yavaş ağda telefon ve masaüstü CLS'i 0,1'i geçerse düşer.
-**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz, Sorgu Haritası
+**Koruma:** Günlük istemci performansı iş akışı (`istemci-performans.yml`, CLS bütçesi). Sorgu Haritası ve Arıza Defteri'nde ayrıca `tests/ekran/kayma_testi.py`, her PR'da: yavaş ağda telefon ve masaüstü CLS'i 0,1'i geçerse düşer.
+**Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz, Sorgu Haritası, Arıza Defteri
 
 ### Bağlantı kopunca hata ya ham kaldı ya kayboldu
 **Nerede:** Nabız · `web/app.js` (nabiz #22, #25)
