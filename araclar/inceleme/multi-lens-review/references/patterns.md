@@ -136,7 +136,7 @@ The app can be perfectly consistent and still answer with the wrong method. Revi
 
 **H4 · Hidden defaults inside the method.** Allowances, frequency multipliers, coupling factors, rounding, cycle definitions or weightings are fixed in code with no source and no place to change them. *Test:* change the case so the hidden default matters (long task, poor grip, many repetitions) and compare with a hand calculation from the published method.
 
-**H5 · The written method and the computed method differ.** The guide, tooltip or report says one thing ("REBA, RULA and OWAS together", "allowance on the normal time"); the code does another. *Test:* for each method, read what the app says it does, then recompute one example by hand.
+**H5 · The written method and the computed method differ.** The guide, tooltip or report says one thing (for example the guide names three methods but the score comes from one, or it says "allowance on the normal time" while the formula divides by 1 − p); the code does another. *Test:* for each method, read what the app says it does, then recompute one example by hand.
 
 How to run H without inventing: cite the source of every "valid for" claim (author, year, official form). If you cannot reach the source, write the item as a **Field hypothesis** ("ask an expert: is X valid for Y?"), not as a finding.
 
