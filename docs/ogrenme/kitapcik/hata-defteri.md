@@ -1628,6 +1628,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Güvenlik ve gizlilik
 
+### Paket taraması imaja giren araçları görmüyordu
+**Nerede:** `araclar/guvenlik/tara.py`, İvme 2.0.2 Docker imajı (17 Aralık 2026)
+**Ne oldu:** Yeni çıkan kurum paketi, yüksek önemli açığı olan `ws` 8.22.2'yi taşıyordu; haftalık tarama "temiz" diyordu. Aynı gün 2.0.3 çıkarıldı.
+**Kök neden:** Tarama yalnız `package-lock.json` okuyordu (İvme `pnpm` kullanıyor) ve geliştirme paketlerini atlıyordu. İvme ile Aday imajları wrangler ile çalıştığı için bu paketler kuruma gidiyor.
+**Nasıl yakalandı:** Başka bir uyarı (`semver`) düzeltilirken `pnpm audit` elle çalıştırılınca.
+**Düzeltme:** `ws` 8.23.2, `semver` 6.3.2. Tarama `pnpm-lock.yaml`'ı da okur; imaj `node_modules`'u ayıklamadan alıyorsa geliştirme paketleri de sayılır.
+**Kural:** "Geliştirme paketi" etiketi değil, pakete gerçekten ne girdiği denetlenir. Sürüm çıkarmadan önce denetim bütün paketlerle çalışır.
+**Koruma:** `tara.py` `audit_komutu`, testi `test_tara.py`; her pazartesi bütün depolar.
+**Anahtar:** npm audit, pnpm, devDependencies, Docker imajı, wrangler, ws, semver, kurum paketi
+
 ### Aynı anda gönderilen PIN denemeleri kilidi aştı
 **Nerede:** Zimmet (PIN ve amir girişi), Kalkan (giriş), İvme (giriş) (17 Aralık 2026)
 **Ne oldu:** Aynı anda 99 yanlış PIN gönderilince kilit hiç devreye girmedi, 100. istekteki doğru PIN kabul edildi ve sayaç sıfırlandı. 5 denemelik sınır fiilen yoktu.

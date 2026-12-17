@@ -187,6 +187,16 @@ def audit_say(vulns, kabul):
     return say
 
 
+def audit_komutu(lock, dockerfilelar):
+    """Paket denetiminin komutu. Geliştirme paketleri normalde sayılmaz; ama imaj derleme aşamasının node_modules'unu
+    olduğu gibi alıyorsa kuruma giderler ve sayılırlar (İvme 2.0.2: ws açığı yalnız imajdaydı, 17 Aralık 2026)."""
+    tam = any(re.search(r'COPY --from=\S+ \S*node_modules', t) and not re.search(r'--omit=dev|--prod\b|\bprune\b', t)
+              for t in dockerfilelar)
+    if lock.endswith('pnpm-lock.yaml'):
+        return ['npx', '--yes', 'pnpm', 'audit', '--json'] + ([] if tam else ['--prod'])
+    return ['npm', 'audit', '--json'] + ([] if tam else ['--omit=dev'])
+
+
 OLCUM = os.path.join(BURASI, '..', '..', 'sunucu', 'olcum')
 KAPSAM = json.load(open(os.path.join(OLCUM, 'kapsam.json'), encoding='utf-8'))
 PROJELER = {k for k in json.load(open(os.path.join(OLCUM, 'projeler.json'), encoding='utf-8')) if not k.startswith('_')}
@@ -676,10 +686,14 @@ def tara(d, audit=False):
     # --- Bağımlılık açıkları
     # npm audit okunamazsa (ağ, kayıt, bozuk çıktı, zaman aşımı) depo "temiz" sayılmaz: denetim tamamlanamadı olarak raporlanır.
     if audit:
-        for lock in [f for f in F if f.endswith('package-lock.json') and not f.startswith(ATLA)]:
+        for lock in [f for f in F if f.endswith(('package-lock.json', 'pnpm-lock.yaml')) and not f.startswith(ATLA)]:
             kl = os.path.join(d, os.path.dirname(lock))
             try:
-                r = subprocess.run(['npm', 'audit', '--omit=dev', '--json'], cwd=kl, capture_output=True, text=True, timeout=180)
+                # Kilit dosyasıyla aynı klasörün (ve kurulum/ altının) Dockerfile'ları
+                on = os.path.dirname(lock)
+                imajlar = [oku(os.path.join(d, f)) for f in F if os.path.basename(f) == 'Dockerfile'
+                           and os.path.dirname(f) in (on, os.path.join(on, 'kurulum'))]
+                r = subprocess.run(audit_komutu(lock, imajlar), cwd=kl, capture_output=True, text=True, timeout=180)
                 j = json.loads(r.stdout)
                 if 'error' in j or 'metadata' not in j:
                     raise ValueError((j.get('error') or {}).get('summary') or 'npm audit çıktısında özet yok')
