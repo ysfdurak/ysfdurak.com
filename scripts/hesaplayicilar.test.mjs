@@ -66,6 +66,12 @@ test('Hat dengeleme: %55 → %86, en az 4 istasyon, 164 → 257 koli/saat', () =
   assert.equal(Math.round(a.saatlik), 164); assert.equal(Math.round(b.saatlik), 257);
 });
 
+test('Dikim hattı vakası: %35 → %89, günde 69 → 228; rehberdeki sayılarla aynı', () => {
+  const a = H.hat({ yuk: [199, 113, 61, 38, 84, 41, 111, 263, 61, 97, 389, 93, 219], takt: 122.7 }), b = H.hat({ yuk: [99, 99, 113, 99, 118, 118, 108, 108, 108, 97, 103, 103, 103, 103, 93, 110, 110], takt: 122.7 });
+  yakin(a.verim, 0.35, 0.005); yakin(b.verim, 0.89, 0.01); assert.equal(a.enAz, 15); assert.equal(a.sira, 11); assert.equal(a.taktUstu, 4); assert.equal(b.taktUstu, 0);
+  assert.equal(Math.floor(a.saatlik * 7.5), 69); yakin(b.saatlik * 7.5, 228, 1.5);
+});
+
 test('Rehberde basılı REBA tabloları ve form bağlantıları koddaki gibi', () => {
   for (const f of ['src/pages/tr/rehber/reba-nasil-hesaplanir.md', 'src/pages/en/guides/reba-assessment.md']) {
     const m = readFileSync(f, 'utf8');

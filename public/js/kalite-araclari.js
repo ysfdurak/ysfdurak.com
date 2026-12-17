@@ -234,20 +234,21 @@
 
   // ---------- 3. Balık kılçığı + 5 Neden ----------
   var DALLAR = [['insan', 'İnsan'], ['makine', 'Makine'], ['yontem', 'Yöntem'], ['malzeme', 'Malzeme'], ['olcum', 'Ölçüm'], ['cevre', 'Çevre']];
+  // Zincir: Ohno (1988), Toyota Production System, s. 17. Dallardaki diğer olası nedenler örnek için eklendi.
   var BK_ORNEK = {
-    problem: 'Reach truck\'lar raf ayaklarına ayda 4 kez çarpıyor',
-    insan: 'Yeni operatörler\nEğitim 1 gün', makine: 'Geri vites uyarısı arızalı', yontem: 'Toplama listesi koridoru iki kez gezdiriyor',
-    malzeme: 'Taşan palet', olcum: 'Hafif çarpmalar kaydedilmiyor', cevre: 'C ve D girişleri dar\nKoridor girişi loş',
-    zincir: ['Koridora girerken dönüş yarıçapı yetmiyor, araç ayağa sürtüyor', 'C ve D girişlerinde ana koridor 40 cm dar', 'Girişlerin önüne geçici palet alanı çizildi', 'Geçici alanlar takip edilmiyor, kapanış adımı yok', 'Yerleşim değişikliği sözlü yapılıyor, kayıt ve gözden geçirme tarihi yok'],
-    dogrulandi: true, kanit: '12 çarpmanın 9\'u C ve D girişlerinde; deneyimli operatörler de çarpmış',
-    onlem: 'Geçici alanı kaldır (hemen); yerleşim değişikliğini kayda, tarihe ve İSG onayına bağla (kalıcı)'
+    problem: 'Makine durdu',
+    insan: 'Yağ kontrolü atlanmış', makine: 'Yatak yağsız\nPompa mili aşınmış', yontem: 'Bakım planında pompa yok',
+    malzeme: 'Yağa metal talaşı karışmış', olcum: 'Yağ basıncı izlenmiyor', cevre: 'Talaşlı ortam',
+    zincir: ['Aşırı yük oluştu, sigorta attı', 'Yatak yeterince yağlanmıyor', 'Yağ pompası yeterince basmıyor', 'Pompa mili aşınmış, boşluk yapıyor', 'Süzgeç takılı değil, metal talaşı giriyor'],
+    dogrulandi: true, kanit: 'Pompa söküldü: mil aşınmış, içinde metal talaşı var',
+    onlem: 'Pompaya süzgeç tak (hemen); aynı tip makinelerde süzgeci kontrol et (kalıcı)'
   };
   function besNedenAraci(kok) {
     var ANAHTAR = 'ka-5neden-v1';
     var veri = oku(ANAHTAR) || { zincir: [] };
     var govde = kabuk(kok, 'Balık kılçığı ve 5 Neden', 'Olası nedenleri altı dala yaz, en güçlü olandan "neden?" diye sorarak kök nedene in.');
     var g = {};
-    g.problem = el('input', { type: 'text', maxlength: '140', placeholder: 'ör. Reach truck\'lar raf ayaklarına ayda 4 kez çarpıyor' });
+    g.problem = el('input', { type: 'text', maxlength: '140', placeholder: 'ör. 3 numaralı makine bu ay 4 kez durdu' });
     govde.appendChild(alan('Problem (ölçülebilir, kişiden bağımsız)', g.problem));
     var dallar = el('div', { class: 'ka-izgara ka-dallar' });
     DALLAR.forEach(function (d) {
@@ -261,7 +262,7 @@
     var zincirKap = el('ol', { class: 'ka-zincir' });
     govde.appendChild(zincirKap);
     g.dogrulandi = el('input', { type: 'checkbox' });
-    g.kanit = el('input', { type: 'text', maxlength: '200', placeholder: 'ör. 12 çarpmanın 9\'u C ve D girişlerinde' });
+    g.kanit = el('input', { type: 'text', maxlength: '200', placeholder: 'ör. 4 duruşun 3’ünde pompa yağ basmıyordu' });
     g.onlem = el('input', { type: 'text', maxlength: '200', placeholder: 'Kök nedeni ortadan kaldıran önlem' });
     govde.appendChild(el('label', { class: 'ka-onay' }, [g.dogrulandi, ' Seçilen neden veriyle doğrulandı']));
     govde.appendChild(el('div', { class: 'ka-izgara' }, [alan('Kanıt (hangi veri?)', g.kanit), alan('Önlem', g.onlem)]));

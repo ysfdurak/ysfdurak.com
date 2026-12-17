@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "İş örneklemesi nedir? Gözlem sayısı ve güven aralığı (örnekli)"
 description: "İş örneklemesi (work sampling) adım adım: rastgele anlarda gözlem, kategori payları, güven aralığı ve gereken gözlem sayısı. Forklift operatörü örneğiyle hesap."
-updated: "2026-12-16"
+updated: "2026-12-17"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
   name: "Video İş Etüdü"
@@ -42,6 +42,21 @@ Kategoriler net, birbirini dışlayan ve her anı kapsayan bir liste olmalı. Ö
 ## 2. Gözlem anlarını rastgele seçin
 
 Gözlem anları önceden bilinmemelidir. Her saat başı gözlem yaparsanız çalışan bunu fark eder ve davranışı değişebilir. Ayrıca düzenli aralıklar işin kendi döngüsüyle çakışırsa (ör. her saat başı gelen kamyon) sonuç sistematik olarak yanlı çıkar.
+
+Excel'de 08.00–17.00 arası rastgele bir an üretmek için hücreye `=ZAMAN(8;0;0)+S_SAYI_ÜRET()*ZAMAN(9;0;0)` yazın, hücreyi saat biçimine alın ve günlük tur sayısı kadar kopyalayın. Sonra değerleri yapıştırıp sıralayın, molalara denk gelenleri atıp yerine yenisini üretin.
+
+Gözlem formu sade olmalı. Her satır bir an, her an tek kategori:
+
+| Saat | Ne görüldü? | Not |
+| --- | --- | --- |
+| 08.17 | Yükleme | |
+| 08.52 | Bekleme | Rampa 3 dolu |
+| 09.04 | Boş sürüş | |
+| 09.41 | Bekleme | Sipariş onayı |
+
+**Not sütununu boş bırakmayın.** Pay size "ne kadar" olduğunu, not "neden" olduğunu söyler. Gördüğünüz ilk anı yazın; "birazdan başlayacaktı" diye düzeltmeyin.
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> 75 gözlemlik yazdırılabilir çizelge ve payları, güven aralığını, kalan gözlem sayısını hesaplayan Excel. Aşağıdaki vakanın 70 gözlemi örnek olarak dolu. <a class="btn kucuk" href="/dosya/is-orneklemesi-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/is-orneklemesi-formu.pdf" download>PDF</a></p>
 
 ## 3. Payları ve güven aralığını hesaplayın
 
@@ -83,6 +98,23 @@ En kalabalık kategori olan yükleme ve boşaltma için (p = 0,43, e = 0,05):
 
 İlk payı bilmiyorsanız p = 0,5 alın. Bu en kötü durumdur ve gereken en fazla gözlem sayısını verir (±5 puan için 385).
 
+<figure class="rehber-gorsel" style="max-width:560px;margin-inline:auto">
+  <img src="/img/rehber/is-orneklemesi/gozlem-ve-hata.svg" width="560" height="242" alt="Hata payına göre gereken gözlem sayısı: ±10 puan 97, ±5 puan 385, ±3 puan 1.068, ±2 puan 2.401" loading="lazy" decoding="async" />
+  <figcaption>p = 0,5 ve %95 güven için gereken gözlem. Çoğu saha kararı için ±5 puan yeterlidir.</figcaption>
+</figure>
+
+### Bu kadar gözlem kaç günde biter?
+
+Aynı turda birden çok kişiye ya da makineye bakarsanız her bakış bir gözlemdir. 385 gözlem için:
+
+| Plan | Günlük gözlem | Süre |
+| --- | --- | --- |
+| 1 operatör, günde 20 tur | 20 | 20 gün |
+| 4 operatör, günde 20 tur | 80 | 5 gün |
+| 8 operatör, günde 10 tur | 80 | 5 gün |
+
+Kısa sürede çok tur yerine birkaç güne yayılmış tur daha güvenilirdir, çünkü günler birbirine benzemez. Aynı anda bakılan kişiler aynı nedenle bekliyorsa (ör. kamyon gelmedi) gözlemler bağımsız sayılmaz; gerçek hata hesaplanandan büyük olur.
+
 ## 5. Sonucu kullanın
 
 Örnekte **zamanın %46'sı** boş sürüş (%27) ve beklemeyle (%19) geçiyor. Mola, şarj gibi “Diğer” işler (%11) de eklenince katma değerli iş dışındaki pay %57 oluyor. Sıradaki sorular:
@@ -93,12 +125,59 @@ En kalabalık kategori olan yükleme ve boşaltma için (p = 0,43, e = 0,05):
 
 İyileştirmeden sonra aynı kategorilerle yeniden örnekleme yaparak farkı ölçün.
 
+## Gerçek vaka örneği: makine neden duruyor?
+
+Bir tekstil atölyesinde omuz dikişi istasyonunda iş yığılıyor. Buradaki makine bir gün boyunca 70 kez gözlendi:
+
+| Durum | Gözlem | Pay |
+| --- | --- | --- |
+| Çalışıyor | 48 | %68,6 |
+| Ayar yapılıyor | 8 | %11,4 |
+| Operatör yok | 7 | %10,0 |
+| Malzeme yok | 4 | %5,7 |
+| Tamir | 3 | %4,3 |
+
+<figure class="rehber-gorsel" style="max-width:560px;margin-inline:auto">
+  <img src="/img/rehber/is-orneklemesi/vaka-70-gozlem.svg" width="560" height="506" alt="70 gözlem zaman sırasıyla: 48 çalışıyor, 8 ayar, 7 operatör yok, 4 malzeme yok, 3 tamir" loading="lazy" decoding="async" />
+  <figcaption>Her kare bir gözlem, soldan sağa zaman sırasıyla. Tablo payları verir, sıralama ise duruşların ne zaman toplandığını gösterir: ayar hep art arda geliyor.</figcaption>
+</figure>
+
+<figure class="rehber-gorsel">
+  <a href="/img/rehber/formlar/is-orneklemesi-formu.webp" title="Büyük boyutta aç"><img src="/img/rehber/formlar/is-orneklemesi-formu.webp" width="1060" height="700" alt="Doldurulmuş iş örneklemesi formu: 70 gözlemin saati ve durumu, altta kategori payları" loading="lazy" decoding="async" /></a>
+  <figcaption>70 gözlemin formdaki hâli. Not sütunu bu etütte boş kalmış: payları biliyoruz ama nedenlerini bilmiyoruz.</figcaption>
+</figure>
+
+Makine zamanın **%31,4’ünde** duruyor. Duruşların üçte ikisinden fazlası ayar ve operatör yokluğundan; tamir en küçük pay. Yalnız "makine sık bozuluyor" denseydi yanlış yere bakılacaktı.
+
+**Sonuç ne kadar kesin?** 70 gözlemle duruş payının %95 güven aralığı **%20,6 – %42,3**. Duruş olduğu kesin, ama "üçte biri duruyor" demek için erken. ±5 puan için gereken gözlem:
+
+> 1,96² × 0,314 × 0,686 ÷ 0,05² ≈ **332 gözlem**
+
+<figure class="rehber-gorsel" style="max-width:560px;margin-inline:auto">
+  <img src="/img/rehber/is-orneklemesi/vaka-guven-araligi.svg" width="560" height="236" alt="Duruş payının yüzde 95 güven aralığı: 70 gözlemle yüzde 20,6 ile 42,3, 332 gözlemle yüzde 26,4 ile 36,4" loading="lazy" decoding="async" />
+  <figcaption>Beyaz nokta ölçülen pay (%31,4), çubuk gerçek payın bulunabileceği aralık. Alttaki çubuk, pay aynı kalırsa 332 gözlemin vereceği aralıktır.</figcaption>
+</figure>
+
+**Sık düşülen tuzak:** Hata payını eldeki 70 gözlemden hesaplayıp (±10,9 puan) aynı formüle geri koymak. Sonuç her zaman 70 çıkar ve "gözlem sayısı yeterli" görünür. Hedef hata, gözlemden **önce** seçilir.
+
+**Çalışıyor olmak yetmez.** Bu adım parça başına 38 saniye, hattın en yavaş adımı ise 389 saniye sürüyor. Her istasyonda bir kişi varsa makinenin hatta yetişmek için zamanın yaklaşık %10’unda çalışması yeterli. %69 çalışıyorsa ya başka bir işe de bakıyor ya da sonraki adımların tüketemeyeceği kadar üretip [ara stok](/tr/rehber/7-israf-nedir/) yığıyor. İş örneklemesi bunu ayırt etmez; "çalışıyor" yanına **ne için çalıştığını** da yazmak gerekir.
+
 ## Sık yapılan hatalar
 
 - **Düzenli aralıklarla gözlem yapmak.** İşin döngüsüyle çakışabilir ve sonuç yanlı çıkar.
 - **Kategorileri belirsiz bırakmak.** "Çalışıyor" ile "bekliyor" arasındaki çizgi gözlemciye göre değişirse oranlar da değişir.
 - **Tek bir günden genellemek.** Haftanın farklı günlerini ve vardiyalarını kapsayın.
 - **Az gözlemle küçük farkları yorumlamak.** %19 ile %22 arasındaki fark, güven aralığı ±4 puansa anlamlı değildir.
+
+## Sık sorulanlar
+
+**Kaç gözlem yeter?** Hedef hataya bağlı. Payı hiç bilmiyorsanız ±5 puan için 385 gözlemle başlayın.
+
+**Çalışanlara haber verilmeli mi?** Evet. Amacın kişileri değil işin akışını görmek olduğunu baştan söyleyin, formda isim tutmayın. Gizli gözlem güveni bozar ve kişisel veri açısından da risklidir.
+
+**İş örneklemesinden standart süre çıkar mı?** Çıkabilir ama dolaylıdır: çalışma süresi, çalışma payı, tempo ve üretilen adet birlikte gerekir. Kısa ve tekrarlı işlerde [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) daha doğru sonuç verir.
+
+**Boşta görünen her an israf mı?** Hayır. Makine operatörü beklerken makineyi izliyor olabilir. Kategorileri bu ayrımı gösterecek biçimde kurun.
 
 ## Videodan iş örneklemesi
 
