@@ -21,3 +21,28 @@
 - Kalkan'da düzeltmelerin 6'sı yeniden denetimde "kısmen" çıktı: düzeltmeyi yapmayan birinin denemesi bu yüzden atlanmaz.
 - Kalkan N4 (fotoğraf temizliği) aynı dosyayı kullanan Zimmet'e de taşındı.
 - Sayılar bulgu adedidir; listeler arasında ortak bulgular vardır, toplanmaz.
+
+## Üçüncü grup: Diyalog Atölyesi, Termin Olasılığı, Aday Atölyesi, Sorgu Haritası
+
+| Proje | İncelemeci bulgusu (ciddi) | Habersiz göz | Yeniden denetimde çıkan (ciddi) | Düzeltme |
+|---|---|---|---|---|
+| diyalog-atolyesi | P 29 (0) | 11 | 7 (0) | diyalog-atolyesi #57 |
+| termin-olasiligi | P 27 (7), F 25 (6) | 12 | 9 (2) | termin-olasiligi #31 |
+| aday_atolyesi | P 30 (8) | 12 | 12 (1) | aday_atolyesi #68 |
+| sorgu-haritasi | P 30 (7) | 12 | 12 (4) | sorgu-haritasi #36 |
+
+- Termin'de ikinci incelemeci, P'nin ciddi saymadığı ya da görmediği iki ciddi hatayı ekledi (F4 iş silme, F5 yinelenen kod).
+- Dört projenin dördünde de taze yeniden deneme, düzeltmenin getirdiği en az bir gerileme buldu.
+- Hesap doğrulaması: Termin bağımsız Monte Carlo ile en çok 0,34 iş günü fark; Sorgu Haritası önerileri SQLite'ta 15.300 karşılaştırmada fark 0.
+
+## Hoyrat testi, ilk koşu
+
+| Proje | Gerçek hata | Düzeltme |
+|---|---|---|
+| kalkan | 3 | kalkan #26 |
+| sirdas | 3 (Windows-1254 CSV, çöken sekme, program dosyası) | sirdas #34 |
+| durus-ergonomi | 2 | durus-ergonomi #67 |
+| video-zaman-etudu | 2 | video-zaman-etudu #50 |
+| shiftflow | 2 | ShiftFlow #41 |
+| butce-sapmasi-rapor-otomasyonu | 1 | butce-sapmasi-rapor-otomasyonu #51 |
+

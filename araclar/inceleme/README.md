@@ -36,6 +36,13 @@ Her projede:
 3. **Ayrı doğrulayıcı yok:** düzelten ajan her bulguyu önce kırmızı testle üretir; kırmızı olmuyorsa bulgu düşer.
 4. Ciddi düzeltmeleri **taze bir ajan yeniden dener**. Bu adım kalkmaz: Emanet'te "bitti" denen sürümde 7 yeni sorun buldu.
 5. Ciddi hatalar `tests/ekran/ekran.json`'a denetim ya da kural olarak eklenir.
+6. **Hoyrat kullanıcı testi** (`sablonlar/ekran-testleri/hoyrat.py`, 17 Aralık 2026 kullanıcı kararı: bütün projelere): her ekranda absürt
+   yazı, dosya yığma, art arda basma, sekmeler, rastgele hareket. İlk koşuda çıkan hatalar tarama PR'ında düzeltilir; sonra projede
+   haftalık `hoyrat.yml` olarak koşar. İncelemeciye bunları denememesi söylenir.
+
+Neyin işe yaradığı (Arıza Defteri, Zimmet, Kalkan; 17 Aralık 2026): ikinci incelemeci Kalkan'da P'nin kaçırdığı 2 ciddi hatayı buldu; iş
+kartları düzeltilen yeni hata eklemedi, ürün sorusu çıkardı (bu yüzden yalnız yöntem öneren projelerde); taze yeniden deneme 27 sorun buldu.
+Kullanıcının kör testi (Zimmet) hâlâ açık: tarama, kullanıcının gözünün yerini tuttuğunu henüz kanıtlamadı.
 
 Yarım kalan ya da önceden taranan projeler (kullanıcı kararı) en sona kalır.
 
@@ -74,8 +81,7 @@ Ajanlara kullanıcının önceki itirazları söylenmez. Bulgular aday listesi o
 
 | Durum | Projeler |
 |---|---|
-| Tarandı | kiyas, sentetik-veri-atolyesi; pusula-is-takip, destek-merkezi, ShiftFlow (`sonuclar/2026-12-15/`); butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (`sonuclar/2026-12-16/`); emanet, warehouse-decision-lab, nabiz, ariza-defteri, zimmet, kalkan (`sonuclar/2026-12-17/`) |
-| 2 | diyalog-atolyesi, termin-olasiligi, aday_atolyesi, sorgu-haritasi |
+| Tarandı | kiyas, sentetik-veri-atolyesi; pusula-is-takip, destek-merkezi, ShiftFlow (`sonuclar/2026-12-15/`); butce-sapmasi-rapor-otomasyonu, measure-sieve, sirdas, ysfdurak.com (`sonuclar/2026-12-16/`); emanet, warehouse-decision-lab, nabiz, ariza-defteri, zimmet, kalkan, diyalog-atolyesi, termin-olasiligi, aday_atolyesi, sorgu-haritasi (`sonuclar/2026-12-17/`) |
 | 3 | tesvik-laboratuvari, kesit-sql, kesit-python, kesit-powerbi, ysfdurak.github.io |
 | 4 | kesit-istatistik, kesit-excel, ingilizce-ogrenme-atolyesi, kivilcim-zihin-oyunlari, unite-atolyesi |
 | En son | ivme-oneri-kaizen, durus-ergonomi, video-zaman-etudu |
