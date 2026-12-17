@@ -51,6 +51,7 @@ Do not ask only "can I do what I came to do?". A screen that lets the job throug
 
 Write each finding as "should have been blocked / should have changed X", not "I could do it". Then check the screen against the field brief, item by item:
 - **Flow order:** does the screen ask for things in the order work really happens?
+- **Method fit:** for every method, formula, scale and risk band the app uses, is it the right one for this case, used inside the range its source states, and chosen by the user or by a visible rule (never silently "the worst of several")? See patterns group H. Cite the source; if you cannot, it is a field hypothesis.
 - **Every number on screen:** where does it come from? Is the magnitude plausible? Is the unit/period stated? Invented or unexplained numbers shown as facts are findings.
 - **Clocks:** are waiting times, overdue rules and targets realistic for this domain?
 - **Roles:** does the right person see and do the right thing? Any step that in reality needs a different approver?
@@ -102,7 +103,7 @@ Run P and F in parallel as separate agents; neither may see the other's work. If
 
 **L4 — Data truth.** Recompute every number you can from the others on screen; write the arithmetic. Check that the same value has the same label and the same risk class everywhere.
 
-**L5 — Pattern sweep.** Go through every pattern in `references/patterns.md` (A–G). For each one write candidates, or one line in your notes "checked: nothing found". Groups A (values that do not travel) and B (numbers that do not add up) find the most serious bugs; spend time there.
+**L5 — Pattern sweep.** Go through every pattern in `references/patterns.md` (A–H). For each one write candidates, or one line in your notes "checked: nothing found". Groups A (values that do not travel) and B (numbers that do not add up) find the most serious bugs; spend time there.
 
 Spend your time on breadth: aim for 40–60 candidates, all screens and all roles the app offers. Do not polish wording; the verifier decides what survives.
 

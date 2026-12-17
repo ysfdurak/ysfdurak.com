@@ -6,6 +6,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Akış doğruydu, istisnalar sahipsizdi: ayrılan kişi, mükerrer, acil risk
+**Nerede:** İvme 2.0.3 · süreç kuralları (17 Aralık 2026)
+**Ne oldu:** İşten ayrılanın elindeki açık öneriler onda kalıyor, ayrılan önerene istenen revizyonu kimse tamamlayamıyordu. Birebir aynı öneri uyarısız kabul ediliyordu. Acil güvenlik riski normal sırada bekliyordu. Kazancı tek kişi onaylıyordu.
+**Kök neden:** Kurallar günlük akışa göre yazılmıştı. "Asla olmaması gereken ne?" sorusu da günlük akışı çağrıştırdı; istisnalar ikinci turda, hazır durumlara tepki verilince çıktı.
+**Nasıl yakalandı:** Kullanıcıya sekiz hazır saha durumu soruldu, cevaplar koda karşı çalıştırıldı.
+**Düzeltme:** İvme 2.1.0 (ivme-oneri-kaizen #75, #76).
+**Kural:** Süreç uygulamasında şu durumlar tek tek denenir: kişi ayrıldı, kişi izinde, aynı iş iki kez geldi, başkası adına işlem, acil durum, birim kapandı, işi yapan kendi işini onaylıyor. Alan uzmanından hatırlaması değil, hazır duruma tepki vermesi istenir.
+**Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts`, her PR'da.
+**Anahtar:** İvme, istisna, işten ayrılma, izin, mükerrer, acil risk, İSG, iki onay, saha kuralı
+
 ### Öneriyi yazan kişi kendi önerisini kabul edebildi
 **Nerede:** İvme 2.0.3 · yönlendirme ve kabul (17 Aralık 2026)
 **Ne oldu:** Öneri, yazan kişiye yönlendirilebiliyor ve o da kabul edebiliyordu. Değerlendirme yetkisi olmayan çalışana da yönlendirilebiliyor, iki kişi arasında sınırsız gidip gelebiliyordu.
@@ -1636,8 +1646,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `video-zaman-etudu/Web/tests/v26.test.mjs` (800 rastgele pay), `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Web/tests/e2e_chrome.py`, Windows öz-denemesi. Öteki depolarda otomatik denetim yok: yüzde gösteren kodun biçimi projeden projeye değişiyor, kalıp `tara.py` kuralına indirgenemiyor.
 **Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
 
-# Video Zaman Etüdü · hata defteri kayıtları (yöntem uygunluğu, 17 Aralık 2026)
-
 ### Makine süresi gereken operatör ve istasyon sayısına operatör işi gibi eklendi
 **Nerede:** Video İş Etüdü · `Web/js/advanced.js` (`lineBalance`, `autoBalance`), `Web/js/app.js` takt kartı, `Web/js/report.js`; Windows `Core/Advanced.cs`, `Desktop/MainWindow.Analysis.cs`, `Desktop/StudyExport.cs`
 **Ne oldu:** Yükle 10 sn (el), Pres 40 sn (makine), Boşalt 10 sn (el), %15 tolerans, takt 30 sn ile hat dengeleme 69 sn toplam, en az 3 istasyon ve "istasyon 1 taktı aşıyor"; Özet "Takt aşılıyor, gereken operatör 2,3" gösterdi. Aynı etüdün standart iş tablosunda operatör süresi 23 sn idi: tek operatör yeterdi.
@@ -1698,8 +1706,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `video-zaman-etudu/Web/tests/v27.test.mjs` (H4-1 ve H5-1: iki dilde "erkek sütunu", "zihinsel yük", "usandırıcılık"), `video-zaman-etudu/Web/tests/metinler.test.mjs` (Windows metinleri aynı sözlükten).
 **Anahtar:** ILO, tolerans önerisi, erkek sütunu, zihinsel yük, usandırıcılık, kaynak notu, Video İş Etüdü
 
-# İvme · hata defteri kayıtları (yöntem uygunluğu, 17 Aralık 2026)
-
 ### Ödül kuralı puana göre sıralanınca yüksek puan küçük ödül aldı
 **Nerede:** İvme · `lib/rewards.ts` → `validateRewardSettings`, `pickRule`; `app/reward-settings.tsx`
 **Ne oldu:** Kurallar (60 puan + 500.000 ₺ net → 1 maaş), (85 puan → 5.000 ₺) yazılınca 1.000.000 ₺ net kazançlı 90 puanlık öneri 5.000 ₺, 80 puanlık öneri 1 maaş aldı. Ekranda yalnız "kurallar puana göre sıralanır" yazıyordu.
@@ -1749,10 +1755,6 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Süre ve gecikme gösteren her etiket birimini (takvim / iş günü) yazar; kaynaksız varsayılan ekranda "başlangıç önerisi" diye anılır.
 **Koruma:** `ivme-oneri-kaizen/tests/yontem-uygunlugu.test.ts` bölüm 5, `ivme-oneri-kaizen/tests/i18n.test.ts` (TR/EN metin), her PR'da.
 **Anahtar:** gecikme, takvim günü, iş günü, hedef süre, İvme
-
-# Kalkan: hata defteri kayıtları (yöntem uygunluğu düzeltmesi, 17 Aralık 2026)
-
-Bu kayıtlar ysfdurak.com/docs/ogrenme/kitapcik/hata-defteri.md "Ürün ve iş mantığı" bölümüne taşınmak üzere yazıldı.
 
 ### Ramak kala, mevzuatın istediği gözden geçirmeyi doğurmadı
 **Nerede:** Kalkan 0.3.2 · risk önerileri (`src/cekirdek/kurallar.js` › `oneriler`) (17 Aralık 2026)
@@ -1814,8 +1816,6 @@ Bu kayıtlar ysfdurak.com/docs/ogrenme/kitapcik/hata-defteri.md "Ürün ve iş m
 **Koruma:** `zimmet/tests/api.test.js` (sabit saat), her PR'da `npm test`. Saatten bağımsızlık otomatik denetlenmiyor: gerçek saati kullanan testi bulan bir kural yok; `kayit-dogrulugu.test.js` gibi günün birkaç saatinde koşturma bu teste eklenmedi (MCP sunucusu açılışı pahalı değil, ileride eklenebilir).
 **Anahtar:** saat, sahte kırmızı, test, örnek veri, kayıp şüphesi, MCP, Zimmet
 
-# Video Zaman Etüdü · hata defteri kayıtları (ILO pay önerisi, 17 Aralık 2026)
-
 ### ILO pay önerisi tablonun tek sütununu kullandı; kişisel ihtiyaç ve duruş payı herkese birinci sütundan verildi
 **Nerede:** Video İş Etüdü · `Web/js/core.js` › `suggestAllowance`, `ALLOWANCE_FACTORS`; Windows `Core/StudyRules.cs` › `SuggestAllowance`; Analiz › "Oranı bilmiyorum" kutusu (iki sürüm)
 **Ne oldu:** Kaynak tablonun (ILO; Kanawaty 1992, Freivalds ve Niebel 2009) iki sütunu var; uygulama yalnız birincisini kullanıyordu. Ayakta çalışan ve ikinci sütunun geçerli olduğu bir iş için tablo 7 + 4 + 4 = %15 verirken öneri %11 çıkıyordu (normal 12,1 sn → 13,431 yerine 13,915 sn). v1.13.4'te yalnız ekrana "erkek sütunu" notu yazılmıştı.
@@ -1835,10 +1835,6 @@ Bu kayıtlar ysfdurak.com/docs/ogrenme/kitapcik/hata-defteri.md "Ürün ve iş m
 **Kural:** "Kaynağın önerdiği X" diyen ekran, kaynağın satırlarını taşır ya da taşımadıklarını adıyla söyler. Bir etmeni soruya çevirmek, not olarak bırakmak ya da tamamen dışarıda tutmak kapsam kararıdır; yöntemsel olarak doğru olsa da kullanıcıya önce seçenek olarak sunulur. Kaldırılan bir alan için eski kayıtlar sessizce ve hatasız açılır, sonuçları değişmez.
 **Koruma:** `video-zaman-etudu/Web/tests/v28.test.mjs` ("v1.14.1" testleri: iki soru yok ve cevap yok sayılır, %14 / %18, not kutunun en altında iki dilde, v1.14.0 paketi aynı tolerans ve sonuçla açılır), `video-zaman-etudu/Web/tests/e2e_chrome.py` ("v1.14.1 zihinsel yük ve usandırıcılık sorusu yok"), `video-zaman-etudu/Shared/ek-alanlar.json` › `PayOnerisi.Legacy` ile `video-zaman-etudu/Checks/V2Checks.cs`, `video-zaman-etudu/Desktop/SelfTest.cs`.
 **Anahtar:** ILO, zihinsel yük, usandırıcılık, tekdüzelik, kapsam kararı, kaldırılan alan, AllowanceAnswers, Video İş Etüdü
-
-# İvme · hata defteri kayıtları (yöntem uygunluğu kararları, 17 Aralık 2026)
-
-Bu kayıtlar ysfdurak.com/docs/ogrenme/kitapcik/hata-defteri.md "Ürün ve iş mantığı" bölümüne taşınmak üzere yazıldı. Dal: `ozellik/yontem-kararlari` (2.2.0).
 
 ### Puanın tabanı 0 değildi; ölçek değişince eşikler anlamını yitiriyordu
 **Nerede:** İvme · `lib/definitions.ts` → `scoreTotal`, `scoringOf`; `lib/rewards.ts`; `lib/recognition.ts` (rozet)
@@ -1900,8 +1896,6 @@ Bu kayıtlar ysfdurak.com/docs/ogrenme/kitapcik/hata-defteri.md "Ürün ve iş m
 **Koruma:** Otomatik değil: Playwright betiği (`scrollWidth − clientWidth ≤ 1`) bu turda elle çalıştırıldı; ortak `araclar/gorsel/gorsel.py`'ye telefon genişliğinde taşma ölçümü eklenmesi önerilir.
 **Anahtar:** mobil, 390 px, yatay taşma, grid, minmax, İvme
 
-# Kalkan: hata defteri kayıtları (yöntem uygunluğu kararları, 17 Aralık 2026) — TASLAK
-
 ### Fine-Kinney etiketleri tek kaynaktan değildi; tablo değişince kayıtlı puanların anlamı sessizce kayabilirdi
 **Nerede:** Kalkan 0.3.3 · `src/cekirdek/katalog.js` (OLASILIK/FREKANS/SIDDET), `server/servis.js` (katalog) (17 Aralık 2026)
 **Ne oldu:** Şiddet etiketleri K&W 1976 ile Ankara ders notunun karışımıydı (Ş 7 "iş günü kaybı", Ş 15 "uzuv kaybı"). Etiket düzeltilince sayılar aynı kalıyor ama R-06 = 126 gibi kayıtlı bir puanın anlamı değişiyordu; bunu kimseye söyleyen yol yoktu.
@@ -1961,6 +1955,16 @@ Bu kayıtlar ysfdurak.com/docs/ogrenme/kitapcik/hata-defteri.md "Ürün ve iş m
 **Kural:** Var olan formun içine alan eklerken, formun eylem düğmelerinin sınıfını yeni alt öğelerde kullanma.
 **Koruma:** `kalkan/tests/ekran/ekran.json` "KKD uyarısı kayıttan önce gelir" (CI'da her PR).
 **Anahtar:** ekran testi, seçici, düğme sırası, Kalkan
+
+### Çok gözlü tarama yöntem uygunluğunu göremedi
+**Nerede:** araclar/inceleme çok gözlü tarama · Duruş (16–17 Aralık 2026)
+**Ne oldu:** Duruş iki incelemeci ve doğrulayıcıyla tarandı, 102 doğrulanmış hata bulundu. Uygulamanın REBA, RULA ve OWAS'ı her karede birlikte hesaplayıp en kötüsünü esas alması bu listede yoktu. Hatayı bir İSG uzmanının ilk yorumu ("RULA oturarak yapılan işler için") buldu. Örnek koli kaldırmada Fine-Kinney doğru yöntemle 126 yerine 540 çıkıyordu.
+**Kök neden:** İncelemeciler uygulamanın kendi içinde tutarlı olup olmadığına baktı: aynı sayı her yerde aynı mı, dil doğru mu, akış bozuluyor mu. "Bu yöntem bu işe uygun mu?" sorusu tarama becerisinde yoktu. Uygulama tutarlı biçimde yanlış olduğu için hiçbir tutarlılık kontrolü bunu yakalayamazdı.
+**Nasıl yakalandı:** Kullanıcının paylaştığı İSG uzmanı geri bildirimi.
+**Düzeltme:** Duruş'ta iş türü soruluyor ve yalnız uygun yöntem hesaplanıyor (Duruş 2.0). Taramaya yöntem uygunluğu örüntü grubu (H1–H5) ve alan uzmanı bakışına "yöntem uygun mu, kaynağın belirttiği aralıkta mı, kim seçiyor" sorusu eklendi. Serbest incelemecinin istemine de aynı soru girdi.
+**Kural:** Birden çok yöntem, formül ya da ölçek kullanan her uygulamada, her yöntemin kaynağında yazan geçerlilik aralığı yazılır ve aralık dışı bir girdiyle denenir. Seçim sessizce "en kötüsü" olamaz. Kaynağa ulaşılamıyorsa bulgu değil, uzmana sorulacak soru yazılır. Tutarlılık taraması alan uzmanı görüşünün yerini tutmaz; çekirdek projelerde dışarıdan uzman yorumu ayrıca istenir.
+**Koruma:** `araclar/inceleme/multi-lens-review/references/patterns.md` (H grubu) ve `araclar/inceleme/multi-lens-review/SKILL.md` (Method fit). Uzman yorumu otomatikleşemez; geri bildirim düğmesi her projede var.
+**Anahtar:** yöntem uygunluğu, geçerlilik aralığı, REBA, RULA, uzman görüşü, çok gözlü tarama
 
 ## Güvenlik ve gizlilik
 
