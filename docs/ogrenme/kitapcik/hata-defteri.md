@@ -3829,3 +3829,13 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Kural:** Arayüz değişikliğinde PR'dan önce `.github/workflows/*.yml` içindeki bütün test adımları yerelde koşulur (`grep -n "run:" .github/workflows/test.yml`), yalnız `npm test` değil.
 **Koruma:** CI zaten yakalıyor; bu kayıt yalnız boşa giden bir CI turunu önler. `proje-yasam-dongusu` başlangıç okumasında bu bölüm okunur.
 **Anahtar:** duman testi, CI, yerel test, arayüz, seçici, Arıza Defteri
+
+### Telefon taşması ve açılış kayması yerelde değil CI'da çıktı
+**Nerede:** Arıza Defteri süzgeçli pano (ariza-defteri #38, 17 Aralık 2026)
+**Ne oldu:** Yerelde 0 bulgu veren ekran testi CI'da üç turda üç ayrı taşma (360 px İngilizce: ızgara, yan sütun, "kim çözüyor" başlığı) ve 1280 px'te 0,10'u aşan açılış kayması buldu.
+**Kök neden:** Izgara ve esnek kutularda `min-width: 0` / `minmax(0, 1fr)` eksikti; yerel yazı tipi dar olduğu için taşma görünmedi, CI'nın yazı tipinde göründü. Kayma: kart notlarına yalnız yüklenirken 3 satır yer ayrılmıştı, yeni notlar tek satır olunca içerik yukarı kaydı; süzgeç özeti boş başlayıp sonra doluyordu.
+**Nasıl yakalandı:** CI ekran testleri ve `kayma_testi.py`.
+**Düzeltme:** Bütün ızgara sütunları `minmax(0, 1fr)`, kart başlıkları sarar; kart notu ve süzgeç özeti için kalıcı yer ayrıldı.
+**Kural:** Arayüz kuralındaki "taşan ızgara/esnek öğeye min-width: 0" yeni bileşende baştan uygulanır, ekran testi yerelde geçse de. Taşma yerelde aranırken yazı tipi büyütülerek de bakılır (`bypass_csp` ile 18–19 px). Yerelde `kayma_testi.py` de koşulur.
+**Koruma:** CI ekran testleri ve kayma testi zaten var; bu kayıt yerel denetim listesine yazı tipi büyütmeyi ekler.
+**Anahtar:** taşma, min-width, minmax, yazı tipi, CLS, düzen kayması, CI, Arıza Defteri
