@@ -76,4 +76,4 @@ Bu dört gösterge, sistemin canlı olup olmadığını öneri sayısından çok
 
 ## Hazır bir sistemle denemek
 
-[İvme](https://ivme.ysfdurak.com/), bu yazıdaki akışın tamamını uygulayan bir öneri ve kaizen sistemidir: aşama sorumluları ve hedef süreler, gecikme panosu, destek birimleri, net kazanç, ağırlıklı puanlama, ödül önerisi ve katılım raporları. Canlı demoda bir rol seçerek şifresiz girip örnek verilerle akışı baştan sona deneyebilirsiniz. Öneri içeriği hiçbir dış yapay zekâ hizmetine gönderilmez.
+[İvme](https://ivme.ysfdurak.com/), bu yazıdaki akışın tamamını uygulayan bir öneri ve kaizen sistemidir: aşama sorumluları ve hedef süreler, gecikme panosu, destek birimleri, net kazanç, toplamı 100 olan puan tablosu ve A–E sınıfı, ödül önerisi ve katılım raporları. Canlı demoda bir rol seçerek şifresiz girip örnek verilerle akışı baştan sona deneyebilirsiniz. Öneri içeriği hiçbir dış yapay zekâ hizmetine gönderilmez.
