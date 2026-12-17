@@ -6,6 +6,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Ürün ve iş mantığı
 
+### Bir operatör aynı anda iki araç alabiliyordu
+**Nerede:** Zimmet 0.3.1 · teslim, 3. kapı (17 Aralık 2026)
+**Ne oldu:** Üzerinde forklift olan kişi reach truck ve akülü transpalet de alabiliyordu.
+**Kök neden:** Kural yalnız aynı türe bakıyordu; "sürülen araç" diye bir grup yoktu. Tarama bunu buldu ama "ürün sorusu" diye bekletildi.
+**Nasıl yakalandı:** Kullanıcının kör testi.
+**Düzeltme:** Forklift, reach truck ve akülü transpalet tek gruptur; biri üzerindeyken öteki verilmez. Örnek veri de kurala uyar.
+**Kural:** Sahada olamayacak bir duruma izin veren bulgu ürün sorusu diye bekletilmez, düzeltilir. Her ekipman çifti için "bu ikisi birlikte kullanılır mı" sorulur.
+**Koruma:** `zimmet/tests/kurallar.test.js`, `zimmet/tests/api.test.js`, `zimmet/tests/veri-kurallari.test.js` ve `zimmet/tests/ekran/ekran.json`, her PR'da.
+**Anahtar:** forklift, reach truck, tek araç, saha kuralı, kör test, Zimmet
+
+### Demoda kimlik listeden seçiliyordu: başkası adına işlem
+**Nerede:** Zimmet 0.3.1 · kiosk ve Üzerimdekiler (17 Aralık 2026)
+**Ne oldu:** Kişi kendini 18 kişilik listede arıyor, istediği adı seçip onun adına ekipman alabiliyor ve listesine bakabiliyordu. Kurum kurulumu sicil + PIN istiyordu ama demo bunu göstermiyordu.
+**Kök neden:** "Ziyaretçi PIN bilemez" diye demoya ayrı bir yol yazıldı; ziyaretçi ürünü o yola bakarak değerlendirir. Taramalar listeyi "demo kolaylığı" sayıp sormadı.
+**Nasıl yakalandı:** Kullanıcının kör testi.
+**Düzeltme:** Demo da sicil + PIN ister; üç örnek çalışanın kimliği tek dokunuşla dolar. İstekteki kişi kodu kimlik sayılmaz, kişi listesi dışarı verilmez.
+**Kural:** Demo, kimlik ve yetkide kurumdaki akışın aynısıdır; kolaylık gerekiyorsa örnek kimlik verilir, denetim kaldırılmaz.
+**Koruma:** `zimmet/tests/api.test.js` ve `zimmet/tests/tarayici/duman_test.py`, her PR'da.
+**Anahtar:** kimlik, PIN, demo, başkası adına, liste, kiosk, kör test, Zimmet
+
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
 **Ne oldu:** TOP 10 yerine TOP 5, CTE içinde değişen formül gibi farklara "anlam farkı yok" dendi.

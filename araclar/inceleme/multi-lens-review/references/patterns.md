@@ -118,6 +118,10 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **F8 · The fix breaks its neighbour.** A new helper assumes one value type, or a word list silences everything it does not know. *Test:* after a fix, run the touched function with input the fix was not about (null, true, empty, nested) and the same data under 15–20 different headers; an unknown case must be handled or announced, never skipped in silence.
 
+**F9 · One person (or thing) can be in two places at once.** The rule looks at one type only, so an operator takes a forklift and a reach truck, or one person gets two overlapping shifts. *Why it hides:* every single record is valid. *Test:* as the same person take two things that cannot be used together, in every pair of types; ask "can this really happen on the floor?".
+
+**F10 · The doer's identity is picked, not proven.** A worker chooses a name from a list, so anyone can act as anyone; also in demo mode, because the visitor judges the product by what the demo lets them do. A long list is the second half of the same problem: the person searches for themselves. *Test:* as a worker, try to take, return, approve or read something as someone else, on screen and with another id in the request. Ask how many people are really in the list (200, not 14).
+
 ## G. Layout at phone width
 
 **G1 · Navigation or tables wider than the screen.** Tabs or table columns off-screen with no scroll cue; long unbroken names stretching the page. **[auto]** *Test:* 390 px, every tab; paste a 300-character name without spaces.
