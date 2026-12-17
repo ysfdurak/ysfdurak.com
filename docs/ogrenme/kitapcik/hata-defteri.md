@@ -3322,6 +3322,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/claude/test_pr.sh`: yerel uzak depoyla `ac` çalıştırılır, dalın uzağa gittiği denetlenir.
 **Anahtar:** 422 head invalid, dal gönderilmemiş, pr.sh ac
 
+### PR testler başlamadan birleşti
+**Nerede:** Claude'un çalışma alanı · `araclar/claude/pr.sh birlestir` (Sorgu Haritası #38, 17 Aralık 2026)
+**Ne oldu:** PR açılır açılmaz birleştirildi; testler sonradan başladı. Bu kez hepsi yeşil bitti, ama kırmızı olsaydı hata main'e ve oradan yayına gidecekti.
+**Kök neden:** Komut "listede kırmızı ya da bekleyen kontrol var mı" diye soruyordu. O an listede yalnız Cloudflare vardı ve yeşildi; GitHub Actions işleri daha listeye girmemişti. Olmayan kontrol, geçmiş sayıldı.
+**Nasıl yakalandı:** Birleştirmeden hemen sonra kontrol listesine yeniden bakılınca testlerin yeni başladığı görüldü.
+**Düzeltme:** `birlestir` beklenen iş akışlarını PR'ın commit'indeki dosyalardan çıkarır (`pull_request` tetikli, yol süzgeci olmayan) ve her birinin o commit'te bitmiş, yeşil koşusunu arar. Denetlenen commit birleştirme isteğine de yazılır; arada yeni commit gelirse GitHub reddeder.
+**Kural:** "Kırmızı yok" yeşil demek değildir. Kapı önce neyin koşması gerektiğini bilir, sonra onun geçtiğini arar; beklenen kontrol listede yoksa durur.
+**Koruma:** `araclar/claude/test_pr.sh` → `birlestir` denemeleri (testler listede yokken, sıradayken ve kırmızıyken durur); her PR'da koşar.
+**Anahtar:** pr.sh birlestir, erken birleştirme, check-runs, Cloudflare, testler başlamadan
+
 ### Ajan senaryosunda gizli sekmedeki alan
 **Nerede:** İngilizce Atölyesi · `tests/yuk/senaryo.py` (8 Aralık 2026)
 **Ne oldu:** Gece ajanının ilk koşusunda YDS rolü başlarken 30 sn bekleyip düştü; yazma adımı da "#wrta görünmüyor" dedi. Sonraki adımlar `icerikYukle is not defined` verdi.

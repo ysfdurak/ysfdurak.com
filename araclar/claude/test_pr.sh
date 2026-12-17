@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pr.sh guncelle testi: sığ klonda main'i dala almak "unrelated histories" vermeden çalışmalı. Ağ gerekmez.
+# pr.sh testi (guncelle, ac, birlestir). Ağ gerekmez; GitHub yanıtları sahte gh'den gelir.
 # Çalıştırma: bash araclar/claude/test_pr.sh
 set -euo pipefail
 BETIK=$(cd "$(dirname "$0")" && pwd)/pr.sh
@@ -40,3 +40,40 @@ git -C "$T/ac" push -q origin HEAD:main; git -C "$T/ac" checkout -qb artik-sil
 git -C "$T/ac" rm -rq eski; git -C "$T/ac" commit -qm sil
 (cd "$T/ac" && bash "$BETIK" ac "sil" "$T/aciklama.md" >/dev/null) || { echo "HATA: artığı silen PR engellendi"; exit 1; }
 echo "ok   artığı silen PR açıldı"
+# birlestir: testler listede görünmeden birleştirmemeli (sorgu-haritasi #38, 17 Aralık 2026: listede yalnız Cloudflare
+# vardı, o da yeşildi). Sahte gh, --jq süzgecini gerçek jq ile uygular; birleştirme isteği gelirse dosya bırakır.
+command -v jq >/dev/null || { echo "HATA: jq gerekli"; exit 1; }
+gh() {
+  local yol="" suz=. a
+  [[ " $* " == *" PUT "* ]] && { touch "$T/birlesti"; return; }
+  while (($#)); do a=$1; shift; case $a in --jq) suz=$1; shift ;; repos/*) yol=$a ;; esac; done
+  case $yol in
+    */pulls/*) jq -nc --arg s "$SHA" '{head:{sha:$s}}' ;;
+    */check-runs*) echo "$KONTROL" ;;
+    */actions/runs*) echo "$KOSU" ;;
+  esac | jq -r "$suz"
+}
+export -f gh; export T SHA KONTROL KOSU
+kos() { # <yol> <durum> <sonuç> <sıra>
+  jq -nc --arg p "$1" --arg s "$2" --arg c "$3" --argjson n "${4:-1}" '{path:$p,status:$s,conclusion:(if $c=="" then null else $c end),run_number:$n}'; }
+kosular() { jq -sc '{workflow_runs:.}'; }
+dene() { # <ad> <birlesti|durdu>
+  rm -f "$T/birlesti"; (cd "$T/ac" && bash "$BETIK" birlestir 1 >/dev/null 2>&1) || true
+  local s=durdu; [[ -e $T/birlesti ]] && s=birlesti
+  [[ $s == "$2" ]] && echo "ok   birlestir: $1 → $s" || { echo "HATA: birlestir: $1 → $s, beklenen $2"; exit 1; }; }
+YESIL='{"check_runs":[{"name":"Cloudflare","status":"completed","conclusion":"success"}]}'
+KONTROL=$YESIL; KOSU='{"workflow_runs":[]}'
+git -C "$T/ac" checkout -q main; SHA=$(git -C "$T/ac" rev-parse HEAD)
+dene "iş akışı olmayan depo, kontroller yeşil" birlesti
+git -C "$T/ac" checkout -qb testli; mkdir -p "$T/ac/.github/workflows"; W=.github/workflows
+printf 'name: T\non:\n  pull_request:\n  push:\n    branches: [main]\n    paths: ["a/**"]\njobs: {}\n' > "$T/ac/$W/test.yml"
+printf 'name: D\non: [push, pull_request]\njobs: {}\n' > "$T/ac/$W/durum.yml"
+printf 'name: S\non:\n  pull_request:\n    # yalnız src\n    paths: ["src/**"]\njobs: {}\n' > "$T/ac/$W/suzgecli.yml"
+printf "name: G\non:\n  schedule:\n    - cron: '0 0 * * *'\njobs:\n  a:\n    if: github.event_name != 'pull_request'\n" > "$T/ac/$W/gece.yml"
+git -C "$T/ac" add -A; git -C "$T/ac" commit -qm testli; git -C "$T/ac" push -q origin testli; SHA=$(git -C "$T/ac" rev-parse HEAD)
+dene "testler listede yok, yalnız Cloudflare yeşil" durdu
+KOSU=$(kos $W/durum.yml completed success | kosular); dene "kısa iş bitti, test listede yok" durdu
+KOSU=$({ kos $W/durum.yml completed success; kos $W/test.yml queued ""; } | kosular); dene "test sırada" durdu
+KOSU=$({ kos $W/durum.yml completed success; kos $W/test.yml completed failure; } | kosular); dene "test kırmızı" durdu
+KOSU=$({ kos $W/durum.yml completed success; kos $W/test.yml completed cancelled 1; kos $W/test.yml completed success 2; } | kosular); dene "hepsi yeşil (eski koşu iptal, süzgeçli iş başlamadı)" birlesti
+KONTROL='{"check_runs":[{"name":"Cloudflare","status":"in_progress","conclusion":null}]}'; dene "başka kontrol sürüyor" durdu

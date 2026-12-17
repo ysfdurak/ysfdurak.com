@@ -10,7 +10,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 
 ## Claude'un çalışma ortamı (hata defterinin aynı adlı bölümünden)
 - **PR işleri:** `gh pr create` 403 verir (GraphQL kapalı). `bash araclar/claude/pr.sh ac <başlık> <açıklama-dosyası>`,
-  `pr.sh guncelle` (sığ klonu derinleştirip main'i dala alır), `pr.sh birlestir <no>` (kontroller yeşilse).
+  `pr.sh guncelle` (sığ klonu derinleştirip main'i dala alır), `pr.sh birlestir <no>` (beklenen iş akışları bitip yeşil olmadan durur).
 - **Excel:** Kullanıcının bilgisayarındaki Excel'e uzaktan metin yazma; pano güvenilir değil, iki kez komşu hücreler
   ezildi. Dosyayı `python3 araclar/windows/excel_hazirla.py <kaynak> <yazilacaklar.json> <çıktı>` ile burada hazırla,
   bilgisayara kopyala, dosya seçimini fareyle yap.
