@@ -415,6 +415,24 @@ def tara(d, audit=False):
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
 
+    # --- Node sunucusu: "GET //" adresi new URL'de hata atar. Ne try içinde ne de .catch ile sarılıysa yakalanmayan hata
+    # bütün süreci kapatır (ölçüm servisi, 17 Aralık 2026: kimliksiz tek istekle servis düşüyordu).
+    for f in F:
+        if f.startswith(ATLA) or not re.search(r'\.(m?js|ts)$', f) or re.search(r'(^|/)(tests?|tools|araclar|vendor|dist|sablonlar)/|\.(test|spec)\.', f):
+            continue
+        s = oku(os.path.join(d, f))
+        if re.search(r'handle\(req, res\)\s*\.catch\(|\bisle\(req, res\)\s*\.catch\(', s):
+            continue
+        L = s.splitlines()
+        for i, satir in enumerate(L):
+            # Yalnız göreli adres (ikinci değişken var): Worker ve service worker'da req.url zaten tam adrestir.
+            if not re.search(r'=\s*new URL\(req\.url\s*,', satir):
+                continue
+            # En yakın işlev başına kadar geri git; eşzamansız değilse çağıranın try'ı yakalar.
+            bas = next((j for j in range(i, -1, -1) if re.search(r'\bfunction\b|=>\s*\{\s*$', L[j])), 0)
+            if 'async' in L[bas] and not re.search(r'\btry\b', '\n'.join(L[bas:i + 1])):
+                b('YÜKSEK', 'url-try', 'İstek adresi try dışında çözülüyor: "GET //" yakalanmayan hatayla süreci kapatır', f'{f}:{i + 1}')
+
     # --- Yazılmış ama hiçbir iş akışının çalıştırmadığı test dosyası: yeşil görünür, hiçbir şeyi korumaz
     for f in kosmayan_testler(d, F):
         b('orta', 'kosmayan-test', 'Test dosyasını hiçbir iş akışı ya da paket betiği çalıştırmıyor', f)

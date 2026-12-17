@@ -42,7 +42,7 @@ export function yeniMi(son, kurulu) {
 
 export function bildirimDogrula(b, projeler) {
   const p = String(b?.p ?? '');
-  if (!/^[a-z0-9-]{1,40}$/.test(p) || p.startsWith('_') || !projeler[p]) throw Error('Tanınmayan proje.');
+  if (!/^[a-z0-9-]{1,40}$/.test(p) || p.startsWith('_') || !Object.hasOwn(projeler, p)) throw Error('Tanınmayan proje.');
   if (!SURUM.test(String(b.surum))) throw Error('Geçersiz sürüm.');
   if (!KIMLIK.test(String(b.kimlik))) throw Error('Geçersiz kimlik.');
   const kurum = temiz(b.kurum, 120);
