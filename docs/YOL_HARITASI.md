@@ -67,11 +67,13 @@ Acil açık bulunmadı.
 
 **Her projede sıra:**
 
-0. **Ön kontrol (Claude, Yusuf başlamadan):** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Varsa önce düzeltilir (PR), kör test düzeltme birleştikten sonra başlar. Ön kontrolün sonucu (hangi kurallara bakıldı, kaçı bu projede vardı) proje satırına yazılır.
+0. **Ön kontrol (Claude, Yusuf başlamadan):** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Varsa önce düzeltilir (PR), kör test düzeltme birleştikten sonra başlar. Ön kontrolün sonucu (hangi kurallara bakıldı, kaçı bu projede vardı) proje satırına yazılır.
 1. **Yeni kullanıcı turu (Claude):** Yusuf'un bulgularını görmeden önce. 3 görev seçilir (ör. ilk kaydı oluştur, birine iş ver, sonucu raporla), belgeye bakmadan denenir; takılınan yer, anlaşılmayan kelime yazılır.
 2. **Saha turu (Yusuf):** kendi senaryoları, sınırsız.
 3. **Tamamlama (Claude):** Yusuf'un bulgularından çıkan "bunu da denemedik" testleri, aşağıdaki demo maddeleri, hoyrat test.
 4. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu.
+
+**Deftere yazım:** Her bulgu kayıt olarak girerken başlığın altına `**Etiket:**` satırı alır (`bulan` kör testte `kor-test-saha`, `kor-test-yeni-kullanici`, `tamamlama` ya da `on-kontrol`); biçim defterin girişinde.
 
 **Bulgu biçimi (tek satır):** `Ekran · ne yaptım · ne bekledim · ne oldu · ciddiyet · kim buldu (saha / yeni kullanıcı / tamamlama / ön kontrol)`
 

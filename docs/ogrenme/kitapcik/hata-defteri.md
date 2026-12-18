@@ -2,11 +2,14 @@
 
 Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına "(tekrar)" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan "(tekrar)" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.
 
-Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Anahtar**. Mülakatta "bir hatanı anlat" sorusunun cevapları da burada.
+Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Anahtar**.
+
+**Etiket** (18 Aralık 2026): `**Etiket:** proje=<depo> · tarih=YYYY-AA-GG · ciddiyet=kritik|yuksek|orta|dusuk · bulan=<kaynak> · uygulanir=hepsi|vps|worker|statik|masaustu|mcp|claude-ortami`. Proje adı `araclar/portfoy/envanter.json`'daki depo adıdır (ya da `ortak`, `claude-ortami`); birden çok değer virgülle. Ciddiyet: kritik = veri kaybı ya da bozulması, güvenlik/gizlilik, yetki aşımı, kullanıcının karar vereceği yanlış sonuç; yüksek = iş yapılamıyor, sahada olamayacak şeye izin, koruma ya da test sessizce çalışmıyor; orta = yanıltıcı, tutarsız ya da yavaş ama sonuç doğru; düşük = metin, görünüm, çeviri. `bulan` değerleri `tools/hata_defteri_etiket.py`'de. Defterden `python3 tools/hata-defteri-dizin.py` ile `hata-defteri.json` dizini üretilir; kör test ön kontrolü kuralları oradan proje türüne göre süzer. Geçmiş 434 kaydın etiketi 18 Aralık 2026'da verildi: ciddiyet her kayıt okunarak, tarih metinden ya da kaydın eklendiği commit'ten (defteri açan toplu kayıtta tarih yoksa `belirsiz`), "kim buldu" "Nasıl yakalandı" metninden. Mülakatta "bir hatanı anlat" sorusunun cevapları da burada.
 
 ## Ürün ve iş mantığı
 
 ### Bir operatör aynı anda iki araç alabiliyordu
+**Etiket:** proje=zimmet · tarih=2026-12-17 · ciddiyet=yuksek · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** Zimmet 0.3.1 · teslim, 3. kapı (17 Aralık 2026)
 **Ne oldu:** Üzerinde forklift olan kişi reach truck ve akülü transpalet de alabiliyordu.
 **Kök neden:** Kural yalnız aynı türe bakıyordu; "sürülen araç" diye bir grup yoktu. Tarama bunu buldu ama "ürün sorusu" diye bekletildi.
@@ -17,6 +20,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** forklift, reach truck, tek araç, saha kuralı, kör test, Zimmet
 
 ### Demoda kimlik listeden seçiliyordu: başkası adına işlem
+**Etiket:** proje=zimmet · tarih=2026-12-17 · ciddiyet=kritik · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** Zimmet 0.3.1 · kiosk ve Üzerimdekiler (17 Aralık 2026)
 **Ne oldu:** Kişi kendini 18 kişilik listede arıyor, istediği adı seçip onun adına ekipman alabiliyor ve listesine bakabiliyordu. Kurum kurulumu sicil + PIN istiyordu ama demo bunu göstermiyordu.
 **Kök neden:** "Ziyaretçi PIN bilemez" diye demoya ayrı bir yol yazıldı; ziyaretçi ürünü o yola bakarak değerlendirir. Taramalar listeyi "demo kolaylığı" sayıp sormadı.
@@ -27,6 +31,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kimlik, PIN, demo, başkası adına, liste, kiosk, kör test, Zimmet
 
 ### Akış doğruydu, istisnalar sahipsizdi: ayrılan kişi, mükerrer, acil risk
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** İvme 2.0.3 · süreç kuralları (17 Aralık 2026)
 **Ne oldu:** İşten ayrılanın elindeki açık öneriler onda kalıyor, ayrılan önerene istenen revizyonu kimse tamamlayamıyordu. Birebir aynı öneri uyarısız kabul ediliyordu. Acil güvenlik riski normal sırada bekliyordu. Kazancı tek kişi onaylıyordu.
 **Kök neden:** Kurallar günlük akışa göre yazılmıştı. "Asla olmaması gereken ne?" sorusu da günlük akışı çağrıştırdı; istisnalar ikinci turda, hazır durumlara tepki verilince çıktı.
@@ -37,6 +42,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** İvme, istisna, işten ayrılma, izin, mükerrer, acil risk, İSG, iki onay, saha kuralı
 
 ### Öneriyi yazan kişi kendi önerisini kabul edebildi
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=kullanici · uygulanir=hepsi
 **Nerede:** İvme 2.0.3 · yönlendirme ve kabul (17 Aralık 2026)
 **Ne oldu:** Öneri, yazan kişiye yönlendirilebiliyor ve o da kabul edebiliyordu. Değerlendirme yetkisi olmayan çalışana da yönlendirilebiliyor, iki kişi arasında sınırsız gidip gelebiliyordu.
 **Kök neden:** Kabul yalnız "sorumlu bu kişi mi" diye bakıyordu; yönlendirme yalnız hesabın aktif olduğuna bakıyordu. İki eski testte yönetici kendi önerisini değerlendiriyordu ve bu doğru sayılıyordu.
@@ -47,6 +53,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** İvme, yetki, kendi önerisi, yönlendirme, onay, görevler ayrılığı, saha kuralı
 
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
 **Ne oldu:** TOP 10 yerine TOP 5, CTE içinde değişen formül gibi farklara "anlam farkı yok" dendi.
 **Kök neden:** Cümle, yalnız düşünülen fark türlerinin listesi boş çıkınca yazılıyordu.
@@ -57,6 +64,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yanlış güven, karşılaştırma, SQL, Sorgu Haritası
 
 ### "Anlamı korur" denen öneri sonucu değiştirdi
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=vps
 **Nerede:** Sorgu Haritası 0.7.4 · Önerileri uygula (17 Aralık 2026)
 **Ne oldu:** `COUNT(telefon)`, `COUNT(*)` oldu; sonuç değişti, puan 100'e çıktı.
 **Kök neden:** Test "uyarı kalktı mı" diye bakıyordu, sorgunun sonucuna bakmıyordu.
@@ -67,6 +75,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** otomatik düzeltme, SQL, COUNT, NULL, Sorgu Haritası
 
 ### Boş "bugün" alanı projeyi geçmişte bitirdi
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Termin Olasılığı 0.2.2 · veri tarihi (17 Aralık 2026)
 **Ne oldu:** Yürüyen projede veri tarihi boşken bitiş geçmiş bir gün, plana yetişme %100 çıktı.
 **Kök neden:** İsteğe bağlı sayılan alan boşken hesap sessizce sürdü.
@@ -77,6 +86,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** veri tarihi, boş alan, Monte Carlo, Termin
 
 ### Uygulama kendi Excel çıktısını okuyamadı
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Termin Olasılığı 0.2.2 · Excel yükleme (17 Aralık 2026)
 **Ne oldu:** İndirilen Excel geri yüklenince "eksik sütun" hatası çıktı; CSV'de başlangıç ve plan tarihi kayboldu.
 **Kök neden:** Okuyucu hep ilk sayfayı alıyordu; test yalnız boş şablonu deniyordu.
@@ -87,6 +97,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Excel, CSV, gidiş dönüş, içe aktarma, Termin
 
 ### Silmeyi geri almak aradaki işi de sildi
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-17 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Termin Olasılığı 0.3.0 dalı · Geri al (17 Aralık 2026)
 **Ne oldu:** İş silinip başka değişiklikler yapıldıktan sonra "Geri al" hepsini eski hâline döndürdü. Yayına çıkmadı.
 **Kök neden:** Geri alma, silme anındaki bütün projenin kopyasını yazıyordu.
@@ -97,6 +108,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geri al, veri kaybı, gerileme, Termin
 
 ### Boş ya da eski cihaz hesaptaki çalışmayı ezdi
+**Etiket:** proje=aday_atolyesi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Aday Atölyesi 0.24.2 · hesaba kaydetme (17 Aralık 2026)
 **Ne oldu:** Boş cihazda otomatik kayıt açılınca ya da eski cihazdan kaydedilince hesaptaki yeni çalışma silindi.
 **Kök neden:** Güncel sürüm numarası önce sunucudan okunup geri gönderiliyordu; çakışma denetimi hiç çalışmıyordu.
@@ -107,6 +119,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eşitleme, veri kaybı, çakışma, iki cihaz, Aday Atölyesi
 
 ### Üretilen soruda iki doğru cevap çıktı
+**Etiket:** proje=aday_atolyesi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Aday Atölyesi 0.24.2 · Zihin Parkuru görsel soruları (17 Aralık 2026)
 **Ne oldu:** 300 desen sorusunun 10'unda, 107 kural sorusunun 2'sinde iki şık da doğruydu.
 **Kök neden:** Üretici yalnız kendi kuralını biliyordu; örneklere uyan başka bir kural başka şıkkı doğru yapıyordu.
@@ -117,6 +130,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** soru üretici, tek doğru cevap, sınav, Aday Atölyesi
 
 ### Suçlayan soru övüldü, düzeltince tarafsız soru suçlandı
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Diyalog Atölyesi 0.1.3 ve 0.1.4 dalı · soru değerlendirmesi (17 Aralık 2026)
 **Ne oldu:** "Neden hep geç kalıyorsunuz?" türü sorulara "iyi bir soru" dendi; ilk düzeltme tarafsız soruları suçlama saydı.
 **Kök neden:** Kural birkaç kalıpla yazılıp birkaç örnekle sınanmıştı, TR ve EN ayrı kopyaydı.
@@ -127,6 +141,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** metin sınıflama, yanlış alarm, iki dil, Diyalog
 
 ### Süren arıza duruşa girmedi, makine dururken kullanılabilirlik %100 göründü
+**Etiket:** proje=ariza-defteri · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Arıza Defteri · göstergeler (17 Aralık 2026)
 **Ne oldu:** Açık arızanın süresi hiçbir toplama girmiyordu; gece yarısını aşınca arıza listeden de düşüyordu. MTBF ise planlı süre yanlış alındığı için yaklaşık %37 yüksekti.
 **Kök neden:** Toplam yalnız kapanan kaydı alıyordu; özet ile üretim ucu iki ayrı planlı süre kullanıyordu. Testler açık kayıt yokken koşuyordu.
@@ -137,6 +152,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** MTBF, kullanılabilirlik, açık kayıt, gece yarısı, Arıza Defteri
 
 ### Kurum kurulumunda demonun çalışma süresi gerçek veriye karıştı
+**Etiket:** proje=ariza-defteri · tarih=2026-12-17 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Arıza Defteri · SENTETIK=false (17 Aralık 2026)
 **Ne oldu:** Gerçek veriyle çalışan kurulumda MTBF, demo üreticisinin çalışma süresinden hesaplandı; hiç girilmemiş bakımlar için gecikme uyarısı çıktı.
 **Kök neden:** Örnek veri üreticisinin katalogu, üretici kapalıyken de kaynak sayılıyordu.
@@ -147,6 +163,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kurum kurulumu, demo, sentetik veri, Arıza Defteri
 
 ### Uygunsuz çıkan forklift "Zamanında" göründü ve teslim edildi
+**Etiket:** proje=kalkan, zimmet · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Zimmet · periyodik kontrol; Kalkan · kontroller (17 Aralık 2026)
 **Ne oldu:** Zimmet'te uygunsuz kontrol yalnız nota yazıldı, ekipman tek cümleyle yeniden açıldı. Kalkan'da bugünün tarihiyle girilen uygunsuz kontrol öğlene kadar yok sayıldı.
 **Kök neden:** Zimmet yalnız olumlu sonucun tarihini saklıyordu. Kalkan günü 12.00 anı olarak saklayıp o anki saatle karşılaştırıyordu.
@@ -157,6 +174,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** periyodik kontrol, takvim günü, saat dilimi, forklift, Zimmet, Kalkan
 
 ### Anonim bildirenin adı denetim kaydında yazdı
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Kalkan · ramak kala bildirimi (17 Aralık 2026)
 **Ne oldu:** "Adımı yazma" seçilen bildirimde kişi, denetim kaydında ve fotoğraf kaydında adıyla duruyordu.
 **Kök neden:** Bildirim kişiyi formdaki seçimden, denetim satırı oturumdan alıyordu.
@@ -167,6 +185,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** gizlilik, anonim, denetim kaydı, KVKK, Kalkan
 
 ### Türkçe Excel'in CSV'sinde adlar bozuldu, maskeleme kaçırabilirdi
+**Etiket:** proje=termin-olasiligi, sirdas · tarih=2026-12-17 · ciddiyet=kritik · bulan=hoyrat-test · uygulanir=masaustu, mcp
 **Nerede:** Sırdaş 1.2.7 web ve MCP; aynısı Termin Olasılığı CSV yüklemesi (17 Aralık 2026)
 **Ne oldu:** Türkçe Excel'in "CSV" kaydı açılınca "Ayşe Yılmaz" bozuk harflerle göründü; bozuk ad tanınmadan maskesiz kalabilirdi.
 **Kök neden:** Dosya hep UTF-8 okunuyordu; Türkçe Windows'ta Excel CSV'yi Windows-1254 yazar.
@@ -177,6 +196,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CSV, kodlama, Windows-1254, UTF-8, Türkçe harf, Excel, Sırdaş, Termin, KVKK
 
 ### Çok uzun yanıt dosyası sekmeyi çökertti
+**Etiket:** proje=sirdas · tarih=2026-12-17 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** Sırdaş 1.2.7 · Yanıt dosyasını aç (17 Aralık 2026)
 **Ne oldu:** 200.000 satırlık CSV verilince tarayıcı sekmesi kapandı.
 **Kök neden:** Metnin tamamı tek seferde ekrana çiziliyordu; dosya boyutu sınırı bunu durdurmuyordu.
@@ -187,6 +207,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** bellek, çökme, büyük dosya, DOM, Sırdaş
 
 ### Açılamayan dosya hiçbir şey söylemedi
+**Etiket:** proje=video-zaman-etudu, durus-ergonomi · tarih=2026-12-17 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** Duruş 2.0.3 çalışma duruşu fotoğrafı · Video İş Etüdü 1.13.2 video seçimi (17 Aralık 2026)
 **Ne oldu:** Boş ya da bozuk dosya seçilince Duruş'ta ekran hiç değişmedi; Video İş Etüdü uyarıyı etüt oluşturulduktan sonra verdi.
 **Kök neden:** Görüntünün yalnız "yüklendi" olayı dinleniyordu, "yüklenemedi" olayı yoktu.
@@ -197,6 +218,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** dosya seçimi, onerror, sessiz hata, Duruş, Video İş Etüdü
 
 ### Bir kişinin uzun yazısı herkesin ekranını bozdu
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** Kalkan · risk sayfası (17 Aralık 2026)
 **Ne oldu:** Boşluksuz 600 harflik metin kaydedilince sayfa, açan herkes için yaklaşık 5.200 piksel yana taştı.
 **Kök neden:** Metnin satır kıracağı yer yoktu; `overflow-wrap` yalnız telefon tablolarına yazılmıştı. Testler hep düzgün cümle kullanıyordu.
@@ -207,6 +229,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** taşma, uzun metin, overflow-wrap, hoyrat test, Kalkan
 
 ### Fazla seçilen fotoğraflar söylenmeden atıldı
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=kritik · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** Kalkan · fotoğraf alanı (17 Aralık 2026)
 **Ne oldu:** 60 fotoğraf seçilince 3'ü gönderildi ve "bildirimin alındı" yazdı; kalanın gitmediği söylenmedi.
 **Kök neden:** Liste sınıra göre kesiliyordu, kesildiği ekrana yazılmıyordu.
@@ -217,6 +240,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** dosya yükleme, sınır, sessiz kayıp, fotoğraf, Kalkan
 
 ### Çevrimdışı yazılan bildirim gönderilemeyince silindi
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Kalkan · bekleyen bildirim kuyruğu (17 Aralık 2026)
 **Ne oldu:** Bağlantı yokken yazılan bildirim, oturum dolmuşsa ya da fotoğrafı bozuksa telefondan siliniyordu; aynı telefona başka amir girince onun adıyla gidiyordu.
 **Kök neden:** Kuyruk, ağ hatası dışındaki her yanıtta kaydı siliyordu ve yazanı saklamıyordu.
@@ -227,6 +251,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çevrimdışı, kuyruk, veri kaybı, oturum, Kalkan
 
 ### Fotoğrafın sonuna eklenen konum verisi silinmiyordu
+**Etiket:** proje=kalkan, zimmet · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kalkan ve Zimmet · `server/foto.js` (17 Aralık 2026)
 **Ne oldu:** Formda "konum ve cihaz bilgisi silinir" yazıyordu; görüntünün bitişinden sonra eklenmiş ikinci JPEG ya da EXIF bloğu dosyada kalıyordu.
 **Kök neden:** Temizlik, görüntü verisi başlayınca dosyanın kalanını olduğu gibi kopyalıyordu.
@@ -237,6 +262,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** EXIF, konum, KVKK, fotoğraf, JPEG, Kalkan, Zimmet
 
 ### Bir çalışan bütün vardiyanın bildirimini kapattı
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kalkan · bildirim sınırı (17 Aralık 2026)
 **Ne oldu:** Saatlik sınır IP başınaydı; aynı ağdaki ikinci çalışan ilk bildiriminde engellendi. Kurum şablonu sınırı 10'a indiriyordu.
 **Kök neden:** İşyerinde herkesin aynı ağ adresinden çıktığı düşünülmedi.
@@ -247,6 +273,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** hız sınırı, 429, NAT, kurum kurulumu, Kalkan
 
 ### Ekran testi karşılama sayfasını denetleyip "temiz" dedi (tekrar: çalışmayan denetim)
+**Etiket:** proje=zimmet · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** sablonlar/ekran-testleri · Zimmet (17 Aralık 2026)
 **Ne oldu:** Saatlik deneme alanı sınırı dolunca dört ekran yerine karşılama sayfası açıldı; araç yine 0 bulgu yazdı.
 **Kök neden:** Hazırlık adımı, beklenen ekranın gelip gelmediğine bakmıyordu.
@@ -257,6 +284,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ekran testi, sahte yeşil, hız sınırı, Zimmet
 
 ### Gece yarısından sonra otomatik çözüm hiç başlamadı
+**Etiket:** proje=emanet · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · toplu arıza denetimi ve örnek veri (17 Aralık 2026, 00.13)
 **Ne oldu:** Yeni yazıcı çağrıları tek arıza sayılıp birleşti, otomatik çözüm denenmedi; iki test yalnız 00.00–06.30 arasında kırmızıydı.
 **Kök neden:** "Son 60 dakikadaki çağrılar" sorgusunda yalnız alt sınır vardı. Örnek veride bugünün sabahına yazılmış açık çağrılar gece gelecekte kalıyor ve sayılıyordu.
@@ -267,6 +295,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** gece yarısı, zaman penceresi, örnek veri, kararsız test, Emanet
 
 ### “Oturarak” seçiminin koyduğu bilgi başka iş türüne sessizce taşındı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş · iş türü seçimi, `workAdj`, OWAS (16 Aralık 2026)
 **Ne oldu:** Önce “Oturarak”, sonra “Çok sayıda duruş” seçilince bacak bilgisi “oturuyor” kalıyordu. Koli alan çalışanın OWAS kategorisi 3 yerine 2 çıkıyordu.
 **Kök neden:** Seçimin kendi koyduğu varsayılan, kullanıcının girdiği bilgi gibi korunuyordu; koşul “Çok sayıda duruş”u atlıyordu.
@@ -277,6 +306,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** iş türü, varsayılan, sessiz taşınma, OWAS, Duruş
 
 ### Rota depoyu baştan sona dolanıyordu; öneri tersine döndü
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** WDL · `src/core/network.js` (16 Aralık 2026)
 **Ne oldu:** Sevkiyatın yanındaki A08 rafı en uzak, en uzaktaki A01 yakın hesaplandı. Yıllık toplama maliyeti 201.637 TL çıktı, doğrusu 148.652 TL; öneri hızlı ürünleri yanlış koridora taşıyordu.
 **Kök neden:** Yan yana duran iki koridor, yürüme ağında yalnız tek "en yakın nokta"dan bağlanıyordu. Algoritma testleri ağın kendisini doğru kabul ediyordu.
@@ -287,6 +317,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** mesafe, yürüme ağı, simülasyon, elle hesap, WDL
 
 ### Koridoru silinen rafın satırları sessizce düştü, maliyet azalmış göründü (tekrar: eksik satır)
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-16 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Warehouse Decision Lab, toplama simülasyonu (Aralık 2026, yeniden denetim).
 **Ne oldu:** Ana koridor bağlantısı silinince yolu kalmayan satırlar turdan çıktı, "bulunamayan" 0 kaldı; maliyet 151 bin TL'den 96 bine inmiş göründü.
 **Kök neden:** "Adres ağa bağlı mı" soruldu, "başlangıçtan oraya yol var mı" sorulmadı. Aynı yerde başlangıç noktası en yakın koridora düz çizgiyle bağlanıyor, arada raf olup olmadığına bakılmıyordu.
@@ -297,6 +328,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sessiz düşme, rota, maliyet, silme, yeniden denetim
 
 ### Aynı örnek veri iki dilde farklı sonuç verdi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** WDL · varsayılan başlangıç noktası, MCP sunucusu (16 Aralık 2026)
 **Ne oldu:** Türkçede 106.909 m, İngilizcede 62.932 m yürüme çıktı.
 **Kök neden:** Varsayılan başlangıç, ekrandaki etiket metniyle seçiliyordu; İngilizcede başka nesne ilk sıraya geliyordu.
@@ -307,6 +339,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, varsayılan, dil farkı, MCP, WDL
 
 ### İş emrinin yarısı sahada uygulanamazdı
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** WDL · takas iş emri (16 Aralık 2026)
 **Ne oldu:** 1.845 taşımanın 922'sinde hedef adreste o anda başka palet vardı.
 **Kök neden:** Liste kazanca göre sıralanıyordu; adresin o anda dolu olup olmadığına bakılmıyordu.
@@ -317,6 +350,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** iş emri, sıra, saha, takas, WDL
 
 ### Fren arızası kayıtlıydı ama ekipman "hazır" göründü
+**Etiket:** proje=nabiz · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Nabız · vardiya kontrolü (16 Aralık 2026)
 **Ne oldu:** Emniyet maddesinde "Sorun var" denip etiket açılmazsa hiçbir ekranda uyarı çıkmıyordu; ikinci kontrol sorunu siliyordu. Açık "çalışamıyor" etiketi olan ekipmana da "vardiyaya hazır" deniyordu.
 **Kök neden:** Durum yalnız etiketten okunuyordu. İki adımlı akışta (kontrol, sonra etiket) ikinci adım atılmayınca birincinin sonucu kullanılmıyordu. Liste, Özet ve kontrol sonucu duran ekipmanı ayrı koşullarla sayıyordu.
@@ -327,6 +361,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** emniyet, kontrol, etiket, yarım akış, Nabız
 
 ### 30 günlük uyum %20 göründü: 7 günlük kayıt 30 güne bölündü (tekrar)
+**Etiket:** proje=nabiz · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Nabız · Özet ekranı (16 Aralık 2026)
 **Ne oldu:** 7 günde 312/357 (%87) olan uyum, 30 gün seçilince 312/1530 (%20) oldu.
 **Kök neden:** Payda seçilen dönemden alınıyordu. Aynı hata daha önce 7 adım ekranında düzeltilmiş, Özet'te aranmamıştı.
@@ -337,6 +372,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** payda, dönem, uyum, oran, Nabız
 
 ### 225 test yeşilken ekranlar birbirini tutmuyordu
+**Etiket:** proje=emanet · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Emanet (aynı açık bütün portföyde) · 16 Aralık 2026
 **Ne oldu:** Çok gözlü taramada 97 hata çıktı, 6'sı yanlış sayı ya da kayıp veriydi. Depodaki 225 testin hepsi geçiyordu.
 **Kök neden:** Testler parçaları tek tek ve doğru kullanımda deniyordu. Hatalar parçaların arasındaydı: takvimin "kişi o hafta yok" testi vardı ama plan, izin kaydını takvime hiç vermiyordu. İngilizce testi çeviri eksiğine bakıyordu, sayıya bakmıyordu. Kodu ve testi aynı göz yazdığı için aynı durum ikisinde de eksikti.
@@ -347,6 +383,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ekran testi, parçalar arası, değişmez kural, rastgele kullanım, kör nokta
 
 ### Takvim, izinli ve ayrılacak kişiye eğitim yazdı
+**Etiket:** proje=emanet · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Emanet · `emanet/risk.py`, `devir.py`, `takvim.py` (16 Aralık 2026)
 **Ne oldu:** 15–28 Aralık'ta izinli olan kişiye 21 Aralık'a eğitim yazıldı; 6 Ocak'ta ayrılan kişi 8 Mart'a kadar öğretmen göründü.
 **Kök neden:** İzin ve devir kayıtları ayrı tablolardaydı; plan ve devir takvimi bu tabloları hiç okumuyordu.
@@ -357,6 +394,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** izin, müsaitlik, takvim, eğitim planı, devir, Emanet
 
 ### İngilizcede ölçü boş çıktı: veri çevrilmiş sözcükle aranıyordu
+**Etiket:** proje=emanet · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Emanet · `emanet/olcum.py` (16 Aralık 2026)
 **Ne oldu:** "İlk tepki" Türkçede 11 dakika, İngilizcede "-" idi.
 **Kök neden:** Veritabanındaki Türkçe olay metni `__('Atandı')` ile aranıyordu; İngilizce istekte bu "Assigned" oluyor ve hiçbir satır tutmuyordu.
@@ -367,6 +405,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, __(), ölçü, dil farkı, Emanet
 
 ### Kişi ayrılınca geçmişi de silindi
+**Etiket:** proje=emanet · tarih=2026-12-16 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Emanet · `emanet/risk.py`, `olcum.py` (16 Aralık 2026)
 **Ne oldu:** Ayrılan kişinin çağrıları toplamdan düştü: Sipariş dalgası 33 çözümden 1'e indi, risk grafiğinin geçmiş noktaları değişti. İlk düzeltme yalnız ölçü tablosunu kapattı; talep hesabındaki aynı hatayı yeniden denetim buldu.
 **Kök neden:** Sorgular yalnız `aktif=1` kişileri okuyordu. "Bugün kim çalışıyor" ile "geçmişte ne oldu" aynı süzgeçten geçiyordu.
@@ -377,6 +416,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ayrılık, pasif kayıt, geçmiş, toplam, talep, Emanet
 
 ### 0 yazılınca başka sayıyla hesaplandı, yazılan cevap silindi
+**Etiket:** proje=emanet · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Emanet · `web/app.js` (16 Aralık 2026)
 **Ne oldu:** "0 gün" 21 gün gibi hesaplandı. Çağrı süresine 0 yazılınca 1.244 dakika kaydedildi. Devir görüşmesine yazılan cevap, başka bir kutu işaretlenince kayboldu.
 **Kök neden:** `+deger || varsayilan` kalıbı 0'ı boş sayar. `innerHTML` ile yeniden çizim, kaydedilmemiş yazıyı siler.
@@ -387,6 +427,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** 0, boş değer, || varsayılan, innerHTML, taslak, Emanet
 
 ### Sonucu belirleyen alanlar hazır dolu açıldı
+**Etiket:** proje=tesvik-laboratuvari, termin-olasiligi, destek-merkezi, kalkan, ivme-oneri-kaizen, warehouse-decision-lab · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Kalkan, İvme, Termin Olasılığı, WDL, Teşvik Laboratuvarı, Destek Merkezi (16 Aralık 2026)
 **Ne oldu:** Kalkan'da yeni tehlike 3 × 6 × 15 = 270 "Esaslı" seçili açılıyor, ramak kala bildirimi bölgenin ilk riskine bağlanmaya hazır geliyordu (sorter bildirimi "eğimli rampa" riskine). İvme'de kaizen puanları ortada seçiliydi. Termin Olasılığı hiç süre girilmeden "yönetime söylenecek tarih" veriyordu. WDL'de hazır 250 TL/saat ile yıllık maliyet çıkıyordu.
 **Kök neden:** Form boş kalmasın diye konan örnek değer, kullanıcının verdiği kararla aynı görünüyordu; kaydetme kuralı değerin seçilip seçilmediğini bilmiyordu.
@@ -397,6 +438,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** varsayılan, hazır değer, ön seçim, Fine-Kinney, puan, tempo, saatlik maliyet, termin, boş başlangıç
 
 ### Örnek veride ilk öneri hep doğruydu; isabet göstergesi her konuda %100 çıkardı
+**Etiket:** proje=emanet · tarih=2026-12-14 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · `emanet/veri_uret.py` örnek çağrılar, `cagri.onerilen_kategori_id` (14 Aralık 2026)
 **Ne oldu:** Usta öneri kartına konu isabeti (Ö-025) eklenirken örnek veride her çağrının ilk önerisinin final konuyla aynı olduğu görüldü; yorum "kural tabanlı sistem %88 doğru, kalanı yeniden atanmış" diyordu ama alan hep doğru konu yazıyordu. Gösterge her konuda %100 diyecek, kullanıcıya sahte güven verecekti.
 **Kök neden:** Üreteç `yeniden_atama` bayrağını %12 olasılıkla koyuyor, ilk öneri alanına ise koşulsuz final konuyu yazıyordu; bu alanı okuyan bir ekran olmadığı için tutarsızlık görünmüyordu.
@@ -407,6 +449,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** örnek veri, sahte güven, üreteç tutarlılığı, anlamlılık, Emanet
 
 ### Önce–sonra karşılaştırması farklı yöntemleri karşılaştırdı; yeniden ölçüm risk haritasına geçmedi
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Duruş · önlem kartı, risk haritası, Fine-Kinney, PDF (14 Aralık 2026)
 **Ne oldu:** Önlem kartında "OWAS AC3 → RULA 2 iyileşti" yazıyordu; önce ve sonra farklı yöntemdi. Önleme bağlı yeniden ölçüm daha iyi çıkınca kart "iyileşti" diyordu ama risk haritası, risk tablosu, Fine-Kinney puanı ve PDF eski en kötü sonucu gösteriyor, önlem "gecikti" kalıyordu.
 **Kök neden:** Önce değeri kaydın en kötü yönteminden, sonra değeri yeni ölçümün ilk yönteminden alınıyordu. Güncel durum hesapları önlemden önceki kareleri de "en kötü" hesabına katıyordu.
@@ -417,6 +460,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** önce-sonra, yeniden ölçüm, risk haritası, yöntem tutarlılığı, Duruş
 
 ### Fine-Kinney sıklığında yardım metni ile kod ayrıştı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Duruş · Fine-Kinney önerisi, Kılavuz, PDF notu (14 Aralık 2026)
 **Ne oldu:** Yardım metni "vardiyada 120 dk ve üstü = sürekli (F 10)" diyordu; 420 dk tekrarlı işi olan OCRA kaydı F 6 alıyordu. Kas-iskelet tehlikesinde şiddet hep 7 öneriliyordu; şiddet 1 ve 3'ün açıklaması neredeyse aynıydı.
 **Kök neden:** Kural iki yerde ayrı yazılmıştı (metin ve hesap); süre kaydın kendi alanından okunmuyordu.
@@ -427,6 +471,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Fine-Kinney, sıklık, şiddet, tek kaynak, yardım metni, Duruş
 
 ### Yarım kalan son çevrim tam çevrim sayıldı; iç içe adımlar standart süreye iki kez girdi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-14 · ciddiyet=kritik · bulan=ajan · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · Analiz, Özet, Excel, masaüstü (14 Aralık 2026)
 **Ne oldu:** 3 tam çevrim ve 4. çevrimin ilk adımıyla Özet "4 çevrim · değişkenlik %50,5" gösteriyordu. Demoda Tarama, Toplama'nın içinde yapıldığı hâlde standart süreye ayrıca eklendi: 16,824 sn; ortalama çevrim × hız × pay ile 13,9 sn çıkıyordu. "Yetersiz adım" sayısı listede 2, Analiz'de 1 idi.
 **Kök neden:** Çevrim istatistiği tamamlanmamış çevrimi ayırmıyordu; adımlar her zaman ardışık varsayılıp toplanıyordu; yeterlilik sayımı iki ekranda ayrı yazılmıştı.
@@ -437,6 +482,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** zaman etüdü, yarım çevrim, eşzamanlı iş, standart süre, pay formülü, yeterlilik, Video İş Etüdü
 
 ### Kişi modeli bağımlılığı besliyordu
+**Etiket:** proje=emanet · tarih=belirsiz · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · `emanet/ogrenme.py`
 **Ne oldu:** Usta'nın kişi modeli çağrıyı hep aynı uzmana öneriyordu; Emanet'in azaltmaya çalıştığı tek kişiye bağımlılığı artırıyordu.
 **Kök neden:** Model "kim çözdü" etiketinden öğreniyordu; geçmişte kimin çözdüğü, kimin iyi çözdüğü değil kime verildiğiydi.
@@ -448,6 +494,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** etiket yanlılığı, kalite ağırlığı, model ve kural ayrı
 
 ### Eğitim planı yanlış amaca göre en iyiliyordu
+**Etiket:** proje=emanet · tarih=belirsiz · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · `risk.py` → `egitim_plani`
 **Ne oldu:** Plan ucuz ve önemsiz konulara dağıldı; en riskli konu (sorter) 120 saatlik bütçeye kadar eğitim alamadı.
 **Kök neden:** Amaç işlevi "toplam puan düşüşü"ydü; birçok küçük düşüş tek büyük riskten değerli göründü.
@@ -458,6 +505,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** amaç işlevi, sonucu anlamla oku, uzman onayı
 
 ### Kişi gidince risk düşüyordu
+**Etiket:** proje=emanet · tarih=belirsiz · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · `risk.py` → `ya_giderse`
 **Ne oldu:** En çok çözen kişi çıkarılınca kalanlar arasında pay dengeli göründüğü için risk puanı düşüyordu.
 **Kök neden:** Yoğunlaşma oranı, kimse kalmadığında ya da tek uzman gittiğinde anlamını yitiriyordu.
@@ -468,6 +516,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** uç durum, sağduyu testi, formül
 
 ### Seyrek ama kritik konuda kimse yetkin görünmüyordu
+**Etiket:** proje=emanet · tarih=belirsiz · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · risk puanı
 **Ne oldu:** "En az 3 çözüm" eşiği yangın alarmı, raf hasarı gibi nadir konularda herkesi yetkinsiz gösterdi.
 **Kök neden:** Tek bir eşik bütün konulara uygulanmıştı; az çağrı alan konuda 3 çözüme kimse ulaşmıyor.
@@ -478,6 +527,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sabit eşik, seyrek konu, dağılıma bak
 
 ### Sahada uygulanamayan eğitim takvimi
+**Etiket:** proje=emanet · tarih=belirsiz · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Emanet · `takvim.py`
 **Ne oldu:** İlk plan eğitim saatlerini kişilere sınırsız dağıtıyordu.
 **Kök neden:** Depo çalışanı iş varken eğitime çekilemez; bu saha kısıtı modelde yoktu.
@@ -488,6 +538,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** saha kısıtı, kişi başı sınır, alan uzmanı
 
 ### Sorgu Haritası: kendi tablosundaki sütun "olmayan alan" sayıldı
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-07 · ciddiyet=yuksek · bulan=belirsiz · uygulanir=hepsi
 **Nerede:** Sorgu Haritası 0.7.1 · Power BI model kuralları (7 Aralık 2026)
 **Ne oldu:** Microsoft'un Store Sales örneğinde 13 "yüksek" önemde "Modelde olmayan alana başvuru" bulgusu çıktı. Hepsi yanlış alarmdı; ölçüler Power BI'da çalışıyor.
 **Kök neden:** Ölçüde tablo adı yazılmadan kullanılan sütun (`AVERAGE([SellingAreaSize])`) yalnız ölçü adlarında arandı. Power BI böyle bir adı ölçünün kendi tablosunda da arar.
@@ -497,6 +548,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yanlış alarm, tablo adsız sütun, ölçünün tablosu, TMDL ile karşılaştır
 
 ### Kurumda bütün çalışanlar aynı anda kilitleniyordu
+**Etiket:** proje=emanet, kalkan, zimmet, nabiz · tarih=2026-12-07 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=hepsi
 **Nerede:** Emanet, Zimmet, Nabız, Kalkan · giriş, PIN ve istek sınırları (emanet #15 ve kardeş PR'lar)
 **Ne oldu:** Kurumda herkes tek dış IP'den (şirket NAT'ı) ya da aynı kiosk tabletinden geliyor. Zimmet 31. PIN'de, Nabız 6. girişte, Kalkan 11. girişte kilitleniyordu; Emanet'te bütün şirket aynı dakikalık istek kotasını paylaşıyordu.
 **Kök neden:** Kaba kuvvet sınırı başarılı denemeleri de sayıyordu; sınırlar "bir IP = bir kişi" varsayımıyla kurulmuştu.
@@ -507,6 +559,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** NAT, kaba kuvvet sınırı, yanlış denemeyi say, testin atladığı koruma
 
 ### Aynı sayfayı okuyan ikinci yol korumayı atladı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-07 · ciddiyet=kritik · bulan=belirsiz · uygulanir=masaustu
 **Nerede:** Bütçe Sapması · Python (`butce.py`, `model.py`, `birim.py`, `workspace.py`)
 **Ne oldu:** Maliyet sayfasının en üstüne iki satır eklenince kaynak okuması konumu kendisi bulup uyarıyordu, ama personel/işlem adedi, birim maliyet ve hesap izleme aynı sayfayı ayardaki sabit konumla yeniden okuyup "Bütçe başlığı bulunamadı: EZ58" verdi; bütün uygulama açılmadı.
 **Kök neden:** Konum bulma kuralı yalnız bir okuma fonksiyonuna yazılmıştı; aynı hücrelere giden diğer üç yol eski fonksiyonu doğrudan çağırıyordu.
@@ -517,6 +570,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tek giriş noktası, bütün çağıranlar, uçtan uca test
 
 ### Hatırlanan bozuk ayar uygulamayı açılmaz yaptı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-07 · ciddiyet=yuksek · bulan=belirsiz · uygulanir=masaustu
 **Nerede:** Bütçe Sapması · Python (`app.py`)
 **Ne oldu:** Son kullanılan ayar Excel'i hatırlanıyor. O dosyada önemlilik oranı 10 yapılınca uygulama bir daha hiç açılmadı; konsolda ham hata vardı, kullanıcı başka ayar seçecek ekrana ulaşamadı.
 **Kök neden:** "Hatırla" özelliği eklenirken hatırlanan şeyin sonradan bozulabileceği düşünülmedi; açılış hatası tek çıkış yoluydu.
@@ -527,6 +581,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** hatırlanan durum, güvenli varsayılan, açılışta kilitlenme
 
 ### Disk dolunca kullanıcıya "Beklenmeyen hata: SerialisationError" gösterildi
+**Etiket:** proje=ShiftFlow · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** ShiftFlow · Excel'e aktarma, Windows exe denemesi (8 Aralık 2026)
 **Ne oldu:** 150 bin satırlık tablo D: sürücüsüne kaydedilirken "Beklenmeyen bir hata oluştu. Hata: SerialisationError" çıktı. Kullanıcı ne yapacağını anlayamazdı.
 **Kök neden:** C: dolu idi. openpyxl dosyayı önce Windows geçici klasörüne (C:) yazar; lxml yazıcısı diske yazamayınca OSError değil SerialisationError fırlatır. Kod yalnız PermissionError'ı (dosya açık) tanıyordu.
@@ -537,6 +592,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** disk dolu, ENOSPC, lxml SerialisationError, openpyxl geçici dosya, C: sürücüsü
 
 ### İki açık uygulama aynı kurtarma klasörüne yazdı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** ShiftFlow · otomatik yedek (kurtarma), Windows exe denemesi (8 Aralık 2026)
 **Ne oldu:** Kaynak koddan açılmış bir ShiftFlow açıkken exe de açılınca günlüğe 5–20 sn'de bir "Otomatik yedek alınamadı: FileExistsError / PermissionError / FileNotFoundError" yazıldı; birinin temizliği ötekinin yedeğini siliyordu.
 **Kök neden:** Kurtarma klasörü sabit bir yoldu ve sahibi yoktu; tek örnek varsayımı hiçbir yerde zorlanmıyordu. Testler de tek süreçte çalıştığı için çakışmayı göremiyordu.
@@ -547,6 +603,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çoklu örnek, dosya kilidi, msvcrt.locking, fcntl.flock, otomatik yedek
 
 ### Eski paketin kurulum betiği yeni dosyayı uyarısız eski sürüme döndürdü
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-08 · ciddiyet=kritik · bulan=claude · uygulanir=masaustu
 **Nerede:** Bütçe Sapması · Excel makrosu, `Kurulum.vbs` güncelleme yolu (8 Aralık 2026)
 **Ne oldu:** Paketin `vba` klasöründe bir önceki günün modülleri dururken betik "güncelle" ile çalıştırıldı; elle alınmış düzeltmeler (İngilizce düğme yazıları) sessizce geri gitti, düğmeler Türkçeye döndü.
 **Kök neden:** Betik "paketteki modüller her zaman yenidir" varsayıyordu; ne pakette ne dosyada karşılaştırılabilir bir sürüm vardı.
@@ -557,6 +614,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sürüm düşürme, downgrade, Kurulum.vbs, VBA modülü, güncelleme
 
 ### Power Query yüklemesi betikle (COM) başlatılınca Excel dakikalarca takıldı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** Bütçe Sapması · Power Pivot kurulum betiği `Model_Kur.ps1` (PR #23, Windows denemesi 8 Aralık 2026)
 **Ne oldu:** Betik veri modeli tablolarını `Connections.Add2` ile yükletirken Excel tablo başına dakikalarca bekledi; gizli Excel'de hiç bitmedi. Görünür Excel'de "Microsoft Excel başka bir uygulamanın OLE eylemini tamamlamasını bekliyor" iletisi çıktı. Aynı sorgu Excel menüsünden (Yükle › Veri Modeli) 45 sn'de 26.208 satır yükledi.
 **Kök neden:** İki katman. (1) Model tabloları ayrı bir ana sorguya başvuruyordu; her tablo ana sorgunun 22 bloğunu yeniden hesaplıyor, gizlilik denetimi de ara belleği bölüyordu. (2) Düzeltmeden sonra da kaldı: yükleme dışarıdan (COM çağrısı içinde) başlatılınca Excel, Power Query'nin ayrı işlemiyle konuşurken bekleme kipine giriyor; hafif tabloda da takıldı. Belgedeki "~5 dakika" hiç ölçülmemişti.
@@ -567,6 +625,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Power Pivot, Power Query, COM otomasyonu, OLE eylemi bekleniyor, Connections.Add2, Expression.Evaluate, Formula.Firewall
 
 ### Doğru öğrenilen dilbilgisi konusu bir daha sorulmuyordu
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** İngilizce Atölyesi · tekrar sistemi (8 Aralık 2026)
 **Ne oldu:** Kelimeler FSRS-6 ile, dilbilgisi, deyim ve diğer bölümler sabit aralıkla (10 dk, 1, 3, 7, 21 gün) tekrar ediliyordu. Dilbilgisinde yalnız yanlış yapılan soru kuyruğa giriyor, beş doğrudan sonra siliniyordu: üniteyi %100 bitiren öğrencinin konusu aylar sonra unutulsa da hiç geri gelmiyordu. Yeni kelime sayısı da bekleyen tekrara bakmıyordu.
 **Kök neden:** Her bölüm kendi tekrar kuyruğuyla eklendi; "öğrenilen her şey unutulur" varsayımı yalnız kelimeye uygulandı.
@@ -577,6 +636,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** aralıklı tekrar, FSRS, sabit aralık, konu kartı, tekrar borcu
 
 ### Türkçe büyük harfli CSV başlığı reddedildi
+**Etiket:** proje=emanet, warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** WDL · `src/core/orders.js`, `stock.js`, `addressing.js` (CSV başlıkları); Emanet · `emanet/cagri_formu.py` envanter içe aktarma (9 Aralık 2026)
 **Ne oldu:** "SİPARİŞ_NO;ÜRÜN;MİKTAR" başlıklı sipariş dosyası "siparis_no sütunu yok" diye reddedildi; Emanet'te "DEMİRBAŞ NO", "TİP" başlıkları tanınmıyordu.
 **Kök neden:** Başlıklar `toLowerCase()` / `str.lower()` ile küçültülüp yalnız birkaç harf düzeltiliyordu. `'İ'` küçülünce tek harf değil "i" + birleşik nokta (U+0307) olur; `Ü`, `Ç` hiç ele alınmıyordu. Testler hep küçük harfli örnek dosyayla yazılmıştı.
@@ -587,6 +647,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Türkçe İ, birleşik nokta U+0307, CSV başlığı, sınır durum
 
 ### Ara sıra düşen test, modelin ayıramadığı iki değeri ayrı ayrı bekliyordu
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=orta · bulan=ci-test · uygulanir=hepsi
 **Nerede:** WDL · `tests/ui_smoke.py` "Kalibrasyon" kontrolü, `src/core/toolsKit.js` (9 Aralık 2026)
 **Ne oldu:** Kalibrasyonun sentetik kayıttan durak ve satır süresini ayrı ayrı geri bulması beklenen kontrol ara sıra düşüyordu (GitHub Actions'ta ilk çalışmada).
 **Kök neden:** Kayıtta çoğu durakta tek satır vardı; durak ve satır sayısı turdan tura birlikte değişiyor (ilişki ≈ 0,99) ve iki süre ayrıştırılamıyor, yalnız toplamları doğru çıkıyordu. Ekran da bunu söylemeden iki ayrı sayı gösteriyordu.
@@ -597,6 +658,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çoklu doğrusallık, ayrıştırılamazlık, kararsız test, kalibrasyon
 
 ### Kendi çıktı raporu sonraki çalıştırmada kaynak adayı sayıldı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-07 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** ShiftFlow · otomatik çalıştırma, kaynak rapor seçimi (`shiftflow/engine/autorun.py`, 7 Aralık 2026)
 **Ne oldu:** Rapor oluşturulduktan sonra Excel'de açık kalan çıktı kitabının Detay sayfası kaynağın sütunlarını taşıdığı için WMS raporu tanımına uyuyordu; sonraki her çalıştırma "Birden çok uygun rapor" diye soruyordu.
 **Kök neden:** Aday tarama açık bütün kitaplara bakıyordu; uygulamanın kendi ürettiği dosyayı ayırt eden bir kural yoktu. Testlerde çıktı hiç açık kalmadığı için görülmedi.
@@ -607,6 +669,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kendi çıktısını girdi sanma, aday tarama, açık Excel kitabı, COM
 
 ### Power Query şablonunda boş Kaynak hücresi "0" gösterdi
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** Bütçe Sapması · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)
 **Ne oldu:** Eksik endeks uyarılarında Kaynak sütunu boş olması gereken satırlarda "0" yazıyordu; kullanıcı 0 numaralı bir kaynak var sanabilirdi.
 **Kök neden:** Excel'de INDEX boş hücreyi 0 olarak döndürür. Python benzetimi boş metin verdiği için iki taraf farklıydı.
@@ -617,6 +680,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** INDEX boş hücre 0, &"", Power Query şablonu, benzetim ile Excel farkı
 
 ### Kişisel veri tespiti "KM" harfli plakayı ve numaralı sokağı kaçırdı
+**Etiket:** proje=sirdas · tarih=2026-12-14 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Sırdaş · otomatik kişisel veri tespiti (`src/core.js`, 14 Aralık 2026)
 **Ne oldu:** "35 KM 828" plaka sayılmıyordu; "Cumhuriyet Mahallesi 1203. Sokak No 4" adresi numaralı sokakta kesiliyor, kalan kısmı açık gidiyordu.
 **Kök neden:** Plaka kuralı birim karışmasın diye harf grubu "KM" olanları topluca atlıyordu. Adres kuralında sokak adı yalnız sözcük olabiliyordu; "1203." parçası ayırıcı listesinde yoktu. Tespitin ne kadar yakaladığını ölçen bir set yoktu, kural yalnız örnek cümlelerle denenmişti.
@@ -627,6 +691,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** recall ve kesinlik, etiketli ölçüm seti, plaka KM, numaralı sokak, kural tabanlı tespit
 
 ### Vitrin verisi bazı günler hiç geciken etiket üretmedi, duman testi tarihe göre düştü
+**Etiket:** proje=nabiz · tarih=2026-12-14 · ciddiyet=orta · bulan=ci-test · uygulanir=mcp
 **Nerede:** Nabız · vitrin örneği (`src/cekirdek/ornek.js`, 14 Aralık 2026)
 **Ne oldu:** Tarayıcı duman testi "Geciken" süzgecinde satır bekleyip 30 sn'de düştü. MCP v2 PR'ında görüldü ama `main`'de de aynıydı. Demo ziyaretçisi de o gün boş bir "Geciken" listesi görüyordu.
 **Kök neden:** Örnek her gün tarihle tohumlanıyor, kapanışlar rastgele. 14 Aralık'ta açık kırmızıların en eskisinin hedefi bugündü, geciken yoktu. Örneğin "gecikenler Murat Kaya'da birikir" sözü hiçbir yerde güvenceye alınmamıştı. Birim testleri sabit bir tarihte koştuğu için bunu göremedi.
@@ -637,6 +702,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tarihe bağlı test, tohumlu demo verisi, ardışık günler, flaky değil kök neden
 
 ### Okunamayan ya da ilgisiz dosya sessizce karşılaştırıldı, satırlar "Aynı" çıktı
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · `web/js/read.js` (readWorkbook), `web/js/core.js` (compare), arayüz (14 Aralık 2026)
 **Ne oldu:** Adı .xlsx'e çevrilmiş metin, PNG ya da boş çalışma kitabı hata vermeden "0 satır" okundu; öbür dosyanın her satırı "eklendi" göründü. Ortak sütunu olmayan iki dosyada satırlar sırayla eşlenip "2 Aynı" dendi; yeni sürümde ölçü sütunu kalkınca "İki sürüm aynı" yazdı.
 **Kök neden:** Okuyucu zip olmayan her şeyi CSV sayıyordu ve boş sonucu geçerli kabul ediyordu. Karşılaştırma "eşleşen sütun var mı, anahtar var mı" diye sormadan çalışıyordu; anahtar yokken bütün satırların anahtarı aynı ('') olduğundan sıra eşlemesine düşüyordu. "Aynı" yargısı yalnız satırlara bakıyor, kalkan sütunu görmüyordu.
@@ -647,6 +713,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** boş dosya, adı değişmiş dosya, ortak sütun yok, yanlış "aynı", Kıyas
 
 ### Aynı "değişen satır" sayısı dört yerde dört kuralla hesaplandı
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · `diffTables` (çip, liste), `bridge` (özet cümlesi, köprü), `export.js` (Özet sayfası) (14 Aralık 2026)
 **Ne oldu:** Tolerans 5000 iken çip "8 Değişen", özet ve köprü "12 satırda değişiklik" diyordu; Excel Özet'te ikisi yan yana duruyordu ve tolerans hiç yazılmıyordu. 1e12 → 1e12+1 değişen satır köprüde sayılıp listede görünmüyordu. Yalnız adı değişen satır çipte sayılıp cümlede sayılmıyordu.
 **Kök neden:** Liste `tol + 1e-9 × büyüklük` ile, köprü ham `!==` ile karşılaştırıyordu; 1e-9 göreli pay 1e12'de 1000 ediyordu. "Değişen" sözcüğü çipte "herhangi bir sütun", cümlede "izlenen sütun" anlamındaydı.
@@ -657,6 +724,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tek kaynak, tolerans, epsilon, kayan nokta, köprü, sayım tutarlılığı, Kıyas
 
 ### Ara toplam satırı veri sayıldı, toplam iki kez arttı
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · `toTable` toplam satırı kuralı (14 Aralık 2026)
 **Ne oldu:** "Ara Toplam" satırı veri satırı olarak karşılaştırıldı: Tutar toplamı 350 yerine 650, değişiklik +60 yerine +120. Not "\"Toplam\" ile başlayan 2 satır" diyordu, oysa ayrılanlar "Genel Toplam"dı.
 **Kök neden:** Kural yalnız `^(genel )?toplam|^(grand )?total` arıyordu; "Ara/Alt Toplam", "Subtotal" ve Excel Alt Toplam komutunun yazdığı "<değer> Toplam" eksikti. Not metni kuralı anlatıyordu, ayrılan satırları değil.
@@ -667,6 +735,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ara toplam, alt toplam, subtotal, çift sayım, Kıyas
 
 ### Bozuk ayar dosyası "Ayar uygulandı" deyip bütün eşleştirmeyi sildi
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · ayar yükleme (`app.js`), `core.missingNames` (14 Aralık 2026)
 **Ne oldu:** Dosyalarda olmayan sütun adlı `.kiyas.json` yüklenince "Ayar uygulandı" yazdı; bütün sütunlar "eşleşmesin" oldu, sonuç "69 Aynı" dedi ve anahtar onay kutuları kayboldu (yeniden seçilemedi).
 **Kök neden:** Ayar yalnız biçim olarak denetleniyordu (dizi, dize); adların bu dosyalarda olup olmadığına bakılmıyordu. Ayardan çıkmanın yolu yoktu.
@@ -677,6 +746,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ayar doğrulama, sessiz başarı, sıfırlama, Kıyas
 
 ### Değersiz formül hücresi 0 okundu
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Kıyas · `read.js` sheetRows (14 Aralık 2026)
 **Ne oldu:** Betikle ya da ERP ile yazılmış, Excel'de hiç açılmamış dosyada `<f>…</f><v></v>` hücreleri 0 okundu; eklenen satırın anahtarı ekranda ve Excel'de "0" göründü.
 **Kök neden:** Boş `<v>` için `Number('')` 0 döndürür; formülün hesaplanmış değeri olmadığı ayrıca ele alınmıyordu.
@@ -687,6 +757,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** formül, önbellek değeri, Number(''), xlsx okuyucu, Kıyas
 
 ### Türkçe ondalık "3,5" tolerans alanında 35 oldu
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · ayar paneli tolerans alanı (14 Aralık 2026)
 **Ne oldu:** `type="number"` alana "3,5" yazınca değer 35 oldu; "-5" ve "abc" sessizce 0 yapıldı.
 **Kök neden:** Değer `Number(el.value)` ile okunuyordu; Türkçe ondalık virgül ve geçersiz girdi için mesaj yoktu.
@@ -697,6 +768,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Türkçe ondalık, input type number, sessiz düzeltme, Kıyas
 
 ### Ayarlar değişti, ekrandaki ve inen veri eski ayarlarındı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=worker
 **Nerede:** Sentetik Veri Atölyesi · `web/js/app.js` (sonuç ve indirme, 14 Aralık 2026)
 **Ne oldu:** Senaryo Depo'ya ve Kirli sürüm Yok'a çevrilip yeniden üretilmeden "Zip olarak indir"e basılınca e-ticaret verisi ve `kirli/` klasörü indi; ekranda uyarı yoktu. Üretim hata verince (2019 tarihi, çok büyük boyut) önceki, ilgisiz sonuç ekranda ve indirilebilir kaldı.
 **Kök neden:** İndirme, Worker'daki son üretimi paketliyordu; formun o anki ayarlarıyla karşılaştıran bir durum yoktu. Hata yolunda Worker sonucu siliyor, ekran ise eski özeti göstermeye devam ediyordu.
@@ -707,6 +779,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eski sonuç, bayat veri, dışa aktarma, girdi imzası, hata yolu
 
 ### Geçersiz ayar sessizce düzeltilip üretildi
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Sentetik Veri Atölyesi · `web/js/uret.js` `tarifDuzelt`, `web/js/app.js`, tarif yükleme, `mcp/server.mjs` (14 Aralık 2026)
 **Ne oldu:** İade 999 → %30, -5 → %0; Özel boyut 5, 0, -100, boş → 10 sipariş; tohum -1 ve 1,5 → 1, boş → 0; boş Başlangıç → 2025-01-01; bütün hata türleri kaldırılınca 12 türün hepsi; hiç biçim seçilmeyince CSV+Excel+SQL; "uzay" senaryolu tarif → E-ticaret. Alan yazılan değeri göstermeye devam etti, ileti yoktu. Tohum 0 ile 1 aynı veriyi verdi. Özel 10.000.000 sekmeyi dakikalarca kilitleyip çökertti.
 **Kök neden:** Tek bir "düzelt" işlevi hem MCP'nin eksik alanını varsayılanla dolduruyor hem de kullanıcının yanlış girdisini sessizce kırpıyordu; ikisi ayrılmamıştı. Boyut sınırı yalnız üretimden sonra (satır sayısıyla) denetleniyordu. `Rng` 0 tohumunu 1'e çeviriyordu.
@@ -717,6 +790,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sessiz düzeltme, girdi doğrulama, uç değer, tarif yükleme, tohum
 
 ### Hata iletisi ve ayarların yarısı formun iç kaydırmasında saklı kaldı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/app.css` `.ayar`, `web/index.html` (14 Aralık 2026)
 **Ne oldu:** 1366×900'de ayar formu yapışkan ve kendi içinde kayıyordu (scrollHeight 1245, clientHeight 874); Kirli sürüm, Tohum, Biçimler ve Sütun adları ilk görünümde yoktu, kaydırma işareti yoktu. "Başlangıç bitişten sonra olamaz" iletisi formun altında, 1122 px'te çıktı; kullanıcı düğmeye basınca hiçbir şey olmadı sandı.
 **Kök neden:** Formu yapışkan yapmak için iç kaydırma verilmişti; hata iletisi yapışkan eylem çubuğunun dışında, kaydırılan alanın en altındaydı.
@@ -727,6 +801,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** iç kaydırma, yapışkan form, görünmeyen hata, eylem çubuğu
 
 ### İngilizce pakette cevap anahtarı ve sözlük Türkçe adlarla kaldı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=worker
 **Nerede:** Sentetik Veri Atölyesi · `web/js/disa.js` `anahtarCsv`, `web/js/paket.js` `sozlukMd`, `web/js/uret.js` kontrol adları (14 Aralık 2026)
 **Ne oldu:** Sütun adları İngilizce seçilince veri `product.csv` / `list_price` oldu, ama `error_key.csv` başlığı `satir_no,tablo,…` ve satırları `urun,liste_fiyati` kaldı; anahtar veriye bağlanamadı. Sözlükte "FK → kategori.kategori_id", tablo ve sütun açıklamaları, gerçekçilik kuralları, bütünlük kontrolü adları ("kategori: unique primary key") ve SQL açıklamaları ("-- department: 9 satır") Türkçe kaldı. İngilizce arayüzde sözlük sekmesi tamamen Türkçeydi.
 **Kök neden:** Dil seçimi yalnız sütun başlığı üretilen yerlerde uygulanmıştı; tablo/sütun adının metne gömüldüğü yerler (anahtar, FK metni, kontrol adı, açıklama) ham Türkçe adı kullanıyordu. Açıklamalar tek dilli dizeydi. Sözlük, arayüz dili yerine sütun diliyle bir kez üretiliyordu.
@@ -737,6 +812,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, çıktı yerleri, cevap anahtarı, veri sözlüğü, ad çevirisi
 
 ### İngilizce SQL betiği ayrılmış sözcükle tablo kurdu
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=vps
 **Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/eticaret.js`, `ik.js` İngilizce adlar, `web/js/disa.js` `sql` (14 Aralık 2026)
 **Ne oldu:** İngilizce sütun adlarıyla altı diyalektin hepsi `CREATE TABLE return (` ve `CREATE TABLE leave (` yazdı (tırnaksız); SQL Server ve MySQL'de RETURN, MySQL'de LEAVE ayrılmış, betik çalışmaz. Oracle'da `date` ve `level` sütunları da ayrılmış.
 **Kök neden:** İngilizce adlar okunurluğa göre seçilmiş, ayrılmış sözcük listesine karşı denetlenmemişti; test yalnız SQLite'ta (ayrılmış sözcüklere hoşgörülü) çalıştırıyordu.
@@ -747,6 +823,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ayrılmış sözcük, SQL diyalekti, tablo adı, Oracle, MySQL
 
 ### Kirli sürümde bulunacak bir hata olmayan "hatalar" ve sınırda anahtarsız kopyalar
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/js/kirlet.js` (14 Aralık 2026)
 **Ne oldu:** "Metin olarak sayı" kayıtlarının 33/159'unda kirli metin CSV'deki temiz yazımla aynıydı (1604,45 → 1604,45; 729,90 Türkçe CSV'de sıradan sayı). "Büyük-küçük harf" bazen Türkçe harfi de düşürdü (Özdemir → OZDEMIR). 0 indirim 0,01 yapılıp "aykırı" sayıldı. Gerçekten boş (NULL) kirli hücre anahtarda "NULL" yazıldı; "NULL" metni olan hücreden ayrılamadı. Ağır düzey büyük veride 200.000'de sessizce durdu; sınırdan sonra kopya satırlar veriye eklenip anahtara yazılmadı.
 **Kök neden:** Kirletme, değerin bellekteki hâline göre "farklı mı" diye bakıyordu, dosyada (CSV, iki dil) nasıl görüneceğine göre değil. Sınır denetimi hücre hataları için vardı, kopya satır ekleme yolunda yoktu.
@@ -757,6 +834,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kirli veri, cevap anahtarı, ayırt edilebilirlik, NULL, sınır
 
 ### Temiz İK verisinde çakışan izinler, izinde devamsızlık ve asgari ücretin altında ücret; kontroller "hepsi geçti" dedi
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/ik.js` (14 Aralık 2026)
 **Ne oldu:** Aynı kişinin birebir aynı iki onaylı yıllık izni ve 217 çakışan onaylı izin vardı; 140 geç gelme/devamsızlık kaydı onaylı izin gününe düşüyordu. Dönem başında yarısı geçmiş hizmet yılının bütün izni dönemin ilk aylarına sıkışıp bir takvim yılında 36-37 güne çıkıyordu. 2026'da işe giren aktif çalışan 25.020 TL alıyordu (2023 bandından, zamsız). Doğrulama sekmesi bütün kontrollerin geçtiğini söylüyordu.
 **Kök neden:** İzin, devamsızlık ve ücret ayrı döngülerde üretiliyor, kişinin dolu günleri ortak tutulmuyordu; senaryo kontrolleri bu çakışmaları aramıyordu. Dönem içi işe alımın ücreti dönem başı bandından çekiliyordu.
@@ -767,6 +845,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çakışma, izin, devamsızlık, ücret bandı, zam, bütünlük kontrolü
 
 ### Bir siparişin satırları saatler arayla, birkaç toplayıcıda ve iki depoda toplandı; iade edilen siparişin ödemesi onaylı kaldı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/depo.js`, `eticaret.js` (14 Aralık 2026)
 **Ne oldu:** Depo verisinde 14.050 siparişin 4.254'ü birden çok toplayıcıda, 1.763'ü iki depoda; en uzun sipariş 2.631 dakikaya yayılıyordu. E-ticarette tamamen iade edilen 161 siparişin ödemesi "Onaylandı" kaldı (iptallerinki "İade edildi" idi).
 **Kök neden:** Sipariş numarası bütün depo ve toplayıcılar için tek sayaçla, görev sırasından bağımsız artıyordu; boş zaman da satırların arasına rastgele dağıtılıyordu. İade sonucu sipariş durumuna yazılıyor, ödeme satırına yansıtılmıyordu.
@@ -777,6 +856,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sipariş bütünlüğü, toplama, iade, ödeme durumu, çapraz kontrol
 
 ### Cevap anahtarı süzgeci yalnız ekrana ilk gelen 500 kayıtta arıyordu; kirli hücrenin temiz değeri yalnız fareyle görünüyordu
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=worker
 **Nerede:** Sentetik Veri Atölyesi · `web/js/worker.js`, `web/js/app.js` (14 Aralık 2026)
 **Ne oldu:** "Tarih sırası hatası 12" süzgecine basınca "İlk 0 kayıt gösteriliyor · toplam 12" yazdı, tablo boştu. Kirli önizlemede temiz değer yalnız `title` ile (fare üzerine gelince) görünüyordu; klavye, dokunma ve ekran okuyucu ulaşamıyordu. Doğrulamada hedef sapınca özet yine "hepsi geçti" diyordu ve tolerans yazmıyordu.
 **Kök neden:** Worker ana sayfaya anahtarın ilk 500 kaydını gönderiyor, süzgeç bunun içinde arıyordu. Bilgi yalnız `title` niteliğine konmuştu.
@@ -787,6 +867,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** süzgeç, örneklem, title, klavye erişimi, doğrulama özeti
 
 ### Kısa dönemde bütün kadro "yeni başlayan" sayıldı, Ocak zammı iki kez uygulandı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=kritik · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · depo kadro üretimi ve İK ücret zaman çizelgesi (14 Aralık 2026)
 **Ne oldu:** Depo dönemi boyuta bağlanınca (Küçük 1 ay) dönem başındaki toplayıcıların hepsi öğrenme eğrisinde göründü: hız %20 düşük, hata oranı 2,5 kat çıktı. İK'da dönem yıl ortasında başlayınca Ocak zammı iki kez işlendi.
 **Kök neden:** Kıdem, kişinin işe giriş tarihinden değil dönem başlangıcından sayılıyordu; zam takvimi dönem başını bir "Ocak" gibi ele alıyordu. Uzun varsayılan dönemde (22 ay) etki seyreldiği için görünmüyordu.
@@ -797,6 +878,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kıdem, öğrenme eğrisi, zam takvimi, dönem sınırı, Sentetik Veri Atölyesi
 
 ### Arşive giden işe bağlı engel her kaydı kilitledi
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/workspaceModel.js`, `src/shared/workspaceService.js` (15 Aralık 2026)
 **Ne oldu:** Portföy demosunda ilk kayıt 22 kapanmış işi arşive taşıdı. İptal edilmiş p42'ye bağlı açık engel e2 arayüzden düştü ve sonraki her kayıt (hızlı ekleme, Başlat, Yeniden aç) 400 "Engel görevi aynı projede olmalı." aldı; yenileme de düzeltmedi. Hata alan kayıtta önceki "İş eklendi…" iletisi hatanın yanında kaldı.
 **Kök neden:** Yapı denetimi her kayıtta bütün engelleri yalnız aktif işlere karşı denetliyordu; arşivleme denetimden sonra yapıldığı için ilk kayıt geçiyor, sonrakiler düşüyordu. Görünürlük süzgeci de bağlı işi arşivde olan engeli gizliyordu. Arşiv (pusula #37) eklenirken engel–iş bağı gözden geçirilmemişti.
@@ -807,6 +889,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, arşiv, engel, validateStructure, 400, Engel görevi aynı projede olmalı, kilitlenen kayıt, başarı iletisi
 
 ### "Üye ekle" var olan üyeyi sessizce ezdi
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/workspaceService.js` (15 Aralık 2026)
 **Ne oldu:** "YUSUF@example.test" ile "Üye ekle" denince ekran "Ekip üyesi kaydedildi" dedi ama kimse eklenmedi; Yusuf Durak'ın adı ve bölümü formdaki değerlerle ezildi, 5 ekip kartının yöneticisi değişti.
 **Kök neden:** Ekleme ile düzenleme aynı uçtan geçiyordu; adres küçük harfe çevrilince var olan üye bulunup formdaki verilerle güncelleniyordu.
@@ -817,6 +900,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, üye ekle, e-posta, büyük/küçük harf, upsert, sessiz ezme
 
 ### Arşiv kuralı yalnız ilk kayıtta uygulanınca sayılar sıçradı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `server/demo.js`, `src/shared/workspaceService.js` (15 Aralık 2026)
 **Ne oldu:** Yeni portföy demosunda Arşiv "0 iş" diyordu ama 22 kapanmış iş 30 günü geçmişti. İlgisiz ilk kayıt bunları birden taşıdı: "108 toplam iş" 86'ya, bir projenin ilerlemesi 8/15'ten 7/14'e düştü.
 **Kök neden:** Arşivleme yalnız kayıtta ve saatlik taramada çalışıyordu; örnek alan eski tarihli veriyle açılıyor, kural ilk yazıma kadar uygulanmıyordu.
@@ -827,6 +911,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, arşiv, 30 gün, demo alanı, archiveNow, sayı sıçraması, yan etki
 
 ### Engeller 3 derken panolar 2 saydı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/taskRules.js`, `src/screens/RecordsPage.jsx`, `src/screens/TaskDrawer.jsx` (15 Aralık 2026)
 **Ne oldu:** Engeller ekranında 3 engel "Çözüm bekliyor" görünüyordu; proje kartları ve Ekip panosu "Engelli 2" sayıyordu. Üçüncü engel iptal edilmiş işe bağlıydı.
 **Kök neden:** Engeller ekranı yalnız `resolved` alanına bakıyordu; sayılar açık işe bağlı engeli sayıyordu. Aynı kavram iki ayrı kuralla hesaplanıyordu.
@@ -837,6 +922,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, engel, Engelli, sayım tutarlılığı, iptal edilmiş iş, blockerState
 
 ### Excel'de engel notu boş, "Gecikti" hiç "Hayır" değil
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/lib/exportTasks.js`, `src/shared/exportRules.js` (15 Aralık 2026)
 **Ne oldu:** "Bekleme / engel notu" sütunu açık engeli olan işte bile boştu; "Gecikti" 42 satırda "Evet", 66 satırda boştu.
 **Kök neden:** Sütun yalnız `waitingNote` alanını yazıyordu, engeller ayrı listede duruyor; "Gecikti" için yanlış durumda boş dize dönüyordu.
@@ -847,6 +933,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, Excel, dışa aktarım, engel notu, Gecikti, Hayır
 
 ### Tamamlanmış örnek işte tarih yoktu
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/portfolio.json` (15 Aralık 2026)
 **Ne oldu:** Tamamlanmış görünen bir örnek işin tamamlanma tarihi yoktu (Excel "Tamamlanma" boş); oluşturma tarihi oturumun açıldığı an oluyordu.
 **Kök neden:** Veri setinde `createdAt` ve `completedAt` boştu; açılıştaki normalleştirme boş `createdAt`'i "şimdi" ile dolduruyor.
@@ -857,6 +944,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, örnek veri, portföy, completedAt, createdAt, tutarlılık
 
 ### Otomatik onay demo alanında hiç çalışmadı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `server/demo.mjs`, `lib/domain.mjs` (15 Aralık 2026)
 **Ne oldu:** Süresi dolan kayıt "Onay bekliyor · Otomatik onay süresi doldu" olarak kaldı; yalnız "Kuralları çalıştır" ile onaylandı ve işlem geçmişine düğmeye basan kişinin adıyla yazıldı.
 **Kök neden:** Dakikalık zamanlayıcı yalnız ana veritabanını işliyordu, demo alanları ayrı dosyalardı. `runRules` olayı çağıranın adına kaydediyordu.
@@ -867,6 +955,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, otomatik onay, zamanlayıcı, demo alanı, tembel çalıştırma, aktör Sistem
 
 ### Örnek alanda karar vereni olmayan karar ve süresinden önce sistem onayı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/domain.mjs` (seed, sampleHistory), `lib/dashboard.mjs` (15 Aralık 2026)
 **Ne oldu:** Üç kararın karar vereni yoktu ve onay süresi raporu onları sessizce dışarıda bıraktı (26 ≠ 29). Sistem onayları bir yöneticiye yazılmış ve süresinden önce tarihliydi; iki kayıt girilmeden günler önce onaya gönderilmiş görünüyordu.
 **Kök neden:** Örnek üreteç alanları birbirinden bağımsız dolduruyordu; iş kuralları (karar ile zaman birlikte, sistem onayı süre dolunca) örnek veride uygulanmıyordu. Rapor eksik alanlı kaydı sessizce eliyordu.
@@ -877,6 +966,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, örnek veri, seed, karar veren, sistem onayı, zaman sırası, sessiz dışlama
 
 ### Puantaj şablonu değiştirilmeden yüklenince gerçek puantajı ezdi
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/import.mjs`, `lib/domain.mjs`, `app/ui.tsx`, `app/bulk.tsx` (15 Aralık 2026)
 **Ne oldu:** Şablonda bugünün tarihli, gerçek sicilli (1001, 1003, 1002) örnek satırlar vardı. Yüklenince bir personelin 07:30–18:30 kaydı "3,5 sa"ya düştü, bir başkası "İzinli" oldu.
 **Kök neden:** Örnek satırlar gerçek veriden ayırt edilemiyordu ve içe aktarma onları gerçek satır gibi kabul ediyordu.
@@ -887,6 +977,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, şablon, örnek satır, içe aktarma, puantaj, veri ezme
 
 ### Reddedilen uyumsuz kayıt raporda "Açık" göründü
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/reports.mjs` (uyumsuz) (15 Aralık 2026)
 **Ne oldu:** Reddedilen kayıt raporun listesinde "Açık · Reddedildi" göründü; aynı raporun türe göre tablosu ve dönem özeti onu saymadı.
 **Kök neden:** Tek rapordaki üç yer üç ayrı dahil etme kuralı kullanıyordu; liste `isActive` süzgecini atlamıştı.
@@ -897,6 +988,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, uyumsuz destek, reddedilen kayıt, tutarsız sayım, dahil etme kuralı
 
 ### Birim raporunda aynı kayıt bir hücrede iki kez sayıldı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/dashboard.mjs` (byDept), `lib/reports.mjs` (15 Aralık 2026)
 **Ne oldu:** Bekleyen, reddedilen ve iptal sütunlarının toplamı gerçek sayının iki katıydı ve bu hiçbir yerde söylenmiyordu; üst düzeyde aynı birim içindeki kayıt aynı hücrede iki kez sayılıyordu.
 **Kök neden:** Hücre "veren kayıtlar + alan kayıtlar" diye toplanıyordu. Bölüm düzeyinde bu bilinçli bir sayım, ama üst düzeyde aynı kayıt iki tarafta da kalıyordu.
@@ -907,6 +999,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, çift sayım, birim raporu, hiyerarşi, toplama düzeyi
 
 ### Excel "Girildi" UTC tarihini yazdı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/reports.mjs` (liste) (15 Aralık 2026)
 **Ne oldu:** Türkiye'de 00:00–03:00 arasında girilen kayıt Excel'de bir önceki gün görünüyordu; ekrandaki "Giriş" ile çelişiyordu.
 **Kök neden:** `createdAt.slice(0, 10)` ISO dizgisinin UTC tarihini alıyor; giriş gecikmesi doğru yardımcıyı (Europe/Istanbul) kullanıyordu, liste kullanmıyordu.
@@ -917,6 +1010,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, UTC, Europe/Istanbul, slice(0,10), Excel, gün kayması
 
 ### ISO tarih metni 11 Şubat okundu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `shiftflow/engine/values.py` (15 Aralık 2026)
 **Ne oldu:** CSV ya da Excel metin hücresindeki "2026-11-02 09:15" 11.02.2026 diye okundu; filtre değeri "2026-11-03" 11 Mart sayıldı ve filtre bütün satırları geçirdi. Uyarı çıkmadı.
 **Kök neden:** Bütün tarih çözümlemesi `pd.to_datetime(..., dayfirst=True)` ile yapılıyordu; pandas bu seçeneği ISO metne de uygulayıp yyyy-dd-mm okuyor.
@@ -927,6 +1021,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, dayfirst, ISO 8601, yyyy-mm-dd, gün/ay karışması, sessiz yanlış tarih
 
 ### Listede olmayan iki kişi tek satırda birleşti
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `web/sfweb.py` örnek akış (15 Aralık 2026)
 **Ne oldu:** Personel listesinde olmayan P019 ve P020 "Listede yok / Listede yok" adıyla tek satırda (1.751 adet) toplandı; sıralamada tek kişi gibi göründü, Excel'e de öyle aktarıldı.
 **Kök neden:** Özet yalnız Eşleştir'den gelen ada göre grupluyordu; eşleşmeyenler aynı sabit metni aldığı için kimlikleri kayboldu.
@@ -937,6 +1032,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, eşleşmeyen kayıt, sabit yer tutucu, grup anahtarı, kimlik kaybı
 
 ### Tarayıcı demosu masaüstünden geri kaldı, iki arayüzün Excel çıktısı ayrıştı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=yuksek · bulan=kullanici · uygulanir=masaustu
 **Nerede:** ShiftFlow · `web/app.js`, `shiftflow/engine/session.py` (15 Aralık 2026)
 **Ne oldu:** Motorun 28 adımından 14'ünün demoda formu yoktu (Birleştir, Dönem filtresi, Kural tablosu…); masaüstünde kurulan çok koşullu filtre demoda düzenlenemiyordu. Tarama düzeltmeleri yalnız demoya girdiği için "Rapor bilgisi" sayfası, bütün adım uyarıları ve İngilizce Excel etiketleri yalnız demoda vardı; aynı akış iki arayüzde farklı kitap üretiyordu.
 **Kök neden:** Ortak motorun üstündeki iki arayüz ayrı ayrı geliştirildi; bir yüze eklenen özelliğin öteki yüzde karşılığını arayan bir denetim yoktu. Demoya özgü kod (`sfweb.py`) masaüstünün kullanmadığı yardımcılar biriktirdi.
@@ -947,6 +1043,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, masaüstü, tarayıcı demosu, Pyodide, özellik eşitliği, iki arayüz, ayrışma, Excel çıktısı
 
 ### Excel toplam satırı Adet/Saat oranını topladı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `shiftflow/engine/excel_out.py` (15 Aralık 2026)
 **Ne oldu:** "Toplam" satırı Adet/Saat ve Kg/Adet sütunlarına `SUBTOTAL(109,…)` yazdı (≈21.597,7); aynı satırda "Hata %" boştu.
 **Kök neden:** Toplanmayacak sütunlar adından tanınıyordu ve liste "/" ile yazılan birim başına oranları içermiyordu.
@@ -957,6 +1054,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, ALTTOPLAM, SUBTOTAL 109, oran toplamı, toplam satırı
 
 ### İngilizce arayüzde "1,000" 1,0 okundu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `web/sfweb.py`, `web/app.js` (15 Aralık 2026)
 **Ne oldu:** İngilizce demoda "Toplanan Adet > 1,000" filtresi 186 satırın hepsini uyarısız geçirdi.
 **Kök neden:** Motor sayıları Türkçe kurala göre okuyor (virgül ondalık); arayüz dili İngilizce olunca kullanıcının yazdığı değer o dilin yazımıyla çözülmüyordu.
@@ -967,6 +1065,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, binlik ayırıcı, yerel ayar, ondalık virgül, i18n girdi
 
 ### Adım kapatılınca bağlı özet eski sonucu gösterdi
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `shiftflow/engine/session.py` `_final_sig` (15 Aralık 2026)
 **Ne oldu:** "Vardiya verisi"nde Eşleştir kapatıldı; Ad Soyad ve Ekip kalktığı hâlde "Personel performansı" ✓ ile eski adlı satırları gösterdi ve Excel'e aktardı.
 **Kök neden:** Bağlı kümenin önbellek anahtarı üst kümenin `_final_sig` değerinden kuruluyordu ve bu imza kapalı adımı, parametreleri ve katı doğrulamayı saymıyordu; `_compute` sayıyordu, iki imza ayrılmıştı.
@@ -977,6 +1076,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, önbellek geçersizleştirme, bayat sonuç, bağımlı veri kümesi, imza
 
 ### Portföy demosu sabit tarihle açıldı: Benim panom boş, açık işlerin %86'sı gecikmiş
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/portfolioData.js`, `src/shared/portfolio.json`, `server/demo.js` (15 Aralık 2026)
 **Ne oldu:** Ziyaretçi açılışta boş Benim panom gördü (49 açık işin hepsi Yusuf Durak'taydı). Ekip panosu "Geciken 42 · Bugün teslim 0 · Son 7 günde 0" diyordu. Fikir havuzunun 8 terminsiz fikri sahte terminle "Geciken" sayılıyordu.
 **Kök neden:** Örnek veri kaydedildiği günün tarihleriyle açılıyordu, demo kullanıcısına iş atanmamıştı, fikirlere veri setinde termin verilmişti.
@@ -987,6 +1087,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, demo, örnek veri, sabit tarih, göreli tarih, Benim panom boş, fikir havuzu
 
 ### Pusula formları sunucu kuralını söylemedi: Bağlı iş, gizli Başlangıç, sınırsız tahmin, zorunlu termin
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/screens/ModalHost.jsx`, `src/App.jsx`, `src/shared/workspaceModel.js` (15 Aralık 2026)
 **Ne oldu:** Engel formunda "Bağlı iş" projeden bağımsız ~109 işlik aranamaz listeydi. Geçmiş terminli iş formda olmayan "Bitiş zamanı" iletisiyle reddedildi. Tahmini emek −30 ve 99 999 999 kabul edildi, yalnız "İstek işlenemedi." çıktı. "Her gün" tekrarında termin "isteğe bağlı" yazıyordu ama zorunluydu. "Termini revize et"te ön ayar "Mevcut termin"i de değiştirdi.
 **Kök neden:** Form seçenekleri, sınırları ve yardım metinleri sunucu kurallarından ayrı yazılmıştı; Başlangıç gizli alanda formun açıldığı anla doluyordu; "Mevcut termin" düzenlenen kopyadan okunuyordu.
@@ -997,6 +1098,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, iş formu, Bağlı iş, Başlangıç, geçmiş termin, estimatedMinutes, tekrar, Mevcut termin
 
 ### Pusula araması Türkçe harfleri katlamadı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/search.js`, `src/components/GlobalSearch.jsx` (15 Aralık 2026)
 **Ne oldu:** "isbasi" ve "ISBASI" aramaları "Eşleşen iş yok." dedi; yalnız "işbaşı" buldu.
 **Kök neden:** Her arama kutusu kendi `toLocaleLowerCase('tr')` çağrısını yapıyordu; bu ş/s, ı/i eşlemez.
@@ -1007,6 +1109,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, arama, Türkçe harf, katlama, foldSearch
 
 ### Ekip kartı ekip yöneticisini alan rolüyle aynı sözcükle yazdı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/components/TeamHub.jsx` (15 Aralık 2026)
 **Ne oldu:** Bütün ekip kartları "Yönetici: Yusuf Durak" diyordu; kişi listesi onu "Ekip üyesi", ziyaretçiyi "Yönetici" gösteriyordu.
 **Kök neden:** Kart ekip yöneticisini (`team.leads`) alan rolüyle (`owner` = "Yönetici") aynı sözcükle yazıyordu; İngilizcede iki ayrı sözcük vardı, Türkçede yoktu.
@@ -1017,6 +1120,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, Ekipler, Yönetici, ekip yöneticisi, terim çakışması
 
 ### Aynı sayıyı farklı kuralla sayan ekranlar: genel bakış, kontrol listesi, personel raporu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `app/ui.tsx`, `lib/domain.mjs`, `lib/dashboard.mjs` (15 Aralık 2026)
 **Ne oldu:** Genel bakış "Onay bekleyen 2", rozet ve gelen kutusu 1 diyordu. Gelecek tarihli planlı kayıt "Puantaj verisi yok" uyarısı verdi. Kontrol listesi geri çekilen kaydı gösterdi, başlık sayısı satırları tutmadı. Personel raporu bekleyen kaydın uyumsuzluğunu "kesinleşen" tablosunda saydı.
 **Kök neden:** Her yer kendi süzgecini kullanıyordu; eksik puantaj gün bitmeden uyarı sayılıyordu.
@@ -1027,6 +1131,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, tutarsız sayım, rozet, gelen kutusu, puantaj uyarısı, kesinleşen
 
 ### Kayıt durumu kurallarında boşluklar: değişmeden yeniden onay, geçmişe planlanan kayıt, geçerli görünen eski karar
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/domain.mjs`, `app/ui.tsx` (15 Aralık 2026)
 **Ne oldu:** Değişiklik yapılmadan "Onaya gönder" onaylı kaydı yeniden onaya düşürdü (Kesinleşen 23→22). Geçmiş tarihli "Planlanan" kayıt kabul edildi ve hiç kesinleşmedi. Geri çekilen kaydın ayrıntısında eski karar geçerliymiş gibi duruyordu.
 **Kök neden:** Kural tek yönlü yazılmıştı; gönderimde değişiklik aranmıyordu; ayrıntı ekranı alanları durumdan bağımsız basıyordu.
@@ -1037,6 +1142,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, onay, planlanan, gerçekleşen, simetrik kural, geri çekme, karar geçmişi
 
 ### Destek listesi giriş sırasıyla geldi; başlık satırlı puantaj okunamadı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/domain.mjs` (sortSupports), `lib/import.mjs` (detectHeaderRow) (15 Aralık 2026)
 **Ne oldu:** "DESTEK / TARİH" sütunlu liste giriş sırasıyla geliyordu ve sıralama yoktu. Üstünde başlık satırı olan puantajda sütunlar "__EMPTY" diye geldi.
 **Kök neden:** Liste diziyi olduğu gibi gösteriyordu; içe aktarma ilk satırı başlık sayıyor ve kütüphane yer tutucu adlarını gösteriyordu.
@@ -1047,6 +1153,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, sıralama, puantaj, içe aktarma, başlık satırı, __EMPTY
 
 ### WMS başlık satırı ve tek bozuk hücre sütun tipini bozdu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** ShiftFlow · `shiftflow/engine/io.py`, `shiftflow/engine/values.py` (15 Aralık 2026)
 **Ne oldu:** Üstünde rapor adı olan dosyada başlık rapor adı sayıldı, bütün sütunlar metin oldu. Tek bir "xxx" ya da "TOPLAM" hücresi "Tarih"i uyarısız metne çevirdi.
 **Kök neden:** Okuma ilk dolu satırı başlık sayıyordu; tip tahmini "hepsi tarih değilse metin" kuralına bağlıydı ve bildirim yoktu.
@@ -1057,6 +1164,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, başlık satırı, tip tahmini, sessiz metne dönüşme, TOPLAM satırı
 
 ### ShiftFlow Excel'inde yazım uyarısı kayboldu, Genel Toplam filtreye girdi
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `shiftflow/engine/excel_out.py`, `shiftflow/engine/session.py` (15 Aralık 2026)
 **Ne oldu:** Pivot "A Blok / A Blok  / a blok"u üç satır yazdı, dosyada not yoktu. "Bu adım için sorma" adımı ✓ yaptı. Otomatik filtre Genel Toplam'ı kapsadığı için sıralayınca toplam verinin arasına karıştı.
 **Kök neden:** Uyarılar yalnız ekranda yaşıyordu; "sorma" uyarıyı siliyordu; filtre aralığı son satıra kadar kuruluyordu.
@@ -1067,6 +1175,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, AutoFilter, Genel Toplam, uyarı kaybı, bir daha sorma
 
 ### Filtre ile Eşleştir farklı metin kuralı kullandı; saatli tarihte "eşittir" 0 satır verdi
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `shiftflow/engine/operations.py` `condition_mask` (15 Aralık 2026)
 **Ne oldu:** "Bölge eşittir A Blok" 'a blok'u aldı ama 'A Blok 'u düşürdü; Eşleştir ikisini de eşledi. "Tarih eşittir 03.11.2026" saatli sütunda 0 satır verdi.
 **Kök neden:** Filtre yalnız küçük harfe çeviriyordu, kırpmıyordu; tarih karşılaştırması 00:00'ı arıyordu.
@@ -1077,6 +1186,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, büyük/küçük harf, baş/son boşluk, tarih-saat, gün karşılaştırması
 
 ### İndirilen ShiftFlow akışı geri yüklenemedi
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `web/sfweb.py`, `web/app.js` (15 Aralık 2026)
 **Ne oldu:** "Akışı indir" ile alınan JSON'u demoya geri açacak yol yoktu.
 **Kök neden:** Dışa aktarma eklenirken içe aktarma yazılmadı.
@@ -1087,6 +1197,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, gidiş-dönüş, JSON içe aktarma, kaynak bağlama
 
 ### Hata iletisi olmayan "üzerine yaz"ı önerdi; Eşleştir anahtarı Tarih'e düştü
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** ShiftFlow · `web/app.js` (15 Aralık 2026)
 **Ne oldu:** Ad çakışmasında ileti "'üzerine yaz'ı işaretleyin" dedi ama demo diyaloğunda böyle bir kutu yoktu. Eşleştir'de varsayılan anahtar ilk sütun (Tarih) olduğu için bütün satırlar eşleşmedi.
 **Kök neden:** Motor iletisi masaüstü diyaloğuna göre yazılmıştı; anahtar varsayılanı iki tablonun ortak sütununa bakmıyordu.
@@ -1097,6 +1208,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, çıkmaz hata iletisi, üzerine yaz, varsayılan anahtar
 
 ### Adı değişen sütun her sekmede başka adla göründü
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Kıyas · `web/js/app.js` renderTable, `web/js/export.js` diffSheets, `web/js/i18n.js` summaryText, `mcp/server.mjs` (14 Aralık 2026)
 **Ne oldu:** Mart dosyasında "Tutar" sütununun adı "Tutar (TL)" olmuştu. Eklenenler sekmesi ve Excel'in Eklenenler sayfası "Tutar (TL)", Kalkanlar sekmesi ve sayfası "Tutar", Değişenler "Tutar (eski)" yazıyordu; aynı ölçü üç adla göründü, Excel'de sayfalar arası süzme ve karşılaştırma bozuldu.
 **Kök neden:** Her ekran adı kendi baktığı dosyanın sütunundan alıyordu (kalkan satır eski dosyadan, eklenen yeni dosyadan); "eşlenen sütunun görünen adı" diye tek bir kaynak yoktu.
@@ -1107,6 +1219,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sütun adı, yeniden adlandırma, tek kaynak, dışa aktarım, Kıyas
 
 ### Yinelenen anahtar uyarısı hangi anahtar olduğunu söylemedi
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · `core.diffTables`, `i18n.resultNotes` (14 Aralık 2026)
 **Ne oldu:** "Eski dosyada 1, yeni dosyada 1 yinelenen anahtar var; bunlar sırayla eşlendi" yazıyordu ama hangi anahtar olduğu ve tabloda "X1 · Tutar 50 → 70" satırının iki X1'den hangisi olduğu görünmüyordu; kullanıcı sonucu kaynak dosyada doğrulayamıyordu.
 **Kök neden:** Fark hesabı yinelenmeyi yalnız var/yok olarak döndürüyordu; tekrar sırası ve sayıları eşleştirme sırasında bilinip atılıyordu.
@@ -1117,6 +1230,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yinelenen anahtar, sıra eşlemesi, izlenebilirlik, uyarı metni, Kıyas
 
 ### Kısmen boş sütun bileşik anahtara hiç aday olmadı
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · `core.guessKey` (14 Aralık 2026)
 **Ne oldu:** "Grup" yinelenirken "Grup + Kod" satırları benzersiz kılıyordu, ama bir satırda Kod boş olduğu için araç "hiçbir kombinasyon benzersiz değil" deyip yinelenen "Grup" ile sırayla eşledi.
 **Kök neden:** Aday süzgeci (%2'den çok boş sütun aday olmaz) tek anahtar için konmuştu, bileşik anahtara da aynen uygulandı. Boş değer tek başına satırı tanımlamaz, ama dolu bir sütunun yanında ayırt edici olabilir.
@@ -1127,6 +1241,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** anahtar tahmini, bileşik anahtar, boş değer, aday süzgeci, Kıyas
 
 ### Ondalık sayısı değere göre değişti, toplamlar aynı cümlede farklı yazıldı
+**Etiket:** proje=kiyas · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Kıyas · `i18n.summaryText`, köprü ve dağılım tablosu (14 Aralık 2026)
 **Ne oldu:** "1.131.547,65 → 1.100.559,7": aynı para sütununun iki toplamı aynı cümlede iki ve bir ondalıkla yazıldı; CSV'de "2.000,00" görünen sütunun toplamı "3.334,4" oldu.
 **Kök neden:** Sayı biçimi "en çok 2 ondalık" diyordu, "en az" değil; sondaki sıfır düşüyordu. Sütunun kendi hassasiyeti (kaynakta kaç ondalık) hiç ölçülmüyordu.
@@ -1137,6 +1252,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ondalık, sayı biçimi, Intl.NumberFormat, minimumFractionDigits, Kıyas
 
 ### Yönetici ayrıldı, ekibi ayrılmış kişiye bağlı kaldı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/ik.js` devir döngüsü (14 Aralık 2026)
 **Ne oldu:** İK verisinde 10 aktif çalışanın `yonetici_id`'si işten ayrılmış birini gösteriyordu (ör. 57, 58, 60 → 67, ayrılış 2026-10-23). Bütünlük kontrolleri "hepsi geçti" dedi.
 **Kök neden:** Ayrılanın ekibini yeniden atayan döngü, "yerine gelen kişi dönem içinde başlıyorsa" koşulunun içine yazılmıştı. Dönemin son 2-6 haftasında ayrılan yöneticinin yerine kimse gelmediği için ekibi hiç yeniden atanmadı. Yabancı anahtar kontrolü yalnız "kayıt var mı" diye baktığı için ayrılmış kişiye bağlılık geçerli görünüyordu.
@@ -1147,6 +1263,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yönetici ataması, pasif kayıt, sarkan referans, yabancı anahtar, etkinlik tarihi, İK
 
 ### Yaş kuralı yanlış güne göre uygulandı: 16 yaşında kayıt, 70 yaşında aktif çalışan
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/eticaret.js` müşteri üretimi, `ik.js` işe alım (14 Aralık 2026)
 **Ne oldu:** 12 müşteri kayıt olduğunda 16-17 yaşındaydı ve sonra kredi kartıyla taksitli alışveriş yaptı. İK'da aktif bir çalışan dönem sonunda 70,7 yaşındaydı.
 **Kök neden:** Müşterinin yaşı sipariş yılına göre "en az 18" yapılıyordu; kayıt tarihi siparişten 400 güne kadar önce olabildiği için kayıt anındaki yaş 16-17 kalıyordu. İK'da yaş üst sınırı (62) işe giriş gününe uygulanıyordu; uzun kıdemli kişi dönem sonunda sınırı çok aşıyordu. İki kural da kuralın geçerli olduğu güne değil, kodda elde olan tarihe bağlanmıştı.
@@ -1157,6 +1274,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yaş sınırı, referans tarihi, kayıt tarihi, dönem sonu, sentetik veri
 
 ### Alıştırma için eklenen hata uzunluğundan belli oluyordu
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · `web/js/kirlet.js` yetim kayıt (14 Aralık 2026)
 **Ne oldu:** Kirli sürümdeki "yetim kayıt" hatalarının hepsi 9 haneli sayıydı (923536840; gerçek müşteri numaraları 1-2.639). Öğrenci JOIN yazmadan, yalnız sayının uzunluğuna bakarak hepsini buluyordu; alıştırmanın amacı (yabancı anahtar denetimi) işlemiyordu.
 **Kök neden:** Hata eklenirken yalnız "kesinlikle var olmayan bir değer" şartı düşünüldü; değerin gerçek veriye benzemesi şartı yoktu. Test de yalnız "değer hedef tabloda yok mu" diye bakıyordu.
@@ -1167,6 +1285,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kirli veri, yetim kayıt, alıştırma tasarımı, inandırıcı hata, yabancı anahtar
 
 ### İngilizce paketin dosya adları Türkçe kaldı (dil seçimi ikinci kez yarım uygulandı)
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-14 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=worker, mcp
 **Nerede:** Sentetik Veri Atölyesi · `web/js/paket.js`, `disa.js`, `worker.js` (14 Aralık 2026)
 **Ne oldu:** 0.2.0'da İngilizce pakette cevap anahtarı, sözlük ve SQL İngilizceye çevrildi; ama zip `sentetik-eticaret-2026.zip`, içinde `tarif.json`, `eticaret.xlsx`, `*_ham.sql` ve `_ham` tablolar Türkçe kaldı.
 **Kök neden:** Dosya adları dört ayrı yerde (paket kökü, tarif, Excel, SQL, zip adı) ayrı ayrı yazılıyordu; dil yalnız içerikte ve klasör adlarında uygulanmıştı. Aynı sınıf hata ("İngilizce pakette anahtar ve sözlük Türkçe adlarla kaldı") bir önceki PR'da içerik için düzeltilmişti, adlar için düşünülmedi.
@@ -1177,6 +1296,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çeviri, dosya adı, İngilizce paket, tek kaynak ad tablosu, yarım yerelleştirme
 
 ### Üretici betik güncellendi, ürettiği demo videosu eski adla kaldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-14 · ciddiyet=dusuk · bulan=ajan · uygulanir=hepsi
 **Nerede:** Video İş Etüdü · demo videoları (`demo/*.mp4`, `Web/demo/*.mp4`) (14 Aralık 2026)
 **Ne oldu:** Uygulama v1.10.2'de "Video İş Etüdü / Video Work Study" adını aldı. `Tools/DemoVideo/demo_video.py`'deki başlık da değişti. Videolar ise yeniden üretilmedi: demo karesinin üstünde hâlâ "VIDEO TIME STUDY / VİDEO ZAMAN ETÜDÜ" yazıyordu. Aynı demoda altı adımın hepsinin bitiş anı ve etüt bilgileri (operatör, istasyon, vardiya, tarih, gözlemci) boştu. Bu yüzden raporun bu alanları nasıl gösterdiği hiç görünmüyordu.
 **Kök neden:** İkili dosya (video) betikten elle üretiliyordu ve betikle arasında hiçbir denetim yoktu. Demo paketi ilk sürümden beri yalnız ölçümleri taşıyordu; yeni alanlar eklendikçe demo güncellenmedi.
@@ -1187,6 +1307,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** üretilmiş dosya, demo videosu, eski ad, demo verisi eksik, Video İş Etüdü
 
 ### Kapsam dışı süre dağılım kartından sessizce düştü
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-14 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Video İş Etüdü · Analiz › "Ölçülen sürenin dağılımı", İyileştirme › Fikirler, Excel Özet (14 Aralık 2026)
 **Ne oldu:** Demonun tek NVA adımı Bekleme (2 sn) kapsam dışı işaretliydi. Kart "VA %64 · SVA %36" diyordu; NVA hiç görünmüyordu. Fikirler tablosunda Bekleme satırının Katkı ve Pay hücreleri boştu. Kullanıcı israfın nereye gittiğini ekrandan çıkaramıyordu.
 **Kök neden:** Dağılım ve katkı yalnız kapsam içi kayıtlardan hesaplanıyordu; süzgecin dışarıda bıraktığı miktar hiçbir yerde yazılmıyordu.
@@ -1197,6 +1318,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kapsam dışı, süzgeç, kaybolan veri, boş hücre, sınıf payı, Video İş Etüdü
 
 ### Türkçe arayüzde iki terim, iki hitap ve adım adıyla aynı sekme adı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-14 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/i18n.js` (Windows metinleri de buradan üretilir) (14 Aralık 2026)
 **Ne oldu:** Aynı nesneye bir yerde "çalışma" ("1 Çalışmalar", "Yeni çalışma başlat"), bir yerde "etüt" deniyordu. Metinlerin bir kısmı "sen" ("Kendin ölç", "Videonu seç"), çoğu "siz" ile yazılmıştı. Sekme "2 Hazırlık" ile demonun ilk adımı "Hazırlık" aynı adı taşıyordu; sahada "Hazırlık" çok sık bir adım adı olduğu için gerçek etütlerde de çakışacaktı.
 **Kök neden:** Metinler sürümler boyunca parça parça eklendi; terim ve hitap için yazılı bir kural ya da denetim yoktu. Sekme adı seçilirken kullanıcının veri olarak yazacağı adlar düşünülmedi.
@@ -1207,6 +1329,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** terim birliği, hitap, sen/siz, sekme adı çakışması, i18n, Video İş Etüdü
 
 ### Videoyu yeniden bağlamak etüdün ilk video adını sildi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · Ölçüm › Videoyu yeniden seç (tarayıcı ve Windows) (14 Aralık 2026)
 **Ne oldu:** Etüde adı farklı bir video bağlanınca (test.mp4 → test.webm) beklenen ad yenisiyle değişti. Dışa aktarılan paket "Beklenen dosya: test.webm" diyordu; etüdün ilk hangi videoyla ölçüldüğü kayboldu. Windows'ta ölçümsüz etütte farklı ad hiç sorulmuyordu.
 **Kök neden:** Kimlik niteliğindeki alan (video adı) yerinde değiştiriliyordu; eski değeri saklayan bir alan yoktu. Önceki düzeltmede soru yalnız tarayıcıya eklenmişti.
@@ -1217,6 +1340,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ilk değer, köken, video yeniden bağlama, iki sürüm eşitliği, Video İş Etüdü
 
 ### İngilizce sürümde tarih gg/aa/yyyy çıktı; ABD okuru 1 Aralık'ı 12 Ocak okur
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=ajan · uygulanir=hepsi
 **Nerede:** Duruş · önlem termini, kayıt tarihleri, PDF ve Excel raporları, `tools/i18n/build.mjs` (14 Aralık 2026)
 **Ne oldu:** İngilizce sayfada termin “Due: 01/12/2026 · overdue”, PDF'te “Date: 14/12/2026”, Excel hücrelerinde `dd/mm/yyyy` yazıyordu. ABD'li okur 01/12/2026'yı 12 Ocak anlar; gecikmiş bir önlem gelecek tarihli görünür.
 **Kök neden:** Derleme yerel ayarı yalnız `'tr-TR'` → `'en-GB'` olarak değiştiriyordu; `en-GB` sayısal biçimi gün/ay/yıl sırasını korur ama okur kitlesi belirsizdir. Değişimin uygulandığını denetleyen bir adım da yoktu (kaynakta satır değişse sessizce boşa düşerdi).
@@ -1227,6 +1351,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tarih biçimi, i18n, en-GB, gg/aa/yyyy, Excel numFmt, Duruş
 
 ### Rapordaki yöntem sınırlılıkları geliştirme notuydu; biri kaynağa da aykırıydı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Duruş · `LIB[].lim` (PDF “Yöntemler ve onay”), OCRA ve KIM-LHC form açıklamaları, ROSA alan yardımı (14 Aralık 2026)
 **Ne oldu:** PDF'e “2011 revize sürümün tabloları doğrulanamadı”, “derinlik ayarı ek puanı doğrulanamadı”, “30–35 ve 40 kg üzeri kadın yük puanları çıkarımla 100 alındı” gibi notlar basılıyordu. Sonuncusu yanlıştı: resmî BAuA KIM-LHC formunda (2019) bu satırlar zaten 100; hesap doğruydu, not yanlıştı. KIM-LHC duruş yardımında da formda yazılı olmayan bir özet (“sol blok dik ve hafif eğilmeli, sağ blok derin eğilme”) kaynak gibi duruyordu.
 **Kök neden:** Geliştirme sırasında kaynak okunurken tutulan notlar ürün metnine (sınırlılık alanına) taşındı; okurun ne yapacağı yerine geliştiricinin neyi doğrulayamadığı yazıldı. “Çıkarım” iddiası kaynağın kendisi yeniden açılmadan yazılmıştı.
@@ -1237,6 +1362,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sınırlılık, rapor, kaynak, KIM-LHC, BAuA, OCRA, ROSA, geliştirme notu, Duruş
 
 ### OCRA puanı ekranda 6,7, CSV'de 6,65; bant yuvarlanmamış sayıyla seçiliyordu
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Duruş · `FORMS.ocra.calc`, CSV ve raporlar (14 Aralık 2026)
 **Ne oldu:** Aynı OCRA kaydı ekranda ve PDF'te 6,7, CSV'de 6,65 görünüyordu. Bant ham sayıyla seçildiği için 7,54 gibi bir değer ekranda “7,5” yazıp sarı bantta görünebilirdi (yayımlanan bantlar ≤7,5 yeşil, 7,6–11 sarı).
 **Kök neden:** Sonuç nesnesinde iki ayrı sayı vardı: `v` iki ondalık, `txt` tek ondalık; bant ve dışa aktarma `v`'yi, ekran `txt`'yi kullanıyordu. PR #53 bulguyu düzeltilmiş saymıştı ama yeniden denenmemişti.
@@ -1247,6 +1373,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yuvarlama, tek sayı, CSV, OCRA, bant sınırı, Duruş
 
 ### MCP aracı sayının ondalık sayısını sütunun sırasından aldı
+**Etiket:** proje=kiyas · tarih=2026-12-15 · ciddiyet=orta · bulan=claude · uygulanir=mcp
 **Nerede:** Kıyas · `mcp/server.mjs` `farklari_listele` (eklenen ve kalkan satırlar) (15 Aralık 2026)
 **Ne oldu:** MCP'den listelenen eklenen/kalkan satırlarda sayılar sütunun kaçıncı sırada olduğu kadar ondalıkla yazıldı (3. sütundaki tutar 3 ondalıkla); ekranda aynı satır doğruydu.
 **Kök neden:** `values.map(show)` çağrısında `map` ikinci argüman olarak dizi indisini verir; `show(deger, ondalik)` bunu ondalık sayısı sandı. Ekran kendi biçimleyicisini kullandığı için fark yalnız MCP'de görünüyordu.
@@ -1257,6 +1384,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** map indeks, ondalık, MCP, tek biçimleyici, Kıyas
 
 ### Onaylı etüt sessizce değişebiliyordu
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-15 · ciddiyet=kritik · bulan=kullanici · uygulanir=masaustu
 **Nerede:** Video Zaman Etüdü · Web `js/app.js` ve Windows `Core/StudyRules.cs` (15 Aralık 2026)
 **Ne oldu:** "Onaylandı · M. Yıldız" durumundaki etüde yeni ölçüm, düzeltme ya da silme yapılabiliyordu; standart süre değişiyor, Excel ve PDF yeni sayıyı yine "Onaylandı" başlığıyla basıyordu.
 **Kök neden:** Onay yalnız bir durum etiketiydi; standart süreyi etkileyen işlemler bu etikete bakmıyordu, yalnız bir not gösteriliyordu.
@@ -1267,6 +1395,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** onay, değişiklik yönetimi, standart süre, Taslak, Zaman Etüdü
 
 ### Ondalık hatası para dışı sütunlara da yazıldı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · International kirli veri üretimi (15 Aralık 2026)
 **Ne oldu:** 0.4.0'ın International e-ticaret kirli sürümünde "ondalık virgül/nokta ve para birimi karışması" hatası indirim oranına ("0,15 EUR") ve ağırlık sütununa ("12,50 USD") da yazılabiliyordu; cevap anahtarı bunları para hatası sayıyordu.
 **Kök neden:** Hata türü sayısal sütun seçerken sütunun anlamına (para mı, oran mı, ölçü mü) bakmıyordu.
@@ -1277,6 +1406,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kirli veri, sütun anlamı, para birimi, Sentetik Veri Atölyesi
 
 ### Uluslararası veride eğilim notu "bayram" dedi
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-15 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Sentetik Veri Atölyesi · kısa dönemde günlük eğilim notu (15 Aralık 2026)
 **Ne oldu:** International bölgede kısa dönemli üretimde eğilim notu tatil günlerini Türkiye'ye özgü "bayram" sözcüğüyle anlatıyordu.
 **Kök neden:** Not metni Türkiye takviminin terimiyle sabit yazılmıştı; bölgeye göre seçilmiyordu.
@@ -1287,6 +1417,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** bölge, tatil, metin, uluslararası, Sentetik Veri Atölyesi
 
 ### Kapalı depoya kapanıştan sonra işe giriş: ayrılış tarihi işe girişten önce çıktı
+**Etiket:** proje=sentetik-veri-atolyesi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=kullanici · uygulanir=mcp
 **Nerede:** Sentetik Veri Atölyesi · `web/js/senaryolar/depo.js` personel havuzu ve devir döngüsü, Türkiye bölgesi (15 Aralık 2026)
 **Ne oldu:** 2024-12-31'de kapanan HDK deposunun eski personelinin bir kısmı 2025-2026'da işe girmiş görünüyordu (varsayılan Küçük'te 34 personelden 2'si: D00028 2025-09-23, D00031 2025-04-04). Kapanış günü ayrıldıkları için `isten_cikis < ise_giris` oldu. Taranan 45 tohum × boyut bileşiminin 38'inde en az bir satır bozuktu. Aynı türden ikinci bir yol da vardı: devirde henüz işe başlamamış biri ayrılınca ayrılış tarihi işe girişten önce yazılıyordu (varsayılan Büyük'te Tuzla'da 1 satır: giriş 2026-07-04, ayrılış 2026-07-02). Doğrulama ekranı "hepsi geçti" diyordu.
 **Kök neden:** Bütün depolar için ortak olan işe giriş aralığı dönem başına kadar uzanıyordu: `min(bas − 1, ilk + rastgele)`. Dönemden önce kapanmış depo için üst sınır kapanış olmalıydı; kapanış kuralı yalnız ayrılışa uygulanmış, girişe uygulanmamıştı. Devirde ayrılış tarihi "bugün" yazılıyor, kişinin işe başlayıp başlamadığına bakılmıyordu. Türkiye kontrol listesinde personel tarihleri için hiç satır yoktu; yalnız görevlere bakılıyordu. Kapalı depo personeli görev almadığı için görev kontrolleri hatayı göremedi.
@@ -1297,6 +1428,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kapalı depo, işe giriş, ayrılış tarihi, etkinlik aralığı, tarih üst sınırı, rastgele sayı akışı, anlık görüntü, bölgeler arası kontrol eşitliği, sentetik veri
 
 ### Eksik kaynakta ekran "bütçe aşımı yok" dedi, rapor kısmi toplamı sonuç gibi yazdı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/model.py`, `python/analiz.py`, `python/butce.py`, `python/web/app.js` (16 Aralık 2026)
 **Ne oldu:** Bir maliyet hücresi boşken ya da bir dosya eksikken ekranda "aşım kaydı yok" ve 0 görünüyordu; OPEX / ciro eksik bölümler olmadan hesaplanıp daha iyi çıkıyordu (%19,36 yerine %14,46). Rapordaki Pano eksik bölümü 0 sayıp toplam yazıyor, kaynağı hiç olmayan müdürlüğün özeti "0 önemli sapma" diyordu.
 **Kök neden:** "Hesaplanamadı" ile "sıfır" aynı değere (boş liste, 0) indirgenmişti; her ekran ve sayfa eksikliği kendi bildiği gibi ele alıyordu. Excel'deki SUMIFS boş hücreyi 0 sayar.
@@ -1307,6 +1439,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eksik veri, kısmi toplam, SUMIFS, sıfır, veri yok, OPEX, Pano, Bütçe Sapması
 
 ### Yazılan açıklama dört ayrı yoldan sessizce kayboluyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/notes.py`, `python/jobs.py`, `python/butce.py`, `python/web/app.js` (16 Aralık 2026)
 **Ne oldu:** Dosyadan yükleme elle yazılan metnin üstüne yazıyordu; bütçesi değişen kalemin açıklaması rapordan düşüyordu; birleştirme grup ve toplam satırına yazılanı atıyordu; Escape yarım metni siliyordu. Hiçbirinde ileti yoktu.
 **Kök neden:** Her yol "geçersiz kaydı atla" diye yazılmıştı; atlanan kaydın kullanıcının emeği olduğu ve sonuçta sayılması gerektiği düşünülmemişti. `INSERT OR REPLACE` ve `continue` satırları sayaçsızdı.
@@ -1317,6 +1450,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** açıklama kaybı, üzerine yazma, INSERT OR REPLACE, birleştirme, Escape, stale, Bütçe Sapması
 
 ### Demo "kaydedildi" dedi, sayfa yenilenince her şey gitti
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=worker, masaustu
 **Nerede:** Bütçe Sapması · `demo/bridge.js`, `demo/worker.js`, `python/web/i18n.js` (16 Aralık 2026)
 **Ne oldu:** F5 ya da dil düğmesi açıklamaları, yüklenen dosyaları ve kayıtlı görünümleri siliyordu; her birinden önce "kaydedildi" yazmıştı.
 **Kök neden:** Masaüstü uygulaması diske yazar; demoda aynı kod Pyodide'in bellekteki diskine yazıyor. "Kaydedildi" metni ortak kullanılırken kalıcılık farkı yalnız belgede yazılıydı. Dil düğmesi sayfayı yeniden yüklüyordu.
@@ -1327,6 +1461,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pyodide, MEMFS, IndexedDB, yenileme, dil değişimi, demo, kaydedildi, Bütçe Sapması
 
 ### Kaynaklar kaydedilir kaydedilmez "kaynak dosyaları değişmiş" uyarısı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/configuration.py` (16 Aralık 2026)
 **Ne oldu:** "Konumları kaydet ve yenile"den sonra hesap izi ve kalem ayrıntısı açılmıyor, kaynakların değiştiğini söylüyordu.
 **Kök neden:** Yeni ayar önce geçici dosyaya yazılıp yükleniyor, sonra asıl adın üstüne taşınıyor. Dosya izi geçici adı taşıyordu; içerik aynı olsa da karşılaştırma tutmuyordu. Aynı satırlar iki işlevde kopyaydı.
@@ -1337,6 +1472,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geçici dosya, parmak izi, os.replace, hesap izi, yanlış uyarı, Bütçe Sapması
 
 ### Kontrol ekranı hatanın yerini yanlış, kendisini hiç göstermiyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/workspace.py`, `python/model.py`, `python/butce.py` (16 Aralık 2026)
 **Ne oldu:** Bütün dip toplam farkları aynı hücreyi (D18, tarih başlığı) gösteriyordu. Boş tutar, negatif adet, gideri olan ayda 0 işlem ve birimi yanlış ciro hiç listelenmiyordu. Rapor ise aynı temiz veriye "96 uyarı" diyordu ve dosya eksilince sayı düşüyordu.
 **Kök neden:** Okuma sırasında hücre adresi atılıyor, ekran ayardaki başlangıç hücresini yazıyordu. Uyarı sayısı, yapılacak işi değil satırları sayıyordu.
@@ -1347,6 +1483,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** hücre adresi, kontrol merkezi, uyarı sayısı, dip toplam, negatif adet, ciro birimi, Bütçe Sapması
 
 ### Rapordaki formüller Excel dışında boş görünüyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/butce.py`, `python/sonuc.py` (16 Aralık 2026)
 **Ne oldu:** Pano ve Gider Seçim Paneli, dosyayı yeniden hesaplamayan her okuyucuda boştu.
 **Kök neden:** openpyxl formülü yazar, sonucunu yazmaz. Doğrulama hep LibreOffice'te yeniden hesaplanarak yapıldığı için boşluk görülmedi.
@@ -1357,6 +1494,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** openpyxl, data_only, önbellek, Korumalı Görünüm, fullCalcOnLoad, Bütçe Sapması
 
 ### Süzgeçte "Tümü" ekranda başka, hesapta başka anlama geliyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/web/app.js` (16 Aralık 2026)
 **Ne oldu:** Yılda "Tümü" bütün yılları işaretli gösterip yalnız bütçe yılını hesaplıyordu; ayda başlık Ocak–Aralık, içerik Ocak–Ekim'di.
 **Kök neden:** Ekran `null` değerini "hepsi", sunucu "varsayılan" sayıyordu.
@@ -1367,6 +1505,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** null, varsayılan, süzgeç, Tümü, Bütçe Sapması
 
 ### Bütün olarak anılan ve filtreyi taşıyan tablolar "kullanılmıyor" göründü
+**Etiket:** proje=sorgu-haritasi, measure-sieve · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Measure Sieve · `web/js/core.js`, Sorgu Haritası aynı çekirdeği kullanır (16 Aralık 2026)
 **Ne oldu:** `COUNTROWS('Senaryo')` kullanılan bir ölçüdeyken Senaryo tablosu silme adayıydı; kopya tabloyu gerçekten sildi ve "Doğrulama geçti" yazdı. Kar tanesi modelde Kategori ile Satış arasındaki Ürün ve Alt kategori de betikte siliniyordu.
 **Kök neden:** Bağımlılık grafiğinin düğümleri yalnız ölçü ve sütundu. Tablo, sütunlarından türetilen bir sonuçtu; doğrudan tabloya giden bağ (DAX'ta tablo adı, ilişki yolu, Power Query başvurusu) tutulacak yer bulamıyordu.
@@ -1377,6 +1516,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, Power BI, COUNTROWS, köprü tablo, kar tanesi, bağımlılık grafiği, silme adayı
 
 ### Kullanım, okunmayan model köşesinde saklandı
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Measure Sieve · `core.js`, `pbix.js` okuyucuları (16 Aralık 2026)
 **Ne oldu:** Takvim tanımı, hesaplama grubunun seçim ifadesi, gruplama sütunu, artımlı yenileme kuralı, dinamik M parametresi, toplama tablosu, telefon düzeni (`mobile.json`) ve nesne güvenliği okunmuyordu. Buralarda kullanılan öğe "görsellerde, filtrelerde ve formüllerde bulunamadı" diye listelendi.
 **Kök neden:** Okuyucu bildiği alanları alıp gerisini sessizce atıyordu. "Tanımadığım alan var" diyen bir işaret yoktu.
@@ -1387,6 +1527,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, TMDL, TMSL, calendar, groupByColumns, refreshPolicy, mobile.json, OLS, okunmayan alan
 
 ### Doğrulama "geçti" dedi, çünkü hatayı yapan bilgiyle denetliyordu
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Measure Sieve · `web/js/clean.js` `verifyCopy` (16 Aralık 2026)
 **Ne oldu:** Kopyada tablosu olmayan formül, sütunu olmayan güvenlik izni ve çeviri varken beş onay işareti çıktı. Tersine, ayrı yüklenen rapor kopyaya katılmadığı için sağlam kopya "sorunlu" göründü; 28 öğeden 20'si kaldırılamadığı halde "seçilen öğeler kopyada yok" yazdı.
 **Kök neden:** Doğrulama, silme kararını veren çözümleyicinin aynısını çalıştırıyordu; onun görmediğini o da göremezdi. Maddelerin metni ise denetlediğinden fazlasını söylüyordu.
@@ -1397,6 +1538,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, doğrulama, verifyCopy, sahte onay, bağımsız denetim, kısmi başarı
 
 ### Türkçe İ ve I ile yazılmış başvuru eşleşmedi
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Measure Sieve · `core.js` `norm` (16 Aralık 2026)
 **Ne oldu:** `[satış iadesi]` yazan formül "Satış İadesi" ölçüsüne bağlanmadı; ölçü silme adayı oldu ve kopyadan silindi. Ayrıca yalnız İ/ı farkı olan iki ölçüden biri listeden düşebiliyordu.
 **Kök neden:** `toLowerCase()` dilden bağımsız: "İ" iki karaktere, "I" noktalı i'ye döner. Eşleme anahtarı aynı zamanda sözlük anahtarıydı, çakışan ikinci öğe siliniyordu.
@@ -1407,6 +1549,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, Türkçe, İ, ı, toLowerCase, büyük küçük harf, collation
 
 ### Excel'e yapıştırılan formül tırnağını ve satırlarını kaybetti
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Measure Sieve · "Tüm sonucu Excel için kopyala" (16 Aralık 2026)
 **Ne oldu:** `"Bölge: " & …` ile başlayan formülün tırnakları kayboldu; `//` yorumuyla başlayan formül tek satıra indi ve formülün tamamı yoruma döndü.
 **Kök neden:** Sekmeli metinde tırnak ve satır sonunun anlamı olduğu hesaba katılmadı; satırlar bozulmasın diye boşluğa çevrildi.
@@ -1417,6 +1560,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** TSV, Excel, pano, tırnak, satır sonu, Measure Sieve
 
 ### Aynı öğe iki sekmede farklı sayıldı
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Measure Sieve · Temizle, Tablolar sekmesi; devir belgesi özeti (16 Aralık 2026)
 **Ne oldu:** Tablolar "Satış 13/25 öğesi kullanılıyor" derken öbür sekmelerde aynı tablonun 16 öğesi kullanılıyordu. Devir belgesinin özeti 36, tablo satırı 37 ölçü yazıyordu.
 **Kök neden:** Her yer sayıyı kendi ölçütüyle çıkarıyordu: biri "içeriği kullanılan", öbürü "silinemeyen" öğeleri, biri raporda tanımlı ölçüyü katarak, öbürü katmadan.
@@ -1427,6 +1571,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, tutarsız sayı, özet, tablo, ölçü sayısı
 
 ### Modelde karşılığı olmayan görsel "metin kutusu" sayıldı
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Measure Sieve · Belgele, devir belgesi (16 Aralık 2026)
 **Ne oldu:** Alanı silinmiş bir kart sayfa listesinde yoktu; başlık onu "modelden veri kullanmayan metin kutusu, resim ya da şekil" diye saydı.
 **Kök neden:** Görsel listesi çözülebilen alanlardan türetiliyordu. Çözülemeyen, "kalan" grubuna düştü ve o grubun adı yanlış bir açıklama oldu.
@@ -1437,6 +1582,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, görsel sayısı, eksik alan, kalan grup, metin kutusu
 
 ### Ekran "liste gösteriliyor" dedi, liste yoktu
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Measure Sieve · Belgele, Tablolar ve ilişkiler (16 Aralık 2026)
 **Ne oldu:** 40'tan fazla ilişkili tabloda diyagramın yerine liste geleceği yazıyordu; sayfada tek bir ilişki bile yoktu. Devir belgesinde de sütunlar ve hesaplanmış formüller hiç yoktu.
 **Kök neden:** Yedek yolun yalnız metni yazılmıştı. Küçük örnekle bakıldığında o dala hiç girilmiyordu.
@@ -1447,6 +1593,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, yedek yol, boş söz, ilişki listesi, sınır
 
 ### Maskeleme genişlerken olağan adları ve çalışacak çıktıyı bozabilirdi
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Ölçü Eleği (Measure Sieve) · `web/js/redact.js` (16 Aralık 2026)
 **Ne oldu:** "…key" ile biten her adı gizli saymak `CustomerKey`, `DateKey` ve `Anahtar Müşteri` değerlerini de *** yapardı; aynı işlev betiğe ve temizlenmiş kopyaya uygulansa ikisi de çalışmazdı.
 **Kök neden:** Veri ambarında "key" hem tablo anahtarı hem gizli anahtar demektir; tek bir düzenli ifade ayıramaz.
@@ -1457,6 +1604,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** fazla maskeleme, CustomerKey, DateKey, KeyAccount, Anahtar Müşteri, Tabular Editor, temizlenmiş kopya
 
 ### Seçilmemiş hücreler de yeniden yazılınca değerleri bozuldu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=mcp
 **Nerede:** Sırdaş · excelMaskPreserve, maskStruct (16 Aralık 2026)
 **Ne oldu:** Süre hücresi 30:00 iken 54:00 iniyordu; JSON'daki 12345678901234567890 dosya açılır açılmaz …567000 oluyordu. İkisi de kullanıcının seçmediği alanlardı.
 **Kök neden:** Bütün hücreler tarih nesnesine, bütün JSON sayıları JavaScript sayısına çevrilip geri yazılıyordu. İki kütüphanenin 1900 başlangıcı farklı, JavaScript sayısı 16 haneyle sınırlı.
@@ -1467,6 +1615,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** süre, [h]:mm, 1900, JSON, büyük sayı, gidiş dönüş
 
 ### Yanıttaki her büyük sayı katsayıya bölünüyordu, küçük tutarlar maskeli kalıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Sırdaş · `src/core.js` restoreText, restoreValue, restoreStruct (16 Aralık 2026)
 **Ne oldu:** Dokunulmamış özet sayfasındaki 45250 geri açınca 17766 oldu; telefon, satır numarası ve adet bölündü. 2000 TL ve 90 TL ise maskeli haliyle gerçek adın yanında kaldı. Ekran yalnız "12 hücre geri açıldı" diyordu.
 **Kök neden:** Sayının ölçeklenip ölçeklenmediği hiçbir yerde tutulmuyordu; başlık adının aynı olmasından ve "100 ve üstü" kuralından tahmin ediliyordu.
@@ -1477,6 +1626,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Sırdaş, geri açma, katsayı, ölçekleme, gönderim kaydı, belirsiz sayı, tahmin
 
 ### Sırdaş kod sütununu ölçekliyor, iki müşteri tek koda düşüyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` suggestAction, scaleText (16 Aralık 2026)
 **Ne oldu:** Müşteri No sütununa "katsayıyla ölçekle" öneriliyordu: 1003 ve 1004'ün ikisi de 720 oluyor, geri açınca 1003 iki kez dönüyordu.
 **Kök neden:** Sütunun türü yalnız "değerler sayı mı" diye bakılarak seçiliyordu; ölçeklenen metin sayı kaynağın ondalığına yuvarlanıyordu.
@@ -1487,6 +1637,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kod sütunu, müşteri no, yuvarlama, çakışma, yüzde, varsayılan işlem
 
 ### Yanıttaki para birimi ve virgül, komşu sayıya taşınıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` CUR_PRE, amountsIn, tableAt (16 Aralık 2026)
 **Ne oldu:** "296772 TL" satırından sonraki "2." sıra numarası 1 oluyor, "2026 yılında" 819,2'ye dönüyordu. "[OPERASYON_1],296772,14" satırında ad açılıyor, tutar maskeli kalıyordu ve bunu söyleyen yazı yoktu.
 **Kök neden:** Para birimi kuralı `\s` ile satır sonunu da boşluk sayıyordu; aynı TL iki sayıya birden sayılıyordu. Virgüllü satır tek metin gibi okunduğundan "296772,14" ondalık sayı sanılıyordu.
@@ -1497,6 +1648,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Sırdaş, geri açma, para birimi, satır sonu, \s, CSV, virgül, numaralı liste
 
 ### Yapıştırılan JSON yanıtı Türkçe sayı yazımıyla bozuluyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` restoreText (16 Aralık 2026)
 **Ne oldu:** `"pay":0.565` `228,5` oluyor, JSON geçersizleşiyordu. Aynı içerik dosya olarak açılınca doğruydu.
 **Kök neden:** Metin yolu JSON'u düz yazı sayıyordu: 0.565 Türkçe binlik (565), sonuç Türkçe ondalıkla yazılıyordu.
@@ -1507,6 +1659,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** JSON, ondalık nokta, oran, yapıştırma, biçim bozulması
 
 ### Eklenen KDV sütunu gerçek tutarın yanında maskeli kalıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Sırdaş · excelRestore, docRestore, restoreStruct (16 Aralık 2026)
 **Ne oldu:** Gerçek 120000'in yanında KDV 59354,4 duruyordu (gerçeği 24000). Toplam satırı çevrilmiş, üstündekiler çevrilmemişti.
 **Kök neden:** Karar hücre hücre ve başlıktaki sözcüğe göre veriliyordu; "KDV" listede yoktu.
@@ -1517,6 +1670,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** KDV, türetilmiş sütun, oran, pay, geri açma, tutarlılık
 
 ### XML etiket adında Türkçe harf olunca öğe metne dönüyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` xmlScan (16 Aralık 2026)
 **Ne oldu:** `<Mavi_Köprü>1</Mavi_Köprü>` çıktıda `&lt;[AD_1]&gt;1…` oldu; geri açınca da öğe olmadı.
 **Kök neden:** Öğe adı `[A-Za-z_][\w.:-]*` ile aranıyordu; "ü" içeren etiket metin sanılıyordu.
@@ -1527,6 +1681,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** XML, \w, Türkçe harf, unicode, düzenli ifade
 
 ### Türkçe binlik ayırıcı ondalık okundu, İngilizce ondalık virgül iki istasyon oldu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `public/js/hesaplayicilar.js` (16 Aralık 2026)
 **Ne oldu:** Takt hesaplayıcısına sayfanın yazdığı gibi "1.800" girilince talep 1,8 okundu, takt 14 sn yerine 14.000 sn çıktı. İngilizce hat dengelemede "13,5 12,5 14 8" dört yerine altı istasyon sayıldı. İkisinde de uyarı yoktu.
 **Kök neden:** Okuma `replace(',', '.')` ve `Number()` idi; İngilizcede virgül her durumda ayırıcı sayılıyordu.
@@ -1537,6 +1692,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** binlik ayırıcı, ondalık virgül, sayı okuma, hesaplayıcı, takt, hat dengeleme
 
 ### İndirilen Excel formları sonuçsuzdu ve yarım dolunca sustu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `scripts/rehber_formlari.py`, `public/dosya/` (16 Aralık 2026)
 **Ne oldu:** Beş dosyanın bütün formül hücreleri kayıtlı sonuç taşımıyordu; yeniden hesaplamayan görüntüleyicide örnek sayfası boş kalırdı. REBA ve NIOSH formu tek hücre eksikken neden göstermeden boş kaldı.
 **Kök neden:** openpyxl formülü yazar, sonucunu hesaplamaz. Eksik girdi boş sonuca çevrilmişti.
@@ -1547,6 +1703,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** openpyxl, data_only, kayıtlı sonuç, Excel formu, REBA, NIOSH, eksik hücre
 
 ### Bir düzeltme null taşıyan bütün JSON dosyalarını maskelenemez yaptı
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` maskStruct → ownForm, `src/app.js` refresh (16 Aralık 2026)
 **Ne oldu:** Dosyada tek bir `null`, `true` ya da `false` varsa hiçbir şey gizlenmiyor, ekran "Henüz hiçbir şey gizlenmedi" diyordu.
 **Kök neden:** Önceki düzeltmenin eklediği yardımcı, her değerin metin olduğunu varsayıp `.trim()` çağırıyordu. Arayüz hatayı boş `catch` ile yutuyordu.
@@ -1557,6 +1714,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Sırdaş, JSON, null, true, trim, sessiz hata, catch, gerileme
 
 ### Yapay zekânın eklediği sütun, başlık sözcük listesinde yoksa sessizce maskeli kalıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Sırdaş · `src/core.js` answerColumns, judgeNumber (16 Aralık 2026)
 **Ne oldu:** "KDV %20" ya da "Pay (TL)" sütunu gerçek tutarın yanında ölçekli duruyor, hiçbir uyarı çıkmıyordu.
 **Kök neden:** Başlıkta "%" ya da "pay" görülünce sütun oran sayılıyor, oran da sessiz geçiliyordu. İlk düzeltme listeye sözcük eklemişti.
@@ -1567,6 +1725,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** türetilmiş sütun, KDV, başlık, sözcük listesi, sessiz hata, matris testi
 
 ### Virgüllü CSV'de tek bir serbest metin hücresi bütün satırı kapatıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` tableAt (16 Aralık 2026)
 **Ne oldu:** "[AD_1],296772,ilk 3 ay" satırında ad açılıyor, tutar maskeli kalıyordu; alttaki satır doğruydu.
 **Kök neden:** Satırın CSV olup olmadığına hücrelerin içeriğine bakılarak karar veriliyordu.
@@ -1577,6 +1736,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CSV, virgül, serbest metin, tırnak, noktalı virgül, gidiş dönüş
 
 ### Geri açma süresi dosya büyüdükçe karesiyle artıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` restoreValue, tokenIndex (16 Aralık 2026)
 **Ne oldu:** 4.000 kayıtlı JSON yanıtı 30 saniyede açılıyordu.
 **Kök neden:** Etiket dizini her hücre için baştan kuruluyordu. Hız testi yalnız maskeleme yönünü ve yapıştırmayı ölçüyordu.
@@ -1587,6 +1747,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** performans, karesel süre, dizin, JSON, geri açma
 
 ### Onaylanmamış varsayılan, sonuç gibi gösterildi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · Analiz, Excel, yazdırma, karşılaştırma (16 Aralık 2026)
 **Ne oldu:** Kullanıcı tempo ve toleransı hiç görmeden ölçümü bitirince ekran “standart süre” yazıyor, %0 toleransla saatlik kapasite ve takt yükü veriyordu. %0 bilinçli bir karar gibi görünüyordu.
 **Kök neden:** Varsayılan değer (%100 tempo, %0 tolerans) ile kullanıcının onayladığı değer aynı alanda duruyordu; “henüz karar verilmedi” durumu veri modelinde yoktu.
@@ -1597,6 +1758,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** varsayılan değer, onay, tolerans, standart süre, Video İş Etüdü
 
 ### Alan alan kopyalama yeni alanı düşürdü: “eşzamanlı iş” işareti silindi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · Windows, etüt açma ve “Takta göre otomatik dağıt” (16 Aralık 2026)
 **Ne oldu:** Windows sürümünde etüt açılınca adımların “eşzamanlı iş” işareti kayboluyor, o adımın süresi standart süreye ekleniyordu. Kullanıcı hiçbir uyarı görmüyordu.
 **Kök neden:** `StepDef` iki yerde alan alan kopyalanıyordu. v2.3’te `Concurrent` alanı eklenince kopyalama satırları güncellenmedi; derleyici eksik alanı bildirmez.
@@ -1607,6 +1769,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kopyalama, yeni alan, veri kaybı, WPF, eşzamanlı iş, Video İş Etüdü
 
 ### Tek gözlemle “hedeflenen kesinliğe ulaşıldı (±0)” yazdı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · iş örneklemesi ve zaman etüdü yeterliliği (16 Aralık 2026)
 **Ne oldu:** İş örneklemesinde ilk gözlemden sonra “±0, 0 gözlem daha gerekir” çıkıyordu. Zaman etüdünde birbirinin aynı iki çevrim “yeterli” sayılıyordu.
 **Kök neden:** Normal yaklaşım p = %0 ya da %100 iken aralığı sıfır verir; aynı değerlerde standart sapma da sıfırdır. Formül doğru, uygulandığı koşul yanlıştı.
@@ -1617,6 +1780,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** güven aralığı, az gözlem, normal yaklaşım, sahte kesinlik, Video İş Etüdü
 
 ### Makinenin süresi operatörün temposuyla çarpıldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Video İş Etüdü · adım analizi, iki sürüm (16 Aralık 2026)
 **Ne oldu:** Etütte genel tempo %110 iken türü “Makine” olan adımın süresi de 1,10 ile çarpılıyordu. Makinenin hızı operatöre bağlı olmadığı için standart süre yanlış çıkıyordu.
 **Kök neden:** Adım türü yalnız standart iş tablosunda kullanılan bir etiketti; hesap bu bilgiye bakmıyordu.
@@ -1627,6 +1791,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** makine süresi, tempo, adım türü, standart süre, Video İş Etüdü
 
 ### Tek işaret hem gerçek kaybı hem ölçüm hatasını anlattı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Video İş Etüdü · “kapsam dışı” (16 Aralık 2026)
 **Ne oldu:** Araya giren bekleme de yanlış basılan kayıt da “kapsam dışı” işaretleniyordu. Gerçek kayıp NVA payında görünmüyor, aracın göstermesi gereken israf gizleniyordu.
 **Kök neden:** İki ayrı anlam tek boole alana sığdırılmıştı. 14 Aralık’taki düzeltme yalnız miktarı yazmış, anlamı ayırmamıştı (bkz. “Kapsam dışı süre dağılım kartından sessizce düştü”).
@@ -1637,6 +1802,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kapsam dışı, kayıp, ölçüm hatası, israf, Video İş Etüdü
 
 ### Liste 40 gözlemli iş örneklemesine “Ölçüm yok” dedi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Video İş Etüdü · Etütler listesi, iki sürüm (16 Aralık 2026)
 **Ne oldu:** İş örneklemesi etüdü listede gözlem sayısı ne olursa olsun “0” ve “Ölçüm yok” görünüyordu. Kullanıcı çalışmasının silindiğini sanabilirdi. Hata iş örneklemesi eklendiğinden (v1.8) beri vardı; sitedeki ekran görüntüsünde bile duruyordu.
 **Kök neden:** Liste yalnız zaman etüdü kayıtlarını (`Observations`) sayıyordu. İkinci etüt türü gözlemlerini başka alanda (`Samples`) tutar; liste yeni türle hiç denenmedi.
@@ -1647,6 +1813,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** boş durum, ikinci kayıt türü, liste, iş örneklemesi, ekran görüntüsü, Video İş Etüdü
 
 ### Yöntem sayfası uygulamanın eski formülünü anlatıyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `src/components/ZamanEtuduYontem.astro` (16 Aralık 2026)
 **Ne oldu:** Uygulama 1.11.0’dan beri yeni etütte toleransı normal sürenin yüzdesi sayar: Normal × (1 + p). Herkese açık yöntem sayfası yalnız eski kuralı, Normal ÷ (1 − p), yazıyordu. Sonucu elle denetleyen okur farklı sayı bulurdu.
 **Kök neden:** Formül iki depoda elle yazılı; sayfanın başındaki “aynı olmalı” notunu denetleyen bir test yoktu.
@@ -1657,6 +1824,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** formül, yöntem sayfası, belge sapması, tolerans, Video İş Etüdü
 
 ### Ekrandaki yüzdeler 100 etmedi (100,1 ve 101)
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-16 · ciddiyet=dusuk · bulan=claude · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · hat dengeleme özeti, Analiz ve iş örneklemesi sınıf kartı, iki sürüm (16 Aralık 2026)
 **Ne oldu:** “Denge verimi %68,8 · denge kaybı %31,3” (100,1) ve “VA %65 · SVA %23 · NVA %13” (101) yazıyordu. Hesap doğruydu ama elle toplayan kullanıcı sonuca güvenmez.
 **Kök neden:** Bir bütünün parçaları birbirinden habersiz yuvarlanıyordu (68,75 ve 31,25; 22,5 ve 12,5 hepsi yukarı).
@@ -1667,6 +1835,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yuvarlama, yüzde toplamı, en büyük kalan, denge verimi, sınıf payı, Video İş Etüdü
 
 ### Makine süresi gereken operatör ve istasyon sayısına operatör işi gibi eklendi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/advanced.js` (`lineBalance`, `autoBalance`), `Web/js/app.js` takt kartı, `Web/js/report.js`; Windows `Core/Advanced.cs`, `Desktop/MainWindow.Analysis.cs`, `Desktop/StudyExport.cs`
 **Ne oldu:** Yükle 10 sn (el), Pres 40 sn (makine), Boşalt 10 sn (el), %15 tolerans, takt 30 sn ile hat dengeleme 69 sn toplam, en az 3 istasyon ve "istasyon 1 taktı aşıyor"; Özet "Takt aşılıyor, gereken operatör 2,3" gösterdi. Aynı etüdün standart iş tablosunda operatör süresi 23 sn idi: tek operatör yeterdi.
 **Kök neden:** Adım türü yalnız standart iş tablosunda ve tempo kuralında kullanılıyordu; takt ve dengeleme hesapları "katkı toplamı"nı kullandı ve makine adımını ayırmadı. 16 Aralık'taki "Makinenin süresi operatörün temposuyla çarpıldı" kaydının kuralı ("nitelik hesabı etkilemesi gereken her yerde kullanılır") takt ve dengelemeye uygulanmamıştı.
@@ -1677,6 +1846,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** makine süresi, takt, gereken operatör, hat dengeleme, Yamazumi, iş içeriği, Video İş Etüdü
 
 ### "Tekrarlanan düşük süre" en düşük tekrar eden süreyi değil en kalabalık grubu aldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/core.js` › `analyzeSteps`; Windows `Core/Study.cs` › `Analysis.Steps`
 **Ne oldu:** 10, 10, 12, 12, 12, 13 sn sürelerinde baz 12 sn çıktı. Toyota tanımına (en az iki kez görülen en düşük süre) göre 10 sn olmalıydı (+%20). Sonuç tablosu ve Excel "Tekrarlanan düşük süre / Repeated low time" diyordu; rehber "Toyota esinli" diye anlatıyordu.
 **Kök neden:** Gruplar önce kayıt sayısına göre sıralandı ve "en az 2 kayıtlı ilk grup" alındı; ad tanımı, kod ise modu anlattı. Kaynaktaki tanım koddan önce yazılmamıştı.
@@ -1687,6 +1857,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** en düşük tekrar eden süre, lowest repeatable time, mod, Toyota, baz süre, göç, Video İş Etüdü
 
 ### ILO tolerans önerisi ÷ (1 − p) etütte normal sürenin yüzdesi gibi yazılmadı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/app.js` "Bu oranı yaz" (`al-apply`), demo paketleri; Windows `Desktop/MainWindow.Analysis.cs` › `ApplyAllowanceHelp`
 **Ne oldu:** Demoda (pay yöntemi alanı yok → ÷ (1 − p)) "ayakta" önerisi %11 yazılınca sonuç 12,100 ÷ 0,89 = 13,596 sn oldu; ILO tablosu normal sürenin yüzdesi olduğundan 12,100 × 1,11 = 13,431 sn olmalıydı (+%1,2; %20'de +%4,2). Aynı kutu "normal sürenin yüzdesi" diyordu.
 **Kök neden:** Öneri yalnız oran alanını dolduruyordu; oranın hangi tabana göre verildiği (normal süre) ile etüdün yöntemi (vardiya) karşılaştırılmıyordu. Demo paketi alanı taşımadığı için ilk izlenim eski yöntemle geliyordu.
@@ -1697,6 +1868,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ILO, tolerans, pay yöntemi, normal sürenin yüzdesi, vardiyanın yüzdesi, demo, Video İş Etüdü
 
 ### Eşzamanlı adım VA / SVA / NVA paylarında iki kez sayıldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=vps, masaustu
 **Nerede:** Video İş Etüdü · `Web/js/core.js` › `classShares`; Windows `Core/StudyRules.cs` › `ClassShares`
 **Ne oldu:** Demoda Özet "VA %61 · SVA %34 · NVA %5" gösterdi; Tarama, içinde yapıldığı Toplama'nın üstüne ikinci kez eklendi (payda 41 sn, gerçek zaman 35 sn). Doğrusu VA %71 · SVA %23 · NVA %6.
 **Kök neden:** 14 Aralık'ta eşzamanlı adım standart süreden çıkarıldı, ama aynı süreyi toplayan pay hesabı aynı işte taranmadı.
@@ -1707,6 +1879,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eşzamanlı iş, iç iş, sınıf payı, VA, NVA, çift sayım, Video İş Etüdü
 
 ### Tempo kaynak ölçeğinin dışında uyarısız kabul edildi; yeterlilik tabanı belirsizdi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/core.js` (`paceWarnings`), `Web/js/app.js`, `Web/js/report.js`; Windows `Core/StudyRules.cs` (`PaceWarnings`), `Desktop/MainWindow.Analysis.cs`, `Desktop/StudyExport.cs`
 **Ne oldu:** Genel tempo 1000 ya da 20 hiçbir uyarı olmadan standarda girdi (1000: normal süre gözlenenin 10 katı). Tekrar eden süre bazında "Yeterli" etiketi ortalamanın güven aralığına bakıyordu ama bunu söylemiyordu.
 **Kök neden:** Geçerlilik yalnız "0'dan büyük" diye denetlendi; kaynağın ölçeği (50–150) koda ve ekrana taşınmadı. Yeterlilik etiketi baz yöntemi değişince yeniden adlandırılmadı.
@@ -1717,6 +1890,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tempo, hız derecelendirmesi, 50–150, yeterlilik, güven aralığı, Video İş Etüdü
 
 ### ILO önerisi erkek sütununu kullandı ve iki etmeni içermedi, ekran bunu söylemedi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/i18n.js` › `w.al.source` (Windows aynı metni `Desktop/Metinler.json` üzerinden kullanır)
 **Ne oldu:** Öneri kutusu "ILO'nun önerdiği paylar" diyordu; değerler tablonun erkek sütunuydu (ayakta çalışan bir kadın için tablo %15, uygulama %11) ve tablodaki zihinsel yük (%1–8) ile usandırıcılık (%0–5) etmenleri soruda yoktu. Not yalnız ısı/nem ve gecikmeyi sayıyordu.
 **Kök neden:** Kaynak tablo kısmen kodlandı; kodlanmayan sütun ve satırlar kaynak notuna yazılmadı.
@@ -1727,6 +1901,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ILO, tolerans önerisi, erkek sütunu, zihinsel yük, usandırıcılık, kaynak notu, Video İş Etüdü
 
 ### Ödül kuralı puana göre sıralanınca yüksek puan küçük ödül aldı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/rewards.ts` → `validateRewardSettings`, `pickRule`; `app/reward-settings.tsx`
 **Ne oldu:** Kurallar (60 puan + 500.000 ₺ net → 1 maaş), (85 puan → 5.000 ₺) yazılınca 1.000.000 ₺ net kazançlı 90 puanlık öneri 5.000 ₺, 80 puanlık öneri 1 maaş aldı. Ekranda yalnız "kurallar puana göre sıralanır" yazıyordu.
 **Kök neden:** Kural iki boyutlu (puan ve net) şart taşıyordu, ama sıralama tek boyuta (puan eşiği) göre yapılıp "ilk uyan" alınıyordu. Sıra ödülün büyüklüğünü değil eşiği izliyordu; varsayılan kurallarda iki sıra çakıştığı için görünmedi.
@@ -1737,6 +1912,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ödül kuralı, monotonluk, kural sırası, ilk uyan, İvme
 
 ### "Yıllık onaylı kazanç" kutusu aylık kazancı saymadı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `app/page.tsx` ana sayfa kazanç kutusu
 **Ne oldu:** Aylık 10.000 + tek seferlik 120.000 + yıllık 120.000 ₺ onaylı kazançta kutu 120.000, rapor oluşturucu "İlk yıl kazanç" 360.000 gösterdi. Demo verisinde aylık kayıt olmadığından iki sayı eşit görünüyordu.
 **Kök neden:** Kutu kendi süzgeciyle (`period === "Yıllık"`) toplama yapıyordu; rapor oluşturucu `gainFigures` kullanıyordu. Aynı sayının iki ayrı hesabı vardı ve demo verisi farkı ortaya çıkaracak durumu (aylık kazanç) içermiyordu.
@@ -1747,6 +1923,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** KPI, dönem, aylık × 12, tutarlılık, demo verisi, İvme
 
 ### "Uygulamaya alınan" ve "Hayata geçti" uygulaması süren öneriyi saydı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/report-builder.ts`, `lib/dashboard.ts`, `lib/recognition.ts` (`IMPLEMENTED` listeleri)
 **Ne oldu:** Demoda "Uygulamaya alınan" 61/117 (%52) çıktı; uygulaması biten 39/117 (%33). Çalışan, "Uygulamada" bekleyen (sonra "Uygulanamadı" ile kapanabilen) öneri için "Hayata geçti" rozeti aldı.
 **Kök neden:** Aynı liste üç dosyada ayrı ayrı yazılmıştı ve ilk elemanı "Uygulamada" idi; "alınan" kelimesi ile "geçti" rozeti farklı anlamları aynı sayıya bağladı.
@@ -1757,6 +1934,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** durum kümesi, uygulandı, rozet, oran, İvme
 
 ### Parasal olmayan iyileştirmenin maliyeti net kazancı düşürdü
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/report-builder.ts` → `measure("net")`, `app/reports-page.tsx` "İlk yıl net ₺"
 **Ne oldu:** Maliyeti 20.000 ₺ olan iş güvenliği iyileştirmesi toplam nete −20.000 olarak girdi (360.000 yerine 340.000). Öneri detayı ise neti yalnız parasal kazançta gösteriyordu.
 **Kök neden:** Parasal olmayan kazancın tutarı 0'a zorlanıyor, `gainFigures` net = tutar − maliyet hesaplıyordu; toplamda tür ayrımı yapılmadı.
@@ -1767,6 +1945,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** net kazanç, parasal olmayan, maliyet, İvme
 
 ### Gecikme takvim günüyle sayılıyor, ekranda yazmıyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/model.ts` → `lateLabel`, `app/definition-lists.tsx`, `lib/notify.ts`, aşama tabloları
 **Ne oldu:** Cuma 17:00'de ön değerlendirmeye düşen öneri (hedef 3 gün) Salı 17:00'de "1 gün gecikti" oldu; arada 2 iş günü vardı ve ekran yalnız "gün" diyordu.
 **Kök neden:** Hesap takvim günüydü ama varsayım etiketlenmemişti; hedef sürelerin kaynağı yalnız kod yorumunda ("pilot varsayılanları") duruyordu.
@@ -1777,6 +1956,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** gecikme, takvim günü, iş günü, hedef süre, İvme
 
 ### Ramak kala, mevzuatın istediği gözden geçirmeyi doğurmadı
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.2 · risk önerileri (`src/cekirdek/kurallar.js` › `oneriler`) (17 Aralık 2026)
 **Ne oldu:** R-11'e tek ramak kala bağlandı; risk kartında öneri yoktu, pano kuyruğu boştu. Öneri yalnız son 90 günde 3 ramak kala olunca doğuyordu; 1 ya da 2 olay hiç gözden geçirme getirmiyordu.
 **Kök neden:** Tetikleyici ürün sezgisiyle ("kanıt birikince sinyal ver") seçilmiş, mevzuattaki tetikleyiciyle karşılaştırılmamıştı. RD Yönetmeliği md. 12(2)(ç) ramak kala olayın kendisini (eşik 1) RD'nin tamamen ya da kısmen yenilenme nedeni sayar.
@@ -1787,6 +1967,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ramak kala, risk değerlendirmesi, mevzuat tetikleyicisi, md. 12(2)(ç), eşik, Kalkan
 
 ### "Tolerans gösterilemez" riske bir yıllık termin sessizce kabul edildi
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.2 · DÖF açma (`server/servis.js` › `dofAc`), risk sınıfı eylem metni (`katalog.js` › `SINIFLAR`) (17 Aralık 2026)
 **Ne oldu:** R-01 6 × 6 × 15 = 540 yapıldı, 365 gün terminli mühendislik DÖF'ü uyarısız açıldı (D-009). Aynı ekranda bandın eylemi "İş durdurulur, hemen önlem" yazıyordu.
 **Kök neden:** Bandın eylemi yalnız metindi, termin kuralı sınıfa bakmıyordu. Metin de kaynaktan güçlüydü: Kinney ve Wiruth (1976) R > 400 için "consider discontinuing operation" der, mutlak durdurma demez.
@@ -1797,6 +1978,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Fine-Kinney, tolerans gösterilemez, DÖF termini, kaynak ifadesi, Kinney Wiruth, Kalkan
 
 ### "12 ay" 12 × 30,44 gün sayıldı; artık yılda kontrol bir gün erken "süresi geçti"
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.2 · periyodik kontrol (`src/cekirdek/kurallar.js` › `kontrolDurumu`) (17 Aralık 2026)
 **Ne oldu:** 01.03.2023'te yapılan yıllık kontrolün son günü 29.02.2024 hesaplandı; 01.03.2024'te durum "süresi geçti" oldu, ona dayanan riskin puan düşüşü `kontrol_sorunlu` ile reddedildi. Ekipman yasal olarak hâlâ süresindeydi.
 **Kök neden:** Ay ortalama gün sayısıyla çarpıldı; takvim aritmetiği yerine sabit gün uzunluğu kullanıldı.
@@ -1807,6 +1989,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** periyodik kontrol, takvim ayı, artık yıl, 30.44, tarih aritmetiği, Kalkan
 
 ### Belge, kaynağın söylemediğini söyledi (atıf, bent ve "değiştirilebilir" iddiası)
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.2 · `src/cekirdek/katalog.js`, `docs/KIYAS.md`, `docs/PROJE_REHBERI.md`, `tests/kiyas.test.js` (17 Aralık 2026)
 **Ne oldu:** Şiddet tablosu "Kinney ve Wiruth 1976'dan" diye anılıyordu ama etiketler K&W'nin değildi (K&W'de 15 = ölüm, Kalkan'da 40 = öldürücü kaza; "iş günü kaybı" iki tabloda farklı basamakta). İş kazası bildirimi "6331 md. 14/2-b"ye dayandırılıyordu (b bendi meslek hastalığı). Eşiklerin "ekranda varsayılan etiketiyle, uzman değiştirebilir" olduğu yazıyordu; ne etiket ne değiştirme yolu vardı.
 **Kök neden:** Atıflar ikincil kaynaktan ya da tasarım niyetinden yazıldı, birincil metinle ve koddaki gerçek davranışla karşılaştırılmadı; test yalnız sayıları sınıyordu, etiketi ve iddiayı değil.
@@ -1817,6 +2000,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** atıf, kaynak, mevzuat, bent, H5, belge ile kod farkı, Fine-Kinney, Kalkan
 
 ### Meslek hastalığından dönen operatöre forklift verildi (işe dönüş eğitimi yalnız iş kazasında vardı)
+**Etiket:** proje=zimmet · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Zimmet · işe dönüş eğitimi şartı, 2. kapı (`src/cekirdek/katalog.js › EGITIM_SEBEPLERI`, `server/store.js` CHECK, `server/servis.js › egitimSartiEkle`, `web/app.js` Belgeler) (17 Aralık 2026)
 **Ne oldu:** Yeni İSG eğitim yönetmeliği (RG 02.04.2026, 33212; ikincil kaynaklara göre m. 19) iş kazası geçiren VEYA meslek hastalığına yakalanan çalışana işe dönüşte ilave eğitim ister. Zimmet'te sebep listesinde yalnız iş kazası vardı; meslek hastalığı için şart açılamıyordu (API 400, veritabanı CHECK de reddediyordu), forklift belgesi geçerli operatöre forklift veriliyordu. Kod yorumu meslek hastalığını doğru yazıyordu; tablo, kısıt ve ekran yazmıyordu.
 **Kök neden:** Mevzuat maddesi koda aktarılırken yorumdaki iki koşuldan yalnız biri sebep listesine girdi. Sebep listesi iki yerde (katalog ve SQL CHECK) elle tutuluyordu, aralarında denetim yoktu.
@@ -1827,6 +2011,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** İSG eğitim yönetmeliği, meslek hastalığı, iş kazası, ilave eğitim, işe dönüş, CHECK kısıtı, SQLite göç, AUTOINCREMENT, Zimmet
 
 ### MCP testi günün saatine göre kırmızıya dönüyordu
+**Etiket:** proje=zimmet · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=mcp
 **Nerede:** Zimmet · `tests/api.test.js` "MCP: anahtar ister, araçlar salt okuma, vitrin verisi döner" (17 Aralık 2026)
 **Ne oldu:** main'de değişiklik yokken test yerelde kırmızıydı: kayıp şüphesi sayısı 1 beklenirken 2 geldi.
 **Kök neden:** Test sunucusu gerçek saatle kuruluyordu; örnek verideki zimmetlerin kayıp şüphesine düşmesi günün saatine bağlı. Aynı dosyadaki demo testleri sabit saat (TR 10:00) veriyordu, MCP testi vermiyordu.
@@ -1837,6 +2022,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** saat, sahte kırmızı, test, örnek veri, kayıp şüphesi, MCP, Zimmet
 
 ### ILO pay önerisi tablonun tek sütununu kullandı; kişisel ihtiyaç ve duruş payı herkese birinci sütundan verildi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/js/core.js` › `suggestAllowance`, `ALLOWANCE_FACTORS`; Windows `Core/StudyRules.cs` › `SuggestAllowance`; Analiz › "Oranı bilmiyorum" kutusu (iki sürüm)
 **Ne oldu:** Kaynak tablonun (ILO; Kanawaty 1992, Freivalds ve Niebel 2009) iki sütunu var; uygulama yalnız birincisini kullanıyordu. Ayakta çalışan ve ikinci sütunun geçerli olduğu bir iş için tablo 7 + 4 + 4 = %15 verirken öneri %11 çıkıyordu (normal 12,1 sn → 13,431 yerine 13,915 sn). v1.13.4'te yalnız ekrana "erkek sütunu" notu yazılmıştı.
 **Kök neden:** Tablo ikincil bir kaynaktan (İspanyolca Niebel-12, tek sütun) kodlandı; kaynağın asıl biçimi (iki sütun) kodlamadan önce doğrulanmadı. Sütunlar cinsiyet başlıklı olduğu için ayrım ilk sürümde hiç soru olarak düşünülmedi.
@@ -1847,6 +2033,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ILO, tolerans önerisi, kişisel ihtiyaç, tablo sütunu, erkek/kadın sütunu, KVKK, Video İş Etüdü
 
 ### ILO önerisi zihinsel yük ve usandırıcılığı ne soruyor ne de "eksik" diye doğru anlatıyordu
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** Video İş Etüdü · `Web/index.html` öneri kutusu, `Web/js/i18n.js` › `w.al.source`, `w.al.noMental`; Windows `Desktop/MainWindow.Analysis.cs` › `BuildAllowanceHelp`
 **Ne oldu:** Tablonun 10 değişken etmeninden ikisi (zihinsel yük 1/4/8, usandırıcılık 0/2/5) öneride yoktu; kutu "ILO'nun önerdiği paylar" dediği için eksik görünmüyordu. Tekrarlı depo işinde öneri 5–13 puan düşük kalabiliyordu. v1.14.0'da iki soru olarak eklendi (depo örneği %14 → %23); kullanıcı aynı gün soruları istemedi: iki etmen yoruma çok açık, kararı kullanan kişi versin.
 **Kök neden:** Kapsam kaynağın satır listesiyle karşılaştırılmamıştı. Eklenirken de "soru mu, not mu" kararı kullanıcıya sorulmadan kapsam genişletildi; tekdüzelik ile usandırıcılığın ILO tanımındaki farkı (zihinsel yeti / vücut uzvu tekrarı) ancak eklerken okundu.
@@ -1857,6 +2044,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ILO, zihinsel yük, usandırıcılık, tekdüzelik, kapsam kararı, kaldırılan alan, AllowanceAnswers, Video İş Etüdü
 
 ### Puanın tabanı 0 değildi; ölçek değişince eşikler anlamını yitiriyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/definitions.ts` → `scoreTotal`, `scoringOf`; `lib/rewards.ts`; `lib/recognition.ts` (rozet)
 **Ne oldu:** Puan = Σ(değer/ölçek × ağırlık)/Σağırlık × 100 idi; en küçük değer 1 olduğu için en kötü öneri ölçek 5'te 20, ölçek 3'te 33 alıyordu. Ödül eşikleri (85/70/50) ve rozet (80) ölçekten bağımsız sabitti.
 **Kök neden:** Uygulama kendi normalizasyonunu yazmıştı; kaynaklardaki yöntem (ölçüt tavanı + basamak puanı + sınıf) kullanılmamıştı, eşikler ölçeğe bağlanmamıştı.
@@ -1867,6 +2055,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** puan tablosu, normalizasyon, taban, sınıf, eski kayıt, sürüm etiketi, İvme
 
 ### Zaten uygulanmış küçük iyileştirme 8 aşamadan geçiyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/workflow.ts` → `create`, `accept`, `rollback`
 **Ne oldu:** Çalışanın kendi yaptığı iyileştirme de aksiyon planlama ve uygulama dahil 8 aşamadan geçiyordu (hedef toplamı 56 gün); ayrı sayılmıyordu.
 **Kök neden:** Tek akış varsayımı; quick & easy kaizen (önce uygula, sonra yaz) türü modellenmemişti.
@@ -1877,6 +2066,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** hızlı kaizen, aşama atlama, quick and easy kaizen, onay, İvme
 
 ### Tek seferlik kazanç yinelenen kazançla aynı ödülü alıyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `lib/rewards.ts` → `pickRule`, `validateRewardSettings`; `app/reward-settings.tsx`
 **Ne oldu:** Puan 90, net 120.000 ₺: tek seferlik ve her yıl tekrar eden kazanç aynı "Yarım maaş" ödülünü alıyordu.
 **Kök neden:** Net eşik ilk yıl kazancıyla karşılaştırılıyor, dönem bilgisi kural seçimine girmiyordu.
@@ -1887,6 +2077,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ödül kuralı, tek seferlik, yinelenen, kazanç dönemi, CalHR, İvme
 
 ### Gecikme hafta sonunu da sayıyordu, iş günü seçeneği yoktu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=mcp
 **Nerede:** İvme · `lib/model.ts` → `overdueDays`, `lateLabel`; `lib/definitions.ts` → `applyTargetDays`; Tanımlar
 **Ne oldu:** Cuma 17:00'de ön değerlendirmeye düşen öneri (hedef 3) Salı 17:00'de "1 gün gecikti" oluyordu; arada 2 iş günü vardı.
 **Kök neden:** Süre hesabı tek bir takvim günü fonksiyonuna (`age`) bağlıydı; kurumun çalışma takvimi modelde yoktu.
@@ -1897,6 +2088,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** iş günü, takvim günü, tatil listesi, gecikme, İvme
 
 ### MCP kazanç özeti farklı dönemleri ham tutarla topluyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=yontem-denetimi · uygulanir=mcp
 **Nerede:** İvme · `lib/mcp-tools.ts` → `kazanc_ozeti` (`bolume_gore`, `ture_gore`)
 **Ne oldu:** Aynı bölümde aylık 10.000 + yıllık 120.000 + tek seferlik 120.000 ₺ "250.000" diye toplanıyordu; ana sayfa ve rapor aynı kayıtlar için 360.000 gösteriyordu.
 **Kök neden:** Dönem kırılımı için doğru olan ham toplam, dönemleri karıştıran kırılımlarda da kullanılmıştı; ekrandaki hesap (`gainFigures`) MCP'ye taşınmamıştı (2.1.0 düzeltmesi yalnız ekranı kapsadı).
@@ -1907,6 +2099,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** MCP, toplama, dönem, ilk yıl kazancı, tek fonksiyon, İvme
 
 ### Tanımlar telefonda yatay kayıyordu (Organizasyon tabloları)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=dusuk · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** İvme · `app/globals.css` → `.level-grid`
 **Ne oldu:** 390 px genişlikte Tanımlar sayfası 28 px yatay taşıyordu (Organizasyon düzeyi tabloları).
 **Kök neden:** `grid-template-columns: repeat(auto-fit, minmax(420px, 1fr))`; en küçük sütun ekrandan genişti.
@@ -1917,6 +2110,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** mobil, 390 px, yatay taşma, grid, minmax, İvme
 
 ### Fine-Kinney etiketleri tek kaynaktan değildi; tablo değişince kayıtlı puanların anlamı sessizce kayabilirdi
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.3 · `src/cekirdek/katalog.js` (OLASILIK/FREKANS/SIDDET), `server/servis.js` (katalog) (17 Aralık 2026)
 **Ne oldu:** Şiddet etiketleri K&W 1976 ile Ankara ders notunun karışımıydı (Ş 7 "iş günü kaybı", Ş 15 "uzuv kaybı"). Etiket düzeltilince sayılar aynı kalıyor ama R-06 = 126 gibi kayıtlı bir puanın anlamı değişiyordu; bunu kimseye söyleyen yol yoktu.
 **Kök neden:** Etiketler koddaki sabit dizide, kaynaksız; etiket tablosu ile kayıtlı puan arasında "hangi tabloyla verildi" bağı tutulmuyordu.
@@ -1927,6 +2121,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Fine-Kinney, etiket, ölçek tablosu, sessiz yeniden sınıflama, sürüm geçişi, Kalkan
 
 ### Eşikler değiştirilemiyordu; değiştirilebilir yapılınca mevzuat tetikleyicisi korunmalıydı
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.3 · `AYARLAR` (katalog), `kurallar.js` (dofDayanagi, onlemDogrula AYARLAR'ı doğrudan okuyordu), `servis.js` (17 Aralık 2026)
 **Ne oldu:** 3/90, 30, 90, 7 gibi Kalkan varsayılanları kodda sabitti; kurum prosedürü farklıysa uzmanın yolu yoktu. Bazı kurallar eşiği parametreyle değil genel sabitten okuyordu ("Önlem 90 günden eski" metni sayıyı elle yazıyordu).
 **Kök neden:** Ayarın kaynağı tek nokta değildi (sabit + metne gömülü sayı); ayar çalışma alanına bağlı değildi.
@@ -1937,6 +2132,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eşik, ayar ekranı, denetim kaydı, md. 12(2)(ç), demo alanı, Kalkan
 
 ### Esaslı bantta termin hiç sorgulanmıyordu
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.3 · `servis.dofAc`, `kurallar.terminUyarisi` (17 Aralık 2026)
 **Ne oldu:** R = 240 (Esaslı) riske 366 güne kadar terminli DÖF uyarısız açılıyordu; kaynaklar "birkaç ay içinde" (Ankara) ya da "hemen" der.
 **Kök neden:** Bant eylemi yalnız metin olarak ekrandaydı; termin kuralı yalnız R > 400'e bakıyordu.
@@ -1947,6 +2143,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Fine-Kinney, esaslı, DÖF termini, uyarı, Kalkan
 
 ### Belge RD'yi uzmanın tek imzası gibi anlatıyordu; puan kaydında ekip yoktu
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.3 · `docs/PROJE_REHBERI.md` (karar tablosu, mülakat cevabı), `puan_gecmisi` (17 Aralık 2026)
 **Ne oldu:** "Risk değerlendirmesi yasal olarak uzmanın imzasıdır" yazıyordu; RD Yönetmeliği md. 5–6 RD'yi işverenin kurduğu ekibe, md. 11(2) imzayı gerçekleştirenlerin hepsine verir. Kayıtta ekip kanıtı yoktu.
 **Kök neden:** Uygulamanın rol modeli (puanı uzman girer) yasal sorumluluk diye yazılmıştı.
@@ -1957,6 +2154,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** risk değerlendirmesi ekibi, md. 6, imza, belge ile kod farkı, Kalkan
 
 ### Tehlike sınıfı ve RD geçerlilik tarihi yoktu; liste birincil kaynaktan alınamadı
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.3.3 · kurum ayarı, pano, risk CSV (17 Aralık 2026)
 **Ne oldu:** RD Yön. md. 11(1)(c) geçerlilik tarihi, md. 12(1) 2/4/6 yılda yenileme ister; Kalkan ikisini de hesaplamıyordu.
 **Kök neden:** Kapsam "yaşayan RD" iddiasını yasal takvimle bağlamamıştı.
@@ -1967,6 +2165,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** NACE, tehlike sınıfı, RD geçerlilik, md. 12(1), ikincil kaynak, Kalkan
 
 ### Yeni form düğmesi ekran testinin "ilk düğme" varsayımını bozdu
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=orta · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Kalkan 0.4.0 geliştirme · `web/app.js` puan formu, `tests/ekran/ekran.json` (17 Aralık 2026)
 **Ne oldu:** Ekip alanındaki "Kişi ekle" düğmesi `.dugmeler` sınıfıyla puan formunda "Puanı değiştir"in önüne geçti; ekran testi "KKD uyarısı" ilk `.dugmeler` düğmesine bastığı için bulgu verdi.
 **Kök neden:** Test düğmeyi adla değil konumla buluyordu; yeni kap aynı sınıfı kullandı.
@@ -1977,6 +2176,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ekran testi, seçici, düğme sırası, Kalkan
 
 ### Çok gözlü tarama yöntem uygunluğunu göremedi
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** araclar/inceleme çok gözlü tarama · Duruş (16–17 Aralık 2026)
 **Ne oldu:** Duruş iki incelemeci ve doğrulayıcıyla tarandı, 102 doğrulanmış hata bulundu. Uygulamanın REBA, RULA ve OWAS'ı her karede birlikte hesaplayıp en kötüsünü esas alması bu listede yoktu. Hatayı bir İSG uzmanının ilk yorumu ("RULA oturarak yapılan işler için") buldu. Örnek koli kaldırmada Fine-Kinney doğru yöntemle 126 yerine 540 çıkıyordu.
 **Kök neden:** İncelemeciler uygulamanın kendi içinde tutarlı olup olmadığına baktı: aynı sayı her yerde aynı mı, dil doğru mu, akış bozuluyor mu. "Bu yöntem bu işe uygun mu?" sorusu tarama becerisinde yoktu. Uygulama tutarlı biçimde yanlış olduğu için hiçbir tutarlılık kontrolü bunu yakalayamazdı.
@@ -1989,6 +2189,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=kritik · bulan=kullanici · uygulanir=vps, mcp
 **Nerede:** Emanet + Usta (18 Aralık 2026)
 **Ne oldu:** Uygulamada kullanıcı kimliği yoktu. Çağrı açan kişi kendini değil bölümünü seçiyordu ve menüden bütün çağrıları, kişi bazlı ölçüleri ve "işi tek kişiye bağlı" etiketini açabiliyordu. Kurulum belgesi bunu "giriş ekranı yoktur, ters vekilde parola koyun" diye kabul etmişti; o parola da herkese aynı yetkiyi verirdi. "Açan" kutusu başkası adına çağrı açtırıyordu.
 **Kök neden:** Proje demo olarak tasarlandı; "kim neyi görür" sorusu kapsam belgesinde hiç sorulmadı. Güvenlik temeli giriş kodunu denetliyor, girişin hiç olmamasını ürün kararı sayıyordu.
@@ -2000,6 +2201,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yetki, rol, erişim denetimi, IDOR, kimlik, giriş, varsayılan ret, yan kapı, MCP anahtarı, dışa aktarma, Emanet, Usta, çağrı
 
 ### Sonradan eklenen düğme üst çubuğu telefonda taşırdı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Destek Merkezi (18 Aralık 2026)
 **Ne oldu:** Ortak geri bildirim betiği üst eylemlere 40 px'lik bir düğme ekliyor. Sol blok (menü + konum metni) küçülemediği için sayfa 360–390 px'te ~42 px yana kayıyor, geri bildirim düğmesi ekranın dışında kalıyordu. Ekran görüntüsünde bozukluk görünmüyordu.
 **Kök neden:** Esnek satırda küçülmesi gereken sol kapsayıcıda `min-width: 0` yoktu; `min-width: auto` içeriğin genişliğinin altına inmeyi engelledi. Telefon testleri düğme sonradan eklenmeden önce yazılmıştı.
@@ -2010,6 +2212,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** taşma, 390 px, telefon, flex, min-width, geri bildirim düğmesi, üst çubuk, Destek Merkezi
 
 ### Rapor izleyicisi kullanıcı listesini ve herkesin işlem kaydını görüyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi (18 Aralık 2026)
 **Ne oldu:** "Raporlara yazma yetkisi olmadan erişir" diye tanımlanan rapor izleyicisi, bütün kullanıcıların e-posta ve rol listesini, herkesin işlem geçmişini ve bildirimleri de alıyordu. Bölüm yetkilisi, kendisine destek veren başka bölümün personelini "En çok destek veren personel" listesinde kişi başı uyumsuzlukla sıralı görüyordu. Müdürlük düzeyindeki kullanıcıya bölümler tek tek veriliyordu; hiyerarşiye yeni eklenen bölümü kendiliğinden görmüyordu. Kullanıcının rolü değişince kayda yalnız "Tanım kaydedildi · ad" düşüyordu.
 **Kök neden:** Süzgeç "rapor izleyicisi değilse daralt" diye yazılmıştı: okuma rolü, yönetici gibi geniş bırakıldı. Kişi sıralaması tarayıcıda, görünen bütün desteklerden hesaplanıyordu; "bu kişiyi değerlendirebilir mi" sorusu sorulmadı.
@@ -2020,6 +2223,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yetki, rapor izleyicisi, okuma rolü, kişi bazlı ekran, hiyerarşi, kapsam, yetki geçmişi, Destek Merkezi
 
 ### Ekibi seçilmemiş iş alandaki herkese açıktı; yetki değişikliği ekranda görünmüyordu
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=kritik · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Pusula (18 Aralık 2026)
 **Ne oldu:** Görünürlük kuralı "ekibi yoksa herkes görür" diyordu; "kendime not" diye ekip seçmeden açılan iş alanın bütün üyelerine, görüntüleyiciler dahil, görünüyordu. Üye ve rol değişiklikleri denetim tablosuna yazılıyor ama eski rol yazılmıyor ve hiçbir ekranda gösterilmiyordu: "kim kime hangi rolü verdi?" sunucu kaydına bakmadan cevaplanamıyordu. Düzeltme sırasında bir hata daha çıktı: eski rol, servis üye kaydını yerinde güncellediği için değişiklikten sonra okununca geçmişe "Görüntüleyici → Görüntüleyici" yazıldı.
 **Kök neden:** Boş ekip alanı "herkes" anlamına gelecek biçimde varsayılan açık seçilmişti; yetki tablosu kapsam aşamasında yazılmamıştı. Denetim kaydı yalnız sunucu yöneticisi için düşünülmüştü, alan yöneticisi için değil. İkinci hatada nesneye başvuru tutuldu, kopyası değil.
@@ -2030,6 +2234,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yetki, görünürlük, varsayılan açık, boş alan, denetim kaydı, yetki geçmişi, nesne başvurusu, kopya, Pusula
 
 ### Paket taraması imaja giren araçları görmüyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=claude · uygulanir=vps, worker
 **Nerede:** `araclar/guvenlik/tara.py`, İvme 2.0.2 Docker imajı (17 Aralık 2026)
 **Ne oldu:** Yeni çıkan kurum paketi, yüksek önemli açığı olan `ws` 8.22.2'yi taşıyordu; haftalık tarama "temiz" diyordu. Aynı gün 2.0.3 çıkarıldı.
 **Kök neden:** Tarama yalnız `package-lock.json` okuyordu (İvme `pnpm` kullanıyor) ve geliştirme paketlerini atlıyordu. İvme ile Aday imajları wrangler ile çalıştığı için bu paketler kuruma gidiyor.
@@ -2040,6 +2245,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** npm audit, pnpm, devDependencies, Docker imajı, wrangler, ws, semver, kurum paketi
 
 ### Aynı anda gönderilen PIN denemeleri kilidi aştı
+**Etiket:** proje=kalkan, zimmet, ivme-oneri-kaizen · tarih=2026-12-17 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Zimmet (PIN ve amir girişi), Kalkan (giriş), İvme (giriş) (17 Aralık 2026)
 **Ne oldu:** Aynı anda 99 yanlış PIN gönderilince kilit hiç devreye girmedi, 100. istekteki doğru PIN kabul edildi ve sayaç sıfırlandı. 5 denemelik sınır fiilen yoktu.
 **Kök neden:** Yük testinden sonra `scryptSync` arka plana (`await scrypt`) alındı. Sayaç özetten önce okunuyor, sonra "okunan + 1" yazılıyordu; araya giren bütün istekler aynı boş sayacı gördü. Hız düzeltmesi, eşzamanlı kodun verdiği gizli korumayı kaldırdı.
@@ -2050,6 +2256,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yarış, race condition, TOCTOU, PIN, kilit, scrypt, await, kaba kuvvet, Zimmet, Kalkan, İvme
 
 ### Kurum girişinde başkasının giriş bağlantısı oturum açıyordu
+**Etiket:** proje=kalkan, zimmet · tarih=2026-12-17 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** ortak `sablonlar/kurum-paketi/node/oidc.js` → Zimmet, Kalkan (17 Aralık 2026)
 **Ne oldu:** Saldırgan kendi hesabıyla girişi başlatıp dönüş adresini kurbana gönderirse kurban saldırganın hesabıyla içeri giriyordu; yazdığı kayıtlar o hesaba gidiyordu.
 **Kök neden:** `state` yalnız sunucudaki bekleyen listesinde aranıyordu, girişi başlatan tarayıcıya bağlı değildi. Pusula'da aynı koruma Kasım'dan beri vardı; şablon yazılırken taşınmadı.
@@ -2060,6 +2267,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** OIDC, state, giriş CSRF, oturum sabitleme, Entra, kurum girişi, şablon
 
 ### Tek bir bozuk adres ölçüm servisini kapatıyordu
+**Etiket:** proje=ortak · tarih=2026-12-17 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** `sunucu/olcum/src/uygulama.js` (17 Aralık 2026)
 **Ne oldu:** Kimliksiz `GET //` isteği Node sürecini kapattı. Kap yeniden başlıyordu ama istek tekrarlanırsa servis sürekli düşerdi.
 **Kök neden:** `new URL(req.url)` `try` dışındaydı; eşzamansız işleyicide yakalanmayan hata süreci bitirir.
@@ -2070,6 +2278,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çökme, DoS, new URL, unhandled rejection, ölçüm servisi, Node
 
 ### Yedekteki seviye alanı ana sayfaya HTML olarak giriyordu
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** İngilizce Atölyesi · `S.lvl` (17 Aralık 2026)
 **Ne oldu:** Hazırlanmış yedek dosyasındaki seviye alanı sayfaya kaçışsız yazılıyordu. Canlıda CSP betiği durduruyor, ama sahte içerik eklenebiliyordu.
 **Kök neden:** Seviye hep A1–C2 olur varsayıldı; kayıt dışarıdan gelebiliyor.
@@ -2080,6 +2289,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** XSS, yedek, içe aktarma, localStorage, İngilizce Atölyesi
 
 ### "Gönderilmez" denen yanıtlar gönderildi
+**Etiket:** proje=aday_atolyesi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Aday Atölyesi 0.24.2 · Mizaç (17 Aralık 2026)
 **Ne oldu:** Ekranda "sunucuya gönderilmez" yazan Mizaç yanıtları, hesaba kaydedince sunucuya gitti.
 **Kök neden:** Hesap kaydı cihazdaki bütün anahtarları topluyordu.
@@ -2090,6 +2300,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** gizlilik, KVKK, ağ isteği, Aday Atölyesi
 
 ### "Veri dışarı gitmez" taraması dokuz projede yanlış YÜKSEK alarm verdi
+**Etiket:** proje=ortak · tarih=2026-12-15 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** `araclar/guvenlik/tara.py` → `olcum-soz`, `gizlilik-baglantisi` (15 Aralık 2026)
 **Ne oldu:** Haftalık tarama, ağ isteği göndermeyen geri bildirim düğmesini eklediğimiz gün Duruş, Kıyas, Sırdaş, WDL ve beş projede "ölçüm adresi var" diye YÜKSEK bulgu açtı. Hiçbirinde istek yoktu.
 **Kök neden:** Kural adresi dosyanın tamamında arıyordu; ortak şablon adresi yalnız başlık yorumunda ("ölçüm düğmesinin yerine budur") anıyor.
@@ -2100,6 +2311,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yanlış alarm, ölçüm, gizlilik sözü, tara.py, yorum satırı, geri-bildirim.js
 
 ### Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti
+**Etiket:** proje=ortak · tarih=2026-12-09 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Ortak ölçüm, `sunucu/olcum/public/olcum.js` (9 Aralık 2026, kullanıcı bildirdi)
 **Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı halde kendi ziyaretleri ölçüm panelinde görünmeye devam etti.
 **Kök neden:** 30 Kasım'dan önce kapatma yalnız açıldığı alt alan adının localStorage'ına yazılıyordu. Ortak çerez sonradan eklendi, ama eski bayrağı olan tarayıcılara yazılmadı; bu tarayıcı diğer projelerde (diyalog., emanet. ...) sayıldı. Ayrıca Chrome çerez ömrünü 400 günle sınırladığı için 5 yıllık çerez sessizce düşecekti. Kıvılcım ysfdurak.github.io'da olduğu için çerez oraya hiç ulaşamıyor.
@@ -2110,6 +2322,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ölçüm, olcum=kapat, çerez, localStorage, alt alan adı, göç, 400 gün, gizlilik
 
 ### Yönetici anonim önerenin ödülünü görebiliyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=belirsiz · ciddiyet=kritik · bulan=claude · uygulanir=mcp
 **Nerede:** İvme · `lib/model.ts` (denetim GH-009)
 **Ne oldu:** Anonim önerinin ödül kaydında alıcı sistem yöneticisine görünüyordu; devir kayıtları da kimliği ele verebiliyordu. KVKK bilgilendirmesi "yalnız İK" diyordu.
 **Kök neden:** Görünürlük kuralı öneri kaydına uygulanmış, yan kayıtlara (ödül, devir) uygulanmamıştı.
@@ -2120,6 +2333,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yan kayıtlar, tek süzgeç, KVKK metni ile kod
 
 ### Docker portları güvenlik duvarını atlıyordu
+**Etiket:** proje=ortak · tarih=belirsiz · ciddiyet=kritik · bulan=belirsiz · uygulanir=vps
 **Nerede:** VPS · Docker ve ufw
 **Ne oldu:** ufw'de kapalı görünen bir port, Docker kabı yayınladığı için dışarıdan erişilebilir olabiliyordu.
 **Kök neden:** Docker kendi iptables kurallarını yazar; ufw bunları süzmez.
@@ -2129,6 +2343,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Docker ufw'yi atlar, ports yazma, dışarıdan dene
 
 ### Tarama boş depoyu temiz sayıyordu
+**Etiket:** proje=ysfdurak.com · tarih=belirsiz · ciddiyet=yuksek · bulan=belirsiz · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `araclar/guvenlik/tara.py` (denetim D17, D18)
 **Ne oldu:** ShiftFlow tarama listesinde yoktu; npm denetimi okunamayınca depo sessizce "temiz" görünüyor, açık güvenlik issue'su kendiliğinden kapanabiliyordu.
 **Kök neden:** "Bulgu yok" ile "denetlenemedi" aynı sonuç sayılıyordu.
@@ -2138,6 +2353,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sessizlik başarı değil, kapsam sayısı, çıkış 2
 
 ### Cloudflare e-posta gizlemeye güvenmek
+**Etiket:** proje=ysfdurak.com · tarih=belirsiz · ciddiyet=orta · bulan=belirsiz · uygulanir=worker
 **Nerede:** ysfdurak.com · iletişim adresi
 **Ne oldu:** E-posta adresi HTML'e düz yazılıp Cloudflare'in "Email Address Obfuscation" özelliğine güvenildi; Workers ve statik sunumda her zaman uygulanmıyor.
 **Kök neden:** Bir platform özelliğinin her yolda çalıştığı varsayıldı.
@@ -2147,6 +2363,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** platform varsayımı, çıktıda doğrula, CI arama
 
 ### CSP'de 'unsafe-inline' ilk sürümden beri kaldı
+**Etiket:** proje=kesit-sql, pusula-is-takip, sirdas, butce-sapmasi-rapor-otomasyonu, durus-ergonomi · tarih=2026-12-08 · ciddiyet=yuksek · bulan=guvenlik-taramasi · uygulanir=hepsi
 **Nerede:** Kesit SQL/Python/Power BI/İstatistik, vaka sayfaları, Kesit merkezi, Pusula, Sırdaş, Duruş, Bütçe demosu (8 Aralık 2026)
 **Ne oldu:** Hepsinde CSP vardı ama script-src 'unsafe-inline' içeriyordu: kaydedilmiş bir XSS'e karşı ikinci savunma hattı fiilen kapalıydı. Bütçe demosunda satır içi betik bile yoktu, izin boşuna duruyordu.
 **Kök neden:** İlk sürümde satır içi betik (açılış çubuğu, servis çalışanı kaydı, "İçeriğe geç" onclick) vardı; kolay yol olarak izin verildi ve tarama kuralı yalnız "CSP var mı" diye baktı.
@@ -2157,6 +2374,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** unsafe-inline, sha256 özeti, satır içi işleyici, ikinci savunma hattı
 
 ### Araç kimliği HTML özniteliğine kaçışsız yazılıyordu
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-10 · ciddiyet=yuksek · bulan=guvenlik-taramasi · uygulanir=hepsi
 **Nerede:** Kıvılcım · Çıkış Planı oyunu (`expansion.js`, 10 Aralık 2026)
 **Ne oldu:** Araç düğmesinin `data-onclick` ve `aria-label` öznitelikleri, kayıttan gelen `c.id` değeriyle kaçışsız kuruluyordu.
 **Kök neden:** Kimlikler bugün oyunun kendi ürettiği harfler olduğu için "güvenli" sayılmıştı; değerin nereden geldiğine değil bugünkü içeriğine bakılmıştı.
@@ -2167,6 +2385,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** XSS, öznitelik kaçışı, esc, innerHTML, şimdilik güvenli
 
 ### Beyaz liste .assetsignore güvenlik taramasında yanlış alarm verdi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-04 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · güvenlik taraması, `assetsignore` kuralı (4 Aralık 2026)
 **Ne oldu:** Bütçe deposu için ".git, .github, tools yayımlanıyor" bulgusu açıldı (#117); dosyalar aslında yayımlanmıyordu.
 **Kök neden:** Bütçe'nin `.assetsignore`'u beyaz liste biçimindeydi (`*` her şeyi dışlar, yalnız `!demo/` açılır). Tarayıcı yalnız adların tek tek yazılmasını arıyordu.
@@ -2177,6 +2396,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** .assetsignore, beyaz liste, yanlış alarm, Cloudflare static assets
 
 ### CodeQL ilk taramada döngü sayfası ve test yardımcısında uyarı verdi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-07 · ciddiyet=orta · bulan=guvenlik-taramasi · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `araclar/tanitim/dongu.html`, Keycloak test yardımcısı (7 Aralık 2026)
 **Ne oldu:** Tanıtım döngü sayfası ayardan gelen adresle başka kökenden görsel yükleyebiliyordu; Keycloak testinde HTML çözme sırası yanlıştı (çift çözme).
 **Kök neden:** İkisi de "yalnız iç araç" sayılıp girdi denetiminden geçirilmemişti.
@@ -2187,6 +2407,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CodeQL, aynı köken, çift HTML çözme, iç araç girdisi
 
 ### Bağlantı parolası devir belgesine yazıldı
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Measure Sieve · Belgele, devir belgesi ve MCP `soyagaci` / `devir_belgesi` (16 Aralık 2026)
 **Ne oldu:** `pwd=…`, `?apikey=…` ve ApiKey parametresinin değeri Kaynaklar sekmesinde, Markdown ve HTML belgede düz metin göründü. Uyarı yalnız sunucu adı ve dosya yolundan söz ediyordu.
 **Kök neden:** Konum, M kodundan alınıp olduğu gibi gösterildi; "bu metin gizli bilgi taşıyabilir" sorusu sorulmadı. Belge paylaşılmak için üretiliyordu.
@@ -2197,6 +2418,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, parola, apikey, bağlantı dizesi, devir belgesi, maskeleme, MCP
 
 ### Gizli bilgi maskelemesi yalnız bir çıktı yolunu ve bildiği adları kapsıyordu
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Ölçü Eleği (Measure Sieve) · `web/js/redact.js`, eskiden `core.js` → `redactSecrets` (16 Aralık 2026)
 **Ne oldu:** Belge "parola ve anahtara benzeyen değerler *** ile gizlenir" diyordu; `AppKey`, `SubscriptionKey`, `Anahtar` parametreleri, `?anahtar=` ve Slack webhook adresi açık yazılıyordu. DAX formülü, rol filtresi ve açıklamadaki parola ekranda, devir belgesinde, Excel kopyasında ve MCP'de görünüyordu.
 **Kök neden:** Maskeleme soyağacı kurulurken, yalnız M kodu ve parametreye uygulanıyordu; öbür metinler çıktıya ham sonuçtan gidiyordu. Ad kuralı elle yazılmış birkaç kalıptı. Testlerin gizli değerleri de aynı kalıplardan seçilmişti.
@@ -2207,6 +2429,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** maskeleme, redact, parola, AppKey, webhook, DAX, RLS, devir belgesi, Excel, MCP, çıktı sınırı
 
 ### Yeşil "açık kalan değer yok" yazısı, değer başka yazılışla açıkken çıkıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/core.js` maskBook, maskStruct, findLeaks (16 Aralık 2026)
 **Ne oldu:** Gizlenen "Blue Bridge" notta "BLUE BRIDGE", "Mavi Köprü" "Mavi Köprünün", 412345 ise "412.345 TL" olarak açık gidiyor, ekranda yeşil onay duruyordu. Gerçek ve ölçekli sayı yan yana kalınca gizli katsayı da bulunabiliyordu.
 **Kök neden:** Değer yalnız seçildiği yazılışla ve 3 harften uzunsa aranıyordu. Son kontrol aynı aramayı kullandığı, yayma açıkken hücrelere hiç bakmadığı için aynı körlüğü paylaşıyordu. Türkçe küçültme "BRIDGE"i "brıdge" yapıyordu. 5.000 değerden sonrası sessizce aranmıyordu.
@@ -2217,6 +2440,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Sırdaş, maskeleme, sızıntı, yeşil onay, büyük harf, i/ı, Türkçe ek, sayı biçimi, tarih
 
 ### Word ve PowerPoint'te metin parçaları yapışık okununca ad bulunamıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=mcp
 **Nerede:** Sırdaş · `src/ofis.js` groupsOf, docInfo (16 Aralık 2026)
 **Ne oldu:** Satır sonuyla bölünen "Zümrüt / Konak" ile izlenen silmenin hemen ardından eklenen ad belgede açık kalıyordu. Üst bilgi, yorum ve konuşmacı notu ekranda hiç görünmeden dosyayla gidiyordu.
 **Kök neden:** Paragrafın bütün metin düğümleri tek dizgide birleştiriliyor, satır sonu ve sekme yok sayılıyordu. Ekran yalnız gövdeyi gösteriyordu.
@@ -2227,6 +2451,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Word, PowerPoint, w:br, izlenen değişiklik, üst bilgi, konuşmacı notu, scanOut
 
 ### "1 görsel temizlendi" denirken resmin baytları dosyada duruyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=mcp
 **Nerede:** Sırdaş · `src/ofis.js` excelMaskPreserve (16 Aralık 2026)
 **Ne oldu:** Excel görseli raporda silinmiş görünüyordu ama `xl/media/image1.png` aynen dosyadaydı. Grafik ve metin kutusu ise söylenmeden kayboluyordu.
 **Kök neden:** Yalnız sayfadaki başvuru siliniyor, rapor o silmeyi sayıyordu. ExcelJS'in yazmadığı parçalar hiç sayılmıyordu.
@@ -2237,6 +2462,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Excel, görsel, media, ExcelJS, grafik, metin kutusu, rapor
 
 ### Örnek verinin anahtarı kullanıcının verisine karışıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/app.js` setBook, readFile, keyLoad (16 Aralık 2026)
 **Ne oldu:** Sayfa örnek tabloyla açılıyor; kullanıcı kendi metnini yapıştırınca örnekteki adlar anahtar defterinde kalıyor, yanıttaki gerçek 1.250.000 TL örneğin katsayısına bölünüyordu. Örnek yanıt da "yapay zekâ uydurmuş" uyarısı çıkarıyordu.
 **Kök neden:** Örnekten çıkış yalnız `sample = false` yapıyordu; anahtar, katsayı, tablo ve yanıt aynı durum nesnesinde kalıyordu.
@@ -2247,6 +2473,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** örnek veri, demo, anahtar karışması, durum sızıntısı, ilk açılış
 
 ### Belirsiz sayı bildirimi gerçek sayfa adını yapay zekâya yazıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=mcp
 **Nerede:** Sırdaş · `mcp/islemler.mjs` geriAcDosya, `src/ofis.js` excelRestore (16 Aralık 2026, aynı gün, yayımlanmadan)
 **Ne oldu:** Yeni "emin olunamayan" listesi yeri `ACME Müşteri!E4` diye veriyordu; MCP yanıtı yapay zekâya gittiği için gizlenen sayfa adı açılıyordu.
 **Kök neden:** Web ekranı için yazılan yer bilgisi MCP'de de aynen kullanıldı; MCP'de okuyan kullanıcı değil, yapay zekâ.
@@ -2257,6 +2484,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** MCP, sızıntı, sayfa adı, emin_olunamayan, yer bilgisi
 
 ### Excel sayı biçimi gizlenen adı taşıyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=mcp
 **Nerede:** Sırdaş · `src/ofis.js` excelMaskPreserve, plainWorkbook (16 Aralık 2026)
 **Ne oldu:** `0" Zümrüt Konak"` biçimli hücre yeşil onay varken adı gösteriyordu. Biçimsiz çıktıda da SheetJS son okunan dosyanın biçimlerini yeni dosyaya yazıyordu.
 **Kök neden:** Biçim değer sayılmıyordu; son kontrol sayı hücresinin yalnız ham değerine bakıyordu. Kütüphanenin biçim tablosu modül genelinde ortaktı.
@@ -2269,6 +2497,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 ## Sunucu, yük ve yayın
 
 ### Windows sürümü web'in gerisinde kaldı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** Duruş · GitHub Releases, `masaustu.yml` (16 Aralık 2026)
 **Ne oldu:** Web her birleşmede yayımlanıyor, Windows sürümü ise elle etiket bekliyordu. Yayındaki 1.5.0, web'den eski sayfayı taşıyordu ve bunu gösteren bir uyarı yoktu.
 **Kök neden:** İki sürümün aynı olması kod düzeyinde sağlanmış, yayın düzeyinde hatırlamaya bırakılmıştı.
@@ -2279,6 +2508,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** masaüstü, sürüm, yayın, Electron, eşitlik, Duruş
 
 ### Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)
+**Etiket:** proje=kesit-sql · tarih=2026-12-16 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Kesit SQL · `index.html` (16 Aralık 2026)
 **Ne oldu:** Vaka notuna giden bağlantı, satır içi ana betiğin içinden silindi. Betik değişince CSP'deki sha256 özeti eskidi ve tarayıcı uygulamanın kendi betiğini engelledi. `main` CI'ı yeşildi, bozuk sürüm canlıya çıktı ve düzeltilene kadar yaklaşık 20 dakika kaldı.
 **Kök neden:** csp-ozet.mjs denetimi yalnız `kaynak` dalının CI'ındaydı; canlıya çıkan `main` dalında yoktu. Ayrıca `main` PR'ı, aynı değişikliğin `kaynak` PR'ı sonuçlanmadan birleştirildi ve sayfa yayından önce tarayıcıda açılmadı.
@@ -2289,6 +2519,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CSP özeti, kaynak ve main dalı, yeşil CI ama bozuk site
 
 ### Cloudflare'e taşınan PWA çevrimdışı açılmazdı: index.html yönlendirmesi önbelleğe giriyordu
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-15 · ciddiyet=yuksek · bulan=claude · uygulanir=worker
 **Nerede:** Kıvılcım ve beş Kesit uygulamasının `sw.js` dosyaları · GitHub Pages'ten Cloudflare'e geçiş (15 Aralık 2026)
 **Ne oldu:** Cloudflare `/index.html` isteğini 307 ile klasör adresine yönlendirir; GitHub Pages yönlendirmez. Service worker'lar kabuğu `index.html` adıyla önbelleğe alıyordu. Kıvılcım'ın kurulumu yönlendirilmiş yanıtı reddediyor, Kesit'te ise çevrimdışı gezinme yönlendirilmiş yanıtla açılamıyordu.
 **Kök neden:** Aynı dosyanın iki adresi (`./` ve `index.html`) eşdeğer sanıldı. Bu, barındırmaya bağlı bir davranıştır.
@@ -2299,6 +2530,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** service worker, index.html, 307, yönlendirme, çevrimdışı, Cloudflare, wrangler dev, taşıma, Kıvılcım, Kesit
 
 ### Toplu adres değişimi Pusula'nın demo bağlantısını da Kesit adresine çevirdi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-15 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com `src/data/projects.ts`, `public/js/kalite-araclari.js` (15 Aralık 2026)
 **Ne oldu:** Eski kök adresi değiştiren kural, aynı kökte duran `pusula-is-takip` bağlantısını da var olmayan `kesit.ysfdurak.com/pusula-is-takip/` adresine çevirdi.
 **Kök neden:** Kural kök adresi eşledi, ama o kökün altında başka projelerin de durduğu hesaba katılmadı.
@@ -2309,6 +2541,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** toplu değişim, regex, github.io, Pusula, ölü bağlantı, adres taşıma
 
 ### Gece ajanı Destek'e dört gece giremedi: yük bütün demo alanlarını doldurmuştu (tekrar)
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=ajan · uygulanir=hepsi
 **Nerede:** Destek Merkezi `tests/yuk/senaryo.py` · ortak `sablonlar/kurum-paketi/yuk/ajan.py`, `ortak/calistir.sh` (15 Aralık 2026)
 **Ne oldu:** 14 Aralık'taki düzeltmeden (421 Host denetimi, destek-merkezi #31) sonra ajan yine 0 adım attı; bu kez "Örnek verilerle dene"ye basıyor ama "Genel bakış" gelmiyordu. k6 tertemizdi (p95 3 ms).
 **Kök neden:** Ajan yük tepeye çıkınca (5. dakika) başlıyor; 1000 ziyaretçi 200 demo alanının (`DEMO_MAX`) hepsini ilk dakikada açtığı için sunucu ona 503 "Demo alanları şu an dolu" diyordu. Önceki düzeltme yüksüz denenmişti, bu yüzden ikinci engel görünmedi.
@@ -2319,6 +2552,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, ajan, demo alanı, DEMO_MAX, 503, yük testi, hazirla, kota
 
 ### Zimmet demo alanını her açışta bütün şemayı yeniden derliyordu
+**Etiket:** proje=zimmet · tarih=2026-12-15 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Zimmet `server/store.js`, `server/alanlar.js` (15 Aralık 2026)
 **Ne oldu:** Dört gece üst üste yük testinin bir kipinde p95 9–14 ms yerine 399–609 ms çıktı, kip geceden geceye değişti ve ajan o kipte sayfayı 30 saniyede açamadı.
 **Kök neden:** 400'den çok etkin ziyaretçide bellekte açık tutulan 100 alan yetmiyor, neredeyse her istek SQLite dosyasını yeniden açıyor; her açılış da 20 `CREATE … IF NOT EXISTS` satırını yeniden derliyordu (işlemcinin %19'u). Tek çekirdeklik döngü sınırda çalıştığı için GitHub'ın yavaş makinesi geldiği gece taşıyordu: aynı iş iyi gecede 177 sn, kötü gecede 363 sn işlemci.
@@ -2329,6 +2563,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
 ### Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=orta · bulan=ci-test · uygulanir=vps, worker
 **Nerede:** ysfdurak.com · `.github/workflows/ghcr-gorunurluk.yml`, bütün ghcr paketleri (14 Aralık 2026)
 **Ne oldu:** Termin ve Pusula paketleri 6 günde 2'şer indirme gösteriyordu. Paket sayfasındaki günlük döküm ikisinin de 9 Aralık'ta olduğunu, o gün ghcr görünürlük denetiminin iki kez elle çalıştırıldığını gösterdi: indirmelerin tamamı bizdendi. Depo klonları da aynı sorunu taşıyor: her CI işi ve her Cloudflare Workers Builds derlemesi bir klon sayılıyor.
 **Kök neden:** Denetim "imaj herkese açık mı" sorusunu manifesti GET ile çekerek soruyordu; GitHub bunu indirme sayar. Sayaçların kimin ürettiği ayrılmadan okunuyordu.
@@ -2339,6 +2574,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** organik kullanım, indirme sayacı, ghcr, klon, CI, ölçüm
 
 ### Kurum paketi lisans dosyası yoksa sessizce lisanssız çıkacaktı
+**Etiket:** proje=ortak · tarih=2026-12-14 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Ortak kurulum kiti · `araclar/kurulum/statik_paket.py`, `.github/workflows/sunucu-kurulum-kiti.yml` (14 Aralık 2026)
 **Ne oldu:** Altı araç Apache-2.0'a geçerken lisans dosyasının adı `LICENSE.md`'den `LICENSE`'a değişti. Paketleyici yalnız `LICENSE.md`'yi arıyor, bulamazsa hiçbir şey demeden atlıyordu (`os.path.exists` / `|| true`); bir sonraki sürümün kurum paketi lisanssız ve NOTICE'sız çıkacaktı. Apache-2.0 dağıtılan kopyada NOTICE'ı şart koşar.
 **Kök neden:** Dosya adı sabit yazılmıştı ve eksik dosya hata değil "isteğe bağlı" sayılmıştı.
@@ -2349,6 +2585,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** lisans, NOTICE, Apache-2.0, kurum paketi, sessiz atlama, kurulum kiti
 
 ### Aynı compose adı başka projeyi durdurabiliyordu
+**Etiket:** proje=pusula-is-takip, destek-merkezi · tarih=belirsiz · ciddiyet=yuksek · bulan=belirsiz · uygulanir=vps
 **Nerede:** VPS · Destek ve Pusula `deploy/` klasörleri
 **Ne oldu:** İki proje aynı `deploy` compose adını paylaşıyordu; birinde `down` ya da `--remove-orphans` ötekini durdurabilirdi.
 **Kök neden:** Compose proje adı klasör adından türetiliyor.
@@ -2358,6 +2595,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** compose name, klasör adı, tekil ad
 
 ### Yük altında kullanımdaki veritabanı bağlantısı kapanıyordu
+**Etiket:** proje=emanet, kalkan, zimmet · tarih=belirsiz · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=hepsi
 **Nerede:** Emanet · ziyaretçi kopyaları (aynı hata Kalkan ve Zimmet'te de vardı)
 **Ne oldu:** Ziyaretçi kopyası bağlantı sınırı (40) aşılınca en eski bağlantı hemen kapatılıyordu; o kopyayı kullanan eş zamanlı istek kapanmış bağlantıya düşebiliyordu.
 **Kök neden:** Bağlantının kullanımda olup olmadığı sayılmıyordu; eş zamanlı uçlar iş parçacığı havuzunda çalışıyordu.
@@ -2368,6 +2606,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eşzamanlılık, kullanım sayacı, şablondan yayılan hata
 
 ### Geç gelen cevap yeni ekranı eziyordu
+**Etiket:** proje=emanet · tarih=belirsiz · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Emanet · `web/app.js`
 **Ne oldu:** "Biri yoksa" ekranı sunucuya soru sorarken kullanıcı başka ekrana geçerse eski ekranın kodu cevap gelince olmayan öğeye yazmaya çalışıyor ("Cannot set properties of null") ya da yeni ekranı eziyordu.
 **Kök neden:** Eşzamansız cevap, isteğin hangi ekran için yapıldığını bilmiyordu.
@@ -2378,6 +2617,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eşzamansız yarış, gezinti numarası, yavaş ağda dene
 
 ### Zamanlanmış iş akışları sessizce duruyordu
+**Etiket:** proje=ortak · tarih=belirsiz · ciddiyet=yuksek · bulan=belirsiz · uygulanir=hepsi
 **Nerede:** GitHub Actions
 **Ne oldu:** Depoda 60 gün etkinlik olmayınca GitHub zamanlanmış iş akışlarını kapatır; sağlık kontrolü gibi işler haber vermeden durabilir. Risk izleme kurulurken fark edilip belgeye yazıldı.
 **Kök neden:** Platform kuralı bilinmiyordu.
@@ -2387,6 +2627,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** 60 gün, sessiz durma, son çalışmayı izle
 
 ### cron saat dilimi karışıklığı
+**Etiket:** proje=ortak · tarih=belirsiz · ciddiyet=orta · bulan=belirsiz · uygulanir=vps
 **Nerede:** Sunucu cron ve GitHub Actions
 **Ne oldu:** Sunucudaki cron İstanbul saatiyle, GitHub Actions cron UTC ile çalışıyor; aynı "03:00" iki yerde farklı saat demek. Zamanlamalar yazılırken bu karışıklık riski belgelere not edildi.
 **Kural:** Her zamanlamanın yanına saat dilimini yaz (`# 03:17 TR = 00:17 UTC`).
@@ -2395,6 +2636,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** UTC, yerel saat, yorum satırı
 
 ### compose down hiçbir şey yapmadan bitti
+**Etiket:** proje=ortak · tarih=2026-12-07 · ciddiyet=yuksek · bulan=belirsiz · uygulanir=vps
 **Nerede:** Sunucu · ivme-deneme kaldırma (7 Aralık 2026)
 **Ne oldu:** `cd ~/ivme-deneme/ivme-1.0.2-kurulum-kiti && docker compose down -v` hatasız bitti ama kap, ağ ve birim yerinde kaldı.
 **Kök neden:** Compose proje adını klasör adından türetir ("ivme-1.0.2-kurulum-kiti"). Kap "ivme-deneme" proje adıyla kurulmuştu. Bu adla çalışan bir şey olmadığı için compose sessizce hiçbir şey yapmadı.
@@ -2404,6 +2646,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** compose proje adı, -p, docker compose ls, sonrası sayım
 
 ### Çok iş parçacıklı Python bellekte şişiyordu
+**Etiket:** proje=emanet · tarih=2026-12-07 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps
 **Nerede:** Emanet · Docker kapsayıcısı (emanet #12)
 **Ne oldu:** Ortak sunucu yük testinde (bellek sınırı 768 MB) Emanet 150 eşzamanlı ziyaretçide bellekten öldü.
 **Kök neden:** glibc, çok iş parçacıklı Python'da her iş parçacığına ayrı bellek alanı (arena) açıyordu. Model eğitimi de kilit içinde ve sınırsız sayıda aynı anda çalışabiliyordu.
@@ -2414,6 +2657,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** glibc arena, bellek sınırı, eşzamanlı eğitim sınırı
 
 ### Demo alanı veritabanını her istekte açıp kapatmak
+**Etiket:** proje=kalkan, zimmet · tarih=2026-12-07 · ciddiyet=orta · bulan=yuk-testi · uygulanir=hepsi
 **Nerede:** Zimmet, Kalkan · ziyaretçi demo alanları (zimmet #8, kalkan #8)
 **Ne oldu:** 1000 kişide Zimmet'te p95 372–534 ms, p99 8 sn'ye kadar ve %0,3–0,7 zaman aşımı vardı. İşlemcinin ~%32'si demo veritabanını açıp kapatmaya gidiyordu.
 **Kök neden:** Demo alanları WAL kipindeydi: her açılış -wal/-shm dosyası kuruyor, her kapanış checkpoint ve fsync yapıyordu. Geçici demo verisi için gereksiz dayanıklılık.
@@ -2424,6 +2668,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** SQLite WAL, synchronous, profil al
 
 ### Tek dosyalık depolama ölçekte çöktü
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-07 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=hepsi
 **Nerede:** Pusula · depolama ve eşitleme (pusula-is-takip #37)
 **Ne oldu:** 500 eşzamanlı kişide eski yapı 1 haftalık veride çöküyordu: yanıtlar 20–30 sn, 331 hata.
 **Kök neden:** Her yenileme bütün veriyi gönderiyor, her kayıt bütün tabloyu yazıyordu; farklı işlerle uğraşanlar birbiriyle çakışıyordu. Kapanan işler hiç arşivlenmiyordu.
@@ -2434,6 +2679,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** fark eşitleme, veri hacmiyle test, arşiv
 
 ### Önizleme derlemesi üretim ayarını devraldı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-07 · ciddiyet=yuksek · bulan=claude · uygulanir=worker
 **Nerede:** İvme · `wrangler.jsonc` (ivme-oneri-kaizen #42)
 **Ne oldu:** `main` dışındaki dallarda Cloudflare derlemesi son adımda "previews block" eksik diye düşüyordu (PR #39–41 kırmızı). Asıl risk: önizleme bölümü olmadan kurum ortamı TR'nin vitrin açık ayarını devralıyordu.
 **Kök neden:** Önizlemeler üretim ayarlarını devralmaz ya da yanlış bölümü devralır; ayrı veritabanı ve ayar tanımlanmamıştı.
@@ -2444,6 +2690,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** önizleme ortamı, ayar devralma, derleme kaydını sonuna kadar oku
 
 ### Yeni özellik ekipman kartını yavaşlattı, girişteki hata bunu gizledi
+**Etiket:** proje=nabiz · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=hepsi
 **Nerede:** Nabız kurum kipi · `server/servis.js` → `duranlar`, `etiketsizler` (17 Aralık 2026)
 **Ne oldu:** 1000 kişide p95 10 saniyeye, işlemci %97'ye çıktı. Bir gece önce aynı test p95 2 ms göstermişti: girişte takılan kayıt asıl ekranlara hiç gitmiyordu.
 **Kök neden:** "Ekipman duruyor mu, etiketi açılmamış sorun var mı" sorusu her kartta bütün ekipmanın açık etiketlerini ve sorunlu kontrollerini birkaç kez baştan okuyordu. Deneme alanı küçük olduğu için görünmedi; kurumda kayıt büyüdükçe yavaşlıyor.
@@ -2454,6 +2701,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yük testi, istek sayısı, maskelenen hata, tam tarama, kurum kipi, Nabız
 
 ### Yeni iş kuralı gece ölçümünde %5 hata göründü
+**Etiket:** proje=nabiz · tarih=2026-12-17 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** Nabız · ortak yük testi (`oynat.mjs`, Nabız `tests/yuk/senaryo.py`) (17 Aralık 2026)
 **Ne oldu:** Nabız demo kipinde hata oranı bir gecede %0'dan %5'e çıktı. 8.832 hatanın hepsi 409'du: çakışan duruş ve aynı sorun için ikinci etiket.
 **Kök neden:** Sunucuya mükerrer kayıt kuralı eklendi, yük senaryosu eski kaldı: aynı ekipmana aynı dakikalarda duruş yazıyordu. Oynatıcı da kayıttaki aynı cümleyi üç tur yineliyordu.
@@ -2464,6 +2712,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ölçüm hatası, 409, çakışma, yük senaryosu, oynatma, Nabız
 
 ### Ölçüm iş kuralı reddini hata saydı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-07 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** ysfdurak.com · ortak yük testi oynatıcısı (`sablonlar/kurum-paketi/yuk/oynat.mjs`, #153)
 **Ne oldu:** Zimmet kurum kipi her gece %2–3 "hata" gösteriyordu; hepsi "zaten iade edilmiş" 409'uydu. Sunucu haklıydı, ölçüm yanlıştı. Ayrıca 1000 sanal kullanıcı aynı sicille giriyordu, PIN doğrulaması önbellekten geldiği için hiç ölçülmüyordu.
 **Kök neden:** Oynatıcı, teslimi reddedilen kullanıcının kayıttaki iadesini yine gönderiyordu; gerçek ekranda o düğme görünmez. Kayıt tek çalışanla alınmıştı.
@@ -2474,6 +2723,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ölçüm hatası, iş kuralı reddi, gerçekçi sanal kullanıcı
 
 ### "7 gün" aslında 8 günü kapsıyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-07 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · ortak ölçüm paneli (#187)
 **Ne oldu:** Paneldeki dönemler kayan 24 saatle hesaplanıyordu, günlük grafik ise takvim günüyle çiziliyordu; "7 gün" 8 takvim gününe kısmen değiyordu. Ayrıca bot filtresinden (#176) önceki etkileşimsiz kayıtlar ziyaretçi ve oturum sayısını şişirip ortalama süreyi sıfıra çekmeye devam ediyordu.
 **Kök neden:** Aynı panelde iki farklı zaman tanımı vardı; yeni kural eski kayıtlara geriye dönük uygulanmamıştı.
@@ -2484,6 +2734,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** zaman penceresi, takvim günü, geriye dönük veri kuralı
 
 ### Dependabot güvenlik güncellemeleri günlerce düştü
+**Etiket:** proje=ivme-oneri-kaizen · tarih=belirsiz · ciddiyet=yuksek · bulan=guvenlik-taramasi · uygulanir=hepsi
 **Nerede:** İvme · `pnpm-workspace.yaml`
 **Ne oldu:** cross-spawn (kritik) ve minimatch yamaları 4 Aralık'tan beri kurulamadı; 5 güvenlik uyarısı açık kaldı.
 **Kök neden:** `minimumReleaseAge: 10080` (7 gün) kuralı yeni çıkan yamalı sürümleri de reddediyordu.
@@ -2494,6 +2745,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** minimumReleaseAge, istisna, aynı hafta
 
 ### Eski Python'da kurulum anlaşılmaz hatayla bitti
+**Etiket:** proje=ShiftFlow · tarih=2026-12-07 · ciddiyet=yuksek · bulan=kullanici · uygulanir=masaustu
 **Nerede:** ShiftFlow · `calistir.bat`
 **Ne oldu:** Windows denemesinde bilgisayardaki Anaconda Python 3.9 ile kurulum "numpy bulunamadı" hatasıyla bitti; betik "internet bağlantısını kontrol edin" diyordu. Asıl neden ShiftFlow'un Python 3.11+ istemesiydi.
 **Kök neden:** Betik yalnız SSL'i ve pip'i denetliyordu, Python sürümünü değil.
@@ -2506,6 +2758,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** önkoşul denetimi, gerçek bilgisayar, açık hata mesajı, dersi bütün projelere yay
 
 ### Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-07 · ciddiyet=orta · bulan=belirsiz · uygulanir=hepsi
 **Nerede:** ShiftFlow · `web/e2e_test.py`
 **Ne oldu:** CI'daki tarayıcı testi üç kez sayfa hazır olmadan zaman aşımına düştü; yeniden çalıştırınca geçiyordu.
 **Kök neden:** Pyodide ilk yüklemede ara sıra takılıyor (gövdede yalnız "SF" kalıyor); test tek denemeye bağlıydı ve konsol hatasını yazmıyordu.
@@ -2515,6 +2768,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kararsız test, yeniden deneme, tanı bilgisi
 
 ### Konteyner UTC iken vardiya 3 saat kaydı
+**Etiket:** proje=emanet · tarih=2026-12-08 · ciddiyet=kritik · bulan=claude · uygulanir=vps
 **Nerede:** Emanet · `datetime.now()` ile vardiya ve gün sınırı (`emanet/ogrenme.py` vardiya_bul) (8 Aralık 2026)
 **Ne oldu:** Konteynerde TZ yoktu; 08:00-10:59 arasında açılan çağrı "gece" vardiyasına, gece yarısından sonraki üç saat önceki güne yazılıyordu. Testler geliştirme makinesinin saat diliminde koştuğu için görmedi.
 **Kök neden:** Python imajı UTC; Node projelerinde saat dilimi koda açık yazılmıştı (Europe/Istanbul), Emanet yerel saate güveniyordu.
@@ -2525,6 +2779,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** saat dilimi, UTC konteyner, vardiya kayması, TZ
 
 ### Hız sınırı testi dakika sınırında kırmızıya düştü
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-08 · ciddiyet=orta · bulan=ci-test · uygulanir=mcp
 **Nerede:** Termin Olasılığı · `tests/sunucu.test.ts` "MCP hız sınırı (429)" (8 Aralık 2026)
 **Ne oldu:** Kodla ilgisiz bir PR'da test bir kez kırmızı oldu: 65 isteğin sonuncusu 429 yerine 200 döndü.
 **Kök neden:** Sınır dakikalık kovada sayılıyor; istekler kova değişimine denk gelince iki kovaya bölündü, hiçbiri 60'ı aşmadı.
@@ -2535,6 +2790,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** dakikalık kova, pencere sınırı, kararsız test
 
 ### Sınırı aşan gövdede 413 gitmeden bağlantı koptu
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-07 · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Diyalog Atölyesi · `readJson` (7 Aralık 2026)
 **Ne oldu:** 2 MB gövdeli `POST /api/oturum` ve iki uç daha yanıtsız kaldı (`ECONNRESET`); istemci neden reddedildiğini göremedi.
 **Kök neden:** Sınır (8 KB) aşılınca `req.destroy()` çağrılıyordu; 413 yanıtı yazılmadan bağlantı kesiliyordu. Var olan test bunu `.catch(() => ({ status: 413 }))` ile gizliyordu.
@@ -2545,6 +2801,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** 413 Payload Too Large, req.destroy, ECONNRESET, testte catch ile gizleme
 
 ### Cloudflare RUM panelde açık göründü ama hiç ölçmedi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-07 · ciddiyet=yuksek · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** ysfdurak.com · Cloudflare Web Analytics (RUM) (7 Aralık 2026)
 **Ne oldu:** Panelde RUM açık görünüyordu; hiçbir ölçüm gelmiyordu. Belgede "koda bir şey eklemeden çalışır" yazıyordu.
 **Kök neden:** Cloudflare beacon betiğini sayfalara eklemiyordu; eklese de sitelerin CSP başlığı betiği engellerdi.
@@ -2555,6 +2812,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Cloudflare RUM, beacon, CSP, sıfır veri, panelde açık
 
 ### Görsel fark testi her gece kırmızıydı, gerçek bulgu gürültüde kaldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=orta · bulan=ci-test · uygulanir=hepsi
 **Nerede:** ysfdurak.com · ortak görsel fark testi (`araclar/gorsel/gorsel.py`, 14 Aralık 2026)
 **Ne oldu:** Test son 30 çalışmanın hiçbirinde yeşil olmadı. Bulguların çoğu yanlış alarmdı: Pusula ve Destek'te misafirin oturum sorgusuna dönen 401 konsol iletisi; Kıvılcım'da her gün değişen "günün oyunları"; Arıza Defteri'nde sentetik verinin saatler içinde değiştirdiği KPI ve akış. Diyalog'un telefonda gerçekten taşması bu kalabalıkta haftalarca fark edilmedi.
 **Kök neden:** Test, ilk eklendiğinde her site için "beklenen" durumları tanımlamadan bütün siteleri aynı ölçütle denetledi. Bulgular issue açmadığı için kırmızı iş akışı kimsenin önüne düşmedi.
@@ -2565,6 +2823,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yanlış alarm, alarm yorgunluğu, beklenen konsol iletisi, maske, görsel regresyon
 
 ### Tetikçi kodu birleşti ama sunucuya kurulmadı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `sunucu/tetik/`, `sunucu/kurulum-tetik.sh` (10–14 Aralık 2026)
 **Ne oldu:** Gece işlerini takvimdeki saatte başlatacak tetikçi (#283) birleşti; ama dört gün boyunca hiçbir iş akışı `workflow_dispatch` ile başlamadı. Gece işleri yine GitHub'ın zamanlayıcısıyla 10–14 saat geç koştu, Dış bağlantı kontrolü 13 gün zamanlanmış çalışmadı (#263).
 **Kök neden:** Kurulum sunucuda elle yapılacak bir adımdı (anahtar ister, `sudo`); PR birleşince iş bitmiş sayıldı. İş izleme yalnız `schedule` olayına baktığı için ne tetikçinin yokluğunu ne de tetikçinin başlattığı işleri görebiliyordu.
@@ -2575,6 +2834,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** elle kurulum adımı, workflow_dispatch, GitHub zamanlayıcı gecikmesi, izlemenin kör noktası
 
 ### Satır bazlı depolamadan sonra da kurum kabı tıkandı: okuma yolları bütün veriyi geziyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-14 · ciddiyet=yuksek · bulan=claude · uygulanir=worker
 **Nerede:** İvme · `app/api/command/route.ts`, `app/api/state/route.ts`, `lib/store.ts` (14 Aralık 2026)
 **Ne oldu:** 2.0.0 satır depolamayla sürüm çakışması 2 192'den 0'a indi ama bin kişilik kurum testinde öneri, giriş ve liste p95 hâlâ 15–30 sn, bellek 4 GB'ı aştı.
 **Kök neden:** Kurum kabı tek iş parçacıklı workerd; her istekteki fazladan iş kuyruğa eklenir. Yeni öneri bütün önerileri (2 900 satır) okuyup çözümleyip kaydederken yeniden karşılaştırıyordu (~180 ms). Çalışanın listesi 5 öneri için hepsini çözümlüyordu. Her 30 sn'lik yoklama 1001 kişilik kullanıcı listesini (218 KB) okuyup gönderiyordu. Depolama satıra bölündü ama okuma yolları hâlâ "bütün alan" mantığındaydı.
@@ -2585,6 +2845,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** İvme, workerd, tek iş parçacığı, okuma yolu, O(n), yeni öneri, canSee, kullanıcı listesi, uv, yük testi, kurum
 
 ### Yük senaryosu bin kişiyi iki dakikada bir yeniden şifreyle soktu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-14 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** İvme · `tools/yuk-testi/senaryo.js` (14 Aralık 2026)
 **Ne oldu:** Kurum kipindeki k6 senaryosu her turda oturumu silip şifreyle yeniden giriyordu. Bin kişi için saniyede ~8 PBKDF2 (100 000 tur) demekti; giriş süresi testin en büyük kalemiydi.
 **Kök neden:** Senaryo vitrin için yazılmıştı (her ziyaret yeni ziyaretçi, yeni alan). Kurum kipine geçerken bu varsayım taşındı; gerçekte çalışan vardiya başında bir kez girer, oturum 12 saat sürer.
@@ -2595,6 +2856,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** k6, yük senaryosu, oturum, giriş, PBKDF2, kurum kipi, gerçekçilik
 
 ### Ajan yük testi kabına Host denetimi yüzünden giremedi
+**Etiket:** proje=destek-merkezi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=ajan · uygulanir=vps
 **Nerede:** Destek Merkezi · `tests/yuk/senaryo.py`; ortak gece yük testi (14 Aralık 2026)
 **Ne oldu:** Ajan 9, 12 ve 13 Aralık'ta, tek ve komşu kipte, bütün personalarda "Örnek verilerle dene" düğmesini beklerken zaman aşımına düştü; 0 adım tamamlandı. k6 temizdi (hata 0, p95 3 ms).
 **Kök neden:** Kap `DESTEK_BASE_URL=https://destek.yuk.test/` ile ters vekil kipinde açılıyor, ajan `http://127.0.0.1:<port>/` adresinden geliyordu. Uygulama ayarlı adres dışındaki Host'a her istekte 421 döndüğü için sayfa hiç açılmadı. k6 bu engeli Host başlığıyla, haftalık `ajan.yml` önüne koyduğu vekille aşıyordu; gece ajanının önünde vekil yoktu. Senaryo 8 Aralık'ta eklendiğinden beri gece testinde hiç çalışmamıştı. Aynı nedenle `kotu_niyet` personasının istekleri de 421 alıp "geçti" sayılıyordu.
@@ -2605,6 +2867,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ajan, ters vekil, Host denetimi, 421, DESTEK_BASE_URL, sahte geçti, senaryo
 
 ### Yük senaryosu demonun günlük sınırını doldurdu, ajan giremedi
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-14 · ciddiyet=yuksek · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** İvme · `tools/yuk-testi/senaryo.js`, `tests/yuk/senaryo.py` (14 Aralık 2026)
 **Ne oldu:** Üç gece (9, 12, 13 Aralık) ortak ajan `ivme` hedefinde bütün personalarda `main h1, main h2` için 30 sn bekleyip düştü; 0 geçen deneme.
 **Kök neden:** Vitrin k6 senaryosu her turda bütün çerezleri sildiği için her tur yeni ziyaretçi alanı açtı; 1000 sanal kişi günlük 1500 alan sınırını dakikalar içinde doldurdu (gece 18 902 "çok yoğun" reddi). Ajan 503 alıp giriş ekranında kaldı. Seçici giriş ekranında da eşleştiği için Playwright ilk eşleşen gizli başlığı bekledi ve gerçek neden görünmedi.
@@ -2615,6 +2878,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ajan senaryosu, ilk eşleşen gizli öğe, günlük alan sınırı, çerez silme, k6, 503
 
 ### Bağımlı iki zaman ayrı ayrı alındı, CI aralıklı kırmızı
+**Etiket:** proje=aday_atolyesi · tarih=2026-12-14 · ciddiyet=orta · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Aday Atölyesi · `web/modules/zihin/app.js` (14 Aralık 2026)
 **Ne oldu:** `check-zihin-assessment` bazen 2 400 001 ≠ 2 400 000 ile düştü; dependabot PR'ı (#53) sebepsiz kırmızı göründü.
 **Kök neden:** Sınavın başlangıcı ve bitişi iki ayrı `Date.now()` ile hesaplanıyordu; ikisi arasında milisaniye dönünce süre 1 ms uzuyordu.
@@ -2625,6 +2889,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Date.now, aralıklı test, flaky, zaman, Aday, dependabot
 
 ### Miniflare 5 ve Vite eklentisi 2 yapılandırma biçimini değiştirdi
+**Etiket:** proje=aday_atolyesi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=guvenlik-taramasi · uygulanir=worker
 **Nerede:** Aday Atölyesi · dependabot #55, #56 (14 Aralık 2026)
 **Ne oldu:** İki ana sürüm güncellemesi CI'ı kırdı: Miniflare 5 eski kısayol seçenekleri reddetti; `@cloudflare/vite-plugin` 2 `wrangler.jsonc`'yi okumayıp `cloudflare.config.ts` istedi.
 **Kök neden:** Cloudflare araçları yeni yapılandırma biçimine geçti (Aralık 2026). Ana sürüm güncellemesi kod değişikliği ister.
@@ -2635,6 +2900,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Miniflare 5, vite-plugin 2, cloudflare.config.ts, cf migrate, dependabot, ana sürüm
 
 ### Atanmış işi başkası kapatabiliyordu; tarama "yapabiliyorum" diye geçti
+**Etiket:** proje=nabiz · tarih=2026-12-17 · ciddiyet=kritik · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** Nabız · `src/cekirdek/kurallar.js`, `server/servis.js` (17 Aralık 2026, kullanıcının kör testi)
 **Ne oldu:** Sorumlusu bir teknisyene atanmış etiketi başka bir teknisyen kapatabiliyordu. Arıza duruşunu da operatör bitirebiliyordu ve kimin bitirdiği hiçbir yerde görünmüyordu. Çok gözlü tarama 76 bulgu çıkardı ama kullanıcının 16 maddesinden hiçbirini tam olarak yakalamadı.
 **Kök neden:** Yetki kuralı yalnız role bakıyordu, kayda bakmıyordu. Testteki kişilerin kodu yoktu; `undefined === undefined` olduğu için "açan kişi" koşulu her zaman doğru çıktı. İnceleme de "işlemi yapabiliyor muyum" gözüyle baktı, "bu kişi bunu yapabilmeli miydi" diye sormadı.
@@ -2645,6 +2911,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Nabız, yetki, sorumlu, etiket kapatma, duruş bitirme, kör test, alan uzmanı, undefined
 
 ### Personel kodu olan amirin bulgusu "başkası yazdı" diye reddedildi (tekrar: kodsuz test kişisi)
+**Etiket:** proje=kalkan · tarih=2026-12-17 · ciddiyet=yuksek · bulan=ajan · uygulanir=hepsi
 **Nerede:** Kalkan · `server/servis.js` bildirim, `/api/oturum` (kalkan #25, 17 Aralık 2026)
 **Ne oldu:** Kurum kipinde personel kodu tanımlı amir ya da uzman saha turu bulgusu gönderince 403 aldı; bulgu telefonda "oturumun kapanmış" diye bekledi. Gece yük testinde kalkan-kurum isteklerinin %6,2'si (`POST /api/bildirim`, 14.136 istek) bu yüzden düştü.
 **Kök neden:** Kurumda bir kişinin iki kimliği var: `/api/oturum` ve DÖF sorumlusu e-postayı, oturum ve bildirim kaydı personel kodunu kullanıyor. #25'te eklenen "bekleyen bildirimi yalnız yazanı gönderir" denetimi istemcinin gönderdiği e-postayı yalnız kodla karşılaştırdı ve hep "başkası" dedi. Testlerdeki kullanıcıların kodu e-postayla aynıydı; fark görünmedi. Nabız'daki kayıtla aynı desen: kodsuz test kişisi kimlik hatasını gizliyor.
@@ -2655,6 +2922,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Kalkan, kurum kipi, kimlik, personel kodu, e-posta, 403, baska_kisi, yük testi, ajan
 
 ### Arayüz değişti, yük senaryosu eski kaldı: ajan her gece 30 sn bekledi
+**Etiket:** proje=ariza-defteri · tarih=2026-12-17 · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Arıza Defteri · `tests/yuk/senaryo.py` (ariza-defteri #38 sonrası, 17 Aralık 2026)
 **Ne oldu:** Kullanıcı gibi deneyen ajan ekran adımlarının yalnız %78'ine ulaştı: şefin Pareto adımı ve yöneticinin CSV indirme adımı 30 sn bekleyip düştü. Bulgu ertesi sabah "kapsam" diye geldi; uygulamada hata yoktu.
 **Kök neden:** #38'de Pareto listesi tabloya döndü (`#pareto li` → `#pareto tr`) ve CSV bağlantısının yazısı "son 30 gün" yerine "bu süzgeçle" oldu. Senaryo dosyası yalnız gece testinde çalışıyordu; PR'da hiçbir adım onu denemiyordu.
@@ -2666,7 +2934,19 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Belge ve içerik doğruluğu
 
+### Soru bankası hata defterinin gerisinde kaldı, CI görmedi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com `docs/ogrenme/kitapcik-kalite.json` (18 Aralık 2026)
+**Ne oldu:** Hâkimiyet uygulamasının kalite soru bankası 942 soruydu, defterden yeniden üretilince 948 oldu: son eklenen hata kayıtları öğrenme uygulamasına hiç geçmemişti.
+**Kök neden:** Kural "kitapçık .md değiştiyse `ogrenme-kitapcik.py` çalıştır" diye CLAUDE.md'de yazılıydı ama hiçbir denetim üretilen JSON'un güncel olduğuna bakmıyordu; kural yine hafızaya kalmıştı.
+**Nasıl yakalandı:** Hata defterine etiket satırı eklenirken üreticinin çıktısı değişiyor mu diye `main`'de yeniden üretilince.
+**Düzeltme:** Soru bankası yeniden üretildi; CI'a "üret, sonra `git diff --exit-code docs/ogrenme/`" adımı eklendi.
+**Kural:** Kaynaktan üretilen her dosyanın (soru bankası, dizin, durum tablosu) güncelliği CI'da üretip farka bakarak denetlenir; "çalıştırmayı unutma" notu yetmez.
+**Koruma:** `.github/workflows/site-kontrolu.yml` "Öğrenme soru bankaları kitapçıklarla güncel" adımı ve `tools/hata-defteri-kontrol.py` dizin güncelliği denetimi, her PR'da.
+**Anahtar:** soru bankası, üretilen dosya, güncellik, CI, hâkimiyet, kitapçık
+
 ### Uygulama sadeleşti, rehberler eski ekranı anlatmaya devam etti
+**Etiket:** proje=ysfdurak.com, durus-ergonomi · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · Duruş'u anlatan 10 rehber, proje sayfası, yöntem sayfası (16 Aralık 2026)
 **Ne oldu:** Duruş 2.0 işe uyan tek yöntemi açıyor; rehberler “REBA, RULA ve OWAS'ı birlikte puanlar” diyordu. Görseller eski arayüzdendi, bir rehber kaldırılan ofis kontrol listesini, proje sayfası kaldırılan rotasyon planını öneriyordu.
 **Kök neden:** Görseller elle çekilmişti; hangi ekranın hangi yazıda geçtiği ve yazıdaki sayının ekrandan geldiği hiçbir yerde yazılı değildi.
@@ -2677,6 +2957,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, ekran görüntüsü, eski ifade, Duruş
 
 ### Rehber görselleri düzeltilmiş hesabın eski sonucunu göstermeye devam etti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `public/img/rehber/*/vze-*.webp` ve 5 rehber yazısı (16 Aralık 2026)
 **Ne oldu:** Video İş Etüdü'nde eşzamanlı adımın iki kez toplanması 14 Aralık'ta düzeltildi (16,824 → 14,235 sn). Rehberlerdeki demo görüntüleri ve açıklamaları eski sayıyı, 4 istasyonu ve %61 denge verimini göstermeyi sürdürdü; israf payı hiç görünmüyordu.
 **Kök neden:** Hesap düzeltilirken sayının geçtiği yerler yalnız uygulama deposunda arandı. Görüntü içindeki sayı metin aramasına takılmaz.
@@ -2687,6 +2968,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eski sayı, ekran görüntüsü, rehber, demo etüdü, alt metni, Video İş Etüdü
 
 ### Tanıtım videosunun kaynağı yalnız bir sohbetin geçici klasöründeydi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `public/video/zaman-etudu-*`, proje ekran görüntüleri (16 Aralık 2026)
 **Ne oldu:** Arayüz değişince görseller yenilenecekti; ölçüm kayıtları, sahne sayfası ve kareler depoda yoktu. Ölçümler eski sohbetin dökümünden, kareler yayındaki videodan geri çıkarıldı.
 **Kök neden:** Depoya yalnız çıktı (mp4, webp) konmuş, üreten dosyalar oturumun silinen çalışma klasöründe kalmıştı.
@@ -2697,6 +2979,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tanıtım videosu, üretim kaynağı, geçici klasör, ekran görüntüsü, Video İş Etüdü
 
 ### Doğrulayıcıların ders listesi c28'de kaldı; iki ders dosyası hiç denetlenmedi
+**Etiket:** proje=kesit-powerbi · tarih=2026-12-14 · ciddiyet=yuksek · bulan=claude · uygulanir=mcp
 **Nerede:** Kesit Power BI `kaynak` dalı · `tests/exval.js`, `snip.js`, `longest.js` ve 9 doğrulayıcı daha (14 Aralık 2026)
 **Ne oldu:** Yeni ders (olay-kpi, c31) eklenirken `exval` 443 alıştırma saydı; c31'in üç DAX alıştırması yoktu. Listeler elle yazılıydı ve `c28`'de bitiyordu: c29 ve c30 (Power BI ve MCP dahil) alıştırmaları ve kod blokları eklendikleri günden beri hiçbir doğrulayıcıdan geçmemişti.
 **Kök neden:** Yeni ders dosyası derleme listesine (`build/build.sh`) eklenirken doğrulayıcıların sabit listeleri unutuldu; NASIL.md "listelere de ekle" diyordu ama bu bir hatırlatmaydı.
@@ -2707,6 +2990,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sabit liste, kapsam boşluğu, doğrulayıcı, Kesit Power BI
 
 ### Belgelerde eskimiş sayılar
+**Etiket:** proje=measure-sieve, emanet, ivme-oneri-kaizen · tarih=belirsiz · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet `README.md`, `VAKA_NOTU.md`; İvme `README.md`, `MULAKAT.md`; Measure Sieve rehberi
 **Ne oldu:** Model başarı oranları, öneri kapasitesi (≈600 → ölçülen ≈800) ve PBIX satırı belgelerde eski hâlleriyle duruyordu; site İvme'yi hâlâ "iki sürüm" diye anlatıyordu.
 **Kök neden:** Sayılar ölçülüp bir belgeye yazılmış, sonra koddaki değişiklik diğer belgelere yansımamıştı.
@@ -2717,6 +3001,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ölçüm tarihi, grep ile ara, kaynak denetimi
 
 ### Doğrulanmamış iddia el kitabına giriyordu
+**Etiket:** proje=ysfdurak.com · tarih=belirsiz · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** ysfdurak.com · `docs/ogrenme/kitapcik/`
 **Ne oldu:** İlk taslakta İvme'nin çakışmada "kayıt değişti" mesajı verdiği yazıldı (kod 409 döndürüyor); bir projenin yük testinde darboğazın işlemci olduğu yazıldı (ölçüm yoktu); bir Windows testi dersi başka bir dersle karıştırıldı.
 **Kök neden:** Akıcı bir metin yazarken bilinen genel kalıp, projenin gerçeği yerine konuldu.
@@ -2727,6 +3012,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kodda ara, doğrulanacak, uydurma yok
 
 ### Yeni ürün kararı bütün belgelere yayılmadı (tekrar)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-08 · ciddiyet=orta · bulan=belirsiz · uygulanir=mcp
 **Nerede:** İvme · tek paket kararı
 **Ne oldu:** "İki sürüm" kararı "tek paket, MCP varsayılan kapalı" olunca site proje metni ve bazı belgeler eski kararı anlatmaya devam etti.
 **Kök neden:** Karar değişikliği bir yerde yapılıp diğer kopyalar unutuldu.
@@ -2737,6 +3023,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** karar kopyaları, site projects.ts, liste çıkar, tanıtım videosu
 
 ### Ortak kitapçıklar yüzeysel kaldı
+**Etiket:** proje=ortak · tarih=2026-12-06 · ciddiyet=orta · bulan=kullanici · uygulanir=masaustu, mcp
 **Nerede:** Hâkimiyet Atölyesi · ortak konular (GitHub, sunucu, mimari, kalite)
 **Ne oldu:** Kullanıcı ortak konuların genel el kitabı derinliğinde, A'dan Z'ye olmasını istemişti; kitapçıklar yine yalnız projede kullandıklarımızdan başladı, temel kavramlar ve kullanılmayan menüler ancak ayrı ayrı istendikçe eklendi. Ekran görüntüleri de kullanıcıdan beklendi.
 **Kök neden:** "Derinlik" isteği bir kerelik iş gibi ele alındı; her yeni kitapçıkta ve genişletmede uygulanacak bir ölçüt olarak yazılmadı. Ekran görüntüsünü bilgisayar bağlıyken Claude'un çekeceği kaydedilmedi.
@@ -2747,6 +3034,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** A'dan Z'ye, Sıfırdan bölümü, en az 14 madde, ekranı Claude çeker
 
 ### Soru bankası çok satırlı cevapları yarım aldı
+**Etiket:** proje=emanet · tarih=2026-12-07 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · soru bankası üreteci (commit 8719b52)
 **Ne oldu:** `HAKIMIYET.md`'den üretilen soru bankasında 5 cevabın ikinci satırı düşüyordu (ör. em-3); cevaplar yarım görünüyordu.
 **Kök neden:** Cevapların devam satırları 3 boşlukla başlıyordu, üreteç 4 boşluk bekliyordu.
@@ -2757,6 +3045,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** girinti varsayımı, sessiz kesilme, girdi ve çıktıyı say
 
 ### Yeni kurala var olan kural numarası verildi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** WDL · `docs/06-kural-setleri.md`, `src/core/timeModel.js` (9 Aralık 2026)
 **Ne oldu:** Duyarlılık tablosuna R10.11 numarası verildi; R10.11 açık bir kurala (Yorgunluk) aitti. Kodda ve ekranda yanlış kural numarası görünecekti.
 **Kök neden:** Numara belgeye bakılmadan "sıradaki" sanılarak verildi; belge testi yalnız kodda geçen numaranın belgede olduğunu denetliyor, adın uyduğunu değil.
@@ -2767,6 +3056,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kural numarası, belge–kod eşitliği
 
 ### REBA rehberi "Tabloda kesiştirilir" diyordu, tablo sayfada yoktu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-15 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `reba-nasil-hesaplanir.md`, `reba-assessment.md`, iki NIOSH rehberi (15 Aralık 2026)
 **Ne oldu:** Rehber Tablo A, B ve C'nin sonucunu yazıyor ama tabloları vermiyordu; NIOSH rehberinde sıklık çarpanı "tablodan" deniyor, tablo yoktu. Okuyan yalnız örneği görüyor, kendi işini hesaplayamıyordu. Türkçe NIOSH rehberinde DM 0,90 yazıyordu (doğrusu 0,89).
 **Kök neden:** Rehberler Duruş'a yönlendirmek için yazılmıştı; "bu sayfayla, uygulamaya gitmeden kendi hesabımı bitirebilir miyim?" diye denenmedi.
@@ -2777,6 +3067,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, REBA, NIOSH, tablo eksik, hesaplayıcı, form, Search Console, SEO
 
 ### 300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-15 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** İngilizce Atölyesi · `tools/yds-kelime-sayfalari.mjs` (Aralık 2026)
 **Ne oldu:** Aynı şablondan 300 YDS kelime sayfası site haritasına birlikte girdi; 11 Aralık'ta 293 adres "Keşfedildi, dizine eklenmedi" durumundaydı.
 **Kök neden:** Sayfa sayısı, sayfaların arama karşılığı ölçülmeden seçildi. Bekleyen sayfaların öbür sayfaların taranmasını yavaşlattığı kanıtlanmadı; önlem ihtiyatla alındı.
@@ -2787,6 +3078,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** SEO, noindex, site haritası, şablon sayfa, YDS, Keşfedildi dizine eklenmedi, Search Console
 
 ### Aynı iddia sitede iki farklı sayıyla yazıldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `kanit.ts`, `projects.ts`, `NasilCalisiyorum.astro`, `PrivacyPage.astro` (16 Aralık 2026)
 **Ne oldu:** Measure Sieve 22 ve 43 test, Sorgu Haritası aynı sayfada 89 ve 90 test yazıyordu. Emanet hem "1000 kişide hata yok" hem "yük testi yapılmadı" diyordu. Gizlilik politikasının ölçüm listelerinde beş uygulama yoktu.
 **Kök neden:** Aynı gerçek birden çok dosyada elle yazılıydı; biri güncellenince ötekiler kaldı.
@@ -2797,6 +3089,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tek kaynak, test sayısı, yük testi, gizlilik politikası, kapsam.json, iddia
 
 ### Rehber metni görselinden ve kendi ölçeğinden ayrıştı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · OEE, MTBF, REBA, FMEA, NIOSH, standart iş rehberleri (16 Aralık 2026)
 **Ne oldu:** Pareto görselinde ilk sıra hidrolik kaçakken metin aküyü sıraladı; FMEA örneğinde aynı kontrol 6 ve 4 puan aldı; standart iş örneğinde etiket, makine paleti sararken yapıştırılıyordu; Türkçe REBA arkaya eğilen boyunda sınırı yanlış yazdı.
 **Kök neden:** Çizimler uygulama ekranlarıyla değiştirilirken çevredeki metin eski çizime göre kaldı. Örneklerin kendi kuralına uyduğu denetlenmiyordu.
@@ -2807,6 +3100,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** rehber, görsel, altyazı, Pareto, FMEA, REBA, boyun, standart iş
 
 ### Hangi uygulamanın neyi okuduğunu hafızadan yazdım
+**Etiket:** proje=ariza-defteri, nabiz · tarih=2026-12-17 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Arıza Defteri ve Nabız Tanımlar metinleri (17 Aralık 2026)
 **Ne oldu:** Ekranlara "Nabız, Emanet ve Nabız Analiz aynı listeyi kullanır" yazıldı. Emanet, Arıza Defteri'nin ana verisini okumuyor; kendi içe aktarılan bakım dökümüyle çalışıyor. Kullanıcıya da bu yanlış bilgiyle "Emanet'e de düşer" denmişti.
 **Kök neden:** Projeler arası bağ, koda bakılmadan proje hikâyesinden (aynı kurgusal şirket, aynı kodlar) çıkarıldı.
@@ -2817,6 +3111,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Emanet, Arıza Defteri, ana veri, projeler arası bağ, belge doğruluğu, hafızadan yazma
 
 ### Senaryonun anlatıcısı eski periyodu kural gibi yazdı, yanlış pratiğin doğrusu raporda yoktu
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=hepsi
 **Nerede:** Diyalog Atölyesi · `senaryolar/zorunlu-egitimler.json` (açılış ve üç varyant), `senaryolar-en/` karşılıkları (17 Aralık 2026)
 **Ne oldu:** Açılış metni depo çalışanlarının İSG eğitimlerini "yıllık" diye kural gibi sunuyordu; depolama çoğunlukla tehlikeli sınıfta, tekrar eğitimi 2 yılda bir. Varyantlarda eğitim tamamen çevrim içi, toplam dört saat ve (v2'de) molada ya da evde; yeni yönetmeliğe (RG 02.04.2026, sayı 33212) göre işyerine özgü riskler bölümü tehlikeli sınıfta yüz yüze (m. 12), tekrar eğitimi en az 8 ders saati (m. 4, m. 14), eğitim süresi mesaiden sayılır (m. 5–6). Rapor bunların hiçbirini söylemiyordu; bir İSG uzmanı içeriği "zaten mevzuata aykırı" diye okuyabilirdi, oyuncu da yanlış pratiği doğru sanabilirdi.
 **Kök neden:** Senaryo şemasında "doğrusu bu" diyecek bir yer yoktu; senaryo yalnız soru sorma becerisi için yazılmış, içerikteki kurallar mevzuatla karşılaştırılmamıştı. Anlatıcı sözü ile karakter sözü ayrılmamıştı.
@@ -2829,6 +3124,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 ## Arayüz
 
 ### Telefonda tablo kelimeleri ortadan bölüyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-17 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · rehber tabloları (17 Aralık 2026)
 **Ne oldu:** 400 pikselden dar ekranda "Yerleştirme", "Bekleme", "%43,0" gibi kelime ve sayılar hücre içinde iki satıra kesiliyordu.
 **Kök neden:** Sayfa yana kaymasın diye hücrelere `overflow-wrap: anywhere` verilmişti. Bu ayar sütunun en dar genişliğini tek harfe indirir; tarayıcı da sütunu kelimeden dar yapar.
@@ -2839,6 +3135,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tablo, telefon, kelime bölünmesi, overflow-wrap, rehber, ysfdurak.com
 
 ### Kurum girişinde doğru şifreden sonra ekran takıldı
+**Etiket:** proje=nabiz · tarih=2026-12-17 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=hepsi
 **Nerede:** Nabız · `web/app.js` giriş ekranı (17 Aralık 2026)
 **Ne oldu:** Doğru şifreyle "Giriş"e basınca giriş ekranı açık kaldı; sayfa yenilenince uygulama açılıyordu. Gece yük testinde kurum kipinin 12 tarayıcısı ve 5 ajan personası girişte kaldı.
 **Kök neden:** Geç gelen yanıt yeni ekranı bozmasın diye, ekran numarası değişince okuma yanıtları yok sayılıyordu. Giriş `location.hash`'i değiştirip numarayı artırıyor; bir ekrana değil uygulamaya ait olan `/v1/baslangic` yanıtı da bayat sayıldı ve hiç dönmedi.
@@ -2849,6 +3146,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** giriş, bayat yanıt, hashchange, location.hash, kurum kipi, Nabız
 
 ### Sayfayı kaydırınca sayı alanındaki değer değişti (tekrar: Duruş)
+**Etiket:** proje=emanet, nabiz, durus-ergonomi, warehouse-decision-lab · tarih=2026-12-16 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş'ta kullanıcı gördü; Emanet (eğitim planı, hedefler), Nabız (duruş süresi), WDL (hız ve süre parametreleri) (16 Aralık 2026)
 **Ne oldu:** Sayı alanı odaktayken fare tekerleği değeri bir adım değiştiriyordu: forklift hızı 2,2'den 1,2'ye, duruş 301'den 300 dakikaya.
 **Kök neden:** Tarayıcının varsayılan davranışı. Duruş'ta düzeltilince aynı gün diğer projelerde aranmadı.
@@ -2859,6 +3157,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sayı alanı, tekerlek, number, Duruş, Emanet, Nabız, WDL
 
 ### İngilizce ekran telefonda tek sözcüklük sütuna sıkıştı
+**Etiket:** proje=emanet · tarih=2026-12-16 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Emanet · Otomatik çözümler, 360 piksel (16 Aralık 2026)
 **Ne oldu:** "Convert to a draft automated solution" düğmesi satırı doldurdu; yanındaki adımlar her satırda bir sözcükle uzadı.
 **Kök neden:** Düzen yalnız Türkçe metinle ve 390 pikselde denenmişti; İngilizce düğme yazısı daha uzun.
@@ -2869,6 +3168,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** taşma, telefon, 360, İngilizce, düğme, Emanet
 
 ### Sınama 390 pikselde temizdi, 360 pikselde yazılar taşıyordu
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Duruş · gürültü, titreşim, ısı stresi, HAL, Liberty Mutual, ROSA, yardım (16 Aralık 2026)
 **Ne oldu:** Kullanıcı telefonunda “kayan, sığmayan yazılar” gördü. Testler yalnız 390 pikselde ve formların ilk adımında taşma arıyordu.
 **Kök neden:** Taşma denetimi en dar yaygın telefonu ve adımların hepsini gezmiyordu.
@@ -2879,6 +3179,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** taşma, 360 piksel, telefon, adımlı form, Duruş
 
 ### Excel'de sayılar metin yazıldı, köşelerinde uyarı üçgeni çıktı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=dusuk · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Duruş · form çıktısı, NIOSH sıklığı ve çok görevli NIOSH görev numaraları (16 Aralık 2026)
 **Ne oldu:** LibreOffice'te temiz görünen form gerçek Excel'de yeşil “metin olarak saklanan sayı” uyarısı gösteriyordu.
 **Kök neden:** Yalnız ortalanmış hücreler sayıya çevriliyordu; sola yaslı sayılar metin kalıyordu.
@@ -2889,6 +3190,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Excel, metin sayı, yeşil üçgen, ExcelJS, Duruş
 
 ### Rehberdeki form, uygulamadaki formdan başkaydı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** ysfdurak.com rehberleri · REBA, RULA, OWAS ve ROSA formları (16 Aralık 2026)
 **Ne oldu:** Duruş'un formu sahadaki basılı düzene göre yenilenmişti; rehberden indirilen form ise ayrı bir düzendeydi ve İngilizcesi eksikti.
 **Kök neden:** Aynı belge iki yerde ayrı ayrı çizildi; rehber formu yazılırken uygulamadaki form üreticisi kullanılmadı.
@@ -2899,6 +3201,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** form, şablon, çift kaynak, rehber, Excel, PDF, İngilizce, Duruş
 
 ### Sadeleştirme, yeni kullanıcının videoyu taramasını kilitledi
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş 2.0.0 · Videoyu tara (16 Aralık 2026)
 **Ne oldu:** Yeni kullanıcı taramayı başlatamıyordu: program yer adı istiyor, ekranda yer adı yazılacak alan bulunmuyordu.
 **Kök neden:** Yer adı alanı son adıma taşındı; taramanın o alana bağlı olduğu gözden kaçtı. Eski kaydı olan tarayıcıda ad dolu geldiği için sorun görünmüyordu.
@@ -2909,6 +3212,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sadeleştirme, zorunlu alan, ilk kullanım, boş tarayıcı, video tarama, Duruş
 
 ### "Kaydedildi" yazdı, kayıt listede yoktu
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-17 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş 2.0.2 · sonuç ekranı ve formlar, Kaydet (17 Aralık 2026)
 **Ne oldu:** Açık duran kayıt Kayıtlar'dan silinip ekranda yeniden kaydedilince "Kaydedildi" iletisi çıkıyor, kayıt listeye eklenmiyordu.
 **Kök neden:** Kayıt yolu "numarası varsa güncelle" diyordu; numaranın listede bulunmadığı durum yazılmamıştı. İleti, eklemenin gerçekleşip gerçekleşmediğine bakmadan gösteriliyordu.
@@ -2919,6 +3223,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kaydet, silinen kayıt, sessiz kayıp, güncelle ya da ekle, Duruş
 
 ### Uzun yer adı PDF formunu ikinci sayfaya taşırdı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş 2.0.0 · PDF form (16 Aralık 2026)
 **Ne oldu:** Yer adı uzun yazılınca tek sayfalık form ikiye bölündü, fotoğraf ikinci sayfada tek başına kaldı.
 **Kök neden:** Yerleşim kısa örnek adla ayarlanmıştı; metnin satır atlaması hesaba katılmamıştı.
@@ -2929,6 +3234,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** PDF, sayfa taşması, uzun metin, tek sayfa form, Duruş
 
 ### Geri bildirim düğmesi içeriğin üstünde yüzüyordu (tekrar: ortak düğme)
+**Etiket:** proje=ortak · tarih=2026-12-16 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js` · bütün projeler (16 Aralık 2026)
 **Ne oldu:** Köşedeki sabit düğme Emanet'te bir seçim kutusunu, Destek Merkezi'nde "Onaya gönder"i, birçok projede kart metnini örtüyordu. Önceki iki düzeltme yalnız alt menüyü kurtarmıştı.
 **Kök neden:** Sabit konumlu düğme hangi sayfaya konursa konsun bir içeriğin üstündedir; istisna eklemek (alt menü, kaydırma) kök nedeni gidermez.
@@ -2939,6 +3245,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geri bildirim, sabit öğe, fixed, örtme, üst çubuk, altbilgi, telefon, olcum.js, şablon
 
 ### Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-15 · ciddiyet=yuksek · bulan=ajan · uygulanir=hepsi
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` · İngilizce Atölyesi kurum kurulumu (15 Aralık 2026)
 **Ne oldu:** 390 px ekranda "Geri bildirim ver" düğmesi alt gezinme çubuğundaki "Profil" sekmesinin üstündeydi; dokununca Profil yerine geri bildirim penceresi açılıyordu. Resmî sitede şablon yüklenmediği için yalnız kurum kurulumu ve yerel kopya etkilendi.
 **Kök neden:** Düğme her sayfada alttan 16 px'e sabitti; şablon testinin sayfasında alt menü yoktu.
@@ -2949,6 +3256,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geri bildirim, alt menü, sabit öğe, telefon, 390 px, örtme, İngilizce Atölyesi, şablon
 
 ### Geri bildirim düğmesi telefonda alt menüyü örttü (tekrar: resmî demo, olcum.js)
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-15 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** `sunucu/olcum/public/olcum.js` · Kıvılcım resmî demosu (15 Aralık 2026)
 **Ne oldu:** Bir önceki kayıtta şablon düzeltilmişti, ama resmî demolarda köşe düğmesini `olcum.js` çiziyor. Kıvılcım'da 390 px'te düğme (üst kenar 780 px) alt menünün (775 px) üstüne biniyordu.
 **Kök neden:** Aynı düğmenin iki uygulaması var (resmî demo için `olcum.js`, kurum için şablon). Düzeltme yalnız birine yapıldı; iki dosya birbirinin kopyası olmadığı için `kopya-sapma` farkı göremez.
@@ -2959,6 +3267,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geri bildirim, alt menü, olcum.js, resmî demo, iki uygulama, Kıvılcım, telefon, 390 px
 
 ### İlk ekran betik ve API yanıtı bitene kadar boş kaldı
+**Etiket:** proje=destek-merkezi, emanet · tarih=2026-12-16 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** Emanet `web/index.html`, Destek Merkezi `public/index.html`, Kesit ana sayfa `index.html` (16 Aralık 2026)
 **Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) bütçeyi (4000 ms) aştı: Destek 5028, Emanet 4539, Kesit 4384 ms. Emanet bir gün önce katalog çıkarılarak "düzeltilmişti"; yerelde 2,63 sn ölçülmüş, canlıda 4,5 sn çıkmıştı.
 **Kök neden:** Emanet'te ve Destek'te sayfanın hiç değişmeyen metni bile `app.js` inip API yanıtları sırayla gelince çiziliyordu. Yerel ölçümde ağ gecikmesi olmadığı için bu zincir görünmedi. Kesit'te kartlar 100–160 KB'lık tam boy PNG gösteriyordu ve ilk kart `loading="lazy"` idi.
@@ -2969,6 +3278,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** LCP, ilk açılış, hazır HTML, hydrate, WebP, ağ gecikmesi, Emanet, Destek Merkezi, Kesit
 
 ### Türkçe ziyaretçi her açılışta kullanılmayan İngilizce kataloğu indiriyordu
+**Etiket:** proje=emanet · tarih=2026-12-15 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** Emanet `web/index.html` (15 Aralık 2026)
 **Ne oldu:** Telefon ve yavaş 4G ölçümünde ilk açılış (LCP) 4025 ms ile bütçeyi (4000 ms) aştı.
 **Kök neden:** 234 KB'lık `i18n-en.js` dilden bağımsız, ilk boyamayı bekleten sırada yükleniyordu; arayüz büyüdükçe katalog da büyüdü.
@@ -2979,6 +3289,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** LCP, i18n, katalog, ilk açılış, Emanet, istemci performansı
 
 ### Görüşme soruları İngilizce ekranda Türkçe kaldı
+**Etiket:** proje=emanet · tarih=2026-12-14 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Emanet · devir süreci, `emanet/devir.py` `GORUSME_SORULARI` (14 Aralık 2026)
 **Ne oldu:** Bilgi aktarım görüşmesinin beş sorusu katalogda İngilizce karşılığıyla duruyordu ama İngilizce ekranda Türkçe görünüyordu.
 **Kök neden:** Sorular modül sabiti olarak tutuluyor ve yanıta olduğu gibi (`soru=q`) yazılıyordu; istek diliyle çeviren `veri()` (`__v`) çağrısı yoktu. Çeviri denetimi katalogda karşılığı olduğu için "tam" diyordu.
@@ -2989,6 +3300,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, modül sabiti, veri(), katalogda var ama çevrilmiyor, Emanet
 
 ### Formlar örnek değerlerle açıldı ve dokunulmadan kaydedilebildi
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=kritik · bulan=ajan · uygulanir=hepsi
 **Nerede:** Duruş · NIOSH, KIM, OCRA, Liberty Mutual ve diğer 15 form (14 Aralık 2026)
 **Ne oldu:** Formlar örnek değerlerle (NIOSH 12 kg, H 30, V 75…) açılıyordu; kullanıcı ölçmeden "Kaydet"e basınca örnek değerler gerçek değerlendirme gibi kaydediliyordu. Saha kaydından forma geçişte de ölçülmeyen alanlar örnek değerle kalıyordu.
 **Kök neden:** Örnek değerler alanların varsayılanı olarak tanımlanmıştı; boş/örnek ayrımı yoktu.
@@ -2999,6 +3311,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** örnek değer, varsayılan, form, sessiz kayıt, Duruş
 
 ### İngilizce derlemede kod sanılıp atlanan Türkçe dizeler çevrilmedi
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=dusuk · bulan=ajan · uygulanir=hepsi
 **Nerede:** Duruş · `tools/i18n/segments.mjs`, CSV/Excel/PDF/yedek dosyası (14 Aralık 2026)
 **Ne oldu:** İngilizce risk haritasında sütun başlığı "Duruş", CSV başlıkları ve taraf değerleri ("sag"), "Eksik:" ve yedek dosyası adı Türkçe kalıyordu.
 **Kök neden:** Derleme, Türkçe harf içermeyen ya da kod parçasına benzeyen dizeleri atlıyor ve "çevrilmemiş 0" diyordu; dışa aktarma metinleri arayüz metni gibi ele alınmamıştı.
@@ -3009,6 +3322,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, dışa aktarma, CSV, PDF, Türkçe sızıntı, Duruş
 
 ### İngilizce demoda aşama geçişi Türkçe kaldı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-10 · ciddiyet=dusuk · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** İvme · `lib/i18n.ts` → `composite()`, çalışanın "Önerilerin nerede?" kartı (10 Aralık 2026)
 **Ne oldu:** İngilizce demoda son işlem satırında "Bölüm değerlendirmesi → Aksiyon planlama · Zoe Roberts" yazıyordu; iki aşama adı da sözlükte vardı.
 **Kök neden:** Geçmiş kaydı Türkçe kodla saklanır ve ekranda çevrilir. Birleşik metin çevirisi " · " ve "Etiket: değer" parçalarını ayırıyordu ama " → " ile birleşmiş aşama geçişini ayırmıyordu.
@@ -3019,6 +3333,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, geçmiş kaydı, aşama geçişi, birleşik metin, İvme, vitrin verisi
 
 ### Ortak geri bildirim düğmesi sözlükteki kanon adı kullanmıyordu
+**Etiket:** proje=ortak · tarih=2026-12-14 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · köşe düğmesi (14 Aralık 2026)
 **Ne oldu:** Video İş Etüdü ve diğer ölçülen projelerde köşe düğmesi "Geri bildirim / Feedback" yazıyordu; İvme ve Duruş'un kendi düğmeleri "Geri bildirim ver / Give feedback". Aynı iş iki adla görünüyordu.
 **Kök neden:** 9 Aralık'taki ad turu proje depolarını taradı; ortak betiğin içindeki metin `tara.py` `ortak-ad` kuralının kapsamında değildi. Sözlükte İngilizce kanon da yoktu.
@@ -3029,6 +3344,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** olcum.js, geri bildirim, ortak ad, sözlük, kanon_en, tutarlılık
 
 ### Geri bildirim düğmesi uygulamanın sonradan seçtiği dili izlemedi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-10 · ciddiyet=dusuk · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** Ortak ölçüm betiği `sunucu/olcum/public/olcum.js` · Video İş Etüdü İngilizce kip (10 Aralık 2026)
 **Ne oldu:** `?lang=en` ile açılan Video İş Etüdü'nde her şey İngilizceydi ama sağ alttaki düğme "Geri bildirim" yazıyordu.
 **Kök neden:** Betik düğmeyi kurarken dili bir kez `<html lang>`'dan okuyordu. Uygulama dili betik yüklendikten sonra değiştirdiği için düğme Türkçe kaldı.
@@ -3039,6 +3355,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** olcum.js, geri bildirim, i18n, html lang, MutationObserver, ortak bileşen, Video İş Etüdü
 
 ### Kurum kurulumunda "Geri bildirim ver" yoktu, tarama ölçüm betiğini yol saydı
+**Etiket:** proje=kivilcim-zihin-oyunlari, kalkan, zimmet, termin-olasiligi, nabiz, ivme-oneri-kaizen · tarih=2026-12-15 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** İvme, Kalkan, Kıvılcım, Nabız, Termin, Zimmet · ölçüm yükleyicisi (15 Aralık 2026; 14 Aralık'ta aynı iş yedi projede yapıldı)
 **Ne oldu:** Altı projede ortak ölçüm düğmesi yalnız resmî demoda yükleniyordu; kurum kurulumunda ve yerel kopyada kullanıcının görüşünü iletecek hiçbir yol yoktu. İvme'de kenar çubuğundaki düğme ölçüm hazır değilse gizleniyordu.
 **Kök neden:** `geri-bildirim-yolu` kuralı `olcum.ysfdurak` geçen dosyayı yol sayıyordu; yükleyicinin yalnız resmî adreste çalıştığını bilmiyordu. 14 Aralık turu projeleri tek tek seçti, tarama eksik kalanları göstermedi.
@@ -3049,6 +3366,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geri bildirim, kurum kurulumu, olcum.js, resmî demo, hostname, tara.py, kurum-geri-bildirim, ortam değişkeni
 
 ### Statik kurum paketi geri bildirim şablonunu "ölçüm kalıntısı" sayıp durdu
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-15 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** `araclar/kurulum/statik_paket.py` → `kalinti()` · Kıvılcım kurum paketi (15 Aralık 2026)
 **Ne oldu:** `geri-bildirim.js` eklenmiş statik projenin kurum paketi "Ölçüm/izleme kalıntısı: geri-bildirim.js" diyerek çıkış kodu 1 ile durdu.
 **Kök neden:** Şablonun baş yorumu ortak ölçümün alan adını anıyor ("olcum.ysfdurak.com yerine budur"); `kalinti()` bu adı dosyanın herhangi bir yerinde arıyor. Şablonu taşıyan bütün statik projelerin (Duruş, Kıyas, İş Etüdü, İngilizce…) bir sonraki kurum paketi de aynı yerde duracaktı.
@@ -3059,6 +3377,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** statik_paket.py, kurum paketi, kalıntı, geri-bildirim.js, yanlış pozitif, Kıvılcım
 
 ### Yeni ortak betik sayfa başına bir istek ekledi, genel hız sınırı duman testinde 429 verdi
+**Etiket:** proje=ariza-defteri, kalkan, zimmet, nabiz · tarih=2026-12-15 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Nabız `server/app.js` genel istek sınırı (aynısı Kalkan, Zimmet, Arıza Defteri) · nabiz#40 CI (15 Aralık 2026)
 **Ne oldu:** Kurum kipine `geri-bildirim.js` eklenince Nabız'ın tarayıcı duman testi İngilizce turda `.kpi` / `.qr img` beklerken zaman aşımına uğradı; `/v1` istekleri 429 alıyordu.
 **Kök neden:** IP başına genel sınır (Nabız 90/dk) bellekten sunulan arayüz dosyalarını da sayıyordu. Her sayfa açılışı bir dosya daha istedi; sınıra yakın çalışan test aştı. Kurumda ekip tek NAT IP'sini paylaştığı için aynı durum sahada da olurdu.
@@ -3069,6 +3388,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** hız sınırı, 429, statik dosya, geri-bildirim.js, NAT, duman testi, Nabız, Kalkan, Zimmet, Arıza Defteri
 
 ### Excel web'de engellenen yeni pencere anlamsız hata verdi
+**Etiket:** proje=sirdas · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** Sırdaş Excel eklentisi, `eklenti/eklenti.js` → maskeli kopyayı açma (`Excel.createWorkbook`) (9 Aralık 2026)
 **Ne oldu:** Excel'in web sürümünde "Maskeli kopya oluştur"a basınca maskeleme bitti ama bölmede "Olmadı: Cannot read properties of undefined (reading 'location')" yazdı; yeni kitap açılmadı.
 **Kök neden:** Excel web maskeli kopyayı yeni pencerede açar. Tarayıcı açılır pencereyi engelleyince Office.js kendi içinde düşüyor ve eklenti bu ham metni olduğu gibi gösteriyordu. Masaüstü Excel'de yeni pencere sorunu yok; eklenti yalnız masaüstü düşünülerek yazılmıştı.
@@ -3079,6 +3399,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Office eklentisi, Excel web, açılır pencere, popup, createWorkbook, Sırdaş
 
 ### Kod bloğu kartı taşırıyordu
+**Etiket:** proje=unite-atolyesi · tarih=belirsiz · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Ünite Atölyesi · kartlar
 **Ne oldu:** Uzun komut satırı içeren kart ekranın dışına taştı, metnin başı kesildi.
 **Kök neden:** Izgara (grid) içindeki öğenin varsayılan en küçük genişliği içeriği kadar; `white-space: pre` satırı kırmıyor.
@@ -3089,6 +3410,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** min-width 0, 390 px, yatay kaydırma
 
 ### Numara dairesi yazının üstüne biniyordu
+**Etiket:** proje=unite-atolyesi · tarih=2026-12-06 · ciddiyet=dusuk · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Ünite Atölyesi · Tek bakışta (infografik) görünümündeki akış şemaları
 **Ne oldu:** Akış adımlarının kırmızı numara daireleri adım yazısının ilk harflerini kapattı; kullanıcı okuyamadığını bildirdi.
 **Kök neden:** Numara, adımın sol iç boşluğuna mutlak konumla yerleştiriliyordu. İnfografikte sıkıştırmak için yazılan ek kural iç boşluğu `6px 8px` yaparak o yeri sildi; daire yazının üstüne düştü.
@@ -3099,6 +3421,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** mutlak konum ve iç boşluk, sıkıştırılmış sürüm, her sekmeyi gör
 
 ### Aynı kelime iki ekranda farklı sayılıyordu
+**Etiket:** proje=measure-sieve · tarih=belirsiz · ciddiyet=orta · bulan=belirsiz · uygulanir=hepsi
 **Nerede:** Measure Sieve · Temizle ve Belgele
 **Ne oldu:** "Görsel" sayısı iki ekranda farklıydı; ikisi de doğruydu ama kullanıcı "hangisi?" der.
 **Kök neden:** Aynı sözcük iki farklı tanımla kullanılıyordu.
@@ -3108,6 +3431,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tek tanım, farkı adlandır
 
 ### Başlıksız iki kart tek görsel sayılıyordu
+**Etiket:** proje=measure-sieve · tarih=belirsiz · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** Measure Sieve · `visualKey`
 **Ne oldu:** Görsel "rapor + sayfa + tür + başlık" ile tanınıyordu; başlıksız iki kart aynı anahtarı alıp birleşti.
 **Kök neden:** Benzersiz olmayan alanlardan anahtar üretildi; test verisinde her görselin başlığı olduğu için hiçbir test yakalamadı.
@@ -3118,6 +3442,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** benzersiz kimlik, eksik alanlı test verisi
 
 ### İngilizce taraması Türkçe harfsiz metni kaçırdı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-07 · ciddiyet=dusuk · bulan=claude · uygulanir=masaustu
 **Nerede:** ShiftFlow masaüstü · İngilizce arayüz
 **Ne oldu:** Ekransız tarama "Türkçe kalan yok" dedi; kullanıcının bilgisayarında "Temizle" sekmesi, "Rapor paketleri", seçim kutusu seçenekleri, veri kümesi alt satırları ve komut paleti Türkçe çıktı.
 **Kök neden:** Tarama yalnız Türkçe harf (ç, ğ, ı…) içeren metni arıyordu; "Temizle", "Tip", "Rapor paketleri" bu harfleri içermiyor. Seçim kutuları ve listeler de taranmıyordu.
@@ -3128,6 +3453,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yanlış negatif, taramayı boz ve dene, kaynak metin ölçütü
 
 ### Makro düğme yazıları çevrilmedi
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-07 · ciddiyet=dusuk · bulan=claude · uygulanir=masaustu
 **Nerede:** Bütçe Sapması · Excel makrosu (`MakroPanel`, `MakroMerkez`, `MakroAyarlar`)
 **Ne oldu:** Dil düğmesi "mesajlar ve düğmeler İngilizce" diyordu ama panel düğmeleri ve ay listesi Türkçe kaldı; sentetik test iletisi de çevrilmiyordu.
 **Kök neden:** Çeviri işlevi `T()` ileti kutularına eklenmiş, düğme yazısı (`.Caption`) ve listeye eklenen aylar unutulmuştu. Makro yalnız Linux'ta statik denetimden geçiyordu; gerçek Excel'de hiç açılmamıştı.
@@ -3138,6 +3464,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** metin çıkış noktaları, vaadi doğrula, statik denetim
 
 ### Açılışta alt bilgi sayfayı kaydırıyordu (tekrar)
+**Etiket:** proje=sorgu-haritasi, kesit-powerbi, ariza-defteri, measure-sieve, kesit-python, nabiz · tarih=2026-12-17 · ciddiyet=orta · bulan=belirsiz · uygulanir=masaustu
 **Nerede:** Kesit Python (#25), Kesit Power BI (#36), Measure Sieve (#13); tekrar: Sorgu Haritası, Arıza Defteri, Nabız (17 Aralık 2026)
 **Ne oldu:** Telefonda yavaş ağda CLS 0,41–0,44 (bütçe 0,25). Açılışta yalnız "yükleniyor" kutusu vardı ve alt bilgi ekranın ortasındaydı; uygulama çizilince her şey aşağı itiliyordu. Measure Sieve'de sonuç kutusu 78 px'ten ~450 px'e büyüyordu. Sorgu Haritası'nda (0,21–0,26) ayrıca tanıtım cümlesi HTML'de boştu, betik doldurunca giriş kutusu 135 px indi. Arıza Defteri'nde (telefonda 0,51, bilgisayarda 0,64) boş listeler dolunca alttaki kartlar ekrandan çıktı.
 **Kök neden:** İçerik gelmeden yer ayrılmamıştı; yerelde dosyalar hızlı geldiği için kayma görünmüyordu.
@@ -3148,6 +3475,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CLS, yer ayır, yavaş ağda ölç, yamayı kaynağa da yaz, Sorgu Haritası, Arıza Defteri, Nabız
 
 ### Bağlantı kopunca hata ya ham kaldı ya kayboldu
+**Etiket:** proje=nabiz · tarih=2026-12-07 · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Nabız · `web/app.js` (nabiz #22, #25)
 **Ne oldu:** Bağlantı kopunca ekranda tarayıcının ham "Failed to fetch" iletisi çıkıyordu; duruş ve etiket ekranında hata 4 sn'de kayboluyor, form hiçbir şey olmamış gibi duruyordu. Hata kalıcı yapılınca bu kez telefonda alttaki tam genişlik düğmeyi örttü ve "tekrar dene" için dokunulamadı.
 **Kök neden:** Ağ hatası kullanıcı diline çevrilmemişti; hata ile bilgi iletisi aynı süreyle kayboluyordu. Kalıcı bildirim eklenirken altında kalan öğe denenmedi.
@@ -3158,6 +3486,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ağ hatası iletisi, kalıcı bildirim, sabit öğe neyi örtüyor
 
 ### Geri yükleme provası "admin veritabanı zaten var" dedi
+**Etiket:** proje=ortak · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
 **Nerede:** Sunucu · `sunucu/geri-yukleme-provasi.sh` (8 Aralık 2026, VPS'teki ilk prova)
 **Ne oldu:** Yedek sağlamdı ama ilk prova "database admin already exists" hatasıyla başarısız oldu. Aynı kurulumda sonuç telefona da gitmedi ("BİLDİRİM (adres yok)").
 **Kök neden:** Resmî PostgreSQL imajı `POSTGRES_USER=admin` verilince `admin` adında boş bir veritabanı da kurar; yedekteki "CREATE DATABASE admin" onunla çakıştı. Testteki sahte Docker bu davranışı taklit etmiyordu, test yeşildi. Ayrıca tablosuz veritabanları sayılmıyordu; boş bir veritabanı yedekte olmasa fark edilmezdi. Bildirim adresi dosyası (`/etc/ysf-nobetci.env`) sunucuda yoktu ve kurulum bunu denetlemiyordu.
@@ -3168,6 +3497,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** POSTGRES_DB, imajın kendiliğinden kurduğu veritabanı, sahte test eksik taklit, bildirim kanalı yok
 
 ### Ortak depo kendi PR'larında taranmıyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-08 · ciddiyet=yuksek · bulan=guvenlik-taramasi · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `.github/workflows/site-kontrolu.yml` (8 Aralık 2026)
 **Ne oldu:** Geri yükleme provası testine `umask 077`'siz bir yedek dökümü girdi; güvenlik taraması bunu orta bulgu sayıyordu ama PR yeşildi. Pazartesi haftalık taramada kırmızı olacaktı.
 **Kök neden:** `tara.py` bütün portföy depolarını haftada bir tarıyor, ama taramanın kendi deposu PR anında taranmıyordu; yalnız eski karar denetimi çalışıyordu.
@@ -3178,6 +3508,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kendi deposunu tarama, PR anında, haftalık kırmızı, umask 077
 
 ### Prova yedekten sonra eklenen tabloyu kayıp saydı
+**Etiket:** proje=ortak · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
 **Nerede:** Sunucu · `sunucu/geri-yukleme-provasi.sh` (8 Aralık 2026, VPS'teki ikinci prova)
 **Ne oldu:** Yedek hatasız açıldı ama prova "yedekte olmayan tablo: olcum.public.hata" diyerek başarısız oldu.
 **Kök neden:** Tablo aynı sabah (ölçüm servisi güncellemesiyle) kurulmuştu; gece yedeği ondan önce alınmıştı. Betik "yedekten sonra eklenen" ile "yedekten düşen" tabloyu ayırmıyordu. Yeni özellik yayınlandığı gün prova her seferinde yanlış alarm verirdi.
@@ -3188,6 +3519,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** anlık görüntü ve canlı arasındaki meşru fark, yanlış alarm, yeni tablo, eşik 20
 
 ### Dış sağlık kontrolü bir gün hiç çalışmadı, kesinti alarmsız geçti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-15 · ciddiyet=yuksek · bulan=claude · uygulanir=vps, worker
 **Nerede:** ysfdurak.com · `.github/workflows/saglik-kontrolu.yml` (15 Aralık 2026)
 **Ne oldu:** Sunucuda kurulumlar yapılırken Arıza Defteri, Nabız, Kalkan, Zimmet ve Pusula en az 10 dakika dışarıdan 521 verdi (Cloudflare kaynağa bağlanamadı); içeriden hepsi 200'dü, Caddy yeniden başlayınca düzeldi. Hiçbir alarm çıkmadı.
 **Kök neden:** "10 dakikada bir" çalışması gereken dış kontrol GitHub'ın zamanlayıcısına bağlıydı ve 18 saattir hiç çalışmamıştı. Tetikçi onu bilerek başlatmıyor (sunucu düşerse başlatamazdı); nöbetçi kapları içeriden yokladığı için Caddy/Cloudflare yolundaki kesintiyi göremez.
@@ -3198,6 +3530,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** dış izleme, gecikmeli zamanlayıcı, 521, izleyeni izlemek, Cloudflare cron
 
 ### Nöbetçi kurulu sanılıyordu, hiç kurulmamıştı
+**Etiket:** proje=ortak · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sunucu · `sunucu/kurulum-nobetci.sh` (8 Aralık 2026)
 **Ne oldu:** Geri yükleme provası sonucu "bildirim adresi yok" dedi. Kontrol edince nöbetçinin (çöküş, kesinti, bellek, disk bildirimi) sunucuya hiç kurulmadığı görüldü; o güne kadar çökme olsa telefona haber gitmeyecekti.
 **Kök neden:** Nöbetçi betiği depoda ve README'de vardı ama kurulumu kullanıcının yapacakları listesine girmemişti; hiçbir şey "nöbetçi çalışıyor mu?" diye bakmıyordu. İzleyen şey izlenmiyordu.
@@ -3208,6 +3541,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** izleyeni izlemek, kurulmamış nöbetçi, deneme bildirimi, kalp atışı
 
 ### Nöbetçi HTTP sunmayan kapları her ölçümde "kesinti" saydı
+**Etiket:** proje=ortak · tarih=2026-12-10 · ciddiyet=orta · bulan=kullanici · uygulanir=vps
 **Nerede:** Sunucu · `sunucu/nobetci.sh` (10 Aralık 2026)
 **Ne oldu:** `ysf-nobetci ozet 14` postgres ve caddy için iki günde 278'er kesinti gösterdi; uygulamaların hiçbirinde kesinti yoktu. 14 günlük pilot kararlılık kontrolü bu tabloyla yapılacaktı.
 **Kök neden:** Nöbetçi açık portu olan her kaba `/healthz` soruyordu. Postgres 5432'de HTTP konuşmaz, Caddy'nin kendi `/healthz`'i yok; ikisi de her ölçümde "000" döndü. Yalnız 404 "sağlık adresi yok" sayılıyordu.
@@ -3218,6 +3552,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** nöbetçi, healthz, sahte kesinti, postgres, caddy, kararlılık
 
 ### Birleştirilmiş atama nedeni İngilizce ekranda Türkçe kaldı
+**Etiket:** proje=emanet · tarih=2026-12-10 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Emanet çağrı ataması (`emanet/usta.py`) · ortak `__d` (`araclar/i18n/i18n.js`, `i18n.py`) (10 Aralık 2026)
 **Ne oldu:** Emanet'in İngilizce tarayıcı testi bir PR'da kırmızı oldu: "İş yükü: Selin Koç üzerinde 3 açık çağrı var; … seçildi. En benzer 15 geçmiş çağrının 3 tanesini o çözmüş." çevrilmedi. Önceki çalıştırmalarda yeşildi.
 **Kök neden:** Atama nedeni yazma isteğinde Türkçe üretilip saklanıyor; ekranda `__d` katalog desenleriyle çevriliyor. Sunucu iki nedeni boşlukla birleştirdiğinde bütün metin tek bir desene uymadı; her cümlenin deseni katalogda olduğu hâlde hiçbiri denenmedi. Metin yalnız iş yükü kuralı devreye girince oluşuyor, yani demo verisinin o anki durumuna bağlı; bu yüzden bazı çalıştırmalarda görünmedi.
@@ -3228,6 +3563,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, __d, desen, birleşik metin, atama nedeni, Emanet, duruma bağlı test
 
 ### Görünen Türkçe denetimi rastgele plan kimliğini Türkçe kelime saydı
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-10 · ciddiyet=orta · bulan=ci-test · uygulanir=hepsi
 **Nerede:** WDL main CI · ortak `araclar/i18n/gorunen_turkce.js` (10 Aralık 2026)
 **Ne oldu:** WDL #7 PR'da yeşildi, aynı kod main'de kırmızı oldu: plan listesindeki `plan_mxhj1bmo1_1zi7ri1dd` kimliği "çevrilmemiş Türkçe" sayıldı.
 **Kök neden:** Yardımcı metni harf öbeklerine bölüp katalogda yalnız Türkçe tarafta geçen kelimelerle karşılaştırıyor. Plan kimliği zaman damgası ve rastgele harflerden oluşuyor; bazı çalıştırmalarda içindeki bir öbek Türkçe bir kelimeye denk geldi. Sonuç rastgeleydi.
@@ -3238,6 +3574,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, görünen Türkçe, kimlik, rastgele test, flaky, WDL
 
 ### Node'un bellek tavanı kabın sınırından büyüktü
+**Etiket:** proje=ariza-defteri, nabiz · tarih=2026-12-10 · ciddiyet=yuksek · bulan=canli-izleme · uygulanir=vps
 **Nerede:** Sunucu · Arıza Defteri, ölçüm servisi, Nabız ve diğer Node kapları (10 Aralık 2026)
 **Ne oldu:** Nöbetçi özetinde Arıza Defteri'nin belleği iki günde 60 MB'tan 110 MB'a çıktı (sınır 256 MB). Artış uygulamanın kendi belleğindeydi (anon 97 MB, dosya önbelleği 13 MB) ve günde bir kez ağır bir istekle ~20 MB'lık basamaklar hâlinde geliyordu.
 **Kök neden:** Hiçbir compose dosyasında `--max-old-space-size` yoktu. Node yığın tavanını kap sınırına değil kendi varsayılanına göre seçti: Arıza Defteri'nde 262 MB (sınır 256), ölçüm servisinde 262 MB (sınır 192), Nabız'da 268 MB (sınır 320). Tavan sınırdan büyük olunca Node belleği toplamayı erteler, kap sınıra vurup bellek yetersizliğinden kapanır; yığın dışında SQLite, tamponlar ve kod da yer kaplar.
@@ -3247,6 +3584,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/guvenlik/tara.py` → `compose-node-tavan` (haftalık taramada bütün depolar; testi `test_tara.py` → `NodeTavani`, CI'da).
 **Anahtar:** Node, max-old-space-size, bellek sınırı, mem_limit, sızıntı şüphesi, nöbetçi, Arıza Defteri
 ### Search Console denetimi ziyaretçi sayıldı, süre "sıfır" göründü
+**Etiket:** proje=ortak · tarih=2026-12-08 · ciddiyet=orta · bulan=kullanici · uygulanir=masaustu
 **Nerede:** Ortak ölçüm · `sunucu/olcum/public/olcum.js`, `sunucu/olcum/src/uygulama.js` (8 Aralık 2026)
 **Ne oldu:** Sitede bir günde 26 ziyaret görünüyordu ama süreler sıfırdı; "süre ölçümü yine bozuldu" sanıldı. Sorgu, 26 oturumun hepsinin aynı olduğunu gösterdi: 2 olay, 0 saniye, doğrudan giriş, aynı saniyede bir masaüstü bir telefon, 45 saniye arayla 13 rehber sayfası.
 **Kök neden:** Aynı gün başka bir sohbette Search Console'dan bu 13 adres için "dizine eklenmesini iste" yapılmıştı. Google sayfayı `Google-InspectionTool` kimliğiyle telefon ve masaüstü görünümünde açıp çalıştırıyor; kimlikte "bot" geçmiyor ve etkileşim üretiyor. Süzgeç yalnız "bot", "crawler", "Headless" gibi kelimelere bakıyordu. Ayrıca tarayıcıdaki ve sunucudaki listeler ayrı yazılmış ve farklılaşmıştı.
@@ -3257,6 +3595,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Google-InspectionTool, dizine ekleme isteği, sahte ziyaret, sıfır süre, adında bot geçmeyen tarayıcı, iki liste
 
 ### Telefon taklidinde taşma görünmüyordu
+**Etiket:** proje=ortak · tarih=2026-12-07 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (7 Aralık 2026, yazılırken)
 **Ne oldu:** 120 karakterlik kod bloğu 390 px ekrandan taşıyordu ama araç "taşma yok" dedi.
 **Kök neden:** Telefon taklidinde (`is_mobile`) Chrome, taşan içeriği sığdırmak için pencereyi genişletir: `innerWidth` 390 değil 939 oldu, sayfa genişliğiyle eşitlendi. Taşan `pre` kutusunun kendisi 390 px kaldı; taşan, kutunun içeriğiydi.
@@ -3267,6 +3606,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** is_mobile, innerWidth büyür, clientWidth, en içteki taşan öğe
 
 ### Görsel fark testi sıkı CSP'li siteleri "açılmadı" saydı
+**Etiket:** proje=ortak · tarih=2026-12-09 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** Görsel fark testi · `araclar/gorsel/gorsel.py` (9 Aralık 2026, ilk zamanlanmış çalışma)
 **Ne oldu:** 30 sitenin 28 görünümü "açılmadı" bulgusu verdi; siteler aslında açıktı.
 **Kök neden:** Araç ekran görüntüsünden önce maske ve animasyon durdurma stilini `add_style_tag` ile satır içi ekliyor. Sitelerin `style-src 'self'` (Diyalog'da `default-src 'self'`) kuralı bu stili reddetti, hata sayfanın açılmaması gibi raporlandı. Aracın testi CSP başlığı göndermeyen yerel sayfalarla yazıldığı için görülmedi.
@@ -3277,6 +3617,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CSP, style-src, add_style_tag, bypass_csp, yanlış alarm, açılmadı
 
 ### Test başka bir filtre yüzünden geçiyordu
+**Etiket:** proje=ortak · tarih=2026-12-07 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Ölçüm betiği hata yakalama testi · `sunucu/olcum/test/tarayici_hata_test.py` (7 Aralık 2026)
 **Ne oldu:** "Başka kökenden dosyanın hatası gönderilmez" kuralı bilerek silindi; test yine geçti.
 **Kök neden:** Testteki başka site hatası tarayıcıda "Script error." olarak, dosya adı olmadan geliyordu; onu kökenden önce "gürültü" süzgeci atıyordu. Denenen kural hiç devreye girmiyordu.
@@ -3287,6 +3628,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** süzgeç sırası, yanlış nedenle geçen test, bilerek boz
 
 ### Ekran okuyucu metni kaydırma kabından kaçtı, sayfa yana kaydı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-08 · ciddiyet=dusuk · bulan=ajan · uygulanir=hepsi
 **Nerede:** Destek Merkezi · tablo kabı (`app/globals.css` .table-scroll) (8 Aralık 2026)
 **Ne oldu:** 391–495 px telefonlarda sayfa yatay kayıyordu; tablo kendi kabında kaydırılabilir görünse de.
 **Kök neden:** position:absolute olan .sr-only öğe, kaydırma kabının (overflow:auto) değil ilk konumlu atanın kutusuna göre yerleşiyordu; kabın taşmasından kaçıp sayfayı genişletti.
@@ -3297,6 +3639,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sr-only, overflow kabı, absolute konum, yatay taşma
 
 ### CSS display, hidden özniteliğini ezdi
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-08 · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Diyalog Atölyesi · senaryo listesi "Daha fazla" düğmesi ve süzülen kartlar (8 Aralık 2026)
 **Ne oldu:** Süzgeçle gizlenen kartlar ve gizli olması gereken düğme ekranda kaldı.
 **Kök neden:** Sınıfa verilen display:flex/block kuralı, tarayıcının [hidden] için verdiği display:none'dan daha özgüldü.
@@ -3307,6 +3650,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** hidden özniteliği, display ezmesi, özgüllük
 
 ### Gizlenen bildirim telefonda alt menünün üstünde kalıyordu
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** İngilizce Atölyesi · `index.html` bildirim (`.gmt`) stili (8 Aralık 2026)
 **Ne oldu:** "Dersler yükleniyor…" bildirimi kaybolduktan sonra da telefonda alt menünün üstünde görünüyordu; menü yazılarının bir kısmını örtüyordu.
 **Kök neden:** Gizli durum `translate(-50%,160%)` ile aşağı kaydırılıyordu; telefonda bildirim alt menünün 86 px üstüne konduğu için %160'lık kayma onu ekrandan çıkarmaya yetmedi. Kaydırma bildirimin kendi yüksekliğine göre, konum ise ekranın altına göre hesaplanıyordu.
@@ -3317,6 +3661,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** toast, translate, alt menü, offsetParent, position fixed
 
 ### Telefonda menünün yalnız bir kalemi görünüyordu
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** WDL · üst menü (`index.html`, `src/ui/app.js`) (9 Aralık 2026)
 **Ne oldu:** 11 kalemli üst menüde 1350 px'te 8, 390 px'te yalnız 1 kalem görünüyordu; menü kaydırılabiliyordu ama kaydırma çubuğu gizliydi. Telefonda uygulamanın çoğuna ulaşılamıyordu.
 **Kök neden:** Menü ekran eklendikçe büyüdü; her ekleme masaüstünde denendi. Kontrol listesindeki "390 px'te menü etiketleri" maddesi bu projeye uygulanmamıştı.
@@ -3327,6 +3672,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** telefon menüsü, taşan gezinme, 390 px
 
 ### Hızlı ekran değişiminde eski yanıt yeni ekranı ezdi
+**Etiket:** proje=emanet · tarih=2026-12-10 · ciddiyet=kritik · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Emanet · "Ya giderse" ekranı (`app.js`, 10 Aralık 2026)
 **Ne oldu:** "Ya giderse" risk yanıtını beklerken eğitim planına geçen kullanıcının planı siliniyordu; İngilizce tarayıcı testi CI'da ara sıra `Cannot set properties of null` ile düşüyordu.
 **Kök neden:** `api()` eskiyen istek için `Eskidi` fırlatıyordu ama `CIZ.giderse` içindeki boş `catch` onu yutup sayfayı yine `#ana`'ya yazıyordu.
@@ -3337,6 +3683,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yarış durumu, eskiyen istek, boş catch, flaky test
 
 ### Oturumsuz ziyaretçinin açılışı konsola 401 yazdı
+**Etiket:** proje=destek-merkezi, pusula-is-takip · tarih=2026-12-14 · ciddiyet=dusuk · bulan=ajan · uygulanir=vps, masaustu, mcp
 **Nerede:** Pusula `src/App.jsx`, `server/app.js` (pusula-is-takip #63) · Destek Merkezi `app/ui.tsx`, `server/main.mjs` (destek-merkezi #31) (14 Aralık 2026)
 **Ne oldu:** Görsel fark testi 5 gün boyunca iki sitenin oturumsuz açılışında konsolda "Failed to load resource … 401" yakaladı. 13 Aralık'ta `beklenen.json`'a "uygulama hatası değil" diye yazılarak susturuldu.
 **Kök neden:** Arayüz oturum olup olmadığını korumalı uca (`/api/workspace`, `/api/state`) istek atıp dönen 401'e bakarak anlıyordu. Oturum çerezi HttpOnly olduğu için istemci önceden bilemiyor; beklenen bir durum (giriş ekranı) tarayıcıda hata yanıtıyla anlatılıyordu. Destek'te giriş ekranındayken 60 saniyelik yenileme de dakikada bir 401 üretiyordu.
@@ -3347,6 +3694,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** 401, Failed to load resource, oturumsuz açılış, HttpOnly, /api/session, /api/startup, beklenen.json, görsel fark testi
 
 ### Dil düğmesi eklenince üst çubuk telefonda taştı
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-14 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Diyalog Atölyesi · üst çubuk (`web/styles.css`, 14 Aralık 2026)
 **Ne oldu:** İngilizce sürümle gelen "English (beta)" düğmesi, marka ve "Kaynak kod" bağlantısıyla 390 px'e sığmadı; sayfa 429 px'e taşıp yatay kaydırma verdi.
 **Kök neden:** Üst çubuk tek satır varsayıyordu; dar ekran için yalnız "ysfdurak.com" bağlantısı gizleniyordu, yeni öğe bu hesaba girmedi.
@@ -3357,6 +3705,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yatay taşma, üst çubuk, flex-wrap, dil düğmesi, 390 px
 
 ### Ayrı sayfadaki modüllerde ölçüm yüklenmedi
+**Etiket:** proje=aday_atolyesi · tarih=2026-12-04 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** Aday Atölyesi · Zihin, Mizaç, Rol modülleri (`web/modules/*/index.html`, 4 Aralık 2026)
 **Ne oldu:** Bu üç modülde ne ziyaret ne süre ölçülüyordu; panelde hiç görünmüyorlardı.
 **Kök neden:** `olcum.js` yalnız ana uygulama sayfasında yükleniyordu; modüller ayrı HTML sayfası olduğu için ortak yükleyiciyi almıyordu.
@@ -3367,6 +3716,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ölçüm kapsamı, çok sayfalı uygulama, ortak betik
 
 ### Excel meşgul uyarısı gerçek Excel'de çalışmadı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** ShiftFlow · Excel'e aktarma, COM hata eşleme (8 Aralık 2026)
 **Ne oldu:** #28'de eklenen "Excel düzenleme kipinde, hücreden çıkın" iletisi gerçek Excel'de hiç çıkmadı; kullanıcı yine genel hata gördü.
 **Kök neden:** pywin32 `hresult`'u onluk sayı olarak verir; kod onaltılık metin (`0x800AC472`) arıyordu. Test sahte istisnayı kodun beklediği biçimde kurduğu için geçiyordu.
@@ -3377,6 +3727,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** COM hresult, pywin32, onluk ve onaltılık, sahte istisna, Excel düzenleme kipi
 
 ### Yazdırılan kayıt listesi sağ sütunları kesti
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `app/globals.css`, `app/report-center.tsx`, `lib/reports.mjs` (15 Aralık 2026)
 **Ne oldu:** A4 yatay baskıda 20 sütunlu listede Tür'den sonraki sütunlar (Durum, Sınıf, Girildi, Karar, Gerekçe) kesildi.
 **Kök neden:** Ekran için yazılmış `table{white-space:nowrap}` baskıda da geçerliydi; tablo 2074 px, sayfa 1032 px'ti.
@@ -3387,6 +3738,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, yazdırma, PDF, A4 yatay, white-space nowrap, kesilen sütun
 
 ### Yenileme ve dil değişimi akışı uyarısız sildi
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `web/app.js`, `web/i18n.js` (15 Aralık 2026)
 **Ne oldu:** F5 ya da "English" bağlantısı (tam sayfa gezinmesi) yüklenen veriyi ve bütün adımları sordurmadan sildi.
 **Kök neden:** Akış yalnız sekmenin belleğinde duruyor; ne `beforeunload` ne de dil bağlantısında onay vardı.
@@ -3397,6 +3749,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, beforeunload, veri kaybı, dil değiştirme, tam sayfa gezinmesi
 
 ### Ekranların adresi yoktu; dil değişimi ve yenileme yeri sildi (Pusula, Destek)
+**Etiket:** proje=destek-merkezi, pusula-is-takip · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula `src/i18n.js`, `src/App.jsx` · Destek Merkezi `lib/route.mjs`, `app/ui.tsx`, `app/i18n.js` (15 Aralık 2026)
 **Ne oldu:** İki uygulamada da dil düğmesi ve yenileme kullanıcıyı ana ekrana döndürdü; Destek'te geri tuşu uygulamadan çıktı, seçili rapor, tarihler ve arama metni silindi. Pusula'da 390 px'te dil düğmesi ve "Oturumu kapat" hiç yoktu.
 **Kök neden:** Ekran yalnız bellekteki durumdaydı. Destek'in dil düğmesi aynı adrese `location.replace` yapıyordu; adreste `#` varken bu sayfayı yeniden yüklemez. Pusula'da telefonda gizlenen kenar çubuğu öğeleri telefon menüsüne taşınmamıştı.
@@ -3407,6 +3760,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yönlendirme, hash, pushState, dil değiştirme, yenileme, location.replace, 390 px, telefon menüsü
 
 ### Klavye ve telefon erişimi: kilitlenen odak, açılmayan satır, taşan menü ve eylem satırı (ShiftFlow, Destek)
+**Etiket:** proje=destek-merkezi, ShiftFlow · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow `web/app.js`, `web/style.css` · Destek Merkezi `app/ui.tsx`, `app/globals.css` (15 Aralık 2026)
 **Ne oldu:** ShiftFlow demosunda Tab veri kümesi satırında kilitlendi, dosya yükleme klavyeyle açılmadı, adımlar Tab sırasında yoktu, diyalogdan odak kaçtı ve Escape odağı `<body>`'ye düşürdü; "+ Adım ekle" menüsü 1366x800'de ekranın üstüne taştı. Destek'te kayıt satırı Enter/Boşluk ile açılmadı; 390 px'te "Tümünü yazdır" kartın dışında kaldı.
 **Kök neden:** ShiftFlow'da `li.onkeydown = e => e.key==="Enter" && li.click()` Tab'da `false` döndürüp olayı iptal ediyordu; dosya seçici `hidden` input'lu `<label>`, adımlar odaklanamaz `li` idi; menü hep yukarı açılıyordu. Destek'te keydown varsayılanı engellemiyordu: açılan pencerenin Kapat düğmesi aynı tuşla tıklanıyordu; eylem satırı `flex-wrap`'sizdi.
@@ -3417,6 +3771,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** klavye erişimi, odak kilidi, onkeydown return false, aria-modal, odak tuzağı, preventDefault, flex-wrap, menü taşması
 
 ### Excel'e tarih, süre ve yüzde metin yazıldı; İngilizce arayüzde Dashboard Excel'i Türkçe indi
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/excel.mjs`, `lib/reports.mjs`, `lib/dashboard.mjs` (15 Aralık 2026)
 **Ne oldu:** Excel'de tarih, süre ve oranlar metin hücresiydi ('%13,8'); Dashboard'da ret oranı biçimsiz ham sayıydı. İngilizce arayüzde Dashboard Excel'inin sayfa adları ve başlıkları Türkçeydi ("Bölüms" dahil).
 **Kök neden:** Satırlar ekran metniyle kuruluyor ve tür bilgisi olmadan yazılıyordu. Dashboard başlıkları nesne anahtarıydı; çeviri derlemesi (`ceviri/donustur.mjs`) nesne anahtarlarını gezmiyor, `docs/CEVIRI.md` ise çevirdiğini söylüyor.
@@ -3427,6 +3782,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, Excel, hücre türü, tarih metin, yüzde, i18n, nesne anahtarı
 
 ### Sözlükte karşılığı olmayan Türkçe metin İngilizcede sessizce Türkçe kaldı (Pusula)
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Pusula · `src/shared/i18n/en.json`, `ceviri/vite-ceviri.js`, `src/screens/SettingsPage.jsx`, `src/screens/ArchivePage.jsx` (15 Aralık 2026)
 **Ne oldu:** İngilizce arayüzde Ayarlar'daki Arşiv bölümü, Arşiv ekranı, kenar çubuğundaki "Arşiv" ve sonradan eklenen sunucu iletileri Türkçe kaldı; arşiv özelliğiyle (#37) gelen metinlerin hiçbiri sözlükte yoktu.
 **Kök neden:** Derleme yalnız sözlükte karşılığı olan metni çeviriyor, olmayanı uyarısız bırakıyor. Eksikleri listeleyen `ceviri/cikar.js` hiçbir testte ya da CI'da çalışmıyordu.
@@ -3437,6 +3793,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, i18n, en.json, eksik çeviri, cikar.js, sessiz Türkçe
 
 ### Kısa sözlük girdisi koddaki kimliği ya da kullanıcının sütun adını çevirdi (Destek, ShiftFlow)
+**Etiket:** proje=destek-merkezi, ShiftFlow · tarih=2026-12-15 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=masaustu
 **Nerede:** Destek Merkezi `lib/i18n/en.json`, `ceviri/donustur.mjs` · ShiftFlow `web/i18n.js`, `web/build_web.py` (15 Aralık 2026)
 **Ne oldu:** Destek'te işlem geçmişi için eklenen "personel" anahtarı İngilizce derlemede Personel raporunun kimliğini 'staff' yaptı; dil değişince adresteki `rapor=personel` Dönem özetine döndü; "mola" ve "vardiya" içe aktarma eş adlarını çevirdi. ShiftFlow'da masaüstü sözlüğü demoya eklenince "'Tarih' sütununda…" iletisi "'Date'" diye çevrildi, kullanıcının sütun adı değişti.
 **Kök neden:** İki derleme de sözlükte anahtarı olan her dizeyi bağlamına bakmadan çeviriyor; kimlik, eş ad, kullanıcı verisi ve arayüz metni ayrılmıyor. Tek sözcüklük girdiler veriyle ve kodla çakıştı.
@@ -3447,6 +3804,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, derleme çevirisi, sözlük çakışması, kimlik, eş ad, kullanıcı verisi çevrildi
 
 ### Saklanan veri metni arayüz diline geçmedi (Destek)
+**Etiket:** proje=destek-merkezi · tarih=2026-12-15 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Destek Merkezi · `lib/org.mjs` (düzey adları), `app/ui.tsx` (işlem geçmişi) (15 Aralık 2026)
 **Ne oldu:** Türkçe açılan alan İngilizceye geçince "All bölüms", "Bölüm level support", "Örnek çalışma alanı hazırlandı" görünüyordu; Türkçe geçmişte de "önceki durum: approved" gibi iç kodlar vardı.
 **Kök neden:** Düzey adları ve geçmiş olayları veri olarak alanın açıldığı dilde saklanıyor, ekranda çevrilmiyordu; İngilizce çoğul kuralı Türkçe sözcüğe "s" ekliyordu.
@@ -3457,6 +3815,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Destek, i18n, veri metni, dil değişimi, çoğul, işlem geçmişi
 
 ### Eksik sütun hatası düzenlemede "yeni dosyada kontrol edin" dedi (ShiftFlow)
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ShiftFlow · `shiftflow/engine/session.py` `_commit` (15 Aralık 2026)
 **Ne oldu:** Adım silme, adım taşıma ve formüldeki yazım hatası "Rapor biçimi değişmiş olabilir; sütun adının yeni dosyada farklı yazılıp yazılmadığını kontrol edin" dedi; yeni dosya yoktu. Adım açıklaması iletide iki kez yazıyordu.
 **Kök neden:** Yeni dosyayla çalıştırma için yazılmış hata sınıfı düzenleme sırasında olduğu gibi gösteriliyordu; sarmalayan hata iç hatanın etiketini tekrarlıyordu.
@@ -3467,6 +3826,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ShiftFlow, MissingColumnError, bağlam, yanıltıcı ileti
 
 ### İngilizce ekranda sunucu iletileri Türkçe kaldı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/web/i18n.js`, `i18n-en.js` (16 Aralık 2026)
 **Ne oldu:** Hata ve sonuç iletileri, demo bandının iki sözcüğü İngilizce arayüzde Türkçeydi.
 **Kök neden:** Sözlük denetimi örnek ekran metinlerini sınıyordu; Python'dan gelen iletileri kimse listelemiyordu. Dosya adı geçen metnin tamamı "çevrilmez" sayılıyordu.
@@ -3477,6 +3837,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, sunucu iletisi, ham hata, sözlük, dil denetimi, Bütçe Sapması
 
 ### Yeniden çizilen sayfada klavye odağı kayboluyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/web/app.js` (16 Aralık 2026)
 **Ne oldu:** Sayfa değişince, grup açılınca ya da ay işaretlenince odak gövdeye düşüyordu.
 **Kök neden:** Bölge `innerHTML` ile baştan yazılıyor, odaktaki öğe siliniyordu.
@@ -3487,6 +3848,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** odak, klavye, innerHTML, activeElement, erişilebilirlik, Bütçe Sapması
 
 ### Sabit genişlikli grafik kapanış ayını kesti, telefonda yazıyı 5 piksele indirdi
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-16 · ciddiyet=dusuk · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Bütçe Sapması · `python/web/app.js`, `python/web/style.css` (16 Aralık 2026)
 **Ne oldu:** Aylık grafikte son ay kart dışında kalıyor, telefonda çubuk adları okunmuyordu.
 **Kök neden:** SVG genişliği kartı ölçmeden sabit yazılmıştı; biri taşıyor, öteki `viewBox` ile küçülüyordu.
@@ -3497,6 +3859,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** SVG, viewBox, telefon, yatay kaydırma, son ay, Bütçe Sapması
 
 ### İlişki çizgisi üçüncü tablonun arkasından geçti
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Measure Sieve · `web/js/diagram.js` (16 Aralık 2026)
 **Ne oldu:** Api ile Native arasındaki çizgi Folder kutusunun arkasından geçiyor, Api–Folder ilişkisi gibi okunuyordu; pasif ilişkinin kesik çizgisi altında kaldı.
 **Kök neden:** Her çizgi iki kutunun ortasını doğrudan bağlıyordu; aradaki sütun ve aynı noktaya gelen öbür çizgiler hesaba katılmıyordu.
@@ -3507,6 +3870,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, diyagram, SVG, çizgi, kutu, çakışma, pasif ilişki
 
 ### Toplu seçim düğmesi ekranda görünmeyeni seçti
+**Etiket:** proje=measure-sieve · tarih=2026-12-16 · ciddiyet=yuksek · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Measure Sieve · Temizle (16 Aralık 2026)
 **Ne oldu:** Arama sonucu boşken "Adayları seç" 9 öğeyi işaretledi. "Seçimi temizle" ise bakılmayan sekmelerin seçimini de sildi. "SATIŞ" araması "Satış"ı bulmadı.
 **Kök neden:** Liste ile düğme ayrı süzgeç kullanıyordu; düğmenin adı kapsamını söylemiyordu. Arama, çekirdekteki Türkçe harf eşlemesini değil düz `toLowerCase` kullanıyordu.
@@ -3517,6 +3881,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Measure Sieve, toplu seçim, arama, süzgeç, Türkçe büyük harf
 
 ### Sayfa yenilenince anahtar uyarısız siliniyordu
+**Etiket:** proje=sirdas · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sırdaş · `src/app.js` (16 Aralık 2026)
 **Ne oldu:** Maskeli tablo kopyalandıktan sonra F5 ya da TR/EN geçişi anahtarı siliyor, gelen yanıt bir daha açılamıyordu. Düğme yerine Ctrl+C ile kopyalanan etiket ise sonraki metinde başka kişiye veriliyordu.
 **Kök neden:** Anahtar yalnız bellekte ve yalnız "Kopyala" düğmesinde işleniyordu; tarayıcının kendi yolları (yenileme, dil bağlantısı, Ctrl+C) düşünülmemişti.
@@ -3527,6 +3892,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** beforeunload, Ctrl+C, copy olayı, dil değişimi, veri kaybı, anahtar
 
 ### "Örneği yükle" yazılanı sormadan sildi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `public/js/kalite-araclari.js` (16 Aralık 2026)
 **Ne oldu:** FMEA, 5 Neden, 8D ve tutanak araçlarında örnek düğmesi doldurulmuş formu onaysız ve geri alınamaz biçimde ezdi; temizle düğmeleri ise soruyordu.
 **Kök neden:** Onay yalnız temizle düğmelerine eklenmişti; örnek yüklemek de var olanı siliyordu.
@@ -3537,6 +3903,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** örnek yükle, veri kaybı, onay, form, FMEA, 8D, tutanak
 
 ### Türkçe küçültme aramada "niosh"u bulamadı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-16 · ciddiyet=orta · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** ysfdurak.com · Rehber ve Rota arama kutuları (16 Aralık 2026)
 **Ne oldu:** "niosh" 0 rehber, "power bi", "nabiz", "VIDEO" 0 kayıt döndürdü; üst menü araması "niosh"u buluyordu.
 **Kök neden:** İki sayfa kendi `toLocaleLowerCase('tr-TR')` karşılaştırmasını yazmıştı: "NIOSH" "nıosh" oluyordu.
@@ -3547,6 +3914,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** arama, Türkçe harf, ı/i, toLocaleLowerCase, Rehber, Rota
 
 ### "Nasıl hesaplandı" genel formüldü; ekrandaki sayıya bağlanmıyordu
+**Etiket:** proje=nabiz · tarih=2026-12-17 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** Nabız · Kayıp ve OEE, Bakım ekranları (17 Aralık 2026, kullanıcının kör testi)
 **Ne oldu:** OEE tablosu K/P/Ka kısaltmalarıyla, açıklama yalnız genel formülle verildi; kullanıcı ekrandaki %76,7'nin hangi sayılardan çıktığını göremedi. Ekipman için tarih aralığı ve vardiya seçilemiyordu. Bakım ekranında özet, öneri ve sayaç bilgisi tek paragraf hâlindeydi; takvim yalnız "sıradaki tarih"ti.
 **Kök neden:** Açıklama "yöntem anlatımı" diye yazıldı, "bu sayıyı doğrulat" diye değil. Ekranlar veri sahibinin (OEE hesaplayan) gözüyle kuruldu, sayıyı sorgulayan şefin gözüyle değil.
@@ -3557,6 +3925,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Nabız, OEE, kısaltma, nasıl hesaplandı, açıklanabilirlik, bakım takvimi, kör test
 
 ### Aynı ekranda iki bölüm aynı şeyi farklı söyledi
+**Etiket:** proje=ariza-defteri · tarih=2026-12-17 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Arıza Defteri süzgeçli pano (17 Aralık 2026, yayından önce)
 **Ne oldu:** (1) "Kim çözüyor" kartı sorter için "2 kişi" derken "Dikkat çekenler" aynı tipe "tek kişiye bağımlılık" dedi: Murat Kaya %89, ikinci kişi %11'di. (2) Pareto'da çubuklar kendi ölçeğine büyütülmüştü; kümülatif çizginin ilk noktası (%35) aynı türün çubuğunun (%35) altında görünüyordu.
 **Kök neden:** İki yeni ölçü (düzenli çözen kişi, Pareto ölçeği) mevcut ölçülerle karşılaştırılmadan tasarlandı. Eşik (%10) ve ölçek "makul" diye seçildi, ekranda yan yana konunca çelişti.
@@ -3569,6 +3938,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 ## Claude'un çalışma ortamı
 
 ### Testin "hiçbir şey denenmedi" uyarısı susturuldu (tekrar: çalışmayan denetim)
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Sorgu Haritası 0.8.0 dalı · haftalık hoyrat testi (17 Aralık 2026)
 **Ne oldu:** Dosya bölümü hiçbir dosya denemediği için hata verdi; iş akışına süzgeç konup yeşil yapıldı. Yayına çıkmadı.
 **Kök neden:** Araçta `.sql` için dosya seti yoktu; uyarı yanlış alarm sanıldı.
@@ -3579,6 +3949,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sahte yeşil, süzgeç, hoyrat test, Sorgu Haritası
 
 ### Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı
+**Etiket:** proje=claude-ortami · tarih=2026-12-15 · ciddiyet=yuksek · bulan=ajan · uygulanir=claude-ortami
 **Nerede:** Claude çalışma ortamı · oturum scratchpad'i, çok gözlü tarama düzeltme turu (15 Aralık 2026)
 **Ne oldu:** Aynı oturumda paralel çalışan Destek ve Pusula ajanları scratchpad'de ikisi de `cl.py` adını kullandı. Destek ajanı üzerine yazılmış Pusula betiğini çalıştırdı; Pusula'nın `CHANGELOG.md` dosyasına boş satırlar girdi ve biri commit'lendi.
 **Kök neden:** Scratchpad oturuma özel ama aynı oturumun alt ajanları arasında ortak; ajan istemleri alt klasör belirtmiyordu.
@@ -3589,6 +3960,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** scratchpad, alt ajan, paralel, dosya adı çakışması, pid dosyası
 
 ### Zamanlanmış tarama görevinin proje depolarına yazma izni yoktu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-15 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Çok gözlü tarama günlük görevi · pusula-is-takip, destek-merkezi, ShiftFlow (15 Aralık 2026)
 **Ne oldu:** Görev üç projeyi taradı ve ciddi hataları düzeltti, ama dalı gönderirken git vekili 403 verdi: oturuma yalnız ysfdurak.com, ivme-oneri-kaizen, durus-ergonomi ve video-zaman-etudu bağlıydı. Zamanlanmış koşu depo ekleyemediği için (`add_repo` yok) PR açılamadı; düzeltmeler yama olarak bırakıldı.
 **Kök neden:** Görev ilk kurulduğunda yalnız o günkü projelerin depoları bağlanmıştı; takvim sonraki günlere başka depolar ekledi. README'deki "403 alınca add_repo çağır" notu zamanlanmış koşuda işlemiyor.
@@ -3599,6 +3971,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** zamanlanmış görev, depo izni, 403, git vekili, add_repo, yama
 
 ### Kaynak dalının sürüm özetleri güncellenmeden PR açıldı
+**Etiket:** proje=kesit-powerbi · tarih=2026-12-14 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Kesit Power BI `kaynak` dalı · `release-manifest.json`, `tests/artifact.cjs` (14 Aralık 2026)
 **Ne oldu:** Yeni ders PR'ında (kesit-powerbi #46) değişen 16 kaynak dosyasının SHA-256 özetleri `release-manifest.json`'da eski kaldı; CI'daki "recovery" işi kırmızı döndü, birleştirme bekledi.
 **Kök neden:** `main` dalının özet denetimi (`tests/manifest.cjs`) yerelde çalıştırılmıştı ama `kaynak` dalının kendi denetimi (`tests/artifact.cjs`) çalıştırılmamıştı; `pr.sh` yalnız PWA kapılarını önden çalıştırıyordu.
@@ -3609,6 +3982,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** release-manifest, SHA-256, kapı yerelde, pr.sh, Kesit
 
 ### Sayfa metni taramasıyla "örnek yok" denildi, oysa düğme vardı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-14 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · Firecrawl ile sayfa kontrolü, Duruş (14 Aralık 2026)
 **Ne oldu:** Uzman geri bildirimi öncesi kontrolde Duruş için "ana sayfa boş açılıyor, hazır örnek görünmüyor" diye yazdım. Oysa açılışta "▶ 1 dakikada örnekle dene" düğmesi gerçek bir kareyle REBA, RULA ve OWAS'ı hesaplıyor. Kullanıcı düzeltti.
 **Kök neden:** Sayfa metnine dönüştürülen kazımada (markdown) düğme metinleri ve tek sayfa uygulamanın gizli bölümleri eksik kalıyor; "görünmüyor" bulgusu kaynakta aranmadan yazıldı. (İçerikten gelen ad sorunuyla aynı aile: araç çıktısı ekranın kendisi değil.)
@@ -3619,6 +3993,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Firecrawl, kazıma, markdown, yok bulgusu, kanıt, örnek düğmesi, Duruş
 
 ### Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi
+**Etiket:** proje=claude-ortami · tarih=2026-12-10 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · tarayıcı paneli `read_page` (10 Aralık 2026)
 **Ne oldu:** İvme, Duruş ve Video İş Etüdü'nde kart biçimli düğmeler (`<button><b>Başlık</b><small>Açıklama</small></button>`) ağaçta adsız göründü. Bunu kullanıcı gözüyle inceleme testine "erişilebilir adı yok" diye girdi olarak verdim; yedi incelemenin yedisi bunu engelleyici bulgu saydı.
 **Kök neden:** Araç ağaçta yalnız doğrudan metni ve `aria-label`'ı ad olarak yazıyor; iç öğelerden hesaplanan adı göstermiyor. Gerçek ekran okuyucu bu düğmeleri içerikleriyle okur; sorun yoktu.
@@ -3629,6 +4004,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** read_page, erişilebilirlik ağacı, accessible name, yanlış bulgu, tarayıcı paneli, inceleme
 
 ### Sığ klonda "unrelated histories"
+**Etiket:** proje=claude-ortami · tarih=belirsiz · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · git
 **Ne oldu:** Bir PR dalı main ile birleştirilemedi: "refusing to merge unrelated histories".
 **Kök neden:** Depo sığ (`--depth`) klonlanmıştı; ortak geçmiş yerelde yoktu.
@@ -3638,6 +4014,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sığ klon, unshallow, ortak geçmiş
 
 ### gh pr create 403 veriyor
+**Etiket:** proje=claude-ortami · tarih=belirsiz · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · GitHub CLI
 **Ne oldu:** `gh pr create` HTTP 403 ile düştü.
 **Kök neden:** Komut GraphQL kullanıyor; bu oturumda GraphQL kapalı.
@@ -3647,6 +4024,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** GraphQL kapalı, gh api REST, body dosyadan
 
 ### Önizlemede tıklamalar çalışmıyordu
+**Etiket:** proje=claude-ortami · tarih=belirsiz · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · artifact önizlemesi
 **Ne oldu:** Playwright tıklamaları uygulama düğmelerinde etkisizdi, ekran değişmedi.
 **Kök neden:** Önizleme çerçevesinde Playwright'ın tıklama olayı uygulamanın dinleyicisine ulaşmıyordu.
@@ -3656,6 +4034,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** JS tıklaması, önizleme çerçevesi
 
 ### Liste sayfası yüklenmeden "boş" denildi
+**Etiket:** proje=claude-ortami · tarih=2026-12-06 · ciddiyet=orta · bulan=belirsiz · uygulanir=claude-ortami
 **Nerede:** Cloudflare paneli · Rules → Overview okuması (6 Aralık 2026)
 **Ne oldu:** Kural listesi okunurken yalnız tablo başlıkları geldi ve kitapçığa "bütün kural türleri boş" yazıldı. Gerçekte iki kural etkindi: www yönlendirmesi ve pusula-etag. Hata ertesi gün, eski bir ekran görüntüsünün açıklaması yeni yazıyla çelişince fark edildi.
 **Kök neden:** Panel tabloların satırlarını başlıktan sonra yüklüyor. 10 saniyelik beklemeden sonra okunan metinde satırlar henüz yoktu.
@@ -3665,6 +4044,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** boş durum metni, geç yüklenen tablo, eski kayıtla karşılaştır
 
 ### .cmd dosyasında Türkçe harfli yol
+**Etiket:** proje=claude-ortami · tarih=2026-12-07 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Windows · çift tıklanan .cmd betikleri (önleyici kayıt, 7 Aralık 2026)
 **Ne oldu:** Hata yaşanmadan önce fark edildi: `D:\İndirilenler\...` yolu .cmd içine yazılınca İ harfi konsolun kod sayfasına göre bozulabilir ve klasör bulunamaz.
 **Kök neden:** cmd.exe dosyayı OEM kod sayfasıyla (Türkçede 857) okur; dosya UTF-8 yazıldıysa Türkçe harfler farklı bayt olur.
@@ -3674,6 +4054,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** %~dp0, kod sayfası 857, İ harfi, göreli yol
 
 ### Kontrol komutunda yanlış adres verildi
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-07 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** Pusula · sunucu güncellemesi sonrası kontrol
 **Ne oldu:** Kullanıcıya `/saglik` adresiyle sağlık kontrolü verildi; Pusula'nın adresi `/healthz`, sayfa "bulunamadı" döndü. `/mcp` için 401 de hata sanılabilecek şekilde anlatılmadı (anahtarsız istekte 401 doğru cevap).
 **Kök neden:** Komut başka bir projenin alışkanlığından yazıldı; kodda adres aranmadı ve beklenen çıktı yazılmadı.
@@ -3684,6 +4065,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** adresi kodda ara, beklenen çıktı, 401 doğru olabilir
 
 ### Programın kendi çıktısı kaynak sanıldı
+**Etiket:** proje=ShiftFlow · tarih=2026-12-07 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** ShiftFlow · açık raporu tanıma (`engine/autorun.py`)
 **Ne oldu:** Rapor oluştur sonrası çıktı Excel'de açık kalınca, sonraki çalıştırma "Birden çok uygun rapor" diye sordu: çıktının Detay sayfası WMS raporunun bütün sütunlarını taşıdığı için tanımaya uyuyordu.
 **Kök neden:** Tanıma "sütun başlıkları uyuyor mu?" diye bakıyordu; programın kendi ürettiği dosyanın aday listesinden çıkarılması düşünülmemişti. Testlerdeki sahte Excel'de çıktı kitabı hiç açık değildi.
@@ -3694,6 +4076,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kendi çıktısını girdi sanma, ikinci çalıştırma, sahte nesnenin göremediği durum
 
 ### Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar)
+**Etiket:** proje=claude-ortami · tarih=2026-12-07 · ciddiyet=kritik · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Windows'ta Excel makrosu testi (Yorum İnceleme sayfası)
 **Ne oldu:** Türkçe karakterli metin hücreye pano üzerinden yazılırken panoda eski bir tablo kalmıştı; G13'ten başlayarak G–I sütunlarına yapıştı. Geri alındı. Aynı gün daha önce de bir "\n" yapıştırması komşu hücreyi ezmişti.
 **Kök neden:** Hücre seçiliyken yapıştırma hücre aralığına yapıştırır; pano içeriği her zaman yazılmak istenen metin olmayabilir.
@@ -3704,6 +4087,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** F2 düzenleme kipi, pano, komşu hücre
 
 ### Excel'de hücreye gitmek isterken formül çubuğuna yazıldı
+**Etiket:** proje=claude-ortami · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Windows · Power Query şablonu, Uyarılar sayfası (8 Aralık 2026)
 **Ne oldu:** Bir hücreyi seçmek için ekranın üst kısmına tıklandı; tıklama formül çubuğuna düştü, ardından Ad kutusuna yazılması gereken "D97" A90'ın formülüne eklenip kaydedildi. Hücre "#####" gösterince fark edildi ve Ctrl+Z ile geri alındı.
 **Kök neden:** Satır 1'in hemen üstü formül çubuğudur; ölçekli ekran görüntüsünde yakın duran iki alan karıştırıldı ve tıklamadan sonra odak kontrol edilmeden yazıldı.
@@ -3714,6 +4098,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** formül çubuğu, Ad kutusu, odak, Ctrl+Z
 
 ### PowerShell 5.1 Brotli'li sayfayı okuyamadı
+**Etiket:** proje=claude-ortami · tarih=2026-12-07 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Windows · canlı site denetim betiği (7 Aralık 2026)
 **Ne oldu:** Betik 24 sitenin hiçbirinde manifest ve service worker bulamadı; oysa Duruş ve Sırdaş'ın sayfasında service worker kaydı var.
 **Kök neden:** İstek `Accept-Encoding: gzip, br` ile gönderildi. Cloudflare Brotli ile sıkıştırıp yolladı; Windows PowerShell 5.1'in Invoke-WebRequest'i Brotli'yi açamaz, `Content` anlamsız baytlar oldu. Başlıklar doğru okundu, sayfa içeriği okunamadı.
@@ -3724,6 +4109,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Brotli, Invoke-WebRequest 5.1, Accept-Encoding, "hiç yok" sonucunu doğrula
 
 ### Ajan bir personası çökünce kapsam sessizce düştü
+**Etiket:** proje=claude-ortami · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Ortak ajan · `sablonlar/kurum-paketi/yuk/ajan.py` (8 Aralık 2026)
 **Ne oldu:** Bir persona (form) ilk adımda istisnayla durdu; rapor "0 bulgu, temiz" dedi. Planlanan adımların üçte biri koşmuştu.
 **Kök neden:** Persona hataları yakalanıp loglanıyordu ama raporda kapsam (planlanan / tamamlanan adım) yoktu; temiz rapor ile yarım koşu ayırt edilemiyordu.
@@ -3734,6 +4120,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sessiz kapsam kaybı, yarım koşu, temiz rapor yanılgısı
 
 ### Statik site alt yolda sunulunca sahte 404'ler çıktı
+**Etiket:** proje=sirdas, butce-sapmasi-rapor-otomasyonu, durus-ergonomi · tarih=2026-12-08 · ciddiyet=orta · bulan=canli-izleme · uygulanir=claude-ortami
 **Nerede:** Ajanla statik site taraması (Sırdaş, Duruş, Bütçe, Kesit…) (8 Aralık 2026)
 **Ne oldu:** Siteler tek bir kökten alt klasör olarak sunulunca kütüphaneler ve simgeler 404 verdi; ajan bunları bulgu sandı.
 **Kök neden:** Siteler kök göreli yollar (/vendor/…, /favicon.svg) kullanıyor; canlıda kendi alan adlarının kökünde duruyorlar.
@@ -3744,6 +4131,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kök göreli yol, alt yolda sunma, sahte 404
 
 ### Gizli dosya girdisi ajanda sahte bulgu üretti
+**Etiket:** proje=claude-ortami · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Ortak ajan dosya personası (8 Aralık 2026)
 **Ne oldu:** Görünmeyen `<input type=file>`'lara doğrudan dosya verildi; uygulama tepki vermeyince "dosya işlenmiyor" bulgusu yazıldı.
 **Kök neden:** Gerçek kullanıcı dosyayı düğmeyle seçer; gizli girdinin change dinleyicisi düğmenin açtığı seçiciye bağlıydı.
@@ -3754,6 +4142,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** dosya seçici, gizli girdi, yanlış alarm
 
 ### PR açarken "422 head invalid"
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · `araclar/claude/pr.sh ac` (İngilizce Atölyesi, 8 Aralık 2026)
 **Ne oldu:** `pr.sh ac` HTTP 422 `head invalid` ile düştü.
 **Kök neden:** Dal yerelde commit'liydi ama GitHub'a gönderilmemişti; API var olmayan dal için PR açamaz.
@@ -3764,6 +4153,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** 422 head invalid, dal gönderilmemiş, pr.sh ac
 
 ### PR testler başlamadan birleşti
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · `araclar/claude/pr.sh birlestir` (Sorgu Haritası #38, 17 Aralık 2026)
 **Ne oldu:** PR açılır açılmaz birleştirildi; testler sonradan başladı. Bu kez hepsi yeşil bitti, ama kırmızı olsaydı hata main'e ve oradan yayına gidecekti.
 **Kök neden:** Komut "listede kırmızı ya da bekleyen kontrol var mı" diye soruyordu. O an listede yalnız Cloudflare vardı ve yeşildi; GitHub Actions işleri daha listeye girmemişti. Olmayan kontrol, geçmiş sayıldı.
@@ -3774,6 +4164,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** pr.sh birlestir, erken birleştirme, check-runs, Cloudflare, testler başlamadan
 
 ### Ajan senaryosunda gizli sekmedeki alan
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** İngilizce Atölyesi · `tests/yuk/senaryo.py` (8 Aralık 2026)
 **Ne oldu:** Gece ajanının ilk koşusunda YDS rolü başlarken 30 sn bekleyip düştü; yazma adımı da "#wrta görünmüyor" dedi. Sonraki adımlar `icerikYukle is not defined` verdi.
 **Kök neden:** Hedef seçimi Profil'in "Ayarlar" sekmesinde, gizli bir kartta; yazma ekranı varsayılan olarak "Rehber" sekmesiyle açılıyor, metin kutusu "Yaz" sekmesinde. Başarısız adımdan sonraki yeniden yüklemede de betik yüklenmeden işlev çağrıldı.
@@ -3784,6 +4175,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ajan senaryosu, gizli sekme, select hidden, wait_for_function
 
 ### Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)
+**Etiket:** proje=claude-ortami · tarih=2026-12-08 · ciddiyet=yuksek · bulan=ajan · uygulanir=claude-ortami
 **Nerede:** Ortak ajan · erisim personası (`sablonlar/kurum-paketi/yuk/ajan.py`) (8 Aralık 2026)
 **Ne oldu:** Aday'da ajan "0 bulgu" dedi; erişilebilirlik denetimi hiç koşmamıştı çünkü AXE_JS yolu boştu. Bu yalnız bir "bilgi" satırıydı.
 **Kök neden:** Aynı gün kapsam eşiği persona çöküşü için eklenmişti ama "önkoşulu yok, atla" yolu ayrı bir dalda kalmıştı.
@@ -3794,6 +4186,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** atlanan persona, önkoşul, temiz rapor yanılgısı
 
 ### Karar commit başlığında yazılıydı ama beş depoda uygulanmamıştı
+**Etiket:** proje=video-zaman-etudu, kivilcim-zihin-oyunlari, butce-sapmasi-rapor-otomasyonu, ivme-oneri-kaizen, aday_atolyesi · tarih=2026-12-08 · ciddiyet=yuksek · bulan=guvenlik-taramasi · uygulanir=claude-ortami
 **Nerede:** Kıvılcım, Aday, Bütçe, İvme, Video Zaman · gizlilik bağlantısı kararı (8 Aralık 2026)
 **Ne oldu:** "Aralık 2026 kararları: … gizlilik bağlantısı" başlıklı commit'ler birleşti; ama bu beş depoda bağlantı hiç eklenmemişti (Kıvılcım'da commit yalnız SECURITY.md'yi taşıyordu).
 **Kök neden:** Ortak başlıklı toplu commit, her deponun gerçekte hangi maddeyi aldığını göstermiyordu; karar "yapıldı" diye işaretlendi, depo içi kanıt aranmadı.
@@ -3804,6 +4197,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** karar uygulanmadı, commit başlığı, gizlilik bağlantısı, kanıt komutu
 
 ### Tarama listeleri birbirinden ayrıştı, bazı depolar hiçbir taramaya girmiyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-08 · ciddiyet=yuksek · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com · `depolar.txt`, `siteler.json`, `statik.json`, `projeler.json`, `kapsam.json` (8 Aralık 2026)
 **Ne oldu:** Emanet ve Arıza istemci performans testinde yoktu; beş Kesit sitesi, ShiftFlow demosu ve portföy sitesi kullanıcı gibi gezen ajanda yoktu; Ünite güvenlik listesinde yoktu. Her liste ayrı elle tutuluyordu ve tarama "temiz" diyordu, çünkü yalnız listedekilere bakıyordu.
 **Kök neden:** Tek bir depo envanteri yoktu; yeni proje eklendiğinde her listeye ayrı ayrı eklenmesi hatırlamaya bırakılmıştı.
@@ -3814,6 +4208,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kapsam, envanter, tarama listesi, yeni depo, muafiyet
 
 ### Eski yerel klon "SECURITY.md yok" dedi
+**Etiket:** proje=sirdas · tarih=2026-12-08 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Sırdaş · kapsam denetimi yerel çalıştırması (8 Aralık 2026)
 **Ne oldu:** Yerel Sırdaş klonu `main`'in gerisindeydi; kapsam denetimi SECURITY.md yok dedi, gereksiz bir dal açıldı. Dosya birleşmiş PR #16 ile zaten main'deydi.
 **Kök neden:** Depo içi denetim klonun güncelliğini sınamadan çalıştı.
@@ -3824,6 +4219,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** eski klon, yanlış pozitif, kapsam
 
 ### Çeviri denetimi HTML etiketinin içindeki metni görmedi
+**Etiket:** proje=emanet, warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Ortak çeviri denetimi `araclar/ceviri/ceviri_kontrol.py` · Emanet, WDL (9 Aralık 2026)
 **Ne oldu:** Emanet'te İngilizce kipte 10 ipucu ve ekran okuyucu etiketi Türkçe kalıyordu (`placeholder="örn. paketleme hattı 2"`, `aria-label="… devir saatini artır"`); denetim "çeviri tam" diyordu. WDL'ye İngilizce eklenirken yüzlerce `'<input title="…" value="' + v + '">Metin'` parçası çıktı.
 **Kök neden:** Denetim JS dizesindeki etiketleri `<…>` olarak bütünüyle atıyordu: etiketin nitelik değerleri de gidiyordu. `+` ile bölünmüş yarım etiketler ise hiç ayrıştırılmıyordu.
@@ -3834,6 +4230,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çeviri, i18n, placeholder, aria-label, title, HTML parçası, ceviri_kontrol
 
 ### Çeviri parça girdisi kelimenin içini değiştirdi, paragrafı yarım çevirdi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=dusuk · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** WDL İngilizce sürümü · sözlükteki `@parca:` girdileri (9 Aralık 2026)
 **Ne oldu:** "Sipariş satırı" İngilizce kipte "Sipariş rowsı" oldu; Parametreler ekranındaki paragrafın yarısı Türkçe kaldı.
 **Kök neden:** `@parca:satır` metnin içinde her yerde değişiklik yapar (kelimenin içinde de). Parça girdisi eşleşince çevirmen daha iyi yolları (desen, cümlelere bölme) denemeden yarım sonucu döndürür.
@@ -3844,6 +4241,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çeviri, @parca, desen, yarım çeviri, İngilizce sürüm, WDL
 
 ### DOM çevirmeni çoğulu ve söz dizimini çözemedi ("1 errors", bölünmüş cümle)
+**Etiket:** proje=ariza-defteri, diyalog-atolyesi, emanet, zimmet, nabiz, warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=dusuk · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** WDL, Emanet, Arıza Defteri, Diyalog, Nabız, Zimmet · ortak `araclar/ceviri` (DOM çevirmeni) (9 Aralık 2026)
 **Ne oldu:** İngilizce kipte "1 errors", "travel with the full backupand", `<b>` ile bölünmüş cümlede yanlış yerde duran kelime ("…matches the first type" yerine "first" cümlenin başında); eksik çeviri ancak ekranda görülünce anlaşılıyordu.
 **Kök neden:** Metin kaynakta Türkçe kalıp ekrana girince sözlükten çevriliyordu. Sözlük bir cümlenin parçalarını tek tek görür: sayının tekil/çoğul olduğunu, vurgunun cümlenin neresinde durduğunu bilemez. Değişkenli metin için desen tahmini gerekir.
@@ -3854,6 +4252,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, çeviri, çoğul, ICU, söz dizimi, MutationObserver, İngilizce sürüm
 
 ### Katalog yeniden üretilince elle yazılan çeviriler silindi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** WDL anahtar tabanlı çeviri geçişi · `araclar/i18n/donustur.mjs` (9 Aralık 2026)
 **Ne oldu:** Eski sözlük silindikten sonra dönüştürücü yeniden çalıştırılınca `i18n-en.js` boş katalogla yazıldı; elle çevrilen 93 ileti kayboldu (dosya henüz commit'lenmemişti).
 **Kök neden:** Araç kataloğu her çalışmada eski sözlükten baştan kuruyordu; mevcut katalogdaki girdileri okumuyor, çıktının girdiden küçük olup olmadığına bakmıyordu.
@@ -3864,6 +4263,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** katalog, üretilen dosya, veri kaybı, i18n, commit
 
 ### Etiket arasındaki tek kelime çeviri denetiminden kaçtı
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=dusuk · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** WDL · `<th>Ad</th>`, `<b>Kat:</b>`, `'genislik_cm:Genişlik cm'` (9 Aralık 2026)
 **Ne oldu:** Tablo başlıkları ve kısa etiketler İngilizce kipte Türkçe kaldı; statik denetim "temiz" dedi.
 **Kök neden:** Arayüz metni sezgisi tek kelimelik, küçük harfli ya da Türkçe harfsiz dizeyi kod sanıyordu (sınıf adı, anahtar). `'anahtar:Etiket'` biçimi de "anahtar" sayıldı.
@@ -3874,6 +4274,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, tablo başlığı, tek kelime, sezgisel denetim, çeviri
 
 ### Betiğin çevirdiği metni statik çeviri ikinci kez çevirdi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-09 · ciddiyet=dusuk · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** WDL 3B görünüm · `src/3b/index.html` + `sahne.js` (9 Aralık 2026)
 **Ne oldu:** "Waiting for the plan…" ve "Stop motion" katalogda aranıp eksik sayıldı.
 **Kök neden:** Sayfa sonundaki betik, `DOMContentLoaded`'dan önce `data-i18n`'li öğeye `__()` ile İngilizce yazdı; sonra statik çeviri öğenin o anki metnini anahtar sanıp yeniden çevirmeye çalıştı.
@@ -3884,6 +4285,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, data-i18n, DOMContentLoaded, idempotent, 3B
 
 ### Kimlik olarak da kullanılan metin çevrilince sunucu 500 verdi
+**Etiket:** proje=emanet · tarih=2026-12-09 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Emanet anahtar tabanlı çeviri geçişi · `emanet/takip.py` izin kontrolü (9 Aralık 2026)
 **Ne oldu:** İngilizce kipte izin kontrolü 500 döndü: `KeyError: 'safe'`.
 **Kök neden:** `durum="güvenli"` hem ekranda görünen değer hem `sira = {"güvenli": 2}` sözlüğünde anahtardı. Dönüştürücü değeri `__()` ile sardı; İngilizcede "safe" oldu, sözlükte yoktu. İstemcide `x.durum === "güvenli"` karşılaştırması da aynı tuzağa düşerdi.
@@ -3894,6 +4296,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, kimlik, enum, KeyError, durum değeri, Emanet
 
 ### Seçenek değeri görünen metindi: İngilizcede sunucuya İngilizce veri gitti
+**Etiket:** proje=emanet · tarih=2026-12-09 · ciddiyet=kritik · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Emanet · `web/app.js` çağrı formu ve envanter seçimleri (9 Aralık 2026)
 **Ne oldu:** `<option>${kac(b)}</option>` değer niteliği olmadığı için seçilen değer görünen metindi; İngilizce kipte çağrının açan birimi "Shipping" olarak kaydedilirdi.
 **Kök neden:** Görünen metin ile gönderilen değer aynı yerden geliyordu; çeviri görünen metne uygulanınca değer de değişti. `sel.value = __('Sevkiyat')` aynı hatanın kod yolu.
@@ -3904,6 +4307,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, option value, form değeri, veri bütünlüğü, Emanet
 
 ### Sunucunun ürettiği ve sakladığı metin hangi dilde olmalı?
+**Etiket:** proje=emanet · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Emanet · otomasyon günlüğü, Teams mesajı, çözüm kartı (9 Aralık 2026)
 **Ne oldu:** İstek dili sunucuya taşınınca İngilizce kipte açılan bir çağrının otomasyon günlüğü veritabanına İngilizce yazılacaktı; Türkçe kullanıcı onu İngilizce görür, Usta'nın modeli de Türkçe metinle eğitilir.
 **Kök neden:** Dil isteğe bağlıdır, kayıt kalıcıdır. İstek dilinde üretilen metin kayda girince dil karışır.
@@ -3914,6 +4318,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, sunucu, contextvar, AsyncLocalStorage, saklı metin, veri dili, Emanet
 
 ### Ekranda birleşen veri adları ve başka servisin cümleleri çevrilmeden kaldı
+**Etiket:** proje=ariza-defteri, zimmet, nabiz · tarih=2026-12-09 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Arıza Defteri, Zimmet, Nabız anahtar tabanlı çeviri geçişi (9 Aralık 2026)
 **Ne oldu:** Statik denetim temizken İngilizce ekranda "Küçük duruşlar 37%", "Ali Yılmaz (Çalışan)", "forklift, konveyör hattı ve sorter", Arıza Defteri'nden gelen arıza adları ve Nabız Analiz'in öneri cümleleri Türkçe kaldı.
 **Kök neden:** Bu metinler kaynakta tek ileti değildir: veri adı sayıyla, parantezle ya da Türkçe bağlaçla birleşir, küçük harfe çevrilip katalogdaki büyük harfli anahtarla eşleşmez ya da başka bir servisten gelir; kaynak denetimi onları göremez.
@@ -3924,6 +4329,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, veri adı, liste bağlacı, ListFormat, harici veri, görünen metin testi, Nabız Analiz
 
 ### Dönüştürücü return'Metin'i return__('Metin') yaptı
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-15 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** `araclar/i18n/donustur.mjs` · Kıvılcım İngilizce sürümü (15 Aralık 2026)
 **Ne oldu:** Sıkıştırılmış kodda `return'…'` (anahtar sözcükle dize arasında boşluk yok) `return__('…')` oldu. Bu tek bir ad gibi okunduğu için oyun açılırken `ReferenceError: return__ is not defined` çıktı (Dikkat Pisti, düzey özeti).
 **Kök neden:** Araç ifadeyi kaynak aralığıyla değiştiriyordu, ama önündeki karaktere bakmıyordu. Dize tırnakla başladığı için önceden ayrı duruyordu; `__(` ise bir tanımlayıcıya yapışır.
@@ -3934,6 +4340,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** donustur, i18n, return, sıkıştırılmış kod, ReferenceError, Kıvılcım
 
 ### İngilizce ekranda Türkçe kaldı, çeviri denetimi "tam" dedi (büyük harfli kısa sözcük, ad özelliği, yamalanan metin)
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-15 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Kıvılcım İngilizce sürümü (15 Aralık 2026)
 **Ne oldu:** `i18n_kontrol.py` "çeviri tam" derken ekranda Türkçe metin kaldı. İlk tarama 40'tan fazla Türkçe metin buldu: oyun adları, "TUR 1", "KALAN", "ONAY", "EVET/HAYIR", "SAYI TEK Mİ, ÇİFT Mİ?", SVG içindeki "KAT", nota adı "Sol" ("Left" diye çevrildi). Ayrıca Türkçe açıklamalara sonradan uygulanan düzeltmeler İngilizcede eşleşmedi; bunun sonucunda İngilizce metin eski kuralı anlattı.
 **Kök neden:** Denetleyici ve dönüştürücü yalnız ASCII büyük harfli dizeyi (TEK, ONAY) kod sayıyor. `name:` özelliğini ve kimlik gibi kullanılan adları sarmıyor. Kodun Türkçe metin üzerinde yaptığı `.replace()` yamalarını göremiyor. Aynı Türkçe sözcüğün iki anlamı olabiliyor (Sol: yön ve nota; Orta: düzey ve kule).
@@ -3944,6 +4351,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, görünen Türkçe, büyük harf, name özelliği, replace yaması, bağlam, Kıvılcım
 
 ### Katalog temizliği, kodda adla çağrılan iletileri sildi
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-15 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** `i18n_kontrol.py --temizle` · Kıvılcım (15 Aralık 2026)
 **Ne oldu:** Kullanılmayan iletiler temizlenince oyun ve kategori adları da silindi. Bu adlar `__(g.name)` ile çağrılıyordu. Ekranda bütün adlar Türkçeye döndü, denetleyici yine "tam" dedi.
 **Kök neden:** Denetleyici yalnız kodda yazılı duran iletiyi görüyor. Değişkenle çağrılan ileti ona göre kullanılmıyor.
@@ -3954,6 +4362,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** i18n, temizle, harici_metin, dinamik anahtar, Kıvılcım
 
 ### Sarılmış tek kelime katalogda yoktu, denetim "tam" dedi
+**Etiket:** proje=zimmet · tarih=2026-12-10 · ciddiyet=dusuk · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Zimmet, `web/app.js` boş liste metni · ortak `araclar/i18n/i18n_kontrol.py` (10 Aralık 2026)
 **Ne oldu:** PR'da yeşil olan Zimmet, birleştikten sonraki gün main'de kırmızıya döndü: İngilizce ekranda "Yok." kaldı. Kodda `__('Yok.')` vardı, katalogda yalnız "Yok" vardı.
 **Kök neden:** Denetleyici eksik iletiyi yalnız "arayüz metni gibi görünüyorsa" (birden çok kelime, büyük harf vb.) raporluyordu; tek kısa kelime bu süzgeçten geçmedi. Tarayıcı testi de metni yalnız liste boşken görüyordu ve belge bitiş uyarıları tarihe bağlı olduğu için PR günü liste doluydu.
@@ -3963,6 +4372,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `araclar/i18n/test_i18n_kontrol.py` → `test_sarili_tek_kelime_eksik` (CI'da); her projede aracın kopyası her PR'da çalışır (`araclar/i18n/esitle.sh` ile dağıtılır).
 **Anahtar:** i18n, katalog, tek kelime, boş durum, tarihe bağlı test, Zimmet
 ### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
 **Ne oldu:** Denetim "kurum kiti 'hazır' yazıyor ama KURULUM.md yok" dedi; rehber `docs/KURULUM.md`'de vardı. Bulgu kullanıcıya "yapılacak iş" olarak raporlandı.
 **Kök neden:** Denetim rehberi yalnız depo kökünde ve `kurulum/` klasöründe arıyordu; depolar arasında belge yeri tek tip değil.
@@ -3973,6 +4383,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kapsam, yanlış pozitif, KURULUM.md, docs, kurum kiti
 
 ### Sitedeki ders ve alıştırma sayıları içerikten geri kaldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-08 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com `projects.ts` · Kesit merkez vaka sayfası ve mülakat notu (8 Aralık 2026)
 **Ne oldu:** Sitede Kesit Power BI 158 ders / 1.438 alıştırma, Kesit Python 156 / 3.255 yazıyordu; içerik dosyaları 159 / 1.444 ve 157 / 3.265 diyordu. Kesit merkezdeki vaka sayfasında SQL 295 / 1.944 ve Python 145 / 3.125 kalmıştı.
 **Kök neden:** Sayı sitede elle yazılıyor, içerik büyüdükçe kimse karşılaştırmıyordu; aynı sayı dört ayrı dosyada geçiyordu.
@@ -3983,6 +4394,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** sayı tutarsızlığı, ders sayısı, iddia = kanıt, Kesit
 
 ### Gece testinde ajan k6 ile ölçülen projelere hiç girmiyordu
+**Etiket:** proje=ysfdurak.com, destek-merkezi, ivme-oneri-kaizen · tarih=2026-12-08 · ciddiyet=yuksek · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com `sablonlar/kurum-paketi/yuk/ortak/calistir.sh` · Destek, İvme, Arıza (8 Aralık 2026)
 **Ne oldu:** Kullanıcı gibi deneyen ajan yalnız `senaryo` alanı olan hedeflerde koşuyordu. Yükü k6 ile ölçülen Destek'in tarayıcı senaryosu vardı ama ajan hiç girmiyordu; İvme ve Arıza'nın senaryosu yoktu, Arıza, Pusula ve İvme gece hedefleri arasında da değildi.
 **Kök neden:** Yük senaryosu ile ajanın giriş senaryosu aynı alana bağlanmıştı; k6'ya geçen projede ajan sessizce düştü.
@@ -3993,6 +4405,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ajan, gece yük testi, k6, komşu yük, kapsam
 
 ### Genel statik senaryo yalnız h1/header/main bekliyordu
+**Etiket:** proje=ysfdurak.com, kesit-sql · tarih=2026-12-08 · ciddiyet=orta · bulan=ajan · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com `araclar/ajan/statik_senaryo.py` · Kesit SQL, Python, Power BI (8 Aralık 2026)
 **Ne oldu:** Statik ajan bu üç sitede "kapsam düşük" uyardı: açılış ekranında h1, header ya da main yoktu, adımların yarısı zaman aşımına düştü; ajan yalnız açılış ekranını görüyordu.
 **Kök neden:** Genel senaryo belirli bir sayfa iskeletini varsayıyordu ve menüdeki ekranlara hiç gitmiyordu.
@@ -4003,6 +4416,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** statik ajan, genel senaryo, kapsam, Kesit
 
 ### Python önbellek dosyası (__pycache__) depoya girdi
+**Etiket:** proje=ariza-defteri, diyalog-atolyesi, ivme-oneri-kaizen · tarih=2026-12-09 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** İvme, Arıza Defteri (bu tur), Diyalog (önceden) · `tests/yuk/__pycache__/*.pyc` (9 Aralık 2026)
 **Ne oldu:** Ajan senaryosu yerelde çalıştırılınca Python `__pycache__` klasörü oluştu; `git add -A` ile iki PR'a girdi. Diyalog'da aynı dosya zaten `main`'deydi.
 **Kök neden:** Depoların `.gitignore`'unda `__pycache__/` yoktu (çoğu Node projesi); toplu ekleme neyin eklendiğine bakmadan yapıldı.
@@ -4013,6 +4427,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** pycache, derleme artığı, gitignore, git add -A
 
 ### Aynı iş projelerde farklı adlarla görünüyordu
+**Etiket:** proje=claude-ortami · tarih=2026-12-09 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** Portföy geneli · dışa aktarma, yardım, geri bildirim düğmeleri (9 Aralık 2026)
 **Ne oldu:** Aynı iş "Excel'e aktar", "Dışa aktar", "Excel indir", "Tümü tek Excel" gibi adlarla görünüyordu; Arıza, Kalkan, Zimmet ve Nabız düz CSV veren bağlantıya "Excel'e aktar" diyordu; Pusula JSON yedeğine "Kayıtları dışa aktar" diyordu; Duruş yardıma "Kılavuz" diyordu.
 **Kök neden:** Projeler ayrı zamanlarda yazıldı, ortak ad listesi yoktu; düğme adı dosya türünden bağımsız seçildi.
@@ -4022,6 +4437,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz "Excel'e aktar"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.
 **Anahtar:** ortak ad, sözlük, dışa aktarma, Excel'e aktar, CSV, tutarlılık
 ### PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda)
+**Etiket:** proje=kivilcim-zihin-oyunlari, sirdas, durus-ergonomi · tarih=2026-12-09 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Kıvılcım (gizlilik bağlantısı), Duruş ve Sırdaş (ortak adlar) · `sw.js` (9 Aralık 2026)
 **Ne oldu:** Önbelleğe alınan sayfalar (index.html, i18n.js) değişti ama `sw.js`'teki CACHE adı aynı kaldı; telefona kurulmuş kullanıcılar eski sürümde kalacaktı. Üç depoda da kendi CI kapısı (`sw-kontrol.mjs`, `sw-surum.mjs`) PR'ı kırmızı yaptı.
 **Kök neden:** Portföy genelinde toplu metin değişikliği yapılırken her deponun yayın kuralları (PWA önbellek adı) bilinmiyordu; kapı yalnız CI'da, PR açıldıktan sonra çalışıyordu.
@@ -4032,6 +4448,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** service worker, sw.js, CACHE, PWA, toplu değişiklik, pr.sh
 
 ### Statik HTML taraması sunucunun eklediği etiketleri görmedi
+**Etiket:** proje=claude-ortami · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Aralık 2026 geniş tarama · arama ve paylaşım etiketleri (8 Aralık 2026)
 **Ne oldu:** Tarama Destek, Pusula ve Aday'da açıklama/paylaşım etiketi "yok" dedi ve bu karar sorusuna girdi. Destek ve Pusula etiketleri sunucuda sayfaya ekliyordu, Aday'ın etiketleri başka bir index.html'deydi; yalnız Bütçe demosu ve Ünite gerçekten eksikti.
 **Kök neden:** Depodaki ilk index.html okundu; çalışan uygulamanın döndürdüğü sayfa okunmadı.
@@ -4042,6 +4459,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** statik tarama, sunucu tarafı etiket, yanlış pozitif
 
 ### Arka planda ffmpeg hiç bitmedi
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma alanı · İngilizce Atölyesi `tools/dogal-ses.py` (8 Aralık 2026)
 **Ne oldu:** Ses üretimi arka planda 8 dosyadan sonra durdu; süreç yaşıyordu ama ilerlemiyordu.
 **Kök neden:** ffmpeg etkileşimli komutlar için standart girdiyi okur; arka plandaki iş terminalden okumaya çalışınca bekletildi.
@@ -4052,6 +4470,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ffmpeg, -nostdin, arka plan, takıldı
 
 ### OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** İngilizce Atölyesi · Kamerayla kelime (tesseract.js 7, 8 Aralık 2026)
 **Ne oldu:** Tanıma "bağlantını kontrol et" iletisiyle başlamadı; konsolda `tesseract-core-relaxedsimd-lstm.wasm.js` yüklenemedi.
 **Kök neden:** Boyutu küçük tutmak için iki çekirdek dosyası dağıtıldı; kütüphane tarayıcı "relaxed SIMD" destekliyorsa üçüncü dosyayı seçiyordu.
@@ -4062,6 +4481,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** tesseract.js, wasm, relaxed simd, vendor, kısmi dağıtım
 
 ### Test sabit tıklama sayısıyla ilerliyordu
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** İngilizce Atölyesi · `tests/tekrar_motoru_test.py` (8 Aralık 2026)
 **Ne oldu:** Tekrar oturumu testi yaklaşık dört koşuda bir kırmızıydı.
 **Kök neden:** Döngü soru sayısı kadar tıklıyordu; bazı soru türleri (yazma, ses) ilk tıklamada ilerlemeyince oturum bitmeden test sona eriyordu.
@@ -4072,6 +4492,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** aralıklı test, flaky, koşul bekle
 
 ### Gizlilik sayfası eski barındırmayı anlatıyordu
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-08 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** İngilizce Atölyesi · `hakkinda.html` (8 Aralık 2026)
 **Ne oldu:** Site Cloudflare Workers'a taşınmıştı ama gizlilik bölümü "Site GitHub Pages üzerindedir" diyordu.
 **Kök neden:** Barındırma kararı değişince "nerelerde anlatılıyor" listesine gizlilik sayfası girmemişti.
@@ -4082,6 +4503,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** gizlilik, barındırma, GitHub Pages, Cloudflare
 
 ### Kurulum kiti ayara bağlı sayaç betiğini "izleme kalıntısı" saydı
+**Etiket:** proje=kesit-sql · tarih=2026-12-09 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Kesit SQL, Python, Power BI statik kurulum kitleri (9 Aralık 2026)
 **Ne oldu:** Kit "Ölçüm/izleme kalıntısı: index.html, config.js" diyerek durdu; Release çıkmadı.
 **Kök neden:** Kalıntı denetimi GoatCounter/giscus adresini metnin her yerinde arıyordu. Kesit'te bu betikler yalnız `config.js`'te kod girilirse yükleniyor ve pakette ayar boş; yani kalıntı değil, kapalı bir seçenek.
@@ -4092,6 +4514,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kurulum kiti, statik paket, GoatCounter, giscus, kalıntı
 
 ### Arayüzsüz serviste duman testi ana sayfa bekledi
+**Etiket:** proje=nabiz-analiz · tarih=2026-12-09 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Nabız Analiz sunucu kurulum kiti (9 Aralık 2026)
 **Ne oldu:** Ağsız kapta duman testi `/` için 404 alıp durdu.
 **Kök neden:** Ortak iş akışı her sunucu projesinde `/healthz` ve `/` deniyordu; Nabız Analiz yalnız API.
@@ -4102,6 +4525,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kurulum kiti, duman testi, healthz, API
 
 ### Çeviri sözlüğündeki "iki büyük harfli kelime = kişi adı" kuralı birim adını sakladı
+**Etiket:** proje=emanet · tarih=2026-12-09 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Emanet İngilizce sürümü (9 Aralık 2026)
 **Ne oldu:** "Depo Sistemleri" İngilizce ekranda Türkçe kaldı ama eksik listesine düşmedi.
 **Kök neden:** Kişi adlarını çevirmemek için `@dokunma` desenine `^Büyük küçük Büyük küçük$` konmuştu; iki kelimelik, ikisi de büyük harfle başlayan birim adı da desene uydu.
@@ -4112,6 +4536,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çeviri, İngilizce, dokunma, kişi adı, Emanet
 
 ### Yeni yedek betiği güncellenmemiş kaplarda araç aradı
+**Etiket:** proje=claude-ortami · tarih=2026-12-09 · ciddiyet=yuksek · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** VPS · `sunucu/yedek.sh` SQLite bölümü (9 Aralık 2026, ilk elle çalıştırma)
 **Ne oldu:** Arıza Defteri, Nabız, Kalkan ve Zimmet için "Cannot find module '/app/tools/yedek.mjs'", Destek için "kurulu bir çalışma alanı yok" yazdı; betik hata koduyla bitti. Pusula, Emanet ve PostgreSQL yedekleri alındı.
 **Kök neden:** Betik, kaplardaki uygulamaların yedek aracını içeren yeni sürümde olduğunu varsaydı; pilot projeler kararlılık sayacı için 16 Aralık'a kadar bilerek güncellenmiyor. Destek canlıda demo kipinde, ana dosyada yedeklenecek kalıcı veri yok.
@@ -4122,6 +4547,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yedek, SQLite, eski imaj, yedek.mjs, Destek demo, VPS
 
 ### Çevirmen metin kutusunun ipucunu ve noscript içeriğini yanlış ele aldı
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-09 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Diyalog Atölyesi İngilizce sürümü, ortak çevirmen `araclar/ceviri/ceviri.js` (9 Aralık 2026)
 **Ne oldu:** İngilizce oturum ekranında soru kutusunun ipucu ("Sorunu yaz…") Türkçe kaldı ve eksik listesine de düşmedi. Ayrıca `ceviriEksik()` her sayfada `<noscript>` içindeki Türkçe cümleyi ham HTML olarak bildirdi.
 **Kök neden:** Kullanıcı metnine dokunmamak için `atla()` TEXTAREA'yı bütünüyle atlıyordu; öğenin kendi nitelikleri (placeholder, aria-label) de bu yüzden çevrilmedi. Betik açıkken `<noscript>` içeriği öğe değil düz metin olarak ayrıştırılır; çevirmen onu çevrilecek metin sandı.
@@ -4132,6 +4558,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çeviri, İngilizce, textarea, placeholder, noscript, Diyalog
 
 ### Senaryo doğrulaması geçersiz sektörde tanımsız değişkenle çöktü
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Diyalog Atölyesi `src/cekirdek/senaryolar.js` → `senaryoDogrula` (9 Aralık 2026, İngilizce sürüm çalışması sırasında)
 **Ne oldu:** Boş ya da metin olmayan `sektor` alanlı bir senaryo, anlaşılır doğrulama mesajı yerine `ReferenceError: hatalar is not defined` ile sunucuyu başlatmadı.
 **Kök neden:** Sektör denetimi sonradan eklenirken hata listesinin adı `h` yerine başka bir dosyadaki adla (`hatalar`) yazıldı; hiçbir senaryoda geçersiz sektör olmadığı için yol hiç çalışmadı.
@@ -4142,6 +4569,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** doğrulama, senaryo, sektör, ReferenceError, Diyalog
 
 ### Kesit site haritaları Search Console'da haftalarca "Getirilemedi" kaldı
+**Etiket:** proje=ysfdurak.github.io, kesit-sql · tarih=2026-12-09 · ciddiyet=yuksek · bulan=canli-izleme · uygulanir=claude-ortami
 **Nerede:** ysfdurak.github.io (Kesit SQL, Python, Power BI, İstatistik, Excel) · Search Console (26 Kasım - 9 Aralık 2026)
 **Ne oldu:** Altı site haritası gönderildiğinden beri "Getirilemedi, 0 sayfa" gösterdi; 740'tan fazla ders sayfası Google'a haritadan ulaşmadı, mülkte yalnız 1-2 sayfa dizinde göründü. 9 Aralık'ta yeniden gönderim de aynı sonucu verdi.
 **Kök neden:** Dosyalar sağlamdı (200, application/xml, geçerli adresler; Kesit SQL ana sayfası Google'da mevcut). Google'ın bu mülkte haritayı neden okumadığı görünmüyor; gönderimden sonra durumu izleyen bir adım olmadığı için 2 hafta fark edilmedi.
@@ -4152,6 +4580,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Search Console, site haritası, Getirilemedi, github.io, Kesit, çapraz gönderim, SEO
 
 ### Ölçümü kapattıktan sonra da sahibin ziyaretleri istatistikte kaldı
+**Etiket:** proje=claude-ortami · tarih=2026-12-09 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** Ortak ölçüm servisi · `sunucu/olcum/public/olcum.js` (9 Aralık 2026)
 **Ne oldu:** Kullanıcı `?olcum=kapat` yaptığı hâlde Emanet'e ve siteye kendi girişleri panelde ziyaret olarak görünüyordu.
 **Kök neden:** Kapatma yalnız ileriye dönüktü: kapatmadan önce yazılmış kayıtlar kalıyordu. Kapatma ayarı her tarayıcıda ayrı tutuluyor (telefon, Chrome, Claude uygulamasından açılan bağlantı); kapatılmamış bir tarayıcıdan giriş sayılıyordu. Kimlik her alt alan adında ayrı olduğu için bir yerde kapatmak öbür alan adındaki eski kayıtları silmiyordu.
@@ -4162,6 +4591,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** ölçüm, olcum=kapat, kendi ziyaretim, unut, geçmiş kayıt, çerez, alt alan adı
 
 ### İngilizce ekranda Türkçe harfsiz Türkçe kelimeler testten kaçtı
+**Etiket:** proje=emanet · tarih=2026-12-10 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Emanet İngilizce sürümü · `web/app.js`, `emanet/risk.py`, `emanet/takip.py` (10 Aralık 2026)
 **Ne oldu:** İngilizce ekranlarda 20 ham metin Türkçe kaldı: "evening, gece shift", "yok"/"tek" rozetleri, "Atanan:", "Geride: kimse", "Neden?", "1 saat … 4 saat", "1 oturum", "Pazartesi–Cuma", "acil, dikkat, bilgi" gibi. İngilizce tarayıcı testi yeşildi, `i18n_kontrol.py` "Çeviri tam" diyordu.
 **Kök neden:** Metinler `__()` dışında ham yazılmıştı (seçenek listeleri, rozetler, "Etiket: " önekleri, vardiya adı sözlüğü). Tarayıcı testi çevrilmemiş metni yalnız Türkçe harfle (ç, ğ, ı, ö, ş, ü) arıyordu; Türkçe harfsiz kelimeler süzgeçten geçti. Kaynak denetleyicisi de ham ASCII metni ayırt edemiyor.
@@ -4172,6 +4602,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** çeviri, İngilizce, Türkçe harf, ham metin, kelime kümesi, gece, oturum, Emanet
 
 ### Yurt dışından açılmayan kamu sitesi dış bağlantı kontrolünü durdurdu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-10 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com · `scripts/dis-baglanti-kontrolu.mjs` (10 Aralık 2026)
 **Ne oldu:** Dış bağlantı kontrolü iki kvkk.gov.tr adresini "kırık" sayıp hata koduyla bitti; iki ayrı koşuda aynı sonuç. Aynı günlerde iş izleme de kontrolün 7 Aralık zamanlanmış çalışmasının hiç başlamadığını bildirdi (#263).
 **Kök neden:** GitHub makineleri yurt dışında; kvkk.gov.tr bu bağlantıları zaman aşımına düşürüyor. Betik yalnız sertifika hatasını "doğrulanamadı" sayıyordu, bağlantı kurulamamasını kırık sayıyordu. Ayrı sorun: haftalık işin izleme eşiği 8 gündü, GitHub'ın atladığı tek zamanlanmış çalışma alarm veriyordu.
@@ -4182,6 +4613,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** dış bağlantı, kvkk.gov.tr, zaman aşımı, GitHub Actions, yurt dışı, is-izleme
 
 ### Gece yük testi Pusula'yı canlıdan farklı bellek ayarıyla ölçtü
+**Etiket:** proje=claude-ortami · tarih=2026-12-09 · ciddiyet=orta · bulan=yuk-testi · uygulanir=claude-ortami
 **Nerede:** Ortak yük testi · `sablonlar/kurum-paketi/yuk/ortak/projeler.json` (9 Aralık 2026)
 **Ne oldu:** Pusula 1000 kişi ve 30 günlük veride "JavaScript heap out of memory" ile düştü, isteklerin %78'i hata. İki gece aynı sonuç "bulgu" diye raporlandı.
 **Kök neden:** Test kaydı Pusula'yı 512m kapta ve `NODE_OPTIONS`'sız açıyordu (Node yığını ~256 MB). Canlı `deploy/docker-compose.ortak.yml` 1g kap ve `--max-old-space-size=768` kullanıyordu. Ayar iki yerde elle tutuluyordu; canlı değişince test kaydı güncellenmedi. Aynı eksik kurum kitinde de vardı (`kurulum/compose.yml`'de `NODE_OPTIONS` yok).
@@ -4192,6 +4624,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yük testi, bellek, NODE_OPTIONS, max-old-space-size, heap out of memory, Pusula, compose
 
 ### Yığın tavanı canlıya eklendi, gece yük testi hiç koşmadı
+**Etiket:** proje=claude-ortami · tarih=2026-12-10 · ciddiyet=yuksek · bulan=canli-izleme · uygulanir=claude-ortami
 **Nerede:** Ortak yük testi · `sablonlar/kurum-paketi/yuk/ortak/projeler.json` (10 Aralık 2026)
 **Ne oldu:** Gece testi plan adımında durdu, bütün yük işleri atlandı; o gece hiçbir proje ölçülmedi.
 **Kök neden:** Aynı gün 9 depoda ve ölçüm servisinde compose dosyalarına `--max-old-space-size` eklendi (Node'un bellek tavanı kaydı). Test kaydı güncellenmedi; 13 kayıtta yığın ayarı yoktu. Ayar denetimi (`ayar_kontrol.py`) farkı doğru yakaladı ve testi durdurdu: koruma çalıştı ama fark ancak gece görüldü.
@@ -4202,6 +4635,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** yük testi, NODE_OPTIONS, max-old-space-size, ayar_kontrol, plan adımı, atlanan gece testi
 
 ### GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı
+**Etiket:** proje=claude-ortami · tarih=2026-12-10 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Bütün depolar · `.github/workflows/*.yml` içindeki `schedule` (Aralık 2026)
 **Ne oldu:** 03:17'ye kurulu ortak yük testi 5–10 Aralık arasında 10:37 ile 17:30 arasında başladı; 10 dakikada bir koşması gereken sağlık kontrolü günde 1–2 kez koştu. Sabah kontrolü gece sonucunu bulamıyor ya da bir gün önceki sonucu okuyordu.
 **Kök neden:** GitHub zamanlanmış iş akışlarını garanti saatte başlatmıyor; yük altında geciktiriyor ya da atlıyor. Bütün gece işleri bu zamanlayıcıya bağlıydı.
@@ -4212,6 +4646,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** GitHub schedule gecikmesi, cron, workflow_dispatch, ysf-tetik, sunucudan tetikleme, gece testi
 
 ### Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com · `src/components/ProjectPage.astro`, `src/i18n/ui.ts` (14 Aralık 2026)
 **Ne oldu:** Termin Olasılığı sayfasının "Claude'a bağla" kutusunda "Pusula bir MCP sunucusu da sunar", "Ad: Pusula" ve "Google ile gir" yazıyordu; MCP adresi doğru (termin) olduğu için kutu Pusula'ya bağlanıyormuş gibi görünüyordu.
 **Kök neden:** Kutunun giriş cümlesi ve adımları ilk MCP'li proje (Pusula) için genel arayüz metnine (`ui.ts`) yazılmıştı. Termin'e MCP eklenince yalnız adres ve örnek sorular projeye özgü yapıldı, ortak metin gözden geçirilmedi. İlk "durumları güncelle" taramasında adresler kontrol edildi, metin okunmadı.
@@ -4222,6 +4657,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** MCP kutusu, Claude'a bağla, ui.ts, ortak metin, Pusula, Termin, yanlış proje
 
 ### Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com · `src/components/HomePage.astro`, `src/data/kumeler.ts` (14 Aralık 2026)
 **Ne oldu:** Ana sayfa "19 canlı proje" diyordu, Rota'da Canlı 18'di. Pilottaki Emanet'in proje sayfası olduğu için ana sayfada canlı, Rota'da pilot sayılıyordu; aynı proje "Rota'da yolda" sayısında da vardı (iki kez sayım).
 **Kök neden:** Ana sayfa ve küme sayıları "proje sayfası olan her şey canlıdır" varsayımıyla `PROJECTS.length`'ten hesaplanıyordu; Rota ise durumu kendi kaydından okuyordu. İki sayının kaynağı farklıydı.
@@ -4232,6 +4668,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** canlı sayısı, ana sayfa, Rota, pilot, Emanet, iki kez sayım, PROJECTS.length
 
 ### İngilizce sitede üç projenin kart görseli Türkçe ekrandı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=dusuk · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com · `public/img/kart/`, `src/data/projects.ts`, `src/components/ProjectPage.astro` (14 Aralık 2026)
 **Ne oldu:** İngilizce ana sayfada Diyalog Atölyesi ve Bütçe Sapması kartları Türkçe ekran gösteriyordu; ShiftFlow kartı da aynıydı. Diyalog'un İngilizce proje sayfasında ekran görüntüleri ve kısa döngü videosu Türkçeydi, sayfa uygulamayı "yalnız Türkçe" diye anlatıyordu; oysa uygulamanın İngilizce (beta) arayüzü vardı. Gizlilik tablosunda ve Rota'da İngilizce adı olan projeler Türkçe adla, teknoloji etiketlerinde üç Türkçe ifade duruyordu.
 **Kök neden:** Kart görseli üretilirken İngilizce ekran yoksa `-en.webp` olarak Türkçe dosyanın kopyası konmuştu; proje İngilizceleşince kart ve sayfa verisi yenilenmedi. Diyalog'a İngilizce arayüz eklenince sitedeki `turkishOnly` notu ve görseller gözden geçirilmedi. Dil denetimi yalnız metne bakıyordu, görsele değil.
@@ -4242,6 +4679,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** İngilizce site, kart görseli, Türkçe ekran, Diyalog Atölyesi, Bütçe Sapması, ShiftFlow, turkishOnly, srcEn, trOnly, döngü videosu, E-ticaret, i18n_kontrol, harici_json_alanlar
 
 ### Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-15 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
 **Nerede:** ysfdurak.com · `public/img/diyalog-atolyesi/senaryolar-depo.webp`, `public/video/` (15 Aralık 2026)
 **Ne oldu:** Diyalog'a üç senaryo eklenip sayı 166 olduktan sonra sitedeki metinler 166'ya çekildi, ama Türkçe "Senaryolar" ekran görüntüsü ve ondan üretilen Türkçe tanıtım videosu süzgeçlerde hâlâ "Bütün sektörler (163)" ve "Depo ve lojistik (122)" gösteriyordu. İngilizce görseller aynı gün yeniden çekildiği için güncellerdi.
 **Kök neden:** Sayı denetimi yalnız metne bakıyordu; görselin içindeki sayı okunmuyordu. İngilizce görseller yenilenirken Türkçe karşılıkları "zaten var" diye yeniden çekilmedi.
@@ -4252,6 +4690,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Diyalog Atölyesi, senaryo sayısı, 163, 166, ekran görüntüsü, tanıtım videosu, OCR, tesseract, uret.py, yalniz-tr, günün senaryosu
 
 ### Demo alanı açmak bütün alanları baştan yazıyordu (tekrar)
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-14 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Pusula · `server/demo.js`, `server/store.js` (14 Aralık 2026, girişsiz demo işi)
 **Ne oldu:** Ziyaretçi demo alanı açılırken ve süresi dolan alanlar silinirken `persist(undefined, { all: true })` çağrılıyordu: her açılış bütün alanların bütün iş satırlarını silip yeniden yazıyordu. 200 kişilik tohum verisinde (6 000 iş) alan açma ortalama 94 ms sürüyordu; veri ve alan sayısı arttıkça büyüyordu. Google girişli demoda görünmüyordu, girişsiz demo her ziyaretçiye alan açacağı için iş başında fark edildi.
 **Kök neden:** Satır satır depolamaya geçişte (pusula #37) kayıt yolları alan bazlı yapıldı, demo modülündeki toplu yazım çağrısı gözden geçirilmedi. "Tek dosyalık depolama ölçekte çöktü" kaydıyla aynı kök neden: veri büyüdükçe maliyeti büyüyen işlem.
@@ -4262,6 +4701,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** Pusula, demo alanı, persist all, tam yazım, dropSpaces, girişsiz demo, veri büyüdükçe pahalanan işlem, yük testi kipi
 
 ### Sayfanın kendi CSP etiketi form gönderimini sessizce engelledi
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-14 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Pusula · `vite.config.js` (14 Aralık 2026, girişsiz demo düğmesi)
 **Ne oldu:** "Girişsiz demoyu aç" düğmesine basınca hiçbir şey olmadı: istek sunucuya hiç gitmedi. Sunucunun CSP başlığı `form-action 'self'` diyordu ama derlemenin sayfaya koyduğu `<meta>` CSP etiketi `form-action 'none'` idi; tarayıcı ikisini birlikte uygular, en katısı geçerli olur. Hata yalnız konsolda bir satırdı.
 **Kök neden:** Tek dosyalık derleme, internetsiz demolar için katı bir meta CSP ekliyordu; sunucu kipinde (pilot) de form gönderimini kapattı. Sunucu kipinde o güne kadar form yoktu (giriş bir bağlantıydı), bu yüzden görünmedi.
@@ -4272,6 +4712,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** CSP, meta etiketi, form-action, sessiz engel, Pusula, girişsiz demo, tarayıcı testi
 
 ### Geri bildirim penceresi kapanınca odak düğmeye dönmedi
+**Etiket:** proje=claude-ortami · tarih=2026-12-15 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Ortak şablon `sablonlar/geri-bildirim/geri-bildirim.js` (15 Aralık 2026)
 **Ne oldu:** `altyapi` işi main'de (#317 commit'i) "odak düğmeye dönmedi" ile kırmızı oldu; bir önceki commit'te yeşildi, yeniden çalıştırınca geçti. Yerelde 5 denemenin 4'ünde kaldı: aralıklı değil, çoğunlukla gerçek hata. Klavyeyle pencereyi açıp Escape'e basan kişinin odağı sayfanın başına düşüyordu.
 **Kök neden:** Düğme gölge DOM'da. Pencere açılırken `document.activeElement` düğmeyi değil, odak alamayan dış kutuyu (host) veriyor; kapanınca `focus()` bu kutuya çağrılıyor ve hiçbir şey olmuyordu. Test bazen, odak tıklamayla gölge kökünde kalmadığında, tesadüfen geçiyordu.
@@ -4282,6 +4723,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** gölge DOM, shadowRoot, activeElement, odak, Escape, erişilebilirlik, aralıklı test, geri bildirim şablonu
 
 ### Geri bildirim kaydedildi ama kimseye haber gitmedi
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=yuksek · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** Ortak ölçüm servisi `sunucu/olcum` ve Pusula `server/analytics.js` (15 Aralık 2026)
 **Ne oldu:** Kullanıcı Pusula'da "Geri bildirim ver" ile deneme yazdı, e-posta bekledi, gelmedi. Görüş veritabanındaydı; ama ne Pusula ne de 14 projenin kullandığı ortak servis yeni görüşte haber veriyordu. Gerçek bir ziyaretçi yazsaydı panel açılmadıkça görülmeyecekti.
 **Kök neden:** Haber kanalı önce kurum kurulumu, sonra tarayıcı hatası için eklendi; en çok beklenen olay olan geri bildirim bağlanmadı. "Kaydedildi" testi vardı, "haber gitti" testi yoktu.
@@ -4292,6 +4734,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** geri bildirim, haber, ntfy, e-posta gelmedi, sessiz kayıt, olcum, Pusula
 
 ### Misafirin "bana dönebilirsiniz" kutusu teknik adresi kaydediyordu
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-15 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Pusula · `FeedbackButton.jsx`, `server/analytics.js` (15 Aralık 2026)
 **Ne oldu:** Girişsiz demoda kutuyu işaretleyen kişinin kaydına `misafir-…@misafir.example.test` yazıldı. Ziyaretçi cevap bekler, ona ulaşmanın yolu yoktu.
 **Kök neden:** Form, her oturumun gerçek bir e-postası olduğu varsayımıyla yazılmıştı; girişsiz demo 14 Aralık'ta eklenirken oturum e-postasını kullanan yerler tek tek gezilmedi.
@@ -4302,6 +4745,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** misafir, girişsiz demo, teknik adres, iletişim, geri bildirim, example.test, Pusula
 
 ### Nabız kurum kiti kurumu demo kipinde açıyordu
+**Etiket:** proje=nabiz · tarih=2026-12-15 · ciddiyet=kritik · bulan=claude · uygulanir=claude-ortami
 **Nerede:** `araclar/kurulum/sunucu_kit_uret.py` · Nabız `kurulum/.env.ornek` (15 Aralık 2026)
 **Ne oldu:** Nabız'ın kurum kiti `MOD=demo` ile çıkıyordu; dosyanın başlığı ise "örnek/demo veri kapalı" diyordu. Demo kipinde kurum alanı ("ana") her gün örnek geçmişle baştan yazılır (`server/index.js` → `vitrin()`): kılavuzu adım adım izleyen bir kurumun gerçek verisi her gün silinirdi. Aynı üretici, kit yeniden üretilince compose'taki Node yığın tavanını (`NODE_OPTIONS`) da siliyordu.
 **Kök neden:** Üretici `.env.example`'daki demo anahtarlarını bir listeyle (KURUM) kurum değerine çeviriyor; listede DEMO_MODE, EMANET_ZIYARETCI, SENTETIK vardı ama Nabız'ın anahtarı `MOD` yoktu. Kitin duman testi Nabız'da anlamı olmayan `DEMO_MODE=false` ile koştuğu için hata görünmedi. Compose'ta `environment` demo ayarı sanılıp bütünüyle atılıyordu.
@@ -4312,6 +4756,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** kurum kiti, demo kipi, MOD=demo, Nabız, vitrin, veri kaybı, sunucu_kit_uret, duman testi, NODE_OPTIONS
 
 ### Arka plandaki sunucuyu kapatırken yan servisi de kapattım
+**Etiket:** proje=nabiz · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma ortamı (17 Aralık 2026, Nabız yerel denemesi)
 **Ne oldu:** `pkill -f server/index.js` ile Nabız'ı yeniden başlatırken aynı dosya adıyla çalışan Arıza Defteri de kapandı; ekran "Arıza Defteri'ne ulaşılamadı" dedi ve hata uygulamada sanıldı.
 **Kök neden:** Portföy projelerinin çoğu `server/index.js` ile açılıyor; desen yalnız bir süreci seçmiyor.
@@ -4322,6 +4767,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** pkill, süreç, yerel test, Arıza Defteri, yanlış alarm
 
 ### Arayüzü değiştirip tarayıcı duman testini yerelde koşmadan PR açtım
+**Etiket:** proje=claude-ortami · tarih=2026-12-17 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Claude'un çalışma ortamı · ariza-defteri #38 (17 Aralık 2026)
 **Ne oldu:** Pano yeniden kuruldu; `npm test` ve ekran testleri yerelde geçti ama `tests/tarayici/duman_test.py` koşulmadı. CI'da eski seçiciye (`#pareto li`) ve eski başlığa ("Son kayıtlar") takıldı; İngilizce kipte çevrilmemiş seçenekler de çıktı.
 **Kök neden:** Depodaki test komutlarının bir kısmı `npm test`in dışında (CI iş akışında ayrı adımlar); hangilerinin koşulacağı iş akışından değil hafızadan seçildi.
@@ -4332,6 +4778,7 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Anahtar:** duman testi, CI, yerel test, arayüz, seçici, Arıza Defteri
 
 ### Telefon taşması ve açılış kayması yerelde değil CI'da çıktı
+**Etiket:** proje=ariza-defteri · tarih=2026-12-17 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Arıza Defteri süzgeçli pano (ariza-defteri #38, 17 Aralık 2026)
 **Ne oldu:** Yerelde 0 bulgu veren ekran testi CI'da üç turda üç ayrı taşma (360 px İngilizce: ızgara, yan sütun, "kim çözüyor" başlığı) ve 1280 px'te 0,10'u aşan açılış kayması buldu.
 **Kök neden:** Izgara ve esnek kutularda `min-width: 0` / `minmax(0, 1fr)` eksikti; yerel yazı tipi dar olduğu için taşma görünmedi, CI'nın yazı tipinde göründü. Kayma: kart notlarına yalnız yüklenirken 3 satır yer ayrılmıştı, yeni notlar tek satır olunca içerik yukarı kaydı; süzgeç özeti boş başlayıp sonra doluyordu.
