@@ -216,6 +216,7 @@ E = [
     ("ST-02", "strec", "Streç makinesi 2", "GBZ", "Sevkiyat", "2024-01-15"),
     ("TP-01", "transpalet", "Akülü transpalet 1", "GBZ", "Toplama", "2021-05-01"),
     ("TP-02", "transpalet", "Akülü transpalet 2", "GBZ", "Toplama", "2023-03-01"),
+    ("TP-03", "transpalet", "Akülü transpalet 3", "GBZ", "Sevkiyat", "2024-09-01"),
     ("KP-01", "kompresor", "Kompresör", "GBZ", "Bakım atölyesi", "2015-06-01"),
     ("FL-21", "forklift", "Forklift 21", "TZL", "Aktarma alanı", "2020-04-01"),
     ("FL-22", "forklift", "Forklift 22", "TZL", "Aktarma alanı", "2023-08-01"),
