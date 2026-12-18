@@ -1,5 +1,5 @@
 // Rehberlerdeki hesaplayıcılar (TR/EN): REBA, NIOSH, Fine-Kinney, WBGT, takt, standart süre, hat dengeleme.
-// İşaretleme: <div class="ka" data-hesap="reba|niosh|fk|wbgt|takt|sure|hat"></div>; dil <html lang>'den okunur.
+// İşaretleme: <div class="ka" data-hesap="reba|niosh|fk|wbgt|isik|takt|sure|hat"></div>; dil <html lang>'den okunur.
 // Hesap çekirdeği (YsfHesap) arayüzden ayrıdır ve scripts/hesaplayicilar.test.mjs ile denetlenir. Veri saklanmaz, gönderilmez.
 (function (kok) {
   'use strict';
@@ -98,11 +98,20 @@
     var normal = ort * g.tempo / 100;
     return { n: n, ort: ort, s: s, t: tDeger(g.guven, n - 1), hata: hata(n), gerek: gerek, yeter: hata(n) <= g.hedef, normal: normal, standart: normal / (1 - g.tolerans / 100) };
   }
+  // Aydınlatma: EN 12464-1 bakım aydınlık düzeyi Ēm (lx) ve düzgünlük U₀ (en düşük ÷ ortalama). Sıra arayüzdeki seçeneklerle aynı.
+  // Düzey eşikleri Duruş'un aydınlatma formuyla aynı: referansın %100, %80, %50'si; düzgünlük düşükse en az "biraz yetersiz".
+  var ISIK = [[100, 0.4], [100, 0.4], [300, 0.6], [200, 0.6], [300, 0.6], [500, 0.6], [750, 0.7], [1000, 0.7]];
+  function isik(g) {
+    var r = ISIK[g.alan] || ISIK[0], oran = esitle(g.ort / r[0], 1), u = g.enaz > 0 ? esitle(g.enaz / g.ort, r[1]) : null;
+    var duzey = oran >= 1 ? 1 : oran >= 0.8 ? 2 : oran >= 0.5 ? 3 : 4, uDusuk = u != null && u < r[1];
+    if (uDusuk) duzey = Math.max(duzey, 2);
+    return { ref: r[0], uRef: r[1], oran: oran, u: u, uDusuk: uDusuk, duzey: duzey, supheli: g.enaz > g.ort };
+  }
   function hat(g) {
     var top = g.yuk.reduce(function (a, b) { return a + b; }, 0), enb = Math.max.apply(null, g.yuk);
     return { toplam: top, darbogaz: enb, sira: g.yuk.indexOf(enb) + 1, verim: top / (g.yuk.length * enb), enAz: Math.ceil(top / g.takt - 1e-9), saatlik: 3600 / enb, taktUstu: g.yuk.filter(function (y) { return y > g.takt + 1e-9; }).length };
   }
-  var H = { REBA_A: REBA_A, REBA_B: REBA_B, REBA_C: REBA_C, NIOSH_FM: NIOSH_FM, reba: reba, niosh: niosh, fk: fk, wbgt: wbgt, takt: takt, sure: sure, hat: hat, tDeger: tDeger, sayiOku: sayiOku, binlikMi: binlikMi, liste: liste, basamak: basamak };
+  var H = { REBA_A: REBA_A, REBA_B: REBA_B, REBA_C: REBA_C, NIOSH_FM: NIOSH_FM, reba: reba, niosh: niosh, fk: fk, wbgt: wbgt, ISIK: ISIK, isik: isik, takt: takt, sure: sure, hat: hat, tDeger: tDeger, sayiOku: sayiOku, binlikMi: binlikMi, liste: liste, basamak: basamak };
   kok.YsfHesap = H;
   if (typeof document === 'undefined') return;
 
@@ -200,6 +209,25 @@
       ],
       ornek: { gunes: 0, tnw: 26, tg: 38, ta: 33, M: 415, alisik: 1 },
       hesap: function (g) { var r = wbgt(g), h = basamak(r.fark, [0, -2, 2], 1); return { uyari: r.supheli ? D('Yaş termometre glob ya da kuru değerden yüksek: değerler karışmış olabilir, ölçümü kontrol et.', 'The wet-bulb reading is above the globe or dry-bulb reading: the values may be swapped, check the measurement.') : '', ana: 'WBGT = ' + s(r.wbgt, h) + ' °C', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey], rozet: ['', D('Referans değerin altında', 'Below the reference value'), D('Referans değere yakın: su, gölge, izleme', 'Close to the reference value: water, shade, monitoring'), D('Referans aşıldı: önlem gerekli', 'Reference exceeded: controls needed'), D('Referans belirgin aşıldı: işi hafiflet, ayrıntılı değerlendir', 'Clearly exceeded: reduce the work, assess in detail')][r.duzey], satir: [[D('Referans değer', 'Reference value'), s(r.ref, h) + ' °C'], [D('Fark', 'Difference'), (r.fark > 0 ? '+' : '') + s(r.fark, h) + ' °C']] }; }
+    },
+    isik: {
+      ad: D('Aydınlatma hesaplayıcı', 'Lighting calculator'), alt: D('Alanı seç, ölçtüğün ortalama ve en düşük lüksü gir; referansla karşılaştır.', 'Pick the area, enter your average and lowest lux readings and compare them with the reference.'),
+      alan: [
+        sec('alan', D('Alan / iş', 'Area / task'), [
+          [0, D('Koridor, geçiş alanı · 100 lx', 'Corridor, circulation area · 100 lx')], [1, D('Depo, stok alanı · 100 lx', 'Store, stockroom · 100 lx')],
+          [2, D('Paketleme, sevkiyat, elleçleme · 300 lx', 'Packing, dispatch, handling · 300 lx')], [3, D('Kaba montaj · 200 lx', 'Rough assembly · 200 lx')],
+          [4, D('Orta hassasiyetli montaj, makine başı · 300 lx', 'Medium assembly, machine work · 300 lx')], [5, D('Ofis: yazma, okuma, bilgisayar · 500 lx', 'Office: writing, reading, computer · 500 lx')],
+          [6, D('İnce iş: hassas montaj, dikiş · 750 lx', 'Fine work: precision assembly, sewing · 750 lx')], [7, D('Renk ve kalite kontrol · 1000 lx', 'Colour and quality inspection · 1000 lx')]], 6),
+        say('ort', D('Ortalama aydınlık düzeyi (lx)', 'Average illuminance (lx)'), 600, 1, 100000, D('Çalışma düzlemindeki ölçüm noktalarının ortalaması', 'Mean of the readings on the working plane')),
+        say('enaz', D('En düşük ölçüm (lx)', 'Lowest reading (lx)'), 0, 0, 100000, D('Düzgünlük için; bilmiyorsan 0 bırak', 'For uniformity; leave 0 if unknown'))
+      ],
+      ornek: { alan: 6, ort: 660, enaz: 480 },
+      hesap: function (g) {
+        var r = isik(g), x = [[D('Referans (EN 12464-1)', 'Reference (EN 12464-1)'), s(r.ref, 0) + ' lx'], [D('Ortalama / referans', 'Average / reference'), D('%' + s(r.oran * 100, 0), s(r.oran * 100, 0) + '%')]];
+        if (r.u != null) x.push([D('Düzgünlük U₀', 'Uniformity U₀'), s(r.u, 2) + (r.uDusuk ? ' < ' : ' ≥ ') + s(r.uRef, 2)]);
+        return { uyari: r.supheli ? D('En düşük ölçüm ortalamadan büyük olamaz: değerleri kontrol et.', 'The lowest reading cannot be above the average: check the values.') : '', ana: D('Ortalama = ', 'Average = ') + s(g.ort, 0) + ' lx', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey],
+          rozet: ['', D('Yeterli', 'Adequate'), r.oran >= 1 ? D('Düzeyi yeterli ama düzgünlük düşük: dağılımı düzelt', 'Level adequate but uniformity low: even out the lighting') : D('Biraz yetersiz: armatür temizliği ve arızalı lambalar', 'Slightly low: clean luminaires, replace failed lamps'), D('Yetersiz: armatür ekle ya da lokal aydınlatma koy', 'Low: add luminaires or task lighting'), D('Çok yetersiz: aydınlatma yeniden tasarlanmalı', 'Very low: the lighting needs redesigning')][r.duzey], satir: x };
+      }
     },
     takt: {
       ad: D('Takt zamanı hesaplayıcı', 'Takt time calculator'), alt: D('Vardiya ve talebi gir; takt ve gereken kişi sayısı çıksın.', 'Enter the shift and the demand to get takt time and the number of people.'),
