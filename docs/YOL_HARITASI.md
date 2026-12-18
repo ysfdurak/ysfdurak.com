@@ -92,7 +92,7 @@ Acil açık bulunmadı.
 
 | Proje | Ön kontrol (kural / bu projede vardı) | Kör test | Bulgu (K/Y/O/D) | Sınıf | Risk türü | PR |
 |---|---|---|---|---|---|---|
-| İvme | 306 kural süzüldü; kritik ve yüksek 188'inden İvme'nin yapısına uyan 45'i kodda arandı, 10'u İvme'de vardı (2 K, 5 Y, 2 O, 1 D). 9'u ivme #79'da düzeltildi, ekran testi ayrı PR'da. Orta/düşük 118 kural sırada | Sürüyor (18 Aralık 2026) | | | | ivme-oneri-kaizen #79 |
+| İvme | 306 kural süzüldü; kritik ve yüksek 188'inden İvme'nin yapısına uyan 45'i kodda arandı, 10'u İvme'de vardı (2 K, 5 Y, 2 O, 1 D). 9'u ivme #79'da düzeltildi, ekran testi ayrı PR'da. Orta/düşük 118 kuraldan 3'ü vardı, düzeltildi. Yeni kullanıcı turu: 6 bulgu (2 Y, 2 O, 2 D) | Ön kontrol ve yeni kullanıcı turu bitti; saha turu sırada (18 Aralık 2026) | | | | ivme-oneri-kaizen #79, #80, #81 |
 | (Yusuf'un sırasıyla doldurulur) | | | | | | |
 
 ## Kurum kiti standardı (kör testle paralel)
