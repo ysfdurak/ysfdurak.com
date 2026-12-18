@@ -2812,6 +2812,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** otomatik değil: ekran testi kurulunca kendisi koruma olur; ön test listesi bunu soruyor.
 **Anahtar:** ekran testi, ekran.json, hoyrat, kurulmamış denetim
 
+### Aynı kişi bir projede şef, öbüründe amir; aynı kod iki ayrı kişi
+**Etiket:** proje=ortak · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** Evrene bağlı 15 projenin demo verisi (İvme, Arıza Defteri, Nabız, Kalkan, Zimmet, Emanet, Pusula, Destek Merkezi, Termin; 18 Aralık 2026)
+**Ne oldu:** Hepsi "Yıldız Ev & Yaşam" diyordu ama her proje kendi kişilerini uyduruyordu. Burak Şahin Emanet'te BT uzmanı, Arıza'da bakım teknisyeniydi. Sorter uzmanı iki projede iki ayrı kişiydi. K-O05 kodu iki projede iki ayrı operatörü gösteriyordu. Nabız'da vardiya amirine "şef" deniyordu, Arıza'da "vardiya amiri". İvme'de Ahmet Doğan Teknik İşler destek, Murat Kaya tedarikçi geliştirme olarak görünüyordu; evrende ikisi de başka işlerde. Nabız'ın ana verisi Arıza'nın eski sürümündendi.
+**Kök neden:** Ortak evren yalnız bir şirket adıydı; kişi, rol, ekipman ve depo için tek kaynak yoktu. Her proje demo verisini kendi üreticisinde yazdı.
+**Nasıl yakalandı:** İvme kör testinde demo verisi tutarlılığı sorulunca bütün projeler tarandı; `araclar/demo-verisi/denetle.py` ilk koşuda 15 projede kopya eksikliği, İvme'de 66, Emanet'te 13 evren dışı kişi buldu.
+**Düzeltme:** `sablonlar/evren/` tek kaynak oldu: kişiler (kod, ad, İngilizce ad, unvan, birim, depo, vardiya, yönetici, ortak rol etiketi), depolar, İnegöl fabrikası (1.1.0), mağazalar, ekipman, olaylar, aylık satış. Projeler `esitle.sh` ile kopyalar, kendi kişilerini evrenden alır. İvme'de üretici adları sonradan değiştirir, `rnd()` sırası ve öneri verisi korunur.
+**Kural:** Demo verisindeki kişi, ekipman, depo ve mağaza evrenden gelir; proje yalnız kendi kayıtlarını üretir. Evrende olmayan bir role kişi gerekiyorsa evrene eklenir (kod kalıcı, silinmez), projede uydurulmaz. Ortak rol etiketi (vardiya_amiri, takim_lideri...) projelerdeki rol adını belirler.
+**Koruma:** `araclar/demo-verisi/denetle.py` (evren kopyası, evren dışı kişi ve ekipman; envanterde `"evren": true`), haftalık taramada `kopya-sapma` (kopya kaynağından ayrılırsa), her projede evren testi (İvme `tests/evren.test.ts`, Destek `tests/evren.test.mjs`, Termin `tests/evren.test.ts`, Pusula `tests/unit/evren.test.js` ...).
+**Anahtar:** demo verisi, evren, Yıldız Ev & Yaşam, tutarlılık, kişi, rol, şef, vardiya amiri, ekipman kodu, ortak kaynak
+
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
@@ -5142,6 +5153,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Kullanıcının yazdığı metin görünen her yerde boşluksuz uzun sözcükle denenir.
 **Koruma:** tests/test_ekran_yarisi.py › test_bosluksuz_uzun_cagri_metni_ekrani_tasirmaz, her PR'da (Chromium)
 **Anahtar:** hoyrat, taşma, uzun metin, telefon
+
+### Kişi adları koddan veri dosyasına taşınınca İngilizce ekran testi adları çeviri eksiği saydı
+**Etiket:** proje=ortak · tarih=2026-12-18 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
+**Nerede:** Arıza Defteri, Zimmet, Nabız `tests/tarayici/duman_test.py`; Emanet `tests/test_ingilizce.py` (evren geçişi PR'ları)
+**Ne oldu:** Evren geçişinden sonra dört projede İngilizce ekran testi kırmızı oldu. "Ayşe Karaca · Day" ve "Murat Kaya 89%" çevrilmemiş metin sayıldı. Depo adlarının İngilizcesi de projeden projeye farklıydı: "Tuzla Transfer Warehouse" ve "Tuzla Cross-dock".
+**Kök neden:** Testlerin izin listesi kişi adlarını kaynak koddaki `'Ad Soyad'` dizelerinden regex'le topluyordu. Adlar `evren.json`'a taşınınca liste boşaldı. Geçişten önce yalnız birim testleri yerelde koşuldu; tarayıcı testleri koşulmadı.
+**Nasıl yakalandı:** CI tarayıcı testleri.
+**Düzeltme:** İzin listesi evren kişilerinin adlarını ve ad parçalarını da okuyor. Depo adlarının İngilizcesi evrendeki `ad_en` ile aynı yapıldı.
+**Kural:** Veri, koddan bir veri dosyasına taşınınca o veriyi koddan okuyan testler de aranır (`grep -rn "re.findall\|katalog.js" tests`). Tarayıcı ve İngilizce testleri PR'dan önce yerelde koşulur. Evrende İngilizce karşılığı olan her ad (depo, unvan) projede elle çevrilmez; evrendeki `ad_en` kullanılır.
+**Koruma:** Dört projenin İngilizce testi evren adlarını okuyor. Destek ve Termin evren testleri depo adının TR/EN karşılığını evrenle karşılaştırıyor.
+**Anahtar:** i18n, İngilizce test, izin listesi, kişi adı, evren, ad_en, duman testi
 
 ## Claude'un çalışma ortamı
 
