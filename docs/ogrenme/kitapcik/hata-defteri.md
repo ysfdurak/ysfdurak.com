@@ -3043,6 +3043,28 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** tests/test_ekran_yarisi.py › test_giris_ekraninda_kurulum_kiti_baglantisi, her PR'da (Chromium)
 **Anahtar:** demo, kurum kiti, dönüşüm
 
+### Zimmet: sağlık raporu geçiş süresi parametrik (SAGLIK_GECIS_GUN)
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=vps
+**Nerede:** `src/cekirdek/kurallar.js` › `teslimKapilari` (gecis), `gecisDurumu`, `gecisUyarisi`; `server/servis.js` (başlangıç `meta.saglik_gecis_baslangic`, `vardiya`, `belgeler`, `teslimAl`, `teslimKontrolu`); `server/config.js`; `server/mcp.js`; `web/app.js` (Belgeler, Vardiya)
+**Ne oldu:** PR #39 ile sağlık raporu zorunlu oldu; kurum güncellediği gün raporları girilmemiş bütün operatörlere forklift ve reach truck verilmeyecekti (depo durur).
+**Kök neden:** Yeni zorunlu belge, kurumda geçmişe dönük veri girişi gerektiriyordu; geçiş için ayar yoktu.
+**Nasıl yakalandı:** Kullanıcıya soruldu ("geçiş süresi olsun mu?"), cevap: parametrik.
+**Düzeltme:** `SAGLIK_GECIS_GUN` (kurumda varsayılan 30, 0-365, 0 = hemen zorunlu; demoda 0). Başlangıç kuralın veritabanında ilk devreye girdiği an, bir kez yazılır. Geçişte eksik/dolmuş rapor teslimi durdurmaz: teslim sonucunda uyarı, denetimde `gecis_teslim`, amirin Vardiya ekranında "Sağlık raporu eksik (geçiş: X gün kaldı)", Belgeler'de rozet ve kalan gün notu, MCP'de `saglikRaporuGecis`/`gecisKalanGun`/`uyari`. Süre bitince 2. kapı yeniden durdurur. Öteki belgeler değişmedi. PR #41 (https://github.com/ysfdurak/zimmet/pull/41).
+**Kural:** Yeni zorunlu kural kurumu bir günde durduruyorsa ayarlanabilir geçiş süresiyle gelir; başlangıç günü veride tutulur, uyarı işlem anında ve amir listesinde görünür.
+**Koruma:** `tests/saglik-gecis.test.js` (5 test; eski kodda 4 kırmızı), her PR'da `npm test`.
+**Anahtar:** sağlık raporu, geçiş süresi, SAGLIK_GECIS_GUN, yükseltme, Zimmet
+
+### Zimmet: yönetici Belgeler ekranında çıplak "null"
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `web/app.js` › `SAYFALAR.belgeler` (sayfa başı)
+**Ne oldu:** Yönetici Belgeler ekranında başlığın altında "null" yazıyordu (amirde kapsam notu dolu olduğu için görünmüyordu).
+**Kök neden:** `main.append(...)` yerel DOM işlevi; `kapsamNotu` yönetici için `null` döner ve DOM onu "null" metni olarak ekler (`el()` null'ı atlar, `append` atlamaz).
+**Nasıl yakalandı:** Geçiş notu eklenince ekran testinin düzen denetimi amir Belgeler'de "null" buldu; eski kodda yönetici Belgeler için de aynısı doğrulandı (eklenen denetimle eski kodda bulgu).
+**Düzeltme:** Sayfa başındaki öğeler `.filter(Boolean)` ile süzülüyor. Ekran testine yönetici `#/belgeler` ve `#/vardiya` düzen denetimi eklendi. PR #41.
+**Kural:** Yerel `append/replaceChildren`'a koşullu (null dönebilen) öğe verilmez; ekran testi her rolün her ekranını kapsar.
+**Koruma:** `tests/ekran/ekran.json` › duzen "yonetici #/belgeler", "yonetici #/vardiya" (CI ekran testleri adımı), her PR'da.
+**Anahtar:** null, append, ekran artığı, Belgeler, Zimmet
+
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
@@ -4031,6 +4053,39 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Çeviride `undefined`, `null`, `NaN` sözcükleri kullanılmaz (ekran testi bunları hata sayar).
 **Koruma:** tests/ekran/ekran-uzman.json › duzen "#kartlar" (tests/test_ekran.py), her PR'da (Chromium)
 **Anahtar:** çeviri, ekran testi, artık
+
+### Emanet: bölüm şefinin kendi talebini ve şefi olmayan bölümün talebini sistem yöneticisi onaylar
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=mcp
+**Nerede:** `emanet/yetki.py` (`onay_durumu`, `_onay_denetle`, `onay_notu`, `onay_bekleyenler`), `emanet/otomasyon.py` (`_onay_iste`, `cevapla`), `emanet/api.py` (`/api/onaylarim`, `/api/mesaj/{id}/cevap`), `emanet/mcp_sunucu.py` (`otomasyon_durumu`, `mesaja_cevap_ver`), `web/app.js` (`mesajKart`, kuyruk ekranı)
+**Ne oldu:** PR #56'dan sonra şefin kendi açtığı yazılım/yetki talebini ve bölümünde şef hesabı olmayan talebi kimse onaylayamıyordu: talep süresiz bekliyordu (iş yapılamıyor).
+**Kök neden:** "Onayı yalnız çağrıyı açanın bölüm şefi verir" kuralında bu iki durumun sahibi yoktu.
+**Nasıl yakalandı:** Kullanıcı kararı (18 Aralık): bu iki durumda onayı sistem yöneticisi verir.
+**Düzeltme:** Onay durumu her istekte hesaplanır (`sef` / `sef_kendi` / `sef_yok`). Yalnız `sef_kendi` ve `sef_yok`'ta yönetici onaylar; öteki durumlarda yönetici, her durumda BT lideri 403; kimse kendi talebini onaylayamaz. Onay/ret geçmişe (`cagri_olay` tür `onay`), onay kartına (`mesaj.cevap_notu`) ve otomasyon günlüğüne "Yönetici onayladı: bölüm şefinin kendi talebi" / "Yönetici onayladı: bölümde şef hesabı yok" diye yazılır. Yöneticiye ayrı liste: web (kuyruk ekranında "Yönetici onayı bekleyen talepler") ve MCP (`otomasyon_durumu` → `yonetici_onayi_bekleyen`). Şef hesabı açılınca bekleyen onay şefe düşer. TR/EN, KURULUM, README, PROJE, DURUM güncel. PR ysfdurak/emanet#58 (birleştirilmedi).
+**Kural:** Bir onay akışında her durumun bir onaylayanı olur; istisna onaylayan, neden onayladığını kayda yazar ve durum kayıtlı değil, her istekte hesaplanır.
+**Koruma:** tests/test_sef_onayi.py › 5 test (sefsiz bölüm, şefin kendi talebi, normal durumda yönetici 403, şef hesabı sonradan açılınca, MCP), her PR'da; eski kodda 5/5 kırmızı, yenide yeşil
+**Anahtar:** onay, bölüm şefi, sistem yöneticisi, kendi talebi, 403, MCP
+
+### Kalkan: dört göz kuralı kullanıcı kararıyla geri alındı
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=vps
+**Nerede:** server/servis.js › dofDurum (doğrulama → kapandı geçişi)
+**Ne oldu:** PR #33 (0.4.1) "DÖF'ü doğrulamaya gönderen kişi onu kapatamaz" kuralını ekledi (403, kod `dort_goz`). Kullanıcı 18 Aralık'ta bu kuralın geri alınmasına karar verdi: gönderen uzman DÖF'ü kendisi kapatabilir.
+**Kök neden:** Ön testte bulgu olarak eklenen kural bir ürün kararıydı; kullanıcı onayından önce uygulanmıştı.
+**Nasıl yakalandı:** Ön test soruları; kullanıcı "Geri al" dedi.
+**Düzeltme:** Denetim kaldırıldı; olağan akış (amir gönderir, uzman kapatır, amir kapatamaz) ve iz kaydı (dof_olay, denetim) aynı. PR #33'ün öteki düzeltmeleri ve PR #36 kararları yerinde. Sürüm 0.5.1. PR: https://github.com/ysfdurak/kalkan/pull/37 (birleştirilmedi)
+**Kural:** Yetki/onay akışını değiştiren bir kural (kim kapatır, kim onaylar) ön testte bulgu olarak doğrudan uygulanmaz; önce kullanıcıya soru olarak sorulur.
+**Koruma:** tests/on-test-18.test.js › OT18-1 ve OT18-1b (gönderen uzman kapatır, kurumda personel kodlu uzman API'den kapatır; eski kodda kırmızı), her PR'da
+**Anahtar:** dört göz, dort_goz, DÖF kapatma, doğrulamaya gönderen, geri alma, kullanıcı kararı
+
+### Nabız: ortak girişli kurumda kişi bazlı bölümler yalnız şefin kendi PIN'iyle
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/app.js` › `/v1/ozet`, `/v1/sabah-ozeti`, yeni `POST /v1/sef-pin`, `oturum()`/`sefDogrulamasi()`; `web/app.js` › `ozetSayfasi`, `sefPinFormu`, `kisiSec`.
+**Ne oldu:** `MOD=kurum` + `GIRIS=site` kurulumunda site şifresini bilen herkes `X-Nabiz-Kisi: K-AKOC` başlığıyla (ya da telefonda vardiya amirini seçerek) özetin kişi kırılımlarını ve sabah özetindeki "Gecikme kimde"yi görebiliyordu.
+**Kök neden:** Ortak girişte kimlik tarayıcıdaki seçimden geliyordu; kişiyi değerlendiren bölümler bu seçime güveniyordu.
+**Nasıl yakalandı:** Ön test, doğrudan istekle başlıkla şef taklidi; kullanıcı kararı 18 Aralık.
+**Düzeltme:** Kullanıcı kararı: ortak girişte başlık şefi gösteriyor ama doğrulama yoksa 403 `sef_pin`; şef `POST /v1/sef-pin {kisi, pin}` ile 15 dk'lık HttpOnly `nabiz_sef` doğrulaması açar (oturum tablosunda `sef:` önekiyle; site oturumu yerine geçmez, site girişi olmadan işe yaramaz; başka kişi/şef başlığıyla geçmez), izde `sef_pin`, yanlış PIN giriş sınırına sayılır; çıkışta ve telefonda kişi değişince kapanır. Demoda seçimle görüntüleme serbest. Arayüz PIN'siz şefe özeti kırılımsız gösterip PIN kutusu sunar. nabiz#58.
+**Kural:** Kişiyi değerlendiren veriyi açan kimlik, istemcinin beyan ettiği seçim (başlık, gövde) değil, sunucunun doğruladığı bir sır (oturum, PIN) olmalı; demo istisnası açıkça ayrılır.
+**Koruma:** `tests/api.test.js` › "kullanıcı kararı (18 Aralık 2026): ortak girişli kurumda kişi kırılımı yalnız şefin kendi PIN'iyle…" (eski kodda kırmızı: 403 beklenirken 200); `tests/tarayici/giris_test.py` › `sef_pin_ortak` (eski kodda kırmızı), her PR'da.
+**Anahtar:** ortak giriş, GIRIS=site, X-Nabiz-Kisi, şef taklidi, kişi kırılımı, PIN, sef_pin
 
 ## Sunucu, yük ve yayın
 
@@ -5703,6 +5758,28 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Yan yana düğme grubu dar ekranda kendi içinde kırılır.
 **Koruma:** tests/ekran/ekran-lider.json › duzen "#degisim" (tests/test_ekran.py), her PR'da (Chromium)
 **Anahtar:** taşma, telefon, düğme grubu
+
+### Arıza Defteri: ortak evrene geçişte kişi doğrulamasındaki ayrılış alanı ile yeni rol iletisi çakıştı
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `src/cekirdek/tanimlar.js` › `dogrula` (kişi).
+**Ne oldu:** Ana dal (#41, #43) kişi ve ekipmanı `src/evren/evren.json`'dan aldı ve rol iletisini "vardiya amiri" yaptı; PR #42 aynı satırlarda örnek kişide kilitli alanlara `ayrilis`'i ve ayrılış tarihi doğrulamasını ekliyordu.
+**Kök neden:** İki dal aynı doğrulama bloğunu değiştirdi.
+**Nasıl yakalandı:** `pr.sh guncelle` çakışması.
+**Düzeltme:** PR tarafı (ayrılış alanı ve doğrulaması) korundu, rol iletisi ana daldaki "vardiya amiri" metniyle (İngilizcesi katalogda var). Evren verisi kontrol edildi: Gebze kişilerinde `ayrilis` yok (yerleşik kişiler ayrılmamış; alan yalnız Tanımlar'dan girilir), PR testlerinin kullandığı K-O01/K-O06/K-O08 ve belgelerdeki örnekler evrende aynı adla var; demo MCP'nin "yalnız hazır tanımlar"ı `KISILER`/`EKIPMANLAR`'dan, yani artık evrenden gelir. ariza-defteri#42.
+**Kural:** Ortak evren eşitlemesinden sonra dala özgü alanlar (ayrılış) evren verisinde de anlamlı mı diye bakılır; evrende olmayan alan yerleşik kayıtta boş kalır, demo kilidi yine uygulanır.
+**Koruma:** `tests/karar.test.js` (ayrılış, demo MCP hazır tanımlar) ve `tests/tanimlar.test.js` her PR'da; `npm test` 100/100.
+**Anahtar:** ortak evren, ayrılış tarihi, çakışma, vardiya amiri, hazır tanımlar
+
+### Nabız: ana dalla birleşmede PR'ın yeni iletileri eski "şef" unvanında kalıyordu
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/servis.js` (gonderim_kisi, devralma iletileri), `web/app.js` (özet ipucu, gönderim kişisi), `server/mcp.js` (`tpm_ozeti` açıklaması), `web/i18n-en.js`, `tests/tarayici/duman_test.py`.
+**Ne oldu:** Ana dal (#57) bütün arayüzde "şef"i "vardiya amiri" yaptı; PR #58'in eklediği 7 ileti ve duman testindeki "yalnız şefin özetinde görünür"/"Vardiya şefi" seçicileri eski adda kaldı. Git çakışması yalnız 5 yerde çıktı, kalanlar sessizce birleşti; duman testi birleşmeden sonra zaman aşımına düştü.
+**Kök neden:** Unvan değişikliği metin düzeyinde; paralel dalın yeni iletileri çakışma vermeden eski adla girer.
+**Nasıl yakalandı:** Çakışma çözerken PR'ın eklediği satırlar `git diff <merge-base> HEAD | grep şef` ile tarandı; duman testi yerelde koşuldu.
+**Düzeltme:** İletiler ve İngilizceleri "vardiya amiri"/"shift lead" yapıldı, duman testi seçicileri güncellendi. nabiz#58.
+**Kural:** Ana dalda bir terim değişikliği varken uzun yaşayan dal birleştirilince, yalnız çakışan bloklara değil dalın eklediği bütün satırlara eski terim için bakılır.
+**Koruma:** `tests/tarayici/duman_test.py` (görünen metni arar) her PR'da; terim taraması otomatik değil (eski terimin yasaklanması alan sözcüğü "şef" kod adlarında sürdüğü için yanlış alarm verir).
+**Anahtar:** birleşme, terim değişikliği, vardiya amiri, şef, sessiz birleşme
 
 ## Claude'un çalışma ortamı
 
