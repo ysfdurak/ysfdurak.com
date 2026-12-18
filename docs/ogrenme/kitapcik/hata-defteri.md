@@ -195,6 +195,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 1 (değerlendirici ve yönetici reddi) ve bölüm 7 (demoda ekip lideri ve en az 3 kişi), `ivme-oneri-kaizen/tests/vitrin.integration.cjs` (yeni örnek kişi girişte eklenir), her PR'da.
 **Anahtar:** adına giriş, rol, ekip lideri, demo verisi, saha turu, İvme, kör test
 
+### İvme'de arama kutusu düzeltmesi yalnız bir ekran genişliğinde sınandı; 481–700 px'te yine ezildi
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** İvme · `app/globals.css` (`.list-toolbar`), Tanımlar birim tabloları, ödül kuralı tablosu
+**Ne oldu:** Saha bulgusundaki arama kutusu düzeltmesi (#83) yalnız `max-width: 480px` bloğuna yazıldı ve 390 px'te doğrulandı. Canlıda 500 px'te kutu sekmelerin yanında 163 px kaldı. Aynı tür sorun başka ekranlarda da vardı: telefonda birim adı 82 px ("Satın Alm"), ödül adı 90 px ("Yarım maa").
+**Kök neden:** Düzen düzeltmesi tek bir kırılma noktasına yazıldı ve tek genişlikte denendi. Ekran testinin taşma denetimi yazı alanının daralmasını görmüyordu: taşma yok, alan sadece okunmuyor.
+**Nasıl yakalandı:** Yayından sonra canlıda 500 px'te kendi kontrolüm; ardından yeni denetim ilk koşuda iki bulgu daha verdi.
+**Düzeltme:** Araç çubuğu kuralı her genişliğe taşındı (kutu en az 220 px, sığmazsa alt satır); telefonda birim satırları iki katlı; ödül adı en az 170 px (ivme-oneri-kaizen #84).
+**Kural:** Düzen düzeltmesi bir kırılma noktasına değil öğenin kendisine yazılır ve en az üç genişlikte (360, 500, 768) ölçülür. "Taşmıyor" ile "okunuyor" ayrı denetimdir.
+**Koruma:** `sablonlar/ekran-testleri/ekran_testleri.py` düzen denetimi: görünen yazı alanı 100 px'ten (en fazla 12 harflik kısa kod alanında 80 px'ten) darsa bulgu. Şablondan kopyalanan her projede her PR'da çalışır; İvme'ye aynı gün kopyalandı.
+**Anahtar:** düzen, kırılma noktası, media query, arama kutusu, dar alan, flex, ekran testi, İvme, kör test
+
 ### İvme demosunda geçmiş kayıtları ikişer ikişer aynı saniyedeydi, saatler sıfırlama saatine göre kayıyordu
 **Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** İvme · `scripts/test-verisi/uret.ts` (geçmiş zamanları), `lib/vitrin.ts › rebase`, `lib/vitrin/state.json`
