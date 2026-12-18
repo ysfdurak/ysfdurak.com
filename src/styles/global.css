@@ -670,7 +670,7 @@ dialog.ara-pencere[open] { display: flex; }
 .guide .ka [aria-invalid=true] { border-color: #dc2626; }
 .guide .ka-sonuc { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; min-height: 2rem; }
 .guide .ka-rpn { font-weight: 800; font-size: 1.05rem; }
-.guide .ka-rozet { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; line-height: 1.35; }
+.guide .ka-rozet { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; line-height: 1.35; }
 .guide .ka-rozet.yuksek { background: #fee2e2; color: #991b1b; }
 .guide .ka-rozet.orta { background: #fef3c7; color: #92400e; }
 .guide .ka-rozet.dusuk { background: #dcfce7; color: #166534; }
