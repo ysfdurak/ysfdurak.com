@@ -55,9 +55,15 @@ export const REHBER_KUMELERI: RehberKume[] = [
   },
   {
     id: 'excel', no: '08', renk: 'amber',
-    baslik: 'Excel ve Veri Analizi',
-    aciklama: 'DÜŞEYARA ile tablolar arası arama, özet tablo (pivot) ile formülsüz raporlama; depo ve sevkiyat örnekleri, motorda doğrulanmış formüller.',
+    baslik: 'Excel, Power BI ve Veri Analizi',
+    aciklama: 'DÜŞEYARA ile tablolar arası arama, özet tablo (pivot) ile formülsüz raporlama ve Power BI’da DAX CALCULATE; depo ve sevkiyat örnekleri, motorda doğrulanmış formüller.',
     arac: { ad: 'Kesit Excel', url: 'https://kesit.ysfdurak.com/excel/' },
+  },
+  {
+    id: 'proje', no: '09', renk: 'rose',
+    baslik: 'Proje Planlama ve Termin Riski',
+    aciklama: 'Proje bitiş tarihini tek tarih yerine olasılıkla vermek: üç noktalı tahmin, PERT ve Monte Carlo simülasyonu, %50 ve %85 tarihleri.',
+    arac: { ad: 'Termin Olasılığı', url: 'https://termin.ysfdurak.com/' },
   },
 ];
 
@@ -93,6 +99,8 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'toplanti-tutanagi-nasil-yazilir': { kume: 'ekip', etiket: 'Tutanak & Aksiyon Listesi' },
   'duseyara-nasil-yapilir': { kume: 'excel', etiket: 'DÜŞEYARA & ÇAPRAZARA' },
   'pivot-tablo-nasil-yapilir': { kume: 'excel', etiket: 'Özet Tablo (Pivot)' },
+  'dax-calculate-nasil-kullanilir': { kume: 'excel', etiket: 'DAX CALCULATE' },
+  'monte-carlo-proje-suresi-tahmini': { kume: 'proje', etiket: 'Monte Carlo & PERT' },
 };
 
 export interface RehberYazi {

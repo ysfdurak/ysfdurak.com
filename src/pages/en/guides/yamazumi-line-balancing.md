@@ -219,7 +219,7 @@ It is quick and gives a good starting point, but it does not guarantee the best 
 4. **Where does work pile up, and how much?** Here parts were moved in uncounted piles, and work piled up even at a quick 38-second step, which points to the way parts are moved ([see the fishbone analysis](/en/guides/fishbone-5-whys/#case-study-why-does-work-pile-up-on-the-line)). Try smaller batches and a limit on work in progress before buying a machine.
 5. **Are there enough readings?** 20 readings were enough for 10 of the 13 steps and too few for 3. The [time study guide](/en/guides/time-study/#case-study-are-20-readings-enough) explains why.
 
-**Related methods:** Measure the step times with a [time study](/en/guides/time-study/) first; when the bottleneck has an unclear cause, work through it with a [fishbone and 5 Whys](/en/guides/fishbone-5-whys/).
+**Related methods:** Measure the step times with a [time study](/en/guides/time-study/) first; when the bottleneck has an unclear cause, work through it with a [fishbone and 5 Whys](/en/guides/fishbone-5-whys/). To plan the line change itself as a project with uncertain task durations, see [Monte Carlo schedule risk](/en/guides/monte-carlo-project-schedule/).
 
 ## Common mistakes
 
