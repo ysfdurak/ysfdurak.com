@@ -4,7 +4,7 @@ Portföydeki iş uygulamalarının örnek verisi tek bir kurgusal şirkette geç
 aynı forklift aynı kodla, aynı olay aynı tarihte görünür: Arıza Defteri'nde duran FL-03'ün TPM kartı Nabız'da,
 şarj alanındaki riski Kalkan'da, onunla ilgili öneri İvme'de, işi Pusula'da olur. Hepsi kurgudur.
 
-- **Kaynak:** `uret.py` → `evren.json`, kitap `kitap.py` (`kitap_giris.md` + veri) (sürüm 1.0.0). Elle düzenlenmez; `uret.py` değişir, yeniden üretilir.
+- **Kaynak:** `uret.py` → `evren.json`, kitap `kitap.py` (`kitap_giris.md` + veri) (sürüm 1.1.0). Elle düzenlenmez; `uret.py` değişir, yeniden üretilir.
 - **Projeye kopyalama:** `bash sablonlar/evren/esitle.sh <proje klasörü>` → `<proje>/evren/evren.json`. Kopya elle
   değişmez; haftalık güvenlik taramasındaki `kopya-sapma` kuralı ayrılan kopyayı bildirir.
 - **Denetim:** `python3 araclar/demo-verisi/denetle.py --depolar <taze klonlar>`: evren kopyası yok, evren dışı kişi ya da
@@ -26,7 +26,7 @@ aynı forklift aynı kodla, aynı olay aynı tarihte görünür: Arıza Defteri'
 
 ## Şirket
 
-Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mutfak, banyo, aydınlatma, dekorasyon. Merkez İstanbul (Ataşehir ofis). 12 mağaza, 4 depo, 121 kişi.
+Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mutfak, banyo, aydınlatma, dekorasyon. Merkez İstanbul (Ataşehir ofis). 12 mağaza, 4 depo, 158 kişi.
 
 | Kod | Depo | Şehir | Tür | Alan (m²) | Rampa kabul / sevk | Vardiya | Günlük koli kabul |
 |---|---|---|---|---|---|---|---|
@@ -35,12 +35,16 @@ Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mu
 | ANK | Ankara Bölge Deposu | Ankara | bolge | 16.000 | 4 / 6 | 2 | 5.000 |
 | IZM | İzmir Bölge Deposu | İzmir | bolge | 14.000 | 3 / 5 | 3 | 4.200 |
 
+Üretim tesisi: **İnegöl Mobilya Fabrikası** (INF, Bursa), 26.000 m², 2 vardiya; şirketin kendi markalı mobilyasını üretir ve GBZ'yi besler. İvme'deki Üretim Müdürlüğü burasıdır.
+
 Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze üç vardiya çalışır: 08–16, 16–24, 00–08.
 
 ## Organizasyon
 
 - **Leyla Aksu**, Genel Müdür · MRK
   - **Zeynep Yıldırım**, Operasyon Direktörü · MRK
+    - **Arda Özen**, Süreç Geliştirme Müdürü · MRK
+      - **Gül Tuna**, Süreç Geliştirme Uzmanı (puanlama) · MRK
     - **Nihat Bozkurt**, Depo Müdürü (işveren vekili) · GBZ
       - **Elif Şahin**, İSG Uzmanı (B sınıfı) · GBZ · 1. vardiya
       - **Volkan Sezer**, İSG Uzmanı · GBZ · 2. vardiya
@@ -52,6 +56,9 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
       - **Sibel Yavuz**, İdari İşler Uzmanı · GBZ · 2. vardiya
       - **Nurcan Tan**, İdari İşler Uzmanı · GBZ · 3. vardiya
       - **Deniz Aktaş**, Süreç Geliştirme Uzmanı · GBZ · 1. vardiya
+      - **Bora Köse**, Süreç Geliştirme Uzmanı · GBZ · 1. vardiya
+      - **İrem Yaman**, Süreç Geliştirme Uzmanı · GBZ · 1. vardiya
+      - **Gonca Baykal**, Lojistik Planlama Uzmanı · GBZ · 1. vardiya
       - **Ozan Kılınç**, Kapasite Planlama Uzmanı · GBZ · 1. vardiya
       - **Erkan Tunç**, Mal Kabul Yöneticisi · GBZ · 1. vardiya
         - **Cengiz Avcı**, Mal Kabul Takım Lideri · GBZ · 1. vardiya
@@ -82,6 +89,28 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
         - **Burak Şahin**, Bakım Teknisyeni · GBZ · 1. vardiya
         - **Uğur Tekin**, Elektrik Teknisyeni · GBZ · 2. vardiya
         - **Fatih Erdem**, Bakım Teknisyeni · GBZ · 3. vardiya
+    - **Tamer Gündoğdu**, Fabrika Müdürü · INF
+      - **Ceren Akın**, Süreç Geliştirme Uzmanı · INF · 1. vardiya
+      - **Tarık Bulut**, Süreç Geliştirme Uzmanı (bakım) · INF · 1. vardiya
+      - **Levent Sarı**, Bakım Planlama Uzmanı · INF · 1. vardiya
+      - **Yavuz Korkmaz**, Montaj Şefi · INF · 1. vardiya
+        - Recep Güler, Aynur Bayram, Cemil Toprak, Songül Eren (montaj operatörü)
+      - **Nermin Uysal**, Kalite Kontrol Şefi · INF · 1. vardiya
+        - **Bülent Akça**, Kalite Kontrol Teknisyeni · INF · 1. vardiya
+        - **Filiz Yaman**, Kalite Kontrol Teknisyeni · INF · 2. vardiya
+        - **Gökhan Ergün**, Kalite Kontrol Teknisyeni · INF · 1. vardiya
+        - **Hülya Tez**, Kalite Kontrol Teknisyeni · INF · 2. vardiya
+        - **İlhan Sevinç**, Kalite Kontrol Teknisyeni · INF · 1. vardiya
+        - **Kübra Ay**, Kalite Kontrol Teknisyeni · INF · 2. vardiya
+        - **Necati Ulu**, Kalite Kontrol Teknisyeni · INF · 1. vardiya
+      - **Sami Durmaz**, Bakım Şefi · INF · 1. vardiya
+        - **Erdal Kocabaş**, Bakım Teknisyeni · INF · 1. vardiya
+        - **Ömer Çiftçi**, Bakım Teknisyeni · INF · 2. vardiya
+        - **Pakize Kaya**, Bakım Teknisyeni · INF · 1. vardiya
+        - **Reşat Yazıcı**, Bakım Teknisyeni · INF · 2. vardiya
+        - **Tülay Bilgin**, Bakım Teknisyeni · INF · 1. vardiya
+        - **Vedat Ilgaz**, Bakım Teknisyeni · INF · 2. vardiya
+        - **Yeliz Kandemir**, Bakım Teknisyeni · INF · 1. vardiya
     - **Ahmet Doğan**, Aktarma Deposu Sorumlusu · TZL
       - **Nevzat Coşkun**, Vardiya Amiri · TZL · 1. vardiya
         - Yusuf Kaplan, Berna Işık (forklift operatörü)
@@ -106,6 +135,13 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
   - **Gülşen Şahin**, Satın Alma Müdürü · MRK
     - **Ebru Aydın**, Satın Alma Uzmanı · MRK
     - **Koray Durmuş**, Tedarikçi Geliştirme Uzmanı · MRK
+    - **Aylin Demirci**, Satın Alma Uzmanı · MRK
+    - **Batuhan Tok**, Satın Alma Uzmanı · MRK
+    - **Cansel Yüce**, Tedarikçi Geliştirme Uzmanı · MRK
+    - **Doğukan Oral**, Tedarikçi Geliştirme Uzmanı · MRK
+    - **Ezgi Baş**, Tedarikçi Kalite Uzmanı · MRK
+    - **Ferhat Kartal**, Tedarikçi Geliştirme Uzmanı · MRK
+    - **Gökçe Soylu**, Satın Alma Uzmanı · MRK
   - **Berk Karakaya**, Satış ve Mağazalar Müdürü · MRK
     - Aslı Gök, Bora Ilgın, Canan Ay, Dilek Er, Erol Tan, Feride Su, Gökhan Ay, Hale Oran, İlker Saç, Jale Kum, Kenan Tuz, Lale Ova (mağaza müdürü)
   - **Ayşe Çelik**, BT Müdürü · MRK
@@ -122,7 +158,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
     - **Emre Tuncer**, Raporlama Uzmanı · GBZ · 2. vardiya
     - **Hakan Polat**, WMS Uzmanı · GBZ · 3. vardiya
 
-Süreç geliştirme uzmanları bağlı oldukları depo müdürüne raporlar; İvme'de bölüm sorumlusu onlardır, kazancı onlar girer, depo müdürü onaylar.
+Süreç geliştirme uzmanları bağlı oldukları depo ya da fabrika müdürüne raporlar; İvme'de bölüm sorumlusu onlardır, kazancı onlar girer, depo/fabrika müdürü onaylar. Merkezdeki Süreç Geliştirme birimi (Arda Özen) öneri sistemini yürütür ve puanlar.
 
 ## Olay takvimi
 

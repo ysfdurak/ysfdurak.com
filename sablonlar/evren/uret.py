@@ -10,7 +10,7 @@ Hepsi kurgudur. Satış rakamları sabit tohumla üretilir; her çalıştırmada
 import json, math, os, random
 
 R = random.Random(20261218)
-SURUM = "1.0.0"
+SURUM = "1.1.0"
 
 SIRKET = {
     "ad": "Yıldız Ev & Yaşam", "ad_en": "Yildiz Home & Living",
@@ -47,6 +47,13 @@ VARDIYALAR = [
     {"no": 3, "ad": "3. vardiya", "ad_en": "Shift 3", "bas": "00:00", "bit": "08:00"},
 ]
 
+# Üretim tesisleri (1.1.0). Depo değildir: depo listesini dolaşan projeler etkilenmesin diye ayrı tutulur.
+TESISLER = [
+    {"kod": "INF", "ad": "İnegöl Mobilya Fabrikası", "ad_en": "Inegol Furniture Plant", "sehir": "Bursa", "tur": "fabrika",
+     "alan_m2": 26000, "vardiya": 2, "besledigi_depo": "GBZ",
+     "bolgeler": ["Hammadde deposu", "Kesim", "Montaj hattı", "Kalite giriş", "Mamul deposu", "Bakım atölyesi"]},
+]
+
 # Kişiler: (kod, ad, ad_en, unvan, unvan_en, birim, depo, vardiya, yönetici kodu, rol etiketi)
 # Rol etiketleri projeler arası ortak sözlüktür: genel_mudur, direktor, mudur, yonetici, takim_lideri, vardiya_amiri,
 # uzman, teknisyen, operator, personel, magaza_muduru. Projeler kendi yetki rollerini bu etiketten türetir.
@@ -59,10 +66,21 @@ K = [
     ("K-SBALCI", "Seda Balcı", "Fiona Grant", "Muhasebe Uzmanı", "Accounting Specialist", "Finans ve Kontrol", "MRK", None, "K-CERGIN", "uzman"),
     ("K-HASYILDIZ", "Hasan Yıldız", "Peter Grant", "İnsan Kaynakları Müdürü", "Human Resources Manager", "İnsan Kaynakları", "MRK", None, "K-LAKSU", "mudur"),
     ("K-MCETIN", "Murat Çetin", "Ryan Foster", "İK ve Ödül Uzmanı", "HR and Rewards Specialist", "İnsan Kaynakları", "MRK", None, "K-HASYILDIZ", "uzman"),
-    ("K-NTURAN", "Nazlı Turan", "Megan Fox", "Eğitim Uzmanı", "Training Specialist", "İnsan Kaynakları", "MRK", None, "K-HASYILDIZ", "uzman"),
+    ("K-NTURAN", "Nazlı Turan", "Megan Ford", "Eğitim Uzmanı", "Training Specialist", "İnsan Kaynakları", "MRK", None, "K-HASYILDIZ", "uzman"),
     ("K-GSAHIN", "Gülşen Şahin", "Megan Brown", "Satın Alma Müdürü", "Purchasing Manager", "Satın Alma", "MRK", None, "K-LAKSU", "mudur"),
     ("K-EAYDIN", "Ebru Aydın", "Olivia Clark", "Satın Alma Uzmanı", "Purchasing Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
     ("K-KDURMUS", "Koray Durmuş", "Henry Wood", "Tedarikçi Geliştirme Uzmanı", "Supplier Development Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    # Satın alma ekibi (1.1.0): satın alma ve tedarikçi geliştirme uzmanları
+    ("K-ADEMIRCI", "Aylin Demirci", "Natalie Shaw", "Satın Alma Uzmanı", "Purchasing Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    ("K-BTOK", "Batuhan Tok", "Owen Marsh", "Satın Alma Uzmanı", "Purchasing Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    ("K-CYUCE", "Cansel Yüce", "Abigail Stone", "Tedarikçi Geliştirme Uzmanı", "Supplier Development Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    ("K-DORAL", "Doğukan Oral", "Isaac Bell", "Tedarikçi Geliştirme Uzmanı", "Supplier Development Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    ("K-EBAS", "Ezgi Baş", "Chloe Webb", "Tedarikçi Kalite Uzmanı", "Supplier Quality Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    ("K-FKARTAL", "Ferhat Kartal", "Joel Barker", "Tedarikçi Geliştirme Uzmanı", "Supplier Development Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    ("K-GSOYLU", "Gökçe Soylu", "Lily Porter", "Satın Alma Uzmanı", "Purchasing Specialist", "Satın Alma", "MRK", None, "K-GSAHIN", "uzman"),
+    # Merkez süreç geliştirme (1.1.0): öneri sistemini (İvme) yürüten birim; depo süreç geliştirmecileri sahada, depo müdürüne bağlı
+    ("K-AOZEN", "Arda Özen", "Mark Dalton", "Süreç Geliştirme Müdürü", "Process Improvement Manager", "Süreç Geliştirme", "MRK", None, "K-ZYILDIRIM", "mudur"),
+    ("K-GTUNA", "Gül Tuna", "Ruth Spencer", "Süreç Geliştirme Uzmanı (puanlama)", "Process Improvement Specialist (scoring)", "Süreç Geliştirme", "MRK", None, "K-AOZEN", "uzman"),
     ("K-BKARAKAYA", "Berk Karakaya", "Lucas Hill", "Satış ve Mağazalar Müdürü", "Sales and Stores Manager", "Mağazalar", "MRK", None, "K-LAKSU", "mudur"),
     # Bilgi teknolojileri (BT destek + depo sistemleri). Emanet'in çağrı yönlendirmesi bu ekibe bakar.
     ("K-ACELIK", "Ayşe Çelik", "Claire Bennett", "BT Müdürü", "IT Manager", "Bilgi Teknolojileri", "MRK", None, "K-LAKSU", "mudur"),
@@ -91,6 +109,9 @@ K = [
     # Gebze Ana Dağıtım Merkezi
     ("K-NBOZKURT", "Nihat Bozkurt", "Mark Wilson", "Depo Müdürü (işveren vekili)", "Warehouse Manager (employer's representative)", "Gebze Depo Yönetimi", "GBZ", None, "K-ZYILDIRIM", "mudur"),
     ("K-DAKTAS", "Deniz Aktaş", "Alex Morgan", "Süreç Geliştirme Uzmanı", "Process Improvement Specialist", "Gebze Süreç Geliştirme", "GBZ", 1, "K-NBOZKURT", "uzman"),
+    ("K-BKOSE", "Bora Köse", "Toby Fisher", "Süreç Geliştirme Uzmanı", "Process Improvement Specialist", "Gebze Süreç Geliştirme", "GBZ", 1, "K-NBOZKURT", "uzman"),
+    ("K-IYAMAN", "İrem Yaman", "Kate Morris", "Süreç Geliştirme Uzmanı", "Process Improvement Specialist", "Gebze Süreç Geliştirme", "GBZ", 1, "K-NBOZKURT", "uzman"),
+    ("K-GBAYKAL", "Gonca Baykal", "Zoe Harper", "Lojistik Planlama Uzmanı", "Logistics Planning Specialist", "Kapasite Planlama", "GBZ", 1, "K-NBOZKURT", "uzman"),
     ("K-OKILINC", "Ozan Kılınç", "Jason Reed", "Kapasite Planlama Uzmanı", "Capacity Planning Specialist", "Kapasite Planlama", "GBZ", 1, "K-NBOZKURT", "uzman"),
     ("K-ETUNC", "Erkan Tunç", "Simon Hall", "Mal Kabul Yöneticisi", "Goods Receipt Supervisor", "Mal Kabul", "GBZ", 1, "K-NBOZKURT", "yonetici"),
     ("K-CAVCI", "Cengiz Avcı", "Tom Walker", "Mal Kabul Takım Lideri", "Goods Receipt Team Leader", "Mal Kabul", "GBZ", 1, "K-ETUNC", "takim_lideri"),
@@ -115,6 +136,32 @@ K = [
     ("K-FERDEM", "Fatih Erdem", "Colin Barnes", "Bakım Teknisyeni", "Maintenance Technician", "Teknik İşler ve Bakım", "GBZ", 3, "K-EYILDIRIM", "teknisyen"),
     ("K-STEKIN", "Şule Tekin", "Polly Marsh", "Paketleme Takım Lideri", "Packing Team Leader", "Paketleme", "GBZ", 1, "K-HEKINCI", "takim_lideri"),
     ("K-MCINAR", "Melek Çınar", "Iris Wade", "İade Sorumlusu", "Returns Lead", "İade", "GBZ", 1, "K-ETUNC", "takim_lideri"),
+    # İnegöl Mobilya Fabrikası (1.1.0): şirketin kendi markalı mobilyasını üretir; Gebze'yi besler. İvme'nin Üretim Müdürlüğü.
+    ("K-TGUNDOGDU", "Tamer Gündoğdu", "Michael Reed", "Fabrika Müdürü", "Plant Manager", "İnegöl Fabrika Yönetimi", "INF", None, "K-ZYILDIRIM", "mudur"),
+    ("K-CAKIN", "Ceren Akın", "Sophie Ward", "Süreç Geliştirme Uzmanı", "Process Improvement Specialist", "İnegöl Süreç Geliştirme", "INF", 1, "K-TGUNDOGDU", "uzman"),
+    ("K-TBULUT", "Tarık Bulut", "Adam Clarke", "Süreç Geliştirme Uzmanı (bakım)", "Process Improvement Specialist (maintenance)", "İnegöl Süreç Geliştirme", "INF", 1, "K-TGUNDOGDU", "uzman"),
+    ("K-LSARI", "Levent Sarı", "Paul Hughes", "Bakım Planlama Uzmanı", "Maintenance Planning Specialist", "Bakım Onarım", "INF", 1, "K-TGUNDOGDU", "uzman"),
+    ("K-YKORKMAZ", "Yavuz Korkmaz", "Simon Ellis", "Montaj Şefi", "Assembly Supervisor", "Montaj", "INF", 1, "K-TGUNDOGDU", "yonetici"),
+    ("K-F01", "Recep Güler", "Dylan Ross", "Montaj Operatörü", "Assembly Operator", "Montaj", "INF", 1, "K-YKORKMAZ", "operator"),
+    ("K-F02", "Aynur Bayram", "Megan Lloyd", "Montaj Operatörü", "Assembly Operator", "Montaj", "INF", 1, "K-YKORKMAZ", "operator"),
+    ("K-F03", "Cemil Toprak", "Liam Carter", "Montaj Operatörü", "Assembly Operator", "Montaj", "INF", 2, "K-YKORKMAZ", "operator"),
+    ("K-F04", "Songül Eren", "Amber Cole", "Montaj Operatörü", "Assembly Operator", "Montaj", "INF", 2, "K-YKORKMAZ", "operator"),
+    ("K-NUYSAL", "Nermin Uysal", "Helen Pratt", "Kalite Kontrol Şefi", "Quality Control Supervisor", "Kalite Kontrol", "INF", 1, "K-TGUNDOGDU", "yonetici"),
+    ("K-F05", "Bülent Akça", "Neil Owens", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 1, "K-NUYSAL", "teknisyen"),
+    ("K-F06", "Filiz Yaman", "Julia Banks", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 2, "K-NUYSAL", "teknisyen"),
+    ("K-F07", "Gökhan Ergün", "Martin Doyle", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 1, "K-NUYSAL", "teknisyen"),
+    ("K-F08", "Hülya Tez", "Sarah Quinn", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 2, "K-NUYSAL", "teknisyen"),
+    ("K-F09", "İlhan Sevinç", "Victor Lamb", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 1, "K-NUYSAL", "teknisyen"),
+    ("K-F10", "Kübra Ay", "Tessa Lane", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 2, "K-NUYSAL", "teknisyen"),
+    ("K-F11", "Necati Ulu", "Gavin Price", "Kalite Kontrol Teknisyeni", "Quality Control Technician", "Kalite Kontrol", "INF", 1, "K-NUYSAL", "teknisyen"),
+    ("K-SDURMAZ", "Sami Durmaz", "Roger Nash", "Bakım Şefi", "Maintenance Supervisor", "Bakım Onarım", "INF", 1, "K-TGUNDOGDU", "yonetici"),
+    ("K-F12", "Erdal Kocabaş", "Colin Rhodes", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 1, "K-SDURMAZ", "teknisyen"),
+    ("K-F13", "Ömer Çiftçi", "Shane Murray", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 2, "K-SDURMAZ", "teknisyen"),
+    ("K-F14", "Pakize Kaya", "Diane Fuller", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 1, "K-SDURMAZ", "teknisyen"),
+    ("K-F15", "Reşat Yazıcı", "Glen Turner", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 2, "K-SDURMAZ", "teknisyen"),
+    ("K-F16", "Tülay Bilgin", "Rosa Hart", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 1, "K-SDURMAZ", "teknisyen"),
+    ("K-F17", "Vedat Ilgaz", "Brian Moss", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 2, "K-SDURMAZ", "teknisyen"),
+    ("K-F18", "Yeliz Kandemir", "Nina Walsh", "Bakım Teknisyeni", "Maintenance Technician", "Bakım Onarım", "INF", 1, "K-SDURMAZ", "teknisyen"),
 ]
 # Gebze alan personeli (Emanet'te çağrı açanlar): alanına göre takım liderine bağlı.
 for kod, ad, ad_en, alan, v, yon in [
@@ -317,6 +364,7 @@ def uret():
         "surum": SURUM,
         "sirket": SIRKET,
         "depolar": DEPOLAR,
+        "tesisler": TESISLER,
         "vardiyalar": VARDIYALAR,
         "kisiler": kisiler,
         "magazalar": [dict(kod=k, ad=a, sehir=s, alan_m2=m2, acilis=ac, besleyen_depo=d, mudur="K-" + k)

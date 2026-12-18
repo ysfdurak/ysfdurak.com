@@ -12,6 +12,8 @@ out.append(f"## Şirket\n\n{e['sirket']['ad']} bir ev ve yaşam perakendecisidir
 out.append("| Kod | Depo | Şehir | Tür | Alan (m²) | Rampa kabul / sevk | Vardiya | Günlük koli kabul |\n|---|---|---|---|---|---|---|---|")
 for d in e["depolar"]:
     out.append(f"| {d['kod']} | {d['ad']} | {d['sehir']} | {d['tur']} | {nokta(d['alan_m2'])} | {d['rampa_kabul']} / {d['rampa_sevk']} | {d['vardiya']} | {nokta(d['gunluk_koli_kabul'])} |")
+for t in e.get("tesisler", []):
+    out.append(f"\nÜretim tesisi: **{t['ad']}** ({t['kod']}, {t['sehir']}), {nokta(t['alan_m2'])} m², {t['vardiya']} vardiya; şirketin kendi markalı mobilyasını üretir ve {t['besledigi_depo']}'yi besler. İvme'deki Üretim Müdürlüğü burasıdır.")
 out.append("\nMal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze üç vardiya çalışır: 08–16, 16–24, 00–08.\n\n## Organizasyon\n")
 TOPLU = ("operator", "magaza_muduru", "personel")
 def agac(kod, g=0):
@@ -23,7 +25,7 @@ def agac(kod, g=0):
     if alt:
         out.append("  " * (g + 1) + "- " + ", ".join(o["ad"] for o in alt) + f" ({alt[0]['unvan'].lower()})")
 agac("K-LAKSU")
-out.append("\nSüreç geliştirme uzmanları bağlı oldukları depo müdürüne raporlar; İvme'de bölüm sorumlusu onlardır, kazancı onlar girer, depo müdürü onaylar.\n\n## Olay takvimi\n")
+out.append("\nSüreç geliştirme uzmanları bağlı oldukları depo ya da fabrika müdürüne raporlar; İvme'de bölüm sorumlusu onlardır, kazancı onlar girer, depo/fabrika müdürü onaylar. Merkezdeki Süreç Geliştirme birimi (Arda Özen) öneri sistemini yürütür ve puanlar.\n\n## Olay takvimi\n")
 for o in e["olaylar"]:
     out.append(f"- **{o['tarih']}** · {o['ad']} ({o['depo']}): {o['ozet']}")
 yil, kat, mag = collections.Counter(), collections.Counter(), collections.Counter()

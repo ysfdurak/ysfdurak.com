@@ -520,7 +520,8 @@
       "kurum": {
         "durum": "hazir"
       },
-      "evren": true
+      "evren": false,
+      "evren_neden": "Örnek etüt sentetik bir videodur; kişi, ekipman ya da depo kimliği taşımaz (18.12.2026)"
     },
     "butce-sapmasi-rapor-otomasyonu": {
       "tur": [
@@ -540,7 +541,8 @@
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
-      "evren": true
+      "evren": false,
+      "evren_neden": "Örnek veri bölüm/gider kalemi ve kampüs bazlı; kişi, ekipman, depo kimliği yok (18.12.2026 kararı, istenirse lokasyonlar evren depolarına çevrilir)"
     },
     "kivilcim-zihin-oyunlari": {
       "tur": [
