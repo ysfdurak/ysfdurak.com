@@ -129,6 +129,39 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 7, her PR'da.
 **Anahtar:** tarih biçimi, ay adı, en-GB, İngilizce, İvme, kör test
 
+### İvme raporu puanlanmış öneri yokken "Ortalama puan 0" yazdı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `lib/report-builder.ts` → `avgScore`, `avgScoreLegacy` (ve aynı kalıptaki `avgDays`); Raporlar › Rapor oluştur
+**Ne oldu:** Canlı demoda müdür raporunda "Eki 2026 · Tamamlanan 1 · Ortalama puan 0" göründü. O ayın tek önerisinin puanı eski tabloyla verilmişti; güncel tabloyla puanlanan öneri yoktu. Ortalama hesaplanamadığı hâlde 0 yazıldı, "puana göre sırala" bu ayı en alta koyar.
+**Kök neden:** Boş kümenin ortalaması `s.length ? … : 0` ile sıfır döndü; "hesaplanamadı" ile "sıfır" aynı değerle taşındı.
+**Nasıl yakalandı:** Kör test, yeni kullanıcı turu (Claude, canlı demo, müdür rolüyle "sonucu raporla" görevi).
+**Düzeltme:** Bekliyor: ortalama ölçüleri boş kümede `null` döner, ekran "—", Excel boş hücre ve sıralamada en sona (kör test düzeltme PR'ı).
+**Kural:** Sonucu olan her kartta üç durum ayrıdır: sıfır, hesaplanamadı, kısmi. Ortalama, oran ve süre ölçüsü boş kümede sayı üretmez.
+**Koruma:** Bekliyor: `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts`'e boş küme bölümü (düzeltmeyle aynı PR'da). Genel tarama kuralı (`length ? … : 0`) çok yanlış alarm verdiği için yazılmadı; ekran testi `esit` bölümü gelince kapsar.
+**Anahtar:** ortalama, boş küme, sıfır, hesaplanamadı, rapor, puan, İvme, kör test
+
+### İvme'de her çalışan başka birinin adına öneri girebiliyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `lib/workflow.ts` › `create` (`onBehalfOf`); yeni öneri formu "Başkası adına giriyorsan kimin önerisi?"
+**Ne oldu:** Saha kuralı (17 Aralık 2026) "bilgisayarı olmayan çalışan için şef, onun adına girer" idi. Kodda yetki denetimi yok: düz çalışan rolü de herhangi bir aktif kullanıcıyı (başka müdürlükten bile) seçip onun adına öneri gönderebiliyor; alan formun en üstünde, başlıktan önce duruyor.
+**Kök neden:** Kural "kim girebilir" sorusu yazılmadan uygulandı; yetki tablosunda bu eylemin satırı yok.
+**Nasıl yakalandı:** Kör test, yeni kullanıcı turu (çalışan rolüyle ilk öneri).
+**Düzeltme:** Bekliyor: kimin kimin adına girebileceği saha kararı (ekip lideri/şef yalnız kendi ekibi için mi, rol mü). Karar sonrası sunucuda denetim ve alan yalnız yetkili role görünür.
+**Kural:** Başkası adına işlem yapan her eylem yetki tablosunda ayrı satırdır (kim, kimin adına); kural sunucuda uygulanır, alanı gizlemek yetmez.
+**Koruma:** Bekliyor: `ivme-oneri-kaizen/tests/saha-kurallari.test.ts`'e çalışan rolüyle başkası adına girişin reddi (karar verilince).
+**Anahtar:** adına giriş, yetki, saha kuralı, çalışan, şef, İvme, kör test
+
+### İvme raporunda aynı adlı iki kişi süzgeçte ayırt edilemiyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · Raporlar › Hazır tablolar › "Öneren" süzgeci (vitrin verisinde iki "Mehmet Özkan")
+**Ne oldu:** Süzgeçte iki satır aynı adla görünüyor; hangisinin hangi departman olduğu belli değil. Öneren bazında tabloda da iki satır aynı adı taşır.
+**Kök neden:** Kişi seçeneğinin etiketi yalnız ad; ayırt edici bilgi (departman, kullanıcı adı) eklenmedi. Örnek veri üreticisi aynı adı iki kez üretebiliyor.
+**Nasıl yakalandı:** Kör test, yeni kullanıcı turu (müdür rolüyle Raporlar).
+**Düzeltme:** Bekliyor: aynı ad birden çoksa etikete departman eklenir ("Mehmet Özkan · Depo Operasyonları").
+**Kural:** Kişi listeleyen her seçimde ad tekil değilse ayırt edici ek yazılır; gruplamada anahtar kimliktir, ad değil.
+**Koruma:** Bekliyor: rapor süzgeci etiket testi (düzeltmeyle aynı PR'da).
+**Anahtar:** aynı ad, kişi seçimi, süzgeç, rapor, İvme, kör test
+
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
