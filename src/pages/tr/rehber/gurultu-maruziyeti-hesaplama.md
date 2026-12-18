@@ -24,7 +24,7 @@ tool:
 
 Lᵢ her ortamda ölçülen eşdeğer ses düzeyi (LAeq, dB(A)), Tᵢ o ortamda geçen süredir (saat).
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık gürültü formu ve LEX,8h’yi, her ortamın payını ve eylem düzeyini hesaplayan Excel’i. <a class="btn kucuk" href="/dosya/gurultu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/gurultu-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık gürültü formu ve LEX,8h’yi, her ortamın payını ve eylem düzeyini hesaplayan Excel’i. <a class="btn kucuk" href="/dosya/gurultu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/gurultu-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Desibel neden toplanmaz?
 
@@ -127,4 +127,4 @@ NIOSH'un bu tesis için ilk önerisi de bu yönde: basınçlı havayı kaldırma
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) gün içindeki maruziyetleri satır satır girmenizi sağlar, LEX,8h'yi hesaplar, yönetmelik değerleriyle karşılaştırır ve en büyük katkıyı yapan ortamı gösterir. Darbeli gürültü için tepe değerini de değerlendirir. Titreşim, [ısı stresi](/tr/rehber/isi-stresi-wbgt/) ve aydınlatma için de ayrı hesaplayıcılar vardır. Bu yazıdaki hesaplar Duruş'un gürültü hesabıyla aynı formülle yapıldı.
+[Duruş](https://durus.ysfdurak.com/) gün içindeki maruziyetleri satır satır girmenizi sağlar, LEX,8h'yi hesaplar, yönetmelik değerleriyle karşılaştırır ve en büyük katkıyı yapan ortamı gösterir. Darbeli gürültü için tepe değerini de değerlendirir. [Titreşim](/tr/rehber/titresim-maruziyeti-hesaplama/), [ısı stresi](/tr/rehber/isi-stresi-wbgt/) ve aydınlatma için de ayrı hesaplayıcılar vardır. Bu yazıdaki hesaplar Duruş'un gürültü hesabıyla aynı formülle yapıldı.

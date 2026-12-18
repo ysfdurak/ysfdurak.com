@@ -22,7 +22,7 @@ tool:
   <figcaption>RULA explains arm-dominated work best; REBA explains whole-body work.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a printable one-page RULA assessment form with angle drawings, and an Excel version of the same form. Tick the rows that apply; the scores, the table cells and the action level fill in by themselves. <a class="btn kucuk" href="/dosya/rula-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a printable one-page RULA assessment form with angle drawings, and an Excel version of the same form. Tick the rows that apply; the scores, the table cells and the action level fill in by themselves. <a class="btn kucuk" href="/dosya/rula-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## RULA scores
 

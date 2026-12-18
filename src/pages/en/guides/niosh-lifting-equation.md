@@ -31,7 +31,7 @@ tool:
 <div class="ka" data-hesap="niosh"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page NIOSH form with measurement drawings, and an Excel version of the same form. Enter the measurements; the multipliers, RWL and LI fill in by themselves. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page NIOSH form with measurement drawings, and an Excel version of the same form. Enter the measurements; the multipliers, RWL and LI fill in by themselves. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## When to use it
 

@@ -20,7 +20,7 @@ tool:
 <div class="ka" data-hesap="isik"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık aydınlatma ölçüm formu (alan ve referans, ölçüm koşulları, 12 ölçüm noktası, sonuç ve önlemler) ve aynı formun ortalamayı, en düşük değeri, U₀'ı ve sonucu kendisi hesaplayan Excel'i. Excel'de dikiş atölyesi örneği de dolu gelir. <a class="btn kucuk" href="/dosya/aydinlatma-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/aydinlatma-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık aydınlatma ölçüm formu (alan ve referans, ölçüm koşulları, 12 ölçüm noktası, sonuç ve önlemler) ve aynı formun ortalamayı, en düşük değeri, U₀'ı ve sonucu kendisi hesaplayan Excel'i. Excel'de dikiş atölyesi örneği de dolu gelir. <a class="btn kucuk" href="/dosya/aydinlatma-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/aydinlatma-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Lüks değerleri tablosu
 
@@ -119,7 +119,7 @@ Ortalama yeterli olsa bile **düzgünlük referansın altındaysa** sonuç en az
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) ortalama ve en düşük ölçümü alanın referansıyla karşılaştırır, düzgünlüğü hesaplar ve önlem önerir. Isı stresi (WBGT), gürültü ve titreşim de aynı yerde. Tablodaki satırlar, hesaplayıcı, Excel formu ve Duruş aynı listeyi kullanır; dikiş için "İnce montaj, dikiş, kalite kontrol" satırını seç.
+[Duruş](https://durus.ysfdurak.com/) ortalama ve en düşük ölçümü alanın referansıyla karşılaştırır, düzgünlüğü hesaplar ve önlem önerir. Isı stresi (WBGT), gürültü ve [titreşim](/tr/rehber/titresim-maruziyeti-hesaplama/) de aynı yerde. Tablodaki satırlar, hesaplayıcı, Excel formu ve Duruş aynı listeyi kullanır; dikiş için "İnce montaj, dikiş, kalite kontrol" satırını seç.
 
 İlgili rehberler: [Isı stresi ve WBGT](/tr/rehber/isi-stresi-wbgt/) · [Gürültü maruziyeti](/tr/rehber/gurultu-maruziyeti-hesaplama/)
 

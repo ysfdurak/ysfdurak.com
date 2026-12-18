@@ -85,7 +85,7 @@ Measuring turned up one cause that is not on the diagram: the steps take between
 
 The [line balancing guide](/en/guides/yamazumi-line-balancing/#case-study-a-13-step-sewing-line) shows how this line was balanced.
 
-<p class="form-indir"><strong>Free worksheet:</strong> a blank fishbone, an evidence table and a 5 Whys chain. In Excel the diagram fills itself as you list the causes; the sewing line is included as an example. <a class="btn kucuk" href="/dosya/fishbone-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fishbone-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a blank fishbone, an evidence table and a 5 Whys chain. In Excel the diagram fills itself as you list the causes; the sewing line is included as an example. <a class="btn kucuk" href="/dosya/fishbone-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fishbone-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## How to do 5 Whys
 

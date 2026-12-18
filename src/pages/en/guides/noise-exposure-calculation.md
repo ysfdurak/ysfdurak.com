@@ -26,7 +26,7 @@ tool:
 
 Lᵢ is the equivalent sound level measured in each area (LAeq, dB(A)) and Tᵢ the time spent there in hours.
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page noise form, and an Excel version that calculates LEX,8h, the share of each area and the action level. <a class="btn kucuk" href="/dosya/noise-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/noise-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page noise form, and an Excel version that calculates LEX,8h, the share of each area and the action level. <a class="btn kucuk" href="/dosya/noise-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/noise-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## Why decibels do not add up
 

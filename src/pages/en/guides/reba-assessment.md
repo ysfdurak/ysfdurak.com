@@ -29,7 +29,7 @@ Below, every step is worked through with one example: a warehouse worker picking
 <div class="ka" data-hesap="reba"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a printable one-page REBA form with angle drawings, and an Excel version of the same form. Tick the rows that apply; the scores, the table cells and the risk level fill in by themselves. <a class="btn kucuk" href="/dosya/reba-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a printable one-page REBA form with angle drawings, and an Excel version of the same form. Tick the rows that apply; the scores, the table cells and the risk level fill in by themselves. <a class="btn kucuk" href="/dosya/reba-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/reba-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## When to use REBA
 

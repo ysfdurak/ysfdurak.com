@@ -20,7 +20,7 @@ tool:
   <figcaption>Vardiya boyunca değişen duruşlar OWAS koduyla hızlıca kaydedilebilir.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> tek duruş için değerlendirme formu ve gözlem çizelgesi (PDF, 2 sayfa); kategoriyi ve 50 gözlemin dağılımını hesaplayan Excel. <a class="btn kucuk" href="/dosya/owas-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek duruş için değerlendirme formu ve gözlem çizelgesi (PDF, 2 sayfa); kategoriyi ve 50 gözlemin dağılımını hesaplayan Excel. <a class="btn kucuk" href="/dosya/owas-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Kodlar
 

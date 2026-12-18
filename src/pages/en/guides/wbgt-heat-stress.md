@@ -27,7 +27,7 @@ tool:
 <div class="ka" data-hesap="wbgt"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page WBGT form and an Excel version of the same form, with rows for ten readings during the day. <a class="btn kucuk" href="/dosya/wbgt-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page WBGT form and an Excel version of the same form, with rows for ten readings during the day. <a class="btn kucuk" href="/dosya/wbgt-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## How WBGT is calculated
 
@@ -111,7 +111,7 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 
 ## Doing the calculation in an app
 
-[Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. [Noise exposure](/en/guides/noise-exposure-calculation/), vibration and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
+[Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. [Noise exposure](/en/guides/noise-exposure-calculation/), [vibration](/en/guides/vibration-exposure-calculation/) and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
 
 ## References
 

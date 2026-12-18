@@ -20,7 +20,7 @@ tool:
 <div class="ka" data-hesap="hat"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> taktı, kişi başına yükü ve denge verimini hesaplayan Excel ve elle doldurulan PDF. İkisinde de bu rehberdeki vakayla doldurulmuş örnek var. <a class="btn kucuk" href="/dosya/hat-dengeleme-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/hat-dengeleme-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> taktı, kişi başına yükü ve denge verimini hesaplayan Excel ve elle doldurulan PDF. İkisinde de bu rehberdeki vakayla doldurulmuş örnek var. <a class="btn kucuk" href="/dosya/hat-dengeleme-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/hat-dengeleme-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Temel hesaplar
 
