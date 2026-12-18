@@ -56,6 +56,15 @@ elif [[ ! -f $PUSULA_ENV ]]; then
 fi
 unset ANAHTAR
 
+# Ölçüm sağlığı testinin anahtarı (.github/workflows/olcum-saglik.yml). Boşsa üretilir; aynı değer GitHub sırrına yazılmalı.
+# Değer ekrana basılmaz: bir kez okumak için  grep '^OLCUM_SENTETIK_ANAHTARI=' ~/ysfdurak.com/sunucu/olcum/.env | cut -d= -f2
+if ! grep -q '^OLCUM_SENTETIK_ANAHTARI=.\+' .env; then
+  sed -i '/^OLCUM_SENTETIK_ANAHTARI=/d' .env
+  [[ -z $(tail -c1 .env) ]] || echo >> .env
+  echo "OLCUM_SENTETIK_ANAHTARI=$(openssl rand -hex 32)" >> .env
+  echo "Ölçüm sağlığı anahtarı üretildi. GitHub sırrına (ysfdurak.com → OLCUM_SENTETIK_ANAHTARI) eklemeyi unutma."
+fi
+
 # Haber kanalı boşsa nöbetçinin telefon konusu kullanılır (kullanıcı zaten abone): görüş gelince sessiz kalmasın.
 if ! grep -q '^KURULUM_HABER_URL=.\+' .env; then
   NOBETCI=$(sudo grep -s '^NOBETCI_URL=https://' /etc/ysf-nobetci.env | cut -d= -f2- || true)

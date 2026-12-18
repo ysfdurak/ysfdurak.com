@@ -52,6 +52,43 @@ GitHub, 60 gün etkinlik olmayan depoda zamanlanmış iş akışlarını sessizc
 - Yeniden açmak: issue'daki bağlantı → **Enable workflow** → **Run workflow**.
 - Yerelde deneme: `GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs`
 
+## Ölçüm sağlığı (18 Aralık 2026)
+
+**Sorun:** Ölçüm panelinde iki gün sıfır ziyaret görüldü. Bu "kimse gelmedi" de olabilirdi, "ölçüm koptu" da; ayırt etmek için tarayıcıdan elle bakmak gerekti. Kesinti izleme yalnız "site açılıyor mu"ya bakıyordu: site açılıp ölçüm sessizce kopabilir (en olası yol: satır içi betiğin CSP özeti değişip `olcumKuyruk` satırının engellenmesi).
+
+**Çözüm: iki yönden izleme**
+
+```
+Ölçüm sağlığı iş akışı (07:13 ve 19:13 TR + site yayını bitince)
+  1. POST /v1/sentetik/baslat (anahtarla) → çalışma no (15 dk geçerli)
+  2. Gerçek Chromium: her ölçülen proje → <adres>?olcum=sentetik&c=<no>
+       olcum.js işareti görür → POST /v1/sentetik {proje, no, ekran, sürüm}
+       sunucu: açık bir çalışmaya bağlıysa "sentetik" tablosuna yazar (olay tablosuna asla)
+  3. GET /v1/sentetik/sonuc?c=<no> (anahtarla) → hangi projeler ulaştı
+  4. Ulaşmayan proje (bir kez yeniden denenir) → "olcum-kesintisi" issue'su (e-posta); düzelince kapanır
+
+Sunucudaki bekçi (saatlik): 26 saattir hiç sentetik kayıt yoksa ntfy + e-posta (günde bir)
+  → iş akışı durdurulsa ya da GitHub'da bozulsa da fark edilir
+```
+
+- **Panel:** `/yonetim` ana tablosunda "Ölçüm testi" sütunu: proje başına son başarılı test (✓ 3 sa önce / ✗ 30 sa önce). Bekçi kesinti görürse tablonun üstünde uyarı çıkar: o projede sıfır ziyaret güvenilir değildir.
+- **Sayımlara karışmaz:** sentetik kayıtta kimlik yok; olay tablosuna, ziyaretçi sayısına, huniye girmez (`test/sentetik.test.js`).
+- **Sahte kayıt kesintiyi gizleyemez:** tarayıcıdan gelen kayıt yalnız iş akışının anahtarla açtığı ve 15 dakikadan yeni çalışmaya bağlıysa yazılır.
+- **Issue'daki "neden":** `olcum.js sayfada çalışmıyor` (yüklenmedi/CSP), `sunucuya istek gitmedi` (CSP connect-src), `sunucu reddetti: HTTP 400/403` (proje adı ya da adres denetimi), `sayfa açılamadı`, `test çalışması açılamadı` (sunucu kapalı ya da anahtar iki tarafta farklı).
+- **Kapsam:** `sunucu/olcum/projeler.json`'da adresi olan ve kendi ölçümü olmayan bütün projeler (site dahil). Pusula kendi ölçümünü kullanır; "söz" projelerinde (Duruş, Sırdaş…) ölçüm yoktur.
+- **Cloudflare'de ayırt etmek:** iş akışının tarayıcı kimliğinde `ysfdurak-olcum-saglik` geçer; Cloudflare Analytics'te bu kimlik filtreyle çıkarılabilir.
+- **Sınır:** Gerçek ziyaretçilerin bir kısmının sayılmaması (kısmi kayıp) bununla görünmez. Bu, trafik günde 50–100 görüntülemeyi geçince Cloudflare'in sunucu tarafı sayımıyla oran karşılaştırması olarak eklenecek; bugünkü trafikte kendi ziyaretlerimiz gerçek trafiği bastırıyor.
+
+**Kurulum (bir kez):**
+1. Sunucuda anahtarı üret ve servisi yeniden başlat: `bash ~/ysfdurak.com/sunucu/kurulum-olcum.sh`
+2. Anahtarı oku: `grep '^OLCUM_SENTETIK_ANAHTARI=' ~/ysfdurak.com/sunucu/olcum/.env | cut -d= -f2`
+3. GitHub → ysfdurak.com → Settings → Secrets and variables → Actions → New repository secret: ad `OLCUM_SENTETIK_ANAHTARI`, değer 2. adımdaki.
+4. Actions → Ölçüm sağlığı → Run workflow (issue_ac: false) ile dene; sonra panelde "Ölçüm testi" sütunu ✓ olmalı.
+
+Anahtar tanımlı değilken iş akışı uyarı verip atlar, sunucudaki uçlar 404 döner, bekçi hiç kayıt görmediği için sessizdir.
+
+Yerelde deneme: `OLCUM_SENTETIK_ANAHTARI=... ISSUE_AC=false python3 scripts/olcum_saglik.py` · testler: `sunucu/olcum/test/sentetik.test.js`, `sunucu/olcum/test/tarayici_sentetik_test.py`, `scripts/test_olcum_saglik.py`.
+
 ## Cloudflare zamanlayıcısı (Aralık 2026)
 
 GitHub'ın zamanlayıcısı saatlerce gecikebiliyor: 14–15 Aralık 2026'da yukarıdaki kontrol 18 saat hiç çalışmadı, bu arada

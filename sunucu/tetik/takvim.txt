@@ -18,6 +18,7 @@
 23 5 * * *    ysfdurak.com      gorsel-fark.yml
 23 5 * * *    ysfdurak.com      statik-ajan.yml
 37 7 * * *    ysfdurak.com      is-izleme.yml
+13 7,19 * * *  ysfdurak.com      olcum-saglik.yml     # sunucu düşerse tetiklenemez ama o durumu saglik-kontrolu zaten yakalar
 
 # Pazartesi
 47 5 * * 1    destek-merkezi    ajan.yml

@@ -514,7 +514,7 @@
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
   window.olcum = {
-    surum: 9,
+    surum: 10,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';
@@ -532,6 +532,22 @@
   var bekleyen = window.olcumKuyruk || [];
   window.olcumKuyruk = { push: function (c) { var f = window.olcum[c[0]]; f && f.apply(null, c.slice(1)); } };
   bekleyen.forEach(function (c) { window.olcumKuyruk.push(c); });
+
+  // --- Ölçüm sağlığı testi (olcum.js 10, 18 Aralık 2026) ---
+  // Günlük iş akışı (ysfdurak.com → .github/workflows/olcum-saglik.yml) sayfayı ?olcum=sentetik&c=<çalışma no> ile açar.
+  // Bu sayfa "olcum.js yüklendi, proje adı doğru, sunucuya ulaşılıyor" kanıtını ayrı uca gönderir. Ölçüm akışına
+  // (kimlik, olay, sayım) hiç dokunmaz: kimlik oluşmaz, olay tablosuna yazılmaz. Sunucu, iş akışının anahtarla açmadığı
+  // çalışma numarasını kabul etmez; bu adresi elle açan birinin kaydı atılır.
+  try {
+    var sq = new URLSearchParams(location.search);
+    if (sq.get('olcum') === 'sentetik' && /^[a-f0-9]{32}$/.test(sq.get('c') || '')) {
+      setTimeout(function () {
+        try {
+          fetch(ADRES + '/v1/sentetik', { method: 'POST', body: JSON.stringify({ p: PROJE, c: sq.get('c'), s: ekranAdi || '', v: String(window.olcum.surum) }), headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(function () {});
+        } catch (e) {}
+      }, 1500);
+    }
+  } catch (e) {}
 
   if (document.body) hazirla(); else document.addEventListener('DOMContentLoaded', hazirla);
   setTimeout(function () { gonder(false); }, 3000);
