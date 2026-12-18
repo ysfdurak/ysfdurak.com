@@ -44,6 +44,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
   - **Zeynep Yıldırım**, Operasyon Direktörü · MRK
     - **Nihat Bozkurt**, Depo Müdürü (işveren vekili) · GBZ
       - **Elif Şahin**, İSG Uzmanı (B sınıfı) · GBZ · 1. vardiya
+      - **Deniz Aydın**, İşyeri Hekimi (dış hizmet) · GBZ
       - **Esra Keskin**, Kalite Uzmanı · GBZ · 1. vardiya
       - **İsmail Acar**, Kalite Uzmanı · GBZ · 3. vardiya
       - **Ayşe Karaca**, İdari İşler Uzmanı · GBZ · 1. vardiya

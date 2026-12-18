@@ -83,6 +83,7 @@ K = [
     ("K-VSEZER", "Volkan Sezer", "Marcus Lee", "İSG Uzmanı", "OHS Specialist", "İSG ve Kalite", "ANK", 1, "K-SASLAN", "uzman"),
     ("K-EKESKIN", "Esra Keskin", "Rosie King", "Kalite Uzmanı", "Quality Specialist", "İSG ve Kalite", "GBZ", 1, "K-NBOZKURT", "uzman"),
     ("K-IACAR", "İsmail Acar", "Sam Fletcher", "Kalite Uzmanı", "Quality Specialist", "İSG ve Kalite", "GBZ", 3, "K-NBOZKURT", "uzman"),
+    ("K-DAYDIN", "Deniz Aydın", "Emily Ross", "İşyeri Hekimi (dış hizmet)", "Occupational Physician (external)", "İSG ve Kalite", "GBZ", None, "K-NBOZKURT", "uzman"),
     ("K-AKARACA", "Ayşe Karaca", "Julia Hunt", "İdari İşler Uzmanı", "Facilities Specialist", "İdari İşler", "GBZ", 1, "K-NBOZKURT", "uzman"),
     ("K-MBULUT", "Mehmet Bulut", "Paul Dixon", "İdari İşler Uzmanı", "Facilities Specialist", "İdari İşler", "GBZ", 1, "K-NBOZKURT", "uzman"),
     ("K-SYAVUZ", "Sibel Yavuz", "Anna Pierce", "İdari İşler Uzmanı", "Facilities Specialist", "İdari İşler", "GBZ", 2, "K-NBOZKURT", "uzman"),
