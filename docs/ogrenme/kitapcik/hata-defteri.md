@@ -2362,6 +2362,39 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `araclar/inceleme/multi-lens-review/references/patterns.md` (H grubu) ve `araclar/inceleme/multi-lens-review/SKILL.md` (Method fit). Uzman yorumu otomatikleşemez; geri bildirim düğmesi her projede var.
 **Anahtar:** yöntem uygunluğu, geçerlilik aralığı, REBA, RULA, uzman görüşü, çok gözlü tarama
 
+### Pusula'da aylık tekrar ay sonunda kalıcı kayıyordu (31 Ocak → 28 Şubat → 28 Mart)
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** Pusula · `src/shared/recurrence.js` › `step()`, `recurringCopy()`
+**Ne oldu:** Ayın 31'inde aylık tekrarlanan iş (ay sonu sayımı, kapanış) Şubat'ta 28'ine çekiliyor, sonraki bütün aylarda da 28'inde kalıyordu: Mart'tan sonra iş her ay 2-3 gün erken açılıyordu.
+**Kök neden:** Sonraki termin bir önceki kopyanın gününden hesaplanıyordu; kısa ayda kırpılan gün asıl hedefin yerine geçti. Var olan test yalnız ilk adımı (31 Ocak → 28 Şubat) deniyordu.
+**Nasıl yakalandı:** Kör test ön kontrolü (tarih kenar durumları kuralı).
+**Düzeltme:** İşe `recurrenceDay` (1-31) eklendi; kopya hedef günü taşır, kısa ayda yalnız o ay kırpılır.
+**Kural:** Takvim tekrarında hedef gün ayrı saklanır, bir önceki sonuçtan türetilmez. Testi en az üç ardışık adımı ve artık yılı dener.
+**Koruma:** `pusula-is-takip/tests/unit/recurrence.test.js` › "aylık tekrar ay sonunda kalıcı kaymaz" (eski kodda kırmızı olduğu denendi), her PR'da.
+**Anahtar:** tekrar, aylık, ay sonu, 31, şubat, takvim, Pusula, kör test
+
+### Pusula'da ekip üyesi başkasına atanmış işi kapatabiliyor
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** Pusula · `src/shared/workspaceService.js` › `assertPermittedChanges`, `src/shared/taskCommands.js` › `changeStatus` (ekran, API ve MCP `durum_degistir`)
+**Ne oldu:** Ali (düzenleyici), Ayşe'ye atanmış "forklift günlük kontrol" işini yalnız görebildiği için "tamamlandı"ya çekebildi (canlı istekle 200). Sahada bu, yapılmamış bir kontrolün yapılmış görünmesi demek.
+**Kök neden:** Değişiklik izni görünürlükle aynı sayılıyor; sorumlu ya da ekip lideri denetimi yok. Nabız'daki "aynı satırda başkasının adına işlem" kaydıyla aynı kalıp.
+**Nasıl yakalandı:** Kör test ön testi, yetki adımı: ekranda değil doğrudan istekle denendi.
+**Düzeltme:** Kullanıcı kararı: durumu yalnız sorumlu, koordinatör, işin ekibinin lideri ve alan yöneticisi değiştirir; diğer üyeler yorum yazar; sorumlusuz iş kendini sorumlu yazan tarafından üstlenilir. `canChangeStatus` `assertPermittedChanges` içinde (ekran, API, MCP tek yol); ekranda başkasının işinde statü menüsü kapalı (pusula-is-takip#75).
+**Kural:** Yetki denetiminde "görebiliyor mu" ile "değiştirebilir mi" ayrı sorulur; statü değişikliği sorumluya, ekip liderine ve yöneticiye açıktır.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "durum: başkasına atanmış işi ekip üyesi kapatamaz" (eski kodda kırmızı), her PR'da; kör test ön testinin 4. adımı (doğrudan istek) her projede.
+**Anahtar:** yetki, statü, başkasının işi, sorumlu, ekip lideri, MCP, Pusula, kör test
+
+### Pusula'da kişi bazlı iş yükü bütün ekip üyelerine açık
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** Pusula · Ekip panosu › "Ekipte iş dağılımı" (kişi başına açık iş, kalan emek, "yüklü" işareti, zamanında tamamlama) ve MCP `ekip_durumu` › `isYuku`
+**Ne oldu:** Sıradan çalışan Ali, Ekip panosunda Ayşe'nin açık iş sayısını ve kalan emeğini görüyordu. 18 Aralık kuralına göre kişiyi değerlendiren ekranları yalnız yönetici ve (kendi ekibi için) ekip lideri görür.
+**Kök neden:** Pano ve MCP özeti görünür işlerden kişi kırılımı üretiyor; rol ayrımı yalnız işin görünürlüğüne bakıyor, ölçünün kimi değerlendirdiğine bakmıyor.
+**Nasıl yakalandı:** Kör test ön testi, "kim görmeli" adımı (çalışan hesabıyla ekran ve MCP).
+**Düzeltme:** Kullanıcı kararı: üye görmez, kendi işini Benim panom'da görür; ekip lideri kendi ekibini, alan yöneticisi herkesi görür. `workloadPeople` kişileri belirler, kişi kırılımı hesapta da süzülür; MCP `ekip_durumu` üyeye `isYuku` göndermez (pusula-is-takip#75).
+**Kural:** Kişi kırılımlı ölçü (yük, hız, zamanında oranı) üretilirken "bu kimi değerlendiriyor, kim görmeli" sorulur; gizleme sunucuda yapılır.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "kişi bazlı iş yükü: yönetici herkesi, ekip lideri kendi ekibini görür, üye görmez" (eski kodda kırmızı), her PR'da; ön testin 4. adımı her projede.
+**Anahtar:** yetki, iş yükü, kişi değerlendirme, ekip panosu, MCP, Pusula, kör test
+
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
@@ -3342,6 +3375,28 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** mevzuat, İSG eğitimi, 33212, senaryo içeriği, anlatıcı ve karakter, puanlama, Diyalog
 
 ## Arayüz
+
+### Pusula'da sayı alanı fare tekerleğiyle değişiyordu; ekran testi kurulmamıştı (tekrar: Emanet, İvme, Duruş)
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** Pusula · iş formu › "Tahmini dakika", tekrar ayarı › "En çok gün" (`ModalHost.jsx`, `type="number"`)
+**Ne oldu:** Odaktaki sayı alanında sayfayı kaydırmak değeri değiştiriyordu (60 → 57 dk). Kural ortak ekran testinde vardı ama Pusula'da `tests/ekran/` olmadığı için koşmuyordu.
+**Kök neden:** İvme'deki kaydın aynısı: ortak kural yalnız `tests/ekran/` olan depolarda çalışıyor.
+**Nasıl yakalandı:** Kör test ön kontrolü (hata defteri kuralları projeye uygulanırken).
+**Düzeltme:** `src/main.jsx`: belge düzeyinde tekerlek dinleyicisi odaktaki sayı alanını odaktan çıkarır.
+**Kural:** İvme kaydındaki kural; ek olarak ön test, ekran testi olmayan arayüzlü depoyu bulgu sayar.
+**Koruma:** `tests/ekran/ekran.json` (`duzen`) Pusula'ya eklenince her PR'da; o güne dek ön kontrol adımı.
+**Anahtar:** sayı alanı, tekerlek, ekran testi, Pusula, kör test
+
+### Pusula'da ilk görev ekipten gizli düşüyor: hızlı ekleme varsayılanı "Kişisel işler · Bana ata"
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** Pusula · Benim panom ve Ekip panosu › Hızlı iş ekle
+**Ne oldu:** Yeni yönetici Ekip panosunda ("Ekibin bir bakışta") hızlı eklemeye yazdığında iş ekibe değil kişisel işlere düşüyor; ekip görmüyor. Ekip seçeneği kapalı bir ayrıntıda. Düzeltirken ikinci hata çıktı: etiket "Sevkiyat" yazarken iş ekipsiz kaydediliyordu (bileşen ekranda gösterdiği varsayılanı göndermiyordu).
+**Kök neden:** Hızlı ekleme varsayılanı panodan bağımsız; Ekip panosunda da kişisel.
+**Nasıl yakalandı:** Kör test ön testi, alanı bilmeyen yeni kullanıcı turu.
+**Düzeltme:** Kullanıcı kararı: Ekip panosunda varsayılan, kullanıcının üyesi olduğu ilk ekip; Benim panom kişisel kalır. `QuickCreate` ekranda yazan ekibi gönderir (pusula-is-takip#75).
+**Kural:** Hızlı giriş varsayılanı bulunduğu ekranın kapsamına uyar; ekranda "kime görünecek" açıkça yazar. Varsayılanı gösteren bileşen kaydederken de aynı değeri gönderir; etiket ile kayıt ayrı yerden hesaplanmaz.
+**Koruma:** Otomatik değil: Pusula'da `tests/ekran/` henüz yok; eklenince `rastgele` › kural "Ekip panosunda eklenen iş ekipte görünür". O güne dek ön testin yeni kullanıcı adımı (yerelde başka üyeyle doğrulandı).
+**Anahtar:** hızlı ekleme, varsayılan, kişisel iş, ekip panosu, yeni kullanıcı, Pusula
 
 ### Telefonda tablo kelimeleri ortadan bölüyordu
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-17 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
