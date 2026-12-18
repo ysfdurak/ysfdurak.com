@@ -195,6 +195,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 1 (değerlendirici ve yönetici reddi) ve bölüm 7 (demoda ekip lideri ve en az 3 kişi), `ivme-oneri-kaizen/tests/vitrin.integration.cjs` (yeni örnek kişi girişte eklenir), her PR'da.
 **Anahtar:** adına giriş, rol, ekip lideri, demo verisi, saha turu, İvme, kör test
 
+### İvme demo verisinde destek birimi rastgele, öneriler tekrarlı, rol yapısı sahaya uymuyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** İvme · `scripts/test-verisi/uret.ts`, `katalog.ts`, `lib/vitrin/*.json`
+**Ne oldu:** "Kasa tedariki" aksiyonu BT'yi bekliyordu ve BT talep numarası (INC-) taşıyordu; "El terminali ekranını hazırla" Satın Alma'yı bekliyordu. 120 örnek önerinin yalnız 31 başlığı farklıydı, biri 9 kez geçiyordu; mükerrer öneri yakalayan bir sistemin demosu aynı öneriyi dokuz kez kabul etmiş görünüyordu. Bölüm sorumlusu operasyon personeliydi, kazancı ayrı bir kişi giriyordu; sahada ise bölüm sorumlusu operasyon müdürüne bağlı süreç geliştirmecidir ve kazancı o girer.
+**Kök neden:** Üretici destek birimini `pick(["IT", "Teknik İşler", "Satın Alma"])` ile içerikten bağımsız seçiyordu; öneriyi 35 kayıtlık katalogdan geri koyarak çekiyordu. Rol yapısı sahaya sorulmadan kurulmuştu. Sonradan yapılan düzeltmeler (ekip lideri, aylık kazanç, puan tablosu geçişi) üreticiye değil veriye elle işlenmişti; veri yeniden üretilince kaybolacaklardı.
+**Nasıl yakalandı:** Kör test, saha turu (Yusuf: "kasa tedariki destek beklenen bölüm BT, saçma"); tekrarlar, düzeltme yapılırken veri bütünüyle taranınca bulundu.
+**Düzeltme:** 93 yeni katalog önerisi (toplam 128) ve geri koymadan çekme; destek birimi `destek.ts` kuralıyla açık aksiyondan; bölüm sorumluları operasyon müdürüne bağlı süreç geliştirmeciler, kazancı onlar girer; elle yamalar üreticiye ve kurala göre seçen geçiş betiğine taşındı (ivme-oneri-kaizen #86).
+**Kural:** Örnek veri sahada mantıklı olmalı: rastgele seçim yalnız anlamca eşdeğer seçenekler arasında yapılır, ilişkili alan (birim, sınıf, sorumlu, ön ek) içerikten türetilir. Kayıtlar tekil olur, tekrar yalnız bilerek ve işaretli olur. Veride yapılan her düzeltme üreticiye de yazılır; veri elle yamanmaz. Rol ve onay yapısı alan uzmanına sorularak kurulur.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 11 (tekil başlık, destek birimi ve talep ön eki, kazancı giren ve onaylayan), her PR'da. Portföy geneli için demo verisi denetimi planlandı (yol haritası).
+**Anahtar:** örnek veri, demo verisi, üretici, rastgele, tekrar, mükerrer, destek birimi, gerçekçilik, İvme, kör test
+
 ### İvme'de aksiyon nedensiz yeniden açılıyor, kazancın kime geçtiği söylenmiyordu
 **Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** İvme · `lib/workflow.ts › actionUpdate` (Başlamadı), `app/page.tsx` aksiyon kapatma penceresi ve Yeniden aç düğmesi
