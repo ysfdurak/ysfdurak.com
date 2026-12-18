@@ -5280,6 +5280,86 @@
   },
   {
    "sira": 214,
+   "baslik": "Pusula'da aylık tekrar ay sonunda kalıcı kayıyordu (31 Ocak → 28 Şubat → 28 Mart)",
+   "bolum": "Ürün ve iş mantığı",
+   "proje": [
+    "pusula-is-takip"
+   ],
+   "tarih": "2026-12-18",
+   "ciddiyet": "yuksek",
+   "bulan": "on-kontrol",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Takvim tekrarında hedef gün ayrı saklanır, bir önceki sonuçtan türetilmez. Testi en az üç ardışık adımı ve artık yılı dener.",
+   "koruma": "`pusula-is-takip/tests/unit/recurrence.test.js` › \"aylık tekrar ay sonunda kalıcı kaymaz\" (eski kodda kırmızı olduğu denendi), her PR'da.",
+   "anahtar": [
+    "tekrar",
+    "aylık",
+    "ay sonu",
+    "31",
+    "şubat",
+    "takvim",
+    "Pusula",
+    "kör test"
+   ]
+  },
+  {
+   "sira": 215,
+   "baslik": "Pusula'da ekip üyesi başkasına atanmış işi kapatabiliyor",
+   "bolum": "Ürün ve iş mantığı",
+   "proje": [
+    "pusula-is-takip"
+   ],
+   "tarih": "2026-12-18",
+   "ciddiyet": "kritik",
+   "bulan": "on-kontrol",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Yetki denetiminde \"görebiliyor mu\" ile \"değiştirebilir mi\" ayrı sorulur; statü değişikliği sorumluya, ekip liderine ve yöneticiye açıktır.",
+   "koruma": "Karar sonrası `tests/server/` altında \"başkasının işini kapatma 403\" testi (API ve MCP); o güne dek kör test ön testinin 4. adımı (doğrudan istek) her projede.",
+   "anahtar": [
+    "yetki",
+    "statü",
+    "başkasının işi",
+    "sorumlu",
+    "ekip lideri",
+    "MCP",
+    "Pusula",
+    "kör test"
+   ]
+  },
+  {
+   "sira": 216,
+   "baslik": "Pusula'da kişi bazlı iş yükü bütün ekip üyelerine açık",
+   "bolum": "Ürün ve iş mantığı",
+   "proje": [
+    "pusula-is-takip"
+   ],
+   "tarih": "2026-12-18",
+   "ciddiyet": "kritik",
+   "bulan": "on-kontrol",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Kişi kırılımlı ölçü (yük, hız, zamanında oranı) üretilirken \"bu kimi değerlendiriyor, kim görmeli\" sorulur; gizleme sunucuda yapılır.",
+   "koruma": "Karar sonrası `tests/server/` ve MCP testinde çalışan hesabıyla `isYuku` yok denetimi; ön testin 4. adımı her projede.",
+   "anahtar": [
+    "yetki",
+    "iş yükü",
+    "kişi değerlendirme",
+    "ekip panosu",
+    "MCP",
+    "Pusula",
+    "kör test"
+   ]
+  },
+  {
+   "sira": 217,
    "baslik": "Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5312,7 +5392,7 @@
    ]
   },
   {
-   "sira": 215,
+   "sira": 218,
    "baslik": "Sonradan eklenen düğme üst çubuğu telefonda taşırdı",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5339,7 +5419,7 @@
    ]
   },
   {
-   "sira": 216,
+   "sira": 219,
    "baslik": "Rapor izleyicisi kullanıcı listesini ve herkesin işlem kaydını görüyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5366,7 +5446,7 @@
    ]
   },
   {
-   "sira": 217,
+   "sira": 220,
    "baslik": "Ekibi seçilmemiş iş alandaki herkese açıktı; yetki değişikliği ekranda görünmüyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5394,7 +5474,7 @@
    ]
   },
   {
-   "sira": 218,
+   "sira": 221,
    "baslik": "Paket taraması imaja giren araçları görmüyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5422,7 +5502,7 @@
    ]
   },
   {
-   "sira": 219,
+   "sira": 222,
    "baslik": "Aynı anda gönderilen PIN denemeleri kilidi aştı",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5454,7 +5534,7 @@
    ]
   },
   {
-   "sira": 220,
+   "sira": 223,
    "baslik": "Kurum girişinde başkasının giriş bağlantısı oturum açıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5481,7 +5561,7 @@
    ]
   },
   {
-   "sira": 221,
+   "sira": 224,
    "baslik": "Tek bir bozuk adres ölçüm servisini kapatıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5506,7 +5586,7 @@
    ]
   },
   {
-   "sira": 222,
+   "sira": 225,
    "baslik": "Yedekteki seviye alanı ana sayfaya HTML olarak giriyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5530,7 +5610,7 @@
    ]
   },
   {
-   "sira": 223,
+   "sira": 226,
    "baslik": "\"Gönderilmez\" denen yanıtlar gönderildi",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5553,7 +5633,7 @@
    ]
   },
   {
-   "sira": 224,
+   "sira": 227,
    "baslik": "\"Veri dışarı gitmez\" taraması dokuz projede yanlış YÜKSEK alarm verdi",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5578,7 +5658,7 @@
    ]
   },
   {
-   "sira": 225,
+   "sira": 228,
    "baslik": "Ölçümü kapatan site sahibi diğer projelerde sayılmaya devam etti",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5605,7 +5685,7 @@
    ]
   },
   {
-   "sira": 226,
+   "sira": 229,
    "baslik": "Yönetici anonim önerenin ödülünü görebiliyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5627,7 +5707,7 @@
    ]
   },
   {
-   "sira": 227,
+   "sira": 230,
    "baslik": "Docker portları güvenlik duvarını atlıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5649,7 +5729,7 @@
    ]
   },
   {
-   "sira": 228,
+   "sira": 231,
    "baslik": "Tarama boş depoyu temiz sayıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5671,7 +5751,7 @@
    ]
   },
   {
-   "sira": 229,
+   "sira": 232,
    "baslik": "Cloudflare e-posta gizlemeye güvenmek",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5693,7 +5773,7 @@
    ]
   },
   {
-   "sira": 230,
+   "sira": 233,
    "baslik": "CSP'de 'unsafe-inline' ilk sürümden beri kaldı",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5720,7 +5800,7 @@
    ]
   },
   {
-   "sira": 231,
+   "sira": 234,
    "baslik": "Araç kimliği HTML özniteliğine kaçışsız yazılıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5744,7 +5824,7 @@
    ]
   },
   {
-   "sira": 232,
+   "sira": 235,
    "baslik": "Beyaz liste .assetsignore güvenlik taramasında yanlış alarm verdi",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5767,7 +5847,7 @@
    ]
   },
   {
-   "sira": 233,
+   "sira": 236,
    "baslik": "CodeQL ilk taramada döngü sayfası ve test yardımcısında uyarı verdi",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5790,7 +5870,7 @@
    ]
   },
   {
-   "sira": 234,
+   "sira": 237,
    "baslik": "Bağlantı parolası devir belgesine yazıldı",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5816,7 +5896,7 @@
    ]
   },
   {
-   "sira": 235,
+   "sira": 238,
    "baslik": "Gizli bilgi maskelemesi yalnız bir çıktı yolunu ve bildiği adları kapsıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5846,7 +5926,7 @@
    ]
   },
   {
-   "sira": 236,
+   "sira": 239,
    "baslik": "Yeşil \"açık kalan değer yok\" yazısı, değer başka yazılışla açıkken çıkıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5874,7 +5954,7 @@
    ]
   },
   {
-   "sira": 237,
+   "sira": 240,
    "baslik": "Word ve PowerPoint'te metin parçaları yapışık okununca ad bulunamıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5900,7 +5980,7 @@
    ]
   },
   {
-   "sira": 238,
+   "sira": 241,
    "baslik": "\"1 görsel temizlendi\" denirken resmin baytları dosyada duruyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5926,7 +6006,7 @@
    ]
   },
   {
-   "sira": 239,
+   "sira": 242,
    "baslik": "Örnek verinin anahtarı kullanıcının verisine karışıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5950,7 +6030,7 @@
    ]
   },
   {
-   "sira": 240,
+   "sira": 243,
    "baslik": "Belirsiz sayı bildirimi gerçek sayfa adını yapay zekâya yazıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -5974,7 +6054,7 @@
    ]
   },
   {
-   "sira": 241,
+   "sira": 244,
    "baslik": "Excel sayı biçimi gizlenen adı taşıyordu",
    "bolum": "Güvenlik ve gizlilik",
    "proje": [
@@ -6000,7 +6080,7 @@
    ]
   },
   {
-   "sira": 242,
+   "sira": 245,
    "baslik": "Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6025,7 +6105,7 @@
    ]
   },
   {
-   "sira": 243,
+   "sira": 246,
    "baslik": "Kurulum betiği kendini güncelledi ama eski sürümüyle çalışmaya devam etti",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6050,7 +6130,7 @@
    ]
   },
   {
-   "sira": 244,
+   "sira": 247,
    "baslik": "Ölçüm sıfır gösterdi; \"kimse gelmedi\" mi \"ölçüm koptu\" mu ayırt edilemedi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6076,7 +6156,7 @@
    ]
   },
   {
-   "sira": 245,
+   "sira": 248,
    "baslik": "Windows sürümü web'in gerisinde kaldı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6101,7 +6181,7 @@
    ]
   },
   {
-   "sira": 246,
+   "sira": 249,
    "baslik": "Küçük bir metin silme işi CSP özetini eskitti, Kesit SQL açılmaz oldu (tekrar)",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6123,7 +6203,7 @@
    ]
   },
   {
-   "sira": 247,
+   "sira": 250,
    "baslik": "Cloudflare'e taşınan PWA çevrimdışı açılmazdı: index.html yönlendirmesi önbelleğe giriyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6152,7 +6232,7 @@
    ]
   },
   {
-   "sira": 248,
+   "sira": 251,
    "baslik": "Toplu adres değişimi Pusula'nın demo bağlantısını da Kesit adresine çevirdi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6177,7 +6257,7 @@
    ]
   },
   {
-   "sira": 249,
+   "sira": 252,
    "baslik": "Gece ajanı Destek'e dört gece giremedi: yük bütün demo alanlarını doldurmuştu (tekrar)",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6204,7 +6284,7 @@
    ]
   },
   {
-   "sira": 250,
+   "sira": 253,
    "baslik": "Zimmet demo alanını her açışta bütün şemayı yeniden derliyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6232,7 +6312,7 @@
    ]
   },
   {
-   "sira": 251,
+   "sira": 254,
    "baslik": "Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6258,7 +6338,7 @@
    ]
   },
   {
-   "sira": 252,
+   "sira": 255,
    "baslik": "Kurum paketi lisans dosyası yoksa sessizce lisanssız çıkacaktı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6283,7 +6363,7 @@
    ]
   },
   {
-   "sira": 253,
+   "sira": 256,
    "baslik": "Aynı compose adı başka projeyi durdurabiliyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6306,7 +6386,7 @@
    ]
   },
   {
-   "sira": 254,
+   "sira": 257,
    "baslik": "Yük altında kullanımdaki veritabanı bağlantısı kapanıyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6330,7 +6410,7 @@
    ]
   },
   {
-   "sira": 255,
+   "sira": 258,
    "baslik": "Geç gelen cevap yeni ekranı eziyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6352,7 +6432,7 @@
    ]
   },
   {
-   "sira": 256,
+   "sira": 259,
    "baslik": "Zamanlanmış iş akışları sessizce duruyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6374,7 +6454,7 @@
    ]
   },
   {
-   "sira": 257,
+   "sira": 260,
    "baslik": "cron saat dilimi karışıklığı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6396,7 +6476,7 @@
    ]
   },
   {
-   "sira": 258,
+   "sira": 261,
    "baslik": "compose down hiçbir şey yapmadan bitti",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6419,7 +6499,7 @@
    ]
   },
   {
-   "sira": 259,
+   "sira": 262,
    "baslik": "Çok iş parçacıklı Python bellekte şişiyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6441,7 +6521,7 @@
    ]
   },
   {
-   "sira": 260,
+   "sira": 263,
    "baslik": "Demo alanı veritabanını her istekte açıp kapatmak",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6464,7 +6544,7 @@
    ]
   },
   {
-   "sira": 261,
+   "sira": 264,
    "baslik": "Tek dosyalık depolama ölçekte çöktü",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6486,7 +6566,7 @@
    ]
   },
   {
-   "sira": 262,
+   "sira": 265,
    "baslik": "Önizleme derlemesi üretim ayarını devraldı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6508,7 +6588,7 @@
    ]
   },
   {
-   "sira": 263,
+   "sira": 266,
    "baslik": "Yeni özellik ekipman kartını yavaşlattı, girişteki hata bunu gizledi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6533,7 +6613,7 @@
    ]
   },
   {
-   "sira": 264,
+   "sira": 267,
    "baslik": "Yeni iş kuralı gece ölçümünde %5 hata göründü",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6558,7 +6638,7 @@
    ]
   },
   {
-   "sira": 265,
+   "sira": 268,
    "baslik": "Ölçüm iş kuralı reddini hata saydı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6580,7 +6660,7 @@
    ]
   },
   {
-   "sira": 266,
+   "sira": 269,
    "baslik": "\"7 gün\" aslında 8 günü kapsıyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6602,7 +6682,7 @@
    ]
   },
   {
-   "sira": 267,
+   "sira": 270,
    "baslik": "Dependabot güvenlik güncellemeleri günlerce düştü",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6624,7 +6704,7 @@
    ]
   },
   {
-   "sira": 268,
+   "sira": 271,
    "baslik": "Eski Python'da kurulum anlaşılmaz hatayla bitti",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6647,7 +6727,7 @@
    ]
   },
   {
-   "sira": 269,
+   "sira": 272,
    "baslik": "Tarayıcı testi Pyodide yüklemesinde ara sıra düşüyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6669,7 +6749,7 @@
    ]
   },
   {
-   "sira": 270,
+   "sira": 273,
    "baslik": "Konteyner UTC iken vardiya 3 saat kaydı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6692,7 +6772,7 @@
    ]
   },
   {
-   "sira": 271,
+   "sira": 274,
    "baslik": "Hız sınırı testi dakika sınırında kırmızıya düştü",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6714,7 +6794,7 @@
    ]
   },
   {
-   "sira": 272,
+   "sira": 275,
    "baslik": "Sınırı aşan gövdede 413 gitmeden bağlantı koptu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6737,7 +6817,7 @@
    ]
   },
   {
-   "sira": 273,
+   "sira": 276,
    "baslik": "Cloudflare RUM panelde açık göründü ama hiç ölçmedi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6761,7 +6841,7 @@
    ]
   },
   {
-   "sira": 274,
+   "sira": 277,
    "baslik": "Görsel fark testi her gece kırmızıydı, gerçek bulgu gürültüde kaldı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6785,7 +6865,7 @@
    ]
   },
   {
-   "sira": 275,
+   "sira": 278,
    "baslik": "Tetikçi kodu birleşti ama sunucuya kurulmadı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6808,7 +6888,7 @@
    ]
   },
   {
-   "sira": 276,
+   "sira": 279,
    "baslik": "Satır bazlı depolamadan sonra da kurum kabı tıkandı: okuma yolları bütün veriyi geziyordu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6838,7 +6918,7 @@
    ]
   },
   {
-   "sira": 277,
+   "sira": 280,
    "baslik": "Yük senaryosu bin kişiyi iki dakikada bir yeniden şifreyle soktu",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6864,7 +6944,7 @@
    ]
   },
   {
-   "sira": 278,
+   "sira": 281,
    "baslik": "Ajan yük testi kabına Host denetimi yüzünden giremedi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6890,7 +6970,7 @@
    ]
   },
   {
-   "sira": 279,
+   "sira": 282,
    "baslik": "Yük senaryosu demonun günlük sınırını doldurdu, ajan giremedi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6915,7 +6995,7 @@
    ]
   },
   {
-   "sira": 280,
+   "sira": 283,
    "baslik": "Bağımlı iki zaman ayrı ayrı alındı, CI aralıklı kırmızı",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6940,7 +7020,7 @@
    ]
   },
   {
-   "sira": 281,
+   "sira": 284,
    "baslik": "Miniflare 5 ve Vite eklentisi 2 yapılandırma biçimini değiştirdi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6965,7 +7045,7 @@
    ]
   },
   {
-   "sira": 282,
+   "sira": 285,
    "baslik": "Atanmış işi başkası kapatabiliyordu; tarama \"yapabiliyorum\" diye geçti",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -6992,7 +7072,7 @@
    ]
   },
   {
-   "sira": 283,
+   "sira": 286,
    "baslik": "Personel kodu olan amirin bulgusu \"başkası yazdı\" diye reddedildi (tekrar: kodsuz test kişisi)",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -7020,7 +7100,7 @@
    ]
   },
   {
-   "sira": 284,
+   "sira": 287,
    "baslik": "Arayüz değişti, yük senaryosu eski kaldı: ajan her gece 30 sn bekledi",
    "bolum": "Sunucu, yük ve yayın",
    "proje": [
@@ -7047,7 +7127,7 @@
    ]
   },
   {
-   "sira": 285,
+   "sira": 288,
    "baslik": "Aydınlatma referansında iki iş tek satırda birleşmiş, düzgünlük değeri yanlış",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7075,7 +7155,7 @@
    ]
   },
   {
-   "sira": 286,
+   "sira": 289,
    "baslik": "Soru bankası hata defterinin gerisinde kaldı, CI görmedi",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7100,7 +7180,7 @@
    ]
   },
   {
-   "sira": 287,
+   "sira": 290,
    "baslik": "Uygulama sadeleşti, rehberler eski ekranı anlatmaya devam etti",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7124,7 +7204,7 @@
    ]
   },
   {
-   "sira": 288,
+   "sira": 291,
    "baslik": "Rehber görselleri düzeltilmiş hesabın eski sonucunu göstermeye devam etti",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7149,7 +7229,7 @@
    ]
   },
   {
-   "sira": 289,
+   "sira": 292,
    "baslik": "Tanıtım videosunun kaynağı yalnız bir sohbetin geçici klasöründeydi",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7173,7 +7253,7 @@
    ]
   },
   {
-   "sira": 290,
+   "sira": 293,
    "baslik": "Doğrulayıcıların ders listesi c28'de kaldı; iki ders dosyası hiç denetlenmedi",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7196,7 +7276,7 @@
    ]
   },
   {
-   "sira": 291,
+   "sira": 294,
    "baslik": "Belgelerde eskimiş sayılar",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7220,7 +7300,7 @@
    ]
   },
   {
-   "sira": 292,
+   "sira": 295,
    "baslik": "Doğrulanmamış iddia el kitabına giriyordu",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7242,7 +7322,7 @@
    ]
   },
   {
-   "sira": 293,
+   "sira": 296,
    "baslik": "Yeni ürün kararı bütün belgelere yayılmadı (tekrar)",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7265,7 +7345,7 @@
    ]
   },
   {
-   "sira": 294,
+   "sira": 297,
    "baslik": "Ortak kitapçıklar yüzeysel kaldı",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7289,7 +7369,7 @@
    ]
   },
   {
-   "sira": 295,
+   "sira": 298,
    "baslik": "Soru bankası çok satırlı cevapları yarım aldı",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7311,7 +7391,7 @@
    ]
   },
   {
-   "sira": 296,
+   "sira": 299,
    "baslik": "Yeni kurala var olan kural numarası verildi",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7332,7 +7412,7 @@
    ]
   },
   {
-   "sira": 297,
+   "sira": 300,
    "baslik": "REBA rehberi \"Tabloda kesiştirilir\" diyordu, tablo sayfada yoktu",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7359,7 +7439,7 @@
    ]
   },
   {
-   "sira": 298,
+   "sira": 301,
    "baslik": "300 benzer kelime sayfası birlikte dizine verildi, 293'ü kuyrukta kaldı",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7385,7 +7465,7 @@
    ]
   },
   {
-   "sira": 299,
+   "sira": 302,
    "baslik": "Aynı iddia sitede iki farklı sayıyla yazıldı",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7410,7 +7490,7 @@
    ]
   },
   {
-   "sira": 300,
+   "sira": 303,
    "baslik": "Rehber metni görselinden ve kendi ölçeğinden ayrıştı",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7437,7 +7517,7 @@
    ]
   },
   {
-   "sira": 301,
+   "sira": 304,
    "baslik": "Hangi uygulamanın neyi okuduğunu hafızadan yazdım",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7463,7 +7543,7 @@
    ]
   },
   {
-   "sira": 302,
+   "sira": 305,
    "baslik": "Senaryonun anlatıcısı eski periyodu kural gibi yazdı, yanlış pratiğin doğrusu raporda yoktu",
    "bolum": "Belge ve içerik doğruluğu",
    "proje": [
@@ -7489,7 +7569,56 @@
    ]
   },
   {
-   "sira": 303,
+   "sira": 306,
+   "baslik": "Pusula'da sayı alanı fare tekerleğiyle değişiyordu; ekran testi kurulmamıştı (tekrar: Emanet, İvme, Duruş)",
+   "bolum": "Arayüz",
+   "proje": [
+    "pusula-is-takip"
+   ],
+   "tarih": "2026-12-18",
+   "ciddiyet": "yuksek",
+   "bulan": "on-kontrol",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "İvme kaydındaki kural; ek olarak ön test, ekran testi olmayan arayüzlü depoyu bulgu sayar.",
+   "koruma": "`tests/ekran/ekran.json` (`duzen`) Pusula'ya eklenince her PR'da; o güne dek ön kontrol adımı.",
+   "anahtar": [
+    "sayı alanı",
+    "tekerlek",
+    "ekran testi",
+    "Pusula",
+    "kör test"
+   ]
+  },
+  {
+   "sira": 307,
+   "baslik": "Pusula'da ilk görev ekipten gizli düşüyor: hızlı ekleme varsayılanı \"Kişisel işler · Bana ata\"",
+   "bolum": "Arayüz",
+   "proje": [
+    "pusula-is-takip"
+   ],
+   "tarih": "2026-12-18",
+   "ciddiyet": "orta",
+   "bulan": "kor-test-yeni-kullanici",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Hızlı giriş varsayılanı bulunduğu ekranın kapsamına uyar; ekranda \"kime görünecek\" açıkça yazar.",
+   "koruma": "Ekran testine (`rastgele` › kural \"Ekip panosunda eklenen iş ekipte görünür\") eklenecek.",
+   "anahtar": [
+    "hızlı ekleme",
+    "varsayılan",
+    "kişisel iş",
+    "ekip panosu",
+    "yeni kullanıcı",
+    "Pusula"
+   ]
+  },
+  {
+   "sira": 308,
    "baslik": "Telefonda tablo kelimeleri ortadan bölüyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -7514,7 +7643,7 @@
    ]
   },
   {
-   "sira": 304,
+   "sira": 309,
    "baslik": "Kurum girişinde doğru şifreden sonra ekran takıldı",
    "bolum": "Arayüz",
    "proje": [
@@ -7539,7 +7668,7 @@
    ]
   },
   {
-   "sira": 305,
+   "sira": 310,
    "baslik": "Sayfayı kaydırınca sayı alanındaki değer değişti (tekrar: Duruş)",
    "bolum": "Arayüz",
    "proje": [
@@ -7568,7 +7697,7 @@
    ]
   },
   {
-   "sira": 306,
+   "sira": 311,
    "baslik": "İngilizce ekran telefonda tek sözcüklük sütuna sıkıştı",
    "bolum": "Arayüz",
    "proje": [
@@ -7593,7 +7722,7 @@
    ]
   },
   {
-   "sira": 307,
+   "sira": 312,
    "baslik": "Sınama 390 pikselde temizdi, 360 pikselde yazılar taşıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -7617,7 +7746,7 @@
    ]
   },
   {
-   "sira": 308,
+   "sira": 313,
    "baslik": "Excel'de sayılar metin yazıldı, köşelerinde uyarı üçgeni çıktı",
    "bolum": "Arayüz",
    "proje": [
@@ -7641,7 +7770,7 @@
    ]
   },
   {
-   "sira": 309,
+   "sira": 314,
    "baslik": "Rehberdeki form, uygulamadaki formdan başkaydı",
    "bolum": "Arayüz",
    "proje": [
@@ -7668,7 +7797,7 @@
    ]
   },
   {
-   "sira": 310,
+   "sira": 315,
    "baslik": "Sadeleştirme, yeni kullanıcının videoyu taramasını kilitledi",
    "bolum": "Arayüz",
    "proje": [
@@ -7693,7 +7822,7 @@
    ]
   },
   {
-   "sira": 311,
+   "sira": 316,
    "baslik": "\"Kaydedildi\" yazdı, kayıt listede yoktu",
    "bolum": "Arayüz",
    "proje": [
@@ -7717,7 +7846,7 @@
    ]
   },
   {
-   "sira": 312,
+   "sira": 317,
    "baslik": "Uzun yer adı PDF formunu ikinci sayfaya taşırdı",
    "bolum": "Arayüz",
    "proje": [
@@ -7741,7 +7870,7 @@
    ]
   },
   {
-   "sira": 313,
+   "sira": 318,
    "baslik": "Geri bildirim düğmesi içeriğin üstünde yüzüyordu (tekrar: ortak düğme)",
    "bolum": "Arayüz",
    "proje": [
@@ -7769,7 +7898,7 @@
    ]
   },
   {
-   "sira": 314,
+   "sira": 319,
    "baslik": "Geri bildirim düğmesi telefonda alt menünün son sekmesini örttü",
    "bolum": "Arayüz",
    "proje": [
@@ -7796,7 +7925,7 @@
    ]
   },
   {
-   "sira": 315,
+   "sira": 320,
    "baslik": "Geri bildirim düğmesi telefonda alt menüyü örttü (tekrar: resmî demo, olcum.js)",
    "bolum": "Arayüz",
    "proje": [
@@ -7823,7 +7952,7 @@
    ]
   },
   {
-   "sira": 316,
+   "sira": 321,
    "baslik": "İlk ekran betik ve API yanıtı bitene kadar boş kaldı",
    "bolum": "Arayüz",
    "proje": [
@@ -7852,7 +7981,7 @@
    ]
   },
   {
-   "sira": 317,
+   "sira": 322,
    "baslik": "Türkçe ziyaretçi her açılışta kullanılmayan İngilizce kataloğu indiriyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -7877,7 +8006,7 @@
    ]
   },
   {
-   "sira": 318,
+   "sira": 323,
    "baslik": "Görüşme soruları İngilizce ekranda Türkçe kaldı",
    "bolum": "Arayüz",
    "proje": [
@@ -7901,7 +8030,7 @@
    ]
   },
   {
-   "sira": 319,
+   "sira": 324,
    "baslik": "Formlar örnek değerlerle açıldı ve dokunulmadan kaydedilebildi",
    "bolum": "Arayüz",
    "proje": [
@@ -7925,7 +8054,7 @@
    ]
   },
   {
-   "sira": 320,
+   "sira": 325,
    "baslik": "İngilizce derlemede kod sanılıp atlanan Türkçe dizeler çevrilmedi",
    "bolum": "Arayüz",
    "proje": [
@@ -7950,7 +8079,7 @@
    ]
   },
   {
-   "sira": 321,
+   "sira": 326,
    "baslik": "İngilizce demoda aşama geçişi Türkçe kaldı",
    "bolum": "Arayüz",
    "proje": [
@@ -7975,7 +8104,7 @@
    ]
   },
   {
-   "sira": 322,
+   "sira": 327,
    "baslik": "Ortak geri bildirim düğmesi sözlükteki kanon adı kullanmıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8000,7 +8129,7 @@
    ]
   },
   {
-   "sira": 323,
+   "sira": 328,
    "baslik": "Geri bildirim düğmesi uygulamanın sonradan seçtiği dili izlemedi",
    "bolum": "Arayüz",
    "proje": [
@@ -8026,7 +8155,7 @@
    ]
   },
   {
-   "sira": 324,
+   "sira": 329,
    "baslik": "Kurum kurulumunda \"Geri bildirim ver\" yoktu, tarama ölçüm betiğini yol saydı",
    "bolum": "Arayüz",
    "proje": [
@@ -8058,7 +8187,7 @@
    ]
   },
   {
-   "sira": 325,
+   "sira": 330,
    "baslik": "Statik kurum paketi geri bildirim şablonunu \"ölçüm kalıntısı\" sayıp durdu",
    "bolum": "Arayüz",
    "proje": [
@@ -8083,7 +8212,7 @@
    ]
   },
   {
-   "sira": 326,
+   "sira": 331,
    "baslik": "Yeni ortak betik sayfa başına bir istek ekledi, genel hız sınırı duman testinde 429 verdi",
    "bolum": "Arayüz",
    "proje": [
@@ -8115,7 +8244,7 @@
    ]
   },
   {
-   "sira": 327,
+   "sira": 332,
    "baslik": "Excel web'de engellenen yeni pencere anlamsız hata verdi",
    "bolum": "Arayüz",
    "proje": [
@@ -8140,7 +8269,7 @@
    ]
   },
   {
-   "sira": 328,
+   "sira": 333,
    "baslik": "Kod bloğu kartı taşırıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8162,7 +8291,7 @@
    ]
   },
   {
-   "sira": 329,
+   "sira": 334,
    "baslik": "Numara dairesi yazının üstüne biniyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8184,7 +8313,7 @@
    ]
   },
   {
-   "sira": 330,
+   "sira": 335,
    "baslik": "Aynı kelime iki ekranda farklı sayılıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8205,7 +8334,7 @@
    ]
   },
   {
-   "sira": 331,
+   "sira": 336,
    "baslik": "Başlıksız iki kart tek görsel sayılıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8226,7 +8355,7 @@
    ]
   },
   {
-   "sira": 332,
+   "sira": 337,
    "baslik": "İngilizce taraması Türkçe harfsiz metni kaçırdı",
    "bolum": "Arayüz",
    "proje": [
@@ -8248,7 +8377,7 @@
    ]
   },
   {
-   "sira": 333,
+   "sira": 338,
    "baslik": "Makro düğme yazıları çevrilmedi",
    "bolum": "Arayüz",
    "proje": [
@@ -8270,7 +8399,7 @@
    ]
   },
   {
-   "sira": 334,
+   "sira": 339,
    "baslik": "Açılışta alt bilgi sayfayı kaydırıyordu (tekrar)",
    "bolum": "Arayüz",
    "proje": [
@@ -8301,7 +8430,7 @@
    ]
   },
   {
-   "sira": 335,
+   "sira": 340,
    "baslik": "Bağlantı kopunca hata ya ham kaldı ya kayboldu",
    "bolum": "Arayüz",
    "proje": [
@@ -8323,7 +8452,7 @@
    ]
   },
   {
-   "sira": 336,
+   "sira": 341,
    "baslik": "Geri yükleme provası \"admin veritabanı zaten var\" dedi",
    "bolum": "Arayüz",
    "proje": [
@@ -8346,7 +8475,7 @@
    ]
   },
   {
-   "sira": 337,
+   "sira": 342,
    "baslik": "Ortak depo kendi PR'larında taranmıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8369,7 +8498,7 @@
    ]
   },
   {
-   "sira": 338,
+   "sira": 343,
    "baslik": "Prova yedekten sonra eklenen tabloyu kayıp saydı",
    "bolum": "Arayüz",
    "proje": [
@@ -8392,7 +8521,7 @@
    ]
   },
   {
-   "sira": 339,
+   "sira": 344,
    "baslik": "Dış sağlık kontrolü bir gün hiç çalışmadı, kesinti alarmsız geçti",
    "bolum": "Arayüz",
    "proje": [
@@ -8417,7 +8546,7 @@
    ]
   },
   {
-   "sira": 340,
+   "sira": 345,
    "baslik": "Nöbetçi kurulu sanılıyordu, hiç kurulmamıştı",
    "bolum": "Arayüz",
    "proje": [
@@ -8440,7 +8569,7 @@
    ]
   },
   {
-   "sira": 341,
+   "sira": 346,
    "baslik": "Nöbetçi HTTP sunmayan kapları her ölçümde \"kesinti\" saydı",
    "bolum": "Arayüz",
    "proje": [
@@ -8465,7 +8594,7 @@
    ]
   },
   {
-   "sira": 342,
+   "sira": 347,
    "baslik": "Birleştirilmiş atama nedeni İngilizce ekranda Türkçe kaldı",
    "bolum": "Arayüz",
    "proje": [
@@ -8491,7 +8620,7 @@
    ]
   },
   {
-   "sira": 343,
+   "sira": 348,
    "baslik": "Görünen Türkçe denetimi rastgele plan kimliğini Türkçe kelime saydı",
    "bolum": "Arayüz",
    "proje": [
@@ -8516,7 +8645,7 @@
    ]
   },
   {
-   "sira": 344,
+   "sira": 349,
    "baslik": "Node'un bellek tavanı kabın sınırından büyüktü",
    "bolum": "Arayüz",
    "proje": [
@@ -8543,7 +8672,7 @@
    ]
   },
   {
-   "sira": 345,
+   "sira": 350,
    "baslik": "Search Console denetimi ziyaretçi sayıldı, süre \"sıfır\" göründü",
    "bolum": "Arayüz",
    "proje": [
@@ -8568,7 +8697,7 @@
    ]
   },
   {
-   "sira": 346,
+   "sira": 351,
    "baslik": "Telefon taklidinde taşma görünmüyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8591,7 +8720,7 @@
    ]
   },
   {
-   "sira": 347,
+   "sira": 352,
    "baslik": "Görsel fark testi sıkı CSP'li siteleri \"açılmadı\" saydı",
    "bolum": "Arayüz",
    "proje": [
@@ -8616,7 +8745,7 @@
    ]
   },
   {
-   "sira": 348,
+   "sira": 353,
    "baslik": "Test başka bir filtre yüzünden geçiyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8638,7 +8767,7 @@
    ]
   },
   {
-   "sira": 349,
+   "sira": 354,
    "baslik": "Ekran okuyucu metni kaydırma kabından kaçtı, sayfa yana kaydı",
    "bolum": "Arayüz",
    "proje": [
@@ -8661,7 +8790,7 @@
    ]
   },
   {
-   "sira": 350,
+   "sira": 355,
    "baslik": "CSS display, hidden özniteliğini ezdi",
    "bolum": "Arayüz",
    "proje": [
@@ -8683,7 +8812,7 @@
    ]
   },
   {
-   "sira": 351,
+   "sira": 356,
    "baslik": "Gizlenen bildirim telefonda alt menünün üstünde kalıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8707,7 +8836,7 @@
    ]
   },
   {
-   "sira": 352,
+   "sira": 357,
    "baslik": "Telefonda menünün yalnız bir kalemi görünüyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -8729,7 +8858,7 @@
    ]
   },
   {
-   "sira": 353,
+   "sira": 358,
    "baslik": "Hızlı ekran değişiminde eski yanıt yeni ekranı ezdi",
    "bolum": "Arayüz",
    "proje": [
@@ -8752,7 +8881,7 @@
    ]
   },
   {
-   "sira": 354,
+   "sira": 359,
    "baslik": "Oturumsuz ziyaretçinin açılışı konsola 401 yazdı",
    "bolum": "Arayüz",
    "proje": [
@@ -8782,7 +8911,7 @@
    ]
   },
   {
-   "sira": 355,
+   "sira": 360,
    "baslik": "Dil düğmesi eklenince üst çubuk telefonda taştı",
    "bolum": "Arayüz",
    "proje": [
@@ -8806,7 +8935,7 @@
    ]
   },
   {
-   "sira": 356,
+   "sira": 361,
    "baslik": "Ayrı sayfadaki modüllerde ölçüm yüklenmedi",
    "bolum": "Arayüz",
    "proje": [
@@ -8828,7 +8957,7 @@
    ]
   },
   {
-   "sira": 357,
+   "sira": 362,
    "baslik": "Excel meşgul uyarısı gerçek Excel'de çalışmadı",
    "bolum": "Arayüz",
    "proje": [
@@ -8852,7 +8981,7 @@
    ]
   },
   {
-   "sira": 358,
+   "sira": 363,
    "baslik": "Yazdırılan kayıt listesi sağ sütunları kesti",
    "bolum": "Arayüz",
    "proje": [
@@ -8877,7 +9006,7 @@
    ]
   },
   {
-   "sira": 359,
+   "sira": 364,
    "baslik": "Yenileme ve dil değişimi akışı uyarısız sildi",
    "bolum": "Arayüz",
    "proje": [
@@ -8901,7 +9030,7 @@
    ]
   },
   {
-   "sira": 360,
+   "sira": 365,
    "baslik": "Ekranların adresi yoktu; dil değişimi ve yenileme yeri sildi (Pusula, Destek)",
    "bolum": "Arayüz",
    "proje": [
@@ -8929,7 +9058,7 @@
    ]
   },
   {
-   "sira": 361,
+   "sira": 366,
    "baslik": "Klavye ve telefon erişimi: kilitlenen odak, açılmayan satır, taşan menü ve eylem satırı (ShiftFlow, Destek)",
    "bolum": "Arayüz",
    "proje": [
@@ -8957,7 +9086,7 @@
    ]
   },
   {
-   "sira": 362,
+   "sira": 367,
    "baslik": "Excel'e tarih, süre ve yüzde metin yazıldı; İngilizce arayüzde Dashboard Excel'i Türkçe indi",
    "bolum": "Arayüz",
    "proje": [
@@ -8983,7 +9112,7 @@
    ]
   },
   {
-   "sira": 363,
+   "sira": 368,
    "baslik": "Sözlükte karşılığı olmayan Türkçe metin İngilizcede sessizce Türkçe kaldı (Pusula)",
    "bolum": "Arayüz",
    "proje": [
@@ -9008,7 +9137,7 @@
    ]
   },
   {
-   "sira": 364,
+   "sira": 369,
    "baslik": "Kısa sözlük girdisi koddaki kimliği ya da kullanıcının sütun adını çevirdi (Destek, ShiftFlow)",
    "bolum": "Arayüz",
    "proje": [
@@ -9034,7 +9163,7 @@
    ]
   },
   {
-   "sira": 365,
+   "sira": 370,
    "baslik": "Saklanan veri metni arayüz diline geçmedi (Destek)",
    "bolum": "Arayüz",
    "proje": [
@@ -9059,7 +9188,7 @@
    ]
   },
   {
-   "sira": 366,
+   "sira": 371,
    "baslik": "Eksik sütun hatası düzenlemede \"yeni dosyada kontrol edin\" dedi (ShiftFlow)",
    "bolum": "Arayüz",
    "proje": [
@@ -9082,7 +9211,7 @@
    ]
   },
   {
-   "sira": 367,
+   "sira": 372,
    "baslik": "İngilizce ekranda sunucu iletileri Türkçe kaldı",
    "bolum": "Arayüz",
    "proje": [
@@ -9107,7 +9236,7 @@
    ]
   },
   {
-   "sira": 368,
+   "sira": 373,
    "baslik": "Yeniden çizilen sayfada klavye odağı kayboluyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -9132,7 +9261,7 @@
    ]
   },
   {
-   "sira": 369,
+   "sira": 374,
    "baslik": "Sabit genişlikli grafik kapanış ayını kesti, telefonda yazıyı 5 piksele indirdi",
    "bolum": "Arayüz",
    "proje": [
@@ -9157,7 +9286,7 @@
    ]
   },
   {
-   "sira": 370,
+   "sira": 375,
    "baslik": "İlişki çizgisi üçüncü tablonun arkasından geçti",
    "bolum": "Arayüz",
    "proje": [
@@ -9183,7 +9312,7 @@
    ]
   },
   {
-   "sira": 371,
+   "sira": 376,
    "baslik": "Toplu seçim düğmesi ekranda görünmeyeni seçti",
    "bolum": "Arayüz",
    "proje": [
@@ -9207,7 +9336,7 @@
    ]
   },
   {
-   "sira": 372,
+   "sira": 377,
    "baslik": "Sayfa yenilenince anahtar uyarısız siliniyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -9232,7 +9361,7 @@
    ]
   },
   {
-   "sira": 373,
+   "sira": 378,
    "baslik": "\"Örneği yükle\" yazılanı sormadan sildi",
    "bolum": "Arayüz",
    "proje": [
@@ -9258,7 +9387,7 @@
    ]
   },
   {
-   "sira": 374,
+   "sira": 379,
    "baslik": "Türkçe küçültme aramada \"niosh\"u bulamadı",
    "bolum": "Arayüz",
    "proje": [
@@ -9283,7 +9412,7 @@
    ]
   },
   {
-   "sira": 375,
+   "sira": 380,
    "baslik": "\"Nasıl hesaplandı\" genel formüldü; ekrandaki sayıya bağlanmıyordu",
    "bolum": "Arayüz",
    "proje": [
@@ -9309,7 +9438,7 @@
    ]
   },
   {
-   "sira": 376,
+   "sira": 381,
    "baslik": "Aynı ekranda iki bölüm aynı şeyi farklı söyledi",
    "bolum": "Arayüz",
    "proje": [
@@ -9336,7 +9465,7 @@
    ]
   },
   {
-   "sira": 377,
+   "sira": 382,
    "baslik": "Testin \"hiçbir şey denenmedi\" uyarısı susturuldu (tekrar: çalışmayan denetim)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9359,7 +9488,7 @@
    ]
   },
   {
-   "sira": 378,
+   "sira": 383,
    "baslik": "Paralel alt ajanlar ortak scratchpad'de aynı adlı betiği kullandı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9383,7 +9512,7 @@
    ]
   },
   {
-   "sira": 379,
+   "sira": 384,
    "baslik": "Zamanlanmış tarama görevinin proje depolarına yazma izni yoktu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9408,7 +9537,7 @@
    ]
   },
   {
-   "sira": 380,
+   "sira": 385,
    "baslik": "Kaynak dalının sürüm özetleri güncellenmeden PR açıldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9432,7 +9561,7 @@
    ]
   },
   {
-   "sira": 381,
+   "sira": 386,
    "baslik": "Sayfa metni taramasıyla \"örnek yok\" denildi, oysa düğme vardı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9458,7 +9587,7 @@
    ]
   },
   {
-   "sira": 382,
+   "sira": 387,
    "baslik": "Tarayıcı aracının erişilebilirlik ağacı içerikten gelen adı göstermedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9483,7 +9612,7 @@
    ]
   },
   {
-   "sira": 383,
+   "sira": 388,
    "baslik": "Sığ klonda \"unrelated histories\"",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9505,7 +9634,7 @@
    ]
   },
   {
-   "sira": 384,
+   "sira": 389,
    "baslik": "gh pr create 403 veriyor",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9527,7 +9656,7 @@
    ]
   },
   {
-   "sira": 385,
+   "sira": 390,
    "baslik": "Önizlemede tıklamalar çalışmıyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9548,7 +9677,7 @@
    ]
   },
   {
-   "sira": 386,
+   "sira": 391,
    "baslik": "Liste sayfası yüklenmeden \"boş\" denildi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9570,7 +9699,7 @@
    ]
   },
   {
-   "sira": 387,
+   "sira": 392,
    "baslik": ".cmd dosyasında Türkçe harfli yol",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9593,7 +9722,7 @@
    ]
   },
   {
-   "sira": 388,
+   "sira": 393,
    "baslik": "Kontrol komutunda yanlış adres verildi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9615,7 +9744,7 @@
    ]
   },
   {
-   "sira": 389,
+   "sira": 394,
    "baslik": "Programın kendi çıktısı kaynak sanıldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9637,7 +9766,7 @@
    ]
   },
   {
-   "sira": 390,
+   "sira": 395,
    "baslik": "Excel'e pano ile yazarken komşu hücreler bozuldu (tekrar)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9659,7 +9788,7 @@
    ]
   },
   {
-   "sira": 391,
+   "sira": 396,
    "baslik": "Excel'de hücreye gitmek isterken formül çubuğuna yazıldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9682,7 +9811,7 @@
    ]
   },
   {
-   "sira": 392,
+   "sira": 397,
    "baslik": "PowerShell 5.1 Brotli'li sayfayı okuyamadı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9705,7 +9834,7 @@
    ]
   },
   {
-   "sira": 393,
+   "sira": 398,
    "baslik": "Ajan bir personası çökünce kapsam sessizce düştü",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9727,7 +9856,7 @@
    ]
   },
   {
-   "sira": 394,
+   "sira": 399,
    "baslik": "Statik site alt yolda sunulunca sahte 404'ler çıktı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9751,7 +9880,7 @@
    ]
   },
   {
-   "sira": 395,
+   "sira": 400,
    "baslik": "Gizli dosya girdisi ajanda sahte bulgu üretti",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9773,7 +9902,7 @@
    ]
   },
   {
-   "sira": 396,
+   "sira": 401,
    "baslik": "PR açarken \"422 head invalid\"",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9795,7 +9924,7 @@
    ]
   },
   {
-   "sira": 397,
+   "sira": 402,
    "baslik": "PR testler başlamadan birleşti",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9819,7 +9948,7 @@
    ]
   },
   {
-   "sira": 398,
+   "sira": 403,
    "baslik": "Ajan senaryosunda gizli sekmedeki alan",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9842,7 +9971,7 @@
    ]
   },
   {
-   "sira": 399,
+   "sira": 404,
    "baslik": "Ajan istenen personayı atlayıp temiz rapor verdi (tekrar)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9864,7 +9993,7 @@
    ]
   },
   {
-   "sira": 400,
+   "sira": 405,
    "baslik": "Karar commit başlığında yazılıydı ama beş depoda uygulanmamıştı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9891,7 +10020,7 @@
    ]
   },
   {
-   "sira": 401,
+   "sira": 406,
    "baslik": "Tarama listeleri birbirinden ayrıştı, bazı depolar hiçbir taramaya girmiyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9915,7 +10044,7 @@
    ]
   },
   {
-   "sira": 402,
+   "sira": 407,
    "baslik": "Eski yerel klon \"SECURITY.md yok\" dedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9937,7 +10066,7 @@
    ]
   },
   {
-   "sira": 403,
+   "sira": 408,
    "baslik": "Çeviri denetimi HTML etiketinin içindeki metni görmedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9964,7 +10093,7 @@
    ]
   },
   {
-   "sira": 404,
+   "sira": 409,
    "baslik": "Çeviri parça girdisi kelimenin içini değiştirdi, paragrafı yarım çevirdi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -9989,7 +10118,7 @@
    ]
   },
   {
-   "sira": 405,
+   "sira": 410,
    "baslik": "DOM çevirmeni çoğulu ve söz dizimini çözemedi (\"1 errors\", bölünmüş cümle)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10020,7 +10149,7 @@
    ]
   },
   {
-   "sira": 406,
+   "sira": 411,
    "baslik": "Katalog yeniden üretilince elle yazılan çeviriler silindi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10044,7 +10173,7 @@
    ]
   },
   {
-   "sira": 407,
+   "sira": 412,
    "baslik": "Etiket arasındaki tek kelime çeviri denetiminden kaçtı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10068,7 +10197,7 @@
    ]
   },
   {
-   "sira": 408,
+   "sira": 413,
    "baslik": "Betiğin çevirdiği metni statik çeviri ikinci kez çevirdi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10092,7 +10221,7 @@
    ]
   },
   {
-   "sira": 409,
+   "sira": 414,
    "baslik": "Kimlik olarak da kullanılan metin çevrilince sunucu 500 verdi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10117,7 +10246,7 @@
    ]
   },
   {
-   "sira": 410,
+   "sira": 415,
    "baslik": "Seçenek değeri görünen metindi: İngilizcede sunucuya İngilizce veri gitti",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10141,7 +10270,7 @@
    ]
   },
   {
-   "sira": 411,
+   "sira": 416,
    "baslik": "Sunucunun ürettiği ve sakladığı metin hangi dilde olmalı?",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10167,7 +10296,7 @@
    ]
   },
   {
-   "sira": 412,
+   "sira": 417,
    "baslik": "Ekranda birleşen veri adları ve başka servisin cümleleri çevrilmeden kaldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10195,7 +10324,7 @@
    ]
   },
   {
-   "sira": 413,
+   "sira": 418,
    "baslik": "Dönüştürücü return'Metin'i return__('Metin') yaptı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10220,7 +10349,7 @@
    ]
   },
   {
-   "sira": 414,
+   "sira": 419,
    "baslik": "İngilizce ekranda Türkçe kaldı, çeviri denetimi \"tam\" dedi (büyük harfli kısa sözcük, ad özelliği, yamalanan metin)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10246,7 +10375,7 @@
    ]
   },
   {
-   "sira": 415,
+   "sira": 420,
    "baslik": "Katalog temizliği, kodda adla çağrılan iletileri sildi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10270,7 +10399,7 @@
    ]
   },
   {
-   "sira": 416,
+   "sira": 421,
    "baslik": "Sarılmış tek kelime katalogda yoktu, denetim \"tam\" dedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10295,7 +10424,7 @@
    ]
   },
   {
-   "sira": 417,
+   "sira": 422,
    "baslik": "Kapsam denetimi docs/ altındaki kurulum rehberini görmedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10319,7 +10448,7 @@
    ]
   },
   {
-   "sira": 418,
+   "sira": 423,
    "baslik": "Sitedeki ders ve alıştırma sayıları içerikten geri kaldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10342,7 +10471,7 @@
    ]
   },
   {
-   "sira": 419,
+   "sira": 424,
    "baslik": "Gece testinde ajan k6 ile ölçülen projelere hiç girmiyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10368,7 +10497,7 @@
    ]
   },
   {
-   "sira": 420,
+   "sira": 425,
    "baslik": "Genel statik senaryo yalnız h1/header/main bekliyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10392,7 +10521,7 @@
    ]
   },
   {
-   "sira": 421,
+   "sira": 426,
    "baslik": "Python önbellek dosyası (__pycache__) depoya girdi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10417,7 +10546,7 @@
    ]
   },
   {
-   "sira": 422,
+   "sira": 427,
    "baslik": "Aynı iş projelerde farklı adlarla görünüyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10442,7 +10571,7 @@
    ]
   },
   {
-   "sira": 423,
+   "sira": 428,
    "baslik": "PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10469,7 +10598,7 @@
    ]
   },
   {
-   "sira": 424,
+   "sira": 429,
    "baslik": "Statik HTML taraması sunucunun eklediği etiketleri görmedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10491,7 +10620,7 @@
    ]
   },
   {
-   "sira": 425,
+   "sira": 430,
    "baslik": "Arka planda ffmpeg hiç bitmedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10514,7 +10643,7 @@
    ]
   },
   {
-   "sira": 426,
+   "sira": 431,
    "baslik": "OCR kütüphanesi dağıtmadığımız çekirdek dosyasını istedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10538,7 +10667,7 @@
    ]
   },
   {
-   "sira": 427,
+   "sira": 432,
    "baslik": "Test sabit tıklama sayısıyla ilerliyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10560,7 +10689,7 @@
    ]
   },
   {
-   "sira": 428,
+   "sira": 433,
    "baslik": "Gizlilik sayfası eski barındırmayı anlatıyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10583,7 +10712,7 @@
    ]
   },
   {
-   "sira": 429,
+   "sira": 434,
    "baslik": "Kurulum kiti ayara bağlı sayaç betiğini \"izleme kalıntısı\" saydı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10607,7 +10736,7 @@
    ]
   },
   {
-   "sira": 430,
+   "sira": 435,
    "baslik": "Arayüzsüz serviste duman testi ana sayfa bekledi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10630,7 +10759,7 @@
    ]
   },
   {
-   "sira": 431,
+   "sira": 436,
    "baslik": "Çeviri sözlüğündeki \"iki büyük harfli kelime = kişi adı\" kuralı birim adını sakladı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10654,7 +10783,7 @@
    ]
   },
   {
-   "sira": 432,
+   "sira": 437,
    "baslik": "Yeni yedek betiği güncellenmemiş kaplarda araç aradı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10679,7 +10808,7 @@
    ]
   },
   {
-   "sira": 433,
+   "sira": 438,
    "baslik": "Çevirmen metin kutusunun ipucunu ve noscript içeriğini yanlış ele aldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10704,7 +10833,7 @@
    ]
   },
   {
-   "sira": 434,
+   "sira": 439,
    "baslik": "Senaryo doğrulaması geçersiz sektörde tanımsız değişkenle çöktü",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10728,7 +10857,7 @@
    ]
   },
   {
-   "sira": 435,
+   "sira": 440,
    "baslik": "Kesit site haritaları Search Console'da haftalarca \"Getirilemedi\" kaldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10755,7 +10884,7 @@
    ]
   },
   {
-   "sira": 436,
+   "sira": 441,
    "baslik": "Ölçümü kapattıktan sonra da sahibin ziyaretleri istatistikte kaldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10781,7 +10910,7 @@
    ]
   },
   {
-   "sira": 437,
+   "sira": 442,
    "baslik": "İngilizce ekranda Türkçe harfsiz Türkçe kelimeler testten kaçtı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10808,7 +10937,7 @@
    ]
   },
   {
-   "sira": 438,
+   "sira": 443,
    "baslik": "Yurt dışından açılmayan kamu sitesi dış bağlantı kontrolünü durdurdu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10833,7 +10962,7 @@
    ]
   },
   {
-   "sira": 439,
+   "sira": 444,
    "baslik": "Gece yük testi Pusula'yı canlıdan farklı bellek ayarıyla ölçtü",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10859,7 +10988,7 @@
    ]
   },
   {
-   "sira": 440,
+   "sira": 445,
    "baslik": "Yığın tavanı canlıya eklendi, gece yük testi hiç koşmadı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10884,7 +11013,7 @@
    ]
   },
   {
-   "sira": 441,
+   "sira": 446,
    "baslik": "GitHub'ın zamanlayıcısı gece testlerini öğleden sonraya kaydırdı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10909,7 +11038,7 @@
    ]
   },
   {
-   "sira": 442,
+   "sira": 447,
    "baslik": "Termin sayfasındaki Claude kutusu Pusula'yı anlatıyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10935,7 +11064,7 @@
    ]
   },
   {
-   "sira": 443,
+   "sira": 448,
    "baslik": "Ana sayfadaki canlı proje sayısı Rota'yla tutmuyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10961,7 +11090,7 @@
    ]
   },
   {
-   "sira": 444,
+   "sira": 449,
    "baslik": "İngilizce sitede üç projenin kart görseli Türkçe ekrandı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -10993,7 +11122,7 @@
    ]
   },
   {
-   "sira": 445,
+   "sira": 450,
    "baslik": "Diyalog'un Türkçe ekran görüntüsü ve tanıtım videosu eski senaryo sayısını gösteriyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11023,7 +11152,7 @@
    ]
   },
   {
-   "sira": 446,
+   "sira": 451,
    "baslik": "Demo alanı açmak bütün alanları baştan yazıyordu (tekrar)",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11050,7 +11179,7 @@
    ]
   },
   {
-   "sira": 447,
+   "sira": 452,
    "baslik": "Sayfanın kendi CSP etiketi form gönderimini sessizce engelledi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11076,7 +11205,7 @@
    ]
   },
   {
-   "sira": 448,
+   "sira": 453,
    "baslik": "Geri bildirim penceresi kapanınca odak düğmeye dönmedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11103,7 +11232,7 @@
    ]
   },
   {
-   "sira": 449,
+   "sira": 454,
    "baslik": "Geri bildirim kaydedildi ama kimseye haber gitmedi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11129,7 +11258,7 @@
    ]
   },
   {
-   "sira": 450,
+   "sira": 455,
    "baslik": "Misafirin \"bana dönebilirsiniz\" kutusu teknik adresi kaydediyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11155,7 +11284,7 @@
    ]
   },
   {
-   "sira": 451,
+   "sira": 456,
    "baslik": "Nabız kurum kiti kurumu demo kipinde açıyordu",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11183,7 +11312,7 @@
    ]
   },
   {
-   "sira": 452,
+   "sira": 457,
    "baslik": "Arka plandaki sunucuyu kapatırken yan servisi de kapattım",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11207,7 +11336,7 @@
    ]
   },
   {
-   "sira": 453,
+   "sira": 458,
    "baslik": "Arayüzü değiştirip tarayıcı duman testini yerelde koşmadan PR açtım",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -11232,7 +11361,7 @@
    ]
   },
   {
-   "sira": 454,
+   "sira": 459,
    "baslik": "Telefon taşması ve açılış kayması yerelde değil CI'da çıktı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
