@@ -4,7 +4,7 @@
     python3 araclar/demo-verisi/denetle.py --depolar ../emanet --json
 
 Envanterde "evren": true olan her depoda üç şeye bakar:
-  evren-kopyasi-yok    depoda evren paketi kopyası (evren.json, "_kaynak" anahtarlı) yok
+  evren-kopyasi-yok    depoda evren paketi kopyası (evren.json, "_kaynak" anahtarlı) yok ("dolayli" depolarda aranmaz)
   evren-disi-kisi      örnek veri dosyasında evrende olmayan bir kişi adı geçiyor (ör. kendi uydurduğu "Ayşe Yılmaz")
   evren-disi-ekipman   örnek veri dosyasında evrende olmayan bir ekipman kodu geçiyor (ör. FL-09)
 Kopyanın kaynaktan ayrılmasını haftalık güvenlik taraması ("kopya-sapma") bildirir; burada tekrar edilmez.
@@ -45,8 +45,9 @@ def evren():
 
 
 def evren_depolari():
+    """Kapsamdaki depolar: ad → "true" (kopya taşır) ya da "dolayli" (evrene bağlı başka servisten okur)."""
     d = json.load(open(ENVANTER, encoding="utf-8"))["depolar"]
-    return {k for k, v in d.items() if v.get("evren")}
+    return {k: ("dolayli" if v["evren"] == "dolayli" else "true") for k, v in d.items() if v.get("evren")}
 
 
 def dosyalar(depo):
@@ -58,7 +59,7 @@ def dosyalar(depo):
                 yield yol
 
 
-def denetle(depo, ev=None):
+def denetle(depo, ev=None, dolayli=False):
     adlar, kodlar, ilk, son = ev or evren()
     bulgu = []
     kopya = False
@@ -70,7 +71,7 @@ def denetle(depo, ev=None):
                 bas = open(os.path.join(kok, a), encoding="utf-8", errors="replace").read(300)
                 if '"_kaynak": "ysfdurak.com/sablonlar/evren/evren.json"' in bas:
                     kopya = True
-    if not kopya:
+    if not kopya and not dolayli:
         bulgu.append(("evren-kopyasi-yok", "", "Depoda evren paketi kopyası yok: bash sablonlar/evren/esitle.sh <depo>"))
     kisi_re = re.compile(r"\b([A-ZÇĞİÖŞÜ][a-zçğıöşü]+) ([A-ZÇĞİÖŞÜ][a-zçğıöşü]+)\b")
     for yol in dosyalar(depo):
@@ -103,7 +104,7 @@ def main():
     for d in a.depolar:
         ad = os.path.basename(os.path.normpath(d))
         if ad in kapsam:
-            sonuc[ad] = denetle(d, ev)
+            sonuc[ad] = denetle(d, ev, kapsam[ad] == "dolayli")
     if a.json:
         print(json.dumps(sonuc, ensure_ascii=False, indent=1))
     else:
@@ -113,7 +114,7 @@ def main():
                 print(f"  {kural:20} {yol} {ne}")
             if len(b) > 25:
                 print(f"  … {len(b) - 25} bulgu daha")
-        eksik = kapsam - set(sonuc)
+        eksik = set(kapsam) - set(sonuc)
         if eksik:
             print("Denetlenemeyen (klon verilmedi):", ", ".join(sorted(eksik)))
     sys.exit(1 if any(sonuc.values()) else 0)
