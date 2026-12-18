@@ -5320,7 +5320,7 @@
    ],
    "tekrar": false,
    "kural": "Yetki denetiminde \"görebiliyor mu\" ile \"değiştirebilir mi\" ayrı sorulur; statü değişikliği sorumluya, ekip liderine ve yöneticiye açıktır.",
-   "koruma": "Karar sonrası `tests/server/` altında \"başkasının işini kapatma 403\" testi (API ve MCP); o güne dek kör test ön testinin 4. adımı (doğrudan istek) her projede.",
+   "koruma": "`pusula-is-takip/tests/unit/taskCommands.test.js` › \"durum: başkasına atanmış işi ekip üyesi kapatamaz\" (eski kodda kırmızı), her PR'da; kör test ön testinin 4. adımı (doğrudan istek) her projede.",
    "anahtar": [
     "yetki",
     "statü",
@@ -7606,8 +7606,8 @@
     "hepsi"
    ],
    "tekrar": false,
-   "kural": "Hızlı giriş varsayılanı bulunduğu ekranın kapsamına uyar; ekranda \"kime görünecek\" açıkça yazar.",
-   "koruma": "Ekran testine (`rastgele` › kural \"Ekip panosunda eklenen iş ekipte görünür\") eklenecek.",
+   "kural": "Hızlı giriş varsayılanı bulunduğu ekranın kapsamına uyar; ekranda \"kime görünecek\" açıkça yazar. Varsayılanı gösteren bileşen kaydederken de aynı değeri gönderir; etiket ile kayıt ayrı yerden hesaplanmaz.",
+   "koruma": "Otomatik değil: Pusula'da `tests/ekran/` henüz yok; eklenince `rastgele` › kural \"Ekip panosunda eklenen iş ekipte görünür\". O güne dek ön testin yeni kullanıcı adımı (yerelde başka üyeyle doğrulandı).",
    "anahtar": [
     "hızlı ekleme",
     "varsayılan",

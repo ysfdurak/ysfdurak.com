@@ -2368,9 +2368,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Ali (düzenleyici), Ayşe'ye atanmış "forklift günlük kontrol" işini yalnız görebildiği için "tamamlandı"ya çekebildi (canlı istekle 200). Sahada bu, yapılmamış bir kontrolün yapılmış görünmesi demek.
 **Kök neden:** Değişiklik izni görünürlükle aynı sayılıyor; sorumlu ya da ekip lideri denetimi yok. Nabız'daki "aynı satırda başkasının adına işlem" kaydıyla aynı kalıp.
 **Nasıl yakalandı:** Kör test ön testi, yetki adımı: ekranda değil doğrudan istekle denendi.
-**Düzeltme:** Yetki kuralı değişikliği kullanıcıya soruldu (18 Aralık 2026 kuralı: kim neyi değiştirir); karar gelince uygulanacak.
+**Düzeltme:** Kullanıcı kararı: durumu yalnız sorumlu, koordinatör, işin ekibinin lideri ve alan yöneticisi değiştirir; diğer üyeler yorum yazar; sorumlusuz iş kendini sorumlu yazan tarafından üstlenilir. `canChangeStatus` `assertPermittedChanges` içinde (ekran, API, MCP tek yol); ekranda başkasının işinde statü menüsü kapalı (pusula-is-takip#75).
 **Kural:** Yetki denetiminde "görebiliyor mu" ile "değiştirebilir mi" ayrı sorulur; statü değişikliği sorumluya, ekip liderine ve yöneticiye açıktır.
-**Koruma:** Karar sonrası `tests/server/` altında "başkasının işini kapatma 403" testi (API ve MCP); o güne dek kör test ön testinin 4. adımı (doğrudan istek) her projede.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "durum: başkasına atanmış işi ekip üyesi kapatamaz" (eski kodda kırmızı), her PR'da; kör test ön testinin 4. adımı (doğrudan istek) her projede.
 **Anahtar:** yetki, statü, başkasının işi, sorumlu, ekip lideri, MCP, Pusula, kör test
 
 ### Pusula'da kişi bazlı iş yükü bütün ekip üyelerine açık
@@ -3379,12 +3379,12 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 ### Pusula'da ilk görev ekipten gizli düşüyor: hızlı ekleme varsayılanı "Kişisel işler · Bana ata"
 **Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
 **Nerede:** Pusula · Benim panom ve Ekip panosu › Hızlı iş ekle
-**Ne oldu:** Yeni yönetici Ekip panosunda ("Ekibin bir bakışta") hızlı eklemeye yazdığında iş ekibe değil kişisel işlere düşüyor; ekip görmüyor. Ekip seçeneği kapalı bir ayrıntıda.
+**Ne oldu:** Yeni yönetici Ekip panosunda ("Ekibin bir bakışta") hızlı eklemeye yazdığında iş ekibe değil kişisel işlere düşüyor; ekip görmüyor. Ekip seçeneği kapalı bir ayrıntıda. Düzeltirken ikinci hata çıktı: etiket "Sevkiyat" yazarken iş ekipsiz kaydediliyordu (bileşen ekranda gösterdiği varsayılanı göndermiyordu).
 **Kök neden:** Hızlı ekleme varsayılanı panodan bağımsız; Ekip panosunda da kişisel.
 **Nasıl yakalandı:** Kör test ön testi, alanı bilmeyen yeni kullanıcı turu.
-**Düzeltme:** Pusula ön test PR'ında: Ekip panosunda varsayılan seçili ekip olur (karar kullanıcıyla).
-**Kural:** Hızlı giriş varsayılanı bulunduğu ekranın kapsamına uyar; ekranda "kime görünecek" açıkça yazar.
-**Koruma:** Ekran testine (`rastgele` › kural "Ekip panosunda eklenen iş ekipte görünür") eklenecek.
+**Düzeltme:** Kullanıcı kararı: Ekip panosunda varsayılan, kullanıcının üyesi olduğu ilk ekip; Benim panom kişisel kalır. `QuickCreate` ekranda yazan ekibi gönderir (pusula-is-takip#75).
+**Kural:** Hızlı giriş varsayılanı bulunduğu ekranın kapsamına uyar; ekranda "kime görünecek" açıkça yazar. Varsayılanı gösteren bileşen kaydederken de aynı değeri gönderir; etiket ile kayıt ayrı yerden hesaplanmaz.
+**Koruma:** Otomatik değil: Pusula'da `tests/ekran/` henüz yok; eklenince `rastgele` › kural "Ekip panosunda eklenen iş ekipte görünür". O güne dek ön testin yeni kullanıcı adımı (yerelde başka üyeyle doğrulandı).
 **Anahtar:** hızlı ekleme, varsayılan, kişisel iş, ekip panosu, yeni kullanıcı, Pusula
 
 ### Telefonda tablo kelimeleri ortadan bölüyordu
