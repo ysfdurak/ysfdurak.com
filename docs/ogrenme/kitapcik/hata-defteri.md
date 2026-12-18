@@ -2406,6 +2406,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "kişi bazlı iş yükü: yönetici herkesi, ekip lideri kendi ekibini görür, üye görmez" (eski kodda kırmızı), her PR'da; ön testin 4. adımı her projede.
 **Anahtar:** yetki, iş yükü, kişi değerlendirme, ekip panosu, MCP, Pusula, kör test
 
+### Pusula'da durum kuralı devralmayla aşılıyordu; işi yapan kendi işini onaylayabiliyordu
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** Pusula · `assertPermittedChanges` (sorumlular ve `verified` alanı), MCP `sorumlu_ata`
+**Ne oldu:** "Durumu yalnız sorumlu değiştirir" kuralı konunca iki açık kaldı: üye başkasına atanmış işin sorumlusunu kendisi yapıp sonra kapatabiliyordu; onay gerektiren işte "kabul ölçütünü doğruladım" kutusunu işi yapan kendisi işaretleyebiliyordu.
+**Kök neden:** Yetki alan alan düşünülmüştü (durum); aynı sonuca götüren komşu alanlar (sorumlu, doğrulama) aynı soruyla taranmamıştı.
+**Nasıl yakalandı:** Kör test ön testi, yetki adımı: kural konduktan sonra "bu kuralı hangi yoldan aşarım" diye bakıldı.
+**Düzeltme:** Kullanıcı kararı: sorumluyu ve doğrulamayı işi yöneten değiştirir (alan yöneticisi, koordinatör, ekip lideri; ekipsiz işte açan). Havuzdaki iş "Üzerime al" ile üstlenilir. Ekranda ilgili menü ve kutular kapalı (pusula-is-takip#76).
+**Kural:** Bir yetki kuralı konunca aynı sonuca götüren her yol (başka alan, iki adımlı değişiklik, toplu işlem, MCP) aynı soruyla denenir. Onay gerektiren işte onaylayan, işi yapandan ayrıdır.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "sorumlu ve doğrulama" (eski kodda kırmızı), her PR'da; ön testin yetki adımında "kuralı aşma yolu" sorusu.
+**Anahtar:** yetki, sorumlu, devralma, doğrulama, onay, dört göz, Pusula, kör test
+
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
