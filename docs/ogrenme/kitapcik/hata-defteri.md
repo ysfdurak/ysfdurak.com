@@ -2428,7 +2428,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "sorumlu ve doğrulama" (eski kodda kırmızı), her PR'da; ön testin yetki adımında "kuralı aşma yolu" sorusu.
 **Anahtar:** yetki, sorumlu, devralma, doğrulama, onay, dört göz, Pusula, kör test
 
-<<<<<<< HEAD
 ### Arıza Defteri: excel'den alınan "1.000" ideal hızı 1 yaptı (binlik ayraç)
 **Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** Tanımlar › Excel'den al (tip: ideal hız, bakım aralığı; kişi: vardiya); src/cekirdek/tanimlar.js › tamsayi
@@ -2769,7 +2768,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir kayda "düzeltildi" yazılmadan önce düzeltme PR'ı birleşmiş olmalı; birleşmemişse Düzeltme satırı PR numarasıyla "açık" der. Ön testin 0. adımı, projenin kendi kayıtlarındaki Koruma testlerini ana dalda arar.
 **Koruma:** İş akışı: ön test standardının 0. adımı (docs/YOL_HARITASI.md). Otomatik değil: defter ysfdurak.com'da, testler başka depolarda; depolar arası denetim için ayrı bir tarama işi gerekir (Aşama 5'e not).
 **Anahtar:** açık PR, birleşmedi, koruma, ana dal, hata defteri, Zimmet, kör test
-=======
 ### Bir kişiye aynı gün, aynı vardiyada üç bölüme toplam 39 saat destek yazılabiliyordu
 **Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** `lib/domain.mjs` › `applyAction('support')` (tek kayıt, toplu giriş, Access aynı yoldan).
@@ -2813,7 +2811,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Arayüzlü depoda `tests/ekran/ekran.json` yoksa bu bir bulgudur (defter #10).
 **Koruma:** otomatik değil: ekran testi kurulunca kendisi koruma olur; ön test listesi bunu soruyor.
 **Anahtar:** ekran testi, ekran.json, hoyrat, kurulmamış denetim
->>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)
 
 ## Güvenlik ve gizlilik
 
@@ -3123,7 +3120,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `sirdas/mcp/ofis.test.mjs` N8: iki çıktı yolunda da bütün parçalar aranır.
 **Anahtar:** Excel, numFmt, styles.xml, SheetJS, SSF, ortak durum, sızıntı
 
-<<<<<<< HEAD
 ### Arıza Defteri: kurum kurulumunda kurulumdan önceki kayıtsız günler "tam çalıştı" sayıldı
 **Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** server/servis.js › planliBul (SENTETIK=false, planlı süre varsayımı); pano kartı, ekipman tablosu, /v1/ozet, CSV, MCP ekipman_ozeti
@@ -3497,7 +3493,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Demo, kurum kurulumuna tek tıkla götürür.
 **Koruma:** Otomatik değil.
 **Anahtar:** demo, kurum kiti, dönüşüm
-=======
 ### Destek Merkezi: kaydı giren, kendi kaydındaki puantaj uyuşmazlığını inceleyip kaydını dolaylı onaylatabiliyordu
 **Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** `lib/domain.mjs` › `applyAction('resolve')`; Uyumsuz destekler ekranı ve Puantaj kontrol listesi (`app/ui.tsx`).
@@ -3552,7 +3547,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Defter #2.
 **Koruma:** otomatik değil: karar bekliyor.
 **Anahtar:** demo, kimlik seçimi, başkası adına işlem, x-demo-user, örnek veri ---
->>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)
 
 ## Sunucu, yük ve yayın
 

@@ -19022,7 +19022,7 @@
         "onay",
         "dört göz",
         "Pusula",
-        "kör test\n\n<<<<<<< HEAD"
+        "kör test"
       ],
       "ipuclari": [
         "Pusula · `assertPermittedChanges` (sorumlular ve `verified` alanı), MCP `sorumlu_ata`",
@@ -19051,7 +19051,7 @@
         "onay",
         "dört göz",
         "Pusula",
-        "kör test\n\n<<<<<<< HEAD"
+        "kör test"
       ],
       "ipuclari": [
         "Pusula · `assertPermittedChanges` (sorumlular ve `verified` alanı), MCP `sorumlu_ata`",
@@ -21058,7 +21058,7 @@
         "ana dal",
         "hata defteri",
         "Zimmet",
-        "kör test\n======="
+        "kör test"
       ],
       "ipuclari": [
         "Zimmet · PR #33 (kişide tek araç; demoda sicil + PIN) ve hata defterindeki iki kaydı",
@@ -21086,7 +21086,7 @@
         "ana dal",
         "hata defteri",
         "Zimmet",
-        "kör test\n======="
+        "kör test"
       ],
       "ipuclari": [
         "Zimmet · PR #33 (kişide tek araç; demoda sicil + PIN) ve hata defterindeki iki kaydı",
@@ -21337,7 +21337,7 @@
         "ekran testi",
         "ekran.json",
         "hoyrat",
-        "kurulmamış denetim\n>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)"
+        "kurulmamış denetim"
       ],
       "ipuclari": [
         "depo kökü, `tests/ekran/` klasörü yok.",
@@ -21362,7 +21362,7 @@
         "ekran testi",
         "ekran.json",
         "hoyrat",
-        "kurulmamış denetim\n>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)"
+        "kurulmamış denetim"
       ],
       "ipuclari": [
         "depo kökü, `tests/ekran/` klasörü yok.",
@@ -23346,7 +23346,7 @@
         "SheetJS",
         "SSF",
         "ortak durum",
-        "sızıntı\n\n<<<<<<< HEAD"
+        "sızıntı"
       ],
       "ipuclari": [
         "Sırdaş · `src/ofis.js` excelMaskPreserve, plainWorkbook (16 Aralık 2026)",
@@ -23374,7 +23374,7 @@
         "SheetJS",
         "SSF",
         "ortak durum",
-        "sızıntı\n\n<<<<<<< HEAD"
+        "sızıntı"
       ],
       "ipuclari": [
         "Sırdaş · `src/ofis.js` excelMaskPreserve, plainWorkbook (16 Aralık 2026)",
@@ -25642,7 +25642,7 @@
       "anahtar": [
         "demo",
         "kurum kiti",
-        "dönüşüm\n======="
+        "dönüşüm"
       ],
       "ipuclari": [
         "Demo giriş ekranı ve üst çubuk",
@@ -25666,7 +25666,7 @@
       "anahtar": [
         "demo",
         "kurum kiti",
-        "dönüşüm\n======="
+        "dönüşüm"
       ],
       "ipuclari": [
         "Demo giriş ekranı ve üst çubuk",
@@ -25981,7 +25981,7 @@
         "kimlik seçimi",
         "başkası adına işlem",
         "x-demo-user",
-        "örnek veri ---\n>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)"
+        "örnek veri ---"
       ],
       "ipuclari": [
         "`server/main.mjs` › `context` (`x-demo-user` başlığı, `canTest = state.isDemo && owner`); \"Yetki akışını dene\" seçicisi.",
@@ -26007,7 +26007,7 @@
         "kimlik seçimi",
         "başkası adına işlem",
         "x-demo-user",
-        "örnek veri ---\n>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)"
+        "örnek veri ---"
       ],
       "ipuclari": [
         "`server/main.mjs` › `context` (`x-demo-user` başlığı, `canTest = state.isDemo && owner`); \"Yetki akışını dene\" seçicisi.",
