@@ -2639,6 +2639,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com `.github/workflows/olcum-saglik.yml` (18 Aralık 2026)
+**Ne oldu:** Site yayınından sonra çalışması için eklenen `check_run` tetikleyicisi, depodaki her denetimde (CodeQL, analiz, Cloudflare) bir çalıştırma açtı. İşleri `if` ile atlanan bu çalıştırmalar iş akışı düzeyindeki `concurrency` grubuna girdi ve bekleyen gerçek denetimi "cancelled" yaptı.
+**Kök neden:** `concurrency` iş akışı düzeyinde yazıldı. Bu düzeyde grup, işin `if` koşulundan önce uygulanır; atlanacak çalıştırma da sıraya girip öncekini düşürür.
+**Nasıl yakalandı:** Başka bir PR'ın denetimleri izlenirken Actions listesinde art arda "Ölçüm sağlığı · cancelled" görülünce.
+**Düzeltme:** `concurrency` işin içine taşındı; iş düzeyinde `if` önce değerlendirilir, yalnız gerçekten çalışan iş sıraya girer.
+**Kural:** `check_run`, `workflow_run` gibi her olayda tetiklenen iş akışında eşzamanlılık grubu iş düzeyinde yazılır.
+**Koruma:** `araclar/guvenlik/tara.py` `actions-olay-esz` kuralı (bütün portföy depolarında günlük güvenlik taramasıyla) ve `araclar/guvenlik/test_tara.py` `OlayliEszamanlilik` testleri.
+**Anahtar:** GitHub Actions, check_run, concurrency, iptal, iş akışı, ölçüm sağlığı
+
 ### Kurulum betiği kendini güncelledi ama eski sürümüyle çalışmaya devam etti
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=vps
 **Nerede:** `sunucu/kurulum-olcum.sh` (18 Aralık 2026)
