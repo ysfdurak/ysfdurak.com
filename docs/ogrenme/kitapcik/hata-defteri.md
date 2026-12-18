@@ -1999,6 +1999,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `emanet/tests/test_yetki.py` (çağrı açana açık uçlar sabit listeyle karşılaştırılır; MCP anahtarı kullanıcının rolüyle çalışır, sahte kimlik başlığı yok sayılır; depo ayrımı, ayrılanın hesabı, son yönetici ve yetki geçmişi sınanır). Aynı soru sırayla Pusula, Destek Merkezi, Zimmet, Arıza Defteri ve Aday Atölyesi için ürün sahibiyle konuşulacak.
 **Anahtar:** yetki, rol, erişim denetimi, IDOR, kimlik, giriş, varsayılan ret, yan kapı, MCP anahtarı, dışa aktarma, Emanet, Usta, çağrı
 
+### Ekibi seçilmemiş iş alandaki herkese açıktı; yetki değişikliği ekranda görünmüyordu
+**Nerede:** Pusula (18 Aralık 2026)
+**Ne oldu:** Görünürlük kuralı "ekibi yoksa herkes görür" diyordu; "kendime not" diye ekip seçmeden açılan iş alanın bütün üyelerine, görüntüleyiciler dahil, görünüyordu. Üye ve rol değişiklikleri denetim tablosuna yazılıyor ama eski rol yazılmıyor ve hiçbir ekranda gösterilmiyordu: "kim kime hangi rolü verdi?" sunucu kaydına bakmadan cevaplanamıyordu. Düzeltme sırasında bir hata daha çıktı: eski rol, servis üye kaydını yerinde güncellediği için değişiklikten sonra okununca geçmişe "Görüntüleyici → Görüntüleyici" yazıldı.
+**Kök neden:** Boş ekip alanı "herkes" anlamına gelecek biçimde varsayılan açık seçilmişti; yetki tablosu kapsam aşamasında yazılmamıştı. Denetim kaydı yalnız sunucu yöneticisi için düşünülmüştü, alan yöneticisi için değil. İkinci hatada nesneye başvuru tutuldu, kopyası değil.
+**Nasıl yakalandı:** Portföy yetki çalışmasında Pusula için yetki tablosu çıkarılırken (örnek veride görüntüleyici 12 işin 12'sini görüyordu). Kopya hatasını yeni sunucu testi yakaladı.
+**Düzeltme:** `canAccessTask` boş ekip satırı silindi (ekipsiz iş: açan, koordinatör, sorumlu, izleyici, yönetici); arayüzde "Kişisel işler". Ayarlar'da yalnız alan yöneticisine yetki geçmişi; üye kaydı "eski → yeni" yazar, eski değer `{ role, active }` kopyasıyla alınır.
+**Kural:** Kimin göreceği belli olmayan kayıt (boş ekip, boş bölüm, boş atanan) varsayılan olarak en dar kişiye açılır, herkese değil. "Önce / sonra" kaydı yazılacaksa eski değer değişiklikten önce kopyalanır. Yetki değişikliği kaydı, yetkiyi veren kişinin ekranında görünür.
+**Koruma:** `pusula-is-takip/tests/server/server.test.js` (yetki tablosu: ekipsiz iş başka üyeye görünmez, üye yetki geçmişini göremez, kayıt "editor → viewer (pasif)").
+**Anahtar:** yetki, görünürlük, varsayılan açık, boş alan, denetim kaydı, yetki geçmişi, nesne başvurusu, kopya, Pusula
+
 ### Paket taraması imaja giren araçları görmüyordu
 **Nerede:** `araclar/guvenlik/tara.py`, İvme 2.0.2 Docker imajı (17 Aralık 2026)
 **Ne oldu:** Yeni çıkan kurum paketi, yüksek önemli açığı olan `ws` 8.22.2'yi taşıyordu; haftalık tarama "temiz" diyordu. Aynı gün 2.0.3 çıkarıldı.
