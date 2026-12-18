@@ -306,6 +306,13 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
 
+    def test_kopya_sapma_evren(self):
+        kaynak = open(os.path.join(tara.KOK, 'sablonlar/evren/evren.json'), encoding='utf-8').read()
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'evren/evren.json': kaynak})})
+        self.assertIn('kopya-sapma', {k for k, _ in kurallar({'evren/evren.json': kaynak.replace('"Nihat Bozkurt"', '"Nihat Bozok"')})})
+        # Projenin kendi "evren.json" adlı dosyası (kaynak anahtarı yok) karışmaz.
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'veri/evren.json': '{"x": 1}'})})
+
     def test_kosmayan_test(self):
         def var(akis, **ek):
             return 'kosmayan-test' in {k for k, _ in kurallar({'.github/workflows/t.yml': akis, 'tests/a.test.mjs': '1', **ek})}
