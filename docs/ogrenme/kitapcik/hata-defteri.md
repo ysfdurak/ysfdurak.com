@@ -135,9 +135,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Canlı demoda müdür raporunda "Eki 2026 · Tamamlanan 1 · Ortalama puan 0" göründü. O ayın tek önerisinin puanı eski tabloyla verilmişti; güncel tabloyla puanlanan öneri yoktu. Ortalama hesaplanamadığı hâlde 0 yazıldı, "puana göre sırala" bu ayı en alta koyar.
 **Kök neden:** Boş kümenin ortalaması `s.length ? … : 0` ile sıfır döndü; "hesaplanamadı" ile "sıfır" aynı değerle taşındı.
 **Nasıl yakalandı:** Kör test, yeni kullanıcı turu (Claude, canlı demo, müdür rolüyle "sonucu raporla" görevi).
-**Düzeltme:** Bekliyor: ortalama ölçüleri boş kümede `null` döner, ekran "—", Excel boş hücre ve sıralamada en sona (kör test düzeltme PR'ı).
+**Düzeltme:** Ortalama ölçüleri (`avgScore`, `avgScoreLegacy`, `avgDays`) boş kümede `null`; ekran "—", CSV boş hücre, sıralamada sona (ivme-oneri-kaizen #81). Saha: "sıfırı o ay kötü geçmiş diye okuyabilir".
 **Kural:** Sonucu olan her kartta üç durum ayrıdır: sıfır, hesaplanamadı, kısmi. Ortalama, oran ve süre ölçüsü boş kümede sayı üretmez.
-**Koruma:** Bekliyor: `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts`'e boş küme bölümü (düzeltmeyle aynı PR'da). Genel tarama kuralı (`length ? … : 0`) çok yanlış alarm verdiği için yazılmadı; ekran testi `esit` bölümü gelince kapsar.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 2, her PR'da. Genel tarama kuralı (`length ? … : 0`) çok yanlış alarm verdiği için yazılmadı.
 **Anahtar:** ortalama, boş küme, sıfır, hesaplanamadı, rapor, puan, İvme, kör test
 
 ### İvme'de her çalışan başka birinin adına öneri girebiliyordu
@@ -146,9 +146,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Saha kuralı (17 Aralık 2026) "bilgisayarı olmayan çalışan için şef, onun adına girer" idi. Kodda yetki denetimi yok: düz çalışan rolü de herhangi bir aktif kullanıcıyı (başka müdürlükten bile) seçip onun adına öneri gönderebiliyor; alan formun en üstünde, başlıktan önce duruyor.
 **Kök neden:** Kural "kim girebilir" sorusu yazılmadan uygulandı; yetki tablosunda bu eylemin satırı yok.
 **Nasıl yakalandı:** Kör test, yeni kullanıcı turu (çalışan rolüyle ilk öneri).
-**Düzeltme:** Bekliyor: kimin kimin adına girebileceği saha kararı (ekip lideri/şef yalnız kendi ekibi için mi, rol mü). Karar sonrası sunucuda denetim ve alan yalnız yetkili role görünür.
+**Düzeltme:** Saha kararı (18.12.2026): "kendi ekibinden birine öneri girebilir". `lib/model.ts › canEnterFor` (aynı departman ya da yöneticisi giren kişi); sunucu reddeder, ekipte kimse yoksa alan görünmez (#81).
 **Kural:** Başkası adına işlem yapan her eylem yetki tablosunda ayrı satırdır (kim, kimin adına); kural sunucuda uygulanır, alanı gizlemek yetmez.
-**Koruma:** Bekliyor: `ivme-oneri-kaizen/tests/saha-kurallari.test.ts`'e çalışan rolüyle başkası adına girişin reddi (karar verilince).
+**Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts` (12. bölüm, ekip dışı ret) ve `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 1, her PR'da.
 **Anahtar:** adına giriş, yetki, saha kuralı, çalışan, şef, İvme, kör test
 
 ### İvme raporunda aynı adlı iki kişi süzgeçte ayırt edilemiyordu
@@ -157,10 +157,32 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Süzgeçte iki satır aynı adla görünüyor; hangisinin hangi departman olduğu belli değil. Öneren bazında tabloda da iki satır aynı adı taşır.
 **Kök neden:** Kişi seçeneğinin etiketi yalnız ad; ayırt edici bilgi (departman, kullanıcı adı) eklenmedi. Örnek veri üreticisi aynı adı iki kez üretebiliyor.
 **Nasıl yakalandı:** Kör test, yeni kullanıcı turu (müdür rolüyle Raporlar).
-**Düzeltme:** Bekliyor: aynı ad birden çoksa etikete departman eklenir ("Mehmet Özkan · Depo Operasyonları").
+**Düzeltme:** `lib/model.ts › kisiEtiketi`: ad tekil değilse departman eklenir; rapor süzgeci ve öneren gruplaması kullanır (#81).
 **Kural:** Kişi listeleyen her seçimde ad tekil değilse ayırt edici ek yazılır; gruplamada anahtar kimliktir, ad değil.
-**Koruma:** Bekliyor: rapor süzgeci etiket testi (düzeltmeyle aynı PR'da).
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 3, her PR'da.
 **Anahtar:** aynı ad, kişi seçimi, süzgeç, rapor, İvme, kör test
+
+### İvme'de aramada "irsaliye" "Irsaliye"yi bulmadı; "bugün" UTC günüydü; yenileme ekranı kaybetti (tekrar)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `app/page.tsx` arama ve kullanıcı arama, `app/person-picker.tsx`; `lib/dashboard.ts`, `app/page.tsx`, `lib/mcp-tools.ts` (`new Date().toISOString().slice(0, 10)`); `app/use-back-button.ts`
+**Ne oldu:** Arama `toLocaleLowerCase("tr")` ile yapılıyordu: "Irsaliye" "ırsaliye" oluyor, "irsaliye" araması bulmuyordu. Aksiyon gecikmesi ve MCP "bugün"ü UTC günüyle hesaplıyordu (00.00–03.00 arası bir gün eksik). Sayfa yenilenince açık ekran ve öneri kaybolup ana sayfaya dönülüyordu.
+**Kök neden:** Üç kural (tek arama katlaması, takvim günü yardımcısı, her ekranın geri kurulması) başka projelerde yazılmıştı; İvme'ye uygulanmamıştı.
+**Nasıl yakalandı:** Kör test ön kontrolü, defterin orta/düşük 118 kuralı.
+**Düzeltme:** `lib/baslik.ts › aramaKatla` (başlık katlamasıyla aynı), `todayTR()`, `nav-history › restorePlace` ile yenilemede geçmiş kaydından ekran geri açılır (ivme-oneri-kaizen #81).
+**Kural:** Her arama kutusu aynı katlama işlevini kullanır; takvim günü tek saat dilimli yardımcıdan gelir; sayfayı yeniden yükleyen her eylem yeri geri kurar.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 4–6, her PR'da.
+**Anahtar:** arama, Türkçe I, katlama, UTC, takvim günü, yenileme, geçmiş, İvme, kör test
+
+### Toplu içe aktarma düzenlemesi düzenli ifadeyle yapılınca dosyaların gövdesi silindi
+**Etiket:** proje=claude-ortami · tarih=2026-12-18 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
+**Nerede:** Claude oturumu, İvme kör test 2 · `lib/dashboard.ts`, `lib/mcp-tools.ts`, `app/page.tsx` (yerelde, gönderilmeden)
+**Ne oldu:** `import {…} from "./model"` satırına ad eklemek için yazılan Python düzenlemesi, yer değiştirmeyi `m.group(0).split('from "')[1]` ile kurdu ve eşleşmeden sonraki bütün dosyayı attı: `page.tsx`'te 7000 satır silindi. Aynı turda yapılmış diğer düzeltmeler de bu dosyayla gitti.
+**Kök neden:** Düzenleme dosyanın geri kalanını yeniden kurarken eşleşmenin sonrasını eklemeyi unuttu; sonuç `git diff --stat` ile bakılmadan sonraki adıma geçildi.
+**Nasıl yakalandı:** `tsc --noEmit` "dışa aktarılmış üye yok" hataları verdi.
+**Düzeltme:** Dosyalar git'ten geri alındı, düzeltmeler tek tek ve sabit metin değiştirmeyle yeniden uygulandı.
+**Kural:** Kaynak dosyada toplu düzenlemeden sonra önce `git diff --stat` okunur; silinen satır sayısı beklenenin çok üstündeyse durulur. İçe aktarma eklemek için düzenli ifade yerine kapanış satırından önce ekleme yapılır.
+**Koruma:** Tip denetimi (`tsc --noEmit`) her PR'da ve yerelde düzenlemeden hemen sonra çalıştırılır; dosya gövdesi silinirse kırmızı olur. Düzenleme betiğinin kendisi otomatik denetlenemez, bu yüzden kural diff okumaya dayanıyor.
+**Anahtar:** toplu düzenleme, düzenli ifade, içe aktarma, kesilen dosya, git diff, Claude ortamı
 
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
