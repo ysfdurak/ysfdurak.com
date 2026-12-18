@@ -26,7 +26,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 
 ## Değişiklikten önce yerelde
 ```bash
-python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py tools/test_kitapcik_iddia.py araclar/istatistik/test_arsiv.py
+python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py araclar/istatistik/test_arsiv.py
 node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh && bash sunucu/test/kurulum-olcum.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
@@ -34,6 +34,7 @@ python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tar
 (cd sunucu/olcum && npm ci && npm test)
 node --test scripts/hesaplayicilar.test.mjs scripts/iddialar.test.mjs && python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py   # form değiştiyse önce üretici: scripts/rehber_formlari_durus.py ../durus-ergonomi (ergonomi formlarının hepsi; Duruş'un formu değişince de), rehber_formlari.py (Fine-Kinney), rehber_formlari_etut.py (iş etüdü formları); rehberdeki vaka çizimi değiştiyse ardından en_ceviri.py (İngilizcesi)
 python3 tools/hata-defteri-kontrol.py && python3 tools/kitapcik-iddia-kontrol.py && node tools/komut-notlari-kontrol.mjs
-python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret
+python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret (CI güncel olmasını denetler)
+python3 tools/hata-defteri-dizin.py   # hata defteri değiştiyse dizini yeniden üret (CI denetler)
 npm ci && npm run build && python3 scripts/test_sayfa_davranisi.py   # Playwright Chromium ister
 ```

@@ -23,7 +23,7 @@
     {
       "id": "hata-defteri",
       "ad": "Hata defteri",
-      "giris": "Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına \"(tekrar)\" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan \"(tekrar)\" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.\n\nYeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Anahtar**. Mülakatta \"bir hatanı anlat\" sorusunun cevapları da burada."
+      "giris": "Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına \"(tekrar)\" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan \"(tekrar)\" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.\n\nYeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Anahtar**.\n\n**Etiket** (18 Aralık 2026): `**Etiket:** proje=<depo> · tarih=YYYY-AA-GG · ciddiyet=kritik|yuksek|orta|dusuk · bulan=<kaynak> · uygulanir=hepsi|vps|worker|statik|masaustu|mcp|claude-ortami`. Proje adı `araclar/portfoy/envanter.json`'daki depo adıdır (ya da `ortak`, `claude-ortami`); birden çok değer virgülle. Ciddiyet: kritik = veri kaybı ya da bozulması, güvenlik/gizlilik, yetki aşımı, kullanıcının karar vereceği yanlış sonuç; yüksek = iş yapılamıyor, sahada olamayacak şeye izin, koruma ya da test sessizce çalışmıyor; orta = yanıltıcı, tutarsız ya da yavaş ama sonuç doğru; düşük = metin, görünüm, çeviri. `bulan` değerleri `tools/hata_defteri_etiket.py`'de. Defterden `python3 tools/hata-defteri-dizin.py` ile `hata-defteri.json` dizini üretilir; kör test ön kontrolü kuralları oradan proje türüne göre süzer. Geçmiş 434 kaydın etiketi 18 Aralık 2026'da verildi: ciddiyet her kayıt okunarak, tarih metinden ya da kaydın eklendiği commit'ten (defteri açan toplu kayıtta tarih yoksa `belirsiz`), \"kim buldu\" \"Nasıl yakalandı\" metninden. Mülakatta \"bir hatanı anlat\" sorusunun cevapları da burada."
     }
   ],
   "sorular": [
@@ -22366,6 +22366,77 @@
         {
           "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
           "alinti": "### Arayüz değişti, yük senaryosu eski kaldı: ajan her gece 30 sn bekledi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-269",
+      "tur": "yaz",
+      "soru": "Soru bankası hata defterinin gerisinde kaldı, CI görmedi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Hâkimiyet uygulamasının kalite soru bankası 942 soruydu, defterden yeniden üretilince 948 oldu: son eklenen hata kayıtları öğrenme uygulamasına hiç geçmemişti. Kök neden: Kural \"kitapçık .md değiştiyse `ogrenme-kitapcik.py` çalıştır\" diye CLAUDE.md'de yazılıydı ama hiçbir denetim üretilen JSON'un güncel olduğuna bakmıyordu; kural yine hafızaya kalmıştı. Düzeltme: Soru bankası yeniden üretildi; CI'a \"üret, sonra `git diff --exit-code docs/ogrenme/`\" adımı eklendi. Kural: Kaynaktan üretilen her dosyanın (soru bankası, dizin, durum tablosu) güncelliği CI'da üretip farka bakarak denetlenir; \"çalıştırmayı unutma\" notu yetmez. Koruma: `.github/workflows/site-kontrolu.yml` \"Öğrenme soru bankaları kitapçıklarla güncel\" adımı ve `tools/hata-defteri-kontrol.py` dizin güncelliği denetimi, her PR'da.",
+      "ozet": {
+        "konu": "Soru bankası hata defterinin gerisinde kaldı, CI görmedi",
+        "arka": "**Nerede:** ysfdurak.com `docs/ogrenme/kitapcik-kalite.json` (18 Aralık 2026)\n\n**Ne oldu:** Hâkimiyet uygulamasının kalite soru bankası 942 soruydu, defterden yeniden üretilince 948 oldu: son eklenen hata kayıtları öğrenme uygulamasına hiç geçmemişti.\n\n**Kök neden:** Kural \"kitapçık .md değiştiyse `ogrenme-kitapcik.py` çalıştır\" diye CLAUDE.md'de yazılıydı ama hiçbir denetim üretilen JSON'un güncel olduğuna bakmıyordu; kural yine hafızaya kalmıştı.\n\n**Nasıl yakalandı:** Hata defterine etiket satırı eklenirken üreticinin çıktısı değişiyor mu diye `main`'de yeniden üretilince.\n\n**Düzeltme:** Soru bankası yeniden üretildi; CI'a \"üret, sonra `git diff --exit-code docs/ogrenme/`\" adımı eklendi.\n\n**Kural:** Kaynaktan üretilen her dosyanın (soru bankası, dizin, durum tablosu) güncelliği CI'da üretip farka bakarak denetlenir; \"çalıştırmayı unutma\" notu yetmez.\n\n**Koruma:** `.github/workflows/site-kontrolu.yml` \"Öğrenme soru bankaları kitapçıklarla güncel\" adımı ve `tools/hata-defteri-kontrol.py` dizin güncelliği denetimi, her PR'da.",
+        "nerede": "ysfdurak.com `docs/ogrenme/kitapcik-kalite.json` (18 Aralık 2026)",
+        "ne": "Hâkimiyet uygulamasının kalite soru bankası 942 soruydu, defterden yeniden üretilince 948 oldu: son eklenen hata kayıtları öğrenme uygulamasına hiç geçmemişti. Kök neden: Kural \"kitapçık .md değiştiyse `ogrenme-kitapcik.py` çalıştır\" diye CLAUDE.md'de yazılıydı ama hiçbir denetim üretilen JSON'un güncel olduğuna bakmıyordu; kural yine hafızaya kalmıştı. Kural: Kaynaktan üretilen her dosyanın (soru bankası, dizin, durum tablosu) güncelliği CI'da üretip farka bakarak denetlenir; \"çalıştırmayı unutma\" notu yetmez.",
+        "olay": "Hâkimiyet uygulamasının kalite soru bankası 942 soruydu, defterden yeniden üretilince 948 oldu: son eklenen hata kayıtları öğrenme uygulamasına hiç geçmemişti.",
+        "kok": "Kural \"kitapçık .md değiştiyse `ogrenme-kitapcik.py` çalıştır\" diye CLAUDE.md'de yazılıydı ama hiçbir denetim üretilen JSON'un güncel olduğuna bakmıyordu; kural yine hafızaya kalmıştı.",
+        "yakalama": "Hata defterine etiket satırı eklenirken üreticinin çıktısı değişiyor mu diye `main`'de yeniden üretilince.",
+        "duzeltme": "Soru bankası yeniden üretildi; CI'a \"üret, sonra `git diff --exit-code docs/ogrenme/`\" adımı eklendi.",
+        "kural": "Kaynaktan üretilen her dosyanın (soru bankası, dizin, durum tablosu) güncelliği CI'da üretip farka bakarak denetlenir; \"çalıştırmayı unutma\" notu yetmez.",
+        "koruma": "`.github/workflows/site-kontrolu.yml` \"Öğrenme soru bankaları kitapçıklarla güncel\" adımı ve `tools/hata-defteri-kontrol.py` dizin güncelliği denetimi, her PR'da.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "soru bankası",
+        "üretilen dosya",
+        "güncellik",
+        "CI",
+        "hâkimiyet",
+        "kitapçık"
+      ],
+      "ipuclari": [
+        "ysfdurak.com `docs/ogrenme/kitapcik-kalite.json` (18 Aralık 2026)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Hâkimiyet uygulamasının kalite soru…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Soru bankası hata defterinin gerisinde kaldı, CI görmedi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-268k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kural \"kitapçık .md değiştiyse `ogrenme-kitapcik.py` çalıştır\" diye CLAUDE.md'de yazılıydı ama hiçbir denetim üretilen JSON'un güncel olduğuna bakmıyordu; kural yine hafızaya kalmıştı. Ne yaparsın?",
+      "cevap": "Kaynaktan üretilen her dosyanın (soru bankası, dizin, durum tablosu) güncelliği CI'da üretip farka bakarak denetlenir; \"çalıştırmayı unutma\" notu yetmez. Koruma: `.github/workflows/site-kontrolu.yml` \"Öğrenme soru bankaları kitapçıklarla güncel\" adımı ve `tools/hata-defteri-kontrol.py` dizin güncelliği denetimi, her PR'da.",
+      "unite": "hata-defteri",
+      "bolum": "Belge ve içerik doğruluğu",
+      "anahtar": [
+        "soru bankası",
+        "üretilen dosya",
+        "güncellik",
+        "CI",
+        "hâkimiyet",
+        "kitapçık"
+      ],
+      "ipuclari": [
+        "ysfdurak.com `docs/ogrenme/kitapcik-kalite.json` (18 Aralık 2026)",
+        "Hata defteri › Belge ve içerik doğruluğu",
+        "Hâkimiyet uygulamasının kalite soru…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Soru bankası hata defterinin gerisinde kaldı, CI görmedi"
         }
       ]
     },

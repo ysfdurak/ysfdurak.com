@@ -39,7 +39,7 @@ ALAN = {"Nerede": "nerede", "Ne işe yarar": "ne", "Ne zaman": "zaman", "Nasıl"
         "Senin projelerinde": "proje", "Dikkat": "dikkat", "Senaryo": "senaryo", "Anahtar": "anahtar",
         # hata defteri alanları
         "Ekran": "ekran", "Akış": "akis", "Sayılar": "sayilar", "Ağaç": "agac", "Karşılaştırma": "kars",
-        "Ne oldu": "olay", "Kök neden": "kok", "Nasıl yakalandı": "yakalama", "Düzeltme": "duzeltme", "Kural": "kural", "Koruma": "koruma"}
+        "Etiket": "etiket", "Ne oldu": "olay", "Kök neden": "kok", "Nasıl yakalandı": "yakalama", "Düzeltme": "duzeltme", "Kural": "kural", "Koruma": "koruma"}
 ETIKET = {"nerede": "Nerede", "ne": "Ne işe yarar", "zaman": "Ne zaman", "nasil": "Nasıl", "alternatif": "Alternatifler",
           "proje": "Senin projelerinde", "dikkat": "Dikkat", "olay": "Ne oldu", "kok": "Kök neden", "yakalama": "Nasıl yakalandı",
           "duzeltme": "Düzeltme", "kural": "Kural", "koruma": "Koruma"}
