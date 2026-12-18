@@ -176,6 +176,23 @@ class OznitelikKacis(unittest.TestCase):
         self.assertEqual(self.bul('<button data-onclick="sec(${esc(c.id)})">${esc(c.ad)}</button>'), set())
 
 
+
+class OlayliEszamanlilik(unittest.TestCase):
+    """check_run/workflow_run tetikli iş akışında concurrency iş düzeyinde olmalı (hata defteri: Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi)."""
+    WF = '.github/workflows/x.yml'
+
+    def test_is_akisi_duzeyinde_yakalanir(self):
+        r = kurallar({self.WF: 'name: x\non:\n  check_run:\n    types: [completed]\npermissions:\n  contents: read\nconcurrency:\n  group: x\njobs:\n  a:\n    if: false\n    runs-on: ubuntu-latest\n'})
+        self.assertIn(('actions-olay-esz', self.WF), r)
+
+    def test_is_duzeyinde_temiz(self):
+        r = kurallar({self.WF: 'name: x\non:\n  check_run:\n    types: [completed]\npermissions:\n  contents: read\njobs:\n  a:\n    concurrency:\n      group: x\n    if: false\n    runs-on: ubuntu-latest\n'})
+        self.assertFalse([x for x in r if x[0] == 'actions-olay-esz'])
+
+    def test_olaysiz_is_akisinda_serbest(self):
+        r = kurallar({self.WF: 'name: x\non:\n  push:\npermissions:\n  contents: read\nconcurrency:\n  group: x\njobs:\n  a:\n    runs-on: ubuntu-latest\n'})
+        self.assertFalse([x for x in r if x[0] == 'actions-olay-esz'])
+
 class CmdTurkce(unittest.TestCase):
     def test_turkce_yol_yakalanir(self):
         r = kurallar({'Baslat.cmd': '@echo off\r\ncd /d "D:\\İndirilenler\\uygulama"\r\n'})

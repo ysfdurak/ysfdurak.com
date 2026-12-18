@@ -98,9 +98,10 @@
     var normal = ort * g.tempo / 100;
     return { n: n, ort: ort, s: s, t: tDeger(g.guven, n - 1), hata: hata(n), gerek: gerek, yeter: hata(n) <= g.hedef, normal: normal, standart: normal / (1 - g.tolerans / 100) };
   }
-  // Aydınlatma: EN 12464-1 bakım aydınlık düzeyi Ēm (lx) ve düzgünlük U₀ (en düşük ÷ ortalama). Sıra arayüzdeki seçeneklerle aynı.
+  // Aydınlatma: EN 12464-1 bakım aydınlık düzeyi Ēm (lx) ve düzgünlük U₀ (en düşük ÷ ortalama). Satırlar, sıra ve adlar Duruş'un LUX tablosuyla
+  // aynı (durus-ergonomi tools/lux-kontrol.mjs aynı değerleri denetler); rehberdeki Excel formu da bu sırayı kullanır.
   // Düzey eşikleri Duruş'un aydınlatma formuyla aynı: referansın %100, %80, %50'si; düzgünlük düşükse en az "biraz yetersiz".
-  var ISIK = [[100, 0.4], [100, 0.4], [300, 0.6], [200, 0.6], [300, 0.6], [500, 0.6], [750, 0.7], [1000, 0.7]];
+  var ISIK = [[100, 0.4], [100, 0.4], [300, 0.6], [150, 0.4], [200, 0.6], [300, 0.6], [500, 0.6], [750, 0.7], [1000, 0.7]];
   function isik(g) {
     var r = ISIK[g.alan] || ISIK[0], oran = esitle(g.ort / r[0], 1), u = g.enaz > 0 ? esitle(g.enaz / g.ort, r[1]) : null;
     var duzey = oran >= 1 ? 1 : oran >= 0.8 ? 2 : oran >= 0.5 ? 3 : 4, uDusuk = u != null && u < r[1];
@@ -214,14 +215,15 @@
       ad: D('Aydınlatma hesaplayıcı', 'Lighting calculator'), alt: D('Alanı seç, ölçtüğün ortalama ve en düşük lüksü gir; referansla karşılaştır.', 'Pick the area, enter your average and lowest lux readings and compare them with the reference.'),
       alan: [
         sec('alan', D('Alan / iş', 'Area / task'), [
-          [0, D('Koridor, geçiş alanı · 100 lx', 'Corridor, circulation area · 100 lx')], [1, D('Depo, stok alanı · 100 lx', 'Store, stockroom · 100 lx')],
-          [2, D('Paketleme, sevkiyat, elleçleme · 300 lx', 'Packing, dispatch, handling · 300 lx')], [3, D('Kaba montaj · 200 lx', 'Rough assembly · 200 lx')],
-          [4, D('Orta hassasiyetli montaj, makine başı · 300 lx', 'Medium assembly, machine work · 300 lx')], [5, D('Ofis: yazma, okuma, bilgisayar · 500 lx', 'Office: writing, reading, computer · 500 lx')],
-          [6, D('İnce iş: hassas montaj, dikiş · 750 lx', 'Fine work: precision assembly, sewing · 750 lx')], [7, D('Renk ve kalite kontrol · 1000 lx', 'Colour and quality inspection · 1000 lx')]], 6),
+          [0, D('Koridor, geçiş alanı · 100 lx', 'Corridor, passageway · 100 lx')], [1, D('Depo, stok alanı · 100 lx', 'Warehouse, storage area · 100 lx')],
+          [2, D('Depo: toplama, paketleme, sevkiyat · 300 lx', 'Warehouse: picking, packing, dispatch · 300 lx')], [3, D('Yükleme rampası, yükleme-boşaltma · 150 lx', 'Loading ramp, loading and unloading · 150 lx')],
+          [4, D('Kaba montaj · 200 lx', 'Rough assembly · 200 lx')], [5, D('Orta hassasiyetli montaj, makine başı · 300 lx', 'Medium-precision assembly, machine work · 300 lx')],
+          [6, D('Ofis: yazma, okuma, bilgisayar · 500 lx', 'Office: writing, reading, computer · 500 lx')], [7, D('İnce montaj, dikiş, kalite kontrol · 750 lx', 'Fine assembly, sewing, quality control · 750 lx')],
+          [8, D('Çok hassas montaj, renk kontrolü · 1000 lx', 'Very fine assembly, colour inspection · 1000 lx')]], 7),
         say('ort', D('Ortalama aydınlık düzeyi (lx)', 'Average illuminance (lx)'), 600, 1, 100000, D('Çalışma düzlemindeki ölçüm noktalarının ortalaması', 'Mean of the readings on the working plane')),
         say('enaz', D('En düşük ölçüm (lx)', 'Lowest reading (lx)'), 0, 0, 100000, D('Düzgünlük için; bilmiyorsan 0 bırak', 'For uniformity; leave 0 if unknown'))
       ],
-      ornek: { alan: 6, ort: 660, enaz: 480 },
+      ornek: { alan: 7, ort: 660, enaz: 480 },
       hesap: function (g) {
         var r = isik(g), x = [[D('Referans (EN 12464-1)', 'Reference (EN 12464-1)'), s(r.ref, 0) + ' lx'], [D('Ortalama / referans', 'Average / reference'), D('%' + s(r.oran * 100, 0), s(r.oran * 100, 0) + '%')]];
         if (r.u != null) x.push([D('Düzgünlük U₀', 'Uniformity U₀'), s(r.u, 2) + (r.uDusuk ? ' < ' : ' ≥ ') + s(r.uRef, 2)]);

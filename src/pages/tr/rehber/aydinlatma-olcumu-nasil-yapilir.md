@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Aydınlatma ölçümü nasıl yapılır? Lüks değerleri tablosu ve hesaplayıcı"
+title: "Aydınlatma ölçümü nasıl yapılır? Lüks değerleri tablosu, hesaplayıcı ve Excel formu"
 description: "Lüksmetreyle aydınlatma ölçümü adım adım: EN 12464-1 lüks değerleri, düzgünlük (U₀) hesabı, dikiş atölyesi örneği, sık yapılan ölçüm hataları ve önlemler."
 updated: "2026-12-18"
 image: "/img/durus/og.jpg"
@@ -20,6 +20,8 @@ tool:
 <div class="ka" data-hesap="isik"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık aydınlatma ölçüm formu (alan ve referans, ölçüm koşulları, 12 ölçüm noktası, sonuç ve önlemler) ve aynı formun ortalamayı, en düşük değeri, U₀'ı ve sonucu kendisi hesaplayan Excel'i. Excel'de dikiş atölyesi örneği de dolu gelir. <a class="btn kucuk" href="/dosya/aydinlatma-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/aydinlatma-formu.pdf" download>PDF</a></p>
+
 ## Lüks değerleri tablosu
 
 Tablodaki **Ē** bakım aydınlık düzeyidir: aydınlatma eskiyip kirlendiğinde bile çalışma alanında ortalama olarak sağlanması gereken en düşük değer. **U₀** düzgünlüktür: en düşük ölçüm ortalamanın en az bu oranı kadar olmalı.
@@ -30,12 +32,13 @@ Tablodaki **Ē** bakım aydınlık düzeyidir: aydınlatma eskiyip kirlendiğind
 | --- | --- | --- |
 | Koridor, geçiş alanı | 100 | 0,40 |
 | Depo, stok alanı (sürekli çalışılmayan) | 100 | 0,40 |
-| Paketleme, sevkiyat, elleçleme | 300 | 0,60 |
+| Depo: toplama, paketleme, sevkiyat | 300 | 0,60 |
+| Yükleme rampası, yükleme-boşaltma | 150 | 0,40 |
 | Kaba montaj | 200 | 0,60 |
 | Orta hassasiyetli montaj, makine başı | 300 | 0,60 |
 | Ofis: yazma, okuma, bilgisayar | 500 | 0,60 |
-| İnce iş: hassas montaj, dikiş, ince örgü | 750 | 0,70 |
-| Renk ve kalite kontrol | 1000 | 0,70 |
+| İnce montaj, dikiş, kalite kontrol | 750 | 0,70 |
+| Çok hassas montaj, renk kontrolü | 1000 | 0,70 |
 
 </div>
 
@@ -69,7 +72,7 @@ Bir dikiş atölyesinde akşam vardiyası, gün ışığı yok. Tavanda düzenli
 
 </div>
 
-Dikiş "ince iş" satırına girer: **Ē = 750 lx, U₀ = 0,70**.
+Dikiş "İnce montaj, dikiş, kalite kontrol" satırına girer: **Ē = 750 lx, U₀ = 0,70**.
 
 > Ē = 5280 ÷ 8 = **660 lx** → referansın **%88**'i
 >
@@ -89,7 +92,7 @@ Sonuç **yeterli**. Bu örnek bir senaryodur; hesaplayıcıdaki "Rehberdeki örn
 
 ## Sonuç düzeyleri
 
-Hesaplayıcı ve Duruş aynı eşikleri kullanır:
+Hesaplayıcı, Excel formu ve Duruş aynı eşikleri kullanır:
 
 <div class="table-wrap" role="region" aria-label="Tablo" tabindex="0">
 
@@ -114,7 +117,7 @@ Ortalama yeterli olsa bile **düzgünlük referansın altındaysa** sonuç en az
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) ortalama ve en düşük ölçümü alanın referansıyla karşılaştırır, düzgünlüğü hesaplar ve önlem önerir. Isı stresi (WBGT), gürültü ve titreşim de aynı yerde. Duruş'ta dikiş için "İnce montaj, kalite kontrol" satırını seç; değerleri aynıdır (750 lx, U₀ 0,70).
+[Duruş](https://durus.ysfdurak.com/) ortalama ve en düşük ölçümü alanın referansıyla karşılaştırır, düzgünlüğü hesaplar ve önlem önerir. Isı stresi (WBGT), gürültü ve titreşim de aynı yerde. Tablodaki satırlar, hesaplayıcı, Excel formu ve Duruş aynı listeyi kullanır; dikiş için "İnce montaj, dikiş, kalite kontrol" satırını seç.
 
 İlgili rehberler: [Isı stresi ve WBGT](/tr/rehber/isi-stresi-wbgt/) · [Gürültü maruziyeti](/tr/rehber/gurultu-maruziyeti-hesaplama/)
 

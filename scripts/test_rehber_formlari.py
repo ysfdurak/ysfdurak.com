@@ -20,7 +20,7 @@ def ac(ad, **k): return load_workbook(DOSYA / ad, **k)
 class Kayitli(unittest.TestCase):
     def test_her_formulun_sonucu_dosyada(self):
         """Yeniden hesaplamayan görüntüleyici formül hücresini boş gösteriyordu: sonuç <v> olarak yazılı olmalı."""
-        self.assertEqual(len(XLSX), 28)
+        self.assertEqual(len(XLSX), 30)
         for yol in XLSX:
             f, v = load_workbook(yol), load_workbook(yol, data_only=True)
             n = 0
@@ -38,7 +38,7 @@ class Kayitli(unittest.TestCase):
         for k, bek in (('reba', (10, 5)), ('rula', (5, 3)), ('rosa', (6, 3)), ('owas', (3, 1))):
             for son, o in (('formu', ('Örnek önce', 'Örnek sonra')), ('worksheet', ('Example before', 'Example after'))):
                 w = ac(f'{k}-{son}.xlsx', data_only=True); self.assertEqual(tuple(w[x][SONUC[k]].value for x in o), bek, f'{k} {son}')
-        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([86.4], [81.4])), ('heat', 'cW cR cF', ([29.6, 26.6, 3], [27.8, 28.2, -0.4]))):
+        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([86.4], [81.4])), ('heat', 'cW cR cF', ([29.6, 26.6, 3], [27.8, 28.2, -0.4])), ('light', 'cE cN cU cO', ([660, 480, 0.73, 0.88], [790, 590, 0.75, 1.05]))):
             for ad, sayfalar in zip(EK[k], (('Örnek önce', 'Örnek sonra'), ('Example before', 'Example after'))):
                 w = ac(ad, data_only=True)
                 for x, b in zip(sayfalar, bek): self.assertEqual([round(w[x][HUCRE[ad]['c'][h]].value, 1 if k == 'heat' else 2) for h in sonuc.split()], b, f'{ad} {x}')
@@ -110,7 +110,7 @@ class Kayitli(unittest.TestCase):
 
 
 HUCRE = json.loads((KOK / 'scripts/veri/form-hucreleri.json').read_text(encoding='utf-8'))
-EK = {'kim19': ('kim-kaldirma-formu.xlsx', 'kim-lifting-worksheet.xlsx'), 'kimpp': ('kim-itme-cekme-formu.xlsx', 'kim-pushing-pulling-worksheet.xlsx'), 'niosh': ('niosh-formu.xlsx', 'niosh-worksheet.xlsx'), 'noise': ('gurultu-formu.xlsx', 'noise-worksheet.xlsx'), 'heat': ('wbgt-formu.xlsx', 'wbgt-worksheet.xlsx')}
+EK = {'kim19': ('kim-kaldirma-formu.xlsx', 'kim-lifting-worksheet.xlsx'), 'kimpp': ('kim-itme-cekme-formu.xlsx', 'kim-pushing-pulling-worksheet.xlsx'), 'niosh': ('niosh-formu.xlsx', 'niosh-worksheet.xlsx'), 'noise': ('gurultu-formu.xlsx', 'noise-worksheet.xlsx'), 'heat': ('wbgt-formu.xlsx', 'wbgt-worksheet.xlsx'), 'light': ('aydinlatma-formu.xlsx', 'lighting-worksheet.xlsx')}
 SONUC = {'reba': 'T55', 'rula': 'W63', 'rosa': 'R74', 'owas': 'L9'}
 def isaret(ws): return sorted({c.coordinate for dv in ws.data_validations.dataValidation if '●' in (dv.formula1 or '') for q in dv.sqref.ranges for satir in ws.iter_rows(q.min_row, q.max_row, q.min_col, q.max_col) for c in satir}, key=lambda x: (column_index_from_string(re.match('[A-Z]+', x)[0]), int(re.search(r'\d+', x)[0])))
 def gruplar(ws):
@@ -177,7 +177,7 @@ class YarimForm(unittest.TestCase):
         self.assertEqual([b['Özet'][f'B{6+i}'].value for i in range(4)], [list(bek.values()).count(i + 1) for i in range(4)])
 
     def test_olculu_formlar_rastgele(self):
-        """KIM, NIOSH, gürültü ve WBGT Excel'i, yöntemin bağımsız yazılmış Python hesabıyla aynı sonucu verir."""
+        """KIM, NIOSH, gürültü, WBGT ve aydınlatma Excel'i, yöntemin bağımsız yazılmış Python hesabıyla aynı sonucu verir."""
         V = json.loads((KOK / 'scripts/veri/ergo-tablolar.json').read_text(encoding='utf-8')); R = random.Random(19); kis = lambda x, a, b: max(a, min(b, x)); yuv = lambda x, n: math.floor(x * 10**n + .5 + 1e-9) / 10**n
         def ara(x, T):
             if x <= T[0][0]: return 1
@@ -201,13 +201,17 @@ class YarimForm(unittest.TestCase):
         def noise(g, m): return [yuv(10 * math.log10(sum(g[f'T{i}'] / 8 * 10**(g[f'L{i}'] / 10) for i in range(8) if f'L{i}' in g)), 1)]
         def heat(g, m):
             W = .7*g['tnw'] + (.2*g['tg'] + .1*g['ta'] if m['env'] == [1] else .3*g['tg']); M = [115, 180, 300, 415, 520][m['M'][0]]; return [W - (56.7 - 11.5*math.log10(M) if m['acc'] == [0] else 59.9 - 14.1*math.log10(M))]
+        REF = [(100, .4), (100, .4), (300, .6), (150, .4), (200, .6), (300, .6), (500, .6), (750, .7), (1000, .7)]
+        def light(g, m):   # Duruş ve rehber hesaplayıcısıyla aynı kural: oran eşikleri, düşük U₀ en az 2. düzey
+            L = [g[f'L{i}'] for i in range(12) if f'L{i}' in g]; e, u = REF[m['area'][0]]; o = round(sum(L) / len(L) / e, 6); return [o]
         tek, cok = (lambda n: [R.randrange(n)]), (lambda n, p=.25: [i for i in range(n) if R.random() < p])
         girdi = {'kim19': lambda: ({'n': R.randint(1, 3000), 'kg': R.randint(6, 90) / 2, 'pw': R.choice([0, 3, 5, 7, 9, 10, 13, 15, 18, 20])}, {'hd': tek(3), 'or': tek(3), 'un': cok(10), **{f'ek{q}{h}': cok(1) for q in range(4) for h in 'as'}}),
                  'kimpp': lambda: ({R.choice(['dist', 'dur']): R.randint(1, 600), 'kg': R.randint(10, 1500), 'veh': R.randint(1, 10)}, {'way': tek(5), 'egim': cok(3), 'ck': cok(6), 'ar': cok(4), 'pos': tek(3), 'or': tek(3), 'iki': cok(1)}),
                  'niosh': lambda: ({'kg': R.randint(1, 40), 'H': R.randint(15, 66), 'V': R.randint(0, 180), 'D': R.randint(0, 178), 'A': R.randint(0, 140), 'F': R.choice([.2, .5, *range(1, 17)])}, {'cp': tek(3), 'dur': tek(3)}),
                  'noise': lambda: ({q + str(i): v for i in range(R.randint(1, 8)) for q, v in (('L', R.randint(60, 110)), ('T', R.randint(1, 16) / 4))}, {}),
-                 'heat': lambda: ({'tnw': R.randint(150, 320) / 10, 'tg': R.randint(200, 500) / 10, 'ta': R.randint(200, 400) / 10}, {'env': tek(2), 'M': tek(5), 'acc': tek(2)})}
-        for k, f in (('kim19', kim19), ('kimpp', kimpp), ('niosh', niosh), ('noise', noise), ('heat', heat)):
+                 'heat': lambda: ({'tnw': R.randint(150, 320) / 10, 'tg': R.randint(200, 500) / 10, 'ta': R.randint(200, 400) / 10}, {'env': tek(2), 'M': tek(5), 'acc': tek(2)}),
+                 'light': lambda: ({f'L{i}': R.randint(20, 1500) for i in R.sample(range(12), R.randint(1, 12))}, {'area': tek(9), 'gun': tek(2)})}
+        for k, f in (('kim19', kim19), ('kimpp', kimpp), ('niosh', niosh), ('noise', noise), ('heat', heat), ('light', light)):
             wb = ac(EK[k][0]); ws = wb.worksheets[0]; H = HUCRE[EK[k][0]]; bek = {}
             for q in range(60):
                 g, m = girdi[k](); y = wb.copy_worksheet(ws); y.title = f'k{q}'; bek[y.title] = f(g, m)
@@ -216,7 +220,7 @@ class YarimForm(unittest.TestCase):
                     for i in L: y[H['m'][a][i]] = '●'
             b = self.ac_hesapla(wb)
             for x, d in bek.items():
-                for h, v in zip({'kim19': ('cSm', 'cSf'), 'kimpp': ('cSm', 'cSf'), 'niosh': ('cLI',), 'noise': ('clex',), 'heat': ('cF',)}[k], d):
+                for h, v in zip({'kim19': ('cSm', 'cSf'), 'kimpp': ('cSm', 'cSf'), 'niosh': ('cLI',), 'noise': ('clex',), 'heat': ('cF',), 'light': ('cO',)}[k], d):
                     s = b[x][H['c'][h]].value; self.assertTrue(s == v if isinstance(v, str) or isinstance(s, str) else abs(s - v) < (.051 if k.startswith('kim') and abs(v * 20 - round(v * 20)) < 1e-6 else 1e-6), f'{k} {x} {h}: {s} != {v}')
 
 

@@ -364,6 +364,11 @@ def tara(d, audit=False):
                 b('orta', 'actions-surum', f'Sürümsüz action: {u}', wf)
         if re.search(r'run:.*\$\{\{\s*github\.event\.(issue|pull_request|comment|review)[a-z_.]*\.(title|body|head_ref)', t):
             b('YÜKSEK', 'actions-enjeksiyon', 'Kullanıcı metni doğrudan run: içinde', wf)
+        # Hata defteri: "Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi" — check_run/workflow_run her olayda
+        # çalıştırma açar; iş akışı düzeyindeki concurrency grubu, işi `if` ile atlanacak bu çalıştırmaların bekleyen gerçek işi
+        # iptal etmesine yol açar. Eşzamanlılık iş düzeyinde olmalı (`if` önce değerlendirilir).
+        if re.search(r'^\s{2}(check_run|check_suite|workflow_run|status):', t, re.M) and re.search(r'^concurrency:', t, re.M):
+            b('orta', 'actions-olay-esz', 'check_run/workflow_run ile iş akışı düzeyinde concurrency: atlanan çalıştırmalar gerçek işi iptal eder; concurrency işe taşınmalı', wf)
         # Hata defteri: "cron saat dilimi karışıklığı" — Actions cron'u UTC'dir; satırda yerel saat notu olsun
         for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
             if c.strip('\'"') != '*/10 * * * *':

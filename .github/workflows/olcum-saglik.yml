@@ -27,12 +27,14 @@ permissions:
   contents: read
   issues: write
 
-concurrency:
-  group: olcum-saglik
-  cancel-in-progress: false
-
 jobs:
   kontrol:
+    # Eşzamanlılık iş düzeyinde: check_run her denetimde (CodeQL, analiz…) bir çalıştırma açar ve bunların işi `if` ile
+    # atlanır. İş akışı düzeyindeki grup, atlanacak bu çalıştırmaların bekleyen gerçek denetimi iptal etmesine yol açıyordu
+    # (18 Aralık 2026). İş düzeyinde `if` önce değerlendirilir; yalnız gerçekten çalışan iş sıraya girer.
+    concurrency:
+      group: olcum-saglik
+      cancel-in-progress: false
     # check_run'da yalnız varsayılan dalın başarılı Cloudflare derlemesi tetikler.
     if: >-
       github.event_name != 'check_run' ||
