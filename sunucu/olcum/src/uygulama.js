@@ -6,6 +6,7 @@ import * as depo from './depo.js';
 import { anaSayfa, projeSayfasi, disProjeSayfasi, DONEMLER } from './yonetim.js';
 import { disSatir } from './dis.js';
 import * as kurulum from './kurulum.js';
+import * as sentetik from './sentetik.js';
 
 const KIMLIK = /^[A-Za-z0-9_-]{8,64}$/;
 // Otomatik ziyaretler ölçüme girmez: Claude'un sayfa kontrolleri ve testleri, otomatik/başsız tarayıcılar, botlar.
@@ -60,8 +61,9 @@ async function govdeOku(req, sinir = 16 * 1024) {
  * @param {(ayar: object) => string} [o.icAnahtar]  kendi geri bildirimini tutan projenin iç ağ anahtarı (Pusula); boşsa uç kapalı
  * @param {number} [o.gbHaberSiniri]      günde en çok geri bildirim haberi (kayıt her zaman yapılır)
  * @param {number} [o.kurulumSiniri]      IP başına saatte en çok kurulum bildirimi
+ * @param {string} [o.sentetikAnahtar]    ölçüm sağlığı testinin anahtarı (OLCUM_SENTETIK_ANAHTARI); 32 karakterden kısaysa uç kapalı
  */
-export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null, surumler = {}, haberVer = async () => {}, icAnahtar = () => '', gbHaberSiniri = 20, kurulumSiniri = 10 }) {
+export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null, surumler = {}, haberVer = async () => {}, icAnahtar = () => '', gbHaberSiniri = 20, kurulumSiniri = 10, sentetikAnahtar = '' }) {
   let istemciKodu = null;
 
   /** Bellekte kayan pencere sayacı: anahtar başına `sure` ms içinde en çok `sinir` sayım. */
@@ -215,6 +217,23 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
         return yanit(res, 200, { surum: son.surum, tarih: son.tarih, adres: son.adres, guvenlik: !!son.guvenlik && geride }, { 'Cache-Control': 'no-store' });
       }
 
+      // Ölçüm sağlığı testi (src/sentetik.js): çalışma açma ve sonuç okuma yalnız anahtarla, sunucudan sunucuya (Origin yok).
+      // Anahtar tanımlı değilse ya da yanlışsa uç yokmuş gibi 404.
+      if (yol === '/v1/sentetik/baslat' || yol === '/v1/sentetik/sonuc') {
+        if (olaySiniri.say(ipBul(req))) return yanit(res, 429, { hata: 'Çok fazla istek.' });
+        const ozet = (x) => createHash('sha256').update(String(x)).digest();
+        const gelen = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+        if (String(sentetikAnahtar).length < 32 || !timingSafeEqual(ozet(gelen), ozet(sentetikAnahtar))) return yanit(res, 404, { hata: 'Bulunamadı.' });
+        if (yol === '/v1/sentetik/baslat') {
+          if (req.method !== 'POST') return yanit(res, 405, { hata: 'Yalnızca POST.' });
+          return yanit(res, 200, { calisma: await sentetik.baslat(db) }, { 'Cache-Control': 'no-store' });
+        }
+        if (req.method !== 'GET') return yanit(res, 405, { hata: 'Yalnızca GET.' });
+        const kayitlar = await sentetik.sonuc(db, url.searchParams.get('c'));
+        if (!kayitlar) return yanit(res, 400, { hata: 'Geçersiz çalışma.' });
+        return yanit(res, 200, { kayitlar, bekci: await sentetik.bekciDurumu(db) }, { 'Cache-Control': 'no-store' });
+      }
+
       if (yol.startsWith('/v1/')) {
         if (req.method === 'OPTIONS') return yanit(res, cors['Access-Control-Allow-Origin'] ? 204 : 403, '', cors);
         if (req.method !== 'POST') return yanit(res, 405, { hata: 'Yalnızca POST.' }, cors);
@@ -232,6 +251,12 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
         if (!ayar) return yanit(res, 400, { hata: 'Tanınmayan proje.' }, cors);
         if (ayar.dis) return yanit(res, 400, { hata: 'Bu proje kendi ölçümünü kullanır.' }, cors);
         if (adresDenetimi && ayar.adres && new URL(ayar.adres).origin !== koken) return yanit(res, 403, { hata: 'Proje bu adresten ölçülmez.' }, cors);
+        // Ölçüm sağlığı testi: kimlik yok, olay tablosuna yazılmaz. Otomatik tarayıcıdan gelmesi beklenir (OTOMASYON'a takılmaz).
+        // Açık bir çalışmaya bağlı değilse kaydedilmez; yanıt yine 200 (deneme yapan neyin tuttuğunu öğrenemesin).
+        if (yol === '/v1/sentetik') {
+          await sentetik.yaz(db, { c: b.c, p: b.p, s: b.s, v: b.v });
+          return yanit(res, 200, { ok: true }, cors);
+        }
         // Geri bildirimde boş kimlik kabul edilir: ölçüm kapalı tarayıcı kimlik üretmez (olcum.js 2).
         const kimliksiz = yol === '/v1/geri-bildirim' && (b.z === '' || b.z == null);
         if (!kimliksiz && !KIMLIK.test(String(b.z))) return yanit(res, 400, { hata: 'Geçersiz kimlik.' }, cors);
@@ -303,7 +328,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           const [ic, ...dis] = await Promise.all([depo.genelOzet(db, gun), ...disler.map((k) => disOku(projeler[k], gun))]);
           return [...ic.filter((r) => !disler.includes(r.proje)), ...disler.map((k, i) => disSatir(k, dis[i]))];
         };
-        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun), botTemizligi: await depo.botTemizligi(db) }), ozelBaslik);
+        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun), botTemizligi: await depo.botTemizligi(db), saglik: { son: await sentetik.sonBasarilar(db), bekci: await sentetik.bekciDurumu(db) } }), ozelBaslik);
         if (yol === '/yonetim/kurulumlar.json') return yanit(res, 200, await kurulum.kurulumlar(db), ozelBaslik);
         if (yol === '/yonetim/ozet.json') return yanit(res, 200, await genel(), ozelBaslik);
         const p = yol.match(/^\/yonetim\/p\/([a-z0-9_-]+)(\.json)?$/);
