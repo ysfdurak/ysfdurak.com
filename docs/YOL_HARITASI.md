@@ -61,17 +61,28 @@ Acil açık bulunmadı.
 - **Hata defteri anında:** Bulunan her hata (kimin bulduğu fark etmez) bulunduğu an `docs/ogrenme/kitapcik/hata-defteri.md`'ye işlenir; düzeltmeyi beklemez.
 - **PR:** proje başına; 2–3 düzeltme birikince ya da proje turu bitince tek PR. Güvenlik ya da veri kaybı riski olan bulgu beklemez, ayrı PR.
 
-### Kör test standardı (18 Aralık 2026)
+### Ön test ve kör test standardı (18 Aralık 2026)
 
 **Roller:** Yusuf sahayı bilen kişi (iş akışı gerçek mi, hatalı işlemi engelliyor mu, başka yeri etkiliyor mu). Claude alanı bilmeyen yeni kullanıcı (belgeye bakmadan ilk kez gelir) ve tamamlayıcı ("bunu da denemedik").
 
-**Her projede sıra:**
+**Akış (18 Aralık 2026 güncellemesi): ön test bütün projeler için önden, kör test boru hattı.** Claude ön testi A → B → C sırasıyla, günde 3 (büyük) ile 5 (küçük) proje arası yapar. Ön testi biten proje tabloda "kör teste hazır" olur; Yusuf istediği hazır projenin kör testine geçer, hepsinin bitmesini beklemez. Sıra: A = Pusula, Emanet, İvme (ön testi bitti), Destek Merkezi, Arıza Defteri, Nabız, Kalkan, Zimmet; B = Duruş, Zaman Etüdü, ShiftFlow, Sırdaş ve dosya işleyen araçlar; C = Kesit'ler, oyunlar, vitrin.
 
-0. **Ön kontrol (Claude, Yusuf başlamadan):** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Varsa önce düzeltilir (PR), kör test düzeltme birleştikten sonra başlar. Ön kontrolün sonucu (hangi kurallara bakıldı, kaçı bu projede vardı) proje satırına yazılır.
-1. **Yeni kullanıcı turu (Claude):** Yusuf'un bulgularını görmeden önce. 3 görev seçilir (ör. ilk kaydı oluştur, birine iş ver, sonucu raporla), belgeye bakmadan denenir; takılınan yer, anlaşılmayan kelime yazılır.
-2. **Saha turu (Yusuf):** kendi senaryoları, sınırsız.
-3. **Tamamlama (Claude):** Yusuf'un bulgularından çıkan "bunu da denemedik" testleri, aşağıdaki demo maddeleri, hoyrat test.
-4. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu.
+**Ön test (Claude, Yusuf'un bulgularını görmeden):**
+
+0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
+1. **Yeni kullanıcı turu:** Alanı hiç bilmeyen biri gibi, belgeye bakmadan 3 görev (ör. ilk kaydı oluştur, birine iş ver, sonucu raporla); takılınan yer, anlaşılmayan kelime yazılır.
+2. **Sahaya uygunluk:** İş sahada gerçekten böyle mi yürüyor? Süreler, sıralar, roller gerçekçi mi; sahada olamayacak bir şeye izin veriyor mu; hatalı işlemi engelliyor mu (17 Aralık kuralı).
+3. **Değişikliğin başka yerlere etkisi:** Her yazma işlemi (oluştur, değiştir, sil, durum geçişi, toplu işlem) için: hangi ekranlar, sayaçlar, raporlar, dışa aktarımlar, bildirimler ve MCP araçları bundan etkileniyor, hepsi tutarlı güncelleniyor mu? Silinen ya da devredilen kaydın izi (geçmiş, atama, rapor) kopuyor mu?
+4. **Yetki, "kim görmeli" gözüyle:** Her ekran, liste, rapor ve MCP aracı için "bunu gerçekten kim görmeli / yapabilmeli?" tablosu çıkarılır ve 18 Aralık kuralıyla karşılaştırılır: çalışan yalnız kendi açtığını ve kendine atananı, ekip lideri kendi ekibininkini, yönetici hepsini görür; kişiyi değerlendiren ekranları yalnız yönetici ve (kendi ekibi için) ekip lideri görür; akışta tek adımı yapan rol yalnız kendi bekleyen işini görür. Kural arayüzde değil sunucuda (API ve MCP) uygulanmış olmalı; en az bir rol için doğrudan istekle denenir.
+5. **Demo maddeleri:** aşağıdaki liste.
+6. **Düzeltme:** Kritik ve yüksek bulgular düzeltilip proje başına tek PR'la birleştirilir; orta ve düşük deftere ve listeye girer. Yetki kuralını değiştirecek düzeltmeler (kim neyi görür) önce Yusuf'a sorulur (18 Aralık: "projeler tek tek, önce birlikte konuşularak").
+7. **Hazır işareti:** proje satırı "kör teste hazır".
+
+**Kör test (Yusuf, proje proje):**
+
+8. **Saha turu:** kendi senaryoları, sınırsız.
+9. **Tamamlama (Claude):** Yusuf'un bulgularından çıkan "bunu da denemedik" testleri, hoyrat test.
+10. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu.
 
 **Deftere yazım:** Her bulgu kayıt olarak girerken başlığın altına `**Etiket:**` satırı alır (`bulan` kör testte `kor-test-saha`, `kor-test-yeni-kullanici`, `tamamlama` ya da `on-kontrol`); biçim defterin girişinde.
 
