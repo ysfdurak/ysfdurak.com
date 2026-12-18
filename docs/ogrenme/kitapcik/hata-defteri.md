@@ -2379,9 +2379,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Sıradan çalışan Ali, Ekip panosunda Ayşe'nin açık iş sayısını ve kalan emeğini görüyordu. 18 Aralık kuralına göre kişiyi değerlendiren ekranları yalnız yönetici ve (kendi ekibi için) ekip lideri görür.
 **Kök neden:** Pano ve MCP özeti görünür işlerden kişi kırılımı üretiyor; rol ayrımı yalnız işin görünürlüğüne bakıyor, ölçünün kimi değerlendirdiğine bakmıyor.
 **Nasıl yakalandı:** Kör test ön testi, "kim görmeli" adımı (çalışan hesabıyla ekran ve MCP).
-**Düzeltme:** Kullanıcıya soruldu; karar gelince pano bölümü ve MCP alanı role göre gizlenecek, sunucu da göndermeyecek.
+**Düzeltme:** Kullanıcı kararı: üye görmez, kendi işini Benim panom'da görür; ekip lideri kendi ekibini, alan yöneticisi herkesi görür. `workloadPeople` kişileri belirler, kişi kırılımı hesapta da süzülür; MCP `ekip_durumu` üyeye `isYuku` göndermez (pusula-is-takip#75).
 **Kural:** Kişi kırılımlı ölçü (yük, hız, zamanında oranı) üretilirken "bu kimi değerlendiriyor, kim görmeli" sorulur; gizleme sunucuda yapılır.
-**Koruma:** Karar sonrası `tests/server/` ve MCP testinde çalışan hesabıyla `isYuku` yok denetimi; ön testin 4. adımı her projede.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "kişi bazlı iş yükü: yönetici herkesi, ekip lideri kendi ekibini görür, üye görmez" (eski kodda kırmızı), her PR'da; ön testin 4. adımı her projede.
 **Anahtar:** yetki, iş yükü, kişi değerlendirme, ekip panosu, MCP, Pusula, kör test
 
 ## Güvenlik ve gizlilik
