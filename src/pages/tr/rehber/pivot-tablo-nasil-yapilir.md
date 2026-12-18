@@ -109,6 +109,8 @@ Koli sütunu toplanması gerekirken "Say" görünüyorsa, sütunda en az bir hü
 
 **Yenileme.** Kaynak listeye satır eklemek ya da bir sayıyı düzeltmek özet tabloyu değiştirmez. **Özet Tablo Analizi > Yenile** (Windows'ta Alt+F5) ya da **Tümünü Yenile** (Ctrl+Alt+F5) gerekir. Dosya her açıldığında yenilenmesini istiyorsan **Özet Tablo Seçenekleri > Veri > Dosyayı açarken verileri yenile**'yi işaretle.
 
+**İlişkili yöntemler:** Özetlemeden önce iki tabloyu eşleştirmeniz gerekiyorsa [DÜŞEYARA](/tr/rehber/duseyara-nasil-yapilir/) kullanın. Duruş kayıtlarından [OEE](/tr/rehber/makine-durus-analizi-oee/) ve [MTBF/MTTR](/tr/rehber/mtbf-mttr-hesaplama/) hesaplamak özet tablonun tipik kullanımıdır. Aynı hesapları Power BI'da ölçüyle yapmak için [DAX CALCULATE](/tr/rehber/dax-calculate-nasil-kullanilir/) rehberine bakın.
+
 ## Sık yapılan hatalar
 
 - **Kaynağı düz aralık olarak seçmek.** Ay sonunda eklenen satırlar özete girmez ve rakamlar eksik çıkar; kimse fark etmez. Kaynağı Excel Tablosu yap.

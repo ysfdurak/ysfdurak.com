@@ -1,9 +1,10 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Ofis ergonomisi ve ROSA yöntemi: masa başı risk puanı nasıl hesaplanır?"
+title: "Ofis ergonomisi ve ROSA: masa başı risk puanı, Excel formu"
 description: "Ofis ergonomisi kontrol noktaları ve ROSA (Rapid Office Strain Assessment) yöntemi: sandalye, ekran, telefon, fare ve klavye puanları, örnek hesap ve düzenleme önerileri."
-updated: "2026-11-16"
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/rosa-office-ergonomics/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "ROSA'yı form üzerinden hesaplayın; hangi bölümün puanı yükselttiğini ve ne yapılacağını görün."
@@ -18,6 +19,8 @@ tool:
   <img src="/img/rehber/ofis-ergonomisi/calisma-masasi.webp" width="1200" height="900" alt="Ahşap çalışma masası, monitör ve klavye" loading="lazy" decoding="async" />
   <figcaption>Ekran, klavye ve sandalye birbirine göre ayarlanmadıkça pahalı ekipman tek başına fark yaratmaz.</figcaption>
 </figure>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> puan tabloları üzerinde, yazdırılabilir tek sayfalık ROSA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Doğru masa başı düzeni
 
@@ -34,8 +37,8 @@ tool:
 </figure>
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1151" height="629" alt="Duruş ROSA formu sonucu: sandalye 3, çevre birimleri 2, ROSA 3, izlenmeli" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş'un ROSA formu sonucu nasıl hesapladığını gösterir: sandalye ve çevre birimleri ayrı puanlanır, büyük olan ROSA puanı olur; 5 ve üzeri eylem düzeyidir.</figcaption>
+  <a href="/img/rehber/ofis-ergonomisi/durus-rosa.webp" title="Büyük boyutta aç"><img src="/img/rehber/ofis-ergonomisi/durus-rosa.webp" width="1400" height="501" alt="Duruş ROSA sonucu: sandalye 5, çevre birimleri 6, ROSA 6, yüksek, ek değerlendirme gerekli" loading="lazy" decoding="async" /></a>
+  <figcaption>Aşağıdaki planlama uzmanı örneği Duruş'ta: sandalye 5, çevre birimleri 6, büyük olan ROSA puanı olur. 5 ve üzeri eylem düzeyidir.</figcaption>
 </figure>
 
 ## ROSA nasıl puanlanır?
@@ -70,6 +73,8 @@ Günde 7 saat bilgisayar başında. Sandalye yüksekliği ayarlanamıyor ve ayak
 | Fare ve klavye | 6 |
 | **ROSA** | **6 → değişiklik gerekli** |
 
+Bu örnek, düzenlemeden önce ve sonra, Excel formunun “Örnek” sayfalarında işaretli durur.
+
 **Düzenleme:** dizüstü bilgisayar yükselticisi ile harici klavye ve fare (ikisi aynı yüzeyde), ayak desteği ve ayarlı sandalye, bel desteği, telefon için kulaklık. Kullanım süresi aynı kalsa da:
 
 | Bölüm | Önce | Sonra |
@@ -81,6 +86,8 @@ Günde 7 saat bilgisayar başında. Sandalye yüksekliği ayarlanamıyor ve ayak
 
 En büyük kazancı, en yüksek puanlı bölüm olan fare ve klavye düzeni getirdi. Çoğu düzenleme düşük maliyetlidir.
 
+**İlişkili yöntemler:** Ofis dışındaki işlerde üst vücut için [RULA](/tr/rehber/rula-nedir-reba-farki/), tüm vücut için [REBA](/tr/rehber/reba-nasil-hesaplanir/) kullanılır. Ekran yansıması ve göz yorgunluğu şikâyetlerinde ofisin [aydınlatma ölçümünü](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/) de yapın.
+
 ## Sık yapılan hatalar
 
 - **Dizüstü bilgisayarı tek başına kullanmak.** Ekranı göz hizasına alırsanız klavye çok yükselir, klavyeyi doğru yüksekliğe getirirseniz ekran çok alçalır. Uzun süreli çalışmada yükseltici ile harici klavye ve fare gerekir.
@@ -89,4 +96,4 @@ En büyük kazancı, en yüksek puanlı bölüm olan fare ve klavye düzeni geti
 
 ## Ofis değerlendirmesini uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) ROSA'yı form üzerinden hesaplar, hangi bölümün puanı yükselttiğini gösterir ve düzenleme önerir. Puan gerekmiyorsa ofis kontrol listesi ve çalışma yüksekliği hesaplayıcısı da var. Bu yazıdaki örnek, Duruş'un ROSA hesabıyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) ROSA'yı adım adım sorar (sandalye, ekran, telefon, fare ve klavye), hangi bölümün puanı yükselttiğini gösterir ve düzenleme önerir. Masa yüksekliğini boya göre bulmak için çalışma yüksekliği hesaplayıcısı da var. Bu yazıdaki örnek, Duruş'un ROSA hesabıyla doğrulandı.

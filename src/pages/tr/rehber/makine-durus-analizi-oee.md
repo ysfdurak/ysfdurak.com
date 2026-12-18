@@ -147,7 +147,7 @@ Bu örnekte iyileştirme sırası açıktır:
 
 İlk sıra tek başına ikinci sıranın dört katı. Önce o çözülür, sonra Pareto yeniden çizilir.
 
-Her neden için kök neden analizi (5 Neden, balık kılçığı) ve bir A3 sayfası açılabilir. "Diğer" kalemi toplamın %10'unu geçiyorsa neden kodu listesi yetersizdir, yeni kod eklenmelidir.
+Her neden için kök neden analizi ([5 Neden](/tr/rehber/5-neden-balik-kilcigi/), balık kılçığı) ve bir A3 sayfası açılabilir. "Diğer" kalemi toplamın %10'unu geçiyorsa neden kodu listesi yetersizdir, yeni kod eklenmelidir.
 
 ## MTBF ve MTTR: arızanın sıklığı ve süresi
 
@@ -163,6 +163,8 @@ OEE'nin kullanılabilirlik kısmını iki göstergeye bölmek bakım planlaması
 - Arıza açısından kullanılabilirlik = MTBF ÷ (MTBF + MTTR) = 2.210 ÷ 2.250 = **%98,2**
 
 MTBF düşükse önleyici bakım ve otonom bakım kontrolleri güçlendirilir. MTTR yüksekse yedek parça stoğu, teknisyenin ulaşma süresi ve arıza tarifinin netliği incelenir. Filo değerinin nasıl hesaplanacağı, MTTR'nin parçalara ayrılması ve bakım aralığının seçimi [MTBF ve MTTR rehberinde](/tr/rehber/mtbf-mttr-hesaplama/).
+
+**İlişkili yöntemler:** Arıza sıklığını ve onarım süresini [MTBF ve MTTR](/tr/rehber/mtbf-mttr-hesaplama/) ile izleyin; hız kaybı istasyonlar arası dengesizlikten geliyorsa [hat dengeleme](/tr/rehber/hat-dengeleme-yamazumi/) yapın. Duruş kayıtlarını [özet tabloyla](/tr/rehber/pivot-tablo-nasil-yapilir/) Pareto'ya çevirin. OEE ve kayıp paylarını Power BI'da ölçü olarak yazmak için [DAX CALCULATE](/tr/rehber/dax-calculate-nasil-kullanilir/) rehberine bakın.
 
 ## Sık yapılan hatalar
 

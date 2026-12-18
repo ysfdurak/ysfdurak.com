@@ -187,11 +187,50 @@ def audit_say(vulns, kabul):
     return say
 
 
+def audit_komutu(lock, dockerfilelar):
+    """Paket denetiminin komutu. Geliştirme paketleri normalde sayılmaz; ama imaj derleme aşamasının node_modules'unu
+    olduğu gibi alıyorsa kuruma giderler ve sayılırlar (İvme 2.0.2: ws açığı yalnız imajdaydı, 17 Aralık 2026)."""
+    tam = any(re.search(r'COPY --from=\S+ \S*node_modules', t) and not re.search(r'--omit=dev|--prod\b|\bprune\b', t)
+              for t in dockerfilelar)
+    if lock.endswith('pnpm-lock.yaml'):
+        return ['npx', '--yes', 'pnpm', 'audit', '--json'] + ([] if tam else ['--prod'])
+    return ['npm', 'audit', '--json'] + ([] if tam else ['--omit=dev'])
+
+
 OLCUM = os.path.join(BURASI, '..', '..', 'sunucu', 'olcum')
 KAPSAM = json.load(open(os.path.join(OLCUM, 'kapsam.json'), encoding='utf-8'))
 PROJELER = {k for k in json.load(open(os.path.join(OLCUM, 'projeler.json'), encoding='utf-8')) if not k.startswith('_')}
 
 EKSIK = []  # (depo, dosya, neden): denetimi tamamlanamayanlar
+
+
+TEST_DOSYASI = re.compile(r'(^|/)(test_[^/]+\.(py|sh)|[^/]+[._-]test\.(py|mjs|cjs|js|ts|sh))$')
+
+
+def kosmayan_testler(d, F):
+    """İş akışlarından başlayıp çağrılan betikleri izler; test dosyası adıyla, klasörüyle ya da toplu koşucuyla anılmalı."""
+    metin = '\n'.join(oku(os.path.join(d, f)) for f in F if f.startswith('.github/workflows/') or os.path.basename(f) in ('package.json', 'Makefile'))
+    if '.github/workflows/' not in '\n'.join(F):
+        return []   # CI'ı olmayan depo başka kuralın konusu
+    for _ in range(3):   # iş akışı → betik → betiğin çağırdığı
+        yeni = [f for f in F if f.endswith(('.sh', '.py', '.mjs', '.js', '.ps1')) and len(os.path.basename(f)) > 6
+                and os.path.basename(f) in metin and f'\0{f}\0' not in metin]
+        if not yeni:
+            break
+        metin += ''.join(f'\0{f}\0\n' + oku(os.path.join(d, f)) for f in yeni)
+    bos = []
+    for f in F:
+        if not TEST_DOSYASI.search(f) or f.startswith(ATLA) or 'node_modules/' in f:
+            continue
+        ad, klasor = os.path.basename(f), os.path.dirname(f)
+        toplu = r'pytest|unittest discover' if f.endswith('.py') else r'vitest|jest|playwright test' if f.endswith(('.ts', '.js', '.mjs', '.cjs')) else r'(?!)'
+        son = re.escape(klasor.split('/')[-1]) if klasor else r'\.'
+        if ad not in metin and not re.search(toplu, metin) and not re.search(rf'--test(\s+[^\s"]+)*\s+"?\'?(\./)?([\w./-]*/)?{son}/?(\*|["\s\']|$)|--test\s*["\n&]', metin) \
+                and not re.search(rf'{son}/[\w.-]*\*[\w.*-]*', metin):
+            bos.append(f)
+        elif f.endswith('.py') and not re.search(r'unittest|pytest|globals\(\)|vars\(\)', (ic := oku(os.path.join(d, f)))) and not re.search(r'pytest', metin):
+            bos += [f'{f}:{x}' for x in re.findall(r'^def (test_\w+)', ic, re.M) if len(re.findall(rf'\b{x}\b', ic)) == 1]   # elle tutulan listeye yazılmamış
+    return bos
 
 
 def tara(d, audit=False):
@@ -270,6 +309,14 @@ def tara(d, audit=False):
     if arayuz and kurum_kiti and olcum_yukleyen and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
         b('düşük', 'kurum-geri-bildirim', 'Ortak ölçüm düğmesi yalnız resmî demoda; kurum kurulumunda "Geri bildirim ver" yolu yok: sablonlar/geri-bildirim kopyasını resmî demo dışında yükle', olcum_yukleyen[0])
 
+    # Yüklenen CSV'nin kodlaması (18 Aralık 2026, İvme kör test ön kontrolü; ilk kez Termin/Sırdaş): Türkçe Excel'in CSV
+    # kaydı Windows-1254'tür; File.text() UTF-8 varsayar ve "Ayşe"yi "Ay\ufffde" yapar. CSV okuyan web kodunda dosya
+    # nesnesinin .text()'i çağrılıyor ve dosyada 1254/TextDecoder yoksa bulgu.
+    for f, _t in metin.items():
+        if _disari.search(f) or not re.search(r'\.(t|j)sx?$|\.mjs$', f) or re.search(r'(^|/)tests?/|\.test\.', f):
+            continue
+        if re.search(r'csv', _t, re.I) and re.search(r'\b(f|file|dosya|blob|fl)\.text\(\)', _t) and not re.search(r'1254|TextDecoder', _t):
+            b('orta', 'csv-kodlama', "Yüklenen CSV File.text() ile okunuyor: Türkçe Excel CSV'si (Windows-1254) bozulur; önce katı UTF-8, olmazsa windows-1254 dene", f)
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
         b('düşük', 'derleme-artigi', f'Derleme/işletim sistemi artığı depoda ({len(artik)} dosya): .gitignore\'a ekle, git rm --cached', artik[0])
@@ -317,6 +364,11 @@ def tara(d, audit=False):
                 b('orta', 'actions-surum', f'Sürümsüz action: {u}', wf)
         if re.search(r'run:.*\$\{\{\s*github\.event\.(issue|pull_request|comment|review)[a-z_.]*\.(title|body|head_ref)', t):
             b('YÜKSEK', 'actions-enjeksiyon', 'Kullanıcı metni doğrudan run: içinde', wf)
+        # Hata defteri: "Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi" — check_run/workflow_run her olayda
+        # çalıştırma açar; iş akışı düzeyindeki concurrency grubu, işi `if` ile atlanacak bu çalıştırmaların bekleyen gerçek işi
+        # iptal etmesine yol açar. Eşzamanlılık iş düzeyinde olmalı (`if` önce değerlendirilir).
+        if re.search(r'^\s{2}(check_run|check_suite|workflow_run|status):', t, re.M) and re.search(r'^concurrency:', t, re.M):
+            b('orta', 'actions-olay-esz', 'check_run/workflow_run ile iş akışı düzeyinde concurrency: atlanan çalıştırmalar gerçek işi iptal eder; concurrency işe taşınmalı', wf)
         # Hata defteri: "cron saat dilimi karışıklığı" — Actions cron'u UTC'dir; satırda yerel saat notu olsun
         for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
             if c.strip('\'"') != '*/10 * * * *':
@@ -385,6 +437,40 @@ def tara(d, audit=False):
             continue
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
+
+    # --- Evren paketi (sablonlar/evren/evren.json): ortak demo evreninin kopyası kaynağıyla aynı kalmalı. JSON'da yorum
+    # olmadığı için kaynak "_kaynak" anahtarında yazar. Projeye özgü ekler kopyaya değil projenin kendi dosyasına yazılır.
+    for f in F:
+        if f.startswith(ATLA) or not f.endswith('evren.json') or depo == 'ysfdurak.com':
+            continue
+        icerik = oku(os.path.join(d, f))
+        if '"_kaynak": "ysfdurak.com/sablonlar/evren/evren.json"' not in icerik[:300]:
+            continue
+        kaynak = os.path.join(KOK, 'sablonlar/evren/evren.json')
+        if os.path.isfile(kaynak) and oku(kaynak) != icerik:
+            b('orta', 'kopya-sapma', 'Evren paketi kopyası kaynağından ayrılmış; değişikliği sablonlar/evren/uret.py\'de yap, esitle.sh ile kopyala', f)
+
+    # --- Node sunucusu: "GET //" adresi new URL'de hata atar. Ne try içinde ne de .catch ile sarılıysa yakalanmayan hata
+    # bütün süreci kapatır (ölçüm servisi, 17 Aralık 2026: kimliksiz tek istekle servis düşüyordu).
+    for f in F:
+        if f.startswith(ATLA) or not re.search(r'\.(m?js|ts)$', f) or re.search(r'(^|/)(tests?|tools|araclar|vendor|dist|sablonlar)/|\.(test|spec)\.', f):
+            continue
+        s = oku(os.path.join(d, f))
+        if re.search(r'handle\(req, res\)\s*\.catch\(|\bisle\(req, res\)\s*\.catch\(', s):
+            continue
+        L = s.splitlines()
+        for i, satir in enumerate(L):
+            # Yalnız göreli adres (ikinci değişken var): Worker ve service worker'da req.url zaten tam adrestir.
+            if not re.search(r'=\s*new URL\(req\.url\s*,', satir):
+                continue
+            # En yakın işlev başına kadar geri git; eşzamansız değilse çağıranın try'ı yakalar.
+            bas = next((j for j in range(i, -1, -1) if re.search(r'\bfunction\b|=>\s*\{\s*$', L[j])), 0)
+            if 'async' in L[bas] and not re.search(r'\btry\b', '\n'.join(L[bas:i + 1])):
+                b('YÜKSEK', 'url-try', 'İstek adresi try dışında çözülüyor: "GET //" yakalanmayan hatayla süreci kapatır', f'{f}:{i + 1}')
+
+    # --- Yazılmış ama hiçbir iş akışının çalıştırmadığı test dosyası: yeşil görünür, hiçbir şeyi korumaz
+    for f in kosmayan_testler(d, F):
+        b('orta', 'kosmayan-test', 'Test dosyasını hiçbir iş akışı ya da paket betiği çalıştırmıyor', f)
 
     # --- Cloudflare: başlık dosyası ve yayımlanan klasör
     wr = oku(os.path.join(d, 'wrangler.jsonc')) + oku(os.path.join(d, 'wrangler.toml'))
@@ -625,10 +711,14 @@ def tara(d, audit=False):
     # --- Bağımlılık açıkları
     # npm audit okunamazsa (ağ, kayıt, bozuk çıktı, zaman aşımı) depo "temiz" sayılmaz: denetim tamamlanamadı olarak raporlanır.
     if audit:
-        for lock in [f for f in F if f.endswith('package-lock.json') and not f.startswith(ATLA)]:
+        for lock in [f for f in F if f.endswith(('package-lock.json', 'pnpm-lock.yaml')) and not f.startswith(ATLA)]:
             kl = os.path.join(d, os.path.dirname(lock))
             try:
-                r = subprocess.run(['npm', 'audit', '--omit=dev', '--json'], cwd=kl, capture_output=True, text=True, timeout=180)
+                # Kilit dosyasıyla aynı klasörün (ve kurulum/ altının) Dockerfile'ları
+                on = os.path.dirname(lock)
+                imajlar = [oku(os.path.join(d, f)) for f in F if os.path.basename(f) == 'Dockerfile'
+                           and os.path.dirname(f) in (on, os.path.join(on, 'kurulum'))]
+                r = subprocess.run(audit_komutu(lock, imajlar), cwd=kl, capture_output=True, text=True, timeout=180)
                 j = json.loads(r.stdout)
                 if 'error' in j or 'metadata' not in j:
                     raise ValueError((j.get('error') or {}).get('summary') or 'npm audit çıktısında özet yok')

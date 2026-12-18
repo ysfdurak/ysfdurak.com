@@ -66,6 +66,12 @@ test('Hat dengeleme: %55 → %86, en az 4 istasyon, 164 → 257 koli/saat', () =
   assert.equal(Math.round(a.saatlik), 164); assert.equal(Math.round(b.saatlik), 257);
 });
 
+test('Dikim hattı vakası: %35 → %89, günde 69 → 228; rehberdeki sayılarla aynı', () => {
+  const a = H.hat({ yuk: [199, 113, 61, 38, 84, 41, 111, 263, 61, 97, 389, 93, 219], takt: 122.7 }), b = H.hat({ yuk: [99, 99, 113, 99, 118, 118, 108, 108, 108, 97, 103, 103, 103, 103, 93, 110, 110], takt: 122.7 });
+  yakin(a.verim, 0.35, 0.005); yakin(b.verim, 0.89, 0.01); assert.equal(a.enAz, 15); assert.equal(a.sira, 11); assert.equal(a.taktUstu, 4); assert.equal(b.taktUstu, 0);
+  assert.equal(Math.floor(a.saatlik * 7.5), 69); yakin(b.saatlik * 7.5, 228, 1.5);
+});
+
 test('Rehberde basılı REBA tabloları ve form bağlantıları koddaki gibi', () => {
   for (const f of ['src/pages/tr/rehber/reba-nasil-hesaplanir.md', 'src/pages/en/guides/reba-assessment.md']) {
     const m = readFileSync(f, 'utf8');
@@ -153,4 +159,16 @@ test('Standart iş örneği: makine çalışırken paletin yanında iş yok, çe
     for (const y of a) if (/yapıştırma|çıkarma/.test(y.ad)) assert.ok(y.b >= makine.s, y.ad);
     assert.ok(a.some((y) => /çıkarma/.test(y.ad)));
   }
+});
+
+test('Aydınlatma: rehber örneği %88 ve U₀ 0,73; önlem sonrası yeterli; düzgünlük ve sınırlar', () => {
+  const r = H.isik({ alan: 7, ort: 660, enaz: 480 });
+  assert.equal(r.ref, 750); yakin(r.oran, 0.88, 0.001); yakin(r.u, 0.727, 0.001); assert.equal(r.uDusuk, false); assert.equal(r.duzey, 2);
+  const s = H.isik({ alan: 7, ort: 790, enaz: 590 }); assert.equal(s.duzey, 1); yakin(s.u, 0.747, 0.001);
+  assert.equal(H.isik({ alan: 7, ort: 750, enaz: 525 }).duzey, 1);         // tam sınır: %100 ve U₀ 0,70
+  assert.equal(H.isik({ alan: 7, ort: 800, enaz: 400 }).duzey, 2);         // düzey yeterli, düzgünlük düşük
+  assert.equal(H.isik({ alan: 2, ort: 140, enaz: 0 }).duzey, 4);          // 300 lx'in %47'si, en düşük girilmedi
+  assert.equal(H.isik({ alan: 2, ort: 140, enaz: 0 }).u, null);
+  assert.ok(H.isik({ alan: 6, ort: 400, enaz: 450 }).supheli);
+  assert.equal(JSON.stringify(H.ISIK), "[[100,0.4],[100,0.4],[300,0.6],[150,0.4],[200,0.6],[300,0.6],[500,0.6],[750,0.7],[1000,0.7]]");
 });

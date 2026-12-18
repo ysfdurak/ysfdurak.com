@@ -6,7 +6,12 @@ set -euo pipefail
 DIZIN=~/ysfdurak.com/sunucu/olcum
 
 echo "== 1/4 Kod =="
-git -C ~/ysfdurak.com pull -q
+# Betik kendi deposunu günceller. Bash çalışan dosyayı satır satır okur; çekilen yeni sürüm bu çalıştırmada görünmez,
+# eski adımlar koşar (18 Aralık 2026: yeni anahtar adımı ilk çalıştırmada hiç çalışmadı). Çekince yeni sürümle baştan başla.
+if [[ -z ${KURULUM_GUNCEL:-} ]]; then
+  git -C ~/ysfdurak.com pull -q
+  exec env KURULUM_GUNCEL=1 bash "$(realpath "$0")" "$@"
+fi
 cd $DIZIN
 
 echo "== 2/4 Veritabanı ve ayarlar (.env) =="
@@ -55,6 +60,15 @@ elif [[ ! -f $PUSULA_ENV ]]; then
   echo "Not: Pusula kurulu değil; panelde 'ulaşılamadı' görünür. Pusula'yı kurduktan sonra bu betiği yeniden çalıştır."
 fi
 unset ANAHTAR
+
+# Ölçüm sağlığı testinin anahtarı (.github/workflows/olcum-saglik.yml). Boşsa üretilir; aynı değer GitHub sırrına yazılmalı.
+# Değer ekrana basılmaz: bir kez okumak için  grep '^OLCUM_SENTETIK_ANAHTARI=' ~/ysfdurak.com/sunucu/olcum/.env | cut -d= -f2
+if ! grep -q '^OLCUM_SENTETIK_ANAHTARI=.\+' .env; then
+  sed -i '/^OLCUM_SENTETIK_ANAHTARI=/d' .env
+  [[ -z $(tail -c1 .env) ]] || echo >> .env
+  echo "OLCUM_SENTETIK_ANAHTARI=$(openssl rand -hex 32)" >> .env
+  echo "Ölçüm sağlığı anahtarı üretildi. GitHub sırrına (ysfdurak.com → OLCUM_SENTETIK_ANAHTARI) eklemeyi unutma."
+fi
 
 # Haber kanalı boşsa nöbetçinin telefon konusu kullanılır (kullanıcı zaten abone): görüş gelince sessiz kalmasın.
 if ! grep -q '^KURULUM_HABER_URL=.\+' .env; then

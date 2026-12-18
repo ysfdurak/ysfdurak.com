@@ -25,6 +25,10 @@
 // çalışan uygulamadan çıkmaz, listeye bakar; tümünü atlamak yükü üçte bire düşürüp ölçümü iyimser yapıyordu.
 // Alan yerine '@durum' yazılırsa (/api/oturum>@503) o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık
 // oturum sınırı dolu, 503 'yoğun'); yanıt gövdesi bakılmaz.
+// '=durum' (/v1/durus>=409) aynı reddin bağımsız olanıdır: sonraki yazmalar o kayda bağlı değildir, gönderilmeye devam eder
+// (Nabız: aynı ekipmanda çakışan duruş reddedilir, çalışan vardiya kontrolüne ve etikete devam eder; yük düşmez).
+// --yeni-metin aciklama: gövdedeki bu metin alanlarına her istekte kısa ek konur. Kayıttaki aynı cümle her turda gönderilince
+// sunucu haklı olarak "bu sorun için açık etiket var" diyordu (Nabız, 17 Aralık 2026: gece testinde %5 sahte hata).
 // Ret hata sayılmaz, ayrıca sayılır (rapor.ret, uclar[].ret; atlanan yazmalar rapor.atlanan). Bu olmadan kurum kipinde (tek veritabanı, paylaşılan ekipman)
 // alınamamış ekipmanın iadesi denenir ve sunucunun doğru 409'u "hata" diye sayılırdı (Zimmet kurum, Aralık 2026: %2-3).
 import { randomUUID } from 'node:crypto';
@@ -41,6 +45,7 @@ const TUR = Number(arg('tur', 1));
 const HIZ = Number(arg('hiz', 1));
 const ANAHTAR = arg('anahtar', '');
 const YENI = String(arg('yeni-kimlik', '')).split(',').filter(Boolean);
+const YENI_METIN = String(arg('yeni-metin', '')).split(',').filter(Boolean);
 const PID = arg('pid');
 // Öğe "alan" (her uçta) ya da "/api/uc>alan" (yalnız o uçta). Aynı alan adı başka uçta başka anlam taşıyabilir:
 // Zimmet'te /api/sayim'in tamam:false'u ret değil, "sayımda eksik çıktı" sonucudur (ilk CI koşusunda 1.798 yanlış ret).
@@ -91,10 +96,11 @@ const kaydet = (k, ms, durum, ret = false) => {
 };
 
 function govdeYenile(govde, no) {
-  if (!govde || (!YENI.length && !KISI)) return govde;
+  if (!govde || (!YENI.length && !YENI_METIN.length && !KISI)) return govde;
   try {
     const j = JSON.parse(govde);
     for (const a of YENI) if (a in j) j[a] = randomUUID();
+    for (const a of YENI_METIN) if (typeof j[a] === 'string' && j[a]) j[a] += ` (${randomUUID().slice(0, 8)})`;
     if (KISI && KISI.alan in j) j[KISI.alan] = kisiDegeri(no);
     return JSON.stringify(j);
   } catch { return govde; }
@@ -135,11 +141,12 @@ async function sanalKullanici(no) {
       if (e.tur) basliklar['content-type'] = e.tur.split(';')[0];
       if (ANAHTAR) basliklar['x-yuk-testi'] = ANAHTAR;
       const t0 = performance.now();
-      let durum = 0, ret = false;
+      let durum = 0, ret = false, bagimsiz = false;
       try {
         const r = await fetch(hedef + degistir(e.yol, esle), { method: e.yontem, headers: basliklar, body: e.govde != null ? govdeYenile(degistir(e.govde, esle), no) : undefined, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
         durum = r.status;
         if (retAlanlari(e.yol).some((a) => a === '@' + durum)) ret = true; // durum koduyla tanımlı iş kuralı reddi
+        if (retAlanlari(e.yol).some((a) => a === '=' + durum)) ret = bagimsiz = true; // sonraki yazmalar buna bağlı değil
         for (const c of r.headers.getSetCookie()) {
           const [kv, ...ozellik] = c.split(';');
           const i = kv.indexOf('=');
@@ -156,7 +163,7 @@ async function sanalKullanici(no) {
         }
       } catch (err) { durum = 0; if (!ilkHata) { ilkHata = `${e.yontem} ${e.yol}: ${err.cause?.code || err.message}`; console.error("ilk bağlantı hatası:", ilkHata); } }
       kaydet(`${e.yontem} ${kalip(e.yol)}`, performance.now() - t0, durum, ret);
-      if (ret) reddedildi = `${e.yontem} ${kalip(e.yol)}`; // iş kuralı reddi: yeni denemeye kadar yazmalar gönderilmez, okumalar sürer
+      if (ret && !bagimsiz) reddedildi = `${e.yontem} ${kalip(e.yol)}`; // iş kuralı reddi: yeni denemeye kadar yazmalar gönderilmez, okumalar sürer
     }
   }
 }

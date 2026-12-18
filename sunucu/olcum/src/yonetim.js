@@ -39,7 +39,24 @@ const botNotu = (b) =>
     ? `<p class="alt">Bot temizliği (${kac(tarihYaz(b.tarih))}): etkileşimsiz ${b.oturum.toLocaleString('tr-TR')} oturum (${b.olay.toLocaleString('tr-TR')} olay) sayımdan çıkarıldı ve ayrı tabloda saklanıyor. Bu tarihten önceki sayılar artık yeni kuralla aynı (yalnız gerçek etkileşimli ziyaret).</p>`
     : '';
 
-export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], botTemizligi = null } = {}) {
+/** Ölçüm sağlığı hücresi: son sentetik test kaydı (.github/workflows/olcum-saglik.yml). 26 saatten eskiyse kırmızı. */
+export function saglikHucre(a, iso, o = {}) {
+  // Kendi ölçümünü tutan proje (Pusula) olcum.js kullanmaz; sentetik test oraya girmez. Burada gösterilen, özetin şu an
+  // iç ağdan okunabildiğidir (bağlantı ve anahtar sağlam). Pusula'nın kendi olay kaydı ayrıca test edilmez.
+  if (a.dis) return o.ulasilamadi
+    ? '<span class="etiket yeni" title="Projenin kendi ölçüm özeti okunamadı (servis kapalı ya da anahtar farklı)">✗ okunamıyor</span>'
+    : '<span title="Kendi ölçümü: özet iç ağdan okunabiliyor. Uçtan uca sentetik test bu projeye uygulanmaz.">✓ özet okunuyor</span>';
+  if (!iso) return '<span class="alt" title="Bu projeden henüz ölçüm testi kaydı yok">–</span>';
+  const saat = (Date.now() - new Date(iso).getTime()) / 3600e3;
+  const ne = saat < 1 ? 'az önce' : saat < 48 ? `${Math.floor(saat)} sa önce` : `${Math.floor(saat / 24)} gün önce`;
+  return saat > 26 ? `<span class="etiket yeni" title="Son başarılı test ${kac(iso)}">✗ ${ne}</span>` : `<span title="Son başarılı test ${kac(iso)}">✓ ${ne}</span>`;
+}
+export function saglikNotu(b) {
+  if (!b?.kesinti) return '';
+  return `<p class="etiket yeni" style="display:block;padding:8px 10px">Ölçüm testi ${Math.floor(b.saat)} saattir gelmiyor. Sıfır ziyaret bu durumda "kimse gelmedi" demek olmayabilir: olcum-saglik iş akışına ve olcum.js'e bak.</p>`;
+}
+
+export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], botTemizligi = null, saglik = { son: {}, bekci: null } } = {}) {
   const satirlar = Object.entries(projeler)
     .filter(([k]) => !k.startsWith('_'))
     .map(([k, a]) => {
@@ -49,13 +66,14 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], 
 <td class="sag">${o.ziyaretci ?? 0}</td><td class="sag">${o.geriDonen ?? 0}</td><td class="sag" style="white-space:nowrap">${o.kanallar ? kanalKisa(o.kanallar) : '–'}</td><td class="sag">${o.ortOturumSn == null ? '–' : sureYaz(o.ortOturumSn)}</td>
 <td class="sag">${o.geriBildirim ?? 0}${o.yeniGeriBildirim ? ` <span class="etiket yeni">${o.yeniGeriBildirim} yeni</span>` : ''}</td>
 <td class="sag">${o.ortPuan ?? '–'}</td>
-<td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : a.dis ? '–' : '0'}</td></tr>`;
+<td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : a.dis ? '–' : '0'}</td>
+<td class="sag" style="white-space:nowrap">${saglikHucre(a, saglik.son?.[k], o)}</td></tr>`;
     })
     .join('');
   return sayfa(
     'Projeler',
-    `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}${botNotu(botTemizligi)}
-<div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Oturumların mobil ve masaüstü tarayıcı payı; kurulu uygulamadan açılan oturum sayısı">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th><th class="sag" title="Tarayıcıda yakalanan JavaScript hatası (farklı ileti sayısı)">Hata</th></tr>${satirlar}</table></div>
+    `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}${saglikNotu(saglik.bekci)}${botNotu(botTemizligi)}
+<div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Oturumların mobil ve masaüstü tarayıcı payı; kurulu uygulamadan açılan oturum sayısı">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th><th class="sag" title="Tarayıcıda yakalanan JavaScript hatası (farklı ileti sayısı)">Hata</th><th class="sag" title="Günlük ölçüm testi: gerçek tarayıcı sayfayı açtı ve kaydı buraya ulaştı mı? 26 saatten eskiyse kırmızı. Sayımlara girmez.">Ölçüm testi</th></tr>${satirlar}</table></div>
 <p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>
 ${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
   );

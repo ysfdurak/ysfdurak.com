@@ -27,6 +27,8 @@ tool:
 <div class="ka" data-hesap="wbgt"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page WBGT form and an Excel version of the same form, with rows for ten readings during the day. <a class="btn kucuk" href="/dosya/wbgt-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
+
 ## How WBGT is calculated
 
 Three readings are used:
@@ -76,8 +78,8 @@ A July afternoon, manual loading on an enclosed dock. The dock doors face the su
 The reference value is clearly exceeded. For a new starter who is not acclimatised, the reference is 23.0 °C, so the margin grows to 6.6 °C.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt-en.webp" title="Open full size"><img src="/img/rehber/isi-stresi/durus-wbgt-en.webp" width="1151" height="896" alt="Duruş heat stress form: natural wet-bulb 26, globe 38 °C; WBGT 29.6, reference for heavy work 26.6, difference plus 3.0 °C, high risk" loading="lazy" decoding="async" /></a>
-  <figcaption>The same example in Duruş: WBGT 29.6 °C against a reference of 26.6 °C for heavy, acclimatised work. The form lists the controls that would bring it down.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt-en.webp" title="Open full size"><img src="/img/rehber/isi-stresi/durus-wbgt-en.webp" width="1143" height="532" alt="Duruş heat stress result: WBGT 29.6 °C, reference for heavy work 26.6, difference plus 3.0 °C, high risk" loading="lazy" decoding="async" /></a>
+  <figcaption>The same example in Duruş: WBGT 29.6 °C against a reference of 26.6 °C for heavy, acclimatised work. The app suggests controls below the result.</figcaption>
 </figure>
 
 **Controls:**
@@ -98,6 +100,8 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 3. **Organisation:** work–rest cycles, a cool rest area, moving heavy jobs to cooler hours.
 4. **The person:** water and electrolytes, light and breathable clothing, and a gradual acclimatisation plan of one to two weeks for new starters and people returning from leave.
 
+**Related methods:** Measure [lighting](/en/guides/workplace-lighting-measurement/) on the same walk round, and take the results into a [Fine-Kinney](/en/guides/fine-kinney-risk-assessment/) risk assessment.
+
 ## Common mistakes
 
 - **Looking only at the air temperature.** 30 °C in dry, windy air is far less risky than 30 °C in humid air next to a hot wall.
@@ -107,7 +111,7 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 
 ## Doing the calculation in an app
 
-[Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. Noise exposure, vibration and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
+[Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. [Noise exposure](/en/guides/noise-exposure-calculation/), [vibration](/en/guides/vibration-exposure-calculation/) and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
 
 ## References
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 524" width="800" height="524" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="800" height="524" fill="#fff"/>
+<path d="M44 262L10 224M44 262L10 300" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+<line x1="44" y1="262" x2="640" y2="262" stroke="#1e293b" stroke-width="6"/>
+<path d="M634 184Q760 200 794 262Q760 324 634 340Z" fill="#1e293b"/>
+<text x="702.0" y="256.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Ara stok</text>
+<text x="702.0" y="284.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">yığılması</text>
+<line x1="120" y1="56" x2="226" y2="262" stroke="#1f5f8b" stroke-width="4"/>
+<rect x="44" y="18" width="152" height="40" rx="7" fill="#1f5f8b"/>
+<text x="120.0" y="45.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Yerleşim</text>
+<line x1="4.0" y1="112" x2="148.8" y2="112" stroke="#1f5f8b" stroke-width="2"/>
+<text x="128.5" y="105.0" text-anchor="end" font-size="20">kötü yerleşim</text>
+<line x1="9.5" y1="160" x2="173.5" y2="160" stroke="#1f5f8b" stroke-width="2"/>
+<text x="153.2" y="153.0" text-anchor="end" font-size="20">gereksiz taşıma</text>
+<line x1="316" y1="56" x2="422" y2="262" stroke="#0f766e" stroke-width="4"/>
+<rect x="240" y="18" width="152" height="40" rx="7" fill="#0f766e"/>
+<text x="316.0" y="45.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Makine</text>
+<line x1="180.8" y1="112" x2="344.8" y2="112" stroke="#0f766e" stroke-width="2"/>
+<text x="324.5" y="105.0" text-anchor="end" font-size="20">malzeme eksik</text>
+<line x1="205.5" y1="160" x2="369.5" y2="160" stroke="#0f766e" stroke-width="2"/>
+<text x="349.2" y="153.0" text-anchor="end" font-size="20">sık arıza</text>
+<line x1="230.2" y1="208" x2="394.2" y2="208" stroke="#0f766e" stroke-width="2"/>
+<text x="373.9" y="201.0" text-anchor="end" font-size="20">eski teknoloji</text>
+<line x1="512" y1="56" x2="618" y2="262" stroke="#7a5195" stroke-width="4"/>
+<rect x="436" y="18" width="152" height="40" rx="7" fill="#7a5195"/>
+<text x="512.0" y="45.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Operatör</text>
+<line x1="376.8" y1="112" x2="540.8" y2="112" stroke="#7a5195" stroke-width="2"/>
+<text x="520.5" y="105.0" text-anchor="end" font-size="20">bilgisizlik</text>
+<line x1="401.5" y1="160" x2="565.5" y2="160" stroke="#7a5195" stroke-width="2"/>
+<text x="545.2" y="153.0" text-anchor="end" font-size="20">yorgunluk</text>
+<line x1="120" y1="468" x2="226" y2="262" stroke="#9a5b00" stroke-width="4"/>
+<rect x="44" y="468" width="152" height="40" rx="7" fill="#9a5b00"/>
+<text x="120.0" y="495.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Metot</text>
+<line x1="27.0" y1="330" x2="191.0" y2="330" stroke="#9a5b00" stroke-width="2"/>
+<text x="183.0" y="323.0" text-anchor="end" font-size="20">iş tanımı eksik</text>
+<line x1="4.0" y1="378" x2="166.3" y2="378" stroke="#9a5b00" stroke-width="2"/>
+<text x="158.3" y="371.0" text-anchor="end" font-size="20">standart yok</text>
+<line x1="4.0" y1="426" x2="141.6" y2="426" stroke="#9a5b00" stroke-width="2"/>
+<text x="133.6" y="419.0" text-anchor="end" font-size="20">yanlış metot</text>
+<line x1="316" y1="468" x2="422" y2="262" stroke="#475569" stroke-width="4"/>
+<rect x="240" y="468" width="152" height="40" rx="7" fill="#475569"/>
+<text x="316.0" y="495.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Bakım</text>
+<line x1="223.0" y1="330" x2="387.0" y2="330" stroke="#475569" stroke-width="2"/>
+<text x="379.0" y="323.0" text-anchor="end" font-size="20">bilgisizlik</text>
+<line x1="198.3" y1="378" x2="362.3" y2="378" stroke="#475569" stroke-width="2"/>
+<text x="354.3" y="371.0" text-anchor="end" font-size="20">bakım periyodu</text>
+<line x1="512" y1="468" x2="618" y2="262" stroke="#3f6212" stroke-width="4"/>
+<rect x="436" y="468" width="152" height="40" rx="7" fill="#3f6212"/>
+<text x="512.0" y="495.0" font-weight="700" text-anchor="middle" fill="#fff" font-size="22">Yönetim</text>
+<line x1="419.0" y1="330" x2="583.0" y2="330" stroke="#3f6212" stroke-width="2"/>
+<text x="575.0" y="323.0" text-anchor="end" font-size="20">kötü planlama</text>
+<line x1="394.3" y1="378" x2="558.3" y2="378" stroke="#3f6212" stroke-width="2"/>
+<text x="550.3" y="371.0" text-anchor="end" font-size="20">yanlış karar</text>
+</svg>

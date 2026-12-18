@@ -52,6 +52,9 @@ bulgu olur.
 | 22 | Durum tablosu: sürümler, İngilizce, kurum kiti, yük, gece + komşu, ajan, video | tümü | `araclar/portfoy/matris.py` → `docs/PORTFOY_DURUMU.md` (aylık tur) |
 | 23 | Gece testinde yük + ajan + komşu | vps, worker | `ortak-yuk-testi.yml` hedefleri; ajan girişi `senaryo` ya da `ajan_senaryo` |
 | 26 | Geri bildirim yolu, kurum kurulumunda da (resmî demoda ortak ölçüm düğmesi; dışında ağ isteği göndermeyen `sablonlar/geri-bildirim`, kurum adresi ve kapatma ayarlanabilir) | arayüzlü | `tara.py` → `geri-bildirim-yolu`, `kurum-geri-bildirim`, `kopya-sapma`; statik kurum paketi `statik_paket.py` |
+| 27 | Ekran testleri: ekranlar arası aynı sayı, TR = EN sayıları, geçersiz değerde uyarı, kaybolmayan taslak, rastgele kullanımda tutan kurallar; telefonda taşma, tekerlekle değişen sayı, yazısız ölçek, çek/seç, örtülen içerik, boş form, indirilen dosya | arayüzlü | `sablonlar/ekran-testleri`; projede `tests/ekran/`, her PR'da. Henüz girmeyenler `kapsam.py` çıktısında "Ekran testi bekleyen" satırında |
+| 28 | Hoyrat kullanıcı testi: her ekranda absürt yazı, bozuk/dev/çok sayıda dosya, Türkçe Excel CSV'si, art arda basma, aynı anda dört sekme, rastgele hareket | arayüzlü | `sablonlar/ekran-testleri/hoyrat.py`; projede haftalık `.github/workflows/hoyrat.yml`. Henüz girmeyenler `kapsam.py` çıktısında "Hoyrat testi bekleyen" satırında |
+| 29 | Demo verisi ortak evrenden (Yıldız Ev & Yaşam): kişi, rol, depo, ekipman, mağaza, satış tek kaynaktan; kayıtlar tekil ve sahada mantıklı (destek birimi işin içeriğinden) | `"evren": true` olan iş uygulamaları | `araclar/demo-verisi/denetle.py` (evren kopyası, evren dışı kişi/ekipman); `tara.py` → `kopya-sapma` (evren.json); projede tutarlılık testi (ör. İvme `kor-test-saha` bölüm 11); evren kitabı `sablonlar/evren/README.md` |
 
 ## Kural: atlanan denetim bulgudur
 
@@ -81,6 +84,9 @@ Tarama ve incelemede her bulgu iki etiketten birini taşır:
 
 - Aynı işin adı telefonda ve masaüstünde aynı olmalı (Aday: "Çalışma alanım" / "Çalışmam" ayrışması). Kontrol:
   390 ve 1350 px'te menü etiketlerini listele, farkı yaz.
+- Sonucu, puanı ya da kaydı değiştiren alan hazır değerle açılmaz (puan, risk, süre, maliyet). Kontrol: her formu hiç
+  dokunmadan kaydetmeyi dene; kaydediyorsa ya da sonuç gösteriyorsa bulgudur. Örnek değer ayrı düğmeyle dolar.
+- Her sayfaya eklenen yardımcı düğme sabit konumla içeriğin üstüne konmaz; üst çubukta ya da sayfa sonunda durur.
 - Ortak terimler `ortak-sozluk` kuralına girer; yeni bir ortak terim çıkınca kurala eklenir.
 - Ölçülen demo: gizlilik bağlantısı görünür yerde (madde 9).
 

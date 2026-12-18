@@ -50,6 +50,17 @@ class Kapsam(unittest.TestCase):
         t = {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-08', tum_envanter=False)}
         self.assertEqual(t, {'security', 'durum', 'dependabot'})
 
+    def test_ekran_testi_olmayan_listelenir(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'var', 'tests', 'ekran'))
+        os.makedirs(os.path.join(d, 'yok'))
+        open(os.path.join(d, 'var', 'tests', 'ekran', 'ekran.json'), 'w').close()
+        env = {'var': {'tur': ['vps']}, 'yok': {'tur': ['statik']}, 'masa': {'tur': ['masaustu']}}
+        self.assertEqual(kapsam.ekran_testsiz(env, d), ['yok'])
+        os.makedirs(os.path.join(d, 'var', '.github', 'workflows'))
+        open(os.path.join(d, 'var', '.github', 'workflows', 'hoyrat.yml'), 'w').close()
+        self.assertEqual(kapsam.hoyratsiz(env, d), ['yok'])
+
     def test_kurulum_belgesi_docs_klasorunde(self):
         # Sorgu Haritası rehberi docs/KURULUM.md'de tutuyordu; yalnız kök ve kurulum/ aranınca yanlış bulgu çıkıyordu.
         d = tempfile.mkdtemp()

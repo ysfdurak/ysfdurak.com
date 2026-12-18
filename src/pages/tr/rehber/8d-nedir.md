@@ -91,6 +91,8 @@ Aşağıdaki form adımları sırayla sorar ve sık yapılan hataları anında u
 
 Türkiye'de çoğu kurumda bu sürecin karşılığı **DÖF** (Düzeltici ve Önleyici Faaliyet) formudur. DÖF genellikle 8D'nin D3–D7 kısmını kapsar. Sık görülen zayıflık, DÖF'ün "yapıldı" işaretiyle kapanmasıdır; 8D'deki **D6 doğrulaması** bu yüzden önemlidir: etki ölçülmeden faaliyet kapanmaz.
 
+**İlişkili yöntemler:** D4 adımında kök nedeni [balık kılçığı ve 5 Neden](/tr/rehber/5-neden-balik-kilcigi/) ile bulun; D7'de benzer hataları baştan önlemek için [FMEA](/tr/rehber/fmea-nedir/) tablosunu güncelleyin. Ekip toplantılarının kararlarını [toplantı tutanağıyla](/tr/rehber/toplanti-tutanagi-nasil-yazilir/) takip edin. Yürüttüğünüz bir 8D, mülakatta [STAR tekniğiyle](/tr/rehber/star-teknigi-yetkinlik-mulakati/) anlatılacak güçlü bir örnektir. Kalıcı çözümün ne zaman biteceğini söz verirken tarihi [Monte Carlo ile olasılıkla](/tr/rehber/monte-carlo-proje-suresi-tahmini/) hesaplayın.
+
 ## Sık yapılan hatalar
 
 - **Problem tanımına çözüm yazmak.** "Paketlemeciler dikkatsiz" bir tanım değil, varsayımdır.

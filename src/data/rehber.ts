@@ -19,14 +19,14 @@ export const REHBER_KUMELERI: RehberKume[] = [
   },
   {
     id: 'ergonomi', no: '02', renk: 'blue',
-    baslik: 'Ergonomik Risk Analizi (REBA, RULA, NIOSH, OWAS, ROSA)',
+    baslik: 'Ergonomik Risk Analizi (REBA, RULA, KIM, NIOSH, OWAS, ROSA)',
     aciklama: 'Saha ve ofis istasyonlarında duruş ve ağırlık kaldırma risklerini uluslararası standartlarla adım adım puanlama.',
     arac: { ad: 'Duruş', url: 'https://durus.ysfdurak.com/' },
   },
   {
     id: 'isg', no: '03', renk: 'purple',
     baslik: 'İSG Risk Değerlendirmesi ve Fiziksel Ortam Ölçümleri',
-    aciklama: 'Fine-Kinney risk matrisi, günlük gürültü maruziyeti (LEX,8h) ve WBGT ısı stresi indeksinin depo örnekleriyle hesaplanması.',
+    aciklama: 'Fine-Kinney risk matrisi, günlük gürültü (LEX,8h) ve titreşim (A(8)) maruziyeti, WBGT ısı stresi ve aydınlatmanın depo örnekleriyle hesaplanması.',
     arac: { ad: 'Kalkan', url: 'https://kalkan.ysfdurak.com/' },
   },
   {
@@ -55,9 +55,15 @@ export const REHBER_KUMELERI: RehberKume[] = [
   },
   {
     id: 'excel', no: '08', renk: 'amber',
-    baslik: 'Excel ve Veri Analizi',
-    aciklama: 'DÜŞEYARA ile tablolar arası arama, özet tablo (pivot) ile formülsüz raporlama; depo ve sevkiyat örnekleri, motorda doğrulanmış formüller.',
+    baslik: 'Excel, Power BI ve Veri Analizi',
+    aciklama: 'DÜŞEYARA ile tablolar arası arama, özet tablo (pivot) ile formülsüz raporlama ve Power BI’da DAX CALCULATE; depo ve sevkiyat örnekleri, motorda doğrulanmış formüller.',
     arac: { ad: 'Kesit Excel', url: 'https://kesit.ysfdurak.com/excel/' },
+  },
+  {
+    id: 'proje', no: '09', renk: 'rose',
+    baslik: 'Proje Planlama ve Termin Riski',
+    aciklama: 'Proje bitiş tarihini tek tarih yerine olasılıkla vermek: üç noktalı tahmin, PERT ve Monte Carlo simülasyonu, %50 ve %85 tarihleri.',
+    arac: { ad: 'Termin Olasılığı', url: 'https://termin.ysfdurak.com/' },
   },
 ];
 
@@ -72,11 +78,15 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'reba-nasil-hesaplanir': { kume: 'ergonomi', etiket: 'REBA Puanlama' },
   'rula-nedir-reba-farki': { kume: 'ergonomi', etiket: 'RULA & REBA Farkı' },
   'niosh-kaldirma-denklemi': { kume: 'ergonomi', etiket: 'RWL & Kaldırma İndeksi' },
+  'kim-yontemi-kaldirma-tasima': { kume: 'ergonomi', etiket: 'KIM Kaldırma & Taşıma' },
+  'kim-itme-cekme': { kume: 'ergonomi', etiket: 'KIM İtme & Çekme' },
   'owas-nedir': { kume: 'ergonomi', etiket: 'OWAS Duruş Kodları' },
   'ofis-ergonomisi-rosa': { kume: 'ergonomi', etiket: 'ROSA Ofis Ergonomisi' },
   'fine-kinney-risk-analizi': { kume: 'isg', etiket: 'R = O × F × Ş' },
   'gurultu-maruziyeti-hesaplama': { kume: 'isg', etiket: 'LEX,8h Gürültü' },
   'isi-stresi-wbgt': { kume: 'isg', etiket: 'WBGT Isı Stresi' },
+  'aydinlatma-olcumu-nasil-yapilir': { kume: 'isg', etiket: 'Lüks & Düzgünlük U₀' },
+  'titresim-maruziyeti-hesaplama': { kume: 'isg', etiket: 'A(8) Titreşim' },
   '5s-nedir': { kume: 'yalin', etiket: '5S Denetimi' },
   '7-israf-nedir': { kume: 'yalin', etiket: '7 İsraf (Muda)' },
   'kaizen-oneri-sistemi-nasil-kurulur': { kume: 'yalin', etiket: 'Kaizen Öneri Sistemi' },
@@ -89,6 +99,8 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'toplanti-tutanagi-nasil-yazilir': { kume: 'ekip', etiket: 'Tutanak & Aksiyon Listesi' },
   'duseyara-nasil-yapilir': { kume: 'excel', etiket: 'DÜŞEYARA & ÇAPRAZARA' },
   'pivot-tablo-nasil-yapilir': { kume: 'excel', etiket: 'Özet Tablo (Pivot)' },
+  'dax-calculate-nasil-kullanilir': { kume: 'excel', etiket: 'DAX CALCULATE' },
+  'monte-carlo-proje-suresi-tahmini': { kume: 'proje', etiket: 'Monte Carlo & PERT' },
 };
 
 export interface RehberYazi {

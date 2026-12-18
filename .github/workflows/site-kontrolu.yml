@@ -48,13 +48,17 @@ jobs:
         run: python3 araclar/guvenlik/eski_karar.py .
       - name: Güvenlik taraması (bu depo; orta ve üstü bulgu PR'ı durdurur)
         run: python3 araclar/guvenlik/tara.py .
-      - name: Hata defteri (her kaydın kuralı ve otomatik ya da gerekçeli koruması var)
+      - name: Hata defteri (her kaydın kuralı, otomatik ya da gerekçeli koruması ve etiketi var; dizin güncel)
         run: python3 tools/hata-defteri-kontrol.py
+      - name: Öğrenme soru bankaları kitapçıklarla güncel (hata defteri)
+        run: |
+          python3 tools/ogrenme-kitapcik.py > /dev/null
+          git diff --exit-code -- docs/ogrenme/ || { echo "Soru bankası kitapçığın gerisinde: python3 tools/ogrenme-kitapcik.py çalıştırıp çıkan JSON'ları da işle"; exit 1; }
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
         run: |
           pip install --quiet pyyaml openpyxl
-          python3 -m unittest scripts/test_rehber_formlari.py
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py tools/test_kitapcik_iddia.py araclar/istatistik/test_arsiv.py
+          python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py araclar/istatistik/test_arsiv.py
           node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh
@@ -89,6 +93,8 @@ jobs:
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
           python3 sunucu/olcum/test/tarayici_otomatik_test.py
+          python3 sunucu/olcum/test/tarayici_sentetik_test.py
+          (cd sunucu/olcum && npm ci --silent) && python3 scripts/test_olcum_saglik.py
           python3 sunucu/olcum/test/tarayici_unut_test.py
           python3 sunucu/olcum/test/tarayici_kapatma_test.py
           python3 sunucu/olcum/test/tarayici_dil_test.py
@@ -98,6 +104,8 @@ jobs:
         run: python3 araclar/gorsel/test_gorsel.py
       - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/onizleme/test_tikla.py
+      - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium)
+        run: python3 -m unittest sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)

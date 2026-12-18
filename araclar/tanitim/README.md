@@ -32,7 +32,16 @@ python3 araclar/tanitim/uret.py --yalniz-tr kiyas # yalnız Türkçe video ve d�
 
 Gerekenler: Node 22+, Python 3 (`playwright`, `numpy`), ffmpeg, Inter yazı tipi (`fonts-inter`).
 
-Elle hazırlanmış, gerçek ölçümlü tanıtımlar (Video İş Etüdü, Duruş vb.) bu araçla üzerine yazılmaz.
+Elle hazırlanmış, gerçek ölçümlü tanıtımlar (Video İş Etüdü, Duruş vb.) bu araçla üzerine yazılmaz. Video İş Etüdü tanıtımının kaynağı: `is-etudu/`, Duruş'unki: `durus/`.
+
+Duruş'un arayüzü değişince:
+
+```bash
+python3 araclar/tanitim/durus/cek.py ../durus-ergonomi /tmp/durus-ekran   # görüntüyü uygulamaya taratır, ekranları ve sayıları çeker
+python3 araclar/tanitim/durus/uret.py /tmp/durus-ekran --kare 11,18,28   # kontrol kareleri
+python3 araclar/tanitim/durus/uret.py /tmp/durus-ekran                    # public/video/durus-* (TR/EN tanıtım, döngü, kapak)
+python3 scripts/rehber_ekranlari.py ../durus-ergonomi                     # rehber ve proje sayfası görselleri
+```
 
 ## Konu anlatımı (YouTube)
 

@@ -1,5 +1,5 @@
 // Rehberlerdeki hesaplayıcılar (TR/EN): REBA, NIOSH, Fine-Kinney, WBGT, takt, standart süre, hat dengeleme.
-// İşaretleme: <div class="ka" data-hesap="reba|niosh|fk|wbgt|takt|sure|hat"></div>; dil <html lang>'den okunur.
+// İşaretleme: <div class="ka" data-hesap="reba|niosh|fk|wbgt|isik|takt|sure|hat"></div>; dil <html lang>'den okunur.
 // Hesap çekirdeği (YsfHesap) arayüzden ayrıdır ve scripts/hesaplayicilar.test.mjs ile denetlenir. Veri saklanmaz, gönderilmez.
 (function (kok) {
   'use strict';
@@ -98,11 +98,21 @@
     var normal = ort * g.tempo / 100;
     return { n: n, ort: ort, s: s, t: tDeger(g.guven, n - 1), hata: hata(n), gerek: gerek, yeter: hata(n) <= g.hedef, normal: normal, standart: normal / (1 - g.tolerans / 100) };
   }
+  // Aydınlatma: EN 12464-1 bakım aydınlık düzeyi Ēm (lx) ve düzgünlük U₀ (en düşük ÷ ortalama). Satırlar, sıra ve adlar Duruş'un LUX tablosuyla
+  // aynı (durus-ergonomi tools/lux-kontrol.mjs aynı değerleri denetler); rehberdeki Excel formu da bu sırayı kullanır.
+  // Düzey eşikleri Duruş'un aydınlatma formuyla aynı: referansın %100, %80, %50'si; düzgünlük düşükse en az "biraz yetersiz".
+  var ISIK = [[100, 0.4], [100, 0.4], [300, 0.6], [150, 0.4], [200, 0.6], [300, 0.6], [500, 0.6], [750, 0.7], [1000, 0.7]];
+  function isik(g) {
+    var r = ISIK[g.alan] || ISIK[0], oran = esitle(g.ort / r[0], 1), u = g.enaz > 0 ? esitle(g.enaz / g.ort, r[1]) : null;
+    var duzey = oran >= 1 ? 1 : oran >= 0.8 ? 2 : oran >= 0.5 ? 3 : 4, uDusuk = u != null && u < r[1];
+    if (uDusuk) duzey = Math.max(duzey, 2);
+    return { ref: r[0], uRef: r[1], oran: oran, u: u, uDusuk: uDusuk, duzey: duzey, supheli: g.enaz > g.ort };
+  }
   function hat(g) {
     var top = g.yuk.reduce(function (a, b) { return a + b; }, 0), enb = Math.max.apply(null, g.yuk);
     return { toplam: top, darbogaz: enb, sira: g.yuk.indexOf(enb) + 1, verim: top / (g.yuk.length * enb), enAz: Math.ceil(top / g.takt - 1e-9), saatlik: 3600 / enb, taktUstu: g.yuk.filter(function (y) { return y > g.takt + 1e-9; }).length };
   }
-  var H = { REBA_A: REBA_A, REBA_B: REBA_B, REBA_C: REBA_C, NIOSH_FM: NIOSH_FM, reba: reba, niosh: niosh, fk: fk, wbgt: wbgt, takt: takt, sure: sure, hat: hat, tDeger: tDeger, sayiOku: sayiOku, binlikMi: binlikMi, liste: liste, basamak: basamak };
+  var H = { REBA_A: REBA_A, REBA_B: REBA_B, REBA_C: REBA_C, NIOSH_FM: NIOSH_FM, reba: reba, niosh: niosh, fk: fk, wbgt: wbgt, ISIK: ISIK, isik: isik, takt: takt, sure: sure, hat: hat, tDeger: tDeger, sayiOku: sayiOku, binlikMi: binlikMi, liste: liste, basamak: basamak };
   kok.YsfHesap = H;
   if (typeof document === 'undefined') return;
 
@@ -182,12 +192,12 @@
     fk: {
       ad: D('Fine-Kinney hesaplayıcı', 'Fine-Kinney calculator'), alt: D('Üç puanı seç; risk puanı ve sınıfı çıksın.', 'Pick the three scores to get the risk score and class.'),
       alan: [
-        sec('O', D('Olasılık', 'Probability'), [[0.2, '0,2 · Hemen hemen imkânsız'], [0.5, '0,5 · Zayıf ihtimal'], [1, '1 · Oldukça düşük ihtimal'], [3, '3 · Nadir ama olabilir'], [6, '6 · Kuvvetle muhtemel'], [10, '10 · Çok kuvvetli ihtimal']], 1),
-        sec('F', D('Frekans', 'Exposure'), [[0.5, '0,5 · Yılda bir ya da daha az'], [1, '1 · Yılda birkaç kez'], [2, '2 · Ayda bir'], [3, '3 · Haftada bir'], [6, '6 · Günde bir ya da birkaç kez'], [10, '10 · Sürekli, saatte birden fazla']], 1),
-        sec('S', D('Şiddet', 'Severity'), [[1, '1 · Önemsiz, ilk yardım'], [3, '3 · Hafif, iş günü kaybı yok'], [7, '7 · Önemli, iş günü kaybı'], [15, '15 · Ciddi, uzun tedavi'], [40, '40 · Ölüm'], [100, '100 · Birden fazla ölüm']], 1)
+        sec('O', D('Olasılık', 'Probability'), [[0.2, D('0,2 · Hemen hemen imkânsız', '0.2 · Practically impossible')], [0.5, D('0,5 · Zayıf ihtimal', '0.5 · Conceivable but very unlikely')], [1, D('1 · Oldukça düşük ihtimal', '1 · Very unlikely')], [3, D('3 · Nadir ama olabilir', '3 · Unusual but possible')], [6, D('6 · Kuvvetle muhtemel', '6 · Quite possible')], [10, D('10 · Çok kuvvetli ihtimal', '10 · Almost certain')]], 1),
+        sec('F', D('Frekans', 'Frequency of exposure'), [[0.5, D('0,5 · Yılda bir ya da daha az', '0.5 · Once a year or less')], [1, D('1 · Yılda birkaç kez', '1 · A few times a year')], [2, D('2 · Ayda bir', '2 · Monthly')], [3, D('3 · Haftada bir', '3 · Weekly')], [6, D('6 · Günde bir ya da birkaç kez', '6 · Once or a few times a day')], [10, D('10 · Sürekli, saatte birden fazla', '10 · Continuous, more than hourly')]], 1),
+        sec('S', D('Şiddet', 'Severity'), [[1, D('1 · Önemsiz, ilk yardım', '1 · Minor, first aid')], [3, D('3 · Hafif, iş günü kaybı yok', '3 · Slight, no lost days')], [7, D('7 · Önemli, iş günü kaybı', '7 · Serious, lost days')], [15, D('15 · Ciddi, uzun tedavi', '15 · Very serious, long treatment')], [40, D('40 · Ölüm', '40 · One death')], [100, D('100 · Birden fazla ölüm', '100 · Several deaths')]], 1)
       ],
       ornek: { O: 3, F: 6, S: 40 },
-      hesap: function (g) { var r = fk(g); return { ana: 'Risk = ' + sade(g.O, 1) + ' × ' + sade(g.F, 1) + ' × ' + g.S + ' = ' + sade(r.risk, 2), renk: RENK[r.duzey], rozet: ['Önemsiz: mevcut kontroller sürdürülür', 'Olası: gözetim altında tut, önlem planla', 'Önemli: planlı önlem al', 'Yüksek: kısa sürede önlem al', 'Tolerans gösterilemez: hemen önlem, gerekirse işi durdur'][r.duzey], satir: [] }; }
+      hesap: function (g) { var r = fk(g); return { ana: 'Risk = ' + sade(g.O, 1) + ' × ' + sade(g.F, 1) + ' × ' + g.S + ' = ' + sade(r.risk, 2), renk: RENK[r.duzey], rozet: [D('Önemsiz: mevcut kontroller sürdürülür', 'Acceptable: keep the existing controls'), D('Olası: gözetim altında tut, önlem planla', 'Possible: watch it and plan controls'), D('Önemli: planlı önlem al', 'Substantial: take planned action'), D('Yüksek: kısa sürede önlem al', 'High: act soon'), D('Tolerans gösterilemez: hemen önlem, gerekirse işi durdur', 'Very high: act now, stop the work if needed')][r.duzey], satir: [] }; }
     },
     wbgt: {
       ad: D('WBGT hesaplayıcı', 'WBGT calculator'), alt: D('Ölçümleri ve iş yükünü gir; referans değerle farkı gör.', 'Enter the readings and the workload to compare WBGT with the ISO 7243 reference value.'),
@@ -200,6 +210,26 @@
       ],
       ornek: { gunes: 0, tnw: 26, tg: 38, ta: 33, M: 415, alisik: 1 },
       hesap: function (g) { var r = wbgt(g), h = basamak(r.fark, [0, -2, 2], 1); return { uyari: r.supheli ? D('Yaş termometre glob ya da kuru değerden yüksek: değerler karışmış olabilir, ölçümü kontrol et.', 'The wet-bulb reading is above the globe or dry-bulb reading: the values may be swapped, check the measurement.') : '', ana: 'WBGT = ' + s(r.wbgt, h) + ' °C', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey], rozet: ['', D('Referans değerin altında', 'Below the reference value'), D('Referans değere yakın: su, gölge, izleme', 'Close to the reference value: water, shade, monitoring'), D('Referans aşıldı: önlem gerekli', 'Reference exceeded: controls needed'), D('Referans belirgin aşıldı: işi hafiflet, ayrıntılı değerlendir', 'Clearly exceeded: reduce the work, assess in detail')][r.duzey], satir: [[D('Referans değer', 'Reference value'), s(r.ref, h) + ' °C'], [D('Fark', 'Difference'), (r.fark > 0 ? '+' : '') + s(r.fark, h) + ' °C']] }; }
+    },
+    isik: {
+      ad: D('Aydınlatma hesaplayıcı', 'Lighting calculator'), alt: D('Alanı seç, ölçtüğün ortalama ve en düşük lüksü gir; referansla karşılaştır.', 'Pick the area, enter your average and lowest lux readings and compare them with the reference.'),
+      alan: [
+        sec('alan', D('Alan / iş', 'Area / task'), [
+          [0, D('Koridor, geçiş alanı · 100 lx', 'Corridor, passageway · 100 lx')], [1, D('Depo, stok alanı · 100 lx', 'Warehouse, storage area · 100 lx')],
+          [2, D('Depo: toplama, paketleme, sevkiyat · 300 lx', 'Warehouse: picking, packing, dispatch · 300 lx')], [3, D('Yükleme rampası, yükleme-boşaltma · 150 lx', 'Loading ramp, loading and unloading · 150 lx')],
+          [4, D('Kaba montaj · 200 lx', 'Rough assembly · 200 lx')], [5, D('Orta hassasiyetli montaj, makine başı · 300 lx', 'Medium-precision assembly, machine work · 300 lx')],
+          [6, D('Ofis: yazma, okuma, bilgisayar · 500 lx', 'Office: writing, reading, computer · 500 lx')], [7, D('İnce montaj, dikiş, kalite kontrol · 750 lx', 'Fine assembly, sewing, quality control · 750 lx')],
+          [8, D('Çok hassas montaj, renk kontrolü · 1000 lx', 'Very fine assembly, colour inspection · 1000 lx')]], 7),
+        say('ort', D('Ortalama aydınlık düzeyi (lx)', 'Average illuminance (lx)'), 600, 1, 100000, D('Çalışma düzlemindeki ölçüm noktalarının ortalaması', 'Mean of the readings on the working plane')),
+        say('enaz', D('En düşük ölçüm (lx)', 'Lowest reading (lx)'), 0, 0, 100000, D('Düzgünlük için; bilmiyorsan 0 bırak', 'For uniformity; leave 0 if unknown'))
+      ],
+      ornek: { alan: 7, ort: 660, enaz: 480 },
+      hesap: function (g) {
+        var r = isik(g), x = [[D('Referans (EN 12464-1)', 'Reference (EN 12464-1)'), s(r.ref, 0) + ' lx'], [D('Ortalama / referans', 'Average / reference'), D('%' + s(r.oran * 100, 0), s(r.oran * 100, 0) + '%')]];
+        if (r.u != null) x.push([D('Düzgünlük U₀', 'Uniformity U₀'), s(r.u, 2) + (r.uDusuk ? ' < ' : ' ≥ ') + s(r.uRef, 2)]);
+        return { uyari: r.supheli ? D('En düşük ölçüm ortalamadan büyük olamaz: değerleri kontrol et.', 'The lowest reading cannot be above the average: check the values.') : '', ana: D('Ortalama = ', 'Average = ') + s(g.ort, 0) + ' lx', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey],
+          rozet: ['', D('Yeterli', 'Adequate'), r.oran >= 1 ? D('Düzeyi yeterli ama düzgünlük düşük: dağılımı düzelt', 'Level adequate but uniformity low: even out the lighting') : D('Biraz yetersiz: armatür temizliği ve arızalı lambalar', 'Slightly low: clean luminaires, replace failed lamps'), D('Yetersiz: armatür ekle ya da lokal aydınlatma koy', 'Low: add luminaires or task lighting'), D('Çok yetersiz: aydınlatma yeniden tasarlanmalı', 'Very low: the lighting needs redesigning')][r.duzey], satir: x };
+      }
     },
     takt: {
       ad: D('Takt zamanı hesaplayıcı', 'Takt time calculator'), alt: D('Vardiya ve talebi gir; takt ve gereken kişi sayısı çıksın.', 'Enter the shift and the demand to get takt time and the number of people.'),
@@ -221,8 +251,8 @@
     },
     hat: {
       ad: D('Hat dengeleme hesaplayıcı', 'Line balance calculator'), alt: D('Her kişinin ya da istasyonun yükünü gir; darboğaz ve denge verimi çıksın.', 'Enter the load of each person or station to find the bottleneck and the balance efficiency.'),
-      alan: [{ tur: 'metin', ad: 'yuk', etiket: D('İstasyon yükleri (saniye, sırayla)', 'Station loads (seconds, in order)'), v: '13  22  5  8', ipucu: D('Boşluk ya da satırla ayır; ondalık virgül kullanabilirsin', 'Separate with spaces or new lines; use a dot for decimals') }, say('takt', D('Takt zamanı (sn)', 'Takt time (s)'), 14, 0.1, 1e6)],
-      ornek: { yuk: '13  13  14  8', takt: 14 }, ornekAd: D('Dengelenmiş örnek', 'Rebalanced example'),
+      alan: [{ tur: 'metin', ad: 'yuk', etiket: D('İstasyon yükleri (saniye, sırayla)', 'Station loads (seconds, in order)'), v: '199  113  61  38  84  41  111  263  61  97  389  93  219', ipucu: D('Boşluk ya da satırla ayır; ondalık virgül kullanabilirsin', 'Separate with spaces or new lines; use a dot for decimals') }, say('takt', D('Takt zamanı (sn)', 'Takt time (s)'), 122.7, 0.1, 1e6)],
+      ornek: { yuk: '99  99  113  99  118  118  108  108  108  97  103  103  103  103  93  110  110', takt: 122.7 }, ornekAd: D('Dengelenmiş örnek', 'Rebalanced example'),
       dogrula: function (g) { return !g.yuk.length || g.yuk.some(function (x) { return !(x > 0); }) ? D('Her istasyon için sıfırdan büyük bir süre gir.', 'Enter a positive time for every station.') : ''; },
       hesap: function (g) { var r = hat(g), y = (EN ? '' : '%') + ss(r.verim * 100, 0, [100]) + (EN ? '%' : ''); return { ana: D('Denge verimi = ', 'Balance efficiency = ') + y, renk: r.taktUstu ? 'yuksek' : 'dusuk', rozet: r.taktUstu ? r.taktUstu + D(' istasyon taktın üstünde', r.taktUstu === 1 ? ' station over takt' : ' stations over takt') : D('Bütün istasyonlar takta yetişiyor', 'Every station meets takt'), satir: [[r.taktUstu ? D('Darboğaz', 'Bottleneck') : D('En yüklü istasyon', 'Busiest station'), D('istasyon ', 'station ') + r.sira + ', ' + ss(r.darbogaz, 1, [g.takt]) + D(' sn', ' s')], [D('Saatlik çıktı', 'Output per hour'), s(r.saatlik, 0)], [D('Okunan istasyon', 'Stations read'), String(g.yuk.length)], [D('En az istasyon', 'Minimum stations'), String(r.enAz)]] }; }
     }

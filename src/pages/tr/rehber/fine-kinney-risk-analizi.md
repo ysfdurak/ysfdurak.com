@@ -1,9 +1,10 @@
 ---
 layout: ../../../layouts/Guide.astro
 title: "Fine-Kinney risk analizi: hesaplayıcı, puan tabloları ve Excel örneği"
-description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, olasılık, frekans ve şiddet tabloları, ücretsiz Excel ve PDF form, depodan iki örnek ve 5×5 matris farkı."
-updated: "2026-12-16"
+description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, puan tabloları, ücretsiz Excel ve PDF form, altı satırlık risk analizi örneği ve L tipi (5×5) matris."
+updated: "2026-12-17"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/fine-kinney-risk-assessment/"
 tool:
   name: "Duruş – Ergonomi Analizi"
   cta: "Ergonomi analizlerinizi Fine-Kinney veya 5×5 risk tablosuna dönüştürün, önlemleri takip edin."
@@ -28,7 +29,7 @@ Olasılık zararın ne kadar muhtemel olduğunu, frekans çalışanın tehlikeye
 <div class="ka" data-hesap="fk"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> 40 satırlık, risk puanını ve sınıfını hesaplayan Excel tablosu ve yazdırılabilir PDF. <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> risk puanını ve sınıfını hesaplayan 40 satırlık Excel formu ve yazdırılabilir PDF. <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-tablosu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Puan tabloları
 
@@ -112,18 +113,71 @@ Bu örnek, ergonomik analizin (REBA, NIOSH) risk değerlendirmesine nasıl girdi
   <figcaption>Kalkan'da Fine-Kinney risk kaydı (deneme alanı, sentetik veri). Sınır puanı üst sınıfa girer. Ekrandaki “Esaslı”, bu rehberde “Yüksek” (200 ve üzeri, 400'den az) denen sınıftır.</figcaption>
 </figure>
 
-## 5×5 matris ile farkı
+## L tipi matris (5×5) nedir?
 
-5×5 matriste risk iki puanın çarpımıdır: **Olasılık (1–5) × Şiddet (1–5)**. Sonuç 1 ile 25 arasındadır.
+L tipi matris, riski iki puanla hesaplar: **Risk = Olasılık (1–5) × Şiddet (1–5)**. Sonuç 1 ile 25 arasındadır. Frekans ayrı bir puan değildir.
 
-| | Fine-Kinney | 5×5 matris |
+| Puan | Olasılık | Şiddet |
+| --- | --- | --- |
+| 1 | Çok küçük: hemen hemen hiç | Çok hafif: iş saati kaybı yok, ilk yardım yeterli |
+| 2 | Küçük: yılda bir | Hafif: iş günü kaybı yok, ayakta tedavi |
+| 3 | Orta: yılda birkaç kez | Orta: hafif yaralanma, yatarak tedavi |
+| 4 | Yüksek: ayda bir | Ciddi: ağır yaralanma, uzun tedavi, meslek hastalığı |
+| 5 | Çok yüksek: haftada bir, her gün | Çok ciddi: ölüm, sürekli iş göremezlik |
+
+| Puan | Sınıf | Ne yapılmalı? |
+| --- | --- | --- |
+| 1–6 | Katlanılabilir | Mevcut kontroller sürdürülür |
+| 8, 9, 10, 12 | Orta | Riski düşürecek önlem planlanır ve başlatılır |
+| 15, 16, 20 | Önemli | Acil önlem alınır, işin sürmesine önlemden sonra karar verilir |
+| 25 | Katlanılamaz | Risk düşmeden iş başlatılmaz, sürüyorsa durdurulur |
+
+<figure class="rehber-gorsel">
+  <img src="/img/rehber/fine-kinney/l-tipi-matris.svg" width="560" height="440" alt="L tipi 5×5 risk matrisi: satırlarda olasılık, sütunlarda şiddet; aşağıdaki örnek tablonun altı tehlikesi harflerle işaretli" loading="lazy" decoding="async" />
+  <figcaption>Harfler aşağıdaki örnek tablonun satırlarıdır. Altı tehlikenin beşi aynı renge düşüyor.</figcaption>
+</figure>
+
+Sınıf sınırları kaynaktan kaynağa değişir; bazıları 15 ve üzerini tek sınıfta toplar. İşyerinde bir tablo seçip hep onu kullanın.
+
+## Risk analizi örneği: aynı depo, iki yöntem
+
+Aşağıdaki altı tehlike bir depodan. Her satır iki yöntemle de puanlandı. Puanlar örnektir, kendi işyerinize göre değişir.
+
+| Tehlike | Fine-Kinney | L tipi (5×5) |
+| --- | --- | --- |
+| **A.** Forklift ile yaya aynı koridorda | 3 × 6 × 40 = **720** Tolerans gösterilemez | 3 × 5 = **15** Önemli |
+| **B.** Alçak paletten sürekli koli alma | 6 × 10 × 7 = **420** Tolerans gösterilemez | 4 × 3 = **12** Orta |
+| **C.** Üst raftan koli düşmesi | 3 × 6 × 15 = **270** Yüksek | 3 × 4 = **12** Orta |
+| **D.** Akü şarj alanında hidrojen birikmesi | 0,5 × 10 × 40 = **200** Yüksek | 2 × 5 = **10** Orta |
+| **E.** Maket bıçağıyla koli açarken el kesilmesi | 6 × 6 × 3 = **108** Önemli | 4 × 2 = **8** Orta |
+| **F.** Islak rampada kayma | 3 × 3 × 7 = **63** Olası | 3 × 3 = **9** Orta |
+
+Aynı tehlikeler için önlemler ve önlem sonrası Fine-Kinney puanı:
+
+| Tehlike | Önlem | Önlem sonrası |
+| --- | --- | --- |
+| **A** | Bariyerli yaya yolu, kör noktaya ayna, mavi ışık | 0,5 × 6 × 40 = **120** Önemli |
+| **B** | Palet yükseltici, saatlik iş rotasyonu | 1 × 6 × 7 = **42** Olası |
+| **C** | Raf arkasına file, üst gözde streçli palet kuralı | 0,5 × 6 × 15 = **45** Olası |
+| **D** | Havalandırma, gaz dedektörü, ateş kaynağı yasağı | 0,2 × 10 × 40 = **80** Önemli |
+| **E** | Kendiliğinden kapanan bıçak, kesilmeye dayanıklı eldiven | 1 × 6 × 3 = **18** Önemsiz |
+| **F** | Saçak, kaymaz kaplama, yağışta paspas | 1 × 3 × 7 = **21** Olası |
+
+**Tablo ne söylüyor?** İlk sıra iki yöntemde de aynı: forklift. Fark ortada çıkıyor. L tipi matriste kalan beş satırın hepsi "Orta": hangisinden başlanacağı belli değil. Fine-Kinney aynı beş satırı dört ayrı sınıfa ayırıyor. Sizce B neden 420'ye çıktı? Çünkü iş vardiya boyunca tekrarlanıyor ve frekans puanı 10. L tipi matriste bu bilginin yazılacağı bir yer yok.
+
+**A ve D neden hâlâ "Önemli"?** Önlem olasılığı düşürdü, ama sonuç hâlâ ölüm olabilir. Bu satırlar kapatılmaz, önlemin çalıştığı düzenli kontrol edilir.
+
+## Fine-Kinney mi, L tipi matris mi?
+
+| | Fine-Kinney | L tipi (5×5) matris |
 | --- | --- | --- |
 | Puanlar | Olasılık, frekans, şiddet | Olasılık, şiddet |
 | Ölçek | 0,1 – 10.000 | 1 – 25 |
 | Güçlü yanı | Maruziyet sıklığını ayrıca hesaba katar, sınıflar arası ayrım daha ince | Basit ve hızlı, anlatması kolay |
 | Zayıf yanı | Puan seçimi daha fazla yargı ister | Sık ve nadir maruziyeti ayırmaz |
+| Ne zaman? | Çok tehlike var ve sıralamak gerekiyor; sık tekrarlanan işler | İlk tarama, az tehlikeli küçük işyeri |
 
-Sık tekrarlanan işlerde (ergonomi, gürültü, kimyasal maruziyet) frekans önemli olduğu için Fine-Kinney daha açıklayıcıdır.
+**İlişkili yöntemler:** Gürültü, ısı ve aydınlatma tehlikelerinde olasılık ve şiddeti tahmin yerine ölçümle destekleyin: [gürültü maruziyeti](/tr/rehber/gurultu-maruziyeti-hesaplama/), [WBGT](/tr/rehber/isi-stresi-wbgt/) ve [aydınlatma ölçümü](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/). Kas-iskelet risklerinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) daha ayrıntılı sonuç verir.
 
 ## Sık yapılan hatalar
 
@@ -134,7 +188,7 @@ Sık tekrarlanan işlerde (ergonomi, gürültü, kimyasal maruziyet) frekans ön
 
 ## Ergonomik riskleri tabloya dönüştürmek
 
-[Duruş](https://durus.ysfdurak.com/), istasyonlarda yaptığınız ergonomi analizlerinden (REBA, RULA, NIOSH, OCRA ve diğerleri) Fine-Kinney ya da 5×5 risk tablosu oluşturur. Olasılık analiz sonucundan, frekans görev süresinden, şiddet tehlike türünden başlangıç değeri olarak önerilir; uzman her satırı işyerine göre düzeltir. Önlemleri ve önlem sonrası yeniden ölçümü takip eder, tabloyu PDF rapora ekler.
+[Duruş](https://durus.ysfdurak.com/), istasyonlarda yaptığınız ergonomi analizlerinden (REBA, [RULA](/tr/rehber/rula-nedir-reba-farki/), NIOSH, OCRA ve diğerleri) Fine-Kinney ya da 5×5 risk tablosu oluşturur. Olasılık analiz sonucundan, frekans görev süresinden, şiddet tehlike türünden başlangıç değeri olarak önerilir; uzman her satırı işyerine göre düzeltir. Önlemleri ve önlem sonrası yeniden ölçümü takip eder, tabloyu PDF rapora ekler.
 
 ## Kaynaklar
 

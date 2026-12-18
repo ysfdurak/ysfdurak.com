@@ -1,12 +1,13 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "OWAS nedir? Duruş kodları ve eylem kategorileri (örnekli)"
-description: "OWAS yöntemi: sırt, kol, bacak ve yük kodlarıyla dört haneli duruş kodu ve eylem kategorisi. Depo örnekleri ve REBA ile karşılaştırma."
-updated: "2026-11-16"
+title: "OWAS nedir? Duruş kodları, eylem kategorileri ve Excel formu"
+description: "OWAS yöntemi: sırt, kol, bacak ve yük kodları, eylem kategorisi, örnekler ve vardiya dağılımını hesaplayan ücretsiz Excel ve PDF gözlem formu."
+updated: "2026-12-16"
 image: "/img/durus/og.jpg"
+alt: "/en/guides/owas-method/"
 tool:
   name: "Duruş – Ergonomi Analizi"
-  cta: "Fotoğraf veya videodan OWAS kodunu REBA ve RULA ile birlikte otomatik bulun."
+  cta: "“Çok sayıda duruş”u seçin; OWAS kodu ve kategorisi fotoğraf ya da video karesinden otomatik çıksın."
   url: "https://durus.ysfdurak.com/"
   project: "/tr/projeler/durus-ergonomi-analizi/"
   shot: "/img/durus/durus-analizi.webp"
@@ -18,6 +19,8 @@ tool:
   <img src="/img/rehber/owas/koli-tasima.webp" width="1200" height="800" alt="Depoda koli taşıyan iki çalışan" loading="lazy" decoding="async" />
   <figcaption>Vardiya boyunca değişen duruşlar OWAS koduyla hızlıca kaydedilebilir.</figcaption>
 </figure>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek duruş için değerlendirme formu ve gözlem çizelgesi (PDF, 2 sayfa); kategoriyi ve 50 gözlemin dağılımını hesaplayan Excel. <a class="btn kucuk" href="/dosya/owas-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Kodlar
 
@@ -81,8 +84,8 @@ Dört haneli kod, OWAS'ın sabit tablosunda bir kategoriye karşılık gelir.
 Palet örneğinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) 10'dan 5'e inerken OWAS 3. kategoriden 1. kategoriye iner. İki yöntem aynı yönde sonuç verir. OWAS daha kaba ama çok daha hızlıdır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/owas/durus-owas-kod.webp" title="Büyük boyutta aç"><img src="/img/rehber/owas/durus-owas-kod.webp" width="1051" height="1507" alt="Duruş OWAS ekranı: sırt 2 eğik, kollar 1 iki kol omuz altında, bacaklar 4 iki diz bükük, yük 2; duruş kodu 2-1-4-2, eylem kategorisi 3" loading="lazy" decoding="async" /></a>
-  <figcaption>Duruş, örnek karedeki koli alma duruşunu OWAS ile kodluyor: 2-1-4-2, kategori 3 (belirgin zararlı). Kodlar otomatik önerilir, gözlemci değiştirebilir.</figcaption>
+  <a href="/img/rehber/owas/durus-owas-kod.webp" title="Büyük boyutta aç"><img src="/img/rehber/owas/durus-owas-kod.webp" width="1400" height="536" alt="Duruş OWAS sonucu: eklem noktaları işaretli kare; sırt 2 eğik, kollar 1 iki kol omuz altında, bacaklar 4 iki diz bükük, yük 2; duruş kodu 2-1-4-2, eylem kategorisi 3" loading="lazy" decoding="async" /></a>
+  <figcaption>Duruş, örnek karedeki koli alma duruşunu OWAS ile kodluyor: 2-1-4-2, kategori 3 (belirgin zararlı). Kodlar açılardan otomatik önerilir; gözlemci bir önceki adımda değiştirebilir.</figcaption>
 </figure>
 
 ## OWAS'ı iş örneklemesiyle kullanmak
@@ -90,7 +93,7 @@ Palet örneğinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) 10'dan 5'e inerken O
 OWAS'ın asıl gücü tek bir anı puanlamak değil, **vardiya boyunca duruşların dağılımını** çıkarmaktır:
 
 1. Gün içinde rastgele anlarda (ya da videodan seçilen karelerde) duruşu kodlayın. Yöntem için [iş örneklemesi rehberine](/tr/rehber/is-orneklemesi-nedir/) bakın.
-2. Her vücut bölgesi için her kodun zamanın yüzde kaçında görüldüğünü hesaplayın.
+2. Her vücut bölgesi için her kodun zamanın yüzde kaçında görüldüğünü hesaplayın. Excel formunun “Özet” sayfası bunu kendiliğinden yapar.
 3. Örneğin "sırt eğik" kodu günün büyük bölümünde görülüyorsa, önlem önceliği o bölgeye verilir.
 
 Böylece "bu iş genel olarak ne kadar zorlayıcı?" sorusu tek bir fotoğrafa değil, günün tamamına dayanarak cevaplanır.
@@ -106,6 +109,8 @@ Böylece "bu iş genel olarak ne kadar zorlayıcı?" sorusu tek bir fotoğrafa d
 
 Ayrıntılı karşılaştırma için [RULA ve REBA farkı rehberine](/tr/rehber/rula-nedir-reba-farki/) bakabilirsiniz.
 
+**İlişkili yöntemler:** Tek bir duruşu ayrıntılı puanlamak için [REBA](/tr/rehber/reba-nasil-hesaplanir/) ve [RULA](/tr/rehber/rula-nedir-reba-farki/) kullanın; OWAS gözlemlerinin örneklem büyüklüğü [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) ile aynı mantıkla hesaplanır.
+
 ## Uygulamada OWAS
 
-[Duruş](https://durus.ysfdurak.com/) fotoğraf ya da video karesinden eklemleri bulur ve OWAS kodunu REBA ve RULA ile birlikte otomatik çıkarır. Videonun tamamını aralıklarla tarayarak vardiyadaki yüksek riskli süre payını da hesaplar. Bu yazıdaki kodlar ve kategoriler Duruş'un OWAS tablosuyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) iş türü olarak “Çok sayıda duruş” seçildiğinde fotoğraf ya da video karesinden eklemleri bulur ve OWAS kodunu otomatik çıkarır. Videonun tamamını aralıklarla tarayarak vardiyadaki yüksek riskli süre payını da hesaplar. Bu yazıdaki kodlar ve kategoriler Duruş'un OWAS tablosuyla doğrulandı.

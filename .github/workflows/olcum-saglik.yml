@@ -1,0 +1,63 @@
+# Ölçüm sağlığı: "kimse gelmedi" ile "ölçüm bozuldu" ayrımı (18 Aralık 2026).
+# Ölçülen her projeyi gerçek Chromium ile ?olcum=sentetik&c=<no> adresinden açar; olcum.js'in kaydı ölçüm sunucusuna
+# ulaştı mı diye bakar. Ulaşmayan proje için "olcum-kesintisi" issue'su açılır (GitHub e-postayla haber verir), düzelince
+# kapanır. Sentetik kayıt ziyaretçi sayılarına girmez. Ters yönden: sunucudaki bekçi 26 saattir kayıt görmezse ntfy/e-posta.
+# Kurulum ve ayrıntı: docs/IZLEME.md → Ölçüm sağlığı. Betik: scripts/olcum_saglik.py
+name: Ölçüm sağlığı
+
+on:
+  schedule:
+    - cron: '13 4 * * *'    # 07:13 TR
+    - cron: '13 16 * * *'   # 19:13 TR
+  # Site yayını bitince (Cloudflare derlemesi bu depoda check_run üretir): CSP özeti değişip ölçüm koptuysa aynı gün görülür.
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      issue_ac:
+        description: 'Sorun bulursa issue açılsın mı? (deneme için false)'
+        type: boolean
+        default: true
+      sadece:
+        description: 'Yalnız bu projeler (virgüllü, ör. ivme,site). Boş: hepsi'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  kontrol:
+    # Eşzamanlılık iş düzeyinde: check_run her denetimde (CodeQL, analiz…) bir çalıştırma açar ve bunların işi `if` ile
+    # atlanır. İş akışı düzeyindeki grup, atlanacak bu çalıştırmaların bekleyen gerçek denetimi iptal etmesine yol açıyordu
+    # (18 Aralık 2026). İş düzeyinde `if` önce değerlendirilir; yalnız gerçekten çalışan iş sıraya girer.
+    concurrency:
+      group: olcum-saglik
+      cancel-in-progress: false
+    # check_run'da yalnız varsayılan dalın başarılı Cloudflare derlemesi tetikler.
+    if: >-
+      github.event_name != 'check_run' ||
+      (github.event.check_run.conclusion == 'success' &&
+       startsWith(github.event.check_run.name, 'Workers Builds') &&
+       github.event.check_run.check_suite.head_branch == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Playwright
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Yayın sonrası bekleme
+        if: github.event_name == 'check_run'
+        run: sleep 90   # yeni sürüm kenar sunuculara yayılsın
+      - run: python scripts/olcum_saglik.py
+        env:
+          OLCUM_SENTETIK_ANAHTARI: ${{ secrets.OLCUM_SENTETIK_ANAHTARI }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_AC: ${{ github.event_name != 'workflow_dispatch' || inputs.issue_ac }}
+          SADECE: ${{ inputs.sadece }}

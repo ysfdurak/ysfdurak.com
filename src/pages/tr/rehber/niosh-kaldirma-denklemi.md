@@ -29,14 +29,14 @@ tool:
 <div class="ka" data-hesap="niosh"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> yazdırılabilir NIOSH formu ve RWL ile LI’yi hesaplayan Excel dosyası. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> ölçü çizimli, tek sayfalık NIOSH formu ve aynı formun hesaplayan Excel’i. Ölçüleri yaz; çarpanlar, RWL ve LI kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Ne zaman kullanılır?
 
 - İki elle, gövdenin önünde, düzgün ve dengeli yapılan kaldırma ve indirme işlerinde.
 - Bir kaldırma işinin "çok mu ağır?" sorusunu ağırlık tek başına değil, koşullarıyla birlikte cevaplamak için.
 
-Tek elle kaldırma, oturarak kaldırma, itme-çekme ve taşıma (yürüyerek uzun mesafe) için uygun değildir. Bu durumlarda KIM veya Liberty Mutual (Snook) tabloları kullanılır.
+Tek elle kaldırma, oturarak kaldırma, itme-çekme ve taşıma (yürüyerek uzun mesafe) için uygun değildir. Bu durumlarda [KIM](/tr/rehber/kim-yontemi-kaldirma-tasima/) veya Liberty Mutual (Snook) tabloları kullanılır.
 
 ## Altı çarpan
 
@@ -98,8 +98,8 @@ Toparlanma daha kısaysa kaldırma dönemleri toplanır ve uzun sınıf seçilir
 Çalışan, yerden 15 cm yükseklikteki paletten 12 kg'lık tutamaksız koliyi alıp 75 cm yükseklikteki konveyöre koyuyor. Koli gövdesinden 40 cm uzakta, alırken 30° dönüyor. Dakikada 4 kaldırma, işin toplam süresi 1–2 saat.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/niosh/durus-niosh-sonuc.webp" title="Büyük boyutta aç"><img src="/img/rehber/niosh/durus-niosh-sonuc.webp" width="1151" height="945" alt="Duruş NIOSH formu: 12 kilogram, yatay mesafe 40, dikey yükseklik 15, dikey mesafe 60 santimetre, 30 derece dönme, dakikada 4 kaldırma; kaldırma indeksi 1,84" loading="lazy" decoding="async" /></a>
-  <figcaption>Bu örneğin ölçüleri Duruş'un NIOSH formunda: H 40 cm, V 15 cm, D 60 cm, A 30°, dakikada 4 kaldırma, 1–2 saat. Sonuç: önerilen sınır 6,52 kg, kaldırma indeksi 1,84.</figcaption>
+  <a href="/img/rehber/niosh/durus-niosh-sonuc.webp" title="Büyük boyutta aç"><img src="/img/rehber/niosh/durus-niosh-sonuc.webp" width="1400" height="467" alt="Duruş NIOSH sonucu: kaldırma indeksi 1,84, artmış risk; HM 0,63, VM 0,82, DM 0,89, AM 0,90, FM 0,72, CM 0,95; RWL 6,52 kilogram" loading="lazy" decoding="async" /></a>
+  <figcaption>Aynı ölçüler Duruş'a girilince (H 40 cm, V 15 cm, D 60 cm, A 30°, dakikada 4 kaldırma, 1–2 saat): önerilen sınır 6,52 kg, kaldırma indeksi 1,84. Çarpanlar aşağıdaki tabloyla aynı.</figcaption>
 </figure>
 
 | Çarpan | Hesap | Değer |
@@ -142,9 +142,11 @@ En küçük çarpan, riski en çok artıran koşuldur. Örnekte en düşük değ
 Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasaya geçilirse LI 0,88'e düşer.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/niosh/durus-niosh-senaryo.webp" title="Büyük boyutta aç"><img src="/img/rehber/niosh/durus-niosh-senaryo.webp" width="1151" height="761" alt="Duruş senaryo karşılaştırması: yatay mesafe 40ten 30a, el yüksekliği 15ten 72ye, dikey mesafe 60tan 25e, dönme 30dan 0a; NIOSH 1,84ten 0,92ye" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/niosh/durus-niosh-senaryo.webp" title="Büyük boyutta aç"><img src="/img/rehber/niosh/durus-niosh-senaryo.webp" width="1095" height="705" alt="Duruş senaryo karşılaştırması: yatay mesafe 40ten 30a, el yüksekliği 15ten 72ye, dikey mesafe 60tan 25e, dönme 30dan 0a; NIOSH 1,84ten 0,92ye" loading="lazy" decoding="async" /></a>
   <figcaption>Aynı iş, palet yükseltici ve yaklaşma ile Duruş'un senaryo ekranında: kaldırma indeksi 1,84'ten 0,92'ye iniyor. Kaydedilmeden önce farklı önlemler yan yana denenebilir.</figcaption>
 </figure>
+
+**İlişkili yöntemler:** Vardiya boyunca çok sayıda kaldırma ve taşıma varsa [KIM kaldırma ve taşıma](/tr/rehber/kim-yontemi-kaldirma-tasima/), araba ve transpalet için [KIM itme-çekme](/tr/rehber/kim-itme-cekme/) daha uygundur; kaldırma anındaki duruşu [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlayın.
 
 ## Sık yapılan hatalar
 
@@ -154,7 +156,7 @@ Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasa
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) NIOSH kaldırma denklemini ve karışık görevler için bileşik indeksi (CLI) hesaplar. En düşük çarpanları sıralayıp her biri için önlem önerir. Sonucu Excel veya PDF rapor olarak verir. Bu yazıdaki örnek, Duruş'un NIOSH hesabıyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) NIOSH kaldırma denklemini ve karışık görevler için bileşik indeksi (CLI) hesaplar. Yük, mesafe ve sıklık adım adım girilir; her ölçünün nereden alınacağı çizimle gösterilir. En düşük çarpanları sıralayıp her biri için önlem önerir, sonucu tek sayfalık Excel ya da PDF form olarak verir. Bu yazıdaki örnek, Duruş'un NIOSH hesabıyla doğrulandı.
 
 ## Kaynaklar
 

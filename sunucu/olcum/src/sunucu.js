@@ -7,6 +7,7 @@ import { kur, temizle } from './depo.js';
 import { uygulamaOlustur } from './uygulama.js';
 import { disOkuyucu } from './dis.js';
 import { haberci } from './haber.js';
+import { bekci } from './sentetik.js';
 
 const ortam = process.env;
 if (!ortam.DATABASE_URL) throw Error('DATABASE_URL tanımlı değil (.env).');
@@ -32,12 +33,19 @@ const isle = uygulamaOlustur({
   haberVer: haber.haberVer,
   // Kendi geri bildirimini tutan uygulama (Pusula) iç ağdan bu anahtarla haber ister.
   icAnahtar: (ayar) => ortam[ayar?.dis?.anahtar] || '',
+  // Ölçüm sağlığı testi (.github/workflows/olcum-saglik.yml); boşsa uç kapalı.
+  sentetikAnahtar: ortam.OLCUM_SENTETIK_ANAHTARI || '',
 });
 
 // Saklama süresi dolan olay ve geri bildirimler günde iki kez silinir.
 const temizlik = () => temizle(db, saklamaGun).catch((e) => console.error('Temizlik hatası:', e.message));
 temizlik();
 setInterval(temizlik, 12 * 3600e3).unref();
+
+// Bekçi: 26 saattir ölçüm testi gelmiyorsa (iş akışı durdu ya da ölçüm koptu) günde bir kez haber (src/sentetik.js).
+let bekciHaberi = 0;
+const bekciTuru = () => bekci(db, haber.haberVer, bekciHaberi).then((t) => { bekciHaberi = t; }).catch((e) => console.error('Bekçi hatası:', e.message));
+setInterval(bekciTuru, 3600e3).unref();
 
 const port = Number(ortam.PORT) || 8080;
 createServer(isle).listen(port, () => console.log(`Ölçüm servisi çalışıyor: :${port} · saklama ${saklamaGun} gün · ${Object.keys(projeler).filter((k) => !k.startsWith('_')).length} proje · haber kanalı: ${haber.kanallar.join(', ') || 'kapalı'}`));

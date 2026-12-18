@@ -16,15 +16,27 @@ export interface GuideEn {
 export const GUIDE_GROUPS_EN = [
   {
     id: 'ergonomics', no: '01', colour: 'blue',
-    title: 'Ergonomics and heat stress',
-    summary: 'Scoring posture, lifting and heat exposure with REBA, the NIOSH lifting equation and WBGT, with warehouse examples worked step by step.',
+    title: 'Ergonomics, noise, vibration and heat',
+    summary: 'Scoring posture, lifting, desk work, noise and heat with REBA, RULA, OWAS, ROSA, the Key Indicator Method (KIM), the NIOSH lifting equation, noise and vibration exposure, WBGT and lighting, plus Fine-Kinney risk scoring. Each guide has a worked example and a free worksheet.',
     tool: { name: 'Duruş', url: 'https://durus.ysfdurak.com/en/' },
   },
   {
     id: 'time-study', no: '02', colour: 'teal',
     title: 'Time study and line balancing',
-    summary: 'Takt time, station loads, balance efficiency and the Yamazumi chart, with a packing line rebalanced from measured times.',
+    summary: 'Time study, work sampling, takt time, balance efficiency and the Yamazumi chart, worked through on one real 13-step sewing line, with free worksheets.',
     tool: { name: 'Video Work Study', url: 'https://zaman-etudu.ysfdurak.com/?lang=en' },
+  },
+  {
+    id: 'quality', no: '03', colour: 'purple',
+    title: 'Root cause analysis',
+    summary: 'Collecting possible causes with a fishbone diagram, checking them against evidence and asking why five times, with a worksheet you can fill in on the page.',
+    tool: { name: 'İvme', url: 'https://ivme-en.ysfdurak.com/' },
+  },
+  {
+    id: 'project', no: '04', colour: 'amber',
+    title: 'Project scheduling and schedule risk',
+    summary: 'Giving a finish date as a probability rather than a single date: three-point estimates, PERT and Monte Carlo simulation, with P50 and P85 dates.',
+    tool: { name: 'Termin Olasılığı', url: 'https://termin.ysfdurak.com/?lang=en' },
   },
 ] as const;
 

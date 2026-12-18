@@ -36,6 +36,37 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class AuditKomutu(unittest.TestCase):
+    """Hata defteri "Paket taraması imaja giren araçları görmüyordu"."""
+    def test_imaj_butun_paketleri_aliyorsa_hepsi_denetlenir(self):
+        tam = 'COPY --from=derleme /kaynak/node_modules ./node_modules\n'
+        self.assertNotIn('--prod', tara.audit_komutu('pnpm-lock.yaml', [tam]))
+        self.assertNotIn('--omit=dev', tara.audit_komutu('package-lock.json', [tam]))
+
+    def test_ayiklanan_ya_da_imajsiz_depoda_yalniz_calisma_paketleri(self):
+        self.assertIn('--omit=dev', tara.audit_komutu('package-lock.json', []))
+        self.assertIn('--omit=dev', tara.audit_komutu('package-lock.json', ['RUN npm ci --omit=dev\nCOPY --from=d /a/node_modules ./node_modules\n']))
+        self.assertIn('--prod', tara.audit_komutu('pnpm-lock.yaml', []))
+
+
+class UrlTry(unittest.TestCase):
+    """Hata defteri "Tek bir bozuk adres ölçüm servisini kapatıyordu": new URL(req.url) try dışında."""
+    def bul(self, govde):
+        return {k for k, _ in kurallar({'server/app.js': govde}) if k == 'url-try'}
+
+    def test_korumasiz_adres_yakalanir(self):
+        self.assertEqual(self.bul("export async function isle(req, res) {\n  const url = new URL(req.url, 'http://x');\n}\n"), {'url-try'})
+
+    def test_try_ya_da_catch_temiz(self):
+        self.assertEqual(self.bul("async function isle(req, res) {\n  let url;\n  try { url = new URL(req.url, 'http://x'); } catch { return; }\n}\n"), set())
+        self.assertEqual(self.bul("async function handle(req, res) {\n  const url = new URL(req.url, 'http://x');\n}\nconst h = (req, res) => handle(req, res).catch(() => {});\n"), set())
+
+
+    def test_worker_ve_yardimci_islev_yanlis_alarm_vermez(self):
+        self.assertEqual(self.bul("export async function GET(req) {\n  const url = new URL(req.url);\n}\n"), set())
+        self.assertEqual(self.bul("function giris(html, req) {\n  const q = new URL(req.url, taban).searchParams;\n}\n"), set())
+
+
 class AssetsignoreBeyazListe(unittest.TestCase):
     """Hata defteri "Beyaz liste .assetsignore yanlış alarm verdi" (ysfdurak.com #155): "*" + "!klasör" biçimi."""
     def bul(self, ignore):
@@ -144,6 +175,23 @@ class OznitelikKacis(unittest.TestCase):
     def test_esc_ile_temiz(self):
         self.assertEqual(self.bul('<button data-onclick="sec(${esc(c.id)})">${esc(c.ad)}</button>'), set())
 
+
+
+class OlayliEszamanlilik(unittest.TestCase):
+    """check_run/workflow_run tetikli iş akışında concurrency iş düzeyinde olmalı (hata defteri: Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi)."""
+    WF = '.github/workflows/x.yml'
+
+    def test_is_akisi_duzeyinde_yakalanir(self):
+        r = kurallar({self.WF: 'name: x\non:\n  check_run:\n    types: [completed]\npermissions:\n  contents: read\nconcurrency:\n  group: x\njobs:\n  a:\n    if: false\n    runs-on: ubuntu-latest\n'})
+        self.assertIn(('actions-olay-esz', self.WF), r)
+
+    def test_is_duzeyinde_temiz(self):
+        r = kurallar({self.WF: 'name: x\non:\n  check_run:\n    types: [completed]\npermissions:\n  contents: read\njobs:\n  a:\n    concurrency:\n      group: x\n    if: false\n    runs-on: ubuntu-latest\n'})
+        self.assertFalse([x for x in r if x[0] == 'actions-olay-esz'])
+
+    def test_olaysiz_is_akisinda_serbest(self):
+        r = kurallar({self.WF: 'name: x\non:\n  push:\npermissions:\n  contents: read\nconcurrency:\n  group: x\njobs:\n  a:\n    runs-on: ubuntu-latest\n'})
+        self.assertFalse([x for x in r if x[0] == 'actions-olay-esz'])
 
 class CmdTurkce(unittest.TestCase):
     def test_turkce_yol_yakalanir(self):
@@ -257,6 +305,24 @@ class PortfoyAralikKurallari(unittest.TestCase):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/csv.js'), encoding='utf-8').read()
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
+
+    def test_kopya_sapma_evren(self):
+        kaynak = open(os.path.join(tara.KOK, 'sablonlar/evren/evren.json'), encoding='utf-8').read()
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'evren/evren.json': kaynak})})
+        self.assertIn('kopya-sapma', {k for k, _ in kurallar({'evren/evren.json': kaynak.replace('"Nihat Bozkurt"', '"Nihat Bozok"')})})
+        # Projenin kendi "evren.json" adlı dosyası (kaynak anahtarı yok) karışmaz.
+        self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'veri/evren.json': '{"x": 1}'})})
+
+    def test_kosmayan_test(self):
+        def var(akis, **ek):
+            return 'kosmayan-test' in {k for k, _ in kurallar({'.github/workflows/t.yml': akis, 'tests/a.test.mjs': '1', **ek})}
+        self.assertTrue(var('run: npm run build'))
+        for akis in ('run: node --test tests/', 'run: node --test tests/*.test.mjs', 'run: node --test tests/a.test.mjs', 'run: node --test'):
+            self.assertFalse(var(akis + '\n'), akis)
+        self.assertFalse(var('run: npm test', **{'package.json': '{"scripts":{"test":"node --test tests/"}}'}))
+        elle = 'def test_bir(): pass\ndef test_iki(): pass\nfor t in (test_bir,): t()\n'
+        self.assertTrue(var('run: node --test && python3 e2e/test_x.py\n', **{'e2e/test_x.py': elle}))
+        self.assertFalse(var('run: node --test && python3 e2e/test_x.py\n', **{'e2e/test_x.py': elle + 'test_iki()\n'}))
 
     def test_kopya_sapma_ortak_ceviri(self):
         kaynak = open(os.path.join(tara.KOK, 'araclar/i18n/i18n.js'), encoding='utf-8').read()
@@ -377,6 +443,13 @@ class OrtakAdKurallari(unittest.TestCase):
     def test_derleme_artigi(self):
         self.assertIn('derleme-artigi', self.k({'tests/yuk/__pycache__/s.cpython-313.pyc': ''}))
         self.assertNotIn('derleme-artigi', self.k({'tests/yuk/senaryo.py': ''}))
+
+    def test_csv_kodlama(self):
+        kod = 'async function onFile(f) { if (/\\.csv$/.test(f.name)) load(parse(await f.text())); }'
+        self.assertIn('csv-kodlama', self.k({'app/import.tsx': kod}))
+        self.assertNotIn('csv-kodlama', self.k({'app/import.tsx': kod + ' new TextDecoder("windows-1254")'}))
+        self.assertNotIn('csv-kodlama', self.k({'tests/import.test.ts': kod}))
+        self.assertNotIn('csv-kodlama', self.k({'app/a.ts': 'const r = await res.text(); // csv'}))
 
     def test_eski_cevirmen_ve_i18n_denetimi(self):
         self.assertIn('eski-cevirmen', self.k({'web/ceviri.js': 'new MutationObserver(cevir)'}))

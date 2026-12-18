@@ -31,14 +31,14 @@ tool:
 <div class="ka" data-hesap="niosh"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a printable NIOSH worksheet and an Excel version that calculates RWL and LI. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page NIOSH form with measurement drawings, and an Excel version of the same form. Enter the measurements; the multipliers, RWL and LI fill in by themselves. <a class="btn kucuk" href="/dosya/niosh-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## When to use it
 
 - Two-handed lifting and lowering in front of the body, done smoothly, with good footing.
 - When the question is not just "is 12 kg heavy?" but "is 12 kg heavy **in these conditions**?"
 
-It is not designed for one-handed lifts, lifting while seated, pushing and pulling, or carrying over a distance. For those, use the Liberty Mutual (Snook) tables or the German KIM methods.
+It is not designed for one-handed lifts, lifting while seated, pushing and pulling, or carrying over a distance. For those, use the [Key Indicator Method (KIM)](/en/guides/kim-lifting-holding-carrying/) or the Liberty Mutual (Snook) tables or the German KIM methods.
 
 ## The six multipliers
 
@@ -119,7 +119,7 @@ A worker picks a 12 kg carton without handles from a pallet 15 cm above the floo
 In these conditions the recommended limit is 6.5 kg and the carton weighs almost twice that. **The risk is increased and the task should be improved.**
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/niosh/durus-niosh-sonuc-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-sonuc-en.webp" width="1151" height="945" alt="Duruş NIOSH result: lifting index 1.84, increased risk; HM 0.63, VM 0.82, DM 0.89, AM 0.90, FM 0.72, CM 0.95; RWL 6.52 kg" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/niosh/durus-niosh-sonuc-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-sonuc-en.webp" width="1400" height="467" alt="Duruş NIOSH result: lifting index 1.84, increased risk; HM 0.63, VM 0.82, DM 0.89, AM 0.90, FM 0.72, CM 0.95; RWL 6.52 kg" loading="lazy" decoding="async" /></a>
   <figcaption>The example in Duruş: RWL 6.52 kg and LI 1.84, with every multiplier shown so you can see which condition costs the most.</figcaption>
 </figure>
 
@@ -152,9 +152,11 @@ The smallest multiplier is the condition that raises the risk most. In the examp
 One change brings the task under the limit. Switching to a crate with handles lowers LI further, to about 0.88.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/niosh/durus-niosh-senaryo-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-senaryo-en.webp" width="1151" height="761" alt="Duruş scenario comparison: horizontal distance 40 to 30, hand height 15 to 72, vertical travel 60 to 25, twist 30 to 0; NIOSH lifting index 1.84 to 0.92" loading="lazy" decoding="async" /></a>
+  <a href="/img/rehber/niosh/durus-niosh-senaryo-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-senaryo-en.webp" width="1095" height="705" alt="Duruş scenario comparison: horizontal distance 40 to 30, hand height 15 to 72, vertical travel 60 to 25, twist 30 to 0; NIOSH lifting index 1.84 to 0.92" loading="lazy" decoding="async" /></a>
   <figcaption>The lift-table scenario in Duruş: LI drops from 1.84 to 0.92. Several options can be compared side by side before anything is bought or moved.</figcaption>
 </figure>
+
+**Related methods:** With many lifts and carries over a shift, [KIM lifting, holding and carrying](/en/guides/kim-lifting-holding-carrying/) fits better; for carts and pallet trucks use [KIM pushing and pulling](/en/guides/kim-pushing-pulling/); score the posture during the lift with [REBA](/en/guides/reba-assessment/).
 
 ## Common mistakes
 
@@ -165,7 +167,7 @@ One change brings the task under the limit. Switching to a crate with handles lo
 
 ## Doing the calculation in an app
 
-[Duruş](https://durus.ysfdurak.com/en/) calculates the NIOSH lifting equation and the composite index for mixed tasks, ranks the weakest multipliers with a suggested control for each, and lets you test scenarios before changing the workplace. Results export to Excel or PDF. The example in this guide was checked against Duruş.
+[Duruş](https://durus.ysfdurak.com/en/) calculates the NIOSH lifting equation and the composite index for mixed tasks, ranks the weakest multipliers with a suggested control for each, and lets you test scenarios before changing the workplace. Each measurement is shown on a drawing as you enter it. Results export as a one-page Excel or PDF form. The example in this guide was checked against Duruş.
 
 ## References
 

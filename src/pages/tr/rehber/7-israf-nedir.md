@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "7 israf nedir? İsraf çeşitleri ve örnekleri (üretim, depo, ofis)"
 description: "Yalın üretimin 7 israfı ve 8. israf: her biri için üretim, depo ve ofisten israf örnekleri, israfı görme yolları, spagetti diyagramı, muda-mura-muri farkı ve kontrol listesi."
-updated: "2026-12-04"
+updated: "2026-12-18"
 published: "2026-11-16"
 image: "/img/video-zaman-etudu/og.jpg"
 tool:
@@ -130,26 +130,37 @@ Hatalı ürün, düzeltme, ayıklama, yeniden yapma.
 
 Spagetti diyagramı için özel bir araç gerekmez: yerleşim planının çıktısı ve bir kalem yeterlidir. Toplayıcıyı bir sipariş boyunca izleyin, her adımını plana çizin, sonra yolun uzunluğunu ölçün. Çizgilerin üst üste bindiği yerler tekrarlanan yürüyüştür.
 
-## Örnek: paketleme istasyonu
+## Gerçek vaka örneği: dikim hattında 7 israf
 
-Bir paketleme çevriminin adımları ölçüldü ve sınıflandırıldı:
+Bir tekstil atölyesinde, 13 operasyonlu bir elbise dikim hattında iş etüdü yapıldı. Adım süreleri [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/#gerçek-vaka-örneği-20-ölçüm-yeter-mi), bir istasyonun makine kullanımı [iş örneklemesiyle](/tr/rehber/is-orneklemesi-nedir/#gerçek-vaka-örneği-makine-neden-duruyor) ölçüldü; hat da gözlemlendi. Etüt raporundaki bulgular israf türlerine göre şöyle dağılıyor:
 
-| Adım | Süre (sn) | Sınıf | İsraf türü |
-| --- | --- | --- | --- |
-| Siparişi ekranda bulma | 6 | NVA | Fazla işlem |
-| Koli seçme ve kurma | 8 | SVA | |
-| Ürünleri yerleştirme | 14 | VA | |
-| Bant tabancasına uzanma | 3 | NVA | Hareket |
-| Bantlama | 6 | SVA | |
-| Etiket yazıcısını bekleme | 5 | NVA | Bekleme |
-| Etiketleme | 4 | SVA | |
-| **Toplam** | **46** | | |
+<div class="table-wrap" role="region" aria-label="Tablo" tabindex="0">
 
-Katma değerli iş 46 saniyenin yalnızca **14 saniyesi (%30)**. Siparişi barkodla otomatik açmak, bant tabancasını sabit bir askıya almak ve etiketi bir önceki adımda yazdırmaya başlamak, kişi ve yatırım eklemeden 14 saniyelik israfı kaldırır. Çevrim **32 saniyeye** iner.
+| İsraf | Hatta görülen | Kanıt |
+| --- | --- | --- |
+| Taşıma | Her operasyondan sonra parçayı bir taşıma görevlisi sonraki istasyona götürüyor. İş sırasında art arda gelen bazı istasyonlar birbirinden uzak. | Gözlem, iş akış şeması |
+| Stok | İstasyonlar arasında çok sayıda yarı mamul yığını var. Parçalar sayılmadan bırakıldığı için hangi istasyonda kaç elbisenin beklediği bilinmiyor. | Gözlem |
+| Bekleme | Taşıma yetişmediğinde bazı makineler boş kalıyor. Omuz dikişi istasyonunda makine zamanın **%31,4'ünde** boşta: ayar %11,4, operatör yok %10,0, malzeme yok %5,7, tamir %4,3. | İş örneklemesi, 70 gözlem |
+| Kusur | Yeni ve deneyimsiz operatörlerin hatalı dikişi bazı istasyonlarda yığılmaya yol açıyor. | Gözlem |
+| Hareket | Operasyon süreleri parça başına yaklaşık 30 ile 300 saniye arasında değiştiği için operatörler ustabaşının o anki yönlendirmesiyle sık sık tezgâh değiştiriyor. | Zaman etüdü, gözlem |
+| Fazla üretim | İlk istasyon, yeni modele geçişte sonraki istasyonlar beklemesin diye yaklaşık 30 dakika önce başlayıp ara stok biriktiriyor. Raporda bilinçli bir tampon olarak anlatılıyor; yalın bakışla ihtiyaçtan önce yapılan iştir. | Gözlem |
+| Fazla işlem | Raporda bu türde bir bulgu yok. | - |
+
+</div>
+
+Bulguların çoğu tek bir yere çıkıyor: **beden tünel takma** operasyonu. Ortalama 313 saniye süren bu adım, hattaki çoğu istasyonun yaklaşık 2,3 katı uzun. Önündeki istasyonlarda stok birikiyor, arkasındakiler bekliyor, operatörler de bu dengesizliği tezgâh değiştirerek kapatmaya çalışıyor. Yani bekleme, stok ve hareket aynı kök nedenin üç görünüşü.
+
+Raporun önerileri de buna göre:
+
+1. Darboğaz operasyona ikinci bir makine atamak. Hesabı ve ikinci makinenin hattı nasıl değiştirdiği [hat dengeleme rehberinde](/tr/rehber/hat-dengeleme-yamazumi/#gerçek-vaka-örneği-13-adımlı-dikim-hattı).
+2. İstasyonları iş sırasına göre yerleştirmek: taşıma mesafesi ve süresi kısalır.
+3. Operatörlerin istasyonlar arası geçişini ustabaşının o anki kararına bırakmak yerine işi standartlaştırmak.
+
+Bu vakadan çıkan ders: israfları tek tek saymak yetmez. Önce hangisinin ötekileri doğurduğunu bulun; burada bu darboğazdı.
 
 <figure class="rehber-gorsel">
-  <a href="/img/rehber/7-israf/vze-cevrim-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/vze-cevrim-analizi.webp" width="1400" height="530" alt="Video İş Etüdü analiz ekranı: çevrim başına standart süre 16,8 saniye, ölçülen sürenin yüzde 64 katma değerli, yüzde 36 gerekli ama katma değersiz; adımların katkısı çubuk grafikte" loading="lazy" decoding="async" /></a>
-  <figcaption>Video İş Etüdü'nün analiz ekranı (demo etüdü, sentetik veri): her adım katma değerli (VA) ya da gerekli ama katma değersiz (SVA) diye sınıflanır; israf, çevrimin içinde görünür hâle gelir.</figcaption>
+  <a href="/img/rehber/7-israf/vze-cevrim-analizi.webp" title="Büyük boyutta aç"><img src="/img/rehber/7-israf/vze-cevrim-analizi.webp" width="1400" height="925" alt="Video İş Etüdü analiz ekranı: çevrim başına standart süre 14,2 saniye, ölçülen sürenin yüzde 61’i katma değerli, yüzde 34’ü gerekli ama katma değersiz, yüzde 5’i israf; adımların katkısı çubuk grafikte" loading="lazy" decoding="async" /></a>
+  <figcaption>Video İş Etüdü'nün analiz ekranı (demo etüdü, sentetik veri): her adım katma değerli (VA), gerekli ama katma değersiz (SVA) ya da israf (NVA) diye sınıflanır. Araya giren 2 saniyelik bekleme standart süreye girmez ama israf payında (%5) görünür.</figcaption>
 </figure>
 
 ## İsraf avı kontrol listesi
@@ -177,6 +188,8 @@ Toyota israfı tek başına ele almaz. İsrafın iki kaynağını da aynı çer�
 
 Yalnız mudayı kovalamak yetmez. İş yükü dengelenmezse (mura) ve insanlar zorlanırsa (muri) israf geri gelir. Depoda mura için sipariş dalgası planlaması, muri için [ergonomik risk analizi](/tr/rehber/reba-nasil-hesaplanir/) yapılabilir.
 
+**İlişkili yöntemler:** İsrafı saniyeyle göstermek için adımları [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün; hareket israfının bir kısmı aynı zamanda ergonomik risktir ve [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlanabilir. Bulunan israfı kaldırma fikirleri [öneri sistemine](/tr/rehber/kaizen-oneri-sistemi-nasil-kurulur/) girer.
+
 ## Sık yapılan hatalar
 
 - **İsrafı çalışanın hatası saymak.** İsrafın çoğu yöntemden, yerleşimden ve sistemden gelir. Kişiyi değil süreci sorgulayın.
@@ -193,7 +206,7 @@ Yalnız mudayı kovalamak yetmez. İş yükü dengelenmezse (mura) ve insanlar z
 
 **İsraf yalnız üretimde mi olur?** Hayır. Depo, ofis, hastane ve yazılım ekiplerinde de aynı 7 israf görülür. Yukarıdaki ofis örnekleri bunu gösterir.
 
-**İsraf nasıl ölçülür?** İşi adımlara bölüp her adımın süresini ölçerek. Toplam sürenin ne kadarının katma değerli olduğu bir yüzdeyle ifade edilir. Örnekteki paketleme istasyonunda bu oran %30'du.
+**İsraf nasıl ölçülür?** İşi adımlara bölüp her adımın süresini ölçerek; toplam sürenin ne kadarının katma değerli olduğu bir yüzdeyle ifade edilir. Bekleme gibi aralıklı kayıplar için iş örneklemesi daha uygundur: yukarıdaki vakada makinenin boşta kalma payı (%31,4) böyle bulundu.
 
 ## İsrafı ölçerek görmek
 

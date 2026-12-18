@@ -16,10 +16,10 @@
       "yayinda": true,
       "canli_url": "https://zaman-etudu.ysfdurak.com/",
       "repo": "ysfdurak/video-zaman-etudu",
-      "son_guncelleme": "2026-12-15",
+      "son_guncelleme": "2026-12-16",
       "durum_notu": {
-        "tr": "Windows sürümü 2.2.7 yayında; gizlilik öncelikli yol haritasının 1. aşaması (güven ve gizlilik) sürüyor",
-        "en": "Windows release 2.2.7 is out; phase 1 (trust and privacy) of a privacy-first roadmap is under way"
+        "tr": "Tarayıcı 1.13.3 ve Windows 2.5.2 yayında: yöntem kartları, tempo ve tolerans onayı, bir etütte birden çok video. Sırada yeni ekranların Windows'ta elle denenmesi",
+        "en": "Browser 1.13.3 and Windows 2.5.2 are out: method cards, confirmed pace and allowance, several videos in one study. Next: trying the new screens by hand on Windows"
       },
       "ozel_not": "Sıradaki: yerel, salt okunur MCP (Seviye 1). Kullanım sınırı fikri sonra."
     },
@@ -255,8 +255,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Yayında (0.2.2); kendi sunucumda, Claude’a bağlanabilir (MCP)",
-        "en": "Live (0.2.2); on my own server, can be connected to Claude (MCP)"
+        "tr": "Yayında (0.3.0); kendi sunucumda, Claude’a bağlanabilir (MCP)",
+        "en": "Live (0.3.0); on my own server, can be connected to Claude (MCP)"
       },
       "ozel_not": "Pusula'ya isteğe bağlı bağlantı.",
       "proje": "termin-olasiligi",
@@ -362,8 +362,8 @@
       "repo": "ysfdurak/sirdas",
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Yayında (1.2.7): Excel eklentisi, biçimi koruyan Excel, Word, PowerPoint, JSON/XML ve PDF desteği; eski adı Örtü",
-        "en": "Live (1.2.7): Excel add-in, formatting-preserving Excel, Word, PowerPoint, JSON/XML and PDF support; formerly called Örtü"
+        "tr": "Yayında (1.2.8): Excel eklentisi, biçimi koruyan Excel, Word, PowerPoint, JSON/XML ve PDF desteği; eski adı Örtü",
+        "en": "Live (1.2.8): Excel add-in, formatting-preserving Excel, Word, PowerPoint, JSON/XML and PDF support; formerly called Örtü"
       },
       "ozel_not": ""
     },
@@ -787,8 +787,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-15",
       "durum_notu": {
-        "tr": "Yayında (0.7.4); sekiz SQL diyalekti, 38 SQL ve 8 Power BI model kuralı, VS Code eklentisi",
-        "en": "Live (0.7.4); eight SQL dialects, 38 SQL and 8 Power BI model rules, a VS Code extension"
+        "tr": "Yayında (0.8.0); sekiz SQL diyalekti, 40 SQL ve 8 Power BI model kuralı, VS Code eklentisi",
+        "en": "Live (0.8.0); eight SQL dialects, 40 SQL and 8 Power BI model rules, a VS Code extension"
       },
       "proje": "sorgu-haritasi",
       "canli_url": "https://sorgu-haritasi.ysfdurak.com/",

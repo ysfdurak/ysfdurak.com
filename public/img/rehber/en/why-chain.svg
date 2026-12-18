@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 454" width="560" height="454" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e293b">
+<rect width="560" height="454" fill="#fff"/>
+<rect x="20" y="14" width="390" height="46" rx="8" fill="#c2410c" stroke="#c2410c"/>
+<text x="215.0" y="43.0" text-anchor="middle" font-weight="700" fill="#fff">The machine stopped</text>
+<path d="M80 62v22m-6 -7l6 7l6 -7" fill="none" stroke="#475569" stroke-width="2.5"/>
+<text x="98.0" y="81.0" fill="#475569" font-size="16">why?</text>
+<text x="422.0" y="43.0" font-weight="700" fill="#c2410c">symptom</text>
+<rect x="46" y="90" width="390" height="46" rx="8" fill="#e6eef5" stroke="#c9d3dd"/>
+<text x="241.0" y="119.0" text-anchor="middle">Overload blew the fuse</text>
+<path d="M106 138v22m-6 -7l6 7l6 -7" fill="none" stroke="#475569" stroke-width="2.5"/>
+<text x="124.0" y="157.0" fill="#475569" font-size="16">why?</text>
+<rect x="72" y="166" width="390" height="46" rx="8" fill="#e6eef5" stroke="#c9d3dd"/>
+<text x="267.0" y="195.0" text-anchor="middle">Bearing short of lubrication</text>
+<path d="M132 214v22m-6 -7l6 7l6 -7" fill="none" stroke="#475569" stroke-width="2.5"/>
+<text x="150.0" y="233.0" fill="#475569" font-size="16">why?</text>
+<rect x="98" y="242" width="390" height="46" rx="8" fill="#e6eef5" stroke="#c9d3dd"/>
+<text x="293.0" y="271.0" text-anchor="middle">Oil pump not drawing enough</text>
+<path d="M158 290v22m-6 -7l6 7l6 -7" fill="none" stroke="#475569" stroke-width="2.5"/>
+<text x="176.0" y="309.0" fill="#475569" font-size="16">why?</text>
+<rect x="124" y="318" width="390" height="46" rx="8" fill="#e6eef5" stroke="#c9d3dd"/>
+<text x="319.0" y="347.0" text-anchor="middle">Pump shaft worn</text>
+<path d="M184 366v22m-6 -7l6 7l6 -7" fill="none" stroke="#475569" stroke-width="2.5"/>
+<text x="202.0" y="385.0" fill="#475569" font-size="16">why?</text>
+<rect x="150" y="394" width="390" height="46" rx="8" fill="#1f5f8b" stroke="#1f5f8b"/>
+<text x="345.0" y="423.0" text-anchor="middle" font-weight="700" fill="#fff">No strainer, metal scrap gets in</text>
+<text x="138.0" y="423.0" font-weight="700" fill="#1f5f8b" text-anchor="end">root cause</text>
+</svg>

@@ -15,7 +15,7 @@ GECMIS = re.compile(r"(eski|önce|öncesinde|yazıyordu|kaldırıldı|'(y)?e kad
 # belgelere yayılmadı", 8 Aralık 2026 ikinci tekrarı: kural yalnız uygulama deposunu tarıyordu, site metni ve video kaldı).
 SITE_PROJE = re.compile(r'^src/data/projects\.ts$')
 METIN = ('.md', '.ts', '.tsx', '.astro', '.js', '.mjs', '.py', '.html', '.txt', '.yml')
-ATLA = re.compile(r'(^|/)(CHANGELOG|node_modules/|dist/|vendor/)|NOTLARI\.md$|hata-defteri\.md$|eski-kararlar\.json$|eski_karar\.py$')
+ATLA = re.compile(r'(^|/)(CHANGELOG|node_modules/|dist/|vendor/)|NOTLARI\.md$|hata-defteri\.md$|eski-kararlar\.json$|araclar/inceleme/sonuclar/|eski_karar\.py$')
 
 
 def denetle(d, depo=None):

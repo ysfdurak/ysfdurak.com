@@ -66,7 +66,7 @@ PROJELER = {
         duman='MCP_ACIK=0\nIZINLI_KAYNAKLAR=https://termin.kurum.test', kaynak='1 çekirdek, 256 MB bellek yeter', belge='deploy/KURULUM.md'),
     'emanet': dict(ad='Emanet', port=8000, aciklama='Kişiye bağımlılık riski haritası ve destek çağrısı yönlendirme (Usta).',
         ayarlar=[('EMANET_ZIYARETCI', '`0` (ziyaretçi kopyası yok, tek kurum verisi)'), ('EMANET_DB', '`/veri/kurum.db` (kendi verinizle)'), ('EMANET_GUVENLI_CEREZ', '`1` (HTTPS arkasında)'), ('EMANET_MCP', '`0` (Claude bağlantısı kapalı)')],
-        ilk='**Veri:** kendi çağrı ve bakım dökümünüzü içe aktarın: depodaki `deploy/KURULUM.md` → "Kendi verinle kurulum".',
+        ilk='**Giriş ekranı yoktur:** adrese ulaşan herkes kişi adlarını ve bağımlılık riskini görür, çağrı ve kayıt değiştirir. Erişimi ters vekilde sınırlayın (4. bölüm): yalnız süreç/BT yöneticisi ya da kurum hesabıyla giriş (ör. oauth2-proxy). Sınırlamadan kurum ağına açmayın.\n\n**Veri:** kendi çağrı ve bakım dökümünüzü içe aktarın: depodaki `deploy/KURULUM.md` → "Kendi verinle kurulum".',
         veri_ac='emanet veritabanı', disari='Hiçbir şey. Çağrı yönlendirme modeli sunucuda eğitilir ve çalışır.',
         duman='EMANET_ZIYARETCI=0\nEMANET_MCP=0', kaynak='2 çekirdek, 1 GB bellek (model eğitimi)', belge='deploy/KURULUM.md', veri='/veri'),
     'pusula-is-takip': dict(ad='Pusula', port=8080, aciklama='Ekip ve iş takibi: çalışma alanları, panolar, kontrol listeleri, termin.',

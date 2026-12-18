@@ -11,6 +11,7 @@
 //   ⚪ doğrulanamadı: sunucunun sertifika zinciri eksik (ör. kvkk.gov.tr) ya da yurt dışı bağlantıyı kabul etmeyen
 //                   kamu sitesi (*.gov.tr, YURT_DISINA_KAPALI). Tarayıcılar eksik halkayı kendisi
 //                   tamamlayıp açar, Node açamaz; kırık sayılmaz, raporda elle bakılsın diye görünür.
+//                   Otomatik istemciye 403 veren siteler de buradadır (OTOMATIGE_403).
 // https://ysfdurak.com/... ile yazılmış mutlak bağlantılar internete gidilmeden dist/ içinde aranır
 // (yeni eklenen sayfa henüz yayında olmadığı için canlıda 404 verir).
 //
@@ -34,7 +35,13 @@ const SERTIFIKA = /CERT|SIGNATURE|ISSUER|SELF_SIGNED/;
 // raporda elle bakılsın diye görünür. 4xx/5xx yanıtı gelirse yine kırıktır. (10 Aralık 2026: kvkk.gov.tr iki koşuda
 // UND_ERR_CONNECT_TIMEOUT verdi; 30 Kasım'da sertifika nedeniyle "doğrulanamadı"ydı.)
 const YURT_DISINA_KAPALI = [/(^|\.)gov\.tr$/];
-const BAGLANTI = /CONNECT_TIMEOUT|ECONNREFUSED|ECONNRESET|ETIMEDOUT|zaman aşımı|UND_ERR_SOCKET/;
+const BAGLANTI = /CONNECT_TIMEOUT|ECONNREFUSED|ECONNRESET|ETIMEDOUT|EAI_AGAIN|zaman aşımı|UND_ERR_SOCKET/; // EAI_AGAIN: geçici DNS hatası (18 Aralık 2026, kvkk.gov.tr)
+// Otomatik istemciye 403 veren ama tarayıcıda açılan siteler: yalnız 403 "doğrulanamadı" olur; 404/410/5xx yine kırıktır.
+// (17 Aralık 2026: BAuA'nın KIM sayfası açılıyor, denetime 403 dönüyor.)
+const OTOMATIGE_403 = [/(^|\.)baua\.de$/, /(^|\.)sagepub\.com$/]; // sagepub: Motmans 2012 makalesi tarayıcıda açılıyor (18 Aralık 2026)
+// Otomatik istemciye 404 veren ama tarayıcıda açılan siteler: yalnız 404 "doğrulanamadı" olur, raporda elle bakılsın diye görünür.
+// (18 Aralık 2026: HSE'nin titreşim risk değerlendirmesi sayfası tarayıcıda ve arama motorunda açık, denetime 404 dönüyor.)
+const OTOMATIGE_404 = [/(^|\.)hse\.gov\.uk$/];
 const IZINLI_GECIS = [
   [/^github\.com$/, /^(codeload\.github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)$/],
 ];
@@ -117,6 +124,8 @@ function sinifla(adres, sonuc) {
   if (ATLA.some((r) => r.test(ilk.hostname))) return 'atlandi';
   if (sonuc.hata) return SERTIFIKA.test(sonuc.hata) || (YURT_DISINA_KAPALI.some((r) => r.test(ilk.hostname)) && BAGLANTI.test(sonuc.hata)) ? 'dogrulanamadi' : 'kirik';
   const son = sonuc.zincir.at(-1);
+  if (son.durum === 403 && OTOMATIGE_403.some((r) => r.test(new URL(son.adres).hostname))) return 'dogrulanamadi';
+  if (son.durum === 404 && OTOMATIGE_404.some((r) => r.test(new URL(son.adres).hostname))) return 'dogrulanamadi';
   if (son.durum >= 400) return 'kirik';
   const varis = new URL(son.adres);
   if (normal(varis.hostname) !== normal(ilk.hostname)) {

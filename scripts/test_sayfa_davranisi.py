@@ -65,6 +65,14 @@ class Sayfa(unittest.TestCase):
             self.p.fill('[name=tg]', tg); self.assertNotRegex(self.sonuc(), r'[+-]0,0 °C')
         self.p.fill('[name=tnw]', '40'); self.p.fill('[name=tg]', '20'); self.assertIn('ölçümü kontrol et', self.sonuc())
 
+    def test_uzun_hatali_girdi_ekrani_tasirmaz(self):
+        # Ön test 18 Aralık 2026 (hoyrat, tohum 20261218): hata rozeti kullanıcının yazdığını alıntılıyor, 600 harflik
+        # boşluksuz girdi 360 px'te sayfayı 8.000 px yana taşırıyordu.
+        self.p.set_viewport_size({'width': 360, 'height': 800})
+        for yol, alan in (('/tr/rehber/zaman-etudu-nasil-yapilir/', 'gozlem'), ('/tr/rehber/hat-dengeleme-yamazumi/', 'yuk')):
+            self.git(yol); self.p.fill(f'[name={alan}]', 'W' * 600); self.sonuc()
+            self.assertLessEqual(self.p.evaluate('document.documentElement.scrollWidth'), 361, yol)
+
     def test_niosh_ve_fine_kinney_yuvarlama(self):
         self.git('/tr/rehber/niosh-kaldirma-denklemi/'); self.dugme('Rehberdeki örneği yükle')
         self.p.fill('[name=kg]', '6,54'); s = self.sonuc(); self.assertIn('Risk artmış', s); self.assertNotIn('LI = 1,00 ', s.replace('\n', ' ')); self.assertRegex(s, r'LI = 1,00\d')
@@ -81,6 +89,16 @@ class Sayfa(unittest.TestCase):
         self.assertEqual(len(self.onay), 1); self.assertIn('Kendi satırım', self.p.locator('.ka-tablo').inner_text())
         self.git('/tr/rehber/zaman-etudu-nasil-yapilir/'); self.onay.clear(); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(self.onay, [])
         self.p.fill('[name=gozlem]', '9 9 9'); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(len(self.onay), 1); self.assertEqual(self.p.input_value('[name=gozlem]'), '9 9 9')
+
+    def test_ingilizce_5_neden_araci(self):
+        """Araç İngilizce sayfada bütünüyle İngilizce: yazılar, örnek, uyarılar ve CSV; Türkçe sayfanın kaydına karışmaz."""
+        self.git('/en/guides/fishbone-5-whys/'); self.dugme('Load the example'); ka = self.p.locator('.ka')
+        for m in ('Why: The machine stopped?', 'Verified root cause', 'People'): self.assertIn(m, ka.inner_text())
+        yazi = ka.inner_text() + ka.evaluate("k => [...k.querySelectorAll('input,textarea')].map(x => x.placeholder + x.value).join(' ')")
+        self.assertEqual(re.findall(r'\w*[çğışöüÇĞİŞÖÜ]\w*', yazi), [])
+        with self.p.expect_download() as i: self.dugme('Download for Excel (CSV)')
+        csv = Path(i.value.path()).read_bytes().decode('utf-8-sig'); self.assertEqual(i.value.suggested_filename, 'root-cause.csv'); self.assertTrue(csv.startswith('Section,Item,Content')); self.assertNotRegex(csv, r'[çğışöüÇĞİŞÖÜ]')
+        self.git('/tr/rehber/5-neden-balik-kilcigi/'); self.assertEqual(self.p.locator('.ka input[type=text]').first.input_value(), '')
 
     def test_fmea_onlem_alanlari(self):
         self.git('/tr/rehber/fmea-nedir/'); self.p.fill('[name=hata]', 'Yanlış ürün'); self.dugme('Satırı tabloya ekle')
@@ -121,7 +139,7 @@ class Sayfa(unittest.TestCase):
             self.assertEqual(n, canli, yol)
         for a in self.p.locator('.kanit-card .try').all(): self.assertIn('lang=en', a.get_attribute('href'))
         self.assertGreaterEqual(self.p.locator('main a[href^="/en/guides/"]').count(), 4); self.assertEqual(self.p.locator('footer a[href="/en/guides/"]').count(), 1)
-        self.git('/tr/'); self.assertRegex(self.p.locator('#rehber-h + .alt').inner_text(), r'8 konu kümesinde')
+        self.git('/tr/'); self.assertRegex(self.p.locator('#rehber-h + .alt').inner_text(), r'9 konu kümesinde')
 
     def test_bos_ileti_ve_bos_filtre(self):
         self.git('/en/contact/'); self.p.locator('[data-eposta-ac]').click(); self.assertIn('short message', self.p.locator('.kopyalandi').inner_text()); self.assertEqual(self.p.locator('[name=mesaj]').get_attribute('aria-invalid'), 'true')
@@ -135,6 +153,19 @@ class Sayfa(unittest.TestCase):
                 self.git(yol); g = self.p.evaluate("document.documentElement.scrollWidth"); self.assertLessEqual(g, w, f'{yol} {w} px yana kayıyor')
                 son = self.p.evaluate("[...document.querySelectorAll('.site-header nav a')].pop().getBoundingClientRect().right"); self.assertLessEqual(son, w, f'{yol} {w}: son menü öğesi görünmüyor')
         self.git('/en/'); self.assertGreaterEqual(self.p.evaluate("document.querySelector('.bolum h2').getBoundingClientRect().left"), 16)
+
+    def test_rehber_tablosunda_kelime_bolunmez(self):
+        """Telefonda harflerden oluşan kelime satır ortasında kesilmez ("Yerleştir-me"); tire ve aralıktan geçmek serbest."""
+        bolunen = r"""() => { const o = []; for (const t of document.querySelectorAll('.guide table')) { const g = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+          while (g.nextNode()) for (const m of g.currentNode.data.matchAll(/[\p{L}\d%.,]+/gu)) { const r = document.createRange(); r.setStart(g.currentNode, m.index); r.setEnd(g.currentNode, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) o.push(m[0]); } } return o; }"""
+        yollar = sorted('/' + str(f.parent.relative_to(DIST)) + '/' for d in ('tr/rehber', 'en/guides') for f in (DIST / d).glob('*/index.html'))
+        self.assertGreater(len(yollar), 30)
+        for w in (390, 360):
+            self.p.set_viewport_size({'width': w, 'height': 800})
+            for yol in yollar:
+                self.git(yol); self.assertEqual(self.p.evaluate(bolunen), [], f'{yol} {w} px')
+                self.assertLessEqual(self.p.evaluate('document.documentElement.scrollWidth'), w, f'{yol} {w} px yana kayıyor')
 
 
 if __name__ == '__main__':

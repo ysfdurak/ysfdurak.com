@@ -101,6 +101,8 @@ Eski Excel sürümlerinde aynı esnekliği **İNDİS+KAÇINCI** verir:
 
 KAÇINCI satır numarasını bulur, İNDİS o satırdaki değeri getirir. Dosyayı eski Excel kullanan biriyle paylaşacaksan bu yol en güvenlisidir.
 
+**İlişkili yöntemler:** Eşleştirdiğiniz verileri satır satır incelemek yerine özetlemek için [özet tablo (pivot)](/tr/rehber/pivot-tablo-nasil-yapilir/) kullanın; duruş kayıtlarını birleştirip [OEE](/tr/rehber/makine-durus-analizi-oee/) hesaplamak tipik bir örnektir. Power BI'da tablolar ilişkiyle bağlanır; filtreli hesaplar [DAX CALCULATE](/tr/rehber/dax-calculate-nasil-kullanilir/) ile yazılır.
+
 ## Sık sorulanlar
 
 **DÜŞEYARA ile YATAYARA farkı nedir?** YATAYARA (HLOOKUP) aynı işi yatay tabloda yapar: değeri ilk **satırda** arar ve kaçıncı satırdan sonuç alacağını sorar. Başlıkları sütun olarak duran tablolar daha yaygın olduğundan DÜŞEYARA çok daha sık kullanılır.

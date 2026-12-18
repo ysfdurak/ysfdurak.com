@@ -43,7 +43,7 @@ FOTOLAR = [
      'Takt, depodaki işin talebe göre hangi hızda akması gerektiğini söyler.'),
     ('hat-dengeleme', 'koli-bantlama', 'hat-dengeleme-yamazumi', 'unsplash', 'OmjHovNJvA8', '',
      'Depodaki paketleme masasında koliyi bantlayan bir çalışan',
-     'Paketleme hattında her istasyonun yükü takta ne kadar yakınsa hat o kadar dengelidir.'),
+     ''),  # Türkçe rehber dikim hattı vakasına geçti; fotoğraf yalnız İngilizce rehberde, `ekle` geri koymasın
     ('standart-is', 'strecli-paletler', 'standart-is-kombinasyon-tablosu', 'pexels', '4487363', 'Tiger Lily',
      'Depoda streç filmle sarılmış paletler ve raflar',
      'Streç sarma gibi makine işlerinde operatörün beklediği süre kombinasyon tablosunda görünür olur.'),

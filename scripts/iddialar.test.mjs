@@ -54,6 +54,18 @@ test('Video İş Etüdü: ölçülen uygulamanın yöntem sayfası ölçüm adre
   assert.ok(s.split('olcum.ysfdurak.com').length >= 5); assert.doesNotMatch(s, /connect-src 'self'|Only the app's own files|yalnızca uygulamanın kendi dosyaları/);
 });
 
+// Hata defteri: "Yöntem sayfası uygulamanın eski formülünü anlatıyordu" (16 Aralık 2026)
+test('Video İş Etüdü yöntem sayfası: iki tolerans formülü, makine adımı ve en az gözlem iki dilde', () => {
+  const [tr, en] = oku('src/components/ZamanEtuduYontem.astro').split('<h1>Method and privacy</h1>');
+  for (const x of ['Normal × (1 + tolerans ÷ 100)', 'Normal ÷ (1 − tolerans ÷ 100)', 'Türü "Makine"', 'en az 30 gözlem']) assert.ok(tr.includes(x), x);
+  for (const x of ['Normal × (1 + allowance ÷ 100)', 'Normal ÷ (1 − allowance ÷ 100)', 'type "Machine"', 'at least 30 observations']) assert.ok(en.includes(x), x);
+});
+
+test('Video İş Etüdü tanıtımının kaynağı depoda', () => {
+  const d = readdirSync('araclar/tanitim/is-etudu', { recursive: true }).map(String);
+  for (const x of ['veri.mjs', 'cek.py', 'cekdar.py', 'film.py', 'dongu.py', 'tr.html', 'en.html', 'kareler/a.webp']) assert.ok(d.includes(x), x);
+});
+
 test('Arama kutuları: büyük/küçük ve Türkçe harf fark etmez, kendi küçültmesini yazan sayfa yok', () => {
   for (const [m, q] of [['NIOSH kaldırma', 'niosh'], ['Ishikawa', 'ishikawa'], ['Fine-Kinney', 'FINE'], ['Gürültü', 'gurultu'], ['Power BI ölçü', 'power bi'], ['Nabız', 'NABIZ'], ['Sırdaş', 'sirdas'], ['Kıyas', 'kiyas'], ['Video İş Etüdü', 'VIDEO']]) assert.ok(eslesir(sade(m), q), `${m} / ${q}`);
   assert.ok(!eslesir(sade('REBA'), 'niosh'));
@@ -72,4 +84,39 @@ test('Açık temada yazı renkleri en az 4,5:1 (beyaz, soluk zemin ve kendi tonu
     for (const z of [bg, soft, ton(c, bg, 0.14), ton(c, soft, 0.14)]) assert.ok(oran(c, z) >= 4.5, `--${ad}: ${oran(c, z).toFixed(2)}`);
   }
   for (const f of dosyalar.filter((x) => x.endsWith('.astro')).concat('src/styles/global.css')) assert.doesNotMatch(oku(f), /(?<![-\w])color: var\(--k\)/, `${f}: yazı rengi --ky olmalı`);
+});
+
+// Hata defteri: "Rehber örneği ölçülmüş gibi yazılmıştı" (18 Aralık 2026). Bir rehber bölümü "ölçüldü / measured"
+// diyorsa aynı bölüm ya kaynağını (bağlantı ya da "gerçek vaka") ya da senaryo/varsayım olduğunu söylemeli.
+test('Rehberde ölçüm iddiası kaynaklı ya da senaryo olarak işaretli', () => {
+  const H = 'a-zçğıöşü', iddia = new RegExp(`(?<![${H}])(ölçüldü|ölçtük|ölçtüm)(?![${H}])|\\b(was|were) (timed|measured)\\b|\\bmeasured with\\b`, 'i');
+  const dayanak = /\]\(https?:\/\/|gerçek vaka|real case|case study|senaryo|scenario|varsayım|assum/i;
+  const kotu = [];
+  for (const kok of ['src/pages/tr/rehber', 'src/pages/en/guides']) {
+    for (const f of readdirSync(kok).filter((x) => x.endsWith('.md'))) {
+      for (const b of oku(`${kok}/${f}`).split(/\n(?=## )/)) {
+        const satir = b.split('\n').find((s) => iddia.test(s) && !/^\s*[-|]|^\*\*/.test(s));
+        if (satir && !dayanak.test(b)) kotu.push(`${f}: ${satir.slice(0, 80)}`);
+      }
+    }
+  }
+  assert.deepEqual(kotu, [], 'ölçüm iddiasının kaynağını ya da "senaryo" notunu ekle');
+});
+
+// Rehberler arası metin içi bağlantı (18 Aralık 2026): sayfa altındaki "İlgili rehberler" kutusu dışında, her rehbere
+// en az 2 başka rehberin metninden bağlantı gelmeli; bağlantılar var olan rehberlere gitmeli. Ekleme: scripts/rehber_bagla.py
+test('Her rehbere en az 2 rehberden metin içi bağlantı gelir, kırık rehber bağlantısı yok', () => {
+  for (const [kok, onek] of [['src/pages/tr/rehber', '/tr/rehber/'], ['src/pages/en/guides', '/en/guides/']]) {
+    const adlar = readdirSync(kok).filter((x) => x.endsWith('.md')).map((x) => x.slice(0, -3));
+    const gelen = Object.fromEntries(adlar.map((a) => [a, new Set()])), kirik = [];
+    for (const a of adlar) {
+      const g = oku(`${kok}/${a}.md`).replace(/^---\n[\s\S]*?\n---\n/, '');
+      for (const [, h] of g.matchAll(new RegExp(`\\]\\(${onek.replaceAll('/', '\\/')}([a-z0-9-]+)\\/?[#)]`, 'g'))) {
+        if (!(h in gelen)) kirik.push(`${a} → ${h}`); else if (h !== a) gelen[h].add(a);
+      }
+    }
+    assert.deepEqual(kirik, [], `${kok}: kırık bağlantı`);
+    const az = adlar.filter((a) => gelen[a].size < 2).map((a) => `${a} (${gelen[a].size})`);
+    assert.deepEqual(az, [], `${kok}: 2'den az rehberden bağlantı alanlar; scripts/rehber_bagla.py ILISKI'ye cümle ekle`);
+  }
 });

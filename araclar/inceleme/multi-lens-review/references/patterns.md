@@ -22,6 +22,10 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **A7 · Undo works from appearance, not from a record.** A tool that reverses its own change (unmask, restore, revert) decides by how a value looks, so it also changes values it never touched and misses small ones. *Test:* reverse the untouched output and compare it with the whole source, including parts nobody selected; then add a phone number, a quantity, a year, a percentage, a small amount and a total, and reverse again.
 
+**A8 · Availability is recorded but nobody asks it.** Leave, resignation, scrapped or closed records live in one screen while the planner, router or rota in another keeps assigning them. *Why it hides:* each screen is right on its own. *Test:* record a leave and a leaving date, then look for that person in every schedule, suggestion and back-up list for those days.
+
+**A9 · Deactivating rewrites the past.** Retiring a person, device or topic removes its history from totals, demand rates and earlier points of a trend. *Test:* note totals and the trend table, deactivate the busiest record, compare: past values must not move.
+
 ## B. Numbers that do not add up
 
 **B1 · Result cannot be rebuilt from its inputs.** The headline result does not equal what the screen's own inputs give (mean × factors ≠ standard; parts ≠ total). Often caused by hidden overlaps, double counting or a different formula convention. *Test:* recompute every result from the inputs shown; write the arithmetic. If it does not reconcile, look for overlapping records, partial periods, hidden items.
@@ -84,6 +88,8 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **D7 · The text describes an older picture.** A screenshot or chart was replaced but the caption and nearby paragraphs still explain the old one. *Test:* read each figure's caption and the paragraphs around it against the figure, number by number.
 
+**D8 · The number depends on the language.** A measure is empty or different in the other language because the code searches stored text with a translated word, or a default (start point, unit, sort) is picked by label. *Test:* open the same screen in both languages and compare every number, not just the words. **[auto: sablonlar/ekran-testleri, `dil`]**
+
 ## E. Dialogs, focus and keyboard
 
 **E1 · Escape does not close dialogs; focus does not return.** **[auto]** *Test:* open every dialog, press Escape, check it closed and where focus went.
@@ -112,15 +118,35 @@ Patterns marked **[auto]** are probed by `scripts/explore.py`; still look at its
 
 **F8 · The fix breaks its neighbour.** A new helper assumes one value type, or a word list silences everything it does not know. *Test:* after a fix, run the touched function with input the fix was not about (null, true, empty, nested) and the same data under 15–20 different headers; an unknown case must be handled or announced, never skipped in silence.
 
+**F9 · One person (or thing) can be in two places at once.** The rule looks at one type only, so an operator takes a forklift and a reach truck, or one person gets two overlapping shifts. *Why it hides:* every single record is valid. *Test:* as the same person take two things that cannot be used together, in every pair of types; ask "can this really happen on the floor?".
+
+**F10 · The doer's identity is picked, not proven.** A worker chooses a name from a list, so anyone can act as anyone; also in demo mode, because the visitor judges the product by what the demo lets them do. A long list is the second half of the same problem: the person searches for themselves. *Test:* as a worker, try to take, return, approve or read something as someone else, on screen and with another id in the request. Ask how many people are really in the list (200, not 14).
+
 ## G. Layout at phone width
 
 **G1 · Navigation or tables wider than the screen.** Tabs or table columns off-screen with no scroll cue; long unbroken names stretching the page. **[auto]** *Test:* 390 px, every tab; paste a 300-character name without spaces.
 
 **G2 · Small targets.** Links and checkboxes below 24 × 24 px. **[auto]**
 
+## H. Method fit (found by a domain expert, missed by 102 verified findings)
+
+The app can be perfectly consistent and still answer with the wrong method. Reviewers who check consistency do not see it; only someone who knows when each method applies does. Source: Duruş, December 2026. An OHS expert's first comment ("RULA is for seated work, the app uses it on standing work too") led to a result-changing bug. The app scored every frame with REBA, RULA and OWAS and kept the worst, so a box-lifting example got Fine-Kinney 540 ("intolerable") instead of 126 with the right method.
+
+**H1 · The method is chosen silently.** The app runs several methods and keeps the worst, the first or an average, without asking what kind of work or case this is. *Test:* find every place where more than one method, formula or scale could apply. Does the app ask (task type, posture, material, sector) or does it decide? If it decides, by what rule, and is that rule shown?
+
+**H2 · A method used outside its validity range.** Each published method states what it is for: body posture, load range, frequency, duration, population, sector. *Test:* for every method, write its stated scope from the original source (author, year, form). Then make an input outside that scope (seated job in a standing method, 40 kg in a method valid to 25 kg, a 2-hour task in an 8-hour method). Does the app refuse, warn, or quietly give a number?
+
+**H3 · Scales and bands mixed across methods.** A score from one method is read with another method's bands, or mapped to a risk matrix (Fine-Kinney, 5×5, colours) by a rule the app invented. *Test:* list every mapping from a method score to a risk level or colour. For each, is it from the method's source, from a named workplace rule, or from nowhere? "From nowhere" is a finding; "the app's own rule" must be labelled so on screen and in reports.
+
+**H4 · Hidden defaults inside the method.** Allowances, frequency multipliers, coupling factors, rounding, cycle definitions or weightings are fixed in code with no source and no place to change them. *Test:* change the case so the hidden default matters (long task, poor grip, many repetitions) and compare with a hand calculation from the published method.
+
+**H5 · The written method and the computed method differ.** The guide, tooltip or report says one thing (for example the guide names three methods but the score comes from one, or it says "allowance on the normal time" while the formula divides by 1 − p); the code does another. *Test:* for each method, read what the app says it does, then recompute one example by hand.
+
+How to run H without inventing: cite the source of every "valid for" claim (author, year, official form). If you cannot reach the source, write the item as a **Field hypothesis** ("ask an expert: is X valid for Y?"), not as a finding.
+
 ---
 
 ## How to use this list
 
-- Reviewer: after the persona tasks, go through A–G. For each pattern either write a candidate with a repro, or note "checked, nothing found" in the test log. Patterns A and B find the most serious bugs; spend time there.
+- Reviewer: after the persona tasks, go through A–H. For each pattern either write a candidate with a repro, or note "checked, nothing found" in the test log. Patterns A, B and H find the most serious bugs; spend time there.
 - Verifier: the patterns tell you what "Look for" means; they never replace reproducing the candidate yourself.

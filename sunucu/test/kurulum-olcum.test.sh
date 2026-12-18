@@ -29,6 +29,7 @@ grep -qx 'GERI_BILDIRIM_HABER_URL=http://olcum:8080/ic/geri-bildirim-haberi' "$P
 grep -qx 'MCP_ENABLED=true' "$P" || hata "Pusula .env son satırı bozuldu"
 grep -q 'pusula-is-takip/deploy.*up -d' "$GUNLUK" || hata "Pusula yeniden başlatılmadı"
 grep -q 'haber-dene' "$GUNLUK" || hata "deneme haberi yok"
+grep -qE '^OLCUM_SENTETIK_ANAHTARI=[0-9a-f]{64}$' "$E" || hata "ölçüm sağlığı anahtarı üretilmedi"
 
 cp "$E" "$T/e1"; cp "$P" "$T/p1"; : > "$GUNLUK"; calistir
 cmp -s "$E" "$T/e1" && cmp -s "$P" "$T/p1" || hata "ikinci çalıştırma .env'i değiştirdi"
@@ -39,4 +40,9 @@ sed -i 's|^KURULUM_HABER_URL=.*|KURULUM_HABER_URL=https://ntfy.sh/kendi|' "$E"; 
 grep -qx 'KURULUM_HABER_URL=https://ntfy.sh/kendi' "$E" || hata "kullanıcının konusu ezildi"
 rm "$T/nobetci.env"; sed -i 's|^KURULUM_HABER_URL=.*|KURULUM_HABER_URL=|' "$E"; DENE=1 calistir
 grep -q 'UYARI: geri bildirim gelince HABER GELMEZ' "$T/cikti" || hata "kanal yokken uyarı yok"
+# Kod çekilince betik yeni sürümüyle baştan başlar: git pull eski dosyayı değiştirse bile yeni adımlar koşar.
+K2=$T/kopya; mkdir -p "$K2/sunucu"; cp "$KOK/sunucu/kurulum-olcum.sh" "$K2/sunucu/"
+printf '#!/bin/sh\ncase "$*" in *pull*) echo "echo YENI-SURUM-KOSTU; exit 0" > "%s/sunucu/kurulum-olcum.sh";; esac\nexit 0\n' "$K2" > "$T/bin/git"
+bash "$K2/sunucu/kurulum-olcum.sh" > "$T/cikti2" 2>&1 || true
+grep -q 'YENI-SURUM-KOSTU' "$T/cikti2" || { cat "$T/cikti2"; hata "kod çekildikten sonra eski sürüm çalışmaya devam etti"; }
 echo "kurulum-olcum.test.sh: tamam"

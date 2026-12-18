@@ -1,0 +1,148 @@
+# Portföy kalite yol haritası (18 Aralık 2026)
+
+Bütün projelerde "temel taş" eksiklerini kapatma planı. Yük testi ve yetkilendirme sonradan fark edilince
+"başka neyi atladık?" sorusuyla başladı. **Kör test sohbetleri işe bu dosyayı okuyarak başlar**, bulguları
+hata defterine (`docs/ogrenme/kitapcik/hata-defteri.md`) ve buradaki proje tablosuna işler.
+
+## Aşamalar
+
+| # | Aşama | Kim | Durum |
+|---|---|---|---|
+| 0 | Acil güvenlik kontrolü | Claude + Yusuf | ✓ 18 Aralık 2026 |
+| 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
+| — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
+| 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
+| 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
+| 4 | Sonradan eklenemeyenler (başlık 1) | Claude | |
+| 5 | Dayanıklılık ve derin güvenlik (başlık 2, 3) | Claude | |
+| 6 | Doğruluk ve test verimliliği (başlık 4, 5) | Claude | |
+| 7 | Kod sağlığı ve portföy (başlık 6, 7) | Claude + Yusuf | |
+
+Yeni aşamaya geçmeden önce birlikte konuşulur.
+
+## Yedi başlık
+
+1. **Veri yapısı ve bütünlüğü:** eşzamanlı düzenleme, çift kayıt, geri alma, denetim izi, durum geçmişi, olay zamanı ile giriş zamanının ayrılması, serbest metin yerine seçmeli alan, projeler arası ortak ana veri.
+2. **Dayanıklılık ve sürüm:** deneme ortamı (staging), güncelleme yolu, yedek ve geri yükleme provası, ortak VPS/PostgreSQL'in tek arıza noktası olması, izleme ve alarm, sistem çökünce sahadaki yedek süreç.
+3. **Güvenlik:** veritabanı rolleri, başkasının kaydına erişim (IDOR), MCP (yetki, istem enjeksiyonu), hesaplarda 2FA, tedarik zinciri, dosya yükleme, istek sınırı, ortak terminalde açık kalan oturum, hata mesajında sızıntı, ihlal planı.
+4. **Doğruluk ve bağımsız doğrulama:** kabul kriterinden (koddan önce, Yusuf yazar) ayrı ajanın yazdığı testler, mutasyon testi, CI'da regresyon, simülasyonda doğrulama (Erlang C, Little yasası, korunum, uç değer, tohum) ve geçerleme (gerçek veri), ısınma süresi / tekrar / güven aralığı, kişiyi değerlendiren modellerde açıklanabilirlik, tahminlerde belirsizlik.
+5. **Hata yakalama verimliliği:** hata defteri analizi (hangi aşamada bulundu, hangi kontrol yakalamalıydı), kaçan hata oranı, canlıda kural kontrolleri (sessiz hatalar), kullanıcının hata bildirme düğmesi, kullanım ölçümünün doğruluğu.
+6. **Kod sağlığı ve beş yıllık sürdürülebilirlik:** kod bileşimi (`cloc`), tekrar (`jscpd`), ortak çekirdek ve bileşen kütüphanesi, başka bir geliştiricinin devralabileceği belge, bağımlılık ömrü, belgenin koddan kopması.
+7. **Portföy yönetimi:** A/B/C sınıfları, emeklilik (aktif / bakım / arşiv), maliyet, dış servis bağımlılık haritası, bağımlılık lisans uyumu, erişilebilirlik.
+
+**Sınıf önerisi (karar Aşama 3'te):** A = çok kullanıcılı iş uygulamaları (Pusula, Emanet, İvme, Destek, Arıza Defteri, Nabız, Kalkan, Zimmet, Mal Kabul): yedi başlığın hepsi. B = dosya işleyen tek kullanıcılı araçlar (Duruş, Zaman Etüdü, ShiftFlow, Sunum, Sırdaş): dosya güvenliği, model doğrulama, dışa aktarma. C = öğrenme, oyun, vitrin: ortak güvenlik temeli, istek sınırı, erişilebilirlik. Risk türü de not edilir: **genişlik** (çok rol ve özellik, regresyon riski; ör. Emanet) ya da **derinlik** (algoritmanın doğruluğu; ör. Zaman Etüdü).
+
+## Aşama 0 sonucu (18 Aralık 2026)
+
+Acil açık bulunmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| 35 depoda, git geçmişi dahil sır | Temiz (eşleşmeler örnek değer, eğitim içeriği, üçüncü taraf kodu) |
+| Bağımlılık açıkları | Node canlı bağımlılıkları ve 3 Python projesi: 0 |
+| Veritabanı kullanıcıları | Proje başına ayrı rol ve veritabanı (`sunucu/db-olustur.sh`) |
+| Yedek | Gece R2'ye, şifreli; geri yükleme provası betiği var |
+| Yedeğin silinmezliği | R2 `ysfdurak-yedek` kovasına 28 günlük bucket lock (`yedek-28-gun`). 28, 30 değil: gece betiği 30 günden eskileri siliyor, sınırda çakışmasın |
+| Anahtarlar | R2 `sunucu-yedek-2`: yalnız bu kova, nesne yazma. `caddy-sunucu-dns`: yalnız ysfdurak.com, DNS düzenleme |
+| 2FA | GitHub, Cloudflare, Contabo açık |
+| Başkasının kaydına erişim | Bulunmadı. Pusula'da canlı deneme (yabancı, oturumsuz, başka site reddedildi), MCP aynı yetki katmanından geçiyor. A sınıfı 9 projede 900'ü aşkın test geçti |
+| Canlı sunucu | Dışarıya yalnız 22/80/443; SSH yalnız anahtarla, root kapalı; UFW varsayılan red; bekleyen güvenlik güncellemesi 0, otomatik güncelleme açık |
+
+**Ders:** Bu konuşmada "muhtemelen yok" denen birçok şey (denetim kaydı, eşzamanlı düzenleme 409, geri getirme, geri yükleme provası, izleme, SECURITY.md, sürüm geçişi testi) zaten vardı. Eksik varsaymadan önce depoya bakılır; Aşama 2 bunu ölçer.
+
+### Sonraki aşamalara not edilenler
+
+- **Aşama 5:** R2 anahtarına IP sınırı (sunucunun IPv4 ve IPv6 çıkışı doğrulanınca); Workers Builds anahtarlarının geniş yetkileri (Cloudflare kendisi üretiyor, silinirse otomatik yayın durur); 6 projede MCP anahtarının adreste de kabul edilmesi (`/mcp/<anahtar>`, belgelenmiş ödünleşim, risk düşük); 80/443'ü yalnız Cloudflare IP aralıklarına açmak.
+- **Kör test:** Arıza Defteri'nde kişi bazlı giriş yok (okuma açık, yazma ortak anahtarla); 18 Aralık yetkilendirme kuralıyla birlikte konuşulacak.
+
+## Kör test kuralları
+
+- **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>". Bütün projelerin kör testi bitince yukarıdaki aşamalara (2'den itibaren) geçilir.
+- **Hata defteri anında:** Bulunan her hata (kimin bulduğu fark etmez) bulunduğu an `docs/ogrenme/kitapcik/hata-defteri.md`'ye işlenir; düzeltmeyi beklemez.
+- **PR:** proje başına; 2–3 düzeltme birikince ya da proje turu bitince tek PR. Güvenlik ya da veri kaybı riski olan bulgu beklemez, ayrı PR.
+
+### Ön test ve kör test standardı (18 Aralık 2026)
+
+**Roller:** Yusuf sahayı bilen kişi (iş akışı gerçek mi, hatalı işlemi engelliyor mu, başka yeri etkiliyor mu). Claude alanı bilmeyen yeni kullanıcı (belgeye bakmadan ilk kez gelir) ve tamamlayıcı ("bunu da denemedik").
+
+**Akış (18 Aralık 2026 güncellemesi): ön test bütün projeler için önden, kör test boru hattı.** Claude ön testi A → B → C sırasıyla, günde 3 (büyük) ile 5 (küçük) proje arası yapar. Ön testi biten proje tabloda "kör teste hazır" olur; Yusuf istediği hazır projenin kör testine geçer, hepsinin bitmesini beklemez. Sıra: A = Pusula, Emanet, İvme (ön testi bitti), Destek Merkezi, Arıza Defteri, Nabız, Kalkan, Zimmet; B = Duruş, Zaman Etüdü, ShiftFlow, Sırdaş ve dosya işleyen araçlar; C = Kesit'ler, oyunlar, vitrin.
+
+**Ön test (Claude, Yusuf'un bulgularını görmeden):**
+
+0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
+1. **Yeni kullanıcı turu:** Alanı hiç bilmeyen biri gibi, belgeye bakmadan 3 görev (ör. ilk kaydı oluştur, birine iş ver, sonucu raporla); takılınan yer, anlaşılmayan kelime yazılır.
+2. **Sahaya uygunluk:** İş sahada gerçekten böyle mi yürüyor? Süreler, sıralar, roller gerçekçi mi; sahada olamayacak bir şeye izin veriyor mu; hatalı işlemi engelliyor mu (17 Aralık kuralı).
+3. **Değişikliğin başka yerlere etkisi:** Her yazma işlemi (oluştur, değiştir, sil, durum geçişi, toplu işlem) için: hangi ekranlar, sayaçlar, raporlar, dışa aktarımlar, bildirimler ve MCP araçları bundan etkileniyor, hepsi tutarlı güncelleniyor mu? Silinen ya da devredilen kaydın izi (geçmiş, atama, rapor) kopuyor mu?
+4. **Yetki, "kim görmeli" gözüyle:** Her ekran, liste, rapor ve MCP aracı için "bunu gerçekten kim görmeli / yapabilmeli?" tablosu çıkarılır ve 18 Aralık kuralıyla karşılaştırılır: çalışan yalnız kendi açtığını ve kendine atananı, ekip lideri kendi ekibininkini, yönetici hepsini görür; kişiyi değerlendiren ekranları yalnız yönetici ve (kendi ekibi için) ekip lideri görür; akışta tek adımı yapan rol yalnız kendi bekleyen işini görür. Kural arayüzde değil sunucuda (API ve MCP) uygulanmış olmalı; en az bir rol için doğrudan istekle denenir.
+5. **Demo maddeleri:** aşağıdaki liste.
+6. **Düzeltme:** Kritik ve yüksek bulgular düzeltilip proje başına tek PR'la birleştirilir; orta ve düşük deftere ve listeye girer. Yetki kuralını değiştirecek düzeltmeler (kim neyi görür) önce Yusuf'a sorulur (18 Aralık: "projeler tek tek, önce birlikte konuşularak").
+7. **Hazır işareti:** proje satırı "kör teste hazır".
+
+**Kör test (Yusuf, proje proje):**
+
+8. **Saha turu:** kendi senaryoları, sınırsız.
+9. **Tamamlama (Claude):** Yusuf'un bulgularından çıkan "bunu da denemedik" testleri, hoyrat test.
+10. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu.
+
+**Deftere yazım:** Her bulgu kayıt olarak girerken başlığın altına `**Etiket:**` satırı alır (`bulan` kör testte `kor-test-saha`, `kor-test-yeni-kullanici`, `tamamlama` ya da `on-kontrol`); biçim defterin girişinde.
+
+**Bulgu biçimi (tek satır):** `Ekran · ne yaptım · ne bekledim · ne oldu · ciddiyet · kim buldu (saha / yeni kullanıcı / tamamlama / ön kontrol)`
+
+**Ciddiyet:** Kritik (veri kaybı, güvenlik, yanlış sonuç; beklemeden ayrı PR) · Yüksek (iş yapılamıyor ya da sahada olamayacak şeye izin veriyor) · Orta (yapılıyor ama kafa karıştırıyor ya da yavaş) · Düşük (metin, görünüm).
+
+**Bitti sayılır:** Kritik ve yüksek bulgular düzeltilmiş ya da bilinçli ertelenmiş (nedeni yazılı). Orta ve düşük bir sonraki PR'a girebilir.
+
+"Kim buldu" sütunu Aşama 6'da (test verimliliği) hangi gözün hangi tür hatayı yakaladığını gösterir.
+- **Her projede ayrıca bakılacak (demo):**
+  - Ortak demoda bir ziyaretçinin yazdığını herkes görüyor mu? MCP bu metni okuyorsa istem enjeksiyonu riski var (ör. Emanet: ortak veri, gece sıfırlanıyor). Çözüm: ziyaretçiye ayrı alan (Pusula modeli) ya da demoda MCP salt okunur.
+  - Demo verisi tarihle yaşlanıyor mu (sabit tarih mi, göreli mi)?
+  - Demodan "kurumumda kurmak istiyorum"a tek tıkla geçiliyor mu?
+  - Yıldız Ev & Yaşam kişi ve departmanları projeler arasında aynı mı?
+  - Hata defterindeki kural: demo kimlik ve yetkide kurumdaki akışın aynısıdır.
+- **Her projede not:** Yusuf'un gözünde A/B/C sınıfı, risk türü (genişlik / derinlik).
+
+| Proje | Ön kontrol (kural / bu projede vardı) | Kör test | Bulgu (K/Y/O/D) | Sınıf | Risk türü | PR |
+|---|---|---|---|---|---|---|
+| İvme | 306 kural süzüldü; kritik ve yüksek 188'inden İvme'nin yapısına uyan 45'i kodda arandı, 10'u İvme'de vardı (2 K, 5 Y, 2 O, 1 D). 9'u ivme #79'da düzeltildi, ekran testi ayrı PR'da. Orta/düşük 118 kuraldan 3'ü vardı, düzeltildi. Yeni kullanıcı turu: 6 bulgu (2 Y, 2 O, 2 D) | Ön kontrol ve yeni kullanıcı turu bitti; saha turu sırada (18 Aralık 2026) | | | | ivme-oneri-kaizen #79, #80, #81 |
+| Pusula | 454 kural; tür uyan 328, kritik/yüksek 202'si okundu, yapısına uyan ~30'u kodda denendi; 2'si vardı (aylık tekrar kayması, sayı alanı tekerleği). Yeni kullanıcı turu (yönetici iş açar, çalışan bugününü bulur, yönetici geciken işi bulur ve Excel'e aktarır): çalışıyor, 1 bulgu (hızlı ekleme ekipten gizli). Yetki adımı, doğrudan istekle: 4 açık (başkasının işini kapatma, kişi bazlı iş yükü, sorumluyu devralma, kendi işini onaylama), kullanıcı kararıyla kapatıldı. Kalan: `tests/ekran/` (ekran testi ayarı) | **Kör teste hazır** (18 Aralık 2026) | 4 K, 3 Y, 1 O (ön test) | A | genişlik | pusula-is-takip #74, #75, #76 |
+| Emanet | 335 kural süzüldü; kendi 28 kaydı ve 151 yeni K/Y kaydı okundu, uyan 24'ü denendi, 7'si vardı. Yetki doğrudan istekle 4 rolde; lider başka ekibin otomasyon mesajını ve çalışmasını görüyordu (düzeldi). Demo: ziyaretçi kendi kopyasına yazıyor, MCP ortak veriyi okuyor (enjeksiyon yok). 7 soru | **Kör teste hazır** (18 Aralık 2026) | 7 K, 4 Y, 5 O, 2 D | A | genişlik | emanet #54, #56, #58 |
+| Arıza Defteri | 335 kural; kendi 7 kaydı yerinde, uyan ~31'i denendi, 9'u vardı. Kişi girişi yok (soru). 5 soru | **Kör teste hazır** (18 Aralık 2026) | 3 K, 4 Y, 9 O, 3 D | A | derinlik | ariza-defteri #40, #42 |
+| Nabız | 335 kural; kendi 21 kaydı yerinde, uyan 36'sı denendi, 8'i vardı. Kendine atayıp kapatma ve kişi bazlı ölçü (soru). 5 soru | **Kör teste hazır** (18 Aralık 2026) | 6 K, 1 Y, 7 O, 3 D | A | genişlik | nabiz #56, #58 |
+| Kalkan | 335 kural; kendi 26 kaydı yerinde, uyan 27'si denendi, 7'si vardı. Anonimlik bütün yüzeylerde ad aranarak sınandı, temiz. 5 soru ve dört göz kararı | **Kör teste hazır** (18 Aralık 2026) | 1 K, 2 Y, 7 O, 2 D | A | derinlik | kalkan #33, #36, #37 |
+| Zimmet | 335 kural; kendi 10 K/Y kaydından 2'si ana dalda yoktu (PR #33 açık kalmış), uyan 24'ü denendi, 4'ü vardı. 6 soru | **Kör teste hazır** (18 Aralık 2026) | 3 K, 0 Y, 5 O, 1 D | A | genişlik | zimmet #37, #39, #41 (#33 kapandı) |
+| Destek Merkezi | 348 kural (MCP yok); 167 yeni K/Y okundu, uyan 24'ü denendi, 4'ü vardı. Kendi kayıtları korunuyor. `tests/ekran/` yok (yüksek, ayrı PR). 4 soru | **Kör teste hazır** (18 Aralık 2026) | 1 K, 5 Y, 3 O, 0 D | A | genişlik | destek-merkezi #43, #45 |
+| Ölçü Eleği | 449 kural, 19 denendi, 3 vardı. 16 Aralık'ın 14 kritik düzeltmesi (#29) birleşmemişti; #31 onu da içeriyor. Okunamayan rapor parçası artık uyarı veriyor. 2 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 2 K, 1 Y, 0 O, 1 D | B | derinlik | measure-sieve #31 (açık; #29 kapanacak) |
+| Sorgu Haritası | 449 kural, 17 denendi, 2 vardı. Ortak okuyucu Ölçü Eleği #31'den güncellendi; "Ortak okuyucu" denetimi #31 birleşince yeşile döner. 2 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 2 K, 0 Y, 1 O, 1 D | B | derinlik | sorgu-haritasi #39 (açık; Ölçü Eleği #31'den sonra) |
+| Kıyas | 449 kural, 20 denendi, 3 vardı. Farklı sayı yazımında yanlış "değişti", 200.000 satırda çökme (düzeldi; Python ile birebir). 2 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 2 K, 2 Y, 0 O, 0 D | B | derinlik | kiyas #18 (açık) |
+| Termin Olasılığı | 477 kural, 18 denendi, 1 vardı. Açık MCP'de büyük proje sunucuyu ~3,5 sn kilitliyordu, tur × iş sınırı kondu. Monte Carlo bağımsız benzetimle %0,1 içinde. 1 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 0 K, 1 Y, 0 O, 0 D | B | derinlik | termin-olasiligi #34 (açık) |
+| Duruş | 453 kural, 22 denendi, 1 vardı. İki sekmede kayıt kaybı, bozuk yedek, sınırsız değerler (düzeldi). NIOSH, LiFFT, RSI, REBA/RULA elle doğrulandı. 4 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 1 K, 1 Y, 4 O, 3 D | B | derinlik | durus-ergonomi #72 (açık) |
+| Zaman Etüdü | 453 kural, 18 denendi, 2 vardı. İki sekmede kayıt kaybı; uçtan uca test hiç koşmuyordu, CI'a bağlandı (186/186). 3 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 1 K, 1 Y, 1 O, 1 D | B | derinlik | video-zaman-etudu #53 (açık) |
+| ShiftFlow | 453 kural, 14 denendi, 1 vardı. Kaynaktaki formül metni Excel çıktısında çalışan formül oluyordu (düzeldi). 520 test geçti. 1 soru (eski #40) | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 1 K, 1 Y, 1 O, 1 D | B | derinlik | ShiftFlow #43 (açık) |
+| Bütçe Sapması | 453 kural, 12 denendi, ana dal + #49'da hiçbiri yok. 16 Aralık düzeltmeleri #49'da birleşmeden duruyor. 2 soru | Ön test bitti; #49 birleşince kör teste hazır | 1 K, 1 Y, 1 O, 0 D | B | derinlik | butce-sapmasi-rapor-otomasyonu #49 (açık, 16 Aralık) |
+| Sırdaş | 410 kural, 11 denendi. 16 Aralık'ın 15 kritik düzeltmesi #32'de çakışık kalmıştı; #35 = #32 + ana dal. Geri açma 200.000 satırda 1171 sn → 12 sn. Sızıntı denemesi temiz. 2 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 2 K, 2 Y, 1 O, 0 D | B | derinlik | sirdas #35 (açık; #32 kapanacak) |
+| Sentetik Veri Atölyesi | 449 kural, 10 denendi, 2 vardı. Hoyrat testi yoktu, eklendi. Cevap anahtarı 26.739 kayıtla birebir. 1 soru | **Kör teste hazır** (18 Aralık 2026) | 0 K, 1 Y, 2 O, 1 D | B | derinlik | sentetik-veri-atolyesi #22 (açık) |
+| WDL | 24 kural denendi, 3 vardı. Gizli depo taramaya girmemişti: Windows-1254 CSV, CSV dışa aktarma (düzeldi). Yatırım ve ABC elle doğrulandı. 1 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 1 K, 1 Y, 3 O, 3 D | B | derinlik | warehouse-decision-lab #17 (açık) |
+| Teşvik Laboratuvarı | 18 kural denendi, 4 vardı. Tekerlek ücreti değiştiriyordu; ekran testi eklendi. Prim Monte Carlo ile birebir. 1 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 0 K, 2 Y, 2 O, 3 D | B | derinlik | tesvik-laboratuvari #12 (açık) |
+| Nabız Analiz | 14 kural denendi, 2 vardı. Arıza Defteri 0.5.0 çift arıza kuralına uyum, 2000 kayıt kesmesi (düzeldi). Weibull elle doğrulandı. Kör test Nabız'ın Analiz ekranından. 1 soru | Ön test bitti (gece, 18 Aralık 2026); PR birleşince kör teste hazır | 0 K, 1 Y, 1 O, 1 D | B | derinlik | nabiz-analiz #21 (açık) |
+| İstatistik | 8 kural denendi, 1 vardı. Gece arşivi 15 Aralık'tan beri hiç çalışmadı: `TRAFIK_TOKEN` yok (Yusuf'un işi, acil). 1 soru | Arayüz yok, kör test gerekmez | 0 K, 1 Y, 0 O, 1 D | B | derinlik | yok |
+| Kesit SQL | 410 kural, 12 denendi. İki sekmede ilerleme kaybı, durmayan özyinelemeli sorgu, geri alınamaz sıfırlama (düzeldi). 10/10 soru doğru. 3 soru | **Kör teste hazır** (18 Aralık 2026; önce kaynak PR'ı) | 1 K, 3 Y, 2 O, 2 D | C | genişlik | kesit-sql #45 → #46 (açık) |
+| Kesit Python | 410 kural, 12 denendi. İki sekme, geri alınamaz sıfırlama (düzeldi). 10/10 soru doğru | **Kör teste hazır** (18 Aralık 2026; önce kaynak PR'ı) | 1 K, 2 Y, 0 O, 0 D | C | genişlik | kesit-python #44 → #45 (açık) |
+| Kesit Power BI | 410 kural, 12 denendi. İki sekme; 22 alıştırma görünmeyen toplamla doğru çözümü reddediyordu (düzeldi, 63/63) | **Kör teste hazır** (18 Aralık 2026; önce kaynak PR'ı) | 1 K, 3 Y, 0 O, 0 D | C | genişlik | kesit-powerbi #56 → #57 (açık) |
+| Kesit İstatistik | 410 kural, 12 denendi. İki sekme; 34 atölye telefonda taşıyordu (düzeldi). 10/10 doğru. 1 soru | **Kör teste hazır** (18 Aralık 2026) | 1 K, 1 Y, 2 O, 0 D | C | genişlik | kesit-istatistik #25 (açık) |
+| Kesit Excel | 444 kural. İki sekme; yedek geri yükleme ilerlemeyi siliyordu (düzeldi). Taslak yenilemede kayboluyor (Y, soru). 4 soru | **Kör teste hazır** (18 Aralık 2026; taslak kararı bekliyor) | 2 K, 2 Y, 2 O, 1 D | C | genişlik | kesit-excel #15 (açık) |
+| Aday Atölyesi | Rolü değişen değerlendiricinin teslimleri sahipsiz kalıyordu (düzeldi). Kendi teslimini ve başkası adına değerlendirme (yetki, soru). 2 soru | **Kör teste hazır** (18 Aralık 2026) | 2 K, 1 Y, 1 O, 2 D | C | genişlik | aday_atolyesi #70 (açık) |
+| Diyalog Atölyesi | Suçlayıcı 5 soru "tarafsız" sayılıyordu (düzeldi). Tek soruluk oturum puanı (soru). 1 soru | **Kör teste hazır** (18 Aralık 2026) | 0 K, 1 Y, 3 O, 1 D | C | genişlik | diyalog-atolyesi #59 (açık) |
+| Kıvılcım | Anlam Eşi'nde iki doğru cevap, telefonda alt menü taşması; ekran testi eklendi | **Kör teste hazır** (18 Aralık 2026) | 0 K, 2 Y, 1 O, 2 D | C | genişlik | kivilcim-zihin-oyunlari #28 (açık) |
+| İngilizce Atölyesi | Ekran testi eklendi; belgelerdeki hikâye ve soru sayıları düzeltildi. 10 soru elle doğru | **Kör teste hazır** (18 Aralık 2026) | 0 K, 1 Y, 1 O, 2 D | C | genişlik | ingilizce-ogrenme-atolyesi #44 (açık) |
+| Ünite Atölyesi | Ekran testi eklendi; 273 Python sorusu çalıştırılarak doğrulandı | **Kör teste hazır** (18 Aralık 2026) | 0 K, 1 Y, 0 O, 1 D | C | genişlik | unite-atolyesi #3 (açık) |
+| ysfdurak.com (site) | Hesaplayıcı hata iletisi telefonda taşıyordu (düzeldi). Sitedeki sayılar içerikle tutuyor. 1 soru | **Kör teste hazır** (18 Aralık 2026) | 0 K, 0 Y, 2 O, 1 D | C | genişlik | ysfdurak.com #419 (açık) |
+| (Yusuf'un sırasıyla doldurulur) | | | | | | |
+
+## Kurum kiti standardı (kör testle paralel)
+
+Kararlar `docs/KURUMA_HAZIR.md` madde 8, 13, 14, 15'te. Uygulama:
+
+1. `araclar/kurulum/sunucu_kit_uret.py`: `${SURUM:-latest}` yerine `${SURUM:?...}`, `.env.ornek`'e o anki sürüm. Kitler yeniden üretilir.
+2. Bütün kitlere güncelleme ve geri dönüş bölümü (yedek → güncelle → geri dön) ve kaldırma bölümü.
+3. Sürüm kontrolü: şu an yalnız İvme ve Destek'te. İlk girişte seçim kartı + girişte şerit, **ortak küçük paket** olarak bir kez yazılıp projelere eklenir ("ortak çekirdek" kararının ilk denemesi). Yayma sırası `KURUMA_HAZIR.md` bölüm 4.
+4. Emanet kitine kurumsal tek oturum (SSO) bölümü; WDL kitinde vekil sunucu / SSO / sağlık kontrolü eksikliği bilinçli mi, sorulacak.

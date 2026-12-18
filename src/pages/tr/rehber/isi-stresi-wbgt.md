@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve referans değerler"
+title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve Excel formu"
 description: "WBGT ile ısı stresi değerlendirmesi: iç ve dış ortam formülleri, iş yüküne ve ısıya alışmaya göre referans değerler, yükleme rampası örneği ve önlemler."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
@@ -24,6 +24,8 @@ tool:
 
 <div class="ka" data-hesap="wbgt"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
+
+<p class="form-indir"><strong>Ücretsiz form:</strong> tek sayfalık WBGT formu ve aynı formun hesaplayan Excel’i; gün içi 10 ölçüm için satır da var. <a class="btn kucuk" href="/dosya/wbgt-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/wbgt-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## WBGT nasıl hesaplanır?
 
@@ -77,8 +79,8 @@ Referans değer belirgin biçimde aşıldı. Isıya alışık olmayan yeni bir �
 Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gerekir. En sıcak saatlerde iş-dinlenme döngüsü planlanmalıdır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1151" height="896" alt="Duruş ısı stresi formu: doğal yaş termometre 26, glob 38 derece; WBGT 29,6, ağır iş için referans 26,6; fark artı 3 derece" loading="lazy" decoding="async" /></a>
-  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor; form önlemleri de sıralıyor.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1143" height="532" alt="Duruş ısı stresi sonucu: WBGT 29,6 derece, ağır iş için referans 26,6; fark artı 3 derece, referans değer belirgin aşıldı" loading="lazy" decoding="async" /></a>
+  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor. Uygulama sonucun altında önlem önerir.</figcaption>
 </figure>
 
 ## Önlem türleri
@@ -88,6 +90,8 @@ Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gereki
 3. **Organizasyon:** iş-dinlenme döngüsü, serin dinlenme alanı, ağır işleri günün serin saatlerine kaydırma.
 4. **Kişi:** su ve tuz takviyesi, açık renkli ve hava geçiren kıyafet. Yeni başlayanlar ve izinden dönenler için 1–2 haftalık kademeli alışma.
 
+**İlişkili yöntemler:** Aynı ölçüm turunda [gürültü maruziyetini](/tr/rehber/gurultu-maruziyeti-hesaplama/) ve [aydınlatmayı](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/) da ölçün; sonuçları [Fine-Kinney](/tr/rehber/fine-kinney-risk-analizi/) risk değerlendirmesine taşıyın.
+
 ## Sık yapılan hatalar
 
 - **Yalnızca hava sıcaklığına bakmak.** 30 °C kuru ve rüzgârlı bir ortam, 30 °C nemli ve ışınımlı bir ortamdan çok daha az risklidir.
@@ -96,7 +100,7 @@ Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gereki
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) iç ve dış ortam için WBGT'yi hesaplar, iş yükü ve ısıya alışma durumuna göre referans değerle karşılaştırır ve önlem önerir. Gürültü, titreşim ve aydınlatma hesaplayıcıları da aynı yerde. Bu yazıdaki hesaplar Duruş'un WBGT hesabıyla aynı formül ve referans değerlerle yapıldı.
+[Duruş](https://durus.ysfdurak.com/) iç ve dış ortam için WBGT'yi hesaplar, iş yükü ve ısıya alışma durumuna göre referans değerle karşılaştırır ve önlem önerir. Gürültü, [titreşim](/tr/rehber/titresim-maruziyeti-hesaplama/) ve aydınlatma hesaplayıcıları da aynı yerde ([aydınlatma ölçümü rehberi](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/)). Bu yazıdaki hesaplar Duruş'un WBGT hesabıyla aynı formül ve referans değerlerle yapıldı.
 
 ## Kaynaklar
 

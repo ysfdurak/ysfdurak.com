@@ -70,10 +70,12 @@ Bu dört gösterge, sistemin canlı olup olmadığını öneri sayısından çok
 
 - Her öneriye, reddedilse bile, gerekçeli ve hızlı cevap verin.
 - Uygulanan önerileri önce/sonra fotoğrafıyla paylaşın.
-- Belirli bir konuda (ör. ergonomi, 5S) süreli **öneri kampanyaları** açın.
+- Belirli bir konuda (ör. ergonomi, [5S](/tr/rehber/5s-nedir/)) süreli **öneri kampanyaları** açın.
 - Benzer önerileri birleştirin, ilk önereni görünür kılın.
 - Anonim öneri seçeneği bırakın; bazı sorunlar ancak böyle dile gelir.
 
+**İlişkili yöntemler:** Önerilerin büyük kısmı [7 israf](/tr/rehber/7-israf-nedir/) ve 5S konularından gelir; öneri formuna kök nedeni [5 Neden](/tr/rehber/5-neden-balik-kilcigi/) ile yazdırmak kaliteyi artırır. Öneri sahiplerinin hikâyesi mülakatta [STAR tekniğiyle](/tr/rehber/star-teknigi-yetkinlik-mulakati/) anlatılabilir.
+
 ## Hazır bir sistemle denemek
 
-[İvme](https://ivme.ysfdurak.com/), bu yazıdaki akışın tamamını uygulayan bir öneri ve kaizen sistemidir: aşama sorumluları ve hedef süreler, gecikme panosu, destek birimleri, net kazanç, ağırlıklı puanlama, ödül önerisi ve katılım raporları. Canlı demoda bir rol seçerek şifresiz girip örnek verilerle akışı baştan sona deneyebilirsiniz. Öneri içeriği hiçbir dış yapay zekâ hizmetine gönderilmez.
+[İvme](https://ivme.ysfdurak.com/), bu yazıdaki akışın tamamını uygulayan bir öneri ve kaizen sistemidir: aşama sorumluları ve hedef süreler, gecikme panosu, destek birimleri, net kazanç, toplamı 100 olan puan tablosu ve A–E sınıfı, ödül önerisi ve katılım raporları. Canlı demoda bir rol seçerek şifresiz girip örnek verilerle akışı baştan sona deneyebilirsiniz. Öneri içeriği hiçbir dış yapay zekâ hizmetine gönderilmez.
