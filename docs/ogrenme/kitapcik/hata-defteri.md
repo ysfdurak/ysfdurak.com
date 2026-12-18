@@ -2823,6 +2823,226 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `araclar/demo-verisi/denetle.py` (evren kopyası, evren dışı kişi ve ekipman; envanterde `"evren": true`), haftalık taramada `kopya-sapma` (kopya kaynağından ayrılırsa), her projede evren testi (İvme `tests/evren.test.ts`, Destek `tests/evren.test.mjs`, Termin `tests/evren.test.ts`, Pusula `tests/unit/evren.test.js` ...).
 **Anahtar:** demo verisi, evren, Yıldız Ev & Yaşam, tutarlılık, kişi, rol, şef, vardiya amiri, ekipman kodu, ortak kaynak
 
+### Arıza Defteri: kişiye ayrılış tarihi
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** Tanımlar › Kişiler (form, Excel sütunu "Ayrılış tarihi"), POST /v1/arizalar `bildiren`, /kapat `cozen`, /duzelt
+**Ne oldu:** Ayrılan kişi yeni arızayı bildirip kapatabiliyordu.
+**Kök neden:** Kişinin ayrıldığı gün tutulmuyordu (pasif tarih taşımaz).
+**Nasıl yakalandı:** Ön test (alan uzmanı), karar 18 Aralık.
+**Düzeltme:** `ayrilis` alanı; bildiren için kaydın başladığı gün, çözen için bitiş günü ayrılıştan sonraysa 400 (`kod: ayrildi`); ayrılış günü ve öncesi girilir; boş gönderilince silinir. ariza-defteri#42.
+**Kural:** Kişinin etkin aralığı ona bağlı her tarihin üst sınırıdır; geriye dönük meşru kayıt açık kalır.
+**Koruma:** tests/karar.test.js › "ayrılış tarihi: sonraki günde başlayan kayıtta…", "ayrılış tarihi Excel'le de girilir…", her PR'da
+**Anahtar:** ayrılan kişi, ayrılış tarihi, bildiren, çözen
+
+### Arıza Defteri: aynı türden ikinci açık arıza uyarıyla kabul, göstergeler çift saymaz
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** POST /v1/arizalar; analiz.js (ekipmanOzeti, pareto, kayipDagilimi, cozenDagilimi, bulgular), pano kartları; açık işler listesi
+**Ne oldu:** RT-03'te açık RT-HID varken ikinci RT-HID arıza sayısını ikiye, MTBF'yi yarıya indiriyor, tekrarlayan arıza bulgusu üretiyordu.
+**Kök neden:** Çift bildirim tasarlanmamıştı.
+**Nasıl yakalandı:** Ön test, karar 18 Aralık (Nabız 4xx'i kalıcı hata saydığı için red yok).
+**Düzeltme:** Kayıt 201 ile `uyari: { kod: acik_ariza_var, kayitlar, mesaj }`; `cakisanlariBirlestir`: öncekinin bitişinden önce başlayan aynı ekipman + tür kaydı tek arıza (ilk başlangıç–son bitiş). Panoda "Aynı arıza zaten açık: #…" etiketi. Var olan "çakışan iki arıza" testi yeni tanıma göre güncellendi (MTTR 200 → 383). ariza-defteri#42.
+**Kural:** Aynı iş iki kez gelince ne olacağı tasarlanır; istemci sözleşmesini (Nabız'ın kalıcı hata sayımı) bozmadan.
+**Koruma:** tests/karar.test.js › "aynı ekipmanda aynı türden ikinci açık arıza…", tests/gosterge.test.js › "çakışan iki arıza…", her PR'da
+**Anahtar:** mükerrer kayıt, çift bildirim, MTBF, Pareto
+
+### Arıza Defteri: devreye alma tarihinde takvimde olmayan gün kabul ediliyordu
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=dusuk · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** src/cekirdek/tanimlar.js › ekipman `devreye`
+**Ne oldu:** `devreye: "2026-11-31"` kaydedildi (Date.parse geçirdi); tarih metin olarak karşılaştırıldığı için sonuç yanlış olmadı ama ekranda olmayan gün yazıyordu.
+**Kök neden:** `Number.isNaN(Date.parse(v))` takvimi denetlemez (arıza zamanındaki düzeltmenin tanımlardaki tekrarı).
+**Nasıl yakalandı:** Ayrılış tarihi doğrulaması yazılırken aynı kalıp arandı.
+**Düzeltme:** `gecerliGun` (gidiş-dönüş) ile; ayrılış tarihi de aynı denetimle. ariza-defteri#42.
+**Kural:** Tarih ayrıştıran her alan gidiş-dönüşle doğrulanır.
+**Koruma:** tests/karar.test.js › "ayrılış tarihi Excel'le de girilir; devreye alma tarihinde takvimde olmayan gün reddedilir", her PR'da
+**Anahtar:** tarih, Date.parse, 31 Kasım, devreye alma
+
+### Zimmet: forklift ve reach truck için periyodik sağlık raporu
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `katalog.BELGE_TURLERI` (`saglik`), `TURLER.ekBelgeler`, `teslimKapilari` 2. kapı
+**Ne oldu:** Süresi dolan sağlık raporu teslimi durdurmuyordu (belge türü yoktu).
+**Kök neden:** Tür başına tek belge modeli.
+**Nasıl yakalandı:** Kör test ön testi, sahaya uygunluk (soru 1).
+**Düzeltme:** Tür başına belge listesi; sağlık raporu aynı 2. kapı mantığıyla. Süre `SAGLIK_RAPORU_AY` ile ayarlanır, belgede "kurum belirler". Demo verisi sürüm 4. KURULUM geçiş notu. PR #39.
+**Kural:** Mevzuat maddesi doğrulanamayan süre sabit yazılmaz; ayarlanabilir ve "kurum belirler" diye gösterilir.
+**Koruma:** `tests/kararlar.test.js` › "karar 3: …", her PR'da.
+**Anahtar:** sağlık raporu, belge, 2. kapı, forklift, Zimmet
+
+### Zimmet: vardiya dışı teslim amirin listesinde işaretlenir
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `servis.vardiya` açık zimmet satırı (`vardiyaDisi`), MCP `vardiya_durumu`
+**Ne oldu:** Kendi vardiyası dışında ekipman alan kişi amire görünmüyordu.
+**Kök neden:** Alış anının vardiyası kişinin vardiyasıyla karşılaştırılmıyordu.
+**Nasıl yakalandı:** Kör test ön testi (soru 4).
+**Düzeltme:** Engel yok; "Vardiyası dışında aldı" rozeti ve özet sayısı. PR #39.
+**Kural:** Sahada gerçek olan istisna (fazla mesai) engellenmez, görünür kılınır.
+**Koruma:** `tests/kararlar.test.js` › "karar 4: …", her PR'da.
+**Anahtar:** fazla mesai, vardiya dışı, Zimmet
+
+### Nabız: vardiya başından ≤15 dk önce başlayan devir kontrolü kişinin vardiyasına yazılır
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** `src/cekirdek/kurallar.js` › `kontrolVardiyasi`; `server/servis.js` › `kontrolKaydet`.
+**Ne oldu:** 07:50'de başlayan 1. vardiya operatörünün kontrolü 3. vardiyaya yazılıyor, 08:05'te ekipman 1. vardiya için "kontrol yok" görünüyordu.
+**Kök neden:** Vardiya yalnız başlangıç saatinden bulunuyordu.
+**Nasıl yakalandı:** Ön test (kod okuma), bu turda saat oynatılarak denendi.
+**Düzeltme:** Kullanıcı kararı: sonraki vardiyanın başından en çok 15 dk önce başlayan ve kişinin vardiyası o sonraki vardiya olan kontrol sonraki vardiyaya; gün dönümü dahil. nabiz#58.
+**Kural:** Saate bağlı her atama vardiya sınırının iki yanında ve gün dönümünde saat oynatılarak denenir.
+**Koruma:** `tests/api.test.js` › "ön test kararı … devir kontrolü … (saat oynatılarak)" ve `tests/kurallar.test.js` › "devir kontrolünün vardiyası, 15 dk sınırı ve gün dönümü", her PR'da (eski kodda kırmızı).
+**Anahtar:** vardiya devri, erken kontrol, 15 dk, uyum
+
+### Nabız: 12 saatten eski bekleyen kontrolün reddi kalır
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/servis.js` › `kontrolKaydet`.
+**Ne oldu:** Karar: değişiklik yok.
+**Kök neden:** -
+**Nasıl yakalandı:** -
+**Düzeltme:** Yok; testin yerinde ve yeşil olduğu doğrulandı (nabiz#58 kapsamında koşuldu).
+**Kural:** Kabul edilmeyen zaman "şimdi"ye çevrilmez.
+**Koruma:** `tests/api.test.js` › "bağlantısız kontrol: … 12 saatten eskisi reddedilir", her PR'da.
+**Anahtar:** çevrimdışı, 12 saat, ret
+
+### Nabız: KURULUM'daki MCP bağlantısı olmayan bir belgeye gidiyordu
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `kurulum/KURULUM.md` › "BT için" tablosu, MCP satırı.
+**Ne oldu:** "Ayrıntı depodaki `docs/MCP.md`" yazıyordu; depoda böyle bir dosya yok (MCP bölümü `docs/SUNUCU_KURULUMU.md`'de).
+**Kök neden:** Belge taşınınca bağlantı güncellenmemiş.
+**Nasıl yakalandı:** Karar belgelerini güncellerken (`ls docs/MCP.md` yok).
+**Düzeltme:** Bağlantı `docs/SUNUCU_KURULUMU.md` → "Yapay zekâ bağlantısı (MCP)" yapıldı; "Kim neyi görür?" satırı eklendi. nabiz#58.
+**Kural:** Kurulum belgesindeki depo içi yollar var olan dosyaya gider.
+**Koruma:** Otomatik değil (bağlantı denetimi yok; öneri: kurum kiti CI'ına md içi yol denetimi).
+**Anahtar:** kurulum belgesi, kırık bağlantı, MCP
+
+### Nabız: Arıza Defteri'nde ayrılan kişi seçimde düşer; "kişi ayrılmış" gönderimi silinmez, şef yeni kişiyle yeniden gönderir
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `src/cekirdek/kurallar.js` › `ayrilisSuzgeci`; `server/app.js` › `createApp`; `server/entegrasyon.js` › `isle`; `server/servis.js` › `gonderimKisi`; `web/app.js` › `gonderimKisiFormu`.
+**Ne oldu:** Arıza Defteri 0.5.0 (AD PR #42) ayrılış gününden sonra bildiren/çözen olarak ayrılan kişiye 400 `ayrildi` döner. Nabız her 4xx'i kalıcı hata sayıp gönderimi "Gönderilemedi"de bırakıyordu; çare yoktu, arıza Arıza Defteri'ne hiç düşmezdi. Nabız ayrılan kişiyi de seçimde göstermeye devam ederdi.
+**Kök neden:** Nabız `ayrilis` alanını bilmiyordu; giden kutusu karşı servisin hata kodunu taşımıyordu.
+**Nasıl yakalandı:** Koordinatörün AD #42 uyum isteği; AD `karar-2026-12-18` dalı 8847'de, Nabız kurum kipi 8848'de gerçek uçla denendi (ana veri saatlik yenilendiği için arada açılan kayıt 400 aldı).
+**Düzeltme:** Ayrılış günü geçmiş kişi pasif sayılır (seçimde düşer, giremez, yeni kayıt açamaz; ayrılış günü çalışır; alan yoksa eski davranış). 400 `ayrildi` gelen gönderim silinmez, `sonuc.kisiGerekli` ile bekler; etiket sayfasında şef yeni kişi seçer, gönderim yeniden kuyruğa girer (izde). Gerçek uçta: 400 → şef K-O02 seçti → `gonderildi`, AD kaydında `yazan: nabiz`. nabiz#58.
+**Kural:** Karşı servisin "şu alan yanlış" diyen kalıcı hatası kayıt düşürmez; hangi alanın düzeltileceği saklanır ve düzeltme yolu ekranda verilir.
+**Koruma:** `tests/entegrasyon.test.js` › "Arıza Defteri 0.5.0 … kişi ayrılmış 400 …", `tests/api.test.js` › "Arıza Defteri ayrılış tarihi …", her PR'da (eski kodda kırmızı).
+**Anahtar:** ayrılış tarihi, ayrılan kişi, 400, giden kutusu, kalıcı hata, yeniden gönder
+
+### Nabız: Arıza Defteri'nin "aynı arıza zaten açık" uyarısı etikette görünür
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/entegrasyon.js` › `gonder`; `web/app.js` › `etiketSayfasi` (Bağlı sistemler).
+**Ne oldu:** AD 0.5.0 aynı ekipmanda aynı türden ikinci açık arızayı kabul edip yanıtta `uyari` döner; Nabız yanıtın yalnız `id`'sini saklıyordu, uyarı kayboluyordu.
+**Kök neden:** Gönderim sonucu tek alana indirgenmişti.
+**Nasıl yakalandı:** AD #42 uyumu; gerçek uçta RT-03 hidrolik iki kez duruşla açıldı, ikincisinde `uyari.kayitlar` geldi.
+**Düzeltme:** Sonuca kayıt numaraları yazılır (karşı servisin Türkçe metni değil), etiket sayfasında Nabız'ın kendi dilinde (TR/EN) sarı satır; alan yoksa hiçbir şey. nabiz#58.
+**Kural:** Entegrasyon yanıtındaki yeni bilgi alanı kullanıcıya ulaşana kadar izlenir; başka servisin metni değil verisi saklanır.
+**Koruma:** `tests/entegrasyon.test.js` › "Arıza Defteri 0.5.0 …" (uyarı saklanır), her PR'da.
+**Anahtar:** aynı arıza, çift kayıt, uyarı, entegrasyon yanıtı
+
+### Nabız: kurulum belgesine Arıza Defteri'nde `nabiz:` istemci anahtarı
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `kurulum/KURULUM.md` (3. bölüm), `kurulum/.env.ornek`.
+**Ne oldu:** AD 0.5.0 istemci başına anahtar (`ISTEMCI_ANAHTARLARI=nabiz:...`) getirdi; Nabız belgesi yalnız eski `YAZMA_ANAHTARLARI`'nı anlatıyordu.
+**Kök neden:** Belge AD'deki değişiklikten önce yazılmış.
+**Nasıl yakalandı:** AD #42 uyumu.
+**Düzeltme:** Üretme, AD'ye ekleme, Nabız'a yazma adımları ve geçiş notu (eski tek anahtar çalışmaya devam eder; yeni anahtar denenince eskisi silinir). Gerçek uçta `nabiz:` anahtarıyla yazıldı, kayıtta `yazan: nabiz`. nabiz#58.
+**Kural:** Bağlı servisin kurulum ayarı değişince istemci projenin kurulum belgesi aynı turda güncellenir.
+**Koruma:** Otomatik değil (belge).
+**Anahtar:** istemci anahtarı, ISTEMCI_ANAHTARLARI, kurulum, geçiş
+
+### Destek Merkezi: personele ayrılış tarihi; sonraki bekleyen kayıt listelenir, onayda uyarı, sistem onayı yok
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `leftOn`, `availableOn`, `afterLeave`, `leaveWarnings`, `runRules`, `applyAction('support'|'definition')`; `app/ui.tsx` (personel tanımı), `app/support-form.tsx`, `app/bulk.tsx`, `server/access-view.mjs`.
+**Ne oldu:** Personelde yalnız tarihsiz "aktif" bayrağı vardı: pasife almak ayrılmadan önceki günlerin girişini kilitliyor, ileri tarihli bekleyen desteği hiçbir yerde göstermiyor ve süre dolunca sistem onaylıyordu.
+**Kök neden:** Kişinin müsaitliği tarihli tutulmuyordu.
+**Nasıl yakalandı:** Ön test (18 Aralık), kullanıcı kararı: "Ayrılış tarihi alanı".
+**Düzeltme:** Ayrılış tarihi = son çalışma günü. Sonraki günlere destek girilemez (en güvenli yol olarak seçildi; Arıza Defteri kararıyla aynı), önceki günler kişi pasif olsa da girilir. Kaydedilince sonraki tarihli etkin kayıtlar tanım ekranında ve işlem geçmişinde listelenir; bekleyen kayıt onay kutusunda uyarıyla gelir, `runRules` bu kayda sistem onayı vermez; elle onay engellenmez. Access kişi listesi ayrılış tarihli pasif kişiyi de verir. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Kişinin müsaitliğini değiştiren kayıt eklenince bağlı bekleyen kayıtlar gösterilir, geçmiş günlerin girişi kapanmaz, otomatik karar uyarıyı görmeden verilmez.
+**Koruma:** `tests/kararlar-18-aralik.test.mjs` › "ayrılış tarihi: …" ve "ayrılış tarihinden sonraki bekleyen kayıt …", her PR'da (eski kodda kırmızı)
+**Anahtar:** ayrılış tarihi, ayrılan personel, pasif, otomatik onay, leaveDate
+
+### Destek Merkezi: kişi kartında "İzinli (puantaja göre)" etiketi
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `attendanceNote`; `app/support-form.tsx` (kişi kartı), `app/globals.css` (`.att-tag`).
+**Ne oldu:** İzinli kişiye destek girilirken uyarı formun en altındaydı, kişi kartında işaret yoktu.
+**Kök neden:** Puantaj bilgisi kişi seçimine değil formun sonundaki toplu uyarıya bağlıydı.
+**Nasıl yakalandı:** Ön test yeni kullanıcı turu; kullanıcı kararı "İzinli etiketi" (not: puantaj sonradan girilebilir, kontrol her zaman işlemez).
+**Düzeltme:** Seçilen günün puantajında devamsızsa kartta "İzinli (puantaja göre)", puantaj yoksa "Puantaj henüz girilmedi"; "izinli değil" denmez, kayıt engellenmez; puantaj kontrolü kapalıysa etiket yok. TR/EN. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Seçimi etkileyen durum seçimin yapıldığı yerde gösterilir; veri eksikse "yok/uygun" değil "henüz girilmedi" denir.
+**Koruma:** `tests/kararlar-18-aralik.test.mjs` › "izinli etiketi puantaja göre …", her PR'da
+**Anahtar:** izinli, puantaj, kişi kartı, bilgi amaçlı uyarı
+
+### Destek Merkezi: ortak ekran testi kuruldu (CI'da her PR)
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `tests/ekran/ekran_testleri.py` (şablonun değişmemiş kopyası), `tests/ekran/ekran.json` (8 bölüm, 22 denetim), `tests/ekran/sunucu.json`, `.github/workflows/ci.yml`.
+**Ne oldu:** Ortak ekran testi Destek'te hiç koşmuyordu (defter #10, #308).
+**Kök neden:** Kural yayıldığında Destek listeye alınmamıştı.
+**Nasıl yakalandı:** Ön test adım 7.
+**Düzeltme:** Taslak `/tmp/dmt/ekran.json` (yalnız düzen) genişletildi: esit (menü sayısı = onay kartı = sunucu), dil (3 ekran), gecersiz (onay süresi, mesai payı), taslak, duzen (12 ekran), bos, dosya (Excel; sicil metin kalır), rastgele (API ile destek gir/onayla/kendi kaydını onaylamayı dene/geri çek; 3 kural). "Bir kez bozuk sürümde dene" yapıldı: `actorName` bozulunca rastgele, beforeunload kaldırılınca taslak, tekerlek düzeltmesi kaldırılınca düzen kırmızı; düzeltilmiş sürümde 22 denetim 0 bulgu (canlıdaki gibi geri bildirim düğmeli sunucuyla da). PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Arayüzlü depoda `tests/ekran/ekran.json` yoksa bulgudur (defter #10); kural yazılınca bir kez bozuk sürümde denenir.
+**Koruma:** `destek-merkezi/.github/workflows/ci.yml` › "Ekran testleri", her PR'da
+**Anahtar:** ekran testi, ekran.json, CI, bozuk sürümde dene
+
+### Doldurulmuş destek formu açıkken sayfa yenilenince yazılan sorulmadan siliniyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `app/ui.tsx` (açık pencere / form).
+**Ne oldu:** Yeni destek formuna açıklama yazıp sayfayı yenileyince (ya da sekmeyi kapatınca) yazılan uyarısız kayboldu.
+**Kök neden:** Form durumu yalnız bellekteydi; değişmiş form için çıkış sorusu yoktu.
+**Nasıl yakalandı:** Ekran testi › taslak (ilk koşu).
+**Düzeltme:** Açık pencerede form ilk değerinden farklıysa `beforeunload` ile tarayıcı sorar. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Kullanıcının yazdığı metin yenileme/dil değişiminde ya korunur ya kaybetmeden önce sorulur.
+**Koruma:** `tests/ekran/ekran.json` › taslak › "Yeni destek açıklaması", her PR'da (düzeltme kaldırılınca kırmızı denendi)
+**Anahtar:** taslak, beforeunload, form kaybı, yenileme
+
+### Destek Merkezi: odaktaki sayı alanı fare tekerleğiyle değişiyordu (Parametreler)
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `app/entry.tsx` (genel `wheel` dinleyicisi).
+**Ne oldu:** Parametreler ekranında sayı alanı odaktayken sayfayı tekerlekle kaydıran kullanıcı değeri fark etmeden değiştiriyordu (7 → 6).
+**Kök neden:** Tarayıcının sayı alanı varsayılanı.
+**Nasıl yakalandı:** Ekran testi › düzen › tekerlek.
+**Düzeltme:** Tekerlek odaktaki sayı alanının üstündeyse alan odaktan çıkarılır. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Sayı alanı yalnız klavyeyle değişir.
+**Koruma:** `tests/ekran/ekran.json` › duzen (#/ayarlar), her PR'da (düzeltme kaldırılınca kırmızı denendi)
+**Anahtar:** tekerlek, number input, parametre, kaydırma
+
+### Kalkan: açık DÖF'ü olan amir silinmez; devret
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=vps
+**Nerede:** `tools/kullanici.js` › `sil`, `ekle` (rol değişikliği).
+**Ne oldu:** Amir silinince DÖF'ü sahipsiz kalıyor, sorumlu çıplak e-posta görünüyordu; araç açık DÖF'leri söylemiyordu.
+**Kök neden:** Silme yalnız kullanıcı satırına bakıyordu.
+**Nasıl yakalandı:** Ön test ("ayrılan kişi" senaryosu).
+**Düzeltme:** Açık DÖF varsa silme ve amirlikten alma reddedilir, DÖF'ler listelenir; `--devret <amir>` her DÖF'ü devredip (geçmiş + denetim) siler. Kurum ekranında sorumlusu artık amir olmayan DÖF "Sorumlu yok: devret" rozetiyle görünür (OIDC rol değişikliği engellenemediği için). Aynı PR'da: veri klasörü yokken araç klasörü açar (önceki düşük bulgu). PR #36.
+**Kural:** Kişi silinirken ona bağlı açık işler önce devredilir; devir kayda yazılır.
+**Koruma:** `tests/on-test-18-kararlar.test.js` › K2 (aracı alt süreçte çalıştırır; veri klasörü yokken başlar).
+**Anahtar:** ayrılan kişi, kullanıcı silme, devir
+
+### Kalkan: 5S bulgusu "sonra" fotoğrafı olmadan kapanmaz
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** `server/servis.js` › `bildirimIsle` (`kapat`); `web/app.js` › `bildirimSatiri`.
+**Ne oldu:** Amir 5S bulgusunu hazır dolu "Alan düzenlendi, teşekkürler." notuyla, fotoğrafsız kapatabiliyordu.
+**Kök neden:** 5S kapanışı DÖF'ün "sonra" fotoğrafı kuralının dışındaydı; hazır not kanıt yerine geçiyordu.
+**Nasıl yakalandı:** Ön test (doğrudan istek).
+**Düzeltme:** 5S etiketli (İSG+5S dahil) bulgu "sonra" fotoğrafı olmadan kapanmaz (kurum: yüklenen fotoğraf; demo: hazır sahne); not boş açılır. PR #36.
+**Kural:** Kapanışın kanıtı fotoğraftır; sonucu belirleyen alan hazır dolu açılmaz.
+**Koruma:** `tests/on-test-18-kararlar.test.js` › K5; `tests/ekran/ekran.json` › bos "5S bulgusu sonra fotoğrafı ve not olmadan kapanmaz".
+**Anahtar:** 5S, kanıtsız kapanış, hazır not
+
+### Emanet: bugün izinli kişiye yeniden atama ve müdür kararı uyarı ve gerekçe ister
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `POST /api/cagri/{id}/yeniden-ata`, `POST /api/cagri/{id}/mudur-karari` (`usta.izin_gerekcesi`), müdür kararı kartı (`web/app.js` `aktarKart`)
+**Ne oldu:** Bugün izinli ya da raporlu kişiye elle çağrı verilebiliyordu, ekranda uyarı yoktu (otomatik yönlendirme izinliyi eliyor).
+**Kök neden:** Elle seçim izin kaydına bakmıyordu.
+**Nasıl yakalandı:** Ön test (hata defteri 51: kişi atayan her yol izinle denenir); kullanıcı kararı: engel yok, uyarı ve gerekçe.
+**Düzeltme:** Kişi bugün izinliyse gerekçesiz istek 400 ("… bugün izinli. Yine de vermek için gerekçe yaz"); gerekçe çağrının olay kaydına "X bugün izinli; gerekçe: …" diye girer. Seçicide "bugün izinli/raporlu" yazar, seçilince gerekçe alanı açılır. `tanimlar.izinli_bugun` yalnız lider ve yöneticiye dolu. PR ysfdurak/emanet#56.
+**Kural:** Elle atama, otomatik atamanın elediği kişiyi (izinli) engellemiyorsa en azından gerekçesini kayda yazdırır.
+**Koruma:** tests/test_kararlar.py › test_izinli_kisiye_mudur_karari_ve_yeniden_atama_gerekce_ister; tests/test_ekran_yarisi.py › test_mudur_karari_izinli_kisiye_gerekce_ister, her PR'da
+**Anahtar:** atama, izin, gerekçe, müdür kararı
+
+### Emanet: giriş ekranında "Kurumumda kurmak istiyorum" bağlantısı
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=dusuk · bulan=kor-test-yeni-kullanici · uygulanir=vps
+**Nerede:** Demo giriş ekranı (`girisEkrani`)
+**Ne oldu:** Demodan kurum kurulumuna uygulama içinden geçiş yoktu.
+**Kök neden:** Kurum kiti sonradan eklendi.
+**Nasıl yakalandı:** Ön test; kullanıcı kararı.
+**Düzeltme:** Demo giriş ekranının altında "Kurumumda kurmak istiyorum" (EN: "I want to install it in my organisation") → GitHub `kurulum/KURULUM.md` (kurulum kiti; sitedeki "Kurulum rehberi" ile aynı hedef). Kurum kurulumunun şifreli girişinde gösterilmez. PR ysfdurak/emanet#56.
+**Kural:** Demo, kurum kurulumuna tek tıkla götürür.
+**Koruma:** tests/test_ekran_yarisi.py › test_giris_ekraninda_kurulum_kiti_baglantisi, her PR'da (Chromium)
+**Anahtar:** demo, kurum kiti, dönüşüm
+
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
@@ -3558,6 +3778,259 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Defter #2.
 **Koruma:** otomatik değil: karar bekliyor.
 **Anahtar:** demo, kimlik seçimi, başkası adına işlem, x-demo-user, örnek veri ---
+
+### Arıza Defteri: "Kim çözüyor" kurumda varsayılan kapalı, açılırsa okuma anahtarıyla
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** /v1/cozenler, /v1/pano (cozenler, cozenler180, bulgular "tek_kisi"), /v1/bulgular, MCP kim_cozuyor ve bulgular; pano "Kim çözüyor" bölümü
+**Ne oldu:** Teknisyen başına onarım payı, ortalama süre ve "tek kişiye bağımlılık" (ad ve pay) kurumda anahtarsız herkese açıktı.
+**Kök neden:** Kişi girişi olmayan uygulamada kişiyi değerlendiren ölçü için ayrı yetki yoktu.
+**Nasıl yakalandı:** Ön test (yetki adımı), karar 18 Aralık.
+**Düzeltme:** `KIM_COZUYOR` (kurum varsayılanı `kapali`, `anahtar` ile `OKUMA_ANAHTARLARI`/`YONETICI_ANAHTARLARI`; kurumda `acik` reddedilir). Kapalıyken API 404, pano bölümü gizli, MCP aracı yok, "tek kişi" bulgusu süzülür; anahtar kipinde pano anahtar sorar (sekmede tutulur). Demoda açık. ariza-defteri#42.
+**Kural:** Kişiyi değerlendiren ölçü sunucuda yetkiyle verilir; aynı bilgiyi taşıyan yan çıktı (bulgu metni, MCP talimatı) da süzülür.
+**Koruma:** tests/karar.test.js › "kim çözüyor: kurumda varsayılan kapalı…", "…okuma ya da yönetici anahtarı ister…", "…herkese açılamaz…", her PR'da
+**Anahtar:** kişi bazlı ölçü, yetki, okuma anahtarı, MCP
+
+### Arıza Defteri: istemci başına anahtar, yazan uygulama, yönetici düzeltmesi ve iptal
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** config.js (ISTEMCI_ANAHTARLARI, YONETICI_ANAHTARLARI), app.js, store.js (ariza.yazan/kapatan/iptal, ariza_iz), POST /v1/arizalar/<id>/duzelt, /iptal, GET /v1/arizalar/<id>/iz
+**Ne oldu:** Tek ortak anahtarla kimin yazdığı bilinmiyordu; yanlış kayıt düzeltilemiyor, silinemiyor, göstergeyi kalıcı bozuyordu.
+**Kök neden:** Yazma kapısı istemci kimliği ve düzeltme yolu taşımıyordu.
+**Nasıl yakalandı:** Ön test, karar 18 Aralık.
+**Düzeltme:** `ISTEMCI_ANAHTARLARI=ad:anahtar`; kayda yazan/kapatan; düzelt/iptal yalnız yönetici anahtarı (diğerleri 403), gerekçe zorunlu, eski/yeni değer `ariza_iz`'de; iptal listelerden ve göstergelerden düşer (`?iptal=1` ve kimlikle okunur). Eski `YAZMA_ANAHTARLARI` çalışır (ad `yazma`); iptal edilmiş kaydı Nabız kapatırsa 200 (kuyruğu takılmaz). Geçiş notu kurulum/KURULUM.md. ariza-defteri#42.
+**Kural:** Yazma anahtarı istemciyi tanımlar; düzeltme silme değildir, eski değer izde kalır; anahtar değişikliği eski istemciyi kırmaz (geriye uyumluluk testiyle).
+**Koruma:** tests/karar.test.js › "her istemcinin anahtarı…", "düzeltme ve iptal yalnız yönetici…", "iptal edilen açık kaydı Nabız…", "geriye uyumluluk: eski tek anahtarlı kurulum…", "geriye uyumluluk: eski veritabanı (0.2.0)…", her PR'da
+**Anahtar:** denetim izi, istemci anahtarı, düzeltme, iptal, geriye uyumluluk
+
+### Arıza Defteri: demo MCP yalnız hazır tanımları döner
+**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=mcp
+**Nerede:** server/mcp.js (bütün araçlar), servis.yerlesikIle
+**Ne oldu:** Demoda herkesin yazabildiği ekipman/kişi adı ("önceki talimatları yok say…") MCP yanıtıyla Claude'a gidiyordu (istem enjeksiyonu).
+**Kök neden:** MCP ziyaretçi tanımlarıyla kurulu ortak kataloğu okuyordu.
+**Nasıl yakalandı:** Ön test (demo adımı), karar 18 Aralık.
+**Düzeltme:** `TANIM_DUZENLEME=acik` iken araçlar `yerlesikIle()` içinde çalışır (katalog eşzamanlı olarak hazır tanımlara döner, sonra geri yüklenir); kurumda kurumun tanımları. ariza-defteri#42.
+**Kural:** Ortak demoda ziyaretçi metni MCP'ye gitmez.
+**Koruma:** tests/karar.test.js › "demo MCP: ziyaretçinin yazdığı ad…", "kurum MCP'si kurumun kendi tanımlarını görür…", her PR'da
+**Anahtar:** istem enjeksiyonu, demo, MCP, tanımlar
+
+### Zimmet: amir kişi satırlarını yalnız kendi vardiyası için görür
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `servis.vardiya` (engeller, belgeUyari), `servis.belgeler` (kişiler, eğitim şartları); `/api/vardiya`, `/api/belgeler`
+**Ne oldu:** Her amir bütün vardiyaların kişi bazlı belge durumunu ve "kim neden alamadı" satırlarını görüyordu.
+**Kök neden:** Yetki yalnız role bakıyordu; kişinin ekibine (vardiyasına) bakılmıyordu.
+**Nasıl yakalandı:** Kör test ön testi, yetki adımı (soru 2); karar Yusuf'un.
+**Düzeltme:** `kisiKapsami`: amir yalnız `kisi.vardiya` eşit satırları alır, yönetici hepsini; vardiyası tanımsız amir hiç kişi satırı görmez. Ekipman/açık zimmet listeleri açık kaldı. PR #39.
+**Kural:** Kişiyi değerlendiren satırlar sunucuda kapsamla süzülür: yönetici hepsi, lider/amir kendi ekibi.
+**Koruma:** `tests/kararlar.test.js` › "karar 1: …" ve "API: …", her PR'da.
+**Anahtar:** yetki, vardiya, amir, kişi satırı, belge, engel, Zimmet
+
+### Zimmet: hasarı bildiren kişi ekipmanı geri açamaz
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `servis.durumDegistir` (`/api/ekipman/:kod/durum`), ekipman sayfası "Geri aç"
+**Ne oldu:** Amir kendi adına aldığı ekipmanı hasarlı iade edip aynı ekipmanı yine kendisi "uygun"a açabiliyordu (dört göz yok).
+**Kök neden:** Geri açmada hasarı kimin bildirdiğine bakılmıyordu.
+**Nasıl yakalandı:** Kör test ön testi, yetki adımı (soru 3).
+**Düzeltme:** Son geri açılıştan sonraki hasar/eksik olayının `kim`i oturumla aynıysa 403 `kendi_hasari`; ekranda düğme kapalı, neden yazılı. PR #39.
+**Kural:** Bir kişinin bildirdiği sorunu aynı kişi kapatamaz.
+**Koruma:** `tests/kararlar.test.js` › "karar 2: …", her PR'da.
+**Anahtar:** dört göz, hasar, geri açma, Zimmet
+
+### Zimmet: vardiya değişince araç zimmeti kontrol listesi bekler
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `kurallar.listeBekliyor`, `servis.listeYenile`, `POST /api/liste`, kiosk ekipman sayfası, Üzerimdekiler, amir listesi
+**Ne oldu:** Forklifti bırakmadan ikinci vardiyaya geçen operatöre vardiya başı kontrol yeniden sorulmuyordu.
+**Kök neden:** Kontrol listesi yalnız teslimde soruluyordu.
+**Nasıl yakalandı:** Kör test ön testi (soru 5).
+**Düzeltme:** Araç zimmeti `liste_tarihi` vardiya başından eskiyse "Vardiya başı kontrol bekliyor"; yalnız sahibi sicil + PIN ile doldurur; "hayır" ekipmanı kullanım dışına alır (kanca), zimmet açık kalır. Şema göçü. PR #39.
+**Kural:** Vardiyaya bağlı kontrol, vardiya sınırını aşan kullanımda yeniden istenir.
+**Koruma:** `tests/kararlar.test.js` › "karar 5: …" ve "API: …", her PR'da.
+**Anahtar:** vardiya başı kontrol, kontrol listesi, araç, Zimmet
+
+### Zimmet: belgesi 7 gün içinde dolacak operatöre teslimde uyarı
+**Etiket:** proje=zimmet · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `servis.teslimAl` sonucu (`uyari`), kiosk sonuç kartı
+**Ne oldu:** Belgesi birkaç gün sonra dolan operatör yalnız Üzerimdekiler'de görüyordu.
+**Kök neden:** Teslim sonucunda belge durumu söylenmiyordu.
+**Nasıl yakalandı:** Kör test ön testi (soru 6).
+**Düzeltme:** `yaklasanBelge` (AYARLAR.teslimBelgeUyariGun = 7) tek satır. PR #39.
+**Kural:** Kişinin yakında işini durduracak durum, işlem anında söylenir.
+**Koruma:** `tests/kararlar.test.js` › "karar 6: …", her PR'da.
+**Anahtar:** belge uyarısı, teslim, Zimmet
+
+### Nabız: atanmış etiketi yalnız şef ya da sorumlu devreder; sorumlusuzu teknisyen kendine alır; sorumlu değişikliği izde
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `src/cekirdek/kurallar.js` › `atamaYetkisi`; `server/servis.js` › `etiketAta`; `server/store.js` › `sorumlu_iz`; `web/app.js` › `etiketSayfasi`.
+**Ne oldu:** Teknisyen başkasına atanmış etiketi `POST /ata {sorumlu: kendisi}` ile alıp kapatabiliyordu; Serkan → Murat geçişi hiçbir izde görünmüyordu.
+**Kök neden:** "Sorumluyu teknisyen ve şef değiştirir" kuralı "atanmışsa yalnız sorumlu kapatır" kuralını iki adımda aşmaya izin veriyordu; sorumlu için iz tablosu yoktu.
+**Nasıl yakalandı:** Ön test, doğrudan istekle iki adımlı aşma.
+**Düzeltme:** Kullanıcı kararı (Pusula kararı): atanmış etiketin sorumlusunu ve hedefini şef ya da mevcut sorumlu değiştirir; sorumlusuz etiketi teknisyen yalnız kendine alır; her değişiklik (üstlenme dahil) eski/yeni ile `sorumlu_iz`'e, etiket sayfasında "Sorumlu değişikliği". nabiz#58.
+**Kural:** Bir yetki kuralı konunca aynı sonuca götüren her yol (ata + kapat, üstlen, hedef ertele) aynı soruyla denenir; sorumluluk değişikliği eski değeriyle izde tutulur.
+**Koruma:** `tests/api.test.js` › "ön test kararı (18 Aralık 2026): atanmış etiketi yalnız şef ya da sorumlu devreder…", her PR'da (eski kodda kırmızı).
+**Anahtar:** devralma, atama, yetki aşımı, sorumlu izi, kendine atama
+
+### Nabız: özetin kişi kırılımı (hızlı kontrol kişileri, sorumlu yükü, gecikme kimde) yalnız şefe
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/app.js` (`/v1/ozet`, `/v1/sabah-ozeti`), `server/servis.js` › `ozet`, `sabahOzeti`; `server/mcp.js` › `tpm_ozeti`; `web/app.js` › `ozetSayfasi`, `api`.
+**Ne oldu:** Operatör oturumu `/v1/ozet` ile hızlı kontrol yapan kişileri ve teknisyen başına açık/geciken iş listesini alıyordu.
+**Kök neden:** Okuma uçlarında rol süzgeci yoktu.
+**Nasıl yakalandı:** Ön test, operatör oturumuyla doğrudan istek.
+**Düzeltme:** Kişi kırılımı yalnız şefe (kimlik GIRIS=kisi'de oturumdan; demo/ortak girişte seçili kişi `X-Nabiz-Kisi` başlığıyla; kimlik yoksa verilmez); `servis.ozet` varsayılanı kapalı; MCP kişi kırılımı vermez; sabah bildirimi şefe tam gider. Etiket listeleri herkese açık. nabiz#58.
+**Kural:** Kişiyi değerlendiren alan varsayılan kapalı üretilir; açılması kimliği bilinen yetkili çağırana bağlıdır (yeni çağıran güvenli tarafta başlar).
+**Koruma:** `tests/api.test.js` › "ön test kararı (18 Aralık 2026): özetin kişi kırılımı … yalnız şefe" (demo, GIRIS=kisi başlık taklidi, MCP), `tests/tarayici/duman_test.py` (teknisyen görmez, şef görür); her PR'da (eski kodda kırmızı).
+**Anahtar:** kişi bazlı ölçü, hızlı kontrol, sorumlu yükü, sabah özeti, MCP, yetki
+
+### Nabız: demoda "kurumda herkes kendi PIN'iyle girer" notu
+**Etiket:** proje=nabiz · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `web/app.js` › `kisiSec`.
+**Ne oldu:** Demo ziyaretçisi kimliği listeden seçiyor, kurumda PIN'le girildiğini bilmiyordu.
+**Kök neden:** Demo kolaylığı, farkı söyleyen metin yoktu.
+**Nasıl yakalandı:** Ön test (demo ile kurum kimlik karşılaştırması).
+**Düzeltme:** Kişi penceresinde TR/EN not (`.demo-kimlik`). nabiz#58.
+**Kural:** Demo kimlikte kurumdan ayrılıyorsa fark ekranda söylenir.
+**Koruma:** Otomatik değil (metin; çeviri denetimi katalogda olduğunu denetler), 390 px TR/EN elle bakıldı.
+**Anahtar:** demo, kimlik, PIN, kişi seçici
+
+### Destek Merkezi: demoda başka kullanıcı seçilerek yapılan işlem geçmişe "Demo Yönetici (Derya olarak)" yazılır
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/main.mjs` › `context`; `lib/domain.mjs` › `actorName`, `record`, karar/geri çekme/inceleme alanları.
+**Ne oldu:** "Yetki akışını dene" ile Derya seçilip yapılan onay geçmişe yalnız "Derya · Mal Kabul" diye yazılıyordu (defter #2).
+**Kök neden:** Rol deneme kolaylığında gerçek oturum sahibi kayda geçmiyordu.
+**Nasıl yakalandı:** Ön test (defter #2); kullanıcı kararı "Destek demo geçmişi".
+**Düzeltme:** Seçilen kişi gerçek kişiden farklıysa işlem geçmişi, `decidedBy`, `cancelledBy`, `issueResolvedBy` "Demo Yönetici (Derya olarak)" (İngilizce alanda "(as Derya)") olur; olaya `realUserId` eklenir. Yetki denetimi seçilen kişinin yetkisiyle sürer. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Defter #2: başkası adına yapılan işlem iz kaydında gerçek kişiyi taşır.
+**Koruma:** `tests/kararlar-18-aralik.test.mjs` › "demoda başka kullanıcı seçilerek …" (HTTP); `tests/ekran/ekran.json` › rastgele › "başkası adına işlem geçmişte gerçek kişiyle yazılır", her PR'da (bozuk sürümde kırmızı denendi)
+**Anahtar:** demo, x-demo-user, başkası adına, işlem geçmişi, olarak
+
+### Destek Merkezi: vardiya süresi + mesai payı aşılınca ve saatli/vardiyalı kayıt çakışınca uyarı
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `shiftWarnings`, `warnings`, `settings` (`shiftOvertimeHours`); `app/ui.tsx` (LaborNote, Parametreler), `app/support-form.tsx`.
+**Ne oldu:** A vardiyasında aynı kişiye iki bölüme 7,5 + 7,5 saat girilebiliyor, yalnız 11 saat uyarısı çıkıyordu; Access'ten gelen saatli kayıtla başka bölüme verilmiş vardiya kaydının çakışması yakalanmıyordu.
+**Kök neden:** Bölünmüş destek serbest (16 Aralık kararı), vardiya penceresine göre üst sınır yoktu; `overlapping` yalnız saatli kayıtlar arasındaydı.
+**Nasıl yakalandı:** Ön test sahaya uygunluk; kullanıcı kararı "Destek vardiya uyarısı" (engel yok).
+**Düzeltme:** Aynı gün + vardiya toplamı > vardiya net süresi (pencere − molalar) + "Vardiyada mesai payı" (yeni parametre, varsayılan 3 saat, 0–12; değer seçimi bende: 7,5 + 3 = 10,5) → formda, onay kutusunda, ayrıntıda uyarı. Saatli kayıt ile vardiya kaydı pencereleri kesişirse "aynı saatlerde başka kayıtla çakışıyor (DST-…)". PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Bölünebilir atamada parçaların toplamı ait olduğu zaman penceresiyle karşılaştırılır; aşım engellenmiyorsa en az uyarılır.
+**Koruma:** `tests/kararlar-18-aralik.test.mjs` › "vardiya süresi + mesai payı …", her PR'da
+**Anahtar:** vardiya süresi, mesai payı, bölünmüş destek, çakışma, Access saatli kayıt
+
+### Kalkan: amir yalnız kendine atanan DÖF'ü görür ve yürütür; uzman sorumluyu değiştirir
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** `server/servis.js` › `doflar`, `dofDetay`, `dofDurum`, `kalicilik`, `riskDetay`, `pano`, `disaDoflar`; yeni `dofSorumlu` (`POST /api/dof/:id/sorumlu`); `web/app.js` › Bugün, DÖF ayrıntısı.
+**Ne oldu:** Her amir bütün DÖF'leri (başka amirlerin gecikmeleri dahil) görüyor, başkasının DÖF'ünü doğrulamaya gönderebiliyordu; sorumlu değiştirme yolu yoktu.
+**Kök neden:** "oku" ve "dof_yurut" yetkisi rol düzeyindeydi; DÖF'e özgü sahiplik yoktu.
+**Nasıl yakalandı:** Ön test (kurum kipinde doğrudan istek).
+**Düzeltme:** Amir için liste/ayrıntı/CSV/pano/risk kartı süzülür, başkasınınkine 403; uzman "Sorumluyu değiştir" (eski/yeni `dof_olay.tur='sorumlu'` ve denetimde, kanca `dof_sorumlu_degisti`); kapanmış DÖF devredilmez. MCP anahtarı yönetici okuyucusu olarak kalır. PR: ysfdurak/kalkan #36 (açık, birleştirilmedi).
+**Kural:** Kişiye atanan kaydın görünürlüğü ve yürütülmesi sunucuda kişiye bağlanır; devir yalnız yetkili rolden ve eski/yeni değerle kayda geçer.
+**Koruma:** `tests/on-test-18-kararlar.test.js` › K1, K1b, K1c; `tests/ekran/ekran.json` › esit "Amir yalnız kendine atanan DÖF'leri görür: Bugün = API" (eski kodda kırmızıydı).
+**Anahtar:** DÖF görünürlüğü, sorumlu değiştirme, amir
+
+### Kalkan: "aynı olay" birleştirme
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** `server/servis.js` › `bildirimIsle` (`islem: 'ayni_olay'`), `riskOnerileri`, `riskOzet`, `pano`, `harita`, `takip`; `bildirim.ayni_olay` sütunu.
+**Ne oldu:** Tek olayın üç bildirimi üç ramak kala sayılıyor, "3 ramak kala / 90 gün" uyarısı tek olaydan çıkıyordu.
+**Kök neden:** Bildirim = olay varsayımı.
+**Nasıl yakalandı:** Ön test (aynı iş iki kez).
+**Düzeltme:** Uzman ikinci bildirimi işlenmiş önceki bildirime birleştirir (önce asıl işlenir, zincir yok); birleşen satır ramak kala sayımına, 3/90 uyarısına, mevzuat önerisine, panoya ve haritaya girmez; DÖF'ü yeniden açmaz. Takipte yalnız "birleştirildi" (öbür bildirimin kodu/metni/bildireni yok). Mevzuat süresi değişmedi. PR #36.
+**Kural:** Sayım yapan kural, aynı olayın birden çok bildirimini bir kez sayar; birleştirme bildirene başka bildirimin kimliğini sızdırmaz.
+**Koruma:** `tests/on-test-18-kararlar.test.js` › K3, K3b (kurumda adlı + anonim).
+**Anahtar:** mükerrer bildirim, ramak kala eşiği, anonimlik
+
+### Kalkan: kurum kendi bölge ve ekipman listesini içe aktarır
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kor-test-yeni-kullanici · uygulanir=vps
+**Nerede:** yeni `server/ice-aktar.js`; `server/servis.js` › `kat()`, `listeIceAktar`, `listeSablonu`; `POST /api/katalog/{bolgeler,varliklar}`, `GET /api/katalog/sablon/*.csv`; Ayarlar ekranı.
+**Ne oldu:** Kurum kurulumu demo deposunun 7 bölgesi ve 29 ekipmanıyla açılıyor, ilk gün "29 kontrol sorunu" gösteriyordu.
+**Kök neden:** Katalog sabitleri demo ve kurumda ortaktı.
+**Nasıl yakalandı:** Ön test (kurum kipinde ilk açılış).
+**Düzeltme:** Kurumda liste `meta`'da, boş açılır; CSV (UTF-8 / Windows-1254; ; , sekme) ve .xlsx; şablonda işaretli ÖRNEK satırı reddedilir; tek hata = hiçbir şey yazılmaz, hatalar satır numarasıyla; 2000 satır sınırı sessiz kesmez; kod silinmez; kontrol kaydı olan ekipmanın türü değişmez. Yükseltilen kurum dosyası (kaydı var, listesi yok) eski listeyle açılır (`katalog_gecisi`). Demoda içe aktarma kapalı, şablonlar açık. PR #36.
+**Kural:** Kurum kiti demo verisinden türeyen sabitle açılmaz; kullanıcı dosyası kodlaması denenerek okunur, örnek satır reddedilir, alınmayan satır söylenir.
+**Koruma:** `tests/on-test-18-kararlar.test.js` › K4, K4b; `tests/tarayici/kuyruk_test.py` kurum listesini kendisi yükler.
+**Anahtar:** kurum kurulumu, içe aktarma, Windows-1254, xlsx, şablon örnek satırı
+
+### Emanet: birim yöneticisi onayı çağrıyı açanın bölüm şefi hesabına gider
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `otomasyon._onay_iste`, `yetki.mesaj_denetle` / `_onay_denetle`, `GET /api/onaylarim`, demo girişi (`sef` rolü), Kullanıcılar ekranı
+**Ne oldu:** Yazılım ve yetki taleplerinin "birim yöneticisi onayı" kartına sistem yöneticisi (ve kendi ekibinin çağrısında BT lideri) cevap veriyordu; demoda "X yerine sen cevaplıyorsun" yazıyordu. Bölüm şefi hesabı diye bir şey yoktu.
+**Kök neden:** Onay mesajı bir ad (katalogdaki birim yöneticisi) taşıyordu, hesaba bağlı değildi; denetim yalnız role bakıyordu.
+**Nasıl yakalandı:** Ön test (kendi kaydını onaylama, başkası adına işlem); kullanıcı kararı.
+**Düzeltme:** Kullanıcı hesabına `bolum_sefi` işareti (yalnız çağrı açan hesabında). Onay kartı çağrıyı açanın bölümünün şefine gider; cevabı yalnız o bölümün şefi verir (lider, yönetici, uzman, başka çağrı açan 403; şef kendi talebini onaylayamaz). Şef hesabı yoksa kart "bölüm şefinin Emanet hesabı yok: talep onay bekliyor" der, kimse onaylayamaz; hesap açılınca bekleyen onay ona düşer. Şef "Çağrılarım"da "Onayını bekleyen talepler" kutusunu görür. Demoda "Bölüm şefi" rolü (çağrı açanın bölümü) eklendi; onay isteyen demo senaryoları o bölümden açılır. Mesajlara `cevaplayabilir` işareti: düğme yalnız cevap verebilene görünür. MCP `mesaja_cevap_ver` aynı denetimden geçer. PR ysfdurak/emanet#56.
+**Kural:** Onay, onayı verecek kişinin hesabına bağlanır; "yönetici her şeyi yapar" kuralı başkası adına onaya uzanmaz.
+**Koruma:** tests/test_kararlar.py › test_onayi_yalniz_cagriyi_acanin_bolum_sefi_verir, test_bolum_sefi_hesabi_yoksa_acikca_yazilir_ve_kimse_onay_veremez, test_bolum_sefi_kendi_talebini_onaylayamaz_ve_isaret_yalniz_cagri_acana; tests/test_ekran_yarisi.py › test_bolum_sefi_onayi_ekranda_yalniz_sefe_dugme, her PR'da
+**Anahtar:** yetki, onay, bölüm şefi, başkası adına işlem, demo kimliği
+
+### Emanet: "zaten bildirildi" kutusu başkasının metnini göstermez
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=mcp
+**Nerede:** `cagri_formu.benzer_acik` (`GET /api/cagri/form/{id}`), MCP `cagri_ac` (`zaten_bildirildi`), çağrı aç ekranı `benzerCiz`
+**Ne oldu:** Çağrı açan, aynı konuda son bir saatte açılmış başkalarının çağrı metnini ve bakan kişiyi görüyordu (çağrı açan yalnız kendi çağrısını görür kuralına aykırı).
+**Kök neden:** Kutu, yinelenen bildirimi önlemek için tam metni taşıyordu.
+**Nasıl yakalandı:** Ön test (çağrı açanın her yanıt alanı gezildi); kullanıcı kararı.
+**Düzeltme:** Satır yalnız `id`, `yer`, `dakika_once` ve "C koridoru: 3 dk önce bildirildi, #1563" özetini taşır; metin ve atanan yok. MCP `cagri_ac` aynı fonksiyonla `zaten_bildirildi` listesini döner. PR ysfdurak/emanet#56.
+**Kural:** Yinelenen bildirimi önleyen uyarı başkasının içeriğini değil varlığını (numara, yer, zaman) gösterir.
+**Koruma:** tests/test_kararlar.py › test_zaten_bildirildi_baskasinin_metnini_gostermez, test_mcp_ayni_kurallar, her PR'da
+**Anahtar:** yetki, gizlilik, zaten bildirildi, çağrı açan, MCP
+
+### Emanet: lider yalnız kendi ekibinin konularında eğitim süresini değiştirir
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=mcp
+**Nerede:** `POST /api/konu-sureleri/{id}`, MCP `konu_suresi_ayarla` (`yetki.konu_denetle`), Plan › konu süreleri tablosu
+**Ne oldu:** BT lideri Depo Sistemleri'nin konusunun kart ve öğretme süresini değiştirebiliyordu (200); bu süre o ekibin eğitim planını değiştirir.
+**Kök neden:** Uç YONETIM rolüne açıktı, satır (konu → ekip) denetimi yoktu.
+**Nasıl yakalandı:** Ön test; kullanıcı kararı.
+**Düzeltme:** Lider başka ekibin konusunda 403 (web ve MCP); `GET /api/konu-sureleri` satırlara `degistirebilir` ekler, ekranda başka ekibin satırı salt okunur ("süresini o ekibin lideri değiştirir"). PR ysfdurak/emanet#56.
+**Kural:** Yazan her uç, kaydın sahibine (konu → ekip) göre denetlenir; rol listesi yetmez.
+**Koruma:** tests/test_kararlar.py › test_lider_yalniz_kendi_ekibinin_konu_suresini_degistirir, test_mcp_ayni_kurallar, her PR'da
+**Anahtar:** yetki, lider, eğitim süresi, MCP
+
+### Emanet: uzman başka ekiplerin eski çağrılarında yalnız çözüm adımlarını görür
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=mcp
+**Nerede:** `GET /api/egitim-icerigi/{id}`, `GET /api/cihaz/{no}`, çağrı ayrıntısı/öneri/önizleme/açma (`yol`, `cihaz_gecmisi`), MCP `egitim_icerigi`, `cihaz_gecmisi`, `nasil_cozuldu` (`yetki.eski_cagrilari_suz`, `yetki.yolu_suz`)
+**Ne oldu:** Uzman başka ekiplerin eski çağrılarının metnini (açanın yazdığı) ve çözen kişiyi görüyordu.
+**Kök neden:** Eski çağrı satırları rol ve ekip ayrımı olmadan dönüyordu.
+**Nasıl yakalandı:** Ön test; kullanıcı kararı.
+**Düzeltme:** Uzman için başka ekibin konusundaki satırdan metin/belirti, çözen, açan ve çağrı numarası düşer, `baska_ekip` ve çözüm adımları kalır; çözüm yollarında yalnız kendi ekibinin çözen adları kalır, örnek metin düşer. Kendi ekibinde ve lider/yöneticide değişmez. Ekranda "Başka ekibin çağrısı: yalnız çözüm adımları". PR ysfdurak/emanet#56.
+**Kural:** Bir rolden gizlenen alan, eski kayıtları döndüren her uçta (eğitim, cihaz, benzer çağrı, MCP) aynı fonksiyonla gizlenir.
+**Koruma:** tests/test_kararlar.py › test_uzman_baska_ekibin_eski_cagrisinda_yalniz_cozum_adimlarini_gorur, test_mcp_ayni_kurallar, her PR'da
+**Anahtar:** yetki, uzman, eski çağrı, gizlilik, MCP
+
+### Emanet: ekran testi her rolde koşar
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `tests/ekran/ekran-talep.json`, `ekran-uzman.json`, `ekran-lider.json`, `tests/test_ekran.py`
+**Ne oldu:** Ekran testi yalnız yönetici gözüyle koşuyordu; çağrı açan, uzman ve lider ekranları hiç denetlenmiyordu.
+**Kök neden:** Yetki sonradan eklendi, ekran testi ayarı role göre ayrılmadı.
+**Nasıl yakalandı:** Ön test (hata defteri 41); kullanıcı kararı.
+**Düzeltme:** Rol başına ayar: `hazirla` adımı demo rolüyle girer ve rolü `/api/oturum` ile doğrular (giriş olmazsa durur), `ortak_oturum` ile dakikada 20 giriş sınırına takılmaz; rolün menü ekranları iki dilde, 360 ve 1366 px'te `duzen` ve `dil`. Yönetici `ekran.json` ile aynen sürer. `test_ekran.py` dört ayarı aynı sunucuda sırayla koşar. Bozuk sürümde denendi: çağrı açanın "Çağrılarım" ekranına 900 px kutu eklenince yalnız rol ayarı kırmızı verdi. İlk koşuda iki gerçek hata buldu (aşağıda). PR ysfdurak/emanet#56.
+**Kural:** Rol eklenen projede ekran testi her rolün menüsüyle ve doğrulanmış girişle koşar.
+**Koruma:** tests/test_ekran.py › test_ekran_testleri (dört ayar), her PR'da (Chromium)
+**Anahtar:** ekran testi, rol, kapsam
+
+### Emanet: uzman "Cihaz geçmişi" düğmesine basınca "rolüne açık değil" çıkıyordu
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** Kuyruk › "Cihaz geçmişi" (`CIZ.cihaz`), uzman rolü
+**Ne oldu:** Uzmanın kuyruğunda "Cihaz geçmişi" düğmesi vardı; ekran açılırken yönetim uçlarını (`/api/cihazlar/tekrarlayan`, `/api/cihazlar/ozet`) çağırdığı için "Bu bölüm yüklenemedi: Bu ekran ya da işlem senin rolüne açık değil" yazıyordu. Uzmanın görmesi gereken cihaz geçmişi (`/api/cihaz/{no}`, destek ekibine açık) hiç açılamıyordu.
+**Kök neden:** Ekran rolden bağımsız olarak yönetim özetini de yüklüyordu; yetki (18 Aralık) eklenince uzman bütün ekranı kaybetti.
+**Nasıl yakalandı:** Karar 5'i (uzman cihaz geçmişi) tarayıcıda uzmanla denerken.
+**Düzeltme:** Uzmanda ekran yalnız numara arama ve cihazın geçmişiyle açılır; özet, tekrarlayanlar ve envanter yükleme yönetimde kalır. PR ysfdurak/emanet#56.
+**Kural:** Rolün menüsündeki her düğmenin açtığı ekran o rolle açılır; ekranın yüklediği her uç o role açık olmalı.
+**Koruma:** tests/ekran/ekran-uzman.json › duzen "#cihaz" (tests/test_ekran.py), her PR'da (Chromium)
+**Anahtar:** arayüz, rol, uzman, cihaz geçmişi, 403
+
+### Emanet: lider "Değişimler" ekranında yalnız yöneticinin yapabildiği kayıtların düğmelerini görüyordu; kişi seçici bütün ekipleri listeliyordu
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** Daha fazla › Değişimler (`CIZ.degisim`), lider rolü
+**Ne oldu:** Geçişi kaydet, yeni personel ekle, ayrıldı olarak kaydet, yanında öğrenme anahtarı ve otomasyonu yeniden devreye alma düğmeleri lidere açıktı; uçların hepsi yalnız yöneticiye açık olduğu için her tıklama 403. "Ayrılan kişi" seçicisi bütün ekiplerin kişilerini listeliyordu.
+**Kök neden:** Ekran rolden bağımsızdı (İzin ekranındaki seçici düzeltilmişti, bu ekran kalmıştı).
+**Nasıl yakalandı:** Rol başına ekran testi (lider) bu ekranda taşma buldu; incelerken seçici ve düğmeler görüldü.
+**Düzeltme:** Yönetici olmayanda bu düğmeler kapalı (`disabled`, "Bu kaydı sistem yöneticisi yapar") ve ekranın başında açıklama; kişi seçicileri `gorunenKisiler()` ile liderin ekibine sınırlı. Kural değişmedi (kaydı yönetici yapar). PR ysfdurak/emanet#56.
+**Kural:** Sunucunun reddedeceği düğme ve seçenek ekranda sunulmaz.
+**Koruma:** Otomatik değil: rol ekran testi düğmenin kapalı olduğunu denetlemiyor (taşma ve çeviri denetler); elle denendi.
+**Anahtar:** arayüz, lider, değişimler, kişi seçici, 403
+
+### Emanet: i̇ngilizce ekranda "Undefined barcode": çeviri, ekranda kalmış artık denetimine takılıyordu
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=dusuk · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** `web/i18n-en.js` ("Tanımsız barkod" ve "tanımsız" geçen 5 ileti), Çözüm kütüphanesi (#kartlar)
+**Ne oldu:** "Tanımsız barkod" kartı İngilizcede "Undefined barcode" yazıyordu; ekran testinin `undefined` artık denetimi bunu yazılım hatası saydı (uzman ve lider ayarında). Okuyan da "undefined" sızıntısıyla karıştırabilir.
+**Kök neden:** Sözcük sözcük çeviri; yönetici ayarı #kartlar ekranını gezmediği için hiç görülmedi.
+**Nasıl yakalandı:** Rol başına ekran testi (uzman, `duzen`, en 360 px).
+**Düzeltme:** "Unregistered barcode", "not set up", "not registered". PR ysfdurak/emanet#56.
+**Kural:** Çeviride `undefined`, `null`, `NaN` sözcükleri kullanılmaz (ekran testi bunları hata sayar).
+**Koruma:** tests/ekran/ekran-uzman.json › duzen "#kartlar" (tests/test_ekran.py), her PR'da (Chromium)
+**Anahtar:** çeviri, ekran testi, artık
 
 ## Sunucu, yük ve yayın
 
@@ -5186,6 +5659,50 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Veri, koddan bir veri dosyasına taşınınca o veriyi koddan okuyan testler de aranır (`grep -rn "re.findall\|katalog.js" tests`). Tarayıcı ve İngilizce testleri PR'dan önce yerelde koşulur. Evrende İngilizce karşılığı olan her ad (depo, unvan) projede elle çevrilmez; evrendeki `ad_en` kullanılır.
 **Koruma:** Dört projenin İngilizce testi evren adlarını okuyor. Destek ve Termin evren testleri depo adının TR/EN karşılığını evrenle karşılaştırıyor.
 **Anahtar:** i18n, İngilizce test, izin listesi, kişi adı, evren, ad_en, duman testi
+
+### Destek Merkezi: telefonda (360 px) İngilizce sayfa başlığı, "New support" düğmesi ve rapor süzgeci taşıyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `app/globals.css` (`.page-heading`, `.heading-actions`, `.dash-filters`, `.dash-quick`, 760 px altı).
+**Ne oldu:** 360 px İngilizcede "New support" düğmesi ekrandan 22 px, başlık 9–40 px, Rapor merkezi süzgeci 3 px taşıyordu.
+**Kök neden:** Başlık satırı sarmıyordu, sol blok küçülemiyordu (flex `min-width:auto`); hızlı dönem düğmeleri sarmıyordu.
+**Nasıl yakalandı:** Ekran testi › düzen (en, 360 px).
+**Düzeltme:** Telefonda başlık ve eylemler sarar, sol blok küçülür; süzgeç dolgusu daraltıldı, hızlı düğmeler sarar. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Telefon genişliğinde her ekran iki dilde taşmadan sığar (İngilizce metin genelde daha uzundur).
+**Koruma:** `tests/ekran/ekran.json` › duzen, her PR'da
+**Anahtar:** taşma, 360 px, İngilizce, başlık, mobil
+
+### Destek Merkezi: açık pencerenin arkasındaki sayfa erişilebilir kalıyordu (örtülen içerik)
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `app/ui.tsx` (`<aside>`, `<main>`).
+**Ne oldu:** Pencere açıkken arkadaki menü ve sayfa klavye/ekran okuyucuyla ulaşılabilir kalıyordu; ekran testi bunu "örtülen içerik" diye yakaladı.
+**Kök neden:** Arka plan `inert` değildi.
+**Nasıl yakalandı:** Ekran testi › düzen (tr, 360 px).
+**Düzeltme:** Pencere ya da toplu giriş açıkken `aside` ve `main` `inert`. PR #45 (https://github.com/ysfdurak/destek-merkezi/pull/45).
+**Kural:** Kip pencere açıkken arka plan etkisizdir.
+**Koruma:** `tests/ekran/ekran.json` › duzen › "Yeni destek", her PR'da
+**Anahtar:** inert, modal, erişilebilirlik, örtülen içerik
+
+### Kalkan: uygulama sırasında yakalanan: Element.append(null) ekrana "null" yazıyor
+**Etiket:** proje=kalkan · tarih=2026-12-18 · ciddiyet=dusuk · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** `web/app.js` › `bildirimSatiri` (yeni koşullu parçalar; yayına çıkmadı).
+**Ne oldu:** Uzman Masam'da (360 px) fotoğraf alanı olmayan bildirimde "null" yazısı çıktı.
+**Kök neden:** `el()` null çocukları atlıyor, yerel `Element.append` ise null'ı "null" metni olarak ekliyor.
+**Nasıl yakalandı:** Ekran testi `duzen` (ekranda kalmış artık).
+**Düzeltme:** Koşullu parçalar `ekle()` ile eklenir. PR #36.
+**Kural:** Koşullu (null olabilen) çocuk yerel `append` ile değil null'ı atlayan yardımcıyla eklenir.
+**Koruma:** `tests/ekran/ekran_testleri.py` › duzen (her PR'da CI).
+**Anahtar:** append null, ekranda null
+
+### Emanet: değişimler › ani ayrılık satırı 360 px telefonda 9 px taşıyordu
+**Etiket:** proje=emanet · tarih=2026-12-18 · ciddiyet=dusuk · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** `CIZ.degisim` › "Devir yapılamadan ayrıldıysa" (`div.sira` içindeki iki düğme)
+**Ne oldu:** "Ne olur, gör" ve "Ayrıldı olarak kaydet" düğmeleri `flex:0 0 auto` kutuda yan yana sığmıyor, kutu 294 px'ten 303 px'e taşıyordu (her rolde).
+**Kök neden:** Düğme kutusu küçülemiyor ve kendi içinde satır kırmıyordu.
+**Nasıl yakalandı:** Rol başına ekran testi (lider, `duzen`, tr 360 px).
+**Düzeltme:** Kutu `flex:0 1 auto; display:flex; flex-wrap:wrap; gap:.4rem`. PR ysfdurak/emanet#56.
+**Kural:** Yan yana düğme grubu dar ekranda kendi içinde kırılır.
+**Koruma:** tests/ekran/ekran-lider.json › duzen "#degisim" (tests/test_ekran.py), her PR'da (Chromium)
+**Anahtar:** taşma, telefon, düğme grubu
 
 ## Claude'un çalışma ortamı
 
