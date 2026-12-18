@@ -438,6 +438,18 @@ def tara(d, audit=False):
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
 
+    # --- Evren paketi (sablonlar/evren/evren.json): ortak demo evreninin kopyası kaynağıyla aynı kalmalı. JSON'da yorum
+    # olmadığı için kaynak "_kaynak" anahtarında yazar. Projeye özgü ekler kopyaya değil projenin kendi dosyasına yazılır.
+    for f in F:
+        if f.startswith(ATLA) or not f.endswith('evren.json') or depo == 'ysfdurak.com':
+            continue
+        icerik = oku(os.path.join(d, f))
+        if '"_kaynak": "ysfdurak.com/sablonlar/evren/evren.json"' not in icerik[:300]:
+            continue
+        kaynak = os.path.join(KOK, 'sablonlar/evren/evren.json')
+        if os.path.isfile(kaynak) and oku(kaynak) != icerik:
+            b('orta', 'kopya-sapma', 'Evren paketi kopyası kaynağından ayrılmış; değişikliği sablonlar/evren/uret.py\'de yap, esitle.sh ile kopyala', f)
+
     # --- Node sunucusu: "GET //" adresi new URL'de hata atar. Ne try içinde ne de .catch ile sarılıysa yakalanmayan hata
     # bütün süreci kapatır (ölçüm servisi, 17 Aralık 2026: kimliksiz tek istekle servis düşüyordu).
     for f in F:

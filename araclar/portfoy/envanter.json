@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz), belge (yalnız metin; çalışan uygulama yok). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar. ingilizce.durum 'planli': karar verildi, yapılacak. site_karti: sitede kartı olmayan projenin kart kararı.",
+  "_aciklama": "Portföyün tek envanteri (Aralık 2026). Her depo bir kez yazılır; türü hangi taramaların ona uygulanacağını belirler. araclar/portfoy/kapsam.py bu dosyayı hesaptaki depo listesiyle ve her taramanın kendi listesiyle karşılaştırır: türüne göre bir taramaya girmesi gereken ama girmemiş depo bulgu olur. Türler: statik (Cloudflare/Pages, sunucusuz), worker (arka ucu Cloudflare Workers'ta), vps (ortak sunucuda Docker), masaustu (Windows/Electron/Excel paketi), gizli (özel depo, herkese açık tarama klonlayamaz), belge (yalnız metin; çalışan uygulama yok). Alanlar: istemci = araclar/istemci/siteler.json adı; ajan = araclar/ajan/statik.json adı ya da 'depo' (deposundaki iş akışı koşar); yuk = ortak yük testi kayıtları (projeler.json) ya da 'depo:<yol>' (deposundaki k6/iş akışı); veri = sunucuda kalıcı veri tutuyor mu (tutuyorsa gece yedeğinde olmalı); yedek_adi = sunucu/yedek.sh'teki kap adı; muaf = {tarama: gerekçe, bitis: YYYY-AA-GG}. surumler: projenin sunulduğu biçimler. ingilizce.durum: var | kismi | yok | gerekmez (gerekçesiyle); yok ise degerlendirme alanı 'olsa iyi' önerisidir. kurum.durum: hazir | kismi | yok | gerekmez (docs/KURUMA_HAZIR.md ölçütleri); eksik alanı ne kaldığını yazar. ingilizce.durum 'planli': karar verildi, yapılacak. site_karti: sitede kartı olmayan projenin kart kararı. evren: true → demo verisi ortak Yıldız Ev & Yaşam evreninden gelir (sablonlar/evren, araclar/demo-verisi/denetle.py); 'dolayli' → kişi ve ekipmanı evrene bağlı başka bir servisten okur (kopya gerekmez, evren dışı kişi yine aranır).",
   "depolar": {
     "ysfdurak.com": {
       "tur": [
@@ -89,7 +89,8 @@
       },
       "kurum": {
         "durum": "hazir"
-      }
+      },
+      "evren": true
     },
     "pusula-is-takip": {
       "tur": [
@@ -112,7 +113,8 @@
       "kurum": {
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
-      }
+      },
+      "evren": true
     },
     "destek-merkezi": {
       "tur": [
@@ -135,7 +137,8 @@
       },
       "kurum": {
         "durum": "hazir"
-      }
+      },
+      "evren": true
     },
     "diyalog-atolyesi": {
       "tur": [
@@ -182,7 +185,8 @@
       "kurum": {
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
-      }
+      },
+      "evren": true
     },
     "nabiz": {
       "tur": [
@@ -212,7 +216,8 @@
         "durum": "planli",
         "tarih": "2026-12-17",
         "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
-      }
+      },
+      "evren": true
     },
     "zimmet": {
       "tur": [
@@ -242,7 +247,8 @@
         "durum": "planli",
         "tarih": "2026-12-17",
         "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
-      }
+      },
+      "evren": true
     },
     "kalkan": {
       "tur": [
@@ -272,7 +278,8 @@
         "durum": "planli",
         "tarih": "2026-12-17",
         "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
-      }
+      },
+      "evren": true
     },
     "emanet": {
       "tur": [
@@ -297,7 +304,8 @@
       "kurum": {
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
-      }
+      },
+      "evren": true
     },
     "ariza-defteri": {
       "tur": [
@@ -332,7 +340,8 @@
         "durum": "planli",
         "tarih": "2026-12-17",
         "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
-      }
+      },
+      "evren": true
     },
     "nabiz-analiz": {
       "tur": [
@@ -366,7 +375,8 @@
         "durum": "planli",
         "tarih": "2026-12-17",
         "not": "Kullanıcı kararı 9 Aralık 2026: pilottan sonra sitede kart; Nabız, Arıza ve Nabız Analiz tek TPM kartı"
-      }
+      },
+      "evren": "dolayli"
     },
     "kiyas": {
       "tur": [
@@ -434,7 +444,8 @@
       },
       "kurum": {
         "durum": "hazir"
-      }
+      },
+      "evren": true
     },
     "measure-sieve": {
       "tur": [
@@ -489,7 +500,8 @@
       },
       "kurum": {
         "durum": "hazir"
-      }
+      },
+      "evren": true
     },
     "video-zaman-etudu": {
       "tur": [
@@ -507,7 +519,8 @@
       },
       "kurum": {
         "durum": "hazir"
-      }
+      },
+      "evren": true
     },
     "butce-sapmasi-rapor-otomasyonu": {
       "tur": [
@@ -526,7 +539,8 @@
       "kurum": {
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
-      }
+      },
+      "evren": true
     },
     "kivilcim-zihin-oyunlari": {
       "tur": [
@@ -698,7 +712,8 @@
       },
       "kurum": {
         "durum": "hazir"
-      }
+      },
+      "evren": true
     },
     "unite-atolyesi": {
       "tur": [
