@@ -2428,6 +2428,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` › "sorumlu ve doğrulama" (eski kodda kırmızı), her PR'da; ön testin yetki adımında "kuralı aşma yolu" sorusu.
 **Anahtar:** yetki, sorumlu, devralma, doğrulama, onay, dört göz, Pusula, kör test
 
+<<<<<<< HEAD
 ### Arıza Defteri: excel'den alınan "1.000" ideal hızı 1 yaptı (binlik ayraç)
 **Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** Tanımlar › Excel'den al (tip: ideal hız, bakım aralığı; kişi: vardiya); src/cekirdek/tanimlar.js › tamsayi
@@ -2768,6 +2769,51 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir kayda "düzeltildi" yazılmadan önce düzeltme PR'ı birleşmiş olmalı; birleşmemişse Düzeltme satırı PR numarasıyla "açık" der. Ön testin 0. adımı, projenin kendi kayıtlarındaki Koruma testlerini ana dalda arar.
 **Koruma:** İş akışı: ön test standardının 0. adımı (docs/YOL_HARITASI.md). Otomatik değil: defter ysfdurak.com'da, testler başka depolarda; depolar arası denetim için ayrı bir tarama işi gerekir (Aşama 5'e not).
 **Anahtar:** açık PR, birleşmedi, koruma, ana dal, hata defteri, Zimmet, kör test
+=======
+### Bir kişiye aynı gün, aynı vardiyada üç bölüme toplam 39 saat destek yazılabiliyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `applyAction('support')` (tek kayıt, toplu giriş, Access aynı yoldan).
+**Ne oldu:** Aynı gün, A vardiyasında (07:00–15:30) aynı kişiye Sevkiyat'a 7,5, Mal Kabul'e 7,5, Stok Kontrol'e 24 saat girildi; üçü de kabul edildi. Ekranda yalnız "11 saat sınırını aşıyor" uyarısı vardı, kayıt engellenmedi; mesai raporu 31,5 saat mesai gösterdi.
+**Kök neden:** Çift giriş kuralı "aynı gün + vardiya + alan bölüm" anahtarına bakıyor; alan bölüm değişince aynı vardiyadaki toplam hiç denetlenmiyordu. Tek kaydın 24 saat sınırı vardı, günün toplamının yoktu.
+**Nasıl yakalandı:** Sahaya uygunluk sorusu "aynı kişi aynı saatte iki departmana destek verebiliyor mu", istekle.
+**Düzeltme:** Kişinin bir güne ait etkin desteklerinin toplamı 24 saati aşamaz (fiziksel sınır). Mesai ve aynı vardiyada bölünmüş destek (kullanıcı kararı) serbest kaldı. Vardiya başına daha sıkı sınır ürün sorusu olarak bırakıldı (aşağıda).
+**Kural:** Kişi ya da ekipman ataması toplanan her kayıtta, tek kaydın sınırının yanında aynı kaynağın aynı zaman dilimindeki toplamı da denetlenir.
+**Koruma:** `tests/on-test-18-aralik.test.mjs` › "bir kişiye bir günde 24 saatten fazla destek yazılamaz …" (toplu giriş dahil), her PR'da
+**Anahtar:** aynı anda iki yerde, günlük toplam, 24 saat, vardiya, çift atama
+
+### Destek Merkezi: pano ve Rapor merkezinde tarihi klavyeyle yazmak bütün uygulamayı beyaz ekrana düşürüyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** `app/dashboard.tsx`, `app/report-center.tsx` (Başlangıç/Bitiş), `lib/dashboard.mjs` › `periods`.
+**Ne oldu:** Hoyrat testi (`hoyrat.py`, tohum 1812) Rapor merkezinde "sayfa hatası: Invalid time value" ve "boş ekran" verdi. Elle tekrar: Pano ya da Rapor merkezinde Başlangıç alanına klavyeyle `01122025` yazınca uygulamanın tamamı boşaldı (gövde metni 0 karakter); yalnız yeniden yükleme kurtarıyor. 0001 ya da 9999 yılı seçmek de aynı.
+**Kök neden:** Yıl yazılırken tarih alanı önce 0002, 0020, 0202 yılını `onChange` ile verir; 9999'dan sonraki gün ISO biçiminden çıkar (`+010000-…`), `addDays` → `toISOString` "Invalid time value" atar. Bileşenler yalnız `from <= to` denetliyordu, hata sınırı da yok.
+**Nasıl yakalandı:** Hoyrat testi (yazi bölümü, 0001/9999 yılı); klavyeyle gerçek kullanıcı yolu Playwright'la tekrarlandı.
+**Düzeltme:** Ortak `rangeProblem(from, to)`: tarih 2000–2099 arası ve tam, başlangıç ≤ bitiş, aralık ≤ 10 yıl; değilse hesap yapılmaz, alanın yanında neden yazılır. Düzeltmeden sonra aynı klavye girişinde sayfa açık kaldı.
+**Kural:** Tarih alanından gelen değer ara değerlerle (0002 yılı, boş) de gelir; hesaba girmeden önce aralığı denetlenir. Kayıtlı/adreste duran tarih süzgeci de aynı denetimden geçer.
+**Koruma:** `tests/on-test-18-aralik.test.mjs` › "pano ve rapor merkezi: klavyeyle yazılırken gelen 0002 ya da 9999 yılı sayfayı boşaltmaz", her PR'da
+**Anahtar:** tarih alanı, Invalid time value, beyaz ekran, klavye, 0001 yılı, 9999
+
+### Destek Merkezi: ayrılan (pasife alınan) kişinin ileri tarihli planlı desteği onaylanıyor; ayrılmadan önceki günleri de girilemiyor
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `applyAction('decision')`, `runRules`, personel tanımı (yalnız `active` bayrağı).
+**Ne oldu:** Mal Kabul, kişi için 3 gün sonrasına planlı destek açtı; yönetici kişiyi pasife aldı; Sevkiyat kaydı onayladı (200), hiçbir ekranda "kişi ayrıldı" uyarısı yok, süre dolsa sistem onayı da alır. Tersine, pasife alınan kişinin ayrılmadan önceki haftasının desteği artık girilemiyor ("aktifliği uygun değil").
+**Kök neden:** Personelde ayrılış tarihi yok; `active` tarihsiz bir bayrak. Pasife almak hem geçmişi kilitliyor hem geleceği temizlemiyor.
+**Nasıl yakalandı:** Sahaya uygunluk sorusu "ayrılan/izinli kişi atanabiliyor mu", istekle.
+**Düzeltme:** Yapılmadı: ürün kararı (ayrılış tarihi alanı) gerekiyor; soru olarak kullanıcıya bırakıldı.
+**Kural:** Kişinin müsaitliğini değiştiren kayıt (ayrılış, bölüm değişikliği) eklenince o kişiye bağlı bekleyen ve ileri tarihli her kayıt gösterilir; geçmiş kayıtların girişi kapanmaz (defter #51, #53).
+**Koruma:** otomatik değil: kural kararı bekliyor; karar verilince `tests/on-test-18-aralik.test.mjs`'e eklenecek.
+**Anahtar:** ayrılan personel, pasif, ayrılış tarihi, planlı destek, otomatik onay
+
+### Destek Merkezi: ekran testi ayarı (`tests/ekran/ekran.json`) yok
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** depo kökü, `tests/ekran/` klasörü yok.
+**Ne oldu:** Ortak ekran testi (eşitlik, dil, geçersiz girdi, düzen, dosya) Destek'te hiç koşmuyor. Bu ön testteki tarih alanı çökmesi tam bu testin `gecersiz`/`duzen` bölümünün yakalayacağı türdendi.
+**Kök neden:** Kural (defter #10, #308) yayıldığında Destek "kuralın koşmadığı depo" listesine alınmamış.
+**Nasıl yakalandı:** Ön kontrol adım 7 (`ls tests/ekran` → yok).
+**Düzeltme:** Bilinçli ertelendi: İvme'de olduğu gibi ayrı PR. Hoyrat koşusu için yazılan taslak ayar (12 ekran, demo hazırlığı "Örnek verilerle dene") `/tmp/dmt/ekran.json`'da; başlangıç olarak kullanılabilir.
+**Kural:** Arayüzlü depoda `tests/ekran/ekran.json` yoksa bu bir bulgudur (defter #10).
+**Koruma:** otomatik değil: ekran testi kurulunca kendisi koruma olur; ön test listesi bunu soruyor.
+**Anahtar:** ekran testi, ekran.json, hoyrat, kurulmamış denetim
+>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)
 
 ## Güvenlik ve gizlilik
 
@@ -3077,6 +3123,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `sirdas/mcp/ofis.test.mjs` N8: iki çıktı yolunda da bütün parçalar aranır.
 **Anahtar:** Excel, numFmt, styles.xml, SheetJS, SSF, ortak durum, sızıntı
 
+<<<<<<< HEAD
 ### Arıza Defteri: kurum kurulumunda kurulumdan önceki kayıtsız günler "tam çalıştı" sayıldı
 **Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** server/servis.js › planliBul (SENTETIK=false, planlı süre varsayımı); pano kartı, ekipman tablosu, /v1/ozet, CSV, MCP ekipman_ozeti
@@ -3450,6 +3497,62 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Demo, kurum kurulumuna tek tıkla götürür.
 **Koruma:** Otomatik değil.
 **Anahtar:** demo, kurum kiti, dönüşüm
+=======
+### Destek Merkezi: kaydı giren, kendi kaydındaki puantaj uyuşmazlığını inceleyip kaydını dolaylı onaylatabiliyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `applyAction('resolve')`; Uyumsuz destekler ekranı ve Puantaj kontrol listesi (`app/ui.tsx`).
+**Ne oldu:** İki bölümün (Toplama + Sevkiyat) yetkilisi olan kullanıcı Toplama → Sevkiyat kaydı açtı. Kendi kaydını onaylamak istekle reddedildi (doğru), ama aynı kaydın puantaj uyuşmazlığını "incelendi" yapabildi (`POST /api/state action=resolve` → 200). İnceleme, varsayılan "uyuşmazlıkta otomatik onayı beklet" ayarının önündeki engeli kaldırdığı için kayıt 7 gün sonra sistem onayı aldı: dört göz kuralı dolaylı yoldan aşıldı.
+**Kök neden:** `resolve` yalnız alan bölüm yazma yetkisine bakıyordu; `decision`'daki "kaydı oluşturan/son düzenleyen karar veremez" (`isAuthor`) denetimi incelemeye taşınmamıştı.
+**Nasıl yakalandı:** Yetki adımında "kural varsa aşma yollarını dene" listesi: çift yetkili kullanıcı, önce karar (reddedildi), sonra inceleme (geçti), istekle.
+**Düzeltme:** `resolve` de `!isAuthor(u, r)` ister; ekrandaki "İncele" düğmesi de kaydı girene gösterilmez. Karşı bölümün başka yetkilisi inceleyebilir.
+**Kural:** Onayı bekleten her engeli (uyuşmazlık, eksik bilgi) kaldıran işlem de onaydır; "kendi kaydını onaylayamaz" kuralı ona da uygulanır.
+**Koruma:** `tests/on-test-18-aralik.test.mjs` › "kaydı giren, kendi kaydındaki puantaj uyuşmazlığını inceleyip sistem onayının önünü açamaz", her PR'da (eski kodda kırmızı)
+**Anahtar:** dört göz, kendi kaydını onaylama, dolaylı onay, uyuşmazlık inceleme, otomatik onay
+
+### Destek Merkezi: bölüm değiştiren kişide desteğin günü değil bugünkü bölüm kullanılıyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `applyAction('support')`, `scoped`; `app/support-form.tsx`, `app/bulk.tsx`.
+**Ne oldu:** Mal Kabul'deki kişi bugünden Stok Kontrol'e geçirildi. Mal Kabul, kişinin geçen haftaki desteğini giremedi ("bağlı bölümü uygun değil"); Stok Kontrol ise kişinin henüz kendisinde olmadığı geçen hafta için destek girebildi (200). İleri tarihli bölüm değişikliği de hemen geçerli oluyordu.
+**Kök neden:** Tarihli bölüm geçmişi (`deptHistory`) ve onu okuyan `deptOn` yazılmıştı ama hiçbir yerde çağrılmıyordu; doğrulama `person.deptId`'ye bakıyordu.
+**Nasıl yakalandı:** Sahaya uygunluk listesi (ayrılan/izinli/bölüm değiştiren kişi), istekle.
+**Düzeltme:** Personel desteğin günündeki bölümünden seçilir (`deptOn`). Form o günün bölümüne göre listeler; toplu girişte ve eski bölüm yetkilisinin kişi listesinde (scoped) bölüm geçmişindeki kişi de görünür. Access istemcisi (dondurulmuş) bugünkü bölümle listelemeye devam eder; sunucu denetler.
+**Kural:** Tarihli geçmişi saklanan bir nitelik (bölüm, rol, ekip) doğrulamada kaydın tarihine göre okunur; yazılmış ama çağrılmayan yardımcı fonksiyon bir bulgudur.
+**Koruma:** `tests/on-test-18-aralik.test.mjs` › "bölüm değiştiren kişi: desteğin günündeki bölüm geçerlidir", her PR'da
+**Anahtar:** bölüm değişikliği, deptOn, deptHistory, tarihli geçmiş, transfer
+
+### Aynı vardiyada iki bölüme verilen destek vardiya süresini aşabiliyor (24 saatin altında)
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `lib/domain.mjs` › `duplicateOf`, `overlapping`.
+**Ne oldu:** A vardiyası (8,5 saatlik pencere, 7,5 net) içinde aynı kişiye Sevkiyat'a 7,5 ve Mal Kabul'e 7,5 saat (15 saat) girilebiliyor; yalnız 11 saati aşınca uyarı çıkıyor. Access'ten gelen saat aralıklı kayıt ile vardiya + saat kaydı farklı bölüme aynı saatlerde çakışsa da yakalanmıyor (`overlapping` yalnız saat aralıklı kayıtlar arasında).
+**Kök neden:** Kullanıcı kararı (16 Aralık) aynı vardiyada bölünmüş desteğe ve mesaiye izin veriyor; vardiya penceresine göre üst sınır tanımlanmamış.
+**Nasıl yakalandı:** Sahaya uygunluk, istekle.
+**Düzeltme:** 24 saatlik fiziksel sınır eklendi (yukarıda); vardiya başına sınır ürün sorusu.
+**Kural:** Bölünebilir atamada parçaların toplamı ait olduğu zaman penceresiyle karşılaştırılır; aşım engellenmiyorsa en az uyarılır.
+**Koruma:** otomatik değil: ürün kararı bekliyor.
+**Anahtar:** vardiya süresi, bölünmüş destek, mesai, çakışma
+
+### İzinli kişiye destek girilirken uyarı formun en altında; kişi kartında işaret yok
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-yeni-kullanici · uygulanir=hepsi
+**Nerede:** `app/support-form.tsx` (kişi seçimi).
+**Ne oldu:** Bugün yıllık izinli görünen kişiye (puantajda devamsız) destek formunda tık konabiliyor; "İşe gelmediği gün destek kaydı" uyarısı açıklama alanının altında, 1280×900'de ekranın dışında kalıyor. Kişi kartında "izinli" işareti yok. Kayıt (varsayılan ayarla) gönderilebiliyor; onay kartında "Onaylanırsa uyumsuzluğa rağmen sayılır" diyor.
+**Kök neden:** Puantaj bilgisi kişi listesine değil formun sonundaki toplu uyarıya bağlanmış; "uyuşmazlıkta engelle" varsayılan kapalı (kullanıcı kararı).
+**Nasıl yakalandı:** Yeni kullanıcı turu (bölüm yetkilisi olarak yeni destek), ekran görüntüsü.
+**Düzeltme:** Yapılmadı (orta); öneri: kişi kartına "İzinli (puantaj)" etiketi.
+**Kural:** Kişi seçilen listede, seçimi geçersiz kılan durum (izinli, ayrılan) seçim yapılan yerde gösterilir.
+**Koruma:** otomatik değil: tasarım önerisi.
+**Anahtar:** izinli kişi, puantaj, uyarı yeri, kişi seçimi
+
+### Destek Merkezi: örnek verili alanda sahip, başka kullanıcı adına işlem yapıyor; işlem geçmişine seçilen kişi yazılıyor
+**Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** `server/main.mjs` › `context` (`x-demo-user` başlığı, `canTest = state.isDemo && owner`); "Yetki akışını dene" seçicisi.
+**Ne oldu:** Demoda ve kurum kurulumunda "Örnek verilerle dene" seçilmiş alanda sahip, listeden Derya'yı seçip onay verebiliyor; işlem geçmişine "Derya · Mal Kabul onayladı" yazılıyor. Denetimler seçilen kişiye göre çalışıyor (yetki kaldırılmamış), ama kimlik listeden seçiliyor.
+**Kök neden:** Rol deneme kolaylığı; defter #2 "Demo kimlik ve yetkide kurumdaki akışın aynısıdır" kuralıyla çelişiyor. Ziyaretçi alanı tek kişilik olduğu için demoda zarar küçük.
+**Nasıl yakalandı:** Ön kontrol, defter #2 kuralı; istekle (`x-demo-user` yalnız sahipte çalışıyor, bölüm yetkilisi ve rapor izleyicisinde etkisiz: doğrulandı).
+**Düzeltme:** Yapılmadı: ürün kararı.
+**Kural:** Defter #2.
+**Koruma:** otomatik değil: karar bekliyor.
+**Anahtar:** demo, kimlik seçimi, başkası adına işlem, x-demo-user, örnek veri ---
+>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)
 
 ## Sunucu, yük ve yayın
 

@@ -105,11 +105,15 @@ Acil açık bulunmadı.
 |---|---|---|---|---|---|---|
 | İvme | 306 kural süzüldü; kritik ve yüksek 188'inden İvme'nin yapısına uyan 45'i kodda arandı, 10'u İvme'de vardı (2 K, 5 Y, 2 O, 1 D). 9'u ivme #79'da düzeltildi, ekran testi ayrı PR'da. Orta/düşük 118 kuraldan 3'ü vardı, düzeltildi. Yeni kullanıcı turu: 6 bulgu (2 Y, 2 O, 2 D) | Ön kontrol ve yeni kullanıcı turu bitti; saha turu sırada (18 Aralık 2026) | | | | ivme-oneri-kaizen #79, #80, #81 |
 | Pusula | 454 kural; tür uyan 328, kritik/yüksek 202'si okundu, yapısına uyan ~30'u kodda denendi; 2'si vardı (aylık tekrar kayması, sayı alanı tekerleği). Yeni kullanıcı turu (yönetici iş açar, çalışan bugününü bulur, yönetici geciken işi bulur ve Excel'e aktarır): çalışıyor, 1 bulgu (hızlı ekleme ekipten gizli). Yetki adımı, doğrudan istekle: 4 açık (başkasının işini kapatma, kişi bazlı iş yükü, sorumluyu devralma, kendi işini onaylama), kullanıcı kararıyla kapatıldı. Kalan: `tests/ekran/` (ekran testi ayarı) | **Kör teste hazır** (18 Aralık 2026) | 4 K, 3 Y, 1 O (ön test) | A | genişlik | pusula-is-takip #74, #75, #76 |
+<<<<<<< HEAD
 | Emanet | 335 kural süzüldü; kendi 28 kaydı ve 151 yeni K/Y kaydı okundu, uyan 24'ü denendi, 7'si vardı. Yetki doğrudan istekle 4 rolde; lider başka ekibin otomasyon mesajını ve çalışmasını görüyordu (düzeldi). Demo: ziyaretçi kendi kopyasına yazıyor, MCP ortak veriyi okuyor (enjeksiyon yok). 7 soru | Ön test bitti; PR birleşince kör teste hazır | 7 K, 4 Y, 5 O, 2 D | A | genişlik | emanet #54 (açık) |
 | Arıza Defteri | 335 kural; kendi 7 kaydı yerinde, uyan ~31'i denendi, 9'u vardı. Kişi girişi yok (soru). 5 soru | Ön test bitti; PR birleşince kör teste hazır | 3 K, 4 Y, 9 O, 3 D | A | derinlik | ariza-defteri #40 (açık) |
 | Nabız | 335 kural; kendi 21 kaydı yerinde, uyan 36'sı denendi, 8'i vardı. Kendine atayıp kapatma ve kişi bazlı ölçü (soru). 5 soru | Ön test bitti; PR birleşince kör teste hazır | 6 K, 1 Y, 7 O, 3 D | A | genişlik | nabiz #56 (açık) |
 | Kalkan | 335 kural; kendi 26 kaydı yerinde, uyan 27'si denendi, 7'si vardı. Anonimlik bütün yüzeylerde ad aranarak sınandı, temiz. 5 soru ve dört göz kararı | **Kör teste hazır** (18 Aralık 2026) | 1 K, 2 Y, 7 O, 2 D | A | derinlik | kalkan #33 |
 | Zimmet | 335 kural; kendi 10 K/Y kaydından 2'si ana dalda yoktu (PR #33 açık kalmış), uyan 24'ü denendi, 4'ü vardı. 6 soru | Ön test bitti; PR birleşince kör teste hazır | 3 K, 0 Y, 5 O, 1 D | A | genişlik | zimmet #37 (açık; #33 kapanacak) |
+=======
+| Destek Merkezi | 348 kural (MCP yok); 167 yeni K/Y okundu, uyan 24'ü denendi, 4'ü vardı. Kendi kayıtları korunuyor. `tests/ekran/` yok (yüksek, ayrı PR). 4 soru | Ön test bitti; PR birleşince kör teste hazır | 1 K, 5 Y, 3 O, 0 D | A | genişlik | destek-merkezi #43 (açık) |
+>>>>>>> 556ff33 (Destek Merkezi ön test bulguları ve yol haritası satırı)
 | (Yusuf'un sırasıyla doldurulur) | | | | | | |
 
 ## Kurum kiti standardı (kör testle paralel)
