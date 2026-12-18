@@ -4027,7 +4027,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Gürültü rehberi örneği "Ses düzeyleri kalibre bir ses düzeyi ölçerle ölçüldü" diye veriyordu; değerler gerçek bir ölçüm değildi. 7 israf rehberinde de "adımları ölçüldü" diyen bir paketleme örneği vardı. Okur bunları gerçek ölçüm sanar; mesleki bir iddia olduğu için sorulduğunda sitenin bütün güvenilirliğini düşürür.
 **Kök neden:** Anlatım için kurulan örnekler gerçek vaka diliyle yazıldı; örneğin kaynağını ya da senaryo olduğunu söyleme kuralı yoktu.
 **Nasıl yakalandı:** Kullanıcı rapora değer yazmayı önerince aydınlatma rehberi "senaryo" diye yazıldı; gürültü rehberi karşılaştırılınca fark edildi.
-**Düzeltme:** Gürültü örneği NIOSH'un yayımladığı gerçek ölçümlerle (HHE 2021-0111-3391, 2023) yeniden yazıldı; süreler "varsayım" diye ayrıldı. Form, Duruş ekran görüntüsü ve testler yeni değerlere geçti. 7 israf örneği "senaryo" olarak işaretlendi.
+**Düzeltme:** Gürültü örneği NIOSH'un yayımladığı gerçek ölçümlerle (HHE 2021-0111-3391, 2023) yeniden yazıldı; süreler "varsayım" diye ayrıldı. Form, Duruş ekran görüntüsü ve testler yeni değerlere geçti. 7 israf rehberindeki paketleme örneği, kullanıcının tekstil atölyesi iş etüdü raporundaki gerçek bulgularla (gözlem, zaman etüdü, 70 gözlemli iş örneklemesi) değiştirildi.
 **Kural:** Rehberde bir değer "ölçüldü" deniyorsa kaynağı bağlantıyla ya da "gerçek vaka" diye verilir; değilse "senaryo" ya da "varsayım" diye açıkça yazılır.
 **Koruma:** `scripts/iddialar.test.mjs` "Rehberde ölçüm iddiası kaynaklı ya da senaryo olarak işaretli" testi (eski metinde 3 ihlal bulur).
 **Anahtar:** rehber, örnek, ölçüm, kaynak, senaryo, güvenilirlik, gürültü, NIOSH
