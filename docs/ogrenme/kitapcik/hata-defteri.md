@@ -2614,6 +2614,26 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `nabiz/tests/api.test.js` "kör test (17 Aralık 2026)" testi ve kodlu kişilerle `kurallar.test.js`. İnceleme yönteminde (`araclar/inceleme/multi-lens-review/SKILL.md` 3. adım) her yazan işlemde "engellenmeli miydi" sorusu.
 **Anahtar:** Nabız, yetki, sorumlu, etiket kapatma, duruş bitirme, kör test, alan uzmanı, undefined
 
+### Personel kodu olan amirin bulgusu "başkası yazdı" diye reddedildi (tekrar: kodsuz test kişisi)
+**Nerede:** Kalkan · `server/servis.js` bildirim, `/api/oturum` (kalkan #25, 17 Aralık 2026)
+**Ne oldu:** Kurum kipinde personel kodu tanımlı amir ya da uzman saha turu bulgusu gönderince 403 aldı; bulgu telefonda "oturumun kapanmış" diye bekledi. Gece yük testinde kalkan-kurum isteklerinin %6,2'si (`POST /api/bildirim`, 14.136 istek) bu yüzden düştü.
+**Kök neden:** Kurumda bir kişinin iki kimliği var: `/api/oturum` ve DÖF sorumlusu e-postayı, oturum ve bildirim kaydı personel kodunu kullanıyor. #25'te eklenen "bekleyen bildirimi yalnız yazanı gönderir" denetimi istemcinin gönderdiği e-postayı yalnız kodla karşılaştırdı ve hep "başkası" dedi. Testlerdeki kullanıcıların kodu e-postayla aynıydı; fark görünmedi. Nabız'daki kayıtla aynı desen: kodsuz test kişisi kimlik hatasını gizliyor.
+**Nasıl yakalandı:** Ortak gece yük testi (hata oranı eşiği) ve kullanıcı gibi deneyen ajan; tarayıcıda yeniden üretildi.
+**Düzeltme:** Denetim yazanı kişinin iki kimliğiyle de karşılaştırır (kod ya da e-posta). Önce `/api/oturum`'u koda çevirmek denendi ama "bana atananlar" DÖF listesini bozacaktı (sorumlu e-postayla tutuluyor); geri alındı.
+**Kural:** Kimlik karşılaştıran her denetim, kişinin sistemdeki bütün kimlik biçimlerini bilir; bir kimliği değiştirmeden önce onu okuyan bütün yerler aranır. Kimlik ve yetki testlerinde en az bir kişinin kodu e-postasından farklıdır.
+**Koruma:** `kalkan/tests/tarama18-yeniden.test.js` T18Y-N6b (personel kodu `P-0042`, e-postası farklı amir: kendi bulgusu 201, başkasının oturumuyla 403), her PR'da `npm test`; düzeltme olmadan düştüğü doğrulandı. Ortak gece yük testi kalkan-kurum.
+**Anahtar:** Kalkan, kurum kipi, kimlik, personel kodu, e-posta, 403, baska_kisi, yük testi, ajan
+
+### Arayüz değişti, yük senaryosu eski kaldı: ajan her gece 30 sn bekledi
+**Nerede:** Arıza Defteri · `tests/yuk/senaryo.py` (ariza-defteri #38 sonrası, 17 Aralık 2026)
+**Ne oldu:** Kullanıcı gibi deneyen ajan ekran adımlarının yalnız %78'ine ulaştı: şefin Pareto adımı ve yöneticinin CSV indirme adımı 30 sn bekleyip düştü. Bulgu ertesi sabah "kapsam" diye geldi; uygulamada hata yoktu.
+**Kök neden:** #38'de Pareto listesi tabloya döndü (`#pareto li` → `#pareto tr`) ve CSV bağlantısının yazısı "son 30 gün" yerine "bu süzgeçle" oldu. Senaryo dosyası yalnız gece testinde çalışıyordu; PR'da hiçbir adım onu denemiyordu.
+**Nasıl yakalandı:** Ortak gece yük testinin ajan bölümü (BULGU [orta] kapsam).
+**Düzeltme:** Seçiciler güncellendi; CSV bağlantısı yazıyla değil kimliğiyle (`#csv-baglanti`) bulunur. Senaryonun her rolünün her adımını bir kez deneyen duman testi CI'a eklendi.
+**Kural:** Yük ve ajan senaryosu arayüz kodunun parçasıdır: arayüzü değiştiren PR senaryoyu da çalıştırır. Seçici, değişebilen yazıya değil kimliğe ya da role dayanır.
+**Koruma:** `ariza-defteri/tests/yuk/senaryo_duman.py`, Arıza Defteri CI'ında (test.yml, ekran testleri adımı) her PR'da; eski seçicilerle iki adımı düşürdüğü doğrulandı. Diğer projelerde aynı duman testi yok: ortak şablona taşınması açık iş.
+**Anahtar:** Arıza Defteri, yük senaryosu, ajan, seçici, Pareto, CSV, duman testi, kapsam
+
 ## Belge ve içerik doğruluğu
 
 ### Uygulama sadeleşti, rehberler eski ekranı anlatmaya devam etti
