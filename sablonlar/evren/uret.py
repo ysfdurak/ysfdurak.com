@@ -113,7 +113,25 @@ K = [
     ("K-BSAHIN", "Burak Şahin", "Tyler Grey", "Bakım Teknisyeni", "Maintenance Technician", "Teknik İşler ve Bakım", "GBZ", 1, "K-EYILDIRIM", "teknisyen"),
     ("K-KYILMAZ", "Kemal Yılmaz", "Aaron Price", "Otomasyon Teknisyeni", "Automation Technician", "Teknik İşler ve Bakım", "GBZ", 1, "K-EYILDIRIM", "teknisyen"),
     ("K-UTEKIN", "Uğur Tekin", "Neil Porter", "Elektrik Teknisyeni", "Electrical Technician", "Teknik İşler ve Bakım", "GBZ", 2, "K-EYILDIRIM", "teknisyen"),
+    ("K-FERDEM", "Fatih Erdem", "Colin Barnes", "Bakım Teknisyeni", "Maintenance Technician", "Teknik İşler ve Bakım", "GBZ", 3, "K-EYILDIRIM", "teknisyen"),
+    ("K-STEKIN", "Şule Tekin", "Polly Marsh", "Paketleme Takım Lideri", "Packing Team Leader", "Paketleme", "GBZ", 1, "K-HEKINCI", "takim_lideri"),
+    ("K-MCINAR", "Melek Çınar", "Iris Wade", "İade Sorumlusu", "Returns Lead", "İade", "GBZ", 1, "K-ETUNC", "takim_lideri"),
 ]
+# Gebze alan personeli (Emanet'te çağrı açanlar): alanına göre takım liderine bağlı.
+for kod, ad, ad_en, alan, v, yon in [
+    ("K-P01", "Hüseyin Arı", "Glen Shaw", "Mal Kabul", 1, "K-CAVCI"), ("K-P02", "Gülay Sevim", "Nora Bell", "Mal Kabul", 1, "K-CAVCI"),
+    ("K-P03", "Okan Taş", "Rory Quinn", "Mal Kabul", 2, "K-CAVCI"),
+    ("K-P04", "Seda Kılıç", "Tara Fox", "Depolama ve Toplama", 1, "K-SKARA"), ("K-P05", "Rıza Uysal", "Dean Hart", "Depolama ve Toplama", 2, "K-SKARA"),
+    ("K-P06", "Merve Çakır", "Leah Moss", "Depolama ve Toplama", 1, "K-SKARA"),
+    ("K-P07", "Kadir Özer", "Evan Price", "Depolama ve Toplama", 1, "K-KATES"), ("K-P08", "Ebru Yalçın", "Cora Dale", "Depolama ve Toplama", 2, "K-KATES"),
+    ("K-P09", "Taner Gök", "Wade Burns", "Depolama ve Toplama", 2, "K-KATES"),
+    ("K-P10", "Aslı Duman", "Faith Lowe", "Paketleme", 1, "K-STEKIN"), ("K-P11", "Volkan Er", "Brett Cole", "Paketleme", 1, "K-STEKIN"),
+    ("K-P12", "Nihan Sarı", "Daisy Hope", "Paketleme", 2, "K-STEKIN"),
+    ("K-P13", "Cengiz Bal", "Kurt Mason", "Sevkiyat", 1, "K-MDURU"), ("K-P14", "Pelin Ateş", "Joy Parker", "Sevkiyat", 2, "K-MDURU"),
+    ("K-P15", "Mert Kaplan", "Ted Riley", "Sevkiyat", 2, "K-MDURU"),
+    ("K-P16", "Dilek Önal", "Gail Rhodes", "İade", 1, "K-MCINAR"), ("K-P17", "Serdar Kurt", "Neal Webb", "İade", 1, "K-MCINAR"),
+    ("K-P18", "Buse Aksu", "Faye Dunn", "İade", 2, "K-MCINAR")]:
+    K.append((kod, ad, ad_en, "Depo Personeli", "Warehouse Associate", alan, "GBZ", v, yon, "personel"))
 # Gebze operatörleri: kodlar Arıza Defteri'ndeki sırayla aynı (K-O01…K-O14); vardiya amirine bağlı.
 for i, (ad, ad_en, v) in enumerate([
     ("Ali Yılmaz", "Chris Taylor", 1), ("Mehmet Kurt", "Matt Jones", 1), ("Fatma Doğan", "Holly Green", 1),

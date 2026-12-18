@@ -4,7 +4,7 @@ Portföydeki iş uygulamalarının örnek verisi tek bir kurgusal şirkette geç
 aynı forklift aynı kodla, aynı olay aynı tarihte görünür: Arıza Defteri'nde duran FL-03'ün TPM kartı Nabız'da,
 şarj alanındaki riski Kalkan'da, onunla ilgili öneri İvme'de, işi Pusula'da olur. Hepsi kurgudur.
 
-- **Kaynak:** `uret.py` → `evren.json` (sürüm 1.0.0). Elle düzenlenmez; `uret.py` değişir, yeniden üretilir.
+- **Kaynak:** `uret.py` → `evren.json`, kitap `kitap.py` (`kitap_giris.md` + veri) (sürüm 1.0.0). Elle düzenlenmez; `uret.py` değişir, yeniden üretilir.
 - **Projeye kopyalama:** `bash sablonlar/evren/esitle.sh <proje klasörü>` → `<proje>/evren/evren.json`. Kopya elle
   değişmez; haftalık güvenlik taramasındaki `kopya-sapma` kuralı ayrılan kopyayı bildirir.
 - **Denetim:** `python3 araclar/demo-verisi/denetle.py --depolar <taze klonlar>`: evren kopyası yok, evren dışı kişi ya da
@@ -26,7 +26,7 @@ aynı forklift aynı kodla, aynı olay aynı tarihte görünür: Arıza Defteri'
 
 ## Şirket
 
-Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mutfak, banyo, aydınlatma, dekorasyon. Merkez İstanbul (Ataşehir ofis). 12 mağaza, 4 depo.
+Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mutfak, banyo, aydınlatma, dekorasyon. Merkez İstanbul (Ataşehir ofis). 12 mağaza, 4 depo, 122 kişi.
 
 | Kod | Depo | Şehir | Tür | Alan (m²) | Rampa kabul / sevk | Vardiya | Günlük koli kabul |
 |---|---|---|---|---|---|---|---|
@@ -35,8 +35,7 @@ Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mu
 | ANK | Ankara Bölge Deposu | Ankara | bolge | 16.000 | 4 / 6 | 2 | 5.000 |
 | IZM | İzmir Bölge Deposu | İzmir | bolge | 14.000 | 3 / 5 | 2 | 4.200 |
 
-Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze üç vardiya çalışır:
-08–16, 16–24, 00–08.
+Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze üç vardiya çalışır: 08–16, 16–24, 00–08.
 
 ## Organizasyon
 
@@ -44,9 +43,9 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
   - **Zeynep Yıldırım**, Operasyon Direktörü · MRK
     - **Nihat Bozkurt**, Depo Müdürü (işveren vekili) · GBZ
       - **Elif Şahin**, İSG Uzmanı (B sınıfı) · GBZ · 1. vardiya
-      - **Deniz Aydın**, İşyeri Hekimi (dış hizmet) · GBZ
       - **Esra Keskin**, Kalite Uzmanı · GBZ · 1. vardiya
       - **İsmail Acar**, Kalite Uzmanı · GBZ · 3. vardiya
+      - **Deniz Aydın**, İşyeri Hekimi (dış hizmet) · GBZ
       - **Ayşe Karaca**, İdari İşler Uzmanı · GBZ · 1. vardiya
       - **Mehmet Bulut**, İdari İşler Uzmanı · GBZ · 1. vardiya
       - **Sibel Yavuz**, İdari İşler Uzmanı · GBZ · 2. vardiya
@@ -55,11 +54,18 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
       - **Ozan Kılınç**, Kapasite Planlama Uzmanı · GBZ · 1. vardiya
       - **Erkan Tunç**, Mal Kabul Yöneticisi · GBZ · 1. vardiya
         - **Cengiz Avcı**, Mal Kabul Takım Lideri · GBZ · 1. vardiya
+          - Hüseyin Arı, Gülay Sevim, Okan Taş (depo personeli)
+        - **Melek Çınar**, İade Sorumlusu · GBZ · 1. vardiya
+          - Dilek Önal, Serdar Kurt, Buse Aksu (depo personeli)
       - **Sevgi Kara**, Stok ve Toplama Yöneticisi · GBZ · 1. vardiya
         - **Kerem Ateş**, Toplama Takım Lideri · GBZ · 1. vardiya
-          - Sinan Uçar, Hatice Polat, Barış Ekinci (toplama personeli)
+          - Sinan Uçar, Hatice Polat, Barış Ekinci, Kadir Özer, Ebru Yalçın, Taner Gök (toplama personeli)
+        - Seda Kılıç, Rıza Uysal, Merve Çakır (depo personeli)
       - **Halil Ekinci**, Sevkiyat Yöneticisi · GBZ · 1. vardiya
         - **Mert Duru**, Sevkiyat Takım Lideri · GBZ · 2. vardiya
+          - Cengiz Bal, Pelin Ateş, Mert Kaplan (depo personeli)
+        - **Şule Tekin**, Paketleme Takım Lideri · GBZ · 1. vardiya
+          - Aslı Duman, Volkan Er, Nihan Sarı (depo personeli)
       - **Ayşe Koç**, Vardiya Amiri · GBZ · 1. vardiya
         - Ali Yılmaz, Mehmet Kurt, Fatma Doğan, Kemal Aksoy, Zeynep Polat (forklift ve hat operatörü)
       - **Tolga Öztürk**, Vardiya Amiri · GBZ · 2. vardiya
@@ -75,6 +81,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
         - **Burak Şahin**, Bakım Teknisyeni · GBZ · 1. vardiya
         - **Kemal Yılmaz**, Otomasyon Teknisyeni · GBZ · 1. vardiya
         - **Uğur Tekin**, Elektrik Teknisyeni · GBZ · 2. vardiya
+        - **Fatih Erdem**, Bakım Teknisyeni · GBZ · 3. vardiya
     - **Ahmet Doğan**, Aktarma Deposu Sorumlusu · TZL
       - **Nevzat Coşkun**, Vardiya Amiri · TZL · 1. vardiya
         - Yusuf Kaplan, Berna Işık (forklift operatörü)
@@ -101,6 +108,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
     - **Ebru Aydın**, Satın Alma Uzmanı · MRK
     - **Koray Durmuş**, Tedarikçi Geliştirme Uzmanı · MRK
   - **Berk Karakaya**, Satış ve Mağazalar Müdürü · MRK
+    - Aslı Gök, Bora Ilgın, Canan Ay, Dilek Er, Erol Tan, Feride Su, Gökhan Ay, Hale Oran, İlker Saç, Jale Kum, Kenan Tuz, Lale Ova (mağaza müdürü)
   - **Ayşe Çelik**, BT Müdürü · MRK
     - **Deniz Aksoy**, BT Destek Uzmanı · GBZ · 1. vardiya
     - **Kaan Aydemir**, BT Destek Uzmanı · GBZ · 1. vardiya
@@ -115,8 +123,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
     - **Emre Tuncer**, Raporlama Uzmanı · GBZ · 2. vardiya
     - **Hakan Polat**, WMS Uzmanı · GBZ · 3. vardiya
 
-Süreç geliştirme uzmanları bağlı oldukları depo müdürüne raporlar; İvme'de bölüm sorumlusu onlardır, kazancı onlar girer,
-depo müdürü onaylar.
+Süreç geliştirme uzmanları bağlı oldukları depo müdürüne raporlar; İvme'de bölüm sorumlusu onlardır, kazancı onlar girer, depo müdürü onaylar.
 
 ## Olay takvimi
 
@@ -128,8 +135,7 @@ depo müdürü onaylar.
 
 ## Satış (2026)
 
-2026 toplam ciro yaklaşık **789 milyon ₺**. Mevsimsellik: Kasım indirimi en yüksek, Ocak en düşük,
-bahçe ürünleri nisan–temmuz.
+2026 toplam ciro yaklaşık **789 milyon ₺**. Mevsimsellik: Kasım indirimi en yüksek, Ocak en düşük, bahçe ürünleri nisan–temmuz.
 
 | Kategori | Ciro (milyon ₺) |
 |---|---|
