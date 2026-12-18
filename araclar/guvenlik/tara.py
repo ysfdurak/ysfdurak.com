@@ -309,6 +309,14 @@ def tara(d, audit=False):
     if arayuz and kurum_kiti and olcum_yukleyen and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
         b('düşük', 'kurum-geri-bildirim', 'Ortak ölçüm düğmesi yalnız resmî demoda; kurum kurulumunda "Geri bildirim ver" yolu yok: sablonlar/geri-bildirim kopyasını resmî demo dışında yükle', olcum_yukleyen[0])
 
+    # Yüklenen CSV'nin kodlaması (18 Aralık 2026, İvme kör test ön kontrolü; ilk kez Termin/Sırdaş): Türkçe Excel'in CSV
+    # kaydı Windows-1254'tür; File.text() UTF-8 varsayar ve "Ayşe"yi "Ay\ufffde" yapar. CSV okuyan web kodunda dosya
+    # nesnesinin .text()'i çağrılıyor ve dosyada 1254/TextDecoder yoksa bulgu.
+    for f, _t in metin.items():
+        if _disari.search(f) or not re.search(r'\.(t|j)sx?$|\.mjs$', f) or re.search(r'(^|/)tests?/|\.test\.', f):
+            continue
+        if re.search(r'csv', _t, re.I) and re.search(r'\b(f|file|dosya|blob|fl)\.text\(\)', _t) and not re.search(r'1254|TextDecoder', _t):
+            b('orta', 'csv-kodlama', "Yüklenen CSV File.text() ile okunuyor: Türkçe Excel CSV'si (Windows-1254) bozulur; önce katı UTF-8, olmazsa windows-1254 dene", f)
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
         b('düşük', 'derleme-artigi', f'Derleme/işletim sistemi artığı depoda ({len(artik)} dosya): .gitignore\'a ekle, git rm --cached', artik[0])

@@ -52,6 +52,83 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts`, her PR'da.
 **Anahtar:** İvme, yetki, kendi önerisi, yönlendirme, onay, görevler ayrılığı, saha kuralı
 
+### İvme içe aktarması Türkçe Excel CSV'sini bozuk okudu (tekrar: Termin, Sırdaş)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `app/user-import.tsx`, `app/proposal-import.tsx` (kullanıcı ve öneri aktarımı)
+**Ne oldu:** CSV `File.text()` ile, yani UTF-8 diye okunuyordu. Türkçe Excel'in "CSV (virgülle ayrılmış)" kaydı Windows-1254 olduğundan "Ayşe Yılmaz" "Ay�e Y�lmaz" olarak kişi ve öneren adına yazılırdı.
+**Kök neden:** Kural ("Türkçe Excel'in CSV'sinde adlar bozuldu") Termin ve Sırdaş'ta düzeltildi ama portföyde aranmadı; tarama kuralı yoktu.
+**Nasıl yakalandı:** Kör test ön kontrolü: defter kuralları İvme koduna uygulanırken.
+**Düzeltme:** `lib/metin-dosyasi.ts`: önce katı UTF-8, geçersiz baytta Windows-1254 (ivme-oneri-kaizen #79).
+**Kural:** Kullanıcıdan gelen metin dosyası `file.text()` ile okunmaz, kodlaması denenir; bir projede düzeltilen dosya okuma hatası aynı gün tarama kuralına çevrilir.
+**Koruma:** `araclar/guvenlik/tara.py` › `csv-kodlama` (CSV okuyan web kodunda `.text()` ve 1254/TextDecoder yok), haftalık bütün portföyde; `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 1, her PR'da.
+**Anahtar:** CSV, Windows-1254, kodlama, TextDecoder, içe aktarma, İvme, kör test
+
+### İvme'nin İngilizce aktarımı "1,500" tutarını 1,5 okudu (tekrar: ShiftFlow)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `lib/proposal-import.ts` → `parseNum`, `parseDate`
+**Ne oldu:** Sayı ve tarih okuyucusu dilden habersizdi: İngilizce dosyadaki "1,500" kazanç 1,5 ₺ oldu; "03/04/2025" ABD sırasıyla yazılmışsa gün ve ay sessizce yer değiştirdi. Okunamayan tutar `?? 0` ile 0 sayıldı.
+**Kök neden:** İngilizce sürüm eklenirken çeviri katmanı yalnız ekran metnini kapsadı, girdiyi kapsamadı.
+**Nasıl yakalandı:** Kör test ön kontrolü ("İngilizce arayüzde \"1,000\" 1,0 okundu" kuralı).
+**Düzeltme:** `parseNum(v, dil)`, `parseDate(v, dil)`: İngilizcede virgül binlik; eğik çizgili tarihte iki parça da 12 ve altındaysa tahmin edilmez, satır "YYYY-AA-GG yazın" diye döner; yazılmış ama okunamayan tutar hata. Plan çözülmüş değeri taşır, uygulama adımı dili bilmez. İstemci dilini istekte gönderir (#79).
+**Kural:** Arayüz dili eklenince kullanıcının yazdığı sayı ve tarih o dilin yazımıyla çözülür; iki anlamlı girdi reddedilir ya da nasıl okunduğu gösterilir.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 2–3 (en/tr sayı, belirsiz tarih, uçtan uca 1500), her PR'da.
+**Anahtar:** sayı yazımı, binlik ayırıcı, tarih sırası, İngilizce, içe aktarma, İvme, kör test
+
+### İvme içe aktarmada fazla satır, uzun metin ve fazla ek söylenmeden atıldı (tekrar)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `app/api/command/route.ts` › `importUsers` (`rows.slice(0, 2000)`), `lib/proposal-import.ts` (`slice(0, 200/6000)`), `app/page.tsx` yeni öneri ekleri (`slice(0, 3)`)
+**Ne oldu:** 2500 kişilik dosyada son 500 kişi uyarısız atılırdı; eski sistemden gelen uzun öneri metni kesilirdi; 5 fotoğraf seçilince 2'si kaybolurdu. Öneri aktarımı 2000 sınırını söylüyordu, kullanıcı aktarımı söylemiyordu.
+**Kök neden:** Sınır, kullanıcıya söyleme işi düşünülmeden `slice` ile konmuştu; aynı sınır iki yolda iki ayrı biçimde yazılmıştı.
+**Nasıl yakalandı:** Kör test ön kontrolü ("Fazla seçilen fotoğraflar söylenmeden atıldı", "Söylenmeden kısaltma").
+**Düzeltme:** Kullanıcı aktarımı 2000'i aşan dosyayı satır sayısıyla reddeder; uzun başlık ve metin satır numarasıyla hata; eklenmeyen dosyalar adıyla yazılır (#79).
+**Kural:** Kullanıcının verdiği bir şey alınmıyorsa hangisinin alınmadığı o anda söylenir; kullanıcı verisine uygulanan `slice` yanında bir ileti olmadan yazılmaz.
+**Koruma:** `ivme-oneri-kaizen/tests/round5.integration.cjs` (2001 satır), `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 4, 5, 8, her PR'da. Genel `slice` taraması yanlış alarm çok verdiği için yazılmadı; hoyrat testin `dosya` bölümü (60 görsel) ekran testleriyle İvme'ye girince kapsar.
+**Anahtar:** sessiz kayıp, satır sınırı, kısaltma, ek sınırı, slice, İvme, kör test
+
+### İvme şablonlarının örnek satırı gerçek kayıt olarak yüklenebiliyordu (tekrar: Destek)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · kullanıcı şablonu (Ayşe Yılmaz) ve öneri aktarım şablonu (ESKI-2023-118, 48.000 ₺ kazanç)
+**Ne oldu:** Örnek satırlar silinmeden yüklenirse sahte kişi ve raporlara giren 48.000 ₺'lik sahte öneri oluşurdu.
+**Kök neden:** Örnek satır gerçek veri biçiminde ve işaretsizdi; içe aktarma onu tanımıyordu.
+**Nasıl yakalandı:** Kör test ön kontrolü ("Şablondaki örnek satır" kuralı).
+**Düzeltme:** Örnek satırlar `ÖRNEK-`/`SAMPLE-` eski no ve `ornek.`/`sample.` kullanıcı adıyla işaretli; sunucu ve plan bunları "şablonun örnek satırı; silin" diye reddeder (#79).
+**Kural:** Şablondaki örnek satır gerçek kimlik taşımaz, açıkça işaretlenir ve içe aktarmada reddedilir.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 4, `ivme-oneri-kaizen/tests/round5.integration.cjs`, her PR'da.
+**Anahtar:** şablon, örnek satır, içe aktarma, İvme, kör test
+
+### İvme kullanıcı aktarımı "EMAIL" başlığını tanımadı (tekrar: Emanet, WDL)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `app/user-import.tsx` başlık eşleme
+**Ne oldu:** Başlık `toLocaleLowerCase("tr")` ile küçültülüyordu: "EMAIL" "emaıl" oldu, e-posta sütunu tanınmadı ve isteğe bağlı olduğu için bütün e-postalar sessizce boş kaldı. Öneri aktarımı ı/i katlıyordu, kullanıcı aktarımı katlamıyordu.
+**Kök neden:** Aynı iş için iki ayrı normalleştirme fonksiyonu.
+**Nasıl yakalandı:** Kör test ön kontrolü ("Türkçe büyük harfli CSV başlığı reddedildi" kuralı).
+**Düzeltme:** `lib/baslik.ts` › `baslikKatla` (BOM, ı/İ → i); başlık ve tanınan adlar aynı işlevden geçer (#79).
+**Kural:** Kullanıcının yüklediği dosyanın başlığı tek bir normalleştirme fonksiyonuyla karşılaştırılır; testinde "İ", "I", BOM bulunur.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 6, her PR'da.
+**Anahtar:** başlık, normalleştirme, Türkçe I, EMAIL, içe aktarma, İvme, kör test
+
+### İvme'de tekerlek sayı alanını değiştiriyordu; ekran testleri hiç kurulmamıştı (tekrar: Duruş)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · ödül kuralları, puan tablosu, eşik ve hedef gün alanları (`type="number"`, 14 alan)
+**Ne oldu:** Odaktaki sayı alanında fare tekerleği değeri bir adım değiştiriyordu (ör. ödül tutarı, kriter puanı). 16 Aralık'ta kural ortak araca taşınmış ve "arayüzlü bütün projelerde" çalıştırılmıştı, ama İvme'de `tests/ekran/` olmadığı için hiç koşmamıştı.
+**Kök neden:** Kuralın yayılması `tests/ekran/` olan depolara bağlıydı; olmayan depo kapsam dışında kaldı ve bunu söyleyen yoktu.
+**Nasıl yakalandı:** Kör test ön kontrolü.
+**Düzeltme:** `app/page.tsx`: belge düzeyinde tekerlek dinleyicisi odaktaki sayı alanını odaktan çıkarır (#79). `tests/ekran/` ayrı PR'da.
+**Kural:** Ortak ekran kuralı yayılırken "kuralın koşmadığı depo" listesi de çıkarılır; arayüzlü depoda `tests/ekran/ekran.json` yoksa bu bir bulgudur.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 8, her PR'da; ekran testi (`sablonlar/ekran-testleri` › `duzen`) İvme'ye eklenince orada da.
+**Anahtar:** sayı alanı, tekerlek, ekran testi, kapsam, İvme, kör test
+
+### İvme'nin İngilizce ekranında tarih 18/12/2026 yazıyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=hepsi
+**Nerede:** İvme 2.2.0 · `lib/model.ts` › `date` ve ekranlardaki 12 `toLocaleDateString/String(intlLocale())` çağrısı
+**Ne oldu:** İngilizce (en-GB) tarih gün/ay/yıl rakamla yazılıyordu; ABD'li okur 03/04'ü 4 Mart değil 3 Nisan diye okur.
+**Kök neden:** Tarih biçimi her ekranda ayrı yazılmıştı; tek yardımcı yoktu.
+**Nasıl yakalandı:** Kör test ön kontrolü ("İngilizce sürümde tarih gg/aa/yyyy çıktı" kuralı).
+**Düzeltme:** `lib/i18n.ts` › `gunYaz`, `anYaz`: İngilizcede ay adıyla ("18 Dec 2026"); ekranlar bunları kullanır (#79).
+**Kural:** Çok dilli çıktıda tarih ay adıyla yazılır; tarih biçimi tek yardımcıdan gelir.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 7, her PR'da.
+**Anahtar:** tarih biçimi, ay adı, en-GB, İngilizce, İvme, kör test
+
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
@@ -2497,6 +2574,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 ## Sunucu, yük ve yayın
 
 ### Kurulum betiği kendini güncelledi ama eski sürümüyle çalışmaya devam etti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=vps
 **Nerede:** `sunucu/kurulum-olcum.sh` (18 Aralık 2026)
 **Ne oldu:** Ölçüm sağlığı anahtarını üreten yeni adım birleştirildikten sonra betik sunucuda çalıştırıldı; anahtar üretilmedi, `.env`'de satır yoktu, kullanıcı "hiçbir şey yazmıyor" dedi.
 **Kök neden:** Betik ilk adımda kendi deposunu `git pull` ile günceller. Bash çalışan betiği açık dosyadan satır satır okur; `git` dosyayı yenisiyle değiştirince bash eskisini okumaya devam eder. Yeni eklenen adımlar ancak ikinci çalıştırmada koşar.
