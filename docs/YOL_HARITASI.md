@@ -57,9 +57,29 @@ Acil açık bulunmadı.
 
 ## Kör test kuralları
 
-- **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>".
-- **Claude:** Yusuf'un bulgularından tetiklenir, "bunu da denemedik" dediği durumları kendisi test eder. Bulguyu bulduğu an hata defterine işler.
+- **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>". Bütün projelerin kör testi bitince yukarıdaki aşamalara (2'den itibaren) geçilir.
+- **Hata defteri anında:** Bulunan her hata (kimin bulduğu fark etmez) bulunduğu an `docs/ogrenme/kitapcik/hata-defteri.md`'ye işlenir; düzeltmeyi beklemez.
 - **PR:** proje başına; 2–3 düzeltme birikince ya da proje turu bitince tek PR. Güvenlik ya da veri kaybı riski olan bulgu beklemez, ayrı PR.
+
+### Kör test standardı (18 Aralık 2026)
+
+**Roller:** Yusuf sahayı bilen kişi (iş akışı gerçek mi, hatalı işlemi engelliyor mu, başka yeri etkiliyor mu). Claude alanı bilmeyen yeni kullanıcı (belgeye bakmadan ilk kez gelir) ve tamamlayıcı ("bunu da denemedik").
+
+**Her projede sıra:**
+
+0. **Ön kontrol (Claude, Yusuf başlamadan):** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Varsa önce düzeltilir (PR), kör test düzeltme birleştikten sonra başlar. Ön kontrolün sonucu (hangi kurallara bakıldı, kaçı bu projede vardı) proje satırına yazılır.
+1. **Yeni kullanıcı turu (Claude):** Yusuf'un bulgularını görmeden önce. 3 görev seçilir (ör. ilk kaydı oluştur, birine iş ver, sonucu raporla), belgeye bakmadan denenir; takılınan yer, anlaşılmayan kelime yazılır.
+2. **Saha turu (Yusuf):** kendi senaryoları, sınırsız.
+3. **Tamamlama (Claude):** Yusuf'un bulgularından çıkan "bunu da denemedik" testleri, aşağıdaki demo maddeleri, hoyrat test.
+4. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu.
+
+**Bulgu biçimi (tek satır):** `Ekran · ne yaptım · ne bekledim · ne oldu · ciddiyet · kim buldu (saha / yeni kullanıcı / tamamlama / ön kontrol)`
+
+**Ciddiyet:** Kritik (veri kaybı, güvenlik, yanlış sonuç; beklemeden ayrı PR) · Yüksek (iş yapılamıyor ya da sahada olamayacak şeye izin veriyor) · Orta (yapılıyor ama kafa karıştırıyor ya da yavaş) · Düşük (metin, görünüm).
+
+**Bitti sayılır:** Kritik ve yüksek bulgular düzeltilmiş ya da bilinçli ertelenmiş (nedeni yazılı). Orta ve düşük bir sonraki PR'a girebilir.
+
+"Kim buldu" sütunu Aşama 6'da (test verimliliği) hangi gözün hangi tür hatayı yakaladığını gösterir.
 - **Her projede ayrıca bakılacak (demo):**
   - Ortak demoda bir ziyaretçinin yazdığını herkes görüyor mu? MCP bu metni okuyorsa istem enjeksiyonu riski var (ör. Emanet: ortak veri, gece sıfırlanıyor). Çözüm: ziyaretçiye ayrı alan (Pusula modeli) ya da demoda MCP salt okunur.
   - Demo verisi tarihle yaşlanıyor mu (sabit tarih mi, göreli mi)?
@@ -68,9 +88,9 @@ Acil açık bulunmadı.
   - Hata defterindeki kural: demo kimlik ve yetkide kurumdaki akışın aynısıdır.
 - **Her projede not:** Yusuf'un gözünde A/B/C sınıfı, risk türü (genişlik / derinlik).
 
-| Proje | Kör test | Sınıf | Risk türü | PR |
-|---|---|---|---|---|
-| (Yusuf'un sırasıyla doldurulur) | | | | |
+| Proje | Ön kontrol (kural / bu projede vardı) | Kör test | Bulgu (K/Y/O/D) | Sınıf | Risk türü | PR |
+|---|---|---|---|---|---|---|
+| (Yusuf'un sırasıyla doldurulur) | | | | | | |
 
 ## Kurum kiti standardı (kör testle paralel)
 
