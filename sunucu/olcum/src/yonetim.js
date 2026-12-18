@@ -40,8 +40,12 @@ const botNotu = (b) =>
     : '';
 
 /** Ölçüm sağlığı hücresi: son sentetik test kaydı (.github/workflows/olcum-saglik.yml). 26 saatten eskiyse kırmızı. */
-export function saglikHucre(a, iso) {
-  if (a.dis) return '–';
+export function saglikHucre(a, iso, o = {}) {
+  // Kendi ölçümünü tutan proje (Pusula) olcum.js kullanmaz; sentetik test oraya girmez. Burada gösterilen, özetin şu an
+  // iç ağdan okunabildiğidir (bağlantı ve anahtar sağlam). Pusula'nın kendi olay kaydı ayrıca test edilmez.
+  if (a.dis) return o.ulasilamadi
+    ? '<span class="etiket yeni" title="Projenin kendi ölçüm özeti okunamadı (servis kapalı ya da anahtar farklı)">✗ okunamıyor</span>'
+    : '<span title="Kendi ölçümü: özet iç ağdan okunabiliyor. Uçtan uca sentetik test bu projeye uygulanmaz.">✓ özet okunuyor</span>';
   if (!iso) return '<span class="alt" title="Bu projeden henüz ölçüm testi kaydı yok">–</span>';
   const saat = (Date.now() - new Date(iso).getTime()) / 3600e3;
   const ne = saat < 1 ? 'az önce' : saat < 48 ? `${Math.floor(saat)} sa önce` : `${Math.floor(saat / 24)} gün önce`;
@@ -63,7 +67,7 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], 
 <td class="sag">${o.geriBildirim ?? 0}${o.yeniGeriBildirim ? ` <span class="etiket yeni">${o.yeniGeriBildirim} yeni</span>` : ''}</td>
 <td class="sag">${o.ortPuan ?? '–'}</td>
 <td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : a.dis ? '–' : '0'}</td>
-<td class="sag" style="white-space:nowrap">${saglikHucre(a, saglik.son?.[k])}</td></tr>`;
+<td class="sag" style="white-space:nowrap">${saglikHucre(a, saglik.son?.[k], o)}</td></tr>`;
     })
     .join('');
   return sayfa(

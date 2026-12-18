@@ -102,5 +102,6 @@ test('panel: Ölçüm testi sütunu ve kesinti notu', async () => {
   assert.match(html, /Ölçüm testi<\/th>/);
   assert.match(html, /✓ az önce/);
   assert.match(saglikHucre({}, new Date(Date.now() - 30 * 3600e3).toISOString()), /✗ 30 sa önce/);
-  assert.equal(saglikHucre({ dis: {} }, null), '–');
+  assert.match(saglikHucre({ dis: {} }, null, { ulasilamadi: false }), /✓ özet okunuyor/);
+  assert.match(saglikHucre({ dis: {} }, null, { ulasilamadi: true }), /✗ okunamıyor/);
 });
