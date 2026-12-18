@@ -1999,6 +1999,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `emanet/tests/test_yetki.py` (çağrı açana açık uçlar sabit listeyle karşılaştırılır; MCP anahtarı kullanıcının rolüyle çalışır, sahte kimlik başlığı yok sayılır; depo ayrımı, ayrılanın hesabı, son yönetici ve yetki geçmişi sınanır). Aynı soru sırayla Pusula, Destek Merkezi, Zimmet, Arıza Defteri ve Aday Atölyesi için ürün sahibiyle konuşulacak.
 **Anahtar:** yetki, rol, erişim denetimi, IDOR, kimlik, giriş, varsayılan ret, yan kapı, MCP anahtarı, dışa aktarma, Emanet, Usta, çağrı
 
+### Sonradan eklenen düğme üst çubuğu telefonda taşırdı
+**Nerede:** Destek Merkezi (18 Aralık 2026)
+**Ne oldu:** Ortak geri bildirim betiği üst eylemlere 40 px'lik bir düğme ekliyor. Sol blok (menü + konum metni) küçülemediği için sayfa 360–390 px'te ~42 px yana kayıyor, geri bildirim düğmesi ekranın dışında kalıyordu. Ekran görüntüsünde bozukluk görünmüyordu.
+**Kök neden:** Esnek satırda küçülmesi gereken sol kapsayıcıda `min-width: 0` yoktu; `min-width: auto` içeriğin genişliğinin altına inmeyi engelledi. Telefon testleri düğme sonradan eklenmeden önce yazılmıştı.
+**Nasıl yakalandı:** Yetki çalışmasında 390 px ölçümü yapılırken "sayfa genişliği > ekran" çıktı, taşan öğe listelendi.
+**Düzeltme:** Sol blok `min-width: 0; flex: 1`, konum metni üç noktayla kısalır, eylemler küçülmez.
+**Kural:** Başka bir betiğin sayfaya eklediği öğe (geri bildirim, ölçüm, dil düğmesi) de telefon genişliği testine girer; esnek satırda küçülmesi gereken her kapsayıcıya `min-width: 0`.
+**Koruma:** `destek-merkezi/tests/yuk/test_senaryo.py` (`test_ust_cubuk_telefonda_tasmaz_geri_bildirim_gorunur`, 360 ve 390 px).
+**Anahtar:** taşma, 390 px, telefon, flex, min-width, geri bildirim düğmesi, üst çubuk, Destek Merkezi
+
 ### Rapor izleyicisi kullanıcı listesini ve herkesin işlem kaydını görüyordu
 **Nerede:** Destek Merkezi (18 Aralık 2026)
 **Ne oldu:** "Raporlara yazma yetkisi olmadan erişir" diye tanımlanan rapor izleyicisi, bütün kullanıcıların e-posta ve rol listesini, herkesin işlem geçmişini ve bildirimleri de alıyordu. Bölüm yetkilisi, kendisine destek veren başka bölümün personelini "En çok destek veren personel" listesinde kişi başı uyumsuzlukla sıralı görüyordu. Müdürlük düzeyindeki kullanıcıya bölümler tek tek veriliyordu; hiyerarşiye yeni eklenen bölümü kendiliğinden görmüyordu. Kullanıcının rolü değişince kayda yalnız "Tanım kaydedildi · ad" düşüyordu.
