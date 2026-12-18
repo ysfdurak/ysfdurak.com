@@ -105,6 +105,7 @@ Acil açık bulunmadı.
 |---|---|---|---|---|---|---|
 | İvme | 306 kural süzüldü; kritik ve yüksek 188'inden İvme'nin yapısına uyan 45'i kodda arandı, 10'u İvme'de vardı (2 K, 5 Y, 2 O, 1 D). 9'u ivme #79'da düzeltildi, ekran testi ayrı PR'da. Orta/düşük 118 kuraldan 3'ü vardı, düzeltildi. Yeni kullanıcı turu: 6 bulgu (2 Y, 2 O, 2 D) | Ön kontrol ve yeni kullanıcı turu bitti; saha turu sırada (18 Aralık 2026) | | | | ivme-oneri-kaizen #79, #80, #81 |
 | Pusula | 454 kural; tür uyan 328, kritik/yüksek 202'si okundu, yapısına uyan ~30'u kodda denendi; 2'si vardı (aylık tekrar kayması, sayı alanı tekerleği). Yeni kullanıcı turu (yönetici iş açar, çalışan bugününü bulur, yönetici geciken işi bulur ve Excel'e aktarır): çalışıyor, 1 bulgu (hızlı ekleme ekipten gizli). Yetki adımı, doğrudan istekle: 4 açık (başkasının işini kapatma, kişi bazlı iş yükü, sorumluyu devralma, kendi işini onaylama), kullanıcı kararıyla kapatıldı. Kalan: `tests/ekran/` (ekran testi ayarı) | **Kör teste hazır** (18 Aralık 2026) | 4 K, 3 Y, 1 O (ön test) | A | genişlik | pusula-is-takip #74, #75, #76 |
+| Destek Merkezi | 348 kural (MCP yok); 167 yeni K/Y okundu, uyan 24'ü denendi, 4'ü vardı. Kendi kayıtları korunuyor. `tests/ekran/` yok (yüksek, ayrı PR). 4 soru | Ön test bitti; PR birleşince kör teste hazır | 1 K, 5 Y, 3 O, 0 D | A | genişlik | destek-merkezi #43 (açık) |
 | (Yusuf'un sırasıyla doldurulur) | | | | | | |
 
 ## Kurum kiti standardı (kör testle paralel)
