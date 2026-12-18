@@ -420,6 +420,13 @@ class OrtakAdKurallari(unittest.TestCase):
         self.assertIn('derleme-artigi', self.k({'tests/yuk/__pycache__/s.cpython-313.pyc': ''}))
         self.assertNotIn('derleme-artigi', self.k({'tests/yuk/senaryo.py': ''}))
 
+    def test_csv_kodlama(self):
+        kod = 'async function onFile(f) { if (/\\.csv$/.test(f.name)) load(parse(await f.text())); }'
+        self.assertIn('csv-kodlama', self.k({'app/import.tsx': kod}))
+        self.assertNotIn('csv-kodlama', self.k({'app/import.tsx': kod + ' new TextDecoder("windows-1254")'}))
+        self.assertNotIn('csv-kodlama', self.k({'tests/import.test.ts': kod}))
+        self.assertNotIn('csv-kodlama', self.k({'app/a.ts': 'const r = await res.text(); // csv'}))
+
     def test_eski_cevirmen_ve_i18n_denetimi(self):
         self.assertIn('eski-cevirmen', self.k({'web/ceviri.js': 'new MutationObserver(cevir)'}))
         self.assertIn('eski-cevirmen', self.k({'ceviri.json': '{}'}))
