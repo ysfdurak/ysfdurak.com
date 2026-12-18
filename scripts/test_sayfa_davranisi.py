@@ -38,6 +38,13 @@ class Sayfa(unittest.TestCase):
     def sonuc(self): return self.p.locator('.ka-sonuc').first.inner_text() + ' ' + self.p.locator('.ka-dokum').inner_text()
     def dugme(self, ad): self.p.get_by_role('button', name=ad, exact=True).first.click()
 
+    def test_bozuk_adres_parcasi_sayfa_hatasi_vermez(self):
+        # Tur 2 (19 Aralık): elle ya da bağlantıyla gelen bozuk #% parçası decodeURIComponent'i patlatıp süzgeç betiğini durduruyordu
+        hatalar = []; self.p.on('pageerror', lambda e: hatalar.append(str(e)))
+        for yol in ('/tr/projeler/#%E0%A4%A', '/en/projects/#%', '/tr/rota/#%', '/tr/rehber/#%ZZ'):
+            self.git(yol); self.p.wait_for_timeout(200)
+        self.assertEqual(hatalar, [])
+
     def test_binlik_ayirici(self):
         self.git('/tr/rehber/takt-zamani-nedir/'); self.p.fill('[name=talep]', '1.800'); s = self.sonuc()
         self.assertIn('14,0 sn', s); self.assertIn('1.800 = 1800', s)

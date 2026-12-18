@@ -102,7 +102,7 @@ const platformlar = [
     }));
     platBtn.forEach((x) => x.addEventListener('click', () => { plat = x.dataset.plat ?? ''; uygula(); }));
 
-    const hash = decodeURIComponent(location.hash.slice(1));
+    const hash = (() => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } })();
     const ilk = katBtn.find((x) => x.dataset.hash === hash);
     if (ilk) kat = ilk.dataset.kat ?? '';
     uygula();
