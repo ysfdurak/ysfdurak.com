@@ -195,6 +195,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 1 (değerlendirici ve yönetici reddi) ve bölüm 7 (demoda ekip lideri ve en az 3 kişi), `ivme-oneri-kaizen/tests/vitrin.integration.cjs` (yeni örnek kişi girişte eklenir), her PR'da.
 **Anahtar:** adına giriş, rol, ekip lideri, demo verisi, saha turu, İvme, kör test
 
+### İvme'de aksiyon nedensiz yeniden açılıyor, kazancın kime geçtiği söylenmiyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** İvme · `lib/workflow.ts › actionUpdate` (Başlamadı), `app/page.tsx` aksiyon kapatma penceresi ve Yeniden aç düğmesi
+**Ne oldu:** Bölüm sorumlusu son aksiyonu kapattı ve öneri kazanç girişi için Süreç Geliştirme'ye geçti. Ekranda yalnızca "Aksiyon kapatıldı." yazdığı için işin neden başka birine gittiği anlaşılmadı. Aksiyon "Yeniden aç" ile tek tıkla açıldı: neden sorulmadı, öneri Kazanç girişinden Uygulamada'ya döndü ve kazanç sorumlusunun işi sessizce kalktı.
+**Kök neden:** İşi geri çeviren karar (yeniden açma) ile yapılamadı kapanışı aynı ölçüde ele alınmadı: biri neden isterken öteki istemedi. Aşamayı ilerleten işlemler sonraki sorumluyu arayüze döndürmüyordu; öneri girişindeki "Ön değerlendirmeyi X yapacak" kalıbı aksiyon kapanışına uygulanmamıştı.
+**Nasıl yakalandı:** Kör test, saha turu (Yusuf: "neden kazanç onda değil başka birine gidiyor", "geri aç dedim, sadece açtı; nedenini sormalı mıydı").
+**Düzeltme:** Yeniden açmada neden zorunlu ve geçmişe yazılır; pencere sonucu söyler; kapanış ve yeniden açma `{status, owner}` döner, bildirim kazancı kimin gireceğini adıyla söyler (ivme-oneri-kaizen #85).
+**Kural:** İşi bir aşama geri çeviren her işlem nedeni ister ve geçmişe yazar. Aşamayı başka birine geçiren her işlemin bildirimi o kişiyi adıyla söyler.
+**Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts` (nedensiz yeniden açma reddedilir, neden geçmişte, dönüş değeri), her PR'da.
+**Anahtar:** geri alma, yeniden açma, gerekçe, devir, sonraki sorumlu, bildirim, kazanç, İvme, kör test
+
 ### İvme'de arama kutusu düzeltmesi yalnız bir ekran genişliğinde sınandı; 481–700 px'te yine ezildi
 **Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** İvme · `app/globals.css` (`.list-toolbar`), Tanımlar birim tabloları, ödül kuralı tablosu
