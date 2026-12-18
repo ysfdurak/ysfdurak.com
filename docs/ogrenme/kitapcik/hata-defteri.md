@@ -1999,6 +1999,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 **Koruma:** `emanet/tests/test_yetki.py` (çağrı açana açık uçlar sabit listeyle karşılaştırılır; MCP anahtarı kullanıcının rolüyle çalışır, sahte kimlik başlığı yok sayılır; depo ayrımı, ayrılanın hesabı, son yönetici ve yetki geçmişi sınanır). Aynı soru sırayla Pusula, Destek Merkezi, Zimmet, Arıza Defteri ve Aday Atölyesi için ürün sahibiyle konuşulacak.
 **Anahtar:** yetki, rol, erişim denetimi, IDOR, kimlik, giriş, varsayılan ret, yan kapı, MCP anahtarı, dışa aktarma, Emanet, Usta, çağrı
 
+### Rapor izleyicisi kullanıcı listesini ve herkesin işlem kaydını görüyordu
+**Nerede:** Destek Merkezi (18 Aralık 2026)
+**Ne oldu:** "Raporlara yazma yetkisi olmadan erişir" diye tanımlanan rapor izleyicisi, bütün kullanıcıların e-posta ve rol listesini, herkesin işlem geçmişini ve bildirimleri de alıyordu. Bölüm yetkilisi, kendisine destek veren başka bölümün personelini "En çok destek veren personel" listesinde kişi başı uyumsuzlukla sıralı görüyordu. Müdürlük düzeyindeki kullanıcıya bölümler tek tek veriliyordu; hiyerarşiye yeni eklenen bölümü kendiliğinden görmüyordu. Kullanıcının rolü değişince kayda yalnız "Tanım kaydedildi · ad" düşüyordu.
+**Kök neden:** Süzgeç "rapor izleyicisi değilse daralt" diye yazılmıştı: okuma rolü, yönetici gibi geniş bırakıldı. Kişi sıralaması tarayıcıda, görünen bütün desteklerden hesaplanıyordu; "bu kişiyi değerlendirebilir mi" sorusu sorulmadı.
+**Nasıl yakalandı:** Portföy yetki çalışmasında Destek Merkezi için yetki tablosu çıkarılırken (rol × kayıt). Teknik testler ve çok gözlü tarama yakalamadı.
+**Düzeltme:** Kullanıcı listesi, başkalarının işlem kaydı ve bildirimler yalnız yöneticide. `rankablePeople`: yönetici herkes, bölüm yetkilisi kendi personeli, rapor izleyicisi hiç (Personel raporu ona gösterilmez). Kullanıcıya hiyerarşi birimi verilebilir, kapsam her istekte açılır (`withScope`). Kullanıcı tanımı eski → yeni yazılır.
+**Kural:** Okuma rolü "yönetici gibi, yazamaz" değildir: hangi kayıtları okuyacağı yetki tablosunda ayrıca yazılır. Kişiyi sıralayan ya da puanlayan her ekran, ham veriyi görebilen herkese değil, o kişinin yöneticisine açılır. Üst kademe yetkisi hiyerarşiden açılır, bölüm listesine kopyalanmaz.
+**Koruma:** `destek-merkezi/tests/yetki-tablosu.test.mjs` (4 test).
+**Anahtar:** yetki, rapor izleyicisi, okuma rolü, kişi bazlı ekran, hiyerarşi, kapsam, yetki geçmişi, Destek Merkezi
+
 ### Ekibi seçilmemiş iş alandaki herkese açıktı; yetki değişikliği ekranda görünmüyordu
 **Nerede:** Pusula (18 Aralık 2026)
 **Ne oldu:** Görünürlük kuralı "ekibi yoksa herkes görür" diyordu; "kendime not" diye ekip seçmeden açılan iş alanın bütün üyelerine, görüntüleyiciler dahil, görünüyordu. Üye ve rol değişiklikleri denetim tablosuna yazılıyor ama eski rol yazılmıyor ve hiçbir ekranda gösterilmiyordu: "kim kime hangi rolü verdi?" sunucu kaydına bakmadan cevaplanamıyordu. Düzeltme sırasında bir hata daha çıktı: eski rol, servis üye kaydını yerinde güncellediği için değişiklikten sonra okununca geçmişe "Görüntüleyici → Görüntüleyici" yazıldı.
