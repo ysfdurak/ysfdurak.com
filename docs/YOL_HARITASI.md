@@ -1,0 +1,82 @@
+# Portföy kalite yol haritası (18 Aralık 2026)
+
+Bütün projelerde "temel taş" eksiklerini kapatma planı. Yük testi ve yetkilendirme sonradan fark edilince
+"başka neyi atladık?" sorusuyla başladı. **Kör test sohbetleri işe bu dosyayı okuyarak başlar**, bulguları
+hata defterine (`docs/ogrenme/kitapcik/hata-defteri.md`) ve buradaki proje tablosuna işler.
+
+## Aşamalar
+
+| # | Aşama | Kim | Durum |
+|---|---|---|---|
+| 0 | Acil güvenlik kontrolü | Claude + Yusuf | ✓ 18 Aralık 2026 |
+| 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
+| — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
+| 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
+| 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
+| 4 | Sonradan eklenemeyenler (başlık 1) | Claude | |
+| 5 | Dayanıklılık ve derin güvenlik (başlık 2, 3) | Claude | |
+| 6 | Doğruluk ve test verimliliği (başlık 4, 5) | Claude | |
+| 7 | Kod sağlığı ve portföy (başlık 6, 7) | Claude + Yusuf | |
+
+Yeni aşamaya geçmeden önce birlikte konuşulur.
+
+## Yedi başlık
+
+1. **Veri yapısı ve bütünlüğü:** eşzamanlı düzenleme, çift kayıt, geri alma, denetim izi, durum geçmişi, olay zamanı ile giriş zamanının ayrılması, serbest metin yerine seçmeli alan, projeler arası ortak ana veri.
+2. **Dayanıklılık ve sürüm:** deneme ortamı (staging), güncelleme yolu, yedek ve geri yükleme provası, ortak VPS/PostgreSQL'in tek arıza noktası olması, izleme ve alarm, sistem çökünce sahadaki yedek süreç.
+3. **Güvenlik:** veritabanı rolleri, başkasının kaydına erişim (IDOR), MCP (yetki, istem enjeksiyonu), hesaplarda 2FA, tedarik zinciri, dosya yükleme, istek sınırı, ortak terminalde açık kalan oturum, hata mesajında sızıntı, ihlal planı.
+4. **Doğruluk ve bağımsız doğrulama:** kabul kriterinden (koddan önce, Yusuf yazar) ayrı ajanın yazdığı testler, mutasyon testi, CI'da regresyon, simülasyonda doğrulama (Erlang C, Little yasası, korunum, uç değer, tohum) ve geçerleme (gerçek veri), ısınma süresi / tekrar / güven aralığı, kişiyi değerlendiren modellerde açıklanabilirlik, tahminlerde belirsizlik.
+5. **Hata yakalama verimliliği:** hata defteri analizi (hangi aşamada bulundu, hangi kontrol yakalamalıydı), kaçan hata oranı, canlıda kural kontrolleri (sessiz hatalar), kullanıcının hata bildirme düğmesi, kullanım ölçümünün doğruluğu.
+6. **Kod sağlığı ve beş yıllık sürdürülebilirlik:** kod bileşimi (`cloc`), tekrar (`jscpd`), ortak çekirdek ve bileşen kütüphanesi, başka bir geliştiricinin devralabileceği belge, bağımlılık ömrü, belgenin koddan kopması.
+7. **Portföy yönetimi:** A/B/C sınıfları, emeklilik (aktif / bakım / arşiv), maliyet, dış servis bağımlılık haritası, bağımlılık lisans uyumu, erişilebilirlik.
+
+**Sınıf önerisi (karar Aşama 3'te):** A = çok kullanıcılı iş uygulamaları (Pusula, Emanet, İvme, Destek, Arıza Defteri, Nabız, Kalkan, Zimmet, Mal Kabul): yedi başlığın hepsi. B = dosya işleyen tek kullanıcılı araçlar (Duruş, Zaman Etüdü, ShiftFlow, Sunum, Sırdaş): dosya güvenliği, model doğrulama, dışa aktarma. C = öğrenme, oyun, vitrin: ortak güvenlik temeli, istek sınırı, erişilebilirlik. Risk türü de not edilir: **genişlik** (çok rol ve özellik, regresyon riski; ör. Emanet) ya da **derinlik** (algoritmanın doğruluğu; ör. Zaman Etüdü).
+
+## Aşama 0 sonucu (18 Aralık 2026)
+
+Acil açık bulunmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| 35 depoda, git geçmişi dahil sır | Temiz (eşleşmeler örnek değer, eğitim içeriği, üçüncü taraf kodu) |
+| Bağımlılık açıkları | Node canlı bağımlılıkları ve 3 Python projesi: 0 |
+| Veritabanı kullanıcıları | Proje başına ayrı rol ve veritabanı (`sunucu/db-olustur.sh`) |
+| Yedek | Gece R2'ye, şifreli; geri yükleme provası betiği var |
+| Yedeğin silinmezliği | R2 `ysfdurak-yedek` kovasına 28 günlük bucket lock (`yedek-28-gun`). 28, 30 değil: gece betiği 30 günden eskileri siliyor, sınırda çakışmasın |
+| Anahtarlar | R2 `sunucu-yedek-2`: yalnız bu kova, nesne yazma. `caddy-sunucu-dns`: yalnız ysfdurak.com, DNS düzenleme |
+| 2FA | GitHub, Cloudflare, Contabo açık |
+| Başkasının kaydına erişim | Bulunmadı. Pusula'da canlı deneme (yabancı, oturumsuz, başka site reddedildi), MCP aynı yetki katmanından geçiyor. A sınıfı 9 projede 900'ü aşkın test geçti |
+| Canlı sunucu | Dışarıya yalnız 22/80/443; SSH yalnız anahtarla, root kapalı; UFW varsayılan red; bekleyen güvenlik güncellemesi 0, otomatik güncelleme açık |
+
+**Ders:** Bu konuşmada "muhtemelen yok" denen birçok şey (denetim kaydı, eşzamanlı düzenleme 409, geri getirme, geri yükleme provası, izleme, SECURITY.md, sürüm geçişi testi) zaten vardı. Eksik varsaymadan önce depoya bakılır; Aşama 2 bunu ölçer.
+
+### Sonraki aşamalara not edilenler
+
+- **Aşama 5:** R2 anahtarına IP sınırı (sunucunun IPv4 ve IPv6 çıkışı doğrulanınca); Workers Builds anahtarlarının geniş yetkileri (Cloudflare kendisi üretiyor, silinirse otomatik yayın durur); 6 projede MCP anahtarının adreste de kabul edilmesi (`/mcp/<anahtar>`, belgelenmiş ödünleşim, risk düşük); 80/443'ü yalnız Cloudflare IP aralıklarına açmak.
+- **Kör test:** Arıza Defteri'nde kişi bazlı giriş yok (okuma açık, yazma ortak anahtarla); 18 Aralık yetkilendirme kuralıyla birlikte konuşulacak.
+
+## Kör test kuralları
+
+- **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>".
+- **Claude:** Yusuf'un bulgularından tetiklenir, "bunu da denemedik" dediği durumları kendisi test eder. Bulguyu bulduğu an hata defterine işler.
+- **PR:** proje başına; 2–3 düzeltme birikince ya da proje turu bitince tek PR. Güvenlik ya da veri kaybı riski olan bulgu beklemez, ayrı PR.
+- **Her projede ayrıca bakılacak (demo):**
+  - Ortak demoda bir ziyaretçinin yazdığını herkes görüyor mu? MCP bu metni okuyorsa istem enjeksiyonu riski var (ör. Emanet: ortak veri, gece sıfırlanıyor). Çözüm: ziyaretçiye ayrı alan (Pusula modeli) ya da demoda MCP salt okunur.
+  - Demo verisi tarihle yaşlanıyor mu (sabit tarih mi, göreli mi)?
+  - Demodan "kurumumda kurmak istiyorum"a tek tıkla geçiliyor mu?
+  - Yıldız Ev & Yaşam kişi ve departmanları projeler arasında aynı mı?
+  - Hata defterindeki kural: demo kimlik ve yetkide kurumdaki akışın aynısıdır.
+- **Her projede not:** Yusuf'un gözünde A/B/C sınıfı, risk türü (genişlik / derinlik).
+
+| Proje | Kör test | Sınıf | Risk türü | PR |
+|---|---|---|---|---|
+| (Yusuf'un sırasıyla doldurulur) | | | | |
+
+## Kurum kiti standardı (kör testle paralel)
+
+Kararlar `docs/KURUMA_HAZIR.md` madde 8, 13, 14, 15'te. Uygulama:
+
+1. `araclar/kurulum/sunucu_kit_uret.py`: `${SURUM:-latest}` yerine `${SURUM:?...}`, `.env.ornek`'e o anki sürüm. Kitler yeniden üretilir.
+2. Bütün kitlere güncelleme ve geri dönüş bölümü (yedek → güncelle → geri dön) ve kaldırma bölümü.
+3. Sürüm kontrolü: şu an yalnız İvme ve Destek'te. İlk girişte seçim kartı + girişte şerit, **ortak küçük paket** olarak bir kez yazılıp projelere eklenir ("ortak çekirdek" kararının ilk denemesi). Yayma sırası `KURUMA_HAZIR.md` bölüm 4.
+4. Emanet kitine kurumsal tek oturum (SSO) bölümü; WDL kitinde vekil sunucu / SSO / sağlık kontrolü eksikliği bilinçli mi, sorulacak.
