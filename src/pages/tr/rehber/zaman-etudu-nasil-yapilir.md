@@ -25,7 +25,7 @@ tool:
 <div class="ka" data-hesap="sure"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> 20 ölçümlük gözlem formu; Excel’i gereken ölçüm sayısını ve standart süreyi her adım için ayrı hesaplar. Dikim hattının 260 ölçümüyle doldurulmuş örnek de içinde. <a class="btn kucuk" href="/dosya/zaman-etudu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/zaman-etudu-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> 20 ölçümlük gözlem formu; Excel’i gereken ölçüm sayısını ve standart süreyi her adım için ayrı hesaplar. Dikim hattının 260 ölçümüyle doldurulmuş örnek de içinde. <a class="btn kucuk" href="/dosya/zaman-etudu-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/zaman-etudu-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 Aşağıda her adımı, bir depo işi üzerinden sayılarla anlatıyorum.
 

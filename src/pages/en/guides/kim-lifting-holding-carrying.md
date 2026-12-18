@@ -22,7 +22,7 @@ tool:
   <figcaption>KIM sums up lifting and carrying that is repeated all day in one score.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page KIM lifting and carrying form with posture drawings, and an Excel version of the same form. Enter the measurements and mark the rows that apply; both scores and the risk range fill in by themselves. <a class="btn kucuk" href="/dosya/kim-lifting-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-lifting-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page KIM lifting and carrying form with posture drawings, and an Excel version of the same form. Enter the measurements and mark the rows that apply; both scores and the risk range fill in by themselves. <a class="btn kucuk" href="/dosya/kim-lifting-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-lifting-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## When to use it
 

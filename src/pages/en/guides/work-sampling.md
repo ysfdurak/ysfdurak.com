@@ -59,7 +59,7 @@ Keep the sheet simple. One row per moment, one category per moment:
 
 **Do not leave the notes empty.** The share tells you how much; the note tells you why. Record the first thing you see, and do not correct it because the person was "just about to start".
 
-<p class="form-indir"><strong>Free worksheet:</strong> a printable sheet for 75 observations and an Excel version that works out the shares, the confidence intervals and how many observations are still missing. The 70 observations of the case below are filled in as an example. <a class="btn kucuk" href="/dosya/work-sampling-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/work-sampling-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a printable sheet for 75 observations and an Excel version that works out the shares, the confidence intervals and how many observations are still missing. The 70 observations of the case in this guide are filled in as an example. <a class="btn kucuk" href="/dosya/work-sampling-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/work-sampling-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## 3. Work out the shares and confidence intervals
 

@@ -20,7 +20,7 @@ tool:
   <figcaption>Kolların yoğun çalıştığı işlerde RULA, tüm vücudun çalıştığı işlerde REBA daha açıklayıcıdır.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> açı çizimli, yazdırılabilir tek sayfalık RULA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rula-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> açı çizimli, yazdırılabilir tek sayfalık RULA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rula-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rula-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## RULA nasıl puanlanır?
 

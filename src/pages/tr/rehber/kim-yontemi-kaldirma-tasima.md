@@ -20,7 +20,7 @@ tool:
   <figcaption>KIM, gün boyu tekrarlanan kaldırma ve taşıma işlerini tek puanda toplar.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> çizimli, tek sayfalık KIM kaldırma-taşıma formu ve aynı formun hesaplayan Excel’i. Ölçüyü yaz, uyan satırı işaretle; iki puan ve risk bölgesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/kim-kaldirma-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-kaldirma-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> çizimli, tek sayfalık KIM kaldırma-taşıma formu ve aynı formun hesaplayan Excel’i. Ölçüyü yaz, uyan satırı işaretle; iki puan ve risk bölgesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/kim-kaldirma-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-kaldirma-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Ne zaman kullanılır?
 

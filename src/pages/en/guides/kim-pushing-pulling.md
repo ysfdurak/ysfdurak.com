@@ -22,7 +22,7 @@ tool:
   <figcaption>The same load can score very differently depending on the device and the floor.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page KIM pushing and pulling form with device drawings, and an Excel version of the same form. Enter the distance, weight and device and mark the rows that apply. <a class="btn kucuk" href="/dosya/kim-pushing-pulling-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-pushing-pulling-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page KIM pushing and pulling form with device drawings, and an Excel version of the same form. Enter the distance, weight and device and mark the rows that apply. <a class="btn kucuk" href="/dosya/kim-pushing-pulling-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-pushing-pulling-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## How KIM-PP is calculated
 

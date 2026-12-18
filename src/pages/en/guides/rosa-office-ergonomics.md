@@ -22,7 +22,7 @@ tool:
   <figcaption>Expensive equipment makes little difference until the screen, keyboard and chair are set up to match each other.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page ROSA checklist with its three scoring tables, and an Excel version of the same form that calculates the score as you tick. <a class="btn kucuk" href="/dosya/rosa-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page ROSA checklist with its three scoring tables, and an Excel version of the same form that calculates the score as you tick. <a class="btn kucuk" href="/dosya/rosa-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## What a good desk setup looks like
 

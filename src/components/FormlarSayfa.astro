@@ -1,0 +1,70 @@
+---
+// Ücretsiz formlar sayfası (TR /tr/formlar/, EN /en/worksheets/). Veri rehberlerin form paragraflarından gelir: src/data/formlar.ts
+import Base from '../layouts/Base.astro';
+import { formlarEn, formlarTr } from '../data/formlar';
+
+interface Props { lang: 'tr' | 'en' }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const kumeler = tr ? formlarTr() : formlarEn();
+const sayi = kumeler.reduce((n, k) => n + k.formlar.length, 0);
+const L = tr
+  ? {
+      title: 'Ücretsiz Excel ve PDF formları: ergonomi, İSG, iş etüdü ve kalite',
+      description: `REBA, RULA, OWAS, ROSA, NIOSH, KIM, gürültü, WBGT, aydınlatma, Fine-Kinney, zaman etüdü, iş örneklemesi, hat dengeleme ve balık kılçığı için ${sayi} ücretsiz form: hesaplayan Excel ve basılabilir PDF, rehberdeki örnekle dolu.`,
+      kicker: 'Ücretsiz formlar', h1: 'Excel ve PDF formları',
+      lead: `${sayi} form, her biri bir rehberle birlikte. Excel sürümü sonucu kendisi hesaplar; PDF sahada elle doldurmak içindir. Formların çoğunda rehberdeki örnekle doldurulmuş bir sayfa da var. Kayıt ya da e-posta istenmez.`,
+      rehber: 'Rehberi oku', lisans: 'Formları işinizde, derste ve eğitimde serbestçe kullanabilirsiniz. Hata ya da eksik görürseniz yazın.',
+      path: '/tr/formlar/', alt: '/en/worksheets/', diger: 'Formların İngilizcesi', digerUrl: '/en/worksheets/',
+    }
+  : {
+      title: 'Free Excel and PDF worksheets: ergonomics, noise, heat and time study',
+      description: `${sayi} free worksheets for REBA, RULA, OWAS, ROSA, NIOSH, KIM, noise, WBGT, lighting, Fine-Kinney, time study, work sampling, line balancing and fishbone: Excel that calculates, a printable PDF and a worked example.`,
+      kicker: 'Free worksheets', h1: 'Excel and PDF worksheets',
+      lead: `${sayi} worksheets, each with a guide. The Excel version does the calculation; the PDF is for filling in by hand on the floor. Most include a sheet filled in with the guide's example. No sign-up or email needed.`,
+      rehber: 'Read the guide', lisans: 'Use the worksheets freely at work, in class and in training. If you spot a mistake, let me know.',
+      path: '/en/worksheets/', alt: '/tr/formlar/', diger: 'Turkish versions', digerUrl: '/tr/formlar/',
+    };
+---
+
+<Base lang={lang} title={L.title} description={L.description} path={L.path} altPath={L.alt}>
+  <div class="wrap">
+    <header class="sayfa-bas">
+      <p class="kicker">{L.kicker}</p>
+      <h1>{L.h1}</h1>
+      <p class="lead">{L.lead}</p>
+      <p><a href={L.digerUrl} hreflang={tr ? 'en' : 'tr'}>{L.diger} →</a></p>
+    </header>
+    {kumeler.map((k) => (
+      <section class="form-kume" id={k.id}>
+        <h2>{k.baslik}</h2>
+        <ul class="form-liste">
+          {k.formlar.map((f) => (
+            <li class="card form-kart">
+              {f.gorsel && <img src={f.gorsel} alt="" width="320" height="210" loading="lazy" decoding="async" />}
+              <div>
+                <h3>{f.baslik.split(/[:?]/)[0]}</h3>
+                <p>{f.aciklama.charAt(0).toLocaleUpperCase(tr ? 'tr-TR' : 'en-GB') + f.aciklama.slice(1)}</p>
+                <p class="form-dugmeler">
+                  {f.dosyalar.map((d) => <a class="btn kucuk" href={d.url} download>{d.ad}</a>)}
+                  <a href={f.rehber}>{L.rehber} →</a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="muted">{L.lisans}</p>
+  </div>
+</Base>
+
+<style>
+  .form-kume { margin-top: 2.2rem; }
+  .form-liste { list-style: none; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  .form-kart { display: flex; flex-direction: column; gap: 0.6rem; }
+  .form-kart img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line, #e2e8f0); }
+  .form-kart h3 { margin: 0; font-size: 1.05rem; }
+  .form-kart p { margin: 0.3rem 0 0; }
+  .form-dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.6rem !important; }
+</style>

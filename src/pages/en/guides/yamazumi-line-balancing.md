@@ -22,7 +22,7 @@ tool:
 <div class="ka" data-hesap="hat"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> an Excel sheet that works out takt, load per person and balance efficiency, and a PDF to fill in by hand. Both include the case below as a completed example. <a class="btn kucuk" href="/dosya/line-balancing-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/line-balancing-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> an Excel sheet that works out takt, load per person and balance efficiency, and a PDF to fill in by hand. Both include the case from this guide as a completed example. <a class="btn kucuk" href="/dosya/line-balancing-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/line-balancing-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## The basic calculations
 

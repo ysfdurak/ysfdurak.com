@@ -57,7 +57,7 @@ Gözlem formu sade olmalı. Her satır bir an, her an tek kategori:
 
 **Not sütununu boş bırakmayın.** Pay size "ne kadar" olduğunu, not "neden" olduğunu söyler. Gördüğünüz ilk anı yazın; "birazdan başlayacaktı" diye düzeltmeyin.
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> 75 gözlemlik yazdırılabilir çizelge ve payları, güven aralığını, kalan gözlem sayısını hesaplayan Excel. Aşağıdaki vakanın 70 gözlemi örnek olarak dolu. <a class="btn kucuk" href="/dosya/is-orneklemesi-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/is-orneklemesi-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> 75 gözlemlik yazdırılabilir çizelge ve payları, güven aralığını, kalan gözlem sayısını hesaplayan Excel. Rehberdeki vakanın 70 gözlemi örnek olarak dolu. <a class="btn kucuk" href="/dosya/is-orneklemesi-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/is-orneklemesi-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## 3. Payları ve güven aralığını hesaplayın
 

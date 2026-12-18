@@ -29,7 +29,7 @@ tool:
 <div class="ka" data-hesap="niosh"><p>Hesaplayıcı yükleniyor… JavaScript kapalıysa aşağıdaki adımlar yol gösterir.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> ölçü çizimli, tek sayfalık NIOSH formu ve aynı formun hesaplayan Excel’i. Ölçüleri yaz; çarpanlar, RWL ve LI kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> ölçü çizimli, tek sayfalık NIOSH formu ve aynı formun hesaplayan Excel’i. Ölçüleri yaz; çarpanlar, RWL ve LI kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/niosh-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/niosh-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Ne zaman kullanılır?
 

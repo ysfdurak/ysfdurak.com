@@ -20,7 +20,7 @@ tool:
   <figcaption>Aynı yük, araç ve zemine göre çok farklı puan alabilir.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> araç çizimli, tek sayfalık KIM itme-çekme formu ve aynı formun hesaplayan Excel’i. Mesafeyi, ağırlığı ve aracı yaz, uyan satırları işaretle. <a class="btn kucuk" href="/dosya/kim-itme-cekme-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-itme-cekme-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> araç çizimli, tek sayfalık KIM itme-çekme formu ve aynı formun hesaplayan Excel’i. Mesafeyi, ağırlığı ve aracı yaz, uyan satırları işaretle. <a class="btn kucuk" href="/dosya/kim-itme-cekme-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/kim-itme-cekme-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## KIM itme-çekme nasıl hesaplanır?
 

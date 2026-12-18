@@ -27,7 +27,7 @@ tool:
 <div class="ka" data-hesap="sure"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> an observation sheet for 20 readings per step. The Excel version works out the readings needed and the standard time for each step separately, and includes the 260 readings of the sewing line below as an example. <a class="btn kucuk" href="/dosya/time-study-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/time-study-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> an observation sheet for 20 readings per step. The Excel version works out the readings needed and the standard time for each step separately, and includes the 260 readings of the sewing line in this guide as an example. <a class="btn kucuk" href="/dosya/time-study-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/time-study-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 The steps below use a packing job as the example.
 

@@ -83,7 +83,7 @@ Diyagramda olmayan bir neden de ölçümle çıktı: adımlar **38 ile 389 saniy
 
 Bu hattın nasıl dengelendiği [hat dengeleme rehberinde](/tr/rehber/hat-dengeleme-yamazumi/#gerçek-vaka-örneği-13-adımlı-dikim-hattı).
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> boş balık kılçığı, kanıt tablosu ve 5 Neden zinciri. Excel’de nedenleri listeye yazınca diyagram dolar; dikim hattı örneği de içinde. <a class="btn kucuk" href="/dosya/balik-kilcigi-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/balik-kilcigi-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> boş balık kılçığı, kanıt tablosu ve 5 Neden zinciri. Excel’de nedenleri listeye yazınca diyagram dolar; dikim hattı örneği de içinde. <a class="btn kucuk" href="/dosya/balik-kilcigi-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/balik-kilcigi-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## 5 Neden nasıl yapılır?
 

@@ -31,7 +31,7 @@ Probability says how likely the harm is, frequency how often people are exposed,
 <div class="ka" data-hesap="fk"><p>Loading the calculator… If JavaScript is off, follow the steps below.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a 40-row Excel risk table that calculates the score and class before and after controls, and a printable PDF. <a class="btn kucuk" href="/dosya/fine-kinney-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a 40-row Excel risk table that calculates the score and class before and after controls, and a printable PDF. <a class="btn kucuk" href="/dosya/fine-kinney-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/fine-kinney-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## Scales
 

@@ -26,7 +26,7 @@ export const REHBER_KUMELERI: RehberKume[] = [
   {
     id: 'isg', no: '03', renk: 'purple',
     baslik: 'İSG Risk Değerlendirmesi ve Fiziksel Ortam Ölçümleri',
-    aciklama: 'Fine-Kinney risk matrisi, günlük gürültü maruziyeti (LEX,8h) ve WBGT ısı stresi indeksinin depo örnekleriyle hesaplanması.',
+    aciklama: 'Fine-Kinney risk matrisi, günlük gürültü (LEX,8h) ve titreşim (A(8)) maruziyeti, WBGT ısı stresi ve aydınlatmanın depo örnekleriyle hesaplanması.',
     arac: { ad: 'Kalkan', url: 'https://kalkan.ysfdurak.com/' },
   },
   {
@@ -80,6 +80,7 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'gurultu-maruziyeti-hesaplama': { kume: 'isg', etiket: 'LEX,8h Gürültü' },
   'isi-stresi-wbgt': { kume: 'isg', etiket: 'WBGT Isı Stresi' },
   'aydinlatma-olcumu-nasil-yapilir': { kume: 'isg', etiket: 'Lüks & Düzgünlük U₀' },
+  'titresim-maruziyeti-hesaplama': { kume: 'isg', etiket: 'A(8) Titreşim' },
   '5s-nedir': { kume: 'yalin', etiket: '5S Denetimi' },
   '7-israf-nedir': { kume: 'yalin', etiket: '7 İsraf (Muda)' },
   'kaizen-oneri-sistemi-nasil-kurulur': { kume: 'yalin', etiket: 'Kaizen Öneri Sistemi' },

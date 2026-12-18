@@ -22,7 +22,7 @@ tool:
   <figcaption>Postures that change through the shift can be recorded quickly with OWAS codes.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page assessment form for a single posture plus an observation sheet, and an Excel file that works out the category and the distribution over 50 observations. <a class="btn kucuk" href="/dosya/owas-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page assessment form for a single posture plus an observation sheet, and an Excel file that works out the category and the distribution over 50 observations. <a class="btn kucuk" href="/dosya/owas-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/owas-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## The codes
 

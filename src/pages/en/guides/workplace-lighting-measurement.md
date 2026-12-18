@@ -22,7 +22,7 @@ tool:
 <div class="ka" data-hesap="isik"><p>Loading the calculator… If JavaScript is off, the steps below will guide you.</p></div>
 <script src="/js/hesaplayicilar.js" defer></script>
 
-<p class="form-indir"><strong>Free worksheet:</strong> a one-page lighting measurement form (area and reference, measurement conditions, 12 reading points, result and controls) and the same form as an Excel file that works out the average, the lowest reading, U₀ and the result. The sewing workshop example is filled in. <a class="btn kucuk" href="/dosya/lighting-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/lighting-worksheet.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Free worksheet:</strong> a one-page lighting measurement form (area and reference, measurement conditions, 12 reading points, result and controls) and the same form as an Excel file that works out the average, the lowest reading, U₀ and the result. The sewing workshop example is filled in. <a class="btn kucuk" href="/dosya/lighting-worksheet.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/lighting-worksheet.pdf" download>PDF</a> <a class="tum-formlar" href="/en/worksheets/">All worksheets →</a></p>
 
 ## Lux levels table
 
@@ -121,7 +121,7 @@ Even with an adequate average, a **uniformity below the reference** makes the re
 
 ## Doing it in the app
 
-[Duruş](https://durus.ysfdurak.com/en/) compares the average and lowest readings with the reference for the area, works out uniformity and suggests controls. Heat stress (WBGT), noise and vibration are in the same place. The table, the calculator, the Excel worksheet and Duruş all use the same list; for sewing pick "Fine assembly, sewing, quality control".
+[Duruş](https://durus.ysfdurak.com/en/) compares the average and lowest readings with the reference for the area, works out uniformity and suggests controls. Heat stress (WBGT), noise and [vibration](/en/guides/vibration-exposure-calculation/) are in the same place. The table, the calculator, the Excel worksheet and Duruş all use the same list; for sewing pick "Fine assembly, sewing, quality control".
 
 Related guides: [WBGT heat stress](/en/guides/wbgt-heat-stress/) · [Noise exposure](/en/guides/noise-exposure-calculation/)
 

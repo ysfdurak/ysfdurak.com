@@ -20,7 +20,7 @@ tool:
   <figcaption>Ekran, klavye ve sandalye birbirine göre ayarlanmadıkça pahalı ekipman tek başına fark yaratmaz.</figcaption>
 </figure>
 
-<p class="form-indir"><strong>Ücretsiz form:</strong> puan tabloları üzerinde, yazdırılabilir tek sayfalık ROSA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a></p>
+<p class="form-indir"><strong>Ücretsiz form:</strong> puan tabloları üzerinde, yazdırılabilir tek sayfalık ROSA formu ve aynı formun hesaplayan Excel’i. Uyan satırı işaretle; skorlar, tablo hücresi ve risk derecesi kendiliğinden gelsin. <a class="btn kucuk" href="/dosya/rosa-formu.xlsx" download>Excel</a> <a class="btn kucuk" href="/dosya/rosa-formu.pdf" download>PDF</a> <a class="tum-formlar" href="/tr/formlar/">Tüm formlar →</a></p>
 
 ## Doğru masa başı düzeni
 

@@ -22,7 +22,7 @@ TR = [
     (r'ROSA', 'ofis-ergonomisi-rosa'), (r'NIOSH kaldırma denklemi|NIOSH denklemi', 'niosh-kaldirma-denklemi'),
     (r'KIM itme[- ]çekme|itme ve çekme', 'kim-itme-cekme'), (r'KIM (?:kaldırma|yöntemi)|KIM-LHC', 'kim-yontemi-kaldirma-tasima'),
     (r'WBGT|ısı stresi', 'isi-stresi-wbgt'), (r'gürültü maruziyeti|LEX,8h', 'gurultu-maruziyeti-hesaplama'),
-    (r'aydınlatma ölçümü|lüksmetre', 'aydinlatma-olcumu-nasil-yapilir'), (r'Fine[- ]Kinney', 'fine-kinney-risk-analizi'),
+    (r'aydınlatma ölçümü|lüksmetre', 'aydinlatma-olcumu-nasil-yapilir'), (r'titreşim', 'titresim-maruziyeti-hesaplama'), (r'Fine[- ]Kinney', 'fine-kinney-risk-analizi'),
     (r'takt zamanı', 'takt-zamani-nedir'), (r'Yamazumi|hat dengeleme', 'hat-dengeleme-yamazumi'),
     (r'standart iş kombinasyon tablosu', 'standart-is-kombinasyon-tablosu'), (r'iş örneklemesi', 'is-orneklemesi-nedir'),
     (r'zaman etüdü', 'zaman-etudu-nasil-yapilir'), (r'5S', '5s-nedir'), (r'7 israf|yedi israf', '7-israf-nedir'),
@@ -35,7 +35,7 @@ EN = [
     (r'REBA', 'reba-assessment'), (r'RULA', 'rula-assessment'), (r'OWAS', 'owas-method'), (r'ROSA', 'rosa-office-ergonomics'),
     (r'NIOSH lifting equation', 'niosh-lifting-equation'), (r'KIM pushing and pulling|KIM-PP', 'kim-pushing-pulling'),
     (r'KIM lifting|KIM-LHC|Key Indicator Method', 'kim-lifting-holding-carrying'), (r'WBGT|heat stress', 'wbgt-heat-stress'),
-    (r'noise exposure|LEX,8h', 'noise-exposure-calculation'), (r'lux meter|lighting measurement', 'workplace-lighting-measurement'),
+    (r'noise exposure|LEX,8h', 'noise-exposure-calculation'), (r'lux meter|lighting measurement', 'workplace-lighting-measurement'), (r'vibration', 'vibration-exposure-calculation'),
     (r'Fine[- ]Kinney', 'fine-kinney-risk-assessment'), (r'Yamazumi|line balancing', 'yamazumi-line-balancing'),
     (r'work sampling', 'work-sampling'), (r'time study', 'time-study'), (r'fishbone|5 Whys', 'fishbone-5-whys'),
 ]
