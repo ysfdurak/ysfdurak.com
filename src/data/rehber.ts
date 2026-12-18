@@ -79,6 +79,7 @@ export const REHBER_ESLEME: Record<string, { kume: string; etiket: string }> = {
   'fine-kinney-risk-analizi': { kume: 'isg', etiket: 'R = O × F × Ş' },
   'gurultu-maruziyeti-hesaplama': { kume: 'isg', etiket: 'LEX,8h Gürültü' },
   'isi-stresi-wbgt': { kume: 'isg', etiket: 'WBGT Isı Stresi' },
+  'aydinlatma-olcumu-nasil-yapilir': { kume: 'isg', etiket: 'Lüks & Düzgünlük U₀' },
   '5s-nedir': { kume: 'yalin', etiket: '5S Denetimi' },
   '7-israf-nedir': { kume: 'yalin', etiket: '7 İsraf (Muda)' },
   'kaizen-oneri-sistemi-nasil-kurulur': { kume: 'yalin', etiket: 'Kaizen Öneri Sistemi' },
