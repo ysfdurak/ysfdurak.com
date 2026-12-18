@@ -70,9 +70,11 @@ Bu dört gösterge, sistemin canlı olup olmadığını öneri sayısından çok
 
 - Her öneriye, reddedilse bile, gerekçeli ve hızlı cevap verin.
 - Uygulanan önerileri önce/sonra fotoğrafıyla paylaşın.
-- Belirli bir konuda (ör. ergonomi, 5S) süreli **öneri kampanyaları** açın.
+- Belirli bir konuda (ör. ergonomi, [5S](/tr/rehber/5s-nedir/)) süreli **öneri kampanyaları** açın.
 - Benzer önerileri birleştirin, ilk önereni görünür kılın.
 - Anonim öneri seçeneği bırakın; bazı sorunlar ancak böyle dile gelir.
+
+**İlişkili yöntemler:** Önerilerin büyük kısmı [7 israf](/tr/rehber/7-israf-nedir/) ve 5S konularından gelir; öneri formuna kök nedeni [5 Neden](/tr/rehber/5-neden-balik-kilcigi/) ile yazdırmak kaliteyi artırır. Öneri sahiplerinin hikâyesi mülakatta [STAR tekniğiyle](/tr/rehber/star-teknigi-yetkinlik-mulakati/) anlatılabilir.
 
 ## Hazır bir sistemle denemek
 

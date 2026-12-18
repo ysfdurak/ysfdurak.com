@@ -115,6 +115,8 @@ RULA bu işi daha ciddi görür, çünkü riskin kaynağı bilek ve boyun. Bilek
 - Emin değilseniz ikisini birden hesaplayın. Farklı sonuç vermeleri, riskin vücudun hangi bölgesinde toplandığını gösterir.
 - Kaldırma işlerinde duruş yöntemlerine ek olarak NIOSH kaldırma denklemini kullanın.
 
+**İlişkili yöntemler:** Vardiya boyunca duruş dağılımını görmek için [OWAS](/tr/rehber/owas-nedir/), ofis işlerinde [ROSA](/tr/rehber/ofis-ergonomisi-rosa/) kullanın; tekrarlı işin süresini ve çevrimini [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün.
+
 ## İşe uyan yöntemle hesaplamak
 
 [Duruş](https://durus.ysfdurak.com/) önce işi sorar: oturarak ya da ayakta sabit istasyonda RULA, hareketli işte ve yük kaldırmada REBA açılır. Eklemleri fotoğraf ya da video karesinden bulur, hangi bölgenin puanı yükselttiğini ve ne yapılabileceğini gösterir, sonucu tek sayfalık Excel ya da PDF form olarak verir. İki yöntemi karşılaştırmak isterseniz aynı karede ilk adıma dönüp iş türünü değiştirmeniz yeterli; noktalar ve açılar korunur. Kurulum ve hesap gerekmez.

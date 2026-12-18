@@ -116,6 +116,8 @@ Bu adımlar Excel'le de yapılabilir; ama birkaç toplantı sonra liste dağıl�
   <figcaption>Pusula'da ekip panosu (demo, sentetik veri). Toplantıdan çıkan aksiyonlar iş olarak girildiğinde geciken işler ve termini revize edilenler ayrıca listelenir; toplantı bu ekranla açılabilir.</figcaption>
 </figure>
 
+**İlişkili yöntemler:** Toplantıda konuşulan sorunun kök nedenini [5 Neden](/tr/rehber/5-neden-balik-kilcigi/) ile, kalıcı çözümünü [8D](/tr/rehber/8d-nedir/) ile yürütün; açık aksiyonları sorumlu listesiyle [DÜŞEYARA](/tr/rehber/duseyara-nasil-yapilir/) ile eşleştirip [özet tabloyla](/tr/rehber/pivot-tablo-nasil-yapilir/) sorumluya göre sayın.
+
 ## Sık yapılan hatalar
 
 - **Tutanağı toplantıdan günler sonra yazmak.** Kararlar unutulur, yorumlanır. Toplantı sırasında aksiyon listesini ekrana yansıtmak en güvenli yoldur: herkes kendi satırını okur ve onaylar.

@@ -120,6 +120,8 @@ Kadın çalışanda sonuç × 1,3; iki kişi birlikte itiyorsa × 0,7.
 
 Motorlu araçlar bu formun konusu değildir. Yükü elle kaldırıyorsanız [KIM kaldırma-taşıma](/tr/rehber/kim-yontemi-kaldirma-tasima/) formunu kullanın.
 
+**İlişkili yöntemler:** Yük elle kaldırılıp taşınıyorsa [KIM kaldırma ve taşıma](/tr/rehber/kim-yontemi-kaldirma-tasima/), tek ve tanımlı bir kaldırma için [NIOSH kaldırma denklemi](/tr/rehber/niosh-kaldirma-denklemi/) kullanılır; itme sırasındaki duruşu [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlayın.
+
 ## Form ve kaynak
 
 Puanlar BAuA'nın 2019 tarihli formundandır (KIM-PP, Almanca adı LMM-ZS). Buradaki formun düzeni ve çizimleri Duruş'a aittir; BAuA'nın resmî belgesi değildir. Resmî formlar ve açıklamaları [BAuA'nın KIM sayfasında](https://www.baua.de/EN/Topics/Work-design/Risk-assessment/Key-indicator-method).

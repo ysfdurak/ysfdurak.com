@@ -146,6 +146,8 @@ Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasa
   <figcaption>Aynı iş, palet yükseltici ve yaklaşma ile Duruş'un senaryo ekranında: kaldırma indeksi 1,84'ten 0,92'ye iniyor. Kaydedilmeden önce farklı önlemler yan yana denenebilir.</figcaption>
 </figure>
 
+**İlişkili yöntemler:** Vardiya boyunca çok sayıda kaldırma ve taşıma varsa [KIM kaldırma ve taşıma](/tr/rehber/kim-yontemi-kaldirma-tasima/), araba ve transpalet için [KIM itme-çekme](/tr/rehber/kim-itme-cekme/) daha uygundur; kaldırma anındaki duruşu [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlayın.
+
 ## Sık yapılan hatalar
 
 - **Ölçüleri varış noktasında almak.** Ölçüler kaldırmanın başlangıcında alınır. İndirme sırasında da kontrol gerekiyorsa varış noktası ayrıca hesaplanır.

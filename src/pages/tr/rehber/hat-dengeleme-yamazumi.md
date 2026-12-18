@@ -217,6 +217,8 @@ Yöntem hızlı ve iyi bir başlangıç verir, ama her zaman en iyi çözümü g
 4. **Ara stok nerede, kaç adet?** Bu atölyede parçalar sayılmadan yığın halinde taşınıyordu. 38 saniyelik hızlı bir adımda bile yığılma vardı; nedeni istasyonun hızı değil, taşıma biçimi olabilir ([balık kılçığıyla incelemesi](/tr/rehber/5-neden-balik-kilcigi/#gerçek-vaka-örneği-hatta-neden-ara-stok-yığılıyor)). Böyle bir durumda makine almadan önce küçük partileri ve ara stok sınırını deneyin.
 5. **Ölçüm sayısı yeterli mi?** 13 adımın 10’unda 20 ölçüm yetti, 3’ünde yetmedi. Nedeni [zaman etüdü rehberinde](/tr/rehber/zaman-etudu-nasil-yapilir/#gerçek-vaka-örneği-20-ölçüm-yeter-mi).
 
+**İlişkili yöntemler:** Adım sürelerini [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün, hedef hızı [takt zamanından](/tr/rehber/takt-zamani-nedir/) alın; operatörün makineyle birlikte çalıştığı istasyonlarda [standart iş kombinasyon tablosu](/tr/rehber/standart-is-kombinasyon-tablosu/) çizin.
+
 ## Sık yapılan hatalar
 
 - **Süreleri tahminle dağıtmak.** Dengeleme ancak ölçülmüş sürelerle doğru yapılır.

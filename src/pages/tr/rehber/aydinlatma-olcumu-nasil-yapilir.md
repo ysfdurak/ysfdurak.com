@@ -107,6 +107,8 @@ Hesaplayıcı, Excel formu ve Duruş aynı eşikleri kullanır:
 
 Ortalama yeterli olsa bile **düzgünlük referansın altındaysa** sonuç en az "biraz yetersiz" sayılır: göz, aydınlık ve karanlık noktalar arasında sürekli uyum sağlamak zorunda kalır.
 
+**İlişkili yöntemler:** Aynı ortam ölçümü turunda [gürültü maruziyetini](/tr/rehber/gurultu-maruziyeti-hesaplama/) ve [ısı stresini (WBGT)](/tr/rehber/isi-stresi-wbgt/) de ölçün; sonuçlar [Fine-Kinney](/tr/rehber/fine-kinney-risk-analizi/) risk değerlendirmesinde olasılık ve şiddet puanına dayanak olur.
+
 ## Sık yapılan hatalar
 
 - **Gündüz ölçüp yeterli demek.** Gün ışığı kış akşamında yoktur. En kötü koşulu ölç.

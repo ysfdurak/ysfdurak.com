@@ -100,6 +100,8 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 3. **Organisation:** work–rest cycles, a cool rest area, moving heavy jobs to cooler hours.
 4. **The person:** water and electrolytes, light and breathable clothing, and a gradual acclimatisation plan of one to two weeks for new starters and people returning from leave.
 
+**Related methods:** Measure [lighting](/en/guides/workplace-lighting-measurement/) on the same walk round, and take the results into a [Fine-Kinney](/en/guides/fine-kinney-risk-assessment/) risk assessment.
+
 ## Common mistakes
 
 - **Looking only at the air temperature.** 30 °C in dry, windy air is far less risky than 30 °C in humid air next to a hot wall.
@@ -109,7 +111,7 @@ The result is now just under the limit, which is not a comfortable margin. Drink
 
 ## Doing the calculation in an app
 
-[Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. Noise exposure, vibration and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
+[Duruş](https://durus.ysfdurak.com/en/) calculates WBGT for indoor and outdoor conditions, compares it with the reference value for the workload and acclimatisation status, and suggests controls. [Noise exposure](/en/guides/noise-exposure-calculation/), vibration and lighting calculators are in the same place. The example in this guide was calculated with Duruş using the same formulas and reference values.
 
 ## References
 

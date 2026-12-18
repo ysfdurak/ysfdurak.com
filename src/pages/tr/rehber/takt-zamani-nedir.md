@@ -70,6 +70,8 @@ Bir koli için tüm adımların toplam standart süresi 50 saniye olsun (koli ku
 
 3,6 sonucu, dört kişiden birinin tam dolu çalışmayacağını gösterir. Üç kişi bu işi yalnız yeniden dağıtarak yetiştiremez: üç kişinin toplam süresi 3 × 14 = 42 saniyedir, iş içeriği 50 saniye. İş içeriği iyileştirmeyle 42 saniyeye inerse üç kişi yeter; inmezse dördüncü kişiye boşta kalan süresi için başka bir iş verilir. İşin istasyonlara takta göre dağıtılmasına **hat dengeleme** denir. Sık kullanılan bir görsel araç, her kişinin iş yükünü takt çizgisiyle karşılaştıran **Yamazumi** grafiğidir.
 
+**İlişkili yöntemler:** Adım sürelerini [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün; insan ve makinenin birlikte çalıştığı istasyonlarda [standart iş kombinasyon tablosu](/tr/rehber/standart-is-kombinasyon-tablosu/) taktı aşan adımı gösterir.
+
 ## Sık yapılan hatalar
 
 - **Kapasiteyi takt sanmak.** Takt "ne kadar hızlı yapabiliyoruz?" değil, "ne kadar hızlı yapmamız gerekiyor?" sorusunun cevabıdır.
@@ -78,7 +80,7 @@ Bir koli için tüm adımların toplam standart süresi 50 saniye olsun (koli ku
 
 ## Takt hesabını ölçümle birleştirmek
 
-[Video İş Etüdü](https://zaman-etudu.ysfdurak.com/) adım sürelerini videodan ölçer, standart süreyi hesaplar ve takt süresini girdiğinizde istasyonun doluluk oranını ve gereken operatör sayısını gösterir. Yamazumi grafiğiyle işi takta göre otomatik dağıtabilirsiniz. Uygulama ücretsizdir, kurulum gerektirmez.
+[Video İş Etüdü](https://zaman-etudu.ysfdurak.com/) adım sürelerini videodan ölçer, standart süreyi hesaplar ve takt süresini girdiğinizde istasyonun doluluk oranını ve gereken operatör sayısını gösterir. [Yamazumi](/tr/rehber/hat-dengeleme-yamazumi/) grafiğiyle işi takta göre otomatik dağıtabilirsiniz. Uygulama ücretsizdir, kurulum gerektirmez.
 
 ## Kaynaklar
 

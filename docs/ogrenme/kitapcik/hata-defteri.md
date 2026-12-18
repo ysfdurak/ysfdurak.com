@@ -4021,6 +4021,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Belge ve içerik doğruluğu
 
+### Rehber örneği ölçülmüş gibi yazılmıştı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Gürültü rehberi (TR/EN) sorter örneği, 7 israf rehberinin paketleme örneği (18 Aralık 2026)
+**Ne oldu:** Gürültü rehberi örneği "Ses düzeyleri kalibre bir ses düzeyi ölçerle ölçüldü" diye veriyordu; değerler gerçek bir ölçüm değildi. 7 israf rehberinde de "adımları ölçüldü" diyen bir paketleme örneği vardı. Okur bunları gerçek ölçüm sanar; mesleki bir iddia olduğu için sorulduğunda sitenin bütün güvenilirliğini düşürür.
+**Kök neden:** Anlatım için kurulan örnekler gerçek vaka diliyle yazıldı; örneğin kaynağını ya da senaryo olduğunu söyleme kuralı yoktu.
+**Nasıl yakalandı:** Kullanıcı rapora değer yazmayı önerince aydınlatma rehberi "senaryo" diye yazıldı; gürültü rehberi karşılaştırılınca fark edildi.
+**Düzeltme:** Gürültü örneği NIOSH'un yayımladığı gerçek ölçümlerle (HHE 2021-0111-3391, 2023) yeniden yazıldı; süreler "varsayım" diye ayrıldı. Form, Duruş ekran görüntüsü ve testler yeni değerlere geçti. 7 israf örneği "senaryo" olarak işaretlendi.
+**Kural:** Rehberde bir değer "ölçüldü" deniyorsa kaynağı bağlantıyla ya da "gerçek vaka" diye verilir; değilse "senaryo" ya da "varsayım" diye açıkça yazılır.
+**Koruma:** `scripts/iddialar.test.mjs` "Rehberde ölçüm iddiası kaynaklı ya da senaryo olarak işaretli" testi (eski metinde 3 ihlal bulur).
+**Anahtar:** rehber, örnek, ölçüm, kaynak, senaryo, güvenilirlik, gürültü, NIOSH
+
 ### Aydınlatma referansında iki iş tek satırda birleşmiş, düzgünlük değeri yanlış
 **Etiket:** proje=durus-ergonomi, ysfdurak.com · tarih=2026-12-18 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş `tools/i18n/source.html` `LUX` tablosu; ysfdurak.com aydınlatma rehberi, hesaplayıcısı ve formu (18 Aralık 2026)
@@ -4220,6 +4231,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** mevzuat, İSG eğitimi, 33212, senaryo içeriği, anlatıcı ve karakter, puanlama, Diyalog
 
 ## Arayüz
+
+### Türkçe dökümde ondalık sayı noktalı yazıldı
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-18 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** Duruş `tools/i18n/source.html` gürültü formu dökümü (ses düzeyi, tepe değer) ve ACGIH el aktivite dökümü (sıklık, görev döngüsü)
+**Ne oldu:** Ondalıklı ses düzeyi girilince Türkçe dökümde "83.9 dB(A)" yazıyordu; aynı satırdaki süreler "0,5 sa" diye virgüllüydü.
+**Kök neden:** Dökümde kullanıcının girdiği değer biçimlenmeden yazıldı; yalnız süreye `replace('.',',')` uygulanmıştı. Testlerdeki örnek değerler tam sayıydı.
+**Nasıl yakalandı:** Gürültü rehberinin yeni örneği (83,9 dB(A)) Duruş'ta ekran görüntüsü alınırken.
+**Düzeltme:** Duruş 2.0.6: ses düzeyi, tepe değer, sıklık ve görev döngüsü Türkçede virgülle yazılır; İngilizce derleme noktayı korur.
+**Kural:** Kullanıcıya gösterilen her ondalık sayı dile göre biçimlenir; testlerde en az bir ondalıklı girdi kullanılır.
+**Koruma:** Duruş deposunda `durus-ergonomi/tools/e2e/arayuz-test.py` `test_ondalik_virgul` (kontroller.yml; Türkçede 83,9, İngilizcede 83.9).
+**Anahtar:** ondalık, virgül, yerelleştirme, döküm, Duruş, gürültü
 
 ### Pusula'da sayı alanı fare tekerleğiyle değişiyordu; ekran testi kurulmamıştı (tekrar: Emanet, İvme, Duruş)
 **Etiket:** proje=pusula-is-takip · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi

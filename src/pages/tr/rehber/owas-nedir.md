@@ -109,6 +109,8 @@ Böylece "bu iş genel olarak ne kadar zorlayıcı?" sorusu tek bir fotoğrafa d
 
 Ayrıntılı karşılaştırma için [RULA ve REBA farkı rehberine](/tr/rehber/rula-nedir-reba-farki/) bakabilirsiniz.
 
+**İlişkili yöntemler:** Tek bir duruşu ayrıntılı puanlamak için [REBA](/tr/rehber/reba-nasil-hesaplanir/) ve [RULA](/tr/rehber/rula-nedir-reba-farki/) kullanın; OWAS gözlemlerinin örneklem büyüklüğü [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) ile aynı mantıkla hesaplanır.
+
 ## Uygulamada OWAS
 
 [Duruş](https://durus.ysfdurak.com/) iş türü olarak “Çok sayıda duruş” seçildiğinde fotoğraf ya da video karesinden eklemleri bulur ve OWAS kodunu otomatik çıkarır. Videonun tamamını aralıklarla tarayarak vardiyadaki yüksek riskli süre payını da hesaplar. Bu yazıdaki kodlar ve kategoriler Duruş'un OWAS tablosuyla doğrulandı.

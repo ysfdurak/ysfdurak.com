@@ -132,7 +132,7 @@ Spagetti diyagramı için özel bir araç gerekmez: yerleşim planının çıkt�
 
 ## Örnek: paketleme istasyonu
 
-Bir paketleme çevriminin adımları ölçüldü ve sınıflandırıldı:
+Aşağıdaki süreler gerçek bir ölçüm değil; yöntemi göstermek için kurulmuş bir **senaryo**. Bir paketleme çevriminin adımları sınıflandırılıyor:
 
 | Adım | Süre (sn) | Sınıf | İsraf türü |
 | --- | --- | --- | --- |
@@ -176,6 +176,8 @@ Toyota israfı tek başına ele almaz. İsrafın iki kaynağını da aynı çer�
 - **Muri (aşırı yük):** İnsana ya da ekipmana kapasitesinin üstünde yük bindirmek. Ağır koliyi tek kişinin kaldırması, forkliftin kapasite sınırında çalışması. Muri, hataya, arızaya ve iş kazasına yol açar.
 
 Yalnız mudayı kovalamak yetmez. İş yükü dengelenmezse (mura) ve insanlar zorlanırsa (muri) israf geri gelir. Depoda mura için sipariş dalgası planlaması, muri için [ergonomik risk analizi](/tr/rehber/reba-nasil-hesaplanir/) yapılabilir.
+
+**İlişkili yöntemler:** İsrafı saniyeyle göstermek için adımları [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün; hareket israfının bir kısmı aynı zamanda ergonomik risktir ve [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlanabilir. Bulunan israfı kaldırma fikirleri [öneri sistemine](/tr/rehber/kaizen-oneri-sistemi-nasil-kurulur/) girer.
 
 ## Sık yapılan hatalar
 
