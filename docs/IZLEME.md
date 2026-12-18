@@ -75,7 +75,7 @@ Sunucudaki bekçi (saatlik): 26 saattir hiç sentetik kayıt yoksa ntfy + e-post
 - **Sayımlara karışmaz:** sentetik kayıtta kimlik yok; olay tablosuna, ziyaretçi sayısına, huniye girmez (`test/sentetik.test.js`).
 - **Sahte kayıt kesintiyi gizleyemez:** tarayıcıdan gelen kayıt yalnız iş akışının anahtarla açtığı ve 15 dakikadan yeni çalışmaya bağlıysa yazılır.
 - **Issue'daki "neden":** `olcum.js sayfada çalışmıyor` (yüklenmedi/CSP), `sunucuya istek gitmedi` (CSP connect-src), `sunucu reddetti: HTTP 400/403` (proje adı ya da adres denetimi), `sayfa açılamadı`, `test çalışması açılamadı` (sunucu kapalı ya da anahtar iki tarafta farklı).
-- **Kapsam:** `sunucu/olcum/projeler.json`'da adresi olan ve kendi ölçümü olmayan bütün projeler (site dahil). Pusula kendi ölçümünü kullanır; "söz" projelerinde (Duruş, Sırdaş…) ölçüm yoktur.
+- **Kapsam:** `sunucu/olcum/projeler.json`'da adresi olan ve kendi ölçümü olmayan bütün projeler (site dahil). Pusula kendi ölçümünü kullanır: panelde onun satırında yalnız "özet okunuyor / okunamıyor" görünür (bağlantı ve anahtar sağlam mı); Pusula'nın kendi olay kaydı bu testle denetlenmez. "Söz" projelerinde (Duruş, Sırdaş…) ölçüm yoktur.
 - **Cloudflare'de ayırt etmek:** iş akışının tarayıcı kimliğinde `ysfdurak-olcum-saglik` geçer; Cloudflare Analytics'te bu kimlik filtreyle çıkarılabilir.
 - **Sınır:** Gerçek ziyaretçilerin bir kısmının sayılmaması (kısmi kayıp) bununla görünmez. Bu, trafik günde 50–100 görüntülemeyi geçince Cloudflare'in sunucu tarafı sayımıyla oran karşılaştırması olarak eklenecek; bugünkü trafikte kendi ziyaretlerimiz gerçek trafiği bastırıyor.
 
