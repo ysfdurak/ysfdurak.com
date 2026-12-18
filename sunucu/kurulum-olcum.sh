@@ -6,7 +6,12 @@ set -euo pipefail
 DIZIN=~/ysfdurak.com/sunucu/olcum
 
 echo "== 1/4 Kod =="
-git -C ~/ysfdurak.com pull -q
+# Betik kendi deposunu günceller. Bash çalışan dosyayı satır satır okur; çekilen yeni sürüm bu çalıştırmada görünmez,
+# eski adımlar koşar (18 Aralık 2026: yeni anahtar adımı ilk çalıştırmada hiç çalışmadı). Çekince yeni sürümle baştan başla.
+if [[ -z ${KURULUM_GUNCEL:-} ]]; then
+  git -C ~/ysfdurak.com pull -q
+  exec env KURULUM_GUNCEL=1 bash "$(realpath "$0")" "$@"
+fi
 cd $DIZIN
 
 echo "== 2/4 Veritabanı ve ayarlar (.env) =="
