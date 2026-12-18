@@ -195,6 +195,28 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 1 (değerlendirici ve yönetici reddi) ve bölüm 7 (demoda ekip lideri ve en az 3 kişi), `ivme-oneri-kaizen/tests/vitrin.integration.cjs` (yeni örnek kişi girişte eklenir), her PR'da.
 **Anahtar:** adına giriş, rol, ekip lideri, demo verisi, saha turu, İvme, kör test
 
+### İvme demosunda geçmiş kayıtları ikişer ikişer aynı saniyedeydi, saatler sıfırlama saatine göre kayıyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** İvme · `scripts/test-verisi/uret.ts` (geçmiş zamanları), `lib/vitrin.ts › rebase`, `lib/vitrin/state.json`
+**Ne oldu:** Bir önerinin geçmişinde "Ön değerlendirme → Bölüm" ile "Bölüm → Aksiyon planlama" aynı saniyede, iki farklı kişi tarafından yapılmış görünüyordu; saatler gece 01.00–04.00'e de düşüyordu. Geçmiş ile aşama kaydı (`stageLog`) ayrı tarihler söylüyordu.
+**Kök neden:** Üretici geçmiş kayıtlarını aşama sınırlarına sıra oranıyla dağıtıyordu, kayıt sayısı sınır sayısından fazla olunca birden çok kayıt aynı sınıra düşüyordu; saat rastgele kesirdi. Sıfırlama tarihleri milisaniye kaydırdığı için saat, sıfırlamanın yapıldığı saate göre değişiyordu.
+**Nasıl yakalandı:** Kör test, saha turu (Yusuf, telefondan: "saatler 2'li 2'li tekrarlı").
+**Düzeltme:** `scripts/test-verisi/zaman.ts › zamanla` (mesai saati, geçiş kendi sınırına, notlar yanındaki işe); `rebase` tam gün; örnek veri değişince ilk girişte demo yenilenir (`veriSurumu`) (ivme-oneri-kaizen #83).
+**Kural:** Örnek veride zaman, işin gerçek sırasını ve mesaisini taşır: iki kişinin iki adımı aynı ana düşmez, olay kaydı ile aşama kaydı aynı tarihi söyler. Tarih kaydırma tam gün yapılır.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 8 (aynı anda geçiş yok, sıra, mesai dışı oran < %3) ve 9 (tam gün kaydırma), `ivme-oneri-kaizen/tests/vitrin.integration.cjs` (veri değişince yenileme), her PR'da.
+**Anahtar:** örnek veri, zaman çizelgesi, aynı saniye, mesai saati, rebase, demo, İvme, kör test
+
+### İvme öneri listesinde "en yeni önce" sıralaması tarihsiz, çalışana gereksiz süzgeç kalabalığı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=dusuk · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** İvme · `app/page.tsx` öneri listesi (kart ve tablo), hızlı süzgeçler, araç çubuğu
+**Ne oldu:** Liste tarihe göre sıralanıyordu ama hiçbir yerde tarih yazmıyordu; kullanıcı sıralamanın doğru olup olmadığını anlayamadı. Çalışan 6 önerisi için 10 durum süzgeci (çoğu 0), gelişmiş Filtreler ve CSV dışa aktarım görüyordu. Telefonda arama kutusu sıfır genişliğe iniyordu.
+**Kök neden:** Liste yönetici için tasarlanmış, rol sadeleştirmesi (18.12 #78) Öneriler ekranına uygulanmamıştı; sıralama ölçütü ekranda karşılığı olmadan eklenmişti.
+**Nasıl yakalandı:** Kör test, saha turu (Yusuf, telefondan).
+**Düzeltme:** Kart ve satırda gönderim tarihi; sıfır sayılı süzgeç gizli; çalışanda Filtreler, CSV ve kişiye göre sıralama yok; telefonda arama tam genişlik (#83).
+**Kural:** Bir liste neye göre sıralanıyorsa o değer satırda görünür. Rol sadeleştirmesi yapılınca o rolün gördüğü bütün ekranlar gezilir.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 10, her PR'da. Arama kutusunun daralması ekran testinin taşma ölçümüne girmiyor (taşma değil daralma); genel bir "giriş alanı 120 px'ten dar" kuralı ekran testi aracına önerildi.
+**Anahtar:** sıralama, tarih, süzgeç, rol, çalışan, liste, İvme, kör test
+
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
