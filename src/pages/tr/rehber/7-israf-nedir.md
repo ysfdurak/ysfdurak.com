@@ -177,6 +177,8 @@ Toyota israfı tek başına ele almaz. İsrafın iki kaynağını da aynı çer�
 
 Yalnız mudayı kovalamak yetmez. İş yükü dengelenmezse (mura) ve insanlar zorlanırsa (muri) israf geri gelir. Depoda mura için sipariş dalgası planlaması, muri için [ergonomik risk analizi](/tr/rehber/reba-nasil-hesaplanir/) yapılabilir.
 
+**İlişkili yöntemler:** İsrafı saniyeyle göstermek için adımları [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün; hareket israfının bir kısmı aynı zamanda ergonomik risktir ve [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlanabilir. Bulunan israfı kaldırma fikirleri [öneri sistemine](/tr/rehber/kaizen-oneri-sistemi-nasil-kurulur/) girer.
+
 ## Sık yapılan hatalar
 
 - **İsrafı çalışanın hatası saymak.** İsrafın çoğu yöntemden, yerleşimden ve sistemden gelir. Kişiyi değil süreci sorgulayın.

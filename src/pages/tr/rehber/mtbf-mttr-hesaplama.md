@@ -98,6 +98,8 @@ MTBF düşük çıktığında ilk akla gelen "bakımı sıklaştıralım" olur. 
 - **Az veriyle karar verilmez.** Bir arıza türü için 8'den az kayıt varsa davranış güvenilir biçimde ayırt edilemez. "Veri yetersiz" demek yanlış bir sınıf vermekten iyidir.
 - **Planlı bakımın da maliyeti vardır.** Bakım aralığı, plansız arıza duruşu ile planlı bakım duruşunun toplamını en aza indirecek şekilde seçilir. Aşınma çok yavaşsa aralığı uzatmak toplam duruşu azaltabilir.
 
+**İlişkili yöntemler:** Duruşların toplam etkisini [OEE](/tr/rehber/makine-durus-analizi-oee/) ile görün; tekrarlayan arızanın kök nedenini [balık kılçığı ve 5 Neden](/tr/rehber/5-neden-balik-kilcigi/) ile bulun, riski önceden [FMEA](/tr/rehber/fmea-nedir/) ile puanlayın.
+
 ## Sık yapılan hatalar
 
 - **Filo değerini ortalamayla bulmak.** Süreler ve arıza sayıları toplanır, oran sonra hesaplanır.

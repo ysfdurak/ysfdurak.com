@@ -93,6 +93,8 @@ RULA is stricter about the packing bench because the risk sits in the wrist and 
   <figcaption>A carton lift scored with RULA in Duruş: 7. The trunk is bent more than 60°, so the app also warns that RULA may not suit this posture. REBA is the right choice here.</figcaption>
 </figure>
 
+**Related methods:** Use [OWAS](/en/guides/owas-method/) to see postures across a whole shift and [ROSA](/en/guides/rosa-office-ergonomics/) for office work; measure the cycle of repetitive work with a [time study](/en/guides/time-study/).
+
 ## Which one should you use?
 
 - The person stays in one place and works with the hands and arms: **RULA**.

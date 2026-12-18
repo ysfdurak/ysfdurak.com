@@ -113,6 +113,8 @@ NIOSH's first recommendation for this plant points the same way: remove the comp
 
 Work in this order: reduce noise at the source, stop it spreading, organise the work, and only then rely on hearing protection.
 
+**Related methods:** Measure [lighting](/en/guides/workplace-lighting-measurement/) and [heat stress (WBGT)](/en/guides/wbgt-heat-stress/) on the same walk round; the LEX,8h you find sets severity and likelihood in a [Fine-Kinney](/en/guides/fine-kinney-risk-assessment/) risk assessment.
+
 ## Common mistakes
 
 - **Averaging decibels.** Equal times at 90 and 70 dB(A) do not average 80; the energy average is close to 87.

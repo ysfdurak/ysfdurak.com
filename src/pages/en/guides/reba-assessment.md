@@ -208,6 +208,8 @@ After the change: trunk 10°, neck 10°, knees almost straight, upper arm 30°, 
 
 The risk is halved but still medium. The next step could be a lighter carton or a crate with handles.
 
+**Related methods:** Use [RULA](/en/guides/rula-assessment/) when the work is mainly upper-body, [ROSA](/en/guides/rosa-office-ergonomics/) for office work, and the [NIOSH lifting equation](/en/guides/niosh-lifting-equation/) to judge the load itself.
+
 ## Common mistakes
 
 - **Guessing angles by eye.** The 20°, 45° and 60° thresholds change the score. Near a threshold, a few degrees can move the result by a whole step.
@@ -219,7 +221,7 @@ The risk is halved but still medium. The next step could be a lighter carton or 
 
 Measuring angles on the floor with a goniometer is slow. Picking a frame from a video and marking the joints is faster and leaves a record.
 
-[Duruş](https://durus.ysfdurak.com/en/) does this in the browser: it asks for the type of work first and opens the method that fits (REBA for lifting and moving work, RULA for seated or fixed stations, OWAS for many postures). It finds the joint points in the image, measures the angles and exports a one-page Excel or PDF form. Without a photo you can pick the angles by eye on the drawings. The image never leaves your device and there is nothing to install. The worked example in this guide was checked against Duruş's REBA tables.
+[Duruş](https://durus.ysfdurak.com/en/) does this in the browser: it asks for the type of work first and opens the method that fits (REBA for lifting and moving work, RULA for seated or fixed stations, [OWAS](/en/guides/owas-method/) for many postures). It finds the joint points in the image, measures the angles and exports a one-page Excel or PDF form. Without a photo you can pick the angles by eye on the drawings. The image never leaves your device and there is nothing to install. The worked example in this guide was checked against Duruş's REBA tables.
 
 ## References
 

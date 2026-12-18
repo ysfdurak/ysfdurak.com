@@ -73,6 +73,8 @@ A single code describes one moment. OWAS is most useful when you collect many:
 2. Work out what share of the observations falls into each code. The “Summary” sheet of the Excel file does this for you.
 3. Start with the share of categories 3 and 4, then look for the code behind it. If “back bent” shows up for much of the day, fix the picking height first.
 
+**Related methods:** To score a single posture in detail, use [REBA](/en/guides/reba-assessment/) or [RULA](/en/guides/rula-assessment/); the number of OWAS observations follows the same logic as [work sampling](/en/guides/work-sampling/).
+
 ## OWAS, REBA or RULA?
 
 | | OWAS | REBA | RULA |

@@ -157,6 +157,8 @@ Some sources add the allowance as `Normal × (1 + Allowance)`. At the same perce
 
 This is the taping step only. The standard time of the station is the sum of its steps. Compare it with takt time (available time ÷ demand) to see how many people you need.
 
+**Related methods:** For long, varied jobs, [work sampling](/en/guides/work-sampling/) gives an answer with less effort; use the step times to build a [Yamazumi chart](/en/guides/yamazumi-line-balancing/); when one step keeps running long, look for the cause with a [fishbone and 5 Whys](/en/guides/fishbone-5-whys/).
+
 ## Common mistakes
 
 - **Putting waiting into the mean.** Waiting for a forklift is not a step of the job. Record it separately and treat it as its own problem.

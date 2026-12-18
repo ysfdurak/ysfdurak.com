@@ -122,6 +122,8 @@ A worker pulls pallets with a total weight of 600 kg for 1,800 m a day. The floo
 
 Powered trucks are outside the scope of this form. If the load is lifted by hand, use [KIM lifting and carrying](/en/guides/kim-lifting-holding-carrying/).
 
+**Related methods:** If the load is lifted and carried by hand, use [KIM lifting, holding and carrying](/en/guides/kim-lifting-holding-carrying/); for a single lift use the [NIOSH lifting equation](/en/guides/niosh-lifting-equation/).
+
 ## Form and source
 
 The ratings come from BAuA’s 2019 form (KIM-PP). The layout and drawings of the worksheet here belong to Duruş; it is not an official BAuA document. The official forms and instructions are on [BAuA’s Key Indicator Method page](https://www.baua.de/EN/Topics/Work-design/Risk-assessment/Key-indicator-method).

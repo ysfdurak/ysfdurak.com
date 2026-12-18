@@ -90,6 +90,8 @@ Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gereki
 3. **Organizasyon:** iş-dinlenme döngüsü, serin dinlenme alanı, ağır işleri günün serin saatlerine kaydırma.
 4. **Kişi:** su ve tuz takviyesi, açık renkli ve hava geçiren kıyafet. Yeni başlayanlar ve izinden dönenler için 1–2 haftalık kademeli alışma.
 
+**İlişkili yöntemler:** Aynı ölçüm turunda [gürültü maruziyetini](/tr/rehber/gurultu-maruziyeti-hesaplama/) ve [aydınlatmayı](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/) da ölçün; sonuçları [Fine-Kinney](/tr/rehber/fine-kinney-risk-analizi/) risk değerlendirmesine taşıyın.
+
 ## Sık yapılan hatalar
 
 - **Yalnızca hava sıcaklığına bakmak.** 30 °C kuru ve rüzgârlı bir ortam, 30 °C nemli ve ışınımlı bir ortamdan çok daha az risklidir.

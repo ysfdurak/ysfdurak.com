@@ -20,7 +20,7 @@ tool:
 
 Zaman etüdünün en zor kısmı çoğu zaman hesap değil, güvendir. Kameranın kendisini değerlendirmek için kurulduğunu düşünen bir çalışan ya yavaşlar ya da olağandan hızlı çalışır. İki durumda da ölçülen süre gerçeği yansıtmaz.
 
-İşin bir de hukuki tarafı var. Kişisel Verileri Koruma Kurumu, iş yerinde kişilerin görüntü kaydının alınmasını açıkça bir kişisel veri işleme faaliyeti olarak görüyor ([KVKK kamuoyu duyurusu](https://www.kvkk.gov.tr/Icerik/8770/is-yerlerinde-guvenlik-kamerasi-sistemi-kullaniminda-dikkat-edilecek-hususlara-dair-kamuoyu-duyurusu)). Zaman etüdü videosu da bunun bir örneği.
+İşin bir de hukuki tarafı var. Kişisel Verileri Koruma Kurumu, iş yerinde kişilerin görüntü kaydının alınmasını açıkça bir kişisel veri işleme faaliyeti olarak görüyor ([KVKK kamuoyu duyurusu](https://www.kvkk.gov.tr/Icerik/8770/is-yerlerinde-guvenlik-kamerasi-sistemi-kullaniminda-dikkat-edilecek-hususlara-dair-kamuoyu-duyurusu)). [Zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) videosu da bunun bir örneği.
 
 <figure class="rehber-gorsel rehber-foto">
   <img src="/img/rehber/zaman-etudu/tripod-telefon.webp" width="1200" height="800" alt="Masada tripoda takılı bir akıllı telefon" loading="lazy" decoding="async" />
@@ -75,6 +75,8 @@ Aşağıdaki metni kopyalayıp köşeli parantezli yerleri kendi işyerinize gö
 > **Haklarınız:** 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızı kullanmak ve sorularınız için [KVKK sorumlusu / iletişim adresi] ile iletişime geçebilirsiniz.
 >
 > **Veri sorumlusu:** [Şirket unvanı, adresi]
+
+**İlişkili yöntemler:** Aynı videodan süre dışında duruş riski de çıkar: [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlanabilir. Uzun işlerde tüm vardiyayı çekmek yerine [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) yapın.
 
 ## Sık sorulan sorular
 

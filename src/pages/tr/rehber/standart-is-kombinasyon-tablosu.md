@@ -87,6 +87,8 @@ Yalın üretimde standart iş genellikle üç belgeyle tanımlanır:
 2. **Standart iş akış şeması:** yerleşim planı üzerinde operatörün yolu.
 3. **İş talimatı:** her adımın nasıl yapılacağı, kritik noktalar ve görseller.
 
+**İlişkili yöntemler:** Adım sürelerini [zaman etüdüyle](/tr/rehber/zaman-etudu-nasil-yapilir/) ölçün, hedef çevrimi [takt zamanından](/tr/rehber/takt-zamani-nedir/) alın; işin istasyonlar arası dağılımını [Yamazumi grafiğiyle](/tr/rehber/hat-dengeleme-yamazumi/) görün.
+
 ## Sık yapılan hatalar
 
 - **Makine süresini tahmin etmek.** Makine süresi de ölçülmelidir. Ayar ve hıza göre değişebilir.

@@ -116,6 +116,8 @@ NIOSH'un bu tesis için ilk önerisi de bu yönde: basınçlı havayı kaldırma
   <figcaption>Aynı gün Duruş'un gürültü formunda: LEX,8h 87,1 dB(A). Dökümde en büyük payın 15 dakikalık basınçlı havadan geldiği görülüyor.</figcaption>
 </figure>
 
+**İlişkili yöntemler:** Aynı ölçüm turunda [aydınlatmayı](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/) da ölçebilirsiniz; bulunan LEX,8h değeri [Fine-Kinney](/tr/rehber/fine-kinney-risk-analizi/) risk değerlendirmesinde şiddet ve olasılığı belirler.
+
 ## Sık yapılan hatalar
 
 - **Desibelleri aritmetik ortalamak.** 90 ve 70 dB(A)'nın ortalaması 80 değildir; enerji ortalaması 87'ye yakındır.
@@ -125,4 +127,4 @@ NIOSH'un bu tesis için ilk önerisi de bu yönde: basınçlı havayı kaldırma
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) gün içindeki maruziyetleri satır satır girmenizi sağlar, LEX,8h'yi hesaplar, yönetmelik değerleriyle karşılaştırır ve en büyük katkıyı yapan ortamı gösterir. Darbeli gürültü için tepe değerini de değerlendirir. Titreşim, ısı stresi ve aydınlatma için de ayrı hesaplayıcılar vardır. Bu yazıdaki hesaplar Duruş'un gürültü hesabıyla aynı formülle yapıldı.
+[Duruş](https://durus.ysfdurak.com/) gün içindeki maruziyetleri satır satır girmenizi sağlar, LEX,8h'yi hesaplar, yönetmelik değerleriyle karşılaştırır ve en büyük katkıyı yapan ortamı gösterir. Darbeli gürültü için tepe değerini de değerlendirir. Titreşim, [ısı stresi](/tr/rehber/isi-stresi-wbgt/) ve aydınlatma için de ayrı hesaplayıcılar vardır. Bu yazıdaki hesaplar Duruş'un gürültü hesabıyla aynı formülle yapıldı.

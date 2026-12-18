@@ -35,7 +35,7 @@ Zaman etüdü, eğitimli bir çalışanın bir işi normal temposunda, kabul edi
 
 - Kapasite: "Bir kişi saatte kaç koli hazırlar?"
 - Personel planı: "Bu hacim için kaç kişi gerekir?"
-- Hat dengeleme: "İstasyonlar arasında iş eşit dağılmış mı?"
+- [Hat dengeleme](/tr/rehber/hat-dengeleme-yamazumi/): "İstasyonlar arasında iş eşit dağılmış mı?"
 - İyileştirme: "Yeni yöntem süreyi gerçekten kısalttı mı?"
 
 ## 1. İşi adımlara bölün
@@ -163,6 +163,8 @@ Bu yalnızca bantlama adımıdır. İstasyonun toplam standart süresi, adımlar
   <a href="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" title="Büyük boyutta aç"><img src="/img/rehber/zaman-etudu/vze-adim-tablosu.webp" width="1400" height="493" alt="Video İş Etüdü adım tablosu: her adım için gözlem sayısı, ortalama, tempo, normal süre, standart süre ve istatistiksel yeterlilik" loading="lazy" decoding="async" /></a>
   <figcaption>Video İş Etüdü'nün adım tablosu (demo etüdü, sentetik veri): ortalama × tempo = normal süre, normal ÷ (1 − tolerans) = standart süre (demo bu yöntemle kayıtlı; yeni etütte uygulama normal × (1 + tolerans) ile başlar, yöntem ayarlardan değişir). Yeterlilik sütunu, gözlem sayısının yetip yetmediğini söyler.</figcaption>
 </figure>
+
+**İlişkili yöntemler:** Uzun ve değişken işlerde [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) daha az emekle sonuç verir; ölçtüğünüz süreleri [takt zamanıyla](/tr/rehber/takt-zamani-nedir/) karşılaştırın. Video çekmeden önce [çalışanı bilgilendirme](/tr/rehber/zaman-etudu-video-cekimi-calisan-bilgilendirme/) adımlarına bakın.
 
 ## Sık yapılan hatalar
 

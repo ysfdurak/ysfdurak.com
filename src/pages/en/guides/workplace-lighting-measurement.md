@@ -109,6 +109,8 @@ The calculator, the Excel worksheet and Duruş use the same thresholds:
 
 Even with an adequate average, a **uniformity below the reference** makes the result at least "slightly low": the eye has to keep adapting between bright and dark spots.
 
+**Related methods:** Measure [noise exposure](/en/guides/noise-exposure-calculation/) and [heat stress (WBGT)](/en/guides/wbgt-heat-stress/) on the same walk round; the results support the likelihood and severity scores of a [Fine-Kinney](/en/guides/fine-kinney-risk-assessment/) risk assessment.
+
 ## Common mistakes
 
 - **Measuring in daylight and calling it adequate.** There is no daylight on a winter evening. Measure the worst case.

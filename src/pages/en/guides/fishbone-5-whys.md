@@ -121,6 +121,8 @@ Afterwards, look at **the same measure** again. For the machine that is the numb
 
 A countermeasure that never becomes a task is forgotten. Give each one an **owner** and a **date**.
 
+**Related methods:** To put numbers on a suspected cause, measure it: [time study](/en/guides/time-study/) for step times, [work sampling](/en/guides/work-sampling/) for how often waiting or searching happens.
+
 ## Common mistakes
 
 - **Stopping at "human error".** The next question is always: why did the system allow it?
