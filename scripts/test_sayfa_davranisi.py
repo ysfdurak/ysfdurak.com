@@ -131,7 +131,7 @@ class Sayfa(unittest.TestCase):
             self.assertEqual(n, canli, yol)
         for a in self.p.locator('.kanit-card .try').all(): self.assertIn('lang=en', a.get_attribute('href'))
         self.assertGreaterEqual(self.p.locator('main a[href^="/en/guides/"]').count(), 4); self.assertEqual(self.p.locator('footer a[href="/en/guides/"]').count(), 1)
-        self.git('/tr/'); self.assertRegex(self.p.locator('#rehber-h + .alt').inner_text(), r'8 konu kümesinde')
+        self.git('/tr/'); self.assertRegex(self.p.locator('#rehber-h + .alt').inner_text(), r'9 konu kümesinde')
 
     def test_bos_ileti_ve_bos_filtre(self):
         self.git('/en/contact/'); self.p.locator('[data-eposta-ac]').click(); self.assertIn('short message', self.p.locator('.kopyalandi').inner_text()); self.assertEqual(self.p.locator('[name=mesaj]').get_attribute('aria-invalid'), 'true')

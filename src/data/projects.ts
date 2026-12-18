@@ -337,6 +337,7 @@ export const PROJECTS: Project[] = [
       { title: 'Gürültü maruziyeti nasıl hesaplanır?', url: '/tr/rehber/gurultu-maruziyeti-hesaplama/' },
       { title: 'Isı stresi ve WBGT nasıl hesaplanır?', url: '/tr/rehber/isi-stresi-wbgt/' },
       { title: 'Aydınlatma ölçümü nasıl yapılır?', url: '/tr/rehber/aydinlatma-olcumu-nasil-yapilir/' },
+      { title: 'Titreşim maruziyeti nasıl hesaplanır?', url: '/tr/rehber/titresim-maruziyeti-hesaplama/' },
     ],
     tech: ['HTML', 'CSS', 'JavaScript', 'Electron', 'ExcelJS', 'pdfmake'],
     og: '/img/durus/og.jpg',
@@ -1111,6 +1112,7 @@ export const PROJECTS: Project[] = [
     isaret: 'Termin Olasılığı',
     health: '/healthz',
     repo: GH + 'termin-olasiligi',
+    guides: [{ title: 'Monte Carlo ile proje süresi tahmini', url: '/tr/rehber/monte-carlo-proje-suresi-tahmini/' }],
     tech: ['TypeScript', 'React', 'Vite', 'Monte Carlo', 'PERT', 'MCP Apps', 'Node.js', 'Docker'],
     og: '/img/termin-olasiligi/og.jpg',
     ogEn: '/img/termin-olasiligi/og-en.jpg',
@@ -1918,6 +1920,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'kesit',
+    guides: [
+      { title: 'DAX CALCULATE nasıl kullanılır?', url: '/tr/rehber/dax-calculate-nasil-kullanilir/' },
+      { title: 'Pivot tablo (özet tablo) nasıl yapılır?', url: '/tr/rehber/pivot-tablo-nasil-yapilir/' },
+      { title: 'DÜŞEYARA nasıl yapılır?', url: '/tr/rehber/duseyara-nasil-yapilir/' },
+    ],
     kurulum: {
       rehber: GH + 'kesit-sql/blob/main/KURULUM.md',
       paketler: GH + 'kesit-sql/releases',

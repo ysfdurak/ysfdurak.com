@@ -32,6 +32,12 @@ export const GUIDE_GROUPS_EN = [
     summary: 'Collecting possible causes with a fishbone diagram, checking them against evidence and asking why five times, with a worksheet you can fill in on the page.',
     tool: { name: 'İvme', url: 'https://ivme-en.ysfdurak.com/' },
   },
+  {
+    id: 'project', no: '04', colour: 'amber',
+    title: 'Project scheduling and schedule risk',
+    summary: 'Giving a finish date as a probability rather than a single date: three-point estimates, PERT and Monte Carlo simulation, with P50 and P85 dates.',
+    tool: { name: 'Termin Olasılığı', url: 'https://termin.ysfdurak.com/?lang=en' },
+  },
 ] as const;
 
 export function guidesEn(): GuideEn[] {

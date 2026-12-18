@@ -164,7 +164,7 @@ OEE'nin kullanılabilirlik kısmını iki göstergeye bölmek bakım planlaması
 
 MTBF düşükse önleyici bakım ve otonom bakım kontrolleri güçlendirilir. MTTR yüksekse yedek parça stoğu, teknisyenin ulaşma süresi ve arıza tarifinin netliği incelenir. Filo değerinin nasıl hesaplanacağı, MTTR'nin parçalara ayrılması ve bakım aralığının seçimi [MTBF ve MTTR rehberinde](/tr/rehber/mtbf-mttr-hesaplama/).
 
-**İlişkili yöntemler:** Arıza sıklığını ve onarım süresini [MTBF ve MTTR](/tr/rehber/mtbf-mttr-hesaplama/) ile izleyin; hız kaybı istasyonlar arası dengesizlikten geliyorsa [hat dengeleme](/tr/rehber/hat-dengeleme-yamazumi/) yapın. Duruş kayıtlarını [özet tabloyla](/tr/rehber/pivot-tablo-nasil-yapilir/) Pareto'ya çevirin.
+**İlişkili yöntemler:** Arıza sıklığını ve onarım süresini [MTBF ve MTTR](/tr/rehber/mtbf-mttr-hesaplama/) ile izleyin; hız kaybı istasyonlar arası dengesizlikten geliyorsa [hat dengeleme](/tr/rehber/hat-dengeleme-yamazumi/) yapın. Duruş kayıtlarını [özet tabloyla](/tr/rehber/pivot-tablo-nasil-yapilir/) Pareto'ya çevirin. OEE ve kayıp paylarını Power BI'da ölçü olarak yazmak için [DAX CALCULATE](/tr/rehber/dax-calculate-nasil-kullanilir/) rehberine bakın.
 
 ## Sık yapılan hatalar
 
