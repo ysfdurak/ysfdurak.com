@@ -26,14 +26,14 @@ aynı forklift aynı kodla, aynı olay aynı tarihte görünür: Arıza Defteri'
 
 ## Şirket
 
-Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mutfak, banyo, aydınlatma, dekorasyon. Merkez İstanbul (Ataşehir ofis). 12 mağaza, 4 depo, 122 kişi.
+Yıldız Ev & Yaşam bir ev ve yaşam perakendecisidir: mobilya, ev tekstili, mutfak, banyo, aydınlatma, dekorasyon. Merkez İstanbul (Ataşehir ofis). 12 mağaza, 4 depo, 121 kişi.
 
 | Kod | Depo | Şehir | Tür | Alan (m²) | Rampa kabul / sevk | Vardiya | Günlük koli kabul |
 |---|---|---|---|---|---|---|---|
 | GBZ | Gebze Ana Dağıtım Merkezi | Kocaeli | ana | 42.000 | 8 / 14 | 3 | 18.000 |
 | TZL | Tuzla Aktarma Deposu | İstanbul | aktarma | 9.000 | 4 / 6 | 2 | 6.000 |
 | ANK | Ankara Bölge Deposu | Ankara | bolge | 16.000 | 4 / 6 | 2 | 5.000 |
-| IZM | İzmir Bölge Deposu | İzmir | bolge | 14.000 | 3 / 5 | 2 | 4.200 |
+| IZM | İzmir Bölge Deposu | İzmir | bolge | 14.000 | 3 / 5 | 3 | 4.200 |
 
 Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze üç vardiya çalışır: 08–16, 16–24, 00–08.
 
@@ -43,6 +43,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
   - **Zeynep Yıldırım**, Operasyon Direktörü · MRK
     - **Nihat Bozkurt**, Depo Müdürü (işveren vekili) · GBZ
       - **Elif Şahin**, İSG Uzmanı (B sınıfı) · GBZ · 1. vardiya
+      - **Volkan Sezer**, İSG Uzmanı · GBZ · 2. vardiya
       - **Esra Keskin**, Kalite Uzmanı · GBZ · 1. vardiya
       - **İsmail Acar**, Kalite Uzmanı · GBZ · 3. vardiya
       - **Deniz Aydın**, İşyeri Hekimi (dış hizmet) · GBZ
@@ -79,14 +80,12 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
         - **Hakan Yıldız**, Bakım Teknisyeni · GBZ · 2. vardiya
         - **Oğuz Demir**, Bakım Teknisyeni · GBZ · 3. vardiya
         - **Burak Şahin**, Bakım Teknisyeni · GBZ · 1. vardiya
-        - **Kemal Yılmaz**, Otomasyon Teknisyeni · GBZ · 1. vardiya
         - **Uğur Tekin**, Elektrik Teknisyeni · GBZ · 2. vardiya
         - **Fatih Erdem**, Bakım Teknisyeni · GBZ · 3. vardiya
     - **Ahmet Doğan**, Aktarma Deposu Sorumlusu · TZL
       - **Nevzat Coşkun**, Vardiya Amiri · TZL · 1. vardiya
         - Yusuf Kaplan, Berna Işık (forklift operatörü)
     - **Sibel Aslan**, Bölge Depo Müdürü · ANK
-      - **Volkan Sezer**, İSG Uzmanı · ANK · 1. vardiya
       - **Ebru Yılmaz**, Süreç Geliştirme Uzmanı · ANK · 1. vardiya
       - **Fatma Kurt**, Vardiya Amiri · ANK · 1. vardiya
         - Tuncay Er (forklift operatörü)
@@ -115,7 +114,7 @@ Mal kabul **koli bazlıdır** (randevu kapasitesi koli ile planlanır). Gebze ü
     - **Tolga Demir**, Ağ Sorumlusu · GBZ · 1. vardiya
     - **Selin Koç**, BT Destek Uzmanı · GBZ · 2. vardiya
     - **Onur Yıldız**, BT Destek Uzmanı · TZL · 2. vardiya
-    - **Gizem Arslan**, BT Destek Uzmanı · IZM · 1. vardiya
+    - **Gizem Arslan**, BT Destek Uzmanı · IZM · 3. vardiya
     - **Elif Kaya**, WMS Uzmanı · GBZ · 1. vardiya
     - **Murat Özkan**, Entegrasyon Uzmanı · GBZ · 1. vardiya
     - **Derya Güneş**, WMS Uzmanı · GBZ · 1. vardiya
@@ -129,7 +128,7 @@ Süreç geliştirme uzmanları bağlı oldukları depo müdürüne raporlar; İv
 
 - **2026-03-09** · Mal kabulde 08.00 yığılması (GBZ): Randevu sistemi bütün tedarikçilere 08.00'i veriyor (randevuyu ayarlayan uğraşmamak için böyle yapıyor); kapıda koli yığılıyor, Mal Kabul Takım Lideri 'adamım az' diyor. Rampa sayısı sabit olduğu için sorun kişi değil kapasite.
 - **2026-04-06** · Kapasite Planlama randevuları araç tipine ve saate böldü (GBZ): Randevu dilimleri koli kapasitesine göre gün içine yayıldı; kapıda bekleme yarıya indi.
-- **2026-06-15** · Sorter (SR-01) uzun duruşu (GBZ): PLC arızası Murat Kaya izindeyken çıktı; onarım normalin üç katı sürdü. Tek kişiye bağımlılık görünür oldu.
+- **2026-06-15** · Sorter (SR-01) uzun duruşu (GBZ): PLC arızası Murat Kaya izindeyken çıktı; yedeği Serkan Aydın'ın sorter deneyimi azdı, onarım normalin üç katı sürdü. Tek kişiye bağımlılık görünür oldu.
 - **2026-09-01** · Bölge depoları birleşme fizibilitesi başladı (MRK): Ankara, İzmir ve Tuzla'nın tek bölge merkezinde birleşmesi; kirala, satın al, yap seçenekleri karşılaştırılıyor.
 - **2026-11-20** · Kasım indirimi sevkiyat zirvesi (GBZ): Günlük sevkiyat normalin 1,8 katına çıktı; ek vardiya ve geçici personel.
 
