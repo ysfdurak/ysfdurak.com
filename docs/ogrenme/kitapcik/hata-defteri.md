@@ -2268,6 +2268,16 @@ Yeni kayıt biçimi: `### Kısa başlık` altında **Nerede**, **Ne oldu**, **K�
 
 ## Sunucu, yük ve yayın
 
+### Kurulum betiği kendini güncelledi ama eski sürümüyle çalışmaya devam etti
+**Nerede:** `sunucu/kurulum-olcum.sh` (18 Aralık 2026)
+**Ne oldu:** Ölçüm sağlığı anahtarını üreten yeni adım birleştirildikten sonra betik sunucuda çalıştırıldı; anahtar üretilmedi, `.env`'de satır yoktu, kullanıcı "hiçbir şey yazmıyor" dedi.
+**Kök neden:** Betik ilk adımda kendi deposunu `git pull` ile günceller. Bash çalışan betiği açık dosyadan satır satır okur; `git` dosyayı yenisiyle değiştirince bash eskisini okumaya devam eder. Yeni eklenen adımlar ancak ikinci çalıştırmada koşar.
+**Nasıl yakalandı:** Kullanıcı anahtarı okuyamadı.
+**Düzeltme:** Kod çekildikten sonra betik `exec` ile kendi güncel sürümünü baştan başlatır (`KURULUM_GUNCEL=1` ikinci çekmeyi önler).
+**Kural:** Kendi deposunu güncelleyen betik, çektikten sonra kendini yeniden başlatır; yeni adım "ilk çalıştırmada koşar" diye varsayılmaz.
+**Koruma:** `sunucu/test/kurulum-olcum.test.sh`: sahte `git pull` betiğin dosyasını değiştirir, yeni sürümün koştuğu doğrulanır (düzeltme geri alınınca test kalıyor).
+**Anahtar:** git pull, kendini güncelleyen betik, bash, exec, kurulum, ölçüm sağlığı
+
 ### Ölçüm sıfır gösterdi; "kimse gelmedi" mi "ölçüm koptu" mu ayırt edilemedi
 **Nerede:** Ortak ölçüm · `sunucu/olcum` ve bütün ölçülen projeler (18 Aralık 2026)
 **Ne oldu:** Panel iki gün sıfır ziyaret gösterdi. Kesinti izleme yalnız sitenin açıldığına bakıyordu; ölçümün uçtan uca çalıştığını gösteren hiçbir şey yoktu. Ayırt etmek için Search Console, Cloudflare ve tarayıcıdan elle inceleme gerekti (sonuç: ölçüm sağlamdı, dış trafik gerçekten çok azdı; Türkiye trafiğinin neredeyse tamamı bizim testlerimizdi).
