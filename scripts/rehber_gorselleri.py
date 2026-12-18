@@ -856,7 +856,7 @@ def rosa():
 def gurultu():
     W, H = 680, 400
     g = [T(24, 34, 'Günlük ses enerjisinin kaynağı', 18, NAVY, 700)]
-    paylar = [('Sorter besleme · 90 dB(A) · 3 sa', 86, RED), ('Paketleme 82 · 3 sa', 13, ORANGE), ('', 1, SLATE)]
+    paylar = [('Basınçlı hava · 99,7 dB(A) · 15 dk', 56, RED), ('İstasyon 83,9 · 6 sa', 36, ORANGE), ('Kase 88', 8, AMBER)]
     x = 24
     for ad, p, renk in paylar:
         w = p / 100 * 632
@@ -864,7 +864,7 @@ def gurultu():
         if p > 10:
             g.append(T(x + 10, 74, f'%{p} · {ad}' if p > 50 else f'%{p}', 13.5, '#ffffff', 700))
         x += w
-    g.append(T(24, 108, 'Paketleme %14, mola ve ofis %1. Önlem, enerjinin %86\'sının geldiği yerden başlar.', 13, SOFT))
+    g.append(T(24, 108, 'Ses düzeyleri NIOSH ölçümü (HHE 2021-0111-3391), süreler varsayım. Önlem, enerjinin %56\'sının geldiği yerden başlar.', 13, SOFT))
     # ölçek
     g.append(T(24, 152, 'LEX,8h ve yönetmelik değerleri', 18, NAVY, 700))
     x0, x1, lo, hi = 190, 650, 79, 89
@@ -878,7 +878,7 @@ def gurultu():
     for v, ad, renk in [(80, 'Alt eylem 80', AMBER), (85, 'Üst eylem 85', ORANGE), (87, 'Sınır 87', RED)]:
         g.append(L(X(v), 166, X(v), 362, renk, 2, '6 4'))
         g.append(T(X(v), 380, ad, 12.5, renk, 700, 'middle'))
-    secenek = [('Mevcut durum', 86.4, RED), ('Rotasyon', 84.5, ORANGE), ('Kaynakta azaltma', 81.9, AMBER), ('İkisi birlikte', 81.4, AMBER)]
+    secenek = [('Basınçlı havayla', 87.1, RED), ('Basınçlı havasız', 83.6, AMBER), ('Ölçülen operatör 1', 82.1, AMBER), ('Ölçülen operatör 2', 82.8, AMBER)]
     for i, (ad, v, renk) in enumerate(secenek):
         y = 190 + i * 44
         g.append(T(x0 - 12, y + 5, ad, 14, INK, 600, 'end'))
@@ -886,8 +886,8 @@ def gurultu():
         g.append(C(X(v), y, 9, renk))
         g.append(T(X(v) + (14 if v < 86 else -14), y + 5, tr_sayi(v), 13.5, renk, 800, 'start' if v < 86 else 'end'))
     yaz('gurultu', 'maruziyet-olcek', W, H, 'Gürültü maruziyeti: enerji payı ve önlem seçenekleri',
-        'Günlük ses enerjisinin yüzde 86\'sı sorterdaki 3 saatten geliyor. LEX,8h mevcut durumda 86,4 dB(A), rotasyonla 84,5, kaynakta azaltmayla 81,9, '
-        'ikisi birlikte 81,4; yönetmelik değerleri 80, 85 ve 87 dB(A).', g)
+        'Günlük ses enerjisinin yüzde 56\'sı 15 dakikalık basınçlı havadan geliyor. LEX,8h basınçlı havayla 87,1 dB(A), basınçlı havasız 83,6; '
+        'NIOSH\'un ölçtüğü iki operatör 82,1 ve 82,8; yönetmelik değerleri 80, 85 ve 87 dB(A).', g)
 
 
 # ---------- WBGT ----------

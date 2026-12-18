@@ -85,3 +85,20 @@ test('Açık temada yazı renkleri en az 4,5:1 (beyaz, soluk zemin ve kendi tonu
   }
   for (const f of dosyalar.filter((x) => x.endsWith('.astro')).concat('src/styles/global.css')) assert.doesNotMatch(oku(f), /(?<![-\w])color: var\(--k\)/, `${f}: yazı rengi --ky olmalı`);
 });
+
+// Hata defteri: "Rehber örneği ölçülmüş gibi yazılmıştı" (18 Aralık 2026). Bir rehber bölümü "ölçüldü / measured"
+// diyorsa aynı bölüm ya kaynağını (bağlantı ya da "gerçek vaka") ya da senaryo/varsayım olduğunu söylemeli.
+test('Rehberde ölçüm iddiası kaynaklı ya da senaryo olarak işaretli', () => {
+  const H = 'a-zçğıöşü', iddia = new RegExp(`(?<![${H}])(ölçüldü|ölçtük|ölçtüm)(?![${H}])|\\b(was|were) (timed|measured)\\b|\\bmeasured with\\b`, 'i');
+  const dayanak = /\]\(https?:\/\/|gerçek vaka|real case|case study|senaryo|scenario|varsayım|assum/i;
+  const kotu = [];
+  for (const kok of ['src/pages/tr/rehber', 'src/pages/en/guides']) {
+    for (const f of readdirSync(kok).filter((x) => x.endsWith('.md'))) {
+      for (const b of oku(`${kok}/${f}`).split(/\n(?=## )/)) {
+        const satir = b.split('\n').find((s) => iddia.test(s) && !/^\s*[-|]|^\*\*/.test(s));
+        if (satir && !dayanak.test(b)) kotu.push(`${f}: ${satir.slice(0, 80)}`);
+      }
+    }
+  }
+  assert.deepEqual(kotu, [], 'ölçüm iddiasının kaynağını ya da "senaryo" notunu ekle');
+});

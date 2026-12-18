@@ -132,7 +132,7 @@ Spagetti diyagramı için özel bir araç gerekmez: yerleşim planının çıkt�
 
 ## Örnek: paketleme istasyonu
 
-Bir paketleme çevriminin adımları ölçüldü ve sınıflandırıldı:
+Aşağıdaki süreler gerçek bir ölçüm değil; yöntemi göstermek için kurulmuş bir **senaryo**. Bir paketleme çevriminin adımları sınıflandırılıyor:
 
 | Adım | Süre (sn) | Sınıf | İsraf türü |
 | --- | --- | --- | --- |
