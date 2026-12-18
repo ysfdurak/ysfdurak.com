@@ -15,11 +15,14 @@ Kasım 2026 kararı: portföy projeleri bir şirkette ya da okulda **kurulabilir
 | 5 | **Yedek ve geri yükleme** betiği (çalışırken tutarlı kopya), doğrulama komutu | Kurum verisini kaybetmez |
 | 6 | **Sürüm:** `package.json`/`pyproject` + uygulama içi sürüm sabiti + `CHANGELOG.md`, üçü aynı (test denetler). `v*` etiketiyle **Sürüm paketi** iş akışı: ghcr.io imajı, internetsiz imaj arşivi (`docker save`), kaynak paketi, kurulum kiti zip'i, `SHA256SUMS.txt`, Release notu | Kurum hangi sürümü kurduğunu bilir, internetsiz kurabilir, dosyayı doğrular |
 | 7 | **KURULUM.md (TR + EN özet):** yol seçimi, adımlar, ilk giriş listesi, ayarlar tablosu, haberleşme, BT için "veri nerede, dışarıya ne gider" tablosu, yedek, güncelleme, sınırlar, sorun giderme, geliştirici sürüm adımları | BT onayını hızlandıran tek belge |
-| 8 | **Haberleşme** (bölüm 2): onaylı kurulum bildirimi + varsayılan kapalı sürüm kontrolü, yalnız yöneticiye görünür | Kim kullanıyor öğrenilir, güvenlik güncellemesi duyurulur |
+| 8 | **Haberleşme** (bölüm 2): onaylı kurulum bildirimi + varsayılan kapalı sürüm kontrolü, yalnız yöneticiye görünür. **18 Aralık 2026:** yöneticinin ilk girişinde bir kez seçim kartı çıkar ("Sürüm kontrolü şu an kapalı", ne gittiği yazılı, [Açık olsun] [Kapalı kalsın]); açıksa yeni sürüm yöneticiye girişte üst şeritte gösterilir (güvenlik: kırmızı, kapatılamaz; normal: sarı, "sonra hatırlat") ve şerit güncelleme adımlarına (madde 14) bağlanır | Kim kullanıyor öğrenilir, güvenlik güncellemesi duyurulur |
 | 9 | **Site:** `src/data/projects.ts` → `kurulum: { rehber, paketler, yollar }`. Proje sayfasında "Kurumunuzda kurun" bölümü ve "Kuruma hazır" etiketi çıkar | Vitrin ve kapı |
 | 10 | README'de "Kurumda kurulum" bölümü ve lisans bölümündeki kurum notu KURULUM.md'ye bağlanır | Depoya gelen doğru yere gider |
 | 11 | **Kurum paketi** (`sablonlar/kurum-paketi`, Aralık 2026): Excel'e aktarma (formül önlemli CSV), web kancası (imzalı olay), kurum hesabıyla giriş (OIDC; çalışanların kurumsal hesabı yoksa bilerek yok), yedek aracı, önceki sürümün veritabanıyla sürüm geçişi testi, `/healthz` sürüm + çalışma süresi | Kurumun sistemleriyle konuşur, veriyi korur |
 | 12 | **Yük testi, iki katman** (aynı paket): gerçek tarayıcıyla rol senaryosu + HAR oynatmayla 500 kullanıcı, konteynerin bellek sınırıyla yerelde (canlıda değil). Sonuç (p50/p95, bellek/sınır) proje belgesine yazılır | "500 kişi kullanır" iddiası ölçümle kanıtlı; pilotlarda 3 gerçek hata buldu |
+| 13 | **Sabit sürüm (18 Aralık 2026):** kurum compose'u `image: ...:${SURUM:?SURUM .env içinde yazılı olmalı}`; `latest` yok, `.env.ornek`'te o anki sürüm yazılı. Üretici `araclar/kurulum/sunucu_kit_uret.py`'de düzeltilir, elle değil | Habersiz güncelleme olmaz: sıradan bir `docker compose pull` sürüm atlatmaz |
+| 14 | **Güncelleme ve geri dönüş bölümü** (KURULUM.md, her kitte aynı üç adım): 1) yedek al ve doğrula, 2) `.env`'de `SURUM`'u değiştir, `pull` + `up -d`, `/healthz` sürümüne bak, 3) sorun çıkarsa eski `SURUM` + güncellemeden önceki yedekle geri dön (yeni sürüm şemayı değiştirmiş olabilir, eski sürüm yeni şemayı okuyamaz; yalnız imajı geri almak yetmez) | Güncellemede veri kaybı olmaz; madde 11'deki sürüm geçişi testiyle tutarlı |
+| 15 | **Kaldırma bölümü** (KURULUM.md): son yedeği al, kapları ve veri birimini kaldır (`docker compose down -v`, neyi sildiğiyle birlikte), kurulum bildirimi gönderildiyse silme isteği adresi | Pilot bitince BT'nin ilk sorusu |
 
 Proje türüne göre:
 
@@ -37,9 +40,9 @@ Seçenekler tartışıldı: (1) onaylı kayıt, (2) kayıt + sürüm kontrolü, 
 
 | | Kurulum bildirimi | Sürüm kontrolü |
 |---|---|---|
-| Varsayılan | Sorulur, yönetici "Bildir" demeden gitmez | **Kapalı** |
+| Varsayılan | Sorulur, yönetici "Bildir" demeden gitmez | **Kapalı**; 18 Aralık 2026 kararı: ilk yönetici girişinde bir kez sorulur, kartta varsayılanın kapalı olduğu yazar |
 | Ne gider | proje, sürüm, kuruluma özel rastgele kimlik, kurum adı, isteğe bağlı iletişim ve not, dil | proje adı + sürüm numarası |
-| Ne sıklıkta | Bir kez (tekrar bildirirse aynı kayıt güncellenir) | Yönetici Tanımlar'ı açınca, en çok günde bir |
+| Ne sıklıkta | Bir kez (tekrar bildirirse aynı kayıt güncellenir) | Yönetici girişinde, en çok günde bir (18 Aralık 2026 öncesi: Tanımlar açılınca) |
 | Sunucuda ne kalır | `kurulum` tablosu (süresiz, silme isteğiyle silinir) | `surum_sayim`: yalnız gün + proje + sürüm + adet. IP ve kimlik yok |
 | Nereye | `POST https://olcum.ysfdurak.com/kurulum/v1/bildir` | `GET https://olcum.ysfdurak.com/kurulum/v1/surum?p=&s=` |
 | Kapatma | `<PROJE>_BILDIRIM_URL=` boş → bölüm görünmez | `<PROJE>_SURUM_URL=` boş → bölüm görünmez |
