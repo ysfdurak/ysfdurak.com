@@ -65,6 +65,14 @@ class Sayfa(unittest.TestCase):
             self.p.fill('[name=tg]', tg); self.assertNotRegex(self.sonuc(), r'[+-]0,0 °C')
         self.p.fill('[name=tnw]', '40'); self.p.fill('[name=tg]', '20'); self.assertIn('ölçümü kontrol et', self.sonuc())
 
+    def test_uzun_hatali_girdi_ekrani_tasirmaz(self):
+        # Ön test 18 Aralık 2026 (hoyrat, tohum 20261218): hata rozeti kullanıcının yazdığını alıntılıyor, 600 harflik
+        # boşluksuz girdi 360 px'te sayfayı 8.000 px yana taşırıyordu.
+        self.p.set_viewport_size({'width': 360, 'height': 800})
+        for yol, alan in (('/tr/rehber/zaman-etudu-nasil-yapilir/', 'gozlem'), ('/tr/rehber/hat-dengeleme-yamazumi/', 'yuk')):
+            self.git(yol); self.p.fill(f'[name={alan}]', 'W' * 600); self.sonuc()
+            self.assertLessEqual(self.p.evaluate('document.documentElement.scrollWidth'), 361, yol)
+
     def test_niosh_ve_fine_kinney_yuvarlama(self):
         self.git('/tr/rehber/niosh-kaldirma-denklemi/'); self.dugme('Rehberdeki örneği yükle')
         self.p.fill('[name=kg]', '6,54'); s = self.sonuc(); self.assertIn('Risk artmış', s); self.assertNotIn('LI = 1,00 ', s.replace('\n', ' ')); self.assertRegex(s, r'LI = 1,00\d')
