@@ -17,8 +17,12 @@ export interface Form {
 
 type Md = { frontmatter: Record<string, string>; rawContent: () => string; file: string };
 
-const temizle = (h: string) =>
-  h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+// Etiketler değişmeyene kadar silinir (iç içe ya da bölünmüş etiket kalmasın). Metin Astro'da kaçışlanarak yazılır.
+const temizle = (h: string) => {
+  let t = h, once;
+  do { once = t; t = t.replace(/<[^>]*>/g, ''); } while (t !== once);
+  return t.replace(/[<>]/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+};
 
 function oku(dosyalar: Record<string, Md>, onek: string, kumeBul: (ad: string, fm: Record<string, string>) => [string, string]): Form[] {
   const sonuc: Form[] = [];
