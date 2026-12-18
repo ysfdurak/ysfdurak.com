@@ -184,6 +184,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** Tip denetimi (`tsc --noEmit`) her PR'da ve yerelde düzenlemeden hemen sonra çalıştırılır; dosya gövdesi silinirse kırmızı olur. Düzenleme betiğinin kendisi otomatik denetlenemez, bu yüzden kural diff okumaya dayanıyor.
 **Anahtar:** toplu düzenleme, düzenli ifade, içe aktarma, kesilen dosya, git diff, Claude ortamı
 
+### İvme'de "ekibinden biri adına" listesinde ön değerlendirici çıktı, demoda çalışan yoktu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=hepsi
+**Nerede:** İvme · `lib/model.ts › canEnterFor` (#81) ve vitrin örnek kişileri (`lib/vitrin/users.json`)
+**Ne oldu:** Kural "aynı departman ya da yöneticisi giren kişi" diye yazılmış, rol ayrılmamıştı: çalışan olarak listede yalnız ekibindeki ön değerlendirici çıkıyordu. Demoda çalışanın departmanında başka çalışan olmadığından özellik doğru gösterilemiyordu.
+**Kök neden:** Saha kararı ("bilgisayarı olmayan çalışan için") koda alınırken "kimin adına" sorusunun rol boyutu sorulmadı; örnek veri yeni kuralla birlikte gözden geçirilmedi.
+**Nasıl yakalandı:** Kör test, saha turu (Yusuf, telefondan).
+**Düzeltme:** Yalnız Çalışan rolündeki ekip arkadaşları; demoya "Ekip lideri" rolü ve üç kişilik ekibi; yeni örnek kişi girişte eklenir (ivme-oneri-kaizen #82).
+**Kural:** "Başkası adına" eylemi için hem kim (rol) hem kimin adına (rol ve ilişki) yazılır. Yeni bir kural eklenince demo verisinde o kuralı gösterecek kişi ve kayıt olup olmadığına bakılır.
+**Koruma:** `ivme-oneri-kaizen/tests/kor-test-saha.test.ts` bölüm 1 (değerlendirici ve yönetici reddi) ve bölüm 7 (demoda ekip lideri ve en az 3 kişi), `ivme-oneri-kaizen/tests/vitrin.integration.cjs` (yeni örnek kişi girişte eklenir), her PR'da.
+**Anahtar:** adına giriş, rol, ekip lideri, demo verisi, saha turu, İvme, kör test
+
 ### "Anlam farkı yok" cümlesi boş listeden üretildi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=kritik · bulan=cok-gozlu-tarama · uygulanir=hepsi
 **Nerede:** Sorgu Haritası 0.7.4 · sürüm karşılaştırma (17 Aralık 2026)
