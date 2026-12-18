@@ -162,13 +162,13 @@ test('Standart iş örneği: makine çalışırken paletin yanında iş yok, çe
 });
 
 test('Aydınlatma: rehber örneği %88 ve U₀ 0,73; önlem sonrası yeterli; düzgünlük ve sınırlar', () => {
-  const r = H.isik({ alan: 6, ort: 660, enaz: 480 });
+  const r = H.isik({ alan: 7, ort: 660, enaz: 480 });
   assert.equal(r.ref, 750); yakin(r.oran, 0.88, 0.001); yakin(r.u, 0.727, 0.001); assert.equal(r.uDusuk, false); assert.equal(r.duzey, 2);
-  const s = H.isik({ alan: 6, ort: 790, enaz: 590 }); assert.equal(s.duzey, 1); yakin(s.u, 0.747, 0.001);
-  assert.equal(H.isik({ alan: 6, ort: 750, enaz: 525 }).duzey, 1);         // tam sınır: %100 ve U₀ 0,70
-  assert.equal(H.isik({ alan: 6, ort: 800, enaz: 400 }).duzey, 2);         // düzey yeterli, düzgünlük düşük
+  const s = H.isik({ alan: 7, ort: 790, enaz: 590 }); assert.equal(s.duzey, 1); yakin(s.u, 0.747, 0.001);
+  assert.equal(H.isik({ alan: 7, ort: 750, enaz: 525 }).duzey, 1);         // tam sınır: %100 ve U₀ 0,70
+  assert.equal(H.isik({ alan: 7, ort: 800, enaz: 400 }).duzey, 2);         // düzey yeterli, düzgünlük düşük
   assert.equal(H.isik({ alan: 2, ort: 140, enaz: 0 }).duzey, 4);          // 300 lx'in %47'si, en düşük girilmedi
   assert.equal(H.isik({ alan: 2, ort: 140, enaz: 0 }).u, null);
-  assert.ok(H.isik({ alan: 5, ort: 400, enaz: 450 }).supheli);
-  assert.equal(JSON.stringify(H.ISIK), "[[100,0.4],[100,0.4],[300,0.6],[200,0.6],[300,0.6],[500,0.6],[750,0.7],[1000,0.7]]");
+  assert.ok(H.isik({ alan: 6, ort: 400, enaz: 450 }).supheli);
+  assert.equal(JSON.stringify(H.ISIK), "[[100,0.4],[100,0.4],[300,0.6],[150,0.4],[200,0.6],[300,0.6],[500,0.6],[750,0.7],[1000,0.7]]");
 });

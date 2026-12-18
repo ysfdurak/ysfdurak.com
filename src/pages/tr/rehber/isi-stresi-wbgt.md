@@ -98,7 +98,7 @@ Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gereki
 
 ## Hesabı uygulamada yapmak
 
-[Duruş](https://durus.ysfdurak.com/) iç ve dış ortam için WBGT'yi hesaplar, iş yükü ve ısıya alışma durumuna göre referans değerle karşılaştırır ve önlem önerir. Gürültü, titreşim ve aydınlatma hesaplayıcıları da aynı yerde. Bu yazıdaki hesaplar Duruş'un WBGT hesabıyla aynı formül ve referans değerlerle yapıldı.
+[Duruş](https://durus.ysfdurak.com/) iç ve dış ortam için WBGT'yi hesaplar, iş yükü ve ısıya alışma durumuna göre referans değerle karşılaştırır ve önlem önerir. Gürültü, titreşim ve aydınlatma hesaplayıcıları da aynı yerde ([aydınlatma ölçümü rehberi](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/)). Bu yazıdaki hesaplar Duruş'un WBGT hesabıyla aynı formül ve referans değerlerle yapıldı.
 
 ## Kaynaklar
 

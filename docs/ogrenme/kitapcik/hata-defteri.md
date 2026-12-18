@@ -3088,6 +3088,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Belge ve içerik doğruluğu
 
+### Aydınlatma referansında iki iş tek satırda birleşmiş, düzgünlük değeri yanlış
+**Etiket:** proje=durus-ergonomi, ysfdurak.com · tarih=2026-12-18 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Duruş `tools/i18n/source.html` `LUX` tablosu; ysfdurak.com aydınlatma rehberi, hesaplayıcısı ve formu (18 Aralık 2026)
+**Ne oldu:** Duruş'un aydınlatma listesinde "Kaba montaj, yükleme-boşaltma" tek satırdı: 200 lx, U₀ 0,40. EN 12464-1'de bunlar iki ayrı iştir: kaba montaj 200 lx ve U₀ 0,60, yükleme rampası 150 lx ve U₀ 0,40. Kaba montajda düzgünlüğü 0,40–0,60 arasında olan bir alan "yeterli" çıkıyordu.
+**Kök neden:** Referans tablosu yazılırken iki satır kısaltılarak birleştirildi; değerleri standartla karşılaştıran bir denetim yoktu.
+**Nasıl yakalandı:** Aydınlatma rehberi yazılırken tablo standarttan satır satır doğrulanınca.
+**Düzeltme:** Duruş 2.0.5: yükleme rampası ayrı satır, kaba montaj U₀ 0,60, ince iş satırının adına dikiş eklendi. Rehberin tablosu, sayfa içi hesaplayıcısı ve Excel formu aynı liste ve sırayla eşitlendi.
+**Kural:** Standarttan alınan referans tablosu satır satır kaynağıyla doğrulanır ve aynı tablo birden çok yerde kullanılıyorsa (uygulama, rehber, hesaplayıcı, form) değerleri tek bir denetimle sabitlenir.
+**Koruma:** Duruş deposunda `durus-ergonomi/tools/lux-kontrol.mjs` (kontroller.yml; eski değerlerle 6 sorun bulur), ysfdurak.com `scripts/hesaplayicilar.test.mjs` (hesaplayıcı tablosu) ve `scripts/test_rehber_formlari.py` (Excel formu, 60 rastgele girdi).
+**Anahtar:** aydınlatma, lüks, EN 12464-1, düzgünlük, referans tablosu, Duruş, rehber, form
+
 ### Soru bankası hata defterinin gerisinde kaldı, CI görmedi
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com `docs/ogrenme/kitapcik-kalite.json` (18 Aralık 2026)
