@@ -93,6 +93,8 @@ jobs:
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
           python3 sunucu/olcum/test/tarayici_otomatik_test.py
+          python3 sunucu/olcum/test/tarayici_sentetik_test.py
+          (cd sunucu/olcum && npm ci --silent) && python3 scripts/test_olcum_saglik.py
           python3 sunucu/olcum/test/tarayici_unut_test.py
           python3 sunucu/olcum/test/tarayici_kapatma_test.py
           python3 sunucu/olcum/test/tarayici_dil_test.py

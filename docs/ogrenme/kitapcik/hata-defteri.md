@@ -2496,6 +2496,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Ölçüm sıfır gösterdi; "kimse gelmedi" mi "ölçüm koptu" mu ayırt edilemedi
+**Etiket:** proje=ortak · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Ortak ölçüm · `sunucu/olcum` ve bütün ölçülen projeler (18 Aralık 2026)
+**Ne oldu:** Panel iki gün sıfır ziyaret gösterdi. Kesinti izleme yalnız sitenin açıldığına bakıyordu; ölçümün uçtan uca çalıştığını gösteren hiçbir şey yoktu. Ayırt etmek için Search Console, Cloudflare ve tarayıcıdan elle inceleme gerekti (sonuç: ölçüm sağlamdı, dış trafik gerçekten çok azdı; Türkiye trafiğinin neredeyse tamamı bizim testlerimizdi).
+**Kök neden:** İzleme "servis ayakta mı"yı ölçüyordu, "veri akıyor mu"yu değil. Site açıkken ölçüm sessizce kopabilir: satır içi betiğin CSP özeti değişir, `data-proje` adı yanlış yazılır, proje `projeler.json`'dan düşer.
+**Nasıl yakalandı:** Kullanıcı panelde iki gündür giriş olmadığını fark etti.
+**Düzeltme:** Sentetik ziyaret: iş akışı her projeyi gerçek Chromium'la `?olcum=sentetik` adresinden açar, kaydın sunucuya ulaştığını doğrular; ulaşmayan proje issue açar. Kayıt ayrı tabloya yazılır, sayımlara girmez. Sunucudaki bekçi 26 saat kayıt görmezse haber verir; panelde proje başına "Ölçüm testi" sütunu.
+**Kural:** Bir ölçü sıfır gösterebiliyorsa, sıfırın "gerçekten sıfır" olduğunu kanıtlayan bir sinyal de olmalı (uçtan uca sentetik kayıt ya da nabız). Yalnız "servis ayakta" kontrolü veri akışını kanıtlamaz.
+**Koruma:** `.github/workflows/olcum-saglik.yml` (günde iki kez + site yayını sonrası), `scripts/test_olcum_saglik.py` (sağlam ve kopuk proje doğru nedenle ayrılıyor), `sunucu/olcum/test/sentetik.test.js` (sayımlara karışmama, sahte kayıt, bekçi), `sunucu/olcum/test/tarayici_sentetik_test.py`.
+**Anahtar:** ölçüm sağlığı, sentetik ziyaret, sıfır ziyaret, izleme, CSP, bekçi, olcum.js
+
 ### Windows sürümü web'in gerisinde kaldı
 **Etiket:** proje=durus-ergonomi · tarih=2026-12-16 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** Duruş · GitHub Releases, `masaustu.yml` (16 Aralık 2026)

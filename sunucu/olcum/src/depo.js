@@ -2,6 +2,7 @@
 // `db` yalnızca query(sql, params) → { rows } bekler: sunucuda node-postgres (pg.Pool), testte PGlite.
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { kurulumTablolari, surumSayimTemizle } from './kurulum.js';
+import { sentetikTablolari, temizle as sentetikTemizle } from './sentetik.js';
 
 const sayi = (v) => Number(v ?? 0);
 
@@ -92,6 +93,7 @@ export async function kur(db) {
   // Komutlar tek tek çalıştırılır (bazı sürücüler tek istekte birden çok komutu kabul etmez).
   for (const komut of sema.split(';').map((k) => k.trim()).filter(Boolean)) await db.query(komut);
   await kurulumTablolari(db);
+  await sentetikTablolari(db);
   await botTemizle(db);
   // Takma kimlik anahtarı: sunucuya özel, ilk açılışta üretilir, veritabanıyla birlikte yedeklenir.
   let tuz = (await db.query("SELECT deger FROM ayar WHERE anahtar = 'tuz'")).rows[0]?.deger;
@@ -276,6 +278,8 @@ export async function temizle(db, gun) {
   await db.query(`DELETE FROM hata WHERE at < now() - ($1 || ' days')::interval`, [String(gun)]);
   // Kurulum kayıtları süreyle silinmez (yöneticinin onayıyla gönderilmiş iletişim kaydı; silme isteğiyle elle silinir).
   await surumSayimTemizle(db, gun);
+  // Ölçüm sağlığı kayıtları en çok 90 gün (geçmişe dönük kesinti incelemesi için yeterli).
+  await sentetikTemizle(db, Math.min(gun, 90));
 }
 
 

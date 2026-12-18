@@ -29,6 +29,7 @@ grep -qx 'GERI_BILDIRIM_HABER_URL=http://olcum:8080/ic/geri-bildirim-haberi' "$P
 grep -qx 'MCP_ENABLED=true' "$P" || hata "Pusula .env son satırı bozuldu"
 grep -q 'pusula-is-takip/deploy.*up -d' "$GUNLUK" || hata "Pusula yeniden başlatılmadı"
 grep -q 'haber-dene' "$GUNLUK" || hata "deneme haberi yok"
+grep -qE '^OLCUM_SENTETIK_ANAHTARI=[0-9a-f]{64}$' "$E" || hata "ölçüm sağlığı anahtarı üretilmedi"
 
 cp "$E" "$T/e1"; cp "$P" "$T/p1"; : > "$GUNLUK"; calistir
 cmp -s "$E" "$T/e1" && cmp -s "$P" "$T/p1" || hata "ikinci çalıştırma .env'i değiştirdi"
