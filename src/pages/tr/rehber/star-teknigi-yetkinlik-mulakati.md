@@ -88,6 +88,8 @@ Görüşmeci STAR cevabından sonra genellikle takip soruları sorar. Bunlara ö
 4. **Sesli prova yapın.** Bir cevap 1,5–2 dakikayı geçmemeli.
 5. **Aynı örneği farklı sorulara uyarlayın.** İyi bir örnek birden fazla yetkinliği gösterebilir.
 
+**İlişkili yöntemler:** Sonuç adımında ölçülebilir bir değişim istenir. Bunun için iyi malzeme, sizin yürüttüğünüz bir [8D](/tr/rehber/8d-nedir/) çalışması ya da hayata geçen bir [kaizen önerisidir](/tr/rehber/kaizen-oneri-sistemi-nasil-kurulur/); değişimi sayıyla göstermek için [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) gibi ölçümleri kullanın.
+
 ## Sık yapılan hatalar
 
 - **Genel konuşmak.** "Ben genelde…" ile başlayan cevap bir olay değil, bir iddiadır.

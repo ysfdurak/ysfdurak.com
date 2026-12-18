@@ -119,6 +119,8 @@ Aynı arızada nerede durduğunuz, ne yapacağınızı değiştirir:
 
 Önlem bir göreve dönüşmezse unutulur. Her önleme bir **sorumlu** ve bir **tarih** yazın.
 
+**İlişkili yöntemler:** Kök neden bulunduktan sonra kalıcı çözümü ve takibini [8D adımlarıyla](/tr/rehber/8d-nedir/) yürütün; aynı hatanın başka yerde çıkma olasılığını önceden puanlamak için [FMEA](/tr/rehber/fmea-nedir/) yapın.
+
 ## Sık yapılan hatalar
 
 - **"İnsan hatası"nda durmak.** Bir sonraki soru her zaman: "Sistem bu hataya neden izin verdi?"

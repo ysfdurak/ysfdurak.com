@@ -136,6 +136,8 @@ Sınırlar keskin çizgi değildir. 48 ile 52 arasındaki farkı büyütmek yeri
 
 Günlük yükü görmek için KIM, "kaç kiloya inmeliyim?" sorusu için [NIOSH](/tr/rehber/niosh-kaldirma-denklemi/), belirli bir anı incelemek için [REBA](/tr/rehber/reba-nasil-hesaplanir/) daha uygundur.
 
+**İlişkili yöntemler:** Tek ve tanımlı bir kaldırma için [NIOSH kaldırma denklemi](/tr/rehber/niosh-kaldirma-denklemi/), araba ve transpalet için [KIM itme-çekme](/tr/rehber/kim-itme-cekme/) kullanılır; kaldırma anındaki duruşu [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlayın.
+
 ## Sık yapılan hatalar
 
 - **Yalnız en ağır koliyi puanlamak.** Farklı yükler ayrı değerlendirilir.

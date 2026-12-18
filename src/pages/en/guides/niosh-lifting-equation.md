@@ -156,6 +156,8 @@ One change brings the task under the limit. Switching to a crate with handles lo
   <figcaption>The lift-table scenario in Duruş: LI drops from 1.84 to 0.92. Several options can be compared side by side before anything is bought or moved.</figcaption>
 </figure>
 
+**Related methods:** With many lifts and carries over a shift, [KIM lifting, holding and carrying](/en/guides/kim-lifting-holding-carrying/) fits better; for carts and pallet trucks use [KIM pushing and pulling](/en/guides/kim-pushing-pulling/); score the posture during the lift with [REBA](/en/guides/reba-assessment/).
+
 ## Common mistakes
 
 - **Measuring at the destination.** Measurements are taken at the origin of the lift. If the placing is also demanding (for example a high shelf), assess the destination separately.

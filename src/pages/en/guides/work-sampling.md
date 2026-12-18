@@ -160,6 +160,8 @@ The machine stands still **31.4%** of the time. More than two thirds of the stop
 
 **Running is not enough.** This step takes 38 seconds per part, while the slowest step of the line takes 389. With one person per station, the machine only needs to run about 10% of the time to keep up. If it runs 69%, it is either doing other work too or piling up parts that the next steps cannot use. Work sampling cannot tell these apart; next to "running", write down **what it is running for**. The [line balancing guide](/en/guides/yamazumi-line-balancing/) works through the whole line.
 
+**Related methods:** For short, repetitive cycles a [time study](/en/guides/time-study/) fits better; postures can be coded with [OWAS](/en/guides/owas-method/) using the same sampling logic; when waiting dominates, look for the cause with a [fishbone and 5 Whys](/en/guides/fishbone-5-whys/).
+
 ## Common mistakes
 
 - **Observing at regular intervals.** They may coincide with the rhythm of the job and bias the result.

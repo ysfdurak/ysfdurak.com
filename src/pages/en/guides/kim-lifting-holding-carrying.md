@@ -138,6 +138,8 @@ The limits are not sharp lines. Rather than debating 48 against 52, look at the 
 
 Use KIM for the daily load, the [NIOSH lifting equation](/en/guides/niosh-lifting-equation/) to ask how light the load should be, and [REBA](/en/guides/reba-assessment/) to study one moment.
 
+**Related methods:** For a single, well-defined lift use the [NIOSH lifting equation](/en/guides/niosh-lifting-equation/); for carts and pallet trucks use [KIM pushing and pulling](/en/guides/kim-pushing-pulling/); score the posture during the lift with [REBA](/en/guides/reba-assessment/).
+
 ## Form and source
 
 The ratings come from BAuA’s 2019 form (KIM-LHC). The layout and drawings of the worksheet here belong to Duruş; it is not an official BAuA document. The official forms and instructions are on [BAuA’s Key Indicator Method page](https://www.baua.de/EN/Topics/Work-design/Risk-assessment/Key-indicator-method).

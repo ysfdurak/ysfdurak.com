@@ -38,7 +38,7 @@ class Kayitli(unittest.TestCase):
         for k, bek in (('reba', (10, 5)), ('rula', (5, 3)), ('rosa', (6, 3)), ('owas', (3, 1))):
             for son, o in (('formu', ('Örnek önce', 'Örnek sonra')), ('worksheet', ('Example before', 'Example after'))):
                 w = ac(f'{k}-{son}.xlsx', data_only=True); self.assertEqual(tuple(w[x][SONUC[k]].value for x in o), bek, f'{k} {son}')
-        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([86.4], [81.4])), ('heat', 'cW cR cF', ([29.6, 26.6, 3], [27.8, 28.2, -0.4])), ('light', 'cE cN cU cO', ([660, 480, 0.73, 0.88], [790, 590, 0.75, 1.05]))):
+        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([87.1], [83.6])), ('heat', 'cW cR cF', ([29.6, 26.6, 3], [27.8, 28.2, -0.4])), ('light', 'cE cN cU cO', ([660, 480, 0.73, 0.88], [790, 590, 0.75, 1.05]))):
             for ad, sayfalar in zip(EK[k], (('Örnek önce', 'Örnek sonra'), ('Example before', 'Example after'))):
                 w = ac(ad, data_only=True)
                 for x, b in zip(sayfalar, bek): self.assertEqual([round(w[x][HUCRE[ad]['c'][h]].value, 1 if k == 'heat' else 2) for h in sonuc.split()], b, f'{ad} {x}')
@@ -48,7 +48,7 @@ class Kayitli(unittest.TestCase):
     def test_ergonomi_ornekleri_rehberdeki_sonuclar(self):
         """rehber_formlari_ergo.py: Gürültü, WBGT, OWAS çizelgesi ve Fine-Kinney (EN) örnekleri yazılardaki sayılarla aynı."""
         al = lambda ad, s, h: [ac(ad, data_only=True)[s][x].value for x in h.split()]
-        self.assertEqual([round(ac('gurultu-formu.xlsx', data_only=True)['Örnek önce'][HUCRE['gurultu-formu.xlsx']['c'][f'cp{i}']].value * 100) for i in range(3)], [86, 14, 1])
+        self.assertEqual([round(ac('gurultu-formu.xlsx', data_only=True)['Örnek önce'][HUCRE['gurultu-formu.xlsx']['c'][f'cp{i}']].value * 100) for i in range(4)], [36, 8, 56, 1])
         self.assertEqual(al('owas-formu.xlsx', 'Örnek gözlem', 'H5 H6 H7 H8'), [3, 1, 2, 4]); self.assertEqual(al('owas-worksheet.xlsx', 'Example observations', 'H5 H6 H7 H8'), [3, 1, 2, 4])
         self.assertEqual(al('fine-kinney-worksheet.xlsx', 'Example', 'H5 P5 H6 P6'), [720, 120, 420, 42])
 

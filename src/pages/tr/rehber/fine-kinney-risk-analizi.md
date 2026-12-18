@@ -177,6 +177,8 @@ Aynı tehlikeler için önlemler ve önlem sonrası Fine-Kinney puanı:
 | Zayıf yanı | Puan seçimi daha fazla yargı ister | Sık ve nadir maruziyeti ayırmaz |
 | Ne zaman? | Çok tehlike var ve sıralamak gerekiyor; sık tekrarlanan işler | İlk tarama, az tehlikeli küçük işyeri |
 
+**İlişkili yöntemler:** Gürültü, ısı ve aydınlatma tehlikelerinde olasılık ve şiddeti tahmin yerine ölçümle destekleyin: [gürültü maruziyeti](/tr/rehber/gurultu-maruziyeti-hesaplama/), [WBGT](/tr/rehber/isi-stresi-wbgt/) ve [aydınlatma ölçümü](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/). Kas-iskelet risklerinde [REBA](/tr/rehber/reba-nasil-hesaplanir/) daha ayrıntılı sonuç verir.
+
 ## Sık yapılan hatalar
 
 - **Önlem sonrası puanı iyimser vermek.** Önlem yalnızca uygulandığında ve etkisi kontrol edildiğinde puan düşürülür.
@@ -186,7 +188,7 @@ Aynı tehlikeler için önlemler ve önlem sonrası Fine-Kinney puanı:
 
 ## Ergonomik riskleri tabloya dönüştürmek
 
-[Duruş](https://durus.ysfdurak.com/), istasyonlarda yaptığınız ergonomi analizlerinden (REBA, RULA, NIOSH, OCRA ve diğerleri) Fine-Kinney ya da 5×5 risk tablosu oluşturur. Olasılık analiz sonucundan, frekans görev süresinden, şiddet tehlike türünden başlangıç değeri olarak önerilir; uzman her satırı işyerine göre düzeltir. Önlemleri ve önlem sonrası yeniden ölçümü takip eder, tabloyu PDF rapora ekler.
+[Duruş](https://durus.ysfdurak.com/), istasyonlarda yaptığınız ergonomi analizlerinden (REBA, [RULA](/tr/rehber/rula-nedir-reba-farki/), NIOSH, OCRA ve diğerleri) Fine-Kinney ya da 5×5 risk tablosu oluşturur. Olasılık analiz sonucundan, frekans görev süresinden, şiddet tehlike türünden başlangıç değeri olarak önerilir; uzman her satırı işyerine göre düzeltir. Önlemleri ve önlem sonrası yeniden ölçümü takip eder, tabloyu PDF rapora ekler.
 
 ## Kaynaklar
 

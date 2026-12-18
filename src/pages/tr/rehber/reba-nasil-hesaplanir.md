@@ -35,7 +35,7 @@ Aşağıda her adımı, bir depo çalışanının alçak paletten koli alması �
 - Bir işin "riskli görünüp görünmediğini" sayıya dökmek ve önceliklendirmek için.
 - Bir iyileştirmenin riski gerçekten düşürüp düşürmediğini ölçmek için (önce / sonra).
 
-Daha çok masa başı ve üst ekstremite ağırlıklı işlerde RULA, tekrarlı kaldırma için NIOSH kaldırma denklemi daha uygun olabilir.
+Daha çok masa başı ve üst ekstremite ağırlıklı işlerde [RULA](/tr/rehber/rula-nedir-reba-farki/), tekrarlı kaldırma için [NIOSH kaldırma denklemi](/tr/rehber/niosh-kaldirma-denklemi/) daha uygun olabilir.
 
 ## Örnek duruş
 
@@ -187,6 +187,8 @@ Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (d
   <figcaption>Yukarıdaki fotoğraftaki iş palet yükseltici ile: gövde 20°, diz 10° olunca REBA 10'dan 6'ya iner. Tabloda 5 çıkmasının nedeni, orada gövdenin yanında kolun da düzelmesidir (üst kol 30°, dirsek 80°). Önlem kararı, ölçülen önce ve sonra puanıyla verilir.</figcaption>
 </figure>
 
+**İlişkili yöntemler:** Ofis işlerinde REBA yerine [ROSA](/tr/rehber/ofis-ergonomisi-rosa/) kullanılır; yükün kendisini değerlendirmek için [KIM kaldırma ve taşıma](/tr/rehber/kim-yontemi-kaldirma-tasima/) daha uygundur.
+
 ## Sık yapılan hatalar
 
 - **Açıyı gözle tahmin etmek.** 20°, 45° ve 60° sınırları puanı değiştirir. Sınıra yakın açılarda birkaç derece puanı bir basamak oynatabilir.
@@ -198,7 +200,7 @@ Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (d
 
 Açıları sahada açıölçerle ölçmek zordur. Fotoğraf veya videodan bir kare seçip eklem noktalarını işaretlemek daha hızlıdır ve kayıt olarak saklanabilir.
 
-[Duruş](https://durus.ysfdurak.com/) bu işi tarayıcıda yapar: önce iş türünü sorar ve ona uyan yöntemi açar (yük kaldırma ve hareketli işte REBA, oturarak ya da sabit istasyonda RULA, çok sayıda duruşta OWAS). Eklem noktalarını görüntüden bulur, açıları ölçer ve sonucu tek sayfalık Excel ya da PDF form olarak verir. Fotoğraf yoksa açıları çizim üzerinden göz kararı seçebilirsiniz. Görüntü cihazınızdan çıkmaz, kurulum ve hesap gerekmez. Bu yazıdaki örnek hesap da Duruş'un REBA tablolarıyla doğrulandı.
+[Duruş](https://durus.ysfdurak.com/) bu işi tarayıcıda yapar: önce iş türünü sorar ve ona uyan yöntemi açar (yük kaldırma ve hareketli işte REBA, oturarak ya da sabit istasyonda RULA, çok sayıda duruşta [OWAS](/tr/rehber/owas-nedir/)). Eklem noktalarını görüntüden bulur, açıları ölçer ve sonucu tek sayfalık Excel ya da PDF form olarak verir. Fotoğraf yoksa açıları çizim üzerinden göz kararı seçebilirsiniz. Görüntü cihazınızdan çıkmaz, kurulum ve hesap gerekmez. Bu yazıdaki örnek hesap da Duruş'un REBA tablolarıyla doğrulandı.
 
 ## Kaynaklar
 

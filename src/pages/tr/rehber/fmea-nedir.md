@@ -97,6 +97,8 @@ Bu yüzden otomotivde 2019'da yayımlanan AIAG-VDA FMEA el kitabı, RPN eşikler
 
 İkisi birbirinin yerine geçmez. Bir forklift–yaya çarpışması İSG riskidir ve [Fine-Kinney](/tr/rehber/fine-kinney-risk-analizi/) ile değerlendirilir; yanlış ürün toplama ise kalite hatasıdır ve FMEA'ya girer.
 
+**İlişkili yöntemler:** Hata gerçekleştikten sonra sorunu kapatmak için [8D](/tr/rehber/8d-nedir/), kök nedeni bulmak için [balık kılçığı ve 5 Neden](/tr/rehber/5-neden-balik-kilcigi/) kullanın. Ekipman hatalarında [MTBF ve MTTR](/tr/rehber/mtbf-mttr-hesaplama/) verisi olasılık puanını gerçekçi yapar.
+
 ## Sık yapılan hatalar
 
 - **Neden yerine etkiyi yazmak.** "Müşteri şikâyeti" bir etkidir; neden "benzer ürünlerin yan yana durması" gibi kontrol edilebilir bir şeydir.

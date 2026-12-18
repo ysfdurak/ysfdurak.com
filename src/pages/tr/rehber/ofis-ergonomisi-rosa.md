@@ -86,6 +86,8 @@ Bu örnek, düzenlemeden önce ve sonra, Excel formunun “Örnek” sayfaların
 
 En büyük kazancı, en yüksek puanlı bölüm olan fare ve klavye düzeni getirdi. Çoğu düzenleme düşük maliyetlidir.
 
+**İlişkili yöntemler:** Ofis dışındaki işlerde üst vücut için [RULA](/tr/rehber/rula-nedir-reba-farki/), tüm vücut için [REBA](/tr/rehber/reba-nasil-hesaplanir/) kullanılır. Ekran yansıması ve göz yorgunluğu şikâyetlerinde ofisin [aydınlatma ölçümünü](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/) de yapın.
+
 ## Sık yapılan hatalar
 
 - **Dizüstü bilgisayarı tek başına kullanmak.** Ekranı göz hizasına alırsanız klavye çok yükselir, klavyeyi doğru yüksekliğe getirirseniz ekran çok alçalır. Uzun süreli çalışmada yükseltici ile harici klavye ve fare gerekir.

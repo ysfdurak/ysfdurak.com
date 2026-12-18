@@ -148,6 +148,8 @@ Controls, and the Fine-Kinney score once they are in place:
 | Weakness | Choosing the scores needs more judgement | Does not separate frequent from rare exposure |
 | Use it when | Many hazards need ranking; repeated jobs | First screening, a small site with few hazards |
 
+**Related methods:** Back the likelihood and severity of physical hazards with measurements rather than guesses: [noise exposure](/en/guides/noise-exposure-calculation/), [WBGT heat stress](/en/guides/wbgt-heat-stress/) and [lighting measurement](/en/guides/workplace-lighting-measurement/). For musculoskeletal risks, [REBA](/en/guides/reba-assessment/) gives a more detailed answer.
+
 ## Common mistakes
 
 - **Scoring the fix too kindly.** Lower the score only once the control is in place and you have checked that it works.

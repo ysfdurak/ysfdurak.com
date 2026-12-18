@@ -123,6 +123,8 @@ Her madde 0–4 arasında puanlanabilir (0: hiç yok, 4: tam uygun).
 - **Denetim bulguları takip edilmez.** Puan verilir ama aksiyon kapatılmaz.
 - **Ayıklamadan düzenlemeye geçilir.** Gereksiz eşya için raf açılır.
 
+**İlişkili yöntemler:** 5S denetiminde görülen arama, yürüme ve bekleme kayıplarını [7 israf](/tr/rehber/7-israf-nedir/) içinde sınıflandırın; düzen bozulmadan önce ölçmek için alanın [aydınlatma ölçümünü](/tr/rehber/aydinlatma-olcumu-nasil-yapilir/) de yapın. Denetim bulgularını ve sorumlularını [toplantı tutanağına](/tr/rehber/toplanti-tutanagi-nasil-yazilir/) yazın.
+
 ## 5S sırasında çıkan önerileri kaybetmemek
 
 5S çalışması sırasında çok sayıda iyileştirme fikri çıkar: yeni bir raf, farklı bir alet, yer değiştirmesi gereken bir istasyon. Bunlar bir kâğıtta kalırsa kaybolur. [İvme](https://ivme.ysfdurak.com/) bu önerileri kayda alır, ilgili alanın sorumlusuna yönlendirir, aksiyonu ve kazancı takip eder. Önerilerin nasıl yönetileceği için [Kaizen ve öneri sistemi rehberine](/tr/rehber/kaizen-oneri-sistemi-nasil-kurulur/) bakabilirsiniz.

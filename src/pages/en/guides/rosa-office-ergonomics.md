@@ -71,6 +71,8 @@ Both versions are filled in on the “Example” sheets of the Excel file.
   <figcaption>The same planner in Duruş: chair 5, peripherals 6. The higher one is the ROSA score.</figcaption>
 </figure>
 
+**Related methods:** Outside the office, use [RULA](/en/guides/rula-assessment/) for upper-body work and [REBA](/en/guides/reba-assessment/) for the whole body. For glare and eye-strain complaints, also do a [lighting measurement](/en/guides/workplace-lighting-measurement/).
+
 ## Common mistakes
 
 - **Using a laptop on its own all day.** Raise the screen to eye level and the keyboard is too high; lower the keyboard and the screen is too low. Long use needs a stand plus a separate keyboard and mouse.

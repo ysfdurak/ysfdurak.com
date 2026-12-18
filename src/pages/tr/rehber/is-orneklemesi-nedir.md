@@ -163,6 +163,8 @@ Makine zamanın **%31,4’ünde** duruyor. Duruşların üçte ikisinden fazlas�
 
 **Çalışıyor olmak yetmez.** Bu adım parça başına 38 saniye, hattın en yavaş adımı ise 389 saniye sürüyor. Her istasyonda bir kişi varsa makinenin hatta yetişmek için zamanın yaklaşık %10’unda çalışması yeterli. %69 çalışıyorsa ya başka bir işe de bakıyor ya da sonraki adımların tüketemeyeceği kadar üretip [ara stok](/tr/rehber/7-israf-nedir/) yığıyor. İş örneklemesi bunu ayırt etmez; "çalışıyor" yanına **ne için çalıştığını** da yazmak gerekir.
 
+**İlişkili yöntemler:** Kısa ve tekrarlı çevrimlerde [zaman etüdü](/tr/rehber/zaman-etudu-nasil-yapilir/) daha uygundur; örneklemede çıkan bekleme ve arama paylarını [7 israf](/tr/rehber/7-israf-nedir/) içinde sınıflandırın. Aynı gözlem mantığıyla duruşlar [OWAS](/tr/rehber/owas-nedir/) ile kodlanır. Gözlemi videodan yapacaksanız önce [çalışanı bilgilendirin](/tr/rehber/zaman-etudu-video-cekimi-calisan-bilgilendirme/).
+
 ## Sık yapılan hatalar
 
 - **Düzenli aralıklarla gözlem yapmak.** İşin döngüsüyle çakışabilir ve sonuç yanlı çıkar.

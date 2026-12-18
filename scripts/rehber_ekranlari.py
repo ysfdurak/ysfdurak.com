@@ -97,8 +97,9 @@ def form(g, k, deger, satir=None):
         g.click('#fExample')
     # Alanlar adımlara dağılmış: değer bulunduğu adımda girilir.
     adimlar = g.locator('#fSteps button:visible')
-    if 'rows.2.L' in deger:
-        g.locator('#fFields button:has-text("ekle"), #fFields button:has-text("Add")').first.click()
+    for n in range(2, 10):   # varsayılan iki satır; fazlası için satır ekle
+        if f'rows.{n}.L' in deger:
+            g.locator('#fFields button:has-text("ekle"), #fFields button:has-text("Add")').first.click()
     kalan = dict(deger)
     for i in range(max(1, adimlar.count())):
         if adimlar.count():
@@ -223,9 +224,10 @@ def calistir(b, kok, en):
         bekle(g, nk('29,6').replace('.', r'\.') + '.*' + nk('26,6').replace('.', r'\.'), 'WBGT rehberi')
         cek(g, f'rehber/isi-stresi/durus-wbgt{s}', ['#fResult'])
     if var('gurultu'):
-        form(g, 'noise', {'rows.0.L': '90', 'rows.0.T': '3', 'rows.1.L': '82', 'rows.1.T': '3', 'rows.2.L': '70', 'rows.2.T': '2'})
+        # Rehberdeki örnek: NIOSH HHE 2021-0111-3391 ölçümleri, varsayımlı süreler
+        form(g, 'noise', {'rows.0.L': '83.9', 'rows.0.T': '6', 'rows.1.L': '88', 'rows.1.T': '0.5', 'rows.2.L': '99.7', 'rows.2.T': '0.25', 'rows.3.L': '72.2', 'rows.3.T': '1.25'})
         dokum_ac(g)
-        bekle(g, nk('86,4'), 'gürültü rehberi')
+        bekle(g, nk('87,1'), 'gürültü rehberi')
         cek(g, f'rehber/gurultu/durus-gurultu{s}', ['#fResult'])
     if var('rosa'):
         # Rehberdeki planlama uzmanı örneği ("Önce" sütunu)
