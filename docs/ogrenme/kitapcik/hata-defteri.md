@@ -6718,7 +6718,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Kullanıcı "sürüm değiştikçe dizinler de güncellenecek mi" diye sordu; kayıt defteri sorgulandı.
 **Düzeltme:** İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı.
 **Kural:** Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; "sürüm artınca şunu da çalıştır" adımı insana bırakılmaz.
-**Koruma:** termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, "Sürümler tutarlı mı" adımı).
+**Koruma:** termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, "Sürümler tutarlı mı" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.
 **Anahtar:** MCP Registry, sürüm, kayıt, dizin, otomasyon
 
 ### İstatistik arşivi bir uç reddedilince topladığı her şeyi atıyordu; sırayla toplama süre sınırına dayandı

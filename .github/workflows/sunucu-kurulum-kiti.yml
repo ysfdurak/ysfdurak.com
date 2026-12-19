@@ -1,7 +1,7 @@
 # Sunucuda (Docker) çalışan projeler için ortak kurum kurulum kiti (Aralık 2026). Proje deposunda çağrılır:
 #
 #   # .github/workflows/kurulum-kiti.yml
-#   on: { workflow_dispatch: {}, push: { branches: [main], paths: [DURUM.md, package.json, pyproject.toml] } }
+#   on: { workflow_dispatch: {}, push: { branches: [main], paths: [DURUM.md, package.json, pyproject.toml, '*/__init__.py'] } }
 #   permissions: { contents: write, packages: write }
 #   jobs:
 #     kit:
@@ -13,7 +13,7 @@
 #           APP_URL=https://kalkan.kurum.test/
 #
 # Ne yapar (docs/KURUMA_HAZIR.md, Docker yolu):
-#   1. Sürüm: DURUM.md "| **Sürüm** | X |", yoksa package.json / pyproject, yoksa tarih. Elle çalıştırmada aynı sürüm
+#   1. Sürüm: DURUM.md "| **Sürüm** | X |", yoksa package.json / pyproject / <paket>/__init__.py, yoksa tarih. Elle çalıştırmada aynı sürüm
 #      yayımlandıysa durur. Kendiliğinden (push) çalışmada sürüm yazılı değilse ya da zaten yayımlandıysa sessizce geçer:
 #      sürüm artırmak yayın için yeterli (19 Aralık 2026: kurum kitleri yalnız elle çalışıyordu, sürümün gerisinde kaldı).
 #   2. İmajı derler ve AĞSIZ duman testi yapar: --network none, salt okunur kök, yetkiler kapalı, kurum ayarlarıyla
@@ -71,6 +71,7 @@ jobs:
           S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
           [ -n "$S" ] || S=$( [ -f package.json ] && node -p "require('./package.json').version" 2>/dev/null || true)
           [ -n "$S" ] || S=$(grep -m1 -oE '^version *= *"[0-9.]+"' pyproject.toml 2>/dev/null | grep -oE '[0-9.]+' || true)
+          [ -n "$S" ] || S=$(cat */__init__.py 2>/dev/null | grep -m1 -oE '^__version__ *= *"[0-9.]+"' | grep -oE '[0-9.]+' || true)   # Python paketi (Emanet)
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             if [ -z "$S" ] || gh release view "v$S" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               echo "::notice::Yeni sürüm yok (${S:-sürüm yazılı değil}); yayın atlandı."; echo "yayimla=hayir" >> "$GITHUB_OUTPUT"; exit 0
