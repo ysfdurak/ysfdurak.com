@@ -23,7 +23,7 @@ sayılır. Ekran, kullanıcının rolüne kapalı bir ucu çağırıyorsa kullan
 çağrı açan çalışan cihaz numarası yazınca 403 alıyordu; adım geçtiği için yalnız ajanın konsol notunda görünüyordu).
 Öteki 4xx'ler (409 iş kuralı, 422 doğrulama) senaryonun bilerek ürettiği durumlar olabilir: yalnız yazdırılır.
 
-Yalın ölçüm (--yalin, 20 Aralık 2026 kararı): her rolün her işi için kaç dokunuş (tıklama), kaç alan (yazılan ya da
+Yalın ölçüm (--yalin, 20 Aralık 2026 kararı): her rolün her işi için kaç dokunuş (tıklama ya da alanda Enter: okutma), kaç alan (yazılan ya da
 seçilen ayrı alan), kaç ekran geçişi (adres ya da # değişimi) ve ne kadar süre gerektiği sayılır; tekrarların ortancası
 yazılır. Kâğıtla karşılaştırılmaz (elle form doldurmak ile sistemde görüp atamak aynı iş değil); iki karşılaştırma yapılır:
 aynı işin önceki ölçümü (--yalin-taban: dokunuş ya da ekran arttıysa bulgu) ve projeler arası aynı tür iş
