@@ -21,7 +21,8 @@
         "tohum": "tools/yuk-testi/tohum.mjs",
         "senaryo": "tools/yuk-testi/senaryo.js",
         "gun": "30"
-      }
+      },
+      "mcp_muaf": "MCP anahtarı e-postaya bağlı (MCP_TOKENS=eposta:anahtar) ve demo kullanıcıları k6 tohumuyla oluşuyor; MCP yükü tohumdaki bir kullanıcıya bağlanarak ayrıca eklenecek (19 Aralık 2026)."
     },
     "kalkan": {
       "depo": "ysfdurak/kalkan",
@@ -35,7 +36,35 @@
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
-      "yeni_kimlik": "istemciId"
+      "yeni_kimlik": "istemciId",
+      "mcp": {
+        "env": {
+          "MCP_ENABLED": "true",
+          "MCP_ANAHTARLARI": "$MCP"
+        },
+        "araclar": [
+          [
+            "pano_ozeti",
+            {}
+          ],
+          [
+            "risk_kaydi",
+            {}
+          ],
+          [
+            "dof_listesi",
+            {}
+          ],
+          [
+            "bildirimler",
+            {}
+          ],
+          [
+            "kontrol_durumu",
+            {}
+          ]
+        ]
+      }
     },
     "zimmet": {
       "depo": "ysfdurak/zimmet",
@@ -50,7 +79,35 @@
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
       "yeni_kimlik": "istemciId",
-      "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam"
+      "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam",
+      "mcp": {
+        "env": {
+          "MCP_ENABLED": "true",
+          "MCP_ANAHTARLARI": "$MCP"
+        },
+        "araclar": [
+          [
+            "vardiya_durumu",
+            {}
+          ],
+          [
+            "envanter",
+            {}
+          ],
+          [
+            "hasar_sicili",
+            {}
+          ],
+          [
+            "belge_durumu",
+            {}
+          ],
+          [
+            "pano_ozeti",
+            {}
+          ]
+        ]
+      }
     },
     "nabiz": {
       "depo": "ysfdurak/nabiz",
@@ -72,7 +129,35 @@
       "bagimli": [
         "ariza-defteri",
         "nabiz-analiz"
-      ]
+      ],
+      "mcp": {
+        "env": {
+          "MCP_ENABLED": "true",
+          "MCP_ANAHTARLARI": "$MCP"
+        },
+        "araclar": [
+          [
+            "ekipman_durumu",
+            {}
+          ],
+          [
+            "tpm_ozeti",
+            {}
+          ],
+          [
+            "etiketleri_listele",
+            {}
+          ],
+          [
+            "bakim_durumu",
+            {}
+          ],
+          [
+            "oee_ve_kayiplar",
+            {}
+          ]
+        ]
+      }
     },
     "emanet": {
       "depo": "ysfdurak/emanet",
@@ -84,7 +169,27 @@
       },
       "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
-      "yeni_kimlik": ""
+      "yeni_kimlik": "",
+      "mcp": {
+        "env": {
+          "EMANET_MCP": "1",
+          "EMANET_MCP_ANAHTARLARI": "$MCP"
+        },
+        "araclar": [
+          [
+            "cagrilari_listele",
+            {}
+          ],
+          [
+            "risk_haritasi",
+            {}
+          ],
+          [
+            "tek_kisiye_kalanlar",
+            {}
+          ]
+        ]
+      }
     },
     "ariza-defteri": {
       "depo": "ysfdurak/ariza-defteri",
@@ -94,7 +199,35 @@
       "env": {
         "NODE_OPTIONS": "--max-old-space-size=166"
       },
-      "senaryo": "tests/yuk/senaryo.py"
+      "senaryo": "tests/yuk/senaryo.py",
+      "mcp": {
+        "env": {
+          "MCP_ENABLED": "true",
+          "MCP_ANAHTARLARI": "$MCP"
+        },
+        "araclar": [
+          [
+            "durum",
+            {}
+          ],
+          [
+            "arizalari_listele",
+            {}
+          ],
+          [
+            "pareto",
+            {}
+          ],
+          [
+            "bulgular",
+            {}
+          ],
+          [
+            "vardiya_uretimi",
+            {}
+          ]
+        ]
+      }
     },
     "nabiz-analiz": {
       "depo": "ysfdurak/nabiz-analiz",
@@ -103,7 +236,8 @@
       "mem": "384m",
       "env": {
         "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080"
-      }
+      },
+      "mcp_muaf": "Yük senaryosu yok, yalnız komşu olarak açılıyor; MCP yükü senaryoyla birlikte gelecek."
     },
     "diyalog": {
       "depo": "ysfdurak/diyalog-atolyesi",
@@ -116,7 +250,31 @@
       },
       "anahtar_env": "YUK_TESTI_ANAHTARI",
       "senaryo": "tests/yuk/senaryo.py",
-      "ret_alani": "/api/oturum>@503"
+      "ret_alani": "/api/oturum>@503",
+      "mcp": {
+        "env": {
+          "MCP_ENABLED": "true",
+          "MCP_ANAHTARLARI": "$MCP"
+        },
+        "araclar": [
+          [
+            "senaryo_listele",
+            {}
+          ],
+          [
+            "senaryo_listele",
+            {
+              "ara": "stok"
+            }
+          ],
+          [
+            "senaryo_listele",
+            {
+              "sayfa": 2
+            }
+          ]
+        ]
+      }
     },
     "destek": {
       "depo": "ysfdurak/destek-merkezi",
@@ -145,7 +303,38 @@
         "NODE_OPTIONS": "--max-old-space-size=249"
       },
       "senaryo": "tests/yuk/senaryo.py",
-      "yalniz_statik": "Benzetim tarayıcıda (sim.worker) çalışır, veri cihazda kalır; sunucu yalnız dosya verir. Kayıtta uygulama isteği olmaması beklenen durumdur."
+      "yalniz_statik": "Benzetim tarayıcıda (sim.worker) çalışır, veri cihazda kalır; sunucu yalnız dosya verir. Kayıtta uygulama isteği olmaması beklenen durumdur.",
+      "mcp": {
+        "env": {
+          "MCP_ACIK": "1",
+          "MCP_DAKIKADA": "600"
+        },
+        "anahtar": false,
+        "araclar": [
+          [
+            "ornek_projeler",
+            {}
+          ],
+          [
+            "proje_yukle",
+            {
+              "ornek": "ornek-yontem"
+            }
+          ],
+          [
+            "en_riskli_isler",
+            {
+              "ornek": "ornek-iade"
+            }
+          ],
+          [
+            "proje_yukle",
+            {
+              "ornek": "ornek-panel"
+            }
+          ]
+        ]
+      }
     },
     "emanet-kurum": {
       "depo": "ysfdurak/emanet",
@@ -277,7 +466,8 @@
       "k6": {
         "senaryo": "tools/yuk-testi/senaryo.js"
       },
-      "ajan_senaryo": "tests/yuk/senaryo.py"
+      "ajan_senaryo": "tests/yuk/senaryo.py",
+      "mcp_muaf": "MCP ucu Next.js uygulamasının içinde, kimliği oturumla; k6 senaryosuna MCP adımı ayrıca eklenecek (19 Aralık 2026)."
     },
     "ivme-kurum": {
       "depo": "ysfdurak/ivme-oneri-kaizen",
@@ -302,5 +492,6 @@
       },
       "_not": "Kurum kipi: kurum derlemesi (vitrin kapalı), tek çalışma alanı; tohum 1000 hesap açar (yk0001…), k6 bu hesaplarla girer. Bin kişi aynı kayda yazar: sürüm çakışması (409) ve bellek burada ölçülür."
     }
-  }
+  },
+  "_aciklama_mcp": "mcp: gece yük testinde web yüküyle aynı anda MCP ucuna asistan yükü (senaryolar/mcp.js; MCP turu, 19 Aralık 2026). env kaba eklenir, \"$MCP\" yerine test anahtarı yazılır; anahtar=false ise Authorization gönderilmez. araclar: salt okuma araçları ve argümanları. Kişi sayısı MCP_KISI (hedef, varsayılan 20) ve MCP_KOMSU (komşu, 5)."
 }

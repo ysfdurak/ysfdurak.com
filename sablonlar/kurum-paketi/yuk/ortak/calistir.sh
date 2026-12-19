@@ -34,6 +34,7 @@ DALLAR="${DALLAR:-$(tr -d ' \n' < "$BURASI/dallar.txt" 2>/dev/null || true)}"
 SONUC="$(mkdir -p "${SONUC:-sonuc}" && cd "${SONUC:-sonuc}" && pwd)"
 ISYERI="${ISYERI:-$(mktemp -d)}"
 ANAHTAR="$(openssl rand -hex 32)"
+MCP_YUK="$(openssl rand -hex 32)"   # MCP katmanı (senaryolar/mcp.js): projeler.json mcp.env içindeki "$MCP" yerine
 # ONEK: kap adı öneki. Canlı projelerle aynı sunucuda (VPS gece testi) "yuk-" verilir: test kapları canlı kaplarla
 # çakışmaz, aynı adla (ağ takma adı) birbirini bulur. TEMIZLE=1: bitince test kapları, birimleri ve ağı silinir.
 ONEK="${ONEK:-}"
@@ -112,7 +113,8 @@ for p in $ACIK; do
   envs=$(q 'p=d[sys.argv[1]]; e=dict(p.get("env",{})); a=p.get("anahtar_env");
 if a: e[a]=sys.argv[2]
 if p.get("pg") and sys.argv[3]: e["DATABASE_URL"]=sys.argv[3]
-print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR" "$PG_URL")
+e.update({k: v.replace("$MCP", sys.argv[4]) for k, v in p.get("mcp", {}).get("env", {}).items()})
+print(" ".join(f"-e {k}={v}" for k,v in e.items()))' "$p" "$ANAHTAR" "$PG_URL" "$MCP_YUK")
   # shellcheck disable=SC2086
   docker run -d --name "$kap" --network yuk --network-alias "${kap#"$ONEK"}" --memory "$mem" --memory-swap "$mem" --pids-limit 256 --init \
     -p "127.0.0.1:$HP:$port" -e HOST=0.0.0.0 -e PORT="$port" -e "APP_URL=http://127.0.0.1:$HP/" $envs \
@@ -236,6 +238,20 @@ PY
       --tur "$tur" --en-cok-sure $(( YAYILMA * (TUR + 2) + 120 )) --anahtar "$ANAHTAR" ${yk:+--yeni-kimlik "$yk"} ${ra:+--ret-alani "$ra"} ${ym:+--yeni-metin "$ym"} ${ki:+--kisi "$ki" --kisi-kaydir $(( (i - 1) * (n / parca) ))} --cikti "$SONUC/$p/oynat-$i.json" --ham "$SONUC/$p/ham-$i.json" > "$SONUC/$p/oynat-$i.txt" 2>&1 &
     PIDLER+=($!)
   done
+done
+# Katman 3: MCP asistanları (MCP turu, 19 Aralık 2026: gece testi MCP ucuna hiç istek atmıyordu). Web yüküyle aynı pencerede,
+# projeler.json'da "mcp" olan yüklü projelerde; hedefte MCP_KISI, komşuda MCP_KOMSU asistan. Sonuç $SONUC/<proje>/mcp.json.
+for p in $YUKLU; do
+  araclar=$(q 'import json; print(json.dumps(d[sys.argv[1]].get("mcp", {}).get("araclar", [])) if d[sys.argv[1]].get("mcp") else "")' "$p")
+  [ -z "$araclar" ] && continue
+  n=${MCP_KOMSU:-5}; [ "$p" = "$HEDEF" ] && n=${MCP_KISI:-20}
+  ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")")
+  manahtar=$(q 'print("" if d[sys.argv[1]]["mcp"].get("anahtar", True) is False else sys.argv[2])' "$p" "$MCP_YUK")
+  docker run --rm --network host -u 0 -v "$YUK/ortak/senaryolar:/s:ro" -v "$SONUC/$p:/out" grafana/k6 run -q \
+    --no-usage-report --summary-trend-stats "med,p(95),p(99),max" -e HEDEF="http://$ip:$(q 'print(d[sys.argv[1]]["port"])' "$p")" -e ANAHTAR="$manahtar" -e YUK="$ANAHTAR" \
+    -e ARACLAR="$araclar" -e KISI="$n" -e ARTIS="${YAYILMA}s" -e SURE="${K6_SURE}s" -e AYRINTI=1 --summary-export /out/mcp.json /s/mcp.js > "$SONUC/$p/mcp.txt" 2>&1 &
+  PIDLER+=($!)
+  echo "$p MCP: $n asistan"
 done
 # Kullanıcı gibi deneyen ajan: yük tepedeyken hedefte (senaryosuyla girer, uç durumları dener)
 AJAN_PID=
