@@ -7343,6 +7343,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `diyalog-atolyesi/tests/cekirdek.test.js` → "mevzuat notu" testleri (açılışta "yıllık" yok; her varyantta 2 yıl, 8 ders saati, 45+15 dk, yüz yüze ve kaynakta 33212 / m. 4, 12, 14; kaynaksız not reddedilir; İngilizcesi eksikse yükleyici durur; aynı oturum notlu ve notsuz TR/EN aynı puanı alır; API isteğinde not yok). Eski kodda 5'i kırmızı. `diyalog-atolyesi/tests/tarayici/duman_test.py` ve `diyalog-atolyesi/tests/tarayici/ingilizce_test.py` senaryoyu Chrome'da sonuna kadar oynayıp notu arar (CI).
 **Anahtar:** mevzuat, İSG eğitimi, 33212, senaryo içeriği, anlatıcı ve karakter, puanlama, Diyalog
 
+### İstatistik arşivi kendi toplu indirmelerimizi organik saydı
+**Etiket:** proje=ortak · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com `araclar/istatistik/arsiv.py` → `topla()`, `organik()` (gizli `ysfdurak/istatistik` deposunun RAPOR.md'si)
+**Ne oldu:** Kullanıcı "GitHub'da organik indirme var mı" diye sorunca rapor 12 pakette 66 paket indirmesinin tamamını ve 331 Release indirmesinin 330'unu organik gösterdi (Duruş 78, İvme 47). Gerçekte paket indirmelerinin çoğu bütün paketlerde aynı günlere (9, 15, 17 Aralık) yığılmıştı; Duruş'ta 30'a yakın sürümün neredeyse her dosyası, SHA256SUMS dahil, tam 1 kez indirilmişti.
+**Kök neden:** (1) ghcr denetim kuralı yalnız arşivin topladığı günlere (dün + bugün) uygulanıyordu; arşiv 18 Aralık'ta başladığı için 9 Aralık'taki iki denetim çalışmasının yazdığı 2'şer indirme hiç düşülmedi. Testteki yorum bunu doğru davranış diye yazmıştı. (2) Araç yalnız kaynağı bilinen trafiği düşüyordu; kaynağı bilinmeyen ama kullanıcıya benzemeyen örüntüler (bütün imajların aynı gün çekilmesi, bir sürümün bütün dosyalarının birer kez indirilmesi) organik kalıyordu. Claude oturumlarının doğrulama indirmeleri `kendi-indirmeler.json`'a yazılmıyordu (yalnız 1 kayıt vardı).
+**Nasıl yakalandı:** Claude, raporu Release dosya dökümü ve paket günleriyle karşılaştırırken (19 Aralık 2026). Not: Claude önce bunu sunucu güncellemelerinin imaj çekmesine bağladı; sunucu imajı yerelde derlediği (`--build`) için yanlıştı, örüntü üzerinden düzeltildi.
+**Düzeltme:** Denetim kuralı paketin 30 günlük dökümünün her gününe uygulanıyor. Yeni "toplu" sütunu: aynı gün paketlerin yarısından çoğu (en az 3) indirildiyse en küçük sayı her pakette toplu; Release'te etiket başına en küçük sayı her dosyada toplu. Toplu organiğe girmez. Gerçek arşivle yeniden hesapta paket organiği 66'dan 22'ye, Release organiği 330'dan 67'ye indi (ikisi de üst sınır).
+**Kural:** Kullanım sayacından "organik" çıkaran araç yalnız kaynağı bilinen trafiği değil, kullanıcıya benzemeyen örüntüyü de ayırır; ayıramadığını ayrı sütunda gösterir. Geçmişe dönük sayaçta (30 günlük döküm) düşme kuralı da aynı pencereye uygulanır. Bir sayıyı "organik" diye sunmadan önce gün ve dosya dökümüne bakılır.
+**Koruma:** `araclar/istatistik/test_arsiv.py` → `DenetimPenceresi.test_denetim_paketin_30_gunune_uygulanir`, `TopluIndirme` (beş test; 15 Aralık ve Duruş'un gerçek görüntüsü). Eski kodda 3 başarısızlık, 5 hata. Her PR'da CI'daki birim testleri.
+**Anahtar:** istatistik, organik, indirme, ghcr, Release, SHA256SUMS, toplu indirme, doğrulama, kendi-indirmeler, arşiv penceresi
+
 ## Arayüz
 
 ### İngilizce katalog demo metnindeki sayıyı sözcüğe çevirdi: dil denetimi rastgele günlerde kırmızı

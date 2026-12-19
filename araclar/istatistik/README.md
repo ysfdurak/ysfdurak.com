@@ -12,6 +12,15 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
 | Depo klonu | Her Actions işi, her Workers Builds derlemesi | Günlük klon − o günkü iş sayısı − Workers derlemesi − elle kayıt |
 | Ziyaret | Sahibin kendi gezintisi | Ayrılamaz; GitHub dışından gelen yönlendirme (glama.ai, reddit, google…) organik işarettir |
 
+**Toplu (19 Aralık 2026):** Kaynağı bilinmeyen ama kullanıcıya benzemeyen indirme ayrı sütundur, organiğe girmez.
+- *Paket:* Aynı gün paketlerin yarısından çoğu (en az 3) birden indirildiyse o gün indirilen paketlerdeki en küçük sayı
+  her pakette toplu sayılır. Bir kullanıcı bir ürünü çeker; bütün imajları birden çeken bizim bir oturumumuz ya da tarayıcı bottur.
+- *Release:* Bir sürümün bütün dosyalarının (SHA256SUMS dahil) en az birer kez indirilmesi doğrulama izidir; etiket başına
+  en küçük sayı her dosyada toplu sayılır. Tek dosyalı sürümde örüntü ayırt edilemez.
+- *Denetim kuralı* (`kurallar`) paketin bütün 30 günlük dökümüne uygulanır, yalnız arşivin tuttuğu günlere değil.
+
+Kalan "organik" hâlâ üst sınırdır. Gerçek ilginin en güvenilir işareti yıldız ve GitHub dışından gelen yönlendirmedir.
+
 Kalan gürültü: Dependabot, Glama gibi dizinlerin ve Claude oturumlarının klonları. Klon organiği bu yüzden üst sınırdır.
 
 ## Kurulum (bir kez)

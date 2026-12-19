@@ -152,7 +152,7 @@ class ArsivVeOrganik(unittest.TestCase):
         o = arsiv.organik(arsiv.birlestir(None, self.anlik), KENDI)
         g = o["paketler"]["termin-olasiligi"]["2026-12-09"]
         self.assertEqual(g["toplam"], 2)
-        # Sahte ağda denetim 13 Aralık'ta bir kez çalıştı; 9 Aralık'ın çalışmaları bu arşivden önce.
+        # Sahte ağda denetim yalnız 13 Aralık'ta çalıştı (9 Aralık'ta çalışma yok); gerçek 9 Aralık aşağıdaki testte.
         self.assertEqual(g["organik"], 2)
         self.assertEqual(o["paketler"]["termin-olasiligi"]["2026-12-13"]["biz"], 0)
 
@@ -178,7 +178,7 @@ class ArsivVeOrganik(unittest.TestCase):
 
     def test_release_organik_ve_dis_yonlendiren(self):
         d = arsiv.organik(arsiv.birlestir(None, self.anlik), KENDI)["depolar"]["kiyas"]
-        self.assertEqual(d["release"], {"toplam": 7, "biz": 2, "organik": 5})
+        self.assertEqual(d["release"], {"toplam": 7, "biz": 2, "toplu": 0, "organik": 5})  # tek dosya: örüntü yok
         self.assertEqual([y["referrer"] for y in d["dis_yonlendiren"]], ["glama.ai"])
 
     def test_github_yonlendirmesi_alan_adiyla_ayrilir(self):
@@ -189,13 +189,70 @@ class ArsivVeOrganik(unittest.TestCase):
 
     def test_rapor_sayilari_tabloyla_ayni(self):
         r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
-        self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 7 | glama.ai 3 |", r)
-        self.assertIn("| termin-olasiligi | 2 | 0 | **2** |", r)
+        self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 0 / 7 | glama.ai 3 |", r)
+        self.assertIn("| termin-olasiligi | 2 | 0 | 0 | **2** |", r)
 
     def test_glama_bolumu(self):
         r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
         self.assertIn("## Glama", r)
         self.assertIn("| kiyas | 3 | 2 |", r)
+
+
+class DenetimPenceresi(unittest.TestCase):
+    """Hata defteri "İstatistik arşivi kendi toplu indirmelerimizi organik saydı" (19 Aralık 2026)."""
+
+    def test_denetim_paketin_30_gunune_uygulanir(self):
+        class Ag9(SahteAg):
+            def api_hepsi(self, yol, anahtar=None):
+                if "/actions/workflows/" in yol:
+                    self._kontrol(yol)
+                    return [{"id": 1}, {"id": 2}] if "created=2026-12-09" in yol else []
+                return super().api_hepsi(yol, anahtar)
+        ag = Ag9()
+        a = arsiv.topla(ag, "2026-12-19", KENDI)
+        # arşiv 18 Aralık'ta başlasa da 9 Aralık'taki iki denetim çalışması sayılır
+        self.assertEqual(a["paket_denetimi"], {"2026-12-09": 2})
+        self.assertTrue(any("created=2026-11-20" in y for y in ag.cagrilar))
+        g = arsiv.organik(arsiv.birlestir(None, a), KENDI)["paketler"]["termin-olasiligi"]["2026-12-09"]
+        self.assertEqual((g["biz"], g["organik"]), (2, 0))
+
+
+class TopluIndirme(unittest.TestCase):
+    def _arsiv(self, paketler):
+        return {"surum": 1, "depolar": {}, "paket_denetimi": {}, "anlik": {},
+                "paketler": {ad: {"gunluk": g, "toplam": {}} for ad, g in paketler.items()}}
+
+    def test_ayni_gun_paketlerin_cogu_indirilince_toplu(self):
+        # 15 Aralık 2026'nın gerçek görüntüsü: dört paket birden 2–3 indirme, biri hiç
+        a = self._arsiv({"kalkan": {"2026-12-15": 3}, "nabiz": {"2026-12-15": 3}, "pusula": {"2026-12-15": 2},
+                         "zimmet": {"2026-12-15": 3}, "kiyas": {"2026-12-15": 0}})
+        p = arsiv.organik(a, {})["paketler"]
+        self.assertEqual(p["pusula"]["2026-12-15"]["toplu"], 2)
+        self.assertEqual(p["pusula"]["2026-12-15"]["organik"], 0)
+        self.assertEqual((p["kalkan"]["2026-12-15"]["toplu"], p["kalkan"]["2026-12-15"]["organik"]), (2, 1))
+        self.assertEqual(p["kiyas"]["2026-12-15"]["toplu"], 0)
+
+    def test_tek_paketin_indirmesi_organik_kalir(self):
+        a = self._arsiv({"kalkan": {"2026-12-15": 2}, "nabiz": {"2026-12-15": 0}, "pusula": {}, "zimmet": {}})
+        g = arsiv.organik(a, {})["paketler"]["kalkan"]["2026-12-15"]
+        self.assertEqual((g["toplu"], g["organik"]), (0, 2))
+
+    def test_bizden_dusulen_toplu_esigine_girmez(self):
+        a = self._arsiv({x: {"2026-12-09": 2} for x in ("a", "b", "c", "d")})
+        a["paket_denetimi"] = {"2026-12-09": 2}
+        g = arsiv.organik(a, {})["paketler"]["a"]["2026-12-09"]
+        self.assertEqual((g["biz"], g["toplu"], g["organik"]), (2, 0, 0))
+
+    def test_surumun_her_dosyasi_birer_kez_toplu(self):
+        # Duruş: her sürümde kurulum, taşınabilir ve SHA256SUMS birer kez; v1.4.6'da kurulum 4
+        rel = {"v1.0.0/kurulum.exe": 1, "v1.0.0/tasinabilir.exe": 1,
+               "v1.4.6/kurulum.exe": 4, "v1.4.6/tasinabilir.exe": 3, "v1.4.6/SHA256SUMS.txt": 3}
+        self.assertEqual(arsiv.toplu_release(rel, {}), (0, 2 + 9, 1))
+
+    def test_elle_kayit_once_dusulur_tek_dosya_dokunulmaz(self):
+        rel = {"v1/a.zip": 3, "v1/b.zip": 2, "v2/tek.vsix": 4}
+        # a.zip'in birini biz indirdik: kalan 2 ve 2 → toplu 4, organik tek.vsix'in 4'ü
+        self.assertEqual(arsiv.toplu_release(rel, {"v1/a.zip": 1}), (1, 4, 4))
 
 
 class ApiSiniri(unittest.TestCase):

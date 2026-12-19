@@ -229,15 +229,21 @@ def depolari_topla(ag, depolar, bugun, gunler, es_zamanli=6):
     return {d["name"]: k for d, k in zip(sirali, sonuclar)}
 
 
+PAKET_PENCERE = 30  # ghcr paket sayfası son 30 günün dökümünü verir
+
+
 def topla(ag, bugun, kendi):
     gunler = [(dt.date.fromisoformat(bugun) - dt.timedelta(days=i)).isoformat() for i in range(2)]  # dün + bugün
+    # Denetim kuralı paketin bütün 30 günlük dökümüne uygulanır, yalnız dün + bugüne değil: arşiv 18 Aralık'ta
+    # başladığı için 9 Aralık'taki iki ghcr denetim çalışmasının yazdığı indirmeler organik sayılıyordu (19 Aralık 2026).
+    paket_gunleri = [(dt.date.fromisoformat(bugun) - dt.timedelta(days=i)).isoformat() for i in range(PAKET_PENCERE)]
     depolar = [d for d in ag.api_hepsi(f"/users/{KULLANICI}/repos?type=owner&per_page=100")
                if not d.get("private") and not d.get("fork") and not d.get("archived")]
     return {
         "surum": SURUM, "tarih": bugun,
         "depolar": depolari_topla(ag, depolar, bugun, gunler),
         "paketler": paketleri_topla(ag),
-        "paket_denetimi": denetim_calismalari(ag, kendi.get("kurallar", []), gunler),
+        "paket_denetimi": denetim_calismalari(ag, kendi.get("kurallar", []), paket_gunleri),
     }
 
 
@@ -279,16 +285,61 @@ def kendi_sayilari(kendi):
     return s
 
 
+TOPLU_PAKET_ORANI = 0.5  # bir günde paketlerin en az yarısı (ve en az 3'ü) indirildiyse portföy geneli bir iş
+TOPLU_PAKET_EN_AZ = 3
+
+
+def toplu_paket_gunleri(kalan):
+    """{paket: {gün: bizden düşülmüş indirme}} → {gün: paket başına toplu indirme}.
+    Bir kullanıcı bir ürünü çeker; aynı gün paketlerin yarısından çoğu birden indiriliyorsa bu bizim (ya da bir
+    tarayıcının) bütün imajları toplu çekmesidir. O gün indirilen paketlerdeki en küçük sayı her pakette toplu sayılır;
+    fazlası organik kalabilir. Kaynağı bilinmediği için "bizden" değil ayrı sütundur (19 Aralık 2026)."""
+    toplam_paket = len(kalan)
+    gunler = {}
+    for g in kalan.values():
+        for t, n in g.items():
+            if n > 0:
+                gunler.setdefault(t, []).append(n)
+    esik = max(TOPLU_PAKET_EN_AZ, TOPLU_PAKET_ORANI * toplam_paket)
+    return {t: min(ns) for t, ns in gunler.items() if len(ns) >= esik}
+
+
+def toplu_release(rel, elle_dosya):
+    """Release dosyaları {"<etiket>/<dosya>": sayı} → (bizden, toplu, organik).
+    Bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi bir doğrulama işinin ya da tarayıcı
+    botun izidir: kullanıcı işine yarayan tek dosyayı indirir. Etiket başına en küçük sayı her dosyada toplu
+    sayılır; fazlası organik kalır. Tek dosyalı sürümde örüntü ayırt edilemez, dokunulmaz (Duruş: 78 indirmenin
+    çoğu her sürümün her dosyasında tam 1'di, 19 Aralık 2026)."""
+    etiketler = {}
+    biz = 0
+    for anahtar, n in rel.items():
+        e = min(n, elle_dosya.get(anahtar, 0))
+        biz += e
+        etiketler.setdefault(anahtar.split("/")[0], []).append(n - e)
+    toplu = sum(min(ns) * len(ns) for ns in etiketler.values() if len(ns) >= 2)
+    toplam = sum(rel.values())
+    return biz, toplu, max(0, toplam - biz - toplu)
+
+
 def organik(arsiv, kendi):
-    """Depo ve paket başına toplam / bizden / organik. Organik hiçbir zaman sıfırın altına inmez."""
+    """Depo ve paket başına toplam / bizden / toplu / organik. Organik hiçbir zaman sıfırın altına inmez.
+    "toplu": kaynağı belli olmayan ama örüntüsü kullanıcıya benzemeyen indirme (organik sayılmaz)."""
     elle = kendi_sayilari(kendi)
     denetim = arsiv.get("paket_denetimi", {})
+    kalan, bizler = {}, {}
+    for ad, p in arsiv.get("paketler", {}).items():
+        for t, n in p["gunluk"].items():
+            biz = min(n, denetim.get(t, 0) + elle.get(("paket", ad, t), 0))
+            bizler[(ad, t)] = biz
+            kalan.setdefault(ad, {})[t] = n - biz
+    toplu = toplu_paket_gunleri(kalan)
     paketler = {}
     for ad, p in arsiv.get("paketler", {}).items():
         gunler = {}
         for t, n in sorted(p["gunluk"].items()):
-            biz = denetim.get(t, 0) + elle.get(("paket", ad, t), 0)
-            gunler[t] = {"toplam": n, "biz": min(n, biz), "organik": max(0, n - biz)}
+            k = kalan[ad][t]
+            tp = min(k, toplu.get(t, 0)) if k > 0 else 0
+            gunler[t] = {"toplam": n, "biz": bizler[(ad, t)], "toplu": tp, "organik": k - tp}
         paketler[ad] = gunler
     depolar = {}
     son_anlik = arsiv["anlik"][max(arsiv["anlik"])] if arsiv.get("anlik") else {}
@@ -302,12 +353,16 @@ def organik(arsiv, kendi):
             klon[t] = {"toplam": x["sayi"], "tekil": x["tekil"], "biz": biz,
                        "organik": None if biz is None else max(0, x["sayi"] - biz)}
         rel = (son_anlik.get(ad) or {}).get("release") or {}
-        rel_toplam = sum(rel.values())
-        rel_biz = sum(n for (tur, hedef, _), n in elle.items() if tur == "release" and hedef.split("/")[0] == ad)
+        elle_dosya = {}
+        for (tur, hedef, _), n in elle.items():
+            if tur == "release" and hedef.split("/")[0] == ad:
+                anahtar = hedef.split("/", 1)[1]
+                elle_dosya[anahtar] = elle_dosya.get(anahtar, 0) + n
+        rel_biz, rel_toplu, rel_org = toplu_release(rel, elle_dosya)
         dis = [y for y in (son_anlik.get(ad) or {}).get("yonlendiren") or [] if not github_mi(y["referrer"])]
         depolar[ad] = {"klon": klon, "ziyaret": d.get("ziyaret", {}),
-                       "release": {"toplam": rel_toplam, "biz": min(rel_toplam, rel_biz),
-                                   "organik": max(0, rel_toplam - rel_biz)},
+                       "release": {"toplam": sum(rel.values()), "biz": rel_biz, "toplu": rel_toplu,
+                                   "organik": rel_org},
                        "dis_yonlendiren": dis}
     return {"paketler": paketler, "depolar": depolar}
 
@@ -318,14 +373,18 @@ def rapor(arsiv, kendi, bugun, pencere=30):
     toplam = lambda gunler, alan: sum((v[alan] or 0) for t, v in gunler.items() if t >= bas)
     son = arsiv["anlik"].get(max(arsiv["anlik"])) if arsiv.get("anlik") else {}
     satirlar = [f"# GitHub kullanım raporu ({bugun}, son {pencere} gün)", "",
-                "Organik = toplam − bizim ürettiğimiz (CI işleri, Workers Builds, ghcr denetimi, elle yazılan kayıtlar).",
+                "Organik = toplam − bizim ürettiğimiz (CI işleri, Workers Builds, ghcr denetimi, elle yazılan kayıtlar) − toplu.",
+                "Toplu = kaynağı belli olmayan ama kullanıcıya benzemeyen indirme: aynı gün paketlerin yarısından "
+                "çoğunun birden çekilmesi, bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi.",
                 "Ziyarette sahibi ayırmak mümkün değil; organik ziyaretin en güvenilir işareti GitHub dışından gelen "
                 "yönlendirmedir (son sütun).", "",
-                "## Paketler (ghcr, günlük döküm sayfadan)", "", "| Paket | Toplam | Bizden | Organik |", "|---|---:|---:|---:|"]
+                "## Paketler (ghcr, günlük döküm sayfadan)", "", "| Paket | Toplam | Bizden | Toplu | Organik |",
+                "|---|---:|---:|---:|---:|"]
     for ad, g in sorted(o["paketler"].items()):
-        satirlar.append(f"| {ad} | {toplam(g, 'toplam')} | {toplam(g, 'biz')} | **{toplam(g, 'organik')}** |")
+        satirlar.append(f"| {ad} | {toplam(g, 'toplam')} | {toplam(g, 'biz')} | {toplam(g, 'toplu')} | "
+                        f"**{toplam(g, 'organik')}** |")
     satirlar += ["", "## Depolar", "",
-                 "| Depo | Yıldız | Tekil ziyaretçi (günlerin toplamı) | Klon | Klon bizden | Klon organik | Release organik | Dış yönlendiren (14 gün) |",
+                 "| Depo | Yıldız | Tekil ziyaretçi (günlerin toplamı) | Klon | Klon bizden | Klon organik | Release organik / toplu / toplam | Dış yönlendiren (14 gün) |",
                  "|---|---:|---:|---:|---:|---:|---:|---|"]
     for ad, d in sorted(o["depolar"].items()):
         z = {t: v for t, v in d["ziyaret"].items() if t >= bas}
@@ -335,7 +394,7 @@ def rapor(arsiv, kendi, bugun, pencere=30):
         yildiz = (son.get(ad) or {}).get("yildiz", "–")
         satirlar.append(f"| {ad} | {yildiz} | {sum(v['tekil'] for v in z.values())} | {toplam(k, 'toplam')} | "
                         f"{toplam(k, 'biz')} | **{toplam(k, 'organik')}{'+?' if bilinmeyen else ''}** | "
-                        f"**{d['release']['organik']}** / {d['release']['toplam']} | {dis} |")
+                        f"**{d['release']['organik']}** / {d['release']['toplu']} / {d['release']['toplam']} | {dis} |")
     glama = [(ad, y) for ad, d in sorted(o["depolar"].items()) for y in d["dis_yonlendiren"] if y["referrer"] == "glama.ai"]
     satirlar += ["", "## Glama", "",
                  "Glama'daki sayfadan depoya gelen ziyaret (GitHub yönlendiren verisi, son 14 gün).", ""]
