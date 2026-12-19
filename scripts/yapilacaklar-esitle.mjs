@@ -76,6 +76,32 @@ if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMM
 if (process.env.MESAJ_DOSYASI) writeFileSync(process.env.MESAJ_DOSYASI, ['Yapılacaklar: GitHub ile eşitlendi', '', ...silinen.map((s) => `- bitti: ${s}`), `- açık PR: ${prler.length}`].join('\n') + '\n');
 if (!process.env.KURU && yeni !== eski) writeFileSync(DOSYA, yeni);
 
+// 2b. Canlı liste issue'su (20 Aralık 2026): main'e yazmak PR ister ve bot PR'ında zorunlu "kontrol" onay bekler;
+// kuralı delmemek için güncel liste main'e değil "yapilacaklar" etiketli sabit issue'ya yazılır. Dosya elle tutulan
+// kaynak olarak kalır; Claude listeyi aktarırken bu issue'yu okur, dosyayı düzenlerken biten maddeleri siler.
+const CANLI_REPO = process.env.GITHUB_REPOSITORY;
+const CANLI_JETON = process.env.GITHUB_TOKEN;
+if (CANLI_REPO && CANLI_JETON && process.env.ISSUE_AC !== 'false') {
+  const api = async (yol, method = 'GET', govde) => {
+    const r = await fetch(`https://api.github.com${yol}`, { method, headers: { authorization: `Bearer ${CANLI_JETON}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: govde && JSON.stringify(govde) });
+    if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${method} ${yol}`);
+    return r.status === 204 ? null : r.json();
+  };
+  const ETIKET = 'yapilacaklar';
+  await api(`/repos/${CANLI_REPO}/labels`, 'POST', { name: ETIKET, color: '0e8a16', description: 'Açık işlerin canlı listesi' });
+  const ust = [
+    '<!-- yapilacaklar-canli -->',
+    `> Canlı liste: \`docs/YAPILACAKLAR.md\` + GitHub'dan üretilen PR listesi. Her eşitlemede yenilenir (son: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}). Elle düzenleme dosyada yapılır.`,
+    ...(silinen.length ? ['>', '> **Kendiliğinden biten, dosyadan silinecek:** ' + silinen.join(' · ')] : []),
+    '',
+  ].join('\n');
+  const govde = (ust + yeni.replace(/^# [^\n]*\n/, '')).slice(0, 65000);
+  const acik = ((await api(`/repos/${CANLI_REPO}/issues?state=open&labels=${ETIKET}&per_page=5`)) || [])[0];
+  if (acik) await api(`/repos/${CANLI_REPO}/issues/${acik.number}`, 'PATCH', { body: govde });
+  else await api(`/repos/${CANLI_REPO}/issues`, 'POST', { title: '📋 Yapılacaklar (canlı liste)', labels: [ETIKET], body: govde });
+  console.log(`Canlı liste issue'su ${acik ? `#${acik.number} güncellendi` : 'açıldı'}.`);
+}
+
 // 3. Bekleyen onay bildirimi (19 Aralık 2026): 3 günü geçen PR'lar "bekleyen-pr" etiketli tek issue'da toplanır.
 // GitHub issue açılınca ve yoruma e-posta atar: ilk kez eşik geçilince issue açılır, sonra listeye yeni PR girdikçe yorum
 // düşer (her çalışmada değil); hiç bekleyen kalmayınca kapanır. Eşik: BEKLEME_GUN (varsayılan 3).

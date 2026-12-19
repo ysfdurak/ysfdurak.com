@@ -2,7 +2,7 @@
 
 Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâlâ açık** işleri tutar. Biten iş satırıyla birlikte silinir; tarih ve geçmiş git'te kalır. Claude yeni bir iş verdiğinde buraya ekler, bittiğini gördüğünde siler. Son temizlik: 19 Aralık 2026 (Kasım'dan beri biriken listeden; biten ve yerini yeni karara bırakan maddeler çıkarıldı).
 
-**Kendiliğinden güncellenen kısımlar (19 Aralık 2026'dan beri):** Açık PR listesi elle yazılmaz; GitHub'dan günde altı kez ve her `pr.sh birlestir`'den hemen sonra baştan üretilir. Satır sonunda `<!-- oto: … -->` işareti olan madde, iş bitince (depo açılınca, iş akışı başarılı çalışınca, PR kapanınca) listeden kendiliğinden düşer. İşaretsiz maddeleri makine göremez; onlar elle silinir. İşaret biçimi ve kurallar: `scripts/yapilacaklar-kural.mjs`.
+**Güncel hâli her zaman canlı liste issue'sunda:** https://github.com/ysfdurak/ysfdurak.com/issues?q=is%3Aopen+label%3Ayapilacaklar . Açık PR listesi elle yazılmaz; GitHub'dan günde altı kez ve her `pr.sh birlestir`'den hemen sonra baştan üretilip oraya yazılır (bu dosyadaki PR bloğu eskiyebilir). Satır sonunda `<!-- oto: … -->` işareti olan madde, iş bitince (depo açılınca, iş akışı başarılı çalışınca, PR kapanınca) listeden kendiliğinden düşer. İşaretsiz maddeleri makine göremez; onlar elle silinir. İşaret biçimi ve kurallar: `scripts/yapilacaklar-kural.mjs`.
 
 **Durumu doğrulanmadı** işaretli maddeler eski listede açık görünüyordu ama bitip bitmediğini Claude kontrol edemedi. Bittiyse "bitti" demen yeter.
 

@@ -9684,9 +9684,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez "push declined due to repository rule violations" ile reddedildi; liste güncellenmedi.
 **Kök neden:** Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti ("main koruması": PR zorunlu, `kontrol` yeşil olmalı).
 **Nasıl yakalandı:** İlk gerçek çalışmanın günlüğü.
-**Düzeltme:** Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.
+**Düzeltme:** Kural gevşetilmedi. Önce bot PR'ı + `workflow_dispatch` ile site kontrolü denendi; ruleset dispatch çalışmasının `kontrol`ünü saymadı ("Required status check kontrol is expected"), PR'ın kendi testi de bot PR'ı olduğu için onay bekledi. Sonuç: canlı liste main'e değil `yapilacaklar` etiketli sabit issue'ya yazılıyor; dosya elle tutulan kaynak.
 **Kural:** Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü "korumasız" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.
-**Koruma:** `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.
+**Koruma:** `yapilacaklar-esitle.yml` main'e yazmıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar. CLAUDE.md: liste aktarılırken canlı issue okunur.
 **Anahtar:** ruleset, branch protection, main, push reddedildi, GITHUB_TOKEN, bot PR, workflow_dispatch
 
 ### İki PR arka arkaya birleşince üretilmiş soru bankası tekrar kimlik verdi, ana dal kırmızıya döndü
