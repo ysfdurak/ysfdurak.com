@@ -37,7 +37,6 @@ bash sunucu/kurulum-olcum.sh    # bekleyen ölçüm güncellemesi varsa
 - **Yandex Webmaster:** https://webmaster.yandex.com → site ekle `https://ysfdurak.com` → DNS TXT doğrulaması (Cloudflare → DNS → Add record, Type TXT, Yandex'in verdiği değer) → Sitemap: `https://ysfdurak.com/sitemap-index.xml`.
 - **Cloudflare Crawler Hints:** https://dash.cloudflare.com → ysfdurak.com → Caching → Configuration → Crawler Hints: On.
 - **Diyalog harcama tavanı** (Kasım'da yarım kalmıştı; durumu doğrulanmadı): https://console.anthropic.com → ayrı çalışma alanı ve aylık tavan → yeni anahtarı sunucuda `~/diyalog/.env`'e yaz, eski anahtarı sil, ntfy konusunu değiştir; sonra `bash ~/ysfdurak.com/sunucu/kurulum-diyalog.sh`.
-- **Zaman Etüdü eski sürümleri** (v2.2.2 ve öncesi; durumu doğrulanmadı): https://github.com/ysfdurak/video-zaman-etudu/releases → her eski sürümde Delete.
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
