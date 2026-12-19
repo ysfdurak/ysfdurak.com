@@ -6542,6 +6542,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.
 **Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
+### İstatistik arşivi bir uç reddedilince topladığı her şeyi atıyordu; sırayla toplama süre sınırına dayandı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com · `araclar/istatistik/arsiv.py`, `sablonlar/istatistik/arsiv.yml` (19 Aralık 2026)
+**Ne oldu:** Jeton eklendikten sonra trafik uçları 33 depoda da 403 döndü (jetonda Administration okuma izni yok). Araç paket, Release ve yıldız verisini toplamıştı ama çıkış kodu 1 olduğu için "Kaydet" adımı çalışmadı, hiçbiri kaydedilmedi. Aynı çalışma 29 dakika sürdü; sınır 30 dakikaydı.
+**Kök neden:** İş akışı "eksik" ile "hiç yok" durumunu ayırmıyordu. Depolar sırayla, her istekten sonra 0,2 sn beklenerek toplanıyordu.
+**Nasıl yakalandı:** Kullanıcı jetonun eklendiğini söyledi; çalışma kaydı okundu.
+**Düzeltme:** Toplama adımı çıkış kodunu saklıyor; kod 2 (jeton yok) dışında toplanan veri kaydediliyor, iş sonda kırmızı bitiyor ve hangi izni eklemek gerektiğini yazıyor. Depolar altı iş parçacığıyla toplanıyor, bekleme 0,05 sn, süre sınırı 45 dakika.
+**Kural:** Toplayıcı iş akışlarında bir kaynağın hatası öbür kaynakların verisini düşürmez; önce kaydet, sonra hata ver.
+**Koruma:** `sablonlar/istatistik/arsiv.yml` (kayıt adımı `steps.topla.outputs.kod != '2'`, sonda ayrı "Sonuç" adımı); `araclar/istatistik/test_arsiv.py` → `test_kapali_uc_hatasi_kaydedilir_digerleri_toplanir`, `test_paralel_toplama_sirayi_ve_icerigi_korur`.
+**Anahtar:** istatistik, iş akışı, kısmi hata, süre sınırı, jeton izni
+
 ### Kendi denetimimiz paket indirme sayacını şişirdi; organik kullanım sıfırken 2 görünüyordu
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-14 · ciddiyet=orta · bulan=ci-test · uygulanir=vps, worker
 **Nerede:** ysfdurak.com · `.github/workflows/ghcr-gorunurluk.yml`, bütün ghcr paketleri (14 Aralık 2026)

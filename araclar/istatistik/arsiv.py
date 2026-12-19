@@ -66,10 +66,21 @@ def paket_listesi_coz(metin, kullanici=KULLANICI):
 
 # ---------------------------------------------------------------- ağ
 
+def sinir_beklemesi(kod, basliklar, simdi):
+    """403/429 bir API sınırıysa sıfırlanmaya kalan saniye, değilse None (izin hatası beklemekle geçmez)."""
+    if kod not in (403, 429) or basliklar is None:
+        return None
+    if basliklar.get("Retry-After"):
+        return max(1.0, float(basliklar["Retry-After"]))
+    if basliklar.get("X-RateLimit-Remaining") == "0" and basliklar.get("X-RateLimit-Reset"):
+        return max(1.0, float(basliklar["X-RateLimit-Reset"]) - simdi + 2)
+    return None
+
+
 class Ag:
     """GitHub REST ve web sayfaları. Hata ayıklamak kolay olsun diye yalnız urllib."""
 
-    def __init__(self, jeton, bekle=0.2):
+    def __init__(self, jeton, bekle=0.05):
         self.jeton = jeton
         self.bekle = bekle
 
@@ -88,6 +99,12 @@ class Ag:
             except urllib.error.HTTPError as e:
                 if e.code in (502, 503, 504) and deneme < 2:
                     time.sleep(3 * (deneme + 1))
+                    continue
+                e.mesaj = hata_mesaji(e)
+                bekle = sinir_beklemesi(e.code, e.headers, time.time())
+                if bekle is not None and bekle <= 900 and deneme < 2:  # saatlik sınır doldu: 15 dk'ya kadar bekle
+                    print(f"API sınırı doldu, {int(bekle)} sn bekleniyor", file=sys.stderr)
+                    time.sleep(bekle)
                     continue
                 raise
 
@@ -137,7 +154,7 @@ def depo_topla(ag, depo, bugun, gunler):
         try:
             return f()
         except urllib.error.HTTPError as e:  # bir uç kapalıysa öbürleri yine toplanır, rapora yazılır
-            hatalar.append(f"{ad}: HTTP {e.code}{hata_mesaji(e)}")
+            hatalar.append(f"{ad}: HTTP {e.code}{getattr(e, 'mesaj', None) or hata_mesaji(e)}")
             return varsayilan
 
     g = dene("ziyaret", lambda: ag.api(f"/repos/{tam}/traffic/views"), {"views": []})
@@ -202,13 +219,23 @@ def denetim_calismalari(ag, kurallar, gunler):
     return sonuc
 
 
+def depolari_topla(ag, depolar, bugun, gunler, es_zamanli=6):
+    """Depolar birbirinden bağımsız: altı iş parçacığıyla toplanır. Sırayla toplamak 33 depoda ~30 dakika
+    sürüp iş akışının süre sınırına dayanıyordu (19 Aralık 2026). Saatlik API sınırı (5000) bunun çok üstünde."""
+    from concurrent.futures import ThreadPoolExecutor
+    sirali = sorted(depolar, key=lambda d: d["name"])
+    with ThreadPoolExecutor(max_workers=es_zamanli) as havuz:
+        sonuclar = list(havuz.map(lambda d: depo_topla(ag, d, bugun, gunler), sirali))
+    return {d["name"]: k for d, k in zip(sirali, sonuclar)}
+
+
 def topla(ag, bugun, kendi):
     gunler = [(dt.date.fromisoformat(bugun) - dt.timedelta(days=i)).isoformat() for i in range(2)]  # dün + bugün
     depolar = [d for d in ag.api_hepsi(f"/users/{KULLANICI}/repos?type=owner&per_page=100")
                if not d.get("private") and not d.get("fork") and not d.get("archived")]
     return {
         "surum": SURUM, "tarih": bugun,
-        "depolar": {d["name"]: depo_topla(ag, d, bugun, gunler) for d in sorted(depolar, key=lambda d: d["name"])},
+        "depolar": depolari_topla(ag, depolar, bugun, gunler),
         "paketler": paketleri_topla(ag),
         "paket_denetimi": denetim_calismalari(ag, kendi.get("kurallar", []), gunler),
     }
@@ -330,7 +357,12 @@ def main(argv=None):
         return 2
     with open(a.kendi, encoding="utf-8") as f:
         kendi = json.load(f)
-    anlik = topla(Ag(jeton), a.bugun, kendi)
+    try:
+        anlik = topla(Ag(jeton), a.bugun, kendi)
+    except urllib.error.HTTPError as e:  # depo listesi bile alınamadı: kaydedecek bir şey yok
+        print(f"GitHub {e.code}{getattr(e, 'mesaj', '') or ' (' + str(e.reason) + ')'}. 'Bad credentials' jeton geçersiz, "
+              "'rate limit' saatlik sınır doldu (bir saat sonra yeniden çalıştırın).", file=sys.stderr)
+        return 3
     os.makedirs(os.path.join(a.veri, "anlik"), exist_ok=True)
     with open(os.path.join(a.veri, "anlik", f"{a.bugun}.json"), "w", encoding="utf-8") as f:
         json.dump(anlik, f, ensure_ascii=False, indent=1, sort_keys=True)

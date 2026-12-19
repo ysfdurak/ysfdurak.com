@@ -21,7 +21,7 @@ concurrency:
 jobs:
   arsivle:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Depo gizli mi
         # Trafik, yönlendiren siteler ve indirmeler herkese açık bir depoya yazılmasın.
@@ -35,17 +35,31 @@ jobs:
             curl -fsSL --retry 3 -o "kod/$f" "https://raw.githubusercontent.com/ysfdurak/ysfdurak.com/main/araclar/istatistik/$f"
           done
       - name: Topla ve arşivle
+        id: topla
         env:
           GH_TRAFIK: ${{ secrets.TRAFIK_TOKEN }}
-        run: python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md
-      - name: Kaydet
+        # Bazı uçlar (ör. trafik) izin yüzünden gelmezse toplanan geri kalanı (paket, Release, yıldız) yine kaydedilir;
+        # iş sonda kırmızı biter. Jeton hiç yoksa (kod 2) kaydedecek bir şey yoktur.
         run: |
+          set +e
+          python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md
+          echo "kod=$?" >> "$GITHUB_OUTPUT"
+      - name: Kaydet
+        if: steps.topla.outputs.kod != '2' && steps.topla.outputs.kod != '3'
+        run: |
+          [ -d veri ] || { echo "Kaydedilecek veri yok"; exit 0; }
           git config user.name "istatistik-arsivi"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add veri RAPOR.md
           git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
           git commit -qm "Arşiv $(date -u +%F)"
+          git pull -q --rebase   # çalışma sürerken depoya başka bir değişiklik gelmiş olabilir
           git push -q
+      - name: Sonuç
+        if: steps.topla.outputs.kod != '0'
+        run: |
+          echo "::error::Toplama eksik kaldı (kod ${{ steps.topla.outputs.kod }}). 'Topla ve arşivle' adımındaki 'Toplanamayan uçlar' satırına bakın; trafik uçları için jetonda Administration: Read-only gerekir."
+          exit 1
       - name: Özet
         if: always()
         run: '[ -f RAPOR.md ] && cat RAPOR.md >> "$GITHUB_STEP_SUMMARY" || true'

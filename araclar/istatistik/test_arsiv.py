@@ -111,6 +111,12 @@ class Toplama(unittest.TestCase):
         self.assertEqual(list(a["depolar"]), ["kiyas"])
         self.assertEqual(list(a["paketler"]), ["termin-olasiligi"])
 
+    def test_paralel_toplama_sirayi_ve_icerigi_korur(self):
+        depolar = [{"name": ad} for ad in ("zeta", "alfa", "mu")]
+        sonuc = arsiv.depolari_topla(SahteAg(), depolar, "2026-12-14", ["2026-12-13"], es_zamanli=3)
+        self.assertEqual(list(sonuc), ["alfa", "mu", "zeta"])
+        self.assertTrue(all(k["otomatik"]["2026-12-13"]["actions_is"] == 4 for k in sonuc.values()))
+
     def test_otomatik_klonlar_sayilir(self):
         k = arsiv.topla(SahteAg(), "2026-12-14", KENDI)["depolar"]["kiyas"]
         # iki çalışma × iki iş = 4; iki çalışma aynı commit'te: Workers bir kez
@@ -185,6 +191,16 @@ class ArsivVeOrganik(unittest.TestCase):
         r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
         self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 7 | glama.ai 3 |", r)
         self.assertIn("| termin-olasiligi | 2 | 0 | **2** |", r)
+
+
+class ApiSiniri(unittest.TestCase):
+    def test_saatlik_sinir_bekleme_suresi(self):
+        self.assertEqual(arsiv.sinir_beklemesi(403, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1100"}, 1000), 102)
+        self.assertEqual(arsiv.sinir_beklemesi(429, {"Retry-After": "30"}, 0), 30)
+
+    def test_izin_hatasi_beklenmez(self):
+        self.assertIsNone(arsiv.sinir_beklemesi(403, {"X-RateLimit-Remaining": "4999"}, 0))
+        self.assertIsNone(arsiv.sinir_beklemesi(404, {"Retry-After": "5"}, 0))
 
 
 class Komut(unittest.TestCase):
