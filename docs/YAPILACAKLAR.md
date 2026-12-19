@@ -26,7 +26,7 @@ SSH ile bağlan, sonra:
 ```bash
 cd ~/ysfdurak.com && git pull
 bash sunucu/kurulum-destek.sh   # 18 Aralık: yetki + üst çubuk
-bash sunucu/kurulum-olcum.sh    # bekleyen ölçüm güncellemesi varsa
+bash sunucu/kurulum-olcum.sh    # 19 Aralık: indirme tıklaması sayacı (olcum.js 11, PR birleşince)
 ```
 
 ## 4. Hesap ve servis ayarları

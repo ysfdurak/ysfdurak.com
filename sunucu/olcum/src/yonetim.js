@@ -56,7 +56,7 @@ export function saglikNotu(b) {
   return `<p class="etiket yeni" style="display:block;padding:8px 10px">Ölçüm testi ${Math.floor(b.saat)} saattir gelmiyor. Sıfır ziyaret bu durumda "kimse gelmedi" demek olmayabilir: olcum-saglik iş akışına ve olcum.js'e bak.</p>`;
 }
 
-export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], botTemizligi = null, saglik = { son: {}, bekci: null } } = {}) {
+export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], botTemizligi = null, saglik = { son: {}, bekci: null }, indirme = null } = {}) {
   const satirlar = Object.entries(projeler)
     .filter(([k]) => !k.startsWith('_'))
     .map(([k, a]) => {
@@ -75,8 +75,25 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], 
     `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}${saglikNotu(saglik.bekci)}${botNotu(botTemizligi)}
 <div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Oturumların mobil ve masaüstü tarayıcı payı; kurulu uygulamadan açılan oturum sayısı">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th><th class="sag" title="Tarayıcıda yakalanan JavaScript hatası (farklı ileti sayısı)">Hata</th><th class="sag" title="Günlük ölçüm testi: gerçek tarayıcı sayfayı açtı ve kaydı buraya ulaştı mı? 26 saatten eskiyse kırmızı. Sayımlara girmez.">Ölçüm testi</th></tr>${satirlar}</table></div>
 <p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>
+${indirmeBolumu(projeler, indirme, gun)}
 ${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
   );
+}
+
+/** İndirmeye gidenler: GitHub'ın indirme sayacının organik kısmını doğrulamak için (depo.indirmeOzeti). */
+export function indirmeBolumu(projeler, t, gun) {
+  if (!t) return '';
+  const projeAdi = (k) => projeler[k]?.ad || k;
+  const liste = (o, ad = (x) => x) =>
+    Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${kac(ad(k))} ${n}`).join(', ');
+  const satirlar = t.hedefler.length
+    ? t.hedefler.map((h) => `<tr><td>${kac(h.hedef)}</td><td class="sag">${h.kisi}</td><td class="sag">${h.tik}</td>
+<td>${liste(h.projeler, projeAdi)}</td><td>${liste(h.kaynaklar)}</td></tr>`).join('')
+    : '<tr><td colspan="5">Bu dönemde indirme bağlantısına tıklayan olmadı.</td></tr>';
+  return `<h2 id="indirme">İndirmeye gidenler</h2>
+<p class="alt">Sitede ya da uygulamada bir sürüm sayfasına (github.com/ysfdurak/&lt;depo&gt;/releases) veya kurulum dosyasına tıklayan kişi. GitHub'ın indirme sayacı bizim doğrulama indirmelerimizi ve botları da sayar; bu sayı yalnız sayfayla gerçekten etkileşen ziyaretçidir. GitHub'daki aramadan ya da doğrudan depoya gelenler burada görünmez: ikisinin farkı o yoldan gelen indirmedir. Son ${gun} gün, toplam <b>${t.kisi}</b> kişi.</p>
+<div class="tablo-kaydir"><table><tr><th>Depo</th><th class="sag">Kişi</th><th class="sag">Tıklama</th><th>Nereden (kişi)</th><th>Oturumun kaynağı</th></tr>${satirlar}</table></div>
+<p class="alt"><a href="/yonetim/indirme.json?gun=${gun}">JSON</a></p>`;
 }
 
 export const KANAL_ADI = { mobil: 'Mobil tarayıcı', masaustu: 'Masaüstü tarayıcı', kurulu: 'Kurulu uygulama', bilinmiyor: 'Bilinmiyor' };

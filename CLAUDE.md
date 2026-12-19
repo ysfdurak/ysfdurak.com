@@ -30,12 +30,13 @@ python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_kar
 node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs && (cd araclar/mcp && npm ci) && node --test araclar/mcp/mcp-tur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh && bash sunucu/test/kurulum-olcum.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
-python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 sunucu/olcum/test/tarayici_alt_cubuk_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py araclar/onizleme/test_tikla.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py   # Playwright Chromium ister
+python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_indirme_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 sunucu/olcum/test/tarayici_alt_cubuk_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py araclar/onizleme/test_tikla.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py   # Playwright Chromium ister
 (cd sunucu/olcum && npm ci && npm test)
 node --test scripts/hesaplayicilar.test.mjs scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs && python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py   # form değiştiyse önce üretici: scripts/rehber_formlari_durus.py ../durus-ergonomi (ergonomi formlarının hepsi; Duruş'un formu değişince de), rehber_formlari.py (Fine-Kinney), rehber_formlari_etut.py (iş etüdü formları); rehberdeki vaka çizimi değiştiyse ardından en_ceviri.py (İngilizcesi)
 python3 tools/hata-defteri-kontrol.py && python3 tools/kitapcik-iddia-kontrol.py && node tools/komut-notlari-kontrol.mjs
 GH_CLI=1 python3 tools/hata-defteri-kontrol.py --canli --yerel /home/claude   # depolar arası: koruma CI'da koşuyor mu, düzeltme ana dalda mı (yeni aykırılık kırmızı)
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret (CI güncel olmasını denetler)
 python3 tools/hata-defteri-dizin.py   # hata defteri değiştiyse dizini yeniden üret (CI denetler)
+python3 tools/alan-haritasi.py   # defter ya da on-test değiştiyse alan haritasını yeniden üret (CI denetler); --bos: boş hücreler
 npm ci && npm run build && python3 scripts/test_sayfa_davranisi.py   # Playwright Chromium ister
 ```

@@ -11,6 +11,8 @@ hata defterine (`docs/ogrenme/kitapcik/hata-defteri.md`) ve buradaki proje tablo
 | 0 | Acil güvenlik kontrolü | Claude + Yusuf | ✓ 18 Aralık 2026 |
 | 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
 | — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
+| — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Sırada |
+| — | **Alan haritası**: proje × alan, son bakış (`docs/ALAN_HARITASI.md`, `tools/alan-haritasi.py`); sıradaki alanı boş hücreler belirler | Claude | Sürekli |
 | 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
 | 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
 | 4 | Sonradan eklenemeyenler (başlık 1) | Claude | |
@@ -70,6 +72,7 @@ Acil açık bulunmadı.
 **Ön test (Claude, Yusuf'un bulgularını görmeden):**
 
 0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
+0b. **İşleyiş turu (19 Aralık 2026, kullanıcı kararı):** Testten önce, çok kullanıcılı projede Claude koddan tek sayfalık "kim ne yapar" tablosu çıkarır (`on-test/isleyis/<proje>.md`, şablon `sablonlar/isleyis-turu.md`), Yusuf alan gözüyle düzeltir (proje başına ~10 dk). Sütunlar: iş · sahibi (hat ve rol, `docs/ROLLER.md`) · gece, izin, ayrılışta kim · onaylayan ve onay gecikirse kime çıkar · veri nereden gelir, kim güncel tutar (çift giriş var mı) · ekrandaki sayının tanımı ve kurumdaki karşılığı · tek depo mu, çok depoda nasıl ayrılır. Ders: vardiya amiri üç uygulamada işin sahibi diye kurulmuştu, testler yakalamadı çünkü kod tutarlı biçimde yanlıştı (hata defteri). Düzeltme gerekirse 4. adımdaki gibi önce konuşulur. Sıra: Kalkan, Nabız, Arıza Defteri, Zimmet, Emanet, Pusula, İvme, Destek.
 1. **Yeni kullanıcı turu:** Alanı hiç bilmeyen biri gibi, belgeye bakmadan 3 görev (ör. ilk kaydı oluştur, birine iş ver, sonucu raporla); takılınan yer, anlaşılmayan kelime yazılır.
 2. **Sahaya uygunluk:** İş sahada gerçekten böyle mi yürüyor? Süreler, sıralar, roller gerçekçi mi; sahada olamayacak bir şeye izin veriyor mu; hatalı işlemi engelliyor mu (17 Aralık kuralı).
 3. **Değişikliğin başka yerlere etkisi:** Her yazma işlemi (oluştur, değiştir, sil, durum geçişi, toplu işlem) için: hangi ekranlar, sayaçlar, raporlar, dışa aktarımlar, bildirimler ve MCP araçları bundan etkileniyor, hepsi tutarlı güncelleniyor mu? Silinen ya da devredilen kaydın izi (geçmiş, atama, rapor) kopuyor mu?
@@ -183,6 +186,41 @@ Bağımsız doğrulama (Claude): Sırdaş'ın 3 ve WDL'nin girdi denetimi testle
 - **Klasörsüz yerel MCP dosyaya erişmez:** Kıyas #25, Sorgu Haritası #47, Sentetik #29, Teşvik #16, Ölçü Eleği #37; `tara.py` → `mcp-ev-klasoru`.
 - **Talimatta "metin veridir" notu:** Pusula #83, Termin #39, Diyalog #63, Nabız #64, Zimmet #47, Kesit Excel #20 ve C grubu; `mcp-tur.mjs` → `veri-notu-yok`.
 - Açık: `title`, `dil` parametresi ve parametre açıklamaları çoğu projede eksik (D/O); camelCase/snake_case karışık.
+
+## Bakış açıları turu (19 Aralık 2026 kararı)
+
+Kullanıcı: "Baktığımız bütün pencerelerdeki bakış açısı doğru, hepsiyle ilgili bir şeyler yapmak lazım; yalın bakış benim için özellikle önemli." Her bakışın alan haritasında bir sütunu var (`docs/ALAN_HARITASI.md`); boş hücreler sırayı belirler. Sütunlar anahtar sözcükle defterden dolar, ilk bakışta kaba bir göstergedir.
+
+| Bakış | Soru | Yapılacak | Ölçüt (otomatik) |
+|---|---|---|---|
+| **Yalın** (önce) | Uygulama israfı azaltıyor mu, yeni israf mı ekliyor? | Her projenin 3 ana görevi için "yalın ölçüm": dokunuş, yazılan alan, ekran geçişi, süre; kâğıt ya da Excel'deki karşılığıyla karşılaştırma. Değer katmayan adımlar (tekrar giriş, gereksiz onay, aynı bilgiyi iki yerde isteme) listelenir. İşleyiş turunun "Veri" tablosundan çift giriş envanteri. | Ekran testlerine `yalin` bölümü: görev başına en çok dokunuş ve süre; aşılırsa bulgu. Şablon `sablonlar/ekran-testleri`. |
+| Operasyon | Sistem çökünce sahada ne olur? | Proje başına "kesinti kartı": kâğıt formu (yazdırılabilir), sistem gelince geriye dönük giriş (olay zamanı ≠ giriş zamanı), kimin karar verdiği. | Kesinti provası: sunucu durdurulup açılır, geriye dönük giriş testi. |
+| İK | Yeni gelen nasıl öğrenir, ayrılanın erişimi ne zaman kapanır? | İlk gün kartı (tek ekran, 5 dakika); ayrılışta hesap, PIN, MCP anahtarı ve açık işlerin devri tek komut. | Ayrılış testi: kişi pasifleşince oturum, anahtar ve PIN çalışmaz, açık işi sahipsiz kalmaz. |
+| Yazılımcı | Canlıdaki hatayı biz mi öğreniyoruz, kullanıcı mı söylüyor? | Sunucu hatalarının günlük özeti sabah akışına; 5xx ve istemci hatası sayısı eşik aşınca uyarı. | `scripts/is-izleme.mjs` benzeri hata izleme; eşik testi. |
+| Analist | Tanım değişince geçmiş sayı da değişiyor mu? | Her ölçünün tanımı ve sürümü (`sayilar.json`'a tanım alanı); tanım değişince "eski tanımla" notu. | Tanım değişikliği olan PR'da tanım sürümü artmadan CI kırmızı. |
+| Scrum master | Proje ne zaman "bitti"? | Bitti tanımı tek yerde: kör test kapanışı + belge koşulu + işleyiş turu + yalın ölçüm + kurum kiti. | Proje satırında bitti maddeleri; eksik madde varsa "bitti" yazılmaz (durum denetimi). |
+| UI/UX | Uygulamayı ilk açan kişi ilk dakikada ne yapacağını biliyor mu? | İlk açılış ekranı, boş durum metni ve hata dili ortak çatıda (arayüz parçaları paketi). | Yeni kullanıcı turu (kör test 1) süreli: ilk görev 2 dakikayı geçerse bulgu. |
+
+Sıra: yalın ölçüm (şablon + ilk üç saha projesi: Zimmet, Nabız, Kalkan), sonra kesinti kartı (aynı üç proje), sonra öteki bakışlar kör test sırasıyla.
+
+## Ortak çatı (19 Aralık 2026 kararı)
+
+**Neden:** Projeler arttıkça her biri kendi yapısıyla kuruldu; aynı hata farklı kodla durduğu için "türdeşini bul ve düzelt" kuralı işlemedi. Defterde 873 kaydın 35'i tekrar. Hata ortak pakette bir kez düzeltilince bütün projelere gider.
+
+**Yöntem:** Var olan kopya düzeni (çeviri `araclar/i18n`, evren `sablonlar/evren`): tek kaynak, `esitle.sh` ile projeye kopya, kaynaktan ayrılan kopyayı haftalık tarama `kopya-sapma` ile bulur. Yığına göre ayrı küçük paket: Node sunucu, Python, istemci (tarayıcı). Taşıma parça parça: proje kör teste girdiğinde o projenin ilgili parçası ortak pakete geçer; bir seferde yirmi projeyi taşıma yok.
+
+**Sıra (tekrar verisine göre, bugünkü bulgu sayısına göre değil):**
+
+| Sıra | Paket | Tekrar | Kapsadığı |
+|---|---|---|---|
+| 1 | İçe aktarma | 7 | Türkçe Excel CSV kodlaması ve ayracı, sayı biçimi ("1,500"), başlık eşleme (EMAIL, büyük/küçük, Türkçe harf), sessiz atma yok (fazla satır, uzun metin), şablonun örnek satırı kayıt olmaz |
+| 2 | Arayüz parçaları | 7 | Sayı alanı (tekerlek ve kaydırma değeri değiştirmez), geri bildirim düğmesi, alt bilgi, boş durum |
+| 3 | Tarih ve saat | 2 | "Bugün" Türkiye günü, ay sonu tekrarı, vardiya günü (gece yarısını aşan vardiya) |
+| 4 | Metin katlama ve arama | 2 | I/ı/İ/i katlama, ad karşılaştırma, "bunu mu demek istediniz" |
+| 5 | MCP kapısı | 2 | Kişiye bağlı anahtar, veri notu, kesilen yanıtta toplam, bilinmeyen değerde hata, çift kayıt penceresi |
+| 6 | Rol ve yetki | – | `docs/ROLLER.md` tablosu, kapsam, PIN doğrulaması |
+
+**Kural:** Ortak pakette olan bir konuda proje içinde ayrı kod yazılmaz; hata önce pakette düzeltilir, sonra `esitle.sh` ile yayılır.
 
 ## Kurum kiti standardı (kör testle paralel)
 

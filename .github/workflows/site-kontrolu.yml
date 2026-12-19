@@ -54,6 +54,9 @@ jobs:
         run: |
           python3 tools/ogrenme-kitapcik.py > /dev/null
           git diff --exit-code -- docs/ogrenme/ || { echo "Soru bankası kitapçığın gerisinde: python3 tools/ogrenme-kitapcik.py çalıştırıp çıkan JSON'ları da işle"; exit 1; }
+          # Alan haritası (19 Aralık 2026): defterden üretilir; defter değişince güncel kalmalı
+          python3 tools/alan-haritasi.py > /dev/null
+          git diff --exit-code -- docs/ALAN_HARITASI.md || { echo "Alan haritası eski: python3 tools/alan-haritasi.py çalıştırıp docs/ALAN_HARITASI.md'yi işle"; exit 1; }
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
         run: |
           pip install --quiet pyyaml openpyxl
@@ -114,6 +117,7 @@ jobs:
           python3 sunucu/olcum/test/tarayici_sentetik_test.py
           (cd sunucu/olcum && npm ci --silent) && python3 scripts/test_olcum_saglik.py
           python3 sunucu/olcum/test/tarayici_unut_test.py
+          python3 sunucu/olcum/test/tarayici_indirme_test.py
           python3 sunucu/olcum/test/tarayici_kapatma_test.py
           python3 sunucu/olcum/test/tarayici_dil_test.py
           python3 sunucu/olcum/test/tarayici_alt_cubuk_test.py

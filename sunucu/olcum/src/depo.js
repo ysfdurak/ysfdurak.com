@@ -329,6 +329,44 @@ export async function genelOzet(db, gun) {
   });
 }
 
+/**
+ * İndirmeye giden ziyaretçiler (olcum.js 11, 19 Aralık 2026): bütün projelerde "indir:<depo>" olayı. GitHub'ın indirme
+ * sayacı bizim doğrulama indirmelerimizi ve botları da sayar; bu sayı yalnız sayfada gerçekten (etkileşimle) indirme
+ * bağlantısına tıklayan kişidir. Hangi projeden (sayfadan) ve oturum hangi kaynaktan geldi diye ayrılır.
+ */
+export async function indirmeOzeti(db, gun) {
+  const { rows } = await db.query(
+    `WITH i AS (SELECT proje, ziyaretci, oturum, substr(ad, 7) AS hedef FROM olay WHERE at >= ${donemBasi(1)} AND ad LIKE 'indir:%'),
+     k AS (SELECT oturum, min(COALESCE(NULLIF(kaynak, ''), 'doğrudan')) AS kaynak FROM olay
+           WHERE ad = 'oturum:basla' AND oturum IN (SELECT oturum FROM i) GROUP BY oturum)
+     SELECT i.hedef, i.proje, COALESCE(k.kaynak, 'bilinmiyor') AS kaynak,
+       count(DISTINCT i.ziyaretci) AS kisi, count(DISTINCT i.oturum) AS oturum, count(*) AS tik
+     FROM i LEFT JOIN k ON k.oturum = i.oturum GROUP BY 1, 2, 3`,
+    [String(gun)],
+  );
+  const hedefler = new Map();
+  for (const r of rows) {
+    const h = hedefler.get(r.hedef) || { hedef: r.hedef, kisi: 0, oturum: 0, tik: 0, projeler: {}, kaynaklar: {} };
+    // Kişi toplamı satırlardan toplanmaz (aynı kişi iki kaynaktan gelebilir); ayrı sorguyla sayılır.
+    h.oturum += sayi(r.oturum);
+    h.tik += sayi(r.tik);
+    h.projeler[r.proje] = (h.projeler[r.proje] || 0) + sayi(r.kisi);
+    h.kaynaklar[r.kaynak] = (h.kaynaklar[r.kaynak] || 0) + sayi(r.oturum);
+    hedefler.set(r.hedef, h);
+  }
+  const kisiler = (await db.query(
+    `SELECT substr(ad, 7) AS hedef, count(DISTINCT ziyaretci) AS kisi FROM olay WHERE at >= ${donemBasi(1)} AND ad LIKE 'indir:%' GROUP BY 1`,
+    [String(gun)],
+  )).rows;
+  for (const r of kisiler) hedefler.get(r.hedef).kisi = sayi(r.kisi);
+  const [toplam] = (await db.query(
+    `SELECT count(DISTINCT ziyaretci) AS kisi FROM olay WHERE at >= ${donemBasi(1)} AND ad LIKE 'indir:%'`, [String(gun)])).rows;
+  return {
+    kisi: sayi(toplam.kisi),
+    hedefler: [...hedefler.values()].sort((a, b) => b.kisi - a.kisi || b.tik - a.tik || a.hedef.localeCompare(b.hedef)),
+  };
+}
+
 /** Tek projenin ayrıntılı özeti. `ayar`: projeler.json'daki kayıt (huni, ekran ve olay adları). */
 export async function projeOzeti(db, proje, gun, ayar = {}) {
   const p = [proje, String(gun)];
@@ -390,7 +428,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     const kosullar = [];
     const params = [...p];
     for (const parca of ifade.split('|')) {
-      if (parca === '*islem') kosullar.push(`ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata')`);
+      if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:')) {
         params.push(parca.slice(6));
