@@ -46,7 +46,8 @@ UZUN = "W" * 600   # boşluksuz uzun sözcük: yapıştırılan adres, kod, dosy
 UZUN_YAZ = """([h, v]) => { let n = 0;
   for (const e of document.querySelectorAll('input, textarea')) {
     if (!/^(text|search|email|url|tel|)$/.test(e.getAttribute('type') || '') && e.tagName === 'INPUT' || e.disabled || e.readOnly || (h && e.closest(h))) continue;
-    if (!(e.checkVisibility ? e.checkVisibility() : e.offsetParent)) continue;
+    const st = getComputedStyle(e);
+    if (!(e.checkVisibility ? e.checkVisibility() : e.offsetParent) || /rect\(0/.test(st.clip) || /inset\(50%|circle\(0/.test(st.clipPath)) continue;
     Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, e.maxLength > 0 ? v.slice(0, e.maxLength) : v);
     for (const o of ['input', 'change']) e.dispatchEvent(new Event(o, {bubbles: true}));
     n++ }
@@ -62,7 +63,9 @@ ARTIK = re.compile("(?-i:" + SIZINTI.pattern + r")|\[(doğrulanacak|yapılacak|t
 # Görünen öğelerden yazısı ekranın sağından taşan ya da kendi kutusunda kesilenler. Bilerek yana kayan kutular (overflow auto)
 # ve üç noktayla kısaltılanlar (text-overflow: ellipsis, title ile) sayılmaz.
 TASMA = """h => {
-  const gor = e => e.checkVisibility ? e.checkVisibility({visibilityProperty: true, opacityProperty: true}) : e.offsetParent;
+  // Ekran okuyucuya ayrılmış (sr-only: clip ya da clip-path ile görünmez kırpılmış) öğe gözle görülmez, sayılmaz (19 Aralık 2026, Kesit Python)
+  const kirpik = e => { const s = getComputedStyle(e); return /rect\(0/.test(s.clip) || /inset\(50%|circle\(0/.test(s.clipPath) };
+  const gor = e => (e.checkVisibility ? e.checkVisibility({visibilityProperty: true, opacityProperty: true}) : e.offsetParent) && !kirpik(e);
   const kayar = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) if (/auto|scroll/.test(getComputedStyle(x).overflowX) && x.scrollWidth > x.clientWidth) return true; return false };
   const ad = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : '')) + ' "' + (e.innerText || e.value || '').trim().replace(/\\s+/g, ' ').slice(0, 30) + '"';
   const bul = [];
