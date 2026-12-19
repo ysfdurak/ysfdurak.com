@@ -19,6 +19,7 @@
 23 5 * * *    ysfdurak.com      statik-ajan.yml
 37 7 * * *    ysfdurak.com      is-izleme.yml
 17 7,10,13,16,19,22 * * *  ysfdurak.com  yapilacaklar-esitle.yml   # açık işler listesi GitHub'la eşitlenir
+29 8 * * *    ysfdurak.com      portfoy-otomasyon.yml   # elle kalmış yayın/kayıt işi, eski proje dokümanı
 13 7,19 * * *  ysfdurak.com      olcum-saglik.yml     # sunucu düşerse tetiklenemez ama o durumu saglik-kontrolu zaten yakalar
 
 # Pazartesi

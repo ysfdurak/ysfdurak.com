@@ -1,7 +1,7 @@
 # Sunucuda (Docker) çalışan projeler için ortak kurum kurulum kiti (Aralık 2026). Proje deposunda çağrılır:
 #
 #   # .github/workflows/kurulum-kiti.yml
-#   on: { workflow_dispatch: {} }
+#   on: { workflow_dispatch: {}, push: { branches: [main], paths: [DURUM.md, package.json, pyproject.toml, '*/__init__.py'] } }
 #   permissions: { contents: write, packages: write }
 #   jobs:
 #     kit:
@@ -13,7 +13,9 @@
 #           APP_URL=https://kalkan.kurum.test/
 #
 # Ne yapar (docs/KURUMA_HAZIR.md, Docker yolu):
-#   1. Sürüm: DURUM.md "| **Sürüm** | X |", yoksa package.json / pyproject, yoksa tarih. Aynı sürüm yayımlandıysa durur.
+#   1. Sürüm: DURUM.md "| **Sürüm** | X |", yoksa package.json / pyproject / <paket>/__init__.py, yoksa tarih. Elle çalıştırmada aynı sürüm
+#      yayımlandıysa durur. Kendiliğinden (push) çalışmada sürüm yazılı değilse ya da zaten yayımlandıysa sessizce geçer:
+#      sürüm artırmak yayın için yeterli (19 Aralık 2026: kurum kitleri yalnız elle çalışıyordu, sürümün gerisinde kaldı).
 #   2. İmajı derler ve AĞSIZ duman testi yapar: --network none, salt okunur kök, yetkiler kapalı, kurum ayarlarıyla
 #      başlar, HEALTHCHECK "healthy" olmalı ve /healthz ile / 200 vermeli. İnternetsiz çalıştığını kanıtlar.
 #   3. İmajı ghcr.io/ysfdurak/<depo>:<sürüm> ve :latest olarak gönderir.
@@ -69,13 +71,21 @@ jobs:
           S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
           [ -n "$S" ] || S=$( [ -f package.json ] && node -p "require('./package.json').version" 2>/dev/null || true)
           [ -n "$S" ] || S=$(grep -m1 -oE '^version *= *"[0-9.]+"' pyproject.toml 2>/dev/null | grep -oE '[0-9.]+' || true)
+          [ -n "$S" ] || S=$(cat */__init__.py 2>/dev/null | grep -m1 -oE '^__version__ *= *"[0-9.]+"' | grep -oE '[0-9.]+' || true)   # Python paketi (Emanet)
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            if [ -z "$S" ] || gh release view "v$S" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "::notice::Yeni sürüm yok (${S:-sürüm yazılı değil}); yayın atlandı."; echo "yayimla=hayir" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           [ -n "$S" ] || S=$(TZ=Europe/Istanbul date +%Y.%m.%d)
           if gh release view "v$S" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış: sürümü yükseltin"; exit 1; fi
           for f in kurulum/compose.yml kurulum/.env.ornek kurulum/KURULUM.md; do test -f "$f" || { echo "::error::$f yok (şablon: ysfdurak.com/sablonlar/kurulum-kiti/sunucu/)"; exit 1; }; done
-          D=${GITHUB_REPOSITORY#*/}; echo "surum=$S" >> "$GITHUB_OUTPUT"; echo "depo=${D,,}" >> "$GITHUB_OUTPUT"
+          D=${GITHUB_REPOSITORY#*/}; echo "surum=$S" >> "$GITHUB_OUTPUT"; echo "depo=${D,,}" >> "$GITHUB_OUTPUT"; echo "yayimla=evet" >> "$GITHUB_OUTPUT"
       - name: İmaj
+        if: steps.s.outputs.yayimla == 'evet'
         run: docker build -t "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:${{ steps.s.outputs.surum }}" -t "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:latest" .
       - name: Ağsız duman testi (kurum kipi)
+        if: steps.s.outputs.yayimla == 'evet'
         env:
           ORTAM: ${{ inputs.duman_ortami }}
           VERI: ${{ inputs.veri_yolu }}
@@ -103,11 +113,13 @@ jobs:
           docker rm -f "$AD" >/dev/null; docker volume rm "$AD" >/dev/null
           echo "Ağsız, salt okunur, yetkisiz kapta kurum kipiyle açıldı; $YOLLAR yanıt verdi."
       - name: İmajı ghcr.io'ya gönder
+        if: steps.s.outputs.yayimla == 'evet'
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:${{ steps.s.outputs.surum }}"
           docker push "ghcr.io/ysfdurak/${{ steps.s.outputs.depo }}:latest"
       - name: Paketler
+        if: steps.s.outputs.yayimla == 'evet'
         env:
           AD: ${{ inputs.ad }}
         run: |
@@ -133,6 +145,7 @@ jobs:
           sed -i 's/^          //' notlar.md
           echo "C=$C" >> "$GITHUB_ENV"
       - name: GitHub Release
+        if: steps.s.outputs.yayimla == 'evet'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AD: ${{ inputs.ad }}

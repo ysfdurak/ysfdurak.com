@@ -14561,7 +14561,7 @@
    ],
    "tekrar": false,
    "kural": "Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz.",
-   "koruma": "termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı).",
+   "koruma": "termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.",
    "anahtar": [
     "MCP Registry",
     "sürüm",
@@ -21064,6 +21064,32 @@
     "HTML yorumu",
     "regex",
     "temizleme"
+   ]
+  },
+  {
+   "sira": 876,
+   "baslik": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-19",
+   "ciddiyet": "orta",
+   "bulan": "ci-test",
+   "uygulanir": [
+    "claude-ortami"
+   ],
+   "tekrar": false,
+   "kural": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
+   "koruma": "`yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+   "anahtar": [
+    "ruleset",
+    "branch protection",
+    "main",
+    "push reddedildi",
+    "GITHUB_TOKEN",
+    "bot PR",
+    "workflow_dispatch"
    ]
   }
  ]

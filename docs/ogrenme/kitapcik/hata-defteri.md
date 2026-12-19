@@ -6718,7 +6718,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Kullanıcı "sürüm değiştikçe dizinler de güncellenecek mi" diye sordu; kayıt defteri sorgulandı.
 **Düzeltme:** İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı.
 **Kural:** Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; "sürüm artınca şunu da çalıştır" adımı insana bırakılmaz.
-**Koruma:** termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, "Sürümler tutarlı mı" adımı).
+**Koruma:** termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, "Sürümler tutarlı mı" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.
 **Anahtar:** MCP Registry, sürüm, kayıt, dizin, otomasyon
 
 ### İstatistik arşivi bir uç reddedilince topladığı her şeyi atıyordu; sırayla toplama süre sınırına dayandı
@@ -9641,3 +9641,14 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.
 **Koruma:** CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).
 **Anahtar:** CodeQL, sanitization, HTML yorumu, regex, temizleme
+
+### Branch protection "yok" dedi, main'e doğrudan yazma depo kuralına takıldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
+**Nerede:** `yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)
+**Ne oldu:** İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez "push declined due to repository rule violations" ile reddedildi; liste güncellenmedi.
+**Kök neden:** Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti ("main koruması": PR zorunlu, `kontrol` yeşil olmalı).
+**Nasıl yakalandı:** İlk gerçek çalışmanın günlüğü.
+**Düzeltme:** Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.
+**Kural:** Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü "korumasız" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.
+**Koruma:** `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.
+**Anahtar:** ruleset, branch protection, main, push reddedildi, GITHUB_TOKEN, bot PR, workflow_dispatch

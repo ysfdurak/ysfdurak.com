@@ -45293,10 +45293,10 @@
       "id": "kq-hata-defteri-609",
       "tur": "yaz",
       "soru": "Resmî MCP kayıt defteri elle güncelleniyordu, depo sürümünün gerisinde kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
-      "cevap": "Ne oldu: registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu. Kök neden: Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi. Düzeltme: İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı. Kural: Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz. Koruma: termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı).",
+      "cevap": "Ne oldu: registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu. Kök neden: Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi. Düzeltme: İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı. Kural: Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz. Koruma: termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.",
       "ozet": {
         "konu": "Resmî MCP kayıt defteri elle güncelleniyordu, depo sürümünün gerisinde kaldı",
-        "arka": "**Nerede:** termin-olasiligi, pusula-is-takip · mcp-kayit.yml iş akışı (19 Aralık 2026)\n\n**Ne oldu:** registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu.\n\n**Kök neden:** Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi.\n\n**Nasıl yakalandı:** Kullanıcı \"sürüm değiştikçe dizinler de güncellenecek mi\" diye sordu; kayıt defteri sorgulandı.\n\n**Düzeltme:** İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı.\n\n**Kural:** Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz.\n\n**Koruma:** termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı).",
+        "arka": "**Nerede:** termin-olasiligi, pusula-is-takip · mcp-kayit.yml iş akışı (19 Aralık 2026)\n\n**Ne oldu:** registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu.\n\n**Kök neden:** Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi.\n\n**Nasıl yakalandı:** Kullanıcı \"sürüm değiştikçe dizinler de güncellenecek mi\" diye sordu; kayıt defteri sorgulandı.\n\n**Düzeltme:** İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı.\n\n**Kural:** Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz.\n\n**Koruma:** termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.",
         "nerede": "termin-olasiligi, pusula-is-takip · mcp-kayit.yml iş akışı (19 Aralık 2026)",
         "ne": "registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu. Kök neden: Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi. Kural: Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz.",
         "olay": "registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu.",
@@ -45304,7 +45304,7 @@
         "yakalama": "Kullanıcı \"sürüm değiştikçe dizinler de güncellenecek mi\" diye sordu; kayıt defteri sorgulandı.",
         "duzeltme": "İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı.",
         "kural": "Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz.",
-        "koruma": "termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı).",
+        "koruma": "termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.",
         "zaman": "",
         "nasil": "",
         "alternatif": "",
@@ -45336,7 +45336,7 @@
       "id": "kq-hata-defteri-609k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi. Ne yaparsın?",
-      "cevap": "Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz. Koruma: termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı).",
+      "cevap": "Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; \"sürüm artınca şunu da çalıştır\" adımı insana bırakılmaz. Koruma: termin-olasiligi, pusula-is-takip ve emanet depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, \"Sürümler tutarlı mı\" adımı). Emanet aynı gün atlanmıştı (türdeş tarama yapılmadı); artık `portfoy-otomasyon.yml` her gün bütün depolarda server.json olup kendiliğinden kaydolmayanı ve yalnız elle çalışan yayın iş akışını arar.",
       "unite": "hata-defteri",
       "bolum": "Sunucu, yük ve yayın",
       "anahtar": [
@@ -63809,6 +63809,79 @@
         {
           "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
           "alinti": "### HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-876",
+      "tur": "yaz",
+      "soru": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi. Kök neden: Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı). Düzeltme: Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor. Kural: Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer. Koruma: `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+      "ozet": {
+        "konu": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı",
+        "arka": "**Nerede:** `yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)\n\n**Ne oldu:** İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi.\n\n**Kök neden:** Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı).\n\n**Nasıl yakalandı:** İlk gerçek çalışmanın günlüğü.\n\n**Düzeltme:** Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.\n\n**Kural:** Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.\n\n**Koruma:** `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+        "nerede": "`yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)",
+        "ne": "İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi. Kök neden: Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı). Kural: Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
+        "olay": "İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi.",
+        "kok": "Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı).",
+        "yakalama": "İlk gerçek çalışmanın günlüğü.",
+        "duzeltme": "Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.",
+        "kural": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
+        "koruma": "`yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ruleset",
+        "branch protection",
+        "main",
+        "push reddedildi",
+        "GITHUB_TOKEN",
+        "bot PR",
+        "workflow_dispatch"
+      ],
+      "ipuclari": [
+        "`yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "İş akışı listeyi doğru üretti ama `git…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-876k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı). Ne yaparsın?",
+      "cevap": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer. Koruma: `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ruleset",
+        "branch protection",
+        "main",
+        "push reddedildi",
+        "GITHUB_TOKEN",
+        "bot PR",
+        "workflow_dispatch"
+      ],
+      "ipuclari": [
+        "`yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "İş akışı listeyi doğru üretti ama `git…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı"
         }
       ]
     }

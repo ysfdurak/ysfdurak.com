@@ -1,6 +1,9 @@
 # Yapılacaklar eşitleme: docs/YAPILACAKLAR.md'deki açık PR listesini GitHub'dan baştan üretir, işaretli maddelerden
-# bitenleri (depo açıldı, iş akışı başarılı çalıştı, PR kapandı) siler ve değişikliği doğrudan main'e yazar.
+# bitenleri (depo açıldı, iş akışı başarılı çalıştı, PR kapandı) siler. main kuralı (PR + "kontrol" yeşil) gevşetilmez:
+# değişiklik otomatik/yapilacaklar dalından PR olur, iş akışı site kontrolünü o dalda başlatır, yeşil biterse ve PR'da
+# YAPILACAKLAR.md'den başka dosya yoksa birleştirir. Başka dosya varsa ya da kontrol kırmızıysa PR insana kalır.
 # Neden ve işaret biçimi: scripts/yapilacaklar-kural.mjs (19 Aralık 2026: liste paralel sohbetlerde geride kaldı).
+# 3 günü geçen PR'lar için "bekleyen-pr" issue'su açar (GitHub e-postayla haber verir).
 # Tetik: sunucudaki tetikçi (sunucu/tetik/takvim.txt), yedek GitHub zamanlayıcısı ve pr.sh birlestir (birleşmeden hemen sonra).
 name: Yapılacaklar eşitleme
 
@@ -11,6 +14,10 @@ on:
 
 permissions:
   contents: write
+  issues: write          # bekleyen-pr bildirimi
+  pull-requests: write   # eşitleme PR'ı
+  actions: write         # site kontrolünü PR dalında başlatmak (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz)
+  checks: read
 
 concurrency:
   group: yapilacaklar-esitle
@@ -19,7 +26,7 @@ concurrency:
 jobs:
   esitle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,19 +39,33 @@ jobs:
           IZLEME_TOKEN: ${{ secrets.IZLEME_TOKEN }}   # varsa gizli depoların PR'ları da okunur (Pull requests: Read gerekir)
           MESAJ_DOSYASI: ${{ runner.temp }}/mesaj.txt
         run: node scripts/yapilacaklar-esitle.mjs
-      - name: Değiştiyse main'e yaz
+      - name: Değiştiyse PR aç, kontrolden geçince birleştir
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MESAJ_DOSYASI: ${{ runner.temp }}/mesaj.txt
         run: |
           git diff --quiet -- docs/YAPILACAKLAR.md && { echo "Değişiklik yok"; exit 0; }
+          R=$GITHUB_REPOSITORY; DAL=otomatik/yapilacaklar
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -q -c "$DAL"
           git add docs/YAPILACAKLAR.md
           git commit -q -F "$MESAJ_DOSYASI"
-          # Arada main ilerlediyse üstüne al; bu dosyada çakışırsa elle düzenleme kazanır, sonraki çalışma yeniden eşitler.
-          for i in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep 5
+          git push -q -f origin "$DAL"
+          SHA=$(git rev-parse HEAD)
+          PR=$(gh api "repos/$R/pulls?head=${R%%/*}:$DAL&state=open" --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            PR=$(gh api "repos/$R/pulls" -f title="Yapılacaklar: GitHub ile eşitlendi" -f head="$DAL" -f base=main \
+              -f body="Otomatik (yapilacaklar-esitle.yml). Yalnız docs/YAPILACAKLAR.md; site kontrolü yeşil biterse kendiliğinden birleşir." --jq .number) \
+              || { echo "::error::PR açılamadı: Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests' açık olmalı. Dal gönderildi: $DAL"; exit 1; }
+          fi
+          DOSYALAR=$(gh api "repos/$R/pulls/$PR/files" --jq '[.[].filename]|join(" ")')
+          [ "$DOSYALAR" = docs/YAPILACAKLAR.md ] || { echo "::warning::#$PR başka dosya da içeriyor ($DOSYALAR); birleştirme insana kaldı."; exit 0; }
+          gh api -X POST "repos/$R/actions/workflows/site-kontrolu.yml/dispatches" -f ref="$DAL"
+          for i in $(seq 1 60); do
+            sleep 20
+            S=$(gh api "repos/$R/commits/$SHA/check-runs?check_name=kontrol" --jq '[.check_runs[]|select(.status=="completed")|.conclusion][0] // empty')
+            [ -n "$S" ] && break
           done
-          echo "::warning::main'e yazılamadı (çakışma); sonraki çalışma yeniden dener"
+          [ "$S" = success ] || { echo "::error::#$PR kontrolü '${S:-bitmedi}'; birleştirilmedi."; exit 1; }
+          gh api -X PUT "repos/$R/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA" --jq .message

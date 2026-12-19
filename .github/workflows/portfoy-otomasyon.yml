@@ -1,0 +1,27 @@
+# Portföy otomasyon denetimi: bütün depolarda yalnız elle çalışan yayın iş akışı (kurulum kiti, kurum paketi, sürüm,
+# MCP kaydı), server.json değişince gitmeyen MCP kaydı, eksik/eski proje dokümanı ve Hâkimiyet kitapçığı aranır.
+# Bulgular "otomasyon-denetimi" etiketli tek issue'da tutulur. Neden ve kurallar: scripts/portfoy-otomasyon-kural.mjs
+name: Portföy otomasyon denetimi
+
+on:
+  schedule:
+    - cron: '29 5 * * *'   # yedek: 08:29 TR (asıl tetik sunucudan)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node --test scripts/portfoy-otomasyon-kural.test.mjs
+      - run: node scripts/portfoy-otomasyon.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
