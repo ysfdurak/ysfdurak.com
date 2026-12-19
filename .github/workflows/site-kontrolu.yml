@@ -23,7 +23,7 @@ jobs:
       - name: Rehber hesaplayıcıları (rehberdeki örnekler, REBA tabloları, form dosyaları)
         run: node --test scripts/hesaplayicilar.test.mjs
       - name: Sitedeki iddialar tek kaynaktan (test sayısı, yük testi, ölçüm listesi, küme, renk karşıtlığı)
-        run: node --test scripts/iddialar.test.mjs
+        run: node --test scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs   # proje sayıları projenin README'sinden (Sentetik)
       - name: Derle
         run: npm run build
       - name: İngilizce sayfada Türkçe görsel yok (hata defteri)
@@ -58,14 +58,26 @@ jobs:
         run: |
           pip install --quiet pyyaml openpyxl
           python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py araclar/istatistik/test_arsiv.py
-          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py
+          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh
           bash araclar/claude/test_pr.sh
       - name: Ölçüm servisi testleri
         working-directory: sunucu/olcum
         run: npm ci && npm test
+
+  defter-depolar:
+    # Hata defterinin depolar arası denetimi (19 Aralık 2026): korumadaki test projenin CI'ında koşuyor mu, düzeltmeyi
+    # gösteren PR ana dala girmiş mi. Bütün depolar sığ klonlanır (~2 dk); bugünkü aykırılıklar tools/hata-defteri-taban.json'da.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Hata defteri korumaları CI'da koşuyor, düzeltmeleri ana dalda
+        run: python3 tools/hata-defteri-kontrol.py --canli
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   altyapi:
     # Ortak altyapının gerçek tarayıcı ve gerçek PostgreSQL isteyen testleri (ayrı iş: site kontrolünü yavaşlatmasın)
@@ -89,6 +101,11 @@ jobs:
           npm ci
           npm run build
           python3 scripts/test_sayfa_davranisi.py
+      - name: Sitenin ortak ekran testi (tests/ekran/ekran.json; düzen, uzun sözcük, boş form, Excel formu, TR=EN sayı)
+        run: |
+          (cd dist && python3 -m http.server 8790 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          sleep 1
+          python3 sablonlar/ekran-testleri/ekran_testleri.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json
       - name: Ölçüm betiği tarayıcı hatası yakalama (gerçek Chromium)
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
@@ -105,7 +122,7 @@ jobs:
       - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/onizleme/test_tikla.py
       - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium)
-        run: python3 -m unittest sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py
+        run: python3 -m unittest sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)

@@ -1,0 +1,233 @@
+{
+ "_aciklama": "Sitenin ortak ekran testi (sablonlar/ekran-testleri/ekran_testleri.py). Derlenmiş site (dist) yerelde sunulur: python3 -m http.server -d dist 9300; python3 sablonlar/ekran-testleri/ekran_testleri.py --adres http://127.0.0.1:9300/ --ayar tests/ekran/ekran.json. Hesaplayıcıların ayrıntılı hesapları scripts/test_sayfa_davranisi.py'de.",
+ "diller": {
+  "tr": "tr/",
+  "en": "en/"
+ },
+ "gorunum": [
+  390,
+  844
+ ],
+ "bekle_ms": 500,
+ "ortak_oturum": true,
+ "olcek_haric": "[name=F]",
+ "yok": {
+  "taslak": "Hesaplayıcılar yazılanı anında hesaplar, saklanan kayıt yok; iletişim formu tek kısa ileti, e-posta programında açılır (mailto).",
+  "rastgele": "Statik site: durum tutan iş akışı yok; ziyaretçinin değiştirebileceği bir kayıt bulunmuyor.",
+  "iki_sekme": "Site tarayıcıda yalnız tema tercihini (tek değer) tutar; ilerleme ya da kayıt yok.",
+  "dil": "TR ve EN ana sayfa bilerek farklı içerik taşır (rehber sayısı, yenilikler listesi); iki dilde ortak sayı (canlı proje) esit bölümünde karşılaştırılır. Öteki sayfaların iki dili ayrı adreslerde."
+ },
+ "esit": [
+  {
+   "ad": "Ana sayfa canlı proje sayısı = konu kümelerinin toplamı",
+   "kaynaklar": [
+    {
+     "ad": "üst sayı",
+     "js": "() => Number(document.querySelector('.hero-stats strong').innerText)"
+    },
+    {
+     "ad": "kümeler",
+     "js": "() => [...document.querySelectorAll('.kume-kart .kume-alt')].reduce((t, e) => t + parseInt(e.innerText), 0) + parseInt(document.querySelector('.kume-yan a').innerText)"
+    }
+   ]
+  },
+  {
+   "ad": "Canlı proje sayısı TR = EN",
+   "kaynaklar": [
+    {
+     "ad": "TR",
+     "js": "() => Number(document.querySelector('.hero-stats strong').innerText)"
+    },
+    {
+     "ad": "EN",
+     "sayfa": "../en/",
+     "js": "() => Number(document.querySelector('.hero-stats strong').innerText)"
+    }
+   ]
+  }
+ ],
+ "gecersiz": [
+  {
+   "ad": "Takt: günlük talep",
+   "sayfa": "rehber/takt-zamani-nedir/",
+   "alan": "[name=talep]",
+   "degerler": [
+    "0",
+    "-5",
+    "1,8"
+   ]
+  }
+ ],
+ "bos": [
+  {
+   "ad": "İletişim: boş ileti",
+   "sayfa": "iletisim/",
+   "gonder": "[data-eposta-ac]",
+   "degismez": "() => location.href"
+  }
+ ],
+ "dosya": [
+  {
+   "ad": "Zaman etüdü formu",
+   "sayfa": "formlar/",
+   "indir": "a[href$='zaman-etudu-formu.xlsx']",
+   "diller": [
+    "tr"
+   ]
+  }
+ ],
+ "duzen": [
+  {
+   "ad": "Ana sayfa",
+   "sayfa": ""
+  },
+  {
+   "ad": "Projeler",
+   "sayfa": "projeler/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Projects",
+   "sayfa": "projects/",
+   "diller": [
+    "en"
+   ]
+  },
+  {
+   "ad": "Rota",
+   "sayfa": "rota/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Rehber dizini",
+   "sayfa": "rehber/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Guides",
+   "sayfa": "guides/",
+   "diller": [
+    "en"
+   ]
+  },
+  {
+   "ad": "İletişim",
+   "sayfa": "iletisim/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Contact",
+   "sayfa": "contact/",
+   "diller": [
+    "en"
+   ]
+  },
+  {
+   "ad": "Formlar",
+   "sayfa": "formlar/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "WBGT",
+   "sayfa": "rehber/isi-stresi-wbgt/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Aydınlatma",
+   "sayfa": "rehber/aydinlatma-olcumu-nasil-yapilir/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "REBA",
+   "sayfa": "rehber/reba-nasil-hesaplanir/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Fine-Kinney",
+   "sayfa": "rehber/fine-kinney-risk-analizi/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Yamazumi",
+   "sayfa": "rehber/hat-dengeleme-yamazumi/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Yamazumi (EN)",
+   "sayfa": "guides/yamazumi-line-balancing/",
+   "diller": [
+    "en"
+   ]
+  },
+  {
+   "ad": "NIOSH",
+   "sayfa": "rehber/niosh-kaldirma-denklemi/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "NIOSH (EN)",
+   "sayfa": "guides/niosh-lifting-equation/",
+   "diller": [
+    "en"
+   ]
+  },
+  {
+   "ad": "Takt",
+   "sayfa": "rehber/takt-zamani-nedir/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "Zaman etüdü",
+   "sayfa": "rehber/zaman-etudu-nasil-yapilir/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "5 Neden",
+   "sayfa": "rehber/5-neden-balik-kilcigi/",
+   "diller": [
+    "tr"
+   ]
+  },
+  {
+   "ad": "5 Neden (EN)",
+   "sayfa": "guides/fishbone-5-whys/",
+   "diller": [
+    "en"
+   ]
+  },
+  {
+   "ad": "FMEA",
+   "sayfa": "rehber/fmea-nedir/",
+   "diller": [
+    "tr"
+   ]
+  }
+ ],
+ "_olcek_haric_neden": "NIOSH'ta 'Dakikadaki kaldırma sayısı' listesinin değeri ölçünün kendisi (kaldırma/dk), birimi alan adında; uçlar yazılı (defter: NIOSH sıklık seçenekleri). Fine-Kinney F seçeneklerinin hepsi yazılı."
+}

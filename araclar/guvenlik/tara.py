@@ -315,7 +315,9 @@ def tara(d, audit=False):
     for f, _t in metin.items():
         if _disari.search(f) or not re.search(r'\.(t|j)sx?$|\.mjs$', f) or re.search(r'(^|/)tests?/|\.test\.', f):
             continue
-        if re.search(r'csv', _t, re.I) and re.search(r'\b(f|file|dosya|blob|fl)\.text\(\)', _t) and not re.search(r'1254|TextDecoder', _t):
+        # JSON.parse(await f.text()) uygulamanın kendi JSON dosyasıdır, CSV değil (19 Aralık 2026, Teşvik'te yanlış alarm)
+        _okuma = [m for m in re.finditer(r'\b(f|file|dosya|blob|fl)\.text\(\)', _t) if not re.search(r'JSON\.parse\(\s*(await\s+)?$', _t[max(0, m.start() - 40):m.start()])]
+        if re.search(r'csv', _t, re.I) and _okuma and not re.search(r'1254|TextDecoder', _t):
             b('orta', 'csv-kodlama', "Yüklenen CSV File.text() ile okunuyor: Türkçe Excel CSV'si (Windows-1254) bozulur; önce katı UTF-8, olmazsa windows-1254 dene", f)
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
     if artik:
@@ -611,8 +613,15 @@ def tara(d, audit=False):
     kod = [f for f in F if f.endswith(('.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.html')) and not f.endswith(IKILI)
            and not f.startswith(ATLA) and not f.startswith(('tests/', 'test/', 'docs/', 'ders/')) and '/tests/' not in f
            and '.test.' not in f and '/lib/' not in f and '/vendor/' not in f]
+    # CSV formül koruması depoda bir yerde varsa (ortak hücre işlevi, ör. WDL util.csvCell) indirme yapan dosya ayrıca aranmaz.
+    _formul_korumasi = re.compile(r'csvSafe\(|\[=\+(\\-|-)?@|\[=\+@|\^\[=\+\\?-@')
+    _korumali_depo = any(_formul_korumasi.search(oku(os.path.join(d, x))) for x in kod)
     for f in kod:
         t = oku(os.path.join(d, f))
+        # Türü işleve argüman olarak geçen indirme de (WDL: downloadText(metin, 'a.csv', 'text/csv'), 19 Aralık 2026);
+        # tırnak kaçışı başka dosyadaki ortak işlevde olabilir.
+        if not _korumali_depo and re.search(r'''[(,]\s*['"]text/csv(;[^'"]*)?['"]\s*\)''', t) and not re.search(r'''type\s*:\s*['"]text/csv|data:text/csv''', t):
+            b('orta', 'csv-formul', 'CSV dışa aktarımında formül koruması yok (=, +, -, @ ile başlayan hücre Excel’de formül olur)', f)
         # Yalnız gerçek CSV indirmesi (Blob türü ya da data: adresi). Kesit Power BI'daki Power Query benzetiminde
         # "text/csv" bir dosya türü metni olarak geçer, indirme değildir (yanlış alarm, 23 Kasım 2026).
         if re.search(r'''type\s*:\s*['"]text/csv|data:text/csv''', t) and re.search(r"""replace\(/"/g,\s*['"]""['"]\)""", t) and 'csvSafe(' not in t and not re.search(r'\[=\+(\\-|-)?@|\[=\+@', t):

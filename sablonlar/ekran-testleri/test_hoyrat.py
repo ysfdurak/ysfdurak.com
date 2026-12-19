@@ -14,11 +14,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 import hoyrat
 
 SAYFA = """<!doctype html><meta name=viewport content="width=device-width"><style>%(stil)s</style><main><h1>Deneme sayfası burada</h1>
-<textarea id=m></textarea><button id=k type=button>Kaydet</button><input type=file id=f multiple><button id=y type=button>Yükle</button><p id=s></p><div id=l></div></main><script>
+<textarea id=m></textarea><button id=k type=button>Kaydet</button><input type=file id=f multiple><button id=y type=button>Yükle</button><p id=s></p><div id=l></div><p id=o style="overflow:hidden"></p></main><script>
 const s = document.getElementById("s"), l = document.getElementById("l"), bozuk = %(bozuk)s; let mesgul = false;
 k.onclick = async () => { if (!bozuk && mesgul) return; mesgul = true; if (bozuk && m.value.includes("🏴")) throw new Error("emoji okunamadı"); if (!m.value.trim()) { mesgul = false; s.textContent = "Metin gerekli"; return }
   try { const r = await fetch("kayit", {method: "POST", body: m.value}); const v = await r.json();
-    if (r.ok) { const d = document.createElement("div"); bozuk ? d.innerHTML = m.value : d.textContent = m.value; l.append(d); s.textContent = "Kaydedildi " + v.id } else if (!bozuk) s.textContent = "Reddedildi: en çok 5.000 harf"; } catch (e) { if (bozuk) throw e; s.textContent = "Bağlantı yok" } mesgul = false };
+    if (r.ok) { const d = document.createElement("div"); bozuk ? d.innerHTML = m.value : d.textContent = m.value; l.append(d); o.textContent = "Son kayıt: " + m.value; s.textContent = "Kaydedildi " + v.id } else if (!bozuk) s.textContent = "Reddedildi: en çok 5.000 harf"; } catch (e) { if (bozuk) throw e; s.textContent = "Bağlantı yok" } mesgul = false };
 y.onclick = async () => { const d = [...f.files]; let n = 0; if (!d.length) { s.textContent = "Dosya seç"; return }
   for (const x of d.slice(0, 3)) { const r = await fetch("foto", {method: "POST", headers: {"content-type": "image/jpeg"}, body: x}); if (r.ok) n++ }
   s.textContent = bozuk ? "Tamam" : n + " yüklendi, " + (d.length - n) + " alınmadı: en çok 3 görsel" };
@@ -73,7 +73,7 @@ class HoyratTesti(unittest.TestCase):
         kod, c = kos(True)
         self.assertEqual(kod, 1, c)
         for tur in ("yazılan HTML çalıştı", "sunucu hatası", "reddedildi ama söylenmedi", "yana taşma", "tek iş birden çok kayıt açtı",
-                    "fazla dosya söylenmeden atıldı", "görsel olmayan dosya kabul edildi", "sayfa hatası"):
+                    "fazla dosya söylenmeden atıldı", "görsel olmayan dosya kabul edildi", "sayfa hatası", "uzun sözcük kutusunda kesildi"):
             self.assertIn(tur, c)
 
     def test_duzgun_sayfada_susar(self):

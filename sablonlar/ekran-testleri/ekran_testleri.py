@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ekran testleri: birim testlerinin göremediği, parçalar arasındaki sekiz hata türü.
+"""Ekran testleri: birim testlerinin göremediği, parçalar arasındaki dokuz hata türü.
 Kaynak: ysfdurak.com/sablonlar/ekran-testleri/ekran_testleri.py
 
   esit      aynı sayı bütün ekranlarda aynı mı
@@ -8,7 +8,8 @@ Kaynak: ysfdurak.com/sablonlar/ekran-testleri/ekran_testleri.py
   taslak    yazılan metin yenileyince, dil ya da ekran değişince duruyor mu
   rastgele  rastgele sırayla iş yapılırken "hep doğru olması gereken" kurallar her adımdan sonra tutuyor mu
   duzen     her ekran telefonda (360) ve bilgisayarda: taşan yazı, tekerlekle değişen sayı, yazısız ölçek, çek/seç
-            uyuşmazlığı, içeriği örten sabit düğme
+            uyuşmazlığı, içeriği örten sabit düğme, ekranda kalmış artık; telefonda her yazı alanına boşluksuz uzun sözcük
+  iki_sekme aynı tarayıcıda iki sekme: birinin kaydettiği, öbürünün sonraki kaydıyla siliniyor mu
   bos       hiç dokunulmamış form kaydedilmiyor, sonuç üretmiyor ve nedenini söylüyor mu
   dosya     indirilen Excel/CSV'de sayı metin olarak yazılmamış, undefined/NaN sızmamış mı
 
@@ -32,19 +33,39 @@ except ImportError:   # sayı okuma testleri Playwright olmadan da koşar
 UYARI = r"^(hata|error)\b|geçersiz|zorunlu|gerekli|boş (bırak|ol)|doldur|required|olmalı|olamaz|arası|en az|en çok|en fazla|seç|gir(in|iniz)?\b|yaz(ın|ınız)?\b|artır|invalid|must|between|at least|at most|enter|cannot"
 SAYI = re.compile(r"(?<![\w.,:/-])[-−+]?\d[\d.,]*")
 SAAT_TARIH = re.compile(r"\b\d{1,2}:\d{2}(:\d{2})?\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b")
-TURLER = ("esit", "dil", "gecersiz", "taslak", "rastgele", "duzen", "bos", "dosya")
+TURLER = ("esit", "dil", "gecersiz", "taslak", "rastgele", "duzen", "bos", "dosya", "iki_sekme")
 METIN = "() => document.body.innerText"
+# Hariç tutulan alanlar (duzen_haric) gizlenip okunan sayfa yazısı (19 Aralık 2026: Sentetik'te SQL NULL'u gösteren önizleme
+# "ekranda kalmış artık" sayılıyordu; haric yalnız taşma, tekerlek ve örtmede geçerliydi).
+METIN_HARIC = """h => { if (!h) return document.body.innerText;
+  const g = [...document.querySelectorAll(h)].map(e => [e, e.style.getPropertyValue('display'), e.style.getPropertyPriority('display')]);
+  g.forEach(([e]) => e.style.setProperty('display', 'none', 'important'));
+  try { return document.body.innerText } finally { g.forEach(([e, d, o]) => d ? e.style.setProperty('display', d, o) : e.style.removeProperty('display')) } }"""
+UZUN = "W" * 600   # boşluksuz uzun sözcük: yapıştırılan adres, kod, dosya yolu (defter #38; 19 Aralık 2026'da 4 projede taşırdı)
+# Görünen her yazı alanına uzun sözcüğü kullanıcı yazmış gibi koyar (olaylarıyla; maxlength kadar). Gönderme, Enter yok.
+UZUN_YAZ = """([h, v]) => { let n = 0;
+  for (const e of document.querySelectorAll('input, textarea')) {
+    if (!/^(text|search|email|url|tel|)$/.test(e.getAttribute('type') || '') && e.tagName === 'INPUT' || e.disabled || e.readOnly || (h && e.closest(h))) continue;
+    const st = getComputedStyle(e);
+    if (!(e.checkVisibility ? e.checkVisibility() : e.offsetParent) || /rect\\(0/.test(st.clip) || /inset\\(50%|circle\\(0/.test(st.clipPath)) continue;
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, e.maxLength > 0 ? v.slice(0, e.maxLength) : v);
+    for (const o of ['input', 'change']) e.dispatchEvent(new Event(o, {bubbles: true}));
+    n++ }
+  return n }"""
 CEK = r"foto\w* çek|video çek|kamera(yı|yla)? (aç|çek)|take (a )?(photo|picture)|open camera"
 SEC = r"(foto|video|görsel|resim|dosya)\w* (seç|yükle)|galeri|(choose|select|upload) (a |from )?(photo|image|picture|file|video|gallery)"
 SIZINTI = re.compile(r"\b(undefined|NaN|null)\b|\[object Object\]|#(REF|NAME|VALUE|DIV/0)[!?]?")
 
 # Ekranda kalmış boş değer ve çalışma notu (Aralık 2026: Kalkan'da çıplak "null", Zimmet'te "[doğrulanacak: …]").
-ARTIK = re.compile(SIZINTI.pattern + r"|\[(doğrulanacak|yapılacak|taslak|to be|tbd)[^\]]*\]|\b(TODO|FIXME|lorem ipsum)\b", re.I)
+# Boş değer küçük harfle aranır: büyük harfli NULL bir SQL sözcüğüdür (Kesit SQL'de "NULL: bilinmeyen değer" dersi, 19 Aralık 2026).
+ARTIK = re.compile("(?-i:" + SIZINTI.pattern + r")|\[(doğrulanacak|yapılacak|taslak|to be|tbd)[^\]]*\]|\b(TODO|FIXME|lorem ipsum)\b", re.I)
 
 # Görünen öğelerden yazısı ekranın sağından taşan ya da kendi kutusunda kesilenler. Bilerek yana kayan kutular (overflow auto)
 # ve üç noktayla kısaltılanlar (text-overflow: ellipsis, title ile) sayılmaz.
 TASMA = """h => {
-  const gor = e => e.checkVisibility ? e.checkVisibility({visibilityProperty: true, opacityProperty: true}) : e.offsetParent;
+  // Ekran okuyucuya ayrılmış (sr-only: clip ya da clip-path ile görünmez kırpılmış) öğe gözle görülmez, sayılmaz (19 Aralık 2026, Kesit Python)
+  const kirpik = e => { const s = getComputedStyle(e); return /rect\\(0/.test(s.clip) || /inset\\(50%|circle\\(0/.test(s.clipPath) };
+  const gor = e => (e.checkVisibility ? e.checkVisibility({visibilityProperty: true, opacityProperty: true}) : e.offsetParent) && !kirpik(e);
   const kayar = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) if (/auto|scroll/.test(getComputedStyle(x).overflowX) && x.scrollWidth > x.clientWidth) return true; return false };
   const ad = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : '')) + ' "' + (e.innerText || e.value || '').trim().replace(/\\s+/g, ' ').slice(0, 30) + '"';
   const bul = [];
@@ -78,6 +99,8 @@ ORTEN = """h => { const sabit = e => { for (let x = e; x && x !== document.body;
   const bul = new Set();
   for (const e of document.querySelectorAll('button, a[href], input, select, textarea, label, p, td, li')) {
     if (sabit(e) || (h && e.closest(h)) || e.closest('[inert], [aria-hidden=true]')) continue;
+    // Kapalı <details> içindeki öğe çizilmez ama konumu vardır; örtülmüş sayılmaz (19 Aralık 2026, Kesit SQL Yolum'da yanlış alarm)
+    if (e.checkVisibility && !e.checkVisibility({contentVisibilityAuto: true, visibilityProperty: true})) continue;
     const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     if (r.width < 2 || r.height < 2 || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
     if (!e.matches('button, input, select, textarea') && !(e.innerText || '').trim()) continue;
@@ -255,7 +278,10 @@ class Kosu:
             uyardi = []
             s.on("dialog", lambda d: uyardi.append(d.type))
             alan = s.locator(k["alan"]).first
-            alan.click()
+            try:
+                alan.click(timeout=5000)
+            except Error:   # renklendirme katmanı (pre) üstteyse: kullanıcının tıklaması da alana gider, odak verilir
+                alan.focus()
             s.keyboard.type(k["deger"])
             s.wait_for_timeout(k.get("bekle", self.bekle))
             if olay == "yenile":
@@ -268,7 +294,7 @@ class Kosu:
             self.adimlar(s, k.get("geri_don", []))
             alan = s.locator(k["alan"]).first
             v = alan.evaluate("e => e.value ?? e.innerText") if alan.count() else None
-            if v != k["deger"] and not uyardi:   # sormak da kabul: kullanıcı kaybı bilerek seçer
+            if k["deger"] not in (v or "") and not uyardi:   # sormak da kabul; başlangıç kodu olan alanda yazılan, kodun içinde aranır
                 self.ekle("taslak", k["ad"], f"'{olay}' sonrası yazılan kayboldu (alan: {v!r})")
             s.context.close()
 
@@ -310,7 +336,8 @@ class Kosu:
                 s.on("dialog", lambda p: p.accept())
                 self.adimlar(s, k.get("adimlar", []))
                 bulunan = [("taşma", x) for x in s.evaluate(TASMA, haric)] + [("kamera", x) for x in s.evaluate(KAMERA)]
-                bulunan += [("ekranda kalmış artık", x) for x in sorted({m[0] for m in ARTIK.finditer(s.evaluate(METIN))})]
+                izin = set(k.get("artik_izin", self.ayar.get("artik_izin", [])))   # içerikte bilerek geçen sözcük (Python dersinde NaN)
+                bulunan += [("ekranda kalmış artık", x) for x in sorted({m[0] for m in ARTIK.finditer(s.evaluate(METIN_HARIC, haric))} - izin)]
                 bulunan += [("yazısız ölçek değeri", x) for x in s.evaluate(OLCEK, k.get("olcek_haric", self.ayar.get("olcek_haric", "")))]
                 bulunan += [("tekerlekle değişen sayı", x) for x in self.tekerlek(s, haric)]
                 s.evaluate("() => { document.activeElement.blur(); scrollTo(0, document.documentElement.scrollHeight) }")
@@ -322,6 +349,8 @@ class Kosu:
                 bulunan += [("örtülen içerik", x) for x in orten]
                 if en <= 500:
                     bulunan += [("çek/seç", x) for x in self.cek_sec(s)]
+                    if k.get("uzun", True):
+                        bulunan += [("uzun sözcük taşması", x) for x in self.uzun(s, haric)]
                 s.context.close()
                 yeni = collections.defaultdict(list)
                 for tur, ileti in bulunan:   # aynı öğenin aynı sorunu başka ekran, dil ya da genişlikte yeniden yazılmaz
@@ -331,6 +360,40 @@ class Kosu:
                         yeni[tur].append(ileti)
                 for tur, x in yeni.items():
                     self.ekle("duzen", ad, f"{tur} ({d}, {en} px): " + " · ".join(x[:4]) + (f" · ve {len(x) - 4} öğe daha" if len(x) > 4 else ""))
+
+    def uzun(self, s, haric):
+        """Telefonda her yazı alanına boşluksuz uzun sözcük: alanın kendisi, canlı önizleme, arama sonucu ya da hata iletisi
+        sayfayı yana taşırmamalı, kutusunda kesilmemeli. Önceden taşan öğe yeniden sayılmaz (yukarıda taşma olarak yazıldı)."""
+        s.evaluate("() => scrollTo(0, 0)")
+        once = set(s.evaluate(TASMA, haric))
+        if not s.evaluate(UZUN_YAZ, [haric, UZUN]):
+            return []
+        s.wait_for_timeout(self.ayar.get("adim_ms", 250))
+        return [x for x in s.evaluate(TASMA, haric) if x not in once]
+
+    def iki_sekme(self, k):
+        """Aynı tarayıcıda iki sekme açık: A bir iş kaydeder, eski hâli gösteren B sonra başka bir iş kaydeder.
+        A'nın işi kaybolmamalı (19 Aralık 2026: yedi projede son yazan sekme öbürünün ilerlemesini siliyordu).
+        Ayar: {"ad", "sayfa", "a": [adımlar], "b": [adımlar], "kontrol": "js: true ya da neden"}; kontrol yeni açılan sekmede koşar."""
+        s = self.ac(k.get("sayfa", ""))
+        s.on("dialog", lambda d: d.accept())
+        b = s.context.new_page()
+        b.on("dialog", lambda d: d.accept())
+        b.goto(s.url)
+        b.wait_for_timeout(self.bekle)
+        self.adimlar(b, k.get("hazirla_b", []))
+        self.adimlar(s, k["a"])
+        s.wait_for_timeout(k.get("bekle", self.bekle))
+        self.adimlar(b, k["b"])
+        b.wait_for_timeout(k.get("bekle", self.bekle))
+        c = s.context.new_page()
+        c.goto(s.url)
+        c.wait_for_timeout(self.bekle)
+        self.adimlar(c, k.get("geri_don", []))
+        v = c.evaluate(k["kontrol"])
+        if v is not True:
+            self.ekle("iki_sekme", k["ad"], f"ilk sekmenin işi ikinci sekmenin kaydından sonra kayboldu: {v}")
+        s.context.close()
 
     def tekerlek(self, s, haric):
         """Sayı alanı odaktayken sayfayı kaydıran kullanıcı, yazdığı değeri fark etmeden değiştirmemeli."""
