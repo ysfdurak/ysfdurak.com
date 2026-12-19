@@ -8,6 +8,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Vardiya amiri operasyonun ve bakımın ilk yöneticisi gibi kurulmuştu
+**Etiket:** proje=kalkan, nabiz, ariza-defteri, zimmet · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Kalkan `amir` rolü (DÖF yürütür), Nabız ve Arıza Defteri `sef` rolü (kırmızı etikete sorumlu atar, onaylar), Zimmet `amir` rolü (19 Aralık 2026)
+**Ne oldu:** Üç uygulamada işi yöneten kişi "vardiya amiri"ydi ve demo kişileri evrenin vardiya amirleriydi. Sahada vardiya amiri idari hattadır (idari işler yöneticisine bağlı); DÖF'ü operasyon yöneticisi İSG uzmanıyla yürütür, kırmızı etikete sorumluyu teknik bakımın mühendislik yöneticisi atar. Evrende doğru hiyerarşi (takım lideri → bölüm yöneticisi → müdür) vardı, uygulamalar onu kullanmıyordu.
+**Kök neden:** Roller "vardiyada kim var" diye düşünülerek kuruldu, "bu işin sahibi kim" diye sorulmadı; alan uzmanı bakışı yetki tasarımında yapılmadı.
+**Nasıl yakalandı:** Kullanıcı, MCP yetkisi konuşulurken ("amir yalnız kendi vardiyasını görüyor") hiyerarşiyi anlattı.
+**Düzeltme:** Kalkan'da `amir` "Operasyon yöneticisi" oldu, demo kişileri bölüm yöneticileri (kalkan #46); Nabız ve Arıza Defteri'nde `sef` "Mühendislik yöneticisi" oldu, tek kişi K-EYILDIRIM (nabiz #65, ariza-defteri #47). Rol anahtarları geriye uyum için kaldı. Zimmet kullanıcı kararını bekliyor.
+**Kural:** Çok kullanıcılı projede her rol için "bu işin sahadaki sahibi kim, hangi hatta" sorulur ve `docs/ROLLER.md` tablosundan seçilir; vardiya amiri yalnız idari işlerde kullanılır.
+**Koruma:** `docs/ROLLER.md` tek kaynak; `kullanici-gozuyle-inceleme` alan uzmanı bakışında rol sahipliği sorusu. Otomatik denetim yok: rolün doğru kişide olup olmadığı alan bilgisidir, kodda yanlış görünmez.
+**Anahtar:** rol, yetki, vardiya amiri, takım lideri, operasyon yöneticisi, mühendislik yöneticisi, hiyerarşi, DÖF, kırmızı etiket
+
 ### MCP liste aracı modelin bağlamını doldurdu ya da sessizce kesildi
 **Etiket:** proje=nabiz, kalkan, ariza-defteri, diyalog-atolyesi, termin-olasiligi · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
 **Nerede:** Nabız `etiketleri_listele`, Kalkan `bildirimler`, Arıza Defteri `vardiya_uretimi`, Diyalog `senaryo_listele`, Termin `proje_yukle` (19 Aralık 2026)
