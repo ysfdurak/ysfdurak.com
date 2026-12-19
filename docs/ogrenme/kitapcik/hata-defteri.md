@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Dolap sayımı onay kutularıyla bakmadan "hepsi yerinde" yapılabiliyordu
+**Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Zimmet `web/app.js` › `SAYFALAR.sayim` (20 Aralık 2026)
+**Ne oldu:** Sayım ekranı dolapta olması gereken 13 ekipmanı listeleyip her birine onay kutusu koyuyordu. Yalın ölçümde iş 14 dokunuş çıktı; kullanıcı sorusu: kutuları dolaba bakmadan işaretlemek mümkün, sayım göstermelik kalır.
+**Kök neden:** Ekran "sistemin beklediğini doğrula" diye tasarlandı; kişiyi fiziksel kanıta (ekipmanı görmeye) zorlamadı ve beklenen listeyi önceden gösterdi.
+**Nasıl yakalandı:** Yalın ölçümün ilk sonuçları kullanıcıyla konuşulurken (alan uzmanı).
+**Düzeltme:** Kör sayım: liste ve beklenen sayı kayıttan önce gösterilmez; her ekipman okutulur ya da kodu elle yazılır; başka bölgenin, tanınmayan ve kullanım dışı kod iletisiyle reddedilir (zimmet #48).
+**Kural:** Sayım ve fiziksel doğrulama ekranı beklenen listeyi göstermez, her kalem için bir kanıt ister (okutma ya da elle kod/sayı); "hepsini işaretle" kısayolu konmaz.
+**Koruma:** `zimmet/tests/ekran/ekran.json` › "Kör sayımda…" (listede onay kutusu yok, okutulmayan eklenmez), her PR'da.
+**Türdeş:** Aynı "hepsi evet" riski taşıyan ekranlar arandı: Zimmet vardiya başı kontrol listesi, Nabız vardiya kontrolü, Kalkan periyodik kontrol; kullanıcıyla konuşulacak (sahada her madde ayrı bakılıyor mu).
+**Anahtar:** sayım, kör sayım, okutma, barkod, onay kutusu, göstermelik kontrol, yalın
+
 ### Vardiya amiri operasyonun ve bakımın ilk yöneticisi gibi kurulmuştu
 **Etiket:** proje=kalkan, nabiz, ariza-defteri, zimmet · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Kalkan `amir` rolü (DÖF yürütür), Nabız ve Arıza Defteri `sef` rolü (kırmızı etikete sorumlu atar, onaylar), Zimmet `amir` rolü (19 Aralık 2026)
