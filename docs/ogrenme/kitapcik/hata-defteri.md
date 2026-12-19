@@ -9606,7 +9606,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** yapılacaklar, liste, elle iş, PR, otomatik eşitleme, paralel sohbet
 
 ### HTML yorumunu tek regex'le silmek CodeQL'de "eksik temizleme" verdi
-**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=düşük · bulan=ci-test · uygulanir=hepsi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** `scripts/yapilacaklar-kural.mjs` `ozet()` (ysfdurak.com #444)
 **Ne oldu:** Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL "Incomplete multi-character sanitization" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi.
 **Kök neden:** İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz.
