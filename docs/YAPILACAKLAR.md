@@ -13,10 +13,19 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 ## 2. GitHub
 
 <!-- oto:pr-listesi başla -->
-- Açık PR listesi ilk eşitlemede buraya yazılır.
+- **Açık PR'lar (8)**: birleştir ya da kapat. Eskiden yeniye; liste GitHub'dan kendiliğinden üretilir, elle yazma.
+  - [butce-sapmasi-rapor-otomasyonu #47](https://github.com/ysfdurak/butce-sapmasi-rapor-otomasyonu/pull/47) · Kaynak dosyaları önizlemesi ve Excel'de aç · 15 Ara
+  - [butce-sapmasi-rapor-otomasyonu #48](https://github.com/ysfdurak/butce-sapmasi-rapor-otomasyonu/pull/48) · Tanımlar ekranı: farklı şirket program içinde tanıtılır · 15 Ara
+  - [aday_atolyesi #69](https://github.com/ysfdurak/aday_atolyesi/pull/69) · Güvenlik yaması: semver 6.3.2 · 17 Ara
+  - [ysfdurak.com #430](https://github.com/ysfdurak/ysfdurak.com/pull/430) · İş izleme: 403'te çökme, jeton izinleri · 19 Ara
+  - [ysfdurak.com #448](https://github.com/ysfdurak/ysfdurak.com/pull/448) · Yapılacaklar: GitHub ile eşitlendi · 19 Ara
+  - [ysfdurak.com #450](https://github.com/ysfdurak/ysfdurak.com/pull/450) · Kör testte konuşulacak açık sorular · 19 Ara
+  - Dependabot (Claude önce bakabilir):
+    - [nabiz-analiz #19](https://github.com/ysfdurak/nabiz-analiz/pull/19) · Bump fastapi from 0.165.2 to 0.168.0 · 16 Ara
+    - [nabiz-analiz #20](https://github.com/ysfdurak/nabiz-analiz/pull/20) · Bump uvicorn from 0.55.0 to 0.56.0 · 16 Ara
+- Açık PR'larına bakılamayan depolar: istatistik, unite-atolyesi, warehouse-decision-lab (gizli depo ise IZLEME_TOKEN'a "Pull requests: Read" izni gerekir).
 <!-- oto:pr-listesi bitti -->
 - **Otopano deposu yok:** https://github.com/new → ad `otopano`, Public, boş. Sonra Claude'a "otopano gönder" de (kod 1 Aralık'tan beri zip'te bekliyor). <!-- oto: depo ysfdurak/otopano -->
-- **Sorgu Haritası sürümü:** https://github.com/ysfdurak/sorgu-haritasi/actions/workflows/surum.yml → Run workflow (main). <!-- oto: calisma ysfdurak/sorgu-haritasi surum.yml sonra=2026-12-01 -->
 - **İngilizce Atölyesi kurum paketi:** https://github.com/ysfdurak/ingilizce-ogrenme-atolyesi/actions/workflows/kurum-paketi.yml → Run workflow (main). <!-- oto: calisma ysfdurak/ingilizce-ogrenme-atolyesi kurum-paketi.yml sonra=2026-12-01 -->
 
 ## 3. Sunucu (VPS)
