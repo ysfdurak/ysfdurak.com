@@ -311,7 +311,12 @@ grep -h "ilk bağlantı hatası" "$SONUC/$HEDEF"/oynat-*.txt 2>/dev/null || true
 echo "::endgroup::"
 ONEK="$ONEK" KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
 cat "$SONUC/ozet.md"
+# Kaydı uygulamaya ulaşmayan proje (yalnız statik dosya) ölçülmüş sayılmaz: iş kırmızı biter (19 Aralık 2026, Emanet kurum)
+GECERSIZ=""
+for f in "$SONUC"/gecersiz-*.txt; do [ -e "$f" ] && GECERSIZ="$GECERSIZ $(basename "$f" .txt | sed 's/^gecersiz-//')"; done
+[ -n "$GECERSIZ" ] && echo "::error::Geçersiz ölçüm: $GECERSIZ kaydında uygulama isteği yok (senaryo girişi geçemedi; ozet.md)"
 if [ "${TEMIZLE:-0}" = "1" ]; then
   for p in $ACIK; do docker rm -f "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")" >/dev/null 2>&1 || true; docker volume rm -f "yuk-$p-veri" >/dev/null 2>&1 || true; done
   docker network rm yuk >/dev/null 2>&1 || true
 fi
+if [ -n "$GECERSIZ" ]; then exit 1; fi

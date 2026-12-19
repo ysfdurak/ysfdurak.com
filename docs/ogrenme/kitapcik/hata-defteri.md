@@ -5603,6 +5603,39 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ariza-defteri/tests/yuk/senaryo_duman.py`, Arıza Defteri CI'ında (test.yml, ekran testleri adımı) her PR'da; eski seçicilerle iki adımı düşürdüğü doğrulandı. Diğer projelerde aynı duman testi yok: ortak şablona taşınması açık iş.
 **Anahtar:** Arıza Defteri, yük senaryosu, ajan, seçici, Pareto, CSV, duman testi, kapsam
 
+### Yük senaryosu yine arayüzün gerisinde kaldı: iki projede ajan takıldı, kurum ölçümü boşaldı (tekrar)
+**Etiket:** proje=nabiz, emanet, ysfdurak.com · tarih=2026-12-19 · ciddiyet=yuksek · bulan=ajan · uygulanir=vps
+**Nerede:** Nabız ve Emanet `tests/yuk/senaryo.py` · ortak `sablonlar/kurum-paketi/yuk/` (19 Aralık 2026 gece testi)
+**Ne oldu:** Kullanıcı gibi deneyen ajan Nabız'da etiket açma adımında 30 sn takıldı, Emanet ve Emanet kurumda hiçbir personada adım atamadı. Duman testi kurulunca iki kırık daha çıktı: Nabız'ın şef girişi ve kurumdaki şef özeti.
+**Kök neden:** Uygulama değişti, senaryo değişmedi. Nabız: kırmızı etikete zorunlu "Ekipman çalışabiliyor mu?" sorusu (#49), "Vardiya şefi" unvanı "Vardiya amiri" oldu (#57), kurumda kişi bazlı özet şef PIN'i istedi (#58). Emanet: kurum kipine şifreli giriş geldi (#53). 17 Aralık'ta Arıza Defteri'nde aynı hata için yazılan duman testi "ortak şablona taşınması açık iş" diye kaldı; öteki projelerde PR'da senaryoyu deneyen hiçbir adım yoktu.
+**Nasıl yakalandı:** Sabah kontrolü: ajan bölümündeki "persona yarıda kaldı" bulguları ve takıldığı öğe (`wait_for_url **#/etiket/*`); Emanet kurumda istek sayısının 57.120'den 21.000'e düşmesi.
+**Düzeltme:** Senaryolar güncellendi (kırmızıda soruya cevap, yeni unvan, kurumda `yuk-<rol>` hesabıyla şifreli giriş ve şef PIN'i). Duman testi ortak şablona taşındı (`sablonlar/kurum-paketi/yuk/senaryo_duman.py`): her rolün her adımı 6 tohumla denenir (rastgele dallar da), adım sırasında 403 ya da 5xx yanıt da hata sayılır. Nabız ve Emanet CI'ında demo ve kurum kipinde koşuyor; eski senaryolarda bütün kırıkları ve Emanet'in 403'ünü yakaladığı doğrulandı.
+**Kural:** Bir hatanın koruması tek projede kalırsa hata öteki projelerde tekrarlar: koruma ortak şablona taşınmadan kayıt kapanmaz, taşınmamış projeler kapsam denetiminde listelenir. Senaryonun rastgele dalları da PR'da denenir.
+**Koruma:** `sablonlar/kurum-paketi/yuk/senaryo_duman.py` (sözdizimi `kurum-paketi.yml`'de), `nabiz` ve `emanet` `test.yml` → "Yük senaryosu duman testi" adımı her PR'da; `araclar/portfoy/kapsam.py` → `senaryo_dumansiz()` duman testi olmayan senaryolu depoları listeler (test: `araclar/portfoy/test_kapsam.py`). 19 Aralık'ta bekleyen: aday, ivme, destek, diyalog, termin, zimmet, kalkan, ingilizce.
+**Anahtar:** yük senaryosu, ajan, duman testi, ortak şablon, kurum kipi, giriş, PIN, rastgele dal, 403, Nabız, Emanet
+
+### Kurum girişi yine başarılı denemeyi saydı: gece testinde kullanıcıların %60'ı giremedi (tekrar)
+**Etiket:** proje=emanet · tarih=2026-12-19 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps
+**Nerede:** Emanet `emanet/api.py` → `POST /api/oturum` (yetki, #53, 18 Aralık 2026)
+**Ne oldu:** Gece yük testinde Emanet'in hata oranı %0'dan %62'ye çıktı: 2.820 giriş isteği 429 aldı, ardından çağrı, tanım, kart ve risk istekleri 401 döndü.
+**Kök neden:** Yeni giriş ucu kaba kuvvet sınırını (IP başına dakikada 20) her denemeye uyguladı. Kurumda bütün vardiya aynı dış IP'den (NAT) girer. 7 Aralık'taki "Kurumda bütün çalışanlar aynı anda kilitleniyordu" kaydının kuralı buydu; o zamanki test yalnız o günkü yazma ve okuma kotalarını sınıyordu, sonradan eklenen giriş sınırını görmedi.
+**Nasıl yakalandı:** Gece raporundaki hatalı uç dökümü (`POST /api/oturum` {"429": 2820}).
+**Düzeltme:** Sınır yalnız yanlış denemeyi sayar; dakikada 20 yanlış denemeden sonra 429 sürer. Yük testi bu sınırı atlamaz (tek IP'den 1000 kişi NAT'ın kendisidir).
+**Kural:** Yeni bir kimlik doğrulama ya da hız sınırı eklenirken "tek IP'den bir vardiya başarıyla girebiliyor mu?" testi o sınırın kendisi için yazılır; eski bir NAT testi yeni sınırı korumaz.
+**Koruma:** `emanet/tests/test_giris_siniri.py` (her PR'da `pytest`): tek IP'den 60 başarılı giriş 200, 20 yanlıştan sonra 429, araya giren başarılı girişler sayacı doldurmaz. Eski kodda üç test kırmızı. Ortak gece yük testi (tek IP, 1000 kişi).
+**Anahtar:** NAT, kaba kuvvet sınırı, giriş, 429, 401, yanlış denemeyi say, Emanet, yük testi
+
+### Giriş ekranında kalan kayıt "p95 5 ms, hata 0" gösterdi (tekrar: istek sayısına bak)
+**Etiket:** proje=ysfdurak.com, emanet · tarih=2026-12-19 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps
+**Nerede:** Ortak gece yük testi (`sablonlar/kurum-paketi/yuk/ortak/ozet.py`, `calistir.sh`) · Emanet kurum kipi
+**Ne oldu:** Emanet kurum kipi bir gecede p95 78 ms'den 5 ms'ye "iyileşti", hata 0 kaldı. İstek sayısı 57.120'den 21.000'e düşmüştü ve hepsi sayfa, stil, betik dosyasıydı; uygulamaya tek istek gitmemişti.
+**Kök neden:** Tarayıcı kaydı şifreli giriş ekranında kaldı (bkz. "Yük senaryosu yine arayüzün gerisinde kaldı"). Oynatıcı ne kaydedildiyse onu tekrarladı; rapor geçersiz ölçümü yeşil gösterdi. 17 Aralık'ta Nabız'da aynısı olmuştu ("Yeni özellik ekipman kartını yavaşlattı, girişteki hata bunu gizledi"); kural "istek sayısına bak" diye insana bırakılmıştı.
+**Nasıl yakalandı:** Sabah kontrolünde iki gecenin istek sayıları ve en yavaş uç listesi yan yana okundu (önceki gece `/api/olcumler`, bu gece yalnız `/app.js`, `/stil.css`).
+**Düzeltme:** Hedefin tarayıcı kaydında uygulama isteği (statik dosya dışında) yoksa özet "GEÇERSİZ ÖLÇÜM" yazar ve iş kırmızı biter. Ayrıca hataların hepsi 409 olan ve `ret_alani`'nda yazmayan uç "olası iş kuralı reddi" diye işaretlenir (aynı gece Nabız `POST /v1/kontrol`: #56'daki "aynı kişi aynı anda iki kontrol" kuralı, oynatıcı kayıttaki zaman aralığını her turda yineliyordu; 17 Aralık'taki çakışan duruşun tekrarı).
+**Kural:** Ölçümün geçerliliği ölçümle birlikte denetlenir: rapor, ölçtüğü şeyin uygulamaya ulaştığını kendisi doğrular. "Süre düştü" ve "yeni 409" insan dikkatine bırakılmaz.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py` (`site-kontrolu.yml`, her PR'da): yalnız statik kayıt 0 uygulama isteği verir, 19 Aralık'ın Nabız dökümünde `POST /v1/kontrol` olası ret diye çıkar, `ret_alani`'na yazılınca çıkmaz. `calistir.sh` geçersiz ölçümde 1 ile biter.
+**Anahtar:** geçersiz ölçüm, istek sayısı, statik kayıt, giriş, 409, ret_alani, oynatma, yük testi, Emanet, Nabız
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı

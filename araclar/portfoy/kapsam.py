@@ -137,6 +137,16 @@ def hoyratsiz(envanter, depo_klasoru):
             and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, ".github", "workflows", "hoyrat.yml"))]
 
 
+def senaryo_dumansiz(envanter, depo_klasoru):
+    """Yük senaryosu (tests/yuk/senaryo.py) olup senaryo duman testi (tests/yuk/senaryo_duman.py, ortak şablon
+    sablonlar/kurum-paketi/yuk/senaryo_duman.py) olmayan depolar; yalnız listelenir. Neden (19 Aralık 2026): uygulama
+    değişip senaryo eski kalınca gece testi sessizce boşalıyor, ajan her gece 30 sn takılıyordu (Arıza Defteri, Nabız,
+    Emanet). Duman testi bu kırılmayı PR'da yakalar; projelere sırayla giriyor, bitince denetle() içine alınmalı."""
+    return [d for d in envanter if os.path.isdir(os.path.join(depo_klasoru, d))
+            and os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py"))
+            and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo_duman.py"))]
+
+
 def main():
     env = oku_json("araclar/portfoy/envanter.json")["depolar"]
     hesap_yol = secenek("hesap")
@@ -149,6 +159,7 @@ def main():
         yok = ekran_testsiz(env, secenek("depolar"))
         print(f"Ekran testi (tests/ekran) bekleyen: {', '.join(yok) or 'yok'}.\n")
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
+        print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
         return 0

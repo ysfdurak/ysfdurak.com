@@ -68,7 +68,7 @@
       "senaryo": "tests/yuk/senaryo.py",
       "yeni_kimlik": "istemciId",
       "yeni_metin": "aciklama",
-      "ret_alani": "/v1/durus>=409",
+      "ret_alani": "/v1/durus>=409,/v1/kontrol>=409",
       "bagimli": [
         "ariza-defteri",
         "nabiz-analiz"
@@ -158,7 +158,11 @@
       "senaryo": "tests/yuk/senaryo.py",
       "yeni_kimlik": "",
       "yalniz_hedef": true,
-      "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum)."
+      "kayit_env": {
+        "YUK_EMANET_SIFRE": "yuk-testi-emanet-sifresi-2026"
+      },
+      "kurum_tohum": "python tools/yuk_kurum_tohum.py",
+      "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum). Giriş kullanıcı adı ve şifreyle (#53): kurum_tohum demo rollerine yuk-<rol> hesabı açar, senaryo YUK_EMANET_SIFRE ile girer."
     },
     "nabiz-kurum": {
       "depo": "ysfdurak/nabiz",
@@ -179,16 +183,18 @@
       "senaryo": "tests/yuk/senaryo.py",
       "yeni_kimlik": "istemciId",
       "yeni_metin": "aciklama",
-      "ret_alani": "/v1/durus>=409",
+      "ret_alani": "/v1/durus>=409,/v1/kontrol>=409",
       "bagimli": [
         "ariza-defteri",
         "nabiz-analiz"
       ],
       "yalniz_hedef": true,
       "kayit_env": {
-        "YUK_SITE_SIFRESI": "yuk-testi-site-sifresi-2026"
+        "YUK_SITE_SIFRESI": "yuk-testi-site-sifresi-2026",
+        "YUK_SEF_PIN": "48291736"
       },
-      "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir."
+      "kurum_tohum": "node server/pin.js K-AKOC \"$YUK_SEF_PIN\"",
+      "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir. Vardiya amiri kişi bazlı özet için kendi PIN'ini girer (#58); PIN'i kurum_tohum tanımlar, senaryo YUK_SEF_PIN ile girer."
     },
     "kalkan-kurum": {
       "depo": "ysfdurak/kalkan",

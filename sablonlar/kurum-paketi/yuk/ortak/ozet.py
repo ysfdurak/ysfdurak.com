@@ -3,7 +3,11 @@ import csv
 import json
 import os
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from kayit_denetim import olasi_ret, uygulama_istekleri  # noqa: E402
 
 S = Path(os.environ["SONUC"])
 proj = json.load(open(Path(os.environ["BURASI"]) / "projeler.json"))["projeler"]
@@ -47,6 +51,17 @@ for p in acik:
         rol = "yüklenmedi" if p not in yuklu else "oynatma sonucu yok"
         satirlar.append(f"| {p} | {rol} | | | | | | {enbellek} / {mem} | %{ortcpu} | {oom} | |")
 satirlar.append("")
+# Kayıt uygulamaya ulaştı mı? Yalnız statik dosya içeren kayıt geçersiz ölçümdür (Emanet kurum, 19 Aralık 2026: giriş
+# ekranında kalan kayıt "p95 5 ms, hata 0" gösterdi). İşaret dosyası calistir.sh'yi kırmızı bitirir.
+for p in yuklu:
+    hars = sorted((S / p).glob("yuk-*.har"))
+    if not hars:
+        continue
+    uygulama, toplam = uygulama_istekleri(hars)
+    if uygulama == 0:
+        satirlar += [f"**GEÇERSİZ ÖLÇÜM · {p}:** tarayıcı kaydında uygulama isteği yok ({toplam} isteğin hepsi statik dosya). "
+                     "Senaryo büyük olasılıkla girişi geçemedi; bu projenin süre ve hata sayıları uygulamayı ölçmüyor.", ""]
+        (S / f"gecersiz-{p}.txt").write_text(f"{toplam} statik istek, uygulama isteği yok\n")
 if (S / "profil.txt").exists():
     satirlar += ["**İşlemci profili (hedef):**", "", "```", *(S / "profil.txt").read_text().splitlines()[:20], "```", ""]
 for p in yuklu:
@@ -57,6 +72,9 @@ for p in yuklu:
     if hatali:
         satirlar.append(f"**{p} hatalı uçlar:** " + "; ".join(f"`{uc}` {n} {json.dumps(h)}" for uc, n, h in hatali))
     retli = sorted(((uc, v.get("ret", 0)) for uc, v in o["uclar"].items() if v.get("ret")), key=lambda x: -x[1])[:5]
+    for uc, n in olasi_ret(o["uclar"], proj[p].get("ret_alani", "")):
+        satirlar.append(f"**{p} olası iş kuralı reddi (ayar eksiği olabilir):** `{uc}` {n} hatanın hepsi 409. Sunucuya çakışma ya da "
+                        f"mükerrer kuralı eklendiyse projeler.json ret_alani'na `{uc.split(' ', 1)[-1]}>=409` yazılır; değilse hatadır.")
     if retli:  # kayıtta başarılı adımı sunucu iş kuralıyla reddetti (ekipman başkasında vb.); bağımlı yazmalar atlandı, hata sayılmadı
         satirlar.append(f"**{p} iş kuralı reddi (hata sayılmaz; bağımlı {o.get('atlanan', 0)} yazma gönderilmedi):** " + "; ".join(f"`{uc}` {n}" for uc, n in retli))
     satirlar.append(f"**{p} en yavaş uçlar (p95):**")

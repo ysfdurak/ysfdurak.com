@@ -61,6 +61,15 @@ class Kapsam(unittest.TestCase):
         open(os.path.join(d, 'var', '.github', 'workflows', 'hoyrat.yml'), 'w').close()
         self.assertEqual(kapsam.hoyratsiz(env, d), ['yok'])
 
+    def test_senaryo_duman_testi_olmayan_listelenir(self):
+        d = tempfile.mkdtemp()
+        for ad, dosyalar in {'tam': ['senaryo.py', 'senaryo_duman.py'], 'eksik': ['senaryo.py'], 'senaryosuz': []}.items():
+            os.makedirs(os.path.join(d, ad, 'tests', 'yuk'))
+            for f in dosyalar:
+                open(os.path.join(d, ad, 'tests', 'yuk', f), 'w').close()
+        env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'senaryosuz': {'tur': ['statik']}, 'klonsuz': {'tur': ['vps']}}
+        self.assertEqual(kapsam.senaryo_dumansiz(env, d), ['eksik'])
+
     def test_kurulum_belgesi_docs_klasorunde(self):
         # Sorgu Haritası rehberi docs/KURULUM.md'de tutuyordu; yalnız kök ve kurulum/ aranınca yanlış bulgu çıkıyordu.
         d = tempfile.mkdtemp()
