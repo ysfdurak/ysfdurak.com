@@ -4561,6 +4561,105 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** Karar sonrası saati oynatan test (`tests/kararlar.test.js` düzeninde).
 **Anahtar:** vardiya sınırı, erken gelme, kontrol listesi, fazla mesai, forklift
 
+### Destek Merkezi: başarılı giriş ağ (IP) sayacını sıfırlıyordu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** `server/main.mjs` › `/api/login` (`loginAttempts.delete(key)` başarılı girişte).
+**Ne oldu:** Aynı adresten 29 yanlış denemeden sonra kendi hesabıyla doğru giriş yapan biri ağ sayacını sıfırlayıp 30 yeni tahmin hakkı kazanıyordu; ağ sınırı kendi hesabı olan saldırgana karşı işlemiyordu.
+**Kök neden:** Sayaç "başarısız deneme" değil "art arda başarısız deneme" gibi yazılmıştı.
+**Nasıl yakalandı:** "Doğru parola ağ sınırında da geçsin" kararını uygularken sınırın akışı okundu.
+**Düzeltme:** Başarılı giriş ağ sayacına dokunmaz; ağ sınırı yalnız yanlışları durdurur, doğru parola geçer (aynı PR).
+**Kural:** Kaba kuvvet sayacı başarılı işlemle sıfırlanmaz; sıfırlama yalnız pencere dolunca olur.
+**Koruma:** `tests/kararlar-19-aralik.test.mjs` › "ağ (IP) sınırı dolunca doğru parola yine girer, yanlış parola 429 alır" (son satır), her PR'da.
+**Anahtar:** giriş sınırı, IP, sayaç sıfırlama, kaba kuvvet
+
+### Duruş: i̇ngilizce Excel formunda NIOSH çarpanları metin yazılıyordu
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** Görevler › NIOSH › Rapor oluştur › Excel (İngilizce sayfa); `tools/i18n/source.html` › basılı form hücre yazıcısı `hucre`.
+**Ne oldu:** İngilizce Excel'de HM, VM, DM, AM, FM, CM çarpanları (T10–T15) "0.83" gibi metin hücresi olarak yazıldı; Excel'de toplanamaz, yeşil üçgen uyarısı çıkar. Türkçede doğru (sayı).
+**Kök neden:** Sayı tanıma deseni yalnız virgüllü ondalığı (`0,83`) tanıyordu; İngilizce derleme ondalığı noktayla yazınca hücre metin kaldı.
+**Nasıl yakalandı:** Ortak ekran testinin `dosya` bölümü bu projede ilk kez koşturulunca (kullanıcı kararı: ekran testi kurulsun).
+**Düzeltme:** Desen `[.,]` ondalığı kabul eder; değer `+c.t.replace(',','.')` ile sayı yazılır.
+**Kural:** İki dilli projede kendi Excel yazıcısının sayı tanıması her iki dilin ondalık ayırıcısını kabul eder; indirilen dosya iki dilde de denetlenir.
+**Koruma:** `durus-ergonomi/tests/ekran/ekran.json` › `dosya` (Yöntem formu Excel, TR ve EN), `kontroller.yml` her PR'da.
+**Anahtar:** Excel, metin sayı, ondalık nokta, İngilizce, basılı form, NIOSH
+
+### İvme: Üç test "bugün"ü UTC günüyle alıyordu (tekrar: 371)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** `tests/round8.test.ts`, `tests/round10.test.ts`, `tests/round11.test.ts` › `const today = new Date().toISOString().slice(0, 10)`.
+**Ne oldu:** Yeni kural ("yeni aksiyon bugünden önce olamaz") Türkiye gününe göre denetliyor. Testler aksiyonu UTC günüyle açıyordu. 21:00–24:00 UTC arasında UTC günü Türkiye gününün bir gün gerisinde kalıyor ve bu üç test kırmızıya dönüyordu. Ürün kodu doğru.
+**Kök neden:** 371 numaralı kayıttaki düzeltme yalnız `dashboard.test.ts`'e yapılmıştı. Aynı kalıp başka test dosyalarında kalmıştı.
+**Nasıl yakalandı:** Kuralı yazarken testlerdeki tarih kaynakları tarandı.
+**Düzeltme:** Üç testte "bugün" Türkiye günüyle alınıyor (`Date.now() + 3 saat`, `todayTR` ile aynı). Bu PR'a dahil: https://github.com/ysfdurak/ivme-oneri-kaizen/pull/89
+**Kural:** Bir tarih kuralı eklenince "bugün" üreten bütün testler aranır (`grep "new Date().toISOString().slice(0, 10)" tests`).
+**Koruma:** Otomatik değil. Gece CI'ı (21:00 UTC sonrası) yakalar. Kalıbı tarama kuralına çevirmek ayrı iş olarak öneriliyor.
+**Anahtar:** utc, todayTR, gece-testi, tekrar
+
+### Kesit Excel: işlev şartı olan 251 alıştırmanın 176'sında şart soru metninde yok
+**Etiket:** proje=kesit-excel · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** `docs/icerik/*.js` › alıştırmaların `gerekli` alanı ile `soru` metni (ör. m1-d9/a1 TRANSPOSE, m2-d4/a1 IFERROR, m3-d6/a1 SWITCH)
+**Ne oldu:** Denetçi `gerekli` işlevi kullanmayan doğru cevabı reddediyor; işlev soru metninde geçmiyor, yalnız sorunun altındaki "Kullanılacak işlev" notunda yazıyor.
+**Kök neden:** m9-d1/e1'deki bulgu (karar verildi, düzeltildi) tek örnek değil; şart metne değil nota bağlanmış.
+**Nasıl yakalandı:** m9-d1/e1 kararını uygularken bütün `gerekli`'li alıştırmalar tarandı.
+**Düzeltme:** Yapılmadı (karar yalnız m9-d1/e1 içindi). Seçenek: "Kullanılacak işlev" notu yeterli sayılır mı, yoksa soru metnine mi eklenir? Kullanıcıya sorulmalı.
+**Kural:** Yöntem şartı varsa soru metninde söylenir (defter).
+**Koruma:** Karar sonrası: `tests/kararlar-19-aralik.test.mjs`'deki m9-d1/e1 denetimi bütün alıştırmalara genişletilebilir.
+**Anahtar:** yöntem şartı, soru metni, gerekli
+
+### Sırdaş: claude.ai sayfasında örnek verideyken dil değişimi yazılan yanıtı örnek yanıtla eziyordu
+**Etiket:** proje=sirdas · tarih=2026-12-19 · ciddiyet=dusuk · bulan=claude · uygulanir=statik
+**Nerede:** `src/app.js` › `setLang` (claude.ai sayfası: dil sayfa içinde değişir, örnek veri `loadSample()` ile yeniden kurulur).
+**Ne oldu:** Sitedeki "dil değişince yanıt kayboluyor" bulgusunun (tur 2) ikinci yolu: sayfa yenilenmese de `loadSample()` yanıt kutusuna örnek yanıtı yazıyor, kullanıcının yazdığı yanıt siliniyordu.
+**Kök neden:** Örnek veri yeniden kurulurken kutunun kullanıcıya mı örneğe mi ait olduğuna (`#replyTag`) bakılmıyordu.
+**Nasıl yakalandı:** Karar uygulanırken dil değişiminin iki yolu (site: sayfa yenilenir; claude.ai: sayfa içi) ayrı ayrı okundu.
+**Düzeltme:** `setLang` kullanıcının yazdığı yanıtı saklar, örnek yüklendikten sonra geri koyar. Sitede yenileme öncesi onay sorulur (1.3.2).
+**Kural:** Dil değişiminin her yolu (yenileme, sayfa içi yeniden kurma) "kullanıcının yazdığı silinmez" kuralıyla ayrı denenir.
+**Koruma:** Site yolu `test/ekran/ekran.json` › taslak (TR→EN, EN→TR), her PR'da. claude.ai yolu otomatik değil: `dist/artifact.html` kütüphaneleri jsDelivr'den aldığı için CI'da açılmıyor.
+**Anahtar:** dil değişimi, taslak, loadSample, artifact
+
+### Sorgu Haritası: ortak motor yüklenemeyince Power BI'lı klasör taraması sessizce boş kalıyordu
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-19 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** `web/js/job.js` › `prepareJob` (`await ortakYukle()`), `web/js/worker.js`.
+**Ne oldu:** `web/js/ortak/core.js` yüklenemezse (ağ kesintisi, içerik engelleyici; denemede istek engellendi) işçi hata verdi, ekranda ne sonuç ne ileti çıktı; SQL tarafı dahil hiçbir sonuç gelmedi.
+**Kök neden:** Motor yükleme hatası taramanın tamamını düşürüyordu; "basit hesaba düşer" yorumu yalnız Node yolunda doğruydu.
+**Nasıl yakalandı:** "Hesaplanamadı" kararı uygulanırken Playwright'ta `**/ortak/core.js` isteği engellenip klasör yüklendi.
+**Düzeltme:** Yükleme hatası yutulur, tarama yapılır, Power BI "kullanılmayan" sonucu "hesaplanamadı" olur (ekran, Markdown, Excel, MCP, komut satırı).
+**Kural:** İsteğe bağlı yüklenen modülün hatası ana işi düşürmez; yalnız o modüle bağlı sonuç "hesaplanamadı" olur ve kullanıcıya söylenir. Tembel yüklenen her modül engellenmiş istekle bir kez denenir.
+**Koruma:** `tests/ekran/motor_yok_testi.py` (eski kodda sekme hiç gelmedi), `tests/motor-yok.mjs`, her PR'da (`test.yml`, `mcp npm test`).
+**Anahtar:** tembel yükleme, dynamic import, worker, ortak motor, hesaplanamadı
+
+### Termin: eşzamanlılık bayrağı eşzamanlı (senkron) hesapta hiçbir isteği yakalayamıyordu
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=vps
+**Nerede:** `server/uygulama.ts` (MCP kapısı), `server/mcp.ts` › `hesapla`.
+**Ne oldu:** "Aynı anda en çok 1 ağır hesap" için konan sayaç, hesap olay döngüsünü tek parça tuttuğu için işe yaramıyordu: hesap sürerken gelen istek ancak hesap bitince kabul edilip okunuyor, sayaç çoktan inmiş oluyordu (üç eşzamanlı istekte 200/200/429). Bayrağı süreyle (20 ms) ya da birkaç döngü turu tutmak da ardışık çağıran istemciye (yanıtı alır almaz yeni araç) yanlış 429 verdi (15 ardışık istekte 5-8 tanesi).
+**Kök neden:** Node'da senkron CPU işi sürerken yeni bağlantı kabul edilmez/okunmaz; "aynı anda" ancak hesap olay döngüsüne dönerse gözlenebilir.
+**Nasıl yakalandı:** Kararı uygularken, sunucu ayrı süreçte koşturulan eşzamanlı ve ardışık istek denemesiyle.
+**Düzeltme:** Simülasyon adımlı (`simuleEtAdim`, `senaryoDeneAdim`, ~50.000 iş-turunda bir `setImmediate`); bayrak hesap bitince iner (PR ysfdurak/termin-olasiligi#36). Sonuç tek seferlik hesapla birebir aynı.
+**Kural:** İstek iş parçacığında koşan CPU işine eşzamanlılık sınırı konacaksa iş adımlı ya da ayrı iş parçacığında olmalı; sınır testi sunucuyu istemciden ayrı süreçte koşturur ve hem eşzamanlı hem ardışık istemciyle denenir.
+**Koruma:** tests/kararlar-19.test.ts › "aynı anda iki ağır hesap" ve "sayfa ve sağlık istekleri beklemez", her PR'da
+**Anahtar:** eşzamanlılık, olay döngüsü, 429, Monte Carlo, worker_threads
+
+### WDL: tarayıcı testi depodaki belge görsellerinin üzerine yazıyor
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-19 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** `tests/ui_smoke.py` (yerel koşu) → `docs/img/*.png` (18 dosya).
+**Ne oldu:** Kararları uygularken `ui_smoke.py` yerelde koşunca belge görselleri yeniden üretildi; `git add -A` ile PR #19'a girdi, ardından geri alındı. Görseller yalnız piksel farkıyla değişiyor ama her yerel koşu depoyu kirletiyor ve gözden kaçarsa ilgisiz PR'a belge değişikliği girer.
+**Kök neden:** Test, ekran görüntülerini geçici klasör yerine depodaki belge klasörüne yazıyor.
+**Nasıl yakalandı:** PR açıldıktan sonra commit dosya listesinde.
+**Düzeltme:** Bu PR'da yalnız geri alındı; testin çıktı klasörü değişmedi (ayrı iş).
+**Kural:** Test koşusu depodaki izlenen dosyaya yazmaz; görsel üretimi ayrı ve elle çalışan bir komuttur ya da çıktı klasörü ortam değişkeniyle seçilir.
+**Koruma:** Otomatik değil: önerilen koruma, CI'da testten sonra `git diff --exit-code docs/` adımı.
+**Anahtar:** ui_smoke, docs/img, ekran görüntüsü, kirli çalışma ağacı
+
+### Site: kesit Power BI: `tests/yolval.js` korumada anılıyor ama hiçbir CI işinde koşmuyordu
+**Etiket:** proje=kesit-powerbi · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** `kesit-powerbi` kaynak dalı, `.github/workflows/progress-quality.yml`
+**Ne oldu:** Defter kaydı "Doğrulayıcıların ders listesi c28'de kaldı" `tests/yolval.js`'i koruma diye gösteriyordu; iş akışı `hiddenval.js`, `artifact.cjs` vb. koşturuyor, `yolval.js`'i koşturmuyor.
+**Kök neden:** Korumayı yazan iş akışını değil yalnız test dosyasını ekledi; "koruma koşuyor mu" denetimi yoktu.
+**Nasıl yakalandı:** Yeni `hata-defteri-kontrol.py --canli` (koruma-ci denetimi) ilk koşusunda.
+**Düzeltme:** Kesit Power BI PR'ında iş akışına eklendi (aynı gün, kararlar-19-aralik).
+**Kural:** Korumada anılan test bir CI işinde koşar; defter denetimi bunu depolar arası doğrular.
+**Koruma:** `tools/hata_defteri_canli.py` (koruma-ci), site kontrolü `defter-depolar` işinde her PR'da.
+**Anahtar:** koruma, CI, yolval, koşmayan test
+
 ## Güvenlik ve gizlilik
 
 ### Çağrı açan herkes bütün kuyruğu ve risk haritasını görüyordu
@@ -6308,6 +6407,39 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Menüde olmayan ama adresle açılan ekran ya kapatılır ya menüye eklenir.
 **Koruma:** Karar sonrası `z1` taramasındaki "menüde değil ama açılıyor" denetimi ekran testine eklenir.
 **Anahtar:** menü, adres, salt okunur, kalıcı zimmet
+
+### Bütçe Sapması: tarayıcı demosu testinde "kapanan sekmenin dosyaları silinir" ana dalda da kırmızı
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** `tools/demo_tarayici_test.py` › "kapanan sekmenin dosyaları silinir"; `demo/bridge.js` › `oturum()` (Web Locks), `demo/worker.js` › `depoAc` temizliği.
+**Ne oldu:** `test.yml` › "Tarayıcı demosu uçtan uca" işi ana dalda (c6a956d, 18 Aralık 23:04) ve PR #52'de aynı satırla kırmızı: ilk sekme kapatılıp ikinci sekme hemen yenilenince kapanan sekmenin IndexedDB kaydı silinmiyor. Demo belgesi "kapanmış sekmelerin kayıtları bir sonraki açılışta silinir" diyor.
+**Kök neden:** Doğrulanmadı. Olası: kapanan sayfanın Web Locks kilidi tarayıcıda hemen bırakılmıyor; yenilenen sekme `locks.query()` ile onu hâlâ açık sayıyor (zamanlama).
+**Nasıl yakalandı:** PR #52'nin CI'ı kırmızı geldi; ana dalın son koşusu karşılaştırıldı.
+**Düzeltme:** Yapılmadı (bu PR'ın kapsamı dışında, kritik/yüksek değil). Öneri: temizlik bir sonraki açılışta da tekrar denensin ya da test kapanıştan sonra kilidin bırakılmasını beklesin.
+**Kural:** Ana dalda kırmızı kalan iş, sonraki her PR'ı da kırmızı gösterir; ilk kırmızıda ayrı kayıt açılır ve sahibi bilinir.
+**Koruma:** Mevcut test zaten kırmızı; ana dalda yeşile dönünce koruma yeniden çalışır.
+**Anahtar:** IndexedDB, Web Locks, sekme kapanışı, demo, flaky
+
+### Kalkan: anonim ramak kalanın tam saati müdürün denetim kaydından okunabiliyordu
+**Etiket:** proje=kalkan · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** `server/servis.js` › `denetimKaydi` (`bildirim_eklendi` satırı, `kim = anonim`).
+**Ne oldu:** Karar (anonim saat amir ve MCP'ye 15 dakikaya yuvarlanır) bildirim listesinde, risk kartında, haritada uygulanınca, müdürün Denetim ekranı aynı bildirimin milisaniyeli saatini bildirim numarasıyla birlikte vermeye devam ediyordu.
+**Kök neden:** Hassasiyet kuralı kaydı gösteren fonksiyona (bildirimOzet) kondu; aynı anı taşıyan ikinci tablo (denetim) ayrı yoldan okunuyordu.
+**Nasıl yakalandı:** Kararı uygularken aşma yolu taraması (aynı bilgiyi veren başka uç var mı).
+**Düzeltme:** Denetim listesinde anonim `bildirim_eklendi` satırının saati uzman dışındaki rollere aynı yuvarlamayla verilir (PR ysfdurak/kalkan#39).
+**Kural:** Bir alana konan gizlilik/hassasiyet kuralı, aynı olayın zamanını ya da kimliğini taşıyan her tabloda (denetim, fotoğraf, harita, dışa aktarma, kanca) aranır.
+**Koruma:** tests/kararlar-19.test.js › K19-2 (müdür denetim satırı yuvarlanmış, uzman tam), her PR'da
+**Anahtar:** anonimlik, zaman hassasiyeti, denetim kaydı, aşma yolu
+
+### Kalkan: web kancası anonim bildirimi geldiği anda gönderiyor (saat alıcı sistemde tam)
+**Etiket:** proje=kalkan · tarih=2026-12-19 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** `server/app.js` › `kanca.gonder('bildirim_alindi', …)`.
+**Ne oldu:** Kanca gövdesinde saat yok, ama olay bildirim anında gönderildiği için kurumun alıcı sistemi (ör. amirlerin okuduğu kanal) varış saatini tam görür; 15 dakikalık yuvarlama orada geçmez.
+**Kök neden:** Gerçek zamanlı bildirim, zamanı gizleme kararıyla doğası gereği çelişir.
+**Nasıl yakalandı:** Kararı uygularken aşma yolu taraması.
+**Düzeltme:** Açık; karar sorusu: anonim ramak kala kancası 15 dakikalık dilim sonunda toplu mu gitsin, yoksa kurum kanalı uzmana özel mi sayılsın?
+**Kural:** Zamanı gizlenen kaydın anlık bildirimi (kanca, e-posta, push) aynı soruyla değerlendirilir.
+**Koruma:** otomatik değil: ürün kararı bekliyor.
+**Anahtar:** anonimlik, web kancası, zaman
 
 ## Sunucu, yük ve yayın
 
@@ -8354,6 +8486,50 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Karar verilince yazılacak; o güne dek ön testin aynı adımı bu durumu her projede dener.
 **Koruma:** `tests/test_dokum_dosyasi.py` › `test_csv_olmayan_dosya_nedeniyle_reddedilir_ekran_tasmaz` (eski kodda kırmızı).
 **Anahtar:** sahte uzantı, ikili dosya, taşma, hata iletisi
+
+### Kesit Python: telefonda Dersler ve Pratik listesinde uzun kod adı 7–115 px taşıyordu
+**Etiket:** proje=kesit-python · tarih=2026-12-19 · ciddiyet=dusuk · bulan=claude · uygulanir=statik
+**Nerede:** `index.html` ve `kaynak/index.html` › `.litem b`, `.litem small`
+**Ne oldu:** "Metinleri dilimler, upper/strip/replace…" açıklaması 360 px'te kutusundan 115 px taştı.
+**Kök neden:** Boşluksuz kod adları kırılmıyordu.
+**Nasıl yakalandı:** Yeni ortak ekran testi (`duzen`).
+**Düzeltme:** `overflow-wrap:anywhere` (kesit-python#48/#49).
+**Kural:** Telefon genişliğinde taşma ölçülür (defter #480).
+**Koruma:** `tests/ekran/ekran.json` › duzen, CI `ekran` işi.
+**Anahtar:** taşma, telefon, liste
+
+### Kesit SQL: boş editörle "Kontrol et" hiçbir şey söylemiyordu
+**Etiket:** proje=kesit-sql · tarih=2026-12-19 · ciddiyet=dusuk · bulan=claude · uygulanir=statik
+**Nerede:** `index.html` › `submitEx`
+**Ne oldu:** Editör boşken "Kontrol et"e basınca ekranda hiçbir ileti çıkmıyordu (işlev sessizce dönüyordu).
+**Kök neden:** `if(!code.trim()) return;` kullanıcıya neden söylemiyordu.
+**Nasıl yakalandı:** Yeni ortak ekran testi (`bos` bölümü).
+**Düzeltme:** "Önce sorgunu yaz" iletisi (kesit-sql#49/#50).
+**Kural:** Gönderilmeyen işlem nedenini söyler.
+**Koruma:** `tests/ekran/ekran.json` › bos "Dokunulmamış alıştırma", CI `ekran` işi.
+**Anahtar:** boş form, sessiz ret, Kontrol et
+
+### Kesit SQL: telefonda uzun SQL adı ve yıldızlar liste satırını 4–13 px taşırıyordu
+**Etiket:** proje=kesit-sql · tarih=2026-12-19 · ciddiyet=dusuk · bulan=claude · uygulanir=statik
+**Nerede:** `index.html` › `.litem b`, `.litem small`, şema listesindeki `summary`
+**Ne oldu:** Dersler, Pratik ve Serbest çalışma ekranlarında 360 px'te "COUNT(*) / COUNT(sütun)…" gibi boşluksuz adlar ve zorluk yıldızları kutusundan taştı.
+**Kök neden:** Kırılmayan kod adı; dar ekranda satır aralıkları geniş.
+**Nasıl yakalandı:** Yeni ortak ekran testi (`duzen`).
+**Düzeltme:** `overflow-wrap:anywhere` ve 400 px altında daha dar satır aralığı (kesit-sql#49/#50).
+**Kural:** Telefon genişliğinde taşma ölçülür (defter #480).
+**Koruma:** `tests/ekran/ekran.json` › duzen, CI `ekran` işi.
+**Anahtar:** taşma, telefon, liste
+
+### Site: 5 Neden aracında yazılan boşluksuz uzun sözcük telefonda sayfayı 7.800 px taşırıyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** `src/styles/global.css` (`.ka-zincir li`, `.ka-soru`, `.ka-bas`, `.ka-kilcik`, `.ka-rpn`); `/tr/rehber/5-neden-balik-kilcigi/`, `/en/guides/fishbone-5-whys/`
+**Ne oldu:** "Neden?" alanına boşluksuz 600 harf yazılınca zincir maddesi, soru satırı, balık başı ve "Kök neden adayı" sonucu 390 px ekranda 1.500–7.800 px yana taştı.
+**Kök neden:** Ziyaretçinin yazdığı metni gösteren öğelerde kırılma kuralı yoktu; önceki testler bu aracın alanlarına uzun sözcük yazmıyordu.
+**Nasıl yakalandı:** Sitenin yeni ortak ekran testi (`tests/ekran/ekran.json`), şablona eklenen "uzun sözcük" denetimi.
+**Düzeltme:** Bu öğelere `overflow-wrap: anywhere; min-width: 0` (tablolara değil). ysfdurak.com, dal kararlar-19-aralik.
+**Kural:** Kullanıcının yazdığı metin görünen her yerde boşluksuz uzun sözcükle denenir (defter #38); denetim artık ortak ekran testinde, her PR'da.
+**Koruma:** `tests/ekran/ekran.json` › duzen "5 Neden" ve "5 Neden (EN)" (ortak `ekran_testleri.py` uzun sözcük denetimi), site kontrolü `altyapi` işinde her PR'da; eski CSS'te kırmızı denendi.
+**Anahtar:** taşma, uzun sözcük, 5 neden, balık kılçığı, hoyrat
 
 ## Claude'un çalışma ortamı
 
