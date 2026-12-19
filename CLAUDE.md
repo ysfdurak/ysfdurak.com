@@ -37,5 +37,6 @@ python3 tools/hata-defteri-kontrol.py && python3 tools/kitapcik-iddia-kontrol.py
 GH_CLI=1 python3 tools/hata-defteri-kontrol.py --canli --yerel /home/claude   # depolar arası: koruma CI'da koşuyor mu, düzeltme ana dalda mı (yeni aykırılık kırmızı)
 python3 tools/ogrenme-kitapcik.py   # kitapçık .md değiştiyse soru bankalarını yeniden üret (CI güncel olmasını denetler)
 python3 tools/hata-defteri-dizin.py   # hata defteri değiştiyse dizini yeniden üret (CI denetler)
+python3 tools/alan-haritasi.py   # defter ya da on-test değiştiyse alan haritasını yeniden üret (CI denetler); --bos: boş hücreler
 npm ci && npm run build && python3 scripts/test_sayfa_davranisi.py   # Playwright Chromium ister
 ```
