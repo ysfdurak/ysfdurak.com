@@ -6543,6 +6543,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
 ### İstatistik arşivi bir uç reddedilince topladığı her şeyi atıyordu; sırayla toplama süre sınırına dayandı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `araclar/istatistik/arsiv.py`, `sablonlar/istatistik/arsiv.yml` (19 Aralık 2026)
 **Ne oldu:** Jeton eklendikten sonra trafik uçları 33 depoda da 403 döndü (jetonda Administration okuma izni yok). Araç paket, Release ve yıldız verisini toplamıştı ama çıkış kodu 1 olduğu için "Kaydet" adımı çalışmadı, hiçbiri kaydedilmedi. Aynı çalışma 29 dakika sürdü; sınır 30 dakikaydı.
 **Kök neden:** İş akışı "eksik" ile "hiç yok" durumunu ayırmıyordu. Depolar sırayla, her istekten sonra 0,2 sn beklenerek toplanıyordu.
