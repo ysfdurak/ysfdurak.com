@@ -5636,6 +5636,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py` (`site-kontrolu.yml`, her PR'da): yalnız statik kayıt 0 uygulama isteği verir, 19 Aralık'ın Nabız dökümünde `POST /v1/kontrol` olası ret diye çıkar, `ret_alani`'na yazılınca çıkmaz. `calistir.sh` geçersiz ölçümde 1 ile biter.
 **Anahtar:** geçersiz ölçüm, istek sayısı, statik kayıt, giriş, 409, ret_alani, oynatma, yük testi, Emanet, Nabız
 
+### Ortak ölçüm düğmesi telefonda altbilgiyi taşırdı: taşma ölçüsü innerWidth'e göreydi
+**Etiket:** proje=ysfdurak.com, kivilcim-zihin-oyunlari · tarih=2026-12-19 · ciddiyet=orta · bulan=canli-izleme · uygulanir=hepsi
+**Nerede:** Ortak ölçüm servisi `sunucu/olcum/public/olcum.js` → `yerBul()` (geri bildirim düğmesinin yeri) · Kıvılcım canlı sitesi
+**Ne oldu:** Görsel fark testi Kıvılcım'da telefonda yatay taşma buldu: sayfa 390 px yerine 436 px. Rapor "taşan: span, circle, circle" diyordu; yerelde yeniden üretilemedi.
+**Kök neden:** Ölçüm servisinin düğmesi yalnız resmî adreste yüklenir; üst çubukta yer bulamayınca altbilgiye girer, sayfayı taşırırsa geri çekilir. Taşma `scrollWidth - window.innerWidth` ile ölçülüyordu. Telefonda sayfa taşınca `innerWidth` de taşan genişliğe büyür, fark hep 0 çıkar; düğme Kıvılcım'ın neredeyse dolu, tek satırlık altbilgisinde kaldı. Masaüstü testleri ve viewport'suz deneme sayfası bunu göstermiyordu. Raporda düğmenin kendisi (gölge DOM'lu, yazısız `span`) ve kesilen süs SVG'leri (`circle`) adsız görünüyordu.
+**Nasıl yakalandı:** Görsel fark testi (`gorsel-fark.yml`); rapor ayrıntılandırılıp dal üzerinde yeniden koşturulunca taşan öğenin altbilgideki yazısız `span` olduğu, yerelde servis betiği yüklenince de aynı taşma görüldü.
+**Düzeltme:** Ekran genişliği `document.documentElement.clientWidth`'ten okunur (yerleşimdeki bütün genişlik karşılaştırmaları). Görsel fark raporu taşan öğenin sağ kenarını, iki atasını ve metnini yazar; taşmayı kesen kutunun içindeki öğeleri ayıklar.
+**Kural:** Telefonda taşma `scrollWidth - clientWidth` ile ölçülür, `innerWidth` ile değil. Yalnız resmî adreste yüklenen kod (ölçüm, analiz) yerel ekran testinde de yüklenmiş hâliyle denenir. Bulgu raporu, öğeyi sayfayı açmadan bulduracak kadar ayrıntılı yazar.
+**Koruma:** `sunucu/olcum/test/tarayici_alt_cubuk_test.py` senaryo 5 (`site-kontrolu.yml`, her PR'da): viewport'lu telefon sayfasında neredeyse dolu, tek satırlık altbilgi düğmeyle taşmaz; eski kodda 177 px taştığı doğrulandı. Görsel fark testi her gece. Açık iş: aynı ölçü kurum şablonu `sablonlar/geri-bildirim/geri-bildirim.js`'te ve 24 proje kopyasında duruyor; şablon değişince kopyalar `tara.py` → `kopya-sapma` ile eşitlenmeli.
+**Anahtar:** yatay taşma, innerWidth, clientWidth, telefon, ölçüm düğmesi, altbilgi, görsel fark, gölge DOM, Kıvılcım
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı
