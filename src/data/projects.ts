@@ -1615,7 +1615,7 @@ export const PROJECTS: Project[] = [
       problem:
         'Power BI, SQL ya da Python öğrenen biri gerçek şirket verisini kullanamaz; hazır örnek veri setleri ise ya yabancıdır (dolar, ABD eyaletleri, Black Friday), ya tek tablodur, ya da tablolar birbirini tutmaz: kargo siparişten önce teslim edilmiştir, iade edilen sipariş hiç teslim edilmemiştir. Veri temizleme alıştırması için kirli veri bulunsa bile hangi hücrenin neden yanlış olduğunu söyleyen bir cevap yoktur.',
       solution: [
-        'Üç senaryo: e-ticaret (8 tablo), depo operasyonu (6 tablo) ve İK (6 tablo); küçük, orta, büyük ya da özel boyut',
+        'Üç senaryo: e-ticaret (8 tablo), depo operasyonu (6 tablo) ve İK (7 tablo); küçük, orta, büyük ya da özel boyut',
         'Tutarlı: her yabancı anahtar karşılığını bulur, tarih sırası mantıklıdır; bütünlük kontrolleri üretimden sonra çalışır ve ekranda gösterilir',
         'Türkiye’ye uygun: illere TÜİK nüfusuyla dağılım, bayramlar ve resmî tatiller, Efsane Cuma ve 11.11, bölgeye göre kargo süresi, İş Kanunu’na göre izin hakkı, ...9,90 fiyatlar ve enflasyon',
         'Ayarlanabilir dönem, mevsimsellik ve senaryo ayarları; “Doğrulama” sekmesi hedef ile gerçekleşeni yan yana koyar',
@@ -1630,7 +1630,7 @@ export const PROJECTS: Project[] = [
       problem:
         'Someone learning Power BI, SQL or Python cannot use real company data, and ready-made sample data sets are either foreign (dollars, US states, Black Friday), a single table, or internally inconsistent: a shipment delivered before the order, a return on an order that was never delivered. Even when dirty data can be found for cleaning practice, there is no answer saying which cell is wrong and why.',
       solution: [
-        'Three scenarios: e-commerce (8 tables), warehouse operations (6 tables) and HR (6 tables); small, medium, large or custom size',
+        'Three scenarios: e-commerce (8 tables), warehouse operations (6 tables) and HR (7 tables); small, medium, large or custom size',
         'Consistent: every foreign key finds its match and dates follow a sensible order; integrity checks run after generation and are shown on screen',
         'Built for Türkiye: customers spread across provinces by population, religious and public holidays, local shopping days, delivery time by region, leave entitlement under Turkish labour law, ...9.90 prices and inflation',
         'Adjustable period, seasonality and scenario settings; the “Validation” tab puts targets and actuals side by side',

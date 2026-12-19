@@ -142,7 +142,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
     document.querySelectorAll<HTMLButtonElement>('[data-kume-sec]').forEach((b) => b.addEventListener('click', () => { kume = b.dataset.kumeSec ?? ''; uygula(); }));
     suz.querySelector('input')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value.trim(); uygula(); });
     // Aramadan gelen #kayit bağlantısı: kartı vurgula
-    const hedef = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const hedef = location.hash ? document.getElementById((() => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } })()) : null;
     if (hedef?.classList.contains('rota-kart')) {
       const g = hedef.closest<HTMLElement>('.rota-grup');
       if (g?.classList.contains('kapali')) { g.classList.remove('kapali'); ac(g); }
