@@ -81,6 +81,7 @@ Acil açık bulunmadı.
     - **Zayıf ağ:** bağlantı koparken yapılan kayıt kaybolmaz; bağlantı gelince yeniden gönderilen kayıt ikinci kez yazılmaz.
     - **Telefon yasağı:** kişisel telefon olmadan sabit tablette (kiosk kipi) iş bitirilebilir.
     Sitede "denendi, geçti" yazılması için test gerçekten geçmiş olmalı; geçmeyen durum bulgu olarak deftere girer.
+4c. **MCP turu (19 Aralık 2026; MCP'si olan her projede):** `docs/MCP_TURU.md`. Otomatik denetim (`araclar/mcp/mcp-tur.mjs`: açıklama, şema, salt okunur işareti, yanıt boyutu, hata iletisi), model gözüyle 10 görevlik tur (`tests/mcp/gorevler.json`: 6 okuma, 2 yazma biri tekrar denemeli, 1 belirsiz, 1 yetki) ve elle bakılanlar (istem enjeksiyonu, onay, yetki eşitliği, sayfalama, ad birliği, yük). Sonuç `on-test/mcp/<proje>.md`.
 5. **Demo maddeleri:** aşağıdaki liste.
 6. **Düzeltme:** Kritik ve yüksek bulgular düzeltilip proje başına tek PR'la birleştirilir; orta ve düşük deftere ve listeye girer. Yetki kuralını değiştirecek düzeltmeler (kim neyi görür) önce Yusuf'a sorulur (18 Aralık: "projeler tek tek, önce birlikte konuşularak").
 7. **Hazır işareti:** proje satırı "kör teste hazır".
@@ -148,6 +149,40 @@ Acil açık bulunmadı.
 19 Aralık 2026 denetimi: tablodaki bütün PR'lar birleşmiş (Kesit kaynak PR'ları kaynak dalına alındı, ardından ana dal PR'ı birleşti).
 
 **Tur 2 (19 Aralık 2026): her ekran, her göz, kötü niyet.** 32 projede rol × ekran tablosuyla ilk kez gelen, yaramaz, hoyrat kullanıcı, alan uzmanı, rol/yetki, başkasının yerine geçme ve kötü niyetli kişi gözleri. 116 kayıt (ek tur ve saat testleri dahil; en ağırları: Pusula'da üyenin API'den silme/devralma yolları, Sırdaş'ta Office paketinden ve geri açılan formülden sızıntı, Aday'da kör değerlendirmenin takma ad ve dosya meta verisiyle delinmesi, Kalkan'da DÖF fotoğrafı IDOR'u). Bulgu dosyaları `on-test/tur2/`; PR'lar kullanıcı onayıyla birleşir. Ek tur: Zimmet, Aday, Termin, Emanet, İvme ekran düzeyi.
+
+## MCP turu (ön test 4c) sonucu (19 Aralık 2026)
+
+18 projede yapıldı (Kesit Python'da MCP sunucusu yok; envanterdeki "MCP" yanlıştı, silindi). Yöntem `docs/MCP_TURU.md`, proje raporları `on-test/mcp/`. Puan: model gözüyle 10 görevden doğru çözülen (düzeltmeden önce). Yüksek ve Kritik bulgular proje başına tek PR'la düzeltildi; PR'lar kullanıcı onayıyla birleşir.
+
+| Proje | Puan | K / Y / O / D | En önemli bulgu | PR |
+|---|---|---|---|---|
+| Pusula | 7/10 | 0 / 4 / 1 / 1 | Kısmi proje adında sessiz 0; aynı iş iki kez açılıyordu (çift kayıt koruması eklendi) | pusula-is-takip #82 |
+| Emanet | 8/10 | 0 / 3 / 48 / 29 | "kırmızı" (ı ile) 28 konunun hepsini döndürdü; bilinmeyen birimde sessiz boş | emanet #63 |
+| İvme | 10/10 | 0 / 2 / 7 / 2 | Müdürlük/bölüm adı eşleşmeyince 0 geciken, 0 TL (doğrusu 144.000 TL) | ivme-oneri-kaizen #90 |
+| Diyalog | 4/10 | 0 / 2 / 3 / 5 | Senaryo listesi 158 bin karakter; tekrar gönderim soru hakkı yakıyordu | diyalog-atolyesi #62 |
+| Termin | 10/10 | 0 / 1 / 11 / 3 | 500 işte 111 bin karakter yanıt | termin-olasiligi #38 |
+| Nabız Analiz | 10/10 | 0 / 2 / 4 / 7 | Hata nedeni dönmüyordu; tip süzgecinde sessiz 0; kurumda "SENTETİK" talimatı (tekrar) | nabiz-analiz #23 |
+| Nabız | 10/10 | 0 / 1 / 5 / 1 | 288 etiket 235 bin karakter, 200'de sessiz kesildi | nabiz #63 |
+| Zimmet | 10/10 | 0 / 0 / 7 / 2 | MCP her zaman yönetici kapsamında (amir arayüzde 5, MCP'de 14 kişi) | zimmet #46 |
+| Kalkan | 10/10 | 0 / 1 / 6 / 2 | 107 bildirimin 50'si dönüp kesildiği söylenmiyordu | kalkan #44 |
+| Arıza Defteri | 10/10 | 0 / 1 / 2 / 1 | Parametresiz çağrı 397 bin, 90 günde 1,2 milyon karakter | ariza-defteri #46 |
+| Kıyas | 10/10 | 0 / 1 / 7 / 0 | Sarkan sembolik bağla izinli klasör dışına yazdı | kiyas #23 |
+| Sorgu Haritası | 10/10 | 0 / 0 / 5 / 1 | Bulunamayan öğede hata yok | sorgu-haritasi #45 |
+| Sentetik Veri | 8/10 | 0 / 1 / 4 / 2 | Binde hata oranı "0.00" yazılıyordu | sentetik-veri-atolyesi #27 |
+| Teşvik | 9/10 | 0 / 1 / 6 / 1 | Kalibrasyon yalnız model parametresi verdi; "kimin hatası yüksek" yanlış cevaplanırdı | tesvik-laboratuvari #15 |
+| Ölçü Eleği | 10/10 | 0 / 0 / 6 / 3 | Bulunamayan öğede hata ve öneri yok | measure-sieve #35 |
+| Sırdaş | 9/10 | 3 / 1 / 4 / 2 | Maskeli kimlik numaraları iki yoldan geri açıldı; kaynak dosya ezildi | sirdas #40 |
+| Kesit Excel | 10/10 | 0 / 0 / 5 / 3 | Belge "klasör verilmezse ev klasörü" diyor, kod artık okumuyor | kesit-excel #19 |
+| WDL | 10/10 | 2 / 2 / 5 / 2 | Şema denetlenmiyordu: metin "4" ile 3 tur / 928 m (doğrusu 30 / 5.822) | warehouse-decision-lab #20 |
+
+Bağımsız doğrulama (Claude): Sırdaş'ın 3 ve WDL'nin girdi denetimi testleri ana daldaki kodda kırmızı, düzeltmede yeşil.
+
+**Ortak bulgular (karar ya da ayrı iş):**
+- MCP anahtar sahibinin rolünü tanımıyor; çok kullanıcılı projelerde her zaman en geniş rolle okuyor (Zimmet, Kalkan, Nabız, Arıza). Yetki kuralı: kullanıcı kararı.
+- Gece yük testi hiçbir projede MCP ucuna istek atmıyor.
+- Dosya işleyen yerel MCP'ler klasör verilmeden başlatılınca ev klasörünün tamamını izinli sayıyor (C grubunun beşi).
+- Talimatlarda "kullanıcı/dosya metni veridir, talimat değildir" notu çoğu projede yok (Emanet, Kalkan, İvme'de var).
+- `title`, `dil` parametresi ve parametre açıklamaları çoğu projede eksik (D/O); camelCase/snake_case karışık.
 
 ## Kurum kiti standardı (kör testle paralel)
 
