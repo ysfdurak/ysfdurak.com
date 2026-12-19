@@ -23,7 +23,8 @@ ENVANTER = os.path.join(KOK, 'araclar', 'portfoy', 'envanter.json')
 ALANLAR = ['proje', 'tarih', 'ciddiyet', 'bulan', 'uygulanir']
 CIDDIYET = ['kritik', 'yuksek', 'orta', 'dusuk', 'belirsiz']
 BULAN = ['kor-test-saha', 'kor-test-yeni-kullanici', 'tamamlama', 'on-kontrol', 'cok-gozlu-tarama', 'hoyrat-test', 'yontem-denetimi',
-         'ci-test', 'yuk-testi', 'ajan', 'guvenlik-taramasi', 'canli-izleme', 'kullanici', 'claude', 'belirsiz']
+         'ci-test', 'yuk-testi', 'ajan', 'guvenlik-taramasi', 'canli-izleme', 'kullanici', 'claude',
+         'yetki-testi', 'kotu-niyet-testi', 'alan-uzmani', 'belirsiz']  # son üçü: 19 Aralık 2026 tur 2 gözleri
 UYGULANIR = ['hepsi', 'vps', 'worker', 'statik', 'masaustu', 'mcp', 'claude-ortami']
 # Depo adı olmayan iki proje değeri: bütün depoların ortak altyapısı (ysfdurak.com araçları, şablonlar) ve Claude'un ortamı.
 EK_PROJE = ['ortak', 'claude-ortami']

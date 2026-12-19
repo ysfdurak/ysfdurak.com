@@ -138,6 +138,8 @@ Acil açık bulunmadı.
 | ysfdurak.com (site) | Hesaplayıcı hata iletisi telefonda taşıyordu (düzeldi). Sitedeki sayılar içerikle tutuyor. 1 soru | **Kör teste hazır** (18 Aralık 2026) | 0 K, 0 Y, 2 O, 1 D | C | genişlik | ysfdurak.com #419 (açık) |
 | (Yusuf'un sırasıyla doldurulur) | | | | | | |
 
+**Tur 2 (19 Aralık 2026): her ekran, her göz, kötü niyet.** 32 projede rol × ekran tablosuyla ilk kez gelen, yaramaz, hoyrat kullanıcı, alan uzmanı, rol/yetki, başkasının yerine geçme ve kötü niyetli kişi gözleri. 98 kayıt (en ağırları: Pusula'da üyenin API'den silme/devralma yolları, Sırdaş'ta Office paketinden ve geri açılan formülden sızıntı, Aday'da kör değerlendirmenin takma ad ve dosya meta verisiyle delinmesi, Kalkan'da DÖF fotoğrafı IDOR'u). Bulgu dosyaları `on-test/tur2/`; PR'lar kullanıcı onayıyla birleşir. Ek tur: Zimmet, Aday, Termin, Emanet, İvme ekran düzeyi.
+
 ## Kurum kiti standardı (kör testle paralel)
 
 Kararlar `docs/KURUMA_HAZIR.md` madde 8, 13, 14, 15'te. Uygulama:
