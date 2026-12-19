@@ -21158,7 +21158,7 @@
    ],
    "tekrar": false,
    "kural": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
-   "koruma": "`yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+   "koruma": "`yapilacaklar-esitle.yml` main'e yazmıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar. CLAUDE.md: liste aktarılırken canlı issue okunur.",
    "anahtar": [
     "ruleset",
     "branch protection",
