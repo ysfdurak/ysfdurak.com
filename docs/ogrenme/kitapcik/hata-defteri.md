@@ -8,15 +8,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
-### MCP aracı bilinmeyen ad için sessizce boş liste döndürdü: model "hiç yok" dedi
-**Etiket:** proje=pusula-is-takip, emanet · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
+### MCP aracı bilinmeyen ad için sessizce boş liste döndürdü: model "hiç yok" dedi (tekrar: İvme, Nabız Analiz)
+**Etiket:** proje=pusula-is-takip, emanet, ivme-oneri-kaizen, nabiz-analiz · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
 **Nerede:** Pusula `isleri_listele` (proje, ekip, sorumlu); Emanet `cagrilari_listele` (birim), `risk_haritasi` (sadece) (19 Aralık 2026)
 **Ne oldu:** "Emanet projesindeki açık işler" isteğinde model `proje: "Emanet"` gönderdi; gerçek ad "Emanet + Usta" olduğu için 0 iş döndü ve cevap "açık iş yok" olurdu. Emanet'te `sadece: "kırmızı"` (Türkçe ı) bilinmeyen değer sayılıp yok sayıldı: 4 kırmızı yerine 28 konunun hepsi döndü.
 **Kök neden:** Süzgeç parametresi serbest metindi; eşleşmeyen değer "süzgeç yok" ya da "hiçbir şey eşleşmedi" olarak sessizce işlendi. Arayüzde bu olmaz (açılır liste), model ise adı tahmin eder.
 **Nasıl yakalandı:** MCP turu (ön test 4c): canlı bağlayıcıyla model gözüyle görev turu.
-**Düzeltme:** Bilinmeyen ad/değer seçenekleri ve "Bunu mu demek istediniz" önerisini sayan hatayla döner; ad karşılaştırması büyük/küçük harf ve Türkçe harf duyarsız (pusula-is-takip #82, emanet #63).
+**Düzeltme:** Bilinmeyen ad/değer seçenekleri ve "Bunu mu demek istediniz" önerisini sayan hatayla döner; ad karşılaştırması büyük/küçük harf ve Türkçe harf duyarsız (pusula-is-takip #82, emanet #63, ivme-oneri-kaizen #90, nabiz-analiz #23).
 **Kural:** MCP'de süzgeç parametresi eşleşmezse boş sonuç değil açıklamalı hata döner; seçenekli parametre enum ya da Türkçe harfi katlayan doğrulamadan geçer. Boş sonuç yalnız gerçekten boşsa döner.
-**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` ve `emanet/tests/test_mcp_turu.py`, her PR'da; görev turu `tests/mcp/gorevler.json` (G6) ve yöntem `docs/MCP_TURU.md` §3.
+**Koruma:** `araclar/mcp/mcp-tur.mjs` → `sessiz-bos` (her salt okunur aracın süzgeç parametresine bilinmeyen değer gönderir, boş sonuç Y bulgusudur; ilk koşuda Emanet `risk_haritasi(birim)`'i ayrıca buldu); proje testleri `pusula-is-takip/tests/unit/taskCommands.test.js`, `emanet/tests/test_mcp_turu.py`. Tekrar: aynı gün İvme (`gecikenler` müdürlük, `kazanc_ozeti` bölüm, ivme-oneri-kaizen #90) ve Nabız Analiz (`ariza_turleri` tip, nabiz-analiz #23) MCP turunda çıktı; kural tek tek projede değil ortak araçta denetlenir.
 **Anahtar:** MCP, sessiz boş sonuç, süzgeç, ad eşleşmesi, enum, Türkçe harf, model, Pusula, Emanet
 
 ### MCP'de aynı "iş aç" çağrısı iki kez gelince iki iş açıldı

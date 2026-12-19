@@ -83,6 +83,29 @@ export function hataIletisiDenetle(ad, sonuc) {
   return b;
 }
 
+// Süzgeç gibi görünen metin parametreleri: bilinmeyen değer sessiz boş sonuç değil hata vermeli (hata defteri,
+// "MCP aracı bilinmeyen ad için sessizce boş liste döndürdü", 19 Aralık 2026: Pusula, Emanet, İvme, Nabız Analiz).
+const SUZGEC_ADI = /^(proje|ekip|sorumlu|kisi|kişi|birim|durum|sadece|tip|tur|tür|bolum|bölüm|mudurluk|müdürlük|kategori|konu|depo|ekipman|alan|vardiya|lokasyon|rol|seviye|team|project|status|assignee)$/i;
+export function suzgecParametreleri(t) {
+  const oz = (t.inputSchema && t.inputSchema.properties) || {};
+  const zorunlu = new Set(t.inputSchema?.required || []);
+  return Object.entries(oz).filter(([ad, tanim]) => !zorunlu.has(ad) && !tanim?.enum && (tanim?.type === 'string' || (tanim?.anyOf || []).some(x => x.type === 'string'))
+    && (SUZGEC_ADI.test(ad) || /\bname or id\b|ad(ı)? (ya da|veya) (kimli|numara)|\|/i.test(tanim?.description || ''))).map(([ad]) => ad);
+}
+
+export function sessizBosMu(sonuc) {
+  if (sonuc?.isError) return false;
+  const metin = (sonuc?.content || []).map(c => c.text || '').join('');
+  try {
+    const v = JSON.parse(metin);
+    if (Array.isArray(v)) return v.length === 0;
+    if (!v || typeof v !== 'object') return false;
+    if (v.toplam === 0) return true;
+    const listeler = Object.values(v).filter(Array.isArray); // özet nesneleri dolu olabilir; asıl liste boşsa sessiz boş
+    return listeler.length > 0 && listeler.every(l => l.length === 0);
+  } catch { return /^\s*(\[\]|\{\s*\})\s*$/.test(metin) || metin.trim() === ''; }
+}
+
 function yanlisParametre(t) {
   const oz = (t.inputSchema && t.inputSchema.properties) || {};
   const ilk = Object.keys(oz)[0];
@@ -146,6 +169,13 @@ async function ana() {
           if (n > ESIK.yanitCiddi) bulgular.push({ ciddiyet: 'Y', arac: t.name, kod: 'yanit-buyuk', mesaj: `Varsayılan çağrı ${n} karakter (~${Math.round(n / 4)} jeton): sayfalama ya da özet gerekir` });
           else if (n > ESIK.yanitUyari) bulgular.push({ ciddiyet: 'O', arac: t.name, kod: 'yanit-buyuk', mesaj: `Varsayılan çağrı ${n} karakter (~${Math.round(n / 4)} jeton)` });
         } catch (e) { bulgular.push({ ciddiyet: 'Y', arac: t.name, kod: 'cagri-coktu', mesaj: `Parametresiz çağrı istisna attı: ${String(e.message).slice(0, 120)}` }); }
+      }
+      for (const p of suzgecParametreleri(t)) {
+        try {
+          const s = await client.callTool({ name: t.name, arguments: { [p]: 'zz-olmayan-deger-mcp-turu' } });
+          if (sessizBosMu(s)) bulgular.push({ ciddiyet: 'Y', arac: t.name, kod: 'sessiz-bos', mesaj: `"${p}" bilinmeyen değerle hata vermedi, boş sonuç döndü (aday: elle doğrula; model "hiç yok" der)` });
+          else if (!s.isError) bulgular.push({ ciddiyet: 'O', arac: t.name, kod: 'suzgec-yok-sayildi', mesaj: `"${p}" bilinmeyen değerle hata vermedi, sonuç döndü (süzgeç yok sayılmış olabilir; aday)` });
+        } catch { /* protokol hatası da hatadır: model görür */ }
       }
       const yanlis = yanlisParametre(t);
       if (yanlis) {

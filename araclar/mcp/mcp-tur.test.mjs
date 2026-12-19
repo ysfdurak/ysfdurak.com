@@ -32,3 +32,19 @@ test('hata iletisi: yığın izi sızıntısı Y, hata olarak dönmemesi O', () 
 test('komut bölme tırnakları korur', () => {
   assert.deepEqual(sozdizimiBol('node "a b/server.mjs" /tmp/x'), ['node', 'a b/server.mjs', '/tmp/x']);
 });
+
+import { suzgecParametreleri, sessizBosMu } from './mcp-tur.mjs';
+
+test('süzgeç parametreleri: ad ya da açıklamadan seçilir; zorunlu, enum ve sayı olanlar seçilmez', () => {
+  const t = { inputSchema: { required: ['isId'], properties: { proje: { type: 'string' }, isId: { type: 'string' }, durum: { type: 'string', enum: ['a'] }, limit: { type: 'integer' }, kutu: { type: 'string', description: 'Team name or ID' }, sorun: { type: 'string' } } } };
+  assert.deepEqual(suzgecParametreleri(t).sort(), ['kutu', 'proje']);
+});
+
+test('sessiz boş: boş liste, toplam 0 ya da yalnız boş listeli nesne; hata ve dolu sonuç değil', () => {
+  const m = (x) => ({ content: [{ type: 'text', text: JSON.stringify(x) }] });
+  assert.ok(sessizBosMu(m([])));
+  assert.ok(sessizBosMu(m({ toplam: 0, isler: [] })));
+  assert.ok(sessizBosMu(m({ konular: [], ozet: 'x' })));
+  assert.ok(!sessizBosMu(m({ toplam: 1, isler: [{ id: 1 }] })));
+  assert.ok(!sessizBosMu({ isError: true, content: [{ type: 'text', text: 'Proje bulunamadı' }] }));
+});

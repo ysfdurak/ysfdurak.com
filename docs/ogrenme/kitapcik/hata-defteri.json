@@ -3,11 +3,13 @@
  "kayitlar": [
   {
    "sira": 1,
-   "baslik": "MCP aracı bilinmeyen ad için sessizce boş liste döndürdü: model \"hiç yok\" dedi",
+   "baslik": "MCP aracı bilinmeyen ad için sessizce boş liste döndürdü: model \"hiç yok\" dedi (tekrar: İvme, Nabız Analiz)",
    "bolum": "Ürün ve iş mantığı",
    "proje": [
     "pusula-is-takip",
-    "emanet"
+    "emanet",
+    "ivme-oneri-kaizen",
+    "nabiz-analiz"
    ],
    "tarih": "2026-12-19",
    "ciddiyet": "yuksek",
@@ -17,7 +19,7 @@
    ],
    "tekrar": false,
    "kural": "MCP'de süzgeç parametresi eşleşmezse boş sonuç değil açıklamalı hata döner; seçenekli parametre enum ya da Türkçe harfi katlayan doğrulamadan geçer. Boş sonuç yalnız gerçekten boşsa döner.",
-   "koruma": "`pusula-is-takip/tests/unit/taskCommands.test.js` ve `emanet/tests/test_mcp_turu.py`, her PR'da; görev turu `tests/mcp/gorevler.json` (G6) ve yöntem `docs/MCP_TURU.md` §3.",
+   "koruma": "`araclar/mcp/mcp-tur.mjs` → `sessiz-bos` (her salt okunur aracın süzgeç parametresine bilinmeyen değer gönderir, boş sonuç Y bulgusudur; ilk koşuda Emanet `risk_haritasi(birim)`'i ayrıca buldu); proje testleri `pusula-is-takip/tests/unit/taskCommands.test.js`, `emanet/tests/test_mcp_turu.py`. Tekrar: aynı gün İvme (`gecikenler` müdürlük, `kazanc_ozeti` bölüm, ivme-oneri-kaizen #90) ve Nabız Analiz (`ariza_turleri` tip, nabiz-analiz #23) MCP turunda çıktı; kural tek tek projede değil ortak araçta denetlenir.",
    "anahtar": [
     "MCP",
     "sessiz boş sonuç",
