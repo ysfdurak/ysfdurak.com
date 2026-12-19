@@ -40,6 +40,14 @@ ALANLAR = {
     'Erişilebilirlik': (r'eri[şs]ilebilir|ekran okuyucu|aria|kontrast|klavye', None),
     'Saha cihazı': (r'saha cihaz|eldiven|ortak cihaz|el terminali|zay[ıi]f a[ğg]', 'saha'),
     'Benimseme ve ölçüm': (r'kullan[ıi]m [öo]l[çc]|benimse|pilot|geri bildirim d[üu][ğg]', None),
+    # 19 Aralık 2026: bakış açıları turu (operasyon, yalın, İK, yazılımcı, analist, scrum master, UI/UX)
+    'Kesinti süreci (operasyon)': (r'kesinti|sistem [çc][öo]k|[çc]evrimd[ıi][şs][ıi]|ka[ğg][ıi]t|offline|ba[ğg]lant[ıi]s[ıi]z', 'saha'),
+    'Kayıt süresi ve dokunuş (yalın)': (r'dokunu[şs]|t[ıi]klama say|ad[ıi]m say|kay[ıi]t s[üu]resi|[çc]ift giri[şs]|israf', None),
+    'Devreye alma ve ayrılış (İK)': (r'e[ğg]itim|ilk g[üu]n|ayr[ıi]l[ıi][şs]|hesab[ıi] kapat|devret|PIN kilid', {'vps', 'worker'}),
+    'Canlı hata izleme (yazılımcı)': (r'canl[ıi]da hata|izleme|alarm|sa[ğg]l[ıi]k kontrol|kesinti izle|is-izleme', {'vps', 'worker'}),
+    'Tanım değişince eski rapor (analist)': (r'tan[ıi]m de[ğg]i[şs]|eski rapor|geriye d[öo]n[üu]k|form[üu]l de[ğg]i[şs]', None),
+    'Bitti tanımı (scrum)': (r'bitti tan[ıi]m|kabul kriter|hazır i[şs]areti', None),
+    'İlk kullanım (UI/UX)': (r'ilk kullan[ıi]m|kar[şs][ıi]lama|onboarding|bo[şs] durum|ilk a[çc][ıi]l[ıi][şs]|yeni kullan[ıi]c[ıi] tur', None),
 }
 
 
