@@ -276,7 +276,10 @@ class Kosu:
             uyardi = []
             s.on("dialog", lambda d: uyardi.append(d.type))
             alan = s.locator(k["alan"]).first
-            alan.click()
+            try:
+                alan.click(timeout=5000)
+            except Error:   # renklendirme katmanı (pre) üstteyse: kullanıcının tıklaması da alana gider, odak verilir
+                alan.focus()
             s.keyboard.type(k["deger"])
             s.wait_for_timeout(k.get("bekle", self.bekle))
             if olay == "yenile":
