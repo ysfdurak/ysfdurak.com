@@ -292,7 +292,7 @@ class Kosu:
             self.adimlar(s, k.get("geri_don", []))
             alan = s.locator(k["alan"]).first
             v = alan.evaluate("e => e.value ?? e.innerText") if alan.count() else None
-            if v != k["deger"] and not uyardi:   # sormak da kabul: kullanıcı kaybı bilerek seçer
+            if k["deger"] not in (v or "") and not uyardi:   # sormak da kabul; başlangıç kodu olan alanda yazılan, kodun içinde aranır
                 self.ekle("taslak", k["ad"], f"'{olay}' sonrası yazılan kayboldu (alan: {v!r})")
             s.context.close()
 
