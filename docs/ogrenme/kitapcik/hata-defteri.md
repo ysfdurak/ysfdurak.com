@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Dolap sayımı onay kutularıyla bakmadan "hepsi yerinde" yapılabiliyordu
+**Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Zimmet `web/app.js` › `SAYFALAR.sayim` (20 Aralık 2026)
+**Ne oldu:** Sayım ekranı dolapta olması gereken 13 ekipmanı listeleyip her birine onay kutusu koyuyordu. Yalın ölçümde iş 14 dokunuş çıktı; kullanıcı sorusu: kutuları dolaba bakmadan işaretlemek mümkün, sayım göstermelik kalır.
+**Kök neden:** Ekran "sistemin beklediğini doğrula" diye tasarlandı; kişiyi fiziksel kanıta (ekipmanı görmeye) zorlamadı ve beklenen listeyi önceden gösterdi.
+**Nasıl yakalandı:** Yalın ölçümün ilk sonuçları kullanıcıyla konuşulurken (alan uzmanı).
+**Düzeltme:** Kör sayım: liste ve beklenen sayı kayıttan önce gösterilmez; her ekipman okutulur ya da kodu elle yazılır; başka bölgenin, tanınmayan ve kullanım dışı kod iletisiyle reddedilir (zimmet #48).
+**Kural:** Sayım ve fiziksel doğrulama ekranı beklenen listeyi göstermez, her kalem için bir kanıt ister (okutma ya da elle kod/sayı); "hepsini işaretle" kısayolu konmaz.
+**Koruma:** `zimmet/tests/ekran/ekran.json` › "Kör sayımda…" (listede onay kutusu yok, okutulmayan eklenmez), her PR'da.
+**Türdeş:** Aynı "hepsi evet" riski taşıyan ekranlar arandı: Zimmet vardiya başı kontrol listesi, Nabız vardiya kontrolü, Kalkan periyodik kontrol; kullanıcıyla konuşulacak (sahada her madde ayrı bakılıyor mu).
+**Anahtar:** sayım, kör sayım, okutma, barkod, onay kutusu, göstermelik kontrol, yalın
+
 ### Vardiya amiri operasyonun ve bakımın ilk yöneticisi gibi kurulmuştu
 **Etiket:** proje=kalkan, nabiz, ariza-defteri, zimmet · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Kalkan `amir` rolü (DÖF yürütür), Nabız ve Arıza Defteri `sef` rolü (kırmızı etikete sorumlu atar, onaylar), Zimmet `amir` rolü (19 Aralık 2026)
@@ -6577,6 +6589,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Yük senaryosu yine arayüzün gerisinde kaldı: Kalkan'da DÖF açma adımı düşüyordu (tekrar)
+**Etiket:** proje=kalkan, zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=vps
+**Nerede:** Kalkan `tests/yuk/senaryo.py` › `dof_ac`; Zimmet ve Kalkan CI'ı (20 Aralık 2026)
+**Ne oldu:** DÖF formuna ikinci metin alanı (termin gerekçesi) eklenince senaryonun `textarea` seçicisi iki öğe buldu ve adım her denemede düştü; gece testinde İSG uzmanı personası DÖF açamıyordu. Yalın ölçüm kurulurken yakalandı. Senaryo duman testi 19 Aralık'ta ortak şablona alınmıştı ama Zimmet ve Kalkan'ın CI'ında hiç koşmuyordu.
+**Kök neden:** Şablon "diğer projelere taşınması açık iş" diye kalmıştı; taşınıp taşınmadığını denetleyen yoktu.
+**Nasıl yakalandı:** Yalın ölçüm için duman testi Kalkan'da ilk kez çalıştırıldı.
+**Düzeltme:** Seçici `.first` (ilk alan açıklama); duman testi ve yalın ölçüm Zimmet, Kalkan, Nabız CI'ında (zimmet #48, kalkan #47, nabiz #66).
+**Kural:** Yük senaryosu olan her proje, senaryo duman testini her PR'da koşar; ortak şablon taşınınca "açık iş" bırakılmaz, taşınmayan projeler listelenir.
+**Koruma:** `kalkan/.github/workflows/test.yml` ve `zimmet/.github/workflows/test.yml` › "Yük senaryosu duman testi ve yalın ölçüm", her PR'da.
+**Türdeş:** Senaryosu olan 8 proje arandı: Arıza Defteri, Nabız, Emanet'te CI'da koşuyordu; Zimmet ve Kalkan'a eklendi; Diyalog, İvme ve Termin'de henüz yok (yol haritası, yalın satırı).
+**Anahtar:** yük senaryosu, duman testi, seçici, strict mode, yalın ölçüm, CI
+
 ### Gece yük testi hiçbir projede MCP ucuna istek atmıyordu
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=mcp-turu · uygulanir=vps, mcp
 **Nerede:** `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, `projeler.json` (19 Aralık 2026)
@@ -8745,6 +8769,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** taşma, uzun sözcük, 5 neden, balık kılçığı, hoyrat
 
 ## Claude'un çalışma ortamı
+
+### sed ile satır sonuna eklenen yorum aynı satırdaki kodu yoruma aldı
+**Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
+**Nerede:** Zimmet `web/app.js` › kör sayım listesi (20 Aralık 2026, birleşmeden önce)
+**Ne oldu:** Tek satırlık bir ok işlevinin `{` sonrasına `sed` ile `// …` yorumu eklendi; aynı satırdaki `const e = …` yoruma döndü, sayfa "e is not defined" verdi. `node --check` sözdizimini geçti (kod yine geçerliydi), ekran testleri düzenlemeden önce koşmuştu; tarayıcı duman testi CI'da yakaladı.
+**Kök neden:** Küçük "son rötuş" düzenlemesinden sonra arayüz testi yeniden koşulmadı; sed satırın geri kalanını görmeden yazdı.
+**Nasıl yakalandı:** CI, tarayıcı duman testi (sayfa hatası).
+**Düzeltme:** Yorum ayrı satıra alındı; ekran testleri, duman testi ve senaryo yeniden koşuldu.
+**Kural:** Arayüz kodunda yorum ya da küçük değişiklik `sed` ile satır sonuna eklenmez (Edit ya da ayrı satır); arayüz dosyasına dokunan her düzenlemeden sonra en az duman testi yeniden koşar, "son rötuş" istisna değildir.
+**Koruma:** Projelerin CI'ındaki tarayıcı duman testi (`zimmet/tests/tarayici/duman_test.py`, sayfa hatası kırmızı); otomatik bir "sed yasağı" yok: düzenleme biçimi Claude'un çalışma alışkanlığıdır.
+**Türdeş:** yok: tek düzenlemeye özgü; aynı oturumdaki öteki sed düzenlemeleri (Kalkan, Nabız) testlerden sonra yapılmıştı ve testler geçti.
+**Anahtar:** sed, yorum, satır sonu, son rötuş, duman testi, sayfa hatası
 
 ### Haftalık radar Fabric Apps'i kaçırdı: kaynak listesi genel, pencere dar
 **Etiket:** proje=ortak · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
