@@ -52,6 +52,7 @@ jobs:
           git add veri RAPOR.md
           git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
           git commit -qm "Arşiv $(date -u +%F)"
+          git pull -q --rebase   # çalışma sürerken depoya başka bir değişiklik gelmiş olabilir
           git push -q
       - name: Sonuç
         if: steps.topla.outputs.kod != '0'
