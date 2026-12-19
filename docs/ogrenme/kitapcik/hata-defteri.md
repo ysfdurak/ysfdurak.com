@@ -6577,6 +6577,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Yük senaryosu yine arayüzün gerisinde kaldı: Kalkan'da DÖF açma adımı düşüyordu (tekrar)
+**Etiket:** proje=kalkan, zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=vps
+**Nerede:** Kalkan `tests/yuk/senaryo.py` › `dof_ac`; Zimmet ve Kalkan CI'ı (20 Aralık 2026)
+**Ne oldu:** DÖF formuna ikinci metin alanı (termin gerekçesi) eklenince senaryonun `textarea` seçicisi iki öğe buldu ve adım her denemede düştü; gece testinde İSG uzmanı personası DÖF açamıyordu. Yalın ölçüm kurulurken yakalandı. Senaryo duman testi 19 Aralık'ta ortak şablona alınmıştı ama Zimmet ve Kalkan'ın CI'ında hiç koşmuyordu.
+**Kök neden:** Şablon "diğer projelere taşınması açık iş" diye kalmıştı; taşınıp taşınmadığını denetleyen yoktu.
+**Nasıl yakalandı:** Yalın ölçüm için duman testi Kalkan'da ilk kez çalıştırıldı.
+**Düzeltme:** Seçici `.first` (ilk alan açıklama); duman testi ve yalın ölçüm Zimmet, Kalkan, Nabız CI'ında (zimmet #48, kalkan #47, nabiz #66).
+**Kural:** Yük senaryosu olan her proje, senaryo duman testini her PR'da koşar; ortak şablon taşınınca "açık iş" bırakılmaz, taşınmayan projeler listelenir.
+**Koruma:** `kalkan/.github/workflows/test.yml` ve `zimmet/.github/workflows/test.yml` › "Yük senaryosu duman testi ve yalın ölçüm", her PR'da.
+**Türdeş:** Senaryosu olan 8 proje arandı: Arıza Defteri, Nabız, Emanet'te CI'da koşuyordu; Zimmet ve Kalkan'a eklendi; Diyalog, İvme ve Termin'de henüz yok (yol haritası, yalın satırı).
+**Anahtar:** yük senaryosu, duman testi, seçici, strict mode, yalın ölçüm, CI
+
 ### Gece yük testi hiçbir projede MCP ucuna istek atmıyordu
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=mcp-turu · uygulanir=vps, mcp
 **Nerede:** `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, `projeler.json` (19 Aralık 2026)
