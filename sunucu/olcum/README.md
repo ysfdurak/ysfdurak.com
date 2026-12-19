@@ -43,6 +43,23 @@ Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, c
 
 Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
 
+## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)
+
+GitHub'ın indirme sayacı (Release dosyası, ghcr imajı) bizim doğrulama indirmelerimizi ve botları da sayar; "organik" sayının
+ne kadarının gerçek olduğu oradan anlaşılmaz (`araclar/istatistik/`). Bu yüzden `olcum.js` indirme bağlantısına tıklamayı
+kendiliğinden sayar, uygulamanın bir şey eklemesi gerekmez:
+
+- **Ne sayılır:** `github.com/ysfdurak/<depo>/releases…` (sürüm sayfası ya da dosya) → `indir:<depo>`; sayfanın kendi
+  indirme bağlantısı (`download` niteliği ya da `.exe .msi .zip .vsix .xlsm .xlam .apk .dmg .appimage .tar.gz`) →
+  `indir:<proje>`. Kaynak koduna, başka hesabın deposuna ve sıradan bağlantıya tıklama sayılmaz. Dosya adı gitmez.
+- **Kayıp olmaz:** tıklama gerçek etkileşim sayılır ve kuyruk hemen (beacon ile) gönderilir; sayfa GitHub'a geçse de olay ulaşır.
+- **Panel:** ana sayfada "İndirmeye gidenler": depo başına kişi, tıklama, hangi projeden (sayfadan) ve oturumun kaynağı
+  (google.com, linkedin.com, doğrudan). JSON: `/yonetim/indirme.json?gun=30`. Huni "Bir işlem yaptı" adımına girmez.
+- **Kapsamayanlar:** ölçümsüz "söz" projelerinin kendi sayfaları (Duruş, Sırdaş, Measure Sieve, ShiftFlow, Sorgu Haritası,
+  Kıyas…) ve GitHub'a doğrudan ya da GitHub aramasından gelenler. Bu projelerin indirmesi sitedeki proje sayfasından sayılır.
+  GitHub sayacıyla bu sayının farkı, o yollardan gelen indirme artı bizim ve botların indirmesidir.
+- **Testler:** `test/indirme.test.js`, `test/tarayici_indirme_test.py` (gerçek Chromium).
+
 ## Otomatik ziyaretler (8 Aralık 2026 güncellemesi)
 
 Tarayıcıdaki (`public/olcum.js` → `OTOMASYON`) ve sunucudaki (`src/uygulama.js` → `OTOMASYON`) otomatik araç listesi **birebir aynıdır**; test farklılaşmayı yakalar. Liste adında "bot" geçmeyen araçları da içerir: Search Console'un "dizine eklenmesini iste" ve "canlı URL'yi test et" denetimi (`Google-InspectionTool`) sayfayı telefon ve masaüstünde açıp etkileşim üretir; 8 Aralık'ta 26 sahte ziyaret ve sıfır süre yazmıştı. Search Console'dan istek gönderilen gün ziyaret sayıları buna göre okunur.
