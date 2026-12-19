@@ -111,6 +111,12 @@ class Toplama(unittest.TestCase):
         self.assertEqual(list(a["depolar"]), ["kiyas"])
         self.assertEqual(list(a["paketler"]), ["termin-olasiligi"])
 
+    def test_paralel_toplama_sirayi_ve_icerigi_korur(self):
+        depolar = [{"name": ad} for ad in ("zeta", "alfa", "mu")]
+        sonuc = arsiv.depolari_topla(SahteAg(), depolar, "2026-12-14", ["2026-12-13"], es_zamanli=3)
+        self.assertEqual(list(sonuc), ["alfa", "mu", "zeta"])
+        self.assertTrue(all(k["otomatik"]["2026-12-13"]["actions_is"] == 4 for k in sonuc.values()))
+
     def test_otomatik_klonlar_sayilir(self):
         k = arsiv.topla(SahteAg(), "2026-12-14", KENDI)["depolar"]["kiyas"]
         # iki çalışma × iki iş = 4; iki çalışma aynı commit'te: Workers bir kez

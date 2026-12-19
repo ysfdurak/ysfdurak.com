@@ -69,7 +69,7 @@ def paket_listesi_coz(metin, kullanici=KULLANICI):
 class Ag:
     """GitHub REST ve web sayfaları. Hata ayıklamak kolay olsun diye yalnız urllib."""
 
-    def __init__(self, jeton, bekle=0.2):
+    def __init__(self, jeton, bekle=0.05):
         self.jeton = jeton
         self.bekle = bekle
 
@@ -191,13 +191,23 @@ def denetim_calismalari(ag, kurallar, gunler):
     return sonuc
 
 
+def depolari_topla(ag, depolar, bugun, gunler, es_zamanli=6):
+    """Depolar birbirinden bağımsız: altı iş parçacığıyla toplanır. Sırayla toplamak 33 depoda ~30 dakika
+    sürüp iş akışının süre sınırına dayanıyordu (19 Aralık 2026). Saatlik API sınırı (5000) bunun çok üstünde."""
+    from concurrent.futures import ThreadPoolExecutor
+    sirali = sorted(depolar, key=lambda d: d["name"])
+    with ThreadPoolExecutor(max_workers=es_zamanli) as havuz:
+        sonuclar = list(havuz.map(lambda d: depo_topla(ag, d, bugun, gunler), sirali))
+    return {d["name"]: k for d, k in zip(sirali, sonuclar)}
+
+
 def topla(ag, bugun, kendi):
     gunler = [(dt.date.fromisoformat(bugun) - dt.timedelta(days=i)).isoformat() for i in range(2)]  # dün + bugün
     depolar = [d for d in ag.api_hepsi(f"/users/{KULLANICI}/repos?type=owner&per_page=100")
                if not d.get("private") and not d.get("fork") and not d.get("archived")]
     return {
         "surum": SURUM, "tarih": bugun,
-        "depolar": {d["name"]: depo_topla(ag, d, bugun, gunler) for d in sorted(depolar, key=lambda d: d["name"])},
+        "depolar": depolari_topla(ag, depolar, bugun, gunler),
         "paketler": paketleri_topla(ag),
         "paket_denetimi": denetim_calismalari(ag, kendi.get("kurallar", []), gunler),
     }
