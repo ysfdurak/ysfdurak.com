@@ -110,6 +110,17 @@ class Ag:
 
 # ---------------------------------------------------------------- toplama
 
+def hata_mesaji(e):
+    """GitHub'ın 403/404 gövdesindeki iletiyi kısaca ekler: izin eksiği ile sınır aşımını ayırt etmek için."""
+    try:
+        govde = e.read().decode("utf-8", "replace")
+        mesaj = json.loads(govde).get("message", "") if govde.strip().startswith("{") else govde
+    except Exception:  # gövde okunamazsa yalnız kod kalır
+        return ""
+    mesaj = " ".join(str(mesaj).split())[:80]
+    return f" ({mesaj})" if mesaj else ""
+
+
 def gun(zaman):
     return zaman[:10]
 
@@ -126,7 +137,7 @@ def depo_topla(ag, depo, bugun, gunler):
         try:
             return f()
         except urllib.error.HTTPError as e:  # bir uç kapalıysa öbürleri yine toplanır, rapora yazılır
-            hatalar.append(f"{ad}: HTTP {e.code}")
+            hatalar.append(f"{ad}: HTTP {e.code}{hata_mesaji(e)}")
             return varsayilan
 
     g = dene("ziyaret", lambda: ag.api(f"/repos/{tam}/traffic/views"), {"views": []})
