@@ -12,6 +12,10 @@ Denetlenen:
   5. Dizin (docs/ogrenme/kitapcik/hata-defteri.json) defterle güncel: `python3 tools/hata-defteri-dizin.py`.
   6. (19 Aralık 2026, --canli) Korumadaki test projenin ana dalında var ve bir CI işinde koşuyor; düzeltmeyi gösteren PR ya
      da dal ana dala girmiş (tools/hata_defteri_canli.py; bugünkü aykırılıklar tools/hata-defteri-taban.json'da).
+  7. (20 Aralık 2026'dan sonraki kayıtlar) **Türdeş:** satırı var: aynı hata türündeki hangi projelerde arandı, hangisinde
+     bulundu ve hangi PR'la düzeltildi; ya da "yok: <neden>" (yalnız bu projeye özgü). Neden (19 Aralık 2026): "kural
+     genelse türdeşlerde aynı gün ara" becerideydi ama denetlenmiyordu; defterde 35 tekrar kaydı birikti, Arıza Defteri'nin
+     "sentetik" düzeltmesi Nabız Analiz'de aranmamıştı.
 Çalıştırma: python3 tools/hata-defteri-kontrol.py [--canli [--yerel /home/claude] [--hepsi] [--taban]]
 """
 import os
@@ -24,6 +28,8 @@ from hata_defteri_etiket import DIZIN, denetle_etiket, projeler, uret  # noqa: E
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFTER = os.path.join(KOK, 'docs', 'ogrenme', 'kitapcik', 'hata-defteri.md')
 OTOMATIK = re.compile(r'test|tara\.py|\.ya?ml|\.sh\b|\.py\b|\.mjs\b|CI\b', re.I)
+TURDES_BASLANGIC = '2026-12-20'
+TARIH = re.compile(r'tarih=(\d{4}-\d{2}-\d{2})')
 BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
 
 
@@ -34,6 +40,10 @@ def denetle(metin, gecerli_proje=None):
         baslik = parca.split('\n', 1)[0].strip()
         hatalar.extend(denetle_etiket(baslik, parca, gecerli_proje))
         koruma = re.search(r'^\*\*Koruma:\*\*(.*)$', parca, re.M)
+        tarih = TARIH.search(parca.split('\n', 2)[1] if '\n' in parca else '')
+        turdes = re.search(r'^\*\*Türdeş:\*\*\s*(\S.*)$', parca, re.M)
+        if tarih and tarih.group(1) >= TURDES_BASLANGIC and not turdes:
+            hatalar.append(f'{baslik}: **Türdeş:** satırı yok (aynı türdeki projelerde arandı mı, nerede bulundu, hangi PR; ya da "yok: <neden>")')
         if not re.search(r'^\*\*Kural:\*\*', parca, re.M):
             hatalar.append(f'{baslik}: **Kural:** satırı yok')
         if not koruma:

@@ -73,3 +73,21 @@ class KontrolVeDizin(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TurdesSatiri(unittest.TestCase):
+    """19 Aralık 2026: yeni kayıt, aynı türdeki projelerde aranıp aranmadığını yazmadan girmez."""
+    YENI = IYI.replace('2026-12-18', '2026-12-21')
+
+    def hatalar(self, metin):
+        return [h for h in kontrol.denetle('# D\n\n### ' + metin, PROJE) if 'Türdeş' in h]
+
+    def test_yeni_kayitta_turdes_yoksa_hata(self):
+        self.assertTrue(self.hatalar(kayit(self.YENI)))
+
+    def test_yeni_kayitta_turdes_varsa_temiz(self):
+        self.assertFalse(self.hatalar(kayit(self.YENI) + '**Türdeş:** zimmet, kalkan arandı; kalkan\'da vardı (kalkan #45)\n'))
+        self.assertFalse(self.hatalar(kayit(self.YENI) + '**Türdeş:** yok: yalnız Pusula\'nın tekrar takvimine özgü\n'))
+
+    def test_eski_kayit_etkilenmez(self):
+        self.assertFalse(self.hatalar(kayit(IYI)))

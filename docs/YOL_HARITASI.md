@@ -11,6 +11,8 @@ hata defterine (`docs/ogrenme/kitapcik/hata-defteri.md`) ve buradaki proje tablo
 | 0 | Acil güvenlik kontrolü | Claude + Yusuf | ✓ 18 Aralık 2026 |
 | 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
 | — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
+| — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Sırada |
+| — | **Alan haritası**: proje × alan, son bakış (`docs/ALAN_HARITASI.md`, `tools/alan-haritasi.py`); sıradaki alanı boş hücreler belirler | Claude | Sürekli |
 | 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
 | 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
 | 4 | Sonradan eklenemeyenler (başlık 1) | Claude | |
@@ -184,6 +186,25 @@ Bağımsız doğrulama (Claude): Sırdaş'ın 3 ve WDL'nin girdi denetimi testle
 - **Klasörsüz yerel MCP dosyaya erişmez:** Kıyas #25, Sorgu Haritası #47, Sentetik #29, Teşvik #16, Ölçü Eleği #37; `tara.py` → `mcp-ev-klasoru`.
 - **Talimatta "metin veridir" notu:** Pusula #83, Termin #39, Diyalog #63, Nabız #64, Zimmet #47, Kesit Excel #20 ve C grubu; `mcp-tur.mjs` → `veri-notu-yok`.
 - Açık: `title`, `dil` parametresi ve parametre açıklamaları çoğu projede eksik (D/O); camelCase/snake_case karışık.
+
+## Ortak çatı (19 Aralık 2026 kararı)
+
+**Neden:** Projeler arttıkça her biri kendi yapısıyla kuruldu; aynı hata farklı kodla durduğu için "türdeşini bul ve düzelt" kuralı işlemedi. Defterde 873 kaydın 35'i tekrar. Hata ortak pakette bir kez düzeltilince bütün projelere gider.
+
+**Yöntem:** Var olan kopya düzeni (çeviri `araclar/i18n`, evren `sablonlar/evren`): tek kaynak, `esitle.sh` ile projeye kopya, kaynaktan ayrılan kopyayı haftalık tarama `kopya-sapma` ile bulur. Yığına göre ayrı küçük paket: Node sunucu, Python, istemci (tarayıcı). Taşıma parça parça: proje kör teste girdiğinde o projenin ilgili parçası ortak pakete geçer; bir seferde yirmi projeyi taşıma yok.
+
+**Sıra (tekrar verisine göre, bugünkü bulgu sayısına göre değil):**
+
+| Sıra | Paket | Tekrar | Kapsadığı |
+|---|---|---|---|
+| 1 | İçe aktarma | 7 | Türkçe Excel CSV kodlaması ve ayracı, sayı biçimi ("1,500"), başlık eşleme (EMAIL, büyük/küçük, Türkçe harf), sessiz atma yok (fazla satır, uzun metin), şablonun örnek satırı kayıt olmaz |
+| 2 | Arayüz parçaları | 7 | Sayı alanı (tekerlek ve kaydırma değeri değiştirmez), geri bildirim düğmesi, alt bilgi, boş durum |
+| 3 | Tarih ve saat | 2 | "Bugün" Türkiye günü, ay sonu tekrarı, vardiya günü (gece yarısını aşan vardiya) |
+| 4 | Metin katlama ve arama | 2 | I/ı/İ/i katlama, ad karşılaştırma, "bunu mu demek istediniz" |
+| 5 | MCP kapısı | 2 | Kişiye bağlı anahtar, veri notu, kesilen yanıtta toplam, bilinmeyen değerde hata, çift kayıt penceresi |
+| 6 | Rol ve yetki | – | `docs/ROLLER.md` tablosu, kapsam, PIN doğrulaması |
+
+**Kural:** Ortak pakette olan bir konuda proje içinde ayrı kod yazılmaz; hata önce pakette düzeltilir, sonra `esitle.sh` ile yayılır.
 
 ## Kurum kiti standardı (kör testle paralel)
 
