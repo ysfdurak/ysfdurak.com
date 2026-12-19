@@ -6542,6 +6542,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.
 **Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
+### GitHub Release elle çıkarılıyordu: üç projede Release, dolayısıyla Glama sürümü geride kaldı
+**Etiket:** proje=measure-sieve · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** measure-sieve, sirdas, sentetik-veri-atolyesi, kiyas, sorgu-haritasi · kurulum-kiti.yml / surum.yml iş akışları (19 Aralık 2026)
+**Ne oldu:** DURUM.md'de Measure Sieve 1.4.0, Sırdaş 1.3.2, Sentetik 0.5.1 yazarken son GitHub Release'ler 1.3.2, 1.2.6 ve 0.1.1'di. Glama yeni sürümü yalnız Release'ten aldığı için dizinde de eski sürüm duruyordu; kurum kurulum paketi de eskiydi.
+**Kök neden:** Release iş akışları yalnız elle (Run workflow) çalışıyordu; sürüm artırılırken çalıştırılması unutuldu.
+**Nasıl yakalandı:** Kullanıcı resmî kayıt düzeltildikten sonra "diğerleri nasıl güncellenecek" diye sordu; sürümler Release'lerle karşılaştırıldı.
+**Düzeltme:** Ortak statik kurulum kiti DURUM.md değişince kendiliğinden çalışıyor; yeni sürüm yoksa sessizce geçiyor, varsa Release oluşturuyor. Projelerin iş akışlarına `push` tetikleyicisi eklendi; geride kalan sürümler bir kez yayımlandı.
+**Kural:** Sürüm numarası değişince dışarıya giden her şey (Release, paket, dizin) kendiliğinden güncellenir.
+**Koruma:** `.github/workflows/statik-kurulum-kiti.yml` (push'ta "yayimla" çıktısı); projelerdeki kurulum-kiti.yml ve sorgu-haritasi surum.yml iş akışları (`paths: [DURUM.md]`).
+**Anahtar:** sürüm, Release, Glama, kurulum kiti, otomasyon
+
 ### Resmî MCP kayıt defteri elle güncelleniyordu, depo sürümünün gerisinde kaldı
 **Etiket:** proje=termin-olasiligi · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** termin-olasiligi, pusula-is-takip · mcp-kayit.yml iş akışı (19 Aralık 2026)

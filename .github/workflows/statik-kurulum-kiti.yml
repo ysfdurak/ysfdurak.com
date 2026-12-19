@@ -1,7 +1,7 @@
 # Statik (tarayıcıda çalışan) projeler için ortak kurulum kiti (Aralık 2026). Projeler kendi deposunda bu iş akışını çağırır:
 #
 #   # .github/workflows/kurulum-kiti.yml
-#   on: { workflow_dispatch: {} }
+#   on: { workflow_dispatch: {}, push: { branches: [main], paths: [DURUM.md] } }
 #   permissions: { contents: write }
 #   jobs:
 #     kit:
@@ -10,7 +10,8 @@
 #
 # Ne üretir (GitHub Release): <depo>-<sürüm>-web.zip (ölçüm/izleme çıkarılmış kurum kopyası + KURULUM.md + LICENSE.md ya da LICENSE (+ NOTICE) +
 # web.config + nginx-ornek.conf + DIS-BAGLANTILAR.md), <depo>-<sürüm>-kaynak.zip, SHA256SUMS.txt.
-# Sürüm: DURUM.md'deki "| **Sürüm** | X |" satırı; sayı değilse tarih (YYYY.AA.GG). Aynı sürüm yayımlandıysa durur.
+# Sürüm: DURUM.md'deki "| **Sürüm** | X |" satırı; sayı değilse tarih (YYYY.AA.GG). Elle çalıştırmada aynı sürüm hata verir;
+# DURUM.md değişince (push) yeni sürüm yoksa sessizce geçer, varsa Release oluşturur (Glama yeni sürümü buradan alır).
 # Paket betiği: araclar/kurulum/statik_paket.py · belge şablonu: sablonlar/kurulum-kiti/statik/KURULUM.md · docs/KURUMA_HAZIR.md
 name: Statik kurulum kiti (ortak)
 
@@ -60,16 +61,24 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          # Kendiliğinden (DURUM.md değişince) çalışmada: sürüm yoksa ya da zaten yayımlandıysa sessizce geç.
+          # Elle çalıştırmada eski davranış: aynı sürüm hata verir. Glama yeni sürümü GitHub Release'ten alır.
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            if [ -z "$S" ] || gh release view "v$S" >/dev/null 2>&1; then
+              echo "::notice::Yeni sürüm yok (${S:-DURUM.md'de sürüm yok}); yayın atlandı."; echo "yayimla=hayir" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           [ -n "$S" ] || S=$(TZ=Europe/Istanbul date +%Y.%m.%d)
           if gh release view "v$S" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış: DURUM.md sürümünü yükseltin"; exit 1; fi
           test -f "${{ inputs.kurulum }}" || { echo "::error::${{ inputs.kurulum }} yok (şablon: ysfdurak.com/sablonlar/kurulum-kiti/statik/KURULUM.md)"; exit 1; }
-          echo "surum=$S" >> "$GITHUB_OUTPUT"
+          echo "surum=$S" >> "$GITHUB_OUTPUT"; echo "yayimla=evet" >> "$GITHUB_OUTPUT"
       - name: Derleme
-        if: inputs.derle != ''
+        if: inputs.derle != '' && steps.s.outputs.yayimla == 'evet'
         env:
           DERLE: ${{ inputs.derle }}
         run: bash -c "$DERLE"
       - name: Paket
+        if: steps.s.outputs.yayimla == 'evet'
         env:
           AD: ${{ inputs.ad }}
           KLASOR: ${{ inputs.klasor }}
@@ -89,6 +98,7 @@ jobs:
             echo; echo "## Dış bağlantılar"; sed -n '/^|/,$p;/Dış adres yok/p' "$W/DIS-BAGLANTILAR.md"; } > notlar.md
           echo "C=$C" >> "$GITHUB_ENV"
       - name: GitHub Release
+        if: steps.s.outputs.yayimla == 'evet'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AD: ${{ inputs.ad }}
