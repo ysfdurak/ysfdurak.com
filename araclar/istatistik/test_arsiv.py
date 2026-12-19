@@ -293,7 +293,8 @@ class KendiIndirmeKaydi(unittest.TestCase):
 class SayaciSisirenOtomasyonYok(unittest.TestCase):
     """Koruma (hata defteri: "Kendi denetimimiz paket indirme sayacını şişirdi"): iş akışları ve sunucu betikleri
     bizim ghcr imajımızın manifestini GET etmez, imajı çekmez, Release dosyamızı indirmez. Gerekiyorsa
-    kendi-indirmeler.json'a kural yazılır ve satıra 'istatistik: kendi-indirmeler.json' notu konur."""
+    kendi-indirmeler.json'a kural yazılır ve satıra 'istatistik: kendi-indirmeler.json' notu konur. İsteği yerelde
+    karşılanan (ağa çıkmayan) test sayfasındaki bağlantı 'istatistik: ağa çıkmaz' notuyla geçer (tarayici_indirme_test.py)."""
 
     DESEN = re.compile(r"ghcr\.io/v2/ysfdurak/[^\s\"']*/manifests/|docker\s+(?:compose\s+)?pull\s+ghcr\.io/ysfdurak/|"
                        r"gh\s+release\s+download\b[^\n]*ysfdurak/|github\.com/ysfdurak/[\w.-]+/releases/(?:latest/)?download/")
@@ -309,6 +310,7 @@ class SayaciSisirenOtomasyonYok(unittest.TestCase):
                     with open(yol, encoding="utf-8", errors="ignore") as f:
                         for no, satir in enumerate(f, 1):
                             if self.DESEN.search(satir) and "istatistik: kendi-indirmeler.json" not in satir \
+                                    and "istatistik: ağa çıkmaz" not in satir \
                                     and not satir.lstrip().startswith(("#", "echo", "//")):
                                 bulgular.append(f"{os.path.relpath(yol, KOK)}:{no}: {satir.strip()[:120]}")
         self.assertEqual(bulgular, [], "Organik sayıyı bozan otomatik indirme:\n" + "\n".join(bulgular))

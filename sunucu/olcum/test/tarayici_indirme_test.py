@@ -7,13 +7,14 @@ deposuna ve sıradan bağlantıya tıklama gitmez. Sayfa hemen GitHub'a geçse d
 import json
 import pathlib
 import sys
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
 BETIK = (pathlib.Path(__file__).parent.parent / 'public' / 'olcum.js').read_text(encoding='utf-8')
 SAYFA = """<!doctype html><html lang="tr"><body>
 <a id="surum" href="https://github.com/ysfdurak/durus-ergonomi/releases/latest">Windows sürümünü indir</a>
-<a id="dosya" href="https://github.com/ysfdurak/sorgu-haritasi/releases/download/v0.8.1/sorgu-haritasi-0.8.1.vsix">vsix</a>
+<a id="dosya" href="https://github.com/ysfdurak/sorgu-haritasi/releases/download/v0.8.1/sorgu-haritasi-0.8.1.vsix">vsix</a><!-- istatistik: ağa çıkmaz (bütün istekler aşağıda yerelde karşılanır) -->
 <a id="kod" href="https://github.com/ysfdurak/durus-ergonomi">Kaynak kodu</a>
 <a id="yabanci" href="https://github.com/baskasi/proje/releases">Başkasının sürümü</a>
 <a id="yerel" href="/indir/kurulum.exe">Kurulum</a>
@@ -38,7 +39,7 @@ def calistir():
             if u.endswith('/v1/olay'):
                 gelen.extend(json.loads(route.request.post_data)['e'])
                 return route.fulfill(body='{"ok":true}', content_type='application/json')
-            if 'durus.ysfdurak.com' in u:
+            if urlparse(u).hostname == 'durus.ysfdurak.com':
                 return route.fulfill(body=SAYFA, content_type='text/html')
             return route.fulfill(body='<html><body>dış</body></html>', content_type='text/html')
 

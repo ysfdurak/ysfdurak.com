@@ -43,7 +43,7 @@ def ac(p, sorgu):
 sorun = []
 with sync_playwright() as p:
     s, o, d = ac(p, f'?olcum=sentetik&c={NO}')
-    if s != [{'p': 'site', 'c': NO, 's': 'ana', 'v': '10'}]:
+    if s != [{'p': 'site', 'c': NO, 's': 'ana', 'v': '11'}]:
         sorun.append(f'sentetik kayıt beklenen gibi değil: {s}')
     if o:
         sorun.append(f'sentetik modda ölçüm akışına istek gitti: {o}')
