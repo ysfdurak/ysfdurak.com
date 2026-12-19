@@ -10,7 +10,9 @@ Denetlenen:
   3. Korumada adı geçen ve bu depoda olması gereken yol (araclar/, sunucu/, tools/, scripts/, .github/) gerçekten var.
   4. (18 Aralık 2026) Başlığın hemen altında **Etiket:** satırı var; değerleri sabit listelerden (tools/hata_defteri_etiket.py).
   5. Dizin (docs/ogrenme/kitapcik/hata-defteri.json) defterle güncel: `python3 tools/hata-defteri-dizin.py`.
-Çalıştırma: python3 tools/hata-defteri-kontrol.py
+  6. (19 Aralık 2026, --canli) Korumadaki test projenin ana dalında var ve bir CI işinde koşuyor; düzeltmeyi gösteren PR ya
+     da dal ana dala girmiş (tools/hata_defteri_canli.py; bugünkü aykırılıklar tools/hata-defteri-taban.json'da).
+Çalıştırma: python3 tools/hata-defteri-kontrol.py [--canli [--yerel /home/claude] [--hepsi] [--taban]]
 """
 import os
 import re
@@ -60,4 +62,16 @@ if __name__ == '__main__':
     for x in h:
         print('HATA  ' + x)
     print(f'Hata defteri: {len(h)} sorun' if h else 'Hata defteri: her kaydın kuralı ve koruması var')
+    if '--canli' in sys.argv:
+        from hata_defteri_canli import calistir  # noqa: E402
+        yerel = sys.argv[sys.argv.index('--yerel') + 1] if '--yerel' in sys.argv else None
+        yeni, bakilamadi, bakilan, tabanda, eski = calistir(metin, yerel, '--taban' in sys.argv)
+        for x in yeni:
+            print('HATA  ' + x)
+        if '--hepsi' in sys.argv:
+            for x in eski:
+                print('TABAN ' + x)
+        print(f'Depolar arası: {bakilan} koruma/düzeltme bakıldı; {len(yeni)} yeni aykırılık; tabanda bekleyen {tabanda}'
+              + (f'; bakılamayan depo: {", ".join(bakilamadi)}' if bakilamadi else ''))
+        h += yeni
     sys.exit(1 if h else 0)

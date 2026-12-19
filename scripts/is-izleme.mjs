@@ -6,11 +6,18 @@
 // Yerelde deneme (issue açmaz, gh CLI ile okur):  GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { ustUsteBasarisiz } from './is-izleme-kural.mjs';
 
 const SAHIP = 'ysfdurak';
 const TOKEN = process.env.GITHUB_TOKEN;
+// Gizli depolar (envanterde tur "gizli", ör. istatistik) iş akışının kendi jetonuyla okunamaz. IZLEME_TOKEN (Actions read,
+// yalnız okuma) gizli anahtarı varsa onlar da izlenir; yoksa raporda "bakılamadı" diye adlarıyla yazılır, sessiz geçilmez.
+const OKUMA_TOKEN = process.env.IZLEME_TOKEN || TOKEN;
+const GIZLI = Object.entries(JSON.parse(readFileSync(new URL('../araclar/portfoy/envanter.json', import.meta.url), 'utf8')).depolar)
+  .filter(([, v]) => (v.tur || []).includes('gizli')).map(([k]) => k);
 const DEPOLAR = ['ysfdurak.com', ...readFileSync(new URL('../araclar/guvenlik/depolar.txt', import.meta.url), 'utf8')
-  .split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#') && s !== 'ysfdurak.com')];
+  .split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#') && s !== 'ysfdurak.com'),
+  ...(process.env.IZLEME_TOKEN || process.env.GH_CLI ? GIZLI : [])];
 
 const gh = async (yol, secenek = {}) => {
   if (process.env.GH_CLI && !secenek.method) {
@@ -18,7 +25,7 @@ const gh = async (yol, secenek = {}) => {
   }
   const r = await fetch(`https://api.github.com${yol}`, {
     ...secenek,
-    headers: { ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}), accept: 'application/vnd.github+json', 'content-type': 'application/json' },
+    headers: { ...((secenek.method ? TOKEN : OKUMA_TOKEN) ? { authorization: `Bearer ${secenek.method ? TOKEN : OKUMA_TOKEN}` } : {}), accept: 'application/vnd.github+json', 'content-type': 'application/json' },
   });
   if (r.status === 404) return null;
   if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${yol}: ${(await r.text()).slice(0, 200)}`);
@@ -36,10 +43,11 @@ function azamiGun(cron) {
 }
 
 const sorunlar = [];
+const bakilamayan = [];
 let bakilan = 0;
 for (const depo of DEPOLAR) {
   const liste = await gh(`/repos/${SAHIP}/${depo}/actions/workflows?per_page=100`);
-  if (!liste) continue;
+  if (!liste) { bakilamayan.push(depo); continue; }
   for (const wf of liste.workflows || []) {
     if (!wf.path?.startsWith('.github/workflows/')) continue;
     const icerik = await gh(`/repos/${SAHIP}/${depo}/contents/${wf.path}`);
@@ -62,6 +70,11 @@ for (const depo of DEPOLAR) {
       .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
     const gun = run ? (Date.now() - new Date(run.created_at).getTime()) / 864e5 : Infinity;
     const yeni = (Date.now() - new Date(wf.updated_at || wf.created_at).getTime()) / 864e5 < sinir; // yeni eklenen ya da zamanlaması yeni değişen iş
+    // Üst üste başarısız (19 Aralık 2026): iş çalışıyor ama her seferinde kırmızı bitiyor (istatistik arşivi dört gece).
+    const son = await gh(`/repos/${SAHIP}/${depo}/actions/workflows/${wf.id}/runs?status=completed&exclude_pull_requests=true&per_page=10`);
+    const kirmizi = ustUsteBasarisiz(son?.workflow_runs);
+    if (kirmizi) sorunlar.push({ ad: `${ad} · üst üste başarısız`, url: kirmizi.url, baslik: `🔴 Üst üste ${kirmizi.adet} başarısız: ${ad}`,
+      neden: `son ${kirmizi.adet} çalışmanın hepsi başarısız (${kirmizi.ilk.slice(0, 10)} – ${kirmizi.son.slice(0, 10)}). Son çalışmanın günlüğünü aç; gizli anahtar, izin ya da bağımlılık eksikliği en sık neden.` });
     if (gun > sinir && !yeni) sorunlar.push({ ad, url: wf.html_url, neden: run ? `son çalışma (zamanlanmış ya da tetikçi) ${Math.floor(gun)} gün önce (beklenen en çok ${sinir} gün)` : 'hiç zamanlanmış çalışma yok' });
   }
 }
@@ -79,6 +92,10 @@ for (const depo of DEPOLAR) {
 }
 
 console.log(`${DEPOLAR.length} depoda ${bakilan} zamanlanmış iş akışına bakıldı; ${sorunlar.length} sorun.`);
+const gizliBakilmadi = GIZLI.filter((d) => !DEPOLAR.includes(d));
+if (bakilamayan.length || gizliBakilmadi.length) {
+  console.log(`Bakılamayan depolar: ${[...bakilamayan, ...gizliBakilmadi].join(', ')}` + (gizliBakilmadi.length ? ' (gizli depolar için IZLEME_TOKEN gizli anahtarı gerekir: Actions read)' : ''));
+}
 for (const s of sorunlar) console.log(`- ${s.ad}: ${s.neden}`);
 
 const REPO = process.env.GITHUB_REPOSITORY;
@@ -91,8 +108,9 @@ const acik = (await gh(`/repos/${REPO}/issues?state=open&labels=${ETIKET}&per_pa
 for (const s of sorunlar) {
   if (acik.some((i) => i.body?.includes(isaret(s)))) continue;
   await gh(`/repos/${REPO}/issues`, { method: 'POST', body: JSON.stringify({
-    title: `⏸ Durdu: ${s.ad}`, labels: [ETIKET],
-    body: `${isaret(s)}\n**İş akışı:** ${s.url}\n**Neden:** ${s.neden}\n\nYeniden açmak: iş akışı sayfasında **Enable workflow**, sonra **Run workflow**. Düzelince bu kayıt kendiliğinden kapanır.`,
+    title: s.baslik || `⏸ Durdu: ${s.ad}`, labels: [ETIKET],
+    body: `${isaret(s)}\n**İş akışı:** ${s.url}\n**Neden:** ${s.neden}\n\n` + (s.baslik ? 'Nedeni giderip **Run workflow** ile bir kez çalıştır; başarılı bitince bu kayıt kendiliğinden kapanır.'
+      : 'Yeniden açmak: iş akışı sayfasında **Enable workflow**, sonra **Run workflow**. Düzelince bu kayıt kendiliğinden kapanır.'),
   }) });
   console.log(`Issue açıldı: ${s.ad}`);
 }

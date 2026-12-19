@@ -1,0 +1,22 @@
+{
+ "_aciklama": "tools/hata_defteri_canli.py tabanı: 19.12.2026 itibarıyla koruması CI'da koşmayan ya da düzeltmesi ana dala girmemiş kayıtlar (tür:özet). Yalnız küçülür; ayrıntılı liste: python3 tools/hata-defteri-kontrol.py --canli --hepsi.",
+ "kayitlar": [
+  "duzeltme:ae7ccd93d1b0",
+  "duzeltme:b278b6a811ab",
+  "duzeltme:ba8fe4c085fa",
+  "duzeltme:c8033905d720",
+  "duzeltme:e5bd0bb5c47c",
+  "koruma-ci:96b5a54f3b4c",
+  "koruma-ci:df9ce9904cf3",
+  "koruma-yok:0f0d3e0fd26e",
+  "koruma-yok:256248552db5",
+  "koruma-yok:3e66d6ce76fc",
+  "koruma-yok:7dfa86327ea8",
+  "koruma-yok:8c99768d05e9",
+  "koruma-yok:96cdb70a45d5",
+  "koruma-yok:b966b456bc7a",
+  "koruma-yok:c81ea1d5767d",
+  "koruma-yok:ea4c13c3a984",
+  "koruma-yok:fa39e8cbefbe"
+ ]
+}
