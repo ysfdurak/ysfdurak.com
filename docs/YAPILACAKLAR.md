@@ -6,11 +6,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 1. Acil
 
-- **İstatistik gece arşivi hâlâ çalışmıyor:** `TRAFIK_TOKEN` 19 Aralık'ta eklendi (iş akışı jetonu görüyor), ama aynı gün elle başlatılan çalışmada 32 deponun hepsinde trafik uçları `HTTP 403` verdi: jetonun izni eksik.
-  1. https://github.com/settings/personal-access-tokens → `istatistik-arsivi` → Edit.
-  2. Repository access: **All repositories** (yalnız `istatistik` seçiliyse 403 verir).
-  3. Repository permissions: **Administration: Read-only** (trafik verisi bunu ister) ve **Actions: Read-only** → Update. Jeton değişmez, gizli anahtarı yeniden girmek gerekmez.
-  4. Yeniden çalıştır: https://github.com/ysfdurak/istatistik/actions/workflows/arsiv.yml → Run workflow (main). Bitince depoda `veri/` ve `RAPOR.md` görünmeli; ya da Claude'a "istatistik arşivi çalıştı mı" de.
+Şu an acil iş yok. (İstatistik gece arşivi 19 Aralık'ta jeton yenilenince çalıştı: `RAPOR.md` ve `veri/` oluştu.)
 
 ## 2. GitHub
 
