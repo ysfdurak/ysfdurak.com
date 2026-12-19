@@ -55,7 +55,7 @@ satirlar.append("")
 # ekranında kalan kayıt "p95 5 ms, hata 0" gösterdi). İşaret dosyası calistir.sh'yi kırmızı bitirir.
 for p in yuklu:
     hars = sorted((S / p).glob("yuk-*.har"))
-    if not hars:
+    if not hars or proj[p].get("yalniz_statik"):   # sunucusu API sunmayan proje (Termin): gerekçesi projeler.json'da
         continue
     uygulama, toplam = uygulama_istekleri(hars)
     if uygulama == 0:
