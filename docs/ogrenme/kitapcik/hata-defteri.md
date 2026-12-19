@@ -8302,6 +8302,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Claude'un çalışma ortamı
 
+### Haftalık radar Fabric Apps'i kaçırdı: kaynak listesi genel, pencere dar
+**Etiket:** proje=ortak · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
+**Nerede:** Haftalık güncellik radarı (`guncellik-radari` becerisi ve zamanlanmış görevi), Kesit Power BI
+**Ne oldu:** Microsoft Fabric'e uygulama yapma özelliği (Fabric Apps, Rayfin SDK; Build 2026'da duyuruldu, sonra önizleme olarak açıldı) hiçbir raporda, "İzlemede" bölümünde bile geçmedi. Kesit Power BI'da 12 civarı Fabric dersi olduğu hâlde bu konunun dersi yok. Kullanıcı haberi kendisi buldu.
+**Kök neden:** (1) Kaynak haritasında Fabric yalnız tek kelimeydi; Fabric blogunun aylık özeti, yol haritası ve yeni öğe türleri ayrı kaynak olarak yazılı değildi. (2) Tarama penceresi son 7 gündü, ilk çalışmada 30 gün; radar kurulmadan önce duyurulan ve sonra önizlemeye geçen şeyler hiç taranmadı. (3) Radar teknoloji ve işlev eksenine bakıyordu; "rapordan uygulamaya" gibi yeni bir yaklaşım, sürüm notu satırı olarak görülüp elendi.
+**Nasıl yakalandı:** Kullanıcı.
+**Düzeltme:** Beceriye üçüncü eksen (yaklaşım: yeni yöntem, keşif, paradigma, benzer uygulamalarda yeni özellik), adıyla yazılmış resmî kaynaklar, büyük etkinlik takvimi (Build, Ignite, FabCon vb.) ve her hafta son 90 günde genel kullanıma ya da önizlemeye geçip raporlarda olmayan maddeler için geriye dönük tarama eklendi; ilk çalışmada 12 aylık tarama yapılır.
+**Kural:** Radar bir şeyi kaçırırsa kayıt bu deftere girer ve kaçırılan şeyin kaynağı kaynak haritasına adıyla eklenir. Önizlemeye geçiş de bir olaydır: duyuru tarihi pencerenin dışında kalsa bile yakalanır.
+**Koruma:** Otomatik değil, çünkü kaynak web içeriği ve test edilebilir bir çıktı yok. Koruma becerinin adımlarıdır: haftalık 90 günlük geriye dönük tarama ve raporun sonundaki "Kaçırılan kontrolü" satırı (kullanıcının getirdiği her kaçırılan madde sayılır).
+**Anahtar:** güncellik radarı, Fabric Apps, Rayfin, kaçırılan haber, tarama penceresi, kaynak haritası, yaklaşım ekseni, Kesit Power BI
+
 ### Ajanların PR birleştirmesi otomatik izin denetimine takıldı
 **Etiket:** proje=claude-ortami · tarih=2026-12-18 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Alt ajanlar · `bash araclar/claude/pr.sh birlestir <no>`
