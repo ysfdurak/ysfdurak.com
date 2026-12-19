@@ -14825,7 +14825,7 @@
    ],
    "tekrar": false,
    "kural": "Paylaşılan veritabanı bağlantısı yalnız kilit altında kullanılır; ara katmandaki \"küçük bir okuma\" da buna dahildir. Gizli anahtar, belirteç ya da kimlik üreten kod var olanın üstüne yazmaz: \"yoksa ekle, sonra oku\".",
-   "koruma": "`emanet/tests/test_eszamanli_oturum.py` (her PR'da `pytest`): gerçek sunucuda 160 iş parçacığı giriş ve okuma yapar, 401 ya da 500 olmamalı (eski kodda iki koşuda 420 ve 2.045 adet 401); okuma bir kez boş dönse de anahtar korunur. Ortak gece yük testi.",
+   "koruma": "`emanet/tests/test_eszamanli_oturum.py` (her PR'da `pytest`): gerçek sunucuda 160 iş parçacığı giriş ve okuma yapar, 401 ya da 500 olmamalı (eski kodda iki koşuda 420 ve 2.045 adet 401); okuma bir kez boş dönse de anahtar korunur; `test_giris_siniri.py::test_sifre_denetimi_kilidi_tutmaz`. Ortak gece yük testi.",
    "anahtar": [
     "eşzamanlılık",
     "SQLite",
