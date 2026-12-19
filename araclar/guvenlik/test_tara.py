@@ -483,3 +483,15 @@ class OrtakAdKurallari(unittest.TestCase):
         kotu = "el('a', { href: '/v1/disa/ozet.csv', download: '' }, 'Excel\\'e aktar')"
         self.assertIn('disa-aktarma-adi', self.k({'web/app.js': kotu}))
         self.assertNotIn('disa-aktarma-adi', self.k({'web/app.js': kotu.replace("aktar')", "aktar (CSV)')")}))
+
+
+class McpEvKlasoru(unittest.TestCase):
+    """MCP turu, 19 Aralık 2026: klasör verilmeyen yerel MCP ev klasörünün tamamını izinli sayıyordu."""
+    def kodlar(self, govde):
+        return [k for k, _ in kurallar({'mcp/server.mjs': govde, 'README.md': 'x'})]
+
+    def test_ev_klasoru_varsayilani_yakalanir(self):
+        self.assertIn('mcp-ev-klasoru', self.kodlar("const ROOTS = (args.length ? args : [os.homedir()]).map(r => path.resolve(r));"))
+
+    def test_klasorsuz_kapali_temiz(self):
+        self.assertNotIn('mcp-ev-klasoru', self.kodlar("const ROOTS = args.map(r => path.resolve(r));\nconst ayar = path.join(os.homedir(), '.sirdas');"))

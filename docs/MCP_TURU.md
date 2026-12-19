@@ -42,16 +42,24 @@ Her görev için yazılır: seçilen araçlar, çağrı sayısı, sonuç doğru 
 ## 3. Elle bakılanlar
 
 - **İstem enjeksiyonu:** kullanıcının yazdığı metin (not, yorum, çağrı metni) yanıtta ayrı alanda mı döner
-  (Emanet modeli: `{"kullanici_metni": "…"}`) ve sunucu talimatı bunun veri olduğunu söylüyor mu?
+  (Emanet modeli: `{"kullanici_metni": "…"}`) ve sunucu talimatı bunun veri olduğunu söylüyor mu? Talimattaki not
+  otomatik denetlenir (`veri-notu-yok`, 19 Aralık 2026).
 - **Sessiz boş sonuç:** süzgeç parametresine (proje, ekip, kişi, birim, durum) bilinmeyen ad ya da Türkçe harfli değer ("kırmızı") verilince boş ya da süzülmemiş sonuç değil, seçenekleri sayan hata dönüyor mu? Ad karşılaştırması I/ı/İ/i farkını katlıyor mu?
 - **Çift kayıt (19 Aralık 2026 kararı):** kayıt açan her araçta sunucu tarafı pencere: aynı kişi aynı başlıkla son 10 dakikada kayıt açtıysa yenisi açılmaz, mevcut kayıt `tekrar: true` ile döner (modelin işbirliğine dayanmaz). İsteğe bağlı tekrar anahtarı entegrasyonlar içindir; kullanıcı gerçekten ikinci kaydı isterse ayrı bir parametreyle (Pusula: `yineDeAc`). Araç açıklaması bunu söyler. Başvuru: Pusula `is_olustur` (pusula-is-takip #82).
 - **Onay:** silen, kapatan, devreden, dışarıya mesaj gönderen araç istemciden onay istetiyor mu
   (`destructiveHint`, talimatta "açık isteği olmadan çağırma")?
 - **Yetki eşitliği:** MCP, arayüzle aynı yetki katmanından mı geçiyor (ön test 4 ile birlikte, en az bir rol için
-  doğrudan istekle)?
+  doğrudan istekle)? **Kural (19 Aralık 2026 kararı):** çok kullanıcılı projede MCP anahtarı bir kişiye bağlıdır
+  (`<kişi>=<anahtar>`), araçlar o kişinin rolü ve kapsamıyla okur; okuma yetkisi olmayan rol 403 alır, kurum kurulumunda
+  bağsız anahtarla sunucu başlamaz. Başvuru: Zimmet #47, Kalkan #45; Emanet ve Pusula baştan böyle (`kisi:anahtar`,
+  `eposta:anahtar`).
+- **Klasör (yerel MCP):** klasör verilmeden başlatılan sunucu dosyaya hiç erişmemeli; ev klasörü varsayılanı
+  `tara.py` → `mcp-ev-klasoru` ile her hafta bütün portföyde aranır.
 - **Liste araçları:** sayfalama ya da özet var mı; varsayılan yanıt bağlamı doldurmuyor mu?
 - **Projeler arası ad birliği:** aynı kavram (iş, sorumlu, termin, dil) her projede aynı parametre adıyla mı?
-- **Yük:** VPS projesinde gece yük testi MCP ucuna da istek atıyor mu (`ortak-yuk-testi.yml` hedefi)?
+- **Yük:** VPS projesinde gece yük testi MCP ucuna da istek atar: `projeler.json` → `mcp.araclar` (salt okuma araçları),
+  `senaryolar/mcp.js` web yüküyle aynı anda asistan yükü üretir (hedefte 20, komşuda 5 asistan), özet tablosunda
+  "MCP asistanları". MCP'li yeni proje `mcp` ya da gerekçeli `mcp_muaf` olmadan CI'dan geçmez (`test_ayar_kontrol.py`).
 
 ## 4. Kayıt
 

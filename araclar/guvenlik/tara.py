@@ -424,6 +424,14 @@ def tara(d, audit=False):
                 b('düşük', 'ortak-sozluk', f'Ortak sözlük dışı arayüz terimi; "{dogru}" kullan', h)
                 break
 
+    # --- Yerel MCP sunucusu klasör verilmeden ev klasörünün tamamını izinli saymasın (MCP turu, 19 Aralık 2026: beş
+    # projede "klasör verilmezse ev klasörü" varsayılanı vardı). Klasör yoksa dosya erişimi kapalı olmalı.
+    for f in F:
+        if f.startswith(ATLA) or 'mcp' not in f.lower() or not f.endswith(('.js', '.mjs', '.ts')):
+            continue
+        if re.search(r'\?\s*\w+\s*:\s*\[\s*os\.homedir\(\)\s*\]', oku(os.path.join(d, f))):
+            b('orta', 'mcp-ev-klasoru', 'MCP sunucusu klasör verilmezse ev klasörünün tamamını izinli sayıyor; klasör yoksa dosya erişimi kapalı olsun', f)
+
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı
     for f in F:
         if f.startswith(ATLA) or not f.endswith(('.js', '.mjs', '.py')):

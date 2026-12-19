@@ -88,6 +88,22 @@ for p in yuklu:
         except Exception:
             pass
     satirlar.append("")
+# MCP katmanı (senaryolar/mcp.js): asistan yükü, web yüküyle aynı anda
+mcp_satir = []
+for p in acik:
+    f = S / p / "mcp.json"
+    if not f.exists():
+        continue
+    try:
+        m = json.load(open(f))["metrics"]
+        sure, hata = m.get("mcp_sure", {}), m.get("mcp_hata", {})
+        boy = m.get("mcp_boyut", {})
+        mcp_satir.append(f"| {p} | {int(m.get('http_reqs', {}).get('count', 0))} | {round(sure.get('med', 0))} ms | {round(sure.get('p(95)', 0))} ms | "
+                         f"{round(sure.get('max', 0))} ms | %{round(100 * hata.get('value', hata.get('rate', 0)), 2)} | {int(m.get('mcp_sinir', {}).get('count', 0))} | {round(boy.get('max', 0))} |")
+    except Exception as e:
+        mcp_satir.append(f"| {p} | okunamadı ({e}) | | | | | | |")
+if mcp_satir:
+    satirlar += ["### MCP asistanları (web yüküyle aynı anda)", "", "| Proje | İstek | p50 | p95 | En uzun | Hata | 429 (sınır) | En büyük yanıt (karakter) |", "|---|---|---|---|---|---|---|---|"] + mcp_satir + [""]
 aj = S / "ajan" / "rapor.json"
 if aj.exists():
     try:

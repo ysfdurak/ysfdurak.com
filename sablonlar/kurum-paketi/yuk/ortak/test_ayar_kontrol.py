@@ -1,4 +1,5 @@
 """ayar_kontrol.py: yük testi kap ayarı ↔ projenin compose dosyası (Pusula 9 Aralık 2026 vakası)."""
+import json
 import os
 import sys
 import tempfile
@@ -55,3 +56,17 @@ class AyarKontrol(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class McpKatmani(unittest.TestCase):
+    """MCP turu, 19 Aralık 2026: gece yük testi hiçbir projede MCP ucuna istek atmıyordu."""
+    def test_mcpli_her_demo_projesinde_mcp_yuku_ya_da_gerekceli_muafiyet(self):
+        kok = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+        env = json.load(open(os.path.join(kok, 'araclar/portfoy/envanter.json')))['depolar']
+        proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
+        eksik = [k for k, v in proj.items() if not k.endswith('-kurum') and 'MCP' in env.get(v['depo'].split('/')[1], {}).get('surumler', [])
+                 and not v.get('mcp') and not v.get('mcp_muaf')]
+        self.assertEqual(eksik, [], 'MCP sürümü olan projeye projeler.json\'da "mcp" (araçlar) ya da gerekçeli "mcp_muaf" yaz')
+        for k, v in proj.items():
+            if v.get('mcp'):
+                self.assertTrue(v['mcp'].get('araclar'), k)
