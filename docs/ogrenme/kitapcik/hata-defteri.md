@@ -6832,7 +6832,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Ortak yük testi dalda yeniden koşturuldu; yerelde aynı kayıt 400 kullanıcıyla oynatılıp imza denetimine geçici iz konunca görüldü.
 **Düzeltme:** `yerel_mi()` kilit altında okur; `_anahtar()` var olan anahtarın üstüne yazmaz (`INSERT OR IGNORE`, sonra okur). Yerelde 400 kullanıcı, iki tur: 11.200 istek, 0 hata. Aynı denemede kurum kipinde şifre özeti (scrypt) kilit altında denetlendiği için vardiya başı girişleri bütün istekleri sıraya soktu (p95 2,7 sn, %10 503); denetim kilit dışına alındı, komşu kipte p95 156 ms, hata 0.
 **Kural:** Paylaşılan veritabanı bağlantısı yalnız kilit altında kullanılır; ara katmandaki "küçük bir okuma" da buna dahildir. Gizli anahtar, belirteç ya da kimlik üreten kod var olanın üstüne yazmaz: "yoksa ekle, sonra oku".
-**Koruma:** `emanet/tests/test_eszamanli_oturum.py` (her PR'da `pytest`): gerçek sunucuda 160 iş parçacığı giriş ve okuma yapar, 401 ya da 500 olmamalı (eski kodda iki koşuda 420 ve 2.045 adet 401); okuma bir kez boş dönse de anahtar korunur; `test_giris_siniri.py::test_sifre_denetimi_kilidi_tutmaz`. Ortak gece yük testi.
+**Koruma:** `emanet/tests/test_eszamanli_oturum.py` (her PR'da `pytest`): gerçek sunucuda 160 iş parçacığı giriş ve okuma yapar, 401 ya da 500 olmamalı (eski kodda iki koşuda 420 ve 2.045 adet 401); okuma bir kez boş dönse de anahtar korunur; `emanet/tests/test_giris_siniri.py::test_sifre_denetimi_kilidi_tutmaz`. Ortak gece yük testi.
 **Anahtar:** eşzamanlılık, SQLite, paylaşılan bağlantı, kilit, oturum anahtarı, 401, yarış, Emanet, yük testi
 
 ## Belge ve içerik doğruluğu
