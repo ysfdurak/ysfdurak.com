@@ -59,7 +59,7 @@ jobs:
           pip install --quiet pyyaml openpyxl
           python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py
           python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py
-          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs
+          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           (cd araclar/mcp && npm ci --silent) && node --test araclar/mcp/mcp-tur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh

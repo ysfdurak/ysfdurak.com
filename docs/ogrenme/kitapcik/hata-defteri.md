@@ -9593,3 +9593,14 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Arayüz kuralındaki "taşan ızgara/esnek öğeye min-width: 0" yeni bileşende baştan uygulanır, ekran testi yerelde geçse de. Taşma yerelde aranırken yazı tipi büyütülerek de bakılır (`bypass_csp` ile 18–19 px). Yerelde `kayma_testi.py` de koşulur.
 **Koruma:** CI ekran testleri ve kayma testi zaten var; bu kayıt yerel denetim listesine yazı tipi büyütmeyi ekler.
 **Anahtar:** taşma, min-width, minmax, yazı tipi, CLS, düzen kayması, CI, Arıza Defteri
+
+### Yapılacaklar listesi paralel sohbetlerde geride kaldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
+**Nerede:** `docs/YAPILACAKLAR.md` (19 Aralık 2026, aynı gün temizlenmiş liste)
+**Ne oldu:** Liste öğleden sonra temizlendi; akşam başka sohbetlerde dört PR (Kalkan #38, Zimmet #42, Aday #71, Termin #35) birleşti, beş yeni PR açıldı. Claude "bekleyen işler" sorusuna listeyi olduğu gibi okuyup verdi; kullanıcı "güncel değil" diyene kadar fark edilmedi. Aynı gün fark edilen üçüncü elle tutulan iş.
+**Kök neden:** Durumu GitHub'da olan bilgi (PR açık mı, depo var mı, iş akışı çalıştı mı) bir de elle listede tutuluyordu; listeyi güncellemek her sohbetin hatırlamasına kalmıştı.
+**Nasıl yakalandı:** Kullanıcı.
+**Düzeltme:** PR bloğu GitHub'dan üretilir; makinenin denetleyebileceği maddeler `<!-- oto: … -->` işaretiyle biter bitmez düşer (`scripts/yapilacaklar-esitle.mjs`). Sunucu tetikçisi günde altı kez, `pr.sh birlestir` her birleşmeden hemen sonra başlatır.
+**Kural:** Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır.
+**Koruma:** `.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` "durdu" issue'su açar.
+**Anahtar:** yapılacaklar, liste, elle iş, PR, otomatik eşitleme, paralel sohbet

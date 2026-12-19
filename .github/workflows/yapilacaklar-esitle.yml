@@ -1,0 +1,50 @@
+# Yapılacaklar eşitleme: docs/YAPILACAKLAR.md'deki açık PR listesini GitHub'dan baştan üretir, işaretli maddelerden
+# bitenleri (depo açıldı, iş akışı başarılı çalıştı, PR kapandı) siler ve değişikliği doğrudan main'e yazar.
+# Neden ve işaret biçimi: scripts/yapilacaklar-kural.mjs (19 Aralık 2026: liste paralel sohbetlerde geride kaldı).
+# Tetik: sunucudaki tetikçi (sunucu/tetik/takvim.txt), yedek GitHub zamanlayıcısı ve pr.sh birlestir (birleşmeden hemen sonra).
+name: Yapılacaklar eşitleme
+
+on:
+  schedule:
+    - cron: '17 4,10,16 * * *'   # yedek: 07:17, 13:17, 19:17 TR (asıl tetik sunucudan)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yapilacaklar-esitle
+  cancel-in-progress: false
+
+jobs:
+  esitle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node --test scripts/yapilacaklar-kural.test.mjs
+      - name: Eşitle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IZLEME_TOKEN: ${{ secrets.IZLEME_TOKEN }}   # varsa gizli depoların PR'ları da okunur (Pull requests: Read gerekir)
+          MESAJ_DOSYASI: ${{ runner.temp }}/mesaj.txt
+        run: node scripts/yapilacaklar-esitle.mjs
+      - name: Değiştiyse main'e yaz
+        env:
+          MESAJ_DOSYASI: ${{ runner.temp }}/mesaj.txt
+        run: |
+          git diff --quiet -- docs/YAPILACAKLAR.md && { echo "Değişiklik yok"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/YAPILACAKLAR.md
+          git commit -q -F "$MESAJ_DOSYASI"
+          # Arada main ilerlediyse üstüne al; bu dosyada çakışırsa elle düzenleme kazanır, sonraki çalışma yeniden eşitler.
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::warning::main'e yazılamadı (çakışma); sonraki çalışma yeniden dener"

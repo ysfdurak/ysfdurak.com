@@ -86,6 +86,9 @@ case $KOMUT in
     fi
     # sha: denetimden sonra dala yeni commit geldiyse GitHub birleştirmeyi reddeder.
     gh api -X PUT "repos/$(depo)/pulls/$NO/merge" -f merge_method="$YOL" -f sha="$SHA" --jq .message
+    # Açık işler listesi (docs/YAPILACAKLAR.md) birleşen PR'ı hemen düşürsün (19 Aralık 2026: liste paralel sohbetlerde
+    # geride kaldı). Erişim yoksa sessiz geçer; zamanlanmış eşitleme zaten birkaç saatte bir koşar.
+    gh api -X POST repos/ysfdurak/ysfdurak.com/actions/workflows/yapilacaklar-esitle.yml/dispatches -f ref=main >/dev/null 2>&1 || true
     ;;
   *) sed -n '2,14p' "$0"; exit 2 ;;
 esac
