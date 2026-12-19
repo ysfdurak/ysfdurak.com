@@ -8,6 +8,39 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### MCP aracı bilinmeyen ad için sessizce boş liste döndürdü: model "hiç yok" dedi
+**Etiket:** proje=pusula-is-takip, emanet · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
+**Nerede:** Pusula `isleri_listele` (proje, ekip, sorumlu); Emanet `cagrilari_listele` (birim), `risk_haritasi` (sadece) (19 Aralık 2026)
+**Ne oldu:** "Emanet projesindeki açık işler" isteğinde model `proje: "Emanet"` gönderdi; gerçek ad "Emanet + Usta" olduğu için 0 iş döndü ve cevap "açık iş yok" olurdu. Emanet'te `sadece: "kırmızı"` (Türkçe ı) bilinmeyen değer sayılıp yok sayıldı: 4 kırmızı yerine 28 konunun hepsi döndü.
+**Kök neden:** Süzgeç parametresi serbest metindi; eşleşmeyen değer "süzgeç yok" ya da "hiçbir şey eşleşmedi" olarak sessizce işlendi. Arayüzde bu olmaz (açılır liste), model ise adı tahmin eder.
+**Nasıl yakalandı:** MCP turu (ön test 4c): canlı bağlayıcıyla model gözüyle görev turu.
+**Düzeltme:** Bilinmeyen ad/değer seçenekleri ve "Bunu mu demek istediniz" önerisini sayan hatayla döner; ad karşılaştırması büyük/küçük harf ve Türkçe harf duyarsız (pusula-is-takip #82, emanet #63).
+**Kural:** MCP'de süzgeç parametresi eşleşmezse boş sonuç değil açıklamalı hata döner; seçenekli parametre enum ya da Türkçe harfi katlayan doğrulamadan geçer. Boş sonuç yalnız gerçekten boşsa döner.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` ve `emanet/tests/test_mcp_turu.py`, her PR'da; görev turu `tests/mcp/gorevler.json` (G6) ve yöntem `docs/MCP_TURU.md` §3.
+**Anahtar:** MCP, sessiz boş sonuç, süzgeç, ad eşleşmesi, enum, Türkçe harf, model, Pusula, Emanet
+
+### MCP'de aynı "iş aç" çağrısı iki kez gelince iki iş açıldı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
+**Nerede:** Pusula `is_olustur` (19 Aralık 2026)
+**Ne oldu:** Aynı argümanlarla iki çağrı iki ayrı iş açtı. Bağlantı koptuğunda ya da yanıt gecikince model isteği yeniden gönderir; ekipte aynı iş iki kez görünür, iki kişiye bildirim gider.
+**Kök neden:** Arayüzde düğme bir kez basılır, çift tıklama ayrıca engellenir; MCP'de tekrar gönderimi hesaba katılmamıştı. Yalnız tekrar anahtarı da yetmezdi: modeli yeniden çağıran taraf yeni anahtar uydurabilir.
+**Nasıl yakalandı:** MCP turu, G7 (tekrar denemeli yazma görevi).
+**Düzeltme:** İki katman (kullanıcı kararı, 19 Aralık 2026): aynı kişi aynı başlıkla son 10 dakikada iş açtıysa yeni iş açılmaz, mevcut iş `tekrar: true` ile döner; isteğe bağlı `tekrarAnahtari` aynı isteği her zaman aynı işe bağlar; kullanıcı gerçekten ikinci işi isterse `yineDeAc` (pusula-is-takip #82).
+**Kural:** Kayıt açan her MCP aracında sunucu tarafı çift kayıt penceresi olur (modelin işbirliğine dayanmaz), isteğe bağlı tekrar anahtarı entegrasyonlar içindir. Araç açıklaması tekrarı ve atlama seçeneğini söyler.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js`, her PR'da; MCP turu görev listesinde her yazma görevinden biri `tekrar_denemesi: true` (`docs/MCP_TURU.md` §2).
+**Anahtar:** MCP, idempotency, tekrar anahtarı, çift kayıt, yeniden deneme, is_olustur, Pusula
+
+### toLocaleLowerCase('tr') "FORKLIFT"i "forklıft" yaptı: ad karşılaştırması tuttu sanıldı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-19 · ciddiyet=orta · bulan=ci-test · uygulanir=hepsi
+**Nerede:** Pusula `taskCommands.js` ad karşılaştırması (19 Aralık 2026)
+**Ne oldu:** Büyük harfle yazılan "FORKLIFT" Türkçe küçültmede "forklıft" oldu; kayıttaki "forklift" ile eşleşmedi, çift kayıt koruması çalışmadı.
+**Kök neden:** Türkçe yerel ayarında I → ı, İ → i dönüşür. Kullanıcı ya da model büyük harfle yazdığında iki taraf farklı küçülür.
+**Nasıl yakalandı:** Çift kayıt testi kırmızı kaldı.
+**Düzeltme:** Ortak `katla()`: Türkçe küçült, sonra ı → i, boşlukları tekle. Ad, proje, ekip, çalışma alanı ve başlık karşılaştırmasının hepsi bundan geçer.
+**Kural:** Kullanıcının yazdığı adı karşılaştırırken yalnız `toLocaleLowerCase('tr')` kullanılmaz; I/ı/İ/i farkı katlanır. Test verisinde büyük harfli, "I" içeren bir ad bulunur.
+**Koruma:** `pusula-is-takip/tests/unit/taskCommands.test.js` ("FORKLIFT" büyük harfli tekrar testi), her PR'da.
+**Anahtar:** Türkçe I, ı, toLocaleLowerCase, büyük küçük harf, ad eşleşmesi, katlama
+
 ### Bir operatör aynı anda iki araç alabiliyordu
 **Etiket:** proje=zimmet · tarih=2026-12-17 · ciddiyet=yuksek · bulan=kor-test-saha · uygulanir=hepsi
 **Nerede:** Zimmet 0.3.1 · teslim, 3. kapı (17 Aralık 2026)

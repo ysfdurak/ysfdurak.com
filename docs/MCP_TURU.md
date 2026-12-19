@@ -43,6 +43,8 @@ Her görev için yazılır: seçilen araçlar, çağrı sayısı, sonuç doğru 
 
 - **İstem enjeksiyonu:** kullanıcının yazdığı metin (not, yorum, çağrı metni) yanıtta ayrı alanda mı döner
   (Emanet modeli: `{"kullanici_metni": "…"}`) ve sunucu talimatı bunun veri olduğunu söylüyor mu?
+- **Sessiz boş sonuç:** süzgeç parametresine (proje, ekip, kişi, birim, durum) bilinmeyen ad ya da Türkçe harfli değer ("kırmızı") verilince boş ya da süzülmemiş sonuç değil, seçenekleri sayan hata dönüyor mu? Ad karşılaştırması I/ı/İ/i farkını katlıyor mu?
+- **Çift kayıt (19 Aralık 2026 kararı):** kayıt açan her araçta sunucu tarafı pencere: aynı kişi aynı başlıkla son 10 dakikada kayıt açtıysa yenisi açılmaz, mevcut kayıt `tekrar: true` ile döner (modelin işbirliğine dayanmaz). İsteğe bağlı tekrar anahtarı entegrasyonlar içindir; kullanıcı gerçekten ikinci kaydı isterse ayrı bir parametreyle (Pusula: `yineDeAc`). Araç açıklaması bunu söyler. Başvuru: Pusula `is_olustur` (pusula-is-takip #82).
 - **Onay:** silen, kapatan, devreden, dışarıya mesaj gönderen araç istemciden onay istetiyor mu
   (`destructiveHint`, talimatta "açık isteği olmadan çağırma")?
 - **Yetki eşitliği:** MCP, arayüzle aynı yetki katmanından mı geçiyor (ön test 4 ile birlikte, en az bir rol için

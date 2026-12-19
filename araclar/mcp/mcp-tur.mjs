@@ -8,6 +8,8 @@
 //   ... --katalog                      # araçları model gözüyle kısa listele (görev turu için)
 //   ... --cagir <arac> '<json>'        # tek araç çağrısı (görev turunda modelin yaptığı çağrı)
 //   ... --json rapor.json              # denetim sonucunu dosyaya yaz
+//   ... --cwd <klasör>                 # stdio sunucunun çalışma klasörü (python -m paket gibi)
+//   ... --hata-goster                  # sunucunun stderr'ini göster (bağlanamıyorsa)
 // Çıkış kodu: ciddi (K) bulgu varsa 1, yoksa 0. Yazan araçlar otomatik çağrılmaz.
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -93,7 +95,7 @@ async function baglan() {
   const client = new Client({ name: 'mcp-tur', version: '1.0.0' });
   if (al('--stdio')) {
     const [command, ...args] = sozdizimiBol(al('--stdio'));
-    await client.connect(new StdioClientTransport({ command, args, stderr: 'ignore' }));
+    await client.connect(new StdioClientTransport({ command, args, cwd: al('--cwd'), env: { ...process.env }, stderr: var_('--hata-goster') ? 'inherit' : 'ignore' }));
   } else if (al('--http')) {
     const basliklar = {};
     for (let i = 0; i < a.length; i++) if (a[i] === '--baslik') { const [k, ...v] = a[i + 1].split(':'); basliklar[k.trim()] = v.join(':').trim(); }
