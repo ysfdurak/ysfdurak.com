@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { katalogDenetle, hataIletisiDenetle, sozdizimiBol } from './mcp-tur.mjs';
+
+const iyi = { name: 'isleri_listele', title: 'İşleri listele', description: 'Kullanıcının görebildiği işleri listeler; durum ve sorumluya göre süzer, sayfalı döner.', annotations: { readOnlyHint: true }, inputSchema: { type: 'object', properties: { durum: { type: 'string', description: 'açık, bitti' }, dil: { type: 'string', description: 'tr/en' } } } };
+
+test('iyi araçta bulgu yok', () => {
+  assert.deepEqual(katalogDenetle([iyi], 'Pusula iş ve ekip takibidir. Önce gundemim, sonra isleri_listele kullan.'), []);
+});
+
+test('açıklamasız araç K, salt okunur belirsiz Y, yazan araçta yıkıcı belirsiz O', () => {
+  const b = katalogDenetle([{ name: 'sil', inputSchema: { properties: {} } }, { name: 'ekle', description: 'x'.repeat(50), title: 'E', annotations: { readOnlyHint: false }, inputSchema: { properties: { dil: { description: 'd' } } } }], 'talimat '.repeat(10));
+  const kod = b.map(x => `${x.ciddiyet}:${x.kod}`);
+  assert.ok(kod.includes('K:aciklama-yok'));
+  assert.ok(kod.includes('Y:salt-okunur-belirsiz'));
+  assert.ok(kod.includes('O:yikici-belirsiz'));
+});
+
+test('açıklamasız parametre birden çok araçta bir kez yazılır', () => {
+  const t = (name) => ({ ...iyi, name, inputSchema: { properties: { eski: { type: 'string' }, dil: { description: 'd' } } } });
+  const b = katalogDenetle([t('a'), t('b')], 'talimat '.repeat(10)).filter(x => x.kod === 'parametre-aciklamasiz');
+  assert.equal(b.length, 1);
+  assert.match(b[0].mesaj, /2 araçta/);
+});
+
+test('hata iletisi: yığın izi sızıntısı Y, hata olarak dönmemesi O', () => {
+  assert.equal(hataIletisiDenetle('a', { isError: true, content: [{ type: 'text', text: 'Hata\n    at f (/app/server.js:1)' }] })[0].kod, 'hata-sizinti');
+  assert.equal(hataIletisiDenetle('a', { content: [{ type: 'text', text: 'tamam' }] })[0].kod, 'hata-yakalanmadi');
+  assert.deepEqual(hataIletisiDenetle('a', { isError: true, content: [{ type: 'text', text: 'eski: dosya yolu metin olmalı' }] }), []);
+});
+
+test('komut bölme tırnakları korur', () => {
+  assert.deepEqual(sozdizimiBol('node "a b/server.mjs" /tmp/x'), ['node', 'a b/server.mjs', '/tmp/x']);
+});

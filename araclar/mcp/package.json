@@ -1,0 +1,10 @@
+{
+  "name": "ysfdurak-mcp-tur",
+  "private": true,
+  "type": "module",
+  "description": "MCP turu: bir MCP sunucusuna bağlanır, araç kataloğunu otomatik denetler (ön test 4c)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0"
+  }
+}

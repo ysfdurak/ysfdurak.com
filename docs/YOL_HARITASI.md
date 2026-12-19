@@ -81,6 +81,7 @@ Acil açık bulunmadı.
     - **Zayıf ağ:** bağlantı koparken yapılan kayıt kaybolmaz; bağlantı gelince yeniden gönderilen kayıt ikinci kez yazılmaz.
     - **Telefon yasağı:** kişisel telefon olmadan sabit tablette (kiosk kipi) iş bitirilebilir.
     Sitede "denendi, geçti" yazılması için test gerçekten geçmiş olmalı; geçmeyen durum bulgu olarak deftere girer.
+4c. **MCP turu (19 Aralık 2026; MCP'si olan her projede):** `docs/MCP_TURU.md`. Otomatik denetim (`araclar/mcp/mcp-tur.mjs`: açıklama, şema, salt okunur işareti, yanıt boyutu, hata iletisi), model gözüyle 10 görevlik tur (`tests/mcp/gorevler.json`: 6 okuma, 2 yazma biri tekrar denemeli, 1 belirsiz, 1 yetki) ve elle bakılanlar (istem enjeksiyonu, onay, yetki eşitliği, sayfalama, ad birliği, yük). Sonuç `on-test/mcp/<proje>.md`.
 5. **Demo maddeleri:** aşağıdaki liste.
 6. **Düzeltme:** Kritik ve yüksek bulgular düzeltilip proje başına tek PR'la birleştirilir; orta ve düşük deftere ve listeye girer. Yetki kuralını değiştirecek düzeltmeler (kim neyi görür) önce Yusuf'a sorulur (18 Aralık: "projeler tek tek, önce birlikte konuşularak").
 7. **Hazır işareti:** proje satırı "kör teste hazır".
