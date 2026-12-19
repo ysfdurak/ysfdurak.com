@@ -21018,7 +21018,7 @@
    ]
   },
   {
-   "sira": 873,
+   "sira": 874,
    "baslik": "Yapılacaklar listesi paralel sohbetlerde geride kaldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -21043,7 +21043,7 @@
    ]
   },
   {
-   "sira": 874,
+   "sira": 875,
    "baslik": "HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -21056,7 +21056,7 @@
     "hepsi"
    ],
    "tekrar": false,
-   "kural": "Metinden etiket ya da yorum silinecekse ardından tek karakterleri (`<`, `>`) de temizle ya da çıktıyı kaçışla; çok karakterli kalıbı tek geçişte silmeye güvenme.",
+   "kural": "Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.",
    "koruma": "CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
    "anahtar": [
     "CodeQL",

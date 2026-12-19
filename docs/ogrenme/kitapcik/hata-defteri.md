@@ -9637,7 +9637,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL "Incomplete multi-character sanitization" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi.
 **Kök neden:** İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz.
 **Nasıl yakalandı:** CI (CodeQL).
-**Düzeltme:** Yorum silindikten sonra kalan bütün `<` ve `>` karakterleri de atılıyor.
-**Kural:** Metinden etiket ya da yorum silinecekse ardından tek karakterleri (`<`, `>`) de temizle ya da çıktıyı kaçışla; çok karakterli kalıbı tek geçişte silmeye güvenme.
+**Düzeltme:** İlk deneme (yorumu sildikten sonra `<` `>` atmak) CodeQL'i susturmadı; satır artık ilk `<!--`'den kesiliyor, regex'le silme yok.
+**Kural:** Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.
 **Koruma:** CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).
 **Anahtar:** CodeQL, sanitization, HTML yorumu, regex, temizleme

@@ -66,7 +66,7 @@ function bosBolumleriDoldur(metin) {
   return metin.replace(/(^### [^\n]+\n)\n*(?=^#{2,3} |(?![\s\S]))/gm, '$1\nŞu an açık iş yok.\n\n');
 }
 
-export const ozet = (madde) => madde.split('\n')[0].replace(/<!--[\s\S]*?-->/g, '').replace(/[<>]/g, '').replace(/^\s*- /, '').replace(/\*\*/g, '').trim().slice(0, 120);
+export const ozet = (madde) => madde.split('\n')[0].split('<!--')[0].replace(/^\s*- /, '').replace(/\*\*/g, '').trim().slice(0, 120);
 
 const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const tarih = (iso) => { const d = new Date(iso); return `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]}`; };
