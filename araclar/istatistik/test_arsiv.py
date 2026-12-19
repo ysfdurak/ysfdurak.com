@@ -193,6 +193,16 @@ class ArsivVeOrganik(unittest.TestCase):
         self.assertIn("| termin-olasiligi | 2 | 0 | **2** |", r)
 
 
+class ApiSiniri(unittest.TestCase):
+    def test_saatlik_sinir_bekleme_suresi(self):
+        self.assertEqual(arsiv.sinir_beklemesi(403, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1100"}, 1000), 102)
+        self.assertEqual(arsiv.sinir_beklemesi(429, {"Retry-After": "30"}, 0), 30)
+
+    def test_izin_hatasi_beklenmez(self):
+        self.assertIsNone(arsiv.sinir_beklemesi(403, {"X-RateLimit-Remaining": "4999"}, 0))
+        self.assertIsNone(arsiv.sinir_beklemesi(404, {"Retry-After": "5"}, 0))
+
+
 class Komut(unittest.TestCase):
     def test_jetonsuz_acik_hata(self):
         with tempfile.TemporaryDirectory() as d:

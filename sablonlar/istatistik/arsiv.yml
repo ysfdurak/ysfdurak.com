@@ -45,8 +45,9 @@ jobs:
           python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md
           echo "kod=$?" >> "$GITHUB_OUTPUT"
       - name: Kaydet
-        if: steps.topla.outputs.kod != '2'
+        if: steps.topla.outputs.kod != '2' && steps.topla.outputs.kod != '3'
         run: |
+          [ -d veri ] || { echo "Kaydedilecek veri yok"; exit 0; }
           git config user.name "istatistik-arsivi"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add veri RAPOR.md
