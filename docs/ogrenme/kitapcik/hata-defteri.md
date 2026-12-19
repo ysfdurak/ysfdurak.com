@@ -5647,6 +5647,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `sunucu/olcum/test/tarayici_alt_cubuk_test.py` senaryo 5 (`site-kontrolu.yml`, her PR'da): viewport'lu telefon sayfasında neredeyse dolu, tek satırlık altbilgi düğmeyle taşmaz; eski kodda 177 px taştığı doğrulandı. Görsel fark testi her gece. Açık iş: aynı ölçü kurum şablonu `sablonlar/geri-bildirim/geri-bildirim.js`'te ve 24 proje kopyasında duruyor; şablon değişince kopyalar `tara.py` → `kopya-sapma` ile eşitlenmeli.
 **Anahtar:** yatay taşma, innerWidth, clientWidth, telefon, ölçüm düğmesi, altbilgi, görsel fark, gölge DOM, Kıvılcım
 
+### Eşzamanlı istekte oturum anahtarı yeniden üretildi: herkesin oturumu düştü
+**Etiket:** proje=emanet · tarih=2026-12-19 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps
+**Nerede:** Emanet `emanet/api.py` → `yerel_mi()` (ara katman), `emanet/yetki.py` → `_anahtar()` (yetki, #53)
+**Ne oldu:** Giriş sınırı düzeltildikten sonra dalda koşturulan yük testinde Emanet'in hatası %62'den %37'ye indi ama hepsi 401 oldu; ajan ekranlarda gezerken "Oturumun kapandı" girişine düşüyordu. Birkaç istek 500 aldı.
+**Kök neden:** Ara katman, ziyaretçi kipini anlamak için ana veritabanı bağlantısını kilitsiz okuyordu. Aynı anda başka bir iş parçacığı aynı bağlantıda oturum anahtarını okurken sorgular birbirine karıştı; anahtar boş okununca yenisi üretilip eskisinin üstüne yazıldı ve o ana kadar verilen bütün oturumlar geçersiz oldu. Yerelde 400 sanal kullanıcıda 18 kez yeni anahtar yazıldı. Tek kullanıcılı testlerde ve küçük eşzamanlılıkta görünmüyordu.
+**Nasıl yakalandı:** Ortak yük testi dalda yeniden koşturuldu; yerelde aynı kayıt 400 kullanıcıyla oynatılıp imza denetimine geçici iz konunca görüldü.
+**Düzeltme:** `yerel_mi()` kilit altında okur; `_anahtar()` var olan anahtarın üstüne yazmaz (`INSERT OR IGNORE`, sonra okur). Yerelde 400 kullanıcı, iki tur: 11.200 istek, 0 hata.
+**Kural:** Paylaşılan veritabanı bağlantısı yalnız kilit altında kullanılır; ara katmandaki "küçük bir okuma" da buna dahildir. Gizli anahtar, belirteç ya da kimlik üreten kod var olanın üstüne yazmaz: "yoksa ekle, sonra oku".
+**Koruma:** `emanet/tests/test_eszamanli_oturum.py` (her PR'da `pytest`): gerçek sunucuda 160 iş parçacığı giriş ve okuma yapar, 401 ya da 500 olmamalı (eski kodda iki koşuda 420 ve 2.045 adet 401); okuma bir kez boş dönse de anahtar korunur. Ortak gece yük testi.
+**Anahtar:** eşzamanlılık, SQLite, paylaşılan bağlantı, kilit, oturum anahtarı, 401, yarış, Emanet, yük testi
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı
