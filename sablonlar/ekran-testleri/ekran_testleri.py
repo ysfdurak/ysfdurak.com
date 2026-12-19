@@ -56,7 +56,8 @@ SEC = r"(foto|video|görsel|resim|dosya)\w* (seç|yükle)|galeri|(choose|select|
 SIZINTI = re.compile(r"\b(undefined|NaN|null)\b|\[object Object\]|#(REF|NAME|VALUE|DIV/0)[!?]?")
 
 # Ekranda kalmış boş değer ve çalışma notu (Aralık 2026: Kalkan'da çıplak "null", Zimmet'te "[doğrulanacak: …]").
-ARTIK = re.compile(SIZINTI.pattern + r"|\[(doğrulanacak|yapılacak|taslak|to be|tbd)[^\]]*\]|\b(TODO|FIXME|lorem ipsum)\b", re.I)
+# Boş değer küçük harfle aranır: büyük harfli NULL bir SQL sözcüğüdür (Kesit SQL'de "NULL: bilinmeyen değer" dersi, 19 Aralık 2026).
+ARTIK = re.compile("(?-i:" + SIZINTI.pattern + r")|\[(doğrulanacak|yapılacak|taslak|to be|tbd)[^\]]*\]|\b(TODO|FIXME|lorem ipsum)\b", re.I)
 
 # Görünen öğelerden yazısı ekranın sağından taşan ya da kendi kutusunda kesilenler. Bilerek yana kayan kutular (overflow auto)
 # ve üç noktayla kısaltılanlar (text-overflow: ellipsis, title ile) sayılmaz.

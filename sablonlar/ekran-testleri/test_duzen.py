@@ -25,7 +25,7 @@ BOZUK = BAS + """
 <p style="height:900px"></p><a href="#x">Son bağlantı</a></main>
 <button id=yardim style="position:fixed;left:0;bottom:0;width:200px;height:60px">?</button>"""
 DUZGUN = BAS + """
-<p>Telefona sığan açıklama</p><div style="overflow-x:auto"><table><tr><td style="min-width:700px">Bilerek yana kayan tablo</table></div>
+<p>Telefona sığan açıklama</p><p>NULL: bilinmeyen değer, IS NULL ile aranır</p><div style="overflow-x:auto"><table><tr><td style="min-width:700px">Bilerek yana kayan tablo</table></div>
 <div title="Uzun ad" style="width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Üç noktayla kısalan uzun ad</div>
 <input type=number id=kg value=12 onwheel="this.blur()">
 <select><option>10<option>25<option>50</select>
