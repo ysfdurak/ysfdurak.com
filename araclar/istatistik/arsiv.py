@@ -336,6 +336,16 @@ def rapor(arsiv, kendi, bugun, pencere=30):
         satirlar.append(f"| {ad} | {yildiz} | {sum(v['tekil'] for v in z.values())} | {toplam(k, 'toplam')} | "
                         f"{toplam(k, 'biz')} | **{toplam(k, 'organik')}{'+?' if bilinmeyen else ''}** | "
                         f"**{d['release']['organik']}** / {d['release']['toplam']} | {dis} |")
+    glama = [(ad, y) for ad, d in sorted(o["depolar"].items()) for y in d["dis_yonlendiren"] if y["referrer"] == "glama.ai"]
+    satirlar += ["", "## Glama", "",
+                 "Glama'daki sayfadan depoya gelen ziyaret (GitHub yönlendiren verisi, son 14 gün).", ""]
+    if glama:
+        satirlar += ["| Depo | Ziyaret | Tekil |", "|---|---:|---:|"]
+        satirlar += [f"| {ad} | {y['count']} | {y.get('uniques', '–')} |" for ad, y in glama]
+    else:
+        satirlar.append("Son 14 günde Glama'dan gelen ziyaret yok.")
+    satirlar += ["", "Canlı sitelere Glama'dan gelenler ölçüm panelinde `glama.ai` kaynağıyla görünür. Glama üzerinden "
+                 "yapılan araç çağrıları sunucunun Admin › Analytics sayfasındadır (otomatik okumak Glama API anahtarı ister)."]
     satirlar += ["", "`+?`: bazı günlerin CI sayısı arşiv başlamadan önceye ait, o günler organiğe katılmadı.",
                  "Klon organiği bir üst sınırdır: Dependabot, Glama gibi dizinler ve Claude oturumlarının klonları "
                  "ayrılamaz.", ""]
