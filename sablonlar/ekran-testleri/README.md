@@ -20,7 +20,7 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve dokuz soruyu sorar:
 ekranda kalmış `null`/`undefined`/"[doğrulanacak…]", "fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
 içeriği örtmesi. Bilerek yana kayan tablo, üç noktayla kısaltılan yazı ve kaybolan bildirim sayılmaz. `duzen_haric` taşma, tekerlek, örtme
 ve (19 Aralık 2026'dan beri) ekranda kalmış artık için geçerlidir: veri aracının SQL `NULL`'u gösteren önizlemesi gibi bilerek gösterilen değer
-o alanla dışarıda bırakılır.
+o alanla dışarıda bırakılır. İçerikte konu adı olarak geçen sözcük (Python dersinde pandas `NaN`) `"artik_izin": ["NaN"]` ile gerekçesiyle izinlidir.
 
 **Uzun sözcük (19 Aralık 2026):** telefon genişliğinde her görünen yazı alanına boşluksuz 600 harf yazılır (gönderilmez); alanın
 canlı önizlemesi, arama sonucu ya da ileti sayfayı taşırır ya da kutusunda keserse "uzun sözcük taşması" bulgusu çıkar. Kayıttan

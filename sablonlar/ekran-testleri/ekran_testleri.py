@@ -331,7 +331,8 @@ class Kosu:
                 s.on("dialog", lambda p: p.accept())
                 self.adimlar(s, k.get("adimlar", []))
                 bulunan = [("taşma", x) for x in s.evaluate(TASMA, haric)] + [("kamera", x) for x in s.evaluate(KAMERA)]
-                bulunan += [("ekranda kalmış artık", x) for x in sorted({m[0] for m in ARTIK.finditer(s.evaluate(METIN_HARIC, haric))})]
+                izin = set(k.get("artik_izin", self.ayar.get("artik_izin", [])))   # içerikte bilerek geçen sözcük (Python dersinde NaN)
+                bulunan += [("ekranda kalmış artık", x) for x in sorted({m[0] for m in ARTIK.finditer(s.evaluate(METIN_HARIC, haric))} - izin)]
                 bulunan += [("yazısız ölçek değeri", x) for x in s.evaluate(OLCEK, k.get("olcek_haric", self.ayar.get("olcek_haric", "")))]
                 bulunan += [("tekerlekle değişen sayı", x) for x in self.tekerlek(s, haric)]
                 s.evaluate("() => { document.activeElement.blur(); scrollTo(0, document.documentElement.scrollHeight) }")
