@@ -8770,6 +8770,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Claude'un çalışma ortamı
 
+### sed ile satır sonuna eklenen yorum aynı satırdaki kodu yoruma aldı
+**Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
+**Nerede:** Zimmet `web/app.js` › kör sayım listesi (20 Aralık 2026, birleşmeden önce)
+**Ne oldu:** Tek satırlık bir ok işlevinin `{` sonrasına `sed` ile `// …` yorumu eklendi; aynı satırdaki `const e = …` yoruma döndü, sayfa "e is not defined" verdi. `node --check` sözdizimini geçti (kod yine geçerliydi), ekran testleri düzenlemeden önce koşmuştu; tarayıcı duman testi CI'da yakaladı.
+**Kök neden:** Küçük "son rötuş" düzenlemesinden sonra arayüz testi yeniden koşulmadı; sed satırın geri kalanını görmeden yazdı.
+**Nasıl yakalandı:** CI, tarayıcı duman testi (sayfa hatası).
+**Düzeltme:** Yorum ayrı satıra alındı; ekran testleri, duman testi ve senaryo yeniden koşuldu.
+**Kural:** Arayüz kodunda yorum ya da küçük değişiklik `sed` ile satır sonuna eklenmez (Edit ya da ayrı satır); arayüz dosyasına dokunan her düzenlemeden sonra en az duman testi yeniden koşar, "son rötuş" istisna değildir.
+**Koruma:** Projelerin CI'ındaki tarayıcı duman testi (`zimmet/tests/tarayici/duman_test.py`, sayfa hatası kırmızı); otomatik bir "sed yasağı" yok: düzenleme biçimi Claude'un çalışma alışkanlığıdır.
+**Türdeş:** yok: tek düzenlemeye özgü; aynı oturumdaki öteki sed düzenlemeleri (Kalkan, Nabız) testlerden sonra yapılmıştı ve testler geçti.
+**Anahtar:** sed, yorum, satır sonu, son rötuş, duman testi, sayfa hatası
+
 ### Haftalık radar Fabric Apps'i kaçırdı: kaynak listesi genel, pencere dar
 **Etiket:** proje=ortak · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** Haftalık güncellik radarı (`guncellik-radari` becerisi ve zamanlanmış görevi), Kesit Power BI
