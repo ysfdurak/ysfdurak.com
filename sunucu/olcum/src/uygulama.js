@@ -328,9 +328,10 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           const [ic, ...dis] = await Promise.all([depo.genelOzet(db, gun), ...disler.map((k) => disOku(projeler[k], gun))]);
           return [...ic.filter((r) => !disler.includes(r.proje)), ...disler.map((k, i) => disSatir(k, dis[i]))];
         };
-        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun), botTemizligi: await depo.botTemizligi(db), saglik: { son: await sentetik.sonBasarilar(db), bekci: await sentetik.bekciDurumu(db) } }), ozelBaslik);
+        if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun), botTemizligi: await depo.botTemizligi(db), saglik: { son: await sentetik.sonBasarilar(db), bekci: await sentetik.bekciDurumu(db) }, indirme: await depo.indirmeOzeti(db, gun) }), ozelBaslik);
         if (yol === '/yonetim/kurulumlar.json') return yanit(res, 200, await kurulum.kurulumlar(db), ozelBaslik);
         if (yol === '/yonetim/ozet.json') return yanit(res, 200, await genel(), ozelBaslik);
+        if (yol === '/yonetim/indirme.json') return yanit(res, 200, await depo.indirmeOzeti(db, gun), ozelBaslik);
         const p = yol.match(/^\/yonetim\/p\/([a-z0-9_-]+)(\.json)?$/);
         if (p) {
           const ayar = projeAyari(projeler, p[1]);

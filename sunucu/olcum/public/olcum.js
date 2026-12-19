@@ -516,8 +516,38 @@
 
   if (kimlik() && yeniOturum) ekle({ a: 'oturum:basla' });
 
+  // --- İndirmeye giden tıklama (olcum.js 11, 19 Aralık 2026) ---
+  // GitHub'ın indirme sayacı bizim doğrulama indirmelerimizi ve botları da sayar; ziyaretçinin gerçekten indirmeye
+  // gittiğini bu olay gösterir: "indir:<depo>". Sayılan bağlantılar: github.com/ysfdurak/<depo>/releases… (sürüm
+  // sayfası ya da dosya) ve sayfanın kendi indirme bağlantıları (download niteliği ya da kurulum dosyası uzantısı:
+  // hedef bu projenin adı). Bağlantıya dokunulmaz, yalnız ad gider (dosya adı gitmez).
+  var KURULUM_UZANTI = /\.(exe|msi|zip|vsix|xlsm|xlam|apk|dmg|appimage|tar\.gz)$/i;
+  function indirmeHedefi(a) {
+    try {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      var h = u.hostname.replace(/^www\./, '');
+      var p = u.pathname.split('/');
+      if (h === 'github.com') return p[1] === 'ysfdurak' && p[2] && p[3] === 'releases' ? p[2] : null;
+      if (h === 'objects.githubusercontent.com' || h === 'release-assets.githubusercontent.com') return null;
+      if (a.hasAttribute('download') || KURULUM_UZANTI.test(u.pathname)) return PROJE;
+    } catch (e) {}
+    return null;
+  }
+  function indirmeTikla(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    var hedef = a && indirmeHedefi(a);
+    if (!hedef) return;
+    if (e.isTrusted) insan = true;  // gerçek tıklama etkileşimdir (pointerdown'dan önce gelebilen klavye Enter'ı da)
+    olay('indir:' + hedef);
+    gonder(true);  // sayfa GitHub'a geçerken kuyruk kaybolmasın
+  }
+  document.addEventListener('click', indirmeTikla, true);
+  document.addEventListener('auxclick', indirmeTikla, true);
+
   window.olcum = {
-    surum: 10,
+    surum: 11,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';
