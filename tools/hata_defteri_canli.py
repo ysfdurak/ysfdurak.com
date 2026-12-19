@@ -81,7 +81,7 @@ def npm_betikleri(komut, paket, gorulen=None):
     """Komutun çağırdığı npm betiklerinin metinleri (iç içe 'npm run x' dahil)."""
     gorulen = gorulen if gorulen is not None else set()
     betik = paket.get('scripts', {})
-    adlar = re.findall(r'\b(?:npm|pnpm|yarn)\s+(?:--[\w-]+(?:[ =][\w./-]+)?\s+)*(?:run(?:-script)?\s+([\w:.-]+)|(test|t|it|cit)\b)', komut)
+    adlar = re.findall(r'\b(?:npm|pnpm|yarn)\s+(?:--prefix\s+[^-\s]\S*\s+|--[a-z][\w-]*(?:=\S+)?\s+)*(?:run(?:-script)?\s+([\w:.-]+)|(test|t|it|cit)\b)', komut)
     sonuc = []
     for run, kisa in adlar:
         ad = run or 'test'
@@ -145,7 +145,7 @@ def kapsaniyor(yol, metinler):
 
 def kapsaniyor_satir(yol, taban, m):
     """Tek komut satırı: argümanlar paketin klasörüne göre çözülür ('../tests/*.test.mjs')."""
-    for arg in re.findall(r'''(?<![\w-])((?:\.{1,2}/)*[\w.*@/-]*[\w*/])''', m):
+    for arg in re.findall(r'''(?<![\w-])([\w.*@/-]*[\w*/])''', m):
         if '/' not in arg or not re.match(r'^(\.{1,2}/)*[\w@-][\w.@-]*(/[\w.*@-]+)*/?$', arg):   # yol biçimi: tests/, ../tests/*.test.mjs
             continue
         a = posixpath.normpath(posixpath.join(taban, arg)) + ('/' if arg.endswith('/') else '')
