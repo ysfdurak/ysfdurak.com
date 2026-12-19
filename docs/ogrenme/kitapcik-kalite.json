@@ -63671,6 +63671,146 @@
           "alinti": "### Telefon taşması ve açılış kayması yerelde değil CI'da çıktı"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-874",
+      "tur": "yaz",
+      "soru": "Yapılacaklar listesi paralel sohbetlerde geride kaldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Liste öğleden sonra temizlendi; akşam başka sohbetlerde dört PR (Kalkan #38, Zimmet #42, Aday #71, Termin #35) birleşti, beş yeni PR açıldı. Claude \"bekleyen işler\" sorusuna listeyi olduğu gibi okuyup verdi; kullanıcı \"güncel değil\" diyene kadar fark edilmedi. Aynı gün fark edilen üçüncü elle tutulan iş. Kök neden: Durumu GitHub'da olan bilgi (PR açık mı, depo var mı, iş akışı çalıştı mı) bir de elle listede tutuluyordu; listeyi güncellemek her sohbetin hatırlamasına kalmıştı. Düzeltme: PR bloğu GitHub'dan üretilir; makinenin denetleyebileceği maddeler `<!-- oto: … -->` işaretiyle biter bitmez düşer (`scripts/yapilacaklar-esitle.mjs`). Sunucu tetikçisi günde altı kez, `pr.sh birlestir` her birleşmeden hemen sonra başlatır. Kural: Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır. Koruma: `.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` \"durdu\" issue'su açar.",
+      "ozet": {
+        "konu": "Yapılacaklar listesi paralel sohbetlerde geride kaldı",
+        "arka": "**Nerede:** `docs/YAPILACAKLAR.md` (19 Aralık 2026, aynı gün temizlenmiş liste)\n\n**Ne oldu:** Liste öğleden sonra temizlendi; akşam başka sohbetlerde dört PR (Kalkan #38, Zimmet #42, Aday #71, Termin #35) birleşti, beş yeni PR açıldı. Claude \"bekleyen işler\" sorusuna listeyi olduğu gibi okuyup verdi; kullanıcı \"güncel değil\" diyene kadar fark edilmedi. Aynı gün fark edilen üçüncü elle tutulan iş.\n\n**Kök neden:** Durumu GitHub'da olan bilgi (PR açık mı, depo var mı, iş akışı çalıştı mı) bir de elle listede tutuluyordu; listeyi güncellemek her sohbetin hatırlamasına kalmıştı.\n\n**Nasıl yakalandı:** Kullanıcı.\n\n**Düzeltme:** PR bloğu GitHub'dan üretilir; makinenin denetleyebileceği maddeler `<!-- oto: … -->` işaretiyle biter bitmez düşer (`scripts/yapilacaklar-esitle.mjs`). Sunucu tetikçisi günde altı kez, `pr.sh birlestir` her birleşmeden hemen sonra başlatır.\n\n**Kural:** Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır.\n\n**Koruma:** `.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` \"durdu\" issue'su açar.",
+        "nerede": "`docs/YAPILACAKLAR.md` (19 Aralık 2026, aynı gün temizlenmiş liste)",
+        "ne": "Liste öğleden sonra temizlendi; akşam başka sohbetlerde dört PR (Kalkan #38, Zimmet #42, Aday #71, Termin #35) birleşti, beş yeni PR açıldı. Claude \"bekleyen işler\" sorusuna listeyi olduğu gibi okuyup verdi; kullanıcı \"güncel değil\" diyene kadar fark edilmedi. Aynı gün fark edilen üçüncü elle tutulan iş. Kök neden: Durumu GitHub'da olan bilgi (PR açık mı, depo var mı, iş akışı çalıştı mı) bir de elle listede tutuluyordu; listeyi güncellemek her sohbetin hatırlamasına kalmıştı. Kural: Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır.",
+        "olay": "Liste öğleden sonra temizlendi; akşam başka sohbetlerde dört PR (Kalkan #38, Zimmet #42, Aday #71, Termin #35) birleşti, beş yeni PR açıldı. Claude \"bekleyen işler\" sorusuna listeyi olduğu gibi okuyup verdi; kullanıcı \"güncel değil\" diyene kadar fark edilmedi. Aynı gün fark edilen üçüncü elle tutulan iş.",
+        "kok": "Durumu GitHub'da olan bilgi (PR açık mı, depo var mı, iş akışı çalıştı mı) bir de elle listede tutuluyordu; listeyi güncellemek her sohbetin hatırlamasına kalmıştı.",
+        "yakalama": "Kullanıcı.",
+        "duzeltme": "PR bloğu GitHub'dan üretilir; makinenin denetleyebileceği maddeler `<!-- oto: … -->` işaretiyle biter bitmez düşer (`scripts/yapilacaklar-esitle.mjs`). Sunucu tetikçisi günde altı kez, `pr.sh birlestir` her birleşmeden hemen sonra başlatır.",
+        "kural": "Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır.",
+        "koruma": "`.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` \"durdu\" issue'su açar.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "yapılacaklar",
+        "liste",
+        "elle iş",
+        "PR",
+        "otomatik eşitleme",
+        "paralel sohbet"
+      ],
+      "ipuclari": [
+        "`docs/YAPILACAKLAR.md` (19 Aralık 2026, aynı gün temizlenmiş liste)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Liste öğleden sonra temizlendi; akşam…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Yapılacaklar listesi paralel sohbetlerde geride kaldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-874k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Durumu GitHub'da olan bilgi (PR açık mı, depo var mı, iş akışı çalıştı mı) bir de elle listede tutuluyordu; listeyi güncellemek her sohbetin hatırlamasına kalmıştı. Ne yaparsın?",
+      "cevap": "Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır. Koruma: `.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` \"durdu\" issue'su açar.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "yapılacaklar",
+        "liste",
+        "elle iş",
+        "PR",
+        "otomatik eşitleme",
+        "paralel sohbet"
+      ],
+      "ipuclari": [
+        "`docs/YAPILACAKLAR.md` (19 Aralık 2026, aynı gün temizlenmiş liste)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Liste öğleden sonra temizlendi; akşam…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Yapılacaklar listesi paralel sohbetlerde geride kaldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-875",
+      "tur": "yaz",
+      "soru": "HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL \"Incomplete multi-character sanitization\" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi. Kök neden: İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz. Düzeltme: İlk deneme (yorumu sildikten sonra `<` `>` atmak) CodeQL'i susturmadı; satır artık ilk `<!--`'den kesiliyor, regex'le silme yok. Kural: Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme. Koruma: CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
+      "ozet": {
+        "konu": "HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi",
+        "arka": "**Nerede:** `scripts/yapilacaklar-kural.mjs` `ozet()` (ysfdurak.com #444)\n\n**Ne oldu:** Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL \"Incomplete multi-character sanitization\" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi.\n\n**Kök neden:** İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz.\n\n**Nasıl yakalandı:** CI (CodeQL).\n\n**Düzeltme:** İlk deneme (yorumu sildikten sonra `<` `>` atmak) CodeQL'i susturmadı; satır artık ilk `<!--`'den kesiliyor, regex'le silme yok.\n\n**Kural:** Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.\n\n**Koruma:** CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
+        "nerede": "`scripts/yapilacaklar-kural.mjs` `ozet()` (ysfdurak.com #444)",
+        "ne": "Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL \"Incomplete multi-character sanitization\" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi. Kök neden: İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz. Kural: Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.",
+        "olay": "Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL \"Incomplete multi-character sanitization\" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi.",
+        "kok": "İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz.",
+        "yakalama": "CI (CodeQL).",
+        "duzeltme": "İlk deneme (yorumu sildikten sonra `<` `>` atmak) CodeQL'i susturmadı; satır artık ilk `<!--`'den kesiliyor, regex'le silme yok.",
+        "kural": "Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.",
+        "koruma": "CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "CodeQL",
+        "sanitization",
+        "HTML yorumu",
+        "regex",
+        "temizleme"
+      ],
+      "ipuclari": [
+        "`scripts/yapilacaklar-kural.mjs` `ozet()` (ysfdurak.com #444)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Madde özetinden `<!-- … -->`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-875k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz. Ne yaparsın?",
+      "cevap": "Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme. Koruma: CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "CodeQL",
+        "sanitization",
+        "HTML yorumu",
+        "regex",
+        "temizleme"
+      ],
+      "ipuclari": [
+        "`scripts/yapilacaklar-kural.mjs` `ozet()` (ysfdurak.com #444)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Madde özetinden `<!-- … -->`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi"
+        }
+      ]
     }
   ]
 }

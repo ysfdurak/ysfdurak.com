@@ -21016,6 +21016,55 @@
     "CI",
     "Arıza Defteri"
    ]
+  },
+  {
+   "sira": 874,
+   "baslik": "Yapılacaklar listesi paralel sohbetlerde geride kaldı",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-19",
+   "ciddiyet": "orta",
+   "bulan": "kullanici",
+   "uygulanir": [
+    "claude-ortami"
+   ],
+   "tekrar": false,
+   "kural": "Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır.",
+   "koruma": "`.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` \"durdu\" issue'su açar.",
+   "anahtar": [
+    "yapılacaklar",
+    "liste",
+    "elle iş",
+    "PR",
+    "otomatik eşitleme",
+    "paralel sohbet"
+   ]
+  },
+  {
+   "sira": 875,
+   "baslik": "HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-19",
+   "ciddiyet": "dusuk",
+   "bulan": "ci-test",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.",
+   "koruma": "CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
+   "anahtar": [
+    "CodeQL",
+    "sanitization",
+    "HTML yorumu",
+    "regex",
+    "temizleme"
+   ]
   }
  ]
 }
