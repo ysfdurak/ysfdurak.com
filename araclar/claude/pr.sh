@@ -84,6 +84,13 @@ case $KOMUT in
       EKSIK=$(grep -vxF -f <(echo "$YESIL") <<<"$BEKLENEN" || true)
       [[ -z $EKSIK ]] || { echo "Birleştirilmedi, bu commit'te henüz yeşil bitmeyen iş akışı:" $EKSIK "(hiç başlamıyorsa PR'da çakışma olabilir)" >&2; exit 1; }
     fi
+    # Üretilmiş dosya (hata defteri dizini, soru bankası, alan haritası) taşıyan dal ana dalın gerisindeyse durur: iki PR
+    # arka arkaya birleşince üretilmiş dosya eski kalıyor, ana dal kırmızıya dönüyordu (#446, 19 Aralık 2026: soru kimliği tekrarı).
+    TABAN=$(gh api "repos/$(depo)/pulls/$NO" --jq .base.ref)
+    GERI=$(gh api "repos/$(depo)/compare/$TABAN...$SHA" --jq .behind_by 2>/dev/null || echo 0)
+    if [[ ${GERI:-0} -gt 0 ]] && gh api "repos/$(depo)/pulls/$NO/files?per_page=100" --jq '.[].filename' | grep -qE '^docs/ogrenme/kitapcik/hata-defteri\.md$'; then
+      echo "Birleştirilmedi: dal $TABAN'ın $GERI commit gerisinde ve hata defterine dokunuyor; önce 'pr.sh guncelle', üreticileri çalıştır, gönder." >&2; exit 1
+    fi
     # sha: denetimden sonra dala yeni commit geldiyse GitHub birleştirmeyi reddeder.
     gh api -X PUT "repos/$(depo)/pulls/$NO/merge" -f merge_method="$YOL" -f sha="$SHA" --jq .message
     # Açık işler listesi (docs/YAPILACAKLAR.md) birleşen PR'ı hemen düşürsün (19 Aralık 2026: liste paralel sohbetlerde

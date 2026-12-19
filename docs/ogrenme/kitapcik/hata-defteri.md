@@ -9688,3 +9688,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü "korumasız" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.
 **Koruma:** `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.
 **Anahtar:** ruleset, branch protection, main, push reddedildi, GITHUB_TOKEN, bot PR, workflow_dispatch
+
+### İki PR arka arkaya birleşince üretilmiş soru bankası tekrar kimlik verdi, ana dal kırmızıya döndü
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
+**Nerede:** ysfdurak.com ana dalı, #446 birleşmesinden sonra (20 Aralık 2026)
+**Ne oldu:** #446 ile başka bir sohbetin hata defteri kaydı ekleyen PR'ı arka arkaya birleşti. İkisi de soru bankasını kendi dalında üretmişti; ana dalda `kq-hata-defteri-876` iki kez oluştu, `kontrol` kırmızı oldu ve eşitleme iş akışının PR'ı da bu yüzden birleşemedi.
+**Kök neden:** Ruleset'te "dal güncel olmalı" (strict) kapalı; üretilmiş dosyalar (dizin, soru bankası, alan haritası) birleşmede yeniden üretilmiyor, dal ana dalın gerisindeyken birleşince eski kalıyor.
+**Nasıl yakalandı:** Eşitleme iş akışının açtığı PR'da site kontrolü kırmızı çıktı.
+**Düzeltme:** Üreticiler ana dalın üstünde yeniden çalıştırıldı. `pr.sh birlestir`, hata defterine dokunan ve tabanın gerisinde kalan PR'ı artık birleştirmiyor ("önce pr.sh guncelle").
+**Kural:** Hata defterine ya da başka bir üretilmiş dosyanın kaynağına dokunan PR birleşmeden hemen önce ana dalla güncellenir ve üreticiler yeniden çalıştırılır; birden çok PR birleşecekse biri birleşince diğerleri güncellenir.
+**Koruma:** `araclar/claude/pr.sh birlestir` geride kalan dal denetimi; site kontrolü ana dala her push'ta koşuyor.
+**Türdeş:** yok: hata defteri, soru bankası ve alan haritası yalnız ysfdurak.com'da üretiliyor; `pr.sh` bütün depolarda ortak kullanıldığı için denetim her yerde geçerli.
+**Anahtar:** üretilmiş dosya, soru bankası, kimlik tekrarı, ruleset strict, birleştirme sırası, pr.sh
