@@ -9698,4 +9698,5 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** Üreticiler ana dalın üstünde yeniden çalıştırıldı. `pr.sh birlestir`, hata defterine dokunan ve tabanın gerisinde kalan PR'ı artık birleştirmiyor ("önce pr.sh guncelle").
 **Kural:** Hata defterine ya da başka bir üretilmiş dosyanın kaynağına dokunan PR birleşmeden hemen önce ana dalla güncellenir ve üreticiler yeniden çalıştırılır; birden çok PR birleşecekse biri birleşince diğerleri güncellenir.
 **Koruma:** `araclar/claude/pr.sh birlestir` geride kalan dal denetimi; site kontrolü ana dala her push'ta koşuyor.
+**Türdeş:** yok: hata defteri, soru bankası ve alan haritası yalnız ysfdurak.com'da üretiliyor; `pr.sh` bütün depolarda ortak kullanıldığı için denetim her yerde geçerli.
 **Anahtar:** üretilmiş dosya, soru bankası, kimlik tekrarı, ruleset strict, birleştirme sırası, pr.sh
