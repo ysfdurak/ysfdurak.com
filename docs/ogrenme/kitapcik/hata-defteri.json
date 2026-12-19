@@ -21010,6 +21010,30 @@
     "otomatik eşitleme",
     "paralel sohbet"
    ]
+  },
+  {
+   "sira": 874,
+   "baslik": "HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-19",
+   "ciddiyet": "düşük",
+   "bulan": "ci-test",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Metinden etiket ya da yorum silinecekse ardından tek karakterleri (`<`, `>`) de temizle ya da çıktıyı kaçışla; çok karakterli kalıbı tek geçişte silmeye güvenme.",
+   "koruma": "CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).",
+   "anahtar": [
+    "CodeQL",
+    "sanitization",
+    "HTML yorumu",
+    "regex",
+    "temizleme"
+   ]
   }
  ]
 }

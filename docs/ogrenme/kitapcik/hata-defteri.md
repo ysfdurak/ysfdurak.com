@@ -9604,3 +9604,14 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Durumu bir sistemde zaten duran bilgi ikinci kez elle tutulmaz; ya oradan üretilir ya da biter bitmez düşüren bir işaret alır. Listeyi okuyup aktarmadan önce son eşitlemenin ne zaman koştuğuna bakılır.
 **Koruma:** `.github/workflows/yapilacaklar-esitle.yml` ve `scripts/yapilacaklar-kural.test.mjs`; iş akışı durursa `is-izleme.yml` "durdu" issue'su açar.
 **Anahtar:** yapılacaklar, liste, elle iş, PR, otomatik eşitleme, paralel sohbet
+
+### HTML yorumunu tek regex'le silmek CodeQL'de "eksik temizleme" verdi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=düşük · bulan=ci-test · uygulanir=hepsi
+**Nerede:** `scripts/yapilacaklar-kural.mjs` `ozet()` (ysfdurak.com #444)
+**Ne oldu:** Madde özetinden `<!-- … -->` işaretleri tek `replace` ile silindi; CodeQL "Incomplete multi-character sanitization" (yüksek) uyarısıyla PR'ı kırmızıya çevirdi.
+**Kök neden:** İç içe ya da yarım işaret (`<!<!---->--`) bir geçişten sonra yeniden `<!--` bırakabilir; çok karakterli kalıbı silmek temizlik sayılmaz.
+**Nasıl yakalandı:** CI (CodeQL).
+**Düzeltme:** Yorum silindikten sonra kalan bütün `<` ve `>` karakterleri de atılıyor.
+**Kural:** Metinden etiket ya da yorum silinecekse ardından tek karakterleri (`<`, `>`) de temizle ya da çıktıyı kaçışla; çok karakterli kalıbı tek geçişte silmeye güvenme.
+**Koruma:** CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).
+**Anahtar:** CodeQL, sanitization, HTML yorumu, regex, temizleme
