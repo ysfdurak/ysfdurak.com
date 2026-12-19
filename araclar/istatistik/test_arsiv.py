@@ -262,3 +262,16 @@ class SayaciSisirenOtomasyonYok(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HataMesajiTesti(unittest.TestCase):
+    def test_403_govdesindeki_ileti_eklenir(self):
+        import io
+        import urllib.error
+        govde = io.BytesIO(b'{"message": "Resource not accessible by personal access token"}')
+        e = urllib.error.HTTPError("u", 403, "yasak", {}, govde)
+        self.assertEqual(arsiv.hata_mesaji(e), " (Resource not accessible by personal access token)")
+
+    def test_govde_yoksa_bos(self):
+        import urllib.error
+        self.assertEqual(arsiv.hata_mesaji(urllib.error.HTTPError("u", 403, "yasak", {}, None)), "")

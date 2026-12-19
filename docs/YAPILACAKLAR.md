@@ -1,0 +1,92 @@
+# Yusuf'un yapacakları (yalnız açık işler)
+
+Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâlâ açık** işleri tutar. Biten iş satırıyla birlikte silinir; tarih ve geçmiş git'te kalır. Claude yeni bir iş verdiğinde buraya ekler, bittiğini gördüğünde siler. Son temizlik: 19 Aralık 2026 (Kasım'dan beri biriken listeden; biten ve yerini yeni karara bırakan maddeler çıkarıldı).
+
+**Durumu doğrulanmadı** işaretli maddeler eski listede açık görünüyordu ama bitip bitmediğini Claude kontrol edemedi. Bittiyse "bitti" demen yeter.
+
+## 1. Acil
+
+- **İstatistik gece arşivi hâlâ çalışmıyor:** `TRAFIK_TOKEN` 19 Aralık'ta eklendi (iş akışı jetonu görüyor), ama aynı gün elle başlatılan çalışmada 32 deponun hepsinde trafik uçları `HTTP 403` verdi: jetonun izni eksik.
+  1. https://github.com/settings/personal-access-tokens → `istatistik-arsivi` → Edit.
+  2. Repository access: **All repositories** (yalnız `istatistik` seçiliyse 403 verir).
+  3. Repository permissions: **Administration: Read-only** (trafik verisi bunu ister) ve **Actions: Read-only** → Update. Jeton değişmez, gizli anahtarı yeniden girmek gerekmez.
+  4. Yeniden çalıştır: https://github.com/ysfdurak/istatistik/actions/workflows/arsiv.yml → Run workflow (main). Bitince depoda `veri/` ve `RAPOR.md` görünmeli; ya da Claude'a "istatistik arşivi çalıştı mı" de.
+
+## 2. GitHub
+
+- **Açık görünen PR'lar** (birleştir ya da kapat; Dependabot olanlara önce Claude bakabilir):
+  - https://github.com/ysfdurak/ysfdurak.com/pull/430 (iş izleme 403 düzeltmesi, 19 Aralık)
+  - https://github.com/ysfdurak/aday_atolyesi/pull/69 (güvenlik yaması, semver)
+  - https://github.com/ysfdurak/nabiz-analiz/pull/19 ve https://github.com/ysfdurak/nabiz-analiz/pull/20 (Dependabot: fastapi, uvicorn)
+  - https://github.com/ysfdurak/butce-sapmasi-rapor-otomasyonu/pull/47 ve https://github.com/ysfdurak/butce-sapmasi-rapor-otomasyonu/pull/48 (15 Aralık; durumu doğrulanmadı, kapanmış olabilir)
+- **Otopano deposu yok:** https://github.com/new → ad `otopano`, Public, boş. Sonra Claude'a "otopano gönder" de (kod 1 Aralık'tan beri zip'te bekliyor).
+- **Sorgu Haritası sürümü:** https://github.com/ysfdurak/sorgu-haritasi/actions/workflows/surum.yml → Run workflow (main). Durumu doğrulanmadı.
+- **İngilizce Atölyesi kurum paketi:** https://github.com/ysfdurak/ingilizce-ogrenme-atolyesi/actions/workflows/kurum-paketi.yml → Run workflow (main). Durumu doğrulanmadı.
+
+## 3. Sunucu (VPS)
+
+SSH ile bağlan, sonra:
+
+```bash
+cd ~/ysfdurak.com && git pull
+bash sunucu/kurulum-destek.sh   # 18 Aralık: yetki + üst çubuk
+bash sunucu/kurulum-olcum.sh    # bekleyen ölçüm güncellemesi varsa
+```
+
+## 4. Hesap ve servis ayarları
+
+- **Yandex Webmaster:** https://webmaster.yandex.com → site ekle `https://ysfdurak.com` → DNS TXT doğrulaması (Cloudflare → DNS → Add record, Type TXT, Yandex'in verdiği değer) → Sitemap: `https://ysfdurak.com/sitemap-index.xml`.
+- **Cloudflare Crawler Hints:** https://dash.cloudflare.com → ysfdurak.com → Caching → Configuration → Crawler Hints: On.
+- **Diyalog harcama tavanı** (Kasım'da yarım kalmıştı; durumu doğrulanmadı): https://console.anthropic.com → ayrı çalışma alanı ve aylık tavan → yeni anahtarı sunucuda `~/diyalog/.env`'e yaz, eski anahtarı sil, ntfy konusunu değiştir; sonra `bash ~/ysfdurak.com/sunucu/kurulum-diyalog.sh`.
+
+## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
+
+- **Destek:** `AgaAc.cmd` betiğini bir kez çalıştır.
+- **Duruş, İş Etüdü, ShiftFlow:** Yardım → Geri bildirim ver; bildirim yerine ulaşıyor mu. **Bütçe** makro 5.10.0 panel düğmesi.
+- **Bütçe:** aynı dönem için makro ve Power Query çıktısını üretip sakla (Python çıktısıyla karşılaştırma referansı).
+- **Otopano** (depo açılınca): `Otopano.bas` → `Otopano_Kur`; şerit etiketleri, Türkçe/English düğmesi, Otomatik tasarla; `Kur.cmd`.
+- **Sorgu Haritası:** `code --install-extension sorgu-haritasi-0.7.0.vsix` ile kur; kendi `.pbix`'ini Sorgu Haritası ve Ölçü Eleği'nde açıp sayıları karşılaştır; şirket bilgisayarında gerçek bir SQL klasörü ve `.pbit`/PBIP ile tarama.
+- **Teşvik:** takma adlı gerçek bir haftalık dökümle dene (sütun adı tanınmazsa Claude'a söyle).
+- **Kesit Excel:** Türkçe Excel'de pivot gösterim adları (Farkı, % Farkı, Değişen Toplam, Sırala), Ders 9.1/21.10 kitabında `SAYIDEĞERİ` `#AD?` vermiyor mu, Ders 8.10 klasik dizi formülleri, `DEVRİK_DÖNÜŞÜM` ve `VSEÇSTDSAPMAS` adları; bir grafiği PNG indirip sunumda netliğine bak.
+- **Kesit İstatistik:** bir defteri Windows'ta Jupyter/VS Code'da `kesit-veri.zip` yanına açıp çalıştır.
+- **Kesit Power BI:** ilk yenilemedeki "cyclic reference" (Müşteriler/Hedefler) yeniden çıkıyor mu, izle.
+
+## 6. Telefonda (Android)
+
+- **Pusula** ve **Kıvılcım:** büyük yazı ayarıyla dene. Kıvılcım'ı yeni adresten (https://kivilcim.ysfdurak.com) yeniden kur.
+- **Nabız:** kurum girişiyle (GIRIS=kisi) açılan bir kırmızı etiketin Arıza Defteri'ne gerçek kayıt düştüğünü gör.
+- **Kalkan:** QR ile bildirim formu, plana dokunma.
+- **Zimmet:** basılı bir QR etiketini okutup demo akışı.
+- **Termin Olasılığı:** sonuç sayfası; bir Pusula dışa aktarmasına 3 tahmin sütunu ekleyip yükle.
+- **İngilizce Atölyesi:** rol oyunu, kamerayla kelime, dinlemede "Doğal ses (deneme)" anlaşılır mı.
+- **Kesit Excel:** bir alıştırmayı yalnız dokunarak çöz. **Kesit Python:** yavaş bağlantıda ders açılış beklemesi.
+- **Claude'da Termin MCP:** özel bağlayıcı `https://termin.ysfdurak.com/mcp` ekle, "yöntem örneği 30 gün içinde biter mi?" diye sor; eğri açılmalı.
+
+## 7. Uzman ve dış kişi
+
+- **İSG uzmanı:** Kalkan (Fine-Kinney tablosu, 200/70/20 sınırları, kontrol periyotları, "puan düşüşü kanıt ister", "kısmen" sonucunun izlenmesi, akülü transpalet Ek-III); Zimmet (yönetmelik, belge süreleri, kalıcı zimmet tutanağı).
+- **Ergonomi uzmanı:** Duruş örnek değerlendirmesi.
+- **İK uzmanı:** Aday ölçüt örnek cevapları; tek pozisyon + birkaç anonim teslimle İK uzmanı ve rol uzmanının bağımsız puanlaması.
+- **Eğitmen ya da İK:** Diyalog uzman soru seti (`degerlendirme/uzman-seti.json` → `"durum": "onaylandi"`), sonra `ANTHROPIC_API_KEY=... node tools/uzman-karsilastir.js --gercek`.
+- **Saha:** bir vardiya amirine Zimmet'in Vardiya ekranını, bir forklift operatörüne kontrol listesini göster.
+- **Zaman Etüdü:** aynı kısa videoyu iki kişiye bağımsız ölçtür.
+- **Kesit Power BI:** ilk kez kullanan birine "vardiyaya göre toplama süresini karşılaştır" görevi (takıldığı menü, ilk grafiğe süre).
+- **SQL erişimi olan biri:** SSMS'te Sorgu Haritası şema sorgusunu çalıştırıp çıktıyı paylaşsın.
+- **Hukuk:** site ve Diyalog gizlilik sayfaları (KVKK şablonları kurumların kararı, 18 Aralık).
+
+## 8. Karar bekleyen
+
+- Nabız'da operatör etiket açarken sorumlu seçebilsin mi (Claude önerisi: operatör "kimi çağırdım" notu, atama şefte).
+- Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.
+- Kalkan/Zimmet/Nabız/Emanet/Arıza'da demo varsayılanı kapalıya çevrilsin mi (önce VPS `.env` ve gece yük testine demo açık ayarı).
+- WDL: menü 5–6 kalem, 27 davranış kuralı, CI performans bütçesi. Nabız Analiz cümleleri `X-Dil` okusun mu.
+- Sorter Studio deposu açılsın mı (Ö-021). Vite eklentisi 2 geçişi (`docs/VITE_EKLENTISI_2.md`, Aday).
+- Kesit uygulamalarına ortak ölçüm eklensin mi ("dış bağımlılık yok" ilkesi).
+- Her proje için bitiş kararı: bitir, dondur ya da rafa kaldır (19 Aralık; ölçüt kalıbı konuşulacak).
+
+## 9. İsteğe bağlı
+
+- Turnstile (demo kötüye kullanılırsa): Cloudflare → Turnstile → site anahtarı; Claude formlara ekler.
+- İvme kurum kitine haber adresi: `KURULUM_HABER_URL` (ntfy).
+- Nabız ve Arıza'yı bir iPhone'da birine denetmek.
+- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` klasörü silinebilir.

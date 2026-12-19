@@ -66,14 +66,6 @@ def paket_listesi_coz(metin, kullanici=KULLANICI):
 
 # ---------------------------------------------------------------- ağ
 
-def hata_mesaji(e):
-    """GitHub'ın hata gövdesindeki "message" (izin mi, sınır mı ayırmak için). Gövde okunamazsa boş."""
-    try:
-        return json.loads(e.read().decode("utf-8")).get("message", "")[:160]
-    except Exception:
-        return ""
-
-
 def sinir_beklemesi(kod, basliklar, simdi):
     """403/429 bir API sınırıysa sıfırlanmaya kalan saniye, değilse None (izin hatası beklemekle geçmez)."""
     if kod not in (403, 429) or basliklar is None:
@@ -135,6 +127,17 @@ class Ag:
 
 # ---------------------------------------------------------------- toplama
 
+def hata_mesaji(e):
+    """GitHub'ın 403/404 gövdesindeki iletiyi kısaca ekler: izin eksiği ile sınır aşımını ayırt etmek için."""
+    try:
+        govde = e.read().decode("utf-8", "replace")
+        mesaj = json.loads(govde).get("message", "") if govde.strip().startswith("{") else govde
+    except Exception:  # gövde okunamazsa yalnız kod kalır
+        return ""
+    mesaj = " ".join(str(mesaj).split())[:80]
+    return f" ({mesaj})" if mesaj else ""
+
+
 def gun(zaman):
     return zaman[:10]
 
@@ -151,7 +154,7 @@ def depo_topla(ag, depo, bugun, gunler):
         try:
             return f()
         except urllib.error.HTTPError as e:  # bir uç kapalıysa öbürleri yine toplanır, rapora yazılır
-            hatalar.append(f"{ad}: HTTP {e.code}" + (f" {e.mesaj}" if getattr(e, "mesaj", "") else ""))
+            hatalar.append(f"{ad}: HTTP {e.code}{getattr(e, 'mesaj', None) or hata_mesaji(e)}")
             return varsayilan
 
     g = dene("ziyaret", lambda: ag.api(f"/repos/{tam}/traffic/views"), {"views": []})
@@ -357,7 +360,7 @@ def main(argv=None):
     try:
         anlik = topla(Ag(jeton), a.bugun, kendi)
     except urllib.error.HTTPError as e:  # depo listesi bile alınamadı: kaydedecek bir şey yok
-        print(f"GitHub {e.code}: {getattr(e, 'mesaj', '') or e.reason}. 'Bad credentials' jeton geçersiz, "
+        print(f"GitHub {e.code}{getattr(e, 'mesaj', '') or ' (' + str(e.reason) + ')'}. 'Bad credentials' jeton geçersiz, "
               "'rate limit' saatlik sınır doldu (bir saat sonra yeniden çalıştırın).", file=sys.stderr)
         return 3
     os.makedirs(os.path.join(a.veri, "anlik"), exist_ok=True)
