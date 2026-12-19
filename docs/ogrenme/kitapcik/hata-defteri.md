@@ -9641,3 +9641,14 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Metinden etiket ya da yorum atılacaksa kalıbı silmek yerine metni işaretten kes ya da çıktıyı kaçışla; çok karakterli kalıbı regex'le silmeye güvenme.
 **Koruma:** CodeQL her PR'da koşuyor (`js/incomplete-multi-character-sanitization`).
 **Anahtar:** CodeQL, sanitization, HTML yorumu, regex, temizleme
+
+### Branch protection "yok" dedi, main'e doğrudan yazma depo kuralına takıldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
+**Nerede:** `yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)
+**Ne oldu:** İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez "push declined due to repository rule violations" ile reddedildi; liste güncellenmedi.
+**Kök neden:** Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti ("main koruması": PR zorunlu, `kontrol` yeşil olmalı).
+**Nasıl yakalandı:** İlk gerçek çalışmanın günlüğü.
+**Düzeltme:** Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.
+**Kural:** Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü "korumasız" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.
+**Koruma:** `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.
+**Anahtar:** ruleset, branch protection, main, push reddedildi, GITHUB_TOKEN, bot PR, workflow_dispatch

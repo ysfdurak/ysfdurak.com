@@ -58,6 +58,8 @@ async function bittiMi(i) {
   } catch (e) { console.log(`! ${i.tur} ${i.depo}: ${e.message}`); return null; }
 }
 
+// Erişim sorunu "açık PR yok" diye yazılmasın: depoların yarısından fazlasına bakılamadıysa dosyaya dokunmadan kırmızı biter.
+if (bakilamayanDepo.length * 2 > DEPOLAR.length) { console.log(`::error::${bakilamayanDepo.length}/${DEPOLAR.length} depoya bakılamadı; liste değiştirilmedi.`); process.exit(1); }
 const eski = readFileSync(DOSYA, 'utf8');
 const { metin: ara, silinen, bakilamayan } = await bitenleriCikar(eski, bittiMi);
 const yeni = blokYerlestir(ara, prBlogu(prler, bakilamayanDepo));
@@ -73,3 +75,35 @@ if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMM
 // Commit mesajı için: iş akışı bu dosyayı okur.
 if (process.env.MESAJ_DOSYASI) writeFileSync(process.env.MESAJ_DOSYASI, ['Yapılacaklar: GitHub ile eşitlendi', '', ...silinen.map((s) => `- bitti: ${s}`), `- açık PR: ${prler.length}`].join('\n') + '\n');
 if (!process.env.KURU && yeni !== eski) writeFileSync(DOSYA, yeni);
+
+// 3. Bekleyen onay bildirimi (19 Aralık 2026): 3 günü geçen PR'lar "bekleyen-pr" etiketli tek issue'da toplanır.
+// GitHub issue açılınca ve yoruma e-posta atar: ilk kez eşik geçilince issue açılır, sonra listeye yeni PR girdikçe yorum
+// düşer (her çalışmada değil); hiç bekleyen kalmayınca kapanır. Eşik: BEKLEME_GUN (varsayılan 3).
+const REPO = process.env.GITHUB_REPOSITORY;
+const YAZ = process.env.GITHUB_TOKEN;
+if (REPO && YAZ && process.env.ISSUE_AC !== 'false' && !bakilamayanDepo.includes('ysfdurak.com')) {
+  const { bekleyenler } = await import('./portfoy-otomasyon-kural.mjs');
+  const yaz = async (yol, method, govde) => {
+    const r = await fetch(`https://api.github.com${yol}`, { method, headers: { authorization: `Bearer ${YAZ}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: govde && JSON.stringify(govde) });
+    if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${method} ${yol}`);
+    return r.status === 204 ? null : r.json();
+  };
+  const ETIKET = 'bekleyen-pr';
+  const esik = Number(process.env.BEKLEME_GUN || 3);
+  const liste = bekleyenler(prler, esik);
+  const satir = (p) => `- [${p.depo} #${p.no}](${p.url}) · ${p.baslik.replace(/[[\]]/g, '')} · ${Math.floor((Date.now() - new Date(p.acildi)) / 864e5)} gün`;
+  await yaz(`/repos/${REPO}/labels`, 'POST', { name: ETIKET, color: 'd93f0b', description: `${esik} günü geçen açık PR` });
+  const acik = ((await yaz(`/repos/${REPO}/issues?state=open&labels=${ETIKET}&per_page=5`, 'GET')) || [])[0];
+  const govde = `<!-- bekleyen-pr -->\n${esik} günü geçen ${liste.length} açık PR var. Birleştir ya da kapat; liste her eşitlemede yenilenir.\n\n${liste.map(satir).join('\n')}\n`;
+  if (!liste.length && acik && !bakilamayanDepo.length) {
+    await yaz(`/repos/${REPO}/issues/${acik.number}/comments`, 'POST', { body: '🟢 Bekleyen PR kalmadı.' });
+    await yaz(`/repos/${REPO}/issues/${acik.number}`, 'PATCH', { state: 'closed', state_reason: 'completed' });
+  } else if (liste.length && !acik) {
+    await yaz(`/repos/${REPO}/issues`, 'POST', { title: `⏳ ${esik} günü geçen açık PR'lar`, labels: [ETIKET], body: govde });
+  } else if (liste.length) {
+    const yeni = liste.filter((p) => !(acik.body || '').includes(p.url));
+    await yaz(`/repos/${REPO}/issues/${acik.number}`, 'PATCH', { body: govde });
+    if (yeni.length) await yaz(`/repos/${REPO}/issues/${acik.number}/comments`, 'POST', { body: `Bekleyenlere eklenen:\n${yeni.map(satir).join('\n')}` });
+  }
+  console.log(`Bekleyen PR (${esik}+ gün): ${liste.length}`);
+}

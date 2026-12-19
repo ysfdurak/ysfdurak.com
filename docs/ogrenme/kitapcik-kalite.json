@@ -63811,6 +63811,79 @@
           "alinti": "### HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-876",
+      "tur": "yaz",
+      "soru": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi. Kök neden: Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı). Düzeltme: Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor. Kural: Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer. Koruma: `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+      "ozet": {
+        "konu": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı",
+        "arka": "**Nerede:** `yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)\n\n**Ne oldu:** İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi.\n\n**Kök neden:** Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı).\n\n**Nasıl yakalandı:** İlk gerçek çalışmanın günlüğü.\n\n**Düzeltme:** Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.\n\n**Kural:** Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.\n\n**Koruma:** `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+        "nerede": "`yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)",
+        "ne": "İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi. Kök neden: Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı). Kural: Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
+        "olay": "İş akışı listeyi doğru üretti ama `git push origin HEAD:main` üç kez \"push declined due to repository rule violations\" ile reddedildi; liste güncellenmedi.",
+        "kok": "Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı).",
+        "yakalama": "İlk gerçek çalışmanın günlüğü.",
+        "duzeltme": "Kural gevşetilmedi. İş akışı `otomatik/yapilacaklar` dalından PR açıyor, site kontrolünü o dalda `workflow_dispatch` ile başlatıyor (GITHUB_TOKEN'ın açtığı PR'da testler kendiliğinden koşmaz), yeşil biterse ve PR'da yalnız `YAPILACAKLAR.md` varsa birleştiriyor.",
+        "kural": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
+        "koruma": "`yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ruleset",
+        "branch protection",
+        "main",
+        "push reddedildi",
+        "GITHUB_TOKEN",
+        "bot PR",
+        "workflow_dispatch"
+      ],
+      "ipuclari": [
+        "`yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "İş akışı listeyi doğru üretti ama `git…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-876k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Tasarımdan önce yalnız `branches/main/protection` sorgulandı (404: korunmuyor). main'i koruyan şey eski tür branch protection değil, ruleset'ti (\"main koruması\": PR zorunlu, `kontrol` yeşil olmalı). Ne yaparsın?",
+      "cevap": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer. Koruma: `yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "ruleset",
+        "branch protection",
+        "main",
+        "push reddedildi",
+        "GITHUB_TOKEN",
+        "bot PR",
+        "workflow_dispatch"
+      ],
+      "ipuclari": [
+        "`yapilacaklar-esitle.yml` ilk çalışması (ysfdurak.com #444)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "İş akışı listeyi doğru üretti ama `git…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı"
+        }
+      ]
     }
   ]
 }

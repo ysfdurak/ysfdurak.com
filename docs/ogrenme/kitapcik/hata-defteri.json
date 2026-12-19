@@ -21065,6 +21065,32 @@
     "regex",
     "temizleme"
    ]
+  },
+  {
+   "sira": 876,
+   "baslik": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-19",
+   "ciddiyet": "orta",
+   "bulan": "ci-test",
+   "uygulanir": [
+    "claude-ortami"
+   ],
+   "tekrar": false,
+   "kural": "Bir iş akışı main'e yazacaksa önce `gh api repos/<depo>/rulesets` de sorgulanır; branch protection 404'ü \"korumasız\" demek değildir. Bot değişikliği kuralı aşmaz, PR'dan ve aynı kontrollerden geçer.",
+   "koruma": "`yapilacaklar-esitle.yml` PR yolunu kullanıyor; iş akışı kırmızı biterse `is-izleme.yml` üst üste başarısız kuralıyla issue açar.",
+   "anahtar": [
+    "ruleset",
+    "branch protection",
+    "main",
+    "push reddedildi",
+    "GITHUB_TOKEN",
+    "bot PR",
+    "workflow_dispatch"
+   ]
   }
  ]
 }
