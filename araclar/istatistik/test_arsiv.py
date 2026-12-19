@@ -192,6 +192,11 @@ class ArsivVeOrganik(unittest.TestCase):
         self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 7 | glama.ai 3 |", r)
         self.assertIn("| termin-olasiligi | 2 | 0 | **2** |", r)
 
+    def test_glama_bolumu(self):
+        r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
+        self.assertIn("## Glama", r)
+        self.assertIn("| kiyas | 3 | 2 |", r)
+
 
 class ApiSiniri(unittest.TestCase):
     def test_saatlik_sinir_bekleme_suresi(self):
