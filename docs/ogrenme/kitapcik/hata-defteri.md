@@ -7345,6 +7345,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Arayüz
 
+### İngilizce katalog demo metnindeki sayıyı sözcüğe çevirdi: dil denetimi rastgele günlerde kırmızı
+**Etiket:** proje=nabiz · tarih=2026-12-19 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
+**Nerede:** Nabız `web/i18n-en.js`, demo etiketi "Açılış testi 1 kez hata verdi…" (19 Aralık 2026)
+**Ne oldu:** İngilizcesi "failed once" yazılmıştı. Ekran testinin dil denetimi aynı ekranın TR ve EN sayılarını karşılaştırır; bu etiket demoda rastgele listede çıktığı gün `#/etiketler` "yalnız Türkçede: 1" ile kırmızı verdi ve ana dal iki koşuda da düştü. Değişiklik MCP'ye dokunan bir PR'da göründüğü için önce o PR'dan şüphelenildi.
+**Kök neden:** Çeviride sayı sözcüğe dönmüş; demo verisi rastgele seçildiği için hata yalnız bazı günlerde görünüyordu.
+**Nasıl yakalandı:** CI (ekran testleri, dil); yerelde aynı demo alanında TR ve EN metni yan yana dökülerek bulundu.
+**Düzeltme:** "failed 1 time"; katalogdaki her Türkçe sayının İngilizcede aynen geçtiğini denetleyen test (nabiz #64).
+**Kural:** Çeviri sayıyı sözcüğe çevirmez ("1 kez" → "1 time"); kırmızı ekran testinde önce değişikliği değil, rastgele demo verisinin o gün neyi gösterdiğini kontrol et.
+**Koruma:** `nabiz/tests/katalog-sayi.test.js`, her PR'da.
+**Anahtar:** çeviri, i18n, sayı, dil denetimi, ekran testi, rastgele veri, flaky
+
 ### Türkçe dökümde ondalık sayı noktalı yazıldı
 **Etiket:** proje=durus-ergonomi · tarih=2026-12-18 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Duruş `tools/i18n/source.html` gürültü formu dökümü (ses düzeyi, tepe değer) ve ACGIH el aktivite dökümü (sıklık, görev döngüsü)
