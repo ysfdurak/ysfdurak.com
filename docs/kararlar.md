@@ -2,6 +2,30 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 19 Aralık 2026: güncellik radarı, Fabric Apps ve Cloudflare ön izleme derlemeleri
+
+### Radar teknolojiden fazlasını yakalar: yaklaşım ekseni ve geriye dönük tarama
+- **Durum:** Microsoft Fabric Apps (Rayfin SDK) hiçbir haftalık raporda geçmedi; kullanıcı haberi kendisi buldu.
+- **Karar (kullanıcı):** Radar yalnız teknolojileri değil benzer uygulamalardaki yeni özellikleri, yeni keşifleri, yeni teknolojileri ve yeni yaklaşımları da yakalamalı.
+- **Kök neden:** Kaynak listesinde Fabric tek kelimeydi; pencere 7 gündü (radar kurulmadan önce duyurulup sonra önizlemeye geçenler hiç taranmadı); "rapordan uygulamaya" gibi yaklaşımlar için eksen yoktu.
+- **Uygulama:** Zamanlanmış görev istemine kaçırmama ekleri: üçüncü eksen (yaklaşım, raporda "Yeni yaklaşımlar"), adıyla resmî kaynaklar (Fabric aylık özeti, yol haritası, yeni öğe türleri), etkinlik takvimi (Build, Ignite, FabCon, re:Invent vb.), her hafta son 90 güne geriye dönük tarama, raporda "Kaçırılan kontrolü". Eklemeden sonraki ilk çalışmada pencere 12 ay. Aynı ekler guncellik-radari becerisi için kartla önerildi.
+- **Koruma:** Hata defteri "Haftalık radar Fabric Apps'i kaçırdı" (#426). Otomatik koruma yok (web içeriği); 21 Aralık raporunda Fabric Apps çıkmazsa tarama yetersiz sayılır.
+
+### Kesit Power BI'a Fabric Apps dersi
+- **Karar (kullanıcı):** Fabric Apps iş zekâsı tarafında kullanılır; Kesit Power BI'a ders olarak eklensin ve yayımlansın.
+- **Uygulama:** `fabric-apps` dersi (kesit-powerbi #60 kaynak, #61 main; 161 ders, 1.459 alıştırma; site sayıları #427). Ana mesaj: iş kuralı anlam modelinde kalır, uygulama ölçüyü yeniden yazmaz.
+- **Değerlendirilen:** Kendi Fabric ortamında pilot uygulama; önizleme ve 60 günlük deneme süresi nedeniyle dersten sonraya bırakıldı.
+
+### Kaynak dalı kullanan Kesit projelerinde Cloudflare ön izleme derlemeleri kapalı
+- **Durum:** Kesit Power BI, Python ve SQL'de değişiklik önce `kaynak` dalına gider; bu dalda Workers yapılandırması olmadığı için Cloudflare derlemesi her kaynak PR'ında kırmızıydı ve birleştirme aracını durduruyordu.
+- **Karar (kullanıcı onayıyla, Claude panelden uyguladı):** kesit-powerbi, kesit-python, kesit-sql Workers ayarlarında "Builds for Preview branches" kapatıldı. Üretim (`main`) derlemesi aynen sürüyor.
+- **Bedeli:** `main`'e açılan PR'larda da Cloudflare derleme kontrolü yok; GitHub testleri (doğrulayıcılar, tarayıcı ön testi, paket özeti) sürüyor.
+- **Kapsam dışı:** kesit-excel ve kesit-istatistik'te kaynak dalı yok, konu dalları sitenin tamamını içeriyor; oradaki ön izleme derlemesi anlamlı olduğu için açık bırakıldı.
+
+### Türkçe sayfada İngilizce terim büyük harfe Türkçe kuralla çevrilmez
+- **Durum:** `lang="tr"` sayfalarda CSS büyük harf "Fabric"i "FABRİC" yapıyordu.
+- **Uygulama:** İngilizce modül adı ve üst etiket `lang="en"` ile sarıldı (kesit-powerbi #62, #63). Aynı kural başka Kesit uygulamalarında "i" harfli İngilizce terim büyük harfle gösterilirse geçerli.
+
 ## 18 Aralık 2026: rehberler, arama motorları ve trafik
 
 ### Rehber örnekleri gerçek veriyle yazılır
