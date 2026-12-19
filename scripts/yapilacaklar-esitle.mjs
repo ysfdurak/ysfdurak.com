@@ -81,7 +81,7 @@ if (!process.env.KURU && yeni !== eski) writeFileSync(DOSYA, yeni);
 // düşer (her çalışmada değil); hiç bekleyen kalmayınca kapanır. Eşik: BEKLEME_GUN (varsayılan 3).
 const REPO = process.env.GITHUB_REPOSITORY;
 const YAZ = process.env.GITHUB_TOKEN;
-if (REPO && YAZ && process.env.ISSUE_AC !== 'false' && !bakilamayanDepo.includes('ysfdurak.com')) {
+if (REPO && YAZ && process.env.ISSUE_AC !== 'false') {
   const { bekleyenler } = await import('./portfoy-otomasyon-kural.mjs');
   const yaz = async (yol, method, govde) => {
     const r = await fetch(`https://api.github.com${yol}`, { method, headers: { authorization: `Bearer ${YAZ}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: govde && JSON.stringify(govde) });
