@@ -21095,7 +21095,7 @@
    ]
   },
   {
-   "sira": 874,
+   "sira": 877,
    "baslik": "Yapılacaklar listesi paralel sohbetlerde geride kaldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -21120,7 +21120,7 @@
    ]
   },
   {
-   "sira": 875,
+   "sira": 878,
    "baslik": "HTML yorumunu tek regex'le silmek CodeQL'de \"eksik temizleme\" verdi",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
