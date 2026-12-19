@@ -313,12 +313,15 @@
     function imza() { return cubuklar().map(function (h) { return h.querySelectorAll('a,button,select').length; }).join(); }
     function gorunur(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }
     function bicim(b) { kutu.setAttribute('data-yer', b); dugme.className = 'dugme ' + b + (b === 'kose' ? ' ' + KONUM : ''); }
-    function tasiyor() { return document.documentElement.scrollWidth - window.innerWidth; }
+    // Ekran genişliği belgenin kendisinden okunur: telefonda sayfa taşınca window.innerWidth de taşan genişliğe büyür,
+    // "scrollWidth - innerWidth" hep 0 çıkar ve altbilgiye giren düğme sayfayı genişletir (Kıvılcım, 19 Aralık 2026: 390 → 436 px).
+    function en() { return document.documentElement.clientWidth || window.innerWidth; }
+    function tasiyor() { return document.documentElement.scrollWidth - en(); }
     function cubuklar() {
       return Array.prototype.filter.call(document.querySelectorAll('header,[role="banner"],nav'), function (h) {
         if (!gorunur(h) || (h.tagName === 'NAV' && (h.closest('header') || anaMenude(h.querySelector('a,button') || h))) || h.closest('dialog,[role="dialog"],main article,section')) return false;
         var r = h.getBoundingClientRect(), ust = getComputedStyle(h).position === 'fixed' || getComputedStyle(h).position === 'sticky' ? r.top : r.top + window.scrollY;
-        return ust < 60 && r.height < 130 && r.width > window.innerWidth * 0.5;
+        return ust < 60 && r.height < 130 && r.width > en() * 0.5;
       });
     }
     // Ana gezinme menüsünün içine girilmez; üç dört bağlantılık köşe grubu (dil, kaynak kod) menü sayılmaz.
@@ -343,13 +346,13 @@
       for (var kat = 0, cipa = son; kat < 4 && cipa !== h && cipa.parentElement; kat++, cipa = cipa.parentElement) {
         if (kutu.parentNode) kutu.parentNode.removeChild(kutu);   // kendi genişliğimiz ölçüye karışmasın
         var ust = cipa.parentElement, dr = cipa.getBoundingClientRect();
-        if (ust.tagName === 'LABEL' || dr.width > window.innerWidth * 0.8) continue;
+        if (ust.tagName === 'LABEL' || dr.width > en() * 0.8) continue;
         ust.insertBefore(kutu, cipa.nextSibling);
-        var bicimler = cipa.tagName === 'A' && getComputedStyle(cipa).borderTopWidth === '0px' ? ['baglanti'] : window.innerWidth >= 900 ? ['cubuk', 'simge'] : ['simge'];
+        var bicimler = cipa.tagName === 'A' && getComputedStyle(cipa).borderTopWidth === '0px' ? ['baglanti'] : en() >= 900 ? ['cubuk', 'simge'] : ['simge'];
         for (var i = 0; i < bicimler.length; i++) {
           bicim(bicimler[i]);
           var r = dugme.getBoundingClientRect(), s = cipa.getBoundingClientRect();
-          if (h.getBoundingClientRect().height <= boy + 8 && tasiyor() <= tasma && r.width > 0 && r.right <= Math.min(window.innerWidth, hr.right) + 1 &&
+          if (h.getBoundingClientRect().height <= boy + 8 && tasiyor() <= tasma && r.width > 0 && r.right <= Math.min(en(), hr.right) + 1 &&
             r.left >= s.right - 1 && Math.abs(r.top + r.height / 2 - (s.top + s.height / 2)) < 6 && Math.abs(s.width - dr.width) < 3 && Math.abs(s.height - dr.height) < 3) return true;
         }
       }
@@ -358,9 +361,9 @@
     function yerlestir() {
       bekleyen = 0;
       var b = kutu.getAttribute('data-yer');
-      if (kutu.isConnected && b && b !== 'kose' && window.innerWidth === oncekiEn && imza() === oncekiImza && gorunur(dugme) && (b !== 'son' || !cubuklar().some(function (h) { return !h.hasAttribute('data-gb-denendi'); }))) return;
-      if (window.innerWidth !== oncekiEn || imza() !== oncekiImza) Array.prototype.forEach.call(document.querySelectorAll('[data-gb-denendi]'), function (h) { h.removeAttribute('data-gb-denendi'); });
-      oncekiEn = window.innerWidth;
+      if (kutu.isConnected && b && b !== 'kose' && en() === oncekiEn && imza() === oncekiImza && gorunur(dugme) && (b !== 'son' || !cubuklar().some(function (h) { return !h.hasAttribute('data-gb-denendi'); }))) return;
+      if (en() !== oncekiEn || imza() !== oncekiImza) Array.prototype.forEach.call(document.querySelectorAll('[data-gb-denendi]'), function (h) { h.removeAttribute('data-gb-denendi'); });
+      oncekiEn = en();
       oncekiImza = imza();
       var h = cubuklar();
       for (var i = 0; i < h.length; i++) {

@@ -15,14 +15,14 @@ import pathlib
 from playwright.sync_api import sync_playwright
 
 BETIK = (pathlib.Path(__file__).parent.parent / 'public' / 'olcum.js').read_text(encoding='utf-8')
-SAYFA = """<!doctype html><html lang="tr"><body><p>deneme</p>
+SAYFA = """<!doctype html><html lang="tr"><head>BAS</head><body><p>deneme</p>
 <script src="https://olcum.ysfdurak.com/olcum.js" data-proje="kivilcim" AYAR></script></body></html>"""
 KISI = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36'
 KOK = "[...document.body.children].find(e => e.shadowRoot && (e.hasAttribute('data-olcum-dugme')))"
 ALT = "(() => { const k = " + KOK + "; const d = k && k.shadowRoot.querySelector('.dugme'); return d ? Math.round(innerHeight - d.getBoundingClientRect().bottom) : null; })()"
 
 
-def sayfa(b, ayar=''):
+def sayfa(b, ayar='', bas=''):
     c = b.new_context(user_agent=KISI, viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     c.add_init_script("Object.defineProperty(navigator, 'webdriver', { get: () => false });")
 
@@ -32,7 +32,7 @@ def sayfa(b, ayar=''):
             return r.fulfill(body=BETIK, content_type='application/javascript')
         if '/v1/' in u:
             return r.fulfill(body='{"ok":true}', content_type='application/json')
-        return r.fulfill(body=SAYFA.replace('AYAR', ayar), content_type='text/html')
+        return r.fulfill(body=SAYFA.replace('AYAR', ayar).replace('BAS', bas), content_type='text/html')
     c.route('**/*', yol)
     s = c.new_page()
     hatalar = []
@@ -59,6 +59,26 @@ def main():
         s.evaluate("() => { const u = document.createElement('div'); u.style.height = '2000px'; document.body.append(u); }")
         s.wait_for_timeout(1200)
         assert s.evaluate("getComputedStyle(" + KOK + ".shadowRoot.querySelector('.dugme')).position") != 'fixed', 'düğme hâlâ yüzüyor'
+        assert not hatalar, f'sayfa hatası: {hatalar}'
+        c.close()
+
+        # 5. Dolu altbilgi (tek satır, flex nowrap) telefonda düğmeyle taşmaz (Kıvılcım, 19 Aralık 2026: düğme altbilgiye
+        # girdi, sayfa 390 px'ten 436 px'e genişledi). Telefonda sayfa taşınca window.innerWidth de büyür; taşma ölçüsü
+        # innerWidth ile yapılınca fark hep 0 çıkıyor, düğme altbilgide kalıyordu.
+        c, s, hatalar = sayfa(b, bas='<meta name="viewport" content="width=device-width,initial-scale=1">')
+        s.evaluate("""() => { const u = document.createElement('div'); u.style.height = '2000px'; document.body.append(u);
+          const f = document.createElement('footer'); f.style.cssText = 'display:flex;justify-content:space-between;padding:0 20px;font:12px sans-serif';
+          for (const a of ['Kıvılcım', 'Sonuçlar hakkında', 'English', 'Gizlilik']) {
+            const x = document.createElement('span'); x.textContent = a; x.style.cssText = 'white-space:nowrap;flex:none'; f.append(x); }
+          document.body.append(f);
+          // altbilgi ekranı neredeyse doldurur: içeriği 340 px'e tamamlanır (Kıvılcım'da 351 px'in 351'i doluydu)
+          const bos = 340 - [...f.children].reduce((t, x) => t + x.getBoundingClientRect().width, 0);
+          const d = document.createElement('i'); d.style.cssText = 'display:block;flex:none;width:' + Math.max(0, bos) + 'px'; f.append(d); }""")
+        assert s.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth') <= 0, 'deneme sayfası düğmesiz de taşıyor'
+        s.wait_for_timeout(2000)
+        genislik = s.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+        assert genislik <= 0, f'düğme altbilgiyi taşırdı: sayfa {genislik} px geniş'
+        assert s.evaluate("(() => { const k = document.querySelector('[data-olcum-dugme]'); return !!k && k.getBoundingClientRect().width > 0; })()"), 'düğme kayboldu'
         assert not hatalar, f'sayfa hatası: {hatalar}'
         c.close()
 

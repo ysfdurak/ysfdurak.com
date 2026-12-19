@@ -66,12 +66,20 @@ TASMA_JS = """() => {
   const g = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
   if (sw <= g + 1) return null;
   // Taşanlar: ekranın sağından çıkan ya da içeriği kutusundan taşan (overflow görünür) öğeler; en içtekiler asıl nedendir.
+  // Ekranın içinde kalan ve taşmayı kesen (overflow ≠ visible) bir atanın içindeki öğe sayfayı genişletmez: kartın içindeki
+  // süs SVG'si (Kıvılcım, 19 Aralık 2026: "taşan: span, circle, circle") asıl nedenin yerini almasın diye ayıklanır.
+  const kesik = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+    if (getComputedStyle(p).overflowX !== 'visible' && p.getBoundingClientRect().right <= g + 1) return true; } return false; };
   const tasan = [...document.querySelectorAll('body *')].filter(e => {
     const st = getComputedStyle(e), r = e.getBoundingClientRect();
     if (!r.width || st.position === 'fixed') return false;
-    return r.right > g + 1 || (e.scrollWidth > e.clientWidth + 1 && st.overflowX === 'visible');
+    return (r.right > g + 1 && !kesik(e)) || (e.scrollWidth > e.clientWidth + 1 && st.overflowX === 'visible');
   }).filter((e, _, a) => !a.some(c => c !== e && e.contains(c))).slice(0, 3)
-    .map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : ''));
+    .map(e => { const ad = x => x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + (x.classList[0] ? '.' + x.classList[0] : '');
+      // Sabah kontrolü sayfayı açamadan düzeltebilsin: öğenin sağ kenarı, iki atası ve metninin başı (19 Aralık 2026)
+      const ata = [e.parentElement, e.parentElement && e.parentElement.parentElement].filter(Boolean).map(ad).join(' < ');
+      const metin = (e.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 24);
+      return ad(e) + ' (sağ ' + Math.round(e.getBoundingClientRect().right) + ' px' + (ata ? ', ' + ata : '') + (metin ? ', «' + metin + '»' : '') + ')'; });
   return { genislik: sw, ekran: g, tasan };
 }"""
 
