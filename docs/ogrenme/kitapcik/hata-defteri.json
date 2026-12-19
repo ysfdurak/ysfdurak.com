@@ -21144,7 +21144,7 @@
    ]
   },
   {
-   "sira": 876,
+   "sira": 879,
    "baslik": "Branch protection \"yok\" dedi, main'e doğrudan yazma depo kuralına takıldı",
    "bolum": "Claude'un çalışma ortamı",
    "proje": [
@@ -21167,6 +21167,31 @@
     "GITHUB_TOKEN",
     "bot PR",
     "workflow_dispatch"
+   ]
+  },
+  {
+   "sira": 880,
+   "baslik": "İki PR arka arkaya birleşince üretilmiş soru bankası tekrar kimlik verdi, ana dal kırmızıya döndü",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-20",
+   "ciddiyet": "orta",
+   "bulan": "ci-test",
+   "uygulanir": [
+    "claude-ortami"
+   ],
+   "tekrar": false,
+   "kural": "Hata defterine ya da başka bir üretilmiş dosyanın kaynağına dokunan PR birleşmeden hemen önce ana dalla güncellenir ve üreticiler yeniden çalıştırılır; birden çok PR birleşecekse biri birleşince diğerleri güncellenir.",
+   "koruma": "`araclar/claude/pr.sh birlestir` geride kalan dal denetimi; site kontrolü ana dala her push'ta koşuyor.",
+   "anahtar": [
+    "üretilmiş dosya",
+    "soru bankası",
+    "kimlik tekrarı",
+    "ruleset strict",
+    "birleştirme sırası",
+    "pr.sh"
    ]
   }
  ]
