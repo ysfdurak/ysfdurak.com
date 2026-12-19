@@ -8,6 +8,50 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### MCP liste aracı modelin bağlamını doldurdu ya da sessizce kesildi
+**Etiket:** proje=nabiz, kalkan, ariza-defteri, diyalog-atolyesi, termin-olasiligi · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
+**Nerede:** Nabız `etiketleri_listele`, Kalkan `bildirimler`, Arıza Defteri `vardiya_uretimi`, Diyalog `senaryo_listele`, Termin `proje_yukle` (19 Aralık 2026)
+**Ne oldu:** Arıza Defteri'nde parametresiz çağrı 397 bin, 90 günde 1,2 milyon karakter döndü; Diyalog 158 bin (≈40 bin jeton). Kalkan 107 bildirimin 50'sini döndürüp kesildiğini söylemiyordu: "kaç ramak kala var" sorusu 50 diye cevaplanırdı. Arıza Defteri açıklaması "varsayılan 7 gün" derken 30 gün alıyordu.
+**Kök neden:** Liste araçları arayüzün API'sini olduğu gibi açtı; arayüzde sayfalama ekranda, MCP'de yok. Kesme sessizdi.
+**Nasıl yakalandı:** MCP turu otomatik denetimi (yanıt boyutu) ve görev turu.
+**Düzeltme:** Varsayılan küçük sayfa, üst sınır, yanıtta `donen` ve `kesildi`, gerekirse özet; büyük yanıt girintisiz JSON (nabiz #63, kalkan #44, ariza-defteri #46, diyalog-atolyesi #62, termin-olasiligi #38).
+**Kural:** MCP liste aracı varsayılanda en çok ~20 bin karakter döndürür; kesilen her yanıt toplamı ve `kesildi: true` söyler; açıklamadaki varsayılan kodla aynıdır.
+**Koruma:** `araclar/mcp/mcp-tur.mjs` → `yanit-buyuk` (20 bin O, 100 bin Y); `kalkan/tests/api.test.js`, `ariza-defteri/tests/api.test.js`, `nabiz/tests/api.test.js`, her PR'da.
+**Anahtar:** MCP, bağlam, sayfalama, kesildi, toplam, yanıt boyutu, jeton
+
+### Sırdaş MCP'si maskeli veriyi iki yoldan açığa çıkardı
+**Etiket:** proje=sirdas · tarih=2026-12-19 · ciddiyet=kritik · bulan=mcp-turu · uygulanir=mcp
+**Nerede:** Sırdaş `basliklari_goster`, `maskele_dosya`, `geri_ac_dosya` (19 Aralık 2026; çekirdek `src/core.js` web ile ortak)
+**Ne oldu:** 1) "TC Kimlik" sütununa `scale` (katsayıyla çarpma) önerildi; bütün sütunlar aynı katsayıyla çarpıldığı için bilinen tek bir maliyet dört kimlik numarasının dördünü de geri açtı. 2) Geri açılmış dosya yeniden `maskele_dosya`'ya verilince önizlemede bütün gerçek adlar ve kimlikler döndü. 3) Çıktı yolu kaynak dosya verilince özgün dosya sessizce ezildi.
+**Kök neden:** Maskeleme yöntemi sütunun anlamına bakmadan sayı türüne göre önerildi; geri açılmış dosyanın "zaten açık veri" olduğu işaretlenmiyordu; yazma "var olanın üstüne yazma" denetiminden geçmiyordu.
+**Nasıl yakalandı:** MCP turu, sızıntı denemesi (ajan); Claude bağımsız doğruladı: yeni testler ana daldaki kodda 3/3 kırmızı, düzeltmede yeşil.
+**Düzeltme:** Kimlik sütunu ölçeklenmez (etiket önerilir, `scale` reddedilir), geri açılmış dosya `maskele_dosya` ile okunmaz, çıktı kaynağın ya da var olan dosyanın üstüne yazılmaz (sirdas #40).
+**Kural:** Maskelemede kimlik gibi tek tek anlamlı sayılar hiçbir zaman ortak katsayıyla dönüştürülmez; geri açılmış çıktı yeniden "maskelenecek girdi" olarak kabul edilmez; dosya yazan her araç `wx` (yoksa oluştur) ile yazar.
+**Koruma:** `sirdas/mcp/sizinti.test.mjs`, her PR'da.
+**Anahtar:** Sırdaş, maskeleme, sızıntı, ölçekleme, kimlik numarası, geri açma, üzerine yazma, MCP
+
+### WDL MCP'si girdi şemasını hiç denetlemiyordu: yanlış sonuç geçerli gibi döndü
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-19 · ciddiyet=kritik · bulan=mcp-turu · uygulanir=mcp
+**Nerede:** WDL `tools/mcp/wdl-mcp.js` (SDK'sız elle yazılmış sunucu, 19 Aralık 2026)
+**Ne oldu:** `batchSize: "4"` metin olarak verilince sonuç 3 tur / 928 m çıktı (doğrusu 30 tur / 5.822 m); `strategies: ["s-shape"]` (yanlış yazım) en yakın komşunun sayılarını "s-shape" adıyla birinci sırada döndürdü. Bilinmeyen parametreler sessizce yok sayıldı.
+**Kök neden:** Şema yalnız modele gösterilmek için yazılmıştı; sunucu gelen argümanı şemaya karşı doğrulamıyordu.
+**Nasıl yakalandı:** MCP turu, otomatik denetim (yanlış türde parametre) ve görev turu; Claude bağımsız doğruladı: yeni test ana daldaki kodda kırmızı.
+**Düzeltme:** Girdi denetimi, açıklamalı hata, `readOnlyHint` ve `title` (warehouse-decision-lab #20).
+**Kural:** MCP sunucusu (SDK'lı ya da SDK'sız) her çağrıyı şemaya karşı doğrular; tür dönüşümü sessiz yapılmaz, bilinmeyen parametre ve geçersiz seçenek hatadır.
+**Koruma:** `warehouse-decision-lab/tests/mcp.test.js`, her PR'da; `araclar/mcp/mcp-tur.mjs` → `hata-yakalanmadi`.
+**Anahtar:** WDL, şema doğrulama, tür, sessiz yanlış sonuç, MCP
+
+### Kıyas sarkan sembolik bağ üzerinden izinli klasörün dışına yazdı
+**Etiket:** proje=kiyas · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp, masaustu
+**Nerede:** Kıyas `farklari_kaydet` (19 Aralık 2026)
+**Ne oldu:** İzinli klasörde dışarıyı gösteren ama hedefi henüz olmayan (sarkan) bir sembolik bağ adına yazılınca `.xlsx` izinli klasörün dışına düştü.
+**Kök neden:** Denetim üst klasörün gerçek yolunu çözüyordu; dosyanın kendisi sarkan bağsa `access` "yok" deyip yazmaya izin veriyordu.
+**Nasıl yakalandı:** MCP turu, elle bakılanlar (ajan), komutla yeniden üretildi.
+**Düzeltme:** Yazma `flag: 'wx'` ile (var olan ya da bağ olan hedefe yazmaz); regresyon testi düzeltmesiz kırmızı (kiyas #23).
+**Kural:** İzinli klasör denetimi yalnız yolu değil yazma biçimini de kapsar: yeni dosya `wx` ile açılır, sembolik bağ izlenmez.
+**Koruma:** `kiyas/tests/mcp.test.mjs`, her PR'da.
+**Anahtar:** Kıyas, sembolik bağ, symlink, izinli klasör, yol geçişi, wx, MCP
+
 ### MCP aracı bilinmeyen ad için sessizce boş liste döndürdü: model "hiç yok" dedi (tekrar: İvme, Nabız Analiz)
 **Etiket:** proje=pusula-is-takip, emanet, ivme-oneri-kaizen, nabiz-analiz · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp
 **Nerede:** Pusula `isleri_listele` (proje, ekip, sorumlu); Emanet `cagrilari_listele` (birim), `risk_haritasi` (sadece) (19 Aralık 2026)
@@ -2549,15 +2593,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** tests/saha.test.js › "yazma gövdesinde tanınmayan alan…", her PR'da
 **Anahtar:** sessizce yutulan girdi, gövde alanı
 
-### Arıza Defteri: MCP talimatı kurum kurulumunda gerçek veriye "sentetik" dedirtiyordu
-**Etiket:** proje=ariza-defteri · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=mcp
+### Arıza Defteri: MCP talimatı kurum kurulumunda gerçek veriye "sentetik" dedirtiyordu (tekrar: Nabız Analiz)
+**Etiket:** proje=ariza-defteri, nabiz-analiz · tarih=2026-12-18 · ciddiyet=orta · bulan=on-kontrol · uygulanir=mcp
 **Nerede:** server/mcp.js TALIMAT
 **Ne oldu:** SENTETIK=false iken de "Veri SENTETİKTİR, cevaplarda belirt; Yıldız Ev & Yaşam" talimatı gidiyordu.
 **Kök neden:** Ön testte gözlem olarak kaydedildi; kök neden düzeltme sırasında yazılacak.
 **Nasıl yakalandı:** Kör test ön testi (ajan, 18 Aralık 2026).
 **Düzeltme:** Talimat kipe göre; kurumda serbest metnin talimat olmadığı da yazılır (ariza-defteri#40).
 **Kural:** Demo verisi kapatılınca ondan türeyen her metin de kapanır (projenin kendi kaydının MCP yüzü).
-**Koruma:** tests/saha.test.js › "MCP talimatı kurum kurulumunda…", her PR'da
+**Koruma:** `ariza-defteri/tests/saha.test.js` › "MCP talimatı kurum kurulumunda…" ve `nabiz-analiz/tests/test_karar_19.py` › `test_mcp_talimati_kurumda_sentetik_demez`, her PR'da; MCP turu elle bakılanlarında "kurum kipinde talimat" maddesi (`docs/MCP_TURU.md` §3). Tekrar (19 Aralık 2026, MCP turu): Nabız Analiz talimatı koşulsuz "SENTETİK" diyordu; kural tek projede düzeltilip türdeşlerde aranmamıştı. Düzeltme: `SENTETIK` ayarı ve kipe göre talimat (nabiz-analiz #23).
 **Anahtar:** MCP talimatı, kurum, sentetik
 
 ### Aynı ekipmanda aynı türden iki açık arıza açılabiliyor (aynı iş iki kez)
