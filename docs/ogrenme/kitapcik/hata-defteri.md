@@ -6542,6 +6542,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.
 **Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
+### Resmî MCP kayıt defteri elle güncelleniyordu, depo sürümünün gerisinde kaldı
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** termin-olasiligi, pusula-is-takip · mcp-kayit.yml iş akışı (19 Aralık 2026)
+**Ne oldu:** registry.modelcontextprotocol.io'da Termin 0.2.1, Pusula 0.7.1 görünüyordu; depolarda 0.3.1 ve 0.8.0 vardı. VS Code ve GitHub MCP kataloğu eski sürümü gösteriyordu.
+**Kök neden:** Kayıt iş akışı yalnız elle çalışıyordu; sürüm artırılırken çalıştırılması unutuldu. Glama ise GitHub sürümünü kendiliğinden aldığı için fark görünmedi.
+**Nasıl yakalandı:** Kullanıcı "sürüm değiştikçe dizinler de güncellenecek mi" diye sordu; kayıt defteri sorgulandı.
+**Düzeltme:** İş akışı ana dalda `server.json` değişince kendiliğinden çalışıyor; aynı sürüm kayıtlıysa yayın atlanıyor; `server.json` ile `package.json` sürümü ayrışırsa kırmızı bitiyor. Güncel sürümler bir kez elle yayımlandı.
+**Kural:** Bir dizine ya da kayda giden her yayın sürüm değişikliğine bağlanır; "sürüm artınca şunu da çalıştır" adımı insana bırakılmaz.
+**Koruma:** termin-olasiligi ve pusula-is-takip depolarındaki mcp-kayit.yml iş akışı (`on: push` + `paths: [server.json]`, "Sürümler tutarlı mı" adımı).
+**Anahtar:** MCP Registry, sürüm, kayıt, dizin, otomasyon
+
 ### İstatistik arşivi bir uç reddedilince topladığı her şeyi atıyordu; sırayla toplama süre sınırına dayandı
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `araclar/istatistik/arsiv.py`, `sablonlar/istatistik/arsiv.yml` (19 Aralık 2026)
