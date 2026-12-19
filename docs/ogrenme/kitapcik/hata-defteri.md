@@ -6542,6 +6542,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `zimmet/tests/gecici-alan.test.js` (her PR, `npm test`): güncel dosyada şema çalışmaz, bağlantı ayarları yine verilir, sürümü tutmayan dosyada şema ve göçler çalışır.
 **Anahtar:** Zimmet, SQLite, user_version, şema, yük testi, p95, olay döngüsü, profil, makine farkı
 
+### İş akışı betiğinde kesme işareti kapanmayan tırnak oldu, üç sürüm yayını düştü
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-19 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com · ortak statik kurulum kiti iş akışı, "Sürüm" adımı (19 Aralık 2026)
+**Ne oldu:** Measure Sieve, Sırdaş ve Sentetik için geride kalan sürümler yayımlanırken üç iş de "unexpected EOF while looking for matching" hatasıyla düştü; Release çıkmadı.
+**Kök neden:** Bildirim metnine `${S:-DURUM.md'de sürüm yok}` yazıldı. Çift tırnak içindeki `${...:-...}` varsayılanında kesme işareti bash'te yeni bir tırnak açar. YAML geçerli olduğu, PR'daki denetimler betiği çalıştırmadığı için ancak yayında görüldü.
+**Nasıl yakalandı:** Yayın işlerinin sonucu kontrol edildi.
+**Düzeltme:** Kesme işareti kaldırıldı ("DURUM.md içinde sürüm yok"); bütün iş akışlarındaki bash betikleri `bash -n` ile denetleyen test eklendi, diğer proje depolarının iş akışları da aynı denetimden geçti.
+**Kural:** İş akışı betiğinde Türkçe ek için kesme işareti `${...}` içine yazılmaz; iş akışı değişikliği birleşmeden önce `bash -n` denetiminden geçer.
+**Koruma:** `araclar/kurulum/test_is_akisi_kabuk.py` (site kontrolünde her PR'da; örnek hatayı yakaladığı da test ediliyor).
+**Anahtar:** bash, tırnak, kesme işareti, iş akışı, sürüm yayını
+
 ### GitHub Release elle çıkarılıyordu: üç projede Release, dolayısıyla Glama sürümü geride kaldı
 **Etiket:** proje=measure-sieve · tarih=2026-12-19 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** measure-sieve, sirdas, sentetik-veri-atolyesi, kiyas, sorgu-haritasi · kurulum-kiti.yml / surum.yml iş akışları (19 Aralık 2026)
