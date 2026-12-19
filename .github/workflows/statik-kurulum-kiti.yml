@@ -65,7 +65,7 @@ jobs:
           # Elle çalıştırmada eski davranış: aynı sürüm hata verir. Glama yeni sürümü GitHub Release'ten alır.
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             if [ -z "$S" ] || gh release view "v$S" >/dev/null 2>&1; then
-              echo "::notice::Yeni sürüm yok (${S:-DURUM.md'de sürüm yok}); yayın atlandı."; echo "yayimla=hayir" >> "$GITHUB_OUTPUT"; exit 0
+              echo "::notice::Yeni sürüm yok (${S:-DURUM.md içinde sürüm yok}); yayın atlandı."; echo "yayimla=hayir" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
           [ -n "$S" ] || S=$(TZ=Europe/Istanbul date +%Y.%m.%d)
