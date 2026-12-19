@@ -49,6 +49,8 @@ GitHub, 60 gün etkinlik olmayan depoda zamanlanmış iş akışlarını sessizc
 
 - Durumu `active` değilse (ör. `disabled_inactivity`) ya da son zamanlanmış çalışma beklenenden eskiyse (günlük iş 2 gün, haftalık 8 gün, aylık 32 gün) "⏸ Durdu: <depo · iş>" issue'su açar (etiket `durdu`), düzelince kapatır.
 - Yeni eklenen ya da zamanlaması yeni değişen iş, ilk süre dolana kadar sayılmaz.
+- **Üst üste 3 başarısız (19 Aralık 2026):** işin son 3 bitmiş çalışmasının hepsi başarısızsa (iptal ve atlanan sayılmaz) "🔴 Üst üste 3 başarısız: <depo · iş>" issue'su açılır. İş "çalışıyor" göründüğü hâlde her gece kırmızı bitiyorsa (istatistik arşivi: gizli anahtar yoktu, 15 Aralık'tan beri) eski denetim bunu görmüyordu.
+- **Gizli depolar:** envanterde türü `gizli` olan depolar (istatistik, unite-atolyesi, warehouse-decision-lab) iş akışının kendi jetonuyla okunamaz. Depoya `IZLEME_TOKEN` gizli anahtarı (yalnız Actions read ve Metadata read) eklenirse onlar da izlenir; eklenmezse günlükte "Bakılamayan depolar" satırında adlarıyla yazar.
 - Yeniden açmak: issue'daki bağlantı → **Enable workflow** → **Run workflow**.
 - Yerelde deneme: `GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs`
 

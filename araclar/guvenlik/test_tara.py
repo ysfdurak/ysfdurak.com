@@ -450,6 +450,22 @@ class OrtakAdKurallari(unittest.TestCase):
         self.assertNotIn('csv-kodlama', self.k({'app/import.tsx': kod + ' new TextDecoder("windows-1254")'}))
         self.assertNotIn('csv-kodlama', self.k({'tests/import.test.ts': kod}))
         self.assertNotIn('csv-kodlama', self.k({'app/a.ts': 'const r = await res.text(); // csv'}))
+        # Uygulamanın kendi JSON dosyası CSV sayılmaz; aynı dosyada CSV de File.text() ile okunuyorsa bulgu kalır (19 Aralık 2026)
+        json_oku = 'async function tarifAc(f) { const j = JSON.parse(await f.text()); } const csvDokum = decodeText(buf); // csv'
+        self.assertNotIn('csv-kodlama', self.k({'web/js/app.js': json_oku}))
+        self.assertIn('csv-kodlama', self.k({'web/js/app.js': json_oku + ' async function csvAl(f) { return parse(await f.text()); }'}))
+
+    def test_csv_formul_turu_arguman_olarak_geciren_indirme(self):
+        # WDL biçimi: indirme ortak işlevde, tür argüman (19 Aralık 2026); hücre kaçışı başka dosyada
+        indir = "function csv(rows, name) { WDL.ui.downloadText(U.csvText(rows), name, 'text/csv'); }"
+        util = r"""function csvText(r) { return r.map(x => x.map(h => '"' + String(h).replace(/"/g, '""') + '"').join(';')).join('\n'); }"""
+        self.assertIn('csv-formul', self.k({'src/ui/labViews.js': indir, 'src/util.js': util}))
+        korumali = util + r""" function csvCell(h) { return /^[=+\-@\t]/.test(h) && isNaN(h) ? "'" + h : h; }"""
+        self.assertNotIn('csv-formul', self.k({'src/ui/labViews.js': indir, 'src/util.js': korumali}))
+        self.assertNotIn('csv-formul', self.k({'src/ui/labViews.js': indir, 'src/util.js': util + ' const csvSafe = h => h; csvSafe(1);'}))
+        # Blob türü yazımı eski kuralla aynı kalır
+        blob = r"""new Blob([rows.map(h => h.replace(/"/g, '""'))], {type: 'text/csv'})"""
+        self.assertIn('csv-formul', self.k({'web/a.js': blob}))
 
     def test_eski_cevirmen_ve_i18n_denetimi(self):
         self.assertIn('eski-cevirmen', self.k({'web/ceviri.js': 'new MutationObserver(cevir)'}))

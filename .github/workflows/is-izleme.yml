@@ -1,4 +1,5 @@
-# Zamanlanmış iş izleme: portföy depolarındaki zamanlanmış iş akışları duruyor mu (60 gün kuralı, kapanma, gecikme)?
+# Zamanlanmış iş izleme: portföy depolarındaki zamanlanmış iş akışları duruyor mu (60 gün kuralı, kapanma, gecikme,
+# üst üste 3 başarısız çalışma)?
 # Sorun olursa "durdu" etiketli issue açılır (GitHub e-postayla haber verir), düzelince kapanır. Ayrıntı: docs/IZLEME.md
 name: Zamanlanmış iş izleme
 
@@ -24,3 +25,4 @@ jobs:
       - run: node scripts/is-izleme.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IZLEME_TOKEN: ${{ secrets.IZLEME_TOKEN }}   # isteğe bağlı: gizli depolar (istatistik vb.) için Actions read jetonu
