@@ -21467,6 +21467,30 @@
     "birleştirme sırası",
     "pr.sh"
    ]
+  },
+  {
+   "sira": 889,
+   "baslik": "Canlı liste, birleşmemiş liste güncellemesi beklerken \"güncel\" diye aktarıldı",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-20",
+   "ciddiyet": "dusuk",
+   "bulan": "kullanici",
+   "uygulanir": [
+    "claude-ortami"
+   ],
+   "tekrar": false,
+   "kural": "Bir durumu aktarmadan önce, o durumu değiştirmek üzere bekleyen (birleşmemiş) değişiklik var mı bakılır.",
+   "koruma": "`scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md \"Açık işler listesi\" maddesi.",
+   "anahtar": [
+    "canlı liste",
+    "yapılacaklar",
+    "açık PR",
+    "birleşmemiş değişiklik",
+    "güncel değil"
+   ]
   }
  ]
 }
