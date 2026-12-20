@@ -108,6 +108,16 @@
       "ifade": "ağırlıklı puan kriterleri|ağırlıklı puanlama|weighted scoring criteria",
       "yeni": "İvme 2.2.0'da puan, toplamı 100 olan puan tablosu ve A–E sınıfıyla veriliyor",
       "tarih": "2026-12-17"
+    },
+    {
+      "depolar": [
+        "video-zaman-etudu",
+        "ysfdurak.com"
+      ],
+      "dosya": "(src/(data/projects|pages|components)|README|Web/index\\.html|Web/js/i18n).*",
+      "ifade": "sentetik depo videosu|üç çevrimlik sentetik|synthetic warehouse video|three-cycle synthetic|Opens a synthetic warehouse study",
+      "yeni": "Video İş Etüdü 1.15.1 / 2.7.1'den beri demo gerçek iş videosu (Pexels, paket etiketleme); sentetik etüt yalnız test fikstürü",
+      "tarih": "2026-12-20"
     }
   ]
 }
