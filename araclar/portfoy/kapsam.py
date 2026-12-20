@@ -18,6 +18,7 @@ Muafiyet: envanterde "muaf": {tarama: {gerekce, bitis}}. Gerekçesiz muafiyet ve
 Çıkış: 0 tam kapsam · 1 eksik var. Atlanan denetim de bulgu sayılır (sessiz geçme yok).
 """
 import datetime
+import glob
 import json
 import os
 import re
@@ -115,6 +116,10 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
             for y in b.get("yuk", []):
                 if y.startswith("depo:"):
                     gerek("yuk", var(*y[5:].split("/")), f"yük tanımı yok: {y[5:]}")
+            if arayuzlu:
+                # Ortak ekran testi (açılış kayması, iki sekme, düzen…) her arayüzlü depoda koşmalı. 20 Aralık 2026: kayma
+                # bölümü 28 depoya dağıtılırken Pusula atlandı; liste yalnız yazdırıldığı için kimse görmedi.
+                gerek("ekran", bool(ekran_ayari(d)), "ortak ekran testi yok (tests/ekran/ekran.json, sablonlar/ekran-testleri)")
 
     if hesap is not None:
         for depo in sorted(set(hesap) - set(envanter)):
@@ -124,11 +129,22 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
     return bulgular
 
 
+def ekran_ayari(d):
+    """Depodaki ortak ekran testi ayarı: tests/ekran/ekran.json; alt projeli depolarda bir kat aşağıda da olabilir
+    (Web/tests/ekran, python/tests/ekran) ve klasör adı test/ (Sırdaş) ya da testler/ (Ünite) olabilir."""
+    for kat in ("", "*"):
+        for t in ("tests", "test", "testler"):
+            bul = [f for f in glob.glob(os.path.join(d, kat, t, "ekran", "ekran.json")) if "node_modules" not in f]
+            if bul:
+                return bul[0]
+    return None
+
+
 def ekran_testsiz(envanter, depo_klasoru):
-    """Ortak ekran testleri (sablonlar/ekran-testleri) henüz girmemiş arayüzlü depolar. Projelere sırayla, tarama PR'ıyla
-    ekleniyor (Aralık 2026); bitene kadar eksik sayılmaz, yalnız listelenir. Bitince denetle() içine alınmalı."""
+    """Ortak ekran testi (sablonlar/ekran-testleri) olmayan arayüzlü depolar. 20 Aralık 2026'dan beri denetle() bunu bulgu
+    sayar (dağıtım bitti); bu liste raporun özet satırı için kalır."""
     return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps"} and "ekran" not in b.get("muaf", {})
-            and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "ekran", "ekran.json"))]
+            and os.path.isdir(os.path.join(depo_klasoru, d)) and not ekran_ayari(os.path.join(depo_klasoru, d))]
 
 
 def hoyratsiz(envanter, depo_klasoru):

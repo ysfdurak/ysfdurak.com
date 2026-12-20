@@ -357,6 +357,9 @@
         },
         "ajan": {
           "gerekce": "Arayüzü yok"
+        },
+        "ekran": {
+          "gerekce": "Arayüzü yok; ekranı Nabız içinde, Nabız'ın ekran testinde"
         }
       },
       "surumler": [

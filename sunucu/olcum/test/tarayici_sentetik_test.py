@@ -3,12 +3,15 @@
 yazılmaz. Geçersiz numarayla hiçbir şey gitmez. Çalıştırma: python3 sunucu/olcum/test/tarayici_sentetik_test.py
 """
 import json
+import re
 import pathlib
 import sys
 
 from playwright.sync_api import sync_playwright
 
 BETIK = (pathlib.Path(__file__).parent.parent / 'public' / 'olcum.js').read_text(encoding='utf-8')
+# Sürüm betikten okunur: her sürüm artışında test elle güncellenmesin (20 Aralık 2026, 11 → 12'de kırmızıydı).
+SURUM = re.search(r'^\s+surum: (\d+),', BETIK, re.M).group(1)
 SAYFA = """<!doctype html><body style="height:3000px"><script>(window.olcumKuyruk = window.olcumKuyruk || []).push(["ekran", "ana"]);</script>
 <script src="https://olcum.ysfdurak.com/olcum.js" data-proje="site" data-dugme="yok"></script></body>"""
 NO = 'a1' * 16
@@ -43,7 +46,7 @@ def ac(p, sorgu):
 sorun = []
 with sync_playwright() as p:
     s, o, d = ac(p, f'?olcum=sentetik&c={NO}')
-    if s != [{'p': 'site', 'c': NO, 's': 'ana', 'v': '11'}]:
+    if s != [{'p': 'site', 'c': NO, 's': 'ana', 'v': SURUM}]:
         sorun.append(f'sentetik kayıt beklenen gibi değil: {s}')
     if o:
         sorun.append(f'sentetik modda ölçüm akışına istek gitti: {o}')
