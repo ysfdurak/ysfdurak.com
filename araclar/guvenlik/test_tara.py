@@ -495,3 +495,31 @@ class McpEvKlasoru(unittest.TestCase):
 
     def test_klasorsuz_kapali_temiz(self):
         self.assertNotIn('mcp-ev-klasoru', self.kodlar("const ROOTS = args.map(r => path.resolve(r));\nconst ayar = path.join(os.homedir(), '.sirdas');"))
+
+
+class SentetikDemo(unittest.TestCase):
+    """Hata defteri "Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde demo sentetik kaldı" (20 Aralık 2026)."""
+
+    def test_uygulamanin_actigi_sentetik_video_yakalanir(self):
+        k = kurallar({'Web/js/app.js': 'const D = { video: "demo/sentetik-depo-etudu.mp4" };\n'})
+        self.assertIn(('sentetik-demo', 'Web/js/app.js'), k)
+
+    def test_cop_adam_gorseli_yakalanir(self):
+        k = kurallar({'index.html': '<img src="ornek/cop-adam.png">\n'})
+        self.assertIn(('sentetik-demo', 'index.html'), k)
+
+    def test_gercek_video_ve_testteki_fikstur_temiz(self):
+        k = kurallar({'Web/js/app.js': 'const D = { video: "demo/gercek-etiketleme.mp4" };\n',
+                      'Web/tests/e2e.py': 'open("demo/sentetik-depo-etudu.mp4")\n',
+                      'Tools/DemoVideo/demo_video.py': 'OUT = "synthetic-warehouse-study.mp4"\n',
+                      'src/data/projects.ts': 'video: "/video/sentetik-veri-atolyesi-tanitim-tr.mp4"\n'})
+        self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})
+
+    def test_buyuk_tek_satir_dosya_hizli_taranir(self):
+        """İlk sürüm sınırsız [\\w-/.]* deseni ve her dosyada yorum ayıklamayla haftalık taramayı 15+ dakika uzattı."""
+        import time
+        buyuk = 'var a="' + ('x/y.z-' * 400000) + '";\n'
+        t = time.time()
+        k = kurallar({'Web/js/app.min.js': buyuk})
+        self.assertLess(time.time() - t, 20)
+        self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})

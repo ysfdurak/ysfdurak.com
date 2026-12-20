@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### MCP araçlarında ortak parametreler araçtan araca farklı tanımlanmıştı: açıklama eksik, bir ayar iki araçta yok
+**Etiket:** proje=kiyas · tarih=2026-12-20 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Kıyas MCP (farklari_listele, farklari_kaydet); açıklama eksiği Sorgu Haritası, Measure Sieve, Sentetik ve Termin'de de (20 Aralık 2026)
+**Ne oldu:** Glama araç açıklaması puanında Kıyas ve Sentetik B kaldı; nedeni açıklamasız parametrelerdi (Kıyas'ta "farkları kaydet"in 12 parametresinden %42'si). İncelerken Kıyas'ta asıl hata çıktı: `buyuk_kucuk_harf_yok` yalnız `kiyasla`da vardı; aynı karşılaştırmanın satır listesi ve Excel raporu harf farkını yok saymadan hesaplanıyor, özetle tutmayabiliyordu.
+**Kök neden:** Ortak parametreler (`eski`, `yeni`, `anahtar`, `model`, `dil`…) her araçta elle yeniden yazılmıştı; açıklama bir yerde eklenince ötekiler boş kaldı, bir ayar bir araçtan unutuldu.
+**Nasıl yakalandı:** Glama TDQS değerlendirmesi okunup her sunucunun araç listesi (tools/list) açıklamasız parametre için tarandı.
+**Düzeltme:** Ortak parametreler tek yerde (`P` nesnesi, `MODEL` sabiti) tanımlanıp her araçta oradan kullanıldı; büyük/küçük harf ayarı üç araçta da var. Bütün parametrelere açıklama, her araca "ne zaman, hangisinden önce ya da yerine" cümlesi eklendi.
+**Kural:** MCP sunucusunda birden çok araçta geçen parametre tek yerde tanımlanır; yeni araç ortak tanımı kullanır. Parametre açıklamasız bırakılmaz; araç açıklaması kardeş araçlarla ilişkisini söyler.
+**Koruma:** Projelerin MCP testleri (`npm test`) üç Kıyas aracının aynı ayarlarla aynı sonucu verdiğini değil, yalnız araçların çalıştığını denetliyor; açıklama denetimi şimdilik elle (tools/list taraması). Otomatik denetim ortak MCP kontrolüne eklenecek ayrı iş; Glama'nın TDQS puanı da her sürümde dışarıdan denetliyor.
+**Türdeş:** MCP'li altı yerel/uzak sunucunun hepsi tools/list ile tarandı: açıklama eksiği Sorgu Haritası (ifade, eski_sql), Measure Sieve (model), Sentetik (dil), Termin (iş ve risk alanları) ve Kıyas'ta bulundu, Sırdaş'ta yoktu; ayar eksiği yalnız Kıyas'ta. Düzeltmeler 20 Aralık yama sürümlerinde (sorgu-haritasi #50, measure-sieve #40, kiyas #28, sirdas #44, sentetik-veri-atolyesi #32, termin-olasiligi #42). Pusula'da iki açıklamasız parametre bulundu ve düzeltildi; Emanet ve İvme'nin depoları bu oturumda açık olmadığı için taranmadı.
+**Anahtar:** MCP, parametre açıklaması, ortak şema, TDQS, Glama, büyük küçük harf
+
 ### Dolap sayımı onay kutularıyla bakmadan "hepsi yerinde" yapılabiliyordu
 **Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Zimmet `web/app.js` › `SAYFALAR.sayim` (20 Aralık 2026)
@@ -4769,6 +4781,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Korumada anılan test bir CI işinde koşar; defter denetimi bunu depolar arası doğrular.
 **Koruma:** `tools/hata_defteri_canli.py` (koruma-ci), site kontrolü `defter-depolar` işinde her PR'da.
 **Anahtar:** koruma, CI, yolval, koşmayan test
+
+### Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde demo sentetik kaldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-20 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Video İş Etüdü 1.15.0 / 2.7.0 · "Demo etüdü aç" ve "Hazır sonucu gör" (`Web/js/app.js` DEMOS, `Desktop/MainWindow.xaml.cs` DemoFiles)
+**Ne oldu:** 18 Kasım 2026'da "demo gerçek video üzerinde ölçsün" kararı Duruş ve Zaman Etüdü için birlikte verildi. Duruş'ta gerçek kareler (Pexels, yüz bulanık) kondu; Zaman Etüdü'nün demosu bir ay boyunca `Tools/DemoVideo/demo_video.py` ile üretilmiş sentetik animasyonla açıldı. Ziyaretçi ilk ekranda neyi ölçeceğini göremiyordu.
+**Kök neden:** Karar iki projeye verildi ama iş yalnız birinde yapılıp kapatıldı; kararın kapsadığı kardeş projede uygulanıp uygulanmadığını soran bir denetim yoktu. Demo videosu testlerin fikstürü de olduğu için "değiştirmek testleri bozar" yükü işi erteletti.
+**Nasıl yakalandı:** Kullanıcı yıl özetini konuşurken "demoda hâlâ düz ekran var" dedi.
+**Düzeltme:** Demo gerçek bir iş videosuyla açılır: tekstilde paket etiketleme (Pexels, 19 sn), dört adım kare kare işaretlendi, iki tam çevrim, video sonunda kesilen adım kapsam dışı. TR/EN ve Windows aynı demoyu açar. Sentetik depo etüdü yalnız test fikstürü kaldı (`?demo=sentetik`, Windows öz-denemesi) (video-zaman-etudu, gerçek videolu demo PR'ı).
+**Kural:** Birden çok projeyi kapsayan karar, kapsadığı her projede ayrı ayrı "yapıldı" diye kapatılır; birinde yapılınca ötekiler açık iş olarak kalır. Test fikstürü ile kullanıcıya açılan demo ayrı dosyalardır: testin bilinen sonuca ihtiyacı demonun sentetik kalmasına gerekçe değildir.
+**Koruma:** `araclar/guvenlik/tara.py` `sentetik-demo` kuralı (uygulama kodunda sentetik/çöp adam demo medyası; haftalık güvenlik taramasında bütün portföy, `araclar/guvenlik/test_tara.py` SentetikDemo) ve `video-zaman-etudu/Web/tests/demo-gercek.test.mjs` (sitenin ve Windows'un açtığı demo gerçek video, sentetik başlık yok) ile `video-zaman-etudu/Web/tests/e2e_chrome.py` (gerçek demo TR/EN), her PR'da.
+**Türdeş:** `sentetik-demo` kuralıyla 30 portföy deposunda ve ysfdurak.com'da arandı; Duruş temiz (gerçek Pexels kareleri), başka depoda kullanıcıya açılan sentetik demo medyası yok. Video İş Etüdü'ndeki fikstür anmaları istisnalar.json'da gerekçesiyle.
+**Anahtar:** demo, gerçek video, sentetik, test fikstürü, kardeş proje, Duruş, Video İş Etüdü, Pexels
+
+### Yeni tarama kuralı haftalık güvenlik taramasını 15 dakikadan fazla kilitledi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-20 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
+**Nerede:** `araclar/guvenlik/tara.py` `sentetik-demo` kuralının ilk sürümü (ysfdurak.com #461, birleşmeden önce)
+**Ne oldu:** PR'daki "Güvenlik taraması" işi 2 dakika yerine 15 dakikadan uzun sürdü ve bitmedi; yerelde de portföy taraması büyük tek satırlık JS dosyalarında takıldı.
+**Kök neden:** Desen sınırsız `[\w\-/.]*` ile başlıyordu: eşleşmeyen uzun bir satırda her konumdan yeniden denenip satır uzunluğunun karesiyle büyüdü; üstelik her dosyada önce pahalı yorum ayıklama çalışıyordu.
+**Nasıl yakalandı:** PR'ın CI işi beklenenden uzun sürünce iş geçmişindeki süreyle karşılaştırıldı.
+**Düzeltme:** Desendeki tekrarlar sınırlandı (`{0,120}`, `{0,80}`); yorum ayıklama yalnız ham metinde eşleşme varsa çalışır. Büyük depolarda tarama 7–13 sn.
+**Kural:** Bütün portföyde her dosyada koşan desen sınırsız `*` ya da `+` ile başlamaz; pahalı adım ucuz bir ön süzgeçten sonra çalışır. Yeni kural, en büyük depoda süresi ölçülmeden birleştirilmez.
+**Koruma:** `araclar/guvenlik/test_tara.py` `test_buyuk_tek_satir_dosya_hizli_taranir` (2,4 MB tek satır, 20 sn sınırı; eski desen 40 bin tekrarda 10 dakikada bitmedi), her PR'da.
+**Türdeş:** `tara.py`'deki öteki desenler sınırsız tekrarla başlamıyor ya da yalnız küçük dosya türlerinde (iş akışı, yapılandırma) koşuyor; ayrı yavaşlık görülmedi (geçmiş tarama 2 dk).
+**Anahtar:** regex, felaket geri izleme, performans, tara.py, CI süresi
 
 ## Güvenlik ve gizlilik
 
