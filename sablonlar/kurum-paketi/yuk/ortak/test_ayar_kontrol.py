@@ -54,6 +54,43 @@ class AyarKontrol(unittest.TestCase):
         self.assertEqual([ak.mb('1g'), ak.mb('768m'), ak.mb('2G'), ak.mb('512M')], [1024, 768, 2048, 512])
 
 
+class TohumVeKapasite(unittest.TestCase):
+    """20 Aralık 2026: nabiz-kurum tohumu kişi koduyla yazılıydı (K-AKOC), Zimmet demosu DEMO_MAX 5000 ile ölçüldü."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.d, 'nabiz', 'tools'))
+        open(os.path.join(self.d, 'nabiz', 'tools', 'yuk-kurum-tohum.mjs'), 'w').write('// tohum\n')
+        os.makedirs(os.path.join(self.d, 'zimmet'))
+        open(os.path.join(self.d, 'zimmet', '.env.example'), 'w').write('DEMO_MAX=200\n# DEMO_PER_IP_HOUR=5\n')
+
+    def test_kisi_koduyla_tohum_yakalanir(self):
+        f = ak.tohum_denetle('nabiz-kurum', {'depo': 'ysfdurak/nabiz', 'kurum_tohum': 'node server/pin.js K-AKOC "$YUK_SEF_PIN"'}, self.d)
+        self.assertEqual(len(f), 1)
+        self.assertIn('sabit argüman', f[0])
+
+    def test_depoda_olmayan_tohum_betigi_yakalanir(self):
+        f = ak.tohum_denetle('kalkan-kurum', {'depo': 'ysfdurak/kalkan', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs'}, self.d)
+        self.assertIn('depoda yok', f[0])
+
+    def test_proje_betigi_ve_degisken_argumani_temiz(self):
+        k = {'depo': 'ysfdurak/nabiz', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs "$YUK_SEF_PIN"'}
+        self.assertEqual(ak.tohum_denetle('nabiz-kurum', k, self.d), [])
+
+    def test_gerekcesiz_kapasite_farki_durdurur_gerekceli_not_olur(self):
+        k = {'depo': 'ysfdurak/zimmet', 'env': {'DEMO_MAX': '5000', 'DEMO_PER_IP_HOUR': '100', 'MOD': 'demo'}}
+        fark, notlar = ak.kapasite_denetle('zimmet', k, self.d)
+        self.assertEqual(len(fark), 2, fark)
+        self.assertIn('DEMO_MAX test 5000', fark[0])
+        k['ayar_farki'] = {'DEMO_MAX': 'demo alanı', 'DEMO_PER_IP_HOUR': 'tek IP'}
+        fark, notlar = ak.kapasite_denetle('zimmet', k, self.d)
+        self.assertEqual((len(fark), len(notlar)), (0, 2))
+
+    def test_kayitli_projelerde_kisi_kodlu_tohum_yok(self):
+        proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
+        kotu = [a for a, k in proj.items() if k.get('kurum_tohum') and not ak.TOHUM_BICIMI.match(k['kurum_tohum'])]
+        self.assertEqual(kotu, [])
+
+
 if __name__ == '__main__':
     unittest.main()
 

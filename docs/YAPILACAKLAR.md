@@ -2,7 +2,7 @@
 
 Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâlâ açık** işleri tutar. Biten iş satırıyla birlikte silinir; tarih ve geçmiş git'te kalır. Claude yeni bir iş verdiğinde buraya ekler, bittiğini gördüğünde siler. Son temizlik: 19 Aralık 2026 (Kasım'dan beri biriken listeden; biten ve yerini yeni karara bırakan maddeler çıkarıldı).
 
-**Kendiliğinden güncellenen kısımlar (19 Aralık 2026'dan beri):** Açık PR listesi elle yazılmaz; GitHub'dan günde altı kez ve her `pr.sh birlestir`'den hemen sonra baştan üretilir. Satır sonunda `<!-- oto: … -->` işareti olan madde, iş bitince (depo açılınca, iş akışı başarılı çalışınca, PR kapanınca) listeden kendiliğinden düşer. İşaretsiz maddeleri makine göremez; onlar elle silinir. İşaret biçimi ve kurallar: `scripts/yapilacaklar-kural.mjs`.
+**Güncel hâli her zaman canlı liste issue'sunda:** https://github.com/ysfdurak/ysfdurak.com/issues?q=is%3Aopen+label%3Ayapilacaklar . Açık PR listesi elle yazılmaz; GitHub'dan günde altı kez ve her `pr.sh birlestir`'den hemen sonra baştan üretilip oraya yazılır (bu dosyadaki PR bloğu eskiyebilir). Satır sonunda `<!-- oto: … -->` işareti olan madde, iş bitince (depo açılınca, iş akışı başarılı çalışınca, PR kapanınca) listeden kendiliğinden düşer. İşaretsiz maddeleri makine göremez; onlar elle silinir. İşaret biçimi ve kurallar: `scripts/yapilacaklar-kural.mjs`.
 
 **Durumu doğrulanmadı** işaretli maddeler eski listede açık görünüyordu ama bitip bitmediğini Claude kontrol edemedi. Bittiyse "bitti" demen yeter.
 
@@ -16,18 +16,11 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Açık PR listesi ilk eşitlemede buraya yazılır.
 <!-- oto:pr-listesi bitti -->
 - **Otopano deposu yok:** https://github.com/new → ad `otopano`, Public, boş. Sonra Claude'a "otopano gönder" de (kod 1 Aralık'tan beri zip'te bekliyor). <!-- oto: depo ysfdurak/otopano -->
-- **Sorgu Haritası sürümü:** https://github.com/ysfdurak/sorgu-haritasi/actions/workflows/surum.yml → Run workflow (main). <!-- oto: calisma ysfdurak/sorgu-haritasi surum.yml sonra=2026-12-01 -->
 - **İngilizce Atölyesi kurum paketi:** https://github.com/ysfdurak/ingilizce-ogrenme-atolyesi/actions/workflows/kurum-paketi.yml → Run workflow (main). <!-- oto: calisma ysfdurak/ingilizce-ogrenme-atolyesi kurum-paketi.yml sonra=2026-12-01 -->
 
 ## 3. Sunucu (VPS)
 
-SSH ile bağlan, sonra:
-
-```bash
-cd ~/ysfdurak.com && git pull
-bash sunucu/kurulum-destek.sh   # 18 Aralık: yetki + üst çubuk
-bash sunucu/kurulum-olcum.sh    # 19 Aralık: indirme tıklaması sayacı (olcum.js 11, PR birleşince)
-```
+Şu an sunucuda bekleyen iş yok. (20 Aralık 2026: kalkan, zimmet, destek, emanet, diyalog, nabiz, termin ve ölçüm güncellendi.)
 
 ## 4. Hesap ve servis ayarları
 

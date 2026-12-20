@@ -1,15 +1,20 @@
-"""ekran_testleri.py sayı okuma testleri: iki dilin aynı sayısı eşit, farklı sayısı farklı okunmalı.
+"""ekran_testleri.py sayı okuma testleri (iki dilin aynı sayısı eşit, farklı sayısı farklı okunmalı) ve kayma bölümü
+(geç dolan alanı ve geç büyük içeriği olan sayfada kırmızı, yer ayrılmış sayfada yeşil; kayma sınavı Playwright Chromium
+ister, yoksa atlanır).
 
 Çalıştırma: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py
 """
+import functools
+import http.server
 import os
 import sys
 import tempfile
+import threading
 import unittest
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ekran_testleri import dosya_sorunlari, sayilar  # noqa: E402
+from ekran_testleri import Kosu, dosya_sorunlari, kayma_ayari, sayilar, sync_playwright  # noqa: E402
 
 
 class Sayilar(unittest.TestCase):
@@ -40,6 +45,74 @@ class Sayilar(unittest.TestCase):
         self.assertIn("undefined", sorun(["undefined"])[0])
         self.assertEqual(sorun([12, 0.78, "0012", "1234567890123", "3 adet"]), [], "kod ve birimli metin sayı değildir")
         self.assertEqual(sorun(["4711"], metin_kalsin=["^4711$"]), [])
+
+
+# Teşvik ve İvme'deki hatanın küçük hâli: sonuç betikle 3 sn sonra gelir, yeri ayrılmadığı için alt bilgiyi iter ve
+# sayfanın en büyük yazısı olduğu için LCP de o ana kayar.
+KAYAN = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Kayan</title>
+<style>body{margin:0;font:16px sans-serif} #sonuc{font-size:28px;line-height:1.3}</style>
+<header><h1 style="font-size:18px;margin:8px">Teşvik</h1></header><main><p>Hesaplanıyor…</p><div id=sonuc></div>
+<ul>""" + "<li>Kural: SGK prim desteği, bölge ve kadın istihdamı</li>" * 12 + """</ul></main>
+<footer id=alt style="padding:16px">Alt bilgi · iletişim · gizlilik</footer>
+<script>setTimeout(() => { document.querySelector('#sonuc').innerHTML = '<div id=kpi>' + 'Kişi başı prim 12.400 TL, toplam teşvik 1,2 milyon TL. '.repeat(20) + '</div>' }, 3000)</script>"""
+# Düzgün sayfa: ilk ekranın büyük yazısı HTML'de hazır; geç dolan kutunun yeri ayrılmış (min-height), içi küçük yazı.
+DUZGUN = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Düzgün</title>
+<style>body{margin:0;font:16px sans-serif} #ozet{font-size:28px;line-height:1.3} #sonuc{min-height:120px;font-size:13px}</style>
+<header><h1 style="font-size:18px;margin:8px">Teşvik</h1></header><main><div id=ozet>""" + "Kişi başı prim 12.400 TL, toplam teşvik 1,2 milyon TL. " * 8 + """</div>
+<div id=sonuc></div>
+<ul>""" + "<li>Kural: SGK prim desteği, bölge ve kadın istihdamı</li>" * 12 + """</ul></main><footer id=alt style="padding:16px">Alt bilgi · iletişim · gizlilik</footer>
+<script>setTimeout(() => { document.querySelector('#sonuc').textContent = 'Ayrıntı: 14 kişi, 3 kural.' }, 3000)</script>"""
+
+
+class Sessiz(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+class KaymaAyari(unittest.TestCase):
+    def test_gevsek_sinir_gerekce_ister(self):
+        self.assertIsNone(kayma_ayari({}))
+        self.assertIsNone(kayma_ayari({"cls": 0.05, "lcp": 2000, "bekle": "#x"}), "sıkı sınır gerekçe istemez")
+        self.assertIn("cls 0.15 > 0.1", kayma_ayari({"cls": 0.15}))
+        self.assertIn("lcp 3000 > 2500", kayma_ayari({"lcp": 3000, "gerekce": " "}))
+        self.assertIsNone(kayma_ayari({"cls": 0.15, "lcp": 3000, "gerekce": "harita kutusu yerini kendisi ayarlıyor"}))
+
+
+@unittest.skipIf(sync_playwright is None, "Playwright yok")
+class Kayma(unittest.TestCase):
+    def kos(self, icerik, ayar):
+        with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                f.write(icerik)
+            s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Sessiz, directory=d))
+            threading.Thread(target=s.serve_forever, daemon=True).start()
+            t = p.chromium.launch()
+            k = Kosu(t, f"http://127.0.0.1:{s.server_port}/", ayar)
+            k.kos("kayma")
+            t.close()
+            s.shutdown()
+            s.server_close()
+            return k
+
+    def test_gec_dolan_alan_ve_gec_lcp_kirmizi(self):
+        k = self.kos(KAYAN, {"diller": {"tr": ""}, "kayma": {"bekle": "#kpi"}})
+        b = "\n".join(k.bulgu)
+        self.assertIn("[kayma] açılış (tr, 412 px): CLS", b)
+        self.assertRegex(b, r"en büyük kayma [\d.]+: (ul|li|footer#alt) y \d+→\d+", "kayan öğe ve önce→sonra konumu yazılmalı")
+        self.assertRegex(b, r"açılış \(tr, 412 px\): LCP \d+ ms > 2500 ms; LCP öğesi div#kpi \"Kişi başı prim")
+        self.assertIn("(tr, 1280 px): CLS", b, "masaüstünde de kayma ölçülür")
+        self.assertEqual(len(k.olcum), 2)
+
+    def test_ayar_yoksa_varsayilan_sinirla_olcer_yer_ayrilmissa_yesil(self):
+        k = self.kos(DUZGUN, {"diller": {"tr": "", "en": ""}})   # geçiş kuralı: "kayma" ayarı yok, yine de ölçülür
+        self.assertEqual(k.bulgu, [])
+        self.assertEqual([o.split(":")[0] for o in k.olcum], ["açılış (tr, 412 px)", "açılış (en, 412 px)", "açılış (tr, 1280 px)"])
+
+    def test_yok_ile_kapatilir_gerekcesiz_gevsek_sinir_kirmizi(self):
+        self.assertEqual(self.kos(KAYAN, {"yok": {"kayma": "harita uygulaması, açılış ölçümü kendi testinde"}}).olcum, [])
+        k = self.kos(DUZGUN, {"kayma": {"cls": 0.3}})
+        self.assertEqual(k.olcum, [])
+        self.assertIn("[kayma] ayar: varsayılandan gevşek sınır gerekçesiz", k.bulgu[0])
 
 
 if __name__ == "__main__":
