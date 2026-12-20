@@ -135,5 +135,12 @@
       "yer": "^(kesit\\.js|app/practice\\.js)$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
     }
+  ],
+  "video-zaman-etudu": [
+    {
+      "kural": "sentetik-demo",
+      "yer": "^(Web/js/app\\.js|Web/sw\\.js|Desktop/MainWindow\\.xaml\\.cs|Desktop/SelfTest\\.cs)$",
+      "neden": "Sentetik depo etüdü hesap denetimlerinin test fikstürü (?demo=sentetik, Windows öz-denemesi); sitenin ve Windows'un açtığı demo gerçek video (Web/tests/demo-gercek.test.mjs bunu her PR'da denetler)."
+    }
   ]
 }
