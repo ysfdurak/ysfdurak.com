@@ -64853,7 +64853,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-889",
+      "id": "kq-hata-defteri-890",
       "tur": "yaz",
       "soru": "Canlı liste, birleşmemiş liste güncellemesi beklerken \"güncel\" diye aktarıldı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Kullanıcı sunucu güncellemelerini yapmıştı; başka bir sohbet bunu listeye işleyen PR'ı (#458) açmış ama birleşmemişti. Claude canlı listeyi okuyup sunucu işlerini \"seni bekliyor\" diye aktardı; kullanıcı \"güncel değil\" dedi. Kök neden: Canlı liste dosyadan üretiliyor; dosyayı değiştiren açık PR'lar görünmüyordu. Düzeltme: Eşitleme, `docs/YAPILACAKLAR.md`'yi değiştiren açık PR'ları issue'nun başında \"Bekleyen liste güncellemesi\" uyarısıyla gösterir; CLAUDE.md aktarırken bunu hesaba katmayı söyler. Kural: Bir durumu aktarmadan önce, o durumu değiştirmek üzere bekleyen (birleşmemiş) değişiklik var mı bakılır. Koruma: `scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md \"Açık işler listesi\" maddesi. **Türdeş:** yok: canlı liste tek; Rota (`durumlari-guncelle`) GitHub'dan birleşmiş durumu okuyor, açık PR'ları ayrıca listeliyor.",
@@ -64896,7 +64896,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-889k",
+      "id": "kq-hata-defteri-890k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Canlı liste dosyadan üretiliyor; dosyayı değiştiren açık PR'lar görünmüyordu. Ne yaparsın?",
       "cevap": "Bir durumu aktarmadan önce, o durumu değiştirmek üzere bekleyen (birleşmemiş) değişiklik var mı bakılır. Koruma: `scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md \"Açık işler listesi\" maddesi. **Türdeş:** yok: canlı liste tek; Rota (`durumlari-guncelle`) GitHub'dan birleşmiş durumu okuyor, açık PR'ları ayrıca listeliyor.",
