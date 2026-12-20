@@ -52,7 +52,8 @@ class Duzen(unittest.TestCase):
             threading.Thread(target=s.serve_forever, daemon=True).start()
             t = p.chromium.launch()
             k = Kosu(t, f"http://127.0.0.1:{s.server_port}/", {"bekle_ms": 100, "duzen_diller": ["tr"], "duzen": [""], "duzen_haric": "#onizleme",
-                     "bos": [{"ad": "kayıt", "degismez": "() => window.kayit || 0", "gonder": "#kaydet"}]})
+                     "bos": [{"ad": "kayıt", "degismez": "() => window.kayit || 0", "gonder": "#kaydet"}],
+                     "yok": {"kayma": "açılış ölçümünün sınavı test_ekran_testleri.py'de"}})
             k.kos()
             t.close()
             s.shutdown()
