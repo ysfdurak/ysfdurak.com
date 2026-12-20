@@ -7453,6 +7453,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Arayüz
 
+### Ortak ekran testi açılış kaymasını ölçmüyordu: 14 sitede kayma ya da geç açılış PR'da görünmedi
+**Etiket:** proje=ortak, kesit-powerbi, kiyas, measure-sieve, sentetik-veri-atolyesi, kesit-excel, kivilcim-zihin-oyunlari, aday_atolyesi, termin-olasiligi, butce-sapmasi-rapor-otomasyonu, diyalog-atolyesi, zimmet, emanet, nabiz, ysfdurak.github.io · tarih=2026-12-20 · ciddiyet=orta · bulan=on-kontrol · uygulanir=statik, vps, worker
+**Nerede:** `sablonlar/ekran-testleri/ekran_testleri.py` ve 28 depodaki kopyası (20 Aralık 2026)
+**Ne oldu:** Teşvik (CLS 0,256) ve İvme (LCP 4736 ms) gece bütçesini aştıktan sonra ortak şablona `kayma` bölümü eklenip bütün depolara dağıtıldı. Bölüm ilk koşusunda 14 sitede sınır aşımı buldu: Measure Sieve masaüstü CLS 0,638, Bütçe telefon CLS 0,913, Diyalog masaüstü 0,855, Kıyas masaüstü 0,374, Sentetik telefon 0,26, Aday 0,143 (gece ölçümündeki 0,119'un kaynağı), Zimmet 0,132, Emanet 0,127, Termin 0,117, Kesit Excel 0,116 (yalnız CI'da), ysfdurak.github.io 0,136; LCP'de Kesit Power BI 25,8 sn, Kıvılcım 7,0 sn, Kıyas 3,4 sn, Nabız 2,5 sn.
+**Kök neden:** Şablonun dokuz bölümü ekranın kendisini denetliyordu, açılışın nasıl geldiğini ölçmüyordu; kayma ve LCP yalnız gecelik Lighthouse ölçümünde görünüyordu ve beş depodaki elle yazılmış kayma testi öteki depolara yayılmamıştı. Ortak kalıplar: sonradan dolan alana yer ayrılmaması (Measure Sieve, Kıyas, Bütçe, Diyalog), ilk ekran metninin betik ya da API yanıtından sonra çizilmesi (Kıvılcım, Diyalog, Emanet), HTML'deki hazır kopyanın uygulamayla farklı olması (Kesit Power BI: 159 ↔ 161 ders), engelleyici betik (Kıyas JSZip, Nabız İngilizce katalog), geç gelen yazı tipi (Kesit Excel, ysfdurak.github.io, Sentetik), ortak geri bildirim düğmesinin açılıştan sonra üst çubuğa girmesi (Zimmet, Emanet, Termin).
+**Nasıl yakalandı:** Şablon dağıtımında her depoda yerel ve CI koşusu. Kesit Excel'deki kayma yalnız CI'da çıktı: yedek yazı tipi burada Inter, Ubuntu'da DejaVu Sans; CI'yi taklit eden fontconfig ile yeniden üretildi.
+**Düzeltme:** Şablona `kayma` bölümü (ysfdurak.com #456): telefon TR/EN ve masaüstünde yavaş ağ ve 4× yavaş işlemciyle CLS ≤ 0,1, telefon LCP ≤ 2500 ms; ayarsız kopyada da koşar, gevşek sınır gerekçe ister. 14 sitede kök neden düzeltildi (kesit-powerbi #67/#68, kiyas #27, measure-sieve #39, sentetik-veri-atolyesi #31, kesit-excel #22, kivilcim #30, aday #74, termin #41, butce #54, diyalog #65, zimmet #52, emanet #66, nabiz #69, ysfdurak.github.io #37).
+**Kural:** Açılışı değiştiren her PR telefonda yavaş ağda ölçülür: sonradan dolan alana yer ayrılır, ilk ekran metni HTML'de gelir ve uygulamanın çizdiğiyle aynıdır, ilk ekranın yazı tipi önceden istenir, açılıştan sonra üst çubuğa eklenen öğenin (geri bildirim düğmesi) yeri baştan ayrılır.
+**Koruma:** `sablonlar/ekran-testleri/ekran_testleri.py` › `kayma` ve `test_ekran_testleri.py` › `Kayma` (site kontrolünde); 28 depoda kopyası her PR'da CI'da koşar. Kopyanın şablondan sapmasını `araclar/guvenlik/tara.py` › `kopya-sapma` haftalık bulur.
+**Türdeş:** Bütün web depoları tarandı (28 depoya dağıtıldı, ysfdurak.github.io'ya yeni iş akışı). Gerekçeyle gevşetilen ve açık iş kalanlar: Ünite Atölyesi LCP 25 sn (beş kitabın JSON'u açılışta iniyor), Aday 5 sn, Bütçe 4,5 sn, WDL 7,5 sn (tek dosya 1,1 MB), Termin 3,5 sn, Nabız 3,5 sn, İvme ve Emanet İngilizce açılış 6 sn, Duruş CLS 0,15 (düzeltme hazır, masaüstü sürümüyle birlikte girecek). Pusula'ya eklenmedi: demo 930 KB tek dosya, sıkıştırmasız LCP 5,3 sn; derlemeyi bölmek ayrı iş. Ortak `geri-bildirim.js` düğmeye yer ayırmıyor; projeler CSS'le yer ayırıyor, `kayma` bölümü bunu her projede yakalar.
+**Anahtar:** CLS, LCP, açılış, yer ayır, hazır HTML, yazı tipi, DejaVu, fontconfig, geri bildirim düğmesi, ortak şablon, ekran testleri
+
+### İki sekmede son yazan öbürünün kaydını sildi: dört projede daha (tekrar)
+**Etiket:** proje=sirdas, tesvik-laboratuvari, warehouse-decision-lab, ivme-oneri-kaizen · tarih=2026-12-20 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=statik, worker
+**Nerede:** Sırdaş `tpls()`, Teşvik taslak kaydı, WDL plan kaydı, İvme `app/report-builder.tsx` (20 Aralık 2026)
+**Ne oldu:** Şablon dağıtımında zorunlu `iki_sekme` bölümü dört projede veri kaybı buldu: Sırdaş'ta ikinci sekmenin kaydı birinci sekmenin şablonunu, Teşvik'te ikinci sekmedeki değişiklik ilk sekmede kurulan kuralı, WDL'de eski sekmenin kaydı öbüründeki plan değişikliğini, İvme'de ikinci sekmenin raporu ilk sekmenin raporunu siliyordu.
+**Kök neden:** Liste ya da taslak bellekte tutulup tarayıcı deposuna bütünüyle yazılıyordu; öbür sekmenin yazdığı okunmuyordu. 19 Aralık'ta yedi projede düzeltilen kalıbın aynısı; bu dört depo `iki_sekme` bölümünü henüz almamıştı.
+**Nasıl yakalandı:** Ortak ekran testinin `iki_sekme` bölümü; her biri eski kodda kırmızı görüldü.
+**Düzeltme:** Kayıt her seferinde depodaki güncel listeye yazılıyor ve `storage` olayıyla öbür sekme dinleniyor; WDL'de kayıt son okunan zaman damgasıyla karşılaştırılıyor, çakışmada üzerine yazılmıyor, kullanıcıya "başka sekmede değişti" deniyor (sirdas #43, tesvik-laboratuvari #19, warehouse-decision-lab #21, ivme-oneri-kaizen #93).
+**Kural:** Tarayıcıda tutulan liste her yazmadan önce depodan okunur; yazma tek kaydı günceller, bütün listeyi bellekteki kopyayla ezmez.
+**Koruma:** `sablonlar/ekran-testleri/ekran_testleri.py` › `iki_sekme`, her depoda her PR'da (ayarsız depo "ayar eksik" ile kırmızı; uygulanamıyorsa gerekçeli `yok`).
+**Türdeş:** 28 depoda `iki_sekme` ayarı yazıldı ya da gerekçeli `yok` verildi (kayıt sunucuda ya da yazmadan önce taze okunuyor); bulunan dördü bu kayıtta, 19 Aralık'taki yedisi Duruş, Zaman Etüdü ve Kesit kayıtlarında.
+**Anahtar:** iki sekme, localStorage, storage olayı, son yazan kazanır, veri kaybı, ortak şablon
+
 ### Teşvik'te açılışta alt bilgi ilk ekranda görünüp aşağı itiliyordu: CLS bütçeyi aştı
 **Etiket:** proje=tesvik-laboratuvari · tarih=2026-12-20 · ciddiyet=orta · bulan=canli-izleme · uygulanir=statik
 **Nerede:** Teşvik Laboratuvarı `web/index.html`, `web/app.css`, `web/js/app.js` (20 Aralık 2026)
@@ -7462,7 +7486,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** Türkçe giriş metni ve sekmeler HTML'e yazıldı; `acilis` sınıfı ilk sonuca kadar sonuç alanına ekran boyu yer veriyor. Yerelde CLS 0,253 → 0,017, LCP 2,2 → 0,7 sn (tesvik-laboratuvari #18).
 **Kural:** Sonradan dolan alana içerik gelmeden yer ayır. Alt bilgi ilk ekranda kalıyorsa üstündeki metni uzatan değişiklik de CLS'i artırır.
 **Koruma:** `tesvik-laboratuvari/tests/ekran/kayma_testi.py`, her PR'da (CLS ≤ 0,1 telefon TR/EN ve masaüstü, telefonda LCP ≤ 2500 ms, HTML'deki hazır metin güncel). Bütçeyi her gece `istemci-performans.yml` ölçer.
-**Türdeş:** Kayma testi yalnız Arıza Defteri, Nabız, Sorgu Haritası, Teşvik (#18) ve İvme'de (#91) var; öteki 25 sitede PR'da CLS/LCP koruması yok, yalnız gece ölçümü var. Ortak şablona (`sablonlar/ekran-testleri/`) taşınması ve depolara yayılması açık iş.
+**Türdeş:** Kayma testi o gün yalnız Arıza Defteri, Nabız, Sorgu Haritası, Teşvik (#18) ve İvme'de (#91) vardı; aynı gün ortak şablona `kayma` bölümü olarak taşınıp 28 depoya dağıtıldı ("Ortak ekran testi açılış kaymasını ölçmüyordu" kaydı).
 **Anahtar:** CLS, yer ayır, alt bilgi, hazır HTML, Teşvik Laboratuvarı
 
 ### İvme'de giriş ekranı betik ve /api/auth yanıtını bekliyordu: LCP bütçeyi aştı (tekrar: Emanet, Destek)
