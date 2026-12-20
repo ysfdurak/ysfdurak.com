@@ -9,7 +9,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
   otomatikleşmiyorsa nedeni yazılır. `python3 tools/hata-defteri-kontrol.py` her PR'da bunu denetler.
 
 ## Claude'un çalışma ortamı (hata defterinin aynı adlı bölümünden)
-- **Açık işler listesi:** Kullanıcıya bekleyen işleri aktarmadan önce dosyayı değil canlı issue'yu oku: `gh api "repos/ysfdurak/ysfdurak.com/issues?labels=yapilacaklar&state=open" --jq '.[0].body'`. Dosyayı düzenlerken oradaki "kendiliğinden biten" maddeleri sil.
+- **Açık işler listesi:** Kullanıcıya bekleyen işleri aktarmadan önce dosyayı değil canlı issue'yu oku: `gh api "repos/ysfdurak/ysfdurak.com/issues?labels=yapilacaklar&state=open" --jq '.[0].body'`. Dosyayı düzenlerken oradaki "kendiliğinden biten" maddeleri sil. Issue'nun başında "Bekleyen liste güncellemesi" varsa o PR'ların içeriğini de hesaba kat (birleşmemiş liste değişikliği).
 - **PR işleri:** `gh pr create` 403 verir (GraphQL kapalı). `bash araclar/claude/pr.sh ac <başlık> <açıklama-dosyası>`,
   `pr.sh guncelle` (sığ klonu derinleştirip main'i dala alır), `pr.sh birlestir <no>` (beklenen iş akışları bitip yeşil olmadan durur).
 - **Excel:** Kullanıcının bilgisayarındaki Excel'e uzaktan metin yazma; pano güvenilir değil, iki kez komşu hücreler
