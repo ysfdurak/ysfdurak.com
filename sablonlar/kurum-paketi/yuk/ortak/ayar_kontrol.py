@@ -12,6 +12,16 @@ Kaynak dosya: "-kurum" kayıtları ve kurum Dockerfile'ıyla kurulanlar (dockerf
 "klasor" verilen (ör. ysfdurak.com/sunucu/olcum) → <klasor>/compose.yml; ötekiler → deploy/docker-compose.ortak.yml
 (canlı VPS). Kayıtta "ayar_kaynagi" alanı bunu değiştirir.
 
+Ek denetimler (20 Aralık 2026):
+  - kurum_tohum: komut `node|python tools/<betik>` biçiminde olur, yalnız "$DEGISKEN" argüman alır ve betik projenin
+    deposunda vardır. Neden: nabiz-kurum tohumu burada kişi koduyla yazılıydı (`node server/pin.js K-AKOC ...`); Nabız
+    #65 şef rolünü taşıyınca kişi listeden çıktı, gece testi iki kipte düştü, Nabız'ın kendi testleri göremedi. Veriye
+    bağlı seçim (kişi, rol, kayıt) projenin kendi betiğinde ve kendi testinde durur.
+  - kapasite ayarı: kaydın env'indeki sayısal her değer projenin .env.example dosyasındakiyle karşılaştırılır; fark
+    varsa kayıtta "ayar_farki": {"ANAHTAR": "gerekçe"} yazmalı. Neden: Zimmet demosu DEMO_MAX=5000 ile ölçüldü (canlı
+    200); bellekte 200 alan tutulduğu için önbellek taştı, komşu kipte p95 535 ms çıktı ve canlı sinyali sanıldı.
+    Gerekçeli farklar ::notice:: olarak yazılır: sabah raporu o projenin demo sonucunu "canlıda olmayan yük" diye okur.
+
 Kullanım:
   python3 ayar_kontrol.py                 # depolar GitHub'dan (raw) okunur; fark varsa çıkış 1
   python3 ayar_kontrol.py --yerel KLASOR  # depolar KLASOR/<depo-adı>/ altında klonlu (test ve çevrimdışı)
@@ -101,9 +111,64 @@ def oku(depo, yol, yerel):
         return None
 
 
-def denetle(projeler, yerel=None):
+TOHUM_BICIMI = re.compile(r'^(?:node|python3?) (tools/[\w./-]+\.(?:mjs|cjs|js|py))(?: "\$[A-Z][A-Z0-9_]*")*$')
+
+
+def tohum_denetle(ad, k, yerel):
+    """kurum_tohum: proje deposundaki tools/ betiği, sabit argümansız. Döner: fark listesi"""
+    komut = k.get('kurum_tohum')
+    if not komut:
+        return []
+    m = TOHUM_BICIMI.match(komut.strip())
+    if not m:
+        return [f'{ad}: kurum_tohum "{komut}" proje deposundaki tools/ betiği değil ya da sabit argüman (kişi kodu, '
+                f'kayıt no) içeriyor; seçimi projenin tools/yuk-kurum-tohum.* betiğine taşı, o depoda testle kilitle']
+    if oku(k['depo'], m.group(1), yerel) is None:
+        return [f'{ad}: kurum_tohum betiği {k["depo"]}/{m.group(1)} depoda yok (test kabına tools/ kopyalanır)']
+    return []
+
+
+def env_ornegi(ad, k, yerel):
+    """projenin .env.example değerleri {ANAHTAR: değer}; '-kurum' kayıtları önce kurulum/.env.example'a bakar"""
+    yollar = (['kurulum/.env.example'] if ad.endswith('-kurum') else []) + ['.env.example', 'deploy/.env.example']
+    for yol in yollar:
+        metin = oku(k['depo'], yol, yerel)
+        if metin is not None:
+            d = {}
+            for s in metin.splitlines():
+                mm = re.match(r'^\s*#?\s*([A-Z_][A-Z0-9_]*)=(\S*)', s)
+                if mm:
+                    d.setdefault(mm.group(1), mm.group(2).strip('"\''))
+            return yol, d
+    return None, {}
+
+
+def kapasite_denetle(ad, k, yerel):
+    """sayısal env farkları: (gerekçesiz fark listesi, gerekçeli not listesi)"""
+    env = {a: str(v) for a, v in (k.get('env') or {}).items() if re.fullmatch(r'\d+', str(v))}
+    if not env:
+        return [], []
+    yol, ornek = env_ornegi(ad, k, yerel)
+    gerekce = k.get('ayar_farki') or {}
+    fark, notlar = [], []
+    for a, v in env.items():
+        if a not in ornek or ornek[a] == v:
+            continue
+        if gerekce.get(a):
+            notlar.append(f'{ad}: {a} test {v} ↔ canlı örnek {ornek[a]} ({gerekce[a]})')
+        else:
+            fark.append(f'{ad}: {a} test {v} ↔ {yol} {ornek[a]}; bilerek farklıysa kayda "ayar_farki": {{"{a}": "gerekçe"}} yaz')
+    return fark, notlar
+
+
+def denetle(projeler, yerel=None, notlar=None):
     fark, okunamadi = [], []
     for ad, k in projeler.items():
+        fark += tohum_denetle(ad, k, yerel)
+        f, n = kapasite_denetle(ad, k, yerel)
+        fark += f
+        if notlar is not None:
+            notlar += n
         yol = kaynak_yolu(ad, k)
         metin = oku(k['depo'], yol, yerel)
         if metin is None:
@@ -123,7 +188,10 @@ def denetle(projeler, yerel=None):
 def main():
     yerel = sys.argv[sys.argv.index('--yerel') + 1] if '--yerel' in sys.argv else None
     projeler = json.load(open(os.path.join(BURASI, 'projeler.json'), encoding='utf-8'))['projeler']
-    fark, okunamadi = denetle(projeler, yerel)
+    notlar = []
+    fark, okunamadi = denetle(projeler, yerel, notlar)
+    for x in notlar:
+        print(f'::notice::Bilinçli test ayarı farkı: {x}')
     for x in okunamadi:
         print(f'::warning::Ayar kaynağı okunamadı: {x}')
     for x in fark:

@@ -6589,6 +6589,54 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Yük testi tohumu kişi koduyla başka depoda yazılıydı: rol değişince nabiz-kurum gece testi iki kipte düştü
+**Etiket:** proje=nabiz, ortak · tarih=2026-12-20 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps, claude-ortami
+**Nerede:** Ortak yük testi `sablonlar/kurum-paketi/yuk/ortak/projeler.json` › `nabiz-kurum.kurum_tohum` · Nabız `veri/ana-veriler.json` (19 Aralık 2026)
+**Ne oldu:** 19 Aralık gecesi nabiz-kurum tek ve komşu kipte 2 dakikada düştü: `Kişi tanınmıyor: K-AKOC`. O gece Nabız kurum kipi hiç ölçülmedi; iş akışı yine de yeşil görünen başka işlerle birlikte bitti.
+**Kök neden:** Tohum komutu bu depoda kişi koduyla yazılıydı (`node server/pin.js K-AKOC "$YUK_SEF_PIN"`). Nabız #65 şef rolünü vardiya amirlerinden teknik bakıma taşıyınca K-AKOC kişi listesinden çıktı. #65 senaryodaki açıklamayı bile K-EYILDIRIM diye güncelledi ama tohum başka depodaydı; Nabız'ın testleri onu göremedi. Öteki dört kurum kaydı tohumu kendi deposundaki `tools/` betiğinde tutuyordu, yalnız Nabız istisnaydı.
+**Nasıl yakalandı:** Sabah sistem kontrolü, iş günlüğündeki `::error::nabiz-kurum kurum tohumu başarısız`.
+**Düzeltme:** Tohum Nabız'a taşındı: `tools/yuk-kurum-tohum.mjs` şef rolündeki herkese PIN tanımlar, şef yoksa açık hatayla durur (nabiz #68). `projeler.json` bu betiği çağırır.
+**Kural:** Kayda, kişiye ya da role bağlı her seçim (tohum, senaryo kişisi) verinin durduğu depoda yazılır ve o deponun testinde gerçek veriye karşı denenir. Ortak depoda yalnız betik adı ve `"$DEGISKEN"` argümanı durur.
+**Koruma:** `nabiz/tests/yuk-tohum.test.js` (her PR'da `npm test`: tohum PIN yazar, şefsiz veride durur, komut satırından çalışır, `tests/yuk/senaryo.py`'nin seçtiği kişiler veride o rolde). `sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` › `tohum_denetle`: kurum_tohum `tools/` betiği değilse, sabit argüman içeriyorsa ya da betik depoda yoksa gece testinin plan adımında durdurur; `test_ayar_kontrol.py` › `TohumVeKapasite` (site kontrolünde).
+**Türdeş:** Beş kurum kaydı tarandı (emanet, kalkan, zimmet, ivme, nabiz): yalnız Nabız'da sabit kişi kodu vardı. Senaryo dosyalarında sabit ad seçimi Nabız'da test altına alındı; öteki projelerin senaryoları rol düğmesiyle giriyor.
+**Anahtar:** yük testi, kurum_tohum, kişi kodu, rol değişikliği, depolar arası bağımlılık, projeler.json, ayar_kontrol, Nabız
+
+### Zimmet demosu canlıdan 25 kat büyük alan sınırıyla ölçüldü: komşu kipte p95 535 ms
+**Etiket:** proje=zimmet, ortak · tarih=2026-12-20 · ciddiyet=orta · bulan=yuk-testi · uygulanir=vps, claude-ortami
+**Nerede:** Ortak yük testi `projeler.json` › zimmet `DEMO_MAX=5000` · Zimmet `server/alanlar.js` (19 Aralık 2026)
+**Ne oldu:** Komşu kipte p95 535 ms, p99 745 ms, 1275 hata (bağlantı kopması ve 401), bellek 342/384m. Ajan dört personada açılış sayfasını 30 sn'de açamadı. Aynı gece tek kipte p95 21 ms, 0 hata.
+**Kök neden:** Test `DEMO_MAX=5000` ile aynı anda ~1000 demo alanını etkin tutuyordu; Zimmet bellekte 200 alan tutar, canlıda `DEMO_MAX` 200'dür. Önbellek taşınca istekler alanı diskten yeniden açtı (istek başına işlemci 0,55 → 0,90 ms). Komşu kipte paylaşılan işlemci ve disk (işlemci PSI 5,4, io_full 6,7) tek iş parçacığını yükün tepesinde doyurdu: olay döngüsü 795 ms, istemcide 30 sn zaman aşımı. 401'ler çerez almadan kopan `/api/demo` isteklerinin sonucuydu. GC değil (yığın 36/261 MB). Test farkı bilinçliydi ama hiçbir yerde yazmıyordu; sonuç canlı sinyali gibi okundu.
+**Nasıl yakalandı:** Gece yük testi; TANI satırlarıyla PSI serisi karşılaştırıldı, yük yerelde çekirdek paylaşımıyla yeniden üretildi (p95 21 → 486 ms).
+**Düzeltme:** Zimmet TANI satırı alan isteğini ve yeniden açılışı yazıyor, `DEMO_MAX` bellekteki sınırdan büyükse açılışta uyarıyor; yeni açılan alanın hemen kapanma hatası giderildi (zimmet #50). `projeler.json`'da canlıdan farklı her sayısal ayarın gerekçesi `ayar_farki` alanında.
+**Kural:** Yük testi kaydındaki her kapasite ayarı canlı `.env.example` ile karşılaştırılır; fark gerekçesiyle yazılır ve o projenin demo sonucu "canlıda olmayan yük" diye okunur. Kapasite kararı `-kurum` kaydına göre verilir.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/ayar_kontrol.py` › `kapasite_denetle`: gerekçesiz farkta gece testinin plan adımı durur, gerekçeli farklar `::notice::` olarak günlüğe yazılır; `test_ayar_kontrol.py` › `TohumVeKapasite`. `zimmet/tests/alanlar.test.js` (her PR'da).
+**Türdeş:** Bütün kayıtların sayısal ayarları karşılaştırıldı: Pusula, Kalkan, Nabız (alan ve IP sınırı), Destek ve Termin (IP/hız sınırı), Emanet kurum (ziyaretçi kapalı) bilinçli farklı, gerekçeleri yazıldı. Kalkan'da bellekte tutulan alan (100) canlı `DEMO_MAX`'tan (200) bile küçüktü: canlıda da taşabilirdi, kalkan #50 ile DEMO_MAX'tan türetildi.
+**Anahtar:** yük testi, DEMO_MAX, ACIK_EN_COK, önbellek taşması, SQLite, komşu kipi, ayar_farki, .env.example, Zimmet, Kalkan
+
+### Büyüyen tabloda her çağrıda tam okuma: Kalkan kurum kipinde p95 üç gecede 16 kat
+**Etiket:** proje=kalkan · tarih=2026-12-20 · ciddiyet=orta · bulan=yuk-testi · uygulanir=vps
+**Nerede:** Kalkan `server/servis.js` › `pano()`, `bildirimler({durum})`; `server/app.js` › `oturumAc` (20 Aralık 2026)
+**Ne oldu:** Ortak gece yük testinde kalkan-kurum p95 38 → 193 → 600 ms (komşu kip 69 → 179 → 639), hata 0. En yavaş uç `POST /api/giris` (988 ms) göründü; profil %43 `store.all`, %35 `store.islem`.
+**Kök neden:** Yük testi bir gecede kurum veritabanına ~20 bin bildirim yazıyor. Pano her çağrıda 12 ayın sayımını bütün bildirimlerden, 5S sayımını `LIKE` ile tam taramayla yapıyordu; gelen kutusu bütün "yeni" satırları sıralıyordu. 24 bin bildirimde pano 30 ms'ye çıktı (600'de 1,3 ms). Tek iş parçacıklı sunucuda olay döngüsü doldu; giriş olay döngüsünü iki kez beklediği için en yavaş uç göründü, kök neden değildi. Girişte `DELETE FROM oturum WHERE bitis < ?` dizinsizdi ve üç yazma ayrı ayrı fsync ediyordu. 17 Aralık ölçümü iyimserdi: 14.136 bildirim 403 aldığı için tablo küçük kalmıştı.
+**Nasıl yakalandı:** Gece yük testi p95 artışı ve işlemci profili; yerelde 20 bin satırla sorgu süreleri ve EXPLAIN QUERY PLAN.
+**Düzeltme:** `bildirim_ay` özet tablosu (tetikleyicilerle), `(durum, tarih)` ve `(tur, tarih, ayni_olay)` dizinleri, 5S ve konum için kısmi dizinler, `oturum(bitis)`, giriş yazmaları tek işlemde. 20 bin bildirimde pano 23,7 → 2,9 ms, gelen kutusu 23,8 → 1,9 ms (kalkan #49).
+**Kural:** Her istekte çağrılan sorgu büyüyen tabloyu taramaz: sayım özet tablosundan ya da dizinden, `ORDER BY … LIMIT` uygun dizinden. Giriş yolundaki temizlik dizinli, yazmalar tek işlemde. Yük testinde hata oranı sıfır değilse o gecenin p95'i karşılaştırmaya alınmaz: reddedilen yazma veriyi küçük tutar.
+**Koruma:** `kalkan/tests/buyuk-veri.test.js` (her PR'da `npm test`): sıcak yolların planında büyüyen tabloda tam tarama ya da geçici sıralama ağacı yok; 600 → 24 bin bildirimde pano en çok 4 kat; giriş tek işlem ve oturum taranmıyor. Ortak gece yük testi.
+**Türdeş:** Giriş yolundaki aynı kalıp Zimmet, Destek, Emanet ve İvme'de bulundu, aşağıdaki "(tekrar: Kalkan)" kaydında düzeltildi; Nabız oturumu saatlik bakımda temizliyor; Diyalog, Termin, Arıza Defteri'nde görülmedi.
+**Anahtar:** SQLite, tam tablo taraması, dizin, EXPLAIN QUERY PLAN, özet tablosu, tetikleyici, olay döngüsü, fsync, pano, giriş, yük testi, Kalkan
+
+### Giriş yolunda dizinsiz oturum temizliği ve parçalı yazma dört projede daha (tekrar: Kalkan)
+**Etiket:** proje=zimmet, destek-merkezi, emanet, ivme-oneri-kaizen · tarih=2026-12-20 · ciddiyet=orta · bulan=claude · uygulanir=vps, worker
+**Nerede:** Girişte oturum açan işlevler: Zimmet `oturumAc` ve pano/envanter sayımları, Destek `newSession`, Emanet `jeton_uret`, İvme `app/api/auth/route.ts` (zimmet #51, destek-merkezi #49, emanet #65, ivme-oneri-kaizen #92)
+**Ne oldu:** Kalkan'daki kök neden dört projede daha vardı: her girişte süresi geçmiş oturum silme dizinsiz tam tarama yapıyordu, silme + oturum (+ denetim, sayaç) ayrı yazmalardı. Zimmet panosu zimmet ve olay tablolarını tam tarıyordu.
+**Kök neden:** Oturum tablosu "küçük kalır" sayılıp süre sütununa dizin konmadı; giriş yazmaları tek tek eklendi; büyüyen tablolardaki sayımların sorgu planına bakılmadı.
+**Nasıl yakalandı:** Kalkan gece yük testinden sonra aynı kalıp diğer depolarda arandı, EXPLAIN QUERY PLAN ile doğrulandı.
+**Düzeltme:** Oturum süresi sütununa `CREATE INDEX IF NOT EXISTS` (eski veritabanında açılışta; D1'de göç + `ensureBaseSchema`); giriş yazmaları tek işlemde (SQLite işlemi, D1 batch); Zimmet'e `(kalici, alis)` ve `(tur, tarih)` dizinleri.
+**Kural:** Girişte çalışan her temizlik sorgusunun sütunu dizinli olur ve giriş yazmaları tek işlemdir. Büyüyen tabloda sık çağrılan sorgunun planı testle denetlenir.
+**Koruma:** Her depoda eski kodda kırmızı test, her PR'da: `zimmet/tests/buyuk-veri.test.js`, `destek-merkezi/tests/oturum.test.mjs`, `emanet/tests/test_oturum_dizin.py`, `ivme-oneri-kaizen/tests/oturum-dizin.integration.cjs` (planda SCAN yok, tek işlem, eski dosyada dizin kurulur).
+**Türdeş:** VPS ve Worker projelerinin hepsinde oturum açan kod tarandı; bulunan dördü bu kayıtta, Kalkan üstteki kayıtta. Nabız, Diyalog, Termin, Arıza Defteri'nde kalıp yok. İvme'de başarısız giriş sayacı silmesi de dizinsiz, tablo 15 dakikalık pencereyle küçük kaldığı için bırakıldı (#92 açıklamasında).
+**Anahtar:** oturum, sessions, expires, bitis, dizin, EXPLAIN QUERY PLAN, tam tarama, tek işlem, batch, fsync, giriş
+
 ### Yük senaryosu yine arayüzün gerisinde kaldı: Kalkan'da DÖF açma adımı düşüyordu (tekrar)
 **Etiket:** proje=kalkan, zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=vps
 **Nerede:** Kalkan `tests/yuk/senaryo.py` › `dof_ac`; Zimmet ve Kalkan CI'ı (20 Aralık 2026)
@@ -7404,6 +7452,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** istatistik, organik, indirme, ghcr, Release, SHA256SUMS, toplu indirme, doğrulama, kendi-indirmeler, arşiv penceresi
 
 ## Arayüz
+
+### Teşvik'te açılışta alt bilgi ilk ekranda görünüp aşağı itiliyordu: CLS bütçeyi aştı
+**Etiket:** proje=tesvik-laboratuvari · tarih=2026-12-20 · ciddiyet=orta · bulan=canli-izleme · uygulanir=statik
+**Nerede:** Teşvik Laboratuvarı `web/index.html`, `web/app.css`, `web/js/app.js` (20 Aralık 2026)
+**Ne oldu:** Telefonda yavaş 4G'de CLS 0,256 çıktı (bütçe 0,25; önceki ölçümler 0,21–0,23).
+**Kök neden:** Giriş metni ve sekmeler HTML'de boştu, betik doldurunca alt bilgi itildi (~0,125). Sonuç çizilince ilk ekrandaki alt bilgi ekrandan çıktı (~0,124). #14 gizlilik notunu uzatıp alt bilgiyi 92 px'ten 111 px'e büyüttü; zaten sınırda olan kayma bütçeyi geçti.
+**Nasıl yakalandı:** Gece istemci performansı ölçümü ("yeni yayın"); kaynak öğeler PerformanceObserver layout-shift kaydıyla bulundu.
+**Düzeltme:** Türkçe giriş metni ve sekmeler HTML'e yazıldı; `acilis` sınıfı ilk sonuca kadar sonuç alanına ekran boyu yer veriyor. Yerelde CLS 0,253 → 0,017, LCP 2,2 → 0,7 sn (tesvik-laboratuvari #18).
+**Kural:** Sonradan dolan alana içerik gelmeden yer ayır. Alt bilgi ilk ekranda kalıyorsa üstündeki metni uzatan değişiklik de CLS'i artırır.
+**Koruma:** `tesvik-laboratuvari/tests/ekran/kayma_testi.py`, her PR'da (CLS ≤ 0,1 telefon TR/EN ve masaüstü, telefonda LCP ≤ 2500 ms, HTML'deki hazır metin güncel). Bütçeyi her gece `istemci-performans.yml` ölçer.
+**Türdeş:** Kayma testi yalnız Arıza Defteri, Nabız, Sorgu Haritası, Teşvik (#18) ve İvme'de (#91) var; öteki 25 sitede PR'da CLS/LCP koruması yok, yalnız gece ölçümü var. Ortak şablona (`sablonlar/ekran-testleri/`) taşınması ve depolara yayılması açık iş.
+**Anahtar:** CLS, yer ayır, alt bilgi, hazır HTML, Teşvik Laboratuvarı
+
+### İvme'de giriş ekranı betik ve /api/auth yanıtını bekliyordu: LCP bütçeyi aştı (tekrar: Emanet, Destek)
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-20 · ciddiyet=orta · bulan=canli-izleme · uygulanir=worker
+**Nerede:** İvme `app/page.tsx` (artık `app/uygulama.tsx`), `app/layout.tsx` (20 Aralık 2026)
+**Ne oldu:** Telefonda yavaş 4G'de LCP 4736 ms çıktı (bütçe 4000; önceki ölçümler 3778–3810, sınırda).
+**Kök neden:** Sunucu HTML'inde yalnız "İvme açılıyor…" vardı; giriş ekranı ~340 KB betik ve `/api/auth` yanıtından sonra çiziliyordu. 19 Aralık yayını yerelde LCP'yi değiştirmedi; canlıdaki sıçrama sınırdaki yapının oynaklığı. 16 Aralık'ta Emanet ve Destek'e uygulanan "İlk ekran betik ve API yanıtı bitene kadar boş kaldı" kuralı İvme'ye uygulanmamıştı.
+**Nasıl yakalandı:** Gece istemci performansı ölçümü ("yeni yayın"); yerelde Lighthouse ve Playwright ile LCP öğesi ve istek şelalesi.
+**Düzeltme:** `app/page.tsx` sunucu bileşeni oldu; vitrinde oturumsuz Türkçe ziyaretçiye giriş ekranı HTML'de geliyor (`lib/giris-bilgisi.ts`), yazı tipleri önceden isteniyor. Playwright LCP 3,1 → 1,0–1,2 sn, yerel Lighthouse ≈4,2 → ≈3,4 sn (ivme-oneri-kaizen #91).
+**Kural:** İlk ekranın değişmeyen metni HTML'de gelir (Worker/RSC projelerinde de). Metin HTML'e taşınınca yazı tipleri önceden istenir, yoksa yazı tipi gelince kayma başlar.
+**Koruma:** `ivme-oneri-kaizen/tests/ekran/kayma_testi.py`, her PR'da (betiksiz giriş ekranı, LCP ≤ 2500 ms, CLS ≤ 0,1, hidrasyon hatası yok). Bütçeyi her gece `istemci-performans.yml` ölçer.
+**Türdeş:** "İlk ekran HTML'de mi" denetimi Emanet (`tests/test_acilis.py`) ve Destek'te (`demo.test.mjs`) var ama hız ölçmüyor; kayma/LCP testi olmayan siteler üstteki Teşvik kaydında listelendi.
+**Anahtar:** LCP, ilk açılış, hazır HTML, sunucu bileşeni, yazı tipi önceden yükleme, İvme
 
 ### İngilizce katalog demo metnindeki sayıyı sözcüğe çevirdi: dil denetimi rastgele günlerde kırmızı
 **Etiket:** proje=nabiz · tarih=2026-12-19 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
