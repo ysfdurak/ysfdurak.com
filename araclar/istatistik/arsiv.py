@@ -290,10 +290,12 @@ TOPLU_PAKET_EN_AZ = 3
 
 
 def toplu_paket_gunleri(kalan):
-    """{paket: {gün: bizden düşülmüş indirme}} → {gün: paket başına toplu indirme}.
+    """{paket: {gün: bizden düşülmüş indirme}} → toplu günlerin kümesi.
     Bir kullanıcı bir ürünü çeker; aynı gün paketlerin yarısından çoğu birden indiriliyorsa bu bizim (ya da bir
-    tarayıcının) bütün imajları toplu çekmesidir. O gün indirilen paketlerdeki en küçük sayı her pakette toplu sayılır;
-    fazlası organik kalabilir. Kaynağı bilinmediği için "bizden" değil ayrı sütundur (19 Aralık 2026)."""
+    tarayıcının) bütün imajları toplu çekmesidir ve o günün bütün indirmeleri toplu sayılır. İlk sürüm (19 Aralık)
+    yalnız en küçük sayıyı düşüyordu: 8 Aralık'ta 11 paket 1–2 kez indirilmişti, 2 olan her pakette 1 "organik" kaldı
+    (paket organiğinin 25'ten 9'u). Aynı gün o pakette ayrıca gerçek bir kullanıcının da çekmesi olasılığı düşük;
+    organik sayı bilerek alt sınıra yakın tutulur (20 Aralık 2026). Kaynağı bilinmediği için "bizden" değil ayrı sütundur."""
     toplam_paket = len(kalan)
     gunler = {}
     for g in kalan.values():
@@ -301,7 +303,7 @@ def toplu_paket_gunleri(kalan):
             if n > 0:
                 gunler.setdefault(t, []).append(n)
     esik = max(TOPLU_PAKET_EN_AZ, TOPLU_PAKET_ORANI * toplam_paket)
-    return {t: min(ns) for t, ns in gunler.items() if len(ns) >= esik}
+    return {t for t, ns in gunler.items() if len(ns) >= esik}
 
 
 def toplu_release(rel, elle_dosya):
@@ -338,7 +340,7 @@ def organik(arsiv, kendi):
         gunler = {}
         for t, n in sorted(p["gunluk"].items()):
             k = kalan[ad][t]
-            tp = min(k, toplu.get(t, 0)) if k > 0 else 0
+            tp = k if t in toplu else 0
             gunler[t] = {"toplam": n, "biz": bizler[(ad, t)], "toplu": tp, "organik": k - tp}
         paketler[ad] = gunler
     depolar = {}
