@@ -28,6 +28,9 @@ const gh = async (yol, secenek = {}) => {
     headers: { ...((secenek.method ? TOKEN : OKUMA_TOKEN) ? { authorization: `Bearer ${secenek.method ? TOKEN : OKUMA_TOKEN}` } : {}), accept: 'application/vnd.github+json', 'content-type': 'application/json' },
   });
   if (r.status === 404) return null;
+  // Okuma isteğinde 403: jeton o depoya ya da yola yetkili değil (19 Aralık 2026: IZLEME_TOKEN yalnız Actions read ile
+  // oluşturulunca iş akışı dosyasını okuyamadı ve bütün izleme çöktü). Depo "bakılamayan" sayılır, öteki depolar sürer.
+  if (r.status === 403 && !secenek.method) return null;
   if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${yol}: ${(await r.text()).slice(0, 200)}`);
   return r.status === 204 ? null : r.json();
 };
@@ -51,6 +54,7 @@ for (const depo of DEPOLAR) {
   for (const wf of liste.workflows || []) {
     if (!wf.path?.startsWith('.github/workflows/')) continue;
     const icerik = await gh(`/repos/${SAHIP}/${depo}/contents/${wf.path}`);
+    if (!icerik) { if (!bakilamayan.includes(depo)) bakilamayan.push(depo); continue; }
     const metin = icerik?.content ? Buffer.from(icerik.content, 'base64').toString('utf8') : '';
     const cronlar = [...metin.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
     if (!cronlar.length) continue;
@@ -94,7 +98,7 @@ for (const depo of DEPOLAR) {
 console.log(`${DEPOLAR.length} depoda ${bakilan} zamanlanmış iş akışına bakıldı; ${sorunlar.length} sorun.`);
 const gizliBakilmadi = GIZLI.filter((d) => !DEPOLAR.includes(d));
 if (bakilamayan.length || gizliBakilmadi.length) {
-  console.log(`Bakılamayan depolar: ${[...bakilamayan, ...gizliBakilmadi].join(', ')}` + (gizliBakilmadi.length ? ' (gizli depolar için IZLEME_TOKEN gizli anahtarı gerekir: Actions read)' : ''));
+  console.log(`Bakılamayan depolar: ${[...bakilamayan, ...gizliBakilmadi].join(', ')}` + (bakilamayan.length || gizliBakilmadi.length ? ' (gizli depolar için IZLEME_TOKEN gizli anahtarı gerekir: Actions read ve Contents read)' : ''));
 }
 for (const s of sorunlar) console.log(`- ${s.ad}: ${s.neden}`);
 
