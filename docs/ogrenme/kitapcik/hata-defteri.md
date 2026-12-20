@@ -4782,6 +4782,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** `sentetik-demo` kuralıyla 30 portföy deposunda ve ysfdurak.com'da arandı; Duruş temiz (gerçek Pexels kareleri), başka depoda kullanıcıya açılan sentetik demo medyası yok. Video İş Etüdü'ndeki fikstür anmaları istisnalar.json'da gerekçesiyle.
 **Anahtar:** demo, gerçek video, sentetik, test fikstürü, kardeş proje, Duruş, Video İş Etüdü, Pexels
 
+### Yeni tarama kuralı haftalık güvenlik taramasını 15 dakikadan fazla kilitledi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-20 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
+**Nerede:** `araclar/guvenlik/tara.py` `sentetik-demo` kuralının ilk sürümü (ysfdurak.com #461, birleşmeden önce)
+**Ne oldu:** PR'daki "Güvenlik taraması" işi 2 dakika yerine 15 dakikadan uzun sürdü ve bitmedi; yerelde de portföy taraması büyük tek satırlık JS dosyalarında takıldı.
+**Kök neden:** Desen sınırsız `[\w\-/.]*` ile başlıyordu: eşleşmeyen uzun bir satırda her konumdan yeniden denenip satır uzunluğunun karesiyle büyüdü; üstelik her dosyada önce pahalı yorum ayıklama çalışıyordu.
+**Nasıl yakalandı:** PR'ın CI işi beklenenden uzun sürünce iş geçmişindeki süreyle karşılaştırıldı.
+**Düzeltme:** Desendeki tekrarlar sınırlandı (`{0,120}`, `{0,80}`); yorum ayıklama yalnız ham metinde eşleşme varsa çalışır. Büyük depolarda tarama 7–13 sn.
+**Kural:** Bütün portföyde her dosyada koşan desen sınırsız `*` ya da `+` ile başlamaz; pahalı adım ucuz bir ön süzgeçten sonra çalışır. Yeni kural, en büyük depoda süresi ölçülmeden birleştirilmez.
+**Koruma:** `araclar/guvenlik/test_tara.py` `test_buyuk_tek_satir_dosya_hizli_taranir` (2,4 MB tek satır, 20 sn sınırı; eski desen 40 bin tekrarda 10 dakikada bitmedi), her PR'da.
+**Türdeş:** `tara.py`'deki öteki desenler sınırsız tekrarla başlamıyor ya da yalnız küçük dosya türlerinde (iş akışı, yapılandırma) koşuyor; ayrı yavaşlık görülmedi (geçmiş tarama 2 dk).
+**Anahtar:** regex, felaket geri izleme, performans, tara.py, CI süresi
+
 ## Güvenlik ve gizlilik
 
 ### MCP anahtarı kimseye bağlı değildi: araçlar her zaman en geniş rolle okuyordu

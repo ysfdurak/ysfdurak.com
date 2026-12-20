@@ -514,3 +514,12 @@ class SentetikDemo(unittest.TestCase):
                       'Tools/DemoVideo/demo_video.py': 'OUT = "synthetic-warehouse-study.mp4"\n',
                       'src/data/projects.ts': 'video: "/video/sentetik-veri-atolyesi-tanitim-tr.mp4"\n'})
         self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})
+
+    def test_buyuk_tek_satir_dosya_hizli_taranir(self):
+        """İlk sürüm sınırsız [\\w-/.]* deseni ve her dosyada yorum ayıklamayla haftalık taramayı 15+ dakika uzattı."""
+        import time
+        buyuk = 'var a="' + ('x/y.z-' * 400000) + '";\n'
+        t = time.time()
+        k = kurallar({'Web/js/app.min.js': buyuk})
+        self.assertLess(time.time() - t, 20)
+        self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})

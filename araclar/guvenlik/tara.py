@@ -295,9 +295,11 @@ def tara(d, audit=False):
     # olarak kalan sentetik dosya, uygulama kodunda anılıyorsa istisnalar.json'da gerekçesiyle yazılır. "Sentetik Veri
     # Atölyesi" bir proje adıdır, medya türü değil (sentetik-veri-*).
     _demo_disari = re.compile(r'(^|/)(tests?|test|tools?|Tools|araclar|docs|Checks|sablonlar|node_modules|dist)/|\.test\.|(^|/)test_[^/]*\.py$|\.md$')
-    _sentetik_medya = re.compile(r'[\w\-/.]*(sentetik(?!-veri)|synthetic(?!-data)|stick-?figure|cop-?adam|copadam)[\w\-]*\.(mp4|webm|mov|jpe?g|png|gif|webp)\b', re.I)
+    _sentetik_medya = re.compile(r'[\w\-/.]{0,120}(sentetik(?!-veri)|synthetic(?!-data)|stick-?figure|cop-?adam|copadam)[\w\-]{0,80}\.(mp4|webm|mov|jpe?g|png|gif|webp)\b', re.I)
     for f, s in metin.items():
-        if f.endswith(('.html', '.js', '.mjs', '.jsx', '.ts', '.tsx', '.astro', '.cs', '.py')) and not _demo_disari.search(f):
+        # Ucuz ön süzgeç: yorum ayıklama büyük dosyalarda yavaş (ilk sürüm haftalık taramayı dakikalarca uzattı).
+        if f.endswith(('.html', '.js', '.mjs', '.jsx', '.ts', '.tsx', '.astro', '.cs', '.py')) and not _demo_disari.search(f) \
+                and _sentetik_medya.search(s):
             m = _sentetik_medya.search(yorum_satirsiz(s, f))
             if m:
                 b('orta', 'sentetik-demo', f'Uygulamanın açtığı demo medyası sentetik görünüyor ({m.group(0)[-60:]}): demoda gerçek görüntü kullanılır', f)
