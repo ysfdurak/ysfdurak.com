@@ -307,7 +307,7 @@
       // girer, açılışta hiçbir öğe kaymaz (20 Aralık 2026). Yoksa sayfa açıldıktan sonra yer aranır.
       var yuva = document.querySelector('[data-geri-bildirim-yer]'), dd = dkok.shadowRoot.querySelector('.dugme');
       if (yuva) { yuva.appendChild(dkok); dkok.setAttribute('data-yer', 'yuva'); dd.className = 'dugme simge'; }
-      else yerBul(dkok, dd);
+      yerBul(dkok, dd);   // yer tutucu sonradan çizilir ya da yeniden çizilirse düğmeyi oraya taşır
     }
   }
 
@@ -319,7 +319,7 @@
     // Çubuktaki düğme sayısı değişince (giriş yapıldı, dil düğmesi sonradan geldi) yer yeniden aranır.
     function imza() { return cubuklar().map(function (h) { return h.querySelectorAll('a,button,select').length; }).join(); }
     function gorunur(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }
-    function bicim(b) { kutu.setAttribute('data-yer', b); dugme.className = 'dugme ' + b + (b === 'kose' ? ' ' + KONUM : ''); }
+    function bicim(b) { kutu.setAttribute('data-yer', b); dugme.className = 'dugme ' + (b === 'yuva' ? 'simge' : b) + (b === 'kose' ? ' ' + KONUM : ''); }
     // Ekran genişliği belgenin kendisinden okunur: telefonda sayfa taşınca window.innerWidth de taşan genişliğe büyür,
     // "scrollWidth - innerWidth" hep 0 çıkar ve altbilgiye giren düğme sayfayı genişletir (Kıvılcım, 19 Aralık 2026: 390 → 436 px).
     function en() { return document.documentElement.clientWidth || window.innerWidth; }
@@ -367,6 +367,14 @@
     }
     function yerlestir() {
       bekleyen = 0;
+      // Yer tutucu sonradan da gelebilir ya da yeniden çizilebilir (giriş sonrası çizilen çubuk, kabuğu baştan yazan
+      // uygulama: Destek Merkezi, Aday, 20 Aralık 2026): her seferinde önce ona bakılır.
+      var yuva = document.querySelector('[data-geri-bildirim-yer]');
+      if (yuva) {
+        if (kutu.parentNode !== yuva) yuva.appendChild(kutu);
+        if (kutu.getAttribute('data-yer') !== 'yuva') bicim('yuva');
+        return;
+      }
       var b = kutu.getAttribute('data-yer');
       if (kutu.isConnected && b && b !== 'kose' && en() === oncekiEn && imza() === oncekiImza && gorunur(dugme) && (b !== 'son' || !cubuklar().some(function (h) { return !h.hasAttribute('data-gb-denendi'); }))) return;
       if (en() !== oncekiEn || imza() !== oncekiImza) Array.prototype.forEach.call(document.querySelectorAll('[data-gb-denendi]'), function (h) { h.removeAttribute('data-gb-denendi'); });
@@ -554,7 +562,7 @@
   document.addEventListener('auxclick', indirmeTikla, true);
 
   window.olcum = {
-    surum: 12,
+    surum: 13,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';

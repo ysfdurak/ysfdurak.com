@@ -97,7 +97,17 @@ def main():
             d = s.evaluate(durum)
             if beklenen:
                 assert d['yer'] == 'yuva' and d['yuvada'] and d['kayma'] == 0, f'yer tutucu işlemedi: {d}'
+                tasma = s.evaluate("(() => { const k = document.querySelector('[data-olcum-dugme]'), a = k.parentElement.getBoundingClientRect(), b = k.getBoundingClientRect(); return Math.round(Math.max(b.right - a.right, a.left - b.left)); })()")
+                assert tasma <= 0, f'düğme yer tutucudan {tasma} px taşıyor'
             else:
+                # Sonradan çizilen yer tutucu: düğme oraya taşınır
+                s.evaluate("document.querySelector('nav').insertAdjacentHTML('beforeend', '<span data-geri-bildirim-yer></span>')")
+                s.wait_for_function("document.querySelector('[data-geri-bildirim-yer] [data-olcum-dugme]')", timeout=3000)
+                s.reload()
+                s.wait_for_function("document.querySelector('[data-olcum-dugme]')?.getAttribute('data-yer')", timeout=5000)
+                s.wait_for_timeout(300)
+                d = s.evaluate(durum)
+            if not beklenen:
                 assert d['yer'] != 'yuva' and d['kayma'] > 0, f'yer tutucusuz karşılaştırma kaymayı göstermedi (test kör): {d}'
             assert not hatalar, f'sayfa hatası: {hatalar}'
             c.close()

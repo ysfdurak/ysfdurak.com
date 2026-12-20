@@ -71,7 +71,9 @@ def yuva_denemesi(b, yuva):
     pg.wait_for_timeout(300)
     sonuc = pg.evaluate("""(() => { const k = document.querySelector('[data-geri-bildirim-dugme]'), d = k.shadowRoot.querySelector('.dugme');
       return {yer: k.getAttribute('data-yer'), yuvada: !!k.closest('[data-geri-bildirim-yer]'), gorunur: d.getBoundingClientRect().width > 0,
-              ad: d.getAttribute('aria-label'), kayma: window.__k}; })()""")
+              ad: d.getAttribute('aria-label'), kayma: window.__k, tasma: (() => { const y = k.closest('[data-geri-bildirim-yer]');
+                if (!y) return null; const a = y.getBoundingClientRect(), b = k.getBoundingClientRect();
+                return Math.round(Math.max(b.right - a.right, a.left - b.left, b.bottom - a.bottom, a.top - b.top)); })()}; })()""")
     ctx.close()
     return sonuc
 
@@ -84,8 +86,24 @@ def main():
         assert y['yer'] == 'yuva' and y['yuvada'] and y['gorunur'], f'düğme yer tutucuya girmedi: {y}'
         assert y['ad'] == KANON['kanon'], f'yer tutucudaki simgenin adı yok: {y}'
         assert y['kayma'] == 0, f'yer tutucuyla açılışta kayma oldu: {y["kayma"]}'
+        assert y['tasma'] <= 0, f'düğme yer tutucudan {y["tasma"]} px taşıyor (20 Aralık 2026: :host boşluğu 6 px taşırıyordu)'
         y = yuva_denemesi(b, '')
         assert y['yer'] in ('cubuk', 'simge') and y['kayma'] > 0, f'yer tutucusuz karşılaştırma kaymayı göstermedi (test kör): {y}'
+        # Yer tutucu sonradan çizilirse (girişten sonra gelen çubuk, kabuğu yeniden yazan uygulama) düğme oraya taşınır.
+        ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+        ctx.route('http://deneme.test/', lambda r: r.fulfill(status=200, content_type='text/html', body=YUVA_SAYFA.replace('{yuva}', '')))
+        ctx.route('http://deneme.test/geri-bildirim.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=BETIK))
+        pg = ctx.new_page()
+        pg.goto('http://deneme.test/')
+        pg.wait_for_function("document.querySelector('[data-geri-bildirim-dugme]')?.getAttribute('data-yer')", timeout=5000)
+        for _ in range(2):   # ikinci tur: çubuk yeniden çizildi (eski yer tutucu düğmeyle birlikte silindi)
+            pg.evaluate("document.querySelector('nav').innerHTML = '<button id=\"dil\">English</button><span data-geri-bildirim-yer></span>'")
+            try:
+                pg.wait_for_function("document.querySelector('[data-geri-bildirim-yer] [data-geri-bildirim-dugme]')", timeout=3000)
+            except Exception:
+                raise AssertionError('sonradan çizilen yer tutucuya düğme taşınmadı')
+        assert pg.evaluate("document.querySelectorAll('[data-geri-bildirim-dugme]').length") == 1, 'düğme iki kez çıktı'
+        ctx.close()
 
         ctx, pg, istek, hata = sayfa(b)
         d = pg.evaluate(DUGME)
