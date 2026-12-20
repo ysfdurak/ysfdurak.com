@@ -2,7 +2,7 @@
 
 Birim testleri parçaları tek tek dener. Çok gözlü taramada (Aralık 2026) çıkan ciddi hatalar ise parçaların **arasındaydı**:
 Emanet'te 225 test yeşilken eğitim planı izinli kişiye oturum yazıyor, İngilizcede ilk tepki süresi boş çıkıyordu.
-Bu araç çalışan uygulamayı tarayıcıda açar ve dokuz soruyu sorar:
+Bu araç çalışan uygulamayı tarayıcıda açar ve on soruyu sorar:
 
 | Bölüm | Soru | Emanet'te yakaladığı |
 |---|---|---|
@@ -15,6 +15,7 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve dokuz soruyu sorar:
 | `bos` | Dokunulmamış form kaydediliyor mu, nedeni söyleniyor mu? | (kural; Duruş'ta boş Nordik anketi "şikâyet yok" sayılıyordu) |
 | `dosya` | İndirilen Excel/CSV'de metin yazılmış sayı, `undefined`, `NaN` var mı? | (Duruş'un İngilizce Excel'inde var) |
 | `iki_sekme` | Aynı tarayıcıda iki sekme açıkken birinin kaydettiğini öbürü siliyor mu? | (19 Aralık 2026: yedi projede son yazan sekme öbürünün ilerlemesini siliyordu) |
+| `kayma` | Açılış telefonda, yavaş ağda düzen kaydırıyor mu (CLS ≤ 0,1), ilk büyük içerik geç mi geliyor (LCP ≤ 2500 ms)? | (20 Aralık 2026: Teşvik CLS 0,256, İvme LCP 4736 ms; ikisi de yalnız gece ölçümünde görüldü) |
 
 `duzen` her ekranda yedi şeye bakar: taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
 ekranda kalmış `null`/`undefined`/"[doğrulanacak…]", "fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
@@ -30,6 +31,31 @@ sonra başka ekranda görünen metin hoyrat `yazi` bölümünde denenir. Ekran b
 alanların, yazısız ölçeklerin, galeriye izin vermeyen fotoğraf alanının ve Excel'deki metin sayıların hepsini buldu.
 Düzeltilmiş sürümde iki yeni sorun çıkardı. Bulamadıkları yargı konuları: yöntemin işe uymaması, gereksiz alan,
 anlaşılmayan çizim. Onlar için `araclar/inceleme/README.md` › Katmanlar.
+
+## Açılış: kayma ve LCP (`kayma`)
+
+Ayardaki açılış adresini (`adres` + `yol` + dil eki + `sayfa`) telefonda 412×823 (dokunmatik) her dilde ve masaüstünde 1280×900
+açar; ağ 150 ms gecikme, 1,6 Mbit/s indirme, ~96 KB/s yükleme, işlemci 4× yavaş. Kullanıcı girdisiyle gelmeyen kaymaların toplamı (CLS) ve
+son LCP zamanı ölçülür; `bekle` seçicisi görünene kadar (yoksa sayfa yüklenene kadar) beklenir, sonra 1,5 sn daha dinlenir. `hazirla`
+koşmaz: ölçülen ilk açılıştır. Aşımda en büyük kaymanın kaynak öğeleri (`footer.alt y 227→558`) ve LCP öğesi yazılır; her ölçüm
+yeşilken de `KAYMA` satırıyla basılır (sınıra yakınlık görünsün). LCP sınırı yalnız telefonda uygulanır.
+
+```json
+"kayma": {"bekle": "#sonuc .kpi", "cls": 0.15, "lcp": 3000, "gerekce": "harita kutusu boyunu sunucudan alıyor; düzeltme #123"}
+```
+
+- **Gece ölçümüyle ilişkisi:** `istemci-performans.yml` aynı açılışı her gece Lighthouse'la ölçer (bütçe CLS ≤ 0,25, LCP ≤ 4000 ms);
+  bu bölüm onun PR'daki ön kapısıdır, yerel yavaşlatma Lighthouse'tan hafif olduğu için sınırları bütçenin altında tutar.
+- **Geçiş kuralı:** `kayma` ayarı **yoksa bölüm varsayılan sınırlarla koşar** (öteki bölümlerdeki "boş bölüm ayar hatasıdır" kuralı
+  burada yok). Bilerek seçildi: ayar gerekmeden her kopya ölçer, gece bütçesini aşacak site şablon kopyalandığı PR'da kırmızı olur.
+  Ayar yalnız `bekle` seçicisini (veri ya da ilk sonuç geç çiziliyorsa; yoksa ölçüm erken biter) ve gerekirse sınırları verir.
+- **Gevşek sınır gerekçe ister:** `cls` > 0,1 ya da `lcp` > 2500 `gerekce` olmadan verilirse bölüm `[kayma] ayar` bulgusuyla kırmızıdır.
+- Uygulanamayan proje (açılışı giriş gerektiren, tarayıcı arayüzü olmayan) `"yok": {"kayma": "gerekçe"}` yazar.
+- Başka açılış sayfası ya da birden çok sayfa: `"kayma": [{"ad": "Pano", "sayfa": "#pano", "bekle": ".kart"}, …]`. Diller `"diller": ["tr"]`,
+  dışarı giden istek `"engelle": ["**/harita.example/**"]` (varsayılan: ortak ölçüm servisi).
+- Düzeltme yolu: yeri geç dolan alana baştan yer ayır (`min-height`, iskelet), ilk ekranın metnini HTML'e koy (betik ve API yanıtını beklemesin).
+- **Sınavı:** `test_ekran_testleri.py` › `Kayma`: geç dolan, yeri ayrılmamış alanı olan sayfada CLS ve LCP kırmızı, kayan öğe ve LCP öğesi
+  yazılır; yer ayrılmış sayfada yeşil. Teşvik'in düzeltmeden önceki sürümünde CLS 0,205/0,253 buldu, düzeltilmiş sürümde 0,03'ün altında.
 
 ## Hoyrat kullanıcı (`hoyrat.py`)
 
@@ -56,7 +82,9 @@ Aynı ekran listesini (`duzen`) kullanır, ayrıca ayar istemez. Her ekranda abs
 
 1. `ekran_testleri.py` dosyasını projede `tests/ekran/` altına kopyala (kopya değiştirilmez; `tara.py` farkı bulur).
 2. `tests/ekran/ekran.json` yaz (aşağıda). Uygulanamayan bölüm `"yok": {"dil": "İngilizcesi yok"}` ile gerekçesiyle kapatılır;
-   boş bırakılan bölüm hata sayılır.
+   boş bırakılan bölüm hata sayılır. Tek ayrık: `kayma` ayarsız da varsayılan sınırlarla koşar; ilk gerçek içerik betikle ya da
+   API'den geliyorsa `"kayma": {"bekle": "<o içeriğin seçicisi>"}` eklenir. Projenin elle yazılmış `kayma_testi.py`'si varsa
+   ölçüm kısmı bu bölüme geçer; projeye özgü ek denetimleri (betiksiz giriş ekranı, HTML'deki hazır metin) kendi testinde kalır.
 3. CI'da uygulamayı başlat ve `python3 tests/ekran/ekran_testleri.py --adres … --ayar tests/ekran/ekran.json` koştur.
 4. Kuralı yazınca **bir kez bozuk sürümde dene**: kırmızı olmuyorsa kural bir şey denetlemiyordur.
 
@@ -75,6 +103,7 @@ Aynı ekran listesini (`duzen`) kullanır, ayrıca ayar istemez. Her ekranda abs
   "dosya": [{"ad": "Rapor", "sayfa": "#ozet", "indir": "#excel", "metin_kalsin": ["^47\\d+$"]}],
   "iki_sekme": [{"ad": "İlerleme", "sayfa": "#ders", "a": [{"tikla": "#coz-1"}], "b": [{"tikla": "#coz-2"}],
     "kontrol": "() => { const c = JSON.parse(localStorage.getItem('ilerleme')).cozulen; return c.includes(1) && c.includes(2) || 'kayıtta ' + c }"}],
+  "kayma": {"bekle": "#ozet .kpi"},
   "rastgele": [{"ad": "İş akışı", "adet": 25,
     "eylemler": [{"ad": "iş aç", "agirlik": 3, "js": "async () => { /* window.__r(n): tohumlu 0..n-1 */ }"}],
     "kurallar": [{"ad": "toplam tutar", "js": "async () => true || 'neden'"}]}]
