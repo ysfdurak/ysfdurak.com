@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. Alan yerine '@durum' yazılırsa ('/api/oturum>@503') o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık oturum sınırı); '=durum' ('/v1/durus>=409') da rettir ama sonraki yazmalar ona bağlı değildir, gönderilir (Nabız: çakışan duruş). yeni_metin: her istekte sonuna kısa ek konan metin alanları (aynı cümle her turda yinelenmesin). kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır). dockerfile: Dockerfile kökte değilse yolu (ör. İvme kurulum/Dockerfile; bağlam yine depo kökü); build_args: imaj derleme değişkenleri (İvme YUK_TESTI=1 ile canlı demo ayarlarında derlenir). yalniz_statik: gerekçe; kaydı yalnız statik dosyalardan oluşan (sunucusu API sunmayan) proje GEÇERSİZ ÖLÇÜM denetiminden muaf (Termin).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. Alan yerine '@durum' yazılırsa ('/api/oturum>@503') o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık oturum sınırı); '=durum' ('/v1/durus>=409') da rettir ama sonraki yazmalar ona bağlı değildir, gönderilir (Nabız: çakışan duruş). yeni_metin: her istekte sonuna kısa ek konan metin alanları (aynı cümle her turda yinelenmesin). kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır). dockerfile: Dockerfile kökte değilse yolu (ör. İvme kurulum/Dockerfile; bağlam yine depo kökü); build_args: imaj derleme değişkenleri (İvme YUK_TESTI=1 ile canlı demo ayarlarında derlenir). yalniz_statik: gerekçe; kaydı yalnız statik dosyalardan oluşan (sunucusu API sunmayan) proje GEÇERSİZ ÖLÇÜM denetiminden muaf (Termin). ayar_farki: env'deki sayısal ayar projenin .env.example değerinden bilerek farklıysa gerekçesi ({ANAHTAR: gerekçe}); ayar_kontrol.py gerekçesiz farkta testi durdurur, gerekçeliyi not olarak yazar. kurum_tohum yalnız proje deposundaki tools/ betiğini \"$DEGISKEN\" argümanlarıyla çağırır; kişi kodu gibi veriye bağlı sabit yazılmaz (ayar_kontrol.py).",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -22,7 +22,11 @@
         "senaryo": "tools/yuk-testi/senaryo.js",
         "gun": "30"
       },
-      "mcp_muaf": "MCP anahtarı e-postaya bağlı (MCP_TOKENS=eposta:anahtar) ve demo kullanıcıları k6 tohumuyla oluşuyor; MCP yükü tohumdaki bir kullanıcıya bağlanarak ayrıca eklenecek (19 Aralık 2026)."
+      "mcp_muaf": "MCP anahtarı e-postaya bağlı (MCP_TOKENS=eposta:anahtar) ve demo kullanıcıları k6 tohumuyla oluşuyor; MCP yükü tohumdaki bir kullanıcıya bağlanarak ayrıca eklenecek (19 Aralık 2026).",
+      "ayar_farki": {
+        "DEMO_GUEST_MAX": "1000 ziyaretçiye ayrı demo alanı açılsın diye; canlı üst sınırın üstündeki alanlar canlıda olmayan yüktür (bellekte tutulan alan sayısı aşılınca önbellek taşar, p95 artar). Kapasite kararı -kurum kaydına göre verilir.",
+        "DEMO_GUEST_PER_IP": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
+      }
     },
     "kalkan": {
       "depo": "ysfdurak/kalkan",
@@ -64,6 +68,10 @@
             {}
           ]
         ]
+      },
+      "ayar_farki": {
+        "DEMO_MAX": "1000 ziyaretçiye ayrı demo alanı açılsın diye; canlı üst sınırın üstündeki alanlar canlıda olmayan yüktür (bellekte tutulan alan sayısı aşılınca önbellek taşar, p95 artar). Kapasite kararı -kurum kaydına göre verilir.",
+        "DEMO_PER_IP_HOUR": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
       }
     },
     "zimmet": {
@@ -107,6 +115,10 @@
             {}
           ]
         ]
+      },
+      "ayar_farki": {
+        "DEMO_MAX": "1000 ziyaretçiye ayrı demo alanı açılsın diye; canlı üst sınırın üstündeki alanlar canlıda olmayan yüktür (bellekte tutulan alan sayısı aşılınca önbellek taşar, p95 artar). Kapasite kararı -kurum kaydına göre verilir.",
+        "DEMO_PER_IP_HOUR": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
       }
     },
     "nabiz": {
@@ -157,6 +169,10 @@
             {}
           ]
         ]
+      },
+      "ayar_farki": {
+        "DEMO_AZAMI_ALAN": "1000 ziyaretçiye ayrı demo alanı açılsın diye; canlı üst sınırın üstündeki alanlar canlıda olmayan yüktür (bellekte tutulan alan sayısı aşılınca önbellek taşar, p95 artar). Kapasite kararı -kurum kaydına göre verilir.",
+        "IP_GUNLUK_ALAN": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
       }
     },
     "emanet": {
@@ -291,7 +307,10 @@
       "k6": {
         "senaryo": "tools/yuk-testi/senaryo.js"
       },
-      "ajan_senaryo": "tests/yuk/senaryo.py"
+      "ajan_senaryo": "tests/yuk/senaryo.py",
+      "ayar_farki": {
+        "DEMO_PER_IP_HOUR": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
+      }
     },
     "termin": {
       "depo": "ysfdurak/termin-olasiligi",
@@ -334,6 +353,9 @@
             }
           ]
         ]
+      },
+      "ayar_farki": {
+        "SAYFA_DAKIKADA": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
       }
     },
     "emanet-kurum": {
@@ -352,7 +374,10 @@
         "YUK_EMANET_SIFRE": "yuk-testi-emanet-sifresi-2026"
       },
       "kurum_tohum": "python tools/yuk_kurum_tohum.py",
-      "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum). Giriş kullanıcı adı ve şifreyle (#53): kurum_tohum demo rollerine yuk-<rol> hesabı açar, senaryo YUK_EMANET_SIFRE ile girer."
+      "_not": "Kurum kipi: ziyaretçi kopyası yok, herkes tek veritabanına yazar (kurumdaki gerçek durum). Giriş kullanıcı adı ve şifreyle (#53): kurum_tohum demo rollerine yuk-<rol> hesabı açar, senaryo YUK_EMANET_SIFRE ile girer.",
+      "ayar_farki": {
+        "EMANET_ZIYARETCI": "Kurum kipinde ziyaretçi kopyası kapalı: herkes tek veritabanına yazar (kurumdaki gerçek durum)."
+      }
     },
     "nabiz-kurum": {
       "depo": "ysfdurak/nabiz",
@@ -383,8 +408,12 @@
         "YUK_SITE_SIFRESI": "yuk-testi-site-sifresi-2026",
         "YUK_SEF_PIN": "48291736"
       },
-      "kurum_tohum": "node server/pin.js K-AKOC \"$YUK_SEF_PIN\"",
-      "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir. Vardiya amiri kişi bazlı özet için kendi PIN'ini girer (#58); PIN'i kurum_tohum tanımlar, senaryo YUK_SEF_PIN ile girer."
+      "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
+      "_not": "Kurum kipi: girişli (site şifresi), tüm kullanıcılar tek veritabanına yazar. Şifre yalnız test kabı içindir. Vardiya amiri kişi bazlı özet için kendi PIN'ini girer (#58); PIN'i kurum_tohum tanımlar (Nabız deposundaki betik şefi rolden bulur; 20 Aralık 2026'ya kadar burada kişi koduyla yazılıydı, rol değişince gece testi düştü), senaryo YUK_SEF_PIN ile girer.",
+      "ayar_farki": {
+        "DEMO_AZAMI_ALAN": "Kurum kipinde demo alanı açılmaz; demo kaydıyla aynı tutulur.",
+        "IP_GUNLUK_ALAN": "Bütün sanal kullanıcılar tek IP'den gelir; canlıdaki IP başı sınır testi ret yağmuruna çevirir."
+      }
     },
     "kalkan-kurum": {
       "depo": "ysfdurak/kalkan",
