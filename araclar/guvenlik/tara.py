@@ -290,6 +290,20 @@ def tara(d, audit=False):
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
+    # Demoda gerçek görüntü (18 Kasım 2026 kararı; hata defteri "Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde
+    # demo sentetik kaldı", 20 Aralık 2026): kullanıcıya açılan demo medyası sentetik/çöp adam olmamalı. Test fikstürü
+    # olarak kalan sentetik dosya, uygulama kodunda anılıyorsa istisnalar.json'da gerekçesiyle yazılır. "Sentetik Veri
+    # Atölyesi" bir proje adıdır, medya türü değil (sentetik-veri-*).
+    _demo_disari = re.compile(r'(^|/)(tests?|test|tools?|Tools|araclar|docs|Checks|sablonlar|node_modules|dist)/|\.test\.|(^|/)test_[^/]*\.py$|\.md$')
+    _sentetik_medya = re.compile(r'[\w\-/.]{0,120}(sentetik(?!-veri)|synthetic(?!-data)|stick-?figure|cop-?adam|copadam)[\w\-]{0,80}\.(mp4|webm|mov|jpe?g|png|gif|webp)\b', re.I)
+    for f, s in metin.items():
+        # Ucuz ön süzgeç: yorum ayıklama büyük dosyalarda yavaş (ilk sürüm haftalık taramayı dakikalarca uzattı).
+        if f.endswith(('.html', '.js', '.mjs', '.jsx', '.ts', '.tsx', '.astro', '.cs', '.py')) and not _demo_disari.search(f) \
+                and _sentetik_medya.search(s):
+            m = _sentetik_medya.search(yorum_satirsiz(s, f))
+            if m:
+                b('orta', 'sentetik-demo', f'Uygulamanın açtığı demo medyası sentetik görünüyor ({m.group(0)[-60:]}): demoda gerçek görüntü kullanılır', f)
+
     # Geri bildirim yolu (Aralık 2026 kararı): arayüzü olan her projede kullanıcı görüşünü iletebilmeli. Ölçülen projede
     # ortak düğme (olcum.ysfdurak.com), sözlü projede ağ isteği göndermeyen şablon (sablonlar/geri-bildirim), masaüstünde
     # Yardım menüsü; e-posta ya da GitHub konu bağlantısı da sayılır.

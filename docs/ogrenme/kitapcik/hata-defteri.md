@@ -4782,6 +4782,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `tools/hata_defteri_canli.py` (koruma-ci), site kontrolü `defter-depolar` işinde her PR'da.
 **Anahtar:** koruma, CI, yolval, koşmayan test
 
+### Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde demo sentetik kaldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-20 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Video İş Etüdü 1.15.0 / 2.7.0 · "Demo etüdü aç" ve "Hazır sonucu gör" (`Web/js/app.js` DEMOS, `Desktop/MainWindow.xaml.cs` DemoFiles)
+**Ne oldu:** 18 Kasım 2026'da "demo gerçek video üzerinde ölçsün" kararı Duruş ve Zaman Etüdü için birlikte verildi. Duruş'ta gerçek kareler (Pexels, yüz bulanık) kondu; Zaman Etüdü'nün demosu bir ay boyunca `Tools/DemoVideo/demo_video.py` ile üretilmiş sentetik animasyonla açıldı. Ziyaretçi ilk ekranda neyi ölçeceğini göremiyordu.
+**Kök neden:** Karar iki projeye verildi ama iş yalnız birinde yapılıp kapatıldı; kararın kapsadığı kardeş projede uygulanıp uygulanmadığını soran bir denetim yoktu. Demo videosu testlerin fikstürü de olduğu için "değiştirmek testleri bozar" yükü işi erteletti.
+**Nasıl yakalandı:** Kullanıcı yıl özetini konuşurken "demoda hâlâ düz ekran var" dedi.
+**Düzeltme:** Demo gerçek bir iş videosuyla açılır: tekstilde paket etiketleme (Pexels, 19 sn), dört adım kare kare işaretlendi, iki tam çevrim, video sonunda kesilen adım kapsam dışı. TR/EN ve Windows aynı demoyu açar. Sentetik depo etüdü yalnız test fikstürü kaldı (`?demo=sentetik`, Windows öz-denemesi) (video-zaman-etudu, gerçek videolu demo PR'ı).
+**Kural:** Birden çok projeyi kapsayan karar, kapsadığı her projede ayrı ayrı "yapıldı" diye kapatılır; birinde yapılınca ötekiler açık iş olarak kalır. Test fikstürü ile kullanıcıya açılan demo ayrı dosyalardır: testin bilinen sonuca ihtiyacı demonun sentetik kalmasına gerekçe değildir.
+**Koruma:** `araclar/guvenlik/tara.py` `sentetik-demo` kuralı (uygulama kodunda sentetik/çöp adam demo medyası; haftalık güvenlik taramasında bütün portföy, `araclar/guvenlik/test_tara.py` SentetikDemo) ve `video-zaman-etudu/Web/tests/demo-gercek.test.mjs` (sitenin ve Windows'un açtığı demo gerçek video, sentetik başlık yok) ile `video-zaman-etudu/Web/tests/e2e_chrome.py` (gerçek demo TR/EN), her PR'da.
+**Türdeş:** `sentetik-demo` kuralıyla 30 portföy deposunda ve ysfdurak.com'da arandı; Duruş temiz (gerçek Pexels kareleri), başka depoda kullanıcıya açılan sentetik demo medyası yok. Video İş Etüdü'ndeki fikstür anmaları istisnalar.json'da gerekçesiyle.
+**Anahtar:** demo, gerçek video, sentetik, test fikstürü, kardeş proje, Duruş, Video İş Etüdü, Pexels
+
+### Yeni tarama kuralı haftalık güvenlik taramasını 15 dakikadan fazla kilitledi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-20 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
+**Nerede:** `araclar/guvenlik/tara.py` `sentetik-demo` kuralının ilk sürümü (ysfdurak.com #461, birleşmeden önce)
+**Ne oldu:** PR'daki "Güvenlik taraması" işi 2 dakika yerine 15 dakikadan uzun sürdü ve bitmedi; yerelde de portföy taraması büyük tek satırlık JS dosyalarında takıldı.
+**Kök neden:** Desen sınırsız `[\w\-/.]*` ile başlıyordu: eşleşmeyen uzun bir satırda her konumdan yeniden denenip satır uzunluğunun karesiyle büyüdü; üstelik her dosyada önce pahalı yorum ayıklama çalışıyordu.
+**Nasıl yakalandı:** PR'ın CI işi beklenenden uzun sürünce iş geçmişindeki süreyle karşılaştırıldı.
+**Düzeltme:** Desendeki tekrarlar sınırlandı (`{0,120}`, `{0,80}`); yorum ayıklama yalnız ham metinde eşleşme varsa çalışır. Büyük depolarda tarama 7–13 sn.
+**Kural:** Bütün portföyde her dosyada koşan desen sınırsız `*` ya da `+` ile başlamaz; pahalı adım ucuz bir ön süzgeçten sonra çalışır. Yeni kural, en büyük depoda süresi ölçülmeden birleştirilmez.
+**Koruma:** `araclar/guvenlik/test_tara.py` `test_buyuk_tek_satir_dosya_hizli_taranir` (2,4 MB tek satır, 20 sn sınırı; eski desen 40 bin tekrarda 10 dakikada bitmedi), her PR'da.
+**Türdeş:** `tara.py`'deki öteki desenler sınırsız tekrarla başlamıyor ya da yalnız küçük dosya türlerinde (iş akışı, yapılandırma) koşuyor; ayrı yavaşlık görülmedi (geçmiş tarama 2 dk).
+**Anahtar:** regex, felaket geri izleme, performans, tara.py, CI süresi
+
 ## Güvenlik ve gizlilik
 
 ### MCP anahtarı kimseye bağlı değildi: araçlar her zaman en geniş rolle okuyordu
