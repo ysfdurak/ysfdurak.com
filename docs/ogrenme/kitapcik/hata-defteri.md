@@ -9796,3 +9796,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `araclar/claude/pr.sh birlestir` geride kalan dal denetimi; site kontrolü ana dala her push'ta koşuyor.
 **Türdeş:** yok: hata defteri, soru bankası ve alan haritası yalnız ysfdurak.com'da üretiliyor; `pr.sh` bütün depolarda ortak kullanıldığı için denetim her yerde geçerli.
 **Anahtar:** üretilmiş dosya, soru bankası, kimlik tekrarı, ruleset strict, birleştirme sırası, pr.sh
+
+### Canlı liste, birleşmemiş liste güncellemesi beklerken "güncel" diye aktarıldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-20 · ciddiyet=dusuk · bulan=kullanici · uygulanir=claude-ortami
+**Nerede:** Canlı yapılacaklar issue'su (#453), 20 Aralık 2026
+**Ne oldu:** Kullanıcı sunucu güncellemelerini yapmıştı; başka bir sohbet bunu listeye işleyen PR'ı (#458) açmış ama birleşmemişti. Claude canlı listeyi okuyup sunucu işlerini "seni bekliyor" diye aktardı; kullanıcı "güncel değil" dedi.
+**Kök neden:** Canlı liste dosyadan üretiliyor; dosyayı değiştiren açık PR'lar görünmüyordu.
+**Nasıl yakalandı:** Kullanıcı.
+**Düzeltme:** Eşitleme, `docs/YAPILACAKLAR.md`'yi değiştiren açık PR'ları issue'nun başında "Bekleyen liste güncellemesi" uyarısıyla gösterir; CLAUDE.md aktarırken bunu hesaba katmayı söyler.
+**Kural:** Bir durumu aktarmadan önce, o durumu değiştirmek üzere bekleyen (birleşmemiş) değişiklik var mı bakılır.
+**Koruma:** `scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md "Açık işler listesi" maddesi.
+**Türdeş:** yok: canlı liste tek; Rota (`durumlari-guncelle`) GitHub'dan birleşmiş durumu okuyor, açık PR'ları ayrıca listeliyor.
+**Anahtar:** canlı liste, yapılacaklar, açık PR, birleşmemiş değişiklik, güncel değil
