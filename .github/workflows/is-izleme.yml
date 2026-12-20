@@ -25,4 +25,4 @@ jobs:
       - run: node scripts/is-izleme.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IZLEME_TOKEN: ${{ secrets.IZLEME_TOKEN }}   # isteğe bağlı: gizli depolar (istatistik vb.) için Actions read jetonu
+          IZLEME_TOKEN: ${{ secrets.IZLEME_TOKEN }}   # isteğe bağlı: gizli depolar (istatistik vb.) için jeton; izinler: Actions read + Contents read
