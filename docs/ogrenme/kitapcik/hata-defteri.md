@@ -9807,3 +9807,4 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir durumu aktarmadan önce, o durumu değiştirmek üzere bekleyen (birleşmemiş) değişiklik var mı bakılır.
 **Koruma:** `scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md "Açık işler listesi" maddesi.
 **Türdeş:** yok: canlı liste tek; Rota (`durumlari-guncelle`) GitHub'dan birleşmiş durumu okuyor, açık PR'ları ayrıca listeliyor.
+**Anahtar:** canlı liste, yapılacaklar, açık PR, birleşmemiş değişiklik, güncel değil

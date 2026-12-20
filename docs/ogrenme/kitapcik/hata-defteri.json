@@ -21459,7 +21459,13 @@
    "tekrar": false,
    "kural": "Bir durumu aktarmadan önce, o durumu değiştirmek üzere bekleyen (birleşmemiş) değişiklik var mı bakılır.",
    "koruma": "`scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md \"Açık işler listesi\" maddesi.",
-   "anahtar": []
+   "anahtar": [
+    "canlı liste",
+    "yapılacaklar",
+    "açık PR",
+    "birleşmemiş değişiklik",
+    "güncel değil"
+   ]
   }
  ]
 }
