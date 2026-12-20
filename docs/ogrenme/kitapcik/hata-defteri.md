@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### MCP araçlarında ortak parametreler araçtan araca farklı tanımlanmıştı: açıklama eksik, bir ayar iki araçta yok
+**Etiket:** proje=kiyas · tarih=2026-12-20 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Kıyas MCP (farklari_listele, farklari_kaydet); açıklama eksiği Sorgu Haritası, Measure Sieve, Sentetik ve Termin'de de (20 Aralık 2026)
+**Ne oldu:** Glama araç açıklaması puanında Kıyas ve Sentetik B kaldı; nedeni açıklamasız parametrelerdi (Kıyas'ta "farkları kaydet"in 12 parametresinden %42'si). İncelerken Kıyas'ta asıl hata çıktı: `buyuk_kucuk_harf_yok` yalnız `kiyasla`da vardı; aynı karşılaştırmanın satır listesi ve Excel raporu harf farkını yok saymadan hesaplanıyor, özetle tutmayabiliyordu.
+**Kök neden:** Ortak parametreler (`eski`, `yeni`, `anahtar`, `model`, `dil`…) her araçta elle yeniden yazılmıştı; açıklama bir yerde eklenince ötekiler boş kaldı, bir ayar bir araçtan unutuldu.
+**Nasıl yakalandı:** Glama TDQS değerlendirmesi okunup her sunucunun araç listesi (tools/list) açıklamasız parametre için tarandı.
+**Düzeltme:** Ortak parametreler tek yerde (`P` nesnesi, `MODEL` sabiti) tanımlanıp her araçta oradan kullanıldı; büyük/küçük harf ayarı üç araçta da var. Bütün parametrelere açıklama, her araca "ne zaman, hangisinden önce ya da yerine" cümlesi eklendi.
+**Kural:** MCP sunucusunda birden çok araçta geçen parametre tek yerde tanımlanır; yeni araç ortak tanımı kullanır. Parametre açıklamasız bırakılmaz; araç açıklaması kardeş araçlarla ilişkisini söyler.
+**Koruma:** Projelerin MCP testleri (`npm test`) üç Kıyas aracının aynı ayarlarla aynı sonucu verdiğini değil, yalnız araçların çalıştığını denetliyor; açıklama denetimi şimdilik elle (tools/list taraması). Otomatik denetim ortak MCP kontrolüne eklenecek ayrı iş; Glama'nın TDQS puanı da her sürümde dışarıdan denetliyor.
+**Türdeş:** MCP'li altı yerel/uzak sunucunun hepsi tools/list ile tarandı: açıklama eksiği Sorgu Haritası (ifade, eski_sql), Measure Sieve (model), Sentetik (dil), Termin (iş ve risk alanları) ve Kıyas'ta bulundu, Sırdaş'ta yoktu; ayar eksiği yalnız Kıyas'ta. Düzeltmeler 20 Aralık yama sürümlerinde (sorgu-haritasi #50, measure-sieve #40, kiyas #28, sirdas #44, sentetik-veri-atolyesi #32, termin-olasiligi #42). Pusula'da iki açıklamasız parametre bulundu ve düzeltildi; Emanet ve İvme'nin depoları bu oturumda açık olmadığı için taranmadı.
+**Anahtar:** MCP, parametre açıklaması, ortak şema, TDQS, Glama, büyük küçük harf
+
 ### Dolap sayımı onay kutularıyla bakmadan "hepsi yerinde" yapılabiliyordu
 **Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Zimmet `web/app.js` › `SAYFALAR.sayim` (20 Aralık 2026)
