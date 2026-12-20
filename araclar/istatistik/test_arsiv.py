@@ -229,8 +229,16 @@ class TopluIndirme(unittest.TestCase):
         p = arsiv.organik(a, {})["paketler"]
         self.assertEqual(p["pusula"]["2026-12-15"]["toplu"], 2)
         self.assertEqual(p["pusula"]["2026-12-15"]["organik"], 0)
-        self.assertEqual((p["kalkan"]["2026-12-15"]["toplu"], p["kalkan"]["2026-12-15"]["organik"]), (2, 1))
+        # toplu günde o günün bütün indirmesi toplu (20 Aralık 2026; eskiden en küçük sayı: kalkan'da 1 organik kalıyordu)
+        self.assertEqual((p["kalkan"]["2026-12-15"]["toplu"], p["kalkan"]["2026-12-15"]["organik"]), (3, 0))
         self.assertEqual(p["kiyas"]["2026-12-15"]["toplu"], 0)
+
+    def test_8_aralik_bir_iki_karisik_gun_tamamen_toplu(self):
+        g = {f"p{i}": {"2026-12-08": (1 if i < 2 else 2)} for i in range(11)}
+        g["p11"] = {"2026-12-08": 0}
+        p = arsiv.organik(self._arsiv(g), {})["paketler"]
+        self.assertEqual(sum(d["2026-12-08"]["organik"] for d in p.values()), 0)
+        self.assertEqual(sum(d["2026-12-08"]["toplu"] for d in p.values()), 20)
 
     def test_tek_paketin_indirmesi_organik_kalir(self):
         a = self._arsiv({"kalkan": {"2026-12-15": 2}, "nabiz": {"2026-12-15": 0}, "pusula": {}, "zimmet": {}})

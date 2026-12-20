@@ -16091,7 +16091,7 @@
    ],
    "tekrar": false,
    "kural": "Kullanım sayacından \"organik\" çıkaran araç yalnız kaynağı bilinen trafiği değil, kullanıcıya benzemeyen örüntüyü de ayırır; ayıramadığını ayrı sütunda gösterir. Geçmişe dönük sayaçta (30 günlük döküm) düşme kuralı da aynı pencereye uygulanır. Bir sayıyı \"organik\" diye sunmadan önce gün ve dosya dökümüne bakılır.",
-   "koruma": "`araclar/istatistik/test_arsiv.py` → `DenetimPenceresi.test_denetim_paketin_30_gunune_uygulanir`, `TopluIndirme` (beş test; 15 Aralık ve Duruş'un gerçek görüntüsü). Eski kodda 3 başarısızlık, 5 hata. Her PR'da CI'daki birim testleri.",
+   "koruma": "`araclar/istatistik/test_arsiv.py` → `DenetimPenceresi.test_denetim_paketin_30_gunune_uygulanir`, `TopluIndirme` (altı test; 8 ve 15 Aralık ile Duruş'un gerçek görüntüsü). Eski kodda 3 başarısızlık, 5 hata. Her PR'da CI'daki birim testleri.",
    "anahtar": [
     "istatistik",
     "organik",
