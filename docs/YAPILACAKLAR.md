@@ -16,7 +16,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Açık PR listesi ilk eşitlemede buraya yazılır.
 <!-- oto:pr-listesi bitti -->
 - **Otopano deposu yok:** https://github.com/new → ad `otopano`, Public, boş. Sonra Claude'a "otopano gönder" de (kod 1 Aralık'tan beri zip'te bekliyor). <!-- oto: depo ysfdurak/otopano -->
-- **Sorgu Haritası sürümü:** https://github.com/ysfdurak/sorgu-haritasi/actions/workflows/surum.yml → Run workflow (main). <!-- oto: calisma ysfdurak/sorgu-haritasi surum.yml sonra=2026-12-01 -->
 - **İngilizce Atölyesi kurum paketi:** https://github.com/ysfdurak/ingilizce-ogrenme-atolyesi/actions/workflows/kurum-paketi.yml → Run workflow (main). <!-- oto: calisma ysfdurak/ingilizce-ogrenme-atolyesi kurum-paketi.yml sonra=2026-12-01 -->
 
 ## 3. Sunucu (VPS)
@@ -25,7 +24,13 @@ SSH ile bağlan, sonra:
 
 ```bash
 cd ~/ysfdurak.com && git pull
-bash sunucu/kurulum-destek.sh   # 18 Aralık: yetki + üst çubuk
+bash sunucu/kurulum-destek.sh   # 18 Aralık: yetki + üst çubuk; 20 Aralık: oturum dizini (#49), açılış (#50)
+bash sunucu/kurulum-kalkan.sh   # 20 Aralık: büyük veride pano/giriş hızı (#49), demo alanı önbelleği (#50), ekran testi (#51)
+bash sunucu/kurulum-zimmet.sh   # 20 Aralık: alan tanısı (#50), oturum ve pano dizinleri (#51), açılış kayması (#52)
+bash sunucu/kurulum-emanet.sh   # 20 Aralık: oturum dizini (#65), açılış kayması (#66)
+bash sunucu/kurulum-diyalog.sh  # 20 Aralık: açılış metni HTML'de, kayma 0,23 → 0 (#65)
+bash sunucu/kurulum-nabiz.sh    # 20 Aralık: İngilizce katalog yalnız İngilizcede iner (#69)
+bash sunucu/kurulum-termin.sh   # 20 Aralık: açılış kayması ve dar alanlar (#41)
 bash sunucu/kurulum-olcum.sh    # 19 Aralık: indirme tıklaması sayacı (olcum.js 11, PR birleşince)
 ```
 
