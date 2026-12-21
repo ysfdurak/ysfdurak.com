@@ -268,6 +268,31 @@ class NodeTavani(unittest.TestCase):
         self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
 
 
+class NodeYamaSabit(unittest.TestCase):
+    """docker-yama ve dependabot-docker (21 Aralık 2026): node:26-bookworm-slim genel etiketi VPS önbelleğinde CVE'li
+    yamada kaldı; 10 depo node:26.15.1-bookworm-slim'e sabitlendi. Sabit yama Dependabot docker'sız eskir."""
+    BOT = '.github/dependabot.yml'
+    NPM = 'version: 2\nupdates:\n  - package-ecosystem: "npm"\n    directory: "/"\n'
+    DOCKER = NPM + '  - package-ecosystem: "docker"\n    directory: "/"\n'
+
+    def test_ana_surum_etiketi_bulgu(self):
+        for img in ('node:26-bookworm-slim', 'node:26', 'node:lts-alpine', 'docker.io/library/node:22-alpine'):
+            r = kurallar({'Dockerfile': f'FROM {img}\n', self.BOT: self.DOCKER})
+            self.assertIn(('docker-yama', 'Dockerfile'), r, img)
+        r = kurallar({'kurulum/Dockerfile': 'FROM --platform=linux/amd64 node:26-slim AS derle\n', self.BOT: self.DOCKER})
+        self.assertIn(('docker-yama', 'kurulum/Dockerfile'), r)
+
+    def test_yama_sabit_temiz(self):
+        for img in ('node:26.15.1-bookworm-slim', 'node:26.15.1', 'node:26.15.1-slim@sha256:abc', 'python:3.12-slim'):
+            r = kurallar({'Dockerfile': f'FROM {img}\n', self.BOT: self.DOCKER})
+            self.assertFalse([x for x in r if x[0] in ('docker-yama', 'dependabot-docker')], img)
+
+    def test_dependabot_docker_yoksa_bulgu(self):
+        r = kurallar({'Dockerfile': 'FROM node:26.15.1-bookworm-slim\n', self.BOT: self.NPM})
+        self.assertIn(('dependabot-docker', self.BOT), r)
+        self.assertNotIn('dependabot-docker', {k for k, _ in kurallar({'index.html': '<p>x</p>', self.BOT: self.NPM})})
+
+
 class ApacheNotice(unittest.TestCase):
     """Apache-2.0 depoda NOTICE eksikse uyarır; Shield (LICENSE.md) depoda istemez."""
     def test_apache_notice_yok(self):
