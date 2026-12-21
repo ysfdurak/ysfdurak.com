@@ -7645,6 +7645,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Bütün web depoları tarandı (28 depoya dağıtıldı, ysfdurak.github.io'ya yeni iş akışı). Gerekçeyle gevşetilen ve açık iş kalanlar: Ünite Atölyesi LCP 25 sn (beş kitabın JSON'u açılışta iniyor), Aday 5 sn, Bütçe 4,5 sn, WDL 7,5 sn (tek dosya 1,1 MB), Termin 3,5 sn, Nabız 3,5 sn, İvme ve Emanet İngilizce açılış 6 sn, Duruş CLS 0,15 (düzeltme hazır, masaüstü sürümüyle birlikte girecek). Pusula'ya eklenmedi: demo 930 KB tek dosya, sıkıştırmasız LCP 5,3 sn; derlemeyi bölmek ayrı iş. Ortak `geri-bildirim.js` düğmeye yer ayırmıyor; projeler CSS'le yer ayırıyor, `kayma` bölümü bunu her projede yakalar.
 **Anahtar:** CLS, LCP, açılış, yer ayır, hazır HTML, yazı tipi, DejaVu, fontconfig, geri bildirim düğmesi, ortak şablon, ekran testleri
 
+### Geri bildirim düğmesi açılıştan sonra üst çubuğa girip yanındakileri kaydırıyordu
+**Etiket:** proje=ortak, zimmet, emanet, termin-olasiligi, kiyas, measure-sieve, sentetik-veri-atolyesi, sorgu-haritasi, tesvik-laboratuvari, destek-merkezi · tarih=2026-12-21 · ciddiyet=orta · bulan=on-kontrol · uygulanir=statik, vps, worker
+**Nerede:** `sablonlar/geri-bildirim/geri-bildirim.js` ve `sunucu/olcum/public/olcum.js` (21 Aralık 2026)
+**Ne oldu:** Ortak geri bildirim düğmesi sayfa açıldıktan ~600 ms sonra yer arayıp üst çubuğa giriyor, yanındaki dil ve oturum düğmelerini kaydırıyordu (Zimmet, Emanet, Termin açılış kayması). Üç projede ayrı CSS yamasıyla kapatılmıştı. Yer tutucu dağıtımında iki şablon hatası daha çıktı: yer tutucudaki düğme 6 px'lik boşluğu yüzünden kutudan taşıyordu (Kıyas, Arıza, Diyalog, Teşvik düzen bulgusu) ve girişten sonra çizilen çubuktaki yer tutucu tanınmıyordu (Destek).
+**Kök neden:** Düğmenin yeri baştan ayrılmıyordu; betik çubuğu ölçüp kendi yerini sonradan buluyordu. Yer tutucuya yalnız kurulumda bakılıyordu.
+**Nasıl yakalandı:** Ortak ekran testinin `kayma` bölümü üç projede CLS aşımı verdi; düzeltmeler dağıtılırken `duzen` bölümü 360 px'de 6 px taşmayı buldu.
+**Düzeltme:** Çubukta `<span data-geri-bildirim-yer>` (CSS'te 40×40) varsa düğme ölçüm beklemeden simge olarak oraya girer; yer tutucu sonradan çizilir ya da yeniden çizilirse düğme oraya taşınır (geri-bildirim.js 5, olcum.js 13; ysfdurak.com #494). 23 projede yer tutucu eklendi, proje CSS yamaları kaldırıldı.
+**Kural:** Açılıştan sonra sayfaya giren her öğenin yeri HTML'de baştan ayrılır; ortak betik yeri kendisi aramaz, projenin ayırdığı yere girer.
+**Koruma:** `sablonlar/geri-bildirim/test_geri_bildirim.py` (yer tutucuda CLS 0 ve taşma yok, sonradan çizilen yer tutucu; yer tutucusuz karşılaştırmada kayma > 0) ve `sunucu/olcum/test/tarayici_alt_cubuk_test.py`; ortak ekran testi `kayma` bölümü düğme üst çubuğa yer tutucusuz girerse bulgu verir (`sablonlar/ekran-testleri/test_ekran_testleri.py` › `test_geri_bildirim_dugmesi_yer_tutucusuz_cubuga_girerse_kirmizi`).
+**Türdeş:** Geri bildirim betiği olan 23 depo tarandı; üst çubuğu olmayan ya da düğmeyi sayfa sonunda/kendi menüsünde gösterenler (İvme, Sırdaş, github.io, Duruş, Video, Bütçe) yer tutucusuz kaldı.
+**Anahtar:** yer tutucu, data-geri-bildirim-yer, geri bildirim düğmesi, CLS, üst çubuk, olcum.js, gölge DOM
+
+### Açılış süresi sınırı gerekçeyle gevşetildi; asıl neden ilk ekranın bekleme zinciriydi (9 proje)
+**Etiket:** proje=unite-atolyesi, warehouse-decision-lab, pusula-is-takip, ivme-oneri-kaizen, emanet, aday_atolyesi, butce-sapmasi-rapor-otomasyonu, termin-olasiligi, nabiz · tarih=2026-12-21 · ciddiyet=orta · bulan=on-kontrol · uygulanir=statik, vps, worker
+**Nerede:** Projelerin `tests/ekran/ekran.json` › `kayma` ayarları (20–21 Aralık 2026)
+**Ne oldu:** Ortak ekran testine açılış ölçümü eklenince dokuz projede telefon LCP'si 2,5 sn'yi aştı ve sınır gerekçeyle 3,5–25 sn'ye gevşetildi; gerekçelerin çoğu "tek dosya, sıkıştırma yok, büyük iş" diyordu. Kaynak zaman çizelgesi çıkarılınca hiçbirinde asıl neden sıkıştırma değildi: Ünite ilk ekranı 3 MB kitap inince çiziyordu (16 sn), WDL karşılama kartını 1,1 MB'lık betiğin sonundaki `init()` çiziyordu (6,3 sn), Pusula 930 KB'lık tek dosyanın tamamını bekliyordu (5,2 sn), Nabız ve Bütçe katalog → betik → API sırasını bekliyordu, Aday 29 ertelenmiş betiğin hepsini, Termin React paketinin tamamını, İvme ve Emanet İngilizce açılışı katalog ve API'yi bekliyordu.
+**Kök neden:** Gevşek sınıra neyin neyi beklediği ölçülmeden geçildi; "büyük iş" varsayımı ilk ekranın küçük bir parçaya bağlı olduğunu gizledi.
+**Nasıl yakalandı:** Kullanıcı gevşek sınırların proje proje düzeltilmesini istedi; Playwright'ta aynı ağ/işlemci yavaşlatmasıyla `performance.getEntriesByType('resource')` zaman çizelgesi çıkarıldı.
+**Düzeltme:** İlk ekranın gerektirdiği küçük özet ya da hazır HTML önce, ağır veri ve açılışta gerekmeyen ekranlar sonra (unite #12, warehouse-decision-lab #25, pusula #91, ivme #100, emanet #72, aday #80, butce #57, termin #48, nabiz #76). Telefon LCP'leri 0,5–2,6 sn; sekiz projede gevşek sınır kalktı, Ünite'de 3 sn (309 KB'lık sayfa).
+**Kural:** LCP sınırı gevşetilmeden önce açılışın kaynak zaman çizelgesi çıkarılır ve gerekçeye yazılır. İlk ekranın gerektirmediği bayt ya sonradan gelir ya da ilk ekran önceden çizilir; önceden çizim uygulamanın kendi kodundan üretilir ve güncelliği CI'da denetlenir. Tek dosya teslimlerinde ilk ekranı en sondaki uygulama kodu çizmez.
+**Koruma:** Ortak ekran testi `kayma` bölümü gevşek sınırı gerekçesiz kabul etmez (`sablonlar/ekran-testleri/test_ekran_testleri.py` › `test_yok_ile_kapatilir_gerekcesiz_gevsek_sinir_kirmizi`); önceden çizimin güncelliği: Ünite `kaynak-kod/liste.py --denetle`, Aday `tests/check-first-paint.cjs`, Pusula `tests/e2e/smoke.mjs` (hazır şerit = uygulamanın çizdiği), hepsi CI'da.
+**Türdeş:** Gevşek LCP sınırı kalan proje taraması: yalnız Ünite (3 sn, gerekçeli).
+**Anahtar:** LCP, açılış, bekleme zinciri, gevşek sınır, tek dosya, önceden çizim, preload, kaynak zaman çizelgesi
+
+### Hazır HTML'i uygulama yeniden çizince LCP en sona kaydı
+**Etiket:** proje=emanet, pusula-is-takip, warehouse-decision-lab · tarih=2026-12-21 · ciddiyet=dusuk · bulan=on-kontrol · uygulanir=statik, vps, worker
+**Nerede:** Emanet `web/app.js` (açılış başlığı), Pusula demo şeridi, WDL karşılama kartı (21 Aralık 2026)
+**Ne oldu:** Emanet İngilizce açılışta hazır metin 0,65 sn'de görünmesine rağmen LCP 4,4 sn ölçüldü: `app.js` başlığı `innerHTML` ile yeni öğe olarak yeniden yazıyordu ve İngilizcede alan birkaç piksel büyük çıkınca (23 424 → 23 808 px²) tarayıcı onu yeni en büyük içerik saydı; Türkçe şans eseri geçiyordu. Pusula'da hazır şerit yazı tipi gelince büyüdü ve LCP 4,5 sn'ye kaydı.
+**Kök neden:** "Görünür içerik erken geldi" yetmiyor: LCP, aynı içerik yeni öğe olarak ya da daha büyük çizildiği son ana bakar.
+**Nasıl yakalandı:** Açılış düzeltmesinden sonra ölçüm beklenen düşüşü göstermeyince LCP öğesinin zamanı ve boyutu karşılaştırıldı.
+**Düzeltme:** Emanet `hazirKoru` hazır öğeleri yerinde tutar; WDL kartın HTML'i tek yerden (`WDL.acilis.html()`) gelir; Pusula'da LCP metninin yazı tipi CSS'le birlikte önceden istenir, betik CSS'ten sonra istenir.
+**Kural:** Hazır HTML'deki ilk ekran öğesi uygulama açılınca yeni öğeyle değiştirilmez; LCP metninin yazı tipi önceden istenir.
+**Koruma:** Emanet `tests/test_acilis.py` (hazır öğe yeniden çizilmez, İngilizce hazır metin uygulamanınkiyle aynı; eski kodda kırmızı), Pusula `tests/e2e/smoke.mjs`, ortak ekran testi `kayma` bölümü (CI'da LCP sınırı).
+**Türdeş:** Hazır HTML veren öteki projeler (Ünite, Aday, Termin, Diyalog, Kıvılcım) ölçüldü; LCP öğesi ilk çizimde kalıyor.
+**Anahtar:** LCP, hazır HTML, innerHTML, yeniden çizim, yazı tipi, preload, font-display
+
 ### İki sekmede son yazan öbürünün kaydını sildi: dört projede daha (tekrar)
 **Etiket:** proje=sirdas, tesvik-laboratuvari, warehouse-decision-lab, ivme-oneri-kaizen · tarih=2026-12-20 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=statik, worker
 **Nerede:** Sırdaş `tpls()`, Teşvik taslak kaydı, WDL plan kaydı, İvme `app/report-builder.tsx` (20 Aralık 2026)
