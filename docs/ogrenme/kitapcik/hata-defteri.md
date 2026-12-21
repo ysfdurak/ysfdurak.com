@@ -7394,7 +7394,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** `projeler.json`'a gerçek adlar, olaylar ve huni; uygulamaya işlem olayları (diyalog-atolyesi #71). Panel, kayıtta adı olmayan ekranın yanına "(kayıtta adı yok)" yazar (çok sayfalı site hariç).
 **Kural:** Ekran ve olay adı kayda yazılmadan önce uygulamanın gerçekten gönderdiği paket bir kez yakalanır (tarayıcıda resmî adres yerel dosyaya yönlendirilerek); ad tahminle yazılmaz.
 **Koruma:** `ysfdurak.com/sunucu/olcum/test/proje-ayar.test.js` (her PR'da): panel özetinde kayıtta adı olmayan ekran `tanimsiz` işaretlenir; işaret panelde görünür. Gelen adın doğruluğu CI'da denetlenemez (her uygulama ayrı depoda), işaret canlı panelde fark edilmesini sağlar.
-**Türdeş:** Kıvılcım'da ekran adları elle gönderiliyor ve kayıtla eşleşiyor (kivilcim-zihin-oyunlari #33'te paket yakalanarak doğrulandı). Aday, Destek, Emanet, Arıza Defteri, Kalkan, Zimmet ve Kesit Excel'de bakılmadı; ölçüm turunun sıradaki grubu.
+**Türdeş:** Kıvılcım'da ekran adları elle gönderiliyor ve kayıtla eşleşiyor (kivilcim-zihin-oyunlari #33'te paket yakalanarak doğrulandı). Destek, Emanet ve Aday'da gönderilen ekran adları kayıtla eşleşiyordu ama işlem hiç gitmiyordu; işlem eklendi (destek-merkezi #59, emanet #73, aday_atolyesi #81), paketler tarayıcıda yakalanarak doğrulandı. Kesit Excel `uygulamaya-gecti` ve ders sayfası ekranlarını gönderiyordu, kayıtta yoktu; kardeş Kesit kayıtları gibi tamamlandı. Arıza Defteri, Kalkan ve Zimmet sitede listelenmediği için ziyaret almıyor; ölçümleri yayına alınınca yapılacak.
 **Anahtar:** ölçüm, ekran adı, otomatik ekran, hash, projeler.json, panel, Diyalog
 
 ## Belge ve içerik doğruluğu
