@@ -140,8 +140,10 @@
       ["Açtı", "ekran:home"],
       ["Bir atölye modülünü açtı", "ekran:zihin|ekran:zihin-exam|ekran:zihin-train|ekran:zihin-coach|ekran:zihin-position|ekran:mizac|ekran:mizac-candidate|ekran:rol|ekran:rol-report|ekran:rol-setup"],
       ["Bir vaka açtı", "ekran:cases"],
+      ["Vaka cevabı gönderdi", "islem:vaka_gonderdi"],
       ["Mülakat dosyasına baktı", "ekran:dossier"],
       ["Prova yaptı", "ekran:rehearsal"],
+      ["Provayı tamamladı", "islem:prova_tamamladi"],
       ["Geri bildirim verdi", "geri_bildirim"]
     ],
     "ekranlar": {
@@ -173,16 +175,22 @@
       "rol-report": "Rol: rapor",
       "rol-setup": "Rol: paket seçimi",
       "rol-content": "Rol: içerik"
+    },
+    "olaylar": {
+      "islem:vaka_gonderdi": "Vaka cevabı gönderdi",
+      "islem:prova_tamamladi": "Provayı tamamladı",
+      "islem:pozisyon_secti": "Hedef pozisyon seçti"
     }
   },
   "destek": {
     "ad": "Destek Merkezi (demo)",
     "adres": "https://destek.ysfdurak.com",
     "huni": [
-      ["Demoyu açtı", "ekran:overview"],
-      ["Destek kayıtlarına baktı", "ekran:supports"],
-      ["Onay kutusunu açtı", "ekran:approvals"],
-      ["Raporlara baktı", "ekran:reports"],
+      ["Açtı", "oturum:basla"],
+      ["Destek kaydı girdi", "islem:support|islem:supportBatch"],
+      ["Onay kutusuna baktı", "ekran:approvals"],
+      ["Onayladı ya da reddetti", "islem:decision_approved|islem:decision_rejected"],
+      ["Rapora baktı", "ekran:reports"],
       ["Geri bildirim verdi", "geri_bildirim"]
     ],
     "ekranlar": {
@@ -197,17 +205,34 @@
       "history": "Geçmiş",
       "definitions": "Tanımlar",
       "settings": "Ayarlar"
+    },
+    "olaylar": {
+      "islem:support": "Destek kaydı girdi",
+      "islem:supportBatch": "Toplu destek girdi",
+      "islem:decision_approved": "Onayladı",
+      "islem:decision_rejected": "Reddetti",
+      "islem:import": "Puantaj aktardı",
+      "islem:cancel": "Kaydı iptal etti",
+      "islem:window": "Dönem açtı",
+      "islem:closeWindow": "Dönem kapattı",
+      "islem:settings": "Ayarları değiştirdi",
+      "islem:rules": "Kuralları çalıştırdı",
+      "islem:definition": "Tanım ekledi/değiştirdi",
+      "islem:orgLevels": "Organizasyon seviyesi",
+      "islem:deleteOrgUnit": "Organizasyon birimi sildi",
+      "islem:rol_degistirdi": "Rol değiştirerek denedi"
     }
   },
   "emanet": {
     "ad": "Emanet + Usta",
     "adres": "https://emanet.ysfdurak.com",
     "huni": [
-      ["Açtı", "ekran:genel"],
-      ["Çağrı açma ekranına geçti", "ekran:cagri"],
+      ["Açtı", "oturum:basla"],
+      ["Çağrı açtı", "islem:cagri"],
+      ["Çağrıyı işledi (işleme al, aktar, kapat)", "islem:cagri_isleme-al|islem:cagri_aktar|islem:cagri_kapat"],
       ["Risk haritasına baktı", "ekran:risk"],
-      ["\"Ya giderse?\" denedi", "ekran:giderse"],
-      ["Eğitim planına baktı", "ekran:plan"],
+      ["Ya giderse? simülasyonu", "islem:ya-giderse|ekran:giderse"],
+      ["Devir başlattı", "islem:devir-sureci"],
       ["Geri bildirim verdi", "geri_bildirim"]
     ],
     "ekranlar": {
@@ -225,6 +250,34 @@
       "degisim": "Değişimler",
       "ekibim": "Kendi verinle dene",
       "nasil": "Nasıl çalışır"
+    },
+    "olaylar": {
+      "islem:oturum": "Giriş yaptı",
+      "islem:cagri": "Çağrı açtı",
+      "islem:cagri_kendin-cozdu": "Önerilen çözümle kendi çözdü",
+      "islem:cagri_isleme-al": "Çağrıyı işleme aldı",
+      "islem:cagri_aktar": "Çağrıyı aktardı",
+      "islem:cagri_kapat": "Çağrıyı kapattı",
+      "islem:cagri_soru": "Açana soru sordu",
+      "islem:cagri_mudur-karari": "Müdür kararı verdi",
+      "islem:mesaj_cevap": "Mesaja cevap verdi",
+      "islem:ya-giderse": "Ya giderse? simülasyonu",
+      "islem:devir-sureci": "Devir başlattı",
+      "islem:devir-sureci_ilerlet": "Devri ilerletti",
+      "islem:devir-sureci_gorusme": "Devir görüşmesi kaydetti",
+      "islem:devir-sureci_kapat": "Devri kapattı",
+      "islem:egitim-plani": "Eğitim planı çıkardı",
+      "islem:izin_kaydet": "İzin kaydetti",
+      "islem:otomasyon_senaryo": "Otomasyon senaryosu denedi",
+      "islem:otomasyon_recete": "Otomatik çözüm taslağı",
+      "islem:otomasyon_recete_devreye-al": "Otomatik çözümü devreye aldı",
+      "islem:otomasyon_ise-giris": "İşe giriş otomasyonu",
+      "islem:otomasyon_isten-cikis": "İşten çıkış otomasyonu",
+      "islem:model_egit": "Modeli yeniden eğitti",
+      "islem:paylastirma": "Paylaştırmayı açtı/kapattı",
+      "islem:cihazlar_envanter": "Cihaz envanteri yükledi",
+      "islem:dokum_analiz": "Bakım dökümü analiz etti",
+      "islem:sifirla": "Demoyu sıfırladı"
     }
   },
   "ariza": {
@@ -419,7 +472,7 @@
   "kesit-powerbi": {"ad": "Kesit Power BI", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
   "kesit-python": {"ad": "Kesit Python", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
   "kesit-istatistik": {"ad": "Kesit İstatistik", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
-  "kesit-excel": {"ad": "Kesit Excel", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı açtı", "oturum:basla"], ["Bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa"}, "olaylar": {}},
+  "kesit-excel": {"ad": "Kesit Excel", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
   "kesit": {"ad": "Kesit ana sayfası", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Ana sayfayı açtı", "oturum:basla"], ["Bir uygulamaya geçti", "*gecis"]], "ekranlar": {"ana": "Ana sayfa"}},
   "site": {
     "ad": "ysfdurak.com (site)",
