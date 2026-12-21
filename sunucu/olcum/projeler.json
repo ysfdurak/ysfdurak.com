@@ -55,7 +55,26 @@
   "diyalog": {
     "ad": "Diyalog Atölyesi",
     "adres": "https://diyalog.ysfdurak.com",
-    "ekranlar": { "oturum": "Konuşma", "rapor": "Rapor", "ornek": "Örnek konuşma" }
+    "huni": [
+      ["Açtı", "oturum:basla"],
+      ["Örnek oturuma baktı ya da senaryo başlattı", "islem:ornek|islem:senaryo_basladi"],
+      ["Senaryo başlattı", "islem:senaryo_basladi"],
+      ["Soru sordu", "islem:soru_sordu"],
+      ["Konuşmayı bitirip rapor aldı", "islem:tamamladi"],
+      ["Geri bildirim verdi", "geri_bildirim"]
+    ],
+    "ekranlar": {
+      "ana": "Senaryolar",
+      "ana_oturum": "Konuşma",
+      "ana_rapor": "Rapor",
+      "ana_ornek": "Örnek konuşma"
+    },
+    "olaylar": {
+      "islem:senaryo_basladi": "Senaryo başlattı",
+      "islem:soru_sordu": "Soru sordu",
+      "islem:tamamladi": "Konuşmayı bitirdi (rapor)",
+      "islem:ornek": "Örnek oturuma baktı"
+    }
   },
   "is-etudu": {
     "ad": "Video İş Etüdü (web)",
@@ -98,7 +117,21 @@
   "kivilcim": {
     "ad": "Kıvılcım",
     "adres": "https://kivilcim.ysfdurak.com",
-    "ekranlar": { "home": "Bugün", "games": "Oyun kütüphanesi", "progress": "Yolculuğum", "favorites": "Favorilerim", "oyun": "Oyun oynarken" }
+    "huni": [
+      ["Açtı", "oturum:basla"],
+      ["Oyun başlattı", "islem:oyun_basladi"],
+      ["Bir oyunu bitirdi", "islem:oyun_bitirdi"],
+      ["Üç oyunluk seansı tamamladı", "islem:seans_tamamladi"],
+      ["Geri bildirim verdi", "geri_bildirim"]
+    ],
+    "ekranlar": { "home": "Bugün", "games": "Oyun kütüphanesi", "progress": "Yolculuğum", "favorites": "Favorilerim", "oyun": "Oyun oynarken" },
+    "olaylar": {
+      "islem:oyun_basladi": "Oyun başlattı",
+      "islem:oyun_bitirdi": "Oyunu bitirdi",
+      "islem:seans_tamamladi": "Seansı tamamladı",
+      "islem:favori": "Favoriye ekledi/çıkardı",
+      "islem:karisim": "Kendi karışımını açtı"
+    }
   },
   "aday": {
     "ad": "Aday Atölyesi",

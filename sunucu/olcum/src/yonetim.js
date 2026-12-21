@@ -171,7 +171,7 @@ export function projeSayfasi(ad, s) {
     .join('');
   const bos = (n, m) => `<tr><td colspan="${n}" class="alt">${m}</td></tr>`;
   const ekranlar = s.ekranlar.length
-    ? s.ekranlar.map((e) => `<tr><td>${kac(e.ad)}</td><td class="sag">${e.kisi}</td><td class="sag">${e.goruntulenme}</td><td class="sag">${e.ortSn}</td><td class="sag">${e.toplamDk}</td></tr>`).join('')
+    ? s.ekranlar.map((e) => `<tr><td>${kac(e.ad)}${e.tanimsiz ? ' <span class="alt" title="Bu ad projeler.json → ekranlar listesinde yok: gelen ad ile kayıttaki ad eşleşmiyor olabilir.">(kayıtta adı yok)</span>' : ''}</td><td class="sag">${e.kisi}</td><td class="sag">${e.goruntulenme}</td><td class="sag">${e.ortSn}</td><td class="sag">${e.toplamDk}</td></tr>`).join('')
     : bos(5, 'Henüz ekran verisi yok.');
   const olaylar = s.olaylar.length
     ? s.olaylar.map((o) => `<tr><td>${kac(o.ad)}</td><td class="sag">${o.kisi}</td><td class="sag">${o.adet}</td></tr>`).join('')
