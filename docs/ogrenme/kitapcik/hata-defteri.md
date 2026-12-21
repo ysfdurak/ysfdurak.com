@@ -7325,6 +7325,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Bütün depolarda arandı: genel Node etiketi kalan depo yok (on beş Dockerfile 26.15.1); Dependabot docker'ı olmayan dokuz depo: aday_atolyesi, ariza-defteri, destek-merkezi, diyalog-atolyesi, ivme-oneri-kaizen, kalkan, nabiz, pusula-is-takip, zimmet (ayrı PR'lar bekliyor; tarama haftalık bulgu verir).
 **Anahtar:** Docker, taban imaj, node etiketi, yama sürümü, Dependabot docker, önbellek, CVE-2026-143945
 
+### Artifact'teki sayfa depoya işlenmeden güncellendi; depo ile yayın ayrıştı
+**Etiket:** proje=unite-atolyesi · tarih=2026-12-21 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
+**Nerede:** unite-atolyesi `uygulama/index.html` ve `kaynak-kod/app.js`; claude.ai'deki Ünite Atölyesi artifact'i
+**Ne oldu:** Yayındaki sayfada prova, yazılı cevap, kart destesi, konu çipleri, proje oyunları ve konu noktası denetimi vardı, depoda yoktu. Depodaki CSP, yerel KaTeX/Figtree ve yeni pdf.js de yayında yoktu. Depodan yayımlansaydı kullanıcının kullandığı özellikler silinecekti.
+**Kök neden:** Başka bir oturum sayfayı doğrudan artifact'e yayımladı, değişikliği depoya işlemedi. Artifact depodan bağımsız sürüm tutuyor; ikisini karşılaştıran adım yoktu.
+**Nasıl yakalandı:** Güncellik radarı uygulamasında yayımlamadan önce yayındaki sayfa okunup depodaki sürümle karşılaştırılırken.
+**Düzeltme:** Yayındaki satır içi betikten app.js çıkarıldı, c2e7927 tabanıyla üç yollu birleştirildi, dış kaynaklar yine yerel yapıldı (unite-atolyesi #11). Birleşik sürüm testlerden ve görüntüleyici denetiminden sonra yayımlandı.
+**Kural:** Artifact olarak yayımlanan bir projede yayımlamadan önce yayındaki sayfa okunur ve depodaki derlemeyle karşılaştırılır; fark depoya işlenmeden yayımlanmaz. Sayfa her yayımda depodan derlenir, artifact'te elle düzenlenmez.
+**Koruma:** Otomatikleşmiyor: artifact'e yalnız Claude oturumundan erişiliyor, CI yayındaki sayfayı okuyamıyor. İş akışı: Artifact aracı yayındaki sürümü okumadan yayımı reddediyor ve farkı gösteriyor; o fark depoyla karşılaştırılır.
+**Türdeş:** Artifact olarak yayımlanan öteki projeler bu oturumda denetlenmedi.
+**Anahtar:** artifact, yayın ayrışması, depo ile yayın farkı, üç yollu birleştirme, ünite atölyesi
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı
