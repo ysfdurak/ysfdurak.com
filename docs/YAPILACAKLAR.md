@@ -16,15 +16,10 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Açık PR listesi ilk eşitlemede buraya yazılır.
 <!-- oto:pr-listesi bitti -->
 - **Otopano deposu yok:** https://github.com/new → ad `otopano`, Public, boş. Sonra Claude'a "otopano gönder" de (kod 1 Aralık'tan beri zip'te bekliyor). <!-- oto: depo ysfdurak/otopano -->
-- **İngilizce Atölyesi kurum paketi:** https://github.com/ysfdurak/ingilizce-ogrenme-atolyesi/actions/workflows/kurum-paketi.yml → Run workflow (main). <!-- oto: calisma ysfdurak/ingilizce-ogrenme-atolyesi kurum-paketi.yml sonra=2026-12-01 -->
 
 ## 3. Sunucu (VPS)
 
-- **Kendiliğinden güncellemeyi kur (bir kez):** Bundan sonra birleşen her değişiklik 5 dakika içinde canlıya çıkar, elle `kurulum-*.sh` gerekmez. Sunucuya bağlan (`ssh yusuf@vmi3749736.contaboserver.net`) ve çalıştır:
-  ```bash
-  cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh
-  ```
-  `sudo` şifreni bir kez sorar. Sonda "Güncelleyici kuruldu" ve proje tablosu çıkmalı; telefona "Güncelleyici deneme bildirimi" gelir. "SORUN" satırı çıkarsa Claude'a yapıştır. İlk turda geride kalan projeler (ör. Destek'in vardiya+saat sürümü) kendiliğinden kurulur.
+Şu an sunucuda bekleyen iş yok. (21 Aralık 2026: kendiliğinden güncelleyici kuruldu; birleşen değişiklik 5 dakika içinde canlıya çıkar.)
 
 ## 4. Hesap ve servis ayarları
 
