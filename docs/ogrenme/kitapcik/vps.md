@@ -178,7 +178,7 @@ ssh ysf "sudo apt update && sudo apt upgrade -y"
 
 ### Projeyi sunucuda güncellemek
 **Nerede:** PowerShell'den tek komut ya da sunucuda
-**Ne işe yarar:** Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak.
+**Ne işe yarar:** Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. 21 Aralık 2026'dan beri bunu `ysf-guncelle` kendisi yapar (aşağıda); elle yol bakımda ve ilk kurulumda kullanılır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak.
 **Nasıl:**
 ```powershell
 # Senin sunucunda: kurulum betiği hem ilk kurulum hem güncellemedir (tekrar çalıştırmak güvenli)
@@ -195,6 +195,29 @@ curl -fsS https://emanet.ysfdurak.com/healthz
 **Senaryo:** Güncellemeden sonra site 502 veriyor. Sırayla neye bakarsın? → `sudo docker ps` (kap ayakta mı, yeniden başlayıp duruyor mu), `sudo docker logs --tail 50 <kap>` (açılış hatası: eksik ayar, veritabanı), kap ayaktaysa Caddy'nin onu bulup bulamadığı (aynı ağda mı, adı doğru mu). Hızlı geri dönüş: `git checkout <önceki commit>` ve yeniden derle.
 **Akış:** git pull (yeni kod) → docker compose up -d --build (yeni imaj, kap yeniden oluşur) → docker logs (açılış hatası var mı) → curl /healthz (200 mü) → sorun varsa önceki commit'e dön ve yeniden derle
 **Anahtar:** git pull, up -d --build, docker logs, healthz
+
+### Kendiliğinden güncelleme (ysf-guncelle)
+**Nerede:** `/usr/local/bin/ysf-guncelle` (kaynağı `sunucu/guncelle/guncelle.py`), liste `sunucu/guncelle/projeler.txt`, cron `/etc/cron.d/ysf-guncelle`, kurulum `bash ~/ysfdurak.com/sunucu/kurulum-guncelle.sh`
+**Ne işe yarar:** PR birleşince elle `kurulum-<proje>.sh` çalıştırma işini sunucu kendisi yapar. 5 dakikada bir GitHub'da yeni commit var mı bakar; testleri yeşilse projenin kendi kurulum betiğini çalıştırır, kabın Docker sağlık denetimi `healthy` olmazsa eski imaja döner ve telefona haber verir.
+**Senin projelerinde:** 21 Aralık 2026'da "manueli bırakalım" kararıyla geldi; pilotlar dahil 11 VPS servisi (Arıza, Nabız Analiz, Nabız, Destek, Diyalog, Emanet, Kalkan, Pusula, Termin, Zimmet, ölçüm). Tetikçinin GitHub anahtarını ve nöbetçinin ntfy konusunu kullanır; yeni anahtar ya da açık port yok.
+**Nasıl:**
+```bash
+sudo ysf-guncelle durum          # her projenin kurulu sürümü ve son sonuç
+sudo ysf-guncelle simdi destek   # beklemeden kur (test sonucuna bakmaz)
+sudo ysf-guncelle durdur         # bakım yaparken kendiliğinden kurulumu durdur; açmak: devam
+sudo tail -50 /var/lib/ysf-guncelle/kayit/<proje>-<zaman>.log   # bir kurulumun tam çıktısı
+```
+**Neden böyle:**
+- *Çekme, itme değil:* GitHub Actions SSH ile sunucuya bağlanıp kurabilirdi. Ama SSH anahtarı GitHub'a konurdu; depoya ya da bir iş akışına sızan biri sunucuda komut çalıştırırdı. Sunucunun kendisinin bakması dışarıya hiçbir kapı açmaz. Bedeli: en çok 5 dakika gecikme.
+- *Test kapısı:* Commit bir PR'dan geldiyse PR'ın testleri, doğrudan main'e geldiyse main koşusu yeşil olmalı. PR zaten yeşilken birleştiği için çoğu zaman beklemeden kurulur. Paket, sürüm ve durum iş akışları beklenmez (kurulumla ilgisi yok, uzun sürer).
+- *Aynı betik:* Elle ne yapılıyorsa otomatik de onu yapar (`kurulum-<proje>.sh`, yusuf olarak). İki ayrı yol olsaydı biri eskirdi.
+- *Geri dönüş imajla, git'le değil:* Kurulumdan önce kabın imaj kimliği not edilir; yeni kap sağlıksızsa eski imaj kabın imaj adına geri etiketlenip `up -d --no-build` ile başlatılır. Derleme gerekmediği için saniyeler sürer ve depo dalına dokunulmaz.
+- *Altyapıda durur:* Her kurulum betiği Caddy'yi yeniden başlatır. `sunucu/altyapi/` değiştiyse bozuk bir Caddyfile bütün siteleri düşürebilir; o yüzden bütün kurulumlar durur, telefona "altyapıyı elle kur" gelir.
+- *İlk kurulum elle:* Diyalog ve Pusula ilk kurulumda soru sorar, `.env` yazılır. Sunucuda dizini ve kabı olmayan proje atlanır.
+**Dikkat:** Geri dönüş kodu geri alır, veriyi almaz. Yeni sürüm veritabanı biçimini değiştirip sonra çöktüyse eski imaj yeni biçimli veriyle açılır; böyle bir değişiklik (göç) içeren PR'dan önce `sudo ysf-guncelle durdur`, `sudo ysf-yedek`, sonra elle kur. Şifresiz izin yalnız `docker` içindir (`/etc/sudoers.d/ysf-guncelle`); yusuf zaten docker grubunda olduğundan yeni yetki açılmaz.
+**Senaryo:** Destek'e birleşen PR'dan sonra telefona "destek kurulamadı, eski sürüme dönüldü" geldi. Ne yaparsın? → Site eski sürümle çalışıyor, acele yok. `sudo ysf-guncelle durum` ile nedeni gör (ör. `true unhealthy`), kayıt dosyasının son satırlarına ve `sudo docker logs --tail 50 destek`'e bak. Düzeltme PR'ı birleşince kendiliğinden yeniden denenir; aynı bozuk commit tekrar denenmez. Sence neden tekrar denenmiyor? (İpucu: 5 dakikada bir derlemek, her seferinde siteyi birkaç saniye kesmek.)
+**Akış:** cron (5 dk) → ysfdurak.com'u çek (altyapı değiştiyse dur) → her proje: GitHub'daki son commit ≠ sunucudaki → test kapısı yeşil → eski imaj kimliğini not et → `kurulum-<proje>.sh` → `healthy` mi? → evet: haber (düşük öncelik) / hayır: eski imaja dön, commit'i kötü işaretle, haber (yüksek öncelik)
+**Anahtar:** ysf-guncelle, çekme tabanlı dağıtım, test kapısı, imajla geri dönüş, durdur/devam
 
 ### Servisler: systemctl ve journalctl
 **Nerede:** Sunucuda

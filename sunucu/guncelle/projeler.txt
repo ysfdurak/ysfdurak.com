@@ -1,0 +1,13 @@
+# ysf-guncelle: sunucuda kendiliğinden güncellenen projeler. Sıra kurulum sırasıdır (Nabız, Arıza ve Nabız Analiz'e bağlı).
+# ad            depo               dizin (ev altında)   betik (sunucu/ altında)  kap            compose (dizine göre)               yol (yalnız bu yol değişince)
+ariza           ariza-defteri      ariza-defteri        kurulum-ariza.sh         ariza-defteri  deploy/docker-compose.ortak.yml
+nabiz-analiz    nabiz-analiz       nabiz-analiz         kurulum-nabiz-analiz.sh  nabiz-analiz   deploy/docker-compose.ortak.yml
+nabiz           nabiz              nabiz                kurulum-nabiz.sh         nabiz          deploy/docker-compose.ortak.yml
+destek          destek-merkezi     destek-merkezi       kurulum-destek.sh        destek         deploy/docker-compose.ortak.yml
+diyalog         diyalog-atolyesi   diyalog-atolyesi     kurulum-diyalog.sh       diyalog        deploy/docker-compose.ortak.yml
+emanet          emanet             emanet               kurulum-emanet.sh        emanet         deploy/docker-compose.ortak.yml
+kalkan          kalkan             kalkan               kurulum-kalkan.sh        kalkan         deploy/docker-compose.ortak.yml
+pusula          pusula-is-takip    pusula-is-takip      kurulum-pusula.sh        pusula         deploy/docker-compose.ortak.yml
+termin          termin-olasiligi   termin-olasiligi     kurulum-termin.sh        termin         deploy/docker-compose.ortak.yml
+zimmet          zimmet             zimmet               kurulum-zimmet.sh        zimmet         deploy/docker-compose.ortak.yml
+olcum           ysfdurak.com       ysfdurak.com         kurulum-olcum.sh         olcum          sunucu/olcum/compose.yml            sunucu/olcum/
