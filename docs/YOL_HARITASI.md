@@ -225,6 +225,8 @@ Sıra: yalın ölçüm (şablon + ilk üç saha projesi: Zimmet, Nabız, Kalkan)
 | 5 | MCP kapısı | 2 | Kişiye bağlı anahtar, veri notu, kesilen yanıtta toplam, bilinmeyen değerde hata, çift kayıt penceresi |
 | 6 | Rol ve yetki | – | `docs/ROLLER.md` tablosu, kapsam, PIN doğrulaması |
 
+**Durum (21 Aralık 2026):** Paket 1 (içe aktarma) hazır: `sablonlar/ice-aktarma/` (JS `ice-aktarma.mjs` ve Python `ice_aktarma.py`, sürüm 1.0.0; iki uygulama aynı vaka dosyasıyla sınanıyor, CI'da). Kopyalar `esitle.sh` ile; `kopya-sapma` kuralı kopyayı `lib/` altında da izliyor. **Sıradaki:** projeleri pakete taşımak (henüz hiçbiri taşınmadı). Taşıma sırası kör test sırası; tohum kodun alındığı projeler (Kıyas, ShiftFlow, Termin, Destek, İvme, Kalkan, WDL) kendi içe aktarma kodunu silip paketi kullanır, projeye özgü doğrulama projede kalır. Sonra paket 2 (arayüz parçaları).
+
 **Kural:** Ortak pakette olan bir konuda proje içinde ayrı kod yazılmaz; hata önce pakette düzeltilir, sonra `esitle.sh` ile yayılır.
 
 ## Kurum kiti standardı (kör testle paralel)
