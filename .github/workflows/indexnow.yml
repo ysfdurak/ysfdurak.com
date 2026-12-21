@@ -16,13 +16,28 @@ permissions:
   contents: read
 
 jobs:
-  bildir:
-    # Yalnız Cloudflare'in başarılı derlemesi ve yalnız varsayılan dal (cf-derleme.yml ile aynı süzgeç)
+  tetikle:
+    # check_run olayında önbellek yazılamıyor ("token has no writable scopes", 21 Aralık 2026): özet dosyası kaybolur,
+    # her yayında bütün sayfalar yeniden bildirilirdi. Bu iş yalnız asıl işi main üzerinde workflow_dispatch ile başlatır.
+    # Süzgeç: yalnız Cloudflare'in başarılı derlemesi ve yalnız varsayılan dal (cf-derleme.yml ile aynı).
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (startsWith(github.event.check_run.name, 'Workers Builds') &&
+      github.event_name == 'check_run' &&
+      startsWith(github.event.check_run.name, 'Workers Builds') &&
       github.event.check_run.conclusion == 'success' &&
-      github.event.check_run.check_suite.head_branch == github.event.repository.default_branch)
+      github.event.check_run.check_suite.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Bildirimi main üzerinde başlat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run indexnow.yml --ref "${{ github.event.repository.default_branch }}" -R "${{ github.repository }}"
+
+  bildir:
+    # Yalnız workflow_dispatch: bu olayda dal belli, özet dosyası önbelleğe yazılabilir
+    if: github.event_name == 'workflow_dispatch'
     # İş düzeyinde: süzgece takılıp atlanan çalıştırmalar bekleyen bildirimi iptal etmesin
     concurrency:
       group: indexnow
