@@ -147,6 +147,40 @@ class ExcelComYukleme(unittest.TestCase):
         self.assertEqual(self.bul('# $wb.RefreshAll() burada yapılmaz: kullanıcı Veri > Tümünü Yenile der\n$wb.Queries.Add("Satis", $m)\n'), set())
 
 
+class OlayDongusu(unittest.TestCase):
+    """Hata defteri "Ara katman küresel kilidi olay döngüsünde bekledi: statik dosyalar bile durdu" (Emanet, 20 Aralık 2026)."""
+    def bul(self, icerik, ad='uygulama/api.py'):
+        return {y for k, y in kurallar({ad: icerik}) if k == 'olay-dongusu'}
+
+    def test_async_icinde_kilit_yakalanir(self):
+        self.assertEqual(self.bul('import threading\nKILIT = threading.RLock()\n\nasync def ara(scope):\n    with KILIT:\n        k = oku()\n'),
+                         {'uygulama/api.py:5'})
+
+    def test_kilit_alan_islevin_async_cagrisi_yakalanir(self):
+        kod = ('def yerel_mi():\n    with KILIT:\n        return oku()\n\n'
+               'async def ara(scope):\n    if yerel_mi():\n        pass\n')
+        self.assertEqual(self.bul(kod), {'uygulama/api.py:6'})
+
+    def test_scrypt_ve_sleep_yakalanir(self):
+        self.assertEqual(self.bul('import hashlib, time\nasync def gir(i):\n    hashlib.scrypt(b"x", salt=b"y", n=2, r=1, p=1)\n    time.sleep(1)\n'),
+                         {'uygulama/api.py:3', 'uygulama/api.py:4'})
+
+    def test_is_parcaciginda_ic_islevde_izinli_ve_testte_serbest(self):
+        kod = ('def yerel_mi():\n    with KILIT:\n        return oku()\n\n'
+               'async def ara(scope):\n    await run_in_threadpool(yerel_mi)\n    def ic():\n        with KILIT:\n            pass\n'
+               '    async with asyncio_kilidi:\n        pass\n\n'
+               'async def yasam(app):   # olay-dongusu-izinli: açılış\n    with KILIT:\n        isit()\n')
+        self.assertEqual(self.bul(kod), set())
+        self.assertEqual(self.bul('async def ara():\n    with KILIT:\n        pass\n', 'tests/test_api.py'), set())
+
+    def test_node_scryptsync_yakalanir_isaretli_serbest(self):
+        self.assertEqual(self.bul("import { scryptSync } from 'node:crypto';\nconst d = (p, t) => scryptSync(p, t, 64);\n", 'server/app.js'),
+                         {'server/app.js:2'})
+        self.assertEqual(self.bul("const o = (p, t) => scryptSync(p, t, 64); // olay-dongusu-izinli: yalnız parola konurken\n"
+                                  "// scryptSync( yorumda geçer\n", 'server/app.js'), set())
+        self.assertEqual(self.bul("const o = scryptSync(p, t, 64);\n", 'tools/tohum.mjs'), set())
+
+
 class FfmpegStdin(unittest.TestCase):
     """Hata defteri "Arka planda ffmpeg hiç bitmedi" (İngilizce Atölyesi tools/dogal-ses.py)."""
     def bul(self, icerik, ad='tools/ses.py'):
