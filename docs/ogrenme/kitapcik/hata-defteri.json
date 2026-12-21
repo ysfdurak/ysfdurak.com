@@ -16535,13 +16535,13 @@
    ],
    "tarih": "2026-12-21",
    "ciddiyet": "dusuk",
-   "bulan": "ci",
+   "bulan": "ci-test",
    "uygulanir": [
     "hepsi"
    ],
    "tekrar": false,
    "kural": "Rastgele kullanım adımı kendi önkoşulunu kendisi kurar; hiçbir adımın yapılıp yapılmaması seçilen yola bağlı olmaz. Yeni adım en az üç tohumla denenir.",
-   "koruma": "Ortak ekran testi \"eylem hiç yapılamadı\" bulgusunu zaten veriyor; bu kayıt kuralı yazar. Diğer projelerin `ekran.json` adımları bir sonraki kör test turunda bu gözle taranacak.",
+   "koruma": "Ortak ekran testi \"eylem hiç yapılamadı\" bulgusunu zaten veriyor; tohum tarihten geldiği için başka bir gün yine yakalar.",
    "anahtar": [
     "ekran testi",
     "rastgele",
