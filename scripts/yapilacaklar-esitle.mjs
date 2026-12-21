@@ -39,8 +39,19 @@ for (const depo of DEPOLAR) {
   try {
     const liste = await gh(`/repos/${SAHIP}/${depo}/pulls?state=open&per_page=100`);
     if (!liste) { bakilamayanDepo.push(depo); continue; }
-    for (const p of liste) prler.push({ depo, no: p.number, baslik: p.title, url: p.html_url, acildi: p.created_at, yazar: p.user?.login || '', taslak: !!p.draft });
+    for (const p of liste) prler.push({ depo, no: p.number, baslik: p.title, url: p.html_url, acildi: p.created_at, yazar: p.user?.login || '', taslak: !!p.draft, dal: p.head?.ref || '', sha: p.head?.sha || '' });
   } catch (e) { console.log(`! ${depo}: ${e.message}`); bakilamayanDepo.push(depo); }
+}
+
+// 1b. Her PR'ın test durumu (grup satırında "7 yeşil, 1 kırmızı" görünsün; toplu onay buna bakarak verilir).
+for (const p of prler) {
+  try {
+    const r = await gh(`/repos/${SAHIP}/${p.depo}/commits/${p.sha}/check-runs?per_page=100`);
+    const kosular = r?.check_runs || [];
+    if (!kosular.length) continue;
+    if (kosular.some((k) => k.status !== 'completed')) p.durum = 'bekliyor';
+    else p.durum = kosular.every((k) => ['success', 'skipped', 'neutral'].includes(k.conclusion)) ? 'yesil' : 'kirmizi';
+  } catch { /* durum bilinmiyor: satırda gösterilmez */ }
 }
 
 // 2. İşaretli maddeler
