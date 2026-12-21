@@ -3899,7 +3899,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** BRIEF adım 7, dosya listesi.
 **Düzeltme:** Bu PR'da yapılmadı, bilinçli ertelendi: ayar her bölüm için ekran seçimi ve beklenen değer ister (Destek Merkezi'nde de ayrı PR'a bırakıldı); 3 ekranlık demoda yarım saatlik iş. Projenin kendi Playwright testleri (`test_web_*.py`, 35 civarı) dil, düzen ve indirilen dosyanın büyük kısmını zaten kapsıyor.
 **Kural:** Ekran testi şablonu eklenen her projede `ekran.json` da yazılır ve CI'da koşar; kopya şablonla eşit tutulur.
-**Koruma:** `shiftflow/tests/ekran/ekran.json`, CI `web.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
+**Koruma:** `ShiftFlow/tests/ekran/ekran.json`, CI `web.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, ekran.json, eksik koruma
 
 ### ShiftFlow: formülde taşan sayı (1e308 × 10) sessizce boş hücre oluyor

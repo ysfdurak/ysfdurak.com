@@ -8536,7 +8536,7 @@
    ],
    "tekrar": false,
    "kural": "Ekran testi şablonu eklenen her projede `ekran.json` da yazılır ve CI'da koşar; kopya şablonla eşit tutulur.",
-   "koruma": "`shiftflow/tests/ekran/ekran.json`, CI `web.yml` › \"Ortak ekran testi\" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).",
+   "koruma": "`ShiftFlow/tests/ekran/ekran.json`, CI `web.yml` › \"Ortak ekran testi\" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).",
    "anahtar": [
     "ekran testi",
     "ekran.json",
