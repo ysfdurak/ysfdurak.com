@@ -90,6 +90,7 @@ for p in yuklu:
     satirlar.append("")
 # MCP katmanı (senaryolar/mcp.js): asistan yükü, web yüküyle aynı anda
 mcp_satir = []
+mcp_uyari = []
 for p in acik:
     f = S / p / "mcp.json"
     if not f.exists():
@@ -98,12 +99,18 @@ for p in acik:
         m = json.load(open(f))["metrics"]
         sure, hata = m.get("mcp_sure", {}), m.get("mcp_hata", {})
         boy = m.get("mcp_boyut", {})
+        oran = hata.get("value", hata.get("rate", 0))
+        # 429 hata sayılmaz (senaryolar/mcp.js); burada kalan 5xx, bozuk yanıt ya da aracın reddettiği çağrıdır. Yirmide birden
+        # fazlası araç listesinin geçersiz olduğunu ya da ucun çalışmadığını gösterir (Termin, 20 Aralık 2026: %48, kimse görmedi).
+        if oran > 0.05:
+            mcp_uyari.append(f"**GEÇERSİZ ÖLÇÜM · {p} MCP:** çağrıların %{round(100 * oran, 1)}'i hata döndü (ayrıntı {p}/mcp.txt). projeler.json → mcp.araclar argümanlarını aracın şemasıyla karşılaştır.")
+            (S / f"gecersiz-{p}-mcp.txt").write_text(f"MCP hata oranı {oran}\n")
         mcp_satir.append(f"| {p} | {int(m.get('http_reqs', {}).get('count', 0))} | {round(sure.get('med', 0))} ms | {round(sure.get('p(95)', 0))} ms | "
                          f"{round(sure.get('max', 0))} ms | %{round(100 * hata.get('value', hata.get('rate', 0)), 2)} | {int(m.get('mcp_sinir', {}).get('count', 0))} | {round(boy.get('max', 0))} |")
     except Exception as e:
         mcp_satir.append(f"| {p} | okunamadı ({e}) | | | | | | |")
 if mcp_satir:
-    satirlar += ["### MCP asistanları (web yüküyle aynı anda)", "", "| Proje | İstek | p50 | p95 | En uzun | Hata | 429 (sınır) | En büyük yanıt (karakter) |", "|---|---|---|---|---|---|---|---|"] + mcp_satir + [""]
+    satirlar += ["### MCP asistanları (web yüküyle aynı anda)", "", "| Proje | İstek | p50 | p95 | En uzun | Hata | 429 (sınır) | En büyük yanıt (karakter) |", "|---|---|---|---|---|---|---|---|"] + mcp_satir + [""] + [x for u in mcp_uyari for x in (u, "")]
 aj = S / "ajan" / "rapor.json"
 if aj.exists():
     try:

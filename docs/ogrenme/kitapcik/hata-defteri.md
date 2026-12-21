@@ -6673,6 +6673,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Gece testi Termin'in MCP yolunu geçersiz çağrıyla ölçtü, %48 hata yeşil göründü
+**Etiket:** proje=ysfdurak.com, termin-olasiligi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=mcp
+**Nerede:** `sablonlar/kurum-paketi/yuk/ortak/projeler.json` → termin `mcp.araclar`; `ozet.py` (22 Aralık 2026)
+**Ne oldu:** 20 Aralık gecesinde Termin'in MCP çağrılarının %44,8'i (tek) ve %47,7'si (komşu) hata döndü, iş yeşil bitti. Uygulamada sorun yoktu: listedeki dört çağrının ikisi `proje_yukle`'ye olmayan `ornek` alanını veriyor, zorunlu `ad` alanını vermiyordu. Yani yolun yarısı hiç ölçülmemişti.
+**Kök neden:** Araç listesi gerçek sunucuda denenmeden yazıldı; MCP hata oranı özet tabloda duruyordu ama hiçbir eşiğe bağlı değildi.
+**Nasıl yakalandı:** Sitedeki yük metni güncellenirken gece günlüğündeki tablo okundu; dört çağrı yerelde tek tek denendi, ikisi "Invalid arguments" döndü.
+**Düzeltme:** İki çağrı `bitis_olasiligi` ile değişti (yerelde ikisi de geçerli sonuç verdi).
+**Kural:** Yük testine eklenen her çağrı önce tek başına çalıştırılıp geçerli yanıt verdiği görülür; tabloda yazan her hata oranının işi kırmızıya çeviren bir eşiği olur.
+**Koruma:** `ozet.py`: MCP hatası %5'i aşarsa "GEÇERSİZ ÖLÇÜM" yazılır ve iş kırmızı biter; testi `sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py` → `McpHataOrani`, her PR'da `site-kontrolu.yml`.
+**Türdeş:** Gece testinde MCP yükü olan öteki projelerin (Kalkan, Zimmet, Nabız, Emanet, Arıza Defteri, Diyalog) aynı gecedeki hata oranı %0; yalnız Termin'de vardı.
+**Anahtar:** MCP, yük testi, hata oranı, geçersiz çağrı, eşik, Termin, k6
+
 ### Yük testi tohumu kişi koduyla başka depoda yazılıydı: rol değişince nabiz-kurum gece testi iki kipte düştü
 **Etiket:** proje=nabiz, ortak · tarih=2026-12-20 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps, claude-ortami
 **Nerede:** Ortak yük testi `sablonlar/kurum-paketi/yuk/ortak/projeler.json` › `nabiz-kurum.kurum_tohum` · Nabız `veri/ana-veriler.json` (19 Aralık 2026)
@@ -7398,6 +7410,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** ölçüm, ekran adı, otomatik ekran, hash, projeler.json, panel, Diyalog
 
 ## Belge ve içerik doğruluğu
+
+### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** ysfdurak.com · Yenilikler ve Rota (`src/data/rota.json`), "Nasıl çalışıyorum" (`src/data/guvence.ts`) (22 Aralık 2026)
+**Ne oldu:** Yenilikler 15 Aralık'ta kalmıştı; bir haftada çıkan yeni sürümler (Sentetik 0.1.1 → 0.6.1, Destek 1.8.0) görünmüyordu. "Nasıl çalışıyorum" Destek ve Diyalog için "henüz ölçülmedi" diyordu, oysa iki proje her gece 1000 kişiyle ölçülüyordu. "Tarama temiz" yazısı da, tarama kalite notu çıkarmaya başladığı için artık tam doğru değildi.
+**Kök neden:** Bu bilgiler depolardaki işten ayrı, elle yazılıyor. 15 Aralık'ta aynı şikâyet gelince içerik güncellendi, eskimeyi haber verecek bir denetim kurulmadı.
+**Nasıl yakalandı:** Kullanıcı söyledi; sayılar 16 deponun testleri yeniden koşularak, yük sonuçları gece testinin günlüğünden doğrulandı.
+**Düzeltme:** Rota notları, test sayıları, yük ve tarama metinleri güncellendi; "temiz" yerine "açık bulunmadı" yazılıyor.
+**Kural:** Elle yazılan her durum bilgisinin bir eskime sınırı ve onu denetleyen bir işi olur; aynı bilgi ikinci kez eskirse içerik değil denetim eksiktir.
+**Koruma:** `scripts/portfoy-otomasyon-kural.mjs` → `siteEskime` (tarama 7, test günü 14 gün) ve `rotaSurumFarki` (Rota notundaki sürüm deponun ara sürümünden geride), her gün `portfoy-otomasyon.yml`, bulgu "otomasyon-denetimi" issue'suna yorum olarak düşer; testi `scripts/portfoy-otomasyon-kural.test.mjs`.
+**Türdeş:** Elle tarihlenen öteki yerler: proje durum kartları (`durum.ts`, 120 gün sınırı `scripts/durum-kontrolu.mjs`'de), içerik sayıları (`araclar/portfoy/sayilar.py`, haftalık) ve proje dokümanları (aynı günlük iş) zaten denetleniyor; eksik olan yalnız bu üç kaynaktı.
+**Anahtar:** Yenilikler, Rota, durum notu, test sayısı, eskime, elle güncelleme, ysfdurak.com
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi

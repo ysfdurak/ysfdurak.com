@@ -77,3 +77,24 @@ export function bekleyenler(prler, esikGun = 3, simdi = Date.now()) {
   return prler.filter((p) => !p.taslak && (simdi - new Date(p.acildi).getTime()) / 864e5 >= esikGun)
     .sort((a, b) => a.acildi.localeCompare(b.acildi));
 }
+
+// Sitedeki durum bilgisi eskidi mi? (22 Aralık 2026: Yenilikler ve "Nasıl çalışıyorum" haftada iki kez eskidi, ikisinde de
+// kullanıcı fark etti.) Üç kaynak elle yazılır: rota.json'daki tarama günü ve durum notu, guvence.ts'teki test günü.
+const gunFarki = (iso, simdi) => Math.floor((simdi - new Date(`${iso}T00:00:00Z`).getTime()) / 864e5);
+export function siteEskime({ sonTarama, testGunu, simdi = Date.now() }) {
+  const n = [];
+  if (!(gunFarki(sonTarama, simdi) <= 7)) n.push(`Yenilikler ve Rota: son tarama ${sonTarama}, 7 günden eski ("durumları güncelle" de)`);
+  if (!(gunFarki(testGunu, simdi) <= 14)) n.push(`Nasıl çalışıyorum: test sayıları ${testGunu} tarihli, 14 günden eski (guvence.ts)`);
+  return n;
+}
+
+// Rota notunda yazan sürüm, deponun DURUM.md'sindeki sürümün ana ya da ara numarasından geride mi? Yama farkı sayılmaz.
+// Notta birden çok sürüm olabilir (tarayıcı + Windows): biri tutuyorsa yeter. Notta ya da DURUM.md'de sürüm yoksa bakılmaz.
+export function rotaSurumFarki(not, durumMd) {
+  const satir = (durumMd || '').split('\n').find((x) => /^\|\s*\*\*Sürüm\*\*/.test(x)) || '';
+  const depo = satir.match(/\d+\.\d+(?:\.\d+)?/)?.[0];
+  const notta = [...(not || '').matchAll(/(?<![\d.])(\d+\.\d+)\.\d+/g)].map((m) => m[1]);
+  if (!depo || !notta.length) return null;
+  const ara = depo.split('.').slice(0, 2).join('.');
+  return notta.includes(ara) ? null : `Rota notunda ${notta.join(', ')} yazıyor, depo ${depo}`;
+}
