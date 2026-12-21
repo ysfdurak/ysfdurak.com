@@ -33,6 +33,8 @@ CSP'de ek izin gerekmez (`script-src 'self'` yeter; stil gölge DOM'a CSSOM ile 
 
 Masaüstü sarmalayıcı (Electron) kurum ayarını kendi ayar dosyasından okuyup `window.geriBildirim.ayarla({ adres })` ya da `ayarla({ kapali: true })` çağırır.
 
+Önerilen: üst çubukta `<span data-geri-bildirim-yer></span>` bırakın ve CSS'te 40×40 yer ayırın; düğme ölçüm yapmadan oraya simge olarak girer, açılışta hiçbir şey kaymaz (sürüm 4 ve sonrası, 20 Aralık 2026).
+
 Düğme içeriğin üstünde yüzmez: önce üst çubukta (`header` ya da kısa `nav`) son düğmenin yanına girer, telefonda yalnız simge olur;
 çubukta yer yoksa sayfanın sonuna iner. Yalnız kaydırılmayan ekranda köşede durur ve alt gezinme çubuğunun üstünde kalır. Ayar gerekmez.
 
