@@ -2,18 +2,18 @@
 
 Proje × alan: o alana dair en yeni iz (hata defteri kaydı, ön test kaydı ya da sürekli test). **Boş hücre:** hiç iz yok, sıradaki inceleme buradan seçilir. **–**: alan bu projeye uygulanmaz. Kayıt olmaması "bakılmadı" demek değil, "bakıldığına dair iz yok" demektir. Üretici: `python3 tools/alan-haritasi.py` (elle düzenlenmez).
 
-Boş hücre: **218**
+Boş hücre: **217**
 
 | Proje | Yetki ve rol | İşleyiş (kim ne yapar) | MCP | İçe aktarma | Sayının tanımı | Tarih ve saat | Yük | Yedek ve geri dönüş | Sürüm geçişi | Kurum kurulumu | Erişilebilirlik | Saha cihazı | Benimseme ve ölçüm | Kesinti süreci (operasyon) | Kayıt süresi ve dokunuş (yalın) | Devreye alma ve ayrılış (İK) | Canlı hata izleme (yazılımcı) | Tanım değişince eski rapor (analist) | Bitti tanımı (scrum) | İlk kullanım (UI/UX) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ShiftFlow | – | – | – | 2026-12-18 | 2026-12-18 | 2026-12-15 | – | – |   | kit hazır | 2026-12-15 | – |   | – |   | – | – |   |   |   |
 | aday_atolyesi | 2026-12-19 |   | – |   | 2026-12-19 |   | 2026-12-20 | – |   | kit hazır |   | – | 2026-12-20 | – |   |   |   |   |   |   |
 | ariza-defteri | 2026-12-19 |   | 2026-12-19 | 2026-12-18 | 2026-12-19 | 2026-12-18 | her gece |   |   | 2026-12-18 |   |   |   |   |   | 2026-12-18 |   | 2026-12-18 |   |   |
-| butce-sapmasi-rapor-otomasyonu | – | – | – |   | 2026-12-18 |   | – | – | 2026-12-08 | kit hazır | 2026-12-16 | – | 2026-12-20 | – |   | – | – | 2026-12-18 |   |   |
+| butce-sapmasi-rapor-otomasyonu | – | – | – | 2026-12-22 | 2026-12-18 |   | – | – | 2026-12-08 | kit hazır | 2026-12-16 | – | 2026-12-20 | – |   | – | – | 2026-12-18 |   |   |
 | destek-merkezi | 2026-12-19 |   | – | 2026-12-19 | 2026-12-19 | 2026-12-19 | her gece |   | 2026-12-19 | kit hazır | 2026-12-18 |   | 2026-12-21 |   |   | 2026-12-19 |   |   |   | 2026-12-16 |
 | diyalog-atolyesi | 2026-12-18 |   | 2026-12-19 | 2026-12-08 | 2026-12-19 |   | her gece |   |   | 2026-12-18 |   | – | 2026-12-20 | – |   | 2026-12-17 | 2026-12-18 |   |   |   |
 | durus-ergonomi | – | – | – | 2026-12-19 | 2026-12-18 | 2026-12-14 | – | – |   | 2026-12-18 |   | – |   | – |   | – | – |   |   | 2026-12-16 |
-| emanet | eski |   | 2026-12-19 | 2026-12-19 | 2026-12-18 | eski | her gece | 2026-12-16 |   | 2026-12-19 | 2026-12-09 |   | 2026-12-21 | 2026-12-19 |   | eski | 2026-12-19 |   |   | 2026-12-16 |
+| emanet | eski |   | 2026-12-19 | 2026-12-19 | 2026-12-18 | eski | her gece | 2026-12-16 |   | 2026-12-22 | 2026-12-09 |   | 2026-12-21 | 2026-12-19 |   | eski | 2026-12-19 |   |   | 2026-12-16 |
 | ingilizce-ogrenme-atolyesi | – | – | – | 2026-12-17 |   |   | – | – | – | kit hazır |   | – | 2026-12-15 | – | 2026-12-08 | – | – |   |   |   |
 | ivme-oneri-kaizen | eski |   | eski | 2026-12-18 | 2026-12-19 | eski | her gece | – |   | 2026-12-15 |   | – |   | – |   |   | 2026-12-18 |   |   | 2026-12-20 |
 | kalkan | 2026-12-19 |   | 2026-12-19 | 2026-12-18 | 2026-12-20 | 2026-12-18 | her gece |   | 2026-12-17 | 2026-12-20 |   | 2026-12-19 |   | 2026-12-17 |   | 2026-12-18 |   |   |   |   |
@@ -43,7 +43,7 @@ Boş hücre: **218**
 | Yetki ve rol | 2 | nabiz-analiz, termin-olasiligi |
 | İşleyiş (kim ne yapar) | 12 | aday_atolyesi, ariza-defteri, destek-merkezi, diyalog-atolyesi, emanet, ivme-oneri-kaizen, kalkan, nabiz, nabiz-analiz, pusula-is-takip, termin-olasiligi, zimmet |
 | MCP | 0 |  |
-| İçe aktarma | 9 | aday_atolyesi, butce-sapmasi-rapor-otomasyonu, kesit-excel, kesit-istatistik, kesit-powerbi, nabiz, nabiz-analiz, sentetik-veri-atolyesi, zimmet |
+| İçe aktarma | 8 | aday_atolyesi, kesit-excel, kesit-istatistik, kesit-powerbi, nabiz, nabiz-analiz, sentetik-veri-atolyesi, zimmet |
 | Sayının tanımı | 3 | ingilizce-ogrenme-atolyesi, kesit-excel, kesit-python |
 | Tarih ve saat | 14 | aday_atolyesi, butce-sapmasi-rapor-otomasyonu, diyalog-atolyesi, ingilizce-ogrenme-atolyesi, kesit-excel, kesit-istatistik, kesit-powerbi, kesit-python, kesit-sql, kiyas, nabiz-analiz, sorgu-haritasi, tesvik-laboratuvari, video-zaman-etudu |
 | Yük | 0 |  |

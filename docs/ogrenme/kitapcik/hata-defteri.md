@@ -10,6 +10,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Kurumda her gece bütün kayıtlar siliniyordu: demo sıfırlaması kurum kipinde de çalışıyordu
+**Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
+**Nerede:** Emanet kurum kurulum kiti 2026.12.17, `emanet/api.py` › `gunluk_kontrol` (22 Aralık 2026)
+**Ne oldu:** Kılavuz izlenip (`EMANET_ZIYARETCI=0`) uygulama doğrudan açılınca örnek veriyle başlıyor, gece yarısından sonra veritabanı baştan üretiliyordu. O gün açılan gerçek çağrılar ertesi gün yoktu.
+**Kök neden:** Sıfırlama "kurum mu" diye değil "yerel komutla mı kuruldu" (`mod=yerel`) diye bakıyordu. Kılavuzdaki "Kendi verinle kurulum" bağlantısı var olmayan bir bölüme gittiği için o komut hiç anlatılmıyordu. Kit testi yalnız açılışı deniyordu, ertesi günü değil.
+**Nasıl yakalandı:** Kit kılavuzdaki adımlarla kuruldu, bir çağrı açıldı, sunucu saati bir gün ileri alınıp yeniden bakıldı.
+**Düzeltme:** Kurum kipinde dolu veritabanı hiçbir zaman yeniden üretilmez; kılavuza veri yükleme ve yedek adımları yazıldı (emanet #74).
+**Kural:** Demo sıfırlaması yalnız açıkça demo kipinde çalışır; "demo değilse" değil "demo ise" diye sorulur. Kurum kiti "kur, kayıt aç, ertesi gün bak" ile denenir.
+**Koruma:** `emanet/tests/test_kurum_verisi.py` (kurumda kayıt kalır, ziyaretçi demosunda sıfırlanır), her PR'da.
+**Türdeş:** Aynı deneme (kurum kipi, saat üç gün ileri) Kalkan, Zimmet ve Pusula'da yapıldı, kayıtlar duruyor. Nabız, Arıza Defteri, Destek, İvme ve Aday'da ertesi gün denenmedi.
+**Anahtar:** kurum kurulumu, gece sıfırlaması, demo verisi, veri kaybı, faketime
+
+### Demo çağrıları gelecekte açılmış görünüyordu: bekleme süresi eksi çıktı
+**Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Emanet `emanet/veri_uret.py`, Ölçüler ekranı ve MCP `cagri_olculeri` (22 Aralık 2026)
+**Ne oldu:** Gece yarısından sabah 08:00'e kadar "en eski açık çağrı" -2,5 saat gibi eksi değerler gösteriyordu.
+**Kök neden:** Veri gece yarısı üretiliyor, açık çağrılara o günün 00:00-08:00 saatleri veriliyordu; üretim anı hesaba katılmıyordu.
+**Nasıl yakalandı:** Portföy denetiminde canlı ekranda, sonra aynı değer MCP yanıtında.
+**Düzeltme:** Açık çağrılar üretim anından en az 25 dakika öncesine alınır; gelecekte kapanmış görünen çağrılar bir hafta geri gider (emanet #74).
+**Kural:** Üretilen demo kaydının zamanı üretim anını geçemez; üretici gece yarısı, pazartesi ve yılbaşı saatleriyle denenir.
+**Koruma:** `emanet/tests/test_demo_saati.py`, altı ayrı an, her PR'da.
+**Türdeş:** Zimmet, Nabız, Kalkan ve Destek'in demosu 1 Ocak 00:10 saatiyle açıldı, eksi süre görülmedi. Destek'in iki kayıt formu o denemede açılmadı.
+**Anahtar:** demo verisi, eksi süre, gece yarısı, gelecekteki tarih
+
 ### MCP araçlarında ortak parametreler araçtan araca farklı tanımlanmıştı: açıklama eksik, bir ayar iki araçta yok
 **Etiket:** proje=kiyas · tarih=2026-12-20 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Kıyas MCP (farklari_listele, farklari_kaydet); açıklama eksiği Sorgu Haritası, Measure Sieve, Sentetik ve Termin'de de (20 Aralık 2026)
@@ -4843,6 +4867,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
 ## Güvenlik ve gizlilik
+
+### Tarayıcı demosunda motor adresi bağlantıdan değiştirilebiliyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik
+**Nerede:** Bütçe Sapması tarayıcı demosu, `demo/worker.js` (22 Aralık 2026)
+**Ne oldu:** Yerel deneme için konan bir adres seçeneği canlıda da açıktı; worker verilen adresten kod yüklüyordu.
+**Kök neden:** Worker sayfanın meta CSP'sini devralmaz, kendi yanıtının başlığına uyar; o başlıkta betik kuralı yoktu. Sayfadaki CSP'ye güvenildi.
+**Nasıl yakalandı:** Demonun kurum ağında açılmaması düzeltilirken kod okundu, iki yerel sunucuyla denendi.
+**Düzeltme:** Seçenek kaldırıldı, motor kendi adresimizden gelir, `_headers` worker'a kendi CSP'sini verir (butce-sapmasi-rapor-otomasyonu #58).
+**Kural:** Yüklenecek betiğin adresi hiçbir zaman bağlantıdan okunmaz. Worker kullanan her projede worker dosyasına CSP başlığı ayrıca verilir.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` › guvenlik bölümü, her PR'da.
+**Türdeş:** Bağlantıdan adres okuma bütün depolarda arandı, başka örneği bulunmadı. Worker CSP başlığı öteki depolarda denetlenmedi.
+**Anahtar:** worker, CSP, dinamik import, Pyodide, sorgu parametresi
 
 ### MCP anahtarı kimseye bağlı değildi: araçlar her zaman en geniş rolle okuyordu
 **Etiket:** proje=zimmet, kalkan · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp, vps
