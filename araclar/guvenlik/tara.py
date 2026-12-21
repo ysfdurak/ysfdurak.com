@@ -578,6 +578,17 @@ def tara(d, audit=False):
         for img in re.findall(r'^FROM\s+(\S+)', df, re.M):
             if ':' not in img or img.endswith(':latest'):
                 b('orta', 'docker-surum', f'Taban imaj sürümü sabit değil: {img}', 'Dockerfile')
+    # 21 Aralık 2026: "node:26-bookworm-slim" gibi yalnız ana sürümlü etiket VPS'in önbelleğinde CVE'li yamada kalabiliyordu
+    # (10 depo node:26.15.1-bookworm-slim'e sabitlendi). Yama sabit + Dependabot docker güncellemesi birlikte gerekir.
+    dockerfilelar = [f for f in F if re.search(r'(^|/)Dockerfile(\.[\w.-]+)?$', f) and not f.startswith(ATLA)]
+    for f in dockerfilelar:
+        for img in re.findall(r'^FROM\s+(?:--\S+\s+)*(\S+)', oku(os.path.join(d, f)), re.M | re.I):
+            m = re.match(r'(?:docker\.io/)?(?:library/)?node:([^@\s]+)$', img)
+            if m and not re.match(r'\d+\.\d+\.\d+', m.group(1)):
+                b('orta', 'docker-yama', f'Node taban imajı yama düzeyinde sabit değil: {img} (ör. node:26.15.1-bookworm-slim)', f)
+    if dockerfilelar and os.path.exists(os.path.join(d, '.github/dependabot.yml')) and \
+            not re.search(r'package-ecosystem:\s*["\']?docker["\']?\s*$', oku(os.path.join(d, '.github/dependabot.yml')), re.M):
+        b('düşük', 'dependabot-docker', 'Dockerfile var ama dependabot.yml docker ekosistemini izlemiyor: sabit yama eskir', '.github/dependabot.yml')
     try:
         import yaml
     except ImportError:

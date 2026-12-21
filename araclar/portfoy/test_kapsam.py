@@ -61,6 +61,44 @@ class Kapsam(unittest.TestCase):
         open(os.path.join(d, 'var', '.github', 'workflows', 'hoyrat.yml'), 'w').close()
         self.assertEqual(kapsam.hoyratsiz(env, d), ['yok'])
 
+    def _arayuzlu(self, ad, dosya=None, muaf=None):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, ad))
+        for f in ('SECURITY.md', 'DURUM.md', '.github/dependabot.yml'):
+            os.makedirs(os.path.dirname(os.path.join(d, ad, f)), exist_ok=True)
+            open(os.path.join(d, ad, f), 'w').close()
+        if dosya:
+            os.makedirs(os.path.dirname(os.path.join(d, ad, dosya)), exist_ok=True)
+            open(os.path.join(d, ad, dosya), 'w').close()
+        m = {'guvenlik': {'gerekce': 'x'}, 'olcum': {'gerekce': 'x'}, 'istemci': {'gerekce': 'x'}, 'ajan': {'gerekce': 'x'}}
+        m.update(muaf or {})
+        return d, {ad: {'tur': ['statik'], 'muaf': m}}
+
+    def test_ekran_testsiz_arayuzlu_depo_bulgu(self):
+        # 21 Aralık 2026: "ekran testi ayarı yok" 14 projede yalnız listelenip kaldı; artık çıkış 1.
+        d, env = self._arayuzlu('deneme')
+        b = kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False)
+        self.assertEqual({t for _, t, _ in b}, {'ekran'})
+
+    def test_ekran_muafiyeti_gerekceli_suresi_gecmemis(self):
+        d, env = self._arayuzlu('deneme', muaf={'ekran': {'gerekce': 'arayüz yeniden yazılıyor', 'bitis': '2027-01-31'}})
+        self.assertEqual(kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False), [])
+        # Süre dolunca hem muafiyet hem eksik test bulgu olur.
+        b = kapsam.denetle(env, depo_klasoru=d, bugun='2027-02-01', tum_envanter=False)
+        self.assertEqual([t for _, t, _ in b], ['ekran', 'ekran'])
+        d, env = self._arayuzlu('deneme', muaf={'ekran': {'bitis': '2027-01-31'}})
+        self.assertTrue(any('gerekçe' in n for _, _, n in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False)))
+
+    def test_ekran_alt_klasor_yollari_taninir(self):
+        for yol in ('tests/ekran/ekran.json', 'test/ekran/ekran.json', 'testler/ekran/ekran.json',
+                    'Web/tests/ekran/ekran.json', 'python/tests/ekran/ekran.json'):
+            d, env = self._arayuzlu('deneme', yol)
+            self.assertEqual(kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False), [], yol)
+            self.assertEqual(kapsam.ekran_yolu(os.path.join(d, 'deneme')), yol)
+        # node_modules içindeki bir paketin ekran.json'u sayılmaz.
+        d, env = self._arayuzlu('deneme', 'node_modules/ekran/ekran.json')
+        self.assertIn('ekran', {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False)})
+
     def test_senaryo_duman_testi_olmayan_listelenir(self):
         d = tempfile.mkdtemp()
         for ad, dosyalar in {'tam': ['senaryo.py', 'senaryo_duman.py'], 'eksik': ['senaryo.py'], 'senaryosuz': []}.items():

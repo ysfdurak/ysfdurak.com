@@ -40,6 +40,15 @@ git -C "$T/ac" push -q origin HEAD:main; git -C "$T/ac" checkout -qb artik-sil
 git -C "$T/ac" rm -rq eski; git -C "$T/ac" commit -qm sil
 (cd "$T/ac" && bash "$BETIK" ac "sil" "$T/aciklama.md" >/dev/null) || { echo "HATA: artığı silen PR engellendi"; exit 1; }
 echo "ok   artığı silen PR açıldı"
+# ac: yerel main origin'den ilerideyse (paralel ajanın commit'i main'e düşmüş, 21 Aralık 2026) PR açılmamalı, dal gönderilmemeli.
+git -C "$T/ac" checkout -q main; git -C "$T/ac" reset -q --hard origin/main
+echo baskasi > "$T/ac/baskasi"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm "başka oturumun commit'i"
+git -C "$T/ac" checkout -qb kayik; echo k > "$T/ac/k"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm kayik
+if (cd "$T/ac" && bash "$BETIK" ac "kayik" "$T/aciklama.md" >/dev/null 2>&1); then echo "HATA: yerel main öndeyken PR açıldı"; exit 1; fi
+git -C "$T/uzak.git" rev-parse -q --verify refs/heads/kayik >/dev/null && { echo "HATA: main öndeyken dal gönderildi"; exit 1; } || echo "ok   yerel main origin'den öndeyken PR açılmadı"
+git -C "$T/ac" branch -qf main origin/main
+(cd "$T/ac" && bash "$BETIK" ac "kayik" "$T/aciklama.md" >/dev/null) || { echo "HATA: main düzelince PR açılmadı"; exit 1; }
+echo "ok   main origin'e eşitlenince PR açıldı"
 # birlestir: testler listede görünmeden birleştirmemeli (sorgu-haritasi #38, 17 Aralık 2026: listede yalnız Cloudflare
 # vardı, o da yeşildi). Sahte gh, --jq süzgecini gerçek jq ile uygular; birleştirme isteği gelirse dosya bırakır.
 command -v jq >/dev/null || { echo "HATA: jq gerekli"; exit 1; }
