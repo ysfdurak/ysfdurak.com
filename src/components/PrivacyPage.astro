@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const tr = lang === 'tr';
 const path = tr ? '/tr/gizlilik/' : '/en/privacy/';
 const alt = tr ? '/en/privacy/' : '/tr/gizlilik/';
-const updated = tr ? '16 Aralık 2026' : '16 December 2026';
+const updated = tr ? '21 Aralık 2026' : '21 December 2026';
 // Ölçülen ve ölçülmeyen uygulamalar sunucu/olcum/kapsam.json'dan (güvenlik taramasının denetlediği liste) üretilir.
 const olcum = olcumListeleri(lang);
 // Uygulama bazında özet: veri nerede durur, kim görür, ne zaman silinir. Bir uygulamanın veri akışı değişirse burayı da güncelle.

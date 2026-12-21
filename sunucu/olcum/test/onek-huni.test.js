@@ -38,7 +38,7 @@ test('Kesit SQL olayları kabul edilir, ders önekli huni adımları sayılır',
   const ayar = projeler['kesit-sql'];
   const s = await projeOzeti(db, 'kesit-sql', 30, ayar);
   const kisi = Object.fromEntries(s.huni.map((h) => [h.adim, h.kisi]));
-  assert.equal(kisi['Uygulamayı açtı'], 2);
+  assert.equal(kisi['Uygulamayı ya da ders sayfasını açtı'], 2);
   assert.equal(kisi['Bir ders açtı'], 1, '"dersx" ders sayılmaz, yalnız "ders:" öneki');
   assert.equal(kisi['Bir dersi bitirdi'], 1);
   assert.equal(kisi['Seviye testini bitirdi'], 0);
@@ -60,4 +60,29 @@ test('Kesit yolculuk özeti: son ekran "nerede bıraktı" olarak sayılır, site
   assert.match(html, /Nerede bıraktılar\?/);
   assert.match(html, /ders:join/);
   assert.doesNotMatch(html, /Site içi arama/);
+});
+
+test('Kesit ana sayfası: uygulamaya geçiş yolculuk görünümünde tablo olarak çıkar', async () => {
+  await gonder({ p: 'kesit', z: 'ziyaretci-bes-0005', o: 'oturum-bes-000005', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'gecis:sql', s: 'ana' },
+  ] });
+  const ayar = projeler.kesit;
+  const s = await projeOzeti(db, 'kesit', 30, ayar);
+  assert.equal(Object.fromEntries(s.huni.map((h) => [h.adim, h.kisi]))['Bir uygulamaya geçti'], 1);
+  const r = await fetch(adres + '/yonetim/p/kesit', { headers: { Authorization: 'Basic ' + Buffer.from('yusuf:test-sifresi-uzun-12').toString('base64') } });
+  const html = await r.text();
+  assert.match(html, /Başka bir uygulamaya geçiş/);
+  assert.match(html, /→ sql/);
+});
+
+test('Kesit Power BI ders okuma sayfası olayları kabul edilir ve huniye girer', async () => {
+  const r = await gonder({ p: 'kesit-powerbi', z: 'ziyaretci-alti-006', o: 'oturum-alti-00006', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'sayfa:calculate' }, { a: 'uygulamaya-gecti', s: 'sayfa:calculate' }, { a: 'ekran', s: 'ders:calculate' },
+  ] });
+  assert.equal(r.status, 200);
+  const s = await projeOzeti(db, 'kesit-powerbi', 30, projeler['kesit-powerbi']);
+  const kisi = Object.fromEntries(s.huni.map((h) => [h.adim, h.kisi]));
+  assert.equal(kisi['Ders okuma sayfasına geldi'], 1);
+  assert.equal(kisi['Ders sayfasından uygulamaya geçti'], 1);
+  assert.equal(kisi['Uygulamada bir ders açtı'], 1);
 });

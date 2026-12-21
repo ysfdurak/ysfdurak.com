@@ -742,8 +742,10 @@ def tara(d, audit=False):
     kap = KAPSAM.get('olculen', {}), KAPSAM.get('soz', {}), KAPSAM.get('diger', {})
     anahtar = {k.lower(): k for sozluk in kap for k in sozluk}
     ad = anahtar.get(depo.lower())
+    # docs/ çoğu depoda belgedir ama bazı statik uygulamalar oradan yayımlanır (Kesit Excel, Kesit İstatistik:
+    # docs/index.html). Ölçüm kararı için docs/ içindeki kod ve sayfalar da sayılır (21 Aralık 2026); .md zaten dışarıda.
     uygulama = [f for f in F if f.endswith(('.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.json', '.jsonc', '.py'))
-                and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/', 'docs/')) and not f.endswith(IKILI)]
+                and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/')) and not f.endswith(IKILI)]
     olcum_dosya = [f for f in uygulama if re.search(r'\bolcum\.ysfdurak\.com\b', yorum_satirsiz(oku(os.path.join(d, f)), f))]
     if ad is None:
         b('orta', 'olcum-karar', 'Ölçüm kararı yok: sunucu/olcum/kapsam.json içinde "olculen" (proje kimliğiyle) ya da gerekçeyle "soz"/"diger" altına ekle', 'sunucu/olcum/kapsam.json')

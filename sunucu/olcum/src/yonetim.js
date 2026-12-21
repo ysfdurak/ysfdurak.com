@@ -137,7 +137,9 @@ export function siteBolumu(t) {
 <div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
 <h2>Nerede bıraktılar? Oturumun son ekranı</h2>
 <table><tr><th>Son ekran</th><th class="sag">Oturum</th></tr>${cikislar}</table>
-<p class="alt">Bir derste çok bırakılma varsa ders zor, uzun ya da kafa karıştırıcı olabilir; o dersin süresine de bak.</p>`;
+<p class="alt">Bir derste çok bırakılma varsa ders zor, uzun ya da kafa karıştırıcı olabilir; o dersin süresine de bak.</p>${t.uygulamaya.length ? `
+<h2>Başka bir uygulamaya geçiş</h2>
+<div class="tablo-kaydir"><table><tr><th>Ekran</th><th>Uygulama</th><th class="sag">Kişi</th><th class="sag">Oturum</th></tr>${uyg}</table></div>` : ''}`;
   }
   return `<h2>Giriş sayfaları: siteye nereden girdiler?</h2>
 <div class="tablo-kaydir"><table><tr><th>İlk sayfa</th><th class="sag">Oturum</th><th class="sag">Tek sayfada çıkan</th><th class="sag">Uygulamaya geçen</th><th>En sık kaynak</th></tr>${girisler}</table></div>

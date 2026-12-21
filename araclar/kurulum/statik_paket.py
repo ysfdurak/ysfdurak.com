@@ -23,7 +23,9 @@ import sys
 ATLA_KLASOR = {'dist', 'node_modules', '.git', '.github', 'tests', 'test', '.wrangler', '__pycache__', 'tools', 'araclar'}
 ATLA_DOSYA = {'wrangler.jsonc', 'wrangler.toml', '_redirects', '.DS_Store', 'package-lock.json'}
 METIN = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.webmanifest', '.svg', '.txt', '.md')
-OLCUM_BETIK = re.compile(r'<script\b[^>]*\bsrc=["\'][^"\']*(olcum\.ysfdurak\.com|/olcum\.js|olcum\.js)[^"\']*["\'][^>]*>\s*</script>', re.I)
+OLCUM_BETIK = re.compile(r'<script\b[^>]*\bsrc=["\'][^"\']*(olcum\.ysfdurak\.com|/olcum\.js|olcum\.js|olcum-ders\.js)[^"\']*["\'][^>]*>\s*</script>', re.I)
+# Kesit bağlayıcısı (sablonlar/olcum-ders, 21 Aralık 2026) da yükleyici gibi boşaltılır.
+YUKLEYICI = ('olcum.js', 'olcum-ders.js')
 OLCUM_ADRES = re.compile(r'\s*https://olcum\.ysfdurak\.com')
 # Kurum kopyasında dışarıya veri gönderen üçüncü taraf betikler de çıkar: sayaç (GoatCounter vb.) ve yorum (giscus)
 IZLEME = re.compile(r'<script\b[^>]*\b(?:src|data-goatcounter)=["\'][^"\']*(gc\.zgo\.at|goatcounter|giscus\.app|plausible\.io|googletagmanager|google-analytics)[^"\']*["\'][^>]*>\s*</script>', re.I)
@@ -54,7 +56,7 @@ def olcumu_cikar(hedef):
     for kok, _, dosyalar in os.walk(hedef):
         for d in dosyalar:
             yol = os.path.join(kok, d)
-            if d == 'olcum.js':
+            if d in YUKLEYICI:
                 # Yükleyici dosyası boş bir modülle değiştirilir: başka bir betik onu içe aktarıyorsa kırılmasın
                 open(yol, 'w', encoding='utf-8').write('// Kurum kurulumunda ortak ölçüm kapalıdır (statik_paket.py).\n')
                 degisen.append(os.path.relpath(yol, hedef))

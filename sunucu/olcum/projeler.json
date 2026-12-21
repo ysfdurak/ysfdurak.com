@@ -345,10 +345,15 @@
     "ad": "Kesit SQL",
     "adres": "https://kesit.ysfdurak.com",
     "yolculuk": true,
-    "huni": [["Uygulamayı açtı", "oturum:basla"], ["Bir ders açtı", "ekran:ders:*"], ["Bir dersi bitirdi", "ders-bitti:*"], ["Seviye testini bitirdi", "seviye-testi:*"], ["Geri bildirim formunu açtı", "geri-bildirim-acildi"]],
+    "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Bir ders açtı", "ekran:ders:*"], ["Bir dersi bitirdi", "ders-bitti:*"], ["Seviye testini bitirdi", "seviye-testi:*"], ["Geri bildirim formunu açtı", "geri-bildirim-acildi"]],
     "ekranlar": {"home": "Ana sayfa", "learn": "Dersler", "path": "Öğrenme yolları", "play": "SQL Arena", "serbest": "Serbest çalışma", "about": "Hakkında", "stats": "İlerlemem"},
-    "olaylar": {"geri-bildirim-acildi": "Geri bildirim formunu açtı"}
+    "olaylar": {"geri-bildirim-acildi": "Geri bildirim formunu açtı", "uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}
   },
+  "kesit-powerbi": {"ad": "Kesit Power BI", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
+  "kesit-python": {"ad": "Kesit Python", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
+  "kesit-istatistik": {"ad": "Kesit İstatistik", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı ya da ders sayfasını açtı", "oturum:basla"], ["Ders okuma sayfasına geldi", "ekran:sayfa:*"], ["Ders sayfasından uygulamaya geçti", "uygulamaya-gecti"], ["Uygulamada bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa", "sayfa:dersler": "Ders listesi (okuma sayfası)"}, "olaylar": {"uygulamaya-gecti": "Ders sayfasından uygulamaya geçti"}},
+  "kesit-excel": {"ad": "Kesit Excel", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Uygulamayı açtı", "oturum:basla"], ["Bir ders açtı", "ekran:ders:*"]], "ekranlar": {"ana": "Ana sayfa"}, "olaylar": {}},
+  "kesit": {"ad": "Kesit ana sayfası", "adres": "https://kesit.ysfdurak.com", "yolculuk": true, "huni": [["Ana sayfayı açtı", "oturum:basla"], ["Bir uygulamaya geçti", "*gecis"]], "ekranlar": {"ana": "Ana sayfa"}},
   "site": {
     "ad": "ysfdurak.com (site)",
     "adres": "https://ysfdurak.com",

@@ -495,6 +495,23 @@ class OlcumSozu(unittest.TestCase):
         self.assertIn('olcum-soz', self.bul({'web/index.html': '<!-- ölçüm --><script src="https://olcum.ysfdurak.com/olcum.js"></script>'}))
 
 
+class OlculenDocsUygulama(unittest.TestCase):
+    """21 Aralık 2026: Kesit Excel uygulaması docs/'tan yayımlanıyor; yükleyici orada olunca "yükleyici yok" denmemeli."""
+    def test_docs_altindaki_uygulama_sayilir(self):
+        with mock.patch.dict(tara.KAPSAM, {'olculen': {'deneme-docs': 'deneme-docs'}}), mock.patch.object(tara, 'PROJELER', {'deneme-docs'}):
+            d = depo_kur({'docs/index.html': '<meta http-equiv="Content-Security-Policy" content="connect-src https://olcum.ysfdurak.com">'
+                                             '<script src="olcum-ders.js" data-proje="deneme-docs"></script>',
+                          'docs/olcum-ders.js': "s.src = 'https://olcum.ysfdurak.com/olcum.js';"})
+            yeni = os.path.join(os.path.dirname(d), 'deneme-docs')
+            os.rename(d, yeni)
+            try:
+                k = {k for _, k, _, _ in tara.tara(yeni)[1]}
+            finally:
+                shutil.rmtree(yeni)
+        self.assertNotIn('olcum-eksik', k)
+        self.assertNotIn('olcum-kimlik', k)
+
+
 class OrtakAdKurallari(unittest.TestCase):
     def k(self, dosyalar):
         return {k for k, _ in kurallar(dosyalar)}
