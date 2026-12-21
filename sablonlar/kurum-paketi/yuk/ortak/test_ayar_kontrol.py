@@ -1,6 +1,7 @@
 """ayar_kontrol.py: yük testi kap ayarı ↔ projenin compose dosyası (Pusula 9 Aralık 2026 vakası)."""
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -107,6 +108,27 @@ class McpKatmani(unittest.TestCase):
         for k, v in proj.items():
             if v.get('mcp'):
                 self.assertTrue(v['mcp'].get('araclar'), k)
+
+
+class McpHataOrani(unittest.TestCase):
+    """Termin, 20 Aralık 2026: araç listesi geçersizdi, çağrıların %48'i hata döndü, iş yeşil bitti."""
+
+    def ozet(self, oran):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, "termin"))
+            json.dump({"metrics": {"mcp_hata": {"value": oran}, "http_reqs": {"count": 100}}}, open(os.path.join(t, "termin", "mcp.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "tek", "HEDEF": "termin", "ACIK": "termin", "YUKLU": "termin", "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return os.path.exists(os.path.join(t, "gecersiz-termin-mcp.txt")), open(os.path.join(t, "ozet.md"), encoding="utf-8").read()
+
+    def test_yuksek_hata_olcumu_gecersiz_sayar(self):
+        isaret, metin = self.ozet(0.4773)
+        self.assertTrue(isaret)
+        self.assertIn("GEÇERSİZ ÖLÇÜM · termin MCP", metin)
+
+    def test_az_hata_gecer(self):
+        self.assertFalse(self.ozet(0.01)[0])
 
 
 class Dallar(unittest.TestCase):
