@@ -7586,6 +7586,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 ## Arayüz
 
 ### Rastgele gezintide sayfaya bağlı adım, tarihe göre kırmızı oldu
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-21 · ciddiyet=dusuk · bulan=ci · uygulanir=hepsi
 **Nerede:** Kıvılcım `tests/ekran/ekran.json` (ortak ekran testi, rastgele kullanım) · 21 Aralık 2026
 **Ne oldu:** "favori değiştir" adımı yalnız favori düğmesi olan sayfada çalışıyordu. Tohum tarihten geldiği için bugünkü gezinti o sayfaya hiç uğramadı, "eylem hiç yapılamadı" bulgusu çıktı. Ana dal ve ilgisiz PR aynı gün kırmızı oldu.
 **Kök neden:** Adım kendi önkoşulunu (doğru sayfa) kurmuyordu; geçip geçmemesi rastgele yola kalmıştı.
