@@ -741,7 +741,7 @@ Client sertifikası (mTLS): yalnız sertifikası olan cihaz girer; kurum içi AP
   - Ignore query string: `?v=2` farkını yok sayar, herkese aynı kopyayı verir
   - Standard: soru işaretinden sonrası farklıysa ayrı kopya tutar (önerilen)
 - Browser Cache TTL [bizde: Respect Existing Headers]: tarayıcının dosyayı ne kadar saklayacağı. Bu değerde karar sitenin kendi `Cache-Control` başlığına kalır; bir süre seçersen başlığı ezer
-- Crawler Hints [bizde: kapalı, beta]: içerik değişince arama motorlarına haber verir (IndexNow)
+- Crawler Hints [bizde: açık (21 Aralık 2026), beta]: içerik değişince arama motorlarına haber verir (IndexNow). Değişikliği önbellek kaydından (MISS) tahmin eder; ysfdurak.com sayfaları için kesin bildirimi `indexnow.yml` ayrıca gönderir
 - Always Online [bizde: kapalı]: köken çökünce Internet Archive'daki eski kopyayı gösterir
 - Development Mode [bizde: kapalı]: 3 saat boyunca önbelleği atlar, her istek kökene gider; tasarım değişikliğini anında görmek için. Süre bitince kendiliğinden kapanır
 **Senin projelerinde:** Statik siteler Workers Static Assets ile yayınlanıyor; her yayında dosya adları değiştiği için temizlemeye pek gerek kalmıyor.

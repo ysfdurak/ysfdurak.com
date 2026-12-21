@@ -36,7 +36,7 @@ Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler
 
 ### Ana trafik kaynağı arama motorları; LinkedIn kullanılmaz
 - **Karar (kullanıcı):** Siteye ziyaretçi arama motorlarından gelmeli. LinkedIn tanıtım kanalı olarak önerilmez.
-- **Uygulama:** Google Search Console'da yeni ve yenilenen 11 sayfa için dizine ekleme istendi. Bing Webmaster Tools'a site Search Console'dan içe aktarıldı (18 Aralık). Yandex Webmaster ve Cloudflare Crawler Hints (IndexNow) kullanıcıda bekliyor.
+- **Uygulama:** Google Search Console'da yeni ve yenilenen 11 sayfa için dizine ekleme istendi. Bing Webmaster Tools'a site Search Console'dan içe aktarıldı (18 Aralık). Cloudflare Crawler Hints 21 Aralık'ta açıldı; Yandex Webmaster kullanıcıda bekliyor.
 - **İzleme:** 4 Ocak 2027 zamanlanmış görevi Search Console ve Bing Webmaster verisini birlikte değerlendirir.
 
 ### Rehberler iki ürüne yığılmasın; konu seçiminde sıralama şansı hesaba katılır
@@ -49,3 +49,20 @@ Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler
 - **Karar:** Rehberlerdeki indirilebilir formlar `/tr/formlar/` ve `/en/worksheets/` sayfalarında toplanır; her rehbere en az iki rehberden metin içi bağlantı gelir.
 - **Gerekçe:** "ücretsiz form" aramaları için tek giriş sayfası; iç bağlantı yeni sayfaların taranmasını ve sıralamasını destekler.
 - **Koruma:** `scripts/iddialar.test.mjs` "Her rehbere en az 2 rehberden metin içi bağlantı gelir" testi.
+
+## 21 Aralık 2026: Bing uyarıları
+
+### Arama başlığı sayfadaki başlıktan ayrı yazılır
+- **Durum:** Bing Webmaster "başlıklar ve açıklamalar kısa" dedi. 116 sayfanın 31'inde başlık 30 karakterin altında ("Kıyas | Yusuf Durak"), 31'inde 65'in üstünde, 23'ünde açıklama 120'nin altındaydı.
+- **Karar:** Arama sonucuna özel başlık ve açıklama `src/data/arama.ts`'te durur; sayfada görünen H1 ve metin değişmez. Proje başlığı marka adından hemen sonra ne işe yaradığını söyler.
+- **Neden ayrı dosya:** H1'i uzatmak sayfayı ağırlaştırırdı; bütün arama metinlerini tek yerde görmek tekrarı ve üslup farkını önler.
+- **Koruma:** `scripts/arama-kontrolu.mjs` (başlık 30–65, açıklama 110–155 karakter, tekrar yok), her PR'da. Sınırlar Bing'in resmî sayısı değil, sektörde önerilen aralıktır.
+
+### IndexNow: yayından sonra yalnız değişen sayfa bildirilir
+- **Karar:** `indexnow.yml`, Cloudflare derlemesi başarılı olunca canlı sayfaların metnini önceki yayınla karşılaştırır, farklı olanları tek istekte bildirir. Crawler Hints de açık kalır.
+- **Seçenekler:** Yalnız Crawler Hints (değişikliği önbellekten tahmin eder) ya da her yayında bütün sayfalar (değişmeyeni bildirmek gereksiz yük). İkisi de "gerçekten değişen sayfa"yı bilmiyor.
+- **Sınır:** Google IndexNow kullanmaz; orada Search Console ve site haritası geçerli. Alt alan adları (Kesit dahil) bu iş akışında yok, onları Crawler Hints kapsar.
+
+### Site haritasında tarih yalnız biliniyorsa yazılır
+- **Durum:** Her derleme bütün adreslere o anın saatini yazıyordu; hiçbir şey değişmese de "hepsi bugün değişti" görünüyordu.
+- **Karar:** `lastmod` yalnız rehberlere, ön bilgideki `updated` tarihiyle yazılır; diğer sayfalarda alan yoktur.

@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { PROJECTS } from './src/data/projects.ts';
 import { kesitHaritasi } from './scripts/kesit-haritasi.mjs';
 import { cspBasliklari } from './scripts/csp-basliklari.mjs';
+import { rehberTarihleri } from './scripts/rehber-tarihleri.mjs';
 
 // Tek site haritası: Search Console'a yalnızca https://ysfdurak.com/sitemap-index.xml verilir.
 // - Sitenin kendi sayfaları (sitemap-0.xml)
@@ -21,6 +22,10 @@ const KENDI_HARITASI = [
 const uygulamaAdresleri = PROJECTS.map((p) => p.url)
   .filter((u) => u && /^https:\/\/[a-z0-9-]+\.ysfdurak\.com\//.test(u))
   .filter((u) => !KENDI_HARITASI.some((h) => h.startsWith(new URL(u).origin)));
+
+// Site haritasındaki <lastmod> yalnız gerçek içerik tarihi bilinen sayfaya (rehberler, ön bilgideki updated) yazılır.
+// Aralık 2026'ya kadar her derlemede bütün adreslere derleme anı yazılıyordu: arama motoru yanlış tarihi güvenilmez sayar.
+const rehberTarihi = rehberTarihleri();
 
 // Site tamamen statik üretilir (dist/). Cloudflare Workers bu klasörü yayınlar.
 export default defineConfig({
@@ -52,7 +57,10 @@ export default defineConfig({
       filter: (page) => page !== 'https://ysfdurak.com/',
       customPages: uygulamaAdresleri,
       customSitemaps: KENDI_HARITASI,
-      lastmod: new Date(),
+      serialize: (oge) => {
+        const tarih = rehberTarihi.get(new URL(oge.url).pathname);
+        return tarih && oge.url.startsWith('https://ysfdurak.com/') ? { ...oge, lastmod: tarih } : oge;
+      },
     }),
   ],
 });

@@ -26,6 +26,8 @@ jobs:
         run: node --test scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs   # proje sayıları projenin README'sinden (Sentetik)
       - name: Derle
         run: npm run build
+      - name: Arama sonucu başlık/açıklama uzunluğu, tekrar ve site haritası tarihi (hata defteri)
+        run: node scripts/arama-kontrolu.mjs && node --test scripts/indexnow.test.mjs
       - name: İngilizce sayfada Türkçe görsel yok (hata defteri)
         run: node scripts/en-gorsel-kontrolu.mjs
       - name: Kesit çapraz site haritası (sitemap-kesit.xml)
