@@ -86,3 +86,6 @@ KOSU=$({ kos $W/durum.yml completed success; kos $W/test.yml queued ""; } | kosu
 KOSU=$({ kos $W/durum.yml completed success; kos $W/test.yml completed failure; } | kosular); dene "test kırmızı" durdu
 KOSU=$({ kos $W/durum.yml completed success; kos $W/test.yml completed cancelled 1; kos $W/test.yml completed success 2; } | kosular); dene "hepsi yeşil (eski koşu iptal, süzgeçli iş başlamadı)" birlesti
 KONTROL='{"check_runs":[{"name":"Cloudflare","status":"in_progress","conclusion":null}]}'; dene "başka kontrol sürüyor" durdu
+# DEPO ile başka depo seçilemez (21 Aralık 2026): yanlış klasörden çalışınca başka deponun aynı numaralı PR'ı birleşebilirdi.
+CIKTI=$(cd "$T/ac" && DEPO=baska/depo bash "$BETIK" birlestir 59 2>&1 || true)
+[[ $CIKTI == *"Durdu: DEPO=baska/depo"* ]] && echo "ok   DEPO klasörün deposundan farklıyken durdu" || { echo "HATA: DEPO farklıyken birlestir durmadı: $CIKTI"; exit 1; }
