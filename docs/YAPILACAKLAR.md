@@ -20,11 +20,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 3. Sunucu (VPS)
 
-- **Kendiliğinden güncellemeyi kur (bir kez):** Bundan sonra birleşen her değişiklik 5 dakika içinde canlıya çıkar, elle `kurulum-*.sh` gerekmez. Sunucuya bağlan (`ssh yusuf@vmi3749736.contaboserver.net`) ve çalıştır:
-  ```bash
-  cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh
-  ```
-  `sudo` şifreni bir kez sorar. Sonda "Güncelleyici kuruldu" ve proje tablosu çıkmalı; telefona "Güncelleyici deneme bildirimi" gelir. "SORUN" satırı çıkarsa Claude'a yapıştır. İlk turda geride kalan projeler (ör. Destek'in vardiya+saat sürümü) kendiliğinden kurulur.
+Şu an sunucuda bekleyen iş yok. (21 Aralık 2026: kendiliğinden güncelleme `ysf-guncelle` kuruldu; birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir. Durum: `sudo ysf-guncelle durum`.)
 
 ## 4. Hesap ve servis ayarları
 
