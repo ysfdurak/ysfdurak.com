@@ -25,22 +25,12 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 ## 4. Hesap ve servis ayarları
 
 - **Yandex Webmaster:** https://webmaster.yandex.com → site ekle `https://ysfdurak.com` → DNS TXT doğrulaması (Cloudflare → DNS → Add record, Type TXT, Yandex'in verdiği değer) → Sitemap: `https://ysfdurak.com/sitemap-index.xml`.
-- **Upwork:** Starter Connects paketi kart reddi yüzünden alınamadı; başka kartla ya da bankadan yurt dışı işlem iznini açıp yeniden dene: https://www.upwork.com/nx/plans/connects/ . Profil metinleri güncellenirken Claude'la birlikte yerleştirilecek.
 - **Paylaşımlar** (taslaklar Docs'ta hazır): LinkedIn TR → r/PowerBI → r/SQL; awesome-mcp-servers PR'ı birleşince r/mcp ve LinkedIn EN.
 - **Glama'da Pusula** (acil değil, ~10 dk): bağlayıcı girişsiz araç listesini okuyamadığı için "Unhealthy" görünüyor; https://glama.ai/mcp/servers sayfasında Pusula sunucusunu aç, Claude adım adım eşlik eder.
-- **Diyalog harcama tavanı** (Kasım'da yarım kalmıştı; durumu doğrulanmadı): https://console.anthropic.com → ayrı çalışma alanı ve aylık tavan → yeni anahtarı sunucuda `~/diyalog/.env`'e yaz, eski anahtarı sil, ntfy konusunu değiştir; sonra `bash ~/ysfdurak.com/sunucu/kurulum-diyalog.sh`.
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Destek:** `AgaAc.cmd` betiğini bir kez çalıştır.
-- **Duruş, İş Etüdü, ShiftFlow:** Yardım → Geri bildirim ver; bildirim yerine ulaşıyor mu. **Bütçe** makro 5.10.0 panel düğmesi.
-- **Bütçe:** aynı dönem için makro ve Power Query çıktısını üretip sakla (Python çıktısıyla karşılaştırma referansı).
 - **Otopano** (depo açılınca): `Otopano.bas` → `Otopano_Kur`; şerit etiketleri, Türkçe/English düğmesi, Otomatik tasarla; `Kur.cmd`.
-- **Sorgu Haritası:** `code --install-extension sorgu-haritasi-0.7.0.vsix` ile kur; kendi `.pbix`'ini Sorgu Haritası ve Ölçü Eleği'nde açıp sayıları karşılaştır; şirket bilgisayarında gerçek bir SQL klasörü ve `.pbit`/PBIP ile tarama.
-- **Teşvik:** takma adlı gerçek bir haftalık dökümle dene (sütun adı tanınmazsa Claude'a söyle).
-- **Kesit Excel:** Türkçe Excel'de pivot gösterim adları (Farkı, % Farkı, Değişen Toplam, Sırala), Ders 9.1/21.10 kitabında `SAYIDEĞERİ` `#AD?` vermiyor mu, Ders 8.10 klasik dizi formülleri, `DEVRİK_DÖNÜŞÜM` ve `VSEÇSTDSAPMAS` adları; bir grafiği PNG indirip sunumda netliğine bak.
-- **Kesit İstatistik:** bir defteri Windows'ta Jupyter/VS Code'da `kesit-veri.zip` yanına açıp çalıştır.
-- **Kesit Power BI:** ilk yenilemedeki "cyclic reference" (Müşteriler/Hedefler) yeniden çıkıyor mu, izle.
 
 ## 6. Telefonda (Android)
 
@@ -51,7 +41,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - **Termin Olasılığı:** sonuç sayfası; bir Pusula dışa aktarmasına 3 tahmin sütunu ekleyip yükle.
 - **İngilizce Atölyesi:** rol oyunu, kamerayla kelime, dinlemede "Doğal ses (deneme)" anlaşılır mı.
 - **Kesit Excel:** bir alıştırmayı yalnız dokunarak çöz. **Kesit Python:** yavaş bağlantıda ders açılış beklemesi.
-- **Claude'da Termin MCP:** özel bağlayıcı `https://termin.ysfdurak.com/mcp` ekle, "yöntem örneği 30 gün içinde biter mi?" diye sor; eğri açılmalı.
 
 ## 7. Uzman ve dış kişi
 
