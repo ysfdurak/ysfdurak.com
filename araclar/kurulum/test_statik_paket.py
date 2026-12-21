@@ -61,6 +61,16 @@ class StatikPaket(unittest.TestCase):
         self.assertIn('<p>uygulama</p>', t)
         self.assertNotIn('olcum.ysfdurak.com', open(os.path.join(h, 'olcum.js'), encoding='utf-8').read())
 
+    def test_kesit_baglayicisi_cikar(self):
+        html = ('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' https://olcum.ysfdurak.com; connect-src https://olcum.ysfdurak.com; base-uri \'none\'">'
+                '<script src="../tasima.js"></script><script src="../olcum-ders.js" data-proje="kesit-sql" defer></script><p>ders</p>')
+        r, h = paketle({'ders/a/index.html': html, 'olcum-ders.js': "/* olcum.ysfdurak.com */ s.src='https://olcum.ysfdurak.com/olcum.js';"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        t = open(os.path.join(h, 'ders/a/index.html'), encoding='utf-8').read()
+        self.assertNotIn('olcum', t)
+        self.assertIn('tasima.js', t)
+        self.assertNotIn('olcum.ysfdurak.com', open(os.path.join(h, 'olcum-ders.js'), encoding='utf-8').read())
+
     def test_dis_adres_listesi(self):
         r, h = paketle({'index.html': '<script src="https://cdn.jsdelivr.net/x.js"></script><a href="https://docs.scipy.org/">kaynak</a>',
                         'ders.js': '"https://cdn.example.com/a.js"'})

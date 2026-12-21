@@ -21,13 +21,13 @@ const AD: Record<string, { tr: string; en: string } | null> = {
   'zimmet': { tr: 'Zimmet', en: 'Zimmet' },
   'ShiftFlow': { tr: 'ShiftFlow', en: 'ShiftFlow' },
   'durus-ergonomi': { tr: 'Duruş', en: 'Duruş' },
-  // Kesit uygulamaları ölçüme tek tek geçiyor (21 Aralık 2026: önce SQL); geçiş boyunca her biri kendi adıyla doğru listede.
+  // Kesit uygulamaları 21 Aralık 2026'da ölçüme geçti (önce SQL, aynı gün diğerleri ve ana sayfa); her biri kendi adıyla listede.
   'kesit-sql': { tr: 'Kesit SQL', en: 'Kesit SQL' },
   'kesit-powerbi': { tr: 'Kesit Power BI', en: 'Kesit Power BI' },
   'kesit-python': { tr: 'Kesit Python', en: 'Kesit Python' },
   'kesit-istatistik': { tr: 'Kesit İstatistik', en: 'Kesit Statistics' },
   'kesit-excel': { tr: 'Kesit Excel', en: 'Kesit Excel' },
-  'ysfdurak.github.io': null,
+  'ysfdurak.github.io': { tr: 'Kesit ana sayfası', en: 'Kesit home page' },
   'kiyas': { tr: 'Kıyas', en: 'Kıyas' },
   'measure-sieve': { tr: 'Measure Sieve', en: 'Measure Sieve' },
   'sentetik-veri-atolyesi': { tr: 'Sentetik Veri Atölyesi', en: 'Synthetic Data Workshop' },

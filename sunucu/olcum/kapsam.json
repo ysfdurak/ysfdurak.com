@@ -15,22 +15,22 @@
     "nabiz": "nabiz",
     "termin-olasiligi": "termin",
     "video-zaman-etudu": "is-etudu",
-    "zimmet": "zimmet"
+    "zimmet": "zimmet",
+    "kesit-powerbi": "kesit-powerbi",
+    "kesit-python": "kesit-python",
+    "kesit-istatistik": "kesit-istatistik",
+    "kesit-excel": "kesit-excel",
+    "ysfdurak.github.io": "kesit"
   },
   "soz": {
     "ShiftFlow": "Demo 'veri tarayıcınızdan çıkmaz, dış adrese istek yok' diyor; uçtan uca test dış isteği hata sayar",
     "durus-ergonomi": "Video ve analiz cihazdan çıkmaz sözü",
-    "kesit-istatistik": "Kesit: aynı söz",
-    "kesit-excel": "Kesit ailesi: formüller ve ilerleme tarayıcıda kalır, veri cihazdan çıkmaz sözü; analitik yok",
-    "kesit-powerbi": "Kesit: aynı söz",
-    "kesit-python": "Kesit: aynı söz",
     "kiyas": "Karşılaştırılan dosyalar cihazdan çıkmaz sözü",
     "measure-sieve": "Sayfada 'no analytics, dosya tarayıcıdan çıkmaz' yazıyor",
     "sentetik-veri-atolyesi": "Veri tarayıcıda üretilir, cihazdan çıkmaz sözü; analitik yok",
     "sirdas": "Maskelenecek veri cihazdan çıkmaz sözü",
     "sorgu-haritasi": "Sorgu ve şema cihazdan çıkmaz sözü; analitik yok",
     "tesvik-laboratuvari": "Hesap tarayıcıda yapılır, yüklenen döküm cihazdan çıkmaz sözü; analitik yok",
-    "ysfdurak.github.io": "Kesit merkez sayfası ve eski adres yönlendirmeleri: Kesit'in sözü",
     "warehouse-decision-lab": "Çevrimdışı tek dosya; sayfanın CSP'si ağ isteğini yasaklar (connect-src 'none'), veri tarayıcıda kalır"
   },
   "diger": {

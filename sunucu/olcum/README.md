@@ -45,6 +45,16 @@ Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, c
 
 Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
 
+## Kesit bağlayıcısı (21 Aralık 2026)
+
+Kesit uygulamaları (SQL dışında) ve ~750 ders okuma sayfası ölçüme tek dosyayla bağlanır: `sablonlar/olcum-ders/olcum-ders.js`
+(kopyalar `node sablonlar/olcum-ders/uret.mjs <uygulama kökü> <proje>` ile yazılır; aynı betik üretilmiş ders sayfalarına
+CSP adresini, etiketi ve alt bilgideki gizlilik bağlantısını ekler). Yalnız `kesit.ysfdurak.com`'da çalışır.
+
+- **Ders okuma sayfası** (`/ders/<ders>/`, Google'dan gelenin indiği yer): `sayfa:<ders>`; "Uygulamada aç" tıklaması `uygulamaya-gecti`.
+- **Uygulama** (etikette `data-uygulama`): adresin `#` kısmından `ders:<ders>` ya da ekranın adı; başka Kesit uygulamasına giden bağlantı `gecis:<uygulama>`.
+- Proje kayıtlarında `"yolculuk": true`; huni ders sayfası → uygulamaya geçiş → uygulamada ders. Kurum paketinde bağlayıcı boşaltılır (`statik_paket.py`).
+
 ## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)
 
 GitHub'ın indirme sayacı (Release dosyası, ghcr imajı) bizim doğrulama indirmelerimizi ve botları da sayar; "organik" sayının
