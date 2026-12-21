@@ -486,6 +486,9 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     ekranlar: ekranRows.map((r) => ({
       ekran: r.ekran,
       ad: ekranAdi(r.ekran),
+      // Kayıtta okunur adı olmayan ekran (21 Aralık 2026, Diyalog): kayıttaki adlar gelen adlarla hiç eşleşmiyordu
+      // ("oturum" ↔ gelen "ana_oturum"), panel ham adı gösterdi ve kimse fark etmedi. Çok sayfalı sitede sayfa adı ham kalır.
+      tanimsiz: !ayar.site && !Object.hasOwn(ayar.ekranlar ?? {}, r.ekran),
       kisi: sayi(r.kisi),
       goruntulenme: sayi(r.goruntulenme),
       toplamDk: Math.round((sayi(r.sure) / 60000) * 10) / 10,

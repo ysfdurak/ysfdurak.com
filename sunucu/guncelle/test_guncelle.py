@@ -32,7 +32,7 @@ class Dunya:
         self.betik_kodu = 0
         self.kosular = {}         # sha → [koşu]
         self.prler = {}           # merge sha → head sha
-        self.cagrilar, self.haberler = [], []
+        self.cagrilar, self.haberler, self.metinler = [], [], []
         self.caddy = 'true'
 
     def calistir(self, args, kullanici=False, cwd=None, sure=120):
@@ -51,8 +51,8 @@ class Dunya:
             if alt == 'pull':
                 self.yerel[ad] = self.uzak[ad]
                 return 0, ''
-            if alt == 'log':
-                return 0, 'Örnek değişiklik (#1)\n'
+            if alt == 'log':  # commit yalnız depoya çekildiyse okunur
+                return (0, 'Örnek değişiklik (#1)\n') if self.yerel.get(ad) == a[-1] else (128, 'bad object')
             return 0, ''
         if a[0] == 'bash':  # kurulum betiği: kodu çeker, yeni imajı derler
             betik = os.path.basename(a[1])
@@ -114,7 +114,7 @@ class Guncelle(unittest.TestCase):
         self.m = yukle()
         self.w = Dunya(self.ev)
         self.m.calistir, self.m.istek, self.m.bekle = self.w.calistir, self.w.istek, lambda sn: None
-        self.m.haber = lambda b, mt, oncelik=4: self.w.haberler.append((b, oncelik))
+        self.m.haber = lambda b, mt, oncelik=4: (self.w.haberler.append((b, oncelik)), self.w.metinler.append(mt))
         w = self.w
         w.uzak = {'ysfdurak.com': A, 'destek-merkezi': B}
         w.yerel = {'ysfdurak.com': A, 'destek-merkezi': A}
@@ -161,6 +161,7 @@ class Guncelle(unittest.TestCase):
         self.assertEqual(d['kurulu']['destek'], B)
         self.assertEqual(d['son']['destek']['sonuc'], 'kuruldu')
         self.assertIn(('destek güncellendi', 2), self.w.haberler)
+        self.assertIn('Örnek değişiklik (#1)', self.w.metinler[-1])  # kısa kimlik değil, başlık
         # kurulum yusuf olarak, sitedeki betikle
         self.assertTrue(self.betikler()[0].endswith('ysfdurak.com/sunucu/kurulum-destek.sh'))
 
