@@ -422,8 +422,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
-        "tr": "Beklemede; ileride WDL içinde bir modül olabilir",
-        "en": "On hold; may later become a module inside WDL"
+        "tr": "Beklemede; ayrı program olarak kalacak, WDL ile dosya üzerinden veri alışverişi yapacak",
+        "en": "On hold; stays a separate program and will exchange data with WDL through files"
       },
       "ozel_not": ""
     },
