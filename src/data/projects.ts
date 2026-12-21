@@ -729,7 +729,6 @@ export const PROJECTS: Project[] = [
     hosting: 'vps',
     env: 'personal',
     url: 'https://pusula.ysfdurak.com/',
-    tryUrl: 'https://ysfdurak.github.io/pusula-is-takip/',
     isaret: 'Pusula',
     health: '/healthz',
     langParam: true,
