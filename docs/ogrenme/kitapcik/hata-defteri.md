@@ -7585,6 +7585,16 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Arayüz
 
+### Rastgele gezintide sayfaya bağlı adım, tarihe göre kırmızı oldu
+**Nerede:** Kıvılcım `tests/ekran/ekran.json` (ortak ekran testi, rastgele kullanım) · 21 Aralık 2026
+**Ne oldu:** "favori değiştir" adımı yalnız favori düğmesi olan sayfada çalışıyordu. Tohum tarihten geldiği için bugünkü gezinti o sayfaya hiç uğramadı, "eylem hiç yapılamadı" bulgusu çıktı. Ana dal ve ilgisiz PR aynı gün kırmızı oldu.
+**Kök neden:** Adım kendi önkoşulunu (doğru sayfa) kurmuyordu; geçip geçmemesi rastgele yola kalmıştı.
+**Nasıl yakalandı:** Geri bildirim eşitleme PR'ı (#32) iki koşuda da kırmızı; aynı tohumla ana dalda yerelde yeniden üretildi.
+**Düzeltme:** Adım düğme yoksa önce `navigate('games')` yapar. Üç tohumla (20261221–23) denendi, 0 bulgu.
+**Kural:** Rastgele kullanım adımı kendi önkoşulunu kendisi kurar; hiçbir adımın yapılıp yapılmaması seçilen yola bağlı olmaz. Yeni adım en az üç tohumla denenir.
+**Koruma:** Ortak ekran testi "eylem hiç yapılamadı" bulgusunu zaten veriyor; bu kayıt kuralı yazar. Diğer projelerin `ekran.json` adımları bir sonraki kör test turunda bu gözle taranacak.
+**Anahtar:** ekran testi, rastgele, tohum, flaky, önkoşul, favori, Kıvılcım
+
 ### Ortak ekran testi açılış kaymasını ölçmüyordu: 14 sitede kayma ya da geç açılış PR'da görünmedi
 **Etiket:** proje=ortak, kesit-powerbi, kiyas, measure-sieve, sentetik-veri-atolyesi, kesit-excel, kivilcim-zihin-oyunlari, aday_atolyesi, termin-olasiligi, butce-sapmasi-rapor-otomasyonu, diyalog-atolyesi, zimmet, emanet, nabiz, ysfdurak.github.io · tarih=2026-12-20 · ciddiyet=orta · bulan=on-kontrol · uygulanir=statik, vps, worker
 **Nerede:** `sablonlar/ekran-testleri/ekran_testleri.py` ve 28 depodaki kopyası (20 Aralık 2026)
