@@ -15,10 +15,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: indexnow
-  cancel-in-progress: false
-
 jobs:
   bildir:
     # Yalnız Cloudflare'in başarılı derlemesi ve yalnız varsayılan dal (cf-derleme.yml ile aynı süzgeç)
@@ -27,6 +23,10 @@ jobs:
       (startsWith(github.event.check_run.name, 'Workers Builds') &&
       github.event.check_run.conclusion == 'success' &&
       github.event.check_run.check_suite.head_branch == github.event.repository.default_branch)
+    # İş düzeyinde: süzgece takılıp atlanan çalıştırmalar bekleyen bildirimi iptal etmesin
+    concurrency:
+      group: indexnow
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
