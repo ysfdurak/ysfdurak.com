@@ -344,6 +344,7 @@
   "kesit-sql": {
     "ad": "Kesit SQL",
     "adres": "https://kesit.ysfdurak.com",
+    "yolculuk": true,
     "huni": [["Uygulamayı açtı", "oturum:basla"], ["Bir ders açtı", "ekran:ders:*"], ["Bir dersi bitirdi", "ders-bitti:*"], ["Seviye testini bitirdi", "seviye-testi:*"], ["Geri bildirim formunu açtı", "geri-bildirim-acildi"]],
     "ekranlar": {"home": "Ana sayfa", "learn": "Dersler", "path": "Öğrenme yolları", "play": "SQL Arena", "serbest": "Serbest çalışma", "about": "Hakkında", "stats": "İlerlemem"},
     "olaylar": {"geri-bildirim-acildi": "Geri bildirim formunu açtı"}
