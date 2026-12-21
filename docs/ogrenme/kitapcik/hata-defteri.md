@@ -10000,3 +10000,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `araclar/claude/pr.sh` › `ac` (yerel taban dalı origin'den ilerideyse durur) ve `araclar/claude/test_pr.sh` › "yerel main origin'den öndeyken PR açılmadı", site kontrolünde her PR'da. Dalın başka oturumun commit'ini taşıyıp taşımadığı otomatik bilinemiyor (commit'te oturum bilgisi dal adıyla eşleşmiyor); bu kısmı worktree kuralı kapatıyor.
 **Türdeş:** Etkilenen dört depo düzeltildi (emanet, ivme-oneri-kaizen, measure-sieve, sirdas); öteki depolarda yerel main origin'den ileride değil (21 Aralık 2026, 33 depoda bakıldı).
 **Anahtar:** paralel ajan, git worktree, dal karışması, yanlış dal, yerel main, pr.sh
+
+### pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com · `araclar/claude/pr.sh` (21 Aralık 2026)
+**Ne oldu:** video-zaman-etudu'nun 59 numaralı PR'ını birleştirmek için `DEPO=ysfdurak/video-zaman-etudu bash araclar/claude/pr.sh birlestir 59` ysfdurak.com klasöründen çalıştırıldı. Betik `DEPO`'yu okumuyor, depoyu klasörden alıyor; istek ysfdurak.com'un 59 numaralı PR'ına gitti. O PR Kasım'da birleşmiş olduğu için zarar olmadı, ama açık bir PR olsaydı istenmeyen bir değişiklik main'e girerdi. Asıl PR birleşmemiş kaldı, "birleşti" çıktısına güvenilip öyle bildirilecekti.
+**Kök neden:** Betik depoyu yalnız `git remote get-url origin`'den okur; var olmayan bir ayar (`DEPO`) sessizce yok sayıldı. Birleştirme sonrası doğru depoda `merged` alanı kontrol edilmedi.
+**Nasıl yakalandı:** Birleştirmeden sonra iki PR'ın `merged` durumu API'den okunurken video-zaman-etudu #59 `false` çıktı.
+**Düzeltme:** `pr.sh`, `DEPO` verilmiş ve klasörün deposundan farklıysa iş başlamadan durur ve doğru klasöre geçmeyi söyler; asıl PR kendi klasöründen birleştirildi.
+**Kural:** Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra "birleşti" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır.
+**Koruma:** `ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi.
+**Türdeş:** yok: PR açma ve birleştirme yalnız bu betikten geçiyor; öteki depolarda kendi kopyası yok (hepsi ysfdurak.com'daki betiği çağırır).
+**Anahtar:** pr.sh, DEPO, yanlış depo, birleştirme, PR numarası, Claude'un çalışma ortamı
