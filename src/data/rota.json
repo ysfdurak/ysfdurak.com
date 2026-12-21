@@ -608,8 +608,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-19",
       "durum_notu": {
-        "tr": "Pilot: kontrol listeleri ve ekipman bilgileri artık ekrandan düzenleniyor, arıza panosu süzülebiliyor, 6 haftalık bakım takvimi eklendi. Kendi sunucumda Türkçe ve İngilizce",
-        "en": "Pilot: checklists and equipment data can now be edited on screen, the failure dashboard can be filtered, and a 6-week maintenance calendar was added. On my own server, in Turkish and English"
+        "tr": "Pilot: Nabız ve Arıza Defteri’nde kontrol listeleri ve ekipman bilgileri artık ekrandan düzenleniyor, arıza panosu süzülebiliyor, 6 haftalık bakım takvimi eklendi. Nabız Analiz ile birlikte kendi sunucumda, Türkçe ve İngilizce",
+        "en": "Pilot: in Nabız and Arıza Defteri, checklists and equipment data can now be edited on screen, the failure dashboard can be filtered, and a 6-week maintenance calendar was added. Runs with Nabız Analiz on my own server, in Turkish and English"
       },
       "ozel_not": "Uygulama adı (Nabız) kesinleşmedi.",
       "canli_url": "https://nabiz.ysfdurak.com/",
