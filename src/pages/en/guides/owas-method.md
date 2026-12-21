@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "OWAS method: posture codes, action categories and a free worksheet"
+title: "OWAS method: meaning, posture codes, action categories and free worksheet"
 description: "OWAS explained: the four-digit code for back, arms, legs and load, the action categories, warehouse examples and a free Excel and PDF observation worksheet."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
