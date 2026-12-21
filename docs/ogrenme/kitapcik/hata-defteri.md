@@ -7159,6 +7159,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `scripts/is-izleme.mjs` (`.github/workflows/is-izleme.yml`, her gün): tetikçinin başlattığı son iş 2 günden eskiyse "durdu" issue'su açar.
 **Anahtar:** elle kurulum adımı, workflow_dispatch, GitHub zamanlayıcı gecikmesi, izlemenin kör noktası
 
+### İstatistik arşivi GitHub zamanlayıcısında kalmıştı; gecikince günün kaydı ertesi güne yazıldı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Gizli `istatistik` deposu · `.github/workflows/arsiv.yml` (şablonu `sablonlar/istatistik/arsiv.yml`), `araclar/istatistik/arsiv.py` (19–21 Aralık 2026)
+**Ne oldu:** Gece arşivi 00:43 TR'de (21:43 UTC) koşacaktı; GitHub 20 Aralık koşusunu 21 Aralık 00:41 UTC'de başlattı. Kod günü "şimdiki UTC tarihi" diye aldığı için o gecenin anlık kaydı (yıldız, Release, yönlendiren) `2026-12-21.json` adıyla yazıldı, 20 Aralık arşivde boş kaldı. Günlük ziyaret ve klon dökümünde kayıp olmadı (GitHub 14 günü döküm olarak veriyor). Aynı taramada Zimmet'in aylık `durum.yml`'si de takvimde yoktu.
+**Kök neden:** 10 Aralık'ta zamanlanmış işler sunucudaki tetikçiye taşındı; ama kapsam testi yalnız ysfdurak.com'un kendi iş akışlarına bakıyordu. Şablondan başka depoya kopyalanan arşiv ve sonradan açılan Zimmet testin göremediği yerdeydi. Ayrıca gün, koşunun başladığı ana bağlıydı.
+**Nasıl yakalandı:** Claude, kullanıcının "organik indirme sistemini kontrol et" isteğiyle arşivi okurken 20 Aralık'ın eksik olduğunu gördü.
+**Düzeltme:** Takvime `istatistik arsiv.yml` (00:43 TR) ve `zimmet durum.yml` eklendi. `kapanan_gun()`: gün, koşu anından 12 saat geriye bakılarak bulunur; 14 saatlik gecikmede de doğru güne yazar. GitHub'ın zamanlaması yedek kaldı: o günün kaydı varsa `--varsa-atla` ile kendini atlar.
+**Kural:** Zamanlanmış bir iş akışı nereye kopyalanırsa kopyalansın tetikçi takvimine yazılır; günü tarih olan bir kayıt, koşunun başladığı andan değil kapattığı dönemden adlandırılır.
+**Koruma:** `sunucu/tetik/test_tetik.py` › `test_baska_depoya_giden_zamanlanmis_sablonlar_takvimde` (şablon → takvim); `araclar/istatistik/test_arsiv.py` › `KapananGun` (gecikmeli koşu ve yedek koşunun atlaması). `scripts/is-izleme.mjs` (her gün, bütün portföy depoları): zamanlanmış her iş akışını takvimle karşılaştırır, takvimde olmayanı "⏰ Takvimde yok" issue'suyla bildirir (`scripts/is-izleme.test.mjs`).
+**Türdeş:** `durum.yml` taşıyan bütün depolar takvimle karşılaştırıldı (ham dosya okunarak): yalnız Zimmet eksikti, eklendi. kesit-powerbi, kesit-python, kesit-sql ve ysfdurak profil deposunda zamanlanmış `durum.yml` yok. Başka şablonda zamanlama yok (`sablonlar/` tarandı).
+**Anahtar:** GitHub zamanlayıcı gecikmesi, tetikçi takvimi, gün kayması, UTC, yedek koşu, istatistik arşivi
+
 ### Satır bazlı depolamadan sonra da kurum kabı tıkandı: okuma yolları bütün veriyi geziyordu
 **Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-14 · ciddiyet=yuksek · bulan=claude · uygulanir=worker
 **Nerede:** İvme · `app/api/command/route.ts`, `app/api/state/route.ts`, `lib/store.ts` (14 Aralık 2026)

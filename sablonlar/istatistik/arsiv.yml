@@ -7,8 +7,11 @@
 name: İstatistik arşivi
 
 on:
+  # Asıl tetik sunucudan: ysfdurak.com/sunucu/tetik/takvim.txt, her gece 00:43 TR (21:43 UTC; GitHub günü UTC'ye göre
+  # kapatır, gün bitmeden son hâli). GitHub'ın kendi zamanlayıcısı 2–14 saat geç başlatıyordu ve anlık kayıt ertesi güne
+  # yazılıyordu (21 Aralık 2026). Aşağıdaki zamanlama yalnız yedek: o günün kaydı varsa kendini atlar.
   schedule:
-    - cron: '43 21 * * *'   # her gece 00:43 TR = 21:43 UTC: GitHub günü UTC'ye göre kapatır, gün bitmeden son hâli
+    - cron: '43 21 * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,10 +45,11 @@ jobs:
         # iş sonda kırmızı biter. Jeton hiç yoksa (kod 2) kaydedecek bir şey yoktur.
         run: |
           set +e
-          python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md
+          ATLA=""; [ "${{ github.event_name }}" = "schedule" ] && ATLA="--varsa-atla"
+          python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md $ATLA
           echo "kod=$?" >> "$GITHUB_OUTPUT"
       - name: Kaydet
-        if: steps.topla.outputs.kod != '2' && steps.topla.outputs.kod != '3'
+        if: steps.topla.outputs.kod != '2' && steps.topla.outputs.kod != '3' && steps.topla.outputs.kod != '4'
         run: |
           [ -d veri ] || { echo "Kaydedilecek veri yok"; exit 0; }
           git config user.name "istatistik-arsivi"
@@ -56,7 +60,7 @@ jobs:
           git pull -q --rebase   # çalışma sürerken depoya başka bir değişiklik gelmiş olabilir
           git push -q
       - name: Sonuç
-        if: steps.topla.outputs.kod != '0'
+        if: steps.topla.outputs.kod != '0' && steps.topla.outputs.kod != '4'
         run: |
           echo "::error::Toplama eksik kaldı (kod ${{ steps.topla.outputs.kod }}). 'Topla ve arşivle' adımındaki 'Toplanamayan uçlar' satırına bakın; trafik uçları için jetonda Administration: Read-only gerekir."
           exit 1
