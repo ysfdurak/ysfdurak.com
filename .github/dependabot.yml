@@ -22,3 +22,18 @@ updates:
     groups:
       kucuk-guncellemeler:
         update-types: ["minor", "patch"]
+  # Taban imajlar yama düzeyinde sabit (node:26.15.1-…); bot yeni yamayı PR olarak getirir (hata defteri, 21 Aralık 2026).
+  - package-ecosystem: "docker"
+    directories:
+      - "/sunucu/olcum"
+      - "/sunucu/altyapi/caddy"
+      - "/sablonlar/kurulum-kiti/workers"
+      - "/sablonlar/python-servis"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Istanbul"
+    open-pull-requests-limit: 5
+    groups:
+      kucuk-guncellemeler:
+        update-types: ["minor", "patch"]
