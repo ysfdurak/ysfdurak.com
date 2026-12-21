@@ -6673,6 +6673,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### check_run ile tetiklenen iş akışı önbelleğe yazamadı; IndexNow her yayında bütün sayfaları yeniden gönderecekti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** `.github/workflows/indexnow.yml` (#525'in ilk canlı çalışması, 21 Aralık 2026)
+**Ne oldu:** İlk çalışma 116 sayfayı gönderdi (HTTP 202) ama özet dosyasını saklayamadı: `cache write denied: token has no writable scopes`. Özet olmadan sonraki her yayın bütün sayfaları "yeni" sayıp yeniden bildirecekti.
+**Kök neden:** `check_run` olayında iş akışının bir dalı yok; GitHub önbelleği dala bağlı yazdığı için bu olayda yazma kapalı. Okuma çalıştığı için PR'da hiçbir test bunu göremedi.
+**Nasıl yakalandı:** Birleştirmeden sonra ilk çalışmanın günlüğü okunurken (kaydetme adımında uyarı, iş yine yeşil).
+**Düzeltme:** `check_run` işi yalnız `gh workflow run indexnow.yml --ref main` ile asıl işi başlatıyor; özeti okuyup yazan iş yalnız `workflow_dispatch` ile koşuyor.
+**Kural:** `check_run`/`workflow_run` ile tetiklenen iş akışı önbellek ya da dala bağlı durum yazacaksa asıl işi `workflow_dispatch` ile varsayılan dalda başlatır. Yeni iş akışının ilk canlı çalışmasının günlüğü uyarılar dahil okunur; yeşil yetmez.
+**Koruma:** `scripts/indexnow.test.mjs` "Bildirim işi yalnız workflow_dispatch ile koşar", her PR'da (`site-kontrolu.yml`).
+**Türdeş:** Depoda `check_run` ile tetiklenen öteki iş akışı `cf-derleme.yml`; önbellek kullanmıyor, etkilenmiyor. Öteki depolar `cf-derleme.yml`'yi çağırıyor, önbellekli `check_run` iş akışı yok.
+**Anahtar:** GitHub Actions, check_run, actions/cache, önbellek, workflow_dispatch, IndexNow, uyarı
+
 ### Yük testi tohumu kişi koduyla başka depoda yazılıydı: rol değişince nabiz-kurum gece testi iki kipte düştü
 **Etiket:** proje=nabiz, ortak · tarih=2026-12-20 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps, claude-ortami
 **Nerede:** Ortak yük testi `sablonlar/kurum-paketi/yuk/ortak/projeler.json` › `nabiz-kurum.kurum_tohum` · Nabız `veri/ana-veriler.json` (19 Aralık 2026)
