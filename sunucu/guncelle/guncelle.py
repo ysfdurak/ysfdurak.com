@@ -284,9 +284,11 @@ def kur(d, p, sha):
     """Projenin kendi kurulum betiğini çalıştırır; sağlıksızsa eskiye döner. True: yeni sürüm ayakta."""
     eski = imaj(p['kap'])
     yol = dizin(p)
-    oz = baslik(yol, sha) if p['depo'] != SITE else baslik(os.path.join(EV, SITE), sha)
-    gunluk(f'KURULUYOR {p["ad"]} {sha[:7]} {oz}')
+    gunluk(f'KURULUYOR {p["ad"]} {sha[:7]}')
     kod, cikti = calistir(['bash', os.path.join(EV, SITE, 'sunucu', p['betik'])], kullanici=True, cwd=EV, sure=KURULUM_SN)
+    # Başlık kurulumdan sonra okunur: proje deposu yeni commit'i ancak kurulum betiğinin git pull'uyla alır
+    # (önce okununca bildirimde başlık yerine kısa kimlik çıkıyordu, 21 Aralık 2026).
+    oz = baslik(yol, sha)
     kayit = os.path.join(KOK, 'kayit', f'{p["ad"]}-{simdi():%Y%m%d-%H%M}.log')
     os.makedirs(os.path.dirname(kayit), exist_ok=True)
     with open(kayit, 'w', encoding='utf-8') as f:
@@ -296,7 +298,7 @@ def kur(d, p, sha):
         d['kurulu'][p['ad']] = sha
         d['kotu'].pop(p['ad'], None)
         d['son'][p['ad']] = {'sha': sha, 'zaman': simdi().isoformat(timespec='minutes'), 'sonuc': 'kuruldu'}
-        gunluk(f'TAMAM {p["ad"]} {sha[:7]}')
+        gunluk(f'TAMAM {p["ad"]} {sha[:7]} {oz}')
         haber(f'{p["ad"]} güncellendi', f'{sha[:7]} {oz}', oncelik=2)
         return True
     if ok:  # uygulama ayakta ama Caddy düştü: bütün siteler etkilenir, geri almak çözmez
