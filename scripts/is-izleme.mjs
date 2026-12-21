@@ -6,7 +6,7 @@
 // Yerelde deneme (issue açmaz, gh CLI ile okur):  GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { ustUsteBasarisiz } from './is-izleme-kural.mjs';
+import { ustUsteBasarisiz, takvimOku, takvimdeYok } from './is-izleme-kural.mjs';
 
 const SAHIP = 'ysfdurak';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -18,6 +18,8 @@ const GIZLI = Object.entries(JSON.parse(readFileSync(new URL('../araclar/portfoy
 const DEPOLAR = ['ysfdurak.com', ...readFileSync(new URL('../araclar/guvenlik/depolar.txt', import.meta.url), 'utf8')
   .split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#') && s !== 'ysfdurak.com'),
   ...(process.env.IZLEME_TOKEN || process.env.GH_CLI ? GIZLI : [])];
+
+const TAKVIM = takvimOku(readFileSync(new URL('../sunucu/tetik/takvim.txt', import.meta.url), 'utf8'));
 
 const gh = async (yol, secenek = {}) => {
   if (process.env.GH_CLI && !secenek.method) {
@@ -60,6 +62,8 @@ for (const depo of DEPOLAR) {
     if (!cronlar.length) continue;
     bakilan++;
     const ad = `${depo} · ${wf.name}`;
+    if (takvimdeYok(TAKVIM, depo, wf.path)) sorunlar.push({ ad: `${ad} · takvimde yok`, url: wf.html_url, baslik: `⏰ Takvimde yok: ${ad}`,
+      neden: `zamanlanmış ama sunucu/tetik/takvim.txt'te satırı yok; GitHub'ın saatlerce geciken zamanlayıcısına kalıyor. Takvime "dakika saat gün ay haftagünü ${depo} ${wf.path.split('/').pop()}" satırını ekle, sunucuda bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh çalıştır.` });
     if (wf.state !== 'active') {
       sorunlar.push({ ad, url: wf.html_url, neden: wf.state === 'disabled_inactivity' ? '60 gün etkinlik olmadığı için GitHub kapattı' : `durum: ${wf.state}` });
       continue;
