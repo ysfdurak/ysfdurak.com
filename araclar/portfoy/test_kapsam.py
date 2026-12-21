@@ -60,6 +60,16 @@ class Kapsam(unittest.TestCase):
         os.makedirs(os.path.join(d, 'var', '.github', 'workflows'))
         open(os.path.join(d, 'var', '.github', 'workflows', 'hoyrat.yml'), 'w').close()
         self.assertEqual(kapsam.hoyratsiz(env, d), ['yok'])
+        # Alt projeli depo (Web/tests/ekran) ve test/ klasörü de sayılır; arayüzlü depoda yokluk denetimde bulgudur.
+        os.makedirs(os.path.join(d, 'alt', 'Web', 'tests', 'ekran'))
+        open(os.path.join(d, 'alt', 'Web', 'tests', 'ekran', 'ekran.json'), 'w').close()
+        os.makedirs(os.path.join(d, 'tek', 'test', 'ekran'))
+        open(os.path.join(d, 'tek', 'test', 'ekran', 'ekran.json'), 'w').close()
+        env.update({'alt': {'tur': ['statik']}, 'tek': {'tur': ['statik']}, 'muaf': {'tur': ['vps'], 'muaf': {'ekran': {'gerekce': 'arayüzü yok'}}}})
+        os.makedirs(os.path.join(d, 'muaf'))
+        self.assertEqual(kapsam.ekran_testsiz(env, d), ['yok'])
+        b = kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-20', tum_envanter=False)
+        self.assertEqual(sorted(x for x, t, _ in b if t == 'ekran'), ['yok'])
 
     def _arayuzlu(self, ad, dosya=None, muaf=None):
         d = tempfile.mkdtemp()

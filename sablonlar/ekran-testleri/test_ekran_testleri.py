@@ -80,10 +80,13 @@ class KaymaAyari(unittest.TestCase):
 
 @unittest.skipIf(sync_playwright is None, "Playwright yok")
 class Kayma(unittest.TestCase):
-    def kos(self, icerik, ayar):
+    def kos(self, icerik, ayar, ekler=None):
         with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(icerik)
+            for ad, metin in (ekler or {}).items():
+                with open(os.path.join(d, ad), "w", encoding="utf-8") as f:
+                    f.write(metin)
             s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Sessiz, directory=d))
             threading.Thread(target=s.serve_forever, daemon=True).start()
             t = p.chromium.launch()
@@ -113,6 +116,27 @@ class Kayma(unittest.TestCase):
         k = self.kos(DUZGUN, {"kayma": {"cls": 0.3}})
         self.assertEqual(k.olcum, [])
         self.assertIn("[kayma] ayar: varsayılandan gevşek sınır gerekçesiz", k.bulgu[0])
+
+    def test_geri_bildirim_dugmesi_yer_tutucusuz_cubuga_girerse_kirmizi(self):
+        gb = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "geri-bildirim", "geri-bildirim.js")
+        if not os.path.isfile(gb):
+            self.skipTest("şablon kopyası: geri-bildirim.js yalnız ysfdurak.com'da")
+        with open(gb, encoding="utf-8") as f:
+            ekler = {"geri-bildirim.js": f.read()}
+        sayfa = CUBUKLU.replace("{yuva}", "")
+        b = "\n".join(self.kos(sayfa, {"diller": {"tr": ""}}, ekler).bulgu)
+        self.assertIn("geri bildirim düğmesi açılıştan sonra üst çubuğa giriyor", b)
+        self.assertIn("(tr, 1280 px)", b)
+        k = self.kos(CUBUKLU.replace("{yuva}", "<span data-geri-bildirim-yer></span>"), {"diller": {"tr": ""}}, ekler)
+        self.assertEqual(k.bulgu, [], "yer tutucu varken bulgu çıkmamalı")
+
+
+# Sağa yaslı üst çubuk: düğme sonradan girerse soldaki dil düğmesi kayar.
+CUBUKLU = """<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çubuk</title><style>body{margin:0;font:16px sans-serif}header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 12px}
+nav{display:flex;align-items:center;gap:8px}[data-geri-bildirim-yer]{display:inline-flex;width:40px;height:40px;flex:none}</style></head>
+<body><header><b>Uygulama</b><nav><button>English</button>{yuva}</nav></header><main><h1>Başlık</h1><p>İçerik</p></main>
+<script src="geri-bildirim.js" defer data-proje="Deneme"></script></body></html>"""
 
 
 if __name__ == "__main__":

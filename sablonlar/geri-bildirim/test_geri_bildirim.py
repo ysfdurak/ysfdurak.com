@@ -8,6 +8,8 @@ Denetlenenler:
   5. Escape pencereyi kapatır, odak düğmeye döner.
   6. Düğme içeriğin üstünde yüzmez: geniş ekranda üst çubukta yazıyla, telefonda simgeyle, sığmazsa sayfa sonunda durur;
      sayfayı yana taşırmaz. Kaydırılmayan ekranda köşededir ve alt menünün sekmelerini örtmez.
+  7. Yer tutucu (<span data-geri-bildirim-yer>) varsa düğme simge olarak oraya girer ve açılışta hiçbir öğe kaymaz
+     (CLS 0). Karşılaştırma: aynı çubuk yer tutucusuz kayar; test kaymayı gerçekten görebiliyor (20 Aralık 2026).
 Çalıştırma: python3 sablonlar/geri-bildirim/test_geri_bildirim.py   (Playwright Chromium ister)
 """
 import json
@@ -49,9 +51,59 @@ def sayfa(b, ek=''):
     return ctx, pg, istek, hata
 
 
+# Sağa yaslı çubuk (justify-content: space-between): düğme sonradan girerse soldaki dil düğmesi kayar.
+YUVA_SAYFA = """<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Deneme</title>
+<style>header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 12px}
+nav{display:flex;align-items:center;gap:8px}[data-geri-bildirim-yer]{display:inline-flex;width:40px;height:40px;flex:none}</style>
+</head><body><header><b>Uygulama</b><nav><button id="dil">English</button>{yuva}</nav></header><main style="height:2000px">İçerik</main>
+<script src="/geri-bildirim.js" defer data-proje="Kıyas"></script></body></html>"""
+KAYMA = "(() => { window.__k = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) window.__k += e.value; }).observe({type: 'layout-shift', buffered: true}); })()"
+
+
+def yuva_denemesi(b, yuva):
+    ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx.add_init_script(KAYMA)
+    ctx.route('http://deneme.test/', lambda r: r.fulfill(status=200, content_type='text/html', body=YUVA_SAYFA.replace('{yuva}', yuva)))
+    ctx.route('http://deneme.test/geri-bildirim.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=BETIK))
+    pg = ctx.new_page()
+    pg.goto('http://deneme.test/')
+    pg.wait_for_function("document.querySelector('[data-geri-bildirim-dugme]')?.getAttribute('data-yer')", timeout=5000)
+    pg.wait_for_timeout(300)
+    sonuc = pg.evaluate("""(() => { const k = document.querySelector('[data-geri-bildirim-dugme]'), d = k.shadowRoot.querySelector('.dugme');
+      return {yer: k.getAttribute('data-yer'), yuvada: !!k.closest('[data-geri-bildirim-yer]'), gorunur: d.getBoundingClientRect().width > 0,
+              ad: d.getAttribute('aria-label'), kayma: window.__k, tasma: (() => { const y = k.closest('[data-geri-bildirim-yer]');
+                if (!y) return null; const a = y.getBoundingClientRect(), b = k.getBoundingClientRect();
+                return Math.round(Math.max(b.right - a.right, a.left - b.left, b.bottom - a.bottom, a.top - b.top)); })()}; })()""")
+    ctx.close()
+    return sonuc
+
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
+
+        y = yuva_denemesi(b, '<span data-geri-bildirim-yer></span>')
+        assert y['yer'] == 'yuva' and y['yuvada'] and y['gorunur'], f'düğme yer tutucuya girmedi: {y}'
+        assert y['ad'] == KANON['kanon'], f'yer tutucudaki simgenin adı yok: {y}'
+        assert y['kayma'] == 0, f'yer tutucuyla açılışta kayma oldu: {y["kayma"]}'
+        assert y['tasma'] <= 0, f'düğme yer tutucudan {y["tasma"]} px taşıyor (20 Aralık 2026: :host boşluğu 6 px taşırıyordu)'
+        y = yuva_denemesi(b, '')
+        assert y['yer'] in ('cubuk', 'simge') and y['kayma'] > 0, f'yer tutucusuz karşılaştırma kaymayı göstermedi (test kör): {y}'
+        # Yer tutucu sonradan çizilirse (girişten sonra gelen çubuk, kabuğu yeniden yazan uygulama) düğme oraya taşınır.
+        ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+        ctx.route('http://deneme.test/', lambda r: r.fulfill(status=200, content_type='text/html', body=YUVA_SAYFA.replace('{yuva}', '')))
+        ctx.route('http://deneme.test/geri-bildirim.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=BETIK))
+        pg = ctx.new_page()
+        pg.goto('http://deneme.test/')
+        pg.wait_for_function("document.querySelector('[data-geri-bildirim-dugme]')?.getAttribute('data-yer')", timeout=5000)
+        for _ in range(2):   # ikinci tur: çubuk yeniden çizildi (eski yer tutucu düğmeyle birlikte silindi)
+            pg.evaluate("document.querySelector('nav').innerHTML = '<button id=\"dil\">English</button><span data-geri-bildirim-yer></span>'")
+            try:
+                pg.wait_for_function("document.querySelector('[data-geri-bildirim-yer] [data-geri-bildirim-dugme]')", timeout=3000)
+            except Exception:
+                raise AssertionError('sonradan çizilen yer tutucuya düğme taşınmadı')
+        assert pg.evaluate("document.querySelectorAll('[data-geri-bildirim-dugme]').length") == 1, 'düğme iki kez çıktı'
+        ctx.close()
 
         ctx, pg, istek, hata = sayfa(b)
         d = pg.evaluate(DUGME)
@@ -173,7 +225,7 @@ def main():
         assert not hata, f'sayfa hatası: {hata}'
         ctx.close()
         b.close()
-    print('geri-bildirim.js testi geçti: CSP altında görünür, kanon ad, dış istek yok, iki dil, kurum adresi ve kapatma, alt menü örtülmez.')
+    print('geri-bildirim.js testi geçti: CSP altında görünür, kanon ad, dış istek yok, iki dil, kurum adresi ve kapatma, alt menü örtülmez, yer tutucuda kayma yok.')
 
 
 if __name__ == '__main__':

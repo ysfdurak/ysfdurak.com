@@ -51,6 +51,9 @@ yeşilken de `KAYMA` satırıyla basılır (sınıra yakınlık görünsün). LC
   Ayar yalnız `bekle` seçicisini (veri ya da ilk sonuç geç çiziliyorsa; yoksa ölçüm erken biter) ve gerekirse sınırları verir.
 - **Gevşek sınır gerekçe ister:** `cls` > 0,1 ya da `lcp` > 2500 `gerekce` olmadan verilirse bölüm `[kayma] ayar` bulgusuyla kırmızıdır.
 - Uygulanamayan proje (açılışı giriş gerektiren, tarayıcı arayüzü olmayan) `"yok": {"kayma": "gerekçe"}` yazar.
+- **Geri bildirim düğmesi:** ortak düğme (`geri-bildirim.js`, `olcum.js`) üst çubuğa yer tutucusuz giriyorsa bulgudur: açılıştan sonra
+  yerini arayıp çubuğa girer ve yanındakileri kaydırır (20 Aralık 2026: Zimmet, Emanet, Termin). Çubuğa `<span data-geri-bildirim-yer></span>`
+  koyun, CSS'te 40×40 yer ayırın; düğme simge olarak oraya girer. Yer tutucu o genişlikte gizliyse de bulgudur (düğme hiç çıkmaz).
 - Başka açılış sayfası ya da birden çok sayfa: `"kayma": [{"ad": "Pano", "sayfa": "#pano", "bekle": ".kart"}, …]`. Diller `"diller": ["tr"]`,
   dışarı giden istek `"engelle": ["**/harita.example/**"]` (varsayılan: ortak ölçüm servisi).
 - Düzeltme yolu: yeri geç dolan alana baştan yer ayır (`min-height`, iskelet), ilk ekranın metnini HTML'e koy (betik ve API yanıtını beklemesin).
