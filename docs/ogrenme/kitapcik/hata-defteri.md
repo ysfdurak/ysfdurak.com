@@ -7423,6 +7423,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Elle tarihlenen öteki yerler: proje durum kartları (`durum.ts`, 120 gün sınırı `scripts/durum-kontrolu.mjs`'de), içerik sayıları (`araclar/portfoy/sayilar.py`, haftalık) ve proje dokümanları (aynı günlük iş) zaten denetleniyor; eksik olan yalnız bu üç kaynaktı.
 **Anahtar:** Yenilikler, Rota, durum notu, test sayısı, eskime, elle güncelleme, ysfdurak.com
 
+### Site haritası her derlemede bütün sayfaları "bugün değişti" gösteriyordu; proje başlıkları yalnız marka adıydı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** `astro.config.mjs` sitemap `lastmod: new Date()`; `src/layouts/Base.astro` başlık ve açıklama (21 Aralık 2026)
+**Ne oldu:** Site haritasındaki bütün adreslerin `lastmod` değeri derleme anıydı. Aynı incelemede 31 sayfanın arama başlığı 30 karakterin altında ("Kıyas | Yusuf Durak"), 31'inin 65'in üstünde, 23 açıklamanın 120'nin altında olduğu görüldü.
+**Kök neden:** Tarih için en kolay değer yazıldı, gerçek içerik tarihi sorulmadı. Arama başlığı sayfanın H1'inden türetildi; uzunluk hedefi yalnız kod yorumunda duruyordu, denetlenmiyordu.
+**Nasıl yakalandı:** Kullanıcı Bing Webmaster Tools uyarılarını gösterdi; derlenmiş 116 sayfa ölçülünce uzun başlıklar ve sahte tarih de çıktı.
+**Düzeltme:** `src/data/arama.ts` ile aramaya özel başlık/açıklama; `lastmod` yalnız rehberlerin `updated` tarihinden; yayından sonra değişen sayfayı bildiren `indexnow.yml`.
+**Kural:** Arama motoruna verilen tarih gerçek içerik tarihidir, bilinmiyorsa yazılmaz. Başlık marka adının yanında sayfanın ne işe yaradığını söyler; uzunluk hedefi yorumda değil denetimde durur.
+**Koruma:** `scripts/arama-kontrolu.mjs` ve `scripts/indexnow.test.mjs`, her PR'da (`site-kontrolu.yml`).
+**Türdeş:** Site haritası olan on depoda tarih arandı (durus-ergonomi, sirdas, ingilizce-ogrenme-atolyesi, kivilcim-zihin-oyunlari, ysfdurak.github.io ve beş Kesit deposu): hiçbirinde derleme anı yazılmıyor. Alt alan adlarının başlık uzunluğu ölçülmedi.
+**Anahtar:** SEO, Bing, site haritası, sitemap, lastmod, başlık, title, meta description, IndexNow, Crawler Hints
+
 ### Rehber örneği ölçülmüş gibi yazılmıştı
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Gürültü rehberi (TR/EN) sorter örneği, 7 israf rehberinin paketleme örneği (18 Aralık 2026)
@@ -7644,6 +7656,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** istatistik, organik, indirme, ghcr, Release, SHA256SUMS, toplu indirme, doğrulama, kendi-indirmeler, arşiv penceresi
 
 ## Arayüz
+
+### Access formunun kendi metinleri Türkçe harfsiz çıktı ("Bolum ... secin")
+**Etiket:** proje=destek-merkezi · tarih=2026-12-21 · ciddiyet=dusuk · bulan=claude · uygulanir=masaustu
+**Nerede:** Destek Merkezi `access/Access_Form.vba` · gerçek Access'te deneme, 21 Aralık 2026
+**Ne oldu:** Sunucudan gelen iletiler Türkçe harfliydi, Access'in kendi yazdığı durum ve etiket metinleri ise ASCII: "Bolum, tarih, vardiya ve personeli secin", "Gerceklesen", "Onaylandi". Aynı ekranda iki dil düzeyi vardı.
+**Kök neden:** VBA modülü bilgisayarın ANSI kod sayfasında saklanır; kaynağa Türkçe harf yazmak Türkçe olmayan Windows'ta "?" verir. Bu riskten kaçmak için metinler harfsiz yazılmış, okunurluk feda edilmişti.
+**Nasıl yakalandı:** Formun gerçek Access'te ilk kez açılıp bir destek kaydıyla denenmesinde ekrandan okundu; sunucu testleri Access'in kendi metinlerini görmez.
+**Düzeltme:** Kaynak ASCII kalır, metinler `TR("B{o}l{u}m")` işaretleriyle yazılır; `TR()` işaretleri `ChrW` ile Türkçe harfe çevirir (destek-merkezi #58).
+**Kural:** VBA kaynağında kullanıcıya görünen Türkçe metin ya ChrW'ye çevrilen işaretlerle yazılır ya da (Bütçe'deki gibi) kod sayfasına göre ayrı kopya tutulur; harfsiz Türkçe kabul edilmez.
+**Koruma:** `tests/destek-saat.test.mjs`: VBA kaynağı ASCII, işaretli her metin `TR()` içinde, bilinmeyen işaret yok.
+**Türdeş:** Portföyde başka VBA yalnız Bütçe'de: `makro/vba` UTF-8 ve `makro/vba_elle` Türkçe Windows (1254) kopyası ile çözülmüş, harfsiz metin yok.
+**Anahtar:** VBA, Access, ANSI, kod sayfası, ChrW, Türkçe harf, Destek Merkezi
 
 ### Rastgele gezintide sayfaya bağlı adım, tarihe göre kırmızı oldu
 **Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-21 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
@@ -9117,6 +9141,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** lehçe ipucu, REGEXP, REGEXP_LIKE, LEVENSHTEIN, EDIT_DISTANCE, ortak ileti, Kesit SQL
 
 ## Claude'un çalışma ortamı
+
+### Soru seçeneğinde mevcut davranış koda bakılmadan yazıldı ("web formu da böyle")
+**Etiket:** proje=claude-ortami · tarih=2026-12-21 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
+**Nerede:** Claude sohbeti, Destek Access tarih alanı kararı · 21 Aralık 2026
+**Ne oldu:** Kullanıcıya "Access'te tarih bugün dolu gelsin mi?" diye sorarken önerilen seçeneğe "Web formu da böyle" yazıldı. Web formunda tarih bilerek boş geliyordu (sonucu belirleyen alan hazır dolu gelmez kararı). Kullanıcı bu gerekçeyle "bugün dolu" seçti; yanlış iddia fark edilince soru düzeltilerek yeniden soruldu ve kullanıcı "ikisinde de boş" dedi.
+**Kök neden:** Seçeneğin gerekçesi bellekten yazıldı; aynı oturumda VBA'daki "tarih bilerek boş başlar" yorumu ve web formu kodu okunmamıştı.
+**Nasıl yakalandı:** Düzeltmeye başlarken `app/support-form.tsx`'te `date: ''` görüldü.
+**Düzeltme:** Soru yanlışlık açıkça söylenerek yeniden soruldu; karar yeniden alındı, kod ona göre yazıldı.
+**Kural:** Karar sorusunda bir seçeneğin gerekçesi var olan davranışa dayanıyorsa ("şu ekran da böyle", "şu zaten var") o davranış soru sorulmadan önce koddan ya da ekrandan doğrulanır. Doğrulanmadıysa gerekçeye yazılmaz.
+**Koruma:** Otomatikleşmiyor: soru metni bir araçtan geçmiyor. Bunun yerine depo CLAUDE.md'lerine giden ortak "Claude'un çalışma ortamı" kuralları bu kaydı taşır; ayrıca karar sonrası koddaki karar yorumu (`Me.txtDate = Null` satırının yanında) testle korunuyor, yanlış karar koda sessizce giremez.
+**Türdeş:** Aynı sohbette verilen diğer seçenek gerekçeleri tarandı ("Kayıt ayrıntısında", "Listede ayrı sütun"): ikisi de yeni davranış önerisiydi, mevcut davranış iddiası değildi.
+**Anahtar:** soru, seçenek, gerekçe, doğrulama, bellekten iddia, Destek, tarih
 
 ### sed ile satır sonuna eklenen yorum aynı satırdaki kodu yoruma aldı
 **Etiket:** proje=zimmet · tarih=2026-12-20 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami

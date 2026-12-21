@@ -2,6 +2,7 @@
 // Tüm sayfaların ortak iskeleti: <head> içindeki SEO etiketleri, üst menü, alt bilgi.
 import '../styles/global.css';
 import { SITE } from '../data/site';
+import { ARAMA } from '../data/arama';
 import { NAV, useT } from '../i18n/ui';
 import Eposta from '../components/Eposta.astro';
 import type { Lang } from '../data/projects';
@@ -35,10 +36,12 @@ const yalnizTr = !altPath && lang === 'tr' && /^\/tr\/(rehber|egitmenler)\//.tes
 const switchHref = altPath ?? (yalnizTr ? '/en/guides/#turkish-only' : NAV[otherLang].home);
 const switchLabel = yalnizTr ? 'English guides (this page is only in Turkish)' : t('lang.switch');
 // Arama sonucunda kesilmesin: 155 karakteri aşan açıklama <meta>'da kelime sınırında kısaltılır (sayfadaki metin aynı kalır).
-const metaDesc = description.length <= 155
-  ? description
-  : description.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,;:–-]\s*$/, '') + '…';
-const fullTitle = title === SITE.name || !titleSuffix ? title : `${title} | ${SITE.name}`;
+const ara = ARAMA[path]; // arama sonucuna özel başlık/açıklama (src/data/arama.ts); yoksa sayfanınki
+const aciklama = ara?.description ?? description;
+const metaDesc = aciklama.length <= 155
+  ? aciklama
+  : aciklama.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,;:–-]\s*$/, '') + '…';
+const fullTitle = ara?.title ? ara.title : title === SITE.name || !titleSuffix ? title : `${title} | ${SITE.name}`;
 const current = Astro.url.pathname;
 const isActive = (href: string) => (href === nav.home ? current === href : current.startsWith(href));
 // Ölçüm (sunucu/olcum, proje "site"): her sayfanın kısa adı. Rehber r:<ad>, İngilizce rehber g:<ad>,

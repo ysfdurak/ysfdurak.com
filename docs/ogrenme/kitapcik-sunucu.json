@@ -11424,7 +11424,7 @@
               "alt": []
             },
             {
-              "ad": "Crawler Hints [bizde: kapalı, beta]: içerik değişince arama motorlarına haber verir (IndexNow)",
+              "ad": "Crawler Hints [bizde: açık (21 Aralık 2026), beta]: içerik değişince arama motorlarına haber verir (IndexNow). Değişikliği önbellek kaydından (MISS) tahmin eder; ysfdurak.com sayfaları için kesin bildirimi `indexnow.yml` ayrıca gönderir",
               "alt": []
             },
             {
