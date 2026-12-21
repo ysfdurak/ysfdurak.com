@@ -7277,6 +7277,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Bütün VPS projeleri (Python ve Node) kuralla tarandı. Nabız: PIN girişi ve şef PIN'i `scryptSync` (nabiz #73, await sonrası kişi sınırı yeniden sorulur, eşzamanlı yanlış testi yeniden sorma olmadan kırmızı). Destek: giriş, parola değişimi ve her yeni demo alanı `scryptSync` (destek-merkezi #53; demo hesabı artık scrypt hesaplamaz). Kalkan ve Zimmet: doğrulama zaten `await scrypt`, parola konurken kalan senkron özet işaretlendi (kalkan #55, zimmet #56). Diyalog, Termin, Pusula, Arıza Defteri, İvme, Nabız Analiz, ölçüm servisi: bulgu yok.
 **Anahtar:** olay döngüsü, event loop, async, kilit, RLock, run_in_threadpool, scryptSync, 503, limit_concurrency, statik dosya, yük testi, Emanet, Nabız, Destek
 
+### Dalda yük testi kurum kaydını sessizce ana dalla ölçtü
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
+**Nerede:** `sablonlar/kurum-paketi/yuk/ortak/calistir.sh` → `DALLAR` (ortak yük testi, `dallar` girdisi)
+**Ne oldu:** Emanet düzeltmesini birleştirmeden önce ölçmek için ortak yük testi `dallar=emanet=<dal>` ile başlatıldı. emanet kaydı dalı kullandı, emanet-kurum kaydı ise ana dalı; günlükte bunu gösteren satır yoktu. Kurum sonucu (p95 308 → 104 ms) düzeltmeye yazılmak üzereydi, oysa ölçülen kod değişmemişti: fark gece-gece makine oynamasıydı.
+**Kök neden:** Dal, kaydın adıyla (`emanet-kurum`) aranıyordu; aynı depodan açılan ikinci kayıt depo adıyla verilen dalı görmüyordu. Ölçülen dal ve commit günlüğe yazılmadığı için yanlış kod sessiz kaldı.
+**Nasıl yakalandı:** Sonuçları okurken kurum işinin günlüğünde dal satırı arandı, bulunamadı; `calistir.sh` okununca eşleşmenin kayıt adıyla yapıldığı görüldü.
+**Düzeltme:** `dal_bul`: önce kayıt adı, yoksa depo adı (`emanet=dal` emanet ve emanet-kurum'a uygulanır). Her kaydın ölçülen dalı ve commit'i günlüğe ve `makine.txt`'ye yazılır.
+**Kural:** Bir düzeltmenin ölçümü, ölçülen kodun kimliği (dal + commit) sonuçla yan yana görünmeden düzeltmeye yazılmaz. Tek gecelik fark (makine oynaması) ile kod farkı ayrılmak için aynı anda ana dal da ölçülür.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py` → `Dallar` (depo adı kurum kaydına uygulanır; kayıt adı önceliklidir; başka depo etkilenmez), `site-kontrolu.yml` her PR'da.
+**Türdeş:** Aynı depodan iki kaydı olan bütün projeler (emanet, ivme, nabiz, kalkan, zimmet ve -kurum kayıtları) aynı işlevi kullanır; ayrı düzeltme gerekmez.
+**Anahtar:** yük testi, dal, DALLAR, kurum kipi, ölçüm, yanlış kod, makine oynaması, ortak yük testi
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı

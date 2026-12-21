@@ -107,3 +107,23 @@ class McpKatmani(unittest.TestCase):
         for k, v in proj.items():
             if v.get('mcp'):
                 self.assertTrue(v['mcp'].get('araclar'), k)
+
+
+class Dallar(unittest.TestCase):
+    """calistir.sh dal_bul: "emanet=dal" aynı depodan açılan emanet-kurum kaydına da uygulanır (21 Aralık 2026: kurum
+    kaydı sessizce ana dalla ölçülmüştü)."""
+    def bul(self, dallar, kayit, depo):
+        import re, subprocess
+        kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calistir.sh'), encoding='utf-8').read()
+        fonk = re.search(r'^dal_bul\(\) \{.*?^\}', kaynak, re.S | re.M).group(0)
+        return subprocess.run(['bash', '-c', fonk + '\ndal_bul "$1" "$2"', '_', kayit, depo], env={**os.environ, 'DALLAR': dallar},
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    def test_depo_adi_kurum_kaydina_da_uygulanir(self):
+        self.assertEqual(self.bul('emanet=duzeltme', 'emanet-kurum', 'ysfdurak/emanet'), 'duzeltme')
+        self.assertEqual(self.bul('emanet=duzeltme', 'emanet', 'ysfdurak/emanet'), 'duzeltme')
+
+    def test_kayit_adi_onceliklidir_ve_baskasi_etkilenmez(self):
+        self.assertEqual(self.bul('emanet=a,emanet-kurum=b', 'emanet-kurum', 'ysfdurak/emanet'), 'b')
+        self.assertEqual(self.bul('emanet=a', 'kalkan', 'ysfdurak/kalkan'), '')
+        self.assertEqual(self.bul('', 'emanet-kurum', 'ysfdurak/emanet'), '')

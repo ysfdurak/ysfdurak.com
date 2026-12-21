@@ -65,12 +65,23 @@ fi
 docker network create yuk >/dev/null 2>&1 || true
 HP=19000
 declare -A HOSTPORT
+# Denenecek dal: önce kaydın adıyla (emanet-kurum=...), yoksa deponun adıyla (emanet=...). Test: test_ayar_kontrol.py → Dallar
+dal_bul() {
+  local d
+  d=$(echo ",${DALLAR:-}," | grep -oE ",$1=[^,]+" | cut -d= -f2 || true)
+  [ -n "$d" ] || d=$(echo ",${DALLAR:-}," | grep -oE ",${2#*/}=[^,]+" | cut -d= -f2 || true)
+  echo "$d"
+}
 for p in $ACIK; do
   depo=$(q 'print(d[sys.argv[1]]["depo"])' "$p")
-  # DALLAR="emanet=dal-adi,zimmet=baska-dal": düzeltmeyi birleştirmeden önce dalında ölçmek için
-  dal=$(echo ",${DALLAR:-}," | grep -oE ",$p=[^,]+" | cut -d= -f2 || true)
+  # DALLAR="emanet=dal-adi,zimmet=baska-dal": düzeltmeyi birleştirmeden önce dalında ölçmek için. Ad, kaydın adı
+  # (emanet-kurum) ya da deponun adı (emanet) olabilir: aynı depodan açılan bütün kayıtlar (emanet, emanet-kurum) o dalı
+  # kullanır. 21 Aralık 2026: "emanet=dal" verilince emanet-kurum sessizce ana dalla ölçüldü, sonuç düzeltmeye yazılacaktı.
+  dal=$(dal_bul "$p" "$depo")
   [ -d "$ISYERI/$p" ] || git clone -q --depth 1 ${dal:+--branch "$dal"} "https://github.com/$depo.git" "$ISYERI/$p"
   [ -n "$dal" ] && echo "$p: dal $dal" >> "$SONUC/makine.txt"
+  # Ölçülen kod günlükte görünsün: hangi dal ve commit (sonuç yanlış koda yazılmasın)
+  echo "$p: $(git -C "$ISYERI/$p" rev-parse --abbrev-ref HEAD) $(git -C "$ISYERI/$p" rev-parse --short HEAD)" | tee -a "$SONUC/makine.txt"
   echo "::group::imaj $p"
   # Ağ (npm/pip) bir kez takılabilir: bir kez daha dene; yine olmazsa yalnız boştaki bir komşuysa onsuz devam et
   # klasor: Dockerfile alt klasördeyse (ör. ysfdurak.com/sunucu/olcum)
