@@ -1,0 +1,51 @@
+// Huni önek adımı (21 Aralık 2026, Kesit): ders kimlikleri yüzlerce; "ekran:ders:*" ve "ders-bitti:*" önekle sayılır.
+// % ve _ harfiyen aranır: "ders_*" adımı "dersX" ekranını saymamalı.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+import { kur, projeOzeti } from '../src/depo.js';
+import { uygulamaOlustur } from '../src/uygulama.js';
+
+const projeler = JSON.parse(readFileSync(new URL('../projeler.json', import.meta.url), 'utf8'));
+let db, sunucu, adres;
+
+before(async () => {
+  db = new PGlite();
+  const tuz = await kur(db);
+  sunucu = createServer(uygulamaOlustur({
+    db, tuz, projeler, kokenler: ['https://*.ysfdurak.com'],
+    yonetim: { kullanici: 'yusuf', sifre: 'test-sifresi-uzun-12' }, dakikaSiniri: 1000, disOku: async () => null,
+  }));
+  await new Promise((r) => sunucu.listen(0, r));
+  adres = `http://127.0.0.1:${sunucu.address().port}`;
+});
+after(async () => { sunucu.close(); await db.close(); });
+
+const gonder = (govde) => fetch(adres + '/v1/olay', {
+  method: 'POST', headers: { 'Content-Type': 'text/plain', Origin: 'https://kesit.ysfdurak.com' }, body: JSON.stringify(govde),
+});
+
+test('Kesit SQL olayları kabul edilir, ders önekli huni adımları sayılır', async () => {
+  const r1 = await gonder({ p: 'kesit-sql', z: 'ziyaretci-bir-0001', o: 'oturum-bir-0001', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'home' }, { a: 'ekran', s: 'ders:acid' }, { a: 'ders-bitti:acid', s: 'ders:acid' },
+  ] });
+  assert.equal(r1.status, 200);
+  await gonder({ p: 'kesit-sql', z: 'ziyaretci-iki-0002', o: 'oturum-iki-0002', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'dersx' }, { a: 'ekran', s: 'yol:veri-analisti' },
+  ] });
+  const ayar = projeler['kesit-sql'];
+  const s = await projeOzeti(db, 'kesit-sql', 30, ayar);
+  const kisi = Object.fromEntries(s.huni.map((h) => [h.adim, h.kisi]));
+  assert.equal(kisi['Uygulamayı açtı'], 2);
+  assert.equal(kisi['Bir ders açtı'], 1, '"dersx" ders sayılmaz, yalnız "ders:" öneki');
+  assert.equal(kisi['Bir dersi bitirdi'], 1);
+  assert.equal(kisi['Seviye testini bitirdi'], 0);
+});
+
+test('başka adresten Kesit adına gelen olay reddedilir', async () => {
+  const r = await fetch(adres + '/v1/olay', { method: 'POST', headers: { 'Content-Type': 'text/plain', Origin: 'https://ivme.ysfdurak.com' },
+    body: JSON.stringify({ p: 'kesit-sql', z: 'ziyaretci-uc-00003', o: 'oturum-uc-000003', e: [{ a: 'oturum:basla' }] }) });
+  assert.equal(r.status, 403);
+});

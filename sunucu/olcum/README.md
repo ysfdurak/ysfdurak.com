@@ -168,6 +168,7 @@ Testler gerçek PostgreSQL yerine aynı SQL'i çalıştıran PGlite kullanır: k
 | Destek Merkezi (demo) | destek.ysfdurak.com | Sunucu `public/olcum.js`'i yalnız `DEMO_MODE` iken sayfaya ekler ve CSP'yi o zaman açar; ekran = uygulamanın `page` değeri |
 | Emanet + Usta | emanet.ysfdurak.com | `web/app.js` başında yükleyici, yalnız bu adreste; ekran = sayfa adı (`git()` içinden `olc("ekran", sayfa)`) |
 | Arıza Defteri | ariza.ysfdurak.com | `web/app.js` başında yükleyici, yalnız bu adreste; tek ekran `pano` |
+| Kesit SQL | kesit.ysfdurak.com/sql/ | `index.html` › `olInit` yalnız bu alan adında, `config.js` › `olcum`; ekran = `ders:<kimlik>`, `yol:`, `pratik:`, `arena:` ya da görünüm adı; işlem = `ders-bitti:<kimlik>`, `seviye-testi:<seviye>`. Sorgu, cevap ve ilerleme gitmez. Huni adımları önekle sayılır (`ekran:ders:*`, 21 Aralık 2026). Öteki Kesit uygulamaları sırayla bağlanıyor |
 | Nabız (TPM) | nabiz.ysfdurak.com | `web/app.js`; ekran = adresin ilk parçası (`#/e/F-03` → `e`), işlem = POST yolunun sabit parçaları (`islem:etiket_kapat`); kimlik ve ekipman kodu gitmez |
 | Bütçe Sapması (tarayıcı demosu) | butce.ysfdurak.com/demo | `demo/olcum.js`, yalnız resmî demo adresinde; `data-page` tıklamaları ekran, rapor üretimi `islem:rapor_uret`. Masaüstü arayüz dosyasına dokunulmadı |
 | İngilizce Atölyesi | ingilizce-atolyesi.ysfdurak.com | `olcum.js` (eski GA sarmalayıcısının yerine), yalnız bu adreste; `dkScreen(bölüm)` ile yalnız bölüm adı. Çerez ve izin penceresi yok |
