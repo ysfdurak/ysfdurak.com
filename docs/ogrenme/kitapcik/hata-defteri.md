@@ -7385,6 +7385,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Ekranı tanımlı ama olay adı tanımlı olmayan projeler (Diyalog, Kıvılcım, Aday, Destek, Emanet, Arıza Defteri, Kalkan, Zimmet, Kesit Excel) canlı panelde kontrol edilecek; kullanıcıyla sırası konuşulacak.
 **Anahtar:** ölçüm, olcum.js, otomatik ekran, sekme, işlem olayı, huni, panel, Video İş Etüdü
 
+### Panelde ekran adları kayıtla hiç eşleşmedi, ham ad göründü
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-21 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** Diyalog Atölyesi · `web/olcum.js` (otomatik ekran); ysfdurak.com · `sunucu/olcum/projeler.json` (21 Aralık 2026)
+**Ne oldu:** Kayıtta Diyalog'un ekranları `oturum`, `rapor`, `ornek` diye tanımlıydı. Otomatik ekran adı yol ile hash'i birleştirir ve `ana_oturum`, `ana_rapor`, `ana_ornek` gönderir; kayıttaki adların hiçbiri gelen adla eşleşmedi, panel ham adları gösterdi. İşlem olayı da yoktu.
+**Kök neden:** Kayıttaki ekran adları uygulamanın gönderdiği ad yakalanmadan, hash'ten tahminle yazıldı. Panel, kayıtta adı olmayan ekranı ayırt etmiyordu.
+**Nasıl yakalandı:** Ölçüm turunda (Video İş Etüdü kaydının türdeş taraması) ölçüm paketi tarayıcıda yakalanınca.
+**Düzeltme:** `projeler.json`'a gerçek adlar, olaylar ve huni; uygulamaya işlem olayları (diyalog-atolyesi #71). Panel, kayıtta adı olmayan ekranın yanına "(kayıtta adı yok)" yazar (çok sayfalı site hariç).
+**Kural:** Ekran ve olay adı kayda yazılmadan önce uygulamanın gerçekten gönderdiği paket bir kez yakalanır (tarayıcıda resmî adres yerel dosyaya yönlendirilerek); ad tahminle yazılmaz.
+**Koruma:** `ysfdurak.com/sunucu/olcum/test/proje-ayar.test.js` (her PR'da): panel özetinde kayıtta adı olmayan ekran `tanimsiz` işaretlenir; işaret panelde görünür. Gelen adın doğruluğu CI'da denetlenemez (her uygulama ayrı depoda), işaret canlı panelde fark edilmesini sağlar.
+**Türdeş:** Kıvılcım'da ekran adları elle gönderiliyor ve kayıtla eşleşiyor (kivilcim-zihin-oyunlari #33'te paket yakalanarak doğrulandı). Aday, Destek, Emanet, Arıza Defteri, Kalkan, Zimmet ve Kesit Excel'de bakılmadı; ölçüm turunun sıradaki grubu.
+**Anahtar:** ölçüm, ekran adı, otomatik ekran, hash, projeler.json, panel, Diyalog
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı
