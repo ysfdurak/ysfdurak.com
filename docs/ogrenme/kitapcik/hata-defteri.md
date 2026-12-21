@@ -2931,7 +2931,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Ön kontrol adım 7 (`ls tests/ekran` → yok).
 **Düzeltme:** Bilinçli ertelendi: İvme'de olduğu gibi ayrı PR. Hoyrat koşusu için yazılan taslak ayar (12 ekran, demo hazırlığı "Örnek verilerle dene") `/tmp/dmt/ekran.json`'da; başlangıç olarak kullanılabilir.
 **Kural:** Arayüzlü depoda `tests/ekran/ekran.json` yoksa bu bir bulgudur (defter #10).
-**Koruma:** otomatik değil: ekran testi kurulunca kendisi koruma olur; ön test listesi bunu soruyor.
+**Koruma:** `destek-merkezi/tests/ekran/ekran.json`, CI `ci.yml` › "Ekran testleri" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, ekran.json, hoyrat, kurulmamış denetim
 
 ### Aynı kişi bir projede şef, öbüründe amir; aynı kod iki ayrı kişi
@@ -3492,7 +3492,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Şablonla `diff`, iş akışlarında `ekran_testleri` araması.
 **Düzeltme:** Yapılmadı (soru 1).
 **Kural:** Şablon kopyası her projede CI'da koşar ve `tara.py` farkı bulur; koşmayan kopya koruma sayılmaz.
-**Koruma:** Yok; karar bekliyor.
+**Koruma:** `durus-ergonomi/tests/ekran/ekran.json`, CI `kontroller.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, şablon kopyası, CI, düzen
 
 ### Duruş: isı stresi alanlarında üst sınır yok; 1e308 ekranda bilimsel gösterimle çıktı
@@ -3558,7 +3558,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Şablonla `diff`.
 **Düzeltme:** Yapılmadı (soru 1).
 **Kural:** Şablon kopyası projede CI'da koşar.
-**Koruma:** Yok; karar bekliyor.
+**Koruma:** `video-zaman-etudu/Web/tests/ekran/ekran.json`, CI `windows.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, şablon kopyası, CI
 
 ### Kesit SQL: i̇ki sekmede ilerleme kaybı: son yazan sekme öbürünün çözdüğünü siliyor
@@ -3591,7 +3591,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Ön kontrol (BRIEF adım 7).
 **Düzeltme:** Bu PR'da yok, bilinçli ertelendi: beş Kesit için ortak ayar tek seferde (dil bölümü "İngilizce yalnız tanıtım turu" gerekçesiyle kapatılarak) ayrı PR'la kurulmalı (soru 2).
 **Kural:** 255/270: her projede ortak ekran testi CI'da.
-**Koruma:** otomatik değil: kurulunca `ekran_testleri.py` CI adımı.
+**Koruma:** `kesit-sql/tests/ekran/ekran.json`, CI `progress-quality.yml` › `ekran` işi her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, ekran.json, Kesit
 
 ### Kesit SQL: yuvarlama istenen alıştırma yuvarlanmamış cevabı kabul ediyor
@@ -3646,7 +3646,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Kör test ön testi (ajan, 18 Aralık 2026).
 **Düzeltme:** Yok: kullanıcı kararı bekliyor (18 Aralık 2026 ön test soruları).
 **Kural:** 255/270.
-**Koruma:** otomatik değil: kurulunca ekran testi CI adımı.
+**Koruma:** `kesit-python/tests/ekran/ekran.json`, CI `progress-quality.yml` › `ekran` işi her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi
 
 ### Kesit Power BI: i̇ki sekmede ilerleme kaybı (sekme gizlenince de eski kopya yazılıyor)
@@ -3679,7 +3679,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Kör test ön testi (ajan, 18 Aralık 2026).
 **Düzeltme:** Yok: kullanıcı kararı bekliyor (18 Aralık 2026 ön test soruları).
 **Kural:** 255/270.
-**Koruma:** otomatik değil.
+**Koruma:** `kesit-powerbi/tests/ekran/ekran.json`, CI `release-quality.yml` › `ekran` işi her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi
 
 ### Kesit İstatistik: i̇ki sekmede ilerleme kaybı: dört ayrı kayıt son yazanla siliniyor
@@ -3701,7 +3701,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Kör test ön testi (ajan, 18 Aralık 2026).
 **Düzeltme:** Yok: kullanıcı kararı bekliyor (18 Aralık 2026 ön test soruları).
 **Kural:** 255/270.
-**Koruma:** otomatik değil: kurulunca ekran testi CI adımı.
+**Koruma:** `kesit-istatistik/tests/ekran/ekran.json`, CI `verify.yml` › `ekran` işi her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi
 
 ### Kesit İstatistik: atölye ekranı üç farklı adla anılıyor
@@ -3756,7 +3756,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Kör test ön testi (ajan, 18 Aralık 2026).
 **Düzeltme:** Yok: kullanıcı kararı bekliyor (18 Aralık 2026 ön test soruları).
 **Kural:** 255/270.
-**Koruma:** otomatik değil.
+**Koruma:** `kesit-excel/tests/ekran/ekran.json`, CI `test.yml` › `ekran` işi her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi
 
 ### Kesit Excel: soruda geçmeyen işlev şartı doğru çözümü reddediyor
@@ -3864,9 +3864,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Sahte PDF'te "PDF okunamadı: Invalid PDF structure.", boş dosyada "…The PDF file is empty, i.e. its size is zero bytes." yazıyor; ret doğru, ileti yarı İngilizce.
 **Kök neden:** Kütüphane hata metni olduğu gibi ekleniyor.
 **Nasıl yakalandı:** Dosya alanına elle sahte/boş PDF verildi.
-**Düzeltme:** Yapılmadı (düşük, kişisel uygulama).
+**Düzeltme:** unite-atolyesi#8 (21 Aralık 2026, pdf.js 6.5.438 yükseltmesiyle): parolalı, bozuk, boş dosya ve okuyucu yüklenemedi durumları Türkçe, ne yapılacağını söyleyen iletiyle.
 **Kural:** Kullanıcıya giden ret iletisi arayüz dilinde ve ne yapacağını söyler.
-**Koruma:** Otomatik değil.
+**Koruma:** `unite-atolyesi/testler/pdf_okuma_test.py` (test anında üretilen beş PDF gerçek arayüzden verilir; parolalı, bozuk ve boş dosya Türkçe iletiyle reddedilir, ekranda İngilizce ileti yok; eski kodda 6 bulgu), CI `denetim.yml` › `ekran` işi, her gönderimde.
 **Anahtar:** PDF, hata iletisi, pdf.js Not (bulgu değil): hoyrat maymun bölümü Python ünitesinden gezinirken ekranda "null" gördü; kaynak, Python kitabının JSON bölümünün sayfa metni ("None null" eşlemesi). Ekran testindeki kural bu yüzden yalnız `undefined/NaN` arar.
 
 ### Sitenin kendi ekran testi (tests/ekran/ekran.json) yok
@@ -3877,7 +3877,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Ön kontrol (defter #10).
 **Düzeltme:** Yapılmadı: hangi testin standart sayılacağı kullanıcıya soruluyor (Sorular 1). Bu gece kullanılan taslak ayar: `/tmp/site-x/ekran.json` (11 sayfa).
 **Kural:** Arayüzlü depoda `tests/ekran/ekran.json` yoksa bulgudur (defter #10).
-**Koruma:** Karar sonrası.
+**Koruma:** `tests/ekran/ekran.json`, CI `site-kontrolu.yml` › "Sitenin ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, kapsam, site
 
 ### ShiftFlow: kaynak dosyadaki "=" ile başlayan metin Excel çıktısında çalışan formül oluyordu
@@ -3899,7 +3899,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** BRIEF adım 7, dosya listesi.
 **Düzeltme:** Bu PR'da yapılmadı, bilinçli ertelendi: ayar her bölüm için ekran seçimi ve beklenen değer ister (Destek Merkezi'nde de ayrı PR'a bırakıldı); 3 ekranlık demoda yarım saatlik iş. Projenin kendi Playwright testleri (`test_web_*.py`, 35 civarı) dil, düzen ve indirilen dosyanın büyük kısmını zaten kapsıyor.
 **Kural:** Ekran testi şablonu eklenen her projede `ekran.json` da yazılır ve CI'da koşar; kopya şablonla eşit tutulur.
-**Koruma:** Otomatik değil: `araclar/portfoy/kapsam.py`'nin ekran testi listesine bağlanmalı (merkezde).
+**Koruma:** `shiftflow/tests/ekran/ekran.json`, CI `web.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, ekran.json, eksik koruma
 
 ### ShiftFlow: formülde taşan sayı (1e308 × 10) sessizce boş hücre oluyor
@@ -3932,7 +3932,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** BRIEF adım 7.
 **Düzeltme:** Bilinçli ertelendi: #49 birleşmeden ekran seçimi yapmak çakışma doğurur; 9 ekranlık ayar ayrı PR.
 **Kural:** Ekran testi şablonu eklenen her projede `ekran.json` da yazılır ve CI'da koşar.
-**Koruma:** Otomatik değil (merkezde `kapsam.py`'ye bağlanmalı).
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/ekran/ekran.json`, CI `test.yml` › `ekran` işi her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, ekran.json, eksik koruma
 
 ### Bütçe Sapması: ekranda "Bütçe − gerçekleşen", raporun Yönetici Özeti'nde "Gerçekleşen − bütçe"; aynı fark iki işaretle
@@ -3976,7 +3976,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** BRIEF adım 7.
 **Düzeltme:** Bilinçli ertelendi: #35 birleşmeden ekran ayarı yazmak yeni çakışma doğurur; ayrı PR.
 **Kural:** Ekran testi şablonu eklenen her projede `ekran.json` da yazılır ve CI'da koşar.
-**Koruma:** Otomatik değil (merkezde `kapsam.py`).
+**Koruma:** `sirdas/test/ekran/ekran.json`, CI `test.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, ekran.json, eksik koruma
 
 ### Sentetik Veri Atölyesi: hoyrat testi hiç kurulmamıştı (ekran testi de yok)
@@ -4438,7 +4438,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** `ls tests/ekran` → "No such file or directory".
 **Düzeltme:** Yapılmadı: büyük iş ve ayrı PR olmalı. Betikler (`/tmp/t2p/k/tarama.py`, `maymun.py`) başlangıç olabilir.
 **Kural:** BRIEF adım 7.
-**Koruma:** Otomatik değil. Kurulunca CI adımı olur.
+**Koruma:** `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle); Pusula'nın envanterdeki muafiyeti 2027-01-31'de biter (kendi Playwright duman testleri `tests/e2e/smoke.mjs` var, ortak ayar yok).
 **Anahtar:** ekran-testi, kapsam
 
 ### Pusula: Ham API takvimde olmayan günü ve 9999 yılını termin olarak kabul ediyor
@@ -4805,6 +4805,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `araclar/guvenlik/test_tara.py` `test_buyuk_tek_satir_dosya_hizli_taranir` (2,4 MB tek satır, 20 sn sınırı; eski desen 40 bin tekrarda 10 dakikada bitmedi), her PR'da.
 **Türdeş:** `tara.py`'deki öteki desenler sınırsız tekrarla başlamıyor ya da yalnız küçük dosya türlerinde (iş akışı, yapılandırma) koşuyor; ayrı yavaşlık görülmedi (geçmiş tarama 2 dk).
 **Anahtar:** regex, felaket geri izleme, performans, tara.py, CI süresi
+
+### İvme: revizyonda öneren destek birimi seçip talep numarası girebiliyordu; istenen fotoğrafı ekleyecek alan yoktu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-18 · ciddiyet=orta · bulan=kor-test-saha · uygulanir=worker
+**Nerede:** İvme revizyon penceresi (değerlendiricinin geri gönderdiği öneri), 18 Aralık 2026
+**Ne oldu:** Revizyona dönen öneride öneren "sorumlu" sayıldığı için destek birimi seçebiliyor ve talep numarası girebiliyordu (değerlendiricinin işlemleri). Değerlendirici "fotoğraf ekle" diye geri gönderse de revizyon penceresinde dosya ekleme alanı yoktu: istenen düzeltme yapılamıyordu.
+**Kök neden:** Revizyon adımında yetki "kayıt kimde" (sahip) üzerinden verildi, rol üzerinden değil; revizyon penceresi yalnız metin düzeltmesi için tasarlanmış, geri gönderme gerekçelerinin (fotoğraf, belge) karşılığı eklenmemişti.
+**Nasıl yakalandı:** Kullanıcının saha kör testi.
+**Düzeltme:** ivme-oneri-kaizen#78: revizyonda öneren yalnız metni düzeltir, dosya ekler ve geri gönderir; birim, talep no ve değerlendirme işlemleri kapalı. Pencereye fotoğraf ekleme geldi; önceki ekler silinmez, fotoğraflar ~220 KB altına küçültülür, satır sınırına sığmazsa açık ileti.
+**Kural:** Bir adımı kimin yapabileceği o kaydın sahibine göre değil, adımdaki role göre verilir. Geri gönderme gerekçesi olarak istenebilen her şeyin (fotoğraf, belge, alan) revizyon ekranında karşılığı vardır.
+**Koruma:** `ivme-oneri-kaizen/tests/saha-kurallari.test.ts` bölüm 17 (revizyonda yalnız metin) ve 18 (revizyonda fotoğraf, eskiler silinmez); İvme'nin `ivme-oneri-kaizen/scripts/test.sh` betiğiyle CI `test.yml`'de her PR'da.
+**Türdeş:** yok: geri gönderilen kayıt akışı yalnız İvme'de; Pusula'daki "revizyon" termin revizyonu, Aday Atölyesi'ndeki içerik metni (21 Aralık 2026'da kodda arandı).
+**Anahtar:** revizyon, rol, sahip, yetki, fotoğraf, ek, kör test, İvme
+
+### Ünite Atölyesi: aralıklı tekrar sabit 1-3-7 gündü; dördüncü doğrudan sonra soru bir daha sorulmuyordu
+**Etiket:** proje=unite-atolyesi · tarih=2026-12-21 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** Ünite Atölyesi aralıklı tekrar (`ARALIK = [0, 1, 3, 7]`), Tekrar ekranı ve sınav sonu metni (21 Aralık 2026)
+**Ne oldu:** Yalnız yanlış yapılan soru kuyruğa giriyor, 1, 3 ve 7 gün arayla soruluyordu; dördüncü doğrudan sonra "öğrenilmiş" sayılıp bir daha hiç sorulmuyordu. Sınava yaklaşmak aralığı değiştirmiyordu.
+**Kök neden:** Unutma eğrisi yerine sabit kutu (Leitner) aralığı kullanıldı; "öğrenildi" bir son durum sayıldı. Aynı hata İngilizce Atölyesi'nde düzeltilmişti ama Ünite'ye taşınmamıştı.
+**Nasıl yakalandı:** Güncellik radarı (İngilizce Atölyesi'nin FSRS geçişiyle karşılaştırma).
+**Düzeltme:** unite-atolyesi#10: FSRS-6 (ts-fsrs 5.4.2, MIT, İngilizce Atölyesi'yle aynı dosya); her cevaplanan soru kart (doğru → Good, yanlış → Again), sınava 0-3 gün kala hedef hatırlama 0,95; eski kutu kayıtları karta çevrilir, öğrenilmiş sorular 14 güne yayılarak geri gelir. "1, 3 ve 7 gün" metinleri kaldırıldı.
+**Kural:** Tekrar planı "öğrenildi, bitti" durumu tanımaz; doğru bilinen soru da gittikçe uzayan aralıkla döner. Bir projede düzeltilen öğrenme kuralı aynı gün öteki öğrenme uygulamalarında aranır.
+**Koruma:** `unite-atolyesi/kaynak-kod/tekrar_test.js` (CI `denetim`, 11 test: geçiş, yayma, hedef hatırlama, karışık sıra) ve `unite-atolyesi/testler/tekrar_test.py` (CI `ekran`, eski biçimli kayıtlarla gerçek tarayıcı), her gönderimde; eski ifade `araclar/guvenlik/eski-kararlar.json` › "1, 3 ve 7 gün" (`eski_karar.py`).
+**Türdeş:** Arandı: İngilizce Atölyesi zaten FSRS (düzeltilmiş); Aday Atölyesi koçunda `[1, 3, 7]` var ama aralık 7 günde kalıp tekrar devam ediyor, soru düşmüyor (aynı hata değil); Kesit'lerde aralıklı tekrar yok.
+**Anahtar:** aralıklı tekrar, FSRS, ts-fsrs, Leitner, 1-3-7, unutma eğrisi, öğrenildi, Ünite Atölyesi
+
+### WDL: sevkiyat dalga kapasitesini yok sayıyordu; yükleme pencereleri üst üste biniyordu
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-21 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Warehouse Decision Lab sevkiyat planı (R20, dalga dağıtımı), 21 Aralık 2026
+**Ne oldu:** Siparişler dalgalara eşit dağıtılıyordu; kapı ve süre sınırı yoktu. Örnek veride her dalga 125 palet götürüyordu, 2 kapıda bunun yüklemesi 3,1 saat sürüyor ve 2 saatlik dalga aralığında bir sonraki dalgayla aynı kapılarda üst üste biniyordu; ekran (R20.4) bunu göstermiyordu.
+**Kök neden:** Dalga yalnız sipariş sayısıyla modellendi; kapasitesi (kapı × aralık / palet başı yükleme) ve sığmayan siparişin ne olacağı (devretme, bekleme sınırı) tanımlanmamıştı.
+**Nasıl yakalandı:** Güncellik radarı: Grosz ve Schnaars (arXiv:2611.24529) dalga seçimi sezgileriyle karşılaştırılırken.
+**Düzeltme:** warehouse-decision-lab#23: R20.6 dalga kapasitesi ve devretme (sığmayan sonraki dalgaya, arkadaki küçük sipariş boşluğu doldurur; son dalgada "gün sonunda devreden" uyarısı), R20.7 katı yaş sınırı k (varsayılan 2; aşılırsa "Kapasite yetmedi" uyarısı). Sonuç ekranında en uzun bekleme, geciken sipariş ve dalga başına palet/kapasite.
+**Kural:** Zamanla bölünen her kaynak (dalga, vardiya, kapı) bir kapasiteyle modellenir; sığmayanın nereye gittiği ve en çok ne kadar bekleyeceği kuralda yazılıdır, ekranda görünür.
+**Koruma:** `warehouse-decision-lab/tests/unit.test.js` (devretme, k = 0 eşdeğerliği, k sınırı, "kimse k dalgadan çok beklemez, sipariş kaybolmaz") ve `warehouse-decision-lab/tests/ui_smoke.py` ("Kapasite yetmedi" uyarısı), CI `test.yml` her PR'da.
+**Türdeş:** yok: dalga planı yalnız WDL'de; ShiftFlow vardiya kapasitesini zaten kişi başı modelliyor.
+**Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
 ## Güvenlik ve gizlilik
 
@@ -6623,6 +6659,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** otomatik değil: ürün kararı bekliyor.
 **Anahtar:** anonimlik, web kancası, zaman
 
+### Ünite Atölyesi: pdf.js 3.11.174 (CVE-2024-4367); vendor'daki kütüphanenin güvenlik bildirimi izlenmiyordu
+**Etiket:** proje=unite-atolyesi · tarih=2026-12-21 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Ünite Atölyesi `uygulama/lib/pdf*.js` (PDF'ten kitap ekleme), 21 Aralık 2026 güncellik radarı
+**Ne oldu:** Uygulama pdf.js 3.11.174 kullanıyordu. 4.2.67'den eski sürümlerde kötü niyetli PDF'teki yazı tipi verisiyle sayfada istenen JavaScript çalıştırılabiliyor (CVE-2024-4367, GHSA-wgrm-67xf-hhpq); açık 2024'ten beri biliniyordu.
+**Kök neden:** Kütüphane npm'den değil, dosya olarak depoya (vendor) kopyalanmıştı: Dependabot ve `npm audit` görmüyor, haftalık tarama da depo gizli olduğu için klonlayamıyor. Sürüm hiçbir yerde denetlenmiyordu.
+**Nasıl yakalandı:** Güncellik radarı (kütüphane sürümleri güvenlik bildirimleriyle karşılaştırıldı).
+**Düzeltme:** unite-atolyesi#8: pdf.js 6.5.438 (legacy derleme, Apache-2.0 lisansıyla); bütün `getDocument` çağrıları tek `pdfAc()` işlevinden ve `isEvalSupported: false` ile; PDF hata iletileri Türkçe.
+**Kural:** Depoya dosya olarak kopyalanan (vendor) kütüphanenin sürümü bir testle güvenli alt sınıra bağlanır; paket yöneticisinden gelmeyen kütüphane Dependabot'a görünmez.
+**Koruma:** `unite-atolyesi/testler/pdfjs_guvenlik_test.py` (vendor pdf.js ≥ 4.2.67, ana dosya ve worker aynı sürüm, eski dosya kalmadı, her çağrıda `isEvalSupported: false`), CI `denetim.yml` › `denetim` işi, her gönderimde.
+**Türdeş:** pdf.js kopyası olan iki depo daha arandı: İngilizce Atölyesi (`vendor/pdfjs`) ve Sırdaş (`lib/`) 4.10.38, güvenli sınırın üstünde; bulunmadı.
+**Anahtar:** pdf.js, CVE-2024-4367, vendor, kopyalanmış kütüphane, Dependabot görmüyor, isEvalSupported, Ünite Atölyesi
+
 ## Sunucu, yük ve yayın
 
 ### Yük testi tohumu kişi koduyla başka depoda yazılıydı: rol değişince nabiz-kurum gece testi iki kipte düştü
@@ -7264,6 +7312,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Paylaşılan veritabanı bağlantısı yalnız kilit altında kullanılır; ara katmandaki "küçük bir okuma" da buna dahildir. Gizli anahtar, belirteç ya da kimlik üreten kod var olanın üstüne yazmaz: "yoksa ekle, sonra oku".
 **Koruma:** `emanet/tests/test_eszamanli_oturum.py` (her PR'da `pytest`): gerçek sunucuda 160 iş parçacığı giriş ve okuma yapar, 401 ya da 500 olmamalı (eski kodda iki koşuda 420 ve 2.045 adet 401); okuma bir kez boş dönse de anahtar korunur; `emanet/tests/test_giris_siniri.py::test_sifre_denetimi_kilidi_tutmaz`. Ortak gece yük testi.
 **Anahtar:** eşzamanlılık, SQLite, paylaşılan bağlantı, kilit, oturum anahtarı, 401, yarış, Emanet, yük testi
+
+### Node taban imajı genel etiketle (node:26-bookworm-slim) VPS önbelleğinde CVE'li yamada kalabiliyordu
+**Etiket:** proje=ortak · tarih=2026-12-21 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
+**Nerede:** Sunucudaki on Node projesinin Dockerfile'ı, 21 Aralık 2026 (CVE-2026-143945, Node.js 26.15.1'de kapandı)
+**Ne oldu:** Dockerfile'lar `FROM node:26-bookworm-slim` yazıyordu. Bu etiket yeni yamaya kayar ama VPS'teki Docker önbelleği eski imajı tutar: yeniden derleme açık yamalı imajı çekmeden eski (CVE'li) katmanla sürer; hangi yamanın çalıştığı depodan okunamaz.
+**Kök neden:** Taban imaj yalnız ana sürümle sabitlendi; yama sürümü ne depoda yazılı ne de Dependabot'un docker ekosistemiyle izleniyordu (on depodan dokuzunda dependabot.yml docker'ı içermiyor).
+**Nasıl yakalandı:** Güncellik radarı (Node.js güvenlik bülteni).
+**Düzeltme:** On depoda `node:26.15.1-bookworm-slim`: aday_atolyesi#77, ariza-defteri#52, destek-merkezi#52, diyalog-atolyesi#68, ivme-oneri-kaizen#96, kalkan#54, nabiz#72, pusula-is-takip#88, termin-olasiligi#44, zimmet#55. Sitenin kendi şablonu (`sablonlar/kurulum-kiti/workers/Dockerfile`) ve ölçüm sunucusu (`sunucu/olcum/Dockerfile`, `node:26.15.1-alpine`) da sabitlendi, site dependabot'una docker eklendi.
+**Kural:** Taban imaj yama düzeyinde sabit yazılır (`node:26.15.1-…`) ve depoda Dependabot docker ekosistemi açıktır: güncelleme PR olarak gelir, sunucuda yeniden derleme gerçekten yeni imajı çeker.
+**Koruma:** `araclar/guvenlik/tara.py` › `docker-yama` (Dockerfile'da `FROM node:<yalnız ana sürüm>` bulgu, orta: site kontrolünde PR'ı durdurur) ve `dependabot-docker` (Dockerfile var, dependabot.yml docker'sız: düşük); `araclar/guvenlik/test_tara.py` › `NodeYamaSabit`. Haftalık güvenlik taraması bütün depolarda.
+**Türdeş:** Bütün depolarda arandı: genel Node etiketi kalan depo yok (on beş Dockerfile 26.15.1); Dependabot docker'ı olmayan dokuz depo: aday_atolyesi, ariza-defteri, destek-merkezi, diyalog-atolyesi, ivme-oneri-kaizen, kalkan, nabiz, pusula-is-takip, zimmet (ayrı PR'lar bekliyor; tarama haftalık bulgu verir).
+**Anahtar:** Docker, taban imaj, node etiketi, yama sürümü, Dependabot docker, önbellek, CVE-2026-143945
 
 ## Belge ve içerik doğruluğu
 
@@ -8578,7 +8638,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** `git ls-tree origin/main | grep tests/ekran/` boş.
 **Düzeltme:** Bilinçli ertelendi (gece süresi; mevcut test düzen, dil ve sayfa hatasını kapsıyor). Soru 2.
 **Kural:** Arayüzlü depoda `tests/ekran/ekran.json` yoksa bu bir bulgudur.
-**Koruma:** Yok (karar bekliyor).
+**Koruma:** `kiyas/tests/ekran/ekran.json`, CI `test.yml` › "Ortak ekran testi" her PR'da; eksikliği `araclar/portfoy/kapsam.py` › `ekran_testsiz` (haftalık güvenlik taraması; muafiyet gerekçe ve bitiş tarihiyle).
 **Anahtar:** ekran testi, arayuz_test, Kıyas
 
 ### WDL: telefonda iki yazı alanı okunmayacak kadar dardı
@@ -8899,6 +8959,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Kullanıcının yazdığı metin görünen her yerde boşluksuz uzun sözcükle denenir (defter #38); denetim artık ortak ekran testinde, her PR'da.
 **Koruma:** `tests/ekran/ekran.json` › duzen "5 Neden" ve "5 Neden (EN)" (ortak `ekran_testleri.py` uzun sözcük denetimi), site kontrolü `altyapi` işinde her PR'da; eski CSS'te kırmızı denendi.
 **Anahtar:** taşma, uzun sözcük, 5 neden, balık kılçığı, hoyrat
+
+### Kesit SQL: T-SQL'de REGEXP( ipucu "yerleşik Levenshtein yok" diyordu
+**Etiket:** proje=kesit-sql · tarih=2026-12-21 · ciddiyet=dusuk · bulan=claude · uygulanir=statik
+**Nerede:** Kesit SQL `dialect.js` › T-SQL lehçe ipuçları, 21 Aralık 2026
+**Ne oldu:** SQL Server kipinde `REGEXP(` yazan öğrenciye "SQL Server'da yerleşik Levenshtein yoktur; SOUNDEX / DIFFERENCE kullanılabilir" deniyordu: konuyla ilgisiz ve yanlış yönlendiren ipucu. Aynı ileti SQL Server 2025'teki `EDIT_DISTANCE` yüzünden LEVENSHTEIN için de eskimişti.
+**Kök neden:** İki fonksiyon tek `call(i, 'LEVENSHTEIN', 'REGEXP')` kontrolünde tek iletiyi paylaşıyordu.
+**Nasıl yakalandı:** Güncellik radarı (SQL Server bulanık eşleme GA) iletiyi düzeltirken.
+**Düzeltme:** kesit-sql#54 (kaynak dalı; main paketi #55): ileti fonksiyona göre ayrıldı (LEVENSHTEIN → `EDIT_DISTANCE`, REGEXP → `REGEXP_LIKE`). kesit-sql#56: test REGEXP iletisini de denetler.
+**Kural:** Birden çok adı yakalayan lehçe kontrolü, her ada kendi iletisini verir; ileti testi her adı ayrı dener.
+**Koruma:** `kesit-sql/tests/bulanik-eslesme.cjs` (LEVENSHTEIN → EDIT_DISTANCE; REGEXP → REGEXP_LIKE ve Levenshtein demez; eski ortak iletiyle kırmızı denendi), CI `progress-quality.yml` her PR'da (kaynak dalı).
+**Türdeş:** yok: lehçe ipucu iletileri yalnız Kesit SQL'in `dialect.js`'inde; MySQL ve BigQuery dalları ad başına ayrı ileti veriyor (kodda bakıldı).
+**Anahtar:** lehçe ipucu, REGEXP, REGEXP_LIKE, LEVENSHTEIN, EDIT_DISTANCE, ortak ileti, Kesit SQL
 
 ## Claude'un çalışma ortamı
 
@@ -9844,3 +9916,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `scripts/yapilacaklar-esitle.mjs` uyarı satırı; CLAUDE.md "Açık işler listesi" maddesi.
 **Türdeş:** yok: canlı liste tek; Rota (`durumlari-guncelle`) GitHub'dan birleşmiş durumu okuyor, açık PR'ları ayrıca listeliyor.
 **Anahtar:** canlı liste, yapılacaklar, açık PR, birleşmemiş değişiklik, güncel değil
+
+### Paralel alt ajanlar aynı depo klasöründe birbirinin dalını değiştirdi; commit'ler yanlış dala ve main'e düştü
+**Etiket:** proje=claude-ortami · tarih=2026-12-21 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
+**Nerede:** /home/claude/<depo> klasörleri; emanet, ivme-oneri-kaizen, measure-sieve, sirdas (21 Aralık 2026 radar uygulaması)
+**Ne oldu:** Aynı anda çalışan alt ajanlar aynı depo klasöründe `git checkout -b` yaptı; biri ötekinin dalını değiştirdi, commit'ler başka bir işin dalına ya da yerel main'e düştü. Yanlış içerikli PR ve hiçbir PR'a girmemiş commit'ler çıktı; ayıklamak için dallar elle karşılaştırıldı.
+**Kök neden:** Git çalışma ağacı klasör başına tektir: bir klasörde aynı anda yalnız bir dal açık olabilir. Paralel iş klasör ayırmadan dağıtıldı.
+**Nasıl yakalandı:** Koordinatör oturum PR içeriklerini ve dalları denetlerken.
+**Düzeltme:** Commit'ler doğru dallara taşındı. Bundan sonra paralel işte her ajan `git worktree add <kendi klasörü> -b <dal> origin/main` ile çalışıyor; CLAUDE.md'ye satır eklendi. `pr.sh ac`, yerel taban dalı (main) origin'den ilerideyse PR açmadan durur ve commit'leri listeler.
+**Kural:** Paralel işte her ajan kendi `git worktree add` klasöründe çalışır; başka ajanın klasörüne ve dalına dokunmaz. Yerel main'e commit atılmaz.
+**Koruma:** `araclar/claude/pr.sh` › `ac` (yerel taban dalı origin'den ilerideyse durur) ve `araclar/claude/test_pr.sh` › "yerel main origin'den öndeyken PR açılmadı", site kontrolünde her PR'da. Dalın başka oturumun commit'ini taşıyıp taşımadığı otomatik bilinemiyor (commit'te oturum bilgisi dal adıyla eşleşmiyor); bu kısmı worktree kuralı kapatıyor.
+**Türdeş:** Etkilenen dört depo düzeltildi (emanet, ivme-oneri-kaizen, measure-sieve, sirdas); öteki depolarda yerel main origin'den ileride değil (21 Aralık 2026, 33 depoda bakıldı).
+**Anahtar:** paralel ajan, git worktree, dal karışması, yanlış dal, yerel main, pr.sh
