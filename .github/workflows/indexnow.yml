@@ -1,0 +1,50 @@
+# IndexNow: Cloudflare main'i yayınlayınca yalnız metni değişen sayfaları Bing ve diğer arama motorlarına bildirir.
+# Mantık ve testler: scripts/indexnow.mjs, scripts/indexnow.test.mjs. Elle: Actions → IndexNow → Run workflow.
+name: IndexNow
+
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      hepsi:
+        description: Değişmese de bütün sayfaları bildir
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  bildir:
+    # Yalnız Cloudflare'in başarılı derlemesi ve yalnız varsayılan dal (cf-derleme.yml ile aynı süzgeç)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.check_run.name, 'Workers Builds') &&
+      github.event.check_run.conclusion == 'success' &&
+      github.event.check_run.check_suite.head_branch == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Önceki yayının özetleri (yoksa bütün sayfalar bir kez bildirilir)
+        uses: actions/cache/restore@v6
+        with:
+          path: indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - name: Değişen sayfaları bildir
+        env:
+          HEPSI: ${{ inputs.hepsi && '--hepsi' || '' }}
+        run: node scripts/indexnow.mjs --durum indexnow.json $HEPSI
+      - uses: actions/cache/save@v6
+        with:
+          path: indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}

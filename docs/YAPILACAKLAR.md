@@ -28,7 +28,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - **Upwork:** Starter Connects paketi kart reddi yüzünden alınamadı; başka kartla ya da bankadan yurt dışı işlem iznini açıp yeniden dene: https://www.upwork.com/nx/plans/connects/ . Profil metinleri güncellenirken Claude'la birlikte yerleştirilecek.
 - **Paylaşımlar** (taslaklar Docs'ta hazır): LinkedIn TR → r/PowerBI → r/SQL; awesome-mcp-servers PR'ı birleşince r/mcp ve LinkedIn EN.
 - **Glama'da Pusula** (acil değil, ~10 dk): bağlayıcı girişsiz araç listesini okuyamadığı için "Unhealthy" görünüyor; https://glama.ai/mcp/servers sayfasında Pusula sunucusunu aç, Claude adım adım eşlik eder.
-- **Cloudflare Crawler Hints:** https://dash.cloudflare.com → ysfdurak.com → Caching → Configuration → Crawler Hints: On.
 - **Diyalog harcama tavanı** (Kasım'da yarım kalmıştı; durumu doğrulanmadı): https://console.anthropic.com → ayrı çalışma alanı ve aylık tavan → yeni anahtarı sunucuda `~/diyalog/.env`'e yaz, eski anahtarı sil, ntfy konusunu değiştir; sonra `bash ~/ysfdurak.com/sunucu/kurulum-diyalog.sh`.
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)

@@ -7399,6 +7399,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Belge ve içerik doğruluğu
 
+### Site haritası her derlemede bütün sayfaları "bugün değişti" gösteriyordu; proje başlıkları yalnız marka adıydı
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** `astro.config.mjs` sitemap `lastmod: new Date()`; `src/layouts/Base.astro` başlık ve açıklama (21 Aralık 2026)
+**Ne oldu:** Site haritasındaki bütün adreslerin `lastmod` değeri derleme anıydı. Aynı incelemede 31 sayfanın arama başlığı 30 karakterin altında ("Kıyas | Yusuf Durak"), 31'inin 65'in üstünde, 23 açıklamanın 120'nin altında olduğu görüldü.
+**Kök neden:** Tarih için en kolay değer yazıldı, gerçek içerik tarihi sorulmadı. Arama başlığı sayfanın H1'inden türetildi; uzunluk hedefi yalnız kod yorumunda duruyordu, denetlenmiyordu.
+**Nasıl yakalandı:** Kullanıcı Bing Webmaster Tools uyarılarını gösterdi; derlenmiş 116 sayfa ölçülünce uzun başlıklar ve sahte tarih de çıktı.
+**Düzeltme:** `src/data/arama.ts` ile aramaya özel başlık/açıklama; `lastmod` yalnız rehberlerin `updated` tarihinden; yayından sonra değişen sayfayı bildiren `indexnow.yml`.
+**Kural:** Arama motoruna verilen tarih gerçek içerik tarihidir, bilinmiyorsa yazılmaz. Başlık marka adının yanında sayfanın ne işe yaradığını söyler; uzunluk hedefi yorumda değil denetimde durur.
+**Koruma:** `scripts/arama-kontrolu.mjs` ve `scripts/indexnow.test.mjs`, her PR'da (`site-kontrolu.yml`).
+**Türdeş:** Site haritası olan on depoda tarih arandı (durus-ergonomi, sirdas, ingilizce-ogrenme-atolyesi, kivilcim-zihin-oyunlari, ysfdurak.github.io ve beş Kesit deposu): hiçbirinde derleme anı yazılmıyor. Alt alan adlarının başlık uzunluğu ölçülmedi.
+**Anahtar:** SEO, Bing, site haritası, sitemap, lastmod, başlık, title, meta description, IndexNow, Crawler Hints
+
 ### Rehber örneği ölçülmüş gibi yazılmıştı
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-18 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Gürültü rehberi (TR/EN) sorter örneği, 7 israf rehberinin paketleme örneği (18 Aralık 2026)
