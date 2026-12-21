@@ -66031,6 +66031,77 @@
           "alinti": "### Paralel alt ajanlar aynı depo klasöründe birbirinin dalını değiştirdi; commit'ler yanlış dala ve main'e düştü"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-906",
+      "tur": "yaz",
+      "soru": "pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: video-zaman-etudu'nun 59 numaralı PR'ını birleştirmek için `DEPO=ysfdurak/video-zaman-etudu bash araclar/claude/pr.sh birlestir 59` ysfdurak.com klasöründen çalıştırıldı. Betik `DEPO`'yu okumuyor, depoyu klasörden alıyor; istek ysfdurak.com'un 59 numaralı PR'ına gitti. O PR Kasım'da birleşmiş olduğu için zarar olmadı, ama açık bir PR olsaydı istenmeyen bir değişiklik main'e girerdi. Asıl PR birleşmemiş kaldı, \"birleşti\" çıktısına güvenilip öyle bildirilecekti. Kök neden: Betik depoyu yalnız `git remote get-url origin`'den okur; var olmayan bir ayar (`DEPO`) sessizce yok sayıldı. Birleştirme sonrası doğru depoda `merged` alanı kontrol edilmedi. Düzeltme: `pr.sh`, `DEPO` verilmiş ve klasörün deposundan farklıysa iş başlamadan durur ve doğru klasöre geçmeyi söyler; asıl PR kendi klasöründen birleştirildi. Kural: Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra \"birleşti\" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır. Koruma: `ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi. **Türdeş:** yok: PR açma ve birleştirme yalnız bu betikten geçiyor; öteki depolarda kendi kopyası yok (hepsi ysfdurak.com'daki betiği çağırır).",
+      "ozet": {
+        "konu": "pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti",
+        "arka": "**Nerede:** ysfdurak.com · `araclar/claude/pr.sh` (21 Aralık 2026)\n\n**Ne oldu:** video-zaman-etudu'nun 59 numaralı PR'ını birleştirmek için `DEPO=ysfdurak/video-zaman-etudu bash araclar/claude/pr.sh birlestir 59` ysfdurak.com klasöründen çalıştırıldı. Betik `DEPO`'yu okumuyor, depoyu klasörden alıyor; istek ysfdurak.com'un 59 numaralı PR'ına gitti. O PR Kasım'da birleşmiş olduğu için zarar olmadı, ama açık bir PR olsaydı istenmeyen bir değişiklik main'e girerdi. Asıl PR birleşmemiş kaldı, \"birleşti\" çıktısına güvenilip öyle bildirilecekti.\n\n**Kök neden:** Betik depoyu yalnız `git remote get-url origin`'den okur; var olmayan bir ayar (`DEPO`) sessizce yok sayıldı. Birleştirme sonrası doğru depoda `merged` alanı kontrol edilmedi.\n\n**Nasıl yakalandı:** Birleştirmeden sonra iki PR'ın `merged` durumu API'den okunurken video-zaman-etudu #59 `false` çıktı.\n\n**Düzeltme:** `pr.sh`, `DEPO` verilmiş ve klasörün deposundan farklıysa iş başlamadan durur ve doğru klasöre geçmeyi söyler; asıl PR kendi klasöründen birleştirildi.\n\n**Kural:** Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra \"birleşti\" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır.\n\n**Koruma:** `ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi.\n**Türdeş:** yok: PR açma ve birleştirme yalnız bu betikten geçiyor; öteki depolarda kendi kopyası yok (hepsi ysfdurak.com'daki betiği çağırır).",
+        "nerede": "ysfdurak.com · `araclar/claude/pr.sh` (21 Aralık 2026)",
+        "ne": "video-zaman-etudu'nun 59 numaralı PR'ını birleştirmek için `DEPO=ysfdurak/video-zaman-etudu bash araclar/claude/pr.sh birlestir 59` ysfdurak.com klasöründen çalıştırıldı. Betik `DEPO`'yu okumuyor, depoyu klasörden alıyor; istek ysfdurak.com'un 59 numaralı PR'ına gitti. O PR Kasım'da birleşmiş olduğu için zarar olmadı, ama açık bir PR olsaydı istenmeyen bir değişiklik main'e girerdi. Asıl PR birleşmemiş kaldı, \"birleşti\" çıktısına güvenilip öyle bildirilecekti. Kök neden: Betik depoyu yalnız `git remote get-url origin`'den okur; var olmayan bir ayar (`DEPO`) sessizce yok sayıldı. Birleştirme sonrası doğru depoda `merged` alanı kontrol edilmedi. Kural: Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra \"birleşti\" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır.",
+        "olay": "video-zaman-etudu'nun 59 numaralı PR'ını birleştirmek için `DEPO=ysfdurak/video-zaman-etudu bash araclar/claude/pr.sh birlestir 59` ysfdurak.com klasöründen çalıştırıldı. Betik `DEPO`'yu okumuyor, depoyu klasörden alıyor; istek ysfdurak.com'un 59 numaralı PR'ına gitti. O PR Kasım'da birleşmiş olduğu için zarar olmadı, ama açık bir PR olsaydı istenmeyen bir değişiklik main'e girerdi. Asıl PR birleşmemiş kaldı, \"birleşti\" çıktısına güvenilip öyle bildirilecekti.",
+        "kok": "Betik depoyu yalnız `git remote get-url origin`'den okur; var olmayan bir ayar (`DEPO`) sessizce yok sayıldı. Birleştirme sonrası doğru depoda `merged` alanı kontrol edilmedi.",
+        "yakalama": "Birleştirmeden sonra iki PR'ın `merged` durumu API'den okunurken video-zaman-etudu #59 `false` çıktı.",
+        "duzeltme": "`pr.sh`, `DEPO` verilmiş ve klasörün deposundan farklıysa iş başlamadan durur ve doğru klasöre geçmeyi söyler; asıl PR kendi klasöründen birleştirildi.",
+        "kural": "Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra \"birleşti\" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır.",
+        "koruma": "`ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi.\n**Türdeş:** yok: PR açma ve birleştirme yalnız bu betikten geçiyor; öteki depolarda kendi kopyası yok (hepsi ysfdurak.com'daki betiği çağırır).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "pr.sh",
+        "DEPO",
+        "yanlış depo",
+        "birleştirme",
+        "PR numarası",
+        "Claude'un çalışma ortamı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `araclar/claude/pr.sh` (21 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "video-zaman-etudu'nun 59 numaralı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-906k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Betik depoyu yalnız `git remote get-url origin`'den okur; var olmayan bir ayar (`DEPO`) sessizce yok sayıldı. Birleştirme sonrası doğru depoda `merged` alanı kontrol edilmedi. Ne yaparsın?",
+      "cevap": "Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra \"birleşti\" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır. Koruma: `ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi. **Türdeş:** yok: PR açma ve birleştirme yalnız bu betikten geçiyor; öteki depolarda kendi kopyası yok (hepsi ysfdurak.com'daki betiği çağırır).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "pr.sh",
+        "DEPO",
+        "yanlış depo",
+        "birleştirme",
+        "PR numarası",
+        "Claude'un çalışma ortamı"
+      ],
+      "ipuclari": [
+        "ysfdurak.com · `araclar/claude/pr.sh` (21 Aralık 2026)",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "video-zaman-etudu'nun 59 numaralı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti"
+        }
+      ]
     }
   ]
 }

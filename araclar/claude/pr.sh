@@ -12,10 +12,17 @@
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
 #   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
-# Depo adı `git remote get-url origin`'den okunur.
+# Depo adı `git remote get-url origin`'den okunur; DEPO ortam değişkeni başka depo seçmez (farklıysa durur).
 set -euo pipefail
 KOMUT=${1:-}
 depo() { git remote get-url origin | sed -E 's#(\.git)?$##; s#.*github\.com[:/]##'; }
+# Depo yalnız klasörden okunur. DEPO=… vermek başka depoyu seçmez: 21 Aralık 2026'da `DEPO=ysfdurak/video-zaman-etudu
+# pr.sh birlestir 59` ysfdurak.com klasöründen çalıştı ve ysfdurak.com'un 59 numaralı PR'ına gitti (o PR çoktan
+# birleşmişti, zarar olmadı). DEPO verilip klasörün deposundan farklıysa iş başlamadan durulur.
+if [[ -n ${DEPO:-} && $KOMUT != "" && $DEPO != "$(depo)" ]]; then
+  echo "Durdu: DEPO=$DEPO verilmiş ama bu klasörün deposu $(depo). pr.sh depoyu klasörden okur: o deponun klasörüne geç (cd) ve DEPO'suz çalıştır." >&2
+  exit 2
+fi
 
 # PR açmadan önce depoda kendi kapısı olan, sık unutulan denetimler (Aralık 2026: PWA önbellek adı üç depoda unutuldu,
 # Python önbellek dosyası iki PR'a girdi). Depoda betik yoksa atlanır.

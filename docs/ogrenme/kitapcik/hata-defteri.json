@@ -21891,6 +21891,31 @@
     "yerel main",
     "pr.sh"
    ]
+  },
+  {
+   "sira": 906,
+   "baslik": "pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-21",
+   "ciddiyet": "orta",
+   "bulan": "claude",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Başka bir depoda iş yapan komut o deponun klasöründen çalıştırılır; birleştirmeden sonra \"birleşti\" çıktısına değil, o deponun PR'ında `merged: true`'ya bakılır.",
+   "koruma": "`ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi.",
+   "anahtar": [
+    "pr.sh",
+    "DEPO",
+    "yanlış depo",
+    "birleştirme",
+    "PR numarası",
+    "Claude'un çalışma ortamı"
+   ]
   }
  ]
 }
