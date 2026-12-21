@@ -18,7 +18,6 @@ Muafiyet: envanterde "muaf": {tarama: {gerekce, bitis}}. Gerekçesiz muafiyet ve
 Çıkış: 0 tam kapsam · 1 eksik var. Atlanan denetim de bulgu sayılır (sessiz geçme yok).
 """
 import datetime
-import glob
 import json
 import os
 import re
@@ -117,9 +116,9 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
                 if y.startswith("depo:"):
                     gerek("yuk", var(*y[5:].split("/")), f"yük tanımı yok: {y[5:]}")
             if arayuzlu:
-                # Ortak ekran testi (açılış kayması, iki sekme, düzen…) her arayüzlü depoda koşmalı. 20 Aralık 2026: kayma
-                # bölümü 28 depoya dağıtılırken Pusula atlandı; liste yalnız yazdırıldığı için kimse görmedi.
-                gerek("ekran", bool(ekran_ayari(d)), "ortak ekran testi yok (tests/ekran/ekran.json, sablonlar/ekran-testleri)")
+                # 21 Aralık 2026'ya kadar yalnız listeleniyordu; 14 projede "ekran testi ayarı yok" hatası korumasız kaldı.
+                gerek("ekran", bool(ekran_yolu(d)), "ortak ekran testi yok (tests/ekran/ekran.json, sablonlar/ekran-testleri): "
+                      "ekle ya da envanterde gerekçe ve bitiş tarihiyle muaf tut")
 
     if hesap is not None:
         for depo in sorted(set(hesap) - set(envanter)):
@@ -129,22 +128,22 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
     return bulgular
 
 
-def ekran_ayari(d):
-    """Depodaki ortak ekran testi ayarı: tests/ekran/ekran.json; alt projeli depolarda bir kat aşağıda da olabilir
-    (Web/tests/ekran, python/tests/ekran) ve klasör adı test/ (Sırdaş) ya da testler/ (Ünite) olabilir."""
-    for kat in ("", "*"):
-        for t in ("tests", "test", "testler"):
-            bul = [f for f in glob.glob(os.path.join(d, kat, t, "ekran", "ekran.json")) if "node_modules" not in f]
-            if bul:
-                return bul[0]
+def ekran_yolu(d):
+    """Deponun ekran testi ayarı (…/ekran/ekran.json). Yol depoya göre değişir: tests/ekran (çoğu), test/ekran (Sırdaş),
+    testler/ekran (Ünite), Web/tests/ekran (Zaman Etüdü), python/tests/ekran (Bütçe). Üç düzeye kadar aranır."""
+    for kok, klasorler, dosyalar in os.walk(d):
+        derinlik = os.path.relpath(kok, d).count(os.sep) + (0 if kok == d else 1)
+        klasorler[:] = [k for k in klasorler if k not in ("node_modules", ".git", "dist", ".venv") and derinlik < 3]
+        if os.path.basename(kok) == "ekran" and "ekran.json" in dosyalar:
+            return os.path.relpath(os.path.join(kok, "ekran.json"), d)
     return None
 
 
 def ekran_testsiz(envanter, depo_klasoru):
-    """Ortak ekran testi (sablonlar/ekran-testleri) olmayan arayüzlü depolar. 20 Aralık 2026'dan beri denetle() bunu bulgu
-    sayar (dağıtım bitti); bu liste raporun özet satırı için kalır."""
+    """Ortak ekran testleri (sablonlar/ekran-testleri) olmayan, muaf da tutulmamış arayüzlü depolar. 21 Aralık 2026'dan beri
+    denetle() bunu bulgu sayar (çıkış 1); bu liste rapordaki özet içindir."""
     return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps"} and "ekran" not in b.get("muaf", {})
-            and os.path.isdir(os.path.join(depo_klasoru, d)) and not ekran_ayari(os.path.join(depo_klasoru, d))]
+            and os.path.isdir(os.path.join(depo_klasoru, d)) and not ekran_yolu(os.path.join(depo_klasoru, d))]
 
 
 def hoyratsiz(envanter, depo_klasoru):
@@ -172,8 +171,6 @@ def main():
     print(f"Envanter: {len(env)} depo. Hesap listesi: {'verildi' if hesap is not None else 'verilmedi (yalnız envanter)'}. "
           f"Depo içi: {'denetlendi' if secenek('depolar') else 'denetlenmedi'}.\n")
     if secenek("depolar"):
-        yok = ekran_testsiz(env, secenek("depolar"))
-        print(f"Ekran testi (tests/ekran) bekleyen: {', '.join(yok) or 'yok'}.\n")
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:

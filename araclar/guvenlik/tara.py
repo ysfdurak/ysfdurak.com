@@ -290,6 +290,20 @@ def tara(d, audit=False):
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
+    # Demoda gerçek görüntü (18 Kasım 2026 kararı; hata defteri "Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde
+    # demo sentetik kaldı", 20 Aralık 2026): kullanıcıya açılan demo medyası sentetik/çöp adam olmamalı. Test fikstürü
+    # olarak kalan sentetik dosya, uygulama kodunda anılıyorsa istisnalar.json'da gerekçesiyle yazılır. "Sentetik Veri
+    # Atölyesi" bir proje adıdır, medya türü değil (sentetik-veri-*).
+    _demo_disari = re.compile(r'(^|/)(tests?|test|tools?|Tools|araclar|docs|Checks|sablonlar|node_modules|dist)/|\.test\.|(^|/)test_[^/]*\.py$|\.md$')
+    _sentetik_medya = re.compile(r'[\w\-/.]{0,120}(sentetik(?!-veri)|synthetic(?!-data)|stick-?figure|cop-?adam|copadam)[\w\-]{0,80}\.(mp4|webm|mov|jpe?g|png|gif|webp)\b', re.I)
+    for f, s in metin.items():
+        # Ucuz ön süzgeç: yorum ayıklama büyük dosyalarda yavaş (ilk sürüm haftalık taramayı dakikalarca uzattı).
+        if f.endswith(('.html', '.js', '.mjs', '.jsx', '.ts', '.tsx', '.astro', '.cs', '.py')) and not _demo_disari.search(f) \
+                and _sentetik_medya.search(s):
+            m = _sentetik_medya.search(yorum_satirsiz(s, f))
+            if m:
+                b('orta', 'sentetik-demo', f'Uygulamanın açtığı demo medyası sentetik görünüyor ({m.group(0)[-60:]}): demoda gerçek görüntü kullanılır', f)
+
     # Geri bildirim yolu (Aralık 2026 kararı): arayüzü olan her projede kullanıcı görüşünü iletebilmeli. Ölçülen projede
     # ortak düğme (olcum.ysfdurak.com), sözlü projede ağ isteği göndermeyen şablon (sablonlar/geri-bildirim), masaüstünde
     # Yardım menüsü; e-posta ya da GitHub konu bağlantısı da sayılır.
@@ -518,6 +532,17 @@ def tara(d, audit=False):
                 b('orta', 'excel-com-yukleme', 'Power Query/veri modeli yüklemesi betikle (COM) başlatılıyor; Excel beklemede takılır. '
                   'Yapıyı kur, veriyi kullanıcı Veri › Tümünü Yenile ile yüklesin', f'{f}:{i}')
 
+    # --- Olay döngüsünü kilitleyen iş (hata defteri: "Ara katman küresel kilidi olay döngüsünde bekledi: statik dosyalar bile
+    # durdu", Emanet 20 Aralık 2026; aynı sınıf: Kalkan ve Zimmet'te scryptSync, Aralık 2026). Tek iş parçacıklı döngü
+    # (Python async def, Node istek işleyicisi) kilit beklerken ya da senkron şifre özeti hesaplarken o süreçteki BÜTÜN
+    # istekler, sağlık denetimi dahil, bekler. Python: async def gövdesinde kilit `with`'i, time.sleep, hashlib.scrypt/
+    # pbkdf2_hmac. Node: sunucu kodunda scryptSync/pbkdf2Sync. Başlangıç kodu gibi bilinçli kullanım satırına
+    # "olay-dongusu-izinli" yorumuyla (neden yazılarak) işaretlenir. Testler ve araçlar sayılmaz.
+    for f, yerler in olay_dongusu_engelleri(d, F):
+        for yer, ne in yerler:
+            b('orta', 'olay-dongusu', f'Olay döngüsünde engelleyen iş ({ne}): bu sürerken süreçteki bütün istekler bekler. '
+              'İş parçacığına al (Python: run_in_threadpool / anyio.to_thread; Node: await scrypt / worker)', yer)
+
     # --- ffmpeg standart girdiyi okur; arka planda ya da betikte -nostdin olmadan çağrılınca durur
     # (hata defteri: "Arka planda ffmpeg hiç bitmedi"). Çağrı satırı ve sonraki 3 satırda -nostdin aranır.
     for f in F:
@@ -553,6 +578,17 @@ def tara(d, audit=False):
         for img in re.findall(r'^FROM\s+(\S+)', df, re.M):
             if ':' not in img or img.endswith(':latest'):
                 b('orta', 'docker-surum', f'Taban imaj sürümü sabit değil: {img}', 'Dockerfile')
+    # 21 Aralık 2026: "node:26-bookworm-slim" gibi yalnız ana sürümlü etiket VPS'in önbelleğinde CVE'li yamada kalabiliyordu
+    # (10 depo node:26.15.1-bookworm-slim'e sabitlendi). Yama sabit + Dependabot docker güncellemesi birlikte gerekir.
+    dockerfilelar = [f for f in F if re.search(r'(^|/)Dockerfile(\.[\w.-]+)?$', f) and not f.startswith(ATLA)]
+    for f in dockerfilelar:
+        for img in re.findall(r'^FROM\s+(?:--\S+\s+)*(\S+)', oku(os.path.join(d, f)), re.M | re.I):
+            m = re.match(r'(?:docker\.io/)?(?:library/)?node:([^@\s]+)$', img)
+            if m and not re.match(r'\d+\.\d+\.\d+', m.group(1)):
+                b('orta', 'docker-yama', f'Node taban imajı yama düzeyinde sabit değil: {img} (ör. node:26.15.1-bookworm-slim)', f)
+    if dockerfilelar and os.path.exists(os.path.join(d, '.github/dependabot.yml')) and \
+            not re.search(r'package-ecosystem:\s*["\']?docker["\']?\s*$', oku(os.path.join(d, '.github/dependabot.yml')), re.M):
+        b('düşük', 'dependabot-docker', 'Dockerfile var ama dependabot.yml docker ekosistemini izlemiyor: sabit yama eskir', '.github/dependabot.yml')
     try:
         import yaml
     except ImportError:
@@ -706,8 +742,10 @@ def tara(d, audit=False):
     kap = KAPSAM.get('olculen', {}), KAPSAM.get('soz', {}), KAPSAM.get('diger', {})
     anahtar = {k.lower(): k for sozluk in kap for k in sozluk}
     ad = anahtar.get(depo.lower())
+    # docs/ çoğu depoda belgedir ama bazı statik uygulamalar oradan yayımlanır (Kesit Excel, Kesit İstatistik:
+    # docs/index.html). Ölçüm kararı için docs/ içindeki kod ve sayfalar da sayılır (21 Aralık 2026); .md zaten dışarıda.
     uygulama = [f for f in F if f.endswith(('.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.json', '.jsonc', '.py'))
-                and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/', 'docs/')) and not f.endswith(IKILI)]
+                and not f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/')) and not f.endswith(IKILI)]
     olcum_dosya = [f for f in uygulama if re.search(r'\bolcum\.ysfdurak\.com\b', yorum_satirsiz(oku(os.path.join(d, f)), f))]
     if ad is None:
         b('orta', 'olcum-karar', 'Ölçüm kararı yok: sunucu/olcum/kapsam.json içinde "olculen" (proje kimliğiyle) ya da gerekçeyle "soz"/"diger" altına ekle', 'sunucu/olcum/kapsam.json')
@@ -765,6 +803,77 @@ def tara(d, audit=False):
             if acikli:
                 b('YÜKSEK', 'pip-audit', f'pip-audit: açığı olan paket: {", ".join(acikli[:5])}', rq)
     return depo, B
+
+
+_OD_DISARI = re.compile(r'(^|/)(tests?|testler|tools?|araclar|scripts?|docs|sablonlar|node_modules|dist|Checks)/|\.test\.|(^|/)test_[^/]*\.py$|_test\.py$')
+_OD_IZIN = 'olay-dongusu-izinli'
+
+
+def olay_dongusu_engelleri(d, F):
+    """[(dosya, [(yer, açıklama)])]: tek iş parçacıklı olay döngüsünü kilitleyen çağrılar (kural: olay-dongusu)."""
+    import ast
+    sonuc = []
+    for f in F:
+        if f.startswith(ATLA) or _OD_DISARI.search(f):
+            continue
+        if f.endswith('.py'):
+            kaynak = oku(os.path.join(d, f))
+            if 'async def' not in kaynak:
+                continue
+            try:
+                agac = ast.parse(kaynak)
+            except SyntaxError:
+                continue
+            satirlar = kaynak.splitlines()
+
+            def izinli(*no):
+                return any(0 < n <= len(satirlar) and _OD_IZIN in satirlar[n - 1] for n in no)
+
+            yerler = []
+            # Aynı dosyada kilit alan senkron işlevler: async gövdeden doğrudan çağrılmaları da aynı beklemedir
+            # (Emanet: ara katman gunluk_kontrol() ve yerel_mi()'yi çağırıyordu, ikisi de içeride KILIT alıyordu).
+            kilitli = {n.name for n in ast.walk(agac) if isinstance(n, ast.FunctionDef) and any(
+                isinstance(w, ast.With) and any(re.search(r'(?i)(kilit|lock)\b', ast.unparse(i.context_expr).split('(')[0]) for i in w.items)
+                for w in ast.walk(n))}
+
+            def gez(dugum, fonk):
+                """fonk: içinde bulunulan async def. İç içe senkron işlev, sınıf ve lambda atlanır (iş parçacığında çalışabilir)."""
+                for c in ast.iter_child_nodes(dugum):
+                    if isinstance(c, (ast.FunctionDef, ast.Lambda, ast.ClassDef)):
+                        continue
+                    if isinstance(c, ast.AsyncFunctionDef):
+                        gez(c, c)
+                        continue
+                    if fonk is not None and isinstance(c, ast.With):
+                        for it in c.items:
+                            ad = ast.unparse(it.context_expr)
+                            if re.search(r'(?i)(kilit|lock)\b', ad.split('(')[0]) and not izinli(c.lineno, fonk.lineno):
+                                yerler.append((f'{f}:{c.lineno}', f'async {fonk.name} içinde `with {ad}`'))
+                    if fonk is not None and isinstance(c, ast.Call):
+                        ad = ast.unparse(c.func)
+                        if ad in ('time.sleep', 'hashlib.scrypt', 'hashlib.pbkdf2_hmac') and not izinli(c.lineno, fonk.lineno):
+                            yerler.append((f'{f}:{c.lineno}', f'async {fonk.name} içinde {ad}()'))
+                        elif ad in kilitli and not izinli(c.lineno, fonk.lineno):
+                            yerler.append((f'{f}:{c.lineno}', f'async {fonk.name} içinde {ad}() (içeride kilit alıyor)'))
+                    gez(c, fonk)
+
+            gez(agac, None)
+            if yerler:
+                sonuc.append((f, sorted(set(yerler))))
+        elif f.endswith(('.js', '.mjs', '.cjs', '.ts')) and not f.endswith('.d.ts'):
+            kaynak = oku(os.path.join(d, f))
+            if 'Sync(' not in kaynak:
+                continue
+            yerler = []
+            for i, l in enumerate(kaynak.splitlines(), 1):
+                if re.match(r'\s*(//|\*)', l) or _OD_IZIN in l:
+                    continue
+                m = re.search(r'\b(scryptSync|pbkdf2Sync)\s*\(', l)
+                if m:
+                    yerler.append((f'{f}:{i}', f'{m.group(1)}()'))
+            if yerler:
+                sonuc.append((f, yerler))
+    return sonuc
 
 
 def github(yol):

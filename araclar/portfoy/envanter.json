@@ -114,7 +114,13 @@
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
-      "evren": true
+      "evren": true,
+      "muaf": {
+        "ekran": {
+          "gerekce": "Kendi Playwright duman testleri var (tests/e2e/smoke.mjs, preview.mjs; static-check.yml); ortak ekran testleri (sablonlar/ekran-testleri: taşma, dokunma, iki dil) henüz eklenmedi",
+          "bitis": "2027-01-31"
+        }
+      }
     },
     "destek-merkezi": {
       "tur": [
@@ -359,7 +365,7 @@
           "gerekce": "Arayüzü yok"
         },
         "ekran": {
-          "gerekce": "Arayüzü yok; ekranı Nabız içinde, Nabız'ın ekran testinde"
+          "gerekce": "Arayüzü yok; yalnız iç ağda JSON servisi (Nabız çağırır), ekran testi uygulanamaz"
         }
       },
       "surumler": [

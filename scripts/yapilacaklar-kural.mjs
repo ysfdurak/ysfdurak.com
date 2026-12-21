@@ -73,17 +73,52 @@ const tarih = (iso) => { const d = new Date(iso); return `${d.getUTCDate()} ${AY
 
 // prler: [{ depo, no, baslik, url, acildi, yazar, taslak }] ; bakilamayan: depo adları
 // Çıktı her gün aynı kalsın diye yaş ("3 gün") değil açılış tarihi yazılır: değişmeyen liste commit üretmez.
+// Aynı iş birden çok depoya ayrı PR olarak düşer (21 Aralık 2026: "MCP parametre açıklamaları" 7 depoda 7 PR; liste
+// 34 satıra çıktı, işler görünmez oldu). Gruplama anahtarı: aynı dal adı birden çok depoda varsa dal, yoksa sürüm
+// öneki ("Sürüm 0.8.2: ") atılmış başlık. Kullanıcı grup adıyla toplu onay verir ("MCP açıklamalarını birleştir").
+export const isAdi = (baslik) => baslik.replace(/^\s*(sürüm|surum|v)\s*[\d.]+\s*[:·-]\s*/i, '').replace(/\s*\(#\d+\)\s*$/, '').trim();
+const DURUM_YAZI = { yesil: 'yeşil', kirmizi: 'kırmızı', bekliyor: 'test sürüyor' };
+
+export function gruplar(prler) {
+  const dalDepo = new Map();
+  for (const p of prler) if (p.dal) dalDepo.set(p.dal, (dalDepo.get(p.dal) || new Set()).add(p.depo));
+  const out = new Map();
+  for (const p of prler) {
+    const anahtar = p.dal && dalDepo.get(p.dal).size > 1 ? `dal:${p.dal}` : `is:${isAdi(p.baslik).toLocaleLowerCase('tr')}`;
+    if (!out.has(anahtar)) out.set(anahtar, { ad: isAdi(p.baslik), prler: [] });
+    out.get(anahtar).prler.push(p);
+  }
+  return [...out.values()].map((g) => ({ ...g, acildi: g.prler.map((p) => p.acildi).sort()[0] }))
+    .sort((a, b) => a.acildi.localeCompare(b.acildi) || a.ad.localeCompare(b.ad));
+}
+
+// prler: [{ depo, no, baslik, url, acildi, yazar, taslak, dal?, durum? }] ; durum: yesil | kirmizi | bekliyor
 export function prBlogu(prler, bakilamayan = []) {
-  const sirali = [...prler].sort((a, b) => a.acildi.localeCompare(b.acildi) || a.depo.localeCompare(b.depo) || a.no - b.no);
-  const satir = (p) => `  - [${p.depo} #${p.no}](${p.url}) · ${p.baslik.replace(/[[\]]/g, '')} · ${tarih(p.acildi)}${p.taslak ? ' · taslak' : ''}`;
-  const insan = sirali.filter((p) => !/dependabot/i.test(p.yazar));
-  const bot = sirali.filter((p) => /dependabot/i.test(p.yazar));
+  const ref = (p) => `[${p.depo} #${p.no}](${p.url})${p.durum === 'kirmizi' ? ' ❌' : ''}`;
+  const ozetDurum = (ps) => {
+    const say = (d) => ps.filter((p) => p.durum === d).length;
+    return ['yesil', 'kirmizi', 'bekliyor'].filter(say).map((d) => `${say(d)} ${DURUM_YAZI[d]}`).join(', ');
+  };
+  const satir = (g) => {
+    const ps = [...g.prler].sort((a, b) => a.depo.localeCompare(b.depo) || a.no - b.no);
+    const d = ozetDurum(ps);
+    const taslak = ps.some((p) => p.taslak) ? ' · taslak var' : '';
+    if (ps.length === 1) return `  - ${ref(ps[0])} · ${ps[0].baslik.replace(/[[\]]/g, '')} · ${tarih(g.acildi)}${d ? ` · ${d}` : ''}${taslak}`;
+    return `  - **${g.ad.replace(/[[\]*]/g, '')}** · ${ps.length} depo${d ? ` (${d})` : ''} · ${tarih(g.acildi)}${taslak}: ${ps.map(ref).join(', ')}`;
+  };
+  const insan = prler.filter((p) => !/dependabot/i.test(p.yazar));
+  const bot = prler.filter((p) => /dependabot/i.test(p.yazar));
+  const ig = gruplar(insan);
   const out = [BLOK_BASI];
-  if (!sirali.length) out.push('- **Açık PR yok.**');
+  if (!prler.length) out.push('- **Açık PR yok.**');
   else {
-    out.push(`- **Açık PR'lar (${sirali.length})**: birleştir ya da kapat. Eskiden yeniye; liste GitHub'dan kendiliğinden üretilir, elle yazma.`);
-    out.push(...insan.map(satir));
-    if (bot.length) { out.push('  - Dependabot (Claude önce bakabilir):'); out.push(...bot.map((p) => '  ' + satir(p))); }
+    out.push(`- **Açık PR'lar (${prler.length} PR, ${ig.length + (bot.length ? 1 : 0)} iş)**: birleştir ya da kapat; grup adıyla toplu onay verilebilir. Eskiden yeniye; GitHub'dan kendiliğinden üretilir.`);
+    out.push(...ig.map(satir));
+    if (bot.length) {
+      const b = [...bot].sort((x, y) => x.depo.localeCompare(y.depo) || x.no - y.no);
+      const d = ozetDurum(b);
+      out.push(`  - **Dependabot** · ${b.length} PR${d ? ` (${d})` : ''} (Claude önce bakabilir): ${b.map(ref).join(', ')}`);
+    }
   }
   if (bakilamayan.length) out.push(`- Açık PR'larına bakılamayan depolar: ${[...bakilamayan].sort().join(', ')} (gizli depo ise IZLEME_TOKEN'a "Pull requests: Read" izni gerekir).`);
   out.push(BLOK_SONU);

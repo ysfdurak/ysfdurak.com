@@ -1024,12 +1024,12 @@
       "id": "ks-vps-15",
       "tur": "yaz",
       "soru": "Projeyi sunucuda güncellemek: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak. Dikkat: Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.",
+      "cevap": "Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. 21 Aralık 2026'dan beri bunu `ysf-guncelle` kendisi yapar (aşağıda); elle yol bakımda ve ilk kurulumda kullanılır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak. Dikkat: Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.",
       "ozet": {
         "konu": "Projeyi sunucuda güncellemek",
-        "arka": "**Nerede:** PowerShell'den tek komut ya da sunucuda\n\n**Ne işe yarar:** Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak.\n\n**Nasıl:** ```powershell\n# Senin sunucunda: kurulum betiği hem ilk kurulum hem güncellemedir (tekrar çalıştırmak güvenli)\nssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-emanet.sh\"\n```\nElle aynı iş:\n```bash\ncd ~/emanet && git pull\ncd deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build\nsudo docker logs --tail 20 emanet\ncurl -fsS https://emanet.ysfdurak.com/healthz\n```\n\n**Dikkat:** Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.",
+        "arka": "**Nerede:** PowerShell'den tek komut ya da sunucuda\n\n**Ne işe yarar:** Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. 21 Aralık 2026'dan beri bunu `ysf-guncelle` kendisi yapar (aşağıda); elle yol bakımda ve ilk kurulumda kullanılır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak.\n\n**Nasıl:** ```powershell\n# Senin sunucunda: kurulum betiği hem ilk kurulum hem güncellemedir (tekrar çalıştırmak güvenli)\nssh ysf \"cd ~/ysfdurak.com && git pull -q && bash sunucu/kurulum-emanet.sh\"\n```\nElle aynı iş:\n```bash\ncd ~/emanet && git pull\ncd deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build\nsudo docker logs --tail 20 emanet\ncurl -fsS https://emanet.ysfdurak.com/healthz\n```\n\n**Dikkat:** Veritabanı biçimi değişen bir güncellemeden önce yedek al. `.env` dosyasına betikler dokunmaz; yeni ayar gelirse `.env.example`'a bakıp elle eklersin.",
         "nerede": "PowerShell'den tek komut ya da sunucuda",
-        "ne": "Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak.",
+        "ne": "Yeni kodu GitHub'dan çekip uygulamayı yeniden derler ve başlatır. 21 Aralık 2026'dan beri bunu `ysf-guncelle` kendisi yapar (aşağıda); elle yol bakımda ve ilk kurulumda kullanılır. Genel kalıp: kodu çek → imajı yeniden derle (ya da yeni imajı indir) → kabı yeniden başlat → sağlığına bak.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -1122,6 +1122,111 @@
     {
       "id": "ks-vps-16",
       "tur": "yaz",
+      "soru": "Kendiliğinden güncelleme (ysf-guncelle): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "PR birleşince elle `kurulum-<proje>.sh` çalıştırma işini sunucu kendisi yapar. 5 dakikada bir GitHub'da yeni commit var mı bakar; testleri yeşilse projenin kendi kurulum betiğini çalıştırır, kabın Docker sağlık denetimi `healthy` olmazsa eski imaja döner ve telefona haber verir. Senin projelerinde: 21 Aralık 2026'da \"manueli bırakalım\" kararıyla geldi; pilotlar dahil 11 VPS servisi (Arıza, Nabız Analiz, Nabız, Destek, Diyalog, Emanet, Kalkan, Pusula, Termin, Zimmet, ölçüm). Tetikçinin GitHub anahtarını ve nöbetçinin ntfy konusunu kullanır; yeni anahtar ya da açık port yok. Dikkat: Geri dönüş kodu geri alır, veriyi almaz. Yeni sürüm veritabanı biçimini değiştirip sonra çöktüyse eski imaj yeni biçimli veriyle açılır; böyle bir değişiklik (göç) içeren PR'dan önce `sudo ysf-guncelle durdur`, `sudo ysf-yedek`, sonra elle kur. Şifresiz izin yalnız `docker` içindir (`/etc/sudoers.d/ysf-guncelle`); yusuf zaten docker grubunda olduğundan yeni yetki açılmaz.",
+      "ozet": {
+        "konu": "Kendiliğinden güncelleme (ysf-guncelle)",
+        "arka": "**Nerede:** `/usr/local/bin/ysf-guncelle` (kaynağı `sunucu/guncelle/guncelle.py`), liste `sunucu/guncelle/projeler.txt`, cron `/etc/cron.d/ysf-guncelle`, kurulum `bash ~/ysfdurak.com/sunucu/kurulum-guncelle.sh`\n\n**Ne işe yarar:** PR birleşince elle `kurulum-<proje>.sh` çalıştırma işini sunucu kendisi yapar. 5 dakikada bir GitHub'da yeni commit var mı bakar; testleri yeşilse projenin kendi kurulum betiğini çalıştırır, kabın Docker sağlık denetimi `healthy` olmazsa eski imaja döner ve telefona haber verir.\n\n**Nasıl:** ```bash\nsudo ysf-guncelle durum          # her projenin kurulu sürümü ve son sonuç\nsudo ysf-guncelle simdi destek   # beklemeden kur (test sonucuna bakmaz)\nsudo ysf-guncelle durdur         # bakım yaparken kendiliğinden kurulumu durdur; açmak: devam\nsudo tail -50 /var/lib/ysf-guncelle/kayit/<proje>-<zaman>.log   # bir kurulumun tam çıktısı\n```\n**Neden böyle:**\n- *Çekme, itme değil:* GitHub Actions SSH ile sunucuya bağlanıp kurabilirdi. Ama SSH anahtarı GitHub'a konurdu; depoya ya da bir iş akışına sızan biri sunucuda komut çalıştırırdı. Sunucunun kendisinin bakması dışarıya hiçbir kapı açmaz. Bedeli: en çok 5 dakika gecikme.\n- *Test kapısı:* Commit bir PR'dan geldiyse PR'ın testleri, doğrudan main'e geldiyse main koşusu yeşil olmalı. PR zaten yeşilken birleştiği için çoğu zaman beklemeden kurulur. Paket, sürüm ve durum iş akışları beklenmez (kurulumla ilgisi yok, uzun sürer).\n- *Aynı betik:* Elle ne yapılıyorsa otomatik de onu yapar (`kurulum-<proje>.sh`, yusuf olarak). İki ayrı yol olsaydı biri eskirdi.\n- *Geri dönüş imajla, git'le değil:* Kurulumdan önce kabın imaj kimliği not edilir; yeni kap sağlıksızsa eski imaj kabın imaj adına geri etiketlenip `up -d --no-build` ile başlatılır. Derleme gerekmediği için saniyeler sürer ve depo dalına dokunulmaz.\n- *Altyapıda durur:* Her kurulum betiği Caddy'yi yeniden başlatır. `sunucu/altyapi/` değiştiyse bozuk bir Caddyfile bütün siteleri düşürebilir; o yüzden bütün kurulumlar durur, telefona \"altyapıyı elle kur\" gelir.\n- *İlk kurulum elle:* Diyalog ve Pusula ilk kurulumda soru sorar, `.env` yazılır. Sunucuda dizini ve kabı olmayan proje atlanır.\n\n**Senin projelerinde:** 21 Aralık 2026'da \"manueli bırakalım\" kararıyla geldi; pilotlar dahil 11 VPS servisi (Arıza, Nabız Analiz, Nabız, Destek, Diyalog, Emanet, Kalkan, Pusula, Termin, Zimmet, ölçüm). Tetikçinin GitHub anahtarını ve nöbetçinin ntfy konusunu kullanır; yeni anahtar ya da açık port yok.\n\n**Dikkat:** Geri dönüş kodu geri alır, veriyi almaz. Yeni sürüm veritabanı biçimini değiştirip sonra çöktüyse eski imaj yeni biçimli veriyle açılır; böyle bir değişiklik (göç) içeren PR'dan önce `sudo ysf-guncelle durdur`, `sudo ysf-yedek`, sonra elle kur. Şifresiz izin yalnız `docker` içindir (`/etc/sudoers.d/ysf-guncelle`); yusuf zaten docker grubunda olduğundan yeni yetki açılmaz.",
+        "nerede": "`/usr/local/bin/ysf-guncelle` (kaynağı `sunucu/guncelle/guncelle.py`), liste `sunucu/guncelle/projeler.txt`, cron `/etc/cron.d/ysf-guncelle`, kurulum `bash ~/ysfdurak.com/sunucu/kurulum-guncelle.sh`",
+        "ne": "PR birleşince elle `kurulum-<proje>.sh` çalıştırma işini sunucu kendisi yapar. 5 dakikada bir GitHub'da yeni commit var mı bakar; testleri yeşilse projenin kendi kurulum betiğini çalıştırır, kabın Docker sağlık denetimi `healthy` olmazsa eski imaja döner ve telefona haber verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "```bash\nsudo ysf-guncelle durum          # her projenin kurulu sürümü ve son sonuç\nsudo ysf-guncelle simdi destek   # beklemeden kur (test sonucuna bakmaz)\nsudo ysf-guncelle durdur         # bakım yaparken kendiliğinden kurulumu durdur; açmak: devam\nsudo tail -50 /var/lib/ysf-guncelle/kayit/<proje>-<zaman>.log   # bir kurulumun tam çıktısı\n```\n**Neden böyle:**\n- *Çekme, itme değil:* GitHub Actions SSH ile sunucuya bağlanıp kurabilirdi. Ama SSH anahtarı GitHub'a konurdu; depoya ya da bir iş akışına sızan biri sunucuda komut çalıştırırdı. Sunucunun kendisinin bakması dışarıya hiçbir kapı açmaz. Bedeli: en çok 5 dakika gecikme.\n- *Test kapısı:* Commit bir PR'dan geldiyse PR'ın testleri, doğrudan main'e geldiyse main koşusu yeşil olmalı. PR zaten yeşilken birleştiği için çoğu zaman beklemeden kurulur. Paket, sürüm ve durum iş akışları beklenmez (kurulumla ilgisi yok, uzun sürer).\n- *Aynı betik:* Elle ne yapılıyorsa otomatik de onu yapar (`kurulum-<proje>.sh`, yusuf olarak). İki ayrı yol olsaydı biri eskirdi.\n- *Geri dönüş imajla, git'le değil:* Kurulumdan önce kabın imaj kimliği not edilir; yeni kap sağlıksızsa eski imaj kabın imaj adına geri etiketlenip `up -d --no-build` ile başlatılır. Derleme gerekmediği için saniyeler sürer ve depo dalına dokunulmaz.\n- *Altyapıda durur:* Her kurulum betiği Caddy'yi yeniden başlatır. `sunucu/altyapi/` değiştiyse bozuk bir Caddyfile bütün siteleri düşürebilir; o yüzden bütün kurulumlar durur, telefona \"altyapıyı elle kur\" gelir.\n- *İlk kurulum elle:* Diyalog ve Pusula ilk kurulumda soru sorar, `.env` yazılır. Sunucuda dizini ve kabı olmayan proje atlanır.",
+        "alternatif": "",
+        "proje": "21 Aralık 2026'da \"manueli bırakalım\" kararıyla geldi; pilotlar dahil 11 VPS servisi (Arıza, Nabız Analiz, Nabız, Destek, Diyalog, Emanet, Kalkan, Pusula, Termin, Zimmet, ölçüm). Tetikçinin GitHub anahtarını ve nöbetçinin ntfy konusunu kullanır; yeni anahtar ya da açık port yok.",
+        "dikkat": "Geri dönüş kodu geri alır, veriyi almaz. Yeni sürüm veritabanı biçimini değiştirip sonra çöktüyse eski imaj yeni biçimli veriyle açılır; böyle bir değişiklik (göç) içeren PR'dan önce `sudo ysf-guncelle durdur`, `sudo ysf-yedek`, sonra elle kur. Şifresiz izin yalnız `docker` içindir (`/etc/sudoers.d/ysf-guncelle`); yusuf zaten docker grubunda olduğundan yeni yetki açılmaz.",
+        "akis": [
+          "cron (5 dk)",
+          "ysfdurak.com'u çek (altyapı değiştiyse dur)",
+          "her proje: GitHub'daki son commit ≠ sunucudaki",
+          "test kapısı yeşil",
+          "eski imaj kimliğini not et",
+          "`kurulum-<proje>.sh`",
+          "`healthy` mi?",
+          "evet: haber (düşük öncelik) / hayır: eski imaja dön, commit'i kötü işaretle, haber (yüksek öncelik)"
+        ]
+      },
+      "unite": "vps",
+      "bolum": "Günlük işler",
+      "anahtar": [
+        "ysf-guncelle",
+        "çekme tabanlı dağıtım",
+        "test kapısı",
+        "imajla geri dönüş",
+        "durdur/devam"
+      ],
+      "ipuclari": [
+        "`/usr/local/bin/ysf-guncelle` (kaynağı `sunucu/guncelle/guncelle.py`), liste `sunucu/guncelle/projeler.txt`, cron…",
+        "Linux sunucu (VPS) › Günlük işler",
+        "PR birleşince elle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kendiliğinden güncelleme (ysf-guncelle)"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-16n",
+      "tur": "yaz",
+      "soru": "Kendiliğinden güncelleme (ysf-guncelle): adım adım nasıl yaparsın?",
+      "cevap": "```bash\nsudo ysf-guncelle durum          # her projenin kurulu sürümü ve son sonuç\nsudo ysf-guncelle simdi destek   # beklemeden kur (test sonucuna bakmaz)\nsudo ysf-guncelle durdur         # bakım yaparken kendiliğinden kurulumu durdur; açmak: devam\nsudo tail -50 /var/lib/ysf-guncelle/kayit/<proje>-<zaman>.log   # bir kurulumun tam çıktısı\n```\n**Neden böyle:**\n- *Çekme, itme değil:* GitHub Actions SSH ile sunucuya bağlanıp kurabilirdi. Ama SSH anahtarı GitHub'a konurdu; depoya ya da bir iş akışına sızan biri sunucuda komut çalıştırırdı. Sunucunun kendisinin bakması dışarıya hiçbir kapı açmaz. Bedeli: en çok 5 dakika gecikme.\n- *Test kapısı:* Commit bir PR'dan geldiyse PR'ın testleri, doğrudan main'e geldiyse main koşusu yeşil olmalı. PR zaten yeşilken birleştiği için çoğu zaman beklemeden kurulur. Paket, sürüm ve durum iş akışları beklenmez (kurulumla ilgisi yok, uzun sürer).\n- *Aynı betik:* Elle ne yapılıyorsa otomatik de onu yapar (`kurulum-<proje>.sh`, yusuf olarak). İki ayrı yol olsaydı biri eskirdi.\n- *Geri dönüş imajla, git'le değil:* Kurulumdan önce kabın imaj kimliği not edilir; yeni kap sağlıksızsa eski imaj kabın imaj adına geri etiketlenip `up -d --no-build` ile başlatılır. Derleme gerekmediği için saniyeler sürer ve depo dalına dokunulmaz.\n- *Altyapıda durur:* Her kurulum betiği Caddy'yi yeniden başlatır. `sunucu/altyapi/` değiştiyse bozuk bir Caddyfile bütün siteleri düşürebilir; o yüzden bütün kurulumlar durur, telefona \"altyapıyı elle kur\" gelir.\n- *İlk kurulum elle:* Diyalog ve Pusula ilk kurulumda soru sorar, `.env` yazılır. Sunucuda dizini ve kabı olmayan proje atlanır.",
+      "unite": "vps",
+      "bolum": "Günlük işler",
+      "anahtar": [
+        "ysf-guncelle",
+        "çekme tabanlı dağıtım",
+        "test kapısı",
+        "imajla geri dönüş",
+        "durdur/devam"
+      ],
+      "ipuclari": [
+        "`/usr/local/bin/ysf-guncelle` (kaynağı `sunucu/guncelle/guncelle.py`), liste `sunucu/guncelle/projeler.txt`, cron…",
+        "Linux sunucu (VPS) › Günlük işler",
+        "PR birleşince elle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kendiliğinden güncelleme (ysf-guncelle)"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-16s",
+      "tur": "senaryo",
+      "soru": "Destek'e birleşen PR'dan sonra telefona \"destek kurulamadı, eski sürüme dönüldü\" geldi. Ne yaparsın?",
+      "cevap": "Site eski sürümle çalışıyor, acele yok. `sudo ysf-guncelle durum` ile nedeni gör (ör. `true unhealthy`), kayıt dosyasının son satırlarına ve `sudo docker logs --tail 50 destek`'e bak. Düzeltme PR'ı birleşince kendiliğinden yeniden denenir; aynı bozuk commit tekrar denenmez. Sence neden tekrar denenmiyor? (İpucu: 5 dakikada bir derlemek, her seferinde siteyi birkaç saniye kesmek.)",
+      "unite": "vps",
+      "bolum": "Günlük işler",
+      "anahtar": [
+        "ysf-guncelle",
+        "çekme tabanlı dağıtım",
+        "test kapısı",
+        "imajla geri dönüş",
+        "durdur/devam"
+      ],
+      "ipuclari": [
+        "`/usr/local/bin/ysf-guncelle` (kaynağı `sunucu/guncelle/guncelle.py`), liste `sunucu/guncelle/projeler.txt`, cron…",
+        "Linux sunucu (VPS) › Günlük işler",
+        "PR birleşince elle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/vps.md",
+          "alinti": "### Kendiliğinden güncelleme (ysf-guncelle)"
+        }
+      ]
+    },
+    {
+      "id": "ks-vps-17",
+      "tur": "yaz",
       "soru": "Servisler: systemctl ve journalctl: ne işe yarar, ne zaman kullanılır?",
       "cevap": "systemd, Linux'ta arka planda çalışan programları (servis) yönetir. `systemctl` başlatır, durdurur, açılışta çalışmaya ayarlar; `journalctl` kayıtlarını gösterir. Senin projelerinde: Uygulamalar systemd servisi değil Docker kabı; systemd'de yalnız Docker, SSH, fail2ban gibi temel servisler var.",
       "ozet": {
@@ -1162,7 +1267,7 @@
       ]
     },
     {
-      "id": "ks-vps-16n",
+      "id": "ks-vps-17n",
       "tur": "yaz",
       "soru": "Servisler: systemctl ve journalctl: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsystemctl status docker          # çalışıyor mu, son satırlar\nsudo systemctl restart docker    # yeniden başlat\nsudo systemctl enable docker     # açılışta başlasın\njournalctl -u docker --since \"1 hour ago\"\njournalctl -b -1 -p err          # önceki açılışın hataları\n```",
@@ -1187,7 +1292,7 @@
       ]
     },
     {
-      "id": "ks-vps-17",
+      "id": "ks-vps-18",
       "tur": "yaz",
       "soru": "Disk, bellek, işlemci: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucunun nefes alıp almadığını görmek. Senin projelerinde: Docker kayıtlarına sınır `kayit-siniri.sh` ile kondu; yedekler sunucuda 7 gün tutuluyor.",
@@ -1260,7 +1365,7 @@
       ]
     },
     {
-      "id": "ks-vps-17n",
+      "id": "ks-vps-18n",
       "tur": "yaz",
       "soru": "Disk, bellek, işlemci: adım adım nasıl yaparsın?",
       "cevap": "```bash\ndf -h                    # disklerde boş yer\ndu -sh ~/* | sort -h     # klasör boyutları\nfree -h                  # bellek ve swap\nhtop                     # canlı işlemci ve bellek (q ile çık)\nsudo docker system df    # Docker'ın kapladığı yer\n```",
@@ -1285,7 +1390,7 @@
       ]
     },
     {
-      "id": "ks-vps-17s",
+      "id": "ks-vps-18s",
       "tur": "senaryo",
       "soru": "Disk %95 doldu. Önce nereye bakarsın?",
       "cevap": "`sudo docker system df` (eski imajlar ve derleme önbelleği en sık suçlu; `sudo docker image prune` ile kullanılmayan imajlar silinir), sonra kayıt dosyaları (`/var/log`, Docker kayıtları) ve yedek klasörü. Kap kayıtlarına boyut sınırı konmadıysa sınır koy.",
@@ -1310,7 +1415,7 @@
       ]
     },
     {
-      "id": "ks-vps-18",
+      "id": "ks-vps-19",
       "tur": "yaz",
       "soru": "Dosya izinleri ve sahiplik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her dosyanın sahibi, grubu ve üç izin kümesi (sahip, grup, diğerleri) vardır: r okuma, w yazma, x çalıştırma. `chmod` izni, `chown` sahibi değiştirir. Senin projelerinde: `.env` dosyaları `umask 077` ile açılıyor; yedekleri yalnız root okur. Dikkat: \"Çalışmıyor, chmod 777 yapayım\" yapma: herkese yazma izni verir.",
@@ -1352,7 +1457,7 @@
       ]
     },
     {
-      "id": "ks-vps-18n",
+      "id": "ks-vps-19n",
       "tur": "yaz",
       "soru": "Dosya izinleri ve sahiplik: adım adım nasıl yaparsın?",
       "cevap": "```bash\nls -l .env               # -rw------- yalnız sahibi okur/yazar\nchmod 600 .env           # gizli dosya: yalnız sahibi\nchmod +x betik.sh        # çalıştırılabilir yap\numask 077                # bundan sonra açılan dosyalar yalnız sahibine\n```",
@@ -1377,7 +1482,7 @@
       ]
     },
     {
-      "id": "ks-vps-19",
+      "id": "ks-vps-20",
       "tur": "yaz",
       "soru": "Zamanlanmış görev: cron: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Komutu belli saatte çalıştırır. Beş alan: dakika saat gün ay haftanın-günü. Senin projelerinde: Gece yedeği 03:30'da (sunucu saati İstanbul). GitHub Actions'taki cron ise UTC'dir.",
@@ -1419,7 +1524,7 @@
       ]
     },
     {
-      "id": "ks-vps-19n",
+      "id": "ks-vps-20n",
       "tur": "yaz",
       "soru": "Zamanlanmış görev: cron: adım adım nasıl yaparsın?",
       "cevap": "```text\n30 3 * * * root /usr/local/bin/ysf-yedek >> /var/log/ysf-yedek.log 2>&1\n```",
@@ -1444,7 +1549,7 @@
       ]
     },
     {
-      "id": "ks-vps-19a",
+      "id": "ks-vps-20a",
       "tur": "mulakatci",
       "soru": "Zamanlanmış görev: cron: başka hangi yollar var, neden bu?",
       "cevap": "systemd timer (kaçırılan çalışmayı sonradan yapabilir, kaydı journalctl'de); GitHub Actions zamanlaması (sunucu dışından, ör. yük testi).",
@@ -1469,7 +1574,7 @@
       ]
     },
     {
-      "id": "ks-vps-20",
+      "id": "ks-vps-21",
       "tur": "yaz",
       "soru": "İlk saatte sertleştirme: ne işe yarar, ne zaman kullanılır?",
       "cevap": "İnternete açık her sunucu dakikalar içinde taranır. Temel önlemler: sudo yetkili normal kullanıcı, anahtarla giriş, root ve şifre girişini kapatma, güvenlik duvarı, otomatik güvenlik güncellemeleri, fail2ban, swap. Senin projelerinde: `sunucu/ilk-kurulum.sh` bu adımları sırayla yapar; sonra `kurulum-2-docker.sh` ve `kurulum-3-veritabani.sh`. Dikkat: İnternetten indirilen betiği okumadan `curl ... | bash` ile çalıştırma.",
@@ -1523,7 +1628,7 @@
       ]
     },
     {
-      "id": "ks-vps-20n",
+      "id": "ks-vps-21n",
       "tur": "yaz",
       "soru": "İlk saatte sertleştirme: adım adım nasıl yaparsın?",
       "cevap": "```bash\nssh root@SUNUCU_IP\ncurl -fsSL https://raw.githubusercontent.com/ysfdurak/ysfdurak.com/main/sunucu/ilk-kurulum.sh -o ilk-kurulum.sh\nless ilk-kurulum.sh      # önce oku, q ile çık\nbash ilk-kurulum.sh\n```",
@@ -1549,7 +1654,7 @@
       ]
     },
     {
-      "id": "ks-vps-21",
+      "id": "ks-vps-22",
       "tur": "yaz",
       "soru": "Güvenlik duvarı: ufw ve Docker istisnası: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Hangi portların dışarıdan açık olduğunu belirler. Web sunucusu için yalnız 22 (SSH), 80, 443. Senin projelerinde: 80/443 yalnız Cloudflare IP'lerine açık (`sunucu/cloudflare-kaynak.sh`); uygulama kapları port yayınlamaz, yalnız Caddy dinler. Dikkat: Docker, yayınladığı portlar için ufw'yi atlar (kendi iptables kurallarını yazar). Bu yüzden kapların portu dışarı yayınlanmaz; Docker portları `DOCKER-USER` zincirinde süzülür.",
@@ -1591,7 +1696,7 @@
       ]
     },
     {
-      "id": "ks-vps-21n",
+      "id": "ks-vps-22n",
       "tur": "yaz",
       "soru": "Güvenlik duvarı: ufw ve Docker istisnası: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo ufw allow 22/tcp && sudo ufw allow 80,443/tcp && sudo ufw enable\nsudo ufw status numbered\n```",
@@ -1616,7 +1721,7 @@
       ]
     },
     {
-      "id": "ks-vps-22",
+      "id": "ks-vps-23",
       "tur": "yaz",
       "soru": "fail2ban: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kayıtlarda çok sayıda başarısız giriş deneyen IP'yi bir süre engeller.",
@@ -1657,7 +1762,7 @@
       ]
     },
     {
-      "id": "ks-vps-22n",
+      "id": "ks-vps-23n",
       "tur": "yaz",
       "soru": "fail2ban: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo fail2ban-client status sshd                # engellenen IP'ler\nsudo fail2ban-client set sshd unbanip 1.2.3.4   # kendini kilitlediysen\n```",
@@ -1681,7 +1786,7 @@
       ]
     },
     {
-      "id": "ks-vps-23",
+      "id": "ks-vps-24",
       "tur": "yaz",
       "soru": "Ters vekil (reverse proxy): Caddy: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tek kapı: 80 ve 443'ü dinler, alan adına göre isteği doğru uygulamaya iletir, HTTPS sertifikasını kendi alır ve yeniler, güvenlik başlıklarını ekler. Uygulamalar dışarıya hiç açılmaz. Senin projelerinde: Sertifika Cloudflare DNS doğrulamasıyla alınıyor (`acme_dns cloudflare`); `trusted_proxies` yalnız Cloudflare aralıklarından gelen `CF-Connecting-IP`'ye güveniyor.",
@@ -1754,7 +1859,7 @@
       ]
     },
     {
-      "id": "ks-vps-23n",
+      "id": "ks-vps-24n",
       "tur": "yaz",
       "soru": "Ters vekil (reverse proxy): Caddy: adım adım nasıl yaparsın?",
       "cevap": "```text\nemanet.ysfdurak.com {\n    import uygulama emanet:8000\n}\n```\n```bash\ncd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose restart caddy\nsudo docker logs --tail 30 caddy\n```",
@@ -1779,7 +1884,7 @@
       ]
     },
     {
-      "id": "ks-vps-23a",
+      "id": "ks-vps-24a",
       "tur": "mulakatci",
       "soru": "Ters vekil (reverse proxy): Caddy: başka hangi yollar var, neden bu?",
       "cevap": "Nginx (en yaygın, ama sertifika için ayrı araç ve daha uzun ayar), Traefik (Docker etiketlerinden kendisi bulur; büyük kurulumda pratik, küçükte karmaşık). Caddy kısa ayar ve otomatik HTTPS için seçildi.",
@@ -1804,7 +1909,7 @@
       ]
     },
     {
-      "id": "ks-vps-24",
+      "id": "ks-vps-25",
       "tur": "yaz",
       "soru": "Yedek: 3-2-1 kuralı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "3 kopya, 2 farklı ortam, 1 tanesi başka yerde. Yedek alınmadıysa veri yok sayılır; geri yüklemesi denenmediyse yedek yok sayılır. Senin projelerinde: Gece 03:30'da veritabanları ve SQLite dosyaları R2'ye şifreli (rclone crypt) gider; sunucuda 7 gün, R2'de 30 gün. Şifre parola yöneticisinde.",
@@ -1846,7 +1951,7 @@
       ]
     },
     {
-      "id": "ks-vps-24n",
+      "id": "ks-vps-25n",
       "tur": "yaz",
       "soru": "Yedek: 3-2-1 kuralı: adım adım nasıl yaparsın?",
       "cevap": "```bash\nsudo ysf-yedek                         # elle yedek\ntail -50 /var/log/ysf-yedek.log        # son yedeğin sonucu\n```",
@@ -1871,7 +1976,7 @@
       ]
     },
     {
-      "id": "ks-vps-24s",
+      "id": "ks-vps-25s",
       "tur": "senaryo",
       "soru": "Bir kullanıcı \"dün öğleden sonra girdiğim kayıtlar yok\" diyor. Ne yaparsın?",
       "cevap": "Önce gerçekten silinme mi, görünürlük mü (filtre, yetki) ayır. Silinmişse önceki gecenin yedeğini ayrı bir yere aç (canlının üzerine değil), eksik kayıtları bul, yalnız onları geri taşı. Gece yedeğinden sonra girilenler yedekte yoktur; bunu kullanıcıya açıkça söyle.",
@@ -1896,7 +2001,7 @@
       ]
     },
     {
-      "id": "ks-vps-25",
+      "id": "ks-vps-26",
       "tur": "yaz",
       "soru": "Sağlayıcı paneli: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucunun fişi: yeniden başlatma, VNC konsolu (SSH çalışmazken giriş), anlık görüntü (snapshot), yeniden kurulum, ters DNS, fatura. Ne zaman: SSH kapandığında, riskli bir işlemden önce anlık görüntü almak için. Dikkat: \"Reinstall\" diski siler. Anlık görüntü yedeğin yerine geçmez: aynı sağlayıcıda durur.",
@@ -1937,7 +2042,7 @@
       ]
     },
     {
-      "id": "ks-vps-26",
+      "id": "ks-vps-27",
       "tur": "yaz",
       "soru": "VPS mi, paylaşımlı hosting mi, sunucusuz mu?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Paylaşımlı hosting ucuz ama kısıtlı (yalnız PHP gibi hazır ortamlar). VPS tam kontrol: istediğin dili, veritabanını, arka plan işini çalıştırırsın, bakımı sende. Sunucusuz (Cloudflare Workers, Vercel) bakım istemez, kullanım kadar ödenir, ama uzun süren iş, büyük bellek ve kalıcı bağlantı sınırlıdır. Ne zaman: Kalıcı veri, giriş, sürekli çalışan arka plan işi, Python kütüphaneleri (scikit-learn) gerekiyorsa VPS; çoğu iş tarayıcıda dönüyorsa statik; istek-cevap ağırlıklı ve küçük veriyse Workers. Senin projelerinde: Emanet (Python + scikit-learn, model eğitimi), Pusula, Nabız VPS'te; İvme ve Measure Sieve Cloudflare'de; Kesit uygulamaları statik.",
@@ -2016,7 +2121,7 @@
       ]
     },
     {
-      "id": "ks-vps-27",
+      "id": "ks-vps-28",
       "tur": "yaz",
       "soru": "Ortam değişkenleri ve .env: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kodu değiştirmeden ayar vermek: veritabanı adresi, gizli anahtarlar, demo modu. Kod depoya girer, `.env` girmez.",
@@ -2057,7 +2162,7 @@
       ]
     },
     {
-      "id": "ks-vps-27n",
+      "id": "ks-vps-28n",
       "tur": "yaz",
       "soru": "Ortam değişkenleri ve .env: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncat .env.example                 # hangi ayarlar var\ngrep MCP ~/emanet/.env           # tek ayarı görmek\nnano .env                        # düzenle (Ctrl+O kaydet, Ctrl+X çık)\n```",
@@ -2081,7 +2186,7 @@
       ]
     },
     {
-      "id": "ks-vps-28",
+      "id": "ks-vps-29",
       "tur": "yaz",
       "soru": "Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Beş komut sunucunun kimliğini ve ne kadar dolu olduğunu söyler. load average son 1, 5 ve 15 dakikadaki ortalama iş kuyruğudur; çekirdek sayısının altında kalması rahat demektir. Dikkat: Bellek boşken takasın 663 MiB kullanılmış olması tek başına sorun değildir: çekirdek uzun süre dokunulmayan sayfaları takasa atar. Sorun, takas kullanımı sürekli artıyorsa ya da `vmstat 1` çıktısında si/so sütunları sürekli sıfırdan büyükse başlar.",
@@ -2151,7 +2256,7 @@
       ]
     },
     {
-      "id": "ks-vps-28n",
+      "id": "ks-vps-29n",
       "tur": "yaz",
       "soru": "Sistem ve kaynaklar: lsb_release, uptime, nproc, free, df: adım adım nasıl yaparsın?",
       "cevap": "```bash\nlsb_release -ds; uname -r      # işletim sistemi ve çekirdek\nuptime                         # ne zamandır açık, yük ortalaması\nnproc; free -h; df -h /        # çekirdek, bellek, disk\n```",
@@ -2178,7 +2283,7 @@
       ]
     },
     {
-      "id": "ks-vps-29",
+      "id": "ks-vps-30",
       "tur": "yaz",
       "soru": "Servisler: systemctl is-active / is-enabled: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`is-active` servisin şu an çalışıp çalışmadığını, `is-enabled` açılışta kendiliğinden başlayıp başlamayacağını söyler.",
@@ -2246,7 +2351,7 @@
       ]
     },
     {
-      "id": "ks-vps-29n",
+      "id": "ks-vps-30n",
       "tur": "yaz",
       "soru": "Servisler: systemctl is-active / is-enabled: adım adım nasıl yaparsın?",
       "cevap": "```bash\nfor s in ssh docker unattended-upgrades fail2ban cron; do\n  echo \"$s $(systemctl is-active $s) $(systemctl is-enabled $s)\"; done\n```",
@@ -2272,7 +2377,7 @@
       ]
     },
     {
-      "id": "ks-vps-30",
+      "id": "ks-vps-31",
       "tur": "yaz",
       "soru": "Güncellemeler ve yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bekleyen paket sayısını ve çekirdek güncellemesinden sonra yeniden başlatma gerekip gerekmediğini gösterir. Dikkat: unattended-upgrades yalnız güvenlik kaynağını kurar; geri kalanını elle kurmak gerekir. 7 Aralık'ta 23 paketten 19'u `apt-get upgrade` ile kuruldu (Docker dahil; kaplar kısa süre yeniden başlayıp kendiliğinden geldi). Kalan 4'ü yeni çekirdek (7.0.0-44 → 7.0.0-48): `apt-get upgrade` yeni paket kurmadığı için çekirdeği bilerek bekletir. Onu `sudo apt full-upgrade` kurar ve ardından `sudo reboot` gerekir. Aynı gün öğleden sonra yapıldı: 4 paket güncellendi, 8 yeni paket kuruldu; sunucu 66 saniyede geri geldi, çekirdek 7.0.0-48, 13 kap çalışıyor (12'si sağlık denetimli ve sağlıklı; Caddy'nin denetimi yok), beş VPS sitesi 200 verdi, bekleyen paket 0. Ardından `sudo apt autoremove` en eski çekirdeği (7.0.0-38) ve artık gerekmeyen 12 paketi kaldırdı; /boot'ta çalışan 48 ve yedek 44 kaldı. Kayıt klasörü `/var/log/unattended-upgrades/` sudo olmadan okunmadı.",
@@ -2323,7 +2428,7 @@
       ]
     },
     {
-      "id": "ks-vps-30n",
+      "id": "ks-vps-31n",
       "tur": "yaz",
       "soru": "Güncellemeler ve yeniden başlatma: adım adım nasıl yaparsın?",
       "cevap": "```bash\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l     # bekleyen paket sayısı\n[ -f /var/run/reboot-required ] && echo gerekli || echo hayir\nsudo apt update && sudo apt upgrade -y                     # elle güncelleme (sudo parolası ister)\n```",
@@ -2347,7 +2452,7 @@
       ]
     },
     {
-      "id": "ks-vps-31",
+      "id": "ks-vps-32",
       "tur": "yaz",
       "soru": "Yedek ve zamanlanmış işler: cron: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcının kendi crontab'ı ile sistemin `/etc/cron.d/` dosyaları ayrı yerlerdedir. Bizim yedek işi sistem tarafında, root'a ait. Dikkat: \"Son yedek\" satırı boş geldi: yedek dosyalarının durduğu yer yusuf kullanıcısıyla okunamadı. Yedeğin gerçekten çalıştığını görmek için `sudo ls -lt <yedek klasörü> | head` bakılmalı.",
@@ -2389,7 +2494,7 @@
       ]
     },
     {
-      "id": "ks-vps-31n",
+      "id": "ks-vps-32n",
       "tur": "yaz",
       "soru": "Yedek ve zamanlanmış işler: cron: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncrontab -l                      # bizde: no crontab for yusuf\nls /etc/cron.d                  # e2scrub_all, staticroute, ysf-yedek\ncat /etc/cron.d/ysf-yedek       # ne zaman çalıştığı\nls -l /usr/local/bin/ysf-yedek  # betik: root'a ait, 2905 bayt, 23 Kasım\n```",
@@ -2414,7 +2519,7 @@
       ]
     },
     {
-      "id": "ks-vps-32",
+      "id": "ks-vps-33",
       "tur": "yaz",
       "soru": "Kullanıcı ve yetki: id: ne işe yarar, ne zaman kullanılır?",
       "cevap": "`id` kullanıcının hangi gruplarda olduğunu gösterir; grup yetkiyi belirler. Dikkat: `last` komutu kurulu değil (Ubuntu 26.04'te ayrı pakette). Son girişleri görmek için `journalctl -u ssh --since \"-7d\" | grep Accepted` (sudo gerekebilir).",
@@ -2473,7 +2578,7 @@
       ]
     },
     {
-      "id": "ks-vps-33",
+      "id": "ks-vps-34",
       "tur": "yaz",
       "soru": "sudo ile bakılması gerekenler: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Üç önemli ayar yalnız sudo ile okunur. Betik parola sormadığı için bunlar boş kaldı. Dikkat: ufw Docker'ın açtığı portları tek başına koruyamaz; Docker kuralları ufw'den önce işler. Bu yüzden asıl koruma DOCKER-USER zinciridir. Bizde bu kural var.",
@@ -2546,7 +2651,7 @@
       ]
     },
     {
-      "id": "ks-vps-33n",
+      "id": "ks-vps-34n",
       "tur": "yaz",
       "soru": "sudo ile bakılması gerekenler: adım adım nasıl yaparsın?",
       "cevap": "```bash\nssh -t ysf\nsudo ufw status verbose                       # güvenlik duvarı: açık portlar\nsudo sshd -T | grep -Ei 'passwordauth|permitroot|pubkey'   # ssh sertleştirmesi\nsudo iptables -L DOCKER-USER -n               # Docker'ın açtığı portlara ek kural\nsudo ss -tlnp                                 # hangi süreç hangi portu dinliyor\n```",
@@ -2573,7 +2678,7 @@
       ]
     },
     {
-      "id": "ks-vps-34",
+      "id": "ks-vps-35",
       "tur": "yaz",
       "soru": "1. Sunucuyu seçmek ve ölçerek karar vermek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu Contabo Cloud VPS 6 (6 vCPU, 12 GB RAM, 200 GB SSD, Ubuntu). Büyütme ya da uzun sözleşme önerilmeden önce ölçüldü: `free -h`, `docker stats`, `top`, `uptime` çıktıları RAM'in yaklaşık %15'inin, diskin %8'inin, işlemcinin %1'inin kullanıldığını gösterdi; büyütmeye gerek olmadığına karar verildi. Contabo desteğine sorularak 12 ayın peşin yenilenmesiyle (108 €) fiyatın Aralık 2027'ye kadar sabitlenebildiği, ileride bir üst pakete IP ve veri kaybı olmadan geçilebildiği öğrenildi. Yeni sunucuya taşınmak yılda yaklaşık 16 € kazandıracaktı; taşıma riskine değmedi.",
@@ -2632,7 +2737,7 @@
       ]
     },
     {
-      "id": "ks-vps-35",
+      "id": "ks-vps-36",
       "tur": "yaz",
       "soru": "2. Kurulum betikleri sırayla: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucuda elle ayar yapılmadı; her adım depoda bir betik oldu, böylece sunucu bozulursa aynı sırayla yeniden kurulur. Senin projelerinde: Bütün betikler `ysfdurak.com` deposunun `sunucu/` klasöründe, sunucuda `~/ysfdurak.com` olarak klonlu.",
@@ -2682,7 +2787,7 @@
       ]
     },
     {
-      "id": "ks-vps-36",
+      "id": "ks-vps-37",
       "tur": "yaz",
       "soru": "3. Zombi süreç sorunu ve init: true: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Destek Merkezi kabında ölmüş ama kaydı silinmemiş (zombi) süreçler birikiyordu. Kök neden: kabın içinde 1 numaralı süreç uygulamanın kendisiydi ve çocuk süreçlerin kaydını toplamıyordu. Önce Destek'te elle, sonra 11 projenin `compose` dosyasına `init: true` eklenerek kalıcı düzeltildi: Docker küçük bir başlatıcı (tini) koyar, o toplar. Güvenlik tarama aracına da bu satırı arayan bir kural eklendi.",
@@ -2724,7 +2829,7 @@
       ]
     },
     {
-      "id": "ks-vps-36n",
+      "id": "ks-vps-37n",
       "tur": "yaz",
       "soru": "3. Zombi süreç sorunu ve init: true: adım adım nasıl yaparsın?",
       "cevap": "```bash\nps -eo stat,pid,ppid,comm | awk '$1 ~ /^Z/'   # zombi süreçleri listele\n```",
@@ -2749,7 +2854,7 @@
       ]
     },
     {
-      "id": "ks-vps-37",
+      "id": "ks-vps-38",
       "tur": "yaz",
       "soru": "4. Çekirdek güncellemesi sonrası yeniden başlatma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Güvenlik güncellemesi yeni çekirdek getirince `/var/run/reboot-required` dosyası oluştu ve sunucu yeniden başlatıldı. Kaplar `restart: unless-stopped` olduğu için 13 kabın hepsi kendiliğinden geri geldi. Bağlanırken `ssh vps` \"bulunamadı\" dedi, çünkü o ad `~/.ssh/config`'te tanımlı değildi; Contabo'nun verdiği sunucu adıyla bağlanıldı ve kısayol eklendi. `<IP>` yer tutucusunu işaretleriyle yazmak bash'te \"syntax error near unexpected token newline\" hatası verdi. Dikkat: Belgelerdeki `<...>` bir yer tutucudur; içine gerçek değer işaretler olmadan yazılır.",
@@ -2791,7 +2896,7 @@
       ]
     },
     {
-      "id": "ks-vps-37n",
+      "id": "ks-vps-38n",
       "tur": "yaz",
       "soru": "4. Çekirdek güncellemesi sonrası yeniden başlatma: adım adım nasıl yaparsın?",
       "cevap": "```bash\ncat /var/run/reboot-required 2>/dev/null || echo \"yeniden başlatma gerekmiyor\"\nsudo reboot\ndocker ps --format 'table {{.Names}}\\t{{.Status}}' | sort   # geri geldi mi\n```",
@@ -2816,7 +2921,7 @@
       ]
     },
     {
-      "id": "ks-vps-38",
+      "id": "ks-vps-39",
       "tur": "yaz",
       "soru": "5. Yük testinde bulunan iki darboğaz: ne işe yarar, ne zaman kullanılır?",
       "cevap": "300 sanal kullanıcılı k6 testinde Caddy işlemcisi %80-98'e çıktı. Neden: Pusula'nın 828 KB'lık tek dosyalık arayüzü her istekte yeniden sıkıştırılıyordu. Pusula açılışta sayfayı bir kez br ve gzip ile sıkıştırıp ETag eklemeye başladı (sayfa yaklaşık 257 KB'a indi). İkinci bulgu: Arıza Defteri'nin dakikalık hız sınırı, Nabız ve Nabız Analiz'in iç ağdan gelen isteklerini de kesiyordu; iç ağ istekleri sınırdan muaf tutuldu.",
@@ -2871,7 +2976,7 @@
       ]
     },
     {
-      "id": "ks-vps-39",
+      "id": "ks-vps-40",
       "tur": "yaz",
       "soru": "6. 1000 kullanıcıda zaman aşımı: sorun sunucuda mıydı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "1000 kullanıcılık denemede binlerce \"istek zaman aşımı\" görüldü. Sunucu ve Caddy kayıtlarında bunların hiçbirinin karşılığı yoktu; Caddy'de yalnız birkaç zararsız MCP bağlantı kaydı vardı. Sonuç: tek bir ev bilgisayarı ve ev bağlantısı aynı anda bu kadar bağlantı açamıyordu; darboğaz test eden taraftaydı. Büyük testler artık gece GitHub Actions'tan (`ortak-yuk-testi.yml`) çalışıyor.",
@@ -2912,7 +3017,7 @@
       ]
     },
     {
-      "id": "ks-vps-39s",
+      "id": "ks-vps-40s",
       "tur": "senaryo",
       "soru": "Yük testi hata gösteriyor ama sunucu kayıtları temiz. Ne düşünürsün?",
       "cevap": "Hatalar sunucuya hiç ulaşmamış olabilir: test eden makinenin bağlantı sınırı, ev ağı ya da istemci zaman aşımı. Sunucu kayıtlarıyla karşılaştırmadan sunucuyu suçlama.",
@@ -2936,7 +3041,7 @@
       ]
     },
     {
-      "id": "ks-vps-40",
+      "id": "ks-vps-41",
       "tur": "yaz",
       "soru": "7. Geçmiş verisi 360 günden 1095 güne: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Arıza Defteri'nin örnek veri üretimi ve Nabız Analiz'in analiz penceresi 360 gündü; gerçekçi arıza sıklığında bir yılda güvenilirlik modeline yetecek kadar olay birikmiyordu. Kod (PR) ve sunucudaki `.env` değerleri (`GECMIS_GUN`, `ANALIZ_GUN`) 1095'e çıkarıldı ve doğrulandı.",
@@ -2978,7 +3083,7 @@
       ]
     },
     {
-      "id": "ks-vps-41",
+      "id": "ks-vps-42",
       "tur": "yaz",
       "soru": "8. Salt okuma turu, bulgular ve bakım (7 Aralık 2026): ne işe yarar, ne zaman kullanılır?",
       "cevap": "Sunucu, PowerShell'den çalışan salt okuyan bir betikle baştan sona okundu ve değerler \"Komut komut\" bölümüne yazıldı. Sistem sağlıklı: 14 kabın hepsi çalışıyor ve sağlıklı, hiçbiri yeniden başlamamış; disk %12, bellek yarıdan az dolu; yeniden başlatma gerekmiyor. Öneriler aynı gün kullanıcının onayıyla, her biri ayrı bir çift tıklanan betikle sırayla yapıldı; her betik önce ve sonra durumu yazdı: (1) ivme-deneme kaldırıldı: 13 kap, bellek 2,4 → 1,7 GB, 18787 kapandı; (2) derleme önbelleği: 10,39 GB; (3) kullanılmayan 4 imaj: 3,2 GB; disk 23 GB → 9,9 GB (%12 → %6); (4) 19 paket güncellendi, çekirdek bekliyor; (5) sudo okuması: ufw, sshd, fail2ban ve DOCKER-USER beklendiği gibi. İlk kaldırma denemesi hiçbir şey yapmadan bitti (hata defteri: compose proje adı).",

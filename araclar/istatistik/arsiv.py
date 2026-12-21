@@ -415,13 +415,26 @@ def rapor(arsiv, kendi, bugun, pencere=30):
 
 # ---------------------------------------------------------------- giriş
 
+def kapanan_gun(simdi=None):
+    """Arşivin kapattığı GitHub günü (UTC). Gece 00:43 TR (21:43 UTC) koşusu o UTC gününü kapatır. Koşu geç başlarsa
+    (GitHub zamanlayıcısı 2–14 saat geciktiriyordu, 21 Aralık 2026) takvim günü ertesine geçer ve anlık kayıt bir gün
+    kayardı; 12 saat geriye bakmak gece koşusunu, ertesi öğlene kadar gecikse de, doğru güne yazar."""
+    simdi = simdi or dt.datetime.now(dt.timezone.utc)
+    return (simdi.astimezone(dt.timezone.utc) - dt.timedelta(hours=12)).date().isoformat()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--veri", required=True, help="arşiv klasörü (arsiv.json ve anlik/ burada)")
     p.add_argument("--kendi", required=True, help="kendi-indirmeler.json")
     p.add_argument("--rapor", required=True)
-    p.add_argument("--bugun", default=dt.datetime.now(dt.timezone.utc).date().isoformat())
+    p.add_argument("--bugun", default=kapanan_gun())
+    p.add_argument("--varsa-atla", action="store_true",
+                   help="o günün anlık kaydı zaten varsa hiçbir şey yapma (sunucu tetiklediyse GitHub'ın yedek koşusu)")
     a = p.parse_args(argv)
+    if a.varsa_atla and os.path.exists(os.path.join(a.veri, "anlik", f"{a.bugun}.json")):
+        print(f"{a.bugun} zaten arşivlenmiş (sunucunun tetiklediği koşu); yedek koşu atlandı.")
+        return 4
     jeton = os.environ.get("GH_TRAFIK")
     if not jeton:
         print("GH_TRAFIK yok: trafik uçları yönetici okuma izni olan jeton ister.", file=sys.stderr)

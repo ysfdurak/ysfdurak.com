@@ -52,7 +52,8 @@ def denetle(depolar, site_metni=None, iddialar=None):
             okunamayan.append((i['ad'], f'kaynak okunamadı: {e}'))
             continue
         if sayi(m.group(1)) != gercek:
-            fark.append((i['ad'], sayi(m.group(1)), gercek, f"{i['depo']}/{i['kaynak']['dosya']}"))
+            yer = f"{i['yer']['depo']}/{i['yer']['dosya']}" if i.get('yer') else 'src/data/projects.ts'
+            fark.append((i['ad'], sayi(m.group(1)), gercek, f"{i['depo']}/{i['kaynak']['dosya']}", yer))
     return fark, okunamayan
 
 
@@ -65,8 +66,10 @@ def main():
         sys.exit('kullanım: sayilar.py --depolar <klonlar>')
     fark, okunamayan = denetle(d)
     print('## Sitedeki sayılar ↔ içerik\n')
-    for ad, site, gercek, kaynak in fark:
-        print(f'- **{ad}**: sitede {site}, içerikte {gercek} (`{kaynak}`) → `src/data/projects.ts` TR ve EN güncellenmeli')
+    for ad, site, gercek, kaynak, yer in fark:
+        # Kesit merkezdeki sayılar başka depoda (ysfdurak.github.io); ileti eskiden hep projects.ts diyordu.
+        ne = '`src/data/projects.ts` TR ve EN' if yer == 'src/data/projects.ts' else f'`{yer}`'
+        print(f'- **{ad}**: sitede {site}, içerikte {gercek} (`{kaynak}`) → {ne} güncellenmeli')
     for ad, neden in okunamayan:
         print(f'- **{ad}**: denetlenemedi: {neden}')
     if not fark and not okunamayan:

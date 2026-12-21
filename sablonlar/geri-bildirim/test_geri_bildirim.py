@@ -198,6 +198,19 @@ def main():
             assert not hata, f'sayfa hatası: {hata}'
             ctx.close()
 
+        # Yer tutucu (20 Aralık 2026): proje üst çubukta yer ayırırsa düğme ölçüm beklemeden oraya girer, hiçbir şey kaymaz
+        eski = SAYFA
+        SAYFA = SAYFA.replace('<body>', '<body><header><b>Uygulama</b><button id="dil">English</button><span data-geri-bildirim-yer></span></header>')
+        ctx, pg, istek, hata = sayfa(b)
+        pg.set_viewport_size({'width': 390, 'height': 844})
+        bekle('yuva')
+        assert pg.evaluate("document.querySelector('[data-geri-bildirim-yer]').contains(document.querySelector('[data-geri-bildirim-dugme]'))")
+        assert pg.evaluate("window.geriBildirim.surum") >= 4
+        assert pg.evaluate("document.querySelector('#dil').getBoundingClientRect().width > 0")
+        assert not hata, f'sayfa hatası: {hata}'
+        ctx.close()
+        SAYFA = eski
+
         # Kaydırılmayan ekranda köşede durur ve alt menünün son sekmesini örtmez (15 Aralık 2026, İngilizce Atölyesi)
         ctx, pg, istek, hata = sayfa(b)
         pg.set_viewport_size({'width': 390, 'height': 844})

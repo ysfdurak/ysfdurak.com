@@ -39,8 +39,19 @@ for (const depo of DEPOLAR) {
   try {
     const liste = await gh(`/repos/${SAHIP}/${depo}/pulls?state=open&per_page=100`);
     if (!liste) { bakilamayanDepo.push(depo); continue; }
-    for (const p of liste) prler.push({ depo, no: p.number, baslik: p.title, url: p.html_url, acildi: p.created_at, yazar: p.user?.login || '', taslak: !!p.draft });
+    for (const p of liste) prler.push({ depo, no: p.number, baslik: p.title, url: p.html_url, acildi: p.created_at, yazar: p.user?.login || '', taslak: !!p.draft, dal: p.head?.ref || '', sha: p.head?.sha || '' });
   } catch (e) { console.log(`! ${depo}: ${e.message}`); bakilamayanDepo.push(depo); }
+}
+
+// 1b. Her PR'ın test durumu (grup satırında "7 yeşil, 1 kırmızı" görünsün; toplu onay buna bakarak verilir).
+for (const p of prler) {
+  try {
+    const r = await gh(`/repos/${SAHIP}/${p.depo}/commits/${p.sha}/check-runs?per_page=100`);
+    const kosular = r?.check_runs || [];
+    if (!kosular.length) continue;
+    if (kosular.some((k) => k.status !== 'completed')) p.durum = 'bekliyor';
+    else p.durum = kosular.every((k) => ['success', 'skipped', 'neutral'].includes(k.conclusion)) ? 'yesil' : 'kirmizi';
+  } catch { /* durum bilinmiyor: satırda gösterilmez */ }
 }
 
 // 2. İşaretli maddeler
@@ -89,8 +100,16 @@ if (CANLI_REPO && CANLI_JETON && process.env.ISSUE_AC !== 'false') {
   };
   const ETIKET = 'yapilacaklar';
   await api(`/repos/${CANLI_REPO}/labels`, 'POST', { name: ETIKET, color: '0e8a16', description: 'Açık işlerin canlı listesi' });
+  // Listeyi değiştiren ama birleşmemiş PR'lar (20 Aralık 2026: sunucu bölümünü boşaltan #458 açık beklerken liste
+  // "güncel" diye aktarıldı). Okuyan kişi ve Claude, dosyanın henüz bu PR'ları içermediğini başta görsün.
+  const listePrleri = [];
+  for (const p of prler.filter((x) => x.depo === 'ysfdurak.com')) {
+    const dosyalar = (await api(`/repos/${CANLI_REPO}/pulls/${p.no}/files?per_page=100`)) || [];
+    if (dosyalar.some((f) => f.filename === 'docs/YAPILACAKLAR.md')) listePrleri.push(`[#${p.no}](${p.url}) ${p.baslik.replace(/[[\]]/g, '')}`);
+  }
   const ust = [
     '<!-- yapilacaklar-canli -->',
+    ...(listePrleri.length ? [`> ⚠️ **Bekleyen liste güncellemesi:** ${listePrleri.join(' · ')}. Bu PR'lar birleşmeden aşağıdaki liste eksik ya da eski olabilir.`, '>'] : []),
     `> Canlı liste: \`docs/YAPILACAKLAR.md\` + GitHub'dan üretilen PR listesi. Her eşitlemede yenilenir (son: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}). Elle düzenleme dosyada yapılır.`,
     ...(silinen.length ? ['>', '> **Kendiliğinden biten, dosyadan silinecek:** ' + silinen.join(' · ')] : []),
     '',

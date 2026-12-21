@@ -1,0 +1,269 @@
+"""guncelle.py testi: sahte git, docker ve GitHub API'siyle (ağ ve sunucu gerekmez).
+Çalıştırma: python3 -m unittest sunucu/guncelle/test_guncelle.py
+"""
+import importlib.util
+import json
+import os
+import pathlib
+import shutil
+import tempfile
+import unittest
+
+BURASI = pathlib.Path(__file__).parent
+A, B, C = 'a' * 40, 'b' * 40, 'c' * 40
+
+
+def yukle():
+    spec = importlib.util.spec_from_file_location('guncelle', BURASI / 'guncelle.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+class Dunya:
+    """Sunucunun sahtesi: depolar (yerel/uzak sha), kaplar (imaj, sağlık), GitHub koşuları."""
+
+    def __init__(self, ev):
+        self.ev = ev
+        self.uzak, self.yerel, self.degisen = {}, {}, {}
+        self.imaj = {}            # kap → (id, ad)
+        self.saglik = {}          # kap → 'true healthy' | 'true unhealthy' ...
+        self.yeni_saglik = {}     # kurulumdan sonra kabın sağlığı
+        self.betik_kodu = 0
+        self.kosular = {}         # sha → [koşu]
+        self.prler = {}           # merge sha → head sha
+        self.cagrilar, self.haberler = [], []
+        self.caddy = 'true'
+
+    def calistir(self, args, kullanici=False, cwd=None, sure=120):
+        self.cagrilar.append((tuple(args), cwd))
+        a = list(args)
+        if a[:2] == ['git', 'ls-remote']:
+            depo = a[2].rsplit('/', 1)[1][:-4]
+            return (0, f'{self.uzak[depo]}\tHEAD\n') if depo in self.uzak else (2, '')
+        if a[:2] == ['git', '-C']:
+            yol, alt = a[2], a[3]
+            ad = os.path.basename(yol)
+            if alt == 'rev-parse':
+                return (0, self.yerel[ad] + '\n') if ad in self.yerel else (128, '')
+            if alt == 'diff':
+                return 0, '\n'.join(self.degisen.get(ad, []))
+            if alt == 'pull':
+                self.yerel[ad] = self.uzak[ad]
+                return 0, ''
+            if alt == 'log':
+                return 0, 'Örnek değişiklik (#1)\n'
+            return 0, ''
+        if a[0] == 'bash':  # kurulum betiği: kodu çeker, yeni imajı derler
+            betik = os.path.basename(a[1])
+            ad = {'kurulum-destek.sh': 'destek-merkezi', 'kurulum-olcum.sh': 'ysfdurak.com'}[betik]
+            kap = {'kurulum-destek.sh': 'destek', 'kurulum-olcum.sh': 'olcum'}[betik]
+            self.yerel[ad] = self.uzak.get(ad, self.yerel.get(ad))
+            if self.betik_kodu == 0:
+                self.imaj[kap] = ('sha256:yeni', self.imaj[kap][1])
+                self.saglik[kap] = self.yeni_saglik.get(kap, 'true healthy')
+            return self.betik_kodu, 'betik çıktısı'
+        if a[:2] == ['docker', 'inspect']:
+            kap, bicim = a[-1], a[3]
+            if kap == 'caddy':
+                return 0, self.caddy
+            if kap not in self.imaj:
+                return 1, 'No such object'
+            return 0, (f'{self.imaj[kap][0]} {self.imaj[kap][1]}' if '.Image' in bicim else self.saglik[kap])
+        if a[:2] == ['docker', 'tag']:
+            for k, (i, ad) in self.imaj.items():
+                if ad == a[3]:
+                    self.imaj[k] = (a[2], ad)
+            return 0, ''
+        if a[:3] == ['docker', 'compose', '-f']:
+            for k, (i, _) in self.imaj.items():
+                if i == 'sha256:eski':
+                    self.saglik[k] = 'true healthy'
+            return 0, ''
+        return 0, ''
+
+    def istek(self, yol):
+        if '/pulls' in yol:
+            sha = yol.split('/commits/')[1].split('/')[0]
+            h = self.prler.get(sha)
+            return 200, ([{'merge_commit_sha': sha, 'merged_at': '2026-12-21T10:00:00Z', 'head': {'sha': h}}] if h else [])
+        if 'head_sha=' in yol:
+            sha = yol.split('head_sha=')[1].split('&')[0]
+            olay = 'push' if 'event=push' in yol else None
+            return 200, {'workflow_runs': [k for k in self.kosular.get(sha, []) if not olay or k['event'] == olay]}
+        return 404, None
+
+
+def kosu(ad, olay, durum='completed', sonuc='success'):
+    return {'name': ad, 'path': f'.github/workflows/{ad}.yml', 'event': olay, 'status': durum, 'conclusion': sonuc}
+
+
+class Guncelle(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.mkdtemp()
+        self.ev = os.path.join(self.t, 'ev')
+        for d in ('destek-merkezi', 'ysfdurak.com'):
+            os.makedirs(os.path.join(self.ev, d, '.git'))
+        liste = os.path.join(self.t, 'projeler.txt')
+        with open(liste, 'w', encoding='utf-8') as f:
+            f.write('destek destek-merkezi destek-merkezi kurulum-destek.sh destek deploy/docker-compose.ortak.yml\n'
+                    'kalkan kalkan kalkan kurulum-kalkan.sh kalkan deploy/docker-compose.ortak.yml\n'
+                    'olcum ysfdurak.com ysfdurak.com kurulum-olcum.sh olcum sunucu/olcum/compose.yml sunucu/olcum/\n')
+        os.environ.update(GUNCELLE_KOK=os.path.join(self.t, 'kok'), GUNCELLE_LISTE=liste, GUNCELLE_EV=self.ev,
+                          GUNCELLE_SIMDI='2026-12-21T12:00:00+03:00', NOBETCI_URL='')
+        self.m = yukle()
+        self.w = Dunya(self.ev)
+        self.m.calistir, self.m.istek, self.m.bekle = self.w.calistir, self.w.istek, lambda sn: None
+        self.m.haber = lambda b, mt, oncelik=4: self.w.haberler.append((b, oncelik))
+        w = self.w
+        w.uzak = {'ysfdurak.com': A, 'destek-merkezi': B}
+        w.yerel = {'ysfdurak.com': A, 'destek-merkezi': A}
+        w.imaj = {'destek': ('sha256:eski', 'destek-destek'), 'olcum': ('sha256:o', 'olcum-olcum')}
+        w.saglik = {'destek': 'true healthy', 'olcum': 'true healthy'}
+
+    def tearDown(self):
+        shutil.rmtree(self.t)
+        for k in ('GUNCELLE_KOK', 'GUNCELLE_LISTE', 'GUNCELLE_EV', 'GUNCELLE_SIMDI', 'NOBETCI_URL'):
+            os.environ.pop(k, None)
+
+    def durum(self):
+        with open(os.path.join(self.t, 'kok', 'durum.json'), encoding='utf-8') as f:
+            return json.load(f)
+
+    def betikler(self):
+        return [c[0][1] for c in self.w.cagrilar if c[0][0] == 'bash']
+
+    def test_liste_gercek_dosya_ve_sira(self):
+        p = self.m.projeler_oku(BURASI / 'projeler.txt')
+        adlar = [x['ad'] for x in p]
+        self.assertLess(adlar.index('ariza'), adlar.index('nabiz-analiz'))
+        self.assertLess(adlar.index('nabiz-analiz'), adlar.index('nabiz'))
+        kok = BURASI.parent
+        for x in p:
+            self.assertTrue((kok / x['betik']).is_file(), x['betik'])
+        self.assertEqual(next(x for x in p if x['ad'] == 'olcum')['yol'], 'sunucu/olcum/')
+
+    def test_degerlendir(self):
+        d = self.m.degerlendir
+        self.assertIsNone(d([]))
+        self.assertIsNone(d([kosu('kurulum-kiti', 'push', 'in_progress', None)]))  # ilgisiz iş beklenmez
+        self.assertEqual(d([kosu('test', 'push', 'in_progress', None)]), 'bekle')
+        self.assertEqual(d([kosu('test', 'push'), kosu('ci', 'push', sonuc='failure')]), 'hayir')
+        self.assertEqual(d([kosu('test', 'push'), kosu('test', 'push', sonuc='cancelled')]), 'evet')
+
+    def test_yesil_pr_hemen_kurulur(self):
+        self.w.prler[B] = C
+        self.w.kosular[C] = [kosu('test', 'pull_request')]
+        self.w.kosular[B] = [kosu('test', 'push', 'in_progress', None)]  # main koşusu beklenmez: PR yeşil
+        self.m.tur()
+        self.assertEqual(len(self.betikler()), 1)
+        d = self.durum()
+        self.assertEqual(d['kurulu']['destek'], B)
+        self.assertEqual(d['son']['destek']['sonuc'], 'kuruldu')
+        self.assertIn(('destek güncellendi', 2), self.w.haberler)
+        # kurulum yusuf olarak, sitedeki betikle
+        self.assertTrue(self.betikler()[0].endswith('ysfdurak.com/sunucu/kurulum-destek.sh'))
+
+    def test_kirmizi_kurulmaz_ve_tekrar_denenmez(self):
+        self.w.prler[B] = C
+        self.w.kosular[C] = [kosu('test', 'pull_request', sonuc='failure')]
+        self.m.tur()
+        self.m.tur()
+        self.assertEqual(self.betikler(), [])
+        self.assertEqual(self.durum()['kotu']['destek'], B)
+        self.assertEqual(len([h for h in self.w.haberler if 'kırmızı' in h[0]]), 1)
+
+    def test_sagliksiz_ise_eskiye_doner(self):
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.w.yeni_saglik['destek'] = 'true unhealthy'
+        self.m.tur()
+        komutlar = [c[0] for c in self.w.cagrilar]
+        self.assertIn(('docker', 'tag', 'sha256:eski', 'destek-destek'), komutlar)
+        up = [c for c in self.w.cagrilar if c[0][:2] == ('docker', 'compose')]
+        self.assertEqual(up[0][0][-1], '--no-build')
+        self.assertTrue(up[0][1].endswith('destek-merkezi/deploy'))
+        self.assertEqual(self.w.imaj['destek'][0], 'sha256:eski')
+        d = self.durum()
+        self.assertEqual(d['kotu']['destek'], B)
+        self.assertIn('eski sürüme dönüldü', d['son']['destek']['sonuc'])
+        self.assertEqual([h[1] for h in self.w.haberler if 'kurulamadı' in h[0]], [5])
+        self.w.cagrilar.clear()
+        self.m.tur()  # aynı commit yeniden denenmez
+        self.assertEqual(self.betikler(), [])
+
+    def test_betik_hatasi_imaj_degismediyse_dokunmaz(self):
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.w.betik_kodu = 1
+        self.m.tur()
+        self.assertFalse(any(c[0][:2] == ('docker', 'tag') for c in self.w.cagrilar))
+        self.assertIn('imaj değişmemişti', self.durum()['son']['destek']['sonuc'])
+
+    def test_kosu_yoksa_on_dakika_bekler(self):
+        self.m.tur()
+        self.assertEqual(self.betikler(), [])
+        os.environ['GUNCELLE_SIMDI'] = '2026-12-21T12:11:00+03:00'
+        self.m.tur()
+        self.assertEqual(len(self.betikler()), 1)
+
+    def test_altyapi_degisince_her_sey_durur(self):
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.w.uzak['ysfdurak.com'] = C
+        self.w.degisen['ysfdurak.com'] = ['sunucu/altyapi/Caddyfile']
+        self.m.tur()
+        self.m.tur()
+        self.assertEqual(self.betikler(), [])
+        self.assertFalse(any(c[0][3:4] == ('pull',) for c in self.w.cagrilar if c[0][:2] == ('git', '-C')))
+        self.assertEqual(len([h for h in self.w.haberler if 'Altyapı' in h[0]]), 1)
+
+    def test_sunucu_araci_degisince_haber_ama_kurulum_surer(self):
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.w.kosular[C] = [kosu('kontrol', 'push')]
+        self.w.uzak['ysfdurak.com'] = C
+        self.w.degisen['ysfdurak.com'] = ['sunucu/nobetci.sh', 'README.md']
+        self.m.tur()
+        self.assertEqual(self.w.yerel['ysfdurak.com'], C)
+        self.assertTrue(any('elle kurulum' in h[0] for h in self.w.haberler))
+        self.assertTrue(any(b.endswith('kurulum-destek.sh') for b in self.betikler()))
+        self.assertFalse(any(b.endswith('kurulum-olcum.sh') for b in self.betikler()))  # ölçüm yolu değişmedi
+
+    def test_olcum_yalniz_kendi_yolu_degisince(self):
+        self.w.uzak['destek-merkezi'] = A  # destek güncel
+        self.w.uzak['ysfdurak.com'] = C
+        self.w.kosular[C] = [kosu('kontrol', 'push')]
+        self.w.degisen['ysfdurak.com'] = ['sunucu/olcum/src/sunucu.js']
+        self.m.tur()
+        self.assertEqual([os.path.basename(b) for b in self.betikler()], ['kurulum-olcum.sh'])
+        self.assertEqual(self.durum()['kurulu']['olcum'], C)
+
+    def test_kurulu_olmayan_proje_atlanir(self):
+        self.w.uzak['kalkan'] = B  # kalkan dizini ve kabı yok: ilk kurulum elle
+        self.w.uzak['destek-merkezi'] = A
+        self.m.tur()
+        self.assertEqual(self.betikler(), [])
+
+    def test_durdur(self):
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.m.main(['durdur'])
+        self.m.tur()
+        self.assertEqual(self.betikler(), [])
+        self.m.main(['devam'])
+        self.m.tur()
+        self.assertEqual(len(self.betikler()), 1)
+
+    def test_simdi_kotu_isaretini_kaldirir(self):
+        self.w.kosular[B] = [kosu('test', 'push', sonuc='failure')]
+        self.m.tur()
+        self.assertEqual(self.betikler(), [])
+        self.assertEqual(self.m.main(['simdi', 'destek']), 0)
+        self.assertEqual(len(self.betikler()), 1)
+        self.assertNotIn('destek', self.durum()['kotu'])
+
+    def test_caddy_duserse_acil_haber(self):
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.w.caddy = 'false'
+        self.m.tur()
+        self.assertTrue(any('Caddy' in h[0] and h[1] == 5 for h in self.w.haberler))
+
+
+if __name__ == '__main__':
+    unittest.main()

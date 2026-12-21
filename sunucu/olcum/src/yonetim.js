@@ -127,6 +127,20 @@ export function siteBolumu(t) {
   const terimler = (arr, sonucVar) => arr.length
     ? arr.map((a) => `<tr><td>${kac(a.terim)}</td><td class="sag">${a.adet}</td>${sonucVar ? `<td class="sag">${a.sonuc}</td>` : ''}</tr>`).join('')
     : bos(sonucVar ? 3 : 2, 'Henüz arama yok.');
+  if (t.tam === false) {
+    // Uygulama yolculuğu (projeler.json "yolculuk": true): site arama ve uygulamaya geçiş bölümleri yok.
+    return `<h2>Giriş ekranları: uygulamaya nereden girdiler?</h2>
+<div class="tablo-kaydir"><table><tr><th>İlk ekran</th><th class="sag">Oturum</th><th class="sag">Tek ekranda çıkan</th><th>En sık kaynak</th></tr>${t.girisler.length
+    ? t.girisler.map((g) => `<tr><td>${kac(g.ad)}</td><td class="sag">${g.oturum}</td><td class="sag">%${g.tekSayfaYuzde}</td><td class="alt">${kaynak(g)}</td></tr>`).join('')
+    : bos(4, 'Henüz veri yok.')}</table></div>
+<h2>Ekran geçişleri: hangi yolu izlediler?</h2>
+<div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
+<h2>Nerede bıraktılar? Oturumun son ekranı</h2>
+<table><tr><th>Son ekran</th><th class="sag">Oturum</th></tr>${cikislar}</table>
+<p class="alt">Bir derste çok bırakılma varsa ders zor, uzun ya da kafa karıştırıcı olabilir; o dersin süresine de bak.</p>${t.uygulamaya.length ? `
+<h2>Başka bir uygulamaya geçiş</h2>
+<div class="tablo-kaydir"><table><tr><th>Ekran</th><th>Uygulama</th><th class="sag">Kişi</th><th class="sag">Oturum</th></tr>${uyg}</table></div>` : ''}`;
+  }
   return `<h2>Giriş sayfaları: siteye nereden girdiler?</h2>
 <div class="tablo-kaydir"><table><tr><th>İlk sayfa</th><th class="sag">Oturum</th><th class="sag">Tek sayfada çıkan</th><th class="sag">Uygulamaya geçen</th><th>En sık kaynak</th></tr>${girisler}</table></div>
 <p class="alt">"Tek sayfada çıkan": yalnız o sayfayı görüp ayrılan oturumların oranı. "Uygulamaya geçen": aynı oturumda bir uygulamaya tıklayanların oranı.</p>

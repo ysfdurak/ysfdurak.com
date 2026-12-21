@@ -147,6 +147,40 @@ class ExcelComYukleme(unittest.TestCase):
         self.assertEqual(self.bul('# $wb.RefreshAll() burada yapılmaz: kullanıcı Veri > Tümünü Yenile der\n$wb.Queries.Add("Satis", $m)\n'), set())
 
 
+class OlayDongusu(unittest.TestCase):
+    """Hata defteri "Ara katman küresel kilidi olay döngüsünde bekledi: statik dosyalar bile durdu" (Emanet, 20 Aralık 2026)."""
+    def bul(self, icerik, ad='uygulama/api.py'):
+        return {y for k, y in kurallar({ad: icerik}) if k == 'olay-dongusu'}
+
+    def test_async_icinde_kilit_yakalanir(self):
+        self.assertEqual(self.bul('import threading\nKILIT = threading.RLock()\n\nasync def ara(scope):\n    with KILIT:\n        k = oku()\n'),
+                         {'uygulama/api.py:5'})
+
+    def test_kilit_alan_islevin_async_cagrisi_yakalanir(self):
+        kod = ('def yerel_mi():\n    with KILIT:\n        return oku()\n\n'
+               'async def ara(scope):\n    if yerel_mi():\n        pass\n')
+        self.assertEqual(self.bul(kod), {'uygulama/api.py:6'})
+
+    def test_scrypt_ve_sleep_yakalanir(self):
+        self.assertEqual(self.bul('import hashlib, time\nasync def gir(i):\n    hashlib.scrypt(b"x", salt=b"y", n=2, r=1, p=1)\n    time.sleep(1)\n'),
+                         {'uygulama/api.py:3', 'uygulama/api.py:4'})
+
+    def test_is_parcaciginda_ic_islevde_izinli_ve_testte_serbest(self):
+        kod = ('def yerel_mi():\n    with KILIT:\n        return oku()\n\n'
+               'async def ara(scope):\n    await run_in_threadpool(yerel_mi)\n    def ic():\n        with KILIT:\n            pass\n'
+               '    async with asyncio_kilidi:\n        pass\n\n'
+               'async def yasam(app):   # olay-dongusu-izinli: açılış\n    with KILIT:\n        isit()\n')
+        self.assertEqual(self.bul(kod), set())
+        self.assertEqual(self.bul('async def ara():\n    with KILIT:\n        pass\n', 'tests/test_api.py'), set())
+
+    def test_node_scryptsync_yakalanir_isaretli_serbest(self):
+        self.assertEqual(self.bul("import { scryptSync } from 'node:crypto';\nconst d = (p, t) => scryptSync(p, t, 64);\n", 'server/app.js'),
+                         {'server/app.js:2'})
+        self.assertEqual(self.bul("const o = (p, t) => scryptSync(p, t, 64); // olay-dongusu-izinli: yalnız parola konurken\n"
+                                  "// scryptSync( yorumda geçer\n", 'server/app.js'), set())
+        self.assertEqual(self.bul("const o = scryptSync(p, t, 64);\n", 'tools/tohum.mjs'), set())
+
+
 class FfmpegStdin(unittest.TestCase):
     """Hata defteri "Arka planda ffmpeg hiç bitmedi" (İngilizce Atölyesi tools/dogal-ses.py)."""
     def bul(self, icerik, ad='tools/ses.py'):
@@ -266,6 +300,31 @@ class NodeTavani(unittest.TestCase):
         self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
         r = kurallar({'Dockerfile': 'FROM python:3.12-slim\n', 'deploy/compose.yml': self.compose()})
         self.assertFalse([x for x in r if x[0] == 'compose-node-tavan'])
+
+
+class NodeYamaSabit(unittest.TestCase):
+    """docker-yama ve dependabot-docker (21 Aralık 2026): node:26-bookworm-slim genel etiketi VPS önbelleğinde CVE'li
+    yamada kaldı; 10 depo node:26.15.1-bookworm-slim'e sabitlendi. Sabit yama Dependabot docker'sız eskir."""
+    BOT = '.github/dependabot.yml'
+    NPM = 'version: 2\nupdates:\n  - package-ecosystem: "npm"\n    directory: "/"\n'
+    DOCKER = NPM + '  - package-ecosystem: "docker"\n    directory: "/"\n'
+
+    def test_ana_surum_etiketi_bulgu(self):
+        for img in ('node:26-bookworm-slim', 'node:26', 'node:lts-alpine', 'docker.io/library/node:22-alpine'):
+            r = kurallar({'Dockerfile': f'FROM {img}\n', self.BOT: self.DOCKER})
+            self.assertIn(('docker-yama', 'Dockerfile'), r, img)
+        r = kurallar({'kurulum/Dockerfile': 'FROM --platform=linux/amd64 node:26-slim AS derle\n', self.BOT: self.DOCKER})
+        self.assertIn(('docker-yama', 'kurulum/Dockerfile'), r)
+
+    def test_yama_sabit_temiz(self):
+        for img in ('node:26.15.1-bookworm-slim', 'node:26.15.1', 'node:26.15.1-slim@sha256:abc', 'python:3.12-slim'):
+            r = kurallar({'Dockerfile': f'FROM {img}\n', self.BOT: self.DOCKER})
+            self.assertFalse([x for x in r if x[0] in ('docker-yama', 'dependabot-docker')], img)
+
+    def test_dependabot_docker_yoksa_bulgu(self):
+        r = kurallar({'Dockerfile': 'FROM node:26.15.1-bookworm-slim\n', self.BOT: self.NPM})
+        self.assertIn(('dependabot-docker', self.BOT), r)
+        self.assertNotIn('dependabot-docker', {k for k, _ in kurallar({'index.html': '<p>x</p>', self.BOT: self.NPM})})
 
 
 class ApacheNotice(unittest.TestCase):
@@ -436,6 +495,23 @@ class OlcumSozu(unittest.TestCase):
         self.assertIn('olcum-soz', self.bul({'web/index.html': '<!-- ölçüm --><script src="https://olcum.ysfdurak.com/olcum.js"></script>'}))
 
 
+class OlculenDocsUygulama(unittest.TestCase):
+    """21 Aralık 2026: Kesit Excel uygulaması docs/'tan yayımlanıyor; yükleyici orada olunca "yükleyici yok" denmemeli."""
+    def test_docs_altindaki_uygulama_sayilir(self):
+        with mock.patch.dict(tara.KAPSAM, {'olculen': {'deneme-docs': 'deneme-docs'}}), mock.patch.object(tara, 'PROJELER', {'deneme-docs'}):
+            d = depo_kur({'docs/index.html': '<meta http-equiv="Content-Security-Policy" content="connect-src https://olcum.ysfdurak.com">'
+                                             '<script src="olcum-ders.js" data-proje="deneme-docs"></script>',
+                          'docs/olcum-ders.js': "s.src = 'https://olcum.ysfdurak.com/olcum.js';"})
+            yeni = os.path.join(os.path.dirname(d), 'deneme-docs')
+            os.rename(d, yeni)
+            try:
+                k = {k for _, k, _, _ in tara.tara(yeni)[1]}
+            finally:
+                shutil.rmtree(yeni)
+        self.assertNotIn('olcum-eksik', k)
+        self.assertNotIn('olcum-kimlik', k)
+
+
 class OrtakAdKurallari(unittest.TestCase):
     def k(self, dosyalar):
         return {k for k, _ in kurallar(dosyalar)}
@@ -495,3 +571,31 @@ class McpEvKlasoru(unittest.TestCase):
 
     def test_klasorsuz_kapali_temiz(self):
         self.assertNotIn('mcp-ev-klasoru', self.kodlar("const ROOTS = args.map(r => path.resolve(r));\nconst ayar = path.join(os.homedir(), '.sirdas');"))
+
+
+class SentetikDemo(unittest.TestCase):
+    """Hata defteri "Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde demo sentetik kaldı" (20 Aralık 2026)."""
+
+    def test_uygulamanin_actigi_sentetik_video_yakalanir(self):
+        k = kurallar({'Web/js/app.js': 'const D = { video: "demo/sentetik-depo-etudu.mp4" };\n'})
+        self.assertIn(('sentetik-demo', 'Web/js/app.js'), k)
+
+    def test_cop_adam_gorseli_yakalanir(self):
+        k = kurallar({'index.html': '<img src="ornek/cop-adam.png">\n'})
+        self.assertIn(('sentetik-demo', 'index.html'), k)
+
+    def test_gercek_video_ve_testteki_fikstur_temiz(self):
+        k = kurallar({'Web/js/app.js': 'const D = { video: "demo/gercek-etiketleme.mp4" };\n',
+                      'Web/tests/e2e.py': 'open("demo/sentetik-depo-etudu.mp4")\n',
+                      'Tools/DemoVideo/demo_video.py': 'OUT = "synthetic-warehouse-study.mp4"\n',
+                      'src/data/projects.ts': 'video: "/video/sentetik-veri-atolyesi-tanitim-tr.mp4"\n'})
+        self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})
+
+    def test_buyuk_tek_satir_dosya_hizli_taranir(self):
+        """İlk sürüm sınırsız [\\w-/.]* deseni ve her dosyada yorum ayıklamayla haftalık taramayı 15+ dakika uzattı."""
+        import time
+        buyuk = 'var a="' + ('x/y.z-' * 400000) + '";\n'
+        t = time.time()
+        k = kurallar({'Web/js/app.min.js': buyuk})
+        self.assertLess(time.time() - t, 20)
+        self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})

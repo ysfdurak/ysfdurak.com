@@ -367,6 +367,9 @@ export async function indirmeOzeti(db, gun) {
   };
 }
 
+/** Huni ifadesindeki önek ('ders:*') için LIKE kalıbı; % ve _ harfiyen aranır. */
+const onekKalibi = (onek) => onek.replace(/[\\%_]/g, '\\$&') + '%';
+
 /** Tek projenin ayrıntılı özeti. `ayar`: projeler.json'daki kayıt (huni, ekran ve olay adları). */
 export async function projeOzeti(db, proje, gun, ayar = {}) {
   const p = [proje, String(gun)];
@@ -430,9 +433,16 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     for (const parca of ifade.split('|')) {
       if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
-      else if (parca.startsWith('ekran:')) {
+      else if (parca.startsWith('ekran:') && parca.endsWith('*')) {
+        // Önek (Kesit, 21 Aralık 2026): 'ekran:ders:*' herhangi bir dersi açan kişidir; ders kimlikleri yüzlerce.
+        params.push(onekKalibi(parca.slice(6, -1)));
+        kosullar.push(`(ad = 'ekran' AND ekran LIKE $${params.length} ESCAPE '\\')`);
+      } else if (parca.startsWith('ekran:')) {
         params.push(parca.slice(6));
         kosullar.push(`(ad = 'ekran' AND ekran = $${params.length})`);
+      } else if (parca.endsWith('*')) {
+        params.push(onekKalibi(parca.slice(0, -1)));
+        kosullar.push(`ad LIKE $${params.length} ESCAPE '\\'`);
       } else {
         params.push(parca);
         kosullar.push(`ad = $${params.length}`);

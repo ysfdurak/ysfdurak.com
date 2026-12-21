@@ -6,6 +6,7 @@
 #   "Sığ klonda unrelated histories"       → main'i dala almadan önce sığ klon derinleştirilir.
 #   "PR açarken 422 head invalid"          → dal henüz gönderilmemiş; ac önce dalı gönderir.
 #   "PR testler başlamadan birleşti"       → birlestir, beklenen iş akışları listede yoksa durur.
+#   "Paralel ajanlar birbirinin dalını değiştirdi" → ac, yerel taban dalı origin'den ilerideyse durur.
 #
 # Kullanım (depo klasörünün içinden):
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar
@@ -31,6 +32,18 @@ on_kontrol() {
   local artik
   artik=$(git diff --name-only --diff-filter=d "origin/$TABAN...HEAD" 2>/dev/null | grep -E '(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$' || true)
   [[ -z $artik ]] || { echo "PR açılmadı, derleme artığı: $artik" >&2; exit 1; }
+  # 21 Aralık 2026: paralel alt ajanlar aynı klasörde çalışınca birinin commit'i yerel main'e (ya da başkasının dalına)
+  # düştü. Yerel taban dalı origin'den ilerideyse o commit'ler hiçbir PR'a girmemiş demektir: önce sahibini bul.
+  if git rev-parse -q --verify "refs/heads/$TABAN" >/dev/null && git rev-parse -q --verify "refs/remotes/origin/$TABAN" >/dev/null; then
+    local ileri
+    ileri=$(git rev-list --count "origin/$TABAN..refs/heads/$TABAN")
+    if [[ $ileri -gt 0 ]]; then
+      echo "PR açılmadı: yerel $TABAN, origin/$TABAN'dan $ileri commit ileride (başka bir oturumun commit'i $TABAN'a düşmüş olabilir):" >&2
+      git log --oneline "origin/$TABAN..refs/heads/$TABAN" >&2
+      echo "Commit'leri ait oldukları dala taşı, sonra: git branch -f $TABAN origin/$TABAN. Paralel işte her ajan kendi 'git worktree add' klasöründe çalışır." >&2
+      exit 1
+    fi
+  fi
 }
 
 # Verilen commit'te her PR'da koşması gereken iş akışları: pull_request tetikli ve yol süzgeci (paths) olmayanlar.

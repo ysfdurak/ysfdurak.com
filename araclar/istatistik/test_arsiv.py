@@ -1,5 +1,6 @@
 """İstatistik arşivi: sayfa çözümleme, birleştirme ve organik hesap (ağsız)."""
 import copy
+import datetime as dt
 import json
 import os
 import re
@@ -347,3 +348,25 @@ class HataMesajiTesti(unittest.TestCase):
     def test_govde_yoksa_bos(self):
         import urllib.error
         self.assertEqual(arsiv.hata_mesaji(urllib.error.HTTPError("u", 403, "yasak", {}, None)), "")
+
+
+class KapananGun(unittest.TestCase):
+    """21 Aralık 2026: GitHub 20 Aralık'ın gece koşusunu 21 Aralık 00:41 UTC'de başlattı; anlık kayıt '21' adıyla yazıldı."""
+
+    def test_zamaninda_kosu_o_utc_gununu_kapatir(self):
+        self.assertEqual(arsiv.kapanan_gun(dt.datetime(2026, 12, 20, 21, 43, tzinfo=dt.timezone.utc)), "2026-12-20")
+
+    def test_gece_yarisini_gecen_gecikme_gunu_kaydirmaz(self):
+        self.assertEqual(arsiv.kapanan_gun(dt.datetime(2026, 12, 21, 0, 41, tzinfo=dt.timezone.utc)), "2026-12-20")
+
+    def test_on_dort_saatlik_gecikme_de_ayni_gune_yazar(self):
+        self.assertEqual(arsiv.kapanan_gun(dt.datetime(2026, 12, 21, 11, 43, tzinfo=dt.timezone.utc)), "2026-12-20")
+
+    def test_yedek_kosu_gunun_kaydi_varsa_atlar(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "anlik"))
+            open(os.path.join(d, "anlik", "2026-12-20.json"), "w").close()
+            kod = arsiv.main(["--veri", d, "--kendi", "yok.json", "--rapor", os.path.join(d, "r.md"),
+                              "--bugun", "2026-12-20", "--varsa-atla"])
+            self.assertEqual(kod, 4)
+            self.assertFalse(os.path.exists(os.path.join(d, "r.md")))
