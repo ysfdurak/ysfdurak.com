@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### WDL 5.000 siparişten sonrasını sessizce atladı: iş yükü ve maliyet düşük çıktı
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
+**Nerede:** WDL · `src/core/picking.js`, `src/core/timeModel.js` (22 Aralık 2026)
+**Ne oldu:** 12.000 siparişlik sette yalnız ilk 5.000 sipariş toplandı (`pick.maxOrders`). Süre modeli günlük hacmi işlenen siparişten aldığı için iş yükü, gereken toplamacı ve maliyet yaklaşık %58 düşük çıktı; hiçbir ekran sınırdan söz etmiyordu.
+**Kök neden:** Hız için konan üst sınır, sonucu ölçekleyen hesaba bildirilmedi. Testler ve örnek veri sınırın altındaydı.
+**Nasıl yakalandı:** Claude, çekirdeği 24.300 adres, 8.000 SKU ve 12.000 siparişle zorlayınca "işlenen / verilen" sayısını karşılaştırdı.
+**Düzeltme:** Günlük hacim setin tamamından alınır (`totals.ordersInSet`), Toplama ekranı kaç siparişin simüle edildiğini yazar (warehouse-decision-lab #26).
+**Kural:** Hesaba giren kaydı kırpan her sınır, kırpılan sayıyı sonuçla birlikte döndürür; ölçekleme tam sayıyla yapılır ve ekran sınırı yazar.
+**Koruma:** `warehouse-decision-lab/tests/unit.test.js` "sipariş sınırı (pick.maxOrders) aşılınca…", her PR'da.
+**Türdeş:** Kıyas, Sorgu Haritası, Measure Sieve, ShiftFlow, Bütçe Sapması, Sentetik Veri, Termin, Teşvik, Emanet ve Nabız Analiz'de sayısal kırpma kalıpları arandı. ShiftFlow'da aynı kalıp var (kod okunarak bulundu, çalıştırılmadı): değer süzgeci listesi en sık 5.000 değerde kesiliyor ve "hepsi seçili" süzgeç kalan değerlerin satırlarını dışarıda bırakıyor (`shiftflow/ui/dialogs.py`); düzeltme bekliyor. Ötekilerde kalan sınırlar görüntü, örnekleme ya da arama içindir.
+**Anahtar:** WDL, sessiz kırpma, üst sınır, ölçekleme, sipariş, iş yükü, büyük veri
+
 ### MCP araçlarında ortak parametreler araçtan araca farklı tanımlanmıştı: açıklama eksik, bir ayar iki araçta yok
 **Etiket:** proje=kiyas · tarih=2026-12-20 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Kıyas MCP (farklari_listele, farklari_kaydet); açıklama eksiği Sorgu Haritası, Measure Sieve, Sentetik ve Termin'de de (20 Aralık 2026)
