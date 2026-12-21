@@ -7373,6 +7373,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Artifact olarak yayımlanan öteki projeler bu oturumda denetlenmedi.
 **Anahtar:** artifact, yayın ayrışması, depo ile yayın farkı, üç yollu birleştirme, ünite atölyesi
 
+### Sekmeli uygulamada ölçüm hep "ana" ekranı yazdı, işlem hiç gelmedi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-21 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Video İş Etüdü · `Web/js/olcum.js`, `Web/js/app.js`; ysfdurak.com · `sunucu/olcum/projeler.json` (21 Aralık 2026)
+**Ne oldu:** Panelde bir ziyaretçi 2 oturumda 25 dakika etkin kullanım göstermesine rağmen tek ekran ("ana") ve "Henüz işlem yok" görünüyordu. Kişinin demoyu mu açtığı, ölçüm mü kaydettiği, Excel mi aldığı okunamıyordu.
+**Kök neden:** Uygulama `data-ekran="otomatik"` ile yükleniyordu; otomatik ekran adresi (yol ve #) izler, sekmeler adresi değiştirmediği için her şey "ana" yazıldı. Uygulamada hiçbir `olcum.olay` çağrısı yoktu ve `projeler.json` kaydında ekran, olay ve huni tanımı yoktu; panel boş kalınca bunu uyaran bir denetim de yoktu.
+**Nasıl yakalandı:** Kullanıcı paneli okurken sordu ("bu veriyi nasıl okumalıyız").
+**Düzeltme:** Sekme değişimi `olcum.ekran` (etutler, tanim, olcum, analiz, iyilestirme), ana işlemler hatasız bitince `islem:*` olayı (sık tekrarlananlar oturumda bir kez) gönderir; yalnız resmî demo adresinde. `projeler.json`'a ekran adları, olay adları ve 7 adımlı huni eklendi. Panelde "Nereden geldiler" satırlarına birim yazıldı (kaynak oturum, cihaz ve dil kişi sayar).
+**Kural:** Ölçüme alınan her uygulamada panelden "kişi uygulamayı gerçekten kullandı mı" okunabilmeli: en az bir işlem olayı ve ekran adı olmalı. Adresi değiştirmeyen (sekmeli, tek sayfa) uygulamada otomatik ekran kullanılmaz, ekran adı uygulamadan gönderilir.
+**Koruma:** `ysfdurak.com/sunucu/olcum/test/proje-ayar.test.js` (her PR'da `npm test`): `projeler.json`'da ekran adı ya da hunisi olmayan ölçülen proje testi kırmızı yapar. Uygulamanın gerçekten olay gönderdiği CI'da denetlenmiyor (her depo farklı); canlı panelde işlem satırı boş kalan projeler ölçüm turunda elle kontrol edilir.
+**Türdeş:** Ekranı tanımlı ama olay adı tanımlı olmayan projeler (Diyalog, Kıvılcım, Aday, Destek, Emanet, Arıza Defteri, Kalkan, Zimmet, Kesit Excel) canlı panelde kontrol edilecek; kullanıcıyla sırası konuşulacak.
+**Anahtar:** ölçüm, olcum.js, otomatik ekran, sekme, işlem olayı, huni, panel, Video İş Etüdü
+
 ## Belge ve içerik doğruluğu
 
 ### Rehber örneği ölçülmüş gibi yazılmıştı

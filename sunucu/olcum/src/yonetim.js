@@ -209,7 +209,8 @@ export function projeSayfasi(ad, s) {
 <p class="alt">Mobil ve masaüstü: tarayıcıda açılan oturumlar (ekran genişliğine göre, 760 px ve altı mobil). Kurulu uygulama: telefona ya da bilgisayara kurulan uygulama penceresinden açılan oturumlar (kaynak "pwa"); uygulaması olmayan projelerde çıkmaz.</p>
 ${s.site ? siteBolumu(s.site) : ''}
 <h2>İşlemler: neleri denediler?</h2><table><tr><th>İşlem</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${olaylar}</table>
-<h2>Nereden geldiler, nasıl açtılar?</h2><table><tr><td>Kaynak</td><td>${liste(s.kaynaklar, 'kaynak')}</td></tr><tr><td>Cihaz</td><td>${liste(s.cihazlar, 'cihaz')}</td></tr><tr><td>Dil</td><td>${liste(s.diller, 'dil')}</td></tr></table>
+<h2>Nereden geldiler, nasıl açtılar?</h2><table><tr><td>Kaynak <span class="alt">(oturum)</span></td><td>${liste(s.kaynaklar, 'kaynak')}</td></tr><tr><td>Cihaz <span class="alt">(kişi)</span></td><td>${liste(s.cihazlar, 'cihaz')}</td></tr><tr><td>Dil <span class="alt">(kişi)</span></td><td>${liste(s.diller, 'dil')}</td></tr></table>
+<p class="alt">Kaynak oturum sayar: aynı kişi iki kez gelirse iki sayılır. Cihaz ve dil kişi sayar; dil değiştiren kişi iki dilde de sayılır, bu yüzden toplam kişi sayısını geçebilir.</p>
 <h2>Tarayıcı hataları: kullanıcının ekranında ne patladı?</h2><p class="alt">${h.kisi ? `Bu dönemde ${h.kisi} kişi en az bir hatayla karşılaştı.` : ''} Yalnız ileti ve dosya:satır saklanır; iletideki kullanıcı metni "…" ile silinir, kişiyle ilişkilendirilmez. Yeni bir hata ilk görüldüğünde telefona haber gelir.</p>
 <div class="tablo-kaydir"><table><tr><th>Hata</th><th class="sag">Adet</th><th class="sag">Son</th></tr>${hatalar}</table></div>
 <h2>Geri bildirimler</h2><p class="alt">Durumu "Uygulandı" yapıp ne değiştirdiğini yazarsan, bu kayıt vaka sayfasındaki "geri bildirimden değişikliğe" bölümünün kaynağı olur.</p>

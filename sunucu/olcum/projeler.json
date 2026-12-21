@@ -59,7 +59,41 @@
   },
   "is-etudu": {
     "ad": "Video İş Etüdü (web)",
-    "adres": "https://zaman-etudu.ysfdurak.com"
+    "adres": "https://zaman-etudu.ysfdurak.com",
+    "huni": [
+      ["Açtı", "oturum:basla"],
+      ["Demo ya da kendi etüdünü açtı", "islem:demo|islem:etut_olustur|islem:ice_aktar|islem:kaldigi_yer"],
+      ["Kendi videosunu seçti", "islem:video_sec"],
+      ["Ölçüm kaydetti", "islem:olcum|islem:ornek_kaydi"],
+      ["Analize baktı", "ekran:analiz"],
+      ["Sonucu aldı (Excel, yazdırma, dışa aktarma)", "islem:excel|islem:yazdir|islem:disa_aktar"],
+      ["Geri bildirim verdi", "geri_bildirim"]
+    ],
+    "ekranlar": {
+      "etutler": "1 Etütler",
+      "tanim": "2 Tanım",
+      "olcum": "3 Ölçüm",
+      "analiz": "4 Analiz",
+      "iyilestirme": "5 İyileştirme",
+      "ana": "Tek ekran (21 Aralık 2026 öncesi; sekmeler ayrılmıyordu)"
+    },
+    "olaylar": {
+      "islem:demo": "Demoyu açtı",
+      "islem:etut_olustur": "Etüt oluşturdu",
+      "islem:ice_aktar": "Etüt içe aktardı",
+      "islem:kaldigi_yer": "Kaldığı yerden açtı",
+      "islem:video_sec": "Kendi videosunu seçti",
+      "islem:olcum": "Ölçüm kaydetti",
+      "islem:ornek_kaydi": "İş örneklemesi kaydı",
+      "islem:excel": "Excel aldı",
+      "islem:yazdir": "Rapor yazdırdı",
+      "islem:disa_aktar": "Dışa aktardı",
+      "islem:yedek": "Yedek aldı",
+      "islem:karsilastir": "Video karşılaştırdı",
+      "islem:gozlemci": "Gözlemci karşılaştırması",
+      "islem:denge": "Hat dengeledi",
+      "islem:ornekleme": "Rastgele an seçti"
+    }
   },
   "kivilcim": {
     "ad": "Kıvılcım",

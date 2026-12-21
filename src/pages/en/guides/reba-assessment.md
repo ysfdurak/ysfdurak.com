@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "REBA assessment: free calculator, worksheet and step-by-step example"
-description: "REBA (Rapid Entire Body Assessment) calculator, free Excel and PDF worksheet, full Tables A, B and C, risk levels and a before-and-after warehouse example."
+title: "REBA ergonomic assessment: free calculator, score sheet and worked example"
+description: "Free REBA (Rapid Entire Body Assessment) calculator and score sheet: the full REBA scale with Tables A, B and C, risk levels and a warehouse example."
 updated: "2026-12-16"
 image: "/img/durus/og.jpg"
 topic: "REBA scoring"
