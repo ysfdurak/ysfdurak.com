@@ -41,6 +41,8 @@ Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, c
 - **Uygulamaya geçiş:** sitede bir uygulamaya, GitHub'a ya da LinkedIn'e tıklanınca `gecis:<hedef>` olayı; olayın ekranı tıklanan sayfadır. Huni adımı `*gecis` bütün geçişleri sayar.
 - **Site içi arama:** `olcum.ara(kelime, sonuçSayısı)`. Kelime ayrı `arama` tablosuna yazılır; tabloda ziyaretçi ya da oturum kolonu **yoktur**. E-posta, web adresi, 6 ve üzeri rakam içeren metin hiç yazılmaz; kalan kelime küçük harfe çevrilip 40 karakterle sınırlanır (`depo.aramaTerimi`). "Aranıp bulunamayanlar" (en çok 0 sonuç) yeni rehber konusu için kullanılır. 180 gün sonra silinir.
 
+`"yolculuk": true` olan uygulamada (Kesit SQL) yalnız ilk üç bölüm çıkar, ekran adlarıyla: giriş ekranları, ekran geçişleri ve **"Nerede bıraktılar?"** (oturumun son ekranı; örn. `ders:join`). Site arama ve uygulamaya geçiş bölümleri çıkmaz.
+
 Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
 
 ## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)

@@ -49,3 +49,15 @@ test('başka adresten Kesit adına gelen olay reddedilir', async () => {
     body: JSON.stringify({ p: 'kesit-sql', z: 'ziyaretci-uc-00003', o: 'oturum-uc-000003', e: [{ a: 'oturum:basla' }] }) });
   assert.equal(r.status, 403);
 });
+
+test('Kesit yolculuk özeti: son ekran "nerede bıraktı" olarak sayılır, site bölümleri çıkmaz', async () => {
+  await gonder({ p: 'kesit-sql', z: 'ziyaretci-dort-004', o: 'oturum-dort-00004', e: [
+    { a: 'oturum:basla' }, { a: 'ekran', s: 'home' }, { a: 'ekran', s: 'ders:join' },
+  ] });
+  const r = await fetch(adres + '/yonetim/p/kesit-sql', { headers: { Authorization: 'Basic ' + Buffer.from('yusuf:test-sifresi-uzun-12').toString('base64') } });
+  const html = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(html, /Nerede bıraktılar\?/);
+  assert.match(html, /ders:join/);
+  assert.doesNotMatch(html, /Site içi arama/);
+});
