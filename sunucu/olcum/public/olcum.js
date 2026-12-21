@@ -1,6 +1,7 @@
 /*! ysfdurak.com ortak ölçüm ve geri bildirim · https://olcum.ysfdurak.com/olcum.js
  *
  * Ayarlar (script etiketinde): data-proje, data-ekran="otomatik", data-dugme="yok", data-konum="sol", data-dil="en", data-renk="#6352d7"
+ * Yer tutucu: üst çubuktaki <span data-geri-bildirim-yer></span> (CSS ile 40×40) varsa düğme oraya girer, açılışta kayma olmaz.
  *
  * Kullanım (statik uygulama):
  *   <script src="https://olcum.ysfdurak.com/olcum.js" data-proje="duruş-adı" data-ekran="otomatik" defer></script>
@@ -294,14 +295,20 @@
       d.addEventListener('click', function () { ac(); });
       dkok = document.createElement('span');
       dkok.setAttribute('data-olcum-dugme', '');
-      var dg = dkok.attachShadow({ mode: 'open' }), dcss = CSS.replace(':host{all:initial;', ':host([hidden]){display:none!important}:host{all:initial;display:inline-flex;flex:none;color:inherit;position:relative;margin-inline-start:6px;vertical-align:middle;').replace('*{box-sizing', ':host([data-yer=son]){display:flex;justify-content:center;margin:0}*{box-sizing');
+      var dg = dkok.attachShadow({ mode: 'open' }), dcss = CSS.replace(':host{all:initial;', ':host([hidden]){display:none!important}:host{all:initial;display:inline-flex;flex:none;color:inherit;position:relative;margin-inline-start:6px;vertical-align:middle;').replace('*{box-sizing', ':host([data-yer=son]){display:flex;justify-content:center;margin:0}:host([data-yer=yuva]){margin:0}*{box-sizing');
       if ('adoptedStyleSheets' in dg && typeof CSSStyleSheet === 'function' && 'replaceSync' in CSSStyleSheet.prototype) {
         var ds = new CSSStyleSheet(); ds.replaceSync(dcss); dg.adoptedStyleSheets = [ds];
       } else { var de = document.createElement('style'); de.textContent = dcss; dg.appendChild(de); }
       dg.appendChild(d);
     }
     document.body.appendChild(kok);
-    if (DUGME) yerBul(dkok, dkok.shadowRoot.querySelector('.dugme'));
+    if (DUGME) {
+      // Yer tutucu (<span data-geri-bildirim-yer>, geri-bildirim.js ile aynı ad): düğme ölçüm beklemeden simge olarak oraya
+      // girer, açılışta hiçbir öğe kaymaz (20 Aralık 2026). Yoksa sayfa açıldıktan sonra yer aranır.
+      var yuva = document.querySelector('[data-geri-bildirim-yer]'), dd = dkok.shadowRoot.querySelector('.dugme');
+      if (yuva) { yuva.appendChild(dkok); dkok.setAttribute('data-yer', 'yuva'); dd.className = 'dugme simge'; }
+      yerBul(dkok, dd);   // yer tutucu sonradan çizilir ya da yeniden çizilirse düğmeyi oraya taşır
+    }
   }
 
   // Yer (Aralık 2026): düğme içeriğin üstünde yüzmez. Önce üst çubukta son düğmenin yanına girer; çubuğu taşırıyor ya da
@@ -312,7 +319,7 @@
     // Çubuktaki düğme sayısı değişince (giriş yapıldı, dil düğmesi sonradan geldi) yer yeniden aranır.
     function imza() { return cubuklar().map(function (h) { return h.querySelectorAll('a,button,select').length; }).join(); }
     function gorunur(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }
-    function bicim(b) { kutu.setAttribute('data-yer', b); dugme.className = 'dugme ' + b + (b === 'kose' ? ' ' + KONUM : ''); }
+    function bicim(b) { kutu.setAttribute('data-yer', b); dugme.className = 'dugme ' + (b === 'yuva' ? 'simge' : b) + (b === 'kose' ? ' ' + KONUM : ''); }
     // Ekran genişliği belgenin kendisinden okunur: telefonda sayfa taşınca window.innerWidth de taşan genişliğe büyür,
     // "scrollWidth - innerWidth" hep 0 çıkar ve altbilgiye giren düğme sayfayı genişletir (Kıvılcım, 19 Aralık 2026: 390 → 436 px).
     function en() { return document.documentElement.clientWidth || window.innerWidth; }
@@ -360,6 +367,14 @@
     }
     function yerlestir() {
       bekleyen = 0;
+      // Yer tutucu sonradan da gelebilir ya da yeniden çizilebilir (giriş sonrası çizilen çubuk, kabuğu baştan yazan
+      // uygulama: Destek Merkezi, Aday, 20 Aralık 2026): her seferinde önce ona bakılır.
+      var yuva = document.querySelector('[data-geri-bildirim-yer]');
+      if (yuva) {
+        if (kutu.parentNode !== yuva) yuva.appendChild(kutu);
+        if (kutu.getAttribute('data-yer') !== 'yuva') bicim('yuva');
+        return;
+      }
       var b = kutu.getAttribute('data-yer');
       if (kutu.isConnected && b && b !== 'kose' && en() === oncekiEn && imza() === oncekiImza && gorunur(dugme) && (b !== 'son' || !cubuklar().some(function (h) { return !h.hasAttribute('data-gb-denendi'); }))) return;
       if (en() !== oncekiEn || imza() !== oncekiImza) Array.prototype.forEach.call(document.querySelectorAll('[data-gb-denendi]'), function (h) { h.removeAttribute('data-gb-denendi'); });
@@ -547,7 +562,7 @@
   document.addEventListener('auxclick', indirmeTikla, true);
 
   window.olcum = {
-    surum: 11,
+    surum: 13,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';
