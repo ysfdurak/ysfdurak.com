@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isaretOku, maddeler, bitenleriCikar, prBlogu, blokYerlestir, BLOK_BASI, BLOK_SONU } from './yapilacaklar-kural.mjs';
+import { isaretOku, maddeler, bitenleriCikar, prBlogu, blokYerlestir, isAdi, BLOK_BASI, BLOK_SONU } from './yapilacaklar-kural.mjs';
 
 test('işaretler okunur, bozuk işaret hata olarak döner', () => {
   assert.deepEqual(isaretOku('- x <!-- oto: pr ysfdurak/kalkan#46 -->'), { tur: 'pr', sahip: 'ysfdurak', depo: 'kalkan', no: 46 });
@@ -31,19 +31,32 @@ test('maddesi kalmayan alt başlığa "açık iş yok" yazılır', async () => {
   assert.equal(r.metin, '### Telefon\n\nŞu an açık iş yok.\n\n### Sunucu\n\n- elle\n');
 });
 
-test('PR bloğu: eskiden yeniye, Dependabot ayrı, yaş değil tarih (her gün aynı çıktı)', () => {
-  const p = (depo, no, acildi, yazar = 'ysfdurak') => ({ depo, no, baslik: `B${no} [x]`, url: `u/${no}`, acildi, yazar, taslak: false });
-  const b = prBlogu([p('kalkan', 46, '2026-12-19T19:00:00Z'), p('nabiz-analiz', 19, '2026-12-16T20:00:00Z', 'dependabot[bot]'), p('aday', 69, '2026-12-17T16:00:00Z')], ['istatistik']);
+test('PR bloğu: aynı iş tek satırda gruplanır, durum özeti ve kırmızı işareti, Dependabot ayrı (21 Aralık)', () => {
+  const p = (depo, no, baslik, acildi, ek = {}) => ({ depo, no, baslik, url: `u/${depo}/${no}`, acildi, yazar: 'ysfdurak', taslak: false, dal: '', ...ek });
+  const b = prBlogu([
+    p('sorgu-haritasi', 50, 'Sürüm 0.8.2: MCP parametre açıklamaları', '2026-12-20T17:00:00Z', { durum: 'yesil' }),
+    p('kiyas', 28, 'Sürüm 0.2.1: MCP parametre açıklamaları', '2026-12-20T17:05:00Z', { durum: 'kirmizi' }),
+    p('pusula-is-takip', 85, 'Açılış kayması [LCP]', '2026-12-20T16:00:00Z', { durum: 'yesil' }),
+    p('kalkan', 50, 'Ekran testi', '2026-12-21T08:00:00Z', { dal: 'ortak/ekran', durum: 'bekliyor' }),
+    p('zimmet', 51, 'Ekran testi şablonu', '2026-12-21T08:01:00Z', { dal: 'ortak/ekran', durum: 'yesil' }),
+    p('nabiz-analiz', 19, 'Bump fastapi', '2026-12-16T20:00:00Z', { yazar: 'dependabot[bot]' }),
+  ], ['istatistik']);
   const s = b.split('\n');
   assert.equal(s[0], BLOK_BASI);
-  assert.match(s[1], /Açık PR'lar \(3\)/);
-  assert.equal(s[2], '  - [aday #69](u/69) · B69 x · 17 Ara');
-  assert.equal(s[3], '  - [kalkan #46](u/46) · B46 x · 19 Ara');
-  assert.match(s[4], /Dependabot/);
-  assert.match(s[5], /nabiz-analiz #19.*16 Ara/);
+  assert.match(s[1], /\(6 PR, 4 iş\)/);
+  assert.equal(s[2], '  - [pusula-is-takip #85](u/pusula-is-takip/85) · Açılış kayması LCP · 20 Ara · 1 yeşil');
+  assert.equal(s[3], '  - **MCP parametre açıklamaları** · 2 depo (1 yeşil, 1 kırmızı) · 20 Ara: [kiyas #28](u/kiyas/28) ❌, [sorgu-haritasi #50](u/sorgu-haritasi/50)');
+  assert.match(s[4], /^  - \*\*Ekran testi\*\* · 2 depo \(1 yeşil, 1 test sürüyor\) · 21 Ara: \[kalkan #50\].*\[zimmet #51\]/, 'aynı dal başlık farklı olsa da tek iş');
+  assert.match(s[5], /^  - \*\*Dependabot\*\* · 1 PR.*nabiz-analiz #19/);
   assert.match(s[6], /bakılamayan depolar: istatistik/);
   assert.equal(s.at(-1), BLOK_SONU);
   assert.match(prBlogu([]), /Açık PR yok/);
+});
+
+test('iş adı: sürüm öneki ve PR numarası atılır', () => {
+  assert.equal(isAdi('Sürüm 1.4.2: MCP parametre açıklamaları'), 'MCP parametre açıklamaları');
+  assert.equal(isAdi('v2.0 - Yeni ekran (#12)'), 'Yeni ekran');
+  assert.equal(isAdi('Ekran testi'), 'Ekran testi');
 });
 
 test('blok yerleştirme yalnız işaretler arasını değiştirir; işaret yoksa hata', () => {
