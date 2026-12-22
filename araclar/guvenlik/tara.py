@@ -139,6 +139,27 @@ def dosyalar(d):
 SURESI_DOLAN = []  # (depo, kural, yer, bitis): bitişi geçmiş istisna artık korumaz, bulgu olur (Aralık 2026)
 
 
+def eski_kosu_surer(t):
+    """PR'da koşan iş akışında eşzamanlılık ayarı hiç yok ve işlerden biri 5 dakikadan uzun sürebilir mi?"""
+    if not re.search(r'^  pull_request:|^on:.*\bpull_request\b', t, re.M) or re.search(r'^(    )?concurrency:', t, re.M):
+        return False
+    sure = [int(x) for x in re.findall(r'^    timeout-minutes:\s*(\d+)', t, re.M)]
+    return not sure or max(sure) > 5
+
+
+def cift_kosu(t):
+    """İş akışı aynı PR commit'inde hem push hem pull_request ile mi koşuyor? push yalnız ana dala, etikete ya da dosya yoluna bağlıysa koşmaz."""
+    m = re.search(r'^on:[ \t]*(.*)\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)', t + '\n', re.M)
+    if not m:
+        return False
+    if m[1].strip().startswith('['):
+        return bool(re.search(r'\bpush\b', m[1]) and re.search(r'\bpull_request\b', m[1]))
+    if not re.search(r'^  pull_request:', m[2], re.M):
+        return False
+    p = re.search(r'^  push:.*\n((?:    .*\n|\n)*)', m[2], re.M)
+    return bool(p) and not re.search(r'^    (branches|tags):', p[1], re.M) and 'branches: ' not in p[0]
+
+
 def istisna_mi(depo, kural, yer, bugun=None):
     """Bitiş tarihi ('bitis') olan istisna yalnız o güne kadar geçerlidir; tarihi geçince kural yeniden bulgu verir ve
     raporda 'süresi dolan istisna' satırı çıkar. Böylece kabul edilen her risk belli aralıkla yeniden değerlendirilir."""
@@ -385,6 +406,12 @@ def tara(d, audit=False):
         # iptal etmesine yol açar. Eşzamanlılık iş düzeyinde olmalı (`if` önce değerlendirilir).
         if re.search(r'^\s{2}(check_run|check_suite|workflow_run|status):', t, re.M) and re.search(r'^concurrency:', t, re.M):
             b('orta', 'actions-olay-esz', 'check_run/workflow_run ile iş akışı düzeyinde concurrency: atlanan çalıştırmalar gerçek işi iptal eder; concurrency işe taşınmalı', wf)
+        # Hata defteri: "Her PR'ın testi iki kez koşuyordu" — dalsız push + pull_request aynı commit'i iki kez sınar
+        if cift_kosu(t):
+            b('orta', 'actions-cift-kosu', "push dalsız ve pull_request var: her PR'ın testi iki kez koşar; push'a branches: [main] yaz", wf)
+        # Hata defteri: "Yeni değişiklikte eski PR koşusu durmuyordu" — kısa (5 dk altı sınırlı) işler sayılmaz
+        if eski_kosu_surer(t):
+            b('orta', 'actions-eski-kosu', "pull_request var, concurrency yok: PR'a yeni değişiklik gelince eski koşu boşuna sürer", wf)
         # Hata defteri: "cron saat dilimi karışıklığı" — Actions cron'u UTC'dir; satırda yerel saat notu olsun
         for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
             if c.strip('\'"') != '*/10 * * * *':
@@ -463,6 +490,23 @@ def tara(d, audit=False):
             continue
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
+
+    # --- "Bugün" UTC'den alınmasın (ortak çatı paket 3, 22 Aralık 2026): Türkiye'de 00.00-03.00 arasında bir gün geride kalır.
+    # Sunucu ve ortak kayıt trGunu(), verisi cihazda kalan araç yerelGun() kullanır (sablonlar/ortak-cati/zaman.mjs).
+    BETIK = ('.js', '.mjs', '.jsx', '.ts', '.tsx', '.html')
+    URUN_DISI = ('tests/', 'test/', 'tools/', 'araclar/', 'docs/', 'scripts/', 'demo/', 'uretec/', 'sunucu/')
+    urun = [f for f in F if f.endswith(BETIK) and not f.startswith(ATLA + URUN_DISI) and not f.endswith(IKILI)
+            and not re.search(r'(^|/)(tests?|node_modules|dist|vendor)/|\.test\.', f)]
+    for f in urun:
+        n = len(re.findall(r'new Date\(\)\s*\.toISOString\(\)\s*\.(?:slice|substring)\(\s*0\s*,\s*10\s*\)', yorum_satirsiz(oku(os.path.join(d, f)), f)))
+        if n:
+            b('düşük', 'utc-gun', f'"Bugün" UTC günüyle alınıyor ({n} yer); gece 00.00-03.00 arasında bir gün geride kalır: ortak-cati/zaman.mjs trGunu() ya da yerelGun()', f)
+
+    # --- Sayı alanı tekerlekte değişmesin (ortak çatı paket 2): hata defterinde yedi projede tekrarlandı; ekran testi olmayan
+    # depoda kimse yakalamıyordu. Sayı alanı olan arayüzde sayiAlaniKoru() ya da eşdeğeri aranır.
+    alanli = [f for f in urun if re.search(r'<input\b[^>]*\btype=["\']?number|type\s*:\s*["\']number["\']\s*,\s*(?:min|max|step|inputmode|name|class|value)', oku(os.path.join(d, f)))]
+    if alanli and not any(re.search(r'sayiAlaniKoru\(\)|addEventListener\(\s*["\']wheel["\'][^\n]*(?:number|\btekerlek\b)', oku(os.path.join(d, f))) for f in urun):
+        b('düşük', 'sayi-alani-tekerlek', f'Sayı alanı var ama tekerlek koruması yok ({len(alanli)} dosya): sayfa kaydırılınca değer değişir; ortak-cati/arayuz.mjs sayiAlaniKoru()', alanli[0])
 
     # --- Evren paketi (sablonlar/evren/evren.json): ortak demo evreninin kopyası kaynağıyla aynı kalmalı. JSON'da yorum
     # olmadığı için kaynak "_kaynak" anahtarında yazar. Projeye özgü ekler kopyaya değil projenin kendi dosyasına yazılır.

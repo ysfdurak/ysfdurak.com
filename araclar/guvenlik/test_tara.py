@@ -36,6 +36,32 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class EskiKosu(unittest.TestCase):
+    """Hata defteri "Yeni değişiklikte eski PR koşusu durmuyordu" (22 Aralık 2026)."""
+    def test_esz(self):
+        bas, is_ = 'on:\n  pull_request:\n', 'jobs:\n  a:\n    timeout-minutes: 20\n'
+        self.assertTrue(tara.eski_kosu_surer(bas + is_))
+        self.assertTrue(tara.eski_kosu_surer('on: [pull_request]\njobs:\n  a:\n'))
+        self.assertFalse(tara.eski_kosu_surer(bas + 'concurrency:\n  group: x\n' + is_))
+        self.assertFalse(tara.eski_kosu_surer(bas + is_ + '    concurrency:\n      group: x\n'))
+        self.assertFalse(tara.eski_kosu_surer(bas + is_.replace('20', '3')))
+        self.assertFalse(tara.eski_kosu_surer('on:\n  push:\n' + is_))
+
+
+class CiftKosu(unittest.TestCase):
+    """Hata defteri "Her PR'ın testi iki kez koşuyordu" (22 Aralık 2026, 9 depo)."""
+    def test_cift_kosan(self):
+        for on in ('on:\n  push:\n  pull_request:\n', 'on: [push, pull_request]\n', 'on:\n  push:\n    branches-ignore: [main]\n  pull_request:\n',
+                   'on:\n  pull_request:\n  push:\n    paths: [a/**]\n'):
+            self.assertTrue(tara.cift_kosu('name: x\n' + on + 'jobs:\n  a:\n'), on)
+        self.assertIn('actions-cift-kosu', {k for k, _ in kurallar({'.github/workflows/t.yml': 'on: [push, pull_request]\npermissions:\n  contents: read\njobs:\n'})})
+
+    def test_tek_kosan(self):
+        for on in ('on:\n  push:\n    branches: [main]   # not\n  pull_request:\n', 'on:\n  pull_request:\n', 'on:\n  push:\n    paths: [a/**]\n',
+                   'on:\n  # push: yok\n  push:\n    branches:\n      - main\n  pull_request:\n', 'on:\n  push:\n    tags: [v*]\n  pull_request:\n'):
+            self.assertFalse(tara.cift_kosu('name: x\n' + on + 'jobs:\n  a:\n'), on)
+
+
 class AuditKomutu(unittest.TestCase):
     """Hata defteri "Paket taraması imaja giren araçları görmüyordu"."""
     def test_imaj_butun_paketleri_aliyorsa_hepsi_denetlenir(self):
@@ -397,6 +423,27 @@ class PortfoyAralikKurallari(unittest.TestCase):
             self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({hedef: kaynak})}, hedef)
             bozuk = kaynak.replace("SURUM = '", "SURUM = 'x", 1)
             self.assertIn('kopya-sapma', {k for k, _ in kurallar({hedef: bozuk})}, hedef)
+
+    def test_kopya_sapma_ortak_cati(self):
+        # Ortak çatı paket 2-6 (22 Aralık 2026): modül, klasik betik ve Python kopyası izlenir.
+        for ad, hedef in (('zaman.mjs', 'src/cekirdek/ortak-zaman.js'), ('arayuz.klasik.cjs', 'web/ortak-arayuz.js'), ('metin.mjs', 'lib/ortak-metin.mjs'),
+                          ('mcp-kapisi.mjs', 'server/ortak-mcp.js'), ('metin.py', 'paket/ortak_metin.py')):
+            kaynak = open(os.path.join(tara.KOK, 'sablonlar/ortak-cati', ad), encoding='utf-8').read()
+            self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({hedef: kaynak})}, hedef)
+            self.assertIn('kopya-sapma', {k for k, _ in kurallar({hedef: kaynak.replace("SURUM = '", "SURUM = 'x", 1)})}, hedef)
+
+    def test_utc_gun(self):
+        kotu = "const bugun = new Date().toISOString().slice(0, 10);\n"
+        self.assertIn('utc-gun', {k for k, _ in kurallar({'web/app.js': kotu})})
+        self.assertNotIn('utc-gun', {k for k, _ in kurallar({'tests/a.test.js': kotu, 'tools/x.mjs': kotu})})
+        self.assertNotIn('utc-gun', {k for k, _ in kurallar({'web/app.js': "const bugun = trGunu();\nconst an = new Date().toISOString();\n"})})
+
+    def test_sayi_alani_tekerlek(self):
+        alan = '<input id="n" type="number" min="1">'
+        self.assertIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/index.html': alan})})
+        self.assertIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/app.js': "el('input', { type: 'number', min: 1 })"})})
+        self.assertNotIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/index.html': alan, 'web/app.js': 'OrtakArayuz.sayiAlaniKoru();'})})
+        self.assertNotIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/app.js': "if (c.type === 'number') x();"})})
 
     def test_kopya_proje_sabiti_serbest(self):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
