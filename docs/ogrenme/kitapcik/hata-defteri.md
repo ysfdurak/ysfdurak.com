@@ -7071,6 +7071,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Yeni değişiklikte eski PR koşusu durmuyordu
+**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** 24 deponun PR'da koşan test iş akışları (22 Aralık 2026)
+**Ne oldu:** Aynı PR'a yeni commit gönderilince eski commit'in testleri de sonuna kadar koştu. Sonucuna kimse bakmıyordu, ama GitHub sırasında yer tuttu.
+**Kök neden:** İş akışlarında `concurrency` ayarı yoktu; GitHub her commit'i bağımsız koşu sayar.
+**Nasıl yakalandı:** Çift koşu ararken bütün iş akışları tarandı.
+**Düzeltme:** PR numarasına bağlı eşzamanlılık grubu eklendi; her deponun "Yeni değişiklikte eski PR koşusu iptal olur" PR'ında.
+**Kural:** PR'da koşan iş akışında `concurrency` bulunur ve yalnız PR koşusunu iptal eder. Ana dal ve zamanlanmış koşu iptal edilmez, yoksa yayın yarıda kalabilir.
+**Koruma:** `araclar/guvenlik/tara.py` › `actions-eski-kosu` ve `araclar/guvenlik/test_tara.py`; haftalık taramada bütün depolarda.
+**Türdeş:** Bütün depolarda arandı. 3 dakikalık `durum.yml` bilerek dışarıda bırakıldı.
+**Anahtar:** GitHub Actions, concurrency, cancel-in-progress, kuyruk
+
 ### Her PR'ın testi iki kez koşuyordu
 **Etiket:** proje=aday_atolyesi, butce-sapmasi-rapor-otomasyonu, destek-merkezi, pusula-is-takip, unite-atolyesi, video-zaman-etudu, kesit-powerbi, kesit-python, kesit-sql · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Dokuz deponun test iş akışı, `on:` bölümü (22 Aralık 2026)
