@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Kıyas yeni yılın dosyasında iki fiyat sütununu çapraz eşledi
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu, mcp
+**Nerede:** Kıyas `web/js/core.js` › `mapColumns`, `parseDate`, `resolveStyles` (22 Aralık 2026)
+**Ne oldu:** "2025 Yılı Birim Fiyatı" sütunu "2026 Yılı İhaleli Birim Fiyatı" ile eşleşti. Ayrıca "2026-03-10 (revize)" değişmemiş sayıldı, metin "1,184" öbür dosyada 1184 varken 1,184 okundu. Ağır değişimli 216 dosya çiftinin 79'unda sonuç yanlıştı.
+**Kök neden:** Denemeler tek satır ya da tek hücre değiştiriyordu. Ad tutmayınca eşleştirme toplam yakınlığına bakıyordu; fiyatlar çok değişince yakınlık yanlış sütunu gösterdi.
+**Nasıl yakalandı:** Kullanıcı küçük değişiklik yerine değişimin yüksek olduğu sürümlerle, Türkçe ve İngilizce deneme istedi.
+**Düzeltme:** Adından yıl ve ay çıkarılınca tek karşılığı olan sütunlar eşleşir ve notta yazılır; tarih sonuna kadar okunur; sayı yazımı öbür dosyanın büyüklüğüyle seçilir (kiyas #37).
+**Kural:** Karşılaştırma yapan program yalnız küçük değişiklikle değil, yeni dönemin dosyasıyla da denenir: başlıkta yıl, karışık sıra, satırların beşte biri yeni, sayıların çoğu değişmiş.
+**Koruma:** `kiyas/tests/gercek-dosya.test.mjs` › büyük sürüm değişimi testleri, her PR'da.
+**Türdeş:** Dönemi değişen sütunu kendiliğinden eşleyen başka proje yok; ShiftFlow'da kayıtlı adımın yeni ayın sütun adıyla çalışıp çalışmadığı denenmedi.
+**Anahtar:** yıl değişimi, sütun eşleştirme, çapraz eşleme, gizlenen değişiklik, sayı yazımı
+
 ### Kıyas "Sıra No"yu anahtar seçti: araya bir kalem girince altındaki her satır değişmiş göründü
 **Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu, mcp
 **Nerede:** Kıyas `web/js/core.js` › `guessKey`, `diffTables` (22 Aralık 2026)
@@ -384,6 +396,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Kullanıcının yüklediği dosyanın başlığı tek bir normalleştirme fonksiyonuyla karşılaştırılır; testinde "İ", "I", BOM bulunur.
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 6, her PR'da.
 **Anahtar:** başlık, normalleştirme, Türkçe I, EMAIL, içe aktarma, İvme, kör test
+
+### İçe aktarma paketine geçişte dört projede daha okuma hatası (tekrar)
+**Etiket:** proje=nabiz, ariza-defteri, kalkan, aday_atolyesi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Nabız `web/app.js`, `src/cekirdek/csv-oku.js`; Arıza Defteri `server/servis.js` (`tanimCsvIce`), `src/cekirdek/tanimlar.js` (`dogrula`); Kalkan `server/ice-aktar.js`; Aday `web/modules/mizac/research.js`
+**Ne oldu:** Nabız Windows-1254 dosyada Türkçe harfleri bozdu. Nabız ve Arıza Defteri boş satırı atıp saydığı için hatayı yanlış satır numarasıyla söyledi (5. satır yerine 3). Arıza Defteri büyük harfli "INACTIVE" ve "PASIF" değerini sessizce aktif saydı, "SHIFT" başlığını tanımadı ve kendi dışa aktardığı tip listesini "önek değişmez" diye reddetti. Kalkan başlığında ayraçtan çok virgül geçen dosyayı yanlış böldü, UTF-16 kaydı okumadı. Aday Türkçe Excel'in noktalı virgülünü ayırmadı, `0,2` yazılan form sürümünü "sürüm dışı" saydı.
+**Kök neden:** Her projede ayrı CSV kodu vardı. Türkçe yerelle küçültme I harfini ı yapar, başlık ve değer karşılaştırması tutmaz. Önek hatasında denetim kayıtta duran alana bakıyordu, dışa aktarma ise hesaplanan değeri yazıyordu.
+**Nasıl yakalandı:** Paket geçişinden önce yazılan testler eski kodda kırmızı çıktı; önek hatasını "dışa aktarılan her liste geri okunur" testi buldu.
+**Düzeltme:** Dört proje ortak paketi kullanıyor, kendi okuyucuları silindi; önek karşılaştırması `planliKod`'dan. Windows-1254 dosya Nabız, Arıza Defteri ve Aday'da tarayıcıda, Kalkan'da sunucu testiyle denendi.
+**Kural:** Uygulamanın dışa aktardığı her dosya, değiştirilmeden geri okunabilmeli; bu her içe aktarma ekranı için test olur. Kullanıcı dosyasındaki değer (evet, pasif) de başlık gibi `baslikAnahtari` ile karşılaştırılır, `toLocaleLowerCase('tr')` ile değil.
+**Koruma:** `nabiz/tests/ortak-ice-aktarma.test.js`, `ariza-defteri/tests/ortak-ice-aktarma.test.js`, `kalkan/tests/ortak-ice-aktarma.test.js`, `aday_atolyesi/tests/check-mizac.cjs`, her PR'da; kopya ayrılırsa `araclar/guvenlik/tara.py` → `kopya-sapma`.
+**Türdeş:** Kalan okuyucular `docs/YOL_HARITASI.md` "Ortak çatı" tablosunda; Termin ve Kesit Excel sırada.
+**Anahtar:** ortak çatı, içe aktarma, CSV, Windows-1254, satır numarası, INACTIVE, Türkçe I, geri okunur, önek, Nabız, Arıza Defteri, Kalkan, Aday
 
 ### Ortak içe aktarma paketine geçişte aynı beş hata üç projede yeniden bulundu (tekrar: Sırdaş, Emanet, Destek)
 **Etiket:** proje=sirdas, emanet, destek-merkezi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
