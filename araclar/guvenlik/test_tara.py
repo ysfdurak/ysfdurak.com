@@ -48,6 +48,19 @@ class EskiKosu(unittest.TestCase):
         self.assertFalse(tara.eski_kosu_surer('on:\n  push:\n' + is_))
 
 
+class KaynakDali(unittest.TestCase):
+    """23 Aralık 2026: çift koşu üç Kesit deposunun kaynak dalında kalmıştı; tarama yalnız ana dalı görüyordu."""
+    def test_yalniz_is_akisi_kurallari(self):
+        kotu = {'uretec/a.py': "import pickle\npickle.loads(x)\n", '.github/workflows/t.yml': 'on: [push, pull_request]\npermissions:\n  contents: read\njobs:\n'}
+        kos = lambda dosyalar: subprocess.run([sys.executable, tara.__file__, '--yalniz=actions-', '--dal=kaynak', depo_kur(dosyalar)], capture_output=True, text=True)
+        r = kos(kotu)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('kaynak dalları', r.stdout)
+        self.assertIn('iki kez koşar', r.stdout)
+        self.assertNotIn('pickle', r.stdout)
+        self.assertEqual(kos({'uretec/a.py': kotu['uretec/a.py']}).returncode, 0)
+
+
 class CiftKosu(unittest.TestCase):
     """Hata defteri "Her PR'ın testi iki kez koşuyordu" (22 Aralık 2026, 9 depo)."""
     def test_cift_kosan(self):

@@ -976,10 +976,15 @@ def main():
     beklenen = liste(secenek('beklenen'))
     atlanan = liste(secenek('atlanan'))
     toplam = Counter()
-    satir = ['# Portföy güvenlik taraması', '', f'Kurallar ve gerekçeleri: `docs/GUVENLIK_TEMELI.md`. İstisnalar: `araclar/guvenlik/istisnalar.json`.', '']
+    # --yalniz=actions- : yalnız bu önekli kurallar; --dal=kaynak : başlıkta dal adı. Kaynak dallarında ders içeriği ve üretici betikler var,
+    # bütün kurallar bilerek yazılmış güvensiz örneklerde boş alarm verir (Kesit Python, 23 Aralık 2026); iş akışları ise orada da koşar.
+    yalniz, dal = secenek('yalniz'), secenek('dal')
+    satir = ['# Portföy güvenlik taraması' + (f': {dal} dalları' if dal else ''), '', f'Kurallar ve gerekçeleri: `docs/GUVENLIK_TEMELI.md`. İstisnalar: `araclar/guvenlik/istisnalar.json`.', '']
     taranan = []
     for d in args:
         depo, B = tara(d, audit)
+        if yalniz:
+            B = [x for x in B if x[1].startswith(yalniz)]
         if '--derleme' in sys.argv:
             B += derleme(depo)
         taranan.append(depo)
