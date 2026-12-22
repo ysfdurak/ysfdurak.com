@@ -5060,26 +5060,26 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
 ### Günlük hacim vardiya sayısıyla ikinci kez çarpıldı, yatırım kazancı şişti
-**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Etiket:** proje=sorter-studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sorter Studio v6 · Hızlı plan → ayrıntılı analiz → yatırım hesabı
 **Ne oldu:** Günde 50.000 ürün, 3 vardiya girilince yatırım hesabı yılda 15 milyon yerine 45 milyon parça saydı. Hatalı ayrıştırma tasarrufu ve enerji üç kat yazıldı.
 **Kök neden:** Aynı alan iki ekranda iki anlama geliyordu: dosyadan gelen iş yükü tek vardiyalık, hızlı planınki günün tamamıydı. Birim alanın adında ya da verisinde yazmıyordu.
 **Nasıl yakalandı:** Motorun yıllık parça çıktısı elle hesapla (50.000 × 300) karşılaştırıldı.
 **Düzeltme:** İş yüküne "günlük" işareti eklendi; eski kayıtlarda 12 saatten uzun hedef günlük sayılır.
 **Kural:** Ekranlar arası aktarılan her miktar birimini ve dönemini (saat, vardiya, gün, yıl) yanında taşır. Para hesabının yıllık toplamı bir testte elle hesapla karşılaştırılır.
-**Koruma:** Sorter Studio kaynak paketindeki motor testi (depo açılana kadar CI'da koşmuyor, elle koşuluyor): iki kaynakta da yıllık parça sayısı elle hesaba eşit.
+**Koruma:** `test/motor.test.js`: iki kaynakta da yıllık parça sayısı elle hesaba eşit.
 **Türdeş:** WDL'de yıllık hacim tek yoldan hesaplanıyor; başka depoda aranmadı.
 **Anahtar:** birim, dönem, vardiya, günlük, iki kez çarpma, yatırım, NBD
 
 ### Örnek veri üreteci girilen sayıya uymadı, sonuç bir yöne kaydı
-**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Etiket:** proje=sorter-studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sorter Studio v6 · hızlı plan veri üreteci
 **Ne oldu:** "Mağaza başına 180 çeşit" yazılınca ortalama 82 çeşit üretildi. Satır başına adet yüksek çıktı, elle toplama olduğundan ucuz göründü ve sorter haksız yere geride kaldı.
 **Kök neden:** Ağırlıklı seçim deneme sınırına takılıyor, küçük paylar sıfıra yuvarlanıp siliniyordu. Üretilen veri girdiyle hiç karşılaştırılmadı.
 **Nasıl yakalandı:** Sonuç hep aynı seçeneği öne çıkarınca satır sayısı girdiden beklenenle karşılaştırıldı.
 **Düzeltme:** Tekrarsız ağırlıklı seçim; her çeşide en az 1 adet, kalan en büyük kalan yöntemiyle.
 **Kural:** Veri üreten her işlev, ürettiğinin girilen sayıya uyduğunu testte gösterir. Karşılaştırma aracında her seçeneğin kazandığı en az bir koşul denenir; hiç kazanmayan seçenek modelin hatasına işaret sayılır.
-**Koruma:** Sorter Studio kaynak paketindeki motor testi (depo açılana kadar CI'da koşmuyor, elle koşuluyor): dört farklı girdide mağaza başına çeşit ve toplam adet birebir.
+**Koruma:** `test/motor.test.js`: dört farklı girdide mağaza başına çeşit ve toplam adet birebir.
 **Türdeş:** Veri üreten diğer projeler (WDL, ShiftFlow, Sentetik Veri Atölyesi) bu gözle aranmadı.
 **Anahtar:** sentetik veri, üreteç, yuvarlama, ağırlıklı seçim, yanlılık, karşılaştırma
 
@@ -5178,6 +5178,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `kivilcim-zihin-oyunlari/tests/anagram_test.cjs`, her PR'da.
 **Türdeş:** Anlam Eşi 18 Aralık'ta aynı nedenle düzeltilmişti. İngilizce Atölyesi seçmeli olduğu için etkilenmez.
 **Anahtar:** anagram, ikinci doğru cevap, sözcük listesi, Kıvılcım
+
+### Yeni dosya yüklenince eski taslak kaldı, yenilemede bütün çalışma silindi
+**Etiket:** proje=sorter-studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
+**Nerede:** Sorter Studio v6 ve v7 · Veri yükle, Depo planı
+**Ne oldu:** Depo planında taslak varken yeni sipariş dosyası yüklendi. Plan ekranı çöktü; sayfa yenilenince kayıt açılamadı ve program boş çalışmayla başladı.
+**Kök neden:** Taslak eski verinin mağaza numaralarını taşıyordu. Açılıştaki genel hata yakalama, tek uyumsuz parça yüzünden bütün kaydı atıyordu.
+**Nasıl yakalandı:** Excel gidiş dönüş adımı tarayıcı testine eklenince sonraki kayıt denetimi kırmızı oldu.
+**Düzeltme:** Taslağı silecek yükleme önce soruyor; açılışta yalnız uyumsuz taslak bırakılıyor; açılamayan kayıt ayrı anahtarda saklanıyor.
+**Kural:** Kayıt açılırken hata yakalayan kod kaydı asla sessizce boşaltmaz: açılabilen parçayı açar, ham kaydı saklar, kullanıcıya söyler. Bir veri değişince ona bağlı kayıtlar aynı işlemde geçersiz kılınır.
+**Koruma:** `test/ekran.py`: yeni dosya sonrası yenileme ve uyumsuz taslakla açılış.
+**Türdeş:** Tarayıcıda kayıt tutan diğer projelerde açılıştaki hata yakalama aranmadı.
+**Anahtar:** localStorage, veri kaybı, catch, sıfırlama, taslak, kayıt açma
+
+### Yeni test dosyası CI'daki elle yazılmış listeye girmedi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** WDL #33 · `.github/workflows/test.yml`
+**Ne oldu:** Gerçek veri testi `package.json`'a eklendi ve yerelde koştu; CI dosyaları tek tek saydığı için orada hiç koşmadı, PR yine yeşil göründü.
+**Kök neden:** Test listesi iki yerde tutuluyordu.
+**Nasıl yakalandı:** Yeni depo için CI dosyası kopyalanırken okundu.
+**Düzeltme:** CI `npm test` çalıştırıyor (#37).
+**Kural:** Test listesi tek yerde durur; CI o komutu çağırır. Yeni test eklenen PR'da CI çıktısındaki test sayısının arttığına bakılır.
+**Koruma:** CI'da `npm test`; liste yalnız `package.json`'da.
+**Türdeş:** Diğer depoların CI dosyalarında elle yazılmış test listesi aranmadı.
+**Anahtar:** CI, test listesi, npm test, sessiz atlama, yeşil PR
 
 ## Güvenlik ve gizlilik
 

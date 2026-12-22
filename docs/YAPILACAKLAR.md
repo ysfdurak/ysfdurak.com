@@ -64,7 +64,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Kalkan/Zimmet/Nabız/Emanet/Arıza'da demo varsayılanı kapalıya çevrilsin mi (önce VPS `.env` ve gece yük testine demo açık ayarı).
 - WDL: menü 5–6 kalem, 27 davranış kuralı, CI performans bütçesi. Nabız Analiz cümleleri `X-Dil` okusun mu.
 - Arıza Defteri ve Nabız (kör testler bitince): site kartları, tanıtım videoları ve İngilizce sürüm; "gördüm" işaretinin sunucuda tutulması (giriş gerekir); ana veri değişikliğinin Nabız'a anında bildirimi (şu an en geç 1 saat).
-- Sorter Studio deposu açılsın mı (Ö-021): v7 kaynağı ve testleri hazır, depo açılınca gönderilecek. Vite eklentisi 2 geçişi (`docs/VITE_EKLENTISI_2.md`, Aday).
+- Vite eklentisi 2 geçişi (`docs/VITE_EKLENTISI_2.md`, Aday).
 - Kesit uygulamalarına ortak ölçüm eklensin mi ("dış bağımlılık yok" ilkesi).
 - Her proje için bitiş kararı: bitir, dondur ya da rafa kaldır (19 Aralık; ölçüt kalıbı konuşulacak).
 - **Bütçe Sapma demo verisi** (22 Aralık): giderler 2020–2026 arasında yılda yaklaşık %10 artıyor, gerçek enflasyonun çok altında. Düzeltilsin mi? Düzeltilirse beklenen 3.449,38 M TL sayısı üç sürümde, belgelerde ve videoda değişir.
