@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Kıyas "Sıra No"yu anahtar seçti: araya bir kalem girince altındaki her satır değişmiş göründü
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu, mcp
+**Nerede:** Kıyas `web/js/core.js` › `guessKey`, `diffTables` (22 Aralık 2026)
+**Ne oldu:** Fiyat cetveli ve satın alma kitabında satırlar 1, 2, 3 diye giden sütunla eşlendi. Benzersiz anahtarı olmayan 191 iş kitabının 58'inde silinen tek satır yanlış sonuç verdi.
+**Kök neden:** "Benzersiz olan sütun anahtardır" varsayımı. Sıra numarası bir dosyada benzersizdir ama satırı değil yerini anlatır; kendi örneklerimizde böyle sütun yoktu.
+**Nasıl yakalandı:** Kullanıcı farklı Excel dosyalarıyla gerçeğe uygunluk denemesi istedi.
+**Düzeltme:** Ardışık sayı sütunu anahtar olmaz ve kıyaslanmaz; benzersiz anahtar yoksa satırlar içeriğe göre hizalanır (kiyas #34, #35).
+**Kural:** İki sürümü eşleyen program anahtarı tek dosyadaki benzersizlikle değil, iki dosyada aynı kaydı gösterip göstermediğiyle seçer. Deneme, cevabı bilinen değişiklikle (satır sil, hücre değiştir) gerçek dosyada yapılır.
+**Koruma:** `kiyas/tests/gercek-dosya.test.mjs` ve `kiyas/tests/gercek-veri.test.mjs`, her PR'da.
+**Türdeş:** İki tabloyu kendiliğinden anahtar seçerek eşleyen başka proje yok; ShiftFlow'da birleştirme anahtarı pencerede seçiliyor; sıra numarası seçilirse uyarıp uyarmadığı denenmedi.
+**Anahtar:** sıra numarası, anahtar seçimi, satır eşleme, gerçek veri, karşılaştırma
+
 ### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
 **Nerede:** Otopano `html/src/denetim.js`, `excel/src/Otodenet.vba` (22 Aralık 2026)
