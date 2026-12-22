@@ -61,6 +61,9 @@ jobs:
           # Sitede yazan sayılar içerikle aynı mı (Kesit ders/alıştırma sayıları vb.)
           python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md; s=$?
           [ "$s" != 0 ] && k=1
+          # 20 dakikayı aşan, iki katına çıkan ya da süre sınırında kesilen iş (22 Aralık 2026)
+          python3 araclar/portfoy/sure.py >> kapsam.md; u=$?
+          [ "$u" != 0 ] && k=1
           { echo; cat kapsam.md; } >> rapor.md
           cat kapsam.md >> "$GITHUB_STEP_SUMMARY"
           # Kapsam eksiği issue'yu açık tutar (tarama temiz olsa bile).
