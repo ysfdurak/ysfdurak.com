@@ -1,0 +1,13 @@
+# Otopano: gerçek veriyle sınama
+**Tarih:** 22 Aralık 2026 · **PR:** otopano #8
+
+| Kaynak | Dosya | Depoya kondu mu |
+|---|---|---|
+| Enron iş kitapları | 383 | Hayır, kişisel bilgi var |
+| data.gov | 170 | Hayır |
+| Nijerya hazine ödemeleri, Defra tarım sayımları, veri temizleme örnekleri | 62 | Hayır |
+| Seçme raporlar (TBB, TOBB, ABD Hazinesi, IIE, QBE) | 6 | Hayır |
+
+**Bağımsız doğru:** dosyanın kendi genel toplamı; kalan uyarılar ham satırlarla elle karşılaştırıldı.
+**Bulunan:** üst satırın iki kez sayılması, yan nottaki "total", bölüm toplamı, ölçüt satırı, yıl başlığı, dipnot, saçma stok eşiği, değeri olmayan son ay. Hepsi düzeltildi; düzenler `otopano/html/test/gercek/` altında.
+**Açık kalan:** satırları farklı türden olan tabloda genel toplam anlamsız; eklenti gerçek Excel'de denenmedi; ABD tablosunda eklenti özeti LibreOffice'te kurulamadı.
