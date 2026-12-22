@@ -117,6 +117,11 @@ class HoyratTesti(unittest.TestCase):
             finally:
                 signal.alarm(0)
 
+    def test_cok_satirli_dugmeye_basar(self):
+        """Kesit Power BI, 22 Aralık 2026: yazısı birden çok satır olan düğme bulunamıyor, 2 dk beklenip sessizce atlanıyordu."""
+        sayfa = "<main><h1>Çok satırlı düğmesi olan sayfa</h1><button onclick='throw new Error(`coksatir`)'><b>1</b><div>Hiç bilmiyorum</div><small>Başla</small></button></main>"
+        self.assertIn("coksatir", kos(False, None, sayfa, "--yalniz", "seri")[1])
+
     def test_canli_adreste_kosmaz(self):
         with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", "https://kalkan.ysfdurak.com/", "--ayar", "yok.json"]), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(hoyrat.main(), 2)

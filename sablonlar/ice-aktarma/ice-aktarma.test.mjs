@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as P from './ice-aktarma.mjs';
+import { uret } from './klasik-uret.mjs';
 
 const V = JSON.parse(readFileSync(new URL('./vakalar.json', import.meta.url), 'utf8'));
 const bayt = hex => Uint8Array.from(hex.match(/../g) || [], h => parseInt(h, 16));
@@ -37,6 +38,10 @@ test('basliklariEsle', () => {
 
 test('ayracBul: bir kez, bütün tablodan (f)', () => {
   for (const [m, a] of V.ayrac) assert.equal(P.ayracBul(m), a, JSON.stringify(m));
+});
+
+test('satirlaraAyir: başlık seçmeden bütün satırlar, sep= bildirimi', () => {
+  for (const [m, satirlar, ayrac] of V.ayir) assert.deepEqual(P.satirlaraAyir(m), { satirlar, ayrac }, JSON.stringify(m));
 });
 
 test('csvAyristir: hücre ortasındaki tırnak düz metin', () => {
@@ -81,4 +86,18 @@ test('SURUM ve Python eşi aynı sürümde', () => {
   assert.match(P.SURUM, /^\d+\.\d+\.\d+$/);
   assert.ok(py.includes(`SURUM = '${P.SURUM}'`), 'ice_aktarma.py SURUM farklı');
   assert.deepEqual(Object.keys(P.HATA_METINLERI).sort(), [...py.matchAll(/^ {4}'([a-z-]+)': '/gm)].map(m => m[1]).sort());
+});
+
+test('tür dosyası bütün dışa aktarılanları yazar', () => {
+  const d = readFileSync(new URL('./ice-aktarma.d.mts', import.meta.url), 'utf8');
+  assert.deepEqual([...d.matchAll(/^export (?:const|function|class) (\w+)/gm)].map(m => m[1]).sort(), Object.keys(P).sort());
+});
+
+test('klasik betik güncel ve aynı işlevleri verir (değilse: node sablonlar/ice-aktarma/klasik-uret.mjs)', async () => {
+  const oku = a => readFileSync(new URL(a, import.meta.url), 'utf8');
+  assert.equal(oku('./ice-aktarma.klasik.cjs'), uret(oku('./ice-aktarma.mjs')));
+  const { createRequire } = await import('node:module');
+  const K = createRequire(import.meta.url)('./ice-aktarma.klasik.cjs');
+  assert.deepEqual(Object.keys(K).sort(), Object.keys(P).sort());
+  for (const [m, satirlar, ayrac] of V.ayir) assert.deepEqual(K.satirlaraAyir(m), { satirlar, ayrac });
 });

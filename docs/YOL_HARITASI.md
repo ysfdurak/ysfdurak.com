@@ -225,14 +225,17 @@ Sıra: yalın ölçüm (şablon + ilk üç saha projesi: Zimmet, Nabız, Kalkan)
 | 5 | MCP kapısı | 2 | Kişiye bağlı anahtar, veri notu, kesilen yanıtta toplam, bilinmeyen değerde hata, çift kayıt penceresi |
 | 6 | Rol ve yetki | – | `docs/ROLLER.md` tablosu, kapsam, PIN doğrulaması |
 
-**Durum (22 Aralık 2026):** Paket 1 (içe aktarma, `sablonlar/ice-aktarma/`, sürüm 1.0.0) hazır ve yayılıyor; JS ve Python aynı vaka dosyasıyla sınanıyor. Kopyayı `kopya-sapma` kuralı izliyor.
+**Durum (22 Aralık 2026):** Paket 1 (içe aktarma, `sablonlar/ice-aktarma/`, sürüm 1.1.0) tablo okuduğu bilinen 15 projenin hepsine takıldı; JS ve Python aynı vaka dosyasıyla sınanıyor. Modül yükleyemeyen sayfa için klasik betik hali var. Kopyayı `kopya-sapma` kuralı izliyor.
 
 | Proje | Paket 1 |
 |---|---|
 | Sırdaş, Emanet, Destek | Taşındı (21–22 Aralık) |
-| Nabız, Arıza Defteri, Kalkan, Aday | Taşındı, PR'da (22 Aralık) |
-| Termin, Kesit Excel (MCP) | Sırada: okuma hatası duruyor. Termin'de "1.500" kararı gerekiyor (bugün uyarıyla 1,5; paket tahmin etmez, sorar) |
-| İvme, WDL, Kıyas, Teşvik, ShiftFlow | Okuyucusu doğru; kör testlerinde taşınır, projeye özgü doğrulama projede kalır |
+| Nabız, Arıza Defteri, Kalkan, Aday | Taşındı (22 Aralık) |
+| Termin, Kesit Excel (MCP), İvme, WDL, Kıyas, Teşvik, ShiftFlow, Otopano | Taşındı, PR'da (22 Aralık; kullanıcı kör testi beklemeden yayılmasını istedi). .xlsx okuyucusu ve projeye özgü doğrulama projede kalır |
+| Zimmet, Pusula, Sorgu Haritası, Ölçü Eleği, Duruş, Zaman Etüdü, Sentetik, Kesit SQL/Python/Power BI/İstatistik ve oyunlar | Gerekmiyor: CSV ya da yapıştırılan tablo okumuyor |
+| Ünite Atölyesi | Bakılmadı: depo bu oturumda klonlanamadı |
+
+**Karar bekleyen:** Termin'de "1.500" bugün uyarıyla 1,5 gün okunur; paket olsa belirsiz sayıp sorar. Kullanıcı kararına kadar değişmedi.
 
 Paket 2–6 başlamadı; `sablonlar/ortak-arayuz` yalnız renk ve yazı değerlerini taşır, sayı alanı ve boş durum parçaları yok. **Sıradaki:** paket 2 (arayüz parçaları).
 
