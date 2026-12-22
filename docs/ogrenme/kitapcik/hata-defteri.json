@@ -16791,7 +16791,7 @@
    "ciddiyet": "orta",
    "bulan": "kullanici",
    "uygulanir": [
-    "rehber"
+    "statik"
    ],
    "tekrar": false,
    "kural": "Rehberde örnek puan, sayı ya da süre yayımlanmadan önce en az iki gerçek kaynakla karşılaştırılır; frekans \"kaza ne sık olur\" değil \"insan ne sık maruz kalır\" diye puanlanır.",

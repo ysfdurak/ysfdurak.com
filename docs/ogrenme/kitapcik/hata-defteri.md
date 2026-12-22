@@ -7712,7 +7712,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 ## Belge ve içerik doğruluğu
 
 ### Örnek risk puanında frekans, tehlikenin gerçekleşme sıklığına göre verildi
-**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=rehber
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
 **Nerede:** ysfdurak.com · Fine-Kinney rehberi (TR/EN), "Risk analizi örneği" tablosu, D (akü şarj) ve F (ıslak rampa) satırları (22 Aralık 2026)
 **Ne oldu:** Akü şarj alanı 0,5×10×40 = 200, ıslak rampa 3×3×7 = 63 verilmişti. Yayımlanmış depo örneklerinde aynı tehlikeler 3×6×40 = 720 ve 3×6×7 = 126. Rampa yalnız yağmurda ıslak diye frekans 3 verilmişti; oysa frekans çalışanın o alana ne sık girdiğidir (her gün → 6).
 **Kök neden:** Puanlar örnek diye yazıldı, gerçek risk analizleriyle karşılaştırılmadı. Frekans ile olasılık karıştırıldı.
@@ -7720,6 +7720,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** D 3×6×40 = 720 (önlem sonrası 0,5×6×40 = 120), F 3×6×7 = 126 (önlem sonrası 42); matris çizimi ve yorum metni iki dilde güncellendi (PR #549).
 **Kural:** Rehberde örnek puan, sayı ya da süre yayımlanmadan önce en az iki gerçek kaynakla karşılaştırılır; frekans "kaza ne sık olur" değil "insan ne sık maruz kalır" diye puanlanır.
 **Koruma:** Otomatikleşmedi: puanın sahaya uygunluğu yargıdır, test yalnız iç tutarlılığı (çarpım, sınıf adı, çizim) denetler (`scripts/test_risk_matrisi.py`). Karşılaştırma iş akışı `docs/GERCEK_VERI.md`'deki gerçek veri kuralına bağlıdır.
+**Türdeş:** Aynı türdeki öteki rehber örnekleri (REBA, NIOSH, gürültü, WBGT) ölçülmüş değerlerden ya da kaynaklı vakalardan geliyor; yalnız elle puanlanan risk tablosu bu türdeydi. Kalkan'ın demo risk kaydı da Fine-Kinney puanı taşıyor; 2 Aralık kıyas turunda (kalkan #6, docs/KIYAS.md) kaynakla karşılaştırıldı.
 **Anahtar:** Fine-Kinney, frekans, olasılık, örnek puan, gerçekçilik, rehber, risk analizi
 
 ### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)
