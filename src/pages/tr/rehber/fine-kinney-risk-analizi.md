@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Fine-Kinney risk analizi: hesaplayıcı, puan tabloları ve Excel örneği"
 description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, puan tabloları, ücretsiz Excel ve PDF form, altı satırlık risk analizi örneği ve L tipi (5×5) matris."
-updated: "2026-12-17"
+updated: "2026-12-22"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/fine-kinney-risk-assessment/"
 tool:
@@ -134,7 +134,7 @@ L tipi matris, riski iki puanla hesaplar: **Risk = Olasılık (1–5) × Şiddet
 
 <figure class="rehber-gorsel">
   <img src="/img/rehber/fine-kinney/l-tipi-matris.svg" width="560" height="440" alt="L tipi 5×5 risk matrisi: satırlarda olasılık, sütunlarda şiddet; aşağıdaki örnek tablonun altı tehlikesi harflerle işaretli" loading="lazy" decoding="async" />
-  <figcaption>Harfler aşağıdaki örnek tablonun satırlarıdır. Altı tehlikenin beşi aynı renge düşüyor.</figcaption>
+  <figcaption>Harfler aşağıdaki örnek tablonun satırlarıdır. Altı tehlikenin dördü aynı renge düşüyor.</figcaption>
 </figure>
 
 Sınıf sınırları kaynaktan kaynağa değişir; bazıları 15 ve üzerini tek sınıfta toplar. İşyerinde bir tablo seçip hep onu kullanın.
@@ -148,9 +148,9 @@ Aşağıdaki altı tehlike bir depodan. Her satır iki yöntemle de puanlandı. 
 | **A.** Forklift ile yaya aynı koridorda | 3 × 6 × 40 = **720** Tolerans gösterilemez | 3 × 5 = **15** Önemli |
 | **B.** Alçak paletten sürekli koli alma | 6 × 10 × 7 = **420** Tolerans gösterilemez | 4 × 3 = **12** Orta |
 | **C.** Üst raftan koli düşmesi | 3 × 6 × 15 = **270** Yüksek | 3 × 4 = **12** Orta |
-| **D.** Akü şarj alanında hidrojen birikmesi | 0,5 × 10 × 40 = **200** Yüksek | 2 × 5 = **10** Orta |
+| **D.** Akü şarj alanında hidrojen birikmesi | 3 × 6 × 40 = **720** Tolerans gösterilemez | 3 × 5 = **15** Önemli |
 | **E.** Maket bıçağıyla koli açarken el kesilmesi | 6 × 6 × 3 = **108** Önemli | 4 × 2 = **8** Orta |
-| **F.** Islak rampada kayma | 3 × 3 × 7 = **63** Olası | 3 × 3 = **9** Orta |
+| **F.** Islak rampada kayma | 3 × 6 × 7 = **126** Önemli | 3 × 3 = **9** Orta |
 
 Aynı tehlikeler için önlemler ve önlem sonrası Fine-Kinney puanı:
 
@@ -159,11 +159,11 @@ Aynı tehlikeler için önlemler ve önlem sonrası Fine-Kinney puanı:
 | **A** | Bariyerli yaya yolu, kör noktaya ayna, mavi ışık | 0,5 × 6 × 40 = **120** Önemli |
 | **B** | Palet yükseltici, saatlik iş rotasyonu | 1 × 6 × 7 = **42** Olası |
 | **C** | Raf arkasına file, üst gözde streçli palet kuralı | 0,5 × 6 × 15 = **45** Olası |
-| **D** | Havalandırma, gaz dedektörü, ateş kaynağı yasağı | 0,2 × 10 × 40 = **80** Önemli |
+| **D** | Havalandırma, gaz dedektörü, ateş kaynağı yasağı | 0,5 × 6 × 40 = **120** Önemli |
 | **E** | Kendiliğinden kapanan bıçak, kesilmeye dayanıklı eldiven | 1 × 6 × 3 = **18** Önemsiz |
-| **F** | Saçak, kaymaz kaplama, yağışta paspas | 1 × 3 × 7 = **21** Olası |
+| **F** | Saçak, kaymaz kaplama, yağışta paspas | 1 × 6 × 7 = **42** Olası |
 
-**Tablo ne söylüyor?** İlk sıra iki yöntemde de aynı: forklift. Fark ortada çıkıyor. L tipi matriste kalan beş satırın hepsi "Orta": hangisinden başlanacağı belli değil. Fine-Kinney aynı beş satırı dört ayrı sınıfa ayırıyor. Sizce B neden 420'ye çıktı? Çünkü iş vardiya boyunca tekrarlanıyor ve frekans puanı 10. L tipi matriste bu bilginin yazılacağı bir yer yok.
+**Tablo ne söylüyor?** İlk sıra iki yöntemde de aynı: forklift ve akü şarj alanı. Fark ortada çıkıyor. L tipi matriste kalan dört satırın hepsi "Orta": hangisinden başlanacağı belli değil. Fine-Kinney aynı dört satırı üç ayrı sınıfa ayırıyor ve B'yi forkliftle aynı en üst sınıfa koyuyor. Sizce B neden 420'ye çıktı? Çünkü iş vardiya boyunca tekrarlanıyor ve frekans puanı 10. L tipi matriste bu bilginin yazılacağı bir yer yok.
 
 **A ve D neden hâlâ "Önemli"?** Önlem olasılığı düşürdü, ama sonuç hâlâ ölüm olabilir. Bu satırlar kapatılmaz, önlemin çalıştığı düzenli kontrol edilir.
 
