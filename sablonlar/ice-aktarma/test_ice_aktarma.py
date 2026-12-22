@@ -60,6 +60,10 @@ class IceAktarma(unittest.TestCase):
         for m, a in V['ayrac']:
             self.assertEqual(P.ayrac_bul(m), a, m)
 
+    def test_satirlara_ayir(self):
+        for m, satirlar, a in V['ayir']:
+            self.assertEqual(P.satirlara_ayir(m), (satirlar, a), m)
+
     def test_csv_ayristir(self):
         for m, a, b in V['csv']:
             self.assertEqual(P.csv_ayristir(m, a), b, m)
