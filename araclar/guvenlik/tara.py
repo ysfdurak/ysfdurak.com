@@ -148,6 +148,19 @@ def dosyalar(d):
 SURESI_DOLAN = []  # (depo, kural, yer, bitis): bitişi geçmiş istisna artık korumaz, bulgu olur (Aralık 2026)
 
 
+def cift_kosu(t):
+    """İş akışı aynı PR commit'inde hem push hem pull_request ile mi koşuyor? push yalnız ana dala, etikete ya da dosya yoluna bağlıysa koşmaz."""
+    m = re.search(r'^on:[ \t]*(.*)\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)', t + '\n', re.M)
+    if not m:
+        return False
+    if m[1].strip().startswith('['):
+        return bool(re.search(r'\bpush\b', m[1]) and re.search(r'\bpull_request\b', m[1]))
+    if not re.search(r'^  pull_request:', m[2], re.M):
+        return False
+    p = re.search(r'^  push:.*\n((?:    .*\n|\n)*)', m[2], re.M)
+    return bool(p) and not re.search(r'^    (branches|tags):', p[1], re.M) and 'branches: ' not in p[0]
+
+
 def istisna_mi(depo, kural, yer, bugun=None):
     """Bitiş tarihi ('bitis') olan istisna yalnız o güne kadar geçerlidir; tarihi geçince kural yeniden bulgu verir ve
     raporda 'süresi dolan istisna' satırı çıkar. Böylece kabul edilen her risk belli aralıkla yeniden değerlendirilir."""
@@ -394,6 +407,9 @@ def tara(d, audit=False):
         # iptal etmesine yol açar. Eşzamanlılık iş düzeyinde olmalı (`if` önce değerlendirilir).
         if re.search(r'^\s{2}(check_run|check_suite|workflow_run|status):', t, re.M) and re.search(r'^concurrency:', t, re.M):
             b('orta', 'actions-olay-esz', 'check_run/workflow_run ile iş akışı düzeyinde concurrency: atlanan çalıştırmalar gerçek işi iptal eder; concurrency işe taşınmalı', wf)
+        # Hata defteri: "Her PR'ın testi iki kez koşuyordu" — dalsız push + pull_request aynı commit'i iki kez sınar
+        if cift_kosu(t):
+            b('orta', 'actions-cift-kosu', "push dalsız ve pull_request var: her PR'ın testi iki kez koşar; push'a branches: [main] yaz", wf)
         # Hata defteri: "cron saat dilimi karışıklığı" — Actions cron'u UTC'dir; satırda yerel saat notu olsun
         for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
             if c.strip('\'"') != '*/10 * * * *':

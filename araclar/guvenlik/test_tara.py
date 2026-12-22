@@ -36,6 +36,20 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class CiftKosu(unittest.TestCase):
+    """Hata defteri "Her PR'ın testi iki kez koşuyordu" (22 Aralık 2026, 9 depo)."""
+    def test_cift_kosan(self):
+        for on in ('on:\n  push:\n  pull_request:\n', 'on: [push, pull_request]\n', 'on:\n  push:\n    branches-ignore: [main]\n  pull_request:\n',
+                   'on:\n  pull_request:\n  push:\n    paths: [a/**]\n'):
+            self.assertTrue(tara.cift_kosu('name: x\n' + on + 'jobs:\n  a:\n'), on)
+        self.assertIn('actions-cift-kosu', {k for k, _ in kurallar({'.github/workflows/t.yml': 'on: [push, pull_request]\npermissions:\n  contents: read\njobs:\n'})})
+
+    def test_tek_kosan(self):
+        for on in ('on:\n  push:\n    branches: [main]   # not\n  pull_request:\n', 'on:\n  pull_request:\n', 'on:\n  push:\n    paths: [a/**]\n',
+                   'on:\n  # push: yok\n  push:\n    branches:\n      - main\n  pull_request:\n', 'on:\n  push:\n    tags: [v*]\n  pull_request:\n'):
+            self.assertFalse(tara.cift_kosu('name: x\n' + on + 'jobs:\n  a:\n'), on)
+
+
 class AuditKomutu(unittest.TestCase):
     """Hata defteri "Paket taraması imaja giren araçları görmüyordu"."""
     def test_imaj_butun_paketleri_aliyorsa_hepsi_denetlenir(self):
