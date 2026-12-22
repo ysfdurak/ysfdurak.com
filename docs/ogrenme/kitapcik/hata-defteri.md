@@ -7625,6 +7625,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** yok: `projeler.json`'da aynı adresi paylaşan başka proje yok (yeni denetim hepsini tarıyor).
 **Anahtar:** ölçüm sağlığı, yanlış alarm, aynı alan adı, Kesit, YOL, projeler.json, sentetik ziyaret
 
+### Kurum paketlerinin nginx örneği sayfaları açmak yerine indirtti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** ysfdurak.com · `araclar/kurulum/statik_paket.py` → `nginx-ornek.conf` (22 Aralık 2026)
+**Ne oldu:** Statik kurum paketleriyle gelen nginx örneği kullanılınca `index.html`, `.js` ve `.css` `application/octet-stream` olarak gidiyordu; tarayıcı uygulamayı açmak yerine dosyayı indiriyordu. On projenin paketi etkilendi.
+**Kök neden:** nginx'te alt düzeydeki `types { … }` bloğu üst düzeydeki türlere eklenmez, onların yerine geçer. Örnek yalnız sekiz ek türü yazıyordu. Örnek hiçbir testte gerçek nginx ile çalıştırılmamıştı, yalnız metni denetleniyordu.
+**Nasıl yakalandı:** Kesit Python'un kapalı ağ paketi, kendi nginx örneğiyle gerçek nginx üzerinde açılırken.
+**Düzeltme:** Örneğe `include /etc/nginx/mime.types;` eklendi; IIS ayarına `.whl` türü eklendi (IIS tanımadığı uzantıya 404 verir).
+**Kural:** Pakete konan örnek sunucu ayarı gerçek sunucuda en az bir kez çalıştırılır ve ana sayfanın `Content-Type` değeri `text/html` mi diye bakılır.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` (her PR'da): `include` satırı ve `.whl` türü; nginx kuruluysa örnek gerçekten çalıştırılıp sayfa türleri denetlenir.
+**Türdeş:** `sunucu/` altındaki Caddy ayarları etkilenmez (Caddy türleri kendisi ekler).
+**Anahtar:** nginx, types, mime.types, octet-stream, kurum paketi, IIS, whl, indirme
+
+### Kesit Python kurum paketi kapalı ağda ders çalıştıramıyordu
+**Etiket:** proje=kesit-python · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** kesit-python · `pyworker.js`, kurum paketi (22 Aralık 2026)
+**Ne oldu:** Paket "kurum ağında çalışır" diye veriliyordu ama Python motoru ve kütüphaneler cdn.jsdelivr.net'ten iniyordu; bu adresi engelleyen ağda hiçbir kod çalışmıyordu.
+**Kök neden:** Motor ~145 MB olduğu için depoya konmamıştı; paketleme bunu yalnız `DIS-BAGLANTILAR.md`'ye not düşüyordu.
+**Nasıl yakalandı:** Kurum paketleri dış ağ kesilerek açılırken.
+**Düzeltme:** `tools/motor-paketle.py` yalnız paket üretilirken motoru ve 79 kütüphaneyi özetlerini denetleyerek pakete koyar; site CDN'de kalır, depo büyümez.
+**Kural:** Kurum paketi dış adres listelemekle yetinmez: temel işlev dış adres kesikken çalışmıyorsa o dosyalar paket üretilirken içeri alınır.
+**Koruma:** kesit-python `tests/motor_paketi.py` (her PR'da): dış adresler kesikken 15 kütüphane grubu, sonra sunucu da kapalıyken önbellekten çalışma.
+**Türdeş:** Bütçe demosu aynı gün düzeltildi (#58). ShiftFlow motoru zaten kendi adresinden veriyor.
+**Anahtar:** Pyodide, jsDelivr, CDN, kapalı ağ, kurum paketi, derle, motor
+
 ## Belge ve içerik doğruluğu
 
 ### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)
