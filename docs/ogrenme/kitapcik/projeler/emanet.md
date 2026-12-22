@@ -135,3 +135,9 @@ emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki ri
 **Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok.
 **Dikkat:** Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.
 **Anahtar:** canlı bağlantı yok, kurgusal veri, yöntem gösterir
+
+### Gerçek veriyle sınama
+**Ne işe yarar:** Gerçek kayıtla sınandığında çözüm sürelerinin çok çarpık olduğu görüldü: 30 konunun 27'sinde ortalama, ortancanın en az iki katı. Bir konuda ortanca 0,3 saat, ortalama 87 saat. Bu yüzden ekrandaki ve MCP'deki tipik süreler ortancadır.
+**Dikkat:** Demo verisi gerçekten daha düzenlidir (ortanca 0,5 saat, kayıtta 16 saat). Demodaki süreyi hedef gibi anlatma.
+**Sayılar:** 24.905 gerçek çağrı; 30 konu; 27 konuda ortalama ≥ 2 × ortanca
+**Anahtar:** ortanca, ortalama, uzun kuyruk, ServiceNow, UCI 498

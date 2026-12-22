@@ -993,6 +993,48 @@
           "alinti": "### Sınırlar ve sonraki adımlar"
         }
       ]
+    },
+    {
+      "id": "pi-projeler-ivme-18",
+      "tur": "yaz",
+      "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Eski sistemlerin dökümünde tarih saatle gelir (\"14.02.2023 13:45\"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez. Dikkat: Demodaki öneriler yayımlanmış ölçülerden hızlı ilerliyor: karar 8 gün (yayın ortancası 60), uygulama 32 gün (90). Mülakatta sorulursa bunu sen söyle.",
+      "ozet": {
+        "konu": "Gerçek veriyle sınama",
+        "arka": "**Ne işe yarar:** Eski sistemlerin dökümünde tarih saatle gelir (\"14.02.2023 13:45\"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez.\n\n**Dikkat:** Demodaki öneriler yayımlanmış ölçülerden hızlı ilerliyor: karar 8 gün (yayın ortancası 60), uygulama 32 gün (90). Mülakatta sorulursa bunu sen söyle.",
+        "nerede": "",
+        "ne": "Eski sistemlerin dökümünde tarih saatle gelir (\"14.02.2023 13:45\"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Demodaki öneriler yayımlanmış ölçülerden hızlı ilerliyor: karar 8 gün (yayın ortancası 60), uygulama 32 gün (90). Mülakatta sorulursa bunu sen söyle.",
+        "sayilar": []
+      },
+      "unite": "projeler-ivme",
+      "bolum": "Kalite",
+      "anahtar": [
+        "tarih yazımı",
+        "döküm",
+        "öneri sistemi ölçüleri"
+      ],
+      "ipuclari": [
+        "İvme proje dosyası › Kalite",
+        "İvme proje dosyası › Kalite",
+        "Eski sistemlerin dökümünde tarih…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
+          "alinti": "### Gerçek veriyle sınama"
+        }
+      ]
     }
   ]
 }

@@ -970,6 +970,50 @@
           "alinti": "### Sınırlar ve sonraki adımlar"
         }
       ]
+    },
+    {
+      "id": "pd-projeler-durus-17",
+      "tur": "yaz",
+      "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yayımlanmış 12 çözümlü örnek (REBA, RULA ve NIOSH kılavuzunun ilk 6 örneği) uygulamanın hesabından geçirildi: REBA 9 ve RULA 7 aynı çıktı, NIOSH sınırları %2–4 daha düşük. Dikkat: NIOSH farkı hata değil: kılavuz inç ve libreyle, Duruş santimetre ve kiloyla hesaplar; metrik olan biraz daha temkinlidir. Videodan okunan açılar henüz uzman ölçümüyle karşılaştırılmadı.",
+      "ozet": {
+        "konu": "Gerçek veriyle sınama",
+        "arka": "**Ne işe yarar:** Yayımlanmış 12 çözümlü örnek (REBA, RULA ve NIOSH kılavuzunun ilk 6 örneği) uygulamanın hesabından geçirildi: REBA 9 ve RULA 7 aynı çıktı, NIOSH sınırları %2–4 daha düşük.\n\n**Dikkat:** NIOSH farkı hata değil: kılavuz inç ve libreyle, Duruş santimetre ve kiloyla hesaplar; metrik olan biraz daha temkinlidir. Videodan okunan açılar henüz uzman ölçümüyle karşılaştırılmadı.",
+        "nerede": "",
+        "ne": "Yayımlanmış 12 çözümlü örnek (REBA, RULA ve NIOSH kılavuzunun ilk 6 örneği) uygulamanın hesabından geçirildi: REBA 9 ve RULA 7 aynı çıktı, NIOSH sınırları %2–4 daha düşük.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "NIOSH farkı hata değil: kılavuz inç ve libreyle, Duruş santimetre ve kiloyla hesaplar; metrik olan biraz daha temkinlidir. Videodan okunan açılar henüz uzman ölçümüyle karşılaştırılmadı.",
+        "sayilar": []
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "çözümlü örnek",
+        "NIOSH",
+        "REBA",
+        "RULA",
+        "metrik yuvarlama"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Kalite",
+        "Duruş proje dosyası › Kalite",
+        "Yayımlanmış 12 çözümlü örnek (REBA,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Gerçek veriyle sınama"
+        }
+      ]
     }
   ]
 }
