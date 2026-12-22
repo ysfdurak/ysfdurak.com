@@ -421,7 +421,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 6, her PR'da.
 **Anahtar:** başlık, normalleştirme, Türkçe I, EMAIL, içe aktarma, İvme, kör test
 
-<<<<<<< HEAD
 ### "Bugün" UTC günüyle alınıyordu: gece 00.00–03.00 arası bir gün geride (tekrar)
 **Etiket:** proje=pusula-is-takip, ivme-oneri-kaizen, emanet, kiyas, sirdas, measure-sieve, sorgu-haritasi, kesit-python, kesit-sql · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Pusula `server/analytics.js` (günlük olay bütçesi); İvme `lib/notify.ts`; Emanet `web/app.js` (izin ve değişim ekranı); Kesit Python (seri, sertifika tarihi); diğerlerinde dosya ve rapor tarihi
@@ -434,8 +433,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Kural bütün depolarda koşuldu; bulunan yerlerin hepsi aynı gün düzeltildi.
 **Anahtar:** tarih, bugün, UTC, gece yarısı, saat dilimi, toISOString, ortak çatı, trGunu, yerelGun
 
-=======
->>>>>>> origin/main
 ### Ortak içe aktarma paketi yıl başlıklı ve sayılardan oluşan tabloyu tek sütun okuyordu
 **Etiket:** proje=ysfdurak.com, nabiz, ariza-defteri, kalkan, aday_atolyesi, sirdas, emanet, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** `sablonlar/ice-aktarma/ice-aktarma.mjs` (`ayracBul`), `ice_aktarma.py` (`ayrac_bul`)

@@ -5978,7 +5978,7 @@
         "EMAIL",
         "içe aktarma",
         "İvme",
-        "kör test\n\n<<<<<<< HEAD"
+        "kör test"
       ],
       "ipuclari": [
         "İvme 2.2.0 · `app/user-import.tsx` başlık eşleme",
@@ -6006,7 +6006,7 @@
         "EMAIL",
         "içe aktarma",
         "İvme",
-        "kör test\n\n<<<<<<< HEAD"
+        "kör test"
       ],
       "ipuclari": [
         "İvme 2.2.0 · `app/user-import.tsx` başlık eşleme",
@@ -6053,7 +6053,7 @@
         "toISOString",
         "ortak çatı",
         "trGunu",
-        "yerelGun\n\n=======\n>>>>>>> origin/main"
+        "yerelGun"
       ],
       "ipuclari": [
         "Pusula `server/analytics.js` (günlük olay bütçesi); İvme `lib/notify.ts`; Emanet `web/app.js` (izin ve değişim…",
@@ -6083,7 +6083,7 @@
         "toISOString",
         "ortak çatı",
         "trGunu",
-        "yerelGun\n\n=======\n>>>>>>> origin/main"
+        "yerelGun"
       ],
       "ipuclari": [
         "Pusula `server/analytics.js` (günlük olay bütçesi); İvme `lib/notify.ts`; Emanet `web/app.js` (izin ve değişim…",
