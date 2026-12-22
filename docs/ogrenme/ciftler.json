@@ -112,7 +112,7 @@
       "sag": "applyCommand: kabul, ret, devir, kazanç gibi 50'ye yakın komut",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/workflow.ts`"
       }
     },
@@ -122,7 +122,7 @@
       "sag": "Veri türleri, aşamalar, canSee (kim neyi görür), anonimi gizleme",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/model.ts` |"
       }
     },
@@ -132,7 +132,7 @@
       "sag": "Komut ucu: oturum, origin, boyut sınırı, sürüm denetimi",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `app/api/command/route.ts` |"
       }
     },
@@ -142,7 +142,7 @@
       "sag": "Veritabanı, şifre özeti, oturum çerezi",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/server.ts` |"
       }
     },
@@ -152,7 +152,7 @@
       "sag": "Worker giriş noktası: güvenlik başlıkları, dil yönlendirmesi, gece görevi",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `worker/index.ts` |"
       }
     },
@@ -162,7 +162,7 @@
       "sag": "Canlı demo: ziyaretçiye özel alan, günlük sınır, gece sıfırlama",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/vitrin.ts` |"
       }
     },
@@ -172,7 +172,7 @@
       "sag": "Benzer öneri: ilk 5 harfle kök, eş anlamlılar, Jaccard",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/similar.ts` |"
       }
     },
@@ -182,7 +182,7 @@
       "sag": "Puandan ve kazançtan ödül önerisi; İK onayı",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/rewards.ts` |"
       }
     },
@@ -192,7 +192,7 @@
       "sag": "Eski önerileri Excel/CSV ile aktarma (csvSafe)",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/proposal-import.ts` |"
       }
     },
@@ -202,7 +202,7 @@
       "sag": "5 salt okuma MCP aracı (bekleyen işler, öneri detayı…)",
       "kaynak": {
         "depo": "ivme-oneri-kaizen",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "| `lib/mcp-tools.ts`"
       }
     },

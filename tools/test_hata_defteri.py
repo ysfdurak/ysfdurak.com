@@ -26,6 +26,9 @@ class EtiketDenetimi(unittest.TestCase):
     def test_gecerli_etiket(self):
         self.assertEqual(denetle_etiket('Örnek', kayit(), PROJE), [])
 
+    def test_cakisma_isareti(self):
+        self.assertTrue(any('çakışma' in h for h in kontrol.denetle('# D\n\n<<<<<<< HEAD\n### ' + kayit(), PROJE)))
+
     def test_etiket_yoksa(self):
         h = denetle_etiket('Örnek', kayit(etiket=''), PROJE)
         self.assertTrue(h and 'Etiket' in h[0])

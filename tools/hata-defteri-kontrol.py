@@ -36,6 +36,8 @@ BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
 def denetle(metin, gecerli_proje=None):
     hatalar = []
     gecerli_proje = set(gecerli_proje if gecerli_proje is not None else projeler())
+    if re.search(r'^(<<<<<<<|>>>>>>>) ', metin, re.M):   # 22 Aralık 2026: çakışma işareti dala kadar gitti, denetim yeşildi
+        hatalar.append('birleştirme çakışması işareti kalmış (<<<<<<< ya da >>>>>>>)')
     for parca in re.split(r'\n### ', metin)[1:]:
         baslik = parca.split('\n', 1)[0].strip()
         hatalar.extend(denetle_etiket(baslik, parca, gecerli_proje))
