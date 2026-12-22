@@ -22907,6 +22907,30 @@
     "Dependabot",
     "cmp"
    ]
+  },
+  {
+   "sira": 944,
+   "baslik": "Bölüm başlığını alt dizgeyle arayıp kaydı başka başlığın içine yazdım",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "ysfdurak.com"
+   ],
+   "tarih": "2026-12-22",
+   "ciddiyet": "dusuk",
+   "bulan": "ci",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Belgeye bölümle ekleme yapılırken başlık tam satır olarak aranır (`\"\\n## Arayüz\\n\"`), ekledikten sonra `grep -n \"^#\"` ile başlık düzeyleri kontrol edilir; `hata-defteri-kontrol.py` ve `ogrenme-kontrol.mjs` yerelde koşulur.",
+   "koruma": "CI'daki öğrenme kontrolü kopan kaynağı yakalıyor; hata-defteri-kontrol biçimi denetliyor.",
+   "anahtar": [
+    "markdown",
+    "başlık",
+    "alt dizge",
+    "hata defteri",
+    "belge düzenleme"
+   ]
   }
  ]
 }
