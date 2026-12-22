@@ -9,7 +9,8 @@ Denetlenen:
   2. "(tekrar)" kayıtlarının koruması otomatik: bir test, betik, tarama kuralı ya da iş akışı gösterir.
   3. Korumada adı geçen ve bu depoda olması gereken yol (araclar/, sunucu/, tools/, scripts/, .github/) gerçekten var.
   4. (18 Aralık 2026) Başlığın hemen altında **Etiket:** satırı var; değerleri sabit listelerden (tools/hata_defteri_etiket.py).
-  5. Dizin (docs/ogrenme/kitapcik/hata-defteri.json) defterle güncel: `python3 tools/hata-defteri-dizin.py`.
+  5. (23 Aralık 2026) Yeni kayıt kendi dosyasında (docs/ogrenme/kitapcik/hata-defteri/), biçimi doğru; arşive yeni kayıt girmez.
+     Dizin depoda tutulmaz, üretilebildiği denetlenir.
   6. (19 Aralık 2026, --canli) Korumadaki test projenin ana dalında var ve bir CI işinde koşuyor; düzeltmeyi gösteren PR ya
      da dal ana dala girmiş (tools/hata_defteri_canli.py; bugünkü aykırılıklar tools/hata-defteri-taban.json'da).
   7. (20 Aralık 2026'dan sonraki kayıtlar) **Türdeş:** satırı var: aynı hata türündeki hangi projelerde arandı, hangisinde
@@ -23,10 +24,9 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hata_defteri_etiket import DIZIN, denetle_etiket, projeler, uret  # noqa: E402
+from hata_defteri_etiket import ARSIV_SON, DEFTER, defter_metni, denetle_dosyalar, denetle_etiket, projeler, uret  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFTER = os.path.join(KOK, 'docs', 'ogrenme', 'kitapcik', 'hata-defteri.md')
 OTOMATIK = re.compile(r'test|tara\.py|\.ya?ml|\.sh\b|\.py\b|\.mjs\b|CI\b', re.I)
 TURDES_BASLANGIC = '2026-12-20'
 TARIH = re.compile(r'tarih=(\d{4}-\d{2}-\d{2})')
@@ -36,6 +36,8 @@ BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
 def denetle(metin, gecerli_proje=None):
     hatalar = []
     gecerli_proje = set(gecerli_proje if gecerli_proje is not None else projeler())
+    if re.search(r'^(<<<<<<<|>>>>>>>) ', metin, re.M):   # 22 Aralık 2026: çakışma işareti dala kadar gitti, denetim yeşildi
+        hatalar.append('birleştirme çakışması işareti kalmış (<<<<<<< ya da >>>>>>>)')
     for parca in re.split(r'\n### ', metin)[1:]:
         baslik = parca.split('\n', 1)[0].strip()
         hatalar.extend(denetle_etiket(baslik, parca, gecerli_proje))
@@ -57,18 +59,17 @@ def denetle(metin, gecerli_proje=None):
     return hatalar
 
 
+def arsive_yeni(arsiv):
+    return [f'{p.splitlines()[0]}: arşive yeni kayıt yazılmaz; python3 tools/hata-defteri-yeni.py ile ayrı dosya aç'
+            for p in re.split(r'\n### ', arsiv)[1:] if (t := TARIH.search(p)) and t.group(1) > ARSIV_SON]
+
+
 if __name__ == '__main__':
+    metin = defter_metni()
+    h = denetle(metin) + denetle_dosyalar()
     with open(DEFTER, encoding='utf-8') as f:
-        metin = f.read()
-    h = denetle(metin)
-    beklenen = uret(metin)
-    try:
-        with open(DIZIN, encoding='utf-8') as f:
-            mevcut = f.read()
-    except FileNotFoundError:
-        mevcut = ''
-    if mevcut != beklenen:
-        h.append('Dizin eski: python3 tools/hata-defteri-dizin.py çalıştırıp docs/ogrenme/kitapcik/hata-defteri.json\'ı da işle')
+        h += arsive_yeni(f.read())
+    uret(metin)
     for x in h:
         print('HATA  ' + x)
     print(f'Hata defteri: {len(h)} sorun' if h else 'Hata defteri: her kaydın kuralı ve koruması var')

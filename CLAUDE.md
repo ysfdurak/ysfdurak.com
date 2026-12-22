@@ -4,14 +4,17 @@ Bu depo portföy sitesinin yanında bütün projelerin ortak altyapısını taş
 sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/ogrenme/kitapcik/`). Yanıtlar Türkçe.
 
 ## İşe başlarken
-- `docs/ogrenme/kitapcik/hata-defteri.md`: proje adıyla ve işin bölümüyle ara, uyan kuralları işe baştan koy.
-- Yeni hata düzeltilince deftere yaz. Her kayıtta **Koruma** olur (test, betik, tarama kuralı ya da iş akışı);
+- Hata defteri iki yerde: yeni kayıtlar `docs/ogrenme/kitapcik/hata-defteri/` (her kayıt ayrı dosya), arşiv `docs/ogrenme/kitapcik/hata-defteri.md`.
+  Proje adıyla ikisinde birden ara: `grep -rn -i "<proje>" docs/ogrenme/kitapcik/hata-defteri*`. Uyan kuralları işe baştan koy.
+- Yeni hata düzeltilince deftere yaz: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>"` dosyayı açar. Arşive kayıt eklenmez.
+  `hata-defteri.json`, `kitapcik-kalite.json` ve `docs/ALAN_HARITASI.md` üretilir ve depoda tutulmaz; eklemeye çalışma. Her kayıtta **Koruma** olur (test, betik, tarama kuralı ya da iş akışı);
   otomatikleşmiyorsa nedeni yazılır. `python3 tools/hata-defteri-kontrol.py` her PR'da bunu denetler.
 
 ## Claude'un çalışma ortamı (hata defterinin aynı adlı bölümünden)
 - **Açık işler listesi:** Kullanıcıya bekleyen işleri aktarmadan önce dosyayı değil canlı issue'yu oku: `gh api "repos/ysfdurak/ysfdurak.com/issues?labels=yapilacaklar&state=open" --jq '.[0].body'`. Dosyayı düzenlerken oradaki "kendiliğinden biten" maddeleri sil. Issue'nun başında "Bekleyen liste güncellemesi" varsa o PR'ların içeriğini de hesaba kat (birleşmemiş liste değişikliği). Açık PR'lar işe göre gruplanır; kullanıcı grup adıyla onay verirse ("geri bildirim yer tutucusunu birleştir") gruptaki PR'ları sırayla `pr.sh birlestir` ile birleştir, kırmızı ya da çakışanı birleştirmeden bildir.
 - **PR işleri:** `gh pr create` 403 verir (GraphQL kapalı). `bash araclar/claude/pr.sh ac <başlık> <açıklama-dosyası>`,
   `pr.sh guncelle` (sığ klonu derinleştirip main'i dala alır), `pr.sh birlestir <no>` (beklenen iş akışları bitip yeşil olmadan durur).
+- **Uzun süren iş:** 20 dakikayı aşan ya da çıktısı 5 dakikadır değişmeyen iş beklenmez; son çıktısına bakılır, yerelde ayrıntılı koşulur, kök nedeni düzeltilir. `python3 araclar/portfoy/sure.py` bütün depoların iş sürelerini denetler (haftalık taramada da koşar).
 - **Paralel iş:** Her alt ajan kendi klasöründe: `git -C <depo> worktree add <scratchpad/klasör> -b <dal> origin/main`; ortak depo klasöründe dal değiştirme (21 Aralık 2026: commit'ler başka dala ve main'e düştü). `pr.sh ac`, yerel main origin'den ilerideyse durur.
 - **Excel:** Kullanıcının bilgisayarındaki Excel'e uzaktan metin yazma; pano güvenilir değil, iki kez komşu hücreler
   ezildi. Dosyayı `python3 araclar/windows/excel_hazirla.py <kaynak> <yazilacaklar.json> <çıktı>` ile burada hazırla,
@@ -28,8 +31,8 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 
 ## Değişiklikten önce yerelde
 ```bash
-python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sunucu/guncelle/test_guncelle.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py sablonlar/ice-aktarma/test_ice_aktarma.py
-node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs scripts/portfoy-otomasyon-kural.test.mjs sablonlar/olcum-ders/uret.test.mjs sablonlar/ice-aktarma/ice-aktarma.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs && (cd araclar/mcp && npm ci) && node --test araclar/mcp/mcp-tur.test.mjs
+python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/portfoy/test_sure.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sunucu/guncelle/test_guncelle.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py sablonlar/ice-aktarma/test_ice_aktarma.py sablonlar/ortak-cati/test_ortak_cati.py
+node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs scripts/portfoy-otomasyon-kural.test.mjs sablonlar/olcum-ders/uret.test.mjs sablonlar/ice-aktarma/ice-aktarma.test.mjs sablonlar/ortak-cati/ortak-cati.test.mjs && (cd araclar/i18n && npm ci) && node --test araclar/i18n/donustur.test.mjs && (cd araclar/mcp && npm ci) && node --test araclar/mcp/mcp-tur.test.mjs
 bash sunucu/test/proje-kaldir.test.sh && bash araclar/claude/test_pr.sh && bash sunucu/test/nobetci-yedek.test.sh && bash sunucu/test/yedek-sqlite.test.sh && bash sunucu/test/kurulum-olcum.test.sh
 bash sunucu/test/geri-yukleme-provasi.test.sh   # gerçek PostgreSQL (/usr/lib/postgresql/*/bin) ister
 python3 sunucu/olcum/test/tarayici_hata_test.py && python3 sunucu/olcum/test/tarayici_indirme_test.py && python3 sunucu/olcum/test/tarayici_dil_test.py && python3 sunucu/olcum/test/tarayici_alt_cubuk_test.py && python3 araclar/gorsel/test_gorsel.py && python3 -m unittest araclar/i18n/test_gorunen_turkce.py araclar/onizleme/test_tikla.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py   # Playwright Chromium ister

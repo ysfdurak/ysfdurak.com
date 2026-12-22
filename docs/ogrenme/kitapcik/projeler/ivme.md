@@ -1,6 +1,6 @@
 # İvme proje dosyası
 
-İvme bir çalışan önerisi ve kaizen yönetim sistemi: öneriden ödüle tek akış. Şirketindeki sistemin sorunlarını gördün ve "bir öneri sistemi nasıl olmalı" sorusuna, şirkete ait hiçbir şey içermeyen genel bir ürünle cevap verdin. Kaynaklar: ivme `docs/PROJE_REHBERI.md`, `docs/MCP_REHBERI.md`, `kurulum/KURULUM.md`. Canlı: ivme.ysfdurak.com (TR), ivme-en.ysfdurak.com (EN).
+İvme bir çalışan önerisi ve kaizen yönetim sistemi: öneriden ödüle tek akış. Şirketindeki sistemin sorunlarını gördün ve "bir öneri sistemi nasıl olmalı" sorusuna, şirkete ait hiçbir şey içermeyen genel bir ürünle cevap verdin. Kaynaklar: ivme `docs/PROJE.md`, `docs/MCP_REHBERI.md`, `kurulum/KURULUM.md`. Canlı: ivme.ysfdurak.com (TR), ivme-en.ysfdurak.com (EN).
 
 
 ## Bir bakışta
@@ -109,3 +109,9 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Ne işe yarar:** Tek kayıt sınırı (veri tablolara ayrılmalı), büyük sayfa dosyası, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.
 **Senaryo:** Bir holding İvme'yi 20.000 çalışanla kullanmak istiyor. Ne değişir? → Veri tablolara ayrılır (öneri, aksiyon, geçmiş, ek), ekler nesne depolamaya (R2/S3), kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.
 **Anahtar:** tablolara ayırma, nesne depolama, SSO, PostgreSQL, yeniden yük testi
+
+### Gerçek veriyle sınama
+**Ne işe yarar:** Eski sistemlerin dökümünde tarih saatle gelir ("14.02.2023 13:45"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez.
+**Dikkat:** Demodaki öneriler yayımlanmış ölçülerden hızlı ilerliyor: karar 8 gün (yayın ortancası 60), uygulama 32 gün (90). Mülakatta sorulursa bunu sen söyle.
+**Sayılar:** demo karar ortancası 8 gün; yayın ortancası 60 gün; uygulama 32 ve 90 gün
+**Anahtar:** tarih yazımı, döküm, öneri sistemi ölçüleri

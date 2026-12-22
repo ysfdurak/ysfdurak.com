@@ -16,11 +16,13 @@ senaryo varsa senaryo sorusu çıkar.
 
 Kullanım: python3 tools/ogrenme-kitapcik.py   (depo kökünde)
 """
-import json, re
+import json, re, sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 KLASOR = KOK / "docs/ogrenme/kitapcik"
+sys.path.insert(0, str(KOK / "tools"))
+from hata_defteri_etiket import defter_metni, kayit_dosyalari  # noqa: E402
 # çıktı dosyası: (grup adı, kimlik öneki, [kitapçıklar])
 GRUPLAR = {
     "kitapcik-sunucu.json": ("Sunucu ve altyapı", "ks", ["vps", "docker", "veritabani", "cloudflare"]),
@@ -31,6 +33,10 @@ GRUPLAR = {
     "kitapcik-proje-ivme.json": ("İvme proje dosyası", "pi", ["projeler/ivme"]),
     "kitapcik-proje-measure-sieve.json": ("Measure Sieve proje dosyası", "pm", ["projeler/measure-sieve"]),
     "kitapcik-proje-durus.json": ("Duruş proje dosyası", "pd", ["projeler/durus"]),
+    "kitapcik-proje-nabiz.json": ("Nabız proje dosyası", "pn", ["projeler/nabiz"]),
+    "kitapcik-proje-zimmet.json": ("Zimmet proje dosyası", "pz", ["projeler/zimmet"]),
+    "kitapcik-proje-kalkan.json": ("Kalkan proje dosyası", "pk", ["projeler/kalkan"]),
+    "kitapcik-proje-ariza-defteri.json": ("Arıza Defteri proje dosyası", "pa", ["projeler/ariza-defteri"]),
 }
 ORTAK_EN_AZ = 14
 # Konuşmalarda üzerinde işlem yaptığımız araçlar: işlem kaydı bölümü zorunlu.
@@ -50,7 +56,7 @@ def oku(ad):
     yol = KLASOR / f"{ad}.md"
     if not yol.exists():
         return None
-    metin = yol.read_text(encoding="utf-8")
+    metin = defter_metni() if ad == "hata-defteri" else yol.read_text(encoding="utf-8")
     baslik = metin.splitlines()[0].lstrip("# ").strip()
     giris = metin.split("\n## ", 1)[0].split("\n", 1)[1].strip()
     bolumler, bolum, konu, alan, kod = [], None, None, None, False
@@ -87,6 +93,7 @@ def tek_satir(t, n=None):
 
 def banka(dosya, ad, onek, kitapciklar):
     uniteler, sorular = [], []
+    ayri = {s: f"docs/ogrenme/kitapcik/hata-defteri/{d}" for d, m in kayit_dosyalari() for s in m.splitlines() if s.startswith("### ")}
     for kad in kitapciklar:
         okunan = oku(kad)
         if okunan is None:
@@ -114,7 +121,7 @@ def banka(dosya, ad, onek, kitapciklar):
                     raise SystemExit(f"{kad} › {k['ad']}: eksik alan {eksik}")
                 n += 1
                 anahtar = [x.strip() for x in k["anahtar"].split(",") if x.strip()]
-                kay = [{"dosya": f"docs/ogrenme/kitapcik/{kad}.md", "alinti": k["satir"]}]
+                kay = [{"dosya": (ayri.get(k["satir"]) if kad == "hata-defteri" else None) or f"docs/ogrenme/kitapcik/{kad}.md", "alinti": k["satir"]}]
                 ip = [tek_satir(k.get("nerede") or f"{kisa} › {b['ad']}", 120), f"{kisa} › {b['ad']}", tek_satir(k.get("ne") or k["olay"], 40)]
                 arka = "\n\n".join(f"**{ETIKET[a]}:** {k[a]}" for a in SIRA if k.get(a))
                 ozet = {"konu": k["ad"], "arka": arka, **{a: k.get(a, "") for a in SIRA}}
@@ -154,9 +161,11 @@ def banka(dosya, ad, onek, kitapciklar):
                 if hata:
                     ozet["ne"] = f"{k['olay']} Kök neden: {k['kok']} Kural: {k['kural']}"
                     ortak = {"unite": uid, "bolum": b["ad"], "anahtar": anahtar, "ipuclari": ip, "kaynak": kay}
-                    sorular.append({"id": f"{onek}-{uid}-{n:02d}", "tur": "yaz", "soru": f"{k['ad']}: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+                    # Ayrı dosyadaki kaydın kimliği dosya adından: araya kayıt girince öğrenme ilerlemesi başka soruya kaymaz.
+                    no = Path(kay[0]["dosya"]).stem if kay[0]["dosya"].startswith("docs/ogrenme/kitapcik/hata-defteri/") else f"{n:02d}"
+                    sorular.append({"id": f"{onek}-{uid}-{no}", "tur": "yaz", "soru": f"{k['ad']}: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
                                     "cevap": " ".join(f"{ETIKET[a]}: {tek_satir(k[a])}" for a in ["olay", "kok", "duzeltme", "kural", "koruma"] if k.get(a)), "ozet": ozet, **ortak})
-                    sorular.append({"id": f"{onek}-{uid}-{n:02d}k", "tur": "senaryo", "soru": f"Yeni bir işte şu riske yaklaşıyorsun: {tek_satir(k['kok'], 200)} Ne yaparsın?",
+                    sorular.append({"id": f"{onek}-{uid}-{no}k", "tur": "senaryo", "soru": f"Yeni bir işte şu riske yaklaşıyorsun: {tek_satir(k['kok'], 200)} Ne yaparsın?",
                                     "cevap": tek_satir(k["kural"]) + (" Koruma: " + tek_satir(k["koruma"]) if k.get("koruma") else ""), **ortak})
                     continue
                 cevap = " ".join((ETIKET[a] + ": " if a != "ne" else "") + tek_satir(k[a]) for a in ["ne", "zaman", "proje", "dikkat"] if k.get(a))

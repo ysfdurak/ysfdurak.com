@@ -18,7 +18,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 3. Sunucu (VPS)
 
-- **Güncelleyiciyi bir kez elle kur** (22 Aralık; kendisi değişti, bundan sonra gece takvimi de kendiliğinden kurulur): `cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh`. Kontrol: `sudo ysf-guncelle durum` çıktısında "TAKVİM … kuruldu" satırı.
+- **Güncelleyiciyi son kez elle kur** (22 Aralık; bundan sonra güncelleyici kendini de günceller, gece takvimi de kendiliğinden kurulur): `cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh`. Kontrol: `sudo ysf-guncelle durum` çıktısında "TAKVİM … kuruldu" satırı (en geç 5 dakika sonra).
 
 Öteki kurulumlar kendiliğinden (`ysf-guncelle`, 21 Aralık 2026): birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir.
 
@@ -38,6 +38,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - **Pusula** ve **Kıvılcım:** büyük yazı ayarıyla dene. Kıvılcım'ı yeni adresten (https://kivilcim.ysfdurak.com) yeniden kur.
 - **Nabız:** kurum girişiyle (GIRIS=kisi) açılan bir kırmızı etiketin Arıza Defteri'ne gerçek kayıt düştüğünü gör.
 - **Kalkan:** QR ile bildirim formu, plana dokunma.
+- **Kalkan kör testi:** Nabız ve Arıza Defteri'nden sonraki proje; https://kalkan.ysfdurak.com adresini yardım okumadan rol rol dene, takıldığın yerleri yaz.
 - **Zimmet:** basılı bir QR etiketini okutup demo akışı.
 - **Termin Olasılığı:** sonuç sayfası; bir Pusula dışa aktarmasına 3 tahmin sütunu ekleyip yükle.
 - **İngilizce Atölyesi:** rol oyunu, kamerayla kelime, dinlemede "Doğal ses (deneme)" anlaşılır mı.
@@ -57,16 +58,17 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 8. Karar bekleyen
 
-- Zamanlanmış hoyrat testi olmayan 19 depoya sırayla yazılsın mı (öneri: Pusula, Emanet, İvme; sonra Destek, Zimmet, Nabız, Arıza; sonra statikler ve Kesit dersleri). Onay verilirse Claude yazar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.
 - Kalkan/Zimmet/Nabız/Emanet/Arıza'da demo varsayılanı kapalıya çevrilsin mi (önce VPS `.env` ve gece yük testine demo açık ayarı).
 - WDL: menü 5–6 kalem, 27 davranış kuralı, CI performans bütçesi. Nabız Analiz cümleleri `X-Dil` okusun mu.
+- Arıza Defteri ve Nabız (kör testler bitince): site kartları, tanıtım videoları ve İngilizce sürüm; "gördüm" işaretinin sunucuda tutulması (giriş gerekir); ana veri değişikliğinin Nabız'a anında bildirimi (şu an en geç 1 saat).
 - Sorter Studio deposu açılsın mı (Ö-021). Vite eklentisi 2 geçişi (`docs/VITE_EKLENTISI_2.md`, Aday).
 - Kesit uygulamalarına ortak ölçüm eklensin mi ("dış bağımlılık yok" ilkesi).
 - Her proje için bitiş kararı: bitir, dondur ya da rafa kaldır (19 Aralık; ölçüt kalıbı konuşulacak).
+- **Bütçe Sapma demo verisi** (22 Aralık): giderler 2020–2026 arasında yılda yaklaşık %10 artıyor, gerçek enflasyonun çok altında. Düzeltilsin mi? Düzeltilirse beklenen 3.449,38 M TL sayısı üç sürümde, belgelerde ve videoda değişir.
 
 ## 9. İsteğe bağlı
 

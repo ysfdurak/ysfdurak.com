@@ -885,6 +885,48 @@
           "alinti": "### Sınırlar"
         }
       ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-17",
+      "tur": "yaz",
+      "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Microsoft'un 59 örnek Power BI dosyasında 922 ölçü tarandı. \"Kullanılmıyor\" denen 1.923 ölçü ve sütun raporun ham içeriğinde ayrıca arandı, hiçbiri yanlış çıkmadı. Dikkat: Yanlış alarm olmaması, kaçırılan olmadığını göstermez; araç silme kararını sana bırakır.",
+      "ozet": {
+        "konu": "Gerçek veriyle sınama",
+        "arka": "**Ne işe yarar:** Microsoft'un 59 örnek Power BI dosyasında 922 ölçü tarandı. \"Kullanılmıyor\" denen 1.923 ölçü ve sütun raporun ham içeriğinde ayrıca arandı, hiçbiri yanlış çıkmadı.\n\n**Dikkat:** Yanlış alarm olmaması, kaçırılan olmadığını göstermez; araç silme kararını sana bırakır.",
+        "nerede": "",
+        "ne": "Microsoft'un 59 örnek Power BI dosyasında 922 ölçü tarandı. \"Kullanılmıyor\" denen 1.923 ölçü ve sütun raporun ham içeriğinde ayrıca arandı, hiçbiri yanlış çıkmadı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yanlış alarm olmaması, kaçırılan olmadığını göstermez; araç silme kararını sana bırakır.",
+        "sayilar": []
+      },
+      "unite": "projeler-measure-sieve",
+      "bolum": "Kalite",
+      "anahtar": [
+        "Microsoft örnekleri",
+        "yanlış alarm",
+        "kullanılmayan ölçü"
+      ],
+      "ipuclari": [
+        "Measure Sieve proje dosyası › Kalite",
+        "Measure Sieve proje dosyası › Kalite",
+        "Microsoft'un 59 örnek Power BI…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Gerçek veriyle sınama"
+        }
+      ]
     }
   ]
 }

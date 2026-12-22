@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hata_defteri_canli import Depo, denetle, duzeltme_atiflari, kapsaniyor, ci_metinleri  # noqa: E402
+from hata_defteri_canli import Depo, atif_durumu, denetle, onden_doldur, duzeltme_atiflari, kapsaniyor, ci_metinleri  # noqa: E402
 
 DEPOLAR = {'video-zaman-etudu', 'emanet', 'zimmet', 'ysfdurak.com', 'kesit-sql'}
 
@@ -71,6 +71,21 @@ class Duzeltme(unittest.TestCase):
         for durum, kirmizi in (('acik', True), ('kapandi', True), ('birlesti', False), ('pr-degil', False)):
             ayk = denetle(metin, DEPOLAR, lambda a: [depo(d)], lambda *a, _d=durum: _d)[0]
             self.assertEqual(bool(ayk), kirmizi, durum)
+
+    def test_pr_durumlari_tek_sorguda(self):
+        # 23 Aralık 2026: PR başına ayrı istek deponun saatlik API sınırını doldurup CodeQL'i düşürdü
+        sorgular, o = [], {}
+        veri = {'a0': {'pullRequest': {'state': 'OPEN'}}, 'a1': None, 'a2': {'pullRequest': {'state': 'MERGED'}}, 'a3': {'pullRequest': None}}
+        onden_doldur([('zimmet', 'pr', 33), ('emanet', 'pr', 5), ('zimmet', 'pr', 1563), ('zimmet', 'dal', 'x'), ('kesit-sql', 'pr', 2)], o,
+                     lambda q: sorgular.append(q) or {'data': veri})
+        self.assertEqual(len(sorgular), 1)
+        self.assertEqual(o, {('emanet', 'pr', 5): 'acik', ('kesit-sql', 'pr', 2): None, ('zimmet', 'pr', 33): 'birlesti', ('zimmet', 'pr', 1563): 'pr-degil'})
+        self.assertEqual(atif_durumu('zimmet', 'pr', 33, o), 'birlesti')   # ağa çıkmadan
+
+    def test_toplu_sorgu_basarisizsa_onbellek_bos(self):
+        o = {}
+        onden_doldur([('zimmet', 'pr', 33)], o, lambda q: None)
+        self.assertEqual(o, {})
 
 
 if __name__ == '__main__':

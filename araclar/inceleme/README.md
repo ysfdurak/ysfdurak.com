@@ -83,7 +83,7 @@ Ajanlara kullanıcının önceki itirazları söylenmez. Bulgular aday listesi o
 3. `references/merge.md` ile birleştir → `candidates.md`.
 4. Taze doğrulayıcı (`references/verifier.md`, `scripts/verify.py`) → `verdicts.md`.
 5. Kör puan: aynı kök neden tek hata; ciddiyet 3/2/1.
-6. **Ciddi hatalar (3 ve 2) aynı gün düzeltilir** (PR, testle). Görünüm hataları (1) toplu PR'da toplanır. Ürün kararı gerektirenler kullanıcıya sorulur. Düzeltilen her hata `docs/ogrenme/kitapcik/hata-defteri.md`'ye yazılır; yeni bir örüntü çıkarsa `references/patterns.md`'ye eklenir.
+6. **Ciddi hatalar (3 ve 2) aynı gün düzeltilir** (PR, testle). Görünüm hataları (1) toplu PR'da toplanır. Ürün kararı gerektirenler kullanıcıya sorulur. Düzeltilen her hata `docs/ogrenme/kitapcik/hata-defteri/` klasörüne kendi dosyasıyla yazılır (`python3 tools/hata-defteri-yeni.py`); yeni bir örüntü çıkarsa `references/patterns.md`'ye eklenir.
 
 ## Sıra (zamanlanmış görev yok; 16 Aralık 2026 kullanıcı kararı: sohbette, kullanıcı istediğinde sürer)
 

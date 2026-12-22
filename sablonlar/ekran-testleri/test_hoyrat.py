@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import signal
 import sys
 import tempfile
 import threading
@@ -26,7 +27,7 @@ y.onclick = async () => { const d = [...f.files]; let n = 0; if (!d.length) { s.
 
 
 class Sunucu(BaseHTTPRequestHandler):
-    bozuk, no = True, 0
+    bozuk, no, sayfa = True, 0, None
 
     def log_message(self, *a):
         pass
@@ -39,6 +40,8 @@ class Sunucu(BaseHTTPRequestHandler):
         self.wfile.write(govde)
 
     def do_GET(self):
+        if self.sayfa:
+            return self.yaz(200, self.sayfa.encode(), "text/html")
         stil = "" if self.bozuk else "* { overflow-wrap: anywhere; max-width: 100% }"
         self.yaz(200, (SAYFA % {"stil": stil, "bozuk": json.dumps(self.bozuk)}).encode(), "text/html")
 
@@ -54,15 +57,15 @@ class Sunucu(BaseHTTPRequestHandler):
         self.yaz(201, json.dumps({"id": Sunucu.no}).encode())
 
 
-def kos(bozuk):
-    Sunucu.bozuk = bozuk
+def kos(bozuk, duzen=None, sayfa=None, *ek):
+    Sunucu.bozuk, Sunucu.sayfa = bozuk, sayfa
     h = ThreadingHTTPServer(("127.0.0.1", 0), Sunucu)
     threading.Thread(target=h.serve_forever, daemon=True).start()
     with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
-        json.dump({"diller": {"tr": ""}, "bekle_ms": 100, "duzen": [{"ad": "form"}]}, f)
+        json.dump({"diller": {"tr": ""}, "bekle_ms": 100, "duzen": duzen or [{"ad": "form"}]}, f)
         f.flush()
         cikti = io.StringIO()
-        with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", f"http://127.0.0.1:{h.server_port}/", "--ayar", f.name]), contextlib.redirect_stdout(cikti):
+        with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", f"http://127.0.0.1:{h.server_port}/", "--ayar", f.name, *ek]), contextlib.redirect_stdout(cikti):
             kod = hoyrat.main()
     h.shutdown()
     return kod, cikti.getvalue()
@@ -79,6 +82,45 @@ class HoyratTesti(unittest.TestCase):
     def test_duzgun_sayfada_susar(self):
         kod, c = kos(False)
         self.assertEqual(kod, 0, c)
+
+    def test_adresi_yanlis_ekran_temiz_sayilmaz(self):
+        """Kesit Power BI, 22 Aralık 2026: beş ekranın adresi uygulamada yoktu, hep ana sayfa denetleniyordu."""
+        sayfa = "<main><h1></h1><p>Uygulamanın içeriği burada görünür</p></main><script>const c = () => { document.querySelector('h1').textContent = {'#dersler': 'Dersler'}[location.hash] || 'Ana sayfa' }; c(); onhashchange = c</script>"
+        kod, c = kos(False, ["", "#dersler", "#curr", "#paths"], sayfa, "--yalniz", "maymun", "--adet", "2")
+        self.assertEqual(kod, 1, c)
+        self.assertIn('ekran açılmadı · #paths: "#curr" ekranıyla aynı içerik', c)
+        kod, c = kos(False, ["", "#dersler", "#ana"], sayfa, "--yalniz", "maymun", "--adet", "2")
+        self.assertEqual(kod, 0, c)
+
+    def test_main_ogesi_olmayan_sayfada_ve_pencerede_dugmeye_basar(self):
+        """Kıyas ve Teşvik: <main> yoktu, seri bölümü hiçbir düğme bulamıyor, 0 bulgu yazıyordu."""
+        govde = "<h1>Main öğesi olmayan sayfa</h1><button onclick='throw new Error(`arka`)'>Arka</button>"
+        self.assertIn("sayfa hatası", kos(False, None, govde, "--yalniz", "seri")[1])
+        pencere = govde + "<div role=dialog><button onclick='throw new Error(`pencere`)'>Kaydet</button></div>"
+        c = kos(False, None, pencere, "--yalniz", "seri")[1]
+        self.assertIn("pencere", c)
+        self.assertNotIn("arka", c)
+
+    def test_takilmaz(self):
+        """22 Aralık 2026: Destek'te "Demodan çık" (istekten sonra sayfa değişir) testi 2 saat bekletti; Kesit Python'da aramayla kısalan
+        listenin silinen her alanı 30 sn bekletti."""
+        def dur(*_):
+            raise AssertionError("hoyrat testi takıldı")
+        signal.signal(signal.SIGALRM, dur)
+        cikis = "<main><h1>Çıkış düğmesi olan sayfa</h1><button onclick='fetch(`kayit`, {method: `POST`, body: `x`}).then(() => location.reload())'>Çık</button></main>"
+        liste = ("<main><h1>Aramayla kısalan liste</h1><input type=search oninput='if (this.value) document.querySelector(`ul`).innerHTML = ``'><ul>"
+                 + "<li><input></li>" * 40 + "</ul></main>")
+        for sayfa, bolum in ((cikis, "seri"), (liste, "yazi")):
+            signal.alarm(75)
+            try:
+                kos(False, None, sayfa, "--yalniz", bolum)
+            finally:
+                signal.alarm(0)
+
+    def test_cok_satirli_dugmeye_basar(self):
+        """Kesit Power BI, 22 Aralık 2026: yazısı birden çok satır olan düğme bulunamıyor, 2 dk beklenip sessizce atlanıyordu."""
+        sayfa = "<main><h1>Çok satırlı düğmesi olan sayfa</h1><button onclick='throw new Error(`coksatir`)'><b>1</b><div>Hiç bilmiyorum</div><small>Başla</small></button></main>"
+        self.assertIn("coksatir", kos(False, None, sayfa, "--yalniz", "seri")[1])
 
     def test_canli_adreste_kosmaz(self):
         with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", "https://kalkan.ysfdurak.com/", "--ayar", "yok.json"]), contextlib.redirect_stdout(io.StringIO()):

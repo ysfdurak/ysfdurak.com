@@ -1,0 +1,7 @@
+# Kalkan: gerçek veriyle sınama
+**Tarih:** 22 Aralık 2026 · **PR:** kalkan #62
+
+**Kaynak:** OSHA depolama verisi (WERC 2018) ve kaza raporu, ÇSGB depolama teftişi raporu.
+**Bağımsız doğru:** kaynaktaki tehlike başlıkları.
+**Bulunan:** örnek listede yüksekten düşme ve kimyasal yoktu, R-15 ve R-16 eklendi.
+**Açık kalan:** puanlar kurgudur, İSG uzmanı onayı ister.

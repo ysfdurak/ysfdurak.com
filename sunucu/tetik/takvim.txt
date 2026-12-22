@@ -43,6 +43,27 @@
 17 5 * * 0    sorgu-haritasi    hoyrat.yml
 17 5 * * 0    diyalog-atolyesi  hoyrat.yml
 43 5 * * 0    aday_atolyesi     hoyrat.yml
+3 6 * * 6      pusula-is-takip   hoyrat.yml
+13 6 * * 6     emanet            hoyrat.yml
+23 6 * * 6     ivme-oneri-kaizen hoyrat.yml
+33 6 * * 6     destek-merkezi    hoyrat.yml
+43 6 * * 6     zimmet            hoyrat.yml
+53 6 * * 6     nabiz             hoyrat.yml
+3 7 * * 6      ariza-defteri     hoyrat.yml
+3 4 * * 0      kiyas             hoyrat.yml
+13 4 * * 0     measure-sieve     hoyrat.yml
+23 4 * * 0     tesvik-laboratuvari hoyrat.yml
+33 4 * * 0     kivilcim-zihin-oyunlari hoyrat.yml
+43 4 * * 0     ingilizce-ogrenme-atolyesi hoyrat.yml
+3 6 * * 0      kesit-sql         hoyrat.yml
+13 6 * * 0     kesit-python      hoyrat.yml
+23 6 * * 0     kesit-powerbi     hoyrat.yml
+33 6 * * 0     kesit-istatistik  hoyrat.yml
+43 6 * * 0     kesit-excel       hoyrat.yml
+53 6 * * 0     ysfdurak.github.io hoyrat.yml
+3 7 * * 0      warehouse-decision-lab hoyrat.yml
+13 7 * * 0     unite-atolyesi    hoyrat.yml
+23 7 * * 0     ysfdurak.com      hoyrat.yml
 17 8 * * 1    ysfdurak.github.io vaka-tutarlilik.yml
 17 9 * * 1    ysfdurak.com      dis-baglanti.yml
 

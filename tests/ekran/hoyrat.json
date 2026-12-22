@@ -1,0 +1,33 @@
+{
+ "_aciklama": "Hoyrat testi (sablonlar/ekran-testleri/hoyrat.py) sitenin yazı alanı ve hesaplayıcısı olan sayfalarında: derlenmiş site yerelde sunulur. Site kayıt tutmaz; art arda basma ve dört sekme bölümleri bu yüzden koşmaz.",
+ "diller": {
+  "tr": ""
+ },
+ "gorunum": [
+  390,
+  844
+ ],
+ "bekle_ms": 500,
+ "duzen": [
+  "tr/",
+  "tr/projeler/",
+  "tr/nasil-calisiyorum/",
+  "tr/rota/",
+  "tr/iletisim/",
+  "tr/rehber/",
+  "tr/rehber/takt-zamani-nedir/",
+  "tr/rehber/fine-kinney-risk-analizi/",
+  "tr/rehber/niosh-kaldirma-denklemi/",
+  "tr/rehber/mtbf-mttr-hesaplama/",
+  "tr/rehber/hat-dengeleme-yamazumi/",
+  "tr/rehber/zaman-etudu-nasil-yapilir/",
+  "tr/rehber/monte-carlo-proje-suresi-tahmini/",
+  "tr/rehber/titresim-maruziyeti-hesaplama/",
+  "tr/rehber/is-orneklemesi-nedir/",
+  "tr/rehber/duseyara-nasil-yapilir/",
+  "tr/rehber/rula-nedir-reba-farki/",
+  "tr/rehber/ofis-ergonomisi-rosa/",
+  "en/",
+  "en/how-i-work/"
+ ]
+}
