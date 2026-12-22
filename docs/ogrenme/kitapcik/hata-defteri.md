@@ -10,6 +10,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Birleştirilmiş hücreli raporda toplamlar uyarısız eksik çıktı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/data.js`, `excel/src/Otooz.vba` (22 Aralık 2026)
+**Ne oldu:** İl adı üç vardiya satırına birleştirilmiş raporda İzmir'in yalnız ilk vardiyası sayıldı (7.210). Kalan satırlar "boş" gruba düştü, ekranda uyarı yoktu.
+**Kök neden:** Excel birleştirilmiş hücrenin değerini yalnız ilk hücrede tutar. Okuyucu birleştirme bilgisine bakmıyordu; örnek dosyaların hepsi düz listeydi.
+**Nasıl yakalandı:** İnsanların elindeki türden altı rapor hazırlandı, her biri için doğru cevap ayrı bir betikle dosyadan hesaplandı ve ekranla karşılaştırıldı.
+**Düzeltme:** Birleştirilmiş ve yalnız ilk satırda yazılmış metinler aşağı doldurulur (sayılar doldurulmaz), yapılan iş kullanıcıya yazılır ve geri alınabilir (otopano #6).
+**Kural:** Excel okuyan uygulama düz listeyle değil gerçek rapor biçimleriyle denenir: birleştirilmiş hücre, iki satırlı başlık, yan yana aylar, alt toplam. Beklenen sonuç uygulamanın dışında hesaplanır.
+**Koruma:** `otopano/html/test/rapor.js` ve `otopano/html/test/rapor_beklenen.py` (bağımsız beklenen değer); eklentide `otopano/excel/test/ar/runduz.py` (LibreOffice). Hepsi her PR'da.
+**Türdeş:** Excel okuyan depolar tarandı. ShiftFlow aynı dosyayla denendi: İzmir 60 yerine 10 topluyor; "Aşağı doldur" adımı var ama uyarı yok, düzeltilmedi. Bütçe Sapma, Destek ve Kesit Python'da kodda birleştirme desteği görülmedi, denenmedi. Duruş ve Sırdaş kodunda birleştirme işleniyor.
+**Anahtar:** birleştirilmiş hücre, merge, Excel okuma, eksik toplam, rapor biçimi
+
+### Yaş, puan ve oran toplandı, ayları yan yana duran tablo anlamsız kart verdi
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/data.js`, `html/src/ozet.js`, `excel/src/Otooz.vba` (22 Aralık 2026)
+**Ne oldu:** Özet kartında "Oran %1.182", yaş ve puan toplamı göründü. Ocak, Şubat, Mart sütunları üç ayrı ölçü sayıldı, dönem kıyası yapılmadı. Biten projeler gecikmiş listesindeydi.
+**Kök neden:** Her sayı sütunu toplanabilir sayılıyordu; sütun adındaki anlam (yaş, puan, oran, plan, ay adı) kullanılmıyordu.
+**Nasıl yakalandı:** Altı rapor dosyasıyla yapılan değerlendirmede, ekranı okurken.
+**Düzeltme:** Yaş, puan ve oran ortalanır; yan yana dönemler satıra çevrilir; biten iş gecikmiş sayılmaz (otopano #6).
+**Kural:** Bir sayı toplanmadan önce toplanabilir mi diye sorulur. Aynı veri geniş ve uzun biçimde verildiğinde sonuç aynı çıkmalı.
+**Koruma:** `otopano/html/test/rapor.js` ve `otopano/html/test/hoyrat.js` (rastgele tablolarda geniş = uzun), her PR'da.
+**Türdeş:** Ölçü Eleği ve Kıyas ham tablodan kendiliğinden özet üretmiyor. ShiftFlow'da toplama biçimini kullanıcı seçiyor. Ekranda denenmedi, koda bakıldı.
+**Anahtar:** toplanamayan ölçü, ortalama, oran, geniş tablo, dönem kıyası
+
+### Excel eklentisi düzeltmeleri kullanıcının kendi sayfasına yazıyor, metin sayıları 0 sayıyordu
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `excel/src/Otooz.vba` › `OzCopySheet`, `OzTxtScan` (22 Aralık 2026)
+**Ne oldu:** Eklenti tarih ve boşluk düzeltmelerini kaynak sayfaya yazıyordu; makro sonrası Excel'de geri al çalışmaz. Metin olarak girilmiş sayılar uyarısız 0 toplandı.
+**Kök neden:** Düzeltme, ayrı sayfa açmamak için yerinde yapılmıştı. VBA'da toplama işlevleri metin hücreyi atlar ve bunu bildirmez.
+**Nasıl yakalandı:** Kaynak sayfanın eklentiden önceki ve sonraki hücreleri karşılaştırıldı.
+**Düzeltme:** Düzeltmeler "(temiz)" ya da "(düz)" adlı yeni sayfaya yazılır, metin sayılar sorularak orada çevrilir (otopano #6).
+**Kural:** Eklenti kullanıcının verisini yerinde değiştirmez. Test, kaynak sayfanın hiç değişmediğini de denetler.
+**Koruma:** `otopano/excel/test/ar/runduz.py`: ana sayılar ve değişmeyen kaynak sayfa, LibreOffice'te her PR'da. Gerçek Excel'de henüz denenmedi.
+**Türdeş:** yok: Excel içinde çalışan başka eklentimiz yok; Bütçe Sapma'nın VBA sürümü ayrı şablona yazıyor, denenmedi.
+**Anahtar:** VBA, eklenti, geri alma, metin sayı, kaynak veri
+
 ### Kurumda her gece bütün kayıtlar siliniyordu: demo sıfırlaması kurum kipinde de çalışıyordu
 **Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
 **Nerede:** Emanet kurum kurulum kiti 2026.12.17, `emanet/api.py` › `gunluk_kontrol` (22 Aralık 2026)

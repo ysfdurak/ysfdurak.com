@@ -836,6 +836,33 @@
         "durum": "gerekmez",
         "gerekce": "Portföy projesi değil"
       }
+    },
+    "otopano": {
+      "tur": [
+        "statik",
+        "masaustu"
+      ],
+      "muaf": {
+        "istemci": {
+          "gerekce": "Henüz yayında değil (otopano.ysfdurak.com planlı); depo 22 Aralık 2026'da açıldı",
+          "bitis": "2027-01-31"
+        },
+        "ajan": {
+          "gerekce": "Henüz yayında değil (otopano.ysfdurak.com planlı); depo 22 Aralık 2026'da açıldı. Deponun kendi tarayıcı testleri (html/test/rapor.js, hoyrat.js, sade.js) her PR'da koşuyor",
+          "bitis": "2027-01-31"
+        }
+      },
+      "surumler": [
+        "tarayıcı (tek dosya)",
+        "Excel eklentisi (VBA)"
+      ],
+      "ingilizce": {
+        "durum": "var"
+      },
+      "kurum": {
+        "durum": "yok",
+        "eksik": "Yayından sonra statik kurum paketi"
+      }
     }
   }
 }

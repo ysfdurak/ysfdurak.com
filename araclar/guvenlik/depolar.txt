@@ -28,3 +28,4 @@ ysfdurak.github.io
 kalkan
 sentetik-veri-atolyesi
 tesvik-laboratuvari
+otopano
