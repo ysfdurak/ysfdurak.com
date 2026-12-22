@@ -4,8 +4,10 @@ Bu depo portföy sitesinin yanında bütün projelerin ortak altyapısını taş
 sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/ogrenme/kitapcik/`). Yanıtlar Türkçe.
 
 ## İşe başlarken
-- `docs/ogrenme/kitapcik/hata-defteri.md`: proje adıyla ve işin bölümüyle ara, uyan kuralları işe baştan koy.
-- Yeni hata düzeltilince deftere yaz. Her kayıtta **Koruma** olur (test, betik, tarama kuralı ya da iş akışı);
+- Hata defteri iki yerde: yeni kayıtlar `docs/ogrenme/kitapcik/hata-defteri/` (her kayıt ayrı dosya), arşiv `docs/ogrenme/kitapcik/hata-defteri.md`.
+  Proje adıyla ikisinde birden ara: `grep -rn -i "<proje>" docs/ogrenme/kitapcik/hata-defteri*`. Uyan kuralları işe baştan koy.
+- Yeni hata düzeltilince deftere yaz: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>"` dosyayı açar. Arşive kayıt eklenmez.
+  `hata-defteri.json`, `kitapcik-kalite.json` ve `docs/ALAN_HARITASI.md` üretilir ve depoda tutulmaz; eklemeye çalışma. Her kayıtta **Koruma** olur (test, betik, tarama kuralı ya da iş akışı);
   otomatikleşmiyorsa nedeni yazılır. `python3 tools/hata-defteri-kontrol.py` her PR'da bunu denetler.
 
 ## Claude'un çalışma ortamı (hata defterinin aynı adlı bölümünden)

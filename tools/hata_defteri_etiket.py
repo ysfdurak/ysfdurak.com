@@ -18,6 +18,12 @@ import re
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFTER = os.path.join(KOK, 'docs', 'ogrenme', 'kitapcik', 'hata-defteri.md')
 DIZIN = os.path.join(KOK, 'docs', 'ogrenme', 'kitapcik', 'hata-defteri.json')
+# Yeni kayıtlar (23 Aralık 2026): her kayıt kendi dosyasında. Paralel oturumlar tek dosyanın sonuna yazınca her birleşmede
+# çakışıyordu; ysfdurak.com#577 aynı gece tekrar tekrar ana dalın gerisine düştü. DEFTER arşivdir, yeni kayıt almaz.
+KAYIT_KLASORU = os.path.join(KOK, 'docs', 'ogrenme', 'kitapcik', 'hata-defteri')
+ARSIV_SON = '2026-12-26'   # açık dallar için geçiş payı: bundan sonraki tarihli kayıt arşive yazılamaz
+BOLUM_SATIRI = re.compile(r'^<!-- bolum: (.+?) -->\n')
+DOSYA_ADI = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$')
 ENVANTER = os.path.join(KOK, 'araclar', 'portfoy', 'envanter.json')
 
 ALANLAR = ['proje', 'tarih', 'ciddiyet', 'bulan', 'uygulanir']
@@ -34,6 +40,47 @@ SATIR = re.compile(r'^\*\*Etiket:\*\*\s*(.*)$')
 # olmayan eski kayıtlar için; yeni kayıt her zaman tarihle girer (denetim yeni kayıtta belirsiz tarihi reddetmez ama
 # dizin hepsini ayrı sayar).
 TARIH = re.compile(r'^(\d{4}-\d{2}-\d{2}|belirsiz)$')
+
+
+def bolumler():
+    with open(DEFTER, encoding='utf-8') as f:
+        return re.findall(r'^## (.+)$', f.read(), re.M)
+
+
+def kayit_dosyalari(klasor=KAYIT_KLASORU):
+    """[(dosya adı, metin)], dosya adına göre sıralı (ad tarihle başlar)."""
+    if not os.path.isdir(klasor):
+        return []
+    sonuc = []
+    for ad in sorted(os.listdir(klasor)):
+        if ad.endswith('.md') and ad != 'README.md':
+            with open(os.path.join(klasor, ad), encoding='utf-8') as f:
+                sonuc.append((ad, f.read()))
+    return sonuc
+
+
+def defter_metni(klasor=KAYIT_KLASORU):
+    """Arşiv + ayrı dosyalar, tek metin. Yeni kayıtlar sona eklenir ki eski soru kimlikleri kaymasın."""
+    with open(DEFTER, encoding='utf-8') as f:
+        metin = f.read().rstrip('\n') + '\n'
+    for _, m in kayit_dosyalari(klasor):
+        b = BOLUM_SATIRI.match(m)
+        metin += f'\n## {b.group(1) if b else "Bölümsüz"}\n\n' + BOLUM_SATIRI.sub('', m).strip('\n') + '\n'
+    return metin
+
+
+def denetle_dosyalar(klasor=KAYIT_KLASORU, gecerli_bolum=None):
+    """Ayrı dosyaların biçimi: ad, bölüm satırı, dosyada tek kayıt."""
+    h, gecerli_bolum = [], gecerli_bolum if gecerli_bolum is not None else bolumler()
+    for ad, m in kayit_dosyalari(klasor):
+        if not DOSYA_ADI.match(ad):
+            h.append(f'{ad}: dosya adı YYYY-AA-GG-kisa-ad.md olmalı (küçük harf, rakam, tire)')
+        b = BOLUM_SATIRI.match(m)
+        if not b or b.group(1) not in gecerli_bolum:
+            h.append(f'{ad}: ilk satır <!-- bolum: ... --> olmalı; bölümler: {", ".join(gecerli_bolum)}')
+        if len(re.findall(r'^### ', m, re.M)) != 1:
+            h.append(f'{ad}: dosyada tek kayıt (### başlık) olmalı')
+    return h
 
 
 def projeler():
@@ -124,7 +171,7 @@ def uret(metin):
             'anahtar': [x.strip() for x in a.get('Anahtar', '').split(',') if x.strip()],
         })
     return json.dumps({
-        '_aciklama': 'Üretilen dosya: python3 tools/hata-defteri-dizin.py. Kaynak docs/ogrenme/kitapcik/hata-defteri.md; '
+        '_aciklama': 'Üretilen dosya: python3 tools/hata-defteri-dizin.py. Kaynak docs/ogrenme/kitapcik/hata-defteri/ ve arşiv hata-defteri.md; '
                      'elle düzenleme. Alanlar ve izinli değerler tools/hata_defteri_etiket.py.',
         'kayitlar': kayit,
     }, ensure_ascii=False, indent=1) + '\n'
