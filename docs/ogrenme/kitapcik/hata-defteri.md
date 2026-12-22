@@ -33,6 +33,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ShiftFlow/tests/test_web_satir_siniri.py`, her PR'da.
 **Türdeş:** Yük testinde büyük Excel denenen tek masaüstü proje bu; öbür projelerin Excel okuma sınırına bu işte bakılmadı.
 **Anahtar:** excel, satır sınırı, bellek, openpyxl
+
 ### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
 **Nerede:** Otopano `html/src/denetim.js`, `excel/src/Otodenet.vba` (22 Aralık 2026)
