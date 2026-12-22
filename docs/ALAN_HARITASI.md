@@ -2,7 +2,7 @@
 
 Proje × alan: o alana dair en yeni iz (hata defteri kaydı, ön test kaydı ya da sürekli test). **Boş hücre:** hiç iz yok, sıradaki inceleme buradan seçilir. **–**: alan bu projeye uygulanmaz. Kayıt olmaması "bakılmadı" demek değil, "bakıldığına dair iz yok" demektir. Üretici: `python3 tools/alan-haritasi.py` (elle düzenlenmez).
 
-Boş hücre: **209**
+Boş hücre: **205**
 
 | Proje | Yetki ve rol | İşleyiş (kim ne yapar) | MCP | İçe aktarma | Sayının tanımı | Tarih ve saat | Yük | Yedek ve geri dönüş | Sürüm geçişi | Kurum kurulumu | Erişilebilirlik | Saha cihazı | Benimseme ve ölçüm | Kesinti süreci (operasyon) | Kayıt süresi ve dokunuş (yalın) | Devreye alma ve ayrılış (İK) | Canlı hata izleme (yazılımcı) | Tanım değişince eski rapor (analist) | Bitti tanımı (scrum) | İlk kullanım (UI/UX) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,9 +20,9 @@ Boş hücre: **209**
 | kesit-excel | – | – | 2026-12-19 |   | 2026-12-22 |   | – | – | – | kit hazır |   | – | 2026-12-20 | – |   | – | – |   |   |   |
 | kesit-istatistik | – | – | – |   | 2026-12-19 |   | – | – | – | kit hazır |   | – |   | – |   | – | – |   |   |   |
 | kesit-powerbi | – | – | – |   | 2026-12-18 |   | – | – | – | kit hazır |   | – | 2026-12-20 | – |   | – | – |   |   |   |
-| kesit-python | – | – | – | 2026-12-19 |   |   | – | – | – | kit hazır |   | – |   | – |   | – | – |   |   |   |
-| kesit-sql | – | – | – | 2026-12-19 | 2026-12-19 |   | – | – | – | 2026-12-09 |   | – | 2026-12-19 | – |   | – | – |   |   |   |
-| kiyas | – | – | 2026-12-20 | 2026-12-22 | 2026-12-22 |   | – | – | – | kit hazır |   | – | 2026-12-21 | – |   | – | – |   |   |   |
+| kesit-python | – | – | – | 2026-12-19 |   | 2026-12-22 | – | – | – | kit hazır |   | – |   | – |   | – | – |   |   |   |
+| kesit-sql | – | – | – | 2026-12-19 | 2026-12-19 | 2026-12-22 | – | – | – | 2026-12-09 |   | – | 2026-12-19 | – |   | – | – |   |   |   |
+| kiyas | – | – | 2026-12-20 | 2026-12-22 | 2026-12-22 | 2026-12-22 | – | – | – | kit hazır |   | – | 2026-12-21 | – |   | – | – |   |   |   |
 | measure-sieve | – | – | 2026-12-19 | 2026-12-16 | 2026-12-16 | eski | – | – | – | 2026-12-19 |   | – | 2026-12-21 | – |   | – | – |   |   |   |
 | nabiz | 2026-12-20 | yapıldı | 2026-12-22 | 2026-12-22 | 2026-12-22 | 2026-12-22 | her gece | 2026-12-22 |   | 2026-12-19 |   | 2026-12-18 | 2026-12-20 | 2026-12-18 |   | 2026-12-18 | 2026-12-18 |   |   |   |
 | nabiz-analiz |   |   | 2026-12-19 |   | 2026-12-18 |   | her gece |   |   | 2026-12-18 |   | – |   | – |   |   |   |   |   |   |
@@ -30,7 +30,7 @@ Boş hücre: **209**
 | pusula-is-takip | 2026-12-19 |   | 2026-12-19 | 2026-12-14 | 2026-12-19 | 2026-12-22 | her gece | 2026-12-22 |   | kit hazır |   |   |   |   |   |   | 2026-12-18 |   |   |   |
 | sentetik-veri-atolyesi | – | – | 2026-12-19 |   | 2026-12-15 | 2026-12-15 | – | – | – | kit hazır | 2026-12-14 | – | 2026-12-21 | – |   | – | – |   |   |   |
 | sirdas | – | – | 2026-12-19 | 2026-12-22 | 2026-12-22 | 2026-12-22 | – | – | – | kit hazır | 2026-12-16 | – |   | – |   | – | – |   |   | 2026-12-16 |
-| sorgu-haritasi | – | – | 2026-12-19 | 2026-12-19 | 2026-12-19 |   | – | – | – | kit hazır |   | – | 2026-12-21 | – |   | – | – |   |   |   |
+| sorgu-haritasi | – | – | 2026-12-19 | 2026-12-19 | 2026-12-19 | 2026-12-22 | – | – | – | kit hazır |   | – | 2026-12-21 | – |   | – | – |   |   |   |
 | termin-olasiligi |   |   | 2026-12-22 | 2026-12-22 | 2026-12-22 | 2026-12-22 | her gece | 2026-12-17 |   | 2026-12-15 |   | – | 2026-12-21 | – |   |   |   |   |   |   |
 | tesvik-laboratuvari | – | – | 2026-12-19 | 2026-12-18 | 2026-12-18 |   | – | – | – | kit hazır |   | – | 2026-12-21 | – |   | – | – |   |   |   |
 | video-zaman-etudu | – | – | – | 2026-12-19 | 2026-12-19 |   | – | – |   | kit hazır |   | – | 2026-12-10 | – | 2026-12-22 | – | – |   |   | 2026-12-22 |
@@ -46,7 +46,7 @@ Boş hücre: **209**
 | MCP | 0 |  |
 | İçe aktarma | 5 | kesit-excel, kesit-istatistik, kesit-powerbi, nabiz-analiz, sentetik-veri-atolyesi |
 | Sayının tanımı | 2 | ingilizce-ogrenme-atolyesi, kesit-python |
-| Tarih ve saat | 14 | aday_atolyesi, butce-sapmasi-rapor-otomasyonu, diyalog-atolyesi, ingilizce-ogrenme-atolyesi, kesit-excel, kesit-istatistik, kesit-powerbi, kesit-python, kesit-sql, kiyas, nabiz-analiz, sorgu-haritasi, tesvik-laboratuvari, video-zaman-etudu |
+| Tarih ve saat | 10 | aday_atolyesi, butce-sapmasi-rapor-otomasyonu, diyalog-atolyesi, ingilizce-ogrenme-atolyesi, kesit-excel, kesit-istatistik, kesit-powerbi, nabiz-analiz, tesvik-laboratuvari, video-zaman-etudu |
 | Yük | 0 |  |
 | Yedek ve geri dönüş | 2 | destek-merkezi, nabiz-analiz |
 | Sürüm geçişi | 14 | ShiftFlow, aday_atolyesi, ariza-defteri, diyalog-atolyesi, durus-ergonomi, emanet, ivme-oneri-kaizen, nabiz, nabiz-analiz, otopano, pusula-is-takip, termin-olasiligi, video-zaman-etudu, zimmet |
