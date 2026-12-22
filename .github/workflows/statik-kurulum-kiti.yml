@@ -36,6 +36,11 @@ on:
         required: false
         type: string
         default: KURULUM.md
+      en_buyuk_mb:
+        description: Tek zip için üst sınır (MB); yanlışlıkla giren büyük dosyayı yakalar
+        required: false
+        type: number
+        default: 100
 
 permissions:
   contents: write
@@ -68,7 +73,10 @@ jobs:
               echo "::notice::Yeni sürüm yok (${S:-DURUM.md içinde sürüm yok}); yayın atlandı."; echo "yayimla=hayir" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
-          [ -n "$S" ] || S=$(TZ=Europe/Istanbul date +%Y.%m.%d)
+          if [ -z "$S" ]; then   # tarihli sürüm: aynı gün ikinci yayın .2, .3 … alır
+            G=$(TZ=Europe/Istanbul date +%Y.%m.%d); S=$G; i=2
+            while gh release view "v$S" >/dev/null 2>&1; do S="$G.$i"; i=$((i+1)); done
+          fi
           if gh release view "v$S" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış: DURUM.md sürümünü yükseltin"; exit 1; fi
           test -f "${{ inputs.kurulum }}" || { echo "::error::${{ inputs.kurulum }} yok (şablon: ysfdurak.com/sablonlar/kurulum-kiti/statik/KURULUM.md)"; exit 1; }
           echo "surum=$S" >> "$GITHUB_OUTPUT"; echo "yayimla=evet" >> "$GITHUB_OUTPUT"
@@ -89,7 +97,7 @@ jobs:
           python3 .ortak/araclar/kurulum/statik_paket.py "$KLASOR" "$W" --ad "$AD" --surum "$S" --kurulum "$KURULUM"
           (cd "$RUNNER_TEMP/web" && zip -qr "$C/$D-$S-web.zip" "$D-$S-web")
           git archive --format=zip --prefix="$D-$S/" -o "$C/$D-$S-kaynak.zip" HEAD
-          for z in "$C"/*.zip; do b=$(stat -c %s "$z"); [ "$b" -lt 104857600 ] || { echo "::error::$z çok büyük ($b bayt)"; exit 1; }; done
+          for z in "$C"/*.zip; do b=$(stat -c %s "$z"); [ "$b" -lt $((${{ inputs.en_buyuk_mb }} * 1048576)) ] || { echo "::error::$z çok büyük ($b bayt)"; exit 1; }; done
           (cd "$C" && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
           { echo "Kurum kurulum paketi: tarayıcıda çalışır, sunucu programı gerekmez."; echo
             echo "- **Kurulum:** [$KURULUM](https://github.com/$GITHUB_REPOSITORY/blob/v$S/$KURULUM)"
