@@ -7023,6 +7023,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Her PR'ın testi iki kez koşuyordu
+**Etiket:** proje=aday_atolyesi, butce-sapmasi-rapor-otomasyonu, destek-merkezi, pusula-is-takip, unite-atolyesi, video-zaman-etudu, kesit-powerbi, kesit-python, kesit-sql · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Dokuz deponun test iş akışı, `on:` bölümü (22 Aralık 2026)
+**Ne oldu:** Aynı commit hem dal gönderilince hem PR açılınca sınandı. GitHub aynı anda sınırlı sayıda iş koştuğu için sıra uzadı, birleştirmeler bekledi.
+**Kök neden:** `push:` dalsız yazılmıştı; her dala gönderimde koşar. Yanında `pull_request:` da olunca PR'ın her commit'i iki koşu açar.
+**Nasıl yakalandı:** Uzun beklemenin nedeni aranırken kuyrukta aynı işin iki kez sıralandığı görüldü.
+**Düzeltme:** `push` yalnız ana dalda koşar (aday_atolyesi #88, butce-sapmasi-rapor-otomasyonu #63, destek-merkezi #70, pusula-is-takip #98, unite-atolyesi #17, video-zaman-etudu #64, kesit-powerbi #78, kesit-python #60, kesit-sql #66).
+**Kural:** `pull_request` olan iş akışında `push`'a `branches: [main]` yazılır.
+**Koruma:** `araclar/guvenlik/tara.py` › `actions-cift-kosu` ve `araclar/guvenlik/test_tara.py`; haftalık taramada bütün depolarda.
+**Türdeş:** Bütün depoların 163 iş akışı tarandı; bu dokuzu dışında çıkmadı.
+**Anahtar:** GitHub Actions, push, pull_request, çift koşu, kuyruk
+
 ### Python motoru inerken bağlantı koparsa ekran "yükleniyor"da kalıyordu
 **Etiket:** proje=kesit-python, butce-sapmasi-rapor-otomasyonu, ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=statik
 **Nerede:** Kesit Python `pyworker.js`, Bütçe `demo/worker.js`, ShiftFlow `web/app.js` (22 Aralık 2026)
