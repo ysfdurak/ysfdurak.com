@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | ysfdurak.com | statik, vps | tarayıcı | ✓ var | — gerekmez | 1000 kişi (ortak) | ✓ her gece | ✓ her gece (statik ajan) | — sitede kartı yok |
 | ysfdurak.github.io | statik | tarayıcı | — gerekmez | — gerekmez | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | — sitede kartı yok |
-| aday_atolyesi | worker | tarayıcı, telefon (PWA) | ◐ kısmi | ✓ hazır | k6, depoda (haftalık) | haftalık, yalnız tek | ✓ proje senaryosu | TR+EN |
+| aday_atolyesi | worker | tarayıcı, telefon (PWA) | ◐ kısmi | ✓ hazır | k6, depoda (her gece) | her gece, yalnız tek | ✓ proje senaryosu | TR+EN |
 | ivme-oneri-kaizen | worker | tarayıcı, telefon (PWA), MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | pusula-is-takip | vps | tarayıcı, MCP | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |
 | destek-merkezi | vps, masaustu | tarayıcı, masaüstü (Access istemcisi) | ✓ var | ✓ hazır | 1000 kişi (ortak) | ✓ her gece | ✓ proje senaryosu, yük altında her gece | TR+EN |

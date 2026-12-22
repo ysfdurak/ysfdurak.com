@@ -6733,6 +6733,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Gece ajanı iki uygulamada ekranların bir bölümünü hiç görmedi, iş yeşil bitti (tekrar: çalışmayan denetim)
+**Etiket:** proje=video-zaman-etudu, ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
+**Nerede:** `araclar/ajan/statik_senaryo.py`, `sablonlar/kurum-paketi/yuk/ajan.py`, `.github/workflows/statik-ajan.yml` (22 Aralık 2026)
+**Ne oldu:** Video İş Etüdü'nde Tanım, Ölçüm, Analiz ve İyileştirme sekmeleri örnek etüt açılmadan kilitlidir; genel senaryo örneği açmadığı için bu ekranlar gece hiç gezilmedi. "İçe al…" düğmesi de dosya düğmesi sayılmadığından dosya denemesi yapılmadı. ShiftFlow'da 25 MB'lık dosya sayfayı 11-13 saniye dondurunca dosya denemesi yarıda kaldı.
+**Kök neden:** Senaryo uygulamanın eski ekranına göre yazılmıştı; ajan "kapsam düşük" diye uyarıyordu ama uyarı işi kırmızıya çevirmiyordu.
+**Nasıl yakalandı:** Kullanıcı "gece bütün projeleri deniyor muyuz" diye sordu; son gecenin günlükleri proje proje okundu.
+**Düzeltme:** Menü kilitliyse önce örnek açılır, karşılama turu Esc ile kapatılır, "içe al" tanınır; donma 45 saniyeye kadar beklenip süresiyle bulgu yazılır. Yerelde Video İş Etüdü 3/3 ekran ve 5 uç dosya. ShiftFlow'un donması uygulamada ayrıca düzeltilecek.
+**Kural:** Kapsamı eksik kalan deneme başarılı sayılmaz; uyarı değil kırmızı olur.
+**Koruma:** `test_ajan_hazirlik.py` ("İçe al…" düğmesi ve kapsam eksiğinde kırmızı) ve `statik-ajan.yml`: "(kapsam)" bulgusu işi kırmızı bitirir, `scripts/is-izleme.mjs` üst üste kırmızıda issue açar.
+**Türdeş:** 18 statik sitenin son gece günlüğü tarandı; "(kapsam)" bulgusu yalnız bu ikisindeydi. Aday Atölyesi haftalık deneniyordu, `takvim.txt`'te geceliğe alındı.
+**Anahtar:** ajan, kapsam, gece testi, kilitli sekme, karşılama turu, dosya, donma, statik
+
+### Tek iyi ölçüm siteye sonuç diye yazıldı, sonraki geceler hata verdi
+**Etiket:** proje=ysfdurak.com, emanet · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
+**Nerede:** `src/data/guvence.ts` → emanet `yuk` (22 Aralık 2026)
+**Ne oldu:** Emanet'in kurum kurulumu için "1000 kişide 0,3 saniye, hata yok" yazıldı ve yayımlandı. Aynı koşuldaki sonraki beş ölçümün dördünde isteklerin %1,9 ile %11,1'i hata verdi.
+**Kök neden:** Düzeltmeden sonraki ilk iyi ölçüm yeterli sayıldı; ölçümün geceden geceye oynayıp oynamadığına bakılmadı.
+**Nasıl yakalandı:** Gece günlükleri proje proje okunurken.
+**Düzeltme:** Metin kötü sonucu yazıyor; ölçümlerin hepsi `guvence.ts` başındaki kaynak notunda.
+**Kural:** Siteye yazılacak yük sonucu en az üç geceye dayanır; geceler tutmuyorsa kötüsü yazılır.
+**Koruma:** `scripts/iddialar.test.mjs`: Emanet'in kurum kipi üç gece temiz olmadan metinden hata oranı çıkarılamaz (elle değiştirilen test bilinçli karar ister). Üç gece kuralının tamamı otomatik değil: sonuçlar iş günlüğünde durur, siteye aktarımı elle.
+**Türdeş:** Öteki sunucu projelerinin 21 Aralık gecesi okundu; sitede yazanla çelişen yok. Emanet demosu komşu kipinde 99 ms / 0, tek kipte 979 ms / %0,35 verdi. Üç gecelik karşılaştırma öteki projelerde henüz yapılmadı.
+**Anahtar:** yük testi, tek ölçüm, dalgalanma, Emanet, kurum kipi, site iddiası
+
 ### Kurulum kılavuzları çalışan veritabanını tar ile kopyalatıyordu: yedek bozuk çıkabiliyordu
 **Etiket:** proje=ortak, kalkan, zimmet, nabiz, ariza-defteri, pusula-is-takip, diyalog-atolyesi · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
 **Nerede:** `sablonlar/kurulum-kiti/sunucu/KURULUM.md` ve ondan üretilen kılavuzlar (22 Aralık 2026)

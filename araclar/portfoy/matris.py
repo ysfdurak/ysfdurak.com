@@ -50,9 +50,9 @@ def main():
             adlar = [y for y in yuk if not y.startswith('depo:')]
             gecede = [y for y in adlar if y in gece]
             yk = ('1000 kişi (ortak)' if any(y in olculur for y in adlar) else 'yalnız komşu olarak açılır (kendi senaryosu yok)') if adlar \
-                else ('k6, depoda (haftalık)' if yuk else '✗ yok')
+                else ('k6, depoda (her gece)' if yuk else '✗ yok')
             gc = ('✓ her gece' + (' · kurum kipi de' if any(y.endswith('-kurum') for y in gecede) else '')) if gecede \
-                else ('✓ komşu olarak her gece' if adlar else 'haftalık, yalnız tek' if yuk else '✗')
+                else ('✓ komşu olarak her gece' if adlar else 'her gece, yalnız tek' if yuk else '✗')
         else:
             yk, gc = 'istemci performansı (her gün)', '— (sunucusuz)'
         a = b.get('ajan')

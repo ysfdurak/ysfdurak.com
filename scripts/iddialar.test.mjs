@@ -37,6 +37,12 @@ test('Nasıl çalışıyorum: ölçülen, pilot ve tarayıcı sayıları veriden
   for (const p of sunucuda) assert.notEqual(GUVENCE[p.slug].yuk.durum, 'bilgi', `${p.slug}: sunucuda çalışıyor, "yük testi gerekmez" yazamaz`);
 });
 
+test('Her proje kullanıcı gibi denenir; Emanet kurum kipinin hatası gizlenmez', () => {
+  for (const [slug, g] of Object.entries(GUVENCE)) assert.equal(g.deneme?.durum, 'gecti', slug);
+  // Üst üste üç gece temiz çıkmadan bu satır ve metin değişmez (22 Aralık 2026: tek iyi ölçüm "hata yok" diye yayımlanmıştı)
+  assert.match(GUVENCE.emanet.yuk.tr, /kurum kurulumu.*%11’i hata verdi/);
+});
+
 test('Rota ile Projeler aynı kümeyi gösterir; pilot metni demo sözü vermez', () => {
   for (const k of rota.filter((x) => x.proje && x.kume)) assert.equal(k.kume, PROJECTS.find((p) => p.slug === k.proje).category, k.id);
   const s = oku('src/components/RotaPage.astro');

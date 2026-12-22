@@ -347,7 +347,7 @@ class Ajan:
             f.write(satir * (25_000_000 // len(satir)))
         return k
 
-    TETIK = re.compile(r"dosya|içe aktar|yükle|seç|\baç\b|import|open|upload|browse", re.I)
+    TETIK = re.compile(r"dosya|[iİ]çe a(ktar|l)|yükle|seç|\baç\b|import|open|upload|browse", re.I)
 
     def dosya_tetikleri(self, sayfa):
         """Dosya seçiciyi açan öğeler. Gizli <input type=file> çoğunlukla bir düğmenin tıklamasıyla, o anda eklenen
@@ -396,7 +396,16 @@ class Ajan:
                                        beklenen="Boyut/oran sınırı ile reddedilmeli ya da işçide (worker) işlenmeli")
                             break
                         sayfa.wait_for_timeout(1500)
-                        sonra = sayfa.locator("body").inner_text(timeout=5000)
+                        t1 = time.time()  # donma geç de başlayabilir (dosya önce okunur, sonra çözümlenir): 5 sn'de kesmek personayı yarıda bırakıyordu
+                        try:
+                            sonra = sayfa.locator("body").inner_text(timeout=45000)
+                        except PwError:
+                            self.bulgu("yüksek", "dosya", f"{yol.name} seçilince sayfa 45 sn yanıt vermedi ({rol}/{ad} · {tetik})", sayfa,
+                                       beklenen="Boyut/oran sınırı ile reddedilmeli ya da işçide (worker) işlenmeli")
+                            break
+                        if time.time() - t1 > 5:
+                            self.bulgu("orta", "dosya", f"{yol.name} seçilince sayfa {time.time() - t1:.0f} sn dondu ({rol}/{ad} · {tetik})", sayfa,
+                                       beklenen="Sınır dosya çözümlenmeden önce denetlenmeli ya da iş işçide (worker) yapılmalı")
                         self.ekran_denetle("dosya", sayfa, f"{rol}/{ad}/{tetik}/{yol.name}")
                         denenen += 1
                         if yol.name not in ("bos.xlsx", "bozuk.xlsx", "bomba.xlsx"):
