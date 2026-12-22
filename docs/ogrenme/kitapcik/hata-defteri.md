@@ -10252,3 +10252,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ysfdurak.com/araclar/claude/test_pr.sh` (her PR'da): `DEPO` klasörün deposundan farklıyken `birlestir` durmalı; düzeltmesiz betikle kırmızı olduğu denendi.
 **Türdeş:** yok: PR açma ve birleştirme yalnız bu betikten geçiyor; öteki depolarda kendi kopyası yok (hepsi ysfdurak.com'daki betiği çağırır).
 **Anahtar:** pr.sh, DEPO, yanlış depo, birleştirme, PR numarası, Claude'un çalışma ortamı
+
+### Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=orta · bulan=ci · uygulanir=hepsi
+**Nerede:** otopano · kök `dist/Otopano.html`, `dist/Otopano.bas`; `html/build.py`, `excel/build_vba.py`
+**Ne oldu:** Depo GitHub'a ilk kez gönderildiğinde "Derleme ve güvenlik kontrolü" kırmızı çıktı: kök `dist/` 2 Aralık'tan kalmaydı (HTML'de arşiv modülü yoktu), derlenen `html/dist` ve `excel/dist` ise günceldi. Kullanıcıya gönderilen dosyalar doğruydu; depoda indirilebilir duran kopya eskiydi. Aynı eski taban, sonradan açılan üç Dependabot PR'ını da kırmızı yaptı.
+**Kök neden:** Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı.
+**Nasıl yakalandı:** GitHub Actions ilk push'ta (`cmp html/dist/Otopano.html dist/Otopano.html` farklı).
+**Düzeltme:** Kök `dist/` eşitlendi; iki derleme betiği kök kopyayı da yazıyor (otopano PR #1). Dependabot PR'ları güncel main'e alınıp yeniden derlendi.
+**Kural:** Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur.
+**Koruma:** otopano `.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da.
+**Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).
+**Anahtar:** dist, derlenmiş kopya, eski dosya, ilk push, CI kırmızı, Dependabot, cmp
