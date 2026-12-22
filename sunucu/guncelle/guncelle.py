@@ -20,10 +20,15 @@ Kurallar:
   yenisi gelene kadar yeniden denenmez.
 - sunucu/altyapi/ (Caddy, PostgreSQL) değiştiyse bütün kurulumlar durur ve haber verilir: her kurulum betiği Caddy'yi
   yeniden başlattığından bozuk bir Caddyfile bütün siteleri düşürürdü. Altyapıyı elle kurunca kendiliğinden açılır.
+- Gece takvimi (sunucu/tetik/takvim.txt) değişince kendiliğinden yerine konur; tetikçi okuyamıyorsa eskisi kalır ve haber
+  verilir. Tetikçinin programı (tetik.py) elle kurulur.
 - Aynı anda tek tur çalışır (kilit); projeler sırayla kurulur.
 """
 import datetime as dt
 import fcntl
+import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import os
 import subprocess
@@ -39,6 +44,8 @@ EV = os.environ.get('GUNCELLE_EV', f'/home/{KULLANICI}')
 API = os.environ.get('GUNCELLE_API', 'https://api.github.com').rstrip('/')
 SAHIP = os.environ.get('GUNCELLE_SAHIP', 'ysfdurak')
 SITE = 'ysfdurak.com'
+TETIK = os.environ.get('GUNCELLE_TETIK', '/usr/local/bin/ysf-tetik')
+TAKVIM = os.environ.get('GUNCELLE_TAKVIM', '/usr/local/share/ysf-tetik/takvim.txt')
 CI_YOKSA_DK = 10          # hiç test koşusu yoksa bu kadar bekle
 CI_UZUN_DK = 60           # testler bundan uzun sürerse bir kez haber ver
 SAGLIK_SN = 240           # kurulumdan sonra 'healthy' için en çok bekleme
@@ -48,7 +55,7 @@ ILGISIZ = ('kurulum-kiti', 'surum', 'windows-paket', 'mcp-kayit', 'publish-pages
 KOTU_SONUC = {'failure', 'timed_out', 'startup_failure', 'action_required'}
 ALTYAPI = ('sunucu/altyapi/',)
 # Sunucuya kopyalanıp kurulan araçlar: değişince elle kurulum gerekir (kurulumları durdurmaz, haber verir)
-ELLE = ('sunucu/guncelle/', 'sunucu/tetik/', 'sunucu/nobetci.sh', 'sunucu/yedek.sh', 'sunucu/yedek-sifrele.sh',
+ELLE = ('sunucu/guncelle/', 'sunucu/tetik/tetik.py', 'sunucu/nobetci.sh', 'sunucu/yedek.sh', 'sunucu/yedek-sifrele.sh',
         'sunucu/geri-yukleme-provasi.sh', 'sunucu/kurulum-guncelle.sh', 'sunucu/kurulum-tetik.sh',
         'sunucu/kurulum-nobetci.sh', 'sunucu/kurulum-kalp.sh', 'sunucu/kurulum-prova.sh')
 
@@ -350,6 +357,43 @@ def site_guncelle(d):
     return True
 
 
+def takvim_kur(d):
+    """Birleşen takvim değişikliğini tetikçiye taşır (22 Aralık 2026: yeni gece testi, betik elle çalıştırılana dek başlamıyordu)."""
+    if not (os.path.isfile(TETIK) and os.path.isfile(TAKVIM)):
+        return 'tetikçi kurulu değil'
+    yeni_yol = os.path.join(EV, SITE, 'sunucu', 'tetik', 'takvim.txt')
+    try:
+        with open(yeni_yol, 'rb') as f:
+            yeni = f.read()
+        with open(TAKVIM, 'rb') as f:
+            eski = f.read()
+    except OSError as e:
+        return f'okunamadı: {e}'
+    if yeni == eski:
+        return 'güncel'
+    kimlik = hashlib.sha256(yeni).hexdigest()[:12]
+    gecici = TAKVIM + '.yeni'
+    with open(gecici, 'wb') as f:
+        f.write(yeni)
+    os.chmod(gecici, 0o644)
+    try:  # sunucuda kurulu tetikçinin kendi okuyucusuyla denenir
+        yukleyici = importlib.machinery.SourceFileLoader('ysf_tetik', TETIK)
+        m = importlib.util.module_from_spec(importlib.util.spec_from_loader('ysf_tetik', yukleyici))
+        yukleyici.exec_module(m)
+        n = len(m.takvim_oku(gecici))
+        if not n:
+            raise ValueError('takvimde satır yok')
+    except Exception as e:
+        os.remove(gecici)
+        gunluk(f'TAKVİM KURULMADI {kimlik}: {e}')
+        bir_kez(d, f'takvim-bozuk/{kimlik}', 'Gece takvimi okunamadı, eskisi kullanılıyor', str(e)[:300])
+        return 'bozuk'
+    os.replace(gecici, TAKVIM)
+    gunluk(f'TAKVİM {kimlik} kuruldu ({n} satır)')
+    haber('Gece takvimi güncellendi', f'{n} satır.', oncelik=2)
+    return 'kuruldu'
+
+
 def eski_kayit(gun):
     klasor = os.path.join(KOK, 'kayit')
     sinir = time.time() - gun * 86400
@@ -372,6 +416,10 @@ def tur():
     if not site_guncelle(d):
         durum_yaz(d)
         return 0
+    try:
+        takvim_kur(d)
+    except Exception as e:  # takvim hatası kurulumları durdurmasın
+        gunluk(f'HATA takvim: {type(e).__name__}: {e}')
     for p in projeler_oku():
         try:
             proje_turu(d, p)

@@ -91,7 +91,7 @@ jobs:
             --cikti sonuc --sure 900 --personalar "$P" --etiket "${{ matrix.site.ad }} · statik" | tee sonuc.txt
           kod=${PIPESTATUS[0]}
           grep -E '^(BULGU|ÖZET)' sonuc.txt >> "$GITHUB_STEP_SUMMARY" || true
-          [ "$kod" = 0 ] || echo "::warning::${{ matrix.site.ad }}: ajan kritik/yüksek bulgu buldu"
+          [ "$kod" = 0 ] || { echo "::error::${{ matrix.site.ad }}: ajan kritik/yüksek bulgu buldu"; exit 1; }
           # Ekranlara ulaşamayan ajan "temiz" sayılmaz: iş kırmızı biter, is-izleme issue açar (22 Aralık 2026)
           if grep -q '(kapsam)' sonuc.txt; then echo "::error::${{ matrix.site.ad }}: ajan ekranların hepsine ulaşamadı (senaryo eskimiş olabilir)"; exit 1; fi
       - uses: actions/upload-artifact@v7

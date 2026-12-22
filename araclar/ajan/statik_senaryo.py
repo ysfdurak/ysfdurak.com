@@ -51,7 +51,27 @@ def gez(sayfa):
     if any(menu.nth(i).is_disabled() for i in range(min(menu.count(), 5))):
         ornegi_ac(sayfa)
     for i in range(1, min(menu.count(), 5)):
+        if menu.count() <= i:   # ekran değişince menü kısalabilir
+            break
         menu.nth(i).click()
+        sayfa.wait_for_timeout(800)
+    acilir_menu(sayfa)
+
+
+def acilir_menu(sayfa):
+    """Telefonda ekranlar bir "Menü" düğmesinin açtığı panelde durabilir (Depo simülasyonu): panelin kendisi nav/aside değil."""
+    dugme = sayfa.locator("button[aria-haspopup][aria-controls]:visible").filter(has_text=re.compile(r"men[üu]", re.I)).first
+    if not dugme.count():
+        return
+    panel = sayfa.locator("#" + dugme.get_attribute("aria-controls"))
+    for i in range(4):
+        dugme.click()
+        sayfa.wait_for_timeout(300)
+        kalem = panel.locator("button:visible, a:visible")
+        if kalem.count() <= i:
+            sayfa.keyboard.press("Escape")
+            return
+        kalem.nth(i).click()
         sayfa.wait_for_timeout(800)
 
 

@@ -131,6 +131,37 @@ class McpHataOrani(unittest.TestCase):
         self.assertFalse(self.ozet(0.01)[0])
 
 
+class YukteHata(unittest.TestCase):
+    """Emanet kurum, 21 Aralık 2026: isteklerin %11'i hata verdi, gece işi yeşil bitti."""
+
+    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, proje))
+            os.mkdir(os.path.join(t, "ajan"))
+            json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": 2, "p99_ms": 3, "hata": int(oran * 1000), "hata_orani": oran, "uclar": {}},
+                      open(os.path.join(t, proje, "oynat.json"), "w"))
+            json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "komsu", "HEDEF": "termin", "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return sorted(f for f in os.listdir(t) if f.startswith("hatali-"))
+
+    def test_hedefte_yuzde_birden_cok_hata_kirmizi(self):
+        self.assertEqual(self.isaretler(0.111), ["hatali-termin.txt"])
+        self.assertEqual(self.isaretler(0.0035), [])
+
+    def test_komsu_ve_zorlama_denemesi_sayilmaz(self):
+        self.assertEqual(self.isaretler(0.111, proje="nabiz"), [])
+        self.assertEqual(self.isaretler(0.111, kullanici=3000), [])
+
+    def test_ajanin_agir_bulgusu_kirmizi(self):
+        self.assertEqual(self.isaretler(0, agir=1), ["hatali-termin-ajan.txt"])
+
+    def test_calistir_isareti_okuyup_kirmizi_biter(self):
+        kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
+        self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
+
+
 class Dallar(unittest.TestCase):
     """calistir.sh dal_bul: "emanet=dal" aynı depodan açılan emanet-kurum kaydına da uygulanır (21 Aralık 2026: kurum
     kaydı sessizce ana dalla ölçülmüştü)."""
