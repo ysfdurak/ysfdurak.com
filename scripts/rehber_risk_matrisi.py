@@ -13,9 +13,9 @@ ORNEK = {
     "A": ((3, 6, 40), (0.5, 6, 40), (3, 5)),
     "B": ((6, 10, 7), (1, 6, 7), (4, 3)),
     "C": ((3, 6, 15), (0.5, 6, 15), (3, 4)),
-    "D": ((0.5, 10, 40), (0.2, 10, 40), (2, 5)),
+    "D": ((3, 6, 40), (0.5, 6, 40), (3, 5)),
     "E": ((6, 6, 3), (1, 6, 3), (4, 2)),
-    "F": ((3, 3, 7), (1, 3, 7), (3, 3)),
+    "F": ((3, 6, 7), (1, 6, 7), (3, 3)),
 }
 DIL = {"tr": ("Şiddet", "Olasılık", ["Katlanılabilir (1–6)", "Orta (8–12)", "Önemli (15–20)", "Katlanılamaz (25)"], "fine-kinney/l-tipi-matris.svg"),
        "en": ("Severity", "Probability", ["Tolerable (1–6)", "Moderate (8–12)", "Substantial (15–20)", "Intolerable (25)"], "en/risk-matrix-5x5.svg")}
@@ -36,8 +36,9 @@ def ciz(dil):
             zemin, yazi = RENKLER[sinif(p * s)]
             x, y = x0 + (s - 1) * w, y0 + (p - 1) * h
             o += [f'<rect x="{x + 2}" y="{y + 2}" width="{w - 4}" height="{h - 4}" rx="6" fill="{zemin}"/>', yaz(x + 12, y + 24, str(p * s), f'fill="{yazi}" font-size="17"')]
-            for k in [k for k, v in ORNEK.items() if v[2] == (p, s)]:
-                o += [f'<circle cx="{x + w - 22}" cy="{y + h - 22}" r="14" fill="#1e293b"/>', yaz(x + w - 22, y + h - 16, k, ORTA + f' {KALIN} fill="#fff" font-size="16"')]
+            for n, k in enumerate(k for k, v in ORNEK.items() if v[2] == (p, s)):
+                cx = x + w - 22 - n * 30  # aynı hücrede birden çok tehlike yan yana
+                o += [f'<circle cx="{cx}" cy="{y + h - 22}" r="14" fill="#1e293b"/>', yaz(cx, y + h - 16, k, ORTA + f' {KALIN} fill="#fff" font-size="16"')]
     for i, ad in enumerate(adlar):
         x, y = 84 + i % 2 * 225, 396 + i // 2 * 30
         o += [f'<rect x="{x}" y="{y - 14}" width="18" height="18" rx="4" fill="{RENKLER[i][0]}"/>', yaz(x + 26, y + 1, ad, 'font-size="16"')]
