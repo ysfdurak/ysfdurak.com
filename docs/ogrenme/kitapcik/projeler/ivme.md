@@ -1,6 +1,6 @@
 # İvme proje dosyası
 
-İvme bir çalışan önerisi ve kaizen yönetim sistemi: öneriden ödüle tek akış. Şirketindeki sistemin sorunlarını gördün ve "bir öneri sistemi nasıl olmalı" sorusuna, şirkete ait hiçbir şey içermeyen genel bir ürünle cevap verdin. Kaynaklar: ivme `docs/PROJE_REHBERI.md`, `docs/MCP_REHBERI.md`, `kurulum/KURULUM.md`. Canlı: ivme.ysfdurak.com (TR), ivme-en.ysfdurak.com (EN).
+İvme bir çalışan önerisi ve kaizen yönetim sistemi: öneriden ödüle tek akış. Şirketindeki sistemin sorunlarını gördün ve "bir öneri sistemi nasıl olmalı" sorusuna, şirkete ait hiçbir şey içermeyen genel bir ürünle cevap verdin. Kaynaklar: ivme `docs/PROJE.md`, `docs/MCP_REHBERI.md`, `kurulum/KURULUM.md`. Canlı: ivme.ysfdurak.com (TR), ivme-en.ysfdurak.com (EN).
 
 
 ## Bir bakışta

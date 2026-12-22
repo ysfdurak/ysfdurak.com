@@ -72,7 +72,7 @@ Acil açık bulunmadı.
 **Ön test (Claude, Yusuf'un bulgularını görmeden):**
 
 0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
-0b. **İşleyiş turu (19 Aralık 2026, kullanıcı kararı):** Testten önce, çok kullanıcılı projede Claude koddan tek sayfalık "kim ne yapar" tablosu çıkarır (`on-test/isleyis/<proje>.md`, şablon `sablonlar/isleyis-turu.md`), Yusuf alan gözüyle düzeltir (proje başına ~10 dk). Sütunlar: iş · sahibi (hat ve rol, `docs/ROLLER.md`) · gece, izin, ayrılışta kim · onaylayan ve onay gecikirse kime çıkar · veri nereden gelir, kim güncel tutar (çift giriş var mı) · ekrandaki sayının tanımı ve kurumdaki karşılığı · tek depo mu, çok depoda nasıl ayrılır. Ders: vardiya amiri üç uygulamada işin sahibi diye kurulmuştu, testler yakalamadı çünkü kod tutarlı biçimde yanlıştı (hata defteri). Düzeltme gerekirse 4. adımdaki gibi önce konuşulur. Sıra: Kalkan, Nabız, Arıza Defteri, Zimmet, Emanet, Pusula, İvme, Destek.
+0b. **İşleyiş turu (19 Aralık 2026, kullanıcı kararı):** Testten önce, çok kullanıcılı projede Claude koddan tek sayfalık "kim ne yapar" tablosu çıkarır (`on-test/isleyis/<proje>.md`, şablon `sablonlar/isleyis-turu.md`), Yusuf alan gözüyle düzeltir (proje başına ~10 dk). Sütunlar: iş · sahibi (hat ve rol, `docs/ROLLER.md`) · gece, izin, ayrılışta kim · onaylayan ve onay gecikirse kime çıkar · veri nereden gelir, kim güncel tutar (çift giriş var mı) · ekrandaki sayının tanımı ve kurumdaki karşılığı · tek depo mu, çok depoda nasıl ayrılır. Ders: vardiya amiri üç uygulamada işin sahibi diye kurulmuştu, testler yakalamadı çünkü kod tutarlı biçimde yanlıştı (hata defteri). Düzeltme gerekirse 4. adımdaki gibi önce konuşulur. Sıra: Kalkan, Nabız, Arıza Defteri, Zimmet, Emanet, Pusula, İvme, Destek. **Durum (22 Aralık 2026):** sekizinin tablosu koddan yazıldı, Yusuf'un düzeltmesini bekliyor.
 0c. **Kör testte konuşulacak açık sorular (proje satırına geçmeden önce Yusuf'la):**
    - **Zimmet:** El terminali, telsiz ve forklift anahtarı zimmetini kim takip eder: idari hat (vardiya amiri) mi, operasyon (takım lideri) mi? Hasarlı forkliftin yeniden kullanıma açılması teknik bakımın kararı mı? Vardiya başı kontrol listesinde maddeler sahada tek tek bakılıyor mu, "hepsi evet" mi deniyor (kanıt isteyen madde: değer girme ya da QR okutma)?
    - **Nabız:** Vardiya kontrolünde aynı "hepsi evet" sorusu. Gece kapatılan etiketin onayı sabaha kalıyor (mühendislik yöneticisi gündüz): sahada doğru mu?
@@ -98,7 +98,7 @@ Acil açık bulunmadı.
 
 8. **Saha turu:** kendi senaryoları, sınırsız.
 9. **Tamamlama (Claude):** Yusuf'un bulgularından çıkan "bunu da denemedik" testleri, hoyrat test.
-10. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu. **Belge koşulu (19 Aralık 2026):** projenin dokümanı tek adla `docs/PROJE.md`'dedir (PROJE_REHBERI, GELISTIRME, DEGISIKLIKLER_VE_KOD_REHBERI, kararlar gibi dağınık dosyalar buraya taşınır, eski adlara verilen bağlantılar düzeltilir) ve Hâkimiyet kitapçığı (`docs/ogrenme/kitapcik/projeler/<proje>.md` + `kitapcik-proje-<proje>.json`, yoksa yazılıp `kitap/projeler.json`'a eklenir) ile birlikte günceldir. İkisi güncel değilse kör test "bitti" yazılmaz. 19 Aralık sayımı: kitapçık yalnız Duruş, Emanet, İvme, Ölçü Eleği'nde var; `PROJE.md` yok ya da eski adda: Destek, Duruş, Sırdaş, Kıvılcım, Aday, Kesit SQL/Python/Power BI.
+10. **Kapanış:** bulgular deftere işlenmiş, düzeltmeler PR'da, proje satırı dolu. **Belge koşulu (19 Aralık 2026):** projenin dokümanı tek adla `docs/PROJE.md`'dedir (PROJE_REHBERI, GELISTIRME, DEGISIKLIKLER_VE_KOD_REHBERI, kararlar gibi dağınık dosyalar buraya taşınır, eski adlara verilen bağlantılar düzeltilir) ve Hâkimiyet kitapçığı (`docs/ogrenme/kitapcik/projeler/<proje>.md` + `kitapcik-proje-<proje>.json`, yoksa yazılıp `kitap/projeler.json`'a eklenir) ile birlikte günceldir. İkisi güncel değilse kör test "bitti" yazılmaz. 22 Aralık sayımı: kitapçık Duruş, Emanet, İvme, Ölçü Eleği, Nabız, Zimmet, Kalkan ve Arıza Defteri'nde var (`docs/ogrenme/kitapcik/projeler/`); çok kullanıcılılarda kalan Pusula ve Destek. `PROJE.md` adı İvme, Kalkan, Zimmet ve Destek'te düzeltildi. Eski adda: Duruş, Sırdaş (`GELISTIRME.md`), Kıyas, Ölçü Eleği, Sorgu Haritası, Sentetik Veri, Teşvik, Zaman Etüdü, Kesit Excel (`PROJE_REHBERI.md`). Hiç yok: Aday, Kıvılcım, WDL (`05-proje-rehberi.md`), Kesit SQL, Python, Power BI ve İstatistik.
 
 **Deftere yazım:** Her bulgu kayıt olarak girerken başlığın altına `**Etiket:**` satırı alır (`bulan` kör testte `kor-test-saha`, `kor-test-yeni-kullanici`, `tamamlama` ya da `on-kontrol`); biçim defterin girişinde.
 
@@ -225,7 +225,16 @@ Sıra: yalın ölçüm (şablon + ilk üç saha projesi: Zimmet, Nabız, Kalkan)
 | 5 | MCP kapısı | 2 | Kişiye bağlı anahtar, veri notu, kesilen yanıtta toplam, bilinmeyen değerde hata, çift kayıt penceresi |
 | 6 | Rol ve yetki | – | `docs/ROLLER.md` tablosu, kapsam, PIN doğrulaması |
 
-**Durum (21 Aralık 2026):** Paket 1 (içe aktarma) hazır: `sablonlar/ice-aktarma/` (JS `ice-aktarma.mjs` ve Python `ice_aktarma.py`, sürüm 1.0.0; iki uygulama aynı vaka dosyasıyla sınanıyor, CI'da). Kopyalar `esitle.sh` ile; `kopya-sapma` kuralı kopyayı `lib/` altında da izliyor. **Sıradaki:** projeleri pakete taşımak (henüz hiçbiri taşınmadı). Taşıma sırası kör test sırası; tohum kodun alındığı projeler (Kıyas, ShiftFlow, Termin, Destek, İvme, Kalkan, WDL) kendi içe aktarma kodunu silip paketi kullanır, projeye özgü doğrulama projede kalır. Sonra paket 2 (arayüz parçaları).
+**Durum (22 Aralık 2026):** Paket 1 (içe aktarma, `sablonlar/ice-aktarma/`, sürüm 1.0.0) hazır ve yayılıyor; JS ve Python aynı vaka dosyasıyla sınanıyor. Kopyayı `kopya-sapma` kuralı izliyor.
+
+| Proje | Paket 1 |
+|---|---|
+| Sırdaş, Emanet, Destek | Taşındı (21–22 Aralık) |
+| Nabız, Arıza Defteri, Kalkan, Aday | Taşındı, PR'da (22 Aralık) |
+| Termin, Kesit Excel (MCP) | Sırada: okuma hatası duruyor. Termin'de "1.500" kararı gerekiyor (bugün uyarıyla 1,5; paket tahmin etmez, sorar) |
+| İvme, WDL, Kıyas, Teşvik, ShiftFlow | Okuyucusu doğru; kör testlerinde taşınır, projeye özgü doğrulama projede kalır |
+
+Paket 2–6 başlamadı; `sablonlar/ortak-arayuz` yalnız renk ve yazı değerlerini taşır, sayı alanı ve boş durum parçaları yok. **Sıradaki:** paket 2 (arayüz parçaları).
 
 **Kural:** Ortak pakette olan bir konuda proje içinde ayrı kod yazılmaz; hata önce pakette düzeltilir, sonra `esitle.sh` ile yayılır.
 
