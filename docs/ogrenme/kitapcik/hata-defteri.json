@@ -22736,6 +22736,32 @@
     "PR numarası",
     "Claude'un çalışma ortamı"
    ]
+  },
+  {
+   "sira": 935,
+   "baslik": "Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı",
+   "bolum": "Claude'un çalışma ortamı",
+   "proje": [
+    "otopano"
+   ],
+   "tarih": "2026-12-22",
+   "ciddiyet": "orta",
+   "bulan": "ci-test",
+   "uygulanir": [
+    "hepsi"
+   ],
+   "tekrar": false,
+   "kural": "Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur.",
+   "koruma": "`otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da.",
+   "anahtar": [
+    "dist",
+    "derlenmiş kopya",
+    "eski dosya",
+    "ilk push",
+    "CI kırmızı",
+    "Dependabot",
+    "cmp"
+   ]
   }
  ]
 }

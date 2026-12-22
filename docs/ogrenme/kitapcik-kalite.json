@@ -68282,6 +68282,79 @@
           "alinti": "### pr.sh başka depo için çalıştırıldı, klasörün deposundaki aynı numaralı PR'a gitti"
         }
       ]
+    },
+    {
+      "id": "kq-hata-defteri-935",
+      "tur": "yaz",
+      "soru": "Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+      "cevap": "Ne oldu: Depo GitHub'a ilk kez gönderildiğinde \"Derleme ve güvenlik kontrolü\" kırmızı çıktı: kök `dist/` 2 Aralık'tan kalmaydı (HTML'de arşiv modülü yoktu), derlenen `html/dist` ve `excel/dist` ise günceldi. Kullanıcıya gönderilen dosyalar doğruydu; depoda indirilebilir duran kopya eskiydi. Aynı eski taban, sonradan açılan üç Dependabot PR'ını da kırmızı yaptı. Kök neden: Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı. Düzeltme: Kök `dist/` eşitlendi; iki derleme betiği kök kopyayı da yazıyor (otopano PR #1). Dependabot PR'ları güncel main'e alınıp yeniden derlendi. Kural: Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur. Koruma: `otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da. **Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).",
+      "ozet": {
+        "konu": "Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı",
+        "arka": "**Nerede:** otopano · kök `dist/Otopano.html`, `dist/Otopano.bas`; `html/build.py`, `excel/build_vba.py`\n\n**Ne oldu:** Depo GitHub'a ilk kez gönderildiğinde \"Derleme ve güvenlik kontrolü\" kırmızı çıktı: kök `dist/` 2 Aralık'tan kalmaydı (HTML'de arşiv modülü yoktu), derlenen `html/dist` ve `excel/dist` ise günceldi. Kullanıcıya gönderilen dosyalar doğruydu; depoda indirilebilir duran kopya eskiydi. Aynı eski taban, sonradan açılan üç Dependabot PR'ını da kırmızı yaptı.\n\n**Kök neden:** Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı.\n\n**Nasıl yakalandı:** GitHub Actions ilk push'ta (`cmp html/dist/Otopano.html dist/Otopano.html` farklı).\n\n**Düzeltme:** Kök `dist/` eşitlendi; iki derleme betiği kök kopyayı da yazıyor (otopano PR #1). Dependabot PR'ları güncel main'e alınıp yeniden derlendi.\n\n**Kural:** Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur.\n\n**Koruma:** `otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da.\n**Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).",
+        "nerede": "otopano · kök `dist/Otopano.html`, `dist/Otopano.bas`; `html/build.py`, `excel/build_vba.py`",
+        "ne": "Depo GitHub'a ilk kez gönderildiğinde \"Derleme ve güvenlik kontrolü\" kırmızı çıktı: kök `dist/` 2 Aralık'tan kalmaydı (HTML'de arşiv modülü yoktu), derlenen `html/dist` ve `excel/dist` ise günceldi. Kullanıcıya gönderilen dosyalar doğruydu; depoda indirilebilir duran kopya eskiydi. Aynı eski taban, sonradan açılan üç Dependabot PR'ını da kırmızı yaptı. Kök neden: Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı. Kural: Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur.",
+        "olay": "Depo GitHub'a ilk kez gönderildiğinde \"Derleme ve güvenlik kontrolü\" kırmızı çıktı: kök `dist/` 2 Aralık'tan kalmaydı (HTML'de arşiv modülü yoktu), derlenen `html/dist` ve `excel/dist` ise günceldi. Kullanıcıya gönderilen dosyalar doğruydu; depoda indirilebilir duran kopya eskiydi. Aynı eski taban, sonradan açılan üç Dependabot PR'ını da kırmızı yaptı.",
+        "kok": "Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı.",
+        "yakalama": "GitHub Actions ilk push'ta (`cmp html/dist/Otopano.html dist/Otopano.html` farklı).",
+        "duzeltme": "Kök `dist/` eşitlendi; iki derleme betiği kök kopyayı da yazıyor (otopano PR #1). Dependabot PR'ları güncel main'e alınıp yeniden derlendi.",
+        "kural": "Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur.",
+        "koruma": "`otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da.\n**Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "dist",
+        "derlenmiş kopya",
+        "eski dosya",
+        "ilk push",
+        "CI kırmızı",
+        "Dependabot",
+        "cmp"
+      ],
+      "ipuclari": [
+        "otopano · kök `dist/Otopano.html`, `dist/Otopano.bas`; `html/build.py`, `excel/build_vba.py`",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Depo GitHub'a ilk kez gönderildiğinde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı"
+        }
+      ]
+    },
+    {
+      "id": "kq-hata-defteri-935k",
+      "tur": "senaryo",
+      "soru": "Yeni bir işte şu riske yaklaşıyorsun: Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı. Ne yaparsın?",
+      "cevap": "Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur. Koruma: `otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da. **Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).",
+      "unite": "hata-defteri",
+      "bolum": "Claude'un çalışma ortamı",
+      "anahtar": [
+        "dist",
+        "derlenmiş kopya",
+        "eski dosya",
+        "ilk push",
+        "CI kırmızı",
+        "Dependabot",
+        "cmp"
+      ],
+      "ipuclari": [
+        "otopano · kök `dist/Otopano.html`, `dist/Otopano.bas`; `html/build.py`, `excel/build_vba.py`",
+        "Hata defteri › Claude'un çalışma ortamı",
+        "Depo GitHub'a ilk kez gönderildiğinde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/hata-defteri.md",
+          "alinti": "### Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı"
+        }
+      ]
     }
   ]
 }
