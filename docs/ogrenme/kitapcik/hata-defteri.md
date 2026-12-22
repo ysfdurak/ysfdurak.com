@@ -9757,6 +9757,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Claude'un çalışma ortamı
 
+### Dört projede testler 20 dakikayı aşıyordu, kimse nedenine bakmıyordu
+**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** Kesit SQL, WDL, Emanet test işleri; Pusula yük testi (22 Aralık 2026)
+**Ne oldu:** İşler 21–36 dakika sürüyordu. Süre sınırına dayanınca sınır yükseltiliyordu.
+**Kök neden:** Kesit SQL, SQLite'ın yavaş asm.js derlemesini kullanıyordu (aynı 10.425 sorgu wasm ile yerelde 4 dakika). WDL ve Emanet birbirinden bağımsız ağır bölümleri art arda koşuyordu. Pusula her PR'da dört yük kademesi deniyordu, kırmızı kararını ise 1000 kişi veriyordu.
+**Nasıl yakalandı:** Kullanıcı "uzun sürenler için kök neden ara, bir sınır koy" dedi; bütün depoların iş süreleri ölçüldü.
+**Düzeltme:** kesit-sql #64, warehouse-decision-lab #35, emanet #81, pusula-is-takip #96.
+**Kural:** İş başına sınır 20 dakikadır. Aşan işte sınır yükseltilmez, kök neden aranır; istisna gerekçe ve bitiş tarihiyle yazılır.
+**Koruma:** `araclar/portfoy/sure.py` ve `araclar/portfoy/test_sure.py`; haftalık taramada bütün depolarda.
+**Türdeş:** Bütün depoların son koşuları tarandı; 20 dakikayı aşan başka iş, aşağıdaki hoyrat aracı kusurundan etkilenenlerdi.
+**Anahtar:** süre sınırı, yavaş test, timeout, wasm, paralel iş
+
+### Hoyrat testi çok satırlı düğmelere hiç basmıyordu
+**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** `sablonlar/ekran-testleri/hoyrat.py` › `dugme` (22 Aralık 2026)
+**Ne oldu:** Yazısı birden çok satır olan düğme (Kesit Power BI'da "1 / Hiç bilmiyorum / …") bulunamadı, uzun beklenip sessizce atlandı. Test 52 dakika sürdü ve o düğmeleri denemeden "0 bulgu" yazdı.
+**Kök neden:** Düğmeler ekranda görünen yazıyla (satır sonları dâhil) listeleniyor, sonra satır sonu taşımayan metin süzgeciyle aranıyordu.
+**Nasıl yakalandı:** 20 dakikayı aşan iş yerelde adım adım izlendi.
+**Düzeltme:** Listeleme ve arama aynı ölçüyü kullanır; bulunamayan düğme özet satırında sayılır.
+**Kural:** Testin atladığı şey özet satırında görünür; sessiz atlama yoktur.
+**Koruma:** `sablonlar/ekran-testleri/test_hoyrat.py` › `test_cok_satirli_dugmeye_basar`, her PR'da.
+**Türdeş:** Araç 31 depoya kopyalanıyor; hepsine aynı gün PR açıldı.
+**Anahtar:** hoyrat, düğme, innerText, sessiz atlama, 0 bulgu
+
 ### Haftalık test iki saat boş bekledi, "uzun sürüyor" sanıldı
 **Etiket:** proje=claude-ortami · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
 **Nerede:** `sablonlar/ekran-testleri/hoyrat.py` (22 Aralık 2026)
