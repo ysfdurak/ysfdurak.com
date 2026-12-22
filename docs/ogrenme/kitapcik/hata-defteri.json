@@ -22,7 +22,7 @@
     "hepsi"
    ],
    "tekrar": false,
-   "kural": "Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu, oran şansa yakın tutulur. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.",
+   "kural": "Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu; doğru şık ara sıra yine en uzun kalmalı. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.",
    "koruma": "`sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.",
    "anahtar": [
     "soru",

@@ -17,9 +17,9 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kök neden:** Doğru şık özenle, yanlışlar baştan savma yazılmıştı: doğru şık en uzundu, gerekçesini noktalı virgülle ekliyordu ya da soruyla aynı şeyden söz eden tek şıktı.
 **Nasıl yakalandı:** Kullanıcı rastgele test çözerken. Var olan uzunluk denetimi yalnız Power BI'ın yeni dosyalarına ve yalnız uzunluğa bakıyordu.
 **Düzeltme:** Şıklar iki turda yeniden yazıldı (Excel %36, Aday %52, İstatistik %46, Power BI %44, SQL %42, Python %31; İngilizce Atölyesi %61'den %45'e, orada şans %20). İkinci turda ele veren kelimeler sayıldı: doğru şıkta "ya da", yanlışlarda "tamamen, hemen, kendiliğinden, hiçbir". Hâkimiyet'te çeldirici artık soruyla ortak sözcüğü ve boyu doğruya yakın cevaplardan seçiliyor (%54).
-**Kural:** Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu, oran şansa yakın tutulur. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.
+**Kural:** Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu; doğru şık ara sıra yine en uzun kalmalı. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.
 **Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.
-**Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanların hepsi düzeltildi. Kalan oranın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
+**Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanların hepsi düzeltildi. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
 
 ### Kesit Excel'de doğru cevap neredeyse hep B şıkkındaydı
