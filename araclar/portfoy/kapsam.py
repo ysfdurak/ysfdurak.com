@@ -167,6 +167,14 @@ def senaryo_dumansiz(envanter, depo_klasoru):
             and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo_duman.py"))]
 
 
+def gercek_verisiz(envanter, klasor=None):
+    """Gerçek veriyle sınama kaydı olmayan depolar (docs/GERCEK_VERI.md). Henüz bulgu değil, bekleyen listesi."""
+    klasor = klasor or os.path.join(KOK, "on-test", "gercek-veri")
+    return [d for d, v in envanter.items()
+            if not {"gizli", "belge"} & set(v["tur"]) and not d.startswith("ysfdurak.")
+            and not os.path.isfile(os.path.join(klasor, d + ".md"))]
+
+
 def main():
     env = oku_json("araclar/portfoy/envanter.json")["depolar"]
     hesap_yol = secenek("hesap")
@@ -175,6 +183,7 @@ def main():
     print("# Portföy kapsam denetimi\n")
     print(f"Envanter: {len(env)} depo. Hesap listesi: {'verildi' if hesap is not None else 'verilmedi (yalnız envanter)'}. "
           f"Depo içi: {'denetlendi' if secenek('depolar') else 'denetlenmedi'}.\n")
+    print(f"Gerçek veriyle sınama bekleyen: {', '.join(gercek_verisiz(env)) or 'yok'}.\n")
     if secenek("depolar"):
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
