@@ -40,7 +40,8 @@ KENDI = re.compile(r'(^|\.)ysfdurak\.(com|github\.io)$')
 # <a href> gezinme bağlantısıdır (ders kaynağı, belge), yük değil; sayılmaz.
 DIS = re.compile(r'''\bsrc=["'](https?://[^"'#?]+)|<link\b[^>]*\bhref=["'](https?://[^"'#?]+)|url\(\s*["']?(https?://[^"')]+)|(?:import|fetch)\(\s*["'`](https?://[^"'`]+)|["'](https?://cdn\.[^"']+)''')
 MIME = {'.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm', '.json': 'application/json',
-        '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif'}
+        '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif',
+        '.whl': 'application/octet-stream'}   # IIS tanımadığı uzantıya 404 verir (Kesit Python paketleri)
 
 
 def kopyala(kaynak, hedef):
@@ -191,6 +192,8 @@ server {{
     server_name ornek.kurum.local;
     root /var/www/uygulama;
     index index.html;
+    # types bloğu üst düzeydeki türlerin yerine geçer: ilk satır olmazsa sayfalar açılmaz, dosya olarak iner
+    include /etc/nginx/mime.types;
     types {{
 {tur}
     }}

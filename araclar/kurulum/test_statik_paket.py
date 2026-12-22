@@ -3,10 +3,15 @@
 Çalıştırma: python3 -m unittest araclar/kurulum/test_statik_paket.py
 """
 import os
+import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+import urllib.error
+import urllib.request
 
 BETIK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'statik_paket.py')
 
@@ -106,8 +111,48 @@ class StatikPaket(unittest.TestCase):
                         'tests/a.test.js': 'x', 'node_modules/p/i.js': 'x'})
         self.assertIn('X-Frame-Options', open(os.path.join(h, 'web.config'), encoding='utf-8').read())
         self.assertIn('add_header X-Frame-Options', open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read())
+        # types bloğu nginx'in kendi türlerini siler; include yoksa index.html indirilen dosyaya döner (22 Aralık 2026)
+        self.assertIn('include /etc/nginx/mime.types;', open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read())
+        self.assertIn('fileExtension=".whl"', open(os.path.join(h, 'web.config'), encoding='utf-8').read())
         for yok in ('wrangler.jsonc', 'tests', 'node_modules'):
             self.assertFalse(os.path.exists(os.path.join(h, yok)), yok)
+
+
+    @unittest.skipUnless(shutil.which('nginx'), 'nginx kurulu değil')
+    def test_nginx_ornegi_sayfayi_acar(self):
+        """Örnek gerçek nginx ile çalışır; sayfa indirilen dosya değil, sayfa olarak gelir."""
+        r, h = paketle({'index.html': '<h1>x</h1>', 'a.js': 'var a', 'b.css': 'a{}', 'c.webmanifest': '{}', '_headers': '/*\n  X-Frame-Options: DENY\n'})
+        with socket.socket() as s:
+            s.bind(('127.0.0.1', 0))
+            port = s.getsockname()[1]
+        os.chmod(os.path.dirname(h), 0o755)
+        ornek = open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read()
+        ornek = ornek.replace('listen 443 ssl;', f'listen 127.0.0.1:{port};').replace('/var/www/uygulama', h)
+        with tempfile.TemporaryDirectory() as g:
+            ayar = os.path.join(g, 'n.conf')
+            open(ayar, 'w', encoding='utf-8').write(f'daemon off; pid {g}/pid; error_log {g}/hata; events {{}} http {{ access_log off; '
+                                                    f'client_body_temp_path {g}/1; proxy_temp_path {g}/2; fastcgi_temp_path {g}/3; '
+                                                    f'uwsgi_temp_path {g}/4; scgi_temp_path {g}/5; default_type application/octet-stream; {ornek} }}')
+            n = subprocess.Popen(['nginx', '-c', ayar], stderr=subprocess.DEVNULL)
+            try:
+                tur = {}
+                for d in ('index.html', 'a.js', 'b.css', 'c.webmanifest'):
+                    for _ in range(50):
+                        try:
+                            tur[d] = urllib.request.urlopen(f'http://127.0.0.1:{port}/{d}', timeout=2).headers.get_content_type()
+                            break
+                        except urllib.error.HTTPError as e:
+                            tur[d] = f'HTTP {e.code}'
+                            break
+                        except OSError:
+                            time.sleep(0.1)
+                self.assertEqual(tur.get('index.html'), 'text/html')
+                self.assertIn('javascript', tur.get('a.js', ''))
+                self.assertEqual(tur.get('b.css'), 'text/css')
+                self.assertEqual(tur.get('c.webmanifest'), 'application/manifest+json')
+            finally:
+                n.terminate()
+                n.wait()
 
 
 if __name__ == '__main__':
