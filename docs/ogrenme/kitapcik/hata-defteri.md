@@ -10,6 +10,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### WDL sevkiyatı 20 günün siparişini tek güne yığdı, ekran yanlışı düzeltmek yerine uyardı
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** `src/core/flows.js` › `outbound`, `src/ui/flowViews.js`
+**Ne oldu:** Seçili dönemin bütün siparişleri tek günün dalgalarına dağıtılıyordu; palet, gecikme ve alan zirvesi gerçek günden yüksek çıkıyordu. 17 Aralık'ta bulunmuş, hesap değil ekran düzeltilmişti: "bu yüzden yüksek çıkar, tek gün seçin" yazıyordu.
+**Kök neden:** Sınır fark edilince hesabı düzeltmek yerine kullanıcıya bırakıldı. Tarayıcı testi de uyarının yazdığını denetliyordu, sonucun doğru olduğunu değil; yanlış davranış testle sabitlenmişti.
+**Nasıl yakalandı:** Ekranlar operasyon ve danışman gözüyle, bir kararı baştan sona yürüterek gezilirken.
+**Düzeltme:** Her gün kendi siparişiyle hesaplanır, akşam sığmayan sipariş ertesi güne yaşıyla devreder (R20.8, WDL #29).
+**Kural:** Ekranda "bu sonuç bu yüzden yanlış/yüksek/eksik çıkar" diyen uyarı bir çözüm değil, açık bir hata kaydıdır. Program doğruyu hesaplayabiliyorsa uyarı yerine hesap düzeltilir; hesaplayamıyorsa sonuç gösterilmez.
+**Koruma:** `warehouse-decision-lab/tests/unit.test.js` › "sevkiyat R20.8" (gün gün zirve, devretme, sipariş kaybolmaz) ve `warehouse-decision-lab/tests/ui_smoke.py` › "20 gün ayrı ayrı hesaplanır", her PR'da. Uyarı metinlerini tarayan genel kural yok: hangi cümlenin yanlışı itiraf ettiği anlamdan anlaşılır.
+**Türdeş:** On depoda (ShiftFlow, bütçe sapması, Emanet, Kıyas, Measure Sieve, Nabız Analiz, Sentetik Veri, Sorgu Haritası, Termin Olasılığı, Teşvik) "olduğundan yüksek/düşük çıkar" benzeri metin arandı: Termin Olasılığı'ndaki uyarı kullanıcının girmesi gereken ortak riski anlatıyor, Bütçe ve Emanet'tekiler kod notu; aynı hata bulunmadı. Öteki depolar aranmadı.
+**Anahtar:** tek güne yığma, uyarı yerine düzeltme, sevkiyat, dalga, WDL
+
 ### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
 **Nerede:** Otopano `html/src/denetim.js`, `excel/src/Otodenet.vba` (22 Aralık 2026)
