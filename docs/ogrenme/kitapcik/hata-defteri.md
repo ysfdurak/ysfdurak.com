@@ -7517,6 +7517,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Kıvılcım'da ekran adları elle gönderiliyor ve kayıtla eşleşiyor (kivilcim-zihin-oyunlari #33'te paket yakalanarak doğrulandı). Destek, Emanet ve Aday'da gönderilen ekran adları kayıtla eşleşiyordu ama işlem hiç gitmiyordu; işlem eklendi (destek-merkezi #59, emanet #73, aday_atolyesi #81), paketler tarayıcıda yakalanarak doğrulandı. Kesit Excel `uygulamaya-gecti` ve ders sayfası ekranlarını gönderiyordu, kayıtta yoktu; kardeş Kesit kayıtları gibi tamamlandı. Arıza Defteri, Kalkan ve Zimmet sitede listelenmediği için ziyaret almıyor; ölçümleri yayına alınınca yapılacak.
 **Anahtar:** ölçüm, ekran adı, otomatik ekran, hash, projeler.json, panel, Diyalog
 
+### Ölçüm sağlığı testi beş uygulamada yanlış sayfayı açıp "ölçüm kopuk" alarmı verdi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** ysfdurak.com · `scripts/olcum_saglik.py` (21–22 Aralık 2026)
+**Ne oldu:** Kesit SQL, Power BI, Python, İstatistik ve Excel için "Ölçüm kopuk" kayıtları açıldı (#478, #512–#515). Test bu uygulamaların kendi sayfasını hiç açmıyordu; kullanıcıya verilen özette de "ölçüm kayıt yazmıyor" diye aktarıldı.
+**Kök neden:** Beş uygulama `projeler.json`'da aynı alan adını taşır (`https://kesit.ysfdurak.com`), test her projenin kök adresini açar. Altı proje de ana sayfayı açtı, kayıt hep `kesit` adına gitti. Alarm metni kaydın hangi proje adına gittiğini söylemediği için neden sunucuda arandı.
+**Nasıl yakalandı:** Alarm tablosunda altı satırın adresi aynıydı, yalnız ana sayfa yeşildi.
+**Düzeltme:** Uygulamaların yolları `YOL`'a yazıldı; iki proje aynı sayfayı açıyorsa test başlamadan durur; alarm, kayıt başka proje adına gittiyse o adı yazar.
+**Kural:** Bir alarmı "ürün bozuk" diye aktarmadan önce alarmın doğru yere baktığı doğrulanır. Aynı alan adını paylaşan projelerde denetim listesi yol da taşır.
+**Koruma:** `scripts/test_olcum_saglik.py`: adreslerin hepsi farklı, `YOL` boşken test durur, yanlış proje adı alarmda görünür.
+**Türdeş:** yok: `projeler.json`'da aynı adresi paylaşan başka proje yok (yeni denetim hepsini tarıyor).
+**Anahtar:** ölçüm sağlığı, yanlış alarm, aynı alan adı, Kesit, YOL, projeler.json, sentetik ziyaret
+
 ## Belge ve içerik doğruluğu
 
 ### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)

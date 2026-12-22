@@ -27,8 +27,10 @@ KOK = pathlib.Path(__file__).resolve().parent.parent
 ADRES = os.environ.get('OLCUM_ADRES', 'https://olcum.ysfdurak.com').rstrip('/')
 ANAHTAR = os.environ.get('OLCUM_SENTETIK_ANAHTARI', '')
 ETIKET = 'olcum-kesintisi'
-# Ziyaret edilecek sayfa: çoğu proje kökte; site Türkçe ana sayfada ölçülür (kök yönlendirir).
-YOL = {'site': '/tr/'}
+# Ziyaret edilecek sayfa: çoğu proje kökte; site Türkçe ana sayfada ölçülür (kök yönlendirir). Kesit uygulamaları aynı
+# alan adında ayrı klasörlerdedir; yolları yazılmayınca hepsi ana sayfayı açıp yanlış alarm verdi (21 Aralık 2026).
+YOL = {'site': '/tr/', 'kesit-sql': '/sql/', 'kesit-powerbi': '/powerbi/', 'kesit-python': '/python/',
+       'kesit-istatistik': '/istatistik/', 'kesit-excel': '/excel/'}
 TARAYICI = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0 Safari/537.36 ysfdurak-olcum-saglik'
 
 
@@ -43,6 +45,10 @@ def hedefler():
         if a.get('dis') or not a.get('adres') or (sadece and ad not in sadece):
             continue
         sonuc.append({'proje': ad, 'ad': a.get('ad', ad), 'url': a['adres'].rstrip('/') + YOL.get(ad, '/')})
+    adresler = [s['url'] for s in sonuc]
+    ayni = sorted({u for u in adresler if adresler.count(u) > 1})
+    if ayni:
+        raise SystemExit(f"Birden çok proje aynı sayfayı açıyor, YOL'a yolları yazılmalı: {', '.join(ayni)}")
     return sonuc
 
 
@@ -52,11 +58,20 @@ def olcum(yol, yontem='GET'):
         return json.loads(y.read())
 
 
+def gonderen(istek):
+    """Kaydın hangi proje adına gittiği."""
+    try:
+        return json.loads(istek.post_data or '{}').get('p')
+    except ValueError:
+        return None
+
+
 def ziyaret(tarayici, h, no):
     """Sayfayı açar; olcum.js'in /v1/sentetik isteğinin yanıt kodunu ve sayfa hatalarını döner."""
     s = tarayici.new_page()
-    bilgi = {'yanit': None, 'hata': ''}
+    bilgi = {'yanit': None, 'hata': '', 'gonderen': None}
     s.on('response', lambda r: bilgi.update(yanit=r.status) if r.url.endswith('/v1/sentetik') else None)
+    s.on('request', lambda r: bilgi.update(gonderen=gonderen(r)) if r.method == 'POST' and r.url.endswith('/v1/sentetik') else None)
     try:
         s.goto(f"{h['url']}?olcum=sentetik&c={no}", wait_until='load', timeout=30000)
         s.mouse.wheel(0, 300)
@@ -80,6 +95,8 @@ def neden(h, b, kayit):
         return 'olcum.js yüklendi ama sunucuya istek gitmedi (CSP connect-src?)'
     if b['yanit'] != 200:
         return f"sunucu reddetti: HTTP {b['yanit']} (proje adı ya da adres denetimi)"
+    if b.get('gonderen') not in (None, h['proje']):
+        return f"sayfa kaydı başka proje adına gönderdi: {b['gonderen']} (YOL ya da data-proje yanlış)"
     return 'sunucu kabul etti ama kayıt yok (çalışma süresi doldu ya da veritabanı yazmadı)'
 
 
