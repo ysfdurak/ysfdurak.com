@@ -10,6 +10,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Kıyas yeni yılın dosyasında iki fiyat sütununu çapraz eşledi
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu, mcp
+**Nerede:** Kıyas `web/js/core.js` › `mapColumns`, `parseDate`, `resolveStyles` (22 Aralık 2026)
+**Ne oldu:** "2025 Yılı Birim Fiyatı" sütunu "2026 Yılı İhaleli Birim Fiyatı" ile eşleşti. Ayrıca "2026-03-10 (revize)" değişmemiş sayıldı, metin "1,184" öbür dosyada 1184 varken 1,184 okundu. Ağır değişimli 216 dosya çiftinin 79'unda sonuç yanlıştı.
+**Kök neden:** Denemeler tek satır ya da tek hücre değiştiriyordu. Ad tutmayınca eşleştirme toplam yakınlığına bakıyordu; fiyatlar çok değişince yakınlık yanlış sütunu gösterdi.
+**Nasıl yakalandı:** Kullanıcı küçük değişiklik yerine değişimin yüksek olduğu sürümlerle, Türkçe ve İngilizce deneme istedi.
+**Düzeltme:** Adından yıl ve ay çıkarılınca tek karşılığı olan sütunlar eşleşir ve notta yazılır; tarih sonuna kadar okunur; sayı yazımı öbür dosyanın büyüklüğüyle seçilir (kiyas #37).
+**Kural:** Karşılaştırma yapan program yalnız küçük değişiklikle değil, yeni dönemin dosyasıyla da denenir: başlıkta yıl, karışık sıra, satırların beşte biri yeni, sayıların çoğu değişmiş.
+**Koruma:** `kiyas/tests/gercek-dosya.test.mjs` › büyük sürüm değişimi testleri, her PR'da.
+**Türdeş:** Dönemi değişen sütunu kendiliğinden eşleyen başka proje yok; ShiftFlow'da kayıtlı adımın yeni ayın sütun adıyla çalışıp çalışmadığı denenmedi.
+**Anahtar:** yıl değişimi, sütun eşleştirme, çapraz eşleme, gizlenen değişiklik, sayı yazımı
+
+### Kıyas "Sıra No"yu anahtar seçti: araya bir kalem girince altındaki her satır değişmiş göründü
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu, mcp
+**Nerede:** Kıyas `web/js/core.js` › `guessKey`, `diffTables` (22 Aralık 2026)
+**Ne oldu:** Fiyat cetveli ve satın alma kitabında satırlar 1, 2, 3 diye giden sütunla eşlendi. Benzersiz anahtarı olmayan 191 iş kitabının 58'inde silinen tek satır yanlış sonuç verdi.
+**Kök neden:** "Benzersiz olan sütun anahtardır" varsayımı. Sıra numarası bir dosyada benzersizdir ama satırı değil yerini anlatır; kendi örneklerimizde böyle sütun yoktu.
+**Nasıl yakalandı:** Kullanıcı farklı Excel dosyalarıyla gerçeğe uygunluk denemesi istedi.
+**Düzeltme:** Ardışık sayı sütunu anahtar olmaz ve kıyaslanmaz; benzersiz anahtar yoksa satırlar içeriğe göre hizalanır (kiyas #34, #35).
+**Kural:** İki sürümü eşleyen program anahtarı tek dosyadaki benzersizlikle değil, iki dosyada aynı kaydı gösterip göstermediğiyle seçer. Deneme, cevabı bilinen değişiklikle (satır sil, hücre değiştir) gerçek dosyada yapılır.
+**Koruma:** `kiyas/tests/gercek-dosya.test.mjs` ve `kiyas/tests/gercek-veri.test.mjs`, her PR'da.
+**Türdeş:** İki tabloyu kendiliğinden anahtar seçerek eşleyen başka proje yok; ShiftFlow'da birleştirme anahtarı pencerede seçiliyor; sıra numarası seçilirse uyarıp uyarmadığı denenmedi.
+**Anahtar:** sıra numarası, anahtar seçimi, satır eşleme, gerçek veri, karşılaştırma
+
 ### WDL sevkiyatı 20 günün siparişini tek güne yığdı, ekran yanlışı düzeltmek yerine uyardı
 **Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** `src/core/flows.js` › `outbound`, `src/ui/flowViews.js`
