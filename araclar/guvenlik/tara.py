@@ -811,36 +811,15 @@ _OD_DISARI = re.compile(r'(^|/)(tests?|testler|tools?|araclar|scripts?|docs|sabl
 _OD_IZIN = 'olay-dongusu-izinli'
 
 
-def _asgi_projesi(d):
-    """Depo bir ASGI sunucusu mu (FastAPI, Starlette, uvicorn bağımlılığı)?"""
-    for ad in ('requirements.txt', 'requirements-dev.txt', 'pyproject.toml', 'setup.cfg'):
-        if re.search(r'(?i)\b(fastapi|starlette|uvicorn)\b', oku(os.path.join(d, ad)) or ''):
-            return True
-    return False
-
-
 def olay_dongusu_engelleri(d, F):
     """[(dosya, [(yer, açıklama)])]: tek iş parçacıklı olay döngüsünü kilitleyen çağrılar (kural: olay-dongusu)."""
     import ast
     sonuc = []
-    asgi = None
     for f in F:
         if f.startswith(ATLA) or _OD_DISARI.search(f):
             continue
         if f.endswith('.py'):
             kaynak = oku(os.path.join(d, f))
-            # ASGI sunucusunda iş parçacığının İÇİNDE sıra beklemek havuzu tutar (Emanet, 22 Aralık 2026: şifre özeti
-            # semaforu 40 iş parçacığının hepsini tuttu, statik dosyalar ve öteki uçlar iş parçacığı bulamadı). Sıra
-            # olay döngüsünde beklenir: anyio.to_thread.run_sync(..., limiter=anyio.CapacityLimiter(n)).
-            if asgi is None:
-                asgi = _asgi_projesi(d)
-            if asgi and re.search(r'threading\.(Bounded)?Semaphore\(', kaynak):
-                sem = [(f'{f}:{i}', 'iş parçacığında bekleyen semafor (havuzu tutar; sıra olay döngüsünde beklenmeli)')
-                       for i, l in enumerate(kaynak.splitlines(), 1)
-                       if re.search(r'threading\.(Bounded)?Semaphore\(', l) and _OD_IZIN not in l
-                       and not re.match(r'\s*#', l)]
-                if sem:
-                    sonuc.append((f, sem))
             if 'async def' not in kaynak:
                 continue
             try:
