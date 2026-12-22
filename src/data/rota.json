@@ -417,13 +417,13 @@
         "tr": "Henüz kurulmamış bir operasyon için sorter seçimi ve boyutlandırmasına yardım eder. Günlük hacim, lot büyüklüğü ve mağaza sayısı gibi birkaç parametreden şut sayısını ve dağılım ısı haritasını, istasyon başına personeli ve besleme noktalarını çıkarır.",
         "en": "Helps choose and size a sorter for an operation that does not exist yet. From a few inputs such as daily volume, lot size and store count it derives chute count and a distribution heatmap, staff per station and feed points."
       },
-      "durum": "beklemede",
+      "durum": "gelistiriliyor",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-11-26",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
-        "tr": "Beklemede; ayrı program olarak kalacak, WDL ile dosya üzerinden veri alışverişi yapacak",
-        "en": "On hold; stays a separate program and will exchange data with WDL through files"
+        "tr": "Beklemeden çıktı: mal kabulden araca bütün günü üç çalışma biçimiyle çalıştırıp sorter yatırımına karar kapıları, belirsizlik ve teklif karşılaştırmasıyla cevap veriyor. Ayrı program olarak kalıyor",
+        "en": "Active again: runs the whole day from receiving to loading in three working modes and answers the sorter investment question with decision gates, uncertainty and quote comparison. Stays a separate program"
       },
       "ozel_not": ""
     },
@@ -646,14 +646,15 @@
         "tr": "Boş kâğıt formun fotoğrafından doldurulabilir dijital form üretir; doldurulmuş formların fotoğraflarını kayda çevirir, eksik imza ve aralık dışı değerlerde uyarır, eğilimleri gösterir.",
         "en": "Turns a photo of a blank paper form into a fillable digital form, reads photos of filled-in forms into records, flags missing signatures and out-of-range values and shows trends."
       },
-      "durum": "fikir",
+      "durum": "beklemede",
       "kume": "veri",
-      "yayinda": true,
-      "son_guncelleme": "2026-11-26",
+      "yayinda": false,
+      "son_guncelleme": "2026-12-23",
       "durum_notu": {
-        "tr": "Kapsam belgesi hazırlandı",
-        "en": "Scope document drafted"
-      }
+        "tr": "Rafa kaldırıldı",
+        "en": "Shelved"
+      },
+      "ozel_not": "Rafta (23 Aralık 2026): Nabız, Arıza Defteri, Zimmet ve Kalkan ile çakışıyor; ayrı proje olmayacak. Gerçek ihtiyaç çıkarsa bu uygulamalardan birine kâğıttan aktarma özelliği olarak eklenir."
     },
     {
       "id": "zimmet",
@@ -724,13 +725,13 @@
         "tr": "Belirsiz gelen iş ve BT taleplerini sorular sorarak kabul ölçütleri belli, düzgün bir gereksinime çeviren ajan.",
         "en": "An agent that asks questions to turn vague business and IT requests into proper requirements with clear acceptance criteria."
       },
-      "durum": "fikir",
+      "durum": "beklemede",
       "kume": "ekip",
       "yayinda": true,
-      "son_guncelleme": "2026-11-26",
+      "son_guncelleme": "2026-12-23",
       "durum_notu": {
-        "tr": "Kapsam belgesi hazırlandı",
-        "en": "Scope document drafted"
+        "tr": "Beklemede; kapsam belgesi hazır",
+        "en": "On hold; scope document ready"
       }
     },
     {
