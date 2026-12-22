@@ -75,7 +75,6 @@ class StatikPaket(unittest.TestCase):
         # Kesit SQL: adresi çıkarılan satır içi betiğin CSP özeti eski kalınca uygulama hiç açılmıyordu
         import base64
         import hashlib
-        import re
 
         def ozet(s):
             return base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
@@ -85,7 +84,7 @@ class StatikPaket(unittest.TestCase):
         r, h = paketle({'index.html': html})
         self.assertEqual(r.returncode, 0, r.stderr)
         t = open(os.path.join(h, 'index.html'), encoding='utf-8').read()
-        yeni = re.search(r'<script>(.*?)</script>', t)[1]
+        yeni = t.split('<script>')[1].split('</script>')[0]
         self.assertNotIn('olcum.ysfdurak.com', yeni)
         self.assertIn(f'sha256-{ozet(yeni)}', t)
 

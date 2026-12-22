@@ -54,7 +54,7 @@ def kopyala(kaynak, hedef):
             shutil.copy2(os.path.join(kok, d), os.path.join(hedef, goreli, d))
 
 
-SATIR_ICI = re.compile(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.I | re.S)
+SATIR_ICI = re.compile(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script[^>]*>', re.I | re.S)
 
 
 def _ozet(betik):
