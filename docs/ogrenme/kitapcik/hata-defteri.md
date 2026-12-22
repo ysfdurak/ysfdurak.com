@@ -10,7 +10,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
-<<<<<<< HEAD
 ### WDL sevkiyatı 20 günün siparişini tek güne yığdı, ekran yanlışı düzeltmek yerine uyardı
 **Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** `src/core/flows.js` › `outbound`, `src/ui/flowViews.js`
@@ -22,7 +21,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `warehouse-decision-lab/tests/unit.test.js` › "sevkiyat R20.8" (gün gün zirve, devretme, sipariş kaybolmaz) ve `warehouse-decision-lab/tests/ui_smoke.py` › "20 gün ayrı ayrı hesaplanır", her PR'da. Uyarı metinlerini tarayan genel kural yok: hangi cümlenin yanlışı itiraf ettiği anlamdan anlaşılır.
 **Türdeş:** On depoda (ShiftFlow, bütçe sapması, Emanet, Kıyas, Measure Sieve, Nabız Analiz, Sentetik Veri, Sorgu Haritası, Termin Olasılığı, Teşvik) "olduğundan yüksek/düşük çıkar" benzeri metin arandı: Termin Olasılığı'ndaki uyarı kullanıcının girmesi gereken ortak riski anlatıyor, Bütçe ve Emanet'tekiler kod notu; aynı hata bulunmadı. Öteki depolar aranmadı.
 **Anahtar:** tek güne yığma, uyarı yerine düzeltme, sevkiyat, dalga, WDL
-=======
+
 ### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
 **Nerede:** Otopano `html/src/denetim.js`, `excel/src/Otodenet.vba` (22 Aralık 2026)
@@ -82,7 +81,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `otopano/html/test/rapor2.js` ve `otopano/html/test/denetim.js` (400 tek tablo bölünmemeli), her PR'da.
 **Türdeş:** ShiftFlow'un `docs/TEST_DURUMU.md` belgesi birden çok tablolu sayfayı desteklemediğini yazıyor; ekranda uyarı yok, düzeltilmedi.
 **Anahtar:** çok tablo, boş satır, başlık bulma, Excel okuma
->>>>>>> origin/main
 
 ### Birleştirilmiş hücreli raporda toplamlar uyarısız eksik çıktı
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
