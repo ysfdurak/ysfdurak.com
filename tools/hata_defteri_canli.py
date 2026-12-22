@@ -320,6 +320,35 @@ def atif_durumu(depo, tur, deger, onbellek):
     return onbellek[k]
 
 
+def onden_doldur(atiflar, onbellek, sorgula=None):
+    """PR durumlarını tek GraphQL sorgusuyla (100'erli) alır. Neden (23 Aralık 2026): her PR için ayrı istek koşu başına 179
+    istekti; saatte 9 koşu deponun 1000 isteklik sınırını doldurdu, CodeQL işleri "API rate limit" ile kırmızıya döndü.
+    Sorgu başarısızsa önbellek boş kalır, atif_durumu tek tek sorar."""
+    pr = sorted({(d, n) for d, tur, n in atiflar if tur == 'pr'})
+    for i in range(0, len(pr), 100):
+        dilim = pr[i:i + 100]
+        govde = ' '.join(f'a{j}: repository(owner: "{SAHIP}", name: "{d}") {{ pullRequest(number: {n}) {{ state }} }}' for j, (d, n) in enumerate(dilim))
+        veri = ((sorgula or graphql)('{ ' + govde + ' }') or {}).get('data')
+        if not veri:
+            return
+        for j, (d, n) in enumerate(dilim):
+            depo = veri.get(f'a{j}')
+            durum = ((depo or {}).get('pullRequest') or {}).get('state')
+            onbellek[(d, 'pr', n)] = None if depo is None else {'MERGED': 'birlesti', 'OPEN': 'acik', 'CLOSED': 'kapandi'}.get(durum, 'pr-degil')
+
+
+def graphql(sorgu):
+    if not os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_CLI'):
+        return None
+    istek = urllib.request.Request('https://api.github.com/graphql', data=json.dumps({'query': sorgu}).encode(), headers={
+        'content-type': 'application/json', 'user-agent': 'hata-defteri-kontrol', 'authorization': 'Bearer ' + os.environ['GITHUB_TOKEN']})
+    try:
+        with urllib.request.urlopen(istek, timeout=60) as y:
+            return json.load(y)
+    except (urllib.error.URLError, ValueError, TimeoutError):
+        return None
+
+
 # ---------- denetim
 def denetle(metin, depolar, getir, durum):
     """(aykırılıklar [(anahtar, ileti)], bakılamayan sayısı, bakılan sayısı). getir(depo) → Depo|None, durum(depo, tür, değer)."""
@@ -361,8 +390,11 @@ def denetle(metin, depolar, getir, durum):
 def calistir(metin, yerel=None, taban_yaz=False):
     with open(os.path.join(KOK, 'araclar', 'portfoy', 'envanter.json'), encoding='utf-8') as f:
         depolar = set(json.load(f)['depolar'])
+    pr_durum = {}
+    onden_doldur([x for _, p, _, d in kayitlar(metin) for x in duzeltme_atiflari(d, p, depolar)], pr_durum)
+    print(f'PR durumu toplu alındı: {len(pr_durum)}')
     with tempfile.TemporaryDirectory() as gecici:
-        ayk, bakilamadi, bakilan = denetle(metin, depolar, lambda a: depo_getir(a, yerel, gecici), lambda *a, _o={}: atif_durumu(*a, _o))
+        ayk, bakilamadi, bakilan = denetle(metin, depolar, lambda a: depo_getir(a, yerel, gecici), lambda *a: atif_durumu(*a, pr_durum))
     anahtarlar = sorted({a for a, _ in ayk})
     if taban_yaz:
         eski = set(json.load(open(TABAN, encoding='utf-8'))['kayitlar']) if os.path.exists(TABAN) else None
