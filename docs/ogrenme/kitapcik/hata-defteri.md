@@ -10,6 +10,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Aynı anda gelen on basış on ayrı öneri açıyordu
+**Etiket:** proje=ivme-oneri-kaizen, pusula-is-takip, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** İvme, `app/uygulama.tsx` › `command` (22 Aralık 2026)
+**Ne oldu:** "Öneriyi gönder" düğmesine tek anda on kez basılınca on kayıt açıldı.
+**Kök neden:** Düğme `busy` durumuyla pasifleşiyordu; bu durum ekrana ancak bir sonraki çizimde yansır. Aradaki basışlar eski ekranı görür.
+**Nasıl yakalandı:** Hoyrat testinin art arda basma bölümü, gönderme adımı ekran listesine eklenince.
+**Düzeltme:** Gönderim başlarken çizimi beklemeyen bir işaret (`useRef`) konur, ikinci çağrı hemen döner (ivme-oneri-kaizen #105).
+**Kural:** Kayıt açan işlev kendi içinde "sürüyor" işareti tutar; yalnız düğmenin pasifleşmesine güvenilmez.
+**Koruma:** `ivme-oneri-kaizen/.github/workflows/hoyrat.yml` (seri bölümü, haftalık) ve `tests/ekran/ekran.json`'daki "Yeni öneri: gönderme adımı" ekranı.
+**Türdeş:** Aynı bölüm yirmi depoda koştu; Pusula (karar kaydı, #94) ve Destek Merkezi'nde (`action`, #65) de çıktı, aynı yolla düzeltildi.
+**Anahtar:** çift kayıt, çift basış, useRef, busy, gönder
+
+### Büyük Excel, satır sınırına takılmadan önce tamamen okunuyordu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
+**Nerede:** ShiftFlow, Excel okuma (22 Aralık 2026)
+**Ne oldu:** Satır sınırını aşan dosya reddediliyordu, ama ancak hepsi belleğe alındıktan sonra.
+**Kök neden:** Sınır, okunan tablonun uzunluğuna bakıyordu.
+**Nasıl yakalandı:** Kalan işler taranırken; büyük dosya testinde yalnız CSV ölçülüyordu.
+**Düzeltme:** Satır sayısı dosyanın içindeki boyut bilgisinden okunur, aşan dosya 0,14 saniyede geri çevrilir (ShiftFlow #51).
+**Kural:** Sınır, pahalı işten önce denetlenir.
+**Koruma:** `ShiftFlow/tests/test_web_satir_siniri.py`, her PR'da.
+**Türdeş:** Yük testinde büyük Excel denenen tek masaüstü proje bu; öbür projelerin Excel okuma sınırına bu işte bakılmadı.
+**Anahtar:** excel, satır sınırı, bellek, openpyxl
+
 ### Kıyas yeni yılın dosyasında iki fiyat sütununu çapraz eşledi
 **Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu, mcp
 **Nerede:** Kıyas `web/js/core.js` › `mapColumns`, `parseDate`, `resolveStyles` (22 Aralık 2026)
@@ -3082,6 +3106,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir kayda "düzeltildi" yazılmadan önce düzeltme PR'ı birleşmiş olmalı; birleşmemişse Düzeltme satırı PR numarasıyla "açık" der. Ön testin 0. adımı, projenin kendi kayıtlarındaki Koruma testlerini ana dalda arar.
 **Koruma:** İş akışı: ön test standardının 0. adımı (docs/YOL_HARITASI.md). Otomatik değil: defter ysfdurak.com'da, testler başka depolarda; depolar arası denetim için ayrı bir tarama işi gerekir (Aşama 5'e not).
 **Anahtar:** açık PR, birleşmedi, koruma, ana dal, hata defteri, Zimmet, kör test
+
 ### Bir kişiye aynı gün, aynı vardiyada üç bölüme toplam 39 saat destek yazılabiliyordu
 **Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** `lib/domain.mjs` › `applyAction('support')` (tek kayıt, toplu giriş, Access aynı yoldan).
@@ -5883,6 +5908,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Demo, kurum kurulumuna tek tıkla götürür.
 **Koruma:** Otomatik değil.
 **Anahtar:** demo, kurum kiti, dönüşüm
+
 ### Destek Merkezi: kaydı giren, kendi kaydındaki puantaj uyuşmazlığını inceleyip kaydını dolaylı onaylatabiliyordu
 **Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** `lib/domain.mjs` › `applyAction('resolve')`; Uyumsuz destekler ekranı ve Puantaj kontrol listesi (`app/ui.tsx`).
@@ -7009,6 +7035,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Python motoru inerken bağlantı koparsa ekran "yükleniyor"da kalıyordu
+**Etiket:** proje=kesit-python, butce-sapmasi-rapor-otomasyonu, ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=statik
+**Nerede:** Kesit Python `pyworker.js`, Bütçe `demo/worker.js`, ShiftFlow `web/app.js` (22 Aralık 2026)
+**Ne oldu:** Motor dosyası yarıda kesilince ne hata yazısı ne "yeniden dene" çıktı; "yükleniyor" yazısı kaldı.
+**Kök neden:** Pyodide, WebAssembly dosyası inmeyince hatayı kendi içinde yutuyor, `loadPyodide` ne bitiyor ne hata veriyor. Bizim hata ekranımız vardı ama hiç çağrılmıyordu.
+**Nasıl yakalandı:** Hoyrat testi bağlantıyı kesip açarken "Failed to fetch" gördü. Ekranda bir şey bozulmadığı için önemsiz sanılabilirdi; dosyalar tek tek kesilerek denenince asıl sorun çıktı.
+**Düzeltme:** Yükleme sürerken kesilen ilk indirme yüklemenin hatası sayılır (kesit-python #58, butce-sapmasi-rapor-otomasyonu #60, ShiftFlow #51).
+**Kural:** Dışarıdan inen motor için "hata verdi"nin yanında "hiç dönmedi" de denenir: her dosyası ayrı ayrı kesilir.
+**Koruma:** `kesit-python/tests/tarayici_on_test.py`, `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py`, `ShiftFlow/web/e2e_test.py`; her PR'da motor dosyası kesilerek.
+**Türdeş:** Pyodide kullanan üç projenin üçünde de vardı, üçü de düzeltildi.
+**Anahtar:** pyodide, wasm, çevrimdışı, yükleniyor, Failed to fetch
+
+### Ekip lideri ekran değiştirirken risk ve özet ara sıra 500 veriyordu (tekrar)
+**Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=vps
+**Nerede:** Emanet, `emanet/yetki.py` › `lidere_suz` (22 Aralık 2026)
+**Ne oldu:** Lider aynı anda birkaç uç çağırınca (her ekran değişiminde olur) isteklerin yaklaşık %0,4'ü "İstek işlenemedi" ile döndü.
+**Kök neden:** Uç, veritabanı bağlantısını kilit altında okuyup kilidi bırakıyor, sonucu liderin ekibine süzen sarmalayıcı aynı bağlantıyı kilitsiz okuyordu. İki iş parçacığının sorguları karışıyordu (`sqlite3.InterfaceError`). Aynı kök neden 19 Aralık'ta ara katmanda düzeltilmişti; o gün öbür kilitsiz okumalar aranmamıştı.
+**Nasıl yakalandı:** Haftalık hoyrat testinin rastgele gezinme bölümü lider rolünde bir kez 500 gördü; tekrarlamayınca altı koldan eş zamanlı istekle yeniden üretildi.
+**Düzeltme:** Süzgeç de kilidi alır (emanet #78).
+**Kural:** Ortak bağlantıya dokunan her satır kilit altındadır; sarmalayıcı ve ara katman da uç sayılır. Yarış bulununca yalnız o satır değil, kilitsiz bütün okumalar aranır.
+**Koruma:** `emanet/tests/test_kilit.py` (dört rolde parametresiz bütün okuma uçları; kilitsiz okuyan satırı adıyla yazar), her PR'da.
+**Türdeş:** Tek bağlantıyı iş parçacıkları arasında paylaşan başka Python sunucusu yok. ShiftFlow masaüstünde tek iş parçacığı kullanıyor.
+**Anahtar:** sqlite, kilit, yarış, InterfaceError, ekip lideri, 500
+
+### Bozuk bir istek başlığı bütün uçları 500'e düşürüyordu
+**Etiket:** proje=nabiz-analiz · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=vps
+**Nerede:** Nabız Analiz, `analiz/app.py` ve ortak `sablonlar/python-servis/servis/app.py` (22 Aralık 2026)
+**Ne oldu:** Başlığında UTF-8 olmayan tek bir bayt olan istek "geçersiz istek" yerine 500 aldı.
+**Kök neden:** Başlıklar UTF-8 varsayılarak çözülüyordu; HTTP başlığı herhangi bir bayt taşıyabilir.
+**Nasıl yakalandı:** Ekranı olmayan servis için yazılan uç hoyrat testi (absürt başlık, gövde, sayı).
+**Düzeltme:** Başlık latin-1 ile çözülür (nabiz-analiz #25); ortak şablon da düzeltildi.
+**Kural:** Dışarıdan gelen baytı çözen satır hiçbir girdide patlamaz. Başlık latin-1 ile çözülür.
+**Koruma:** `nabiz-analiz/tests/test_hoyrat.py`, her PR'da.
+**Türdeş:** Emanet'in kendi ara katmanında bu kalıp yok; şablondan üretilen başka servis yok.
+**Anahtar:** başlık, header, latin-1, UnicodeDecodeError, 500
+
 ### Gece yük testi isteklerin %11'i düşerken yeşil bitti
 **Etiket:** proje=ysfdurak.com, emanet · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps, statik
 **Nerede:** `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, `ozet.py`, `.github/workflows/statik-ajan.yml` (22 Aralık 2026)
@@ -7891,6 +7953,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Belge ve içerik doğruluğu
 
+### Test on iki ekran geziyor görünüyordu, beşi hep ana sayfaydı
+**Etiket:** proje=kesit-powerbi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** Kesit Power BI, `tests/ekran/ekran.json` (22 Aralık 2026)
+**Ne oldu:** Beş ekranın adresi başka bir uygulamanın adresiydi; uygulama tanımadığı adreste ana sayfayı açtı. Test her koşuda "0 bulgu" yazdı. Adresler düzeltilince o ekranlarda telefonda taşan üç yer çıktı.
+**Kök neden:** Ekran listesi başka projeden kopyalanmıştı. Hiçbir denetim "bu ekran gerçekten açıldı mı" diye sormuyordu.
+**Nasıl yakalandı:** Hoyrat testi yazılırken her ekranın gerçekten açıldığına tek tek bakıldı.
+**Düzeltme:** Adresler düzeltildi, altı ekran eklendi, taşmalar giderildi (kesit-powerbi #74). Ortak araca "iki ekran aynı yazıyı gösteriyorsa adres yanlıştır" denetimi girdi.
+**Kural:** Test, baktığı ekranı gördüğünü kanıtlar. "0 bulgu" tek başına kanıt değildir.
+**Koruma:** `sablonlar/ekran-testleri/hoyrat.py` › `ayni_ekran` ve `sablonlar/ekran-testleri/test_hoyrat.py`; bütün depolarda haftalık.
+**Türdeş:** Aynı denetim hoyrat testi olan bütün depolarda koştu; başka yanlış adres çıkmadı.
+**Anahtar:** ekran.json, yanlış adres, boş test, 0 bulgu
+
+### On dokuz projede haftalık hoyrat testi yoktu, liste bunu yalnız yazıyordu (tekrar)
+**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** `araclar/portfoy/kapsam.py` (22 Aralık 2026)
+**Ne oldu:** Hoyrat testinin bütün projelere uygulanması kararlaştırılmıştı; kapsam denetimi eksikleri bilgi satırında gösteriyor, kırmızı olmuyordu. On dokuz depo testsiz kaldı.
+**Kök neden:** Eksik, bulgu değil bilgi olarak yazılıyordu. Aynı hata bir gün önce ekran testinde düzeltilmişti.
+**Nasıl yakalandı:** Kullanıcı "gece testinde bütün projeleri deniyor olmamız gerek" deyince kalan işler sayıldı.
+**Düzeltme:** Yirmi depoya ve siteye haftalık hoyrat testi, Nabız Analiz'e uç testi yazıldı; eksik depo artık bulgudur.
+**Kural:** Bir karar "bütün projelerde" diyorsa eksik proje denetimi kırmızı yapar.
+**Koruma:** `araclar/portfoy/kapsam.py` ve `araclar/portfoy/test_kapsam.py`, her PR'da ve haftalık.
+**Türdeş:** Senaryo duman testi listesi hâlâ bilgi satırı; projelere girişi bitince o da bulguya çevrilecek.
+**Anahtar:** hoyrat, kapsam, haftalık test, muafiyet
+
 ### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** ysfdurak.com · Yenilikler ve Rota (`src/data/rota.json`), "Nasıl çalışıyorum" (`src/data/guvence.ts`) (22 Aralık 2026)
@@ -8148,6 +8234,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** sabit liste, enum, MCP, ana veri, Tanımlar, yan etki
 
 ## Arayüz
+
+### Sayfada "null" yazıyordu: boş parça doğrudan ekrana ekleniyordu
+**Etiket:** proje=zimmet, kesit-excel · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** Zimmet `web/app.js` (Üzerimdekiler, QR etiketleri, son adım), Kesit Excel `docs/js/sayfalar.js` (canlı örneği olmayan yedi ders) (22 Aralık 2026)
+**Ne oldu:** Gösterilecek parça yokken sayfanın ortasında "null" yazısı çıktı.
+**Kök neden:** Tarayıcının `append` ve `replaceChildren` işlevleri `null` verilince onu yazıya çevirir. Projenin kendi `h()` yardımcısı `null`'ı atladığı için hepsinin böyle davrandığı sanıldı. Kesit Excel'de ekran testi "null" sözcüğüne bütün ekranlarda izin verdiği için hata gizli kaldı.
+**Nasıl yakalandı:** Zimmet'te hoyrat testi gördü. Aynı kalıp bütün depolarda kod taramasıyla arandı, Kesit Excel'de de bulundu.
+**Düzeltme:** Boş parça hiç verilmez (zimmet #61, kesit-excel #27).
+**Kural:** `append` ve `replaceChildren`'a koşullu parça verilmez; `...(koşul ? [parça] : [])` yazılır. Testte izin verilen sözcük yalnız gerektiği ekranda serbesttir.
+**Koruma:** `zimmet/tests/ekran/ekran.json` ve `kesit-excel/tests/ekran/ekran.json`'daki yeni ekranlar, her PR'da.
+**Türdeş:** Bütün depoların düz JavaScript dosyaları sözdizimi ağacıyla tarandı; bu ikisi dışında çıkmadı.
+**Anahtar:** null, append, replaceChildren, artik_izin
+
+### Arama kutusuna yazıp hemen başka sayfaya geçince hata oluşuyordu
+**Etiket:** proje=kesit-python, ingilizce-ogrenme-atolyesi · tarih=2026-12-22 · ciddiyet=dusuk · bulan=hoyrat-test · uygulanir=statik
+**Nerede:** Kesit Python `app.js`, `app2.js`; İngilizce Atölyesi `app.js` (22 Aralık 2026)
+**Ne oldu:** Gecikmeli arama, kullanıcı sayfadan çıktıktan sonra çalışıp artık olmayan kutuya odaklanmaya çalıştı.
+**Kök neden:** Zamanlayıcı sayfa değişince iptal edilmiyor, kutunun hâlâ var olduğuna bakılmıyordu.
+**Nasıl yakalandı:** Hoyrat testinin rastgele gezinme bölümü.
+**Düzeltme:** Zamanlayıcı çalıştığında ekran değiştiyse hiçbir şey yapmaz (kesit-python #58, ingilizce-ogrenme-atolyesi #50).
+**Kural:** Gecikmeli çalışan her iş, önce ait olduğu ekranın açık olduğuna bakar.
+**Koruma:** `kesit-python/.github/workflows/hoyrat.yml` ve `ingilizce-ogrenme-atolyesi/.github/workflows/hoyrat.yml` (haftalık).
+**Türdeş:** Aynı bölüm yirmi depoda koştu; yalnız bu ikisinde çıktı.
+**Anahtar:** arama, gecikme, setTimeout, focus, null
+
+### Uzun ad ve geniş içerik telefonda kutusundan taşıyordu (tekrar)
+**Etiket:** proje=kesit-powerbi, kesit-sql, kesit-python, kesit-istatistik, tesvik-laboratuvari, warehouse-decision-lab, ingilizce-ogrenme-atolyesi, ivme-oneri-kaizen, emanet, pusula-is-takip · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
+**Nerede:** On projede ders listesi, sonuç tablosu, onay düğmesi, ilerleme adımları ve özet kutuları (22 Aralık 2026)
+**Ne oldu:** 360 piksellik telefonda yazı kesildi ya da sayfa yana kaydı. En kötüsü Kesit İstatistik'te: "Çözümü göster" açılınca ders sayfası 670 piksele genişledi.
+**Kök neden:** Izgara sütunu ve esnek kutu, içindeki en uzun sözcükten dara inmez (`min-width: auto`). Ekran testi sayfanın yalnız ilk hâline bakıyordu, açılan bölümü ve uzun kaydı görmüyordu.
+**Nasıl yakalandı:** Hoyrat testinin 600 harflik boşluksuz yazısı ve kapalı bölümleri açan adımı.
+**Düzeltme:** Sütunlar `minmax(0, 1fr)`, metinler `overflow-wrap: anywhere` oldu; her projenin hoyrat PR'ında.
+**Kural:** Kullanıcı yazısı ya da tablo taşıyan her kutuda `min-width: 0` bulunur. Ekran testi açılır bölümleri açık hâliyle de dener.
+**Koruma:** `sablonlar/ekran-testleri/hoyrat.py` (yazi ve maymun bölümleri, bütün depolarda haftalık).
+**Türdeş:** Hoyrat testi olan bütün depolarda arandı; bulunanlar burada sayıldı.
+**Anahtar:** taşma, min-width, grid, overflow-wrap, telefon
 
 ### Access formunun kendi metinleri Türkçe harfsiz çıktı ("Bolum ... secin")
 **Etiket:** proje=destek-merkezi · tarih=2026-12-21 · ciddiyet=dusuk · bulan=claude · uygulanir=masaustu
@@ -8762,6 +8884,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bellek sınırı verilen her Node kabının yığın tavanı da yazılır ve sınırın en çok %80'i olur; kalan pay yığın dışı bellek içindir. Bellek "artıyor" görününce önce uygulama belleği mi dosya önbelleği mi diye ayrılır (`memory.stat`: anon / file).
 **Koruma:** `araclar/guvenlik/tara.py` → `compose-node-tavan` (haftalık taramada bütün depolar; testi `test_tara.py` → `NodeTavani`, CI'da).
 **Anahtar:** Node, max-old-space-size, bellek sınırı, mem_limit, sızıntı şüphesi, nöbetçi, Arıza Defteri
+
 ### Search Console denetimi ziyaretçi sayıldı, süre "sıfır" göründü
 **Etiket:** proje=ortak · tarih=2026-12-08 · ciddiyet=orta · bulan=kullanici · uygulanir=masaustu
 **Nerede:** Ortak ölçüm · `sunucu/olcum/public/olcum.js`, `sunucu/olcum/src/uygulama.js` (8 Aralık 2026)
@@ -9646,6 +9769,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Claude'un çalışma ortamı
 
+### Haftalık test iki saat boş bekledi, "uzun sürüyor" sanıldı
+**Etiket:** proje=claude-ortami · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=claude-ortami
+**Nerede:** `sablonlar/ekran-testleri/hoyrat.py` (22 Aralık 2026)
+**Ne oldu:** Destek Merkezi'nin testi 2 saatlik sınırda iptal oldu, Pusula ve Kesit Python da saatlerce sürdü. Birleştirme bu yüzden bekledi.
+**Kök neden:** İki ayrı bekleme: sayfa değişince ("Demodan çık") tarayıcı yanıtın gövdesini atıyor ve Playwright süresiz bekliyor; aramayla kısalan listede silinen her alan 30 saniye bekletiyor (110 alan). Ayrıca Claude, çıktısı hiç değişmeyen işi yavaş sanıp nedenine bakmadı.
+**Nasıl yakalandı:** İş sınırda iptal olunca yerelde ayrıntılı çıktıyla koşuldu; aynı düğmede hemen durdu.
+**Düzeltme:** Gövde okuma 3 saniyeyle sınırlandı, listeden silinen alan atlanıyor.
+**Kural:** Test aracında süresiz bekleyen çağrı olmaz. Benzerlerinin iki katı süren iş beklenmez, son çıktısına bakılır.
+**Koruma:** `sablonlar/ekran-testleri/test_hoyrat.py` › `test_takilmaz`, her PR'da. "Beklemeyi bırak, bak" kısmı alışkanlıktır, otomatikleşmedi.
+**Türdeş:** Araç bütün depolara kopyalanıyor; kalan kopyalar ayrı PR'larla eşitlenecek.
+**Anahtar:** hoyrat, takılma, timeout, playwright, response body
+
 ### Soru seçeneğinde mevcut davranış koda bakılmadan yazıldı ("web formu da böyle")
 **Etiket:** proje=claude-ortami · tarih=2026-12-21 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Claude sohbeti, Destek Access tarih alanı kararı · 21 Aralık 2026
@@ -9691,7 +9826,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Ajan görevlerinde "CI yeşilse birleştir" yazılmaz; görev "PR aç ve numarasını raporla" diye verilir, birleştirme listesi kullanıcıya gider.
 **Koruma:** İş akışı: ön test ajan görevi (`/home/claude/on-test/BRIEF.md` kalıbı) bu kuralla yazılır. Otomatik değil: izin denetimi oturum düzeyinde.
 **Anahtar:** ajan, birleştirme, izin, otomatik kip, pr.sh
-
 
 ### Testin "hiçbir şey denenmedi" uyarısı susturuldu (tekrar: çalışmayan denetim)
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
@@ -10127,6 +10261,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir metni `__()` ile sarmak "bu çevrilecek" demektir; denetim sarılmış iletinin uzunluğuna ya da biçimine bakıp onu atlamaz. Veriye ya da tarihe bağlı görünen ekran durumu (boş liste, süresi dolan belge) testte sabit veriyle zorlanmazsa bir gün geçer, bir gün kalır.
 **Koruma:** `araclar/i18n/test_i18n_kontrol.py` → `test_sarili_tek_kelime_eksik` (CI'da); her projede aracın kopyası her PR'da çalışır (`araclar/i18n/esitle.sh` ile dağıtılır).
 **Anahtar:** i18n, katalog, tek kelime, boş durum, tarihe bağlı test, Zimmet
+
 ### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
@@ -10192,6 +10327,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.
 **Koruma:** `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz "Excel'e aktar"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.
 **Anahtar:** ortak ad, sözlük, dışa aktarma, Excel'e aktar, CSV, tutarlılık
+
 ### PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda)
 **Etiket:** proje=kivilcim-zihin-oyunlari, sirdas, durus-ergonomi · tarih=2026-12-09 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Kıvılcım (gizlilik bağlantısı), Duruş ve Sırdaş (ortak adlar) · `sw.js` (9 Aralık 2026)

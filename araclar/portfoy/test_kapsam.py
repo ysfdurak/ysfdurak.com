@@ -70,11 +70,12 @@ class Kapsam(unittest.TestCase):
         self.assertEqual(kapsam.ekran_testsiz(env, d), ['yok'])
         b = kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-20', tum_envanter=False)
         self.assertEqual(sorted(x for x, t, _ in b if t == 'ekran'), ['yok'])
+        self.assertEqual(sorted(x for x, t, _ in b if t == 'hoyrat'), ['alt', 'tek', 'yok'])
 
     def _arayuzlu(self, ad, dosya=None, muaf=None):
         d = tempfile.mkdtemp()
         os.makedirs(os.path.join(d, ad))
-        for f in ('SECURITY.md', 'DURUM.md', '.github/dependabot.yml'):
+        for f in ('SECURITY.md', 'DURUM.md', '.github/dependabot.yml', '.github/workflows/hoyrat.yml'):
             os.makedirs(os.path.dirname(os.path.join(d, ad, f)), exist_ok=True)
             open(os.path.join(d, ad, f), 'w').close()
         if dosya:
@@ -89,6 +90,14 @@ class Kapsam(unittest.TestCase):
         d, env = self._arayuzlu('deneme')
         b = kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False)
         self.assertEqual({t for _, t, _ in b}, {'ekran'})
+
+    def test_hoyratsiz_depo_bulgu(self):
+        # 22 Aralık 2026: haftalık hoyrat testi olmayan 19 depo yalnız listeleniyordu.
+        d, env = self._arayuzlu('deneme', 'tests/ekran/ekran.json')
+        os.remove(os.path.join(d, 'deneme', '.github/workflows/hoyrat.yml'))
+        self.assertEqual({t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-22', tum_envanter=False)}, {'hoyrat'})
+        env['deneme']['muaf']['hoyrat'] = {'gerekce': 'ekranı tek düğme'}
+        self.assertEqual(kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-22', tum_envanter=False), [])
 
     def test_ekran_muafiyeti_gerekceli_suresi_gecmemis(self):
         d, env = self._arayuzlu('deneme', muaf={'ekran': {'gerekce': 'arayüz yeniden yazılıyor', 'bitis': '2027-01-31'}})

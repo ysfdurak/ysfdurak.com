@@ -850,6 +850,10 @@
         "ajan": {
           "gerekce": "Henüz yayında değil (otopano.ysfdurak.com planlı); depo 22 Aralık 2026'da açıldı. Deponun kendi tarayıcı testleri (html/test/rapor.js, hoyrat.js, sade.js) her PR'da koşuyor",
           "bitis": "2027-01-31"
+        },
+        "hoyrat": {
+          "gerekce": "Deponun kendi hoyrat testi (html/test/hoyrat.js) her PR'da koşuyor; yayına çıkınca ortak haftalık teste geçer",
+          "bitis": "2027-01-31"
         }
       },
       "surumler": [

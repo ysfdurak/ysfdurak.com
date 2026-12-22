@@ -1,0 +1,41 @@
+# Hoyrat kullanıcı testi: arama, süzgeç, iletişim formu ve hesaplayıcılarda absürt yazı ve rastgele hareket (sablonlar/ekran-testleri/hoyrat.py).
+# Site kayıt tutmaz: art arda basma ve dört sekme bölümleri koşmaz. Haftada bir ve elle; saat sunucu/tetik/takvim.txt'te, cron yedektir.
+name: Hoyrat kullanıcı testi
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 0' # Pazar 07:23 TR = 04:23 UTC
+  pull_request:
+    paths: ['.github/workflows/hoyrat.yml', 'tests/ekran/hoyrat.json', 'sablonlar/ekran-testleri/hoyrat.py']
+permissions:
+  contents: read
+concurrency:
+  group: hoyrat-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  hoyrat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        bolum: [yazi, maymun]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit --no-fund && npm run build
+      - run: pip install 'playwright==1.*' && python3 -m playwright install --with-deps chromium
+      - name: Sayfaları hoyratça kullan
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          python3 -m http.server -d dist 8790 --bind 127.0.0.1 > hoyrat.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8790/tr/ && break; sleep 1; done
+          python3 sablonlar/ekran-testleri/hoyrat.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/hoyrat.json --yalniz ${{ matrix.bolum }} --tohum $(date +%Y%m%d) --adet 60
