@@ -33,6 +33,12 @@ class Sure(unittest.TestCase):
         i['d/t.yml/test']['bitis'] = '2026-12-01'
         self.assertEqual(len(self.bul((25, 'success'), istisna=i)), 1)
 
+    def test_sirada_bekleyen_sayilmaz(self):
+        is_ = dict(name='a', started_at='2026-12-22T17:57:06Z', completed_at='2026-12-22T18:27:47Z', conclusion='cancelled')
+        oku = lambda adim: lambda y: {'jobs': [dict(is_, steps=adim)]} if 'jobs' in y else {'workflow_runs': [{'id': 1, 'path': 'x/t.yml', 'conclusion': 'cancelled'}]}
+        self.assertEqual(sure.isler('d', oku=oku([])), [])
+        self.assertEqual(len(sure.isler('d', oku=oku([{}]))), 1)
+
     def test_okunamayan_depo(self):
         self.assertIsNone(sure.isler('d', oku=lambda y: None))
 

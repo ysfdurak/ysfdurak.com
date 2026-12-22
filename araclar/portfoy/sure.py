@@ -46,6 +46,8 @@ def isler(depo, oku=gh):
             continue
         say[k["path"]] += 1
         for i in (oku(f"repos/ysfdurak/{depo}/actions/runs/{k['id']}/jobs?per_page=100") or {}).get("jobs", []):
+            if not i.get("steps"):   # hiç başlamadı: koşucu beklerken iptal oldu (Kıyas CodeQL, 31 dk sıra)
+                continue
             if i.get("started_at") and i.get("completed_at") and i["conclusion"] in ("success", "failure", "cancelled", "timed_out"):
                 sonuc.append((k["path"].split("/")[-1], i["name"], (an(i["completed_at"]) - an(i["started_at"])).total_seconds() / 60, i["conclusion"]))
     return sonuc
