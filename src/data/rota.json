@@ -38,7 +38,7 @@
       "yayinda": true,
       "canli_url": "https://durus.ysfdurak.com/",
       "repo": "ysfdurak/durus-ergonomi",
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "Sade menü, adım adım analiz ve tek sayfa formlar yayında; sağ ve sol kol ayrı kaydediliyor. Windows sürümü (2.0.12) tarayıcıyla eşit; Türkçe ve İngilizce",
         "en": "Simpler menu, step-by-step analysis and one-page forms are live; right and left arm are recorded separately. The Windows version (2.0.12) matches the browser; in Turkish and English"
@@ -82,7 +82,7 @@
       "yayinda": true,
       "canli_url": "https://ivme.ysfdurak.com/",
       "repo": "ysfdurak/ivme-oneri-kaizen",
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "2.3.0: kazanç iki onayla kesinleşiyor, acil güvenlik riski öneriden ayrılıyor, ekip lideri bilgisayarı olmayan çalışan adına öneri girebiliyor. Türkçe ve İngilizce canlı demo",
         "en": "2.3.0: gains need two approvals, urgent safety risks are separated from suggestions, and a team leader can enter a suggestion for someone without a computer. Live demo in Turkish and English"
@@ -104,7 +104,7 @@
       "yayinda": true,
       "canli_url": "https://pusula.ysfdurak.com/",
       "repo": "ysfdurak/pusula-is-takip",
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "0.8.2: kimin neyi görüp değiştirebileceği yeniden düzenlendi ve yetki geçmişi eklendi; Claude’da “Benim panom” soru yazmadan açılıyor, aynı iş yanlışlıkla iki kez açılmıyor",
         "en": "0.8.2: who can see and change what was reworked, with a permission history; in Claude, “My board” opens without typing a question and the same task is no longer created twice by accident"
@@ -317,7 +317,7 @@
       "durum": "canli",
       "yayinda": true,
       "repo": "ysfdurak/butce-sapmasi-rapor-otomasyonu",
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "Yeni: kaynak dosyalar rapordan ayrılmadan önizleniyor; eksik veri varsa açıkça söyleniyor; sapma kartında “aleyhte” ve “lehte” yazıyor",
         "en": "New: source files can be previewed without leaving the report; missing data is stated openly; the variance card says “unfavourable” or “favourable”"
