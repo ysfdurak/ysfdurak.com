@@ -31,7 +31,8 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Otopano:** `Otopano.bas` → `Otopano_Kur`; şerit etiketleri, Türkçe/English düğmesi, Otomatik tasarla; `Kur.cmd`.
+- **Video İş Etüdü:** video-zaman-etudu #67 birleşip yeni Windows paketi yayımlanınca bu dizüstünde demo videosu açılıyor mu? Açılmazsa iletinin sonundaki hata kodu gerekli.
+- **Bütçe Sapması makrosu 5.10.3:** yeni paketle Pano grafiğinin ekseni "450.000.000" biçiminde mi, modüller derleniyor mu?
 
 ## 6. Telefonda (Android)
 
@@ -74,4 +75,4 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Turnstile (demo kötüye kullanılırsa): Cloudflare → Turnstile → site anahtarı; Claude formlara ekler.
 - İvme kurum kitine haber adresi: `KURULUM_HABER_URL` (ntfy).
 - Nabız ve Arıza'yı bir iPhone'da birine denetmek.
-- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` klasörü silinebilir.
+- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` ve `D:\İndirilenler\claude_win_test` klasörleri silinebilir (ikincisinde eski Otopano eklentisinin yedeği `Otopano_onceki.xlam` var). Video İş Etüdü'ndeki `E-01 gercek-etiketleme` etüdü Claude'un denemesidir, silinebilir.

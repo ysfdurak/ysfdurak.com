@@ -10,6 +10,54 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Excel eklentisi 50.000 satırda yirmi dakika dondu
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
+**Nerede:** Otopano Excel eklentisi, `mGet` ve benzeri arama işlevleri (22 Aralık 2026, gerçek Excel denemesi)
+**Ne oldu:** 5.000 satırda pano 194 saniyede çıktı, 50.000 satırda Excel dondu ve Görev Yöneticisi'nden kapatıldı.
+**Kök neden:** Her aramadan önce nesnenin türü `TypeName(m)` ile soruluyordu. Bu çağrı Dictionary için gerçek Excel'de 0,47 ms; aramanın kendisi 2,3 µs. LibreOffice'te Dictionary olmadığı için testler bu yola hiç girmiyordu.
+**Nasıl yakalandı:** Gerçek Excel'de süre adım adım yazdırılarak; ilk iki tahmin (sayı okuma, Dictionary) yanlış çıktı.
+**Düzeltme:** Tür bir kez belirlenip `mColl` bayrağında tutulur: 5.000 satır 4,6 sn, 50.000 satır yaklaşık 85 sn (otopano #12).
+**Kural:** Döngü içinde tür sorulmaz; yavaşlık tahminle değil ölçümle aranır.
+**Koruma:** Otomatik korunamıyor: CI'da gerçek Excel yok. Ölçüm tablosu ve ders `otopano/docs/PROJE.md`'de; sürümden önce gerçek Excel'de büyük dosya denenir.
+**Türdeş:** Bütçe Sapması makrosunda `TypeName` arandı, yok.
+**Anahtar:** TypeName, Dictionary, yavaş, donma, VBA
+
+### Grafik başlığı çubukların üstüne biniyordu
+**Etiket:** proje=ShiftFlow, butce-sapmasi-rapor-otomasyonu · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
+**Nerede:** ShiftFlow `excel_out.py` › `_add_chart`; Bütçe Sapması `analiz.py`, `surum.py`, `tools/pq_sablon.py` (22 Aralık 2026)
+**Ne oldu:** Gerçek Excel'de grafik başlığı en uzun çubuğun, gösterge son grubun üstüne çizildi.
+**Kök neden:** openpyxl `overlay` ayarını yazmaz; yazılmayınca Excel üst üste bindirir, LibreOffice ayrı çizer.
+**Nasıl yakalandı:** Windows denemesinde üretilen rapor Excel'de açılınca.
+**Düzeltme:** `title.overlay` ve `legend.overlay` açıkça kapatılır (ShiftFlow #57, butce-sapmasi-rapor-otomasyonu #64).
+**Kural:** Üretilen Excel grafiğinde Excel'in varsayılanına güvenilmez; ayar dosyaya yazılır.
+**Koruma:** `ShiftFlow/tests/test_output_format.py` ve `butce-sapmasi-rapor-otomasyonu/python/tests/test_grafik_yerlesimi.py`.
+**Türdeş:** ShiftFlow'da gerçek Excel'de görüldü, aynı kalıp Bütçe Sapması'nda kodda bulundu; ikisi de düzeltildi. openpyxl ile grafik yazan başka depo bu işte aranmadı.
+**Anahtar:** openpyxl, grafik, overlay, başlık, gösterge
+
+### Grafik ekseni 450000000,000 yazıyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu, otopano · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
+**Nerede:** Bütçe Sapması makrosu, Pano ve Trend grafikleri; Otopano kelebek ve sapma grafikleri (22 Aralık 2026)
+**Ne oldu:** Eksende binlik ayraç yerine üç ondalık göründü.
+**Kök neden:** Türkçe bölge ayarlı Excel, grafik ekseninin biçimini yerel ayraçla okur. `#,##0` hücrede doğru, eksende ondalık olur.
+**Nasıl yakalandı:** 5.10.0 makrosunun raporu gerçek Excel'de açılınca.
+**Düzeltme:** Biçim `Application.International` ayracıyla kurulur; dosyaya standart `#,##0` yazılır (butce-sapmasi-rapor-otomasyonu #64, otopano #12).
+**Kural:** VBA'da grafik ekseni ve etiketi biçimine sabit binlik ayraç yazılmaz.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/test_vba_araclari.py` (sabit ayraç ve biçimsiz grafik kırmızı).
+**Türdeş:** Otopano'da iki yerde bulundu ve düzeltildi, kullanıcının Excel'inde o iki grafik yeniden denenmedi. Otopano özetindeki grafikler ayraçsız biçime bağlı, etkilenmiyor.
+**Anahtar:** NumberFormat, TickLabels, eksen, Türkçe Excel, ayraç
+
+### Windows'ta video hiç açılmıyordu, öz-deneme yeşildi
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
+**Nerede:** Video İş Etüdü 2.7.1 Windows, `MainWindow.Measure.cs` (22 Aralık 2026)
+**Ne oldu:** Paketteki demo videoları açılmadı; sesli videoda ses aktı, görüntü siyah kaldı. Aynı dosyayı Duruş ve Dosya Gezgini sorunsuz gösterdi.
+**Kök neden:** En olası neden: Windows oynatıcısının videoyu bu bilgisayarın ekran kartında donanımla çizememesi. Kesinleşmedi. CI makinesinde ekran kartı yok, orada açılıyor.
+**Nasıl yakalandı:** Kullanıcının dizüstünde elle deneme; ses, WMV ve H.264 örnekleriyle daraltıldı.
+**Düzeltme:** İlk hatada yazılımsal çizime geçip bir kez yeniden dener, olmazsa hata kodunu yazar (video-zaman-etudu #67). Sorunun görüldüğü bilgisayarda henüz denenmedi.
+**Kural:** Öz-deneme bir adımı atlıyorsa bunu başarı saymaz.
+**Koruma:** `video-zaman-etudu/.github/workflows/windows.yml` öz-denemesi: video açılmazsa ya da görüntüsü yoksa kırmızı.
+**Türdeş:** Video oynatan öbür masaüstü proje Duruş'ta arandı: tarayıcı motoruyla oynatıyor, aynı videoyu açtı. Diğer depolarda bu işte aranmadı.
+**Anahtar:** video, WPF, MediaElement, siyah ekran, ekran kartı
+
 ### Aynı anda gelen on basış on ayrı öneri açıyordu
 **Etiket:** proje=ivme-oneri-kaizen, pusula-is-takip, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** İvme, `app/uygulama.tsx` › `command` (22 Aralık 2026)
