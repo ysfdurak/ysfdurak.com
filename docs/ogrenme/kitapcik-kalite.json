@@ -3564,7 +3564,7 @@
         "uyarı yerine düzeltme",
         "sevkiyat",
         "dalga",
-        "WDL\n======="
+        "WDL"
       ],
       "ipuclari": [
         "`src/core/flows.js` › `outbound`, `src/ui/flowViews.js`",
@@ -3590,7 +3590,7 @@
         "uyarı yerine düzeltme",
         "sevkiyat",
         "dalga",
-        "WDL\n======="
+        "WDL"
       ],
       "ipuclari": [
         "`src/core/flows.js` › `outbound`, `src/ui/flowViews.js`",
@@ -3902,7 +3902,7 @@
         "çok tablo",
         "boş satır",
         "başlık bulma",
-        "Excel okuma\n>>>>>>> origin/main"
+        "Excel okuma"
       ],
       "ipuclari": [
         "Otopano `html/src/denetim.js` › `splitTables`, `excel/src/Otodenet.vba` › `DnSplit` (22 Aralık 2026)",
@@ -3927,7 +3927,7 @@
         "çok tablo",
         "boş satır",
         "başlık bulma",
-        "Excel okuma\n>>>>>>> origin/main"
+        "Excel okuma"
       ],
       "ipuclari": [
         "Otopano `html/src/denetim.js` › `splitTables`, `excel/src/Otodenet.vba` › `DnSplit` (22 Aralık 2026)",
