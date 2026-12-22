@@ -2,7 +2,9 @@
 
 Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına "(tekrar)" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan "(tekrar)" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.
 
-Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Türdeş**, **Anahtar**.
+**Bu dosya arşivdir (23 Aralık 2026).** Yeni kayıt `docs/ogrenme/kitapcik/hata-defteri/` klasöründe kendi dosyasına yazılır: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>"`.
+
+Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Türdeş**, **Anahtar**.
 
 **Türdeş** (19 Aralık 2026, 20 Aralık'tan sonraki kayıtlarda zorunlu): aynı türdeki hangi projelerde arandı, hangisinde bulundu ve hangi PR'la düzeltildi; tek projeye özgüyse `yok: <neden>`. Denetim: `tools/hata-defteri-kontrol.py`.
 
