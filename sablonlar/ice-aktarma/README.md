@@ -8,7 +8,8 @@ Türkçe Excel'den gelen CSV'yi ve Excel'den yapıştırılan metni okuyan, dı�
   `python3 -m unittest sablonlar/ice-aktarma/test_ice_aktarma.py`. Sürüm iki dosyanın başında `SURUM`.
 - **Projeye kopyalama:** `bash sablonlar/ice-aktarma/esitle.sh <proje> <hedef yol>`; hedef `.py` ise Python eşi, `.js`/`.mjs`
   ise JS kopyalanır (ör. `web/js/ice-aktarma.js`, `lib/ice-aktarma.mjs`, `paket/ice_aktarma.py`). TypeScript projesi `.mjs`
-  kopyayı içe aktarır. Kopya elle değişmez; haftalık güvenlik taramasındaki `kopya-sapma` kuralı ayrılan kopyayı bildirir.
+  kopyayı içe aktarır, tür dosyası (`.d.mts`) yanında gelir. Modül yükleyemeyen sayfada (çift tıklamayla açılan dosya) sona `--klasik` eklenir: aynı kod
+  `IceAktarma` nesnesiyle gelir (`ice-aktarma.klasik.cjs`, `klasik-uret.mjs` üretir). Kopya elle değişmez; haftalık güvenlik taramasındaki `kopya-sapma` kuralı ayrılan kopyayı bildirir.
 
 **Kural:** Projede paketin kapsadığı iş için ayrı kod yazılmaz. Hata önce burada düzeltilir (vaka `vakalar.json`'a eklenir,
 iki uygulama da geçer), `SURUM` artar, sonra `esitle.sh` ile projelere yayılır. Projeye özgü olan (hangi alanlar zorunlu, satırın
@@ -19,7 +20,8 @@ iş kuralı, ileti metinleri) projede kalır.
 | Konu | İşlev (Python: snake_case) | Kural |
 |---|---|---|
 | Kodlama | `metinCoz(baytlar)` | UTF-8 BOM, UTF-16 LE/BE BOM, katı UTF-8, olmazsa Windows-1254. NUL bayt ya da çok denetim karakteri: `metin-degil`. Zip: `xlsx`, OLE: `xls` |
-| Ayraç | `ayracBul(metin)` | `; \t , \|` içinden bütün tablo için bir kez; tek sütundaki "1,5" ayraç sayılmaz |
+| Ayraç | `ayracBul(metin)` | `; \t , \|` içinden bütün tablo için bir kez; `sep=;` bildirimi; tek sütundaki "1,5" ayraç sayılmaz, `2024,2025` ve `1,2,3` sütundur |
+| Ham satırlar | `satirlaraAyir(metin)` | `{satirlar, ayrac}`; ters bölüyle kaçırılmış ayraç (`Tanzania\, United…`) satır genişliğini düzeltiyorsa tanınır; başlığı kendi kuralıyla bulan proje (Kıyas, Otopano, ShiftFlow) bunu kullanır |
 | CSV | `csvAyristir(metin, ayrac)` | RFC 4180; tırnak yalnız hücre başında açılır (`12" boru` düz metin) |
 | Başlık | `baslikAnahtari`, `basliklariEsle(basliklar, alanlar)`, `baslikSatiriBul` | "ID" → `id` (ıd değil), "EMAIL", "İl", BOM; başlık ilk satırda olmayabilir; boş başlık "Sütun C", tekrar " (2)" |
 | Sayı | `sayiCoz(v, dil)`, `sayiOku(v, dil)`, `sutunuCoz(degerler, dil)` | Arayüz dilinin yazımı; iki türlü okunabilen `belirsiz` döner (aşağıda) |
