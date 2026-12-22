@@ -31,8 +31,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Video İş Etüdü:** video-zaman-etudu #67 birleşip yeni Windows paketi yayımlanınca bu dizüstünde demo videosu açılıyor mu? Açılmazsa iletinin sonundaki hata kodu gerekli.
-- **Bütçe Sapması makrosu 5.10.3:** yeni paketle Pano grafiğinin ekseni "450.000.000" biçiminde mi, modüller derleniyor mu?
+- **Video İş Etüdü:** düzeltme ana dalda (video-zaman-etudu #67), paketi GitHub Actions'tan indirildi. Bu dizüstünde demo videosunun açılıp açılmadığı denenecek; açılmazsa iletinin sonundaki hata kodu gerekli.
 
 ## 6. Telefonda (Android)
 
