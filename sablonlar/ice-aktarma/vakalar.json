@@ -1527,6 +1527,42 @@
     ]
    ],
    ","
+  ],
+  [
+   "ulke,kod\nTanzania\\, United Republic of,834\nTurkey,792",
+   [
+    [
+     "ulke",
+     "kod"
+    ],
+    [
+     "Tanzania, United Republic of",
+     "834"
+    ],
+    [
+     "Turkey",
+     "792"
+    ]
+   ],
+   ","
+  ],
+  [
+   "yol;boy\nC:\\Rapor\\;5\nD:\\;6",
+   [
+    [
+     "yol",
+     "boy"
+    ],
+    [
+     "C:\\Rapor\\",
+     "5"
+    ],
+    [
+     "D:\\",
+     "6"
+    ]
+   ],
+   ";"
   ]
  ]
 }

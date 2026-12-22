@@ -21,7 +21,7 @@ iş kuralı, ileti metinleri) projede kalır.
 |---|---|---|
 | Kodlama | `metinCoz(baytlar)` | UTF-8 BOM, UTF-16 LE/BE BOM, katı UTF-8, olmazsa Windows-1254. NUL bayt ya da çok denetim karakteri: `metin-degil`. Zip: `xlsx`, OLE: `xls` |
 | Ayraç | `ayracBul(metin)` | `; \t , \|` içinden bütün tablo için bir kez; `sep=;` bildirimi; tek sütundaki "1,5" ayraç sayılmaz, `2024,2025` ve `1,2,3` sütundur |
-| Ham satırlar | `satirlaraAyir(metin)` | `{satirlar, ayrac}`; başlığı kendi kuralıyla bulan proje (Kıyas, Otopano, ShiftFlow) bunu kullanır |
+| Ham satırlar | `satirlaraAyir(metin)` | `{satirlar, ayrac}`; ters bölüyle kaçırılmış ayraç (`Tanzania\, United…`) satır genişliğini düzeltiyorsa tanınır; başlığı kendi kuralıyla bulan proje (Kıyas, Otopano, ShiftFlow) bunu kullanır |
 | CSV | `csvAyristir(metin, ayrac)` | RFC 4180; tırnak yalnız hücre başında açılır (`12" boru` düz metin) |
 | Başlık | `baslikAnahtari`, `basliklariEsle(basliklar, alanlar)`, `baslikSatiriBul` | "ID" → `id` (ıd değil), "EMAIL", "İl", BOM; başlık ilk satırda olmayabilir; boş başlık "Sütun C", tekrar " (2)" |
 | Sayı | `sayiCoz(v, dil)`, `sayiOku(v, dil)`, `sutunuCoz(degerler, dil)` | Arayüz dilinin yazımı; iki türlü okunabilen `belirsiz` döner (aşağıda) |
