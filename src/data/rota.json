@@ -400,10 +400,10 @@
       "durum": "gelistiriliyor",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
-        "tr": "Sevkiyat dalgasına kapasite ve ertesi dalgaya devretme kuralı eklendi; toplama rotaları kısaldı. 3B depo görünümüyle birlikte geliştiriliyor",
-        "en": "Shipping waves now have capacity and carry-over rules, and picking routes got shorter. Being developed together with the 3D warehouse view"
+        "tr": "Mal kabulden yüklemeye bütün operasyonları aynı saatte çalıştıran Günlük Akış ile klasik, sorter ve AS/RS yapılarını karşılaştıran ekran eklendi. 3B depo görünümüyle birlikte geliştiriliyor",
+        "en": "Added Daily Flow, which runs all operations from receiving to loading on one clock, and a screen comparing classic, sorter and AS/RS concepts. Being developed together with the 3D warehouse view"
       },
       "ozel_not": ""
     },
