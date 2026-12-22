@@ -1,5 +1,7 @@
 # MCP turu (ön test 4c)
 
+Anahtar denetimi, liste kesme, veri notu ve çift kayıt penceresinin ortak kodu: [`sablonlar/ortak-cati/mcp-kapisi.mjs`](../sablonlar/ortak-cati/README.md).
+
 19 Aralık 2026 kararı: MCP'si olan her projede ön teste ayrı bir adım girer; yeni projede MCP yazılırken ve test edilirken
 de aynı adım uygulanır (`docs/KONTROL_LISTESI.md` madde 30). Neden: ön ve kör testler hep arayüzde yapıldı. MCP'nin
 asıl kullanıcısı bir yapay zekâ modelidir; araç seçimi açıklamaya, hatadan dönüş iletiye, bağlam yanıt boyutuna
