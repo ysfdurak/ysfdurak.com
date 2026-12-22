@@ -43,7 +43,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** Hemen altındaki en az iki satırın toplamına bütün sayı sütunlarında eşit olan satır üst satır sayılır ve adı "Grup" kırılımı olur (otopano #8).
 **Kural:** Rapor okuyan program toplamdan önce hiyerarşiyi sayılardan arar; sonucu dosyanın kendi genel toplamıyla karşılaştırır.
 **Koruma:** `otopano/html/test/gercek.js` (500 düz, 300 hiyerarşik rastgele tablo) ve `otopano/excel/test/ar/runduz.py`, her PR'da.
-**Türdeş:** Excel okuyan ShiftFlow ve Kıyas'ta toplamı kullanıcı kuruyor; üst satır uyarısı yok, denenmedi.
+**Türdeş:** ShiftFlow ve Kıyas aynı gün gerçek dosyalarla denendi, ikisinde de iç toplam sorunu çıktı ve düzeltildi (shiftflow #52, kiyas #35).
 **Anahtar:** çift sayım, hiyerarşi, üst satır, bölge il, yanlış toplam
 
 ### Denetim, rastgele testlerde sıfır, gerçek dosyalarda 256 yanlış alarm verdi
@@ -55,7 +55,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** Toplam sözcüğü ilk sayıdan önce aranır; bölüm toplamı sayılarla doğrulanır; kalan 8 uyarı satırlarla tek tek karşılaştırıldı, doğru (otopano #8).
 **Kural:** Kullanıcı dosyası okuyan üründe "bitti" demeden önce en az 50 gerçek dosya denenir; bulunan düzenler uydurma sayılarla teste yazılır, dosyanın kendisi depoya konmaz.
 **Koruma:** `otopano/html/test/gercek.js` ve `otopano/html/test/gercek/` örnekleri, her PR'da. Gerçek dosya denemesi otomatik değil: dosyalarda kişisel bilgi var, herkese açık depoya konamaz.
-**Türdeş:** Yalnız kendi örnek dosyalarıyla denenen ShiftFlow, Kıyas, Sırdaş ve Bütçe Sapma için aynı deneme yapılmadı.
+**Türdeş:** ShiftFlow, Kıyas, Sırdaş ve Bütçe Sapma aynı gün gerçek dosyalarla denendi (`on-test/gercek-veri/`); ilk üçünde hata çıktı ve düzeltildi.
 **Anahtar:** gerçek veri, yanlış alarm, sentetik test, varsayım, Enron
 
 ### VBA'da `eqV` adlı değişken bütün modülü derlenmez yaptı
@@ -4998,6 +4998,102 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** yok: dalga planı yalnız WDL'de; ShiftFlow vardiya kapasitesini zaten kişi başı modelliyor.
 **Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
+### "Totals" ve bölge satırları veri sayıldı, fark iki kez çıktı (tekrar)
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Kıyas · toplam satırı kuralı ve satır hizalama; ShiftFlow · iç toplam uyarısı
+**Ne oldu:** Kıyas gerçek raporda "Totals" satırını tanımadı: SSA dosyasında bilet toplamı 669.474 göründü, doğrusu 334.737. Bölge ve il aynı tablodayken fark iki kez sayıldı. Anahtarsız dosyada tek satır silinince altındaki bütün satırlar kaydı. ShiftFlow'da 193 sayfada bölüm ortasındaki toplam uyarısız kaldı.
+**Kök neden:** Kurallar kendi yazdığımız örnek dosyalardaki sözcüklere göre yazılmıştı; satır eşleme içeriğe değil sıraya bakıyordu.
+**Nasıl yakalandı:** 606 gerçek Excel dosyası, dosyanın kendi toplamıyla karşılaştırılarak.
+**Düzeltme:** Kıyas'ta "Totals" tanınıyor, bölge satırı ayrılıyor, anahtarsız dosyada satırlar içerikle hizalanıyor (531 denemenin 4'ü hariç); ShiftFlow'da sayısı doğrulanan iç toplam uyarıya giriyor (kiyas #35, shiftflow #52).
+**Kural:** Toplam satırı yalnız adından tanınmaz: sayısı üstündeki satırların toplamıysa toplamdır. Dosya okuyan her araç, dosyanın kendi genel toplamına karşı sınanır.
+**Koruma:** `kiyas/tests/` içindeki gerçek düzen testleri ve `ShiftFlow/tests/test_gercek_veri.py`, her PR'da.
+**Türdeş:** Otopano aynı gün aynı kuralla düzeltildi. Bütçe Sapma sabit şablonla çalışıyor, etkilenmez.
+**Anahtar:** ara toplam, Totals, çift sayım, bölge toplamı, satır kayması, Kıyas, ShiftFlow
+
+### Okunamayan söz dizimindeki tablo haritadan sessizce düştü
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Sorgu Haritası · ayrıştırıcı
+**Ne oldu:** 2.605 gerçek SQL ifadesinin 99'unda bir tablo haritada yoktu ve bunu söyleyen bir ileti de yoktu. Struct alanı (`t.adres.il`) yanlış sütuna bağlandı.
+**Kök neden:** Tanınmayan söz dizimi atlanıyor, atlandığı kaydedilmiyordu.
+**Nasıl yakalandı:** sqlfluff ve sqlglot projelerinin örnek sorguları bağımsız ayrıştırıcıyla (sqlglot) karşılaştırılarak.
+**Düzeltme:** Bu söz dizimleri okunuyor; aynı tablo kümesini veren ifade 2.431'den 2.543'e çıktı (sorgu-haritasi #55). Kalan 62 ifade nadir söz dizimi.
+**Kural:** Ayrıştırıcı bir parçayı atlıyorsa bunu sonuçta söyler. Doğruluğu başka bir ayrıştırıcının sonucuyla ölçülür, kendi örneğiyle değil.
+**Koruma:** `sorgu-haritasi/tests/gercek-soz-dizimi.test.mjs` (34 test), her PR'da.
+**Türdeş:** Kesit SQL'in çözümleri gerçek PostgreSQL'de çalıştırıldı, sorun yok. Kesit Power BI'da okunamayan DAX hata veriyor, sessiz değil.
+**Anahtar:** sessiz kayıp, SQL, ayrıştırıcı, struct, sqlglot
+
+### Tanımsız ad hata yerine 0 verdi
+**Etiket:** proje=kesit-excel · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Kesit Excel · ETOPLA ailesi
+**Ne oldu:** ETOPLA, ÇOKETOPLA ve benzerleri tanımsız bir aralık adında #AD? yerine 0 döndürüyordu; öğrenci formülünü doğru sanıyordu. Gerçek dosyalarda geçen 8 işlev de yoktu.
+**Kök neden:** Boş aralık ile tanımsız ad aynı yoldan geçiyordu.
+**Nasıl yakalandı:** 8.578 gerçek formül, Excel'in dosyada sakladığı sonuçla karşılaştırılarak.
+**Düzeltme:** Tanımsız ad #AD? verir; LN, LOG, STDEV gibi 8 işlev eklendi (kesit-excel #28).
+**Kural:** Hesap motoru bilmediği şeyi 0 saymaz, hata verir. 0 yalnız gerçekten hesaplanmış sonuçtur.
+**Koruma:** `kesit-excel` birim testleri ve LibreOffice karşılaştırması (300 formül), her PR'da.
+**Türdeş:** Emanet'te süresi bilinmeyen çağrı "0 dakika" sayılmıyor, ortancaya girmiyor.
+**Anahtar:** #AD?, NAME, ETOPLA, sıfır, tanımsız ad, Kesit Excel
+
+### "%85 olasılık" tarihi gerçekte %57 tuttu
+**Etiket:** proje=termin-olasiligi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Termin Olasılığı · dar süre aralığı
+**Ne oldu:** Süreler ±%20 aralıkla girilince programın "%85 olasılıkla bu tarihte biter" dediği tarih gerçek 3.867 görevde %57 tuttu.
+**Kök neden:** Kullanıcının verdiği aralık doğru sayılıyordu; insanlar aralığı gerçekte olduğundan dar verir.
+**Nasıl yakalandı:** Gerçekleşmiş görev süreleriyle (SiP veri kümesi).
+**Düzeltme:** Aralık darsa uyarı ve geçmiş işle ayarlama önerisi (termin-olasiligi #50). Ayarlamayla oran %77.
+**Kural:** Olasılık gösteren her ekran, o olasılığın gerçekte ne kadar tuttuğuyla sınanır; sınanmadıysa bunu yazar.
+**Koruma:** `termin-olasiligi` testleri (`dar_aralik` uyarısı, TR ve EN), her PR'da.
+**Türdeş:** Olasılık yazan başka proje: Depo Simülasyonu, Nabız Analiz. Nabız Analiz yayımlanmış sonuçla aynı; Depo Simülasyonu denenmedi.
+**Anahtar:** olasılık, kalibrasyon, dar aralık, Monte Carlo, Termin Olasılığı
+
+### Tipik süre ortalamayla yazıldı; tek uzun çağrı bütün konuyu bozdu
+**Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Emanet · benzer çağrılar, reçete adayları, plan takibi, kartlı/kartsız karşılaştırma
+**Ne oldu:** Beş yerde "genelde şu kadar sürer" bilgisi ortalamaydı. Gerçek servis kaydında 30 konunun 27'sinde ortalama ortancanın en az iki katı; bir konuda ortanca 0,3 saat, ortalama 87 saat.
+**Kök neden:** Demo verisinde uzun bekleyen çağrı az olduğu için iki ölçü yakındı, fark görünmüyordu.
+**Nasıl yakalandı:** UCI 498 ServiceNow kaydındaki 24.905 çağrıyla.
+**Düzeltme:** Hepsi ortanca (`ogrenme.ortanca_dk`); alan adları `ortanca_…` (emanet #79).
+**Kural:** Bekleme ve çözüm süresinde tipik değer ortancayla verilir; ortalama yazılacaksa ortancasıyla birlikte yazılır.
+**Koruma:** `emanet/tests/test_tipik_sure.py` (30 günlük tek çağrı ekrandaki süreyi bozmaz), her PR'da.
+**Türdeş:** Destek Merkezi ikisini de veriyor. İvme'nin aşama süresi ve Nabız'ın etiket kapanma süresi ortalama; öneri sürelerinde fark küçük olduğu için (yayında 71'e 60 gün) değiştirilmedi.
+**Anahtar:** ortalama, ortanca, medyan, çözüm süresi, uzun kuyruk, Emanet
+
+### Çalışma süresi kurallarında gece sınırı ve hafta tatili unutuldu
+**Etiket:** proje=destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Destek Merkezi · çalışma süresi uyarıları; Zimmet · örnek veri
+**Ne oldu:** Destek Merkezi 11 saat, mola ve dinlenmede uyarıyordu ama gece vardiyasına mesai eklenince uyarmıyordu. Zimmet'in örnek verisinde 60 gün boyunca kimsenin hafta tatili yoktu.
+**Kök neden:** Kanunun yalnız akla gelen maddeleri kurala çevrilmişti (md. 63 ve 68 vardı, 46 ve 69 yoktu).
+**Nasıl yakalandı:** Demo verisi ve uyarılar İş Kanunu maddeleriyle tek tek karşılaştırılarak.
+**Düzeltme:** Gece çalışmasında 7,5 saat uyarısı (destek-merkezi #67); herkese dönüşümlü tatil (zimmet #63).
+**Kural:** Mevzuattan kural çıkarılırken ilgili bütün maddeler listelenir, alınmayanın nedeni yazılır. Vardiyalı örnek veride 11 saat, gece 7,5 saat, 11 saat dinlenme ve hafta tatili birlikte denetlenir.
+**Koruma:** `destek-merkezi/tests/gece-siniri.test.mjs` ve `zimmet/tests/veri-kurallari.test.js` › "kimse yedi gün üst üste çalışmaz", her PR'da.
+**Türdeş:** Emanet ve Destek Merkezi örnek verisinde pazar kapalı. Kalkan ve Arıza Defteri'nde kişilerin tatili denetlenmedi.
+**Anahtar:** İş Kanunu, gece çalışması, 7,5 saat, hafta tatili, vardiya, Destek Merkezi, Zimmet
+
+### Saatli tarih yüzünden aktarımda her satır reddedildi
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** İvme · öneri aktarımı › `parseDate`
+**Ne oldu:** "14.02.2023 13:45" ya da "29-02-2016 01:16" yazan dosyada bütün satırlar "öneri tarihi okunamadı" hatası alıyordu.
+**Kök neden:** Beklenen biçim bizim şablonumuzdu; eski sistemlerin dökümünde tarih saatle gelir.
+**Nasıl yakalandı:** Gerçek ServiceNow kaydındaki tarih yazımı denenerek.
+**Düzeltme:** Sondaki saat atılır, kısa çizgili ve yıl başta yazım okunur; İngilizcede belirsiz gün/ay yine tahmin edilmez (ivme-oneri-kaizen #107).
+**Kural:** Tarih okuyan her içe aktarma en az şu yazımlarla denenir: saatli, kısa çizgili, yıl başta, AM/PM. Belirsizse tahmin değil hata.
+**Koruma:** `ivme-oneri-kaizen/tests/round12.test.ts`, her PR'da.
+**Türdeş:** Emanet aynı kaydı zaten okuyor. Destek Merkezi'nin saatli tarihi okuyup okumadığı ayrıca denenmedi.
+**Anahtar:** tarih, saat, içe aktarma, döküm, İvme
+
+### Kelime oyunu geçerli sözcüğü yanlış saydı
+**Etiket:** proje=kivilcim-zihin-oyunlari · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** Kıvılcım · Kelime Avı › `ANAGRAM_ALT`
+**Ne oldu:** Yönerge aynı harflerle kurulan başka sözcüğün de geçerli olduğunu söylüyordu, ama TİLKİ için KİLİT, KİTAP için TAKİP, DOG için GOD yazan yanlış alıyordu.
+**Kök neden:** Kabul listesi akla gelen 11 sözcükle elle yazılmıştı.
+**Nasıl yakalandı:** Oyunun sözcükleri gerçek kullanım sıklığı listesiyle taranarak.
+**Düzeltme:** TR 19, EN 34 sözcüğün başka dizilişleri eklendi (kivilcim-zihin-oyunlari #35).
+**Kural:** "Başka cevap da geçerli" diyen soru, geçerli cevapları bağımsız bir listeyle tarar.
+**Koruma:** `kivilcim-zihin-oyunlari/tests/anagram_test.cjs`, her PR'da.
+**Türdeş:** Anlam Eşi 18 Aralık'ta aynı nedenle düzeltilmişti. İngilizce Atölyesi seçmeli olduğu için etkilenmez.
+**Anahtar:** anagram, ikinci doğru cevap, sözcük listesi, Kıvılcım
+
 ## Güvenlik ve gizlilik
 
 ### Tarayıcı demosunda motor adresi bağlantıdan değiştirilebiliyordu
@@ -6838,6 +6934,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `unite-atolyesi/testler/pdfjs_guvenlik_test.py` (vendor pdf.js ≥ 4.2.67, ana dosya ve worker aynı sürüm, eski dosya kalmadı, her çağrıda `isEvalSupported: false`), CI `denetim.yml` › `denetim` işi, her gönderimde.
 **Türdeş:** pdf.js kopyası olan iki depo daha arandı: İngilizce Atölyesi (`vendor/pdfjs`) ve Sırdaş (`lib/`) 4.10.38, güvenli sınırın üstünde; bulunmadı.
 **Anahtar:** pdf.js, CVE-2024-4367, vendor, kopyalanmış kütüphane, Dependabot görmüyor, isEvalSupported, Ünite Atölyesi
+
+### Tarih biçimli hücreye yazılmış metin maskeli dosyada açık kaldı
+**Etiket:** proje=sirdas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Sırdaş · Excel maskeleme ve sızıntı denetimi
+**Ne oldu:** Tarih biçimi verilmiş hücreye metin yazılmışsa (ör. "bkz. Ayşe K."), aynı değer başka sütunda gizlense bile maskeli dosyada açık kalıyordu. Sızıntı denetimi "temiz" diyordu.
+**Kök neden:** Hücre türüne biçiminden karar veriliyordu; denetim de aynı okuma yolunu kullandığı için aynı yeri görmüyordu.
+**Nasıl yakalandı:** Gerçek Excel dosyalarının maskeli çıktısının ham metni aranarak.
+**Düzeltme:** Tür, biçimden değil hücrenin değerinden okunur (sirdas #52).
+**Kural:** Denetim, denetlediği kodla aynı okuma yolunu kullanmaz. Gizleme çıktısı ham dosyada düz metin aramasıyla doğrulanır.
+**Koruma:** `sirdas/mcp/gercek-veri.test.mjs` (8 test, eski kodda kırmızı), her PR'da.
+**Türdeş:** Veri gizleyen başka proje yok. Sentetik Veri Atölyesi gerçek değer kullanmıyor.
+**Anahtar:** sızıntı, maskeleme, tarih biçimi, denetim, Sırdaş
 
 ## Sunucu, yük ve yayın
 
@@ -10480,3 +10588,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** CI'daki öğrenme kontrolü kopan kaynağı yakalıyor; hata-defteri-kontrol biçimi denetliyor.
 **Türdeş:** Aynı ekleme yöntemi bu sohbette daha önce üç kayıtta kullanıldı; başlıkları kontrol edildi, başka bozulma yok.
 **Anahtar:** markdown, başlık, alt dizge, hata defteri, belge düzenleme
+
+### Kaynağına bakmadan istatistik cümlesi yazdım
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=dusuk · bulan=claude · uygulanir=claude-ortami
+**Nerede:** Claude'un çalışma ortamı · Kalkan örnek risk listesi
+**Ne oldu:** Yeni riskin gerekçesine "SGK kayıtlarında ölümlü kazaların en sık nedeni yüksekten düşmedir" ve "Bakanlık raporuyla karşılaştırınca eksik çıktı" yazıldı. İlki hiçbir kaynaktan okunmamıştı, ikincisi raporda yoktu.
+**Kök neden:** Bilinen gibi gelen bilgi, araştırma sonucuymuş gibi yazıldı.
+**Nasıl yakalandı:** Commit öncesi raporun özeti yeniden okunurken.
+**Düzeltme:** Cümle çıkarıldı; OSHA'nın depolama verisi ve kaza raporu bulunup bağlandı (kalkan #62).
+**Kural:** Koda ya da belgeye yazılan her dış bilgi, aynı oturumda okunmuş bir kaynağa bağlanır. Kaynak bulunamazsa cümle yazılmaz.
+**Koruma:** Otomatik korunamıyor: cümlenin kaynakta geçip geçmediği anlam ister. Kalkan'da kaynak tablosu `docs/KIYAS.md` §7'de.
+**Türdeş:** Aynı turdaki diğer kaynaklı cümleler (Teşvik, Destek, Zimmet, İvme) arama sonuçlarıyla karşılaştırıldı.
+**Anahtar:** kaynak, uydurma, istatistik, OSHA, Kalkan

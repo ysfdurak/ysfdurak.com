@@ -120,3 +120,9 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 **Ne işe yarar:** Kayıt tek cihazdadır, ekip aynı anda göremez. Kamera açısı yandan değilse sonuç zayıflar. Pilot kullanıcıyla sahada ölçüm karşılaştırması yapılmadı. Uygulama içi tarayıcılarda (ör. sohbet uygulamasının içinde) kamera yerine galeri açılabilir.
 **Dikkat:** İlk iş olarak ölçüm farkına bak: iki kişi, aynı on kare, puan farkı. En zor mülakat sorusunun cevabı budur.
 **Anahtar:** tek cihaz, yandan çekim, iki kişi aynı kare, galeri açılabilir
+
+### Gerçek veriyle sınama
+**Ne işe yarar:** Yayımlanmış 12 çözümlü örnek (REBA, RULA ve NIOSH kılavuzunun ilk 6 örneği) uygulamanın hesabından geçirildi: REBA 9 ve RULA 7 aynı çıktı, NIOSH sınırları %2–4 daha düşük.
+**Dikkat:** NIOSH farkı hata değil: kılavuz inç ve libreyle, Duruş santimetre ve kiloyla hesaplar; metrik olan biraz daha temkinlidir. Videodan okunan açılar henüz uzman ölçümüyle karşılaştırılmadı.
+**Sayılar:** 12 örnek; REBA 9; RULA 7; NIOSH farkı en çok %4
+**Anahtar:** çözümlü örnek, NIOSH, REBA, RULA, metrik yuvarlama

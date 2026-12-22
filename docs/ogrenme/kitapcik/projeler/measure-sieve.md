@@ -99,3 +99,9 @@ measure-sieve/belgele-iliskiler.webp | İlişki diyagramı ve devir belgesi
 ### Sınırlar
 **Ne işe yarar:** PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, "üyesi olmayan rol" denetimi ancak Service API ile.
 **Anahtar:** PBIX'e yazılmaz, Windows Desktop, Service API
+
+### Gerçek veriyle sınama
+**Ne işe yarar:** Microsoft'un 59 örnek Power BI dosyasında 922 ölçü tarandı. "Kullanılmıyor" denen 1.923 ölçü ve sütun raporun ham içeriğinde ayrıca arandı, hiçbiri yanlış çıkmadı.
+**Dikkat:** Yanlış alarm olmaması, kaçırılan olmadığını göstermez; araç silme kararını sana bırakır.
+**Sayılar:** 59 dosya; 922 ölçü; 1.923 aday; 0 yanlış
+**Anahtar:** Microsoft örnekleri, yanlış alarm, kullanılmayan ölçü
