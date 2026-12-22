@@ -7535,7 +7535,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `kalkan/tests/tarama18-yeniden.test.js` T18Y-N6b (personel kodu `P-0042`, e-postası farklı amir: kendi bulgusu 201, başkasının oturumuyla 403), her PR'da `npm test`; düzeltme olmadan düştüğü doğrulandı. Ortak gece yük testi kalkan-kurum.
 **Anahtar:** Kalkan, kurum kipi, kimlik, personel kodu, e-posta, 403, baska_kisi, yük testi, ajan
 
-### Arayüz değişti, yük senaryosu eski kaldı: ajan her gece 30 sn bekledi
+#### Tanım açıldı ama sabit liste başka yerde kaldı
+**Nerede:** Arıza Defteri ve Nabız MCP araçları (22 Aralık 2026)
+**Ne oldu:** Tanımlar ekranıyla yeni ekipman tipi eklenebilir oldu, ama iki uygulamanın MCP araçlarında `tip` süzgeci hâlâ sabit 5 tiplik listeydi (`z.enum([...])`). Eklenen "transpalet" tipi MCP üzerinden süzülemiyordu.
+**Kök neden:** Ana veriyi düzenlenebilir yaparken "bu değerler başka nerede sabit yazılı?" araması yalnız sunucu ve arayüz kodunda yapıldı, MCP şemalarında yapılmadı.
+**Nasıl yakalandı:** İşin kalanını gözden geçirirken (yan etki bakışı).
+**Düzeltme:** Şema tip kodunu biçimiyle denetliyor, geçerliliği servis söylüyor (ariza-defteri #58, nabiz #83).
+**Kural:** Bir listeyi düzenlenebilir yaparken listenin değerleri bütün depoda aranır (`grep -rn "'forklift', 'reach_truck'"`): şema, test verisi, belge, MCP, CSV başlığı dahil.
+**Koruma:** Otomatik değil; Tanımlar ekranına yeni liste türü eklenirken bu arama PR açıklamasına yazılır.
+**Anahtar:** sabit liste, enum, MCP, ana veri, Tanımlar, yan etki
+
+## Arayüz değişti, yük senaryosu eski kaldı: ajan her gece 30 sn bekledi
 **Etiket:** proje=ariza-defteri · tarih=2026-12-17 · ciddiyet=orta · bulan=ajan · uygulanir=hepsi
 **Nerede:** Arıza Defteri · `tests/yuk/senaryo.py` (ariza-defteri #38 sonrası, 17 Aralık 2026)
 **Ne oldu:** Kullanıcı gibi deneyen ajan ekran adımlarının yalnız %78'ine ulaştı: şefin Pareto adımı ve yöneticinin CSV indirme adımı 30 sn bekleyip düştü. Bulgu ertesi sabah "kapsam" diye geldi; uygulamada hata yoktu.
