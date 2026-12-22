@@ -36,7 +36,7 @@
 | ingilizce-ogrenme-atolyesi | statik | tarayıcı | — gerekmez | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ proje senaryosu | TR+EN |
 | ShiftFlow | statik, masaustu | Windows, tarayıcı (demo) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ her gece (statik ajan) | TR+EN |
 | unite-atolyesi | gizli | claude.ai yapıtı | — gerekmez | — gerekmez | — | — | — | — sitede kartı yok |
-| warehouse-decision-lab | gizli | tarayıcı (çevrimdışı tek dosya), MCP (salt okunur) | ✓ var | ✓ hazır | — | — | — | — sitede kartı yok |
+| warehouse-decision-lab | statik | tarayıcı (çevrimdışı tek dosya), MCP (salt okunur) | ✓ var | ✓ hazır | istemci performansı (her gün) | — (sunucusuz) | ✓ proje senaryosu | — sitede kartı yok |
 | istatistik | gizli | gece arşivi (uygulama yok) | — gerekmez | — gerekmez | — | — | — | — sitede kartı yok |
 | ysfdurak | belge | GitHub profil sayfası | — gerekmez | — gerekmez | — | — | — | — sitede kartı yok |
 
