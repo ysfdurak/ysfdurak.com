@@ -68284,7 +68284,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-935",
+      "id": "kq-hata-defteri-937",
       "tur": "yaz",
       "soru": "Depodaki dağıtım kopyası (kök dist/) iki hafta eski kaldı, ilk GitHub derlemesi kırmızı çıktı: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
       "cevap": "Ne oldu: Depo GitHub'a ilk kez gönderildiğinde \"Derleme ve güvenlik kontrolü\" kırmızı çıktı: kök `dist/` 2 Aralık'tan kalmaydı (HTML'de arşiv modülü yoktu), derlenen `html/dist` ve `excel/dist` ise günceldi. Kullanıcıya gönderilen dosyalar doğruydu; depoda indirilebilir duran kopya eskiydi. Aynı eski taban, sonradan açılan üç Dependabot PR'ını da kırmızı yaptı. Kök neden: Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı. Düzeltme: Kök `dist/` eşitlendi; iki derleme betiği kök kopyayı da yazıyor (otopano PR #1). Dependabot PR'ları güncel main'e alınıp yeniden derlendi. Kural: Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur. Koruma: `otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da. **Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).",
@@ -68329,7 +68329,7 @@
       ]
     },
     {
-      "id": "kq-hata-defteri-935k",
+      "id": "kq-hata-defteri-937k",
       "tur": "senaryo",
       "soru": "Yeni bir işte şu riske yaklaşıyorsun: Derleme betikleri yalnız kendi `dist/` klasörüne yazıyordu; kök kopya elle eşitleniyordu ve depo GitHub'a gönderilmediği için CI'daki `cmp` denetimi hiç çalışmamıştı. Ne yaparsın?",
       "cevap": "Elle eşitlenen ikinci kopya tutulmaz: derleme betiği her çıktıyı kullanıldığı her yere kendisi yazar. Yerelde biriken depo ilk kez gönderilmeden önce CI'nın denetimleri yerelde bir kez koşulur. Koruma: `otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da. **Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).",
