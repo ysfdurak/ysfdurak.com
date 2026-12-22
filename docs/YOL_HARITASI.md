@@ -11,7 +11,7 @@ hata defterine (`docs/ogrenme/kitapcik/hata-defteri/`) ve buradaki proje tablosu
 | 0 | Acil güvenlik kontrolü | Claude + Yusuf | ✓ 18 Aralık 2026 |
 | 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
 | — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
-| — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Sırada |
+| — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Paket 1–5 projelerde; 6 (rol, yetki) hazır, projelere takılması konuşulacak |
 | — | **Alan haritası**: proje × alan, son bakış (`python3 tools/alan-haritasi.py` üretir; güncel hâli Site kontrolü koşusunun özetinde); sıradaki alanı boş hücreler belirler | Claude | Sürekli |
 | 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
 | 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
@@ -231,13 +231,23 @@ Sıra: yalın ölçüm (şablon + ilk üç saha projesi: Zimmet, Nabız, Kalkan)
 |---|---|
 | Sırdaş, Emanet, Destek | Taşındı (21–22 Aralık) |
 | Nabız, Arıza Defteri, Kalkan, Aday | Taşındı (22 Aralık) |
-| Termin, Kesit Excel (MCP), İvme, WDL, Kıyas, Teşvik, ShiftFlow, Otopano | Taşındı, PR'da (22 Aralık; kullanıcı kör testi beklemeden yayılmasını istedi). .xlsx okuyucusu ve projeye özgü doğrulama projede kalır |
+| Termin, Kesit Excel (MCP), İvme, WDL, Kıyas, Teşvik, ShiftFlow, Otopano | Taşındı (22 Aralık; kullanıcı kör testi beklemeden yayılmasını istedi). .xlsx okuyucusu ve projeye özgü doğrulama projede kalır |
 | Zimmet, Pusula, Sorgu Haritası, Ölçü Eleği, Duruş, Zaman Etüdü, Sentetik, Kesit SQL/Python/Power BI/İstatistik ve oyunlar | Gerekmiyor: CSV ya da yapıştırılan tablo okumuyor |
 | Ünite Atölyesi | Bakılmadı: depo bu oturumda klonlanamadı |
 
-**Karar bekleyen:** Termin'de "1.500" bugün uyarıyla 1,5 gün okunur; paket olsa belirsiz sayıp sorar. Kullanıcı kararına kadar değişmedi.
+**Durum (22 Aralık 2026), paket 2–6:** `sablonlar/ortak-cati/` yazıldı, sınandı ve parçaları 23 projeye takıldı; üç Kesit projesinde aynı hata satır içinde düzeltildi. Hazır parçaların hangisinin henüz kullanılmadığı paketin README'sinde.
 
-Paket 2–6 başlamadı; `sablonlar/ortak-arayuz` yalnız renk ve yazı değerlerini taşır, sayı alanı ve boş durum parçaları yok. **Sıradaki:** paket 2 (arayüz parçaları).
+| Paket | Takılı olduğu yer | Kalan |
+|---|---|---|
+| 2 Arayüz | Sayı alanı koruması 17 projede ortak parçadan | Boş durum: proje kör teste girince. Geri bildirim düğmesi ve alt bilgi zaten `sunucu/olcum`'dan geliyor |
+| 3 Tarih | "Bugün" 19 projede ortak parçadan | Ay sonu tekrarı ve vardiya günü projelerin kendi kodunda |
+| 4 Arama | Pusula, Destek, İvme, Kıyas, Aday, Nabız, Arıza Defteri, Kalkan, Diyalog | Diğerlerinde ad araması yok ya da kendi sınanmış kodu var |
+| 5 MCP kapısı | Anahtar denetimi: Arıza Defteri, Nabız, Kalkan, Zimmet, Diyalog, Pusula | Liste kesme, veri notu ve çift kayıt penceresi projelerin kendi kodunda |
+| 6 Rol ve yetki | Hazır, takılmadı | Kim neyi görür kararı proje proje konuşulacak |
+
+**Karar (22 Aralık 2026):** Termin'de "1.500" uyarıyla 1,5 gün okunmaya devam eder; davranış değişmedi.
+
+**Sıradaki:** paket 6 (rol ve yetki), proje proje konuşularak.
 
 **Kural:** Ortak pakette olan bir konuda proje içinde ayrı kod yazılmaz; hata önce pakette düzeltilir, sonra `esitle.sh` ile yayılır.
 

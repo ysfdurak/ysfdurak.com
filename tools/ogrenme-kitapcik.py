@@ -161,9 +161,11 @@ def banka(dosya, ad, onek, kitapciklar):
                 if hata:
                     ozet["ne"] = f"{k['olay']} Kök neden: {k['kok']} Kural: {k['kural']}"
                     ortak = {"unite": uid, "bolum": b["ad"], "anahtar": anahtar, "ipuclari": ip, "kaynak": kay}
-                    sorular.append({"id": f"{onek}-{uid}-{n:02d}", "tur": "yaz", "soru": f"{k['ad']}: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
+                    # Ayrı dosyadaki kaydın kimliği dosya adından: araya kayıt girince öğrenme ilerlemesi başka soruya kaymaz.
+                    no = Path(kay[0]["dosya"]).stem if kay[0]["dosya"].startswith("docs/ogrenme/kitapcik/hata-defteri/") else f"{n:02d}"
+                    sorular.append({"id": f"{onek}-{uid}-{no}", "tur": "yaz", "soru": f"{k['ad']}: ne olmuştu, kök neden neydi, bir daha nasıl önlenir?",
                                     "cevap": " ".join(f"{ETIKET[a]}: {tek_satir(k[a])}" for a in ["olay", "kok", "duzeltme", "kural", "koruma"] if k.get(a)), "ozet": ozet, **ortak})
-                    sorular.append({"id": f"{onek}-{uid}-{n:02d}k", "tur": "senaryo", "soru": f"Yeni bir işte şu riske yaklaşıyorsun: {tek_satir(k['kok'], 200)} Ne yaparsın?",
+                    sorular.append({"id": f"{onek}-{uid}-{no}k", "tur": "senaryo", "soru": f"Yeni bir işte şu riske yaklaşıyorsun: {tek_satir(k['kok'], 200)} Ne yaparsın?",
                                     "cevap": tek_satir(k["kural"]) + (" Koruma: " + tek_satir(k["koruma"]) if k.get("koruma") else ""), **ortak})
                     continue
                 cevap = " ".join((ETIKET[a] + ": " if a != "ne" else "") + tek_satir(k[a]) for a in ["ne", "zaman", "proje", "dikkat"] if k.get(a))
