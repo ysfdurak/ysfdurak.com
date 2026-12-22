@@ -10,6 +10,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Kurumda her gece bütün kayıtlar siliniyordu: demo sıfırlaması kurum kipinde de çalışıyordu
+**Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
+**Nerede:** Emanet kurum kurulum kiti 2026.12.17, `emanet/api.py` › `gunluk_kontrol` (22 Aralık 2026)
+**Ne oldu:** Kılavuz izlenip (`EMANET_ZIYARETCI=0`) uygulama doğrudan açılınca örnek veriyle başlıyor, gece yarısından sonra veritabanı baştan üretiliyordu. O gün açılan gerçek çağrılar ertesi gün yoktu.
+**Kök neden:** Sıfırlama "kurum mu" diye değil "yerel komutla mı kuruldu" (`mod=yerel`) diye bakıyordu. Kılavuzdaki "Kendi verinle kurulum" bağlantısı var olmayan bir bölüme gittiği için o komut hiç anlatılmıyordu. Kit testi yalnız açılışı deniyordu, ertesi günü değil.
+**Nasıl yakalandı:** Kit kılavuzdaki adımlarla kuruldu, bir çağrı açıldı, sunucu saati bir gün ileri alınıp yeniden bakıldı.
+**Düzeltme:** Kurum kipinde dolu veritabanı hiçbir zaman yeniden üretilmez; kılavuza veri yükleme ve yedek adımları yazıldı (emanet #74).
+**Kural:** Demo sıfırlaması yalnız açıkça demo kipinde çalışır; "demo değilse" değil "demo ise" diye sorulur. Kurum kiti "kur, kayıt aç, ertesi gün bak" ile denenir.
+**Koruma:** `emanet/tests/test_kurum_verisi.py` (kurumda kayıt kalır, ziyaretçi demosunda sıfırlanır), her PR'da.
+**Türdeş:** Aynı deneme (kurum kipi, saat üç gün ileri) Kalkan, Zimmet ve Pusula'da yapıldı, kayıtlar duruyor. Nabız, Arıza Defteri, Destek, İvme ve Aday'da ertesi gün denenmedi.
+**Anahtar:** kurum kurulumu, gece sıfırlaması, demo verisi, veri kaybı, faketime
+
+### Demo çağrıları gelecekte açılmış görünüyordu: bekleme süresi eksi çıktı
+**Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Emanet `emanet/veri_uret.py`, Ölçüler ekranı ve MCP `cagri_olculeri` (22 Aralık 2026)
+**Ne oldu:** Gece yarısından sabah 08:00'e kadar "en eski açık çağrı" -2,5 saat gibi eksi değerler gösteriyordu.
+**Kök neden:** Veri gece yarısı üretiliyor, açık çağrılara o günün 00:00-08:00 saatleri veriliyordu; üretim anı hesaba katılmıyordu.
+**Nasıl yakalandı:** Portföy denetiminde canlı ekranda, sonra aynı değer MCP yanıtında.
+**Düzeltme:** Açık çağrılar üretim anından en az 25 dakika öncesine alınır; gelecekte kapanmış görünen çağrılar bir hafta geri gider (emanet #74).
+**Kural:** Üretilen demo kaydının zamanı üretim anını geçemez; üretici gece yarısı, pazartesi ve yılbaşı saatleriyle denenir.
+**Koruma:** `emanet/tests/test_demo_saati.py`, altı ayrı an, her PR'da.
+**Türdeş:** Zimmet, Nabız, Kalkan ve Destek'in demosu 1 Ocak 00:10 saatiyle açıldı, eksi süre görülmedi. Destek'in iki kayıt formu o denemede açılmadı.
+**Anahtar:** demo verisi, eksi süre, gece yarısı, gelecekteki tarih
+
 ### WDL 5.000 siparişten sonrasını sessizce atladı: iş yükü ve maliyet düşük çıktı
 **Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
 **Nerede:** WDL · `src/core/picking.js`, `src/core/timeModel.js` (22 Aralık 2026)
@@ -4868,6 +4892,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Güvenlik ve gizlilik
 
+### Tarayıcı demosunda motor adresi bağlantıdan değiştirilebiliyordu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik
+**Nerede:** Bütçe Sapması tarayıcı demosu, `demo/worker.js` (22 Aralık 2026)
+**Ne oldu:** Yerel deneme için konan bir adres seçeneği canlıda da açıktı; worker verilen adresten kod yüklüyordu.
+**Kök neden:** Worker sayfanın meta CSP'sini devralmaz, kendi yanıtının başlığına uyar; o başlıkta betik kuralı yoktu. Sayfadaki CSP'ye güvenildi.
+**Nasıl yakalandı:** Demonun kurum ağında açılmaması düzeltilirken kod okundu, iki yerel sunucuyla denendi.
+**Düzeltme:** Seçenek kaldırıldı, motor kendi adresimizden gelir, `_headers` worker'a kendi CSP'sini verir (butce-sapmasi-rapor-otomasyonu #58).
+**Kural:** Yüklenecek betiğin adresi hiçbir zaman bağlantıdan okunmaz. Worker kullanan her projede worker dosyasına CSP başlığı ayrıca verilir.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/tools/demo_tarayici_test.py` › guvenlik bölümü, her PR'da.
+**Türdeş:** Bağlantıdan adres okuma bütün depolarda arandı, başka örneği bulunmadı. Worker CSP başlığı öteki depolarda denetlenmedi.
+**Anahtar:** worker, CSP, dinamik import, Pyodide, sorgu parametresi
+
 ### MCP anahtarı kimseye bağlı değildi: araçlar her zaman en geniş rolle okuyordu
 **Etiket:** proje=zimmet, kalkan · tarih=2026-12-19 · ciddiyet=yuksek · bulan=mcp-turu · uygulanir=mcp, vps
 **Nerede:** Zimmet ve Kalkan `server/mcp.js` (`OKUYUCU` sabiti), `MCP_ANAHTARLARI` (19 Aralık 2026)
@@ -6696,6 +6732,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** pdf.js, CVE-2024-4367, vendor, kopyalanmış kütüphane, Dependabot görmüyor, isEvalSupported, Ünite Atölyesi
 
 ## Sunucu, yük ve yayın
+
+### Kurulum kılavuzları çalışan veritabanını tar ile kopyalatıyordu: yedek bozuk çıkabiliyordu
+**Etiket:** proje=ortak, kalkan, zimmet, nabiz, ariza-defteri, pusula-is-takip, diyalog-atolyesi · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
+**Nerede:** `sablonlar/kurulum-kiti/sunucu/KURULUM.md` ve ondan üretilen kılavuzlar (22 Aralık 2026)
+**Ne oldu:** Kılavuz, uygulama çalışırken veri birimini `tar` ile paketlemeyi söylüyordu. Kalkan'da sürekli yazma altında alınan 40 yedeğin 40'ı bütünlük denetiminden geçmedi.
+**Kök neden:** WAL kipindeki SQLite dosyası ile günlüğü aynı anda kopyalanmaz. Projelere sonradan yedek aracı eklendi, ortak kılavuz şablonu güncellenmedi.
+**Nasıl yakalandı:** Kılavuzdaki yedek yöntemi yazma sürerken denendi ve her yedek `integrity_check` ile açıldı.
+**Düzeltme:** Şablon ve altı kılavuz uygulamanın kendi yedek komutunu gösterir; aracı olmayan Diyalog'da uygulama durdurulup kopyalanır (ysfdurak.com #533, kalkan #58, zimmet #59, nabiz #77, ariza-defteri #55, pusula-is-takip #92, diyalog-atolyesi #72).
+**Kural:** Kılavuzdaki yedek, yazma sürerken alınıp geri yüklenerek denenir. Araç eklenince onu anlatan ortak şablon aynı işte güncellenir.
+**Koruma:** `araclar/kurulum/test_sunucu_kit.py` › `test_yedek_onerisi_calisan_veritabanini_kopyalamaz`, her PR'da.
+**Türdeş:** Bütün `kurulum/KURULUM.md` dosyalarında `tar czf` arandı. Emanet #74'te düzeldi. Aday "çalışırken alınabilir" diyor, düzeltilmedi. Termin ve Nabız Analiz kalıcı veri tutmuyor. İvme ve Destek kendi araçlarını kullanıyor.
+**Anahtar:** yedek, SQLite, WAL, tar, kurum kiti, integrity_check
+
+### Kurum kitinin ilk adımları denenmemişti: Zimmet'te komut yoktu, Arıza Defteri açılmıyordu
+**Etiket:** proje=zimmet, ariza-defteri · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
+**Nerede:** `zimmet/kurulum/KURULUM.md`, `ariza-defteri/kurulum/.env.ornek` (22 Aralık 2026)
+**Ne oldu:** Zimmet kılavuzu var olmayan `kullanici.js ekle` komutunu veriyordu, araç da hata vermeden çıkıyordu. Arıza Defteri'nin örnek ayarı anahtar istiyor ama anahtarı boş bırakıyordu; sunucu başlamıyordu.
+**Kök neden:** Kit testi imajı kendi ayarlarıyla açıyor, kılavuzdaki komutları ve `.env.ornek` dosyasını kullanmıyordu.
+**Nasıl yakalandı:** Kılavuz adım adım, olduğu gibi uygulandı.
+**Düzeltme:** Komutlar düzeltildi, bilinmeyen komut hata verir (zimmet #59); örnek ayar boş anahtarla salt okunur açılır (ariza-defteri #55).
+**Kural:** Kit, kılavuzdaki komutlar ve değiştirilmemiş `.env.ornek` ile denenir. Komut satırı aracı bilinmeyen komutta sıfırdan farklı kodla çıkar.
+**Koruma:** `zimmet/tests/kurulum-kilavuzu.test.js` ve `ariza-defteri/tests/kurulum-ayarlari.test.js`, her PR'da.
+**Türdeş:** Kalkan'ın kullanıcı komutu üç rolle denendi, çalışıyor. Kalkan, Nabız ve Zimmet değişmemiş örnek ayara yalnız zorunlu kodlar eklenerek açıldı. İvme, Aday ve Destek kitleri bu turda denenmedi.
+**Anahtar:** kurum kiti, kılavuz, ilk yönetici, .env.ornek, çıkış kodu
+
+### Kesit kurum paketi üretilemiyordu, Kesit SQL paketi açılmıyordu
+**Etiket:** proje=ortak, kesit-sql, kesit-powerbi, kesit-python · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** `araclar/kurulum/statik_paket.py` (22 Aralık 2026)
+**Ne oldu:** Üç Kesit deposunda paketleme "ölçüm kalıntısı" diye duruyordu. Bu aşılınca Kesit SQL paketi "yükleniyor" ekranında kaldı.
+**Kök neden:** Denetim, uygulamanın yüklemediği `release-manifest.json` notlarını da tarıyordu. Paketleyici satır içi betikten sayaç adresini çıkarıyor, betiğin CSP'deki SHA-256 özetini yenilemiyordu; tarayıcı betiği hiç çalıştırmıyordu.
+**Nasıl yakalandı:** On tarayıcı projesinin paketi üretilip dış ağ kapalıyken açıldı, ekrandaki metin kaynakla karşılaştırıldı.
+**Düzeltme:** CI özeti pakete girmez, değişen satır içi betiğin özeti yenilenir (#533).
+**Kural:** Paket üretildi demek açılıyor demek değildir: değiştirilen sayfa tarayıcıda açılır. CSP'de özet varken betiğe dokunan her adım özeti de yeniler.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` › `test_satir_ici_betik_ozeti_yenilenir` ve `test_ci_ozeti_pakete_girmez`, her PR'da.
+**Türdeş:** Aynı deneme on tarayıcı projesinin hepsinde yapıldı, açılmayan yalnız Kesit SQL'di. Kesit Python motoru dış adresten indirdiği için internetsiz ağda kod çalıştıramaz, düzeltilmedi.
+**Anahtar:** CSP, sha256, satır içi betik, kurum paketi, release-manifest
 
 ### Gece testi Termin'in MCP yolunu geçersiz çağrıyla ölçtü, %48 hata yeşil göründü
 **Etiket:** proje=ysfdurak.com, termin-olasiligi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=mcp
