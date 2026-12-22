@@ -118,6 +118,12 @@ class Kapsam(unittest.TestCase):
         env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'senaryosuz': {'tur': ['statik']}, 'klonsuz': {'tur': ['vps']}}
         self.assertEqual(kapsam.senaryo_dumansiz(env, d), ['eksik'])
 
+    def test_gercek_veri_kaydi_olmayan_listelenir(self):
+        d = tempfile.mkdtemp()
+        open(os.path.join(d, 'tam.md'), 'w').close()
+        env = {'tam': {'tur': ['statik']}, 'eksik': {'tur': ['vps']}, 'kapali': {'tur': ['gizli']}, 'ysfdurak.com': {'tur': ['statik']}}
+        self.assertEqual(kapsam.gercek_verisiz(env, d), ['eksik'])
+
     def test_kurulum_belgesi_docs_klasorunde(self):
         # Sorgu Haritası rehberi docs/KURULUM.md'de tutuyordu; yalnız kök ve kurulum/ aranınca yanlış bulgu çıkıyordu.
         d = tempfile.mkdtemp()
