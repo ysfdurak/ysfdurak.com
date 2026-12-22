@@ -76,5 +76,19 @@ class KapAyari(unittest.TestCase):
         self.assertNotIn('EMANET_MCP', c)
 
 
+class Kilavuz(unittest.TestCase):
+    def test_yedek_onerisi_calisan_veritabanini_kopyalamaz(self):
+        # 22 Aralık 2026: kılavuzlar çalışan SQLite birimini tar ile kopyalatıyordu; yoğun yazmada yedeklerin hepsi bozuk çıktı
+        for anahtar, p in kit.PROJELER.items():
+            with self.subTest(proje=anahtar):
+                t = kit.belge('.', p, anahtar)
+                self.assertNotIn('tar czf', t)
+                self.assertIn('| Yedek |', t)
+                self.assertNotRegex(t, r'\{[A-Z_]+\}', 'doldurulmamış yer tutucu')
+
+    def test_zimmet_ilk_yonetici_komutu_var_olan_komut(self):
+        self.assertNotIn('kullanici.js ekle', kit.PROJELER['zimmet']['ilk'])
+
+
 if __name__ == '__main__':
     unittest.main()
