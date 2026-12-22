@@ -10458,7 +10458,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** dist, derlenmiş kopya, eski dosya, ilk push, CI kırmızı, Dependabot, cmp
 
 ### Bölüm başlığını alt dizgeyle arayıp kaydı başka başlığın içine yazdım
-**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=dusuk · bulan=ci · uygulanir=hepsi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Claude'un çalışma ortamı · hata defteri (ysfdurak.com #548)
 **Ne oldu:** Yeni kayıt `s.index("## Arayüz")` ile bulunan yere eklendi. Bu dizge "### Arayüz değişti, yük senaryosu..." başlığının içinde de geçtiği için kayıt o başlığın ortasına girdi: biri "####", öteki "##" oldu, öğrenme sorularının kaynağı koptu.
 **Kök neden:** Markdown başlığı satır başı ve satır sonuyla değil, alt dizge olarak arandı.
