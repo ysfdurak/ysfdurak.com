@@ -34,6 +34,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** Zimmet, Nabız, Kalkan ve Destek'in demosu 1 Ocak 00:10 saatiyle açıldı, eksi süre görülmedi. Destek'in iki kayıt formu o denemede açılmadı.
 **Anahtar:** demo verisi, eksi süre, gece yarısı, gelecekteki tarih
 
+### WDL 5.000 siparişten sonrasını sessizce atladı: iş yükü ve maliyet düşük çıktı
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=hepsi
+**Nerede:** WDL · `src/core/picking.js`, `src/core/timeModel.js` (22 Aralık 2026)
+**Ne oldu:** 12.000 siparişlik sette yalnız ilk 5.000 sipariş toplandı (`pick.maxOrders`). Süre modeli günlük hacmi işlenen siparişten aldığı için iş yükü, gereken toplamacı ve maliyet yaklaşık %58 düşük çıktı; hiçbir ekran sınırdan söz etmiyordu.
+**Kök neden:** Hız için konan üst sınır, sonucu ölçekleyen hesaba bildirilmedi. Testler ve örnek veri sınırın altındaydı.
+**Nasıl yakalandı:** Claude, çekirdeği 24.300 adres, 8.000 SKU ve 12.000 siparişle zorlayınca "işlenen / verilen" sayısını karşılaştırdı.
+**Düzeltme:** Günlük hacim setin tamamından alınır (`totals.ordersInSet`), Toplama ekranı kaç siparişin simüle edildiğini yazar (warehouse-decision-lab #26).
+**Kural:** Hesaba giren kaydı kırpan her sınır, kırpılan sayıyı sonuçla birlikte döndürür; ölçekleme tam sayıyla yapılır ve ekran sınırı yazar.
+**Koruma:** `warehouse-decision-lab/tests/unit.test.js` "sipariş sınırı (pick.maxOrders) aşılınca…", her PR'da.
+**Türdeş:** Kıyas, Sorgu Haritası, Measure Sieve, ShiftFlow, Bütçe Sapması, Sentetik Veri, Termin, Teşvik, Emanet ve Nabız Analiz'de sayısal kırpma kalıpları arandı. ShiftFlow'da aynı kalıp var (kod okunarak bulundu, çalıştırılmadı): değer süzgeci listesi en sık 5.000 değerde kesiliyor ve "hepsi seçili" süzgeç kalan değerlerin satırlarını dışarıda bırakıyor (`shiftflow/ui/dialogs.py`); düzeltme bekliyor. Ötekilerde kalan sınırlar görüntü, örnekleme ya da arama içindir.
+**Anahtar:** WDL, sessiz kırpma, üst sınır, ölçekleme, sipariş, iş yükü, büyük veri
+
 ### MCP araçlarında ortak parametreler araçtan araca farklı tanımlanmıştı: açıklama eksik, bir ayar iki araçta yok
 **Etiket:** proje=kiyas · tarih=2026-12-20 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** Kıyas MCP (farklari_listele, farklari_kaydet); açıklama eksiği Sorgu Haritası, Measure Sieve, Sentetik ve Termin'de de (20 Aralık 2026)
@@ -6709,6 +6721,66 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Kurulum kılavuzları çalışan veritabanını tar ile kopyalatıyordu: yedek bozuk çıkabiliyordu
+**Etiket:** proje=ortak, kalkan, zimmet, nabiz, ariza-defteri, pusula-is-takip, diyalog-atolyesi · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
+**Nerede:** `sablonlar/kurulum-kiti/sunucu/KURULUM.md` ve ondan üretilen kılavuzlar (22 Aralık 2026)
+**Ne oldu:** Kılavuz, uygulama çalışırken veri birimini `tar` ile paketlemeyi söylüyordu. Kalkan'da sürekli yazma altında alınan 40 yedeğin 40'ı bütünlük denetiminden geçmedi.
+**Kök neden:** WAL kipindeki SQLite dosyası ile günlüğü aynı anda kopyalanmaz. Projelere sonradan yedek aracı eklendi, ortak kılavuz şablonu güncellenmedi.
+**Nasıl yakalandı:** Kılavuzdaki yedek yöntemi yazma sürerken denendi ve her yedek `integrity_check` ile açıldı.
+**Düzeltme:** Şablon ve altı kılavuz uygulamanın kendi yedek komutunu gösterir; aracı olmayan Diyalog'da uygulama durdurulup kopyalanır (ysfdurak.com #533, kalkan #58, zimmet #59, nabiz #77, ariza-defteri #55, pusula-is-takip #92, diyalog-atolyesi #72).
+**Kural:** Kılavuzdaki yedek, yazma sürerken alınıp geri yüklenerek denenir. Araç eklenince onu anlatan ortak şablon aynı işte güncellenir.
+**Koruma:** `araclar/kurulum/test_sunucu_kit.py` › `test_yedek_onerisi_calisan_veritabanini_kopyalamaz`, her PR'da.
+**Türdeş:** Bütün `kurulum/KURULUM.md` dosyalarında `tar czf` arandı. Emanet #74'te düzeldi. Aday "çalışırken alınabilir" diyor, düzeltilmedi. Termin ve Nabız Analiz kalıcı veri tutmuyor. İvme ve Destek kendi araçlarını kullanıyor.
+**Anahtar:** yedek, SQLite, WAL, tar, kurum kiti, integrity_check
+
+### Kurum kitinin ilk adımları denenmemişti: Zimmet'te komut yoktu, Arıza Defteri açılmıyordu
+**Etiket:** proje=zimmet, ariza-defteri · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
+**Nerede:** `zimmet/kurulum/KURULUM.md`, `ariza-defteri/kurulum/.env.ornek` (22 Aralık 2026)
+**Ne oldu:** Zimmet kılavuzu var olmayan `kullanici.js ekle` komutunu veriyordu, araç da hata vermeden çıkıyordu. Arıza Defteri'nin örnek ayarı anahtar istiyor ama anahtarı boş bırakıyordu; sunucu başlamıyordu.
+**Kök neden:** Kit testi imajı kendi ayarlarıyla açıyor, kılavuzdaki komutları ve `.env.ornek` dosyasını kullanmıyordu.
+**Nasıl yakalandı:** Kılavuz adım adım, olduğu gibi uygulandı.
+**Düzeltme:** Komutlar düzeltildi, bilinmeyen komut hata verir (zimmet #59); örnek ayar boş anahtarla salt okunur açılır (ariza-defteri #55).
+**Kural:** Kit, kılavuzdaki komutlar ve değiştirilmemiş `.env.ornek` ile denenir. Komut satırı aracı bilinmeyen komutta sıfırdan farklı kodla çıkar.
+**Koruma:** `zimmet/tests/kurulum-kilavuzu.test.js` ve `ariza-defteri/tests/kurulum-ayarlari.test.js`, her PR'da.
+**Türdeş:** Kalkan'ın kullanıcı komutu üç rolle denendi, çalışıyor. Kalkan, Nabız ve Zimmet değişmemiş örnek ayara yalnız zorunlu kodlar eklenerek açıldı. İvme, Aday ve Destek kitleri bu turda denenmedi.
+**Anahtar:** kurum kiti, kılavuz, ilk yönetici, .env.ornek, çıkış kodu
+
+### Kesit kurum paketi üretilemiyordu, Kesit SQL paketi açılmıyordu
+**Etiket:** proje=ortak, kesit-sql, kesit-powerbi, kesit-python · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** `araclar/kurulum/statik_paket.py` (22 Aralık 2026)
+**Ne oldu:** Üç Kesit deposunda paketleme "ölçüm kalıntısı" diye duruyordu. Bu aşılınca Kesit SQL paketi "yükleniyor" ekranında kaldı.
+**Kök neden:** Denetim, uygulamanın yüklemediği `release-manifest.json` notlarını da tarıyordu. Paketleyici satır içi betikten sayaç adresini çıkarıyor, betiğin CSP'deki SHA-256 özetini yenilemiyordu; tarayıcı betiği hiç çalıştırmıyordu.
+**Nasıl yakalandı:** On tarayıcı projesinin paketi üretilip dış ağ kapalıyken açıldı, ekrandaki metin kaynakla karşılaştırıldı.
+**Düzeltme:** CI özeti pakete girmez, değişen satır içi betiğin özeti yenilenir (#533).
+**Kural:** Paket üretildi demek açılıyor demek değildir: değiştirilen sayfa tarayıcıda açılır. CSP'de özet varken betiğe dokunan her adım özeti de yeniler.
+**Koruma:** `araclar/kurulum/test_statik_paket.py` › `test_satir_ici_betik_ozeti_yenilenir` ve `test_ci_ozeti_pakete_girmez`, her PR'da.
+**Türdeş:** Aynı deneme on tarayıcı projesinin hepsinde yapıldı, açılmayan yalnız Kesit SQL'di. Kesit Python motoru dış adresten indirdiği için internetsiz ağda kod çalıştıramaz, düzeltilmedi.
+**Anahtar:** CSP, sha256, satır içi betik, kurum paketi, release-manifest
+
+### Gece testi Termin'in MCP yolunu geçersiz çağrıyla ölçtü, %48 hata yeşil göründü
+**Etiket:** proje=ysfdurak.com, termin-olasiligi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=mcp
+**Nerede:** `sablonlar/kurum-paketi/yuk/ortak/projeler.json` → termin `mcp.araclar`; `ozet.py` (22 Aralık 2026)
+**Ne oldu:** 20 Aralık gecesinde Termin'in MCP çağrılarının %44,8'i (tek) ve %47,7'si (komşu) hata döndü, iş yeşil bitti. Uygulamada sorun yoktu: listedeki dört çağrının ikisi `proje_yukle`'ye olmayan `ornek` alanını veriyor, zorunlu `ad` alanını vermiyordu. Yani yolun yarısı hiç ölçülmemişti.
+**Kök neden:** Araç listesi gerçek sunucuda denenmeden yazıldı; MCP hata oranı özet tabloda duruyordu ama hiçbir eşiğe bağlı değildi.
+**Nasıl yakalandı:** Sitedeki yük metni güncellenirken gece günlüğündeki tablo okundu; dört çağrı yerelde tek tek denendi, ikisi "Invalid arguments" döndü.
+**Düzeltme:** İki çağrı `bitis_olasiligi` ile değişti (yerelde ikisi de geçerli sonuç verdi).
+**Kural:** Yük testine eklenen her çağrı önce tek başına çalıştırılıp geçerli yanıt verdiği görülür; tabloda yazan her hata oranının işi kırmızıya çeviren bir eşiği olur.
+**Koruma:** `ozet.py`: MCP hatası %5'i aşarsa "GEÇERSİZ ÖLÇÜM" yazılır ve iş kırmızı biter; testi `sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py` → `McpHataOrani`, her PR'da `site-kontrolu.yml`.
+**Türdeş:** Gece testinde MCP yükü olan öteki projelerin (Kalkan, Zimmet, Nabız, Emanet, Arıza Defteri, Diyalog) aynı gecedeki hata oranı %0; yalnız Termin'de vardı.
+**Anahtar:** MCP, yük testi, hata oranı, geçersiz çağrı, eşik, Termin, k6
+
+### check_run ile tetiklenen iş akışı önbelleğe yazamadı; IndexNow her yayında bütün sayfaları yeniden gönderecekti
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** `.github/workflows/indexnow.yml` (#525'in ilk canlı çalışması, 21 Aralık 2026)
+**Ne oldu:** İlk çalışma 116 sayfayı gönderdi (HTTP 202) ama özet dosyasını saklayamadı: `cache write denied: token has no writable scopes`. Özet olmadan sonraki her yayın bütün sayfaları "yeni" sayıp yeniden bildirecekti.
+**Kök neden:** `check_run` olayında iş akışının bir dalı yok; GitHub önbelleği dala bağlı yazdığı için bu olayda yazma kapalı. Okuma çalıştığı için PR'da hiçbir test bunu göremedi.
+**Nasıl yakalandı:** Birleştirmeden sonra ilk çalışmanın günlüğü okunurken (kaydetme adımında uyarı, iş yine yeşil).
+**Düzeltme:** `check_run` işi yalnız `gh workflow run indexnow.yml --ref main` ile asıl işi başlatıyor; özeti okuyup yazan iş yalnız `workflow_dispatch` ile koşuyor.
+**Kural:** `check_run`/`workflow_run` ile tetiklenen iş akışı önbellek ya da dala bağlı durum yazacaksa asıl işi `workflow_dispatch` ile varsayılan dalda başlatır. Yeni iş akışının ilk canlı çalışmasının günlüğü uyarılar dahil okunur; yeşil yetmez.
+**Koruma:** `scripts/indexnow.test.mjs` "Bildirim işi yalnız workflow_dispatch ile koşar", her PR'da (`site-kontrolu.yml`).
+**Türdeş:** Depoda `check_run` ile tetiklenen öteki iş akışı `cf-derleme.yml`; önbellek kullanmıyor, etkilenmiyor. Öteki depolar `cf-derleme.yml`'yi çağırıyor, önbellekli `check_run` iş akışı yok.
+**Anahtar:** GitHub Actions, check_run, actions/cache, önbellek, workflow_dispatch, IndexNow, uyarı
+
 ### Yük testi tohumu kişi koduyla başka depoda yazılıydı: rol değişince nabiz-kurum gece testi iki kipte düştü
 **Etiket:** proje=nabiz, ortak · tarih=2026-12-20 · ciddiyet=yuksek · bulan=yuk-testi · uygulanir=vps, claude-ortami
 **Nerede:** Ortak yük testi `sablonlar/kurum-paketi/yuk/ortak/projeler.json` › `nabiz-kurum.kurum_tohum` · Nabız `veri/ana-veriler.json` (19 Aralık 2026)
@@ -7434,6 +7506,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** ölçüm, ekran adı, otomatik ekran, hash, projeler.json, panel, Diyalog
 
 ## Belge ve içerik doğruluğu
+
+### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** ysfdurak.com · Yenilikler ve Rota (`src/data/rota.json`), "Nasıl çalışıyorum" (`src/data/guvence.ts`) (22 Aralık 2026)
+**Ne oldu:** Yenilikler 15 Aralık'ta kalmıştı; bir haftada çıkan yeni sürümler (Sentetik 0.1.1 → 0.6.1, Destek 1.8.0) görünmüyordu. "Nasıl çalışıyorum" Destek ve Diyalog için "henüz ölçülmedi" diyordu, oysa iki proje her gece 1000 kişiyle ölçülüyordu. "Tarama temiz" yazısı da, tarama kalite notu çıkarmaya başladığı için artık tam doğru değildi.
+**Kök neden:** Bu bilgiler depolardaki işten ayrı, elle yazılıyor. 15 Aralık'ta aynı şikâyet gelince içerik güncellendi, eskimeyi haber verecek bir denetim kurulmadı.
+**Nasıl yakalandı:** Kullanıcı söyledi; sayılar 16 deponun testleri yeniden koşularak, yük sonuçları gece testinin günlüğünden doğrulandı.
+**Düzeltme:** Rota notları, test sayıları, yük ve tarama metinleri güncellendi; "temiz" yerine "açık bulunmadı" yazılıyor.
+**Kural:** Elle yazılan her durum bilgisinin bir eskime sınırı ve onu denetleyen bir işi olur; aynı bilgi ikinci kez eskirse içerik değil denetim eksiktir.
+**Koruma:** `scripts/portfoy-otomasyon-kural.mjs` → `siteEskime` (tarama 7, test günü 14 gün) ve `rotaSurumFarki` (Rota notundaki sürüm deponun ara sürümünden geride), her gün `portfoy-otomasyon.yml`, bulgu "otomasyon-denetimi" issue'suna yorum olarak düşer; testi `scripts/portfoy-otomasyon-kural.test.mjs`.
+**Türdeş:** Elle tarihlenen öteki yerler: proje durum kartları (`durum.ts`, 120 gün sınırı `scripts/durum-kontrolu.mjs`'de), içerik sayıları (`araclar/portfoy/sayilar.py`, haftalık) ve proje dokümanları (aynı günlük iş) zaten denetleniyor; eksik olan yalnız bu üç kaynaktı.
+**Anahtar:** Yenilikler, Rota, durum notu, test sayısı, eskime, elle güncelleme, ysfdurak.com
 
 ### Site haritası her derlemede bütün sayfaları "bugün değişti" gösteriyordu; proje başlıkları yalnız marka adıydı
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-21 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi

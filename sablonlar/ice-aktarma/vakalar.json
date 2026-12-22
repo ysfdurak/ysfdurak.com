@@ -1,0 +1,1433 @@
+{
+ "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir).",
+ "metin": [
+  {
+   "ad": "cp1254 Ayşe Işık",
+   "hex": "41643b536f7961640d0a4179fe653b49fefd6b0d0a",
+   "metin": "Ad;Soyad\r\nAyşe;Işık\r\n",
+   "kodlama": "windows-1254"
+  },
+  {
+   "ad": "cp1254 tanımsız bayt 0x81",
+   "hex": "618162",
+   "metin": "ab",
+   "kodlama": "windows-1254"
+  },
+  {
+   "ad": "UTF-8 BOM'suz",
+   "hex": "41643bc59e656869720a4179c59f653bc4b07a6d69720a",
+   "metin": "Ad;Şehir\nAyşe;İzmir\n",
+   "kodlama": "utf-8"
+  },
+  {
+   "ad": "UTF-8 BOM",
+   "hex": "efbbbf41643bc59e656869720a",
+   "metin": "Ad;Şehir\n",
+   "kodlama": "utf-8-bom"
+  },
+  {
+   "ad": "UTF-16 LE (Excel Unicode metin)",
+   "hex": "fffe4100640009005e0165006800690072000d000a00",
+   "metin": "Ad\tŞehir\r\n",
+   "kodlama": "utf-16le"
+  },
+  {
+   "ad": "UTF-16 BE",
+   "hex": "feff00410064003b0049015f0131006b",
+   "metin": "Ad;Işık",
+   "kodlama": "utf-16be"
+  },
+  {
+   "ad": "NUL bayt",
+   "hex": "41643b7800790a",
+   "hata": "metin-degil"
+  },
+  {
+   "ad": "denetim karakterleri",
+   "hex": "010203616263010203616263010203616263010203616263010203616263010203616263010203616263010203616263010203616263010203616263",
+   "hata": "metin-degil"
+  },
+  {
+   "ad": "xlsx (zip)",
+   "hex": "504b030414000600",
+   "hata": "xlsx"
+  },
+  {
+   "ad": "xls (OLE)",
+   "hex": "d0cf11e0a1b11ae1",
+   "hata": "xls"
+  },
+  {
+   "ad": "boş",
+   "hex": "",
+   "hata": "bos"
+  },
+  {
+   "ad": "BOM'lu ama bozuk UTF-8",
+   "hex": "efbbbf61ff62",
+   "hata": "kodlama"
+  }
+ ],
+ "sayi": [
+  [
+   "1.500",
+   "tr",
+   {
+    "deger": 1500,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1.500",
+   "en",
+   {
+    "deger": null,
+    "durum": "belirsiz",
+    "adaylar": [
+     1.5,
+     1500
+    ]
+   }
+  ],
+  [
+   "1.500",
+   null,
+   {
+    "deger": null,
+    "durum": "belirsiz",
+    "adaylar": [
+     1.5,
+     1500
+    ]
+   }
+  ],
+  [
+   "1,500",
+   "en",
+   {
+    "deger": 1500,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1,500",
+   "tr",
+   {
+    "deger": null,
+    "durum": "belirsiz",
+    "adaylar": [
+     1.5,
+     1500
+    ]
+   }
+  ],
+  [
+   "-1,500",
+   "tr",
+   {
+    "deger": null,
+    "durum": "belirsiz",
+    "adaylar": [
+     -1.5,
+     -1500
+    ]
+   }
+  ],
+  [
+   "1,5",
+   "tr",
+   {
+    "deger": 1.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1,5",
+   "en",
+   {
+    "deger": 1.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1,5",
+   null,
+   {
+    "deger": 1.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "12.5",
+   "tr",
+   {
+    "deger": 12.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "0,500",
+   "tr",
+   {
+    "deger": 0.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   ",5",
+   "tr",
+   {
+    "deger": 0.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1.234.567",
+   "tr",
+   {
+    "deger": 1234567,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1.234.567",
+   "en",
+   {
+    "deger": 1234567,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1,234,567",
+   null,
+   {
+    "deger": 1234567,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1.234,56",
+   "tr",
+   {
+    "deger": 1234.56,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1.234,56",
+   null,
+   {
+    "deger": 1234.56,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1,234.56",
+   "en",
+   {
+    "deger": 1234.56,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1 234,5",
+   "tr",
+   {
+    "deger": 1234.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "₺1.250,75",
+   "tr",
+   {
+    "deger": 1250.75,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1.250 TL",
+   "tr",
+   {
+    "deger": 1250,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "-₺5",
+   "tr",
+   {
+    "deger": -5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "%15",
+   "tr",
+   {
+    "deger": 15,
+    "durum": "sayi",
+    "yuzde": true
+   }
+  ],
+  [
+   "15%",
+   "en",
+   {
+    "deger": 15,
+    "durum": "sayi",
+    "yuzde": true
+   }
+  ],
+  [
+   "(1.234)",
+   "tr",
+   {
+    "deger": -1234,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "(-5)",
+   "tr",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "-5",
+   "tr",
+   {
+    "deger": -5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "007",
+   "tr",
+   {
+    "deger": 7,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1e3",
+   null,
+   {
+    "deger": 1000,
+    "durum": "sayi"
+   }
+  ],
+  [
+   "1e400",
+   null,
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "inf",
+   null,
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "Infinity",
+   null,
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "NaN",
+   null,
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "abc",
+   "tr",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "1.2.3",
+   "tr",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "1,23,456",
+   "en",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "1.",
+   "tr",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "٣",
+   "tr",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ],
+  [
+   "",
+   "tr",
+   {
+    "deger": null,
+    "durum": "bos"
+   }
+  ],
+  [
+   "   ",
+   "tr",
+   {
+    "deger": null,
+    "durum": "bos"
+   }
+  ],
+  [
+   null,
+   "tr",
+   {
+    "deger": null,
+    "durum": "bos"
+   }
+  ],
+  [
+   2.5,
+   "tr",
+   {
+    "deger": 2.5,
+    "durum": "sayi"
+   }
+  ],
+  [
+   true,
+   "tr",
+   {
+    "deger": null,
+    "durum": "gecersiz"
+   }
+  ]
+ ],
+ "sutun": [
+  [
+   [
+    "1,125",
+    "2,5",
+    ""
+   ],
+   "tr",
+   [
+    {
+     "deger": 1.125,
+     "durum": "sayi",
+     "sutundan": true
+    },
+    {
+     "deger": 2.5,
+     "durum": "sayi"
+    },
+    {
+     "deger": null,
+     "durum": "bos"
+    }
+   ]
+  ],
+  [
+   [
+    "1,500",
+    "1,234,567"
+   ],
+   null,
+   [
+    {
+     "deger": 1500,
+     "durum": "sayi",
+     "sutundan": true
+    },
+    {
+     "deger": 1234567,
+     "durum": "sayi"
+    }
+   ]
+  ],
+  [
+   [
+    "%1.500",
+    "0.25"
+   ],
+   "tr",
+   [
+    {
+     "deger": 1500,
+     "durum": "sayi",
+     "yuzde": true
+    },
+    {
+     "deger": 0.25,
+     "durum": "sayi"
+    }
+   ]
+  ],
+  [
+   [
+    "1.500",
+    "0.25"
+   ],
+   null,
+   [
+    {
+     "deger": 1.5,
+     "durum": "sayi",
+     "sutundan": true
+    },
+    {
+     "deger": 0.25,
+     "durum": "sayi"
+    }
+   ]
+  ],
+  [
+   [
+    "1,500",
+    "2,5",
+    "1,234.5"
+   ],
+   null,
+   [
+    {
+     "deger": null,
+     "durum": "belirsiz",
+     "adaylar": [
+      1.5,
+      1500
+     ]
+    },
+    {
+     "deger": 2.5,
+     "durum": "sayi"
+    },
+    {
+     "deger": 1234.5,
+     "durum": "sayi"
+    }
+   ]
+  ],
+  [
+   [
+    "1.500",
+    "x"
+   ],
+   null,
+   [
+    {
+     "deger": null,
+     "durum": "belirsiz",
+     "adaylar": [
+      1.5,
+      1500
+     ]
+    },
+    {
+     "deger": null,
+     "durum": "gecersiz"
+    }
+   ]
+  ]
+ ],
+ "baslik": [
+  [
+   "EMAIL",
+   "email"
+  ],
+  [
+   "ID",
+   "id"
+  ],
+  [
+   "PRIORITY",
+   "priority"
+  ],
+  [
+   "İl",
+   "il"
+  ],
+  [
+   "I",
+   "i"
+  ],
+  [
+   "IŞIK",
+   "isik"
+  ],
+  [
+   "﻿Ad Soyad",
+   "ad_soyad"
+  ],
+  [
+   "Sipariş No.",
+   "siparis_no"
+  ],
+  [
+   "i̇l",
+   "il"
+  ],
+  [
+   "Çalışma Süresi (saat)",
+   "calisma_suresi_saat"
+  ],
+  [
+   "  E-posta  ",
+   "e_posta"
+  ],
+  [
+   "Café",
+   "cafe"
+  ],
+  [
+   "Öncelik",
+   "oncelik"
+  ],
+  [
+   null,
+   ""
+  ]
+ ],
+ "esle": [
+  {
+   "basliklar": [
+    "Ad Soyad",
+    "E-POSTA",
+    "ID",
+    "Tutar (TL)",
+    "Not"
+   ],
+   "alanlar": {
+    "ad": [
+     "Ad Soyad",
+     "İsim"
+    ],
+    "eposta": [
+     "E-posta",
+     "Email"
+    ],
+    "id": [
+     "Sicil"
+    ],
+    "tutar": [],
+    "oncelik": [
+     "Priority"
+    ]
+   },
+   "beklenen": {
+    "eslesme": {
+     "ad": 0,
+     "eposta": 1,
+     "id": 2,
+     "tutar": 3
+    },
+    "eksik": [
+     "oncelik"
+    ],
+    "eslenmeyenler": [
+     "Not"
+    ]
+   }
+  },
+  {
+   "basliklar": [
+    "Ad",
+    "Ad (2)",
+    "PRIORITY"
+   ],
+   "alanlar": {
+    "ad": [],
+    "oncelik": [
+     "Priority"
+    ]
+   },
+   "beklenen": {
+    "eslesme": {
+     "ad": 0,
+     "oncelik": 2
+    },
+    "eksik": [],
+    "eslenmeyenler": [
+     "Ad (2)"
+    ]
+   }
+  }
+ ],
+ "ayrac": [
+  [
+   "Ad;Tutar\nAli;1,5\nVeli;2,5\n",
+   ";"
+  ],
+  [
+   "Tutar\n1,5\n2,5\n",
+   ";"
+  ],
+  [
+   "Ad,Soyad\nAli,Kaya\n",
+   ","
+  ],
+  [
+   "Ad\tTutar\nAli\t1,5\n",
+   "\t"
+  ],
+  [
+   "Rapor: Ocak\nAd,Soyad,Şehir\nAli,Kaya,İzmir\nVeli,Ak,Bursa\n",
+   ","
+  ],
+  [
+   "Ad;Açıklama\nAli;\"x, y, z\"\nVeli;\"a, b\"\n",
+   ";"
+  ],
+  [
+   "Ad|Soyad\nA|B\n",
+   "|"
+  ]
+ ],
+ "csv": [
+  [
+   "12\" boru;5\n",
+   ";",
+   [
+    [
+     "12\" boru",
+     "5"
+    ]
+   ]
+  ],
+  [
+   "\"a;b\";\"say \"\"merhaba\"\"\";\"çok\nsatır\"\r\nx;y;z",
+   ";",
+   [
+    [
+     "a;b",
+     "say \"merhaba\"",
+     "çok\nsatır"
+    ],
+    [
+     "x",
+     "y",
+     "z"
+    ]
+   ]
+  ],
+  [
+   "a;b\r\n\r\nc;d\r\n",
+   ";",
+   [
+    [
+     "a",
+     "b"
+    ],
+    [
+     ""
+    ],
+    [
+     "c",
+     "d"
+    ]
+   ]
+  ],
+  [
+   "a\rb",
+   ";",
+   [
+    [
+     "a"
+    ],
+    [
+     "b"
+    ]
+   ]
+  ]
+ ],
+ "ornek": [
+  [
+   [
+    "ÖRNEK-1",
+    "Ali"
+   ],
+   true
+  ],
+  [
+   [
+    "2026-01-01",
+    "ÖRNEK-2",
+    "A"
+   ],
+   true
+  ],
+  [
+   [
+    "Örnek satır: silin",
+    "",
+    ""
+   ],
+   true
+  ],
+  [
+   [
+    "sample",
+    "x"
+   ],
+   true
+  ],
+  [
+   [
+    "",
+    "örnek"
+   ],
+   true
+  ],
+  [
+   [
+    "Ali",
+    "Örnekköy"
+   ],
+   false
+  ],
+  [
+   [
+    "Ali",
+    "Örnek olarak yazıldı"
+   ],
+   false
+  ],
+  [
+   [
+    "Ornekkoy"
+   ],
+   false
+  ]
+ ],
+ "csvHucre": [
+  [
+   "=1+2",
+   {},
+   "'=1+2"
+  ],
+  [
+   "@SUM(A1)",
+   {},
+   "'@SUM(A1)"
+  ],
+  [
+   "-5",
+   {},
+   "-5"
+  ],
+  [
+   "+90 555",
+   {},
+   "'+90 555"
+  ],
+  [
+   "-",
+   {},
+   "'-"
+  ],
+  [
+   "1.250,75",
+   {},
+   "1.250,75"
+  ],
+  [
+   "a;b",
+   {},
+   "\"a;b\""
+  ],
+  [
+   "say \"x\"",
+   {},
+   "\"say \"\"x\"\"\""
+  ],
+  [
+   "\tx",
+   {},
+   "'\tx"
+  ],
+  [
+   "007",
+   {},
+   "007"
+  ],
+  [
+   "=a;b",
+   {},
+   "\"'=a;b\""
+  ],
+  [
+   "çok\nsatır",
+   {},
+   "\"çok\nsatır\""
+  ],
+  [
+   "a,b",
+   {
+    "ayrac": ","
+   },
+   "\"a,b\""
+  ],
+  [
+   1.5,
+   {},
+   "1,5"
+  ],
+  [
+   1.5,
+   {
+    "dil": "en"
+   },
+   "1.5"
+  ],
+  [
+   1500,
+   {},
+   "1500"
+  ],
+  [
+   -2.25,
+   {},
+   "-2,25"
+  ],
+  [
+   1e-05,
+   {},
+   "0,00001"
+  ],
+  [
+   1e-07,
+   {
+    "dil": "en"
+   },
+   "1e-7"
+  ],
+  [
+   1.5e-07,
+   {
+    "dil": "en"
+   },
+   "1.5e-7"
+  ],
+  [
+   1e+21,
+   {
+    "dil": "en"
+   },
+   "1e+21"
+  ],
+  [
+   123456.789,
+   {
+    "dil": "en"
+   },
+   "123456.789"
+  ],
+  [
+   3.004647525849897e+17,
+   {
+    "dil": "en"
+   },
+   "300464752584989700"
+  ],
+  [
+   0,
+   {},
+   "0"
+  ],
+  [
+   true,
+   {},
+   "evet"
+  ],
+  [
+   false,
+   {
+    "dil": "en"
+   },
+   "no"
+  ],
+  [
+   null,
+   {},
+   ""
+  ]
+ ],
+ "gidisDonus": [
+  {
+   "secenekler": {},
+   "satirlar": [
+    [
+     "Sicil",
+     "Ad",
+     "Formül",
+     "Not"
+    ],
+    [
+     "007",
+     "Ayşe Işık",
+     "=1+2",
+     "a;b \"c\"\nd"
+    ],
+    [
+     "-5",
+     "@x",
+     "+90 555",
+     "\ttab"
+    ],
+    [
+     "0012",
+     "İ",
+     "-",
+     "'abc"
+    ]
+   ]
+  },
+  {
+   "secenekler": {
+    "ayrac": ",",
+    "dil": "en"
+   },
+   "satirlar": [
+    [
+     "Sicil",
+     "Ad",
+     "Formül"
+    ],
+    [
+     "007",
+     "a, b",
+     "=SUM(A1)"
+    ],
+    [
+     "1,500",
+     "\"q\"",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "tablo": [
+  {
+   "ad": "cp1254, örnek satır, aradaki boş satır, baştaki sıfır",
+   "hex": "536963696c3b416420536f7961643b54757461720d0a303031323b4179fe652049fefd6b3b312e3530300d0ad6524e454b2d313bd6726e656b204b69fe693b31300d0a0d0a303031333b416c692056656c693b322c350d0a0d0a",
+   "beklenen": {
+    "kodlama": "windows-1254",
+    "ayrac": ";",
+    "baslikSatiri": 1,
+    "basliklar": [
+     "Sicil",
+     "Ad Soyad",
+     "Tutar"
+    ],
+    "anahtarlar": [
+     "sicil",
+     "ad_soyad",
+     "tutar"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "0012",
+       "Ayşe Işık",
+       "1.500"
+      ]
+     },
+     {
+      "satir": 5,
+      "hucreler": [
+       "0013",
+       "Ali Veli",
+       "2,5"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 3,
+      "neden": "ornek"
+     },
+     {
+      "satir": 4,
+      "neden": "bos-satir"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "başlık 3. satırda, boş ve tekrar eden başlık, alan eşleme",
+   "metin": "Personel listesi;;\r\nAralık 2026;;\r\nSicil;E-POSTA;;Sicil\r\n7;a@b.c;x;9\r\n",
+   "secenekler": {
+    "alanlar": {
+     "sicil": [
+      "Sicil No"
+     ],
+     "eposta": [
+      "Email",
+      "E-posta"
+     ]
+    }
+   },
+   "beklenen": {
+    "kodlama": "metin",
+    "baslikSatiri": 3,
+    "basliklar": [
+     "Sicil",
+     "E-POSTA",
+     "Sütun C",
+     "Sicil (2)"
+    ],
+    "eslesme": {
+     "sicil": 0,
+     "eposta": 1
+    },
+    "eksik": [],
+    "eslenmeyenler": [
+     "Sütun C",
+     "Sicil (2)"
+    ],
+    "satirlar": [
+     {
+      "satir": 4,
+      "hucreler": [
+       "7",
+       "a@b.c",
+       "x",
+       "9"
+      ],
+      "kayit": {
+       "sicil": "7",
+       "eposta": "a@b.c"
+      }
+     }
+    ],
+    "atlananlar": []
+   }
+  },
+  {
+   "ad": "başlık 3. satırda, alan verilmeden",
+   "metin": "Personel listesi\r\n\r\nSicil;Ad;Bölüm\r\n1;Ali;Depo\r\n",
+   "beklenen": {
+    "baslikSatiri": 3,
+    "basliklar": [
+     "Sicil",
+     "Ad",
+     "Bölüm"
+    ],
+    "satirlar": [
+     {
+      "satir": 4,
+      "hucreler": [
+       "1",
+       "Ali",
+       "Depo"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "UTF-16 LE, sekmeli",
+   "hex": "fffe4100640009005e0165006800690072000d000a00410079005f016500090030017a006d00690072000d000a00",
+   "beklenen": {
+    "kodlama": "utf-16le",
+    "ayrac": "\t",
+    "basliklar": [
+     "Ad",
+     "Şehir"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Ayşe",
+       "İzmir"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "UTF-8 BOM'suz",
+   "hex": "41643bc59e656869720a4179c59f653bc4b07a6d69720a",
+   "beklenen": {
+    "kodlama": "utf-8",
+    "basliklar": [
+     "Ad",
+     "Şehir"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Ayşe",
+       "İzmir"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "NUL bayt",
+   "hex": "41643b536f7961640a41003b420a",
+   "hata": "metin-degil"
+  },
+  {
+   "ad": "yapıştırılan metinde NUL",
+   "metin": "Ad;Soyad\nA\u0000;B\n",
+   "hata": "metin-degil"
+  },
+  {
+   "ad": "xlsx",
+   "hex": "504b030414000600",
+   "hata": "xlsx"
+  },
+  {
+   "ad": "satır sınırı: kesip almaz, hata verir",
+   "metin": "A;B\n1;2\n3;4\n5;6\n",
+   "secenekler": {
+    "enCokSatir": 2
+   },
+   "hata": "satir-siniri",
+   "ayrinti": {
+    "sinir": 2,
+    "bulunan": 3
+   }
+  },
+  {
+   "ad": "bayt sınırı",
+   "metin": "A;B\n1;2\n",
+   "secenekler": {
+    "enCokBayt": 5
+   },
+   "hata": "bayt-siniri",
+   "ayrinti": {
+    "sinir": 5,
+    "bulunan": 8
+   }
+  },
+  {
+   "ad": "bayt sınırı (dosya)",
+   "hex": "413b420a313b320a",
+   "secenekler": {
+    "enCokBayt": 5
+   },
+   "hata": "bayt-siniri",
+   "ayrinti": {
+    "sinir": 5,
+    "bulunan": 8
+   }
+  },
+  {
+   "ad": "uzun hücre kısaltılmaz, satır bildirilir",
+   "metin": "Ad;Not\nAli;xxxxxxxxxx\nVeli;kısa\n",
+   "secenekler": {
+    "enUzunHucre": 5
+   },
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 3,
+      "hucreler": [
+       "Veli",
+       "kısa"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 2,
+      "neden": "uzun-hucre",
+      "sutun": "Not"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "tek sütun ondalık virgül",
+   "hex": "54757461720a312c350a322c350a",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "Tutar"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "1,5"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "2,5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "hücre ortasında tırnak",
+   "metin": "Malzeme;Adet\n12\" boru;5\n\"Vana \"\"DN50\"\"\";2\n",
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "12\" boru",
+       "5"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "Vana \"DN50\"",
+       "2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Excel'in sondaki boş hücreleri ve boş satırı",
+   "metin": "Ad;Soyad;;\nAli;Kaya;;\n;;;\n",
+   "beklenen": {
+    "basliklar": [
+     "Ad",
+     "Soyad"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Ali",
+       "Kaya"
+      ]
+     }
+    ],
+    "atlananlar": []
+   }
+  },
+  {
+   "ad": "başlıksız fazla sütun atılmaz",
+   "metin": "Ad;Soyad\nAli;Kaya;fazla\n",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "Ad",
+     "Soyad",
+     "Sütun C"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Ali",
+       "Kaya",
+       "fazla"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "boş",
+   "metin": "  \n \n",
+   "hata": "bos"
+  },
+  {
+   "ad": "örnek denetimi kapalı",
+   "metin": "Sicil;Ad\nÖRNEK-1;x\n",
+   "secenekler": {
+    "ornekDenetimi": false
+   },
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "ÖRNEK-1",
+       "x"
+      ]
+     }
+    ],
+    "atlananlar": []
+   }
+  },
+  {
+   "ad": "başlık satırı elle",
+   "metin": "x;y\nA;B\n1;2\n",
+   "secenekler": {
+    "baslikSatiri": 2
+   },
+   "beklenen": {
+    "baslikSatiri": 2,
+    "basliklar": [
+     "A",
+     "B"
+    ],
+    "satirlar": [
+     {
+      "satir": 3,
+      "hucreler": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "yapıştırılan metnin BOM'u ve kenar boşluğu",
+   "metin": "﻿Ad ; Soyad\n Ali ;Kaya \n",
+   "beklenen": {
+    "basliklar": [
+     "Ad",
+     "Soyad"
+    ],
+    "anahtarlar": [
+     "ad",
+     "soyad"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Ali",
+       "Kaya"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

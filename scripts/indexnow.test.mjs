@@ -66,3 +66,11 @@ test('Arama denetimi kısa, uzun ve tekrarlı alanı; site haritası uydurma tar
   assert.equal(haritaDenetle(url('/tr/rehber/x/', '2026-12-18T00:00:00.000Z') + url('/tr/'), tarih).length, 0);
   assert.equal(haritaDenetle(url('/tr/', '2026-12-21T20:28:11.356Z'), tarih).length, 1);
 });
+
+test('Bildirim işi yalnız workflow_dispatch ile koşar (check_run olayında önbellek yazılamıyor)', () => {
+  const yml = readFileSync(new URL('../.github/workflows/indexnow.yml', import.meta.url), 'utf8');
+  const bildir = yml.slice(yml.indexOf('\n  bildir:'));
+  assert.match(bildir, /if: github\.event_name == 'workflow_dispatch'\n/);
+  assert.match(bildir, /actions\/cache\/save/);
+  assert.match(yml, /gh workflow run indexnow\.yml --ref/);
+});

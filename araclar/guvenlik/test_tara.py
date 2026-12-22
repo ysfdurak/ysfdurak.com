@@ -388,6 +388,16 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'web/i18n.js': kaynak + '\nwindow.x = 1;\n'})})
 
+    def test_kopya_sapma_ice_aktarma(self):
+        # Ortak çatı paket 1 (21 Aralık 2026): JS ve Python kopyası, projede başka adla ve lib/ altında da izlenir.
+        for kaynak_yol, hedef in (('sablonlar/ice-aktarma/ice-aktarma.mjs', 'lib/ice-aktarma.mjs'),
+                                  ('sablonlar/ice-aktarma/ice-aktarma.mjs', 'web/js/ice-aktarma.js'),
+                                  ('sablonlar/ice-aktarma/ice_aktarma.py', 'paket/ice_aktarma.py')):
+            kaynak = open(os.path.join(tara.KOK, kaynak_yol), encoding='utf-8').read()
+            self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({hedef: kaynak})}, hedef)
+            bozuk = kaynak.replace("SURUM = '", "SURUM = 'x", 1)
+            self.assertIn('kopya-sapma', {k for k, _ in kurallar({hedef: bozuk})}, hedef)
+
     def test_kopya_proje_sabiti_serbest(self):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
         yerel = re.sub(r"const VARSAYILAN_DB = .*", "const VARSAYILAN_DB = join(process.env.DATA_DIR || '/data', 'kalkan.db');", sablon)

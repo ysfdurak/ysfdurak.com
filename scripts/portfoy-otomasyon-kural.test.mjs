@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tetikler, elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, bekleyenler } from './portfoy-otomasyon-kural.mjs';
+import { tetikler, elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, bekleyenler, siteEskime, rotaSurumFarki } from './portfoy-otomasyon-kural.mjs';
 
 test('tetikler: blok ve tek satır biçimi', () => {
   assert.deepEqual(tetikler('name: x\non:\n  workflow_dispatch:\npermissions:\n  contents: write\n'), ['workflow_dispatch']);
@@ -43,4 +43,20 @@ test('bekleyen PR: eşik 3 gün, taslak sayılmaz, eskiden yeniye', () => {
   const p = (no, acildi, taslak = false) => ({ no, acildi, taslak });
   const b = bekleyenler([p(1, '2026-12-19T10:00:00Z'), p(2, '2026-12-15T19:00:00Z'), p(3, '2026-12-16T20:00:00Z'), p(4, '2026-12-10T00:00:00Z', true)], 3, simdi);
   assert.deepEqual(b.map((x) => x.no), [2, 3]);
+});
+
+test('sitedeki durum bilgisi: tarama 7, test günü 14 günden eskiyse bulgu; okunamayan tarih de bulgu', () => {
+  const simdi = Date.parse('2026-12-22T06:00:00Z');
+  assert.deepEqual(siteEskime({ sonTarama: '2026-12-15', testGunu: '2026-12-08', simdi }), []);
+  assert.equal(siteEskime({ sonTarama: '2026-12-14', testGunu: '2026-12-07', simdi }).length, 2);
+  assert.equal(siteEskime({ sonTarama: undefined, testGunu: undefined, simdi }).length, 2);
+});
+
+test('Rota notundaki sürüm: ara sürüm geride kalınca bulgu, yama farkı değil', () => {
+  const d = (v) => `| Alan | Değer |\n|---|---|\n| **Sürüm** | ${v} |\n`;
+  assert.match(rotaSurumFarki('Yayında (0.1.1); e-ticaret', d('0.6.1')), /0\.6\.1/);
+  assert.equal(rotaSurumFarki('Yayında (0.6.1)', d('0.6.4')), null);
+  assert.equal(rotaSurumFarki('Demo (3.14.0). Windows sürümü 3.12.0', d('3.14.0')), null);
+  assert.equal(rotaSurumFarki('Yayında', d('0.6.1')), null);
+  assert.equal(rotaSurumFarki('Yayında (0.6.1)', d('sürüm numarası yok')), null);
 });

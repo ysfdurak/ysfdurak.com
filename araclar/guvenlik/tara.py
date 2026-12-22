@@ -446,9 +446,11 @@ def tara(d, audit=False):
         if re.search(r'\?\s*\w+\s*:\s*\[\s*os\.homedir\(\)\s*\]', oku(os.path.join(d, f))):
             b('orta', 'mcp-ev-klasoru', 'MCP sunucusu klasör verilmezse ev klasörünün tamamını izinli sayıyor; klasör yoksa dosya erişimi kapalı olsun', f)
 
-    # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı
+    # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
+    # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
+    # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).
     for f in F:
-        if f.startswith(ATLA) or not f.endswith(('.js', '.mjs', '.py')):
+        if f.startswith(tuple(a for a in ATLA if a != 'lib/')) or not f.endswith(('.js', '.mjs', '.py')):
             continue
         bas = '\n'.join(oku(os.path.join(d, f)).splitlines()[:5])
         m = re.search(r'Kaynak:\s*ysfdurak\.com/((?:sablonlar|araclar/i18n)/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)   # ortak çeviri kopyaları da

@@ -2,13 +2,14 @@
 //   1. Yayın iş akışı (kurulum kiti, kurum paketi, sürüm paketi, MCP kaydı) yalnız elle mi çalışıyor?
 //   2. server.json olan depoda MCP kaydı server.json değişince kendiliğinden gidiyor mu?
 //   3. Proje dokümanı (docs/PROJE.md) var mı, adı standart mı, koddan geride mi? Hâkimiyet kitapçığı dokümanın gerisinde mi?
+//   4. Sitedeki durum bilgisi (Yenilikler, Rota notundaki sürüm, test günü) depoların gerisinde mi?
 // Kurallar: scripts/portfoy-otomasyon-kural.mjs. Bulgu olursa "otomasyon-denetimi" etiketli tek issue açılır ya da gövdesi
 // güncellenir (yeni bulgu gelince yorumla haber verir); bulgu kalmayınca kapanır.
 //
 // Yerelde deneme (issue açmaz):  GH_CLI=1 ISSUE_AC=false node scripts/portfoy-otomasyon.mjs
 import { readFileSync, existsSync, appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, KOD_DEGIL } from './portfoy-otomasyon-kural.mjs';
+import { elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, siteEskime, rotaSurumFarki, KOD_DEGIL } from './portfoy-otomasyon-kural.mjs';
 
 const SAHIP = 'ysfdurak';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -35,6 +36,10 @@ const DEPOLAR = readFileSync(new URL('../araclar/guvenlik/depolar.txt', import.m
 
 const bulgular = [];   // { depo, tur, not }
 const bakilamayan = [];
+const oku = (yol) => readFileSync(new URL(`../${yol}`, import.meta.url), 'utf8');
+const rota = JSON.parse(oku('src/data/rota.json'));
+const rotaNotu = new Map(rota.projeler.filter((k) => k.yayinda && k.repo).map((k) => [k.repo.split('/')[1], k.durum_notu?.tr]));
+for (const not of siteEskime({ sonTarama: rota.son_tarama, testGunu: oku('src/data/guvence.ts').match(/TEST_GUNU = '([\d-]+)'/)?.[1] })) bulgular.push({ depo: 'ysfdurak.com', tur: 'site', not });
 for (const depo of DEPOLAR) {
   try {
     const bilgi = await gh(`/repos/${SAHIP}/${depo}`);
@@ -50,6 +55,9 @@ for (const depo of DEPOLAR) {
     const mcp = dosyalar.includes('server.json') ? await icerik(depo, '.github/workflows/mcp-kayit.yml') : '';
     const m = mcpKaydi(dosyalar, mcp);
     if (m) bulgular.push({ depo, tur: 'MCP', not: m });
+
+    const sf = rotaNotu.has(depo) && dosyalar.includes('DURUM.md') ? rotaSurumFarki(rotaNotu.get(depo), await icerik(depo, 'DURUM.md')) : null;
+    if (sf) bulgular.push({ depo, tur: 'site', not: sf });
 
     if (DOKUMANSIZ.has(depo)) continue;
     const durum0 = dokumanDurumu({ dosyalar, dokumanTarihi: null, kodDegisen: 0, commitSayisi: 0 });
@@ -72,10 +80,10 @@ for (const depo of DEPOLAR) {
   } catch (e) { console.log(`! ${depo}: ${e.message}`); bakilamayan.push(depo); }
 }
 
-const SIRA = { 'yayın': 0, MCP: 1, 'doküman': 2, 'kitapçık': 3 };
+const SIRA = { 'yayın': 0, MCP: 1, site: 2, 'doküman': 3, 'kitapçık': 4 };
 bulgular.sort((a, b) => SIRA[a.tur] - SIRA[b.tur] || a.depo.localeCompare(b.depo));
 const say = (t) => bulgular.filter((b) => b.tur === t).length;
-const ozet = `${DEPOLAR.length} depo: yayın ${say('yayın')}, MCP ${say('MCP')}, doküman ${say('doküman')}, kitapçık ${say('kitapçık')}` + (bakilamayan.length ? `; bakılamayan: ${bakilamayan.join(', ')}` : '');
+const ozet = `${DEPOLAR.length} depo: yayın ${say('yayın')}, MCP ${say('MCP')}, site ${say('site')}, doküman ${say('doküman')}, kitapçık ${say('kitapçık')}` + (bakilamayan.length ? `; bakılamayan: ${bakilamayan.join(', ')}` : '');
 console.log(ozet);
 for (const b of bulgular) console.log(`- [${b.tur}] ${b.depo}: ${b.not}`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Portföy otomasyon denetimi\n\n${ozet}\n\n${bulgular.map((b) => `- **${b.tur}** ${b.depo}: ${b.not}`).join('\n')}\n`);
@@ -93,6 +101,7 @@ const govde = [
   '<!-- portfoy-otomasyon -->',
   `Her gün \`portfoy-otomasyon.yml\` günceller; bulgu kalmayınca kendiliğinden kapanır. ${ozet}.`,
   '', '### Elle kalmış yayın ve kayıt işleri', ...(bulgular.filter((b) => ['yayın', 'MCP'].includes(b.tur)).map(satir)), '',
+  '### Sitede eskiyen durum bilgisi ("durumları güncelle")', ...(bulgular.filter((b) => b.tur === 'site').map(satir)), '',
   '### Proje dokümanı ve Hâkimiyet kitapçığı (her projenin kör testinde kapanır)', ...(bulgular.filter((b) => ['doküman', 'kitapçık'].includes(b.tur)).map(satir)),
 ].join('\n');
 await gh(`/repos/${REPO}/labels`, { method: 'POST', body: JSON.stringify({ name: ETIKET, color: '5319e7', description: 'Portföyde elle kalmış iş ya da eskimiş doküman' }) });

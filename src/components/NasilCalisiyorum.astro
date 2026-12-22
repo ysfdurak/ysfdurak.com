@@ -1,6 +1,6 @@
 ---
 // "Nasıl çalışıyorum" sayfası (eski taslak adı: Güvence). Ziyaretçi için sıra: ne yapıyorum (3 kısa paragraf) →
-// bulunup düzeltilen gerçek sorunlar (önce/sonra sayısıyla) → henüz yapılmayanlar → isteyene tüm projeler tablosu.
+// bulunup düzeltilen gerçek sorunlar (önce/sonra sonucuyla; 22 Aralık 2026'da yük ağırlıklı ikisi veri kaybı ve yapay zekâ bağlantısıyla değişti) → henüz yapılmayanlar → isteyene tüm projeler tablosu.
 // Neden böyle: 29 satır × 4 sütunluk ✓ tablosu kendi kendine verilmiş not gibi okunuyordu; işe alımcı terimleri
 // bilmiyor, mülakatçı ise sayıdan çok nasıl düşünüldüğünü görmek istiyor (kullanıcı gözüyle inceleme, 4 Aralık 2026).
 // Veri: src/data/guvence.ts + src/data/durum.ts. Hikâyelerdeki sayılar bağlantılı PR'lardaki ölçümlerdir.
@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import { PLATFORM, PROJECTS, projectName, projectPath, type Lang } from '../data/projects';
 import { YAYINDAKILER } from '../data/rota';
 import { durumBul, tarihYaz } from '../data/durum';
-import { GUVENCE, KISA, SORU, TEST_GUNU, type Guvence, type Sonuc } from '../data/guvence';
+import { GUVENCE, KISA, SORU, TARAMA_GUNU, TEST_GUNU, type Guvence, type Sonuc } from '../data/guvence';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -36,19 +36,20 @@ const T = tr
   ? {
       title: 'Nasıl çalışıyorum: test, güvenlik ve yük',
       desc: 'Projelerimi nasıl denediğim, bu denemelerin bulduğu gerçek sorunlar ve henüz yapmadıklarım.',
-      lead: 'Bir programın çalışması yetmez; doğru hesapladığını, açık vermediğini ve kalabalıkta yavaşlamadığını göstermek gerekir. Her projede aynı üç alışkanlığı uyguluyorum.',
+      lead: 'Bir programın çalışması yetmez; doğru hesapladığını, açık vermediğini ve kalabalıkta yavaşlamadığını göstermek gerekir. Her projede aynı dört alışkanlığı uyguluyorum.',
       ilke: [
         [`${n(toplamTest)} otomatik test`, 'Kodu her değiştirdiğimde program kendi kendini dener: hesaplar doğru mu, ekranlar açılıyor mu. Bir test bozulursa yeni sürüm yayına çıkmaz.'],
+        ['Gerçek kullanıcı gibi deneme', 'Kendi kendine çalışan bir deneme programı uygulamaları düzenli olarak insan gibi gezer: telefonda ve bilgisayarda ekranları açar, formlara olmayacak değerler yazar, bağlantıyı keser. Ayrıca projeleri sırayla kendim, işi sahada yapan biri gözüyle baştan sona deniyorum.'],
         ['Her pazartesi güvenlik taraması', 'Bütün projeler haftada bir aynı kurallarla güvenlik taramasından geçer: bağlantı şifreli mi, tarayıcı korumaları açık mı, bilinen açığı olan bir parça var mı.'],
-        ['Gerçekçi yük, sonra 1000 kişi', 'Önce sahadaki gerçek kullanımı tahmin ederim (ör. 1000 çalışanlı bir depoda vardiya başında kioskta yüzlerce kişi, İSG bildiriminde aynı anda birkaç düzine). Sonra sunucu uygulamalarını 1000 kişiyle zorlarım; aynı sunucuyu paylaşanları öteki projeler de yükteyken. Hangilerinin ölçüldüğü aşağıda yazılı. Amaç “1000 kişiyi kaldırır” demek değil; düşük yükte gizli kalan tasarım hatalarını görünür yapmak. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok (Termin Olasılığı’nın isteğe bağlı Claude bağlantısı dışında).'],
+        ['Gerçekçi yük, sonra 1000 kişi', 'Önce sahadaki kullanımı tahmin ederim (ör. vardiya başında kioskta sıra). Sonra sunucu uygulamalarını düzenli olarak 1000 kişiyle zorlarım; aynı sunucudaki öteki projeler de yükteyken. Amaç, düşük yükte gizli kalan tasarım hatalarını görmek; hangilerinin ölçüldüğü aşağıda yazılı. Tarayıcıda çalışan ' + tarayicida + ' araçta hesap sizin bilgisayarınızda yapıldığı için bu teste gerek yok (Termin Olasılığı’nın isteğe bağlı Claude bağlantısı dışında).'],
       ],
       hikayeH: 'Bu denemelerin bulduğu gerçek sorunlar',
-      hikayeAlt: 'Yalnız yük değil: ölçümün kendisi, yan etkiler ve doğruluk. Her biri önce/sonra ölçümüyle; ayrıntı bağlantıdaki değişiklik kaydında.',
+      hikayeAlt: 'Her biri önce/sonra sonucuyla; ayrıntı bağlantıdaki değişiklik kaydında.',
       hikaye: [
         { tur: 'Ölçümün kendisi', baslik: 'Test, bulması gereken hatayı saklıyordu', once: '6. kişide 15 dk kilit (Nabız)', sonra: 'vardiya başı sorunsuz', metin: 'Şirkette herkes aynı dış IP’den ya da ortak tabletten girer. Giriş sınırı doğru girişleri de saydığı için vardiya başında 6. kişiden sonra herkes kilitlenirdi; Zimmet’te 31. PIN’de. Yük testi bu sınırı atladığı için hiç görmedi. Artık yalnız yanlış deneme sayılıyor ve test sınırı atlamıyor.', url: gh('nabiz', 24) },
         { tur: 'Ölçümün kendisi', baslik: 'Emanet 1000 kişide çöktü; yarısı test hatasıydı', once: 'bellek bitti, sunucu kapandı', sonra: '0,05 sn, hata yok', metin: 'Gerçek bir sorun vardı: model eğitimi bütün isteklerin önünü kesiyordu, düzeltildi. Ama sanal kullanıcılar saniyede bir tıklıyordu; insan okur, düşünür. Senaryo sahadaki sıklığa çekilince kalan “çöküş” de kayboldu.', url: gh('emanet', 13) },
-        { tur: 'Yük', baslik: 'Zimmet: vardiya başında PIN kontrolü sistemi durduruyordu', once: '30 sn, isteklerin %17’si başarısız', sonra: '0,02 sn, hata yok', metin: 'Her PIN kontrolü sunucuyu kısa bir an kilitliyordu; tek kişide fark edilmiyor, yüzlerce kişide birikiyordu. Kontrol arka plana alındı, aynı vardiyada aynı kişi için bir kez yapılıyor.', url: gh('zimmet', 11) },
-        { tur: 'Yük', baslik: 'Nabız: başka bir proje yavaşlayınca o da yavaşlıyordu', once: 'en yavaş isteklerde 1,7 sn', sonra: '0,02 sn', metin: 'Ekipman kartı her açılışta Arıza Defteri’ne soruyordu; Arıza Defteri yoğunken Nabız da bekliyordu. Cevap 30 saniye saklanıyor, aynı anda gelen 50 istek tek soruya iniyor.', url: gh('nabiz', 21) },
+        { tur: 'Yapay zekâ bağlantısı', baslik: 'Claude’a sorunca kazanç sıfır görünüyordu', once: '0 TL (İvme örnek verisi)', sonra: '144.000 TL', metin: 'Bölüm adı listedekiyle birebir tutmayınca araç hata vermek yerine sıfır döndürüyordu; yapay zekâ da bunu gerçek sonuç gibi aktarırdı. Claude’a bağlanan 18 projeyi, her birinde 10 gerçek soruyla denedim. Artık eşleşmeyen adda geçerli adlar söyleniyor.', url: gh('ivme-oneri-kaizen', 90) },
+        { tur: 'Veri kaybı', baslik: 'İki sekme açıkken biri ötekinin kaydını siliyordu', once: '10 + 10 puan, kayıtta 10 (Kesit SQL)', sonra: '20', metin: 'Aynı uygulamayı iki sekmede açıp ikisinde de çalışınca son kaydeden sekme ötekinin ilerlemesini eziyordu. Tek sekmeyle yapılan hiçbir test bunu göremez. Aynı hatayı bütün projelerde aradım; Duruş, Video İş Etüdü ve İngilizce Atölyesi’nde de çıktı ve düzeltildi. İki sekme denemesi artık ortak testin parçası.', url: gh('kesit-sql', 46) },
         { tur: 'Yan etki', baslik: 'Kalkan: iyileştirme sanılan dizin bir sorguyu yavaşlattı', once: 'pano 0,37 sn', sonra: '0,07 sn', metin: 'Pano her açılışta bütün bildirimleri baştan sayıyordu; dizin eklendi. Ama yeni dizin veritabanını risk sorgusunda yanlış yola soktu. Her değişiklik yeniden ölçüldüğü için fark edildi ve sorguya doğru dizin gösterildi.', url: gh('kalkan', 11) },
         { tur: 'Doğruluk', baslik: 'Karşılaştırdığım kütüphanenin kendisinde hata çıktı', once: 'kütüphane: 464 gün', sonra: 'doğrusu: 54 gün', metin: 'Nabız Analiz’in bakım aralığı hesabını bağımsız yazılmış bir güvenilirlik kütüphanesiyle karşılaştırdım. Sonuçlar tutmadı; hata kütüphanedeydi (iki maliyetin yeri karışmış). Test artık bunu kanıt olarak tutuyor.', url: gh('nabiz-analiz', 10) },
       ],
@@ -61,26 +62,27 @@ const T = tr
         'Bazı kurallar uzman onayı bekliyor (ör. İSG kuralları, ergonomi puanları); her projenin sayfasında, “Nasıl doğrulandı” bölümü açılınca “Bilinen sınır” olarak yazılı.',
       ],
       tumH: `Tüm projeler (${satirlar.length})`,
-      tumAlt: `Güvenlik taraması ${temiz}/${satirlar.length} projede temiz olduğu için tabloda ayrıca gösterilmiyor. Test sayıları ${tarihYaz(TEST_GUNU, lang)} tarihli.`,
+      tumAlt: `${tarihYaz(TARAMA_GUNU, lang)} güvenlik taramasında ${satirlar.length} projenin ${temiz === satirlar.length ? 'hiçbirinde bilinen bir açık çıkmadı; bu yüzden' : `${temiz} tanesinde açık çıkmadı;`} tabloda ayrıca gösterilmiyor. Tarama iyileştirme notları da çıkarır; onlar sırayla kapatılıyor. Test sayıları ${tarihYaz(TEST_GUNU, lang)} tarihli.`,
       proje: 'Proje', son: 'Son doğrulama',
       gizlilik: 'Gizlilik politikası',
     }
   : {
       title: 'How I work: testing, security and load',
       desc: 'How I check my projects, the real problems those checks found, and what I have not done yet.',
-      lead: 'Software that runs is not enough; it has to calculate correctly, not leak, and not slow down in a crowd. I apply the same three habits to every project.',
+      lead: 'Software that runs is not enough; it has to calculate correctly, not leak, and not slow down in a crowd. I apply the same four habits to every project.',
       ilke: [
         [`${n(toplamTest)} automated tests`, 'Every time I change the code, the program tests itself: are the calculations right, do the screens open. If a test breaks, the new version is not released.'],
+        ['Trying it like a real user', 'An automated tester regularly browses the apps the way a person would: it opens screens on phone and desktop, types impossible values into forms and cuts the connection. I am also going through the projects one by one from start to finish myself, as someone who does the job on the floor.'],
         ['A security scan every Monday', 'All projects go through the same security scan each week: is the connection encrypted, are browser protections on, is any component known to be vulnerable.'],
-        ['Realistic load, then 1,000 users', 'First I estimate real usage (e.g. hundreds at a warehouse kiosk at shift start, a few dozen at once for safety reports). Then I push the server apps to 1,000 users; those sharing a server are tested while the other projects on it are also under load. Which ones have been measured is listed below. The point is not to claim “handles 1,000 users” but to expose design flaws that stay hidden at low load. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test (except the optional Claude connection of Deadline Odds).'],
+        ['Realistic load, then 1,000 users', 'First I estimate real usage (e.g. the queue at a kiosk at shift start). Then I push the server apps to 1,000 users regularly, with the other projects on the same server also under load. The point is to expose design flaws that stay hidden at low load; which apps have been measured is listed below. The ' + tarayicida + ' browser-based tools do their work on your computer, so they need no such test (except the optional Claude connection of Deadline Odds).'],
       ],
       hikayeH: 'Real problems these checks found',
-      hikayeAlt: 'Not just load: the measurement itself, side effects and correctness. Each with a before/after measurement; details in the linked change.',
+      hikayeAlt: 'Each with its before/after result; details in the linked change.',
       hikaye: [
         { tur: 'The measurement itself', baslik: 'The test was hiding the bug it should have found', once: 'locked at the 6th person (Nabız)', sonra: 'shift start works', metin: 'At a company everyone comes from one external IP or a shared tablet. The login limit counted successful logins too, so at shift start everyone after the 6th person was locked out; in Zimmet after the 31st PIN. The load test bypassed that limit, so it never saw it. Now only wrong attempts count and the test no longer bypasses the limit.', url: gh('nabiz', 24) },
         { tur: 'The measurement itself', baslik: 'Emanet crashed at 1,000 users; half of it was the test', once: 'out of memory, server down', sonra: '0.05 s, no errors', metin: 'There was a real problem: model training blocked every other request, and it was fixed. But the virtual users clicked every second; people read and think. Once the scenario matched real usage, the rest of the “crash” disappeared.', url: gh('emanet', 13) },
-        { tur: 'Load', baslik: 'Zimmet: PIN checks froze the system at shift start', once: '30 s, 17% of requests failed', sonra: '0.02 s, no errors', metin: 'Each PIN check briefly blocked the server; unnoticeable for one person, it piled up with hundreds. The check now runs in the background and only once per person per shift.', url: gh('zimmet', 11) },
-        { tur: 'Load', baslik: 'Nabız: it slowed down whenever another project did', once: '1.7 s for the slowest requests', sonra: '0.02 s', metin: 'The equipment card asked Arıza Defteri on every visit, so Nabız waited whenever Arıza Defteri was busy. The answer is now kept for 30 seconds and 50 simultaneous requests become one.', url: gh('nabiz', 21) },
+        { tur: 'AI connection', baslik: 'Asked through Claude, the gain came back as zero', once: '0 TL (İvme sample data)', sonra: '144,000 TL', metin: 'When a department name did not match the list exactly, the tool returned zero instead of an error, and the AI would have passed it on as a real result. I tried the 18 projects that connect to Claude with 10 real questions each. An unmatched name now returns the list of valid names.', url: gh('ivme-oneri-kaizen', 90) },
+        { tur: 'Data loss', baslik: 'With two tabs open, one erased the other’s work', once: '10 + 10 points, 10 saved (Kesit SQL)', sonra: '20', metin: 'With the same app open in two tabs, the last tab to save overwrote the other’s progress. No test that uses a single tab can see this. I looked for the same bug in every project; it was also in Duruş, Video Work Study and İngilizce Atölyesi, and was fixed there too. Trying two tabs is now part of the shared test.', url: gh('kesit-sql', 46) },
         { tur: 'Side effect', baslik: 'Kalkan: an index meant as a fix slowed a query down', once: 'dashboard 0.37 s', sonra: '0.07 s', metin: 'The dashboard recounted every report on each visit, so an index was added. But the new index sent the database down the wrong path for the risk query. Because every change is measured again, it was caught and the query was pointed to the right index.', url: gh('kalkan', 11) },
         { tur: 'Correctness', baslik: 'The library I compared against had the bug', once: 'library: 464 days', sonra: 'correct: 54 days', metin: 'I checked Nabız Analiz’s maintenance-interval result against an independently written reliability library. They disagreed; the bug was in the library (two costs swapped). The test now keeps this as evidence.', url: gh('nabiz-analiz', 10) },
       ],
@@ -93,7 +95,7 @@ const T = tr
         'Some rules await expert review (e.g. safety rules, ergonomics scores); each project page lists these as “Known limit” inside the “How it was verified” panel.',
       ],
       tumH: `All projects (${satirlar.length})`,
-      tumAlt: `The security scan is clean for ${temiz}/${satirlar.length} projects, so it is not repeated in the table. Test counts as of ${tarihYaz(TEST_GUNU, lang)}.`,
+      tumAlt: `The security scan of ${tarihYaz(TARAMA_GUNU, lang)} found no known vulnerability in ${temiz} of ${satirlar.length} projects, so it is not repeated in the table. The scan also lists improvement notes, which are closed one by one. Test counts as of ${tarihYaz(TEST_GUNU, lang)}.`,
       proje: 'Project', son: 'Last verified',
       gizlilik: 'Privacy policy',
     };
@@ -169,7 +171,8 @@ const T = tr
   .nasil .lead { max-width: 52rem; }
   .nasil > h2 { margin-top: 2.2rem; }
   .nasil .alt { color: var(--ink-soft); margin-top: -0.3rem; }
-  .nasil-ilke { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.9rem; margin: 1.4rem 0 0.5rem; }
+  /* Dört kart 2 × 2 durur; dörtlü tek sırada uzun kart ötekileri boş bırakıyordu */
+  .nasil-ilke { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0.9rem; margin: 1.4rem 0 0.5rem; }
   .nasil-ilke section { padding: 1rem 1.1rem; }
   .nasil-ilke h2 { margin: 0 0 0.4rem; font-size: 1.25rem; letter-spacing: -0.01em; }
   .nasil-ilke p { margin: 0; font-size: 0.93rem; line-height: 1.6; }
