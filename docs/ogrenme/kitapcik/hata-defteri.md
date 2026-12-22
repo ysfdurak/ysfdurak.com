@@ -16,11 +16,35 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Ne oldu:** Kullanıcı Kesit Power BI'da konusunu bilmediği soruları doğru yaptı. Konuyu bilmeyen bir çözücü, şansın %25 olduğu yerde Kesit Excel'de %86, Aday'da %83, Hâkimiyet'te %77 doğru buldu.
 **Kök neden:** Doğru şık özenle, yanlışlar baştan savma yazılmıştı: doğru şık en uzundu, gerekçesini noktalı virgülle ekliyordu ya da soruyla aynı şeyden söz eden tek şıktı.
 **Nasıl yakalandı:** Kullanıcı rastgele test çözerken. Var olan uzunluk denetimi yalnız Power BI'ın yeni dosyalarına ve yalnız uzunluğa bakıyordu.
-**Düzeltme:** Şıklar iki turda yeniden yazıldı (Excel %36, Aday %52, İstatistik %46, Power BI %44, SQL %42, Python %31; İngilizce Atölyesi %61'den %45'e, orada şans %20). İkinci turda ele veren kelimeler sayıldı: doğru şıkta "ya da", yanlışlarda "tamamen, hemen, kendiliğinden, hiçbir". Hâkimiyet'te çeldirici artık soruyla ortak sözcüğü ve boyu doğruya yakın cevaplardan seçiliyor (%54).
+**Düzeltme:** Şıklar iki turda yeniden yazıldı (Excel %35, Aday %50, İstatistik %44, Power BI %43, SQL %43, Python %31, Hâkimiyet %39; İngilizce Atölyesi %61'den %43'e, orada şans %20). İkinci turda ele veren kelimeler sayıldı: doğru şıkta "ya da", yanlışlarda "tamamen, hemen, kendiliğinden, hiçbir". Hâkimiyet'te çeldirici artık soruyla ortak sözcüğü olan cevaplardan ve doğru şık her boy sırasına eşit düşecek biçimde seçiliyor.
 **Kural:** Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu; doğru şık ara sıra yine en uzun kalmalı. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.
-**Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.
-**Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanların hepsi düzeltildi. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
+**Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs`, Ünite Atölyesi'nde `testler/soru_denetimi.cjs` her PR'da koşar; denetimsiz yeni bankayı `tara.py` → `soru-denetimi` bulur, oran sınırı aşınca durur.
+**Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanlar düzeltildi; Ünite Atölyesi'nin ders soruları (%19–43, şans %20) yalnız ölçülüyor. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
+
+### Üretilen dosya elle düzeltildi, sıradaki üretim düzeltmeyi silecekti (tekrar)
+**Etiket:** proje=aday_atolyesi, kesit-python · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Aday Atölyesi `web/modules/rol/content.js` ve `web/case-data.js` (23 Aralık 2026); bir gün önce Kesit Python'da
+**Ne oldu:** 64 şık ve 20 vakanın metni üretilen dosyada değiştirildi, yayına çıktı. Mülakat soruları sayfaları eski şıkları gösteriyordu; üretici yeniden çalışsa düzeltmelerin hepsi geri gidecekti.
+**Kök neden:** Dosyanın bir üreticisi olduğu bakılmadan düzenlendi. 52 test geçti, çünkü hiçbiri üretilen dosyayı kaynağıyla karşılaştırmıyordu.
+**Nasıl yakalandı:** Aynı sorunun dosyada iki kez geçtiği görülünce üretici arandı.
+**Düzeltme:** Metinler `content/` altına taşındı, üreticiler bu dosyaları okuyor; iki çıktı da kaynaktan aynı üretiliyor.
+**Kural:** İçerik dosyası değiştirilmeden önce `tools/` ve `scripts/` içinde o dosyaya yazan betik aranır; varsa düzeltme kaynağa yazılır.
+**Koruma:** `aday_atolyesi/tests/check-uretim.cjs` her PR'da yeniden üretip karşılaştırır; bozuk hâlde kırmızı olduğu denendi.
+**Türdeş:** Kesit Power BI ve Python'da düzeltmeler kaynak dalındadır. İngilizce Atölyesi, Ünite Atölyesi ve Hâkimiyet kitapçığında üretilen dosya zaten CI'da karşılaştırılıyor.
+**Anahtar:** üretilen dosya, kaynak, üretici, content.js, build
+
+### Küçük bankada kör çözücü oranı tek koşuda oynuyordu
+**Etiket:** proje=ysfdurak.com, aday_atolyesi, kesit-excel, kesit-istatistik · tarih=2026-12-23 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** `sablonlar/soru-denetimi/kor-cozucu.cjs` (23 Aralık 2026)
+**Ne oldu:** Aday'da yalnız on sorunun son cümlesi değişti, ölçüm %49'dan %55'e çıktı. Kullanıcıya %56'dan %52'ye iniş diye bildirilen kazanç ölçüm gürültüsüydü.
+**Kök neden:** Sorular tek bir karışımla beş parçaya bölünüyordu; 174 soruda karışım değişince sonuç ±5 puan kayıyor.
+**Nasıl yakalandı:** Anlamsız büyüklükte bir değişim görülünce aynı banka on ayrı karışımla ölçüldü.
+**Düzeltme:** Ölçüm artık 11 (büyük bankada 3) karışımın ortalaması.
+**Kural:** Bir iyileşme bildirilmeden önce ölçümün kendi oynaklığı bilinir; fark ondan küçükse "değişmedi" denir.
+**Koruma:** Ortalama ortak aracın içinde; kopyanın aynı kaldığını `tara.py` → `kopya-sapma` denetler.
+**Türdeş:** On bankanın hepsi yeni ölçümle yeniden sayıldı.
+**Anahtar:** ölçüm, gürültü, çapraz sınama, rastgelelik, küçük örneklem
 
 ### Kesit Excel'de doğru cevap neredeyse hep B şıkkındaydı
 **Etiket:** proje=kesit-excel, kesit-istatistik · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi

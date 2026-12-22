@@ -47,6 +47,8 @@ jobs:
         run: node scripts/saglik-kontrolu.mjs --liste
       - name: Öğrenme soru bankaları (altyapı, komut defteri) kaynakları yerinde
         run: node tools/ogrenme-kontrol.mjs
+      - name: Hâkimiyet soruları konuyu bilmeden çözülemesin (hata defteri)
+        run: node tools/soru-denetimi.cjs
       - name: Kitapçık iddiaları kaynaklı, panel "boş" iddiaları gözlemli (hata defteri)
         run: python3 tools/kitapcik-iddia-kontrol.py
       - name: Sağlık adresleri tablosu kodla uyumlu (hata defteri)
