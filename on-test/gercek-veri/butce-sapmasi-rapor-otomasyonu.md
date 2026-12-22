@@ -1,7 +1,8 @@
 # Bütçe Sapma: gerçek veriyle sınama
-**Tarih:** 22 Aralık 2026 · **PR:** yok (kod değişmedi)
+**Tarih:** 22 Aralık 2026 · **PR:** butce-sapmasi-rapor-otomasyonu #62
 
-**Kaynak:** programın kabul ettiği düzene çevrilmiş dış veri; demo verisi TÜİK enflasyonuyla.
+**Kaynak:** programın kabul ettiği düzene çevrilmiş dış veri; TÜİK tüketici fiyat endeksi (2025=100).
 **Bağımsız doğru:** bağımsız hesap.
-**Bulunan:** hesap doğru.
-**Açık kalan:** **karar bekliyor:** demodaki giderler 2020–2026 arasında yılda yaklaşık %10 artıyor, gerçek enflasyonun çok altında. Düzeltilirse beklenen 3.449,38 M TL sayısı üç sürümde, belgede ve videoda değişir.
+**Bulunan:** hesap doğru. Demodaki giderler 2020–2026 arasında yılda yaklaşık %10 artıyordu; 2020–2025 gerçek enflasyona göre yeniden ölçeklendi (Yusuf'un onayıyla). 2026 aynı kaldı (3.449,38 M TL), 2025 toplamı 3.004,13 → 2.505,94 M TL.
+**İngilizce ve masaüstü:** İngilizce örnek ve şablonlar aynı veriyle yenilendi; 211 Python testi ve Power Query şablonunun 236.726 formülü aynı sonucu verdi.
+**Açık kalan:** makro ve Power Query yeni veriyle gerçek Excel'de çalıştırılmadı.

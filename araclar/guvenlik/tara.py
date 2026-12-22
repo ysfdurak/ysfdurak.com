@@ -30,6 +30,15 @@ SOZLUK = [
 ]
 
 
+GUN_AY = re.compile(r"split\(['\"]-['\"]\)\.reverse\(\)\.join\(['\"]\.['\"]\)|slice\(8, ?10\)\}\.\$\{[\w.]+\.slice\(5, ?7\)|numFmt ?= ?['\"]dd\.mm\.yyyy|formatCode=\"dd\.mm\.yyyy|NumberFormat = \"dd\.mm\.yyyy|['\"]dd\.mm\.yyyy( hh:mm)?['\"]|strftime\(['\"]%d\.%m\.%Y")
+AY_ADLI = re.compile(r"month: ?['\"]short['\"]|xlDate\(|d mmm yyyy|d MMM yyyy|'Jan', ?'Feb'|\"Jan\", ?\"Feb\"|OtoDF\(")
+try:
+    INGILIZCE = {k for k, v in json.load(open(os.path.join(KOK, 'araclar/portfoy/envanter.json'), encoding='utf-8'))['depolar'].items()
+                 if (v.get('ingilizce') or {}).get('durum') == 'var'} - {'ysfdurak.com'}
+except (OSError, KeyError, ValueError):
+    INGILIZCE = set()
+
+
 def kopya_ozu(t):
     """Şablon ile kopyasını karşılaştırırken projeye özgü olması beklenen satırları dışarıda bırakır: yorum satırları
     (kopya kendi kaynağını ve kullanımını yazar) ve VARSAYILAN_* sabitleri (ör. yedek.mjs'teki veritabanı adı)."""
@@ -493,6 +502,19 @@ def tara(d, audit=False):
             bas = next((j for j in range(i, -1, -1) if re.search(r'\bfunction\b|=>\s*\{\s*$', L[j])), 0)
             if 'async' in L[bas] and not re.search(r'\btry\b', '\n'.join(L[bas:i + 1])):
                 b('YÜKSEK', 'url-try', 'İstek adresi try dışında çözülüyor: "GET //" yakalanmayan hatayla süreci kapatır', f'{f}:{i + 1}')
+
+    # --- İngilizce sürümde gün/ay sırası: "02.03.2026" ABD'li okura 3 Şubat'tır. Tarihi elle dizen ya da Excel hücresini
+    # dd.mm.yyyy biçimleyen satırın dosyasında İngilizce karşılığı (ay adı) da olmalı. 22 Aralık 2026: 10 projede sabitti.
+    if depo in INGILIZCE or any(re.search(r'(^|/)i18n(-en\.js|/en\.json)$', f) for f in F):
+        for f in F:
+            if f.startswith(ATLA) or not re.search(r'\.(m?js|jsx|tsx?|vba|cs)$', f) or re.search(r'(^|/)(tests?|tools|araclar|vendor|dist|sablonlar|scripts|docs|ornek|demo)/|\.(test|spec|min)\.|i18n[^/]*\.m?js$|[Cc]hecks/', f):
+                continue
+            s = oku(os.path.join(d, f))
+            if len(s) > 2_000_000 or not GUN_AY.search(s) or AY_ADLI.search(s):
+                continue
+            i = next((n for n, l in enumerate(s.splitlines(), 1) if GUN_AY.search(l) and not re.match(r'\s*(//|\*|#|\')', l)), None)
+            if i:
+                b('orta', 'en-gun-ay', 'İngilizce sürümde tarih gg.aa sırasıyla yazılıyor; İngilizcede ay adıyla yaz (2 Mar 2026)', f'{f}:{i}')
 
     # --- Yazılmış ama hiçbir iş akışının çalıştırmadığı test dosyası: yeşil görünür, hiçbir şeyi korumaz
     for f in kosmayan_testler(d, F):

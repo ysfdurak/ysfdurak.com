@@ -12,3 +12,4 @@
 **Bulunan:** 300 satırı aşan ön bölümden sonra başlık, sayfa başı tekrarı, "Sıra No"nun anahtar olması, `101.1` ile `101.10`, `20260315` tarihi, toplanan kod sütunları, "Totals" ve bölge toplamı, anahtarsız tabloda silinen satır (191 dosyanın 133'ünde doğruydu, şimdi hepsinde), eski `.xls`. Hepsi düzeltildi; örnekler `kiyas/tests/gercek-dosya.test.mjs` ve `gercek-veri.test.mjs` içinde, liste `kiyas/docs/GERCEK_DOSYA_TESTLERI.md`.
 **Büyük sürüm değişimi (0.3.1):** cevabı bilinen 216 ağır değişimde (Türkçe ve İngilizce) doğru sonuç 137'den 216'ya çıktı; 4 gerçek yıllık çift pandas hesabıyla aynı.
 **Açık kalan:** 70 MB'lık iki dosya yaklaşık 2 dakika sürüyor; ABD biçimli tarih (`3/22/20`) metin sayılıyor.
+**İngilizce ve masaüstü (22 Aralık 2026):** 25 gerçek dosya çifti İngilizcede temiz. ABD tarihli CSV ile Excel karşılaştırması düzeltildi (#41).

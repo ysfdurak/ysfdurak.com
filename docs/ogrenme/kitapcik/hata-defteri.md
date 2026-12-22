@@ -10,6 +10,78 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### İngilizce sürümde tarih ve sayı Türkçe yazımla kaldı (tekrar)
+**Etiket:** proje=ShiftFlow, otopano, destek-merkezi, pusula-is-takip, ariza-defteri, nabiz, zimmet, durus-ergonomi, ivme-oneri-kaizen · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Dokuz projenin İngilizce ekranı ve Excel çıktısı (22 Aralık 2026)
+**Ne oldu:** ShiftFlow'un İngilizce penceresi "1.250,5" ve "02.03.2026" gösteriyordu; panoya kopyalanan "1250,5" İngilizce Excel'de metin oluyordu. Öbürlerinde tarih "17.12", "01.01.2027" ya da "28/12/2026" yazıyordu; ABD'li okur gün ile ayı karıştırır.
+**Kök neden:** Metinler çeviriden geçiyordu, ama biçimi elle dizen kod (`split('-').reverse()`, `dd.mm.yyyy`) çeviri denetiminin görmediği yerdeydi. Kural aralıkta Duruş'ta yazılmıştı; koruması yalnız Duruş'taydı.
+**Nasıl yakalandı:** İngilizce sürümler gerçek dosyayla ve bütün ekranları gezen betikle denenince.
+**Düzeltme:** İngilizcede tarih ay adıyla (2 Mar 2026), sayı nokta ondalıkla yazılır (ShiftFlow #55, otopano #10, destek-merkezi #72, pusula-is-takip #100, ariza-defteri #62, nabiz #87, zimmet #65, durus-ergonomi #83, ivme-oneri-kaizen #111).
+**Kural:** Bir projede bulunan dil hatasının koruması bütün İngilizce sürümleri tarar; yalnız bulunduğu depoda kalmaz.
+**Koruma:** `araclar/guvenlik/tara.py` → `en-gun-ay` (haftalık, bütün depolar; `araclar/guvenlik/test_tara.py` → `IngilizceGunAy`); `ShiftFlow/tests/test_ui_dil.py` → `test_numbers_and_dates_follow_the_window_language`; `destek-merkezi/tests/ingilizce-gercek.test.mjs`.
+**Türdeş:** Kural bütün depolarda koşuldu; kalan bulgu yok. Python motorlarının veriye yazdığı metin tarih (ShiftFlow birleştirme adımı) bilerek dile göre değişmez.
+**Anahtar:** İngilizce, tarih biçimi, gün ay sırası, ondalık, Excel, dd.mm.yyyy
+
+### ABD'den gelen CSV hücre hücre okunduğu için sessizce yanlış sayıldı
+**Etiket:** proje=ShiftFlow, otopano, kiyas, emanet, termin-olasiligi, destek-merkezi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Dosya okuyan altı proje, içe aktarma (22 Aralık 2026)
+**Ne oldu:** ShiftFlow'da 533 gerçek CSV'nin 638 sütunu pandas'tan farklı okundu: "1,234" 1,234 oldu; "1/2/2024" 1 Şubat, bir alt satırdaki "1/25/2024" 25 Ocak sayıldı. Otopano ABD'nin aylık listesini (1/1, 2/1 … 12/1) on iki gün sandı. Destek Merkezi ayın ilk 12 gününü reddetti.
+**Kök neden:** Karar her hücre için ayrı veriliyordu. Hücre iki türlü okunabilir; sütunun bütünü çoğu zaman tek türlü okunur.
+**Nasıl yakalandı:** Gerçek CSV'ler bağımsız okuyucuyla (pandas) karşılaştırılınca. Türkçe örneklerle yapılan testler yeşildi.
+**Düzeltme:** Ondalık ayraç ve gün/ay sırası sütundaki kesin hücrelerden bulunur; kanıt yoksa dosyanın öbür sütununa, sonra arayüz diline bakılır (ShiftFlow #55: 638 → 2 sütun; otopano #10, kiyas #41, emanet #83, termin-olasiligi #53, destek-merkezi #72).
+**Kural:** İki türlü okunabilen değer tek başına yorumlanmaz; sütunun kanıtı aranır, yoksa kullanıcıya söylenir.
+**Koruma:** `kiyas/tests/abd-tarih.test.mjs`, `otopano/html/test/ingilizce.js`, `destek-merkezi/tests/ingilizce-gercek.test.mjs`, her PR'da.
+**Türdeş:** Dosya okuyan bütün projelerde arandı. Zimmet, Nabız, Arıza Defteri ve Kalkan yalnız kendi şablonunu okuyor, orada çıkmadı.
+**Anahtar:** CSV, ABD, ay gün, binlik, ondalık, sütun, içe aktarma
+
+### İngilizce arayüzden inen CSV İngilizce Excel'de tek sütun açılıyordu
+**Etiket:** proje=zimmet, nabiz, ariza-defteri, kalkan, emanet, termin-olasiligi, ivme-oneri-kaizen, otopano · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Sekiz projenin CSV dışa aktarımı (22 Aralık 2026)
+**Ne oldu:** İngilizce ekrandan inen dosyada ayraç noktalı virgül, ondalık virgüldü. İngilizce Excel bunu tek sütun açar, sayıları metin yapar.
+**Kök neden:** CSV yazıcısı Türkçe Excel'e göre yazılmıştı; dil yalnız başlıkları çeviriyordu. Dört projede aynı şablonun kopyası vardı.
+**Nasıl yakalandı:** İndirilen dosyalar İngilizce ayarla açılınca.
+**Düzeltme:** Yazıcı dili alır: İngilizcede virgül ve nokta (şablon `sablonlar/kurum-paketi/node/csv.js`; zimmet #65, nabiz #87, ariza-defteri #62, kalkan #65, emanet #83, termin-olasiligi #53, ivme-oneri-kaizen #111, otopano #10).
+**Kural:** Dil, dosyanın metni kadar biçimini de belirler: ayraç, ondalık, tarih ve dosya adı.
+**Koruma:** `sablonlar/kurum-paketi/test/paket.test.mjs` ve kopyalarda `zimmet/tests/csv.test.js`; kopya ayrılırsa `tara.py` → `kopya-sapma`.
+**Türdeş:** CSV veren bütün projelere bakıldı; Teşvik Laboratuvarı, Kıyas ve ShiftFlow zaten dile göre yazıyordu.
+**Anahtar:** CSV, noktalı virgül, İngilizce Excel, dışa aktarma
+
+### Masaüstü uygulaması ekran kartsız bilgisayarda eklem bulamıyor, yanlış neden söylüyordu
+**Etiket:** proje=durus-ergonomi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
+**Nerede:** Duruş masaüstü, "Noktaları otomatik bul" (22 Aralık 2026)
+**Ne oldu:** Uzak masaüstü ya da sanal makinede eklem bulma çalışmıyordu. İleti modelin internetten indirileceğini söylüyordu; oysa model pakette, eksik olan ekran kartı hızlandırmasıydı.
+**Kök neden:** Yeni Electron, ekran kartı yoksa yazılımla çizimi izin verilmeden açmıyor. Hata yakalayan kod bütün nedenleri tek iletiye bağlamıştı. Masaüstü sürüm bugüne kadar gerçek videoyla uçtan uca çalıştırılmamıştı.
+**Nasıl yakalandı:** Masaüstü sürüm gerçek kaldırma videosuyla sürülünce.
+**Düzeltme:** Yazılımla çizim açıldı; yine de çalışmazsa ileti gerçek nedeni söyler (durus-ergonomi #83, masaüstü 2.0.13).
+**Kural:** Masaüstü paketi, tarayıcı sürümünün testine güvenmeden kendi kabuğunda uçtan uca çalıştırılır.
+**Koruma:** `durus-ergonomi/tools/e2e/masaustu-test.cjs` (Electron, TR ve EN, gerçek video → Excel), her PR'da.
+**Türdeş:** yok: Electron kullanan tek proje. ShiftFlow'un penceresi 100 gerçek dosyayla sürüldü, Video Zaman Etüdü'nün Windows öz-denemesi zaten CI'da.
+**Anahtar:** Electron, WebGL, sanal masaüstü, yanlış hata iletisi
+
+### Örnek hesaplanırken dosya açılınca örneğin cevabı kullanıcının verisinin altında kaldı
+**Etiket:** proje=sirdas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** Sırdaş, açılış (22 Aralık 2026)
+**Ne oldu:** Sayfa açılır açılmaz dosya seçen kişide geç biten örnek hesabı ekrana yazılıyor, örnek cevap kendi dosyasınınmış gibi duruyordu.
+**Kök neden:** Açılıştaki örnek eşzamansız hazırlanıyordu ve bittiğinde ekranın hâlâ kendisine ait olup olmadığına bakmıyordu.
+**Nasıl yakalandı:** Gerçek dosyalar İngilizce sürümde art arda, beklemeden açılınca.
+**Düzeltme:** Örnek, kullanıcı dosya açtıysa sonucunu yazmaz (sirdas #56).
+**Kural:** Geç biten iş, sonucu yazmadan önce hâlâ geçerli mi diye bakar.
+**Koruma:** `sirdas/test/tarayici/duman_test.py` → "açılışta hemen dosya açınca", her PR'da.
+**Türdeş:** Otopano, Kıyas ve Sorgu Haritası'nda gerçek dosyalar sayfa açıldıktan hemen sonra yüklendi, hata görülmedi; yarış onlarda ayrıca sınanmadı.
+**Anahtar:** yarış, açılış, örnek veri, eşzamansız
+
+### "PICKING" ile "Picking" iki ayrı adım sayıldı
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Video Zaman Etüdü, önce/sonra ve gözlemci karşılaştırması (22 Aralık 2026)
+**Ne oldu:** Türkçe küçük harf kuralı "PICKING"i "pıckıng" yapıyor; "picking" ile eşleşmiyordu. İngilizce etütte aynı adım iki satıra bölünüyordu.
+**Kök neden:** Ad eşleştirme anahtarı yalnız Türkçe adlarla sınanmıştı.
+**Nasıl yakalandı:** İngilizce kullanım için ad eşleştiren yerler okununca.
+**Düzeltme:** Anahtar ı ve i'yi aynı sayar; tarayıcı ve Windows aynı kuralı kullanır (video-zaman-etudu #66).
+**Kural:** Ad eşleştiren anahtar iki dilde de dener: büyük harfli İngilizce ve büyük harfli Türkçe.
+**Koruma:** `video-zaman-etudu/Web/tests/v29.test.mjs` ve `video-zaman-etudu/Checks/V2Checks.cs`, her PR'da.
+**Türdeş:** Destek Merkezi ve ortak içe aktarma paketi ı/i'yi zaten birleştiriyor; öbür projeler bu işte tek tek okunmadı.
+**Anahtar:** büyük küçük harf, ı i, toLocaleLowerCase, eşleştirme
+
 ### Aynı anda gelen on basış on ayrı öneri açıyordu
 **Etiket:** proje=ivme-oneri-kaizen, pusula-is-takip, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** İvme, `app/uygulama.tsx` › `command` (22 Aralık 2026)

@@ -142,5 +142,12 @@
       "yer": "^(Web/js/app\\.js|Web/sw\\.js|Desktop/MainWindow\\.xaml\\.cs|Desktop/SelfTest\\.cs)$",
       "neden": "Sentetik depo etüdü hesap denetimlerinin test fikstürü (?demo=sentetik, Windows öz-denemesi); sitenin ve Windows'un açtığı demo gerçek video (Web/tests/demo-gercek.test.mjs bunu her PR'da denetler)."
     }
+  ],
+  "otopano": [
+    {
+      "kural": "en-gun-ay",
+      "yer": "^html/src/(fx2|tools)\\.js",
+      "neden": "'dd.mm.yyyy' burada iç işarettir; Excel'e yazılırken fx.js ve ozxl.js xlDate() ile İngilizcede 'd mmm yyyy' yapar (html/test/ingilizce.js denetler)."
+    }
   ]
 }
