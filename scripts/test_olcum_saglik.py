@@ -80,6 +80,13 @@ class UctanUca(unittest.TestCase):
         h = {x['proje']: x for x in m.hedefler()}
         self.assertNotIn('pusula', h)  # kendi ölçümü var
         self.assertEqual(h['site']['url'], 'https://ysfdurak.com/tr/')
+        # Aynı alan adındaki uygulamalar kendi sayfasını açar (21 Aralık 2026: beş Kesit uygulaması ana sayfayı açıp yanlış alarm verdi)
+        self.assertEqual(h['kesit-sql']['url'], 'https://kesit.ysfdurak.com/sql/')
+        self.assertEqual(len({x['url'] for x in h.values()}), len(h))
+        self.assertIn('başka proje adına gönderdi: kesit', m.neden(h['kesit-sql'], {'olcumYuklu': True, 'yanit': 200, 'gonderen': 'kesit'}, None))
+        m.YOL = {}
+        with self.assertRaises(SystemExit):
+            m.hedefler()
         self.assertEqual(h['ivme-en']['url'], 'https://ivme-en.ysfdurak.com/')
 
 
