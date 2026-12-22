@@ -10,6 +10,66 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/denetim.js`, `excel/src/Otodenet.vba` (22 Aralık 2026)
+**Ne oldu:** Para birimi ayrı sütunda duran listede "Tutar 4.057" TL ve USD'nin toplamıydı. Hücrede "300 USD" yazan ya da Excel biçimi € olan tutarlar da aynı toplama giriyordu.
+**Kök neden:** Para birimi yalnız gösterim simgesi sayılıyordu; toplanabilirlik koşulu değildi.
+**Nasıl yakalandı:** Yedi yeni dosya türüyle yapılan "ürün mü" değerlendirmesinde.
+**Düzeltme:** Özet en çok satırı olan para birimiyle açılır, düğmeyle değişir, süzgeç kalkarsa uyarır; hücredeki ve biçimdeki birim ayrı sütuna yazılır (otopano #7).
+**Kural:** Tutar toplanmadan önce para biriminin tek olduğu doğrulanır; birim sütunda, hücrede ve sayı biçiminde aranır.
+**Koruma:** `otopano/html/test/rapor2.js` ve `otopano/excel/test/ar/runduz.py`, her PR'da.
+**Türdeş:** ShiftFlow ve Kıyas'ta toplamı kullanıcı kuruyor; karışık para birimi uyarısı yok, denenmedi. Bütçe Sapma tek para birimli şablonla çalışıyor.
+**Anahtar:** para birimi, karışık birim, yanlış toplam
+
+### Bölge satırı, altındaki illerle birlikte toplandı: tutar iki kez sayıldı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/denetim.js` › `findParents`, `excel/src/Otodenet.vba` › `DnParents` (22 Aralık 2026)
+**Ne oldu:** İllere göre kredi tablosunda toplam 34,8 milyar göründü, doğrusu 21,9; protestolu senette 10,1 milyar göründü, doğrusu 5,6. Uyarı yoktu.
+**Kök neden:** Toplam satırı yalnız adından ("Toplam", "Total") tanınıyordu. "Batı Marmara" satırının adı bir şey söylemez, sayısı söyler.
+**Nasıl yakalandı:** İnternetten indirilen gerçek raporlarla yapılan denemede.
+**Düzeltme:** Hemen altındaki en az iki satırın toplamına bütün sayı sütunlarında eşit olan satır üst satır sayılır ve adı "Grup" kırılımı olur (otopano #8).
+**Kural:** Rapor okuyan program toplamdan önce hiyerarşiyi sayılardan arar; sonucu dosyanın kendi genel toplamıyla karşılaştırır.
+**Koruma:** `otopano/html/test/gercek.js` (500 düz, 300 hiyerarşik rastgele tablo) ve `otopano/excel/test/ar/runduz.py`, her PR'da.
+**Türdeş:** Excel okuyan ShiftFlow ve Kıyas'ta toplamı kullanıcı kuruyor; üst satır uyarısı yok, denenmedi.
+**Anahtar:** çift sayım, hiyerarşi, üst satır, bölge il, yanlış toplam
+
+### Denetim, rastgele testlerde sıfır, gerçek dosyalarda 256 yanlış alarm verdi
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Otopano `html/src/denetim.js` › `totalLabel`, `auditTotals` (22 Aralık 2026)
+**Ne oldu:** 383 gerçek iş kitabının 66'sında 256 "toplam tutmuyor" uyarısı çıktı; hepsi yanlıştı. Bir proje dosyasında 29,66 milyon dolarlık gerçek hata ise görülmedi.
+**Kök neden:** Sınama verisini üreten kod, denetimle aynı varsayımları taşıyordu: yan not, "Total X" adlı bölüm toplamı, ölçüt satırı hiç üretilmiyordu.
+**Nasıl yakalandı:** Kullanıcı internetteki gerçek raporlarla deneme istedi.
+**Düzeltme:** Toplam sözcüğü ilk sayıdan önce aranır; bölüm toplamı sayılarla doğrulanır; kalan 8 uyarı satırlarla tek tek karşılaştırıldı, doğru (otopano #8).
+**Kural:** Kullanıcı dosyası okuyan üründe "bitti" demeden önce en az 50 gerçek dosya denenir; bulunan düzenler uydurma sayılarla teste yazılır, dosyanın kendisi depoya konmaz.
+**Koruma:** `otopano/html/test/gercek.js` ve `otopano/html/test/gercek/` örnekleri, her PR'da. Gerçek dosya denemesi otomatik değil: dosyalarda kişisel bilgi var, herkese açık depoya konamaz.
+**Türdeş:** Yalnız kendi örnek dosyalarıyla denenen ShiftFlow, Kıyas, Sırdaş ve Bütçe Sapma için aynı deneme yapılmadı.
+**Anahtar:** gerçek veri, yanlış alarm, sentetik test, varsayım, Enron
+
+### VBA'da `eqV` adlı değişken bütün modülü derlenmez yaptı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=orta · bulan=ci-test · uygulanir=masaustu
+**Nerede:** Otopano `excel/src/Otodenet.vba` › `DnAudit` (22 Aralık 2026)
+**Ne oldu:** Yeni kod eklenince hiçbir komut çalışmadı, hata iletisi de çıkmadı.
+**Kök neden:** BASIC büyük küçük harf ayırmaz; `eqV`, `Eqv` işleciyle aynı addır.
+**Nasıl yakalandı:** `runduz.py` her dosyada "CIKTI YOK" verdi; bildirimler tek tek derlenerek bulundu.
+**Düzeltme:** Değişkenin adı değişti (otopano #8).
+**Kural:** VBA'da `Eqv`, `Imp`, `Mod`, `Any`, `Is` adları değişken olmaz; harf büyüklüğüyle ayrılan iki ad kullanılmaz.
+**Koruma:** `otopano/excel/test/ar/runduz.py`, her PR'da (`eklenti` işi modülü gerçekten derler).
+**Türdeş:** VBA içeren Bütçe Sapma'da bu adlar aranmadı.
+**Anahtar:** VBA, ayrılmış sözcük, derleme hatası, LibreOffice
+
+### Bir sayfadaki iki tablo tek tablo sanıldı, "Sorun bulunmadı" yazıldı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/denetim.js` › `splitTables`, `excel/src/Otodenet.vba` › `DnSplit` (22 Aralık 2026)
+**Ne oldu:** Depo stokunun altında personel tablosu olan sayfada "Personel" bir depo gibi listelendi, "Adet" metin sayılıp toplanmadı.
+**Kök neden:** Boş satırlar başta atılıyordu; tablonun nerede bittiği bilgisi de onlarla gidiyordu.
+**Nasıl yakalandı:** Aynı değerlendirmede.
+**Düzeltme:** Boş satırdan sonra gelen, önceki sayı sütunlarında metin taşıyan başlık yeni tablo sayılır; aynı başlıkla tekrar eden parçalar birleştirilir (otopano #7).
+**Kural:** Okuyucu boş satırı atmadan önce tablo sınırını arar. Ayırma kuralı, tek tablonun bölünmediği rastgele denemeyle birlikte yazılır.
+**Koruma:** `otopano/html/test/rapor2.js` ve `otopano/html/test/denetim.js` (400 tek tablo bölünmemeli), her PR'da.
+**Türdeş:** ShiftFlow'un `docs/TEST_DURUMU.md` belgesi birden çok tablolu sayfayı desteklemediğini yazıyor; ekranda uyarı yok, düzeltilmedi.
+**Anahtar:** çok tablo, boş satır, başlık bulma, Excel okuma
+
 ### Birleştirilmiş hücreli raporda toplamlar uyarısız eksik çıktı
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
 **Nerede:** Otopano `html/src/data.js`, `excel/src/Otooz.vba` (22 Aralık 2026)

@@ -24,6 +24,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 4. Hesap ve servis ayarları
 
+- **Otopano yayını:** https://dash.cloudflare.com/?to=/:account/workers-and-pages/create → Import a repository → `ysfdurak/otopano` → Build command `node tools/yayin.mjs`, Deploy command `npx wrangler deploy` → Deploy. Adres: https://otopano.ysfdurak.com
 - **Yandex Webmaster:** https://webmaster.yandex.com → site ekle `https://ysfdurak.com` → DNS TXT doğrulaması (Cloudflare → DNS → Add record, Type TXT, Yandex'in verdiği değer) → Sitemap: `https://ysfdurak.com/sitemap-index.xml`.
 - **Paylaşımlar** (taslaklar Docs'ta hazır): LinkedIn TR → r/PowerBI → r/SQL; awesome-mcp-servers PR'ı birleşince r/mcp ve LinkedIn EN.
 - **Glama'da Pusula** (acil değil, ~10 dk): bağlayıcı girişsiz araç listesini okuyamadığı için "Unhealthy" görünüyor; https://glama.ai/mcp/servers sayfasında Pusula sunucusunu aç, Claude adım adım eşlik eder.
