@@ -1,5 +1,7 @@
 # Depo rolleri: tek kaynak
 
+Bu tablonun hazır kodu: [`sablonlar/ortak-cati/rol-yetki.mjs`](../sablonlar/ortak-cati/README.md). Projelere proje proje konuşularak takılır.
+
 Çok kullanıcılı projelerde rol adları ve "kim neyi yapar" bu tabloya göre kurulur. Kaynak: kullanıcının saha anlatımı,
 19 Aralık 2026. Ortak demo evreni (`sablonlar/evren`) aynı hiyerarşiyi taşır.
 

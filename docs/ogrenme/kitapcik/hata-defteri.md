@@ -505,6 +505,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 6, her PR'da.
 **Anahtar:** başlık, normalleştirme, Türkçe I, EMAIL, içe aktarma, İvme, kör test
 
+### "Bugün" UTC günüyle alınıyordu: gece 00.00–03.00 arası bir gün geride (tekrar)
+**Etiket:** proje=pusula-is-takip, ivme-oneri-kaizen, emanet, kiyas, sirdas, measure-sieve, sorgu-haritasi, kesit-python, kesit-sql · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Pusula `server/analytics.js` (günlük olay bütçesi); İvme `lib/notify.ts`; Emanet `web/app.js` (izin ve değişim ekranı); Kesit Python (seri, sertifika tarihi); diğerlerinde dosya ve rapor tarihi
+**Ne oldu:** Türkiye'de gece yarısı ile 03.00 arasında "bugün" bir önceki gün geliyordu. Pusula'nın günlük bütçesi 03.00'te sıfırlanıyor, Emanet'in izin ekranı dünü öneriyor, Kesit Python gece çalışanın serisini yanlış güne yazıyordu.
+**Kök neden:** `new Date().toISOString().slice(0, 10)` kısa olduğu için "bugün" sanılıyor; UTC günüdür. Aynı hata daha önce tek tek projelerde düzeltildi, ortak bir işlev ve bütün depoları gezen bir denetim yoktu.
+**Nasıl yakalandı:** Ortak tarih paketi yazılırken eklenen tarama kuralı bütün depolarda koşuldu.
+**Düzeltme:** `sablonlar/ortak-cati/zaman.mjs`: sunucuda ve ortak kayıtta `trGunu()`, verisi cihazda kalan araçta `yerelGun()`.
+**Kural:** "Bugün" için `toISOString` kesilmez. Önce soru sorulur: bu gün herkesin günü mü (Türkiye), yoksa bu cihazın günü mü?
+**Koruma:** `araclar/guvenlik/tara.py` → `utc-gun` (her hafta bütün depolar; `test_tara.py`), `sablonlar/ortak-cati/ortak-cati.test.mjs` ve `test_ortak_cati.py` her PR'da.
+**Türdeş:** Kural bütün depolarda koşuldu; bulunan yerlerin hepsi aynı gün düzeltildi.
+**Anahtar:** tarih, bugün, UTC, gece yarısı, saat dilimi, toISOString, ortak çatı, trGunu, yerelGun
+
 ### Ortak içe aktarma paketi yıl başlıklı ve sayılardan oluşan tabloyu tek sütun okuyordu
 **Etiket:** proje=ysfdurak.com, nabiz, ariza-defteri, kalkan, aday_atolyesi, sirdas, emanet, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** `sablonlar/ice-aktarma/ice-aktarma.mjs` (`ayracBul`), `ice_aktarma.py` (`ayrac_bul`)
@@ -8330,6 +8342,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** sabit liste, enum, MCP, ana veri, Tanımlar, yan etki
 
 ## Arayüz
+
+### Sayı alanı fare tekerleğiyle değişiyordu: kalan projeler (tekrar)
+**Etiket:** proje=kesit-istatistik, sentetik-veri-atolyesi, tesvik-laboratuvari, ingilizce-ogrenme-atolyesi, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Odaklanılabilen `type="number"` alanı olan ekranlar
+**Ne oldu:** Kullanıcı sayıyı yazıp sayfayı kaydırınca sayı bir artıyor ya da azalıyordu. Kaydedilen değer yazılandan farklı oluyor, uyarı çıkmıyordu.
+**Kök neden:** Tarayıcının varsayılan davranışı. Düzeltme her projede ayrı yazılmıştı; ekran testi olmayan projede kimse aramıyordu.
+**Nasıl yakalandı:** Yeni tarama kuralı bütün depolarda koşuldu.
+**Düzeltme:** `sablonlar/ortak-cati/arayuz.mjs` → `sayiAlaniKoru()`; Kesit İstatistik'in tek sayfalık vakasında aynı kural satır içi.
+**Kural:** Sayı alanı olan her arayüz açılışta `sayiAlaniKoru()` çağırır.
+**Koruma:** `araclar/guvenlik/tara.py` → `sayi-alani-tekerlek` (`test_tara.py`), davranış `sablonlar/ortak-cati/ortak-cati.test.mjs`'te.
+**Türdeş:** Kural bütün depolarda koşuldu; bulunan yerler aynı gün düzeltildi.
+**Anahtar:** sayı alanı, tekerlek, kaydırma, type=number, ortak çatı, sessiz değişiklik
 
 ### Sayfada "null" yazıyordu: boş parça doğrudan ekrana ekleniyordu
 **Etiket:** proje=zimmet, kesit-excel · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
