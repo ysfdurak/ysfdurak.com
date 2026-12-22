@@ -1,0 +1,817 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Zimmet proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-zimmet",
+      "ad": "Zimmet proje dosyası",
+      "giris": "Zimmet, depoda vardiya boyunca elden ele geçen ekipmanı (el terminali, telsiz, forklift, transpalet, emniyet kemeri) teslim ve iadesiyle izler. Teslimden önce dört soru sorar; hasarı kişiye değil ekipmana yazar. Kaynaklar: zimmet `docs/PROJE.md`, `docs/KIYAS.md`. Canlı: zimmet.ysfdurak.com (24 saatlik deneme alanı, sentetik veri)."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pz-projeler-zimmet-01",
+      "tur": "yaz",
+      "soru": "Zimmet tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Vardiya ekranı \"sahada ne var, ne eksik, kim neden alamadı\" sorusunu cevaplar: kayıp şüphesi, önceki vardiyadan kalan, kullanım dışı ekipman.",
+      "ozet": {
+        "konu": "Zimmet tek ekranda",
+        "arka": "**Nerede:** zimmet.ysfdurak.com → Vardiya\n\n**Ne işe yarar:** Vardiya ekranı \"sahada ne var, ne eksik, kim neden alamadı\" sorusunu cevaplar: kayıp şüphesi, önceki vardiyadan kalan, kullanım dışı ekipman.",
+        "nerede": "zimmet.ysfdurak.com → Vardiya",
+        "ne": "Vardiya ekranı \"sahada ne var, ne eksik, kim neden alamadı\" sorusunu cevaplar: kayıp şüphesi, önceki vardiyadan kalan, kullanım dışı ekipman.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zimmet/vardiya.webp",
+            "alt": "Vardiya ekranı: en üstte 12 saattir dönmeyen telsiz"
+          },
+          {
+            "src": "zimmet/kiosk-tel.webp",
+            "alt": "Ortak cihazda çalışanın ekranı: ekipman al, iade et"
+          }
+        ],
+        "sayilar": [
+          [
+            "Teslim kapısı",
+            "4 (sırayla)"
+          ],
+          [
+            "Kayıp şüphesi",
+            "12 saat"
+          ],
+          [
+            "Yanlış PIN",
+            "5 deneme (15 dakika kilit)"
+          ],
+          [
+            "Deneme alanı",
+            "24 saat"
+          ]
+        ]
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "dört kapı",
+        "kayıp şüphesi",
+        "vardiya ekranı"
+      ],
+      "ipuclari": [
+        "zimmet.ysfdurak.com → Vardiya",
+        "Zimmet proje dosyası › Bir bakışta",
+        "Vardiya ekranı \"sahada ne var, ne…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Zimmet tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Defterle tutulan zimmette üç şey olur: telsiz kaybolur ve kimde olduğu bilinmez; çatlak terminal ya da freni zayıf forklift sessizce sıradaki kişiye geçer; belgesi dolmuş operatör forklifte biner, çünkü belgeler başka tabloda durur.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Defterle tutulan zimmette üç şey olur: telsiz kaybolur ve kimde olduğu bilinmez; çatlak terminal ya da freni zayıf forklift sessizce sıradaki kişiye geçer; belgesi dolmuş operatör forklifte biner, çünkü belgeler başka tabloda durur.",
+        "nerede": "",
+        "ne": "Defterle tutulan zimmette üç şey olur: telsiz kaybolur ve kimde olduğu bilinmez; çatlak terminal ya da freni zayıf forklift sessizce sıradaki kişiye geçer; belgesi dolmuş operatör forklifte biner, çünkü belgeler başka tabloda durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kimde belli değil",
+        "arıza elden ele",
+        "belge ayrı tabloda"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Ürün",
+        "Zimmet proje dosyası › Ürün",
+        "Defterle tutulan zimmette üç şey olur:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışan ortak tablette ya da telefonda sicil ve PIN ile alır, verir. Vardiyanın sorumlusu kayıp şüphesine karar verir, sayım yapar. Depo yöneticisi belgeleri, kalıcı zimmeti ve denetim kaydını yönetir. Dikkat: \"Sorumlu vardiya amiri mi, takım lideri mi?\" kararı açık; bugün kodda vardiya amiri.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Çalışan ortak tablette ya da telefonda sicil ve PIN ile alır, verir. Vardiyanın sorumlusu kayıp şüphesine karar verir, sayım yapar. Depo yöneticisi belgeleri, kalıcı zimmeti ve denetim kaydını yönetir.\n\n**Dikkat:** \"Sorumlu vardiya amiri mi, takım lideri mi?\" kararı açık; bugün kodda vardiya amiri.",
+        "nerede": "",
+        "ne": "Çalışan ortak tablette ya da telefonda sicil ve PIN ile alır, verir. Vardiyanın sorumlusu kayıp şüphesine karar verir, sayım yapar. Depo yöneticisi belgeleri, kalıcı zimmeti ve denetim kaydını yönetir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"Sorumlu vardiya amiri mi, takım lideri mi?\" kararı açık; bugün kodda vardiya amiri.",
+        "ekran": [
+          {
+            "src": "zimmet/ekipman-tel.webp",
+            "alt": "Ekipman kartı: durum, gereken belge ve teslim formu"
+          }
+        ],
+        "akis": [
+          "QR okut",
+          "sicil + PIN",
+          "kapı 1–3",
+          "kontrol listesi (kapı 4)",
+          "teslim",
+          "vardiya sonunda durumuyla iade"
+        ]
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "çalışan",
+        "vardiya sorumlusu",
+        "depo yöneticisi"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Ürün",
+        "Zimmet proje dosyası › Ürün",
+        "Çalışan ortak tablette ya da telefonda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Snipe-IT gibi varlık takip yazılımları bilgisayar ve telefon içindir: teslimde kapı, belge ve kontrol listesi yoktur. Zimmet'in farkı teslimden önceki dört kapı ve vardiyalık ekipmana göre kurallar.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Snipe-IT gibi varlık takip yazılımları bilgisayar ve telefon içindir: teslimde kapı, belge ve kontrol listesi yoktur. Zimmet'in farkı teslimden önceki dört kapı ve vardiyalık ekipmana göre kurallar.",
+        "nerede": "",
+        "ne": "Snipe-IT gibi varlık takip yazılımları bilgisayar ve telefon içindir: teslimde kapı, belge ve kontrol listesi yoktur. Zimmet'in farkı teslimden önceki dört kapı ve vardiyalık ekipmana göre kurallar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Snipe-IT",
+        "teslim öncesi kapı",
+        "verilebilir mi"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Ürün",
+        "Zimmet proje dosyası › Ürün",
+        "Snipe-IT gibi varlık takip yazılımları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-04s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"hazır program varken neden yazdın?\" diyor.",
+      "cevap": "Hazır program kime verildiğini bilir; verilip verilemeyeceğini bilmez. Forkliftte asıl soru ikincisidir.",
+      "unite": "projeler-zimmet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Snipe-IT",
+        "teslim öncesi kapı",
+        "verilebilir mi"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Ürün",
+        "Zimmet proje dosyası › Ürün",
+        "Snipe-IT gibi varlık takip yazılımları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-05",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir kişi aynı anda tek araç kullanır (forklift üstündeyken reach truck verilmez). Demo da sicil ve PIN ister, listeden kişi seçilmez. Dolap sayımı kördür: beklenen liste gösterilmez, her ekipman okutulur. Senin projelerinde: İlk ikisi 17 Aralık 2026'daki kendi denemenden çıktı. Taramalar tek araç sorununu görmüş ama \"ürün sorusu\" diye bekletmişti; o günden beri sahada olamayacak bir şeye izin veren bulgu bekletilmiyor.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** Bir kişi aynı anda tek araç kullanır (forklift üstündeyken reach truck verilmez). Demo da sicil ve PIN ister, listeden kişi seçilmez. Dolap sayımı kördür: beklenen liste gösterilmez, her ekipman okutulur.\n\n**Senin projelerinde:** İlk ikisi 17 Aralık 2026'daki kendi denemenden çıktı. Taramalar tek araç sorununu görmüş ama \"ürün sorusu\" diye bekletmişti; o günden beri sahada olamayacak bir şeye izin veren bulgu bekletilmiyor.",
+        "nerede": "",
+        "ne": "Bir kişi aynı anda tek araç kullanır (forklift üstündeyken reach truck verilmez). Demo da sicil ve PIN ister, listeden kişi seçilmez. Dolap sayımı kördür: beklenen liste gösterilmez, her ekipman okutulur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İlk ikisi 17 Aralık 2026'daki kendi denemenden çıktı. Taramalar tek araç sorununu görmüş ama \"ürün sorusu\" diye bekletmişti; o günden beri sahada olamayacak bir şeye izin veren bulgu bekletilmiyor.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zimmet/sayim-tel.webp",
+            "alt": "Kör sayım: liste yok, okut ya da kodunu yaz"
+          }
+        ]
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Ürün",
+      "anahtar": [
+        "tek araç",
+        "kimlik listeden seçilmez",
+        "kör sayım"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Ürün",
+        "Zimmet proje dosyası › Ürün",
+        "Bir kişi aynı anda tek araç kullanır…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-06",
+      "tur": "yaz",
+      "soru": "Dört kapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sırayla: ekipman uygun mu, belgen geçerli mi, üzerinde aynı türden ya da başka araç var mı, kontrol listesinde her şey evet mi. İlk geçilmeyende durur ve nedenini tek cümleyle söyler. Takılan deneme \"engel\" olarak kaydedilir. Dikkat: Kapı hata değil iş sonucudur; sunucu bu yüzden hata kodu değil \"tamam: hayır\" döner.",
+      "ozet": {
+        "konu": "Dört kapı",
+        "arka": "**Nerede:** `src/cekirdek/kurallar.js` → `teslimKapilari`\n\n**Ne işe yarar:** Sırayla: ekipman uygun mu, belgen geçerli mi, üzerinde aynı türden ya da başka araç var mı, kontrol listesinde her şey evet mi. İlk geçilmeyende durur ve nedenini tek cümleyle söyler. Takılan deneme \"engel\" olarak kaydedilir.\n\n**Dikkat:** Kapı hata değil iş sonucudur; sunucu bu yüzden hata kodu değil \"tamam: hayır\" döner.",
+        "nerede": "`src/cekirdek/kurallar.js` → `teslimKapilari`",
+        "ne": "Sırayla: ekipman uygun mu, belgen geçerli mi, üzerinde aynı türden ya da başka araç var mı, kontrol listesinde her şey evet mi. İlk geçilmeyende durur ve nedenini tek cümleyle söyler. Takılan deneme \"engel\" olarak kaydedilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kapı hata değil iş sonucudur; sunucu bu yüzden hata kodu değil \"tamam: hayır\" döner."
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ekipman",
+        "belge",
+        "tek araç",
+        "kontrol listesi",
+        "engel kaydı"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/kurallar.js` → `teslimKapilari`",
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "Sırayla: ekipman uygun mu, belgen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Dört kapı"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-07",
+      "tur": "yaz",
+      "soru": "Kapılar neden iki kez denetlenir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışan listeyi doldururken yarım dakika geçer; o arada başkası aynı forklifti almış olabilir. Kayıt anında kapılar yazma kilidi içinde yeniden denetlenir, ilk gelen alır.",
+      "ozet": {
+        "konu": "Kapılar neden iki kez denetlenir?",
+        "arka": "**Nerede:** `server/servis.js` → `teslimAl`\n\n**Ne işe yarar:** Çalışan listeyi doldururken yarım dakika geçer; o arada başkası aynı forklifti almış olabilir. Kayıt anında kapılar yazma kilidi içinde yeniden denetlenir, ilk gelen alır.",
+        "nerede": "`server/servis.js` → `teslimAl`",
+        "ne": "Çalışan listeyi doldururken yarım dakika geçer; o arada başkası aynı forklifti almış olabilir. Kayıt anında kapılar yazma kilidi içinde yeniden denetlenir, ilk gelen alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "denetle ve yaz arası yarış",
+        "yazma kilidi"
+      ],
+      "ipuclari": [
+        "`server/servis.js` → `teslimAl`",
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "Çalışan listeyi doldururken yarım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Kapılar neden iki kez denetlenir?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-07s",
+      "tur": "senaryo",
+      "soru": "İki kişi aynı anda FL-03'ü istiyor.",
+      "cevap": "İkisi de ön denetimi geçer, yalnız ilk kaydeden alır; ikincisi \"şu an başkasında\" görür. Buna denetleme ile yazma arasındaki yarış denir.",
+      "unite": "projeler-zimmet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "denetle ve yaz arası yarış",
+        "yazma kilidi"
+      ],
+      "ipuclari": [
+        "`server/servis.js` → `teslimAl`",
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "Çalışan listeyi doldururken yarım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Kapılar neden iki kez denetlenir?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-08",
+      "tur": "yaz",
+      "soru": "Hasar neden kişiye yazılmıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kişiye göre sıralama olsaydı insanlar hasarı saklardı, sicil boşalırdı ve çatlak terminal yine sıradakine geçerdi. Sicil ekipmana bağlıdır: tekrar eden hasar çoğu zaman yenileme zamanını gösterir. Olay incelemesinde ekipmanın geçmişine bakılır.",
+      "ozet": {
+        "konu": "Hasar neden kişiye yazılmıyor?",
+        "arka": "**Ne işe yarar:** Kişiye göre sıralama olsaydı insanlar hasarı saklardı, sicil boşalırdı ve çatlak terminal yine sıradakine geçerdi. Sicil ekipmana bağlıdır: tekrar eden hasar çoğu zaman yenileme zamanını gösterir. Olay incelemesinde ekipmanın geçmişine bakılır.",
+        "nerede": "",
+        "ne": "Kişiye göre sıralama olsaydı insanlar hasarı saklardı, sicil boşalırdı ve çatlak terminal yine sıradakine geçerdi. Sicil ekipmana bağlıdır: tekrar eden hasar çoğu zaman yenileme zamanını gösterir. Olay incelemesinde ekipmanın geçmişine bakılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zimmet/hasar.webp",
+            "alt": "Hasar sicili: T-07 öne çıkıyor, kişi adı sıralaması yok"
+          }
+        ]
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ekipmana bağlı",
+        "saklama davranışı",
+        "yenileme zamanı"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "Kişiye göre sıralama olsaydı insanlar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Hasar neden kişiye yazılmıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-09",
+      "tur": "yaz",
+      "soru": "Belge ve periyodik kontrol: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz. Dikkat: Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
+      "ozet": {
+        "konu": "Belge ve periyodik kontrol",
+        "arka": "**Nerede:** Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`\n\n**Ne işe yarar:** Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.\n\n**Dikkat:** Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
+        "nerede": "Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`",
+        "ne": "Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
+        "ekran": [
+          {
+            "src": "zimmet/belgeler.webp",
+            "alt": "Yetki belgeleri: geçerli, yaklaşan ve dolmuş"
+          }
+        ]
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "2. kapı",
+        "30 gün önceden",
+        "uygunsuz kontrol açılmaz"
+      ],
+      "ipuclari": [
+        "Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`",
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "Forklift ve reach truck için operatör…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Belge ve periyodik kontrol"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-10",
+      "tur": "yaz",
+      "soru": "Kayıp şüphesi ve kanıt: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "12 saattir dönmeyen vardiyalık ekipman listeye düşer. Karar iki yönlüdür: bulundu, iade al; bulunamadı, nerede arandığını yaz ve fotoğraf ekle. Kişi adına hasarlı iade de not ve fotoğraf ister ve o kişinin ekranında görünür. Dikkat: 4 saat fazla mesaiye kalan kişinin ekipmanı da 12 saati bulur; eşik kuruma göre ayarlanmalı.",
+      "ozet": {
+        "konu": "Kayıp şüphesi ve kanıt",
+        "arka": "**Nerede:** `AYARLAR.kayipSaat`\n\n**Ne işe yarar:** 12 saattir dönmeyen vardiyalık ekipman listeye düşer. Karar iki yönlüdür: bulundu, iade al; bulunamadı, nerede arandığını yaz ve fotoğraf ekle. Kişi adına hasarlı iade de not ve fotoğraf ister ve o kişinin ekranında görünür.\n\n**Dikkat:** 4 saat fazla mesaiye kalan kişinin ekipmanı da 12 saati bulur; eşik kuruma göre ayarlanmalı.",
+        "nerede": "`AYARLAR.kayipSaat`",
+        "ne": "12 saattir dönmeyen vardiyalık ekipman listeye düşer. Karar iki yönlüdür: bulundu, iade al; bulunamadı, nerede arandığını yaz ve fotoğraf ekle. Kişi adına hasarlı iade de not ve fotoğraf ister ve o kişinin ekranında görünür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "4 saat fazla mesaiye kalan kişinin ekipmanı da 12 saati bulur; eşik kuruma göre ayarlanmalı."
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "12 saat",
+        "kanıtlı karar",
+        "kişi görür"
+      ],
+      "ipuclari": [
+        "`AYARLAR.kayipSaat`",
+        "Zimmet proje dosyası › Çalışma mantığı",
+        "12 saattir dönmeyen vardiyalık ekipman…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Kayıp şüphesi ve kanıt"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-11",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Node ve SQLite, tek konteyner, düz JavaScript arayüz. Bütün işler tek kapıdan (`servis.js`) geçer: önce yetki, sonra kural, sonra tek işlemde yazma ve denetim kaydı. MCP aynı kapıyı kullanır ama yalnız okur.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Node ve SQLite, tek konteyner, düz JavaScript arayüz. Bütün işler tek kapıdan (`servis.js`) geçer: önce yetki, sonra kural, sonra tek işlemde yazma ve denetim kaydı. MCP aynı kapıyı kullanır ama yalnız okur.\n\n**Alternatifler:** React ve ayrı API (bu ekran sayısı için fazla), PostgreSQL (tek depoda gereksiz). MCP'ye yazma yetkisi vermek: bir asistanın birinin adına ekipman alması zimmetin anlamını bozar.",
+        "nerede": "",
+        "ne": "Node ve SQLite, tek konteyner, düz JavaScript arayüz. Bütün işler tek kapıdan (`servis.js`) geçer: önce yetki, sonra kural, sonra tek işlemde yazma ve denetim kaydı. MCP aynı kapıyı kullanır ama yalnız okur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "React ve ayrı API (bu ekran sayısı için fazla), PostgreSQL (tek depoda gereksiz). MCP'ye yazma yetkisi vermek: bir asistanın birinin adına ekipman alması zimmetin anlamını bozar.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek iş kapısı",
+        "denetim kaydı",
+        "MCP salt okuma"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Node ve SQLite, tek konteyner, düz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-11a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "React ve ayrı API (bu ekran sayısı için fazla), PostgreSQL (tek depoda gereksiz). MCP'ye yazma yetkisi vermek: bir asistanın birinin adına ekipman alması zimmetin anlamını bozar.",
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek iş kapısı",
+        "denetim kaydı",
+        "MCP salt okuma"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Node ve SQLite, tek konteyner, düz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-12",
+      "tur": "yaz",
+      "soru": "Sicil, PIN ve kiosk kodu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ortak tablette oturum açık kalmaz, her işlemde kimlik sorulur; yoksa ekipman önceki kişinin üstüne yazılır. 6 haneli PIN tek başına zayıftır; kiosk kodu, kişi başı kilit ve ağ sınırı birlikte korur.",
+      "ozet": {
+        "konu": "Sicil, PIN ve kiosk kodu",
+        "arka": "**Ne işe yarar:** Ortak tablette oturum açık kalmaz, her işlemde kimlik sorulur; yoksa ekipman önceki kişinin üstüne yazılır. 6 haneli PIN tek başına zayıftır; kiosk kodu, kişi başı kilit ve ağ sınırı birlikte korur.\n\n**Alternatifler:** Kart okutma (sonraki sürüm), parmak izi (kişisel veri açısından ağır, tercih edilmedi), her kişiye hesap (sahada e-posta yok).",
+        "nerede": "",
+        "ne": "Ortak tablette oturum açık kalmaz, her işlemde kimlik sorulur; yoksa ekipman önceki kişinin üstüne yazılır. 6 haneli PIN tek başına zayıftır; kiosk kodu, kişi başı kilit ve ağ sınırı birlikte korur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kart okutma (sonraki sürüm), parmak izi (kişisel veri açısından ağır, tercih edilmedi), her kişiye hesap (sahada e-posta yok).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "oturum açık kalmaz",
+        "katmanlı koruma",
+        "kiosk kodu"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Ortak tablette oturum açık kalmaz, her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Sicil, PIN ve kiosk kodu"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-12a",
+      "tur": "mulakatci",
+      "soru": "Sicil, PIN ve kiosk kodu: başka hangi yollar var, neden bu?",
+      "cevap": "Kart okutma (sonraki sürüm), parmak izi (kişisel veri açısından ağır, tercih edilmedi), her kişiye hesap (sahada e-posta yok).",
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "oturum açık kalmaz",
+        "katmanlı koruma",
+        "kiosk kodu"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Ortak tablette oturum açık kalmaz, her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Sicil, PIN ve kiosk kodu"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-13",
+      "tur": "yaz",
+      "soru": "Demo: herkese ayrı veritabanı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her ziyaretçi kendi SQLite dosyasında çalışır, 24 saat sonra silinir. Birinin yaptığını başkası görmez. Senin projelerinde: Yük testinde nadir \"veritabanı açık değil\" hatası çıktı: kullanımdaki alan kapatılıyordu. Ertelemek belleği şişirdi; doğru çözüm kullanım sayacı oldu. Aynı kod Kalkan'da da vardı, ikisi birden düzeldi.",
+      "ozet": {
+        "konu": "Demo: herkese ayrı veritabanı",
+        "arka": "**Ne işe yarar:** Her ziyaretçi kendi SQLite dosyasında çalışır, 24 saat sonra silinir. Birinin yaptığını başkası görmez.\n\n**Senin projelerinde:** Yük testinde nadir \"veritabanı açık değil\" hatası çıktı: kullanımdaki alan kapatılıyordu. Ertelemek belleği şişirdi; doğru çözüm kullanım sayacı oldu. Aynı kod Kalkan'da da vardı, ikisi birden düzeldi.",
+        "nerede": "",
+        "ne": "Her ziyaretçi kendi SQLite dosyasında çalışır, 24 saat sonra silinir. Birinin yaptığını başkası görmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Yük testinde nadir \"veritabanı açık değil\" hatası çıktı: kullanımdaki alan kapatılıyordu. Ertelemek belleği şişirdi; doğru çözüm kullanım sayacı oldu. Aynı kod Kalkan'da da vardı, ikisi birden düzeldi.",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ziyaretçi başına dosya",
+        "kullanım sayacı",
+        "kopyalanan hata"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Her ziyaretçi kendi SQLite dosyasında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Demo: herkese ayrı veritabanı"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-14",
+      "tur": "yaz",
+      "soru": "Rol ve görünürlük: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Vardiya sorumlusu kişi satırlarını yalnız kendi vardiyası için görür, depo yöneticisi hepsini. Girişsiz kiosk ekipmanın kimde olduğunu adıyla göstermez.",
+      "ozet": {
+        "konu": "Rol ve görünürlük",
+        "arka": "**Ne işe yarar:** Vardiya sorumlusu kişi satırlarını yalnız kendi vardiyası için görür, depo yöneticisi hepsini. Girişsiz kiosk ekipmanın kimde olduğunu adıyla göstermez.",
+        "nerede": "",
+        "ne": "Vardiya sorumlusu kişi satırlarını yalnız kendi vardiyası için görür, depo yöneticisi hepsini. Girişsiz kiosk ekipmanın kimde olduğunu adıyla göstermez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zimmet/pano.webp",
+            "alt": "Yönetici panosu: kullanım oranı ve kapıya göre engeller, kişi sıralaması yok"
+          }
+        ]
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kendi vardiyası",
+        "kioskta ad yok",
+        "pano kişisiz"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Ürün kararları",
+        "Zimmet proje dosyası › Ürün kararları",
+        "Vardiya sorumlusu kişi satırlarını…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Rol ve görünürlük"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-15",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Örnek veri günün farklı saatlerinde üretilip denetlenir, çünkü vardiya değişimi hata doğurur. Rastgele kullanım testi kuralların hiç bozulmadığını arar. Dikkat: Açık konular: hasarlı forklifti teknik bakım onayı olmadan sorumlu tek başına açabiliyor; kişilerin vardiyası sabit yazılıyor, dönen vardiyada elle güncellenmeli; tek depo varsayılıyor; Nabız ile iki ayrı kontrol listesi var.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** Örnek veri günün farklı saatlerinde üretilip denetlenir, çünkü vardiya değişimi hata doğurur. Rastgele kullanım testi kuralların hiç bozulmadığını arar.\n\n**Dikkat:** Açık konular: hasarlı forklifti teknik bakım onayı olmadan sorumlu tek başına açabiliyor; kişilerin vardiyası sabit yazılıyor, dönen vardiyada elle güncellenmeli; tek depo varsayılıyor; Nabız ile iki ayrı kontrol listesi var.",
+        "nerede": "",
+        "ne": "Örnek veri günün farklı saatlerinde üretilip denetlenir, çünkü vardiya değişimi hata doğurur. Rastgele kullanım testi kuralların hiç bozulmadığını arar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Açık konular: hasarlı forklifti teknik bakım onayı olmadan sorumlu tek başına açabiliyor; kişilerin vardiyası sabit yazılıyor, dönen vardiyada elle güncellenmeli; tek depo varsayılıyor; Nabız ile iki ayrı kontrol listesi var."
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Kalite",
+      "anahtar": [
+        "saat bağımlı veri",
+        "rol varsayımı",
+        "dönen vardiya"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Kalite",
+        "Zimmet proje dosyası › Kalite",
+        "Örnek veri günün farklı saatlerinde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-15s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bugün baştan yapsan neyi değiştirirdin?\" diyor.",
+      "cevap": "Rolleri koda yazmadan önce sahaya sorardım; vardiya amirini işin sahibi sandığımız üç uygulamada testler bunu yakalamadı, çünkü kod kendi içinde tutarlıydı.",
+      "unite": "projeler-zimmet",
+      "bolum": "Kalite",
+      "anahtar": [
+        "saat bağımlı veri",
+        "rol varsayımı",
+        "dönen vardiya"
+      ],
+      "ipuclari": [
+        "Zimmet proje dosyası › Kalite",
+        "Zimmet proje dosyası › Kalite",
+        "Örnek veri günün farklı saatlerinde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}
