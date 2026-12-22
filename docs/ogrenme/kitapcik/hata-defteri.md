@@ -7520,7 +7520,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 ### Ölçüm sağlığı testi beş uygulamada yanlış sayfayı açıp "ölçüm kopuk" alarmı verdi
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** ysfdurak.com · `scripts/olcum_saglik.py` (21–22 Aralık 2026)
-**Ne oldu:** Kesit SQL, Power BI, Python, İstatistik ve Excel için "Ölçüm kopuk" kayıtları açıldı (#478, #512–#515). Test bu uygulamaların kendi sayfasını hiç açmıyordu; denetim raporunda da "ölçüm kayıt yazmıyor" diye aktarıldı.
+**Ne oldu:** Kesit SQL, Power BI, Python, İstatistik ve Excel için "Ölçüm kopuk" kayıtları açıldı (#478, #512–#515). Test bu uygulamaların kendi sayfasını hiç açmıyordu; kullanıcıya verilen özette de "ölçüm kayıt yazmıyor" diye aktarıldı.
 **Kök neden:** Beş uygulama `projeler.json`'da aynı alan adını taşır (`https://kesit.ysfdurak.com`), test her projenin kök adresini açar. Altı proje de ana sayfayı açtı, kayıt hep `kesit` adına gitti. Alarm metni kaydın hangi proje adına gittiğini söylemediği için neden sunucuda arandı.
 **Nasıl yakalandı:** Alarm tablosunda altı satırın adresi aynıydı, yalnız ana sayfa yeşildi.
 **Düzeltme:** Uygulamaların yolları `YOL`'a yazıldı; iki proje aynı sayfayı açıyorsa test başlamadan durur; alarm, kayıt başka proje adına gittiyse o adı yazar.
