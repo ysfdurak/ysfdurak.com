@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Haftalık statik ajan (statik-ajan.yml): her depo GitHub makinesinde klonlanır, klasor yerel sunucuyla açılır, gezgin + telefon + dosya personaları koşar. dosya=false: projede dosya seçici yok. derle: sunmadan önce depo kökünde çalışan derleme komutu (ör. Astro, ShiftFlow web). Aralık 2026: envanterdeki her statik depo burada (araclar/portfoy/kapsam.py denetler).",
+  "_aciklama": "Her gece koşan statik ajan (statik-ajan.yml): her depo GitHub makinesinde klonlanır, klasor yerel sunucuyla açılır, gezgin + telefon + dosya personaları koşar. dosya=false: projede dosya seçici yok. derle: sunmadan önce depo kökünde çalışan derleme komutu (ör. Astro, ShiftFlow web). Aralık 2026: envanterdeki her statik depo burada, İngilizce Atölyesi hariç: o ortak-yuk-testi.yml içinde her gece denenir (araclar/portfoy/kapsam.py denetler).",
   "siteler": [
     {"ad": "kiyas", "depo": "ysfdurak/kiyas", "klasor": "web", "dosya": true},
     {"ad": "sorgu-haritasi", "depo": "ysfdurak/sorgu-haritasi", "klasor": "web", "dosya": true},

@@ -22,10 +22,34 @@ def ana(sayfa):
     sayfa.wait_for_selector("h1:visible, header:visible, main:visible, nav:visible, [role=main]:visible, aside:visible")
 
 
+MENU = "nav button:visible, aside button:visible, nav a[href^='#']:visible, aside a[href^='#']:visible"
+
+
+def pencere_kapat(sayfa):
+    """Kendiliğinden açılan karşılama turu gibi pencereleri kullanıcı gibi Esc ile kapatır; yoksa altındaki düğmeye basılamaz."""
+    if sayfa.locator("dialog[open]").count():
+        sayfa.keyboard.press("Escape")
+        sayfa.wait_for_timeout(300)
+
+
+def ornegi_ac(sayfa):
+    pencere_kapat(sayfa)
+    d = sayfa.get_by_role("button", name=re.compile(r"Örne(k|ğ)|Hazır sonu|Demo|Try|sample|finished result", re.I)).first
+    if d.count():
+        d.click()
+        sayfa.wait_for_timeout(1200)
+
+
 def gez(sayfa):
-    """Menüdeki ilk birkaç ekranı açar: genel senaryo da yalnız açılış ekranına bakmasın (Aralık 2026)."""
+    """Menüdeki ilk birkaç ekranı açar: genel senaryo da yalnız açılış ekranına bakmasın (Aralık 2026).
+
+    Menü örnek açılmadan kilitliyse önce örnek açılır (22 Aralık 2026: Video İş Etüdü'nün dört sekmesi kilitli
+    kaldığı için ajan ölçüm ve analiz ekranlarını hiç görmüyordu)."""
     ana(sayfa)
-    menu = sayfa.locator("nav button:visible, aside button:visible, nav a[href^='#']:visible, aside a[href^='#']:visible")
+    pencere_kapat(sayfa)
+    menu = sayfa.locator(MENU)
+    if any(menu.nth(i).is_disabled() for i in range(min(menu.count(), 5))):
+        ornegi_ac(sayfa)
     for i in range(1, min(menu.count(), 5)):
         menu.nth(i).click()
         sayfa.wait_for_timeout(800)
@@ -33,10 +57,7 @@ def gez(sayfa):
 
 def ornek(sayfa):
     ana(sayfa)
-    d = sayfa.get_by_role("button", name=re.compile(r"Örne(k|ğ)|Demo|Try|sample", re.I)).first
-    if d.count():
-        d.click()
-        sayfa.wait_for_timeout(1200)
+    ornegi_ac(sayfa)
 
 
 ADIMLAR = {"ziyaretci": [("ana", ana), ("ornek", ornek), ("gez", gez)]}

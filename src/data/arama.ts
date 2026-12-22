@@ -16,7 +16,7 @@ export const ARAMA: Record<string, AramaMetni> = {
   '/tr/iletisim/': { title: 'İletişim ve geri bildirim | Yusuf Durak', description: 'İş birliği, geri bildirim ya da projeler hakkında soru için bana yazabilirsiniz. Uygulamaları kurumunuzda kullanıyorsanız haber vermeniz yeterli.' },
   '/tr/yenilikler/': { title: 'Yenilikler: yeni projeler ve rehberler | Yusuf Durak', description: 'Yeni projeler, durum değişiklikleri ve yeni Rehber yazıları tarih sırasıyla; en yenisi en üstte. RSS ile de takip edebilirsiniz.' },
   '/tr/gizlilik/': { description: 'ysfdurak.com ve uygulamalarında hangi verilerin, ne amaçla ve ne kadar süre işlendiği; verisi cihazdan hiç çıkmayan araçlar ve iletişim yolu.' },
-  '/tr/nasil-calisiyorum/': { description: 'Projelerimi nasıl denediğim: güvenlik, yük ve ekran testleri, bu denemelerin bulduğu gerçek sorunlar ve henüz yapmadıklarım.' },
+  '/tr/nasil-calisiyorum/': { description: 'Projelerimi nasıl denediğim: güvenlik, yük ve ekran testleri, proje proje ölçüm sonuçları ve henüz yapmadıklarım.' },
   '/tr/projeler/': { title: 'Projeler: operasyon, ekip, veri ve öğrenme | Yusuf Durak', description: 'Operasyon, ekip, veri ve öğrenme için geliştirdiğim uygulamalar: Pusula, Destek Merkezi, İvme, Duruş, Kesit ve diğerleri. Çoğunu tarayıcıda deneyin.' },
   '/tr/formlar/': { title: 'Ücretsiz Excel ve PDF formları: ergonomi, İSG, iş etüdü' },
   '/tr/egitmenler/': { title: 'Eğitmenler için ücretsiz iş etüdü, ergonomi ve İSG uygulamaları' },
@@ -67,7 +67,7 @@ export const ARAMA: Record<string, AramaMetni> = {
   '/en/roadmap/': { title: 'Roadmap: current project status | Yusuf Durak', description: 'Where my projects stand: live, in pilot, in development or on hold, the ideas up next and the date of the last activity on each one.' },
   '/en/contact/': { title: 'Contact and feedback | Yusuf Durak', description: 'Write to me about collaboration, feedback or questions on the projects. If your organisation uses one of the tools, I would be glad to hear about it.' },
   '/en/privacy/': { title: 'Privacy policy: site and apps | Yusuf Durak', description: 'Which data ysfdurak.com and its apps process, why and for how long, which tools never send your data anywhere, and how to get in touch.' },
-  '/en/how-i-work/': { description: 'How I check my projects: security, load and screen tests, the real problems those checks found, and what I have not done yet.' },
+  '/en/how-i-work/': { description: 'How I check my projects: security, load and screen tests, measured results for each project, and what I have not done yet.' },
   '/en/projects/': { title: 'Projects: operations, teamwork, data | Yusuf Durak', description: 'Apps I built for operations, teamwork, data and learning: Pusula, Destek Merkezi, İvme, Duruş, Kesit and more. Try most of them in your browser.' },
   '/en/worksheets/': { title: 'Free Excel and PDF worksheets: ergonomics, noise, time study' },
 
