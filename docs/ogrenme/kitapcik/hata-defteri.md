@@ -7967,6 +7967,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `araclar/istatistik/test_arsiv.py` → `DenetimPenceresi.test_denetim_paketin_30_gunune_uygulanir`, `TopluIndirme` (altı test; 8 ve 15 Aralık ile Duruş'un gerçek görüntüsü). Eski kodda 3 başarısızlık, 5 hata. Her PR'da CI'daki birim testleri.
 **Anahtar:** istatistik, organik, indirme, ghcr, Release, SHA256SUMS, toplu indirme, doğrulama, kendi-indirmeler, arşiv penceresi
 
+### Tanım açıldı ama sabit liste başka yerde kaldı
+**Etiket:** proje=ariza-defteri,nabiz · tarih=2026-12-22 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
+**Nerede:** Arıza Defteri ve Nabız MCP araçları (22 Aralık 2026)
+**Ne oldu:** Tanımlar ekranıyla yeni ekipman tipi eklenebilir oldu, ama iki uygulamanın MCP araçlarında `tip` süzgeci hâlâ sabit 5 tiplik listeydi (`z.enum([...])`). Eklenen "transpalet" tipi MCP üzerinden süzülemiyordu.
+**Kök neden:** Ana veriyi düzenlenebilir yaparken "bu değerler başka nerede sabit yazılı?" araması yalnız sunucu ve arayüz kodunda yapıldı, MCP şemalarında yapılmadı.
+**Nasıl yakalandı:** İşin kalanını gözden geçirirken (yan etki bakışı).
+**Düzeltme:** Şema tip kodunu biçimiyle denetliyor, geçerliliği servis söylüyor (ariza-defteri #58, nabiz #83).
+**Kural:** Bir listeyi düzenlenebilir yaparken listenin değerleri bütün depoda aranır (`grep -rn "'forklift', 'reach_truck'"`): şema, test verisi, belge, MCP, CSV başlığı dahil.
+**Koruma:** Otomatik değil; Tanımlar ekranına yeni liste türü eklenirken bu arama PR açıklamasına yazılır.
+**Türdeş:** Arıza Defteri ana verisini okuyan depolarda arandı: Nabız MCP'de aynı sabit liste vardı (nabiz #83); Nabız Analiz'de yok; Emanet ana veriyi okumuyor.
+**Anahtar:** sabit liste, enum, MCP, ana veri, Tanımlar, yan etki
+
 ## Arayüz
 
 ### Access formunun kendi metinleri Türkçe harfsiz çıktı ("Bolum ... secin")
@@ -10456,3 +10468,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `otopano/.github/workflows/derleme.yml` › `cmp html/dist/Otopano.html dist/Otopano.html` ve `cmp dist/Otopano.bas ../dist/Otopano.bas`, her push ve PR'da.
 **Türdeş:** Elle eşitlenen kök kopya başka depoda görülmedi; yerelde biriken başka depo yok (bakılmadı, yeni projede ilk gönderim öncesi kural uygulanır).
 **Anahtar:** dist, derlenmiş kopya, eski dosya, ilk push, CI kırmızı, Dependabot, cmp
+
+### Bölüm başlığını alt dizgeyle arayıp kaydı başka başlığın içine yazdım
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
+**Nerede:** Claude'un çalışma ortamı · hata defteri (ysfdurak.com #548)
+**Ne oldu:** Yeni kayıt `s.index("## Arayüz")` ile bulunan yere eklendi. Bu dizge "### Arayüz değişti, yük senaryosu..." başlığının içinde de geçtiği için kayıt o başlığın ortasına girdi: biri "####", öteki "##" oldu, öğrenme sorularının kaynağı koptu.
+**Kök neden:** Markdown başlığı satır başı ve satır sonuyla değil, alt dizge olarak arandı.
+**Nasıl yakalandı:** CI (`tools/ogrenme-kontrol.mjs`: "kaynak koptu").
+**Düzeltme:** Başlıklar onarıldı, kayıt bölüm sonuna taşındı, biçim satırları (Etiket, Türdeş) eklendi.
+**Kural:** Belgeye bölümle ekleme yapılırken başlık tam satır olarak aranır (`"\n## Arayüz\n"`), ekledikten sonra `grep -n "^#"` ile başlık düzeyleri kontrol edilir; `hata-defteri-kontrol.py` ve `ogrenme-kontrol.mjs` yerelde koşulur.
+**Koruma:** CI'daki öğrenme kontrolü kopan kaynağı yakalıyor; hata-defteri-kontrol biçimi denetliyor.
+**Türdeş:** Aynı ekleme yöntemi bu sohbette daha önce üç kayıtta kullanıldı; başlıkları kontrol edildi, başka bozulma yok.
+**Anahtar:** markdown, başlık, alt dizge, hata defteri, belge düzenleme
