@@ -397,6 +397,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 6, her PR'da.
 **Anahtar:** başlık, normalleştirme, Türkçe I, EMAIL, içe aktarma, İvme, kör test
 
+### İçe aktarma paketine geçişte dört projede daha okuma hatası (tekrar)
+**Etiket:** proje=nabiz, ariza-defteri, kalkan, aday_atolyesi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Nabız `web/app.js`, `src/cekirdek/csv-oku.js`; Arıza Defteri `server/servis.js` (`tanimCsvIce`), `src/cekirdek/tanimlar.js` (`dogrula`); Kalkan `server/ice-aktar.js`; Aday `web/modules/mizac/research.js`
+**Ne oldu:** Nabız Windows-1254 dosyada Türkçe harfleri bozdu. Nabız ve Arıza Defteri boş satırı atıp saydığı için hatayı yanlış satır numarasıyla söyledi (5. satır yerine 3). Arıza Defteri büyük harfli "INACTIVE" ve "PASIF" değerini sessizce aktif saydı, "SHIFT" başlığını tanımadı ve kendi dışa aktardığı tip listesini "önek değişmez" diye reddetti. Kalkan başlığında ayraçtan çok virgül geçen dosyayı yanlış böldü, UTF-16 kaydı okumadı. Aday Türkçe Excel'in noktalı virgülünü ayırmadı, `0,2` yazılan form sürümünü "sürüm dışı" saydı.
+**Kök neden:** Her projede ayrı CSV kodu vardı. Türkçe yerelle küçültme I harfini ı yapar, başlık ve değer karşılaştırması tutmaz. Önek hatasında denetim kayıtta duran alana bakıyordu, dışa aktarma ise hesaplanan değeri yazıyordu.
+**Nasıl yakalandı:** Paket geçişinden önce yazılan testler eski kodda kırmızı çıktı; önek hatasını "dışa aktarılan her liste geri okunur" testi buldu.
+**Düzeltme:** Dört proje ortak paketi kullanıyor, kendi okuyucuları silindi; önek karşılaştırması `planliKod`'dan. Windows-1254 dosya Nabız, Arıza Defteri ve Aday'da tarayıcıda, Kalkan'da sunucu testiyle denendi.
+**Kural:** Uygulamanın dışa aktardığı her dosya, değiştirilmeden geri okunabilmeli; bu her içe aktarma ekranı için test olur. Kullanıcı dosyasındaki değer (evet, pasif) de başlık gibi `baslikAnahtari` ile karşılaştırılır, `toLocaleLowerCase('tr')` ile değil.
+**Koruma:** `nabiz/tests/ortak-ice-aktarma.test.js`, `ariza-defteri/tests/ortak-ice-aktarma.test.js`, `kalkan/tests/ortak-ice-aktarma.test.js`, `aday_atolyesi/tests/check-mizac.cjs`, her PR'da; kopya ayrılırsa `araclar/guvenlik/tara.py` → `kopya-sapma`.
+**Türdeş:** Kalan okuyucular `docs/YOL_HARITASI.md` "Ortak çatı" tablosunda; Termin ve Kesit Excel sırada.
+**Anahtar:** ortak çatı, içe aktarma, CSV, Windows-1254, satır numarası, INACTIVE, Türkçe I, geri okunur, önek, Nabız, Arıza Defteri, Kalkan, Aday
+
 ### Ortak içe aktarma paketine geçişte aynı beş hata üç projede yeniden bulundu (tekrar: Sırdaş, Emanet, Destek)
 **Etiket:** proje=sirdas, emanet, destek-merkezi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sırdaş `src/core.js` (`normHeader`, `parseTable`, `decodeText`); Emanet `emanet/sutunlar.py` (`sutun_adi`), `emanet/yerel.py`, `emanet/ice_aktar.py`; Destek `app/ui.tsx` `readImportFile`, `app/bulk.tsx` `fromExcel`, `lib/import.mjs` `norm`
