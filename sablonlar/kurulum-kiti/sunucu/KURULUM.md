@@ -60,7 +60,7 @@ satırları yeter. `APP_URL` bu adresle aynı olmalı (çerezler buna göre `Sec
 | Soru | Cevap |
 |---|---|
 | Veri nerede? | `{VERI}` Docker biriminde ({VERI_ACIKLAMA}). |
-| Yedek | Birimi yedekleyin: `docker run --rm -v {BIRIM}:/v -v $PWD:/y alpine tar czf /y/{AD_KUCUK}-yedek.tgz -C /v .` |
+{YEDEK}
 | Dışarıya ne gider? | {DISARI} |
 | Kap güvenliği | Kök dosya sistemi salt okunur, Linux yetkileri kapalı, yetki yükseltme yok, bellek ve süreç sınırlı (`compose.yml`). |
 | Güncelleme | `.env`'de `SURUM`'u yeni sürüme yazın → `docker compose pull && docker compose up -d` (internetsiz: yeni imaj arşivini `docker load`). Veri birimi korunur. |

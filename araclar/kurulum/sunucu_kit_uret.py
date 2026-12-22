@@ -35,7 +35,7 @@ PROJELER = {
         duman='DEMO_MODE=false\nAPP_URL=https://kalkan.kurum.test/\nBILDIRIM_KODU=duman1234test', kaynak='1 çekirdek, 512 MB bellek yeter', belge='docs/SUNUCU_KURULUMU.md'),
     'zimmet': dict(ad='Zimmet', port=8080, aciklama='Demirbaş ve el terminali zimmeti: teslim, iade, kayıp ve sayım; kiosk ile hızlı teslim.',
         ayarlar=[('APP_URL', 'HTTPS adres (ör. `https://zimmet.kurum.local/`)'), ('KIOSK_KODU', '12-64 harf/rakam; kiosk QR bağlantısına girer: `openssl rand -hex 16`'), ('OIDC_*', 'İsteğe bağlı: kurum hesabıyla giriş')],
-        ilk='**Kullanıcılar:** `docker exec -it zimmet node tools/kullanici.js ekle ayse@kurum.com "Ayşe Koç" yonetici`. Kiosk: `<APP_URL>#/kiosk?kod=<KIOSK_KODU>`.',
+        ilk='**Kullanıcılar:** `docker exec -it zimmet node tools/kullanici.js yonetici 10001 "Ayşe Koç" ayse@kurum.com` (sicil, ad, e-posta; parola sorulur). Vardiya amiri: `… amir 10101 "Ali Demir" ali@kurum.com 1` (sondaki sayı vardiya). Çalışan: `… calisan 20417 "Ali Yılmaz" 1` (PIN sorulur). Kiosk: `<APP_URL>#/kiosk?kod=<KIOSK_KODU>`.',
         veri_ac='zimmet.db', disari='Hiçbir şey. İsteğe bağlı web kancası tanımlanırsa yalnız oraya.',
         duman='DEMO_MODE=false\nAPP_URL=https://zimmet.kurum.test/\nKIOSK_KODU=duman1234test5678', kaynak='1 çekirdek, 512 MB bellek yeter', belge='docs/SUNUCU_KURULUMU.md'),
     'nabiz': dict(ad='Nabız', port=8080, aciklama='TPM telefon uygulaması: otonom bakım turu, arıza bildirimi, makine nabzı.',
@@ -76,6 +76,35 @@ PROJELER = {
         duman='DEMO_MODE=false\nAPP_URL=https://pusula.kurum.test/\nPUSULA_ADMINS=bt@kurum.test\nAUTH_MODE=entra\nENTRA_TENANT_ID=00000000-0000-0000-0000-000000000000\nENTRA_CLIENT_ID=00000000-0000-0000-0000-000000000000\nENTRA_CLIENT_SECRET=duman-testi-sirri-0000000000000000',
         kaynak='1 çekirdek, 512 MB bellek yeter', belge='docs/SUNUCU_KURULUMU.md'),
 }
+
+
+# Yedek satırı: çalışan SQLite dosyasını tar ya da cp ile kopyalamak bozuk yedek üretir (22 Aralık 2026 denemesi: yoğun
+# yazmada 40 yedeğin 40'ı bozuk). Aracı olan proje kendi aracını kullanır, olmayan uygulamayı durdurup kopyalar.
+YEDEK_UYARI = ' Çalışan veritabanının dosyasını doğrudan kopyalamayın (`tar`, `cp`): kopya bozuk çıkabilir.'
+YEDEK_ARACI = {'kalkan': ('kalkan', True), 'zimmet': ('zimmet', True), 'nabiz': ('nabiz', False),
+               'ariza-defteri': ('ariza-defteri', False)}   # servis adı, /data/foto klasörü var mı
+
+
+def yedek_satiri(anahtar):
+    if anahtar in YEDEK_ARACI:
+        s, foto = YEDEK_ARACI[anahtar]
+        f = f' Fotoğraflar ayrı dosyadır, onları da alın: `docker compose cp {s}:/data/foto ./foto`.' if foto else ''
+        return (f'| Yedek | `docker compose exec {s} node tools/yedek.mjs al /data/yedek` (çalışırken alınır, kendini denetler, son 14 yedek kalır), '
+                f'sonra sunucu dışına: `docker compose cp {s}:/data/yedek ./yedek`.{f}{YEDEK_UYARI} |\n'
+                f'| Geri yükleme | `docker compose stop {s}` → `docker compose run --rm {s} node tools/yedek.mjs geri-yukle /data/yedek/<dosya>` → '
+                f'`docker compose start {s}`. Eski veri silinmez, `.eski-<zaman>` adıyla saklanır. |')
+    if anahtar == 'emanet':
+        return ('| Yedek | `docker compose exec emanet python -m emanet.yedek al /veri/yedek` (çalışırken alınır), sonra '
+                f'`docker compose cp emanet:/veri/yedek ./yedek`.{YEDEK_UYARI} |')
+    if anahtar == 'pusula-is-takip':
+        return ('| Yedek | `docker compose exec pusula node server/backup.js` (çalışırken alınır, son 14 yedek kalır), sonra sunucu dışına: '
+                f'`docker compose cp pusula:/data/backups ./yedek`.{YEDEK_UYARI} |\n'
+                '| Geri yükleme | `docker compose stop pusula` → `docker compose run --rm pusula sh -c "rm -f /data/pusula.db-wal /data/pusula.db-shm '
+                '&& mv /data/pusula.db /data/pusula.db.eski && cp /data/backups/<dosya> /data/pusula.db"` → `docker compose start pusula`. |')
+    if anahtar == 'diyalog-atolyesi':
+        return ('| Yedek | Uygulamayı kısa süre durdurup alın: `docker compose stop && docker compose cp diyalog:/data ./diyalog-yedek '
+                f'&& docker compose start`.{YEDEK_UYARI} |')
+    return '| Yedek | Gerekmez: kalıcı veri tutmaz. `.env` dosyanızı saklayın. |'
 
 
 def compose(depo, a, p):
@@ -127,11 +156,10 @@ def belge(a, p, depo_adi):
     t = open(os.path.join(KOK, 'sablonlar/kurulum-kiti/sunucu/KURULUM.md'), encoding='utf-8').read()
     kucuk = depo_adi.lower()
     veri = p.get('veri', '/data')
-    birim = f"{yaml.safe_load(open(os.path.join(a, 'deploy/docker-compose.ortak.yml'), encoding='utf-8')).get('name', kucuk)}_" + \
-        (list((yaml.safe_load(open(os.path.join(a, 'deploy/docker-compose.ortak.yml'), encoding='utf-8')).get('volumes') or {'veri': 0}).keys())[0])
+    anahtar = next(k for k, v in PROJELER.items() if v is p)
     r = {'{AD}': p['ad'], '{DEPO}': depo_adi, '{DEPO_KUCUK}': kucuk, '{AD_KUCUK}': p['ad'].lower().split()[0].replace('ı', 'i'),
          '{AD_URL}': p['ad'].replace(' ', '%20'), '{ACIKLAMA}': p['aciklama'], '{KAYNAK}': p['kaynak'], '{PORT_DIS}': str(p['port']),
-         '{VERI}': veri, '{VERI_ACIKLAMA}': p['veri_ac'], '{BIRIM}': birim, '{DISARI}': p['disari'], '{SUNUCU_BELGESI}': p['belge'],
+         '{VERI}': veri, '{VERI_ACIKLAMA}': p['veri_ac'], '{YEDEK}': yedek_satiri(anahtar), '{DISARI}': p['disari'], '{SUNUCU_BELGESI}': p['belge'],
          '{ILK_KULLANICI}': p['ilk'], '{AYARLAR}': '\n'.join(f'| `{k}` | {v} |' for k, v in p['ayarlar'])}
     for k, v in r.items():
         t = t.replace(k, v)

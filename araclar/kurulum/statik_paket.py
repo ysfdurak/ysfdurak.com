@@ -15,13 +15,16 @@ Ne yapar (docs/KURUMA_HAZIR.md, statik proje yolu):
 Çıkış: 0 tamam · 1 hata (ölçüm kalıntısı bulunduysa da 1: paket kuruma gidemez).
 """
 import argparse
+import base64
+import hashlib
 import os
 import re
 import shutil
 import sys
 
 ATLA_KLASOR = {'dist', 'node_modules', '.git', '.github', 'tests', 'test', '.wrangler', '__pycache__', 'tools', 'araclar'}
-ATLA_DOSYA = {'wrangler.jsonc', 'wrangler.toml', '_redirects', '.DS_Store', 'package-lock.json'}
+# release-manifest.json: Kesit depolarının CI özeti, uygulama yüklemez; notlarında ölçümün adı geçince paket duruyordu (22 Aralık 2026)
+ATLA_DOSYA = {'wrangler.jsonc', 'wrangler.toml', '_redirects', '.DS_Store', 'package-lock.json', 'release-manifest.json'}
 METIN = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.webmanifest', '.svg', '.txt', '.md')
 OLCUM_BETIK = re.compile(r'<script\b[^>]*\bsrc=["\'][^"\']*(olcum\.ysfdurak\.com|/olcum\.js|olcum\.js|olcum-ders\.js)[^"\']*["\'][^>]*>\s*</script>', re.I)
 # Kesit bağlayıcısı (sablonlar/olcum-ders, 21 Aralık 2026) da yükleyici gibi boşaltılır.
@@ -51,6 +54,24 @@ def kopyala(kaynak, hedef):
             shutil.copy2(os.path.join(kok, d), os.path.join(hedef, goreli, d))
 
 
+SATIR_ICI = re.compile(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.I | re.S)
+
+
+def _ozet(betik):
+    return base64.b64encode(hashlib.sha256(betik.encode('utf-8', 'surrogateescape')).digest()).decode()
+
+
+def ozetleri_yenile(eski, yeni):
+    """CSP satır içi betiği SHA-256 özetiyle tanır. Betiğin içinden ölçüm adresi çıkınca özet değişir ve tarayıcı betiği
+    hiç çalıştırmaz: Kesit SQL paketi "yükleniyor" ekranında kalıyordu (22 Aralık 2026)."""
+    a, b = SATIR_ICI.findall(eski), SATIR_ICI.findall(yeni)
+    if len(a) == len(b):
+        for x, y in zip(a, b):
+            if x != y:
+                yeni = yeni.replace(_ozet(x), _ozet(y))
+    return yeni
+
+
 def olcumu_cikar(hedef):
     degisen = []
     for kok, _, dosyalar in os.walk(hedef):
@@ -69,6 +90,7 @@ def olcumu_cikar(hedef):
             y = IZLEME.sub('', y)
             y = IZLEME_ADRES.sub('', y)
             if y != t:
+                y = ozetleri_yenile(t, y)
                 open(yol, 'w', encoding='utf-8', errors='surrogateescape').write(y)
                 degisen.append(os.path.relpath(yol, hedef))
     return degisen

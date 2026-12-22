@@ -71,6 +71,29 @@ class StatikPaket(unittest.TestCase):
         self.assertIn('tasima.js', t)
         self.assertNotIn('olcum.ysfdurak.com', open(os.path.join(h, 'olcum-ders.js'), encoding='utf-8').read())
 
+    def test_satir_ici_betik_ozeti_yenilenir(self):
+        # Kesit SQL: adresi çıkarılan satır içi betiğin CSP özeti eski kalınca uygulama hiç açılmıyordu
+        import base64
+        import hashlib
+        import re
+
+        def ozet(s):
+            return base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
+        betik = "const A='https://olcum.ysfdurak.com'; başla();"
+        html = (f'<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'sha256-{ozet(betik)}\'">'
+                f'<script src="olcum.js"></script><script>{betik}</script>')
+        r, h = paketle({'index.html': html})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        t = open(os.path.join(h, 'index.html'), encoding='utf-8').read()
+        yeni = re.search(r'<script>(.*?)</script>', t)[1]
+        self.assertNotIn('olcum.ysfdurak.com', yeni)
+        self.assertIn(f'sha256-{ozet(yeni)}', t)
+
+    def test_ci_ozeti_pakete_girmez(self):
+        r, h = paketle({'index.html': '<p>ders</p>', 'release-manifest.json': '{"note": "ölçüm olcum.ysfdurak.com"}'})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(h, 'release-manifest.json')))
+
     def test_dis_adres_listesi(self):
         r, h = paketle({'index.html': '<script src="https://cdn.jsdelivr.net/x.js"></script><a href="https://docs.scipy.org/">kaynak</a>',
                         'ders.js': '"https://cdn.example.com/a.js"'})
