@@ -896,7 +896,7 @@
     "EMAIL",
     "içe aktarma",
     "İvme",
-    "kör test"
+    "kör test\n\n<<<<<<< HEAD"
    ]
   },
   {
@@ -932,7 +932,7 @@
     "toISOString",
     "ortak çatı",
     "trGunu",
-    "yerelGun"
+    "yerelGun\n\n=======\n>>>>>>> origin/main"
    ]
   },
   {

@@ -22,6 +22,9 @@ Kurallar:
   yeniden başlattığından bozuk bir Caddyfile bütün siteleri düşürürdü. Altyapıyı elle kurunca kendiliğinden açılır.
 - Gece takvimi (sunucu/tetik/takvim.txt) değişince kendiliğinden yerine konur; tetikçi okuyamıyorsa eskisi kalır ve haber
   verilir. Tetikçinin programı (tetik.py) elle kurulur.
+- Güncelleyici kendini de günceller (22 Aralık 2026): sunucu/guncelle/ değişince yeni sürüm önce bir kenarda denenir
+  (`sinama`: dosya açılıyor, liste okunuyor, betikler var, durum okunuyor). Geçerse eskisi yedeklenip yerine konur; ilk
+  turu hata verirse kendiliğinden eskiye döner, o sürüm yeniden denenmez. Sudo/cron değişikliği (kurulum-guncelle.sh) elle.
 - Aynı anda tek tur çalışır (kilit); projeler sırayla kurulur.
 """
 import datetime as dt
@@ -46,6 +49,7 @@ SAHIP = os.environ.get('GUNCELLE_SAHIP', 'ysfdurak')
 SITE = 'ysfdurak.com'
 TETIK = os.environ.get('GUNCELLE_TETIK', '/usr/local/bin/ysf-tetik')
 TAKVIM = os.environ.get('GUNCELLE_TAKVIM', '/usr/local/share/ysf-tetik/takvim.txt')
+PROGRAM = os.environ.get('GUNCELLE_PROGRAM', '/usr/local/bin/ysf-guncelle')
 CI_YOKSA_DK = 10          # hiç test koşusu yoksa bu kadar bekle
 CI_UZUN_DK = 60           # testler bundan uzun sürerse bir kez haber ver
 SAGLIK_SN = 240           # kurulumdan sonra 'healthy' için en çok bekleme
@@ -55,7 +59,7 @@ ILGISIZ = ('kurulum-kiti', 'surum', 'windows-paket', 'mcp-kayit', 'publish-pages
 KOTU_SONUC = {'failure', 'timed_out', 'startup_failure', 'action_required'}
 ALTYAPI = ('sunucu/altyapi/',)
 # Sunucuya kopyalanıp kurulan araçlar: değişince elle kurulum gerekir (kurulumları durdurmaz, haber verir)
-ELLE = ('sunucu/guncelle/', 'sunucu/tetik/tetik.py', 'sunucu/nobetci.sh', 'sunucu/yedek.sh', 'sunucu/yedek-sifrele.sh',
+ELLE = ('sunucu/tetik/tetik.py', 'sunucu/nobetci.sh', 'sunucu/yedek.sh', 'sunucu/yedek-sifrele.sh',
         'sunucu/geri-yukleme-provasi.sh', 'sunucu/kurulum-guncelle.sh', 'sunucu/kurulum-tetik.sh',
         'sunucu/kurulum-nobetci.sh', 'sunucu/kurulum-kalp.sh', 'sunucu/kurulum-prova.sh')
 
@@ -161,6 +165,23 @@ def gunluk(metin):
     os.makedirs(KOK, exist_ok=True)
     with open(os.path.join(KOK, 'gunluk.txt'), 'a', encoding='utf-8') as f:
         f.write(f'{simdi().isoformat(timespec="seconds")} {metin}\n')
+
+
+def _acilis():
+    try:
+        with open(os.path.abspath(__file__), 'rb') as f:
+            prog = f.read()
+    except OSError:
+        prog = None
+    try:
+        with open(LISTE, 'rb') as f:
+            liste = f.read()
+    except OSError:
+        liste = None
+    return prog, liste
+
+
+_ACILIS = _acilis()
 
 
 def bir_kez(d, anahtar, baslik, metin, oncelik=4):
@@ -394,6 +415,91 @@ def takvim_kur(d):
     return 'kuruldu'
 
 
+def _oku(yol):
+    try:
+        with open(yol, 'rb') as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def _yaz(yol, veri, kip):
+    gecici = yol + '.yeni'
+    with open(gecici, 'wb') as f:
+        f.write(veri)
+    os.chmod(gecici, kip)
+    os.replace(gecici, yol)
+
+
+def kendini_guncelle(d):
+    """Depodaki güncelleyici kurulu olandan farklıysa önce dener, geçerse yerine koyar (eskisi yedekte)."""
+    kaynak = os.path.join(EV, SITE, 'sunucu', 'guncelle')
+    yeni_prog, yeni_liste = _oku(os.path.join(kaynak, 'guncelle.py')), _oku(os.path.join(kaynak, 'projeler.txt'))
+    eski_prog, eski_liste = _oku(PROGRAM), _oku(LISTE)
+    if not yeni_prog or not yeni_liste or (yeni_prog, yeni_liste) == (eski_prog, eski_liste):
+        return 'güncel'
+    kimlik = hashlib.sha256(yeni_prog + b'\0' + yeni_liste).hexdigest()[:12]
+    kendi = d.setdefault('kendi', {})
+    if kimlik in kendi.get('kotu', []):
+        return 'kötü işaretli'
+    aday = os.path.join(KOK, 'aday')
+    os.makedirs(aday, exist_ok=True)
+    _yaz(os.path.join(aday, 'guncelle.py'), yeni_prog, 0o700)
+    _yaz(os.path.join(aday, 'projeler.txt'), yeni_liste, 0o644)
+    kod, c = calistir(['env', f'GUNCELLE_LISTE={aday}/projeler.txt', f'GUNCELLE_EV={EV}', f'GUNCELLE_KOK={KOK}',
+                       sys.executable, '-I', os.path.join(aday, 'guncelle.py'), 'sinama'], sure=60)
+    if kod != 0 or 'SINAMA TAMAM' not in c:
+        kendi.setdefault('kotu', []).append(kimlik)
+        gunluk(f'GÜNCELLEYİCİ {kimlik} denemesi geçmedi, eskisi çalışıyor: {c.strip()[-200:]}')
+        bir_kez(d, f'kendi-bozuk/{kimlik}', 'Güncelleyicinin yeni sürümü denemeyi geçmedi, eskisi çalışıyor',
+                c.strip()[-300:])
+        return 'deneme geçmedi'
+    yedek = os.path.join(KOK, 'yedek')
+    os.makedirs(yedek, exist_ok=True)
+    if eski_prog:
+        _yaz(os.path.join(yedek, 'ysf-guncelle'), eski_prog, 0o755)
+    if eski_liste:
+        _yaz(os.path.join(yedek, 'projeler.txt'), eski_liste, 0o644)
+    _yaz(PROGRAM, yeni_prog, 0o755)
+    _yaz(LISTE, yeni_liste, 0o644)
+    kendi.update(surum=kimlik, zaman=simdi().isoformat(timespec='minutes'), deneme=True)
+    gunluk(f'GÜNCELLEYİCİ {kimlik} kuruldu; ilk turu bekleniyor')
+    haber('Güncelleyici kendini güncelledi', f'{kimlik}: deneme geçti. İlk turu hata verirse eskiye döner.', oncelik=2)
+    return 'kuruldu'
+
+
+def geri_don(neden):
+    """Yeni sürümün ilk turu hata verdiyse yedeği geri koyar. True: geri dönüldü."""
+    d = durum_oku()
+    kendi = d.get('kendi', {})
+    yedek = os.path.join(KOK, 'yedek')
+    eski_prog, eski_liste = _oku(os.path.join(yedek, 'ysf-guncelle')), _oku(os.path.join(yedek, 'projeler.txt'))
+    if not kendi.get('deneme') or not eski_prog:
+        return False
+    _yaz(PROGRAM, eski_prog, 0o755)
+    if eski_liste:
+        _yaz(LISTE, eski_liste, 0o644)
+    kendi['deneme'] = False
+    kendi.setdefault('kotu', []).append(kendi.get('surum', '?'))
+    d['kendi'] = kendi
+    gunluk(f'GÜNCELLEYİCİ {kendi.get("surum")} ilk turda hata verdi, eskisine dönüldü: {neden[:200]}')
+    haber('Güncelleyicinin yeni sürümü hata verdi, eskisine dönüldü', neden[:300], oncelik=4)
+    durum_yaz(d)
+    return True
+
+
+def sinama():
+    """Aday sürümün kendini denemesi: kurulum yapmaz, yalnız okur."""
+    pr = projeler_oku()
+    eksik = [p['betik'] for p in pr if not os.path.isfile(os.path.join(EV, SITE, 'sunucu', p['betik']))]
+    if eksik:
+        print('Eksik kurulum betiği: ' + ', '.join(eksik))
+        return 1
+    durum_oku()
+    print(f'SINAMA TAMAM {len(pr)} proje')
+    return 0
+
+
 def eski_kayit(gun):
     klasor = os.path.join(KOK, 'kayit')
     sinir = time.time() - gun * 86400
@@ -417,6 +523,10 @@ def tur():
         durum_yaz(d)
         return 0
     try:
+        kendini_guncelle(d)
+    except Exception as e:  # kendini güncelleyemezse eskisiyle devam eder
+        gunluk(f'HATA güncelleyici: {type(e).__name__}: {e}')
+    try:
         takvim_kur(d)
     except Exception as e:  # takvim hatası kurulumları durdurmasın
         gunluk(f'HATA takvim: {type(e).__name__}: {e}')
@@ -426,7 +536,19 @@ def tur():
         except Exception as e:  # bir projenin hatası ötekileri durdurmasın
             gunluk(f'HATA {p["ad"]}: {type(e).__name__}: {e}')
         durum_yaz(d)
+    if d.get('kendi', {}).get('deneme') and d['kendi'].get('surum') != _kurulu_kimlik():
+        pass  # bu turu eski sürüm çalıştırdı (yeni sürüm bu turda kuruldu); deneme bir sonraki turda
+    elif d.get('kendi', {}).get('deneme'):
+        d['kendi']['deneme'] = False
+        gunluk(f'GÜNCELLEYİCİ {d["kendi"]["surum"]} ilk turu geçti')
+        durum_yaz(d)
     return 0
+
+
+def _kurulu_kimlik():
+    """Bu turu çalıştıran kodun kimliği: dosya açılışta okunur (tur içinde yeni sürüm yerine konsa da bellekteki eskidir)."""
+    prog, liste = _ACILIS
+    return hashlib.sha256((prog or b'') + b'\0' + (liste or b'')).hexdigest()[:12]
 
 
 def proje_turu(d, p, zorla=False):
@@ -469,6 +591,9 @@ def goster():
     d = durum_oku()
     durdu = os.path.exists(os.path.join(KOK, 'durdur'))
     print(f'Son tur: {d.get("son_tur", "henüz yok")}' + ('   (DURDURULDU: sudo ysf-guncelle devam)' if durdu else ''))
+    k = d.get('kendi', {})
+    print(f'Güncelleyici: {_kurulu_kimlik()}' + (f' (kendini güncelledi {k["zaman"]}' + (', ilk turu bekleniyor)' if k.get('deneme') else ')')
+                                                if k.get('zaman') else ''))
     for p in projeler_oku():
         yerel = yerel_sha(dizin(p)) if os.path.isdir(os.path.join(dizin(p), '.git')) else None
         son = d['son'].get(p['ad'], {})
@@ -533,7 +658,14 @@ def main(argv):
     ortam_dosyasi('/etc/ysf-nobetci.env')
     ortam_dosyasi(os.environ.get('GUNCELLE_ENV', '/etc/ysf-tetik.env'))  # aynı GitHub anahtarı (Actions okuma)
     if not argv:
-        return kilitli(tur)
+        try:
+            return kilitli(tur)
+        except Exception as e:  # yeni kurulmuş sürüm ilk turunda düştüyse eskisine dön
+            if geri_don(f'{type(e).__name__}: {e}'):
+                return 1
+            raise
+    if argv[0] == 'sinama':
+        return sinama()
     if argv[0] == 'durum':
         return goster()
     if argv[0] == 'dene':

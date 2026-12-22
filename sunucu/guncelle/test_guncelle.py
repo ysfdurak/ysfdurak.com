@@ -34,6 +34,7 @@ class Dunya:
         self.prler = {}           # merge sha → head sha
         self.cagrilar, self.haberler, self.metinler = [], [], []
         self.caddy = 'true'
+        self.sinama = (0, 'SINAMA TAMAM 11 proje\n')
 
     def calistir(self, args, kullanici=False, cwd=None, sure=120):
         self.cagrilar.append((tuple(args), cwd))
@@ -54,6 +55,8 @@ class Dunya:
             if alt == 'log':  # commit yalnız depoya çekildiyse okunur
                 return (0, 'Örnek değişiklik (#1)\n') if self.yerel.get(ad) == a[-1] else (128, 'bad object')
             return 0, ''
+        if a[0] == 'env' and a[-1] == 'sinama':
+            return self.sinama
         if a[0] == 'bash':  # kurulum betiği: kodu çeker, yeni imajı derler
             betik = os.path.basename(a[1])
             ad = {'kurulum-destek.sh': 'destek-merkezi', 'kurulum-olcum.sh': 'ysfdurak.com'}[betik]
@@ -109,7 +112,12 @@ class Guncelle(unittest.TestCase):
             f.write('destek destek-merkezi destek-merkezi kurulum-destek.sh destek deploy/docker-compose.ortak.yml\n'
                     'kalkan kalkan kalkan kurulum-kalkan.sh kalkan deploy/docker-compose.ortak.yml\n'
                     'olcum ysfdurak.com ysfdurak.com kurulum-olcum.sh olcum sunucu/olcum/compose.yml sunucu/olcum/\n')
+        self.liste, self.prog = liste, os.path.join(self.t, 'bin', 'ysf-guncelle')
+        os.makedirs(os.path.dirname(self.prog))
+        with open(self.prog, 'w') as f:
+            f.write('eski program\n')
         os.environ.update(GUNCELLE_KOK=os.path.join(self.t, 'kok'), GUNCELLE_LISTE=liste, GUNCELLE_EV=self.ev,
+                          GUNCELLE_PROGRAM=self.prog,
                           GUNCELLE_SIMDI='2026-12-21T12:00:00+03:00', NOBETCI_URL='',
                           GUNCELLE_TETIK=str(BURASI.parent / 'tetik' / 'tetik.py'), GUNCELLE_TAKVIM=os.path.join(self.t, 'takvim.txt'))
         self.m = yukle()
@@ -285,6 +293,88 @@ class Guncelle(unittest.TestCase):
         self.w.caddy = 'false'
         self.m.tur()
         self.assertTrue(any('Caddy' in h[0] and h[1] == 5 for h in self.w.haberler))
+
+
+    # --- kendini güncelleme ---
+    def yeni_surum(self, prog='yeni program\n'):
+        k = os.path.join(self.ev, 'ysfdurak.com', 'sunucu', 'guncelle')
+        os.makedirs(k, exist_ok=True)
+        with open(os.path.join(k, 'guncelle.py'), 'w') as f:
+            f.write(prog)
+        with open(self.liste) as f, open(os.path.join(k, 'projeler.txt'), 'w') as g:
+            g.write(f.read())
+
+    def oku(self, yol):
+        with open(yol) as f:
+            return f.read()
+
+    def test_kendini_gunceller_eskisi_yedekte(self):
+        self.yeni_surum()
+        self.w.uzak['destek-merkezi'] = A
+        self.m.tur()
+        self.assertEqual(self.oku(self.prog), 'yeni program\n')
+        self.assertEqual(self.oku(os.path.join(self.t, 'kok', 'yedek', 'ysf-guncelle')), 'eski program\n')
+        self.assertTrue(self.durum()['kendi']['deneme'])
+        self.assertIn(('Güncelleyici kendini güncelledi', 2), self.w.haberler)
+        sinama = [c[0] for c in self.w.cagrilar if c[0][-1] == 'sinama'][0]
+        self.assertIn('-I', sinama)  # aday yalnız kendi dosyasıyla açılır
+        # sonraki turu yeni kod çalıştırır: ilk tur geçince deneme işareti kalkar
+        with open(self.liste, 'rb') as f:
+            self.m._ACILIS = (b'yeni program\n', f.read())
+        self.m.tur()
+        self.assertFalse(self.durum()['kendi']['deneme'])
+
+    def test_kurulduğu_turda_deneme_bitmis_sayilmaz(self):
+        self.yeni_surum()
+        self.w.uzak['destek-merkezi'] = A
+        self.m.tur()  # bu turu eski kod çalıştırdı
+        self.m.tur()  # _ACILIS hâlâ eski: deneme sürer
+        self.assertTrue(self.durum()['kendi']['deneme'])
+
+    def test_deneme_gecmezse_eskisi_kalir_tekrar_denenmez(self):
+        self.yeni_surum()
+        self.w.uzak['destek-merkezi'] = A
+        self.w.sinama = (1, 'Traceback: SyntaxError\n')
+        self.m.tur()
+        self.m.tur()
+        self.assertEqual(self.oku(self.prog), 'eski program\n')
+        self.assertEqual(len([c for c in self.w.cagrilar if c[0][-1] == 'sinama']), 1)
+        self.assertEqual(len([h for h in self.w.haberler if 'denemeyi geçmedi' in h[0]]), 1)
+
+    def test_ilk_turda_dusen_yeni_surum_eskiye_doner(self):
+        self.yeni_surum()
+        self.w.uzak['destek-merkezi'] = A
+        self.m.tur()
+        def patla():
+            raise RuntimeError('yeni sürümde hata')
+        self.m.tur = patla
+        self.assertEqual(self.m.main([]), 1)
+        self.assertEqual(self.oku(self.prog), 'eski program\n')
+        d = self.durum()
+        self.assertFalse(d['kendi']['deneme'])
+        self.assertIn(d['kendi']['surum'], d['kendi']['kotu'])
+        self.assertTrue(any('eskisine dönüldü' in h[0] for h in self.w.haberler))
+
+    def test_hata_deneme_disinda_yukari_cikar(self):
+        def patla():
+            raise RuntimeError('beklenmeyen')
+        self.m.tur = patla
+        with self.assertRaises(RuntimeError):
+            self.m.main([])
+
+    def test_sinama_gercek_liste_ve_betikler(self):
+        os.environ['GUNCELLE_LISTE'] = str(BURASI / 'projeler.txt')
+        os.environ['GUNCELLE_EV'] = str(BURASI.parent.parent.parent)
+        if (BURASI.parent.parent.name) != 'ysfdurak.com':
+            self.skipTest('depo klasörü ysfdurak.com adında değil')
+        m = yukle()
+        self.assertEqual(m.sinama(), 0)
+        os.environ['GUNCELLE_EV'] = self.ev
+        self.assertEqual(yukle().sinama(), 1)  # betikler yok
+
+    def test_guncelleyici_degisikligi_elle_listesinde_degil(self):
+        self.assertFalse(any(e.startswith('sunucu/guncelle/') for e in self.m.ELLE))
+        self.assertIn('sunucu/kurulum-guncelle.sh', self.m.ELLE)
 
 
 if __name__ == '__main__':
