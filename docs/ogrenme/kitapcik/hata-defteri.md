@@ -5018,7 +5018,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Motorun yıllık parça çıktısı elle hesapla (50.000 × 300) karşılaştırıldı.
 **Düzeltme:** İş yüküne "günlük" işareti eklendi; eski kayıtlarda 12 saatten uzun hedef günlük sayılır.
 **Kural:** Ekranlar arası aktarılan her miktar birimini ve dönemini (saat, vardiya, gün, yıl) yanında taşır. Para hesabının yıllık toplamı bir testte elle hesapla karşılaştırılır.
-**Koruma:** `test/motor.test.js`: iki kaynakta da yıllık parça sayısı elle hesaba eşit.
+**Koruma:** Sorter Studio kaynak paketindeki motor testi (depo açılana kadar CI'da koşmuyor, elle koşuluyor): iki kaynakta da yıllık parça sayısı elle hesaba eşit.
 **Türdeş:** WDL'de yıllık hacim tek yoldan hesaplanıyor; başka depoda aranmadı.
 **Anahtar:** birim, dönem, vardiya, günlük, iki kez çarpma, yatırım, NBD
 
@@ -5030,7 +5030,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** Sonuç hep aynı seçeneği öne çıkarınca satır sayısı girdiden beklenenle karşılaştırıldı.
 **Düzeltme:** Tekrarsız ağırlıklı seçim; her çeşide en az 1 adet, kalan en büyük kalan yöntemiyle.
 **Kural:** Veri üreten her işlev, ürettiğinin girilen sayıya uyduğunu testte gösterir. Karşılaştırma aracında her seçeneğin kazandığı en az bir koşul denenir; hiç kazanmayan seçenek modelin hatasına işaret sayılır.
-**Koruma:** `test/motor.test.js`: dört farklı girdide mağaza başına çeşit ve toplam adet birebir.
+**Koruma:** Sorter Studio kaynak paketindeki motor testi (depo açılana kadar CI'da koşmuyor, elle koşuluyor): dört farklı girdide mağaza başına çeşit ve toplam adet birebir.
 **Türdeş:** Veri üreten diğer projeler (WDL, ShiftFlow, Sentetik Veri Atölyesi) bu gözle aranmadı.
 **Anahtar:** sentetik veri, üreteç, yuvarlama, ağırlıklı seçim, yanlılık, karşılaştırma
 
