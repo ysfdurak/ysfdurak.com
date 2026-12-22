@@ -32,6 +32,7 @@ const AD: Record<string, { tr: string; en: string } | null> = {
   'measure-sieve': { tr: 'Measure Sieve', en: 'Measure Sieve' },
   'sentetik-veri-atolyesi': { tr: 'Sentetik Veri Atölyesi', en: 'Synthetic Data Workshop' },
   'sirdas': { tr: 'Sırdaş', en: 'Sırdaş' },
+  'otopano': null, // yayına alınınca adı yazılır (22 Aralık 2026: henüz canlı adresi yok)
   'sorgu-haritasi': { tr: 'Sorgu Haritası', en: 'Query Map' },
   'tesvik-laboratuvari': { tr: 'Teşvik Laboratuvarı', en: 'Incentive Lab' },
   'warehouse-decision-lab': null,
