@@ -77,6 +77,11 @@ for p in yuklu:
                         f"mükerrer kuralı eklendiyse projeler.json ret_alani'na `{uc.split(' ', 1)[-1]}>=409` yazılır; değilse hatadır.")
     if retli:  # kayıtta başarılı adımı sunucu iş kuralıyla reddetti (ekipman başkasında vb.); bağımlı yazmalar atlandı, hata sayılmadı
         satirlar.append(f"**{p} iş kuralı reddi (hata sayılmaz; bağımlı {o.get('atlanan', 0)} yazma gönderilmedi):** " + "; ".join(f"`{uc}` {n}" for uc, n in retli))
+    # Hedef proje 1000 kişide isteklerin %1'inden fazlasını düşürüyorsa gece işi yeşil bitmez (Emanet kurum, 21 Aralık 2026:
+    # %11 hata, iş yeşildi). Daha büyük sayıyla yapılan zorlama denemeleri sınır aramak içindir, sayılmaz.
+    if p == hedef and o["kullanici"] <= 1000 and o["hata_orani"] > 0.01:
+        satirlar += [f"**YÜKTE HATA · {p}:** isteklerin %{o['hata_orani'] * 100:.1f}'i hata verdi (sınır %1).", ""]
+        (S / f"hatali-{p}.txt").write_text(f"%{o['hata_orani'] * 100:.1f} hata\n")
     satirlar.append(f"**{p} en yavaş uçlar (p95):**")
     for uc, v in list(o["uclar"].items())[:5]:
         satirlar.append(f"- `{uc}` n={v['n']} p95 {v['p95_ms']} ms {json.dumps(v['hata']) if v['hata'] else ''}")
@@ -119,6 +124,8 @@ if aj.exists():
                      f"ÖZET: {r['bulgu']} bulgu ({r['agir']} kritik/yüksek), {r['gecen']} geçen deneme, {len(r.get('bilgiler', []))} bilgi"]
         satirlar += [f"- BULGU [{b['seviye']}] ({b['persona']}) {b['baslik']}" + (f" · {b['ekran']}" if b.get("ekran") else "") for b in r["bulgular"]]
         satirlar.append("")
+        if r["agir"]:
+            (S / f"hatali-{hedef}-ajan.txt").write_text(f"{r['agir']} kritik/yüksek bulgu\n")
     except Exception as e:
         satirlar += [f"### Kullanıcı gibi deneyen ajan: rapor okunamadı ({e})", ""]
 elif (S / "ajan.txt").exists():

@@ -734,7 +734,7 @@
           "gerekce": "Kişisel claude.ai artifact'i; herkese açık adresi yok"
         },
         "ajan": {
-          "gerekce": "Kişisel artifact; görünüm denetimi artifact görüntüleyicisinde elle"
+          "gerekce": "Gizli depo olduğu için statik.json'da değil; ajan kendi deposunda her gece koşar (gece-deneme.yml, takvim.txt)"
         },
         "guvenlik": {
           "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py"
@@ -762,7 +762,7 @@
           "bitis": "2027-03-31"
         },
         "ajan": {
-          "gerekce": "Özel depo; depodaki tarayıcı testi (tests/ui_smoke.py, 204 kontrol, telefon ve erişilebilirlik dahil) her PR'da koşar",
+          "gerekce": "Özel depo olduğu için statik.json'da değil; ajan kendi deposunda her gece koşar (gece-deneme.yml, takvim.txt), tarayıcı testi (tests/ui_smoke.py) her PR'da",
           "bitis": "2027-03-31"
         },
         "guvenlik": {

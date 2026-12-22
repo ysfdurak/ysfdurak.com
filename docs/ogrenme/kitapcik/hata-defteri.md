@@ -6733,6 +6733,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Sunucu, yük ve yayın
 
+### Gece yük testi isteklerin %11'i düşerken yeşil bitti
+**Etiket:** proje=ysfdurak.com, emanet · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps, statik
+**Nerede:** `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, `ozet.py`, `.github/workflows/statik-ajan.yml` (22 Aralık 2026)
+**Ne oldu:** Emanet kurum kurulumu komşu yükünde %1,9 ile %11,1 arasında hata verdi; gece işi her seferinde yeşildi. Statik sitelerde de programın kritik ya da yüksek bulgusu yalnız uyarı yazıyordu.
+**Kök neden:** İş yalnız geçersiz ölçümde (kayıt uygulamaya ulaşmamış) kırmızı bitiyordu; ölçümün kendisi kötüyse tabloya yazıp geçiyordu.
+**Nasıl yakalandı:** Gece günlükleri proje proje okunurken.
+**Düzeltme:** Hedef projede 1000 kişide %1'den çok hata ya da kritik/yüksek bulgu işi kırmızı bitirir. Komşu projeler ve 1000'den büyük zorlama denemeleri sayılmaz.
+**Kural:** Ölçen işin bir sınırı olur; sınır aşılınca iş kırmızı biter. Tabloya yazılan kötü sayı uyarı değildir.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py` → `YukteHata`; işin kırmızısını `scripts/is-izleme.mjs` issue'ya çevirir.
+**Türdeş:** Pusula ve Aday'ın kendi yük testleri ayrı iş akışında; onların sınırı bu işte denetlenmedi.
+**Anahtar:** yük testi, hata oranı, yeşil, eşik, Emanet, ajan, kritik bulgu
+
+### Birleşen gece takvimi sunucuya kendiliğinden gitmiyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=vps
+**Nerede:** `sunucu/guncelle/guncelle.py`, `sunucu/tetik/takvim.txt` (22 Aralık 2026)
+**Ne oldu:** Güncelleyici uygulamaları 5 dakikada kuruyor ama takvimi "elle kurulacak araç" sayıp yalnız bildirim gönderiyordu. 11 projenin hoyrat testi de takvimde hiç yoktu; bir satırda depo adı `ShiftFlow` yerine `shiftflow` yazılmıştı.
+**Kök neden:** Takvim bir veri dosyası olduğu hâlde programla aynı kurala bağlanmıştı.
+**Nasıl yakalandı:** Kullanıcı "sunucuda otomatik yayın var zaten" dedi; kod okununca takvimin dışarıda kaldığı görüldü.
+**Düzeltme:** Güncelleyici takvimi tetikçinin kendi okuyucusuyla dener ve yerine koyar; okunamayan ya da boş takvim eskisini ezmez, haber verilir. Eksik satırlar eklendi.
+**Kural:** Otomatik yayının neyi kapsamadığı yazılı olur; veri dosyası programla birlikte elle kuruluma bağlanmaz.
+**Koruma:** `sunucu/guncelle/test_guncelle.py` → `test_takvim_degisince_kendiliginden_kurulur`, `test_bozuk_ya_da_bos_takvim_eskisini_ezmez`; eksik satırı `is-izleme.mjs` her gün arar.
+**Türdeş:** `ELLE` listesindeki ötekiler (nöbetçi, yedek, prova, güncelleyicinin kendisi) root yetkisiyle koşan programlardır; bilerek elle kalır.
+**Anahtar:** takvim, tetikçi, güncelleyici, otomatik yayın, hoyrat, cron
+
+### Satır sınırı dosya çözümlendikten sonra denetleniyordu, sayfa 13 saniye dondu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=ajan · uygulanir=statik
+**Nerede:** ShiftFlow `web/sfweb.py` → `_read_upload` (22 Aralık 2026)
+**Ne oldu:** 25 MB'lık CSV doğru iletiyle reddediliyordu ama reddedilene kadar sayfa 10-13 saniye yanıt vermiyordu.
+**Kök neden:** 200.000 satır sınırı dosya tabloya çevrildikten sonra bakılıyordu.
+**Nasıl yakalandı:** Gece programının dosya denemesi yarıda kalınca nedeni araştırıldı.
+**Düzeltme:** Metin dosyasında satırlar çözümlemeden önce sayılır. Tırnak içindeki satır sonu ve boş satır sayılmaz; emin olunamayan dosya eski denetime kalır.
+**Kural:** Boyut ya da satır sınırı, pahalı işten önce denetlenir.
+**Koruma:** ShiftFlow `tests/test_web_satir_siniri.py`; gece programı 5 saniyeden uzun donmayı bulgu yazar.
+**Türdeş:** Son gece dosya alan öteki statik sitelerde donma bulgusu yok. Excel dosyasında sınır hâlâ okuduktan sonra bakılıyor: Excel'in yazdığı satır sayısı biçimlenmiş boş satırları da içerdiği için güvenilir değil.
+**Anahtar:** dosya, sınır, donma, CSV, büyük dosya, ShiftFlow
+
 ### Gece ajanı iki uygulamada ekranların bir bölümünü hiç görmedi, iş yeşil bitti (tekrar: çalışmayan denetim)
 **Etiket:** proje=video-zaman-etudu, ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
 **Nerede:** `araclar/ajan/statik_senaryo.py`, `sablonlar/kurum-paketi/yuk/ajan.py`, `.github/workflows/statik-ajan.yml` (22 Aralık 2026)
