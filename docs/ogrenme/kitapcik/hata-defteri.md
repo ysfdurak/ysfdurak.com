@@ -10,6 +10,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Kıyas bir sütunun toplanıp toplanmayacağına yalnız adından karar verdi
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik, masaustu, mcp
+**Nerede:** Kıyas `web/js/core.js` › `defaultMeasure` (22 Aralık 2026)
+**Ne oldu:** "Birim Bütçesi" içinde "birim" geçtiği için birim fiyat sayılıp özetten düştü; adı bir şey söylemeyen fiyat sütunu ise toplanıp özet cümlesi oldu. Grafikte artış yeşil, azalış kırmızıydı: gider artınca "iyi" görünüyordu.
+**Kök neden:** Ad, anlamın yerine kondu. Artışın iyi mi kötü mü olduğu da dosyadan bilinirmiş gibi renge yazıldı.
+**Nasıl yakalandı:** Kullanıcı "fiyat olduğunu nereden anlayacaksın, bütçede yüksek olması kötü" diye sordu.
+**Düzeltme:** Kanıt sırası hesap (Miktar × Birim Fiyat = Tutar), dosyanın toplam satırı, ad; kanıt yoksa toplam yazılmaz, sorulur. Renkler mavi ve turuncu (kiyas #39).
+**Kural:** Program sütunun anlamını addan kesinmiş gibi çıkarmaz: önce sayıların kendi ilişkisine bakar, emin değilse sorar. İyi/kötü yargısı kullanıcınındır, renge gömülmez.
+**Koruma:** `kiyas/tests/sutun-turu.test.mjs`, her PR'da.
+**Türdeş:** Otopano, ShiftFlow ve Bütçe Sapma'da artış/azalış renginin iyi/kötü anlamı taşıyıp taşımadığı denenmedi.
+**Anahtar:** birim fiyat, toplanabilirlik, sütun türü, artış rengi, yanlış toplam
+
+### Yeni kural, bir dosyada sayı ötekinde metin olan sütunda programı çökertti
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Kıyas `web/js/core.js` › `defaultMeasure` (22 Aralık 2026, yayından önce)
+**Ne oldu:** 69 gerçek sürüm çiftinin 5'inde "Cannot read properties of undefined" hatasıyla sonuç çıkmadı. 118 birim testi yeşildi.
+**Kök neden:** Tür haritası yalnız iki dosyada da sayı olan sütunlar için kuruluyor, okuyan kod ilk dosyaya bakıyordu. Testlerin örneklerinde sütunlar iki dosyada hep aynı türdeydi.
+**Nasıl yakalandı:** Yeni özellik, yayından önce daha önce toplanmış gerçek dosya çiftlerinden yeniden geçirildi.
+**Düzeltme:** Haritada olmayan sütun aday sayılmaz (kiyas #39).
+**Kural:** Hesap çekirdeğine dokunan her değişiklik, yayından önce elde duran gerçek dosya kümesinden de geçer; birim testinin yeşili yetmez.
+**Koruma:** `kiyas/tests/sutun-turu.test.mjs` › "bir dosyada sayı, ötekinde metin". Gerçek dosya kümesi kişisel bilgi taşıdığı için depoda ve CI'da değildir; turu elle yapılır.
+**Türdeş:** İki dosyayı karşılaştıran başka proje yok; ShiftFlow birleştirme adımında iki kümede türü farklı anahtar denenmedi.
+**Anahtar:** tür farkı, undefined, gerçek dosya, regresyon, çökme
+
 ### Aynı anda gelen on basış on ayrı öneri açıyordu
 **Etiket:** proje=ivme-oneri-kaizen, pusula-is-takip, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** İvme, `app/uygulama.tsx` › `command` (22 Aralık 2026)
