@@ -4999,7 +4999,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
 ### Günlük hacim vardiya sayısıyla ikinci kez çarpıldı, yatırım kazancı şişti
-**Etiket:** proje=Sorter Studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sorter Studio v6 · Hızlı plan → ayrıntılı analiz → yatırım hesabı
 **Ne oldu:** Günde 50.000 ürün, 3 vardiya girilince yatırım hesabı yılda 15 milyon yerine 45 milyon parça saydı. Hatalı ayrıştırma tasarrufu ve enerji üç kat yazıldı.
 **Kök neden:** Aynı alan iki ekranda iki anlama geliyordu: dosyadan gelen iş yükü tek vardiyalık, hızlı planınki günün tamamıydı. Birim alanın adında ya da verisinde yazmıyordu.
@@ -5011,7 +5011,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** birim, dönem, vardiya, günlük, iki kez çarpma, yatırım, NBD
 
 ### Örnek veri üreteci girilen sayıya uymadı, sonuç bir yöne kaydı
-**Etiket:** proje=Sorter Studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Etiket:** proje=ortak · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Sorter Studio v6 · hızlı plan veri üreteci
 **Ne oldu:** "Mağaza başına 180 çeşit" yazılınca ortalama 82 çeşit üretildi. Satır başına adet yüksek çıktı, elle toplama olduğundan ucuz göründü ve sorter haksız yere geride kaldı.
 **Kök neden:** Ağırlıklı seçim deneme sınırına takılıyor, küçük paylar sıfıra yuvarlanıp siliniyordu. Üretilen veri girdiyle hiç karşılaştırılmadı.
