@@ -31,6 +31,10 @@ GRUPLAR = {
     "kitapcik-proje-ivme.json": ("İvme proje dosyası", "pi", ["projeler/ivme"]),
     "kitapcik-proje-measure-sieve.json": ("Measure Sieve proje dosyası", "pm", ["projeler/measure-sieve"]),
     "kitapcik-proje-durus.json": ("Duruş proje dosyası", "pd", ["projeler/durus"]),
+    "kitapcik-proje-nabiz.json": ("Nabız proje dosyası", "pn", ["projeler/nabiz"]),
+    "kitapcik-proje-zimmet.json": ("Zimmet proje dosyası", "pz", ["projeler/zimmet"]),
+    "kitapcik-proje-kalkan.json": ("Kalkan proje dosyası", "pk", ["projeler/kalkan"]),
+    "kitapcik-proje-ariza-defteri.json": ("Arıza Defteri proje dosyası", "pa", ["projeler/ariza-defteri"]),
 }
 ORTAK_EN_AZ = 14
 # Konuşmalarda üzerinde işlem yaptığımız araçlar: işlem kaydı bölümü zorunlu.
