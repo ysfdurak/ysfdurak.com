@@ -75,6 +75,10 @@ Aynı ekran listesini (`duzen`) kullanır, ayrıca ayar istemez. Her ekranda abs
 - **Dosya alanı düğmenin arkasındaysa** ayara yazılır, test gerçek kullanıcı yolundan gider:
   `"hoyrat": {"dosya": [{"ad": "Yedek", "sayfa": "#kayit", "adimlar": [], "sec": "#dosya-sec", "kabul": "json", "gonder": "#yukle"}]}`. İlk koşuda
   `--ayrinti` ile her dosyaya verilen cevap gözle okunur: yanlış ekranda koşan test de "0 bulgu" yazar.
+- `"hoyrat": {"ortak_oturum": false}`: ayarda ortak oturum açıksa bile her ekran kendi deneme alanını açar (rastgele bölüm ortak kayıtları silip sonraki
+  ekranı açılmaz hâle getirebilir). `artik_izin` hoyratta da geçerlidir.
+- **Ekran gerçekten açıldı mı:** rastgele bölümün başında, yalnız adresle açılan iki ekran aynı yazıyı gösteriyorsa "ekran açılmadı" bulgusu yazılır.
+  Açık pencere varken düğmeler pencereden, `<main>` olmayan sayfada bütün sayfadan alınır.
 - Yalnız yerel adreste koşar; canlı siteye binlerce kayıt göndermez. Ayrıca bir yük testi değildir (k6 ayrı).
 - Yavaştır (Kalkan'da 15 ekran, dört bölüm paralel yaklaşık 8 dakika): PR'da değil, haftalık ve elle koşar (örnek: Kalkan `.github/workflows/hoyrat.yml`).
 - Demoda dosya alanı olmayan projede `dosya` bölümü kurum kipinde, ayrı ayarla koşar (Kalkan `hoyrat-kurum.json`).

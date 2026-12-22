@@ -120,6 +120,11 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
                 gerek("ekran", bool(ekran_yolu(d)), "ortak ekran testi yok (tests/ekran/ekran.json, sablonlar/ekran-testleri): "
                       "ekle ya da envanterde gerekçe ve bitiş tarihiyle muaf tut")
 
+    if depo_klasoru:   # 22 Aralık 2026'ya kadar yalnız listeleniyordu; 19 depo haftalık hoyrat testi olmadan kalmıştı
+        for depo in hoyratsiz(envanter, depo_klasoru):
+            bul(depo, "hoyrat", "haftalık hoyrat kullanıcı testi yok (.github/workflows/hoyrat.yml, sablonlar/ekran-testleri/README.md): ekle ya da "
+                "envanterde 'hoyrat' muafiyetini gerekçesiyle yaz")
+
     if hesap is not None:
         for depo in sorted(set(hesap) - set(envanter)):
             bul(depo, "envanter", "hesapta var ama envanterde yok: hiçbir taramaya girmiyor (araclar/portfoy/envanter.json)")
@@ -147,8 +152,8 @@ def ekran_testsiz(envanter, depo_klasoru):
 
 
 def hoyratsiz(envanter, depo_klasoru):
-    """Haftalık hoyrat kullanıcı testi (sablonlar/ekran-testleri/hoyrat.py) henüz girmemiş arayüzlü depolar; yalnız listelenir."""
-    return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps"} and "ekran" not in b.get("muaf", {})
+    """Haftalık hoyrat kullanıcı testi (sablonlar/ekran-testleri/hoyrat.py) girmemiş arayüzlü depolar. 22 Aralık 2026'dan beri denetle() bunu bulgu sayar."""
+    return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps"} and not {"ekran", "hoyrat"} & set(b.get("muaf", {}))
             and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, ".github", "workflows", "hoyrat.yml"))]
 
 
