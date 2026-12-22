@@ -10,6 +10,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/denetim.js`, `excel/src/Otodenet.vba` (22 Aralık 2026)
+**Ne oldu:** Para birimi ayrı sütunda duran listede "Tutar 4.057" TL ve USD'nin toplamıydı. Hücrede "300 USD" yazan ya da Excel biçimi € olan tutarlar da aynı toplama giriyordu.
+**Kök neden:** Para birimi yalnız gösterim simgesi sayılıyordu; toplanabilirlik koşulu değildi.
+**Nasıl yakalandı:** Yedi yeni dosya türüyle yapılan "ürün mü" değerlendirmesinde.
+**Düzeltme:** Özet en çok satırı olan para birimiyle açılır, düğmeyle değişir, süzgeç kalkarsa uyarır; hücredeki ve biçimdeki birim ayrı sütuna yazılır (otopano #7).
+**Kural:** Tutar toplanmadan önce para biriminin tek olduğu doğrulanır; birim sütunda, hücrede ve sayı biçiminde aranır.
+**Koruma:** `otopano/html/test/rapor2.js` ve `otopano/excel/test/ar/runduz.py`, her PR'da.
+**Türdeş:** ShiftFlow ve Kıyas'ta toplamı kullanıcı kuruyor; karışık para birimi uyarısı yok, denenmedi. Bütçe Sapma tek para birimli şablonla çalışıyor.
+**Anahtar:** para birimi, karışık birim, yanlış toplam
+
+### Bir sayfadaki iki tablo tek tablo sanıldı, "Sorun bulunmadı" yazıldı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/denetim.js` › `splitTables`, `excel/src/Otodenet.vba` › `DnSplit` (22 Aralık 2026)
+**Ne oldu:** Depo stokunun altında personel tablosu olan sayfada "Personel" bir depo gibi listelendi, "Adet" metin sayılıp toplanmadı.
+**Kök neden:** Boş satırlar başta atılıyordu; tablonun nerede bittiği bilgisi de onlarla gidiyordu.
+**Nasıl yakalandı:** Aynı değerlendirmede.
+**Düzeltme:** Boş satırdan sonra gelen, önceki sayı sütunlarında metin taşıyan başlık yeni tablo sayılır; aynı başlıkla tekrar eden parçalar birleştirilir (otopano #7).
+**Kural:** Okuyucu boş satırı atmadan önce tablo sınırını arar. Ayırma kuralı, tek tablonun bölünmediği rastgele denemeyle birlikte yazılır.
+**Koruma:** `otopano/html/test/rapor2.js` ve `otopano/html/test/denetim.js` (400 tek tablo bölünmemeli), her PR'da.
+**Türdeş:** ShiftFlow'un `docs/TEST_DURUMU.md` belgesi birden çok tablolu sayfayı desteklemediğini yazıyor; ekranda uyarı yok, düzeltilmedi.
+**Anahtar:** çok tablo, boş satır, başlık bulma, Excel okuma
+
 ### Birleştirilmiş hücreli raporda toplamlar uyarısız eksik çıktı
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
 **Nerede:** Otopano `html/src/data.js`, `excel/src/Otooz.vba` (22 Aralık 2026)
