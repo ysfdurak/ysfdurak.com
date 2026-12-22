@@ -12,6 +12,7 @@
     "kesit-sql",
     "kesit-python",
     "aday_atolyesi",
+    "ingilizce-ogrenme-atolyesi",
     "ysfdurak.com"
    ],
    "tarih": "2026-12-22",
@@ -21,8 +22,8 @@
     "hepsi"
    ],
    "tekrar": false,
-   "kural": "Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.",
-   "koruma": "`sablonlar/soru-denetimi/`; beş Kesit deposunda `tests/soru-denetimi.cjs` ve Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.",
+   "kural": "Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu; doğru şık ara sıra yine en uzun kalmalı. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.",
+   "koruma": "`sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.",
    "anahtar": [
     "soru",
     "şık",
