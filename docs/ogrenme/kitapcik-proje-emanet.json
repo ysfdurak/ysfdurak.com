@@ -1127,6 +1127,50 @@
           "alinti": "### Sınırlar ve sonraki adımlar"
         }
       ]
+    },
+    {
+      "id": "pe-projeler-emanet-21",
+      "tur": "yaz",
+      "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Gerçek kayıtla sınandığında çözüm sürelerinin çok çarpık olduğu görüldü: 30 konunun 27'sinde ortalama, ortancanın en az iki katı. Bir konuda ortanca 0,3 saat, ortalama 87 saat. Bu yüzden ekrandaki ve MCP'deki tipik süreler ortancadır. Dikkat: Demo verisi gerçekten daha düzenlidir (ortanca 0,5 saat, kayıtta 16 saat). Demodaki süreyi hedef gibi anlatma.",
+      "ozet": {
+        "konu": "Gerçek veriyle sınama",
+        "arka": "**Ne işe yarar:** Gerçek kayıtla sınandığında çözüm sürelerinin çok çarpık olduğu görüldü: 30 konunun 27'sinde ortalama, ortancanın en az iki katı. Bir konuda ortanca 0,3 saat, ortalama 87 saat. Bu yüzden ekrandaki ve MCP'deki tipik süreler ortancadır.\n\n**Dikkat:** Demo verisi gerçekten daha düzenlidir (ortanca 0,5 saat, kayıtta 16 saat). Demodaki süreyi hedef gibi anlatma.",
+        "nerede": "",
+        "ne": "Gerçek kayıtla sınandığında çözüm sürelerinin çok çarpık olduğu görüldü: 30 konunun 27'sinde ortalama, ortancanın en az iki katı. Bir konuda ortanca 0,3 saat, ortalama 87 saat. Bu yüzden ekrandaki ve MCP'deki tipik süreler ortancadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Demo verisi gerçekten daha düzenlidir (ortanca 0,5 saat, kayıtta 16 saat). Demodaki süreyi hedef gibi anlatma.",
+        "sayilar": []
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Kalite",
+      "anahtar": [
+        "ortanca",
+        "ortalama",
+        "uzun kuyruk",
+        "ServiceNow",
+        "UCI 498"
+      ],
+      "ipuclari": [
+        "Emanet + Usta proje dosyası › Kalite",
+        "Emanet + Usta proje dosyası › Kalite",
+        "Gerçek kayıtla sınandığında çözüm…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Gerçek veriyle sınama"
+        }
+      ]
     }
   ]
 }
