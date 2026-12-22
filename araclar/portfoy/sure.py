@@ -40,9 +40,16 @@ def isler(depo, oku=gh):
     d = oku(f"repos/ysfdurak/{depo}/actions/runs?per_page=100&status=completed")
     if d is None:
         return None
-    sonuc, say = [], collections.Counter()
+    sonuc, say, kisa = [], collections.Counter(), set()
     for k in d["workflow_runs"]:
+        if k["path"] in kisa:
+            continue
         if k["conclusion"] in ("skipped", "startup_failure", "action_required") or say[k["path"]] >= KOSU:
+            continue
+        # Son koşusu baştan sona 10 dakikayı bulmayan iş akışında bulgu olamaz: işleri hiç sorulmaz. Her koşunun işlerini sormak
+        # taramada yüzlerce istek ediyordu; deponun saatlik 1.000 istek hakkı bitince CodeQL düştü (23 Aralık 2026).
+        if not say[k["path"]] and k.get("run_started_at") and (an(k["updated_at"]) - an(k["run_started_at"])).total_seconds() < 600:
+            kisa.add(k["path"])
             continue
         say[k["path"]] += 1
         for i in (oku(f"repos/ysfdurak/{depo}/actions/runs/{k['id']}/jobs?per_page=100") or {}).get("jobs", []):

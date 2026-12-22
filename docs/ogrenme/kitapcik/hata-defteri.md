@@ -7094,7 +7094,7 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Düzeltme:** `push` yalnız ana dalda koşar (aday_atolyesi #88, butce-sapmasi-rapor-otomasyonu #63, destek-merkezi #70, pusula-is-takip #98, unite-atolyesi #17, video-zaman-etudu #64, kesit-powerbi #78, kesit-python #60, kesit-sql #66).
 **Kural:** `pull_request` olan iş akışında `push`'a `branches: [main]` yazılır.
 **Koruma:** `araclar/guvenlik/tara.py` › `actions-cift-kosu` ve `araclar/guvenlik/test_tara.py`; haftalık taramada bütün depolarda.
-**Türdeş:** Bütün depoların 163 iş akışı tarandı; bu dokuzu dışında çıkmadı.
+**Türdeş:** Bütün depoların ana dalındaki 163 iş akışı tarandı; bu dokuzu dışında çıkmadı. Kesit SQL, Python ve Power BI'ın kaynak dalında da vardı (kesit-sql #73, kesit-python #66, kesit-powerbi #82); haftalık tarama 23 Aralık'tan beri kaynak dallarına da bakıyor.
 **Anahtar:** GitHub Actions, push, pull_request, çift koşu, kuyruk
 
 ### Python motoru inerken bağlantı koparsa ekran "yükleniyor"da kalıyordu
