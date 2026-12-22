@@ -8,6 +8,7 @@ Kullanım: python3 tools/ogrenme-kitap.py <depoların bulunduğu klasör> <çık
 Depolar yan yana klonlanmış olmalı (emanet/, ivme-oneri-kaizen/, ...); satır numaraları oradan okunur.
 """
 import json, random, re
+from functools import lru_cache
 from pathlib import Path
 
 import sys
@@ -69,6 +70,35 @@ def kisa(t, n=220):
     if len(out) > n:
         out = out[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     return out
+
+@lru_cache(maxsize=None)
+def KOK(s):
+    return frozenset(w[:5] for w in re.findall(r"\w{4,}", s.lower()))
+
+def celdiriciler(soru, dogru, ayni, diger, rnd):
+    """Soruyla ortak sözcüğü doğru cevap kadar olan, boyu yakın üç cevap seçer.
+
+    Rastgele seçilince doğru cevap, soruyla aynı şeyden söz eden tek şık oluyordu: konuyu bilmeyen
+    çözücü 3.107 sorunun %77'sini biliyordu (22 Aralık 2026). Doğruya çok benzeyen cevap ikinci doğru
+    olabileceği için alınmaz."""
+    ks, kd = KOK(soru), KOK(dogru)
+    hedef = len(ks & kd)
+    puan = []
+    for t in dict.fromkeys(ayni + diger):
+        kt = KOK(t)
+        if len(kt & kd) > 0.5 * max(1, min(len(kt), len(kd))):
+            continue
+        boy = min(len(t), len(dogru)) / max(len(t), len(dogru), 1)
+        puan.append((min(len(ks & kt), hedef + 1) + 1.5 * boy + (0.4 if t in ayni_kume(ayni) else 0) + rnd.random() * 0.6, t))
+    puan.sort(reverse=True)
+    return [t for _, t in puan[:3]]
+
+_kume = {}
+def ayni_kume(ayni):
+    k = id(ayni)
+    if k not in _kume:
+        _kume.clear(); _kume[k] = set(ayni)
+    return _kume[k]
 
 
 projeler_uniteler = []
@@ -133,7 +163,7 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
                     ayni = [t for (uid, t) in tum_kisa if uid == u["id"] and t != dogru_m]
                     diger = [t for (uid, t) in tum_kisa if uid != u["id"] and t != dogru_m]
                     rnd.shuffle(ayni); rnd.shuffle(diger)
-                    sec = [dogru_m] + (ayni + diger)[:3]
+                    sec = [dogru_m] + celdiriciler(s["soru"], dogru_m, ayni, diger, rnd)
                     rnd.shuffle(sec); dogru = sec.index(dogru_m)
                 konu = f"{u['ad']} › {s['bolum']}" if kitapcik else u["ad"]
                 sorular.append({"id": s["id"], "konu": f"{konu} · {TUR[s['tur']]}", "soru": s["soru"], "secenekler": sec, "dogru": dogru,
