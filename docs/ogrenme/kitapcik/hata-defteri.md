@@ -2,7 +2,9 @@
 
 Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına "(tekrar)" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan "(tekrar)" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.
 
-Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Türdeş**, **Anahtar**.
+**Bu dosya arşivdir (23 Aralık 2026).** Yeni kayıt `docs/ogrenme/kitapcik/hata-defteri/` klasöründe kendi dosyasına yazılır: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>"`.
+
+Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Türdeş**, **Anahtar**.
 
 **Türdeş** (19 Aralık 2026, 20 Aralık'tan sonraki kayıtlarda zorunlu): aynı türdeki hangi projelerde arandı, hangisinde bulundu ve hangi PR'la düzeltildi; tek projeye özgüyse `yok: <neden>`. Denetim: `tools/hata-defteri-kontrol.py`.
 
@@ -11,15 +13,15 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 ## Ürün ve iş mantığı
 
 ### Soruların cevabı şıkların biçiminden anlaşılıyordu
-**Etiket:** proje=kesit-powerbi, kesit-excel, kesit-istatistik, kesit-sql, kesit-python, aday_atolyesi, ysfdurak.com · tarih=2026-12-22 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
+**Etiket:** proje=kesit-powerbi, kesit-excel, kesit-istatistik, kesit-sql, kesit-python, aday_atolyesi, ingilizce-ogrenme-atolyesi, ysfdurak.com · tarih=2026-12-22 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Kesit soru bankaları, Aday Atölyesi rol soruları, Hâkimiyet kitabı (22 Aralık 2026)
 **Ne oldu:** Kullanıcı Kesit Power BI'da konusunu bilmediği soruları doğru yaptı. Konuyu bilmeyen bir çözücü, şansın %25 olduğu yerde Kesit Excel'de %86, Aday'da %83, Hâkimiyet'te %77 doğru buldu.
 **Kök neden:** Doğru şık özenle, yanlışlar baştan savma yazılmıştı: doğru şık en uzundu, gerekçesini noktalı virgülle ekliyordu ya da soruyla aynı şeyden söz eden tek şıktı.
 **Nasıl yakalandı:** Kullanıcı rastgele test çözerken. Var olan uzunluk denetimi yalnız Power BI'ın yeni dosyalarına ve yalnız uzunluğa bakıyordu.
-**Düzeltme:** Şıklar yeniden yazıldı (Excel %43, Aday %56, İstatistik %51, Power BI %46). Hâkimiyet'te çeldirici artık soruyla ortak sözcüğü ve boyu doğruya yakın cevaplardan seçiliyor (%54).
-**Kural:** Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.
-**Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda `tests/soru-denetimi.cjs` ve Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.
-**Türdeş:** On soru bankası ölçüldü. İngilizce Atölyesi %61 (şans %20) çıktı, düzeltilmedi. SQL ve Python'da yalnız noktalama ipucu kaldırıldı.
+**Düzeltme:** Şıklar iki turda yeniden yazıldı (Excel %36, Aday %52, İstatistik %46, Power BI %44, SQL %42, Python %31; İngilizce Atölyesi %61'den %45'e, orada şans %20). İkinci turda ele veren kelimeler sayıldı: doğru şıkta "ya da", yanlışlarda "tamamen, hemen, kendiliğinden, hiçbir". Hâkimiyet'te çeldirici artık soruyla ortak sözcüğü ve boyu doğruya yakın cevaplardan seçiliyor (%54).
+**Kural:** Çeldirici, konuyu yarım bilen birinin gerçekten seçeceği cevaptır. Düzeltirken ters ipucu da bırakılmaz: yanlış şıklar uzatılınca doğru şık hiç en uzun olmamaya başlıyordu; doğru şık ara sıra yine en uzun kalmalı. Yeni soru bankası yayımlanmadan kör çözücüyle ölçülür.
+**Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs` her PR'da koşar, oran sınırı aşınca durur.
+**Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanların hepsi düzeltildi. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
 
 ### Kesit Excel'de doğru cevap neredeyse hep B şıkkındaydı
@@ -43,7 +45,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** 166 senaryonun Türkçe ve İngilizce metni yeniden yazıldı; Aday'da 12 mülakat sorusu ve 55 soru sonu değişti.
 **Kural:** Toplu yazılan metin tek tek değil bütün hâlinde denetlenir: aynı açılış, kapanış ya da kalıp kaç kez geçiyor?
 **Koruma:** `diyalog-atolyesi/tests/dogal-dil.test.js` ve `aday_atolyesi/tests/check-kor-cozucu.cjs` kalıpları sayar.
-**Türdeş:** Aday'da vaka metinlerinin dili de ağır; bu işte değiştirilmedi.
+**Türdeş:** Aday'daki 20 vakanın girişi, iç yazışmaları ve her vakada aynen yinelenen paragrafları da yeniden yazıldı; metin Word, Excel, md ve zip kopyalarına aynı anda işlendi (`tests/check-office-packs.py`).
 **Anahtar:** yapay zekâ dili, kalıp, senaryo, tekrar, doğal dil
 
 ### Aynı anda gelen on basış on ayrı öneri açıyordu
@@ -456,6 +458,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Kullanıcının yüklediği dosyanın başlığı tek bir normalleştirme fonksiyonuyla karşılaştırılır; testinde "İ", "I", BOM bulunur.
 **Koruma:** `ivme-oneri-kaizen/tests/kor-test-on-kontrol.test.ts` bölüm 6, her PR'da.
 **Anahtar:** başlık, normalleştirme, Türkçe I, EMAIL, içe aktarma, İvme, kör test
+
+### "Bugün" UTC günüyle alınıyordu: gece 00.00–03.00 arası bir gün geride (tekrar)
+**Etiket:** proje=pusula-is-takip, ivme-oneri-kaizen, emanet, kiyas, sirdas, measure-sieve, sorgu-haritasi, kesit-python, kesit-sql · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Pusula `server/analytics.js` (günlük olay bütçesi); İvme `lib/notify.ts`; Emanet `web/app.js` (izin ve değişim ekranı); Kesit Python (seri, sertifika tarihi); diğerlerinde dosya ve rapor tarihi
+**Ne oldu:** Türkiye'de gece yarısı ile 03.00 arasında "bugün" bir önceki gün geliyordu. Pusula'nın günlük bütçesi 03.00'te sıfırlanıyor, Emanet'in izin ekranı dünü öneriyor, Kesit Python gece çalışanın serisini yanlış güne yazıyordu.
+**Kök neden:** `new Date().toISOString().slice(0, 10)` kısa olduğu için "bugün" sanılıyor; UTC günüdür. Aynı hata daha önce tek tek projelerde düzeltildi, ortak bir işlev ve bütün depoları gezen bir denetim yoktu.
+**Nasıl yakalandı:** Ortak tarih paketi yazılırken eklenen tarama kuralı bütün depolarda koşuldu.
+**Düzeltme:** `sablonlar/ortak-cati/zaman.mjs`: sunucuda ve ortak kayıtta `trGunu()`, verisi cihazda kalan araçta `yerelGun()`.
+**Kural:** "Bugün" için `toISOString` kesilmez. Önce soru sorulur: bu gün herkesin günü mü (Türkiye), yoksa bu cihazın günü mü?
+**Koruma:** `araclar/guvenlik/tara.py` → `utc-gun` (her hafta bütün depolar; `test_tara.py`), `sablonlar/ortak-cati/ortak-cati.test.mjs` ve `test_ortak_cati.py` her PR'da.
+**Türdeş:** Kural bütün depolarda koşuldu; bulunan yerlerin hepsi aynı gün düzeltildi.
+**Anahtar:** tarih, bugün, UTC, gece yarısı, saat dilimi, toISOString, ortak çatı, trGunu, yerelGun
 
 ### Ortak içe aktarma paketi yıl başlıklı ve sayılardan oluşan tabloyu tek sütun okuyordu
 **Etiket:** proje=ysfdurak.com, nabiz, ariza-defteri, kalkan, aday_atolyesi, sirdas, emanet, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
@@ -8330,6 +8344,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** sabit liste, enum, MCP, ana veri, Tanımlar, yan etki
 
 ## Arayüz
+
+### Sayı alanı fare tekerleğiyle değişiyordu: kalan projeler (tekrar)
+**Etiket:** proje=kesit-istatistik, sentetik-veri-atolyesi, tesvik-laboratuvari, ingilizce-ogrenme-atolyesi, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Odaklanılabilen `type="number"` alanı olan ekranlar
+**Ne oldu:** Kullanıcı sayıyı yazıp sayfayı kaydırınca sayı bir artıyor ya da azalıyordu. Kaydedilen değer yazılandan farklı oluyor, uyarı çıkmıyordu.
+**Kök neden:** Tarayıcının varsayılan davranışı. Düzeltme her projede ayrı yazılmıştı; ekran testi olmayan projede kimse aramıyordu.
+**Nasıl yakalandı:** Yeni tarama kuralı bütün depolarda koşuldu.
+**Düzeltme:** `sablonlar/ortak-cati/arayuz.mjs` → `sayiAlaniKoru()`; Kesit İstatistik'in tek sayfalık vakasında aynı kural satır içi.
+**Kural:** Sayı alanı olan her arayüz açılışta `sayiAlaniKoru()` çağırır.
+**Koruma:** `araclar/guvenlik/tara.py` → `sayi-alani-tekerlek` (`test_tara.py`), davranış `sablonlar/ortak-cati/ortak-cati.test.mjs`'te.
+**Türdeş:** Kural bütün depolarda koşuldu; bulunan yerler aynı gün düzeltildi.
+**Anahtar:** sayı alanı, tekerlek, kaydırma, type=number, ortak çatı, sessiz değişiklik
 
 ### Sayfada "null" yazıyordu: boş parça doğrudan ekrana ekleniyordu
 **Etiket:** proje=zimmet, kesit-excel · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
