@@ -181,6 +181,16 @@ class OlayDongusu(unittest.TestCase):
         self.assertEqual(self.bul("const o = scryptSync(p, t, 64);\n", 'tools/tohum.mjs'), set())
 
 
+    def test_asgi_projesinde_is_parcacigi_semaforu_yakalanir(self):
+        """Hata defteri "Şifre özeti sırası iş parçacığı havuzunu tuttu" (Emanet, 22 Aralık 2026)."""
+        kod = 'import threading\nSINIR = threading.BoundedSemaphore(4)\n'
+        bul = lambda dosyalar: {y for k, y in kurallar(dosyalar) if k == 'olay-dongusu'}
+        self.assertEqual(bul({'requirements.txt': 'fastapi==0.1\n', 'uygulama/yetki.py': kod}), {'uygulama/yetki.py:2'})
+        self.assertEqual(bul({'requirements.txt': 'fastapi==0.1\n', 'uygulama/yetki.py':
+                              'SINIR = threading.Semaphore(2)   # olay-dongusu-izinli: acquire(blocking=False)\n'}), set())
+        self.assertEqual(bul({'requirements.txt': 'pandas\n', 'uygulama/yetki.py': kod}), set(), 'ASGI olmayan araç serbest')
+
+
 class FfmpegStdin(unittest.TestCase):
     """Hata defteri "Arka planda ffmpeg hiç bitmedi" (İngilizce Atölyesi tools/dogal-ses.py)."""
     def bul(self, icerik, ad='tools/ses.py'):
