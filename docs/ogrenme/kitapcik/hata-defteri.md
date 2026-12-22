@@ -18,8 +18,8 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Nasıl yakalandı:** İnsanların elindeki türden altı rapor hazırlandı, her biri için doğru cevap ayrı bir betikle dosyadan hesaplandı ve ekranla karşılaştırıldı.
 **Düzeltme:** Birleştirilmiş ve yalnız ilk satırda yazılmış metinler aşağı doldurulur (sayılar doldurulmaz), yapılan iş kullanıcıya yazılır ve geri alınabilir (otopano #6).
 **Kural:** Excel okuyan uygulama düz listeyle değil gerçek rapor biçimleriyle denenir: birleştirilmiş hücre, iki satırlı başlık, yan yana aylar, alt toplam. Beklenen sonuç uygulamanın dışında hesaplanır.
-**Koruma:** `otopano/html/test/rapor.js` ve `otopano/html/test/rapor_beklenen.py` (bağımsız beklenen değer); eklentide `otopano/excel/test/ar/runduz.py` (LibreOffice). Hepsi her PR'da.
-**Türdeş:** Excel okuyan depolar tarandı. ShiftFlow aynı dosyayla denendi: İzmir 60 yerine 10 topluyor; "Aşağı doldur" adımı var ama uyarı yok, düzeltilmedi. Bütçe Sapma, Destek ve Kesit Python'da kodda birleştirme desteği görülmedi, denenmedi. Duruş ve Sırdaş kodunda birleştirme işleniyor.
+**Koruma:** `otopano/html/test/rapor.js` (beklenen değerler programdan bağımsız bir betikle hesaplanır); eklentide `otopano/excel/test/ar/runduz.py` (LibreOffice). Hepsi her PR'da.
+**Türdeş:** Excel okuyan depolar tarandı. ShiftFlow aynı dosyayla denendi: İzmir 60 yerine 10 topluyordu, "Aşağı doldur" adımı vardı ama uyarı yoktu; uyarı ve tek tıkla doldurma eklendi (`ShiftFlow/tests/test_birlesik_hucre.py`). Bütçe Sapma, Destek ve Kesit Python'da kodda birleştirme desteği görülmedi, denenmedi. Duruş ve Sırdaş kodunda birleştirme işleniyor.
 **Anahtar:** birleştirilmiş hücre, merge, Excel okuma, eksik toplam, rapor biçimi
 
 ### Yaş, puan ve oran toplandı, ayları yan yana duran tablo anlamsız kart verdi

@@ -17,7 +17,7 @@
    ],
    "tekrar": false,
    "kural": "Excel okuyan uygulama düz listeyle değil gerçek rapor biçimleriyle denenir: birleştirilmiş hücre, iki satırlı başlık, yan yana aylar, alt toplam. Beklenen sonuç uygulamanın dışında hesaplanır.",
-   "koruma": "`otopano/html/test/rapor.js` ve `otopano/html/test/rapor_beklenen.py` (bağımsız beklenen değer); eklentide `otopano/excel/test/ar/runduz.py` (LibreOffice). Hepsi her PR'da.",
+   "koruma": "`otopano/html/test/rapor.js` (beklenen değerler programdan bağımsız bir betikle hesaplanır); eklentide `otopano/excel/test/ar/runduz.py` (LibreOffice). Hepsi her PR'da.",
    "anahtar": [
     "birleştirilmiş hücre",
     "merge",
