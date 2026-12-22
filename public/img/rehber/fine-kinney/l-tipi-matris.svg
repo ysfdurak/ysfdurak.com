@@ -64,12 +64,12 @@
 <text x="446.0" y="86.0" fill="#14532d" font-size="17">5</text>
 <rect x="436" y="126" width="84" height="58" rx="6" fill="#fbe7b2"/>
 <text x="446.0" y="148.0" fill="#713f12" font-size="17">10</text>
-<circle cx="500" cy="164" r="14" fill="#1e293b"/>
-<text x="500.0" y="170.0" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">D</text>
 <rect x="436" y="188" width="84" height="58" rx="6" fill="#f3b08c"/>
 <text x="446.0" y="210.0" fill="#7c2d12" font-size="17">15</text>
 <circle cx="500" cy="226" r="14" fill="#1e293b"/>
 <text x="500.0" y="232.0" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">A</text>
+<circle cx="470" cy="226" r="14" fill="#1e293b"/>
+<text x="470.0" y="232.0" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">D</text>
 <rect x="436" y="250" width="84" height="58" rx="6" fill="#f3b08c"/>
 <text x="446.0" y="272.0" fill="#7c2d12" font-size="17">20</text>
 <rect x="436" y="312" width="84" height="58" rx="6" fill="#b42318"/>
