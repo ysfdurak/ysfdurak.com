@@ -26,7 +26,7 @@ y.onclick = async () => { const d = [...f.files]; let n = 0; if (!d.length) { s.
 
 
 class Sunucu(BaseHTTPRequestHandler):
-    bozuk, no = True, 0
+    bozuk, no, sayfa = True, 0, None
 
     def log_message(self, *a):
         pass
@@ -39,6 +39,8 @@ class Sunucu(BaseHTTPRequestHandler):
         self.wfile.write(govde)
 
     def do_GET(self):
+        if self.sayfa:
+            return self.yaz(200, self.sayfa.encode(), "text/html")
         stil = "" if self.bozuk else "* { overflow-wrap: anywhere; max-width: 100% }"
         self.yaz(200, (SAYFA % {"stil": stil, "bozuk": json.dumps(self.bozuk)}).encode(), "text/html")
 
@@ -54,15 +56,15 @@ class Sunucu(BaseHTTPRequestHandler):
         self.yaz(201, json.dumps({"id": Sunucu.no}).encode())
 
 
-def kos(bozuk):
-    Sunucu.bozuk = bozuk
+def kos(bozuk, duzen=None, sayfa=None, *ek):
+    Sunucu.bozuk, Sunucu.sayfa = bozuk, sayfa
     h = ThreadingHTTPServer(("127.0.0.1", 0), Sunucu)
     threading.Thread(target=h.serve_forever, daemon=True).start()
     with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
-        json.dump({"diller": {"tr": ""}, "bekle_ms": 100, "duzen": [{"ad": "form"}]}, f)
+        json.dump({"diller": {"tr": ""}, "bekle_ms": 100, "duzen": duzen or [{"ad": "form"}]}, f)
         f.flush()
         cikti = io.StringIO()
-        with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", f"http://127.0.0.1:{h.server_port}/", "--ayar", f.name]), contextlib.redirect_stdout(cikti):
+        with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", f"http://127.0.0.1:{h.server_port}/", "--ayar", f.name, *ek]), contextlib.redirect_stdout(cikti):
             kod = hoyrat.main()
     h.shutdown()
     return kod, cikti.getvalue()
@@ -79,6 +81,24 @@ class HoyratTesti(unittest.TestCase):
     def test_duzgun_sayfada_susar(self):
         kod, c = kos(False)
         self.assertEqual(kod, 0, c)
+
+    def test_adresi_yanlis_ekran_temiz_sayilmaz(self):
+        """Kesit Power BI, 22 Aralık 2026: beş ekranın adresi uygulamada yoktu, hep ana sayfa denetleniyordu."""
+        sayfa = "<main><h1></h1><p>Uygulamanın içeriği burada görünür</p></main><script>const c = () => { document.querySelector('h1').textContent = {'#dersler': 'Dersler'}[location.hash] || 'Ana sayfa' }; c(); onhashchange = c</script>"
+        kod, c = kos(False, ["", "#dersler", "#curr", "#paths"], sayfa, "--yalniz", "maymun", "--adet", "2")
+        self.assertEqual(kod, 1, c)
+        self.assertIn('ekran açılmadı · #paths: "#curr" ekranıyla aynı içerik', c)
+        kod, c = kos(False, ["", "#dersler", "#ana"], sayfa, "--yalniz", "maymun", "--adet", "2")
+        self.assertEqual(kod, 0, c)
+
+    def test_main_ogesi_olmayan_sayfada_ve_pencerede_dugmeye_basar(self):
+        """Kıyas ve Teşvik: <main> yoktu, seri bölümü hiçbir düğme bulamıyor, 0 bulgu yazıyordu."""
+        govde = "<h1>Main öğesi olmayan sayfa</h1><button onclick='throw new Error(`arka`)'>Arka</button>"
+        self.assertIn("sayfa hatası", kos(False, None, govde, "--yalniz", "seri")[1])
+        pencere = govde + "<div role=dialog><button onclick='throw new Error(`pencere`)'>Kaydet</button></div>"
+        c = kos(False, None, pencere, "--yalniz", "seri")[1]
+        self.assertIn("pencere", c)
+        self.assertNotIn("arka", c)
 
     def test_canli_adreste_kosmaz(self):
         with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", "https://kalkan.ysfdurak.com/", "--ayar", "yok.json"]), contextlib.redirect_stdout(io.StringIO()):

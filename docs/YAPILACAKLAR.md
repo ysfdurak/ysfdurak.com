@@ -56,7 +56,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 8. Karar bekleyen
 
-- Zamanlanmış hoyrat testi olmayan 19 depoya sırayla yazılsın mı (öneri: Pusula, Emanet, İvme; sonra Destek, Zimmet, Nabız, Arıza; sonra statikler ve Kesit dersleri). Onay verilirse Claude yazar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.
