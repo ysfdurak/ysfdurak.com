@@ -10,7 +10,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
-<<<<<<< HEAD
 ### Aynı anda gelen on basış on ayrı öneri açıyordu
 **Etiket:** proje=ivme-oneri-kaizen, pusula-is-takip, destek-merkezi · tarih=2026-12-22 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=hepsi
 **Nerede:** İvme, `app/uygulama.tsx` › `command` (22 Aralık 2026)
@@ -34,7 +33,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `ShiftFlow/tests/test_web_satir_siniri.py`, her PR'da.
 **Türdeş:** Yük testinde büyük Excel denenen tek masaüstü proje bu; öbür projelerin Excel okuma sınırına bu işte bakılmadı.
 **Anahtar:** excel, satır sınırı, bellek, openpyxl
-=======
+
 ### WDL sevkiyatı 20 günün siparişini tek güne yığdı, ekran yanlışı düzeltmek yerine uyardı
 **Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** `src/core/flows.js` › `outbound`, `src/ui/flowViews.js`
@@ -46,7 +45,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `warehouse-decision-lab/tests/unit.test.js` › "sevkiyat R20.8" (gün gün zirve, devretme, sipariş kaybolmaz) ve `warehouse-decision-lab/tests/ui_smoke.py` › "20 gün ayrı ayrı hesaplanır", her PR'da. Uyarı metinlerini tarayan genel kural yok: hangi cümlenin yanlışı itiraf ettiği anlamdan anlaşılır.
 **Türdeş:** On depoda (ShiftFlow, bütçe sapması, Emanet, Kıyas, Measure Sieve, Nabız Analiz, Sentetik Veri, Sorgu Haritası, Termin Olasılığı, Teşvik) "olduğundan yüksek/düşük çıkar" benzeri metin arandı: Termin Olasılığı'ndaki uyarı kullanıcının girmesi gereken ortak riski anlatıyor, Bütçe ve Emanet'tekiler kod notu; aynı hata bulunmadı. Öteki depolar aranmadı.
 **Anahtar:** tek güne yığma, uyarı yerine düzeltme, sevkiyat, dalga, WDL
->>>>>>> origin/main
 
 ### TL ve USD tutarları tek toplamda birleşti, uyarı yoktu
 **Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
@@ -3072,6 +3070,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir kayda "düzeltildi" yazılmadan önce düzeltme PR'ı birleşmiş olmalı; birleşmemişse Düzeltme satırı PR numarasıyla "açık" der. Ön testin 0. adımı, projenin kendi kayıtlarındaki Koruma testlerini ana dalda arar.
 **Koruma:** İş akışı: ön test standardının 0. adımı (docs/YOL_HARITASI.md). Otomatik değil: defter ysfdurak.com'da, testler başka depolarda; depolar arası denetim için ayrı bir tarama işi gerekir (Aşama 5'e not).
 **Anahtar:** açık PR, birleşmedi, koruma, ana dal, hata defteri, Zimmet, kör test
+
 ### Bir kişiye aynı gün, aynı vardiyada üç bölüme toplam 39 saat destek yazılabiliyordu
 **Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=yuksek · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** `lib/domain.mjs` › `applyAction('support')` (tek kayıt, toplu giriş, Access aynı yoldan).
@@ -5753,6 +5752,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Demo, kurum kurulumuna tek tıkla götürür.
 **Koruma:** Otomatik değil.
 **Anahtar:** demo, kurum kiti, dönüşüm
+
 ### Destek Merkezi: kaydı giren, kendi kaydındaki puantaj uyuşmazlığını inceleyip kaydını dolaylı onaylatabiliyordu
 **Etiket:** proje=destek-merkezi · tarih=2026-12-18 · ciddiyet=kritik · bulan=on-kontrol · uygulanir=hepsi
 **Nerede:** `lib/domain.mjs` › `applyAction('resolve')`; Uyumsuz destekler ekranı ve Puantaj kontrol listesi (`app/ui.tsx`).
@@ -8716,6 +8716,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bellek sınırı verilen her Node kabının yığın tavanı da yazılır ve sınırın en çok %80'i olur; kalan pay yığın dışı bellek içindir. Bellek "artıyor" görününce önce uygulama belleği mi dosya önbelleği mi diye ayrılır (`memory.stat`: anon / file).
 **Koruma:** `araclar/guvenlik/tara.py` → `compose-node-tavan` (haftalık taramada bütün depolar; testi `test_tara.py` → `NodeTavani`, CI'da).
 **Anahtar:** Node, max-old-space-size, bellek sınırı, mem_limit, sızıntı şüphesi, nöbetçi, Arıza Defteri
+
 ### Search Console denetimi ziyaretçi sayıldı, süre "sıfır" göründü
 **Etiket:** proje=ortak · tarih=2026-12-08 · ciddiyet=orta · bulan=kullanici · uygulanir=masaustu
 **Nerede:** Ortak ölçüm · `sunucu/olcum/public/olcum.js`, `sunucu/olcum/src/uygulama.js` (8 Aralık 2026)
@@ -9658,7 +9659,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** İş akışı: ön test ajan görevi (`/home/claude/on-test/BRIEF.md` kalıbı) bu kuralla yazılır. Otomatik değil: izin denetimi oturum düzeyinde.
 **Anahtar:** ajan, birleştirme, izin, otomatik kip, pr.sh
 
-
 ### Testin "hiçbir şey denenmedi" uyarısı susturuldu (tekrar: çalışmayan denetim)
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-17 · ciddiyet=yuksek · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Sorgu Haritası 0.8.0 dalı · haftalık hoyrat testi (17 Aralık 2026)
@@ -10093,6 +10093,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Bir metni `__()` ile sarmak "bu çevrilecek" demektir; denetim sarılmış iletinin uzunluğuna ya da biçimine bakıp onu atlamaz. Veriye ya da tarihe bağlı görünen ekran durumu (boş liste, süresi dolan belge) testte sabit veriyle zorlanmazsa bir gün geçer, bir gün kalır.
 **Koruma:** `araclar/i18n/test_i18n_kontrol.py` → `test_sarili_tek_kelime_eksik` (CI'da); her projede aracın kopyası her PR'da çalışır (`araclar/i18n/esitle.sh` ile dağıtılır).
 **Anahtar:** i18n, katalog, tek kelime, boş durum, tarihe bağlı test, Zimmet
+
 ### Kapsam denetimi docs/ altındaki kurulum rehberini görmedi
 **Etiket:** proje=sorgu-haritasi · tarih=2026-12-09 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** Sorgu Haritası · `araclar/portfoy/kapsam.py` (9 Aralık 2026)
@@ -10158,6 +10159,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Kural:** Ortak bir iş için yeni düğme yazılırken `araclar/portfoy/sozluk.json`'daki kanon kullanılır; dışa aktarma düğmesi dosyanın gerçek türünü söyler.
 **Koruma:** `tara.py` → `ortak-ad` (sözlükte kanon dışı ad) ve `disa-aktarma-adi` (CSV veren dosyada ekisiz "Excel'e aktar"); haftalık güvenlik taraması; `sozluk.py` aylık turda karar bekleyen kavramları sorar.
 **Anahtar:** ortak ad, sözlük, dışa aktarma, Excel'e aktar, CSV, tutarlılık
+
 ### PWA önbellek adı yükseltilmeden sayfa değişti (üç depoda)
 **Etiket:** proje=kivilcim-zihin-oyunlari, sirdas, durus-ergonomi · tarih=2026-12-09 · ciddiyet=yuksek · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** Kıvılcım (gizlilik bağlantısı), Duruş ve Sırdaş (ortak adlar) · `sw.js` (9 Aralık 2026)

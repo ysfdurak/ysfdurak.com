@@ -3632,7 +3632,7 @@
         "excel",
         "satır sınırı",
         "bellek",
-        "openpyxl\n======="
+        "openpyxl"
       ],
       "ipuclari": [
         "ShiftFlow, Excel okuma (22 Aralık 2026)",
@@ -3657,7 +3657,7 @@
         "excel",
         "satır sınırı",
         "bellek",
-        "openpyxl\n======="
+        "openpyxl"
       ],
       "ipuclari": [
         "ShiftFlow, Excel okuma (22 Aralık 2026)",
@@ -3700,7 +3700,7 @@
         "uyarı yerine düzeltme",
         "sevkiyat",
         "dalga",
-        "WDL\n>>>>>>> origin/main"
+        "WDL"
       ],
       "ipuclari": [
         "`src/core/flows.js` › `outbound`, `src/ui/flowViews.js`",
@@ -3726,7 +3726,7 @@
         "uyarı yerine düzeltme",
         "sevkiyat",
         "dalga",
-        "WDL\n>>>>>>> origin/main"
+        "WDL"
       ],
       "ipuclari": [
         "`src/core/flows.js` › `outbound`, `src/ui/flowViews.js`",
