@@ -18,8 +18,8 @@
       "repo": "ysfdurak/video-zaman-etudu",
       "son_guncelleme": "2026-12-20",
       "durum_notu": {
-        "tr": "Tarayıcı 1.15.2: demo artık gerçek bir iş videosuyla açılıyor, aynı etüt iki sekmede birbirini ezmiyor, ILO pay önerisi üç başlıkta. Windows 2.5.2 indirilebilir. Sırada yeni ekranların Windows’ta elle denenmesi",
-        "en": "Browser 1.15.2: the demo now opens with a real work video, the same study no longer overwrites itself in two tabs, and ILO allowances come in three groups. Windows 2.5.2 is available. Next: trying the new screens by hand on Windows"
+        "tr": "Tarayıcı 1.15.2: demo artık gerçek bir iş videosuyla açılıyor, aynı etüt iki sekmede birbirini ezmiyor, ILO pay önerisi üç başlıkta. Windows 2.7.1 indirilebilir. Sırada yeni ekranların Windows’ta elle denenmesi",
+        "en": "Browser 1.15.2: the demo now opens with a real work video, the same study no longer overwrites itself in two tabs, and ILO allowances come in three groups. Windows 2.7.1 is available. Next: trying the new screens by hand on Windows"
       },
       "ozel_not": "Sıradaki: yerel, salt okunur MCP (Seviye 1). Kullanım sınırı fikri sonra."
     },
@@ -38,7 +38,7 @@
       "yayinda": true,
       "canli_url": "https://durus.ysfdurak.com/",
       "repo": "ysfdurak/durus-ergonomi",
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "Sade menü, adım adım analiz ve tek sayfa formlar yayında; sağ ve sol kol ayrı kaydediliyor. Windows sürümü (2.0.12) tarayıcıyla eşit; Türkçe ve İngilizce",
         "en": "Simpler menu, step-by-step analysis and one-page forms are live; right and left arm are recorded separately. The Windows version (2.0.12) matches the browser; in Turkish and English"
@@ -62,8 +62,8 @@
       "repo": "ysfdurak/destek-merkezi",
       "son_guncelleme": "2026-12-21",
       "durum_notu": {
-        "tr": "1.8.0: destek artık vardiya ve kişi başı saatle giriliyor, 7,5 saati aşan kısım mesai olarak ayrı izleniyor; raporlarda kim neyi görür yeniden düzenlendi",
-        "en": "1.8.0: support is now entered by shift and hours per person, anything above 7.5 hours is tracked as overtime; who can see which report was reworked"
+        "tr": "1.9.0: destek artık vardiya ve kişi başı saatle giriliyor, 7,5 saati aşan kısım mesai olarak ayrı izleniyor; raporlarda kim neyi görür yeniden düzenlendi",
+        "en": "1.9.0: support is now entered by shift and hours per person, anything above 7.5 hours is tracked as overtime; who can see which report was reworked"
       },
       "ozel_not": "Proje hâkimiyet rehberi konuşulacak."
     },
@@ -82,10 +82,10 @@
       "yayinda": true,
       "canli_url": "https://ivme.ysfdurak.com/",
       "repo": "ysfdurak/ivme-oneri-kaizen",
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
-        "tr": "2.2.0: kazanç iki onayla kesinleşiyor, acil güvenlik riski öneriden ayrılıyor, ekip lideri bilgisayarı olmayan çalışan adına öneri girebiliyor. Türkçe ve İngilizce canlı demo",
-        "en": "2.2.0: gains need two approvals, urgent safety risks are separated from suggestions, and a team leader can enter a suggestion for someone without a computer. Live demo in Turkish and English"
+        "tr": "2.3.0: kazanç iki onayla kesinleşiyor, acil güvenlik riski öneriden ayrılıyor, ekip lideri bilgisayarı olmayan çalışan adına öneri girebiliyor. Türkçe ve İngilizce canlı demo",
+        "en": "2.3.0: gains need two approvals, urgent safety risks are separated from suggestions, and a team leader can enter a suggestion for someone without a computer. Live demo in Turkish and English"
       },
       "ozel_not": "Para birimi ayardan seçilebilir olacak."
     },
@@ -104,7 +104,7 @@
       "yayinda": true,
       "canli_url": "https://pusula.ysfdurak.com/",
       "repo": "ysfdurak/pusula-is-takip",
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "0.8.2: kimin neyi görüp değiştirebileceği yeniden düzenlendi ve yetki geçmişi eklendi; Claude’da “Benim panom” soru yazmadan açılıyor, aynı iş yanlışlıkla iki kez açılmıyor",
         "en": "0.8.2: who can see and change what was reworked, with a permission history; in Claude, “My board” opens without typing a question and the same task is no longer created twice by accident"
@@ -300,8 +300,8 @@
       "repo": "ysfdurak/ShiftFlow",
       "son_guncelleme": "2026-12-19",
       "durum_notu": {
-        "tr": "Tarayıcı demosu masaüstü sürümünün adımlarına yetişti (3.14.0): 15 yeni adım, çok koşullu filtre ve aynı Excel kitabı. Windows sürümü 3.12.0 indirilebilir; veri cihazdan çıkmıyor",
-        "en": "The browser demo caught up with the desktop steps (3.14.0): 15 new steps, multi-condition filters and the same Excel workbook. Windows release 3.12.0 is available; data never leaves the device"
+        "tr": "Tarayıcı demosu masaüstü sürümünün adımlarına yetişti (3.14.1): 15 yeni adım, çok koşullu filtre ve aynı Excel kitabı. Windows sürümü 3.14.1 indirilebilir; veri cihazdan çıkmıyor",
+        "en": "The browser demo caught up with the desktop steps (3.14.1): 15 new steps, multi-condition filters and the same Excel workbook. Windows release 3.14.1 is available; data never leaves the device"
       }
     },
     {
@@ -317,7 +317,7 @@
       "durum": "canli",
       "yayinda": true,
       "repo": "ysfdurak/butce-sapmasi-rapor-otomasyonu",
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-22",
       "durum_notu": {
         "tr": "Yeni: kaynak dosyalar rapordan ayrılmadan önizleniyor; eksik veri varsa açıkça söyleniyor; sapma kartında “aleyhte” ve “lehte” yazıyor",
         "en": "New: source files can be previewed without leaving the report; missing data is stated openly; the variance card says “unfavourable” or “favourable”"
