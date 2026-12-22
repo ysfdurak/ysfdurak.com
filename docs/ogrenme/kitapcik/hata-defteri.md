@@ -22,6 +22,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** On soru bankası ölçüldü. İngilizce Atölyesi %61 (şans %20) çıktı, düzeltilmedi. SQL ve Python'da yalnız noktalama ipucu kaldırıldı.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
 
+### Kesit Excel'de doğru cevap neredeyse hep B şıkkındaydı
+**Etiket:** proje=kesit-excel, kesit-istatistik · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Kesit Excel ders soruları ve indirilen alıştırma kitabı; Kesit İstatistik statik ders sayfaları (22 Aralık 2026)
+**Ne oldu:** Excel'de 125 sorunun 112'sinde doğru şık ikinci sıradaydı. İstatistik'in statik ders sayfalarında doğru şık hep ilk sıradaydı.
+**Kök neden:** İçerik yazılırken doğru şık hep aynı yere konmuş, ekran da şıkları içerikteki sırayla çiziyordu. Power BI, SQL ve Python bunu çizerken karıştırıyordu, Excel'e bu kural taşınmamıştı.
+**Nasıl yakalandı:** Şık metinleri düzeltildikten sonra doğru şıkkın yeri sayılınca.
+**Düzeltme:** Sıra sorudan türeyen sabit bir karışıma bağlandı (`docs/js/sik-sirasi.js`); en sık yerin payı %90'dan %32'ye indi.
+**Kural:** Şık denetimi metinle birlikte ekrandaki yeri de sayar.
+**Koruma:** `kesit-excel/tests/sik-sirasi.test.mjs`, her PR'da. İstatistik'te CI statik sayfanın üreticiyle aynı olduğunu denetler, sırayı ayrıca saymaz.
+**Türdeş:** Beş Kesit ve Aday'da çizim koduna bakıldı; sorun yalnız bu ikisinde çıktı.
+**Anahtar:** şık sırası, B şıkkı, karıştırma, soru
+
 ### Senaryolar aynı cümle kalıbıyla yazılmıştı
 **Etiket:** proje=diyalog-atolyesi, aday_atolyesi · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** Diyalog Atölyesi senaryoları, Aday Atölyesi mülakat soruları (22 Aralık 2026)
