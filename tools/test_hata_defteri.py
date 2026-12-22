@@ -2,11 +2,14 @@
 import importlib.util
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import unittest
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, KLASOR)
+import hata_defteri_etiket as etiket  # noqa: E402
 from hata_defteri_etiket import coz, denetle_etiket, uret, yaz  # noqa: E402
 
 _s = importlib.util.spec_from_file_location('kontrol', os.path.join(KLASOR, 'hata-defteri-kontrol.py'))
@@ -74,10 +77,6 @@ class KontrolVeDizin(unittest.TestCase):
         self.assertEqual(uret(metin), uret(metin))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class TurdesSatiri(unittest.TestCase):
     """19 Aralık 2026: yeni kayıt, aynı türdeki projelerde aranıp aranmadığını yazmadan girmez."""
     YENI = IYI.replace('2026-12-18', '2026-12-21')
@@ -94,3 +93,50 @@ class TurdesSatiri(unittest.TestCase):
 
     def test_eski_kayit_etkilenmez(self):
         self.assertFalse(self.hatalar(kayit(IYI)))
+
+
+class AyriDosyalar(unittest.TestCase):
+    """23 Aralık 2026: her yeni kayıt kendi dosyasında; arşive yeni kayıt girmez."""
+    def setUp(self):
+        self.g = tempfile.TemporaryDirectory()
+        self.addCleanup(self.g.cleanup)
+
+    def koy(self, ad, metin):
+        with open(os.path.join(self.g.name, ad), 'w', encoding='utf-8') as f:
+            f.write(metin)
+
+    def hatalar(self):
+        return etiket.denetle_dosyalar(self.g.name, ['Arayüz'])
+
+    def test_dogru_dosya_temiz_ve_metne_girer(self):
+        self.koy('2026-12-23-ornek.md', '<!-- bolum: Arayüz -->\n### ' + kayit(baslik='Ayrı dosyadaki'))
+        self.assertEqual(self.hatalar(), [])
+        son = etiket.kayitlar(etiket.defter_metni(self.g.name))[-1]
+        self.assertEqual((son['baslik'], son['bolum']), ('Ayrı dosyadaki', 'Arayüz'))
+
+    def test_bozuk_dosyalar_reddedilir(self):
+        self.koy('Yanlış Ad.md', '<!-- bolum: Arayüz -->\n### ' + kayit())
+        self.koy('2026-12-23-bolumsuz.md', '### ' + kayit())
+        self.koy('2026-12-23-iki.md', '<!-- bolum: Arayüz -->\n### ' + kayit() + '\n### ' + kayit())
+        self.assertEqual(len(self.hatalar()), 3)
+
+    def test_arsive_yeni_kayit_girmez(self):
+        self.assertEqual(kontrol.arsive_yeni('# D\n\n### ' + kayit()), [])
+        self.assertEqual(len(kontrol.arsive_yeni('# D\n\n### ' + kayit(IYI.replace('2026-12-18', '2027-01-02')))), 1)
+
+    def test_iki_dal_cakismadan_birlesir(self):
+        def git(*a):
+            return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *a],
+                                  cwd=self.g.name, capture_output=True, text=True, check=True).stdout
+        git('init', '-q', '-b', 'main'); git('commit', '-q', '--allow-empty', '-m', 'ilk')
+        for dal in ('bir', 'iki'):
+            git('checkout', '-q', '-b', dal, 'main')
+            self.koy(f'2026-12-23-{dal}.md', '<!-- bolum: Arayüz -->\n### ' + kayit(baslik=dal))
+            git('add', '.'); git('commit', '-q', '-m', dal)
+        git('checkout', '-q', 'main')
+        git('merge', '-q', '--no-edit', 'bir'); git('merge', '-q', '--no-edit', 'iki')
+        self.assertEqual([k['baslik'] for k in etiket.kayitlar(etiket.defter_metni(self.g.name))[-2:]], ['bir', 'iki'])
+
+
+if __name__ == '__main__':
+    unittest.main()

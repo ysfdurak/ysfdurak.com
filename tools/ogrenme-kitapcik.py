@@ -16,11 +16,13 @@ senaryo varsa senaryo sorusu çıkar.
 
 Kullanım: python3 tools/ogrenme-kitapcik.py   (depo kökünde)
 """
-import json, re
+import json, re, sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 KLASOR = KOK / "docs/ogrenme/kitapcik"
+sys.path.insert(0, str(KOK / "tools"))
+from hata_defteri_etiket import defter_metni, kayit_dosyalari  # noqa: E402
 # çıktı dosyası: (grup adı, kimlik öneki, [kitapçıklar])
 GRUPLAR = {
     "kitapcik-sunucu.json": ("Sunucu ve altyapı", "ks", ["vps", "docker", "veritabani", "cloudflare"]),
@@ -54,7 +56,7 @@ def oku(ad):
     yol = KLASOR / f"{ad}.md"
     if not yol.exists():
         return None
-    metin = yol.read_text(encoding="utf-8")
+    metin = defter_metni() if ad == "hata-defteri" else yol.read_text(encoding="utf-8")
     baslik = metin.splitlines()[0].lstrip("# ").strip()
     giris = metin.split("\n## ", 1)[0].split("\n", 1)[1].strip()
     bolumler, bolum, konu, alan, kod = [], None, None, None, False
@@ -91,6 +93,7 @@ def tek_satir(t, n=None):
 
 def banka(dosya, ad, onek, kitapciklar):
     uniteler, sorular = [], []
+    ayri = {s: f"docs/ogrenme/kitapcik/hata-defteri/{d}" for d, m in kayit_dosyalari() for s in m.splitlines() if s.startswith("### ")}
     for kad in kitapciklar:
         okunan = oku(kad)
         if okunan is None:
@@ -118,7 +121,7 @@ def banka(dosya, ad, onek, kitapciklar):
                     raise SystemExit(f"{kad} › {k['ad']}: eksik alan {eksik}")
                 n += 1
                 anahtar = [x.strip() for x in k["anahtar"].split(",") if x.strip()]
-                kay = [{"dosya": f"docs/ogrenme/kitapcik/{kad}.md", "alinti": k["satir"]}]
+                kay = [{"dosya": (ayri.get(k["satir"]) if kad == "hata-defteri" else None) or f"docs/ogrenme/kitapcik/{kad}.md", "alinti": k["satir"]}]
                 ip = [tek_satir(k.get("nerede") or f"{kisa} › {b['ad']}", 120), f"{kisa} › {b['ad']}", tek_satir(k.get("ne") or k["olay"], 40)]
                 arka = "\n\n".join(f"**{ETIKET[a]}:** {k[a]}" for a in SIRA if k.get(a))
                 ozet = {"konu": k["ad"], "arka": arka, **{a: k.get(a, "") for a in SIRA}}

@@ -8,3 +8,7 @@ dist/
 !.env.example
 araclar/tanitim/_gecici/
 __pycache__/
+# Hata defterinden üretilir (paralel PR'lar çakışmasın diye depoda tutulmaz)
+docs/ogrenme/kitapcik/hata-defteri.json
+docs/ogrenme/kitapcik-kalite.json
+docs/ALAN_HARITASI.md

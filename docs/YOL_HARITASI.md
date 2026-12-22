@@ -2,7 +2,7 @@
 
 Bütün projelerde "temel taş" eksiklerini kapatma planı. Yük testi ve yetkilendirme sonradan fark edilince
 "başka neyi atladık?" sorusuyla başladı. **Kör test sohbetleri işe bu dosyayı okuyarak başlar**, bulguları
-hata defterine (`docs/ogrenme/kitapcik/hata-defteri.md`) ve buradaki proje tablosuna işler.
+hata defterine (`docs/ogrenme/kitapcik/hata-defteri/`) ve buradaki proje tablosuna işler.
 
 ## Aşamalar
 
@@ -12,7 +12,7 @@ hata defterine (`docs/ogrenme/kitapcik/hata-defteri.md`) ve buradaki proje tablo
 | 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
 | — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
 | — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Sırada |
-| — | **Alan haritası**: proje × alan, son bakış (`docs/ALAN_HARITASI.md`, `tools/alan-haritasi.py`); sıradaki alanı boş hücreler belirler | Claude | Sürekli |
+| — | **Alan haritası**: proje × alan, son bakış (`python3 tools/alan-haritasi.py` üretir; güncel hâli Site kontrolü koşusunun özetinde); sıradaki alanı boş hücreler belirler | Claude | Sürekli |
 | 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
 | 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
 | 4 | Sonradan eklenemeyenler (başlık 1) | Claude | |
@@ -60,7 +60,7 @@ Acil açık bulunmadı.
 ## Kör test kuralları
 
 - **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>". Bütün projelerin kör testi bitince yukarıdaki aşamalara (2'den itibaren) geçilir.
-- **Hata defteri anında:** Bulunan her hata (kimin bulduğu fark etmez) bulunduğu an `docs/ogrenme/kitapcik/hata-defteri.md`'ye işlenir; düzeltmeyi beklemez.
+- **Hata defteri anında:** Bulunan her hata (kimin bulduğu fark etmez) bulunduğu an `docs/ogrenme/kitapcik/hata-defteri/` klasörüne işlenir; düzeltmeyi beklemez.
 - **PR:** proje başına; 2–3 düzeltme birikince ya da proje turu bitince tek PR. Güvenlik ya da veri kaybı riski olan bulgu beklemez, ayrı PR.
 
 ### Ön test ve kör test standardı (18 Aralık 2026)
@@ -71,7 +71,7 @@ Acil açık bulunmadı.
 
 **Ön test (Claude, Yusuf'un bulgularını görmeden):**
 
-0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
+0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan (önce `python3 tools/hata-defteri-dizin.py` ile üret) projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
 0b. **İşleyiş turu (19 Aralık 2026, kullanıcı kararı):** Testten önce, çok kullanıcılı projede Claude koddan tek sayfalık "kim ne yapar" tablosu çıkarır (`on-test/isleyis/<proje>.md`, şablon `sablonlar/isleyis-turu.md`), Yusuf alan gözüyle düzeltir (proje başına ~10 dk). Sütunlar: iş · sahibi (hat ve rol, `docs/ROLLER.md`) · gece, izin, ayrılışta kim · onaylayan ve onay gecikirse kime çıkar · veri nereden gelir, kim güncel tutar (çift giriş var mı) · ekrandaki sayının tanımı ve kurumdaki karşılığı · tek depo mu, çok depoda nasıl ayrılır. Ders: vardiya amiri üç uygulamada işin sahibi diye kurulmuştu, testler yakalamadı çünkü kod tutarlı biçimde yanlıştı (hata defteri). Düzeltme gerekirse 4. adımdaki gibi önce konuşulur. Sıra: Kalkan, Nabız, Arıza Defteri, Zimmet, Emanet, Pusula, İvme, Destek. **Durum (22 Aralık 2026):** sekizinin tablosu koddan yazıldı, Yusuf'un düzeltmesini bekliyor.
 0c. **Kör testte konuşulacak açık sorular (proje satırına geçmeden önce Yusuf'la):**
    - **Zimmet:** El terminali, telsiz ve forklift anahtarı zimmetini kim takip eder: idari hat (vardiya amiri) mi, operasyon (takım lideri) mi? Hasarlı forkliftin yeniden kullanıma açılması teknik bakımın kararı mı? Vardiya başı kontrol listesinde maddeler sahada tek tek bakılıyor mu, "hepsi evet" mi deniyor (kanıt isteyen madde: değer girme ya da QR okutma)?
