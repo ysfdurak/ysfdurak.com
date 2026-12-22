@@ -1,5 +1,7 @@
 # Ortak arayüz sözlüğü ve kabuk
 
+Sayı alanı koruması ve boş durumun ortak kodu: [`sablonlar/ortak-cati/arayuz.mjs`](../sablonlar/ortak-cati/README.md).
+
 Aralık 2026 portföy taramasında 26 uygulamada aynı şeyin farklı adlarla göründüğü bulundu ("Kaynak kodu" / "Kaynak kod",
 "Geri bildirim" / "Sorun bildir", dil düğmesi "English" / "TR EN" / yok, alt bilgi var / yok). Ziyaretçi projeden projeye
 geçtiğinde aynı yerde aynı sözcüğü görmeli. Bu belge tek kaynaktır; `araclar/guvenlik/tara.py` içindeki `ortak-sozluk`
