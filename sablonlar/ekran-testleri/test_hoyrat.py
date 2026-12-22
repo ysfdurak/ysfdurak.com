@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import signal
 import sys
 import tempfile
 import threading
@@ -99,6 +100,22 @@ class HoyratTesti(unittest.TestCase):
         c = kos(False, None, pencere, "--yalniz", "seri")[1]
         self.assertIn("pencere", c)
         self.assertNotIn("arka", c)
+
+    def test_takilmaz(self):
+        """22 Aralık 2026: Destek'te "Demodan çık" (istekten sonra sayfa değişir) testi 2 saat bekletti; Kesit Python'da aramayla kısalan
+        listenin silinen her alanı 30 sn bekletti."""
+        def dur(*_):
+            raise AssertionError("hoyrat testi takıldı")
+        signal.signal(signal.SIGALRM, dur)
+        cikis = "<main><h1>Çıkış düğmesi olan sayfa</h1><button onclick='fetch(`kayit`, {method: `POST`, body: `x`}).then(() => location.reload())'>Çık</button></main>"
+        liste = ("<main><h1>Aramayla kısalan liste</h1><input type=search oninput='if (this.value) document.querySelector(`ul`).innerHTML = ``'><ul>"
+                 + "<li><input></li>" * 40 + "</ul></main>")
+        for sayfa, bolum in ((cikis, "seri"), (liste, "yazi")):
+            signal.alarm(75)
+            try:
+                kos(False, None, sayfa, "--yalniz", bolum)
+            finally:
+                signal.alarm(0)
 
     def test_canli_adreste_kosmaz(self):
         with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", "https://kalkan.ysfdurak.com/", "--ayar", "yok.json"]), contextlib.redirect_stdout(io.StringIO()):
