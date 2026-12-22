@@ -36,6 +36,18 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class EskiKosu(unittest.TestCase):
+    """Hata defteri "Yeni değişiklikte eski PR koşusu durmuyordu" (22 Aralık 2026)."""
+    def test_esz(self):
+        bas, is_ = 'on:\n  pull_request:\n', 'jobs:\n  a:\n    timeout-minutes: 20\n'
+        self.assertTrue(tara.eski_kosu_surer(bas + is_))
+        self.assertTrue(tara.eski_kosu_surer('on: [pull_request]\njobs:\n  a:\n'))
+        self.assertFalse(tara.eski_kosu_surer(bas + 'concurrency:\n  group: x\n' + is_))
+        self.assertFalse(tara.eski_kosu_surer(bas + is_ + '    concurrency:\n      group: x\n'))
+        self.assertFalse(tara.eski_kosu_surer(bas + is_.replace('20', '3')))
+        self.assertFalse(tara.eski_kosu_surer('on:\n  push:\n' + is_))
+
+
 class CiftKosu(unittest.TestCase):
     """Hata defteri "Her PR'ın testi iki kez koşuyordu" (22 Aralık 2026, 9 depo)."""
     def test_cift_kosan(self):

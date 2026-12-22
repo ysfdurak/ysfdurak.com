@@ -148,6 +148,14 @@ def dosyalar(d):
 SURESI_DOLAN = []  # (depo, kural, yer, bitis): bitişi geçmiş istisna artık korumaz, bulgu olur (Aralık 2026)
 
 
+def eski_kosu_surer(t):
+    """PR'da koşan iş akışında eşzamanlılık ayarı hiç yok ve işlerden biri 5 dakikadan uzun sürebilir mi?"""
+    if not re.search(r'^  pull_request:|^on:.*\bpull_request\b', t, re.M) or re.search(r'^(    )?concurrency:', t, re.M):
+        return False
+    sure = [int(x) for x in re.findall(r'^    timeout-minutes:\s*(\d+)', t, re.M)]
+    return not sure or max(sure) > 5
+
+
 def cift_kosu(t):
     """İş akışı aynı PR commit'inde hem push hem pull_request ile mi koşuyor? push yalnız ana dala, etikete ya da dosya yoluna bağlıysa koşmaz."""
     m = re.search(r'^on:[ \t]*(.*)\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)', t + '\n', re.M)
@@ -410,6 +418,9 @@ def tara(d, audit=False):
         # Hata defteri: "Her PR'ın testi iki kez koşuyordu" — dalsız push + pull_request aynı commit'i iki kez sınar
         if cift_kosu(t):
             b('orta', 'actions-cift-kosu', "push dalsız ve pull_request var: her PR'ın testi iki kez koşar; push'a branches: [main] yaz", wf)
+        # Hata defteri: "Yeni değişiklikte eski PR koşusu durmuyordu" — kısa (5 dk altı sınırlı) işler sayılmaz
+        if eski_kosu_surer(t):
+            b('orta', 'actions-eski-kosu', "pull_request var, concurrency yok: PR'a yeni değişiklik gelince eski koşu boşuna sürer", wf)
         # Hata defteri: "cron saat dilimi karışıklığı" — Actions cron'u UTC'dir; satırda yerel saat notu olsun
         for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
             if c.strip('\'"') != '*/10 * * * *':
