@@ -29,11 +29,15 @@ jobs:
           node-version: 26
       - name: Depoları klonla (salt okuma, herkese açık)
         run: |
-          mkdir -p ../depolar
+          mkdir -p ../depolar ../depolar-kaynak
           : > atlanan.txt
+          : > atlanan-kaynak.txt
           while read -r d; do
             [ -z "$d" ] && continue
             git clone -q --depth 1 "https://github.com/ysfdurak/$d.git" "../depolar/$d" || echo "$d" >> atlanan.txt
+            # Bazı depolar (Kesit) kaynağını "kaynak" dalında tutar; oradaki iş akışları da denetlenir (23 Aralık 2026)
+            dal=$(git ls-remote --heads "https://github.com/ysfdurak/$d.git" refs/heads/kaynak) || echo "$d (kaynak)" >> atlanan-kaynak.txt
+            [ -z "$dal" ] || git clone -q --depth 1 -b kaynak "https://github.com/ysfdurak/$d.git" "../depolar-kaynak/$d" || echo "$d (kaynak)" >> atlanan-kaynak.txt
           done < araclar/guvenlik/depolar.txt
           ln -s "$GITHUB_WORKSPACE" ../depolar/ysfdurak.com
       - name: Tara
@@ -44,7 +48,11 @@ jobs:
           pip install -q pyyaml pip-audit  # pip-audit: Python depoları (Kasım 2026); yoksa denetim "tamamlanamadı" olur
           set +e
           python3 araclar/guvenlik/tara.py --audit --derleme --beklenen=araclar/guvenlik/depolar.txt --atlanan=atlanan.txt ../depolar/* > rapor.md
-          echo "kod=$?" >> "$GITHUB_OUTPUT"
+          kod=$?
+          python3 araclar/guvenlik/tara.py --yalniz=actions- --dal=kaynak --atlanan=atlanan-kaynak.txt ../depolar-kaynak/* > kaynak.md; k=$?
+          { echo; cat kaynak.md; } >> rapor.md
+          [ "$k" -gt "$kod" ] && kod=$k
+          echo "kod=$kod" >> "$GITHUB_OUTPUT"
           cat rapor.md >> "$GITHUB_STEP_SUMMARY"
       - name: Portföy kapsamı (her depo türüne uyan her taramada mı?)
         id: kapsam
@@ -62,7 +70,8 @@ jobs:
           python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md; s=$?
           [ "$s" != 0 ] && k=1
           # 20 dakikayı aşan, iki katına çıkan ya da süre sınırında kesilen iş (22 Aralık 2026)
-          python3 araclar/portfoy/sure.py >> kapsam.md; u=$?
+          # Dal gönderiminde koşmaz: istekler deponun saatlik ortak hakkından gider, CodeQL'i düşürüyordu (23 Aralık 2026)
+          u=0; [ "$GITHUB_EVENT_NAME" = push ] || { python3 araclar/portfoy/sure.py >> kapsam.md; u=$?; }
           [ "$u" != 0 ] && k=1
           { echo; cat kapsam.md; } >> rapor.md
           cat kapsam.md >> "$GITHUB_STEP_SUMMARY"

@@ -36,6 +36,7 @@ const AD: Record<string, { tr: string; en: string } | null> = {
   'sorgu-haritasi': { tr: 'Sorgu Haritası', en: 'Query Map' },
   'tesvik-laboratuvari': { tr: 'Teşvik Laboratuvarı', en: 'Incentive Lab' },
   'warehouse-decision-lab': null,
+  'sorter-studio': null,
 };
 
 const adlar = (depolar: Record<string, string>, lang: Lang) => {
