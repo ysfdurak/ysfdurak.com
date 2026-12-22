@@ -56,6 +56,17 @@ class Hazirlik(unittest.TestCase):
         self.assertEqual(self.kos(a), [("bekle", 300)])
         self.assertIn("503", a.bilgiler[0])
 
+    def test_ice_al_dugmesi_dosya_dugmesi_sayilir(self):
+        t = ajan_modulu().Ajan.TETIK
+        for ad in ("İçe al…", "içe aktar", "Kendi dosyanı yükle", "Import"):
+            self.assertTrue(t.search(ad), ad)
+        self.assertFalse(t.search("Kaydet"))
+
+    @unittest.skipUnless((BURASI.parents[2] / ".github/workflows/statik-ajan.yml").exists(), "yalnız ysfdurak.com deposunda")
+    def test_kapsami_eksik_statik_deneme_kirmizi_biter(self):
+        s = (BURASI.parents[2] / ".github/workflows/statik-ajan.yml").read_text(encoding="utf-8")
+        self.assertRegex(s, r"if grep -q '\(kapsam\)' sonuc\.txt; then .*exit 1")
+
     def test_gece_testi_ajani_yukten_once_acar(self):
         s = (BURASI / "ortak" / "calistir.sh").read_text(encoding="utf-8")
         self.assertIn('--bekle "$YAYILMA"', s)

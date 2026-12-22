@@ -17,6 +17,9 @@
 41 4 * * *    ysfdurak.com      istemci-performans.yml  hepsi=false   # Pazartesi tam taramayı iş akışı kendisi seçer
 23 5 * * *    ysfdurak.com      gorsel-fark.yml
 23 5 * * *    ysfdurak.com      statik-ajan.yml
+33 5 * * *    warehouse-decision-lab gece-deneme.yml   # gizli depo: ajan kendi deposunda koşar
+37 5 * * *    unite-atolyesi    gece-deneme.yml   # gizli depo
+53 5 * * *    aday_atolyesi     yuk-testi.yml        # 1000 kişi + ajan; haftalıktan geceliğe (22 Aralık 2026): yayındaki her proje her gece denenir
 37 7 * * *    ysfdurak.com      is-izleme.yml
 17 7,10,13,16,19,22 * * *  ysfdurak.com  yapilacaklar-esitle.yml   # açık işler listesi GitHub'la eşitlenir
 29 8 * * *    ysfdurak.com      portfoy-otomasyon.yml   # elle kalmış yayın/kayıt işi, eski proje dokümanı
@@ -25,9 +28,21 @@
 
 # Pazartesi
 47 5 * * 1    destek-merkezi    ajan.yml
-53 5 * * 1    aday_atolyesi     yuk-testi.yml
 41 7 * * 1    ysfdurak.com      ghcr-gorunurluk.yml
 17 8 * * 1    ysfdurak.com      guvenlik-taramasi.yml
+43 9 * * 1    ingilizce-ogrenme-atolyesi kurum-paketi.yml
+# Hoyrat testi (absürt yazı, bozuk ve dev dosya, art arda basma): proje başına 1 saate varabilir, bu yüzden haftalık
+13 4 * * 6    durus-ergonomi    hoyrat.yml
+23 4 * * 6    video-zaman-etudu hoyrat.yml
+33 4 * * 6    sirdas            hoyrat.yml
+43 4 * * 6    kalkan            hoyrat.yml
+53 4 * * 6    ShiftFlow         hoyrat.yml
+3 5 * * 6     butce-sapmasi-rapor-otomasyonu hoyrat.yml
+13 5 * * 6    termin-olasiligi  hoyrat.yml
+41 5 * * 6    sentetik-veri-atolyesi hoyrat.yml
+17 5 * * 0    sorgu-haritasi    hoyrat.yml
+17 5 * * 0    diyalog-atolyesi  hoyrat.yml
+43 5 * * 0    aday_atolyesi     hoyrat.yml
 17 8 * * 1    ysfdurak.github.io vaka-tutarlilik.yml
 17 9 * * 1    ysfdurak.com      dis-baglanti.yml
 
@@ -35,7 +50,7 @@
 29 8 1 * *    ysfdurak.com      portfoy-turu.yml
 23 9 1 * *    ysfdurak.com      durum.yml
 23 9 1 * *    pusula-is-takip   durum.yml
-23 9 1 * *    shiftflow         durum.yml
+23 9 1 * *    ShiftFlow         durum.yml
 23 9 1 * *    aday_atolyesi     durum.yml
 23 9 1 * *    ariza-defteri     durum.yml
 23 9 1 * *    butce-sapmasi-rapor-otomasyonu durum.yml
@@ -61,6 +76,5 @@
 23 9 1 * *    video-zaman-etudu durum.yml
 23 9 1 * *    zimmet            durum.yml
 23 9 1 * *    ysfdurak.github.io durum.yml
-23 9 1 * *    zimmet            durum.yml
 23 9 1 * *    warehouse-decision-lab durum.yml
 23 9 1 * *    unite-atolyesi    durum.yml

@@ -1,6 +1,6 @@
 # Yusuf'un yapacakları (yalnız açık işler)
 
-Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâlâ açık** işleri tutar. Biten iş satırıyla birlikte silinir; tarih ve geçmiş git'te kalır. Claude yeni bir iş verdiğinde buraya ekler, bittiğini gördüğünde siler. Son temizlik: 19 Aralık 2026 (Kasım'dan beri biriken listeden; biten ve yerini yeni karara bırakan maddeler çıkarıldı).
+Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâlâ açık** işleri tutar. Biten iş satırıyla birlikte silinir; tarih ve geçmiş git'te kalır. Claude yeni bir iş verdiğinde buraya ekler, bittiğini gördüğünde siler. Son temizlik: 22 Aralık 2026 (Kasım'dan beri biriken listeden; biten ve yerini yeni karara bırakan maddeler çıkarıldı).
 
 **Güncel hâli her zaman canlı liste issue'sunda:** https://github.com/ysfdurak/ysfdurak.com/issues?q=is%3Aopen+label%3Ayapilacaklar . Açık PR listesi elle yazılmaz; GitHub'dan günde altı kez ve her `pr.sh birlestir`'den hemen sonra baştan üretilip oraya yazılır (bu dosyadaki PR bloğu eskiyebilir). Satır sonunda `<!-- oto: … -->` işareti olan madde, iş bitince (depo açılınca, iş akışı başarılı çalışınca, PR kapanınca) listeden kendiliğinden düşer. İşaretsiz maddeleri makine göremez; onlar elle silinir. İşaret biçimi ve kurallar: `scripts/yapilacaklar-kural.mjs`.
 
@@ -15,12 +15,12 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 <!-- oto:pr-listesi başla -->
 - Açık PR listesi ilk eşitlemede buraya yazılır.
 <!-- oto:pr-listesi bitti -->
-- **Otopano deposu yok:** https://github.com/new → ad `otopano`, Public, boş. Sonra Claude'a "otopano gönder" de (kod 1 Aralık'tan beri zip'te bekliyor). <!-- oto: depo ysfdurak/otopano -->
-- **İngilizce Atölyesi kurum paketi:** https://github.com/ysfdurak/ingilizce-ogrenme-atolyesi/actions/workflows/kurum-paketi.yml → Run workflow (main). <!-- oto: calisma ysfdurak/ingilizce-ogrenme-atolyesi kurum-paketi.yml sonra=2026-12-01 -->
 
 ## 3. Sunucu (VPS)
 
-Şu an sunucuda bekleyen iş yok. (21 Aralık 2026: kendiliğinden güncelleme `ysf-guncelle` kuruldu; birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir. Durum: `sudo ysf-guncelle durum`.)
+- **Güncelleyiciyi bir kez elle kur** (22 Aralık; kendisi değişti, bundan sonra gece takvimi de kendiliğinden kurulur): `cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh`. Kontrol: `sudo ysf-guncelle durum` çıktısında "TAKVİM … kuruldu" satırı.
+
+Öteki kurulumlar kendiliğinden (`ysf-guncelle`, 21 Aralık 2026): birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir.
 
 ## 4. Hesap ve servis ayarları
 
@@ -30,7 +30,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Otopano** (depo açılınca): `Otopano.bas` → `Otopano_Kur`; şerit etiketleri, Türkçe/English düğmesi, Otomatik tasarla; `Kur.cmd`.
+- **Otopano:** `Otopano.bas` → `Otopano_Kur`; şerit etiketleri, Türkçe/English düğmesi, Otomatik tasarla; `Kur.cmd`.
 
 ## 6. Telefonda (Android)
 
@@ -56,6 +56,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 8. Karar bekleyen
 
+- Zamanlanmış hoyrat testi olmayan 19 depoya sırayla yazılsın mı (öneri: Pusula, Emanet, İvme; sonra Destek, Zimmet, Nabız, Arıza; sonra statikler ve Kesit dersleri). Onay verilirse Claude yazar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.

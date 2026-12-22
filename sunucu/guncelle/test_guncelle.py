@@ -110,7 +110,8 @@ class Guncelle(unittest.TestCase):
                     'kalkan kalkan kalkan kurulum-kalkan.sh kalkan deploy/docker-compose.ortak.yml\n'
                     'olcum ysfdurak.com ysfdurak.com kurulum-olcum.sh olcum sunucu/olcum/compose.yml sunucu/olcum/\n')
         os.environ.update(GUNCELLE_KOK=os.path.join(self.t, 'kok'), GUNCELLE_LISTE=liste, GUNCELLE_EV=self.ev,
-                          GUNCELLE_SIMDI='2026-12-21T12:00:00+03:00', NOBETCI_URL='')
+                          GUNCELLE_SIMDI='2026-12-21T12:00:00+03:00', NOBETCI_URL='',
+                          GUNCELLE_TETIK=str(BURASI.parent / 'tetik' / 'tetik.py'), GUNCELLE_TAKVIM=os.path.join(self.t, 'takvim.txt'))
         self.m = yukle()
         self.w = Dunya(self.ev)
         self.m.calistir, self.m.istek, self.m.bekle = self.w.calistir, self.w.istek, lambda sn: None
@@ -123,7 +124,7 @@ class Guncelle(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.t)
-        for k in ('GUNCELLE_KOK', 'GUNCELLE_LISTE', 'GUNCELLE_EV', 'GUNCELLE_SIMDI', 'NOBETCI_URL'):
+        for k in ('GUNCELLE_TETIK', 'GUNCELLE_TAKVIM', 'GUNCELLE_KOK', 'GUNCELLE_LISTE', 'GUNCELLE_EV', 'GUNCELLE_SIMDI', 'NOBETCI_URL'):
             os.environ.pop(k, None)
 
     def durum(self):
@@ -241,6 +242,26 @@ class Guncelle(unittest.TestCase):
         self.w.uzak['destek-merkezi'] = A
         self.m.tur()
         self.assertEqual(self.betikler(), [])
+
+    def takvim(self, kurulu, depo):
+        os.makedirs(os.path.join(self.ev, 'ysfdurak.com', 'sunucu', 'tetik'), exist_ok=True)
+        pathlib.Path(self.t, 'takvim.txt').write_text(kurulu, encoding='utf-8')
+        pathlib.Path(self.ev, 'ysfdurak.com', 'sunucu', 'tetik', 'takvim.txt').write_text(depo, encoding='utf-8')
+        self.m.tur()
+        self.m.tur()
+        return pathlib.Path(self.t, 'takvim.txt').read_text(encoding='utf-8')
+
+    def test_takvim_degisince_kendiliginden_kurulur(self):
+        yeni = '53 5 * * * aday_atolyesi yuk-testi.yml\n'
+        self.assertEqual(self.takvim('53 5 * * 1 aday_atolyesi yuk-testi.yml\n', yeni), yeni)
+        self.assertEqual(len([h for h in self.w.haberler if 'takvimi güncellendi' in h[0]]), 1)
+
+    def test_bozuk_ya_da_bos_takvim_eskisini_ezmez(self):
+        eski = '53 5 * * 1 aday_atolyesi yuk-testi.yml\n'
+        for bozuk in ('53 5 * * aday\n', '# yalnız açıklama\n'):
+            self.assertEqual(self.takvim(eski, bozuk), eski)
+        self.assertEqual(len([h for h in self.w.haberler if 'okunamadı' in h[0]]), 2)
+        self.assertFalse(os.path.exists(os.path.join(self.t, 'takvim.txt.yeni')))
 
     def test_durdur(self):
         self.w.kosular[B] = [kosu('test', 'push')]

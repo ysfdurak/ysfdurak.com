@@ -342,8 +342,12 @@ cat "$SONUC/ozet.md"
 GECERSIZ=""
 for f in "$SONUC"/gecersiz-*.txt; do [ -e "$f" ] && GECERSIZ="$GECERSIZ $(basename "$f" .txt | sed 's/^gecersiz-//')"; done
 [ -n "$GECERSIZ" ] && echo "::error::Geçersiz ölçüm: $GECERSIZ (kayıtta uygulama isteği yok ya da MCP çağrıları hata döndü; ayrıntı ozet.md)"
+# Ölçüm geçerli ama sonuç kötü: 1000 kişide %1'den çok hata ya da ajanın kritik/yüksek bulgusu (22 Aralık 2026, Emanet kurum)
+HATALI=""
+for f in "$SONUC"/hatali-*.txt; do [ -e "$f" ] && HATALI="$HATALI $(basename "$f" .txt | sed 's/^hatali-//') ($(head -1 "$f"))"; done
+[ -n "$HATALI" ] && echo "::error::Yükte sorun: $HATALI (ayrıntı ozet.md)"
 if [ "${TEMIZLE:-0}" = "1" ]; then
   for p in $ACIK; do docker rm -f "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")" >/dev/null 2>&1 || true; docker volume rm -f "yuk-$p-veri" >/dev/null 2>&1 || true; done
   docker network rm yuk >/dev/null 2>&1 || true
 fi
-if [ -n "$GECERSIZ" ]; then exit 1; fi
+if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi

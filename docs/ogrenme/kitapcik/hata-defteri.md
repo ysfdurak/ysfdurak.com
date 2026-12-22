@@ -10,6 +10,42 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Ürün ve iş mantığı
 
+### Birleştirilmiş hücreli raporda toplamlar uyarısız eksik çıktı
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/data.js`, `excel/src/Otooz.vba` (22 Aralık 2026)
+**Ne oldu:** İl adı üç vardiya satırına birleştirilmiş raporda İzmir'in yalnız ilk vardiyası sayıldı (7.210). Kalan satırlar "boş" gruba düştü, ekranda uyarı yoktu.
+**Kök neden:** Excel birleştirilmiş hücrenin değerini yalnız ilk hücrede tutar. Okuyucu birleştirme bilgisine bakmıyordu; örnek dosyaların hepsi düz listeydi.
+**Nasıl yakalandı:** İnsanların elindeki türden altı rapor hazırlandı, her biri için doğru cevap ayrı bir betikle dosyadan hesaplandı ve ekranla karşılaştırıldı.
+**Düzeltme:** Birleştirilmiş ve yalnız ilk satırda yazılmış metinler aşağı doldurulur (sayılar doldurulmaz), yapılan iş kullanıcıya yazılır ve geri alınabilir (otopano #6).
+**Kural:** Excel okuyan uygulama düz listeyle değil gerçek rapor biçimleriyle denenir: birleştirilmiş hücre, iki satırlı başlık, yan yana aylar, alt toplam. Beklenen sonuç uygulamanın dışında hesaplanır.
+**Koruma:** `otopano/html/test/rapor.js` (beklenen değerler programdan bağımsız bir betikle hesaplanır); eklentide `otopano/excel/test/ar/runduz.py` (LibreOffice). Hepsi her PR'da.
+**Türdeş:** Excel okuyan depolar tarandı. ShiftFlow aynı dosyayla denendi: İzmir 60 yerine 10 topluyordu, "Aşağı doldur" adımı vardı ama uyarı yoktu; uyarı ve tek tıkla doldurma eklendi (`ShiftFlow/tests/test_birlesik_hucre.py`). Bütçe Sapma, Destek ve Kesit Python'da kodda birleştirme desteği görülmedi, denenmedi. Duruş ve Sırdaş kodunda birleştirme işleniyor.
+**Anahtar:** birleştirilmiş hücre, merge, Excel okuma, eksik toplam, rapor biçimi
+
+### Yaş, puan ve oran toplandı, ayları yan yana duran tablo anlamsız kart verdi
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `html/src/data.js`, `html/src/ozet.js`, `excel/src/Otooz.vba` (22 Aralık 2026)
+**Ne oldu:** Özet kartında "Oran %1.182", yaş ve puan toplamı göründü. Ocak, Şubat, Mart sütunları üç ayrı ölçü sayıldı, dönem kıyası yapılmadı. Biten projeler gecikmiş listesindeydi.
+**Kök neden:** Her sayı sütunu toplanabilir sayılıyordu; sütun adındaki anlam (yaş, puan, oran, plan, ay adı) kullanılmıyordu.
+**Nasıl yakalandı:** Altı rapor dosyasıyla yapılan değerlendirmede, ekranı okurken.
+**Düzeltme:** Yaş, puan ve oran ortalanır; yan yana dönemler satıra çevrilir; biten iş gecikmiş sayılmaz (otopano #6).
+**Kural:** Bir sayı toplanmadan önce toplanabilir mi diye sorulur. Aynı veri geniş ve uzun biçimde verildiğinde sonuç aynı çıkmalı.
+**Koruma:** `otopano/html/test/rapor.js` ve `otopano/html/test/hoyrat.js` (rastgele tablolarda geniş = uzun), her PR'da.
+**Türdeş:** Ölçü Eleği ve Kıyas ham tablodan kendiliğinden özet üretmiyor. ShiftFlow'da toplama biçimini kullanıcı seçiyor. Ekranda denenmedi, koda bakıldı.
+**Anahtar:** toplanamayan ölçü, ortalama, oran, geniş tablo, dönem kıyası
+
+### Excel eklentisi düzeltmeleri kullanıcının kendi sayfasına yazıyor, metin sayıları 0 sayıyordu
+**Etiket:** proje=otopano · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=statik, masaustu
+**Nerede:** Otopano `excel/src/Otooz.vba` › `OzCopySheet`, `OzTxtScan` (22 Aralık 2026)
+**Ne oldu:** Eklenti tarih ve boşluk düzeltmelerini kaynak sayfaya yazıyordu; makro sonrası Excel'de geri al çalışmaz. Metin olarak girilmiş sayılar uyarısız 0 toplandı.
+**Kök neden:** Düzeltme, ayrı sayfa açmamak için yerinde yapılmıştı. VBA'da toplama işlevleri metin hücreyi atlar ve bunu bildirmez.
+**Nasıl yakalandı:** Kaynak sayfanın eklentiden önceki ve sonraki hücreleri karşılaştırıldı.
+**Düzeltme:** Düzeltmeler "(temiz)" ya da "(düz)" adlı yeni sayfaya yazılır, metin sayılar sorularak orada çevrilir (otopano #6).
+**Kural:** Eklenti kullanıcının verisini yerinde değiştirmez. Test, kaynak sayfanın hiç değişmediğini de denetler.
+**Koruma:** `otopano/excel/test/ar/runduz.py`: ana sayılar ve değişmeyen kaynak sayfa, LibreOffice'te her PR'da. Gerçek Excel'de henüz denenmedi.
+**Türdeş:** yok: Excel içinde çalışan başka eklentimiz yok; Bütçe Sapma'nın VBA sürümü ayrı şablona yazıyor, denenmedi.
+**Anahtar:** VBA, eklenti, geri alma, metin sayı, kaynak veri
+
 ### Kurumda her gece bütün kayıtlar siliniyordu: demo sıfırlaması kurum kipinde de çalışıyordu
 **Etiket:** proje=emanet · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps
 **Nerede:** Emanet kurum kurulum kiti 2026.12.17, `emanet/api.py` › `gunluk_kontrol` (22 Aralık 2026)
@@ -6732,6 +6768,66 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** pdf.js, CVE-2024-4367, vendor, kopyalanmış kütüphane, Dependabot görmüyor, isEvalSupported, Ünite Atölyesi
 
 ## Sunucu, yük ve yayın
+
+### Gece yük testi isteklerin %11'i düşerken yeşil bitti
+**Etiket:** proje=ysfdurak.com, emanet · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps, statik
+**Nerede:** `sablonlar/kurum-paketi/yuk/ortak/calistir.sh`, `ozet.py`, `.github/workflows/statik-ajan.yml` (22 Aralık 2026)
+**Ne oldu:** Emanet kurum kurulumu komşu yükünde %1,9 ile %11,1 arasında hata verdi; gece işi her seferinde yeşildi. Statik sitelerde de programın kritik ya da yüksek bulgusu yalnız uyarı yazıyordu.
+**Kök neden:** İş yalnız geçersiz ölçümde (kayıt uygulamaya ulaşmamış) kırmızı bitiyordu; ölçümün kendisi kötüyse tabloya yazıp geçiyordu.
+**Nasıl yakalandı:** Gece günlükleri proje proje okunurken.
+**Düzeltme:** Hedef projede 1000 kişide %1'den çok hata ya da kritik/yüksek bulgu işi kırmızı bitirir. Komşu projeler ve 1000'den büyük zorlama denemeleri sayılmaz.
+**Kural:** Ölçen işin bir sınırı olur; sınır aşılınca iş kırmızı biter. Tabloya yazılan kötü sayı uyarı değildir.
+**Koruma:** `sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py` → `YukteHata`; işin kırmızısını `scripts/is-izleme.mjs` issue'ya çevirir.
+**Türdeş:** Pusula ve Aday'ın kendi yük testleri ayrı iş akışında; onların sınırı bu işte denetlenmedi.
+**Anahtar:** yük testi, hata oranı, yeşil, eşik, Emanet, ajan, kritik bulgu
+
+### Birleşen gece takvimi sunucuya kendiliğinden gitmiyordu
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=vps
+**Nerede:** `sunucu/guncelle/guncelle.py`, `sunucu/tetik/takvim.txt` (22 Aralık 2026)
+**Ne oldu:** Güncelleyici uygulamaları 5 dakikada kuruyor ama takvimi "elle kurulacak araç" sayıp yalnız bildirim gönderiyordu. 11 projenin hoyrat testi de takvimde hiç yoktu; bir satırda depo adı `ShiftFlow` yerine `shiftflow` yazılmıştı.
+**Kök neden:** Takvim bir veri dosyası olduğu hâlde programla aynı kurala bağlanmıştı.
+**Nasıl yakalandı:** Kullanıcı "sunucuda otomatik yayın var zaten" dedi; kod okununca takvimin dışarıda kaldığı görüldü.
+**Düzeltme:** Güncelleyici takvimi tetikçinin kendi okuyucusuyla dener ve yerine koyar; okunamayan ya da boş takvim eskisini ezmez, haber verilir. Eksik satırlar eklendi.
+**Kural:** Otomatik yayının neyi kapsamadığı yazılı olur; veri dosyası programla birlikte elle kuruluma bağlanmaz.
+**Koruma:** `sunucu/guncelle/test_guncelle.py` → `test_takvim_degisince_kendiliginden_kurulur`, `test_bozuk_ya_da_bos_takvim_eskisini_ezmez`; eksik satırı `is-izleme.mjs` her gün arar.
+**Türdeş:** `ELLE` listesindeki ötekiler (nöbetçi, yedek, prova, güncelleyicinin kendisi) root yetkisiyle koşan programlardır; bilerek elle kalır.
+**Anahtar:** takvim, tetikçi, güncelleyici, otomatik yayın, hoyrat, cron
+
+### Satır sınırı dosya çözümlendikten sonra denetleniyordu, sayfa 13 saniye dondu
+**Etiket:** proje=ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=ajan · uygulanir=statik
+**Nerede:** ShiftFlow `web/sfweb.py` → `_read_upload` (22 Aralık 2026)
+**Ne oldu:** 25 MB'lık CSV doğru iletiyle reddediliyordu ama reddedilene kadar sayfa 10-13 saniye yanıt vermiyordu.
+**Kök neden:** 200.000 satır sınırı dosya tabloya çevrildikten sonra bakılıyordu.
+**Nasıl yakalandı:** Gece programının dosya denemesi yarıda kalınca nedeni araştırıldı.
+**Düzeltme:** Metin dosyasında satırlar çözümlemeden önce sayılır. Tırnak içindeki satır sonu ve boş satır sayılmaz; emin olunamayan dosya eski denetime kalır.
+**Kural:** Boyut ya da satır sınırı, pahalı işten önce denetlenir.
+**Koruma:** ShiftFlow `tests/test_web_satir_siniri.py`; gece programı 5 saniyeden uzun donmayı bulgu yazar.
+**Türdeş:** Son gece dosya alan öteki statik sitelerde donma bulgusu yok. Excel dosyasında sınır hâlâ okuduktan sonra bakılıyor: Excel'in yazdığı satır sayısı biçimlenmiş boş satırları da içerdiği için güvenilir değil.
+**Anahtar:** dosya, sınır, donma, CSV, büyük dosya, ShiftFlow
+
+### Gece ajanı iki uygulamada ekranların bir bölümünü hiç görmedi, iş yeşil bitti (tekrar: çalışmayan denetim)
+**Etiket:** proje=video-zaman-etudu, ShiftFlow · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
+**Nerede:** `araclar/ajan/statik_senaryo.py`, `sablonlar/kurum-paketi/yuk/ajan.py`, `.github/workflows/statik-ajan.yml` (22 Aralık 2026)
+**Ne oldu:** Video İş Etüdü'nde Tanım, Ölçüm, Analiz ve İyileştirme sekmeleri örnek etüt açılmadan kilitlidir; genel senaryo örneği açmadığı için bu ekranlar gece hiç gezilmedi. "İçe al…" düğmesi de dosya düğmesi sayılmadığından dosya denemesi yapılmadı. ShiftFlow'da 25 MB'lık dosya sayfayı 11-13 saniye dondurunca dosya denemesi yarıda kaldı.
+**Kök neden:** Senaryo uygulamanın eski ekranına göre yazılmıştı; ajan "kapsam düşük" diye uyarıyordu ama uyarı işi kırmızıya çevirmiyordu.
+**Nasıl yakalandı:** Kullanıcı "gece bütün projeleri deniyor muyuz" diye sordu; son gecenin günlükleri proje proje okundu.
+**Düzeltme:** Menü kilitliyse önce örnek açılır, karşılama turu Esc ile kapatılır, "içe al" tanınır; donma 45 saniyeye kadar beklenip süresiyle bulgu yazılır. Yerelde Video İş Etüdü 3/3 ekran ve 5 uç dosya. ShiftFlow'un donması uygulamada ayrıca düzeltilecek.
+**Kural:** Kapsamı eksik kalan deneme başarılı sayılmaz; uyarı değil kırmızı olur.
+**Koruma:** `test_ajan_hazirlik.py` ("İçe al…" düğmesi ve kapsam eksiğinde kırmızı) ve `statik-ajan.yml`: "(kapsam)" bulgusu işi kırmızı bitirir, `scripts/is-izleme.mjs` üst üste kırmızıda issue açar.
+**Türdeş:** 18 statik sitenin son gece günlüğü tarandı; "(kapsam)" bulgusu yalnız bu ikisindeydi. Aday Atölyesi haftalık deneniyordu, `takvim.txt`'te geceliğe alındı.
+**Anahtar:** ajan, kapsam, gece testi, kilitli sekme, karşılama turu, dosya, donma, statik
+
+### Tek iyi ölçüm siteye sonuç diye yazıldı, sonraki geceler hata verdi
+**Etiket:** proje=ysfdurak.com, emanet · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
+**Nerede:** `src/data/guvence.ts` → emanet `yuk` (22 Aralık 2026)
+**Ne oldu:** Emanet'in kurum kurulumu için "1000 kişide 0,3 saniye, hata yok" yazıldı ve yayımlandı. Aynı koşuldaki sonraki beş ölçümün dördünde isteklerin %1,9 ile %11,1'i hata verdi.
+**Kök neden:** Düzeltmeden sonraki ilk iyi ölçüm yeterli sayıldı; ölçümün geceden geceye oynayıp oynamadığına bakılmadı.
+**Nasıl yakalandı:** Gece günlükleri proje proje okunurken.
+**Düzeltme:** Metin kötü sonucu yazıyor; ölçümlerin hepsi `guvence.ts` başındaki kaynak notunda.
+**Kural:** Siteye yazılacak yük sonucu en az üç geceye dayanır; geceler tutmuyorsa kötüsü yazılır.
+**Koruma:** `scripts/iddialar.test.mjs`: Emanet'in kurum kipi üç gece temiz olmadan metinden hata oranı çıkarılamaz (elle değiştirilen test bilinçli karar ister). Üç gece kuralının tamamı otomatik değil: sonuçlar iş günlüğünde durur, siteye aktarımı elle.
+**Türdeş:** Öteki sunucu projelerinin 21 Aralık gecesi okundu; sitede yazanla çelişen yok. Emanet demosu komşu kipinde 99 ms / 0, tek kipte 979 ms / %0,35 verdi. Üç gecelik karşılaştırma öteki projelerde henüz yapılmadı.
+**Anahtar:** yük testi, tek ölçüm, dalgalanma, Emanet, kurum kipi, site iddiası
 
 ### Kurulum kılavuzları çalışan veritabanını tar ile kopyalatıyordu: yedek bozuk çıkabiliyordu
 **Etiket:** proje=ortak, kalkan, zimmet, nabiz, ariza-defteri, pusula-is-takip, diyalog-atolyesi · tarih=2026-12-22 · ciddiyet=kritik · bulan=claude · uygulanir=vps

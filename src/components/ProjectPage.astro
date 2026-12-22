@@ -118,7 +118,7 @@ const jsonLd = {
           <p class="dog-alt">
             <span class="dog-meta">{ASAMA_LABEL[durum.asama][lang]} · {lang === 'tr' ? 'Son doğrulama' : 'Last verified'} <time datetime={durum.dogrulama}>{tarihYaz(durum.dogrulama, lang)}</time></span>
             <a href={durum.kanit.url} rel="noopener">{lang === 'tr' ? 'Teknik ayrıntılar' : 'Technical details'}: {durum.kanit.label[lang]} ↗</a>
-            <a href={lang === 'tr' ? '/tr/nasil-calisiyorum/' : '/en/how-i-work/'}>{lang === 'tr' ? 'Nasıl test ediyorum, neler bulundu' : 'How I test and what it found'} →</a>
+            <a href={(lang === 'tr' ? '/tr/nasil-calisiyorum/#' : '/en/how-i-work/#') + p.slug}>{lang === 'tr' ? 'Nasıl test ediyorum, bütün sonuçlar' : 'How I test, all results'} →</a>
           </p>
         </details>
       )

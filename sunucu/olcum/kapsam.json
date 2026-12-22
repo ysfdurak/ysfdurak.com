@@ -31,7 +31,8 @@
     "sirdas": "Maskelenecek veri cihazdan çıkmaz sözü",
     "sorgu-haritasi": "Sorgu ve şema cihazdan çıkmaz sözü; analitik yok",
     "tesvik-laboratuvari": "Hesap tarayıcıda yapılır, yüklenen döküm cihazdan çıkmaz sözü; analitik yok",
-    "warehouse-decision-lab": "Çevrimdışı tek dosya; sayfanın CSP'si ağ isteğini yasaklar (connect-src 'none'), veri tarayıcıda kalır"
+    "warehouse-decision-lab": "Çevrimdışı tek dosya; sayfanın CSP'si ağ isteğini yasaklar (connect-src 'none'), veri tarayıcıda kalır",
+    "otopano": "Yüklenen tablo cihazdan çıkmaz sözü; CSP ağ isteğini yasaklar"
   },
   "diger": {
     "ysfdurak.com": "Ölçüm servisinin kendisi burada; site Cloudflare Web Analytics kullanır",

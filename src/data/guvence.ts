@@ -17,18 +17,30 @@
 //    o proje, "komşu" = aynı sunucudaki öteki projeler de yükteyken. %95 ve hata: Pusula 28 ms / 0 (tek); Destek 4 ms tek, 8 ms komşu /
 //    34-35 hata (%0,03), demo dolunca verilen ret hata sayılmaz; Diyalog 2-3 ms / 0, yapay zekâ taklit (MODEL_MODE=mock); Emanet
 //    68 ms tek, 84 ms komşu / 0; İvme demo 19 ms, kurum 95 ms tek, 139 ms komşu / 0; Termin sayfa 5 ms / 0.
-//    Emanet kurum kipi 21 Aralık'taki düzeltmeden (emanet #70) sonra 323 ms / 0 (komşu, çalışma 50765814224).
-//    Termin'in Claude (MCP) yolu 1000 kişiyle ölçülmedi, 'sirada'. Aday: 8 Aralık, yerel workerd (docs/YUK_TESTI.md).
+//    Emanet kurum kipi geceden geceye oynuyor. Komşu yükünde ana dal: 323 ms / 0 (50765814224), 1884 ms / %11,1 (50911191261),
+//    232 ms / 0, 1082 ms / %1,9, 1824 ms / %8,4, 1693 ms / %7,2 (22 Aralık). Tek iyi ölçüm sonuç sayılmaz, kötüsü yazılır.
+//    Termin'in Claude (MCP) yolu 1000 kişiyle ölçülmedi, 'sirada'. Aday: 21 Aralık, kendi iş akışı (yuk-testi.yml, çalışma 50717513047), 10.109 istek, %95 274 ms / 0.
 //    Tarayıcıda çalışan projelerde sunucu hesap yapmaz → 'bilgi'.
+//  - Kullanıcı gibi deneme: 22 Aralık gecesi statik-ajan 50953726688 (18 site) + İngilizce Atölyesi 50911191261; sunucu projeleri
+//    aynı gece testinde; Pusula 50906498790; Aday 50717513047 (21 Aralık). Hepsinde kritik/yüksek bulgu 0.
 // Güncelleme: test sayısı değişince ya da yük testi sonucu gelince ilgili satırı ve TEST_GUNU'nü değiştir.
 import type { Lang } from './projects';
 
 export type Sonuc = 'gecti' | 'sirada' | 'bilgi';
-export interface Satir { durum: Sonuc; tr: string; en: string; /** Geçen otomatik test sayısı (varsa); Güvence sayfasındaki toplam buradan. */ sayi?: number }
+export interface Satir { durum: Sonuc; tr: string; en: string; /** Geçen otomatik test sayısı (varsa); Güvence sayfasındaki toplam buradan. */ sayi?: number; /** Geçen testlerin dosya sayısı (sayı yerine dosya sayılan projeler). */ dosya?: number; /** 1000 kişilik yük ölçümü; liste ve cümle aynı sayılardan yazılır. */ olcum?: Olcum }
+export interface Olcum {
+  /** Yanıtların %95'inin içinde kaldığı süre (ms). */
+  ms: number;
+  /** Hata sayısı ve toplam istek; hata yoksa yazılmaz. */
+  hata?: { sayi: number; istek: number };
+  gun: string;
+}
 export interface Guvence {
   islev: Satir;
   guvenlik: Satir;
   yuk: Satir;
+  /** Gerçek kullanıcı gibi gezen deneme programının son sonucu (statik-ajan.yml, ortak-yuk-testi.yml, Pusula ve Aday'da kendi iş akışı). */
+  deneme: Satir;
   /** Verinin nerede durduğu; projenin kendi sayfasında söz verilmemişse yazılmaz. */
   veri?: Satir;
 }
@@ -41,6 +53,7 @@ export const SORU: Record<keyof Guvence, { tr: string; en: string }> = {
   islev: { tr: 'Çalışıyor mu?', en: 'Does it work?' },
   guvenlik: { tr: 'Güvenli mi?', en: 'Is it secure?' },
   yuk: { tr: 'Kaç kişiyi kaldırır?', en: 'How many users can it take?' },
+  deneme: { tr: 'Gerçek kullanıcı gibi deneniyor mu?', en: 'Is it tried like a real user?' },
   veri: { tr: 'Verilerim nerede kalır?', en: 'Where does my data stay?' },
 };
 
@@ -54,6 +67,7 @@ export const SONUC_LABEL: Record<Sonuc, { tr: string; en: string }> = {
 const test = (n: number | { dosya: number }, tr: string, en: string): Satir => ({
   durum: 'gecti',
   sayi: typeof n === 'number' ? n : undefined,
+  dosya: typeof n === 'number' ? undefined : n.dosya,
   tr: `${typeof n === 'number' ? n + ' otomatik test' : n.dosya + ' test dosyasındaki bütün testler'} geçti; testler her güncellemede yeniden çalışır. ${tr}`,
   en: `${typeof n === 'number' ? n + ' automated tests' : 'All tests in ' + n.dosya + ' test files'} passed; they run again on every update. ${en}`,
 });
@@ -67,74 +81,98 @@ const TARAYICIDA: Satir = {
   tr: 'Hesaplar sizin tarayıcınızda yapılır, sunucu yalnız sayfayı verir. Bu yüzden kullanıcı sayısı arttıkça yavaşlamaz.',
   en: 'The work happens in your browser; the server only delivers the page, so it does not slow down as users grow.',
 };
-const YUK = (tr: string, en: string): Satir => ({
+/** Süre: 1 saniyenin altı ms, üstü sn. */
+export const sureYaz = (ms: number, lang: Lang) =>
+  ms < 1000 ? `${ms} ms` : `${(ms / 1000).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB')} ${lang === 'tr' ? 'sn' : 's'}`;
+const binlik = (x: number, lang: Lang) => x.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB');
+const YUK = (o: Omit<Olcum, 'gun'>, tr: string, en: string): Satir => ({
   durum: 'gecti',
-  tr: `1000 kişi aynı anda gerçek kullanıcı gibi gezerken ölçüldü (20 Aralık 2026): ${tr}`,
-  en: `Measured with 1,000 people browsing at once like real users (20 December 2026): ${en}`,
+  olcum: { ...o, gun: '2026-12-20' },
+  tr: `1000 kişi aynı anda gerçek kullanıcı gibi gezerken ölçüldü (20 Aralık 2026): yanıtların %95’i ${sureYaz(o.ms, 'tr')} içinde, ${o.hata ? `${binlik(o.hata.istek, 'tr')} istekte ${o.hata.sayi} hata` : 'hata yok'}. ${tr}`,
+  en: `Measured with 1,000 people browsing at once like real users (20 December 2026): 95% of responses within ${sureYaz(o.ms, 'en')}, ${o.hata ? `${o.hata.sayi} errors in ${binlik(o.hata.istek, 'en')} requests` : 'no errors'}. ${en}`,
 });
 // Cloudflare'deki uygulamalar: ölçüm aynı çalışma zamanının yerel kopyasında yapıldı, canlı adrese yük verilmedi.
-const BULUTTA = (tr: string, en: string): Satir => ({
+const BULUTTA = (o: Olcum, gunTr: string, gunEn: string, tr: string, en: string): Satir => ({
   durum: 'gecti',
-  tr: `1000 eş zamanlı kullanıcıyla yerel bir kopyada zorlandı (8 Aralık 2026): ${tr} Canlı demo Cloudflare’ın sunucusuz altyapısında çalışır; orada ayrıca ölçülmedi.`,
-  en: `Stress-tested with 1,000 concurrent users on a local copy (8 December 2026): ${en} The live demo runs on Cloudflare’s serverless platform and was not measured there.`,
+  olcum: o,
+  tr: `1000 eş zamanlı kullanıcıyla yerel bir kopyada zorlandı (${gunTr}): yanıtların %95’i ${sureYaz(o.ms, 'tr')} içinde, ${tr} Canlı demo Cloudflare’ın sunucusuz altyapısında çalışır; orada ayrıca ölçülmedi.`,
+  en: `Stress-tested with 1,000 concurrent users on a local copy (${gunEn}): 95% of responses within ${sureYaz(o.ms, 'en')}, ${en} The live demo runs on Cloudflare’s serverless platform and was not measured there.`,
 });
 const CIHAZDA = (tr: string, en: string): Satir => ({ durum: 'gecti', tr, en });
 const DOSYA_CIKMAZ = CIHAZDA('Hesap gerekmez; dosyalarınız bilgisayarınızdan çıkmaz.', 'No account needed; your files never leave your computer.');
 
+/** Gece denemesinin son sonucu: kritik ya da yüksek bulgu yok. Bulgu çıkarsa ilgili projede ayrı cümle yazılır. */
+const DENEME = (gunTr: string, gunEn: string, tr = '', en = ''): Satir => ({
+  durum: 'gecti',
+  tr: `Kendi kendine çalışan bir deneme programı ekranları telefonda ve bilgisayarda insan gibi gezer. Son denemede (${gunTr}) ciddi bir sorun çıkmadı.${tr ? ' ' + tr : ''}`,
+  en: `An automated tester browses the screens on phone and desktop the way a person would. The latest run (${gunEn}) found no serious problem.${en ? ' ' + en : ''}`,
+});
+const DENENDI = DENEME('22 Aralık 2026', '22 December 2026');
+
 export const GUVENCE: Record<string, Guvence> = {
   'video-zaman-etudu': {
+    deneme: DENENDI,
     islev: test(305, 'İstatistikler t/z tabloları ve Excel’in kendi sonuçlarıyla karşılaştırılır; Excel ve PDF raporları Windows’ta elle denendi.', 'Statistics are compared with t/z tables and Excel’s own results; Excel and PDF reports were tried by hand on Windows.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Etütler yalnız tarayıcınızda saklanır; video hiçbir sunucuya yüklenmez.', 'Studies stay in your browser; the video is never uploaded to a server.'),
   },
   'durus-ergonomi-analizi': {
+    deneme: DENENDI,
     islev: { durum: 'gecti', tr: 'Her güncellemede iki dilli sayfalar, kod ve çevrimdışı çalışma otomatik denetlenir.', en: 'Every update automatically checks both language versions, the code and offline use.' },
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Video ve fotoğraflar cihazınızdan çıkmaz; eklemler cihazda bulunur.', 'Videos and photos never leave your device; joints are detected on the device.'),
   },
   'destek-merkezi': {
+    deneme: DENENDI,
     islev: test(153, '', ''),
     guvenlik: GUVENLI(),
-    yuk: YUK('yanıtların %95’i 8 ms içinde, 112 bin istekte 35 hata; aynı sunucudaki öteki projeler de yükteydi. Demoda aynı anda en çok 200 ayrı alan açılır, fazlası “dolu” iletisi görür.', '95% of responses within 8 ms and 35 errors in 112,000 requests, with the other projects on the same server also under load. The demo opens at most 200 separate spaces at once; beyond that, visitors see a “full” message.'),
+    yuk: YUK({ ms: 8, hata: { sayi: 35, istek: 112316 } }, 'Aynı sunucudaki öteki projeler de yükteydi. Demoda aynı anda en çok 200 ayrı alan açılır, fazlası “dolu” iletisi görür.', 'The other projects on the same server were also under load. The demo opens at most 200 separate spaces at once; beyond that, visitors see a “full” message.'),
     veri: CIHAZDA('Demoda her ziyaretçinin ayrı alanı var; alan son kullanımdan 3 gün sonra silinir.', 'In the demo each visitor gets a separate space, deleted 3 days after last use.'),
   },
   'ivme-oneri-kaizen': {
+    deneme: DENENDI,
     islev: test({ dosya: 49 }, 'Anonim öneri sahibinin ödül ve devir kayıtlarından ortaya çıkmadığı ayrıca denetlenir.', 'Tests also check that an anonymous author cannot be revealed through rewards or transfers.'),
     guvenlik: GUVENLI(),
-    yuk: YUK('demoda yanıtların %95’i 19 ms, herkesin girişli olduğu kurum kurulumunda 0,1 saniye içinde, hata yok. Ölçüm kurulum paketinin kopyasında yapıldı; canlı demo Cloudflare’ın sunucusuz altyapısında çalışır, orada ayrıca ölçülmedi.', 'in the demo, 95% of responses within 19 ms; in a company install with everyone signed in, 0.1 seconds; no errors. This was measured on a copy of the install package; the live demo runs on Cloudflare’s serverless platform and was not measured there.'),
+    yuk: YUK({ ms: 19 }, 'Herkesin girişli olduğu kurum kurulumunda bu süre 0,1 saniyedir. Ölçüm kurulum paketinin kopyasında yapıldı; canlı demo Cloudflare’ın sunucusuz altyapısında çalışır, orada ayrıca ölçülmedi.', 'In a company install with everyone signed in it is 0.1 seconds. This was measured on a copy of the install package; the live demo runs on Cloudflare’s serverless platform and was not measured there.'),
   },
   pusula: {
+    deneme: DENENDI,
     islev: test(196, 'Claude (MCP) üzerinden iş açma ve atama uçtan uca denenir.', 'Creating and assigning tasks through Claude (MCP) is tested end to end.'),
     guvenlik: GUVENLI('Google girişi ve kimin neyi görebileceği ayrıca test edilir.', 'Google sign-in and who can see what are tested separately.'),
-    yuk: YUK('yanıtların %95’i 28 ms içinde, hata yok. Bir ekipte aynı anda çoğu zaman birkaç düzine kişi çalışır.', '95% of responses within 28 ms, no errors. A team usually has a few dozen people working at once.'),
+    yuk: YUK({ ms: 28 }, 'Bir ekipte aynı anda çoğu zaman birkaç düzine kişi çalışır.', 'A team usually has a few dozen people working at once.'),
     veri: CIHAZDA('Demo alanı tümüyle silinir: girişsiz denemede 24 saat, Google ile girişte 7 gün sonra. Gerçek kimseye e-posta gitmez.', 'The demo space is deleted entirely: after 24 hours without sign-in, after 7 days with Google sign-in. No email goes to anyone real.'),
   },
   'aday-atolyesi': {
+    deneme: DENEME('21 Aralık 2026', '21 December 2026'),
     islev: test({ dosya: 51 }, 'Adalet denetimi: 20 vaka ve 104 ölçütte tek bir toplam puan üretilmediği doğrulanır.', 'Fairness check: across 20 cases and 104 criteria, no single overall score is produced.'),
     guvenlik: GUVENLI(),
-    yuk: BULUTTA('sunucu hatası yok; okumalarda ortanca 72 ms, yoğunluk artarken %95’i 1,9 sn içinde.', 'no server errors; median read 72 ms, 95% within 1.9 s while load was rising.'),
+    yuk: BULUTTA({ ms: 274, gun: '2026-12-21' }, '21 Aralık 2026', '21 December 2026', 'hata yok.', 'no errors.'),
     veri: CIHAZDA('Her ziyaretçi tarayıcısına özel ayrı alanda çalışır; kendi dosyanız yüklenmez, kayıtlar her gece silinir.', 'Each visitor works in a space private to their browser; your own files are not uploaded and records are deleted nightly.'),
   },
   'diyalog-atolyesi': {
+    deneme: DENENDI,
     islev: test(74, '', ''),
     guvenlik: GUVENLI(),
-    yuk: YUK('yanıtların %95’i 3 ms içinde, hata yok. Yapay zekânın yanıt süresi bu ölçüme dahil değildir; aynı anda en çok 500 konuşma açık olabilir.', '95% of responses within 3 ms, no errors. The AI’s own response time is not included; at most 500 conversations can be open at once.'),
+    yuk: YUK({ ms: 3 }, 'Yapay zekânın yanıt süresi bu ölçüme dahil değildir; aynı anda en çok 500 konuşma açık olabilir.', 'The AI’s own response time is not included; at most 500 conversations can be open at once.'),
   },
   'tesvik-laboratuvari': {
+    deneme: DENENDI,
     islev: test(18, 'Varsayım değişince sonucun nasıl oynadığı da test edilir.', 'How results move when an assumption changes is tested too.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Hesap gerekmez; veri bilgisayarınızdan çıkmaz.', 'No account needed; your data never leaves your computer.'),
   },
   emanet: {
+    deneme: DENENDI,
     islev: test(290, 'Risk puanı gerçek bir ServiceNow kaydında ayrı bir hesapla karşılaştırıldı; İngilizce ekranlar tarayıcıyla gezilir.', 'The risk score was compared with a separate calculation on a real ServiceNow log; the English screens are browsed in a real browser.'),
     guvenlik: GUVENLI('Ziyaretçiler birbirinin çağrılarını görmez; Claude bağlantısı (MCP) anahtar ister.', 'Visitors never see each other’s calls; the Claude connection (MCP) requires a key.'),
-    yuk: YUK('demoda yanıtların %95’i 84 ms içinde, hata yok. Herkesin şifreyle girdiği kurum kurulumunda bu süre 0,3 saniyedir (21 Aralık). İki ölçümde de aynı sunucudaki öteki projeler yükteydi.', 'in the demo, 95% of responses within 84 ms, no errors. In a company install where everyone signs in with a password it is 0.3 seconds (21 December). In both, the other projects on the same server were under load.'),
+    yuk: YUK({ ms: 84 }, 'Aynı sunucudaki öteki projeler de yükteydi. Herkesin şifreyle girdiği kurum kurulumu bu koşulda henüz yeterli değil: 21 Aralık gecesinde isteklerin %11’i hata verdi; üzerinde çalışılıyor.', 'The other projects on the same server were also under load. A company install where everyone signs in with a password is not good enough yet under these conditions: on the night of 21 December, 11% of requests failed; this is being worked on.'),
     veri: CIHAZDA('Demo verisi kurgusaldır; ilk değişiklikte açılan kopyanız 24 saat sonra silinir. Gerçek çağrı metinleri siteye yüklenmez.', 'Demo data is fictional; the copy opened on your first change is deleted after 24 hours. Real call texts are never uploaded to the site.'),
   },
   'termin-olasiligi': {
+    deneme: DENENDI,
     islev: test(71, 'Olasılık hesabı yapan motor ayrıca test edilir.', 'The engine that computes the probabilities is tested separately.'),
     guvenlik: GUVENLI(),
     yuk: {
@@ -145,60 +183,70 @@ export const GUVENCE: Record<string, Guvence> = {
     veri: CIHAZDA('Proje ve dosya sunucuya gitmez; projeler sizin tarayıcınızda saklanır.', 'Projects and files never go to the server; projects are stored in your browser.'),
   },
   'sirdas-veri-maskeleme': {
+    deneme: DENENDI,
     islev: test(181, 'Office dosyalarındaki gizli alanlar dahil bilinen sızıntı yollarına karşı denenir.', 'Tried against known leak paths, including hidden fields in Office files.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Hesap gerekmez; veri bilgisayarınızdan çıkmaz; araç hiçbir şeyi yapay zekâya göndermez.', 'No account needed; data never leaves your computer and the tool sends nothing to an AI.'),
   },
   kiyas: {
+    deneme: DENENDI,
     islev: test(73, 'Baştaki sıfırlar ve Türkçe harfler gibi sık hata çıkaran durumlar denenir.', 'Common trouble spots such as leading zeros and Turkish letters are covered.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: DOSYA_CIKMAZ,
   },
   'sorgu-haritasi': {
+    deneme: DENENDI,
     islev: test(138, '12 gerçek Power BI dosyası ve 395 gerçek SQL dosyasında da denendi; erişilebilirlik taramasında sorun çıkmadı.', 'Also tried on 12 real Power BI files and 395 real SQL files; the accessibility scan found no issues.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Hesap gerekmez; sorgunuz bilgisayarınızdan çıkmaz.', 'No account needed; your query never leaves your computer.'),
   },
   'sentetik-veri-atolyesi': {
+    deneme: DENENDI,
     islev: test(77, '', ''),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Hesap gerekmez; veri sizin tarayıcınızda üretilir.', 'No account needed; data is generated in your browser.'),
   },
   shiftflow: {
+    deneme: DENEME('22 Aralık 2026', '22 December 2026', 'Bilinen eksik: 25 MB’lık dosya, satır sınırı yüzünden reddedilmeden önce sayfayı 10 saniyeden uzun donduruyor.', 'Known gap: a 25 MB file freezes the page for over 10 seconds before it is rejected by the row limit.'),
     islev: test(491, 'Excel’e yazma hızı da her güncellemede bir süre sınırına karşı ölçülür.', 'Excel write speed is also measured against a time limit on every update.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Kendi dosyanızı yükleseniz de hesap tarayıcınızda yapılır; dosya hiçbir sunucuya gitmez.', 'Even with your own file, processing happens in your browser; the file never goes to a server.'),
   },
   'butce-sapmasi': {
+    deneme: DENENDI,
     islev: test(207, 'Python, Power Query ve Excel makrosu aynı veride kuruşu kuruşuna aynı sonucu verdi (Windows’ta gerçek Excel’de; makronun kendi testi 188/188).', 'Python, Power Query and the Excel macro gave the same result to the cent on the same data (in real Excel on Windows; the macro’s own test 188/188).'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('Demo sentetik veriyle açılır; dosyalar hiçbir yere gönderilmez.', 'The demo opens with synthetic data; files are not sent anywhere.'),
   },
   'measure-sieve': {
+    deneme: DENENDI,
     islev: test(123, 'Gerçek Power BI Desktop’ta uçtan uca 10/10 adım geçti; silmeden sonra rakamlar değişmiyor.', 'Passed 10/10 steps end to end in real Power BI Desktop; figures stay the same after removal.'),
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: DOSYA_CIKMAZ,
   },
   kesit: {
+    deneme: DENENDI,
     islev: { durum: 'gecti', tr: 'Dört uygulamadaki vaka tek kaynaktan üretilir; kopyalar ve bağlantılar her hafta otomatik denetlenir.', en: 'The case used in four apps is generated from one source; copies and links are checked automatically every week.' },
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('İlerlemeniz yalnız tarayıcınızda saklanır; hesap gerekmez.', 'Your progress stays in your browser; no account needed.'),
   },
   'ingilizce-atolyesi': {
+    deneme: DENENDI,
     islev: { durum: 'gecti', tr: 'Sınav, dinleme ve cihaz taşıma ekranları her güncellemede gerçek Chrome’da otomatik denenir.', en: 'Exam, listening and device-transfer screens are tried automatically in real Chrome on every update.' },
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
     veri: CIHAZDA('İlerlemeniz yalnız tarayıcınızda saklanır; hesap gerekmez.', 'Your progress stays in your browser; no account needed.'),
   },
   kivilcim: {
+    deneme: DENENDI,
     islev: { durum: 'gecti', tr: '50 oyunun hepsi her güncellemede gerçek Chrome’da açılıp erişilebilirlik için taranır; gece ajanı telefon ve masaüstünde gezer.', en: 'All 50 games are opened in real Chrome and scanned for accessibility on every update; a nightly agent browses on phone and desktop.' },
     guvenlik: GUVENLI(),
     yuk: TARAYICIDA,
@@ -221,6 +269,7 @@ export const KISA: Record<keyof Guvence, Record<Sonuc, { tr: string; en: string 
   islev: { gecti: { tr: 'Testler geçti', en: 'Tests pass' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
   guvenlik: { gecti: { tr: 'Açık bulunmadı', en: 'No vulnerability found' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
   yuk: { gecti: { tr: '1000 ile zorlandı', en: 'Stress-tested, 1,000' }, sirada: { tr: 'Henüz ölçülmedi', en: 'Not measured yet' }, bilgi: { tr: 'Tarayıcıda çalışır', en: 'Runs in browser' } },
+  deneme: { gecti: { tr: 'Her gece denenir', en: 'Tried every night' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
   veri: { gecti: { tr: 'Sözü yazılı', en: 'Stated' }, sirada: { tr: 'Sırada', en: 'Pending' }, bilgi: { tr: '—', en: '—' } },
 };
 
