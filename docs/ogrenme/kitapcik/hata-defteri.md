@@ -9236,6 +9236,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** yok: lehçe ipucu iletileri yalnız Kesit SQL'in `dialect.js`'inde; MySQL ve BigQuery dalları ad başına ayrı ileti veriyor (kodda bakıldı).
 **Anahtar:** lehçe ipucu, REGEXP, REGEXP_LIKE, LEVENSHTEIN, EDIT_DISTANCE, ortak ileti, Kesit SQL
 
+### İngilizce açılışta hazır şerit önce Türkçe çizildi, açılış ölçümü rastgele 4,5 saniyeye çıktı
+**Etiket:** proje=pusula-is-takip · tarih=2026-12-22 · ciddiyet=orta · bulan=ci · uygulanir=hepsi
+**Nerede:** pusula-is-takip · `vite.config.js` (`acilis()`), `src/styles.css` (22 Aralık 2026)
+**Ne oldu:** Yalnız sürüm numarasını değiştiren PR'da açılış ölçümü üç kez kırmızı oldu (İngilizce, telefonda LCP 4,5 sn), aynı kodun öteki koşuları 1,3 sn ile yeşildi.
+**Kök neden:** Tarayıcının ilk çizim anı iki yarışa bağlıydı. HTML'de hazır duran şerit Türkçeydi, İngilizceye satır içi betik çeviriyordu; tarayıcı bazen betikten önce çiziyordu (yüklü makinede 14/14). Ayrıca yazı tipi CSS'ten sonra gelirse şerit yedek yazı tipiyle çizilip büyüyordu. İki durumda da React'in sonradan çizdiği şerit "yeni en büyük içerik" sayılabiliyor.
+**Nasıl yakalandı:** CI'daki ortak ekran testinin `kayma` bölümü. Tekrar koşturup yeşili beklemek yerine yazı tipi geciktirilerek ve makine meşgul edilerek üretildi. İlk düzeltme (yalnız yazı tipi) CI'da yetmedi.
+**Düzeltme:** pusula-is-takip #93: şerit İngilizceye çevrilene kadar `visibility:hidden`; DM Sans `font-display: block`. Yazı tipi 700 ms gecikince LCP 4520 → ~2305 ms.
+**Kural:** HTML'de hazır gelen metin başka dilde açılacaksa çevrilmeden görünmez. Rastgele kırmızı olan açılış testi tekrar koşturulup geçilmez; ilk çizimin boyutu ve anı ölçülüp yarış zorla üretilir.
+**Koruma:** pusula-is-takip `tests/ekran/ekran_testleri.py` `kayma` bölümü (her PR'da, TR ve EN, LCP ≤ 2500 ms). Yarış olduğu için tek koşuda kaçabilir; her PR'da iki kez koşuyor.
+**Türdeş:** yok: açılışta `documentElement.lang`'ı betikle değiştiren hazır HTML taraması yalnız Pusula'yı buldu.
+**Anahtar:** LCP, açılış, iskelet, hazır HTML, dil yarışı, font-display, yazı tipi, rastgele kırmızı, CI
+
 ## Claude'un çalışma ortamı
 
 ### Soru seçeneğinde mevcut davranış koda bakılmadan yazıldı ("web formu da böyle")
