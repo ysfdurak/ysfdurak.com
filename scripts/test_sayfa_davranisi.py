@@ -153,10 +153,23 @@ class Sayfa(unittest.TestCase):
         self.git('/tr/projeler/'); self.p.locator('[data-kat=yan]').click(); self.p.locator('[data-plat=sunucu]').click(); self.assertIn('uyan proje yok', self.p.locator('.filtre-sonuc').inner_text())
         self.p.locator('[data-filtre-temizle]').click(); self.assertTrue(self.p.locator('.project-card').first.is_visible()); self.assertFalse(self.p.locator('[data-filtre-temizle]').is_visible())
 
+    def test_nasil_calisiyorum_listesi(self):
+        for yol in ('/tr/nasil-calisiyorum/', '/en/how-i-work/'):
+            self.git(yol); satir = self.p.locator('.nasil-proje'); toplam = satir.count(); self.assertGreaterEqual(toplam, 20)
+            for alan in ('kume', 'yuk'):
+                n = 0
+                for b in self.p.locator(f'[data-alan={alan}]:not([data-deger=""])').all():
+                    b.click(); g = self.p.locator('.nasil-proje:visible').count(); self.assertIn(f'({g})', b.inner_text()); n += g
+                self.assertEqual(n, toplam, f'{yol} {alan}: düğmeler bütün projeleri kapsar'); self.p.locator(f'[data-alan={alan}][data-deger=""]').click()
+            self.p.locator('[data-alan=kume][data-deger=yan]').click(); self.p.locator('[data-alan=yuk][data-deger=gecti]').click()
+            self.assertEqual(self.p.locator('.nasil-proje:visible').count(), 0); self.p.locator('[data-nasil-temizle]').click(); self.assertEqual(self.p.locator('.nasil-proje:visible').count(), toplam)
+        self.git('/tr/projeler/pusula/'); self.p.locator('.dogrulama summary').click(); self.p.locator('.dog-alt a[href*="nasil-calisiyorum"]').click()
+        self.p.wait_for_url('**/nasil-calisiyorum/#pusula'); self.assertTrue(self.p.locator('#pusula .ic').is_visible())
+
     def test_telefon_duzeni(self):
         for w in (390, 360, 320):
             self.p.set_viewport_size({'width': w, 'height': 800})
-            for yol in ('/tr/', '/en/', '/en/contact/', '/tr/iletisim/', '/tr/rota/', '/tr/projeler/', '/en/guides/niosh-lifting-equation/', '/tr/rehber/fmea-nedir/', '/en/privacy/'):
+            for yol in ('/tr/', '/en/', '/en/contact/', '/tr/iletisim/', '/tr/rota/', '/tr/projeler/', '/tr/nasil-calisiyorum/', '/en/how-i-work/', '/en/guides/niosh-lifting-equation/', '/tr/rehber/fmea-nedir/', '/en/privacy/'):
                 self.git(yol); g = self.p.evaluate("document.documentElement.scrollWidth"); self.assertLessEqual(g, w, f'{yol} {w} px yana kayıyor')
                 son = self.p.evaluate("[...document.querySelectorAll('.site-header nav a')].pop().getBoundingClientRect().right"); self.assertLessEqual(son, w, f'{yol} {w}: son menü öğesi görünmüyor')
         self.git('/en/'); self.assertGreaterEqual(self.p.evaluate("document.querySelector('.bolum h2').getBoundingClientRect().left"), 16)

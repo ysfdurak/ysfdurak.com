@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { PLATFORM, PROJECTS } from '../src/data/projects.ts';
+import { DURUM } from '../src/data/durum.ts';
 import { GUVENCE, testSayisi } from '../src/data/guvence.ts';
 import { eslesir, sade } from '../src/data/sade.ts';
 
@@ -25,9 +26,13 @@ test('Otomatik test sayısı yalnız guvence.ts’te elle yazılır', () => {
 test('Nasıl çalışıyorum: ölçülen, pilot ve tarayıcı sayıları veriden gelir', () => {
   const s = oku('src/components/NasilCalisiyorum.astro');
   for (const x of [/yalnız Pusula/, /only Pusula/, /her sunucu uygulamasını/, /every server app/, /Kalkan, Nabız ve Emanet pilot/]) assert.doesNotMatch(s, x);
-  for (const x of ["yukte('gecti')", "yukte('sirada')", '${pilotta}', "PLATFORM[p.hosting].includes('tarayici')"]) assert.ok(s.includes(x), x);
-  // Önce/sonra hikâyesinde 1000 kişiyle ölçüldüğü anlatılan Emanet, proje sayfasında "ölçülmedi" demez
-  assert.equal(GUVENCE.emanet.yuk.durum, 'gecti');
+  for (const x of ["yukte('sirada')", '${pilotta}', "PLATFORM[p.hosting].includes('tarayici')"]) assert.ok(s.includes(x), x);
+  // Ölçülen projenin "Bilinen sınır"ı "ölçülmedi" demez (Emanet, 22 Aralık 2026) ve ölçümün sayısı veride durur
+  for (const [slug, g] of Object.entries(GUVENCE)) {
+    if (g.yuk.durum !== 'gecti') continue;
+    assert.ok(g.yuk.olcum?.ms > 0, `${slug}: yuk.olcum yok`);
+    assert.doesNotMatch(DURUM[slug].sinir.tr, /ölçülmedi/, slug); assert.doesNotMatch(DURUM[slug].sinir.en, /not yet measured/i, slug);
+  }
   const sunucuda = PROJECTS.filter((p) => !PLATFORM[p.hosting].includes('tarayici'));
   for (const p of sunucuda) assert.notEqual(GUVENCE[p.slug].yuk.durum, 'bilgi', `${p.slug}: sunucuda çalışıyor, "yük testi gerekmez" yazamaz`);
 });
