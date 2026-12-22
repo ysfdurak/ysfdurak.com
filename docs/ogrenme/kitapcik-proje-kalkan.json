@@ -1,0 +1,776 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Kalkan proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-kalkan",
+      "ad": "Kalkan proje dosyası",
+      "giris": "Kalkan, iş güvenliği risk değerlendirmesini yaşatır: sahadan gelen ramak kala, saha turu bulgusu ve süresi geçen kontrol risk kaydına kanıt olarak bağlanır. İddiası tek cümle: her puan değişikliğinin arkasında kanıt, tarih ve onaylayan olsun. Kaynaklar: kalkan `docs/PROJE.md`, `docs/KIYAS.md`. Canlı: kalkan.ysfdurak.com (24 saatlik deneme alanı, sentetik veri). Bir İSG uzmanının yerine geçmez."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pk-projeler-kalkan-01",
+      "tur": "yaz",
+      "soru": "Kalkan tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Pano depo müdürüne tek cümle söyler: kaç esaslı risk, kaç geciken faaliyet, kaç sorunlu kontrol var.",
+      "ozet": {
+        "konu": "Kalkan tek ekranda",
+        "arka": "**Nerede:** kalkan.ysfdurak.com → Pano\n\n**Ne işe yarar:** Pano depo müdürüne tek cümle söyler: kaç esaslı risk, kaç geciken faaliyet, kaç sorunlu kontrol var.",
+        "nerede": "kalkan.ysfdurak.com → Pano",
+        "ne": "Pano depo müdürüne tek cümle söyler: kaç esaslı risk, kaç geciken faaliyet, kaç sorunlu kontrol var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kalkan/pano.webp",
+            "alt": "Depo müdürünün panosu: en yüksek riskler ve açık faaliyetler"
+          },
+          {
+            "src": "kalkan/harita.webp",
+            "alt": "Risk haritası: bölgenin rengi oradaki en yüksek risk"
+          }
+        ],
+        "sayilar": [
+          [
+            "Bildirim",
+            "yaklaşık 30 saniye (adsız da olur)"
+          ],
+          [
+            "Kalıcılık fotoğrafı",
+            "30. gün"
+          ],
+          [
+            "Eğilim uyarısı",
+            "90 günde 3 ramak kala"
+          ],
+          [
+            "Deneme alanı",
+            "24 saat"
+          ]
+        ]
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "kanıt",
+        "tarih",
+        "onaylayan",
+        "tek cümlelik pano"
+      ],
+      "ipuclari": [
+        "kalkan.ysfdurak.com → Pano",
+        "Kalkan proje dosyası › Bir bakışta",
+        "Pano depo müdürüne tek cümle söyler:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Kalkan tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Risk değerlendirmesi yapılır, imzalanır ve dolapta bekler. Ramak kala defterde kaybolur, düzeltici faaliyet \"yapıldı\" diye kapanır ama sorun geri gelir. Denetçi \"bu puan neden düştü?\" dediğinde fotoğraf, tarih ve onay bir arada değildir.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Risk değerlendirmesi yapılır, imzalanır ve dolapta bekler. Ramak kala defterde kaybolur, düzeltici faaliyet \"yapıldı\" diye kapanır ama sorun geri gelir. Denetçi \"bu puan neden düştü?\" dediğinde fotoğraf, tarih ve onay bir arada değildir.",
+        "nerede": "",
+        "ne": "Risk değerlendirmesi yapılır, imzalanır ve dolapta bekler. Ramak kala defterde kaybolur, düzeltici faaliyet \"yapıldı\" diye kapanır ama sorun geri gelir. Denetçi \"bu puan neden düştü?\" dediğinde fotoğraf, tarih ve onay bir arada değildir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Ürün",
+      "anahtar": [
+        "dolaptaki dosya",
+        "kaybolan ramak kala",
+        "geri gelen sorun"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Ürün",
+        "Kalkan proje dosyası › Ürün",
+        "Risk değerlendirmesi yapılır,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışan QR ile bildirir. İSG uzmanı riske bağlar, puanlar, faaliyet (DÖF) açar ve onaylar. Bölümün operasyon yöneticisi kendine atanan faaliyeti yürütür. Depo müdürü panoya bakar.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Çalışan QR ile bildirir. İSG uzmanı riske bağlar, puanlar, faaliyet (DÖF) açar ve onaylar. Bölümün operasyon yöneticisi kendine atanan faaliyeti yürütür. Depo müdürü panoya bakar.",
+        "nerede": "",
+        "ne": "Çalışan QR ile bildirir. İSG uzmanı riske bağlar, puanlar, faaliyet (DÖF) açar ve onaylar. Bölümün operasyon yöneticisi kendine atanan faaliyeti yürütür. Depo müdürü panoya bakar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kalkan/bildir-tel.webp",
+            "alt": "Telefonda ramak kala: ne oldu, nerede"
+          },
+          {
+            "src": "kalkan/masa.webp",
+            "alt": "Uzmanın masası: gelen kutusu ve onay bekleyenler"
+          }
+        ],
+        "akis": [
+          "Bildirim",
+          "uzman riske bağlar",
+          "öneri çıkar",
+          "uzman puanı günceller ya da DÖF açar",
+          "yönetici yapar, fotoğraf ekler",
+          "uzman onaylar",
+          "30. gün fotoğrafı"
+        ]
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Ürün",
+      "anahtar": [
+        "çalışan",
+        "İSG uzmanı",
+        "operasyon yöneticisi",
+        "depo müdürü"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Ürün",
+        "Kalkan proje dosyası › Ürün",
+        "Çalışan QR ile bildirir. İSG uzmanı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-04",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yönetici yalnız kendine atanan faaliyeti görür. Faaliyeti gönderen uzman kendi de kapatabilir (dört göz kuralını geri aldın), ama kim gönderdi kim kapattı kayıtta kalır. Vardiya amiri idari hattadır, faaliyet yürütmez.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** Yönetici yalnız kendine atanan faaliyeti görür. Faaliyeti gönderen uzman kendi de kapatabilir (dört göz kuralını geri aldın), ama kim gönderdi kim kapattı kayıtta kalır. Vardiya amiri idari hattadır, faaliyet yürütmez.",
+        "nerede": "",
+        "ne": "Yönetici yalnız kendine atanan faaliyeti görür. Faaliyeti gönderen uzman kendi de kapatabilir (dört göz kuralını geri aldın), ama kim gönderdi kim kapattı kayıtta kalır. Vardiya amiri idari hattadır, faaliyet yürütmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kalkan/dof.webp",
+            "alt": "Operasyon yöneticisinin günü: yalnız kendi işleri"
+          }
+        ]
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yalnız kendi DÖF'ü",
+        "dört göz kararı",
+        "rol düzeltmesi"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Ürün",
+        "Kalkan proje dosyası › Ürün",
+        "Yönetici yalnız kendine atanan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-05",
+      "tur": "yaz",
+      "soru": "Ramak kala neden adsız olabilir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İnsan cezalandırılacağını düşünürse bildirmez. Adsız bildiren bir takip koduyla sonucu görür; böylece uzman soru soramasa da çalışan bir işe yaradığını görür. Dikkat: Adı silmek yetmez. Kayıt numarasının sırası, saniyeli saat ve fotoğraf numarası da kişiyi ele verebilir; adsız kayıt ayrı numara serisi alır ve uzman dışındakilere saat 15 dakikaya yuvarlanır.",
+      "ozet": {
+        "konu": "Ramak kala neden adsız olabilir?",
+        "arka": "**Ne işe yarar:** İnsan cezalandırılacağını düşünürse bildirmez. Adsız bildiren bir takip koduyla sonucu görür; böylece uzman soru soramasa da çalışan bir işe yaradığını görür.\n\n**Dikkat:** Adı silmek yetmez. Kayıt numarasının sırası, saniyeli saat ve fotoğraf numarası da kişiyi ele verebilir; adsız kayıt ayrı numara serisi alır ve uzman dışındakilere saat 15 dakikaya yuvarlanır.",
+        "nerede": "",
+        "ne": "İnsan cezalandırılacağını düşünürse bildirmez. Adsız bildiren bir takip koduyla sonucu görür; böylece uzman soru soramasa da çalışan bir işe yaradığını görür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Adı silmek yetmez. Kayıt numarasının sırası, saniyeli saat ve fotoğraf numarası da kişiyi ele verebilir; adsız kayıt ayrı numara serisi alır ve uzman dışındakilere saat 15 dakikaya yuvarlanır."
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Ürün",
+      "anahtar": [
+        "cezasız bildirim",
+        "takip kodu",
+        "dolaylı sızıntı"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Ürün",
+        "Kalkan proje dosyası › Ürün",
+        "İnsan cezalandırılacağını düşünürse…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Ramak kala neden adsız olabilir?"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-06",
+      "tur": "yaz",
+      "soru": "Fine-Kinney puanı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Puan = olasılık × frekans × şiddet. 400'ün üstü tolerans gösterilemez, 200–400 esaslı, 70–200 önemli, 20–70 olası. Etiketler Türkiye'de yaygın tablodan gelir; kurum kendi tablosunu yükleyebilir. Dikkat: 216 birleşim yayımlanmış tabloyla tarandı; yalnız 400 sınırı farklıydı, düzeltildi.",
+      "ozet": {
+        "konu": "Fine-Kinney puanı",
+        "arka": "**Nerede:** `src/cekirdek/kurallar.js` → `puan`, `sinif`\n\n**Ne işe yarar:** Puan = olasılık × frekans × şiddet. 400'ün üstü tolerans gösterilemez, 200–400 esaslı, 70–200 önemli, 20–70 olası. Etiketler Türkiye'de yaygın tablodan gelir; kurum kendi tablosunu yükleyebilir.\n\n**Alternatifler:** 5×5 (L tipi) matris: daha basit ama frekansı ayırmaz.\n\n**Dikkat:** 216 birleşim yayımlanmış tabloyla tarandı; yalnız 400 sınırı farklıydı, düzeltildi.",
+        "nerede": "`src/cekirdek/kurallar.js` → `puan`, `sinif`",
+        "ne": "Puan = olasılık × frekans × şiddet. 400'ün üstü tolerans gösterilemez, 200–400 esaslı, 70–200 önemli, 20–70 olası. Etiketler Türkiye'de yaygın tablodan gelir; kurum kendi tablosunu yükleyebilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "5×5 (L tipi) matris: daha basit ama frekansı ayırmaz.",
+        "proje": "",
+        "dikkat": "216 birleşim yayımlanmış tabloyla tarandı; yalnız 400 sınırı farklıydı, düzeltildi."
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "O × F × Ş",
+        "sınırlar",
+        "tabloyla tarama"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/kurallar.js` → `puan`, `sinif`",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "Puan = olasılık × frekans × şiddet.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Fine-Kinney puanı"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-06a",
+      "tur": "mulakatci",
+      "soru": "Fine-Kinney puanı: başka hangi yollar var, neden bu?",
+      "cevap": "5×5 (L tipi) matris: daha basit ama frekansı ayırmaz.",
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "O × F × Ş",
+        "sınırlar",
+        "tabloyla tarama"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/kurallar.js` → `puan`, `sinif`",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "Puan = olasılık × frekans × şiddet.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Fine-Kinney puanı"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-07",
+      "tur": "yaz",
+      "soru": "Puan düşüşü neden kanıt ister?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Riskin olduğundan düşük görünmesi, yüksek görünmesinden tehlikelidir. Düşüş, doğrulanmış bir faaliyete ya da fotoğraflı ve tarihli bir önleme dayanmak zorundadır. Artış serbesttir.",
+      "ozet": {
+        "konu": "Puan düşüşü neden kanıt ister?",
+        "arka": "**Nerede:** `kurallar.js` → `puanDegisikligi`\n\n**Ne işe yarar:** Riskin olduğundan düşük görünmesi, yüksek görünmesinden tehlikelidir. Düşüş, doğrulanmış bir faaliyete ya da fotoğraflı ve tarihli bir önleme dayanmak zorundadır. Artış serbesttir.",
+        "nerede": "`kurallar.js` → `puanDegisikligi`",
+        "ne": "Riskin olduğundan düşük görünmesi, yüksek görünmesinden tehlikelidir. Düşüş, doğrulanmış bir faaliyete ya da fotoğraflı ve tarihli bir önleme dayanmak zorundadır. Artış serbesttir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kalkan/risk.webp",
+            "alt": "Risk kartı: güncel puan, bağlı bildirimler ve \"Kanıt ne diyor?\""
+          }
+        ]
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "asimetrik risk",
+        "kanıtlı düşüş",
+        "serbest artış"
+      ],
+      "ipuclari": [
+        "`kurallar.js` → `puanDegisikligi`",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "Riskin olduğundan düşük görünmesi,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Puan düşüşü neden kanıt ister?"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-07s",
+      "tur": "senaryo",
+      "soru": "Uzman \"bariyer koyduk\" yazıp puanı düşürmek istiyor.",
+      "cevap": "Yalnız metin kabul edilmez; sorumlu, tarih ve \"sonra\" fotoğrafı gerekir.",
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "asimetrik risk",
+        "kanıtlı düşüş",
+        "serbest artış"
+      ],
+      "ipuclari": [
+        "`kurallar.js` → `puanDegisikligi`",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "Riskin olduğundan düşük görünmesi,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Puan düşüşü neden kanıt ister?"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-08",
+      "tur": "yaz",
+      "soru": "Öneri verir, karar vermez: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki öneri türü vardır. Mevzuat: riske bağlanan her ramak kala gözden geçirme ister, kapatılamaz. Eğilim: 90 günde 3 ramak kala gelirse olasılığı yükseltmeyi önerir; bu Kalkan'ın kendi eşiğidir ve ayarlanır. Puanı her zaman insan girer.",
+      "ozet": {
+        "konu": "Öneri verir, karar vermez",
+        "arka": "**Ne işe yarar:** İki öneri türü vardır. Mevzuat: riske bağlanan her ramak kala gözden geçirme ister, kapatılamaz. Eğilim: 90 günde 3 ramak kala gelirse olasılığı yükseltmeyi önerir; bu Kalkan'ın kendi eşiğidir ve ayarlanır. Puanı her zaman insan girer.\n\n**Alternatifler:** Otomatik puan: ekipte kimsenin savunamayacağı bir sayı üretirdi.",
+        "nerede": "",
+        "ne": "İki öneri türü vardır. Mevzuat: riske bağlanan her ramak kala gözden geçirme ister, kapatılamaz. Eğilim: 90 günde 3 ramak kala gelirse olasılığı yükseltmeyi önerir; bu Kalkan'ın kendi eşiğidir ve ayarlanır. Puanı her zaman insan girer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Otomatik puan: ekipte kimsenin savunamayacağı bir sayı üretirdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "mevzuat ile eşik ayrı",
+        "insan karar verir"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "İki öneri türü vardır. Mevzuat: riske…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Öneri verir, karar vermez"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-08a",
+      "tur": "mulakatci",
+      "soru": "Öneri verir, karar vermez: başka hangi yollar var, neden bu?",
+      "cevap": "Otomatik puan: ekipte kimsenin savunamayacağı bir sayı üretirdi.",
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "mevzuat ile eşik ayrı",
+        "insan karar verir"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "İki öneri türü vardır. Mevzuat: riske…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Öneri verir, karar vermez"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-09",
+      "tur": "yaz",
+      "soru": "DÖF ne zaman biter?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Yapıldı\" bitirmez. \"Sonra\" fotoğrafı, uzman onayı ve 30. gün kalıcılık fotoğrafı ister. Aynı konu 30 gün içinde yeniden bildirilirse sistem faaliyeti kendisi açar. Dikkat: Önlem türü de tutulur: yüksek risk yalnız talimat ya da KKD ile düşürülürse uyarı çıkar, çünkü toplu koruma kişisel korumadan önce gelir.",
+      "ozet": {
+        "konu": "DÖF ne zaman biter?",
+        "arka": "**Nerede:** `kurallar.js` → `GECISLER`\n\n**Ne işe yarar:** \"Yapıldı\" bitirmez. \"Sonra\" fotoğrafı, uzman onayı ve 30. gün kalıcılık fotoğrafı ister. Aynı konu 30 gün içinde yeniden bildirilirse sistem faaliyeti kendisi açar.\n\n**Dikkat:** Önlem türü de tutulur: yüksek risk yalnız talimat ya da KKD ile düşürülürse uyarı çıkar, çünkü toplu koruma kişisel korumadan önce gelir.",
+        "nerede": "`kurallar.js` → `GECISLER`",
+        "ne": "\"Yapıldı\" bitirmez. \"Sonra\" fotoğrafı, uzman onayı ve 30. gün kalıcılık fotoğrafı ister. Aynı konu 30 gün içinde yeniden bildirilirse sistem faaliyeti kendisi açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Önlem türü de tutulur: yüksek risk yalnız talimat ya da KKD ile düşürülürse uyarı çıkar, çünkü toplu koruma kişisel korumadan önce gelir.",
+        "akis": [
+          "Açık",
+          "Yapılıyor",
+          "Doğrulama bekliyor",
+          "Kapandı",
+          "(konu geri gelirse) Yapılıyor"
+        ]
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "üç kanıt",
+        "30 gün",
+        "kontrol hiyerarşisi"
+      ],
+      "ipuclari": [
+        "`kurallar.js` → `GECISLER`",
+        "Kalkan proje dosyası › Çalışma mantığı",
+        "\"Yapıldı\" bitirmez. \"Sonra\" fotoğrafı,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### DÖF ne zaman biter?"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-10",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Node ve SQLite, tek konteyner, düz JavaScript. Fotoğraf yeniden kodlanmaz: JPEG'in konum ve cihaz bilgisi taşıyan parçaları atılır, böylece ek görüntü kütüphanesi gerekmez. Bağlantı yoksa bildirim telefonda bekler.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Node ve SQLite, tek konteyner, düz JavaScript. Fotoğraf yeniden kodlanmaz: JPEG'in konum ve cihaz bilgisi taşıyan parçaları atılır, böylece ek görüntü kütüphanesi gerekmez. Bağlantı yoksa bildirim telefonda bekler.\n\n**Alternatifler:** `sharp` ile yeniden kodlama (imaj büyür, saldırı yüzeyi artar), React, harita kütüphanesi (plan tek SVG'dir).",
+        "nerede": "",
+        "ne": "Node ve SQLite, tek konteyner, düz JavaScript. Fotoğraf yeniden kodlanmaz: JPEG'in konum ve cihaz bilgisi taşıyan parçaları atılır, böylece ek görüntü kütüphanesi gerekmez. Bağlantı yoksa bildirim telefonda bekler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "`sharp` ile yeniden kodlama (imaj büyür, saldırı yüzeyi artar), React, harita kütüphanesi (plan tek SVG'dir).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "EXIF temizliği",
+        "bağlantısız kuyruk",
+        "SVG plan"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Mimari ve teknoloji",
+        "Kalkan proje dosyası › Mimari ve teknoloji",
+        "Node ve SQLite, tek konteyner, düz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-10a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "`sharp` ile yeniden kodlama (imaj büyür, saldırı yüzeyi artar), React, harita kütüphanesi (plan tek SVG'dir).",
+      "unite": "projeler-kalkan",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "EXIF temizliği",
+        "bağlantısız kuyruk",
+        "SVG plan"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Mimari ve teknoloji",
+        "Kalkan proje dosyası › Mimari ve teknoloji",
+        "Node ve SQLite, tek konteyner, düz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-11",
+      "tur": "yaz",
+      "soru": "Kurum listesi: içe aktarma: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kurum boş listeyle başlar, bölge ve ekipmanını Excel ya da CSV ile yükler. Tek satır hatalıysa hiçbir şey yazılmaz; şablonun örnek satırı kayıt olmaz. Senin projelerinde: CSV okuma ortak çatının ilk paketine bağlandı; başlığında virgül geçen noktalı virgüllü dosya artık yanlış bölünmüyor.",
+      "ozet": {
+        "konu": "Kurum listesi: içe aktarma",
+        "arka": "**Nerede:** Ayarlar; `server/ice-aktar.js`, `src/cekirdek/ice-aktarma.js`\n\n**Ne işe yarar:** Kurum boş listeyle başlar, bölge ve ekipmanını Excel ya da CSV ile yükler. Tek satır hatalıysa hiçbir şey yazılmaz; şablonun örnek satırı kayıt olmaz.\n\n**Senin projelerinde:** CSV okuma ortak çatının ilk paketine bağlandı; başlığında virgül geçen noktalı virgüllü dosya artık yanlış bölünmüyor.",
+        "nerede": "Ayarlar; `server/ice-aktar.js`, `src/cekirdek/ice-aktarma.js`",
+        "ne": "Kurum boş listeyle başlar, bölge ve ekipmanını Excel ya da CSV ile yükler. Tek satır hatalıysa hiçbir şey yazılmaz; şablonun örnek satırı kayıt olmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "CSV okuma ortak çatının ilk paketine bağlandı; başlığında virgül geçen noktalı virgüllü dosya artık yanlış bölünmüyor.",
+        "dikkat": ""
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "boş başlangıç",
+        "hep ya da hiç",
+        "ortak paket"
+      ],
+      "ipuclari": [
+        "Ayarlar; `server/ice-aktar.js`, `src/cekirdek/ice-aktarma.js`",
+        "Kalkan proje dosyası › Mimari ve teknoloji",
+        "Kurum boş listeyle başlar, bölge ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Kurum listesi: içe aktarma"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-12",
+      "tur": "yaz",
+      "soru": "Yetki ve gizlilik: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Roller sunucuda denetlenir. Çalışan risk kaydını göremez, yönetici puan değiştiremez, web kancasında bildirenin adı gönderilmez. Demoda gerçek fotoğraf yüklenmez; hazır sahneler kullanılır.",
+      "ozet": {
+        "konu": "Yetki ve gizlilik",
+        "arka": "**Ne işe yarar:** Roller sunucuda denetlenir. Çalışan risk kaydını göremez, yönetici puan değiştiremez, web kancasında bildirenin adı gönderilmez. Demoda gerçek fotoğraf yüklenmez; hazır sahneler kullanılır.",
+        "nerede": "",
+        "ne": "Roller sunucuda denetlenir. Çalışan risk kaydını göremez, yönetici puan değiştiremez, web kancasında bildirenin adı gönderilmez. Demoda gerçek fotoğraf yüklenmez; hazır sahneler kullanılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "sunucuda rol",
+        "kancada ad yok",
+        "demoda sahne"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Ürün kararları",
+        "Kalkan proje dosyası › Ürün kararları",
+        "Roller sunucuda denetlenir. Çalışan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Yetki ve gizlilik"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-13",
+      "tur": "yaz",
+      "soru": "Uzman onayı olmadan yayın: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Eşikler ve periyotlar \"örnek\" diye işaretlidir; kurum kurulumunda kendi İSG uzmanıyla doğrular. Kaza kaydı ve SGK bildirim sayacı sonraki sürümdedir. Dikkat: Mevzuat sayılarının bir kısmı ikincil kaynaktan; belgede [doğrulanacak] diye durur.",
+      "ozet": {
+        "konu": "Uzman onayı olmadan yayın",
+        "arka": "**Ne işe yarar:** Eşikler ve periyotlar \"örnek\" diye işaretlidir; kurum kurulumunda kendi İSG uzmanıyla doğrular. Kaza kaydı ve SGK bildirim sayacı sonraki sürümdedir.\n\n**Dikkat:** Mevzuat sayılarının bir kısmı ikincil kaynaktan; belgede [doğrulanacak] diye durur.",
+        "nerede": "",
+        "ne": "Eşikler ve periyotlar \"örnek\" diye işaretlidir; kurum kurulumunda kendi İSG uzmanıyla doğrular. Kaza kaydı ve SGK bildirim sayacı sonraki sürümdedir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Mevzuat sayılarının bir kısmı ikincil kaynaktan; belgede [doğrulanacak] diye durur."
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "örnek kural",
+        "kurum doğrular",
+        "kaza kaydı yok"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Ürün kararları",
+        "Kalkan proje dosyası › Ürün kararları",
+        "Eşikler ve periyotlar \"örnek\" diye…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Uzman onayı olmadan yayın"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-14",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kurallar saf işlevlerdir, veritabanı olmadan sınanır. Örnek veri hikâyelidir ve desenleri test korur. Anonimlik bütün yüzeylerde (liste, harita, CSV, MCP) ad aranarak denenir. Senin projelerinde: Bildirim sonrası boş ekran hatasını 19 test bulmadı; gerçekten bir bildirim gönderince bulundu. Dikkat: İSG uzmanı izindeyken gelen bildirim kimseye çıkmıyor; geciken faaliyet müdüre haber olarak gitmiyor; tek depo varsayılıyor.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** Kurallar saf işlevlerdir, veritabanı olmadan sınanır. Örnek veri hikâyelidir ve desenleri test korur. Anonimlik bütün yüzeylerde (liste, harita, CSV, MCP) ad aranarak denenir.\n\n**Senin projelerinde:** Bildirim sonrası boş ekran hatasını 19 test bulmadı; gerçekten bir bildirim gönderince bulundu.\n\n**Dikkat:** İSG uzmanı izindeyken gelen bildirim kimseye çıkmıyor; geciken faaliyet müdüre haber olarak gitmiyor; tek depo varsayılıyor.",
+        "nerede": "",
+        "ne": "Kurallar saf işlevlerdir, veritabanı olmadan sınanır. Örnek veri hikâyelidir ve desenleri test korur. Anonimlik bütün yüzeylerde (liste, harita, CSV, MCP) ad aranarak denenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Bildirim sonrası boş ekran hatasını 19 test bulmadı; gerçekten bir bildirim gönderince bulundu.",
+        "dikkat": "İSG uzmanı izindeyken gelen bildirim kimseye çıkmıyor; geciken faaliyet müdüre haber olarak gitmiyor; tek depo varsayılıyor."
+      },
+      "unite": "projeler-kalkan",
+      "bolum": "Kalite",
+      "anahtar": [
+        "saf kural",
+        "görevle test",
+        "izinli uzman boşluğu"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Kalite",
+        "Kalkan proje dosyası › Kalite",
+        "Kurallar saf işlevlerdir, veritabanı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pk-projeler-kalkan-14s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"Kalkan'ın bulduğu şey gerçek mi?\" diyor.",
+      "cevap": "Veriyi ben tasarladım, bulacağı şeyi biliyorum. Gösterdiği, kanıtın puana nasıl yol açtığı.",
+      "unite": "projeler-kalkan",
+      "bolum": "Kalite",
+      "anahtar": [
+        "saf kural",
+        "görevle test",
+        "izinli uzman boşluğu"
+      ],
+      "ipuclari": [
+        "Kalkan proje dosyası › Kalite",
+        "Kalkan proje dosyası › Kalite",
+        "Kurallar saf işlevlerdir, veritabanı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kalkan.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}
