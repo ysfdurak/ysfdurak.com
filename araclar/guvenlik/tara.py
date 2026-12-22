@@ -464,6 +464,23 @@ def tara(d, audit=False):
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
 
+    # --- "Bugün" UTC'den alınmasın (ortak çatı paket 3, 22 Aralık 2026): Türkiye'de 00.00-03.00 arasında bir gün geride kalır.
+    # Sunucu ve ortak kayıt trGunu(), verisi cihazda kalan araç yerelGun() kullanır (sablonlar/ortak-cati/zaman.mjs).
+    BETIK = ('.js', '.mjs', '.jsx', '.ts', '.tsx', '.html')
+    URUN_DISI = ('tests/', 'test/', 'tools/', 'araclar/', 'docs/', 'scripts/', 'demo/', 'uretec/', 'sunucu/')
+    urun = [f for f in F if f.endswith(BETIK) and not f.startswith(ATLA + URUN_DISI) and not f.endswith(IKILI)
+            and not re.search(r'(^|/)(tests?|node_modules|dist|vendor)/|\.test\.', f)]
+    for f in urun:
+        n = len(re.findall(r'new Date\(\)\s*\.toISOString\(\)\s*\.(?:slice|substring)\(\s*0\s*,\s*10\s*\)', yorum_satirsiz(oku(os.path.join(d, f)), f)))
+        if n:
+            b('düşük', 'utc-gun', f'"Bugün" UTC günüyle alınıyor ({n} yer); gece 00.00-03.00 arasında bir gün geride kalır: ortak-cati/zaman.mjs trGunu() ya da yerelGun()', f)
+
+    # --- Sayı alanı tekerlekte değişmesin (ortak çatı paket 2): hata defterinde yedi projede tekrarlandı; ekran testi olmayan
+    # depoda kimse yakalamıyordu. Sayı alanı olan arayüzde sayiAlaniKoru() ya da eşdeğeri aranır.
+    alanli = [f for f in urun if re.search(r'<input\b[^>]*\btype=["\']?number|type\s*:\s*["\']number["\']\s*,\s*(?:min|max|step|inputmode|name|class|value)', oku(os.path.join(d, f)))]
+    if alanli and not any(re.search(r'sayiAlaniKoru\(\)|addEventListener\(\s*["\']wheel["\'][^\n]*(?:number|\btekerlek\b)', oku(os.path.join(d, f))) for f in urun):
+        b('düşük', 'sayi-alani-tekerlek', f'Sayı alanı var ama tekerlek koruması yok ({len(alanli)} dosya): sayfa kaydırılınca değer değişir; ortak-cati/arayuz.mjs sayiAlaniKoru()', alanli[0])
+
     # --- Evren paketi (sablonlar/evren/evren.json): ortak demo evreninin kopyası kaynağıyla aynı kalmalı. JSON'da yorum
     # olmadığı için kaynak "_kaynak" anahtarında yazar. Projeye özgü ekler kopyaya değil projenin kendi dosyasına yazılır.
     for f in F:

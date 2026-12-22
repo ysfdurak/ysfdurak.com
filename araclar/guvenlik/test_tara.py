@@ -398,6 +398,27 @@ class PortfoyAralikKurallari(unittest.TestCase):
             bozuk = kaynak.replace("SURUM = '", "SURUM = 'x", 1)
             self.assertIn('kopya-sapma', {k for k, _ in kurallar({hedef: bozuk})}, hedef)
 
+    def test_kopya_sapma_ortak_cati(self):
+        # Ortak çatı paket 2-6 (22 Aralık 2026): modül, klasik betik ve Python kopyası izlenir.
+        for ad, hedef in (('zaman.mjs', 'src/cekirdek/ortak-zaman.js'), ('arayuz.klasik.cjs', 'web/ortak-arayuz.js'), ('metin.mjs', 'lib/ortak-metin.mjs'),
+                          ('mcp-kapisi.mjs', 'server/ortak-mcp.js'), ('metin.py', 'paket/ortak_metin.py')):
+            kaynak = open(os.path.join(tara.KOK, 'sablonlar/ortak-cati', ad), encoding='utf-8').read()
+            self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({hedef: kaynak})}, hedef)
+            self.assertIn('kopya-sapma', {k for k, _ in kurallar({hedef: kaynak.replace("SURUM = '", "SURUM = 'x", 1)})}, hedef)
+
+    def test_utc_gun(self):
+        kotu = "const bugun = new Date().toISOString().slice(0, 10);\n"
+        self.assertIn('utc-gun', {k for k, _ in kurallar({'web/app.js': kotu})})
+        self.assertNotIn('utc-gun', {k for k, _ in kurallar({'tests/a.test.js': kotu, 'tools/x.mjs': kotu})})
+        self.assertNotIn('utc-gun', {k for k, _ in kurallar({'web/app.js': "const bugun = trGunu();\nconst an = new Date().toISOString();\n"})})
+
+    def test_sayi_alani_tekerlek(self):
+        alan = '<input id="n" type="number" min="1">'
+        self.assertIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/index.html': alan})})
+        self.assertIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/app.js': "el('input', { type: 'number', min: 1 })"})})
+        self.assertNotIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/index.html': alan, 'web/app.js': 'OrtakArayuz.sayiAlaniKoru();'})})
+        self.assertNotIn('sayi-alani-tekerlek', {k for k, _ in kurallar({'web/app.js': "if (c.type === 'number') x();"})})
+
     def test_kopya_proje_sabiti_serbest(self):
         sablon = open(os.path.join(tara.KOK, 'sablonlar/kurum-paketi/node/yedek.mjs'), encoding='utf-8').read()
         yerel = re.sub(r"const VARSAYILAN_DB = .*", "const VARSAYILAN_DB = join(process.env.DATA_DIR || '/data', 'kalkan.db');", sablon)
