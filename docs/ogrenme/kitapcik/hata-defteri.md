@@ -7956,6 +7956,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** istatistik, organik, indirme, ghcr, Release, SHA256SUMS, toplu indirme, doğrulama, kendi-indirmeler, arşiv penceresi
 
 ### Tanım açıldı ama sabit liste başka yerde kaldı
+**Etiket:** proje=ariza-defteri,nabiz · tarih=2026-12-22 · ciddiyet=dusuk · bulan=claude · uygulanir=hepsi
 **Nerede:** Arıza Defteri ve Nabız MCP araçları (22 Aralık 2026)
 **Ne oldu:** Tanımlar ekranıyla yeni ekipman tipi eklenebilir oldu, ama iki uygulamanın MCP araçlarında `tip` süzgeci hâlâ sabit 5 tiplik listeydi (`z.enum([...])`). Eklenen "transpalet" tipi MCP üzerinden süzülemiyordu.
 **Kök neden:** Ana veriyi düzenlenebilir yaparken "bu değerler başka nerede sabit yazılı?" araması yalnız sunucu ve arayüz kodunda yapıldı, MCP şemalarında yapılmadı.
@@ -7963,6 +7964,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** Şema tip kodunu biçimiyle denetliyor, geçerliliği servis söylüyor (ariza-defteri #58, nabiz #83).
 **Kural:** Bir listeyi düzenlenebilir yaparken listenin değerleri bütün depoda aranır (`grep -rn "'forklift', 'reach_truck'"`): şema, test verisi, belge, MCP, CSV başlığı dahil.
 **Koruma:** Otomatik değil; Tanımlar ekranına yeni liste türü eklenirken bu arama PR açıklamasına yazılır.
+**Türdeş:** Arıza Defteri ana verisini okuyan depolarda arandı: Nabız MCP'de aynı sabit liste vardı (nabiz #83); Nabız Analiz'de yok; Emanet ana veriyi okumuyor.
 **Anahtar:** sabit liste, enum, MCP, ana veri, Tanımlar, yan etki
 
 ## Arayüz

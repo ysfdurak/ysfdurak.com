@@ -17337,11 +17337,16 @@
    "sira": 718,
    "baslik": "Tanım açıldı ama sabit liste başka yerde kaldı",
    "bolum": "Belge ve içerik doğruluğu",
-   "proje": [],
-   "tarih": null,
-   "ciddiyet": null,
-   "bulan": null,
-   "uygulanir": [],
+   "proje": [
+    "ariza-defteri",
+    "nabiz"
+   ],
+   "tarih": "2026-12-22",
+   "ciddiyet": "dusuk",
+   "bulan": "claude",
+   "uygulanir": [
+    "hepsi"
+   ],
    "tekrar": false,
    "kural": "Bir listeyi düzenlenebilir yaparken listenin değerleri bütün depoda aranır (`grep -rn \"'forklift', 'reach_truck'\"`): şema, test verisi, belge, MCP, CSV başlığı dahil.",
    "koruma": "Otomatik değil; Tanımlar ekranına yeni liste türü eklenirken bu arama PR açıklamasına yazılır.",
