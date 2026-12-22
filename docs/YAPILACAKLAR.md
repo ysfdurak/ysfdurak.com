@@ -59,6 +59,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 - Zamanlanmış hoyrat testi olmayan 19 depoya sırayla yazılsın mı (öneri: Pusula, Emanet, İvme; sonra Destek, Zimmet, Nabız, Arıza; sonra statikler ve Kesit dersleri). Onay verilirse Claude yazar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
+- Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.
 - Kalkan/Zimmet/Nabız/Emanet/Arıza'da demo varsayılanı kapalıya çevrilsin mi (önce VPS `.env` ve gece yük testine demo açık ayarı).

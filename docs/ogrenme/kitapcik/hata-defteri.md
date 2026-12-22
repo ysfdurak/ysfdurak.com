@@ -7711,6 +7711,17 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 
 ## Belge ve içerik doğruluğu
 
+### Örnek risk puanında frekans, tehlikenin gerçekleşme sıklığına göre verildi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=rehber
+**Nerede:** ysfdurak.com · Fine-Kinney rehberi (TR/EN), "Risk analizi örneği" tablosu, D (akü şarj) ve F (ıslak rampa) satırları (22 Aralık 2026)
+**Ne oldu:** Akü şarj alanı 0,5×10×40 = 200, ıslak rampa 3×3×7 = 63 verilmişti. Yayımlanmış depo örneklerinde aynı tehlikeler 3×6×40 = 720 ve 3×6×7 = 126. Rampa yalnız yağmurda ıslak diye frekans 3 verilmişti; oysa frekans çalışanın o alana ne sık girdiğidir (her gün → 6).
+**Kök neden:** Puanlar örnek diye yazıldı, gerçek risk analizleriyle karşılaştırılmadı. Frekans ile olasılık karıştırıldı.
+**Nasıl yakalandı:** Kullanıcı gerçek örneklerle karşılaştırılmasını istedi; riskmatik.com (soğuk depo, 101 madde) ve findrisk.net örnekleriyle satır satır karşılaştırıldı.
+**Düzeltme:** D 3×6×40 = 720 (önlem sonrası 0,5×6×40 = 120), F 3×6×7 = 126 (önlem sonrası 42); matris çizimi ve yorum metni iki dilde güncellendi (PR #549).
+**Kural:** Rehberde örnek puan, sayı ya da süre yayımlanmadan önce en az iki gerçek kaynakla karşılaştırılır; frekans "kaza ne sık olur" değil "insan ne sık maruz kalır" diye puanlanır.
+**Koruma:** Otomatikleşmedi: puanın sahaya uygunluğu yargıdır, test yalnız iç tutarlılığı (çarpım, sınıf adı, çizim) denetler (`scripts/test_risk_matrisi.py`). Karşılaştırma iş akışı `docs/GERCEK_VERI.md`'deki gerçek veri kuralına bağlıdır.
+**Anahtar:** Fine-Kinney, frekans, olasılık, örnek puan, gerçekçilik, rehber, risk analizi
+
 ### Sitedeki durum bilgisi haftada iki kez eskidi (tekrar)
 **Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** ysfdurak.com · Yenilikler ve Rota (`src/data/rota.json`), "Nasıl çalışıyorum" (`src/data/guvence.ts`) (22 Aralık 2026)

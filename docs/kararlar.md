@@ -66,3 +66,13 @@ Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler
 ### Site haritasında tarih yalnız biliniyorsa yazılır
 - **Durum:** Her derleme bütün adreslere o anın saatini yazıyordu; hiçbir şey değişmese de "hepsi bugün değişti" görünüyordu.
 - **Karar:** `lastmod` yalnız rehberlere, ön bilgideki `updated` tarihiyle yazılır; diğer sayfalarda alan yoktur.
+
+## 22 Aralık 2026: İş etüdü rehberlerinin İngilizcesi ve Fine-Kinney örneği
+
+### Dört iş etüdü rehberi İngilizce yayında
+- **Karar (kullanıcı):** Dikim hattı vakasıyla yenilenen dört rehberin İngilizcesi de yayınlansın (17 Aralık).
+- **Uygulama:** `time-study`, `work-sampling`, `fishbone-5-whys` yeni; `yamazumi-line-balancing` yeniden yazıldı; 11 İngilizce çizim `scripts/en_ceviri.py` ile Türkçesinden üretilir; dört İngilizce form TR ile aynı sayıları verir (test). PR #374. 4 Ocak 2027 değerlendirme görevi yedi İngilizce rehberin hepsine bakar.
+
+### Fine-Kinney rehberine L tipi matris ve altı satırlık örnek
+- **Karar (kullanıcı):** Search Console sonrası açık kalan öneri uygulansın: L tipi (5×5) matris ve risk analizi örneği bölümleri (PR #375).
+- **Gerçekçilik:** Kullanıcı puanların gerçek örneklerle karşılaştırılmasını istedi. Forklift (720→120) ve raftan düşme (270) yayımlanmış örneklerle aynı; akü şarj 200→720 ve ıslak rampa 63→126 düzeltildi (PR #549). Alçak paletten koli 420 üst sınırda bırakıldı; şiddetin 7 mi 3 mü olacağı kullanıcıya soruldu.
