@@ -4998,6 +4998,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** yok: dalga planı yalnız WDL'de; ShiftFlow vardiya kapasitesini zaten kişi başı modelliyor.
 **Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
+### Günlük hacim vardiya sayısıyla ikinci kez çarpıldı, yatırım kazancı şişti
+**Etiket:** proje=Sorter Studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Sorter Studio v6 · Hızlı plan → ayrıntılı analiz → yatırım hesabı
+**Ne oldu:** Günde 50.000 ürün, 3 vardiya girilince yatırım hesabı yılda 15 milyon yerine 45 milyon parça saydı. Hatalı ayrıştırma tasarrufu ve enerji üç kat yazıldı.
+**Kök neden:** Aynı alan iki ekranda iki anlama geliyordu: dosyadan gelen iş yükü tek vardiyalık, hızlı planınki günün tamamıydı. Birim alanın adında ya da verisinde yazmıyordu.
+**Nasıl yakalandı:** Motorun yıllık parça çıktısı elle hesapla (50.000 × 300) karşılaştırıldı.
+**Düzeltme:** İş yüküne "günlük" işareti eklendi; eski kayıtlarda 12 saatten uzun hedef günlük sayılır.
+**Kural:** Ekranlar arası aktarılan her miktar birimini ve dönemini (saat, vardiya, gün, yıl) yanında taşır. Para hesabının yıllık toplamı bir testte elle hesapla karşılaştırılır.
+**Koruma:** `test/motor.test.js`: iki kaynakta da yıllık parça sayısı elle hesaba eşit.
+**Türdeş:** WDL'de yıllık hacim tek yoldan hesaplanıyor; başka depoda aranmadı.
+**Anahtar:** birim, dönem, vardiya, günlük, iki kez çarpma, yatırım, NBD
+
+### Örnek veri üreteci girilen sayıya uymadı, sonuç bir yöne kaydı
+**Etiket:** proje=Sorter Studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Sorter Studio v6 · hızlı plan veri üreteci
+**Ne oldu:** "Mağaza başına 180 çeşit" yazılınca ortalama 82 çeşit üretildi. Satır başına adet yüksek çıktı, elle toplama olduğundan ucuz göründü ve sorter haksız yere geride kaldı.
+**Kök neden:** Ağırlıklı seçim deneme sınırına takılıyor, küçük paylar sıfıra yuvarlanıp siliniyordu. Üretilen veri girdiyle hiç karşılaştırılmadı.
+**Nasıl yakalandı:** Sonuç hep aynı seçeneği öne çıkarınca satır sayısı girdiden beklenenle karşılaştırıldı.
+**Düzeltme:** Tekrarsız ağırlıklı seçim; her çeşide en az 1 adet, kalan en büyük kalan yöntemiyle.
+**Kural:** Veri üreten her işlev, ürettiğinin girilen sayıya uyduğunu testte gösterir. Karşılaştırma aracında her seçeneğin kazandığı en az bir koşul denenir; hiç kazanmayan seçenek modelin hatasına işaret sayılır.
+**Koruma:** `test/motor.test.js`: dört farklı girdide mağaza başına çeşit ve toplam adet birebir.
+**Türdeş:** Veri üreten diğer projeler (WDL, ShiftFlow, Sentetik Veri Atölyesi) bu gözle aranmadı.
+**Anahtar:** sentetik veri, üreteç, yuvarlama, ağırlıklı seçim, yanlılık, karşılaştırma
+
 ## Güvenlik ve gizlilik
 
 ### Tarayıcı demosunda motor adresi bağlantıdan değiştirilebiliyordu
