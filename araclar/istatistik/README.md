@@ -9,7 +9,7 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
 |---|---|---|
 | ghcr paket indirmesi | ghcr görünürlük denetimi (14 Aralık 2026'ya kadar manifest GET'i), elle çekilen imaj | Sayfadaki günlük döküm − o gün denetimin çalışma sayısı − `kendi-indirmeler.json` |
 | Release dosyası indirmesi | Bizim indirdiğimiz dosyalar | Birikimli sayı − `kendi-indirmeler.json` |
-| Depo klonu | Her Actions işi, her Workers Builds derlemesi | Günlük klon − o günkü iş sayısı − Workers derlemesi − elle kayıt |
+| Depo klonu | Her Actions işi (atlananlar hariç), her Workers Builds derlemesi | Günlük klon − o günkü iş sayısı − Workers derlemesi − elle kayıt. İkisi de commit başına tek check-runs isteğiyle sayılır (22 Aralık 2026) |
 | Ziyaret | Sahibin kendi gezintisi | Ayrılamaz; GitHub dışından gelen yönlendirme (glama.ai, reddit, google…) organik işarettir |
 
 **Toplu (19 Aralık 2026):** Kaynağı bilinmeyen ama kullanıcıya benzemeyen indirme ayrı sütundur, organiğe girmez.

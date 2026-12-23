@@ -80,9 +80,13 @@ def sinir_beklemesi(kod, basliklar, simdi):
 class Ag:
     """GitHub REST ve web sayfaları. Hata ayıklamak kolay olsun diye yalnız urllib."""
 
-    def __init__(self, jeton, bekle=0.05):
+    def __init__(self, jeton, bekle=0.05, en_cok_bekle=1500):
+        # 1500 sn: saatlik sınır en geç bu kadar sonra sıfırlanır; 45 dakikalık iş süresine sığar (15 dk'lık eski
+        # sınır, kota 20+ dk sonra açılacakken işi boşuna düşürüyordu; 22 Aralık 2026).
         self.jeton = jeton
         self.bekle = bekle
+        self.en_cok_bekle = en_cok_bekle
+        self.istek = 0
 
     def _iste(self, url, json_mu=True):
         basliklar = {"User-Agent": "ysfdurak-istatistik"}
@@ -91,6 +95,7 @@ class Ag:
             if self.jeton:
                 basliklar["Authorization"] = f"Bearer {self.jeton}"
         for deneme in range(3):
+            self.istek += 1
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=basliklar), timeout=30) as y:
                     govde = y.read().decode("utf-8")
@@ -102,7 +107,7 @@ class Ag:
                     continue
                 e.mesaj = hata_mesaji(e)
                 bekle = sinir_beklemesi(e.code, e.headers, time.time())
-                if bekle is not None and bekle <= 900 and deneme < 2:  # saatlik sınır doldu: 15 dk'ya kadar bekle
+                if bekle is not None and bekle <= self.en_cok_bekle and deneme < 2:  # saatlik sınır: sıfırlanana dek
                     print(f"API sınırı doldu, {int(bekle)} sn bekleniyor", file=sys.stderr)
                     time.sleep(bekle)
                     continue
@@ -170,21 +175,24 @@ def depo_topla(ag, depo, bugun, gunler):
             k["release"][f"{r['tag_name']}/{a['name']}"] = a.get("download_count", 0)
 
     # Bizim klonlarımız: Actions işleri (her iş en az bir checkout) + Workers Builds (her push'ta klonlar).
-    otomatik = {}
+    # İkisi de commit'in check-runs listesinden sayılır: koşu başına "işler" çağrısı yoğun CI gününde saatlik
+    # 5.000 isteği tüketip arşivi düşürüyordu (22 Aralık 2026). Commit başına bir istek, iki gün için bir kez.
+    otomatik, kosu_onbellek = {}, {}
     for t in gunler:
         calismalar = dene("actions", lambda: ag.api_hepsi(f"/repos/{tam}/actions/runs?created={t}&per_page=100",
                                                          "workflow_runs"), [])
-        isler, shalar = 0, set()
-        for r in calismalar:
-            isler += len(dene("işler", lambda: ag.api_hepsi(f"/repos/{tam}/actions/runs/{r['id']}/jobs?per_page=100",
-                                                         "jobs"), []))
-            shalar.add(r["head_sha"])
-        workers = 0
-        for sha in shalar:
-            kosular = dene("workers", lambda: ag.api(f"/repos/{tam}/commits/{sha}/check-runs?per_page=100"),
-                           {"check_runs": []})
-            workers += sum(1 for x in kosular.get("check_runs", [])
-                           if x.get("name", "").startswith("Workers Builds") and gun(x.get("started_at") or t) == t)
+        isler = workers = 0
+        for sha in sorted({r["head_sha"] for r in calismalar}):
+            if sha not in kosu_onbellek:
+                kosu_onbellek[sha] = dene("check-runs", lambda: ag.api_hepsi(
+                    f"/repos/{tam}/commits/{sha}/check-runs?filter=all&per_page=100", "check_runs"), [])
+            for x in kosu_onbellek[sha]:
+                if gun(x.get("started_at") or t) != t:
+                    continue
+                if (x.get("app") or {}).get("slug") == "github-actions":
+                    isler += x.get("conclusion") != "skipped"  # atlanan iş checkout yapmaz
+                elif x.get("name", "").startswith("Workers Builds"):
+                    workers += 1
         otomatik[t] = {"actions_is": isler, "workers": workers}
     k["otomatik"] = otomatik
     if hatalar:
@@ -441,12 +449,14 @@ def main(argv=None):
         return 2
     with open(a.kendi, encoding="utf-8") as f:
         kendi = json.load(f)
+    ag = Ag(jeton)
     try:
-        anlik = topla(Ag(jeton), a.bugun, kendi)
+        anlik = topla(ag, a.bugun, kendi)
     except urllib.error.HTTPError as e:  # depo listesi bile alınamadı: kaydedecek bir şey yok
         print(f"GitHub {e.code}{getattr(e, 'mesaj', '') or ' (' + str(e.reason) + ')'}. 'Bad credentials' jeton geçersiz, "
-              "'rate limit' saatlik sınır doldu (bir saat sonra yeniden çalıştırın).", file=sys.stderr)
+              f"'rate limit' saatlik sınır doldu (bir saat sonra yeniden çalıştırın). {ag.istek} istek atıldı.", file=sys.stderr)
         return 3
+    print(f"GitHub'a {ag.istek} istek atıldı (saatlik sınır 5.000).")
     os.makedirs(os.path.join(a.veri, "anlik"), exist_ok=True)
     with open(os.path.join(a.veri, "anlik", f"{a.bugun}.json"), "w", encoding="utf-8") as f:
         json.dump(anlik, f, ensure_ascii=False, indent=1, sort_keys=True)
