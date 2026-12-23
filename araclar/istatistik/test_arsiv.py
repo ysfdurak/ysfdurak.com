@@ -263,6 +263,25 @@ class TopluIndirme(unittest.TestCase):
                "v1.4.6/kurulum.exe": 4, "v1.4.6/tasinabilir.exe": 3, "v1.4.6/SHA256SUMS.txt": 3}
         self.assertEqual(arsiv.toplu_release(rel, {}), (0, 2 + 9, 1))
 
+    def test_inmemis_dosya_toplu_orneginin_onunu_kesmez(self):
+        # Aday Atölyesi v0.25.0 (22 Aralık 2026): beş dosya birer kez, Caddyfile.ornek hiç
+        rel = {"v0.25.0/Caddyfile.ornek": 0, "v0.25.0/SHA256SUMS.txt": 1, "v0.25.0/imaj.tar.gz": 1,
+               "v0.25.0/kaynak.zip": 1, "v0.25.0/compose.yml": 1, "v0.25.0/env.ornek": 1}
+        self.assertEqual(arsiv.toplu_release(rel, {}), (0, 5, 0))
+
+    def test_kullanici_tek_dosya_ve_ozetini_indirirse_organik_kalir(self):
+        # İki dosya inmiş (kurulum + SHA256SUMS), öbürleri sıfır: bir kullanıcının indirip doğrulaması olabilir
+        rel = {"v1/kurulum.zip": 1, "v1/SHA256SUMS.txt": 1, "v1/kaynak.zip": 0, "v1/imaj.tar.gz": 0}
+        self.assertEqual(arsiv.toplu_release(rel, {}), (0, 0, 2))
+
+    def test_kit_is_akislari_dogrulama_kopyasi_yukler(self):
+        # Claude oturumları yayımlanan dosyayı Release'ten değil bu kopyadan doğrular (22 Aralık 2026)
+        kok = os.path.dirname(os.path.dirname(KLASOR))
+        for ad in ("statik-kurulum-kiti.yml", "sunucu-kurulum-kiti.yml"):
+            metin = open(os.path.join(kok, ".github", "workflows", ad), encoding="utf-8").read()
+            self.assertIn("name: surum-dosyalari", metin, ad)
+            self.assertIn("upload-artifact", metin, ad)
+
     def test_elle_kayit_once_dusulur_tek_dosya_dokunulmaz(self):
         rel = {"v1/a.zip": 3, "v1/b.zip": 2, "v2/tek.vsix": 4}
         # a.zip'in birini biz indirdik: kalan 2 ve 2 → toplu 4, organik tek.vsix'in 4'ü

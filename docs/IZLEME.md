@@ -49,8 +49,9 @@ GitHub, 60 gün etkinlik olmayan depoda zamanlanmış iş akışlarını sessizc
 
 - Durumu `active` değilse (ör. `disabled_inactivity`) ya da son zamanlanmış çalışma beklenenden eskiyse (günlük iş 2 gün, haftalık 8 gün, aylık 32 gün) "⏸ Durdu: <depo · iş>" issue'su açar (etiket `durdu`), düzelince kapatır.
 - Yeni eklenen ya da zamanlaması yeni değişen iş, ilk süre dolana kadar sayılmaz.
-- **Üst üste 3 başarısız (19 Aralık 2026):** işin son 3 bitmiş çalışmasının hepsi başarısızsa (iptal ve atlanan sayılmaz) "🔴 Üst üste 3 başarısız: <depo · iş>" issue'su açılır. İş "çalışıyor" göründüğü hâlde her gece kırmızı bitiyorsa (istatistik arşivi: gizli anahtar yoktu, 15 Aralık'tan beri) eski denetim bunu görmüyordu.
-- **Gizli depolar:** envanterde türü `gizli` olan depolar (istatistik, unite-atolyesi) iş akışının kendi jetonuyla okunamaz. Depoya `IZLEME_TOKEN` gizli anahtarı (yalnız Actions read ve Metadata read) eklenirse onlar da izlenir; eklenmezse günlükte "Bakılamayan depolar" satırında adlarıyla yazar.
+- **Üst üste 3 başarısız (19 Aralık 2026):** işin son 3 bitmiş çalışmasının hepsi başarısızsa (iptal ve atlanan sayılmaz) "🔴 Üst üste 3 başarısız: <depo · iş>" issue'su açılır. İş "çalışıyor" göründüğü hâlde her gece kırmızı bitiyorsa (istatistik arşivi: gizli anahtar yoktu, 15 Aralık'tan beri) eski denetim bunu görmüyordu. İzleme işinin kendisi bu kuralın dışındadır: bulgu varken bilerek kırmızı biter, kendi geçmişini saysaydı bir daha yeşile dönemezdi.
+- **Gizli depolar:** envanterde türü `gizli` olan depolar (istatistik, unite-atolyesi) iş akışının kendi jetonuyla okunamaz. Depoya `IZLEME_TOKEN` gizli anahtarı (yalnız Actions read ve Contents read) eklenirse onlar da izlenir; eklenmezse günlükte "Bakılamayan depolar" satırında adlarıyla yazar.
+- **Dosya ana dalda yoksa (23 Aralık 2026):** `kaynak` dalına bakılır (Kesit). Oradaki zamanlanmış iş takvimde `depo@kaynak` diye yazılı olmalıdır; GitHub'ın zamanlayıcısı yalnız ana dala baktığı için başka türlü hiç başlamaz. İki dalda da yoksa iş zamanlanmış değildir ve "bakılamadı" sayılmaz.
 - Yeniden açmak: issue'daki bağlantı → **Enable workflow** → **Run workflow**.
 - Yerelde deneme: `GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs`
 
@@ -73,6 +74,7 @@ Sunucudaki bekçi (saatlik): 26 saattir hiç sentetik kayıt yoksa ntfy + e-post
   → iş akışı durdurulsa ya da GitHub'da bozulsa da fark edilir
 ```
 
+- **Sabah özeti (08:00 TR):** dünün ziyaretçi sayıları her gün aynı ntfy kanalına gider, kimse gelmese de. Gelmediyse servis ya da kanal bozuktur (`sunucu/olcum/src/gunluk.js`).
 - **Panel:** `/yonetim` ana tablosunda "Ölçüm testi" sütunu: proje başına son başarılı test (✓ 3 sa önce / ✗ 30 sa önce). Bekçi kesinti görürse tablonun üstünde uyarı çıkar: o projede sıfır ziyaret güvenilir değildir.
 - **Sayımlara karışmaz:** sentetik kayıtta kimlik yok; olay tablosuna, ziyaretçi sayısına, huniye girmez (`test/sentetik.test.js`).
 - **Sahte kayıt kesintiyi gizleyemez:** tarayıcıdan gelen kayıt yalnız iş akışının anahtarla açtığı ve 15 dakikadan yeni çalışmaya bağlıysa yazılır.

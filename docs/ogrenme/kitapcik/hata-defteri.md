@@ -52,9 +52,9 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Etiket:** proje=video-zaman-etudu · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** Video İş Etüdü 2.7.1 Windows, `MainWindow.Measure.cs` (22 Aralık 2026)
 **Ne oldu:** Paketteki demo videoları açılmadı; sesli videoda ses aktı, görüntü siyah kaldı. Aynı dosyayı Duruş ve Dosya Gezgini sorunsuz gösterdi.
-**Kök neden:** En olası neden: Windows oynatıcısının videoyu bu bilgisayarın ekran kartında donanımla çizememesi. Kesinleşmedi. CI makinesinde ekran kartı yok, orada açılıyor.
+**Kök neden:** Windows Media Player'ın ilk kurulumu bu bilgisayarda hiç tamamlanmamıştı; program ona dayanan MediaElement'i kullanıyordu. (22 Aralık'ta yazılan "ekran kartı çizemiyor" açıklaması yanlıştı; bkz. "Windows'ta video açılmıyordu: ilk açıklama yanlıştı", 23 Aralık 2026.)
 **Nasıl yakalandı:** Kullanıcının dizüstünde elle deneme; ses, WMV ve H.264 örnekleriyle daraltıldı.
-**Düzeltme:** İlk hatada yazılımsal çizime geçip bir kez yeniden dener, olmazsa hata kodunu yazar (video-zaman-etudu #67). Sorunun görüldüğü bilgisayarda henüz denenmedi.
+**Düzeltme:** İlk hatada yazılımsal çizime geçip bir kez yeniden dener, olmazsa hata kodunu yazar (video-zaman-etudu #67). Sorunu çözmedi; kalıcı düzeltme video-zaman-etudu #69.
 **Kural:** Öz-deneme bir adımı atlıyorsa bunu başarı saymaz.
 **Koruma:** `video-zaman-etudu/.github/workflows/windows.yml` öz-denemesi: video açılmazsa ya da görüntüsü yoksa kırmızı.
 **Türdeş:** Video oynatan öbür masaüstü proje Duruş'ta arandı: tarayıcı motoruyla oynatıyor, aynı videoyu açtı. Diğer depolarda bu işte aranmadı.
@@ -95,6 +95,54 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs`, Ünite Atölyesi'nde `testler/soru_denetimi.cjs` her PR'da koşar; denetimsiz yeni bankayı `tara.py` → `soru-denetimi` bulur, oran sınırı aşınca durur.
 **Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanlar düzeltildi; Ünite Atölyesi'nin ders soruları (%19–43, şans %20) yalnız ölçülüyor. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
+
+### Hâkimiyet kitabında yanlış şıklar başka türdendi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-23 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** `docs/ogrenme/kitap/projeler.json`, 3.231 soru (23 Aralık 2026)
+**Ne oldu:** "Ne olmuştu?" sorusuna tanım, tanım sorusuna hata kaydı şık olarak geliyordu (1.549 soru). Bir cevap 82 soruda yanlış olarak çıkıyordu. Bazı doğru cevaplar "(komut bloğu)" diye boş görünüyordu.
+**Kök neden:** Şık seçen kural yalnız ortak sözcüğe ve boya bakıyordu; cevabın türüne ve kaç kez kullanıldığına bakmıyordu.
+**Nasıl yakalandı:** Kitaptan 14 soru okununca.
+**Düzeltme:** Yanlışlar aynı türden ve önce aynı bölümden seçiliyor, bir cevap en çok 8 kez kullanılıyor, komut bloğunun yerine komut yazılıyor. Konuyu bilmeyen çözücü %39'dan %30'a indi (şans %25).
+**Kural:** Şıkları betik seçiyorsa cevabın türü eşleşir ve her cevabın kullanım sayısı sınırlanır.
+**Koruma:** `tools/soru-denetimi.cjs`: çözücü sınırı %34; başka türden şık ve 8'den çok kullanım testi kırmızı yapar.
+**Türdeş:** Şıkları betikle üretilen öteki banka Kesit Python sınavları; aynı gün düzeltildi. Ünite Atölyesi'ndeki kopya gizli depoda, 1 Ocak'ta yenilenecek.
+**Anahtar:** soru, şık, çeldirici, kitap, üretici
+
+### Kodu okumadan doğru çıktı bulunuyordu
+**Etiket:** proje=kesit-python, kesit-powerbi, kesit-excel, kesit-sql · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Kesit Python sınavlarının "Bu kod ne yazdırır?" soruları (23 Aralık 2026)
+**Ne oldu:** Yanlışlar doğru çıktının tek sayısı değiştirilerek üretilmişti: 48 16 / 49 16 / 48 17 / 50 16. En çok tekrar eden sayıları seçen, kod sorularının %54'ünü biliyordu (şans %25).
+**Kök neden:** `tools/gen_exams.py` her yanlışta tek parça değiştiriyordu. Üç yanlış da doğruya, birbirlerine olduğundan daha çok benziyordu.
+**Nasıl yakalandı:** Oranlar düşük çıktığı hâlde kullanıcı sorunun sürdüğünü söyledi; örnek sorular tek tek okununca. Kör çözücü bu yöntemi denemiyordu.
+**Düzeltme:** 180 kadar soru ikişerli karşıt düzene çevrildi (AB, A'B, AB', A'B'), üretici de öyle yazıyor. Oran %54'ten %35'e indi.
+**Kural:** Üretilen yanlışlarda her parça iki şıkta geçer; doğru şık ötekilerin ortalaması olmamalı.
+**Koruma:** `kor-cozucu.cjs` › `ortak`; beş Kesit deposunun `tests/soru-denetimi.cjs` testinde sınırı var.
+**Türdeş:** Bütün bankalarda ölçüldü. İngilizce Atölyesi'nin görev (%52) ve iş (%50) soruları da böyleydi; iki yanlışın hatası tek şıkta birleştirildi, %18 ve %13'e indi.
+**Anahtar:** soru, şık, çeldirici, üretici, ortak parça
+
+### İki şıklı 60 soru testte görünmüyordu
+**Etiket:** proje=kesit-istatistik · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Kesit İstatistik "Önce tahmin et" ve aktarma soruları (23 Aralık 2026)
+**Ne oldu:** 60 soru iki, 13 soru üç şıklıydı. Buna rağmen durum kaydında "her soruda dört makul şık" yazıyordu.
+**Kök neden:** Kör çözücü üçten az şıklı soruyu ölçüme almadan geçiyor, geçtiğini de söylemiyordu. Dört şık denetimi yalnız adı yazılan bankalara bakıyordu.
+**Nasıl yakalandı:** Bankadan 18 soru okununca.
+**Düzeltme:** 73 soru dört şıkla, her yanlışa ayrı gerekçeyle yeniden yazıldı. Sıra da artık içerikten türüyor.
+**Kural:** Bir ölçüm girdiyi eliyorsa elenen sayıyı da bildirir. Elenen varken "hepsi" denmez.
+**Koruma:** `kor-cozucu.cjs` › `azSik`; beş Kesit deposunda boş olması zorunlu.
+**Türdeş:** Power BI'da 35 üç şıklı boşluk sorusu bulundu, dördüncü şık eklendi. Öteki bankalarda yok.
+**Anahtar:** soru, iki şık, sessiz eleme, ölçüm
+
+### Yayındaki düzeltme kaynağa taşınmamıştı
+**Etiket:** proje=kesit-python, kesit-powerbi, kesit-istatistik · tarih=2026-12-23 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** Kesit Python ve Power BI'ın `kaynak` dalı, İstatistik'in `ecosystem_cases_v9.py` üreticisi (23 Aralık 2026)
+**Ne oldu:** Python'un indirme takılması düzeltmesi ve birkaç telefon taşması yalnız `main` dalındaydı. İstatistik üreticisinde 13 sorunun eski hâli duruyordu. Paket yeniden üretilseydi düzeltmeler geri alınacaktı.
+**Kök neden:** Acele düzeltmeler doğrudan yayın dosyasına yazılmıştı; kaynak ile yayını karşılaştıran bir denetim yok.
+**Nasıl yakalandı:** Yeni paket yayındakiyle dosya dosya karşılaştırılınca.
+**Düzeltme:** Farklar kaynağa taşındı; paket ile yayın yalnız beklenen dosyalarda ayrılıyor.
+**Kural:** Yayından önce paket, değişiklikten önceki kaynaktan üretilen paketle ve yayındakiyle karşılaştırılır. Beklenmeyen fark önce kaynağa taşınır.
+**Koruma:** Henüz otomatik değil: karşılaştırma iki dalı birden derlemeyi gerektiriyor. Haftalık bir iş olarak eklenebilir.
+**Türdeş:** Kesit SQL'de `kaynak` ile `main` aynı içerik dosyalarını taşıyor, fark yok.
+**Anahtar:** kaynak dalı, yayın dalı, üretici, geri alma
 
 ### Kesit Excel'de doğru cevap neredeyse hep B şıkkındaydı
 **Etiket:** proje=kesit-excel, kesit-istatistik · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi

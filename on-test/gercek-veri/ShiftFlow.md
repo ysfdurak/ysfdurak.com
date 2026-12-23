@@ -4,5 +4,6 @@
 **Kaynak:** 606 gerçek Excel dosyası, 1.017 sayfa.
 **Bağımsız doğru:** ayrı yazılmış Excel okuyucusu ve dosyanın kendi toplamı.
 **Bulunan:** 193 sayfada bölüm ortasındaki toplamlar ve bölge satırları uyarısız kalıyordu; başlıksız listede ilk veri satırı sütun adı oluyordu. Düzeltildi.
-**Açık kalan:** Windows kurulumunda elle deneme.
-**İngilizce ve masaüstü (22 Aralık 2026):** ABD kaynaklı 533 CSV (pandas ile karşılaştırma): farklı okunan sütun 638 → 2 (ikisi tek başına çözülemeyen tarih). Masaüstü penceresi İngilizcede 100 gerçek dosyayla sürüldü; sayı, tarih, başlık ve Excel çıktısındaki Türkçe kalıntılar düzeltildi (#55). Windows kurulumunda denenmedi.
+**İngilizce ve masaüstü (22 Aralık 2026):** ABD kaynaklı 533 CSV (pandas ile karşılaştırma): farklı okunan sütun 638 → 2 (ikisi tek başına çözülemeyen tarih). Masaüstü penceresi İngilizcede 100 gerçek dosyayla sürüldü; sayı, tarih, başlık ve Excel çıktısındaki Türkçe kalıntılar düzeltildi (#55).
+**Gerçek Windows, TR ve EN (23 Aralık 2026):** TR: İzmir Büyükşehir askıda fatura verisi, 22.479 satır; ilçe toplamları bağımsız hesapla aynı. EN: İngiltere perakende satışları, 84.711 satır; sonuç doğru, 12 Türkçe kalıntı düzeltildi (#59).
+**Düzeltilmiş paket, gerçek Windows, EN (23 Aralık 2026):** aynı 84.711 satır; 12 kalıntı gitmiş, pivot toplamı 740.286 doğru. Üç yeni kalıntı bulundu: ekranda "Genel Toplam", dosya adında "Akşam", iletide "84.711 rows". Düzeltildi (#60); düzeltme testle ve CI'da denendi, bilgisayarda yeniden açılmadı.

@@ -309,7 +309,7 @@ def tara(d, audit=False):
         if f.endswith(('.js', '.json', '.mjs', '.ts', '.tsx', '.html')) and not re.search(r'(^|/)(tests?|testler|docs/ogrenme|sablonlar)/|package', f):
             soru += min(len(SORU_SIK.findall(s)), len(SORU_DOGRU.findall(s)))
     if soru >= 40 and not any(f.endswith('kor-cozucu.cjs') for f in F):
-        b('orta', 'soru-denetimi', f'Çoktan seçmeli soru bankası var (en az {soru} soru) ama kör çözücü denetimi yok (şablon: sablonlar/soru-denetimi)')
+        b('orta', 'soru-denetimi', f'Çoktan seçmeli soru bankası var (en az {soru} soru) ama kör çözücü denetimi yok (şablon: sablonlar/soru-denetimi, kurallar: docs/SORU_YAZMA_KURALLARI.md)')
     hareketli = [f for f, s in css.items() if re.search(r'@keyframes|animation\s*:|scroll-behavior\s*:\s*smooth', s)]
     if hareketli and not any('prefers-reduced-motion' in s for s in metin.values()):
         b('düşük', 'azaltilmis-hareket', 'Animasyon var ama prefers-reduced-motion yok (hareket hassasiyeti olan kullanıcı)', hareketli[0])
@@ -490,6 +490,33 @@ def tara(d, audit=False):
             continue
         if re.search(r'\?\s*\w+\s*:\s*\[\s*os\.homedir\(\)\s*\]', oku(os.path.join(d, f))):
             b('orta', 'mcp-ev-klasoru', 'MCP sunucusu klasör verilmezse ev klasörünün tamamını izinli sayıyor; klasör yoksa dosya erişimi kapalı olsun', f)
+
+    # --- uvicorn bağlantı sınırı (Emanet, gece yük testi 19-22 Aralık 2026; hata defteri "Boştaki bağlantılar 200'lük
+    # sınırı doldurdu"): limit_concurrency iş değil AÇIK BAĞLANTI sayar, boştaki keep-alive bağlantısı da sayılır. Düşük
+    # sınır dolunca sağlık denetimi dahil her istek 503 alır. Yoğunluk iş kapısıyla sınırlanır (sablonlar/python-servis/
+    # servis/kapi.py); bağlantı sınırı en az 1000 olur. Sabit sayı ya da ortam değişkeninin sabit varsayılanı denetlenir; işlevle hesaplanan değer geçer.
+    for f in F:
+        if f.startswith(ATLA) or not f.endswith('.py') or '/test' in '/' + f:
+            continue
+        for m in re.finditer(r'limit_concurrency\s*=\s*(?:int\(\s*os\.environ\.get\(\s*["\'][^"\']+["\']\s*,\s*["\'](\d+)["\']\s*\)\s*\)|(\d+))', oku(os.path.join(d, f))):
+            deger = m.group(1) or m.group(2)
+            if int(deger) < 1000:
+                b('orta', 'baglanti-siniri', f'uvicorn limit_concurrency={deger} boştaki bağlantıları da sayar, dolunca her istek 503 alır; yoğunluğu iş kapısıyla sınırla (sablonlar/python-servis/servis/kapi.py), bağlantı sınırını en az 1000 yap', f)
+                break
+
+    # --- openpyxl grafiği: eksende "delete" yazılmazsa gerçek Excel ay adlarını ve tutarları göstermez, LibreOffice gösterir
+    # (Bütçe Power Query şablonu, 23 Aralık 2026).
+    cizen = [f for f in F if f.endswith('.py') and not f.startswith(ATLA + ('tests/', 'test/')) and '/tests/' not in f
+             and re.search(r'^\s*(?:from openpyxl\.chart|import openpyxl\.chart)', oku(os.path.join(d, f)), re.M)]
+    if cizen and not any(re.search(r'\.delete\s*=\s*False', oku(os.path.join(d, f))) for f in F if f.endswith('.py')):
+        b('orta', 'grafik-ekseni', 'openpyxl grafiğinde eksen açıkça açılmamış: gerçek Excel eksen yazılarını göstermez; x_axis.delete = False ve y_axis.delete = False yaz', cizen[0])
+
+    # --- Dosyaya yazılan formülde SUMPRODUCT(MAX(dizi)): gerçek Excel içteki MAX'ı dizi saymaz, sonuç sessizce yanlış çıkar;
+    # LibreOffice doğru hesaplar (Bütçe Power Query şablonu, 23 Aralık 2026: 7 kalem yerine 0).
+    for f in F:
+        if f.endswith(('.py', '.js', '.mjs', '.cjs', '.ts', '.vba', '.bas')) and not f.startswith(ATLA + ('tests/', 'test/')) and '/test' not in '/' + f:
+            if re.search(r'["\'`=\-+(]SUMPRODUCT\((?:MAX|MIN|IF)\(\(', oku(os.path.join(d, f))):
+                b('orta', 'dizi-formulu', 'SUMPRODUCT(MAX(dizi)) gerçek Excel\'de dizi hesaplanmaz, sonuç yanlış çıkar: dizi formülü yaz (openpyxl ArrayFormula, VBA FormulaArray)', f)
 
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak

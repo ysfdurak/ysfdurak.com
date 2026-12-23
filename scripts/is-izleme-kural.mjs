@@ -13,6 +13,15 @@ export function ustUsteBasarisiz(calismalar, n = 3) {
   return { adet: n, ilk: biten[n - 1].created_at, son: biten[0].created_at, url: biten[0].html_url };
 }
 
+// İzlemenin kendisi bu denetime girmez (23 Aralık 2026): bulgu varken bilerek kırmızı biter, yani kendi geçmişi "üst üste
+// başarısız" görünür. Bunu bulgu sayınca yine kırmızı bitiyor ve tek bulgusu kendisi olduğu hâlde bir daha yeşile dönemiyordu.
+// Çökerse GitHub e-postası haber verir; kendi çöküşünü zaten kendisi bildiremez.
+export const KENDISI = 'ysfdurak.com is-izleme.yml';
+
+export function ustUsteSorunu(depo, yol, calismalar) {
+  return `${depo} ${yol.split('/').pop()}` === KENDISI ? null : ustUsteBasarisiz(calismalar);
+}
+
 // Takvim dışı zamanlama (21 Aralık 2026): zamanlanmış işler sunucudaki tetikçiyle başlar (sunucu/tetik/takvim.txt).
 // Takvime yazılmamış iş GitHub'ın zamanlayıcısına kalır ve saatlerce geç koşar; istatistik arşivi bu yüzden günün
 // kaydını ertesi güne yazdı, Zimmet'in aylık durum.yml'si de takvimde yoktu. Çalıştığı için gecikme denetimi görmez.
@@ -24,6 +33,21 @@ export function takvimOku(metin) {
     if (p.length >= 7) ciftler.add(`${p[5]} ${p[6]}`);
   }
   return ciftler;
+}
+
+// İş akışı dosyası nerede (23 Aralık 2026)? GitHub, silinmiş ya da yalnız bir dalda duran iş akışlarını da listeler. Ana
+// dalda dosyanın bulunmaması (404 → null) "okuyamadım" değildir; yalnız yetki ya da sınır hatası (403 → undefined) öyledir.
+// Ayrım yokken altı açık depo her gün "bakılamadı" diye yazıldı, Kesit'in `kaynak` dalındaki aylık işlerinin hiç
+// başlamadığı da görülmedi. Ana dalda yoksa `kaynak` dalına bakılır; orada da yoksa iş zamanlanmış değildir (yer: 'yok').
+export const EK_DAL = 'kaynak';
+
+export async function dosyaBul(oku, depo, yol) {
+  const ana = await oku(depo, yol, '');
+  if (ana) return { yer: 'ana', takvimAdi: depo, icerik: ana };
+  if (ana === undefined) return { yer: 'okunamadi' };
+  const ek = await oku(depo, yol, EK_DAL);
+  if (ek) return { yer: EK_DAL, takvimAdi: `${depo}@${EK_DAL}`, icerik: ek };
+  return { yer: ek === undefined ? 'okunamadi' : 'yok' };
 }
 
 // saglik-kontrolu.yml bilerek takvimde yok: sunucuyu dışarıdan izler, sunucu düşerse tetiklenemezdi.

@@ -16,7 +16,8 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
 - *Paket:* Aynı gün paketlerin yarısından çoğu (en az 3) birden indirildiyse o günün bütün indirmeleri toplu sayılır
   (20 Aralık 2026; önce yalnız en küçük sayı düşülüyordu). Bir kullanıcı bir ürünü çeker; bütün imajları birden çeken bizim bir oturumumuz ya da tarayıcı bottur.
 - *Release:* Bir sürümün bütün dosyalarının (SHA256SUMS dahil) en az birer kez indirilmesi doğrulama izidir; etiket başına
-  en küçük sayı her dosyada toplu sayılır. Tek dosyalı sürümde örüntü ayırt edilemez.
+  en küçük sayı her dosyada toplu sayılır. Hiç inmemiş dosya örüntüyü bozmaz: SHA256SUMS dahil en az üç dosya indiyse
+  inenlerin en küçüğü toplu sayılır (22 Aralık 2026). Tek dosyalı sürümde örüntü ayırt edilemez.
 - *Denetim kuralı* (`kurallar`) paketin bütün 30 günlük dökümüne uygulanır, yalnız arşivin tuttuğu günlere değil.
 
 Kalan "organik" hâlâ üst sınırdır. Gerçek ilginin en güvenilir işareti yıldız ve GitHub dışından gelen yönlendirmedir.
@@ -45,6 +46,9 @@ Bir Release dosyasını, imajı ya da depoyu kendin indirdiysen `kendi-indirmele
 ```
 
 `tur`: `paket` (hedef: paket adı), `release` (hedef: `<depo>/<etiket>/<dosya>`), `klon` (hedef: depo adı).
+
+Yayımlanan bir sürümü doğrulamak için Release'ten indirmek yerine kit iş akışının kopyasını kullan (indirme sayılmaz, 14 gün durur):
+`gh run download <koşu> -R ysfdurak/<depo> -n surum-dosyalari`.
 
 ## Deneme
 

@@ -12,12 +12,12 @@
 
 const EPOSTA = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
-/** @returns {{ kanallar: string[], haberVer: (metin: string) => Promise<void> }} */
+/** @returns {{ kanallar: string[], haberVer: (metin: string, ek?: { tikla?: string }) => Promise<number> }}  haberVer kaç kanala ulaştığını döner */
 export function haberci(ortam, { getir = fetch, gunluk = console } = {}) {
   const gorevler = [];
   if (/^https:\/\//.test(ortam.KURULUM_HABER_URL || '')) {
-    gorevler.push(['ntfy', async (metin) => {
-      const r = await getir(ortam.KURULUM_HABER_URL, { method: 'POST', body: metin, signal: AbortSignal.timeout(5000) });
+    gorevler.push(['ntfy', async (metin, { tikla } = {}) => {
+      const r = await getir(ortam.KURULUM_HABER_URL, { method: 'POST', body: metin, ...(tikla ? { headers: { Click: tikla } } : {}), signal: AbortSignal.timeout(5000) });
       if (!r.ok) throw Error(`ntfy ${r.status}`);
     }]);
   }
@@ -30,7 +30,7 @@ export function haberci(ortam, { getir = fetch, gunluk = console } = {}) {
         body: JSON.stringify({
           from: kimden,
           to: kime,
-          subject: metin.slice(0, 150),
+          subject: metin.split('\n')[0].slice(0, 150),
           text: `${metin}\n\nAyrıntı: https://olcum.ysfdurak.com/yonetim\n`,
         }),
         signal: AbortSignal.timeout(8000),
@@ -41,9 +41,10 @@ export function haberci(ortam, { getir = fetch, gunluk = console } = {}) {
   }
   return {
     kanallar: gorevler.map(([ad]) => ad),
-    haberVer: async (metin) => {
-      const s = await Promise.allSettled(gorevler.map(([, f]) => f(metin)));
+    haberVer: async (metin, ek) => {
+      const s = await Promise.allSettled(gorevler.map(([, f]) => f(metin, ek)));
       s.forEach((x, i) => { if (x.status === 'rejected') gunluk.error(`Haber (${gorevler[i][0]}) gönderilemedi:`, x.reason?.message); });
+      return s.filter((x) => x.status === 'fulfilled').length;
     },
   };
 }

@@ -657,6 +657,44 @@ class McpEvKlasoru(unittest.TestCase):
         self.assertNotIn('mcp-ev-klasoru', self.kodlar("const ROOTS = args.map(r => path.resolve(r));\nconst ayar = path.join(os.homedir(), '.sirdas');"))
 
 
+class BaglantiSiniri(unittest.TestCase):
+    """Hata defteri "Boştaki bağlantılar 200'lük sınırı doldurdu, Emanet her isteğe 503 verdi" (23 Aralık 2026)."""
+    def kodlar(self, govde):
+        return [k for k, _ in kurallar({'servis/__main__.py': govde, 'README.md': 'x'})]
+
+    def test_dusuk_sabit_sinir_yakalanir(self):
+        for g in ('uvicorn.run(app, limit_concurrency=200)', 'uvicorn.run(app, timeout_keep_alive=5, limit_concurrency = 64)',
+                  'uvicorn.run(app, limit_concurrency=int(os.environ.get("EMANET_ESZAMANLI", "200")))'):
+            self.assertIn('baglanti-siniri', self.kodlar(g), g)
+
+    def test_yuksek_ya_da_ortamdan_gelen_sinir_ve_test_temiz(self):
+        for g in ('uvicorn.run(app, limit_concurrency=4000)', 'uvicorn.run(app, limit_concurrency=kapi.baglanti_siniri())'):
+            self.assertNotIn('baglanti-siniri', self.kodlar(g), g)
+        self.assertNotIn('baglanti-siniri', [k for k, _ in kurallar({'tests/test_eski.py': 'Config(app, limit_concurrency=64)'})])
+
+
+class GrafikEkseni(unittest.TestCase):
+    """Hata defteri "Gerçek Excel'de grafik eksen yazıları görünmüyordu" (23 Aralık 2026)."""
+    def test_ekseni_acmayan_grafik_yakalanir(self):
+        self.assertIn('grafik-ekseni', [k for k, _ in kurallar({'rapor.py': 'from openpyxl.chart import BarChart\nws.add_chart(BarChart())\n'})])
+
+    def test_ekseni_acan_ve_test_dosyasi_temiz(self):
+        for D in ({'rapor.py': 'from openpyxl.chart import BarChart\nc = BarChart()\nc.x_axis.delete = False\nc.y_axis.delete = False\n'},
+                  {'tests/test_rapor.py': 'from openpyxl.chart import BarChart\n'}, {'okuma.py': 'from openpyxl import load_workbook\n'}):
+            self.assertNotIn('grafik-ekseni', [k for k, _ in kurallar(D)])
+
+
+class DiziFormulu(unittest.TestCase):
+    """Hata defteri "Üst üste aleyhte ay gerçek Excel'de hep sıfırdı" (23 Aralık 2026)."""
+    def test_sumproduct_icinde_max_yakalanir(self):
+        self.assertIn(('dizi-formulu', 'sablon.py'), kurallar({'sablon.py': 'ws["A1"] = f"=IF(B1=1,C1-SUMPRODUCT(MAX((1-{x})*{y})))"\n'}))
+
+    def test_dizi_formulu_ve_test_dosyasi_temiz(self):
+        for D in ({'sablon.py': 'ws["A1"] = ArrayFormula("A1", "=MAX((1-B1:B9)*C1:C9)")\n# eskiden SUMPRODUCT(MAX(dizi)) idi\n'},
+                  {'tests/test_x.py': 'R = "=SUMPRODUCT(MAX((A1:A3)*1))"\n'}):
+            self.assertNotIn('dizi-formulu', [k for k, _ in kurallar(D)])
+
+
 class SoruDenetimi(unittest.TestCase):
     """Hata defteri "Soruların cevabı şıkların biçiminden anlaşılıyordu" (22-23 Aralık 2026)."""
     BANKA = 'const Q = [' + ','.join('{q: "s%d", options: ["a%d", "b"], correct: 0}' % (i, i) for i in range(45)) + '];\n'

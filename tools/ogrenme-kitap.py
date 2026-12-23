@@ -75,21 +75,38 @@ def kisa(t, n=220):
 def KOK(s):
     return frozenset(w[:5] for w in re.findall(r"\w{4,}", s.lower()))
 
-def celdiriciler(soru, dogru, ayni, diger, rnd):
-    """Soruyla ortak sözcüğü doğru cevap kadar olan, boyu yakın üç cevap seçer.
+def sik(t):
+    """Şık metni: komut bloğunun yerine komutun kendisi yazılır, "Koruma:" notu çıkar (yalnız kurallarda durduğu için ele veriyordu)."""
+    def komut(m):
+        satirlar = [x.strip() for x in m.group(1).splitlines()[1:] if x.strip() and not x.strip().startswith("#")]
+        return " " + "; ".join(satirlar[:3]) + " "
+    t = re.sub(r"```(.*?)```", komut, t, flags=re.S)
+    return kisa(re.split(r"\s\**Koruma:", t)[0])
+
+def sinif(unite, t):
+    """Aynı türden cevaplar birbirine çeldirici olur: hata kaydı, defter kuralı, tanım."""
+    return "oldu" if t.startswith("Ne oldu") else "kural" if unite == "Hata defteri" else "genel"
+
+kullanim = {}
+def celdiriciler(soru, dogru, bolum, havuz, rnd):
+    """Aynı türden, soruyla ortak sözcüğü doğru cevap kadar olan, boyu yakın üç cevap seçer.
 
     Rastgele seçilince doğru cevap, soruyla aynı şeyden söz eden tek şık oluyordu: konuyu bilmeyen
     çözücü 3.107 sorunun %77'sini biliyordu (22 Aralık 2026). Doğruya çok benzeyen cevap ikinci doğru
-    olabileceği için alınmaz."""
+    olabileceği için alınmaz. 23 Aralık 2026: 3.231 sorunun 1.549'unda en az bir yanlış başka türdendi ("ne
+    olmuştu?" sorusunda tanım) ve bir cevap 82 soruda yanlış olarak çıkıyordu; tür süzgeci ve kullanım sınırı eklendi."""
     ks, kd = KOK(soru), KOK(dogru)
     hedef = len(ks & kd)
     puan = []
-    for t in dict.fromkeys(ayni + diger):
+    for t, b in havuz.items():
+        n = kullanim.get(t, 0)
+        if t == dogru or n >= 8:
+            continue
         kt = KOK(t)
         if len(kt & kd) > 0.5 * max(1, min(len(kt), len(kd))):
             continue
         boy = min(len(t), len(dogru)) / max(len(t), len(dogru), 1)
-        puan.append((min(len(ks & kt), hedef + 1) + 1.5 * boy + (0.4 if t in ayni_kume(ayni) else 0) + rnd.random() * 0.6, t))
+        puan.append((2.5 * min(len(ks & kt), hedef + 1) + 1.5 * boy + (0.9 if b == bolum else 0) - 0.25 * n + rnd.random() * 0.4, t))
     puan.sort(reverse=True)
     # Doğru şık boyuna göre her sıraya eşit düşsün. Yalnız en yakın üçü alınınca doğru şık soruların
     # %34'ünde en kısa, %11'inde en uzun çıkıyordu: uzunluk yine ipucuydu (23 Aralık 2026).
@@ -97,14 +114,10 @@ def celdiriciler(soru, dogru, ayni, diger, rnd):
     kisalar = [t for _, t in puan if len(t) <= len(dogru)]
     u = rnd.randrange(4)
     sec = uzunlar[:u] + kisalar[:3 - u]
-    return sec + [t for _, t in puan if t not in sec][:3 - len(sec)]
-
-_kume = {}
-def ayni_kume(ayni):
-    k = id(ayni)
-    if k not in _kume:
-        _kume.clear(); _kume[k] = set(ayni)
-    return _kume[k]
+    sec += [t for _, t in puan if t not in sec][:3 - len(sec)]
+    for t in sec:
+        kullanim[t] = kullanim.get(t, 0) + 1
+    return sec
 
 
 projeler_uniteler = []
@@ -114,7 +127,13 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
     sorular, bosluklar, ozet, kartlar, ciftler = [], [], [], [], []
     bankalar = [json.loads(y.read_text(encoding="utf-8")) for y in yollar if y.exists()]
     kitapcikli = any(any("ozet" in s for s in b["sorular"]) for b in bankalar)
-    tum_kisa = [(s["unite"], kisa(s["cevap"])) for b in bankalar for s in b["sorular"] if s["tur"] != "bosluk"]
+    havuz = {}
+    for b in bankalar:
+        ad = {u["id"]: u["ad"] for u in b["uniteler"]}
+        for s in b["sorular"]:
+            if s["tur"] != "bosluk":
+                t = sik(s["cevap"])
+                havuz.setdefault(sinif(ad[s["unite"]], t), {}).setdefault(t, (s["unite"], s.get("bolum")))
     rnd = random.Random(baslik)
     for b in bankalar:
         kitapcik = any("ozet" in s for s in b["sorular"])
@@ -165,11 +184,12 @@ for baslik, depo, yollar, ortak_mi in BANKALAR:
                     sec = list(s["secenekler"]); dogru = sec.index(s["cevap"])
                     bosluklar.append({"cumle": s["soru"].replace("___", "____"), "cevap": s["cevap"], "celdiriciler": [x for x in sec if x != s["cevap"]][:2]})
                 else:
-                    dogru_m = kisa(s["cevap"])
-                    ayni = [t for (uid, t) in tum_kisa if uid == u["id"] and t != dogru_m]
-                    diger = [t for (uid, t) in tum_kisa if uid != u["id"] and t != dogru_m]
-                    rnd.shuffle(ayni); rnd.shuffle(diger)
-                    sec = [dogru_m] + celdiriciler(s["soru"], dogru_m, ayni, diger, rnd)
+                    dogru_m = sik(s["cevap"])
+                    grup = havuz[sinif(u["ad"], dogru_m)]
+                    if len(grup) < 12:  # küçük ünitede tür süzgeci üç şık bulamaz
+                        grup = {t: b_ for g in havuz.values() for t, b_ in g.items()}
+                    sec = [dogru_m] + celdiriciler(s["soru"], dogru_m, (s["unite"], s.get("bolum")), grup, rnd)
+                    assert len(set(sec)) == 4, s["id"]
                     rnd.shuffle(sec); dogru = sec.index(dogru_m)
                 konu = f"{u['ad']} › {s['bolum']}" if kitapcik else u["ad"]
                 sorular.append({"id": s["id"], "konu": f"{konu} · {TUR[s['tur']]}", "soru": s["soru"], "secenekler": sec, "dogru": dogru,

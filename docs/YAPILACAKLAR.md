@@ -18,7 +18,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 3. Sunucu (VPS)
 
-- **Güncelleyiciyi son kez elle kur** (22 Aralık; bundan sonra güncelleyici kendini de günceller, gece takvimi de kendiliğinden kurulur): `cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh`. Kontrol: `sudo ysf-guncelle durum` çıktısında "TAKVİM … kuruldu" satırı (en geç 5 dakika sonra).
 
 Öteki kurulumlar kendiliğinden (`ysf-guncelle`, 21 Aralık 2026): birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir.
 
@@ -31,7 +30,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Video İş Etüdü:** düzeltme ana dalda (video-zaman-etudu #67), paketi GitHub Actions'tan indirildi. Bu dizüstünde demo videosunun açılıp açılmadığı denenecek; açılmazsa iletinin sonundaki hata kodu gerekli.
+Bekleyen iş yok (23 Aralık 2026).
 
 ## 6. Telefonda (Android)
 
@@ -58,6 +57,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 8. Karar bekleyen
 
+- Rota'da Yordam, Damla ve Tatbikat için "Kapsam belgesi hazırlandı" yazıyor ama belge bulunamadı (23 Aralık): not "Fikir aşamasında" olarak düzeltilsin mi? Onay gelince Claude yapar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
@@ -74,4 +74,4 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Turnstile (demo kötüye kullanılırsa): Cloudflare → Turnstile → site anahtarı; Claude formlara ekler.
 - İvme kurum kitine haber adresi: `KURULUM_HABER_URL` (ntfy).
 - Nabız ve Arıza'yı bir iPhone'da birine denetmek.
-- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` ve `D:\İndirilenler\claude_win_test` klasörleri silinebilir (ikincisinde eski Otopano eklentisinin yedeği `Otopano_onceki.xlam` var). Video İş Etüdü'ndeki `E-01 gercek-etiketleme` etüdü Claude'un denemesidir, silinebilir.
+- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` ve `D:\İndirilenler\claude_win_test` klasörleri silinebilir (ikincisinde eski Otopano eklentisinin yedeği `Otopano_onceki.xlam` var). Video İş Etüdü'ndeki `E-01 gercek-etiketleme` ve `E-02 kaldirma_1` etütleri, Duruş'taki "Claude test (silinebilir)" kaydı Claude'un denemesidir, silinebilir.

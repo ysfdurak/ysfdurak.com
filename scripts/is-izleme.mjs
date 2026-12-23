@@ -6,7 +6,7 @@
 // Yerelde deneme (issue açmaz, gh CLI ile okur):  GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { ustUsteBasarisiz, takvimOku, takvimdeYok } from './is-izleme-kural.mjs';
+import { dosyaBul, ustUsteSorunu, takvimOku, takvimdeYok } from './is-izleme-kural.mjs';
 
 const SAHIP = 'ysfdurak';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -21,9 +21,10 @@ const DEPOLAR = ['ysfdurak.com', ...readFileSync(new URL('../araclar/guvenlik/de
 
 const TAKVIM = takvimOku(readFileSync(new URL('../sunucu/tetik/takvim.txt', import.meta.url), 'utf8'));
 
+// Dönüş: null = yok (404), undefined = okunamadı (403: yetki ya da istek sınırı).
 const gh = async (yol, secenek = {}) => {
   if (process.env.GH_CLI && !secenek.method) {
-    try { return JSON.parse(execFileSync('gh', ['api', yol], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return null; }
+    try { return JSON.parse(execFileSync('gh', ['api', yol], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })); } catch (e) { return /HTTP 404/.test(String(e.stderr)) ? null : undefined; }
   }
   const r = await fetch(`https://api.github.com${yol}`, {
     ...secenek,
@@ -32,7 +33,7 @@ const gh = async (yol, secenek = {}) => {
   if (r.status === 404) return null;
   // Okuma isteğinde 403: jeton o depoya ya da yola yetkili değil (19 Aralık 2026: IZLEME_TOKEN yalnız Actions read ile
   // oluşturulunca iş akışı dosyasını okuyamadı ve bütün izleme çöktü). Depo "bakılamayan" sayılır, öteki depolar sürer.
-  if (r.status === 403 && !secenek.method) return null;
+  if (r.status === 403 && !secenek.method) return undefined;
   if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${yol}: ${(await r.text()).slice(0, 200)}`);
   return r.status === 204 ? null : r.json();
 };
@@ -55,15 +56,16 @@ for (const depo of DEPOLAR) {
   if (!liste) { bakilamayan.push(depo); continue; }
   for (const wf of liste.workflows || []) {
     if (!wf.path?.startsWith('.github/workflows/')) continue;
-    const icerik = await gh(`/repos/${SAHIP}/${depo}/contents/${wf.path}`);
-    if (!icerik) { if (!bakilamayan.includes(depo)) bakilamayan.push(depo); continue; }
+    const { yer, takvimAdi, icerik } = await dosyaBul((d, y, dal) => gh(`/repos/${SAHIP}/${d}/contents/${y}${dal ? `?ref=${dal}` : ''}`), depo, wf.path);
+    if (yer === 'okunamadi') { if (!bakilamayan.includes(depo)) bakilamayan.push(depo); continue; }
+    if (yer === 'yok') continue;   // silinmiş ya da eski deneme dalında kalmış: zamanlaması yok
     const metin = icerik?.content ? Buffer.from(icerik.content, 'base64').toString('utf8') : '';
     const cronlar = [...metin.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
     if (!cronlar.length) continue;
     bakilan++;
     const ad = `${depo} · ${wf.name}`;
-    if (takvimdeYok(TAKVIM, depo, wf.path)) sorunlar.push({ ad: `${ad} · takvimde yok`, url: wf.html_url, baslik: `⏰ Takvimde yok: ${ad}`,
-      neden: `zamanlanmış ama sunucu/tetik/takvim.txt'te satırı yok; GitHub'ın saatlerce geciken zamanlayıcısına kalıyor. Takvime "dakika saat gün ay haftagünü ${depo} ${wf.path.split('/').pop()}" satırını ekle, sunucuda bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh çalıştır.` });
+    if (takvimdeYok(TAKVIM, takvimAdi, wf.path)) sorunlar.push({ ad: `${ad} · takvimde yok`, url: wf.html_url, baslik: `⏰ Takvimde yok: ${ad}`,
+      neden: `zamanlanmış ama sunucu/tetik/takvim.txt'te satırı yok; GitHub'ın saatlerce geciken zamanlayıcısına kalıyor. Takvime "dakika saat gün ay haftagünü ${takvimAdi} ${wf.path.split('/').pop()}" satırını ekle, sunucuda bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh çalıştır.` });
     if (wf.state !== 'active') {
       sorunlar.push({ ad, url: wf.html_url, neden: wf.state === 'disabled_inactivity' ? '60 gün etkinlik olmadığı için GitHub kapattı' : `durum: ${wf.state}` });
       continue;
@@ -80,7 +82,7 @@ for (const depo of DEPOLAR) {
     const yeni = (Date.now() - new Date(wf.updated_at || wf.created_at).getTime()) / 864e5 < sinir; // yeni eklenen ya da zamanlaması yeni değişen iş
     // Üst üste başarısız (19 Aralık 2026): iş çalışıyor ama her seferinde kırmızı bitiyor (istatistik arşivi dört gece).
     const son = await gh(`/repos/${SAHIP}/${depo}/actions/workflows/${wf.id}/runs?status=completed&exclude_pull_requests=true&per_page=10`);
-    const kirmizi = ustUsteBasarisiz(son?.workflow_runs);
+    const kirmizi = ustUsteSorunu(depo, wf.path, son?.workflow_runs);
     if (kirmizi) sorunlar.push({ ad: `${ad} · üst üste başarısız`, url: kirmizi.url, baslik: `🔴 Üst üste ${kirmizi.adet} başarısız: ${ad}`,
       neden: `son ${kirmizi.adet} çalışmanın hepsi başarısız (${kirmizi.ilk.slice(0, 10)} – ${kirmizi.son.slice(0, 10)}). Son çalışmanın günlüğünü aç; gizli anahtar, izin ya da bağımlılık eksikliği en sık neden.` });
     if (gun > sinir && !yeni) sorunlar.push({ ad, url: wf.html_url, neden: run ? `son çalışma (zamanlanmış ya da tetikçi) ${Math.floor(gun)} gün önce (beklenen en çok ${sinir} gün)` : 'hiç zamanlanmış çalışma yok' });
