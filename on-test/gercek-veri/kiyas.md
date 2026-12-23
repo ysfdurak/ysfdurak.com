@@ -15,3 +15,4 @@
 **Açık kalan:** 70 MB'lık iki dosya yaklaşık 2 dakika sürüyor.
 **İngilizce ve masaüstü (22 Aralık 2026):** 25 gerçek dosya çifti İngilizcede temiz. ABD tarihli CSV ile Excel karşılaştırması düzeltildi (#41).
 **Aylar ekranı (0.6.0, kiyas #43):** 795 kalemlik gerçek listeye yerleştirilen 826 sıçramanın 825'i bulundu; Dünya Bankası aylık emtia fiyatlarında Mart 2022'nin sıçramaları (ayçiçek yağı, kömür, nikel) öne çıktı. Canlıda örnek veriyle denendi.
+**Büyük veri (23 Aralık 2026):** 84.711 ve 254.133 satır karşılaştırıldı: silinen, eklenen, değişen 1.500'er kayıt tam bulundu, toplamlar aynı, satırlar karışıkken de. Süre 20 saniye, hata yok.

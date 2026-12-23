@@ -6,3 +6,4 @@
 **Bulunan:** model %15–29, yayın %20–36: aynı mertebe. Teste girdi.
 **Açık kalan:** model işe giriş çıkışı hesaplamaz; çok yüksek primde sonuç tempo tavanından gelir.
 **İngilizce ve masaüstü (22 Aralık 2026):** İngilizce ekran ve CSV temiz.
+**Büyük veri (23 Aralık 2026):** 200 kişi, 300.000 satırlık döküm: okuma ve ayar 1 saniyenin altında. Hata yok.
