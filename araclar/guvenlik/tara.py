@@ -511,6 +511,13 @@ def tara(d, audit=False):
     if cizen and not any(re.search(r'\.delete\s*=\s*False', oku(os.path.join(d, f))) for f in F if f.endswith('.py')):
         b('orta', 'grafik-ekseni', 'openpyxl grafiğinde eksen açıkça açılmamış: gerçek Excel eksen yazılarını göstermez; x_axis.delete = False ve y_axis.delete = False yaz', cizen[0])
 
+    # --- Dosyaya yazılan formülde SUMPRODUCT(MAX(dizi)): gerçek Excel içteki MAX'ı dizi saymaz, sonuç sessizce yanlış çıkar;
+    # LibreOffice doğru hesaplar (Bütçe Power Query şablonu, 23 Aralık 2026: 7 kalem yerine 0).
+    for f in F:
+        if f.endswith(('.py', '.js', '.mjs', '.cjs', '.ts', '.vba', '.bas')) and not f.startswith(ATLA + ('tests/', 'test/')) and '/test' not in '/' + f:
+            if re.search(r'["\'`=\-+(]SUMPRODUCT\((?:MAX|MIN|IF)\(\(', oku(os.path.join(d, f))):
+                b('orta', 'dizi-formulu', 'SUMPRODUCT(MAX(dizi)) gerçek Excel\'de dizi hesaplanmaz, sonuç yanlış çıkar: dizi formülü yaz (openpyxl ArrayFormula, VBA FormulaArray)', f)
+
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
     # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).

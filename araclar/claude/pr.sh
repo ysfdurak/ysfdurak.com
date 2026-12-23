@@ -99,6 +99,10 @@ case $KOMUT in
     ;;
   birlestir)
     NO=${2:?pr numarası}; YOL=${3:-squash}
+    # 23 Aralık 2026: otopano #17 için komut Bütçe klasöründe çalıştı; oradaki #17 bir ay önce birleşmişti, GitHub yine
+    # "successfully merged" dedi ve asıl PR açık kaldı. Birleşmiş ya da kapalı PR'da durulur, başlığı ve depo yazılır.
+    KAPALI=$(gh api "repos/$(depo)/pulls/$NO" --jq 'select(.merged == true or .state == "closed") | .title // "başlıksız"')
+    [[ -z $KAPALI ]] || { echo "Durdu: $(depo) #$NO zaten kapalı ya da birleşmiş (\"$KAPALI\"). Doğru deponun klasöründe misin?" >&2; exit 1; }
     SHA=$(gh api "repos/$(depo)/pulls/$NO" --jq .head.sha)
     KIRMIZI=$(gh api "repos/$(depo)/commits/$SHA/check-runs?per_page=100" \
       --jq '[.check_runs[] | select(.status != "completed" or (.conclusion | IN("success","skipped","neutral") | not)) | .name] | join(", ")')

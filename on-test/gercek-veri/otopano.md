@@ -13,3 +13,4 @@
 **Açık kalan:** satırları farklı türden olan tabloda genel toplam anlamsız.
 **İngilizce ve masaüstü (22 Aralık 2026):** 120 gerçek dosya İngilizce açıldı, 35 çıktı karşılaştırıldı. ABD aylık listesi, İngilizce CSV ve Excel, elle dönüştürme araçlarının ay/gün ve binlik okuması düzeltildi (#10). Eklenti LibreOffice'te denendi.
 **Gerçek Excel, TR ve EN (23 Aralık 2026):** aynı İzmir ve İngiltere verileri. Tek kırılımlı özet hata veriyordu, düzeltildi (#16); sonra bütün sayılar bağımsız hesapla aynı.
+**Yenilenen özet (23 Aralık 2026):** tarayıcı çıktısı gerçek Excel'de tümüyle `#NAME?` veriyordu, düzeltildi (#17). Tarayıcı çıktısı ve eklenti TR ve EN açıldı; İngiltere verisinde Aralık 2011 433.668, yıl 8.998.791, bağımsız hesapla aynı.
