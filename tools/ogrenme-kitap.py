@@ -91,7 +91,13 @@ def celdiriciler(soru, dogru, ayni, diger, rnd):
         boy = min(len(t), len(dogru)) / max(len(t), len(dogru), 1)
         puan.append((min(len(ks & kt), hedef + 1) + 1.5 * boy + (0.4 if t in ayni_kume(ayni) else 0) + rnd.random() * 0.6, t))
     puan.sort(reverse=True)
-    return [t for _, t in puan[:3]]
+    # Doğru şık boyuna göre her sıraya eşit düşsün. Yalnız en yakın üçü alınınca doğru şık soruların
+    # %34'ünde en kısa, %11'inde en uzun çıkıyordu: uzunluk yine ipucuydu (23 Aralık 2026).
+    uzunlar = [t for _, t in puan if len(t) > len(dogru)]
+    kisalar = [t for _, t in puan if len(t) <= len(dogru)]
+    u = rnd.randrange(4)
+    sec = uzunlar[:u] + kisalar[:3 - u]
+    return sec + [t for _, t in puan if t not in sec][:3 - len(sec)]
 
 _kume = {}
 def ayni_kume(ayni):

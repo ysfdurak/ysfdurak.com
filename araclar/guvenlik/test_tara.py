@@ -643,6 +643,19 @@ class McpEvKlasoru(unittest.TestCase):
         self.assertNotIn('mcp-ev-klasoru', self.kodlar("const ROOTS = args.map(r => path.resolve(r));\nconst ayar = path.join(os.homedir(), '.sirdas');"))
 
 
+class SoruDenetimi(unittest.TestCase):
+    """Hata defteri "Soruların cevabı şıkların biçiminden anlaşılıyordu" (22-23 Aralık 2026)."""
+    BANKA = 'const Q = [' + ','.join('{q: "s%d", options: ["a%d", "b"], correct: 0}' % (i, i) for i in range(45)) + '];\n'
+
+    def test_denetimsiz_banka_yakalanir(self):
+        self.assertIn(('soru-denetimi', ''), kurallar({'icerik/sorular.js': self.BANKA}))
+
+    def test_denetimi_olan_ya_da_kucuk_banka_temiz(self):
+        for D in ({'icerik/sorular.js': self.BANKA, 'tests/kor-cozucu.cjs': '//\n'},
+                  {'icerik/sorular.js': 'const Q = [{q: "s", options: ["a", "b"], correct: 0}];\n'}):
+            self.assertFalse({x for x in kurallar(D) if x[0] == 'soru-denetimi'})
+
+
 class SentetikDemo(unittest.TestCase):
     """Hata defteri "Gerçek video kararı Duruş'ta uygulandı, Zaman Etüdü'nde demo sentetik kaldı" (20 Aralık 2026)."""
 

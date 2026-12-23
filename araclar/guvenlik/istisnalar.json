@@ -127,6 +127,11 @@
       "kural": "ortak-sozluk",
       "yer": "^app\\.js$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    },
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ],
   "kesit-powerbi": [
@@ -134,6 +139,11 @@
       "kural": "ortak-sozluk",
       "yer": "^(kesit\\.js|app/practice\\.js)$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    },
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ],
   "video-zaman-etudu": [
@@ -141,6 +151,13 @@
       "kural": "sentetik-demo",
       "yer": "^(Web/js/app\\.js|Web/sw\\.js|Desktop/MainWindow\\.xaml\\.cs|Desktop/SelfTest\\.cs)$",
       "neden": "Sentetik depo etüdü hesap denetimlerinin test fikstürü (?demo=sentetik, Windows öz-denemesi); sitenin ve Windows'un açtığı demo gerçek video (Web/tests/demo-gercek.test.mjs bunu her PR'da denetler)."
+    }
+  ],
+  "kesit-sql": [
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ]
 }
