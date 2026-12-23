@@ -134,9 +134,16 @@ def ana_dal(depo):
     return _DAL[depo]
 
 
-def tetikle(depo, akis, girdiler=None):
+def depo_dal(ad):
+    """'kesit-sql@kaynak' → ('kesit-sql', 'kaynak'); dal yazılmamışsa ('kesit-sql', None), yani ana dal."""
+    depo, _, dal = ad.partition('@')
+    return depo, dal or None
+
+
+def tetikle(ad, akis, girdiler=None):
     """(başarılı mı, açıklama)"""
-    dal = ana_dal(depo)
+    depo, dal = depo_dal(ad)
+    dal = dal or ana_dal(depo)
     if not dal:
         return False, f'{depo}: depo okunamadı (anahtar bu depoyu görmüyor ya da ağ yok)'
     govde = {'ref': dal, **({'inputs': girdiler} if girdiler else {})}
@@ -217,7 +224,7 @@ def dene():
         if k in gorulen:
             continue
         gorulen.add(k)
-        kod, veri = istek('GET', f'/repos/{SAHIP}/{s["depo"]}/actions/workflows/{s["akis"]}')
+        kod, veri = istek('GET', f'/repos/{SAHIP}/{depo_dal(s["depo"])[0]}/actions/workflows/{s["akis"]}')
         if kod == 200 and (veri or {}).get('state') == 'active':
             print(f'tamam   {s["depo"]}/{s["akis"]}')
         else:

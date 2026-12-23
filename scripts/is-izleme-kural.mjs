@@ -35,6 +35,21 @@ export function takvimOku(metin) {
   return ciftler;
 }
 
+// İş akışı dosyası nerede (23 Aralık 2026)? GitHub, silinmiş ya da yalnız bir dalda duran iş akışlarını da listeler. Ana
+// dalda dosyanın bulunmaması (404 → null) "okuyamadım" değildir; yalnız yetki ya da sınır hatası (403 → undefined) öyledir.
+// Ayrım yokken altı açık depo her gün "bakılamadı" diye yazıldı, Kesit'in `kaynak` dalındaki aylık işlerinin hiç
+// başlamadığı da görülmedi. Ana dalda yoksa `kaynak` dalına bakılır; orada da yoksa iş zamanlanmış değildir (yer: 'yok').
+export const EK_DAL = 'kaynak';
+
+export async function dosyaBul(oku, depo, yol) {
+  const ana = await oku(depo, yol, '');
+  if (ana) return { yer: 'ana', takvimAdi: depo, icerik: ana };
+  if (ana === undefined) return { yer: 'okunamadi' };
+  const ek = await oku(depo, yol, EK_DAL);
+  if (ek) return { yer: EK_DAL, takvimAdi: `${depo}@${EK_DAL}`, icerik: ek };
+  return { yer: ek === undefined ? 'okunamadi' : 'yok' };
+}
+
 // saglik-kontrolu.yml bilerek takvimde yok: sunucuyu dışarıdan izler, sunucu düşerse tetiklenemezdi.
 export const TAKVIM_DISI = new Set(['ysfdurak.com saglik-kontrolu.yml']);
 

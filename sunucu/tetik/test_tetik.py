@@ -110,6 +110,17 @@ class Tetik(unittest.TestCase):
         post = [i for i in Sahte.istekler if i[0] == 'POST' and 'istemci-performans' in i[1]]
         self.assertEqual(post[-1][2]['inputs'], {'hepsi': 'false'}, 'elle başlatma takvimdeki girdiyi kullanmadı')
 
+    def test_dal_yazilan_satir_o_dalda_baslar(self):
+        # 23 Aralık 2026: Kesit'in durum.yml'si `kaynak` dalında; ana dalda başlatılamaz, GitHub zamanlayıcısı da görmez.
+        (pathlib.Path(self.d) / 'takvim.txt').write_text('23 9 1 * *  kesit-sql@kaynak durum.yml\n23 9 1 * *  kalkan durum.yml\n')
+        self.assertEqual(self.kos('2027-01-01T09:25:00+03:00'), 0)
+        g = {i[1]: i[2]['ref'] for i in Sahte.istekler if i[0] == 'POST' and i[1].endswith('/dispatches')}
+        self.assertEqual(g, {'/repos/ysfdurak/kesit-sql/actions/workflows/durum.yml/dispatches': 'kaynak',
+                             '/repos/ysfdurak/kalkan/actions/workflows/durum.yml/dispatches': 'main'})
+        Sahte.istekler = []
+        self.assertEqual(self.kos('2027-01-01T09:25:00+03:00', 'dene'), 0)
+        self.assertIn(('GET', '/repos/ysfdurak/kesit-sql/actions/workflows/durum.yml'), Sahte.istekler)
+
     def test_gercek_takvim_okunur(self):
         satirlar = yukle().takvim_oku(BURASI / 'takvim.txt')
         pusula = [x for x in satirlar if (x['depo'], x['akis']) == ('pusula-is-takip', 'yuk-testi.yml')]
