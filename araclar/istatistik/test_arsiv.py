@@ -71,9 +71,6 @@ class SahteAg:
                     {"referrer": "glama.ai", "count": 3, "uniques": 2}]
         if yol.endswith("/popular/paths"):
             return [{"path": "/ysfdurak/kiyas", "title": "x", "count": 5, "uniques": 2}]
-        if "/check-runs" in yol:
-            return {"check_runs": [{"name": "Workers Builds: kiyas", "started_at": "2026-12-13T10:00:00Z"},
-                                   {"name": "test", "started_at": "2026-12-13T10:00:00Z"}]}
         raise AssertionError(yol)
 
     def api_hepsi(self, yol, anahtar=None):
@@ -88,8 +85,16 @@ class SahteAg:
             return [{"id": 1}] if "created=2026-12-13" in yol else []
         if "/actions/runs?" in yol:
             return [{"id": 11, "head_sha": "abc"}, {"id": 12, "head_sha": "abc"}] if "created=2026-12-13" in yol else []
-        if yol.endswith("/jobs?per_page=100"):
-            return [{"id": 1}, {"id": 2}]
+        if "/check-runs" in yol:
+            gh = {"slug": "github-actions"}
+            return [{"name": "Workers Builds: kiyas", "app": {"slug": "cloudflare-workers-and-pages"},
+                     "started_at": "2026-12-13T10:00:00Z"},
+                    {"name": "test", "app": gh, "started_at": "2026-12-13T10:00:00Z", "conclusion": "success"},
+                    {"name": "lint", "app": gh, "started_at": "2026-12-13T10:01:00Z", "conclusion": "failure"},
+                    {"name": "test", "app": gh, "started_at": "2026-12-13T11:00:00Z", "conclusion": "success"},
+                    {"name": "yayin", "app": gh, "started_at": "2026-12-13T11:00:00Z", "conclusion": "success"},
+                    {"name": "atlanan", "app": gh, "started_at": "2026-12-13T11:00:00Z", "conclusion": "skipped"},
+                    {"name": "dunku", "app": gh, "started_at": "2026-12-12T23:00:00Z", "conclusion": "success"}]
         raise AssertionError(yol)
 
     def sayfa(self, yol):
@@ -264,7 +269,44 @@ class TopluIndirme(unittest.TestCase):
         self.assertEqual(arsiv.toplu_release(rel, {"v1/a.zip": 1}), (1, 4, 4))
 
 
+class IstekSayisi(unittest.TestCase):
+    """22 Aralık 2026: koşu başına "işler" çağrısı yoğun CI gününde saatlik 5.000 isteği tüketti, arşiv iki kez düştü."""
+
+    def test_yogun_ci_gununde_istek_kosu_sayisiyla_buyumez(self):
+        class Yogun(SahteAg):
+            def api_hepsi(self, yol, anahtar=None):
+                if "/actions/runs?" in yol:
+                    self._kontrol(yol)
+                    return [{"id": i, "head_sha": f"s{i % 5}"} for i in range(200)]  # 200 koşu, 5 commit
+                return super().api_hepsi(yol, anahtar)
+        ag = Yogun()
+        arsiv.depo_topla(ag, {"name": "kiyas"}, "2026-12-14", ["2026-12-14", "2026-12-13"])
+        self.assertFalse([c for c in ag.cagrilar if "/jobs" in c], "koşu başına istek atılmamalı")
+        kontrol = [c for c in ag.cagrilar if "/check-runs" in c]
+        self.assertEqual(len(kontrol), 5, "aynı commit iki gün için bir kez sorulur")
+        self.assertTrue(all("filter=all" in c for c in kontrol), "yeniden koşulan işler de sayılmalı")
+        self.assertLessEqual(len(ag.cagrilar), 12)
+
+    def test_portfoy_olceginde_saatlik_sinirin_cok_altinda(self):
+        # 33 depo × 2 gün × 300 koşu / 30 commit: eski yol ~20.000 istek atardı.
+        class Portfoy(SahteAg):
+            def api_hepsi(self, yol, anahtar=None):
+                if "/actions/runs?" in yol:
+                    self._kontrol(yol)
+                    return [{"id": i, "head_sha": f"s{i % 30}"} for i in range(300)]
+                return super().api_hepsi(yol, anahtar)
+        ag = Portfoy()
+        for n in range(33):
+            arsiv.depo_topla(ag, {"name": f"d{n}"}, "2026-12-14", ["2026-12-14", "2026-12-13"])
+        self.assertLess(len(ag.cagrilar), 2500)
+
+
 class ApiSiniri(unittest.TestCase):
+    def test_sinir_sifirlanana_dek_beklenir_is_suresine_sigar(self):
+        ag = arsiv.Ag("x")
+        self.assertGreaterEqual(ag.en_cok_bekle, 20 * 60)  # 22 Aralık: kota 20+ dk sonra açılıyordu, 15 dk yetmedi
+        self.assertLessEqual(ag.en_cok_bekle, 30 * 60)  # bekleme + toplama 45 dk'lık iş süresine sığmalı
+
     def test_saatlik_sinir_bekleme_suresi(self):
         self.assertEqual(arsiv.sinir_beklemesi(403, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1100"}, 1000), 102)
         self.assertEqual(arsiv.sinir_beklemesi(429, {"Retry-After": "30"}, 0), 30)
