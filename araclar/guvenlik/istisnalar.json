@@ -127,6 +127,11 @@
       "kural": "ortak-sozluk",
       "yer": "^app\\.js$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    },
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ],
   "kesit-powerbi": [
@@ -134,6 +139,11 @@
       "kural": "ortak-sozluk",
       "yer": "^(kesit\\.js|app/practice\\.js)$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    },
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ],
   "video-zaman-etudu": [
@@ -148,6 +158,13 @@
       "kural": "en-gun-ay",
       "yer": "^html/src/(fx2|tools)\\.js",
       "neden": "'dd.mm.yyyy' burada iç işarettir; Excel'e yazılırken fx.js ve ozxl.js xlDate() ile İngilizcede 'd mmm yyyy' yapar (html/test/ingilizce.js denetler)."
+    }
+  ],
+  "kesit-sql": [
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ]
 }

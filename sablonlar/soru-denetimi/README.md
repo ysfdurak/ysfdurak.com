@@ -8,3 +8,21 @@ Konuyu bilmeyen birinin, yalnız şıkların uzunluğuna, noktalamasına ve söz
 Depoya `tests/soru/` altına kopyalanır; örnek çağrı `kesit-excel/tests/soru-denetimi.cjs`. Sınır bugünkü ölçümün biraz üstüne konur. Test kırmızıysa sınır yükseltilmez, çıktıdaki sorular düzeltilir.
 
 Sonuç şansa ne kadar yakınsa soru o kadar bilgi ölçer. Doğru cevap kendi konusunun sözcüklerini taşıdığı için şansa tam inmesi beklenmez.
+
+Oran birkaç karışımın ortalamasıdır: 400'den az soruda 11, daha çoğunda 3 kez. Tek karışım küçük bankada ±5 puan oynuyordu.
+
+## Soru yazarken
+
+Yeni bir projede soru, senaryo ya da test varsa bu kurallar ilk sorudan önce okunur.
+
+1. **Yanlış şık gerçek bir yanılgıdır.** Konuyu yarım bilen biri onu seçebilmeli. "Hiçbiri", "Python silinmiş" gibi boş şık yazılmaz.
+2. **Şıklar aynı kalıpta ve yakın boydadır.** Doğru şık açıklama, ikinci seçenek ("ya da") ya da noktalı virgülle gerekçe taşımaz; gerekçe açıklamaya yazılır.
+3. **Ters ipucu bırakılmaz.** Doğru şık soruların şans kadarında en uzun, şans kadarında en kısa olur.
+4. **Kesinlik sözcüğü yalnız yanlışta durmaz.** "her zaman, yalnızca, tamamen, hemen, hiçbir" yanlış şıkların imzası olmamalı.
+5. **Doğru davranış hep aynı fiil değildir.** Senaryoda doğru cevap sürekli "sorarım" ya da "ölçerim" ise sahneye o bilgi verilir, karar sorulur.
+6. **Tek doğru vardır.** Yanıltıcı şık inandırıcı oldukça ikinci doğruya dönüşebilir; her değişiklikten sonra "bu da doğru sayılır mı?" diye okunur.
+7. **Doğru şıkkın yeri karışıktır**, açıklama şıkkı harfiyle anmaz.
+8. **Metin insan ağzındandır.** Aynı açılış, kapanış ve cümle kalıbı sayılır; kişiler kendi işinin diliyle konuşur.
+9. **Düzeltme kaynağa yazılır.** Üretilen dosya elle değiştirilmez; kopyaları (Word, Excel, statik sayfa) aynı işte yenilenir.
+
+Yayından önce: kör çözücü CI'da koşar, ardından bankadan 10 soru elle çözülür.

@@ -53,6 +53,8 @@ ISTISNA = json.load(open(os.path.join(BURASI, 'istisnalar.json'), encoding='utf-
 SIRA = ['YÜKSEK', 'orta', 'düşük', 'bilgi']
 SECRET = re.compile(r'(sk-ant-api[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|'
                     r'-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|xox[bp]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35})')
+SORU_SIK = re.compile(r'''["']?\b(?:options|secenekler|siklar|choices|o)["']?\s*:\s*\[\s*(?:\{[^{}]{0,400}?\b(?:text|metin)["']?\s*:|["'`])''')
+SORU_DOGRU = re.compile(r'''["']?\b(?:correct|dogru|answer|cevap|score|a)["']?\s*:\s*(?:\d|true)''')
 ATLA = ('node_modules/', 'vendor/', 'lib/', 'dist/', 'scratchpad')
 IKILI = ('.min.js', '.whl', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.mp4', '.woff2', '.woff', '.ttf', '.xlsx', '.pdf', '.b64.txt', '.ico', '.zip', '.vzetud', '.db', '.sqlite')
 
@@ -301,6 +303,13 @@ def tara(d, audit=False):
                 if m.group(1) != '26':
                     b('düşük', 'node-surumu', f'Node {m.group(1)}: portföy tek sürüm (26) kullanır', f)
     css = {f: s for f, s in metin.items() if f.endswith(('.css', '.html', '.astro', '.svelte', '.vue'))}
+    # Soru bankası varsa kör çözücü denetimi de olmalı (23 Aralık 2026: şıklar bilmeden çözülüyordu, kullanıcı fark etti)
+    soru = 0
+    for f, s in metin.items():
+        if f.endswith(('.js', '.json', '.mjs', '.ts', '.tsx', '.html')) and not re.search(r'(^|/)(tests?|testler|docs/ogrenme|sablonlar)/|package', f):
+            soru += min(len(SORU_SIK.findall(s)), len(SORU_DOGRU.findall(s)))
+    if soru >= 40 and not any(f.endswith('kor-cozucu.cjs') for f in F):
+        b('orta', 'soru-denetimi', f'Çoktan seçmeli soru bankası var (en az {soru} soru) ama kör çözücü denetimi yok (şablon: sablonlar/soru-denetimi)')
     hareketli = [f for f, s in css.items() if re.search(r'@keyframes|animation\s*:|scroll-behavior\s*:\s*smooth', s)]
     if hareketli and not any('prefers-reduced-motion' in s for s in metin.values()):
         b('düşük', 'azaltilmis-hareket', 'Animasyon var ama prefers-reduced-motion yok (hareket hassasiyeti olan kullanıcı)', hareketli[0])
@@ -486,7 +495,7 @@ def tara(d, audit=False):
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
     # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).
     for f in F:
-        if f.startswith(tuple(a for a in ATLA if a != 'lib/')) or not f.endswith(('.js', '.mjs', '.py')):
+        if f.startswith(tuple(a for a in ATLA if a != 'lib/')) or not f.endswith(('.js', '.mjs', '.cjs', '.py')):
             continue
         bas = '\n'.join(oku(os.path.join(d, f)).splitlines()[:5])
         m = re.search(r'Kaynak:\s*ysfdurak\.com/((?:sablonlar|araclar/i18n)/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)   # ortak çeviri kopyaları da
