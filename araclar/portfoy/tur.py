@@ -46,7 +46,7 @@ def yaklasan(bugun, gun=30):
 
 def rapor(issues, kapsam_md, bugun):
     s = [f'# Portföy turu · {bugun[:7]}', '',
-         'Her madde bir karar: Claude her ayın 1'inde bunları evet/hayır sorusu olarak sorar.', '']
+         "Her madde bir karar: Claude her ayın 1'inde bunları evet/hayır sorusu olarak sorar.", '']
     n = 0
     s += ['## 1. Açık otomatik bulgular', '']
     gruplu = {}
