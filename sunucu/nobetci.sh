@@ -146,6 +146,17 @@ yedek_denetle() {
     haber "Gece yedeği alınmadı" "Son yedek: ${son:+$(basename "$son"), }$yas saat önce. Kayıt: sudo tail -30 /var/log/ysf-yedek.log"
     yaz yedek.gun "$gun"
   fi
+  # Uygulama uygulama sonuç (yedek.sh → son-durum.tsv, 23 Aralık 2026). Dosya yoksa yedek betiği eski sürümdür: sessiz.
+  local sonuc="$YEDEK_YER/son-durum.tsv"
+  # Haber her yedek turunda bir kez gider (günde bir değil): aynı hata gece yarısı ikinci kez çalmasın.
+  local tur; tur=$(stat -c %Y "$sonuc" 2>/dev/null)
+  if [[ -f $sonuc && $(oku yedek-uyg.tur) != "$tur" ]]; then
+    local kotu; kotu=$(awk -F'\t' '$2 == "hata" {printf "%s%s (%s)", (n++ ? "; " : ""), $1, $3}' "$sonuc")
+    if [[ -n $kotu ]]; then
+      haber "Yedek alınamadı: $(awk -F'\t' '$2 == "hata" {printf "%s%s", (n++ ? ", " : ""), $1}' "$sonuc")" "$kotu. Yeniden dene: sudo ysf-yedek. Kayıt: sudo tail -30 /var/log/ysf-yedek.log"
+    fi
+    yaz yedek-uyg.tur "$tur"
+  fi
   if [[ -f $PROVA_DOSYA ]]; then
     local pyas=$(( ( $(date +%s) - $(stat -c %Y "$PROVA_DOSYA") ) / 86400 ))
     if (( pyas > 35 )) && [[ $(oku prova.gun) != "$gun" ]]; then

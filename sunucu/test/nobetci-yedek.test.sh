@@ -20,6 +20,16 @@ rm -f "$T/yedek/"*; rm -rf "$T/kok"
 bak "hiç yedek yok: haber" "Gece yedeği alınmadı"
 touch "$T/yedek/tum-veritabanlari_y.sql.gz"; touch -d "40 days ago" "$T/son.json"
 bak "prova 35 günden eski: haber" "Geri yükleme provası çalışmıyor"
+# Uygulama yedekleri (23 Aralık 2026): PostgreSQL yedeği taze olsa bile alınamayan uygulama yedeği haber olur
+rm -rf "$T/kok"; touch "$T/son.json" "$T/yedek/tum-veritabanlari_y.sql.gz"
+printf 'postgres\ttamam\t\nkalkan\tyok\tdemo kipi\narıza\timaj-eski\tx\nzimmet\ttamam\t\n' > "$T/yedek/son-durum.tsv"
+bak "uygulama yedekleri tamam ya da demo: haber yok" ""
+printf 'postgres\ttamam\t\npusula\thata\tyedek bulunamadı\nemanet\thata\tdisk I/O error\n' > "$T/yedek/son-durum.tsv"; touch -d "1 minute ago" "$T/yedek/son-durum.tsv"
+bak "iki uygulamanın yedeği alınamadı: adları ve nedeni haberde" "Yedek alınamadı: pusula, emanet — pusula (yedek bulunamadı); emanet (disk I/O error)"
+bak "aynı yedek turu ikinci kez haber vermez" ""
+touch "$T/yedek/son-durum.tsv"
+bak "sonraki gece yine alınamadı: yeniden haber" "Yedek alınamadı: pusula, emanet"
+rm -f "$T/yedek/son-durum.tsv"
 # Kalp atışı (8 Aralık): her ölçümde yazılır, Docker cevap vermese bile (nöbetçi yaşıyor demektir)
 export NOBETCI_KALP_YER=$T/kalp
 mkdir -p "$T/bin"; printf '#!/bin/sh\nexit 1\n' > "$T/bin/docker"; chmod +x "$T/bin/docker"

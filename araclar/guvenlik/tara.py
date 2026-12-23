@@ -265,6 +265,35 @@ def kosmayan_testler(d, F):
     return bos
 
 
+def eksik_ortak_betikler(metin):
+    """Sayfa, betiğinin kullandığı ortak parçayı (OrtakMetin, OrtakZaman, IceAktarma…) yüklemiyor mu?
+    23 Aralık 2026: Arıza Defteri'nde ortak dosyalar yalnız index.html'e eklenmişti; tanimlar.html "OrtakMetin is not defined"
+    ile boş açılıyordu ve hiçbir test o sayfadaki listeye bakmıyordu. (sayfa, betik, ad) üçlüleri döner."""
+    AD = r'(?:Ortak[A-Z]\w+|IceAktarma)'
+    tanim = {f: set(re.findall(rf'(?:root|self|window|globalThis|kok)\.({AD})\s*=(?!=)', s))
+             | set(re.findall(rf'^(?:var|const|let)\s+({AD})\s*=', s, re.M)) for f, s in metin.items() if f.endswith('.js')}
+    out = []
+    for h, s in metin.items():
+        if not h.endswith('.html'):
+            continue
+        yuklenen = []
+        for src in re.findall(r'<script\b[^>]*\bsrc=["\']([^"\'?#]+)', s):
+            if re.match(r'(?:https?:)?//', src):
+                continue
+            kok = '' if src.startswith('/') else os.path.dirname(h)
+            y = os.path.normpath(os.path.join(kok, src.lstrip('/')))
+            if y not in metin and src.startswith('/'):   # yayın kökü depo kökü değilse (web/, public/)
+                y = next((x for x in metin if x.endswith(src) and x.split('/')[0] == h.split('/')[0]), y)
+            if y in metin:
+                yuklenen.append(y)
+        var = set().union(*(tanim.get(y, set()) for y in yuklenen)) if yuklenen else set()
+        for y in yuklenen:
+            for ad in sorted(set(re.findall(rf'(?<![\w.$\'"`-])({AD})\s*[.(\[]', yorum_satirsiz(metin[y], y)))):
+                if ad not in var and not re.search(rf'typeof\s+{ad}\b', metin[y]):
+                    out.append((h, y, ad))
+    return out
+
+
 def tara(d, audit=False):
     depo = os.path.basename(os.path.abspath(d))
     F = dosyalar(d)
@@ -297,6 +326,8 @@ def tara(d, audit=False):
     if not any(os.path.exists(os.path.join(d, x)) for x in ('SECURITY.md', '.github/SECURITY.md')):
         b('düşük', 'security-md', 'SECURITY.md yok: güvenlik açığının nasıl bildirileceği yazılmamış (şablon: sablonlar/guvenlik/SECURITY.md)')
     metin = {f: oku(os.path.join(d, f)) for f in F if not f.startswith(ATLA) and not f.endswith(IKILI)}
+    for h, y, ad in eksik_ortak_betikler(metin):
+        b('orta', 'ortak-betik-eksik', f'Sayfa {ad} parçasını yüklemiyor ama {y} kullanıyor: sayfa açılmaz; <script> satırını ekle', h)
     for f, s in metin.items():
         if f.startswith('.github/workflows/') or f in ('.nvmrc', '.node-version'):
             for m in re.finditer(r"node-version:\s*['\"]?(\d+)" if f.startswith('.github') else r'^v?(\d+)', s, re.M):
