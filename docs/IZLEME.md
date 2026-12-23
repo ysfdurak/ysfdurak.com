@@ -74,6 +74,7 @@ Sunucudaki bekçi (saatlik): 26 saattir hiç sentetik kayıt yoksa ntfy + e-post
   → iş akışı durdurulsa ya da GitHub'da bozulsa da fark edilir
 ```
 
+- **Sabah özeti (08:00 TR):** dünün ziyaretçi sayıları her gün aynı ntfy kanalına gider, kimse gelmese de. Gelmediyse servis ya da kanal bozuktur (`sunucu/olcum/src/gunluk.js`).
 - **Panel:** `/yonetim` ana tablosunda "Ölçüm testi" sütunu: proje başına son başarılı test (✓ 3 sa önce / ✗ 30 sa önce). Bekçi kesinti görürse tablonun üstünde uyarı çıkar: o projede sıfır ziyaret güvenilir değildir.
 - **Sayımlara karışmaz:** sentetik kayıtta kimlik yok; olay tablosuna, ziyaretçi sayısına, huniye girmez (`test/sentetik.test.js`).
 - **Sahte kayıt kesintiyi gizleyemez:** tarayıcıdan gelen kayıt yalnız iş akışının anahtarla açtığı ve 15 dakikadan yeni çalışmaya bağlıysa yazılır.
