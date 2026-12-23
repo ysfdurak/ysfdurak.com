@@ -6,7 +6,7 @@ ondan önce ekran testleri). Bugünkü bulgu sayısı "en sorunlu alan" demek de
 alanı boş hücreler belirler.
 
 Kaynaklar (otomatik, tahmin değil):
-  - hata defteri (docs/ogrenme/kitapcik/hata-defteri.json): projeyi içeren ve alanın anahtar sözcüklerine uyan en yeni kayıt
+  - hata defteri (docs/ogrenme/kitapcik/hata-defteri/ ve arşiv): projeyi içeren ve alanın anahtar sözcüklerine uyan en yeni kayıt
   - ön test kayıtları: on-test/mcp/<proje>.md (MCP), on-test/isleyis/<proje>.md (işleyiş turu)
   - gece yük testi: sablonlar/kurum-paketi/yuk/ortak/projeler.json (sürekli bakılıyor sayılır)
 Sınır: defterde kayıt olmaması "bakılmadı" demek değil, "bakıldığına dair iz yok" demektir; tablo bunu ayırmaz.
@@ -19,6 +19,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hata_defteri_etiket import defter_metni, uret  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, 'docs', 'ALAN_HARITASI.md')
@@ -61,7 +64,7 @@ def oku(yol, varsayilan=None):
 
 def harita():
     env = oku('araclar/portfoy/envanter.json')['depolar']
-    defter = oku('docs/ogrenme/kitapcik/hata-defteri.json')
+    defter = json.loads(uret(defter_metni()))
     kayitlar = defter['kayitlar'] if isinstance(defter, dict) else defter
     yuk = oku('sablonlar/kurum-paketi/yuk/ortak/projeler.json', {'projeler': {}})['projeler']
     yukte = {v['depo'].split('/')[1] for v in yuk.values()}

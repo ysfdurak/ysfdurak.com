@@ -59,12 +59,13 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 ## 8. Karar bekleyen
 
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
+- Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.
 - Kalkan/Zimmet/Nabız/Emanet/Arıza'da demo varsayılanı kapalıya çevrilsin mi (önce VPS `.env` ve gece yük testine demo açık ayarı).
 - WDL: menü 5–6 kalem, 27 davranış kuralı, CI performans bütçesi. Nabız Analiz cümleleri `X-Dil` okusun mu.
 - Arıza Defteri ve Nabız (kör testler bitince): site kartları, tanıtım videoları ve İngilizce sürüm; "gördüm" işaretinin sunucuda tutulması (giriş gerekir); ana veri değişikliğinin Nabız'a anında bildirimi (şu an en geç 1 saat).
-- Sorter Studio deposu açılsın mı (Ö-021). Vite eklentisi 2 geçişi (`docs/VITE_EKLENTISI_2.md`, Aday).
+- Vite eklentisi 2 geçişi (`docs/VITE_EKLENTISI_2.md`, Aday).
 - Kesit uygulamalarına ortak ölçüm eklensin mi ("dış bağımlılık yok" ilkesi).
 - Her proje için bitiş kararı: bitir, dondur ya da rafa kaldır (19 Aralık; ölçüt kalıbı konuşulacak).
 - **Bütçe Sapma demo verisi** (22 Aralık): giderler 2020–2026 arasında yılda yaklaşık %10 artıyor, gerçek enflasyonun çok altında. Düzeltilsin mi? Düzeltilirse beklenen 3.449,38 M TL sayısı üç sürümde, belgelerde ve videoda değişir.

@@ -2,13 +2,39 @@
 
 Projelerde yapılan hatalar ve çıkan dersler. Amaç aynı hatayı ikinci kez yapmamak: her yeni işe başlarken ilgili bölüm okunur, her yeni hata düzeltilince buraya yazılır. Her kayıtta bir **Kural** (bir daha nasıl önlenir) ve bir **Koruma** (o kuralı insan hafızasına bırakmayan test, tarama ya da beceri adımı) vardır. Bir hata ikinci kez görülürse kaydın başlığına "(tekrar)" eklenir ve koruma güçlendirilir: kural yetmedi demektir. Koruma otomatikleşmiyorsa Koruma satırına nedeni yazılır; başka depodaki dosya depo adıyla yazılır (`ShiftFlow/tools/...`). `tools/hata-defteri-kontrol.py` her PR'da bunu denetler: Koruma satırı olmayan kayıt, otomatik koruması olmayan "(tekrar)" kaydı ve bu depoda olmayan koruma dosyası CI'ı durdurur.
 
-Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Türdeş**, **Anahtar**.
+**Bu dosya arşivdir (23 Aralık 2026).** Yeni kayıt `docs/ogrenme/kitapcik/hata-defteri/` klasöründe kendi dosyasına yazılır: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>"`.
+
+Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra **Nerede**, **Ne oldu**, **Kök neden**, **Nasıl yakalandı**, **Düzeltme**, **Kural**, **Koruma**, **Türdeş**, **Anahtar**.
 
 **Türdeş** (19 Aralık 2026, 20 Aralık'tan sonraki kayıtlarda zorunlu): aynı türdeki hangi projelerde arandı, hangisinde bulundu ve hangi PR'la düzeltildi; tek projeye özgüyse `yok: <neden>`. Denetim: `tools/hata-defteri-kontrol.py`.
 
 **Etiket** (18 Aralık 2026): `**Etiket:** proje=<depo> · tarih=YYYY-AA-GG · ciddiyet=kritik|yuksek|orta|dusuk · bulan=<kaynak> · uygulanir=hepsi|vps|worker|statik|masaustu|mcp|claude-ortami`. Proje adı `araclar/portfoy/envanter.json`'daki depo adıdır (ya da `ortak`, `claude-ortami`); birden çok değer virgülle. Ciddiyet: kritik = veri kaybı ya da bozulması, güvenlik/gizlilik, yetki aşımı, kullanıcının karar vereceği yanlış sonuç; yüksek = iş yapılamıyor, sahada olamayacak şeye izin, koruma ya da test sessizce çalışmıyor; orta = yanıltıcı, tutarsız ya da yavaş ama sonuç doğru; düşük = metin, görünüm, çeviri. `bulan` değerleri `tools/hata_defteri_etiket.py`'de. Defterden `python3 tools/hata-defteri-dizin.py` ile `hata-defteri.json` dizini üretilir; kör test ön kontrolü kuralları oradan proje türüne göre süzer. Geçmiş 434 kaydın etiketi 18 Aralık 2026'da verildi: ciddiyet her kayıt okunarak, tarih metinden ya da kaydın eklendiği commit'ten (defteri açan toplu kayıtta tarih yoksa `belirsiz`), "kim buldu" "Nasıl yakalandı" metninden. Mülakatta "bir hatanı anlat" sorusunun cevapları da burada.
 
 ## Ürün ve iş mantığı
+
+### Kıyas bir sütunun toplanıp toplanmayacağına yalnız adından karar verdi
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik, masaustu, mcp
+**Nerede:** Kıyas `web/js/core.js` › `defaultMeasure` (22 Aralık 2026)
+**Ne oldu:** "Birim Bütçesi" içinde "birim" geçtiği için birim fiyat sayılıp özetten düştü; adı bir şey söylemeyen fiyat sütunu ise toplanıp özet cümlesi oldu. Grafikte artış yeşil, azalış kırmızıydı: gider artınca "iyi" görünüyordu.
+**Kök neden:** Ad, anlamın yerine kondu. Artışın iyi mi kötü mü olduğu da dosyadan bilinirmiş gibi renge yazıldı.
+**Nasıl yakalandı:** Kullanıcı "fiyat olduğunu nereden anlayacaksın, bütçede yüksek olması kötü" diye sordu.
+**Düzeltme:** Kanıt sırası hesap (Miktar × Birim Fiyat = Tutar), dosyanın toplam satırı, ad; kanıt yoksa toplam yazılmaz, sorulur. Renkler mavi ve turuncu (kiyas #39).
+**Kural:** Program sütunun anlamını addan kesinmiş gibi çıkarmaz: önce sayıların kendi ilişkisine bakar, emin değilse sorar. İyi/kötü yargısı kullanıcınındır, renge gömülmez.
+**Koruma:** `kiyas/tests/sutun-turu.test.mjs`, her PR'da.
+**Türdeş:** Otopano, ShiftFlow ve Bütçe Sapma'da artış/azalış renginin iyi/kötü anlamı taşıyıp taşımadığı denenmedi.
+**Anahtar:** birim fiyat, toplanabilirlik, sütun türü, artış rengi, yanlış toplam
+
+### Yeni kural, bir dosyada sayı ötekinde metin olan sütunda programı çökertti
+**Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Kıyas `web/js/core.js` › `defaultMeasure` (22 Aralık 2026, yayından önce)
+**Ne oldu:** 69 gerçek sürüm çiftinin 5'inde "Cannot read properties of undefined" hatasıyla sonuç çıkmadı. 118 birim testi yeşildi.
+**Kök neden:** Tür haritası yalnız iki dosyada da sayı olan sütunlar için kuruluyor, okuyan kod ilk dosyaya bakıyordu. Testlerin örneklerinde sütunlar iki dosyada hep aynı türdeydi.
+**Nasıl yakalandı:** Yeni özellik, yayından önce daha önce toplanmış gerçek dosya çiftlerinden yeniden geçirildi.
+**Düzeltme:** Haritada olmayan sütun aday sayılmaz (kiyas #39).
+**Kural:** Hesap çekirdeğine dokunan her değişiklik, yayından önce elde duran gerçek dosya kümesinden de geçer; birim testinin yeşili yetmez.
+**Koruma:** `kiyas/tests/sutun-turu.test.mjs` › "bir dosyada sayı, ötekinde metin". Gerçek dosya kümesi kişisel bilgi taşıdığı için depoda ve CI'da değildir; turu elle yapılır.
+**Türdeş:** İki dosyayı karşılaştıran başka proje yok; ShiftFlow birleştirme adımında iki kümede türü farklı anahtar denenmedi.
+**Anahtar:** tür farkı, undefined, gerçek dosya, regresyon, çökme
 
 ### Soruların cevabı şıkların biçiminden anlaşılıyordu
 **Etiket:** proje=kesit-powerbi, kesit-excel, kesit-istatistik, kesit-sql, kesit-python, aday_atolyesi, ingilizce-ogrenme-atolyesi, ysfdurak.com · tarih=2026-12-22 · ciddiyet=yuksek · bulan=kullanici · uygulanir=hepsi
@@ -21,30 +47,6 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `sablonlar/soru-denetimi/`; beş Kesit deposunda ve İngilizce Atölyesi'nde `tests/soru-denetimi.cjs`, Aday'da `tests/check-kor-cozucu.cjs`, Ünite Atölyesi'nde `testler/soru_denetimi.cjs` her PR'da koşar; denetimsiz yeni bankayı `tara.py` → `soru-denetimi` bulur, oran sınırı aşınca durur.
 **Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanlar düzeltildi; Ünite Atölyesi'nin ders soruları (%19–43, şans %20) yalnız ölçülüyor. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
-
-### Üretilen dosya elle düzeltildi, sıradaki üretim düzeltmeyi silecekti (tekrar)
-**Etiket:** proje=aday_atolyesi, kesit-python · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
-**Nerede:** Aday Atölyesi `web/modules/rol/content.js` ve `web/case-data.js` (23 Aralık 2026); bir gün önce Kesit Python'da
-**Ne oldu:** 64 şık ve 20 vakanın metni üretilen dosyada değiştirildi, yayına çıktı. Mülakat soruları sayfaları eski şıkları gösteriyordu; üretici yeniden çalışsa düzeltmelerin hepsi geri gidecekti.
-**Kök neden:** Dosyanın bir üreticisi olduğu bakılmadan düzenlendi. 52 test geçti, çünkü hiçbiri üretilen dosyayı kaynağıyla karşılaştırmıyordu.
-**Nasıl yakalandı:** Aynı sorunun dosyada iki kez geçtiği görülünce üretici arandı.
-**Düzeltme:** Metinler `content/` altına taşındı, üreticiler bu dosyaları okuyor; iki çıktı da kaynaktan aynı üretiliyor.
-**Kural:** İçerik dosyası değiştirilmeden önce `tools/` ve `scripts/` içinde o dosyaya yazan betik aranır; varsa düzeltme kaynağa yazılır.
-**Koruma:** `aday_atolyesi/tests/check-uretim.cjs` her PR'da yeniden üretip karşılaştırır; bozuk hâlde kırmızı olduğu denendi.
-**Türdeş:** Kesit Power BI ve Python'da düzeltmeler kaynak dalındadır. İngilizce Atölyesi, Ünite Atölyesi ve Hâkimiyet kitapçığında üretilen dosya zaten CI'da karşılaştırılıyor.
-**Anahtar:** üretilen dosya, kaynak, üretici, content.js, build
-
-### Küçük bankada kör çözücü oranı tek koşuda oynuyordu
-**Etiket:** proje=ysfdurak.com, aday_atolyesi, kesit-excel, kesit-istatistik · tarih=2026-12-23 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
-**Nerede:** `sablonlar/soru-denetimi/kor-cozucu.cjs` (23 Aralık 2026)
-**Ne oldu:** Aday'da yalnız on sorunun son cümlesi değişti, ölçüm %49'dan %55'e çıktı. Kullanıcıya %56'dan %52'ye iniş diye bildirilen kazanç ölçüm gürültüsüydü.
-**Kök neden:** Sorular tek bir karışımla beş parçaya bölünüyordu; 174 soruda karışım değişince sonuç ±5 puan kayıyor.
-**Nasıl yakalandı:** Anlamsız büyüklükte bir değişim görülünce aynı banka on ayrı karışımla ölçüldü.
-**Düzeltme:** Ölçüm artık 11 (büyük bankada 3) karışımın ortalaması.
-**Kural:** Bir iyileşme bildirilmeden önce ölçümün kendi oynaklığı bilinir; fark ondan küçükse "değişmedi" denir.
-**Koruma:** Ortalama ortak aracın içinde; kopyanın aynı kaldığını `tara.py` → `kopya-sapma` denetler.
-**Türdeş:** On bankanın hepsi yeni ölçümle yeniden sayıldı.
-**Anahtar:** ölçüm, gürültü, çapraz sınama, rastgelelik, küçük örneklem
 
 ### Kesit Excel'de doğru cevap neredeyse hep B şıkkındaydı
 **Etiket:** proje=kesit-excel, kesit-istatistik · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
@@ -5143,6 +5145,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Türdeş:** yok: dalga planı yalnız WDL'de; ShiftFlow vardiya kapasitesini zaten kişi başı modelliyor.
 **Anahtar:** dalga, kapasite, sevkiyat, yükleme kapısı, devretme, bekleme sınırı, R20.6, R20.7, WDL
 
+### Günlük hacim vardiya sayısıyla ikinci kez çarpıldı, yatırım kazancı şişti
+**Etiket:** proje=sorter-studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Sorter Studio v6 · Hızlı plan → ayrıntılı analiz → yatırım hesabı
+**Ne oldu:** Günde 50.000 ürün, 3 vardiya girilince yatırım hesabı yılda 15 milyon yerine 45 milyon parça saydı. Hatalı ayrıştırma tasarrufu ve enerji üç kat yazıldı.
+**Kök neden:** Aynı alan iki ekranda iki anlama geliyordu: dosyadan gelen iş yükü tek vardiyalık, hızlı planınki günün tamamıydı. Birim alanın adında ya da verisinde yazmıyordu.
+**Nasıl yakalandı:** Motorun yıllık parça çıktısı elle hesapla (50.000 × 300) karşılaştırıldı.
+**Düzeltme:** İş yüküne "günlük" işareti eklendi; eski kayıtlarda 12 saatten uzun hedef günlük sayılır.
+**Kural:** Ekranlar arası aktarılan her miktar birimini ve dönemini (saat, vardiya, gün, yıl) yanında taşır. Para hesabının yıllık toplamı bir testte elle hesapla karşılaştırılır.
+**Koruma:** `test/motor.test.js`: iki kaynakta da yıllık parça sayısı elle hesaba eşit.
+**Türdeş:** WDL'de yıllık hacim tek yoldan hesaplanıyor; başka depoda aranmadı.
+**Anahtar:** birim, dönem, vardiya, günlük, iki kez çarpma, yatırım, NBD
+
+### Örnek veri üreteci girilen sayıya uymadı, sonuç bir yöne kaydı
+**Etiket:** proje=sorter-studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** Sorter Studio v6 · hızlı plan veri üreteci
+**Ne oldu:** "Mağaza başına 180 çeşit" yazılınca ortalama 82 çeşit üretildi. Satır başına adet yüksek çıktı, elle toplama olduğundan ucuz göründü ve sorter haksız yere geride kaldı.
+**Kök neden:** Ağırlıklı seçim deneme sınırına takılıyor, küçük paylar sıfıra yuvarlanıp siliniyordu. Üretilen veri girdiyle hiç karşılaştırılmadı.
+**Nasıl yakalandı:** Sonuç hep aynı seçeneği öne çıkarınca satır sayısı girdiden beklenenle karşılaştırıldı.
+**Düzeltme:** Tekrarsız ağırlıklı seçim; her çeşide en az 1 adet, kalan en büyük kalan yöntemiyle.
+**Kural:** Veri üreten her işlev, ürettiğinin girilen sayıya uyduğunu testte gösterir. Karşılaştırma aracında her seçeneğin kazandığı en az bir koşul denenir; hiç kazanmayan seçenek modelin hatasına işaret sayılır.
+**Koruma:** `test/motor.test.js`: dört farklı girdide mağaza başına çeşit ve toplam adet birebir.
+**Türdeş:** Veri üreten diğer projeler (WDL, ShiftFlow, Sentetik Veri Atölyesi) bu gözle aranmadı.
+**Anahtar:** sentetik veri, üreteç, yuvarlama, ağırlıklı seçim, yanlılık, karşılaştırma
+
 ### "Totals" ve bölge satırları veri sayıldı, fark iki kez çıktı (tekrar)
 **Etiket:** proje=kiyas · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Kıyas · toplam satırı kuralı ve satır hizalama; ShiftFlow · iç toplam uyarısı
@@ -5238,6 +5264,30 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Koruma:** `kivilcim-zihin-oyunlari/tests/anagram_test.cjs`, her PR'da.
 **Türdeş:** Anlam Eşi 18 Aralık'ta aynı nedenle düzeltilmişti. İngilizce Atölyesi seçmeli olduğu için etkilenmez.
 **Anahtar:** anagram, ikinci doğru cevap, sözcük listesi, Kıvılcım
+
+### Yeni dosya yüklenince eski taslak kaldı, yenilemede bütün çalışma silindi
+**Etiket:** proje=sorter-studio · tarih=2026-12-22 · ciddiyet=yuksek · bulan=ci-test · uygulanir=hepsi
+**Nerede:** Sorter Studio v6 ve v7 · Veri yükle, Depo planı
+**Ne oldu:** Depo planında taslak varken yeni sipariş dosyası yüklendi. Plan ekranı çöktü; sayfa yenilenince kayıt açılamadı ve program boş çalışmayla başladı.
+**Kök neden:** Taslak eski verinin mağaza numaralarını taşıyordu. Açılıştaki genel hata yakalama, tek uyumsuz parça yüzünden bütün kaydı atıyordu.
+**Nasıl yakalandı:** Excel gidiş dönüş adımı tarayıcı testine eklenince sonraki kayıt denetimi kırmızı oldu.
+**Düzeltme:** Taslağı silecek yükleme önce soruyor; açılışta yalnız uyumsuz taslak bırakılıyor; açılamayan kayıt ayrı anahtarda saklanıyor.
+**Kural:** Kayıt açılırken hata yakalayan kod kaydı asla sessizce boşaltmaz: açılabilen parçayı açar, ham kaydı saklar, kullanıcıya söyler. Bir veri değişince ona bağlı kayıtlar aynı işlemde geçersiz kılınır.
+**Koruma:** `test/ekran.py`: yeni dosya sonrası yenileme ve uyumsuz taslakla açılış.
+**Türdeş:** Tarayıcıda kayıt tutan diğer projelerde açılıştaki hata yakalama aranmadı.
+**Anahtar:** localStorage, veri kaybı, catch, sıfırlama, taslak, kayıt açma
+
+### Yeni test dosyası CI'daki elle yazılmış listeye girmedi
+**Etiket:** proje=warehouse-decision-lab · tarih=2026-12-22 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** WDL #33 · `.github/workflows/test.yml`
+**Ne oldu:** Gerçek veri testi `package.json`'a eklendi ve yerelde koştu; CI dosyaları tek tek saydığı için orada hiç koşmadı, PR yine yeşil göründü.
+**Kök neden:** Test listesi iki yerde tutuluyordu.
+**Nasıl yakalandı:** Yeni depo için CI dosyası kopyalanırken okundu.
+**Düzeltme:** CI `npm test` çalıştırıyor (#37).
+**Kural:** Test listesi tek yerde durur; CI o komutu çağırır. Yeni test eklenen PR'da CI çıktısındaki test sayısının arttığına bakılır.
+**Koruma:** CI'da `npm test`; liste yalnız `package.json`'da.
+**Türdeş:** Diğer depoların CI dosyalarında elle yazılmış test listesi aranmadı.
+**Anahtar:** CI, test listesi, npm test, sessiz atlama, yeşil PR
 
 ## Güvenlik ve gizlilik
 
@@ -7116,7 +7166,7 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Düzeltme:** `push` yalnız ana dalda koşar (aday_atolyesi #88, butce-sapmasi-rapor-otomasyonu #63, destek-merkezi #70, pusula-is-takip #98, unite-atolyesi #17, video-zaman-etudu #64, kesit-powerbi #78, kesit-python #60, kesit-sql #66).
 **Kural:** `pull_request` olan iş akışında `push`'a `branches: [main]` yazılır.
 **Koruma:** `araclar/guvenlik/tara.py` › `actions-cift-kosu` ve `araclar/guvenlik/test_tara.py`; haftalık taramada bütün depolarda.
-**Türdeş:** Bütün depoların 163 iş akışı tarandı; bu dokuzu dışında çıkmadı.
+**Türdeş:** Bütün depoların ana dalındaki 163 iş akışı tarandı; bu dokuzu dışında çıkmadı. Kesit SQL, Python ve Power BI'ın kaynak dalında da vardı (kesit-sql #73, kesit-python #66, kesit-powerbi #82); haftalık tarama 23 Aralık'tan beri kaynak dallarına da bakıyor.
 **Anahtar:** GitHub Actions, push, pull_request, çift koşu, kuyruk
 
 ### Python motoru inerken bağlantı koparsa ekran "yükleniyor"da kalıyordu
@@ -8036,6 +8086,18 @@ Yeni kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, s
 **Anahtar:** Pyodide, jsDelivr, CDN, kapalı ağ, kurum paketi, derle, motor
 
 ## Belge ve içerik doğruluğu
+
+### Örnek risk puanında frekans, tehlikenin gerçekleşme sıklığına göre verildi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-22 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
+**Nerede:** ysfdurak.com · Fine-Kinney rehberi (TR/EN), "Risk analizi örneği" tablosu, D (akü şarj) ve F (ıslak rampa) satırları (22 Aralık 2026)
+**Ne oldu:** Akü şarj alanı 0,5×10×40 = 200, ıslak rampa 3×3×7 = 63 verilmişti. Yayımlanmış depo örneklerinde aynı tehlikeler 3×6×40 = 720 ve 3×6×7 = 126. Rampa yalnız yağmurda ıslak diye frekans 3 verilmişti; oysa frekans çalışanın o alana ne sık girdiğidir (her gün → 6).
+**Kök neden:** Puanlar örnek diye yazıldı, gerçek risk analizleriyle karşılaştırılmadı. Frekans ile olasılık karıştırıldı.
+**Nasıl yakalandı:** Kullanıcı gerçek örneklerle karşılaştırılmasını istedi; riskmatik.com (soğuk depo, 101 madde) ve findrisk.net örnekleriyle satır satır karşılaştırıldı.
+**Düzeltme:** D 3×6×40 = 720 (önlem sonrası 0,5×6×40 = 120), F 3×6×7 = 126 (önlem sonrası 42); matris çizimi ve yorum metni iki dilde güncellendi (PR #549).
+**Kural:** Rehberde örnek puan, sayı ya da süre yayımlanmadan önce en az iki gerçek kaynakla karşılaştırılır; frekans "kaza ne sık olur" değil "insan ne sık maruz kalır" diye puanlanır.
+**Koruma:** Otomatikleşmedi: puanın sahaya uygunluğu yargıdır, test yalnız iç tutarlılığı (çarpım, sınıf adı, çizim) denetler (`scripts/test_risk_matrisi.py`). Karşılaştırma iş akışı `docs/GERCEK_VERI.md`'deki gerçek veri kuralına bağlıdır.
+**Türdeş:** Aynı türdeki öteki rehber örnekleri (REBA, NIOSH, gürültü, WBGT) ölçülmüş değerlerden ya da kaynaklı vakalardan geliyor; yalnız elle puanlanan risk tablosu bu türdeydi. Kalkan'ın demo risk kaydı da Fine-Kinney puanı taşıyor; 2 Aralık kıyas turunda (kalkan #6, docs/KIYAS.md) kaynakla karşılaştırıldı.
+**Anahtar:** Fine-Kinney, frekans, olasılık, örnek puan, gerçekçilik, rehber, risk analizi
 
 ### Test on iki ekran geziyor görünüyordu, beşi hep ana sayfaydı
 **Etiket:** proje=kesit-powerbi · tarih=2026-12-22 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=hepsi

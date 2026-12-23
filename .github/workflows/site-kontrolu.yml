@@ -45,6 +45,8 @@ jobs:
         run: node scripts/baglanti-kontrolu.mjs
       - name: Sağlık kontrolü hedef listesi (her canlı projede sayfa işareti var mı)
         run: node scripts/saglik-kontrolu.mjs --liste
+      - name: Hata defteri soru bankasını üret (depoda tutulmaz)
+        run: python3 tools/ogrenme-kitapcik.py > /dev/null
       - name: Öğrenme soru bankaları (altyapı, komut defteri) kaynakları yerinde
         run: node tools/ogrenme-kontrol.mjs
       - name: Hâkimiyet soruları konuyu bilmeden çözülemesin (hata defteri)
@@ -57,15 +59,15 @@ jobs:
         run: python3 araclar/guvenlik/eski_karar.py .
       - name: Güvenlik taraması (bu depo; orta ve üstü bulgu PR'ı durdurur)
         run: python3 araclar/guvenlik/tara.py .
-      - name: Hata defteri (her kaydın kuralı, otomatik ya da gerekçeli koruması ve etiketi var; dizin güncel)
+      - name: Hata defteri (her kaydın kuralı, otomatik ya da gerekçeli koruması ve etiketi var; yeni kayıt ayrı dosyada)
         run: python3 tools/hata-defteri-kontrol.py
       - name: Öğrenme soru bankaları kitapçıklarla güncel (hata defteri)
         run: |
           python3 tools/ogrenme-kitapcik.py > /dev/null
           git diff --exit-code -- docs/ogrenme/ || { echo "Soru bankası kitapçığın gerisinde: python3 tools/ogrenme-kitapcik.py çalıştırıp çıkan JSON'ları da işle"; exit 1; }
-          # Alan haritası (19 Aralık 2026): defterden üretilir; defter değişince güncel kalmalı
+          # Alan haritası defterden üretilir, depoda tutulmaz (23 Aralık 2026); güncel hâli koşunun özet sayfasında
           python3 tools/alan-haritasi.py > /dev/null
-          git diff --exit-code -- docs/ALAN_HARITASI.md || { echo "Alan haritası eski: python3 tools/alan-haritasi.py çalıştırıp docs/ALAN_HARITASI.md'yi işle"; exit 1; }
+          cat docs/ALAN_HARITASI.md >> "$GITHUB_STEP_SUMMARY"
       - name: Hata defteri korumaları (tarama kuralları, Excel hazırlama, sunucu kaldırma, PR aracı)
         run: |
           pip install --quiet pyyaml openpyxl

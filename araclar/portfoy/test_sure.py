@@ -39,6 +39,17 @@ class Sure(unittest.TestCase):
         self.assertEqual(sure.isler('d', oku=oku([])), [])
         self.assertEqual(len(sure.isler('d', oku=oku([{}]))), 1)
 
+    def test_kisa_is_akisinin_isleri_sorulmaz(self):
+        """23 Aralık 2026: gereksiz istekler saatlik hakkı bitirip CodeQL'i düşürdü."""
+        sorulan = []
+        kosu = lambda i, yol, dk: {'id': i, 'path': yol, 'conclusion': 'success', 'run_started_at': '2026-12-22T10:00:00Z', 'updated_at': f'2026-12-22T10:{dk:02d}:00Z'}
+
+        def oku(y):
+            sorulan.append(y)
+            return {'jobs': []} if '/jobs' in y else {'workflow_runs': [kosu(1, 'x/kisa.yml', 4), kosu(2, 'x/uzun.yml', 30), kosu(3, 'x/kisa.yml', 40)]}
+        sure.isler('d', oku=oku)
+        self.assertEqual([y for y in sorulan if '/jobs' in y], ['repos/ysfdurak/d/actions/runs/2/jobs?per_page=100'])
+
     def test_okunamayan_depo(self):
         self.assertIsNone(sure.isler('d', oku=lambda y: None))
 
