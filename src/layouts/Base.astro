@@ -68,6 +68,7 @@ const olcumSayfa = (() => {
     {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
     {trUrl && <link rel="alternate" hreflang="x-default" href={trUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <slot name="head" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={lang === 'tr' ? `${SITE.name} – Yenilikler` : `${SITE.name} – Updates`} href={`/${lang}/rss.xml`} />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
