@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import CantaKarti from './CantaKarti.astro';
-import { kartlar } from '../data/canta';
+import { CANTA, CANTA_AD, cantada, kartlar } from '../data/canta';
 import { CATEGORIES, byCategory, type Category, type Lang } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
 import { kumeBul } from '../data/kumeler';
@@ -55,6 +55,7 @@ const platformlar = [
     {cats.map((c) => (
       <section id={slugOf(c)} data-kat-bolum={c}>
         <h2 class="kume-baslik" data-renk={kumeBul(c).renk}><span class="no-rozet">{kumeBul(c).no}</span> {CATEGORIES[c][lang]}</h2>
+        {byCategory(c).some(cantada) && <p class="canta-not">{tr ? `${byCategory(c).length} proje: ${CANTA.length} tanesi ${CANTA_AD.tr} kartında bir arada.` : `${byCategory(c).length} projects: ${CANTA.length} of them share the ${CANTA_AD.en} card.`}</p>}
         <div class="grid uc">{kartlar(byCategory(c)).map((p) => (p === 'canta' ? <CantaKarti lang={lang} /> : <ProjectCard project={p} lang={lang} />))}</div>
       </section>
     ))}
@@ -78,21 +79,25 @@ const platformlar = [
     let plat = '';
 
     const uygula = () => {
-      let n = 0;
+      let n = 0, cantaToplam = 0;
       for (const b of bolumler) {
-        let bolumde = 0;
+        let bolumde = 0, cantada = 0;
         for (const kart of b.querySelectorAll<HTMLElement>('.project-card')) {
           const uygun = (!kat || kart.dataset.cat === kat) && (!plat || (kart.dataset.platform ?? '').split(' ').includes(plat));
           kart.hidden = !uygun;
-          if (uygun) bolumde += Number(kart.dataset.adet ?? 1);
+          if (uygun) { bolumde += Number(kart.dataset.adet ?? 1); cantada += Number(kart.dataset.adet ?? 0); }
         }
         b.hidden = bolumde === 0;
+        cantaToplam += cantada;
+        const not = b.querySelector<HTMLElement>('.canta-not');
+        // Bölüm notu bölümün tamamını anlatır; platform süzgeci bölümü daraltınca gizlenir, sayı üstteki satırda yazar.
+        if (not) not.hidden = !!plat;
         n += bolumde;
       }
       katBtn.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.kat ?? '') === kat)));
       platBtn.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.plat ?? '') === plat)));
       sonuc.textContent = kat || plat
-        ? n === 0 ? (tr ? 'Bu iki filtreye birden uyan proje yok.' : 'No project matches both filters.') : (tr ? `${n} proje gösteriliyor` : `Showing ${n} ${n === 1 ? 'project' : 'projects'}`)
+        ? n === 0 ? (tr ? 'Bu iki filtreye birden uyan proje yok.' : 'No project matches both filters.') : (tr ? `${n} proje gösteriliyor${plat && cantaToplam ? `; ${cantaToplam} tanesi Rapor Çantası kartında` : ''}` : `Showing ${n} ${n === 1 ? 'project' : 'projects'}${plat && cantaToplam ? `; ${cantaToplam} of them in the Report Toolkit card` : ''}`)
         : '';
       temizle.hidden = n > 0;
     };
@@ -111,3 +116,7 @@ const platformlar = [
     if (ilk) kutu.scrollIntoView({ block: 'start' });
   }
 </script>
+
+<style>
+  .canta-not { margin: -0.4rem 0 1.1rem; color: var(--ink-soft); }
+</style>

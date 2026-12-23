@@ -108,5 +108,6 @@ Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler
 
 ## Rapor Çantası: beş rapor aracı tek kartta (23 Aralık 2026)
 - Measure Sieve, Sorgu Haritası, Kıyas, Sırdaş ve Sentetik Veri Atölyesi ana sayfada ve Projeler'de tek karttır; kart `/tr/rapor-cantasi/` (EN `/en/report-toolkit/`) sayfasına gider.
+- Kart beş projeyi adıyla ve sorusuyla listeler, bölüm başlığının altında "7 proje: 5 tanesi Rapor Çantası kartında" yazar; yoksa sayı ile kart sayısı uyuşmuyor görünüyordu (kullanıcı bulgusu).
 - Araçların kendi proje sayfaları durur: aramadan gelen ziyaretçi onlara gelir. Proje sayıları değişmez (kart süzgeçte beş sayılır).
 - Son açılan araç yalnız tarayıcıda hatırlanır ve en üste çıkar. Kaynak: `src/data/canta.ts`.
