@@ -8,5 +8,5 @@
 **Düzeltme:** Son eğitim 2 saniyeden uzun sürdüyse yenisi arkada yapılır, o sırada eski model yanıtlar (40 ms). Ölçüm toplu tahminle yapılır, sonuçlar aynı (emanet #91).
 **Kural:** Yük testi iki eksende yapılır: kullanıcı sayısı ve birikmiş kayıt. İstek içinde yapılan iş geçmişle büyüyorsa arkaya alınır.
 **Koruma:** `emanet/tests/test_buyuk_gecmis.py`, her PR'da: uzun eğitimde eski model hemen döner, eğitim arka iş parçacığında yapılır.
-**Türdeş:** Zimmet (119 bin zimmet), Kalkan, Arıza Defteri (43 bin arıza) ve Nabız Analiz (28 bin kayıt) büyük geçmişle ölçüldü: en yavaş ekran 0,5 sn. Destek Merkezi her istekte bütün veriyi gönderiyor (300 kişi, bir yıl: 24 MB); mimari karar gerektirdiği için kullanıcıya soruldu.
+**Türdeş:** Zimmet (119 bin zimmet), Kalkan, Arıza Defteri (43 bin arıza) ve Nabız Analiz (28 bin kayıt) büyük geçmişle ölçüldü: en yavaş ekran 0,5 sn. Destek Merkezi her istekte bütün puantajı gönderiyordu (300 kişi, bir yıl: 24 MB); son 92 güne indirildi, `tests/buyuk-puantaj.test.mjs` korur (destek-merkezi #78).
 **Anahtar:** model eğitimi, KILIT, geçmiş, birikmiş veri, yük testi, Emanet
