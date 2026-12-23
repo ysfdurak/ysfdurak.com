@@ -2,6 +2,22 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 21–22 Aralık 2026: sunucuda kendiliğinden güncelleme (ysf-guncelle)
+
+### Elle kurulum bırakıldı; birleşen değişiklik 5 dakikada canlıya çıkar
+- **Durum:** Her birleşmeden sonra kullanıcı sunucuda `kurulum-<proje>.sh` çalıştırıyordu; unutulan güncellemeler birikiyordu (21 Aralık'ta 10 proje birden gerideydi).
+- **Karar (kullanıcı, 21 Aralık):** Birleşen değişiklik 5 dakika içinde kendiliğinden kurulsun; pilot projeler (Kalkan, Zimmet, Nabız, Arıza) de dahil.
+- **Uygulama (#475):** Sunucuda 5 dakikada bir `ysf-guncelle` (cron, root). Projenin kendi kurulum betiğini yusuf olarak çalıştırır; test kapısı (PR testleri ya da main koşusu yeşil), Docker sağlık denetimi, sağlıksızsa eski imaja dönüş, ntfy bildirimi. `sunucu/altyapi/` değişince bütün kurulumlar durur; ilk kurulum elle kalır.
+- **Değerlendirilen:** GitHub Actions'tan SSH ile itme. Seçilmedi: SSH anahtarı GitHub'a konurdu, depoya ya da iş akışına sızan biri sunucuda komut çalıştırabilirdi. Bedeli: en çok 5 dakika gecikme. Gece toplu kurulum (03:00) da seçilmedi: düzeltmeler sabaha kalırdı.
+- **Sonuç:** 21 Aralık 20:12–20:57 ilk tur 11 servisi kurdu, bozuk çıkan olmadı.
+
+### Güncelleyici kendini de günceller (önce dener, düşerse eskiye döner)
+- **Durum:** Güncelleyicinin kendi kodu değişince elle kurulum gerekiyordu; kullanıcı otomatik güncelleme açıkken bunun neden elle olduğunu sordu.
+- **Karar (kullanıcı, 22 Aralık):** Güvenli kendini güncelleme kurulsun.
+- **Uygulama (#576):** `sunucu/guncelle/` değişince yeni sürüm `python3 -I aday/guncelle.py sinama` ile denenir; geçerse eskisi yedeğe alınıp yerine konur, ilk turu hata verirse yedeğe döner ve o sürüm bir daha denenmez. Sudo/cron (`kurulum-guncelle.sh`) elle kalır.
+- **Neden yedek:** Bozuk bir güncelleyici sonraki bütün kurulumları sessizce durdururdu; onu düzeltecek başka otomatik yol yok.
+- **Sonuç:** Kullanıcı 23 Aralık'ta son kez elle kurdu; gece takvimi kendiliğinden kuruldu (82 satır).
+
 ## 19 Aralık 2026: güncellik radarı, Fabric Apps ve Cloudflare ön izleme derlemeleri
 
 ### Radar teknolojiden fazlasını yakalar: yaklaşım ekseni ve geriye dönük tarama
