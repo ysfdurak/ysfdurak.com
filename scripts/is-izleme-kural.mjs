@@ -13,6 +13,15 @@ export function ustUsteBasarisiz(calismalar, n = 3) {
   return { adet: n, ilk: biten[n - 1].created_at, son: biten[0].created_at, url: biten[0].html_url };
 }
 
+// İzlemenin kendisi bu denetime girmez (23 Aralık 2026): bulgu varken bilerek kırmızı biter, yani kendi geçmişi "üst üste
+// başarısız" görünür. Bunu bulgu sayınca yine kırmızı bitiyor ve tek bulgusu kendisi olduğu hâlde bir daha yeşile dönemiyordu.
+// Çökerse GitHub e-postası haber verir; kendi çöküşünü zaten kendisi bildiremez.
+export const KENDISI = 'ysfdurak.com is-izleme.yml';
+
+export function ustUsteSorunu(depo, yol, calismalar) {
+  return `${depo} ${yol.split('/').pop()}` === KENDISI ? null : ustUsteBasarisiz(calismalar);
+}
+
 // Takvim dışı zamanlama (21 Aralık 2026): zamanlanmış işler sunucudaki tetikçiyle başlar (sunucu/tetik/takvim.txt).
 // Takvime yazılmamış iş GitHub'ın zamanlayıcısına kalır ve saatlerce geç koşar; istatistik arşivi bu yüzden günün
 // kaydını ertesi güne yazdı, Zimmet'in aylık durum.yml'si de takvimde yoktu. Çalıştığı için gecikme denetimi görmez.
