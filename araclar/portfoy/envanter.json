@@ -754,19 +754,12 @@
     },
     "warehouse-decision-lab": {
       "tur": [
-        "gizli"
+        "statik"
       ],
+      "ajan": "depo:.github/workflows/gece-deneme.yml",
       "muaf": {
         "istemci": {
-          "gerekce": "Özel depo, yayında değil; herkese açık adresi yok. Yayına alınınca statik türe geçer",
-          "bitis": "2027-03-31"
-        },
-        "ajan": {
-          "gerekce": "Özel depo olduğu için statik.json'da değil; ajan kendi deposunda her gece koşar (gece-deneme.yml, takvim.txt), tarayıcı testi (tests/ui_smoke.py) her PR'da",
-          "bitis": "2027-03-31"
-        },
-        "guvenlik": {
-          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py (9 Aralık 2026: tek bulgu ölçüm kararıydı, giderildi)",
+          "gerekce": "Depo 23 Aralık 2026'da herkese açıldı ama canlı adresi yok; yayına alınınca istemci listesine girer",
           "bitis": "2027-03-31"
         }
       },

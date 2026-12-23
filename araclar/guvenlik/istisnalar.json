@@ -153,6 +153,18 @@
       "neden": "Sentetik depo etüdü hesap denetimlerinin test fikstürü (?demo=sentetik, Windows öz-denemesi); sitenin ve Windows'un açtığı demo gerçek video (Web/tests/demo-gercek.test.mjs bunu her PR'da denetler)."
     }
   ],
+  "warehouse-decision-lab": [
+    {
+      "kural": "csv-kodlama",
+      "yer": "^src/ui/app\\.js$",
+      "neden": "Okunan dosya CSV değil, .json tam yedek (wsimp); CSV src/ui/importer.js'te util.decodeText ile okunur (Windows-1254 dahil)."
+    },
+    {
+      "kural": "gizlilik-baglantisi",
+      "yer": "^tests/ekran/",
+      "neden": "Uygulamada ölçüm betiği yok; adres yalnız ortak ekran testinin engelleme listesinde geçiyor."
+    }
+  ],
   "otopano": [
     {
       "kural": "en-gun-ay",

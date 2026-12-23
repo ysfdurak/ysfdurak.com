@@ -2,8 +2,10 @@
 
 Çalıştırma: python3 -m unittest araclar/portfoy/test_kapsam.py
 """
+import ast
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -165,3 +167,29 @@ class Sayilar(unittest.TestCase):
         self.assertEqual((fark, ok), ([], []))
         fark, ok = sayilar.denetle(d, 'metin değişti', idd)
         self.assertTrue(ok)
+
+
+class Betikler(unittest.TestCase):
+    def test_her_python_dosyasi_derlenir(self):
+        # Ayda bir koşan tur.py sözdizimi hatasıyla iki hafta ana dalda durdu; hiçbir test onu içe aktarmıyordu.
+        dosyalar = subprocess.run(['git', '-c', 'core.quotepath=off', 'ls-files', '*.py'], cwd=kapsam.KOK, check=True,
+                                  capture_output=True, text=True).stdout.splitlines()
+        self.assertGreater(len(dosyalar), 20)
+        bozuk = []
+        for d in dosyalar:
+            yol = os.path.join(kapsam.KOK, d)
+            if not os.path.exists(yol):
+                continue
+            with open(yol, encoding='utf-8') as f:
+                try:
+                    ast.parse(f.read(), d)
+                except SyntaxError as e:
+                    bozuk.append(f'{d}:{e.lineno} {e.msg}')
+        self.assertEqual(bozuk, [])
+
+    def test_aylik_tur_raporu_uretilir(self):
+        import tur
+        metin, n = tur.rapor([{'title': 'Deneme', 'labels': [{'name': 'guvenlik'}], 'html_url': 'u',
+                               'created_at': '2026-12-21T00:00:00Z'}], 'kapsam tamam', '2027-01-01')
+        self.assertIn('**K1** Güvenlik/kapsam taraması: [Deneme](u)', metin)
+        self.assertIn(f'Toplam karar: {n}', metin)

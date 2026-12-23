@@ -29,3 +29,4 @@ kalkan
 sentetik-veri-atolyesi
 tesvik-laboratuvari
 otopano
+warehouse-decision-lab
