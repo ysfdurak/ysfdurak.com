@@ -504,6 +504,13 @@ def tara(d, audit=False):
                 b('orta', 'baglanti-siniri', f'uvicorn limit_concurrency={deger} boştaki bağlantıları da sayar, dolunca her istek 503 alır; yoğunluğu iş kapısıyla sınırla (sablonlar/python-servis/servis/kapi.py), bağlantı sınırını en az 1000 yap', f)
                 break
 
+    # --- openpyxl grafiği: eksende "delete" yazılmazsa gerçek Excel ay adlarını ve tutarları göstermez, LibreOffice gösterir
+    # (Bütçe Power Query şablonu, 23 Aralık 2026).
+    cizen = [f for f in F if f.endswith('.py') and not f.startswith(ATLA + ('tests/', 'test/')) and '/tests/' not in f
+             and re.search(r'^\s*(?:from openpyxl\.chart|import openpyxl\.chart)', oku(os.path.join(d, f)), re.M)]
+    if cizen and not any(re.search(r'\.delete\s*=\s*False', oku(os.path.join(d, f))) for f in F if f.endswith('.py')):
+        b('orta', 'grafik-ekseni', 'openpyxl grafiğinde eksen açıkça açılmamış: gerçek Excel eksen yazılarını göstermez; x_axis.delete = False ve y_axis.delete = False yaz', cizen[0])
+
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
     # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).

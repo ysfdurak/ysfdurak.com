@@ -31,7 +31,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Video İş Etüdü:** düzeltme ana dalda (video-zaman-etudu #67), paketi GitHub Actions'tan indirildi. Bu dizüstünde demo videosunun açılıp açılmadığı denenecek; açılmazsa iletinin sonundaki hata kodu gerekli.
+- **Sırdaş Excel eklentisi:** gerçek Excel'de denenmedi. Excel'in Güven Merkezi'ne bir eklenti kataloğu eklemek gerekiyor; ayar değişeceği için kullanıcının onayı bekleniyor.
 
 ## 6. Telefonda (Android)
 
@@ -74,4 +74,4 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Turnstile (demo kötüye kullanılırsa): Cloudflare → Turnstile → site anahtarı; Claude formlara ekler.
 - İvme kurum kitine haber adresi: `KURULUM_HABER_URL` (ntfy).
 - Nabız ve Arıza'yı bir iPhone'da birine denetmek.
-- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` ve `D:\İndirilenler\claude_win_test` klasörleri silinebilir (ikincisinde eski Otopano eklentisinin yedeği `Otopano_onceki.xlam` var). Video İş Etüdü'ndeki `E-01 gercek-etiketleme` etüdü Claude'un denemesidir, silinebilir.
+- Office Türkçe dil paketi bilgisayarda kurulu duruyor: Ayarlar → Uygulamalar'dan kaldırılabilir. `D:\İndirilenler\claude-test` ve `D:\İndirilenler\claude_win_test` klasörleri silinebilir (ikincisinde eski Otopano eklentisinin yedeği `Otopano_onceki.xlam` var). Video İş Etüdü'ndeki `E-01 gercek-etiketleme` ve `E-02 kaldirma_1` etütleri, Duruş'taki "Claude test (silinebilir)" kaydı Claude'un denemesidir, silinebilir.

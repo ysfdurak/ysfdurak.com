@@ -673,6 +673,17 @@ class BaglantiSiniri(unittest.TestCase):
         self.assertNotIn('baglanti-siniri', [k for k, _ in kurallar({'tests/test_eski.py': 'Config(app, limit_concurrency=64)'})])
 
 
+class GrafikEkseni(unittest.TestCase):
+    """Hata defteri "Gerçek Excel'de grafik eksen yazıları görünmüyordu" (23 Aralık 2026)."""
+    def test_ekseni_acmayan_grafik_yakalanir(self):
+        self.assertIn('grafik-ekseni', [k for k, _ in kurallar({'rapor.py': 'from openpyxl.chart import BarChart\nws.add_chart(BarChart())\n'})])
+
+    def test_ekseni_acan_ve_test_dosyasi_temiz(self):
+        for D in ({'rapor.py': 'from openpyxl.chart import BarChart\nc = BarChart()\nc.x_axis.delete = False\nc.y_axis.delete = False\n'},
+                  {'tests/test_rapor.py': 'from openpyxl.chart import BarChart\n'}, {'okuma.py': 'from openpyxl import load_workbook\n'}):
+            self.assertNotIn('grafik-ekseni', [k for k, _ in kurallar(D)])
+
+
 class SoruDenetimi(unittest.TestCase):
     """Hata defteri "Soruların cevabı şıkların biçiminden anlaşılıyordu" (22-23 Aralık 2026)."""
     BANKA = 'const Q = [' + ','.join('{q: "s%d", options: ["a%d", "b"], correct: 0}' % (i, i) for i in range(45)) + '];\n'
