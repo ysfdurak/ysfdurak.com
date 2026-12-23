@@ -1,6 +1,6 @@
 <!-- bolum: Ürün ve iş mantığı -->
 ### Yeniden dene kişiyi suçlayan soruyu övüyordu (tekrar)
-**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-23 · ciddiyet=yüksek · bulan=claude · uygulanir=vps
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=vps
 **Nerede:** `web/soru-bicimi.js`, `web/app.js` › `yenidenDene`
 **Ne oldu:** "Kim hata yaptı, isim ver." için "Biçimi iyi, suçlamayı çıkardın" yazıyordu.
 **Kök neden:** 18 ve 19 Aralık'ta yeni kalıp eklenerek düzeltilmişti; kalıp listesi hiç tamamlanmaz, listede olmayan her soru övülüyordu.

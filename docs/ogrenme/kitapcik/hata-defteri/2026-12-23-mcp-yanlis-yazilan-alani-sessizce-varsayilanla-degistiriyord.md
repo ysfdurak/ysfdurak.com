@@ -1,6 +1,6 @@
 <!-- bolum: Ürün ve iş mantığı -->
 ### MCP yanlış yazılan alanı sessizce varsayılanla değiştiriyordu
-**Etiket:** proje=tesvik-laboratuvari · tarih=2026-12-23 · ciddiyet=yüksek · bulan=claude · uygulanir=statik
+**Etiket:** proje=tesvik-laboratuvari · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
 **Nerede:** `mcp/server.mjs` › `BLOK`, `EKIP`, `ORTAM_S`
 **Ne oldu:** `hedef: 18000` yazılan prim 13.500 ile hesaplandı, sonuç hatasız geldi.
 **Kök neden:** Şema bilinmeyen alanı geçiriyor, çekirdek de eksik saydığı alanı varsayılanla dolduruyordu.
