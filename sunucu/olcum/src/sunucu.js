@@ -8,6 +8,7 @@ import { uygulamaOlustur } from './uygulama.js';
 import { disOkuyucu } from './dis.js';
 import { haberci } from './haber.js';
 import { bekci } from './sentetik.js';
+import { gunlukTuru } from './gunluk.js';
 
 const ortam = process.env;
 if (!ortam.DATABASE_URL) throw Error('DATABASE_URL tanımlı değil (.env).');
@@ -46,6 +47,14 @@ setInterval(temizlik, 12 * 3600e3).unref();
 let bekciHaberi = 0;
 const bekciTuru = () => bekci(db, haber.haberVer, bekciHaberi).then((t) => { bekciHaberi = t; }).catch((e) => console.error('Bekçi hatası:', e.message));
 setInterval(bekciTuru, 3600e3).unref();
+
+// Sabah özeti: dünün sayıları 08:00 TR'den sonraki ilk turda telefona (src/gunluk.js). GUNLUK_OZET=0 kapatır.
+if (ortam.GUNLUK_OZET !== '0' && haber.kanallar.length) {
+  const disOku = disOkuyucu(ortam);
+  const ozetTuru = () => gunlukTuru(db, projeler, { haberVer: haber.haberVer, disOku }).catch((e) => console.error('Sabah özeti hatası:', e.message));
+  ozetTuru();
+  setInterval(ozetTuru, 5 * 60e3).unref();
+}
 
 const port = Number(ortam.PORT) || 8080;
 createServer(isle).listen(port, () => console.log(`Ölçüm servisi çalışıyor: :${port} · saklama ${saklamaGun} gün · ${Object.keys(projeler).filter((k) => !k.startsWith('_')).length} proje · haber kanalı: ${haber.kanallar.join(', ') || 'kapalı'}`));

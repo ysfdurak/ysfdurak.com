@@ -86,6 +86,23 @@ Görüş gelince kaydedilmekle kalmaz, haber de gider: "Yeni geri bildirim · Ka
 - **Sınır:** günde 20 haber, hata haberlerinden ayrı; sonuncusu sınırın dolduğunu söyler. Otomatik tarayıcı görüşü haber vermez. Kayıt sınırdan etkilenmez.
 - **Testler:** `test/geri-bildirim-haberi.test.js`, `sunucu/test/kurulum-olcum.test.sh`.
 
+## Sabah özeti (23 Aralık 2026)
+
+Her sabah 08:00'de (Türkiye saati) dünün sayıları telefona gelir; bildirime dokununca panel açılır:
+
+```
+Dün siteye 12 kişi geldi (önceki 7 gün ort. 8,4) · 23 Aralık Çarşamba
+En çok açılan: tr:rehber:reba-nasil-hesaplanir (5 kişi)
+Uygulamalar: Pusula 3 (ort. 1,1), Kıvılcım 2 (ort. 0,7)
+```
+
+- **Kod:** `src/gunluk.js`; kanal geri bildirim haberiyle aynı (`KURULUM_HABER_URL`). Kapatmak: `.env` içinde `GUNLUK_OZET=0`.
+- **Kimse gelmese de gider.** Özet gelmediyse servis ya da kanal bozuktur. Ölçüm testi durmuşsa özet bunu ayrıca söyler.
+- **Toplam kişi yok:** tarayıcı kimliği her alt alan adında ayrı; toplam aynı kişiyi birkaç kez sayardı.
+- **Bir kez gider:** gönderilen gün `ayar` tablosunda durur, yeniden başlatma tekrar göndermez. Gönderilemezse 12:00'ye kadar 5 dakikada bir denenir.
+- **Şimdi görmek:** `sudo docker exec olcum node src/gunluk-dene.js` (yalnız gösterir), `--gonder` ile telefona da yollar.
+- **Test:** `test/gunluk.test.js`.
+
 ## Tarayıcı hataları (Aralık 2026)
 
 Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. `olcum.js` (sürüm 5) pencerenin `error` ve `unhandledrejection` olaylarını dinler ve hatayı `hata` olayı olarak gönderir: `{ a: 'hata', s: ekran, m: ileti, f: 'app.js:120:5' }`.
