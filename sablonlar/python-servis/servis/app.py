@@ -23,6 +23,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from . import __version__
 from .cekirdek import ornek_hesap
 from .config import Ayarlar
+from . import kapi
 from .gercek_ip import gercek_ip
 
 log = logging.getLogger("servis")
@@ -95,6 +96,8 @@ def olustur(ayarlar: Ayarlar, saat=time.monotonic):
 
     # --- Dış kat: güvenlik başlıkları, hız sınırı, MCP yönlendirme ----------------------------------------
     pencere: dict[str, list[float]] = {}
+    # İş kapısı (kapi.py): aynı anda işlenen istek sınırlı, fazlası bekler; boştaki bağlantılar 503 doğurmaz.
+    is_kapisi = kapi.Kapi(kapi.GENEL_SINIR, kapi.BEKLEME_SN)
 
     async def yanit(send, durum: int, govde: bytes, ek=()):
         await send({"type": "http.response.start", "status": durum, "headers": [(b"content-type", b"application/json; charset=utf-8"), *BASLIKLAR, *ek]})
@@ -142,7 +145,8 @@ def olustur(ayarlar: Ayarlar, saat=time.monotonic):
                 return await yanit(send, 401, '{"hata": "Geçerli bir MCP erişim anahtarı gerekli."}'.encode())
             if scope["method"] != "POST":
                 return await yanit(send, 405, '{"hata": "Yöntem desteklenmiyor."}'.encode(), [(b"allow", b"POST")])
-            return await mcp_app({**scope, "path": "/mcp", "raw_path": b"/mcp"}, receive, basliklarla)
-        return await api(scope, receive, basliklarla)
+            return await kapi.kapidan(is_kapisi, mcp_app, {**scope, "path": "/mcp", "raw_path": b"/mcp"}, receive, basliklarla, yanit)
+        return await kapi.kapidan(is_kapisi, api, scope, receive, basliklarla, yanit)
 
+    uygulama.is_kapisi = is_kapisi
     return uygulama
