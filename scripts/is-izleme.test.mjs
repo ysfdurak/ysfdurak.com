@@ -34,6 +34,21 @@ test('izleme kendi kırmızı geçmişini bulgu saymaz, öteki işlerinkini saya
   assert.doesNotMatch(readFileSync(new URL('./is-izleme.mjs', import.meta.url), 'utf8'), /ustUsteBasarisiz/);
 });
 
+test('ana dalda olmayan dosya "okunamadı" sayılmaz, kaynak dalındaki zamanlama görülür (23 Aralık 2026)', async () => {
+  const { dosyaBul, takvimOku, takvimdeYok } = await import('./is-izleme-kural.mjs');
+  const oku = (ana, kaynak) => async (_d, _y, dal) => (dal ? kaynak : ana);
+  const y = '.github/workflows/durum.yml';
+  assert.equal((await dosyaBul(oku({ a: 1 }, null), 'kalkan', y)).takvimAdi, 'kalkan');
+  assert.equal((await dosyaBul(oku(null, null), 'durus-ergonomi', y)).yer, 'yok');
+  assert.equal((await dosyaBul(oku(undefined, null), 'unite-atolyesi', y)).yer, 'okunamadi');
+  assert.equal((await dosyaBul(oku(null, undefined), 'kesit-sql', y)).yer, 'okunamadi');
+  const k = await dosyaBul(oku(null, { a: 1 }), 'kesit-sql', y);
+  assert.equal(k.takvimAdi, 'kesit-sql@kaynak');
+  // Ana daldaki satır kaynak dalındaki işi karşılamaz.
+  assert.equal(takvimdeYok(takvimOku('23 9 1 * * kesit-sql durum.yml'), k.takvimAdi, y), true);
+  assert.equal(takvimdeYok(takvimOku('23 9 1 * * kesit-sql@kaynak durum.yml'), k.takvimAdi, y), false);
+});
+
 test('takvimde olmayan zamanlanmış iş bulunur, sağlık kontrolü bilerek dışarıda (21 Aralık 2026)', async () => {
   const { takvimOku, takvimdeYok } = await import('./is-izleme-kural.mjs');
   const t = takvimOku('# yorum\n43 0 * * *    istatistik  arsiv.yml   # gizli depo\n23 9 1 * *  kalkan durum.yml\n');
