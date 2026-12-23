@@ -127,6 +127,11 @@
       "kural": "ortak-sozluk",
       "yer": "^app\\.js$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    },
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ],
   "kesit-powerbi": [
@@ -134,6 +139,11 @@
       "kural": "ortak-sozluk",
       "yer": "^(kesit\\.js|app/practice\\.js)$",
       "neden": "'Sorun bildir' alıştırma düzeyinde bilerek: o alıştırmadaki hatayı bildirir (GitHub issue şablonu alıştırma kimliğiyle). Genel bağlantı 'Geri bildirim' adını kullanır (docs/ORTAK_ARAYUZ.md)."
+    },
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ],
   "video-zaman-etudu": [
@@ -153,6 +163,13 @@
       "kural": "gizlilik-baglantisi",
       "yer": "^tests/ekran/",
       "neden": "Uygulamada ölçüm betiği yok; adres yalnız ortak ekran testinin engelleme listesinde geçiyor."
+    }
+  ],
+  "kesit-sql": [
+    {
+      "kural": "soru-denetimi",
+      "yer": "",
+      "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
   ]
 }
