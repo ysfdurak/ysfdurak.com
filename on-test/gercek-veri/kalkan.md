@@ -6,3 +6,4 @@
 **Bulunan:** örnek listede yüksekten düşme ve kimyasal yoktu, R-15 ve R-16 eklendi.
 **Açık kalan:** puanlar kurgudur, İSG uzmanı onayı ister.
 **İngilizce ve masaüstü (22 Aralık 2026):** İngilizce sürümü yok; ortak CSV yazıcısı yenilendi (#65).
+**Büyük veri (23 Aralık 2026):** 800 risk, 5.250 bildirim: en yavaş ekran 0,33 saniye. Numara hane sınırını aşınca kayıt açılmıyordu, düzeltildi (#71).
