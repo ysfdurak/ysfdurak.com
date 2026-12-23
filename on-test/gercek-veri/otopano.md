@@ -10,4 +10,5 @@
 
 **Bağımsız doğru:** dosyanın kendi genel toplamı; kalan uyarılar ham satırlarla elle karşılaştırıldı.
 **Bulunan:** üst satırın iki kez sayılması, yan nottaki "total", bölüm toplamı, ölçüt satırı, yıl başlığı, dipnot, saçma stok eşiği, değeri olmayan son ay. Hepsi düzeltildi; düzenler `otopano/html/test/gercek/` altında.
-**Açık kalan:** satırları farklı türden olan tabloda genel toplam anlamsız; eklenti gerçek Excel'de denenmedi; ABD tablosunda eklenti özeti LibreOffice'te kurulamadı.
+**Açık kalan:** satırları farklı türden olan tabloda genel toplam anlamsız; eklenti gerçek Excel'de denenmedi.
+**İngilizce ve masaüstü (22 Aralık 2026):** 120 gerçek dosya İngilizce açıldı, 35 çıktı karşılaştırıldı. ABD aylık listesi, İngilizce CSV ve Excel, elle dönüştürme araçlarının ay/gün ve binlik okuması düzeltildi (#10). Eklenti LibreOffice'te denendi, gerçek Excel'de denenmedi.

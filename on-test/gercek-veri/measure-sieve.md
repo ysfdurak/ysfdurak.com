@@ -5,3 +5,4 @@
 **Bağımsız doğru:** raporun ham içeriğinde ad araması.
 **Bulunan:** 1.923 "kullanılmıyor" adayının hiçbiri yanlış çıkmadı.
 **Açık kalan:** yok.
+**İngilizce ve masaüstü (22 Aralık 2026):** 12 gerçek Power BI dosyası İngilizcede temiz.

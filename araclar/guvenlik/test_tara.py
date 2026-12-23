@@ -631,6 +631,20 @@ class OrtakAdKurallari(unittest.TestCase):
         self.assertNotIn('disa-aktarma-adi', self.k({'web/app.js': kotu.replace("aktar')", "aktar (CSV)')")}))
 
 
+class IngilizceGunAy(unittest.TestCase):
+    """22 Aralık 2026: İngilizce sürümler gerçek dosyayla denenince 10 projede tarih gg.aa sırasıyla sabit çıktı."""
+    def k(self, govde, **ek):
+        return [k for k, _ in kurallar({'web/app.js': govde, 'web/i18n-en.js': 'x', **ek})]
+
+    def test_elle_dizilen_tarih_ve_excel_bicimi_yakalanir(self):
+        for g in ("const g = x.split('-').reverse().join('.');", 'const g = `${a.slice(8, 10)}.${a.slice(5, 7)}`;', "row.getCell(3).numFmt='dd.mm.yyyy';"):
+            self.assertIn('en-gun-ay', self.k(g), g)
+
+    def test_ay_adi_olan_dosya_ve_turkce_depo_temiz(self):
+        self.assertNotIn('en-gun-ay', self.k("const AY = ['Jan', 'Feb'];\nconst g = x.split('-').reverse().join('.');"))
+        self.assertNotIn('en-gun-ay', [k for k, _ in kurallar({'web/app.js': "const g = x.split('-').reverse().join('.');"})])
+
+
 class McpEvKlasoru(unittest.TestCase):
     """MCP turu, 19 Aralık 2026: klasör verilmeyen yerel MCP ev klasörünün tamamını izinli sayıyordu."""
     def kodlar(self, govde):

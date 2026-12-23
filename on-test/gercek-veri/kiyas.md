@@ -13,3 +13,4 @@
 **Büyük sürüm değişimi (0.3.1):** cevabı bilinen 216 ağır değişimde (Türkçe ve İngilizce) doğru sonuç 137'den 216'ya çıktı; 4 gerçek yıllık çift pandas hesabıyla aynı.
 **Sonraki sürümler (0.4.0, 0.5.0):** sütun türü 284 gerçek iş kitabında denendi; filtre HUD tablosunda, fiyat/miktar ayrımı 120 dosyada ayrı hesapla aynı çıktı. Gerçek çiftlerde bir çökme bulundu, yayından önce düzeltildi.
 **Açık kalan:** 70 MB'lık iki dosya yaklaşık 2 dakika sürüyor; ABD biçimli tarih (`3/22/20`) metin sayılıyor.
+**İngilizce ve masaüstü (22 Aralık 2026):** 25 gerçek dosya çifti İngilizcede temiz. ABD tarihli CSV ile Excel karşılaştırması düzeltildi (#41).

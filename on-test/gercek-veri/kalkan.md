@@ -5,3 +5,4 @@
 **Bağımsız doğru:** kaynaktaki tehlike başlıkları.
 **Bulunan:** örnek listede yüksekten düşme ve kimyasal yoktu, R-15 ve R-16 eklendi.
 **Açık kalan:** puanlar kurgudur, İSG uzmanı onayı ister.
+**İngilizce ve masaüstü (22 Aralık 2026):** İngilizce sürümü yok; ortak CSV yazıcısı yenilendi (#65).

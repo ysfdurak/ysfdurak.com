@@ -5,3 +5,4 @@
 **Bağımsız doğru:** Python csv okuyucusu; kanun maddesi.
 **Bulunan:** içe aktarma kayıpsız. Gece vardiyasına mesai eklenince 7,5 saat sınırı (md. 69) uyarısı çıkmıyordu, eklendi.
 **Açık kalan:** gerçek puantaj dosyası bulunamadı.
+**İngilizce ve masaüstü (22 Aralık 2026):** Yönetici rolüyle on bir ekran ve bütün Excel dosyaları. Türkçe inen şablon, tarih biçimi, ABD dökümü ve dosya adları düzeltildi (#72). Access istemcisi denenmedi.
