@@ -8,5 +8,5 @@
 **Düzeltme:** Metinler `content/` altına taşındı, üreticiler bu dosyaları okuyor; iki çıktı da kaynaktan aynı üretiliyor.
 **Kural:** İçerik dosyası değiştirilmeden önce `tools/` ve `scripts/` içinde o dosyaya yazan betik aranır; varsa düzeltme kaynağa yazılır.
 **Koruma:** `aday_atolyesi/tests/check-uretim.cjs` her PR'da yeniden üretip karşılaştırır; bozuk hâlde kırmızı olduğu denendi.
-**Türdeş:** Kesit Power BI ve Python'da düzeltmeler kaynak dalındadır. İngilizce Atölyesi, Ünite Atölyesi ve Hâkimiyet kitapçığında üretilen dosya zaten CI'da karşılaştırılıyor.
+**Türdeş:** Kesit Power BI ve Python'da düzeltmeler kaynak dalındadır. Hâkimiyet kitapçığı CI'da karşılaştırılıyor. İngilizce Atölyesi'nde aynı hata vardı, ayrı kayıtta.
 **Anahtar:** üretilen dosya, kaynak, üretici, content.js, build
