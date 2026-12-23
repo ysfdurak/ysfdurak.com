@@ -657,6 +657,22 @@ class McpEvKlasoru(unittest.TestCase):
         self.assertNotIn('mcp-ev-klasoru', self.kodlar("const ROOTS = args.map(r => path.resolve(r));\nconst ayar = path.join(os.homedir(), '.sirdas');"))
 
 
+class BaglantiSiniri(unittest.TestCase):
+    """Hata defteri "Boştaki bağlantılar 200'lük sınırı doldurdu, Emanet her isteğe 503 verdi" (23 Aralık 2026)."""
+    def kodlar(self, govde):
+        return [k for k, _ in kurallar({'servis/__main__.py': govde, 'README.md': 'x'})]
+
+    def test_dusuk_sabit_sinir_yakalanir(self):
+        for g in ('uvicorn.run(app, limit_concurrency=200)', 'uvicorn.run(app, timeout_keep_alive=5, limit_concurrency = 64)',
+                  'uvicorn.run(app, limit_concurrency=int(os.environ.get("EMANET_ESZAMANLI", "200")))'):
+            self.assertIn('baglanti-siniri', self.kodlar(g), g)
+
+    def test_yuksek_ya_da_ortamdan_gelen_sinir_ve_test_temiz(self):
+        for g in ('uvicorn.run(app, limit_concurrency=4000)', 'uvicorn.run(app, limit_concurrency=kapi.baglanti_siniri())'):
+            self.assertNotIn('baglanti-siniri', self.kodlar(g), g)
+        self.assertNotIn('baglanti-siniri', [k for k, _ in kurallar({'tests/test_eski.py': 'Config(app, limit_concurrency=64)'})])
+
+
 class SoruDenetimi(unittest.TestCase):
     """Hata defteri "Soruların cevabı şıkların biçiminden anlaşılıyordu" (22-23 Aralık 2026)."""
     BANKA = 'const Q = [' + ','.join('{q: "s%d", options: ["a%d", "b"], correct: 0}' % (i, i) for i in range(45)) + '];\n'

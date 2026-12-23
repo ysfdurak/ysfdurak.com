@@ -491,6 +491,19 @@ def tara(d, audit=False):
         if re.search(r'\?\s*\w+\s*:\s*\[\s*os\.homedir\(\)\s*\]', oku(os.path.join(d, f))):
             b('orta', 'mcp-ev-klasoru', 'MCP sunucusu klasör verilmezse ev klasörünün tamamını izinli sayıyor; klasör yoksa dosya erişimi kapalı olsun', f)
 
+    # --- uvicorn bağlantı sınırı (Emanet, gece yük testi 19-22 Aralık 2026; hata defteri "Boştaki bağlantılar 200'lük
+    # sınırı doldurdu"): limit_concurrency iş değil AÇIK BAĞLANTI sayar, boştaki keep-alive bağlantısı da sayılır. Düşük
+    # sınır dolunca sağlık denetimi dahil her istek 503 alır. Yoğunluk iş kapısıyla sınırlanır (sablonlar/python-servis/
+    # servis/kapi.py); bağlantı sınırı en az 1000 olur. Sabit sayı ya da ortam değişkeninin sabit varsayılanı denetlenir; işlevle hesaplanan değer geçer.
+    for f in F:
+        if f.startswith(ATLA) or not f.endswith('.py') or '/test' in '/' + f:
+            continue
+        for m in re.finditer(r'limit_concurrency\s*=\s*(?:int\(\s*os\.environ\.get\(\s*["\'][^"\']+["\']\s*,\s*["\'](\d+)["\']\s*\)\s*\)|(\d+))', oku(os.path.join(d, f))):
+            deger = m.group(1) or m.group(2)
+            if int(deger) < 1000:
+                b('orta', 'baglanti-siniri', f'uvicorn limit_concurrency={deger} boştaki bağlantıları da sayar, dolunca her istek 503 alır; yoğunluğu iş kapısıyla sınırla (sablonlar/python-servis/servis/kapi.py), bağlantı sınırını en az 1000 yap', f)
+                break
+
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
     # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).
