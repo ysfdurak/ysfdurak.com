@@ -165,6 +165,13 @@
       "neden": "Uygulamada ölçüm betiği yok; adres yalnız ortak ekran testinin engelleme listesinde geçiyor."
     }
   ],
+  "otopano": [
+    {
+      "kural": "en-gun-ay",
+      "yer": "^html/src/(fx2|tools)\\.js",
+      "neden": "'dd.mm.yyyy' burada iç işarettir; Excel'e yazılırken fx.js ve ozxl.js xlDate() ile İngilizcede 'd mmm yyyy' yapar (html/test/ingilizce.js denetler)."
+    }
+  ],
   "kesit-sql": [
     {
       "kural": "soru-denetimi",

@@ -8,6 +8,12 @@ Yusuf'un kararı (22 Aralık 2026): bundan sonraki testlerde gerçek hayat veris
 1. **Uygunluk:** Örnek verideki ve ekrandaki sayılar, süreler, adlar, sıra ve eksikler sahada gerçekten böyle mi? Dayanağı yayımlanmış bir veri, standart ya da Yusuf'un saha bilgisi olmalı; "makul görünüyor" yetmez.
 2. **Dayanıklılık:** Program, bizim üretmediğimiz veriyle doğru sonuç veriyor mu? Sonuç, verinin kendi toplamı ya da programdan bağımsız bir hesapla karşılaştırılır.
 
+## Bütün sürümler
+Yusuf'un kararı (22 Aralık 2026): deneme yalnız Türkçe tarayıcı sürümünde yapılmaz.
+- **İngilizce sürüm:** ABD dosyalarıyla (ay/gün/yıl, "1,234.50") ve İngilizce tarayıcı ayarıyla denenir; bütün ekranlar gezilir, indirilen her dosya açılır. Metin, tarih, sayı, CSV ayracı ve dosya adı ayrı ayrı bakılır.
+- **Masaüstü program:** kendi penceresinde, dosyadan çıktıya kadar çalıştırılır. Tarayıcı sürümünün yeşil olması yetmez.
+- Gerçek Windows ya da Excel gereken yer denenemediyse kayda "denenmedi" yazılır.
+
 ## Nasıl yapılır
 1. **Bul:** Projenin tablosundaki türden veri aranır. Dosya okuyan üründe en az 50 dosya hedeflenir ve en az üç ayrı kaynaktan alınır; kendi bildiğimiz düzene benzeyenleri seçmek denemeyi boşa çıkarır.
 2. **Koşulları oku:** Kaynağın kullanım koşulu ve kişisel bilgi durumu kayda yazılır. Kişisel bilgi taşıyan ya da yeniden dağıtımı açık olmayan dosya depoya konmaz, yalnız yerelde kullanılır.

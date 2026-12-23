@@ -24,6 +24,15 @@ test('csv: BOM, noktalı virgül, CRLF, formül önleme, sayı', () => {
   assert.ok(m.endsWith('Şükrü;3,5\r\n'));
 });
 
+test('csv: istek dili İngilizceyse virgül ayraç, noktalı ondalık', () => {
+  globalThis.I18N_DIL = () => 'en';
+  try {
+    assert.equal(csv(['Name', 'Score', 'On'], [['Smith, J', 3.5, true], ['a;b', -2, false]]), '\ufeffName,Score,On\r\n"Smith, J",3.5,yes\r\na;b,-2,no\r\n');
+    assert.equal(hucre('=1+1'), "'=1+1");
+  } finally { delete globalThis.I18N_DIL; }
+  assert.equal(csv(['Ad'], [[3.5]]), '\ufeffAd\r\n3,5\r\n');
+});
+
 test('kanca: kapalıyken gönderilmez, açıkken imzalı gider, hata olunca yeniden dener', async () => {
   assert.equal(kancaAyari({}).url, null);
   assert.ok(kancaAyari({ KANCA_URL: 'http://firma.test/x', KANCA_SIRRI: 'k' }).hatalar.length === 2);
