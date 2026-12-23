@@ -309,7 +309,7 @@ def tara(d, audit=False):
         if f.endswith(('.js', '.json', '.mjs', '.ts', '.tsx', '.html')) and not re.search(r'(^|/)(tests?|testler|docs/ogrenme|sablonlar)/|package', f):
             soru += min(len(SORU_SIK.findall(s)), len(SORU_DOGRU.findall(s)))
     if soru >= 40 and not any(f.endswith('kor-cozucu.cjs') for f in F):
-        b('orta', 'soru-denetimi', f'Çoktan seçmeli soru bankası var (en az {soru} soru) ama kör çözücü denetimi yok (şablon: sablonlar/soru-denetimi)')
+        b('orta', 'soru-denetimi', f'Çoktan seçmeli soru bankası var (en az {soru} soru) ama kör çözücü denetimi yok (şablon: sablonlar/soru-denetimi, kurallar: docs/SORU_YAZMA_KURALLARI.md)')
     hareketli = [f for f, s in css.items() if re.search(r'@keyframes|animation\s*:|scroll-behavior\s*:\s*smooth', s)]
     if hareketli and not any('prefers-reduced-motion' in s for s in metin.values()):
         b('düşük', 'azaltilmis-hareket', 'Animasyon var ama prefers-reduced-motion yok (hareket hassasiyeti olan kullanıcı)', hareketli[0])
