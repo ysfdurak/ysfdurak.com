@@ -55,5 +55,20 @@ if [[ -n $f ]]; then
   n=$(node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync(process.argv[1],{readOnly:true});console.log(d.prepare('PRAGMA integrity_check').get().integrity_check+' '+d.prepare('SELECT count(*) n FROM etiket').get().n)" "$T/ac.db")
   ok "yedek açılıyor, 250 satır sağlam" "[[ '$n' == 'ok 250' ]]"
 fi
+D="$T/yer/son-durum.tsv"
+ok "sonuç dosyası: postgres ve nabız tamam, zimmet hata, demo yok, eski imaj ayrı" "grep -qP '^postgres\\ttamam' '$D' && grep -qP '^nabiz\\ttamam' '$D' && grep -qP '^zimmet\\thata\\t.*beklenmeyen' '$D' && grep -qP '^kalkan\\tyok' '$D' && grep -qP '^destek\\tyok' '$D' && grep -qP '^ariza-defteri\\timaj-eski' '$D'"
+
+# PostgreSQL dökümü hata verse de uygulamaların yedeği alınır (23 Aralık 2026); Pusula'nın kendi yedeği durmuşsa söylenir;
+# bir haftadan eski olsa da son sağlam kopya silinmez.
+sed -i 's/if \[\[ $kap == postgres \]\]; then echo "CREATE ROLE admin;"; exit 0; fi/if [[ $kap == postgres ]]; then exit 1; fi/; s/postgres nabiz/postgres pusula nabiz/' "$T/bin/docker"
+sed -i 's#^    cd "$T/kap/$kap"#    if [[ $kap == pusula ]]; then shift 0; "$@" 2>/dev/null; exit; fi\n    cd "$T/kap/$kap"#' "$T/bin/docker"
+rm -rf "$T/r2"; mkdir -p "$T/r2"
+touch -d "20 days ago" "$T/yer/emanet_eski.db.gz"; touch -d "21 days ago" "$T/yer/emanet_dahaeski.db.gz"
+PATH="$T/bin:$PATH" YEDEK_ENV="$T/env" YEDEK_YER="$T/yer" bash "$BURASI/../yedek.sh" > "$T/cikti" 2>&1; k=$?
+ok "PostgreSQL alınamadı: hata kodu ve sonuç satırı" "[[ $k == 1 ]] && grep -qP '^postgres\\thata' '$D'"
+ok "PostgreSQL alınamasa da nabız yedeği R2'ye gitti" "ls '$T'/r2/nabiz/nabiz_*.db.gz >/dev/null && grep -qP '^nabiz\\ttamam' '$D'"
+ok "yarım PostgreSQL dosyası bırakılmadı, önceki sağlam yedek duruyor" "! ls '$T'/yer/*.yarim 2>/dev/null && [[ \$(ls '$T'/yer/tum-veritabanlari_*.sql.gz | wc -l) == 1 ]]"
+ok "Pusula'nın kendi yedeği yok: hata sayıldı" "grep -qP '^pusula\\thata\\tyedek bulunamadı' '$D'"
+ok "haftadan eski yedeklerden en yenisi kaldı, öteki silindi" "[[ -f '$T/yer/emanet_eski.db.gz' && ! -f '$T/yer/emanet_dahaeski.db.gz' ]]"
 rm -rf /tmp/ysf-yedek
 exit $HATA

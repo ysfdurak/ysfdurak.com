@@ -170,6 +170,25 @@ class OnizlemeAyari(unittest.TestCase):
         self.assertIn(('onizleme-ayar', 'wrangler.jsonc'), r)
 
 
+class OrtakBetikEksik(unittest.TestCase):
+    """23 Aralık 2026: tanimlar.html ortak-metin.js'i yüklemiyordu, sayfa "OrtakMetin is not defined" ile boş açıldı."""
+    ORTAK = {'web/ortak-metin.js': '(function (root) { root.OrtakMetin = { ara() {} }; })(self);',
+             'web/tanimlar.js': 'const l = liste.filter((x) => OrtakMetin.ara(q, x.ad));'}
+
+    def dene(self, html, **ek):
+        return tara.eksik_ortak_betikler({**self.ORTAK, 'web/tanimlar.html': html, **ek})
+
+    def test_eksik_sayfa_yakalanir(self):
+        self.assertEqual(self.dene('<script src="tanimlar.js" defer></script>'), [('web/tanimlar.html', 'web/tanimlar.js', 'OrtakMetin')])
+
+    def test_yukleyen_sayfa_temiz(self):
+        self.assertEqual(self.dene('<script src="ortak-metin.js?v=2"></script><script src="/tanimlar.js"></script>'), [])
+
+    def test_kokten_yol_ve_korumali_kullanim(self):
+        self.assertEqual(len(self.dene('<script src="/tanimlar.js"></script>')), 1)
+        self.assertEqual(tara.eksik_ortak_betikler({'a.html': '<script src="a.js"></script>', 'a.js': "if (typeof OrtakMetin !== 'undefined') OrtakMetin.ara();"}), [])
+
+
 class KodOnbellegi(unittest.TestCase):
     """Hata defteri "Yayından sonra yeni sayfa eski kodla açıldı" (Kıyas 0.6.0, 23 Aralık 2026)."""
     def bul(self, icerik):

@@ -19,6 +19,16 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 ## 3. Sunucu (VPS)
 
 
+- **Yedek alarmı** (PR birleşince; yedek ve nöbetçi betikleri elle kurulur):
+  ```bash
+  ssh ysf
+  cd ~/ysfdurak.com && git pull
+  sudo install -m 755 sunucu/yedek.sh /usr/local/bin/ysf-yedek
+  sudo install -m 755 sunucu/nobetci.sh /usr/local/bin/ysf-nobetci
+  sudo ysf-yedek; cat /var/backups/postgres/son-durum.tsv
+  ```
+  Beklenen: her satırda `tamam`. `hata` yazan satırı Claude'a gönder.
+
 Öteki kurulumlar kendiliğinden (`ysf-guncelle`, 21 Aralık 2026): birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir.
 
 ## 4. Hesap ve servis ayarları

@@ -2,6 +2,18 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 23 Aralık 2026: Portföy denetimi sonrası kararlar
+
+Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
+
+- **A paketi (kullanıcı: başla):** Sırdaş sızıntıları, İvme rol kaybı, yedek alarmı, Arıza Defteri Tanımlar sayfası. Öteki paketler ayrıca konuşulacak.
+- **Pusula:** Termin ve önceliği yalnız sorumlu ve işi yöneten değiştirir; ekip arkadaşı yorum yazar.
+- **Nabız, Arıza Defteri, Nabız Analiz:** Önce hatalar düzeltilir, sonra tek uygulamada birleşir (ilk kurum pilotundan önce).
+- **Destek Merkezi:** Access istemcisi kaldırılır. Sahada talep WhatsApp'tan sayıyla geliyor ("5 kişi lazım"), uygun bölüm en çok o kadar kişi gönderiyor. Uygulamaya aynı akış tasarlanacak: sayıyla talep, bir ya da birkaç bölümden gönderim, toplam talebi aşamaz.
+- **Kalkan:** Yıllık forklift kontrolünde kontrolü yapan kişi ya da firma ve rapor numarası zorunlu.
+- **WDL:** Vardiya bitince ayrıştırma sürer, fazla mesai ayrı yazılır.
+- **Yeni özellik:** Toplu durdurma yok; her proje için ayrı ayrı birlikte değerlendirilir.
+
 ## 23 Aralık 2026: Kâğıtsız rafta, Netleştir beklemede
 
 ### Kâğıtsız ayrı proje olmayacak
