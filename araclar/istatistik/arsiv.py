@@ -325,8 +325,19 @@ def toplu_release(rel, elle_dosya):
     for anahtar, n in rel.items():
         e = min(n, elle_dosya.get(anahtar, 0))
         biz += e
-        etiketler.setdefault(anahtar.split("/")[0], []).append(n - e)
-    toplu = sum(min(ns) * len(ns) for ns in etiketler.values() if len(ns) >= 2)
+        etiket, _, dosya = anahtar.partition("/")
+        etiketler.setdefault(etiket, []).append((dosya, n - e))
+    toplu = 0
+    for dosyalar in etiketler.values():
+        ns = [n for _, n in dosyalar]
+        if len(ns) < 2:
+            continue
+        # Hiç inmemiş bir dosya (büyük imaj, örnek Caddyfile) örüntüyü bozmasın: SHA256SUMS dahil en az üç dosya
+        # indiyse inenlerin en küçüğü toplu sayılır (Aday Atölyesi v0.25.0: altı dosyanın beşi 1, biri 0; 22 Aralık 2026).
+        inen = [(d, n) for d, n in dosyalar if n > 0]
+        if min(ns) == 0 and len(inen) >= 3 and any(d.upper().startswith("SHA256SUMS") for d, _ in inen):
+            ns = [n for _, n in inen]
+        toplu += min(ns) * len(ns)
     toplam = sum(rel.values())
     return biz, toplu, max(0, toplam - biz - toplu)
 
