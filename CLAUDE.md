@@ -16,6 +16,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
   `pr.sh guncelle` (sığ klonu derinleştirip main'i dala alır), `pr.sh birlestir <no>` (beklenen iş akışları bitip yeşil olmadan durur).
 - **Uzun süren iş:** 20 dakikayı aşan ya da çıktısı 5 dakikadır değişmeyen iş beklenmez; son çıktısına bakılır, yerelde ayrıntılı koşulur, kök nedeni düzeltilir. `python3 araclar/portfoy/sure.py` bütün depoların iş sürelerini denetler (haftalık taramada da koşar).
 - **Paralel iş:** Her alt ajan kendi klasöründe: `git -C <depo> worktree add <scratchpad/klasör> -b <dal> origin/main`; ortak depo klasöründe dal değiştirme (21 Aralık 2026: commit'ler başka dala ve main'e düştü). `pr.sh ac`, yerel main origin'den ilerideyse durur.
+- **Yayımlanan sürümü doğrulama:** Release dosyasını indirme (`gh api .../releases/assets/<id>`, tarayıcı, curl): her indirme organik sayaca yazılır. Kit iş akışının kopyasını indir: `gh run download <koşu> -R ysfdurak/<depo> -n surum-dosyalari`. Kopyası olmayan bir sürümü (kendi `surum.yml`'si olan depolar) yine de indirdiysen `araclar/istatistik/kendi-indirmeler.json`'a satır ekle.
 - **Excel:** Kullanıcının bilgisayarındaki Excel'e uzaktan metin yazma; pano güvenilir değil, iki kez komşu hücreler
   ezildi. Dosyayı `python3 araclar/windows/excel_hazirla.py <kaynak> <yazilacaklar.json> <çıktı>` ile burada hazırla,
   bilgisayara kopyala, dosya seçimini fareyle yap.
