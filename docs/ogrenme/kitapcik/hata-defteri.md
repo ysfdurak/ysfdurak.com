@@ -52,9 +52,9 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Etiket:** proje=video-zaman-etudu · tarih=2026-12-22 · ciddiyet=yuksek · bulan=claude · uygulanir=masaustu
 **Nerede:** Video İş Etüdü 2.7.1 Windows, `MainWindow.Measure.cs` (22 Aralık 2026)
 **Ne oldu:** Paketteki demo videoları açılmadı; sesli videoda ses aktı, görüntü siyah kaldı. Aynı dosyayı Duruş ve Dosya Gezgini sorunsuz gösterdi.
-**Kök neden:** En olası neden: Windows oynatıcısının videoyu bu bilgisayarın ekran kartında donanımla çizememesi. Kesinleşmedi. CI makinesinde ekran kartı yok, orada açılıyor.
+**Kök neden:** Windows Media Player'ın ilk kurulumu bu bilgisayarda hiç tamamlanmamıştı; program ona dayanan MediaElement'i kullanıyordu. (22 Aralık'ta yazılan "ekran kartı çizemiyor" açıklaması yanlıştı; bkz. "Windows'ta video açılmıyordu: ilk açıklama yanlıştı", 23 Aralık 2026.)
 **Nasıl yakalandı:** Kullanıcının dizüstünde elle deneme; ses, WMV ve H.264 örnekleriyle daraltıldı.
-**Düzeltme:** İlk hatada yazılımsal çizime geçip bir kez yeniden dener, olmazsa hata kodunu yazar (video-zaman-etudu #67). Sorunun görüldüğü bilgisayarda henüz denenmedi.
+**Düzeltme:** İlk hatada yazılımsal çizime geçip bir kez yeniden dener, olmazsa hata kodunu yazar (video-zaman-etudu #67). Sorunu çözmedi; kalıcı düzeltme video-zaman-etudu #69.
 **Kural:** Öz-deneme bir adımı atlıyorsa bunu başarı saymaz.
 **Koruma:** `video-zaman-etudu/.github/workflows/windows.yml` öz-denemesi: video açılmazsa ya da görüntüsü yoksa kırmızı.
 **Türdeş:** Video oynatan öbür masaüstü proje Duruş'ta arandı: tarayıcı motoruyla oynatıyor, aynı videoyu açtı. Diğer depolarda bu işte aranmadı.

@@ -5,4 +5,4 @@
 **Bağımsız doğru:** bağımsız hesap.
 **Bulunan:** hesap doğru. Demodaki giderler 2020–2026 arasında yılda yaklaşık %10 artıyordu; 2020–2025 gerçek enflasyona göre yeniden ölçeklendi (Yusuf'un onayıyla). 2026 aynı kaldı (3.449,38 M TL), 2025 toplamı 3.004,13 → 2.505,94 M TL.
 **İngilizce ve masaüstü:** İngilizce örnek ve şablonlar aynı veriyle yenilendi; 211 Python testi ve Power Query şablonunun 236.726 formülü aynı sonucu verdi.
-**Açık kalan:** makro ve Power Query yeni veriyle gerçek Excel'de çalıştırılmadı.
+**Gerçek Excel, TR ve EN (23 Aralık 2026):** Power Query şablonunun 81.951 sayısı iki dilde aynı, toplamlar beklenenle eşit. Makronun İngilizce raporu Türkçesiyle aynı sayıları verdi; 183 saniyeden 50 saniyeye indi. Grafik eksenleri, eksik İngilizce şablon ve Türkçe kalıntılar düzeltildi (#67). Veri programın kendi örnek seti; gerçek bir şirketin bütçesi değil.
