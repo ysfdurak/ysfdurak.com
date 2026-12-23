@@ -152,3 +152,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AD: ${{ inputs.ad }}
         run: gh release create "v${{ steps.s.outputs.surum }}" "$C"/* --repo "$GITHUB_REPOSITORY" --title "$AD ${{ steps.s.outputs.surum }}" --notes-file notlar.md --target "$GITHUB_SHA"
+      - name: Sürüm dosyaları (doğrulama kopyası)
+        # Yayımlanan dosyayı doğrulamak için Release'ten indirme: her indirme organik sayaca yazılır (hata defteri:
+        # "Sürüm doğrulaması Release indirme sayacını şişirdi"). Aynı dosyalar burada: gh run download <koşu> -n surum-dosyalari
+        if: steps.s.outputs.yayimla == 'evet'
+        uses: actions/upload-artifact@v7
+        with:
+          name: surum-dosyalari
+          path: |
+            ${{ runner.temp }}/cikti/*
+            !${{ runner.temp }}/cikti/*docker-imaji*
+          retention-days: 14
