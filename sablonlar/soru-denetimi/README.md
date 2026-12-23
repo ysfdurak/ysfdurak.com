@@ -34,5 +34,8 @@ Yeni bir projede soru, senaryo ya da test varsa bu kurallar ilk sorudan önce ok
 14. **Üç şıklı bankanın tabanı %33'tür.** Oranı düşürmek için dördüncü makul şık eklenir. Yeni şık metinde başka yerde doğru sayılıyor mu diye metinle karşılaştırılır.
 15. **Ekrandaki sıra ayrıca denetlenir.** Şıkları kaydırarak dizmek karıştırmak değildir: doğru cevap C, B, A diye dönebilir. Doğrunun yeri sayılır; aynı yerin art arda gelmesi ve düzenli tekrar aranır.
 16. **Şık değişince açıklama da okunur.** Eski şıkkı, harfini ya da sırasını ("ikinci seçenek") anan cümle silinir veya yeniden yazılır.
+17. **Sayılı ve kodlu yanlışlar tek parça değiştirilerek üretilmez.** 48 16 / 49 16 / 48 17 / 50 16 dizisinde en çok tekrar eden sayıları seçen, soruyu okumadan doğruyu bulur. İki parça seçilir, şıklar AB, A'B, AB', A'B' olur. Ölçüm: `r.ortak`.
+18. **Her soruda dört şık vardır ve test bunu ayrıca sayar** (`r.azSik` boş olmalı). Çözücü iki şıklı soruyu ölçüme almaz; sayılmayan soru temiz görünür.
+19. **Kısa ve boş yanlış yazılmaz.** Doğru şık bir cümleyken yanlışların "Yavaştır", "Şehirler", "Depoyu sil" olması ortalamalarda görünmez; her turda bankadan 25 soru okunur.
 
 Yayından önce: kör çözücü CI'da koşar, ardından bankadan 10 soru elle çözülür.
