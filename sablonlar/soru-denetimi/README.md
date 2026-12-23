@@ -29,4 +29,10 @@ Yeni bir projede soru, senaryo ya da test varsa bu kurallar ilk sorudan önce ok
 
 11. **Açıklama önce okunur.** Şık kısaltılırken açıklamanın tırnak içinde öğrettiği ifade şıkta kalır. Her turdan sonra ele veren kelimeler iki yönde listelenir; yanlıştan silinen kelime doğruya yığılırsa yeni ipucu olur. Hedef: çözücü şansın en çok 15 puan üstünde.
 
+12. **Şıklar ikişerli karşıt düzende yazılır.** Doğru şıkkın iki öğesi seçilir (A ve B); yanlışlar A'B, AB' ve A'B' olur. Yalnız doğruya benzeyen tek bir çeldirici konursa bilmeyen kişi "birbirine benzeyen iki şıktan biri" diye oranı ikiye katlar. Dört ayrı fikir yazılacaksa yanlışlar da kendi aralarında eşlenir.
+13. **Bileşik yanlış yeniden okunur.** İki olumsuzluk birbirini götürüp doğruyu verebilir: "provided that they do not…" ile "unless they do…" aynı anlamdadır. Birleştirilen her şık tek tek okunur.
+14. **Üç şıklı bankanın tabanı %33'tür.** Oranı düşürmek için dördüncü makul şık eklenir. Yeni şık metinde başka yerde doğru sayılıyor mu diye metinle karşılaştırılır.
+15. **Ekrandaki sıra ayrıca denetlenir.** Şıkları kaydırarak dizmek karıştırmak değildir: doğru cevap C, B, A diye dönebilir. Doğrunun yeri sayılır; aynı yerin art arda gelmesi ve düzenli tekrar aranır.
+16. **Şık değişince açıklama da okunur.** Eski şıkkı, harfini ya da sırasını ("ikinci seçenek") anan cümle silinir veya yeniden yazılır.
+
 Yayından önce: kör çözücü CI'da koşar, ardından bankadan 10 soru elle çözülür.
