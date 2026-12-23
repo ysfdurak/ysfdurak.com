@@ -58,6 +58,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 8. Karar bekleyen
 
+- Rota'da Yordam, Damla ve Tatbikat için "Kapsam belgesi hazırlandı" yazıyor ama belge bulunamadı (23 Aralık): not "Fikir aşamasında" olarak düzeltilsin mi? Onay gelince Claude yapar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).

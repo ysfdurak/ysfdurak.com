@@ -2,6 +2,19 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 23 Aralık 2026: Kâğıtsız rafta, Netleştir beklemede
+
+### Kâğıtsız ayrı proje olmayacak
+- **Karar (kullanıcı):** Rafa kaldırıldı, Rota'dan gizlendi (#591).
+- **Gerekçe:** Sahadaki formların çoğu zaten Nabız (vardiya kontrolü), Arıza Defteri, Zimmet (teslim kontrol listesi) ve Kalkan'da (periyodik kontrol, saha turu). Boş formu dijitale çevirmeyi hazır ürünler yapıyor. Tek özgün taraf dolu kâğıdı fotoğraftan okumak; en riskli kısım da o.
+- **Değerlendirilen:** Ayrı proje olarak kurmak (kapsam: [kagitsiz.md](kapsam/kagitsiz.md)); çakışma nedeniyle seçilmedi.
+- **Öneri (Claude):** Gerçek bir kullanıcı eski kâğıtlarını aktarmak isterse Nabız'a ya da Kalkan'a özellik olarak eklensin; önce kapsamdaki doğruluk testi yapılsın.
+
+### Netleştir beklemede
+- **Karar (kullanıcı):** Rota'da "Beklemede" (#591).
+- **Gerekçe:** "Bunu zaten yapay zekâya sorarım" itirazı cevapsız; kullanıcı talebi ve kabul ölçütünü kendisi rahat yazıyor.
+- **Değerlendirilen:** Hemen yapmak (kapsam: [netlestir.md](kapsam/netlestir.md)). Yeniden açılırsa önce 20 taleplik kör karşılaştırma; öneri 14/20 ve sıfır uydurma, eşik henüz onaylanmadı.
+
 ## 19 Aralık 2026: güncellik radarı, Fabric Apps ve Cloudflare ön izleme derlemeleri
 
 ### Radar teknolojiden fazlasını yakalar: yaklaşım ekseni ve geriye dönük tarama
