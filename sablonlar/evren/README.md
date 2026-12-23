@@ -20,7 +20,9 @@ aynı forklift aynı kodla, aynı olay aynı tarihte görünür: Arıza Defteri'
 2. **Kodlar kalıcıdır.** Kod silinmez, adı değişmez; yerine yenisi eklenir (projelerdeki eski kayıtlar koda bağlıdır).
 3. Rol etiketi (`rol`) projeler arası ortak sözlüktür; proje kendi yetki rolünü bundan türetir (ör. Kalkan'da
    `vardiya_amiri` → "amir"). Aynı kişi bir uygulamada şef, öbüründe amir olmaz.
-4. İngilizce demo aynı yapıyı `ad_en` / `unvan_en` alanlarıyla kullanır; şirket adı İngilizcede *Yildiz Home & Living*.
+4. İngilizce demo aynı yapıyı `ad_en` / `unvan_en` alanlarıyla kullanır; şirket adı İngilizcede *Yildiz Home & Living*. Kişi adları da İngilizcedir (mağaza, şehir ve tedarikçi adı aynı kalır).
+   Kaydı Türkçe tutan sunuculu uygulama `adlar-en.mjs` ya da `adlar_en.py` kopyasını alır: ad yanıtta İngilizceye, istekte
+   Türkçeye döner, yalnız demoda. Kurumda ad gerçek kişidir, çevrilmez.
 5. Proje kayıtları **sahada mantıklı** olur: destek birimi işin içeriğinden gelir, tekrar yalnız bilerek ve işaretli olur,
    veride yapılan düzeltme üreticiye de yazılır (hata defteri, İvme demo verisi, 18.12.2026).
 

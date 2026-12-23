@@ -140,6 +140,8 @@ jobs:
         run: python3 -m unittest araclar/onizleme/test_tikla.py
       - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium; kayma sınavı test_ekran_testleri.py'de)
         run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py
+      - name: İngilizce demo adları (Python ve Node aynı sonucu verir)
+        run: python3 -m unittest sablonlar/evren/test_adlar_en.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)
