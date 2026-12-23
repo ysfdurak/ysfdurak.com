@@ -474,6 +474,18 @@ def tara(d, audit=False):
     for m in re.finditer(r"Content-Security-Policy:[^\n]*script-src[^;\n]*'unsafe-inline'", hdr):
         b('düşük', 'csp-satir-ici', "CSP satır içi betiğe izin veriyor (script-src 'unsafe-inline'); betikleri dosyaya taşı", '_headers')
 
+    # --- Önbellek (hata defteri "Yayından sonra yeni sayfa eski kodla açıldı", Kıyas 0.6.0, 23 Aralık 2026): sayfa her
+    # açılışta yenilenirken adı değişmeyen kod dosyası süreyle tutulursa ikisi birkaç dakika uyuşmaz. Adında özet taşıyan dosya
+    # (immutable) serbesttir; ötekiler no-cache ile her açılışta sorulur.
+    for h in [f for f in F if f.endswith('_headers') and not f.startswith(ATLA)]:
+        yol = ''
+        for n, s in enumerate(oku(os.path.join(d, h)).splitlines(), 1):
+            if s[:1] in ('/', 'h'):
+                yol = s.strip()
+            m = re.match(r'\s+Cache-Control:.*max-age=(\d+)', s, re.I)
+            if m and int(m.group(1)) and 'immutable' not in s.lower() and re.search(r'^(/\*|/(js|css|src|assets)/.*|.*\.(m?js|css))$', yol):
+                b('orta', 'kod-onbellegi', f'{yol} {m.group(1)} saniye önbellekte: yayından sonra yeni sayfa eski kodla açılır; Cache-Control: no-cache yaz', f'{h}:{n}')
+
     # --- Ortak arayüz sözlüğü (docs/ORTAK_ARAYUZ.md): aynı şey her projede aynı adla görünür
     for h in [f for f in F if f.endswith(('.html', '.js', '.mjs', '.jsx', '.ts', '.tsx')) and not f.startswith(ATLA + ('tools/', 'araclar/', 'tests/', 'test/', 'docs/'))
               and not f.endswith('.min.js')]:

@@ -221,6 +221,8 @@ def main():
         print('Ölçüm/izleme kalıntısı: ' + ', '.join(k), file=sys.stderr)
         return 1
     b = basliklar(g.hedef)
+    # Önbellek satırı yoksa tarayıcı süreyi kendi tahmin eder; güncellemeden sonra yeni sayfa eski kodla açılır (Kıyas, 23 Aralık 2026)
+    b.setdefault('Cache-Control', 'no-cache')
     iis_nginx(g.hedef, b)
     dis = dis_baglantilar(g.hedef)
     satir = [f'# {g.ad} {g.surum}: sayfaların bağlandığı dış adresler', '',
