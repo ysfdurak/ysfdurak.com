@@ -172,8 +172,8 @@
       "repo": "ysfdurak/ingilizce-ogrenme-atolyesi",
       "son_guncelleme": "2026-12-19",
       "durum_notu": {
-        "tr": "Yayında; iki sekmede çalışınca ilerleme artık kaybolmuyor. Tek tekrar sistemi, Tekrar → Yeni → Uygula günlük planı ve YDS/YÖKDİL süre ve puan tahmini var",
-        "en": "Live; progress is no longer lost when two tabs are open. One shared review system, a Review → New → Apply daily plan, and YDS/YÖKDİL timing and score estimates"
+        "tr": "Yayında; iki sekmede çalışınca ilerleme artık kaybolmuyor. Tek tekrar sistemi, Tekrar → Yeni → Cümle kur → Ünite → Uygula günlük planı ve YDS/YÖKDİL süre ve puan tahmini var",
+        "en": "Live; progress is no longer lost when two tabs are open. One shared review system, a Review → New → Make a sentence → Unit → Apply daily plan, and YDS/YÖKDİL timing and score estimates"
       },
       "ozel_not": ""
     },

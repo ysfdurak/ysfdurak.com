@@ -2089,7 +2089,7 @@ export const PROJECTS: Project[] = [
       problem:
         'İngilizce öğrenenler seviyelerine uygun içeriği dağınık kaynaklarda arıyor, kelimeleri bağlamsız ezberleyip unutuyor ve ilerlemelerini göremiyor. Hataların neden yapıldığı da çoğu zaman Türkçe açıklanmıyor.',
       solution: [
-        'Her gün tek akış: Tekrar → Yeni → Uygula; hedefe (YDS, YÖKDİL alanı, iş, seyahat) ve seviyeye göre, tahmini süresiyle',
+        'Her gün tek akış: Tekrar → Yeni → Cümle kur → Ünite → Uygula; hedefe (YDS, YÖKDİL alanı, iş, seyahat) ve seviyeye göre, tahmini süresiyle',
         'A1–C2 müfredatı: 75 tema ünitesi ve 193 dilbilgisi konusu, Türkçe konu anlatımı ve alıştırmalar',
         '15.000’den fazla kelime ve kalıp; 165 hikâye, 175 diyalog ve dinleme etkinlikleri ile bağlam içinde çalışma',
         'Tek tekrar motoru (FSRS-6): kelime, konu, deyim ve yanlışlar unutmaya yaklaştıkları anda sorulur; aralık cevaplara göre kişiye özel, uzun aradan sonra birikmiş tekrar günlere yayılır',
@@ -2104,7 +2104,7 @@ export const PROJECTS: Project[] = [
       problem:
         'English learners hunt for level-appropriate material across scattered sources, memorise words without context and forget them, and cannot see their progress. Why a mistake was made is rarely explained in Turkish.',
       solution: [
-        'One flow every day: Review → New → Apply, tuned to your goal (YDS, a YÖKDİL field, work, travel) and level, with an estimated time',
+        'One flow every day: Review → New → Make a sentence → Unit → Apply, tuned to your goal (YDS, a YÖKDİL field, work, travel) and level, with an estimated time',
         'A1–C2 curriculum: 75 themed units and 193 grammar topics, explained in Turkish with exercises',
         'Over 15,000 words and collocations; learning in context with 165 stories, 175 dialogues and listening activities',
         'One review engine (FSRS-6): words, grammar topics, idioms and mistakes come back just before you would forget them; intervals adapt to your answers, and after a long break the backlog is spread over the next days',
