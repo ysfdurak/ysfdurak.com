@@ -36,6 +36,16 @@ def kurallar(dosyalar):
     return {(k, y) for _, k, _, y in B}
 
 
+class McpKatiGirdi(unittest.TestCase):
+    """Hata defteri "MCP aracı yanlış yazılan alanı sessizce yok sayıyordu" (24 Aralık 2026)."""
+    def test_gevsek_sema_bulunur_kati_sema_temiz(self):
+        gevsek = "server.registerTool('a', { inputSchema: z.object({ x: z.string() }) }, f);\n"
+        self.assertIn(('mcp-kati-girdi', 'server/mcp.js'), kurallar({'server/mcp.js': gevsek}))
+        self.assertIn(('mcp-kati-girdi', 'app.py'), kurallar({'app.py': "m = FastMCP(name='x')\n"}))
+        temiz = {'server/mcp.js': gevsek.replace('z.object', 'z.strictObject') + '// SDK z.object(...) ister\n', 'app.py': "m = FastMCP(name='x')\nkati_girdi(m)\n", 'src/sema.js': 'export const s = z.object({});\n'}
+        self.assertFalse([k for k in kurallar(temiz) if k[0] == 'mcp-kati-girdi'])
+
+
 class EskiKosu(unittest.TestCase):
     """Hata defteri "Yeni değişiklikte eski PR koşusu durmuyordu" (22 Aralık 2026)."""
     def test_esz(self):

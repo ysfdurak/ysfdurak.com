@@ -39,6 +39,10 @@ def test_mcp_anahtar_ve_salt_okuma():
         r = c.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"}, headers=hh)
         assert r.status_code == 200
         assert all(a["annotations"]["readOnlyHint"] for a in r.json()["result"]["tools"])
+        # Tanınmayan alan her araçta reddedilir (MCP turu, 24 Aralık 2026)
+        for a in r.json()["result"]["tools"]:
+            y = c.post("/mcp", json={"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": a["name"], "arguments": {"boyle_bir_alan_yok": 1}}}, headers=hh).text
+            assert "boyle_bir_alan_yok" in y and '"isError":true' in y.replace(" ", ""), y
         assert c.get("/mcp", headers=hh).status_code == 405
 
 
