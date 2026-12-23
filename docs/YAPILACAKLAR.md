@@ -18,7 +18,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 3. Sunucu (VPS)
 
-- **Güncelleyiciyi son kez elle kur** (22 Aralık; bundan sonra güncelleyici kendini de günceller, gece takvimi de kendiliğinden kurulur): `cd ~/ysfdurak.com && git pull && bash sunucu/kurulum-guncelle.sh`. Kontrol: `sudo ysf-guncelle durum` çıktısında "TAKVİM … kuruldu" satırı (en geç 5 dakika sonra).
 
 Öteki kurulumlar kendiliğinden (`ysf-guncelle`, 21 Aralık 2026): birleşen değişiklik 5 dakika içinde kurulur, sonucu telefona gelir.
 
