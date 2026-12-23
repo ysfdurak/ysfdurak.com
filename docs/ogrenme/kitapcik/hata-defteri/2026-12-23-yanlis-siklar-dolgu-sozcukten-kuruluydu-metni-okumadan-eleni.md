@@ -1,6 +1,6 @@
 <!-- bolum: Ürün ve iş mantığı -->
 ### Yanlış şıklar dolgu sözcükten kuruluydu, metni okumadan eleniyordu
-**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-23 · ciddiyet=orta · bulan=kullanıcı · uygulanir=hepsi
+**Etiket:** proje=ingilizce-ogrenme-atolyesi · tarih=2026-12-23 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** `veri/konusma.js`, `veri/okuma.js`, `app.js` hikâyeleri (23 Aralık 2026)
 **Ne oldu:** Boy ve biçim düzeltildiği hâlde oran %36'da kaldı. Yanlışlar "too expensive, a new job, money, a friend" gibi her soruya uyan sözcüklerdi; doğru şık ise metne özgüydü. Metni okumayan kişi en özgün duranı seçiyordu.
 **Kök neden:** Yanlışlar metne bakılmadan, soru cümlesinden üretilmişti. Ölçüm "kaç" diyordu ama hangi sözcüğün ele verdiğini göstermiyordu.
