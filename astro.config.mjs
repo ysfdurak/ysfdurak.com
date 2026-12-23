@@ -39,7 +39,8 @@ export default defineConfig({
       // Betiklerden birinin tek karakteri değişirse özet değişir: scripts/csp-kontrolu.mjs derlemeden sonra bunu yakalar.
       scriptDirective: {
         resources: ["'self'", 'https://olcum.ysfdurak.com'],
-        hashes: ['sha256-aj2/ph3TINtbU/+6sfMVGOFwJ1kvBd94X/cmEcFVpFM=', 'sha256-1ykPkMkrfpRfP+Zc6Z/XQfjYbqPuEyF95fwS7bHhA+E='],
+        hashes: ['sha256-b3UZrsxZAH/2qxwld2Uc2Rhx6iorywZCtdGlHqOZPm4=', // Rapor Çantası: son açılan araç üstte (CantaPage.astro)
+          'sha256-aj2/ph3TINtbU/+6sfMVGOFwJ1kvBd94X/cmEcFVpFM=', 'sha256-1ykPkMkrfpRfP+Zc6Z/XQfjYbqPuEyF95fwS7bHhA+E='],
       },
       styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
     },

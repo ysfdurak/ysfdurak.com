@@ -3,6 +3,8 @@
 // Bütün sayılar verilerden hesaplanır (projects.ts, rota.json, Rehber dosyaları).
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
+import CantaKarti from './CantaKarti.astro';
+import { kartlar } from '../data/canta';
 import KanitKartlari from './KanitKartlari.astro';
 import { PROJECTS, featured, projectName, tryHref, type Lang } from '../data/projects';
 import { KUMELER, YAN_KUME, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
@@ -104,7 +106,7 @@ const jsonLd = {
     </div>
     <p class="demo-not">{t('evidence.note')}</p>
     <div class="grid uc vitrin-grid">
-      {PROJECTS.map((p) => <ProjectCard project={p} lang={lang} />)}
+      {kartlar(PROJECTS).map((p) => (p === 'canta' ? <CantaKarti lang={lang} /> : <ProjectCard project={p} lang={lang} />))}
     </div>
   </section>
 

@@ -8,6 +8,7 @@ import { KUMELER } from './kumeler';
 import { REHBER_KUMELERI, rehberYazilari } from './rehber';
 import { guidesEn } from './guides-en';
 import { NAV } from '../i18n/ui';
+import { CANTA_AD, CANTA_YOL } from './canta';
 
 export interface AraKaydi { g: 'proje' | 'rehber' | 'sayfa'; t: string; u: string; o: string; d: string; e: string }
 
@@ -45,8 +46,8 @@ export function araDizini(lang: Lang): AraKaydi[] {
   }
 
   const sayfalar = tr
-    ? [['Hakkımda', NAV.tr.about, 'Kim olduğum ve nasıl çalıştığım'], ['İletişim', NAV.tr.contact, 'Kurum içi kurulum, geri bildirim, iş birliği'], ['Rota', NAV.tr.rota, 'Bütün projelerin güncel durumu'], ['Yenilikler', '/tr/yenilikler/', 'Son değişiklikler ve RSS'], ['Gizlilik politikası', '/tr/gizlilik/', 'Hangi veri, nerede, ne kadar süre']]
-    : [['About', NAV.en.about, 'Who I am and how I work'], ['Contact', NAV.en.contact, 'In-company setup, feedback, collaboration'], ['Roadmap', NAV.en.rota, 'Where every project stands'], ['Updates', '/en/updates/', 'Recent changes and RSS'], ['Privacy policy', '/en/privacy/', 'Which data, where, for how long']];
+    ? [[CANTA_AD.tr, CANTA_YOL.tr, 'Excel, Power BI ve SQL raporları için beş araç'], ['Hakkımda', NAV.tr.about, 'Kim olduğum ve nasıl çalıştığım'], ['İletişim', NAV.tr.contact, 'Kurum içi kurulum, geri bildirim, iş birliği'], ['Rota', NAV.tr.rota, 'Bütün projelerin güncel durumu'], ['Yenilikler', '/tr/yenilikler/', 'Son değişiklikler ve RSS'], ['Gizlilik politikası', '/tr/gizlilik/', 'Hangi veri, nerede, ne kadar süre']]
+    : [[CANTA_AD.en, CANTA_YOL.en, 'Five tools for Excel, Power BI and SQL reports'], ['About', NAV.en.about, 'Who I am and how I work'], ['Contact', NAV.en.contact, 'In-company setup, feedback, collaboration'], ['Roadmap', NAV.en.rota, 'Where every project stands'], ['Updates', '/en/updates/', 'Recent changes and RSS'], ['Privacy policy', '/en/privacy/', 'Which data, where, for how long']];
   for (const [t, u, o] of sayfalar) kayit.push({ g: 'sayfa', t, u, o, d: '', e: '' });
   return kayit;
 }

@@ -1,0 +1,28 @@
+---
+// Beş rapor aracının tek kartı. Süzgeç sayımları için data-adet araç sayısını taşır.
+import { CATEGORIES, type Lang } from '../data/projects';
+import { CANTA, CANTA_AD, CANTA_YOL, cantaProjesi } from '../data/canta';
+import { projectName } from '../data/projects';
+import { kumeBul } from '../data/kumeler';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const yol = CANTA_YOL[lang];
+---
+
+<article class="card project-card" data-cat="veri" data-platform="tarayici" data-renk={kumeBul('veri').renk} data-adet={CANTA.length}>
+  <div class="card-media">
+    <a class="card-thumb" href={yol} tabindex="-1" aria-hidden="true"><img src={`/img/kart/kiyas-${lang}.webp`} alt="" width="800" height="500" loading="lazy" decoding="async" /></a>
+  </div>
+  <div class="card-ust">
+    <span class="kume-hap">{CATEGORIES.veri[lang]}</span>
+    <span class="barindirma">{tr ? `${CANTA.length} araç bir arada` : `${CANTA.length} tools in one place`}</span>
+  </div>
+  <h3><a href={yol}>{CANTA_AD[lang]}</a></h3>
+  <p class="tanim">{tr ? 'Excel, Power BI ve SQL raporlarıyla çalışanlar için: sorunu seçin, onu çözen aracı açın. Dosyalar tarayıcıdan çıkmaz.' : 'For people who work with Excel, Power BI and SQL reports: pick the problem and open the tool that solves it. Files never leave the browser.'}</p>
+  <p class="card-env">{CANTA.map((a) => projectName(cantaProjesi(a), lang).split(' – ')[0]).join(' · ')}</p>
+  <p class="card-actions">
+    <a class="card-link" href={yol}>{tr ? 'Araçlara bakın' : 'See the tools'} →</a>
+  </p>
+</article>

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
+import CantaKarti from './CantaKarti.astro';
+import { kartlar } from '../data/canta';
 import { CATEGORIES, byCategory, type Category, type Lang } from '../data/projects';
 import { NAV, useT } from '../i18n/ui';
 import { kumeBul } from '../data/kumeler';
@@ -53,7 +55,7 @@ const platformlar = [
     {cats.map((c) => (
       <section id={slugOf(c)} data-kat-bolum={c}>
         <h2 class="kume-baslik" data-renk={kumeBul(c).renk}><span class="no-rozet">{kumeBul(c).no}</span> {CATEGORIES[c][lang]}</h2>
-        <div class="grid uc">{byCategory(c).map((p) => <ProjectCard project={p} lang={lang} />)}</div>
+        <div class="grid uc">{kartlar(byCategory(c)).map((p) => (p === 'canta' ? <CantaKarti lang={lang} /> : <ProjectCard project={p} lang={lang} />))}</div>
       </section>
     ))}
   </div>
@@ -82,7 +84,7 @@ const platformlar = [
         for (const kart of b.querySelectorAll<HTMLElement>('.project-card')) {
           const uygun = (!kat || kart.dataset.cat === kat) && (!plat || (kart.dataset.platform ?? '').split(' ').includes(plat));
           kart.hidden = !uygun;
-          if (uygun) bolumde++;
+          if (uygun) bolumde += Number(kart.dataset.adet ?? 1);
         }
         b.hidden = bolumde === 0;
         n += bolumde;

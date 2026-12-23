@@ -1,0 +1,38 @@
+{
+  "name": "Rapor Çantası",
+  "short_name": "Rapor Çantası",
+  "description": "Excel, Power BI ve SQL raporları için beş araç",
+  "lang": "tr",
+  "id": "/tr/rapor-cantasi/",
+  "start_url": "/tr/rapor-cantasi/",
+  "scope": "/tr/rapor-cantasi/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/img/canta/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/canta/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/canta/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/canta/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

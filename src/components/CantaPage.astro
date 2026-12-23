@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { projectName, projectPath, tryHref, type Lang } from '../data/projects';
+import { CANTA, CANTA_AD, CANTA_YOL, cantaProjesi } from '../data/canta';
+import { useT } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const tr = lang === 'tr';
+const other: Lang = tr ? 'en' : 'tr';
+const araclar = CANTA.map((a) => ({ ...a, p: cantaProjesi(a), ad: projectName(cantaProjesi(a), lang).split(' – ')[0], m: a[lang] }));
+const adim = tr
+  ? [['Kaynağını bulun', 'Sorgu Haritası sorgunun hangi tablolara dayandığını gösterir.'], ['Fazlalığı ayıklayın', 'Measure Sieve kullanılmayanları bulur, temiz bir kopya verir.'], ['Sonucu karşılaştırın', 'Eski ve yeni raporun çıktısını Kıyas’a verin, fark var mı görün.'], ['Güvenle danışın', 'Yapay zekâya soracaksanız tabloyu önce Sırdaş’tan geçirin.']]
+  : [['Find the source', 'Query Map shows which tables the query relies on.'], ['Clear out the excess', 'Measure Sieve finds what is unused and gives you a clean copy.'], ['Compare the result', 'Give the old and new output to Kıyas and see whether anything changed.'], ['Ask AI safely', 'If you want to ask AI about it, run the table through Sırdaş first.']];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: CANTA_AD[lang],
+  itemListElement: araclar.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.ad, url: new URL(projectPath(a.p, lang), 'https://ysfdurak.com').href })),
+};
+---
+<Base lang={lang} title={tr ? 'Rapor Çantası: Excel, Power BI ve SQL araçları' : 'Report Toolkit: Excel, Power BI and SQL tools'}
+  description={tr ? 'Excel, Power BI ve SQL raporları için beş ücretsiz araç: sorunu seçin, çözen aracı açın. Hesap gerekmez, dosyalar tarayıcıdan çıkmaz.' : 'Five free tools for Excel, Power BI and SQL reports: pick the problem and open the tool that solves it. No account, files stay in your browser.'}
+  path={CANTA_YOL[lang]} altPath={CANTA_YOL[other]} jsonLd={jsonLd} titleSuffix={false}>
+  <link slot="head" rel="manifest" href={`/rapor-cantasi-${lang}.webmanifest`} />
+  <div class="wrap canta">
+    <header class="sayfa-bas">
+      <p class="kicker">{CANTA_AD[lang]}</p>
+      <h1>{tr ? 'Raporda neye takıldınız?' : 'Where is your report stuck?'}</h1>
+      <p class="lead">{tr ? 'Sorunu seçin, onu çözen araç açılsın. Beşi de ücretsizdir; kurulum ve hesap istemez, dosyalarınız tarayıcınızdan çıkmaz.' : 'Pick the problem and the tool that solves it opens. All five are free, need no install or account, and your files stay in your browser.'}</p>
+      <p><button type="button" class="btn kucuk" data-ekle hidden>{tr ? 'Ana ekrana ekle' : 'Add to home screen'}</button></p>
+    </header>
+
+    <ul class="canta-liste">
+      {araclar.map((a) => (
+        <li class="card" data-arac={a.slug}>
+          <a class="gorsel" href={tryHref(a.p, lang)} tabindex="-1" aria-hidden="true"><img src={`${a.gorsel}${tr ? '' : '-en'}.webp`} alt="" width="1440" height="900" loading="lazy" decoding="async" /></a>
+          <div>
+            <p class="son" hidden>{tr ? 'Son kullandığınız' : 'Last used'}</p>
+            <h2>{a.m.soru}</h2>
+            <p><strong>{a.ad}.</strong> {a.m.metin}</p>
+            <p class="ek">{a.m.not}</p>
+            <p class="dugmeler">
+              <a class="btn ana" data-ac href={tryHref(a.p, lang)}>{tr ? `Aç: ${a.ad}` : `Open ${a.ad}`}</a>
+              <a class="card-link" href={projectPath(a.p, lang)} aria-label={`${t('project.how')}: ${a.ad}`}>{t('project.how')} →</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <script is:inline>
+      // Son açılan araç en üste gelir. Sayfa çizilmeden çalışır ki liste sonradan kaymasın.
+      (function () {
+        var ul = document.querySelector('.canta-liste');
+        try {
+          var son = localStorage.getItem('canta-son');
+          for (var i = 0; i < ul.children.length; i++) if (ul.children[i].dataset.arac === son) {
+            var li = ul.children[i]; li.querySelector('.son').hidden = false; ul.insertBefore(li, ul.firstChild); break;
+          }
+        } catch (e) {}
+        ul.addEventListener('click', function (e) {
+          var a = e.target.closest('[data-ac], .gorsel'); if (!a) return;
+          try { localStorage.setItem('canta-son', a.closest('li').dataset.arac); } catch (err) {}
+        });
+      })();
+    </script>
+
+    <section aria-labelledby="devral">
+      <h2 id="devral">{tr ? 'Başkasından bir rapor devraldıysanız' : 'If you took over someone else’s report'}</h2>
+      <p>{tr ? 'Araçlar ayrı ayrı da çalışır. Devralınan bir raporda bu sırayla kullanabilirsiniz.' : 'Each tool works on its own. For a report you inherited, you can use them in this order.'}</p>
+      <ol class="adimlar">{adim.map(([b, m]) => <li><strong>{b}</strong><span>{m}</span></li>)}</ol>
+    </section>
+    <section aria-labelledby="kurum">
+      <h2 id="kurum">{tr ? 'Kendi ağınızda da çalışır' : 'Runs on your own network too'}</h2>
+      <p>{tr ? 'Her aracın hazır bir kurulum paketi vardır; IIS ya da nginx gibi bir iç web sunucusuna kopyalanır, veritabanı gerekmez. Paket ve rehber her aracın “Nasıl çalışır” sayfasındadır.' : 'Each tool has a ready install package. Copy it to an internal web server such as IIS or nginx; no database is needed. The package and guide are on each tool’s “How it works” page.'}</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Tarayıcı kurulumu destekliyorsa düğme görünür (Android ve masaüstü Chrome/Edge).
+  const b = document.querySelector<HTMLButtonElement>('[data-ekle]');
+  let istek: any = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); istek = e; if (b) b.hidden = false; });
+  b?.addEventListener('click', async () => { if (!istek) return; istek.prompt(); await istek.userChoice; istek = null; b.hidden = true; });
+</script>
+
+<style>
+  .canta-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+  .canta-liste li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.6rem; align-items: center; margin: 0; }
+  .canta-liste h2 { margin: 0 0 0.5rem; font-size: 1.35rem; line-height: 1.25; }
+  .canta-liste p { margin: 0 0 0.5rem; }
+  .gorsel img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .ek { color: var(--ink-soft); font-size: 0.92rem; }
+  .son { font-weight: 700; font-size: 0.85rem; color: var(--accent-ink, var(--ink)); }
+  .dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; padding-top: 0.4rem; }
+  .canta section { margin-top: 3rem; }
+  .adimlar { display: grid; gap: 0.9rem; padding-left: 1.3rem; }
+  .adimlar span { display: block; color: var(--ink-soft); }
+  @media (max-width: 700px) {
+    .canta-liste li { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    .gorsel { order: 1; }
+  }
+</style>

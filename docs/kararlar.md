@@ -105,3 +105,8 @@ Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler
 ### Fine-Kinney rehberine L tipi matris ve altı satırlık örnek
 - **Karar (kullanıcı):** Search Console sonrası açık kalan öneri uygulansın: L tipi (5×5) matris ve risk analizi örneği bölümleri (PR #375).
 - **Gerçekçilik:** Kullanıcı puanların gerçek örneklerle karşılaştırılmasını istedi. Forklift (720→120) ve raftan düşme (270) yayımlanmış örneklerle aynı; akü şarj 200→720 ve ıslak rampa 63→126 düzeltildi (PR #549). Alçak paletten koli 420 üst sınırda bırakıldı; şiddetin 7 mi 3 mü olacağı kullanıcıya soruldu.
+
+## Rapor Çantası: beş rapor aracı tek kartta (23 Aralık 2026)
+- Measure Sieve, Sorgu Haritası, Kıyas, Sırdaş ve Sentetik Veri Atölyesi ana sayfada ve Projeler'de tek karttır; kart `/tr/rapor-cantasi/` (EN `/en/report-toolkit/`) sayfasına gider.
+- Araçların kendi proje sayfaları durur: aramadan gelen ziyaretçi onlara gelir. Proje sayıları değişmez (kart süzgeçte beş sayılır).
+- Son açılan araç yalnız tarayıcıda hatırlanır ve en üste çıkar. Kaynak: `src/data/canta.ts`.
