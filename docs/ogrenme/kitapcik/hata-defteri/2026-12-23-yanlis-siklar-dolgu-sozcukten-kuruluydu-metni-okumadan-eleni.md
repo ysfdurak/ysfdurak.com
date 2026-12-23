@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Biçimden tahmin %25 iken çözücünün %36 bilmesi, kaçağın sözcüklerde olduğunu gösterdi; sözcükler doğru ve yanlış şıklarda ayrı sayıldı.
 **Düzeltme:** 257 sorunun yanlışları metinde geçen ama sorunun cevabı olmayan ayrıntılarla yeniden yazıldı (%36 → %31, %36 → %28, %33 → %26).
 **Kural:** Metne dayalı soruda yanlış şık metnin kendi ayrıntısından yazılır.
-**Koruma:** `tests/imza.cjs` testi CI'da: dolgu şıklı soru %1'i geçemez. Yazım kuralı `docs/SORU_YAZMA_KURALLARI.md`.
+**Koruma:** `tests/soru-denetimi.cjs` CI'da koşar: dolgu şıklı soru %1'i geçemez (ölçüm aracı `sablonlar/soru-denetimi/imza.cjs`). Yazım kuralı `docs/SORU_YAZMA_KURALLARI.md`.
 **Türdeş:** On üç banka aynı ölçüyle tarandı. Kesit Python'da işaretlenen 85 soru okundu, yanlışları gerçek yanılgı olduğu için değişmedi; sınav bankasındaki 74 soru dil bilgisi seçenekleri (so, unless). Öbür bankalarda yok.
 **Anahtar:** çeldirici, dolgu şık, imza sözcük, soru yazma, kör çözücü
