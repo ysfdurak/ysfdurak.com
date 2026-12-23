@@ -30,7 +30,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Sırdaş Excel eklentisi:** gerçek Excel'de denenmedi. Excel'in Güven Merkezi'ne bir eklenti kataloğu eklemek gerekiyor; ayar değişeceği için kullanıcının onayı bekleniyor.
+Bekleyen iş yok (23 Aralık 2026).
 
 ## 6. Telefonda (Android)
 

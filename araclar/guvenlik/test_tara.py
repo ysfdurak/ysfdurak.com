@@ -684,6 +684,17 @@ class GrafikEkseni(unittest.TestCase):
             self.assertNotIn('grafik-ekseni', [k for k, _ in kurallar(D)])
 
 
+class DiziFormulu(unittest.TestCase):
+    """Hata defteri "Üst üste aleyhte ay gerçek Excel'de hep sıfırdı" (23 Aralık 2026)."""
+    def test_sumproduct_icinde_max_yakalanir(self):
+        self.assertIn(('dizi-formulu', 'sablon.py'), kurallar({'sablon.py': 'ws["A1"] = f"=IF(B1=1,C1-SUMPRODUCT(MAX((1-{x})*{y})))"\n'}))
+
+    def test_dizi_formulu_ve_test_dosyasi_temiz(self):
+        for D in ({'sablon.py': 'ws["A1"] = ArrayFormula("A1", "=MAX((1-B1:B9)*C1:C9)")\n# eskiden SUMPRODUCT(MAX(dizi)) idi\n'},
+                  {'tests/test_x.py': 'R = "=SUMPRODUCT(MAX((A1:A3)*1))"\n'}):
+            self.assertNotIn('dizi-formulu', [k for k, _ in kurallar(D)])
+
+
 class SoruDenetimi(unittest.TestCase):
     """Hata defteri "Soruların cevabı şıkların biçiminden anlaşılıyordu" (22-23 Aralık 2026)."""
     BANKA = 'const Q = [' + ','.join('{q: "s%d", options: ["a%d", "b"], correct: 0}' % (i, i) for i in range(45)) + '];\n'

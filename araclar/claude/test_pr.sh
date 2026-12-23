@@ -57,7 +57,7 @@ gh() {
   [[ " $* " == *" PUT "* ]] && { touch "$T/birlesti"; return; }
   while (($#)); do a=$1; shift; case $a in --jq) suz=$1; shift ;; repos/*) yol=$a ;; esac; done
   case $yol in
-    */pulls/*) jq -nc --arg s "$SHA" '{head:{sha:$s}}' ;;
+    */pulls/*) jq -nc --arg s "$SHA" --arg k "${KAPALI_PR:-}" '{head:{sha:$s}} + (if $k == "" then {} else {merged:true,state:"closed",title:$k} end)' ;;
     */check-runs*) echo "$KONTROL" ;;
     */actions/runs*) echo "$KOSU" ;;
   esac | jq -r "$suz"
@@ -74,6 +74,7 @@ YESIL='{"check_runs":[{"name":"Cloudflare","status":"completed","conclusion":"su
 KONTROL=$YESIL; KOSU='{"workflow_runs":[]}'
 git -C "$T/ac" checkout -q main; SHA=$(git -C "$T/ac" rev-parse HEAD)
 dene "iş akışı olmayan depo, kontroller yeşil" birlesti
+export KAPALI_PR="eski iş"; dene "PR zaten birleşmiş (yanlış depo klasörü)" durdu; unset KAPALI_PR
 git -C "$T/ac" checkout -qb testli; mkdir -p "$T/ac/.github/workflows"; W=.github/workflows
 printf 'name: T\non:\n  pull_request:\n  push:\n    branches: [main]\n    paths: ["a/**"]\njobs: {}\n' > "$T/ac/$W/test.yml"
 printf 'name: D\non: [push, pull_request]\njobs: {}\n' > "$T/ac/$W/durum.yml"
