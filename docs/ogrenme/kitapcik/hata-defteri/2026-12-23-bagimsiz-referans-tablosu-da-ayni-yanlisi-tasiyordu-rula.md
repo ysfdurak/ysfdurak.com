@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Portföy denetiminde tablo iki yayımlanmış çalışma kâğıdıyla hücre hücre karşılaştırıldı.
 **Düzeltme:** Hücre iki yerde düzeltildi, test bilek dönüşünü ve orta hattı da deniyor (durus-ergonomi PR #87).
 **Kural:** Referans, koddan kopyalanmaz; yayımlanmış kaynaktan yazılır ve en az bir örnek elle hesaplanır. Rastgele test bütün girdileri dener.
-**Koruma:** `tools/e2e/puan-karsilastir.mjs` içindeki elle hesaplanmış örnek, her PR'da.
+**Koruma:** Deponun puan karşılaştırma testindeki elle hesaplanmış örnek, her PR'da.
 **Türdeş:** Sitedeki RULA geçen sayfalarda puan tablosu taranmadı.
 **Anahtar:** RULA, referans tablo, bağımsız test, ergonomi
