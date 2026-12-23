@@ -27,4 +27,6 @@ Yeni bir projede soru, senaryo ya da test varsa bu kurallar ilk sorudan önce ok
 
 10. **Önce sayım yapılır.** Depodaki bütün soru dosyaları listelenir; ölçülen sayı içerikle karşılaştırılır. Ölçülen dosya, kullanıcının gördüğü dosyadır; listede olmayan yeni banka testi kırmızı yapar.
 
+11. **Açıklama önce okunur.** Şık kısaltılırken açıklamanın tırnak içinde öğrettiği ifade şıkta kalır. Her turdan sonra ele veren kelimeler iki yönde listelenir; yanlıştan silinen kelime doğruya yığılırsa yeni ipucu olur. Hedef: çözücü şansın en çok 15 puan üstünde.
+
 Yayından önce: kör çözücü CI'da koşar, ardından bankadan 10 soru elle çözülür.
