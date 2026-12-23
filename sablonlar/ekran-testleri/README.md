@@ -68,12 +68,12 @@ yeşilken de `KAYMA` satırıyla basılır (sınıra yakınlık görünsün). LC
 Ayarsız koşar; İngilizce sürümü olmayan proje `"yok": {"turkce": "neden"}` yazar.
 
 ```json
-"turkce": {"izin": ["Ayşe Yılmaz", "/[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ]\\./"], "haric": "#yuklenen-veri", "gerekce": "kişi adları veridir"}
+"turkce": {"izin": ["Şişli", "/[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ]\\./"], "haric": "#yuklenen-veri", "gerekce": "semt adı özel addır"}
 ```
 
 - Kullanıcının yazdığı ya da yüklediği metin çevrilmez: öğede `translate="no"` ya da ayarda `haric`. Örnek veri ise çevrilir: İngilizce deneyen biri
   örneği de anlamalı.
-- `"evren": "../../src/evren/evren.json"` (ayar dosyasına göre): ortak demo evrenindeki kişi, mağaza ve şehir adları özel ad sayılır.
+- `"evren": "../../src/evren/evren.json"` (ayar dosyasına göre): ortak demo evrenindeki mağaza, şehir ve tedarikçi adları özel ad sayılır. Kişi adı sayılmaz: İngilizce ekranda Türkçe kişi adı ("Kaan Aydemir") bulgudur, `ad_en` görünmelidir (`sablonlar/evren/adlar-en.mjs`, `adlar_en.py`).
 - İngilizce demo ayrı derleme ve ayrı örnek veriyse (İvme, `ivme-en`): `"ayri_kosu": "neden"`. Genel koşu atlar ve bunu yazar; iş akışı İngilizce derlemede
   `--yalniz turkce` ile koşar.
 - Tarayıcı dışındaki sürüm (Excel eklentisi, makro, masaüstü) kendi testinde aynı soruyu sorar: `turkce_mi` ve `dosya_metinleri` içe aktarılır.

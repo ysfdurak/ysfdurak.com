@@ -27,6 +27,7 @@ def sayfa(govde, x):
             f"href='data:application/octet-stream;base64,{x}'>Download</a>")
 
 
+EVREN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "evren")
 BOZUK = sayfa("<h1>Settings</h1><p>Müdürlük</p><button title='Kaydet'>Save</button><input placeholder='Gider kodu'>"
               "<select><option>All<option>Depolama</select>", kitap("Giderler", "Toplam", "Lehte"))
 DUZGUN = sayfa("<h1>Settings</h1><button>Türkçe</button><p translate=no>Ayşe Yılmaz</p><p>Item plan_toplam1</p><p>Prepared by Yusuf Işık</p>"
@@ -34,11 +35,11 @@ DUZGUN = sayfa("<h1>Settings</h1><button>Türkçe</button><p translate=no>Ayşe 
 
 
 class Turkce(unittest.TestCase):
-    def kos(self, icerik):
+    def kos(self, icerik, **ek):
         with sync_playwright() as p:
             t = p.chromium.launch()
             k = Kosu(t, "http://ornek.test/", {"bekle_ms": 50, "duzen": [""], "dosya": [{"ad": "Excel", "sayfa": "", "indir": "#excel"}],
-                                               "turkce": {"izin": ["Yusuf Işık"]}})
+                                               "turkce": {"izin": ["Yusuf Işık"], **ek}, "_klasor": EVREN})
             eski = k.t.new_context
 
             def baglam(**a):
@@ -57,6 +58,12 @@ class Turkce(unittest.TestCase):
 
     def test_duzgun_sayfada_susar(self):
         self.assertEqual(self.kos(DUZGUN), "")
+
+    def test_ingilizcede_turkce_kisi_adi_bulgudur(self):
+        cikti = self.kos(sayfa("<p>Owner: Kaan Aydemir</p><p>Ben Archer</p><p>Backup: Owen Carter, İzmir</p>", kitap("Costs", "Total", "Favourable")), evren="evren.json")
+        self.assertIn("Kaan Aydemir", cikti)
+        self.assertNotIn("Ben Archer", cikti)
+        self.assertNotIn("Owen Carter", cikti)
 
     def test_sozcuk_kurallari(self):
         self.assertTrue(turkce_mi("Toplam (TL)"))
