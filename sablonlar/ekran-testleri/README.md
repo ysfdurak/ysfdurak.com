@@ -2,7 +2,7 @@
 
 Birim testleri parçaları tek tek dener. Çok gözlü taramada (Aralık 2026) çıkan ciddi hatalar ise parçaların **arasındaydı**:
 Emanet'te 225 test yeşilken eğitim planı izinli kişiye oturum yazıyor, İngilizcede ilk tepki süresi boş çıkıyordu.
-Bu araç çalışan uygulamayı tarayıcıda açar ve on soruyu sorar:
+Bu araç çalışan uygulamayı tarayıcıda açar ve on bir soruyu sorar:
 
 | Bölüm | Soru | Emanet'te yakaladığı |
 |---|---|---|
@@ -16,6 +16,7 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve on soruyu sorar:
 | `dosya` | İndirilen Excel/CSV'de metin yazılmış sayı, `undefined`, `NaN` var mı? | (Duruş'un İngilizce Excel'inde var) |
 | `iki_sekme` | Aynı tarayıcıda iki sekme açıkken birinin kaydettiğini öbürü siliyor mu? | (19 Aralık 2026: yedi projede son yazan sekme öbürünün ilerlemesini siliyordu) |
 | `kayma` | Açılış telefonda, yavaş ağda düzen kaydırıyor mu (CLS ≤ 0,1), ilk büyük içerik geç mi geliyor (LCP ≤ 2500 ms)? | (20 Aralık 2026: Teşvik CLS 0,256, İvme LCP 4736 ms; ikisi de yalnız gece ölçümünde görüldü) |
+| `turkce` | İngilizce kullanan biri herhangi bir yerde Türkçe görüyor mu: ekran, ipucu, seçenek, ileti, indirilen dosya? | (23 Aralık 2026: Bütçe Sapma'nın İngilizce raporunda örnek adlar ve ayar ekranı Türkçeydi) |
 
 `duzen` her ekranda yedi şeye bakar: taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
 ekranda kalmış `null`/`undefined`/"[doğrulanacak…]", "fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
@@ -59,6 +60,24 @@ yeşilken de `KAYMA` satırıyla basılır (sınıra yakınlık görünsün). LC
 - Düzeltme yolu: yeri geç dolan alana baştan yer ayır (`min-height`, iskelet), ilk ekranın metnini HTML'e koy (betik ve API yanıtını beklemesin).
 - **Sınavı:** `test_ekran_testleri.py` › `Kayma`: geç dolan, yeri ayrılmamış alanı olan sayfada CLS ve LCP kırmızı, kayan öğe ve LCP öğesi
   yazılır; yer ayrılmış sayfada yeşil. Teşvik'in düzeltmeden önceki sürümünde CLS 0,205/0,253 buldu, düzeltilmiş sürümde 0,03'ün altında.
+
+## İngilizcede kalan Türkçe (`turkce`)
+
+`duzen` listesindeki her ekranı ve `dosya` listesindeki her indirmeyi İngilizce açar; Türkçe harf, sık geçen Türkçe sözcük ya da katalogda
+(`window.I18N_EN`) yalnız Türkçe tarafta geçen sözcük arar. Excel'de sayfa adı, hücre, formül içindeki metin, not, grafik ve sayı biçimi de okunur.
+Ayarsız koşar; İngilizce sürümü olmayan proje `"yok": {"turkce": "neden"}` yazar.
+
+```json
+"turkce": {"izin": ["Ayşe Yılmaz", "/[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ]\\./"], "haric": "#yuklenen-veri", "gerekce": "kişi adları veridir"}
+```
+
+- Kullanıcının yazdığı ya da yüklediği metin çevrilmez: öğede `translate="no"` ya da ayarda `haric`. Örnek veri ise çevrilir: İngilizce deneyen biri
+  örneği de anlamalı.
+- `"evren": "../../src/evren/evren.json"` (ayar dosyasına göre): ortak demo evrenindeki kişi, mağaza ve şehir adları özel ad sayılır.
+- İngilizce demo ayrı derleme ve ayrı örnek veriyse (İvme, `ivme-en`): `"ayri_kosu": "neden"`. Genel koşu atlar ve bunu yazar; iş akışı İngilizce derlemede
+  `--yalniz turkce` ile koşar.
+- Tarayıcı dışındaki sürüm (Excel eklentisi, makro, masaüstü) kendi testinde aynı soruyu sorar: `turkce_mi` ve `dosya_metinleri` içe aktarılır.
+- Bu test makinenin görebildiğini görür. Yayından önce bir kişi de baştan sona dener: `docs/KONTROL_LISTESI.md` madde 34.
 
 ## Hoyrat kullanıcı (`hoyrat.py`)
 
