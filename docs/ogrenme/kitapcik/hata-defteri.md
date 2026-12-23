@@ -96,6 +96,18 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Türdeş:** On soru bankası ölçüldü, yazılı sorusu olanlar düzeltildi; Ünite Atölyesi'nin ders soruları (%19–43, şans %20) yalnız ölçülüyor. Kalan farkın bir kısmı konunun kendi kelimelerinden geliyor; İngilizce'de cümle tamamlama ve çeviri soruları hâlâ en kolay grup.
 **Anahtar:** soru, şık, çeldirici, test, kör çözücü, yapay zekâ dili
 
+### Hâkimiyet kitabında yanlış şıklar başka türdendi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-23 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** `docs/ogrenme/kitap/projeler.json`, 3.231 soru (23 Aralık 2026)
+**Ne oldu:** "Ne olmuştu?" sorusuna tanım, tanım sorusuna hata kaydı şık olarak geliyordu (1.549 soru). Bir cevap 82 soruda yanlış olarak çıkıyordu. Bazı doğru cevaplar "(komut bloğu)" diye boş görünüyordu.
+**Kök neden:** Şık seçen kural yalnız ortak sözcüğe ve boya bakıyordu; cevabın türüne ve kaç kez kullanıldığına bakmıyordu.
+**Nasıl yakalandı:** Kitaptan 14 soru okununca.
+**Düzeltme:** Yanlışlar aynı türden ve önce aynı bölümden seçiliyor, bir cevap en çok 8 kez kullanılıyor, komut bloğunun yerine komut yazılıyor. Konuyu bilmeyen çözücü %39'dan %30'a indi (şans %25).
+**Kural:** Şıkları betik seçiyorsa cevabın türü eşleşir ve her cevabın kullanım sayısı sınırlanır.
+**Koruma:** `tools/soru-denetimi.cjs`: çözücü sınırı %34; başka türden şık ve 8'den çok kullanım testi kırmızı yapar.
+**Türdeş:** Şıkları betikle üretilen öteki banka Kesit Python sınavları; aynı gün düzeltildi. Ünite Atölyesi'ndeki kopya gizli depoda, 1 Ocak'ta yenilenecek.
+**Anahtar:** soru, şık, çeldirici, kitap, üretici
+
 ### Kodu okumadan doğru çıktı bulunuyordu
 **Etiket:** proje=kesit-python, kesit-powerbi, kesit-excel, kesit-sql · tarih=2026-12-23 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
 **Nerede:** Kesit Python sınavlarının "Bu kod ne yazdırır?" soruları (23 Aralık 2026)
@@ -105,7 +117,7 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Düzeltme:** 180 kadar soru ikişerli karşıt düzene çevrildi (AB, A'B, AB', A'B'), üretici de öyle yazıyor. Oran %54'ten %35'e indi.
 **Kural:** Üretilen yanlışlarda her parça iki şıkta geçer; doğru şık ötekilerin ortalaması olmamalı.
 **Koruma:** `kor-cozucu.cjs` › `ortak`; beş Kesit deposunun `tests/soru-denetimi.cjs` testinde sınırı var.
-**Türdeş:** Bütün bankalarda ölçüldü. İngilizce Atölyesi'nin görev (%52) ve iş (%50) soruları da yüksek; bunlar "tek hatası olan cümle" soruları, henüz düzeltilmedi.
+**Türdeş:** Bütün bankalarda ölçüldü. İngilizce Atölyesi'nin görev (%52) ve iş (%50) soruları da böyleydi; iki yanlışın hatası tek şıkta birleştirildi, %18 ve %13'e indi.
 **Anahtar:** soru, şık, çeldirici, üretici, ortak parça
 
 ### İki şıklı 60 soru testte görünmüyordu
