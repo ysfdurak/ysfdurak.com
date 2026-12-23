@@ -170,6 +170,20 @@ class OnizlemeAyari(unittest.TestCase):
         self.assertIn(('onizleme-ayar', 'wrangler.jsonc'), r)
 
 
+class KodOnbellegi(unittest.TestCase):
+    """Hata defteri "Yayından sonra yeni sayfa eski kodla açıldı" (Kıyas 0.6.0, 23 Aralık 2026)."""
+    def bul(self, icerik):
+        return {y for k, y in kurallar({'web/_headers': icerik}) if k == 'kod-onbellegi'}
+
+    def test_sureli_kod_yakalanir(self):
+        self.assertEqual(self.bul('/js/*\n  Cache-Control: public, max-age=300, must-revalidate\n'), {'web/_headers:2'})
+        self.assertEqual(self.bul('/*\n  X-Frame-Options: DENY\n  Cache-Control: public, max-age=300\n'), {'web/_headers:3'})
+
+    def test_dogru_kurallar_serbest(self):
+        self.assertEqual(self.bul('/*\n  Strict-Transport-Security: max-age=31536000\n/js/*\n  Cache-Control: no-cache\n'), set())
+        self.assertEqual(self.bul('/js/*\n  Cache-Control: public, max-age=0, must-revalidate\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'), set())
+
+
 class ExcelComYukleme(unittest.TestCase):
     """Hata defteri "Power Query yüklemesi betikle (COM) başlatılınca Excel dakikalarca takıldı" (Bütçe #23)."""
     def bul(self, icerik, ad='kurulum/Model_Kur.ps1'):

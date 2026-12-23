@@ -113,6 +113,8 @@ class StatikPaket(unittest.TestCase):
         self.assertIn('add_header X-Frame-Options', open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read())
         # types bloğu nginx'in kendi türlerini siler; include yoksa index.html indirilen dosyaya döner (22 Aralık 2026)
         self.assertIn('include /etc/nginx/mime.types;', open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read())
+        self.assertIn('add_header Cache-Control "no-cache" always;', open(os.path.join(h, 'nginx-ornek.conf'), encoding='utf-8').read())
+        self.assertIn('<add name="Cache-Control" value="no-cache" />', open(os.path.join(h, 'web.config'), encoding='utf-8').read())
         self.assertIn('fileExtension=".whl"', open(os.path.join(h, 'web.config'), encoding='utf-8').read())
         for yok in ('wrangler.jsonc', 'tests', 'node_modules'):
             self.assertFalse(os.path.exists(os.path.join(h, yok)), yok)
