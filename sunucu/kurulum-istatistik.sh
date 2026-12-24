@@ -31,11 +31,11 @@ echo "== 3/5 Dağıtım anahtarı (yalnız istatistik deposuna yazar) =="
 if ! sudo test -s /etc/ysf-istatistik/anahtar; then
   sudo ssh-keygen -q -t ed25519 -N '' -C "ysf-istatistik@$(hostname)" -f /etc/ysf-istatistik/anahtar
 fi
-if ! sudo env GIT_SSH_COMMAND="ssh -i /etc/ysf-istatistik/anahtar -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes" \
-     git ls-remote -q git@github.com:ysfdurak/istatistik.git HEAD >/dev/null 2>&1; then
+if ! sudo /usr/local/bin/ysf-istatistik yazma >/dev/null 2>&1; then
   echo
   echo "Bu anahtarı istatistik deposuna ekle: https://github.com/ysfdurak/istatistik/settings/keys/new"
   echo "  Title: sunucu · Key: aşağıdaki satır · 'Allow write access' İŞARETLİ"
+  echo "  Anahtar zaten listede ama 'Read-only' yazıyorsa önce sil (izin sonradan değişmez): https://github.com/ysfdurak/istatistik/settings/keys"
   echo
   sudo cat /etc/ysf-istatistik/anahtar.pub
   echo

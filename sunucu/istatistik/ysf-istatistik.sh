@@ -8,7 +8,8 @@
 #
 #   ysf-istatistik            → topla, depoya yaz (systemd zamanlayıcısı --varsa-atla ile çağırır)
 #   ysf-istatistik --varsa-atla → o günün kaydı varsa atla (yedek koşu)
-#   ysf-istatistik dene       → anahtar ve depo erişimi doğru mu; telefona deneme bildirimi
+#   ysf-istatistik dene       → anahtar, depoyu okuma ve yazma izni doğru mu; telefona deneme bildirimi
+#   ysf-istatistik yazma      → yalnız dağıtım anahtarının yazma izni (kurulum betiği sorar; depoya bir şey yazmaz)
 #
 # Okunan anahtar: /etc/ysf-istatistik.env → GH_TRAFIK (ince ayarlı, salt okunur: Administration + Actions + Metadata,
 # bütün depolar). Depoya yazma: yalnız istatistik deposuna yazabilen dağıtım anahtarı (SSH), /etc/ysf-istatistik/anahtar.
@@ -67,16 +68,32 @@ kodu_al() { # ham dosya: ysfdurak.com'u klonlamak onun klon sayısını her gün
   done
 }
 
+# Okuma denemesi (ls-remote) salt okunur anahtarla da geçer; kurulum "tamam" deyip ilk gerçek koşu push'ta düşmüştü
+# (24 Aralık 2026). --dry-run sunucunun yazma kapısına kadar gider ama hiçbir dal oluşturmaz.
+yazma_dene() {
+  local g kod=0
+  g=$(mktemp -d)
+  git init -q "$g" \
+    && git -C "$g" -c user.name=deneme -c user.email=deneme@ysfdurak.com commit -q --allow-empty -m deneme \
+    && git -C "$g" push -q --dry-run "$UZAK" HEAD:refs/heads/yazma-denemesi || kod=1
+  rm -rf "$g"
+  return $kod
+}
+
 case ${1:-} in
+  yazma) yazma_dene; exit $? ;;
   dene)
     [[ -n ${GH_TRAFIK:-} ]] || { echo "GH_TRAFIK yok: $ORTAM" >&2; exit 2; }
     gizli_mi && echo "Anahtar: istatistik deposu görünüyor, gizli."
     git ls-remote -q "$UZAK" HEAD >/dev/null && echo "Dağıtım anahtarı: depo okunuyor." \
       || { echo "Dağıtım anahtarı depoya erişemiyor." >&2; exit 1; }
+    yazma_dene && echo "Dağıtım anahtarı: depoya yazabiliyor." || {
+      echo "Dağıtım anahtarı depoya YAZAMIYOR. İzin sonradan değişmez: github.com/ysfdurak/istatistik/settings/keys sayfasında sil," >&2
+      echo "aynı anahtarı (sudo cat $SSH_ANAHTAR.pub) 'Allow write access' işaretli yeniden ekle." >&2; exit 1; }
     haber "İstatistik arşivi kuruldu" "Deneme bildirimi: $(hostname), $(date '+%d.%m.%Y %H:%M')." 3
     exit 0 ;;
   ""|--varsa-atla) ;;
-  *) echo "Kullanım: ysf-istatistik [--varsa-atla|dene]" >&2; exit 64 ;;
+  *) echo "Kullanım: ysf-istatistik [--varsa-atla|dene|yazma]" >&2; exit 64 ;;
 esac
 
 [[ -n ${GH_TRAFIK:-} ]] || hata "Anahtar yok ($ORTAM). Kurulum: bash ~/ysfdurak.com/sunucu/kurulum-istatistik.sh"
@@ -97,7 +114,7 @@ if [[ -d veri ]]; then
   git add veri RAPOR.md
   if ! git diff --cached --quiet; then
     git -c user.name=istatistik-arsivi -c user.email=istatistik-arsivi@ysfdurak.com commit -qm "Arşiv $(date -u +%F) (sunucu)"
-    git pull -q --rebase && git push -q || hata "Arşiv toplandı ama depoya gönderilemedi (git push). Sunucuda $DEPO içinde duruyor."
+    git pull -q --rebase && git push -q || hata "Arşiv toplandı ama depoya gönderilemedi (git push). Sunucuda $DEPO içinde duruyor. Dağıtım anahtarı salt okunur olabilir: sudo ysf-istatistik dene"
     echo "Depoya yazıldı."
   fi
 fi
