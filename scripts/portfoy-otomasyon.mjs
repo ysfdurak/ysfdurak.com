@@ -27,7 +27,10 @@ const icerik = async (depo, yol) => { const c = await gh(`/repos/${SAHIP}/${depo
 const sonCommit = async (depo, yol) => (await gh(`/repos/${SAHIP}/${depo}/commits?path=${encodeURIComponent(yol)}&per_page=1`))?.[0] || null;
 
 // Proje deposu → Hâkimiyet kitapçığı adı (docs/ogrenme/kitapcik/projeler/<ad>.md). Eşleşme yoksa depo adının ilk parçası.
-const KITAPCIK_ADI = { 'ivme-oneri-kaizen': 'ivme', 'durus-ergonomi': 'durus', 'pusula-is-takip': 'pusula', 'termin-olasiligi': 'termin' };
+const KITAPCIK_ADI = { 'ivme-oneri-kaizen': 'ivme', 'durus-ergonomi': 'durus', 'pusula-is-takip': 'pusula', 'termin-olasiligi': 'termin',
+  'warehouse-decision-lab': 'wdl', 'destek-merkezi': 'destek', 'video-zaman-etudu': 'zaman-etudu', ShiftFlow: 'shiftflow', shiftflow: 'shiftflow',
+  'butce-sapmasi-rapor-otomasyonu': 'butce', 'sentetik-veri-atolyesi': 'sentetik-veri', 'tesvik-laboratuvari': 'tesvik', aday_atolyesi: 'aday',
+  'diyalog-atolyesi': 'diyalog', 'ingilizce-ogrenme-atolyesi': 'ingilizce', 'kivilcim-zihin-oyunlari': 'kivilcim' };
 // Proje dokümanı beklenmeyen depolar (vitrin ya da yalnız içerik).
 const DOKUMANSIZ = new Set(['ysfdurak.github.io']);
 

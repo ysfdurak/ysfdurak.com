@@ -66,17 +66,24 @@ nabiz/kontrol-tel.webp | Vardiya kontrolü: her madde için iki düğme
 **Ekran:** nabiz/bakim.webp | Bakım takvimi: geciken ve yaklaşan bakımlar
 **Anahtar:** kural ile öneri ayrı, kanıtla geçilen adım, uyarı körlüğü
 
+### "Yok" ile "bilinmiyor" ayrı söylenir
+**Nerede:** Bakım ve Etiket ekranları; `bakim.js`, `servis.etiketler`
+**Ne işe yarar:** Hiç bakım kaydı olmayan ekipmanda gecikme hesaplanamaz; ekran "geciken yok" değil "bilinmiyor" der ve ilk bakımın nereden girileceğini söyler. Etiket listesi 200 satırda kesilirse "200 / 432 etiket gösteriliyor" yazar, devamı düğmeyle gelir. Excel çıktısı hep bütün satırları verir.
+**Senin projelerinde:** İkisi de 24 Aralık 2026 denetiminde çıktı. Demoda görünmüyordu, çünkü demoda bakım geçmişi doludur ve etiket sayısı azdır.
+**Senaryo:** Yeni kurulan depoda yönetici Bakım ekranına bakıyor. → "Bakımların gecikip gecikmediği bilinmiyor" yazar; teknisyen kartta "Planlı bakım yapıldı" dedikçe takvim işlemeye başlar.
+**Anahtar:** boş veri iyi haber değildir, toplamı söyle, Excel'de hepsi
+
 ## Mimari ve teknoloji
 
 ### Üç servis: Nabız, Arıza Defteri, Nabız Analiz
 **Ne işe yarar:** Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır.
 **Akış:** Etiket "çalışamıyor" → giden kutusu → Arıza Defteri kaydı → etiket kapanınca kayıt da kapanır
-**Alternatifler:** Tek büyük uygulama: Emanet de aynı arıza verisini okuduğu için veri üç yerde çoğalırdı. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.
+**Alternatifler:** Tek büyük uygulama: Nabız Analiz (Python) aynı arıza verisini okur, telefon uygulamasının veritabanına bağlanması gerekirdi. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.
 **Anahtar:** tek kaynak, giden kutusu, çift kayıt israfı
 
 ### Neden giden kutusu ve bağlantısız kontrol?
 **Nerede:** `server/entegrasyon.js`, `web/app.js`
-**Ne işe yarar:** Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler ve yeniden denenir. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.
+**Ne işe yarar:** Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler, cevap gelene kadar en çok 60 dakika arayla yeniden denenir. Yalnız Arıza Defteri'nin reddettiği kayıt "hata" kalır. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.
 **Alternatifler:** Anında çağrı (kullanıcı bekler, hata olursa kaybolur), bellekte kuyruk (sunucu yeniden başlayınca silinir).
 **Senaryo:** Operatör yüksek raf arasında bağlantısız kaldı, iki kez Kaydet'e bastı. → Telefonda tek kayıt bekler, bağlantı gelince bir kez yazılır; saat kontrolün bittiği andır.
 **Anahtar:** giden kutusu, istemciId, tekrar güvenli gönderim
@@ -86,6 +93,13 @@ nabiz/kontrol-tel.webp | Vardiya kontrolü: her madde için iki düğme
 **Alternatifler:** React (bu ekran sayısı için gereksiz derleme), PostgreSQL (tek süreçli küçük yazma yükünde gereksiz).
 **Dikkat:** Çok sunucuya bölmek gerekirse SQLite yetmez; o gün PostgreSQL'e geçilir.
 **Anahtar:** aynı kalıp, derleme yok, tek dosya veritabanı
+
+### Kurumda tek kurulum: bakım seti
+**Nerede:** `kurulum/bakim-seti/kur.sh`
+**Ne işe yarar:** Üç uygulamayı tek komutla kurar, anahtarları kendisi üretir ve Nabız'ın öteki ikisine ulaştığını dener. Kurum kendi kodlarını (FRK-12 gibi), arıza türlerini ve vardiya saatlerini Arıza Defteri'nin Tanımlar ekranından girer; Nabız oradan alır.
+**Alternatifler:** Üç ayrı kurulum kılavuzu: anahtarlar elle eşleştirilir, biri yanlışsa arıza deftere düşmez ve kimse fark etmez.
+**Dikkat:** Kontrol maddesinin hazır arıza türü kurumda yoksa uygulama türü sorar. Emniyet etiketi türsüz de açılır; türü bakım ekibi sonra seçer.
+**Anahtar:** tek komut, kendi kodların, tür sorulur
 
 ## Ürün kararları
 

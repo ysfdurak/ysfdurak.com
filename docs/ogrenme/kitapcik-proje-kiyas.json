@@ -1,0 +1,983 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Kıyas proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-kiyas",
+      "ad": "Kıyas proje dosyası",
+      "giris": "Kıyas, aynı raporun iki sürümünü satır satır eşleştirir ve \"toplam neden tutmuyor?\" sorusunu tek cümleyle cevaplar. İkinci ekranı, dört ve daha çok ayda kendi seyrinden kopan kalemleri bulur. Kaynaklar: kiyas `docs/PROJE.md`, `docs/GERCEK_DOSYA_TESTLERI.md`. Canlı: kiyas.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pky-projeler-kiyas-01",
+      "tur": "yaz",
+      "soru": "Kıyas tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üstte tek cümle: toplam neydi, ne oldu, fark nereden geldi. Altında kaç satırın değiştiği ve eski toplamdan yeni toplama giden köprü.",
+      "ozet": {
+        "konu": "Kıyas tek ekranda",
+        "arka": "**Nerede:** kiyas.ysfdurak.com → iki dosyayı bırak\n\n**Ne işe yarar:** Üstte tek cümle: toplam neydi, ne oldu, fark nereden geldi. Altında kaç satırın değiştiği ve eski toplamdan yeni toplama giden köprü.",
+        "nerede": "kiyas.ysfdurak.com → iki dosyayı bırak",
+        "ne": "Üstte tek cümle: toplam neydi, ne oldu, fark nereden geldi. Altında kaç satırın değiştiği ve eski toplamdan yeni toplama giden köprü.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kiyas/ozet.webp",
+            "alt": "Özet cümlesi, 12 değişen, 3 yeni, 2 kalkan satır ve toplam köprüsü"
+          }
+        ],
+        "sayilar": [
+          [
+            "Dosya biçimi",
+            "3 (xlsx, xls, csv)"
+          ],
+          [
+            "Birim testi",
+            "155"
+          ],
+          [
+            "MCP aracı",
+            "5"
+          ],
+          [
+            "Dosya sınırı",
+            "200 MB"
+          ]
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "tek cümle",
+        "köprü",
+        "değişen eklenen kalkan"
+      ],
+      "ipuclari": [
+        "kiyas.ysfdurak.com → iki dosyayı bırak",
+        "Kıyas proje dosyası › Bir bakışta",
+        "Üstte tek cümle: toplam neydi, ne…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Kıyas tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ay sonunda rapor yeniden gelir, toplam geçen aydan farklıdır ve kimse nedenini bir bakışta söyleyemez. Excel'de formülle bulunur ama her rapor için yeniden kurulur.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Ay sonunda rapor yeniden gelir, toplam geçen aydan farklıdır ve kimse nedenini bir bakışta söyleyemez. Excel'de formülle bulunur ama her rapor için yeniden kurulur.",
+        "nerede": "",
+        "ne": "Ay sonunda rapor yeniden gelir, toplam geçen aydan farklıdır ve kimse nedenini bir bakışta söyleyemez. Excel'de formülle bulunur ama her rapor için yeniden kurulur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Eski dosya",
+          "yeni dosya",
+          "araç anahtarı önerir",
+          "özet cümlesi",
+          "değişen satırlar",
+          "farklar Excel'i"
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "toplam farkı",
+        "her ay yeniden",
+        "elle formül"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün",
+        "Kıyas proje dosyası › Ürün",
+        "Ay sonunda rapor yeniden gelir, toplam…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-03",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Microsoft'un Spreadsheet Compare aracı hücreyi yerine göre karşılaştırır ve yalnız kurumsal Microsoft 365 ile gelir. Kıyas satırı kimliğinden tanır, farkı kaynaklarına böler, kurulum istemez.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Microsoft'un Spreadsheet Compare aracı hücreyi yerine göre karşılaştırır ve yalnız kurumsal Microsoft 365 ile gelir. Kıyas satırı kimliğinden tanır, farkı kaynaklarına böler, kurulum istemez.",
+        "nerede": "",
+        "ne": "Microsoft'un Spreadsheet Compare aracı hücreyi yerine göre karşılaştırır ve yalnız kurumsal Microsoft 365 ile gelir. Kıyas satırı kimliğinden tanır, farkı kaynaklarına böler, kurulum istemez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "satır kimliği",
+        "kapanan köprü",
+        "kayıtlı ayar"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün",
+        "Kıyas proje dosyası › Ürün",
+        "Microsoft'un Spreadsheet Compare aracı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-03s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"Excel'de XLOOKUP ile yapılmaz mı?\" diyor.",
+      "cevap": "Yapılır, bir kez. Kıyas'ın kazandırdığı üç şey var: anahtarı kendisi önerir, fark kuruşu kuruşuna kapanır, ayar kaydedilip gelecek ay tekrar kullanılır.",
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "satır kimliği",
+        "kapanan köprü",
+        "kayıtlı ayar"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün",
+        "Kıyas proje dosyası › Ürün",
+        "Microsoft'un Spreadsheet Compare aracı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-04",
+      "tur": "yaz",
+      "soru": "Değişen satırlar listesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her değişen satırda eski değer, yeni değer ve fark yan yana durur. Satırın iki dosyadaki numarası yazar; Excel'de o satıra doğrudan gidersin. Filtre yalnız bu listeyi daraltır, özet hep bütün dosyayı anlatır.",
+      "ozet": {
+        "konu": "Değişen satırlar listesi",
+        "arka": "**Nerede:** Özetin altındaki sekmeler\n\n**Ne işe yarar:** Her değişen satırda eski değer, yeni değer ve fark yan yana durur. Satırın iki dosyadaki numarası yazar; Excel'de o satıra doğrudan gidersin. Filtre yalnız bu listeyi daraltır, özet hep bütün dosyayı anlatır.",
+        "nerede": "Özetin altındaki sekmeler",
+        "ne": "Her değişen satırda eski değer, yeni değer ve fark yan yana durur. Satırın iki dosyadaki numarası yazar; Excel'de o satıra doğrudan gidersin. Filtre yalnız bu listeyi daraltır, özet hep bütün dosyayı anlatır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kiyas/degisenler.webp",
+            "alt": "Değişenler: eski değer üstü çizili, yeni değer boyalı, altında satır numarası"
+          }
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "eski yeni fark",
+        "satır numarası",
+        "filtre özeti değiştirmez"
+      ],
+      "ipuclari": [
+        "Özetin altındaki sekmeler",
+        "Kıyas proje dosyası › Ürün",
+        "Her değişen satırda eski değer, yeni…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Değişen satırlar listesi"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-05",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç karar kayıtlı. Birbirini götüren artış ve azalış ayrı yazılır. \"001\" ile \"1\" ayrı kayıt sayılır, tek tıkla eşlenir. \"1,250\" iki anlamlıysa öbür dosyaya bakılır, yine belirsizse sorulur.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** Üç karar kayıtlı. Birbirini götüren artış ve azalış ayrı yazılır. \"001\" ile \"1\" ayrı kayıt sayılır, tek tıkla eşlenir. \"1,250\" iki anlamlıysa öbür dosyaya bakılır, yine belirsizse sorulur.",
+        "nerede": "",
+        "ne": "Üç karar kayıtlı. Birbirini götüren artış ve azalış ayrı yazılır. \"001\" ile \"1\" ayrı kayıt sayılır, tek tıkla eşlenir. \"1,250\" iki anlamlıysa öbür dosyaya bakılır, yine belirsizse sorulur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "artış azalış ayrı",
+        "baştaki sıfır",
+        "belirsizse sor"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün",
+        "Kıyas proje dosyası › Ürün",
+        "Üç karar kayıtlı. Birbirini götüren…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-05s",
+      "tur": "senaryo",
+      "soru": "Bir depoda gider 50.000 arttı, ötekinde 50.000 azaldı. Ne görürsün?",
+      "cevap": "Net fark 0'dır ama Kıyas iki rakamı da yazar. Yalnız neti gösteren rapor \"bir şey olmamış\" derdi.",
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "artış azalış ayrı",
+        "baştaki sıfır",
+        "belirsizse sor"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün",
+        "Kıyas proje dosyası › Ürün",
+        "Üç karar kayıtlı. Birbirini götüren…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-06",
+      "tur": "yaz",
+      "soru": "Anahtar: satırın sicil numarası: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Araç iki dosyada da satırı tek başına tanıtan sütunu arar. Bulamazsa ikili ve üçlü dener (\"Depo + Gün\"). Sıra numarası seçilmez, çünkü araya satır girince kayar. Tutar da seçilmez, çünkü değişince satır tanınmaz olur.",
+      "ozet": {
+        "konu": "Anahtar: satırın sicil numarası",
+        "arka": "**Nerede:** Karşılaştırma ayarları; `core.js` → `guessKey`\n\n**Ne işe yarar:** Araç iki dosyada da satırı tek başına tanıtan sütunu arar. Bulamazsa ikili ve üçlü dener (\"Depo + Gün\"). Sıra numarası seçilmez, çünkü araya satır girince kayar. Tutar da seçilmez, çünkü değişince satır tanınmaz olur.",
+        "nerede": "Karşılaştırma ayarları; `core.js` → `guessKey`",
+        "ne": "Araç iki dosyada da satırı tek başına tanıtan sütunu arar. Bulamazsa ikili ve üçlü dener (\"Depo + Gün\"). Sıra numarası seçilmez, çünkü araya satır girince kayar. Tutar da seçilmez, çünkü değişince satır tanınmaz olur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kiyas/ayarlar.webp",
+            "alt": "Ayarlar: anahtar işaretli, \"Tutar\" ile \"Tutar (TL)\" benzerlikten eşlenmiş"
+          }
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tek olan sütun",
+        "sıra numarası olmaz",
+        "tutar olmaz"
+      ],
+      "ipuclari": [
+        "Karşılaştırma ayarları; `core.js` → `guessKey`",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Araç iki dosyada da satırı tek başına…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Anahtar: satırın sicil numarası"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-07",
+      "tur": "yaz",
+      "soru": "Köprü neden hep kapanır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Eski toplam + yeni satırlar ± değişenler − kalkanlar = yeni toplam. Araç yalnız \"değişti\" dediği satırları değil, eşleşen bütün satırların farkını toplar. Toleransın altında kalan küçük farklar da ayrı adım olarak yazılır. Senin projelerinde: 1.000 rastgele dosya çiftinde sınanıyor.",
+      "ozet": {
+        "konu": "Köprü neden hep kapanır?",
+        "arka": "**Ne işe yarar:** Eski toplam + yeni satırlar ± değişenler − kalkanlar = yeni toplam. Araç yalnız \"değişti\" dediği satırları değil, eşleşen bütün satırların farkını toplar. Toleransın altında kalan küçük farklar da ayrı adım olarak yazılır.\n\n**Senin projelerinde:** 1.000 rastgele dosya çiftinde sınanıyor.",
+        "nerede": "",
+        "ne": "Eski toplam + yeni satırlar ± değişenler − kalkanlar = yeni toplam. Araç yalnız \"değişti\" dediği satırları değil, eşleşen bütün satırların farkını toplar. Toleransın altında kalan küçük farklar da ayrı adım olarak yazılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "1.000 rastgele dosya çiftinde sınanıyor.",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "eşleşen bütün satırlar",
+        "tolerans ayrı adım"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Eski toplam + yeni satırlar ±…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Köprü neden hep kapanır?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-08",
+      "tur": "yaz",
+      "soru": "Bu sütun toplanır mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Birim fiyatların toplamı anlamsızdır. Araç önce hesaba bakar (miktar × fiyat = tutar), sonra dosyanın kendi toplam satırına, en son sütun adına. Kanıt bulamazsa toplam yazmaz, sana sorar.",
+      "ozet": {
+        "konu": "Bu sütun toplanır mı?",
+        "arka": "**Nerede:** `core.js` → `measureKinds`\n\n**Ne işe yarar:** Birim fiyatların toplamı anlamsızdır. Araç önce hesaba bakar (miktar × fiyat = tutar), sonra dosyanın kendi toplam satırına, en son sütun adına. Kanıt bulamazsa toplam yazmaz, sana sorar.\n\n**Alternatifler:** İlk sayı sütununu toplamak: ilk denemede \"birim maliyet toplamı\" gibi anlamsız bir cümle çıkmıştı.",
+        "nerede": "`core.js` → `measureKinds`",
+        "ne": "Birim fiyatların toplamı anlamsızdır. Araç önce hesaba bakar (miktar × fiyat = tutar), sonra dosyanın kendi toplam satırına, en son sütun adına. Kanıt bulamazsa toplam yazmaz, sana sorar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "İlk sayı sütununu toplamak: ilk denemede \"birim maliyet toplamı\" gibi anlamsız bir cümle çıkmıştı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hesap",
+        "toplam satırı",
+        "ad",
+        "kanıt yoksa sor"
+      ],
+      "ipuclari": [
+        "`core.js` → `measureKinds`",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Birim fiyatların toplamı anlamsızdır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Bu sütun toplanır mı?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-08a",
+      "tur": "mulakatci",
+      "soru": "Bu sütun toplanır mı?: başka hangi yollar var, neden bu?",
+      "cevap": "İlk sayı sütununu toplamak: ilk denemede \"birim maliyet toplamı\" gibi anlamsız bir cümle çıkmıştı.",
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hesap",
+        "toplam satırı",
+        "ad",
+        "kanıt yoksa sor"
+      ],
+      "ipuclari": [
+        "`core.js` → `measureKinds`",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Birim fiyatların toplamı anlamsızdır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Bu sütun toplanır mı?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-09",
+      "tur": "yaz",
+      "soru": "Aylar: ne sıçradı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her kalem kendi geçmişiyle ölçülür. Her ay %20 oynayan kalemin %25 artması olağandır; her ay %3 artanınki değildir. Zam ayındaki ortak artış önce çıkarılır. 10 kat fark varsa virgül hatası olabilir diye uyarır. Dikkat: En az dört ay ister. Üç ayda iki değişim olur; birine bakıp öbürüne \"olağan dışı\" denemez.",
+      "ozet": {
+        "konu": "Aylar: ne sıçradı?",
+        "arka": "**Nerede:** Üstteki \"Aylar: ne sıçradı?\" düğmesi; `sicrama.js`\n\n**Ne işe yarar:** Her kalem kendi geçmişiyle ölçülür. Her ay %20 oynayan kalemin %25 artması olağandır; her ay %3 artanınki değildir. Zam ayındaki ortak artış önce çıkarılır. 10 kat fark varsa virgül hatası olabilir diye uyarır.\n\n**Dikkat:** En az dört ay ister. Üç ayda iki değişim olur; birine bakıp öbürüne \"olağan dışı\" denemez.",
+        "nerede": "Üstteki \"Aylar: ne sıçradı?\" düğmesi; `sicrama.js`",
+        "ne": "Her kalem kendi geçmişiyle ölçülür. Her ay %20 oynayan kalemin %25 artması olağandır; her ay %3 artanınki değildir. Zam ayındaki ortak artış önce çıkarılır. 10 kat fark varsa virgül hatası olabilir diye uyarır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "En az dört ay ister. Üç ayda iki değişim olur; birine bakıp öbürüne \"olağan dışı\" denemez.",
+        "ekran": [
+          {
+            "src": "kiyas/aylar.webp",
+            "alt": "Altı ay, üç kalem seyrinden kopmuş; ocaktaki ortak artış ayrıca yazılmış"
+          }
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kendi geçmişi",
+        "ortak artış",
+        "en az dört ay",
+        "virgül hatası"
+      ],
+      "ipuclari": [
+        "Üstteki \"Aylar: ne sıçradı?\" düğmesi; `sicrama.js`",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Her kalem kendi geçmişiyle ölçülür.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Aylar: ne sıçradı?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-09s",
+      "tur": "senaryo",
+      "soru": "Ocakta bütün fiyatlar %13 arttı. Hepsi listeye girer mi?",
+      "cevap": "Girmez. Ortak artış tek cümleyle söylenir, listede ondan fazla sıçrayanlar kalır.",
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kendi geçmişi",
+        "ortak artış",
+        "en az dört ay",
+        "virgül hatası"
+      ],
+      "ipuclari": [
+        "Üstteki \"Aylar: ne sıçradı?\" düğmesi; `sicrama.js`",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Her kalem kendi geçmişiyle ölçülür.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Aylar: ne sıçradı?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-10",
+      "tur": "yaz",
+      "soru": "Büyük dosyada bekleme: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "300.000 satırlık iki dosyanın hesabı yarım dakikayı bulabilir. Bu sürede eski sonuç gizlenir, kaç satırın karşılaştırıldığı yazar ve Vazgeç düğmesi çıkar. Dikkat: 0.6.2'ye kadar yeni dosyanın adı altında eski dosyanın sonucu duruyordu. Küçük örnekte hesap bir anda bittiği için kimse fark etmemişti.",
+      "ozet": {
+        "konu": "Büyük dosyada bekleme",
+        "arka": "**Ne işe yarar:** 300.000 satırlık iki dosyanın hesabı yarım dakikayı bulabilir. Bu sürede eski sonuç gizlenir, kaç satırın karşılaştırıldığı yazar ve Vazgeç düğmesi çıkar.\n\n**Dikkat:** 0.6.2'ye kadar yeni dosyanın adı altında eski dosyanın sonucu duruyordu. Küçük örnekte hesap bir anda bittiği için kimse fark etmemişti.",
+        "nerede": "",
+        "ne": "300.000 satırlık iki dosyanın hesabı yarım dakikayı bulabilir. Bu sürede eski sonuç gizlenir, kaç satırın karşılaştırıldığı yazar ve Vazgeç düğmesi çıkar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "0.6.2'ye kadar yeni dosyanın adı altında eski dosyanın sonucu duruyordu. Küçük örnekte hesap bir anda bittiği için kimse fark etmemişti.",
+        "ekran": [
+          {
+            "src": "kiyas/bekleme.webp",
+            "alt": "599.942 satır karşılaştırılırken eski sonuç yok, Vazgeç var"
+          }
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "eski sonuç görünmez",
+        "satır sayısı",
+        "Vazgeç"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "Kıyas proje dosyası › Çalışma mantığı",
+        "300.000 satırlık iki dosyanın hesabı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Büyük dosyada bekleme"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-11",
+      "tur": "yaz",
+      "soru": "Neden sunucu yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Maliyet raporu kurumun dışarı çıkmaması gereken verisidir. Dosya tarayıcıda okunur, hesap orada yapılır. Bin kişi aynı anda kullansa da yük onların bilgisayarında kalır.",
+      "ozet": {
+        "konu": "Neden sunucu yok?",
+        "arka": "**Ne işe yarar:** Maliyet raporu kurumun dışarı çıkmaması gereken verisidir. Dosya tarayıcıda okunur, hesap orada yapılır. Bin kişi aynı anda kullansa da yük onların bilgisayarında kalır.\n\n**Alternatifler:** VPS'te hesap (dosya dışarı çıkar), Excel eklentisi (kurulum izni ister).",
+        "nerede": "",
+        "ne": "Maliyet raporu kurumun dışarı çıkmaması gereken verisidir. Dosya tarayıcıda okunur, hesap orada yapılır. Bin kişi aynı anda kullansa da yük onların bilgisayarında kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "VPS'te hesap (dosya dışarı çıkar), Excel eklentisi (kurulum izni ister).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "dosya çıkmaz",
+        "bakım yok",
+        "yük kullanıcıda"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        "Maliyet raporu kurumun dışarı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-11a",
+      "tur": "mulakatci",
+      "soru": "Neden sunucu yok?: başka hangi yollar var, neden bu?",
+      "cevap": "VPS'te hesap (dosya dışarı çıkar), Excel eklentisi (kurulum izni ister).",
+      "unite": "projeler-kiyas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "dosya çıkmaz",
+        "bakım yok",
+        "yük kullanıcıda"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        "Maliyet raporu kurumun dışarı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-12",
+      "tur": "yaz",
+      "soru": "Hesabı arka planda yapmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfanın tek çalışanı hem düğmelere bakıp hem hesap yaparsa ekran donar. Worker, arka planda hesap yapan ikinci çalışandır.",
+      "ozet": {
+        "konu": "Hesabı arka planda yapmak",
+        "arka": "**Nerede:** `web/js/worker.js`\n\n**Ne işe yarar:** Sayfanın tek çalışanı hem düğmelere bakıp hem hesap yaparsa ekran donar. Worker, arka planda hesap yapan ikinci çalışandır.\n\n**Alternatifler:** Hesabı sayfanın kendisine yaptırmak: küçük dosyada fark edilmez, büyükte sayfa kilitlenir.",
+        "nerede": "`web/js/worker.js`",
+        "ne": "Sayfanın tek çalışanı hem düğmelere bakıp hem hesap yaparsa ekran donar. Worker, arka planda hesap yapan ikinci çalışandır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesabı sayfanın kendisine yaptırmak: küçük dosyada fark edilmez, büyükte sayfa kilitlenir.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ikinci çalışan",
+        "ekran donmaz"
+      ],
+      "ipuclari": [
+        "`web/js/worker.js`",
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        "Sayfanın tek çalışanı hem düğmelere…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Hesabı arka planda yapmak"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-12a",
+      "tur": "mulakatci",
+      "soru": "Hesabı arka planda yapmak: başka hangi yollar var, neden bu?",
+      "cevap": "Hesabı sayfanın kendisine yaptırmak: küçük dosyada fark edilmez, büyükte sayfa kilitlenir.",
+      "unite": "projeler-kiyas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ikinci çalışan",
+        "ekran donmaz"
+      ],
+      "ipuclari": [
+        "`web/js/worker.js`",
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        "Sayfanın tek çalışanı hem düğmelere…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Hesabı arka planda yapmak"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-13",
+      "tur": "yaz",
+      "soru": "Excel'i kendimiz okuyup yazmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": ".xlsx aslında bir zip dosyasıdır; içinden yalnız değerler okunur. Çıktıda yazılar yazı hücresi olarak durur, `=` ile başlayan bir değer formül gibi çalışmaz.",
+      "ozet": {
+        "konu": "Excel'i kendimiz okuyup yazmak",
+        "arka": "**Nerede:** `read.js`, `export.js`\n\n**Ne işe yarar:** .xlsx aslında bir zip dosyasıdır; içinden yalnız değerler okunur. Çıktıda yazılar yazı hücresi olarak durur, `=` ile başlayan bir değer formül gibi çalışmaz.\n\n**Alternatifler:** Hazır SheetJS paketi: npm'deki sürümünde bilinen açık vardı. Eski .xls için düzeltilmiş sürümü, yalnız gerektiğinde yüklenir.",
+        "nerede": "`read.js`, `export.js`",
+        "ne": ".xlsx aslında bir zip dosyasıdır; içinden yalnız değerler okunur. Çıktıda yazılar yazı hücresi olarak durur, `=` ile başlayan bir değer formül gibi çalışmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hazır SheetJS paketi: npm'deki sürümünde bilinen açık vardı. Eski .xls için düzeltilmiş sürümü, yalnız gerektiğinde yüklenir.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "zip",
+        "yalnız değer",
+        "formül çalışmaz",
+        ".xls gerektiğinde"
+      ],
+      "ipuclari": [
+        "`read.js`, `export.js`",
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        ".xlsx aslında bir zip dosyasıdır;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Excel'i kendimiz okuyup yazmak"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-13a",
+      "tur": "mulakatci",
+      "soru": "Excel'i kendimiz okuyup yazmak: başka hangi yollar var, neden bu?",
+      "cevap": "Hazır SheetJS paketi: npm'deki sürümünde bilinen açık vardı. Eski .xls için düzeltilmiş sürümü, yalnız gerektiğinde yüklenir.",
+      "unite": "projeler-kiyas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "zip",
+        "yalnız değer",
+        "formül çalışmaz",
+        ".xls gerektiğinde"
+      ],
+      "ipuclari": [
+        "`read.js`, `export.js`",
+        "Kıyas proje dosyası › Mimari ve teknoloji",
+        ".xlsx aslında bir zip dosyasıdır;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Excel'i kendimiz okuyup yazmak"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-14",
+      "tur": "yaz",
+      "soru": "Renkler neden mavi ve turuncu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Gider artışı kötüdür, satış artışı iyidir; dosya hangisi olduğunu söylemez. Yeşil ve kırmızı kullanılsaydı araç bilmediği bir yargıyı vermiş olurdu.",
+      "ozet": {
+        "konu": "Renkler neden mavi ve turuncu?",
+        "arka": "**Ne işe yarar:** Gider artışı kötüdür, satış artışı iyidir; dosya hangisi olduğunu söylemez. Yeşil ve kırmızı kullanılsaydı araç bilmediği bir yargıyı vermiş olurdu.",
+        "nerede": "",
+        "ne": "Gider artışı kötüdür, satış artışı iyidir; dosya hangisi olduğunu söylemez. Yeşil ve kırmızı kullanılsaydı araç bilmediği bir yargıyı vermiş olurdu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "iyi kötü demez",
+        "tarafsız renk"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün kararları",
+        "Kıyas proje dosyası › Ürün kararları",
+        "Gider artışı kötüdür, satış artışı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Renkler neden mavi ve turuncu?"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-15",
+      "tur": "yaz",
+      "soru": "Telefon ve Claude: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Telefonda özet cümlesi önce gelir, köprü yana kayar. Claude'a \"Şubat ve Mart raporunu karşılaştır\" demek için aynı hesap bilgisayarında bir MCP sunucusu olarak çalışır; yalnız izin verdiğin klasörü okur.",
+      "ozet": {
+        "konu": "Telefon ve Claude",
+        "arka": "**Ne işe yarar:** Telefonda özet cümlesi önce gelir, köprü yana kayar. Claude'a \"Şubat ve Mart raporunu karşılaştır\" demek için aynı hesap bilgisayarında bir MCP sunucusu olarak çalışır; yalnız izin verdiğin klasörü okur.",
+        "nerede": "",
+        "ne": "Telefonda özet cümlesi önce gelir, köprü yana kayar. Claude'a \"Şubat ve Mart raporunu karşılaştır\" demek için aynı hesap bilgisayarında bir MCP sunucusu olarak çalışır; yalnız izin verdiğin klasörü okur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kiyas/telefon.webp",
+            "alt": "Telefonda özet cümlesi ve yana kayan köprü"
+          }
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "özet önce",
+        "MCP yerelde",
+        "izinli klasör"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Ürün kararları",
+        "Kıyas proje dosyası › Ürün kararları",
+        "Telefonda özet cümlesi önce gelir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Telefon ve Claude"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-16",
+      "tur": "yaz",
+      "soru": "Gerçek dosyayla sınama: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "76 test yeşilken 11 gerçek dosya çiftinin sekizi yanlış ya da anlamsız çıktı: başlık bulunamıyor, sıra numarası anahtar seçiliyordu. Düzeltmelerden sonra 287 gerçek iş kitabında bilinen değişiklik hepsinde bulundu.",
+      "ozet": {
+        "konu": "Gerçek dosyayla sınama",
+        "arka": "**Ne işe yarar:** 76 test yeşilken 11 gerçek dosya çiftinin sekizi yanlış ya da anlamsız çıktı: başlık bulunamıyor, sıra numarası anahtar seçiliyordu. Düzeltmelerden sonra 287 gerçek iş kitabında bilinen değişiklik hepsinde bulundu.",
+        "nerede": "",
+        "ne": "76 test yeşilken 11 gerçek dosya çiftinin sekizi yanlış ya da anlamsız çıktı: başlık bulunamıyor, sıra numarası anahtar seçiliyordu. Düzeltmelerden sonra 287 gerçek iş kitabında bilinen değişiklik hepsinde bulundu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Gerçek dosya çifti",
+            "11"
+          ],
+          [
+            "İş kitabı",
+            "287"
+          ],
+          [
+            "Bulunan sıçrama",
+            "825 / 826"
+          ]
+        ]
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kendi ürettiğin veri",
+        "gerçek dosya",
+        "ayrı hesap"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Kalite",
+        "Kıyas proje dosyası › Kalite",
+        "76 test yeşilken 11 gerçek dosya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Gerçek dosyayla sınama"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"testlerin yeşilmiş, neden güvenmedin?\" diyor.",
+      "cevap": "Test verisini de biz üretmiştik; aynı yanlış varsayım iki yerde birden vardı. Kendi dışından gelen veri olmadan yeşil test az şey söyler.",
+      "unite": "projeler-kiyas",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kendi ürettiğin veri",
+        "gerçek dosya",
+        "ayrı hesap"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Kalite",
+        "Kıyas proje dosyası › Kalite",
+        "76 test yeşilken 11 gerçek dosya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Gerçek dosyayla sınama"
+        }
+      ]
+    },
+    {
+      "id": "pky-projeler-kiyas-17",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hücre rengi ve biçimi karşılaştırılmaz, şifreli dosya açılmaz. Kod yazımı iki sürümde değişmişse satırlar kendiliğinden eşleşmez. Çok büyük dosyada sınır tarayıcının belleğidir. Beklerken yüzde yazmaz, yalnız satır sayısı yazar.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Hücre rengi ve biçimi karşılaştırılmaz, şifreli dosya açılmaz. Kod yazımı iki sürümde değişmişse satırlar kendiliğinden eşleşmez. Çok büyük dosyada sınır tarayıcının belleğidir. Beklerken yüzde yazmaz, yalnız satır sayısı yazar.",
+        "nerede": "",
+        "ne": "Hücre rengi ve biçimi karşılaştırılmaz, şifreli dosya açılmaz. Kod yazımı iki sürümde değişmişse satırlar kendiliğinden eşleşmez. Çok büyük dosyada sınır tarayıcının belleğidir. Beklerken yüzde yazmaz, yalnız satır sayısı yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kiyas",
+      "bolum": "Kalite",
+      "anahtar": [
+        "biçim yok",
+        "şifreli yok",
+        "bellek"
+      ],
+      "ipuclari": [
+        "Kıyas proje dosyası › Kalite",
+        "Kıyas proje dosyası › Kalite",
+        "Hücre rengi ve biçimi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kiyas.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

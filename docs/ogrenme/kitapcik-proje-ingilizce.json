@@ -1,0 +1,925 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "İngilizce Atölyesi proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-ingilizce",
+      "ad": "İngilizce Atölyesi proje dosyası",
+      "giris": "İngilizce Atölyesi, Türkçe konuşanlar için A1'den C2'ye İngilizce öğretir ve YDS, e-YDS, YÖKDİL'e hazırlar. Hatanın nedenini Türkçe söyler, öğrendiğini unutmadan önce yeniden sorar. Kaynaklar: ingilizce-ogrenme-atolyesi `docs/PROJE.md`, `docs/MULAKAT.md`. Canlı: ingilizce-atolyesi.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pin-projeler-ingilizce-01",
+      "tur": "yaz",
+      "soru": "İngilizce Atölyesi tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Bugün ne çalışayım?\" sorusunu cevaplar. Tekrar, yeni kelime, cümle kurma, ünite ve okuma sırayla dizilir; süresi yazar.",
+      "ozet": {
+        "konu": "İngilizce Atölyesi tek ekranda",
+        "arka": "**Nerede:** ingilizce-atolyesi.ysfdurak.com → Bugün\n\n**Ne işe yarar:** \"Bugün ne çalışayım?\" sorusunu cevaplar. Tekrar, yeni kelime, cümle kurma, ünite ve okuma sırayla dizilir; süresi yazar.",
+        "nerede": "ingilizce-atolyesi.ysfdurak.com → Bugün",
+        "ne": "\"Bugün ne çalışayım?\" sorusunu cevaplar. Tekrar, yeni kelime, cümle kurma, ünite ve okuma sırayla dizilir; süresi yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ingilizce/bugun.webp",
+            "alt": "Bugün: dört adımlık plan, tahmini süre ve günün kelimesi"
+          }
+        ],
+        "sayilar": [
+          [
+            "Dilbilgisi konusu",
+            "193"
+          ],
+          [
+            "Kelime ve kalıp",
+            "15.000+"
+          ],
+          [
+            "Hikâye",
+            "165"
+          ],
+          [
+            "YDS sözlüğü",
+            "4.702 kayıt"
+          ]
+        ]
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "günlük plan",
+        "A1–C2",
+        "YDS"
+      ],
+      "ipuclari": [
+        "ingilizce-atolyesi.ysfdurak.com → Bugün",
+        "İngilizce Atölyesi proje dosyası › Bir bakışta",
+        "\"Bugün ne çalışayım?\" sorusunu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### İngilizce Atölyesi tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uygulamaların çoğu ya oyun gibi kelime ezberletir ya da sınav sorusu yığar. Burada hatanın nedeni Türkçe yazılır, unutulan geri gelir, sınavda süre ölçülür.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Uygulamaların çoğu ya oyun gibi kelime ezberletir ya da sınav sorusu yığar. Burada hatanın nedeni Türkçe yazılır, unutulan geri gelir, sınavda süre ölçülür.",
+        "nerede": "",
+        "ne": "Uygulamaların çoğu ya oyun gibi kelime ezberletir ya da sınav sorusu yığar. Burada hatanın nedeni Türkçe yazılır, unutulan geri gelir, sınavda süre ölçülür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Türkçe açıklama",
+        "unutmama",
+        "süre"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Ürün",
+        "İngilizce Atölyesi proje dosyası › Ürün",
+        "Uygulamaların çoğu ya oyun gibi kelime…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kendi başına çalışan yetişkin ve sınava hazırlanan akademisyen ya da kamu çalışanı için. Hesap açılmaz.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Kendi başına çalışan yetişkin ve sınava hazırlanan akademisyen ya da kamu çalışanı için. Hesap açılmaz.",
+        "nerede": "",
+        "ne": "Kendi başına çalışan yetişkin ve sınava hazırlanan akademisyen ya da kamu çalışanı için. Hesap açılmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ingilizce/konu.webp",
+            "alt": "Konu anlatımı: ne zaman kullanılır, örnek cümleler ve ses"
+          }
+        ],
+        "akis": [
+          "Bugün",
+          "vadesi gelen tekrar",
+          "yeni kelime",
+          "cümle kur",
+          "ünite",
+          "oku"
+        ]
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "hesapsız",
+        "günlük sıra",
+        "ünite"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Ürün",
+        "İngilizce Atölyesi proje dosyası › Ürün",
+        "Kendi başına çalışan yetişkin ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-04",
+      "tur": "yaz",
+      "soru": "Senin kararların: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesap yok, veri cihazda. YDS ve YÖKDİL öncelikli, sorular özgün; ÖSYM sorusu kopyalanmaz. Bildirim sunucusu kurulmadı, yerine takvim hatırlatıcısı kondu. Dikkat: Hesapsız olmanın bedeli var: cihaz değişince yedek dosyası gerekir.",
+      "ozet": {
+        "konu": "Senin kararların",
+        "arka": "**Ne işe yarar:** Hesap yok, veri cihazda. YDS ve YÖKDİL öncelikli, sorular özgün; ÖSYM sorusu kopyalanmaz. Bildirim sunucusu kurulmadı, yerine takvim hatırlatıcısı kondu.\n\n**Dikkat:** Hesapsız olmanın bedeli var: cihaz değişince yedek dosyası gerekir.",
+        "nerede": "",
+        "ne": "Hesap yok, veri cihazda. YDS ve YÖKDİL öncelikli, sorular özgün; ÖSYM sorusu kopyalanmaz. Bildirim sunucusu kurulmadı, yerine takvim hatırlatıcısı kondu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Hesapsız olmanın bedeli var: cihaz değişince yedek dosyası gerekir."
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "hesap yok",
+        "özgün soru",
+        "takvim"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Ürün",
+        "İngilizce Atölyesi proje dosyası › Ürün",
+        "Hesap yok, veri cihazda. YDS ve YÖKDİL…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Senin kararların"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-05",
+      "tur": "yaz",
+      "soru": "Tekrar ne zaman gelir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her kelimenin ve konunun kendi raf ömrü var. Doğru bildikçe uzar, yanlışta kısalır. Vadesi en yakın olan önce sorulur.",
+      "ozet": {
+        "konu": "Tekrar ne zaman gelir?",
+        "arka": "**Nerede:** Tekrar; `tekrar.js`\n\n**Ne işe yarar:** Her kelimenin ve konunun kendi raf ömrü var. Doğru bildikçe uzar, yanlışta kısalır. Vadesi en yakın olan önce sorulur.\n\n**Alternatifler:** Sabit aralık (1, 3, 7 gün): kolay ve zor kelime aynı takvimde döner. SM-2: fazla tekrar ettirir. Seçilen FSRS-6 açık kaynak ve araştırmayla sınanmış.",
+        "nerede": "Tekrar; `tekrar.js`",
+        "ne": "Her kelimenin ve konunun kendi raf ömrü var. Doğru bildikçe uzar, yanlışta kısalır. Vadesi en yakın olan önce sorulur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sabit aralık (1, 3, 7 gün): kolay ve zor kelime aynı takvimde döner. SM-2: fazla tekrar ettirir. Seçilen FSRS-6 açık kaynak ve araştırmayla sınanmış.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ingilizce/tekrar.webp",
+            "alt": "Tekrar: kelime, dilbilgisi, deyim ve yanlışlar tek yerde"
+          }
+        ]
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "raf ömrü",
+        "FSRS",
+        "tek kuyruk"
+      ],
+      "ipuclari": [
+        "Tekrar; `tekrar.js`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Her kelimenin ve konunun kendi raf…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Tekrar ne zaman gelir?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-05a",
+      "tur": "mulakatci",
+      "soru": "Tekrar ne zaman gelir?: başka hangi yollar var, neden bu?",
+      "cevap": "Sabit aralık (1, 3, 7 gün): kolay ve zor kelime aynı takvimde döner. SM-2: fazla tekrar ettirir. Seçilen FSRS-6 açık kaynak ve araştırmayla sınanmış.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "raf ömrü",
+        "FSRS",
+        "tek kuyruk"
+      ],
+      "ipuclari": [
+        "Tekrar; `tekrar.js`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Her kelimenin ve konunun kendi raf…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Tekrar ne zaman gelir?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-05s",
+      "tur": "senaryo",
+      "soru": "Kolay kelimeyi her gün sormak neden yanlış?",
+      "cevap": "Hızlı tükenmeyen malı her gün saymaya benzer: emek gider, bilgi gelmez. Sayım sapma riski artınca yapılır.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "raf ömrü",
+        "FSRS",
+        "tek kuyruk"
+      ],
+      "ipuclari": [
+        "Tekrar; `tekrar.js`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Her kelimenin ve konunun kendi raf…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Tekrar ne zaman gelir?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-06",
+      "tur": "yaz",
+      "soru": "Tekrar birikirse ne olur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bekleyen tekrar günlük hedefin üç katını aşarsa yeni kelime yarıya iner, beş katını aşarsa durur.",
+      "ozet": {
+        "konu": "Tekrar birikirse ne olur?",
+        "arka": "**Nerede:** `yeniKota()`\n\n**Ne işe yarar:** Bekleyen tekrar günlük hedefin üç katını aşarsa yeni kelime yarıya iner, beş katını aşarsa durur.",
+        "nerede": "`yeniKota()`",
+        "ne": "Bekleyen tekrar günlük hedefin üç katını aşarsa yeni kelime yarıya iner, beş katını aşarsa durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tekrar borcu",
+        "üç kat",
+        "beş kat"
+      ],
+      "ipuclari": [
+        "`yeniKota()`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Bekleyen tekrar günlük hedefin üç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Tekrar birikirse ne olur?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-06s",
+      "tur": "senaryo",
+      "soru": "Rampada bekleyen tır varken yeni randevu verir misin?",
+      "cevap": "Önce bekleyeni boşaltırsın. Uygulama da borç erimeden yeni kelime eklemez.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tekrar borcu",
+        "üç kat",
+        "beş kat"
+      ],
+      "ipuclari": [
+        "`yeniKota()`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Bekleyen tekrar günlük hedefin üç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Tekrar birikirse ne olur?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-07",
+      "tur": "yaz",
+      "soru": "Notu neden öğrenciye sormuyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Seçerek bilmek, yazarak bilmekten kolaydır. Uygulama notu soru türünden ve süreden çıkarır: şıktan doğru \"zor\", yazarak doğru \"iyi\", beş saniyeden hızlı yazış \"kolay\" sayılır. Dikkat: Beş saniye bir tahmin; gerçek kullanım verisiyle ayarlanmadı.",
+      "ozet": {
+        "konu": "Notu neden öğrenciye sormuyor?",
+        "arka": "**Ne işe yarar:** Seçerek bilmek, yazarak bilmekten kolaydır. Uygulama notu soru türünden ve süreden çıkarır: şıktan doğru \"zor\", yazarak doğru \"iyi\", beş saniyeden hızlı yazış \"kolay\" sayılır.\n\n**Dikkat:** Beş saniye bir tahmin; gerçek kullanım verisiyle ayarlanmadı.",
+        "nerede": "",
+        "ne": "Seçerek bilmek, yazarak bilmekten kolaydır. Uygulama notu soru türünden ve süreden çıkarır: şıktan doğru \"zor\", yazarak doğru \"iyi\", beş saniyeden hızlı yazış \"kolay\" sayılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Beş saniye bir tahmin; gerçek kullanım verisiyle ayarlanmadı."
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "soru türü",
+        "süre",
+        "otomatik not"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Seçerek bilmek, yazarak bilmekten…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Notu neden öğrenciye sormuyor?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-08",
+      "tur": "yaz",
+      "soru": "Çeviri sorusunda \"yanlış\" demek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cevap bir kabul listesiyle karşılaştırılır. Listede yoksa artık \"Yanlış\" değil \"Listemizdeki cevapla aynı değil\" yazar ve kabul edilen biçimler görünür. \"10\" ile \"ten\" eşit sayılır. Dikkat: Listede olmayan doğru çeviri yine tekrar listesine düşer.",
+      "ozet": {
+        "konu": "Çeviri sorusunda \"yanlış\" demek",
+        "arka": "**Nerede:** `app.js` → `grCheck`, `qFb`\n\n**Ne işe yarar:** Cevap bir kabul listesiyle karşılaştırılır. Listede yoksa artık \"Yanlış\" değil \"Listemizdeki cevapla aynı değil\" yazar ve kabul edilen biçimler görünür. \"10\" ile \"ten\" eşit sayılır.\n\n**Dikkat:** Listede olmayan doğru çeviri yine tekrar listesine düşer.",
+        "nerede": "`app.js` → `grCheck`, `qFb`",
+        "ne": "Cevap bir kabul listesiyle karşılaştırılır. Listede yoksa artık \"Yanlış\" değil \"Listemizdeki cevapla aynı değil\" yazar ve kabul edilen biçimler görünür. \"10\" ile \"ten\" eşit sayılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Listede olmayan doğru çeviri yine tekrar listesine düşer.",
+        "ekran": [
+          {
+            "src": "ingilizce/ceviri-tel.webp",
+            "alt": "Listede olmayan çeviri: ileti ve kabul edilen altı biçim"
+          }
+        ]
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kabul listesi",
+        "rakam ve yazı",
+        "tanımsız cevap"
+      ],
+      "ipuclari": [
+        "`app.js` → `grCheck`, `qFb`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Cevap bir kabul listesiyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Çeviri sorusunda \"yanlış\" demek"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-08s",
+      "tur": "senaryo",
+      "soru": "Okuttuğun barkod sistemde yok. Ürün yanlış mı?",
+      "cevap": "Hayır, tanımsız. Ekran da \"yanlış\" derse çalışan doğru ürünü geri götürür.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kabul listesi",
+        "rakam ve yazı",
+        "tanımsız cevap"
+      ],
+      "ipuclari": [
+        "`app.js` → `grCheck`, `qFb`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Cevap bir kabul listesiyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Çeviri sorusunda \"yanlış\" demek"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-09",
+      "tur": "yaz",
+      "soru": "Türkçe klavye tuzağı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"fılm\" ya da \"TİCKET\" yazan kişi hatasını göremez, çünkü harfler neredeyse aynıdır. İngilizce cevapta ı ve İ artık i sayılır.",
+      "ozet": {
+        "konu": "Türkçe klavye tuzağı",
+        "arka": "**Nerede:** `app.js` → `grN`\n\n**Ne işe yarar:** \"fılm\" ya da \"TİCKET\" yazan kişi hatasını göremez, çünkü harfler neredeyse aynıdır. İngilizce cevapta ı ve İ artık i sayılır.",
+        "nerede": "`app.js` → `grN`",
+        "ne": "\"fılm\" ya da \"TİCKET\" yazan kişi hatasını göremez, çünkü harfler neredeyse aynıdır. İngilizce cevapta ı ve İ artık i sayılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "noktasız ı",
+        "büyük İ",
+        "görünmez hata"
+      ],
+      "ipuclari": [
+        "`app.js` → `grN`",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "\"fılm\" ya da \"TİCKET\" yazan kişi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Türkçe klavye tuzağı"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-10",
+      "tur": "yaz",
+      "soru": "Tamamlandı bilgisi neye dayanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Eskiden konuşma görevi \"yaptım\" düğmesiyle hiç konuşmadan bitiyordu. Şimdi söylenen ya da yazılan metin en az kelime sayısını geçmeli. Dikkat: Bu, işin yapıldığını gösterir; cümlenin doğru olduğunu göstermez. Ekranda yazar.",
+      "ozet": {
+        "konu": "Tamamlandı bilgisi neye dayanıyor?",
+        "arka": "**Ne işe yarar:** Eskiden konuşma görevi \"yaptım\" düğmesiyle hiç konuşmadan bitiyordu. Şimdi söylenen ya da yazılan metin en az kelime sayısını geçmeli.\n\n**Dikkat:** Bu, işin yapıldığını gösterir; cümlenin doğru olduğunu göstermez. Ekranda yazar.",
+        "nerede": "",
+        "ne": "Eskiden konuşma görevi \"yaptım\" düğmesiyle hiç konuşmadan bitiyordu. Şimdi söylenen ya da yazılan metin en az kelime sayısını geçmeli.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bu, işin yapıldığını gösterir; cümlenin doğru olduğunu göstermez. Ekranda yazar."
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "beyan değil kanıt",
+        "sayım fişi"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "İngilizce Atölyesi proje dosyası › Çalışma mantığı",
+        "Eskiden konuşma görevi \"yaptım\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Tamamlandı bilgisi neye dayanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-11",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sunucuda çalışan program yok. Cloudflare dosyaları dağıtır, her şey tarayıcıda olur. Ders metinleri ve sınav soruları ancak gerekince iner.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Sunucuda çalışan program yok. Cloudflare dosyaları dağıtır, her şey tarayıcıda olur. Ders metinleri ve sınav soruları ancak gerekince iner.\n\n**Alternatifler:** React ve derleme: bu yapıda kazancı düşük. Sunucu ve hesap: cihazlar arası eşitleme verirdi, gizlilik sözünü bozardı.",
+        "nerede": "",
+        "ne": "Sunucuda çalışan program yok. Cloudflare dosyaları dağıtır, her şey tarayıcıda olur. Ders metinleri ve sınav soruları ancak gerekince iner.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "React ve derleme: bu yapıda kazancı düşük. Sunucu ve hesap: cihazlar arası eşitleme verirdi, gizlilik sözünü bozardı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "derleme yok",
+        "gerekince iner",
+        "çevrimdışı"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Mimari ve teknoloji",
+        "İngilizce Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Sunucuda çalışan program yok.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-11a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "React ve derleme: bu yapıda kazancı düşük. Sunucu ve hesap: cihazlar arası eşitleme verirdi, gizlilik sözünü bozardı.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "derleme yok",
+        "gerekince iner",
+        "çevrimdışı"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Mimari ve teknoloji",
+        "İngilizce Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Sunucuda çalışan program yok.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-12",
+      "tur": "yaz",
+      "soru": "Sınavda adım adım çözüm: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Doğru cevap B\" yetmez; öteki şıkların neden elendiği de yazılır. Cümle çözümlemesi geliştirme sırasında bir kez yapılır ve hazır veri olarak yayımlanır. Dikkat: Emin olunmayan şıkta not yazılmaz.",
+      "ozet": {
+        "konu": "Sınavda adım adım çözüm",
+        "arka": "**Nerede:** Sınav merkezi\n\n**Ne işe yarar:** \"Doğru cevap B\" yetmez; öteki şıkların neden elendiği de yazılır. Cümle çözümlemesi geliştirme sırasında bir kez yapılır ve hazır veri olarak yayımlanır.\n\n**Alternatifler:** Çözümlemeyi telefonda yapmak: onlarca MB model inerdi.\n\n**Dikkat:** Emin olunmayan şıkta not yazılmaz.",
+        "nerede": "Sınav merkezi",
+        "ne": "\"Doğru cevap B\" yetmez; öteki şıkların neden elendiği de yazılır. Cümle çözümlemesi geliştirme sırasında bir kez yapılır ve hazır veri olarak yayımlanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Çözümlemeyi telefonda yapmak: onlarca MB model inerdi.",
+        "proje": "",
+        "dikkat": "Emin olunmayan şıkta not yazılmaz.",
+        "ekran": [
+          {
+            "src": "ingilizce/sinav-merkezi.webp",
+            "alt": "Sınav merkezi: taktikler, soru türü raporu ve YDS kelimeleri"
+          }
+        ]
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "önceden hesap",
+        "şık eleme",
+        "boş bırakma"
+      ],
+      "ipuclari": [
+        "Sınav merkezi",
+        "İngilizce Atölyesi proje dosyası › Mimari ve teknoloji",
+        "\"Doğru cevap B\" yetmez; öteki şıkların…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Sınavda adım adım çözüm"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-12a",
+      "tur": "mulakatci",
+      "soru": "Sınavda adım adım çözüm: başka hangi yollar var, neden bu?",
+      "cevap": "Çözümlemeyi telefonda yapmak: onlarca MB model inerdi.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "önceden hesap",
+        "şık eleme",
+        "boş bırakma"
+      ],
+      "ipuclari": [
+        "Sınav merkezi",
+        "İngilizce Atölyesi proje dosyası › Mimari ve teknoloji",
+        "\"Doğru cevap B\" yetmez; öteki şıkların…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Sınavda adım adım çözüm"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-13",
+      "tur": "yaz",
+      "soru": "Yapay zekâ neden bağlı değil?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uygulama hiçbir yapay zekâ hizmetine bağlanmaz; maliyet ve hesap yok. Rol oyununu kendi yapay zekânda sürdürmek istersen hazır metni kopyalarsın.",
+      "ozet": {
+        "konu": "Yapay zekâ neden bağlı değil?",
+        "arka": "**Ne işe yarar:** Uygulama hiçbir yapay zekâ hizmetine bağlanmaz; maliyet ve hesap yok. Rol oyununu kendi yapay zekânda sürdürmek istersen hazır metni kopyalarsın.",
+        "nerede": "",
+        "ne": "Uygulama hiçbir yapay zekâ hizmetine bağlanmaz; maliyet ve hesap yok. Rol oyununu kendi yapay zekânda sürdürmek istersen hazır metni kopyalarsın.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "ingilizce/rol-oyunu.webp",
+            "alt": "Rol oyunu: otel, doktor, toplantı, tedarikçi görüşmesi"
+          }
+        ]
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "ücretsiz",
+        "hazır istem",
+        "veri çıkmaz"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Ürün kararları",
+        "İngilizce Atölyesi proje dosyası › Ürün kararları",
+        "Uygulama hiçbir yapay zekâ hizmetine…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Yapay zekâ neden bağlı değil?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-14",
+      "tur": "yaz",
+      "soru": "İlerleme nerede duruyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bütün ilerleme tek kayıt olarak tarayıcıda durur. Yedek dosyası alıp başka cihazda yüklersin. Dikkat: Tarayıcı verisi silinirse ve yedek yoksa ilerleme gider.",
+      "ozet": {
+        "konu": "İlerleme nerede duruyor?",
+        "arka": "**Nerede:** Profil → yedek\n\n**Ne işe yarar:** Bütün ilerleme tek kayıt olarak tarayıcıda durur. Yedek dosyası alıp başka cihazda yüklersin.\n\n**Alternatifler:** Hesap ve sunucu cihazları kendiliğinden eşitlerdi; karşılığında kişisel veri, bakım ve maliyet gelirdi.\n\n**Dikkat:** Tarayıcı verisi silinirse ve yedek yoksa ilerleme gider.",
+        "nerede": "Profil → yedek",
+        "ne": "Bütün ilerleme tek kayıt olarak tarayıcıda durur. Yedek dosyası alıp başka cihazda yüklersin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesap ve sunucu cihazları kendiliğinden eşitlerdi; karşılığında kişisel veri, bakım ve maliyet gelirdi.",
+        "proje": "",
+        "dikkat": "Tarayıcı verisi silinirse ve yedek yoksa ilerleme gider."
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tek kayıt",
+        "yedek dosyası",
+        "cihazda"
+      ],
+      "ipuclari": [
+        "Profil → yedek",
+        "İngilizce Atölyesi proje dosyası › Ürün kararları",
+        "Bütün ilerleme tek kayıt olarak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### İlerleme nerede duruyor?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-14a",
+      "tur": "mulakatci",
+      "soru": "İlerleme nerede duruyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Hesap ve sunucu cihazları kendiliğinden eşitlerdi; karşılığında kişisel veri, bakım ve maliyet gelirdi.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tek kayıt",
+        "yedek dosyası",
+        "cihazda"
+      ],
+      "ipuclari": [
+        "Profil → yedek",
+        "İngilizce Atölyesi proje dosyası › Ürün kararları",
+        "Bütün ilerleme tek kayıt olarak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### İlerleme nerede duruyor?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-15",
+      "tur": "yaz",
+      "soru": "Kurma önerisi ne zaman çıkar?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfa açılır açılmaz değil, ilk ders bitince sorulur. O anda söyleyecek bir şey vardır: yarın tekrarların hazır.",
+      "ozet": {
+        "konu": "Kurma önerisi ne zaman çıkar?",
+        "arka": "**Ne işe yarar:** Sayfa açılır açılmaz değil, ilk ders bitince sorulur. O anda söyleyecek bir şey vardır: yarın tekrarların hazır.",
+        "nerede": "",
+        "ne": "Sayfa açılır açılmaz değil, ilk ders bitince sorulur. O anda söyleyecek bir şey vardır: yarın tekrarların hazır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "önce değer",
+        "ders sonu",
+        "ana ekran"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Ürün kararları",
+        "İngilizce Atölyesi proje dosyası › Ürün kararları",
+        "Sayfa açılır açılmaz değil, ilk ders…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Kurma önerisi ne zaman çıkar?"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-16",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her değişiklikte tekrar motoru, günlük plan, sınav soruları, cevap denetimi ve eski kaydın korunması denenir. Dikkat: Seviye etiketleri öğretmen onayı bekliyor. Telaffuz ölçülmez, yalnız kelime aranır. Puan tahmini gerçek ÖSYM puanıyla doğrulanmadı.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** Her değişiklikte tekrar motoru, günlük plan, sınav soruları, cevap denetimi ve eski kaydın korunması denenir.\n\n**Dikkat:** Seviye etiketleri öğretmen onayı bekliyor. Telaffuz ölçülmez, yalnız kelime aranır. Puan tahmini gerçek ÖSYM puanıyla doğrulanmadı.",
+        "nerede": "",
+        "ne": "Her değişiklikte tekrar motoru, günlük plan, sınav soruları, cevap denetimi ve eski kaydın korunması denenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Seviye etiketleri öğretmen onayı bekliyor. Telaffuz ölçülmez, yalnız kelime aranır. Puan tahmini gerçek ÖSYM puanıyla doğrulanmadı."
+      },
+      "unite": "projeler-ingilizce",
+      "bolum": "Kalite",
+      "anahtar": [
+        "cevap denetimi",
+        "öğretmen onayı",
+        "tahmin doğrulanmadı"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Kalite",
+        "İngilizce Atölyesi proje dosyası › Kalite",
+        "Her değişiklikte tekrar motoru, günlük…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pin-projeler-ingilizce-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"tahmin edilen puana güvenebilir miyim?\" diyor.",
+      "cevap": "Hayır, yön gösterir. Son üç denemenin aralığından çıkar; gerçek sınav sonucuyla karşılaştırılmadı.",
+      "unite": "projeler-ingilizce",
+      "bolum": "Kalite",
+      "anahtar": [
+        "cevap denetimi",
+        "öğretmen onayı",
+        "tahmin doğrulanmadı"
+      ],
+      "ipuclari": [
+        "İngilizce Atölyesi proje dosyası › Kalite",
+        "İngilizce Atölyesi proje dosyası › Kalite",
+        "Her değişiklikte tekrar motoru, günlük…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ingilizce.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}

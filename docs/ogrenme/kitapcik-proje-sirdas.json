@@ -1,0 +1,952 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Sırdaş proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-sirdas",
+      "ad": "Sırdaş proje dosyası",
+      "giris": "Sırdaş yapay zekâya göndermeden önce tablo, belge ve metinde seçtiğin değerleri gizler, gelen yanıtı gerçek değerlere çevirir. Veri bilgisayardan çıkmaz. Kaynaklar: sirdas `docs/PROJE.md`, `docs/GELISTIRME.md`, `docs/MCP.md`, `docs/PII_OLCUM.md`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "psd-projeler-sirdas-01",
+      "tur": "yaz",
+      "soru": "Sırdaş tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfa üç adımdır: neyi gizleyeceğini seç, göndermeden kontrol et, yanıtı aç. Örnek dosya hazır gelir; kendi dosyanı yüklemeden karşı tarafın ne göreceğini görürsün.",
+      "ozet": {
+        "konu": "Sırdaş tek ekranda",
+        "arka": "**Nerede:** sirdas.ysfdurak.com → açılıştaki örnek\n\n**Ne işe yarar:** Sayfa üç adımdır: neyi gizleyeceğini seç, göndermeden kontrol et, yanıtı aç. Örnek dosya hazır gelir; kendi dosyanı yüklemeden karşı tarafın ne göreceğini görürsün.",
+        "nerede": "sirdas.ysfdurak.com → açılıştaki örnek",
+        "ne": "Sayfa üç adımdır: neyi gizleyeceğini seç, göndermeden kontrol et, yanıtı aç. Örnek dosya hazır gelir; kendi dosyanı yüklemeden karşı tarafın ne göreceğini görürsün.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sirdas/acilis.webp",
+            "alt": "Açılış: örnekle üç adım"
+          }
+        ],
+        "sayilar": [
+          [
+            "Açılan biçim",
+            "8 (Excel, CSV, Word, PowerPoint, JSON, XML, PDF, metin)"
+          ],
+          [
+            "Geri açma farkı",
+            "0 (742.679 hücre)"
+          ],
+          [
+            "MCP aracı",
+            "6"
+          ],
+          [
+            "Çekirdek testi",
+            "160"
+          ]
+        ]
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "seç",
+        "kontrol et",
+        "geri aç"
+      ],
+      "ipuclari": [
+        "sirdas.ysfdurak.com → açılıştaki örnek",
+        "Sırdaş proje dosyası › Bir bakışta",
+        "Sayfa üç adımdır: neyi gizleyeceğini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Sırdaş tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Haftalık tabloyu yapay zekâya sormak istersin ama içinde operasyon adı, müşteri ve maliyet vardır. Elle silersen bir yerde unutursun, yanıt gelince de hangi satırın hangi iş olduğunu bilemezsin.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Haftalık tabloyu yapay zekâya sormak istersin ama içinde operasyon adı, müşteri ve maliyet vardır. Elle silersen bir yerde unutursun, yanıt gelince de hangi satırın hangi iş olduğunu bilemezsin.",
+        "nerede": "",
+        "ne": "Haftalık tabloyu yapay zekâya sormak istersin ama içinde operasyon adı, müşteri ve maliyet vardır. Elle silersen bir yerde unutursun, yanıt gelince de hangi satırın hangi iş olduğunu bilemezsin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "şirket sırrı",
+        "elle silme riski",
+        "seçen kullanıcı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün",
+        "Sırdaş proje dosyası › Ürün",
+        "Haftalık tabloyu yapay zekâya sormak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-02s",
+      "tur": "senaryo",
+      "soru": "\"Bizde kişisel veri yok, neden gizleyeyim?\" diyorlar. Ne dersin?",
+      "cevap": "Gizli olan yalnız kişisel veri değildir. Maliyet, müşteri kodu ve yeni proje adı da şirket sırrıdır. Program bunu bilemez, o yüzden seçen sensin.",
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "şirket sırrı",
+        "elle silme riski",
+        "seçen kullanıcı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün",
+        "Sırdaş proje dosyası › Ürün",
+        "Haftalık tabloyu yapay zekâya sormak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-03",
+      "tur": "yaz",
+      "soru": "Kimin için ve akış: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yapay zekâyı işinde kullanan ofis çalışanı için. Excel'den çıkmak istemeyen eklentiyi, Claude Desktop kullanan yerel MCP sunucusunu açar.",
+      "ozet": {
+        "konu": "Kimin için ve akış",
+        "arka": "**Ne işe yarar:** Yapay zekâyı işinde kullanan ofis çalışanı için. Excel'den çıkmak istemeyen eklentiyi, Claude Desktop kullanan yerel MCP sunucusunu açar.",
+        "nerede": "",
+        "ne": "Yapay zekâyı işinde kullanan ofis çalışanı için. Excel'den çıkmak istemeyen eklentiyi, Claude Desktop kullanan yerel MCP sunucusunu açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Dosyayı aç",
+          "sütunu seç",
+          "işlemi belirle",
+          "özeti kontrol et",
+          "kopyala ya da indir",
+          "yapay zekâya sor",
+          "yanıtı yapıştır",
+          "gerçek değerleri gör"
+        ]
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "web",
+        "Excel eklentisi",
+        "MCP"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün",
+        "Sırdaş proje dosyası › Ürün",
+        "Yapay zekâyı işinde kullanan ofis…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Kimin için ve akış"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çoğu araç yalnız kişisel veriyi bulup karalar, geri açmaz. Sırdaş senin seçtiğini de gizler, sayılarla hesap yapılabilir bırakır ve yanıtı geri çevirir.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Çoğu araç yalnız kişisel veriyi bulup karalar, geri açmaz. Sırdaş senin seçtiğini de gizler, sayılarla hesap yapılabilir bırakır ve yanıtı geri çevirir.\n\n**Alternatifler:** Elle silmek (unutulur), karartmak (yapay zekâ hesap yapamaz), kurum içi yapay zekâ (en güvenlisi, ama herkeste yok).",
+        "nerede": "",
+        "ne": "Çoğu araç yalnız kişisel veriyi bulup karalar, geri açmaz. Sırdaş senin seçtiğini de gizler, sayılarla hesap yapılabilir bırakır ve yanıtı geri çevirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Elle silmek (unutulur), karartmak (yapay zekâ hesap yapamaz), kurum içi yapay zekâ (en güvenlisi, ama herkeste yok).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "geri açma",
+        "hesaplanabilir sayı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün",
+        "Sırdaş proje dosyası › Ürün",
+        "Çoğu araç yalnız kişisel veriyi bulup…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-04a",
+      "tur": "mulakatci",
+      "soru": "Rakiplerden farkı: başka hangi yollar var, neden bu?",
+      "cevap": "Elle silmek (unutulur), karartmak (yapay zekâ hesap yapamaz), kurum içi yapay zekâ (en güvenlisi, ama herkeste yok).",
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün",
+      "anahtar": [
+        "geri açma",
+        "hesaplanabilir sayı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün",
+        "Sırdaş proje dosyası › Ürün",
+        "Çoğu araç yalnız kişisel veriyi bulup…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-05",
+      "tur": "yaz",
+      "soru": "Etiket ne yapar?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Proje Atlas her yerde [OPERASYON_1] olur; not sütununda geçse bile. Aynı ad her dosyada aynı etiketi alır, yapay zekâ işleri karıştırmaz.",
+      "ozet": {
+        "konu": "Etiket ne yapar?",
+        "arka": "**Nerede:** Adım 1 · Neyi gizleyeceğini seç\n\n**Ne işe yarar:** Proje Atlas her yerde [OPERASYON_1] olur; not sütununda geçse bile. Aynı ad her dosyada aynı etiketi alır, yapay zekâ işleri karıştırmaz.\n\n**Alternatifler:** Gerçekçi sahte ad: yapay zekâ onu gerçek sanabilir, geri açmak belirsizleşirdi.",
+        "nerede": "Adım 1 · Neyi gizleyeceğini seç",
+        "ne": "Proje Atlas her yerde [OPERASYON_1] olur; not sütununda geçse bile. Aynı ad her dosyada aynı etiketi alır, yapay zekâ işleri karıştırmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Gerçekçi sahte ad: yapay zekâ onu gerçek sanabilir, geri açmak belirsizleşirdi.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sirdas/tablo.webp",
+            "alt": "Tablo: operasyon ve sorumlu etiketli, tarih kaydırılmış, maliyet ölçeklenmiş"
+          }
+        ]
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "köşeli etiket",
+        "her yerde aynı"
+      ],
+      "ipuclari": [
+        "Adım 1 · Neyi gizleyeceğini seç",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Proje Atlas her yerde [OPERASYON_1]…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Etiket ne yapar?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-05a",
+      "tur": "mulakatci",
+      "soru": "Etiket ne yapar?: başka hangi yollar var, neden bu?",
+      "cevap": "Gerçekçi sahte ad: yapay zekâ onu gerçek sanabilir, geri açmak belirsizleşirdi.",
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "köşeli etiket",
+        "her yerde aynı"
+      ],
+      "ipuclari": [
+        "Adım 1 · Neyi gizleyeceğini seç",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Proje Atlas her yerde [OPERASYON_1]…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Etiket ne yapar?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-06",
+      "tur": "yaz",
+      "soru": "Sayı neden katsayıyla çarpılıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bütün tutarlar aynı gizli sayıyla çarpılır. Hangisi büyük, toplam kaç, marj yüzde kaç: hepsi doğru kalır. Yanıttaki toplam geri bölününce gerçek toplam çıkar. Dikkat: Bir tutarın gerçeğini bilen kişi katsayıyı bulur. Rakamın kendisi çok gizliyse aralığa çevir ya da sütunu çıkar.",
+      "ozet": {
+        "konu": "Sayı neden katsayıyla çarpılıyor?",
+        "arka": "**Ne işe yarar:** Bütün tutarlar aynı gizli sayıyla çarpılır. Hangisi büyük, toplam kaç, marj yüzde kaç: hepsi doğru kalır. Yanıttaki toplam geri bölününce gerçek toplam çıkar.\n\n**Dikkat:** Bir tutarın gerçeğini bilen kişi katsayıyı bulur. Rakamın kendisi çok gizliyse aralığa çevir ya da sütunu çıkar.",
+        "nerede": "",
+        "ne": "Bütün tutarlar aynı gizli sayıyla çarpılır. Hangisi büyük, toplam kaç, marj yüzde kaç: hepsi doğru kalır. Yanıttaki toplam geri bölününce gerçek toplam çıkar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bir tutarın gerçeğini bilen kişi katsayıyı bulur. Rakamın kendisi çok gizliyse aralığa çevir ya da sütunu çıkar."
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aynı katsayı",
+        "oran korunur",
+        "şifreleme değil"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Bütün tutarlar aynı gizli sayıyla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Sayı neden katsayıyla çarpılıyor?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-06s",
+      "tur": "senaryo",
+      "soru": "412.000 ve 100.000 TL'yi 0,81 ile gönderdin. Yapay zekâ \"toplam 414.720\" dedi. Gerçek toplam kaç?",
+      "cevap": "512.000. Toplamı sen göndermedin, yapay zekâ hesapladı; yine de doğru geri döndü.",
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aynı katsayı",
+        "oran korunur",
+        "şifreleme değil"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Bütün tutarlar aynı gizli sayıyla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Sayı neden katsayıyla çarpılıyor?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-07",
+      "tur": "yaz",
+      "soru": "Tarih neden tam hafta kayıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depoda pazartesi yükü önemlidir. Tarih 7'nin katı kadar kayınca pazartesi pazartesi kalır, iki tarih arasındaki süre de değişmez. Dikkat: Ay değişebilir. Mevsim soruyorsan bunu hesaba kat.",
+      "ozet": {
+        "konu": "Tarih neden tam hafta kayıyor?",
+        "arka": "**Ne işe yarar:** Depoda pazartesi yükü önemlidir. Tarih 7'nin katı kadar kayınca pazartesi pazartesi kalır, iki tarih arasındaki süre de değişmez.\n\n**Dikkat:** Ay değişebilir. Mevsim soruyorsan bunu hesaba kat.",
+        "nerede": "",
+        "ne": "Depoda pazartesi yükü önemlidir. Tarih 7'nin katı kadar kayınca pazartesi pazartesi kalır, iki tarih arasındaki süre de değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Ay değişebilir. Mevsim soruyorsan bunu hesaba kat."
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "haftanın günü",
+        "süre korunur"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Depoda pazartesi yükü önemlidir. Tarih…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Tarih neden tam hafta kayıyor?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-08",
+      "tur": "yaz",
+      "soru": "Göndermeden kontrol: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç liste gösterir: değişenler, aynı kalanlar, senin bakman gerekenler. Aynı adın büyük harfli ya da ek almış hâlini de arar. Emin olamadığını gizlemez, yerini yazar.",
+      "ozet": {
+        "konu": "Göndermeden kontrol",
+        "arka": "**Ne işe yarar:** Üç liste gösterir: değişenler, aynı kalanlar, senin bakman gerekenler. Aynı adın büyük harfli ya da ek almış hâlini de arar. Emin olamadığını gizlemez, yerini yazar.",
+        "nerede": "",
+        "ne": "Üç liste gösterir: değişenler, aynı kalanlar, senin bakman gerekenler. Aynı adın büyük harfli ya da ek almış hâlini de arar. Emin olamadığını gizlemez, yerini yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sirdas/kontrol.webp",
+            "alt": "Kontrol: kaç değer gizlendi, ne açık gidiyor, nereye bakmalısın"
+          }
+        ]
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "üç liste",
+        "seçilmeyen sütun sorusu"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Üç liste gösterir: değişenler, aynı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Göndermeden kontrol"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-08s",
+      "tur": "senaryo",
+      "soru": "Telefon sütununu seçmeyi unuttun. Ne olur?",
+      "cevap": "Web ve eklenti göndermeden önce sorar. MCP dosyayı hiç yazmaz, çünkü orada önizleme doğrudan yapay zekâya gider.",
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "üç liste",
+        "seçilmeyen sütun sorusu"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Üç liste gösterir: değişenler, aynı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Göndermeden kontrol"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-09",
+      "tur": "yaz",
+      "soru": "Yanıtı açmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yanıtı yapıştırınca etiketler, tutarlar ve tarihler gerçeğe döner. Program ne gönderdiğini kaydettiği için hiç gizlenmemiş sayıya, telefona dokunmaz. Emin olamadığını listeler.",
+      "ozet": {
+        "konu": "Yanıtı açmak",
+        "arka": "**Ne işe yarar:** Yanıtı yapıştırınca etiketler, tutarlar ve tarihler gerçeğe döner. Program ne gönderdiğini kaydettiği için hiç gizlenmemiş sayıya, telefona dokunmaz. Emin olamadığını listeler.",
+        "nerede": "",
+        "ne": "Yanıtı yapıştırınca etiketler, tutarlar ve tarihler gerçeğe döner. Program ne gönderdiğini kaydettiği için hiç gizlenmemiş sayıya, telefona dokunmaz. Emin olamadığını listeler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sirdas/yanit.webp",
+            "alt": "Solda yapay zekânın yanıtı, sağda gerçek değerlerle aynı metin"
+          }
+        ]
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "gönderim kaydı",
+        "emin olunamayan liste"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Yanıtı yapıştırınca etiketler,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Yanıtı açmak"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-10",
+      "tur": "yaz",
+      "soru": "Anahtar defteri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hangi etiketin hangi değer olduğunu, katsayıyı ve tarih kaymasını tutar. Sayfa kapanınca silinir. Yarın da aynı etiketleri istersen parolayla dosyaya alırsın. Dikkat: Anahtarla parolayı aynı yerde tutma. Anahtar kaybolursa etiketli yanıt açılamaz.",
+      "ozet": {
+        "konu": "Anahtar defteri",
+        "arka": "**Ne işe yarar:** Hangi etiketin hangi değer olduğunu, katsayıyı ve tarih kaymasını tutar. Sayfa kapanınca silinir. Yarın da aynı etiketleri istersen parolayla dosyaya alırsın.\n\n**Dikkat:** Anahtarla parolayı aynı yerde tutma. Anahtar kaybolursa etiketli yanıt açılamaz.",
+        "nerede": "",
+        "ne": "Hangi etiketin hangi değer olduğunu, katsayıyı ve tarih kaymasını tutar. Sayfa kapanınca silinir. Yarın da aynı etiketleri istersen parolayla dosyaya alırsın.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Anahtarla parolayı aynı yerde tutma. Anahtar kaybolursa etiketli yanıt açılamaz.",
+        "ekran": [
+          {
+            "src": "sirdas/anahtar.webp",
+            "alt": "Anahtar defteri: etiketler, karşılıkları ve sayı katsayısı"
+          }
+        ]
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "etiket listesi",
+        "parola",
+        "sayfayla silinir"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Sırdaş proje dosyası › Çalışma mantığı",
+        "Hangi etiketin hangi değer olduğunu,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Anahtar defteri"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-11",
+      "tur": "yaz",
+      "soru": "Neden sunucu yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Gizlemek istediğin veriyi önce bir sunucuya yollamak baştan yanlış olurdu. Hesap tarayıcıda yapılır; güvenlik kuralı sayfanın başka adrese bağlanmasını engeller.",
+      "ozet": {
+        "konu": "Neden sunucu yok?",
+        "arka": "**Ne işe yarar:** Gizlemek istediğin veriyi önce bir sunucuya yollamak baştan yanlış olurdu. Hesap tarayıcıda yapılır; güvenlik kuralı sayfanın başka adrese bağlanmasını engeller.\n\n**Alternatifler:** Sunucuda maskeleme: ekip ortak anahtar kullanabilirdi, ama \"verin bu sayfadan çıkmaz\" denemezdi.",
+        "nerede": "",
+        "ne": "Gizlemek istediğin veriyi önce bir sunucuya yollamak baştan yanlış olurdu. Hesap tarayıcıda yapılır; güvenlik kuralı sayfanın başka adrese bağlanmasını engeller.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sunucuda maskeleme: ekip ortak anahtar kullanabilirdi, ama \"verin bu sayfadan çıkmaz\" denemezdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tarayıcıda hesap",
+        "bağlantı yasağı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Gizlemek istediğin veriyi önce bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-11a",
+      "tur": "mulakatci",
+      "soru": "Neden sunucu yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Sunucuda maskeleme: ekip ortak anahtar kullanabilirdi, ama \"verin bu sayfadan çıkmaz\" denemezdi.",
+      "unite": "projeler-sirdas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tarayıcıda hesap",
+        "bağlantı yasağı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Gizlemek istediğin veriyi önce bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-12",
+      "tur": "yaz",
+      "soru": "Tek çekirdek, dört kapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Web, Excel eklentisi, MCP ve claude.ai sayfası aynı kural dosyasını kullanır. Bir sızıntı kapanınca dördünde birden kapanır.",
+      "ozet": {
+        "konu": "Tek çekirdek, dört kapı",
+        "arka": "**Ne işe yarar:** Web, Excel eklentisi, MCP ve claude.ai sayfası aynı kural dosyasını kullanır. Bir sızıntı kapanınca dördünde birden kapanır.\n\n**Alternatifler:** Her biri için ayrı kod: biri düzelirken öteki açık kalırdı.",
+        "nerede": "",
+        "ne": "Web, Excel eklentisi, MCP ve claude.ai sayfası aynı kural dosyasını kullanır. Bir sızıntı kapanınca dördünde birden kapanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Her biri için ayrı kod: biri düzelirken öteki açık kalırdı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "aynı kural",
+        "bir düzeltme"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Web, Excel eklentisi, MCP ve claude.ai…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Tek çekirdek, dört kapı"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-12a",
+      "tur": "mulakatci",
+      "soru": "Tek çekirdek, dört kapı: başka hangi yollar var, neden bu?",
+      "cevap": "Her biri için ayrı kod: biri düzelirken öteki açık kalırdı.",
+      "unite": "projeler-sirdas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "aynı kural",
+        "bir düzeltme"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Web, Excel eklentisi, MCP ve claude.ai…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Tek çekirdek, dört kapı"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-13",
+      "tur": "yaz",
+      "soru": "Word'de görünmeyen yerler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ad yalnız gövdede durmaz: dipnotta, yorum yazarında, resmin açıklamasında, belge özelliğinde de kalır. Hepsi temizlenir. Yarısı kalın yazılmış ad da tek etikete döner. Dikkat: Resmin içindeki yazı gizlenmez. Program resimlerin yerini listeler, bakmak sana kalır.",
+      "ozet": {
+        "konu": "Word'de görünmeyen yerler",
+        "arka": "**Ne işe yarar:** Ad yalnız gövdede durmaz: dipnotta, yorum yazarında, resmin açıklamasında, belge özelliğinde de kalır. Hepsi temizlenir. Yarısı kalın yazılmış ad da tek etikete döner.\n\n**Dikkat:** Resmin içindeki yazı gizlenmez. Program resimlerin yerini listeler, bakmak sana kalır.",
+        "nerede": "",
+        "ne": "Ad yalnız gövdede durmaz: dipnotta, yorum yazarında, resmin açıklamasında, belge özelliğinde de kalır. Hepsi temizlenir. Yarısı kalın yazılmış ad da tek etikete döner.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Resmin içindeki yazı gizlenmez. Program resimlerin yerini listeler, bakmak sana kalır."
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "dipnot",
+        "yorum",
+        "belge özelliği",
+        "resim gizlenmez"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Sırdaş proje dosyası › Mimari ve teknoloji",
+        "Ad yalnız gövdede durmaz: dipnotta,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Word'de görünmeyen yerler"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-14",
+      "tur": "yaz",
+      "soru": "Yapay zekâ kullanmadan tespit: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Telefon, IBAN, kimlik no ve ad kural ve listeyle bulunur. Aynı metin her seferinde aynı sonucu verir. Ölçüm setinde kolay yazılışların tamamı, zorların %94'ü bulundu.",
+      "ozet": {
+        "konu": "Yapay zekâ kullanmadan tespit",
+        "arka": "**Ne işe yarar:** Telefon, IBAN, kimlik no ve ad kural ve listeyle bulunur. Aynı metin her seferinde aynı sonucu verir. Ölçüm setinde kolay yazılışların tamamı, zorların %94'ü bulundu.\n\n**Alternatifler:** Yapay zekâyla bulmak: nadir adları daha iyi yakalayabilirdi, ama veriyi yine dışarı göndermek gerekirdi.",
+        "nerede": "",
+        "ne": "Telefon, IBAN, kimlik no ve ad kural ve listeyle bulunur. Aynı metin her seferinde aynı sonucu verir. Ölçüm setinde kolay yazılışların tamamı, zorların %94'ü bulundu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Yapay zekâyla bulmak: nadir adları daha iyi yakalayabilirdi, ama veriyi yine dışarı göndermek gerekirdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kural ve liste",
+        "tekrarlanabilir",
+        "nadir ad kaçabilir"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün kararları",
+        "Sırdaş proje dosyası › Ürün kararları",
+        "Telefon, IBAN, kimlik no ve ad kural…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Yapay zekâ kullanmadan tespit"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-14a",
+      "tur": "mulakatci",
+      "soru": "Yapay zekâ kullanmadan tespit: başka hangi yollar var, neden bu?",
+      "cevap": "Yapay zekâyla bulmak: nadir adları daha iyi yakalayabilirdi, ama veriyi yine dışarı göndermek gerekirdi.",
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kural ve liste",
+        "tekrarlanabilir",
+        "nadir ad kaçabilir"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün kararları",
+        "Sırdaş proje dosyası › Ürün kararları",
+        "Telefon, IBAN, kimlik no ve ad kural…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Yapay zekâ kullanmadan tespit"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-15",
+      "tur": "yaz",
+      "soru": "Bu anonimleştirme mi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hayır, takma adlandırma. Anahtar durdukça geri açılır. Kişisel veri kuralları geçerliliğini korur; araç riski azaltır, kurum kararının yerine geçmez.",
+      "ozet": {
+        "konu": "Bu anonimleştirme mi?",
+        "arka": "**Ne işe yarar:** Hayır, takma adlandırma. Anahtar durdukça geri açılır. Kişisel veri kuralları geçerliliğini korur; araç riski azaltır, kurum kararının yerine geçmez.",
+        "nerede": "",
+        "ne": "Hayır, takma adlandırma. Anahtar durdukça geri açılır. Kişisel veri kuralları geçerliliğini korur; araç riski azaltır, kurum kararının yerine geçmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "takma ad",
+        "anahtar",
+        "kurum kararı"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Ürün kararları",
+        "Sırdaş proje dosyası › Ürün kararları",
+        "Hayır, takma adlandırma. Anahtar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Bu anonimleştirme mi?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-16",
+      "tur": "yaz",
+      "soru": "Sızıntı nasıl sınanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Testte tek bir sır, belgenin görünmeyen köşelerine saklanır. Çıktının her parçasında aranır. İlk çalıştırmada beş sızıntı çıktı, hepsi kapandı.",
+      "ozet": {
+        "konu": "Sızıntı nasıl sınanıyor?",
+        "arka": "**Ne işe yarar:** Testte tek bir sır, belgenin görünmeyen köşelerine saklanır. Çıktının her parçasında aranır. İlk çalıştırmada beş sızıntı çıktı, hepsi kapandı.",
+        "nerede": "",
+        "ne": "Testte tek bir sır, belgenin görünmeyen köşelerine saklanır. Çıktının her parçasında aranır. İlk çalıştırmada beş sızıntı çıktı, hepsi kapandı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Kalite",
+      "anahtar": [
+        "saklanmış sır",
+        "her bayt",
+        "beş bulgu"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Kalite",
+        "Sırdaş proje dosyası › Kalite",
+        "Testte tek bir sır, belgenin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Sızıntı nasıl sınanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "psd-projeler-sirdas-17",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "PDF maskeli PDF olarak dönmez, metin olur. Tablo 30 MB'ı geçemez. Listede olmayan ya da küçük harfle yazılmış ad kaçabilir. Göndermeden önce bir kez gözle bakmak hâlâ senin işin.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** PDF maskeli PDF olarak dönmez, metin olur. Tablo 30 MB'ı geçemez. Listede olmayan ya da küçük harfle yazılmış ad kaçabilir. Göndermeden önce bir kez gözle bakmak hâlâ senin işin.",
+        "nerede": "",
+        "ne": "PDF maskeli PDF olarak dönmez, metin olur. Tablo 30 MB'ı geçemez. Listede olmayan ya da küçük harfle yazılmış ad kaçabilir. Göndermeden önce bir kez gözle bakmak hâlâ senin işin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sirdas",
+      "bolum": "Kalite",
+      "anahtar": [
+        "PDF metin olur",
+        "dosya sınırı",
+        "son bakış sende"
+      ],
+      "ipuclari": [
+        "Sırdaş proje dosyası › Kalite",
+        "Sırdaş proje dosyası › Kalite",
+        "PDF maskeli PDF olarak dönmez, metin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sirdas.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,980 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Termin Olasılığı proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-termin",
+      "ad": "Termin Olasılığı proje dosyası",
+      "giris": "Termin Olasılığı, \"proje ne zaman biter?\" sorusuna tek tarih yerine olasılıkla cevap verir. Her iş için iyimser, olası ve kötümser süre girilir; araç projeyi 10.000 kez dener. Kaynak: termin-olasiligi `docs/PROJE.md`. Canlı: termin.ysfdurak.com (hesap istemez, proje kendi tarayıcında kalır)."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pt-projeler-termin-01",
+      "tur": "yaz",
+      "soru": "Termin Olasılığı tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Plan tarihinin tutma olasılığını ve üç tarih verir: %50, %85 ve %95 ihtimalle bitiş. Yönetime söylenecek olan %85'tir.",
+      "ozet": {
+        "konu": "Termin Olasılığı tek ekranda",
+        "arka": "**Nerede:** termin.ysfdurak.com → İade sürecinin yeniden tasarımı → Sonuç\n\n**Ne işe yarar:** Plan tarihinin tutma olasılığını ve üç tarih verir: %50, %85 ve %95 ihtimalle bitiş. Yönetime söylenecek olan %85'tir.",
+        "nerede": "termin.ysfdurak.com → İade sürecinin yeniden tasarımı → Sonuç",
+        "ne": "Plan tarihinin tutma olasılığını ve üç tarih verir: %50, %85 ve %95 ihtimalle bitiş. Yönetime söylenecek olan %85'tir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "termin/sonuc.webp",
+            "alt": "İade projesi: planın tutma olasılığı %15, %85 tarihi 3 Mart"
+          },
+          {
+            "src": "termin/sonuc-tel.webp",
+            "alt": "Aynı sonuç telefonda"
+          }
+        ],
+        "sayilar": [
+          [
+            "Deneme",
+            "10.000 tur"
+          ],
+          [
+            "Yönetime söylenen",
+            "%85 tarihi"
+          ],
+          [
+            "Örnek plan",
+            "22 gün, %18 tutar"
+          ],
+          [
+            "Test",
+            "82"
+          ]
+        ]
+      },
+      "unite": "projeler-termin",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "olasılık",
+        "%85 tarihi",
+        "tek tarih değil"
+      ],
+      "ipuclari": [
+        "termin.ysfdurak.com → İade sürecinin yeniden tasarımı → Sonuç",
+        "Termin Olasılığı proje dosyası › Bir bakışta",
+        "Plan tarihinin tutma olasılığını ve üç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Termin Olasılığı tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Planlar en olası süreler toplanarak yapılır ve sürekli gecikir. İki kol bir işte birleşiyorsa o iş uzun süren kolu bekler; toplama bunu görmez. Araç gecikmenin şans değil hesap hatası olduğunu gösterir.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Planlar en olası süreler toplanarak yapılır ve sürekli gecikir. İki kol bir işte birleşiyorsa o iş uzun süren kolu bekler; toplama bunu görmez. Araç gecikmenin şans değil hesap hatası olduğunu gösterir.",
+        "nerede": "",
+        "ne": "Planlar en olası süreler toplanarak yapılır ve sürekli gecikir. İki kol bir işte birleşiyorsa o iş uzun süren kolu bekler; toplama bunu görmez. Araç gecikmenin şans değil hesap hatası olduğunu gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Ürün",
+      "anahtar": [
+        "en olası süre",
+        "birleşen kollar",
+        "iyimser plan"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Planlar en olası süreler toplanarak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-02s",
+      "tur": "senaryo",
+      "soru": "Rampaya iki kamyon bekleniyor, ikisi de çoğu gün saatinde gelir. Boşaltma ikisi gelince başlayacaksa neden sık gecikir?",
+      "cevap": "Birinin geç kalması yeter. İki kolun da zamanında bitme ihtimali, tek kolunkinden düşüktür. Buna birleşme yanlılığı denir.",
+      "unite": "projeler-termin",
+      "bolum": "Ürün",
+      "anahtar": [
+        "en olası süre",
+        "birleşen kollar",
+        "iyimser plan"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Planlar en olası süreler toplanarak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Proje yöneticisi ve ekip lideri tahmin girer. Yönetici tek cümleyi okur: \"%85 ihtimalle şu tarihte biter\".",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Proje yöneticisi ve ekip lideri tahmin girer. Yönetici tek cümleyi okur: \"%85 ihtimalle şu tarihte biter\".",
+        "nerede": "",
+        "ne": "Proje yöneticisi ve ekip lideri tahmin girer. Yönetici tek cümleyi okur: \"%85 ihtimalle şu tarihte biter\".",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "termin/isler.webp",
+            "alt": "İşler tablosu: üç süre, öncüller, sorumlu"
+          }
+        ],
+        "akis": [
+          "İşleri gir ya da Excel yükle",
+          "üç süre yaz",
+          "öncülleri bağla",
+          "sonucu oku",
+          "senaryo dene"
+        ]
+      },
+      "unite": "projeler-termin",
+      "bolum": "Ürün",
+      "anahtar": [
+        "üç süre",
+        "öncül",
+        "tek cümle"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Proje yöneticisi ve ekip lideri tahmin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Alışılmış proje planında her işe tek süre yazılır ve tek tarih çıkar. Excel'de rastgele sayı her açılışta değişir. Burada kurulum yoktur, sonuç aynı kalır ve hesabın nasıl yapıldığı ekranda anlatılır.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Alışılmış proje planında her işe tek süre yazılır ve tek tarih çıkar. Excel'de rastgele sayı her açılışta değişir. Burada kurulum yoktur, sonuç aynı kalır ve hesabın nasıl yapıldığı ekranda anlatılır.",
+        "nerede": "",
+        "ne": "Alışılmış proje planında her işe tek süre yazılır ve tek tarih çıkar. Excel'de rastgele sayı her açılışta değişir. Burada kurulum yoktur, sonuç aynı kalır ve hesabın nasıl yapıldığı ekranda anlatılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kurulumsuz",
+        "sabit sonuç",
+        "hesap açık"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Alışılmış proje planında her işe tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-05",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Araç yalnız süre ve bağımlılık ister; şirkette olmayan efor ya da kazanç verisi sormaz. Pusula'ya bağlı değildir, Excel ve CSV yeter. Birim iş günüdür.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** Araç yalnız süre ve bağımlılık ister; şirkette olmayan efor ya da kazanç verisi sormaz. Pusula'ya bağlı değildir, Excel ve CSV yeter. Birim iş günüdür.",
+        "nerede": "",
+        "ne": "Araç yalnız süre ve bağımlılık ister; şirkette olmayan efor ya da kazanç verisi sormaz. Pusula'ya bağlı değildir, Excel ve CSV yeter. Birim iş günüdür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Ürün",
+      "anahtar": [
+        "az veri",
+        "Excel yeter",
+        "iş günü"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Termin Olasılığı proje dosyası › Ürün",
+        "Araç yalnız süre ve bağımlılık ister;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-06",
+      "tur": "yaz",
+      "soru": "Bir işin süresi nasıl çekiliyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç sayıdan bir dağılım kurulur (PERT). Olası süreye yakın değerler sık, uçlar seyrek çıkar. Ortalama = (iyimser + 4 × olası + kötümser) / 6.",
+      "ozet": {
+        "konu": "Bir işin süresi nasıl çekiliyor?",
+        "arka": "**Nerede:** `src/cekirdek/rastgele.ts`\n\n**Ne işe yarar:** Üç sayıdan bir dağılım kurulur (PERT). Olası süreye yakın değerler sık, uçlar seyrek çıkar. Ortalama = (iyimser + 4 × olası + kötümser) / 6.\n\n**Alternatifler:** Üçgen dağılım: uçlara fazla ağırlık verir. Yalnız ortalama: belirsizliği siler.",
+        "nerede": "`src/cekirdek/rastgele.ts`",
+        "ne": "Üç sayıdan bir dağılım kurulur (PERT). Olası süreye yakın değerler sık, uçlar seyrek çıkar. Ortalama = (iyimser + 4 × olası + kötümser) / 6.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Üçgen dağılım: uçlara fazla ağırlık verir. Yalnız ortalama: belirsizliği siler.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "üç nokta",
+        "PERT",
+        "uçlar seyrek"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/rastgele.ts`",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Üç sayıdan bir dağılım kurulur (PERT).…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Bir işin süresi nasıl çekiliyor?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-06a",
+      "tur": "mulakatci",
+      "soru": "Bir işin süresi nasıl çekiliyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Üçgen dağılım: uçlara fazla ağırlık verir. Yalnız ortalama: belirsizliği siler.",
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "üç nokta",
+        "PERT",
+        "uçlar seyrek"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/rastgele.ts`",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Üç sayıdan bir dağılım kurulur (PERT).…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Bir işin süresi nasıl çekiliyor?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-07",
+      "tur": "yaz",
+      "soru": "10.000 tur ne demek?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her turda her işe bir süre çekilir ve proje baştan sona hesaplanır. 10.000 bitiş süresi sıraya dizilir; %85'inci sıradaki değer %85 tarihidir.",
+      "ozet": {
+        "konu": "10.000 tur ne demek?",
+        "arka": "**Nerede:** `src/cekirdek/simulasyon.ts`\n\n**Ne işe yarar:** Her turda her işe bir süre çekilir ve proje baştan sona hesaplanır. 10.000 bitiş süresi sıraya dizilir; %85'inci sıradaki değer %85 tarihidir.",
+        "nerede": "`src/cekirdek/simulasyon.ts`",
+        "ne": "Her turda her işe bir süre çekilir ve proje baştan sona hesaplanır. 10.000 bitiş süresi sıraya dizilir; %85'inci sıradaki değer %85 tarihidir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tur",
+        "sıralama",
+        "yüzde kaçında biter"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/simulasyon.ts`",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Her turda her işe bir süre çekilir ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### 10.000 tur ne demek?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-07s",
+      "tur": "senaryo",
+      "soru": "Yönetici \"%85 ne demek, yüzde 15 başarısız mı olacağız?\" diyor.",
+      "cevap": "Hayır. Bu projeyi 100 kez yapsak 85'inde bu tarihe kadar biterdi. %50 tarihini söylemek ise yazı tura atmaktır.",
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tur",
+        "sıralama",
+        "yüzde kaçında biter"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/simulasyon.ts`",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Her turda her işe bir süre çekilir ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### 10.000 tur ne demek?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-08",
+      "tur": "yaz",
+      "soru": "Hangi işe odaklanmalı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki ölçü vardır. Kritiklik: iş turların yüzde kaçında projeyi bekletti. Duyarlılık: iş uzadıkça proje ne kadar uzuyor. Odaklanılacak iş duyarlılığı yüksek olandır. Dikkat: Her turda kritik olan ama süresi hiç oynamayan işe kaynak eklemek belirsizliği azaltmaz.",
+      "ozet": {
+        "konu": "Hangi işe odaklanmalı?",
+        "arka": "**Ne işe yarar:** İki ölçü vardır. Kritiklik: iş turların yüzde kaçında projeyi bekletti. Duyarlılık: iş uzadıkça proje ne kadar uzuyor. Odaklanılacak iş duyarlılığı yüksek olandır.\n\n**Dikkat:** Her turda kritik olan ama süresi hiç oynamayan işe kaynak eklemek belirsizliği azaltmaz.",
+        "nerede": "",
+        "ne": "İki ölçü vardır. Kritiklik: iş turların yüzde kaçında projeyi bekletti. Duyarlılık: iş uzadıkça proje ne kadar uzuyor. Odaklanılacak iş duyarlılığı yüksek olandır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Her turda kritik olan ama süresi hiç oynamayan işe kaynak eklemek belirsizliği azaltmaz.",
+        "ekran": [
+          {
+            "src": "termin/riskli-isler.webp",
+            "alt": "Termini en çok oynatan işler ve klasik hesapla karşılaştırma"
+          }
+        ]
+      },
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kritiklik",
+        "duyarlılık",
+        "nereye kaynak"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "İki ölçü vardır. Kritiklik: iş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Hangi işe odaklanmalı?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-09",
+      "tur": "yaz",
+      "soru": "Tatiller ve bayramlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hafta sonu kendiliğinden atlanır. Girilmemiş resmî tatil varsa sonuç \"1 resmî tatil iş günü sayıldı\" der ve \"Tatilleri çıkar\" düğmesi verir. Bayram tarihleri 2026–2030 için Diyanet takvimindendir. Dikkat: Yarım gün arifeler ve vardiya hesaba girmez.",
+      "ozet": {
+        "konu": "Tatiller ve bayramlar",
+        "arka": "**Nerede:** `src/cekirdek/takvim.ts` → `sayilanResmiTatiller`\n\n**Ne işe yarar:** Hafta sonu kendiliğinden atlanır. Girilmemiş resmî tatil varsa sonuç \"1 resmî tatil iş günü sayıldı\" der ve \"Tatilleri çıkar\" düğmesi verir. Bayram tarihleri 2026–2030 için Diyanet takvimindendir.\n\n**Alternatifler:** Tatili sessizce çıkarmak: 1 Ocak'ta çalışan depo da var, karar kullanıcının.\n\n**Dikkat:** Yarım gün arifeler ve vardiya hesaba girmez.",
+        "nerede": "`src/cekirdek/takvim.ts` → `sayilanResmiTatiller`",
+        "ne": "Hafta sonu kendiliğinden atlanır. Girilmemiş resmî tatil varsa sonuç \"1 resmî tatil iş günü sayıldı\" der ve \"Tatilleri çıkar\" düğmesi verir. Bayram tarihleri 2026–2030 için Diyanet takvimindendir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tatili sessizce çıkarmak: 1 Ocak'ta çalışan depo da var, karar kullanıcının.",
+        "proje": "",
+        "dikkat": "Yarım gün arifeler ve vardiya hesaba girmez.",
+        "ekran": [
+          {
+            "src": "termin/tatil-uyari.webp",
+            "alt": "28 Aralık'ta başlayan 40 iş günlük proje: 1 Ocak iş günü sayılmış"
+          }
+        ]
+      },
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "sayılan tatil",
+        "bayram",
+        "kullanıcı karar verir"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/takvim.ts` → `sayilanResmiTatiller`",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Hafta sonu kendiliğinden atlanır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Tatiller ve bayramlar"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-09a",
+      "tur": "mulakatci",
+      "soru": "Tatiller ve bayramlar: başka hangi yollar var, neden bu?",
+      "cevap": "Tatili sessizce çıkarmak: 1 Ocak'ta çalışan depo da var, karar kullanıcının.",
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "sayılan tatil",
+        "bayram",
+        "kullanıcı karar verir"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/takvim.ts` → `sayilanResmiTatiller`",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Hafta sonu kendiliğinden atlanır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Tatiller ve bayramlar"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-10",
+      "tur": "yaz",
+      "soru": "Aynı kişi iki işte, aynı risk iki işte: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kaynak kısıtı açılırsa aynı sorumlunun işleri sıraya girer. Ortak risk ise \"tedarikçi gecikirse\" gibi birkaç işi birden geciktiren olaydır; bir kez çekilir, hepsine eklenir. Dikkat: Ayrı ayrı kötümser süre girmek ortak riskin yerini tutmaz: biri kötü çıkarken öbürü iyi çıkar, birbirini dengeler.",
+      "ozet": {
+        "konu": "Aynı kişi iki işte, aynı risk iki işte",
+        "arka": "**Ne işe yarar:** Kaynak kısıtı açılırsa aynı sorumlunun işleri sıraya girer. Ortak risk ise \"tedarikçi gecikirse\" gibi birkaç işi birden geciktiren olaydır; bir kez çekilir, hepsine eklenir.\n\n**Dikkat:** Ayrı ayrı kötümser süre girmek ortak riskin yerini tutmaz: biri kötü çıkarken öbürü iyi çıkar, birbirini dengeler.",
+        "nerede": "",
+        "ne": "Kaynak kısıtı açılırsa aynı sorumlunun işleri sıraya girer. Ortak risk ise \"tedarikçi gecikirse\" gibi birkaç işi birden geciktiren olaydır; bir kez çekilir, hepsine eklenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Ayrı ayrı kötümser süre girmek ortak riskin yerini tutmaz: biri kötü çıkarken öbürü iyi çıkar, birbirini dengeler."
+      },
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kaynak kısıtı",
+        "ortak risk",
+        "dengelenmez"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Kaynak kısıtı açılırsa aynı sorumlunun…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Aynı kişi iki işte, aynı risk iki işte"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-11",
+      "tur": "yaz",
+      "soru": "Neden her seferinde aynı sayı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Rastgele sayılar sabit bir başlangıçtan (tohum) üretilir. Sayfayı yenileyen yönetici farklı tarih görmez. Senaryo denerken iki hesap aynı sayıları kullanır, fark yalnız yaptığın değişiklikten gelir.",
+      "ozet": {
+        "konu": "Neden her seferinde aynı sayı?",
+        "arka": "**Ne işe yarar:** Rastgele sayılar sabit bir başlangıçtan (tohum) üretilir. Sayfayı yenileyen yönetici farklı tarih görmez. Senaryo denerken iki hesap aynı sayıları kullanır, fark yalnız yaptığın değişiklikten gelir.\n\n**Alternatifler:** Her seferinde yeni rastgelelik: 0,1 günlük iyileşme gürültüde kaybolurdu.",
+        "nerede": "",
+        "ne": "Rastgele sayılar sabit bir başlangıçtan (tohum) üretilir. Sayfayı yenileyen yönetici farklı tarih görmez. Senaryo denerken iki hesap aynı sayıları kullanır, fark yalnız yaptığın değişiklikten gelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Her seferinde yeni rastgelelik: 0,1 günlük iyileşme gürültüde kaybolurdu.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tohum",
+        "sabit sonuç",
+        "senaryo farkı"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Rastgele sayılar sabit bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Neden her seferinde aynı sayı?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-11a",
+      "tur": "mulakatci",
+      "soru": "Neden her seferinde aynı sayı?: başka hangi yollar var, neden bu?",
+      "cevap": "Her seferinde yeni rastgelelik: 0,1 günlük iyileşme gürültüde kaybolurdu.",
+      "unite": "projeler-termin",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tohum",
+        "sabit sonuç",
+        "senaryo farkı"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Termin Olasılığı proje dosyası › Çalışma mantığı",
+        "Rastgele sayılar sabit bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Neden her seferinde aynı sayı?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-12",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesap TypeScript ile bir kez yazıldı. Tarayıcıda ve Claude kapısında aynı dosyalar çalışır, aynı proje iki yerde aynı tarihi verir. Tarayıcıda hesap arka planda (Web Worker) koşar, sayfa donmaz.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Hesap TypeScript ile bir kez yazıldı. Tarayıcıda ve Claude kapısında aynı dosyalar çalışır, aynı proje iki yerde aynı tarihi verir. Tarayıcıda hesap arka planda (Web Worker) koşar, sayfa donmaz.\n\n**Alternatifler:** Python: tarayıcıda çalışmazdı, hesap sunucuya taşınırdı ve proje bilgisi dışarı çıkardı.",
+        "nerede": "",
+        "ne": "Hesap TypeScript ile bir kez yazıldı. Tarayıcıda ve Claude kapısında aynı dosyalar çalışır, aynı proje iki yerde aynı tarihi verir. Tarayıcıda hesap arka planda (Web Worker) koşar, sayfa donmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Python: tarayıcıda çalışmazdı, hesap sunucuya taşınırdı ve proje bilgisi dışarı çıkardı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek hesap",
+        "tarayıcıda",
+        "arka planda"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Hesap TypeScript ile bir kez yazıldı.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-12a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "Python: tarayıcıda çalışmazdı, hesap sunucuya taşınırdı ve proje bilgisi dışarı çıkardı.",
+      "unite": "projeler-termin",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek hesap",
+        "tarayıcıda",
+        "arka planda"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Hesap TypeScript ile bir kez yazıldı.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-13",
+      "tur": "yaz",
+      "soru": "Sunucu neden veri saklamıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Proje ve Excel dosyası kullanıcının tarayıcısında kalır. Sunucuda veritabanı, yedek ve hesap yoktur. Dikkat: Tarayıcı verisi silinirse proje de gider; yedek dosyası indirilmeli.",
+      "ozet": {
+        "konu": "Sunucu neden veri saklamıyor?",
+        "arka": "**Ne işe yarar:** Proje ve Excel dosyası kullanıcının tarayıcısında kalır. Sunucuda veritabanı, yedek ve hesap yoktur.\n\n**Alternatifler:** Hesaplı sürüm: ekip aynı projeyi görürdü, ama parola, yedek ve kişisel veri sorumluluğu gelirdi.\n\n**Dikkat:** Tarayıcı verisi silinirse proje de gider; yedek dosyası indirilmeli.",
+        "nerede": "",
+        "ne": "Proje ve Excel dosyası kullanıcının tarayıcısında kalır. Sunucuda veritabanı, yedek ve hesap yoktur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesaplı sürüm: ekip aynı projeyi görürdü, ama parola, yedek ve kişisel veri sorumluluğu gelirdi.",
+        "proje": "",
+        "dikkat": "Tarayıcı verisi silinirse proje de gider; yedek dosyası indirilmeli."
+      },
+      "unite": "projeler-termin",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tarayıcıda kalır",
+        "hesap yok",
+        "yedek indir"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Proje ve Excel dosyası kullanıcının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Sunucu neden veri saklamıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-13a",
+      "tur": "mulakatci",
+      "soru": "Sunucu neden veri saklamıyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Hesaplı sürüm: ekip aynı projeyi görürdü, ama parola, yedek ve kişisel veri sorumluluğu gelirdi.",
+      "unite": "projeler-termin",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tarayıcıda kalır",
+        "hesap yok",
+        "yedek indir"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Termin Olasılığı proje dosyası › Mimari ve teknoloji",
+        "Proje ve Excel dosyası kullanıcının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Sunucu neden veri saklamıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-14",
+      "tur": "yaz",
+      "soru": "Claude ile kullanım: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Claude'a \"İade projesi 1 Şubat'a yetişir mi?\" denir; araç hesaplar, olasılık eğrisi sohbette açılır. \"Termini en çok ne oynatıyor?\" cevabında işlerin yanında ortak riskler de gelir. Dikkat: Tarihi yapay zekâ tahmin etmez; aynı hesap motoru üretir.",
+      "ozet": {
+        "konu": "Claude ile kullanım",
+        "arka": "**Ne işe yarar:** Claude'a \"İade projesi 1 Şubat'a yetişir mi?\" denir; araç hesaplar, olasılık eğrisi sohbette açılır. \"Termini en çok ne oynatıyor?\" cevabında işlerin yanında ortak riskler de gelir.\n\n**Dikkat:** Tarihi yapay zekâ tahmin etmez; aynı hesap motoru üretir.",
+        "nerede": "",
+        "ne": "Claude'a \"İade projesi 1 Şubat'a yetişir mi?\" denir; araç hesaplar, olasılık eğrisi sohbette açılır. \"Termini en çok ne oynatıyor?\" cevabında işlerin yanında ortak riskler de gelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Tarihi yapay zekâ tahmin etmez; aynı hesap motoru üretir."
+      },
+      "unite": "projeler-termin",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "aynı motor",
+        "eğri sohbette",
+        "ortak risk"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün kararları",
+        "Termin Olasılığı proje dosyası › Ürün kararları",
+        "Claude'a \"İade projesi 1 Şubat'a…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Claude ile kullanım"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-15",
+      "tur": "yaz",
+      "soru": "Lisans: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Apache 2.0: herkes ürününde de kullanabilir. Genel bir araç olduğu için amaç yaygınlıktır.",
+      "ozet": {
+        "konu": "Lisans",
+        "arka": "**Ne işe yarar:** Apache 2.0: herkes ürününde de kullanabilir. Genel bir araç olduğu için amaç yaygınlıktır.\n\n**Alternatifler:** PolyForm Shield: satışı kapatır; sektöre özgü iş uygulamalarında o kullanılıyor.",
+        "nerede": "",
+        "ne": "Apache 2.0: herkes ürününde de kullanabilir. Genel bir araç olduğu için amaç yaygınlıktır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "PolyForm Shield: satışı kapatır; sektöre özgü iş uygulamalarında o kullanılıyor.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "Apache 2.0",
+        "yaygınlık"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün kararları",
+        "Termin Olasılığı proje dosyası › Ürün kararları",
+        "Apache 2.0: herkes ürününde de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Lisans"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-15a",
+      "tur": "mulakatci",
+      "soru": "Lisans: başka hangi yollar var, neden bu?",
+      "cevap": "PolyForm Shield: satışı kapatır; sektöre özgü iş uygulamalarında o kullanılıyor.",
+      "unite": "projeler-termin",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "Apache 2.0",
+        "yaygınlık"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Ürün kararları",
+        "Termin Olasılığı proje dosyası › Ürün kararları",
+        "Apache 2.0: herkes ürününde de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Lisans"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-16",
+      "tur": "yaz",
+      "soru": "Söylediği %85 gerçekten %85 mi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Başka bir şirketin 3.867 bitmiş işiyle denendi. Süre aralığı dar girilince (±%20) \"%85\" denen tarih ancak %57 tuttu. Hesap doğruydu, girilen aralık dardı. Senin projelerinde: Bu yüzden araç dar aralığı uyarır ve biten işlerden kötümser süre için pay önerir. Öneriyle oran %77'ye çıktı.",
+      "ozet": {
+        "konu": "Söylediği %85 gerçekten %85 mi?",
+        "arka": "**Ne işe yarar:** Başka bir şirketin 3.867 bitmiş işiyle denendi. Süre aralığı dar girilince (±%20) \"%85\" denen tarih ancak %57 tuttu. Hesap doğruydu, girilen aralık dardı.\n\n**Senin projelerinde:** Bu yüzden araç dar aralığı uyarır ve biten işlerden kötümser süre için pay önerir. Öneriyle oran %77'ye çıktı.",
+        "nerede": "",
+        "ne": "Başka bir şirketin 3.867 bitmiş işiyle denendi. Süre aralığı dar girilince (±%20) \"%85\" denen tarih ancak %57 tuttu. Hesap doğruydu, girilen aralık dardı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Bu yüzden araç dar aralığı uyarır ve biten işlerden kötümser süre için pay önerir. Öneriyle oran %77'ye çıktı.",
+        "dikkat": ""
+      },
+      "unite": "projeler-termin",
+      "bolum": "Kalite",
+      "anahtar": [
+        "gerçek veri",
+        "dar aralık",
+        "57'den 77'ye"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Kalite",
+        "Termin Olasılığı proje dosyası › Kalite",
+        "Başka bir şirketin 3.867 bitmiş işiyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Söylediği %85 gerçekten %85 mi?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"tahminler yanlışsa araç neye yarar?\" diyor.",
+      "cevap": "Yanlışlığı görünür kılar. Gerçek veride ölçtüm: dar aralık giren kendini kandırıyor, araç bunu ekranda söylüyor.",
+      "unite": "projeler-termin",
+      "bolum": "Kalite",
+      "anahtar": [
+        "gerçek veri",
+        "dar aralık",
+        "57'den 77'ye"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Kalite",
+        "Termin Olasılığı proje dosyası › Kalite",
+        "Başka bir şirketin 3.867 bitmiş işiyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Söylediği %85 gerçekten %85 mi?"
+        }
+      ]
+    },
+    {
+      "id": "pt-projeler-termin-17",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var. Dikkat: \"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var.\n\n**Dikkat:** \"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.",
+        "nerede": "",
+        "ne": "Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı."
+      },
+      "unite": "projeler-termin",
+      "bolum": "Kalite",
+      "anahtar": [
+        "iki ayrı hesap",
+        "kalan gün yok",
+        "2030"
+      ],
+      "ipuclari": [
+        "Termin Olasılığı proje dosyası › Kalite",
+        "Termin Olasılığı proje dosyası › Kalite",
+        "Hesap, ayrı yazılmış bir Python…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/termin.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}

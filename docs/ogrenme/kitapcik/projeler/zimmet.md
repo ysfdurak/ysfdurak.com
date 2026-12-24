@@ -57,7 +57,7 @@ zimmet/kiosk-tel.webp | Ortak cihazda çalışanın ekranı: ekipman al, iade et
 
 ### Belge ve periyodik kontrol
 **Nerede:** Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`
-**Ne işe yarar:** Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.
+**Ne işe yarar:** Yanlış girilen belge silinmez; yönetici gerekçeyle iptal eder ve geçerli belge son kayıttır. Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.
 **Dikkat:** Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.
 **Ekran:** zimmet/belgeler.webp | Yetki belgeleri: geçerli, yaklaşan ve dolmuş
 **Anahtar:** 2. kapı, 30 gün önceden, uygunsuz kontrol açılmaz
@@ -79,6 +79,13 @@ zimmet/kiosk-tel.webp | Ortak cihazda çalışanın ekranı: ekipman al, iade et
 **Ne işe yarar:** Ortak tablette oturum açık kalmaz, her işlemde kimlik sorulur; yoksa ekipman önceki kişinin üstüne yazılır. 6 haneli PIN tek başına zayıftır; kiosk kodu, kişi başı kilit ve ağ sınırı birlikte korur.
 **Alternatifler:** Kart okutma (sonraki sürüm), parmak izi (kişisel veri açısından ağır, tercih edilmedi), her kişiye hesap (sahada e-posta yok).
 **Anahtar:** oturum açık kalmaz, katmanlı koruma, kiosk kodu
+
+### Sınır kimi saymalı?
+**Nerede:** `server/app.js` → `fotoSiniri`
+**Ne işe yarar:** Depodaki bütün tabletler internete tek adresten çıkar. "Bu adresten saatte 30 fotoğraf" sınırı dolunca bütün depoda hasarlı iade duruyordu, çünkü iade fotoğraf ister. Şimdi sınır cihaz ya da girişli kişi başına 60, kioskların toplamı 600.
+**Alternatifler:** Sınırı büyütmek (kasten dolduranı durdurmaz), fotoğrafı zorunlu olmaktan çıkarmak (kanıt kaybolur).
+**Senaryo:** Etiketteki kodu bilen biri yüzlerce fotoğraf yüklüyor. → Kendi cihazının payı dolar; öteki kiosk ve girişli amir çalışmaya devam eder.
+**Anahtar:** tek adresli depo, cihaz başına pay, girişli kişi ayrı
 
 ### Demo: herkese ayrı veritabanı
 **Ne işe yarar:** Her ziyaretçi kendi SQLite dosyasında çalışır, 24 saat sonra silinir. Birinin yaptığını başkası görmez.

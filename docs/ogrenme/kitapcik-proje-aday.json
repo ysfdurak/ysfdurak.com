@@ -1,0 +1,942 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Aday Atölyesi proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-aday",
+      "ad": "Aday Atölyesi proje dosyası",
+      "giris": "Aday Atölyesi, iş başvurusuna hazırlığı tek akışta toplar: hedef, pratik, vaka, geri bildirim, prova. İK tarafında teslimler ölçütle ve dayanakla değerlendirilir. Kaynaklar: aday_atolyesi `docs/PROJE.md`, `docs/MULAKAT.md`, `docs/YUK_TESTI.md`. Canlı: aday.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pad-projeler-aday-01",
+      "tur": "yaz",
+      "soru": "Aday Atölyesi tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İlk gelen kişiye tek iş gösterir: hedefini belirle. Hedefi olan kişiye sıradaki çalışmayı açar.",
+      "ozet": {
+        "konu": "Aday Atölyesi tek ekranda",
+        "arka": "**Nerede:** aday.ysfdurak.com → Çalışma alanım\n\n**Ne işe yarar:** İlk gelen kişiye tek iş gösterir: hedefini belirle. Hedefi olan kişiye sıradaki çalışmayı açar.",
+        "nerede": "aday.ysfdurak.com → Çalışma alanım",
+        "ne": "İlk gelen kişiye tek iş gösterir: hedefini belirle. Hedefi olan kişiye sıradaki çalışmayı açar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "aday/ilk-acilis.webp",
+            "alt": "İlk açılış: sağda tek adım, altta üç adımlık yol"
+          }
+        ],
+        "sayilar": [
+          [
+            "Pozisyon",
+            "20"
+          ],
+          [
+            "Rol sorusu",
+            "187 (24 yetkinlik)"
+          ],
+          [
+            "Vaka",
+            "20 (Word ve Excel dosyalı)"
+          ],
+          [
+            "Ölçüt seviyesi",
+            "0–3 (tek puan yok)"
+          ]
+        ]
+      },
+      "unite": "projeler-aday",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "tek adım",
+        "20 pozisyon",
+        "20 vaka"
+      ],
+      "ipuclari": [
+        "aday.ysfdurak.com → Çalışma alanım",
+        "Aday Atölyesi proje dosyası › Bir bakışta",
+        "İlk gelen kişiye tek iş gösterir:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Aday Atölyesi tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aday dağınık çalışır, yazdığı çözüme ya hiç geri bildirim gelmez ya da \"iyi olmuş\" denir. İK'da teslimler e-postayla dolaşır, aynı çözüm iki kişiden iki ayrı not alır.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Aday dağınık çalışır, yazdığı çözüme ya hiç geri bildirim gelmez ya da \"iyi olmuş\" denir. İK'da teslimler e-postayla dolaşır, aynı çözüm iki kişiden iki ayrı not alır.",
+        "nerede": "",
+        "ne": "Aday dağınık çalışır, yazdığı çözüme ya hiç geri bildirim gelmez ya da \"iyi olmuş\" denir. İK'da teslimler e-postayla dolaşır, aynı çözüm iki kişiden iki ayrı not alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün",
+      "anahtar": [
+        "dağınık hazırlık",
+        "boş geri bildirim",
+        "kişiye göre not"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Aday dağınık çalışır, yazdığı çözüme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aday plan yapar, soru çözer, vaka teslim eder. Yönetici teslimi bir değerlendiriciye atar. Değerlendirici her ölçüte seviye verir ve dayanağını yazar. Aday geri bildirimle teslimini düzeltir.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Aday plan yapar, soru çözer, vaka teslim eder. Yönetici teslimi bir değerlendiriciye atar. Değerlendirici her ölçüte seviye verir ve dayanağını yazar. Aday geri bildirimle teslimini düzeltir.",
+        "nerede": "",
+        "ne": "Aday plan yapar, soru çözer, vaka teslim eder. Yönetici teslimi bir değerlendiriciye atar. Değerlendirici her ölçüte seviye verir ve dayanağını yazar. Aday geri bildirimle teslimini düzeltir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "aday/plan.webp",
+            "alt": "Hazırlık planı: bugünün tek adımı, yanında hedef kartı"
+          }
+        ],
+        "akis": [
+          "Hedef",
+          "günlük plan",
+          "pratik",
+          "vaka teslimi",
+          "ölçütlü görüş",
+          "düzeltilmiş teslim",
+          "prova"
+        ]
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün",
+      "anahtar": [
+        "aday",
+        "değerlendirici",
+        "yönetici"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Aday plan yapar, soru çözer, vaka…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-04",
+      "tur": "yaz",
+      "soru": "Atölyeler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Zihin Parkuru sınav pratiğidir, Rol Atölyesi iş kararlarını çalıştırır, Mizaç çalışma tercihlerini sorar. Her biri kendi sayfasında çalışır, ilerlemesi plana yansır.",
+      "ozet": {
+        "konu": "Atölyeler",
+        "arka": "**Ne işe yarar:** Zihin Parkuru sınav pratiğidir, Rol Atölyesi iş kararlarını çalıştırır, Mizaç çalışma tercihlerini sorar. Her biri kendi sayfasında çalışır, ilerlemesi plana yansır.",
+        "nerede": "",
+        "ne": "Zihin Parkuru sınav pratiğidir, Rol Atölyesi iş kararlarını çalıştırır, Mizaç çalışma tercihlerini sorar. Her biri kendi sayfasında çalışır, ilerlemesi plana yansır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "aday/zihin-parkuru.webp",
+            "alt": "Zihin Parkuru: günlük hedef, doğruluk ve sıradaki adım"
+          },
+          {
+            "src": "aday/rol-atolyesi.webp",
+            "alt": "Rol Atölyesi: 187 senaryo, 24 yetkinlik"
+          }
+        ]
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Zihin Parkuru",
+        "Rol Atölyesi",
+        "Mizaç"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Zihin Parkuru sınav pratiğidir, Rol…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Atölyeler"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-05",
+      "tur": "yaz",
+      "soru": "Vaka neden ayrı bir iş?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Test sorusu bilgiyi ölçer, vaka karar vermeyi. Aday kurgusal şirketin belgelerini okur, Word ya da Excel'de çalışır ve kararını savunur.",
+      "ozet": {
+        "konu": "Vaka neden ayrı bir iş?",
+        "arka": "**Ne işe yarar:** Test sorusu bilgiyi ölçer, vaka karar vermeyi. Aday kurgusal şirketin belgelerini okur, Word ya da Excel'de çalışır ve kararını savunur.",
+        "nerede": "",
+        "ne": "Test sorusu bilgiyi ölçer, vaka karar vermeyi. Aday kurgusal şirketin belgelerini okur, Word ya da Excel'de çalışır ve kararını savunur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "aday/vaka-atolyesi.webp",
+            "alt": "Vaka Atölyesi: 20 vaka, önce kendi yaklaşımını yaz"
+          }
+        ]
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün",
+      "anahtar": [
+        "belge okuma",
+        "karar",
+        "referans çözüm sonra açılır"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Aday Atölyesi proje dosyası › Ürün",
+        "Test sorusu bilgiyi ölçer, vaka karar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Vaka neden ayrı bir iş?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-06",
+      "tur": "yaz",
+      "soru": "Günlük plan nasıl kuruluyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Günlük süren bütçe gibi harcanır. İlk iş girer, sonrakiler kalan dakikaya sığarsa eklenir.",
+      "ozet": {
+        "konu": "Günlük plan nasıl kuruluyor?",
+        "arka": "**Nerede:** `web/core.js` → `tasks`\n\n**Ne işe yarar:** Günlük süren bütçe gibi harcanır. İlk iş girer, sonrakiler kalan dakikaya sığarsa eklenir.",
+        "nerede": "`web/core.js` → `tasks`",
+        "ne": "Günlük süren bütçe gibi harcanır. İlk iş girer, sonrakiler kalan dakikaya sığarsa eklenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "süre bütçesi",
+        "sığan iş",
+        "bugünün adımı"
+      ],
+      "ipuclari": [
+        "`web/core.js` → `tasks`",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "Günlük süren bütçe gibi harcanır. İlk…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Günlük plan nasıl kuruluyor?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-06s",
+      "tur": "senaryo",
+      "soru": "Aday günde 30 dakika ayırdı, deneme sınavı 40 dakika. Ne çıkar?",
+      "cevap": "10 dakikalık yönerge çıkar; deneme için ayrıca zaman ayırması söylenir. Sığmayan iş plana yazılmaz.",
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "süre bütçesi",
+        "sığan iş",
+        "bugünün adımı"
+      ],
+      "ipuclari": [
+        "`web/core.js` → `tasks`",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "Günlük süren bütçe gibi harcanır. İlk…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Günlük plan nasıl kuruluyor?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-07",
+      "tur": "yaz",
+      "soru": "Tek puan neden yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her ölçüt 0 ile 3 arası seviye alır, seviyeler toplanmaz. Aday \"hesap doğru, dayanak eksik\" bilgisini görür.",
+      "ozet": {
+        "konu": "Tek puan neden yok?",
+        "arka": "**Nerede:** `server/review-model.mjs`\n\n**Ne işe yarar:** Her ölçüt 0 ile 3 arası seviye alır, seviyeler toplanmaz. Aday \"hesap doğru, dayanak eksik\" bilgisini görür.\n\n**Alternatifler:** Yüz üzerinden puan sıralamayı kolaylaştırırdı ama neyin düzeltileceğini söylemezdi.",
+        "nerede": "`server/review-model.mjs`",
+        "ne": "Her ölçüt 0 ile 3 arası seviye alır, seviyeler toplanmaz. Aday \"hesap doğru, dayanak eksik\" bilgisini görür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Yüz üzerinden puan sıralamayı kolaylaştırırdı ama neyin düzeltileceğini söylemezdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ölçüt seviyesi",
+        "dayanak",
+        "toplam yok"
+      ],
+      "ipuclari": [
+        "`server/review-model.mjs`",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "Her ölçüt 0 ile 3 arası seviye alır,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Tek puan neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-07a",
+      "tur": "mulakatci",
+      "soru": "Tek puan neden yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Yüz üzerinden puan sıralamayı kolaylaştırırdı ama neyin düzeltileceğini söylemezdi.",
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ölçüt seviyesi",
+        "dayanak",
+        "toplam yok"
+      ],
+      "ipuclari": [
+        "`server/review-model.mjs`",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "Her ölçüt 0 ile 3 arası seviye alır,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Tek puan neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-08",
+      "tur": "yaz",
+      "soru": "Kalibrasyon: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki değerlendirici aynı kurgusal teslimi ayrı ayrı puanlar. Fark ancak ikisi de bitirince açılır ve en çok hangi ölçütten geldiği gösterilir.",
+      "ozet": {
+        "konu": "Kalibrasyon",
+        "arka": "**Nerede:** İK incelemesi → Kalibrasyon\n\n**Ne işe yarar:** İki değerlendirici aynı kurgusal teslimi ayrı ayrı puanlar. Fark ancak ikisi de bitirince açılır ve en çok hangi ölçütten geldiği gösterilir.",
+        "nerede": "İK incelemesi → Kalibrasyon",
+        "ne": "İki değerlendirici aynı kurgusal teslimi ayrı ayrı puanlar. Fark ancak ikisi de bitirince açılır ve en çok hangi ölçütten geldiği gösterilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "aday/kalibrasyon.webp",
+            "alt": "Kalibrasyon: aynı teslim, iki değerlendirici, ölçüt ölçüt"
+          }
+        ]
+      },
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "bağımsız puan",
+        "fark kaynağı",
+        "ortak ölçek"
+      ],
+      "ipuclari": [
+        "İK incelemesi → Kalibrasyon",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "İki değerlendirici aynı kurgusal…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Kalibrasyon"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-08s",
+      "tur": "senaryo",
+      "soru": "İki kişi aynı paleti sayıyor, biri 48 biri 52 diyor. Ne yaparsın?",
+      "cevap": "Ortalamasını almazsın, farkın hangi sıradan geldiğine bakarsın. Kalibrasyon da puanı değil ölçütü konuşturur.",
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "bağımsız puan",
+        "fark kaynağı",
+        "ortak ölçek"
+      ],
+      "ipuclari": [
+        "İK incelemesi → Kalibrasyon",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "İki değerlendirici aynı kurgusal…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Kalibrasyon"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-09",
+      "tur": "yaz",
+      "soru": "Kimse kendi teslimini değerlendiremez: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "19 Aralık 2026 kararı. Yönetici bile kendi teslimine görüş yazamaz. Başkasına atanmış teslimi değerlendirecekse önce kendine atar, atama izi kalır. Dikkat: Denetim sunucudadır. Düğmeyi gizlemek yetmez, isteği elle gönderen biri yine geçerdi.",
+      "ozet": {
+        "konu": "Kimse kendi teslimini değerlendiremez",
+        "arka": "**Nerede:** `server/pilot-service.mjs` → `reviewGate`\n\n**Ne işe yarar:** 19 Aralık 2026 kararı. Yönetici bile kendi teslimine görüş yazamaz. Başkasına atanmış teslimi değerlendirecekse önce kendine atar, atama izi kalır.\n\n**Dikkat:** Denetim sunucudadır. Düğmeyi gizlemek yetmez, isteği elle gönderen biri yine geçerdi.",
+        "nerede": "`server/pilot-service.mjs` → `reviewGate`",
+        "ne": "19 Aralık 2026 kararı. Yönetici bile kendi teslimine görüş yazamaz. Başkasına atanmış teslimi değerlendirecekse önce kendine atar, atama izi kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Denetim sunucudadır. Düğmeyi gizlemek yetmez, isteği elle gönderen biri yine geçerdi."
+      },
+      "unite": "projeler-aday",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kendi teslimi",
+        "önce kendine ata",
+        "atama izi"
+      ],
+      "ipuclari": [
+        "`server/pilot-service.mjs` → `reviewGate`",
+        "Aday Atölyesi proje dosyası › Çalışma mantığı",
+        "19 Aralık 2026 kararı. Yönetici bile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Kimse kendi teslimini değerlendiremez"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-10",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Cloudflare üzerinde çalışır: istek gelince çalışan program (Worker), veritabanı (D1), dosya deposu (R2). Hazırlık kayıtları tarayıcıda durur, hesaba yalnız sen istersen gider.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Cloudflare üzerinde çalışır: istek gelince çalışan program (Worker), veritabanı (D1), dosya deposu (R2). Hazırlık kayıtları tarayıcıda durur, hesaba yalnız sen istersen gider.\n\n**Alternatifler:** Kendi sunucun (VPS): kalıcı kayıt tutulacak gerçek kullanımda daha uygun, demo için bakım yükü. Dosyayı veritabanına gömmek: elendi.",
+        "nerede": "",
+        "ne": "Cloudflare üzerinde çalışır: istek gelince çalışan program (Worker), veritabanı (D1), dosya deposu (R2). Hazırlık kayıtları tarayıcıda durur, hesaba yalnız sen istersen gider.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kendi sunucun (VPS): kalıcı kayıt tutulacak gerçek kullanımda daha uygun, demo için bakım yükü. Dosyayı veritabanına gömmek: elendi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-aday",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Worker",
+        "D1",
+        "R2",
+        "önce tarayıcı"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Cloudflare üzerinde çalışır: istek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-10a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "Kendi sunucun (VPS): kalıcı kayıt tutulacak gerçek kullanımda daha uygun, demo için bakım yükü. Dosyayı veritabanına gömmek: elendi.",
+      "unite": "projeler-aday",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Worker",
+        "D1",
+        "R2",
+        "önce tarayıcı"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Cloudflare üzerinde çalışır: istek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-11",
+      "tur": "yaz",
+      "soru": "İki cihaz birbirini neden ezmiyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her kayıtta sürüm numarası var. Cihaz eski numarayla gelirse yazılmaz ve kullanıcıya söylenir. Boş cihaz da dolu hesabın üstüne yazamaz.",
+      "ozet": {
+        "konu": "İki cihaz birbirini neden ezmiyor?",
+        "arka": "**Nerede:** `web/account-sync.js`, `server/save-guard.mjs`\n\n**Ne işe yarar:** Her kayıtta sürüm numarası var. Cihaz eski numarayla gelirse yazılmaz ve kullanıcıya söylenir. Boş cihaz da dolu hesabın üstüne yazamaz.",
+        "nerede": "`web/account-sync.js`, `server/save-guard.mjs`",
+        "ne": "Her kayıtta sürüm numarası var. Cihaz eski numarayla gelirse yazılmaz ve kullanıcıya söylenir. Boş cihaz da dolu hesabın üstüne yazamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-aday",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "sürüm numarası",
+        "boş cihaz",
+        "çakışma"
+      ],
+      "ipuclari": [
+        "`web/account-sync.js`, `server/save-guard.mjs`",
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Her kayıtta sürüm numarası var. Cihaz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### İki cihaz birbirini neden ezmiyor?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-11s",
+      "tur": "senaryo",
+      "soru": "Aday yeni bilgisayarda giriş yaptı, ekran boş. Kaydet derse telefondaki çalışması gider mi?",
+      "cevap": "Hayır. Sunucu gelen kayıtta çalışma olmadığını görür ve hesaptakini korur.",
+      "unite": "projeler-aday",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "sürüm numarası",
+        "boş cihaz",
+        "çakışma"
+      ],
+      "ipuclari": [
+        "`web/account-sync.js`, `server/save-guard.mjs`",
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Her kayıtta sürüm numarası var. Cihaz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### İki cihaz birbirini neden ezmiyor?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-12",
+      "tur": "yaz",
+      "soru": "Demo: herkese ayrı alan: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her ziyaretçi üç rolü kendi alanında dener. Her gece 03.00'te hepsi silinir. Dikkat: İlk sürümde hesaplar ortaktı, birinin yüklediği dosyayı başkası görebiliyordu. Şimdi yalnız hazır örnek dosya kabul edilir.",
+      "ozet": {
+        "konu": "Demo: herkese ayrı alan",
+        "arka": "**Ne işe yarar:** Her ziyaretçi üç rolü kendi alanında dener. Her gece 03.00'te hepsi silinir.\n\n**Dikkat:** İlk sürümde hesaplar ortaktı, birinin yüklediği dosyayı başkası görebiliyordu. Şimdi yalnız hazır örnek dosya kabul edilir.",
+        "nerede": "",
+        "ne": "Her ziyaretçi üç rolü kendi alanında dener. Her gece 03.00'te hepsi silinir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "İlk sürümde hesaplar ortaktı, birinin yüklediği dosyayı başkası görebiliyordu. Şimdi yalnız hazır örnek dosya kabul edilir."
+      },
+      "unite": "projeler-aday",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ayrı alan",
+        "hazır dosya",
+        "gece silme"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Aday Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Her ziyaretçi üç rolü kendi alanında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Demo: herkese ayrı alan"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-13",
+      "tur": "yaz",
+      "soru": "Yapay zekâ neden yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aday metni hiçbir modele gitmez, kullanıcı başına ücret oluşmaz. Görüşü insan yazar.",
+      "ozet": {
+        "konu": "Yapay zekâ neden yok?",
+        "arka": "**Ne işe yarar:** Aday metni hiçbir modele gitmez, kullanıcı başına ücret oluşmaz. Görüşü insan yazar.\n\n**Alternatifler:** Otomatik yorum daha hızlı olurdu. Karşılığında aday verisi dışarı çıkar ve \"neden bu seviye?\" sorusuna güvenilir cevap vermek zorlaşırdı.",
+        "nerede": "",
+        "ne": "Aday metni hiçbir modele gitmez, kullanıcı başına ücret oluşmaz. Görüşü insan yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Otomatik yorum daha hızlı olurdu. Karşılığında aday verisi dışarı çıkar ve \"neden bu seviye?\" sorusuna güvenilir cevap vermek zorlaşırdı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "veri dışarı çıkmaz",
+        "insan değerlendirir"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "Aday metni hiçbir modele gitmez,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Yapay zekâ neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-13a",
+      "tur": "mulakatci",
+      "soru": "Yapay zekâ neden yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Otomatik yorum daha hızlı olurdu. Karşılığında aday verisi dışarı çıkar ve \"neden bu seviye?\" sorusuna güvenilir cevap vermek zorlaşırdı.",
+      "unite": "projeler-aday",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "veri dışarı çıkmaz",
+        "insan değerlendirir"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "Aday metni hiçbir modele gitmez,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Yapay zekâ neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-14",
+      "tur": "yaz",
+      "soru": "Mülakat soruları sayfaları: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "20 pozisyonun her biri için ayrı sayfa vardır: sorulabilecek sorular, güçlü cevabın özellikleri, sık yapılan hata. Aramadan gelen kişi uygulamayı böyle bulur. Dikkat: Sayfalar içerikten üretilir. İçerik değişip sayfa üretilmezse test durur.",
+      "ozet": {
+        "konu": "Mülakat soruları sayfaları",
+        "arka": "**Nerede:** aday.ysfdurak.com/mulakat-sorulari\n\n**Ne işe yarar:** 20 pozisyonun her biri için ayrı sayfa vardır: sorulabilecek sorular, güçlü cevabın özellikleri, sık yapılan hata. Aramadan gelen kişi uygulamayı böyle bulur.\n\n**Dikkat:** Sayfalar içerikten üretilir. İçerik değişip sayfa üretilmezse test durur.",
+        "nerede": "aday.ysfdurak.com/mulakat-sorulari",
+        "ne": "20 pozisyonun her biri için ayrı sayfa vardır: sorulabilecek sorular, güçlü cevabın özellikleri, sık yapılan hata. Aramadan gelen kişi uygulamayı böyle bulur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sayfalar içerikten üretilir. İçerik değişip sayfa üretilmezse test durur."
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "arama",
+        "20 sayfa",
+        "içerikten üretim"
+      ],
+      "ipuclari": [
+        "aday.ysfdurak.com/mulakat-sorulari",
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "20 pozisyonun her biri için ayrı sayfa…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Mülakat soruları sayfaları"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-15",
+      "tur": "yaz",
+      "soru": "Kör değerlendirme: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Değerlendirici adayın adı yerine bir kod görür. Kod gizli anahtarla üretilir; e-posta listesi olan biri kimin kim olduğunu hesaplayamaz. Dikkat: Aday belgenin içine adını yazdıysa silinemez.",
+      "ozet": {
+        "konu": "Kör değerlendirme",
+        "arka": "**Ne işe yarar:** Değerlendirici adayın adı yerine bir kod görür. Kod gizli anahtarla üretilir; e-posta listesi olan biri kimin kim olduğunu hesaplayamaz.\n\n**Dikkat:** Aday belgenin içine adını yazdıysa silinemez.",
+        "nerede": "",
+        "ne": "Değerlendirici adayın adı yerine bir kod görür. Kod gizli anahtarla üretilir; e-posta listesi olan biri kimin kim olduğunu hesaplayamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Aday belgenin içine adını yazdıysa silinemez."
+      },
+      "unite": "projeler-aday",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "takma ad",
+        "gizli anahtar",
+        "yazar bilgisi"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "Aday Atölyesi proje dosyası › Ürün kararları",
+        "Değerlendirici adayın adı yerine bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Kör değerlendirme"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-16",
+      "tur": "yaz",
+      "soru": "Şıklar cevabı ele veriyor mu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Konuyu bilmeyen bir program yalnız şıkların yazılışından cevap tahmin eder. İlk hâlde %83 buluyordu, sorular elden geçince %31'e indi. Rastgele tahmin %25'tir. Dikkat: Bu, sorunun iş başarısını öngördüğünü göstermez. Onun için gerçek aday verisi gerekir.",
+      "ozet": {
+        "konu": "Şıklar cevabı ele veriyor mu?",
+        "arka": "**Nerede:** `tests/check-kor-cozucu.cjs`\n\n**Ne işe yarar:** Konuyu bilmeyen bir program yalnız şıkların yazılışından cevap tahmin eder. İlk hâlde %83 buluyordu, sorular elden geçince %31'e indi. Rastgele tahmin %25'tir.\n\n**Dikkat:** Bu, sorunun iş başarısını öngördüğünü göstermez. Onun için gerçek aday verisi gerekir.",
+        "nerede": "`tests/check-kor-cozucu.cjs`",
+        "ne": "Konuyu bilmeyen bir program yalnız şıkların yazılışından cevap tahmin eder. İlk hâlde %83 buluyordu, sorular elden geçince %31'e indi. Rastgele tahmin %25'tir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bu, sorunun iş başarısını öngördüğünü göstermez. Onun için gerçek aday verisi gerekir."
+      },
+      "unite": "projeler-aday",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kör çözücü",
+        "%83'ten %31'e",
+        "sınır %36"
+      ],
+      "ipuclari": [
+        "`tests/check-kor-cozucu.cjs`",
+        "Aday Atölyesi proje dosyası › Kalite",
+        "Konuyu bilmeyen bir program yalnız…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Şıklar cevabı ele veriyor mu?"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-17",
+      "tur": "yaz",
+      "soru": "Testler, yük ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "56 kontrol betiği var. 1.000 eş zamanlı ziyaretçi denemesinde 9.870 istekte sunucu hatası çıkmadı (8 Aralık 2026, yerel). Kuyruk 1.500 aday ve teslimle denendi. Dikkat: Gerçek adayla pilot yapılmadı. Örnek cevaplar uzman incelemesi bekleyen taslak.",
+      "ozet": {
+        "konu": "Testler, yük ve sınırlar",
+        "arka": "**Ne işe yarar:** 56 kontrol betiği var. 1.000 eş zamanlı ziyaretçi denemesinde 9.870 istekte sunucu hatası çıkmadı (8 Aralık 2026, yerel). Kuyruk 1.500 aday ve teslimle denendi.\n\n**Dikkat:** Gerçek adayla pilot yapılmadı. Örnek cevaplar uzman incelemesi bekleyen taslak.",
+        "nerede": "",
+        "ne": "56 kontrol betiği var. 1.000 eş zamanlı ziyaretçi denemesinde 9.870 istekte sunucu hatası çıkmadı (8 Aralık 2026, yerel). Kuyruk 1.500 aday ve teslimle denendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Gerçek adayla pilot yapılmadı. Örnek cevaplar uzman incelemesi bekleyen taslak."
+      },
+      "unite": "projeler-aday",
+      "bolum": "Kalite",
+      "anahtar": [
+        "56 betik",
+        "1.000 ziyaretçi",
+        "pilot yapılmadı"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Kalite",
+        "Aday Atölyesi proje dosyası › Kalite",
+        "56 kontrol betiği var. 1.000 eş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Testler, yük ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pad-projeler-aday-17s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bunu gerçek işe alımda kullanır mısın?\" diyor.",
+      "cevap": "Pilot olarak evet, tek karar aracı olarak hayır. Önce örnek cevapları uzman onaylamalı, sonra gruplar arası fark izlenmeli.",
+      "unite": "projeler-aday",
+      "bolum": "Kalite",
+      "anahtar": [
+        "56 betik",
+        "1.000 ziyaretçi",
+        "pilot yapılmadı"
+      ],
+      "ipuclari": [
+        "Aday Atölyesi proje dosyası › Kalite",
+        "Aday Atölyesi proje dosyası › Kalite",
+        "56 kontrol betiği var. 1.000 eş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/aday.md",
+          "alinti": "### Testler, yük ve sınırlar"
+        }
+      ]
+    }
+  ]
+}

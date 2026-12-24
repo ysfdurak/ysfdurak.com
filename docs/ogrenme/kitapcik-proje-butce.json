@@ -1,0 +1,909 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Bütçe Sapması proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-butce",
+      "ad": "Bütçe Sapması proje dosyası",
+      "giris": "Bütçe Sapması, ay kapanışında bölüm bölüm gelen gider dosyalarını toplar, gerçekleşeni bütçeyle karşılaştırır ve yönetici raporlarını üretir. Python, Power Query ve makro olmak üzere üç sürümü vardır. Kaynaklar: butce-sapmasi-rapor-otomasyonu `docs/PROJE.md`, `docs/VERI_VE_HESAP.md`, `docs/ORTAK_KARARLAR.md`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pb-projeler-butce-01",
+      "tur": "yaz",
+      "soru": "Bütçe Sapması tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "En üstte en büyük üç aşım cümleyle yazar: \"Yerleştirme, ücret giderleri: gerçekleşen gider güncel bütçeyi 17,61 milyon TL aştı (%20,54)\". Altında bütçe, gerçekleşen, fark ve oran durur.",
+      "ozet": {
+        "konu": "Bütçe Sapması tek ekranda",
+        "arka": "**Nerede:** butce.ysfdurak.com/demo → Genel durum\n\n**Ne işe yarar:** En üstte en büyük üç aşım cümleyle yazar: \"Yerleştirme, ücret giderleri: gerçekleşen gider güncel bütçeyi 17,61 milyon TL aştı (%20,54)\". Altında bütçe, gerçekleşen, fark ve oran durur.",
+        "nerede": "butce.ysfdurak.com/demo → Genel durum",
+        "ne": "En üstte en büyük üç aşım cümleyle yazar: \"Yerleştirme, ücret giderleri: gerçekleşen gider güncel bütçeyi 17,61 milyon TL aştı (%20,54)\". Altında bütçe, gerçekleşen, fark ve oran durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "butce/genel-durum.webp",
+            "alt": "Genel durum: en büyük üç aşım ve dört kart (örnek veri)"
+          }
+        ],
+        "sayilar": [
+          [
+            "Örnekte bölüm",
+            "12"
+          ],
+          [
+            "Gerçekleşen",
+            "3.449,38 milyon TL"
+          ],
+          [
+            "Bütçe",
+            "3.440,94 milyon TL"
+          ],
+          [
+            "Net aşım",
+            "8,44 milyon TL"
+          ]
+        ]
+      },
+      "unite": "projeler-butce",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "cümleyle sonuç",
+        "ilk üç aşım"
+      ],
+      "ipuclari": [
+        "butce.ysfdurak.com/demo → Genel durum",
+        "Bütçe Sapması proje dosyası › Bir bakışta",
+        "En üstte en büyük üç aşım cümleyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Bütçe Sapması tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her bölümün gider dosyası ayrı gelir. Toplamların tutup tutmadığına bakmak, sapmanın nedenini sormak, müdürlük raporunu hazırlamak elle yapılır.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Her bölümün gider dosyası ayrı gelir. Toplamların tutup tutmadığına bakmak, sapmanın nedenini sormak, müdürlük raporunu hazırlamak elle yapılır.\n\n**Alternatifler:** Elle Excel: her ay baştan kurulur, bütçe değişikliğini izlemez. Power BI: kurumda lisans yok, açıklama toplamaz. SAP BPC, Anaplan: pahalı ve uzun proje.",
+        "nerede": "",
+        "ne": "Her bölümün gider dosyası ayrı gelir. Toplamların tutup tutmadığına bakmak, sapmanın nedenini sormak, müdürlük raporunu hazırlamak elle yapılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Elle Excel: her ay baştan kurulur, bütçe değişikliğini izlemez. Power BI: kurumda lisans yok, açıklama toplamaz. SAP BPC, Anaplan: pahalı ve uzun proje.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "ay kapanışı",
+        "ayrı dosyalar",
+        "elle mutabakat"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Her bölümün gider dosyası ayrı gelir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-02a",
+      "tur": "mulakatci",
+      "soru": "Hangi sorunu çözüyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Elle Excel: her ay baştan kurulur, bütçe değişikliğini izlemez. Power BI: kurumda lisans yok, açıklama toplamaz. SAP BPC, Anaplan: pahalı ve uzun proje.",
+      "unite": "projeler-butce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "ay kapanışı",
+        "ayrı dosyalar",
+        "elle mutabakat"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Her bölümün gider dosyası ayrı gelir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-03",
+      "tur": "yaz",
+      "soru": "Kimin için ve akış: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kontrol ve finans ekibi hazırlar, müdür ve direktör okur.",
+      "ozet": {
+        "konu": "Kimin için ve akış",
+        "arka": "**Ne işe yarar:** Kontrol ve finans ekibi hazırlar, müdür ve direktör okur.",
+        "nerede": "",
+        "ne": "Kontrol ve finans ekibi hazırlar, müdür ve direktör okur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Gider, ciro ve endeks dosyalarını seç",
+          "program tabloların yerini bulur",
+          "uyarıları incele",
+          "sapmaları gör",
+          "raporları üret",
+          "müdürler açıklama yazar",
+          "açıklamaları geri yükle ve onayla"
+        ]
+      },
+      "unite": "projeler-butce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "hazırlayan",
+        "okuyan",
+        "açıklama turu"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Kontrol ve finans ekibi hazırlar,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Kimin için ve akış"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-04",
+      "tur": "yaz",
+      "soru": "Net fark küçük, sorun büyük: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Toplamda aşım 8 milyondur, ama aşan kalemlerin toplamı 231 milyondur. Aşağıda kalan bölümler yukarıda kalanları gizler.",
+      "ozet": {
+        "konu": "Net fark küçük, sorun büyük",
+        "arka": "**Ne işe yarar:** Toplamda aşım 8 milyondur, ama aşan kalemlerin toplamı 231 milyondur. Aşağıda kalan bölümler yukarıda kalanları gizler.",
+        "nerede": "",
+        "ne": "Toplamda aşım 8 milyondur, ama aşan kalemlerin toplamı 231 milyondur. Aşağıda kalan bölümler yukarıda kalanları gizler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "butce/bolum-analizi.webp",
+            "alt": "Bölüm analizi: Depolama aşmış, Sevkiyat altta kalmış"
+          }
+        ]
+      },
+      "unite": "projeler-butce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "net ve brüt",
+        "birbirini kapatan bölümler"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Toplamda aşım 8 milyondur, ama aşan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Net fark küçük, sorun büyük"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-04s",
+      "tur": "senaryo",
+      "soru": "Direktör \"sapma %0,25, iyiyiz\" diyor. Ne gösterirsin?",
+      "cevap": "Bölüm analizini. Depolama bütçeyi %20,6 aşmış, Sevkiyat %20,3 altında kalmış. İkisi birbirini kapatıyor; sorulacak soru Depolama'da ne olduğu.",
+      "unite": "projeler-butce",
+      "bolum": "Ürün",
+      "anahtar": [
+        "net ve brüt",
+        "birbirini kapatan bölümler"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Bütçe Sapması proje dosyası › Ürün",
+        "Toplamda aşım 8 milyondur, ama aşan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Net fark küçük, sorun büyük"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-05",
+      "tur": "yaz",
+      "soru": "Fazla iş mi, pahalı iş mi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aşım ikiye ayrılır. Hacim etkisi: bütçeden fazla yapılan iş. Birim maliyet etkisi: aynı işin pahalıya gelmesi. İkisinin toplamı farka eşittir.",
+      "ozet": {
+        "konu": "Fazla iş mi, pahalı iş mi?",
+        "arka": "**Ne işe yarar:** Aşım ikiye ayrılır. Hacim etkisi: bütçeden fazla yapılan iş. Birim maliyet etkisi: aynı işin pahalıya gelmesi. İkisinin toplamı farka eşittir.",
+        "nerede": "",
+        "ne": "Aşım ikiye ayrılır. Hacim etkisi: bütçeden fazla yapılan iş. Birim maliyet etkisi: aynı işin pahalıya gelmesi. İkisinin toplamı farka eşittir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hacim etkisi",
+        "birim maliyet etkisi"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Aşım ikiye ayrılır. Hacim etkisi:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Fazla iş mi, pahalı iş mi?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-05s",
+      "tur": "senaryo",
+      "soru": "Bütçe 1.000 koli için 1.000.000 TL, gerçekte 1.100 koli için 1.210.000 TL harcandı. 210.000 TL aşımı nasıl açıklarsın?",
+      "cevap": "100.000 TL'si fazla iş, 110.000 TL'si koli başına artan maliyet. İlki satışla, ikincisi yönetimle konuşulur.",
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hacim etkisi",
+        "birim maliyet etkisi"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Aşım ikiye ayrılır. Hacim etkisi:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Fazla iş mi, pahalı iş mi?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-06",
+      "tur": "yaz",
+      "soru": "Hangi sapma önemli?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kalem hem tutar hem oran eşiğini aşarsa listeye girer. Başlangıç değeri 1 milyon TL ve %10'dur, kurum değiştirir.",
+      "ozet": {
+        "konu": "Hangi sapma önemli?",
+        "arka": "**Ne işe yarar:** Kalem hem tutar hem oran eşiğini aşarsa listeye girer. Başlangıç değeri 1 milyon TL ve %10'dur, kurum değiştirir.\n\n**Alternatifler:** Yalnız oran: 5 bin liralık kırtasiye %40 aşınca başa çıkar. Yalnız tutar: büyük kalemin olağan oynaması hep listede olur.",
+        "nerede": "",
+        "ne": "Kalem hem tutar hem oran eşiğini aşarsa listeye girer. Başlangıç değeri 1 milyon TL ve %10'dur, kurum değiştirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Yalnız oran: 5 bin liralık kırtasiye %40 aşınca başa çıkar. Yalnız tutar: büyük kalemin olağan oynaması hep listede olur.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "butce/sapma-oncelikleri.webp",
+            "alt": "Sapma öncelikleri: brüt aşım ve en büyük on kalem"
+          }
+        ]
+      },
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tutar ve oran birlikte"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Kalem hem tutar hem oran eşiğini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Hangi sapma önemli?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-06a",
+      "tur": "mulakatci",
+      "soru": "Hangi sapma önemli?: başka hangi yollar var, neden bu?",
+      "cevap": "Yalnız oran: 5 bin liralık kırtasiye %40 aşınca başa çıkar. Yalnız tutar: büyük kalemin olağan oynaması hep listede olur.",
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tutar ve oran birlikte"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Kalem hem tutar hem oran eşiğini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Hangi sapma önemli?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-07",
+      "tur": "yaz",
+      "soru": "Bütçe sonradan değiştiyse: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Revize bütçe ayrı sütunda gelmez, aynı hücreye yeni değer yazılır. Program önceki ayın dosyasıyla karşılaştırıp kimin neyi değiştirdiğini bulur. Raporu ilk bütçeye göre de alabilirsin.",
+      "ozet": {
+        "konu": "Bütçe sonradan değiştiyse",
+        "arka": "**Ne işe yarar:** Revize bütçe ayrı sütunda gelmez, aynı hücreye yeni değer yazılır. Program önceki ayın dosyasıyla karşılaştırıp kimin neyi değiştirdiğini bulur. Raporu ilk bütçeye göre de alabilirsin.",
+        "nerede": "",
+        "ne": "Revize bütçe ayrı sütunda gelmez, aynı hücreye yeni değer yazılır. Program önceki ayın dosyasıyla karşılaştırıp kimin neyi değiştirdiğini bulur. Raporu ilk bütçeye göre de alabilirsin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aynı hücre",
+        "önceki kapanış",
+        "ilk bütçe"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Revize bütçe ayrı sütunda gelmez, aynı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Bütçe sonradan değiştiyse"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-07s",
+      "tur": "senaryo",
+      "soru": "Bölüm geçen ay aşımdaydı, bu ay değil; harcama azalmamış. Neye bakarsın?",
+      "cevap": "Bütçe değişimi sayfasına. Bütçe yükseltilmiş olabilir; ilk bütçeyle bakınca aşım yeniden görünür.",
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aynı hücre",
+        "önceki kapanış",
+        "ilk bütçe"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Revize bütçe ayrı sütunda gelmez, aynı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Bütçe sonradan değiştiyse"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-08",
+      "tur": "yaz",
+      "soru": "Tablo bir satır kayarsa: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Program hücre adresine bağlı değildir. \"Bütçe\" yazısını ve altındaki ayları bulur, ötekileri ona göre yerleştirir. Yeni yeri önerir, sen onaylamadan ayarı değiştirmez. Dikkat: \"Bütçe\" yazısı iki yerdeyse tahmin etmez, durur ve satırı sorar.",
+      "ozet": {
+        "konu": "Tablo bir satır kayarsa",
+        "arka": "**Ne işe yarar:** Program hücre adresine bağlı değildir. \"Bütçe\" yazısını ve altındaki ayları bulur, ötekileri ona göre yerleştirir. Yeni yeri önerir, sen onaylamadan ayarı değiştirmez.\n\n**Dikkat:** \"Bütçe\" yazısı iki yerdeyse tahmin etmez, durur ve satırı sorar.",
+        "nerede": "",
+        "ne": "Program hücre adresine bağlı değildir. \"Bütçe\" yazısını ve altındaki ayları bulur, ötekileri ona göre yerleştirir. Yeni yeri önerir, sen onaylamadan ayarı değiştirmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "\"Bütçe\" yazısı iki yerdeyse tahmin etmez, durur ve satırı sorar."
+      },
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dayanak hücre",
+        "öner ve onaylat"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Program hücre adresine bağlı değildir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Tablo bir satır kayarsa"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-09",
+      "tur": "yaz",
+      "soru": "Eksik veri sıfır değildir: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir bölümün dosyası gelmediyse genel toplam boş kalır, yanında \"11/12 bölümün toplamı\" yazar. Sıfır saysaydı bütçenin altında görünürdük.",
+      "ozet": {
+        "konu": "Eksik veri sıfır değildir",
+        "arka": "**Ne işe yarar:** Bir bölümün dosyası gelmediyse genel toplam boş kalır, yanında \"11/12 bölümün toplamı\" yazar. Sıfır saysaydı bütçenin altında görünürdük.",
+        "nerede": "",
+        "ne": "Bir bölümün dosyası gelmediyse genel toplam boş kalır, yanında \"11/12 bölümün toplamı\" yazar. Sıfır saysaydı bütçenin altında görünürdük.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "boş",
+        "sıfır değil",
+        "bölüm adı"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bir bölümün dosyası gelmediyse genel…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Eksik veri sıfır değildir"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-10",
+      "tur": "yaz",
+      "soru": "Yıl sonunu tahmin etmek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki yol yan yana durur: bugüne kadarki gider artı kalan ayların bütçesi; aylık ortalamanın yıla yayılması. Yönetici özeti ilkini kullanır.",
+      "ozet": {
+        "konu": "Yıl sonunu tahmin etmek",
+        "arka": "**Ne işe yarar:** İki yol yan yana durur: bugüne kadarki gider artı kalan ayların bütçesi; aylık ortalamanın yıla yayılması. Yönetici özeti ilkini kullanır.",
+        "nerede": "",
+        "ne": "İki yol yan yana durur: bugüne kadarki gider artı kalan ayların bütçesi; aylık ortalamanın yıla yayılması. Yönetici özeti ilkini kullanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kalan bütçe",
+        "aylık ortalama"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "Bütçe Sapması proje dosyası › Çalışma mantığı",
+        "İki yol yan yana durur: bugüne kadarki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Yıl sonunu tahmin etmek"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-11",
+      "tur": "yaz",
+      "soru": "Neden üç sürüm?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bilgisayarına Python kurulan da var, makrosu kapalı olan da. Power Query makrosuz çalışır ve Excel'in içindedir. Aynı örnekte aynı sonucu verdikleri testle karşılaştırılır. Dikkat: Office, internetten gelen dosyada makroyu engeller. Bu yüzden makro sürümüne yeni özellik gelmez, yalnız hata düzeltilir.",
+      "ozet": {
+        "konu": "Neden üç sürüm?",
+        "arka": "**Ne işe yarar:** Bilgisayarına Python kurulan da var, makrosu kapalı olan da. Power Query makrosuz çalışır ve Excel'in içindedir. Aynı örnekte aynı sonucu verdikleri testle karşılaştırılır.\n\n**Alternatifler:** Tek sürüm: bakımı kolay, ama bir kesim hiç kullanamazdı.\n\n**Dikkat:** Office, internetten gelen dosyada makroyu engeller. Bu yüzden makro sürümüne yeni özellik gelmez, yalnız hata düzeltilir.",
+        "nerede": "",
+        "ne": "Bilgisayarına Python kurulan da var, makrosu kapalı olan da. Power Query makrosuz çalışır ve Excel'in içindedir. Aynı örnekte aynı sonucu verdikleri testle karşılaştırılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tek sürüm: bakımı kolay, ama bir kesim hiç kullanamazdı.",
+        "proje": "",
+        "dikkat": "Office, internetten gelen dosyada makroyu engeller. Bu yüzden makro sürümüne yeni özellik gelmez, yalnız hata düzeltilir."
+      },
+      "unite": "projeler-butce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kurum bilgisayarı",
+        "Power Query",
+        "bakım modu"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bilgisayarına Python kurulan da var,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Neden üç sürüm?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-11a",
+      "tur": "mulakatci",
+      "soru": "Neden üç sürüm?: başka hangi yollar var, neden bu?",
+      "cevap": "Tek sürüm: bakımı kolay, ama bir kesim hiç kullanamazdı.",
+      "unite": "projeler-butce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kurum bilgisayarı",
+        "Power Query",
+        "bakım modu"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bilgisayarına Python kurulan da var,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Neden üç sürüm?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-12",
+      "tur": "yaz",
+      "soru": "Hesap tek yerde: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Python sürümünde ekran hesap yapmaz, hazır sayıyı yazar. Bir ara ekran güncel bütçeyi, Excel raporu ilk bütçeyi kullanıyordu; artık ikisinin toplamını bir test karşılaştırıyor.",
+      "ozet": {
+        "konu": "Hesap tek yerde",
+        "arka": "**Ne işe yarar:** Python sürümünde ekran hesap yapmaz, hazır sayıyı yazar. Bir ara ekran güncel bütçeyi, Excel raporu ilk bütçeyi kullanıyordu; artık ikisinin toplamını bir test karşılaştırıyor.\n\n**Alternatifler:** Ekranda yeniden toplamak: hızlı görünür, bir gün ayrışır.",
+        "nerede": "",
+        "ne": "Python sürümünde ekran hesap yapmaz, hazır sayıyı yazar. Bir ara ekran güncel bütçeyi, Excel raporu ilk bütçeyi kullanıyordu; artık ikisinin toplamını bir test karşılaştırıyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Ekranda yeniden toplamak: hızlı görünür, bir gün ayrışır.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kaynak",
+        "ekran eşittir rapor"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Python sürümünde ekran hesap yapmaz,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Hesap tek yerde"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-12a",
+      "tur": "mulakatci",
+      "soru": "Hesap tek yerde: başka hangi yollar var, neden bu?",
+      "cevap": "Ekranda yeniden toplamak: hızlı görünür, bir gün ayrışır.",
+      "unite": "projeler-butce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kaynak",
+        "ekran eşittir rapor"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Python sürümünde ekran hesap yapmaz,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Hesap tek yerde"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-13",
+      "tur": "yaz",
+      "soru": "Kuruş neden kaymıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bilgisayarın olağan ondalık sayısında 0,1 + 0,2 tam 0,3 etmez. Para için ondalığı aynen tutan sayı türü (Decimal) kullanılır; yoksa dip toplam tutmaz.",
+      "ozet": {
+        "konu": "Kuruş neden kaymıyor?",
+        "arka": "**Ne işe yarar:** Bilgisayarın olağan ondalık sayısında 0,1 + 0,2 tam 0,3 etmez. Para için ondalığı aynen tutan sayı türü (Decimal) kullanılır; yoksa dip toplam tutmaz.",
+        "nerede": "",
+        "ne": "Bilgisayarın olağan ondalık sayısında 0,1 + 0,2 tam 0,3 etmez. Para için ondalığı aynen tutan sayı türü (Decimal) kullanılır; yoksa dip toplam tutmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Decimal",
+        "dip toplam"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bütçe Sapması proje dosyası › Mimari ve teknoloji",
+        "Bilgisayarın olağan ondalık sayısında…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Kuruş neden kaymıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-14",
+      "tur": "yaz",
+      "soru": "Müdürün yazdığı silinmez: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Otomatik açıklama senin yazdığının üstüne yazmaz. Geçen ayın açıklaması taslak gelir, onaylamadan rapora girmez. Komut satırı da yazılmış raporun üstüne sormadan yazmaz.",
+      "ozet": {
+        "konu": "Müdürün yazdığı silinmez",
+        "arka": "**Ne işe yarar:** Otomatik açıklama senin yazdığının üstüne yazmaz. Geçen ayın açıklaması taslak gelir, onaylamadan rapora girmez. Komut satırı da yazılmış raporun üstüne sormadan yazmaz.",
+        "nerede": "",
+        "ne": "Otomatik açıklama senin yazdığının üstüne yazmaz. Geçen ayın açıklaması taslak gelir, onaylamadan rapora girmez. Komut satırı da yazılmış raporun üstüne sormadan yazmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "taslak",
+        "onay",
+        "üzerine yazma"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün kararları",
+        "Bütçe Sapması proje dosyası › Ürün kararları",
+        "Otomatik açıklama senin yazdığının…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Müdürün yazdığı silinmez"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-15",
+      "tur": "yaz",
+      "soru": "Emin değilse söylemek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Metin olarak yazılmış \"1,234\" bin iki yüz otuz dört mü, bir virgül iki yüz otuz dört mü? Program ondalık okur ama hücresini uyarıda yazar, düzeltmeyi sana bırakır. Dikkat: Power Query şablonu bu uyarıyı henüz vermez.",
+      "ozet": {
+        "konu": "Emin değilse söylemek",
+        "arka": "**Ne işe yarar:** Metin olarak yazılmış \"1,234\" bin iki yüz otuz dört mü, bir virgül iki yüz otuz dört mü? Program ondalık okur ama hücresini uyarıda yazar, düzeltmeyi sana bırakır.\n\n**Dikkat:** Power Query şablonu bu uyarıyı henüz vermez.",
+        "nerede": "",
+        "ne": "Metin olarak yazılmış \"1,234\" bin iki yüz otuz dört mü, bir virgül iki yüz otuz dört mü? Program ondalık okur ama hücresini uyarıda yazar, düzeltmeyi sana bırakır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Power Query şablonu bu uyarıyı henüz vermez."
+      },
+      "unite": "projeler-butce",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "belirsiz tutar",
+        "hücre adresi"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Ürün kararları",
+        "Bütçe Sapması proje dosyası › Ürün kararları",
+        "Metin olarak yazılmış \"1,234\" bin iki…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Emin değilse söylemek"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-16",
+      "tur": "yaz",
+      "soru": "Üç sürüm aynı mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı uydurma veri üçüne de verilir, sonuçlar beklenen değerle karşılaştırılır. Türkçe ve İngilizce rapordaki 102.696 formül de aynı sonucu verdi.",
+      "ozet": {
+        "konu": "Üç sürüm aynı mı?",
+        "arka": "**Ne işe yarar:** Aynı uydurma veri üçüne de verilir, sonuçlar beklenen değerle karşılaştırılır. Türkçe ve İngilizce rapordaki 102.696 formül de aynı sonucu verdi.",
+        "nerede": "",
+        "ne": "Aynı uydurma veri üçüne de verilir, sonuçlar beklenen değerle karşılaştırılır. Türkçe ve İngilizce rapordaki 102.696 formül de aynı sonucu verdi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Kalite",
+      "anahtar": [
+        "beklenen değer",
+        "iki dil"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Kalite",
+        "Bütçe Sapması proje dosyası › Kalite",
+        "Aynı uydurma veri üçüne de verilir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Üç sürüm aynı mı?"
+        }
+      ]
+    },
+    {
+      "id": "pb-projeler-butce-17",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Gerçek kurum verisiyle denenmedi; örnek veri uydurmadır. Bölüm açma, birleştirme gibi değişikliklerin tarihi tutulmaz: ayarı değiştirince o yılın bütün raporları yeni hâliyle çıkar.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Gerçek kurum verisiyle denenmedi; örnek veri uydurmadır. Bölüm açma, birleştirme gibi değişikliklerin tarihi tutulmaz: ayarı değiştirince o yılın bütün raporları yeni hâliyle çıkar.",
+        "nerede": "",
+        "ne": "Gerçek kurum verisiyle denenmedi; örnek veri uydurmadır. Bölüm açma, birleştirme gibi değişikliklerin tarihi tutulmaz: ayarı değiştirince o yılın bütün raporları yeni hâliyle çıkar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-butce",
+      "bolum": "Kalite",
+      "anahtar": [
+        "pilot yok",
+        "geçerlilik tarihi yok"
+      ],
+      "ipuclari": [
+        "Bütçe Sapması proje dosyası › Kalite",
+        "Bütçe Sapması proje dosyası › Kalite",
+        "Gerçek kurum verisiyle denenmedi;…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/butce.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

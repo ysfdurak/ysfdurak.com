@@ -1,0 +1,887 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Otopano proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-otopano",
+      "ad": "Otopano proje dosyası",
+      "giris": "Otopano Excel raporunu olduğu gibi okur, tek sayfalık yönetici özetine çevirir ve raporda yazan toplamların tutup tutmadığını denetler. Tarayıcıda tek dosya, Excel'de eklentidir. Kaynaklar: otopano `docs/PROJE.md`, `docs/KULLANICI_GOZUYLE.md`, `docs/ARSIV.md`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "po-projeler-otopano-01",
+      "tur": "yaz",
+      "soru": "Otopano tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Özetin başında tek cümle durur: bu dönem kaç, geçen yıla göre ne kadar değişti, değişimi kim yaptı. Altındaki kartlara tıklayınca sayının hangi satırlardan geldiği açılır.",
+      "ozet": {
+        "konu": "Otopano tek ekranda",
+        "arka": "**Nerede:** `Otopano.html` → dosyayı bırak → Özet\n\n**Ne işe yarar:** Özetin başında tek cümle durur: bu dönem kaç, geçen yıla göre ne kadar değişti, değişimi kim yaptı. Altındaki kartlara tıklayınca sayının hangi satırlardan geldiği açılır.",
+        "nerede": "`Otopano.html` → dosyayı bırak → Özet",
+        "ne": "Özetin başında tek cümle durur: bu dönem kaç, geçen yıla göre ne kadar değişti, değişimi kim yaptı. Altındaki kartlara tıklayınca sayının hangi satırlardan geldiği açılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "otopano/ozet.webp",
+            "alt": "Yönetici özeti: tek cümle, kartlar ve kıyas"
+          }
+        ],
+        "sayilar": [
+          [
+            "Denenen gerçek dosya",
+            "621"
+          ],
+          [
+            "Doğrulanan toplam",
+            "2.911"
+          ],
+          [
+            "Yanlış uyarı",
+            "256'dan 0'a"
+          ],
+          [
+            "Dışarı giden veri",
+            "0"
+          ]
+        ]
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "tek cümle",
+        "kart",
+        "satırları göster"
+      ],
+      "ipuclari": [
+        "`Otopano.html` → dosyayı bırak → Özet",
+        "Otopano proje dosyası › Bir bakışta",
+        "Özetin başında tek cümle durur: bu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Otopano tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Elimizdeki Excel çoğu zaman rapordur: aylar yan yana, hücreler birleşik, arada toplam satırları var. Hazır araçlar düzgün tablo ister. Raporu her ay elle düzeltmek saat alır.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Elimizdeki Excel çoğu zaman rapordur: aylar yan yana, hücreler birleşik, arada toplam satırları var. Hazır araçlar düzgün tablo ister. Raporu her ay elle düzeltmek saat alır.\n\n**Alternatifler:** Excel'deki Copilot ve Verileri Çözümle (düzgün tablo ister), Power BI (model kurmak gerekir), elle özet tablo (her ay baştan).",
+        "nerede": "",
+        "ne": "Elimizdeki Excel çoğu zaman rapordur: aylar yan yana, hücreler birleşik, arada toplam satırları var. Hazır araçlar düzgün tablo ister. Raporu her ay elle düzeltmek saat alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Excel'deki Copilot ve Verileri Çözümle (düzgün tablo ister), Power BI (model kurmak gerekir), elle özet tablo (her ay baştan).",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "otopano/acilis.webp",
+            "alt": "Açılış: solda dosya alanı, sağda raporun nasıl özete döndüğü"
+          }
+        ]
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Ürün",
+      "anahtar": [
+        "rapor biçimi",
+        "düzeltmeden okuma"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün",
+        "Otopano proje dosyası › Ürün",
+        "Elimizdeki Excel çoğu zaman rapordur:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-02a",
+      "tur": "mulakatci",
+      "soru": "Hangi sorunu çözüyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Excel'deki Copilot ve Verileri Çözümle (düzgün tablo ister), Power BI (model kurmak gerekir), elle özet tablo (her ay baştan).",
+      "unite": "projeler-otopano",
+      "bolum": "Ürün",
+      "anahtar": [
+        "rapor biçimi",
+        "düzeltmeden okuma"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün",
+        "Otopano proje dosyası › Ürün",
+        "Elimizdeki Excel çoğu zaman rapordur:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-03",
+      "tur": "yaz",
+      "soru": "Kimin için ve akış: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her ay yönetime rapor gönderen kişi için. Dosyayı açmadan da başlanır: Excel'de tabloyu kopyala, Otopano'da Ctrl+V.",
+      "ozet": {
+        "konu": "Kimin için ve akış",
+        "arka": "**Ne işe yarar:** Her ay yönetime rapor gönderen kişi için. Dosyayı açmadan da başlanır: Excel'de tabloyu kopyala, Otopano'da Ctrl+V.",
+        "nerede": "",
+        "ne": "Her ay yönetime rapor gönderen kişi için. Dosyayı açmadan da başlanır: Excel'de tabloyu kopyala, Otopano'da Ctrl+V.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Raporu bırak",
+          "program düzeltir ve ne yaptığını yazar",
+          "toplamlar denetlenir",
+          "özet çıkar",
+          "gerekirse sütun rolünü düzelt",
+          "Excel, PDF ya da metin olarak gönder"
+        ]
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Ürün",
+      "anahtar": [
+        "bırak",
+        "denetle",
+        "gönder"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün",
+        "Otopano proje dosyası › Ürün",
+        "Her ay yönetime rapor gönderen kişi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Kimin için ve akış"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-04",
+      "tur": "yaz",
+      "soru": "Raporun kendi hatasını bulmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yazan her toplam satırlardan yeniden hesaplanır. Tutmuyorsa hangi satır ve neden, yazar: \"7. satırdaki sayı metin olarak yazılmış; Excel toplamına girmemiş.\"",
+      "ozet": {
+        "konu": "Raporun kendi hatasını bulmak",
+        "arka": "**Ne işe yarar:** Yazan her toplam satırlardan yeniden hesaplanır. Tutmuyorsa hangi satır ve neden, yazar: \"7. satırdaki sayı metin olarak yazılmış; Excel toplamına girmemiş.\"",
+        "nerede": "",
+        "ne": "Yazan her toplam satırlardan yeniden hesaplanır. Tutmuyorsa hangi satır ve neden, yazar: \"7. satırdaki sayı metin olarak yazılmış; Excel toplamına girmemiş.\"",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "otopano/denetim.webp",
+            "alt": "Denetim: iki toplam tutmuyor, nedeni satır numarasıyla yazıyor"
+          }
+        ]
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yeniden hesap",
+        "satır numarası",
+        "neden"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün",
+        "Otopano proje dosyası › Ürün",
+        "Yazan her toplam satırlardan yeniden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Raporun kendi hatasını bulmak"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-04s",
+      "tur": "senaryo",
+      "soru": "Genel toplam 8.466 yazıyor, satırların toplamı 9.877. Yönetime hangisini gönderirsin?",
+      "cevap": "Hiçbirini, önce nedenine bakarsın. Otopano farkın 5. satırdaki değere eşit olduğunu söylüyor: toplam formülü o satırı almamış. Formülü düzeltir, sonra gönderirsin.",
+      "unite": "projeler-otopano",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yeniden hesap",
+        "satır numarası",
+        "neden"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün",
+        "Otopano proje dosyası › Ürün",
+        "Yazan her toplam satırlardan yeniden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Raporun kendi hatasını bulmak"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-05",
+      "tur": "yaz",
+      "soru": "Sütunun ne olduğunu nasıl anlıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Önce değerlere bakar, ada sonra. Tarih mi, toplanacak sayı mı, plan mı, bölge gibi bir başlık mı? Yaş, puan, oran ve birim fiyat toplanmaz, ortalaması alınır. Dikkat: Yanılabilir. \"Program bu veriyi şöyle okudu\" satırındaki Düzelt ile rolü değiştirirsin.",
+      "ozet": {
+        "konu": "Sütunun ne olduğunu nasıl anlıyor?",
+        "arka": "**Ne işe yarar:** Önce değerlere bakar, ada sonra. Tarih mi, toplanacak sayı mı, plan mı, bölge gibi bir başlık mı? Yaş, puan, oran ve birim fiyat toplanmaz, ortalaması alınır.\n\n**Dikkat:** Yanılabilir. \"Program bu veriyi şöyle okudu\" satırındaki Düzelt ile rolü değiştirirsin.",
+        "nerede": "",
+        "ne": "Önce değerlere bakar, ada sonra. Tarih mi, toplanacak sayı mı, plan mı, bölge gibi bir başlık mı? Yaş, puan, oran ve birim fiyat toplanmaz, ortalaması alınır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yanılabilir. \"Program bu veriyi şöyle okudu\" satırındaki Düzelt ile rolü değiştirirsin."
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "önce değer",
+        "sonra ad",
+        "toplanmayan ölçü"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Önce değerlere bakar, ada sonra. Tarih…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Sütunun ne olduğunu nasıl anlıyor?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-06",
+      "tur": "yaz",
+      "soru": "Ne değişti, nereye bakmalı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Değişimler yüzdeye göre değil tutara göre dizilir. Her grup kendi geçmişiyle kıyaslanır: \"3 aydır düşüyor\", \"bu dönem hiç kayıt yok\".",
+      "ozet": {
+        "konu": "Ne değişti, nereye bakmalı?",
+        "arka": "**Ne işe yarar:** Değişimler yüzdeye göre değil tutara göre dizilir. Her grup kendi geçmişiyle kıyaslanır: \"3 aydır düşüyor\", \"bu dönem hiç kayıt yok\".",
+        "nerede": "",
+        "ne": "Değişimler yüzdeye göre değil tutara göre dizilir. Her grup kendi geçmişiyle kıyaslanır: \"3 aydır düşüyor\", \"bu dönem hiç kayıt yok\".",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tutara göre sıra",
+        "kendi geçmişi"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Değişimler yüzdeye göre değil tutara…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Ne değişti, nereye bakmalı?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-06s",
+      "tur": "senaryo",
+      "soru": "Bir ürün 1.000'den 11.000'e, öteki 14 binden 111 bine çıktı. Hangisi üstte durmalı?",
+      "cevap": "İkincisi. Birincinin yüzdesi daha büyük, ama yöneticiyi ilgilendiren 97 binlik artış.",
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tutara göre sıra",
+        "kendi geçmişi"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Değişimler yüzdeye göre değil tutara…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Ne değişti, nereye bakmalı?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-07",
+      "tur": "yaz",
+      "soru": "Yarım dönem tuzağı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Son haftanın pazarı dosyada yoksa 6 gün 7 günle kıyaslanır ve düşüş varmış gibi görünür. Program eksik günü veriden anlar ve özeti bir önceki tam haftadan kurar.",
+      "ozet": {
+        "konu": "Yarım dönem tuzağı",
+        "arka": "**Ne işe yarar:** Son haftanın pazarı dosyada yoksa 6 gün 7 günle kıyaslanır ve düşüş varmış gibi görünür. Program eksik günü veriden anlar ve özeti bir önceki tam haftadan kurar.",
+        "nerede": "",
+        "ne": "Son haftanın pazarı dosyada yoksa 6 gün 7 günle kıyaslanır ve düşüş varmış gibi görünür. Program eksik günü veriden anlar ve özeti bir önceki tam haftadan kurar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "eksik gün",
+        "tam hafta"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Son haftanın pazarı dosyada yoksa 6…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Yarım dönem tuzağı"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-08",
+      "tur": "yaz",
+      "soru": "Veri kontrolü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Farklı yazılmış adları birleştirir, toplam satırlarını çıkarır, aykırı değeri gösterir. Her düzeltmeyi kapatabilirsin; dosyan değişmez.",
+      "ozet": {
+        "konu": "Veri kontrolü",
+        "arka": "**Nerede:** Veriyi düzelt → Veri kontrolü\n\n**Ne işe yarar:** Farklı yazılmış adları birleştirir, toplam satırlarını çıkarır, aykırı değeri gösterir. Her düzeltmeyi kapatabilirsin; dosyan değişmez.",
+        "nerede": "Veriyi düzelt → Veri kontrolü",
+        "ne": "Farklı yazılmış adları birleştirir, toplam satırlarını çıkarır, aykırı değeri gösterir. Her düzeltmeyi kapatabilirsin; dosyan değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "otopano/kontrol.webp",
+            "alt": "Veri kontrolü: bulunanlar ve açılıp kapanan düzeltmeler"
+          }
+        ]
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aç kapat",
+        "dosya değişmez"
+      ],
+      "ipuclari": [
+        "Veriyi düzelt → Veri kontrolü",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "Farklı yazılmış adları birleştirir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Veri kontrolü"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-09",
+      "tur": "yaz",
+      "soru": "Formül aracı ve tarih: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "DÜŞEYARA'yı sütun numarası saymadan kurar, Excel'de yazılacak formülü gösterir.",
+      "ozet": {
+        "konu": "Formül aracı ve tarih",
+        "arka": "**Nerede:** Formül ve araçlar → Formüller\n\n**Ne işe yarar:** DÜŞEYARA'yı sütun numarası saymadan kurar, Excel'de yazılacak formülü gösterir.",
+        "nerede": "Formül ve araçlar → Formüller",
+        "ne": "DÜŞEYARA'yı sütun numarası saymadan kurar, Excel'de yazılacak formülü gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "otopano/formul.webp",
+            "alt": "Formül aracı: seçenekler, önizleme ve Excel'deki karşılığı"
+          }
+        ]
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "formül önizleme",
+        "tarih gün sayısı",
+        "hücre biçimi"
+      ],
+      "ipuclari": [
+        "Formül ve araçlar → Formüller",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "DÜŞEYARA'yı sütun numarası saymadan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Formül aracı ve tarih"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-09s",
+      "tur": "senaryo",
+      "soru": "DÜŞEYARA ile tarih getirdin, hücrede 45.823 yazıyor. Veri mi bozuk?",
+      "cevap": "Hayır. Excel tarihi gün sayısı olarak tutar; tarih gibi görünmesini hücrenin biçimi sağlar. Araç bu biçimi kaynağından alır.",
+      "unite": "projeler-otopano",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "formül önizleme",
+        "tarih gün sayısı",
+        "hücre biçimi"
+      ],
+      "ipuclari": [
+        "Formül ve araçlar → Formüller",
+        "Otopano proje dosyası › Çalışma mantığı",
+        "DÜŞEYARA'yı sütun numarası saymadan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Formül aracı ve tarih"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-10",
+      "tur": "yaz",
+      "soru": "Neden tek dosya?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`Otopano.html` e-postayla gider, çift tıkla açılır. İnternet, üyelik, kurulum istemez. Sayfanın dışarı bağlanması yasaktır.",
+      "ozet": {
+        "konu": "Neden tek dosya?",
+        "arka": "**Ne işe yarar:** `Otopano.html` e-postayla gider, çift tıkla açılır. İnternet, üyelik, kurulum istemez. Sayfanın dışarı bağlanması yasaktır.\n\n**Alternatifler:** Sunuculu uygulama: raporu yüklemek gerekirdi. Masaüstü program: kurulum izni isterdi.",
+        "nerede": "",
+        "ne": "`Otopano.html` e-postayla gider, çift tıkla açılır. İnternet, üyelik, kurulum istemez. Sayfanın dışarı bağlanması yasaktır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sunuculu uygulama: raporu yüklemek gerekirdi. Masaüstü program: kurulum izni isterdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çift tık",
+        "internetsiz",
+        "bağlantı yasak"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "`Otopano.html` e-postayla gider, çift…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Neden tek dosya?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-10a",
+      "tur": "mulakatci",
+      "soru": "Neden tek dosya?: başka hangi yollar var, neden bu?",
+      "cevap": "Sunuculu uygulama: raporu yüklemek gerekirdi. Masaüstü program: kurulum izni isterdi.",
+      "unite": "projeler-otopano",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çift tık",
+        "internetsiz",
+        "bağlantı yasak"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "`Otopano.html` e-postayla gider, çift…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Neden tek dosya?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-11",
+      "tur": "yaz",
+      "soru": "Neden bir de Excel eklentisi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Rapor zaten Excel'dedir; çıkmak istemeyen için aynı işi şeritten yapar. Sonucu yeni sayfaya yazar, kendi sayfan bozulmaz. Dikkat: Kurallar iki dilde ayrı yazılıdır. Biri değişince öteki de değişir; aynı dosyalar iki tarafta denenir.",
+      "ozet": {
+        "konu": "Neden bir de Excel eklentisi?",
+        "arka": "**Ne işe yarar:** Rapor zaten Excel'dedir; çıkmak istemeyen için aynı işi şeritten yapar. Sonucu yeni sayfaya yazar, kendi sayfan bozulmaz.\n\n**Alternatifler:** Yalnız tarayıcı: tek kod olurdu, ama Excel'den çıkmak gerekirdi.\n\n**Dikkat:** Kurallar iki dilde ayrı yazılıdır. Biri değişince öteki de değişir; aynı dosyalar iki tarafta denenir.",
+        "nerede": "",
+        "ne": "Rapor zaten Excel'dedir; çıkmak istemeyen için aynı işi şeritten yapar. Sonucu yeni sayfaya yazar, kendi sayfan bozulmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Yalnız tarayıcı: tek kod olurdu, ama Excel'den çıkmak gerekirdi.",
+        "proje": "",
+        "dikkat": "Kurallar iki dilde ayrı yazılıdır. Biri değişince öteki de değişir; aynı dosyalar iki tarafta denenir."
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "şerit",
+        "yeni sayfa",
+        "iki dilde kural"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Rapor zaten Excel'dedir; çıkmak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Neden bir de Excel eklentisi?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-11a",
+      "tur": "mulakatci",
+      "soru": "Neden bir de Excel eklentisi?: başka hangi yollar var, neden bu?",
+      "cevap": "Yalnız tarayıcı: tek kod olurdu, ama Excel'den çıkmak gerekirdi.",
+      "unite": "projeler-otopano",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "şerit",
+        "yeni sayfa",
+        "iki dilde kural"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Rapor zaten Excel'dedir; çıkmak…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Neden bir de Excel eklentisi?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-12",
+      "tur": "yaz",
+      "soru": "Küp arşivi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Şirket küpü yalnız son yılları tutuyorsa eski yıl yılbaşında düşer. Arşiv her çekimi kendi dosyana yazar; değişen değerin eskisi de kalır.",
+      "ozet": {
+        "konu": "Küp arşivi",
+        "arka": "**Ne işe yarar:** Şirket küpü yalnız son yılları tutuyorsa eski yıl yılbaşında düşer. Arşiv her çekimi kendi dosyana yazar; değişen değerin eskisi de kalır.",
+        "nerede": "",
+        "ne": "Şirket küpü yalnız son yılları tutuyorsa eski yıl yılbaşında düşer. Arşiv her çekimi kendi dosyana yazar; değişen değerin eskisi de kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "eski yıllar",
+        "değişim günlüğü",
+        "tek dosya"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Otopano proje dosyası › Mimari ve teknoloji",
+        "Şirket küpü yalnız son yılları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Küp arşivi"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-13",
+      "tur": "yaz",
+      "soru": "Neden yapay zekâ yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı dosya her zaman aynı sonucu vermeli ve her sayının satırı gösterilebilmeli. Rapor da şirketin dışına çıkmamalı.",
+      "ozet": {
+        "konu": "Neden yapay zekâ yok?",
+        "arka": "**Ne işe yarar:** Aynı dosya her zaman aynı sonucu vermeli ve her sayının satırı gösterilebilmeli. Rapor da şirketin dışına çıkmamalı.\n\n**Alternatifler:** Dil modeli daha esnek okurdu, ama iki seferde iki farklı özet verebilir ve nedenini gösteremezdi.",
+        "nerede": "",
+        "ne": "Aynı dosya her zaman aynı sonucu vermeli ve her sayının satırı gösterilebilmeli. Rapor da şirketin dışına çıkmamalı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Dil modeli daha esnek okurdu, ama iki seferde iki farklı özet verebilir ve nedenini gösteremezdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "aynı sonuç",
+        "satır kanıtı"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün kararları",
+        "Otopano proje dosyası › Ürün kararları",
+        "Aynı dosya her zaman aynı sonucu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Neden yapay zekâ yok?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-13a",
+      "tur": "mulakatci",
+      "soru": "Neden yapay zekâ yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Dil modeli daha esnek okurdu, ama iki seferde iki farklı özet verebilir ve nedenini gösteremezdi.",
+      "unite": "projeler-otopano",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "aynı sonuç",
+        "satır kanıtı"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün kararları",
+        "Otopano proje dosyası › Ürün kararları",
+        "Aynı dosya her zaman aynı sonucu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Neden yapay zekâ yok?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-14",
+      "tur": "yaz",
+      "soru": "Emin değilse susmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yanlış uyarı, uyarının hepsine olan güveni bitirir. Program toplamın neyi topladığını anlayamazsa hüküm vermez. 383 gerçek iş kitabında önceki sürümün 256 uyarısının hepsi yanlıştı; şimdi 8 uyarı var, hepsi doğru.",
+      "ozet": {
+        "konu": "Emin değilse susmak",
+        "arka": "**Ne işe yarar:** Yanlış uyarı, uyarının hepsine olan güveni bitirir. Program toplamın neyi topladığını anlayamazsa hüküm vermez. 383 gerçek iş kitabında önceki sürümün 256 uyarısının hepsi yanlıştı; şimdi 8 uyarı var, hepsi doğru.",
+        "nerede": "",
+        "ne": "Yanlış uyarı, uyarının hepsine olan güveni bitirir. Program toplamın neyi topladığını anlayamazsa hüküm vermez. 383 gerçek iş kitabında önceki sürümün 256 uyarısının hepsi yanlıştı; şimdi 8 uyarı var, hepsi doğru.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "yanlış alarm",
+        "güven",
+        "gerçek dosya"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Ürün kararları",
+        "Otopano proje dosyası › Ürün kararları",
+        "Yanlış uyarı, uyarının hepsine olan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Emin değilse susmak"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-15",
+      "tur": "yaz",
+      "soru": "Testler yeşilken neden yanlıştı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İlk testler düzgün listelerle yazılmıştı. Birleşik hücreli raporda üç vardiyadan yalnız biri sayılıyordu ve kimse görmedi. Artık beklenen sayı programdan ayrı hesaplanıyor, örnekler gerçek raporlardan geliyor.",
+      "ozet": {
+        "konu": "Testler yeşilken neden yanlıştı?",
+        "arka": "**Ne işe yarar:** İlk testler düzgün listelerle yazılmıştı. Birleşik hücreli raporda üç vardiyadan yalnız biri sayılıyordu ve kimse görmedi. Artık beklenen sayı programdan ayrı hesaplanıyor, örnekler gerçek raporlardan geliyor.",
+        "nerede": "",
+        "ne": "İlk testler düzgün listelerle yazılmıştı. Birleşik hücreli raporda üç vardiyadan yalnız biri sayılıyordu ve kimse görmedi. Artık beklenen sayı programdan ayrı hesaplanıyor, örnekler gerçek raporlardan geliyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Kalite",
+      "anahtar": [
+        "bağımsız beklenen sayı",
+        "gerçek rapor biçimi"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Kalite",
+        "Otopano proje dosyası › Kalite",
+        "İlk testler düzgün listelerle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Testler yeşilken neden yanlıştı?"
+        }
+      ]
+    },
+    {
+      "id": "po-projeler-otopano-16",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Excel'de 50 bin satırlık özet yaklaşık 1,5 dakika sürer; tarayıcı 300 bin satırı 4,5 saniyede açar. Süzülmüş ALTTOPLAM'ı ayırt edemez. Eklentide bir sayfadaki tablolardan yalnız seçili olan özetlenir.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Excel'de 50 bin satırlık özet yaklaşık 1,5 dakika sürer; tarayıcı 300 bin satırı 4,5 saniyede açar. Süzülmüş ALTTOPLAM'ı ayırt edemez. Eklentide bir sayfadaki tablolardan yalnız seçili olan özetlenir.",
+        "nerede": "",
+        "ne": "Excel'de 50 bin satırlık özet yaklaşık 1,5 dakika sürer; tarayıcı 300 bin satırı 4,5 saniyede açar. Süzülmüş ALTTOPLAM'ı ayırt edemez. Eklentide bir sayfadaki tablolardan yalnız seçili olan özetlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-otopano",
+      "bolum": "Kalite",
+      "anahtar": [
+        "büyük dosyada tarayıcı",
+        "ALTTOPLAM",
+        "tek tablo"
+      ],
+      "ipuclari": [
+        "Otopano proje dosyası › Kalite",
+        "Otopano proje dosyası › Kalite",
+        "Excel'de 50 bin satırlık özet yaklaşık…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/otopano.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

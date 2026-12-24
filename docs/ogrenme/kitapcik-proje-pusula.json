@@ -1,0 +1,1013 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Pusula proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-pusula",
+      "ad": "Pusula proje dosyası",
+      "giris": "Pusula, operasyon ekiplerinin işini, sorumlusunu, terminini ve işi durduran engeli tek panoda izler. Web'den ve Claude sohbetinin içinden kullanılır. Kaynaklar: pusula-is-takip `docs/PROJE.md`, `docs/kararlar.md`, `docs/YUK_TESTI.md`. Canlı: pusula.ysfdurak.com (\"Örnek veriyle dene\" hesap istemez, alan 24 saat sonra silinir)."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pu-projeler-pusula-01",
+      "tur": "yaz",
+      "soru": "Pusula tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Giriş yapan kişi önce kendi işini görür: geciken, bugün biten ve başlamış işler. Yeni iş tek satırla eklenir.",
+      "ozet": {
+        "konu": "Pusula tek ekranda",
+        "arka": "**Nerede:** pusula.ysfdurak.com → Örnek veriyle dene → Benim panom\n\n**Ne işe yarar:** Giriş yapan kişi önce kendi işini görür: geciken, bugün biten ve başlamış işler. Yeni iş tek satırla eklenir.",
+        "nerede": "pusula.ysfdurak.com → Örnek veriyle dene → Benim panom",
+        "ne": "Giriş yapan kişi önce kendi işini görür: geciken, bugün biten ve başlamış işler. Yeni iş tek satırla eklenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "pusula/benim-panom.webp",
+            "alt": "Benim panom, Bugün sekmesi: hızlı iş ekleme satırı ve bugünün işi"
+          },
+          {
+            "src": "pusula/benim-panom-tel.webp",
+            "alt": "Aynı ekran telefonda; menü altta"
+          }
+        ],
+        "sayilar": [
+          [
+            "Yük testi",
+            "1000 kişi (hata 0)"
+          ],
+          [
+            "Kaydetme",
+            "55 ms (%95'i bundan hızlı)"
+          ],
+          [
+            "Test",
+            "213 (birim ve sunucu)"
+          ],
+          [
+            "Claude aracı",
+            "13 iş aracı (7 okur, 6 yazar)"
+          ]
+        ]
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "kendi işin önce",
+        "geciken",
+        "hızlı ekleme"
+      ],
+      "ipuclari": [
+        "pusula.ysfdurak.com → Örnek veriyle dene → Benim panom",
+        "Pusula proje dosyası › Bir bakışta",
+        "Giriş yapan kişi önce kendi işini…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Pusula tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depoda işler e-posta, WhatsApp ve Excel'e dağılır. Termin ötelenince ilk söz kaybolur, \"zamanında bitti\" oranı yanıltır. İşi durduran engelin kimde olduğu bilinmez. Pusula ilk termini ve her değişikliğin gerekçesini saklar, engeli çözüm sorumlusuyla işin üstüne yazar.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Depoda işler e-posta, WhatsApp ve Excel'e dağılır. Termin ötelenince ilk söz kaybolur, \"zamanında bitti\" oranı yanıltır. İşi durduran engelin kimde olduğu bilinmez. Pusula ilk termini ve her değişikliğin gerekçesini saklar, engeli çözüm sorumlusuyla işin üstüne yazar.",
+        "nerede": "",
+        "ne": "Depoda işler e-posta, WhatsApp ve Excel'e dağılır. Termin ötelenince ilk söz kaybolur, \"zamanında bitti\" oranı yanıltır. İşi durduran engelin kimde olduğu bilinmez. Pusula ilk termini ve her değişikliğin gerekçesini saklar, engeli çözüm sorumlusuyla işin üstüne yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Ürün",
+      "anahtar": [
+        "dağınık iş",
+        "ilk termin",
+        "engelin sahibi"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün",
+        "Pusula proje dosyası › Ürün",
+        "Depoda işler e-posta, WhatsApp ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Saha çalışanı vardiya başında ve sonunda birkaç işine bakar. Saha yöneticisi ekip panosundan gecikeni ve yükü görür. Beyaz yaka projeyi ve terminleri izler.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Saha çalışanı vardiya başında ve sonunda birkaç işine bakar. Saha yöneticisi ekip panosundan gecikeni ve yükü görür. Beyaz yaka projeyi ve terminleri izler.",
+        "nerede": "",
+        "ne": "Saha çalışanı vardiya başında ve sonunda birkaç işine bakar. Saha yöneticisi ekip panosundan gecikeni ve yükü görür. Beyaz yaka projeyi ve terminleri izler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "pusula/ekip-panosu.webp",
+            "alt": "Ekip panosu: açık, geciken, bugün teslim ve tamamlanan sayıları"
+          }
+        ],
+        "akis": [
+          "İş aç",
+          "sorumlu ve termin ver",
+          "başlat",
+          "engel varsa bildir",
+          "doğrulat",
+          "tamamla",
+          "arşiv"
+        ]
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Ürün",
+      "anahtar": [
+        "saha çalışanı",
+        "saha yöneticisi",
+        "ekip panosu"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün",
+        "Pusula proje dosyası › Ürün",
+        "Saha çalışanı vardiya başında ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Jira ve Asana vardiya ekibine ağır gelir. Planner'da engel ve \"neden bitirilemez\" kuralı yoktur. Excel'de yetki, geçmiş ve bildirim yoktur. Pusula bunları Türkçe ve kendi sunucunda verir.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Jira ve Asana vardiya ekibine ağır gelir. Planner'da engel ve \"neden bitirilemez\" kuralı yoktur. Excel'de yetki, geçmiş ve bildirim yoktur. Pusula bunları Türkçe ve kendi sunucunda verir.",
+        "nerede": "",
+        "ne": "Jira ve Asana vardiya ekibine ağır gelir. Planner'da engel ve \"neden bitirilemez\" kuralı yoktur. Excel'de yetki, geçmiş ve bildirim yoktur. Pusula bunları Türkçe ve kendi sunucunda verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Ürün",
+      "anahtar": [
+        "engel",
+        "termin gerekçesi",
+        "kendi sunucun"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün",
+        "Pusula proje dosyası › Ürün",
+        "Jira ve Asana vardiya ekibine ağır…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-04s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"Planner varken neden yazdın?\" diyor.",
+      "cevap": "Planner işin bittiğini gösterir. Bana işin neden bitmediği, terminin kaç kez ve hangi gerekçeyle ötelendiği gerekiyordu.",
+      "unite": "projeler-pusula",
+      "bolum": "Ürün",
+      "anahtar": [
+        "engel",
+        "termin gerekçesi",
+        "kendi sunucun"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün",
+        "Pusula proje dosyası › Ürün",
+        "Jira ve Asana vardiya ekibine ağır…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-05",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kapanan iş silinmez, arşive gider (7, 30 ya da 90 gün sonra; varsayılan 30). Silmeyi yalnız alan yöneticisi yapar ve kayıt başlığıyla geçmişte kalır. İşin adını, terminini ve içeriğini yalnız sorumlusu ve işi yöneten değiştirir; ekip arkadaşı görür ve yorum yazar. Senin projelerinde: Son kural 24 Aralık 2026'da geldi: ekip arkadaşı geciken işin terminini ileri alabiliyor, iş \"zamanında\" görünüyordu.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** Kapanan iş silinmez, arşive gider (7, 30 ya da 90 gün sonra; varsayılan 30). Silmeyi yalnız alan yöneticisi yapar ve kayıt başlığıyla geçmişte kalır. İşin adını, terminini ve içeriğini yalnız sorumlusu ve işi yöneten değiştirir; ekip arkadaşı görür ve yorum yazar.\n\n**Senin projelerinde:** Son kural 24 Aralık 2026'da geldi: ekip arkadaşı geciken işin terminini ileri alabiliyor, iş \"zamanında\" görünüyordu.",
+        "nerede": "",
+        "ne": "Kapanan iş silinmez, arşive gider (7, 30 ya da 90 gün sonra; varsayılan 30). Silmeyi yalnız alan yöneticisi yapar ve kayıt başlığıyla geçmişte kalır. İşin adını, terminini ve içeriğini yalnız sorumlusu ve işi yöneten değiştirir; ekip arkadaşı görür ve yorum yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Son kural 24 Aralık 2026'da geldi: ekip arkadaşı geciken işin terminini ileri alabiliyor, iş \"zamanında\" görünüyordu.",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Ürün",
+      "anahtar": [
+        "arşiv",
+        "silme izi",
+        "içeriği kim değiştirir"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün",
+        "Pusula proje dosyası › Ürün",
+        "Kapanan iş silinmez, arşive gider (7,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-06",
+      "tur": "yaz",
+      "soru": "Bir işin yaşamı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İş; açık ön koşulu, açık engeli, bitmemiş zorunlu kontrol adımı ya da bekleyen doğrulaması varken tamamlanamaz. Ekran nedenini yazar.",
+      "ozet": {
+        "konu": "Bir işin yaşamı",
+        "arka": "**Nerede:** `src/shared/taskRules.js`\n\n**Ne işe yarar:** İş; açık ön koşulu, açık engeli, bitmemiş zorunlu kontrol adımı ya da bekleyen doğrulaması varken tamamlanamaz. Ekran nedenini yazar.",
+        "nerede": "`src/shared/taskRules.js`",
+        "ne": "İş; açık ön koşulu, açık engeli, bitmemiş zorunlu kontrol adımı ya da bekleyen doğrulaması varken tamamlanamaz. Ekran nedenini yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "pusula/is-ayrintisi.webp",
+            "alt": "İş ayrıntısı: ilk termin, revizyon sayısı, doğrulama ve engeller"
+          }
+        ]
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ön koşul",
+        "engel",
+        "kontrol listesi",
+        "doğrulama"
+      ],
+      "ipuclari": [
+        "`src/shared/taskRules.js`",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "İş; açık ön koşulu, açık engeli,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Bir işin yaşamı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-06s",
+      "tur": "senaryo",
+      "soru": "Usta \"işi bitirdim ama Tamamla olmuyor\" diyor.",
+      "cevap": "İş ayrıntısına bakılır: açık engel, bitmemiş adım ya da doğrulama yazar. Kural kapatılmaz, eksik tamamlanır.",
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ön koşul",
+        "engel",
+        "kontrol listesi",
+        "doğrulama"
+      ],
+      "ipuclari": [
+        "`src/shared/taskRules.js`",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "İş; açık ön koşulu, açık engeli,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Bir işin yaşamı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-07",
+      "tur": "yaz",
+      "soru": "Termin değişince ne olur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yeni termin gerekçe ister. İlk termin silinmez; iş ayrıntısında \"0 revizyon, ilk termin 24 Ara\" gibi görünür. Pano ilk termini geçen işleri ayrıca sayar. Dikkat: Yalnız son termine bakan rapor, ötelenen işi zamanında sayar. Bu yüzden iki sayı yan yana durur.",
+      "ozet": {
+        "konu": "Termin değişince ne olur?",
+        "arka": "**Ne işe yarar:** Yeni termin gerekçe ister. İlk termin silinmez; iş ayrıntısında \"0 revizyon, ilk termin 24 Ara\" gibi görünür. Pano ilk termini geçen işleri ayrıca sayar.\n\n**Dikkat:** Yalnız son termine bakan rapor, ötelenen işi zamanında sayar. Bu yüzden iki sayı yan yana durur.",
+        "nerede": "",
+        "ne": "Yeni termin gerekçe ister. İlk termin silinmez; iş ayrıntısında \"0 revizyon, ilk termin 24 Ara\" gibi görünür. Pano ilk termini geçen işleri ayrıca sayar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yalnız son termine bakan rapor, ötelenen işi zamanında sayar. Bu yüzden iki sayı yan yana durur."
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ilk termin",
+        "revizyon",
+        "gerekçe"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Yeni termin gerekçe ister. İlk termin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Termin değişince ne olur?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-08",
+      "tur": "yaz",
+      "soru": "Boş \"Bugün\" ekranı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bugüne işi olmayan ama açık işi olan kişi \"Sıradaki: …\" satırında en yakın terminli işini görür. Senin projelerinde: Eskiden \"Bu görünümde iş yok\" yazıyordu. İşi üç gün sonra olan yeni kişi kendini işsiz sanıyordu.",
+      "ozet": {
+        "konu": "Boş \"Bugün\" ekranı",
+        "arka": "**Nerede:** `src/lib/taskViews.js` → `nextOpenTask`\n\n**Ne işe yarar:** Bugüne işi olmayan ama açık işi olan kişi \"Sıradaki: …\" satırında en yakın terminli işini görür.\n\n**Senin projelerinde:** Eskiden \"Bu görünümde iş yok\" yazıyordu. İşi üç gün sonra olan yeni kişi kendini işsiz sanıyordu.",
+        "nerede": "`src/lib/taskViews.js` → `nextOpenTask`",
+        "ne": "Bugüne işi olmayan ama açık işi olan kişi \"Sıradaki: …\" satırında en yakın terminli işini görür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Eskiden \"Bu görünümde iş yok\" yazıyordu. İşi üç gün sonra olan yeni kişi kendini işsiz sanıyordu.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "pusula/bos-bugun.webp",
+            "alt": "Bugün boş, sıradaki iş adıyla yazılı"
+          }
+        ]
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "boş ekran",
+        "sıradaki iş"
+      ],
+      "ipuclari": [
+        "`src/lib/taskViews.js` → `nextOpenTask`",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Bugüne işi olmayan ama açık işi olan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Boş \"Bugün\" ekranı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-09",
+      "tur": "yaz",
+      "soru": "Kim neyi görür?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üye kendi ekibinin işlerini görür. Ekibi seçilmemiş iş kişiseldir: açan, sorumlular, koordinatör, izleyiciler ve alan yöneticisi görür. Ekran, e-posta özeti, dışa aktarma ve Claude aynı kuraldan geçer.",
+      "ozet": {
+        "konu": "Kim neyi görür?",
+        "arka": "**Nerede:** `src/shared/workspaceModel.js` → `canAccessTask`\n\n**Ne işe yarar:** Üye kendi ekibinin işlerini görür. Ekibi seçilmemiş iş kişiseldir: açan, sorumlular, koordinatör, izleyiciler ve alan yöneticisi görür. Ekran, e-posta özeti, dışa aktarma ve Claude aynı kuraldan geçer.\n\n**Alternatifler:** Üye yalnız kendi işini görsün: ekip panosu boşalır, devralınan iş görünmez. Seçilmedi.",
+        "nerede": "`src/shared/workspaceModel.js` → `canAccessTask`",
+        "ne": "Üye kendi ekibinin işlerini görür. Ekibi seçilmemiş iş kişiseldir: açan, sorumlular, koordinatör, izleyiciler ve alan yöneticisi görür. Ekran, e-posta özeti, dışa aktarma ve Claude aynı kuraldan geçer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Üye yalnız kendi işini görsün: ekip panosu boşalır, devralınan iş görünmez. Seçilmedi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ekip panosu",
+        "kişisel iş",
+        "tek kural"
+      ],
+      "ipuclari": [
+        "`src/shared/workspaceModel.js` → `canAccessTask`",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Üye kendi ekibinin işlerini görür.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Kim neyi görür?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-09a",
+      "tur": "mulakatci",
+      "soru": "Kim neyi görür?: başka hangi yollar var, neden bu?",
+      "cevap": "Üye yalnız kendi işini görsün: ekip panosu boşalır, devralınan iş görünmez. Seçilmedi.",
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ekip panosu",
+        "kişisel iş",
+        "tek kural"
+      ],
+      "ipuclari": [
+        "`src/shared/workspaceModel.js` → `canAccessTask`",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Üye kendi ekibinin işlerini görür.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Kim neyi görür?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-10",
+      "tur": "yaz",
+      "soru": "Pasife alınan kişi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kişinin son erişimi kapanınca açık oturumu ve Claude bağlantısı o anda silinir. Yeniden etkinleşirse yeniden giriş yapar. Dikkat: Kişi başka bir alanda da üyeyse oturumu sürer.",
+      "ozet": {
+        "konu": "Pasife alınan kişi",
+        "arka": "**Ne işe yarar:** Kişinin son erişimi kapanınca açık oturumu ve Claude bağlantısı o anda silinir. Yeniden etkinleşirse yeniden giriş yapar.\n\n**Dikkat:** Kişi başka bir alanda da üyeyse oturumu sürer.",
+        "nerede": "",
+        "ne": "Kişinin son erişimi kapanınca açık oturumu ve Claude bağlantısı o anda silinir. Yeniden etkinleşirse yeniden giriş yapar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kişi başka bir alanda da üyeyse oturumu sürer."
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "anında iptal",
+        "kayıp telefon",
+        "yeniden giriş"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Kişinin son erişimi kapanınca açık…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Pasife alınan kişi"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-10s",
+      "tur": "senaryo",
+      "soru": "Bir çalışanın telefonu kayboldu, hesabını pasife alıp hemen açtın.",
+      "cevap": "Telefondaki oturum artık çalışmaz; kişi yeni telefonundan girer. 24 Aralık 2026'dan önce eski oturum canlanıyordu.",
+      "unite": "projeler-pusula",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "anında iptal",
+        "kayıp telefon",
+        "yeniden giriş"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Pusula proje dosyası › Çalışma mantığı",
+        "Kişinin son erişimi kapanınca açık…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Pasife alınan kişi"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-11",
+      "tur": "yaz",
+      "soru": "Tek çekirdek, iki kapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Web ve Claude yalnız kapıdır; yetki, bildirim ve geçmiş kuralı tek yerde yazılıdır. Rampaya kamyon da gelse forklift de gelse mal aynı masadan kabul edilir.",
+      "ozet": {
+        "konu": "Tek çekirdek, iki kapı",
+        "arka": "**Nerede:** `src/shared/workspaceService.js`\n\n**Ne işe yarar:** Web ve Claude yalnız kapıdır; yetki, bildirim ve geçmiş kuralı tek yerde yazılıdır. Rampaya kamyon da gelse forklift de gelse mal aynı masadan kabul edilir.\n\n**Alternatifler:** Claude için ayrı kod: kural bir yerde değişir, öbüründe unutulurdu.",
+        "nerede": "`src/shared/workspaceService.js`",
+        "ne": "Web ve Claude yalnız kapıdır; yetki, bildirim ve geçmiş kuralı tek yerde yazılıdır. Rampaya kamyon da gelse forklift de gelse mal aynı masadan kabul edilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Claude için ayrı kod: kural bir yerde değişir, öbüründe unutulurdu.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kural",
+        "web kapısı",
+        "Claude kapısı"
+      ],
+      "ipuclari": [
+        "`src/shared/workspaceService.js`",
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Web ve Claude yalnız kapıdır; yetki,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Tek çekirdek, iki kapı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-11a",
+      "tur": "mulakatci",
+      "soru": "Tek çekirdek, iki kapı: başka hangi yollar var, neden bu?",
+      "cevap": "Claude için ayrı kod: kural bir yerde değişir, öbüründe unutulurdu.",
+      "unite": "projeler-pusula",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kural",
+        "web kapısı",
+        "Claude kapısı"
+      ],
+      "ipuclari": [
+        "`src/shared/workspaceService.js`",
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Web ve Claude yalnız kapıdır; yetki,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Tek çekirdek, iki kapı"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-12",
+      "tur": "yaz",
+      "soru": "Node.js ve SQLite: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kural kodu JavaScript ile bir kez yazılır; hem tarayıcı demosunda hem sunucuda çalışır. Veri tek dosyadadır; uygulama yedeğini her gün kendisi alır.",
+      "ozet": {
+        "konu": "Node.js ve SQLite",
+        "arka": "**Ne işe yarar:** Kural kodu JavaScript ile bir kez yazılır; hem tarayıcı demosunda hem sunucuda çalışır. Veri tek dosyadadır; uygulama yedeğini her gün kendisi alır.\n\n**Alternatifler:** Python (kural iki dilde yazılırdı), PostgreSQL (kurumda ayrı kurulum ister; 1000 kişi testinde gerek çıkmadı), Cloudflare Workers (sürekli çalışan sunucu ve dosya yok).",
+        "nerede": "",
+        "ne": "Kural kodu JavaScript ile bir kez yazılır; hem tarayıcı demosunda hem sunucuda çalışır. Veri tek dosyadadır; uygulama yedeğini her gün kendisi alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Python (kural iki dilde yazılırdı), PostgreSQL (kurumda ayrı kurulum ister; 1000 kişi testinde gerek çıkmadı), Cloudflare Workers (sürekli çalışan sunucu ve dosya yok).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ortak kural kodu",
+        "tek dosya",
+        "kolay yedek"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Kural kodu JavaScript ile bir kez…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Node.js ve SQLite"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-12a",
+      "tur": "mulakatci",
+      "soru": "Node.js ve SQLite: başka hangi yollar var, neden bu?",
+      "cevap": "Python (kural iki dilde yazılırdı), PostgreSQL (kurumda ayrı kurulum ister; 1000 kişi testinde gerek çıkmadı), Cloudflare Workers (sürekli çalışan sunucu ve dosya yok).",
+      "unite": "projeler-pusula",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ortak kural kodu",
+        "tek dosya",
+        "kolay yedek"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Kural kodu JavaScript ile bir kez…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Node.js ve SQLite"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-13",
+      "tur": "yaz",
+      "soru": "Aynı anda iki kişi kaydederse: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tarayıcı yalnız değiştirdiği işi, değişmeden önceki hâliyle gönderir. Sunucudaki kayıt hâlâ öyleyse yazar, değilse farkı gösterip sorar.",
+      "ozet": {
+        "konu": "Aynı anda iki kişi kaydederse",
+        "arka": "**Nerede:** `src/shared/statePatch.js`\n\n**Ne işe yarar:** Tarayıcı yalnız değiştirdiği işi, değişmeden önceki hâliyle gönderir. Sunucudaki kayıt hâlâ öyleyse yazar, değilse farkı gösterip sorar.\n\n**Alternatifler:** Bütün alanı kilitlemek ya da tek sürüm numarası: 100 kişilik testte ilgisiz işler 236 kez çakıştı.",
+        "nerede": "`src/shared/statePatch.js`",
+        "ne": "Tarayıcı yalnız değiştirdiği işi, değişmeden önceki hâliyle gönderir. Sunucudaki kayıt hâlâ öyleyse yazar, değilse farkı gösterip sorar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Bütün alanı kilitlemek ya da tek sürüm numarası: 100 kişilik testte ilgisiz işler 236 kez çakıştı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "iyimser kilit",
+        "iş düzeyinde çakışma"
+      ],
+      "ipuclari": [
+        "`src/shared/statePatch.js`",
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Tarayıcı yalnız değiştirdiği işi,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Aynı anda iki kişi kaydederse"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-13a",
+      "tur": "mulakatci",
+      "soru": "Aynı anda iki kişi kaydederse: başka hangi yollar var, neden bu?",
+      "cevap": "Bütün alanı kilitlemek ya da tek sürüm numarası: 100 kişilik testte ilgisiz işler 236 kez çakıştı.",
+      "unite": "projeler-pusula",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "iyimser kilit",
+        "iş düzeyinde çakışma"
+      ],
+      "ipuclari": [
+        "`src/shared/statePatch.js`",
+        "Pusula proje dosyası › Mimari ve teknoloji",
+        "Tarayıcı yalnız değiştirdiği işi,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Aynı anda iki kişi kaydederse"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-14",
+      "tur": "yaz",
+      "soru": "Claude neyi yapabilir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Claude iş açar, durum, sorumlu ve termin değiştirir, yorum yazar. Üye yönetimi, silme ve dosya ekleme kapalıdır. Kişi bağlarken alan seçebilir ya da \"yalnız okuma\" diyebilir.",
+      "ozet": {
+        "konu": "Claude neyi yapabilir?",
+        "arka": "**Ne işe yarar:** Claude iş açar, durum, sorumlu ve termin değiştirir, yorum yazar. Üye yönetimi, silme ve dosya ekleme kapalıdır. Kişi bağlarken alan seçebilir ya da \"yalnız okuma\" diyebilir.\n\n**Alternatifler:** Kopyalanan kalıcı anahtar: çalınırsa süresizdir. Yerine giriş izni (OAuth) kullanıldı.",
+        "nerede": "",
+        "ne": "Claude iş açar, durum, sorumlu ve termin değiştirir, yorum yazar. Üye yönetimi, silme ve dosya ekleme kapalıdır. Kişi bağlarken alan seçebilir ya da \"yalnız okuma\" diyebilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kopyalanan kalıcı anahtar: çalınırsa süresizdir. Yerine giriş izni (OAuth) kullanıldı.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "pusula/claude-panom.webp",
+            "alt": "Benim panom Claude sohbetinin içinde"
+          }
+        ]
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kullanıcının yetkisi",
+        "alan seçimi",
+        "yalnız okuma"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün kararları",
+        "Pusula proje dosyası › Ürün kararları",
+        "Claude iş açar, durum, sorumlu ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Claude neyi yapabilir?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-14a",
+      "tur": "mulakatci",
+      "soru": "Claude neyi yapabilir?: başka hangi yollar var, neden bu?",
+      "cevap": "Kopyalanan kalıcı anahtar: çalınırsa süresizdir. Yerine giriş izni (OAuth) kullanıldı.",
+      "unite": "projeler-pusula",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kullanıcının yetkisi",
+        "alan seçimi",
+        "yalnız okuma"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün kararları",
+        "Pusula proje dosyası › Ürün kararları",
+        "Claude iş açar, durum, sorumlu ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Claude neyi yapabilir?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-15",
+      "tur": "yaz",
+      "soru": "Hesap, demo ve kurum: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ziyaretçi hesapsız dener. Google ile giren 7 günlük alan alır ve Claude'a bağlanır. Kurum aynı paketi Microsoft girişiyle kurar; Claude kapısı orada varsayılan kapalıdır.",
+      "ozet": {
+        "konu": "Hesap, demo ve kurum",
+        "arka": "**Ne işe yarar:** Ziyaretçi hesapsız dener. Google ile giren 7 günlük alan alır ve Claude'a bağlanır. Kurum aynı paketi Microsoft girişiyle kurar; Claude kapısı orada varsayılan kapalıdır.\n\n**Alternatifler:** Kendi parola sistemi: parola saklamak hem risk hem iş.",
+        "nerede": "",
+        "ne": "Ziyaretçi hesapsız dener. Google ile giren 7 günlük alan alır ve Claude'a bağlanır. Kurum aynı paketi Microsoft girişiyle kurar; Claude kapısı orada varsayılan kapalıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kendi parola sistemi: parola saklamak hem risk hem iş.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "hesapsız demo",
+        "tek paket",
+        "kurumda kapalı"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün kararları",
+        "Pusula proje dosyası › Ürün kararları",
+        "Ziyaretçi hesapsız dener. Google ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Hesap, demo ve kurum"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-15a",
+      "tur": "mulakatci",
+      "soru": "Hesap, demo ve kurum: başka hangi yollar var, neden bu?",
+      "cevap": "Kendi parola sistemi: parola saklamak hem risk hem iş.",
+      "unite": "projeler-pusula",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "hesapsız demo",
+        "tek paket",
+        "kurumda kapalı"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Ürün kararları",
+        "Pusula proje dosyası › Ürün kararları",
+        "Ziyaretçi hesapsız dener. Google ile…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Hesap, demo ve kurum"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-16",
+      "tur": "yaz",
+      "soru": "Yük testi ne değiştirdi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Test gerçek kullanıcı gibi kuruldu: %55 saha, tıklamalar arası 5–20 saniye. İlk hâli 500 kişide çöktü. Her kayıtta bütün veri yazılıyordu; her iş ayrı satıra alınınca 1000 kişide hata kalmadı, açılış 26 ms oldu. Dikkat: Sayılar GitHub'ın makinesinden. Kendi sunucunda tek seferlik ölçüm yapılmadı.",
+      "ozet": {
+        "konu": "Yük testi ne değiştirdi?",
+        "arka": "**Ne işe yarar:** Test gerçek kullanıcı gibi kuruldu: %55 saha, tıklamalar arası 5–20 saniye. İlk hâli 500 kişide çöktü. Her kayıtta bütün veri yazılıyordu; her iş ayrı satıra alınınca 1000 kişide hata kalmadı, açılış 26 ms oldu.\n\n**Dikkat:** Sayılar GitHub'ın makinesinden. Kendi sunucunda tek seferlik ölçüm yapılmadı.",
+        "nerede": "",
+        "ne": "Test gerçek kullanıcı gibi kuruldu: %55 saha, tıklamalar arası 5–20 saniye. İlk hâli 500 kişide çöktü. Her kayıtta bütün veri yazılıyordu; her iş ayrı satıra alınınca 1000 kişide hata kalmadı, açılış 26 ms oldu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sayılar GitHub'ın makinesinden. Kendi sunucunda tek seferlik ölçüm yapılmadı."
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Kalite",
+      "anahtar": [
+        "gerçekçi kullanım",
+        "darboğaz",
+        "satır düzeni"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Kalite",
+        "Pusula proje dosyası › Kalite",
+        "Test gerçek kullanıcı gibi kuruldu:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Yük testi ne değiştirdi?"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-17",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var. Dikkat: Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** 213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.\n\n**Dikkat:** Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.",
+        "nerede": "",
+        "ne": "213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir."
+      },
+      "unite": "projeler-pusula",
+      "bolum": "Kalite",
+      "anahtar": [
+        "pilot yok",
+        "tek çekirdek",
+        "kuralı kim koydu"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Kalite",
+        "Pusula proje dosyası › Kalite",
+        "213 birim ve sunucu testi, tarayıcı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pu-projeler-pusula-17s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"kodu yapay zekâ yazdıysa sen ne yaptın?\" diyor.",
+      "cevap": "Kuralları ben koydum: ilk termin, engel sahibi, arşiv süresi, Claude'a neyin kapalı olduğu. Yük testindeki kullanım düzenini de saha bilgimle verdim.",
+      "unite": "projeler-pusula",
+      "bolum": "Kalite",
+      "anahtar": [
+        "pilot yok",
+        "tek çekirdek",
+        "kuralı kim koydu"
+      ],
+      "ipuclari": [
+        "Pusula proje dosyası › Kalite",
+        "Pusula proje dosyası › Kalite",
+        "213 birim ve sunucu testi, tarayıcı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/pusula.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}
