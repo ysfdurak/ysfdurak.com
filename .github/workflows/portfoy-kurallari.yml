@@ -29,11 +29,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ysfdurak/ysfdurak.com
-          path: _ortak
-          sparse-checkout: |
-            araclar
-            sablonlar
-            docs
+          path: _ortak   # tam klon: tara.py araclar/ dışında sunucu/ ve sablonlar/ dosyalarını da okur (seyrek klon 24 Aralık'ta düştü)
       - name: Yeni bulgu var mı (yalnız bu PR'ın ekledikleri)
         env:
           AD: ${{ github.event.repository.name }}
