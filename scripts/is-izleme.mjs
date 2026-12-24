@@ -6,7 +6,7 @@
 // Yerelde deneme (issue açmaz, gh CLI ile okur):  GH_CLI=1 ISSUE_AC=false node scripts/is-izleme.mjs
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dosyaBul, ustUsteSorunu, takvimOku, takvimdeYok } from './is-izleme-kural.mjs';
+import { dosyaBul, ustUsteSorunu, takvimOku, takvimdeYok, arsivBayatGun } from './is-izleme-kural.mjs';
 
 const SAHIP = 'ysfdurak';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -99,6 +99,15 @@ for (const depo of DEPOLAR) {
   if (gun > 2) sorunlar.push({ ad: 'Sunucu · Tetikçi (ysf-tetik)', url: `https://github.com/${SAHIP}/ysfdurak.com/blob/main/sunucu/kurulum-tetik.sh`,
     neden: (son ? `tetikçinin başlattığı son iş ${Math.floor(gun)} gün önce` : 'tetikçinin başlattığı iş hiç yok') +
       '. Sunucuda: `sudo /usr/local/bin/ysf-tetik durum` ve `tail /var/log/ysf-tetik.log`; kurulu değilse `bash ~/ysfdurak.com/sunucu/kurulum-tetik.sh`.' });
+}
+
+// İstatistik arşivi sunucuda (ysf-istatistik): son commit 2 günden eskiyse zamanlayıcı kurulmamış ya da durmuştur.
+if (DEPOLAR.includes('istatistik')) {
+  const c = await gh(`/repos/${SAHIP}/istatistik/commits?per_page=1`);
+  const gun = c === undefined ? 0 : arsivBayatGun(c?.[0]?.commit?.committer?.date);
+  if (gun) sorunlar.push({ ad: 'Sunucu · İstatistik arşivi (ysf-istatistik)', url: `https://github.com/${SAHIP}/ysfdurak.com/blob/main/sunucu/kurulum-istatistik.sh`,
+    neden: (Number.isFinite(gun) ? `arşive son yazım ${Math.floor(gun)} gün önce` : 'arşivde hiç commit yok') +
+      '. Sunucuda: `systemctl list-timers ysf-istatistik.timer` ve `journalctl -u ysf-istatistik -n 50`; kurulu değilse `bash ~/ysfdurak.com/sunucu/kurulum-istatistik.sh`.' });
 }
 
 console.log(`${DEPOLAR.length} depoda ${bakilan} zamanlanmış iş akışına bakıldı; ${sorunlar.length} sorun.`);
