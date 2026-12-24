@@ -10,7 +10,7 @@
 **Ne işe yarar:** Herkes girişte "sırada ne var?" sorusunun cevabını görür: üzerindeki öneriler, bekleyen işler, ekip kazancı. Demo rol seçerek şifresiz açılır.
 **Ekran:** ivme/calisma-merkezi.webp | Çalışma merkezi: sıradaki işler ve bekleyen birimler
 ivme/giris.webp | Demo girişi: rol seç, hemen dene
-**Sayılar:** Aşama = 8; Otomatik test = 32 grup (≈13 sn); Kapasite = ≈800 öneri (fotoğrafsız); Kontrast ihlali = 734 → 0
+**Sayılar:** Aşama = 8; Otomatik test = 55 grup; Denenen veri = 10.003 öneri; Kontrast ihlali = 734 → 0
 **Anahtar:** çalışma merkezi, sıradaki iş, rol seçimi
 
 ## Ürün
@@ -21,7 +21,7 @@ ivme/giris.webp | Demo girişi: rol seç, hemen dene
 
 ### Kimin için, akış nasıl?
 **Ne işe yarar:** Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı.
-**Dikkat:** Aksiyon aşamasında "uygulandı / uygulanmadı" seçimi zorunlu; uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.
+**Dikkat:** "Başlat / bitir" düğmesi yok: son açık aksiyon kapanınca öneri kazanç girişine geçer. Uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.
 **Akış:** Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı
 **Ekran:** ivme/oneri-detayi.webp | Öneri detayı: aşama, sıradaki adım, gecikme ve geçmiş
 **Anahtar:** sekiz aşama, telefon ve masaüstü, uygulanamadı ayrı kapanış
@@ -35,6 +35,13 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 ### Senin koyduğun kurallar
 **Ne işe yarar:** "Bölüm" kişinin departmanı değil önerinin gittiği iş alanı (Mal Kabul, Depolama) ve her bölümün tek sorumlusu var. Devir geri alınabilir. Vardiya alanı yok, yerine Lokasyon. Organizasyon müdürlük → direktörlük → genel müdürlük, üst seviyeler isteğe bağlı. Mağaza uygulaması yok, telefonda web yeterli.
 **Anahtar:** bölüm iş alanı, tek sorumlu, geri alınabilir devir, lokasyon
+
+### Yanlış girdim, geri alabilir miyim?
+**Nerede:** Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`
+**Ne işe yarar:** Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, "İptal edildi" olur; eski metin geçmişte kalır.
+**Dikkat:** Biri yönlendirir, yorum yazar ya da revizyon isterse kapanır; o zaman yorum yazılır.
+**Senaryo:** Çalışan aynı öneriyi iki kez gönderdi. → İkincisini kendisi geri çeker. 24 Aralık 2026'dan önce bunu yalnız yönetici ve müdür yapabiliyordu, yanlış kayıt değerlendiricinin önünde bekliyordu.
+**Anahtar:** geri çek, düzelt, değerlendirme başlayınca kapanır
 
 ## Çalışma mantığı
 
@@ -68,15 +75,15 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 ### Neden React + Vinext + TypeScript?
 **Ne işe yarar:** Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar.
 **Alternatifler:** Saf Next.js (Workers'ta zahmetli).
-**Dikkat:** `app/page.tsx` ≈6500 satır, fazla büyük; ekranlara bölünmesi sırada.
+**Dikkat:** `app/uygulama.tsx` ≈7.350 satır, fazla büyük; ekranlara bölünmesi sırada.
 **Anahtar:** Vinext, route.ts, TypeScript, büyük sayfa dosyası
 
-### Veri modeli: tek kayıtta çalışma alanı
-**Nerede:** D1 tabloları: users, sessions, workspace (data JSON, version), outbox, kv
-**Ne işe yarar:** Bütün süreç verisi tek satırda tek JSON: pilotu hızlı kurmak, geri alma ve geçmişi kolay tutmak için. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.
-**Alternatifler:** Tablolara ayrılmış model (öneri, aksiyon, geçmiş, ek ayrı): doğru olan bu, ama baştan yapılmadı.
-**Dikkat:** Tek kayıt sınırı 1,9 MB; fotoğrafsız ≈800 öneri. Mülakatta bunu sınır olarak kendin söyle ve geçiş planını anlat.
-**Anahtar:** tek JSON, version, 1,9 MB, ≈800 öneri, tablolara ayırma
+### Veri modeli: öneri başına bir satır
+**Nerede:** `lib/store.ts`; tablolar: `ws_proposal`, `ws_doc`, `ws_audit`
+**Ne işe yarar:** Her öneri ayrı satırdır; ayar, matris ve ödül ayrı parçalarda, işlem geçmişi yalnız eklenen ayrı tablodadır. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.
+**Senin projelerinde:** İlk sürümde bütün veri tek satırda tek JSON'du ve ≈800 öneride doluyordu. 2.0.0'da (10 Aralık 2026) bölündü. 1000 kişilik testte çakışma 2.192'den 0'a indi.
+**Alternatifler:** Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.
+**Anahtar:** satır başına öneri, tek JSON'dan geçiş, çakışma 0
 
 ### Kimlik ve oturum
 **Ne işe yarar:** Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.
@@ -100,15 +107,16 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 
 ## Kalite
 
-### Ölçülmüş sayılar ve eksik ölçüm
-**Ne işe yarar:** 32 test grubu (≈13 sn), öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.
-**Dikkat:** Eş zamanlı kullanıcı yükü rehberde "ölçülmedi" olarak işaretli: 1000 sanal kullanıcı (%90 okuma, %10 yazma), diğer projeler çalışırken p95 ve hata oranı ölçülmeli.
-**Anahtar:** 32 test grubu, 734 → 0 kontrast, yük ölçülmedi
+### Ölçülmüş sayılar
+**Ne işe yarar:** 55 test grubu, öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.
+1000 kişi demoda aynı anda: sunucu hatası 0. 10.000 öneride bir yorum 0,3 saniye.
+**Dikkat:** 1000 kişi tek kurum alanındayken liste yenileme 16 saniyeye çıktı (hedef 1 saniye), yani geçmedi. Ölçümler yerelde, canlı sunucuda değil.
+**Anahtar:** 55 test grubu, 734 → 0 kontrast, liste hedefi geçmedi
 
 ### Sınırlar ve sonraki adımlar
-**Ne işe yarar:** Tek kayıt sınırı (veri tablolara ayrılmalı), büyük sayfa dosyası, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.
-**Senaryo:** Bir holding İvme'yi 20.000 çalışanla kullanmak istiyor. Ne değişir? → Veri tablolara ayrılır (öneri, aksiyon, geçmiş, ek), ekler nesne depolamaya (R2/S3), kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.
-**Anahtar:** tablolara ayırma, nesne depolama, SSO, PostgreSQL, yeniden yük testi
+**Ne işe yarar:** Bin kişilik tek kurumda liste yavaş, sayfa dosyası büyük, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.
+**Senaryo:** Bir holding İvme'yi 20.000 çalışanla kullanmak istiyor. Ne değişir? → Veri zaten öneri başına satırda. Ekler nesne depolamaya (R2/S3) taşınır, kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.
+**Anahtar:** nesne depolama, SSO, PostgreSQL, yeniden yük testi
 
 ### Gerçek veriyle sınama
 **Ne işe yarar:** Eski sistemlerin dökümünde tarih saatle gelir ("14.02.2023 13:45"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez.

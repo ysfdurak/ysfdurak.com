@@ -1,0 +1,965 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "ShiftFlow proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-shiftflow",
+      "ad": "ShiftFlow proje dosyası",
+      "giris": "ShiftFlow, WMS raporunu her vardiya elle düzenleyen kişinin işini bir kez tanımlatır, sonra tek tıkla tekrarlar. Asıl ürün Windows programıdır; tarayıcıdaki demo aynı hesap motorunu çalıştırır. Kaynaklar: ShiftFlow `docs/PROJE.md`, `docs/MIMARI.md`, `docs/PERFORMANS.md`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "ps-projeler-shiftflow-01",
+      "tur": "yaz",
+      "soru": "ShiftFlow tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Solda veri kümeleri, ortada adımlar, sağda sonuç durur. Bir adıma tıklayınca tablo o adımdan sonraki hâliyle görünür. Yeni günün dosyası gelince adımlar aynen yeniden çalışır.",
+      "ozet": {
+        "konu": "ShiftFlow tek ekranda",
+        "arka": "**Nerede:** shiftflow.ysfdurak.com → Örnek akışı kur\n\n**Ne işe yarar:** Solda veri kümeleri, ortada adımlar, sağda sonuç durur. Bir adıma tıklayınca tablo o adımdan sonraki hâliyle görünür. Yeni günün dosyası gelince adımlar aynen yeniden çalışır.",
+        "nerede": "shiftflow.ysfdurak.com → Örnek akışı kur",
+        "ne": "Solda veri kümeleri, ortada adımlar, sağda sonuç durur. Bir adıma tıklayınca tablo o adımdan sonraki hâliyle görünür. Yeni günün dosyası gelince adımlar aynen yeniden çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "shiftflow/uyari.webp",
+            "alt": "Bölge özeti: \"A Blok\" üç ayrı yazılmış, program uyarıyor"
+          }
+        ],
+        "sayilar": [
+          [
+            "200 bin satırlık akışın hesabı",
+            "3,1 sn"
+          ],
+          [
+            "Otomatik test",
+            "604"
+          ],
+          [
+            "Tanıma eşiği",
+            "sütunların %80'i"
+          ],
+          [
+            "Dışarı giden veri",
+            "0"
+          ]
+        ]
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "bir kez tanımla",
+        "adım",
+        "yeniden çalıştır"
+      ],
+      "ipuclari": [
+        "shiftflow.ysfdurak.com → Örnek akışı kur",
+        "ShiftFlow proje dosyası › Bir bakışta",
+        "Solda veri kümeleri, ortada adımlar,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### ShiftFlow tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "WMS raporu Excel'de açılır. Her gün aynı DÜŞEYARA, aynı filtre, aynı özet tablo yapılır. İş bir kişinin elindedir; o kişi izindeyse rapor çıkmaz, eli sürçerse kimse görmez.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** WMS raporu Excel'de açılır. Her gün aynı DÜŞEYARA, aynı filtre, aynı özet tablo yapılır. İş bir kişinin elindedir; o kişi izindeyse rapor çıkmaz, eli sürçerse kimse görmez.\n\n**Alternatifler:** Power Query kaydedilmemiş kitabı tanımaz. Makro hücre adresine bağlıdır, sütun kayınca sessizce yanlış hesaplar. KNIME ve Alteryx ağırdır, öğrenmesi uzun sürer.",
+        "nerede": "",
+        "ne": "WMS raporu Excel'de açılır. Her gün aynı DÜŞEYARA, aynı filtre, aynı özet tablo yapılır. İş bir kişinin elindedir; o kişi izindeyse rapor çıkmaz, eli sürçerse kimse görmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Power Query kaydedilmemiş kitabı tanımaz. Makro hücre adresine bağlıdır, sütun kayınca sessizce yanlış hesaplar. KNIME ve Alteryx ağırdır, öğrenmesi uzun sürer.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "shiftflow/acilis.webp",
+            "alt": "Demonun açılışı: örnek akış ya da kendi dosyan"
+          }
+        ]
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün",
+      "anahtar": [
+        "elle tekrar",
+        "kişiye bağlı rapor"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün",
+        "ShiftFlow proje dosyası › Ürün",
+        "WMS raporu Excel'de açılır. Her gün…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-02a",
+      "tur": "mulakatci",
+      "soru": "Hangi sorunu çözüyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Power Query kaydedilmemiş kitabı tanımaz. Makro hücre adresine bağlıdır, sütun kayınca sessizce yanlış hesaplar. KNIME ve Alteryx ağırdır, öğrenmesi uzun sürer.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün",
+      "anahtar": [
+        "elle tekrar",
+        "kişiye bağlı rapor"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün",
+        "ShiftFlow proje dosyası › Ürün",
+        "WMS raporu Excel'de açılır. Her gün…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-03",
+      "tur": "yaz",
+      "soru": "Kimin için ve akış: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Excel'i iyi bilen, kod yazmayan vardiya şefi ve uzman için.",
+      "ozet": {
+        "konu": "Kimin için ve akış",
+        "arka": "**Ne işe yarar:** Excel'i iyi bilen, kod yazmayan vardiya şefi ve uzman için.",
+        "nerede": "",
+        "ne": "Excel'i iyi bilen, kod yazmayan vardiya şefi ve uzman için.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "WMS'te raporu çalıştır",
+          "ShiftFlow açık kitabı tanır",
+          "adımlar çalışır",
+          "kontroller geçerse Excel çıkar",
+          "arşive yazılır",
+          "mail taslağı hazırlanır"
+        ]
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün",
+      "anahtar": [
+        "vardiya şefi",
+        "tek tuş",
+        "taslak mail"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün",
+        "ShiftFlow proje dosyası › Ürün",
+        "Excel'i iyi bilen, kod yazmayan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Kimin için ve akış"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-04",
+      "tur": "yaz",
+      "soru": "Excel'deki formülü adıma çevirmek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Raporun yanına eklediğin formüllü sütunları bulur, ShiftFlow adımına çevirir ve Excel'deki değerlerle satır satır karşılaştırır. Bildiğin işi baştan kurmazsın.",
+      "ozet": {
+        "konu": "Excel'deki formülü adıma çevirmek",
+        "arka": "**Nerede:** Masaüstü → Formül\n\n**Ne işe yarar:** Raporun yanına eklediğin formüllü sütunları bulur, ShiftFlow adımına çevirir ve Excel'deki değerlerle satır satır karşılaştırır. Bildiğin işi baştan kurmazsın.",
+        "nerede": "Masaüstü → Formül",
+        "ne": "Raporun yanına eklediğin formüllü sütunları bulur, ShiftFlow adımına çevirir ve Excel'deki değerlerle satır satır karşılaştırır. Bildiğin işi baştan kurmazsın.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "shiftflow/formul.webp",
+            "alt": "Üç formül çevrilmiş, üçü de Excel'le aynı sonucu vermiş"
+          }
+        ]
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün",
+      "anahtar": [
+        "DÜŞEYARA",
+        "karşılaştırma",
+        "taşıma"
+      ],
+      "ipuclari": [
+        "Masaüstü → Formül",
+        "ShiftFlow proje dosyası › Ürün",
+        "Raporun yanına eklediğin formüllü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Excel'deki formülü adıma çevirmek"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-05",
+      "tur": "yaz",
+      "soru": "Gösterge paneli: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Seçtiğin toplam ve grafikler akışla birlikte kaydedilir, her açılışta güncel sonuçtan hesaplanır.",
+      "ozet": {
+        "konu": "Gösterge paneli",
+        "arka": "**Ne işe yarar:** Seçtiğin toplam ve grafikler akışla birlikte kaydedilir, her açılışta güncel sonuçtan hesaplanır.",
+        "nerede": "",
+        "ne": "Seçtiğin toplam ve grafikler akışla birlikte kaydedilir, her açılışta güncel sonuçtan hesaplanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "shiftflow/pano.webp",
+            "alt": "Panel: toplam toplanan adet ve tarihe göre grafik"
+          }
+        ]
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kutucuk",
+        "güncel sonuç"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün",
+        "ShiftFlow proje dosyası › Ürün",
+        "Seçtiğin toplam ve grafikler akışla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Gösterge paneli"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-06",
+      "tur": "yaz",
+      "soru": "Kitap3'ü nasıl tanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "WMS kitabının adı her gün değişir, değişmeyen sütun başlıklarıdır. Program açık sayfaların ilk 30 satırına bakar; tanımladığın sütunların en az %80'i olan satırı başlık sayar.",
+      "ozet": {
+        "konu": "Kitap3'ü nasıl tanıyor?",
+        "arka": "**Ne işe yarar:** WMS kitabının adı her gün değişir, değişmeyen sütun başlıklarıdır. Program açık sayfaların ilk 30 satırına bakar; tanımladığın sütunların en az %80'i olan satırı başlık sayar.",
+        "nerede": "",
+        "ne": "WMS kitabının adı her gün değişir, değişmeyen sütun başlıklarıdır. Program açık sayfaların ilk 30 satırına bakar; tanımladığın sütunların en az %80'i olan satırı başlık sayar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "başlık satırı",
+        "puan",
+        "tahmin yok"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "WMS kitabının adı her gün değişir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Kitap3'ü nasıl tanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-06s",
+      "tur": "senaryo",
+      "soru": "İki kitap da uyuyor, biri dünkü rapor. Hangisini alır?",
+      "cevap": "Hiçbirini kendi seçmez, sana sorar. Yanlış kitabı almak bir tık kazandırır, yanlış rapor göndertir.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "başlık satırı",
+        "puan",
+        "tahmin yok"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "WMS kitabının adı her gün değişir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Kitap3'ü nasıl tanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-07",
+      "tur": "yaz",
+      "soru": "Sütun adı değişirse: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "WMS güncellenip \"Toplanan Miktar\" \"Toplanan Adet\" olursa rapor durur ve eşleme ekranı açılır. Onayladığını program öğrenir, o raporu kullanan bütün akışlar düzelir.",
+      "ozet": {
+        "konu": "Sütun adı değişirse",
+        "arka": "**Ne işe yarar:** WMS güncellenip \"Toplanan Miktar\" \"Toplanan Adet\" olursa rapor durur ve eşleme ekranı açılır. Onayladığını program öğrenir, o raporu kullanan bütün akışlar düzelir.",
+        "nerede": "",
+        "ne": "WMS güncellenip \"Toplanan Miktar\" \"Toplanan Adet\" olursa rapor durur ve eşleme ekranı açılır. Onayladığını program öğrenir, o raporu kullanan bütün akışlar düzelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dur ve sor",
+        "eşleme",
+        "bir kez onay"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "WMS güncellenip \"Toplanan Miktar\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Sütun adı değişirse"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-08",
+      "tur": "yaz",
+      "soru": "Eski veriyle rapor çıkmasın: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her çalıştırmada verinin özeti saklanır. Bugünkü veri dünküyle birebir aynıysa \"son çalıştırmayla aynı veri\" der.",
+      "ozet": {
+        "konu": "Eski veriyle rapor çıkmasın",
+        "arka": "**Ne işe yarar:** Her çalıştırmada verinin özeti saklanır. Bugünkü veri dünküyle birebir aynıysa \"son çalıştırmayla aynı veri\" der.",
+        "nerede": "",
+        "ne": "Her çalıştırmada verinin özeti saklanır. Bugünkü veri dünküyle birebir aynıysa \"son çalıştırmayla aynı veri\" der.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "bayat veri",
+        "içerik özeti"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "Her çalıştırmada verinin özeti…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Eski veriyle rapor çıkmasın"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-08s",
+      "tur": "senaryo",
+      "soru": "Sabah raporu gönderdin, sayılar dünküyle aynı. Ne olmuş olabilir?",
+      "cevap": "WMS'te raporu yenilemeyi unutmuşsun. Uyarıyı görünce raporu yeniden çalıştırır, sonra F9'a basarsın.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "bayat veri",
+        "içerik özeti"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "Her çalıştırmada verinin özeti…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Eski veriyle rapor çıkmasın"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-09",
+      "tur": "yaz",
+      "soru": "Aynı şeyin iki yazılışı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"A Blok\", \"A Blok \" ve \"a blok\" Excel için üç ayrı bölgedir. Program özetten önce söyler, tek düğmeyle birleştirir. Dikkat: Birleştirmeden özet alırsan A Blok 4.007 yerine 3.331 görünür.",
+      "ozet": {
+        "konu": "Aynı şeyin iki yazılışı",
+        "arka": "**Ne işe yarar:** \"A Blok\", \"A Blok \" ve \"a blok\" Excel için üç ayrı bölgedir. Program özetten önce söyler, tek düğmeyle birleştirir.\n\n**Dikkat:** Birleştirmeden özet alırsan A Blok 4.007 yerine 3.331 görünür.",
+        "nerede": "",
+        "ne": "\"A Blok\", \"A Blok \" ve \"a blok\" Excel için üç ayrı bölgedir. Program özetten önce söyler, tek düğmeyle birleştirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Birleştirmeden özet alırsan A Blok 4.007 yerine 3.331 görünür."
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "boşluk",
+        "büyük küçük harf",
+        "bölünen toplam"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "\"A Blok\", \"A Blok \" ve \"a blok\" Excel…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Aynı şeyin iki yazılışı"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-10",
+      "tur": "yaz",
+      "soru": "Her adımı görmek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Adım kapatılır, taşınır, düzenlenir. Bir değişiklik bağlı bir özeti bozacaksa program değişikliği yapmaz, hangi özetin bozulduğunu yazar.",
+      "ozet": {
+        "konu": "Her adımı görmek",
+        "arka": "**Ne işe yarar:** Adım kapatılır, taşınır, düzenlenir. Bir değişiklik bağlı bir özeti bozacaksa program değişikliği yapmaz, hangi özetin bozulduğunu yazar.",
+        "nerede": "",
+        "ne": "Adım kapatılır, taşınır, düzenlenir. Bir değişiklik bağlı bir özeti bozacaksa program değişikliği yapmaz, hangi özetin bozulduğunu yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "shiftflow/adim.webp",
+            "alt": "Hesap adımı: formülü, satır sayısı ve sonucu"
+          }
+        ]
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "önce dene",
+        "bozuyorsa yapma"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "Adım kapatılır, taşınır, düzenlenir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Her adımı görmek"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-11",
+      "tur": "yaz",
+      "soru": "Dosya okunmuyorsa neden?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "WMS'in indirdiği \".xls\" çoğu zaman web sayfasıdır. Program dosyanın adına değil içine bakar, tabloyu okur. Parolalı ya da yarım inmiş dosyada ne yapacağını söyler.",
+      "ozet": {
+        "konu": "Dosya okunmuyorsa neden?",
+        "arka": "**Ne işe yarar:** WMS'in indirdiği \".xls\" çoğu zaman web sayfasıdır. Program dosyanın adına değil içine bakar, tabloyu okur. Parolalı ya da yarım inmiş dosyada ne yapacağını söyler.",
+        "nerede": "",
+        "ne": "WMS'in indirdiği \".xls\" çoğu zaman web sayfasıdır. Program dosyanın adına değil içine bakar, tabloyu okur. Parolalı ya da yarım inmiş dosyada ne yapacağını söyler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "uzantı etikettir",
+        "içine bak"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "ShiftFlow proje dosyası › Çalışma mantığı",
+        "WMS'in indirdiği \".xls\" çoğu zaman web…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Dosya okunmuyorsa neden?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-12",
+      "tur": "yaz",
+      "soru": "Neden Python?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Veri işleme kütüphanesi (pandas) hazır; aynı motor değişmeden tarayıcıda da çalıştı.",
+      "ozet": {
+        "konu": "Neden Python?",
+        "arka": "**Ne işe yarar:** Veri işleme kütüphanesi (pandas) hazır; aynı motor değişmeden tarayıcıda da çalıştı.\n\n**Alternatifler:** C#: Excel'e yakın, veri kütüphanesi zayıf. VBA: test yazılamaz, sürüm takibi zor.",
+        "nerede": "",
+        "ne": "Veri işleme kütüphanesi (pandas) hazır; aynı motor değişmeden tarayıcıda da çalıştı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "C#: Excel'e yakın, veri kütüphanesi zayıf. VBA: test yazılamaz, sürüm takibi zor.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "pandas",
+        "tek motor"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "Veri işleme kütüphanesi (pandas)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Neden Python?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-12a",
+      "tur": "mulakatci",
+      "soru": "Neden Python?: başka hangi yollar var, neden bu?",
+      "cevap": "C#: Excel'e yakın, veri kütüphanesi zayıf. VBA: test yazılamaz, sürüm takibi zor.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "pandas",
+        "tek motor"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "Veri işleme kütüphanesi (pandas)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Neden Python?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-13",
+      "tur": "yaz",
+      "soru": "Parmak izi: geri al neden anında?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her ara sonuç, onu üreten tarifin parmak iziyle saklanır. Palet etiketi gibi: etiket aynıysa yeniden toplamaz, raftan alırsın. Geri alınca eski etiket hâlâ raftadır.",
+      "ozet": {
+        "konu": "Parmak izi: geri al neden anında?",
+        "arka": "**Ne işe yarar:** Her ara sonuç, onu üreten tarifin parmak iziyle saklanır. Palet etiketi gibi: etiket aynıysa yeniden toplamaz, raftan alırsın. Geri alınca eski etiket hâlâ raftadır.\n\n**Alternatifler:** Adım numarasıyla saklamak: adım taşınınca başka adımın sonucu gelirdi.",
+        "nerede": "",
+        "ne": "Her ara sonuç, onu üreten tarifin parmak iziyle saklanır. Palet etiketi gibi: etiket aynıysa yeniden toplamaz, raftan alırsın. Geri alınca eski etiket hâlâ raftadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Adım numarasıyla saklamak: adım taşınınca başka adımın sonucu gelirdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "imza",
+        "ara sonuç",
+        "bellek bedeli"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "Her ara sonuç, onu üreten tarifin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Parmak izi: geri al neden anında?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-13a",
+      "tur": "mulakatci",
+      "soru": "Parmak izi: geri al neden anında?: başka hangi yollar var, neden bu?",
+      "cevap": "Adım numarasıyla saklamak: adım taşınınca başka adımın sonucu gelirdi.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "imza",
+        "ara sonuç",
+        "bellek bedeli"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "Her ara sonuç, onu üreten tarifin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Parmak izi: geri al neden anında?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-14",
+      "tur": "yaz",
+      "soru": "Veri değil tarif saklanır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Akış dosyasında satır yoktur; hangi sütun, hangi filtre, hangi eşleme yazar. Akışı arkadaşına verebilirsin, raporun gitmez.",
+      "ozet": {
+        "konu": "Veri değil tarif saklanır",
+        "arka": "**Ne işe yarar:** Akış dosyasında satır yoktur; hangi sütun, hangi filtre, hangi eşleme yazar. Akışı arkadaşına verebilirsin, raporun gitmez.",
+        "nerede": "",
+        "ne": "Akış dosyasında satır yoktur; hangi sütun, hangi filtre, hangi eşleme yazar. Akışı arkadaşına verebilirsin, raporun gitmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "JSON",
+        "tarif",
+        "paylaşım"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "ShiftFlow proje dosyası › Mimari ve teknoloji",
+        "Akış dosyasında satır yoktur; hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Veri değil tarif saklanır"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-15",
+      "tur": "yaz",
+      "soru": "Rapor ne zaman durur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Doğrulama kuralı \"Durdur\" seçiliyse ve bozulursa Excel hiç oluşmaz, \"Uyar\" seçiliyse uyarıyla oluşur. Seçim kullanıcınındır.",
+      "ozet": {
+        "konu": "Rapor ne zaman durur?",
+        "arka": "**Ne işe yarar:** Doğrulama kuralı \"Durdur\" seçiliyse ve bozulursa Excel hiç oluşmaz, \"Uyar\" seçiliyse uyarıyla oluşur. Seçim kullanıcınındır.",
+        "nerede": "",
+        "ne": "Doğrulama kuralı \"Durdur\" seçiliyse ve bozulursa Excel hiç oluşmaz, \"Uyar\" seçiliyse uyarıyla oluşur. Seçim kullanıcınındır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "durdur",
+        "uyar",
+        "satır numarası"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "Doğrulama kuralı \"Durdur\" seçiliyse ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Rapor ne zaman durur?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-15s",
+      "tur": "senaryo",
+      "soru": "32 satırda hatalı adet sınırın dışında, rapor çıkmadı. Kuralı kapatır mısın?",
+      "cevap": "Önce satırlara bakarsın. Giriş hatasıysa kaynağı düzeltirsin; gerçekse ve herkes biliyorsa \"Uyar\"a alırsın, uyarı raporda kalır.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "durdur",
+        "uyar",
+        "satır numarası"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "Doğrulama kuralı \"Durdur\" seçiliyse ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Rapor ne zaman durur?"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-16",
+      "tur": "yaz",
+      "soru": "Mail taslak olarak kalır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Program maili hazırlar, sen onaylamadan göndermez. Yanlış ekli bir vardiya maili geri alınmaz.",
+      "ozet": {
+        "konu": "Mail taslak olarak kalır",
+        "arka": "**Ne işe yarar:** Program maili hazırlar, sen onaylamadan göndermez. Yanlış ekli bir vardiya maili geri alınmaz.\n\n**Alternatifler:** Kendiliğinden göndermek: bir tık kazandırır, son bakışı kaldırır.",
+        "nerede": "",
+        "ne": "Program maili hazırlar, sen onaylamadan göndermez. Yanlış ekli bir vardiya maili geri alınmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kendiliğinden göndermek: bir tık kazandırır, son bakışı kaldırır.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "son bakış",
+        "taslak"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "Program maili hazırlar, sen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Mail taslak olarak kalır"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-16a",
+      "tur": "mulakatci",
+      "soru": "Mail taslak olarak kalır: başka hangi yollar var, neden bu?",
+      "cevap": "Kendiliğinden göndermek: bir tık kazandırır, son bakışı kaldırır.",
+      "unite": "projeler-shiftflow",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "son bakış",
+        "taslak"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "ShiftFlow proje dosyası › Ürün kararları",
+        "Program maili hazırlar, sen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Mail taslak olarak kalır"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-17",
+      "tur": "yaz",
+      "soru": "İngilizcede ters çıkan sayı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Satır sayısı 100 yerine 160 olacak\" uyarısı İngilizcede \"160 yerine 100\" anlamına geliyordu. Çeviri sayıları soldan sağa dolduruyordu. Şimdi hangi sayının nereye gideceği yazılı, testi de var.",
+      "ozet": {
+        "konu": "İngilizcede ters çıkan sayı",
+        "arka": "**Ne işe yarar:** \"Satır sayısı 100 yerine 160 olacak\" uyarısı İngilizcede \"160 yerine 100\" anlamına geliyordu. Çeviri sayıları soldan sağa dolduruyordu. Şimdi hangi sayının nereye gideceği yazılı, testi de var.",
+        "nerede": "",
+        "ne": "\"Satır sayısı 100 yerine 160 olacak\" uyarısı İngilizcede \"160 yerine 100\" anlamına geliyordu. Çeviri sayıları soldan sağa dolduruyordu. Şimdi hangi sayının nereye gideceği yazılı, testi de var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Kalite",
+      "anahtar": [
+        "sayı sırası",
+        "çeviri testi"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Kalite",
+        "ShiftFlow proje dosyası › Kalite",
+        "\"Satır sayısı 100 yerine 160 olacak\"…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### İngilizcede ters çıkan sayı"
+        }
+      ]
+    },
+    {
+      "id": "ps-projeler-shiftflow-18",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Gerçek Excel'de kaydedilmemiş kitapla denendi. Gerçek WMS raporu ve gerçek Outlook ile sahada denenmedi. Yavaş olan hesap değil Excel'e yazmaktır: 200 bin satır 23 saniye.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Gerçek Excel'de kaydedilmemiş kitapla denendi. Gerçek WMS raporu ve gerçek Outlook ile sahada denenmedi. Yavaş olan hesap değil Excel'e yazmaktır: 200 bin satır 23 saniye.",
+        "nerede": "",
+        "ne": "Gerçek Excel'de kaydedilmemiş kitapla denendi. Gerçek WMS raporu ve gerçek Outlook ile sahada denenmedi. Yavaş olan hesap değil Excel'e yazmaktır: 200 bin satır 23 saniye.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-shiftflow",
+      "bolum": "Kalite",
+      "anahtar": [
+        "saha denemesi yok",
+        "Excel'e yazma süresi"
+      ],
+      "ipuclari": [
+        "ShiftFlow proje dosyası › Kalite",
+        "ShiftFlow proje dosyası › Kalite",
+        "Gerçek Excel'de kaydedilmemiş kitapla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/shiftflow.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

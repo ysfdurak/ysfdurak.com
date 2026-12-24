@@ -1,6 +1,6 @@
 # Arıza Defteri proje dosyası
 
-Arıza Defteri, depo ekipmanının ortak arıza kaydıdır: Nabız yazar; Nabız, Nabız Analiz ve Emanet okur. İnsan gözüyle bakılacak yeri süzgeçli panosudur. Demoda verisi her gün üretilen, hikâyeli sentetik kayıtlardır. Kaynaklar: ariza-defteri `docs/PROJE.md`, `docs/API.md`, `docs/KIYAS.md`. Canlı: ariza.ysfdurak.com.
+Arıza Defteri, depo ekipmanının ortak arıza kaydıdır: Nabız yazar; Nabız ve Nabız Analiz okur. İnsan gözüyle bakılacak yeri süzgeçli panosudur. Demoda verisi her gün üretilen, hikâyeli sentetik kayıtlardır. Kaynaklar: ariza-defteri `docs/PROJE.md`, `docs/API.md`, `docs/KIYAS.md`. Canlı: ariza.ysfdurak.com.
 
 ## Bir bakışta
 
@@ -14,9 +14,10 @@ Arıza Defteri, depo ekipmanının ortak arıza kaydıdır: Nabız yazar; Nabız
 ## Ürün
 
 ### Hangi sorunu çözüyor?
-**Ne işe yarar:** Hangi ekipman, ne zaman, neden durdu, kim çözdü sorularının cevabı üç uygulamaya birden gerekiyordu. Her biri kendi verisini tutsaydı aynı teknisyen üç yerde farklı görünürdü.
-**Alternatifler:** Arızayı Nabız'ın içinde tutmak: Emanet telefon uygulamasının veritabanına bağlanırdı.
-**Anahtar:** tek kaynak, üç okuyucu
+**Ne işe yarar:** Hangi ekipman, ne zaman, neden durdu, kim çözdü sorularının cevabı birden çok uygulamaya gerekiyordu. Her biri kendi verisini tutsaydı aynı ekipman her yerde farklı görünürdü.
+**Alternatifler:** Arızayı Nabız'ın içinde tutmak: Nabız Analiz telefon uygulamasının veritabanına bağlanırdı.
+**Dikkat:** Emanet ve Usta aynı kurgusal depoyu anlatır ama kendi verisiyle çalışır, buradan okumaz.
+**Anahtar:** tek kaynak, Nabız yazar, Analiz okur
 
 ### Kimin için?
 **Ne işe yarar:** Yazan insan değil uygulamadır; arıza Nabız'dan telefonla girilir. İnsan panoya bakar: mühendislik yöneticisi sabah "dün ne oldu" der, süreç geliştirmeci en büyük kaybı arar.
@@ -80,6 +81,14 @@ Arıza Defteri, depo ekipmanının ortak arıza kaydıdır: Nabız yazar; Nabız
 **Ekran:** ariza-defteri/tanimlar.webp | Tanımlar: ekipman listesi ve Excel ile al, ver
 **Anahtar:** pasife al, kod değişmez, ortak paket
 
+### Kurumun ilk günü
+**Nerede:** Tanımlar › Vardiya ve "Geçmiş ve üretim" sekmesi, `src/cekirdek/vardiya.js`, `server/toplu.js`
+**Ne işe yarar:** Kurum kendi FL-01'iyle, 07-15-23 vardiyasıyla ve Excel'deki eski arızalarıyla başlar. OEE için iş adedi WMS'ten dosyayla ya da API ile girer. Bir satır hatalıysa dosyanın hiçbiri yazılmaz, hatalı satırların numarası söylenir.
+**Dikkat:** Gece yarısını aşan vardiya, saatlerinin çoğunun düştüğü güne yazılır: 23:00–07:00 bittiği güne, 16:00–02:00 başladığı güne.
+**Alternatifler:** Doğru satırları yazıp hatalıları atlamak: hangi satırın girdiğini kullanıcı arardı.
+**Senaryo:** Aynı geçmiş dosyası yanlışlıkla ikinci kez alındı. → Ekipmanı, türü ve başlangıcı aynı olan kayıtlar atlanır, kaç tane olduğu söylenir; arıza sayısı ikiye katlanmaz.
+**Anahtar:** vardiya takvimi, hep ya hiç, çift kayıt yok
+
 ## Ürün kararları
 
 ### Kişi bilgisi kime görünür?
@@ -90,6 +99,7 @@ Arıza Defteri, depo ekipmanının ortak arıza kaydıdır: Nabız yazar; Nabız
 
 ### Testler ve sınırlar
 **Ne işe yarar:** Testler üç farklı 180 günlük dönemde yalnız tasarlanan desenlerin bulunduğunu denetler. Pano, tablo ve Pareto toplamlarının birbirini tuttuğu ayrıca sınanır.
-**Dikkat:** Planlı süre kurumda varsayımdır (vardiya başına 8 saat). "Gördüm" işareti yalnız o tarayıcıda durur. Tek depo varsayılır; ikinci depoda FL-01 kodu çakışır.
+**Dikkat:** İş adedi girilmezse planlı süre kurumda varsayımdır: her vardiya, takvimdeki süresi kadar dolu sayılır. "Gördüm" işareti yalnız o tarayıcıda durur. Tek depo varsayılır; ikinci depoda FL-01 kodu çakışır.
+**Senaryo:** Hurdaya ayrılan forklift için "bakım gecikti" uyarısı sürüyor. → Hataydı, düzeldi: pasife alınan ekipmanın bakımı beklenmez, yeniden açılırsa uyarı döner.
 **Senaryo:** Mülakatçı "bulgular gerçek mi?" diyor. → Desenleri ben yerleştirdim; test, sistemin onları bulduğunu ve olmayanı bulmadığını gösterir. Gerçek veride eşiklerin yeniden ayarı gerekir.
 **Anahtar:** yalnız tasarlanan desen, varsayılan süre, tek depo

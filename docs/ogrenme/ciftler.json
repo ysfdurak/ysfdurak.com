@@ -212,7 +212,7 @@
       "sag": "PBIX'i dört adımda açar (ZIP, Xpress9, ABF, metadata)",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "`web/js/pbix.js` dört adımda çalışır"
       }
     },
@@ -222,7 +222,7 @@
       "sag": "DOM'a, ağa, diske dokunmayan çekirdek; giriş listesi alır",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "Hepsi `web/js/core.js` içinde."
       }
     },
@@ -232,7 +232,7 @@
       "sag": "Aslına dokunmadan temizlenmiş yeni dosya üretir",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "`web/js/clean.js` aslına dokunmadan yeni bir dosya üretir."
       }
     },
@@ -242,7 +242,7 @@
       "sag": "MCP sunucusu için dosyaları diskten okur",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "- MCP sunucusu (diskten okur, `mcp/files.mjs`),"
       }
     },
@@ -252,7 +252,7 @@
       "sag": "Aynı çekirdeği Claude'a dokuz araçla açar",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "`mcp/server.mjs`, aynı çekirdeği Claude'a dokuz araçla açar"
       }
     },
@@ -262,7 +262,7 @@
       "sag": "M kodunda 25 bağlayıcı kalıbıyla veri kaynağını bulur",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "**`lineage.js` → `sourcesOfM`:**"
       }
     },
@@ -272,7 +272,7 @@
       "sag": "Küçük DAX ayrıştırıcı; tanımadığı formülü hiç açıklamaz",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "**`explain.js`:** Küçük bir DAX ayrıştırıcı"
       }
     },
@@ -282,7 +282,7 @@
       "sag": "Model diyagramı: olgular ortada, boyutlar uzaklığa göre yanlarda",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "**`diagram.js`:** Olgu tablosu"
       }
     },
@@ -292,7 +292,7 @@
       "sag": "Devir belgesini (Markdown ve HTML) tek ara yapıdan üretir",
       "kaynak": {
         "depo": "measure-sieve",
-        "dosya": "docs/PROJE_REHBERI.md",
+        "dosya": "docs/PROJE.md",
         "alinti": "**`docgen.js`:** Belge içeriği tek bir ara yapıdan"
       }
     },

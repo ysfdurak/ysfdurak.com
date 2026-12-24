@@ -90,9 +90,9 @@ emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki ri
 
 ### Tek çekirdek, iki kapı: web ve MCP
 **Nerede:** `api.py`, `mcp_sunucu.py`
-**Ne işe yarar:** Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.
+**Ne işe yarar:** Web ekranı ve Claude (MCP, 28 araç; anahtarsız bağlantı yalnız 20 okuma aracını görür) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.
 **Akış:** Tarayıcı ya da Claude (MCP) → api.py dış kat: gerçek IP, gövde ve hız sınırı, Origin, MCP anahtarı, güvenlik başlıkları → ziyaretçi kopyası seçimi → FastAPI uçları → usta.py, risk.py, otomasyon.py → SQLite
-**Anahtar:** aynı işlev, 19 araç, /mcp, kural tek yerde
+**Anahtar:** aynı işlev, 28 araç, /mcp, kural tek yerde
 
 ## Ürün kararları
 
@@ -107,10 +107,26 @@ emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki ri
 **Alternatifler:** Dil modeli çözüm notlarını özetlemek ya da soru sorup öneri veren bir ajan katmanı için eklenebilir; "bu sürümde olmayanlar" listesinde.
 **Anahtar:** sınıflandırma, ucuz ölçülebilir, veri dışarı çıkmaz, ajan sonra
 
-### Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?
-**Ne işe yarar:** Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef "tek kişinin analiz aracı".
-**Senaryo:** Kurum Emanet'i 50 kişilik destek ekibiyle kullanmak istiyor. Ne eklenir? → Kimlik: kurumun Entra ID'siyle tek oturum (parola tutulmaz); roller: çağrı açan, çözen, yönetici, İK (risk haritasını herkes görmemeli: kişi bazlı bilgi hassas); denetim izi; ziyaretçi kopyası yerine tek kurum veritabanı; kişisel veri saklama süresi.
-**Anahtar:** tek kişinin aracı, OIDC SSO, roller, risk haritası hassas
+### Kullanıcı hesapları ve roller
+**Nerede:** `emanet/yetki.py`; kurum kurulumunda Kullanıcılar ekranı
+**Ne işe yarar:** Dört rol var: çağrı açan yalnız kendi çağrılarını, uzman ekibinin kuyruğunu, lider kendi ekibini, yönetici hepsini görür. Kural sunucudadır; ekranda düğme gizlemek yetki sayılmaz. Yazılım ve yetki talebini, çağrıyı açanın bölüm şefi onaylar. Yöneticinin verdiği şifre ilk girişte değiştirilir. Aynı hesaba 15 dakikada 10 yanlış denemeden sonra giriş kilitlenir.
+**Alternatifler:** Kurumun Entra ID'siyle tek oturum (OIDC): şifre hiç tutulmaz, ayrılan kişi kendiliğinden kapanır; bu sürümde yok.
+**Dikkat:** Risk haritası kişi bazlıdır; çağrı açan onu göremez, Claude bağlantısında ilgili araçların adını bile görmez.
+**Senaryo:** Bütün vardiya aynı ağdan giriyor, biri şifresini sürekli yanlış yazıyor. Ötekiler etkilenir mi? → Hayır: hesap kilidi yalnız o hesabı durdurur; ağ sınırı dolsa da doğru şifre girer.
+**Anahtar:** dört rol, kural sunucuda, bölüm şefi onayı, ilk girişte şifre değişimi, hesap kilidi
+
+### Aynı çağrı iki kez açılmaz
+**Nerede:** `emanet/api.py` → `cagri_ac`; `web/app.js` → `gonderimKimligi`
+**Ne işe yarar:** Depoda ağ koparsa çağrı sunucuya ulaşır ama yanıt telefona gelmeyebilir. Kullanıcı yeniden basınca ikinci çağrı açılıyordu. Şimdi her gönderim bir kimlik taşır; aynı kimlik ikinci kez gelirse sunucu ilk çağrıyı döndürür ve ekran "Bu çağrı zaten açılmıştı" der.
+**Alternatifler:** Düğmeyi kapatmak yalnız çift tıklamayı önler, kaybolan yanıtı önlemez. Metin benzerliğine bakmak iki gerçek arızayı tek sayabilir.
+**Dikkat:** Kimlik hesaba bağlıdır: başkasının kimliğini gönderen onun çağrısını göremez.
+**Anahtar:** gönderim kimliği, yeniden deneme, idempotency, tekil dizin
+
+### Toplu arıza mı, ayrı arıza mı?
+**Nerede:** `emanet/otomasyon.py` → `toplu_kontrol`
+**Ne işe yarar:** Aynı yerden gelen benzer çağrılar tek arızada birleşir, onarım hepsini kapatır. Ama üç ayrı yazıcının üç ayrı arızası da birleşip biri onarılınca üçü kapanıyordu. Şimdi "yalnız ben" diyen ve cihaz numarası yazan çağrı yalnız aynı cihazla birleşir.
+**Dikkat:** Toplu arızayla kendiliğinden kapanan çağrı kimsenin çözümü sayılmaz; yoksa risk haritası o kişiyi olduğundan bilgili gösterir.
+**Anahtar:** cihaz numarası, yaygın arıza, bağlı kapanış, çözüm sayılmaz
 
 ### Bildirim ve Teams
 **Ne işe yarar:** Çözen kişi çağrıyı açana eksik bilgiyi sorar, onay alınır, otomasyon kendisi kurar (8 reçete). Bu sürümde Teams, Intune ve Active Directory bağlantıları simülasyon.
@@ -132,7 +148,7 @@ emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki ri
 **Anahtar:** p95 53 ms 100 kişi, tek uvicorn, kapasite bilgisi, yarış hatası
 
 ### Sınırlar ve sonraki adımlar
-**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok.
+**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, kurum kimliğiyle tek oturum (Entra ID, OIDC) yok; hesaplar uygulamanın kendi içinde.
 **Dikkat:** Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.
 **Anahtar:** canlı bağlantı yok, kurgusal veri, yöntem gösterir
 

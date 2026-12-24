@@ -1,0 +1,989 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Destek Merkezi proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-destek",
+      "ad": "Destek Merkezi proje dosyası",
+      "giris": "Destek Merkezi, bölümler arasında verilen işgücü desteğini kaydeder, karşı bölüme onaylatır ve puantajla karşılaştırır. Kaynaklar: destek-merkezi `docs/PROJE.md`, `docs/Kurallar_ve_Kararlar.md`. Canlı: destek.ysfdurak.com (hesap istemez; sana ait alan son kullanımdan 3 gün sonra silinir)."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pde-projeler-destek-01",
+      "tur": "yaz",
+      "soru": "Destek Merkezi tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Genel bakış \"kim kime destek verdi, benden ne bekleniyor, puantajla çelişen var mı\" sorularını cevaplar.",
+      "ozet": {
+        "konu": "Destek Merkezi tek ekranda",
+        "arka": "**Nerede:** destek.ysfdurak.com → Genel bakış\n\n**Ne işe yarar:** Genel bakış \"kim kime destek verdi, benden ne bekleniyor, puantajla çelişen var mı\" sorularını cevaplar.",
+        "nerede": "destek.ysfdurak.com → Genel bakış",
+        "ne": "Genel bakış \"kim kime destek verdi, benden ne bekleniyor, puantajla çelişen var mı\" sorularını cevaplar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "destek/genel-bakis.webp",
+            "alt": "Genel bakış: kesinleşen kayıt, senden onay bekleyen, bölümler arası dağılım"
+          }
+        ],
+        "sayilar": [
+          [
+            "Normal süre",
+            "7,5 saat (aşan kısım mesai)"
+          ],
+          [
+            "Geriye dönük giriş",
+            "7 gün"
+          ],
+          [
+            "Otomatik onay",
+            "7 gün"
+          ],
+          [
+            "Test",
+            "179"
+          ]
+        ]
+      },
+      "unite": "projeler-destek",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "kim kime",
+        "onay bekleyen",
+        "puantaj çelişkisi"
+      ],
+      "ipuclari": [
+        "destek.ysfdurak.com → Genel bakış",
+        "Destek Merkezi proje dosyası › Bir bakışta",
+        "Genel bakış \"kim kime destek verdi,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Destek Merkezi tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Destek WhatsApp'tan istenir, günler sonra yazılır. İki bölümün kaydı ve puantaj birbirini tutmaz; maliyetin hangi bölüme yazılacağı tartışılır. Program desteği verildiği gün, iki tarafın onayıyla kayda geçirir.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Destek WhatsApp'tan istenir, günler sonra yazılır. İki bölümün kaydı ve puantaj birbirini tutmaz; maliyetin hangi bölüme yazılacağı tartışılır. Program desteği verildiği gün, iki tarafın onayıyla kayda geçirir.",
+        "nerede": "",
+        "ne": "Destek WhatsApp'tan istenir, günler sonra yazılır. İki bölümün kaydı ve puantaj birbirini tutmaz; maliyetin hangi bölüme yazılacağı tartışılır. Program desteği verildiği gün, iki tarafın onayıyla kayda geçirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Ürün",
+      "anahtar": [
+        "WhatsApp",
+        "geç kayıt",
+        "iki bölüm farklı söyler"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün",
+        "Destek Merkezi proje dosyası › Ürün",
+        "Destek WhatsApp'tan istenir, günler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bölüm yetkilisi kendi personelinin desteğini girer, kendisine gelen kaydı onaylar. İK ya da idari işler puantajı yükler. Yönetim rapora bakar.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Bölüm yetkilisi kendi personelinin desteğini girer, kendisine gelen kaydı onaylar. İK ya da idari işler puantajı yükler. Yönetim rapora bakar.",
+        "nerede": "",
+        "ne": "Bölüm yetkilisi kendi personelinin desteğini girer, kendisine gelen kaydı onaylar. İK ya da idari işler puantajı yükler. Yönetim rapora bakar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "destek/onay-kutusu.webp",
+            "alt": "Onay kartı: ne zamandır bekliyor, kimden bekleniyor, toplam saate etkisi"
+          }
+        ],
+        "akis": [
+          "Talep aç ya da doğrudan kayıt gir",
+          "kişi ve saat seç",
+          "karşı bölüm onaylar",
+          "puantajla karşılaştır",
+          "rapor"
+        ]
+      },
+      "unite": "projeler-destek",
+      "bolum": "Ürün",
+      "anahtar": [
+        "bölüm yetkilisi",
+        "puantaj",
+        "yönetim"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün",
+        "Destek Merkezi proje dosyası › Ürün",
+        "Bölüm yetkilisi kendi personelinin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Excel'de onay ve puantaj karşılaştırması yoktur. Vardiya planlama programları kimin çalışacağını planlar; bölümler arasında verilen desteği iki tarafa onaylatmaz.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Excel'de onay ve puantaj karşılaştırması yoktur. Vardiya planlama programları kimin çalışacağını planlar; bölümler arasında verilen desteği iki tarafa onaylatmaz.",
+        "nerede": "",
+        "ne": "Excel'de onay ve puantaj karşılaştırması yoktur. Vardiya planlama programları kimin çalışacağını planlar; bölümler arasında verilen desteği iki tarafa onaylatmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Ürün",
+      "anahtar": [
+        "karşı bölüm onayı",
+        "puantaj",
+        "tek kayıt"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün",
+        "Destek Merkezi proje dosyası › Ürün",
+        "Excel'de onay ve puantaj…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-04s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bunu Excel'de tutamaz mıydın?\" diyor.",
+      "cevap": "Tutulabilir, ama veren bölüm 5 kişi yazar, alan bölüm 3 der. Sorun yazmak değil, iki tarafın aynı kayda bakmasıydı.",
+      "unite": "projeler-destek",
+      "bolum": "Ürün",
+      "anahtar": [
+        "karşı bölüm onayı",
+        "puantaj",
+        "tek kayıt"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün",
+        "Destek Merkezi proje dosyası › Ürün",
+        "Excel'de onay ve puantaj…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-05",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Kaçtan kaça\" sorulmaz; gün, vardiya ve kişi başı saat yazılır. 3 yazılan 3 saattir. Tarih alanı boş gelir. Adam-saat ve verimlilik hesaplanmaz. Senin projelerinde: Başlangıç ve bitiş saati ilk sürümlerde vardı. Sahada o bilgi olmadığı için 16 Aralık 2026'da kaldırıldı.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** \"Kaçtan kaça\" sorulmaz; gün, vardiya ve kişi başı saat yazılır. 3 yazılan 3 saattir. Tarih alanı boş gelir. Adam-saat ve verimlilik hesaplanmaz.\n\n**Senin projelerinde:** Başlangıç ve bitiş saati ilk sürümlerde vardı. Sahada o bilgi olmadığı için 16 Aralık 2026'da kaldırıldı.",
+        "nerede": "",
+        "ne": "\"Kaçtan kaça\" sorulmaz; gün, vardiya ve kişi başı saat yazılır. 3 yazılan 3 saattir. Tarih alanı boş gelir. Adam-saat ve verimlilik hesaplanmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Başlangıç ve bitiş saati ilk sürümlerde vardı. Sahada o bilgi olmadığı için 16 Aralık 2026'da kaldırıldı.",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "destek/destek-formu.webp",
+            "alt": "Destek formu: vardiya, kişi ve kişi başı saat; 7,5'i aşan kısım mesai yazar"
+          }
+        ]
+      },
+      "unite": "projeler-destek",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kişi başı saat",
+        "boş tarih",
+        "verimlilik yok"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün",
+        "Destek Merkezi proje dosyası › Ürün",
+        "\"Kaçtan kaça\" sorulmaz; gün, vardiya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-06",
+      "tur": "yaz",
+      "soru": "Kim onaylayabilir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Karşı bölümün yetkilisi ya da yönetici. Kaydı açan ve son düzenleyen kişi, yönetici de olsa, kendi kaydını onaylayamaz. Ret gerekçesi en az 10 karakterdir.",
+      "ozet": {
+        "konu": "Kim onaylayabilir?",
+        "arka": "**Nerede:** `lib/domain.mjs` → `canDecide`\n\n**Ne işe yarar:** Karşı bölümün yetkilisi ya da yönetici. Kaydı açan ve son düzenleyen kişi, yönetici de olsa, kendi kaydını onaylayamaz. Ret gerekçesi en az 10 karakterdir.",
+        "nerede": "`lib/domain.mjs` → `canDecide`",
+        "ne": "Karşı bölümün yetkilisi ya da yönetici. Kaydı açan ve son düzenleyen kişi, yönetici de olsa, kendi kaydını onaylayamaz. Ret gerekçesi en az 10 karakterdir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ikinci göz",
+        "ret gerekçesi",
+        "son düzenleyen"
+      ],
+      "ipuclari": [
+        "`lib/domain.mjs` → `canDecide`",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Karşı bölümün yetkilisi ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Kim onaylayabilir?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-06s",
+      "tur": "senaryo",
+      "soru": "İki bölümün de yetkilisi olan kişi desteği girdi ve onaylamak istiyor.",
+      "cevap": "Program izin vermez, ikinci bir göz gerekir. Kendi kaydının puantaj çelişkisini \"incelendi\" de yapamaz; yoksa sistem onayının yolunu açmış olurdu.",
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ikinci göz",
+        "ret gerekçesi",
+        "son düzenleyen"
+      ],
+      "ipuclari": [
+        "`lib/domain.mjs` → `canDecide`",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Karşı bölümün yetkilisi ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Kim onaylayabilir?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-07",
+      "tur": "yaz",
+      "soru": "Uyumsuz destek ne demek?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "O gün işe gelmemiş kişiye, çalıştığından uzun ya da başka vardiyada yazılan destek puantajla çelişir ve ayrı ekrana düşer. İki bölümden biri inceler ya da gerekçeyle iptal eder. Dikkat: Puantaj henüz girilmemişse kayıt uyumsuz sayılmaz, yalnız \"girilmedi\" yazar.",
+      "ozet": {
+        "konu": "Uyumsuz destek ne demek?",
+        "arka": "**Ne işe yarar:** O gün işe gelmemiş kişiye, çalıştığından uzun ya da başka vardiyada yazılan destek puantajla çelişir ve ayrı ekrana düşer. İki bölümden biri inceler ya da gerekçeyle iptal eder.\n\n**Dikkat:** Puantaj henüz girilmemişse kayıt uyumsuz sayılmaz, yalnız \"girilmedi\" yazar.",
+        "nerede": "",
+        "ne": "O gün işe gelmemiş kişiye, çalıştığından uzun ya da başka vardiyada yazılan destek puantajla çelişir ve ayrı ekrana düşer. İki bölümden biri inceler ya da gerekçeyle iptal eder.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Puantaj henüz girilmemişse kayıt uyumsuz sayılmaz, yalnız \"girilmedi\" yazar.",
+        "ekran": [
+          {
+            "src": "destek/uyumsuz.webp",
+            "alt": "Uyumsuz destekler: yıllık izindeki kişiye yazılmış destek"
+          }
+        ]
+      },
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "işe gelmedi",
+        "fazla saat",
+        "başka vardiya"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "O gün işe gelmemiş kişiye,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Uyumsuz destek ne demek?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-08",
+      "tur": "yaz",
+      "soru": "Mesai nasıl bulunuyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kişinin aynı günkü destekleri toplanır; 7,5 saati aşan kısım günün son girilen kaydına mesai yazılır. 5 + 4 saatte ikinci kaydın 1,5 saati mesaidir. Mesai engellenmez, işaretlenir. Dikkat: Program destek dışındaki mesaiyi bilmez. Bir güne toplam 24 saatten fazla yazılamaz.",
+      "ozet": {
+        "konu": "Mesai nasıl bulunuyor?",
+        "arka": "**Ne işe yarar:** Kişinin aynı günkü destekleri toplanır; 7,5 saati aşan kısım günün son girilen kaydına mesai yazılır. 5 + 4 saatte ikinci kaydın 1,5 saati mesaidir. Mesai engellenmez, işaretlenir.\n\n**Dikkat:** Program destek dışındaki mesaiyi bilmez. Bir güne toplam 24 saatten fazla yazılamaz.",
+        "nerede": "",
+        "ne": "Kişinin aynı günkü destekleri toplanır; 7,5 saati aşan kısım günün son girilen kaydına mesai yazılır. 5 + 4 saatte ikinci kaydın 1,5 saati mesaidir. Mesai engellenmez, işaretlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Program destek dışındaki mesaiyi bilmez. Bir güne toplam 24 saatten fazla yazılamaz."
+      },
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "günlük toplam",
+        "son kayıt",
+        "engel değil işaret"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Kişinin aynı günkü destekleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Mesai nasıl bulunuyor?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-09",
+      "tur": "yaz",
+      "soru": "Sayıyla destek talebi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İhtiyacı olan bölüm isim vermeden \"3 kişi lazım\" der. Bir ya da birkaç bölüm kendi personelinden gönderir; toplam talebi aşamaz. Reddedilen kişinin yeri yeniden açılır.",
+      "ozet": {
+        "konu": "Sayıyla destek talebi",
+        "arka": "**Nerede:** `lib/talep.mjs`\n\n**Ne işe yarar:** İhtiyacı olan bölüm isim vermeden \"3 kişi lazım\" der. Bir ya da birkaç bölüm kendi personelinden gönderir; toplam talebi aşamaz. Reddedilen kişinin yeri yeniden açılır.\n\n**Alternatifler:** Talep eden kişiyi seçsin: başka bölümde kimin müsait olduğunu bilmez, seçimi o bölüm yapar.",
+        "nerede": "`lib/talep.mjs`",
+        "ne": "İhtiyacı olan bölüm isim vermeden \"3 kişi lazım\" der. Bir ya da birkaç bölüm kendi personelinden gönderir; toplam talebi aşamaz. Reddedilen kişinin yeri yeniden açılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Talep eden kişiyi seçsin: başka bölümde kimin müsait olduğunu bilmez, seçimi o bölüm yapar.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "destek/talepler.webp",
+            "alt": "Destek talepleri: kaç kişi istendi, kaçı gönderildi"
+          }
+        ]
+      },
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "isimsiz talep",
+        "gönderen seçer",
+        "sayı aşılmaz"
+      ],
+      "ipuclari": [
+        "`lib/talep.mjs`",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "İhtiyacı olan bölüm isim vermeden \"3…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Sayıyla destek talebi"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-09a",
+      "tur": "mulakatci",
+      "soru": "Sayıyla destek talebi: başka hangi yollar var, neden bu?",
+      "cevap": "Talep eden kişiyi seçsin: başka bölümde kimin müsait olduğunu bilmez, seçimi o bölüm yapar.",
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "isimsiz talep",
+        "gönderen seçer",
+        "sayı aşılmaz"
+      ],
+      "ipuclari": [
+        "`lib/talep.mjs`",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "İhtiyacı olan bölüm isim vermeden \"3…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Sayıyla destek talebi"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-10",
+      "tur": "yaz",
+      "soru": "100 kişilik bölümde kişi bulmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "8 kişiden kalabalık bölümde ad ya da sicille arama çıkar. Seçilenler aramadan etkilenmez, hep üsttedir.",
+      "ozet": {
+        "konu": "100 kişilik bölümde kişi bulmak",
+        "arka": "**Nerede:** `lib/domain.mjs` → `secimListesi`\n\n**Ne işe yarar:** 8 kişiden kalabalık bölümde ad ya da sicille arama çıkar. Seçilenler aramadan etkilenmez, hep üsttedir.",
+        "nerede": "`lib/domain.mjs` → `secimListesi`",
+        "ne": "8 kişiden kalabalık bölümde ad ya da sicille arama çıkar. Seçilenler aramadan etkilenmez, hep üsttedir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "arama",
+        "sicil",
+        "seçilenler üstte"
+      ],
+      "ipuclari": [
+        "`lib/domain.mjs` → `secimListesi`",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "8 kişiden kalabalık bölümde ad ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### 100 kişilik bölümde kişi bulmak"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-10s",
+      "tur": "senaryo",
+      "soru": "Yetkili \"Okan'ı ararken Hüseyin'i seçmiştim, kayboldu mu?\" diyor.",
+      "cevap": "Kaybolmaz; seçilen kişi arama ne olursa olsun listenin başındadır.",
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "arama",
+        "sicil",
+        "seçilenler üstte"
+      ],
+      "ipuclari": [
+        "`lib/domain.mjs` → `secimListesi`",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "8 kişiden kalabalık bölümde ad ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### 100 kişilik bölümde kişi bulmak"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-11",
+      "tur": "yaz",
+      "soru": "Geçmiş tarihe kayıt: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "7 günden eski güne kayıt girilmez. Gerekiyorsa yönetici \"Dönem yönetimi\"nden gerekçeyle ve süreyle pencere açar. İstenirse haftalık kapanış önceki haftaları kilitler.",
+      "ozet": {
+        "konu": "Geçmiş tarihe kayıt",
+        "arka": "**Ne işe yarar:** 7 günden eski güne kayıt girilmez. Gerekiyorsa yönetici \"Dönem yönetimi\"nden gerekçeyle ve süreyle pencere açar. İstenirse haftalık kapanış önceki haftaları kilitler.\n\n**Alternatifler:** Sınırsız giriş: rapor alındıktan sonra sayılar değişirdi.",
+        "nerede": "",
+        "ne": "7 günden eski güne kayıt girilmez. Gerekiyorsa yönetici \"Dönem yönetimi\"nden gerekçeyle ve süreyle pencere açar. İstenirse haftalık kapanış önceki haftaları kilitler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sınırsız giriş: rapor alındıktan sonra sayılar değişirdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "7 gün",
+        "dönem penceresi",
+        "haftalık kapanış"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "7 günden eski güne kayıt girilmez.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Geçmiş tarihe kayıt"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-11a",
+      "tur": "mulakatci",
+      "soru": "Geçmiş tarihe kayıt: başka hangi yollar var, neden bu?",
+      "cevap": "Sınırsız giriş: rapor alındıktan sonra sayılar değişirdi.",
+      "unite": "projeler-destek",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "7 gün",
+        "dönem penceresi",
+        "haftalık kapanış"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "Destek Merkezi proje dosyası › Çalışma mantığı",
+        "7 günden eski güne kayıt girilmez.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Geçmiş tarihe kayıt"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-12",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Node.js 26 sunucusu, SQLite veritabanı, React arayüz. Bütün kurallar `applyAction` fonksiyonundan geçer; tarayıcı aynı dosyayı yalnız önizleme için kullanır, karar sunucudadır.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Node.js 26 sunucusu, SQLite veritabanı, React arayüz. Bütün kurallar `applyAction` fonksiyonundan geçer; tarayıcı aynı dosyayı yalnız önizleme için kullanır, karar sunucudadır.\n\n**Alternatifler:** Access ekranı denendi ve 24 Aralık 2026'da kaldırıldı: onay uyarılarını göstermiyordu, izinli kişiye yazılan destek tek tıkla onaylanabiliyordu.",
+        "nerede": "",
+        "ne": "Node.js 26 sunucusu, SQLite veritabanı, React arayüz. Bütün kurallar `applyAction` fonksiyonundan geçer; tarayıcı aynı dosyayı yalnız önizleme için kullanır, karar sunucudadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Access ekranı denendi ve 24 Aralık 2026'da kaldırıldı: onay uyarılarını göstermiyordu, izinli kişiye yazılan destek tek tıkla onaylanabiliyordu.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kural dosyası",
+        "sunucu karar verir",
+        "Access kaldırıldı"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Node.js 26 sunucusu, SQLite…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-12a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "Access ekranı denendi ve 24 Aralık 2026'da kaldırıldı: onay uyarılarını göstermiyordu, izinli kişiye yazılan destek tek tıkla onaylanabiliyordu.",
+      "unite": "projeler-destek",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kural dosyası",
+        "sunucu karar verir",
+        "Access kaldırıldı"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Node.js 26 sunucusu, SQLite…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-13",
+      "tur": "yaz",
+      "soru": "Aynı anda kaydedenler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her kaydın kendi sürümü vardır; ayrı kayıtlar birbirini engellemez. Aynı kaydı eski hâliyle kaydeden uyarılır. Senin projelerinde: Eskiden bütün veri için tek sürüm vardı. Vardiya sonunda aynı anda kaydeden 10 kişiden 8'i hata alıyordu.",
+      "ozet": {
+        "konu": "Aynı anda kaydedenler",
+        "arka": "**Ne işe yarar:** Her kaydın kendi sürümü vardır; ayrı kayıtlar birbirini engellemez. Aynı kaydı eski hâliyle kaydeden uyarılır.\n\n**Senin projelerinde:** Eskiden bütün veri için tek sürüm vardı. Vardiya sonunda aynı anda kaydeden 10 kişiden 8'i hata alıyordu.",
+        "nerede": "",
+        "ne": "Her kaydın kendi sürümü vardır; ayrı kayıtlar birbirini engellemez. Aynı kaydı eski hâliyle kaydeden uyarılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Eskiden bütün veri için tek sürüm vardı. Vardiya sonunda aynı anda kaydeden 10 kişiden 8'i hata alıyordu.",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kayıt başına sürüm",
+        "vardiya sonu"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Her kaydın kendi sürümü vardır; ayrı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Aynı anda kaydedenler"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-14",
+      "tur": "yaz",
+      "soru": "Kurulum: çift tık ya da Docker: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Küçük işletme Windows paketini açıp `Baslat.cmd`'ye çift tıklar; internet gerekmez. Kurum Docker ile kurar. Dikkat: Başka cihazdan giriş HTTPS ister. Yoksa telefon \"bağlantı şifreli değil\" uyarısı görür; şifre ağda açık gitmez.",
+      "ozet": {
+        "konu": "Kurulum: çift tık ya da Docker",
+        "arka": "**Ne işe yarar:** Küçük işletme Windows paketini açıp `Baslat.cmd`'ye çift tıklar; internet gerekmez. Kurum Docker ile kurar.\n\n**Alternatifler:** Tek dosyalı .exe: imzasız dosya virüs tarayıcısına takılır, kod da değişmek zorunda kalırdı.\n\n**Dikkat:** Başka cihazdan giriş HTTPS ister. Yoksa telefon \"bağlantı şifreli değil\" uyarısı görür; şifre ağda açık gitmez.",
+        "nerede": "",
+        "ne": "Küçük işletme Windows paketini açıp `Baslat.cmd`'ye çift tıklar; internet gerekmez. Kurum Docker ile kurar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tek dosyalı .exe: imzasız dosya virüs tarayıcısına takılır, kod da değişmek zorunda kalırdı.",
+        "proje": "",
+        "dikkat": "Başka cihazdan giriş HTTPS ister. Yoksa telefon \"bağlantı şifreli değil\" uyarısı görür; şifre ağda açık gitmez."
+      },
+      "unite": "projeler-destek",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Baslat.cmd",
+        "Docker",
+        "HTTPS şart"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Küçük işletme Windows paketini açıp…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Kurulum: çift tık ya da Docker"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-14a",
+      "tur": "mulakatci",
+      "soru": "Kurulum: çift tık ya da Docker: başka hangi yollar var, neden bu?",
+      "cevap": "Tek dosyalı .exe: imzasız dosya virüs tarayıcısına takılır, kod da değişmek zorunda kalırdı.",
+      "unite": "projeler-destek",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "Baslat.cmd",
+        "Docker",
+        "HTTPS şart"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Destek Merkezi proje dosyası › Mimari ve teknoloji",
+        "Küçük işletme Windows paketini açıp…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Kurulum: çift tık ya da Docker"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-15",
+      "tur": "yaz",
+      "soru": "Kim neyi görür?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bölüm yetkilisi yalnız kendi bölümlerini, yönetici hepsini görür. Kişi bazlı sıralama rapor izleyicisine gösterilmez. İzin ve rapor kodunu yalnız yönetici görür. Müdüre müdürlüğün tamamı verilebilir; sonradan eklenen bölüm kendiliğinden girer.",
+      "ozet": {
+        "konu": "Kim neyi görür?",
+        "arka": "**Ne işe yarar:** Bölüm yetkilisi yalnız kendi bölümlerini, yönetici hepsini görür. Kişi bazlı sıralama rapor izleyicisine gösterilmez. İzin ve rapor kodunu yalnız yönetici görür. Müdüre müdürlüğün tamamı verilebilir; sonradan eklenen bölüm kendiliğinden girer.",
+        "nerede": "",
+        "ne": "Bölüm yetkilisi yalnız kendi bölümlerini, yönetici hepsini görür. Kişi bazlı sıralama rapor izleyicisine gösterilmez. İzin ve rapor kodunu yalnız yönetici görür. Müdüre müdürlüğün tamamı verilebilir; sonradan eklenen bölüm kendiliğinden girer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-destek",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kendi bölümü",
+        "izin kodu gizli",
+        "müdürlük yetkisi"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün kararları",
+        "Destek Merkezi proje dosyası › Ürün kararları",
+        "Bölüm yetkilisi yalnız kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Kim neyi görür?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-16",
+      "tur": "yaz",
+      "soru": "Neden verimlilik yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Verimlilik hesabı kişi karşılaştırmasına kayar, çalışan bunu gözetim olarak görür ve kayıt azalır. Program destek saatini ve mesaiyi tutar, puan vermez.",
+      "ozet": {
+        "konu": "Neden verimlilik yok?",
+        "arka": "**Ne işe yarar:** Verimlilik hesabı kişi karşılaştırmasına kayar, çalışan bunu gözetim olarak görür ve kayıt azalır. Program destek saatini ve mesaiyi tutar, puan vermez.\n\n**Alternatifler:** Adam-saat raporu ilk sürümde vardı, 11 Kasım 2026'da kaldırıldı.",
+        "nerede": "",
+        "ne": "Verimlilik hesabı kişi karşılaştırmasına kayar, çalışan bunu gözetim olarak görür ve kayıt azalır. Program destek saatini ve mesaiyi tutar, puan vermez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Adam-saat raporu ilk sürümde vardı, 11 Kasım 2026'da kaldırıldı.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "destek/gosterge-paneli.webp",
+            "alt": "Gösterge paneli: kayıt ve kişi sayısı, ret oranı; verimlilik puanı yok"
+          }
+        ]
+      },
+      "unite": "projeler-destek",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "gözetim algısı",
+        "kayıt azalır",
+        "saat var puan yok"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün kararları",
+        "Destek Merkezi proje dosyası › Ürün kararları",
+        "Verimlilik hesabı kişi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Neden verimlilik yok?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-16a",
+      "tur": "mulakatci",
+      "soru": "Neden verimlilik yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Adam-saat raporu ilk sürümde vardı, 11 Kasım 2026'da kaldırıldı.",
+      "unite": "projeler-destek",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "gözetim algısı",
+        "kayıt azalır",
+        "saat var puan yok"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Ürün kararları",
+        "Destek Merkezi proje dosyası › Ürün kararları",
+        "Verimlilik hesabı kişi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Neden verimlilik yok?"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-17",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu. Dikkat: Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** 179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.\n\n**Dikkat:** Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.",
+        "nerede": "",
+        "ne": "179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli."
+      },
+      "unite": "projeler-destek",
+      "bolum": "Kalite",
+      "anahtar": [
+        "büyük veri",
+        "sayfalama yok",
+        "pilot"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Kalite",
+        "Destek Merkezi proje dosyası › Kalite",
+        "179 test kuralları tek tek denetler.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pde-projeler-destek-17s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bugün baştan yapsan?\" diyor.",
+      "cevap": "Kayıt başına sürümü ve büyük veri denemesini ilk güne koyardım. İkisi de ancak yüzlerce kayıt birikince görünen sorunlardı.",
+      "unite": "projeler-destek",
+      "bolum": "Kalite",
+      "anahtar": [
+        "büyük veri",
+        "sayfalama yok",
+        "pilot"
+      ],
+      "ipuclari": [
+        "Destek Merkezi proje dosyası › Kalite",
+        "Destek Merkezi proje dosyası › Kalite",
+        "179 test kuralları tek tek denetler.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/destek.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}

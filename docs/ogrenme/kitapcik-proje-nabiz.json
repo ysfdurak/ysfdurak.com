@@ -487,11 +487,76 @@
     {
       "id": "pn-projeler-nabiz-10",
       "tur": "yaz",
+      "soru": "\"Yok\" ile \"bilinmiyor\" ayrı söylenir: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hiç bakım kaydı olmayan ekipmanda gecikme hesaplanamaz; ekran \"geciken yok\" değil \"bilinmiyor\" der ve ilk bakımın nereden girileceğini söyler. Etiket listesi 200 satırda kesilirse \"200 / 432 etiket gösteriliyor\" yazar, devamı düğmeyle gelir. Excel çıktısı hep bütün satırları verir. Senin projelerinde: İkisi de 24 Aralık 2026 denetiminde çıktı. Demoda görünmüyordu, çünkü demoda bakım geçmişi doludur ve etiket sayısı azdır.",
+      "ozet": {
+        "konu": "\"Yok\" ile \"bilinmiyor\" ayrı söylenir",
+        "arka": "**Nerede:** Bakım ve Etiket ekranları; `bakim.js`, `servis.etiketler`\n\n**Ne işe yarar:** Hiç bakım kaydı olmayan ekipmanda gecikme hesaplanamaz; ekran \"geciken yok\" değil \"bilinmiyor\" der ve ilk bakımın nereden girileceğini söyler. Etiket listesi 200 satırda kesilirse \"200 / 432 etiket gösteriliyor\" yazar, devamı düğmeyle gelir. Excel çıktısı hep bütün satırları verir.\n\n**Senin projelerinde:** İkisi de 24 Aralık 2026 denetiminde çıktı. Demoda görünmüyordu, çünkü demoda bakım geçmişi doludur ve etiket sayısı azdır.",
+        "nerede": "Bakım ve Etiket ekranları; `bakim.js`, `servis.etiketler`",
+        "ne": "Hiç bakım kaydı olmayan ekipmanda gecikme hesaplanamaz; ekran \"geciken yok\" değil \"bilinmiyor\" der ve ilk bakımın nereden girileceğini söyler. Etiket listesi 200 satırda kesilirse \"200 / 432 etiket gösteriliyor\" yazar, devamı düğmeyle gelir. Excel çıktısı hep bütün satırları verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İkisi de 24 Aralık 2026 denetiminde çıktı. Demoda görünmüyordu, çünkü demoda bakım geçmişi doludur ve etiket sayısı azdır.",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "boş veri iyi haber değildir",
+        "toplamı söyle",
+        "Excel'de hepsi"
+      ],
+      "ipuclari": [
+        "Bakım ve Etiket ekranları; `bakim.js`, `servis.etiketler`",
+        "Nabız proje dosyası › Çalışma mantığı",
+        "Hiç bakım kaydı olmayan ekipmanda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz.md",
+          "alinti": "### \"Yok\" ile \"bilinmiyor\" ayrı söylenir"
+        }
+      ]
+    },
+    {
+      "id": "pn-projeler-nabiz-10s",
+      "tur": "senaryo",
+      "soru": "Yeni kurulan depoda yönetici Bakım ekranına bakıyor.",
+      "cevap": "\"Bakımların gecikip gecikmediği bilinmiyor\" yazar; teknisyen kartta \"Planlı bakım yapıldı\" dedikçe takvim işlemeye başlar.",
+      "unite": "projeler-nabiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "boş veri iyi haber değildir",
+        "toplamı söyle",
+        "Excel'de hepsi"
+      ],
+      "ipuclari": [
+        "Bakım ve Etiket ekranları; `bakim.js`, `servis.etiketler`",
+        "Nabız proje dosyası › Çalışma mantığı",
+        "Hiç bakım kaydı olmayan ekipmanda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz.md",
+          "alinti": "### \"Yok\" ile \"bilinmiyor\" ayrı söylenir"
+        }
+      ]
+    },
+    {
+      "id": "pn-projeler-nabiz-11",
+      "tur": "yaz",
       "soru": "Üç servis: Nabız, Arıza Defteri, Nabız Analiz: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır.",
       "ozet": {
         "konu": "Üç servis: Nabız, Arıza Defteri, Nabız Analiz",
-        "arka": "**Ne işe yarar:** Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır.\n\n**Alternatifler:** Tek büyük uygulama: Emanet de aynı arıza verisini okuduğu için veri üç yerde çoğalırdı. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.",
+        "arka": "**Ne işe yarar:** Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır.\n\n**Alternatifler:** Tek büyük uygulama: Nabız Analiz (Python) aynı arıza verisini okur, telefon uygulamasının veritabanına bağlanması gerekirdi. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.",
         "nerede": "",
         "ne": "Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır.",
         "olay": "",
@@ -502,7 +567,7 @@
         "koruma": "",
         "zaman": "",
         "nasil": "",
-        "alternatif": "Tek büyük uygulama: Emanet de aynı arıza verisini okuduğu için veri üç yerde çoğalırdı. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.",
+        "alternatif": "Tek büyük uygulama: Nabız Analiz (Python) aynı arıza verisini okur, telefon uygulamasının veritabanına bağlanması gerekirdi. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.",
         "proje": "",
         "dikkat": "",
         "akis": [
@@ -532,10 +597,10 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-10a",
+      "id": "pn-projeler-nabiz-11a",
       "tur": "mulakatci",
       "soru": "Üç servis: Nabız, Arıza Defteri, Nabız Analiz: başka hangi yollar var, neden bu?",
-      "cevap": "Tek büyük uygulama: Emanet de aynı arıza verisini okuduğu için veri üç yerde çoğalırdı. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.",
+      "cevap": "Tek büyük uygulama: Nabız Analiz (Python) aynı arıza verisini okur, telefon uygulamasının veritabanına bağlanması gerekirdi. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.",
       "unite": "projeler-nabiz",
       "bolum": "Mimari ve teknoloji",
       "anahtar": [
@@ -556,15 +621,15 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-11",
+      "id": "pn-projeler-nabiz-12",
       "tur": "yaz",
       "soru": "Neden giden kutusu ve bağlantısız kontrol?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler ve yeniden denenir. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.",
+      "cevap": "Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler, cevap gelene kadar en çok 60 dakika arayla yeniden denenir. Yalnız Arıza Defteri'nin reddettiği kayıt \"hata\" kalır. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.",
       "ozet": {
         "konu": "Neden giden kutusu ve bağlantısız kontrol?",
-        "arka": "**Nerede:** `server/entegrasyon.js`, `web/app.js`\n\n**Ne işe yarar:** Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler ve yeniden denenir. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.\n\n**Alternatifler:** Anında çağrı (kullanıcı bekler, hata olursa kaybolur), bellekte kuyruk (sunucu yeniden başlayınca silinir).",
+        "arka": "**Nerede:** `server/entegrasyon.js`, `web/app.js`\n\n**Ne işe yarar:** Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler, cevap gelene kadar en çok 60 dakika arayla yeniden denenir. Yalnız Arıza Defteri'nin reddettiği kayıt \"hata\" kalır. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.\n\n**Alternatifler:** Anında çağrı (kullanıcı bekler, hata olursa kaybolur), bellekte kuyruk (sunucu yeniden başlayınca silinir).",
         "nerede": "`server/entegrasyon.js`, `web/app.js`",
-        "ne": "Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler ve yeniden denenir. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.",
+        "ne": "Karşı servis kapalıysa etiket kaybolmaz: gönderilecek kayıt veritabanında sırada bekler, cevap gelene kadar en çok 60 dakika arayla yeniden denenir. Yalnız Arıza Defteri'nin reddettiği kayıt \"hata\" kalır. Telefonda bağlantı yoksa kontrol telefonda saklanır; aynı kayıt iki kez giderse sunucu `istemciId` ile tanır ve ilkini döner.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -597,7 +662,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-11a",
+      "id": "pn-projeler-nabiz-12a",
       "tur": "mulakatci",
       "soru": "Neden giden kutusu ve bağlantısız kontrol?: başka hangi yollar var, neden bu?",
       "cevap": "Anında çağrı (kullanıcı bekler, hata olursa kaybolur), bellekte kuyruk (sunucu yeniden başlayınca silinir).",
@@ -621,7 +686,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-11s",
+      "id": "pn-projeler-nabiz-12s",
       "tur": "senaryo",
       "soru": "Operatör yüksek raf arasında bağlantısız kaldı, iki kez Kaydet'e bastı.",
       "cevap": "Telefonda tek kayıt bekler, bağlantı gelince bir kez yazılır; saat kontrolün bittiği andır.",
@@ -645,7 +710,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-12",
+      "id": "pn-projeler-nabiz-13",
       "tur": "yaz",
       "soru": "Neden Node, SQLite ve düz JavaScript?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kardeş projelerle aynı kalıp: derleme adımı yok, veritabanı paketi yok, tek konteyner. Arayüzde her metin `textContent` ile yazılır, böylece kullanıcı metni kod olarak çalışamaz. Dikkat: Çok sunucuya bölmek gerekirse SQLite yetmez; o gün PostgreSQL'e geçilir.",
@@ -686,7 +751,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-12a",
+      "id": "pn-projeler-nabiz-13a",
       "tur": "mulakatci",
       "soru": "Neden Node, SQLite ve düz JavaScript?: başka hangi yollar var, neden bu?",
       "cevap": "React (bu ekran sayısı için gereksiz derleme), PostgreSQL (tek süreçli küçük yazma yükünde gereksiz).",
@@ -710,7 +775,72 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-13",
+      "id": "pn-projeler-nabiz-14",
+      "tur": "yaz",
+      "soru": "Kurumda tek kurulum: bakım seti: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç uygulamayı tek komutla kurar, anahtarları kendisi üretir ve Nabız'ın öteki ikisine ulaştığını dener. Kurum kendi kodlarını (FRK-12 gibi), arıza türlerini ve vardiya saatlerini Arıza Defteri'nin Tanımlar ekranından girer; Nabız oradan alır. Dikkat: Kontrol maddesinin hazır arıza türü kurumda yoksa uygulama türü sorar. Emniyet etiketi türsüz de açılır; türü bakım ekibi sonra seçer.",
+      "ozet": {
+        "konu": "Kurumda tek kurulum: bakım seti",
+        "arka": "**Nerede:** `kurulum/bakim-seti/kur.sh`\n\n**Ne işe yarar:** Üç uygulamayı tek komutla kurar, anahtarları kendisi üretir ve Nabız'ın öteki ikisine ulaştığını dener. Kurum kendi kodlarını (FRK-12 gibi), arıza türlerini ve vardiya saatlerini Arıza Defteri'nin Tanımlar ekranından girer; Nabız oradan alır.\n\n**Alternatifler:** Üç ayrı kurulum kılavuzu: anahtarlar elle eşleştirilir, biri yanlışsa arıza deftere düşmez ve kimse fark etmez.\n\n**Dikkat:** Kontrol maddesinin hazır arıza türü kurumda yoksa uygulama türü sorar. Emniyet etiketi türsüz de açılır; türü bakım ekibi sonra seçer.",
+        "nerede": "`kurulum/bakim-seti/kur.sh`",
+        "ne": "Üç uygulamayı tek komutla kurar, anahtarları kendisi üretir ve Nabız'ın öteki ikisine ulaştığını dener. Kurum kendi kodlarını (FRK-12 gibi), arıza türlerini ve vardiya saatlerini Arıza Defteri'nin Tanımlar ekranından girer; Nabız oradan alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Üç ayrı kurulum kılavuzu: anahtarlar elle eşleştirilir, biri yanlışsa arıza deftere düşmez ve kimse fark etmez.",
+        "proje": "",
+        "dikkat": "Kontrol maddesinin hazır arıza türü kurumda yoksa uygulama türü sorar. Emniyet etiketi türsüz de açılır; türü bakım ekibi sonra seçer."
+      },
+      "unite": "projeler-nabiz",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek komut",
+        "kendi kodların",
+        "tür sorulur"
+      ],
+      "ipuclari": [
+        "`kurulum/bakim-seti/kur.sh`",
+        "Nabız proje dosyası › Mimari ve teknoloji",
+        "Üç uygulamayı tek komutla kurar,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz.md",
+          "alinti": "### Kurumda tek kurulum: bakım seti"
+        }
+      ]
+    },
+    {
+      "id": "pn-projeler-nabiz-14a",
+      "tur": "mulakatci",
+      "soru": "Kurumda tek kurulum: bakım seti: başka hangi yollar var, neden bu?",
+      "cevap": "Üç ayrı kurulum kılavuzu: anahtarlar elle eşleştirilir, biri yanlışsa arıza deftere düşmez ve kimse fark etmez.",
+      "unite": "projeler-nabiz",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek komut",
+        "kendi kodların",
+        "tür sorulur"
+      ],
+      "ipuclari": [
+        "`kurulum/bakim-seti/kur.sh`",
+        "Nabız proje dosyası › Mimari ve teknoloji",
+        "Üç uygulamayı tek komutla kurar,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz.md",
+          "alinti": "### Kurumda tek kurulum: bakım seti"
+        }
+      ]
+    },
+    {
+      "id": "pn-projeler-nabiz-15",
       "tur": "yaz",
       "soru": "Giriş: neden PIN?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kurumda herkes kişi kodu ve PIN'le girer, kayıt oturumdaki kişiye yazılır. Depo telefonları paylaşılır ve operatörlerin çoğunun kurumsal e-postası yoktur; bu yüzden ilk seçenek SSO değil PIN oldu. Dikkat: Aynı ağdan çok yanlış PIN gelince doğru PIN yine girer; yoksa tek kişinin yanlışları bütün depoyu kilitlerdi.",
@@ -751,7 +881,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-14",
+      "id": "pn-projeler-nabiz-16",
       "tur": "yaz",
       "soru": "Tanımlar ve içe aktarma: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kontrol listeleri ekrandan ya da Excel'den değişir. Kaldırılan madde silinmez, pasif olur: eski kontroller metnini göstermeye devam eder. Dosya önce denenir, tek satır hatalıysa hiçbir şey yazılmaz. Senin projelerinde: Dosya okuma ortak çatının ilk paketinden gelir: Türkçe Excel'in Windows-1254 dosyası bozulmaz, hata Excel'deki satır numarasını söyler.",
@@ -798,7 +928,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-15",
+      "id": "pn-projeler-nabiz-17",
       "tur": "yaz",
       "soru": "Testler ve yük: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birim ve API testleri kuralları, tarayıcı testleri gerçek akışı dener; ekran testleri aynı sayının her ekranda aynı olduğunu denetler. Gece yük testi 1000 kişiyi diğer projelerle birlikte çalıştırır. Senin projelerinde: Kapasite hatası denetimde bulundu: istek sınırı IP başınaydı, tek depodan çıkan 15 telefon birbirini engelliyordu. Girişli kullanıcı artık kendi oturumuyla sınırlanır.",
@@ -839,7 +969,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-16",
+      "id": "pn-projeler-nabiz-18",
       "tur": "yaz",
       "soru": "Sınırlar ve sonraki adımlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "iPhone'da denenmedi. Teknisyene \"sana iş atandı\" bildirimi yok; yalnız mühendislik yöneticisine sabah özeti gider. Tek depo varsayılır. Aynı forklift için Zimmet'te ikinci bir vardiya başı listesi var; tek listeye inmesi konuşulacak.",
@@ -881,7 +1011,7 @@
       ]
     },
     {
-      "id": "pn-projeler-nabiz-16s",
+      "id": "pn-projeler-nabiz-18s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"gerçek depoda kullanılıyor mu?\" diyor.",
       "cevap": "Hayır, veri sentetik ve bunu söylüyorum. Gerçek olan, kuralların sahadan gelmesi ve benim denememle değişmesi.",

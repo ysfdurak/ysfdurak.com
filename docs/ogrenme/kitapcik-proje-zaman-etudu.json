@@ -1,0 +1,918 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Video İş Etüdü proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-zaman-etudu",
+      "ad": "Video İş Etüdü proje dosyası",
+      "giris": "Video İş Etüdü (eski adı Video Zaman Etüdü) videodaki iş adımlarını ölçer, standart süreyi hesaplar ve sonucu Excel'e yazar. Tarayıcı ve Windows sürümü vardır; ikisi aynı hesabı yapar. Kaynaklar: video-zaman-etudu `docs/PROJE.md`, `docs/MULAKAT.md`, `RELEASE_NOTES.md`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pv-projeler-zaman-etudu-01",
+      "tur": "yaz",
+      "soru": "Video İş Etüdü tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Solda video, sağda adım düğmeleri. Başla dersin, adım bitince Ölç'e basarsın; süre yazılır ve sıradaki adıma geçilir. Zaman çizgisinde hangi aralığın hangi adıma ait olduğu renkle görünür.",
+      "ozet": {
+        "konu": "Video İş Etüdü tek ekranda",
+        "arka": "**Nerede:** zaman-etudu.ysfdurak.com → Hazır sonucu gör → 3 Ölçüm\n\n**Ne işe yarar:** Solda video, sağda adım düğmeleri. Başla dersin, adım bitince Ölç'e basarsın; süre yazılır ve sıradaki adıma geçilir. Zaman çizgisinde hangi aralığın hangi adıma ait olduğu renkle görünür.",
+        "nerede": "zaman-etudu.ysfdurak.com → Hazır sonucu gör → 3 Ölçüm",
+        "ne": "Solda video, sağda adım düğmeleri. Başla dersin, adım bitince Ölç'e basarsın; süre yazılır ve sıradaki adıma geçilir. Zaman çizgisinde hangi aralığın hangi adıma ait olduğu renkle görünür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zaman-etudu/olcum.webp",
+            "alt": "Ölçüm ekranı: video, renkli zaman çizgisi ve adım düğmeleri"
+          }
+        ],
+        "sayilar": [
+          [
+            "Sürüm",
+            "2 (tarayıcı ve Windows)"
+          ],
+          [
+            "Tarayıcı testi",
+            "319"
+          ],
+          [
+            "Ortak hesap örneği",
+            "61"
+          ],
+          [
+            "Paket senaryosu",
+            "86"
+          ]
+        ]
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "video",
+        "Başla",
+        "Ölç",
+        "adım düğmesi"
+      ],
+      "ipuclari": [
+        "zaman-etudu.ysfdurak.com → Hazır sonucu gör → 3 Ölçüm",
+        "Video İş Etüdü proje dosyası › Bir bakışta",
+        "Solda video, sağda adım düğmeleri.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Video İş Etüdü tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kronometreyle ölçerken kaçırdığın adım geri gelmez. Videoda aynı anı yeniden izlersin, ikinci bir kişi aynı görüntüyü ölçebilir. Süreler Excel'e elle taşınmaz.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Kronometreyle ölçerken kaçırdığın adım geri gelmez. Videoda aynı anı yeniden izlersin, ikinci bir kişi aynı görüntüyü ölçebilir. Süreler Excel'e elle taşınmaz.\n\n**Alternatifler:** Kronometre ve kâğıt (hızlı başlar, kontrol edilemez), video oynatıcıyla Excel (her süreyi elle yazarsın), ücretli etüt programları (lisans ve kurulum ister).",
+        "nerede": "",
+        "ne": "Kronometreyle ölçerken kaçırdığın adım geri gelmez. Videoda aynı anı yeniden izlersin, ikinci bir kişi aynı görüntüyü ölçebilir. Süreler Excel'e elle taşınmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kronometre ve kâğıt (hızlı başlar, kontrol edilemez), video oynatıcıyla Excel (her süreyi elle yazarsın), ücretli etüt programları (lisans ve kurulum ister).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yeniden izleme",
+        "ikinci göz",
+        "elle taşıma yok"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Kronometreyle ölçerken kaçırdığın adım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-02a",
+      "tur": "mulakatci",
+      "soru": "Hangi sorunu çözüyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Kronometre ve kâğıt (hızlı başlar, kontrol edilemez), video oynatıcıyla Excel (her süreyi elle yazarsın), ücretli etüt programları (lisans ve kurulum ister).",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yeniden izleme",
+        "ikinci göz",
+        "elle taşıma yok"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Kronometreyle ölçerken kaçırdığın adım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-03",
+      "tur": "yaz",
+      "soru": "Kimin için ve akış: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İş etüdü yapan mühendis ve süreç geliştirmeci için. Sekmeler işin sırasını izler.",
+      "ozet": {
+        "konu": "Kimin için ve akış",
+        "arka": "**Ne işe yarar:** İş etüdü yapan mühendis ve süreç geliştirmeci için. Sekmeler işin sırasını izler.",
+        "nerede": "",
+        "ne": "İş etüdü yapan mühendis ve süreç geliştirmeci için. Sekmeler işin sırasını izler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zaman-etudu/acilis.webp",
+            "alt": "Açılış: hazır sonucu gör ya da kendi videonu ölç"
+          }
+        ],
+        "akis": [
+          "Etüdü aç",
+          "adımları ve bitiş anlarını yaz",
+          "videoyu ölç",
+          "tempo ve toleransı gir",
+          "sonuca bak",
+          "Excel ya da PDF al",
+          "iyileştir",
+          "yeniden ölç"
+        ]
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün",
+      "anahtar": [
+        "beş sekme",
+        "hazır sonuç",
+        "önce ve sonra"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Video İş Etüdü proje dosyası › Ürün",
+        "İş etüdü yapan mühendis ve süreç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Kimin için ve akış"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-04",
+      "tur": "yaz",
+      "soru": "Bitiş anını neden yazıyoruz?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Etiketi hazırla\" ne zaman biter? Biri etiketi eline alınca, öteki pakete değince durursa iki farklı süre çıkar. Tanım sekmesinde her adımın bitiş anı yazılır: \"eller etiketle pakete inince biter\".",
+      "ozet": {
+        "konu": "Bitiş anını neden yazıyoruz?",
+        "arka": "**Ne işe yarar:** \"Etiketi hazırla\" ne zaman biter? Biri etiketi eline alınca, öteki pakete değince durursa iki farklı süre çıkar. Tanım sekmesinde her adımın bitiş anı yazılır: \"eller etiketle pakete inince biter\".",
+        "nerede": "",
+        "ne": "\"Etiketi hazırla\" ne zaman biter? Biri etiketi eline alınca, öteki pakete değince durursa iki farklı süre çıkar. Tanım sekmesinde her adımın bitiş anı yazılır: \"eller etiketle pakete inince biter\".",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zaman-etudu/tanim.webp",
+            "alt": "Tanım: adımlar, sınıfları ve bitiş anları"
+          }
+        ]
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün",
+      "anahtar": [
+        "bitiş anı",
+        "ortak tanım",
+        "iki gözlemci"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Video İş Etüdü proje dosyası › Ürün",
+        "\"Etiketi hazırla\" ne zaman biter? Biri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Bitiş anını neden yazıyoruz?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-04s",
+      "tur": "senaryo",
+      "soru": "İki kişi aynı videoyu ölçtü, bir adımda %30 fark çıktı. Kim yanlış?",
+      "cevap": "Önce kişiye değil tanıma bak. Bitiş anı yazılı mı, ikisi aynı kareyi mi anlıyor? Tarayıcı sürümündeki iki gözlemci karşılaştırması farkın hangi adımda olduğunu ve o adımın tanımını gösterir.",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün",
+      "anahtar": [
+        "bitiş anı",
+        "ortak tanım",
+        "iki gözlemci"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün",
+        "Video İş Etüdü proje dosyası › Ürün",
+        "\"Etiketi hazırla\" ne zaman biter? Biri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Bitiş anını neden yazıyoruz?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-05",
+      "tur": "yaz",
+      "soru": "Süre nereden okunur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Duvar saatinden değil, videonun kendi zamanından. Videoyu durdursan da yarı hızda oynatsan da süre bozulmaz.",
+      "ozet": {
+        "konu": "Süre nereden okunur?",
+        "arka": "**Ne işe yarar:** Duvar saatinden değil, videonun kendi zamanından. Videoyu durdursan da yarı hızda oynatsan da süre bozulmaz.",
+        "nerede": "",
+        "ne": "Duvar saatinden değil, videonun kendi zamanından. Videoyu durdursan da yarı hızda oynatsan da süre bozulmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "video zamanı",
+        "yavaş oynatma",
+        "duraklatma"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Duvar saatinden değil, videonun kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Süre nereden okunur?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-06",
+      "tur": "yaz",
+      "soru": "Standart süre: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ölçülen süre tempoyla düzeltilir: normal süre. Üstüne dinlenme ve gecikme payı eklenir: standart süre. Hazır örnekte çevrim başına 9,258 saniye çıkar.",
+      "ozet": {
+        "konu": "Standart süre",
+        "arka": "**Nerede:** 4 Analiz → Özet\n\n**Ne işe yarar:** Ölçülen süre tempoyla düzeltilir: normal süre. Üstüne dinlenme ve gecikme payı eklenir: standart süre. Hazır örnekte çevrim başına 9,258 saniye çıkar.",
+        "nerede": "4 Analiz → Özet",
+        "ne": "Ölçülen süre tempoyla düzeltilir: normal süre. Üstüne dinlenme ve gecikme payı eklenir: standart süre. Hazır örnekte çevrim başına 9,258 saniye çıkar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zaman-etudu/analiz.webp",
+            "alt": "Analiz: standart süre, kapasite ve hangi adımın kaç ölçüm daha istediği"
+          }
+        ]
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tempo",
+        "normal süre",
+        "tolerans",
+        "standart süre"
+      ],
+      "ipuclari": [
+        "4 Analiz → Özet",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Ölçülen süre tempoyla düzeltilir:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Standart süre"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-06s",
+      "tur": "senaryo",
+      "soru": "Operatör çok hızlı çalışıyordu, ölçtüğün süreyi aynen hedef yapar mısın?",
+      "cevap": "Hayır. Tempoyu %100'ün üstünde girersin, normal süre uzar. Yoksa ortalama hızdaki çalışan hedefi hiç tutamaz.",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tempo",
+        "normal süre",
+        "tolerans",
+        "standart süre"
+      ],
+      "ipuclari": [
+        "4 Analiz → Özet",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Ölçülen süre tempoyla düzeltilir:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Standart süre"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-07",
+      "tur": "yaz",
+      "soru": "Kaç ölçüm yeter?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Süreler birbirine yakınsa az ölçüm yeter, dağınıksa çok gerekir. Program her adım için gereken sayıyı yazar. Hazır örnekte iki çevrim var ve dört adımın hiçbiri yeterli değil; ekran bunu gizlemez.",
+      "ozet": {
+        "konu": "Kaç ölçüm yeter?",
+        "arka": "**Ne işe yarar:** Süreler birbirine yakınsa az ölçüm yeter, dağınıksa çok gerekir. Program her adım için gereken sayıyı yazar. Hazır örnekte iki çevrim var ve dört adımın hiçbiri yeterli değil; ekran bunu gizlemez.\n\n**Alternatifler:** Süreye göre hazır tablo (General Electric). O da yanında gösterilir ama kararı verinin dağılımı verir.",
+        "nerede": "",
+        "ne": "Süreler birbirine yakınsa az ölçüm yeter, dağınıksa çok gerekir. Program her adım için gereken sayıyı yazar. Hazır örnekte iki çevrim var ve dört adımın hiçbiri yeterli değil; ekran bunu gizlemez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Süreye göre hazır tablo (General Electric). O da yanında gösterilir ama kararı verinin dağılımı verir.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dağılım",
+        "güven",
+        "ön sonuç"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Süreler birbirine yakınsa az ölçüm…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Kaç ölçüm yeter?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-07a",
+      "tur": "mulakatci",
+      "soru": "Kaç ölçüm yeter?: başka hangi yollar var, neden bu?",
+      "cevap": "Süreye göre hazır tablo (General Electric). O da yanında gösterilir ama kararı verinin dağılımı verir.",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dağılım",
+        "güven",
+        "ön sonuç"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Süreler birbirine yakınsa az ölçüm…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Kaç ölçüm yeter?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-08",
+      "tur": "yaz",
+      "soru": "Kayıp mı, hata mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Forklift beklemek kayıptır: standart süreye girmez ama israf olarak görünür. Yanlış tuşa basmak hatadır: hiçbir hesaba girmez, yalnız listede kalır.",
+      "ozet": {
+        "konu": "Kayıp mı, hata mı?",
+        "arka": "**Ne işe yarar:** Forklift beklemek kayıptır: standart süreye girmez ama israf olarak görünür. Yanlış tuşa basmak hatadır: hiçbir hesaba girmez, yalnız listede kalır.",
+        "nerede": "",
+        "ne": "Forklift beklemek kayıptır: standart süreye girmez ama israf olarak görünür. Yanlış tuşa basmak hatadır: hiçbir hesaba girmez, yalnız listede kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kayıp israfta sayılır",
+        "hata sayılmaz"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Forklift beklemek kayıptır: standart…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Kayıp mı, hata mı?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-09",
+      "tur": "yaz",
+      "soru": "Hat dengeleme: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Adımları istasyonlara dağıtır, en yüklü istasyonu gösterir. Makine süresi operatör yüküne yazılmaz: presin 40 saniyesi için ikinci operatör işe yaramaz.",
+      "ozet": {
+        "konu": "Hat dengeleme",
+        "arka": "**Nerede:** 5 İyileştirme → Hat dengeleme\n\n**Ne işe yarar:** Adımları istasyonlara dağıtır, en yüklü istasyonu gösterir. Makine süresi operatör yüküne yazılmaz: presin 40 saniyesi için ikinci operatör işe yaramaz.",
+        "nerede": "5 İyileştirme → Hat dengeleme",
+        "ne": "Adımları istasyonlara dağıtır, en yüklü istasyonu gösterir. Makine süresi operatör yüküne yazılmaz: presin 40 saniyesi için ikinci operatör işe yaramaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "zaman-etudu/hat-dengeleme.webp",
+            "alt": "Hat dengeleme: istasyon yükleri, darboğaz ve denge verimi"
+          }
+        ]
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "istasyon yükü",
+        "takt",
+        "makine ayrı"
+      ],
+      "ipuclari": [
+        "5 İyileştirme → Hat dengeleme",
+        "Video İş Etüdü proje dosyası › Çalışma mantığı",
+        "Adımları istasyonlara dağıtır, en…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Hat dengeleme"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-10",
+      "tur": "yaz",
+      "soru": "Neden iki sürüm?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tarayıcı sürümü kurulumsuz açılır. Windows sürümü internetsiz bilgisayarda çalışır ve kayıtları tek dosyada tutar. Bir etüt birinde başlar, ötekinde açılır. Dikkat: Hesap kuralı iki dilde yazılıdır. Değişiklik iki yerde yapılır; ortak örnekler farkı yakalar.",
+      "ozet": {
+        "konu": "Neden iki sürüm?",
+        "arka": "**Ne işe yarar:** Tarayıcı sürümü kurulumsuz açılır. Windows sürümü internetsiz bilgisayarda çalışır ve kayıtları tek dosyada tutar. Bir etüt birinde başlar, ötekinde açılır.\n\n**Alternatifler:** Tek sürüm: ya kurulum izni gerekirdi ya da çevrimdışı kullanım zayıf kalırdı.\n\n**Dikkat:** Hesap kuralı iki dilde yazılıdır. Değişiklik iki yerde yapılır; ortak örnekler farkı yakalar.",
+        "nerede": "",
+        "ne": "Tarayıcı sürümü kurulumsuz açılır. Windows sürümü internetsiz bilgisayarda çalışır ve kayıtları tek dosyada tutar. Bir etüt birinde başlar, ötekinde açılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tek sürüm: ya kurulum izni gerekirdi ya da çevrimdışı kullanım zayıf kalırdı.",
+        "proje": "",
+        "dikkat": "Hesap kuralı iki dilde yazılıdır. Değişiklik iki yerde yapılır; ortak örnekler farkı yakalar."
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kurulumsuz",
+        "internetsiz",
+        "ortak dosya biçimi"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Tarayıcı sürümü kurulumsuz açılır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Neden iki sürüm?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-10a",
+      "tur": "mulakatci",
+      "soru": "Neden iki sürüm?: başka hangi yollar var, neden bu?",
+      "cevap": "Tek sürüm: ya kurulum izni gerekirdi ya da çevrimdışı kullanım zayıf kalırdı.",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kurulumsuz",
+        "internetsiz",
+        "ortak dosya biçimi"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Tarayıcı sürümü kurulumsuz açılır.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Neden iki sürüm?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-11",
+      "tur": "yaz",
+      "soru": "İki sürüm aynı sonucu nasıl veriyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı ürünü iki tartıda tartmak gibi: 61 örnek etüt iki tarafta da hesaplanır, sonuçlar karşılaştırılır. Biri saparsa gönderim durur.",
+      "ozet": {
+        "konu": "İki sürüm aynı sonucu nasıl veriyor?",
+        "arka": "**Ne işe yarar:** Aynı ürünü iki tartıda tartmak gibi: 61 örnek etüt iki tarafta da hesaplanır, sonuçlar karşılaştırılır. Biri saparsa gönderim durur.",
+        "nerede": "",
+        "ne": "Aynı ürünü iki tartıda tartmak gibi: 61 örnek etüt iki tarafta da hesaplanır, sonuçlar karşılaştırılır. Biri saparsa gönderim durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ortak örnek",
+        "eşdeğerlik testi"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Aynı ürünü iki tartıda tartmak gibi:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### İki sürüm aynı sonucu nasıl veriyor?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-12",
+      "tur": "yaz",
+      "soru": "Video neden bilgisayardan çıkmıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Video çalışanı gösterir. Program videoyu yüklemez, etüt dosyasına da koymaz. Paylaşırken yalnız süreler, adımlar ve video dosyasının adı gider.",
+      "ozet": {
+        "konu": "Video neden bilgisayardan çıkmıyor?",
+        "arka": "**Ne işe yarar:** Video çalışanı gösterir. Program videoyu yüklemez, etüt dosyasına da koymaz. Paylaşırken yalnız süreler, adımlar ve video dosyasının adı gider.\n\n**Alternatifler:** Videoyu sunucuda saklamak ortak çalışmayı kolaylaştırırdı; ama kim izleyebilir, ne zaman silinir soruları doğardı.",
+        "nerede": "",
+        "ne": "Video çalışanı gösterir. Program videoyu yüklemez, etüt dosyasına da koymaz. Paylaşırken yalnız süreler, adımlar ve video dosyasının adı gider.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Videoyu sunucuda saklamak ortak çalışmayı kolaylaştırırdı; ama kim izleyebilir, ne zaman silinir soruları doğardı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "yerelde kalır",
+        "dosyada video yok"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video çalışanı gösterir. Program…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Video neden bilgisayardan çıkmıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-12a",
+      "tur": "mulakatci",
+      "soru": "Video neden bilgisayardan çıkmıyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Videoyu sunucuda saklamak ortak çalışmayı kolaylaştırırdı; ama kim izleyebilir, ne zaman silinir soruları doğardı.",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "yerelde kalır",
+        "dosyada video yok"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video İş Etüdü proje dosyası › Mimari ve teknoloji",
+        "Video çalışanı gösterir. Program…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Video neden bilgisayardan çıkmıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-13",
+      "tur": "yaz",
+      "soru": "Onaylı etüt değişirse: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Onaylı etüt kilitlenmez. Süreyi değiştiren ilk işlemde bir kez sorulur; evet dersen onay kalkar, kimin onayladığı ve neden kalktığı nota yazılır.",
+      "ozet": {
+        "konu": "Onaylı etüt değişirse",
+        "arka": "**Ne işe yarar:** Onaylı etüt kilitlenmez. Süreyi değiştiren ilk işlemde bir kez sorulur; evet dersen onay kalkar, kimin onayladığı ve neden kalktığı nota yazılır.\n\n**Alternatifler:** Tam kilit (küçük düzeltmede akışı keser), yalnız not düşmek (onaylı rapordaki sayı ekrandakinden ayrılır).",
+        "nerede": "",
+        "ne": "Onaylı etüt kilitlenmez. Süreyi değiştiren ilk işlemde bir kez sorulur; evet dersen onay kalkar, kimin onayladığı ve neden kalktığı nota yazılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tam kilit (küçük düzeltmede akışı keser), yalnız not düşmek (onaylı rapordaki sayı ekrandakinden ayrılır).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "soruyla onay kaldırma",
+        "iz kalır"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Onaylı etüt kilitlenmez. Süreyi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Onaylı etüt değişirse"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-13a",
+      "tur": "mulakatci",
+      "soru": "Onaylı etüt değişirse: başka hangi yollar var, neden bu?",
+      "cevap": "Tam kilit (küçük düzeltmede akışı keser), yalnız not düşmek (onaylı rapordaki sayı ekrandakinden ayrılır).",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "soruyla onay kaldırma",
+        "iz kalır"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Onaylı etüt kilitlenmez. Süreyi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Onaylı etüt değişirse"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-14",
+      "tur": "yaz",
+      "soru": "Yedek ve dolu depo: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Etütler tarayıcıda durur; tarayıcı verisi silinirse gider. Tümünü yedekle hepsini tek dosyaya alır. Tarayıcının yeri dolarsa program bunu söyler ve yedek almayı önerir. Dikkat: Bir zamanlar 1.001 etütlük yedek alınıyor ama açılmıyordu. Bugün alırken ve açarken sınır aynı: 10.000.",
+      "ozet": {
+        "konu": "Yedek ve dolu depo",
+        "arka": "**Ne işe yarar:** Etütler tarayıcıda durur; tarayıcı verisi silinirse gider. Tümünü yedekle hepsini tek dosyaya alır. Tarayıcının yeri dolarsa program bunu söyler ve yedek almayı önerir.\n\n**Dikkat:** Bir zamanlar 1.001 etütlük yedek alınıyor ama açılmıyordu. Bugün alırken ve açarken sınır aynı: 10.000.",
+        "nerede": "",
+        "ne": "Etütler tarayıcıda durur; tarayıcı verisi silinirse gider. Tümünü yedekle hepsini tek dosyaya alır. Tarayıcının yeri dolarsa program bunu söyler ve yedek almayı önerir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bir zamanlar 1.001 etütlük yedek alınıyor ama açılmıyordu. Bugün alırken ve açarken sınır aynı: 10.000."
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tarayıcıda durur",
+        "düzenli yedek",
+        "önce yedek sonra silme"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Etütler tarayıcıda durur; tarayıcı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Yedek ve dolu depo"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-14s",
+      "tur": "senaryo",
+      "soru": "\"Kayıt saklanamadı: yer dolu\" yazısını gördün. İlk ne yaparsın?",
+      "cevap": "Şimdi yedek al'a basarsın; yedekte ekrandaki son hâl de vardır. Sonra eski etütleri silip yer açarsın. Sayfayı önce kapatırsan son değişiklik gider.",
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tarayıcıda durur",
+        "düzenli yedek",
+        "önce yedek sonra silme"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Video İş Etüdü proje dosyası › Ürün kararları",
+        "Etütler tarayıcıda durur; tarayıcı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Yedek ve dolu depo"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-15",
+      "tur": "yaz",
+      "soru": "Hesap neye göre doğru?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kitaptaki çözümlü örnekle karşılaştırıldı: Heizer ve Render'ın etüdü 15,36 ve 18,07 dakika, program da aynısını buldu. İstatistik değerleri basılı tablolarla sınanır.",
+      "ozet": {
+        "konu": "Hesap neye göre doğru?",
+        "arka": "**Ne işe yarar:** Kitaptaki çözümlü örnekle karşılaştırıldı: Heizer ve Render'ın etüdü 15,36 ve 18,07 dakika, program da aynısını buldu. İstatistik değerleri basılı tablolarla sınanır.",
+        "nerede": "",
+        "ne": "Kitaptaki çözümlü örnekle karşılaştırıldı: Heizer ve Render'ın etüdü 15,36 ve 18,07 dakika, program da aynısını buldu. İstatistik değerleri basılı tablolarla sınanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kitap örneği",
+        "basılı tablo"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Kalite",
+        "Video İş Etüdü proje dosyası › Kalite",
+        "Kitaptaki çözümlü örnekle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Hesap neye göre doğru?"
+        }
+      ]
+    },
+    {
+      "id": "pv-projeler-zaman-etudu-16",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir iş etüdü uzmanı yöntemi henüz incelemedi. Aynı videoyu iki kişinin bağımsız ölçtüğü bir deneme yapılmadı. Birlikte düzenleme yok; paylaşım dosyayladır. Dikkat: Çekimden önce çalışanı bilgilendir. Sonuç kişiyi değerlendirmek için değil, işi düzeltmek içindir.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Bir iş etüdü uzmanı yöntemi henüz incelemedi. Aynı videoyu iki kişinin bağımsız ölçtüğü bir deneme yapılmadı. Birlikte düzenleme yok; paylaşım dosyayladır.\n\n**Dikkat:** Çekimden önce çalışanı bilgilendir. Sonuç kişiyi değerlendirmek için değil, işi düzeltmek içindir.",
+        "nerede": "",
+        "ne": "Bir iş etüdü uzmanı yöntemi henüz incelemedi. Aynı videoyu iki kişinin bağımsız ölçtüğü bir deneme yapılmadı. Birlikte düzenleme yok; paylaşım dosyayladır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Çekimden önce çalışanı bilgilendir. Sonuç kişiyi değerlendirmek için değil, işi düzeltmek içindir."
+      },
+      "unite": "projeler-zaman-etudu",
+      "bolum": "Kalite",
+      "anahtar": [
+        "uzman incelemesi bekliyor",
+        "tek kullanıcı",
+        "çekim öncesi bilgilendirme"
+      ],
+      "ipuclari": [
+        "Video İş Etüdü proje dosyası › Kalite",
+        "Video İş Etüdü proje dosyası › Kalite",
+        "Bir iş etüdü uzmanı yöntemi henüz…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zaman-etudu.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

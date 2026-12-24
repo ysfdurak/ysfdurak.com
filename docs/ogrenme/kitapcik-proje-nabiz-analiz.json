@@ -1,0 +1,899 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Nabız Analiz proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-nabiz-analiz",
+      "ad": "Nabız Analiz proje dosyası",
+      "giris": "Nabız Analiz, arıza kayıtlarından iki soruya cevap veren bir iç servistir: bu arıza bakımla önlenir mi, bakım kaç günde bir yapılmalı? Kendi ekranı yoktur; sonuçları Nabız'ın Bakım ekranında ve A3 taslaklarında görünür. Kaynaklar: nabiz-analiz `docs/PROJE.md`, `docs/KIYAS.md`, `analiz/guvenilirlik.py`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pna-projeler-nabiz-analiz-01",
+      "tur": "yaz",
+      "soru": "Nabız Analiz tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ekipman tipi başına şimdiki bakım aralığını, önerileni ve gerekçesini gösterir. Altında her arıza türünün aşınma mı, rastgele mi olduğu yazar.",
+      "ozet": {
+        "konu": "Nabız Analiz tek ekranda",
+        "arka": "**Nerede:** nabiz.ysfdurak.com → Bakım\n\n**Ne işe yarar:** Ekipman tipi başına şimdiki bakım aralığını, önerileni ve gerekçesini gösterir. Altında her arıza türünün aşınma mı, rastgele mi olduğu yazar.",
+        "nerede": "nabiz.ysfdurak.com → Bakım",
+        "ne": "Ekipman tipi başına şimdiki bakım aralığını, önerileni ve gerekçesini gösterir. Altında her arıza türünün aşınma mı, rastgele mi olduğu yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "nabiz-analiz/aralik.webp",
+            "alt": "Bakım aralığı önerisi: forklift uzatılabilir, sorter sıklaştırılmalı"
+          }
+        ],
+        "sayilar": [
+          [
+            "Veri dönemi",
+            "3 yıl (1.095 gün)"
+          ],
+          [
+            "Sınıf için en az arıza",
+            "8"
+          ],
+          [
+            "Güven aralığı",
+            "%90"
+          ],
+          [
+            "Arama sınırı",
+            "7–180 gün"
+          ]
+        ]
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "bakım aralığı",
+        "aşınma ya da rastgele",
+        "ekranı Nabız'da"
+      ],
+      "ipuclari": [
+        "nabiz.ysfdurak.com → Bakım",
+        "Nabız Analiz proje dosyası › Bir bakışta",
+        "Ekipman tipi başına şimdiki bakım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Nabız Analiz tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depoda planlı bakım \"her forklift 30 günde bir\" diye yapılır. Ama her arıza bakımla önlenmez. Sensör arızası için bakımı sıklaştırmak yalnız duruş ekler; aşınan zincirde seyreltmek arızayı artırır.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Depoda planlı bakım \"her forklift 30 günde bir\" diye yapılır. Ama her arıza bakımla önlenmez. Sensör arızası için bakımı sıklaştırmak yalnız duruş ekler; aşınan zincirde seyreltmek arızayı artırır.",
+        "nerede": "",
+        "ne": "Depoda planlı bakım \"her forklift 30 günde bir\" diye yapılır. Ama her arıza bakımla önlenmez. Sensör arızası için bakımı sıklaştırmak yalnız duruş ekler; aşınan zincirde seyreltmek arızayı artırır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Ürün",
+      "anahtar": [
+        "her arıza bakımla önlenmez",
+        "gereksiz duruş"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Ürün",
+        "Nabız Analiz proje dosyası › Ürün",
+        "Depoda planlı bakım \"her forklift 30…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-02s",
+      "tur": "senaryo",
+      "soru": "Bakım yöneticisi \"reach truck çok bozuluyor, bakımı 15 güne indirelim\" diyor.",
+      "cevap": "Önce arıza türüne bakılır. Çoğu rastgele türdense sık bakım işe yaramaz; kontrol listesi ve kök neden gerekir.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Ürün",
+      "anahtar": [
+        "her arıza bakımla önlenmez",
+        "gereksiz duruş"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Ürün",
+        "Nabız Analiz proje dosyası › Ürün",
+        "Depoda planlı bakım \"her forklift 30…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-03",
+      "tur": "yaz",
+      "soru": "Kimin için?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Mühendislik yöneticisi ve bakım planlayan kişi içindir. Operatör bu servisi hiç görmez.",
+      "ozet": {
+        "konu": "Kimin için?",
+        "arka": "**Ne işe yarar:** Mühendislik yöneticisi ve bakım planlayan kişi içindir. Operatör bu servisi hiç görmez.",
+        "nerede": "",
+        "ne": "Mühendislik yöneticisi ve bakım planlayan kişi içindir. Operatör bu servisi hiç görmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "nabiz-analiz/a3.webp",
+            "alt": "A3 taslağı: 4. ve 6. kutuda analizin sonucu hazır gelir"
+          }
+        ],
+        "akis": [
+          "Arıza Defteri kayıtları",
+          "Nabız Analiz hesabı",
+          "Nabız Bakım ekranı",
+          "A3 taslağı",
+          "ekibin kararı"
+        ]
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Ürün",
+      "anahtar": [
+        "karar destek",
+        "A3 taslağı"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Ürün",
+        "Nabız Analiz proje dosyası › Ürün",
+        "Mühendislik yöneticisi ve bakım…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Kimin için?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-04",
+      "tur": "yaz",
+      "soru": "β nedir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "β (beta), bakımdan uzaklaştıkça arızanın sıklaşıp sıklaşmadığını söyleyen sayıdır. 1'den büyükse aşınma: planlı bakım önler. 1 civarıysa rastgele: bakım sıklığı etkilemez. 1'den küçükse arıza bakımdan hemen sonra çıkıyordur; bakım işinin kalitesine bakılır.",
+      "ozet": {
+        "konu": "β nedir?",
+        "arka": "**Nerede:** `analiz/guvenilirlik.py`\n\n**Ne işe yarar:** β (beta), bakımdan uzaklaştıkça arızanın sıklaşıp sıklaşmadığını söyleyen sayıdır. 1'den büyükse aşınma: planlı bakım önler. 1 civarıysa rastgele: bakım sıklığı etkilemez. 1'den küçükse arıza bakımdan hemen sonra çıkıyordur; bakım işinin kalitesine bakılır.",
+        "nerede": "`analiz/guvenilirlik.py`",
+        "ne": "β (beta), bakımdan uzaklaştıkça arızanın sıklaşıp sıklaşmadığını söyleyen sayıdır. 1'den büyükse aşınma: planlı bakım önler. 1 civarıysa rastgele: bakım sıklığı etkilemez. 1'den küçükse arıza bakımdan hemen sonra çıkıyordur; bakım işinin kalitesine bakılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "nabiz-analiz/turler.webp",
+            "alt": "Arıza türleri: nokta β tahmini, çizgi güven aralığı, kesik çizgi β = 1"
+          }
+        ]
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aşınma",
+        "rastgele",
+        "erken dönem"
+      ],
+      "ipuclari": [
+        "`analiz/guvenilirlik.py`",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "β (beta), bakımdan uzaklaştıkça…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### β nedir?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-04s",
+      "tur": "senaryo",
+      "soru": "Streçte gerginlik ayarı β 0,61 çıktı.",
+      "cevap": "Bakımdan hemen sonra bozuluyor demektir: bakım sonrası ayar kontrolü eklenir, bakım sıklaştırılmaz.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aşınma",
+        "rastgele",
+        "erken dönem"
+      ],
+      "ipuclari": [
+        "`analiz/guvenilirlik.py`",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "β (beta), bakımdan uzaklaştıkça…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### β nedir?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-05",
+      "tur": "yaz",
+      "soru": "Neden Weibull değil?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Weibull bir parçanın ömrünü anlatır: bozulur, yenisi takılır, saat sıfırlanır. Forkliftin hortumu değişince forklift gençleşmez. Saati sıfırlayan şey planlı bakımdır. Bu yüzden onarılan ekipmana uygun olan güç yasası süreci (Crow-AMSAA) kullanılır.",
+      "ozet": {
+        "konu": "Neden Weibull değil?",
+        "arka": "**Ne işe yarar:** Weibull bir parçanın ömrünü anlatır: bozulur, yenisi takılır, saat sıfırlanır. Forkliftin hortumu değişince forklift gençleşmez. Saati sıfırlayan şey planlı bakımdır. Bu yüzden onarılan ekipmana uygun olan güç yasası süreci (Crow-AMSAA) kullanılır.\n\n**Alternatifler:** Arızalar arası süreye Weibull uydurmak: sık yapılır, onarılan ekipmanda yanlış modeldir.",
+        "nerede": "",
+        "ne": "Weibull bir parçanın ömrünü anlatır: bozulur, yenisi takılır, saat sıfırlanır. Forkliftin hortumu değişince forklift gençleşmez. Saati sıfırlayan şey planlı bakımdır. Bu yüzden onarılan ekipmana uygun olan güç yasası süreci (Crow-AMSAA) kullanılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Arızalar arası süreye Weibull uydurmak: sık yapılır, onarılan ekipmanda yanlış modeldir.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "onarılır yenilenmez",
+        "saat bakımda sıfırlanır"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Weibull bir parçanın ömrünü anlatır:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Neden Weibull değil?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-05a",
+      "tur": "mulakatci",
+      "soru": "Neden Weibull değil?: başka hangi yollar var, neden bu?",
+      "cevap": "Arızalar arası süreye Weibull uydurmak: sık yapılır, onarılan ekipmanda yanlış modeldir.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "onarılır yenilenmez",
+        "saat bakımda sıfırlanır"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Weibull bir parçanın ömrünü anlatır:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Neden Weibull değil?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-06",
+      "tur": "yaz",
+      "soru": "Karar sayıya değil aralığa bakar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "β = 1,14 bulmak \"aşınma var\" demek değildir. %90 güven aralığı 1'i kesiyorsa tür rastgele sayılır. 8'den az arızada sınıf hiç verilmez, \"yetersiz\" yazar. Dikkat: 3 yılda 3 kez bozulan konveyör motorunda doğru cevap \"veri yetersiz\"dir. Onun bakımını üretici talimatı belirler.",
+      "ozet": {
+        "konu": "Karar sayıya değil aralığa bakar",
+        "arka": "**Ne işe yarar:** β = 1,14 bulmak \"aşınma var\" demek değildir. %90 güven aralığı 1'i kesiyorsa tür rastgele sayılır. 8'den az arızada sınıf hiç verilmez, \"yetersiz\" yazar.\n\n**Dikkat:** 3 yılda 3 kez bozulan konveyör motorunda doğru cevap \"veri yetersiz\"dir. Onun bakımını üretici talimatı belirler.",
+        "nerede": "",
+        "ne": "β = 1,14 bulmak \"aşınma var\" demek değildir. %90 güven aralığı 1'i kesiyorsa tür rastgele sayılır. 8'den az arızada sınıf hiç verilmez, \"yetersiz\" yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "3 yılda 3 kez bozulan konveyör motorunda doğru cevap \"veri yetersiz\"dir. Onun bakımını üretici talimatı belirler."
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "güven aralığı",
+        "en az 8 arıza",
+        "yetersiz de cevaptır"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "β = 1,14 bulmak \"aşınma var\" demek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Karar sayıya değil aralığa bakar"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-07",
+      "tur": "yaz",
+      "soru": "Bakım aralığı nasıl bulunuyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sık bakımın duruşu ile seyrek bakımın arıza duruşu toplanır, günlük toplamı en küçük yapan gün sayısı seçilir. Plansız duruş, planlıdan 2 kat pahalı sayılır (`PLANSIZ_CARPAN`).",
+      "ozet": {
+        "konu": "Bakım aralığı nasıl bulunuyor?",
+        "arka": "**Ne işe yarar:** Sık bakımın duruşu ile seyrek bakımın arıza duruşu toplanır, günlük toplamı en küçük yapan gün sayısı seçilir. Plansız duruş, planlıdan 2 kat pahalı sayılır (`PLANSIZ_CARPAN`).\n\n**Alternatifler:** Parayla hesap: gerçek işçilik ve parça maliyeti yoktu; dakikayı herkes anlar.",
+        "nerede": "",
+        "ne": "Sık bakımın duruşu ile seyrek bakımın arıza duruşu toplanır, günlük toplamı en küçük yapan gün sayısı seçilir. Plansız duruş, planlıdan 2 kat pahalı sayılır (`PLANSIZ_CARPAN`).",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Parayla hesap: gerçek işçilik ve parça maliyeti yoktu; dakikayı herkes anlar.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "toplam duruş",
+        "dakika",
+        "2 kat"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Sık bakımın duruşu ile seyrek bakımın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Bakım aralığı nasıl bulunuyor?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-07a",
+      "tur": "mulakatci",
+      "soru": "Bakım aralığı nasıl bulunuyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Parayla hesap: gerçek işçilik ve parça maliyeti yoktu; dakikayı herkes anlar.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "toplam duruş",
+        "dakika",
+        "2 kat"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Sık bakımın duruşu ile seyrek bakımın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Bakım aralığı nasıl bulunuyor?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-08",
+      "tur": "yaz",
+      "soru": "\"Biraz uzat\" ile \"2,6 katı\": ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Forklift önerisi 30 günden 79 güneydi ama gerekçe \"aralık biraz uzatılınca\" diyordu. Şimdi kaç katı olduğu yazar. Her uzatma önerisinde iki not durur: kademeli geç, emniyet muayenesinin süresi değişmez.",
+      "ozet": {
+        "konu": "\"Biraz uzat\" ile \"2,6 katı\"",
+        "arka": "**Ne işe yarar:** Forklift önerisi 30 günden 79 güneydi ama gerekçe \"aralık biraz uzatılınca\" diyordu. Şimdi kaç katı olduğu yazar. Her uzatma önerisinde iki not durur: kademeli geç, emniyet muayenesinin süresi değişmez.",
+        "nerede": "",
+        "ne": "Forklift önerisi 30 günden 79 güneydi ama gerekçe \"aralık biraz uzatılınca\" diyordu. Şimdi kaç katı olduğu yazar. Her uzatma önerisinde iki not durur: kademeli geç, emniyet muayenesinin süresi değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "oranı yaz",
+        "kademeli geçiş",
+        "emniyet muayenesi ayrı"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Forklift önerisi 30 günden 79 güneydi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### \"Biraz uzat\" ile \"2,6 katı\""
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-08s",
+      "tur": "senaryo",
+      "soru": "Yönetici \"79 güne çıkaralım\" diyor.",
+      "cevap": "Bir seferde değil. Model 30 günlük döngüleri gördü, 79. gün tahmindir. Önce 40–45 güne çıkılır ve arıza izlenir.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "oranı yaz",
+        "kademeli geçiş",
+        "emniyet muayenesi ayrı"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "Forklift önerisi 30 günden 79 güneydi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### \"Biraz uzat\" ile \"2,6 katı\""
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-09",
+      "tur": "yaz",
+      "soru": "Hangi kayıt sayılmaz?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İptal edilen kayıt sayılmaz, aynı arızanın ikinci kaydı tek sayılır. Hurdaya ayrılan ekipmanın süresi pasife alındığı gün biter. İlk bakımdan önceki arıza hesaba girmez ama sayısı ekranda söylenir. Senin projelerinde: İki hurda forklift \"bir yıl arızasız çalıştı\" sayılıyordu; bu, öneriyi 52 günden 180 güne çıkarıyordu.",
+      "ozet": {
+        "konu": "Hangi kayıt sayılmaz?",
+        "arka": "**Nerede:** `analiz/veri.py`\n\n**Ne işe yarar:** İptal edilen kayıt sayılmaz, aynı arızanın ikinci kaydı tek sayılır. Hurdaya ayrılan ekipmanın süresi pasife alındığı gün biter. İlk bakımdan önceki arıza hesaba girmez ama sayısı ekranda söylenir.\n\n**Senin projelerinde:** İki hurda forklift \"bir yıl arızasız çalıştı\" sayılıyordu; bu, öneriyi 52 günden 180 güne çıkarıyordu.",
+        "nerede": "`analiz/veri.py`",
+        "ne": "İptal edilen kayıt sayılmaz, aynı arızanın ikinci kaydı tek sayılır. Hurdaya ayrılan ekipmanın süresi pasife alındığı gün biter. İlk bakımdan önceki arıza hesaba girmez ama sayısı ekranda söylenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İki hurda forklift \"bir yıl arızasız çalıştı\" sayılıyordu; bu, öneriyi 52 günden 180 güne çıkarıyordu.",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hurda sağlam değildir",
+        "çift kayıt",
+        "döngü dışı arıza"
+      ],
+      "ipuclari": [
+        "`analiz/veri.py`",
+        "Nabız Analiz proje dosyası › Çalışma mantığı",
+        "İptal edilen kayıt sayılmaz, aynı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Hangi kayıt sayılmaz?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-10",
+      "tur": "yaz",
+      "soru": "Neden ayrı bir Python servisi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kök bulma ve en iyi değer arama hesapları Python'un scipy kitaplığında hazırdır. Öteki servisler Node ile yazıldı; aralarında HTTP ile konuştukları için dil farkı sorun olmaz.",
+      "ozet": {
+        "konu": "Neden ayrı bir Python servisi?",
+        "arka": "**Ne işe yarar:** Kök bulma ve en iyi değer arama hesapları Python'un scipy kitaplığında hazırdır. Öteki servisler Node ile yazıldı; aralarında HTTP ile konuştukları için dil farkı sorun olmaz.\n\n**Alternatifler:** Hesabı Node'da elle yazmak: uzun ve hataya açık. Nabız'ın içine koymak: telefon uygulaması ağır hesabın yükünü taşırdı.",
+        "nerede": "",
+        "ne": "Kök bulma ve en iyi değer arama hesapları Python'un scipy kitaplığında hazırdır. Öteki servisler Node ile yazıldı; aralarında HTTP ile konuştukları için dil farkı sorun olmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesabı Node'da elle yazmak: uzun ve hataya açık. Nabız'ın içine koymak: telefon uygulaması ağır hesabın yükünü taşırdı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "scipy",
+        "iki dil",
+        "HTTP"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Kök bulma ve en iyi değer arama…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Neden ayrı bir Python servisi?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-10a",
+      "tur": "mulakatci",
+      "soru": "Neden ayrı bir Python servisi?: başka hangi yollar var, neden bu?",
+      "cevap": "Hesabı Node'da elle yazmak: uzun ve hataya açık. Nabız'ın içine koymak: telefon uygulaması ağır hesabın yükünü taşırdı.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "scipy",
+        "iki dil",
+        "HTTP"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Kök bulma ve en iyi değer arama…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Neden ayrı bir Python servisi?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-11",
+      "tur": "yaz",
+      "soru": "Verisi yok, kapısı kapalı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kalıcı veri tutmaz; rapor bellekte durur, saatte bir Arıza Defteri'nden yeniden hesaplanır. Arıza Defteri kapalıysa son rapor uyarıyla gösterilir. İnternete açılmaz, onu yalnız Nabız çağırır. Dikkat: Yedek gerekmez; yedeklenecek kayıtlar Arıza Defteri'ndedir. Kurulum kılavuzunda başka uygulamadan kalan yedek ve ters vekil bölümleri vardı, 24 Aralık 2026'da silindi.",
+      "ozet": {
+        "konu": "Verisi yok, kapısı kapalı",
+        "arka": "**Ne işe yarar:** Kalıcı veri tutmaz; rapor bellekte durur, saatte bir Arıza Defteri'nden yeniden hesaplanır. Arıza Defteri kapalıysa son rapor uyarıyla gösterilir. İnternete açılmaz, onu yalnız Nabız çağırır.\n\n**Dikkat:** Yedek gerekmez; yedeklenecek kayıtlar Arıza Defteri'ndedir. Kurulum kılavuzunda başka uygulamadan kalan yedek ve ters vekil bölümleri vardı, 24 Aralık 2026'da silindi.",
+        "nerede": "",
+        "ne": "Kalıcı veri tutmaz; rapor bellekte durur, saatte bir Arıza Defteri'nden yeniden hesaplanır. Arıza Defteri kapalıysa son rapor uyarıyla gösterilir. İnternete açılmaz, onu yalnız Nabız çağırır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yedek gerekmez; yedeklenecek kayıtlar Arıza Defteri'ndedir. Kurulum kılavuzunda başka uygulamadan kalan yedek ve ters vekil bölümleri vardı, 24 Aralık 2026'da silindi."
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "saatlik rapor",
+        "iç servis",
+        "yedek gerekmez"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Kalıcı veri tutmaz; rapor bellekte…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Verisi yok, kapısı kapalı"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-12",
+      "tur": "yaz",
+      "soru": "İş kapısı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı anda en çok 32 istek işlenir, fazlası sırada bekler, 20 saniyeyi geçen \"çok yoğun\" cevabı alır. Senin projelerinde: Eskiden açık bağlantı sayılıyordu. Boşta bekleyen 64 bağlantı sınırı doldurunca sağlık denetimi bile reddediliyordu.",
+      "ozet": {
+        "konu": "İş kapısı",
+        "arka": "**Nerede:** `analiz/kapi.py`\n\n**Ne işe yarar:** Aynı anda en çok 32 istek işlenir, fazlası sırada bekler, 20 saniyeyi geçen \"çok yoğun\" cevabı alır.\n\n**Senin projelerinde:** Eskiden açık bağlantı sayılıyordu. Boşta bekleyen 64 bağlantı sınırı doldurunca sağlık denetimi bile reddediliyordu.",
+        "nerede": "`analiz/kapi.py`",
+        "ne": "Aynı anda en çok 32 istek işlenir, fazlası sırada bekler, 20 saniyeyi geçen \"çok yoğun\" cevabı alır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "Eskiden açık bağlantı sayılıyordu. Boşta bekleyen 64 bağlantı sınırı doldurunca sağlık denetimi bile reddediliyordu.",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "bağlantı değil iş sayılır",
+        "32 istek"
+      ],
+      "ipuclari": [
+        "`analiz/kapi.py`",
+        "Nabız Analiz proje dosyası › Mimari ve teknoloji",
+        "Aynı anda en çok 32 istek işlenir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### İş kapısı"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-13",
+      "tur": "yaz",
+      "soru": "Az veride susmak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yeni kurumda bir bakım ve bir arıza varken \"180 güne uzatılabilir\" deniyordu. Şimdi öneri verilmez; kaç bakım ve kaç arıza olduğu, ne girilmesi gerektiği yazılır. Güvenilir sonuç için yaklaşık bir yıllık kayıt (en az 200) istenir.",
+      "ozet": {
+        "konu": "Az veride susmak",
+        "arka": "**Ne işe yarar:** Yeni kurumda bir bakım ve bir arıza varken \"180 güne uzatılabilir\" deniyordu. Şimdi öneri verilmez; kaç bakım ve kaç arıza olduğu, ne girilmesi gerektiği yazılır. Güvenilir sonuç için yaklaşık bir yıllık kayıt (en az 200) istenir.",
+        "nerede": "",
+        "ne": "Yeni kurumda bir bakım ve bir arıza varken \"180 güne uzatılabilir\" deniyordu. Şimdi öneri verilmez; kaç bakım ve kaç arıza olduğu, ne girilmesi gerektiği yazılır. Güvenilir sonuç için yaklaşık bir yıllık kayıt (en az 200) istenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "veri azlığı aşınma yok demek değildir"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Ürün kararları",
+        "Nabız Analiz proje dosyası › Ürün kararları",
+        "Yeni kurumda bir bakım ve bir arıza…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Az veride susmak"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-14",
+      "tur": "yaz",
+      "soru": "Yapay zekâ neden yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her öneri formülden çıkar ve nedeni gösterilebilir. Claude sonuçlara Nabız'ın bağlantısından (MCP) ulaşıp anlatabilir; hesabı o yapmaz.",
+      "ozet": {
+        "konu": "Yapay zekâ neden yok?",
+        "arka": "**Ne işe yarar:** Her öneri formülden çıkar ve nedeni gösterilebilir. Claude sonuçlara Nabız'ın bağlantısından (MCP) ulaşıp anlatabilir; hesabı o yapmaz.\n\n**Alternatifler:** Öneriyi yapay zekâya yazdırmak: aynı veriye iki kez farklı cevap verebilir, denetlenemez.",
+        "nerede": "",
+        "ne": "Her öneri formülden çıkar ve nedeni gösterilebilir. Claude sonuçlara Nabız'ın bağlantısından (MCP) ulaşıp anlatabilir; hesabı o yapmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Öneriyi yapay zekâya yazdırmak: aynı veriye iki kez farklı cevap verebilir, denetlenemez.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "formül",
+        "denetlenebilir",
+        "Claude yalnız okur"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Ürün kararları",
+        "Nabız Analiz proje dosyası › Ürün kararları",
+        "Her öneri formülden çıkar ve nedeni…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Yapay zekâ neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-14a",
+      "tur": "mulakatci",
+      "soru": "Yapay zekâ neden yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Öneriyi yapay zekâya yazdırmak: aynı veriye iki kez farklı cevap verebilir, denetlenemez.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "formül",
+        "denetlenebilir",
+        "Claude yalnız okur"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Ürün kararları",
+        "Nabız Analiz proje dosyası › Ürün kararları",
+        "Her öneri formülden çıkar ve nedeni…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Yapay zekâ neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-15",
+      "tur": "yaz",
+      "soru": "Doğru olduğunu nereden biliyoruz?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç ayrı sınama var. Gizli β'ları bilinen örnek veride 22 türün 15'i doğru, 2'si \"yetersiz\" çıktı. Ayrı yazılmış bir kütüphaneyle sonuç 6 basamak aynı. 41 dizel motorun yayımlanmış kaydında SAS'ın bulduğu 1,3996 aynen çıktı. Dikkat: İlk örnek veri sahadakinin 10–20 katı arıza içeriyordu ve model kusursuz görünüyordu. Kolay veride başarı, modelin değil verinin özelliğidir.",
+      "ozet": {
+        "konu": "Doğru olduğunu nereden biliyoruz?",
+        "arka": "**Ne işe yarar:** Üç ayrı sınama var. Gizli β'ları bilinen örnek veride 22 türün 15'i doğru, 2'si \"yetersiz\" çıktı. Ayrı yazılmış bir kütüphaneyle sonuç 6 basamak aynı. 41 dizel motorun yayımlanmış kaydında SAS'ın bulduğu 1,3996 aynen çıktı.\n\n**Dikkat:** İlk örnek veri sahadakinin 10–20 katı arıza içeriyordu ve model kusursuz görünüyordu. Kolay veride başarı, modelin değil verinin özelliğidir.",
+        "nerede": "",
+        "ne": "Üç ayrı sınama var. Gizli β'ları bilinen örnek veride 22 türün 15'i doğru, 2'si \"yetersiz\" çıktı. Ayrı yazılmış bir kütüphaneyle sonuç 6 basamak aynı. 41 dizel motorun yayımlanmış kaydında SAS'ın bulduğu 1,3996 aynen çıktı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "İlk örnek veri sahadakinin 10–20 katı arıza içeriyordu ve model kusursuz görünüyordu. Kolay veride başarı, modelin değil verinin özelliğidir."
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kör deneme",
+        "bağımsız kütüphane",
+        "gerçek veri"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Kalite",
+        "Nabız Analiz proje dosyası › Kalite",
+        "Üç ayrı sınama var. Gizli β'ları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Doğru olduğunu nereden biliyoruz?"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-16",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Öneri tip başına tek sayıdır, yaşlı forklifte ayrı aralık vermez. Parça ve işçilik parası hesapta yoktur. Yasal muayene ve üretici talimatını bilmez. Gerçek bir depoda denenmedi.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Öneri tip başına tek sayıdır, yaşlı forklifte ayrı aralık vermez. Parça ve işçilik parası hesapta yoktur. Yasal muayene ve üretici talimatını bilmez. Gerçek bir depoda denenmedi.",
+        "nerede": "",
+        "ne": "Öneri tip başına tek sayıdır, yaşlı forklifte ayrı aralık vermez. Parça ve işçilik parası hesapta yoktur. Yasal muayene ve üretici talimatını bilmez. Gerçek bir depoda denenmedi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Kalite",
+      "anahtar": [
+        "tip başına tek sayı",
+        "para yok",
+        "pilot yok"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Kalite",
+        "Nabız Analiz proje dosyası › Kalite",
+        "Öneri tip başına tek sayıdır, yaşlı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pna-projeler-nabiz-analiz-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bu öneriyi uygular mıydın?\" diyor.",
+      "cevap": "Demodaki sayıyı hayır, veri sentetik. Yöntemi evet: en az bir yıllık gerçek kayıtla yeniden hesaplar, aralığı kademeli değiştirirdim.",
+      "unite": "projeler-nabiz-analiz",
+      "bolum": "Kalite",
+      "anahtar": [
+        "tip başına tek sayı",
+        "para yok",
+        "pilot yok"
+      ],
+      "ipuclari": [
+        "Nabız Analiz proje dosyası › Kalite",
+        "Nabız Analiz proje dosyası › Kalite",
+        "Öneri tip başına tek sayıdır, yaşlı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/nabiz-analiz.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

@@ -50,11 +50,11 @@
           ],
           [
             "Otomatik test",
-            "32 grup (≈13 sn)"
+            "55 grup"
           ],
           [
-            "Kapasite",
-            "≈800 öneri (fotoğrafsız)"
+            "Denenen veri",
+            "10.003 öneri"
           ],
           [
             "Kontrast ihlali",
@@ -127,10 +127,10 @@
       "id": "pi-projeler-ivme-03",
       "tur": "yaz",
       "soru": "Kimin için, akış nasıl?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı. Dikkat: Aksiyon aşamasında \"uygulandı / uygulanmadı\" seçimi zorunlu; uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.",
+      "cevap": "Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı. Dikkat: \"Başlat / bitir\" düğmesi yok: son açık aksiyon kapanınca öneri kazanç girişine geçer. Uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.",
       "ozet": {
         "konu": "Kimin için, akış nasıl?",
-        "arka": "**Ne işe yarar:** Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı.\n\n**Dikkat:** Aksiyon aşamasında \"uygulandı / uygulanmadı\" seçimi zorunlu; uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.",
+        "arka": "**Ne işe yarar:** Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı.\n\n**Dikkat:** \"Başlat / bitir\" düğmesi yok: son açık aksiyon kapanınca öneri kazanç girişine geçer. Uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.",
         "nerede": "",
         "ne": "Öneren çalışan (telefon), değerlendirici ve müdür (masaüstü), İK (ödül), sistem yöneticisi. Aşamalar: Ön değerlendirme → Bölüm değerlendirmesi → Aksiyon planlama → Uygulamada → Kazanç girişi → Kazanç onayı → Puanlama → Tamamlandı. Kapanışlar: Reddedildi, İptal, Uygulanamadı.",
         "olay": "",
@@ -143,7 +143,7 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Aksiyon aşamasında \"uygulandı / uygulanmadı\" seçimi zorunlu; uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.",
+        "dikkat": "\"Başlat / bitir\" düğmesi yok: son açık aksiyon kapanınca öneri kazanç girişine geçer. Uygulanamayan öneri kazanç adımına gitmez, ayrı durumda kapanır.",
         "ekran": [
           {
             "src": "ivme/oneri-detayi.webp",
@@ -278,6 +278,71 @@
     {
       "id": "pi-projeler-ivme-06",
       "tur": "yaz",
+      "soru": "Yanlış girdim, geri alabilir miyim?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, \"İptal edildi\" olur; eski metin geçmişte kalır. Dikkat: Biri yönlendirir, yorum yazar ya da revizyon isterse kapanır; o zaman yorum yazılır.",
+      "ozet": {
+        "konu": "Yanlış girdim, geri alabilir miyim?",
+        "arka": "**Nerede:** Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`\n\n**Ne işe yarar:** Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, \"İptal edildi\" olur; eski metin geçmişte kalır.\n\n**Dikkat:** Biri yönlendirir, yorum yazar ya da revizyon isterse kapanır; o zaman yorum yazılır.",
+        "nerede": "Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`",
+        "ne": "Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, \"İptal edildi\" olur; eski metin geçmişte kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Biri yönlendirir, yorum yazar ya da revizyon isterse kapanır; o zaman yorum yazılır."
+      },
+      "unite": "projeler-ivme",
+      "bolum": "Ürün",
+      "anahtar": [
+        "geri çek",
+        "düzelt",
+        "değerlendirme başlayınca kapanır"
+      ],
+      "ipuclari": [
+        "Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`",
+        "İvme proje dosyası › Ürün",
+        "Değerlendirme başlamadıysa öneren…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
+          "alinti": "### Yanlış girdim, geri alabilir miyim?"
+        }
+      ]
+    },
+    {
+      "id": "pi-projeler-ivme-06s",
+      "tur": "senaryo",
+      "soru": "Çalışan aynı öneriyi iki kez gönderdi.",
+      "cevap": "İkincisini kendisi geri çeker. 24 Aralık 2026'dan önce bunu yalnız yönetici ve müdür yapabiliyordu, yanlış kayıt değerlendiricinin önünde bekliyordu.",
+      "unite": "projeler-ivme",
+      "bolum": "Ürün",
+      "anahtar": [
+        "geri çek",
+        "düzelt",
+        "değerlendirme başlayınca kapanır"
+      ],
+      "ipuclari": [
+        "Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`",
+        "İvme proje dosyası › Ürün",
+        "Değerlendirme başlamadıysa öneren…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
+          "alinti": "### Yanlış girdim, geri alabilir miyim?"
+        }
+      ]
+    },
+    {
+      "id": "pi-projeler-ivme-07",
+      "tur": "yaz",
       "soru": "Komut modeli ve saf çekirdek: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Arayüz bir komut gönderir (`{action: \"accept\", id: \"KZ-2026-0013\", version: 41}`). Sunucu çalışma alanını okur, `applyCommand` kuralları uygular (yetki, aşama, geçiş), sürüm tutuyorsa yazar. Bütün iş kuralı tek bir saf fonksiyonda: sunucuya ve arayüze dokunmadan test edilir (34 komutla bütün yaşam döngüsü ≈1,3 sn).",
       "ozet": {
@@ -325,7 +390,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-06a",
+      "id": "pi-projeler-ivme-07a",
       "tur": "mulakatci",
       "soru": "Komut modeli ve saf çekirdek: başka hangi yollar var, neden bu?",
       "cevap": "Her iş için ayrı uç ve dağınık kurallar: kural birden çok yerde kopyalanır, test zorlaşır.",
@@ -350,7 +415,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-07",
+      "id": "pi-projeler-ivme-08",
       "tur": "yaz",
       "soru": "Görünürlük ve anonimlik: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kim neyi görür sorusu tek yerde; web, ekler, yorumlar ve MCP aynı kuralı kullanır. Anonim önerinin ödül kaydında alıcı yalnız İK'ya (ödeme için) ve önerenin kendisine görünür; devir kayıtları anonim kimliği ele vermesin diye süzülür. Dikkat: Küçük ekipte içerikten tahmin engellenemez; arayüz bunu açıkça yazıyor.",
@@ -392,7 +457,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-08",
+      "id": "pi-projeler-ivme-09",
       "tur": "yaz",
       "soru": "Benzer öneri ve puanlama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
@@ -434,7 +499,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-08a",
+      "id": "pi-projeler-ivme-09a",
       "tur": "mulakatci",
       "soru": "Benzer öneri ve puanlama: başka hangi yollar var, neden bu?",
       "cevap": "Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.",
@@ -459,7 +524,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-09",
+      "id": "pi-projeler-ivme-10",
       "tur": "yaz",
       "soru": "Neden Cloudflare Workers + D1?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ücretsiz katmanda çalışır, sunucu yönetimi yok, alan adı zaten Cloudflare'de, GitHub'a gönderince kendiliğinden yayınlanır. Senin projelerinde: Kurum için iki yol: kurumun Cloudflare hesabı (Workers + D1, Time Travel ile 30 gün yedek) ya da kurumun kendi sunucusu (Docker içinde workerd, veri birimde SQLite dosyası). Karar ölçütü: veri kurum ağında kalmalı mı?",
@@ -501,7 +566,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-09a",
+      "id": "pi-projeler-ivme-10a",
       "tur": "mulakatci",
       "soru": "Neden Cloudflare Workers + D1?: başka hangi yollar var, neden bu?",
       "cevap": "VPS + PostgreSQL: gerçek kurum kullanımında önerilen yol, demo için gereksiz yük.",
@@ -526,13 +591,13 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-10",
+      "id": "pi-projeler-ivme-11",
       "tur": "yaz",
       "soru": "Neden React + Vinext + TypeScript?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar. Dikkat: `app/page.tsx` ≈6500 satır, fazla büyük; ekranlara bölünmesi sırada.",
+      "cevap": "Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar. Dikkat: `app/uygulama.tsx` ≈7.350 satır, fazla büyük; ekranlara bölünmesi sırada.",
       "ozet": {
         "konu": "Neden React + Vinext + TypeScript?",
-        "arka": "**Ne işe yarar:** Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar.\n\n**Alternatifler:** Saf Next.js (Workers'ta zahmetli).\n\n**Dikkat:** `app/page.tsx` ≈6500 satır, fazla büyük; ekranlara bölünmesi sırada.",
+        "arka": "**Ne işe yarar:** Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar.\n\n**Alternatifler:** Saf Next.js (Workers'ta zahmetli).\n\n**Dikkat:** `app/uygulama.tsx` ≈7.350 satır, fazla büyük; ekranlara bölünmesi sırada.",
         "nerede": "",
         "ne": "Vinext, Next.js tarzı `app/api/.../route.ts` yapısını Workers üzerinde çalıştırır; TypeScript kural kodundaki tür hatalarını erken yakalar.",
         "olay": "",
@@ -545,7 +610,7 @@
         "nasil": "",
         "alternatif": "Saf Next.js (Workers'ta zahmetli).",
         "proje": "",
-        "dikkat": "`app/page.tsx` ≈6500 satır, fazla büyük; ekranlara bölünmesi sırada."
+        "dikkat": "`app/uygulama.tsx` ≈7.350 satır, fazla büyük; ekranlara bölünmesi sırada."
       },
       "unite": "projeler-ivme",
       "bolum": "Mimari ve teknoloji",
@@ -568,7 +633,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-10a",
+      "id": "pi-projeler-ivme-11a",
       "tur": "mulakatci",
       "soru": "Neden React + Vinext + TypeScript?: başka hangi yollar var, neden bu?",
       "cevap": "Saf Next.js (Workers'ta zahmetli).",
@@ -593,15 +658,15 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-11",
+      "id": "pi-projeler-ivme-12",
       "tur": "yaz",
-      "soru": "Veri modeli: tek kayıtta çalışma alanı: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Bütün süreç verisi tek satırda tek JSON: pilotu hızlı kurmak, geri alma ve geçmişi kolay tutmak için. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`. Dikkat: Tek kayıt sınırı 1,9 MB; fotoğrafsız ≈800 öneri. Mülakatta bunu sınır olarak kendin söyle ve geçiş planını anlat.",
+      "soru": "Veri modeli: öneri başına bir satır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her öneri ayrı satırdır; ayar, matris ve ödül ayrı parçalarda, işlem geçmişi yalnız eklenen ayrı tablodadır. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`. Senin projelerinde: İlk sürümde bütün veri tek satırda tek JSON'du ve ≈800 öneride doluyordu. 2.0.0'da (10 Aralık 2026) bölündü. 1000 kişilik testte çakışma 2.192'den 0'a indi.",
       "ozet": {
-        "konu": "Veri modeli: tek kayıtta çalışma alanı",
-        "arka": "**Nerede:** D1 tabloları: users, sessions, workspace (data JSON, version), outbox, kv\n\n**Ne işe yarar:** Bütün süreç verisi tek satırda tek JSON: pilotu hızlı kurmak, geri alma ve geçmişi kolay tutmak için. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.\n\n**Alternatifler:** Tablolara ayrılmış model (öneri, aksiyon, geçmiş, ek ayrı): doğru olan bu, ama baştan yapılmadı.\n\n**Dikkat:** Tek kayıt sınırı 1,9 MB; fotoğrafsız ≈800 öneri. Mülakatta bunu sınır olarak kendin söyle ve geçiş planını anlat.",
-        "nerede": "D1 tabloları: users, sessions, workspace (data JSON, version), outbox, kv",
-        "ne": "Bütün süreç verisi tek satırda tek JSON: pilotu hızlı kurmak, geri alma ve geçmişi kolay tutmak için. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.",
+        "konu": "Veri modeli: öneri başına bir satır",
+        "arka": "**Nerede:** `lib/store.ts`; tablolar: `ws_proposal`, `ws_doc`, `ws_audit`\n\n**Ne işe yarar:** Her öneri ayrı satırdır; ayar, matris ve ödül ayrı parçalarda, işlem geçmişi yalnız eklenen ayrı tablodadır. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.\n\n**Alternatifler:** Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.\n\n**Senin projelerinde:** İlk sürümde bütün veri tek satırda tek JSON'du ve ≈800 öneride doluyordu. 2.0.0'da (10 Aralık 2026) bölündü. 1000 kişilik testte çakışma 2.192'den 0'a indi.",
+        "nerede": "`lib/store.ts`; tablolar: `ws_proposal`, `ws_doc`, `ws_audit`",
+        "ne": "Her öneri ayrı satırdır; ayar, matris ve ödül ayrı parçalarda, işlem geçmişi yalnız eklenen ayrı tablodadır. Kurum kaydı `main`, demo ziyaretçisi `v:<uuid>`.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -610,61 +675,55 @@
         "koruma": "",
         "zaman": "",
         "nasil": "",
-        "alternatif": "Tablolara ayrılmış model (öneri, aksiyon, geçmiş, ek ayrı): doğru olan bu, ama baştan yapılmadı.",
-        "proje": "",
-        "dikkat": "Tek kayıt sınırı 1,9 MB; fotoğrafsız ≈800 öneri. Mülakatta bunu sınır olarak kendin söyle ve geçiş planını anlat."
+        "alternatif": "Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.",
+        "proje": "İlk sürümde bütün veri tek satırda tek JSON'du ve ≈800 öneride doluyordu. 2.0.0'da (10 Aralık 2026) bölündü. 1000 kişilik testte çakışma 2.192'den 0'a indi.",
+        "dikkat": ""
       },
       "unite": "projeler-ivme",
       "bolum": "Mimari ve teknoloji",
       "anahtar": [
-        "tek JSON",
-        "version",
-        "1",
-        "9 MB",
-        "≈800 öneri",
-        "tablolara ayırma"
+        "satır başına öneri",
+        "tek JSON'dan geçiş",
+        "çakışma 0"
       ],
       "ipuclari": [
-        "D1 tabloları: users, sessions, workspace (data JSON, version), outbox, kv",
+        "`lib/store.ts`; tablolar: `ws_proposal`, `ws_doc`, `ws_audit`",
         "İvme proje dosyası › Mimari ve teknoloji",
-        "Bütün süreç verisi tek satırda tek…"
+        "Her öneri ayrı satırdır; ayar, matris…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
-          "alinti": "### Veri modeli: tek kayıtta çalışma alanı"
+          "alinti": "### Veri modeli: öneri başına bir satır"
         }
       ]
     },
     {
-      "id": "pi-projeler-ivme-11a",
+      "id": "pi-projeler-ivme-12a",
       "tur": "mulakatci",
-      "soru": "Veri modeli: tek kayıtta çalışma alanı: başka hangi yollar var, neden bu?",
-      "cevap": "Tablolara ayrılmış model (öneri, aksiyon, geçmiş, ek ayrı): doğru olan bu, ama baştan yapılmadı.",
+      "soru": "Veri modeli: öneri başına bir satır: başka hangi yollar var, neden bu?",
+      "cevap": "Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.",
       "unite": "projeler-ivme",
       "bolum": "Mimari ve teknoloji",
       "anahtar": [
-        "tek JSON",
-        "version",
-        "1",
-        "9 MB",
-        "≈800 öneri",
-        "tablolara ayırma"
+        "satır başına öneri",
+        "tek JSON'dan geçiş",
+        "çakışma 0"
       ],
       "ipuclari": [
-        "D1 tabloları: users, sessions, workspace (data JSON, version), outbox, kv",
+        "`lib/store.ts`; tablolar: `ws_proposal`, `ws_doc`, `ws_audit`",
         "İvme proje dosyası › Mimari ve teknoloji",
-        "Bütün süreç verisi tek satırda tek…"
+        "Her öneri ayrı satırdır; ayar, matris…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
-          "alinti": "### Veri modeli: tek kayıtta çalışma alanı"
+          "alinti": "### Veri modeli: öneri başına bir satır"
         }
       ]
     },
     {
-      "id": "pi-projeler-ivme-12",
+      "id": "pi-projeler-ivme-13",
       "tur": "yaz",
       "soru": "Kimlik ve oturum: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.",
@@ -705,7 +764,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-12a",
+      "id": "pi-projeler-ivme-13a",
       "tur": "mulakatci",
       "soru": "Kimlik ve oturum: başka hangi yollar var, neden bu?",
       "cevap": "bcrypt/argon2 (Workers'ta yerel destek yok). Kurumda Entra ID ile tek oturum eklenebilir; 1.2.0'da kişiler Microsoft 365'ten aktarılabiliyor.",
@@ -729,7 +788,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-13",
+      "id": "pi-projeler-ivme-14",
       "tur": "yaz",
       "soru": "Bildirim: giden kutusu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bildirim önce giden kutusuna yazılır, sonra Microsoft Graph ya da web kancasıyla gönderilir; sağlayıcı çökse de kaybolmaz. Kişi \"anında\" ya da \"günlük özet\" seçer; gecikme e-postası günde bir.",
@@ -770,7 +829,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-14",
+      "id": "pi-projeler-ivme-15",
       "tur": "yaz",
       "soru": "Yapay zekâ: MCP, varsayılan kapalı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Beş salt okuma aracı (bekleyen işler, öneri detayı, benzer öneriler, gecikenler, kazanç özeti). Kararlar web'de kalır. Öneri içeriği hiçbir dış yapay zekâya gitmez; MCP yalnız kurumun kendi yapay zekâsına bağlanır. Tek paket: ayarla açılır, kurumda varsayılan kapalı, BT kilidi `IVME_EDITION=surec`.",
@@ -812,7 +871,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-15",
+      "id": "pi-projeler-ivme-16",
       "tur": "yaz",
       "soru": "Mobil: PWA, mağaza yok: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Öneren çalışan telefondan web ile giriyor; `manifest.webmanifest` sayesinde ana ekrana eklenip tam ekran açılıyor. Fotoğraf yüklenirken küçültülüyor (11,8 MB → 407 KB).",
@@ -860,7 +919,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-15a",
+      "id": "pi-projeler-ivme-16a",
       "tur": "mulakatci",
       "soru": "Mobil: PWA, mağaza yok: başka hangi yollar var, neden bu?",
       "cevap": "Mağaza uygulaması: dağıtım, onay ve iki platform bakımı; öneri formu için gereksiz.",
@@ -885,15 +944,15 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-16",
+      "id": "pi-projeler-ivme-17",
       "tur": "yaz",
-      "soru": "Ölçülmüş sayılar ve eksik ölçüm: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "32 test grubu (≈13 sn), öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı. Dikkat: Eş zamanlı kullanıcı yükü rehberde \"ölçülmedi\" olarak işaretli: 1000 sanal kullanıcı (%90 okuma, %10 yazma), diğer projeler çalışırken p95 ve hata oranı ölçülmeli.",
+      "soru": "Ölçülmüş sayılar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "55 test grubu, öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı. 1000 kişi demoda aynı anda: sunucu hatası 0. 10.000 öneride bir yorum 0,3 saniye. Dikkat: 1000 kişi tek kurum alanındayken liste yenileme 16 saniyeye çıktı (hedef 1 saniye), yani geçmedi. Ölçümler yerelde, canlı sunucuda değil.",
       "ozet": {
-        "konu": "Ölçülmüş sayılar ve eksik ölçüm",
-        "arka": "**Ne işe yarar:** 32 test grubu (≈13 sn), öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.\n\n**Dikkat:** Eş zamanlı kullanıcı yükü rehberde \"ölçülmedi\" olarak işaretli: 1000 sanal kullanıcı (%90 okuma, %10 yazma), diğer projeler çalışırken p95 ve hata oranı ölçülmeli.",
+        "konu": "Ölçülmüş sayılar",
+        "arka": "**Ne işe yarar:** 55 test grubu, öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.\n1000 kişi demoda aynı anda: sunucu hatası 0. 10.000 öneride bir yorum 0,3 saniye.\n\n**Dikkat:** 1000 kişi tek kurum alanındayken liste yenileme 16 saniyeye çıktı (hedef 1 saniye), yani geçmedi. Ölçümler yerelde, canlı sunucuda değil.",
         "nerede": "",
-        "ne": "32 test grubu (≈13 sn), öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.",
+        "ne": "55 test grubu, öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı.\n1000 kişi demoda aynı anda: sunucu hatası 0. 10.000 öneride bir yorum 0,3 saniye.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -904,37 +963,37 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Eş zamanlı kullanıcı yükü rehberde \"ölçülmedi\" olarak işaretli: 1000 sanal kullanıcı (%90 okuma, %10 yazma), diğer projeler çalışırken p95 ve hata oranı ölçülmeli."
+        "dikkat": "1000 kişi tek kurum alanındayken liste yenileme 16 saniyeye çıktı (hedef 1 saniye), yani geçmedi. Ölçümler yerelde, canlı sunucuda değil."
       },
       "unite": "projeler-ivme",
       "bolum": "Kalite",
       "anahtar": [
-        "32 test grubu",
+        "55 test grubu",
         "734 → 0 kontrast",
-        "yük ölçülmedi"
+        "liste hedefi geçmedi"
       ],
       "ipuclari": [
         "İvme proje dosyası › Kalite",
         "İvme proje dosyası › Kalite",
-        "32 test grubu (≈13 sn), öneri başına…"
+        "55 test grubu, öneri başına ≈2,4 KB,…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
-          "alinti": "### Ölçülmüş sayılar ve eksik ölçüm"
+          "alinti": "### Ölçülmüş sayılar"
         }
       ]
     },
     {
-      "id": "pi-projeler-ivme-17",
+      "id": "pi-projeler-ivme-18",
       "tur": "yaz",
       "soru": "Sınırlar ve sonraki adımlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Tek kayıt sınırı (veri tablolara ayrılmalı), büyük sayfa dosyası, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
+      "cevap": "Bin kişilik tek kurumda liste yavaş, sayfa dosyası büyük, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
       "ozet": {
         "konu": "Sınırlar ve sonraki adımlar",
-        "arka": "**Ne işe yarar:** Tek kayıt sınırı (veri tablolara ayrılmalı), büyük sayfa dosyası, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
+        "arka": "**Ne işe yarar:** Bin kişilik tek kurumda liste yavaş, sayfa dosyası büyük, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
         "nerede": "",
-        "ne": "Tek kayıt sınırı (veri tablolara ayrılmalı), büyük sayfa dosyası, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
+        "ne": "Bin kişilik tek kurumda liste yavaş, sayfa dosyası büyük, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -950,7 +1009,6 @@
       "unite": "projeler-ivme",
       "bolum": "Kalite",
       "anahtar": [
-        "tablolara ayırma",
         "nesne depolama",
         "SSO",
         "PostgreSQL",
@@ -959,7 +1017,7 @@
       "ipuclari": [
         "İvme proje dosyası › Kalite",
         "İvme proje dosyası › Kalite",
-        "Tek kayıt sınırı (veri tablolara…"
+        "Bin kişilik tek kurumda liste yavaş,…"
       ],
       "kaynak": [
         {
@@ -969,14 +1027,13 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-17s",
+      "id": "pi-projeler-ivme-18s",
       "tur": "senaryo",
       "soru": "Bir holding İvme'yi 20.000 çalışanla kullanmak istiyor. Ne değişir?",
-      "cevap": "Veri tablolara ayrılır (öneri, aksiyon, geçmiş, ek), ekler nesne depolamaya (R2/S3), kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.",
+      "cevap": "Veri zaten öneri başına satırda. Ekler nesne depolamaya (R2/S3) taşınır, kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.",
       "unite": "projeler-ivme",
       "bolum": "Kalite",
       "anahtar": [
-        "tablolara ayırma",
         "nesne depolama",
         "SSO",
         "PostgreSQL",
@@ -985,7 +1042,7 @@
       "ipuclari": [
         "İvme proje dosyası › Kalite",
         "İvme proje dosyası › Kalite",
-        "Tek kayıt sınırı (veri tablolara…"
+        "Bin kişilik tek kurumda liste yavaş,…"
       ],
       "kaynak": [
         {
@@ -995,7 +1052,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-18",
+      "id": "pi-projeler-ivme-19",
       "tur": "yaz",
       "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Eski sistemlerin dökümünde tarih saatle gelir (\"14.02.2023 13:45\"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez. Dikkat: Demodaki öneriler yayımlanmış ölçülerden hızlı ilerliyor: karar 8 gün (yayın ortancası 60), uygulama 32 gün (90). Mülakatta sorulursa bunu sen söyle.",

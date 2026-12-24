@@ -1,0 +1,1039 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Kesit SQL proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-kesit-sql",
+      "ad": "Kesit SQL proje dosyası",
+      "giris": "Kesit SQL, kurulum ve hesap istemeden tarayıcıda SQL öğreten Türkçe bir eğitim. Yazdığın sorgu gerçek bir veritabanında çalışır, sonuç anında denetlenir. Kaynaklar: kesit-sql `kaynak` dalı `docs/PROJE.md`, `NASIL.md`, `dialect.js`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pks-projeler-kesit-sql-01",
+      "tur": "yaz",
+      "soru": "Kesit SQL tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ana sayfa sana bir öğrenme yolu seçtirir, kaldığın dersi açar, günlük hedefini gösterir. Solda SQL türünü seçersin; dersler ve görevler o türün yazımıyla gelir.",
+      "ozet": {
+        "konu": "Kesit SQL tek ekranda",
+        "arka": "**Nerede:** https://kesit.ysfdurak.com/sql/\n\n**Ne işe yarar:** Ana sayfa sana bir öğrenme yolu seçtirir, kaldığın dersi açar, günlük hedefini gösterir. Solda SQL türünü seçersin; dersler ve görevler o türün yazımıyla gelir.",
+        "nerede": "https://kesit.ysfdurak.com/sql/",
+        "ne": "Ana sayfa sana bir öğrenme yolu seçtirir, kaldığın dersi açar, günlük hedefini gösterir. Solda SQL türünü seçersin; dersler ve görevler o türün yazımıyla gelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-sql/ana.webp",
+            "alt": "Ana sayfa: öğrenme yolu seçimi, kaldığın ders ve günlük hedef"
+          }
+        ],
+        "sayilar": [
+          [
+            "Ders",
+            "297"
+          ],
+          [
+            "Alıştırma",
+            "2.015 (1.517 SQL, 498 çoktan seçmeli)"
+          ],
+          [
+            "Pratik görevi",
+            "602"
+          ],
+          [
+            "Öğrenme yolu",
+            "21"
+          ],
+          [
+            "Tablo",
+            "81"
+          ]
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "tarayıcıda SQL",
+        "kurulum yok",
+        "SQL türü seçimi",
+        "anında denetim"
+      ],
+      "ipuclari": [
+        "https://kesit.ysfdurak.com/sql/",
+        "Kesit SQL proje dosyası › Bir bakışta",
+        "Ana sayfa sana bir öğrenme yolu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Kesit SQL tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "SQL öğrenmek isteyen kişi önce veritabanı kurmak zorunda kalır; kurum bilgisayarında buna izin çıkmayabilir. Kursların çoğu tek bir SQL türü öğretir. Kesit SQL'de adresi açar, işyerinde ne kullanıyorsan onu seçer, yazmaya başlarsın.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** SQL öğrenmek isteyen kişi önce veritabanı kurmak zorunda kalır; kurum bilgisayarında buna izin çıkmayabilir. Kursların çoğu tek bir SQL türü öğretir. Kesit SQL'de adresi açar, işyerinde ne kullanıyorsan onu seçer, yazmaya başlarsın.",
+        "nerede": "",
+        "ne": "SQL öğrenmek isteyen kişi önce veritabanı kurmak zorunda kalır; kurum bilgisayarında buna izin çıkmayabilir. Kursların çoğu tek bir SQL türü öğretir. Kesit SQL'de adresi açar, işyerinde ne kullanıyorsan onu seçer, yazmaya başlarsın.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kurulum engeli",
+        "tek tür sorunu",
+        "kendi işindeki SQL"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün",
+        "Kesit SQL proje dosyası › Ürün",
+        "SQL öğrenmek isteyen kişi önce…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl ilerlenir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İlk sorgusunu yazandan veritabanı yöneticisine kadar. Bir öğrenme yolu seçersin, dersler ön koşul sırasıyla dizilir. Aynı ders iki yolda geçiyorsa bir kez bitirmen yeter.",
+      "ozet": {
+        "konu": "Kimin için, nasıl ilerlenir?",
+        "arka": "**Ne işe yarar:** İlk sorgusunu yazandan veritabanı yöneticisine kadar. Bir öğrenme yolu seçersin, dersler ön koşul sırasıyla dizilir. Aynı ders iki yolda geçiyorsa bir kez bitirmen yeter.",
+        "nerede": "",
+        "ne": "İlk sorgusunu yazandan veritabanı yöneticisine kadar. Bir öğrenme yolu seçersin, dersler ön koşul sırasıyla dizilir. Aynı ders iki yolda geçiyorsa bir kez bitirmen yeter.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-sql/yollar.webp",
+            "alt": "Öğrenme yolları: ders sayısı, tahmini süre ve ilerleme"
+          }
+        ],
+        "akis": [
+          "Yol seç",
+          "dersi oku",
+          "görevi çöz",
+          "kontrol et",
+          "tekrar listesi",
+          "sınav"
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün",
+      "anahtar": [
+        "rol yolu",
+        "konu yolu",
+        "ön koşul sırası",
+        "tekrar"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün",
+        "Kesit SQL proje dosyası › Ürün",
+        "İlk sorgusunu yazandan veritabanı…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Kimin için, nasıl ilerlenir?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-04",
+      "tur": "yaz",
+      "soru": "Veri setleri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Görevler hayali şirketlerin verisiyle çalışır: market, banka, havayolu, yemek teslimatı, insan kaynakları, bisiklet paylaşımı. Aynı veriyi kendi SQL Server'ına ya da PostgreSQL'ine kuracağın betikler de iner. Dikkat: Şirketler ve kişiler kurgudur; gerçek veri yoktur.",
+      "ozet": {
+        "konu": "Veri setleri",
+        "arka": "**Ne işe yarar:** Görevler hayali şirketlerin verisiyle çalışır: market, banka, havayolu, yemek teslimatı, insan kaynakları, bisiklet paylaşımı. Aynı veriyi kendi SQL Server'ına ya da PostgreSQL'ine kuracağın betikler de iner.\n\n**Dikkat:** Şirketler ve kişiler kurgudur; gerçek veri yoktur.",
+        "nerede": "",
+        "ne": "Görevler hayali şirketlerin verisiyle çalışır: market, banka, havayolu, yemek teslimatı, insan kaynakları, bisiklet paylaşımı. Aynı veriyi kendi SQL Server'ına ya da PostgreSQL'ine kuracağın betikler de iner.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Şirketler ve kişiler kurgudur; gerçek veri yoktur.",
+        "ekran": [
+          {
+            "src": "kesit-sql/veri-setleri.webp",
+            "alt": "Anadolu Market tabloları ve aralarındaki bağlar"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün",
+      "anahtar": [
+        "altı veri seti",
+        "tablo ilişkileri",
+        "kendi veritabanında çalış"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün",
+        "Kesit SQL proje dosyası › Ürün",
+        "Görevler hayali şirketlerin verisiyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Veri setleri"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-05",
+      "tur": "yaz",
+      "soru": "SQL Arena: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ders bitince oyun gibi pekiştirme: gizli testli meydan okumalar, dedektif vakaları, sonucu tahmin, haftalık turnuva.",
+      "ozet": {
+        "konu": "SQL Arena",
+        "arka": "**Ne işe yarar:** Ders bitince oyun gibi pekiştirme: gizli testli meydan okumalar, dedektif vakaları, sonucu tahmin, haftalık turnuva.",
+        "nerede": "",
+        "ne": "Ders bitince oyun gibi pekiştirme: gizli testli meydan okumalar, dedektif vakaları, sonucu tahmin, haftalık turnuva.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-sql/arena.webp",
+            "alt": "SQL Arena: meydan okuma, dedektif vakası ve hız turu"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün",
+      "anahtar": [
+        "meydan okuma",
+        "dedektif vakası",
+        "gizli test"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün",
+        "Kesit SQL proje dosyası › Ürün",
+        "Ders bitince oyun gibi pekiştirme:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### SQL Arena"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-06",
+      "tur": "yaz",
+      "soru": "Cevap nasıl denetleniyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sorgunun metnine bakılmaz. Sorgun çalışır, çıkan tablo örnek çözümün tablosuyla karşılaştırılır. Farklı yazılmış doğru sorgu geçer.",
+      "ozet": {
+        "konu": "Cevap nasıl denetleniyor?",
+        "arka": "**Nerede:** `index.html` › `submitEx`, `compare`\n\n**Ne işe yarar:** Sorgunun metnine bakılmaz. Sorgun çalışır, çıkan tablo örnek çözümün tablosuyla karşılaştırılır. Farklı yazılmış doğru sorgu geçer.",
+        "nerede": "`index.html` › `submitEx`, `compare`",
+        "ne": "Sorgunun metnine bakılmaz. Sorgun çalışır, çıkan tablo örnek çözümün tablosuyla karşılaştırılır. Farklı yazılmış doğru sorgu geçer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Sorguyu yaz",
+          "temiz veritabanı kopyası",
+          "iki tabloyu karşılaştır",
+          "istenen yöntem var mı",
+          "gizli kopyada da doğru mu",
+          "\"Doğru!\""
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "metin değil sonuç",
+        "tablo karşılaştırma",
+        "temiz kopya"
+      ],
+      "ipuclari": [
+        "`index.html` › `submitEx`, `compare`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Sorgunun metnine bakılmaz. Sorgun…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Cevap nasıl denetleniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-06s",
+      "tur": "senaryo",
+      "soru": "Öğrenci çözümü `JOIN` ile, sen alt sorguyla yazmışsın. Reddedilir mi?",
+      "cevap": "Hayır, sonuç aynıysa geçer. Yalnız soru \"şu yöntemle yaz\" diyorsa o yöntem aranır.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "metin değil sonuç",
+        "tablo karşılaştırma",
+        "temiz kopya"
+      ],
+      "ipuclari": [
+        "`index.html` › `submitEx`, `compare`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Sorgunun metnine bakılmaz. Sorgun…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Cevap nasıl denetleniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-07",
+      "tur": "yaz",
+      "soru": "Gizli kopya: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sonucu elle yazan (`SELECT 28`) bugünkü veride doğru görünür. Uygulama görevin tablolarından bazı satırları siler, çözümü ve cevabı yeniden çalıştırır. Çözümün sonucu değişir, seninki değişmezse cevap elle yazılmıştır.",
+      "ozet": {
+        "konu": "Gizli kopya",
+        "arka": "**Nerede:** `dialect.js` › `varyantGenel`\n\n**Ne işe yarar:** Sonucu elle yazan (`SELECT 28`) bugünkü veride doğru görünür. Uygulama görevin tablolarından bazı satırları siler, çözümü ve cevabı yeniden çalıştırır. Çözümün sonucu değişir, seninki değişmezse cevap elle yazılmıştır.",
+        "nerede": "`dialect.js` › `varyantGenel`",
+        "ne": "Sonucu elle yazan (`SELECT 28`) bugünkü veride doğru görünür. Uygulama görevin tablolarından bazı satırları siler, çözümü ve cevabı yeniden çalıştırır. Çözümün sonucu değişir, seninki değişmezse cevap elle yazılmıştır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "satır silme",
+        "yeniden çalıştırma",
+        "sabit cevap yakalama"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `varyantGenel`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Sonucu elle yazan (`SELECT 28`)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Gizli kopya"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-07s",
+      "tur": "senaryo",
+      "soru": "Neden satır ekleyip denemiyor da siliyor?",
+      "cevap": "Silmek verinin iç düzenini bozmaz. Uydurma bir satır, doğru cevabın dayandığı bir gerçeği bozabilir ve haklı öğrenciyi düşürür.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "satır silme",
+        "yeniden çalıştırma",
+        "sabit cevap yakalama"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `varyantGenel`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Sonucu elle yazan (`SELECT 28`)…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Gizli kopya"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-08",
+      "tur": "yaz",
+      "soru": "Sınır denetimi: \"500 ve üzeri\" ne demek?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Soru \"500 TL ve üzeri\" diyor, veride tam 500'lük ürün yoksa `> 500` yazan da aynı sonucu alır. Gizli kopyada bazı ürünlerin fiyatı tam 500 yapılır. Cevap, işareti bir kaydırılmış çözümle birebir aynıysa reddedilir. Dikkat: Yalnız sayı sınırına bakar. Tarih sınırında kaydırılmış cevap birçok görevde hâlâ geçer.",
+      "ozet": {
+        "konu": "Sınır denetimi: \"500 ve üzeri\" ne demek?",
+        "arka": "**Nerede:** `dialect.js` › `sinirFail`, `sinir-senaryolari.js`\n\n**Ne işe yarar:** Soru \"500 TL ve üzeri\" diyor, veride tam 500'lük ürün yoksa `> 500` yazan da aynı sonucu alır. Gizli kopyada bazı ürünlerin fiyatı tam 500 yapılır. Cevap, işareti bir kaydırılmış çözümle birebir aynıysa reddedilir.\n\n**Dikkat:** Yalnız sayı sınırına bakar. Tarih sınırında kaydırılmış cevap birçok görevde hâlâ geçer.",
+        "nerede": "`dialect.js` › `sinirFail`, `sinir-senaryolari.js`",
+        "ne": "Soru \"500 TL ve üzeri\" diyor, veride tam 500'lük ürün yoksa `> 500` yazan da aynı sonucu alır. Gizli kopyada bazı ürünlerin fiyatı tam 500 yapılır. Cevap, işareti bir kaydırılmış çözümle birebir aynıysa reddedilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yalnız sayı sınırına bakar. Tarih sınırında kaydırılmış cevap birçok görevde hâlâ geçer.",
+        "ekran": [
+          {
+            "src": "kesit-sql/sinir.webp",
+            "alt": "\"500 ve üzeri\" görevinde `> 500` yazan cevap ve gelen açıklama"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "büyük",
+        "büyük ya da eşit",
+        "tam sınırdaki satır",
+        "bir kaydırılmış çözüm"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `sinirFail`, `sinir-senaryolari.js`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Soru \"500 TL ve üzeri\" diyor, veride…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Sınır denetimi: \"500 ve üzeri\" ne demek?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-08s",
+      "tur": "senaryo",
+      "soru": "Depoda \"stok 20'nin altına düşünce sipariş aç\" kuralını `<= 20` yazdın. Fark ne zaman çıkar?",
+      "cevap": "Stok tam 20 olduğu gün. O güne kadar rapor doğru görünür; sınır testi bunu önceden yakalar.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "büyük",
+        "büyük ya da eşit",
+        "tam sınırdaki satır",
+        "bir kaydırılmış çözüm"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `sinirFail`, `sinir-senaryolari.js`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Soru \"500 TL ve üzeri\" diyor, veride…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Sınır denetimi: \"500 ve üzeri\" ne demek?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-09",
+      "tur": "yaz",
+      "soru": "Yöntem şartı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Görev \"geçici tablo oluştur\" ya da \"LOWER kullan\" diyorsa cevapta o aranır. Yoksa ders, konusu yazılmadan biter. Aynı komutun öteki yazımı kabul edilir: `RIGHT JOIN` ile `RIGHT OUTER JOIN` birdir.",
+      "ozet": {
+        "konu": "Yöntem şartı",
+        "arka": "**Nerede:** `dialect.js` › `yontemSartlari`\n\n**Ne işe yarar:** Görev \"geçici tablo oluştur\" ya da \"LOWER kullan\" diyorsa cevapta o aranır. Yoksa ders, konusu yazılmadan biter. Aynı komutun öteki yazımı kabul edilir: `RIGHT JOIN` ile `RIGHT OUTER JOIN` birdir.",
+        "nerede": "`dialect.js` › `yontemSartlari`",
+        "ne": "Görev \"geçici tablo oluştur\" ya da \"LOWER kullan\" diyorsa cevapta o aranır. Yoksa ders, konusu yazılmadan biter. Aynı komutun öteki yazımı kabul edilir: `RIGHT JOIN` ile `RIGHT OUTER JOIN` birdir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-sql/yontem.webp",
+            "alt": "Geçici tablo isteyen görevde tablosuz cevap: sonuç doğru, yöntem eksik"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "X ile yaz",
+        "geçici tablo",
+        "OUTER isteğe bağlı"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `yontemSartlari`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Görev \"geçici tablo oluştur\" ya da…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Yöntem şartı"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-10",
+      "tur": "yaz",
+      "soru": "Tek motor, birkaç SQL türü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Altta tek bir SQLite var. SQL Server, PostgreSQL, MySQL ya da Oracle yazımı önce ona çevrilir; harf sıralaması ve hata iletileri de o türe benzetilir.",
+      "ozet": {
+        "konu": "Tek motor, birkaç SQL türü",
+        "arka": "**Nerede:** `dialect.js` › `runDialect`, `forward`\n\n**Ne işe yarar:** Altta tek bir SQLite var. SQL Server, PostgreSQL, MySQL ya da Oracle yazımı önce ona çevrilir; harf sıralaması ve hata iletileri de o türe benzetilir.\n\n**Alternatifler:** Her tür için gerçek sunucu: doğru sonuç verir ama barındırma, güvenlik ve para ister. Dört motoru tarayıcıya koymak: indirme çok büyür.",
+        "nerede": "`dialect.js` › `runDialect`, `forward`",
+        "ne": "Altta tek bir SQLite var. SQL Server, PostgreSQL, MySQL ya da Oracle yazımı önce ona çevrilir; harf sıralaması ve hata iletileri de o türe benzetilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Her tür için gerçek sunucu: doğru sonuç verir ama barındırma, güvenlik ve para ister. Dört motoru tarayıcıya koymak: indirme çok büyür.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "SQLite",
+        "çeviri katmanı",
+        "harmanlama",
+        "taklit"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `runDialect`, `forward`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Altta tek bir SQLite var. SQL Server,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Tek motor, birkaç SQL türü"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-10a",
+      "tur": "mulakatci",
+      "soru": "Tek motor, birkaç SQL türü: başka hangi yollar var, neden bu?",
+      "cevap": "Her tür için gerçek sunucu: doğru sonuç verir ama barındırma, güvenlik ve para ister. Dört motoru tarayıcıya koymak: indirme çok büyür.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "SQLite",
+        "çeviri katmanı",
+        "harmanlama",
+        "taklit"
+      ],
+      "ipuclari": [
+        "`dialect.js` › `runDialect`, `forward`",
+        "Kesit SQL proje dosyası › Çalışma mantığı",
+        "Altta tek bir SQLite var. SQL Server,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Tek motor, birkaç SQL türü"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-11",
+      "tur": "yaz",
+      "soru": "Neden sunucu yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her öğrencinin veritabanı kendi tarayıcısında. Bin kişi aynı anda gelse sorguyu herkes kendi bilgisayarında çalıştırır; bizim taraf yalnız dosya verir.",
+      "ozet": {
+        "konu": "Neden sunucu yok?",
+        "arka": "**Ne işe yarar:** Her öğrencinin veritabanı kendi tarayıcısında. Bin kişi aynı anda gelse sorguyu herkes kendi bilgisayarında çalıştırır; bizim taraf yalnız dosya verir.\n\n**Alternatifler:** VPS'te uygulama ve veritabanı: bakım, yedek ve eş zamanlı kullanıcı sorunu getirir. Şimdilik karşılığı yok.",
+        "nerede": "",
+        "ne": "Her öğrencinin veritabanı kendi tarayıcısında. Bin kişi aynı anda gelse sorguyu herkes kendi bilgisayarında çalıştırır; bizim taraf yalnız dosya verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "VPS'te uygulama ve veritabanı: bakım, yedek ve eş zamanlı kullanıcı sorunu getirir. Şimdilik karşılığı yok.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tarayıcıda çalışır",
+        "statik dosya",
+        "Cloudflare"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Her öğrencinin veritabanı kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-11a",
+      "tur": "mulakatci",
+      "soru": "Neden sunucu yok?: başka hangi yollar var, neden bu?",
+      "cevap": "VPS'te uygulama ve veritabanı: bakım, yedek ve eş zamanlı kullanıcı sorunu getirir. Şimdilik karşılığı yok.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tarayıcıda çalışır",
+        "statik dosya",
+        "Cloudflare"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Her öğrencinin veritabanı kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Neden sunucu yok?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-12",
+      "tur": "yaz",
+      "soru": "10 MB'lık veritabanı ne zaman iner?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ana sayfada inmez. Başka bir ekrana geçince motor (1,3 MB) ve hazır veritabanı (yaklaşık 10 MB) gelir, sonra önbellekte kalır. Yalnız göz atan ziyaretçi beklemez.",
+      "ozet": {
+        "konu": "10 MB'lık veritabanı ne zaman iner?",
+        "arka": "**Ne işe yarar:** Ana sayfada inmez. Başka bir ekrana geçince motor (1,3 MB) ve hazır veritabanı (yaklaşık 10 MB) gelir, sonra önbellekte kalır. Yalnız göz atan ziyaretçi beklemez.",
+        "nerede": "",
+        "ne": "Ana sayfada inmez. Başka bir ekrana geçince motor (1,3 MB) ve hazır veritabanı (yaklaşık 10 MB) gelir, sonra önbellekte kalır. Yalnız göz atan ziyaretçi beklemez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "geç yükleme",
+        "önbellek",
+        "çevrimdışı"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Ana sayfada inmez. Başka bir ekrana…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### 10 MB'lık veritabanı ne zaman iner?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-13",
+      "tur": "yaz",
+      "soru": "İki dallı yayın: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`kaynak` dalında site, denetim araçları ve belgeler durur. Yalnız site dosyaları `main` dalına alınır, Cloudflare oradan yayınlar. Dikkat: `index.html` içindeki betik değişince güvenlik özeti yenilenmeli; yoksa site hiç açılmaz.",
+      "ozet": {
+        "konu": "İki dallı yayın",
+        "arka": "**Ne işe yarar:** `kaynak` dalında site, denetim araçları ve belgeler durur. Yalnız site dosyaları `main` dalına alınır, Cloudflare oradan yayınlar.\n\n**Alternatifler:** Tek dal ve derleme adımı: dosyalar zaten olduğu gibi çalıştığı için gerekmedi.\n\n**Dikkat:** `index.html` içindeki betik değişince güvenlik özeti yenilenmeli; yoksa site hiç açılmaz.",
+        "nerede": "",
+        "ne": "`kaynak` dalında site, denetim araçları ve belgeler durur. Yalnız site dosyaları `main` dalına alınır, Cloudflare oradan yayınlar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tek dal ve derleme adımı: dosyalar zaten olduğu gibi çalıştığı için gerekmedi.",
+        "proje": "",
+        "dikkat": "`index.html` içindeki betik değişince güvenlik özeti yenilenmeli; yoksa site hiç açılmaz."
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kaynak",
+        "main",
+        "CSP özeti"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "`kaynak` dalında site, denetim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### İki dallı yayın"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-13a",
+      "tur": "mulakatci",
+      "soru": "İki dallı yayın: başka hangi yollar var, neden bu?",
+      "cevap": "Tek dal ve derleme adımı: dosyalar zaten olduğu gibi çalıştığı için gerekmedi.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kaynak",
+        "main",
+        "CSP özeti"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "Kesit SQL proje dosyası › Mimari ve teknoloji",
+        "`kaynak` dalında site, denetim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### İki dallı yayın"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-14",
+      "tur": "yaz",
+      "soru": "Doğruyu reddetmek, yanlışı kabul etmekten kötüdür: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yanlış geçerse öğrenci bir şey kaçırır. Doğru reddedilirse araca güvenmez, bırakır. Bu yüzden emin olunmayan yerde denetim susar.",
+      "ozet": {
+        "konu": "Doğruyu reddetmek, yanlışı kabul etmekten kötüdür",
+        "arka": "**Ne işe yarar:** Yanlış geçerse öğrenci bir şey kaçırır. Doğru reddedilirse araca güvenmez, bırakır. Bu yüzden emin olunmayan yerde denetim susar.",
+        "nerede": "",
+        "ne": "Yanlış geçerse öğrenci bir şey kaçırır. Doğru reddedilirse araca güvenmez, bırakır. Bu yüzden emin olunmayan yerde denetim susar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "haksız ret",
+        "güven",
+        "açık yazılan sınır"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Yanlış geçerse öğrenci bir şey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Doğruyu reddetmek, yanlışı kabul etmekten kötüdür"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-14s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"o zaman bazı yanlışlar geçiyor\" diyor.",
+      "cevap": "Evet. Senaryo üretilemeyen karşılaştırmalar `sinir_kapsam.json` dosyasında açıkça yazıyor; sayıyı bilmek, bilmiyormuş gibi yapmaktan iyi.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "haksız ret",
+        "güven",
+        "açık yazılan sınır"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Yanlış geçerse öğrenci bir şey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Doğruyu reddetmek, yanlışı kabul etmekten kötüdür"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-15",
+      "tur": "yaz",
+      "soru": "Hesap ve kişisel veri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesap yok. İlerleme tarayıcıda kalır, dosyaya indirip başka cihazda yüklersin.",
+      "ozet": {
+        "konu": "Hesap ve kişisel veri",
+        "arka": "**Ne işe yarar:** Hesap yok. İlerleme tarayıcıda kalır, dosyaya indirip başka cihazda yüklersin.\n\n**Alternatifler:** Hesaplı ilerleme: cihazlar eşitlenir ama parola, sunucu ve KVKK işi başlar.",
+        "nerede": "",
+        "ne": "Hesap yok. İlerleme tarayıcıda kalır, dosyaya indirip başka cihazda yüklersin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesaplı ilerleme: cihazlar eşitlenir ama parola, sunucu ve KVKK işi başlar.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "localStorage",
+        "yedek dosyası",
+        "hesap yok"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Hesap yok. İlerleme tarayıcıda kalır,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Hesap ve kişisel veri"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-15a",
+      "tur": "mulakatci",
+      "soru": "Hesap ve kişisel veri: başka hangi yollar var, neden bu?",
+      "cevap": "Hesaplı ilerleme: cihazlar eşitlenir ama parola, sunucu ve KVKK işi başlar.",
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "localStorage",
+        "yedek dosyası",
+        "hesap yok"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Hesap yok. İlerleme tarayıcıda kalır,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Hesap ve kişisel veri"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-16",
+      "tur": "yaz",
+      "soru": "Lisans: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "PolyForm Shield 1.0.0. Kişi, okul ve kurum kendi içinde ücretsiz kullanır; satmak ya da rakip ürün yapmak yazılı izin ister.",
+      "ozet": {
+        "konu": "Lisans",
+        "arka": "**Ne işe yarar:** PolyForm Shield 1.0.0. Kişi, okul ve kurum kendi içinde ücretsiz kullanır; satmak ya da rakip ürün yapmak yazılı izin ister.",
+        "nerede": "",
+        "ne": "PolyForm Shield 1.0.0. Kişi, okul ve kurum kendi içinde ücretsiz kullanır; satmak ya da rakip ürün yapmak yazılı izin ister.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kurum içi serbest",
+        "satış izinli"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "Kesit SQL proje dosyası › Ürün kararları",
+        "PolyForm Shield 1.0.0. Kişi, okul ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Lisans"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-17",
+      "tur": "yaz",
+      "soru": "Nasıl sınandı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her çözüm her SQL türünde otomatik çalışır. Yanlış olduğu bilinen cevapların reddedildiği, farklı yazılmış doğruların geçtiği ayrıca denenir. Çözümler gerçek SQL Server, PostgreSQL, MySQL ve Oracle'da da çalıştırılıp karşılaştırıldı.",
+      "ozet": {
+        "konu": "Nasıl sınandı?",
+        "arka": "**Ne işe yarar:** Her çözüm her SQL türünde otomatik çalışır. Yanlış olduğu bilinen cevapların reddedildiği, farklı yazılmış doğruların geçtiği ayrıca denenir. Çözümler gerçek SQL Server, PostgreSQL, MySQL ve Oracle'da da çalıştırılıp karşılaştırıldı.",
+        "nerede": "",
+        "ne": "Her çözüm her SQL türünde otomatik çalışır. Yanlış olduğu bilinen cevapların reddedildiği, farklı yazılmış doğruların geçtiği ayrıca denenir. Çözümler gerçek SQL Server, PostgreSQL, MySQL ve Oracle'da da çalıştırılıp karşılaştırıldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Çözüm",
+            "2.119 (10.425 çalıştırma, reddedilen yok)"
+          ],
+          [
+            "Sınır denetimi",
+            "120 yanlış reddedildi, 869 doğru geçti"
+          ],
+          [
+            "Gerçek Oracle",
+            "1.772 / 1.773 aynı"
+          ]
+        ]
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Kalite",
+      "anahtar": [
+        "her türde çalıştırma",
+        "bilerek yanlış cevap",
+        "gerçek sunucu karşılaştırması"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Kalite",
+        "Kesit SQL proje dosyası › Kalite",
+        "Her çözüm her SQL türünde otomatik…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Nasıl sınandı?"
+        }
+      ]
+    },
+    {
+      "id": "pks-projeler-kesit-sql-18",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Motor SQLite olduğu için kilit ve eş zamanlılık gerçek değildir. Çok ağır bir sorgu sekmeyi dondurabilir; Durdur düğmesi sonraki büyük sürüme kaldı. BigQuery yazımı gerçek sunucuda denenmedi.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Motor SQLite olduğu için kilit ve eş zamanlılık gerçek değildir. Çok ağır bir sorgu sekmeyi dondurabilir; Durdur düğmesi sonraki büyük sürüme kaldı. BigQuery yazımı gerçek sunucuda denenmedi.",
+        "nerede": "",
+        "ne": "Motor SQLite olduğu için kilit ve eş zamanlılık gerçek değildir. Çok ağır bir sorgu sekmeyi dondurabilir; Durdur düğmesi sonraki büyük sürüme kaldı. BigQuery yazımı gerçek sunucuda denenmedi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-sql",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kilit yok",
+        "Durdur yok",
+        "BigQuery denenmedi"
+      ],
+      "ipuclari": [
+        "Kesit SQL proje dosyası › Kalite",
+        "Kesit SQL proje dosyası › Kalite",
+        "Motor SQLite olduğu için kilit ve eş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-sql.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

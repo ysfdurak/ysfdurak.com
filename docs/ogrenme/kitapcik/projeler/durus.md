@@ -1,6 +1,6 @@
 # Duruş proje dosyası
 
-Duruş bir işin ergonomik riskini fotoğraftan, videodan ya da ölçümden hesaplar. Önce işi sorar, ona uyan yöntemi açar ve sahada kullanılan basılı formun aynısını PDF ya da Excel olarak verir. Kaynaklar: durus-ergonomi `docs/GELISTIRME.md`, `docs/MULAKAT.md`, `tools/i18n/source.html`.
+Duruş bir işin ergonomik riskini fotoğraftan, videodan ya da ölçümden hesaplar. Önce işi sorar, ona uyan yöntemi açar ve sahada kullanılan basılı formun aynısını PDF ya da Excel olarak verir. Kaynaklar: durus-ergonomi `docs/PROJE.md`, `docs/GELISTIRME.md`, `docs/MULAKAT.md`, `tools/i18n/source.html`.
 
 
 ## Bir bakışta
@@ -9,7 +9,7 @@ Duruş bir işin ergonomik riskini fotoğraftan, videodan ya da ölçümden hesa
 **Nerede:** durus.ysfdurak.com → Analiz
 **Ne işe yarar:** Ekran tek soruyla açılır: ne analiz edeceksin? Duruş, yük kaldırma, itme-çekme, tekrarlı iş ya da ortam. Seçim, o işe uyan yöntemi açar.
 **Ekran:** durus/baslangic.webp | Başlangıç: yöntem adı bilmeden iş seçilir
-**Sayılar:** Yöntem = 21 (4'ü uzman yöntemi); Dil = 2 (Türkçe ve İngilizce); Tarayıcı sınaması = 29 (her değişiklikte); Sunucuya giden görüntü = 0
+**Sayılar:** Yöntem = 21 (4'ü uzman yöntemi); Dil = 2 (Türkçe ve İngilizce); Tarayıcı sınaması = 41 (her değişiklikte); Sunucuya giden görüntü = 0
 **Anahtar:** iş seçilir, yöntem açılır, form çıkar, görüntü cihazda
 
 ## Ürün
@@ -51,7 +51,7 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 **Ne işe yarar:** Uzun form yerine her adımda bir soru ve resimli kartlar vardır; altta canlı puan durur. Arkada aynı seçim alanları saklı kaldığı için hesap, kayıt ve Excel kodu değişmedi.
 **Alternatifler:** Excel formunu olduğu gibi ekrana koymak: telefonda okunmazdı. Çözüm ikiye ayrıldı: ekran hızlı doldurmak, çıktı imza içindir.
 **Senin projelerinde:** KIM'in 2019 sürümü kullanılıyor. Sınırlar 10/25/50 yerine 20/50/100 olduğu için eski puanla karşılaştırılmaz.
-**Ekran:** durus/kim.webp | KIM kaldırma: adımlar ve canlı puan
+**Ekran:** durus/kim.webp | KIM kaldırma sonucu: erkek ve kadın için ayrı puan, altında hesap dökümü
 **Anahtar:** adım, kart, canlı puan, aynı alanlar, 2019 sınırları
 
 ### Önlemi uygulamadan denemek
@@ -67,7 +67,7 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 ### Neden tek HTML dosyası, neden sunucu yok?
 **Ne işe yarar:** Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz.
 **Alternatifler:** VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.
-**Dikkat:** Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor.
+**Dikkat:** Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Yedekte saha fotoğraflarının yalnız küçük resmi vardır; tam boyları telefondaki “Bilgisayara aktar” taşır. Dosya büyüdükçe kodu bölmek zorlaşıyor.
 **Anahtar:** görüntü cihazda, sunucu yok, yedek dosyası, KVKK, bedeli ortak kayıt yok
 
 ### Aynı kod tarayıcıda, telefonda ve Windows'ta
@@ -106,15 +106,15 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 
 ### Hesabın doğruluğu nasıl sınanıyor?
 **Nerede:** `tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`
-**Ne işe yarar:** Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.
+**Ne işe yarar:** Uygulama gerçek tarayıcıda 41 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı, dolu depo. REBA ve RULA tabloları 20.000 rastgele duruşta bağımsız bir kopyayla karşılaştırılır. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.
 **Dikkat:** Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.
 **Anahtar:** gerçek tarayıcı, 60 rastgele girdi, bağımsız hesap, ölçüm farkı bilinmiyor
 
 ### "Kaydedildi" demek yetmez
 **Nerede:** `kaydetDurus`, `kaydetForm`
 **Ne işe yarar:** Kayıt yolunda iki sessiz hata bulundu. Diğer kolun değerlendirmesi eskisini siliyordu; açıkken listeden silinen kayıt yeniden kaydedilince "Kaydedildi" yazıyor ama eklenmiyordu.
-**Senaryo:** Mülakatçı "kayıt ekranını nasıl sınarsın?" diyor. → İletiye bakmam, listeye bakarım: kaydet, sayfayı yenile, kayıt orada mı? Sonra sırayı bozarım: aç, listeden sil, yeniden kaydet. İki hata da ileti doğru göründüğü için gözden kaçmıştı.
-**Anahtar:** iletiye değil listeye bak, sırayı boz, diğer kol, silinen kayıt
+**Senaryo:** Mülakatçı "kayıt ekranını nasıl sınarsın?" diyor. → İletiye bakmam, listeye bakarım: kaydet, sayfayı yenile, kayıt orada mı? Sonra sırayı bozarım: aç, listeden sil, yeniden kaydet. Bir de tarayıcının deposunu doldururum; 23 Aralık 2026'ya kadar depo doluyken de "Kaydedildi" yazıyordu. Üç hata da ileti doğru göründüğü için gözden kaçmıştı.
+**Anahtar:** iletiye değil listeye bak, sırayı boz, silinen kayıt, dolu depo
 
 ### Sınırlar ve sonraki adımlar
 **Ne işe yarar:** Kayıt tek cihazdadır, ekip aynı anda göremez. Kamera açısı yandan değilse sonuç zayıflar. Pilot kullanıcıyla sahada ölçüm karşılaştırması yapılmadı. Uygulama içi tarayıcılarda (ör. sohbet uygulamasının içinde) kamera yerine galeri açılabilir.

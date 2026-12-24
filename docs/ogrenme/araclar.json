@@ -241,14 +241,14 @@
         "Git"
       ],
       "ipuclari": [
-        "measure-sieve › docs/PROJE_REHBERI.md",
+        "measure-sieve › docs/PROJE.md",
         "Bölüm 2",
         "TMSL modeli tek…"
       ],
       "kaynak": [
         {
           "depo": "measure-sieve",
-          "dosya": "docs/PROJE_REHBERI.md",
+          "dosya": "docs/PROJE.md",
           "alinti": "**PBIR**: raporun yeni biçimi"
         }
       ]
@@ -273,7 +273,7 @@
       "kaynak": [
         {
           "depo": "measure-sieve",
-          "dosya": "docs/PROJE_REHBERI.md",
+          "dosya": "docs/PROJE.md",
           "alinti": "**Tabular Editor C# betiği**"
         }
       ]
@@ -341,14 +341,14 @@
         "Türkçe|görüntü dili"
       ],
       "ipuclari": [
-        "kesit-excel › docs/PROJE_REHBERI.md",
+        "kesit-excel › docs/PROJE.md",
         "Excel'e sadakat",
         ".Formula formülü İngilizce…"
       ],
       "kaynak": [
         {
           "depo": "kesit-excel",
-          "dosya": "docs/PROJE_REHBERI.md",
+          "dosya": "docs/PROJE.md",
           "alinti": "`.Formula` İngilizce formül ister, `.FormulaLocal` Türkçe"
         }
       ]
@@ -366,14 +366,14 @@
         "bölge ayarı"
       ],
       "ipuclari": [
-        "kesit-excel › docs/PROJE_REHBERI.md",
+        "kesit-excel › docs/PROJE.md",
         "Gerçek Excel testi tablosu",
         "#NAME? hatası: İngilizce…"
       ],
       "kaynak": [
         {
           "depo": "kesit-excel",
-          "dosya": "docs/PROJE_REHBERI.md",
+          "dosya": "docs/PROJE.md",
           "alinti": "**#NAME?**: İngilizce menülü Excel `IF` ister"
         }
       ]
@@ -391,14 +391,14 @@
         "TR_EN"
       ],
       "ipuclari": [
-        "kesit-excel › docs/PROJE_REHBERI.md",
+        "kesit-excel › docs/PROJE.md",
         "Türkçe Excel sınaması",
         "Office Türkçe dil…"
       ],
       "kaynak": [
         {
           "depo": "kesit-excel",
-          "dosya": "docs/PROJE_REHBERI.md",
+          "dosya": "docs/PROJE.md",
           "alinti": "Microsoft'un Office dil paketi (tr-tr, 64 bit) kuruldu"
         }
       ]
@@ -416,14 +416,14 @@
         "1254"
       ],
       "ipuclari": [
-        "kesit-excel › docs/PROJE_REHBERI.md",
+        "kesit-excel › docs/PROJE.md",
         "Makro atölyesi testi",
         "Alt+F11 ile VBA…"
       ],
       "kaynak": [
         {
           "depo": "kesit-excel",
-          "dosya": "docs/PROJE_REHBERI.md",
+          "dosya": "docs/PROJE.md",
           "alinti": "Alt+F11 > Dosya Al ile içeri alın"
         }
       ]

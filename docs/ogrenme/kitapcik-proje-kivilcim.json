@@ -1,0 +1,942 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Kıvılcım proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-kivilcim",
+      "ad": "Kıvılcım proje dosyası",
+      "giris": "Kıvılcım, kısa molalar için 50 zihin oyunu. Hesap istemez, reklam göstermez, seni yalnız kendi geçmişinle karşılaştırır. Kaynaklar: kivilcim-zihin-oyunlari `docs/PROJE.md`, `docs/kararlar.md`. Canlı: kivilcim.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pkv-projeler-kivilcim-01",
+      "tur": "yaz",
+      "soru": "Kıvılcım tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Günün üç oyununu hazır verir, kaldığın oyunları ve az oynadığın alanlardan önerileri gösterir.",
+      "ozet": {
+        "konu": "Kıvılcım tek ekranda",
+        "arka": "**Nerede:** kivilcim.ysfdurak.com → Bugün\n\n**Ne işe yarar:** Günün üç oyununu hazır verir, kaldığın oyunları ve az oynadığın alanlardan önerileri gösterir.",
+        "nerede": "kivilcim.ysfdurak.com → Bugün",
+        "ne": "Günün üç oyununu hazır verir, kaldığın oyunları ve az oynadığın alanlardan önerileri gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kivilcim/ana.webp",
+            "alt": "Ana sayfa: solda haftalık seri, sağda günün üç oyunu, altta kaldığın yer"
+          }
+        ],
+        "sayilar": [
+          [
+            "Oyun",
+            "50 (7 alan)"
+          ],
+          [
+            "Düzey",
+            "10 (oyun başına)"
+          ],
+          [
+            "Düzey atlama",
+            "%85 başarı"
+          ],
+          [
+            "Hesap",
+            "yok (kayıt tarayıcıda)"
+          ]
+        ]
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "günün karışımı",
+        "50 oyun",
+        "hesapsız"
+      ],
+      "ipuclari": [
+        "kivilcim.ysfdurak.com → Bugün",
+        "Kıvılcım proje dosyası › Bir bakışta",
+        "Günün üç oyununu hazır verir, kaldığın…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Kıvılcım tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Beş dakikalık molada oyun açmak için hesap, reklam ya da \"beyin yaşı\" puanı gerekmez. Kıvılcım'da adres açılır, oyun başlar. Dikkat: Bilimsel bir iddiası yoktur ve bunu sonuç ekranında yazar: sonuç yalnız o oyuna aittir.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Beş dakikalık molada oyun açmak için hesap, reklam ya da \"beyin yaşı\" puanı gerekmez. Kıvılcım'da adres açılır, oyun başlar.\n\n**Dikkat:** Bilimsel bir iddiası yoktur ve bunu sonuç ekranında yazar: sonuç yalnız o oyuna aittir.",
+        "nerede": "",
+        "ne": "Beş dakikalık molada oyun açmak için hesap, reklam ya da \"beyin yaşı\" puanı gerekmez. Kıvılcım'da adres açılır, oyun başlar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bilimsel bir iddiası yoktur ve bunu sonuç ekranında yazar: sonuç yalnız o oyuna aittir."
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kısa mola",
+        "bilimsel iddia yok",
+        "engelsiz başlangıç"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Ürün",
+        "Kıvılcım proje dosyası › Ürün",
+        "Beş dakikalık molada oyun açmak için…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl oynanır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Telefonda ya da bilgisayarda kısa mola veren yetişkin için. Kartın üstüne basınca üç satırda nasıl oynandığı çıkar; istersen önce kaydedilmeyen deneme turu oynarsın.",
+      "ozet": {
+        "konu": "Kimin için, nasıl oynanır?",
+        "arka": "**Ne işe yarar:** Telefonda ya da bilgisayarda kısa mola veren yetişkin için. Kartın üstüne basınca üç satırda nasıl oynandığı çıkar; istersen önce kaydedilmeyen deneme turu oynarsın.",
+        "nerede": "",
+        "ne": "Telefonda ya da bilgisayarda kısa mola veren yetişkin için. Kartın üstüne basınca üç satırda nasıl oynandığı çıkar; istersen önce kaydedilmeyen deneme turu oynarsın.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kivilcim/acilis-tel.webp",
+            "alt": "Oyun açılışı: üç adım, başla düğmesi, deneme turu; düzey seçimi kapalı bölümde"
+          }
+        ],
+        "akis": [
+          "Oyunu seç",
+          "üç adımı oku",
+          "oyna",
+          "yıldızını gör",
+          "sonraki düzey"
+        ]
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün",
+      "anahtar": [
+        "üç adım",
+        "deneme turu",
+        "oyunu özelleştir"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Ürün",
+        "Kıvılcım proje dosyası › Ürün",
+        "Telefonda ya da bilgisayarda kısa mola…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Kimin için, nasıl oynanır?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-04",
+      "tur": "yaz",
+      "soru": "Oyunlar nasıl gruplanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yedi alan var: strateji 12, hafıza 11, dikkat 11, işlem 7, dinleme 4, sözel 3, uzamsal 2. Süre baskısı istemeyen \"Sakin\" süzgecini açar; orada 15 oyun var.",
+      "ozet": {
+        "konu": "Oyunlar nasıl gruplanıyor?",
+        "arka": "**Nerede:** Oyun kütüphanesi\n\n**Ne işe yarar:** Yedi alan var: strateji 12, hafıza 11, dikkat 11, işlem 7, dinleme 4, sözel 3, uzamsal 2. Süre baskısı istemeyen \"Sakin\" süzgecini açar; orada 15 oyun var.",
+        "nerede": "Oyun kütüphanesi",
+        "ne": "Yedi alan var: strateji 12, hafıza 11, dikkat 11, işlem 7, dinleme 4, sözel 3, uzamsal 2. Süre baskısı istemeyen \"Sakin\" süzgecini açar; orada 15 oyun var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kivilcim/oyunlar.webp",
+            "alt": "Kütüphane: üstte alan süzgeçleri ve Sakin, altta oyun kartları"
+          }
+        ]
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yedi alan",
+        "Sakin süzgeci",
+        "arama"
+      ],
+      "ipuclari": [
+        "Oyun kütüphanesi",
+        "Kıvılcım proje dosyası › Ürün",
+        "Yedi alan var: strateji 12, hafıza 11,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Oyunlar nasıl gruplanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-05",
+      "tur": "yaz",
+      "soru": "Senin kararların: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "15 Aralık 2026'da üç karar yazıldı: oyun sitede ayrı \"Yan projeler\" bölümünde durur, tam İngilizce sürümü olur, kurum paketi olmaz. Senin projelerinde: İş araçlarında kurum kiti var, burada yok. Oyun zaten herkese açık adreste oynanıyor; kurumda ayrıca kurmak bir şey kazandırmıyordu.",
+      "ozet": {
+        "konu": "Senin kararların",
+        "arka": "**Ne işe yarar:** 15 Aralık 2026'da üç karar yazıldı: oyun sitede ayrı \"Yan projeler\" bölümünde durur, tam İngilizce sürümü olur, kurum paketi olmaz.\n\n**Senin projelerinde:** İş araçlarında kurum kiti var, burada yok. Oyun zaten herkese açık adreste oynanıyor; kurumda ayrıca kurmak bir şey kazandırmıyordu.",
+        "nerede": "",
+        "ne": "15 Aralık 2026'da üç karar yazıldı: oyun sitede ayrı \"Yan projeler\" bölümünde durur, tam İngilizce sürümü olur, kurum paketi olmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "İş araçlarında kurum kiti var, burada yok. Oyun zaten herkese açık adreste oynanıyor; kurumda ayrıca kurmak bir şey kazandırmıyordu.",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yan proje",
+        "İngilizce sürüm",
+        "kurum paketi yok"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Ürün",
+        "Kıvılcım proje dosyası › Ürün",
+        "15 Aralık 2026'da üç karar yazıldı:…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Senin kararların"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-06",
+      "tur": "yaz",
+      "soru": "Düzey nasıl atlanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kısa turda %85 ve üstü bir düzey yukarı, %55'in altı bir düzey aşağı taşır. Arası yerinde kalır. Bu boşluk, oyuncunun iki düzey arasında gidip gelmesini önler.",
+      "ozet": {
+        "konu": "Düzey nasıl atlanıyor?",
+        "arka": "**Nerede:** `games.js` → `endGame`\n\n**Ne işe yarar:** Kısa turda %85 ve üstü bir düzey yukarı, %55'in altı bir düzey aşağı taşır. Arası yerinde kalır. Bu boşluk, oyuncunun iki düzey arasında gidip gelmesini önler.",
+        "nerede": "`games.js` → `endGame`",
+        "ne": "Kısa turda %85 ve üstü bir düzey yukarı, %55'in altı bir düzey aşağı taşır. Arası yerinde kalır. Bu boşluk, oyuncunun iki düzey arasında gidip gelmesini önler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "%85",
+        "%55",
+        "arada boşluk"
+      ],
+      "ipuclari": [
+        "`games.js` → `endGame`",
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "Kısa turda %85 ve üstü bir düzey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Düzey nasıl atlanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-06s",
+      "tur": "senaryo",
+      "soru": "10 soruda 8 doğru yaptın. Ne olur?",
+      "cevap": "Düzey değişmez, bir yıldız alırsın. Dokuz doğru yapsaydın hem düzey açılır hem iki yıldız gelirdi.",
+      "unite": "projeler-kivilcim",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "%85",
+        "%55",
+        "arada boşluk"
+      ],
+      "ipuclari": [
+        "`games.js` → `endGame`",
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "Kısa turda %85 ve üstü bir düzey…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Düzey nasıl atlanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-07",
+      "tur": "yaz",
+      "soru": "Yıldız düzeyden neden ayrı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Düzey son tura bakar, inip çıkar. Yıldız o düzeydeki en iyi sonucuna bakar: %60 bir, %85 iki, %95 üç yıldız. Kötü bir gün yıldızını almaz.",
+      "ozet": {
+        "konu": "Yıldız düzeyden neden ayrı?",
+        "arka": "**Ne işe yarar:** Düzey son tura bakar, inip çıkar. Yıldız o düzeydeki en iyi sonucuna bakar: %60 bir, %85 iki, %95 üç yıldız. Kötü bir gün yıldızını almaz.",
+        "nerede": "",
+        "ne": "Düzey son tura bakar, inip çıkar. Yıldız o düzeydeki en iyi sonucuna bakar: %60 bir, %85 iki, %95 üç yıldız. Kötü bir gün yıldızını almaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kivilcim/sonuc-tel.webp",
+            "alt": "Sonuç: yüzde, üç yıldız, açılan düzey ve \"genel performans puanı değildir\" notu"
+          }
+        ]
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en iyi sonuç",
+        "düşmez",
+        "üç eşik"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "Düzey son tura bakar, inip çıkar.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Yıldız düzeyden neden ayrı?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-08",
+      "tur": "yaz",
+      "soru": "Aynı soru neden tekrar geliyordu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Anlam Eşi her soruyu bütün listeden rastgele seçiyordu. 30 çiftten 10 soru sorunca oturumların %84'ünde bir çift ikinci kez geldi. Artık oturumda sorulan ve önceki iki oturumda sorulan çiftler atlanıyor. Dikkat: Hatırlanan 20 çiftin üstüne çıkılamaz. Listede 30 çift var; 30'u da dışarıda kalsa sorulacak yeni çift kalmaz.",
+      "ozet": {
+        "konu": "Aynı soru neden tekrar geliyordu?",
+        "arka": "**Nerede:** `new-games.js` → `anlamCifti`\n\n**Ne işe yarar:** Anlam Eşi her soruyu bütün listeden rastgele seçiyordu. 30 çiftten 10 soru sorunca oturumların %84'ünde bir çift ikinci kez geldi. Artık oturumda sorulan ve önceki iki oturumda sorulan çiftler atlanıyor.\n\n**Dikkat:** Hatırlanan 20 çiftin üstüne çıkılamaz. Listede 30 çift var; 30'u da dışarıda kalsa sorulacak yeni çift kalmaz.",
+        "nerede": "`new-games.js` → `anlamCifti`",
+        "ne": "Anlam Eşi her soruyu bütün listeden rastgele seçiyordu. 30 çiftten 10 soru sorunca oturumların %84'ünde bir çift ikinci kez geldi. Artık oturumda sorulan ve önceki iki oturumda sorulan çiftler atlanıyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Hatırlanan 20 çiftin üstüne çıkılamaz. Listede 30 çift var; 30'u da dışarıda kalsa sorulacak yeni çift kalmaz.",
+        "ekran": [
+          {
+            "src": "kivilcim/anlam-esi-tel.webp",
+            "alt": "Anlam Eşi: önce görev, sonra sözcük ve dört seçenek"
+          }
+        ]
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "rastgele seçim",
+        "tekrar",
+        "son iki oturum"
+      ],
+      "ipuclari": [
+        "`new-games.js` → `anlamCifti`",
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "Anlam Eşi her soruyu bütün listeden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Aynı soru neden tekrar geliyordu?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-08s",
+      "tur": "senaryo",
+      "soru": "Dönemsel sayımda aynı rafı iki kez saydırmamak için ne yaparsın?",
+      "cevap": "Sayılan rafı listeden düşersin, kalanlardan seçersin. Oyundaki düzeltme de budur.",
+      "unite": "projeler-kivilcim",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "rastgele seçim",
+        "tekrar",
+        "son iki oturum"
+      ],
+      "ipuclari": [
+        "`new-games.js` → `anlamCifti`",
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "Anlam Eşi her soruyu bütün listeden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Aynı soru neden tekrar geliyordu?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-09",
+      "tur": "yaz",
+      "soru": "İki doğru cevap nasıl engelleniyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"ZENGİN'in zıttı\" sorusunda YOKSUL doğruyken FAKİR yanlış şık olarak çıkabiliyordu. Şimdi doğru cevabın eş anlamlıları o turda şıklara girmiyor.",
+      "ozet": {
+        "konu": "İki doğru cevap nasıl engelleniyor?",
+        "arka": "**Nerede:** `sozcukler.js` → `anlamYasakli`\n\n**Ne işe yarar:** \"ZENGİN'in zıttı\" sorusunda YOKSUL doğruyken FAKİR yanlış şık olarak çıkabiliyordu. Şimdi doğru cevabın eş anlamlıları o turda şıklara girmiyor.",
+        "nerede": "`sozcukler.js` → `anlamYasakli`",
+        "ne": "\"ZENGİN'in zıttı\" sorusunda YOKSUL doğruyken FAKİR yanlış şık olarak çıkabiliyordu. Şimdi doğru cevabın eş anlamlıları o turda şıklara girmiyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "çeldirici",
+        "eş anlamlı",
+        "tek doğru cevap"
+      ],
+      "ipuclari": [
+        "`sozcukler.js` → `anlamYasakli`",
+        "Kıvılcım proje dosyası › Çalışma mantığı",
+        "\"ZENGİN'in zıttı\" sorusunda YOKSUL…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### İki doğru cevap nasıl engelleniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-10",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Düz JavaScript, derleme yok. Cloudflare yalnız dosya verir; oyun oynayanın cihazında çalışır. Sonra yüklenen dosya öncekinin işlevini genişletir. Dikkat: Dosyalar üst üste bindiği için bir davranışın nereden geldiğini bulmak zorlaştı. Sadeleştirme bekleyen iş olarak yazılı.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Düz JavaScript, derleme yok. Cloudflare yalnız dosya verir; oyun oynayanın cihazında çalışır. Sonra yüklenen dosya öncekinin işlevini genişletir.\n\n**Alternatifler:** React gibi bir çatı (oyunların çoğu kendi sahnesini çizdiği için kazancı az), mağaza uygulaması (hesap, onay ve ücret ister).\n\n**Dikkat:** Dosyalar üst üste bindiği için bir davranışın nereden geldiğini bulmak zorlaştı. Sadeleştirme bekleyen iş olarak yazılı.",
+        "nerede": "",
+        "ne": "Düz JavaScript, derleme yok. Cloudflare yalnız dosya verir; oyun oynayanın cihazında çalışır. Sonra yüklenen dosya öncekinin işlevini genişletir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "React gibi bir çatı (oyunların çoğu kendi sahnesini çizdiği için kazancı az), mağaza uygulaması (hesap, onay ve ücret ister).",
+        "proje": "",
+        "dikkat": "Dosyalar üst üste bindiği için bir davranışın nereden geldiğini bulmak zorlaştı. Sadeleştirme bekleyen iş olarak yazılı."
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "derleme yok",
+        "cihazda çalışır",
+        "katmanlı dosyalar"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Düz JavaScript, derleme yok.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-10a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "React gibi bir çatı (oyunların çoğu kendi sahnesini çizdiği için kazancı az), mağaza uygulaması (hesap, onay ve ücret ister).",
+      "unite": "projeler-kivilcim",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "derleme yok",
+        "cihazda çalışır",
+        "katmanlı dosyalar"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Düz JavaScript, derleme yok.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-11",
+      "tur": "yaz",
+      "soru": "Telefona kurulum ve çevrimdışı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dosyaların kopyası telefonda durur, internet yokken oyun açılır. Kopyanın adı dosyaların içeriğinden üretilir; bir harf değişse ad da değişir ve \"Yeni sürüm hazır\" çıkar.",
+      "ozet": {
+        "konu": "Telefona kurulum ve çevrimdışı",
+        "arka": "**Nerede:** `sw.js`, `tools/sw-surum.mjs`\n\n**Ne işe yarar:** Dosyaların kopyası telefonda durur, internet yokken oyun açılır. Kopyanın adı dosyaların içeriğinden üretilir; bir harf değişse ad da değişir ve \"Yeni sürüm hazır\" çıkar.",
+        "nerede": "`sw.js`, `tools/sw-surum.mjs`",
+        "ne": "Dosyaların kopyası telefonda durur, internet yokken oyun açılır. Kopyanın adı dosyaların içeriğinden üretilir; bir harf değişse ad da değişir ve \"Yeni sürüm hazır\" çıkar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çevrimdışı kopya",
+        "içerikten ad",
+        "güncelleme bildirimi"
+      ],
+      "ipuclari": [
+        "`sw.js`, `tools/sw-surum.mjs`",
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Dosyaların kopyası telefonda durur,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Telefona kurulum ve çevrimdışı"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-11s",
+      "tur": "senaryo",
+      "soru": "Düzeltme yayında ama telefonda eskisi görünüyor.",
+      "cevap": "Yeni kopya beklemede. \"Şimdi güncelle\"ye basılınca geçer; oyun sürüyorsa önce oyun bitmelidir.",
+      "unite": "projeler-kivilcim",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çevrimdışı kopya",
+        "içerikten ad",
+        "güncelleme bildirimi"
+      ],
+      "ipuclari": [
+        "`sw.js`, `tools/sw-surum.mjs`",
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Dosyaların kopyası telefonda durur,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Telefona kurulum ve çevrimdışı"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-12",
+      "tur": "yaz",
+      "soru": "İngilizce sürümde sözcükler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Arayüz metni çevrildi, oyun sözcükleri çevrilmedi. KİRAZ'ın harflerinden İngilizce sözcük çıkmaz; her dilin kendi takımı var.",
+      "ozet": {
+        "konu": "İngilizce sürümde sözcükler",
+        "arka": "**Ne işe yarar:** Arayüz metni çevrildi, oyun sözcükleri çevrilmedi. KİRAZ'ın harflerinden İngilizce sözcük çıkmaz; her dilin kendi takımı var.\n\n**Alternatifler:** Sözel oyunları İngilizcede gizlemek ya da Türkçe bırakmak. İkisi de seçilmedi.",
+        "nerede": "",
+        "ne": "Arayüz metni çevrildi, oyun sözcükleri çevrilmedi. KİRAZ'ın harflerinden İngilizce sözcük çıkmaz; her dilin kendi takımı var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sözel oyunları İngilizcede gizlemek ya da Türkçe bırakmak. İkisi de seçilmedi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "iki sözcük takımı",
+        "çeviri değil",
+        "anagram"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Arayüz metni çevrildi, oyun sözcükleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### İngilizce sürümde sözcükler"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-12a",
+      "tur": "mulakatci",
+      "soru": "İngilizce sürümde sözcükler: başka hangi yollar var, neden bu?",
+      "cevap": "Sözel oyunları İngilizcede gizlemek ya da Türkçe bırakmak. İkisi de seçilmedi.",
+      "unite": "projeler-kivilcim",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "iki sözcük takımı",
+        "çeviri değil",
+        "anagram"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Kıvılcım proje dosyası › Mimari ve teknoloji",
+        "Arayüz metni çevrildi, oyun sözcükleri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### İngilizce sürümde sözcükler"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-13",
+      "tur": "yaz",
+      "soru": "Kayıt nerede duruyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Son 500 oyun, düzeyler ve favoriler yalnız o tarayıcıda durur. Başka cihaza geçerken yedek dosyası alınır ve orada yüklenir.",
+      "ozet": {
+        "konu": "Kayıt nerede duruyor?",
+        "arka": "**Nerede:** Yolculuğum\n\n**Ne işe yarar:** Son 500 oyun, düzeyler ve favoriler yalnız o tarayıcıda durur. Başka cihaza geçerken yedek dosyası alınır ve orada yüklenir.\n\n**Alternatifler:** Hesap açmak ilerlemeyi cihazlar arasında taşırdı; karşılığında sunucu, veritabanı ve kişisel veri sorumluluğu gelirdi.",
+        "nerede": "Yolculuğum",
+        "ne": "Son 500 oyun, düzeyler ve favoriler yalnız o tarayıcıda durur. Başka cihaza geçerken yedek dosyası alınır ve orada yüklenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesap açmak ilerlemeyi cihazlar arasında taşırdı; karşılığında sunucu, veritabanı ve kişisel veri sorumluluğu gelirdi.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kivilcim/yolculugum.webp",
+            "alt": "Yolculuğum: tamamlanan oyun, oynanan gün, son yedi gün (örnek ilerleme)"
+          }
+        ]
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tarayıcıda kayıt",
+        "yedek dosyası",
+        "500 kayıt"
+      ],
+      "ipuclari": [
+        "Yolculuğum",
+        "Kıvılcım proje dosyası › Ürün kararları",
+        "Son 500 oyun, düzeyler ve favoriler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Kayıt nerede duruyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-13a",
+      "tur": "mulakatci",
+      "soru": "Kayıt nerede duruyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Hesap açmak ilerlemeyi cihazlar arasında taşırdı; karşılığında sunucu, veritabanı ve kişisel veri sorumluluğu gelirdi.",
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "tarayıcıda kayıt",
+        "yedek dosyası",
+        "500 kayıt"
+      ],
+      "ipuclari": [
+        "Yolculuğum",
+        "Kıvılcım proje dosyası › Ürün kararları",
+        "Son 500 oyun, düzeyler ve favoriler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Kayıt nerede duruyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-14",
+      "tur": "yaz",
+      "soru": "Sesli oyunlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dinleme oyunlarında ses dosyası yoktur, notaları tarayıcı üretir. Bu yüzden indirme beklenmez ve çevrimdışı çalışır. Dikkat: Telefon sessizdeyse ses gelmeyebilir. Oyun penceresinde \"Sesi dene\" düğmesi var ve günün karışımına sesli oyun konmaz.",
+      "ozet": {
+        "konu": "Sesli oyunlar",
+        "arka": "**Ne işe yarar:** Dinleme oyunlarında ses dosyası yoktur, notaları tarayıcı üretir. Bu yüzden indirme beklenmez ve çevrimdışı çalışır.\n\n**Dikkat:** Telefon sessizdeyse ses gelmeyebilir. Oyun penceresinde \"Sesi dene\" düğmesi var ve günün karışımına sesli oyun konmaz.",
+        "nerede": "",
+        "ne": "Dinleme oyunlarında ses dosyası yoktur, notaları tarayıcı üretir. Bu yüzden indirme beklenmez ve çevrimdışı çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Telefon sessizdeyse ses gelmeyebilir. Oyun penceresinde \"Sesi dene\" düğmesi var ve günün karışımına sesli oyun konmaz."
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "üretilen ses",
+        "sesi dene",
+        "karışımda yok"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Ürün kararları",
+        "Kıvılcım proje dosyası › Ürün kararları",
+        "Dinleme oyunlarında ses dosyası…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Sesli oyunlar"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-15",
+      "tur": "yaz",
+      "soru": "Ölçüm ne görüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Resmî adreste hangi ekranın ve hangi oyunun açıldığı, oyunun bitirilip bitirilmediği sayılır. Skor ve cevap gönderilmez. \"Hangi oyun hiç açılmıyor\" sorusu buradan cevaplanır.",
+      "ozet": {
+        "konu": "Ölçüm ne görüyor?",
+        "arka": "**Ne işe yarar:** Resmî adreste hangi ekranın ve hangi oyunun açıldığı, oyunun bitirilip bitirilmediği sayılır. Skor ve cevap gönderilmez. \"Hangi oyun hiç açılmıyor\" sorusu buradan cevaplanır.",
+        "nerede": "",
+        "ne": "Resmî adreste hangi ekranın ve hangi oyunun açıldığı, oyunun bitirilip bitirilmediği sayılır. Skor ve cevap gönderilmez. \"Hangi oyun hiç açılmıyor\" sorusu buradan cevaplanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "oyun kimliği",
+        "skor yok",
+        "yalnız resmî adres"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Ürün kararları",
+        "Kıvılcım proje dosyası › Ürün kararları",
+        "Resmî adreste hangi ekranın ve hangi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Ölçüm ne görüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-16",
+      "tur": "yaz",
+      "soru": "Testler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "50 oyun iki ekran genişliğinde erişilebilirlik için taranır. Ayrı testler doğru cevabın iki dilde de doğru sayıldığını, sorunun tekrarlanmadığını ve ikinci sekmenin ilerlemeyi silmediğini denetler. Dikkat: Erişilebilirlik taraması her oyunun yalnız ilk turunu görür. Ekran okuyucuyla baştan sona oyun denenmedi.",
+      "ozet": {
+        "konu": "Testler",
+        "arka": "**Ne işe yarar:** 50 oyun iki ekran genişliğinde erişilebilirlik için taranır. Ayrı testler doğru cevabın iki dilde de doğru sayıldığını, sorunun tekrarlanmadığını ve ikinci sekmenin ilerlemeyi silmediğini denetler.\n\n**Dikkat:** Erişilebilirlik taraması her oyunun yalnız ilk turunu görür. Ekran okuyucuyla baştan sona oyun denenmedi.",
+        "nerede": "",
+        "ne": "50 oyun iki ekran genişliğinde erişilebilirlik için taranır. Ayrı testler doğru cevabın iki dilde de doğru sayıldığını, sorunun tekrarlanmadığını ve ikinci sekmenin ilerlemeyi silmediğini denetler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Erişilebilirlik taraması her oyunun yalnız ilk turunu görür. Ekran okuyucuyla baştan sona oyun denenmedi."
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Kalite",
+      "anahtar": [
+        "50 oyun taraması",
+        "tekrar testi",
+        "iki sekme"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Kalite",
+        "Kıvılcım proje dosyası › Kalite",
+        "50 oyun iki ekran genişliğinde…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Testler"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-17",
+      "tur": "yaz",
+      "soru": "Sınırlar ve dürüst cevaplar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
+      "ozet": {
+        "konu": "Sınırlar ve dürüst cevaplar",
+        "arka": "**Ne işe yarar:** Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
+        "nerede": "",
+        "ne": "Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kivilcim",
+      "bolum": "Kalite",
+      "anahtar": [
+        "küçük liste",
+        "eşitleme yok",
+        "daha az oyun"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Kalite",
+        "Kıvılcım proje dosyası › Kalite",
+        "Sözcük listeleri küçük; dördüncü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Sınırlar ve dürüst cevaplar"
+        }
+      ]
+    },
+    {
+      "id": "pkv-projeler-kivilcim-17s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bugün baştan yapsan neyi değiştirirdin?\" diyor.",
+      "cevap": "Daha az oyun yapar, her birini daha iyi dengelerdim. Sözcük listesinin kaç oturum yeteceğini de oyunu yazmadan önce hesaplardım.",
+      "unite": "projeler-kivilcim",
+      "bolum": "Kalite",
+      "anahtar": [
+        "küçük liste",
+        "eşitleme yok",
+        "daha az oyun"
+      ],
+      "ipuclari": [
+        "Kıvılcım proje dosyası › Kalite",
+        "Kıvılcım proje dosyası › Kalite",
+        "Sözcük listeleri küçük; dördüncü…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kivilcim.md",
+          "alinti": "### Sınırlar ve dürüst cevaplar"
+        }
+      ]
+    }
+  ]
+}
