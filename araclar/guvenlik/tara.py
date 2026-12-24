@@ -561,6 +561,17 @@ def tara(d, audit=False):
             if re.search(r'["\'`=\-+(]SUMPRODUCT\((?:MAX|MIN|IF)\(\(', oku(os.path.join(d, f))):
                 b('orta', 'dizi-formulu', 'SUMPRODUCT(MAX(dizi)) gerçek Excel\'de dizi hesaplanmaz, sonuç yanlış çıkar: dizi formülü yaz (openpyxl ArrayFormula, VBA FormulaArray)', f)
 
+    # --- MCP girdisi katı olsun: tanınmayan alan sessizce atılırsa araç başka bir işi yapıp başarılı görünür (24 Aralık 2026,
+    # hata defteri "MCP aracı yanlış yazılan alanı sessizce yok sayıyordu"; 16 depo).
+    for f in F:
+        if f.startswith(ATLA + ('tests/', 'test/', 'sablonlar/')) or '/test' in '/' + f or not f.endswith(('.js', '.mjs', '.ts', '.py')):
+            continue
+        t = yorum_satirsiz(oku(os.path.join(d, f)), f)
+        gevsek = ('registerTool(' in t and re.search(r'\bz\.object\(', t)) if not f.endswith('.py') else (
+            re.search(r'\b(?:MCPServer|FastMCP)\(', t) and 'kati_girdi(' not in t)
+        if gevsek:
+            b('orta', 'mcp-kati-girdi', 'MCP aracı tanınmayan alanı sessizce atar: z.object yerine z.strictObject (alan adlarını söyleyen iletiyle), Python\'da kati_girdi() (sablonlar/python-servis)', f)
+
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
     # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).
