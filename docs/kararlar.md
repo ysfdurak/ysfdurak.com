@@ -2,6 +2,14 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 19–24 Aralık 2026: Açık işler listesinin ve yayının otomatikleşmesi
+
+- **Karar (kullanıcı, 19 Aralık):** Açık işler listesi elle değil otomatik güncel kalsın; aynı gün üçüncü kez elle kalmış iş görülmüştü. Önerilen beş otomasyondan ilk dördü seçildi: sürüm artınca kurum kiti/paket yayını, 3 günü geçen PR bildirimi (`bekleyen-pr` issue'su), proje dokümanı ve Hâkimiyet kitapçığı eskime denetimi, MCP kaydının kendiliğinden gitmesi (#444, #446, 18 proje PR'ı).
+- **Karar (kullanıcı, 20 Aralık):** Canlı liste main'e değil `yapilacaklar` etiketli sabit issue'ya (#453) yazılır (#452). **Gerekçe:** main kuralı PR ve `kontrol` ister; bot PR'ında test onay bekler, dispatch koşusu kurala sayılmaz. **Değerlendirilen:** doğrudan main'e yazmak (ruleset reddetti), bot PR'ı + dispatch (kural saymadı), ruleset'e GitHub Actions istisnası (korumayı gevşetir, seçilmedi). Dosya elle tutulan kaynak olarak kaldı.
+- **Karar (kullanıcı, 20 Aralık):** Listeyi değiştiren birleşmemiş PR varsa canlı listenin başında "Bekleyen liste güncellemesi" uyarısı çıkar (#460). Neden: #458 açık beklerken liste "güncel" diye aktarılmıştı.
+- **Karar (kullanıcı, 21 Aralık):** Açık PR'lar işe göre gruplanır (aynı dal ya da sürüm öneki atılmış başlık), test durumu özetlenir; grup adıyla toplu onay verilir (#473). **Değerlendirilen:** düşük riskli PR'ları kendiliğinden birleştirmek; seçilmedi (yeşil test çakışmasız birleşme demek değil; Bütçe #47'de görüldü). **Bağlam (kullanıcı):** PR sayısı, farklı sohbetlerde bulunan düzeltmelerin aynı anda çıkmasından artıyor.
+- **Sunucuya otomatik yayın:** Kullanıcı güncellemelerin mola saatlerinde olmasını istedi (20 Aralık). Başka sohbette `ysf-guncelle` kuruldu (5 dakikada bir; test kapısı, öncesinde yedek, sağlık denetimi, eskiye dönüş). **Açık:** kurulum şu an mola saatini beklemiyor; hangi molalar ve veritabanı yapısını değiştiren sürümlerin onay bekleyip beklemeyeceği henüz kararlaştırılmadı.
+
 ## 24 Aralık 2026: İndirilen Windows programlarında yeni sürüm haberi
 
 - **Karar (kullanıcı):** Video İş Etüdü ve ShiftFlow yeni sürümü ekranda bildirir; şimdilik haftada bir. Kör testler bitip projeler oturunca günlüğe iner. Duruş da her açılıştan haftalığa çekildi.
