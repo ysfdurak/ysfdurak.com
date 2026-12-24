@@ -67,6 +67,7 @@
 13 7 * * 0     unite-atolyesi    hoyrat.yml
 23 7 * * 0     ysfdurak.com      hoyrat.yml
 17 8 * * 1    ysfdurak.github.io vaka-tutarlilik.yml
+47 8 * * 1    ysfdurak.github.io gezinme.yml
 17 9 * * 1    ysfdurak.com      dis-baglanti.yml
 
 # Her ayın 1'i

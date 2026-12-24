@@ -60,10 +60,10 @@
       "yayinda": true,
       "canli_url": "https://destek.ysfdurak.com/",
       "repo": "ysfdurak/destek-merkezi",
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "1.9.0: destek artık vardiya ve kişi başı saatle giriliyor, 7,5 saati aşan kısım mesai olarak ayrı izleniyor; raporlarda kim neyi görür yeniden düzenlendi",
-        "en": "1.9.0: support is now entered by shift and hours per person, anything above 7.5 hours is tracked as overtime; who can see which report was reworked"
+        "tr": "1.10.0: bölüm \"5 kişi lazım\" diye talep açıyor, birkaç bölüm birlikte karşılıyor; bir yıllık kayıtta listeler saniyenin altında açılıyor",
+        "en": "1.10.0: a department can ask for \"5 people\" and several departments can fill the request together; lists open in under a second with a year of records"
       },
       "ozel_not": "Proje hâkimiyet rehberi konuşulacak."
     },
@@ -298,10 +298,10 @@
       "yayinda": true,
       "canli_url": "https://shiftflow.ysfdurak.com/",
       "repo": "ysfdurak/ShiftFlow",
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Tarayıcı demosu masaüstü sürümünün adımlarına yetişti (3.14.1): 15 yeni adım, çok koşullu filtre ve aynı Excel kitabı. Windows sürümü 3.14.1 indirilebilir; veri cihazdan çıkmıyor",
-        "en": "The browser demo caught up with the desktop steps (3.14.1): 15 new steps, multi-condition filters and the same Excel workbook. Windows release 3.14.1 is available; data never leaves the device"
+        "tr": "3.15.0: ABD biçimli dosyalar doğru okunuyor, arayüz ve örnekler tamamen İngilizce de kullanılabiliyor. Windows sürümü 3.15.0 indirilebilir; veri cihazdan çıkmıyor",
+        "en": "3.15.0: US-format files are read correctly, and the interface and samples are fully available in English. Windows release 3.15.0 is available; data never leaves the device"
       }
     },
     {
@@ -622,13 +622,13 @@
         "en": "Kalkan"
       },
       "aciklama": {
-        "tr": "Yaşayan İSG risk değerlendirmesi: ramak kala bildirimleri, saha fotoğrafları ve kaza kayıtları uzman onayıyla risk kaydını günceller. Yerleşim planında canlı risk haritası, düzeltici faaliyetler \"sonra\" fotoğrafıyla doğrulanır; periyodik kontroller (raf, forklift, yangın tüpü) ve kök neden analizi modülleri var.",
-        "en": "A living occupational-safety risk assessment: near-miss reports, site photos and accident records update the risk register with expert approval. Live risk map on the layout, corrective actions verified by an after-photo, plus periodic inspections (racking, forklifts, extinguishers) and root-cause analysis modules."
+        "tr": "Yaşayan İSG risk değerlendirmesi: ramak kala bildirimleri ve saha fotoğrafları uzman onayıyla risk kaydını günceller. Yerleşim planında canlı risk haritası, saha turu, periyodik kontroller (raf, forklift, yangın tüpü) ve \"sonra\" fotoğrafıyla doğrulanan düzeltici faaliyetler. Kaza kaydı ve kök neden analizi sırada.",
+        "en": "A living occupational-safety risk assessment: near-miss reports and site photos update the risk register with expert approval. Live risk map on the layout, site walks, periodic inspections (racking, forklifts, extinguishers) and corrective actions verified by an after-photo. Accident records and root-cause analysis are next."
       },
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Pilot: Türkiye’de kullanılan Fine-Kinney tablosu ve Ayarlar ekranı eklendi, anonim ramak kala bildirimi kimliği ele vermiyor; İSG uzmanı onayı bekleniyor",
         "en": "Pilot: the Fine-Kinney table used in Turkey and a Settings screen were added, and anonymous near-miss reports do not reveal who sent them; awaiting review by an occupational safety expert"
@@ -807,10 +807,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Yayında (0.2.1): 15 haneden uzun numaralar doğru karşılaştırılıyor, iki anlama gelebilen sayı yazımında size soruyor, 200.000 satırlık dosyada çökmüyor",
-        "en": "Live (0.2.1): numbers longer than 15 digits are compared correctly, it asks when a number format is ambiguous, and it no longer crashes on 200,000-row files"
+        "tr": "Yayında (0.6): birçok ayın raporu yan yana konup hangi ayda ne sıçradı görülüyor; birleştirilmiş hücreler ve hata veren hücreler artık söyleniyor",
+        "en": "Live (0.6): several months of the same report are lined up to show what jumped in which month; merged cells and cells with errors are now reported"
       },
       "proje": "kiyas",
       "canli_url": "https://kiyas.ysfdurak.com/",
@@ -828,10 +828,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Yayında (0.6.1): e-ticaret, depo ve İK senaryoları; depo ve İK’nın uluslararası sürümleri ve 2030’a kadar bayram tarihleri eklendi",
-        "en": "Live (0.6.1): e-commerce, warehouse and HR scenarios; international versions of warehouse and HR and holiday dates up to 2030 were added"
+        "tr": "Yayında (0.7.1): kargo süreleri ve İK ücretleri resmî ölçülere göre ayarlandı, ekip büyüklükleri gerçekçi; büyük İK verisi 85 yerine 8 saniyede üretiliyor",
+        "en": "Live (0.7.1): delivery times and HR pay are tuned to official figures and team sizes are realistic; a large HR dataset now takes 8 seconds instead of 85"
       },
       "proje": "sentetik-veri-atolyesi",
       "canli_url": "https://sentetik.ysfdurak.com/",

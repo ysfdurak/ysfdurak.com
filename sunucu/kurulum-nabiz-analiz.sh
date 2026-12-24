@@ -6,7 +6,7 @@ set -euo pipefail
 DIZIN=~/nabiz-analiz
 
 echo "== 1/3 Kod =="
-if [[ -d $DIZIN/.git ]]; then git -C $DIZIN pull -q; else git clone -q https://github.com/ysfdurak/nabiz-analiz.git $DIZIN; fi
+if [[ -d $DIZIN/.git ]]; then bash ~/ysfdurak.com/sunucu/cek.sh $DIZIN; else git clone -q https://github.com/ysfdurak/nabiz-analiz.git $DIZIN; fi
 cd $DIZIN
 
 echo "== 2/3 Ayarlar (.env) =="

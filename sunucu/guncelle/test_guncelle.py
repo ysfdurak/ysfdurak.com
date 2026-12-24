@@ -30,6 +30,8 @@ class Dunya:
         self.saglik = {}          # kap → 'true healthy' | 'true unhealthy' ...
         self.yeni_saglik = {}     # kurulumdan sonra kabın sağlığı
         self.betik_kodu = 0
+        self.yedek = (0, 'YEDEK /var/backups/postgres/kurulum-oncesi/destek_1.db.gz\n')
+        self.cekilen = None       # betik istenenden başka commit kurarsa
         self.kosular = {}         # sha → [koşu]
         self.prler = {}           # merge sha → head sha
         self.cagrilar, self.haberler, self.metinler = [], [], []
@@ -60,6 +62,13 @@ class Dunya:
             return 0, ''
         if a[0] == 'env' and a[-1] == 'sinama':
             return self.sinama
+        if a[0] == 'bash' and a[1].endswith('yedek.sh'):
+            return self.yedek
+        ortam = {}
+        while a[0] == 'env' or '=' in a[0]:
+            if '=' in a[0]:
+                ortam.update([a[0].split('=', 1)])
+            a = a[1:]
         if a[0] == 'bash':  # kurulum betiği: kodu çeker, yeni imajı derler
             betik = os.path.basename(a[1])
             if betik == 'caddy-kur.sh':
@@ -68,7 +77,7 @@ class Dunya:
                 return 0, ''
             ad = {'kurulum-destek.sh': 'destek-merkezi', 'kurulum-olcum.sh': 'ysfdurak.com'}[betik]
             kap = {'kurulum-destek.sh': 'destek', 'kurulum-olcum.sh': 'olcum'}[betik]
-            self.yerel[ad] = self.uzak.get(ad, self.yerel.get(ad))
+            self.yerel[ad] = self.cekilen or ortam.get('YSF_HEDEF') or self.uzak.get(ad, self.yerel.get(ad))
             if self.betik_kodu == 0:
                 self.imaj[kap] = ('sha256:yeni', self.imaj[kap][1])
                 self.saglik[kap] = self.yeni_saglik.get(kap, 'true healthy')
@@ -146,8 +155,45 @@ class Guncelle(unittest.TestCase):
         with open(os.path.join(self.t, 'kok', 'durum.json'), encoding='utf-8') as f:
             return json.load(f)
 
-    def betikler(self):
-        return [c[0][1] for c in self.w.cagrilar if c[0][0] == 'bash' and 'caddy-kur' not in c[0][1]]
+    def betikler(self):   # kurulum betikleri (kurulum öncesi yedek ayrı denenir)
+        return [a[-1] for a, _ in self.w.cagrilar if 'bash' in a[:3] and a[-1].endswith('.sh') and 'caddy-kur' not in a[-1]]
+
+    def _yesil(self):
+        self.w.kosular = {B: [kosu('test', 'push')]}
+
+    def test_kurulumdan_once_yedek_alinir_alinamazsa_kurulmaz(self):
+        self._yesil()
+        self.w.yedek = (1, 'yedek alınamadı: disk dolu\n')
+        self.m.tur(); self.m.tur()
+        self.assertEqual(self.w.yerel['destek-merkezi'], A, 'yeni sürüm kurulmadı')
+        self.assertEqual([h for h, _ in self.w.haberler], ['destek: yedek alınamadı, yeni sürüm kurulmadı'], 'bir kez haber')
+        self.w.yedek = (0, 'YOK demo kipi\n')   # sorun geçince kendiliğinden kurulur
+        self.m.tur()
+        self.assertEqual(self.w.yerel['destek-merkezi'], B)
+
+    def test_bozuk_kurulum_haberinde_yedegin_yeri_yazar(self):
+        self._yesil()
+        self.w.yeni_saglik['destek'] = 'true unhealthy'
+        self.m.tur()
+        self.assertIn('kurulum-oncesi/destek_1.db.gz', self.w.metinler[-1])
+
+    def test_yalniz_testi_yesil_commit_kurulur(self):
+        self._yesil()
+        self.m.tur()
+        betik = next(a for a, _ in self.w.cagrilar if a[-1].endswith('kurulum-destek.sh'))
+        self.assertIn(f'YSF_HEDEF={B}', betik)
+
+    def test_betik_baska_surum_kurarsa_basarili_sayilmaz(self):
+        self._yesil()
+        self.w.cekilen = C
+        self.m.tur()
+        self.assertNotEqual(self.m.durum_oku()['kurulu'].get('destek'), B)
+
+    def test_github_bir_saat_okunamazsa_bir_kez_haber(self):
+        self.w.uzak = {}
+        for _ in range(20):
+            self.m.tur()
+        self.assertEqual([h for h, _ in self.w.haberler], ["Güncelleyici GitHub'ı okuyamıyor"])
 
     def test_liste_gercek_dosya_ve_sira(self):
         p = self.m.projeler_oku(BURASI / 'projeler.txt')

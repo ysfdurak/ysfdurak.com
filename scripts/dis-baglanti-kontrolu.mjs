@@ -37,8 +37,9 @@ const SERTIFIKA = /CERT|SIGNATURE|ISSUER|SELF_SIGNED/;
 const YURT_DISINA_KAPALI = [/(^|\.)gov\.tr$/];
 const BAGLANTI = /CONNECT_TIMEOUT|ECONNREFUSED|ECONNRESET|ETIMEDOUT|EAI_AGAIN|zaman aşımı|UND_ERR_SOCKET/; // EAI_AGAIN: geçici DNS hatası (18 Aralık 2026, kvkk.gov.tr)
 // Otomatik istemciye 403 veren ama tarayıcıda açılan siteler: yalnız 403 "doğrulanamadı" olur; 404/410/5xx yine kırıktır.
+// lean.org 401 döner (24 Aralık 2026; sayfa duruyor).
 // (17 Aralık 2026: BAuA'nın KIM sayfası açılıyor, denetime 403 dönüyor.)
-const OTOMATIGE_403 = [/(^|\.)baua\.de$/, /(^|\.)sagepub\.com$/]; // sagepub: Motmans 2012 makalesi tarayıcıda açılıyor (18 Aralık 2026)
+const OTOMATIGE_403 = [/(^|\.)baua\.de$/, /(^|\.)sagepub\.com$/, /(^|\.)lean\.org$/]; // sagepub: Motmans 2012 makalesi tarayıcıda açılıyor (18 Aralık 2026)
 // Otomatik istemciye 404 veren ama tarayıcıda açılan siteler: yalnız 404 "doğrulanamadı" olur, raporda elle bakılsın diye görünür.
 // (18 Aralık 2026: HSE'nin titreşim risk değerlendirmesi sayfası tarayıcıda ve arama motorunda açık, denetime 404 dönüyor.)
 const OTOMATIGE_404 = [/(^|\.)hse\.gov\.uk$/];
@@ -124,7 +125,7 @@ function sinifla(adres, sonuc) {
   if (ATLA.some((r) => r.test(ilk.hostname))) return 'atlandi';
   if (sonuc.hata) return SERTIFIKA.test(sonuc.hata) || (YURT_DISINA_KAPALI.some((r) => r.test(ilk.hostname)) && BAGLANTI.test(sonuc.hata)) ? 'dogrulanamadi' : 'kirik';
   const son = sonuc.zincir.at(-1);
-  if (son.durum === 403 && OTOMATIGE_403.some((r) => r.test(new URL(son.adres).hostname))) return 'dogrulanamadi';
+  if ((son.durum === 403 || son.durum === 401) && OTOMATIGE_403.some((r) => r.test(new URL(son.adres).hostname))) return 'dogrulanamadi';
   if (son.durum === 404 && OTOMATIGE_404.some((r) => r.test(new URL(son.adres).hostname))) return 'dogrulanamadi';
   if (son.durum >= 400) return 'kirik';
   const varis = new URL(son.adres);
