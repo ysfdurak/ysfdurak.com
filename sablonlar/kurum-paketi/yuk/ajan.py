@@ -59,6 +59,7 @@ from playwright.sync_api import Error as PwError
 from playwright.sync_api import sync_playwright
 
 KAPSAM_ESIGI = 0.8
+API_YOLU = re.compile(r"^/(api|v\d+)/")  # okuma isteği denetimi yalnız uygulama uçlarında (statik dosya, favicon değil)
 RET_BEKLE = 20  # iş kuralı reddinde yeniden denemeden önce (sn)
 HAM = re.compile(
     r"Failed to fetch|NetworkError|Load failed|Unexpected token|is not valid JSON|TypeError|ReferenceError|"
@@ -138,7 +139,7 @@ class Ajan:
                                    extra_http_headers=baslik, bypass_csp=bool(yazi))
         bag.set_default_timeout(30000)  # yük altında ekran geç gelebilir: koşul beklenir, süre değil
         sayfa = bag.new_page()
-        sayfa._ajan = {"konsol": [], "hata": [], "5xx": [], "ret": []}
+        sayfa._ajan = {"konsol": [], "hata": [], "5xx": [], "ret": [], "4xx": []}
         sayfa.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and sayfa._ajan["konsol"].append(m.text[:200]))
         sayfa.on("pageerror", lambda e: sayfa._ajan["hata"].append(str(e)[:200]))
         sayfa.on("response", lambda r: self.yanit_kaydet(sayfa, r))
@@ -195,6 +196,11 @@ class Ajan:
             sayfa._ajan["ret"].append(f"{r.status} {r.request.method} {yol}")
         elif r.status >= 500:
             sayfa._ajan["5xx"].append(f"{r.status} {r.request.method} {yol}")
+        elif 400 <= r.status < 500 and r.request.method == "GET" and API_YOLU.search(yol) and r.url.startswith(self.a.adres.rstrip("/")):
+            # Ekranın kendi okuma isteği 4xx aldı: ekran göremeyeceği (403), olmayan (404) ya da oturum gerektiren (401) veriyi
+            # istiyor. Oturumsuz açılışın 401'i de buradan görünür (24 Aralık 2026: Nabız kurum açılışı her gece 1000 kez 401
+            # aldı; ajan yalnız 5xx'e bakıyor, "Failed to load resource" konsol iletilerini de elediği için görmedi).
+            sayfa._ajan["4xx"].append(f"{r.status} GET {yol}")
 
     def adim(self, sayfa, ad, fn, rol=None):
         self.planlanan += 1
@@ -239,8 +245,13 @@ class Ajan:
                 return False
         return False
 
-    def ekran_denetle(self, persona, sayfa, ekran):
+    def ekran_denetle(self, persona, sayfa, ekran, dort_yuz=False):
+        """dort_yuz: ekranın okuma isteklerindeki 4xx de denetlenir (yalnız gezgin: öteki personalar 4xx'i bilerek üretir)."""
         k = sayfa._ajan
+        if dort_yuz and k["4xx"]:
+            self.bulgu("orta", persona, f"Ekranın okuma isteği reddedildi: {k['4xx'][0]}", sayfa, ekran=ekran,
+                       beklenen="Ekran yalnız rolünün görebildiği veriyi ister; oturumsuz durum 2xx ve durum bilgisiyle söylenir (hata defteri, 14 Aralık 2026)",
+                       gercek="; ".join(sorted(set(k["4xx"]))[:3]))
         if k["hata"]:
             self.bulgu("yüksek", persona, "Sayfada yakalanmamış JavaScript hatası", sayfa, ekran=ekran, gercek=k["hata"][0])
         if k["5xx"]:
@@ -268,7 +279,7 @@ class Ajan:
             for ad, fn in self.adimlar(rol):
                 if self.adim(sayfa, ad, fn, rol):
                     tamam += 1
-                self.ekran_denetle("gezgin", sayfa, f"{rol}/{ad}")
+                self.ekran_denetle("gezgin", sayfa, f"{rol}/{ad}", dort_yuz=True)
             self.gecti("gezgin", f"{rol}: {tamam}/{len(self.adimlar(rol))} ekran gezildi")
             bag.close()
 

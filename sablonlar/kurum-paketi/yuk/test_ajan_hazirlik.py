@@ -87,7 +87,7 @@ class IsKuraliReddi(unittest.TestCase):
 
     class Sayfa:
         def __init__(self, metin="Şu an çok fazla açık oturum var. Birkaç dakika sonra tekrar dene."):
-            self._ajan = {"konsol": [], "hata": [], "5xx": [], "ret": []}
+            self._ajan = {"konsol": [], "hata": [], "5xx": [], "ret": [], "4xx": []}
             self.metin = metin
 
         def reload(self):
@@ -161,6 +161,44 @@ class IsKuraliReddi(unittest.TestCase):
     def test_gece_testi_ret_kuralini_ajana_verir(self):
         s = (BURASI / "ortak" / "calistir.sh").read_text(encoding="utf-8")
         self.assertRegex(s, r'ajan\.py".*\n.*\n\s*--ret "\$\(q .*ret_alani')
+
+
+class OkumaReddi(unittest.TestCase):
+    """Nabız kurum (24 Aralık 2026): oturumsuz açılış her gece 1000 kez 401 aldı, rolüne kapalı özete 403 gitti. Ajan yalnız
+    5xx'e bakıyordu ve "Failed to load resource" konsol iletilerini eliyordu; 14 Aralık kaydı bunu yazmıştı ama kapanmamıştı.
+    Bu testler eski ajan.py'de kırmızı."""
+
+    def kur(self, ret=""):
+        d = Path(tempfile.mkdtemp())
+        (d / "senaryo.py").write_text("ROLLER = {}\n", encoding="utf-8")
+        self.m = ajan_modulu()
+        return self.m.Ajan(argparse.Namespace(adres="http://127.0.0.1:1/", senaryo=str(d / "senaryo.py"), cikti=str(d / "cikti"),
+                                              anahtar="", etiket="", sure=600, bekle=0, personalar="gezgin", ret=ret))
+
+    def yanit(self, durum, yol, yontem="GET", kok="http://127.0.0.1:1"):
+        return types.SimpleNamespace(status=durum, url=kok + yol, request=types.SimpleNamespace(method=yontem))
+
+    def test_ekran_okumasindaki_4xx_gezginde_bulgu(self):
+        a, s = self.kur(), IsKuraliReddi.Sayfa(metin="Giriş")
+        for y in (self.yanit(401, "/v1/baslangic"), self.yanit(403, "/v1/ozet?gun=7"), self.yanit(404, "/favicon.ico"),
+                  self.yanit(409, "/api/teslim", "POST"), self.yanit(401, "/api/x", kok="https://baska.site")):
+            a.yanit_kaydet(s, y)
+        self.assertEqual(s._ajan["4xx"], ["401 GET /v1/baslangic", "403 GET /v1/ozet"], "yalnız aynı kökün uygulama uçlarındaki GET'leri")
+        a.ekran_denetle("gezgin", s, "giris", dort_yuz=True)
+        self.assertEqual([b["seviye"] for b in a.bulgular], ["orta"])
+        self.assertIn("401 GET /v1/baslangic", a.bulgular[0]["baslik"])
+        self.assertEqual(s._ajan["4xx"], [], "denetimden sonra liste boşalır")
+
+    def test_oteki_personalar_4xx_bulgusu_yazmaz(self):
+        a, s = self.kur(), IsKuraliReddi.Sayfa(metin="Form")
+        a.yanit_kaydet(s, self.yanit(422, "/api/kayit"))
+        a.ekran_denetle("form", s, "uc-deger")
+        self.assertEqual(a.bulgular, [])
+
+    def test_is_kurali_reddi_4xx_sayilmaz(self):
+        a, s = self.kur("/api/durum>=409"), IsKuraliReddi.Sayfa(metin="Liste")
+        a.yanit_kaydet(s, self.yanit(409, "/api/durum"))
+        self.assertEqual((s._ajan["4xx"], s._ajan["ret"]), ([], ["409 GET /api/durum"]))
 
 
 if __name__ == "__main__":
