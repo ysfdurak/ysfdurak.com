@@ -47,7 +47,7 @@ Sentetik Veri Atölyesi, gerçek kişi içermeyen ama gerçeğe benzeyen iş ver
 **Anahtar:** olay sırası, sonradan düzeltme yok, ilişki şeması
 
 ### Depo senaryosu neye uyar?
-**Ne işe yarar:** Sabah vardiyası hep açıktır; akşam ve gece ancak iş yetiyorsa açılır. Gece verimi sabahın altındadır. Toplayıcının vardiyada ne kadar dolu çalıştığı ayrıca ölçülür, hedef %55–85.
+**Ne işe yarar:** Sabah vardiyası hep açıktır; akşam ve gece ancak iş yetiyorsa açılır. Gece verimi sabahın altındadır. Toplayıcının vardiyada ne kadar dolu çalıştığı ayrıca ölçülür, hedef %55–85. Yemek ve çay molası üç gruba kaydırılır, her ürünün rafı sabittir ve sipariş koridor sırasıyla toplanır.
 **Senaryo:** İlk denemede verim hedefi 85 iken veride 64 çıktı. Neden? → Görevler arasında boşluk var ve birkaç uzun görev ortalamayı yukarı çekiyor. Süre formülü bu iki etkiyi hesaba katınca hedef tuttu.
 **Anahtar:** hacme göre vardiya, gece düşük, doluluk %55–85
 

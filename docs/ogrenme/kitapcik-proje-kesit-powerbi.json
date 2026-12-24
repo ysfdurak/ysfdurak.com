@@ -674,11 +674,11 @@
         "sayilar": [
           [
             "Açılış paketi",
-            "4,67 MB"
+            "2,58 MB"
           ],
           [
             "Sıkıştırılmış",
-            "1,43 MB (sınır 1,56 MB)"
+            "0,79 MB (sınır 0,92 MB)"
           ]
         ]
       },
@@ -951,12 +951,12 @@
       "id": "pkb-projeler-kesit-powerbi-18",
       "tur": "yaz",
       "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
+      "cevap": "Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
       "ozet": {
         "konu": "Sınırlar",
-        "arka": "**Ne işe yarar:** Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
+        "arka": "**Ne işe yarar:** Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
         "nerede": "",
-        "ne": "Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
+        "ne": "Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
         "olay": "",
         "kok": "",
         "yakalama": "",

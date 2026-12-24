@@ -34,7 +34,7 @@ nabiz/kontrol-tel.webp | Vardiya kontrolü: her madde için iki düğme
 **Anahtar:** beyaz operatör, kırmızı bakım, emniyet aynı gün, sunucu kuralı
 
 ### Senin koyduğun kurallar
-**Ne işe yarar:** Başkasına atanmış işi başka teknisyen kapatamaz ya da üzerine alamaz. Çözüm onaysız kapanmaz, reddedilebilir. "Hepsini tamam işaretle" düğmesi yoktur. Kişi bazlı ölçüleri yalnız mühendislik yöneticisi görür.
+**Ne işe yarar:** Başkasına atanmış işi başka teknisyen kapatamaz ya da üzerine alamaz. Çözüm onaysız kapanmaz; reddedilirse Arıza Defteri'ndeki aynı arıza yeniden açılır, duruş kaybolmaz. "Hepsini tamam işaretle" düğmesi yoktur. Kişi bazlı ölçüleri yalnız mühendislik yöneticisi görür.
 **Senin projelerinde:** Bunların çoğu 17 Aralık 2026'daki kendi telefon denemenden çıktı: 16 madde, beş ayrı düzeltme paketi. Rol yapısını 19 Aralık'ta düzelttin: vardiya amiri idari hattadır, etiketi mühendislik yöneticisi yönetir.
 **Anahtar:** yalnız sorumlu kapatır, onay ve ret, toplu işaretleme yok, rol düzeltmesi
 
@@ -76,7 +76,7 @@ nabiz/kontrol-tel.webp | Vardiya kontrolü: her madde için iki düğme
 ## Mimari ve teknoloji
 
 ### Üç servis: Nabız, Arıza Defteri, Nabız Analiz
-**Ne işe yarar:** Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır.
+**Ne işe yarar:** Nabız telefon arayüzü ve etiketleri tutar; gerçek arızayı ve ana veriyi (ekipman, kişi, tür) Arıza Defteri'nden alır; bakım aralığı hesabını Python servisi Nabız Analiz yapar. Bir servis düşerse Nabız son okuduğu veriyle açılır. Kurumda hiç okunmadıysa liste boş gelir; Arıza Defteri adresi zorunludur.
 **Akış:** Etiket "çalışamıyor" → giden kutusu → Arıza Defteri kaydı → etiket kapanınca kayıt da kapanır
 **Alternatifler:** Tek büyük uygulama: Nabız Analiz (Python) aynı arıza verisini okur, telefon uygulamasının veritabanına bağlanması gerekirdi. Etiketi Pusula'ya iş olarak göndermek: ilk sürümde vardı, aynı iş iki yerde kapandığı için kaldırıldı.
 **Anahtar:** tek kaynak, giden kutusu, çift kayıt israfı

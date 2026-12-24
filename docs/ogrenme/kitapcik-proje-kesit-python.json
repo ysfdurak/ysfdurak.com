@@ -869,12 +869,12 @@
       "id": "pkp-projeler-kesit-python-15",
       "tur": "yaz",
       "soru": "Hesap, gizlilik ve kurum kullanımı: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Hesap yok, ilerleme tarayıcıda kalır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.",
+      "cevap": "Hesap yok, ilerleme tarayıcıda kalır; 30 gündür yedek almadıysan uygulama hatırlatır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.",
       "ozet": {
         "konu": "Hesap, gizlilik ve kurum kullanımı",
-        "arka": "**Ne işe yarar:** Hesap yok, ilerleme tarayıcıda kalır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.\n\n**Alternatifler:** Hesaplı ilerleme: cihazlar eşitlenir ama sunucu, parola ve KVKK işi gelir.",
+        "arka": "**Ne işe yarar:** Hesap yok, ilerleme tarayıcıda kalır; 30 gündür yedek almadıysan uygulama hatırlatır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.\n\n**Alternatifler:** Hesaplı ilerleme: cihazlar eşitlenir ama sunucu, parola ve KVKK işi gelir.",
         "nerede": "",
-        "ne": "Hesap yok, ilerleme tarayıcıda kalır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.",
+        "ne": "Hesap yok, ilerleme tarayıcıda kalır; 30 gündür yedek almadıysan uygulama hatırlatır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -897,7 +897,7 @@
       "ipuclari": [
         "Kesit Python proje dosyası › Ürün kararları",
         "Kesit Python proje dosyası › Ürün kararları",
-        "Hesap yok, ilerleme tarayıcıda kalır.…"
+        "Hesap yok, ilerleme tarayıcıda kalır;…"
       ],
       "kaynak": [
         {
@@ -921,7 +921,7 @@
       "ipuclari": [
         "Kesit Python proje dosyası › Ürün kararları",
         "Kesit Python proje dosyası › Ürün kararları",
-        "Hesap yok, ilerleme tarayıcıda kalır.…"
+        "Hesap yok, ilerleme tarayıcıda kalır;…"
       ],
       "kaynak": [
         {
@@ -933,11 +933,52 @@
     {
       "id": "pkp-projeler-kesit-python-16",
       "tur": "yaz",
+      "soru": "Tekrar bölümü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır. Dikkat: Eskiden çözdüklerin günde 10'ar sıraya girer. \"Kendi bilgisayarında yap\" görevleri denetlenemediği için tekrara girmez.",
+      "ozet": {
+        "konu": "Tekrar bölümü",
+        "arka": "**Ne işe yarar:** Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.\n\n**Dikkat:** Eskiden çözdüklerin günde 10'ar sıraya girer. \"Kendi bilgisayarında yap\" görevleri denetlenemediği için tekrara girmez.",
+        "nerede": "",
+        "ne": "Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Eskiden çözdüklerin günde 10'ar sıraya girer. \"Kendi bilgisayarında yap\" görevleri denetlenemediği için tekrara girmez."
+      },
+      "unite": "projeler-kesit-python",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "aralıklı tekrar",
+        "1-3-7-16-35 gün",
+        "yedek hatırlatması"
+      ],
+      "ipuclari": [
+        "Kesit Python proje dosyası › Ürün kararları",
+        "Kesit Python proje dosyası › Ürün kararları",
+        "Çözdüğün görev 1, 3, 7, 16 ve 35 gün…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-python.md",
+          "alinti": "### Tekrar bölümü"
+        }
+      ]
+    },
+    {
+      "id": "pkp-projeler-kesit-python-17",
+      "tur": "yaz",
       "soru": "Testler: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Her görevin örnek çözümü gerçek Python'da çalıştırılır; hazır kodun tek başına geçmediği de denenir. Şıkların biçiminden cevabın anlaşılmadığı ölçülür. Dikkat: Tam denetim elle çalıştırılıyor, her değişiklikte kendiliğinden koşmuyor.",
+      "cevap": "Her görevin örnek çözümü gerçek Python'da çalıştırılır; hazır kodun tek başına geçmediği de denenir. Şıkların biçiminden cevabın anlaşılmadığı ölçülür. Dikkat: Bütün çözümler her içerik değişikliğinde CI'da gerçek Python'la koşar; tarayıcı motorunda yalnız arena koşar, ötekiler elle.",
       "ozet": {
         "konu": "Testler",
-        "arka": "**Ne işe yarar:** Her görevin örnek çözümü gerçek Python'da çalıştırılır; hazır kodun tek başına geçmediği de denenir. Şıkların biçiminden cevabın anlaşılmadığı ölçülür.\n\n**Dikkat:** Tam denetim elle çalıştırılıyor, her değişiklikte kendiliğinden koşmuyor.",
+        "arka": "**Ne işe yarar:** Her görevin örnek çözümü gerçek Python'da çalıştırılır; hazır kodun tek başına geçmediği de denenir. Şıkların biçiminden cevabın anlaşılmadığı ölçülür.\n\n**Dikkat:** Bütün çözümler her içerik değişikliğinde CI'da gerçek Python'la koşar; tarayıcı motorunda yalnız arena koşar, ötekiler elle.",
         "nerede": "",
         "ne": "Her görevin örnek çözümü gerçek Python'da çalıştırılır; hazır kodun tek başına geçmediği de denenir. Şıkların biçiminden cevabın anlaşılmadığı ölçülür.",
         "olay": "",
@@ -950,7 +991,7 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Tam denetim elle çalıştırılıyor, her değişiklikte kendiliğinden koşmuyor.",
+        "dikkat": "Bütün çözümler her içerik değişikliğinde CI'da gerçek Python'la koşar; tarayıcı motorunda yalnız arena koşar, ötekiler elle.",
         "sayilar": [
           [
             "Tam denetim",
@@ -967,7 +1008,7 @@
       "anahtar": [
         "örnek çözüm denetimi",
         "kör çözücü",
-        "elle koşan denetim"
+        "CI'da içerik denetimi"
       ],
       "ipuclari": [
         "Kesit Python proje dosyası › Kalite",
@@ -982,15 +1023,15 @@
       ]
     },
     {
-      "id": "pkp-projeler-kesit-python-17",
+      "id": "pkp-projeler-kesit-python-18",
       "tur": "yaz",
       "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "`input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. \"500 ve üstü\" diyen kimi görevde `> 500` yazan kod hâlâ geçiyor; sınır testleri sıradaki iş.",
+      "cevap": "`input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. Metni sınırı açıkça söyleyen 186 göreve sınır testi eklendi: \"500 ve üzeri\" derken `> 500` yazan kod artık geçmez. Metni sınırı söylemeyen görevlerde sınır sınanmaz.",
       "ozet": {
         "konu": "Sınırlar",
-        "arka": "**Ne işe yarar:** `input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. \"500 ve üstü\" diyen kimi görevde `> 500` yazan kod hâlâ geçiyor; sınır testleri sıradaki iş.",
+        "arka": "**Ne işe yarar:** `input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. Metni sınırı açıkça söyleyen 186 göreve sınır testi eklendi: \"500 ve üzeri\" derken `> 500` yazan kod artık geçmez. Metni sınırı söylemeyen görevlerde sınır sınanmaz.",
         "nerede": "",
-        "ne": "`input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. \"500 ve üstü\" diyen kimi görevde `> 500` yazan kod hâlâ geçiyor; sınır testleri sıradaki iş.",
+        "ne": "`input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. Metni sınırı açıkça söyleyen 186 göreve sınır testi eklendi: \"500 ve üzeri\" derken `> 500` yazan kod artık geçmez. Metni sınırı söylemeyen görevlerde sınır sınanmaz.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -1008,7 +1049,7 @@
       "anahtar": [
         "önceden girdi",
         "ağ yok",
-        "sınır testi eksik"
+        "sınır testi"
       ],
       "ipuclari": [
         "Kesit Python proje dosyası › Kalite",

@@ -77,7 +77,7 @@ Kesit Power BI, Power BI Desktop kurmadan DAX yazıp denetletebildiğin Türkçe
 
 ### Açılış neden ikiye bölündü?
 **Ne işe yarar:** Paket büyüyünce açılış yavaşlıyordu. Mülakat ve sık hatalar ayrı dosyaya alındı; sayfa açıldıktan sonra gelir. Derleme, paket sınırı aşarsa durur.
-**Sayılar:** Açılış paketi = 4,67 MB; Sıkıştırılmış = 1,43 MB (sınır 1,56 MB)
+**Sayılar:** Açılış paketi = 2,58 MB; Sıkıştırılmış = 0,79 MB (sınır 0,92 MB)
 **Anahtar:** ertelenmiş paket, boyut sınırı
 
 ## Ürün kararları
@@ -108,5 +108,5 @@ Kesit Power BI, Power BI Desktop kurmadan DAX yazıp denetletebildiğin Türkçe
 **Anahtar:** bilerek bozmak, 63 / 63, terazi
 
 ### Sınırlar
-**Ne işe yarar:** Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.
+**Ne işe yarar:** Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.
 **Anahtar:** biçim denetlenmez, Fabric çalışmaz, eski sayı

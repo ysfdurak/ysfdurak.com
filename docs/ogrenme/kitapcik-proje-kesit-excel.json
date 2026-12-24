@@ -54,7 +54,7 @@
           ],
           [
             "Otomatik test",
-            "242 (24 Aralık 2026)"
+            "252 (24 Aralık 2026)"
           ]
         ]
       },
@@ -781,10 +781,10 @@
       "id": "pke-projeler-kesit-excel-14",
       "tur": "yaz",
       "soru": "İlerleme ve yedek: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Hesap yoktur. İlerlemeyi dosyaya indirir, başka cihazda yüklersin; bu cihazdaki kayıt silinmez, eksikler eklenir. 0.9.3'ten beri seviye testinin sonucu ve son ders de taşınır. Dikkat: Tarayıcı verisi silinirse ilerleme de gider; yedek kullanıcının işidir.",
+      "cevap": "Hesap yoktur. İlerlemeyi dosyaya indirir, başka cihazda yüklersin; bu cihazdaki kayıt silinmez, eksikler eklenir. 0.9.3'ten beri seviye testinin sonucu ve son ders de taşınır. Dikkat: Tarayıcı verisi silinirse ilerleme de gider. 30 gündür yedek almadıysan uygulama hatırlatır.",
       "ozet": {
         "konu": "İlerleme ve yedek",
-        "arka": "**Nerede:** `docs/js/durum.js`\n\n**Ne işe yarar:** Hesap yoktur. İlerlemeyi dosyaya indirir, başka cihazda yüklersin; bu cihazdaki kayıt silinmez, eksikler eklenir. 0.9.3'ten beri seviye testinin sonucu ve son ders de taşınır.\n\n**Dikkat:** Tarayıcı verisi silinirse ilerleme de gider; yedek kullanıcının işidir.",
+        "arka": "**Nerede:** `docs/js/durum.js`\n\n**Ne işe yarar:** Hesap yoktur. İlerlemeyi dosyaya indirir, başka cihazda yüklersin; bu cihazdaki kayıt silinmez, eksikler eklenir. 0.9.3'ten beri seviye testinin sonucu ve son ders de taşınır.\n\n**Dikkat:** Tarayıcı verisi silinirse ilerleme de gider. 30 gündür yedek almadıysan uygulama hatırlatır.",
         "nerede": "`docs/js/durum.js`",
         "ne": "Hesap yoktur. İlerlemeyi dosyaya indirir, başka cihazda yüklersin; bu cihazdaki kayıt silinmez, eksikler eklenir. 0.9.3'ten beri seviye testinin sonucu ve son ders de taşınır.",
         "olay": "",
@@ -797,7 +797,7 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": "Tarayıcı verisi silinirse ilerleme de gider; yedek kullanıcının işidir."
+        "dikkat": "Tarayıcı verisi silinirse ilerleme de gider. 30 gündür yedek almadıysan uygulama hatırlatır."
       },
       "unite": "projeler-kesit-excel",
       "bolum": "Ürün kararları",
@@ -820,6 +820,47 @@
     },
     {
       "id": "pke-projeler-kesit-excel-15",
+      "tur": "yaz",
+      "soru": "Tekrar bölümü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır. Dikkat: Eskiden çözdüklerin bir günde yığılmaz, günde 10'ar sıraya girer. Sınav, belge ve günlük seri yoktur.",
+      "ozet": {
+        "konu": "Tekrar bölümü",
+        "arka": "**Ne işe yarar:** Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.\n\n**Dikkat:** Eskiden çözdüklerin bir günde yığılmaz, günde 10'ar sıraya girer. Sınav, belge ve günlük seri yoktur.",
+        "nerede": "",
+        "ne": "Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Eskiden çözdüklerin bir günde yığılmaz, günde 10'ar sıraya girer. Sınav, belge ve günlük seri yoktur."
+      },
+      "unite": "projeler-kesit-excel",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "aralıklı tekrar",
+        "1-3-7-16-35 gün",
+        "yedek hatırlatması"
+      ],
+      "ipuclari": [
+        "Kesit Excel proje dosyası › Ürün kararları",
+        "Kesit Excel proje dosyası › Ürün kararları",
+        "Çözdüğün görev 1, 3, 7, 16 ve 35 gün…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-excel.md",
+          "alinti": "### Tekrar bölümü"
+        }
+      ]
+    },
+    {
+      "id": "pke-projeler-kesit-excel-16",
       "tur": "yaz",
       "soru": "Ne bilerek yok?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Harita grafiği yok, çünkü Excel'de Bing'e bağlanır; burada veri cihazdan çıkmaz. Sayfa koruması ve dosya şifreleme yalnız anlatılır; taklidi \"yaptım\" sanısı verirdi.",
@@ -860,7 +901,7 @@
       ]
     },
     {
-      "id": "pke-projeler-kesit-excel-16",
+      "id": "pke-projeler-kesit-excel-17",
       "tur": "yaz",
       "soru": "Motorun doğru olduğu nereden belli?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Üç bağımsız kaynakla karşılaştırıldı: LibreOffice (300 formül), internetten bulunan 617 gerçek Excel dosyasındaki 8.578 formül ve senin bilgisayarındaki Türkçe Excel.",
@@ -915,7 +956,7 @@
       ]
     },
     {
-      "id": "pke-projeler-kesit-excel-16s",
+      "id": "pke-projeler-kesit-excel-17s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"kendi yazdığın motoru kendi testinle mi doğruladın?\" diyor.",
       "cevap": "Hayır, hakem dışarıdan: LibreOffice ve Excel'in dosyada sakladığı sonuçlar. Türkçe Excel'e 191 işlev adı soruldu; altı hata böyle bulundu.",
@@ -939,7 +980,7 @@
       ]
     },
     {
-      "id": "pke-projeler-kesit-excel-17",
+      "id": "pke-projeler-kesit-excel-18",
       "tur": "yaz",
       "soru": "Test yeşilken hata nasıl kaldı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Testler doğru cevabın geçtiğini sınıyordu; en sık yanlış cevabın kaldığını sınayan yoktu. Şimdi her çözümün işareti bilerek bozulur: 84 denemenin 82'si reddedilir, kalan ikisinin gerekçesi yazılıdır. Aynı iş, \"Yinelenen\" görevinin hep boş sonuç verdiğini de ortaya çıkardı. Dikkat: 0.7.0 ve sonrasında eklenen içerik gerçek Excel'de henüz denenmedi; ders kitaplarını Türkçe Excel'de açma işi sende.",

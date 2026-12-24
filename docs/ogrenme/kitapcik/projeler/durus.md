@@ -106,7 +106,7 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 
 ### Hesabın doğruluğu nasıl sınanıyor?
 **Nerede:** `tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`
-**Ne işe yarar:** Uygulama gerçek tarayıcıda 41 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı, dolu depo. REBA ve RULA tabloları 20.000 rastgele duruşta bağımsız bir kopyayla karşılaştırılır. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.
+**Ne işe yarar:** Uygulama gerçek tarayıcıda 41 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı, dolu depo. REBA ve RULA tablolarının her hücresi yayımlanmış tabloyla (Ergonautas/UPV, INSST NTP 601), kurallar 20.000 rastgele duruşta ikinci bir yazımla karşılaştırılır. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.
 **Dikkat:** Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.
 **Anahtar:** gerçek tarayıcı, 60 rastgele girdi, bağımsız hesap, ölçüm farkı bilinmiyor
 

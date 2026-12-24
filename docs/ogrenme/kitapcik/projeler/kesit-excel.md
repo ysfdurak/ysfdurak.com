@@ -8,7 +8,7 @@ Kesit Excel, tarayıcıda çalışan Türkçe Excel eğitimidir. Formülü yazar
 **Nerede:** kesit.ysfdurak.com/excel → Ana sayfa
 **Ne işe yarar:** Kaldığın dersi, bitirdiğin ders sayısını ve seviye testinin önerdiği modülü gösterir. Soldaki menüde dersler, beş atölye ve başvuru sayfaları durur.
 **Ekran:** kesit-excel/ana.webp | Ana sayfa: ilk derse başla, seviyeni bul, formül atölyesi
-**Sayılar:** Ders = 167 (22 modül); Alıştırma = 607; Excel işlevi = 212; Otomatik test = 242 (24 Aralık 2026)
+**Sayılar:** Ders = 167 (22 modül); Alıştırma = 607; Excel işlevi = 212; Otomatik test = 252 (24 Aralık 2026)
 **Anahtar:** Türkçe Excel, formül motoru, gizli kopya
 
 ## Ürün
@@ -91,8 +91,13 @@ kesit-excel/gorsellestirme.webp | Görselleştirme atölyesi: aralığı seç, g
 ### İlerleme ve yedek
 **Nerede:** `docs/js/durum.js`
 **Ne işe yarar:** Hesap yoktur. İlerlemeyi dosyaya indirir, başka cihazda yüklersin; bu cihazdaki kayıt silinmez, eksikler eklenir. 0.9.3'ten beri seviye testinin sonucu ve son ders de taşınır.
-**Dikkat:** Tarayıcı verisi silinirse ilerleme de gider; yedek kullanıcının işidir.
+**Dikkat:** Tarayıcı verisi silinirse ilerleme de gider. 30 gündür yedek almadıysan uygulama hatırlatır.
 **Anahtar:** yedek dosyası, birleştirme, seviye sonucu
+
+### Tekrar bölümü
+**Ne işe yarar:** Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.
+**Dikkat:** Eskiden çözdüklerin bir günde yığılmaz, günde 10'ar sıraya girer. Sınav, belge ve günlük seri yoktur.
+**Anahtar:** aralıklı tekrar, 1-3-7-16-35 gün, yedek hatırlatması
 
 ### Ne bilerek yok?
 **Ne işe yarar:** Harita grafiği yok, çünkü Excel'de Bing'e bağlanır; burada veri cihazdan çıkmaz. Sayfa koruması ve dosya şifreleme yalnız anlatılır; taklidi "yaptım" sanısı verirdi.

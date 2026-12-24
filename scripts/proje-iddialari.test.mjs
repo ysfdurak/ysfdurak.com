@@ -37,7 +37,13 @@ export const KAYNAKLAR = [
 
 async function oku(proje, dosya) {
   if (process.env.PROJE_KLASORU) return readFileSync(`${process.env.PROJE_KLASORU}/${proje}/${dosya}`, 'utf8');
-  const r = await fetch(`https://raw.githubusercontent.com/ysfdurak/${proje}/main/${dosya}`);
+  // GitHub ara sıra 5xx döner; tek aksama "iddia yanlış" sayılmasın. 404 gerçek yokluktur, yeniden denenmez.
+  let r;
+  for (let i = 0; i < 4; i++) {
+    if (i) await new Promise(t => setTimeout(t, 1500 * i));
+    r = await fetch(`https://raw.githubusercontent.com/ysfdurak/${proje}/main/${dosya}`).catch(() => ({ ok: false, status: 'ağ hatası' }));
+    if (r.ok || r.status === 404) break;
+  }
   assert.ok(r.ok, `${proje}/${dosya} okunamadı: HTTP ${r.status}`);
   return r.text();
 }
