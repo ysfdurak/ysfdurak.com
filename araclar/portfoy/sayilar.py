@@ -57,6 +57,27 @@ def denetle(depolar, site_metni=None, iddialar=None):
     return fark, okunamayan
 
 
+def surumler(depolar, liste=None):
+    """Kurulu programlara "yeni sürüm var" diyen liste (sunucu/olcum/surumler.json) deponun sürümüyle aynı mı?
+    24 Aralık 2026: Destek 1.10.0 çıkmış, liste 1.9.0'da kalmıştı; 1.9.0 kullanan kuruma haber gitmezdi."""
+    liste = liste or json.load(open(os.path.join(KOK, 'sunucu/olcum/surumler.json'), encoding='utf-8'))
+    fark, okunamayan = [], []
+    for ad, k in liste.items():
+        if ad.startswith('_'):
+            continue
+        try:
+            depo = re.fullmatch(r'https://github\.com/ysfdurak/([\w.-]+)/releases/tag/v(.+)', k['adres'])
+            if depo[2] != k['surum']:
+                fark.append((f'{ad} sürüm adresi', depo[2], k['surum'], 'surum', 'sunucu/olcum/surumler.json'))
+            gercek = json.load(open(os.path.join(depolar, depo[1], 'package.json'), encoding='utf-8'))['version']
+        except (OSError, KeyError, ValueError, TypeError) as e:
+            okunamayan.append((f'{ad} sürümü', f'okunamadı: {e}'))
+            continue
+        if gercek != k['surum']:
+            fark.append((f'{ad} sürümü', k['surum'], gercek, f'{depo[1]}/package.json', 'sunucu/olcum/surumler.json'))
+    return fark, okunamayan
+
+
 def main():
     d = None
     for j, a in enumerate(sys.argv):
@@ -65,11 +86,13 @@ def main():
     if not d:
         sys.exit('kullanım: sayilar.py --depolar <klonlar>')
     fark, okunamayan = denetle(d)
+    f2, o2 = surumler(d)
+    fark, okunamayan = fark + f2, okunamayan + o2
     print('## Sitedeki sayılar ↔ içerik\n')
     for ad, site, gercek, kaynak, yer in fark:
         # Kesit merkezdeki sayılar başka depoda (ysfdurak.github.io); ileti eskiden hep projects.ts diyordu.
         ne = '`src/data/projects.ts` TR ve EN' if yer == 'src/data/projects.ts' else f'`{yer}`'
-        print(f'- **{ad}**: sitede {site}, içerikte {gercek} (`{kaynak}`) → {ne} güncellenmeli')
+        print(f'- **{ad}**: {"listede" if yer.endswith("surumler.json") else "sitede"} {site}, içerikte {gercek} (`{kaynak}`) → {ne} güncellenmeli')
     for ad, neden in okunamayan:
         print(f'- **{ad}**: denetlenemedi: {neden}')
     if not fark and not okunamayan:
