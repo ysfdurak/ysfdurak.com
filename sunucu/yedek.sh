@@ -2,6 +2,58 @@
 # Gece yedeği: tüm PostgreSQL veritabanlarını sıkıştırıp önce sunucuya, sonra Cloudflare R2'ye kopyalar.
 # Sunucuda /usr/local/bin/ysf-yedek olarak durur; cron her gece 03:30'da çalıştırır.
 set -euo pipefail
+declare -A SQLITE_KOMUT=(
+  [ariza-defteri]="node tools/yedek.mjs al /tmp/ysf-yedek"
+  [nabiz]="node tools/yedek.mjs al /tmp/ysf-yedek"
+  [kalkan]="node tools/yedek.mjs al /tmp/ysf-yedek"
+  [zimmet]="node tools/yedek.mjs al /tmp/ysf-yedek"
+  [destek]="node server/yedek.mjs al /tmp/ysf-yedek"
+  [emanet]="python -c \"import os,sqlite3,time; os.makedirs('/tmp/ysf-yedek',exist_ok=True); h='/tmp/ysf-yedek/emanet-yedek-'+time.strftime('%Y%m%d-%H%M')+'.db'; s=sqlite3.connect('file:'+os.environ.get('EMANET_DB','/veri/emanet.db')+'?mode=ro',uri=True); d=sqlite3.connect(h); s.backup(d); d.close(); print('Yedek alındı: '+h)\""
+)
+# Bir uygulamanın tutarlı kopyasını $2'ye (.db.gz) yazar. Çıkış: 0 tamam · 2 kalıcı veri yok (demo) · 3 kaptaki imajda yedek aracı yok ·
+# 1 alınamadı. Nedeni ekrana yazar. Gece yedeği de kurulum öncesi yedek de buradan geçer.
+uygulama_al() {
+  local uyg=$1 hedef=$2 cikti yol
+  if ! cikti=$(docker exec "$uyg" sh -c "${SQLITE_KOMUT[$uyg]}" 2>&1); then
+    if grep -q "bulunamadı" <<<"$cikti"; then echo "veritabanı yok (demo)"; return 2; fi
+    # Destek canlıda demo kipinde: ziyaretçi alanları geçici, ana dosyada kurulu çalışma alanı yok → yedeklenecek veri yok
+    if grep -q "kurulu bir çalışma alanı yok" <<<"$cikti"; then echo "demo kipi"; return 2; fi
+    if grep -q "Cannot find module.*yedek.mjs" <<<"$cikti"; then echo "kapta yedek aracı yok"; return 3; fi
+    echo "yedek alınamadı: $cikti"; return 1
+  fi
+  yol=$(sed -n 's/^Yedek alındı: \([^ ]*\).*/\1/p' <<<"$cikti" | tail -1)
+  [[ -n "$yol" ]] || { echo "yedek yolu okunamadı: $cikti"; return 1; }
+  docker exec "$uyg" cat "$yol" | gzip -9 > "$hedef" || { echo "yedek kaptan okunamadı"; return 1; }
+  docker exec "$uyg" rm -f "$yol" || true
+  if ! gzip -t "$hedef" || [[ $(stat -c %s "$hedef") -lt 100 ]]; then echo "yedek dosyası bozuk ya da boş"; return 1; fi
+}
+
+# Kurulum öncesi yedek (24 Aralık 2026, YSF-03): güncelleyici yeni sürümü kurmadan hemen önce çağırır. Yalnız sunucuya yazar,
+# R2'ye ve gece yedeğinin sonuç dosyasına dokunmaz; her uygulamanın son 5 dosyası kalır.
+#   yedek.sh tek AD → son satır: "YEDEK <dosya>" | "YOK <neden>" ; alınamazsa çıkış 1
+if [[ "${1:-}" == tek ]]; then
+  umask 077
+  UYG=${2:?uygulama adı gerekli}; YER=${YEDEK_YER:-/var/backups/postgres}/kurulum-oncesi; mkdir -p "$YER"
+  ZAMAN=$(date +%Y-%m-%d_%H%M%S)
+  if [[ $UYG == olcum ]]; then
+    HEDEF="$YER/olcum_$ZAMAN.sql.gz"
+    docker exec postgres pg_dump -U admin olcum | gzip -9 > "$HEDEF" && gzip -t "$HEDEF" && zgrep -q "CREATE TABLE" "$HEDEF" \
+      || { rm -f "$HEDEF"; echo "ölçüm veritabanı dökülemedi"; exit 1; }
+  elif [[ $UYG == pusula ]]; then   # gece kendi yedeğini alır; burada o anki hâli gerekir
+    HEDEF="$YER/pusula_$ZAMAN.db.gz"
+    # Kopya /data'ya yazılır: /tmp 64 MB ile sınırlı, veritabanı büyüyünce sığmaz.
+    SQLITE_KOMUT[pusula]='node --disable-warning=ExperimentalWarning -e "const {DatabaseSync}=require(\"node:sqlite\"),fs=require(\"node:fs\"),k=process.env.DATA_DIR||\"/data\",h=k+\"/kurulum-oncesi.db\";fs.rmSync(h,{force:true});new DatabaseSync(k+\"/pusula.db\",{readOnly:true}).exec(\"VACUUM INTO \x27\"+h+\"\x27\");console.log(\"Yedek alındı: \"+h)"'
+    NEDEN=$(uygulama_al pusula "$HEDEF") || { rm -f "$HEDEF"; echo "$NEDEN"; exit 1; }
+  elif [[ -n ${SQLITE_KOMUT[$UYG]:-} ]]; then
+    HEDEF="$YER/${UYG}_$ZAMAN.db.gz"; K=0; NEDEN=$(uygulama_al "$UYG" "$HEDEF") || K=$?
+    if (( K == 2 || K == 3 )); then rm -f "$HEDEF"; echo "YOK $NEDEN"; exit 0; fi
+    (( K == 0 )) || { rm -f "$HEDEF"; echo "$NEDEN"; exit 1; }
+  else echo "YOK yedeklenecek veri tutmuyor"; exit 0
+  fi
+  ls -1t "$YER/${UYG}"_*.gz | tail -n +6 | xargs -r rm -f
+  echo "YEDEK $HEDEF"; exit 0
+fi
+
 umask 077   # yedek dosyaları yalnız root okuyabilsin (döküm parola özetleri ve e-postalar içerir)
 source "${YEDEK_ENV:-/etc/ysf-yedek.env}"   # test: sunucu/test/yedek-sqlite.test.sh
 # Şifreleme: yedek-sifrele.sh çalıştırıldıysa /etc/ysf-yedek.env "r2s" adlı rclone crypt alanını tanımlar;
@@ -67,7 +119,11 @@ pusula_yedekle() {
   if [[ $yas =~ ^[0-9]+$ ]] && (( yas > PUSULA_AZAMI_SAAT )); then echo "en yeni yedek $yas saatlik; Pusula'nın kendi yedeği durmuş olabilir"; return 1; fi
   echo "pusula yedeği: $(basename "$hedef") ($(du -h "$hedef" | cut -f1))"
 }
-if docker ps --format '{{.Names}}' | grep -qx pusula; then
+# Liste bir kez alınır. "docker ps | grep -q" pipefail altında tehlikelidir: grep ilk eşleşmede çıkar, docker yazamayıp hata
+# verir, çalışan uygulama "yok" sayılıp sessizce atlanırdı (24 Aralık 2026, test art arda koşunca görüldü).
+KAPLAR=$(docker ps --format '{{.Names}}') || { hata docker "çalışan kaplar okunamadı"; KAPLAR=""; }
+calisiyor() { grep -qx "$1" <<<"$KAPLAR"; }
+if calisiyor pusula; then
   if NEDEN=$(pusula_yedekle); then echo "$NEDEN"; sonuc pusula tamam; else hata pusula "${NEDEN:-yedek alınamadı}"; fi
 fi
 
@@ -75,34 +131,17 @@ fi
 # (Node: tools/yedek.mjs → VACUUM INTO; Emanet: sqlite3 backup API), kaptan çekilip sıkıştırılır ve R2'ye gider.
 # Kap bu sunucuda yoksa atlanır. Veritabanı yoksa (Kalkan/Zimmet demo kipi yalnız ziyaretçi alanı tutar) not düşülür.
 # Biri başarısız olursa diğerleri sürer, betik sonunda hata koduyla biter (cron günlüğü ve geri yükleme provası yakalar).
-declare -A SQLITE_KOMUT=(
-  [ariza-defteri]="node tools/yedek.mjs al /tmp/ysf-yedek"
-  [nabiz]="node tools/yedek.mjs al /tmp/ysf-yedek"
-  [kalkan]="node tools/yedek.mjs al /tmp/ysf-yedek"
-  [zimmet]="node tools/yedek.mjs al /tmp/ysf-yedek"
-  [destek]="node server/yedek.mjs al /tmp/ysf-yedek"
-  [emanet]="python -c \"import os,sqlite3,time; os.makedirs('/tmp/ysf-yedek',exist_ok=True); h='/tmp/ysf-yedek/emanet-yedek-'+time.strftime('%Y%m%d-%H%M')+'.db'; s=sqlite3.connect('file:'+os.environ.get('EMANET_DB','/veri/emanet.db')+'?mode=ro',uri=True); d=sqlite3.connect(h); s.backup(d); d.close(); print('Yedek alındı: '+h)\""
-)
 ESKI_IMAJ=""
 for UYG in "${!SQLITE_KOMUT[@]}"; do
-  docker ps --format '{{.Names}}' | grep -qx "$UYG" || continue
-  if ! CIKTI=$(docker exec "$UYG" sh -c "${SQLITE_KOMUT[$UYG]}" 2>&1); then
-    if grep -q "bulunamadı" <<<"$CIKTI"; then echo "$UYG: veritabanı yok, atlandı"; sonuc "$UYG" yok "veritabanı yok (demo)"; continue; fi
-    # Destek canlıda demo kipinde: ziyaretçi alanları geçici, ana dosyada kurulu çalışma alanı yok → yedeklenecek veri yok
-    if grep -q "kurulu bir çalışma alanı yok" <<<"$CIKTI"; then echo "$UYG: demo kipi, kalıcı veri yok, atlandı"; sonuc "$UYG" yok "demo kipi"; continue; fi
-    # Kaptaki imaj yedek aracından eski (Aralık 2026: pilot projeler 16 Aralık'a kadar bilerek güncellenmiyor).
-    # Hata sayılmaz ama her gece görünür; uygulama güncellenince yedek kendiliğinden başlar.
-    if grep -q "Cannot find module.*yedek.mjs" <<<"$CIKTI"; then
-      echo "UYARI $UYG: kaptaki imaj eski, yedek aracı yok; 'bash sunucu/kurulum-$UYG.sh' sonrası yedeklenir"; ESKI_IMAJ="$ESKI_IMAJ $UYG"; sonuc "$UYG" imaj-eski "kapta yedek aracı yok"; continue
-    fi
-    hata "$UYG" "yedek alınamadı: $CIKTI"; continue
-  fi
-  YOL=$(sed -n 's/^Yedek alındı: \([^ ]*\).*/\1/p' <<<"$CIKTI" | tail -1)
-  [[ -n "$YOL" ]] || { hata "$UYG" "yedek yolu okunamadı: $CIKTI"; continue; }
-  HEDEF="$YER/${UYG}_$ZAMAN.db.gz"
-  docker exec "$UYG" cat "$YOL" | gzip -9 > "$HEDEF" || { hata "$UYG" "yedek kaptan okunamadı"; continue; }
-  docker exec "$UYG" rm -f "$YOL" || true
-  if ! gzip -t "$HEDEF" || [[ $(stat -c %s "$HEDEF") -lt 100 ]]; then hata "$UYG" "yedek dosyası bozuk ya da boş"; continue; fi
+  calisiyor "$UYG" || continue
+  HEDEF="$YER/${UYG}_$ZAMAN.db.gz"; K=0; NEDEN=$(uygulama_al "$UYG" "$HEDEF") || K=$?
+  case $K in
+    0) ;;
+    2) rm -f "$HEDEF"; echo "$UYG: ${NEDEN/ (demo)/}$([[ $NEDEN == demo* ]] && echo ", kalıcı veri yok"), atlandı"; sonuc "$UYG" yok "$NEDEN"; continue ;;
+    # Kaptaki imaj yedek aracından eski. Hata sayılmaz ama her gece görünür; uygulama güncellenince yedek kendiliğinden başlar.
+    3) rm -f "$HEDEF"; echo "UYARI $UYG: kaptaki imaj eski, yedek aracı yok; 'bash sunucu/kurulum-$UYG.sh' sonrası yedeklenir"; ESKI_IMAJ="$ESKI_IMAJ $UYG"; sonuc "$UYG" imaj-eski "$NEDEN"; continue ;;
+    *) rm -f "$HEDEF"; hata "$UYG" "$NEDEN"; continue ;;
+  esac
   rclone copy "$HEDEF" "${KOK}$UYG/" --s3-no-check-bucket --s3-no-head || { hata "$UYG" "R2'ye gönderilemedi"; continue; }
   rclone delete "${KOK}$UYG/" --min-age 30d --s3-no-check-bucket || true
   sonuc "$UYG" tamam

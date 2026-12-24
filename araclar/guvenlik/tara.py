@@ -51,7 +51,7 @@ def kopya_ozu(t):
     return ozu
 ISTISNA = json.load(open(os.path.join(BURASI, 'istisnalar.json'), encoding='utf-8'))
 SIRA = ['YÜKSEK', 'orta', 'düşük', 'bilgi']
-SECRET = re.compile(r'(sk-ant-api[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|'
+SECRET = re.compile(r'(sk-ant-api[0-9A-Za-z_-]{20,}|(?<![A-Za-z0-9+/=])AKIA[0-9A-Z]{16}(?![A-Za-z0-9+/=])|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|'
                     r'-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|xox[bp]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35})')
 SORU_SIK = re.compile(r'''["']?\b(?:options|secenekler|siklar|choices|o)["']?\s*:\s*\[\s*(?:\{[^{}]{0,400}?\b(?:text|metin)["']?\s*:|["'`])''')
 SORU_DOGRU = re.compile(r'''["']?\b(?:correct|dogru|answer|cevap|score|a)["']?\s*:\s*(?:\d|true)''')
@@ -255,7 +255,7 @@ def kosmayan_testler(d, F):
         if not TEST_DOSYASI.search(f) or f.startswith(ATLA) or 'node_modules/' in f:
             continue
         ad, klasor = os.path.basename(f), os.path.dirname(f)
-        toplu = r'pytest|unittest discover' if f.endswith('.py') else r'vitest|jest|playwright test' if f.endswith(('.ts', '.js', '.mjs', '.cjs')) else r'(?!)'
+        toplu = r'pytest|unittest discover|[Ll]oader(?:\(\))?\.discover\(' if f.endswith('.py') else r'vitest|jest|playwright test' if f.endswith(('.ts', '.js', '.mjs', '.cjs')) else r'(?!)'
         son = re.escape(klasor.split('/')[-1]) if klasor else r'\.'
         if ad not in metin and not re.search(toplu, metin) and not re.search(rf'--test(\s+[^\s"]+)*\s+"?\'?(\./)?([\w./-]*/)?{son}/?(\*|["\s\']|$)|--test\s*["\n&]', metin) \
                 and not re.search(rf'{son}/[\w.-]*\*[\w.*-]*', metin):
@@ -356,7 +356,7 @@ def tara(d, audit=False):
             if f.endswith('.py') and not re.search(r'(^|/)(tests?|testler)/|(^|/)test_[^/]*$|_test\.py$', f) and \
                     re.search(r'datetime\.(now|today)\(\s*\)|date\.today\(\s*\)', s):
                 b('düşük', 'saat-dilimi', 'Sunucuda saat dilimi belirtilmeden şimdiki zaman: konteyner UTC ise gün sınırı 3 saat kayar', f)
-    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in yorum_satirsiz(s, f) and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)', f)]
+    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in yorum_satirsiz(s, f) and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)|(^|/)(tests?|testler)/', f)]   # test izin listesindeki adres ölçüm sayılmaz
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
@@ -400,7 +400,8 @@ def tara(d, audit=False):
         if _disari.search(f) or not re.search(r'\.(t|j)sx?$|\.mjs$', f) or re.search(r'(^|/)tests?/|\.test\.', f):
             continue
         # JSON.parse(await f.text()) uygulamanın kendi JSON dosyasıdır, CSV değil (19 Aralık 2026, Teşvik'te yanlış alarm)
-        _okuma = [m for m in re.finditer(r'\b(f|file|dosya|blob|fl)\.text\(\)', _t) if not re.search(r'JSON\.parse\(\s*(await\s+)?$', _t[max(0, m.start() - 40):m.start()])]
+        _okuma = [m for m in re.finditer(r'\b(f|file|dosya|blob|fl)\.text\(\)', _t) if not re.search(r'(JSON\.parse|\biceAl|yedektenOku)\(\s*(await\s+)?$', _t[max(0, m.start() - 40):m.start()])
+                  and not re.search(r'^.{0,60}JSON\.parse\(', _t[m.end():m.end() + 90], re.S)]
         if re.search(r'csv', _t, re.I) and _okuma and not re.search(r'1254|TextDecoder', _t):
             b('orta', 'csv-kodlama', "Yüklenen CSV File.text() ile okunuyor: Türkçe Excel CSV'si (Windows-1254) bozulur; önce katı UTF-8, olmazsa windows-1254 dene", f)
     artik = [f for f in F if re.search(r'(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$', f)]
@@ -650,6 +651,13 @@ def tara(d, audit=False):
             if i:
                 b('orta', 'en-gun-ay', 'İngilizce sürümde tarih gg.aa sırasıyla yazılıyor; İngilizcede ay adıyla yaz (2 Mar 2026)', f'{f}:{i}')
 
+    # --- pipefail altında "docker ps | grep -q": grep ilk eşleşmede çıkar, docker yazamayıp hata verir, bulunan şey "yok" sayılır.
+    # 24 Aralık 2026: gece yedeği yoğun anda çalışan uygulamayı sessizce atlayabiliyordu.
+    for f in F:
+        if f.endswith('.sh') and not f.startswith(ATLA) and 'pipefail' in (t := yorum_satirsiz(oku(os.path.join(d, f)), f)):
+            if re.search(r'docker\S* (ps|images|logs)\b[^|\n]*(2>&1 *)?\| *grep -[a-zA-Z]*q', t):
+                b('orta', 'pipefail-grep', 'pipefail altında "docker … | grep -q" çalışanı yok sayabilir: çıktıyı değişkene al, grep -q <<<"$X"', f)
+
     # --- Yazılmış ama hiçbir iş akışının çalıştırmadığı test dosyası: yeşil görünür, hiçbir şeyi korumaz
     for f in kosmayan_testler(d, F):
         b('orta', 'kosmayan-test', 'Test dosyasını hiçbir iş akışı ya da paket betiği çalıştırmıyor', f)
@@ -718,7 +726,7 @@ def tara(d, audit=False):
 
     # --- JavaScript riskleri
     for f in F:
-        if not f.endswith(('.js', '.mjs', '.ts', '.tsx', '.jsx')) or f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/')) or '.min.' in f:
+        if not f.endswith(('.js', '.mjs', '.ts', '.tsx', '.jsx')) or f.startswith(ATLA + ('tests/', 'test/', 'tools/', 'araclar/')) or '.min.' in f or '/pyodide/' in f:
             continue
         t = oku(os.path.join(d, f))
         if re.search(r'postMessage\([^)]*,\s*["\']\*["\']', t):

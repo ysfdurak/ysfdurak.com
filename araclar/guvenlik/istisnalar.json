@@ -178,5 +178,12 @@
       "yer": "",
       "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
     }
+  ],
+  "kalkan": [
+    {
+      "kural": "kopya-sapma",
+      "yer": "^server/kanca\\.js$",
+      "neden": "Kalkan eki: anonim bildirimde olay, içinde bulunulan 15 dakikanın sonunda gönderilir (19 Aralık 2026 kararı); şablona alınmaz."
+    }
   ]
 }

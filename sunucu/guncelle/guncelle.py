@@ -15,6 +15,7 @@ Kurallar:
 - Yalnız var olan kurulum güncellenir; ilk kurulum (soru soran, .env yazan) elle kalır.
 - Test kapısı: commit bir PR'dan geldiyse PR'ın testleri, doğrudan main'e geldiyse main'deki koşu yeşil olmalı.
   Paket/sürüm/durum gibi kurulumla ilgisiz iş akışları beklenmez. Hiç koşu yoksa 10 dakika bekleyip kurar.
+- Kurulumdan hemen önce verinin kopyası alınır (yedek.sh tek); alınamazsa kurulmaz, haber verilir.
 - Kurulum projenin kendi betiğiyle yusuf kullanıcısı olarak yapılır (elle yapılanın aynısı). Sonra kabın Docker
   sağlık denetimi 'healthy' olmalı; olmazsa eski imaj geri etiketlenir ve kap onunla başlar. O commit 'kötü' işaretlenir,
   yenisi gelene kadar yeniden denenmez.
@@ -52,8 +53,10 @@ TETIK = os.environ.get('GUNCELLE_TETIK', '/usr/local/bin/ysf-tetik')
 TAKVIM = os.environ.get('GUNCELLE_TAKVIM', '/usr/local/share/ysf-tetik/takvim.txt')
 PROGRAM = os.environ.get('GUNCELLE_PROGRAM', '/usr/local/bin/ysf-guncelle')
 ALTYAPI_KAYIT = os.environ.get('GUNCELLE_ALTYAPI', os.path.join(EV, '.ysf-altyapi-surum'))   # caddy-kur.sh yazar
+YEDEK_AD = {'ariza': 'ariza-defteri'}   # yedek.sh kap adını kullanır
 CI_YOKSA_DK = 10          # hiç test koşusu yoksa bu kadar bekle
 CI_UZUN_DK = 60           # testler bundan uzun sürerse bir kez haber ver
+OKUNAMADI_TUR = 12        # 5 dakikalık tur sayısı
 SAGLIK_SN = 240           # kurulumdan sonra 'healthy' için en çok bekleme
 KURULUM_SN = 1800
 # Kurulumu beklemeyen iş akışları (paket, sürüm, sayfa yayını, zamanlanmış durum): ad ya da dosya adında geçerse
@@ -311,12 +314,33 @@ def geri_al(p, eski):
     return 'eski sürüme dönüldü' + ('' if ok else f', ama o da sağlıksız ({durum})')
 
 
+def yedekle(p):
+    """Kurulumdan hemen önce verinin kopyası (YSF-03, 24 Aralık 2026). (tamam mı, dosya ya da neden).
+    Geri dönüş yalnız kodu geri alır; yeni sürüm veriyi bozarsa bu dosyaya dönülür."""
+    kod, c = calistir(['bash', os.path.join(EV, SITE, 'sunucu', 'yedek.sh'), 'tek', YEDEK_AD.get(p['ad'], p['ad'])], sure=300)
+    son = (c.strip().splitlines() or [''])[-1]
+    if kod == 0 and son.startswith(('YEDEK ', 'YOK ')):
+        return True, son
+    return False, c.strip()[-300:] or f'yedek betiği {kod} ile bitti'
+
+
 def kur(d, p, sha):
-    """Projenin kendi kurulum betiğini çalıştırır; sağlıksızsa eskiye döner. True: yeni sürüm ayakta."""
+    """Önce veriyi yedekler, sonra projenin kendi kurulum betiğini çalıştırır; sağlıksızsa eskiye döner. True: yeni sürüm ayakta."""
     eski = imaj(p['kap'])
     yol = dizin(p)
-    gunluk(f'KURULUYOR {p["ad"]} {sha[:7]}')
-    kod, cikti = calistir(['bash', os.path.join(EV, SITE, 'sunucu', p['betik'])], kullanici=True, cwd=EV, sure=KURULUM_SN)
+    tamam, yedek = yedekle(p)
+    if not tamam:   # kötü işaretlenmez: sonraki turda yeniden denenir
+        gunluk(f'KURULMADI {p["ad"]} {sha[:7]}: yedek alınamadı: {yedek}')
+        bir_kez(d, f'yedek/{p["ad"]}/{sha}', f'{p["ad"]}: yedek alınamadı, yeni sürüm kurulmadı',
+                f'{yedek}\nEski sürüm çalışıyor; her 5 dakikada yeniden denenir.', oncelik=5)
+        return False
+    gunluk(f'KURULUYOR {p["ad"]} {sha[:7]} ({yedek})')
+    # Testi yeşil olan commit kurulur, o an dalda ne varsa o değil (cek.sh). Ölçüm sitenin içinde: site bu turda zaten çekildi.
+    ortam = 'KURULUM_GUNCEL=1' if p['yol'] else f'YSF_HEDEF={sha}'
+    kod, cikti = calistir(['env', ortam, 'bash', os.path.join(EV, SITE, 'sunucu', p['betik'])], kullanici=True, cwd=EV,
+                          sure=KURULUM_SN)
+    if kod == 0 and yerel_sha(yol) != sha:
+        kod, cikti = 1, cikti + f'\nKurulan sürüm istenen {sha[:7]} değil.'
     # Başlık kurulumdan sonra okunur: proje deposu yeni commit'i ancak kurulum betiğinin git pull'uyla alır
     # (önce okununca bildirimde başlık yerine kısa kimlik çıkıyordu, 21 Aralık 2026).
     oz = baslik(yol, sha)
@@ -343,7 +367,7 @@ def kur(d, p, sha):
     d['son'][p['ad']] = {'sha': sha, 'zaman': simdi().isoformat(timespec='minutes'), 'sonuc': f'BOZUK: {durum}; {sonuc}'}
     gunluk(f'BOZUK {p["ad"]} {sha[:7]} ({durum}); {sonuc}; kayıt {kayit}')
     haber(f'{p["ad"]} kurulamadı, {sonuc}',
-          f'{sha[:7]} {oz}\nNeden: {durum}\nKayıt: sudo tail -50 {kayit}\nDüzeltme main\'e gelince yeniden denenir.', oncelik=5)
+          f'{sha[:7]} {oz}\nNeden: {durum}\nKurulum öncesi veri: {yedek}\nKayıt: sudo tail -50 {kayit}\nDüzeltme main\'e gelince yeniden denenir.', oncelik=5)
     return False
 
 
@@ -378,6 +402,12 @@ def site_guncelle(d):
     if not altyapi_kurulu_mu(d):
         return False
     yerel, uzak = yerel_sha(yol), uzak_sha(SITE)
+    # GitHub okunamazsa her proje "güncel" görünür (YSF-06): bir saat sürerse haber ver
+    d['okunamadi'] = 0 if uzak else d.get('okunamadi', 0) + 1
+    if d['okunamadi'] == OKUNAMADI_TUR:
+        gunluk('HATA GitHub bir saattir okunamıyor')
+        haber('Güncelleyici GitHub\'ı okuyamıyor', 'Bir saattir yeni sürüm denetlenemiyor; birleşen değişiklikler canlıya çıkmıyor. '
+              'Bak: sudo ysf-guncelle dene')
     if not yerel or not uzak or yerel == uzak:
         return True
     dg = degisenler(yol, yerel, uzak)

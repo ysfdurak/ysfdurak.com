@@ -22,6 +22,7 @@ cat > "$T/bin/docker" <<D
 echo "\$*" >> $T/iz
 case "\$*" in
  *"up -d --build"*) [[ -f $T/araya ]] && { rm $T/araya; cd $T/w/ysfdurak.com; echo "BOZUK {{{" >> sunucu/altyapi/Caddyfile; git commit -qam "altyapı"; git push -q origin main; } ;;
+ *"tools/yedek.mjs"*) echo "Veritabanı bulunamadı"; exit 1 ;;   # demo kipi: yedeklenecek kalıcı veri yok
  *"caddy validate"*) ! grep -q BOZUK $T/ev/ysfdurak.com/sunucu/altyapi/Caddyfile; exit ;;
  *".Image"*) echo "sha256:eski zimmet:latest";;
  *"State.Running"*Health*) echo "true healthy";;

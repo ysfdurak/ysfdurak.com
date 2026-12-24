@@ -137,6 +137,7 @@ olc() {
 # aylık geri yükleme provası hiç çalışmazsa kimse haber vermiyordu; hata veren iş kendi bildirir, duran iş bildiremez.
 YEDEK_YER=${NOBETCI_YEDEK_YER:-/var/backups/postgres}
 PROVA_DOSYA=${NOBETCI_PROVA_DOSYA:-/var/lib/ysf-prova/son.json}
+GUNCELLE_DOSYA=${NOBETCI_GUNCELLE_DOSYA:-/var/lib/ysf-guncelle/durum.json}
 yedek_denetle() {
   local gun; gun=$(date +%F)
   local son; son=$(ls -1t "$YEDEK_YER"/tum-veritabanlari_*.sql.gz 2>/dev/null | head -1)
@@ -156,6 +157,14 @@ yedek_denetle() {
       haber "Yedek alınamadı: $(awk -F'\t' '$2 == "hata" {printf "%s%s", (n++ ? ", " : ""), $1}' "$sonuc")" "$kotu. Yeniden dene: sudo ysf-yedek. Kayıt: sudo tail -30 /var/log/ysf-yedek.log"
     fi
     yaz yedek-uyg.tur "$tur"
+  fi
+  # Güncelleyici (24 Aralık 2026, YSF-06): sessizce durursa birleşen düzeltme canlıya çıktı sanılır. Uzun kurulum en çok 30 dk sürer.
+  if [[ -f $GUNCELLE_DOSYA ]]; then
+    local gyas=$(( ( $(date +%s) - $(stat -c %Y "$GUNCELLE_DOSYA") ) / 60 ))
+    if (( gyas > 90 )) && [[ $(oku guncelle.gun) != "$gun" ]]; then
+      haber "Güncelleyici durmuş" "Son tur $gyas dakika önce; birleşen değişiklikler canlıya çıkmıyor. Bak: sudo ysf-guncelle durum ; zamanlama: cat /etc/cron.d/ysf-guncelle"
+      yaz guncelle.gun "$gun"
+    fi
   fi
   if [[ -f $PROVA_DOSYA ]]; then
     local pyas=$(( ( $(date +%s) - $(stat -c %Y "$PROVA_DOSYA") ) / 86400 ))

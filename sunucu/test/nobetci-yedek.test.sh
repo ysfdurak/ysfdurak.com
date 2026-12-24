@@ -4,7 +4,7 @@
 set -uo pipefail
 BETIK=$(cd "$(dirname "$0")" && pwd)/../nobetci.sh
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-export NOBETCI_URL= NOBETCI_KOK=$T/kok NOBETCI_YEDEK_YER=$T/yedek NOBETCI_PROVA_DOSYA=$T/son.json
+export NOBETCI_URL= NOBETCI_KOK=$T/kok NOBETCI_YEDEK_YER=$T/yedek NOBETCI_PROVA_DOSYA=$T/son.json NOBETCI_GUNCELLE_DOSYA=$T/guncelle.json
 mkdir -p "$T/yedek"
 HATA=0
 bak() { # $1 ad, $2 çıktıda beklenen (boşsa hiç haber yok)
@@ -30,6 +30,9 @@ bak "aynı yedek turu ikinci kez haber vermez" ""
 touch "$T/yedek/son-durum.tsv"
 bak "sonraki gece yine alınamadı: yeniden haber" "Yedek alınamadı: pusula, emanet"
 rm -f "$T/yedek/son-durum.tsv"
+touch "$T/guncelle.json"; bak "güncelleyici çalışıyor: haber yok" ""
+touch -d "2 hours ago" "$T/guncelle.json"; bak "güncelleyici 90 dakikadır durmuş: haber" "Güncelleyici durmuş"
+bak "aynı gün ikinci kez haber yok (güncelleyici)" ""; rm -f "$T/guncelle.json"
 # Kalp atışı (8 Aralık): her ölçümde yazılır, Docker cevap vermese bile (nöbetçi yaşıyor demektir)
 export NOBETCI_KALP_YER=$T/kalp
 mkdir -p "$T/bin"; printf '#!/bin/sh\nexit 1\n' > "$T/bin/docker"; chmod +x "$T/bin/docker"
