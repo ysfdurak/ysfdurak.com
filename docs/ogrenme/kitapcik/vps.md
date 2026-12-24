@@ -212,7 +212,7 @@ sudo tail -50 /var/lib/ysf-guncelle/kayit/<proje>-<zaman>.log   # bir kurulumun 
 - *Test kapısı:* Commit bir PR'dan geldiyse PR'ın testleri, doğrudan main'e geldiyse main koşusu yeşil olmalı. PR zaten yeşilken birleştiği için çoğu zaman beklemeden kurulur. Paket, sürüm ve durum iş akışları beklenmez (kurulumla ilgisi yok, uzun sürer).
 - *Aynı betik:* Elle ne yapılıyorsa otomatik de onu yapar (`kurulum-<proje>.sh`, yusuf olarak). İki ayrı yol olsaydı biri eskirdi.
 - *Geri dönüş imajla, git'le değil:* Kurulumdan önce kabın imaj kimliği not edilir; yeni kap sağlıksızsa eski imaj kabın imaj adına geri etiketlenip `up -d --no-build` ile başlatılır. Derleme gerekmediği için saniyeler sürer ve depo dalına dokunulmaz.
-- *Altyapıda durur:* Her kurulum betiği Caddy'yi yeniden başlatır. `sunucu/altyapi/` değiştiyse bozuk bir Caddyfile bütün siteleri düşürebilir; o yüzden bütün kurulumlar durur, telefona "altyapıyı elle kur" gelir.
+- *Altyapıda durur:* Bozuk bir Caddyfile bütün siteleri düşürür. Bu yüzden Caddy'ye tek betik dokunur: `sunucu/caddy-kur.sh` önce `caddy validate` ile doğrular, sonra kurar ve kurduğu sürümü yazar. Proje betikleri siteyi çekmez, Caddy'yi yeniden başlatmaz. `sunucu/altyapi/` değiştiyse (ya da çekilmiş ama kurulmamışsa) bütün kurulumlar durur, telefona "altyapıyı elle kur" gelir. *Eskiden neden yetmiyordu:* kural vardı ama her proje betiği son adımda siteyi çekip Caddy'yi yeniden başlatıyordu; derleme sırasında birleşen Caddyfile kuralın arkasından dolaşıyordu (24 Aralık 2026).
 - *Kendini de günceller, önce dener (22 Aralık 2026):* `sunucu/guncelle/` değişince yeni sürüm bir kenarda `sinama` ile açılır (liste okunuyor mu, kurulum betikleri var mı). Geçerse eskisi `/var/lib/ysf-guncelle/yedek/`e alınıp yerine konur; ilk turu hata verirse kendiliğinden eskiye döner ve o sürüm bir daha denenmez. Neden yalnız kendini denemekle yetinmiyor da yedek tutuyor? Çünkü bozuk bir güncelleyici bundan sonraki bütün kurulumları sessizce durdururdu; onu düzeltecek başka bir otomatik yol yok. Sudo ve cron satırı (`kurulum-guncelle.sh`) yine elle kurulur.
 - *İlk kurulum elle:* Diyalog ve Pusula ilk kurulumda soru sorar, `.env` yazılır. Sunucuda dizini ve kabı olmayan proje atlanır.
 **Dikkat:** Geri dönüş kodu geri alır, veriyi almaz. Yeni sürüm veritabanı biçimini değiştirip sonra çöktüyse eski imaj yeni biçimli veriyle açılır; böyle bir değişiklik (göç) içeren PR'dan önce `sudo ysf-guncelle durdur`, `sudo ysf-yedek`, sonra elle kur. Şifresiz izin yalnız `docker` içindir (`/etc/sudoers.d/ysf-guncelle`); yusuf zaten docker grubunda olduğundan yeni yetki açılmaz.
@@ -327,7 +327,7 @@ emanet.ysfdurak.com {
 }
 ```
 ```bash
-cd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose restart caddy
+cd ~/ysfdurak.com && git pull && bash sunucu/caddy-kur.sh     # önce doğrular; değişmediyse dokunmaz
 sudo docker logs --tail 30 caddy
 ```
 **Alternatifler:** Nginx (en yaygın, ama sertifika için ayrı araç ve daha uzun ayar), Traefik (Docker etiketlerinden kendisi bulur; büyük kurulumda pratik, küçükte karmaşık). Caddy kısa ayar ve otomatik HTTPS için seçildi.

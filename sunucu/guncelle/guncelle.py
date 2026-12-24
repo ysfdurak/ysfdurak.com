@@ -18,8 +18,9 @@ Kurallar:
 - Kurulum projenin kendi betiğiyle yusuf kullanıcısı olarak yapılır (elle yapılanın aynısı). Sonra kabın Docker
   sağlık denetimi 'healthy' olmalı; olmazsa eski imaj geri etiketlenir ve kap onunla başlar. O commit 'kötü' işaretlenir,
   yenisi gelene kadar yeniden denenmez.
-- sunucu/altyapi/ (Caddy, PostgreSQL) değiştiyse bütün kurulumlar durur ve haber verilir: her kurulum betiği Caddy'yi
-  yeniden başlattığından bozuk bir Caddyfile bütün siteleri düşürürdü. Altyapıyı elle kurunca kendiliğinden açılır.
+- sunucu/altyapi/ (Caddy, PostgreSQL) değiştiyse bütün kurulumlar durur ve haber verilir: bozuk bir Caddyfile bütün siteleri
+  düşürür. Altyapıyı yalnız sunucu/caddy-kur.sh kurar (elle; önce doğrular) ve kurduğu sürümü yazar. Proje betikleri siteyi
+  çekmez, Caddy'ye dokunmaz. Çekilmiş ama kurulmamış altyapı da burada yakalanır (YSF-02, 24 Aralık 2026).
 - Gece takvimi (sunucu/tetik/takvim.txt) değişince kendiliğinden yerine konur; tetikçi okuyamıyorsa eskisi kalır ve haber
   verilir. Tetikçinin programı (tetik.py) elle kurulur.
 - Güncelleyici kendini de günceller (22 Aralık 2026): sunucu/guncelle/ değişince yeni sürüm önce bir kenarda denenir
@@ -50,6 +51,7 @@ SITE = 'ysfdurak.com'
 TETIK = os.environ.get('GUNCELLE_TETIK', '/usr/local/bin/ysf-tetik')
 TAKVIM = os.environ.get('GUNCELLE_TAKVIM', '/usr/local/share/ysf-tetik/takvim.txt')
 PROGRAM = os.environ.get('GUNCELLE_PROGRAM', '/usr/local/bin/ysf-guncelle')
+ALTYAPI_KAYIT = os.environ.get('GUNCELLE_ALTYAPI', os.path.join(EV, '.ysf-altyapi-surum'))   # caddy-kur.sh yazar
 CI_YOKSA_DK = 10          # hiç test koşusu yoksa bu kadar bekle
 CI_UZUN_DK = 60           # testler bundan uzun sürerse bir kez haber ver
 SAGLIK_SN = 240           # kurulumdan sonra 'healthy' için en çok bekleme
@@ -346,9 +348,35 @@ def kur(d, p, sha):
 
 
 # --- tur -----------------------------------------------------------------------------------------------------------
+def altyapi_surumu():
+    """Sunucudaki depoda duran altyapı klasörünün kimliği (git ağacı)."""
+    kod, c = calistir(['git', '-C', os.path.join(EV, SITE), 'rev-parse', 'HEAD:sunucu/altyapi'], kullanici=True)
+    return c.strip() if kod == 0 else None
+
+
+def altyapi_kurulu_mu(d):
+    """Depodaki altyapı ile caddy-kur.sh'in son kurduğu aynı mı? İlk turda kayıt yoktur: çalışan altyapı kurulu sayılır."""
+    duran = altyapi_surumu()
+    if not duran:
+        return True
+    kayitli = (_oku(ALTYAPI_KAYIT) or b'').decode('utf-8', 'replace').strip()
+    if not kayitli:
+        kod, c = calistir(['bash', os.path.join(EV, SITE, 'sunucu', 'caddy-kur.sh'), 'isaretle'], kullanici=True)
+        gunluk(f'ALTYAPI {duran[:7]} kurulu sayıldı' if kod == 0 else f'HATA altyapı işaretlenemedi: {c.strip()[-200:]}')
+        return True
+    if kayitli == duran:
+        return True
+    bir_kez(d, f'altyapi-kurulmadi/{duran}', 'Altyapı değişikliği çekildi ama kurulmadı: kendiliğinden kurulum durdu',
+            'Kurmak için:\nbash ~/ysfdurak.com/sunucu/caddy-kur.sh\nKurunca otomatik güncelleme kendiliğinden devam eder.')
+    gunluk(f'BEKLİYOR altyapı {duran[:7]} çekildi, kurulu olan {kayitli[:7]}')
+    return False
+
+
 def site_guncelle(d):
     """ysfdurak.com'u çeker (kurulum betikleri oradan). False: altyapı değişikliği ya da testleri bekliyor, bu tur kurulum yok."""
     yol = os.path.join(EV, SITE)
+    if not altyapi_kurulu_mu(d):
+        return False
     yerel, uzak = yerel_sha(yol), uzak_sha(SITE)
     if not yerel or not uzak or yerel == uzak:
         return True
@@ -358,7 +386,7 @@ def site_guncelle(d):
     if any(f.startswith(ALTYAPI) for f in dg):
         bir_kez(d, f'altyapi/{uzak}', 'Altyapı değişikliği bekliyor: kendiliğinden kurulum durdu',
                 'Caddy ya da veritabanı ayarı değişti. Kurmak için:\ncd ~/ysfdurak.com && git pull && '
-                'bash sunucu/kurulum-2-docker.sh\nKurunca otomatik güncelleme kendiliğinden devam eder.')
+                'bash sunucu/caddy-kur.sh\nKurunca otomatik güncelleme kendiliğinden devam eder.')
         gunluk(f'BEKLİYOR altyapı değişikliği {uzak[:7]}')
         return False
     k = test_kapisi(SITE, uzak)
@@ -367,7 +395,7 @@ def site_guncelle(d):
         return False
     if k == 'hayir':
         bir_kez(d, f'site-kirmizi/{uzak}', f'{SITE}: main testleri kırmızı',
-                'Kurulum betikleri yine çekildi (her proje betiği siteyi kendisi de çeker). Kırmızı işi düzelt.')
+                'Kurulum betikleri yine çekildi. Kırmızı işi düzelt.')
     elle = sorted({f for f in dg if f.startswith(ELLE)})
     kod, c = calistir(['git', '-C', yol, 'pull', '-q', '--ff-only'], kullanici=True, sure=120)
     if kod != 0:
