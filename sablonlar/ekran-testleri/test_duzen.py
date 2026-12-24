@@ -44,7 +44,7 @@ class Sessiz(http.server.SimpleHTTPRequestHandler):
 
 
 class Duzen(unittest.TestCase):
-    def bulgular(self, icerik):
+    def bulgular(self, icerik, ek=None):
         with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(icerik)
@@ -53,7 +53,7 @@ class Duzen(unittest.TestCase):
             t = p.chromium.launch()
             k = Kosu(t, f"http://127.0.0.1:{s.server_port}/", {"bekle_ms": 100, "duzen_diller": ["tr"], "duzen": [""], "duzen_haric": "#onizleme",
                      "bos": [{"ad": "kayıt", "degismez": "() => window.kayit || 0", "gonder": "#kaydet"}],
-                     "yok": {"kayma": "açılış ölçümünün sınavı test_ekran_testleri.py'de"}})
+                     "yok": {"kayma": "açılış ölçümünün sınavı test_ekran_testleri.py'de"}, **(ek or {})})
             k.kos()
             t.close()
             s.shutdown()
@@ -68,6 +68,28 @@ class Duzen(unittest.TestCase):
 
     def test_duzgun_sayfada_bulgu_yok(self):
         self.assertEqual(self.bulgular(DUZGUN), "")
+
+    YALNIZ_DUZEN = {"bos": [], "yok": {"kayma": "ayrı sınanır", "bos": "formu olmayan sayfa"}}
+
+    def test_acilista_gorunen_hata_kutusu_kirmizidir(self):
+        """AD-06 (24 Aralık 2026): betik yüklenemeyen ekran, hatayı kutuya yazıp boş kaldığı hâlde test yeşildi."""
+        for kutu, iz in (('<div class="hata" id="hata" role="alert">OrtakMetin is not defined</div>', '#hata "OrtakMetin is not defined"'),
+                         ('<p class="form-hata">Sunucuya ulaşılamadı</p>', 'p.form-hata "Sunucuya ulaşılamadı"'),
+                         ('<div class="error-banner">Could not load</div>', 'div.error-banner "Could not load"'),
+                         ('<div class="alert danger">Liste alınamadı</div>', 'div.alert.danger "Liste alınamadı"'),
+                         ('<p class="bos">Yüklenemedi: Failed to fetch</p>', 'p.bos "Yüklenemedi: Failed to fetch"'),
+                         ('<p class="bos">OrtakMetin is not defined</p>', 'p.bos "OrtakMetin is not defined"')):
+            b = self.bulgular(BAS + "<h1>Tanımlar</h1>" + kutu + "</main>", self.YALNIZ_DUZEN)
+            self.assertIn("hata kutusu (tr, 360 px): " + iz, b)
+            self.assertEqual(b.count("hata kutusu"), 1, "aynı kutu her genişlikte yeniden yazılmaz")
+
+    def test_gizli_bos_ya_da_bilerek_gosterilen_kutu_sayilmaz(self):
+        sayfa = BAS + """<h1>Tanımlar</h1><div class="hata" role="alert" hidden>Kaydedilemedi</div><div class="hata" style="visibility:hidden">Eski ileti</div>
+<p class="hata" role="alert"></p><input class="error" value="x"><p class="hata-payi">Hata payı %5</p><h2 id="hatalar">Hatalar</h2>
+<pre>ReferenceError: x is not defined</pre><p>NameError: name 'x' is not defined</p>
+<div id=onizleme><p class="hata">Örnek: hatalı satır böyle görünür</p></div></main>"""
+        self.assertEqual(self.bulgular(sayfa, self.YALNIZ_DUZEN), "")
+        self.assertEqual(self.bulgular(BAS + '<p class="hata" id=ornek>Bilerek gösterilen örnek</p></main>', {**self.YALNIZ_DUZEN, "hata_haric": "#ornek"}), "")
 
 
 if __name__ == "__main__":
