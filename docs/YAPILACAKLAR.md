@@ -42,7 +42,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **ShiftFlow, düzeltilmiş İngilizce pencereler** (acil değil): yeni paket indirildi. `D:\İndirilenler\ShiftFlow-windows (1).zip` dosyasına sağ tık → Tümünü ayıkla → `ShiftFlow.exe` aç. Claude dili İngilizceye alıp "Create report" pencerelerine bakar. İlk deneme (24 Aralık) sayılarda ve Excel'de doğru çıktı.
 - **ShiftFlow, hazır rapor önerisi:** aynı paketle kendi Excel'ini aç; kutudaki "Kur ve Excel'e aktar" özet dosyasını yazmalı.
 - **Video İş Etüdü 2.8.0:** `docs/WINDOWS_KONTROL_LISTESI.md` içindeki v2.7.5 ve v2.8.0 satırları. 2.8.0 yayında: https://github.com/ysfdurak/video-zaman-etudu/releases
 - **Duruş 2.0.17:** üstüne kur; eski kayıtlar ve fotoğraflar yerinde mi (en son 2.0.14 denendi, fotoğrafların yeri 2.0.16'da değişti): https://github.com/ysfdurak/durus-ergonomi/releases/latest
