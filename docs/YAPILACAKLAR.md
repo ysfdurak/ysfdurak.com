@@ -51,6 +51,7 @@ Bekleyen iş yok (23 Aralık 2026).
 - **Zimmet:** basılı bir QR etiketini okutup demo akışı.
 - **Termin Olasılığı:** sonuç sayfası; bir Pusula dışa aktarmasına 3 tahmin sütunu ekleyip yükle.
 - **İngilizce Atölyesi:** rol oyunu, kamerayla kelime, dinlemede "Doğal ses (deneme)" anlaşılır mı.
+- **Rapor Çantası:** https://ysfdurak.com/tr/rapor-cantasi/ adresini Chrome'da aç; "Ana ekrana ekle" düğmesi çıkıyor ve eklenen simge açılıyor mu (gerçek telefonda denenmedi).
 - **Kesit Excel:** bir alıştırmayı yalnız dokunarak çöz. **Kesit Python:** yavaş bağlantıda ders açılış beklemesi.
 
 ## 7. Uzman ve dış kişi
@@ -67,6 +68,10 @@ Bekleyen iş yok (23 Aralık 2026).
 
 ## 8. Karar bekleyen
 
+- İki rehber yazılsın mı: "Power BI'da kullanılmayan measure nasıl bulunur?" (→ Measure Sieve) ve "Excel raporunun toplamı neden değişti?" (→ Kıyas). Rapor Çantası'na bağlanacak; onay gelince Claude yazar.
+- İvme kazanç kontrolünde sonuç "azaldı" ya da "kayboldu" çıkınca müdüre haber gitsin mi? Şu an yalnız kayda ve rapora yazılıyor.
+- Otopano, ShiftFlow ve Bütçe Sapması artışı iyi ya da kötü renkle mi gösteriyor (bütçede artış kötüdür), ShiftFlow sıra numarasını anahtar sanıyor mu: Kıyas'ta çıkan hatalar bu üçünde denenmedi. "Bak" denirse Claude yapar.
+- 21 Aralık proje raporunda (https://claude.ai/artifact/Xwv1g7mgcxa28EjEZuHCKL) iki eski cümle var: Kesit Python'un dış adrese bağımlılığı ve nginx düzeltmesi. Rapor yeniden kullanılacaksa Claude günceller.
 - Rota'da Yordam, Damla ve Tatbikat için "Kapsam belgesi hazırlandı" yazıyor ama belge bulunamadı (23 Aralık): not "Fikir aşamasında" olarak düzeltilsin mi? Onay gelince Claude yapar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem

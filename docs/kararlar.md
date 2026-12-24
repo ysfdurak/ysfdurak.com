@@ -123,3 +123,4 @@ Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
 - Kart beş projeyi adıyla ve sorusuyla listeler, bölüm başlığının altında "7 proje: 5 tanesi Rapor Çantası kartında" yazar; yoksa sayı ile kart sayısı uyuşmuyor görünüyordu (kullanıcı bulgusu).
 - Araçların kendi proje sayfaları durur: aramadan gelen ziyaretçi onlara gelir. Proje sayıları değişmez (kart süzgeçte beş sayılır).
 - Son açılan araç yalnız tarayıcıda hatırlanır ve en üste çıkar. Kaynak: `src/data/canta.ts`.
+- **Sıra (24 Aralık 2026, kullanıcı):** Claude Kıyas'ı ilk sıraya almayı önerdi (Excel kullanan daha çok); kabul edilmedi, sıra aynı kalır (Power BI ilk).
