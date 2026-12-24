@@ -140,3 +140,10 @@ Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
 - Araçların kendi proje sayfaları durur: aramadan gelen ziyaretçi onlara gelir. Proje sayıları değişmez (kart süzgeçte beş sayılır).
 - Son açılan araç yalnız tarayıcıda hatırlanır ve en üste çıkar. Kaynak: `src/data/canta.ts`.
 - **Sıra (24 Aralık 2026, kullanıcı):** Claude Kıyas'ı ilk sıraya almayı önerdi (Excel kullanan daha çok); kabul edilmedi, sıra aynı kalır (Power BI ilk).
+
+## Sürüm düzeni: bulmak ile yayınlamak ayrıldı (24 Aralık 2026)
+- **Durum:** Sürekli yeni bulgu çıkıyor, bulgular geldikçe sürüm çıkılıyordu.
+- **Karar (kullanıcı):** Bazı geliştirmeler bekletilip başka değişikliklerle birlikte çıksın; yanlış veri gösterme riski olan projeler bunun dışında; kör testlerden sonrası için yol haritası çizilsin.
+- **Uygulama:** Acil / sıradaki sürüm / fikir ayrımı, proje başına tek taslak PR ve Aktif / Bakım / Dondurulmuş sınıfları: `docs/YOL_HARITASI.md`.
+- **Yorum (Claude):** Yanlış veri riski olan projelerde istisna sonucu etkileyen bulgu içindir; görünüm ve metin düzeltmesi orada da bekler. Tam muafiyet en sık sürüm çıkan projeleri düzenin dışında bırakırdı.
+- **Bedel:** Küçük kusurlar bir süre canlıda kalır.

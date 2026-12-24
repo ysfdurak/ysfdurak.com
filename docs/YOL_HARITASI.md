@@ -11,16 +11,59 @@ hata defterine (`docs/ogrenme/kitapcik/hata-defteri/`) ve buradaki proje tablosu
 | 0 | Acil güvenlik kontrolü | Claude + Yusuf | ✓ 18 Aralık 2026 |
 | 1 | Kör test, proje proje | Yusuf (+ Claude'un "bunu da denemedik" testleri) | Sırada |
 | — | Kurum kiti standardı (kör testle paralel, aşağıda) | Claude | Sırada |
-| — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Paket 1–5 projelerde; 6 (rol, yetki) hazır, projelere takılması konuşulacak |
+| — | **Ortak çatı** (19 Aralık 2026 kararı, kör testle paralel, aşağıda; eski aşama 3'teki "ortak çekirdek" öne alındı) | Claude | Paket 1–5 projelerde; 6 (rol, yetki) hazır, projelere takılması konuşulacak |
 | — | **Alan haritası**: proje × alan, son bakış (`python3 tools/alan-haritasi.py` üretir; güncel hâli Site kontrolü koşusunun özetinde); sıradaki alanı boş hücreler belirler | Claude | Sürekli |
-| 2 | Envanter: 7 başlık × proje (var / kısmen / yok), kod bileşimi, bağımlılık lisansları | Claude, yalnız ölçüm | Kör testten sonra |
-| 3 | Karar oturumu: A/B/C sınıfı, emeklilik, ortak çekirdek, sıra | Birlikte | Envanterden sonra |
-| 4 | Sonradan eklenemeyenler (başlık 1) | Claude | |
-| 5 | Dayanıklılık ve derin güvenlik (başlık 2, 3) | Claude | |
-| 6 | Doğruluk ve test verimliliği (başlık 4, 5) | Claude | |
-| 7 | Kod sağlığı ve portföy (başlık 6, 7) | Claude + Yusuf | |
+| 2+ | Karar oturumu, envanter, temel eksikler, doğruluk, düzenli işleyiş: "Kör testlerden sonra" bölümü (24 Aralık 2026'da yeniden sıralandı) | Birlikte | Kör testten sonra |
 
 Yeni aşamaya geçmeden önce birlikte konuşulur.
+
+## Sürüm düzeni (24 Aralık 2026 kararı)
+
+**Neden:** 23–24 Aralık'ta hata defterine 285 kayıt girdi; 268'ini Claude, 12'sini Yusuf buldu, 190'ı orta ya da düşüktü. 18 Aralık'tan beri yalnız site deposunda 205 PR birleşti. Bu hızda kör test edilen program testin altında değişiyor. Bulmak sürer; **bulmak ile yayınlamak ayrılır**.
+
+**Her bulgu üç kutudan birine girer:**
+
+| Kutu | Ne girer | Ne zaman çıkar |
+|---|---|---|
+| **Acil** | Yanlış sayı ya da sonuç gösterme, veri kaybı, güvenlik ve sızıntı, işin hiç yapılamaması | Beklemez, tek başına çıkar |
+| **Sıradaki sürüm** | Öteki hatalar, görünüm, metin, küçük iyileştirme | Projenin tek taslak PR'ında birikir, sırası gelince hepsi birlikte |
+| **Fikir** | Yeni özellik, radar önerisi, "şu da olsa" | Projenin deposunda `fikir` etiketli issue; aylık turda konuşulur |
+
+Bir bulgunun sonucu yanlış gösterip göstermediğinden emin olunamıyorsa acil sayılır.
+
+**Yanlış veri riski olan projeler:** Kıyas, Bütçe Sapması, ShiftFlow, Otopano, Ölçü Eleği, Sorgu Haritası, Duruş, Zaman Etüdü, Termin Olasılığı, Teşvik Laboratuvarı, WDL, Sorter Studio, Nabız Analiz, Sırdaş (sızıntı); ayrıca İvme'nin kazanç ve Kalkan'ın risk puanı ekranları. Bunlarda sonucu etkileyen her bulgu ciddiyeti ne yazılırsa yazılsın acildir. Aynı projedeki görünüm ve metin düzeltmesi bekler.
+
+**Taslak PR:** Proje başına bir tane, adı "Sıradaki sürüm". Taslak (draft) açılır; bekleyen PR uyarısı taslakları saymaz. Yeni düzeltme aynı dala eklenir, ikinci PR açılmaz. Birleştirmek yayınlamaktır (sunucudaki projeler birleşince kendiliğinden kurulur), bu yüzden sırası gelmeden birleştirilmez.
+
+**Türdeş düzeltme:** Aynı hata öteki projelerde yine aynı işte aranır ve düzeltilir. Acilse hepsinde hemen çıkar; değilse her projenin taslak PR'ına girer.
+
+**Hata defteri değişmedi:** Kayıt bulunduğu an yazılır, bekletilmez.
+
+**Çıkış zamanı:**
+- **Kör testler sürerken:** Taslak PR, projenin kör test sırası gelince turdan hemen önce birleşir. Tur boyunca programa yalnız acil düzeltme girer; turun bulguları kapanışta tek sürüm olur. Sırası gelmeyen projeden yalnız acil sürüm çıkar.
+- **Kör testlerden sonra:** Aşağıdaki "Kör testlerden sonra" bölümündeki sınıfa göre.
+
+## Kör testlerden sonra (24 Aralık 2026 planı)
+
+Eski sıra önce bütün projeleri ölçüyordu. Karar oturumu öne alındı: bırakılacak projeyi ölçüp düzeltmek boşa iş olur.
+
+| Adım | İş | Bitti sayılır |
+|---|---|---|
+| 1 | **Karar oturumu** (başlık 7): her proje Aktif, Bakım ya da Dondurulmuş olur | Her projenin yanında sınıfı ve gerekçesi yazılı |
+| 2 | **Envanter:** yedi başlık, yalnız Aktif projelerde | Var / kısmen / yok tablosu dolu |
+| 3 | **Temel eksikler:** veri bütünlüğü, dayanıklılık, güvenlik (başlık 1–3), yalnız Aktif | Güncellemede veri kaybı ve geri alınamayan işlem kalmadı; geri yükleme denendi |
+| 4 | **Doğruluk ve kod sağlığı** (başlık 4–6): bağımsız doğrulama önce yanlış veri riski olan Aktif projelerde | Sonuçlar programdan bağımsız hesapla tutuyor |
+| 5 | **Düzenli işleyiş:** yalnız aşağıdaki takvim | Sürekli |
+
+| Sınıf | Kime | Sürüm | Tarama |
+|---|---|---|---|
+| **Aktif** | Gerçek kullanıcısı olan ya da kullanıcı aranan, aynı anda en çok 5–6 proje | Ayda en fazla bir + acil | Sürümden önce bir tur |
+| **Bakım** | Çalışan, yeni özellik planlanmayan | Üç ayda en fazla bir + acil | Yalnız otomatik denetimler |
+| **Dondurulmuş** | Vitrin olarak duran | Yalnız acil | Yalnız otomatik denetimler |
+
+Bakım ya da Dondurulmuş proje, gerçek bir kullanıcı geri bildirimiyle Aktif'e döner. Yeni proje, Aktif listede yer açılınca başlar.
+
+**Ölçüt (aylık turda bakılır):** proje başına sürüm sayısı; sürümlerin kaçı acil, kaçı kullanıcı isteği. Kullanıcı isteğinin payı artmıyorsa eksik olan yeni tarama değil, kullanıcıdır.
 
 ## Yedi başlık
 
@@ -32,7 +75,7 @@ Yeni aşamaya geçmeden önce birlikte konuşulur.
 6. **Kod sağlığı ve beş yıllık sürdürülebilirlik:** kod bileşimi (`cloc`), tekrar (`jscpd`), ortak çekirdek ve bileşen kütüphanesi, başka bir geliştiricinin devralabileceği belge, bağımlılık ömrü, belgenin koddan kopması.
 7. **Portföy yönetimi:** A/B/C sınıfları, emeklilik (aktif / bakım / arşiv), maliyet, dış servis bağımlılık haritası, bağımlılık lisans uyumu, erişilebilirlik.
 
-**Sınıf önerisi (karar Aşama 3'te):** A = çok kullanıcılı iş uygulamaları (Pusula, Emanet, İvme, Destek, Arıza Defteri, Nabız, Kalkan, Zimmet, Mal Kabul): yedi başlığın hepsi. B = dosya işleyen tek kullanıcılı araçlar (Duruş, Zaman Etüdü, ShiftFlow, Sunum, Sırdaş): dosya güvenliği, model doğrulama, dışa aktarma. C = öğrenme, oyun, vitrin: ortak güvenlik temeli, istek sınırı, erişilebilirlik. Risk türü de not edilir: **genişlik** (çok rol ve özellik, regresyon riski; ör. Emanet) ya da **derinlik** (algoritmanın doğruluğu; ör. Zaman Etüdü).
+**Sınıf önerisi (karar oturumunda; bu harfler proje türüdür, sürüm sıklığını Aktif / Bakım / Dondurulmuş belirler):** A = çok kullanıcılı iş uygulamaları (Pusula, Emanet, İvme, Destek, Arıza Defteri, Nabız, Kalkan, Zimmet, Mal Kabul): yedi başlığın hepsi. B = dosya işleyen tek kullanıcılı araçlar (Duruş, Zaman Etüdü, ShiftFlow, Sunum, Sırdaş): dosya güvenliği, model doğrulama, dışa aktarma. C = öğrenme, oyun, vitrin: ortak güvenlik temeli, istek sınırı, erişilebilirlik. Risk türü de not edilir: **genişlik** (çok rol ve özellik, regresyon riski; ör. Emanet) ya da **derinlik** (algoritmanın doğruluğu; ör. Zaman Etüdü).
 
 ## Aşama 0 sonucu (18 Aralık 2026)
 
@@ -50,18 +93,18 @@ Acil açık bulunmadı.
 | Başkasının kaydına erişim | Bulunmadı. Pusula'da canlı deneme (yabancı, oturumsuz, başka site reddedildi), MCP aynı yetki katmanından geçiyor. A sınıfı 9 projede 900'ü aşkın test geçti |
 | Canlı sunucu | Dışarıya yalnız 22/80/443; SSH yalnız anahtarla, root kapalı; UFW varsayılan red; bekleyen güvenlik güncellemesi 0, otomatik güncelleme açık |
 
-**Ders:** Bu konuşmada "muhtemelen yok" denen birçok şey (denetim kaydı, eşzamanlı düzenleme 409, geri getirme, geri yükleme provası, izleme, SECURITY.md, sürüm geçişi testi) zaten vardı. Eksik varsaymadan önce depoya bakılır; Aşama 2 bunu ölçer.
+**Ders:** Bu konuşmada "muhtemelen yok" denen birçok şey (denetim kaydı, eşzamanlı düzenleme 409, geri getirme, geri yükleme provası, izleme, SECURITY.md, sürüm geçişi testi) zaten vardı. Eksik varsaymadan önce depoya bakılır; envanter adımı bunu ölçer.
 
 ### Sonraki aşamalara not edilenler
 
-- **Aşama 5:** R2 anahtarına IP sınırı (sunucunun IPv4 ve IPv6 çıkışı doğrulanınca); Workers Builds anahtarlarının geniş yetkileri (Cloudflare kendisi üretiyor, silinirse otomatik yayın durur); 6 projede MCP anahtarının adreste de kabul edilmesi (`/mcp/<anahtar>`, belgelenmiş ödünleşim, risk düşük); 80/443'ü yalnız Cloudflare IP aralıklarına açmak.
+- **Temel eksikler adımı (güvenlik):** R2 anahtarına IP sınırı (sunucunun IPv4 ve IPv6 çıkışı doğrulanınca); Workers Builds anahtarlarının geniş yetkileri (Cloudflare kendisi üretiyor, silinirse otomatik yayın durur); 6 projede MCP anahtarının adreste de kabul edilmesi (`/mcp/<anahtar>`, belgelenmiş ödünleşim, risk düşük); 80/443'ü yalnız Cloudflare IP aralıklarına açmak.
 - **Kör test:** Arıza Defteri'nde kişi bazlı giriş yok (okuma açık, yazma ortak anahtarla); 18 Aralık yetkilendirme kuralıyla birlikte konuşulacak.
 
 ## Kör test kuralları
 
-- **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>". Bütün projelerin kör testi bitince yukarıdaki aşamalara (2'den itibaren) geçilir.
+- **Sıra:** Yusuf seçer. Yeni sohbet: "kör test: <proje>". Bütün projelerin kör testi bitince "Kör testlerden sonra" bölümündeki adımlara geçilir.
 - **Hata defteri anında:** Bulunan her hata (kimin bulduğu fark etmez) bulunduğu an `docs/ogrenme/kitapcik/hata-defteri/` klasörüne işlenir; düzeltmeyi beklemez.
-- **PR:** proje başına; 2–3 düzeltme birikince ya da proje turu bitince tek PR. Güvenlik ya da veri kaybı riski olan bulgu beklemez, ayrı PR.
+- **PR:** "Sürüm düzeni" bölümü geçerli: tur boyunca yalnız acil bulgu ayrı PR olur, ötekiler kapanışta tek sürümle çıkar.
 
 ### Ön test ve kör test standardı (18 Aralık 2026)
 
@@ -108,7 +151,7 @@ Acil açık bulunmadı.
 
 **Bitti sayılır:** Kritik ve yüksek bulgular düzeltilmiş ya da bilinçli ertelenmiş (nedeni yazılı). Orta ve düşük bir sonraki PR'a girebilir.
 
-"Kim buldu" sütunu Aşama 6'da (test verimliliği) hangi gözün hangi tür hatayı yakaladığını gösterir.
+"Kim buldu" sütunu doğruluk adımında (test verimliliği) hangi gözün hangi tür hatayı yakaladığını gösterir.
 - **Her projede ayrıca bakılacak (demo):**
   - Ortak demoda bir ziyaretçinin yazdığını herkes görüyor mu? MCP bu metni okuyorsa istem enjeksiyonu riski var (ör. Emanet: ortak veri, gece sıfırlanıyor). Çözüm: ziyaretçiye ayrı alan (Pusula modeli) ya da demoda MCP salt okunur.
   - Demo verisi tarihle yaşlanıyor mu (sabit tarih mi, göreli mi)?
