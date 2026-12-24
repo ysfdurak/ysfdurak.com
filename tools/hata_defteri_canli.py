@@ -292,7 +292,14 @@ def duzeltme_atiflari(duzeltme, proje, depolar):
         dd = depo_adi(d, depolar)
         if dd:
             sonuc.append((dd, 'pr', int(n)))
-    for n in re.findall(r'(?:\bPR\s*|(?<![\w.#-]))#(\d+)\b', re.sub(r'[\w.-]+#\d+', '', temiz)):
+    def adli(m):   # "kesit-istatistik PR #44", "kesit-powerbi PR #95 ve #96": numara satırdaki depoya aittir, kaydın projesine değil
+        dd = depo_adi(m.group(1), depolar)
+        if not dd:
+            return m.group(0)
+        sonuc.extend((dd, 'pr', int(n)) for n in re.findall(r'#(\d+)', m.group(2)))
+        return ''
+    temiz2 = re.sub(r'(?<![\w/.-])([\w.-]+)\s+PR((?:\s*(?:,|ve)?\s*#\d+\b)+)', adli, re.sub(r'[\w.-]+#\d+', '', temiz))
+    for n in re.findall(r'(?:\bPR\s*|(?<![\w.#-]))#(\d+)\b', temiz2):
         if len(tek) == 1:
             sonuc.append((tek[0], 'pr', int(n)))
     for d, dal in re.findall(r'\(([\w.-]+),\s*dal\s+([\w./-]+[\w-])\)', temiz):
