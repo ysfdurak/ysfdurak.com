@@ -23,7 +23,7 @@ echo "== 3/4 Emanet derleniyor ve başlatılıyor (ilk derleme 2-4 dakika: sciki
 cd deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build
 
 echo "== 4/4 Caddy yönlendirmesi =="
-cd ~/ysfdurak.com && git pull -q && cd sunucu/altyapi && sudo docker compose restart caddy
+bash ~/ysfdurak.com/sunucu/caddy-kur.sh   # yalnız sunucu/altyapi değiştiyse; önce doğrular
 
 # İlk açılışta demo verisi üretilir ve model eğitilir (10-30 sn)
 for i in {1..45}; do

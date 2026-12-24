@@ -34,6 +34,7 @@ class Dunya:
         self.prler = {}           # merge sha → head sha
         self.cagrilar, self.haberler, self.metinler = [], [], []
         self.caddy = 'true'
+        self.altyapi = 'd' * 40   # depodaki sunucu/altyapi ağacı
         self.sinama = (0, 'SINAMA TAMAM 11 proje\n')
 
     def calistir(self, args, kullanici=False, cwd=None, sure=120):
@@ -45,6 +46,8 @@ class Dunya:
         if a[:2] == ['git', '-C']:
             yol, alt = a[2], a[3]
             ad = os.path.basename(yol)
+            if alt == 'rev-parse' and a[4].startswith('HEAD:'):
+                return 0, self.altyapi + '\n'
             if alt == 'rev-parse':
                 return (0, self.yerel[ad] + '\n') if ad in self.yerel else (128, '')
             if alt == 'diff':
@@ -59,6 +62,10 @@ class Dunya:
             return self.sinama
         if a[0] == 'bash':  # kurulum betiği: kodu çeker, yeni imajı derler
             betik = os.path.basename(a[1])
+            if betik == 'caddy-kur.sh':
+                with open(os.path.join(self.ev, '.ysf-altyapi-surum'), 'w') as f:
+                    f.write(self.altyapi + '\n')
+                return 0, ''
             ad = {'kurulum-destek.sh': 'destek-merkezi', 'kurulum-olcum.sh': 'ysfdurak.com'}[betik]
             kap = {'kurulum-destek.sh': 'destek', 'kurulum-olcum.sh': 'olcum'}[betik]
             self.yerel[ad] = self.uzak.get(ad, self.yerel.get(ad))
@@ -140,7 +147,7 @@ class Guncelle(unittest.TestCase):
             return json.load(f)
 
     def betikler(self):
-        return [c[0][1] for c in self.w.cagrilar if c[0][0] == 'bash']
+        return [c[0][1] for c in self.w.cagrilar if c[0][0] == 'bash' and 'caddy-kur' not in c[0][1]]
 
     def test_liste_gercek_dosya_ve_sira(self):
         p = self.m.projeler_oku(BURASI / 'projeler.txt')
@@ -224,6 +231,31 @@ class Guncelle(unittest.TestCase):
         self.assertEqual(self.betikler(), [])
         self.assertFalse(any(c[0][3:4] == ('pull',) for c in self.w.cagrilar if c[0][:2] == ('git', '-C')))
         self.assertEqual(len([h for h in self.w.haberler if 'Altyapı' in h[0]]), 1)
+
+    def test_cekilmis_ama_kurulmamis_altyapi_durdurur(self):
+        """YSF-02: altyapı değişikliği başka yoldan (elle git pull, eski betik) sunucuya indiyse de sessiz kalmaz."""
+        self.w.kosular[B] = [kosu('test', 'push')]
+        self.m.tur()                                    # ilk tur: çalışan altyapı kurulu sayılır, kurulum sürer
+        self.assertEqual(len(self.betikler()), 1)
+        self.w.altyapi = 'e' * 40
+        self.w.uzak['destek-merkezi'] = C
+        self.w.kosular[C] = [kosu('test', 'push')]
+        self.m.tur()
+        self.m.tur()
+        self.assertEqual(len(self.betikler()), 1)
+        self.assertEqual(len([h for h in self.w.haberler if 'kurulmadı' in h[0]]), 1)
+        self.w.calistir(['bash', 'sunucu/caddy-kur.sh'])  # kullanıcı kurdu: kendiliğinden devam eder
+        self.m.tur()
+        self.assertEqual(len(self.betikler()), 2)
+
+    def test_proje_betikleri_siteyi_cekmez_caddyye_dokunmaz(self):
+        for satir in (BURASI / 'projeler.txt').read_text(encoding='utf-8').splitlines():
+            p = satir.split('#', 1)[0].split()
+            if p:
+                metin = (BURASI.parent / p[3]).read_text(encoding='utf-8')
+                self.assertNotRegex(metin, r'restart caddy|up -d.*caddy', p[3])
+                if p[0] != 'olcum':   # ölçüm servisinin kodu bu depodadır
+                    self.assertNotRegex(metin, r'ysfdurak\.com\s*(&&|;)?\s*git pull|-C ~/ysfdurak\.com pull', p[3])
 
     def test_sunucu_araci_degisince_haber_ama_kurulum_surer(self):
         self.w.kosular[B] = [kosu('test', 'push')]

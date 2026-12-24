@@ -4,6 +4,7 @@ set -euo pipefail
 KOK=$(cd "$(dirname "$0")/../.." && pwd)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/bin" "$T/ysfdurak.com/sunucu/olcum" "$T/ysfdurak.com/sunucu/altyapi" "$T/pusula-is-takip/deploy"
+printf 'echo "altyapı değişmedi"\n' > "$T/ysfdurak.com/sunucu/caddy-kur.sh"   # kendi testi: caddy-kur.test.sh
 export HOME=$T GUNLUK=$T/gunluk
 for k in git sleep; do printf '#!/bin/sh\nexit 0\n' > "$T/bin/$k"; done
 printf '#!/bin/sh\necho "$(pwd) $*" >> "$GUNLUK"\ncase "$*" in *haber-dene*) exit ${DENE:-0};; esac\nexit 0\n' > "$T/bin/docker"
