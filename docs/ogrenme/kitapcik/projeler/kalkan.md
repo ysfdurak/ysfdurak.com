@@ -74,7 +74,7 @@ kalkan/masa.webp | Uzmanın masası: gelen kutusu ve onay bekleyenler
 ## Mimari ve teknoloji
 
 ### Yapı
-**Ne işe yarar:** Node ve SQLite, tek konteyner, düz JavaScript. Fotoğraf yeniden kodlanmaz: JPEG'in konum ve cihaz bilgisi taşıyan parçaları atılır, böylece ek görüntü kütüphanesi gerekmez. Bağlantı yoksa bildirim telefonda bekler.
+**Ne işe yarar:** Node ve SQLite, tek konteyner, düz JavaScript. Fotoğraf yeniden kodlanmaz: JPEG'in konum ve cihaz bilgisi taşıyan parçaları atılır, böylece ek görüntü kütüphanesi gerekmez. Bağlantı yoksa bildirim telefonda bekler; sayfa o telefonda bir kez açıldıysa bağlantısız da açılır. Yanlış girilen risk puanını yalnız İSG uzmanı, gerekçe yazarak düzeltir ya da "artık geçerli değil" der; eski kayıt silinmez.
 **Alternatifler:** `sharp` ile yeniden kodlama (imaj büyür, saldırı yüzeyi artar), React, harita kütüphanesi (plan tek SVG'dir).
 **Anahtar:** EXIF temizliği, bağlantısız kuyruk, SVG plan
 

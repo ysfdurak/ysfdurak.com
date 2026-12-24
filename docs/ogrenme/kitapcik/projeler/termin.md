@@ -9,7 +9,7 @@ Termin Olasılığı, "proje ne zaman biter?" sorusuna tek tarih yerine olasıl�
 **Ne işe yarar:** Plan tarihinin tutma olasılığını ve üç tarih verir: %50, %85 ve %95 ihtimalle bitiş. Yönetime söylenecek olan %85'tir.
 **Ekran:** termin/sonuc.webp | İade projesi: planın tutma olasılığı %15, %85 tarihi 3 Mart
 termin/sonuc-tel.webp | Aynı sonuç telefonda
-**Sayılar:** Deneme = 10.000 tur; Yönetime söylenen = %85 tarihi; Örnek plan = 22 gün, %18 tutar; Test = 82
+**Sayılar:** Deneme = 10.000 tur; Yönetime söylenen = %85 tarihi; Örnek plan = 22 gün, %18 tutar; Test = 88
 **Anahtar:** olasılık, %85 tarihi, tek tarih değil
 
 ## Ürün
@@ -105,6 +105,6 @@ termin/sonuc-tel.webp | Aynı sonuç telefonda
 **Anahtar:** gerçek veri, dar aralık, 57'den 77'ye
 
 ### Testler ve sınırlar
-**Ne işe yarar:** Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var.
+**Ne işe yarar:** Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 88 test ve bir tarayıcı denemesi var. MS Project listesi de alınır; tek süreden iyimser ve kötümser aralık önerilir, kullanıcı değiştirir.
 **Dikkat:** "Devam eden" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.
 **Anahtar:** iki ayrı hesap, kalan gün yok, 2030

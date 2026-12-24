@@ -117,7 +117,7 @@ emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki ri
 
 ### Aynı çağrı iki kez açılmaz
 **Nerede:** `emanet/api.py` → `cagri_ac`; `web/app.js` → `gonderimKimligi`
-**Ne işe yarar:** Depoda ağ koparsa çağrı sunucuya ulaşır ama yanıt telefona gelmeyebilir. Kullanıcı yeniden basınca ikinci çağrı açılıyordu. Şimdi her gönderim bir kimlik taşır; aynı kimlik ikinci kez gelirse sunucu ilk çağrıyı döndürür ve ekran "Bu çağrı zaten açılmıştı" der.
+**Ne işe yarar:** Depoda ağ koparsa çağrı sunucuya ulaşır ama yanıt telefona gelmeyebilir. Kullanıcı yeniden basınca ikinci çağrı açılıyordu. Şimdi her gönderim bir kimlik taşır; aynı kimlik ikinci kez gelirse sunucu ilk çağrıyı döndürür ve ekran "Bu çağrı zaten açılmıştı" der. Claude bağlantısı (MCP) da aynı kişi ve aynı metinle 10 dakika içinde ikinci çağrı açmaz.
 **Alternatifler:** Düğmeyi kapatmak yalnız çift tıklamayı önler, kaybolan yanıtı önlemez. Metin benzerliğine bakmak iki gerçek arızayı tek sayabilir.
 **Dikkat:** Kimlik hesaba bağlıdır: başkasının kimliğini gönderen onun çağrısını göremez.
 **Anahtar:** gönderim kimliği, yeniden deneme, idempotency, tekil dizin
@@ -148,7 +148,7 @@ emanet/egitim-plani.webp | Eğitim planı: bütçe, takvim ve plandan sonraki ri
 **Anahtar:** p95 53 ms 100 kişi, tek uvicorn, kapasite bilgisi, yarış hatası
 
 ### Sınırlar ve sonraki adımlar
-**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, kurum kimliğiyle tek oturum (Entra ID, OIDC) yok; hesaplar uygulamanın kendi içinde.
+**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (Arıza Defteri kurulumda bir kez okunur, öteki sistemlerin dökümü elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, kurum kimliğiyle tek oturum (Entra ID, OIDC) yok; hesaplar uygulamanın kendi içinde.
 **Dikkat:** Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.
 **Anahtar:** canlı bağlantı yok, kurgusal veri, yöntem gösterir
 

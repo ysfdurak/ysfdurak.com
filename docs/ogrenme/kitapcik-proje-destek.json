@@ -54,7 +54,7 @@
           ],
           [
             "Test",
-            "179"
+            "184"
           ]
         ]
       },
@@ -924,12 +924,12 @@
       "id": "pde-projeler-destek-17",
       "tur": "yaz",
       "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu. Dikkat: Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.",
+      "cevap": "184 test kuralları tek tek denetler. Kararı veren kişi ilk 10 dakikada geri alabilir. 50 yetkili aynı kurumda 10 dakika çalıştığında hata çıkmadı. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu. Dikkat: Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.",
       "ozet": {
         "konu": "Testler ve sınırlar",
-        "arka": "**Ne işe yarar:** 179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.\n\n**Dikkat:** Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.",
+        "arka": "**Ne işe yarar:** 184 test kuralları tek tek denetler. Kararı veren kişi ilk 10 dakikada geri alabilir. 50 yetkili aynı kurumda 10 dakika çalıştığında hata çıkmadı. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.\n\n**Dikkat:** Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.",
         "nerede": "",
-        "ne": "179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.",
+        "ne": "184 test kuralları tek tek denetler. Kararı veren kişi ilk 10 dakikada geri alabilir. 50 yetkili aynı kurumda 10 dakika çalıştığında hata çıkmadı. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -952,7 +952,7 @@
       "ipuclari": [
         "Destek Merkezi proje dosyası › Kalite",
         "Destek Merkezi proje dosyası › Kalite",
-        "179 test kuralları tek tek denetler.…"
+        "184 test kuralları tek tek denetler.…"
       ],
       "kaynak": [
         {
@@ -976,7 +976,7 @@
       "ipuclari": [
         "Destek Merkezi proje dosyası › Kalite",
         "Destek Merkezi proje dosyası › Kalite",
-        "179 test kuralları tek tek denetler.…"
+        "184 test kuralları tek tek denetler.…"
       ],
       "kaynak": [
         {

@@ -42,10 +42,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-Bekleyen iş yok (23 Aralık 2026).
-
-- **Otopano eklentisi, hata hücresi:** `html/test/gercek/hata_hucresi.xlsx` dosyasını gerçek Excel'de aç, Yönetici özeti kur. Beklenen: "hata veren hücreler boş bırakılacak" sorusu, özette "Toplam eksik … (satır 6, 11)". LibreOffice bunu taklit edemiyor.
-- **Bütçe makrosu 5.11.3:** bir tutarı metin olarak `1,234` yap, rapor üret. Beklenen: uyarılarda "Virgülden sonra üç hanesi olan" satırı.
+- **ShiftFlow, düzeltilmiş İngilizce pencereler** (acil değil): #65 birleşince ana dalın Windows paketini indir: https://github.com/ysfdurak/ShiftFlow/actions/workflows/windows.yml?query=branch%3Amain → en üstteki koşu → Artifacts → `ShiftFlow-windows`. Claude dili İngilizceye alıp "Create report" pencerelerine bakar. İlk deneme (24 Aralık) sayılarda ve Excel'de doğru çıktı.
 
 ## 6. Telefonda (Android)
 

@@ -9,7 +9,7 @@ WDL (Warehouse Decision Lab) depo yerleşimini metreyle çizer, adresleri üreti
 **Nerede:** WDL → Örnek veriyle dene → Depo Yerleşimi
 **Ne işe yarar:** Raf, koridor, kapı ve alanlar metre ölçekli bir planda durur. Örnek depo 80 × 50 metre, 3.210 adresli. Aynı plan üstünde adres, stok ve simülasyon çalışır.
 **Ekran:** wdl/yerlesim.webp | Depo Yerleşimi: raflar, koridorlar, mal kabul ve sevkiyat alanı; sağda plan özeti
-**Sayılar:** Kural = 230 (43 onaylı, 170 geçici, 17 açık); Ekran = 13; Birim ve referans testi = 159; MCP aracı = 9 (salt okuma)
+**Sayılar:** Kural = 231 (43 onaylı, 171 geçici, 17 açık); Ekran = 13; Birim ve referans testi = 162; MCP aracı = 11 (salt okuma)
 **Anahtar:** metre ölçekli plan, adres, stok, simülasyon
 
 ## Ürün
@@ -93,7 +93,7 @@ WDL (Warehouse Decision Lab) depo yerleşimini metreyle çizer, adresleri üreti
 
 ### Konsept karşılaştırma
 **Ne işe yarar:** Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.
-**Alternatifler:** Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.
+**Alternatifler:** Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu, ama sorter fiyatı, hızı ve hat boyu ortak dosyadan gelir; WDL ön eleme yapar.
 **Ekran:** wdl/konsept.webp | Konsept Karşılaştırma: tek cümle sonuç ve yapıların on yıllık değeri
 **Anahtar:** net bugünkü değer, aynı servis hedefi, ayrı araç
 

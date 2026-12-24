@@ -877,12 +877,12 @@
       "id": "pkv-projeler-kivilcim-17",
       "tur": "yaz",
       "soru": "Sınırlar ve dürüst cevaplar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
+      "cevap": "Sözcük listeleri büyüdü (558 sözcük, üç zorluk); Kelime Avı her düzeyde en az on oturum yeter. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
       "ozet": {
         "konu": "Sınırlar ve dürüst cevaplar",
-        "arka": "**Ne işe yarar:** Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
+        "arka": "**Ne işe yarar:** Sözcük listeleri büyüdü (558 sözcük, üç zorluk); Kelime Avı her düzeyde en az on oturum yeter. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
         "nerede": "",
-        "ne": "Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
+        "ne": "Sözcük listeleri büyüdü (558 sözcük, üç zorluk); Kelime Avı her düzeyde en az on oturum yeter. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -905,7 +905,7 @@
       "ipuclari": [
         "Kıvılcım proje dosyası › Kalite",
         "Kıvılcım proje dosyası › Kalite",
-        "Sözcük listeleri küçük; dördüncü…"
+        "Sözcük listeleri büyüdü (558 sözcük,…"
       ],
       "kaynak": [
         {
@@ -929,7 +929,7 @@
       "ipuclari": [
         "Kıvılcım proje dosyası › Kalite",
         "Kıvılcım proje dosyası › Kalite",
-        "Sözcük listeleri küçük; dördüncü…"
+        "Sözcük listeleri büyüdü (558 sözcük,…"
       ],
       "kaynak": [
         {

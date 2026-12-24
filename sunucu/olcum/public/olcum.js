@@ -149,14 +149,22 @@
   function gonder(cikis) {
     if (!kimlik()) return void (kuyruk.length = 0);
     // Sayfayı açıp hiç kaydırmadan, dokunmadan, tuşa basmadan çıkan ziyaret (çoğunlukla tarayıcı kimliğiyle gelen bot)
-    // sayılmaz: ilk gerçek etkileşime kadar olaylar bekletilir, etkileşim olmadan sayfa kapanırsa atılır.
-    if (!insan) { if (cikis) kuyruk.length = 0; return; }
+    // sayılmaz: ilk gerçek etkileşime kadar olaylar bekletilir; etkileşim olmadan sayfa kapanırsa kuyruk sayfayla birlikte yok olur.
+    // Kuyruk burada SİLİNMEZ (olcum.js 14, 24 Aralık 2026): "gizlendi" sayfanın kapandığı anlamına gelmez. Dokunmadan başka
+    // sekmeye geçip dönen kişinin açılış ve ekran kaydı siliniyor, yalnız süresi yazılıyordu ("2 kişi, 1 görüntülenme").
+    if (!insan) return;
     while (kuyruk.length) {
       var govde = paket(kuyruk.splice(0, 50));
       // text/plain: tarayıcı ön kontrol (preflight) isteği atmaz; sunucu yine Origin'e bakar.
       if (cikis && navigator.sendBeacon && navigator.sendBeacon(ADRES + '/v1/olay', new Blob([govde], { type: 'text/plain' }))) continue;
-      try { fetch(ADRES + '/v1/olay', { method: 'POST', body: govde, headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) {}
+      try { fetch(ADRES + '/v1/olay', { method: 'POST', body: govde, headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' })
+        .then(function (r) { if (r.status >= 502 && r.status <= 504) geriKoy(govde); }, function () { geriKoy(govde); }); } catch (e) {}
     }
+  }
+  // Sunucuya ulaşamayan paket (ağ kopması, servis güncellenirken 502) sonraki gönderimde yeniden denenir; en çok 200 olay bekler.
+  function geriKoy(govde) {
+    if (!kimlik()) return;
+    kuyruk = JSON.parse(govde).e.concat(kuyruk).slice(0, 200);
   }
 
   // --- Aktif süre: sekme görünürken ve kişi son 60 sn içinde etkileşimdeyken sayılır ---
@@ -166,13 +174,16 @@
     sonHareket = Date.now();
     if (ziyaretci && izin()) yaz(oturumDepo, 'olcum_sh', String(sonHareket));
     // Yalnız güvenilir (kullanıcının ürettiği) olay ilk etkileşim sayılır; ilk etkileşimde bekleyen olaylar gönderilir.
-    if (e && e.isTrusted && !insan) { insan = true; setTimeout(function () { gonder(false); }, 0); }
+    if (e && e.isTrusted && !insan) { insan = true; if (oturum && izin()) yaz(oturumDepo, 'olcum_o', oturum); setTimeout(function () { gonder(false); }, 0); }
   };
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove', 'wheel'].forEach(function (t) { addEventListener(t, etkilesim, { passive: true, capture: true }); });
   etkilesim();
+  // Görünürlük olaydan önceki hâliyle tutulur: "gizlendi" olayı geldiğinde visibilityState çoktan 'hidden' olduğu için son
+  // tikten beri geçen süre (5 sn'ye kadar) sayılmıyor, çok kısa ziyaret 0 sn görünüyordu (olcum.js 14).
+  var gorunur = document.visibilityState === 'visible';
   function tik() {
     var simdi = Date.now();
-    if (document.visibilityState === 'visible' && simdi - sonHareket < 60e3) birikim += Math.min(simdi - sonTik, 15e3);
+    if (gorunur && simdi - sonHareket < 60e3) birikim += Math.min(simdi - sonTik, 15e3);
     sonTik = simdi;
   }
   function sureyiYaz() {
@@ -183,9 +194,14 @@
   setInterval(tik, 5e3);
   setInterval(function () { sureyiYaz(); gonder(false); }, 20e3);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') { sureyiYaz(); gonder(true); } else { sonTik = Date.now(); }
+    if (document.visibilityState === 'hidden') { sureyiYaz(); gorunur = false; gonder(true); } else { gorunur = true; sonTik = Date.now(); }
   });
-  addEventListener('pagehide', function () { sureyiYaz(); gonder(true); });
+  addEventListener('pagehide', function () {
+    sureyiYaz(); gonder(true);
+    // Hiç etkileşim olmadan kapanan sayfa oturumu başlatmış sayılmaz: yoksa aynı sekmedeki sonraki sayfa "oturum sürüyor"
+    // sanır ve oturum:basla hiç gönderilmez.
+    if (!insan && yeniOturum) yaz(oturumDepo, 'olcum_o', null);
+  });
 
   function ekran(ad) {
     ad = temiz(ad);
@@ -562,7 +578,7 @@
   document.addEventListener('auxclick', indirmeTikla, true);
 
   window.olcum = {
-    surum: 13,
+    surum: 14,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';

@@ -367,6 +367,14 @@ export async function indirmeOzeti(db, gun) {
   };
 }
 
+/** Üretilmiş ders ve menü adlarını (ders-adlari.json) projelere ekler; projeler.json'daki elle yazılan ad önceliklidir. */
+export function dersAdlariniEkle(projeler, dersAdlari) {
+  for (const [p, adlar] of Object.entries(dersAdlari)) {
+    if (projeler[p]) projeler[p].ekranlar = { ...adlar, ...projeler[p].ekranlar };
+  }
+  return projeler;
+}
+
 /** Huni ifadesindeki önek ('ders:*') için LIKE kalıbı; % ve _ harfiyen aranır. */
 const onekKalibi = (onek) => onek.replace(/[\\%_]/g, '\\$&') + '%';
 
@@ -387,10 +395,12 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     `SELECT ${gunSql('at')} AS gun, count(DISTINCT ziyaretci) AS ziyaretci FROM olay WHERE ${aralik} GROUP BY 1`,
   );
   const ekranRows = await q(
-    `SELECT ekran, count(*) FILTER (WHERE ad = 'ekran') AS goruntulenme, count(DISTINCT ziyaretci) AS kisi,
-       COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
-     FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL GROUP BY ekran
-     ORDER BY 4 DESC, 2 DESC`,
+    // Süresi olup görüntülenme kaydı olmayan oturum ekranı en az bir kez görmüştür (açılış dönemden önce kalmış ya da kaybolmuş).
+    `SELECT ekran, sum(GREATEST(gor, 1)) AS goruntulenme, count(DISTINCT ziyaretci) AS kisi, sum(sure) AS sure
+     FROM (SELECT ekran, oturum, min(ziyaretci) AS ziyaretci, count(*) FILTER (WHERE ad = 'ekran') AS gor,
+             COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
+           FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL GROUP BY ekran, oturum) x
+     GROUP BY ekran ORDER BY 4 DESC, 2 DESC`,
   );
   const olayRows = await q(
     `SELECT ad, count(*) AS adet, count(DISTINCT ziyaretci) AS kisi FROM olay
@@ -431,15 +441,17 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     const kosullar = [];
     const params = [...p];
     for (const parca of ifade.split('|')) {
-      if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
+      // Açılış kaydı dönemin dışında kalan ya da kaybolan ziyaretçi de uygulamayı açmıştır: kaydı olan herkes sayılır.
+      if (parca === 'oturum:basla') kosullar.push(`ad <> 'geri_bildirim'`);
+      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:') && parca.endsWith('*')) {
         // Önek (Kesit, 21 Aralık 2026): 'ekran:ders:*' herhangi bir dersi açan kişidir; ders kimlikleri yüzlerce.
         params.push(onekKalibi(parca.slice(6, -1)));
-        kosullar.push(`(ad = 'ekran' AND ekran LIKE $${params.length} ESCAPE '\\')`);
+        kosullar.push(`(ad IN ('ekran', 'sure') AND ekran LIKE $${params.length} ESCAPE '\\')`);
       } else if (parca.startsWith('ekran:')) {
         params.push(parca.slice(6));
-        kosullar.push(`(ad = 'ekran' AND ekran = $${params.length})`);
+        kosullar.push(`(ad IN ('ekran', 'sure') AND ekran = $${params.length})`);
       } else if (parca.endsWith('*')) {
         params.push(onekKalibi(parca.slice(0, -1)));
         kosullar.push(`ad LIKE $${params.length} ESCAPE '\\'`);
@@ -518,13 +530,13 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
  */
 export async function siteOzeti(db, proje, gun, ayar = {}) {
   const p = [proje, String(gun)];
-  const aralik = `proje = $1 AND at > now() - ($2 || ' days')::interval`;
+  const aralik = `proje = $1 AND at >= ${donemBasi(2)}`;  // projeOzeti ile aynı dönem (24 Aralık 2026'ya kadar kayan 24 saatti)
   const q = async (sql) => (await db.query(sql, p)).rows;
   const ad = (e) => ayar.ekranlar?.[e] ?? e;
 
   // Oturum başına sayfa dizisi (art arda aynı sayfa tek sayılır).
   const sayfaRows = await q(
-    `SELECT oturum, ekran FROM olay WHERE ${aralik} AND ad = 'ekran' AND ekran IS NOT NULL ORDER BY oturum, at, id`,
+    `SELECT oturum, ekran FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL ORDER BY oturum, at, id`,
   );
   const kaynakRows = await q(
     `SELECT oturum, COALESCE(NULLIF(kaynak, ''), 'doğrudan') AS kaynak FROM olay WHERE ${aralik} AND ad = 'oturum:basla'`,
@@ -548,7 +560,7 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
     g.oturum++;
     if (d.length === 1) g.tekSayfa++;
     if (gecenOturum.has(oturum)) g.uygulama++;
-    const k = kaynakMap.get(oturum) ?? 'doğrudan';
+    const k = kaynakMap.get(oturum) ?? 'bilinmiyor';
     g.kaynak.set(k, (g.kaynak.get(k) ?? 0) + 1);
     giris.set(d[0], g);
     const son = d[d.length - 1];

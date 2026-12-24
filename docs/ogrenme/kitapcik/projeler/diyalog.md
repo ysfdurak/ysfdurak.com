@@ -8,7 +8,7 @@ Diyalog Atölyesi, yöneticiler için doğru soru sorma pratiğidir. Karşındak
 **Nerede:** diyalog.ysfdurak.com
 **Ne işe yarar:** Günün senaryosunu tek düğmeyle açar, altta sektöre ve alana göre bütün senaryoları listeler.
 **Ekran:** diyalog/ana.webp | Ana sayfa: günün senaryosu, kalan hak ve sektör süzgeçleri (yerel deneme modu)
-**Sayılar:** Senaryo = 166 (5 sektör, 8 alan); Kök neden = 3 (senaryo başına); Soru hakkı = 5; Günlük hak = 3 oturum (site geneli 30)
+**Sayılar:** Senaryo = 166 (5 sektör, 8 alan); Kök neden = 3 (senaryo başına); Soru hakkı = 5; Günlük hak = kişi başına 3, aynı bağlantıdan 15, site geneli 30
 **Anahtar:** 166 senaryo, 5 soru, kök neden
 
 ## Ürün
@@ -86,9 +86,9 @@ diyalog/dayanak.webp | "Neden bu puan?" açılınca puanı düşüren kendi soru
 **Anahtar:** kayıt yok, ilk soruda uyarı, anonim özet
 
 ### Hesap neden yok?
-**Ne işe yarar:** Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir.
+**Ne işe yarar:** Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için rastgele kimlikli bir çerezle ayırt eder; aynı bağlantının toplamında ağ adresinin geri çevrilemeyen özetine bakar. İkisi de 2 gün sonra silinir ve bu özet 2 gün sonra silinir.
 **Alternatifler:** Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.
-**Dikkat:** Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir.
+**Dikkat:** Hak kişi başınadır (çerezle); aynı ağın toplamı günde 15'tir.
 **Anahtar:** hesapsız, adres özeti, ortak ağ
 
 ### Para nasıl sınırlanıyor?

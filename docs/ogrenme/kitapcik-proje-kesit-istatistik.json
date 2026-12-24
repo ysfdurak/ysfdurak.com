@@ -251,12 +251,12 @@
       "id": "pki-projeler-kesit-istatistik-05",
       "tur": "yaz",
       "soru": "Bir görev nasıl denetleniyor?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün.",
+      "cevap": "Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün. Temel 12 derste bu panel kapalı gelir ve isteğe bağlıdır.",
       "ozet": {
         "konu": "Bir görev nasıl denetleniyor?",
-        "arka": "**Nerede:** Ders sayfası → \"Kesit verisiyle hesapla\"; `docs/v10-alistirma.js`\n\n**Ne işe yarar:** Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün.",
+        "arka": "**Nerede:** Ders sayfası → \"Kesit verisiyle hesapla\"; `docs/v10-alistirma.js`\n\n**Ne işe yarar:** Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün. Temel 12 derste bu panel kapalı gelir ve isteğe bağlıdır.",
         "nerede": "Ders sayfası → \"Kesit verisiyle hesapla\"; `docs/v10-alistirma.js`",
-        "ne": "Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün.",
+        "ne": "Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün. Temel 12 derste bu panel kapalı gelir ve isteğe bağlıdır.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -678,12 +678,12 @@
       "id": "pki-projeler-kesit-istatistik-12",
       "tur": "yaz",
       "soru": "İlerleme nerede duruyor?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez. Dikkat: Üç kayıt uygulama katman katman büyüdüğü için oluştu. Bugün baştan kurulsa tek kayıt olurdu.",
+      "cevap": "Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez. Üçü de beş Kesit'in ortak kayıt dosyasıyla yazılır. Dikkat: Üç kayıt uygulama katman katman büyüdüğü için oluştu. Bugün baştan kurulsa tek kayıt olurdu.",
       "ozet": {
         "konu": "İlerleme nerede duruyor?",
-        "arka": "**Ne işe yarar:** Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez.\n\n**Dikkat:** Üç kayıt uygulama katman katman büyüdüğü için oluştu. Bugün baştan kurulsa tek kayıt olurdu.",
+        "arka": "**Ne işe yarar:** Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez. Üçü de beş Kesit'in ortak kayıt dosyasıyla yazılır.\n\n**Dikkat:** Üç kayıt uygulama katman katman büyüdüğü için oluştu. Bugün baştan kurulsa tek kayıt olurdu.",
         "nerede": "",
-        "ne": "Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez.",
+        "ne": "Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez. Üçü de beş Kesit'in ortak kayıt dosyasıyla yazılır.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -717,6 +717,47 @@
     },
     {
       "id": "pki-projeler-kesit-istatistik-13",
+      "tur": "yaz",
+      "soru": "Tekrar bölümü: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır. Dikkat: Yalnız derslerin üç sorusu tekrara girer. Sınav, belge ve günlük seri yoktur.",
+      "ozet": {
+        "konu": "Tekrar bölümü",
+        "arka": "**Ne işe yarar:** Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.\n\n**Dikkat:** Yalnız derslerin üç sorusu tekrara girer. Sınav, belge ve günlük seri yoktur.",
+        "nerede": "",
+        "ne": "Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Yalnız derslerin üç sorusu tekrara girer. Sınav, belge ve günlük seri yoktur."
+      },
+      "unite": "projeler-kesit-istatistik",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "aralıklı tekrar",
+        "1-3-7-16-35 gün",
+        "yedek hatırlatması"
+      ],
+      "ipuclari": [
+        "Kesit İstatistik proje dosyası › Ürün kararları",
+        "Kesit İstatistik proje dosyası › Ürün kararları",
+        "Çözdüğün görev 1, 3, 7, 16 ve 35 gün…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-istatistik.md",
+          "alinti": "### Tekrar bölümü"
+        }
+      ]
+    },
+    {
+      "id": "pki-projeler-kesit-istatistik-14",
       "tur": "yaz",
       "soru": "Yapay zekâ ve uzman onayı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kapsamı, hedef kitleyi ve ürün kararlarını sen belirledin; kod ve içerik Claude ile yazıldı. Hesaplar SciPy ile karşılaştırıldı, ama yöntem anlatımını bir istatistikçi incelemedi. README ve DURUM bunu açıkça yazar.",
@@ -757,7 +798,7 @@
       ]
     },
     {
-      "id": "pki-projeler-kesit-istatistik-13s",
+      "id": "pki-projeler-kesit-istatistik-14s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"içeriğin doğruluğuna kim kefil?\" diyor.",
       "cevap": "Sayılara bilinen kütüphaneler kefil. Anlatıma henüz bir uzman kefil değil; bunu sınır olarak yazdık, sonraki adım o inceleme.",
@@ -781,7 +822,7 @@
       ]
     },
     {
-      "id": "pki-projeler-kesit-istatistik-14",
+      "id": "pki-projeler-kesit-istatistik-15",
       "tur": "yaz",
       "soru": "Ekranda sürüm kodu yok: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Ekranın bir yerinde \"V9\" yazıyor, görev paneli V10 aşamasından geliyordu. Öğrenciye bir şey söylemediği için 24 Aralık 2026'da kaldırıldı. Dikkat: Menüde birbirine benzeyen dört kapı duruyor: Atölye, Kavramı gör, Konu panoları, Alıştırma atölyesi. Birleştirme kararı sende.",
@@ -822,7 +863,7 @@
       ]
     },
     {
-      "id": "pki-projeler-kesit-istatistik-15",
+      "id": "pki-projeler-kesit-istatistik-16",
       "tur": "yaz",
       "soru": "Hesaplar nasıl sınandı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Tarayıcıdaki hesap motoru 39 sabit SciPy sonucuyla her değişiklikte karşılaştırılır. Ayrıca yaklaşık 4.000 rastgele girdide 8.000 karşılaştırma yapıldı. 33 alıştırma türünün her biri 300 kez üretilip kontrol edilir.",
@@ -877,7 +918,7 @@
       ]
     },
     {
-      "id": "pki-projeler-kesit-istatistik-16",
+      "id": "pki-projeler-kesit-istatistik-17",
       "tur": "yaz",
       "soru": "Belgedeki sayı içerikten gelir: ne işe yarar, ne zaman kullanılır?",
       "cevap": "7 Aralık'ta bir derse 3 görev eklendi, README 360 demeye devam etti; doğrusu 363'tü. Artık sayılar içerikten sayılır, belge tutmazsa test durur. Raf etiketiyle sistem stoğunu karşılaştırmak gibi.",
@@ -918,7 +959,7 @@
       ]
     },
     {
-      "id": "pki-projeler-kesit-istatistik-17",
+      "id": "pki-projeler-kesit-istatistik-18",
       "tur": "yaz",
       "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gerçek öğrenciyle deneme yapılmadı. Kardeş depodaki veri değişirse cevaplar kendiliğinden yenilenmez, betik yeniden çalıştırılır. Excel kitapları LibreOffice'te denendi, gerçek Excel'de denenmedi.",

@@ -95,18 +95,23 @@ kesit-python/arena.webp | Python Arena: zorluk ve konu süzgeci, günün sorusu
 ## Ürün kararları
 
 ### Hesap, gizlilik ve kurum kullanımı
-**Ne işe yarar:** Hesap yok, ilerleme tarayıcıda kalır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.
+**Ne işe yarar:** Hesap yok, ilerleme tarayıcıda kalır; 30 gündür yedek almadıysan uygulama hatırlatır. İnterneti kapalı kurum için motoru da içeren ayrı paket hazırlanır.
 **Alternatifler:** Hesaplı ilerleme: cihazlar eşitlenir ama sunucu, parola ve KVKK işi gelir.
 **Anahtar:** localStorage, kurum paketi, kapalı ağ
+
+### Tekrar bölümü
+**Ne işe yarar:** Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.
+**Dikkat:** Eskiden çözdüklerin günde 10'ar sıraya girer. "Kendi bilgisayarında yap" görevleri denetlenemediği için tekrara girmez.
+**Anahtar:** aralıklı tekrar, 1-3-7-16-35 gün, yedek hatırlatması
 
 ## Kalite
 
 ### Testler
 **Ne işe yarar:** Her görevin örnek çözümü gerçek Python'da çalıştırılır; hazır kodun tek başına geçmediği de denenir. Şıkların biçiminden cevabın anlaşılmadığı ölçülür.
 **Sayılar:** Tam denetim = 4.866 geçti, 0 kaldı (22 Kasım 2026); Konuyu bilmeyen çözücü = %28 (şans %25)
-**Dikkat:** Tam denetim elle çalıştırılıyor, her değişiklikte kendiliğinden koşmuyor.
-**Anahtar:** örnek çözüm denetimi, kör çözücü, elle koşan denetim
+**Dikkat:** Bütün çözümler her içerik değişikliğinde CI'da gerçek Python'la koşar; tarayıcı motorunda yalnız arena koşar, ötekiler elle.
+**Anahtar:** örnek çözüm denetimi, kör çözücü, CI'da içerik denetimi
 
 ### Sınırlar
-**Ne işe yarar:** `input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. "500 ve üstü" diyen kimi görevde `> 500` yazan kod hâlâ geçiyor; sınır testleri sıradaki iş.
-**Anahtar:** önceden girdi, ağ yok, sınır testi eksik
+**Ne işe yarar:** `input()` girdileri önceden verilir. Gerçek iş parçacığı ve ağ bağlantısı yok. Metni sınırı açıkça söyleyen 186 göreve sınır testi eklendi: "500 ve üzeri" derken `> 500` yazan kod artık geçmez. Metni sınırı söylemeyen görevlerde sınır sınanmaz.
+**Anahtar:** önceden girdi, ağ yok, sınır testi

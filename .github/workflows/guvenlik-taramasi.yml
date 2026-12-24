@@ -69,6 +69,8 @@ jobs:
           # Sitede yazan sayılar içerikle aynı mı (Kesit ders/alıştırma sayıları vb.)
           python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md; s=$?
           [ "$s" != 0 ] && k=1
+          # Ölçüm panelindeki Kesit ders adları uygulamalarla aynı mı (yeni ders eklendiyse)
+          python3 araclar/portfoy/ders_adlari.py --depolar ../depolar --kontrol >> kapsam.md || k=1
           # 20 dakikayı aşan, iki katına çıkan ya da süre sınırında kesilen iş (22 Aralık 2026)
           # Dal gönderiminde koşmaz: istekler deponun saatlik ortak hakkından gider, CodeQL'i düşürüyordu (23 Aralık 2026)
           u=0; [ "$GITHUB_EVENT_NAME" = push ] || { python3 araclar/portfoy/sure.py >> kapsam.md; u=$?; }
