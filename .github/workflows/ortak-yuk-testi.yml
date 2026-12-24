@@ -37,7 +37,9 @@ permissions:
   actions: read      # zaman işi: sunucunun bugün başlattığı koşu var mı
 
 concurrency:
-  group: ortak-yuk-testi-${{ github.ref }}${{ github.event_name == 'schedule' && '-zaman' || '' }}
+  # Dal denemeleri (dallar) kendi grubunda: aynı ref'ten başlatılan iki dal denemesi birbirini iptal ediyordu
+  # (24 Aralık 2026: Emanet denemesi Diyalog'unkini 14. dakikada iptal etti). Gece koşusunda dallar boştur, grup aynı kalır.
+  group: ortak-yuk-testi-${{ github.ref }}${{ github.event_name == 'schedule' && '-zaman' || '' }}${{ inputs.dallar && format('-{0}', inputs.dallar) || '' }}
   cancel-in-progress: true   # yedek zamanlanmış koşu sunucunun başlattığını iptal etmesin (ayrı grup)
 
 jobs:
