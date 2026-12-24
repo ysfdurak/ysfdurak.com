@@ -53,7 +53,7 @@ class YanlisAlarm(unittest.TestCase):
                  'html/dist/x.html': 'QqKAIAKAKIA04NAEEAIQICQCAFIAFBAnRqKAIAK', 'tests/ekran/izin.py': "IZIN = 'https://olcum.ysfdurak.com/olcum.js'\n",
                  'demo/pyodide/1/pyodide.asm.mjs': "w.postMessage(1, '*')\n"}
         self.assertFalse([k for k in kurallar(susar) if k[0] in ('csv-kodlama', 'gizli-anahtar', 'gizlilik-baglantisi', 'postmessage')])
-        gercek = {'web/app.js': "// csv\nconst t = await file.text(); satirlar(t);\n", 'a.py': "K = 'AKIAIOSFODNN7ABCDEFG'\n", 'web/b.js': "w.postMessage(1, '*')\n"}
+        gercek = {'web/app.js': "// csv\nconst t = await file.text(); satirlar(t);\n", 'a.py': "K = 'AK" "IAIOSFODNN7ABCDEFG'\n", 'web/b.js': "w.postMessage(1, '*')\n"}
         self.assertEqual({k[0] for k in kurallar(gercek)} & {'csv-kodlama', 'gizli-anahtar', 'postmessage'}, {'csv-kodlama', 'gizli-anahtar', 'postmessage'})
 
     def test_pipefail_altinda_docker_grep(self):

@@ -654,7 +654,7 @@ def tara(d, audit=False):
     # --- pipefail altında "docker ps | grep -q": grep ilk eşleşmede çıkar, docker yazamayıp hata verir, bulunan şey "yok" sayılır.
     # 24 Aralık 2026: gece yedeği yoğun anda çalışan uygulamayı sessizce atlayabiliyordu.
     for f in F:
-        if f.endswith('.sh') and not f.startswith(ATLA) and 'pipefail' in (t := yorum_satirsiz(oku(os.path.join(d, f)), f)):
+        if f.endswith('.sh') and not f.startswith(ATLA) and 'pipefail' in (t := re.sub(r'(?m)^\s*#.*$', '', oku(os.path.join(d, f)))):
             if re.search(r'docker\S* (ps|images|logs)\b[^|\n]*(2>&1 *)?\| *grep -[a-zA-Z]*q', t):
                 b('orta', 'pipefail-grep', 'pipefail altında "docker … | grep -q" çalışanı yok sayabilir: çıktıyı değişkene al, grep -q <<<"$X"', f)
 

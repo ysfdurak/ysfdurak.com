@@ -113,7 +113,7 @@ olc() {
     [[ -n $kap ]] || continue
     if [[ $(oku "$kap.durdu" 0) == 0 ]]; then haber "$kap durdu" "Kap $durum durumunda ve kendiliğinden kalkmadı."; yaz "$kap.durdu" 1; fi
   done <<<"$(docker ps -a --filter status=exited --filter status=dead --format '{{.Names}} {{.Status}}' | grep -v 'Exited (0)')"
-  for f in "$DURUM"/*.durdu; do [[ -e $f ]] || continue; k=$(basename "$f" .durdu); docker ps --filter "name=^$k$" --filter status=running -q | grep -q . && rm -f "$f"; done
+  for f in "$DURUM"/*.durdu; do [[ -e $f ]] || continue; k=$(basename "$f" .durdu); [[ -n $(docker ps --filter "name=^$k$" --filter status=running -q) ]] && rm -f "$f"; done
 
   # Disk: dolu disk veritabanını bozar ve yedeği durdurur; dolmadan haber ver (günde bir kez).
   local doluluk; doluluk=$(df --output=pcent / | tail -1 | tr -dc 0-9)
