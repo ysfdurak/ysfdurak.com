@@ -1,6 +1,6 @@
 # İşleyiş turu: Zimmet
 
-Koddan çıkarıldı (22 Aralık 2026), **Yusuf henüz düzeltmedi**. Düzeltilen satırın sonuna "✔ Yusuf" ya da doğrusu yazılır. Rol adları `docs/ROLLER.md`. "yok" = kodda böyle bir kural bulunmadı. Bu projede "vardiya amiri" rolünün doğru sahip olup olmadığı **karar bekliyor** (`docs/ROLLER.md`).
+Koddan çıkarıldı (22 Aralık 2026), **Yusuf henüz düzeltmedi**. Düzeltilen satırın sonuna "✔ Yusuf" ya da doğrusu yazılır. Rol adları `docs/ROLLER.md`. "yok" = kodda böyle bir kural bulunmadı. "Vardiya amiri" bu projede yanlış sahip: doğrusu takım lideri (25 Aralık 2026, `docs/ROLLER.md`).
 
 ## Kim ne yapar
 
@@ -11,7 +11,8 @@ Koddan çıkarıldı (22 Aralık 2026), **Yusuf henüz düzeltmedi**. Düzeltile
 | Hasarlı, eksik iade | Kişi; amir onun adına yaparsa not ve fotoğraf zorunlu | Aynı | Ekipman kendiliğinden kullanım dışı kalır | `iadeSonucu` |
 | İade edilmeyen ekipman | İdari, vardiya amiri | O anki vardiyanın amiri | 12 saat sonra "kayıp şüphesi"; başkasına haber gitmez: **yok** | `AYARLAR.kayipSaat` |
 | Kayıp kararı | Vardiya amiri, depo yöneticisi | Aynı | İkinci onay **yok**; not ve fotoğraf ister | `kayip_karar` |
-| Kullanım dışını yeniden açma | Vardiya amiri, depo yöneticisi; hasarı bildiren kişi açamaz | Gece amiri de açabilir | Teknik bakımın onayı **yok** | `durum_degistir` |
+| Kullanım dışı aracı yeniden açma | İSG uzmanı ✔ Yusuf | Gece onayı kim verir: **sorulacak** | İSG uzmanı | `isg_onayi` |
+| Öteki ekipmanı yeniden açma | Amir, depo yöneticisi; hasarı bildiren kişi açamaz | Gece amiri de açabilir | — | `durum_degistir` |
 | Dolap sayımı (kör) | Vardiya amiri | yok | Yapılmadığında uyarı: **yok** | `sayim` |
 | PIN kilidini açma | Vardiya amiri, kendi vardiyası, kişi başına günde 2 | Başka vardiyayı yönetici açar | Üçüncüsünü depo yöneticisi | `pinKilidiAc` |
 | Belge ve sağlık raporu girme | Depo yöneticisi | yok | — | `belge` |
@@ -41,8 +42,8 @@ Tek depo: kişi ve ekipmanda depo alanı yok, vardiya saatleri sabit (08-16-24).
 
 ## Açık sorular (Yusuf'a)
 
-1. El terminali, telsiz ve forklift anahtarını kim takip eder: vardiya amiri mi, takım lideri mi?
-2. Hasarlı forkliftin yeniden açılması teknik bakımın kararı mı? Bugün amir tek başına açıyor.
+1. El terminali, telsiz ve forklift anahtarını kim takip eder? **Takım lideri** ✔ Yusuf (25 Aralık 2026). Kodda henüz "Vardiya amiri". Yapılırken: ortak evrende Gebze operatörleri vardiya amirine bağlı görünüyor ve 3. vardiyada takım lideri yok; önce evren düzelmeli.
+2. Hasarlı forkliftin yeniden açılması kimin kararı? **İSG uzmanı, onayıyla açılır** ✔ Yusuf (25 Aralık 2026). Zimmet 0.8.0'da (taslak "Sıradaki sürüm" PR'ı).
 3. Kontrol listesinde maddelere tek tek bakılıyor mu, "hepsi evet" mi deniyor?
 4. Kişilerin vardiyası haftalık dönüyor mu? Dönüyorsa "amir kendi vardiyasını görür" kuralı her hafta güncelleme ister.
 5. Kayıp kararını tek kişi verebilir mi, depo yöneticisi de onaylamalı mı?
