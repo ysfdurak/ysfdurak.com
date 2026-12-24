@@ -28,6 +28,14 @@ Kullanım:
   python yuk/ajan.py --adres http://127.0.0.1:19001/ --senaryo ../kalkan/tests/yuk/senaryo.py --cikti sonuc/ajan \
       [--anahtar $YUK_TESTI_ANAHTARI] [--etiket "1000 kişi yük altında"] [--sure 600]
 
+İş kuralı reddi (--ret, 24 Aralık 2026): projeler.json'daki ret_alani'nin durum kuralları ('/api/oturum>@503', '/v1/x>=409')
+ajana da verilir. Yük katmanı bu yanıtları hata saymaz; ajan da sayamaz. Diyalog'da 1000 sanal kullanıcı açık oturum
+sınırını (500) doldurunca ajan "Başla"ya bastığında sunucu doğru olarak 503 ve Türkçe ileti döndü, ajan sohbet kutusunu
+30 sn bekleyip adımı "tamamlanamadı" saydı; kapsam %75'e düşüp orta bulgu çıktı (23 Aralık gecesi). Artık adımda böyle
+bir yanıt görülürse adım RET_BEKLE sn sonra bir kez yeniden denenir (gerçek kullanıcı "birkaç dakika sonra tekrar dene"
+iletisine uyar); yine reddedilirse kapsamdan düşülür ve bilgi yazılır. Ekranda ham teknik metin varsa bu yine bulgudur.
+Hiçbir adım tamamlanamadıysa ve hepsi retse "orta" bulgu yazılır: ajan ekranı hiç görmedi.
+
 Senaryoda hazirla(adres) varsa en başta bir kez çağrılır (ör. demo alanını yük gelmeden ayırmak); --bekle sn sonra denemeye geçilir.
 
 Çıktı: <cikti>/rapor.json, <cikti>/kanit/NN.png ve konsolda "BULGU [seviye] (persona) başlık" satırları + "ÖZET: …".
@@ -51,6 +59,8 @@ from playwright.sync_api import Error as PwError
 from playwright.sync_api import sync_playwright
 
 KAPSAM_ESIGI = 0.8
+API_YOLU = re.compile(r"^/(api|v\d+)/")  # okuma isteği denetimi yalnız uygulama uçlarında (statik dosya, favicon değil)
+RET_BEKLE = 20  # iş kuralı reddinde yeniden denemeden önce (sn)
 HAM = re.compile(
     r"Failed to fetch|NetworkError|Load failed|Unexpected token|is not valid JSON|TypeError|ReferenceError|"
     r"Internal Server Error|Traceback \(most recent|\bundefined\b|\bNaN\b|\[object Object\]"
@@ -87,6 +97,8 @@ class Ajan:
         self.takilan: dict[str, str] = {}  # "rol/adım" -> ağ bozulmadan da tamamlanamayan adımın hatası
         self.planlanan = 0  # bütün personalarda denenen ekran adımı (kapsam eşiği için)
         self.tamamlanan = 0
+        self.ret_kurallari = self.ret_coz(getattr(a, "ret", ""))  # [(yol, durum)]: iş kuralı reddi, hata değil
+        self.reddedilen: list[str] = []  # iki denemede de iş kuralı reddi alan adımlar (kapsamdan düşülür)
         self.atlanan: list[str] = []  # süre dolduğu için denenmeyen personalar
         self.bitis = time.time() + a.sure
         spec = importlib.util.spec_from_file_location("senaryo", a.senaryo)
@@ -127,10 +139,10 @@ class Ajan:
                                    extra_http_headers=baslik, bypass_csp=bool(yazi))
         bag.set_default_timeout(30000)  # yük altında ekran geç gelebilir: koşul beklenir, süre değil
         sayfa = bag.new_page()
-        sayfa._ajan = {"konsol": [], "hata": [], "5xx": []}
+        sayfa._ajan = {"konsol": [], "hata": [], "5xx": [], "ret": [], "4xx": []}
         sayfa.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and sayfa._ajan["konsol"].append(m.text[:200]))
         sayfa.on("pageerror", lambda e: sayfa._ajan["hata"].append(str(e)[:200]))
-        sayfa.on("response", lambda r: r.status >= 500 and sayfa._ajan["5xx"].append(f"{r.status} {r.request.method} {self.yol(r.url)}"))
+        sayfa.on("response", lambda r: self.yanit_kaydet(sayfa, r))
         sayfa.on("request", lambda r: self.yazma_kaydet(r))
         self.sen.basla(sayfa, self.a.adres, rol)
         if yazi:
@@ -164,25 +176,82 @@ class Ajan:
         bekle = next((x.lstrip("- ") for x in satirlar[1:] if "waiting for" in x or "intercepts pointer events" in x), "")
         return (f"{type(e).__name__}: {bas}" + (f" · {bekle}" if bekle else ""))[:sinir]
 
+    @staticmethod
+    def ret_coz(ret: str) -> list[tuple[str, int]]:
+        """projeler.json ret_alani'nden durum kuralları: '/api/oturum>@503' ya da '/v1/x>=409' (virgülle birden çok).
+        Alan kuralları ('/api/uc>alan') yanıt gövdesine bakar; ajan ekrandan değil yanıttan saydığı için yok sayılır."""
+        kurallar = []
+        for parca in (ret or "").split(","):
+            yol, _, kosul = parca.strip().partition(">")
+            if yol and kosul[:1] in "@=" and kosul[1:].isdigit():
+                kurallar.append((yol, int(kosul[1:])))
+        return kurallar
+
+    def ret_mi(self, yol: str, durum: int) -> bool:
+        return any(yol == y and durum == d for y, d in self.ret_kurallari)
+
+    def yanit_kaydet(self, sayfa, r):
+        yol = self.yol(r.url)
+        if self.ret_mi(yol, r.status):
+            sayfa._ajan["ret"].append(f"{r.status} {r.request.method} {yol}")
+        elif r.status >= 500:
+            sayfa._ajan["5xx"].append(f"{r.status} {r.request.method} {yol}")
+        elif 400 <= r.status < 500 and r.request.method == "GET" and API_YOLU.search(yol) and r.url.startswith(self.a.adres.rstrip("/")):
+            # Ekranın kendi okuma isteği 4xx aldı: ekran göremeyeceği (403), olmayan (404) ya da oturum gerektiren (401) veriyi
+            # istiyor. Oturumsuz açılışın 401'i de buradan görünür (24 Aralık 2026: Nabız kurum açılışı her gece 1000 kez 401
+            # aldı; ajan yalnız 5xx'e bakıyor, "Failed to load resource" konsol iletilerini de elediği için görmedi).
+            sayfa._ajan["4xx"].append(f"{r.status} GET {yol}")
+
     def adim(self, sayfa, ad, fn, rol=None):
         self.planlanan += 1
-        try:
-            fn(sayfa)
-            self.tamamlanan += 1
-            return True
-        except Exception as e:  # adım tamamlanamadı: yük altında zaman aşımı olabilir, bulgu değil bilgi
-            ozet = self.hata_ozeti(e)
-            if rol:
-                self.takilan[f"{rol}/{ad}"] = ozet
-            self.bilgi(f"adım tamamlanamadı: {rol + '/' if rol else ''}{ad} ({ozet})")
+        k = getattr(sayfa, "_ajan", None)
+        for deneme in (1, 2):
+            if k is not None:
+                k["ret"].clear()
             try:
-                sayfa.reload()
-            except PwError:
-                pass
-            return False
+                fn(sayfa)
+                self.tamamlanan += 1
+                return True
+            except Exception as e:  # adım tamamlanamadı: yük altında zaman aşımı olabilir, bulgu değil bilgi
+                ozet = self.hata_ozeti(e)
+                ret = list(k["ret"]) if k is not None else []
+                if ret:   # reddi gören kullanıcı ham teknik metin değil ne yapacağını söyleyen ileti görmeli
+                    try:
+                        metin = sayfa.locator("body").inner_text(timeout=5000)
+                    except PwError:
+                        metin = ""
+                    m = HAM.search(metin)
+                    if m:
+                        self.bulgu("orta", "gezgin", f"İş kuralı reddinde ekranda ham teknik metin: \"{m.group(0)}\"", sayfa,
+                                   ekran=ad, beklenen="Kullanıcıya Türkçe ve ne yapacağını söyleyen ileti",
+                                   gercek=metin[max(0, m.start() - 60): m.end() + 60].replace("\n", " "))
+                try:
+                    sayfa.reload()
+                except PwError:
+                    pass
+                if ret and deneme == 1:
+                    self.bilgi(f"iş kuralı reddi: {rol + '/' if rol else ''}{ad} ({ret[0]}); {RET_BEKLE} sn sonra yeniden deneniyor")
+                    time.sleep(RET_BEKLE)
+                    continue
+                if ret:
+                    # Gerçek kullanıcı da burada bekler: kapsamdan düşülür ama ekranın ne dediği yine denetlenir
+                    self.planlanan -= 1
+                    self.reddedilen.append(f"{rol + '/' if rol else ''}{ad}")
+                    self.bilgi(f"iş kuralı reddi iki denemede de: {rol + '/' if rol else ''}{ad} ({ret[0]}); kapsamdan düşüldü")
+                    return False
+                if rol:
+                    self.takilan[f"{rol}/{ad}"] = ozet
+                self.bilgi(f"adım tamamlanamadı: {rol + '/' if rol else ''}{ad} ({ozet})")
+                return False
+        return False
 
-    def ekran_denetle(self, persona, sayfa, ekran):
+    def ekran_denetle(self, persona, sayfa, ekran, dort_yuz=False):
+        """dort_yuz: ekranın okuma isteklerindeki 4xx de denetlenir (yalnız gezgin: öteki personalar 4xx'i bilerek üretir)."""
         k = sayfa._ajan
+        if dort_yuz and k["4xx"]:
+            self.bulgu("orta", persona, f"Ekranın okuma isteği reddedildi: {k['4xx'][0]}", sayfa, ekran=ekran,
+                       beklenen="Ekran yalnız rolünün görebildiği veriyi ister; oturumsuz durum 2xx ve durum bilgisiyle söylenir (hata defteri, 14 Aralık 2026)",
+                       gercek="; ".join(sorted(set(k["4xx"]))[:3]))
         if k["hata"]:
             self.bulgu("yüksek", persona, "Sayfada yakalanmamış JavaScript hatası", sayfa, ekran=ekran, gercek=k["hata"][0])
         if k["5xx"]:
@@ -210,7 +279,7 @@ class Ajan:
             for ad, fn in self.adimlar(rol):
                 if self.adim(sayfa, ad, fn, rol):
                     tamam += 1
-                self.ekran_denetle("gezgin", sayfa, f"{rol}/{ad}")
+                self.ekran_denetle("gezgin", sayfa, f"{rol}/{ad}", dort_yuz=True)
             self.gecti("gezgin", f"{rol}: {tamam}/{len(self.adimlar(rol))} ekran gezildi")
             bag.close()
 
@@ -522,11 +591,15 @@ class Ajan:
             self.bulgu("orta", "kapsam", f"Ajan denenen ekran adımlarının yalnız %{oran * 100:.0f}'ine ulaşabildi ({self.tamamlanan}/{self.planlanan})",
                        beklenen=f"En az %{KAPSAM_ESIGI * 100:.0f}: senaryo seçicileri güncel mi, deneme alanı sınırı mı, anahtar verildi mi?",
                        gercek="; ".join(f"{k}: {v[:90]}" for k, v in list(self.takilan.items())[:3]))
+        if self.reddedilen and not self.tamamlanan:
+            self.bulgu("orta", "kapsam", f"Ajan hiçbir ekrana ulaşamadı: {len(self.reddedilen)} adımın hepsi iş kuralı reddi aldı",
+                       beklenen="Yük altında da en az bir adım geçmeli (sınır mı çok düşük, ajan mı geç kaldı?)",
+                       gercek=", ".join(self.reddedilen[:5]))
         if self.atlanan:
             self.bulgu("düşük", "kapsam", f"Süre doldu, denenmeyen persona: {', '.join(self.atlanan)}",
                        beklenen="--sure artırılmalı ya da persona listesi daraltılmalı")
         agir = sum(1 for b in self.bulgular if b["seviye"] in ("kritik", "yüksek"))
-        rapor = {"kapsam": {"planlanan": self.planlanan, "tamamlanan": self.tamamlanan, "atlanan": self.atlanan},"tarih": time.strftime("%Y-%m-%dT%H:%M:%S"), "adres": self.a.adres, "etiket": self.a.etiket, "senaryo": self.a.senaryo,
+        rapor = {"kapsam": {"planlanan": self.planlanan, "tamamlanan": self.tamamlanan, "atlanan": self.atlanan, "reddedilen": self.reddedilen},"tarih": time.strftime("%Y-%m-%dT%H:%M:%S"), "adres": self.a.adres, "etiket": self.a.etiket, "senaryo": self.a.senaryo,
                  "bulgu": len(self.bulgular), "agir": agir, "gecen": len(self.gecenler),
                  "bulgular": self.bulgular, "gecenler": self.gecenler, "bilgiler": self.bilgiler}
         (self.cikti / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -544,6 +617,7 @@ def main():
     ap.add_argument("--sure", type=int, default=600, help="en çok süre (sn)")
     ap.add_argument("--bekle", type=int, default=0, help="hazırlıktan sonra denemeye başlamadan beklenecek süre (sn); yük tepeye çıksın diye")
     ap.add_argument("--personalar", default="gezgin,form,telefon,baglanti,kotu_niyet")
+    ap.add_argument("--ret", default="", help="iş kuralı reddi (projeler.json ret_alani): '/api/oturum>@503'; hata sayılmaz")
     a = ap.parse_args()
     if not a.adres.endswith("/"):
         a.adres += "/"
