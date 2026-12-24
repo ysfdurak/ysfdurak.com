@@ -1,5 +1,5 @@
 {
-  "son_tarama": "2026-12-22",
+  "son_tarama": "2026-12-25",
   "projeler": [
     {
       "id": "video-zaman-etudu",
@@ -16,7 +16,7 @@
       "yayinda": true,
       "canli_url": "https://zaman-etudu.ysfdurak.com/",
       "repo": "ysfdurak/video-zaman-etudu",
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Tarayıcı 1.15.2: demo artık gerçek bir iş videosuyla açılıyor, aynı etüt iki sekmede birbirini ezmiyor, ILO pay önerisi üç başlıkta. Windows 2.7.1 indirilebilir. Sırada yeni ekranların Windows’ta elle denenmesi",
         "en": "Browser 1.15.2: the demo now opens with a real work video, the same study no longer overwrites itself in two tabs, and ILO allowances come in three groups. Windows 2.7.1 is available. Next: trying the new screens by hand on Windows"
@@ -38,7 +38,7 @@
       "yayinda": true,
       "canli_url": "https://durus.ysfdurak.com/",
       "repo": "ysfdurak/durus-ergonomi",
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Sade menü, adım adım analiz ve tek sayfa formlar yayında; sağ ve sol kol ayrı kaydediliyor. Windows sürümü (2.0.12) tarayıcıyla eşit; Türkçe ve İngilizce",
         "en": "Simpler menu, step-by-step analysis and one-page forms are live; right and left arm are recorded separately. The Windows version (2.0.12) matches the browser; in Turkish and English"
@@ -82,7 +82,7 @@
       "yayinda": true,
       "canli_url": "https://ivme.ysfdurak.com/",
       "repo": "ysfdurak/ivme-oneri-kaizen",
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "2.3.0: kazanç iki onayla kesinleşiyor, acil güvenlik riski öneriden ayrılıyor, ekip lideri bilgisayarı olmayan çalışan adına öneri girebiliyor. Türkçe ve İngilizce canlı demo",
         "en": "2.3.0: gains need two approvals, urgent safety risks are separated from suggestions, and a team leader can enter a suggestion for someone without a computer. Live demo in Turkish and English"
@@ -104,7 +104,7 @@
       "yayinda": true,
       "canli_url": "https://pusula.ysfdurak.com/",
       "repo": "ysfdurak/pusula-is-takip",
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "0.8.3: kimin neyi görüp değiştirebileceği yeniden düzenlendi ve yetki geçmişi eklendi; Claude’da “Benim panom” soru yazmadan açılıyor, aynı iş yanlışlıkla iki kez açılmıyor",
         "en": "0.8.3: who can see and change what was reworked, with a permission history; in Claude, “My board” opens without typing a question and the same task is no longer created twice by accident"
@@ -126,7 +126,7 @@
       "yayinda": true,
       "canli_url": "https://aday.ysfdurak.com/",
       "repo": "ysfdurak/aday_atolyesi",
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "0.25.0: değerlendirici adayın kimliğini takma addan ya da dosyadan çıkaramıyor, kimse kendi teslimini puanlayamıyor",
         "en": "0.25.0: evaluators can no longer work out who a candidate is from the alias or the file, and nobody can score their own submission"
@@ -148,7 +148,7 @@
       "yayinda": true,
       "canli_url": "https://kesit.ysfdurak.com/",
       "repo": "ysfdurak/kesit-sql",
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yeni dersler: Power BI’da Fabric Apps, Python’da Python 3.15, SQL’de DuckDB 2.0. İki sekmede çalışınca ilerleme artık kaybolmuyor. Yeni adres: kesit.ysfdurak.com",
         "en": "New lessons: Fabric Apps in Power BI, Python 3.15 in Python, DuckDB 2.0 in SQL. Progress is no longer lost when two tabs are open. New address: kesit.ysfdurak.com"
@@ -170,7 +170,7 @@
       "yayinda": true,
       "canli_url": "https://ingilizce-atolyesi.ysfdurak.com/",
       "repo": "ysfdurak/ingilizce-ogrenme-atolyesi",
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yayında; iki sekmede çalışınca ilerleme artık kaybolmuyor. Tek tekrar sistemi, Tekrar → Yeni → Cümle kur → Ünite → Uygula günlük planı ve YDS/YÖKDİL süre ve puan tahmini var",
         "en": "Live; progress is no longer lost when two tabs are open. One shared review system, a Review → New → Make a sentence → Unit → Apply daily plan, and YDS/YÖKDİL timing and score estimates"
@@ -193,7 +193,7 @@
       "yayinda": true,
       "canli_url": "https://diyalog.ysfdurak.com/",
       "repo": "ysfdurak/diyalog-atolyesi",
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Canlı (0.1.8): suçlayan soruları daha iyi yakalıyor, İSG eğitimi senaryosu yeni yönetmeliğe göre güncellendi. 166 senaryo, 5 sektör, Türkçe ve İngilizce",
         "en": "Live (0.1.8): better at spotting blaming questions, and the safety-training scenario follows the new regulation. 166 scenarios, 5 sectors, Turkish and English"
@@ -213,10 +213,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Giriş ve roller eklendi: çalışan yalnız kendi çağrısını, ekip lideri ekibini, yönetici hepsini görüyor. Çağrı yönlendirme ve kişiye bağımlılık riski örnek veriyle denenebilir; Türkçe ve İngilizce",
-        "en": "Sign-in and roles added: employees see only their own calls, team leaders their team, admins everything. Call routing and key-person risk can be tried with sample data; in Turkish and English"
+        "tr": "Yayında (1.3.0): Arıza Defteri dökümünü okuyor; bağlantı kopunca aynı çağrı iki kez açılmıyor. Çalışan yalnız kendi çağrısını, ekip lideri ekibini, yönetici hepsini görüyor; Türkçe ve İngilizce",
+        "en": "Live (1.3.0): reads Arıza Defteri exports, and a dropped connection no longer opens the same call twice. Employees see only their own calls, team leaders their team, admins everything; in Turkish and English"
       },
       "ozel_not": "Usta adı kesinleşmedi. Site proje sayfası pilot bitince eklenecek.",
       "repo": "ysfdurak/emanet"
@@ -233,13 +233,13 @@
       },
       "durum": "gelistiriliyor",
       "kume": "operasyon",
-      "yayinda": true,
+      "yayinda": false,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
         "tr": "Yapım aşamasında",
         "en": "Being built"
       },
-      "ozel_not": ""
+      "ozel_not": "Listeden kaldırıldı (25 Aralık 2026)."
     },
     {
       "id": "termin-olasiligi",
@@ -253,7 +253,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-21",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yayında (0.3.4): olasılık eğrisi Claude’da soru yazmadan açılıyor, süre girilmeden tarih verilmiyor, büyük projeler Claude’da daha kısa yanıtlanıyor",
         "en": "Live (0.3.4): the probability curve opens in Claude without typing a question, no date is given until durations are entered, and large projects get shorter answers in Claude"
@@ -317,7 +317,7 @@
       "durum": "canli",
       "yayinda": true,
       "repo": "ysfdurak/butce-sapmasi-rapor-otomasyonu",
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yeni: kaynak dosyalar rapordan ayrılmadan önizleniyor; eksik veri varsa açıkça söyleniyor; sapma kartında “aleyhte” ve “lehte” yazıyor",
         "en": "New: source files can be previewed without leaving the report; missing data is stated openly; the variance card says “unfavourable” or “favourable”"
@@ -360,7 +360,7 @@
       "yayinda": true,
       "canli_url": "https://sirdas.ysfdurak.com/",
       "repo": "ysfdurak/sirdas",
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yayında (1.3.4): Office dosyalarının gizli parçalarından ve dışarı istek atan formüllerden sızıntı yolları kapatıldı, ad tanıma 742 yaygın ada çıktı. Excel eklentisi var; eski adı Örtü",
         "en": "Live (1.3.4): leak paths through hidden parts of Office files and formulas that call out were closed, and name detection now knows 742 common names. Excel add-in available; formerly called Örtü"
@@ -377,15 +377,16 @@
         "tr": "Eldeki tablodan hazır pano ve grafikler üretir; aynı formattaki Excel dosyalarını birleştirir. Excel eklentisi olarak, sık kullanılan formüllerdeki eşleşme hatalarını (boşluk, Türkçe karakter) bulup düzeltmeyi de önerir.",
         "en": "Builds ready-made dashboards and charts from a table and merges same-format Excel files. As an Excel add-in it also finds and offers to fix lookup mismatches (spaces, Turkish characters) in common formulas."
       },
-      "durum": "gelistiriliyor",
+      "durum": "pilot",
       "kume": "veri",
       "yayinda": true,
-      "son_guncelleme": "2026-12-02",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "HTML sürümü ve Excel eklentisi birlikte geliştiriliyor; ikisi aynı çıktıyı verir, Windows Excel'de deneniyor",
-        "en": "HTML version and Excel add-in developed together with identical output; being tested in Windows Excel"
+        "tr": "Pilot: Excel raporunu olduğu gibi okuyup tek sayfalık yönetici özeti çıkarıyor, tutmayan toplamı hücresiyle söylüyor. Tarayıcı sürümü ve Excel eklentisi (1.2.0) birlikte deneniyor; Türkçe ve İngilizce",
+        "en": "Pilot: reads an Excel report as it is, turns it into a one-page management summary and points to the cell where a total does not add up. The browser version and the Excel add-in (1.2.0) are being tested together; in Turkish and English"
       },
-      "ozel_not": ""
+      "ozel_not": "",
+      "repo": "ysfdurak/otopano"
     },
     {
       "id": "wdl",
@@ -400,12 +401,13 @@
       "durum": "gelistiriliyor",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-22",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Mal kabulden yüklemeye bütün operasyonları aynı saatte çalıştıran Günlük Akış ile klasik, sorter ve AS/RS yapılarını karşılaştıran ekran eklendi. 3B depo görünümüyle birlikte geliştiriliyor",
         "en": "Added Daily Flow, which runs all operations from receiving to loading on one clock, and a screen comparing classic, sorter and AS/RS concepts. Being developed together with the 3D warehouse view"
       },
-      "ozel_not": ""
+      "ozel_not": "",
+      "repo": "ysfdurak/warehouse-decision-lab"
     },
     {
       "id": "sorter-studio",
@@ -481,7 +483,7 @@
       "durum": "canli",
       "kume": "veri",
       "yayinda": true,
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yayında (1.4.2): raporun okunamayan bir parçası varsa silinecek measure önermiyor, bunu açıkça söylüyor. Temizle ve Belgele modları; PBIX dosyalarını tarayıcıda okuyor",
         "en": "Live (1.4.2): if part of a report cannot be read it says so and suggests no measures to delete. Clean up and Document modes; reads PBIX files in the browser"
@@ -544,7 +546,7 @@
       "kume": "yan",
       "yayinda": true,
       "repo": "ysfdurak/kivilcim-zihin-oyunlari",
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Tamamlandı (50 oyun), Türkçe ve İngilizce; telefonda açılış yaklaşık 7 saniyeden 2 saniyenin altına indi. Yeni adres: kivilcim.ysfdurak.com",
         "en": "Complete (50 games), in Turkish and English; opening on a phone went from about 7 seconds to under 2. New address: kivilcim.ysfdurak.com"
@@ -606,10 +608,10 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-19",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Pilot: Nabız ve Arıza Defteri’nde kontrol listeleri ve ekipman bilgileri artık ekrandan düzenleniyor, arıza panosu süzülebiliyor, 6 haftalık bakım takvimi eklendi. Nabız Analiz ile birlikte kendi sunucumda, Türkçe ve İngilizce",
-        "en": "Pilot: in Nabız and Arıza Defteri, checklists and equipment data can now be edited on screen, the failure dashboard can be filtered, and a 6-week maintenance calendar was added. Runs with Nabız Analiz on my own server, in Turkish and English"
+        "tr": "Pilot (Nabız 0.5.0, Arıza Defteri 0.8.0): reddedilen onarım aynı arızayı yeniden açıyor, bağlantı kesilince bildirim kaybolmuyor, vardiya saatleri ayarlanabiliyor. Nabız Analiz ile birlikte kendi sunucumda, Türkçe ve İngilizce",
+        "en": "Pilot (Nabız 0.5.0, Arıza Defteri 0.8.0): a rejected repair reopens the same failure, reports are not lost when the connection drops, and shift hours are adjustable. Runs with Nabız Analiz on my own server, in Turkish and English"
       },
       "ozel_not": "Uygulama adı (Nabız) kesinleşmedi.",
       "canli_url": "https://nabiz.ysfdurak.com/",
@@ -630,8 +632,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Pilot: Türkiye’de kullanılan Fine-Kinney tablosu ve Ayarlar ekranı eklendi, anonim ramak kala bildirimi kimliği ele vermiyor; İSG uzmanı onayı bekleniyor",
-        "en": "Pilot: the Fine-Kinney table used in Turkey and a Settings screen were added, and anonymous near-miss reports do not reveal who sent them; awaiting review by an occupational safety expert"
+        "tr": "Pilot (0.8.0): risk kaydı düzeltilebiliyor ya da geçersiz işaretleniyor, yanlış işlenen bildirim geri alınıyor, bildirim sayfası bağlantı yokken de açılıyor; İSG uzmanı onayı bekleniyor",
+        "en": "Pilot (0.8.0): risk records can be corrected or marked invalid, a wrongly processed report can be undone, and the report page opens even without a connection; awaiting review by an occupational safety expert"
       },
       "canli_url": "https://kalkan.ysfdurak.com/",
       "repo": "ysfdurak/kalkan"
@@ -669,10 +671,10 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Pilot: dolap sayımı artık kör sayım; beklenen liste gösterilmiyor, her ekipman okutuluyor. Saha ve İK/İSG görüşü bekleniyor",
-        "en": "Pilot: cabinet counts are now blind counts; the expected list is hidden and every item is scanned. Awaiting feedback from the floor and HR/safety"
+        "tr": "Pilot (0.7.0): ekipman etiket okuyucuyla da açılıyor, yetki belgesi iptal edilebiliyor, vardiya saatleri ayarlanabiliyor. Dolap sayımı kör sayım. Saha ve İK/İSG görüşü bekleniyor",
+        "en": "Pilot (0.7.0): equipment can also be opened with a label scanner, certificates can be revoked and shift hours are adjustable. Cabinet counts are blind counts. Awaiting feedback from the floor and HR/safety"
       },
       "canli_url": "https://zimmet.ysfdurak.com/",
       "repo": "ysfdurak/zimmet"
@@ -692,8 +694,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
-        "tr": "Kapsam belgesi hazırlandı",
-        "en": "Scope document drafted"
+        "tr": "Fikir aşamasında",
+        "en": "At the idea stage"
       }
     },
     {
@@ -711,8 +713,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
-        "tr": "Kapsam belgesi hazırlandı",
-        "en": "Scope document drafted"
+        "tr": "Fikir aşamasında",
+        "en": "At the idea stage"
       }
     },
     {
@@ -746,12 +748,13 @@
       },
       "durum": "fikir",
       "kume": "ekip",
-      "yayinda": true,
+      "yayinda": false,
       "son_guncelleme": "2026-11-26",
       "durum_notu": {
         "tr": "Kapsam belgesi hazırlandı",
         "en": "Scope document drafted"
-      }
+      },
+      "ozel_not": "Listeden kaldırıldı (25 Aralık 2026)."
     },
     {
       "id": "tesvik-laboratuvari",
@@ -765,7 +768,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yayında: kural ve çalışan tipi ayarları tarayıcıda saklanıyor, iki sekmede taslak kaybolmuyor; sonuç cümlesi bunun bir model çıktısı olduğunu söylüyor",
         "en": "Live: rule and worker-type settings are kept in the browser and drafts survive two open tabs; the result sentence says it is a model output"
@@ -786,7 +789,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-20",
+      "son_guncelleme": "2026-12-24",
       "durum_notu": {
         "tr": "Yayında (0.8.2): sekiz SQL diyalekti, 40 SQL ve 8 Power BI model kuralı, VS Code eklentisi. Hesaplanamayan sonuç boş liste yerine “hesaplanamadı” diye yazılıyor",
         "en": "Live (0.8.2): eight SQL dialects, 40 SQL and 8 Power BI model rules, a VS Code extension. What cannot be computed is now marked as such instead of showing an empty list"
@@ -830,8 +833,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Yayında (0.7.1): kargo süreleri ve İK ücretleri resmî ölçülere göre ayarlandı, ekip büyüklükleri gerçekçi; büyük İK verisi 85 yerine 8 saniyede üretiliyor",
-        "en": "Live (0.7.1): delivery times and HR pay are tuned to official figures and team sizes are realistic; a large HR dataset now takes 8 seconds instead of 85"
+        "tr": "Yayında (0.8.0): depo verisine mola, ürün kodu ve koridor sırası eklendi, 2027 asgari ücreti tabloya girdi; büyük İK verisi 85 yerine 8 saniyede üretiliyor",
+        "en": "Live (0.8.0): warehouse data now includes breaks, product codes and aisle order, and the 2027 minimum wage was added; a large HR dataset takes 8 seconds instead of 85"
       },
       "proje": "sentetik-veri-atolyesi",
       "canli_url": "https://sentetik.ysfdurak.com/",
