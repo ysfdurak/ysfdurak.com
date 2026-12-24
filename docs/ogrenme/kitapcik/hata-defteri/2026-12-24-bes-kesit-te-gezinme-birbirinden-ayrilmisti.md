@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Kullanıcı önceki/sonraki ders ve ana sayfa geçişi var mı diye sorunca beşi telefon boyutunda açılıp karşılaştırıldı.
 **Düzeltme:** Sol üstte "‹ Kesit", her dersin sonunda Önceki/Sonraki, alt menüde uygulamanın adı; ortak dosya `ortak-gezinme.js`.
 **Kural:** Aynı aileden uygulamalarda ortak düğmeler listelenir ve hepsinde aynı testle aranır.
-**Koruma:** `tests/ortak-sozluk.cjs` beş depoda her PR'da bu metinleri arar; `tests/gezinme/gezinme.py` düğmelere gerçekten basar.
+**Koruma:** `tests/ortak-sozluk.cjs` beş depoda her PR'da bu metinleri arar; `ysfdurak.github.io/tests/gezinme/gezinme.py` düğmelere gerçekten basar.
 **Türdeş:** Beş uygulamanın hepsi düzeltildi.
 **Anahtar:** ortak gezinme, önceki ders, sonraki ders, ana sayfa, tutarlılık

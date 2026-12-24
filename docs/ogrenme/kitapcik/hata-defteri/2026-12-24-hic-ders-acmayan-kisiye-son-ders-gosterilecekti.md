@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Biten dersten sonraki kart sınanırken beklenmeyen ders adı görüldü.
 **Düzeltme:** Son ders ilk ders ise ve cevap yoksa kart devam düğmesi göstermez.
 **Kural:** Kayıttaki değer kullanıcının yaptığı iş sayılmadan önce o alanın başlangıç değerine bakılır.
-**Koruma:** `tests/gezinme/gezinme.py`: beş uygulamaya girip çıkan kişide "Devam et" çıkarsa kırmızı.
+**Koruma:** `ysfdurak.github.io/tests/gezinme/gezinme.py`: beş uygulamaya girip çıkan kişide "Devam et" çıkarsa kırmızı.
 **Türdeş:** Beş uygulama aynı testle denendi; yalnız İstatistik'te vardı.
 **Anahtar:** başlangıç değeri, varsayılan, son ders, ilk ziyaret
