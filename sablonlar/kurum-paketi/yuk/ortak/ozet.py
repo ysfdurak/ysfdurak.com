@@ -114,14 +114,16 @@ for p in yuklu:
         elif o["p95_ms"] > P95_SINIRI:
             satirlar += [f"**YÜKTE YAVAŞLIK · {p}:** p95 {o['p95_ms']} ms (sınır {P95_SINIRI} ms).", ""]
             sorun.append(f"p95 {o['p95_ms']} ms")
-        # Sistematik hata: bir uçta sanal kullanıcıların yarısından çoğu hata alıyorsa oran %1'in altında kalsa da her
-        # kullanıcının geçtiği bir adım bozuktur (Nabız kurum, 17-23 Aralık: açılışta 1000/1000 kullanıcıya 401, %0,6;
-        # eşik altı olduğu için yedi gece hiç bildirilmedi).
+        # Tekrarlı hata: bir uçta sanal kullanıcıların %5'inden çoğu hata alıyorsa oran %1'in altında kalsa da bir adım
+        # bozuktur. Nabız kurum, 17-23 Aralık: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece bildirilmedi. Diyalog,
+        # 24 Aralık: yer dolunca okunan oturum siliniyordu, ilk soruda 223 kullanıcıya 404 (%0,13); "yarısından çoğu"
+        # eşiği bunu da kaçırırdı. Gece testlerinde (22-24 Aralık) bunlar dışında hiçbir uçta hata yoktu.
         for uc, n, h in hatali:
-            if n >= o["kullanici"] / 2:
-                satirlar += [f"**SİSTEMATİK HATA · {p}:** `{uc}` {n} hata ({json.dumps(h)}), {o['kullanici']} sanal kullanıcının "
-                             "yarısından çoğu. Oran sınırın altında olsa da her kullanıcının geçtiği adım bozuk.", ""]
-                sorun.append(f"{uc} sistematik {n} hata")
+            if n >= max(10, o["kullanici"] / 20):
+                tur = "SİSTEMATİK HATA" if n >= o["kullanici"] / 2 else "TEKRARLI HATA"
+                satirlar += [f"**{tur} · {p}:** `{uc}` {n} hata ({json.dumps(h)}), {o['kullanici']} sanal kullanıcının "
+                             f"%{n * 100 // o['kullanici']}'i. Oran sınırın altında olsa da bir adım bozuk.", ""]
+                sorun.append(f"{uc} {tur.split()[0].lower()} {n} hata")
         if sorun:
             onceki = (S / f"hatali-{p}.txt").read_text() if (S / f"hatali-{p}.txt").exists() else ""
             (S / f"hatali-{p}.txt").write_text((onceki.strip() + "; " if onceki.strip() else "") + ", ".join(sorun) + "\n")

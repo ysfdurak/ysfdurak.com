@@ -179,6 +179,13 @@ class YukteHata(unittest.TestCase):
         daginik = {"POST /api/kaydet": {"n": 900, "p50_ms": 1, "p95_ms": 2, "hata": {"400": 31}, "ret": 0}}
         self.assertEqual(self.isaretler(0.0003, uclar=daginik), [], "birkaç kullanıcıya düşen rastgele hata sistematik değildir")
 
+    def test_kullanicilarin_yuzde_besine_dusen_hata_kirmizi(self):
+        """Diyalog, 24 Aralık 2026: ilk soruda 223/1000 kullanıcıya 404 (%0,13). "Yarısından çoğu" eşiğinin altında kalıyordu."""
+        uc = {"POST /api/oturum/soru": {"n": 21000, "p50_ms": 1, "p95_ms": 2, "hata": {"404": 223}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0013, uclar=uc), ["hatali-termin.txt"])
+        az = {"POST /api/oturum/devam": {"n": 900, "p50_ms": 1, "p95_ms": 2, "hata": {"404": 9}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0001, uclar=az), [], "on kullanıcıdan azına düşen hata gürültü sayılır")
+
     def test_calistir_isareti_okuyup_kirmizi_biter(self):
         kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
         self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
