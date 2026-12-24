@@ -273,7 +273,8 @@ if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
   # Ajan hemen açılır ama yalnız hazırlık yapar (senaryonun hazirla()'sı: demo alanını yük doldurmadan ayırır), sonra YAYILMA bekler
   ( echo "Ajan hazırlığı: $(date +%T), deneme $YAYILMA sn sonra ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
     PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
-      --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --bekle "$YAYILMA" --sure $(( YAYILMA * 2 )) > "$SONUC/ajan.txt" 2>&1
+      --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --bekle "$YAYILMA" --sure $(( YAYILMA * 2 )) \
+      --ret "$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$HEDEF")" > "$SONUC/ajan.txt" 2>&1
     echo $? > "$SONUC/ajan-kod.txt" ) &
   AJAN_PID=$!
 fi

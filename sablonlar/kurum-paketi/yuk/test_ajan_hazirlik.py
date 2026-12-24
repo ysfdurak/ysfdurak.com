@@ -73,5 +73,95 @@ class Hazirlik(unittest.TestCase):
         self.assertNotIn('sleep "$YAYILMA"', s)
 
 
+class IsKuraliReddi(unittest.TestCase):
+    """Diyalog, 23 Aralık 2026 gecesi: 1000 sanal kullanıcı açık oturum sınırını doldurdu; sunucu ajanın oturum isteğine
+    doğru olarak 503 ve Türkçe ileti döndü. Ajan bunu tanımadığı için adım "tamamlanamadı" sayıldı, kapsam %75'e düştü
+    ve orta bulgu çıktı. Yük katmanının ret_alani kuralı ajana --ret ile verilir. Bu testler eski ajan.py'de kırmızı."""
+
+    def kur(self, ret="/api/oturum>@503"):
+        d = Path(tempfile.mkdtemp())
+        (d / "senaryo.py").write_text("ROLLER = {}\n", encoding="utf-8")
+        self.m = ajan_modulu()
+        return self.m.Ajan(argparse.Namespace(adres="http://127.0.0.1:1/", senaryo=str(d / "senaryo.py"), cikti=str(d / "cikti"),
+                                              anahtar="", etiket="", sure=600, bekle=0, personalar="gezgin", ret=ret))
+
+    class Sayfa:
+        def __init__(self, metin="Şu an çok fazla açık oturum var. Birkaç dakika sonra tekrar dene."):
+            self._ajan = {"konsol": [], "hata": [], "5xx": [], "ret": []}
+            self.metin = metin
+
+        def reload(self):
+            pass
+
+        def screenshot(self, path):
+            pass
+
+        def locator(self, _):
+            return types.SimpleNamespace(inner_text=lambda timeout=0: self.metin)
+
+    class Yanit:
+        def __init__(self, durum, yol="/api/oturum"):
+            self.status, self.url = durum, "http://127.0.0.1:1" + yol
+            self.request = types.SimpleNamespace(method="POST")
+
+    def adim(self, a, sayfa, davranis):
+        """davranis: her denemede ne olacağı ('ret' | 'zaman' | 'tamam')."""
+        sira = list(davranis)
+
+        def fn(s):
+            ne = sira.pop(0)
+            if ne == "ret":
+                a.yanit_kaydet(s, self.Yanit(503))
+            if ne != "tamam":
+                raise self.m.PwError("Timeout 30000ms exceeded. waiting for locator(\"textarea\")")
+        with mock.patch.object(self.m.time, "sleep", lambda s: None):
+            return a.adim(sayfa, "tam_oturum", fn, rol="pratik")
+
+    def test_kural_cozumu(self):
+        a = self.kur("/api/oturum>@503, /v1/durus>=409, /api/uc>tamam")
+        self.assertEqual(a.ret_kurallari, [("/api/oturum", 503), ("/v1/durus", 409)])
+        self.assertEqual(self.kur("").ret_kurallari, [])
+
+    def test_ret_yaniti_5xx_sayilmaz(self):
+        a, s = self.kur(), self.Sayfa()
+        a.yanit_kaydet(s, self.Yanit(503))
+        a.yanit_kaydet(s, self.Yanit(503, "/api/rapor"))
+        self.assertEqual(s._ajan["ret"], ["503 POST /api/oturum"])
+        self.assertEqual(s._ajan["5xx"], ["503 POST /api/rapor"])   # kurala uymayan 503 yine sunucu hatası
+
+    def test_retten_sonra_yeniden_dener_gecerse_kapsamda(self):
+        a = self.kur()
+        self.assertTrue(self.adim(a, self.Sayfa(), ["ret", "tamam"]))
+        self.assertEqual((a.planlanan, a.tamamlanan, a.reddedilen), (1, 1, []))
+
+    def test_iki_kez_ret_kapsamdan_dusulur_bulgu_olmaz(self):
+        a = self.kur()
+        self.assertFalse(self.adim(a, self.Sayfa(), ["ret", "ret"]))
+        self.assertEqual((a.planlanan, a.tamamlanan), (0, 0))
+        self.assertEqual(a.reddedilen, ["pratik/tam_oturum"])
+        self.assertEqual(a.takilan, {})
+        self.assertEqual(a.bulgular, [])
+
+    def test_ret_olmayan_zaman_asimi_eskisi_gibi_sayilir(self):
+        a = self.kur()
+        self.assertFalse(self.adim(a, self.Sayfa(), ["zaman"]))
+        self.assertEqual((a.planlanan, a.tamamlanan), (1, 0))
+        self.assertIn("pratik/tam_oturum", a.takilan)
+
+    def test_kural_verilmezse_503_ret_sayilmaz(self):
+        a = self.kur("")
+        self.assertFalse(self.adim(a, self.Sayfa(), ["ret"]))
+        self.assertEqual((a.planlanan, a.tamamlanan), (1, 0))
+
+    def test_retteki_ham_metin_bulgudur(self):
+        a = self.kur()
+        self.adim(a, self.Sayfa(metin="Internal Server Error"), ["ret", "ret"])
+        self.assertTrue(any("ham teknik metin" in b["baslik"] for b in a.bulgular), a.bulgular)
+
+    def test_gece_testi_ret_kuralini_ajana_verir(self):
+        s = (BURASI / "ortak" / "calistir.sh").read_text(encoding="utf-8")
+        self.assertRegex(s, r'ajan\.py".*\n.*\n\s*--ret "\$\(q .*ret_alani')
+
+
 if __name__ == "__main__":
     unittest.main()
