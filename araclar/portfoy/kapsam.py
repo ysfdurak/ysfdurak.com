@@ -10,7 +10,7 @@ Kaynak: araclar/portfoy/envanter.json (tek envanter). Denetlenen listeler:
   worker   → istemci + depoda k6/yük iş akışı + ajan (depoda)
   vps      → istemci (arayüzü varsa) + ortak yük testi kaydı (projeler.json) + depoda tests/yuk/senaryo.py,
              veri tutuyorsa sunucu/yedek.sh'te (pusula ve postgres ayrı yollarla)
-Depoların içine de bakılır (--depolar <klasör>, klonlanmış depolar): SECURITY.md, DURUM.md, dependabot.yml,
+Depoların içine de bakılır (--depolar <klasör>, klonlanmış depolar): SECURITY.md, DURUM.md, dependabot.yml, PR'da ortak kurallar,
 'depo' diye yazılan ajan ve yük dosyaları. --hesap <dosya>: hesaptaki depo adları (satır başına bir); envantere
 girmemiş depo bulgu olur (yeni depo açıldı, hiçbir taramaya girmedi).
 
@@ -103,6 +103,10 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
             gerek("security", var("SECURITY.md") or var(".github", "SECURITY.md"), "SECURITY.md yok")
             gerek("durum", var("DURUM.md"), "DURUM.md yok")
             gerek("dependabot", var(".github", "dependabot.yml"), "dependabot.yml yok")
+            if depo != "ysfdurak.com":
+                # 24 Aralık 2026: ortak kurallar yalnız haftalık, birleştikten sonra koşuyordu; PR'da koşturan çağıran iş akışı
+                gerek("kurallar", portfoy_kurallari(d), "PR'da ortak kurallar koşmuyor: .github/workflows/portfoy-kurallari.yml "
+                      "(çağıran örneği ysfdurak.com/.github/workflows/portfoy-kurallari.yml başında)")
             if (b.get("kurum") or {}).get("durum") == "hazir":
                 # Rehber kökte, kurulum/ ya da docs/ altında olabilir (Sorgu Haritası docs/KURULUM.md kullanır).
                 kurulum = [f for k in ("", "kurulum", "docs") if os.path.isdir(os.path.join(d, k))
@@ -131,6 +135,13 @@ def denetle(envanter, depo_klasoru=None, hesap=None, bugun=None, tum_envanter=Tr
     for depo in sorted(depolar_txt - set(envanter)) if tum_envanter else []:
         bul(depo, "envanter", "güvenlik listesinde var ama envanterde yok")
     return bulgular
+
+
+def portfoy_kurallari(d):
+    """Depoda ortak portföy kurallarını (ysfdurak.com portfoy-kurallari.yml) PR'da çağıran bir iş akışı var mı?"""
+    k = os.path.join(d, ".github", "workflows")
+    return os.path.isdir(k) and any("portfoy-kurallari.yml" in open(os.path.join(k, f), encoding="utf-8", errors="ignore").read()
+                                    for f in os.listdir(k) if f.endswith((".yml", ".yaml")))
 
 
 def ekran_yolu(d):

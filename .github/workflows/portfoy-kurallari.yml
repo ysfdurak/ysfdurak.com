@@ -1,0 +1,43 @@
+# Portföy kuralları PR'da (24 Aralık 2026): ortak tarama kurallarını (araclar/guvenlik/tara.py) her projenin PR'ında
+# koşturur; PR'ın eklediği yeni orta/YÜKSEK bulgu kırmızıdır, tabandaki eski bulgular durdurmaz (haftalık taramada kalır).
+# Neden: hata defterinde "bütün projelere uygulanır" kayıtların korumaları tek projede kalıyordu; ortak kural haftada bir,
+# birleştikten sonra koşuyordu ve aynı hata kardeş projede yeniden yazılıyordu. Kaynak: araclar/guvenlik/pr_tara.py
+# Projelerde çağıran iş akışı (.github/workflows/portfoy-kurallari.yml):
+#   name: Portföy kuralları
+#   on: { pull_request: {} }
+#   permissions: { contents: read }
+#   concurrency: { group: "portfoy-kurallari-${{ github.ref }}", cancel-in-progress: true }
+#   jobs: { kurallar: { uses: ysfdurak/ysfdurak.com/.github/workflows/portfoy-kurallari.yml@main } }
+# Kapsam: araclar/portfoy/kapsam.py çağıran iş akışı olmayan depoyu bulgu sayar (aylık portföy turunda karar olur).
+name: Portföy kuralları (ortak)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  kurallar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ${{ github.event.repository.name }}
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: ysfdurak/ysfdurak.com
+          path: _ortak
+          sparse-checkout: |
+            araclar
+            sablonlar
+            docs
+      - name: Yeni bulgu var mı (yalnız bu PR'ın ekledikleri)
+        env:
+          AD: ${{ github.event.repository.name }}
+          TABAN: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -o pipefail
+          python3 _ortak/araclar/guvenlik/pr_tara.py "$AD" "$TABAN" | tee -a "$GITHUB_STEP_SUMMARY"

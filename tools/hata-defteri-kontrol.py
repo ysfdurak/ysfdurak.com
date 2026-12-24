@@ -17,6 +17,12 @@ Denetlenen:
      bulundu ve hangi PR'la düzeltildi; ya da "yok: <neden>" (yalnız bu projeye özgü). Neden (19 Aralık 2026): "kural
      genelse türdeşlerde aynı gün ara" becerideydi ama denetlenmiyordu; defterde 35 tekrar kaydı birikti, Arıza Defteri'nin
      "sentetik" düzeltmesi Nabız Analiz'de aranmamıştı.
+  8. (25 Aralık 2026'dan sonraki kayıtlar) Etiketi uygulanir=hepsi olan kaydın koruması bütün projelere ulaşır: bu
+     depodaki ortak bir yolu (araclar/, sablonlar/, sunucu/, tools/, scripts/, .github/; ör. tara.py kuralı, ortak yük
+     testi, ortak ekran testi) gösterir ya da "ortak: yok: <neden>" yazar. Neden (24 Aralık 2026): 17-24 Aralık
+     kayıtlarının 693'ü "bütün projelere uygulanır" idi, 571'inin koruması tek projede kaldı; Türdeş taraması o günkü
+     kodu arıyor, kardeş projede sonra yazılan kod korumasız kalıyordu. Ortak kurallar artık her projenin PR'ında da
+     koşar (.github/workflows/portfoy-kurallari.yml, araclar/guvenlik/pr_tara.py).
 Çalıştırma: python3 tools/hata-defteri-kontrol.py [--canli [--yerel /home/claude] [--hepsi] [--taban]]
 """
 import os
@@ -29,6 +35,8 @@ from hata_defteri_etiket import ARSIV_SON, DEFTER, defter_metni, denetle_dosyala
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OTOMATIK = re.compile(r'test|tara\.py|\.ya?ml|\.sh\b|\.py\b|\.mjs\b|CI\b', re.I)
 TURDES_BASLANGIC = '2026-12-20'
+ORTAK_BASLANGIC = '2026-12-25'
+ORTAK_KORUMA = re.compile(r'`(?:araclar|sablonlar|sunucu|tools|scripts|\.github)/|ortak:\s*yok:', re.I)
 TARIH = re.compile(r'tarih=(\d{4}-\d{2}-\d{2})')
 BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
 
@@ -51,6 +59,11 @@ def denetle(metin, gecerli_proje=None):
         if not koruma:
             hatalar.append(f'{baslik}: **Koruma:** satırı yok (otomatikleşmiyorsa nedenini Koruma satırına yaz)')
             continue
+        etiket = parca.split('\n', 2)[1] if '\n' in parca else ''
+        if tarih and tarih.group(1) >= ORTAK_BASLANGIC and re.search(r'uygulanir=[^·]*\bhepsi\b', etiket) \
+                and not ORTAK_KORUMA.search(koruma.group(1)):
+            hatalar.append(f'{baslik}: uygulanir=hepsi ama koruma tek projede: ortak bir kural göster (ör. araclar/guvenlik/tara.py, '
+                           'her projenin PR\'ında koşar) ya da Koruma satırına "ortak: yok: <neden>" yaz')
         if '(tekrar)' in baslik and not OTOMATIK.search(koruma.group(1)):
             hatalar.append(f'{baslik}: tekrar eden hatanın koruması otomatik değil (test, betik, tarama ya da iş akışı göster)')
         for yol in BU_DEPO.findall(koruma.group(1)):
