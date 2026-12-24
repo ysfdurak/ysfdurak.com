@@ -86,7 +86,7 @@ Sırdaş yapay zekâya göndermeden önce tablo, belge ve metinde seçtiğin de�
 ## Ürün kararları
 
 ### Yapay zekâ kullanmadan tespit
-**Ne işe yarar:** Telefon, IBAN, kimlik no ve ad kural ve listeyle bulunur. Aynı metin her seferinde aynı sonucu verir. Ölçüm setinde kolay yazılışların tamamı, zorların %94'ü bulundu.
+**Ne işe yarar:** Telefon, IBAN, kimlik no ve ad kural ve listeyle bulunur. Aynı metin her seferinde aynı sonucu verir. Ölçüm setinde kolay yazılışların tamamı, zorların %89'u, insanların formda yazdığı gibi yazılanların %86'sı bulundu. Kendi verinde beklemen gereken sonuncusudur.
 **Alternatifler:** Yapay zekâyla bulmak: nadir adları daha iyi yakalayabilirdi, ama veriyi yine dışarı göndermek gerekirdi.
 **Anahtar:** kural ve liste, tekrarlanabilir, nadir ad kaçabilir
 

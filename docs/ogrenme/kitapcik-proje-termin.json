@@ -58,7 +58,7 @@
           ],
           [
             "Test",
-            "82"
+            "88"
           ]
         ]
       },
@@ -939,12 +939,12 @@
       "id": "pt-projeler-termin-17",
       "tur": "yaz",
       "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var. Dikkat: \"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.",
+      "cevap": "Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 88 test ve bir tarayıcı denemesi var. MS Project listesi de alınır; tek süreden iyimser ve kötümser aralık önerilir, kullanıcı değiştirir. Dikkat: \"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.",
       "ozet": {
         "konu": "Testler ve sınırlar",
-        "arka": "**Ne işe yarar:** Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var.\n\n**Dikkat:** \"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.",
+        "arka": "**Ne işe yarar:** Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 88 test ve bir tarayıcı denemesi var. MS Project listesi de alınır; tek süreden iyimser ve kötümser aralık önerilir, kullanıcı değiştirir.\n\n**Dikkat:** \"Devam eden\" iş için kalan gün girilemez. Bir kişinin yarım kapasitesi yazılamaz. Bayram listesi 2030'da biter. Gerçek bir şirket projesiyle geri test yapılmadı.",
         "nerede": "",
-        "ne": "Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 82 test ve bir tarayıcı denemesi var.",
+        "ne": "Hesap, ayrı yazılmış bir Python simülasyonuyla ±0,2 gün içinde tutuyor. 88 test ve bir tarayıcı denemesi var. MS Project listesi de alınır; tek süreden iyimser ve kötümser aralık önerilir, kullanıcı değiştirir.",
         "olay": "",
         "kok": "",
         "yakalama": "",

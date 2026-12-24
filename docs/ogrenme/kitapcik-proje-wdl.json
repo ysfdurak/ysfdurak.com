@@ -42,7 +42,7 @@
         "sayilar": [
           [
             "Kural",
-            "230 (43 onaylı, 170 geçici, 17 açık)"
+            "231 (43 onaylı, 171 geçici, 17 açık)"
           ],
           [
             "Ekran",
@@ -50,11 +50,11 @@
           ],
           [
             "Birim ve referans testi",
-            "159"
+            "162"
           ],
           [
             "MCP aracı",
-            "9 (salt okuma)"
+            "11 (salt okuma)"
           ]
         ]
       },
@@ -845,7 +845,7 @@
       "cevap": "Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.",
       "ozet": {
         "konu": "Konsept karşılaştırma",
-        "arka": "**Ne işe yarar:** Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.\n\n**Alternatifler:** Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.",
+        "arka": "**Ne işe yarar:** Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.\n\n**Alternatifler:** Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu, ama sorter fiyatı, hızı ve hat boyu ortak dosyadan gelir; WDL ön eleme yapar.",
         "nerede": "",
         "ne": "Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.",
         "olay": "",
@@ -856,7 +856,7 @@
         "koruma": "",
         "zaman": "",
         "nasil": "",
-        "alternatif": "Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.",
+        "alternatif": "Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu, ama sorter fiyatı, hızı ve hat boyu ortak dosyadan gelir; WDL ön eleme yapar.",
         "proje": "",
         "dikkat": "",
         "ekran": [
@@ -889,7 +889,7 @@
       "id": "pw-projeler-wdl-15a",
       "tur": "mulakatci",
       "soru": "Konsept karşılaştırma: başka hangi yollar var, neden bu?",
-      "cevap": "Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.",
+      "cevap": "Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu, ama sorter fiyatı, hızı ve hat boyu ortak dosyadan gelir; WDL ön eleme yapar.",
       "unite": "projeler-wdl",
       "bolum": "Ürün kararları",
       "anahtar": [

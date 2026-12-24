@@ -9,7 +9,7 @@ Pusula, operasyon ekiplerinin işini, sorumlusunu, terminini ve işi durduran en
 **Ne işe yarar:** Giriş yapan kişi önce kendi işini görür: geciken, bugün biten ve başlamış işler. Yeni iş tek satırla eklenir.
 **Ekran:** pusula/benim-panom.webp | Benim panom, Bugün sekmesi: hızlı iş ekleme satırı ve bugünün işi
 pusula/benim-panom-tel.webp | Aynı ekran telefonda; menü altta
-**Sayılar:** Yük testi = 1000 kişi (hata 0); Kaydetme = 55 ms (%95'i bundan hızlı); Test = 213 (birim ve sunucu); Claude aracı = 13 iş aracı (7 okur, 6 yazar)
+**Sayılar:** Yük testi = 1000 kişi (hata 0); Kaydetme = 55 ms (%95'i bundan hızlı); Test = 214 (birim ve sunucu); Claude aracı = 13 iş aracı (7 okur, 6 yazar)
 **Anahtar:** kendi işin önce, geciken, hızlı ekleme
 
 ## Ürün
@@ -107,7 +107,7 @@ pusula/benim-panom-tel.webp | Aynı ekran telefonda; menü altta
 **Anahtar:** gerçekçi kullanım, darboğaz, satır düzeni
 
 ### Testler ve sınırlar
-**Ne işe yarar:** 213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.
+**Ne işe yarar:** 214 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.
 **Dikkat:** Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.
 **Senaryo:** Mülakatçı "kodu yapay zekâ yazdıysa sen ne yaptın?" diyor. → Kuralları ben koydum: ilk termin, engel sahibi, arşiv süresi, Claude'a neyin kapalı olduğu. Yük testindeki kullanım düzenini de saha bilgimle verdim.
 **Anahtar:** pilot yok, tek çekirdek, kuralı kim koydu

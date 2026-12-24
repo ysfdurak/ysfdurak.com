@@ -106,6 +106,6 @@ Kıvılcım, kısa molalar için 50 zihin oyunu. Hesap istemez, reklam gösterme
 **Anahtar:** 50 oyun taraması, tekrar testi, iki sekme
 
 ### Sınırlar ve dürüst cevaplar
-**Ne işe yarar:** Sözcük listeleri küçük; dördüncü oturumda ilk çiftler geri gelir. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.
+**Ne işe yarar:** Sözcük listeleri büyüdü (558 sözcük, üç zorluk); Kelime Avı her düzeyde en az on oturum yeter. Cihazlar arası eşitleme yok. Yük testi yapılmadı, çünkü sunucuda çalışan bir program yok.
 **Senaryo:** Mülakatçı "bugün baştan yapsan neyi değiştirirdin?" diyor. → Daha az oyun yapar, her birini daha iyi dengelerdim. Sözcük listesinin kaç oturum yeteceğini de oyunu yazmadan önce hesaplardım.
 **Anahtar:** küçük liste, eşitleme yok, daha az oyun
