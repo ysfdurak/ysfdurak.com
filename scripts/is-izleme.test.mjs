@@ -57,10 +57,18 @@ test('takvimde olmayan zamanlanmış iş bulunur, sağlık kontrolü bilerek dı
   assert.equal(takvimdeYok(t, 'ysfdurak.com', '.github/workflows/saglik-kontrolu.yml'), false);
 });
 
-test('gerçek takvim okunur ve istatistik arşivini içerir', async () => {
+test('gerçek takvim okunur; istatistik arşivi takvimde değil, sunucuda koşar (24 Aralık 2026)', async () => {
   const { readFileSync } = await import('node:fs');
   const { takvimOku } = await import('./is-izleme-kural.mjs');
   const t = takvimOku(readFileSync(new URL('../sunucu/tetik/takvim.txt', import.meta.url), 'utf8'));
-  assert.ok(t.has('istatistik arsiv.yml'));
+  assert.ok(!t.has('istatistik arsiv.yml'));
   assert.ok(t.has('zimmet durum.yml'));
+});
+
+test('sunucudaki istatistik arşivi 2 günden eskiyse sorun (24 Aralık 2026)', async () => {
+  const { arsivBayatGun } = await import('./is-izleme-kural.mjs');
+  const simdi = Date.parse('2026-12-26T09:00:00Z');
+  assert.equal(arsivBayatGun('2026-12-25T21:50:00Z', simdi), 0);
+  assert.ok(arsivBayatGun('2026-12-23T21:50:00Z', simdi) > 2);
+  assert.equal(arsivBayatGun(undefined, simdi), Infinity);
 });

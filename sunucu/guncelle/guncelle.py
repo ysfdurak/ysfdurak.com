@@ -61,7 +61,8 @@ ALTYAPI = ('sunucu/altyapi/',)
 # Sunucuya kopyalanıp kurulan araçlar: değişince elle kurulum gerekir (kurulumları durdurmaz, haber verir)
 ELLE = ('sunucu/tetik/tetik.py', 'sunucu/nobetci.sh', 'sunucu/yedek.sh', 'sunucu/yedek-sifrele.sh',
         'sunucu/geri-yukleme-provasi.sh', 'sunucu/kurulum-guncelle.sh', 'sunucu/kurulum-tetik.sh',
-        'sunucu/kurulum-nobetci.sh', 'sunucu/kurulum-kalp.sh', 'sunucu/kurulum-prova.sh')
+        'sunucu/kurulum-nobetci.sh', 'sunucu/kurulum-kalp.sh', 'sunucu/kurulum-prova.sh',
+        'sunucu/istatistik/ysf-istatistik.sh', 'sunucu/kurulum-istatistik.sh')
 
 
 # --- dış dünya (testte değiştirilir) -------------------------------------------------------------------------------

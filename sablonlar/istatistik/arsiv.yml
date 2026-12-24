@@ -7,11 +7,9 @@
 name: İstatistik arşivi
 
 on:
-  # Asıl tetik sunucudan: ysfdurak.com/sunucu/tetik/takvim.txt, her gece 00:43 TR (21:43 UTC; GitHub günü UTC'ye göre
-  # kapatır, gün bitmeden son hâli). GitHub'ın kendi zamanlayıcısı 2–14 saat geç başlatıyordu ve anlık kayıt ertesi güne
-  # yazılıyordu (21 Aralık 2026). Aşağıdaki zamanlama yalnız yedek: o günün kaydı varsa kendini atlar.
-  schedule:
-    - cron: '43 21 * * *'
+  # Gece koşusu artık sunucuda: sunucu/istatistik/ysf-istatistik.sh (systemd zamanlayıcısı, 00:43 TR). Gizli depoların
+  # Actions dakikaları ücretli kotadan düşüyor; 23 Aralık 2026'da hesabın ödeme/harcama sınırı yüzünden iş hiç
+  # başlamadı. Bu iş akışı yalnız elle yedek: sunucu bozuksa Actions → Run workflow.
   workflow_dispatch:
 
 permissions:
@@ -45,8 +43,7 @@ jobs:
         # iş sonda kırmızı biter. Jeton hiç yoksa (kod 2) kaydedecek bir şey yoktur.
         run: |
           set +e
-          ATLA=""; [ "${{ github.event_name }}" = "schedule" ] && ATLA="--varsa-atla"
-          python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md $ATLA
+          python3 kod/arsiv.py --veri veri --kendi kod/kendi-indirmeler.json --rapor RAPOR.md
           echo "kod=$?" >> "$GITHUB_OUTPUT"
       - name: Kaydet
         if: steps.topla.outputs.kod != '2' && steps.topla.outputs.kod != '3' && steps.topla.outputs.kod != '4'

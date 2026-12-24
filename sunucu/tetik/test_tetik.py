@@ -195,16 +195,16 @@ class Kapsam(unittest.TestCase):
                     eksik.append(p.name + ' (workflow_dispatch yok: sunucudan başlatılamaz)')
         self.assertEqual(eksik, [], 'sunucu/tetik/takvim.txt eksik: ' + ', '.join(eksik))
 
-    def test_baska_depoya_giden_zamanlanmis_sablonlar_takvimde(self):
-        """Şablondan başka depoya kopyalanan zamanlanmış iş akışı da takvimde olmalı (21 Aralık 2026: istatistik
-        arşivi GitHub zamanlayıcısında kalmıştı, gecikince anlık kayıt ertesi güne yazıldı)."""
+    def test_istatistik_arsivi_actions_zamanlayicisinda_degil(self):
+        """İstatistik arşivi sunucuda koşar (24 Aralık 2026): gizli depoda zamanlanmış Actions işi dakika kotasına
+        takılınca hiç başlamadı. Şablonda cron, takvimde satır olmamalı; elle yedek için workflow_dispatch kalır."""
         m = yukle()
         takvim = {(s['depo'], s['akis']) for s in m.takvim_oku(BURASI / 'takvim.txt')}
-        sablonlar = {'sablonlar/istatistik/arsiv.yml': ('istatistik', 'arsiv.yml')}
-        for yol, anahtar in sablonlar.items():
-            metin = (KOK_DEPO / yol).read_text(encoding='utf-8')
-            self.assertRegex(metin, r'(?m)^\s*workflow_dispatch:', yol + ': sunucudan başlatılamaz')
-            self.assertIn(anahtar, takvim, f'{yol} → {anahtar} takvimde yok')
+        metin = (KOK_DEPO / 'sablonlar/istatistik/arsiv.yml').read_text(encoding='utf-8')
+        self.assertNotRegex(metin, r'(?m)^\s*-\s*cron:', 'arşivin gece koşusu sunucuda: sunucu/istatistik')
+        self.assertRegex(metin, r'(?m)^\s*workflow_dispatch:')
+        self.assertNotIn(('istatistik', 'arsiv.yml'), takvim)
+        self.assertTrue((KOK_DEPO / 'sunucu/istatistik/ysf-istatistik.sh').exists())
 
 
 if __name__ == '__main__':

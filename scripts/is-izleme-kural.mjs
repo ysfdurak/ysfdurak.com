@@ -57,3 +57,12 @@ export function takvimdeYok(takvim, depo, yol) {
   const anahtar = `${depo} ${yol.split('/').pop()}`;
   return !takvim.has(anahtar) && !TAKVIM_DISI.has(anahtar);
 }
+
+// İstatistik arşivi sunucuda koşar (24 Aralık 2026, sunucu/istatistik): Actions'ta değil, o yüzden yukarıdaki
+// zamanlanmış iş denetimi onu görmez. Sunucu düşen koşuyu kendisi bildirir; hiç koşmuyorsa (kurulmamış, zamanlayıcı
+// durmuş) bildiremez. Gece yazılan son commit 2 günden eskiyse sorun sayılır.
+export function arsivBayatGun(sonCommitIso, simdi = Date.now()) {
+  if (!sonCommitIso) return Infinity;
+  const gun = (simdi - new Date(sonCommitIso).getTime()) / 864e5;
+  return gun > 2 ? gun : 0;
+}
