@@ -175,6 +175,27 @@ class YukteHata(unittest.TestCase):
         self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
 
 
+class SifirAdim(unittest.TestCase):
+    """Nabız kurum, 24 Aralık 2026: kayıtta senaryo hiç adım atamadı (kişi listesi boş), ölçüm yalnız açılış isteklerinden
+    oluştu ve geçerli sayıldı. Eski ozet.py'de kırmızı."""
+    def gecersiz(self, adim, p="nabiz"):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, p))
+            har = {"log": {"entries": [{"request": {"url": "http://127.0.0.1:1/"}}, {"request": {"url": "http://127.0.0.1:1/v1/baslangic"}}]}}
+            json.dump(har, open(os.path.join(t, p, "yuk-operator.har"), "w"))
+            json.dump({"kullanici": 12, "adim_sayisi": adim}, open(os.path.join(t, p, "tarayici.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "tek", "HEDEF": p, "ACIK": p, "YUKLU": p, "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return os.path.exists(os.path.join(t, f"gecersiz-{p}.txt")), open(os.path.join(t, "ozet.md"), encoding="utf-8").read()
+
+    def test_sifir_adim_gecersiz(self):
+        isaret, metin = self.gecersiz(0)
+        self.assertTrue(isaret)
+        self.assertIn("0 adım", metin)
+        self.assertFalse(self.gecersiz(181)[0])
+
+
 class KosuAdi(unittest.TestCase):
     """24 Aralık 2026: koşu adı denenen dalı taşır (pr.sh yük kapısı okur) ve yalnız dalsız, tam hedefli koşu gece koşusu sayılır
     (yedek zamanlanmış koşuyu yalnız o susturur). Varsayılan hedef listesi değişip koşu adındaki kopya unutulursa her gece

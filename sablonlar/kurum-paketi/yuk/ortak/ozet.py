@@ -65,6 +65,19 @@ for p in yuklu:
         satirlar += [f"**GEÇERSİZ ÖLÇÜM · {p}:** tarayıcı kaydında uygulama isteği yok ({toplam} isteğin hepsi statik dosya). "
                      "Senaryo büyük olasılıkla girişi geçemedi; bu projenin süre ve hata sayıları uygulamayı ölçmüyor.", ""]
         (S / f"gecersiz-{p}.txt").write_text(f"{toplam} statik istek, uygulama isteği yok\n")
+        continue
+    # Senaryo hiç adım atamadıysa (giriş takıldı) kayıt yalnız açılış isteklerinden oluşur: uygulama isteği vardır ama ölçülen
+    # ekranlar değil açılıştır. Nabız kurum, 24 Aralık 2026: "12 tarayıcı, 120 sn, 0 adım" (kişi listesi boş geldi), 40.000
+    # açılış isteği "Nabız kurum yükü" diye raporlandı; özet adım sayısını yanlış alandan okuduğu için görünmüyordu da.
+    tj = S / p / "tarayici.json"
+    try:
+        adim = json.load(open(tj)).get("adim_sayisi") if tj.exists() else None
+    except (OSError, ValueError):
+        adim = None
+    if adim == 0:
+        satirlar += [f"**GEÇERSİZ ÖLÇÜM · {p}:** tarayıcı kaydında senaryo hiç adım atamadı (0 adım); kayıt yalnız açılıştan oluşuyor. "
+                     "Senaryonun takıldığı yer günlükte 'başarısız:' satırında.", ""]
+        (S / f"gecersiz-{p}.txt").write_text("0 adım: senaryo girişte takıldı\n")
 if (S / "profil.txt").exists():
     satirlar += ["**İşlemci profili (hedef):**", "", "```", *(S / "profil.txt").read_text().splitlines()[:20], "```", ""]
 for p in yuklu:
@@ -110,7 +123,7 @@ for p in yuklu:
     if t.exists():
         try:
             tj = json.load(open(t))
-            satirlar.append(f"- tarayıcı katmanı: {json.dumps({k: v for k, v in tj.items() if k in ('kullanici', 'adim', 'hata', 'p95_ms', 'konsol_hatasi')}, ensure_ascii=False)}")
+            satirlar.append(f"- tarayıcı katmanı: {json.dumps({k: v for k, v in tj.items() if k in ('kullanici', 'adim_sayisi', 'basarisiz', 'hata', 'p95_ms', 'konsol_hatasi')}, ensure_ascii=False)}")
         except Exception:
             pass
     satirlar.append("")
