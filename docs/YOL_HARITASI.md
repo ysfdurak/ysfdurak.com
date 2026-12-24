@@ -49,10 +49,10 @@ Eski sıra önce bütün projeleri ölçüyordu. Karar oturumu öne alındı: b�
 
 | Adım | İş | Bitti sayılır |
 |---|---|---|
-| 1 | **Karar oturumu:** her proje Aktif, Bakım ya da Dondurulmuş olur | Her projenin yanında sınıfı ve gerekçesi yazılı |
+| 1 | **Karar oturumu** (başlık 7): her proje Aktif, Bakım ya da Dondurulmuş olur | Her projenin yanında sınıfı ve gerekçesi yazılı |
 | 2 | **Envanter:** yedi başlık, yalnız Aktif projelerde | Var / kısmen / yok tablosu dolu |
 | 3 | **Temel eksikler:** veri bütünlüğü, dayanıklılık, güvenlik (başlık 1–3), yalnız Aktif | Güncellemede veri kaybı ve geri alınamayan işlem kalmadı; geri yükleme denendi |
-| 4 | **Doğruluk:** bağımsız doğrulama (başlık 4–5), yanlış veri riski olan Aktif projeler | Sonuçlar programdan bağımsız hesapla tutuyor |
+| 4 | **Doğruluk ve kod sağlığı** (başlık 4–6): bağımsız doğrulama önce yanlış veri riski olan Aktif projelerde | Sonuçlar programdan bağımsız hesapla tutuyor |
 | 5 | **Düzenli işleyiş:** yalnız aşağıdaki takvim | Sürekli |
 
 | Sınıf | Kime | Sürüm | Tarama |
