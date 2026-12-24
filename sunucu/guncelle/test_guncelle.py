@@ -189,6 +189,15 @@ class Guncelle(unittest.TestCase):
         self.m.tur()
         self.assertNotEqual(self.m.durum_oku()['kurulu'].get('destek'), B)
 
+    def test_haftada_bir_eski_imaj_silinir_veriye_dokunulmaz(self):
+        self.m.tur(); self.m.tur()
+        prune = [a for a, _ in self.w.cagrilar if 'prune' in a]
+        self.assertEqual([a[1] for a in prune], ['image', 'builder'], 'haftada bir kez')
+        self.assertFalse([a for a in prune if '-a' in a or '--all' in a or 'volume' in a or 'system' in a])
+        os.environ['GUNCELLE_SIMDI'] = '2026-12-29T12:00:00+03:00'
+        self.m.tur()
+        self.assertEqual(len([a for a, _ in self.w.cagrilar if 'prune' in a]), 4)
+
     def test_github_bir_saat_okunamazsa_bir_kez_haber(self):
         self.w.uzak = {}
         for _ in range(20):

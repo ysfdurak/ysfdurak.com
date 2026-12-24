@@ -62,6 +62,9 @@ class Duzeltme(unittest.TestCase):
     def test_atiflar(self):
         a = duzeltme_atiflari('Düzeltme zimmet#33 ve PR #12 ile; ayrıca https://github.com/ysfdurak/emanet/pull/7 (kesit-sql, dal claude/x-1).', ['kesit-sql'], DEPOLAR)
         self.assertEqual(set(a), {('zimmet', 'pr', 33), ('kesit-sql', 'pr', 12), ('emanet', 'pr', 7), ('kesit-sql', 'dal', 'claude/x-1')})
+        # "kesit-istatistik PR #44" kaydın projesine (kesit-excel) sayılıp o depodaki ilgisiz PR yüzünden kırmızı verdi
+        b = duzeltme_atiflari('Düzeltildi (zimmet PR #40, emanet PR #95 ve #96); PR #5.', ['kesit-sql'], DEPOLAR)
+        self.assertEqual(set(b), {('zimmet', 'pr', 40), ('emanet', 'pr', 95), ('emanet', 'pr', 96), ('kesit-sql', 'pr', 5)})
         self.assertEqual(duzeltme_atiflari('Yapılmadı: karar bekliyor (#40).', ['kesit-sql'], DEPOLAR), [])
 
     def test_birlesmemis_duzeltme_kirmizi(self):
