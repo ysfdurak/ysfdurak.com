@@ -42,7 +42,7 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **ShiftFlow, İngilizce örnek:** ana dalın Windows paketini aç (GitHub'da oturum ister): https://github.com/ysfdurak/shiftflow/actions/runs/51556444062 → Artifacts → `ShiftFlow-windows`. Dili İngilizceye al, `ornekler/en/shift_report_flow.json` akışını çalıştır. Aynı örnek CI'da Windows'ta testten geçiyor; elle açılmadı.
+- **ShiftFlow, düzeltilmiş İngilizce pencereler** (acil değil): #65 birleşince ana dalın Windows paketini indir: https://github.com/ysfdurak/ShiftFlow/actions/workflows/windows.yml?query=branch%3Amain → en üstteki koşu → Artifacts → `ShiftFlow-windows`. Claude dili İngilizceye alıp "Create report" pencerelerine bakar. İlk deneme (24 Aralık) sayılarda ve Excel'de doğru çıktı.
 
 ## 6. Telefonda (Android)
 
