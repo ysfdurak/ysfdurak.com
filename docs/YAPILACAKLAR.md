@@ -10,6 +10,8 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 Şu an acil iş yok. (İstatistik gece arşivi 19 Aralık'ta jeton yenilenince çalıştı: `RAPOR.md` ve `veri/` oluştu.)
 
+- **GitHub faturası:** özel depoda (`sorter-studio`) testler başlamıyor; GitHub "son ödeme alınamadı ya da harcama sınırı doldu" diyor. Bak: https://github.com/settings/billing. Açık depolar etkilenmiyor.
+
 ## 2. GitHub
 
 <!-- oto:pr-listesi başla -->
@@ -41,6 +43,9 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
 Bekleyen iş yok (23 Aralık 2026).
+
+- **Otopano eklentisi, hata hücresi:** `html/test/gercek/hata_hucresi.xlsx` dosyasını gerçek Excel'de aç, Yönetici özeti kur. Beklenen: "hata veren hücreler boş bırakılacak" sorusu, özette "Toplam eksik … (satır 6, 11)". LibreOffice bunu taklit edemiyor.
+- **Bütçe makrosu 5.11.3:** bir tutarı metin olarak `1,234` yap, rapor üret. Beklenen: uyarılarda "Virgülden sonra üç hanesi olan" satırı.
 
 ## 6. Telefonda (Android)
 
