@@ -1,6 +1,6 @@
 <!-- bolum: Belge ve içerik doğruluğu -->
 ### 2,6 katlık bakım aralığı değişimine "biraz" deniyordu
-**Etiket:** proje=nabiz-analiz · tarih=2026-12-24 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Etiket:** proje=nabiz-analiz,nabiz · tarih=2026-12-24 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** nabiz-analiz · `analiz/guvenilirlik.py` `en_iyi_aralik()` (24 Aralık 2026)
 **Ne oldu:** 30 günden 79 güne öneride gerekçe "aralık biraz uzatılınca toplam duruş azalıyor" diyordu; kademeli geçiş notu yalnız üst sınırda çıkıyordu.
 **Kök neden:** Cümle sabitti, büyüklüğü hesaptan almıyordu.

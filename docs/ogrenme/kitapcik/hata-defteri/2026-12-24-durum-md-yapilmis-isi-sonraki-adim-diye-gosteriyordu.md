@@ -1,6 +1,6 @@
 <!-- bolum: Belge ve içerik doğruluğu -->
 ### DURUM.md yapılmış işi "sonraki adım" diye gösteriyordu
-**Etiket:** proje=kalkan · tarih=2026-12-24 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Etiket:** proje=kalkan,nabiz-analiz · tarih=2026-12-24 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
 **Nerede:** kalkan, zimmet, ariza-defteri, nabiz, nabiz-analiz · DURUM.md (24 Aralık 2026)
 **Ne oldu:** Sürüm 0.6.8 iken "0.3.0'ı yayına al", yayın "elle docker compose" yazıyordu; oysa kurulum 21 Aralık'tan beri kendiliğinden.
 **Kök neden:** Durum denetimi yalnız "Sürüm" alanını karşılaştırıyor, öteki alanların eskimesine bakmıyor.
