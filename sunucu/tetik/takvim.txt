@@ -11,6 +11,7 @@
 #   depo@dal: iş akışı dosyası ana dalda değil o daldaysa (Kesit'in kaynağı `kaynak` dalında; GitHub'ın kendi
 #   zamanlayıcısı yalnız ana dala bakar, böyle bir işi hiç başlatmaz).
 # Yeni zamanlanmış iş akışı eklenince buraya da bir satır yazılır (test_tetik.py ysfdurak.com için denetler).
+# istatistik arşivi bilerek yok: GitHub Actions'ta değil, sunucuda koşar (sunucu/istatistik, 24 Aralık 2026).
 # saglik-kontrolu.yml bilerek yok: sunucuyu DIŞARIDAN izler; sunucu düşerse onu tetikleyemezdi.
 
 # Her gece
@@ -19,13 +20,12 @@
 41 4 * * *    ysfdurak.com      istemci-performans.yml  hepsi=false   # Pazartesi tam taramayı iş akışı kendisi seçer
 23 5 * * *    ysfdurak.com      gorsel-fark.yml
 23 5 * * *    ysfdurak.com      statik-ajan.yml
-33 5 * * *    warehouse-decision-lab gece-deneme.yml   # gizli depo: ajan kendi deposunda koşar
-37 5 * * *    unite-atolyesi    gece-deneme.yml   # gizli depo
+33 5 * * *    warehouse-decision-lab gece-deneme.yml   # ajan kendi deposunda koşar
+37 5 * * *    unite-atolyesi    gece-deneme.yml   # gizli depo: Actions dakikası ücretli kotadan düşer (bkz. hata defteri 24 Aralık)
 53 5 * * *    aday_atolyesi     yuk-testi.yml        # 1000 kişi + ajan; haftalıktan geceliğe (22 Aralık 2026): yayındaki her proje her gece denenir
 37 7 * * *    ysfdurak.com      is-izleme.yml
 17 7,10,13,16,19,22 * * *  ysfdurak.com  yapilacaklar-esitle.yml   # açık işler listesi GitHub'la eşitlenir
 29 8 * * *    ysfdurak.com      portfoy-otomasyon.yml   # elle kalmış yayın/kayıt işi, eski proje dokümanı
-43 0 * * *    istatistik        arsiv.yml            # gizli depo; 00:43 TR = 21:43 UTC, GitHub gününü kapatır
 13 7,19 * * *  ysfdurak.com      olcum-saglik.yml     # sunucu düşerse tetiklenemez ama o durumu saglik-kontrolu zaten yakalar
 
 # Pazartesi

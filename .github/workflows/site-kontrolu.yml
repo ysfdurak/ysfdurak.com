@@ -151,6 +151,7 @@ jobs:
           bash sunucu/test/nobetci-yedek.test.sh
           bash sunucu/test/kurulum-olcum.test.sh
           bash sunucu/test/yedek-sqlite.test.sh   # gece yedeği: SQLite uygulamaları R2'ye (Aralık 2026)
+          bash sunucu/test/istatistik.test.sh   # istatistik arşivi sunucuda: yazma, bildirim, süre sınırı (24 Aralık 2026)
           node --test scripts/kalp.test.mjs
           node --test scripts/saglik-hedefler.test.mjs   # Cloudflare zamanlayıcısındaki dış izleme (Aralık 2026)
       # Bozuk Caddyfile bütün siteleri düşürür: sunucudaki imajın aynısıyla (Cloudflare eklentili) doğrulanır.
