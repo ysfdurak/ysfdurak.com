@@ -8,7 +8,7 @@
     {
       "id": "projeler-durus",
       "ad": "Duruş proje dosyası",
-      "giris": "Duruş bir işin ergonomik riskini fotoğraftan, videodan ya da ölçümden hesaplar. Önce işi sorar, ona uyan yöntemi açar ve sahada kullanılan basılı formun aynısını PDF ya da Excel olarak verir. Kaynaklar: durus-ergonomi `docs/GELISTIRME.md`, `docs/MULAKAT.md`, `tools/i18n/source.html`."
+      "giris": "Duruş bir işin ergonomik riskini fotoğraftan, videodan ya da ölçümden hesaplar. Önce işi sorar, ona uyan yöntemi açar ve sahada kullanılan basılı formun aynısını PDF ya da Excel olarak verir. Kaynaklar: durus-ergonomi `docs/PROJE.md`, `docs/GELISTIRME.md`, `docs/MULAKAT.md`, `tools/i18n/source.html`."
     }
   ],
   "sorular": [
@@ -50,7 +50,7 @@
           ],
           [
             "Tarayıcı sınaması",
-            "29 (her değişiklikte)"
+            "41 (her değişiklikte)"
           ],
           [
             "Sunucuya giden görüntü",
@@ -374,7 +374,7 @@
         "ekran": [
           {
             "src": "durus/kim.webp",
-            "alt": "KIM kaldırma: adımlar ve canlı puan"
+            "alt": "KIM kaldırma sonucu: erkek ve kadın için ayrı puan, altında hesap dökümü"
           }
         ]
       },
@@ -477,10 +477,10 @@
       "id": "pd-projeler-durus-08",
       "tur": "yaz",
       "soru": "Neden tek HTML dosyası, neden sunucu yok?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz. Dikkat: Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor.",
+      "cevap": "Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz. Dikkat: Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Yedekte saha fotoğraflarının yalnız küçük resmi vardır; tam boyları telefondaki “Bilgisayara aktar” taşır. Dosya büyüdükçe kodu bölmek zorlaşıyor.",
       "ozet": {
         "konu": "Neden tek HTML dosyası, neden sunucu yok?",
-        "arka": "**Ne işe yarar:** Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz.\n\n**Alternatifler:** VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.\n\n**Dikkat:** Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor.",
+        "arka": "**Ne işe yarar:** Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz.\n\n**Alternatifler:** VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.\n\n**Dikkat:** Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Yedekte saha fotoğraflarının yalnız küçük resmi vardır; tam boyları telefondaki “Bilgisayara aktar” taşır. Dosya büyüdükçe kodu bölmek zorlaşıyor.",
         "nerede": "",
         "ne": "Çalışan görüntüsü hassas veridir. Her şey tarayıcıda olunca görüntü cihazdan çıkmaz, sunucu maliyeti ve saldırı yüzeyi de olmaz.",
         "olay": "",
@@ -493,7 +493,7 @@
         "nasil": "",
         "alternatif": "VPS ve veritabanı: ekip aynı kaydı görürdü ama görüntü sunucuya giderdi; KVKK yükü büyürdü. React gibi bir çatı: tek kişinin bakımını yaptığı araçta derleme zinciri eklerdi.",
         "proje": "",
-        "dikkat": "Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Dosya büyüdükçe kodu bölmek zorlaşıyor."
+        "dikkat": "Bedeli: kayıtlar cihazdadır. Tarayıcı verisi silinirse gider; yedek dosyası alınmalıdır. Yedekte saha fotoğraflarının yalnız küçük resmi vardır; tam boyları telefondaki “Bilgisayara aktar” taşır. Dosya büyüdükçe kodu bölmek zorlaşıyor."
       },
       "unite": "projeler-durus",
       "bolum": "Mimari ve teknoloji",
@@ -824,12 +824,12 @@
       "id": "pd-projeler-durus-14",
       "tur": "yaz",
       "soru": "Hesabın doğruluğu nasıl sınanıyor?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır. Dikkat: Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.",
+      "cevap": "Uygulama gerçek tarayıcıda 41 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı, dolu depo. REBA ve RULA tabloları 20.000 rastgele duruşta bağımsız bir kopyayla karşılaştırılır. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır. Dikkat: Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.",
       "ozet": {
         "konu": "Hesabın doğruluğu nasıl sınanıyor?",
-        "arka": "**Nerede:** `tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`\n\n**Ne işe yarar:** Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.\n\n**Dikkat:** Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.",
+        "arka": "**Nerede:** `tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`\n\n**Ne işe yarar:** Uygulama gerçek tarayıcıda 41 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı, dolu depo. REBA ve RULA tabloları 20.000 rastgele duruşta bağımsız bir kopyayla karşılaştırılır. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.\n\n**Dikkat:** Bu, hesabın doğru olduğunu gösterir; ölçümün doğruluğunu göstermez. Aynı videoyu iki kişinin ölçmesi arasındaki fark henüz ölçülmedi.",
         "nerede": "`tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`",
-        "ne": "Uygulama gerçek Chromium'da 29 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.",
+        "ne": "Uygulama gerçek tarayıcıda 41 sınamadan geçer: yöntem seçimi, açı bölgeleri, taşma, video tarama, yeniden ölçüm, çıktı, dolu depo. REBA ve RULA tabloları 20.000 rastgele duruşta bağımsız bir kopyayla karşılaştırılır. Sitedeki dokuz hesaplayan form 60'ar rastgele girdiyle, ayrı yazılmış bir hesapla karşılaştırılır.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -853,7 +853,7 @@
       "ipuclari": [
         "`tools/e2e/arayuz-test.py` · site `scripts/test_rehber_formlari.py`",
         "Duruş proje dosyası › Kalite",
-        "Uygulama gerçek Chromium'da 29…"
+        "Uygulama gerçek tarayıcıda 41…"
       ],
       "kaynak": [
         {
@@ -889,8 +889,8 @@
       "anahtar": [
         "iletiye değil listeye bak",
         "sırayı boz",
-        "diğer kol",
-        "silinen kayıt"
+        "silinen kayıt",
+        "dolu depo"
       ],
       "ipuclari": [
         "`kaydetDurus`, `kaydetForm`",
@@ -908,14 +908,14 @@
       "id": "pd-projeler-durus-15s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"kayıt ekranını nasıl sınarsın?\" diyor.",
-      "cevap": "İletiye bakmam, listeye bakarım: kaydet, sayfayı yenile, kayıt orada mı? Sonra sırayı bozarım: aç, listeden sil, yeniden kaydet. İki hata da ileti doğru göründüğü için gözden kaçmıştı.",
+      "cevap": "İletiye bakmam, listeye bakarım: kaydet, sayfayı yenile, kayıt orada mı? Sonra sırayı bozarım: aç, listeden sil, yeniden kaydet. Bir de tarayıcının deposunu doldururum; 23 Aralık 2026'ya kadar depo doluyken de \"Kaydedildi\" yazıyordu. Üç hata da ileti doğru göründüğü için gözden kaçmıştı.",
       "unite": "projeler-durus",
       "bolum": "Kalite",
       "anahtar": [
         "iletiye değil listeye bak",
         "sırayı boz",
-        "diğer kol",
-        "silinen kayıt"
+        "silinen kayıt",
+        "dolu depo"
       ],
       "ipuclari": [
         "`kaydetDurus`, `kaydetForm`",

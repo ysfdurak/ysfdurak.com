@@ -1,0 +1,942 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Diyalog Atölyesi proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-diyalog",
+      "ad": "Diyalog Atölyesi proje dosyası",
+      "giris": "Diyalog Atölyesi, yöneticiler için doğru soru sorma pratiğidir. Karşındaki karakter bildiğini ancak doğru soruya anlatır; 5 soruda kök nedeni bulursun ve her sorun puanlanır. Kaynaklar: diyalog-atolyesi `docs/PROJE.md`, `docs/NASIL_CALISIR.md`, `docs/MULAKAT.md`. Canlı: diyalog.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pdi-projeler-diyalog-01",
+      "tur": "yaz",
+      "soru": "Diyalog Atölyesi tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Günün senaryosunu tek düğmeyle açar, altta sektöre ve alana göre bütün senaryoları listeler.",
+      "ozet": {
+        "konu": "Diyalog Atölyesi tek ekranda",
+        "arka": "**Nerede:** diyalog.ysfdurak.com\n\n**Ne işe yarar:** Günün senaryosunu tek düğmeyle açar, altta sektöre ve alana göre bütün senaryoları listeler.",
+        "nerede": "diyalog.ysfdurak.com",
+        "ne": "Günün senaryosunu tek düğmeyle açar, altta sektöre ve alana göre bütün senaryoları listeler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "diyalog/ana.webp",
+            "alt": "Ana sayfa: günün senaryosu, kalan hak ve sektör süzgeçleri (yerel deneme modu)"
+          }
+        ],
+        "sayilar": [
+          [
+            "Senaryo",
+            "166 (5 sektör, 8 alan)"
+          ],
+          [
+            "Kök neden",
+            "3 (senaryo başına)"
+          ],
+          [
+            "Soru hakkı",
+            "5"
+          ],
+          [
+            "Günlük hak",
+            "3 oturum (site geneli 30)"
+          ]
+        ]
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "166 senaryo",
+        "5 soru",
+        "kök neden"
+      ],
+      "ipuclari": [
+        "diyalog.ysfdurak.com",
+        "Diyalog Atölyesi proje dosyası › Bir bakışta",
+        "Günün senaryosunu tek düğmeyle açar,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Diyalog Atölyesi tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yöneticilikte hata çoğu zaman yanlış cevap değil, yanlış sorudur. \"Ekip mi isteksiz?\" diye sorarsan \"biraz isteksiz\" cevabını alırsın, asıl neden saklı kalır.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Yöneticilikte hata çoğu zaman yanlış cevap değil, yanlış sorudur. \"Ekip mi isteksiz?\" diye sorarsan \"biraz isteksiz\" cevabını alırsın, asıl neden saklı kalır.",
+        "nerede": "",
+        "ne": "Yöneticilikte hata çoğu zaman yanlış cevap değil, yanlış sorudur. \"Ekip mi isteksiz?\" diye sorarsan \"biraz isteksiz\" cevabını alırsın, asıl neden saklı kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yanlış soru",
+        "suçlayan soru",
+        "ne değişti"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Yöneticilikte hata çoğu zaman yanlış…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-02s",
+      "tur": "senaryo",
+      "soru": "Gece vardiyasında verim %18 düştü. İlk sorun ne olmalı?",
+      "cevap": "\"Verim düşmeden önce ne değişti?\" Bu soru yeni adresleme düzenini ortaya çıkarır. \"Neden yavaşsınız?\" ise karşındakini savunmaya geçirir.",
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün",
+      "anahtar": [
+        "yanlış soru",
+        "suçlayan soru",
+        "ne değişti"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Yöneticilikte hata çoğu zaman yanlış…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl oynanır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yöneticiliğe hazırlanan ya da ekip yöneten kişi için. Hesap yok, kurulum yok.",
+      "ozet": {
+        "konu": "Kimin için, nasıl oynanır?",
+        "arka": "**Ne işe yarar:** Yöneticiliğe hazırlanan ya da ekip yöneten kişi için. Hesap yok, kurulum yok.",
+        "nerede": "",
+        "ne": "Yöneticiliğe hazırlanan ya da ekip yöneten kişi için. Hesap yok, kurulum yok.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "diyalog/oturum.webp",
+            "alt": "Konuşma: açık soru bilgiyi açıyor, \"Ekip isteksiz mi?\" boş cevap alıyor"
+          }
+        ],
+        "akis": [
+          "Senaryo seç",
+          "durumu ve rolünü oku",
+          "en çok 5 soru sor",
+          "kök nedeni tahmin et",
+          "raporu oku",
+          "zayıf soruyu yeniden yaz"
+        ]
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün",
+      "anahtar": [
+        "rol",
+        "beş soru",
+        "tahmin"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Yöneticiliğe hazırlanan ya da ekip…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Kimin için, nasıl oynanır?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Genel bir sohbet botu istediğin her şeyi hemen söyler ve ölçmez. Burada bilgi saklıdır, açılması sorunun kalitesine bağlıdır.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Genel bir sohbet botu istediğin her şeyi hemen söyler ve ölçmez. Burada bilgi saklıdır, açılması sorunun kalitesine bağlıdır.\n\n**Alternatifler:** Kovuldun (Türkçe, ikna oyunu), Yoodli, Exec ve Mursion (İngilizce, kurumsal). Türkçe olup soru sormayı ölçen bireysel bir araç boşluğu hedeflendi.",
+        "nerede": "",
+        "ne": "Genel bir sohbet botu istediğin her şeyi hemen söyler ve ölçmez. Burada bilgi saklıdır, açılması sorunun kalitesine bağlıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kovuldun (Türkçe, ikna oyunu), Yoodli, Exec ve Mursion (İngilizce, kurumsal). Türkçe olup soru sormayı ölçen bireysel bir araç boşluğu hedeflendi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün",
+      "anahtar": [
+        "saklı bilgi",
+        "ölçülen soru",
+        "Türkçe"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Genel bir sohbet botu istediğin her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-04a",
+      "tur": "mulakatci",
+      "soru": "Rakiplerden farkı: başka hangi yollar var, neden bu?",
+      "cevap": "Kovuldun (Türkçe, ikna oyunu), Yoodli, Exec ve Mursion (İngilizce, kurumsal). Türkçe olup soru sormayı ölçen bireysel bir araç boşluğu hedeflendi.",
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün",
+      "anahtar": [
+        "saklı bilgi",
+        "ölçülen soru",
+        "Türkçe"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Diyalog Atölyesi proje dosyası › Ürün",
+        "Genel bir sohbet botu istediğin her…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-05",
+      "tur": "yaz",
+      "soru": "Karakter ne zaman konuşur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her bilginin bir açılma koşulu var. Yapay zekâ karakteri konuşturur ve hangi bilginin açıldığını bildirir. Senaryoda tanımlı olmayan bir bilgiyi \"açtım\" derse kod yok sayar.",
+      "ozet": {
+        "konu": "Karakter ne zaman konuşur?",
+        "arka": "**Nerede:** `senaryolar/*.json` → gizli bilgiler\n\n**Ne işe yarar:** Her bilginin bir açılma koşulu var. Yapay zekâ karakteri konuşturur ve hangi bilginin açıldığını bildirir. Senaryoda tanımlı olmayan bir bilgiyi \"açtım\" derse kod yok sayar.",
+        "nerede": "`senaryolar/*.json` → gizli bilgiler",
+        "ne": "Her bilginin bir açılma koşulu var. Yapay zekâ karakteri konuşturur ve hangi bilginin açıldığını bildirir. Senaryoda tanımlı olmayan bir bilgiyi \"açtım\" derse kod yok sayar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "gizli bilgi",
+        "açılma koşulu",
+        "kod denetimi"
+      ],
+      "ipuclari": [
+        "`senaryolar/*.json` → gizli bilgiler",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Her bilginin bir açılma koşulu var.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Karakter ne zaman konuşur?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-06",
+      "tur": "yaz",
+      "soru": "Puanı kim veriyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Beş boyut var. Açık uçluluk, varsayımsızlık ve bilgi keşfini kod hesaplar. Derinleşmeyi ve sonucu yapay zekâ yazılı ölçüte göre puanlar. Toplamı her zaman kod hesaplar.",
+      "ozet": {
+        "konu": "Puanı kim veriyor?",
+        "arka": "**Nerede:** `src/cekirdek/puanlama.js`\n\n**Ne işe yarar:** Beş boyut var. Açık uçluluk, varsayımsızlık ve bilgi keşfini kod hesaplar. Derinleşmeyi ve sonucu yapay zekâ yazılı ölçüte göre puanlar. Toplamı her zaman kod hesaplar.",
+        "nerede": "`src/cekirdek/puanlama.js`",
+        "ne": "Beş boyut var. Açık uçluluk, varsayımsızlık ve bilgi keşfini kod hesaplar. Derinleşmeyi ve sonucu yapay zekâ yazılı ölçüte göre puanlar. Toplamı her zaman kod hesaplar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "diyalog/rapor.webp",
+            "alt": "Rapor: toplam skor ve boyutların ağırlıkları"
+          },
+          {
+            "src": "diyalog/dayanak.webp",
+            "alt": "\"Neden bu puan?\" açılınca puanı düşüren kendi sorun görünür"
+          }
+        ]
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "beş boyut",
+        "kodla hesap",
+        "dayanak"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/puanlama.js`",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Beş boyut var. Açık uçluluk,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Puanı kim veriyor?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-07",
+      "tur": "yaz",
+      "soru": "Aynı senaryo neden yeniden oynanır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Her senaryonun üç kök nedeni var. Tekrar oynayınca oynamadığın gelir; eski raporu hatırlamak işe yaramaz. Gelişim grafiği yalnız ilk denemeyi sayar.",
+      "ozet": {
+        "konu": "Aynı senaryo neden yeniden oynanır?",
+        "arka": "**Ne işe yarar:** Her senaryonun üç kök nedeni var. Tekrar oynayınca oynamadığın gelir; eski raporu hatırlamak işe yaramaz. Gelişim grafiği yalnız ilk denemeyi sayar.\n\n**Alternatifler:** Tek kök neden: rapor cevabı gösterdiği için senaryo bir kez oynanınca biterdi.",
+        "nerede": "",
+        "ne": "Her senaryonun üç kök nedeni var. Tekrar oynayınca oynamadığın gelir; eski raporu hatırlamak işe yaramaz. Gelişim grafiği yalnız ilk denemeyi sayar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tek kök neden: rapor cevabı gösterdiği için senaryo bir kez oynanınca biterdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "varyant",
+        "498 oturum",
+        "ilk deneme"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Her senaryonun üç kök nedeni var.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Aynı senaryo neden yeniden oynanır?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-07a",
+      "tur": "mulakatci",
+      "soru": "Aynı senaryo neden yeniden oynanır?: başka hangi yollar var, neden bu?",
+      "cevap": "Tek kök neden: rapor cevabı gösterdiği için senaryo bir kez oynanınca biterdi.",
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "varyant",
+        "498 oturum",
+        "ilk deneme"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Her senaryonun üç kök nedeni var.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Aynı senaryo neden yeniden oynanır?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-08",
+      "tur": "yaz",
+      "soru": "Hak ne zaman düşüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Günlük hak ilk soruda düşer. Eskiden oturum açılırken düşüyordu; hiç soru sormayan biri 30 oturumu saniyeler içinde açıp siteyi herkese kapatabiliyordu.",
+      "ozet": {
+        "konu": "Hak ne zaman düşüyor?",
+        "arka": "**Nerede:** `src/cekirdek/oturum.js` → `soruSor`\n\n**Ne işe yarar:** Günlük hak ilk soruda düşer. Eskiden oturum açılırken düşüyordu; hiç soru sormayan biri 30 oturumu saniyeler içinde açıp siteyi herkese kapatabiliyordu.",
+        "nerede": "`src/cekirdek/oturum.js` → `soruSor`",
+        "ne": "Günlük hak ilk soruda düşer. Eskiden oturum açılırken düşüyordu; hiç soru sormayan biri 30 oturumu saniyeler içinde açıp siteyi herkese kapatabiliyordu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ilk soru",
+        "boş oturum",
+        "IPv6 bloğu"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/oturum.js` → `soruSor`",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Günlük hak ilk soruda düşer. Eskiden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Hak ne zaman düşüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-08s",
+      "tur": "senaryo",
+      "soru": "Rampa randevusu alan tır gelmezse rampa dolu sayılmalı mı?",
+      "cevap": "Hayır, rampa tır yanaşınca dolar. Hak da ilk soruda düşer, çünkü para o anda harcanır.",
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ilk soru",
+        "boş oturum",
+        "IPv6 bloğu"
+      ],
+      "ipuclari": [
+        "`src/cekirdek/oturum.js` → `soruSor`",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Günlük hak ilk soruda düşer. Eskiden…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Hak ne zaman düşüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-09",
+      "tur": "yaz",
+      "soru": "Sayfa yenilenirse ne olur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Telefonda başka uygulamaya geçince sekme baştan yüklenebilir. Konuşma sunucuda 45 dakika durur, ana sayfada \"Yarım kalan konuşmana dön\" çıkar. Dikkat: Sekmede konuşma metni değil yalnız rastgele bir kimlik saklanır. Sekme kapatılırsa dönüş yolu da gider.",
+      "ozet": {
+        "konu": "Sayfa yenilenirse ne olur?",
+        "arka": "**Ne işe yarar:** Telefonda başka uygulamaya geçince sekme baştan yüklenebilir. Konuşma sunucuda 45 dakika durur, ana sayfada \"Yarım kalan konuşmana dön\" çıkar.\n\n**Dikkat:** Sekmede konuşma metni değil yalnız rastgele bir kimlik saklanır. Sekme kapatılırsa dönüş yolu da gider.",
+        "nerede": "",
+        "ne": "Telefonda başka uygulamaya geçince sekme baştan yüklenebilir. Konuşma sunucuda 45 dakika durur, ana sayfada \"Yarım kalan konuşmana dön\" çıkar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sekmede konuşma metni değil yalnız rastgele bir kimlik saklanır. Sekme kapatılırsa dönüş yolu da gider.",
+        "ekran": [
+          {
+            "src": "diyalog/yarim-konusma.webp",
+            "alt": "Yenilenen sayfada yarım konuşma kutusu: dön ya da bırak"
+          }
+        ]
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "yarım konuşma",
+        "45 dakika",
+        "yalnız kimlik"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Telefonda başka uygulamaya geçince…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Sayfa yenilenirse ne olur?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-10",
+      "tur": "yaz",
+      "soru": "Zayıf soruyu yeniden denemek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Konuşmayı baştan oynamadan tek soruyu yeniden yazarsın. Sorunun açık uçlu olup olmadığı ve suçlama taşıyıp taşımadığı kurallarla denetlenir.",
+      "ozet": {
+        "konu": "Zayıf soruyu yeniden denemek",
+        "arka": "**Nerede:** Rapor → Bu soruyu yeniden dene\n\n**Ne işe yarar:** Konuşmayı baştan oynamadan tek soruyu yeniden yazarsın. Sorunun açık uçlu olup olmadığı ve suçlama taşıyıp taşımadığı kurallarla denetlenir.",
+        "nerede": "Rapor → Bu soruyu yeniden dene",
+        "ne": "Konuşmayı baştan oynamadan tek soruyu yeniden yazarsın. Sorunun açık uçlu olup olmadığı ve suçlama taşıyıp taşımadığı kurallarla denetlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tek soru",
+        "açık ama suçlayan",
+        "kural denetimi"
+      ],
+      "ipuclari": [
+        "Rapor → Bu soruyu yeniden dene",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Konuşmayı baştan oynamadan tek soruyu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Zayıf soruyu yeniden denemek"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-10s",
+      "tur": "senaryo",
+      "soru": "\"Neden işinizi düzgün yapmıyorsunuz?\" açık uçlu bir soru. İyi mi?",
+      "cevap": "Hayır, suçluyor. Biçim doğru, etkisi yanlış; \"İşin hangi adımı aksıyor?\" aynı konuyu suçlamadan açar.",
+      "unite": "projeler-diyalog",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "tek soru",
+        "açık ama suçlayan",
+        "kural denetimi"
+      ],
+      "ipuclari": [
+        "Rapor → Bu soruyu yeniden dene",
+        "Diyalog Atölyesi proje dosyası › Çalışma mantığı",
+        "Konuşmayı baştan oynamadan tek soruyu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Zayıf soruyu yeniden denemek"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-11",
+      "tur": "yaz",
+      "soru": "Yapı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bütün kurallar tek yerde, oturum servisinde. Web sayfası da Claude bağlantısı (MCP) da aynı servisi çağırır. Kural değişince ikisi birden değişir.",
+      "ozet": {
+        "konu": "Yapı",
+        "arka": "**Ne işe yarar:** Bütün kurallar tek yerde, oturum servisinde. Web sayfası da Claude bağlantısı (MCP) da aynı servisi çağırır. Kural değişince ikisi birden değişir.\n\n**Alternatifler:** Express, React ve PostgreSQL elendi: üç ekran ve birkaç sayaç için fazla. Yerleşik Node ve SQLite yetti.",
+        "nerede": "",
+        "ne": "Bütün kurallar tek yerde, oturum servisinde. Web sayfası da Claude bağlantısı (MCP) da aynı servisi çağırır. Kural değişince ikisi birden değişir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Express, React ve PostgreSQL elendi: üç ekran ve birkaç sayaç için fazla. Yerleşik Node ve SQLite yetti.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek servis",
+        "iki kapı",
+        "SQLite"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Diyalog Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Bütün kurallar tek yerde, oturum…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-11a",
+      "tur": "mulakatci",
+      "soru": "Yapı: başka hangi yollar var, neden bu?",
+      "cevap": "Express, React ve PostgreSQL elendi: üç ekran ve birkaç sayaç için fazla. Yerleşik Node ve SQLite yetti.",
+      "unite": "projeler-diyalog",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek servis",
+        "iki kapı",
+        "SQLite"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Diyalog Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Bütün kurallar tek yerde, oturum…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Yapı"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-12",
+      "tur": "yaz",
+      "soru": "Sahte model: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Testler ve yerel deneme yapay zekâ çağırmaz; kurallı bir program karakterin yerine geçer. Ücret yok, sonuç hep aynı. Dikkat: Sahte modelde geçen senaryo gerçek modelde farklı davranabilir. Yeni senaryoların gerçek modelle oynandığına dair kayıt yok.",
+      "ozet": {
+        "konu": "Sahte model",
+        "arka": "**Ne işe yarar:** Testler ve yerel deneme yapay zekâ çağırmaz; kurallı bir program karakterin yerine geçer. Ücret yok, sonuç hep aynı.\n\n**Dikkat:** Sahte modelde geçen senaryo gerçek modelde farklı davranabilir. Yeni senaryoların gerçek modelle oynandığına dair kayıt yok.",
+        "nerede": "",
+        "ne": "Testler ve yerel deneme yapay zekâ çağırmaz; kurallı bir program karakterin yerine geçer. Ücret yok, sonuç hep aynı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Sahte modelde geçen senaryo gerçek modelde farklı davranabilir. Yeni senaryoların gerçek modelle oynandığına dair kayıt yok."
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ücretsiz test",
+        "sabit sonuç",
+        "gerçek modelle deneme eksik"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Diyalog Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Testler ve yerel deneme yapay zekâ…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Sahte model"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-13",
+      "tur": "yaz",
+      "soru": "Gizlilik: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Konuşma diske yazılmaz, yalnız bellekte durur ve 45 dakika sonra silinir. Sorular yanıt için Anthropic'e gider; bu ilk soruda yazar.",
+      "ozet": {
+        "konu": "Gizlilik",
+        "arka": "**Ne işe yarar:** Konuşma diske yazılmaz, yalnız bellekte durur ve 45 dakika sonra silinir. Sorular yanıt için Anthropic'e gider; bu ilk soruda yazar.\n\n**Alternatifler:** Konuşmayı saklamak eski oturumlara dönmeyi sağlardı. Saklanmayan metin sızmaz.",
+        "nerede": "",
+        "ne": "Konuşma diske yazılmaz, yalnız bellekte durur ve 45 dakika sonra silinir. Sorular yanıt için Anthropic'e gider; bu ilk soruda yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Konuşmayı saklamak eski oturumlara dönmeyi sağlardı. Saklanmayan metin sızmaz.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kayıt yok",
+        "ilk soruda uyarı",
+        "anonim özet"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Konuşma diske yazılmaz, yalnız…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Gizlilik"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-13a",
+      "tur": "mulakatci",
+      "soru": "Gizlilik: başka hangi yollar var, neden bu?",
+      "cevap": "Konuşmayı saklamak eski oturumlara dönmeyi sağlardı. Saklanmayan metin sızmaz.",
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kayıt yok",
+        "ilk soruda uyarı",
+        "anonim özet"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Konuşma diske yazılmaz, yalnız…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Gizlilik"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-14",
+      "tur": "yaz",
+      "soru": "Hesap neden yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir. Dikkat: Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir.",
+      "ozet": {
+        "konu": "Hesap neden yok?",
+        "arka": "**Ne işe yarar:** Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir.\n\n**Alternatifler:** Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.\n\n**Dikkat:** Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir.",
+        "nerede": "",
+        "ne": "Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.",
+        "proje": "",
+        "dikkat": "Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir."
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "hesapsız",
+        "adres özeti",
+        "ortak ağ"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Adres açılır, konuşma başlar. Gelişim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Hesap neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-14a",
+      "tur": "mulakatci",
+      "soru": "Hesap neden yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.",
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "hesapsız",
+        "adres özeti",
+        "ortak ağ"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Adres açılır, konuşma başlar. Gelişim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Hesap neden yok?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-15",
+      "tur": "yaz",
+      "soru": "Para nasıl sınırlanıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kişi başına 3, site genelinde 30 oturum. Kredi biterse canlı oturum kapanır, sana bildirim gelir, kredi yüklenince kendiliğinden açılır. En dışta Anthropic hesabındaki aylık sınır var.",
+      "ozet": {
+        "konu": "Para nasıl sınırlanıyor?",
+        "arka": "**Ne işe yarar:** Kişi başına 3, site genelinde 30 oturum. Kredi biterse canlı oturum kapanır, sana bildirim gelir, kredi yüklenince kendiliğinden açılır. En dışta Anthropic hesabındaki aylık sınır var.",
+        "nerede": "",
+        "ne": "Kişi başına 3, site genelinde 30 oturum. Kredi biterse canlı oturum kapanır, sana bildirim gelir, kredi yüklenince kendiliğinden açılır. En dışta Anthropic hesabındaki aylık sınır var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "günlük sınır",
+        "kredi bildirimi",
+        "aylık tavan"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Diyalog Atölyesi proje dosyası › Ürün kararları",
+        "Kişi başına 3, site genelinde 30…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Para nasıl sınırlanıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-16",
+      "tur": "yaz",
+      "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "82 birim ve sunucu testi var (24 Aralık 2026). Tarayıcı testleri İngilizceyi, telefonu ve yarım konuşmayı dener. Yük testinde 1.000 kullanıcı koştu; 500 açık oturum sınırına takılanlar %10 oldu. Dikkat: Puanlar uzman bir eğitmenin puanlarıyla karşılaştırılmadı. Bugün yön gösterir, ölçüm sayılmaz.",
+      "ozet": {
+        "konu": "Testler ve sınırlar",
+        "arka": "**Ne işe yarar:** 82 birim ve sunucu testi var (24 Aralık 2026). Tarayıcı testleri İngilizceyi, telefonu ve yarım konuşmayı dener. Yük testinde 1.000 kullanıcı koştu; 500 açık oturum sınırına takılanlar %10 oldu.\n\n**Dikkat:** Puanlar uzman bir eğitmenin puanlarıyla karşılaştırılmadı. Bugün yön gösterir, ölçüm sayılmaz.",
+        "nerede": "",
+        "ne": "82 birim ve sunucu testi var (24 Aralık 2026). Tarayıcı testleri İngilizceyi, telefonu ve yarım konuşmayı dener. Yük testinde 1.000 kullanıcı koştu; 500 açık oturum sınırına takılanlar %10 oldu.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Puanlar uzman bir eğitmenin puanlarıyla karşılaştırılmadı. Bugün yön gösterir, ölçüm sayılmaz."
+      },
+      "unite": "projeler-diyalog",
+      "bolum": "Kalite",
+      "anahtar": [
+        "82 test",
+        "500 oturum sınırı",
+        "uzman onayı eksik"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Kalite",
+        "Diyalog Atölyesi proje dosyası › Kalite",
+        "82 birim ve sunucu testi var (24…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    },
+    {
+      "id": "pdi-projeler-diyalog-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"puanlama güvenilir mi?\" diyor.",
+      "cevap": "Üç boyut kodla hesaplanıyor, her puanın dayandığı soru görünüyor. Uzman karşılaştırması eksik, sıradaki iş o.",
+      "unite": "projeler-diyalog",
+      "bolum": "Kalite",
+      "anahtar": [
+        "82 test",
+        "500 oturum sınırı",
+        "uzman onayı eksik"
+      ],
+      "ipuclari": [
+        "Diyalog Atölyesi proje dosyası › Kalite",
+        "Diyalog Atölyesi proje dosyası › Kalite",
+        "82 birim ve sunucu testi var (24…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/diyalog.md",
+          "alinti": "### Testler ve sınırlar"
+        }
+      ]
+    }
+  ]
+}

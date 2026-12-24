@@ -15,7 +15,7 @@ Projeler kitabı (Ünite Atölyesi → Projeler) ilk iki ünitede ortak konular�
     "soru": "…", "cevap": "…",
     "anahtar": ["nokta 1", "nokta 2|eş anlamlısı"],
     "ipuclari": ["…", "…", "…"],
-    "kaynak": [{ "dosya": "docs/PROJE_REHBERI.md", "alinti": "dosyada aynen geçen kısa metin" }]
+    "kaynak": [{ "dosya": "docs/PROJE.md", "alinti": "dosyada aynen geçen kısa metin" }]
   }]
 }
 ```

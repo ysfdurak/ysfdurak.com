@@ -1,0 +1,992 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Kesit Power BI proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-kesit-powerbi",
+      "ad": "Kesit Power BI proje dosyası",
+      "giris": "Kesit Power BI, Power BI Desktop kurmadan DAX yazıp denetletebildiğin Türkçe bir eğitimdir. Tarayıcıda, DAX'ı benzeten kendi hesap motoru çalışır. Kaynaklar: kesit-powerbi (`kaynak` dalı) `docs/PROJE.md`, `NASIL.md`, `KALAN-GOREVLER.md`. Canlı: kesit.ysfdurak.com/powerbi (veriler kurgusal, Microsoft ile bağlantısı yok)."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pkb-projeler-kesit-powerbi-01",
+      "tur": "yaz",
+      "soru": "Kesit Power BI tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç kapıdan biriyle başlarsın: hiç bilmiyorum, biraz biliyorum, işim için lazım. İlk ölçünü bir dakikada yazarsın; program doğru mu diye hesaplar.",
+      "ozet": {
+        "konu": "Kesit Power BI tek ekranda",
+        "arka": "**Nerede:** kesit.ysfdurak.com/powerbi → Ana sayfa\n\n**Ne işe yarar:** Üç kapıdan biriyle başlarsın: hiç bilmiyorum, biraz biliyorum, işim için lazım. İlk ölçünü bir dakikada yazarsın; program doğru mu diye hesaplar.",
+        "nerede": "kesit.ysfdurak.com/powerbi → Ana sayfa",
+        "ne": "Üç kapıdan biriyle başlarsın: hiç bilmiyorum, biraz biliyorum, işim için lazım. İlk ölçünü bir dakikada yazarsın; program doğru mu diye hesaplar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-powerbi/ana.webp",
+            "alt": "Ana sayfa: üç başlangıç yolu ve bir dakikalık ilk ölçü"
+          }
+        ],
+        "sayilar": [
+          [
+            "Ders",
+            "161"
+          ],
+          [
+            "Ders içi alıştırma",
+            "1.459"
+          ],
+          [
+            "Örnek rapor",
+            "24 (104 sayfa)"
+          ],
+          [
+            "DAX işlevi",
+            "260"
+          ]
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "kurulumsuz",
+        "DAX motoru",
+        "ilk ölçü"
+      ],
+      "ipuclari": [
+        "kesit.ysfdurak.com/powerbi → Ana sayfa",
+        "Kesit Power BI proje dosyası › Bir bakışta",
+        "Üç kapıdan biriyle başlarsın: hiç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Kesit Power BI tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Power BI Desktop yalnız Windows'ta çalışır ve kurulum ister. Türkçe kaynakların çoğu videodur; yazdığın ölçünün doğru olup olmadığını kimse söylemez. Burada Mac'te, telefonda, kurum bilgisayarında ölçü yazar ve cevabını denetletirsin.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Power BI Desktop yalnız Windows'ta çalışır ve kurulum ister. Türkçe kaynakların çoğu videodur; yazdığın ölçünün doğru olup olmadığını kimse söylemez. Burada Mac'te, telefonda, kurum bilgisayarında ölçü yazar ve cevabını denetletirsin.",
+        "nerede": "",
+        "ne": "Power BI Desktop yalnız Windows'ta çalışır ve kurulum ister. Türkçe kaynakların çoğu videodur; yazdığın ölçünün doğru olup olmadığını kimse söylemez. Burada Mac'te, telefonda, kurum bilgisayarında ölçü yazar ve cevabını denetletirsin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "Windows şartı",
+        "video",
+        "denetlenmeyen ölçü"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Ürün",
+        "Kesit Power BI proje dosyası › Ürün",
+        "Power BI Desktop yalnız Windows'ta…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yeni başlayan analistten PL-300 ve DP-600 sınavına hazırlanana kadar 12 yol var. 24 soruluk seviye testi bildiğin dersleri atlatır.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Yeni başlayan analistten PL-300 ve DP-600 sınavına hazırlanana kadar 12 yol var. 24 soruluk seviye testi bildiğin dersleri atlatır.",
+        "nerede": "",
+        "ne": "Yeni başlayan analistten PL-300 ve DP-600 sınavına hazırlanana kadar 12 yol var. 24 soruluk seviye testi bildiğin dersleri atlatır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Yolunu seç",
+          "konu anlatımı",
+          "ölçüyü ya da görseli kur",
+          "Kontrol et",
+          "görev kâğıdını indir",
+          "Desktop'ta aynısını yap"
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "12 yol",
+        "PL-300",
+        "DP-600",
+        "görev kâğıdı"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Ürün",
+        "Kesit Power BI proje dosyası › Ürün",
+        "Yeni başlayan analistten PL-300 ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-04",
+      "tur": "yaz",
+      "soru": "Örnek raporlar ne öğretir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "24 raporun her biri bir soruya cevap verir: \"Hedefe ve geçen yıla göre neredeyiz?\" Sayılar resim değildir; yılı ya da kanalı değiştirince yeniden hesaplanır. Her raporun \"Nasıl yapıldı\" sekmesi vardır.",
+      "ozet": {
+        "konu": "Örnek raporlar ne öğretir?",
+        "arka": "**Ne işe yarar:** 24 raporun her biri bir soruya cevap verir: \"Hedefe ve geçen yıla göre neredeyiz?\" Sayılar resim değildir; yılı ya da kanalı değiştirince yeniden hesaplanır. Her raporun \"Nasıl yapıldı\" sekmesi vardır.",
+        "nerede": "",
+        "ne": "24 raporun her biri bir soruya cevap verir: \"Hedefe ve geçen yıla göre neredeyiz?\" Sayılar resim değildir; yılı ya da kanalı değiştirince yeniden hesaplanır. Her raporun \"Nasıl yapıldı\" sekmesi vardır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-powerbi/rapor.webp",
+            "alt": "Yönetici Özeti: 2024 net satışı, geçen yılla karşılaştırma ve kanal payı"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "soruyla başlayan rapor",
+        "canlı hesap",
+        "nasıl yapıldı"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Ürün",
+        "Kesit Power BI proje dosyası › Ürün",
+        "24 raporun her biri bir soruya cevap…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Örnek raporlar ne öğretir?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-05",
+      "tur": "yaz",
+      "soru": "Filtre bağlamı: aynı ölçü, başka sayı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı \"toplam satış\" ölçüsü Kitap satırında başka, Spor satırında başka sayı verir. Motor her hücre için önce hangi satırların göründüğünü bulur, sonra yalnız onları toplar. DAX'ın özü budur.",
+      "ozet": {
+        "konu": "Filtre bağlamı: aynı ölçü, başka sayı",
+        "arka": "**Nerede:** `app/dax.js` → `visible`\n\n**Ne işe yarar:** Aynı \"toplam satış\" ölçüsü Kitap satırında başka, Spor satırında başka sayı verir. Motor her hücre için önce hangi satırların göründüğünü bulur, sonra yalnız onları toplar. DAX'ın özü budur.",
+        "nerede": "`app/dax.js` → `visible`",
+        "ne": "Aynı \"toplam satış\" ölçüsü Kitap satırında başka, Spor satırında başka sayı verir. Motor her hücre için önce hangi satırların göründüğünü bulur, sonra yalnız onları toplar. DAX'ın özü budur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Hücre \"Kitap\"",
+          "Kategoriler süzülür",
+          "Urunler süzülür",
+          "Satislar süzülür",
+          "kalan satırlar toplanır"
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "görünen satırlar",
+        "ilişkiden akan filtre",
+        "ölçü ve sütun"
+      ],
+      "ipuclari": [
+        "`app/dax.js` → `visible`",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Aynı \"toplam satış\" ölçüsü Kitap…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Filtre bağlamı: aynı ölçü, başka sayı"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-05s",
+      "tur": "senaryo",
+      "soru": "\"Ölçü ile hesaplanmış sütun farkı ne?\"",
+      "cevap": "Sütun ürün kartındaki alan gibidir, bir kez yazılır ve durur. Ölçü ise raporu her açışında, o anki filtreye göre yeniden sayım yapmaktır.",
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "görünen satırlar",
+        "ilişkiden akan filtre",
+        "ölçü ve sütun"
+      ],
+      "ipuclari": [
+        "`app/dax.js` → `visible`",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Aynı \"toplam satış\" ölçüsü Kitap…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Filtre bağlamı: aynı ölçü, başka sayı"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-06",
+      "tur": "yaz",
+      "soru": "Cevap nasıl denetleniyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Yazdığın metne bakılmaz, sonuca bakılır. Görünen tabloda, iki değişik veride ve gizli dilimleyiciyle hesaplanır. `SUM` yerine `SUMX` yazıp doğru bulan da geçer; sonuçları tek tek elle yazan kalır.",
+      "ozet": {
+        "konu": "Cevap nasıl denetleniyor?",
+        "arka": "**Nerede:** `app/denetim.js`\n\n**Ne işe yarar:** Yazdığın metne bakılmaz, sonuca bakılır. Görünen tabloda, iki değişik veride ve gizli dilimleyiciyle hesaplanır. `SUM` yerine `SUMX` yazıp doğru bulan da geçer; sonuçları tek tek elle yazan kalır.\n\n**Alternatifler:** Metni çözümle karşılaştırmak: doğru ama başka yazılmış ölçü reddedilirdi.",
+        "nerede": "`app/denetim.js`",
+        "ne": "Yazdığın metne bakılmaz, sonuca bakılır. Görünen tabloda, iki değişik veride ve gizli dilimleyiciyle hesaplanır. `SUM` yerine `SUMX` yazıp doğru bulan da geçer; sonuçları tek tek elle yazan kalır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Metni çözümle karşılaştırmak: doğru ama başka yazılmış ölçü reddedilirdi.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-powerbi/olcu.webp",
+            "alt": "Mobil yerine Web yazılmış: farklı hücreler, senin sonucun ve beklenen yan yana"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "sonuç karşılaştırma",
+        "iki yeni veri",
+        "gizli dilimleyici"
+      ],
+      "ipuclari": [
+        "`app/denetim.js`",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Yazdığın metne bakılmaz, sonuca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Cevap nasıl denetleniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-06a",
+      "tur": "mulakatci",
+      "soru": "Cevap nasıl denetleniyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Metni çözümle karşılaştırmak: doğru ama başka yazılmış ölçü reddedilirdi.",
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "sonuç karşılaştırma",
+        "iki yeni veri",
+        "gizli dilimleyici"
+      ],
+      "ipuclari": [
+        "`app/denetim.js`",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Yazdığın metne bakılmaz, sonuca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Cevap nasıl denetleniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-07",
+      "tur": "yaz",
+      "soru": "Model kurma: ilişki ters olursa: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki tabloyu sen bağlarsın. Bağı ters kurarsan motor gerçekten öyle hesaplar ve her kategoride aynı toplamı görürsün; nedeni de yazar.",
+      "ozet": {
+        "konu": "Model kurma: ilişki ters olursa",
+        "arka": "**Nerede:** `app/gv.js`\n\n**Ne işe yarar:** İki tabloyu sen bağlarsın. Bağı ters kurarsan motor gerçekten öyle hesaplar ve her kategoride aynı toplamı görürsün; nedeni de yazar.",
+        "nerede": "`app/gv.js`",
+        "ne": "İki tabloyu sen bağlarsın. Bağı ters kurarsan motor gerçekten öyle hesaplar ve her kategoride aynı toplamı görürsün; nedeni de yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "kesit-powerbi/model.webp",
+            "alt": "Ters kurulan ilişki: her satırda aynı değer ve açıklaması"
+          }
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ilişki yönü",
+        "her satırda aynı değer",
+        "önizleme"
+      ],
+      "ipuclari": [
+        "`app/gv.js`",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "İki tabloyu sen bağlarsın. Bağı ters…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Model kurma: ilişki ters olursa"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-07s",
+      "tur": "senaryo",
+      "soru": "Raporda bütün kategoriler 1.250.772 ₺ gösteriyor.",
+      "cevap": "Filtre satış tablosuna ulaşmıyor: ilişki yok, ters ya da pasif. İşte de bu görüntüyü tanırsan sorunu dakikada bulursun.",
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ilişki yönü",
+        "her satırda aynı değer",
+        "önizleme"
+      ],
+      "ipuclari": [
+        "`app/gv.js`",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "İki tabloyu sen bağlarsın. Bağı ters…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Model kurma: ilişki ters olursa"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-08",
+      "tur": "yaz",
+      "soru": "Yıldız şema, depo diliyle: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ortada hareketler (Satislar, 1.620 satır), çevresinde kartlar (ürün, müşteri, tarih) durur. Ürünün adını her fişe yazmazsın; fişte kod, kartta ad olur. Filtre karttan fişe akar. Dikkat: Stok, günler boyunca toplanmaz. Pazartesi 100, salı 100 koli varsa iki günün stoğu 200 değildir.",
+      "ozet": {
+        "konu": "Yıldız şema, depo diliyle",
+        "arka": "**Ne işe yarar:** Ortada hareketler (Satislar, 1.620 satır), çevresinde kartlar (ürün, müşteri, tarih) durur. Ürünün adını her fişe yazmazsın; fişte kod, kartta ad olur. Filtre karttan fişe akar.\n\n**Dikkat:** Stok, günler boyunca toplanmaz. Pazartesi 100, salı 100 koli varsa iki günün stoğu 200 değildir.",
+        "nerede": "",
+        "ne": "Ortada hareketler (Satislar, 1.620 satır), çevresinde kartlar (ürün, müşteri, tarih) durur. Ürünün adını her fişe yazmazsın; fişte kod, kartta ad olur. Filtre karttan fişe akar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Stok, günler boyunca toplanmaz. Pazartesi 100, salı 100 koli varsa iki günün stoğu 200 değildir."
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "olay tablosu",
+        "boyut",
+        "kart ve fiş",
+        "yarı toplanabilir"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Ortada hareketler (Satislar, 1.620…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Yıldız şema, depo diliyle"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-09",
+      "tur": "yaz",
+      "soru": "Desktop'a geçiş: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tarayıcıda her şey yapılamaz. Dersin görev kâğıdını ve hazır çalışma dosyasını indirir, aynı işi gerçek Power BI'da yaparsın; beklenen sayılar kâğıtta yazar.",
+      "ozet": {
+        "konu": "Desktop'a geçiş",
+        "arka": "**Nerede:** Ders sayfası → \"Desktop'ta çalış\"\n\n**Ne işe yarar:** Tarayıcıda her şey yapılamaz. Dersin görev kâğıdını ve hazır çalışma dosyasını indirir, aynı işi gerçek Power BI'da yaparsın; beklenen sayılar kâğıtta yazar.\n\n**Alternatifler:** Hazır .pbix dosyası: ikili biçim, kodla üretilemez. Bu yüzden metin tabanlı PBIP seçildi.",
+        "nerede": "Ders sayfası → \"Desktop'ta çalış\"",
+        "ne": "Tarayıcıda her şey yapılamaz. Dersin görev kâğıdını ve hazır çalışma dosyasını indirir, aynı işi gerçek Power BI'da yaparsın; beklenen sayılar kâğıtta yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hazır .pbix dosyası: ikili biçim, kodla üretilemez. Bu yüzden metin tabanlı PBIP seçildi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "görev kâğıdı",
+        "PBIP",
+        "beklenen sayı"
+      ],
+      "ipuclari": [
+        "Ders sayfası → \"Desktop'ta çalış\"",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Tarayıcıda her şey yapılamaz. Dersin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Desktop'a geçiş"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-09a",
+      "tur": "mulakatci",
+      "soru": "Desktop'a geçiş: başka hangi yollar var, neden bu?",
+      "cevap": "Hazır .pbix dosyası: ikili biçim, kodla üretilemez. Bu yüzden metin tabanlı PBIP seçildi.",
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "görev kâğıdı",
+        "PBIP",
+        "beklenen sayı"
+      ],
+      "ipuclari": [
+        "Ders sayfası → \"Desktop'ta çalış\"",
+        "Kesit Power BI proje dosyası › Çalışma mantığı",
+        "Tarayıcıda her şey yapılamaz. Dersin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Desktop'a geçiş"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-10",
+      "tur": "yaz",
+      "soru": "Neden kendi DAX motoru?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Microsoft'un motoru tarayıcıda çalışmaz. Öğrencinin yazdığını çalıştırmanın tek yolu, DAX'ı okuyup hesaplayan bir motor yazmaktı. Dikkat: Motor Microsoft'un değildir; bilinen farklar uygulamanın Hakkında sayfasında yazar.",
+      "ozet": {
+        "konu": "Neden kendi DAX motoru?",
+        "arka": "**Ne işe yarar:** Microsoft'un motoru tarayıcıda çalışmaz. Öğrencinin yazdığını çalıştırmanın tek yolu, DAX'ı okuyup hesaplayan bir motor yazmaktı.\n\n**Alternatifler:** Sunucuda gerçek motor (lisans ve maliyet), cevabı ezberle karşılaştırmak (doğru cevabı reddeder), yalnız çoktan seçmeli soru (yazmayı öğretmez).\n\n**Dikkat:** Motor Microsoft'un değildir; bilinen farklar uygulamanın Hakkında sayfasında yazar.",
+        "nerede": "",
+        "ne": "Microsoft'un motoru tarayıcıda çalışmaz. Öğrencinin yazdığını çalıştırmanın tek yolu, DAX'ı okuyup hesaplayan bir motor yazmaktı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sunucuda gerçek motor (lisans ve maliyet), cevabı ezberle karşılaştırmak (doğru cevabı reddeder), yalnız çoktan seçmeli soru (yazmayı öğretmez).",
+        "proje": "",
+        "dikkat": "Motor Microsoft'un değildir; bilinen farklar uygulamanın Hakkında sayfasında yazar."
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "benzetim motoru",
+        "260 işlev",
+        "bilinen farklar"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Microsoft'un motoru tarayıcıda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Neden kendi DAX motoru?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-10a",
+      "tur": "mulakatci",
+      "soru": "Neden kendi DAX motoru?: başka hangi yollar var, neden bu?",
+      "cevap": "Sunucuda gerçek motor (lisans ve maliyet), cevabı ezberle karşılaştırmak (doğru cevabı reddeder), yalnız çoktan seçmeli soru (yazmayı öğretmez).",
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "benzetim motoru",
+        "260 işlev",
+        "bilinen farklar"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Microsoft'un motoru tarayıcıda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Neden kendi DAX motoru?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-11",
+      "tur": "yaz",
+      "soru": "İki dal: mutfak ve servis: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`kaynak` dalında 100'den çok küçük dosya düzenlenir. Derleme bunları tek pakette toplar, paket `main` dalına ikinci bir PR ile gelir ve Cloudflare yayınlar. Dikkat: Bir düzeltme iki PR ister. İkincisi unutulursa site eski kalır.",
+      "ozet": {
+        "konu": "İki dal: mutfak ve servis",
+        "arka": "**Ne işe yarar:** `kaynak` dalında 100'den çok küçük dosya düzenlenir. Derleme bunları tek pakette toplar, paket `main` dalına ikinci bir PR ile gelir ve Cloudflare yayınlar.\n\n**Dikkat:** Bir düzeltme iki PR ister. İkincisi unutulursa site eski kalır.",
+        "nerede": "",
+        "ne": "`kaynak` dalında 100'den çok küçük dosya düzenlenir. Derleme bunları tek pakette toplar, paket `main` dalına ikinci bir PR ile gelir ve Cloudflare yayınlar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bir düzeltme iki PR ister. İkincisi unutulursa site eski kalır.",
+        "akis": [
+          "kaynak'ta düzelt",
+          "testler",
+          "ghpack.sh ile derle",
+          "main'e yayın PR'ı",
+          "Cloudflare"
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kaynak",
+        "main",
+        "yayın kopyası",
+        "iki PR"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "`kaynak` dalında 100'den çok küçük…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### İki dal: mutfak ve servis"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-12",
+      "tur": "yaz",
+      "soru": "Açılış neden ikiye bölündü?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Paket büyüyünce açılış yavaşlıyordu. Mülakat ve sık hatalar ayrı dosyaya alındı; sayfa açıldıktan sonra gelir. Derleme, paket sınırı aşarsa durur.",
+      "ozet": {
+        "konu": "Açılış neden ikiye bölündü?",
+        "arka": "**Ne işe yarar:** Paket büyüyünce açılış yavaşlıyordu. Mülakat ve sık hatalar ayrı dosyaya alındı; sayfa açıldıktan sonra gelir. Derleme, paket sınırı aşarsa durur.",
+        "nerede": "",
+        "ne": "Paket büyüyünce açılış yavaşlıyordu. Mülakat ve sık hatalar ayrı dosyaya alındı; sayfa açıldıktan sonra gelir. Derleme, paket sınırı aşarsa durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Açılış paketi",
+            "4,67 MB"
+          ],
+          [
+            "Sıkıştırılmış",
+            "1,43 MB (sınır 1,56 MB)"
+          ]
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ertelenmiş paket",
+        "boyut sınırı"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Kesit Power BI proje dosyası › Mimari ve teknoloji",
+        "Paket büyüyünce açılış yavaşlıyordu.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Açılış neden ikiye bölündü?"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-13",
+      "tur": "yaz",
+      "soru": "Uygulamalı olsun: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kasım 2026'da Power BI'ı Kesit Excel kadar uygulamalı yapmak için dört aşama önerildi, dördünü de seçtin. Görsel ve model kurma görevleri, uygulamalı DAX dersleri ve çalışma paketi böyle geldi.",
+      "ozet": {
+        "konu": "Uygulamalı olsun",
+        "arka": "**Ne işe yarar:** Kasım 2026'da Power BI'ı Kesit Excel kadar uygulamalı yapmak için dört aşama önerildi, dördünü de seçtin. Görsel ve model kurma görevleri, uygulamalı DAX dersleri ve çalışma paketi böyle geldi.",
+        "nerede": "",
+        "ne": "Kasım 2026'da Power BI'ı Kesit Excel kadar uygulamalı yapmak için dört aşama önerildi, dördünü de seçtin. Görsel ve model kurma görevleri, uygulamalı DAX dersleri ve çalışma paketi böyle geldi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "görsel kurma",
+        "model kurma",
+        "dört aşama"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Ürün kararları",
+        "Kesit Power BI proje dosyası › Ürün kararları",
+        "Kasım 2026'da Power BI'ı Kesit Excel…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Uygulamalı olsun"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-14",
+      "tur": "yaz",
+      "soru": "Taklit etmemek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Service, paylaşım ve yetki ekranları tarayıcıda gerçekten yapılamaz. Bunlar için sahte ekran çizilmedi; karar ve teşhis sorusu sorulur, gerçek adımlar \"Kendi ortamında dene\" kutusunda durur.",
+      "ozet": {
+        "konu": "Taklit etmemek",
+        "arka": "**Ne işe yarar:** Service, paylaşım ve yetki ekranları tarayıcıda gerçekten yapılamaz. Bunlar için sahte ekran çizilmedi; karar ve teşhis sorusu sorulur, gerçek adımlar \"Kendi ortamında dene\" kutusunda durur.",
+        "nerede": "",
+        "ne": "Service, paylaşım ve yetki ekranları tarayıcıda gerçekten yapılamaz. Bunlar için sahte ekran çizilmedi; karar ve teşhis sorusu sorulur, gerçek adımlar \"Kendi ortamında dene\" kutusunda durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "Service",
+        "karar sorusu",
+        "sahte ekran yok"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Ürün kararları",
+        "Kesit Power BI proje dosyası › Ürün kararları",
+        "Service, paylaşım ve yetki ekranları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Taklit etmemek"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-15",
+      "tur": "yaz",
+      "soru": "Veri, hesap ve yapay zekâ: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hesap açılmaz, ilerleme tarayıcıda durur ve dosyayla taşınır. Uygulamanın içinde yapay zekâ çalışmaz; \"Yapay zekâ için kopyala\" düğmesi soruyu panoya alır, nereye yapıştıracağına sen karar verirsin. Ürün kararlarını sen verdin, kod ve içerik Claude ile geliştirildi; README bunu yazar.",
+      "ozet": {
+        "konu": "Veri, hesap ve yapay zekâ",
+        "arka": "**Ne işe yarar:** Hesap açılmaz, ilerleme tarayıcıda durur ve dosyayla taşınır. Uygulamanın içinde yapay zekâ çalışmaz; \"Yapay zekâ için kopyala\" düğmesi soruyu panoya alır, nereye yapıştıracağına sen karar verirsin. Ürün kararlarını sen verdin, kod ve içerik Claude ile geliştirildi; README bunu yazar.",
+        "nerede": "",
+        "ne": "Hesap açılmaz, ilerleme tarayıcıda durur ve dosyayla taşınır. Uygulamanın içinde yapay zekâ çalışmaz; \"Yapay zekâ için kopyala\" düğmesi soruyu panoya alır, nereye yapıştıracağına sen karar verirsin. Ürün kararlarını sen verdin, kod ve içerik Claude ile geliştirildi; README bunu yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "hesapsız",
+        "yedek dosyası",
+        "panoya kopyala"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Ürün kararları",
+        "Kesit Power BI proje dosyası › Ürün kararları",
+        "Hesap açılmaz, ilerleme tarayıcıda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Veri, hesap ve yapay zekâ"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-16",
+      "tur": "yaz",
+      "soru": "Gerçek Power BI ile karşılaştırma: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Motor, senin bilgisayarındaki Power BI Desktop ile altı turda karşılaştırıldı. Bulunan farklar motora işlendi. Örneğin boş tarihli satışlar için gerçek Power BI'ın eklediği boş satır da eklendi.",
+      "ozet": {
+        "konu": "Gerçek Power BI ile karşılaştırma",
+        "arka": "**Ne işe yarar:** Motor, senin bilgisayarındaki Power BI Desktop ile altı turda karşılaştırıldı. Bulunan farklar motora işlendi. Örneğin boş tarihli satışlar için gerçek Power BI'ın eklediği boş satır da eklendi.",
+        "nerede": "",
+        "ne": "Motor, senin bilgisayarındaki Power BI Desktop ile altı turda karşılaştırıldı. Bulunan farklar motora işlendi. Örneğin boş tarihli satışlar için gerçek Power BI'ın eklediği boş satır da eklendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Karşılaştırılan ölçü",
+            "1.112"
+          ],
+          [
+            "Sorgu",
+            "237"
+          ],
+          [
+            "Vaka ölçüsü",
+            "187"
+          ],
+          [
+            "Power Query sorgusu",
+            "207"
+          ]
+        ]
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "altı tur",
+        "Desktop",
+        "kalan farklar"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Kalite",
+        "Kesit Power BI proje dosyası › Kalite",
+        "Motor, senin bilgisayarındaki Power BI…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Gerçek Power BI ile karşılaştırma"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"senin motorun yanılırsa öğrenci yanlış öğrenir\" diyor.",
+      "cevap": "Doğru, en büyük risk bu. Bu yüzden \"birebir aynı\" demiyorum; hangi ölçülerde denediğimi ve kalan farkları yazıyorum.",
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "altı tur",
+        "Desktop",
+        "kalan farklar"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Kalite",
+        "Kesit Power BI proje dosyası › Kalite",
+        "Motor, senin bilgisayarındaki Power BI…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Gerçek Power BI ile karşılaştırma"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-17",
+      "tur": "yaz",
+      "soru": "Denetçiyi de sınamak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Doğru çözümler bilerek bozulur (`ALL` yerine `ALLSELECTED` gibi) ve denetçinin yakalayıp yakalamadığına bakılır. Son koşuda 63 bozmanın 63'ü yakalandı. Bu, terazinin üstüne bilinen ağırlık koymaktır.",
+      "ozet": {
+        "konu": "Denetçiyi de sınamak",
+        "arka": "**Nerede:** `tests/hiddenval.js`\n\n**Ne işe yarar:** Doğru çözümler bilerek bozulur (`ALL` yerine `ALLSELECTED` gibi) ve denetçinin yakalayıp yakalamadığına bakılır. Son koşuda 63 bozmanın 63'ü yakalandı. Bu, terazinin üstüne bilinen ağırlık koymaktır.",
+        "nerede": "`tests/hiddenval.js`",
+        "ne": "Doğru çözümler bilerek bozulur (`ALL` yerine `ALLSELECTED` gibi) ve denetçinin yakalayıp yakalamadığına bakılır. Son koşuda 63 bozmanın 63'ü yakalandı. Bu, terazinin üstüne bilinen ağırlık koymaktır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "bilerek bozmak",
+        "63 / 63",
+        "terazi"
+      ],
+      "ipuclari": [
+        "`tests/hiddenval.js`",
+        "Kesit Power BI proje dosyası › Kalite",
+        "Doğru çözümler bilerek bozulur (`ALL`…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Denetçiyi de sınamak"
+        }
+      ]
+    },
+    {
+      "id": "pkb-projeler-kesit-powerbi-18",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
+        "nerede": "",
+        "ne": "Grafiğin rengi ve başlığı denetlenmez, yalnız taşıdığı veri denetlenir. Fabric'in SQL ve Spark kodu çalışmaz. İngilizce tanıtım turunda hâlâ eski ders sayısı (158) yazıyor. Sınır değeri denemesi (500 ve üstü) Excel'de yapıldı, burada yapılmadı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-kesit-powerbi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "biçim denetlenmez",
+        "Fabric çalışmaz",
+        "eski sayı"
+      ],
+      "ipuclari": [
+        "Kesit Power BI proje dosyası › Kalite",
+        "Kesit Power BI proje dosyası › Kalite",
+        "Grafiğin rengi ve başlığı denetlenmez,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/kesit-powerbi.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1035 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "WDL proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-wdl",
+      "ad": "WDL proje dosyası",
+      "giris": "WDL (Warehouse Decision Lab) depo yerleşimini metreyle çizer, adresleri üretir, stoğu yerleştirir ve toplamayı, mal kabulü, sevkiyatı, bütün günü simüle eder. Cevapladığı soru: \"Yerleşimi değiştirsem ne kazanırım?\" Kaynaklar: warehouse-decision-lab `docs/PROJE.md`, `docs/06-kural-setleri.md`, `docs/07-performans.md`, `docs/17-gercek-veri.md`."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "pw-projeler-wdl-01",
+      "tur": "yaz",
+      "soru": "WDL tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Raf, koridor, kapı ve alanlar metre ölçekli bir planda durur. Örnek depo 80 × 50 metre, 3.210 adresli. Aynı plan üstünde adres, stok ve simülasyon çalışır.",
+      "ozet": {
+        "konu": "WDL tek ekranda",
+        "arka": "**Nerede:** WDL → Örnek veriyle dene → Depo Yerleşimi\n\n**Ne işe yarar:** Raf, koridor, kapı ve alanlar metre ölçekli bir planda durur. Örnek depo 80 × 50 metre, 3.210 adresli. Aynı plan üstünde adres, stok ve simülasyon çalışır.",
+        "nerede": "WDL → Örnek veriyle dene → Depo Yerleşimi",
+        "ne": "Raf, koridor, kapı ve alanlar metre ölçekli bir planda durur. Örnek depo 80 × 50 metre, 3.210 adresli. Aynı plan üstünde adres, stok ve simülasyon çalışır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "wdl/yerlesim.webp",
+            "alt": "Depo Yerleşimi: raflar, koridorlar, mal kabul ve sevkiyat alanı; sağda plan özeti"
+          }
+        ],
+        "sayilar": [
+          [
+            "Kural",
+            "230 (43 onaylı, 170 geçici, 17 açık)"
+          ],
+          [
+            "Ekran",
+            "13"
+          ],
+          [
+            "Birim ve referans testi",
+            "159"
+          ],
+          [
+            "MCP aracı",
+            "9 (salt okuma)"
+          ]
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "metre ölçekli plan",
+        "adres",
+        "stok",
+        "simülasyon"
+      ],
+      "ipuclari": [
+        "WDL → Örnek veriyle dene → Depo Yerleşimi",
+        "WDL proje dosyası › Bir bakışta",
+        "Raf, koridor, kapı ve alanlar metre…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### WDL tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Hızlı ürünü öne alsak kaç kişi kazanırız?\" sorusu çoğu depoda tahminle cevaplanır. Sahada denemek yüzlerce palet taşımak demektir. WDL aynı siparişi iki yerleşimde yürütür ve farkı ölçer.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** \"Hızlı ürünü öne alsak kaç kişi kazanırız?\" sorusu çoğu depoda tahminle cevaplanır. Sahada denemek yüzlerce palet taşımak demektir. WDL aynı siparişi iki yerleşimde yürütür ve farkı ölçer.",
+        "nerede": "",
+        "ne": "\"Hızlı ürünü öne alsak kaç kişi kazanırız?\" sorusu çoğu depoda tahminle cevaplanır. Sahada denemek yüzlerce palet taşımak demektir. WDL aynı siparişi iki yerleşimde yürütür ve farkı ölçer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Ürün",
+      "anahtar": [
+        "tahmin yerine deneme",
+        "aynı sipariş iki yerleşim",
+        "palet taşımadan karar"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün",
+        "WDL proje dosyası › Ürün",
+        "\"Hızlı ürünü öne alsak kaç kişi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-02s",
+      "tur": "senaryo",
+      "soru": "Müdür \"sorter alalım mı?\" diye soruyor. Nereden başlarsın?",
+      "cevap": "Konsept Karşılaştırma ekranından. SKU sayısı, günlük satır ve kişi maliyetini girersin; klasik toplama, sorter ve kutu deposu aynı talep ve aynı servis hedefiyle yan yana gelir. Fiyatlar örnektir, tedarikçi teklifini girmeden karar verme.",
+      "unite": "projeler-wdl",
+      "bolum": "Ürün",
+      "anahtar": [
+        "tahmin yerine deneme",
+        "aynı sipariş iki yerleşim",
+        "palet taşımadan karar"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün",
+        "WDL proje dosyası › Ürün",
+        "\"Hızlı ürünü öne alsak kaç kişi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-03",
+      "tur": "yaz",
+      "soru": "Kimin için ve akış: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depo yöneticisi ve süreç geliştirme için. Plan çizmeyen de sipariş dosyasıyla başlayabilir.",
+      "ozet": {
+        "konu": "Kimin için ve akış",
+        "arka": "**Ne işe yarar:** Depo yöneticisi ve süreç geliştirme için. Plan çizmeyen de sipariş dosyasıyla başlayabilir.",
+        "nerede": "",
+        "ne": "Depo yöneticisi ve süreç geliştirme için. Plan çizmeyen de sipariş dosyasıyla başlayabilir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Planı çiz ya da şablonla üret",
+          "adresleri oluştur",
+          "stok ve siparişi yükle",
+          "toplamayı çalıştır",
+          "yeni yerleşim dene",
+          "karşılaştır",
+          "hareket iş emrini yazdır"
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Ürün",
+      "anahtar": [
+        "şablon",
+        "içe aktarma",
+        "karşılaştırma",
+        "iş emri"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün",
+        "WDL proje dosyası › Ürün",
+        "Depo yöneticisi ve süreç geliştirme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Kimin için ve akış"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-04",
+      "tur": "yaz",
+      "soru": "Neden Excel ya da hazır simülasyon değil?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Excel raflar arasındaki gerçek yolu bilmez. Büyük simülasyon programları uzman ve bütçe ister. WDL tek dosyadır, çift tıkla açılır.",
+      "ozet": {
+        "konu": "Neden Excel ya da hazır simülasyon değil?",
+        "arka": "**Ne işe yarar:** Excel raflar arasındaki gerçek yolu bilmez. Büyük simülasyon programları uzman ve bütçe ister. WDL tek dosyadır, çift tıkla açılır.\n\n**Alternatifler:** Excel (yol hesabı yok), AnyLogic ya da FlexSim gibi programlar (daha ayrıntılı ama kurulum, lisans ve eğitim ister), danışmanlık çalışması (tek seferlik).",
+        "nerede": "",
+        "ne": "Excel raflar arasındaki gerçek yolu bilmez. Büyük simülasyon programları uzman ve bütçe ister. WDL tek dosyadır, çift tıkla açılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Excel (yol hesabı yok), AnyLogic ya da FlexSim gibi programlar (daha ayrıntılı ama kurulum, lisans ve eğitim ister), danışmanlık çalışması (tek seferlik).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Ürün",
+      "anahtar": [
+        "tek dosya",
+        "kurulum yok",
+        "gerçek yol"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün",
+        "WDL proje dosyası › Ürün",
+        "Excel raflar arasındaki gerçek yolu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Neden Excel ya da hazır simülasyon değil?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-04a",
+      "tur": "mulakatci",
+      "soru": "Neden Excel ya da hazır simülasyon değil?: başka hangi yollar var, neden bu?",
+      "cevap": "Excel (yol hesabı yok), AnyLogic ya da FlexSim gibi programlar (daha ayrıntılı ama kurulum, lisans ve eğitim ister), danışmanlık çalışması (tek seferlik).",
+      "unite": "projeler-wdl",
+      "bolum": "Ürün",
+      "anahtar": [
+        "tek dosya",
+        "kurulum yok",
+        "gerçek yol"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün",
+        "WDL proje dosyası › Ürün",
+        "Excel raflar arasındaki gerçek yolu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Neden Excel ya da hazır simülasyon değil?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-05",
+      "tur": "yaz",
+      "soru": "Yürüme mesafesi nasıl bulunur?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Koridorların orta hattı bir yol haritasına çevrilir. İki göz arasındaki mesafe bu haritada en kısa yoldur; rota rafın içinden geçemez. Dikkat: Koridor yolu kopuksa o göz toplanamaz. Ekran bunu \"lokasyonu bulunamayan satır\" diye sayar; sessizce atlasa maliyet düşmüş görünürdü.",
+      "ozet": {
+        "konu": "Yürüme mesafesi nasıl bulunur?",
+        "arka": "**Nerede:** `src/core/network.js`\n\n**Ne işe yarar:** Koridorların orta hattı bir yol haritasına çevrilir. İki göz arasındaki mesafe bu haritada en kısa yoldur; rota rafın içinden geçemez.\n\n**Dikkat:** Koridor yolu kopuksa o göz toplanamaz. Ekran bunu \"lokasyonu bulunamayan satır\" diye sayar; sessizce atlasa maliyet düşmüş görünürdü.",
+        "nerede": "`src/core/network.js`",
+        "ne": "Koridorların orta hattı bir yol haritasına çevrilir. İki göz arasındaki mesafe bu haritada en kısa yoldur; rota rafın içinden geçemez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Koridor yolu kopuksa o göz toplanamaz. Ekran bunu \"lokasyonu bulunamayan satır\" diye sayar; sessizce atlasa maliyet düşmüş görünürdü."
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "koridor ağı",
+        "en kısa yol",
+        "bulunamayan satır"
+      ],
+      "ipuclari": [
+        "`src/core/network.js`",
+        "WDL proje dosyası › Çalışma mantığı",
+        "Koridorların orta hattı bir yol…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Yürüme mesafesi nasıl bulunur?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-06",
+      "tur": "yaz",
+      "soru": "Toplama turu: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Toplayıcı en yakın göze gider, sonra oradan en yakına. Süre iki parçadır: yürüme ve elleçleme. Örnek depoda 500 siparişte 60.349 metre yürünür; sürenin %46'sı yürümedir.",
+      "ozet": {
+        "konu": "Toplama turu",
+        "arka": "**Nerede:** Toplama Simülasyonu\n\n**Ne işe yarar:** Toplayıcı en yakın göze gider, sonra oradan en yakına. Süre iki parçadır: yürüme ve elleçleme. Örnek depoda 500 siparişte 60.349 metre yürünür; sürenin %46'sı yürümedir.\n\n**Alternatifler:** S-şekli (koridoru baştan sona yürü), en büyük boşluk, 2-opt (kesişen yolu düzelt), \"en iyisini seç\".",
+        "nerede": "Toplama Simülasyonu",
+        "ne": "Toplayıcı en yakın göze gider, sonra oradan en yakına. Süre iki parçadır: yürüme ve elleçleme. Örnek depoda 500 siparişte 60.349 metre yürünür; sürenin %46'sı yürümedir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "S-şekli (koridoru baştan sona yürü), en büyük boşluk, 2-opt (kesişen yolu düzelt), \"en iyisini seç\".",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "wdl/toplama.webp",
+            "alt": "Toplama sonucu: toplam yürüme, sipariş başı süre, kişi-saat ve model güveni"
+          }
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en yakın sonraki",
+        "yürüme payı",
+        "elleçleme"
+      ],
+      "ipuclari": [
+        "Toplama Simülasyonu",
+        "WDL proje dosyası › Çalışma mantığı",
+        "Toplayıcı en yakın göze gider, sonra…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Toplama turu"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-06a",
+      "tur": "mulakatci",
+      "soru": "Toplama turu: başka hangi yollar var, neden bu?",
+      "cevap": "S-şekli (koridoru baştan sona yürü), en büyük boşluk, 2-opt (kesişen yolu düzelt), \"en iyisini seç\".",
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en yakın sonraki",
+        "yürüme payı",
+        "elleçleme"
+      ],
+      "ipuclari": [
+        "Toplama Simülasyonu",
+        "WDL proje dosyası › Çalışma mantığı",
+        "Toplayıcı en yakın göze gider, sonra…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Toplama turu"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-07",
+      "tur": "yaz",
+      "soru": "Isı haritası: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İşin hangi rafta toplandığını plan üstünde gösterir. Koyu raf çok satır alır. Yavaş ürün kapının dibindeyse burada görünür.",
+      "ozet": {
+        "konu": "Isı haritası",
+        "arka": "**Ne işe yarar:** İşin hangi rafta toplandığını plan üstünde gösterir. Koyu raf çok satır alır. Yavaş ürün kapının dibindeyse burada görünür.",
+        "nerede": "",
+        "ne": "İşin hangi rafta toplandığını plan üstünde gösterir. Koyu raf çok satır alır. Yavaş ürün kapının dibindeyse burada görünür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "wdl/isi.webp",
+            "alt": "Isı haritası: koyu raflar en çok sipariş satırı alan raflar"
+          }
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "sipariş satırı",
+        "koyu raf",
+        "yerleşim hatası"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Çalışma mantığı",
+        "WDL proje dosyası › Çalışma mantığı",
+        "İşin hangi rafta toplandığını plan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Isı haritası"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-08",
+      "tur": "yaz",
+      "soru": "Adresleme (slotting): ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ürünler sipariş satırına göre A, B, C sınıfına ayrılır. Her göze yürüme mesafesi ve kat cezasıyla puan verilir; hızlı ürün düşük puanlı göze gider. Artımlı yöntem \"50 hareketle ne kazanırım?\" sorusunu cevaplar.",
+      "ozet": {
+        "konu": "Adresleme (slotting)",
+        "arka": "**Nerede:** `src/core/slotting.js`\n\n**Ne işe yarar:** Ürünler sipariş satırına göre A, B, C sınıfına ayrılır. Her göze yürüme mesafesi ve kat cezasıyla puan verilir; hızlı ürün düşük puanlı göze gider. Artımlı yöntem \"50 hareketle ne kazanırım?\" sorusunu cevaplar.",
+        "nerede": "`src/core/slotting.js`",
+        "ne": "Ürünler sipariş satırına göre A, B, C sınıfına ayrılır. Her göze yürüme mesafesi ve kat cezasıyla puan verilir; hızlı ürün düşük puanlı göze gider. Artımlı yöntem \"50 hareketle ne kazanırım?\" sorusunu cevaplar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ABC",
+        "puan",
+        "artımlı hareket",
+        "uygulanabilir sıra"
+      ],
+      "ipuclari": [
+        "`src/core/slotting.js`",
+        "WDL proje dosyası › Çalışma mantığı",
+        "Ürünler sipariş satırına göre A, B, C…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Adresleme (slotting)"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-08s",
+      "tur": "senaryo",
+      "soru": "Sistem iki paletin yerini değiştirmeni istiyor ama iki göz de dolu. İş emri ne yapmalı?",
+      "cevap": "Bir paleti geçici alana aldırır, ötekini yerine koydurur, sonra geçicidekini yerleştirir. WDL'nin iş emri bu sırayı kendisi kurar; hedefi dolu bir adım yazmaz.",
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "ABC",
+        "puan",
+        "artımlı hareket",
+        "uygulanabilir sıra"
+      ],
+      "ipuclari": [
+        "`src/core/slotting.js`",
+        "WDL proje dosyası › Çalışma mantığı",
+        "Ürünler sipariş satırına göre A, B, C…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Adresleme (slotting)"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-09",
+      "tur": "yaz",
+      "soru": "Günlük Akış ve darboğaz: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "On operasyon aynı saatte çalışır: mal kabulden sayıma. Biri gecikince sonraki bekler. Darboğazı bulmak için her kaynağa bir tane eklenir ve gün yeniden çalıştırılır.",
+      "ozet": {
+        "konu": "Günlük Akış ve darboğaz",
+        "arka": "**Nerede:** `src/core/dayFlow.js`\n\n**Ne işe yarar:** On operasyon aynı saatte çalışır: mal kabulden sayıma. Biri gecikince sonraki bekler. Darboğazı bulmak için her kaynağa bir tane eklenir ve gün yeniden çalıştırılır.",
+        "nerede": "`src/core/dayFlow.js`",
+        "ne": "On operasyon aynı saatte çalışır: mal kabulden sayıma. Biri gecikince sonraki bekler. Darboğazı bulmak için her kaynağa bir tane eklenir ve gün yeniden çalıştırılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "wdl/gunluk-akis.webp",
+            "alt": "Darboğaz tablosu: her kaynaktan bir tane daha eklenince ne değişiyor"
+          }
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aynı saat",
+        "bir tane ekle",
+        "doluluk yanıltır"
+      ],
+      "ipuclari": [
+        "`src/core/dayFlow.js`",
+        "WDL proje dosyası › Çalışma mantığı",
+        "On operasyon aynı saatte çalışır: mal…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Günlük Akış ve darboğaz"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-09s",
+      "tur": "senaryo",
+      "soru": "Toplamacı %96 dolu, yükleme kapısı %57 dolu. Hangisini artırırsın?",
+      "cevap": "Doluluğa değil sonuca bak. Örnek günde bir kapı gecikmeyi 102 dakika, bir toplamacı 45 dakika azaltıyor. Darboğaz kapıdır.",
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "aynı saat",
+        "bir tane ekle",
+        "doluluk yanıltır"
+      ],
+      "ipuclari": [
+        "`src/core/dayFlow.js`",
+        "WDL proje dosyası › Çalışma mantığı",
+        "On operasyon aynı saatte çalışır: mal…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Günlük Akış ve darboğaz"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-10",
+      "tur": "yaz",
+      "soru": "Fazla mesai neden ayrı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Vardiya bitince toplanmış siparişin paketlenmesi sürer. Eskiden bu süre vardiyaya yazılıyor, istasyon %184 dolu görünüyordu. Artık doluluk yalnız vardiya içinden hesaplanır, kalanı fazla mesai olarak ayrı yazılır.",
+      "ozet": {
+        "konu": "Fazla mesai neden ayrı?",
+        "arka": "**Ne işe yarar:** Vardiya bitince toplanmış siparişin paketlenmesi sürer. Eskiden bu süre vardiyaya yazılıyor, istasyon %184 dolu görünüyordu. Artık doluluk yalnız vardiya içinden hesaplanır, kalanı fazla mesai olarak ayrı yazılır.",
+        "nerede": "",
+        "ne": "Vardiya bitince toplanmış siparişin paketlenmesi sürer. Eskiden bu süre vardiyaya yazılıyor, istasyon %184 dolu görünüyordu. Artık doluluk yalnız vardiya içinden hesaplanır, kalanı fazla mesai olarak ayrı yazılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "vardiya içi doluluk",
+        "ayrı fazla mesai"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Çalışma mantığı",
+        "WDL proje dosyası › Çalışma mantığı",
+        "Vardiya bitince toplanmış siparişin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Fazla mesai neden ayrı?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-11",
+      "tur": "yaz",
+      "soru": "Tek dosya, sunucu yok: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "`wdl.html` çift tıkla açılır. Veri tarayıcının kendi deposunda kalır; güvenlik kuralı sayfanın internete bağlanmasını yasaklar. Dikkat: Tarayıcı verisi silinirse planlar da gider. Yedek almayı unutma.",
+      "ozet": {
+        "konu": "Tek dosya, sunucu yok",
+        "arka": "**Ne işe yarar:** `wdl.html` çift tıkla açılır. Veri tarayıcının kendi deposunda kalır; güvenlik kuralı sayfanın internete bağlanmasını yasaklar.\n\n**Alternatifler:** Sunucu ve veritabanı: beş kişi aynı stoğu güncelleyecekse ya da WMS'ten veri akacaksa gerekir. Bugün tek kullanıcılı olduğu için maliyet ve giriş ekranı gereksiz.\n\n**Dikkat:** Tarayıcı verisi silinirse planlar da gider. Yedek almayı unutma.",
+        "nerede": "",
+        "ne": "`wdl.html` çift tıkla açılır. Veri tarayıcının kendi deposunda kalır; güvenlik kuralı sayfanın internete bağlanmasını yasaklar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sunucu ve veritabanı: beş kişi aynı stoğu güncelleyecekse ya da WMS'ten veri akacaksa gerekir. Bugün tek kullanıcılı olduğu için maliyet ve giriş ekranı gereksiz.",
+        "proje": "",
+        "dikkat": "Tarayıcı verisi silinirse planlar da gider. Yedek almayı unutma."
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çift tık",
+        "veri cihazda",
+        "yedek"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "`wdl.html` çift tıkla açılır. Veri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Tek dosya, sunucu yok"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-11a",
+      "tur": "mulakatci",
+      "soru": "Tek dosya, sunucu yok: başka hangi yollar var, neden bu?",
+      "cevap": "Sunucu ve veritabanı: beş kişi aynı stoğu güncelleyecekse ya da WMS'ten veri akacaksa gerekir. Bugün tek kullanıcılı olduğu için maliyet ve giriş ekranı gereksiz.",
+      "unite": "projeler-wdl",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çift tık",
+        "veri cihazda",
+        "yedek"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "`wdl.html` çift tıkla açılır. Veri…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Tek dosya, sunucu yok"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-12",
+      "tur": "yaz",
+      "soru": "Raf, adres ve stok ayrı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Adres rafın kimliğini tutar, konumu tutmaz. Raf taşınınca adres kodu değişmez. Stok ayrı bir settedir, çünkü plan onaylanıp kilitlenir ama stok her gün değişir.",
+      "ozet": {
+        "konu": "Raf, adres ve stok ayrı",
+        "arka": "**Ne işe yarar:** Adres rafın kimliğini tutar, konumu tutmaz. Raf taşınınca adres kodu değişmez. Stok ayrı bir settedir, çünkü plan onaylanıp kilitlenir ama stok her gün değişir.\n\n**Alternatifler:** Hepsini tek kayıtta tutmak: her stok hareketi yeni plan sürümü doğururdu.",
+        "nerede": "",
+        "ne": "Adres rafın kimliğini tutar, konumu tutmaz. Raf taşınınca adres kodu değişmez. Stok ayrı bir settedir, çünkü plan onaylanıp kilitlenir ama stok her gün değişir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Hepsini tek kayıtta tutmak: her stok hareketi yeni plan sürümü doğururdu.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "üç katman",
+        "sabit kod",
+        "kilitli plan"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "Adres rafın kimliğini tutar, konumu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Raf, adres ve stok ayrı"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-12a",
+      "tur": "mulakatci",
+      "soru": "Raf, adres ve stok ayrı: başka hangi yollar var, neden bu?",
+      "cevap": "Hepsini tek kayıtta tutmak: her stok hareketi yeni plan sürümü doğururdu.",
+      "unite": "projeler-wdl",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "üç katman",
+        "sabit kod",
+        "kilitli plan"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "Adres rafın kimliğini tutar, konumu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Raf, adres ve stok ayrı"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-13",
+      "tur": "yaz",
+      "soru": "3B görünüm: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı planı üç boyutlu gösterir, hesaplanan turu yürütür. Yerleşimi üst yönetime anlatırken işe yarar; hesap 2B ile aynıdır.",
+      "ozet": {
+        "konu": "3B görünüm",
+        "arka": "**Ne işe yarar:** Aynı planı üç boyutlu gösterir, hesaplanan turu yürütür. Yerleşimi üst yönetime anlatırken işe yarar; hesap 2B ile aynıdır.",
+        "nerede": "",
+        "ne": "Aynı planı üç boyutlu gösterir, hesaplanan turu yürütür. Yerleşimi üst yönetime anlatırken işe yarar; hesap 2B ile aynıdır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "wdl/3b.webp",
+            "alt": "3B görünüm: raflar, paletler ve mal kabul kapıları"
+          }
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "aynı plan",
+        "tur oynatma",
+        "anlatım"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "WDL proje dosyası › Mimari ve teknoloji",
+        "Aynı planı üç boyutlu gösterir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### 3B görünüm"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-14",
+      "tur": "yaz",
+      "soru": "Kural kodda, değer sende: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hız, süre ve eşikler Parametreler ekranından girilir. Koddaki sayılar örnektir. Ekran sen ölçene kadar \"Kalibre edilmedi\" yazar.",
+      "ozet": {
+        "konu": "Kural kodda, değer sende",
+        "arka": "**Ne işe yarar:** Hız, süre ve eşikler Parametreler ekranından girilir. Koddaki sayılar örnektir. Ekran sen ölçene kadar \"Kalibre edilmedi\" yazar.",
+        "nerede": "",
+        "ne": "Hız, süre ve eşikler Parametreler ekranından girilir. Koddaki sayılar örnektir. Ekran sen ölçene kadar \"Kalibre edilmedi\" yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "parametre",
+        "örnek değer",
+        "kalibrasyon"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün kararları",
+        "WDL proje dosyası › Ürün kararları",
+        "Hız, süre ve eşikler Parametreler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Kural kodda, değer sende"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-14s",
+      "tur": "senaryo",
+      "soru": "Başka bir depo WDL'yi kullanmak istiyor. İlk işi ne olmalı?",
+      "cevap": "Kendi sürelerini girmek ya da el terminali kaydıyla kalibre etmek. Yoksa sonuç senin deponun örnek süreleriyle çıkar. İki yerleşimin farkı yine yön gösterir, mutlak süre göstermez.",
+      "unite": "projeler-wdl",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "parametre",
+        "örnek değer",
+        "kalibrasyon"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün kararları",
+        "WDL proje dosyası › Ürün kararları",
+        "Hız, süre ve eşikler Parametreler…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Kural kodda, değer sende"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-15",
+      "tur": "yaz",
+      "soru": "Konsept karşılaştırma: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.",
+      "ozet": {
+        "konu": "Konsept karşılaştırma",
+        "arka": "**Ne işe yarar:** Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.\n\n**Alternatifler:** Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.",
+        "nerede": "",
+        "ne": "Klasik toplama, sorter, kutu AS/RS ve karma yapıları on yıllık net bugünkü değerle sıralar. Örnek değerlerle klasik toplama önde çıkıyor: hiçbir yatırım kendini geri ödemiyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "wdl/konsept.webp",
+            "alt": "Konsept Karşılaştırma: tek cümle sonuç ve yapıların on yıllık değeri"
+          }
+        ]
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "net bugünkü değer",
+        "aynı servis hedefi",
+        "ayrı araç"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün kararları",
+        "WDL proje dosyası › Ürün kararları",
+        "Klasik toplama, sorter, kutu AS/RS ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Konsept karşılaştırma"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-15a",
+      "tur": "mulakatci",
+      "soru": "Konsept karşılaştırma: başka hangi yollar var, neden bu?",
+      "cevap": "Sorterın şut ve kat ayrıntısı Sorter Studio'dadır; iki araç bilerek ayrı tutuldu.",
+      "unite": "projeler-wdl",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "net bugünkü değer",
+        "aynı servis hedefi",
+        "ayrı araç"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Ürün kararları",
+        "WDL proje dosyası › Ürün kararları",
+        "Klasik toplama, sorter, kutu AS/RS ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Konsept karşılaştırma"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-16",
+      "tur": "yaz",
+      "soru": "Doğru hesapladığını nereden biliyoruz?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç dayanak var. Küçük durumlar kâğıtta çözülüp karşılaştırılır. Aynı sayının her ekranda aynı olduğu test edilir. Toplama hızı yayımlanmış ölçülerle kıyaslanır: örnek planda kişi-saatte 66 satır, tekstilde yayımlanan 60–110. Dikkat: Satırda çok adet alınan işte örnek süreler ölçülenden 2,2 kat yavaştır. Böyle bir depoda önce süreleri düzelt.",
+      "ozet": {
+        "konu": "Doğru hesapladığını nereden biliyoruz?",
+        "arka": "**Ne işe yarar:** Üç dayanak var. Küçük durumlar kâğıtta çözülüp karşılaştırılır. Aynı sayının her ekranda aynı olduğu test edilir. Toplama hızı yayımlanmış ölçülerle kıyaslanır: örnek planda kişi-saatte 66 satır, tekstilde yayımlanan 60–110.\n\n**Dikkat:** Satırda çok adet alınan işte örnek süreler ölçülenden 2,2 kat yavaştır. Böyle bir depoda önce süreleri düzelt.",
+        "nerede": "",
+        "ne": "Üç dayanak var. Küçük durumlar kâğıtta çözülüp karşılaştırılır. Aynı sayının her ekranda aynı olduğu test edilir. Toplama hızı yayımlanmış ölçülerle kıyaslanır: örnek planda kişi-saatte 66 satır, tekstilde yayımlanan 60–110.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Satırda çok adet alınan işte örnek süreler ölçülenden 2,2 kat yavaştır. Böyle bir depoda önce süreleri düzelt."
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kâğıtta çözüm",
+        "aynı sayı",
+        "yayımlanmış ölçü"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Kalite",
+        "WDL proje dosyası › Kalite",
+        "Üç dayanak var. Küçük durumlar kâğıtta…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Doğru hesapladığını nereden biliyoruz?"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-17",
+      "tur": "yaz",
+      "soru": "Büyük depoda hız: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "54 bin adresli planda bir düzenleme 742 milisaniyeden 60'a indi. Sır: yalnız değişen katman yeniden denetlenir.",
+      "ozet": {
+        "konu": "Büyük depoda hız",
+        "arka": "**Ne işe yarar:** 54 bin adresli planda bir düzenleme 742 milisaniyeden 60'a indi. Sır: yalnız değişen katman yeniden denetlenir.",
+        "nerede": "",
+        "ne": "54 bin adresli planda bir düzenleme 742 milisaniyeden 60'a indi. Sır: yalnız değişen katman yeniden denetlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Kalite",
+      "anahtar": [
+        "54 bin adres",
+        "yalnız değişen katman"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Kalite",
+        "WDL proje dosyası › Kalite",
+        "54 bin adresli planda bir düzenleme…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Büyük depoda hız"
+        }
+      ]
+    },
+    {
+      "id": "pw-projeler-wdl-18",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tek kullanıcılıdır. Asansör kuyruğunu hesaplamaz. Gerçek bir deponun kaydıyla uçtan uca denenmedi. Henüz sürüm olarak yayımlanmadı; paket GitHub'daki test çalışmasından alınır.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Tek kullanıcılıdır. Asansör kuyruğunu hesaplamaz. Gerçek bir deponun kaydıyla uçtan uca denenmedi. Henüz sürüm olarak yayımlanmadı; paket GitHub'daki test çalışmasından alınır.",
+        "nerede": "",
+        "ne": "Tek kullanıcılıdır. Asansör kuyruğunu hesaplamaz. Gerçek bir deponun kaydıyla uçtan uca denenmedi. Henüz sürüm olarak yayımlanmadı; paket GitHub'daki test çalışmasından alınır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-wdl",
+      "bolum": "Kalite",
+      "anahtar": [
+        "tek kullanıcı",
+        "gerçek veri bekliyor",
+        "yayımlanmadı"
+      ],
+      "ipuclari": [
+        "WDL proje dosyası › Kalite",
+        "WDL proje dosyası › Kalite",
+        "Tek kullanıcılıdır. Asansör kuyruğunu…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/wdl.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

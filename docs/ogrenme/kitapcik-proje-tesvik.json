@@ -1,0 +1,903 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Teşvik Laboratuvarı proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-tesvik",
+      "ad": "Teşvik Laboratuvarı proje dosyası",
+      "giris": "Teşvik Laboratuvarı bir prim kuralını uygulamadan önce dener. Bilgisayardaki çalışanlar kurala kendi çıkarlarına göre tepki verir: kolay işi kapar, eşikte durur, hatayı gizler. Araç kuralın nerede delindiğini ve düzeltince ne olacağını gösterir. Kaynaklar: tesvik-laboratuvari `docs/PROJE.md`, `docs/MCP.md`. Canlı: tesvik.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "ptl-projeler-tesvik-01",
+      "tur": "yaz",
+      "soru": "Laboratuvar tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üstte tek cümle: çıktı ne kadar artıyor, prim ne tutuyor, asıl tehlike ne. Örnekte satır başı prim çıktıyı %14,4 artırıyor ama zor iş beş kişiye kalıyor.",
+      "ozet": {
+        "konu": "Laboratuvar tek ekranda",
+        "arka": "**Nerede:** tesvik.ysfdurak.com → Sonuç\n\n**Ne işe yarar:** Üstte tek cümle: çıktı ne kadar artıyor, prim ne tutuyor, asıl tehlike ne. Örnekte satır başı prim çıktıyı %14,4 artırıyor ama zor iş beş kişiye kalıyor.",
+        "nerede": "tesvik.ysfdurak.com → Sonuç",
+        "ne": "Üstte tek cümle: çıktı ne kadar artıyor, prim ne tutuyor, asıl tehlike ne. Örnekte satır başı prim çıktıyı %14,4 artırıyor ama zor iş beş kişiye kalıyor.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "tesvik/sonuc.webp",
+            "alt": "Satır başı prim: çıktı +%14,4, zor iş yükü %61"
+          }
+        ],
+        "sayilar": [
+          [
+            "Kural bloğu",
+            "10"
+          ],
+          [
+            "Hazır kural",
+            "8"
+          ],
+          [
+            "Çalışan tipi",
+            "5"
+          ],
+          [
+            "MCP aracı",
+            "7"
+          ]
+        ]
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "önce dene",
+        "tek cümle",
+        "zor iş kimde"
+      ],
+      "ipuclari": [
+        "tesvik.ysfdurak.com → Sonuç",
+        "Teşvik Laboratuvarı proje dosyası › Bir bakışta",
+        "Üstte tek cümle: çıktı ne kadar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Laboratuvar tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Prim kuralı kâğıtta adil görünür, birkaç ay sonra delinir. Excel bugünkü performansı sabit sayar; oysa insanlar kurala göre davranışını değiştirir.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Prim kuralı kâğıtta adil görünür, birkaç ay sonra delinir. Excel bugünkü performansı sabit sayar; oysa insanlar kurala göre davranışını değiştirir.",
+        "nerede": "",
+        "ne": "Prim kuralı kâğıtta adil görünür, birkaç ay sonra delinir. Excel bugünkü performansı sabit sayar; oysa insanlar kurala göre davranışını değiştirir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Ürün",
+      "anahtar": [
+        "davranış değişir",
+        "Excel sabit sayar"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Prim kuralı kâğıtta adil görünür,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-02s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"neden Excel yetmiyor?\" diyor.",
+      "cevap": "Excel \"bugün 6 kişi eşiği geçiyor, prim şu kadar tutar\" der. Eşik gelince yakın olan hızlanır, uzak olan bırakır, kolay işi kapan geçer. Bu araç o değişikliği hesaplar.",
+      "unite": "projeler-tesvik",
+      "bolum": "Ürün",
+      "anahtar": [
+        "davranış değişir",
+        "Excel sabit sayar"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Prim kuralı kâğıtta adil görünür,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Prim sistemi tasarlayan müdür, İK ya da ücret uzmanı, ekip lideri kullanır. Çalışan bu ekrana girmez.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Prim sistemi tasarlayan müdür, İK ya da ücret uzmanı, ekip lideri kullanır. Çalışan bu ekrana girmez.",
+        "nerede": "",
+        "ne": "Prim sistemi tasarlayan müdür, İK ya da ücret uzmanı, ekip lideri kullanır. Çalışan bu ekrana girmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "tesvik/kural.webp",
+            "alt": "Kural sekmesi: brüt taban, işveren maliyet katsayısı ve bloklar; sağda kural düz Türkçe okunuyor"
+          }
+        ],
+        "akis": [
+          "Kuralı bloklarla kur",
+          "ekibi tanımla ya da dökümü yükle",
+          "dene",
+          "açıkları gör",
+          "öneriyi dene",
+          "kuralları karşılaştır"
+        ]
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Ürün",
+      "anahtar": [
+        "tasarlayan kullanır",
+        "bloklar",
+        "düz Türkçe"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Prim sistemi tasarlayan müdür, İK ya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-04",
+      "tur": "yaz",
+      "soru": "Senin koyduğun kurallar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Oyun kuramını gösterip geçen bir parça istemedin; araç kendi kuralını ve kendi dökümünü alıyor. Sahadaki derdin \"yük hep aynı kişilere biniyor\" idi, sonuç ekranının ilk grafiği bu yüzden \"Zor iş kimde?\". Çalışanların katılacağı bir yarışma da istemedin.",
+      "ozet": {
+        "konu": "Senin koyduğun kurallar",
+        "arka": "**Ne işe yarar:** Oyun kuramını gösterip geçen bir parça istemedin; araç kendi kuralını ve kendi dökümünü alıyor. Sahadaki derdin \"yük hep aynı kişilere biniyor\" idi, sonuç ekranının ilk grafiği bu yüzden \"Zor iş kimde?\". Çalışanların katılacağı bir yarışma da istemedin.",
+        "nerede": "",
+        "ne": "Oyun kuramını gösterip geçen bir parça istemedin; araç kendi kuralını ve kendi dökümünü alıyor. Sahadaki derdin \"yük hep aynı kişilere biniyor\" idi, sonuç ekranının ilk grafiği bu yüzden \"Zor iş kimde?\". Çalışanların katılacağı bir yarışma da istemedin.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "tesvik/zor-is.webp",
+            "alt": "Beş kişinin satırlarının %61'i zor; ekip geneli %30"
+          }
+        ]
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Ürün",
+      "anahtar": [
+        "kendi kuralın",
+        "zor iş grafiği",
+        "yarışma yok"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Teşvik Laboratuvarı proje dosyası › Ürün",
+        "Oyun kuramını gösterip geçen bir parça…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Senin koyduğun kurallar"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-05",
+      "tur": "yaz",
+      "soru": "Beş çalışan tipi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hızlı, Titiz, Ortalama, Bedavacı ve Yeni başlayan. Her birinin hızı, hatası ve prime ne kadar tepki verdiği farklıdır. Kendi dökümünü yüklersen hız ve hata oradan gelir. Dikkat: Dürüstlük ve prime duyarlılık dökümde görünmez; tip varsayımıdır ve öyle yazılır.",
+      "ozet": {
+        "konu": "Beş çalışan tipi",
+        "arka": "**Nerede:** `web/js/model.js` → `TIPLER`\n\n**Ne işe yarar:** Hızlı, Titiz, Ortalama, Bedavacı ve Yeni başlayan. Her birinin hızı, hatası ve prime ne kadar tepki verdiği farklıdır. Kendi dökümünü yüklersen hız ve hata oradan gelir.\n\n**Dikkat:** Dürüstlük ve prime duyarlılık dökümde görünmez; tip varsayımıdır ve öyle yazılır.",
+        "nerede": "`web/js/model.js` → `TIPLER`",
+        "ne": "Hızlı, Titiz, Ortalama, Bedavacı ve Yeni başlayan. Her birinin hızı, hatası ve prime ne kadar tepki verdiği farklıdır. Kendi dökümünü yüklersen hız ve hata oradan gelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Dürüstlük ve prime duyarlılık dökümde görünmez; tip varsayımıdır ve öyle yazılır."
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hız dökümden",
+        "huy varsayım"
+      ],
+      "ipuclari": [
+        "`web/js/model.js` → `TIPLER`",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Hızlı, Titiz, Ortalama, Bedavacı ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Beş çalışan tipi"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-06",
+      "tur": "yaz",
+      "soru": "Herkes kendi çıkarına bakarsa: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sırayla her kişi \"ötekiler böyle yaparken benim için en iyisi ne?\" diye sorar. Kimse tek başına değiştirmek istemeyene kadar tur döner. Buna Nash dengesi denir. Araç sonunda kimsenin kayda değer kazancı kalmadığını ayrıca denetler.",
+      "ozet": {
+        "konu": "Herkes kendi çıkarına bakarsa",
+        "arka": "**Nerede:** `web/js/denge.js`\n\n**Ne işe yarar:** Sırayla her kişi \"ötekiler böyle yaparken benim için en iyisi ne?\" diye sorar. Kimse tek başına değiştirmek istemeyene kadar tur döner. Buna Nash dengesi denir. Araç sonunda kimsenin kayda değer kazancı kalmadığını ayrıca denetler.",
+        "nerede": "`web/js/denge.js`",
+        "ne": "Sırayla her kişi \"ötekiler böyle yaparken benim için en iyisi ne?\" diye sorar. Kimse tek başına değiştirmek istemeyene kadar tur döner. Buna Nash dengesi denir. Araç sonunda kimsenin kayda değer kazancı kalmadığını ayrıca denetler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en iyi tepki",
+        "kimse değiştirmek istemez",
+        "yirmide bir"
+      ],
+      "ipuclari": [
+        "`web/js/denge.js`",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Sırayla her kişi \"ötekiler böyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Herkes kendi çıkarına bakarsa"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-06s",
+      "tur": "senaryo",
+      "soru": "Ekip primi neden çoğu kişiyi hızlandırmaz?",
+      "cevap": "20 kişilik ekipte senin fazladan satırının yirmide biri sana döner. Ekip küçülünce pay büyür ve etki artar.",
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en iyi tepki",
+        "kimse değiştirmek istemez",
+        "yirmide bir"
+      ],
+      "ipuclari": [
+        "`web/js/denge.js`",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Sırayla her kişi \"ötekiler böyle…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Herkes kendi çıkarına bakarsa"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-07",
+      "tur": "yaz",
+      "soru": "Kolay iş kapma: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Zor satır kolayın 1,8 katı sürer. Prim satır sayıyorsa kolay işi seçen aynı emekle daha çok kazanır; zor iş seçmeyene kalır. Zorluğa göre saymak bu farkı kapatır.",
+      "ozet": {
+        "konu": "Kolay iş kapma",
+        "arka": "**Ne işe yarar:** Zor satır kolayın 1,8 katı sürer. Prim satır sayıyorsa kolay işi seçen aynı emekle daha çok kazanır; zor iş seçmeyene kalır. Zorluğa göre saymak bu farkı kapatır.",
+        "nerede": "",
+        "ne": "Zor satır kolayın 1,8 katı sürer. Prim satır sayıyorsa kolay işi seçen aynı emekle daha çok kazanır; zor iş seçmeyene kalır. Zorluğa göre saymak bu farkı kapatır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "1",
+        "8 kat süre",
+        "satır değil emek"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Zor satır kolayın 1,8 katı sürer. Prim…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Kolay iş kapma"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-08",
+      "tur": "yaz",
+      "soru": "Açıklar ve \"Öneriyi dene\": ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Araç 16 tür açık arar: eşikte durma, bedavacılık, hata gizleme, ücretten kesinti gibi. Çoğunun yanında bir düzeltme vardır; denersen önceki ve sonraki sayılar yan yana gelir.",
+      "ozet": {
+        "konu": "Açıklar ve \"Öneriyi dene\"",
+        "arka": "**Nerede:** Açıklar sekmesi; `web/js/acik.js`\n\n**Ne işe yarar:** Araç 16 tür açık arar: eşikte durma, bedavacılık, hata gizleme, ücretten kesinti gibi. Çoğunun yanında bir düzeltme vardır; denersen önceki ve sonraki sayılar yan yana gelir.",
+        "nerede": "Açıklar sekmesi; `web/js/acik.js`",
+        "ne": "Araç 16 tür açık arar: eşikte durma, bedavacılık, hata gizleme, ücretten kesinti gibi. Çoğunun yanında bir düzeltme vardır; denersen önceki ve sonraki sayılar yan yana gelir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "tesvik/aciklar.webp",
+            "alt": "Açık kartı: ne oluyor, kime biniyor, ne önerilir"
+          }
+        ]
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "16 açık",
+        "düzeltmeyi dene",
+        "madde 38"
+      ],
+      "ipuclari": [
+        "Açıklar sekmesi; `web/js/acik.js`",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Araç 16 tür açık arar: eşikte durma,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Açıklar ve \"Öneriyi dene\""
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-08s",
+      "tur": "senaryo",
+      "soru": "Hata başına ücretten kesinti koydun. Araç neden kırmızı yazıyor?",
+      "cevap": "İş Kanunu 38. maddeye göre ücret kesme cezası ancak sözleşmede yazan nedenle verilir ve ayda iki gündeliği aşamaz. Kesintiyi yalnız primden yapmayı önerir. Bu bir hukuk görüşü değildir.",
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "16 açık",
+        "düzeltmeyi dene",
+        "madde 38"
+      ],
+      "ipuclari": [
+        "Açıklar sekmesi; `web/js/acik.js`",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Araç 16 tür açık arar: eşikte durma,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Açıklar ve \"Öneriyi dene\""
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-09",
+      "tur": "yaz",
+      "soru": "Brüt ücret ve işverene maliyet: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ücretler brüttür. İşveren üstüne SGK ve işsizlik payı öder; 2026'da indirimsiz brütün 1,2375 katı. Katsayıyı yazarsan sonuç \"işverene 1.226 ₺\" gibi ikinci tutarı da verir. Dikkat: Katsayı tutarı büyütür, yüzdeyi değiştirmez; çünkü primli ayı da primsiz ayı da çarpar.",
+      "ozet": {
+        "konu": "Brüt ücret ve işverene maliyet",
+        "arka": "**Nerede:** Kural sekmesi → İşveren maliyet katsayısı\n\n**Ne işe yarar:** Ücretler brüttür. İşveren üstüne SGK ve işsizlik payı öder; 2026'da indirimsiz brütün 1,2375 katı. Katsayıyı yazarsan sonuç \"işverene 1.226 ₺\" gibi ikinci tutarı da verir.\n\n**Alternatifler:** Oranı koda gömmek: indirimler sektöre ve yıla göre değişir, eskiyen oran sessizce yanlış rakam üretirdi.\n\n**Dikkat:** Katsayı tutarı büyütür, yüzdeyi değiştirmez; çünkü primli ayı da primsiz ayı da çarpar.",
+        "nerede": "Kural sekmesi → İşveren maliyet katsayısı",
+        "ne": "Ücretler brüttür. İşveren üstüne SGK ve işsizlik payı öder; 2026'da indirimsiz brütün 1,2375 katı. Katsayıyı yazarsan sonuç \"işverene 1.226 ₺\" gibi ikinci tutarı da verir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Oranı koda gömmek: indirimler sektöre ve yıla göre değişir, eskiyen oran sessizce yanlış rakam üretirdi.",
+        "proje": "",
+        "dikkat": "Katsayı tutarı büyütür, yüzdeyi değiştirmez; çünkü primli ayı da primsiz ayı da çarpar."
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "brüt",
+        "1",
+        "2375",
+        "oranı sen yazarsın"
+      ],
+      "ipuclari": [
+        "Kural sekmesi → İşveren maliyet katsayısı",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Ücretler brüttür. İşveren üstüne SGK…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Brüt ücret ve işverene maliyet"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-09a",
+      "tur": "mulakatci",
+      "soru": "Brüt ücret ve işverene maliyet: başka hangi yollar var, neden bu?",
+      "cevap": "Oranı koda gömmek: indirimler sektöre ve yıla göre değişir, eskiyen oran sessizce yanlış rakam üretirdi.",
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "brüt",
+        "1",
+        "2375",
+        "oranı sen yazarsın"
+      ],
+      "ipuclari": [
+        "Kural sekmesi → İşveren maliyet katsayısı",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Ücretler brüttür. İşveren üstüne SGK…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Brüt ücret ve işverene maliyet"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-10",
+      "tur": "yaz",
+      "soru": "Kendi dökümünle denemek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kişi, satır ve saat sütunları yeter. Araç her kişinin hızını çıkarır ve modeli bugünkü davranışı verecek biçimde ayarlar. Adlar \"Kişi 01\" diye değiştirilir, dosya saklanmaz.",
+      "ozet": {
+        "konu": "Kendi dökümünle denemek",
+        "arka": "**Nerede:** Ekip sekmesi → Kendi dökümümden\n\n**Ne işe yarar:** Kişi, satır ve saat sütunları yeter. Araç her kişinin hızını çıkarır ve modeli bugünkü davranışı verecek biçimde ayarlar. Adlar \"Kişi 01\" diye değiştirilir, dosya saklanmaz.",
+        "nerede": "Ekip sekmesi → Kendi dökümümden",
+        "ne": "Kişi, satır ve saat sütunları yeter. Araç her kişinin hızını çıkarır ve modeli bugünkü davranışı verecek biçimde ayarlar. Adlar \"Kişi 01\" diye değiştirilir, dosya saklanmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "üç sütun",
+        "takma ad",
+        "saklanmaz"
+      ],
+      "ipuclari": [
+        "Ekip sekmesi → Kendi dökümümden",
+        "Teşvik Laboratuvarı proje dosyası › Çalışma mantığı",
+        "Kişi, satır ve saat sütunları yeter.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Kendi dökümünle denemek"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-11",
+      "tur": "yaz",
+      "soru": "Neden tarayıcıda?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Performans dökümü kişisel veridir, cihazdan çıkmaması gerekir. Hesap bir saniyenin altında, arka planda yapılır; sunucu gerekmez.",
+      "ozet": {
+        "konu": "Neden tarayıcıda?",
+        "arka": "**Ne işe yarar:** Performans dökümü kişisel veridir, cihazdan çıkmaması gerekir. Hesap bir saniyenin altında, arka planda yapılır; sunucu gerekmez.\n\n**Alternatifler:** Sunucuda hesap: kişi verisi dışarı çıkar. Excel makrosu: kurumlarda kapalı olur, denge hesabı ağır kalır.",
+        "nerede": "",
+        "ne": "Performans dökümü kişisel veridir, cihazdan çıkmaması gerekir. Hesap bir saniyenin altında, arka planda yapılır; sunucu gerekmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sunucuda hesap: kişi verisi dışarı çıkar. Excel makrosu: kurumlarda kapalı olur, denge hesabı ağır kalır.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kişisel veri",
+        "arka planda",
+        "sunucu yok"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Performans dökümü kişisel veridir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Neden tarayıcıda?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-11a",
+      "tur": "mulakatci",
+      "soru": "Neden tarayıcıda?: başka hangi yollar var, neden bu?",
+      "cevap": "Sunucuda hesap: kişi verisi dışarı çıkar. Excel makrosu: kurumlarda kapalı olur, denge hesabı ağır kalır.",
+      "unite": "projeler-tesvik",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "kişisel veri",
+        "arka planda",
+        "sunucu yok"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Performans dökümü kişisel veridir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Neden tarayıcıda?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-12",
+      "tur": "yaz",
+      "soru": "Neden yapay zekâ ajanı değil?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Çalışanı taklit eden bir dil modeli her seferinde başka cevap verir ve nedenini açıklayamaz. Burada aynı girdi hep aynı sonucu verir ve her kişinin yanında nedeni yazar.",
+      "ozet": {
+        "konu": "Neden yapay zekâ ajanı değil?",
+        "arka": "**Ne işe yarar:** Çalışanı taklit eden bir dil modeli her seferinde başka cevap verir ve nedenini açıklayamaz. Burada aynı girdi hep aynı sonucu verir ve her kişinin yanında nedeni yazar.\n\n**Alternatifler:** Tek bir \"esneklik\" katsayısı: kimin neden değiştiğini söylemez.",
+        "nerede": "",
+        "ne": "Çalışanı taklit eden bir dil modeli her seferinde başka cevap verir ve nedenini açıklayamaz. Burada aynı girdi hep aynı sonucu verir ve her kişinin yanında nedeni yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Tek bir \"esneklik\" katsayısı: kimin neden değiştiğini söylemez.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "aynı girdi aynı sonuç",
+        "nedeni yazar"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Çalışanı taklit eden bir dil modeli…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Neden yapay zekâ ajanı değil?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-12a",
+      "tur": "mulakatci",
+      "soru": "Neden yapay zekâ ajanı değil?: başka hangi yollar var, neden bu?",
+      "cevap": "Tek bir \"esneklik\" katsayısı: kimin neden değiştiğini söylemez.",
+      "unite": "projeler-tesvik",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "aynı girdi aynı sonuç",
+        "nedeni yazar"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Teşvik Laboratuvarı proje dosyası › Mimari ve teknoloji",
+        "Çalışanı taklit eden bir dil modeli…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Neden yapay zekâ ajanı değil?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-13",
+      "tur": "yaz",
+      "soru": "Claude ile kullanım: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "\"Bizim dökümümüzle bu primin açıklarını bul\" diyebilirsin; sunucu bilgisayarında çalışır, yalnız izin verdiğin klasörü okur. Dikkat: Bir ayarın adı `kisi_sayisi` idi ve ekip büyüklüğü sanılıyordu: 1 yazınca 20 kişi hesaplanıp tabloda tek satır çıkıyordu. Adı `tabloda_goster` oldu. Yapay zekâ bir aracı adına bakarak doldurur; ad yanlış anlaşılıyorsa cevap da yanlış olur.",
+      "ozet": {
+        "konu": "Claude ile kullanım",
+        "arka": "**Ne işe yarar:** \"Bizim dökümümüzle bu primin açıklarını bul\" diyebilirsin; sunucu bilgisayarında çalışır, yalnız izin verdiğin klasörü okur.\n\n**Dikkat:** Bir ayarın adı `kisi_sayisi` idi ve ekip büyüklüğü sanılıyordu: 1 yazınca 20 kişi hesaplanıp tabloda tek satır çıkıyordu. Adı `tabloda_goster` oldu. Yapay zekâ bir aracı adına bakarak doldurur; ad yanlış anlaşılıyorsa cevap da yanlış olur.",
+        "nerede": "",
+        "ne": "\"Bizim dökümümüzle bu primin açıklarını bul\" diyebilirsin; sunucu bilgisayarında çalışır, yalnız izin verdiğin klasörü okur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Bir ayarın adı `kisi_sayisi` idi ve ekip büyüklüğü sanılıyordu: 1 yazınca 20 kişi hesaplanıp tabloda tek satır çıkıyordu. Adı `tabloda_goster` oldu. Yapay zekâ bir aracı adına bakarak doldurur; ad yanlış anlaşılıyorsa cevap da yanlış olur."
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "izinli klasör",
+        "ad açık olmalı"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Ürün kararları",
+        "Teşvik Laboratuvarı proje dosyası › Ürün kararları",
+        "\"Bizim dökümümüzle bu primin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Claude ile kullanım"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-14",
+      "tur": "yaz",
+      "soru": "Kuralları yan yana koymak: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "En çok dört kural aynı ekipte denenir. \"En dengeli\" sırası yalnız çıktıya bakmaz; maliyet, hata, zor iş yükü ve açık sayısı da girer.",
+      "ozet": {
+        "konu": "Kuralları yan yana koymak",
+        "arka": "**Ne işe yarar:** En çok dört kural aynı ekipte denenir. \"En dengeli\" sırası yalnız çıktıya bakmaz; maliyet, hata, zor iş yükü ve açık sayısı da girer.",
+        "nerede": "",
+        "ne": "En çok dört kural aynı ekipte denenir. \"En dengeli\" sırası yalnız çıktıya bakmaz; maliyet, hata, zor iş yükü ve açık sayısı da girer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "tesvik/karsilastir.webp",
+            "alt": "Satır başı prim ile dengeli kural: çıktı yakın, zor iş yükü %61 yerine %30"
+          }
+        ]
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "dört kural",
+        "tek ölçüte bakmaz"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Ürün kararları",
+        "Teşvik Laboratuvarı proje dosyası › Ürün kararları",
+        "En çok dört kural aynı ekipte denenir.…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Kuralları yan yana koymak"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-15",
+      "tur": "yaz",
+      "soru": "Model doğru mu?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Prim etkisi yayımlanmış bir araştırmayla karşılaştırıldı: satır başına 0,50 ₺ prim modelde yaklaşık %29 artış veriyor, araştırma %20–36 arası buluyor. Varsayımlar yarıya inip bir buçuk katına çıkınca sonucun yönü değişiyor mu, araç bunu da gösterir.",
+      "ozet": {
+        "konu": "Model doğru mu?",
+        "arka": "**Ne işe yarar:** Prim etkisi yayımlanmış bir araştırmayla karşılaştırıldı: satır başına 0,50 ₺ prim modelde yaklaşık %29 artış veriyor, araştırma %20–36 arası buluyor. Varsayımlar yarıya inip bir buçuk katına çıkınca sonucun yönü değişiyor mu, araç bunu da gösterir.",
+        "nerede": "",
+        "ne": "Prim etkisi yayımlanmış bir araştırmayla karşılaştırıldı: satır başına 0,50 ₺ prim modelde yaklaşık %29 artış veriyor, araştırma %20–36 arası buluyor. Varsayımlar yarıya inip bir buçuk katına çıkınca sonucun yönü değişiyor mu, araç bunu da gösterir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Test",
+            "29"
+          ],
+          [
+            "Ekran denetimi",
+            "20"
+          ],
+          [
+            "Modelde 0,50 ₺ prim",
+            "+%29"
+          ]
+        ]
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Kalite",
+      "anahtar": [
+        "araştırmayla karşılaştır",
+        "yön ve aralık"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Kalite",
+        "Teşvik Laboratuvarı proje dosyası › Kalite",
+        "Prim etkisi yayımlanmış bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Model doğru mu?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-15s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"bu sayılar uydurma değil mi?\" diyor.",
+      "cevap": "Hız ve hata dökümden gelir, huylar varsayımdır ve öyle yazar. Tek bir rakam değil, yön ve aralık sunarım.",
+      "unite": "projeler-tesvik",
+      "bolum": "Kalite",
+      "anahtar": [
+        "araştırmayla karşılaştır",
+        "yön ve aralık"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Kalite",
+        "Teşvik Laboratuvarı proje dosyası › Kalite",
+        "Prim etkisi yayımlanmış bir…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Model doğru mu?"
+        }
+      ]
+    },
+    {
+      "id": "ptl-projeler-tesvik-16",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İşe giriş çıkış, kayırma ve zamanla öğrenme modellenmez. Tempo normalin 1,3 katını geçemez. Örnek taban 30.000 ₺ bugünkü asgari ücretin altındadır; kendi tabanını yazmalısın, çünkü taban yükselince aynı prim daha az etki eder.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** İşe giriş çıkış, kayırma ve zamanla öğrenme modellenmez. Tempo normalin 1,3 katını geçemez. Örnek taban 30.000 ₺ bugünkü asgari ücretin altındadır; kendi tabanını yazmalısın, çünkü taban yükselince aynı prim daha az etki eder.",
+        "nerede": "",
+        "ne": "İşe giriş çıkış, kayırma ve zamanla öğrenme modellenmez. Tempo normalin 1,3 katını geçemez. Örnek taban 30.000 ₺ bugünkü asgari ücretin altındadır; kendi tabanını yazmalısın, çünkü taban yükselince aynı prim daha az etki eder.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-tesvik",
+      "bolum": "Kalite",
+      "anahtar": [
+        "sade model",
+        "tempo tavanı",
+        "kendi tabanın"
+      ],
+      "ipuclari": [
+        "Teşvik Laboratuvarı proje dosyası › Kalite",
+        "Teşvik Laboratuvarı proje dosyası › Kalite",
+        "İşe giriş çıkış, kayırma ve zamanla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/tesvik.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

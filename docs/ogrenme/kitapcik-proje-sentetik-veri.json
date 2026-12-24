@@ -1,0 +1,889 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Sentetik Veri Atölyesi proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-sentetik-veri",
+      "ad": "Sentetik Veri Atölyesi proje dosyası",
+      "giris": "Sentetik Veri Atölyesi, gerçek kişi içermeyen ama gerçeğe benzeyen iş verisi üretir: e-ticaret, depo ya da İK. İstersen yanına bilerek bozulmuş bir sürüm ve her hatanın yerini yazan cevap anahtarı koyar. Kaynaklar: sentetik-veri-atolyesi `docs/PROJE.md`, `docs/MCP.md`. Canlı: sentetik.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "psv-projeler-sentetik-veri-01",
+      "tur": "yaz",
+      "soru": "Atölye tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sayfa örnek setle açılır. Solda ayarlar, sağda üretilen tablolar. \"Bütünlük kontrollerinin hepsi geçti\" cümlesi tabloların birbirine bağlandığını söyler.",
+      "ozet": {
+        "konu": "Atölye tek ekranda",
+        "arka": "**Nerede:** sentetik.ysfdurak.com → senaryo seç → Veriyi üret\n\n**Ne işe yarar:** Sayfa örnek setle açılır. Solda ayarlar, sağda üretilen tablolar. \"Bütünlük kontrollerinin hepsi geçti\" cümlesi tabloların birbirine bağlandığını söyler.",
+        "nerede": "sentetik.ysfdurak.com → senaryo seç → Veriyi üret",
+        "ne": "Sayfa örnek setle açılır. Solda ayarlar, sağda üretilen tablolar. \"Bütünlük kontrollerinin hepsi geçti\" cümlesi tabloların birbirine bağlandığını söyler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sentetik-veri/acilis.webp",
+            "alt": "8 tablo, 26.538 satır; kirli sürümdeki 1.325 hatanın hepsi cevap anahtarında"
+          }
+        ],
+        "sayilar": [
+          [
+            "Senaryo",
+            "3"
+          ],
+          [
+            "Veri bölgesi",
+            "2 (Türkiye, International)"
+          ],
+          [
+            "Hata türü",
+            "12 (International'da 13)"
+          ],
+          [
+            "SQL diyalekti",
+            "6"
+          ],
+          [
+            "MCP aracı",
+            "4"
+          ]
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "üç senaryo",
+        "bütünlük",
+        "cevap anahtarı"
+      ],
+      "ipuclari": [
+        "sentetik.ysfdurak.com → senaryo seç → Veriyi üret",
+        "Sentetik Veri Atölyesi proje dosyası › Bir bakışta",
+        "Sayfa örnek setle açılır. Solda…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Atölye tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Power BI ya da SQL öğrenirken şirket verisi kullanılamaz, internetteki hazır setler ise tek tablodur ve tertemizdir. Gerçek işin iki zor yanı eksik kalır: tabloları bağlamak ve kirli veriyi temizlemek.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Power BI ya da SQL öğrenirken şirket verisi kullanılamaz, internetteki hazır setler ise tek tablodur ve tertemizdir. Gerçek işin iki zor yanı eksik kalır: tabloları bağlamak ve kirli veriyi temizlemek.",
+        "nerede": "",
+        "ne": "Power BI ya da SQL öğrenirken şirket verisi kullanılamaz, internetteki hazır setler ise tek tablodur ve tertemizdir. Gerçek işin iki zor yanı eksik kalır: tabloları bağlamak ve kirli veriyi temizlemek.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün",
+      "anahtar": [
+        "şirket verisi olmaz",
+        "çok tablo",
+        "kirli veri"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Power BI ya da SQL öğrenirken şirket…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-03",
+      "tur": "yaz",
+      "soru": "Kimin için, nasıl kullanılır?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Öğrenen kişi alıştırma yapar, eğitmen herkese aynı veriyi dağıtır, portföy hazırlayan rapor kurar.",
+      "ozet": {
+        "konu": "Kimin için, nasıl kullanılır?",
+        "arka": "**Ne işe yarar:** Öğrenen kişi alıştırma yapar, eğitmen herkese aynı veriyi dağıtır, portföy hazırlayan rapor kurar.",
+        "nerede": "",
+        "ne": "Öğrenen kişi alıştırma yapar, eğitmen herkese aynı veriyi dağıtır, portföy hazırlayan rapor kurar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Senaryo ve bölge seç",
+          "boyut ve dönem",
+          "kirlilik düzeyi",
+          "üret",
+          "zip indir",
+          "temizle",
+          "cevap anahtarıyla karşılaştır"
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün",
+      "anahtar": [
+        "öğrenen",
+        "eğitmen",
+        "tarif dosyası"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Öğrenen kişi alıştırma yapar, eğitmen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-03s",
+      "tur": "senaryo",
+      "soru": "On kişilik bir eğitim veriyorsun, herkes aynı cevabı bulmalı. Ne yaparsın?",
+      "cevap": "Tarif dosyasını paylaşırsın. Aynı tohum herkeste aynı veriyi üretir; dosya göndermeye gerek kalmaz.",
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün",
+      "anahtar": [
+        "öğrenen",
+        "eğitmen",
+        "tarif dosyası"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Öğrenen kişi alıştırma yapar, eğitmen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Kimin için, nasıl kullanılır?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-04",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Rastgele veri üreten siteler tek tek sütun doldurur; grafiğe dökünce düz çizgi çıkar. Burada kasımda satış artar, bayramda düşer, iade teslimden sonra olur.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Rastgele veri üreten siteler tek tek sütun doldurur; grafiğe dökünce düz çizgi çıkar. Burada kasımda satış artar, bayramda düşer, iade teslimden sonra olur.",
+        "nerede": "",
+        "ne": "Rastgele veri üreten siteler tek tek sütun doldurur; grafiğe dökünce düz çizgi çıkar. Burada kasımda satış artar, bayramda düşer, iade teslimden sonra olur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sentetik-veri/egilim.webp",
+            "alt": "Aylık sipariş sayısı: kasım zirvesi ve ocak düşüşü"
+          }
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün",
+      "anahtar": [
+        "düz çizgi değil",
+        "bayram ve kasım",
+        "sıra tutar"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Rastgele veri üreten siteler tek tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-05",
+      "tur": "yaz",
+      "soru": "Senin verdiğin karar: iki ayrı veri bölgesi: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İngilizce sürüm Türkiye verisinin çevirisi olmadı. Altı ülkede çalışan kurgusal bir şirketin kendi verisi var: yerel para, dolar karşılığı, ülke tatili, ülkenin izin kuralı. Türkiye verisi ise aynı kaldı.",
+      "ozet": {
+        "konu": "Senin verdiğin karar: iki ayrı veri bölgesi",
+        "arka": "**Ne işe yarar:** İngilizce sürüm Türkiye verisinin çevirisi olmadı. Altı ülkede çalışan kurgusal bir şirketin kendi verisi var: yerel para, dolar karşılığı, ülke tatili, ülkenin izin kuralı. Türkiye verisi ise aynı kaldı.",
+        "nerede": "",
+        "ne": "İngilizce sürüm Türkiye verisinin çevirisi olmadı. Altı ülkede çalışan kurgusal bir şirketin kendi verisi var: yerel para, dolar karşılığı, ülke tatili, ülkenin izin kuralı. Türkiye verisi ise aynı kaldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün",
+      "anahtar": [
+        "çeviri değil ayrı veri",
+        "altı ülke",
+        "Türkiye aynı"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün",
+        "İngilizce sürüm Türkiye verisinin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Senin verdiğin karar: iki ayrı veri bölgesi"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-06",
+      "tur": "yaz",
+      "soru": "Tohum: aynı ayar, aynı veri: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tohum, rastgele sayı listesinin başlangıç sayfasıdır. Her tablo kendi sayfasından okur; iade oranını değiştirince müşteri adları değişmez.",
+      "ozet": {
+        "konu": "Tohum: aynı ayar, aynı veri",
+        "arka": "**Nerede:** `web/js/rng.js`\n\n**Ne işe yarar:** Tohum, rastgele sayı listesinin başlangıç sayfasıdır. Her tablo kendi sayfasından okur; iade oranını değiştirince müşteri adları değişmez.\n\n**Alternatifler:** `Math.random()`: iki kişi aynı ayarla farklı veri alırdı. Tek ortak liste: bir ayar bütün tabloları kaydırırdı.",
+        "nerede": "`web/js/rng.js`",
+        "ne": "Tohum, rastgele sayı listesinin başlangıç sayfasıdır. Her tablo kendi sayfasından okur; iade oranını değiştirince müşteri adları değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "`Math.random()`: iki kişi aynı ayarla farklı veri alırdı. Tek ortak liste: bir ayar bütün tabloları kaydırırdı.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "başlangıç sayfası",
+        "tablo başına ayrı",
+        "tekrar üretilir"
+      ],
+      "ipuclari": [
+        "`web/js/rng.js`",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Tohum, rastgele sayı listesinin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Tohum: aynı ayar, aynı veri"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-06a",
+      "tur": "mulakatci",
+      "soru": "Tohum: aynı ayar, aynı veri: başka hangi yollar var, neden bu?",
+      "cevap": "`Math.random()`: iki kişi aynı ayarla farklı veri alırdı. Tek ortak liste: bir ayar bütün tabloları kaydırırdı.",
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "başlangıç sayfası",
+        "tablo başına ayrı",
+        "tekrar üretilir"
+      ],
+      "ipuclari": [
+        "`web/js/rng.js`",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Tohum, rastgele sayı listesinin…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Tohum: aynı ayar, aynı veri"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-07",
+      "tur": "yaz",
+      "soru": "Önce hikâye, sonra sayı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tablolar ayrı ayrı doldurulup sonra bağlanmaz. Müşteri gelir, sipariş verir, kargo yola çıkar, teslimden sonra iade olur. Tarihler bu yüzden baştan doğru sıradadır.",
+      "ozet": {
+        "konu": "Önce hikâye, sonra sayı",
+        "arka": "**Nerede:** `web/js/senaryolar/`\n\n**Ne işe yarar:** Tablolar ayrı ayrı doldurulup sonra bağlanmaz. Müşteri gelir, sipariş verir, kargo yola çıkar, teslimden sonra iade olur. Tarihler bu yüzden baştan doğru sıradadır.",
+        "nerede": "`web/js/senaryolar/`",
+        "ne": "Tablolar ayrı ayrı doldurulup sonra bağlanmaz. Müşteri gelir, sipariş verir, kargo yola çıkar, teslimden sonra iade olur. Tarihler bu yüzden baştan doğru sıradadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sentetik-veri/iliski.webp",
+            "alt": "Tabloların birbirine hangi sütunla bağlandığı"
+          }
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "olay sırası",
+        "sonradan düzeltme yok",
+        "ilişki şeması"
+      ],
+      "ipuclari": [
+        "`web/js/senaryolar/`",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Tablolar ayrı ayrı doldurulup sonra…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Önce hikâye, sonra sayı"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-08",
+      "tur": "yaz",
+      "soru": "Depo senaryosu neye uyar?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sabah vardiyası hep açıktır; akşam ve gece ancak iş yetiyorsa açılır. Gece verimi sabahın altındadır. Toplayıcının vardiyada ne kadar dolu çalıştığı ayrıca ölçülür, hedef %55–85.",
+      "ozet": {
+        "konu": "Depo senaryosu neye uyar?",
+        "arka": "**Ne işe yarar:** Sabah vardiyası hep açıktır; akşam ve gece ancak iş yetiyorsa açılır. Gece verimi sabahın altındadır. Toplayıcının vardiyada ne kadar dolu çalıştığı ayrıca ölçülür, hedef %55–85.",
+        "nerede": "",
+        "ne": "Sabah vardiyası hep açıktır; akşam ve gece ancak iş yetiyorsa açılır. Gece verimi sabahın altındadır. Toplayıcının vardiyada ne kadar dolu çalıştığı ayrıca ölçülür, hedef %55–85.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hacme göre vardiya",
+        "gece düşük",
+        "doluluk %55–85"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Sabah vardiyası hep açıktır; akşam ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Depo senaryosu neye uyar?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-08s",
+      "tur": "senaryo",
+      "soru": "İlk denemede verim hedefi 85 iken veride 64 çıktı. Neden?",
+      "cevap": "Görevler arasında boşluk var ve birkaç uzun görev ortalamayı yukarı çekiyor. Süre formülü bu iki etkiyi hesaba katınca hedef tuttu.",
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hacme göre vardiya",
+        "gece düşük",
+        "doluluk %55–85"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Sabah vardiyası hep açıktır; akşam ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Depo senaryosu neye uyar?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-09",
+      "tur": "yaz",
+      "soru": "Kirli sürüm ve cevap anahtarı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Temiz tablonun kopyasında seçilen hücreler bozulur: fazladan boşluk, \"YASEMİN\", \"729,90 TL\", karşılığı olmayan kayıt. Her biri satırı ve doğru değeriyle anahtara yazılır. Dikkat: Anahtar uygulanınca veri temiz sürüme birebir döner; test bunu denetler. Anahtar eksik olsaydı dönüş tutmazdı.",
+      "ozet": {
+        "konu": "Kirli sürüm ve cevap anahtarı",
+        "arka": "**Nerede:** Cevap anahtarı sekmesi; `web/js/kirlet.js`\n\n**Ne işe yarar:** Temiz tablonun kopyasında seçilen hücreler bozulur: fazladan boşluk, \"YASEMİN\", \"729,90 TL\", karşılığı olmayan kayıt. Her biri satırı ve doğru değeriyle anahtara yazılır.\n\n**Dikkat:** Anahtar uygulanınca veri temiz sürüme birebir döner; test bunu denetler. Anahtar eksik olsaydı dönüş tutmazdı.",
+        "nerede": "Cevap anahtarı sekmesi; `web/js/kirlet.js`",
+        "ne": "Temiz tablonun kopyasında seçilen hücreler bozulur: fazladan boşluk, \"YASEMİN\", \"729,90 TL\", karşılığı olmayan kayıt. Her biri satırı ve doğru değeriyle anahtara yazılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Anahtar uygulanınca veri temiz sürüme birebir döner; test bunu denetler. Anahtar eksik olsaydı dönüş tutmazdı.",
+        "ekran": [
+          {
+            "src": "sentetik-veri/anahtar.webp",
+            "alt": "Her hatanın satırı, sütunu, temiz ve kirli değeri"
+          }
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "kopyada boz",
+        "her hata yazılı",
+        "birebir dönüş"
+      ],
+      "ipuclari": [
+        "Cevap anahtarı sekmesi; `web/js/kirlet.js`",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Temiz tablonun kopyasında seçilen…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Kirli sürüm ve cevap anahtarı"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-10",
+      "tur": "yaz",
+      "soru": "Verinin doğru olduğunu nereden biliyoruz?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İstenen oran ile veride çıkan oran yan yana durur. Altında her bağ için ihlal sayısı yazar: hepsi 0 olmalı.",
+      "ozet": {
+        "konu": "Verinin doğru olduğunu nereden biliyoruz?",
+        "arka": "**Nerede:** Doğrulama sekmesi\n\n**Ne işe yarar:** İstenen oran ile veride çıkan oran yan yana durur. Altında her bağ için ihlal sayısı yazar: hepsi 0 olmalı.",
+        "nerede": "Doğrulama sekmesi",
+        "ne": "İstenen oran ile veride çıkan oran yan yana durur. Altında her bağ için ihlal sayısı yazar: hepsi 0 olmalı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sentetik-veri/dogrulama.webp",
+            "alt": "Hedef ve gerçekleşen oranlar, altında sıfır ihlalli kontroller"
+          }
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "hedef ve gerçekleşen",
+        "ihlal 0"
+      ],
+      "ipuclari": [
+        "Doğrulama sekmesi",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "İstenen oran ile veride çıkan oran yan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Verinin doğru olduğunu nereden biliyoruz?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-11",
+      "tur": "yaz",
+      "soru": "Kendi hedefin kanıt değildir: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hedefleri biz yazıyorduk, veri de tutuyordu. Dış kaynakla karşılaştırınca ortalama teslim 73 saat çıktı; Ticaret Bakanlığı'nın 2025 ortalaması 42,2 saatti. Kargo süresi 46 saate çekildi, İK ücretleri de o yılın asgari ücretine bağlandı.",
+      "ozet": {
+        "konu": "Kendi hedefin kanıt değildir",
+        "arka": "**Ne işe yarar:** Hedefleri biz yazıyorduk, veri de tutuyordu. Dış kaynakla karşılaştırınca ortalama teslim 73 saat çıktı; Ticaret Bakanlığı'nın 2025 ortalaması 42,2 saatti. Kargo süresi 46 saate çekildi, İK ücretleri de o yılın asgari ücretine bağlandı.",
+        "nerede": "",
+        "ne": "Hedefleri biz yazıyorduk, veri de tutuyordu. Dış kaynakla karşılaştırınca ortalama teslim 73 saat çıktı; Ticaret Bakanlığı'nın 2025 ortalaması 42,2 saatti. Kargo süresi 46 saate çekildi, İK ücretleri de o yılın asgari ücretine bağlandı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dış kaynak",
+        "73'ten 46 saate",
+        "asgari ücret"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Hedefleri biz yazıyorduk, veri de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Kendi hedefin kanıt değildir"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-11s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"sentetik verinin gerçekçi olduğunu nasıl savunursun?\" diyor.",
+      "cevap": "Her ana ölçü için dış bir kaynak gösteririm; test de o kaynakla karşılaştırır.",
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dış kaynak",
+        "73'ten 46 saate",
+        "asgari ücret"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Sentetik Veri Atölyesi proje dosyası › Çalışma mantığı",
+        "Hedefleri biz yazıyorduk, veri de…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Kendi hedefin kanıt değildir"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-12",
+      "tur": "yaz",
+      "soru": "Neden tarayıcıda?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üretim birkaç saniye sürer ve saklanacak bir şey yoktur. Hesap arka planda (Worker) yapılır, sayfa donmaz. Tarayıcıda 1,2 milyon, Claude ile kullanımda 5 milyon satır sınırı var.",
+      "ozet": {
+        "konu": "Neden tarayıcıda?",
+        "arka": "**Ne işe yarar:** Üretim birkaç saniye sürer ve saklanacak bir şey yoktur. Hesap arka planda (Worker) yapılır, sayfa donmaz. Tarayıcıda 1,2 milyon, Claude ile kullanımda 5 milyon satır sınırı var.\n\n**Alternatifler:** Sunucuda üretmek: maliyet, sıra ve \"veri nereye gidiyor?\" sorusu.",
+        "nerede": "",
+        "ne": "Üretim birkaç saniye sürer ve saklanacak bir şey yoktur. Hesap arka planda (Worker) yapılır, sayfa donmaz. Tarayıcıda 1,2 milyon, Claude ile kullanımda 5 milyon satır sınırı var.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sunucuda üretmek: maliyet, sıra ve \"veri nereye gidiyor?\" sorusu.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "saklanan yok",
+        "arka planda",
+        "1",
+        "2 milyon satır"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Sentetik Veri Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Üretim birkaç saniye sürer ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Neden tarayıcıda?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-12a",
+      "tur": "mulakatci",
+      "soru": "Neden tarayıcıda?: başka hangi yollar var, neden bu?",
+      "cevap": "Sunucuda üretmek: maliyet, sıra ve \"veri nereye gidiyor?\" sorusu.",
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "saklanan yok",
+        "arka planda",
+        "1",
+        "2 milyon satır"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Sentetik Veri Atölyesi proje dosyası › Mimari ve teknoloji",
+        "Üretim birkaç saniye sürer ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Neden tarayıcıda?"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-13",
+      "tur": "yaz",
+      "soru": "Dosyayı açılır hâlde vermek: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "CSV, Türkçe Excel'de çift tıklayınca doğru açılır. SQL dosyası önce tabloları kurar, sonra veriyi yazar, bağları en sona bırakır; böylece ekleme sırası dert olmaz. Kirli veri ayrı `_ham` tablolara metin olarak yüklenir.",
+      "ozet": {
+        "konu": "Dosyayı açılır hâlde vermek",
+        "arka": "**Nerede:** `web/js/disa.js`\n\n**Ne işe yarar:** CSV, Türkçe Excel'de çift tıklayınca doğru açılır. SQL dosyası önce tabloları kurar, sonra veriyi yazar, bağları en sona bırakır; böylece ekleme sırası dert olmaz. Kirli veri ayrı `_ham` tablolara metin olarak yüklenir.",
+        "nerede": "`web/js/disa.js`",
+        "ne": "CSV, Türkçe Excel'de çift tıklayınca doğru açılır. SQL dosyası önce tabloları kurar, sonra veriyi yazar, bağları en sona bırakır; böylece ekleme sırası dert olmaz. Kirli veri ayrı `_ham` tablolara metin olarak yüklenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "çift tıkla aç",
+        "bağlar sonda",
+        "ham tablo"
+      ],
+      "ipuclari": [
+        "`web/js/disa.js`",
+        "Sentetik Veri Atölyesi proje dosyası › Mimari ve teknoloji",
+        "CSV, Türkçe Excel'de çift tıklayınca…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Dosyayı açılır hâlde vermek"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-14",
+      "tur": "yaz",
+      "soru": "Gerçek kişi yok: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Ad ve soyad rastgele birleşir, e-postalar var olamayacak bir alan adındadır. TC kimlik, telefon ve kart numarası hiç üretilmez.",
+      "ozet": {
+        "konu": "Gerçek kişi yok",
+        "arka": "**Ne işe yarar:** Ad ve soyad rastgele birleşir, e-postalar var olamayacak bir alan adındadır. TC kimlik, telefon ve kart numarası hiç üretilmez.\n\n**Alternatifler:** Gerçek veriyi maskelemek: az rastlanan il, yaş ve meslek birleşince kişi yine tanınabilir.",
+        "nerede": "",
+        "ne": "Ad ve soyad rastgele birleşir, e-postalar var olamayacak bir alan adındadır. TC kimlik, telefon ve kart numarası hiç üretilmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Gerçek veriyi maskelemek: az rastlanan il, yaş ve meslek birleşince kişi yine tanınabilir.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kimlik no üretilmez",
+        "maskeleme yetmez"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün kararları",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün kararları",
+        "Ad ve soyad rastgele birleşir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Gerçek kişi yok"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-14a",
+      "tur": "mulakatci",
+      "soru": "Gerçek kişi yok: başka hangi yollar var, neden bu?",
+      "cevap": "Gerçek veriyi maskelemek: az rastlanan il, yaş ve meslek birleşince kişi yine tanınabilir.",
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "kimlik no üretilmez",
+        "maskeleme yetmez"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Ürün kararları",
+        "Sentetik Veri Atölyesi proje dosyası › Ürün kararları",
+        "Ad ve soyad rastgele birleşir,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Gerçek kişi yok"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-15",
+      "tur": "yaz",
+      "soru": "Testler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üç senaryo ellişer farklı tohumla üretilir ve hiçbirinde kopuk bağ çıkmaz. SQL dosyası gerçekten bir veritabanına yüklenir. En büyük İK verisi 85 saniyeden yaklaşık 8 saniyeye indi.",
+      "ozet": {
+        "konu": "Testler",
+        "arka": "**Ne işe yarar:** Üç senaryo ellişer farklı tohumla üretilir ve hiçbirinde kopuk bağ çıkmaz. SQL dosyası gerçekten bir veritabanına yüklenir. En büyük İK verisi 85 saniyeden yaklaşık 8 saniyeye indi.",
+        "nerede": "",
+        "ne": "Üç senaryo ellişer farklı tohumla üretilir ve hiçbirinde kopuk bağ çıkmaz. SQL dosyası gerçekten bir veritabanına yüklenir. En büyük İK verisi 85 saniyeden yaklaşık 8 saniyeye indi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Bütünlük denemesi",
+            "150"
+          ],
+          [
+            "Test",
+            "84"
+          ],
+          [
+            "En büyük İK verisi",
+            "33.000 kişi"
+          ]
+        ]
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Kalite",
+      "anahtar": [
+        "150 üretim",
+        "SQL gerçekten yüklenir"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Kalite",
+        "Sentetik Veri Atölyesi proje dosyası › Kalite",
+        "Üç senaryo ellişer farklı tohumla…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Testler"
+        }
+      ]
+    },
+    {
+      "id": "psv-projeler-sentetik-veri-16",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dönem 2020–2030 arasıdır, çünkü bayram tarihleri bu yıllar için tanımlı. Konum il düzeyindedir, ilçe yoktur. Kendi tablo yapını tanımlayamazsın. Uluslararası kurlar ve ücretler kurgusaldır.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Dönem 2020–2030 arasıdır, çünkü bayram tarihleri bu yıllar için tanımlı. Konum il düzeyindedir, ilçe yoktur. Kendi tablo yapını tanımlayamazsın. Uluslararası kurlar ve ücretler kurgusaldır.",
+        "nerede": "",
+        "ne": "Dönem 2020–2030 arasıdır, çünkü bayram tarihleri bu yıllar için tanımlı. Konum il düzeyindedir, ilçe yoktur. Kendi tablo yapını tanımlayamazsın. Uluslararası kurlar ve ücretler kurgusaldır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sentetik-veri",
+      "bolum": "Kalite",
+      "anahtar": [
+        "2020–2030",
+        "ilçe yok",
+        "üç hazır senaryo"
+      ],
+      "ipuclari": [
+        "Sentetik Veri Atölyesi proje dosyası › Kalite",
+        "Sentetik Veri Atölyesi proje dosyası › Kalite",
+        "Dönem 2020–2030 arasıdır, çünkü bayram…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sentetik-veri.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

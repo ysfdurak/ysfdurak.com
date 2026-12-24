@@ -1,6 +1,6 @@
 # Measure Sieve proje dosyası
 
-Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde neyi silebilirim?" (Temizle) ve "Bu model ne yapıyor?" (Belgele). Modeli ve raporu okuyup her öğenin nerede kullanıldığını bir bağımlılık grafiğinde izler. Kaynaklar: measure-sieve `docs/PROJE_REHBERI.md`, `docs/DESKTOP_TEST_PLANI.md`, `mcp/server.mjs`.
+Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde neyi silebilirim?" (Temizle) ve "Bu model ne yapıyor?" (Belgele). Modeli ve raporu okuyup her öğenin nerede kullanıldığını bir bağımlılık grafiğinde izler. Kaynaklar: measure-sieve `docs/PROJE.md`, `docs/DESKTOP_TEST_PLANI.md`, `mcp/server.mjs`.
 
 
 ## Bir bakışta
@@ -50,10 +50,18 @@ Measure Sieve (Ölçü Eleği) iki soruya cevap verir: "Bu Power BI modelinde ne
 
 ### Silme planı ve temiz kopya
 **Nerede:** `removalPlan()`, `teScript()`, `web/js/clean.js`
-**Ne işe yarar:** Seçilenler topolojik sırayla dizilir (kullanan önce silinir); bozacak seçim uyarılır. Çıktı: Tabular Editor C# betiği ve veri sütunları için Power Query `Table.RemoveColumns` adımı. PBIT ve PBIP için temizlenmiş kopya üretilir ve aynı okuyucuyla beş denetimden geçer (seçilenler yok, başka öğe kaybolmadı, rapor alanları duruyor, yeni kırık başvuru yok, kullanılan hâlâ kullanılıyor).
+**Ne işe yarar:** Seçilenler topolojik sırayla dizilir (kullanan önce silinir); bozacak seçim uyarılır. Çıktı: Tabular Editor C# betiği ve veri sütunları için Power Query `Table.RemoveColumns` adımı. PBIT ve PBIP için temizlenmiş kopya üretilir ve aynı okuyucuyla altı denetimden geçer (seçilenler yok, başka öğe kaybolmadı, rapor alanları duruyor, yeni kırık başvuru yok, güvenlik ve çeviri kayıtlarında artık yok, kullanılan hâlâ kullanılıyor).
 **Dikkat:** Uygulama dosyayı kendisi değiştirmez: silme geri dönüşü zor bir işlem, son karar ve son tuş kullanıcıda.
-**Ekran:** measure-sieve/dogrulama.webp | Temizlenmiş kopya ve doğrulama: beş denetim geçti
-**Anahtar:** topolojik sıra, C# betiği, Table.RemoveColumns, beş denetim, son tuş kullanıcıda
+**Ekran:** measure-sieve/dogrulama.webp | Temizlenmiş kopya ve doğrulama: altı denetim geçti
+**Anahtar:** topolojik sıra, C# betiği, Table.RemoveColumns, altı denetim, son tuş kullanıcıda
+
+### Başka rapor var mı?
+**Nerede:** Temizle → Temizlik listesi
+**Ne işe yarar:** Kurumda bir modele birkaç rapor bağlanır. Yalnız biri yüklüyse araç hiçbir ölçüyü kendiliğinden seçmez, önce sorar. "Yok, bu kadar" dersen adaylar seçilir; "Rapor ekle" dersen öbür rapor da okunur.
+**Dikkat:** 1.4.4'e kadar adaylar baştan işaretliydi ve yeşil kutuda "bozulan bir şey yok" yazıyordu. Cümle yüklenen dosya için doğruydu, kurum için değil.
+**Senaryo:** Satış raporunu yükledin, "Eski Hedef" kullanılmıyor görünüyor. Silebilir misin? → Önce aynı modele bağlı öbür raporları ekle. Bütçe raporu o ölçüyü kullanıyorsa sildiğin gün o rapor bozulur.
+**Ekran:** measure-sieve/baska-rapor.webp | Tek rapor yüklü: adaylar seçilmemiş, önce soru soruluyor
+**Anahtar:** tek rapor yetmez, önce soru, sonra seçim
 
 ### Sayısal doğrulama: Desktop köprüsü
 **Nerede:** `mcp/desktop.mjs`, `mcp/desktop.ps1`

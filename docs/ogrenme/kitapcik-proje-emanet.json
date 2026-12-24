@@ -717,12 +717,12 @@
       "id": "pe-projeler-emanet-13",
       "tur": "yaz",
       "soru": "Tek çekirdek, iki kapı: web ve MCP: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
+      "cevap": "Web ekranı ve Claude (MCP, 28 araç; anahtarsız bağlantı yalnız 20 okuma aracını görür) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
       "ozet": {
         "konu": "Tek çekirdek, iki kapı: web ve MCP",
-        "arka": "**Nerede:** `api.py`, `mcp_sunucu.py`\n\n**Ne işe yarar:** Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
+        "arka": "**Nerede:** `api.py`, `mcp_sunucu.py`\n\n**Ne işe yarar:** Web ekranı ve Claude (MCP, 28 araç; anahtarsız bağlantı yalnız 20 okuma aracını görür) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
         "nerede": "`api.py`, `mcp_sunucu.py`",
-        "ne": "Web ekranı ve Claude (MCP, 19 araç) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
+        "ne": "Web ekranı ve Claude (MCP, 28 araç; anahtarsız bağlantı yalnız 20 okuma aracını görür) aynı işlevleri çağırır; kural tek yerde. MCP aynı süreçte `/mcp` adresinde, anahtar özetle denetleniyor.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -747,14 +747,14 @@
       "bolum": "Mimari ve teknoloji",
       "anahtar": [
         "aynı işlev",
-        "19 araç",
+        "28 araç",
         "/mcp",
         "kural tek yerde"
       ],
       "ipuclari": [
         "`api.py`, `mcp_sunucu.py`",
         "Emanet + Usta proje dosyası › Mimari ve teknoloji",
-        "Web ekranı ve Claude (MCP, 19 araç)…"
+        "Web ekranı ve Claude (MCP, 28 araç;…"
       ],
       "kaynak": [
         {
@@ -874,13 +874,175 @@
     {
       "id": "pe-projeler-emanet-16",
       "tur": "yaz",
-      "soru": "Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef \"tek kişinin analiz aracı\".",
+      "soru": "Kullanıcı hesapları ve roller: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Dört rol var: çağrı açan yalnız kendi çağrılarını, uzman ekibinin kuyruğunu, lider kendi ekibini, yönetici hepsini görür. Kural sunucudadır; ekranda düğme gizlemek yetki sayılmaz. Yazılım ve yetki talebini, çağrıyı açanın bölüm şefi onaylar. Yöneticinin verdiği şifre ilk girişte değiştirilir. Aynı hesaba 15 dakikada 10 yanlış denemeden sonra giriş kilitlenir. Dikkat: Risk haritası kişi bazlıdır; çağrı açan onu göremez, Claude bağlantısında ilgili araçların adını bile görmez.",
       "ozet": {
-        "konu": "Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?",
-        "arka": "**Ne işe yarar:** Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef \"tek kişinin analiz aracı\".",
-        "nerede": "",
-        "ne": "Demo ziyaretçi alanıyla çalışıyor; kurum kurulumunda OIDC yok çünkü ilk hedef \"tek kişinin analiz aracı\".",
+        "konu": "Kullanıcı hesapları ve roller",
+        "arka": "**Nerede:** `emanet/yetki.py`; kurum kurulumunda Kullanıcılar ekranı\n\n**Ne işe yarar:** Dört rol var: çağrı açan yalnız kendi çağrılarını, uzman ekibinin kuyruğunu, lider kendi ekibini, yönetici hepsini görür. Kural sunucudadır; ekranda düğme gizlemek yetki sayılmaz. Yazılım ve yetki talebini, çağrıyı açanın bölüm şefi onaylar. Yöneticinin verdiği şifre ilk girişte değiştirilir. Aynı hesaba 15 dakikada 10 yanlış denemeden sonra giriş kilitlenir.\n\n**Alternatifler:** Kurumun Entra ID'siyle tek oturum (OIDC): şifre hiç tutulmaz, ayrılan kişi kendiliğinden kapanır; bu sürümde yok.\n\n**Dikkat:** Risk haritası kişi bazlıdır; çağrı açan onu göremez, Claude bağlantısında ilgili araçların adını bile görmez.",
+        "nerede": "`emanet/yetki.py`; kurum kurulumunda Kullanıcılar ekranı",
+        "ne": "Dört rol var: çağrı açan yalnız kendi çağrılarını, uzman ekibinin kuyruğunu, lider kendi ekibini, yönetici hepsini görür. Kural sunucudadır; ekranda düğme gizlemek yetki sayılmaz. Yazılım ve yetki talebini, çağrıyı açanın bölüm şefi onaylar. Yöneticinin verdiği şifre ilk girişte değiştirilir. Aynı hesaba 15 dakikada 10 yanlış denemeden sonra giriş kilitlenir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Kurumun Entra ID'siyle tek oturum (OIDC): şifre hiç tutulmaz, ayrılan kişi kendiliğinden kapanır; bu sürümde yok.",
+        "proje": "",
+        "dikkat": "Risk haritası kişi bazlıdır; çağrı açan onu göremez, Claude bağlantısında ilgili araçların adını bile görmez."
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "dört rol",
+        "kural sunucuda",
+        "bölüm şefi onayı",
+        "ilk girişte şifre değişimi",
+        "hesap kilidi"
+      ],
+      "ipuclari": [
+        "`emanet/yetki.py`; kurum kurulumunda Kullanıcılar ekranı",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Dört rol var: çağrı açan yalnız kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kullanıcı hesapları ve roller"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-16a",
+      "tur": "mulakatci",
+      "soru": "Kullanıcı hesapları ve roller: başka hangi yollar var, neden bu?",
+      "cevap": "Kurumun Entra ID'siyle tek oturum (OIDC): şifre hiç tutulmaz, ayrılan kişi kendiliğinden kapanır; bu sürümde yok.",
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "dört rol",
+        "kural sunucuda",
+        "bölüm şefi onayı",
+        "ilk girişte şifre değişimi",
+        "hesap kilidi"
+      ],
+      "ipuclari": [
+        "`emanet/yetki.py`; kurum kurulumunda Kullanıcılar ekranı",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Dört rol var: çağrı açan yalnız kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kullanıcı hesapları ve roller"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-16s",
+      "tur": "senaryo",
+      "soru": "Bütün vardiya aynı ağdan giriyor, biri şifresini sürekli yanlış yazıyor. Ötekiler etkilenir mi?",
+      "cevap": "Hayır: hesap kilidi yalnız o hesabı durdurur; ağ sınırı dolsa da doğru şifre girer.",
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "dört rol",
+        "kural sunucuda",
+        "bölüm şefi onayı",
+        "ilk girişte şifre değişimi",
+        "hesap kilidi"
+      ],
+      "ipuclari": [
+        "`emanet/yetki.py`; kurum kurulumunda Kullanıcılar ekranı",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Dört rol var: çağrı açan yalnız kendi…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Kullanıcı hesapları ve roller"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-17",
+      "tur": "yaz",
+      "soru": "Aynı çağrı iki kez açılmaz: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depoda ağ koparsa çağrı sunucuya ulaşır ama yanıt telefona gelmeyebilir. Kullanıcı yeniden basınca ikinci çağrı açılıyordu. Şimdi her gönderim bir kimlik taşır; aynı kimlik ikinci kez gelirse sunucu ilk çağrıyı döndürür ve ekran \"Bu çağrı zaten açılmıştı\" der. Dikkat: Kimlik hesaba bağlıdır: başkasının kimliğini gönderen onun çağrısını göremez.",
+      "ozet": {
+        "konu": "Aynı çağrı iki kez açılmaz",
+        "arka": "**Nerede:** `emanet/api.py` → `cagri_ac`; `web/app.js` → `gonderimKimligi`\n\n**Ne işe yarar:** Depoda ağ koparsa çağrı sunucuya ulaşır ama yanıt telefona gelmeyebilir. Kullanıcı yeniden basınca ikinci çağrı açılıyordu. Şimdi her gönderim bir kimlik taşır; aynı kimlik ikinci kez gelirse sunucu ilk çağrıyı döndürür ve ekran \"Bu çağrı zaten açılmıştı\" der.\n\n**Alternatifler:** Düğmeyi kapatmak yalnız çift tıklamayı önler, kaybolan yanıtı önlemez. Metin benzerliğine bakmak iki gerçek arızayı tek sayabilir.\n\n**Dikkat:** Kimlik hesaba bağlıdır: başkasının kimliğini gönderen onun çağrısını göremez.",
+        "nerede": "`emanet/api.py` → `cagri_ac`; `web/app.js` → `gonderimKimligi`",
+        "ne": "Depoda ağ koparsa çağrı sunucuya ulaşır ama yanıt telefona gelmeyebilir. Kullanıcı yeniden basınca ikinci çağrı açılıyordu. Şimdi her gönderim bir kimlik taşır; aynı kimlik ikinci kez gelirse sunucu ilk çağrıyı döndürür ve ekran \"Bu çağrı zaten açılmıştı\" der.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Düğmeyi kapatmak yalnız çift tıklamayı önler, kaybolan yanıtı önlemez. Metin benzerliğine bakmak iki gerçek arızayı tek sayabilir.",
+        "proje": "",
+        "dikkat": "Kimlik hesaba bağlıdır: başkasının kimliğini gönderen onun çağrısını göremez."
+      },
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "gönderim kimliği",
+        "yeniden deneme",
+        "idempotency",
+        "tekil dizin"
+      ],
+      "ipuclari": [
+        "`emanet/api.py` → `cagri_ac`; `web/app.js` → `gonderimKimligi`",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Depoda ağ koparsa çağrı sunucuya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Aynı çağrı iki kez açılmaz"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-17a",
+      "tur": "mulakatci",
+      "soru": "Aynı çağrı iki kez açılmaz: başka hangi yollar var, neden bu?",
+      "cevap": "Düğmeyi kapatmak yalnız çift tıklamayı önler, kaybolan yanıtı önlemez. Metin benzerliğine bakmak iki gerçek arızayı tek sayabilir.",
+      "unite": "projeler-emanet",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "gönderim kimliği",
+        "yeniden deneme",
+        "idempotency",
+        "tekil dizin"
+      ],
+      "ipuclari": [
+        "`emanet/api.py` → `cagri_ac`; `web/app.js` → `gonderimKimligi`",
+        "Emanet + Usta proje dosyası › Ürün kararları",
+        "Depoda ağ koparsa çağrı sunucuya…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
+          "alinti": "### Aynı çağrı iki kez açılmaz"
+        }
+      ]
+    },
+    {
+      "id": "pe-projeler-emanet-18",
+      "tur": "yaz",
+      "soru": "Toplu arıza mı, ayrı arıza mı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı yerden gelen benzer çağrılar tek arızada birleşir, onarım hepsini kapatır. Ama üç ayrı yazıcının üç ayrı arızası da birleşip biri onarılınca üçü kapanıyordu. Şimdi \"yalnız ben\" diyen ve cihaz numarası yazan çağrı yalnız aynı cihazla birleşir. Dikkat: Toplu arızayla kendiliğinden kapanan çağrı kimsenin çözümü sayılmaz; yoksa risk haritası o kişiyi olduğundan bilgili gösterir.",
+      "ozet": {
+        "konu": "Toplu arıza mı, ayrı arıza mı?",
+        "arka": "**Nerede:** `emanet/otomasyon.py` → `toplu_kontrol`\n\n**Ne işe yarar:** Aynı yerden gelen benzer çağrılar tek arızada birleşir, onarım hepsini kapatır. Ama üç ayrı yazıcının üç ayrı arızası da birleşip biri onarılınca üçü kapanıyordu. Şimdi \"yalnız ben\" diyen ve cihaz numarası yazan çağrı yalnız aynı cihazla birleşir.\n\n**Dikkat:** Toplu arızayla kendiliğinden kapanan çağrı kimsenin çözümü sayılmaz; yoksa risk haritası o kişiyi olduğundan bilgili gösterir.",
+        "nerede": "`emanet/otomasyon.py` → `toplu_kontrol`",
+        "ne": "Aynı yerden gelen benzer çağrılar tek arızada birleşir, onarım hepsini kapatır. Ama üç ayrı yazıcının üç ayrı arızası da birleşip biri onarılınca üçü kapanıyordu. Şimdi \"yalnız ben\" diyen ve cihaz numarası yazan çağrı yalnız aynı cihazla birleşir.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -891,55 +1053,30 @@
         "nasil": "",
         "alternatif": "",
         "proje": "",
-        "dikkat": ""
+        "dikkat": "Toplu arızayla kendiliğinden kapanan çağrı kimsenin çözümü sayılmaz; yoksa risk haritası o kişiyi olduğundan bilgili gösterir."
       },
       "unite": "projeler-emanet",
       "bolum": "Ürün kararları",
       "anahtar": [
-        "tek kişinin aracı",
-        "OIDC SSO",
-        "roller",
-        "risk haritası hassas"
+        "cihaz numarası",
+        "yaygın arıza",
+        "bağlı kapanış",
+        "çözüm sayılmaz"
       ],
       "ipuclari": [
+        "`emanet/otomasyon.py` → `toplu_kontrol`",
         "Emanet + Usta proje dosyası › Ürün kararları",
-        "Emanet + Usta proje dosyası › Ürün kararları",
-        "Demo ziyaretçi alanıyla çalışıyor;…"
+        "Aynı yerden gelen benzer çağrılar tek…"
       ],
       "kaynak": [
         {
           "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
-          "alinti": "### Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?"
+          "alinti": "### Toplu arıza mı, ayrı arıza mı?"
         }
       ]
     },
     {
-      "id": "pe-projeler-emanet-16s",
-      "tur": "senaryo",
-      "soru": "Kurum Emanet'i 50 kişilik destek ekibiyle kullanmak istiyor. Ne eklenir?",
-      "cevap": "Kimlik: kurumun Entra ID'siyle tek oturum (parola tutulmaz); roller: çağrı açan, çözen, yönetici, İK (risk haritasını herkes görmemeli: kişi bazlı bilgi hassas); denetim izi; ziyaretçi kopyası yerine tek kurum veritabanı; kişisel veri saklama süresi.",
-      "unite": "projeler-emanet",
-      "bolum": "Ürün kararları",
-      "anahtar": [
-        "tek kişinin aracı",
-        "OIDC SSO",
-        "roller",
-        "risk haritası hassas"
-      ],
-      "ipuclari": [
-        "Emanet + Usta proje dosyası › Ürün kararları",
-        "Emanet + Usta proje dosyası › Ürün kararları",
-        "Demo ziyaretçi alanıyla çalışıyor;…"
-      ],
-      "kaynak": [
-        {
-          "dosya": "docs/ogrenme/kitapcik/projeler/emanet.md",
-          "alinti": "### Kullanıcı hesabı yok: neden, eklenseydi ne olurdu?"
-        }
-      ]
-    },
-    {
-      "id": "pe-projeler-emanet-17",
+      "id": "pe-projeler-emanet-19",
       "tur": "yaz",
       "soru": "Bildirim ve Teams: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Çözen kişi çağrıyı açana eksik bilgiyi sorar, onay alınır, otomasyon kendisi kurar (8 reçete). Bu sürümde Teams, Intune ve Active Directory bağlantıları simülasyon. Senin projelerinde: `PROJE.md` → \"Gerçek Teams bağlantısı nasıl kurulur?\" bölümü kurulum adımlarını yazıyor.",
@@ -987,7 +1124,7 @@
       ]
     },
     {
-      "id": "pe-projeler-emanet-18",
+      "id": "pe-projeler-emanet-20",
       "tur": "yaz",
       "soru": "Mobil: neden ayrı uygulama yok?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Çağrı açmak bir form; telefonda tarayıcıdan açılıyor. Mağaza uygulaması dağıtım ve bakım yükü getirirdi.",
@@ -1028,7 +1165,7 @@
       ]
     },
     {
-      "id": "pe-projeler-emanet-19",
+      "id": "pe-projeler-emanet-21",
       "tur": "yaz",
       "soru": "Yük testi ve kapasite: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Rol senaryosu: çağrı açan menüden girer, sorunu yazar, öneriyi bekler, konuyu seçer, soruları cevaplar, çağrıyı açar. 100 etkin kullanıcıda p95 53 ms, 200'de 517 ms, 500'de 4,1 sn; hata yok, bellek en çok 613/768 MB. Darboğaz tek uvicorn süreci. Senin projelerinde: Yük altında kullanıcı gibi deneyen ajan, ekran değişirken geç gelen cevabın yeni ekranı ezdiği bir yarış hatası buldu; `gezinti` numarasıyla tek noktada çözüldü. Dikkat: 500 kişinin bu hızla çağrı açması 2,5 dakikada 3.700 çağrı demek; gerçek depoda günde birkaç yüz. Bu bir hata değil kapasite bilgisi; kurum belgesinde `workers=2` önerisi yazıldı.",
@@ -1088,15 +1225,15 @@
       ]
     },
     {
-      "id": "pe-projeler-emanet-20",
+      "id": "pe-projeler-emanet-22",
       "tur": "yaz",
       "soru": "Sınırlar ve sonraki adımlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok. Dikkat: Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.",
+      "cevap": "Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, kurum kimliğiyle tek oturum (Entra ID, OIDC) yok; hesaplar uygulamanın kendi içinde. Dikkat: Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.",
       "ozet": {
         "konu": "Sınırlar ve sonraki adımlar",
-        "arka": "**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok.\n\n**Dikkat:** Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.",
+        "arka": "**Ne işe yarar:** Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, kurum kimliğiyle tek oturum (Entra ID, OIDC) yok; hesaplar uygulamanın kendi içinde.\n\n**Dikkat:** Rakamlar kurgusal veriye ait; yöntemi gösterir, gerçek bir kurum hakkında bir şey söylemez. Mülakatta bunu kendin söyle.",
         "nerede": "",
-        "ne": "Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, İngilizce arayüz ve kullanıcı hesapları yok.",
+        "ne": "Bakım sistemiyle canlı bağlantı yok (döküm elle yüklenir), gerçek Teams/kimlik bağlantısı yok, gerçek çağrı metinleriyle model denemesi yapılmadı, kurum kimliğiyle tek oturum (Entra ID, OIDC) yok; hesaplar uygulamanın kendi içinde.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -1129,7 +1266,7 @@
       ]
     },
     {
-      "id": "pe-projeler-emanet-21",
+      "id": "pe-projeler-emanet-23",
       "tur": "yaz",
       "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Gerçek kayıtla sınandığında çözüm sürelerinin çok çarpık olduğu görüldü: 30 konunun 27'sinde ortalama, ortancanın en az iki katı. Bir konuda ortanca 0,3 saat, ortalama 87 saat. Bu yüzden ekrandaki ve MCP'deki tipik süreler ortancadır. Dikkat: Demo verisi gerçekten daha düzenlidir (ortanca 0,5 saat, kayıtta 16 saat). Demodaki süreyi hedef gibi anlatma.",

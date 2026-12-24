@@ -63,6 +63,14 @@ kalkan/masa.webp | Uzmanın masası: gelen kutusu ve onay bekleyenler
 **Dikkat:** Önlem türü de tutulur: yüksek risk yalnız talimat ya da KKD ile düşürülürse uyarı çıkar, çünkü toplu koruma kişisel korumadan önce gelir.
 **Anahtar:** üç kanıt, 30 gün, kontrol hiyerarşisi
 
+### Yanlış tıklama nasıl düzelir?
+**Nerede:** Masam → Son işlenen bildirimler; Kontroller → Yanlış kontrol kaydını düzelt
+**Ne işe yarar:** Yanlış riske bağlanan bildirim gelen kutusuna döner ve o riskin sayısından çıkar. Yanlış tarihli kontrol hesaptan çıkar, doğrusu aynı anda yazılır. Eski kayıt silinmez; kim, neden düzelttiği durur. Yetki İSG uzmanı ve depo müdüründedir.
+**Alternatifler:** Silmek: denetçi neyin silindiğini soramaz. Muhasebedeki ters kayıt mantığı seçildi.
+**Dikkat:** Yanlış bağlama kapanmış bir faaliyeti yeniden açtıysa geri alma onu da eski kapanışına döndürür; o arada üzerinde çalışıldıysa açık bırakır ve söyler.
+**Senaryo:** Yangın tüpünün kontrolü bugünün tarihiyle girildi, rapor 340 gün önceki. → Kayıt düzeltilir; tüp "Zamanında"dan "Yaklaşıyor"a döner. Eskiden bir yıl zamanında görünüyordu.
+**Anahtar:** silme yok, gerekçe, hesaptan çıkar
+
 ## Mimari ve teknoloji
 
 ### Yapı

@@ -1,0 +1,945 @@
+{
+  "surum": 2,
+  "proje": "ysfdurak.com",
+  "ad": "Sorgu Haritası proje dosyası",
+  "depo": "https://github.com/ysfdurak/ysfdurak.com",
+  "aciklama": "docs/ogrenme/kitapcik/ dosyalarından tools/ogrenme-kitapcik.py ile üretilir; elle düzenleme, kitapçığı düzenle.",
+  "uniteler": [
+    {
+      "id": "projeler-sorgu-haritasi",
+      "ad": "Sorgu Haritası proje dosyası",
+      "giris": "Sorgu Haritası bir SQL sorgusunu çalıştırmadan okur. Hangi tablolardan geçtiğini çizer, rapordaki sütunun nereden geldiğini gösterir ve sessizce yanlış sonuç veren kalıpları bulur. Kaynaklar: sorgu-haritasi `docs/PROJE.md`, `docs/MCP.md`, `docs/DESTEK_MATRISI.md`. Canlı: sorgu-haritasi.ysfdurak.com."
+    }
+  ],
+  "sorular": [
+    {
+      "id": "psh-projeler-sorgu-haritasi-01",
+      "tur": "yaz",
+      "soru": "Sorgu Haritası tek ekranda: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Üstte tek cümle: kaç tablodan kaç sütun üretiliyor, en yüksek risk ne. Altında soldan sağa akan harita.",
+      "ozet": {
+        "konu": "Sorgu Haritası tek ekranda",
+        "arka": "**Nerede:** sorgu-haritasi.ysfdurak.com → sorguyu yapıştır → Haritayı çıkar\n\n**Ne işe yarar:** Üstte tek cümle: kaç tablodan kaç sütun üretiliyor, en yüksek risk ne. Altında soldan sağa akan harita.",
+        "nerede": "sorgu-haritasi.ysfdurak.com → sorguyu yapıştır → Haritayı çıkar",
+        "ne": "Üstte tek cümle: kaç tablodan kaç sütun üretiliyor, en yüksek risk ne. Altında soldan sağa akan harita.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sorgu-haritasi/harita.webp",
+            "alt": "Kaynak tablolar solda, ara adımlar ortada, sonuç sağda; rozetler risk sayısı"
+          }
+        ],
+        "sayilar": [
+          [
+            "SQL kuralı",
+            "41"
+          ],
+          [
+            "Power BI model kuralı",
+            "8"
+          ],
+          [
+            "SQL diyalekti",
+            "8"
+          ],
+          [
+            "MCP aracı",
+            "10"
+          ]
+        ]
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Bir bakışta",
+      "anahtar": [
+        "çalıştırmadan okur",
+        "harita",
+        "en yüksek risk"
+      ],
+      "ipuclari": [
+        "sorgu-haritasi.ysfdurak.com → sorguyu yapıştır → Haritayı çıkar",
+        "Sorgu Haritası proje dosyası › Bir bakışta",
+        "Üstte tek cümle: kaç tablodan kaç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Sorgu Haritası tek ekranda"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-02",
+      "tur": "yaz",
+      "soru": "Hangi sorunu çözüyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Başkasından 300 satırlık bir rapor sorgusu devralırsın. \"Net tutar nereden geliyor, bu sütunu değiştirirsem ne bozulur?\" sorusu satır satır okunarak cevaplanır. Araç bu izi kendisi çıkarır.",
+      "ozet": {
+        "konu": "Hangi sorunu çözüyor?",
+        "arka": "**Ne işe yarar:** Başkasından 300 satırlık bir rapor sorgusu devralırsın. \"Net tutar nereden geliyor, bu sütunu değiştirirsem ne bozulur?\" sorusu satır satır okunarak cevaplanır. Araç bu izi kendisi çıkarır.",
+        "nerede": "",
+        "ne": "Başkasından 300 satırlık bir rapor sorgusu devralırsın. \"Net tutar nereden geliyor, bu sütunu değiştirirsem ne bozulur?\" sorusu satır satır okunarak cevaplanır. Araç bu izi kendisi çıkarır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "akis": [
+          "Sorguyu yapıştır",
+          "harita",
+          "sütun kökeni",
+          "riskler",
+          "belge olarak indir"
+        ]
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "devralınan sorgu",
+        "sütunun izi",
+        "değişirse ne bozulur"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Başkasından 300 satırlık bir rapor…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Hangi sorunu çözüyor?"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-03",
+      "tur": "yaz",
+      "soru": "Rakiplerden farkı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Veritabanının kendi planı erişim izni ister ve sütunun nereden geldiğini söylemez. İnternetteki çizim araçları sorguyu kendi sunucularına gönderir. Burada sorgu tarayıcıdan çıkmaz.",
+      "ozet": {
+        "konu": "Rakiplerden farkı",
+        "arka": "**Ne işe yarar:** Veritabanının kendi planı erişim izni ister ve sütunun nereden geldiğini söylemez. İnternetteki çizim araçları sorguyu kendi sunucularına gönderir. Burada sorgu tarayıcıdan çıkmaz.",
+        "nerede": "",
+        "ne": "Veritabanının kendi planı erişim izni ister ve sütunun nereden geldiğini söylemez. İnternetteki çizim araçları sorguyu kendi sunucularına gönderir. Burada sorgu tarayıcıdan çıkmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "plan erişim ister",
+        "sorgu dışarı çıkmaz",
+        "anlam hatası"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Veritabanının kendi planı erişim izni…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-03s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"SSMS'teki yürütme planı varken neden bu?\" diyor.",
+      "cevap": "Plan sorgunun nasıl çalıştığını gösterir, ne anlattığını göstermez. LEFT JOIN'in satır kaybettirdiğini plan söylemez.",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "plan erişim ister",
+        "sorgu dışarı çıkmaz",
+        "anlam hatası"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Veritabanının kendi planı erişim izni…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Rakiplerden farkı"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-04",
+      "tur": "yaz",
+      "soru": "Sütun kökeni: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sonuçtaki her sütunun hangi tablodan, hangi hesapla geldiğini adım adım yazar. \"Neyi etkiliyor?\" düğmesi aynı izi ters yönde yürür.",
+      "ozet": {
+        "konu": "Sütun kökeni",
+        "arka": "**Nerede:** Sütun kökeni sekmesi\n\n**Ne işe yarar:** Sonuçtaki her sütunun hangi tablodan, hangi hesapla geldiğini adım adım yazar. \"Neyi etkiliyor?\" düğmesi aynı izi ters yönde yürür.",
+        "nerede": "Sütun kökeni sekmesi",
+        "ne": "Sonuçtaki her sütunun hangi tablodan, hangi hesapla geldiğini adım adım yazar. \"Neyi etkiliyor?\" düğmesi aynı izi ters yönde yürür.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sorgu-haritasi/koken.webp",
+            "alt": "Solda sonuç sütunları, sağda seçilen sütunun kaynağına inen adımlar"
+          }
+        ]
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Ürün",
+      "anahtar": [
+        "nereden geliyor",
+        "neyi etkiliyor",
+        "adım adım"
+      ],
+      "ipuclari": [
+        "Sütun kökeni sekmesi",
+        "Sorgu Haritası proje dosyası › Ürün",
+        "Sonuçtaki her sütunun hangi tablodan,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Sütun kökeni"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-05",
+      "tur": "yaz",
+      "soru": "Kurallar neyi arar?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hata vermeyen ama yanlış sonuç veren kalıpları: satır kaybettiren LEFT JOIN, tutarı katlayan join, boş dönen NOT IN, WHERE'siz DELETE. Her bulguda nedeni ve önerilen yazım durur. Dikkat: Araç veriyi görmez, bu yüzden \"olabilir\" der. Birçok bulgunun yanında, sorunu veride gösterecek küçük bir kontrol sorgusu vardır.",
+      "ozet": {
+        "konu": "Kurallar neyi arar?",
+        "arka": "**Nerede:** Riskler sekmesi; `web/js/rules.js`\n\n**Ne işe yarar:** Hata vermeyen ama yanlış sonuç veren kalıpları: satır kaybettiren LEFT JOIN, tutarı katlayan join, boş dönen NOT IN, WHERE'siz DELETE. Her bulguda nedeni ve önerilen yazım durur.\n\n**Dikkat:** Araç veriyi görmez, bu yüzden \"olabilir\" der. Birçok bulgunun yanında, sorunu veride gösterecek küçük bir kontrol sorgusu vardır.",
+        "nerede": "Riskler sekmesi; `web/js/rules.js`",
+        "ne": "Hata vermeyen ama yanlış sonuç veren kalıpları: satır kaybettiren LEFT JOIN, tutarı katlayan join, boş dönen NOT IN, WHERE'siz DELETE. Her bulguda nedeni ve önerilen yazım durur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Araç veriyi görmez, bu yüzden \"olabilir\" der. Birçok bulgunun yanında, sorunu veride gösterecek küçük bir kontrol sorgusu vardır.",
+        "ekran": [
+          {
+            "src": "sorgu-haritasi/riskler.webp",
+            "alt": "Bulgu kartları: önem, satır, neden ve öneri"
+          }
+        ]
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "sessiz yanlış",
+        "neden",
+        "öneri",
+        "kontrol sorgusu"
+      ],
+      "ipuclari": [
+        "Riskler sekmesi; `web/js/rules.js`",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Hata vermeyen ama yanlış sonuç veren…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Kurallar neyi arar?"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-06",
+      "tur": "yaz",
+      "soru": "LEFT JOIN + COUNT(*) tuzağı: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Müşteri başına sipariş sayarken siparişi olmayan müşteri 0 yerine 1 görünür. LEFT JOIN o müşteriyi satır olarak tutar, COUNT(*) da satır sayar. Doğrusu COUNT(s.MusteriId): boş olan sayılmaz.",
+      "ozet": {
+        "konu": "LEFT JOIN + COUNT(*) tuzağı",
+        "arka": "**Ne işe yarar:** Müşteri başına sipariş sayarken siparişi olmayan müşteri 0 yerine 1 görünür. LEFT JOIN o müşteriyi satır olarak tutar, COUNT(*) da satır sayar. Doğrusu COUNT(s.MusteriId): boş olan sayılmaz.",
+        "nerede": "",
+        "ne": "Müşteri başına sipariş sayarken siparişi olmayan müşteri 0 yerine 1 görünür. LEFT JOIN o müşteriyi satır olarak tutar, COUNT(*) da satır sayar. Doğrusu COUNT(s.MusteriId): boş olan sayılmaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "ekran": [
+          {
+            "src": "sorgu-haritasi/sayim.webp",
+            "alt": "Bulgu ve önerilen yazım: COUNT(*) yerine COUNT(s.MusteriId)"
+          }
+        ]
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "0 yerine 1",
+        "satır sayar",
+        "sağ tablonun sütunu"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Müşteri başına sipariş sayarken…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### LEFT JOIN + COUNT(*) tuzağı"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-06s",
+      "tur": "senaryo",
+      "soru": "\"O zaman her LEFT JOIN + COUNT(*) yanlış mı?\"",
+      "cevap": "Hayır. Siparişten müşteriye gidiyorsan saydığın şey sipariştir ve doğrudur. Kural bu yüzden hangi tarafın satırı çoğalttığına bakar.",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "0 yerine 1",
+        "satır sayar",
+        "sağ tablonun sütunu"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Müşteri başına sipariş sayarken…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### LEFT JOIN + COUNT(*) tuzağı"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-07",
+      "tur": "yaz",
+      "soru": "Çift sayım: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Siparişin üç kalemi varsa sipariş tutarı join'den sonra üç kez toplanır. Araç hangi tarafın \"çok\" olduğunu tablo anahtarından bulur. Şema yoksa sütun adından tahmin eder ve önemi orta tutar.",
+      "ozet": {
+        "konu": "Çift sayım",
+        "arka": "**Nerede:** `web/js/fanout.js`\n\n**Ne işe yarar:** Siparişin üç kalemi varsa sipariş tutarı join'den sonra üç kez toplanır. Araç hangi tarafın \"çok\" olduğunu tablo anahtarından bulur. Şema yoksa sütun adından tahmin eder ve önemi orta tutar.",
+        "nerede": "`web/js/fanout.js`",
+        "ne": "Siparişin üç kalemi varsa sipariş tutarı join'den sonra üç kez toplanır. Araç hangi tarafın \"çok\" olduğunu tablo anahtarından bulur. Şema yoksa sütun adından tahmin eder ve önemi orta tutar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "bire çok",
+        "tutar katlanır",
+        "anahtar ya da ad"
+      ],
+      "ipuclari": [
+        "`web/js/fanout.js`",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Siparişin üç kalemi varsa sipariş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Çift sayım"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-08",
+      "tur": "yaz",
+      "soru": "Okunamayan parça: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Hazır okuyucular tanımadığı tek sözcükte bütün sorgudan vazgeçer. Bu araç o parçayı atlar, kalanını gösterir ve ne atladığını yazar. Dikkat: Atlanan parça varken \"risk bulunmadı\" yazmaz: \"Okunan kısımda risk yok, 2 parça okunamadı ya da atlandı\" der. 0.8.4'e kadar bunu söylemiyordu.",
+      "ozet": {
+        "konu": "Okunamayan parça",
+        "arka": "**Ne işe yarar:** Hazır okuyucular tanımadığı tek sözcükte bütün sorgudan vazgeçer. Bu araç o parçayı atlar, kalanını gösterir ve ne atladığını yazar.\n\n**Dikkat:** Atlanan parça varken \"risk bulunmadı\" yazmaz: \"Okunan kısımda risk yok, 2 parça okunamadı ya da atlandı\" der. 0.8.4'e kadar bunu söylemiyordu.",
+        "nerede": "",
+        "ne": "Hazır okuyucular tanımadığı tek sözcükte bütün sorgudan vazgeçer. Bu araç o parçayı atlar, kalanını gösterir ve ne atladığını yazar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Atlanan parça varken \"risk bulunmadı\" yazmaz: \"Okunan kısımda risk yok, 2 parça okunamadı ya da atlandı\" der. 0.8.4'e kadar bunu söylemiyordu."
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "atla ve söyle",
+        "dinamik SQL",
+        "dürüst cümle"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Hazır okuyucular tanımadığı tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Okunamayan parça"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-08s",
+      "tur": "senaryo",
+      "soru": "Betikte `EXEC(@sql)` var, başka uyarı yok. Güvenebilir misin?",
+      "cevap": "Hayır. O metnin içinde tablo silen bir komut bile olabilir; dinamik metni ayrıca yapıştırıp okut.",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "atla ve söyle",
+        "dinamik SQL",
+        "dürüst cümle"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Hazır okuyucular tanımadığı tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Okunamayan parça"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-09",
+      "tur": "yaz",
+      "soru": "Puan neden tek sorguda yok?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tabloyu boşaltan bir DELETE 80/100 alıyordu; rakam cümleden inandırıcı duruyordu. Artık tek sorguda en yüksek risk yazar. Puan yalnız klasör taramasında, hangi dosyaya önce bakılacağını sıralar ve yüksek riskte 50'yi geçmez.",
+      "ozet": {
+        "konu": "Puan neden tek sorguda yok?",
+        "arka": "**Ne işe yarar:** Tabloyu boşaltan bir DELETE 80/100 alıyordu; rakam cümleden inandırıcı duruyordu. Artık tek sorguda en yüksek risk yazar. Puan yalnız klasör taramasında, hangi dosyaya önce bakılacağını sıralar ve yüksek riskte 50'yi geçmez.\n\n**Alternatifler:** Ağırlıkları artırmak: yine tek rakam, yine nedeni görünmez.",
+        "nerede": "",
+        "ne": "Tabloyu boşaltan bir DELETE 80/100 alıyordu; rakam cümleden inandırıcı duruyordu. Artık tek sorguda en yüksek risk yazar. Puan yalnız klasör taramasında, hangi dosyaya önce bakılacağını sıralar ve yüksek riskte 50'yi geçmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Ağırlıkları artırmak: yine tek rakam, yine nedeni görünmez.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en yüksek risk",
+        "sıralama için puan",
+        "en çok 50"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Tabloyu boşaltan bir DELETE 80/100…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Puan neden tek sorguda yok?"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-09a",
+      "tur": "mulakatci",
+      "soru": "Puan neden tek sorguda yok?: başka hangi yollar var, neden bu?",
+      "cevap": "Ağırlıkları artırmak: yine tek rakam, yine nedeni görünmez.",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "en yüksek risk",
+        "sıralama için puan",
+        "en çok 50"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Tabloyu boşaltan bir DELETE 80/100…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Puan neden tek sorguda yok?"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-10",
+      "tur": "yaz",
+      "soru": "Klasör taraması: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "SQL dosyaları, dbt modelleri, SSIS paketleri ve Power BI raporu birlikte okunur. \"Bu tabloyu değiştirirsem hangi rapor etkilenir?\" sorusunun cevabı dosyalar arasındadır.",
+      "ozet": {
+        "konu": "Klasör taraması",
+        "arka": "**Ne işe yarar:** SQL dosyaları, dbt modelleri, SSIS paketleri ve Power BI raporu birlikte okunur. \"Bu tabloyu değiştirirsem hangi rapor etkilenir?\" sorusunun cevabı dosyalar arasındadır.",
+        "nerede": "",
+        "ne": "SQL dosyaları, dbt modelleri, SSIS paketleri ve Power BI raporu birlikte okunur. \"Bu tabloyu değiştirirsem hangi rapor etkilenir?\" sorusunun cevabı dosyalar arasındadır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Çalışma mantığı",
+      "anahtar": [
+        "dosyalar arası",
+        "SSIS dbt Power BI",
+        "etkilenen rapor"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "Sorgu Haritası proje dosyası › Çalışma mantığı",
+        "SQL dosyaları, dbt modelleri, SSIS…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Klasör taraması"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-11",
+      "tur": "yaz",
+      "soru": "Kendi okuyucumuz: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Sorguyu önce sözcüklere ayırır, sonra ağaç kurar, sonra her sütunu tablosuna bağlar. Amaç çalıştırmak değil haritalamak olduğu için küçük kaldı.",
+      "ozet": {
+        "konu": "Kendi okuyucumuz",
+        "arka": "**Nerede:** `lexer.js` (sözcük), `parser.js` (ağaç), `analyze.js` (bağ)\n\n**Ne işe yarar:** Sorguyu önce sözcüklere ayırır, sonra ağaç kurar, sonra her sütunu tablosuna bağlar. Amaç çalıştırmak değil haritalamak olduğu için küçük kaldı.\n\n**Alternatifler:** node-sql-parser (tanımadığı parçada durur), sqlglot (Python ister; tarayıcıda onlarca MB).",
+        "nerede": "`lexer.js` (sözcük), `parser.js` (ağaç), `analyze.js` (bağ)",
+        "ne": "Sorguyu önce sözcüklere ayırır, sonra ağaç kurar, sonra her sütunu tablosuna bağlar. Amaç çalıştırmak değil haritalamak olduğu için küçük kaldı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "node-sql-parser (tanımadığı parçada durur), sqlglot (Python ister; tarayıcıda onlarca MB).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "sözcük",
+        "ağaç",
+        "bağ",
+        "hataya dayanıklı"
+      ],
+      "ipuclari": [
+        "`lexer.js` (sözcük), `parser.js` (ağaç), `analyze.js` (bağ)",
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "Sorguyu önce sözcüklere ayırır, sonra…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Kendi okuyucumuz"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-11a",
+      "tur": "mulakatci",
+      "soru": "Kendi okuyucumuz: başka hangi yollar var, neden bu?",
+      "cevap": "node-sql-parser (tanımadığı parçada durur), sqlglot (Python ister; tarayıcıda onlarca MB).",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "sözcük",
+        "ağaç",
+        "bağ",
+        "hataya dayanıklı"
+      ],
+      "ipuclari": [
+        "`lexer.js` (sözcük), `parser.js` (ağaç), `analyze.js` (bağ)",
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "Sorguyu önce sözcüklere ayırır, sonra…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Kendi okuyucumuz"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-12",
+      "tur": "yaz",
+      "soru": "Tek çekirdek, dört kullanım: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Web sayfası, Claude (MCP), VS Code eklentisi ve komut satırı aynı kuralları çalıştırır. Ekip ayarı bir dosyada durur, hepsi ona uyar.",
+      "ozet": {
+        "konu": "Tek çekirdek, dört kullanım",
+        "arka": "**Ne işe yarar:** Web sayfası, Claude (MCP), VS Code eklentisi ve komut satırı aynı kuralları çalıştırır. Ekip ayarı bir dosyada durur, hepsi ona uyar.",
+        "nerede": "",
+        "ne": "Web sayfası, Claude (MCP), VS Code eklentisi ve komut satırı aynı kuralları çalıştırır. Ekip ayarı bir dosyada durur, hepsi ona uyar.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "web",
+        "MCP",
+        "VS Code",
+        "komut satırı"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "Web sayfası, Claude (MCP), VS Code…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Tek çekirdek, dört kullanım"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-13",
+      "tur": "yaz",
+      "soru": "Measure Sieve ile ortak kod: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "İki araç da Power BI okuyordu ve farklı sayı verebiliyordu. Okuyucu ve \"kullanılmıyor\" kararı tek kaynağa (Measure Sieve) indi; burada kopyası durur, elle değişirse test kızarır.",
+      "ozet": {
+        "konu": "Measure Sieve ile ortak kod",
+        "arka": "**Ne işe yarar:** İki araç da Power BI okuyordu ve farklı sayı verebiliyordu. Okuyucu ve \"kullanılmıyor\" kararı tek kaynağa (Measure Sieve) indi; burada kopyası durur, elle değişirse test kızarır.\n\n**Alternatifler:** npm paketi: iki projede de derleme adımı yok, paket bunu gerektirirdi.",
+        "nerede": "",
+        "ne": "İki araç da Power BI okuyordu ve farklı sayı verebiliyordu. Okuyucu ve \"kullanılmıyor\" kararı tek kaynağa (Measure Sieve) indi; burada kopyası durur, elle değişirse test kızarır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "npm paketi: iki projede de derleme adımı yok, paket bunu gerektirirdi.",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kaynak",
+        "kopya ve parmak izi",
+        "iki araç birbirini sınar"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "İki araç da Power BI okuyordu ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Measure Sieve ile ortak kod"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-13a",
+      "tur": "mulakatci",
+      "soru": "Measure Sieve ile ortak kod: başka hangi yollar var, neden bu?",
+      "cevap": "npm paketi: iki projede de derleme adımı yok, paket bunu gerektirirdi.",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek kaynak",
+        "kopya ve parmak izi",
+        "iki araç birbirini sınar"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "Sorgu Haritası proje dosyası › Mimari ve teknoloji",
+        "İki araç da Power BI okuyordu ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Measure Sieve ile ortak kod"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-14",
+      "tur": "yaz",
+      "soru": "Sorgu neden cihazdan çıkmaz?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Şirket sorgusu tablo adlarını ve iş kurallarını taşır. Bu yüzden sunucu, hesap ve bağlantıyla paylaşma yok. Sorgu sayfa kapanınca silinir.",
+      "ozet": {
+        "konu": "Sorgu neden cihazdan çıkmaz?",
+        "arka": "**Ne işe yarar:** Şirket sorgusu tablo adlarını ve iş kurallarını taşır. Bu yüzden sunucu, hesap ve bağlantıyla paylaşma yok. Sorgu sayfa kapanınca silinir.",
+        "nerede": "",
+        "ne": "Şirket sorgusu tablo adlarını ve iş kurallarını taşır. Bu yüzden sunucu, hesap ve bağlantıyla paylaşma yok. Sorgu sayfa kapanınca silinir.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "sunucu yok",
+        "paylaşım bağlantısı yok"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Ürün kararları",
+        "Sorgu Haritası proje dosyası › Ürün kararları",
+        "Şirket sorgusu tablo adlarını ve iş…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Sorgu neden cihazdan çıkmaz?"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-15",
+      "tur": "yaz",
+      "soru": "Yanlış alarm da hatadır: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Doğru sorguya uyarı verilirse kullanıcı ikinci gün uyarıya bakmaz. Her kuralın susması gereken örnekleri de testte durur. LEFT JOIN + COUNT(*) kuralının ilk hâli 101 sorguda üç boş uyarı verdi, daraltılınca hiç kalmadı.",
+      "ozet": {
+        "konu": "Yanlış alarm da hatadır",
+        "arka": "**Ne işe yarar:** Doğru sorguya uyarı verilirse kullanıcı ikinci gün uyarıya bakmaz. Her kuralın susması gereken örnekleri de testte durur. LEFT JOIN + COUNT(*) kuralının ilk hâli 101 sorguda üç boş uyarı verdi, daraltılınca hiç kalmadı.",
+        "nerede": "",
+        "ne": "Doğru sorguya uyarı verilirse kullanıcı ikinci gün uyarıya bakmaz. Her kuralın susması gereken örnekleri de testte durur. LEFT JOIN + COUNT(*) kuralının ilk hâli 101 sorguda üç boş uyarı verdi, daraltılınca hiç kalmadı.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Ürün kararları",
+      "anahtar": [
+        "susması gereken örnek",
+        "boş uyarı",
+        "güven"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Ürün kararları",
+        "Sorgu Haritası proje dosyası › Ürün kararları",
+        "Doğru sorguya uyarı verilirse…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Yanlış alarm da hatadır"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-16",
+      "tur": "yaz",
+      "soru": "Testler ve ölçüler: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "30 test dosyasında 181 test var. Araç 395 gerçek iş SQL dosyasında ve başka projelerin 2.605 sorgusunda denendi.",
+      "ozet": {
+        "konu": "Testler ve ölçüler",
+        "arka": "**Ne işe yarar:** 30 test dosyasında 181 test var. Araç 395 gerçek iş SQL dosyasında ve başka projelerin 2.605 sorgusunda denendi.",
+        "nerede": "",
+        "ne": "30 test dosyasında 181 test var. Araç 395 gerçek iş SQL dosyasında ve başka projelerin 2.605 sorgusunda denendi.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "",
+        "sayilar": [
+          [
+            "Test",
+            "181"
+          ],
+          [
+            "Gerçek dosya",
+            "395"
+          ],
+          [
+            "Karşılaştırılan sorgu",
+            "2.605"
+          ]
+        ]
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "gerçek dosya",
+        "okunan ile uyarı birlikte"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Kalite",
+        "Sorgu Haritası proje dosyası › Kalite",
+        "30 test dosyasında 181 test var. Araç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Testler ve ölçüler"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-16s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"az uyarı vermesi iyi bir şey mi?\" diyor.",
+      "cevap": "Tek başına değil. Bir sürümde uyarı azalmıştı, çünkü ifadeler okunmadan atlanıyordu. Bu yüzden okunan tablo sayısına da bakılıyor.",
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "gerçek dosya",
+        "okunan ile uyarı birlikte"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Kalite",
+        "Sorgu Haritası proje dosyası › Kalite",
+        "30 test dosyasında 181 test var. Araç…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Testler ve ölçüler"
+        }
+      ]
+    },
+    {
+      "id": "psh-projeler-sorgu-haritasi-17",
+      "tur": "yaz",
+      "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Değişkenle kurulan dinamik SQL ve çağrılan yordamın içi okunmaz. Şema verilmezse çift sayım bazı join'lerde denetlenemez ve bu yazılır. Araç rakamın doğru olduğunu değil, yazımın riskli olduğunu söyler.",
+      "ozet": {
+        "konu": "Sınırlar",
+        "arka": "**Ne işe yarar:** Değişkenle kurulan dinamik SQL ve çağrılan yordamın içi okunmaz. Şema verilmezse çift sayım bazı join'lerde denetlenemez ve bu yazılır. Araç rakamın doğru olduğunu değil, yazımın riskli olduğunu söyler.",
+        "nerede": "",
+        "ne": "Değişkenle kurulan dinamik SQL ve çağrılan yordamın içi okunmaz. Şema verilmezse çift sayım bazı join'lerde denetlenemez ve bu yazılır. Araç rakamın doğru olduğunu değil, yazımın riskli olduğunu söyler.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-sorgu-haritasi",
+      "bolum": "Kalite",
+      "anahtar": [
+        "dinamik SQL",
+        "şema gerekir",
+        "rakamı bilmez"
+      ],
+      "ipuclari": [
+        "Sorgu Haritası proje dosyası › Kalite",
+        "Sorgu Haritası proje dosyası › Kalite",
+        "Değişkenle kurulan dinamik SQL ve…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/sorgu-haritasi.md",
+          "alinti": "### Sınırlar"
+        }
+      ]
+    }
+  ]
+}

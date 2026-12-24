@@ -446,12 +446,12 @@
       "id": "pz-projeler-zimmet-09",
       "tur": "yaz",
       "soru": "Belge ve periyodik kontrol: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz. Dikkat: Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
+      "cevap": "Yanlış girilen belge silinmez; yönetici gerekçeyle iptal eder ve geçerli belge son kayıttır. Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz. Dikkat: Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
       "ozet": {
         "konu": "Belge ve periyodik kontrol",
-        "arka": "**Nerede:** Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`\n\n**Ne işe yarar:** Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.\n\n**Dikkat:** Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
+        "arka": "**Nerede:** Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`\n\n**Ne işe yarar:** Yanlış girilen belge silinmez; yönetici gerekçeyle iptal eder ve geçerli belge son kayıttır. Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.\n\n**Dikkat:** Süreler örnektir; kurum İSG uzmanı ve işyeri hekimiyle belirler.",
         "nerede": "Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`",
-        "ne": "Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.",
+        "ne": "Yanlış girilen belge silinmez; yönetici gerekçeyle iptal eder ve geçerli belge son kayıttır. Forklift ve reach truck için operatör belgesi ve periyodik sağlık raporu istenir. Süresi dolan 2. kapıda durur; 30 gün önceden sarı görünür ki eğitim vardiyaya göre planlansın. Periyodik kontrolü uygunsuz çıkan ekipman, yeni uygun kontrol girilmeden açılmaz.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -480,7 +480,7 @@
       "ipuclari": [
         "Belgeler ekranı; `katalog.js` → `BELGE_TURLERI`",
         "Zimmet proje dosyası › Çalışma mantığı",
-        "Forklift ve reach truck için operatör…"
+        "Yanlış girilen belge silinmez;…"
       ],
       "kaynak": [
         {
@@ -663,6 +663,95 @@
     {
       "id": "pz-projeler-zimmet-13",
       "tur": "yaz",
+      "soru": "Sınır kimi saymalı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Depodaki bütün tabletler internete tek adresten çıkar. \"Bu adresten saatte 30 fotoğraf\" sınırı dolunca bütün depoda hasarlı iade duruyordu, çünkü iade fotoğraf ister. Şimdi sınır cihaz ya da girişli kişi başına 60, kioskların toplamı 600.",
+      "ozet": {
+        "konu": "Sınır kimi saymalı?",
+        "arka": "**Nerede:** `server/app.js` → `fotoSiniri`\n\n**Ne işe yarar:** Depodaki bütün tabletler internete tek adresten çıkar. \"Bu adresten saatte 30 fotoğraf\" sınırı dolunca bütün depoda hasarlı iade duruyordu, çünkü iade fotoğraf ister. Şimdi sınır cihaz ya da girişli kişi başına 60, kioskların toplamı 600.\n\n**Alternatifler:** Sınırı büyütmek (kasten dolduranı durdurmaz), fotoğrafı zorunlu olmaktan çıkarmak (kanıt kaybolur).",
+        "nerede": "`server/app.js` → `fotoSiniri`",
+        "ne": "Depodaki bütün tabletler internete tek adresten çıkar. \"Bu adresten saatte 30 fotoğraf\" sınırı dolunca bütün depoda hasarlı iade duruyordu, çünkü iade fotoğraf ister. Şimdi sınır cihaz ya da girişli kişi başına 60, kioskların toplamı 600.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Sınırı büyütmek (kasten dolduranı durdurmaz), fotoğrafı zorunlu olmaktan çıkarmak (kanıt kaybolur).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek adresli depo",
+        "cihaz başına pay",
+        "girişli kişi ayrı"
+      ],
+      "ipuclari": [
+        "`server/app.js` → `fotoSiniri`",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Depodaki bütün tabletler internete tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Sınır kimi saymalı?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-13a",
+      "tur": "mulakatci",
+      "soru": "Sınır kimi saymalı?: başka hangi yollar var, neden bu?",
+      "cevap": "Sınırı büyütmek (kasten dolduranı durdurmaz), fotoğrafı zorunlu olmaktan çıkarmak (kanıt kaybolur).",
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek adresli depo",
+        "cihaz başına pay",
+        "girişli kişi ayrı"
+      ],
+      "ipuclari": [
+        "`server/app.js` → `fotoSiniri`",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Depodaki bütün tabletler internete tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Sınır kimi saymalı?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-13s",
+      "tur": "senaryo",
+      "soru": "Etiketteki kodu bilen biri yüzlerce fotoğraf yüklüyor.",
+      "cevap": "Kendi cihazının payı dolar; öteki kiosk ve girişli amir çalışmaya devam eder.",
+      "unite": "projeler-zimmet",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "tek adresli depo",
+        "cihaz başına pay",
+        "girişli kişi ayrı"
+      ],
+      "ipuclari": [
+        "`server/app.js` → `fotoSiniri`",
+        "Zimmet proje dosyası › Mimari ve teknoloji",
+        "Depodaki bütün tabletler internete tek…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/zimmet.md",
+          "alinti": "### Sınır kimi saymalı?"
+        }
+      ]
+    },
+    {
+      "id": "pz-projeler-zimmet-14",
+      "tur": "yaz",
       "soru": "Demo: herkese ayrı veritabanı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Her ziyaretçi kendi SQLite dosyasında çalışır, 24 saat sonra silinir. Birinin yaptığını başkası görmez. Senin projelerinde: Yük testinde nadir \"veritabanı açık değil\" hatası çıktı: kullanımdaki alan kapatılıyordu. Ertelemek belleği şişirdi; doğru çözüm kullanım sayacı oldu. Aynı kod Kalkan'da da vardı, ikisi birden düzeldi.",
       "ozet": {
@@ -702,7 +791,7 @@
       ]
     },
     {
-      "id": "pz-projeler-zimmet-14",
+      "id": "pz-projeler-zimmet-15",
       "tur": "yaz",
       "soru": "Rol ve görünürlük: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Vardiya sorumlusu kişi satırlarını yalnız kendi vardiyası için görür, depo yöneticisi hepsini. Girişsiz kiosk ekipmanın kimde olduğunu adıyla göstermez.",
@@ -749,7 +838,7 @@
       ]
     },
     {
-      "id": "pz-projeler-zimmet-15",
+      "id": "pz-projeler-zimmet-16",
       "tur": "yaz",
       "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Örnek veri günün farklı saatlerinde üretilip denetlenir, çünkü vardiya değişimi hata doğurur. Rastgele kullanım testi kuralların hiç bozulmadığını arar. Dikkat: Açık konular: hasarlı forklifti teknik bakım onayı olmadan sorumlu tek başına açabiliyor; kişilerin vardiyası sabit yazılıyor, dönen vardiyada elle güncellenmeli; tek depo varsayılıyor; Nabız ile iki ayrı kontrol listesi var.",
@@ -790,7 +879,7 @@
       ]
     },
     {
-      "id": "pz-projeler-zimmet-15s",
+      "id": "pz-projeler-zimmet-16s",
       "tur": "senaryo",
       "soru": "Mülakatçı \"bugün baştan yapsan neyi değiştirirdin?\" diyor.",
       "cevap": "Rolleri koda yazmadan önce sahaya sorardım; vardiya amirini işin sahibi sandığımız üç uygulamada testler bunu yakalamadı, çünkü kod kendi içinde tutarlıydı.",
