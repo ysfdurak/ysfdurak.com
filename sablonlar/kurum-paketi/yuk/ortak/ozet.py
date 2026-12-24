@@ -11,6 +11,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from kayit_denetim import olasi_ret, uygulama_istekleri  # noqa: E402
 
 P95_SINIRI = int(os.environ.get("YUK_P95_SINIRI", "800"))  # ms; sabah kontrolünün eşiği
+# Demo alanı / ziyaretçi kopyası sınırı. Yük testinde canlıdan büyük tutulur (1000 kişiye ayrı alan açılsın diye); canlıda
+# sınırın üstündeki alan hiç açılmaz. Sabah kontrolünün K2 kuralı: bu projenin KOMŞU kipindeki yavaşlık, tek kip ve -kurum
+# kaydı temizse canlı sorun sayılmaz. p95 kuralı da bunu izler: orada yavaşlık not olarak yazılır, işi kırmızı yapmaz
+# (24 Aralık 2026: Emanet demo komşu 5 sn; tek kip 72 ms, kurum komşu 96 ms; canlıda kopya sınırı 300, testte 5000).
+ALAN_SINIRLARI = {"DEMO_MAX", "DEMO_GUEST_MAX", "DEMO_AZAMI_ALAN", "EMANET_ZIYARETCI_EN_FAZLA"}
 
 S = Path(os.environ["SONUC"])
 proj = json.load(open(Path(os.environ["BURASI"]) / "projeler.json"))["projeler"]
@@ -102,7 +107,11 @@ for p in yuklu:
         sorun = []
         # p95 eşiği (sabah kontrolüyle aynı, 800 ms): eskiden yalnız hata oranı işi kırmızı yapıyordu. Emanet komşu kipinde
         # p95 3-5 sn sürdüğü geceler (22-23 Aralık 2026) yeşil bitti; birleştirme kapısı (pr.sh) yeşile güvenir.
-        if o["p95_ms"] > P95_SINIRI:
+        test_ayari = sorted(ALAN_SINIRLARI & set(proj[p].get("env", {}))) if kip == "komsu" else []
+        if o["p95_ms"] > P95_SINIRI and test_ayari:
+            satirlar += [f"**YÜKTE YAVAŞLIK (test ayarı) · {p}:** p95 {o['p95_ms']} ms (sınır {P95_SINIRI} ms). "
+                         f"{', '.join(test_ayari)} testte canlıdan büyük: canlıda olmayan alan yükü. Canlı karar tek kip ve -kurum kaydına göre.", ""]
+        elif o["p95_ms"] > P95_SINIRI:
             satirlar += [f"**YÜKTE YAVAŞLIK · {p}:** p95 {o['p95_ms']} ms (sınır {P95_SINIRI} ms).", ""]
             sorun.append(f"p95 {o['p95_ms']} ms")
         # Sistematik hata: bir uçta sanal kullanıcıların yarısından çoğu hata alıyorsa oran %1'in altında kalsa da her

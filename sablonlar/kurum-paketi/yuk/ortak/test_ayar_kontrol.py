@@ -134,7 +134,7 @@ class McpHataOrani(unittest.TestCase):
 class YukteHata(unittest.TestCase):
     """Emanet kurum, 21 Aralık 2026: isteklerin %11'i hata verdi, gece işi yeşil bitti."""
 
-    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None):
+    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu"):
         with tempfile.TemporaryDirectory() as t:
             os.mkdir(os.path.join(t, proje))
             os.mkdir(os.path.join(t, "ajan"))
@@ -142,7 +142,7 @@ class YukteHata(unittest.TestCase):
                       open(os.path.join(t, proje, "oynat.json"), "w"))
             json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
             burasi = os.path.dirname(os.path.abspath(__file__))
-            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "komsu", "HEDEF": "termin", "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": kip, "HEDEF": hedef, "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
             subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
             return sorted(f for f in os.listdir(t) if f.startswith("hatali-"))
 
@@ -162,6 +162,15 @@ class YukteHata(unittest.TestCase):
         self.assertEqual(self.isaretler(0, p95=3089), ["hatali-termin.txt"])
         self.assertEqual(self.isaretler(0, p95=800), [])
         self.assertEqual(self.isaretler(0, p95=3089, proje="nabiz"), [], "komşunun yavaşlığı hedefin işini kırmızı yapmaz")
+
+    def test_alan_siniri_testte_buyuk_projenin_komsu_yavasligi_not_olur(self):
+        """Sabah kontrolünün K2 kuralı: demo alanı/ziyaretçi sınırı canlıdan büyük tutulan projenin komşu kipindeki yavaşlık
+        canlıda olmayan yüktür (Emanet demo komşu, 24 Aralık 2026: 5 sn; tek 72 ms, kurum komşu 96 ms). Tek kip ve kurum kaydı
+        yine kırmızı yapar."""
+        yavas = dict(p95=5077)
+        self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", **yavas), [])
+        self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", kip="tek", **yavas), ["hatali-emanet.txt"])
+        self.assertEqual(self.isaretler(0, proje="emanet-kurum", hedef="emanet-kurum", **yavas), ["hatali-emanet-kurum.txt"])
 
     def test_esik_alti_sistematik_hata_kirmizi(self):
         """Nabız kurum, 17-23 Aralık 2026: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece eşik altında kaldı."""
