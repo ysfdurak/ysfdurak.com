@@ -19,3 +19,5 @@
 **Özetin seçimi (23 Aralık 2026):** Kesit'in 34 veri dosyası (sentetik, en büyüğü 116.517 satır); ana ölçü, tarih ve toplama biçimi tek tek okundu. İstasyon numarası, günün saati ve müşteri numarası toplanıyordu, müşteri listesi stok sanılıyordu (#23); 6 günlük hafta 7 günle kıyaslanıyordu (#24). Düzeltmeden sonra gerçek Excel'de 19 Ağustos haftası 312,6 bin ve %1,9 düşük, bağımsız hesapla aynı.
 
 **Gerçek Excel, hata hücresi ve başlıksız liste (24 Aralık 2026, ana dal 8b0885b, uydurma örnek dosyalar):** `hata_hucresi.xlsx`: "hata veren hücreler boş bırakılacak" sorusu çıktı, toplam 18.177 ve özette "Toplam eksik … (satır 6, 11)". `basliksiz.xlsx`: 59 kayıt, 51.149. İkisi de beklenenle aynı. Küçük eksik: kartın altı "20 satırın Tutar toplamı" diyor, değeri olan 18 satır.
+
+**Tarayıcı–eklenti eşitliği (24 Aralık 2026, uydurma örnek dosyalar):** girintili adlar 26.101, öğretim yılı 5.185, gösterge tablosu 93.862 ve saat biçimli süreler iki sürümde de beklenenle aynı (otopano#30, LibreOffice). **Açık kalan:** gerçek Excel.

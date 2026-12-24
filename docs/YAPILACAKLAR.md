@@ -45,9 +45,8 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - **ShiftFlow, düzeltilmiş İngilizce pencereler** (acil değil): ana dalın Windows paketini indir: https://github.com/ysfdurak/ShiftFlow/actions/workflows/windows.yml?query=branch%3Amain → en üstteki koşu → Artifacts → `ShiftFlow-windows`. Claude dili İngilizceye alıp "Create report" pencerelerine bakar. İlk deneme (24 Aralık) sayılarda ve Excel'de doğru çıktı.
 - **ShiftFlow, hazır rapor önerisi:** aynı paketle kendi Excel'ini aç; kutudaki "Kur ve Excel'e aktar" özet dosyasını yazmalı.
 - **Video İş Etüdü 2.8.0:** `docs/WINDOWS_KONTROL_LISTESI.md` içindeki v2.7.5 ve v2.8.0 satırları. 2.8.0 yayında: https://github.com/ysfdurak/video-zaman-etudu/releases
-- **Duruş 2.0.17:** üstüne kur; eski kayıtlar ve fotoğraflar yerinde mi (en son 2.0.14 denendi, fotoğrafların yeri 2.0.16'da değişti): https://github.com/ysfdurak/durus-ergonomi/releases/latest
-- **Otopano eklentisi 1.1.0:** "Diğer araçlar" grubunda "1.1.0 - 24.12.2026" yazısı; DÜŞEYARA ve ÇAPRAZARA ile gelen tarih tarih görünür.
-- **Destek Merkezi 1.10.0:** Windows paketi yayımlanınca aç; son yayın 1.9.0. Yayın: https://github.com/ysfdurak/destek-merkezi/actions/workflows/surum.yml → Run workflow.
+- **Otopano eklentisi 1.2.0:** otopano#29 ve #30 birleşince gerçek Excel'de dene: "Diğer araçlar" grubunda sürüm yazısı, DÜŞEYARA ve ÇAPRAZARA tarihi, `html/test/gercek` içindeki girintili, öğretim yılı, gösterge ve süre dosyaları.
+- **Destek Merkezi 1.10.0:** Windows paketini aç: https://github.com/ysfdurak/destek-merkezi/releases/tag/v1.10.0
 
 ## 6. Telefonda (Android)
 
@@ -81,8 +80,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - 21 Aralık proje raporunda (https://claude.ai/artifact/Xwv1g7mgcxa28EjEZuHCKL) iki eski cümle var: Kesit Python'un dış adrese bağımlılığı ve nginx düzeltmesi. Rapor yeniden kullanılacaksa Claude günceller.
 - Rota'da Yordam, Damla ve Tatbikat için "Kapsam belgesi hazırlandı" yazıyor ama belge bulunamadı (23 Aralık): not "Fikir aşamasında" olarak düzeltilsin mi? Onay gelince Claude yapar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
-- Duruş: tarayıcı deposu yaklaşık 520 fotoğraflı kayıtta doluyor (önceden uyarıyor, kayıt kaybolmuyor). Küçük resimler de büyük depoya taşınsın mı?
-- Otopano: girintili ad, öğretim yılı, gösterge tablosu ve saat süresi eklentiye de gelsin mi, yoksa tarayıcıya özgü mü kalsın?
 - Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.

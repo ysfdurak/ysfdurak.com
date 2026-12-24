@@ -85,6 +85,13 @@
       "hedef": "durus-ergonomi/v2.0.14/SHA256SUMS.txt",
       "adet": 1,
       "neden": "Claude: 23 Aralık 2026 Windows denemesi için paket alındı."
+    },
+    {
+      "tarih": "2026-12-24",
+      "tur": "release",
+      "hedef": "durus-ergonomi/v2.0.17/Durus-2.0.17-kurulum.exe",
+      "adet": 1,
+      "neden": "Claude: 24 Aralık 2026 Windows güncelleme denemesi."
     }
   ]
 }
