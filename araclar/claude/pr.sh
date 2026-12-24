@@ -87,7 +87,10 @@ PY
   if [[ -n ${YUK_KAPISI_GEREKCE:-} ]]; then echo "Yük kapısı bilerek atlandı ($kayitlar): $YUK_KAPISI_GEREKCE" >&2; return 0; fi
   dal=$(gh api "repos/$(depo)/pulls/$no" --jq .head.ref)
   zaman=$(gh api "repos/$(depo)/commits/$sha" --jq .commit.committer.date)
-  kosular=$(gh api "repos/ysfdurak/ysfdurak.com/actions/workflows/ortak-yuk-testi.yml/runs?event=workflow_dispatch&per_page=50" --jq '.workflow_runs')
+  # Yalnız gereken alanlar: 50 koşunun tam JSON'u (~640 KB) argüman sınırını aşıyordu, python hiç çalışmadan kapı
+  # "yük testi yok" diyordu (24 Aralık 2026, diyalog-atolyesi#87: yeşil koşu varken durdu).
+  kosular=$(gh api "repos/ysfdurak/ysfdurak.com/actions/workflows/ortak-yuk-testi.yml/runs?event=workflow_dispatch&per_page=50" \
+    --jq '[.workflow_runs[] | {display_title, conclusion, status, created_at, html_url}]')
   sonuc=$(python3 - "$kosular" "$ad=$dal" "$kayitlar" "$zaman" <<'PY'
 import json, sys
 kosular, aranan, kayitlar, zaman = json.loads(sys.argv[1] or "[]"), sys.argv[2], sys.argv[3].split(), sys.argv[4]
@@ -100,7 +103,7 @@ for k in sorted(filter(uyar, kosular), key=lambda k: k["created_at"], reverse=Tr
     print(("yesil " if k.get("conclusion") == "success" else "suruyor " if k.get("status") != "completed" else "kirmizi ") + k.get("html_url", ""))
     break
 PY
-)
+) || { echo "Birleştirilmedi: yük kapısı denetlenemedi (koşu listesi okunamadı)." >&2; return 1; }
   case $sonuc in
     yesil*) return 0 ;;
     suruyor*) echo "Birleştirilmedi: bu dalın yük testi sürüyor: ${sonuc#* }" >&2 ;;

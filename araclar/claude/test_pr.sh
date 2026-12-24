@@ -103,7 +103,7 @@ gh() {
     */pulls/*) jq -nc --arg s "$SHA" '{head:{sha:$s, ref:"duzeltme"}}' ;;
     */check-runs*) echo "$YESIL" ;;
     */commits/*) echo '{"commit":{"committer":{"date":"2026-12-24T10:00:00Z"}}}' ;;
-    */ortak-yuk-testi.yml/runs*) echo "$YUK_KOSU" ;;
+    */ortak-yuk-testi.yml/runs*) if [[ -n ${YUK_KOSU_DOSYA:-} ]]; then cat "$YUK_KOSU_DOSYA"; else echo "$YUK_KOSU"; fi ;;
     */actions/runs*) echo '{"workflow_runs":[]}' ;;
   esac | jq -r "$suz"
 }
@@ -116,6 +116,10 @@ dene "yük kapısı: yalnız belge ve test değişti" birlesti
 DOSYALAR='[{"filename":"emanet/api.py"},{"filename":"docs/NOT.md"}]'
 dene "yük kapısı: sunucu kodu değişti, yük testi yok" durdu
 YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum,diyalog" success | yks); dene "yük kapısı: bu dalla yeşil yük testi" birlesti
+# 24 Aralık 2026: gerçek liste ~640 KB; tam JSON argüman olarak geçince kapı sessizce "yük testi yok" diyordu
+head -c 700000 /dev/zero | tr '\0' x > "$T/dolgu"
+yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success | jq -c --rawfile d "$T/dolgu" '. + {head_commit:{message:$d}}' | yks > "$T/buyuk.json"
+export YUK_KOSU_DOSYA="$T/buyuk.json"; dene "yük kapısı: büyük koşu listesinde yeşil koşu bulunur" birlesti; unset YUK_KOSU_DOSYA
 YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" failure | yks); dene "yük kapısı: yük testi kırmızı" durdu
 YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" "" "" in_progress | yks); dene "yük kapısı: yük testi sürüyor" durdu
 YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak" success | yks); dene "yük kapısı: kurum kaydı hedeflenmemiş" durdu
