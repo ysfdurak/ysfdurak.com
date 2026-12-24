@@ -78,7 +78,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - İvme kazanç kontrolünde sonuç "azaldı" ya da "kayboldu" çıkınca müdüre haber gitsin mi? Şu an yalnız kayda ve rapora yazılıyor.
 - Otopano, ShiftFlow ve Bütçe Sapması artışı iyi ya da kötü renkle mi gösteriyor (bütçede artış kötüdür), ShiftFlow sıra numarasını anahtar sanıyor mu: Kıyas'ta çıkan hatalar bu üçünde denenmedi. "Bak" denirse Claude yapar.
 - 21 Aralık proje raporunda (https://claude.ai/artifact/Xwv1g7mgcxa28EjEZuHCKL) iki eski cümle var: Kesit Python'un dış adrese bağımlılığı ve nginx düzeltmesi. Rapor yeniden kullanılacaksa Claude günceller.
-- Rota'da Yordam, Damla ve Tatbikat için "Kapsam belgesi hazırlandı" yazıyor ama belge bulunamadı (23 Aralık): not "Fikir aşamasında" olarak düzeltilsin mi? Onay gelince Claude yapar.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
 - Duruş: tarayıcı deposu yaklaşık 520 fotoğraflı kayıtta doluyor (önceden uyarıyor, kayıt kaybolmuyor). Küçük resimler de büyük depoya taşınsın mı?
 - Otopano: girintili ad, öğretim yılı, gösterge tablosu ve saat süresi eklentiye de gelsin mi, yoksa tarayıcıya özgü mü kalsın?
