@@ -26,7 +26,7 @@ echo "== 3/4 Arıza Defteri derleniyor ve başlatılıyor (ilk açılışta 360 
 cd deploy && sudo docker compose -f docker-compose.ortak.yml up -d --build
 
 echo "== 4/4 Caddy yönlendirmesi =="
-cd ~/ysfdurak.com && git pull -q && cd sunucu/altyapi && sudo docker compose restart caddy
+bash ~/ysfdurak.com/sunucu/caddy-kur.sh   # yalnız sunucu/altyapi değiştiyse; önce doğrular
 
 for i in {1..30}; do
   sudo docker exec ariza-defteri node -e "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null && break

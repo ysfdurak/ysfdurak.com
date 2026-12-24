@@ -38,7 +38,7 @@ else
 fi
 
 echo "== 4/4 Caddy başlatılıyor (ilk derleme 1-3 dakika sürer) =="
-sudo docker compose up -d --build
+bash ../caddy-kur.sh zorla
 sleep 5
 sudo docker compose ps
 echo

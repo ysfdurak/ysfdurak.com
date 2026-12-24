@@ -86,7 +86,7 @@ echo "== 3/4 Ölçüm servisi derleniyor ve başlatılıyor =="
 sudo docker compose up -d --build
 
 echo "== 4/4 Caddy yönlendirmesi =="
-cd ~/ysfdurak.com/sunucu/altyapi && sudo docker compose restart caddy
+bash ~/ysfdurak.com/sunucu/caddy-kur.sh   # yalnız sunucu/altyapi değiştiyse; önce doğrular
 
 for i in {1..30}; do
   sudo docker exec olcum wget -qO- http://127.0.0.1:8080/saglik >/dev/null 2>&1 && break

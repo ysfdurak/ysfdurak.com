@@ -23,6 +23,7 @@ fi
 
 echo "== 3/4 Caddy yeni ayarla başlatılıyor =="
 sudo docker compose up -d caddy
+bash ../caddy-kur.sh isaretle
 sleep 5
 
 echo "== 4/4 Dışarıdan kontrol =="

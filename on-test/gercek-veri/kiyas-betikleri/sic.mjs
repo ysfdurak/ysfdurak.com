@@ -1,0 +1,5 @@
+import { readFileSync } from 'node:fs'; const { seriesOf, findJumps, periodOf, sortPeriods } = await import('/home/claude/w/kiyas/web/js/sicrama.js');
+const E=JSON.parse(readFileSync('/tmp/emtia.json')); const ay=(i)=>({name:'Fiyat '+E.ay[i].replace('M','-'),rows:[['Ürün','Birim','Birim Fiyat'],...E.ad.map((a,k)=>[a,E.birim[k],E.v[i][k]]).filter(r=>r[2]!=null)]});
+const tr=x=>(x>0?'+':'')+(x*100).toFixed(1)+'%'; let top=0,k=0;
+for(const N of [4,6,12]) { let j=0,c=0; for(let e=N-1;e<E.ay.length;e+=1){ if(e<240) continue; const F=findJumps(seriesOf(Array.from({length:N},(_,q)=>ay(e-N+1+q)))); j+=F.jumps.filter(x=>x.tag==='new').length; c+=F.jumps.length+F.normal.length; } console.log(N,'dönem: son ayda sıçrayan oranı',(100*j/c).toFixed(2)+'%'); }
+for(const [son,N] of [['2022M03',12],['2025M04',12],[E.ay.at(-1),6]]){ const e=E.ay.indexOf(son); const S=seriesOf(Array.from({length:N},(_,q)=>ay(e-N+1+q))),F=findJumps(S); console.log('\n##',son,N,'olağan',F.normal.length,'ortak',JSON.stringify(F.common)); F.jumps.slice(0,14).forEach(x=>console.log(' ',x.tag,x.it.label,S.periods[x.t],tr(x.change),'olağanı',tr(x.lo),tr(x.hi),x.factor||'')); }
