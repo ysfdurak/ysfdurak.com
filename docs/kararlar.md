@@ -7,7 +7,8 @@ Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler
 - **Karar (kullanıcı):** Video İş Etüdü ve ShiftFlow yeni sürümü ekranda bildirir; şimdilik haftada bir. Kör testler bitip projeler oturunca günlüğe iner. Duruş da her açılıştan haftalığa çekildi.
 - **Uygulama (Claude):** Video İş Etüdü ve ShiftFlow önce ekrandaki şeritte izin ister. ShiftFlow'un BT belgesi "ağ bağlantısı kurmaz" diyordu; varsayılan davranış bu söze uyar. İzinle GitHub'dan yalnız sürüm numarası okunur. Kurum `guncelleme.json` ile kapatır.
 - **Değerlendirilen:** Sormadan denetlemek (belgedeki söz bozulurdu); pencere açmak (ölçümü böler); kendini güncelleyen program (kod imzası yok, Windows uyarısı çıkar).
-- **Günlüğe çekerken değişecek tek sayı:** `UpdateRules.IntervalDays` (video-zaman-etudu), `ARALIK_GUN` (ShiftFlow), `DENETIM_GUN` (durus-ergonomi).
+- **Günlüğe çekerken değişecek tek sayı:** `UpdateRules.IntervalDays` (video-zaman-etudu), `ARALIK_GUN` (ShiftFlow, butce-sapmasi `python/guncelleme.py`), `DENETIM_GUN` (durus-ergonomi).
+- **İkinci adım (aynı gün, kullanıcı onayı):** Bütçe Sapma'nın Python sürümü aynı izinli haftalık yolu kullanır (#78). Excel makrosu ve Otopano eklentisi (#32) yalnız indirme sayfasını açan düğme taşır: ağa çıkan makro kurumun güvenlik yazılımına takılabilir. Haberi olmayanlar: Power Query şablonu, Sorgu Haritası `.vsix`, MCP sunucuları, çevrimdışı paketler.
 
 ## 23 Aralık 2026: Portföy denetimi sonrası kararlar
 
