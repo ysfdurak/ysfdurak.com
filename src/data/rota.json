@@ -382,11 +382,10 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-24",
       "durum_notu": {
-        "tr": "Pilot: Excel raporunu olduğu gibi okuyup tek sayfalık yönetici özeti çıkarıyor, tutmayan toplamı hücresiyle söylüyor. Tarayıcı sürümü ve Excel eklentisi (1.2.0) birlikte deneniyor; Türkçe ve İngilizce",
-        "en": "Pilot: reads an Excel report as it is, turns it into a one-page management summary and points to the cell where a total does not add up. The browser version and the Excel add-in (1.2.0) are being tested together; in Turkish and English"
+        "tr": "Pilot aşamasında",
+        "en": "In pilot"
       },
-      "ozel_not": "",
-      "repo": "ysfdurak/otopano"
+      "ozel_not": "Kartta yalnız pilot yazar; deneme ya da kod bağlantısı konmaz (25 Aralık 2026). Depo: ysfdurak/otopano"
     },
     {
       "id": "wdl",
