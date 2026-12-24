@@ -2,6 +2,13 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 24 Aralık 2026: İndirilen Windows programlarında yeni sürüm haberi
+
+- **Karar (kullanıcı):** Video İş Etüdü ve ShiftFlow yeni sürümü ekranda bildirir; şimdilik haftada bir. Kör testler bitip projeler oturunca günlüğe iner. Duruş da her açılıştan haftalığa çekildi.
+- **Uygulama (Claude):** Video İş Etüdü ve ShiftFlow önce ekrandaki şeritte izin ister. ShiftFlow'un BT belgesi "ağ bağlantısı kurmaz" diyordu; varsayılan davranış bu söze uyar. İzinle GitHub'dan yalnız sürüm numarası okunur. Kurum `guncelleme.json` ile kapatır.
+- **Değerlendirilen:** Sormadan denetlemek (belgedeki söz bozulurdu); pencere açmak (ölçümü böler); kendini güncelleyen program (kod imzası yok, Windows uyarısı çıkar).
+- **Günlüğe çekerken değişecek tek sayı:** `UpdateRules.IntervalDays` (video-zaman-etudu), `ARALIK_GUN` (ShiftFlow), `DENETIM_GUN` (durus-ergonomi).
+
 ## 23 Aralık 2026: Portföy denetimi sonrası kararlar
 
 Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
