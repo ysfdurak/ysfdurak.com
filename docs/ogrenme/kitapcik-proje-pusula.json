@@ -54,7 +54,7 @@
           ],
           [
             "Test",
-            "213 (birim ve sunucu)"
+            "214 (birim ve sunucu)"
           ],
           [
             "Claude aracı",
@@ -948,12 +948,12 @@
       "id": "pu-projeler-pusula-17",
       "tur": "yaz",
       "soru": "Testler ve sınırlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var. Dikkat: Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.",
+      "cevap": "214 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var. Dikkat: Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.",
       "ozet": {
         "konu": "Testler ve sınırlar",
-        "arka": "**Ne işe yarar:** 213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.\n\n**Dikkat:** Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.",
+        "arka": "**Ne işe yarar:** 214 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.\n\n**Dikkat:** Gerçek ekiple pilot yapılmadı. E-postalar yalnız Türkçe. Eklerde virüs taraması yok. Tek süreç tek çekirdek kullanır; 10.000 kişide bölmek ya da PostgreSQL gerekir.",
         "nerede": "",
-        "ne": "213 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.",
+        "ne": "214 birim ve sunucu testi, tarayıcı testleri ve altı ayrı kişi gibi davranan bir deneme ajanı var.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -976,7 +976,7 @@
       "ipuclari": [
         "Pusula proje dosyası › Kalite",
         "Pusula proje dosyası › Kalite",
-        "213 birim ve sunucu testi, tarayıcı…"
+        "214 birim ve sunucu testi, tarayıcı…"
       ],
       "kaynak": [
         {
@@ -1000,7 +1000,7 @@
       "ipuclari": [
         "Pusula proje dosyası › Kalite",
         "Pusula proje dosyası › Kalite",
-        "213 birim ve sunucu testi, tarayıcı…"
+        "214 birim ve sunucu testi, tarayıcı…"
       ],
       "kaynak": [
         {

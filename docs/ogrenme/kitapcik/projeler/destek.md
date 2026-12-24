@@ -8,7 +8,7 @@ Destek Merkezi, bölümler arasında verilen işgücü desteğini kaydeder, kar�
 **Nerede:** destek.ysfdurak.com → Genel bakış
 **Ne işe yarar:** Genel bakış "kim kime destek verdi, benden ne bekleniyor, puantajla çelişen var mı" sorularını cevaplar.
 **Ekran:** destek/genel-bakis.webp | Genel bakış: kesinleşen kayıt, senden onay bekleyen, bölümler arası dağılım
-**Sayılar:** Normal süre = 7,5 saat (aşan kısım mesai); Geriye dönük giriş = 7 gün; Otomatik onay = 7 gün; Test = 179
+**Sayılar:** Normal süre = 7,5 saat (aşan kısım mesai); Geriye dönük giriş = 7 gün; Otomatik onay = 7 gün; Test = 184
 **Anahtar:** kim kime, onay bekleyen, puantaj çelişkisi
 
 ## Ürün
@@ -104,7 +104,7 @@ Destek Merkezi, bölümler arasında verilen işgücü desteğini kaydeder, kar�
 ## Kalite
 
 ### Testler ve sınırlar
-**Ne işe yarar:** 179 test kuralları tek tek denetler. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.
+**Ne işe yarar:** 184 test kuralları tek tek denetler. Kararı veren kişi ilk 10 dakikada geri alabilir. 50 yetkili aynı kurumda 10 dakika çalıştığında hata çıkmadı. Bir yıllık büyük veriyle liste 6–15 saniyeden 0,2 saniyeye indi; bunu küçük örnek veri göstermiyordu.
 **Dikkat:** Sayfalama yok, destek kayıtlarının tamamı tarayıcıya gider. E-postalar Türkçe. Kurum içi HTTPS ve gerçek Microsoft 365 posta kutusu pilotta denenmeli.
 **Senaryo:** Mülakatçı "bugün baştan yapsan?" diyor. → Kayıt başına sürümü ve büyük veri denemesini ilk güne koyardım. İkisi de ancak yüzlerce kayıt birikince görünen sorunlardı.
 **Anahtar:** büyük veri, sayfalama yok, pilot

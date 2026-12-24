@@ -33,7 +33,7 @@ Kesit İstatistik, istatistiği formülden değil karardan başlatan Türkçe bi
 
 ### Bir görev nasıl denetleniyor?
 **Nerede:** Ders sayfası → "Kesit verisiyle hesapla"; `docs/v10-alistirma.js`
-**Ne işe yarar:** Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün.
+**Ne işe yarar:** Cevabı yazarsın, program kabul aralığıyla karşılaştırır. Virgülü de noktayı da anlar. Oran istenirken yüzde yazarsan bunu söyler. Çözümü açınca Python kodunu ve kabul aralığını görürsün. Temel 12 derste bu panel kapalı gelir ve isteğe bağlıdır.
 **Ekran:** kesit-istatistik/gorev.webp | Ders 5: teslim süresinin ortalaması 37,74 doğru; ortancanın çözümü açık
 **Anahtar:** kabul aralığı, virgül ve nokta, yüzde ve oran
 
@@ -74,11 +74,16 @@ Kesit İstatistik, istatistiği formülden değil karardan başlatan Türkçe bi
 **Anahtar:** üretilen dosya, statik site, Cloudflare
 
 ### İlerleme nerede duruyor?
-**Ne işe yarar:** Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez.
+**Ne işe yarar:** Tarayıcıda üç ayrı kayıtta: ders cevapları, atölye ve vakalar, Kesit görevleri. Yedek dosyası üçünü birden taşır. İki sekme açıkken biri öbürünün kaydını silmez. Üçü de beş Kesit'in ortak kayıt dosyasıyla yazılır.
 **Dikkat:** Üç kayıt uygulama katman katman büyüdüğü için oluştu. Bugün baştan kurulsa tek kayıt olurdu.
 **Anahtar:** üç kayıt, tek yedek, iki sekme
 
 ## Ürün kararları
+
+### Tekrar bölümü
+**Ne işe yarar:** Çözdüğün görev 1, 3, 7, 16 ve 35 gün sonra yeniden gelir; yanlış yaparsan ertesi güne döner. Yalnız yanlışı sormak yetmez: unutulan çoğu zaman bir kez doğru yapılmış olandır.
+**Dikkat:** Yalnız derslerin üç sorusu tekrara girer. Sınav, belge ve günlük seri yoktur.
+**Anahtar:** aralıklı tekrar, 1-3-7-16-35 gün, yedek hatırlatması
 
 ### Yapay zekâ ve uzman onayı
 **Ne işe yarar:** Kapsamı, hedef kitleyi ve ürün kararlarını sen belirledin; kod ve içerik Claude ile yazıldı. Hesaplar SciPy ile karşılaştırıldı, ama yöntem anlatımını bir istatistikçi incelemedi. README ve DURUM bunu açıkça yazar.
