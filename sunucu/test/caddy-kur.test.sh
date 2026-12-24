@@ -22,6 +22,7 @@ cat > "$T/bin/docker" <<D
 echo "\$*" >> $T/iz
 case "\$*" in
  *"up -d --build"*) [[ -f $T/araya ]] && { rm $T/araya; cd $T/w/ysfdurak.com; echo "BOZUK {{{" >> sunucu/altyapi/Caddyfile; git commit -qam "altyapı"; git push -q origin main; } ;;
+ *"tools/yedek.mjs"*) echo "Veritabanı bulunamadı"; exit 1 ;;   # demo kipi: yedeklenecek kalıcı veri yok
  *"caddy validate"*) ! grep -q BOZUK $T/ev/ysfdurak.com/sunucu/altyapi/Caddyfile; exit ;;
  *".Image"*) echo "sha256:eski zimmet:latest";;
  *"State.Running"*Health*) echo "true healthy";;
@@ -42,7 +43,7 @@ sunucu = http.server.HTTPServer(('127.0.0.1', 0), H); open(sys.argv[1], 'w').wri
 P
 python3 "$T/api.py" "$T/port" & API=$!; for _ in $(seq 50); do [[ -s $T/port ]] && break; sleep 0.1; done
 grep '^zimmet ' "$DEPO/sunucu/guncelle/projeler.txt" > "$T/liste"; touch "$T/iz"
-export PATH=$T/bin:$PATH GUNCELLE_KOK=$T/kok GUNCELLE_LISTE=$T/liste GUNCELLE_EV=$T/ev GUNCELLE_API=http://127.0.0.1:$(cat "$T/port") \
+export YEDEK_YER=$T/yer PATH=$T/bin:$PATH GUNCELLE_KOK=$T/kok GUNCELLE_LISTE=$T/liste GUNCELLE_EV=$T/ev GUNCELLE_API=http://127.0.0.1:$(cat "$T/port") \
   GUNCELLE_PROGRAM=$T/ev/yok GUNCELLE_ENV=/yok GUNCELLE_TETIK=/yok NOBETCI_URL=
 tur() { python3 "$DEPO/sunucu/guncelle/guncelle.py" >/dev/null 2>&1; }
 caddy() { grep -c "restart caddy" "$T/iz" || true; }

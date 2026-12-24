@@ -70,5 +70,19 @@ ok "PostgreSQL alınamasa da nabız yedeği R2'ye gitti" "ls '$T'/r2/nabiz/nabiz
 ok "yarım PostgreSQL dosyası bırakılmadı, önceki sağlam yedek duruyor" "! ls '$T'/yer/*.yarim 2>/dev/null && [[ \$(ls '$T'/yer/tum-veritabanlari_*.sql.gz | wc -l) == 1 ]]"
 ok "Pusula'nın kendi yedeği yok: hata sayıldı" "grep -qP '^pusula\\thata\\tyedek bulunamadı' '$D'"
 ok "haftadan eski yedeklerden en yenisi kaldı, öteki silindi" "[[ -f '$T/yer/emanet_eski.db.gz' && ! -f '$T/yer/emanet_dahaeski.db.gz' ]]"
+
+# Kurulum öncesi yedek (24 Aralık 2026): tek uygulama, yalnız sunucuya; gece sonuç dosyasına ve R2'ye dokunmaz
+once=$(cat "$D"); rm -rf "$T/r2"
+tek() { PATH="$T/bin:$PATH" YEDEK_ENV=/yok YEDEK_YER="$T/yer" bash "$BURASI/../yedek.sh" tek "$1" > "$T/cikti" 2>&1; k=$?; }
+for _ in 1 2 3 4 5 6 7; do tek nabiz; sleep 1; done
+ok "tek nabız: dosya yazıldı, yeri söylendi, son 5 kaldı" "[[ $k == 0 && -s \$(tail -1 '$T/cikti' | sed -n 's/^YEDEK //p') && \$(ls '$T'/yer/kurulum-oncesi/nabiz_* | wc -l) == 5 ]]"
+ok "gece sonucu ve R2 değişmedi" "[[ \$(cat '$D') == '$once' && ! -d '$T/r2' ]]"
+tek destek; ok "tek destek: demo kipi, kurulum sürebilir" "[[ $k == 0 ]] && tail -1 '$T/cikti' | grep -q '^YOK demo kipi'"
+tek zimmet; ok "tek zimmet: alınamadı, çıkış 1, yarım dosya yok" "[[ $k == 1 ]] && ! ls '$T'/yer/kurulum-oncesi/zimmet_* 2>/dev/null"
+tek termin; ok "tek termin: kalıcı veri tutmuyor" "[[ $k == 0 ]] && grep -q '^YOK' '$T/cikti'"
+mkdir -p "$T/veri/pusula" "$T/kap/pusula"; cp "$T/veri/nabiz/nabiz.db" "$T/veri/pusula/pusula.db"
+sed -i 's#^    if \[\[ $kap == pusula \]\]; then.*#    [[ $kap == pusula ]] \&\& { DATA_DIR=$T/veri/pusula "$@"; exit; }#' "$T/bin/docker"
+tek pusula; f=$(sed -n 's/^YEDEK //p' "$T/cikti")
+ok "tek pusula: o anki hâlin açılan kopyası, kapta artık kalmadı" "[[ -n '$f' ]] && gunzip -c '$f' > '$T/p.db' && [[ \$(node -e \"const {DatabaseSync}=require('node:sqlite');console.log(new DatabaseSync('$T/p.db').prepare('SELECT count(*) n FROM etiket').get().n)\" 2>/dev/null) == 250 && ! -f '$T/veri/pusula/kurulum-oncesi.db' ]]"
 rm -rf /tmp/ysf-yedek
 exit $HATA

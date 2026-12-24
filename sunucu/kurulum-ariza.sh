@@ -6,7 +6,7 @@ set -euo pipefail
 DIZIN=~/ariza-defteri
 
 echo "== 1/4 Kod =="
-if [[ -d $DIZIN/.git ]]; then git -C $DIZIN pull -q; else git clone -q https://github.com/ysfdurak/ariza-defteri.git $DIZIN; fi
+if [[ -d $DIZIN/.git ]]; then bash ~/ysfdurak.com/sunucu/cek.sh $DIZIN; else git clone -q https://github.com/ysfdurak/ariza-defteri.git $DIZIN; fi
 cd $DIZIN
 
 echo "== 2/4 Ayarlar (.env) =="

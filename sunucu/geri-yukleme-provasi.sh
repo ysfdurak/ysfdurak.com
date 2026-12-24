@@ -149,7 +149,8 @@ OZET="$KAYNAK yedeği $(basename "$YEDEK") ($YAS saat önce): ${RAPOR#TAMAM|}"
 #    hiç yedeği yoksa (ör. demo kipinde veritabanı tutmayan Kalkan) özete not düşülür.
 SQLITE_OK=(); SQLITE_YOK=()
 for UYG in ${PROVA_SQLITE:-pusula ariza-defteri nabiz kalkan zimmet destek emanet}; do
-  $DOCKER ps --format '{{.Names}}' 2>/dev/null | grep -qx "$UYG" || continue
+  KAPLAR=$($DOCKER ps --format '{{.Names}}' 2>/dev/null) || true   # boruyla "grep -q" pipefail'de çalışan kabı yok sayabilir
+  grep -qx "$UYG" <<<"$KAPLAR" || continue
   DOSYA=""
   if [[ $KAYNAK == sunucu ]]; then
     DOSYA=$(ls -1t "$YEREL_YER/${UYG}_"*.db.gz 2>/dev/null | head -1) || true

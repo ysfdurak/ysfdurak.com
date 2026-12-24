@@ -136,7 +136,7 @@ for p in $ACIK; do
     curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/saglik" 2>/dev/null && break
     curl -fsS -o /dev/null "http://127.0.0.1:${HOSTPORT[$p]}/" 2>/dev/null && break; sleep 2; done
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
-  if ! docker ps --format '{{.Names}}' | grep -qx "$kap"; then
+  if ! grep -qx "$kap" <<<"$(docker ps --format '{{.Names}}')"; then
     docker logs --tail 40 "$kap" || true
     # Hedef ve bağımlıları açılmazsa test anlamsız; yalnız boşta duran bir komşu açılmazsa uyar ve onsuz devam et
     if [ "$p" = "$HEDEF" ] || q 'sys.exit(0 if sys.argv[2] in d[sys.argv[1]].get("bagimli",[]) else 1)' "$HEDEF" "$p"; then echo "::error::$p açılmadı"; exit 1; fi
