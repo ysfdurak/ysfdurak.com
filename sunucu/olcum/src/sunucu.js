@@ -3,7 +3,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
-import { kur, temizle } from './depo.js';
+import { kur, temizle, dersAdlariniEkle } from './depo.js';
 import { uygulamaOlustur } from './uygulama.js';
 import { disOkuyucu } from './dis.js';
 import { haberci } from './haber.js';
@@ -17,6 +17,7 @@ if (!ortam.YONETIM_SIFRE || ortam.YONETIM_SIFRE.length < 12) throw Error('YONETI
 const db = new pg.Pool({ connectionString: ortam.DATABASE_URL, max: 5 });
 const tuz = await kur(db);
 const projeler = JSON.parse(await readFile(new URL('../projeler.json', import.meta.url), 'utf8'));
+dersAdlariniEkle(projeler, JSON.parse(await readFile(new URL('../ders-adlari.json', import.meta.url), 'utf8')));
 const surumler = JSON.parse(await readFile(new URL('../surumler.json', import.meta.url), 'utf8'));
 const haber = haberci(ortam);
 const saklamaGun = Math.min(730, Math.max(7, Number(ortam.SAKLAMA_GUN) || 180));

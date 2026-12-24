@@ -40,6 +40,11 @@ function calistir({ host = 'kesit.ysfdurak.com', yol = '/sql/', hash = '', uygul
       addEventListener: (t, f) => { dinleyici['d' + t] = f; },
     },
     URL,
+    setTimeout: (f) => f(),
+    history: {
+      pushState: (_d, _b, u) => { w.location.hash = u; },
+      replaceState: (_d, _b, u) => { w.location.hash = u; },
+    },
   };
   w.window = w;
   vm.runInNewContext(KOD, w);
@@ -84,4 +89,16 @@ test('ana sayfadan uygulamaya geçiş gecis:<uygulama> olayı, aynı uygulama i�
   tikla('https://ysfdurak.com/');
   const olay = JSON.parse(JSON.stringify(r.w.olcumKuyruk.filter((c) => c[0] === 'olay').map((c) => c[1])));
   assert.deepEqual(olay, ['gecis:sql']);
+});
+
+// 24 Aralık 2026: Python ve Power BI pushState kullanıyor, hashchange gelmiyordu; bütün süre ilk derse yazıldı.
+test('pushState ve replaceState ile değişen ders de sayılır', () => {
+  const r = calistir({ yol: '/python/', hash: '#/lesson/python-nedir', uygulama: true, proje: 'kesit-python' });
+  r.w.history.pushState(null, '', '#/lesson/ilk-program');
+  r.w.history.pushState(null, '', '#/lesson/ilk-program/alistirma');
+  r.w.history.replaceState(null, '', '#/lesson/listeler');
+  assert.deepEqual(r.ekranlar(), ['ders:python-nedir', 'ders:ilk-program', 'ders:listeler']);
+});
+test('öğrenme yolundan açılan ders aynı ders sayılır (#ders-x@yol)', () => {
+  assert.deepEqual(calistir({ yol: '/powerbi/', hash: '#ders-arayuz@veri-analisti/2', uygulama: true, proje: 'kesit-powerbi' }).ekranlar(), ['ders:arayuz']);
 });

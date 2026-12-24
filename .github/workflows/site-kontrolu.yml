@@ -125,6 +125,7 @@ jobs:
       - name: Ölçüm betiği tarayıcı hatası yakalama (gerçek Chromium)
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
+          python3 sunucu/olcum/test/tarayici_acilis_test.py
           python3 sunucu/olcum/test/tarayici_otomatik_test.py
           python3 sunucu/olcum/test/tarayici_sentetik_test.py
           (cd sunucu/olcum && npm ci --silent) && python3 scripts/test_olcum_saglik.py
