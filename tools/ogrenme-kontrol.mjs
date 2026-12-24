@@ -25,8 +25,13 @@ async function oku(depo, dosya) {
     const yerel = process.env.OGRENME_DEPOLAR && join(process.env.OGRENME_DEPOLAR, depo, dosya);
     if (yerel && existsSync(yerel)) metin = readFileSync(yerel, 'utf8');
     else {
-      const r = await fetch(`https://raw.githubusercontent.com/ysfdurak/${depo}/main/${dosya}`);
-      if (r.ok) metin = await r.text();
+      // Yüzlerce dosya okunuyor; tek bir ağ aksaması "kaynak yok" sayılmasın. 404 gerçek yokluktur, yeniden denenmez.
+      for (let i = 0; i < 4 && metin === null; i++) {
+        if (i) await new Promise(t => setTimeout(t, 1500 * i));
+        const r = await fetch(`https://raw.githubusercontent.com/ysfdurak/${depo}/main/${dosya}`).catch(() => null);
+        if (r?.ok) metin = await r.text();
+        else if (r?.status === 404) break;
+      }
     }
   }
   onbellek.set(anahtar, metin);
