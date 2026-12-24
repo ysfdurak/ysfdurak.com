@@ -1,6 +1,6 @@
 <!-- bolum: Sunucu, yük ve yayın -->
 ### Ekran testi sınırda yaşayan açılış süresi yüzünden rastgele kırmızı oluyordu
-**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-24 · ciddiyet=orta · bulan=test · uygulanir=hepsi
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2026-12-24 · ciddiyet=orta · bulan=ci-test · uygulanir=hepsi
 **Nerede:** Bütçe Sapma yerel arayüzü, İngilizce telefon açılışı (PR #78)
 **Ne oldu:** Arayüzü değişmeyen bir commit'te "Ortak ekran testi" kırmızı oldu: 2520 ms, sınır 2500. Son sekiz koşuda aynı ölçüm 2348–2636 ms arasındaydı ve daha önce bir kez daha kırmızı olmuştu.
 **Kök neden:** `python/app.py` metin yanıtlarını sıkıştırmadan gönderiyordu. İngilizce sözlük (~75 KB) her açılışta tam boy iniyor, ölçüm sınırın dibinde kalıyordu; en küçük ek ya da yavaş makine sınırı aştırıyordu.
