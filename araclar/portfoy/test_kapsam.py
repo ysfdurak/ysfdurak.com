@@ -50,7 +50,7 @@ class Kapsam(unittest.TestCase):
         os.makedirs(os.path.join(d, 'deneme'))
         env = {'deneme': {'tur': ['masaustu'], 'muaf': {'guvenlik': {'gerekce': 'x'}, 'olcum': {'gerekce': 'x'}}}}
         t = {t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-08', tum_envanter=False)}
-        self.assertEqual(t, {'security', 'durum', 'dependabot'})
+        self.assertEqual(t, {'security', 'durum', 'dependabot', 'kurallar'})
 
     def test_ekran_testi_olmayan_listelenir(self):
         d = tempfile.mkdtemp()
@@ -80,6 +80,8 @@ class Kapsam(unittest.TestCase):
         for f in ('SECURITY.md', 'DURUM.md', '.github/dependabot.yml', '.github/workflows/hoyrat.yml'):
             os.makedirs(os.path.dirname(os.path.join(d, ad, f)), exist_ok=True)
             open(os.path.join(d, ad, f), 'w').close()
+        open(os.path.join(d, ad, '.github/workflows/portfoy-kurallari.yml'), 'w').write(
+            'jobs: { kurallar: { uses: ysfdurak/ysfdurak.com/.github/workflows/portfoy-kurallari.yml@main } }\n')
         if dosya:
             os.makedirs(os.path.dirname(os.path.join(d, ad, dosya)), exist_ok=True)
             open(os.path.join(d, ad, dosya), 'w').close()
@@ -92,6 +94,13 @@ class Kapsam(unittest.TestCase):
         d, env = self._arayuzlu('deneme')
         b = kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-21', tum_envanter=False)
         self.assertEqual({t for _, t, _ in b}, {'ekran'})
+
+    def test_pr_kurallari_olmayan_depo_bulgu(self):
+        # 24 Aralık 2026: ortak kurallar yalnız haftalık, birleştikten sonra koşuyordu.
+        d, env = self._arayuzlu('deneme', 'tests/ekran/ekran.json')
+        self.assertEqual(kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-24', tum_envanter=False), [])
+        os.remove(os.path.join(d, 'deneme', '.github/workflows/portfoy-kurallari.yml'))
+        self.assertEqual({t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-24', tum_envanter=False)}, {'kurallar'})
 
     def test_hoyratsiz_depo_bulgu(self):
         # 22 Aralık 2026: haftalık hoyrat testi olmayan 19 depo yalnız listeleniyordu.
