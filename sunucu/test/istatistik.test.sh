@@ -33,7 +33,7 @@ echo "git $*" >> "$T/git"
 case $1 in
   clone) mkdir -p "${@: -1}/.git" ;;
   diff) exit 1 ;;   # değişiklik var
-  push) [[ -z ${SAHTE_PUSH_HATA:-} ]] || exit 1 ;;
+  push) [[ -z ${SAHTE_PUSH_HATA:-} ]] || { echo "ERROR: The key you are authenticating with has been marked as read only." >&2; exit 1; } ;;
 esac
 exit 0
 SAHTE
@@ -47,7 +47,7 @@ kos() { # $1 ad, sonra ortam atamaları; betik çıkış kodunu $son'a yazar
   printf 'NOBETCI_URL=https://ntfy.sh/konu\n' > "$T/nobetci"
   env PATH="$T/bin:$PATH" ISTATISTIK_KOK="$T/kok" ISTATISTIK_ENV="$T/env" NOBETCI_ENV="$T/nobetci" \
       ISTATISTIK_SSH="$T/yok" ISTATISTIK_UZAK=sahte ISTATISTIK_KOD_URL=https://ham/araclar/istatistik \
-      ISTATISTIK_API=https://api "$@" bash "$BETIK" > "$T/cikti" 2>&1
+      ISTATISTIK_API=https://api "$@" bash "$BETIK" ${ARG:-} > "$T/cikti" 2>&1
   son=$?
   AD=$ad
 }
@@ -77,6 +77,13 @@ bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "bildirildi" 'grep -q "git push" "$
 
 kos "süre aşımı" SAHTE_UYKU=5 ISTATISTIK_SURE=1s
 bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "gönderilmedi" '! push_var'; bekle "bildirildi" 'grep -q "durduruldu" "$T/bildirim"'
+
+# Salt okunur dağıtım anahtarı kurulum denemesinde yakalanmalı (24 Aralık 2026: ilk gerçek koşuda çıktı).
+ARG=dene; kos "deneme, salt okunur anahtar" SAHTE_PUSH_HATA=1
+bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "ne yapılacağı yazıyor" 'grep -q "Allow write access" "$T/cikti"'; bekle "kuruldu bildirimi yok" '! bildirim_var'
+ARG=dene; kos "deneme, yazabilen anahtar"
+bekle "çıkış 0" '[[ $son == 0 ]]'; bekle "yalnız deneme gönderimi" '[[ $(grep "^git push" "$T/git") == *--dry-run* ]]'; bekle "bildirildi" 'grep -q "kuruldu" "$T/bildirim"'
+ARG=""
 
 rm -f "$T/env"
 kos "anahtar yok" ISTATISTIK_ENV="$T/yok-env"
