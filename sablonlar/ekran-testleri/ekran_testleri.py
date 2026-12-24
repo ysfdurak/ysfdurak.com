@@ -8,7 +8,7 @@ Kaynak: ysfdurak.com/sablonlar/ekran-testleri/ekran_testleri.py
   taslak    yazılan metin yenileyince, dil ya da ekran değişince duruyor mu
   rastgele  rastgele sırayla iş yapılırken "hep doğru olması gereken" kurallar her adımdan sonra tutuyor mu
   duzen     her ekran telefonda (360) ve bilgisayarda: taşan yazı, tekerlekle değişen sayı, yazısız ölçek, çek/seç
-            uyuşmazlığı, içeriği örten sabit düğme, ekranda kalmış artık; telefonda her yazı alanına boşluksuz uzun sözcük
+            uyuşmazlığı, içeriği örten sabit düğme, ekranda kalmış artık, açılışta görünen hata kutusu; telefonda her yazı alanına boşluksuz uzun sözcük
   iki_sekme aynı tarayıcıda iki sekme: birinin kaydettiği, öbürünün sonraki kaydıyla siliniyor mu
   bos       hiç dokunulmamış form kaydedilmiyor, sonuç üretmiyor ve nedenini söylüyor mu
   dosya     indirilen Excel/CSV'de sayı metin olarak yazılmamış, undefined/NaN sızmamış mı
@@ -93,6 +93,21 @@ ARTIK = re.compile("(?-i:" + SIZINTI.pattern + r")|\[(doğrulanacak|yapılacak|t
 
 # Görünen öğelerden yazısı ekranın sağından taşan ya da kendi kutusunda kesilenler. Bilerek yana kayan kutular (overflow auto)
 # ve üç noktayla kısaltılanlar (text-overflow: ellipsis, title ile) sayılmaz.
+# Ekran açılır açılmaz görünen hata kutusu (24 Aralık 2026, AD-06: Arıza Defteri'nin Tanımlar ekranı "OrtakMetin is not defined"
+# kutusuyla boş açılırken test 0 bulgu veriyordu). Kutu: role="alert" ya da adı hata/error ile biten sınıf ve kimlik, yazısı
+# görünüyorsa. Tarayıcının kendi hata cümlesi hangi öğede yazarsa yazsın sayılır (kod örneği hariç).
+HATA_KUTUSU = r"""h => {
+  const gor = e => e.checkVisibility ? e.checkVisibility({visibilityProperty: true, opacityProperty: true}) : e.offsetParent, out = [];
+  const ad = /(^|[-_])(hata|error|err)([-_](kutusu|kutu|banner|note|box|msg|mesaji))?$/i, atla = e => h && e.closest(h);
+  const yer = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + [...e.classList].map(c => '.' + c).join(''));
+  const yaz = (e, t) => { t = t.replace(/\s+/g, ' ').trim(); if (t && !out.some(x => x[0].contains(e) || e.contains(x[0]))) out.push([e, yer(e) + ' ' + JSON.stringify(t.slice(0, 140))]) };
+  for (const e of document.querySelectorAll('[role=alert], [class], [id]'))
+    if ((e.getAttribute('role') === 'alert' || [e.id, ...e.classList].some(x => ad.test(x)) || e.matches('.alert.danger')) && !e.matches('input, select, textarea, button, label, svg, svg *') && !atla(e) && gor(e)) yaz(e, e.innerText || '');
+  const js = /(^|[\s:(])[A-Za-z_$][\w$.]* is not (defined|a function)\b|Cannot read propert(y|ies) of|(^|[\s:])(Failed to fetch|NetworkError when)|Unexpected token .{1,20}JSON/;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement;
+    if (js.test(n.nodeValue) && !e.closest('pre, code, script, style, textarea, template, noscript') && !atla(e) && gor(e)) yaz(e, n.nodeValue) }
+  return out.map(x => x[1]) }"""
 TASMA = """h => {
   // Ekran okuyucuya ayrılmış (sr-only: clip ya da clip-path ile görünmez kırpılmış) öğe gözle görülmez, sayılmaz (19 Aralık 2026, Kesit Python)
   const kirpik = e => { const s = getComputedStyle(e); return /rect\\(0/.test(s.clip) || /inset\\(50%|circle\\(0/.test(s.clipPath) };
@@ -455,7 +470,10 @@ class Kosu:
                 s = self.ac(k.get("sayfa", ""), d, (en, boy), True)
                 s.on("dialog", lambda p: p.accept())
                 self.adimlar(s, k.get("adimlar", []))
-                bulunan = [("taşma", x) for x in s.evaluate(TASMA, haric)] + [("kamera", x) for x in s.evaluate(KAMERA)]
+                # Hata kutusu en başta okunur: aşağıdaki denetimler (tekerlek, uzun sözcük) alanlara dokunur ve kendi hatasını doğurabilir.
+                hata_haric = ", ".join(x for x in (haric, k.get("hata_haric", self.ayar.get("hata_haric", ""))) if x)
+                bulunan = [("hata kutusu", x) for x in s.evaluate(HATA_KUTUSU, hata_haric)]
+                bulunan += [("taşma", x) for x in s.evaluate(TASMA, haric)] + [("kamera", x) for x in s.evaluate(KAMERA)]
                 izin = set(k.get("artik_izin", self.ayar.get("artik_izin", [])))   # içerikte bilerek geçen sözcük (Python dersinde NaN)
                 bulunan += [("ekranda kalmış artık", x) for x in sorted({m[0] for m in ARTIK.finditer(s.evaluate(METIN_HARIC, haric))} - izin)]
                 bulunan += [("yazısız ölçek değeri", x) for x in s.evaluate(OLCEK, k.get("olcek_haric", self.ayar.get("olcek_haric", "")))]
