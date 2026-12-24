@@ -42,11 +42,11 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **ShiftFlow, düzeltilmiş İngilizce pencereler** (acil değil): ana dalın Windows paketini indir: https://github.com/ysfdurak/ShiftFlow/actions/workflows/windows.yml?query=branch%3Amain → en üstteki koşu → Artifacts → `ShiftFlow-windows`. Claude dili İngilizceye alıp "Create report" pencerelerine bakar. İlk deneme (24 Aralık) sayılarda ve Excel'de doğru çıktı.
+- **ShiftFlow, düzeltilmiş İngilizce pencereler** (acil değil): yeni paket indirildi. `D:\İndirilenler\ShiftFlow-windows (1).zip` dosyasına sağ tık → Tümünü ayıkla → `ShiftFlow.exe` aç. Claude dili İngilizceye alıp "Create report" pencerelerine bakar. İlk deneme (24 Aralık) sayılarda ve Excel'de doğru çıktı.
 - **ShiftFlow, hazır rapor önerisi:** aynı paketle kendi Excel'ini aç; kutudaki "Kur ve Excel'e aktar" özet dosyasını yazmalı.
 - **Video İş Etüdü 2.8.0:** `docs/WINDOWS_KONTROL_LISTESI.md` içindeki v2.7.5 ve v2.8.0 satırları. 2.8.0 yayında: https://github.com/ysfdurak/video-zaman-etudu/releases
 - **Duruş 2.0.17:** üstüne kur; eski kayıtlar ve fotoğraflar yerinde mi (en son 2.0.14 denendi, fotoğrafların yeri 2.0.16'da değişti): https://github.com/ysfdurak/durus-ergonomi/releases/latest
-- **Otopano eklentisi 1.1.0:** "Diğer araçlar" grubunda "1.1.0 - 24.12.2026" yazısı; DÜŞEYARA ve ÇAPRAZARA ile gelen tarih tarih görünür.
+- **Otopano eklentisi 1.1.3:** "Diğer araçlar" grubunda "1.1.3 - 24.12.2026" yazısı; DÜŞEYARA ve ÇAPRAZARA ile gelen tarih tarih görünür.
 - **Destek Merkezi 1.10.0:** Windows paketi yayımlanınca aç; son yayın 1.9.0. Yayın: https://github.com/ysfdurak/destek-merkezi/actions/workflows/surum.yml → Run workflow.
 
 ## 6. Telefonda (Android)
