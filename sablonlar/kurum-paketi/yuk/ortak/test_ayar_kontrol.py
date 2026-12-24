@@ -134,15 +134,15 @@ class McpHataOrani(unittest.TestCase):
 class YukteHata(unittest.TestCase):
     """Emanet kurum, 21 Aralık 2026: isteklerin %11'i hata verdi, gece işi yeşil bitti."""
 
-    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0):
+    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu"):
         with tempfile.TemporaryDirectory() as t:
             os.mkdir(os.path.join(t, proje))
             os.mkdir(os.path.join(t, "ajan"))
-            json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": 2, "p99_ms": 3, "hata": int(oran * 1000), "hata_orani": oran, "uclar": {}},
+            json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": p95, "p99_ms": p95 + 1, "hata": int(oran * 1000), "hata_orani": oran, "uclar": uclar or {}},
                       open(os.path.join(t, proje, "oynat.json"), "w"))
             json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
             burasi = os.path.dirname(os.path.abspath(__file__))
-            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "komsu", "HEDEF": "termin", "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": kip, "HEDEF": hedef, "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
             subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
             return sorted(f for f in os.listdir(t) if f.startswith("hatali-"))
 
@@ -157,9 +157,74 @@ class YukteHata(unittest.TestCase):
     def test_ajanin_agir_bulgusu_kirmizi(self):
         self.assertEqual(self.isaretler(0, agir=1), ["hatali-termin-ajan.txt"])
 
+    def test_p95_esigi_asilinca_kirmizi(self):
+        """Emanet komşu, 22-23 Aralık 2026: p95 3-5 sn sürdü, hata 0 olduğu için gece işi yeşil bitti."""
+        self.assertEqual(self.isaretler(0, p95=3089), ["hatali-termin.txt"])
+        self.assertEqual(self.isaretler(0, p95=800), [])
+        self.assertEqual(self.isaretler(0, p95=3089, proje="nabiz"), [], "komşunun yavaşlığı hedefin işini kırmızı yapmaz")
+
+    def test_alan_siniri_testte_buyuk_projenin_komsu_yavasligi_not_olur(self):
+        """Sabah kontrolünün K2 kuralı: demo alanı/ziyaretçi sınırı canlıdan büyük tutulan projenin komşu kipindeki yavaşlık
+        canlıda olmayan yüktür (Emanet demo komşu, 24 Aralık 2026: 5 sn; tek 72 ms, kurum komşu 96 ms). Tek kip ve kurum kaydı
+        yine kırmızı yapar."""
+        yavas = dict(p95=5077)
+        self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", **yavas), [])
+        self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", kip="tek", **yavas), ["hatali-emanet.txt"])
+        self.assertEqual(self.isaretler(0, proje="emanet-kurum", hedef="emanet-kurum", **yavas), ["hatali-emanet-kurum.txt"])
+
+    def test_esik_alti_sistematik_hata_kirmizi(self):
+        """Nabız kurum, 17-23 Aralık 2026: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece eşik altında kaldı."""
+        uc = {"GET /v1/baslangic": {"n": 1000, "p50_ms": 1, "p95_ms": 2, "hata": {"401": 1000}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.006, uclar=uc), ["hatali-termin.txt"])
+        daginik = {"POST /api/kaydet": {"n": 900, "p50_ms": 1, "p95_ms": 2, "hata": {"400": 31}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0003, uclar=daginik), [], "birkaç kullanıcıya düşen rastgele hata sistematik değildir")
+
+    def test_kullanicilarin_yuzde_besine_dusen_hata_kirmizi(self):
+        """Diyalog, 24 Aralık 2026: ilk soruda 223/1000 kullanıcıya 404 (%0,13). "Yarısından çoğu" eşiğinin altında kalıyordu."""
+        uc = {"POST /api/oturum/soru": {"n": 21000, "p50_ms": 1, "p95_ms": 2, "hata": {"404": 223}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0013, uclar=uc), ["hatali-termin.txt"])
+        az = {"POST /api/oturum/devam": {"n": 900, "p50_ms": 1, "p95_ms": 2, "hata": {"404": 9}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0001, uclar=az), [], "on kullanıcıdan azına düşen hata gürültü sayılır")
+
     def test_calistir_isareti_okuyup_kirmizi_biter(self):
         kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
         self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
+
+
+class SifirAdim(unittest.TestCase):
+    """Nabız kurum, 24 Aralık 2026: kayıtta senaryo hiç adım atamadı (kişi listesi boş), ölçüm yalnız açılış isteklerinden
+    oluştu ve geçerli sayıldı. Eski ozet.py'de kırmızı."""
+    def gecersiz(self, adim, p="nabiz"):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, p))
+            har = {"log": {"entries": [{"request": {"url": "http://127.0.0.1:1/"}}, {"request": {"url": "http://127.0.0.1:1/v1/baslangic"}}]}}
+            json.dump(har, open(os.path.join(t, p, "yuk-operator.har"), "w"))
+            json.dump({"kullanici": 12, "adim_sayisi": adim}, open(os.path.join(t, p, "tarayici.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "tek", "HEDEF": p, "ACIK": p, "YUKLU": p, "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return os.path.exists(os.path.join(t, f"gecersiz-{p}.txt")), open(os.path.join(t, "ozet.md"), encoding="utf-8").read()
+
+    def test_sifir_adim_gecersiz(self):
+        isaret, metin = self.gecersiz(0)
+        self.assertTrue(isaret)
+        self.assertIn("0 adım", metin)
+        self.assertFalse(self.gecersiz(181)[0])
+
+
+class KosuAdi(unittest.TestCase):
+    """24 Aralık 2026: koşu adı denenen dalı taşır (pr.sh yük kapısı okur) ve yalnız dalsız, tam hedefli koşu gece koşusu sayılır
+    (yedek zamanlanmış koşuyu yalnız o susturur). Varsayılan hedef listesi değişip koşu adındaki kopya unutulursa her gece
+    koşusu "deneme" sanılır."""
+    def test_kosu_adindaki_varsayilan_hedefler_is_akisiyla_ayni(self):
+        import re
+        yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".github", "workflows", "ortak-yuk-testi.yml")
+        if not os.path.exists(yol):
+            self.skipTest("yalnız ysfdurak.com deposunda")
+        s = open(yol, encoding="utf-8").read()
+        varsayilan = re.search(r"hedefler:\n\s+description:[^\n]*\n\s+default: '([^']+)'", s).group(1)
+        self.assertIn(f"inputs.hedefler != '{varsayilan}'", re.search(r"^run-name: .*$", s, re.M).group(0))
+        self.assertIn('select(.display_title == "ortak-yuk-testi")', s, "yedeği yalnız gece koşusu susturmalı")
 
 
 class Dallar(unittest.TestCase):

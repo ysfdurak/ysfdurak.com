@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. Alan yerine '@durum' yazılırsa ('/api/oturum>@503') o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık oturum sınırı); '=durum' ('/v1/durus>=409') da rettir ama sonraki yazmalar ona bağlı değildir, gönderilir (Nabız: çakışan duruş). yeni_metin: her istekte sonuna kısa ek konan metin alanları (aynı cümle her turda yinelenmesin). kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır). dockerfile: Dockerfile kökte değilse yolu (ör. İvme kurulum/Dockerfile; bağlam yine depo kökü); build_args: imaj derleme değişkenleri (İvme YUK_TESTI=1 ile canlı demo ayarlarında derlenir). yalniz_statik: gerekçe; kaydı yalnız statik dosyalardan oluşan (sunucusu API sunmayan) proje GEÇERSİZ ÖLÇÜM denetiminden muaf (Termin). ayar_farki: env'deki sayısal ayar projenin .env.example değerinden bilerek farklıysa gerekçesi ({ANAHTAR: gerekçe}); ayar_kontrol.py gerekçesiz farkta testi durdurur, gerekçeliyi not olarak yazar. kurum_tohum yalnız proje deposundaki tools/ betiğini \"$DEGISKEN\" argümanlarıyla çağırır; kişi kodu gibi veriye bağlı sabit yazılmaz (ayar_kontrol.py).",
+  "_aciklama": "Ortak sunucudaki (VPS) projelerin yük testi tanımı. mem_limit her projenin deploy/docker-compose.ortak.yml dosyasındakiyle aynı tutulur. senaryo: proje deposunda tests/yuk/senaryo.py (katman 1, gerçek tarayıcı); yoksa proje yalnız komşu olarak boşta çalışır. bagimli: bu projeyle birlikte ayağa kalkması gerekenler (aynı Docker ağında, container_name ile). k6: senaryosu k6 ile yazılmış proje (Pusula); kendi tohum betiğiyle veri üretilir (kişi sayısı kadar kullanıcı, 'gun' günlük geçmiş). klasor: Dockerfile depo kökünde değilse alt klasör (ör. ysfdurak.com içindeki ölçüm servisi). pg: true ise test, VPS'teki ortak PostgreSQL yerine geçen yuk-pg kabını (256m) açar ve projeye DATABASE_URL verir. yalniz_hedef: yalnız hedef olarak açılır, komşu kipinde açılmaz (aynı projenin başka kipi). kurum_tohum: kap açıldıktan sonra içinde çalıştırılan tohum komutu (kayit_env ve yük testi anahtarıyla). ret_alani: kayıtta true dönüp oynatmada false dönen yanıt alanı; '/api/uc>alan' yalnız o uçta (aynı alan başka uçta başka anlam taşıyabilir: sayımda tamam:false sonuçtur) iş kuralı reddidir: gerçek ekran gibi o turdaki bağımlı yazmalar (teslim, iade) gönderilmez, okumalar sürer; hata sayılmaz, özette ayrı satır. Alan yerine '@durum' yazılırsa ('/api/oturum>@503') o uçtaki bu HTTP durumu iş kuralı reddidir (Diyalog: aynı anda açık oturum sınırı); '=durum' ('/v1/durus>=409') da rettir ama sonraki yazmalar ona bağlı değildir, gönderilir (Nabız: çakışan duruş). yeni_metin: her istekte sonuna kısa ek konan metin alanları (aynı cümle her turda yinelenmesin). kisi: alan=başlangıç-bitiş; her sanal kullanıcı gövdedeki bu alana aralıktan kendi değerini koyar (kayıt tek kişiyle alınır). dockerfile: Dockerfile kökte değilse yolu (ör. İvme kurulum/Dockerfile; bağlam yine depo kökü); build_args: imaj derleme değişkenleri (İvme YUK_TESTI=1 ile canlı demo ayarlarında derlenir). yalniz_statik: gerekçe; kaydı yalnız statik dosyalardan oluşan (sunucusu API sunmayan) proje GEÇERSİZ ÖLÇÜM denetiminden muaf (Termin). ayar_farki: env'deki sayısal ayar projenin .env.example değerinden bilerek farklıysa gerekçesi ({ANAHTAR: gerekçe}); ayar_kontrol.py gerekçesiz farkta testi durdurur, gerekçeliyi not olarak yazar. giris: kurum kipinin şifreli giriş ucu ('POST /api/giris'); oynat.mjs ilk turdan sonra, girişin yazdığı oturum çerezi duruyorsa onu göndermez (gerçek çalışan vardiyada bir kez girer; 24 Aralık 2026, Emanet kurum: 1000 kişiye 3000 şifre özeti). kurum_tohum yalnız proje deposundaki tools/ betiğini \"$DEGISKEN\" argümanlarıyla çağırır; kişi kodu gibi veriye bağlı sabit yazılmaz (ayar_kontrol.py).",
   "projeler": {
     "pusula": {
       "depo": "ysfdurak/pusula-is-takip",
@@ -359,6 +359,7 @@
       }
     },
     "emanet-kurum": {
+      "giris": "POST /api/oturum",
       "depo": "ysfdurak/emanet",
       "kap": "emanet-kurum",
       "port": 8000,
@@ -380,6 +381,7 @@
       }
     },
     "nabiz-kurum": {
+      "giris": "POST /v1/giris",
       "depo": "ysfdurak/nabiz",
       "kap": "nabiz-kurum",
       "port": 8080,
@@ -416,6 +418,7 @@
       }
     },
     "kalkan-kurum": {
+      "giris": "POST /api/giris",
       "depo": "ysfdurak/kalkan",
       "kap": "kalkan-kurum",
       "port": 8080,
@@ -437,6 +440,7 @@
       "_not": "Kurum kipi: girişli (amir/uzman/müdür parola, çalışan QR kodu), tek veritabanı, sentetik geçmiş tohumlanır."
     },
     "zimmet-kurum": {
+      "giris": "POST /api/giris",
       "depo": "ysfdurak/zimmet",
       "kap": "zimmet-kurum",
       "port": 8080,
