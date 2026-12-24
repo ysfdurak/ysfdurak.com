@@ -18,11 +18,19 @@ Bu araç çalışan uygulamayı tarayıcıda açar ve on bir soruyu sorar:
 | `kayma` | Açılış telefonda, yavaş ağda düzen kaydırıyor mu (CLS ≤ 0,1), ilk büyük içerik geç mi geliyor (LCP ≤ 2500 ms)? | (20 Aralık 2026: Teşvik CLS 0,256, İvme LCP 4736 ms; ikisi de yalnız gece ölçümünde görüldü) |
 | `turkce` | İngilizce kullanan biri herhangi bir yerde Türkçe görüyor mu: ekran, ipucu, seçenek, ileti, indirilen dosya? | (23 Aralık 2026: Bütçe Sapma'nın İngilizce raporunda örnek adlar ve ayar ekranı Türkçeydi) |
 
-`duzen` her ekranda yedi şeye bakar: taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
+`duzen` her ekranda sekiz şeye bakar: açılışta görünen hata kutusu, taşan ya da kesilen yazı, fare tekerleğiyle değişen sayı alanı, yazısız ölçek değeri,
 ekranda kalmış `null`/`undefined`/"[doğrulanacak…]", "fotoğraf çek/seç" düğmesinin yanlış yolu açması (ve yalnız kameraya izin veren alan), sayfanın sonunda sabit bir düğmenin
 içeriği örtmesi. Bilerek yana kayan tablo, üç noktayla kısaltılan yazı ve kaybolan bildirim sayılmaz. `duzen_haric` taşma, tekerlek, örtme
 ve (19 Aralık 2026'dan beri) ekranda kalmış artık için geçerlidir: veri aracının SQL `NULL`'u gösteren önizlemesi gibi bilerek gösterilen değer
 o alanla dışarıda bırakılır. İçerikte konu adı olarak geçen sözcük (Python dersinde pandas `NaN`) `"artik_izin": ["NaN"]` ile gerekçesiyle izinlidir.
+
+**Hata kutusu (24 Aralık 2026):** ekran açılır açılmaz (ayardaki adımlardan sonra, test başka bir şeye dokunmadan) hata kutusu görünüyorsa bulgudur.
+Kutu: yazısı görünen `role="alert"`, adı `hata`/`error` ile biten sınıf ya da kimlik (`form-hata`, `error-banner`), `.alert.danger`; ayrıca hangi öğede
+olursa olsun tarayıcının hata cümlesi (`X is not defined`, `Failed to fetch`; kod örneği `pre`/`code` hariç). Gizli ve boş kutu sayılmaz. Arıza Defteri'nin
+Tanımlar ekranı "OrtakMetin is not defined" kutusuyla boş açılırken bu bölüm 0 bulgu veriyordu.
+Adımları bilerek hata gösteren ekran ya da hatayı örnek olarak anlatan içerik `"hata_haric": "#seçici"` ile (genel ya da ekran bazında) gerekçesiyle dışarıda kalır.
+Bağlı servisi olmayan yerel koşuda "servise ulaşılamadı" kutusu da bulgudur: CI'da o servis ayağa kaldırılır.
+Kural **boş ekranı** tek başına bulmaz (hata hiç yazılmadıysa kutu da yoktur): listesi olan ekranda satır sayısını `esit` ile API'ye karşı denetleyin.
 
 **Uzun sözcük (19 Aralık 2026):** telefon genişliğinde her görünen yazı alanına boşluksuz 600 harf yazılır (gönderilmez); alanın
 canlı önizlemesi, arama sonucu ya da ileti sayfayı taşırır ya da kutusunda keserse "uzun sözcük taşması" bulgusu çıkar. Kayıttan
