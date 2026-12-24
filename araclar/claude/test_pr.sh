@@ -90,3 +90,38 @@ KONTROL='{"check_runs":[{"name":"Cloudflare","status":"in_progress","conclusion"
 # DEPO ile başka depo seçilemez (21 Aralık 2026): yanlış klasörden çalışınca başka deponun aynı numaralı PR'ı birleşebilirdi.
 CIKTI=$(cd "$T/ac" && DEPO=baska/depo bash "$BETIK" birlestir 59 2>&1 || true)
 [[ $CIKTI == *"Durdu: DEPO=baska/depo"* ]] && echo "ok   DEPO klasörün deposundan farklıyken durdu" || { echo "HATA: DEPO farklıyken birlestir durmadı: $CIKTI"; exit 1; }
+# birlestir yük kapısı (24 Aralık 2026): gece yük testindeki projenin sunucu kodunu değiştiren PR, o dalla koşmuş yeşil
+# ortak yük testi olmadan birleşmemeli. Emanet'in üç yük düzeltmesi birleştikten sonraki gece başka bir yük sorunu çıkardı.
+export YUK_PROJELER="$T/projeler.json"
+echo '{"projeler":{"uzak":{"depo":"x/uzak","senaryo":"tests/yuk/senaryo.py"},"uzak-kurum":{"depo":"x/uzak","senaryo":"tests/yuk/senaryo.py"},"baska":{"depo":"x/baska","senaryo":"s"}}}' > "$YUK_PROJELER"
+gh() {
+  local yol="" suz=. a
+  [[ " $* " == *" PUT "* ]] && { touch "$T/birlesti"; return; }
+  while (($#)); do a=$1; shift; case $a in --jq) suz=$1; shift ;; repos/*) yol=$a ;; esac; done
+  case $yol in
+    */pulls/*/files*) echo "$DOSYALAR" ;;
+    */pulls/*) jq -nc --arg s "$SHA" '{head:{sha:$s, ref:"duzeltme"}}' ;;
+    */check-runs*) echo "$YESIL" ;;
+    */commits/*) echo '{"commit":{"committer":{"date":"2026-12-24T10:00:00Z"}}}' ;;
+    */ortak-yuk-testi.yml/runs*) echo "$YUK_KOSU" ;;
+    */actions/runs*) echo '{"workflow_runs":[]}' ;;
+  esac | jq -r "$suz"
+}
+export -f gh; export DOSYALAR YUK_KOSU YESIL
+git -C "$T/ac" checkout -q main; SHA=$(git -C "$T/ac" rev-parse HEAD)
+yk() { jq -nc --arg t "$1" --arg c "$2" --arg z "${3:-2026-12-24T11:00:00Z}" --arg s "${4:-completed}" '{display_title:$t,conclusion:(if $c=="" then null else $c end),status:$s,created_at:$z,html_url:"https://example.test/kosu"}'; }
+yks() { jq -sc '{workflow_runs:.}'; }
+DOSYALAR='[{"filename":"docs/NOT.md"},{"filename":"tests/test_x.py"}]'; YUK_KOSU='{"workflow_runs":[]}'
+dene "yük kapısı: yalnız belge ve test değişti" birlesti
+DOSYALAR='[{"filename":"emanet/api.py"},{"filename":"docs/NOT.md"}]'
+dene "yük kapısı: sunucu kodu değişti, yük testi yok" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum,diyalog" success | yks); dene "yük kapısı: bu dalla yeşil yük testi" birlesti
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" failure | yks); dene "yük kapısı: yük testi kırmızı" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" "" "" in_progress | yks); dene "yük kapısı: yük testi sürüyor" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak" success | yks); dene "yük kapısı: kurum kaydı hedeflenmemiş" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=baska-dal · uzak,uzak-kurum" success | yks); dene "yük kapısı: başka dalın yük testi" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success 2026-12-24T09:00:00Z | yks); dene "yük kapısı: son commit'ten eski yük testi" durdu
+YUK_KOSU=$({ yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success 2026-12-24T11:00:00Z; yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" failure 2026-12-24T12:00:00Z; } | yks); dene "yük kapısı: en son koşu kırmızı" durdu
+YUK_KOSU='{"workflow_runs":[]}'; export YUK_KAPISI_GEREKCE="yalnız günlük iletisi değişti"; dene "yük kapısı: gerekçeyle bilerek atlandı" birlesti; unset YUK_KAPISI_GEREKCE
+CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
+[[ $CIKTI == *"inputs[dallar]=uzak=duzeltme"* && $CIKTI == *"inputs[hedefler]=uzak,uzak-kurum"* ]] && echo "ok   yük kapısı başlatma komutunu verdi" || { echo "HATA: yük kapısı komut vermedi: $CIKTI"; exit 1; }

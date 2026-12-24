@@ -4,10 +4,13 @@ import json
 import os
 import re
 import sys
+
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from kayit_denetim import olasi_ret, uygulama_istekleri  # noqa: E402
+
+P95_SINIRI = int(os.environ.get("YUK_P95_SINIRI", "800"))  # ms; sabah kontrolünün eşiği
 
 S = Path(os.environ["SONUC"])
 proj = json.load(open(Path(os.environ["BURASI"]) / "projeler.json"))["projeler"]
@@ -82,6 +85,24 @@ for p in yuklu:
     if p == hedef and o["kullanici"] <= 1000 and o["hata_orani"] > 0.01:
         satirlar += [f"**YÜKTE HATA · {p}:** isteklerin %{o['hata_orani'] * 100:.1f}'i hata verdi (sınır %1).", ""]
         (S / f"hatali-{p}.txt").write_text(f"%{o['hata_orani'] * 100:.1f} hata\n")
+    if p == hedef and o["kullanici"] <= 1000:
+        sorun = []
+        # p95 eşiği (sabah kontrolüyle aynı, 800 ms): eskiden yalnız hata oranı işi kırmızı yapıyordu. Emanet komşu kipinde
+        # p95 3-5 sn sürdüğü geceler (22-23 Aralık 2026) yeşil bitti; birleştirme kapısı (pr.sh) yeşile güvenir.
+        if o["p95_ms"] > P95_SINIRI:
+            satirlar += [f"**YÜKTE YAVAŞLIK · {p}:** p95 {o['p95_ms']} ms (sınır {P95_SINIRI} ms).", ""]
+            sorun.append(f"p95 {o['p95_ms']} ms")
+        # Sistematik hata: bir uçta sanal kullanıcıların yarısından çoğu hata alıyorsa oran %1'in altında kalsa da her
+        # kullanıcının geçtiği bir adım bozuktur (Nabız kurum, 17-23 Aralık: açılışta 1000/1000 kullanıcıya 401, %0,6;
+        # eşik altı olduğu için yedi gece hiç bildirilmedi).
+        for uc, n, h in hatali:
+            if n >= o["kullanici"] / 2:
+                satirlar += [f"**SİSTEMATİK HATA · {p}:** `{uc}` {n} hata ({json.dumps(h)}), {o['kullanici']} sanal kullanıcının "
+                             "yarısından çoğu. Oran sınırın altında olsa da her kullanıcının geçtiği adım bozuk.", ""]
+                sorun.append(f"{uc} sistematik {n} hata")
+        if sorun:
+            onceki = (S / f"hatali-{p}.txt").read_text() if (S / f"hatali-{p}.txt").exists() else ""
+            (S / f"hatali-{p}.txt").write_text((onceki.strip() + "; " if onceki.strip() else "") + ", ".join(sorun) + "\n")
     satirlar.append(f"**{p} en yavaş uçlar (p95):**")
     for uc, v in list(o["uclar"].items())[:5]:
         satirlar.append(f"- `{uc}` n={v['n']} p95 {v['p95_ms']} ms {json.dumps(v['hata']) if v['hata'] else ''}")
