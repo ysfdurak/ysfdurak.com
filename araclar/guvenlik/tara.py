@@ -171,6 +171,19 @@ def cift_kosu(t):
     return bool(p) and not re.search(r'^    (branches|tags):', p[1], re.M) and 'branches: ' not in p[0]
 
 
+def olu_etiket_adimi(t):
+    """refs/tags koşullu adım var ama push yalnız dalları dinliyor: etiket açılınca iş akışı hiç başlamaz, paket üretilmez."""
+    if not re.search(r"\bif:.*refs/tags/", t):
+        return False
+    m = re.search(r'^on:[ \t]*\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)', t + '\n', re.M)
+    if not m or re.search(r'^  (release|create|workflow_call):', m[1], re.M):
+        return False
+    p = re.search(r'^  push:.*\n((?:    .*\n|\n)*)', m[1], re.M)
+    if not p:
+        return True
+    return 'tags:' not in p[0] and bool(re.search(r'^    branches', p[1], re.M) or 'branches: ' in p[0])
+
+
 def istisna_mi(depo, kural, yer, bugun=None):
     """Bitiş tarihi ('bitis') olan istisna yalnız o güne kadar geçerlidir; tarihi geçince kural yeniden bulgu verir ve
     raporda 'süresi dolan istisna' satırı çıkar. Böylece kabul edilen her risk belli aralıkla yeniden değerlendirilir."""
@@ -458,7 +471,10 @@ def tara(d, audit=False):
             b('orta', 'actions-olay-esz', 'check_run/workflow_run ile iş akışı düzeyinde concurrency: atlanan çalıştırmalar gerçek işi iptal eder; concurrency işe taşınmalı', wf)
         # Hata defteri: "Her PR'ın testi iki kez koşuyordu" — dalsız push + pull_request aynı commit'i iki kez sınar
         if cift_kosu(t):
-            b('orta', 'actions-cift-kosu', "push dalsız ve pull_request var: her PR'ın testi iki kez koşar; push'a branches: [main] yaz", wf)
+            b('orta', 'actions-cift-kosu', "push dalsız ve pull_request var: her PR'ın testi iki kez koşar; push'a branches: [main] yaz (sürümü etiketle yayımlıyorsa tags: ['v*'] da)", wf)
+        # Hata defteri: "Sürüm açıldı ama paketi üretilmedi" — çift koşu düzeltilirken etiket tetiği de gitmişti
+        if olu_etiket_adimi(t):
+            b('YÜKSEK', 'actions-olu-etiket', "refs/tags koşullu adım var ama push etiketleri dinlemiyor: sürüm paketsiz çıkar; push'a tags: ['v*'] yaz", wf)
         # Hata defteri: "Yeni değişiklikte eski PR koşusu durmuyordu" — kısa (5 dk altı sınırlı) işler sayılmaz
         if eski_kosu_surer(t):
             b('orta', 'actions-eski-kosu', "pull_request var, concurrency yok: PR'a yeni değişiklik gelince eski koşu boşuna sürer", wf)

@@ -101,6 +101,20 @@ class CiftKosu(unittest.TestCase):
             self.assertFalse(tara.cift_kosu('name: x\n' + on + 'jobs:\n  a:\n'), on)
 
 
+class OluEtiketAdimi(unittest.TestCase):
+    """Hata defteri "Sürüm açıldı ama paketi üretilmedi" (24 Aralık 2026, video-zaman-etudu v2.7.5)."""
+    ADIM = "jobs:\n  a:\n    steps:\n      - if: startsWith(github.ref, 'refs/tags/v')\n"
+
+    def test_etiketi_dinlemeyen(self):
+        for on in ('on:\n  push:\n    branches: [main]   # not\n  pull_request:\n  workflow_dispatch:\n', 'on:\n  workflow_dispatch:\n'):
+            self.assertTrue(tara.olu_etiket_adimi('name: x\n' + on + self.ADIM), on)
+
+    def test_dinleyen(self):
+        for on in ("on:\n  push:\n    branches: [main]\n    tags: ['v*']\n", 'on:\n  push:\n  pull_request:\n', 'on:\n  release:\n    types: [published]\n'):
+            self.assertFalse(tara.olu_etiket_adimi('name: x\n' + on + self.ADIM), on)
+        self.assertFalse(tara.olu_etiket_adimi('on:\n  push:\n    branches: [main]\njobs:\n'), 'etiket adımı yok')
+
+
 class AuditKomutu(unittest.TestCase):
     """Hata defteri "Paket taraması imaja giren araçları görmüyordu"."""
     def test_imaj_butun_paketleri_aliyorsa_hepsi_denetlenir(self):
