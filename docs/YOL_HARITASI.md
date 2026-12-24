@@ -260,3 +260,4 @@ Kararlar `docs/KURUMA_HAZIR.md` madde 8, 13, 14, 15'te. Uygulama:
 3. Sürüm kontrolü: şu an yalnız İvme ve Destek'te. İlk girişte seçim kartı + girişte şerit, **ortak küçük paket** olarak bir kez yazılıp projelere eklenir ("ortak çekirdek" kararının ilk denemesi). Yayma sırası `KURUMA_HAZIR.md` bölüm 4.
 4. Emanet kitine kurumsal tek oturum (SSO) bölümü; WDL kitinde vekil sunucu / SSO / sağlık kontrolü eksikliği bilinçli mi, sorulacak.
 5. **Ortak cihaz ayarları** (`KURUMA_HAZIR.md` madde 16): hareketsizlik kilidi, kritik işlem doğrulaması, her zaman görünen "… olarak işlem yapıyorsunuz". Sürüm kontrolü kartıyla aynı ortak küçük pakette yazılır; önce sahada elde kullanılan projeler (Zimmet, Nabız, Kalkan, Arıza Defteri, Emanet), sonra Pusula ve Destek.
+6. **Windows programlarında yeni sürüm denetimi haftalıktan günlüğe** (karar 24 Aralık 2026): kör testler bitince Video İş Etüdü, ShiftFlow ve Duruş'ta tek sayı değişir (`docs/kararlar.md`).
