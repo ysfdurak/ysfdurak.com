@@ -559,6 +559,21 @@ def sinama():
     return 0
 
 
+def haftalik_temizlik(d):
+    """Haftada bir, etiketsiz kalmış eski imajları ve derleme önbelleğini siler (YSF-08, 24 Aralık 2026). Her güncelleme eskisini
+    diskte bırakıyordu; disk dolunca veritabanı ve yedek durur. Kullanılan imaj, etiketli imaj ve birimler (veri) silinmez;
+    son 7 günün imajları elle geri dönüş için kalır."""
+    son = d.get('temizlik')
+    if son and simdi() - dt.datetime.fromisoformat(son) < dt.timedelta(days=7):
+        return
+    d['temizlik'] = simdi().isoformat(timespec='seconds')
+    for ne, args in (('imaj', ['docker', 'image', 'prune', '-f', '--filter', 'until=168h']),
+                     ('derleme önbelleği', ['docker', 'builder', 'prune', '-f', '--filter', 'until=168h'])):
+        kod, c = calistir(args, sure=600)
+        son_satir = (c.strip().splitlines() or [''])[-1][:120]
+        gunluk(f'TEMİZLİK {ne}: {son_satir}' if kod == 0 else f'HATA temizlik {ne}: {son_satir}')
+
+
 def eski_kayit(gun):
     klasor = os.path.join(KOK, 'kayit')
     sinir = time.time() - gun * 86400
@@ -595,6 +610,11 @@ def tur():
         except Exception as e:  # bir projenin hatası ötekileri durdurmasın
             gunluk(f'HATA {p["ad"]}: {type(e).__name__}: {e}')
         durum_yaz(d)
+    try:
+        haftalik_temizlik(d)
+        durum_yaz(d)
+    except Exception as e:
+        gunluk(f'HATA temizlik: {type(e).__name__}: {e}')
     if d.get('kendi', {}).get('deneme') and d['kendi'].get('surum') != _kurulu_kimlik():
         pass  # bu turu eski sürüm çalıştırdı (yeni sürüm bu turda kuruldu); deneme bir sonraki turda
     elif d.get('kendi', {}).get('deneme'):

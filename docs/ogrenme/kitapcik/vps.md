@@ -217,6 +217,7 @@ sudo tail -50 /var/lib/ysf-guncelle/kayit/<proje>-<zaman>.log   # bir kurulumun 
 - *İlk kurulum elle:* Diyalog ve Pusula ilk kurulumda soru sorar, `.env` yazılır. Sunucuda dizini ve kabı olmayan proje atlanır.
 - *Önce veri yedeği (24 Aralık 2026):* Yeni sürüm kurulmadan hemen önce o uygulamanın veritabanı `/var/backups/postgres/kurulum-oncesi/` altına kopyalanır (son 5 dosya kalır). Kopya alınamazsa kurulmaz ve haber gelir. Kurulum bozulursa haberde dosyanın yeri yazar.
 - *Yalnız testi yeşil olan sürüm:* Betik "dalda ne varsa" değil, testleri geçen commit'i kurar (`YSF_HEDEF`, `sunucu/cek.sh`). Arka arkaya iki birleşmede testi bitmemiş olan canlıya çıkamaz.
+- *Haftalık temizlik:* Her güncelleme eski imajı diskte bırakır. Haftada bir, etiketsiz ve 7 günden eski imajlar ile derleme önbelleği silinir; veri birimlerine dokunulmaz.
 - *Sessiz durursa:* Son turu 90 dakikadan eskiyse nöbetçi, GitHub'ı bir saat okuyamazsa güncelleyicinin kendisi haber verir.
 
 **Dikkat:** Geri dönüş kodu geri alır, veriyi almaz. Yeni sürüm veritabanı biçimini değiştirip sonra çöktüyse eski imaj yeni biçimli veriyle açılır. Kurulum öncesi kopya bu durum içindir; geri koymak elle yapılır. Şifresiz izin yalnız `docker` içindir (`/etc/sudoers.d/ysf-guncelle`); yusuf zaten docker grubunda olduğundan yeni yetki açılmaz.
