@@ -1,6 +1,6 @@
 <!-- bolum: Arayüz -->
 ### Ana düğme yarım, grafik donmuş satırın üstünde: gerçek Windows'a kadar görülmedi
-**Etiket:** proje=ShiftFlow, butce-sapmasi-rapor-otomasyonu · tarih=2026-12-24 · ciddiyet=orta · bulan=claude · uygulanir=masaustu, excel-uretici
+**Etiket:** proje=ShiftFlow, butce-sapmasi-rapor-otomasyonu · tarih=2026-12-24 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** ShiftFlow 3.16.0 üst şeridi ve Excel çıktısı, Bütçe Sapma'nın Pano sayfası (24 Aralık 2026)
 **Ne oldu:** "Rapor oluştur" düğmesinin yazısı alttan kesikti. Excel çıktısında bölme çizgisi grafiğin başlığının üstünden geçiyordu; sayfa kayınca grafik ikiye bölünüyordu.
 **Kök neden:** Qt, sekme satırının köşesine konan parçaları sekme yüksekliğine kırpar (32 yerine 22 piksel). Grafik, dondurulan başlık satırının içinden başlatılıyordu.
