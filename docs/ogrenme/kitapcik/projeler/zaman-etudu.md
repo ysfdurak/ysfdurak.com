@@ -62,7 +62,7 @@ Video İş Etüdü (eski adı Video Zaman Etüdü) videodaki iş adımlarını �
 ## Mimari ve teknoloji
 
 ### Neden iki sürüm?
-**Ne işe yarar:** Tarayıcı sürümü kurulumsuz açılır. Windows sürümü internetsiz bilgisayarda çalışır ve kayıtları tek dosyada tutar. Bir etüt birinde başlar, ötekinde açılır.
+**Ne işe yarar:** Tarayıcı sürümü kurulumsuz açılır. Windows sürümü internetsiz bilgisayarda çalışır ve kayıtları tek dosyada tutar. Bir etüt birinde başlar, ötekinde açılır. Üst üste gelen kayıtta iki sürüm de sorar; başlangıç ve bitiş iki sürümde de düzeltilir (Windows 2.7.5).
 **Alternatifler:** Tek sürüm: ya kurulum izni gerekirdi ya da çevrimdışı kullanım zayıf kalırdı.
 **Dikkat:** Hesap kuralı iki dilde yazılıdır. Değişiklik iki yerde yapılır; ortak örnekler farkı yakalar.
 **Anahtar:** kurulumsuz, internetsiz, ortak dosya biçimi

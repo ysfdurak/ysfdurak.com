@@ -55,6 +55,20 @@ CSP adresini, etiketi ve alt bilgideki gizlilik bağlantısını ekler). Yalnız
 - **Uygulama** (etikette `data-uygulama`): adresin `#` kısmından `ders:<ders>` ya da ekranın adı; başka Kesit uygulamasına giden bağlantı `gecis:<uygulama>`.
 - Proje kayıtlarında `"yolculuk": true`; huni ders sayfası → uygulamaya geçiş → uygulamada ders. Kurum paketinde bağlayıcı boşaltılır (`statik_paket.py`).
 
+## Hangi derste vakit geçirildi? (24 Aralık 2026)
+
+Beş Kesit uygulamasının panel sayfasında **Ekranlar** tablosu ders ders kişi, görüntülenme ve etkin süre verir. Aynı dersin iki satırı
+olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfası (`sayfa:<kimlik>`, adının sonunda "(okuma sayfası)").
+
+- **24 Aralık 2026 öncesi Python ve Power BI verisi ders bazında okunmaz.** Bu ikisi adresi `pushState` ile değiştiriyor, bağlayıcı yalnız
+  `hashchange` dinliyordu: süre, oturumda ilk açılan derse yazıldı, "tek ekranda çıkan" oranı da şişti. Toplam süre doğrudur.
+- **Okunur adlar** `ders-adlari.json`'dadır; elle yazılmaz, `python3 araclar/portfoy/ders_adlari.py --depolar <klonlar>` uygulamalardan üretir.
+  Haftalık güvenlik taraması eski adı ve şablondan farklı `olcum-ders.js` kopyasını bulgu yapar.
+- **Açılış kaydı (olcum.js 14):** dokunmadan başka sekmeye geçilince bekleyen kayıt artık silinmez, ulaşmayan paket yeniden denenir, sekme
+  gizlenirken son saniyeler de sayılır. Panel, süresi olup açılışı olmayan oturumu (açılışı dönemden önce kalmış) bir görüntülenme sayar;
+  huni, ekran, cihaz ve giriş bölümleri aynı dönemi ve aynı oturumları kullanır. Kaynağı bilinmeyen oturum "bilinmiyor" yazılır.
+- **Testler:** `test/tutarli-panel.test.js`, `test/tarayici_acilis_test.py`, `sablonlar/olcum-ders/uret.test.mjs`.
+
 ## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)
 
 GitHub'ın indirme sayacı (Release dosyası, ghcr imajı) bizim doğrulama indirmelerimizi ve botları da sayar; "organik" sayının

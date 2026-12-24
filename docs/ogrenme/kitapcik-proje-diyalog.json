@@ -54,7 +54,7 @@
           ],
           [
             "Günlük hak",
-            "3 oturum (site geneli 30)"
+            "kişi başına 3, aynı bağlantıdan 15, site geneli 30"
           ]
         ]
       },
@@ -771,12 +771,12 @@
       "id": "pdi-projeler-diyalog-14",
       "tur": "yaz",
       "soru": "Hesap neden yok?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir. Dikkat: Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir.",
+      "cevap": "Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için rastgele kimlikli bir çerezle ayırt eder; aynı bağlantının toplamında ağ adresinin geri çevrilemeyen özetine bakar. İkisi de 2 gün sonra silinir ve bu özet 2 gün sonra silinir. Dikkat: Hak kişi başınadır (çerezle); aynı ağın toplamı günde 15'tir.",
       "ozet": {
         "konu": "Hesap neden yok?",
-        "arka": "**Ne işe yarar:** Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir.\n\n**Alternatifler:** Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.\n\n**Dikkat:** Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir.",
+        "arka": "**Ne işe yarar:** Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için rastgele kimlikli bir çerezle ayırt eder; aynı bağlantının toplamında ağ adresinin geri çevrilemeyen özetine bakar. İkisi de 2 gün sonra silinir ve bu özet 2 gün sonra silinir.\n\n**Alternatifler:** Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.\n\n**Dikkat:** Hak kişi başınadır (çerezle); aynı ağın toplamı günde 15'tir.",
         "nerede": "",
-        "ne": "Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için, ağ adresinin geri çevrilemeyen özetiyle ayırt eder ve bu özet 2 gün sonra silinir.",
+        "ne": "Adres açılır, konuşma başlar. Gelişim grafiği tarayıcıda durur; sunucu seni yalnız günlük sınır için rastgele kimlikli bir çerezle ayırt eder; aynı bağlantının toplamında ağ adresinin geri çevrilemeyen özetine bakar. İkisi de 2 gün sonra silinir ve bu özet 2 gün sonra silinir.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -787,7 +787,7 @@
         "nasil": "",
         "alternatif": "Hesap, gelişimi telefona da taşırdı. Karşılığında parola, kişisel veri ve silme talebi yönetmek gerekirdi.",
         "proje": "",
-        "dikkat": "Aynı iş yeri ağını paylaşan kişiler aynı üç hakkı paylaşabilir."
+        "dikkat": "Hak kişi başınadır (çerezle); aynı ağın toplamı günde 15'tir."
       },
       "unite": "projeler-diyalog",
       "bolum": "Ürün kararları",

@@ -15,7 +15,7 @@ ShiftFlow, WMS raporunu her vardiya elle düzenleyen kişinin işini bir kez tan
 ## Ürün
 
 ### Hangi sorunu çözüyor?
-**Ne işe yarar:** WMS raporu Excel'de açılır. Her gün aynı DÜŞEYARA, aynı filtre, aynı özet tablo yapılır. İş bir kişinin elindedir; o kişi izindeyse rapor çıkmaz, eli sürçerse kimse görmez.
+**Ne işe yarar:** WMS raporu Excel'de açılır. Her gün aynı DÜŞEYARA, aynı filtre, aynı özet tablo yapılır. İş bir kişinin elindedir; o kişi izindeyse rapor çıkmaz, eli sürçerse kimse görmez. Tarayıcı demosunda kendi dosyanı seçince program ilk raporu önerir; iki işlemde Excel çıktısı alırsın.
 **Alternatifler:** Power Query kaydedilmemiş kitabı tanımaz. Makro hücre adresine bağlıdır, sütun kayınca sessizce yanlış hesaplar. KNIME ve Alteryx ağırdır, öğrenmesi uzun sürer.
 **Ekran:** shiftflow/acilis.webp | Demonun açılışı: örnek akış ya da kendi dosyan
 **Anahtar:** elle tekrar, kişiye bağlı rapor

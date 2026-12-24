@@ -93,7 +93,7 @@ aday/rol-atolyesi.webp | Rol Atölyesi: 187 senaryo, 24 yetkinlik
 **Anahtar:** arama, 20 sayfa, içerikten üretim
 
 ### Kör değerlendirme
-**Ne işe yarar:** Değerlendirici adayın adı yerine bir kod görür. Kod gizli anahtarla üretilir; e-posta listesi olan biri kimin kim olduğunu hesaplayamaz.
+**Ne işe yarar:** Değerlendirici adayın adı yerine bir kod görür. Kod gizli anahtarla üretilir; e-posta listesi olan biri kimin kim olduğunu hesaplayamaz. Kör ayarda yönetici de teslimi önce kendine atar, geri bildirimi yayımlayana kadar kimliği görmez. Aday, değerlendirme başlamadan teslimini geri çekebilir; dosya silinir, yalnız vaka ve tarih izi kalır.
 **Dikkat:** Aday belgenin içine adını yazdıysa silinemez.
 **Anahtar:** takma ad, gizli anahtar, yazar bilgisi
 
