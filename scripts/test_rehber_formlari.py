@@ -3,7 +3,7 @@
 Çalıştırma: python3 -m unittest scripts/test_rehber_formlari.py   (openpyxl; LibreOffice varsa yarım doldurma da denenir)
 Üreticiler: rehber_formlari_durus.py (ergonomi formları, Duruş'un kendi kalıbı), rehber_formlari.py (Fine-Kinney), rehber_formlari_etut.py (iş etüdü formları).
 """
-import json, math, random, re, shutil, subprocess, tempfile, unittest, zipfile
+import json, math, os, random, re, shutil, subprocess, tempfile, unittest, zipfile
 from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.utils import column_index_from_string
@@ -124,8 +124,18 @@ def gruplar(ws):
     return G
 
 
-@unittest.skipUnless(shutil.which('soffice'), 'LibreOffice yok')
+# LibreOffice yoksa yerelde atlanır; CI'da atlanamaz: site-kontrolu.yml "rehber-libreoffice" işi LIBREOFFICE_SART=1 ile koşar
+# (25 Aralık 2026, sessiz yeşil: bu sınıf CI'da hiç koşmuyordu, "OK (skipped=3)" yeşil görünüyordu).
+LIBREOFFICE_SART = os.environ.get('LIBREOFFICE_SART') == '1'
+
+
+@unittest.skipUnless(shutil.which('soffice') or LIBREOFFICE_SART, 'LibreOffice yok')
 class YarimForm(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which('soffice'):
+            raise AssertionError('LIBREOFFICE_SART=1 ama soffice yok: formüller hesaplanmadan geçilmez')
+
     def hesapla(self, ad, sayfa, girdi):
         wb = ac(ad)
         for h, v in girdi.items(): wb[sayfa][h] = v

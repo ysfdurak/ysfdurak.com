@@ -21,3 +21,5 @@
 **Gerçek Excel, hata hücresi ve başlıksız liste (24 Aralık 2026, ana dal 8b0885b, uydurma örnek dosyalar):** `hata_hucresi.xlsx`: "hata veren hücreler boş bırakılacak" sorusu çıktı, toplam 18.177 ve özette "Toplam eksik … (satır 6, 11)". `basliksiz.xlsx`: 59 kayıt, 51.149. İkisi de beklenenle aynı. Küçük eksik: kartın altı "20 satırın Tutar toplamı" diyor, değeri olan 18 satır.
 
 **Yönetici özeti 1.1.2 ve 1.1.3, gerçek Excel (24 Aralık 2026):** 84.711 satırlık Kasım 2011 verisinde 30 Kasım 59.151 ve adet 26.482, önceki sonuçla aynı. Kuruşlu 9.852 satırlık uydurma satış verisinde Kasım 2026 cirosu 2.937.421 ve adet 2.698 bağımsız hesapla aynı; 1.1.2'de adet başına ciro kartı çıkmadı, 1.1.3'te 1.088,74 (bağımsız hesapla aynı). Modül geçici dosyada denendi, kurulu eklenti değiştirilmedi.
+
+**Gerçek Excel, DÜŞEYARA ve ÇAPRAZARA (25 Aralık 2026, 1.2.0, uydurma veri):** 40.000 sipariş, 3.000 ürün. İki komut da tarihi tarih biçiminde getirdi; 40.000 satırın hepsi bağımsız hesapla aynı, listede olmayan 86 kod doğru bildirildi.
