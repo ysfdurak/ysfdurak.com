@@ -178,6 +178,21 @@ def senaryo_dumansiz(envanter, depo_klasoru):
             and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo_duman.py"))]
 
 
+def rol_ekransiz(envanter, depo_klasoru):
+    """Yük senaryosunda birden çok rol (ROLLER) olup rol × ekran okuma testi (tests/yuk/rol_ekran.py, ortak şablon
+    sablonlar/kurum-paketi/yuk/rol_ekran.py) olmayan depolar; yalnız listelenir. Neden (25 Aralık 2026): Nabız kurumda PIN'siz
+    şefin Özet ekranı her açılışta 403 alıyordu; senaryo duman testi yalnız senaryonun gezdiği ekranlara baktığı için PR'da
+    görünmedi, gece ajanı buldu. Test her rolle bütün ekranları açar; projelere sırayla giriyor."""
+    import re
+    def cok_rollu(yol):
+        m = re.search(r"^ROLLER\s*=\s*\{([^}]*)\}", open(yol, encoding="utf-8").read(), re.M)
+        return bool(m) and m.group(1).count(":") >= 2
+    return [d for d in envanter if os.path.isdir(os.path.join(depo_klasoru, d))
+            and os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py"))
+            and cok_rollu(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py"))
+            and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "rol_ekran.py"))]
+
+
 def gercek_verisiz(envanter, klasor=None):
     """Gerçek veriyle sınama kaydı olmayan depolar (docs/GERCEK_VERI.md). Henüz bulgu değil, bekleyen listesi."""
     klasor = klasor or os.path.join(KOK, "on-test", "gercek-veri")
@@ -198,6 +213,7 @@ def main():
     if secenek("depolar"):
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
+        print(f"Rol × ekran okuma testi (tests/yuk/rol_ekran.py) bekleyen: {', '.join(rol_ekransiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
         return 0

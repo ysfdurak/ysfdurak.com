@@ -138,6 +138,16 @@ class Kapsam(unittest.TestCase):
         env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'senaryosuz': {'tur': ['statik']}, 'klonsuz': {'tur': ['vps']}}
         self.assertEqual(kapsam.senaryo_dumansiz(env, d), ['eksik'])
 
+    def test_rol_ekran_testi_olmayan_cok_rollu_senaryo_listelenir(self):
+        d = tempfile.mkdtemp()
+        senaryo = {'tam': 'ROLLER = {"operator": 8, "sef": 1}\n', 'eksik': 'ROLLER = {"operator": 8, "sef": 1}\n', 'tek': 'ROLLER = {"ziyaretci": 12}\n'}
+        for ad, metin in senaryo.items():
+            os.makedirs(os.path.join(d, ad, 'tests', 'yuk'))
+            open(os.path.join(d, ad, 'tests', 'yuk', 'senaryo.py'), 'w').write(metin)
+        open(os.path.join(d, 'tam', 'tests', 'yuk', 'rol_ekran.py'), 'w').close()
+        env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'tek': {'tur': ['vps']}, 'klonsuz': {'tur': ['vps']}}
+        self.assertEqual(kapsam.rol_ekransiz(env, d), ['eksik'])
+
     def test_gercek_veri_kaydi_olmayan_listelenir(self):
         d = tempfile.mkdtemp()
         open(os.path.join(d, 'tam.md'), 'w').close()
