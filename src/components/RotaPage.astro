@@ -74,7 +74,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
             const p = k.proje ? bySlug.get(k.proje) : undefined;
             const detay = p ? projectPath(p, lang) : undefined;
             const dene = p?.url ? tryHref(p, lang) : k.canli_url;
-            // Proje sayfası ve denemesi olmayan açık depolu kayıt (WDL, Otopano): kart koda bağlanır.
+            // Proje sayfası ve denemesi olmayan açık depolu kayıt (WDL): kart koda bağlanır.
             const kod = !detay && !dene && k.repo ? `https://github.com/${k.repo}` : undefined;
             const kume = kumeBul(kumeOf(k));
             return (
