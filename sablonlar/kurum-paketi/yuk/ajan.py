@@ -275,6 +275,9 @@ class Ajan:
             if time.time() > self.bitis:
                 return
             bag, sayfa = self.oturum(tarayici, rol)
+            # Girişin (basla: kişi seçimi, PIN) istekleri kendi adıyla denetlenir; yoksa ilk ekranın üstüne yazılıyordu
+            # (24 Aralık 2026: Nabız şefinin girişte açtığı Özet'in 403'ü "sef/kayip" diye raporlandı)
+            self.ekran_denetle("gezgin", sayfa, f"{rol}/basla", dort_yuz=True)
             tamam = 0
             for ad, fn in self.adimlar(rol):
                 if self.adim(sayfa, ad, fn, rol):

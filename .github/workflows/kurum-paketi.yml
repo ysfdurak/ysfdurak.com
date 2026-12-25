@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Yük testi betikleri sözdizimi
-        run: python -m py_compile yuk/tarayici.py yuk/ajan.py yuk/senaryo_duman.py yuk/ortak/kayit_denetim.py && node --check yuk/oynat.mjs
+        run: python -m py_compile yuk/tarayici.py yuk/ajan.py yuk/senaryo_duman.py yuk/rol_ekran.py yuk/ortak/kayit_denetim.py && node --check yuk/oynat.mjs
 
   # Gerçek Keycloak (kurumların kendi kurduğu açık kaynak kimlik sağlayıcı): giriş formu, PKCE, grup eşleyicisi
   keycloak:

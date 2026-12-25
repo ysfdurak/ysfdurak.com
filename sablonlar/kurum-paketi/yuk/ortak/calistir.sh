@@ -45,6 +45,14 @@ NODE() { if command -v node >/dev/null; then node "$@"; else
   docker run --rm --network host -v "$YUK:$YUK:ro" -v "$SONUC:$SONUC" node:24-slim node "$@"; fi; }
 
 q() { python3 -c "import json,sys; d=json.load(open('$BURASI/projeler.json'))['projeler']; $1" "${@:2}"; }
+# ortamla <kayıt> <komut…>: komutu kaydın kayit_env'iyle (ör. kurum site şifresi) alt kabukta çalıştırır. Değişkenler yalnız o
+# komuta gider. Eskiden döngüde export ediliyordu: komşu kipinde önce kaydedilen kurum hedefinin şifresi sonraki komşulara
+# kaldı, demo Nabız giriş ekranı aradı, Kalkan ve Zimmet kurum parolasıyla girmeye çalıştı; üçü de 0 adım attı (24 Aralık 2026
+# gecesi nabiz-kurum, kalkan-kurum, zimmet-kurum komşu işleri "GEÇERSİZ ÖLÇÜM"). test_ayar_kontrol.py KayitOrtami.
+ortamla() {
+  ( eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$1")"
+    shift; "$@" )
+}
 
 # Açılacak projeler: tek kipte hedef + bağımlıları, komşu kipinde hepsi
 if [ "$KOMSU" = "0" ]; then
@@ -173,9 +181,8 @@ for p in $YUKLU; do
   # Senaryo dosyası projenin denenen dalında yoksa (ör. ana dala henüz girmedi) bu proje kayıtsız kalır, test sürer
   [ -f "$sen" ] || { echo "::warning::$p için senaryo dosyası yok ($sen); kaydedilmiyor, oynatılmıyor"; continue; }
   echo "::group::tarayıcı kaydı $p"
-  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi)
-  eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$p")"
-  PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
+  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi) yalnız bu kayda
+  ortamla "$p" PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
     --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
   echo "::endgroup::"
 done
@@ -270,10 +277,9 @@ AJAN_PID=
 # ajan_senaryo: yükü k6 ile ölçülen projelerde (Destek, İvme) ajanın tarayıcı girişi; yoksa yük senaryosu kullanılır
 hsen=$(q 'print(d[sys.argv[1]].get("ajan_senaryo") or d[sys.argv[1]].get("senaryo",""))' "$HEDEF")
 if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
-  eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$HEDEF")"
   # Ajan hemen açılır ama yalnız hazırlık yapar (senaryonun hazirla()'sı: demo alanını yük doldurmadan ayırır), sonra YAYILMA bekler
   ( echo "Ajan hazırlığı: $(date +%T), deneme $YAYILMA sn sonra ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
-    PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
+    ortamla "$HEDEF" PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
       --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --bekle "$YAYILMA" --sure $(( YAYILMA * 2 )) \
       --ret "$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$HEDEF")" > "$SONUC/ajan.txt" 2>&1
     echo $? > "$SONUC/ajan-kod.txt" ) &
