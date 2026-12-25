@@ -11,7 +11,7 @@
 #                                               o dalla koşmuş yeşil bir ortak yük testi görmeden birleştirmez (yuk_kapisi).
 #
 # Kullanım (depo klasörünün içinden):
-#   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar
+#   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar (TASLAK=1: taslak)
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
 #   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
 # Depo adı `git remote get-url origin`'den okunur; DEPO ortam değişkeni başka depo seçmez (farklıysa durur).
@@ -138,7 +138,9 @@ case $KOMUT in
     [[ $DAL != "$TABAN" ]] || { echo "Taban dalındasın ($TABAN); önce bir dal aç." >&2; exit 1; }
     on_kontrol "$TABAN"
     git push -q -u origin "$DAL"   # gönderilmemiş dalla API "422 head invalid" verir; güncel dalda işlem yapmaz
-    gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" --jq '.number, .html_url'
+    # TASLAK=1: taslak (draft) PR; projenin "Sıradaki sürüm" PR'ı böyle açılır (docs/YOL_HARITASI.md "Sürüm düzeni").
+    # Taslağa çevirme sonradan yalnız GraphQL'le yapılabiliyor (kapalı), bu yüzden açılışta verilir.
+    gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" ${TASLAK:+-F draft=true} --jq '.number, .html_url'
     ;;
   guncelle)
     TABAN=${2:-main}
