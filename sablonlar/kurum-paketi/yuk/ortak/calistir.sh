@@ -275,8 +275,9 @@ if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
   ( echo "Ajan hazırlığı: $(date +%T), deneme $YAYILMA sn sonra ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
     PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
       --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --bekle "$YAYILMA" --sure $(( YAYILMA * 2 )) \
-      --ret "$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$HEDEF")" > "$SONUC/ajan.txt" 2>&1
-    echo $? > "$SONUC/ajan-kod.txt" ) &
+      --ret "$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$HEDEF")" > "$SONUC/ajan.txt" 2>&1 && kod=0 || kod=$?
+    # Alt kabuk set -e'yi devralır: "|| kod=$?" olmadan ajan düşünce bu satır hiç koşmaz (Pusula, 24 Aralık 2026)
+    echo "$kod" > "$SONUC/ajan-kod.txt" ) &
   AJAN_PID=$!
 fi
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done

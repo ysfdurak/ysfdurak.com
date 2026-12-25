@@ -134,13 +134,16 @@ class McpHataOrani(unittest.TestCase):
 class YukteHata(unittest.TestCase):
     """Emanet kurum, 21 Aralık 2026: isteklerin %11'i hata verdi, gece işi yeşil bitti."""
 
-    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu"):
+    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu", ajan="rapor"):
         with tempfile.TemporaryDirectory() as t:
             os.mkdir(os.path.join(t, proje))
             os.mkdir(os.path.join(t, "ajan"))
             json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": p95, "p99_ms": p95 + 1, "hata": int(oran * 1000), "hata_orani": oran, "uclar": uclar or {}},
                       open(os.path.join(t, proje, "oynat.json"), "w"))
-            json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
+            if ajan == "rapor":
+                json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
+            elif ajan == "cokmus":   # ajan başladı (ajan.txt var) ama rapor yazmadan düştü
+                open(os.path.join(t, "ajan.txt"), "w").write("geçti   (x) y\nTimeoutError: page.waitForSelector: Timeout 45000ms exceeded.\n")
             burasi = os.path.dirname(os.path.abspath(__file__))
             ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": kip, "HEDEF": hedef, "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
             subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
@@ -156,6 +159,11 @@ class YukteHata(unittest.TestCase):
 
     def test_ajanin_agir_bulgusu_kirmizi(self):
         self.assertEqual(self.isaretler(0, agir=1), ["hatali-termin-ajan.txt"])
+
+    def test_ajan_rapor_yazmadan_coktuyse_kirmizi(self):
+        """Pusula, 24 Aralık 2026: ajan telefon personasında çöktü, gece işi "özet yok" satırıyla yeşil bitti."""
+        self.assertEqual(self.isaretler(0, ajan="cokmus"), ["hatali-termin-ajan.txt"])
+        self.assertEqual(self.isaretler(0, ajan="yok"), [], "ajan hiç istenmediyse (ajan.txt yok) işaret yok")
 
     def test_p95_esigi_asilinca_kirmizi(self):
         """Emanet komşu, 22-23 Aralık 2026: p95 3-5 sn sürdü, hata 0 olduğu için gece işi yeşil bitti."""

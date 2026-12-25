@@ -173,7 +173,12 @@ if aj.exists():
             (S / f"hatali-{hedef}-ajan.txt").write_text(f"{r['agir']} kritik/yüksek bulgu\n")
     except Exception as e:
         satirlar += [f"### Kullanıcı gibi deneyen ajan: rapor okunamadı ({e})", ""]
+        (S / f"hatali-{hedef}-ajan.txt").write_text(f"ajan raporu okunamadı: {e}\n")
 elif (S / "ajan.txt").exists():
-    satirlar += ["### Kullanıcı gibi deneyen ajan: rapor yok (ajan.txt'e bak)", ""]
+    # Ajan başladı ama rapor yazmadı: çöktü ya da yarıda kaldı. Pusula'da (24 Aralık 2026) aynı durum yalnız "özet yok"
+    # satırıyla yeşil geçti; ajan iki hafta kör kalabilirdi. Rapor yoksa iş kırmızı, son satırlar özete.
+    son = (S / "ajan.txt").read_text(errors="replace").strip().splitlines()[-5:]
+    satirlar += ["### Kullanıcı gibi deneyen ajan: RAPOR YOK, ajan çöktü ya da yarıda kaldı (ajan.txt)", ""] + [f"    {x}" for x in son] + [""]
+    (S / f"hatali-{hedef}-ajan.txt").write_text("ajan rapor üretmedi\n")
 (S / "ozet.md").write_text("\n".join(satirlar) + "\n")
 (S / "ozet.json").write_text(json.dumps({"kip": kip, "hedef": hedef}, ensure_ascii=False))
