@@ -249,6 +249,7 @@ def topla(ag, bugun, kendi):
                if not d.get("private") and not d.get("fork") and not d.get("archived")]
     return {
         "surum": SURUM, "tarih": bugun,
+        "toplandi": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "depolar": depolari_topla(ag, depolar, bugun, gunler),
         "paketler": paketleri_topla(ag),
         "paket_denetimi": denetim_calismalari(ag, kendi.get("kurallar", []), paket_gunleri),
@@ -275,6 +276,8 @@ def birlestir(arsiv, anlik):
         if p["toplam"] is not None:
             d["toplam"][t] = p["toplam"]
     a.setdefault("paket_denetimi", {}).update(anlik.get("paket_denetimi", {}))
+    if anlik.get("toplandi"):
+        a.setdefault("toplama", {})[t] = anlik["toplandi"]
     return a
 
 
@@ -314,7 +317,32 @@ def toplu_paket_gunleri(kalan):
     return {t for t, ns in gunler.items() if len(ns) >= esik}
 
 
-def toplu_release(rel, elle_dosya):
+TEK_DOSYA_SURUM_EN_AZ = 3  # iki kayıt arasında en az üç ayrı tek dosyalı sürüm indiyse tarama
+
+
+def tek_dosya_taramasi(gecmis):
+    """Tek dosyalı sürümlerde tarayıcı izi: {"<etiket>/<dosya>": toplu adet}.
+    gecmis: aynı deponun Release sayaçları, eskiden yeniye [{"<etiket>/<dosya>": sayı}, ...].
+    Kullanıcı son sürümü (en çok bir önceki ile birlikte) indirir. İki arşiv kaydı arasında en az üç ayrı sürümün
+    dosyası birden inmişse bu bütün sürümleri dolaşan bir tarayıcıdır: her sürümde ortak olan en küçük artış toplu
+    sayılır, fazlası organik kalır. Sürümün içindeki örüntü (SHA256SUMS ile birlikte inme) tek dosyada görülemediği
+    için 22–24 Aralık 2026'da Video Zaman Etüdü'nün dört eski sürümünün zip'i organik yazıldı. İlk kayıttan önceki
+    indirmeler karşılaştırılamaz, dokunulmaz."""
+    toplu = {}
+    for once, sonra in zip(gecmis, gecmis[1:]):
+        etiketler = {}
+        for anahtar in sonra:
+            etiketler.setdefault(anahtar.partition("/")[0], []).append(anahtar)
+        artis = {ds[0]: sonra[ds[0]] - once.get(ds[0], 0) for ds in etiketler.values() if len(ds) == 1}
+        artan = {a: n for a, n in artis.items() if n > 0}
+        if len(artan) >= TEK_DOSYA_SURUM_EN_AZ:
+            ortak = min(artan.values())
+            for a in artan:
+                toplu[a] = toplu.get(a, 0) + ortak
+    return toplu
+
+
+def toplu_release(rel, elle_dosya, gecmis=None):
     """Release dosyaları {"<etiket>/<dosya>": sayı} → (bizden, toplu, organik).
     Bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi bir doğrulama işinin ya da tarayıcı
     botun izidir: kullanıcı işine yarayan tek dosyayı indirir. Etiket başına en küçük sayı her dosyada toplu
@@ -328,9 +356,11 @@ def toplu_release(rel, elle_dosya):
         etiket, _, dosya = anahtar.partition("/")
         etiketler.setdefault(etiket, []).append((dosya, n - e))
     toplu = 0
-    for dosyalar in etiketler.values():
+    tarama = tek_dosya_taramasi(gecmis or [])
+    for etiket, dosyalar in etiketler.items():
         ns = [n for _, n in dosyalar]
         if len(ns) < 2:
+            toplu += min(ns[0], tarama.get(f"{etiket}/{dosyalar[0][0]}", 0))  # bizden düşülenden fazlası sayılmaz
             continue
         # Hiç inmemiş bir dosya (büyük imaj, örnek Caddyfile) örüntüyü bozmasın: SHA256SUMS dahil en az üç dosya
         # indiyse inenlerin en küçüğü toplu sayılır (Aday Atölyesi v0.25.0: altı dosyanın beşi 1, biri 0; 22 Aralık 2026).
@@ -379,13 +409,49 @@ def organik(arsiv, kendi):
             if tur == "release" and hedef.split("/")[0] == ad:
                 anahtar = hedef.split("/", 1)[1]
                 elle_dosya[anahtar] = elle_dosya.get(anahtar, 0) + n
-        rel_biz, rel_toplu, rel_org = toplu_release(rel, elle_dosya)
+        gecmis = [(arsiv["anlik"][t].get(ad) or {}).get("release") or {} for t in sorted(arsiv.get("anlik", {}))]
+        rel_biz, rel_toplu, rel_org = toplu_release(rel, elle_dosya, gecmis)
         dis = [y for y in (son_anlik.get(ad) or {}).get("yonlendiren") or [] if not github_mi(y["referrer"])]
         depolar[ad] = {"klon": klon, "ziyaret": d.get("ziyaret", {}),
                        "release": {"toplam": sum(rel.values()), "biz": rel_biz, "toplu": rel_toplu,
                                    "organik": rel_org},
                        "dis_yonlendiren": dis}
     return {"paketler": paketler, "depolar": depolar}
+
+
+ZIYARET_GUN = 5  # raporun sonunda gün gün gösterilen ziyaret
+
+
+def ziyaret_kesin_mi(arsiv, gun_):
+    """GitHub ziyaret sayısını gecikmeli verir ve günü ertesi gün de günceller. Bir günün sayısı, o gün bittikten
+    en az 18 saat sonra yapılmış bir toplamada (ertesi günün gece koşusu) okunduysa kesindir; ertesi gün öğleden
+    sonra elle alınan kayıt yetmez (24 Aralık 2026, 14:16 UTC: 23 Aralık 34 deponun 8'inde vardı). Toplama saati kayıtlı değilse (25 Aralık 2026
+    öncesi kayıtlar) kaydın günü en erken saatiyle (o gün 12:00 UTC) varsayılır."""
+    esik = dt.datetime.fromisoformat(gun_).replace(tzinfo=dt.timezone.utc) + dt.timedelta(days=1, hours=18)
+    for t in arsiv.get("anlik", {}):
+        z = arsiv.get("toplama", {}).get(t)
+        an = (dt.datetime.fromisoformat(z.replace("Z", "+00:00")) if z
+              else dt.datetime.fromisoformat(t).replace(tzinfo=dt.timezone.utc) + dt.timedelta(hours=12))
+        if an >= esik:
+            return True
+    return False
+
+
+def ziyaret_gunleri(arsiv, bugun, adet=ZIYARET_GUN):
+    """Son günlerin ziyareti: [(gün, tekil, sayı, durum)]. Kesinleşmemiş günde kayıt yoksa sayı uydurulmaz (None):
+    24 Aralık 2026'da 23–24 Aralık her depoda "0 ziyaret" göründü; veri henüz gelmemişti."""
+    satirlar = []
+    for i in range(adet - 1, -1, -1):
+        g = (dt.date.fromisoformat(bugun) - dt.timedelta(days=i)).isoformat()
+        kayit = [d["ziyaret"][g] for d in arsiv.get("depolar", {}).values() if g in d.get("ziyaret", {})]
+        tekil, sayi = sum(k["tekil"] for k in kayit), sum(k["sayi"] for k in kayit)
+        if ziyaret_kesin_mi(arsiv, g):
+            satirlar.append((g, tekil, sayi, "kesin"))
+        elif tekil or sayi:
+            satirlar.append((g, tekil, sayi, "artabilir"))
+        else:
+            satirlar.append((g, None, None, "veri bekleniyor"))
+    return satirlar
 
 
 def rapor(arsiv, kendi, bugun, pencere=30):
@@ -396,7 +462,8 @@ def rapor(arsiv, kendi, bugun, pencere=30):
     satirlar = [f"# GitHub kullanım raporu ({bugun}, son {pencere} gün)", "",
                 "Organik = toplam − bizim ürettiğimiz (CI işleri, Workers Builds, ghcr denetimi, elle yazılan kayıtlar) − toplu.",
                 "Toplu = kaynağı belli olmayan ama kullanıcıya benzemeyen indirme: aynı gün paketlerin yarısından "
-                "çoğunun birden çekilmesi, bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi.",
+                "çoğunun birden çekilmesi, bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi, tek dosyalı "
+                "sürümlerde iki kayıt arasında en az üç ayrı sürümün birden indirilmesi.",
                 "Ziyarette sahibi ayırmak mümkün değil; organik ziyaretin en güvenilir işareti GitHub dışından gelen "
                 "yönlendirmedir (son sütun).", "",
                 "## Paketler (ghcr, günlük döküm sayfadan)", "", "| Paket | Toplam | Bizden | Toplu | Organik |",
@@ -426,6 +493,12 @@ def rapor(arsiv, kendi, bugun, pencere=30):
         satirlar.append("Son 14 günde Glama'dan gelen ziyaret yok.")
     satirlar += ["", "Canlı sitelere Glama'dan gelenler ölçüm panelinde `glama.ai` kaynağıyla görünür. Glama üzerinden "
                  "yapılan araç çağrıları sunucunun Admin › Analytics sayfasındadır (otomatik okumak Glama API anahtarı ister)."]
+    satirlar += ["", "## Son günlerin ziyareti", "",
+                 "Bütün depoların toplamı. GitHub ziyaret sayısını gecikmeli verir: bir günün sayısı ertesi günün "
+                 "toplamasında kesinleşir. `–` sıfır demek değildir, veri henüz gelmemiştir.", "",
+                 "| Gün | Tekil ziyaretçi | Görüntüleme | Durum |", "|---|---:|---:|---|"]
+    satirlar += [f"| {g} | {'–' if tekil is None else tekil} | {'–' if sayi is None else sayi} | {durum} |"
+                 for g, tekil, sayi, durum in ziyaret_gunleri(arsiv, bugun)]
     satirlar += ["", "`+?`: bazı günlerin CI sayısı arşiv başlamadan önceye ait, o günler organiğe katılmadı.",
                  "Klon organiği bir üst sınırdır: Dependabot, Glama gibi dizinler ve Claude oturumlarının klonları "
                  "ayrılamaz.", ""]
