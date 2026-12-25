@@ -141,6 +141,8 @@ olmayan proje `"yok": {"zaman": "neden"}` yazar (haftalık kapsam taraması `zam
 - **`sunucu`:** sunucu verisi tutan uygulamada tarayıcı saatini değiştirmek yetmez. Test sunucusu saat enjeksiyonu destekliyorsa her
   andan önce `adres` çağrılır ({iso}, {epoch}, {uret}: boş dönem anında 0, veri yeniden üretilmez); `baslik` her isteğe anı başlık
   olarak ekler. Örnek: Arıza Defteri `tests/ekran/sunucu.js` (`/__test/saat`, her anda o ana üretilmiş 200 günlük veri).
+  `adres` verilince anlar sırayla denenir: sunucunun saati tek, paralel anlar birbirinin saatini değiştirir (Zimmet CI'da
+  4 paralel tarayıcı vardiya ekranında "-122381 dk" üretti). Paralel gerekiyorsa `baslik` (her istek kendi anını taşır).
 - **`kurallar`:** `z` = `{iso, gun, saat, dilim, ad}` (gün ve saat Türkiye saatiyle); `true` ya da nedeni döner.
 - Python sunucu testleri aynı anları içe aktarabilir: `from zaman_matrisi import anlar` → saat dilimli `datetime` listesi.
 - Yavaşlık: bir açılış ~1 sn; anlar 4 tarayıcıda paralel denenir (`--paralel`). Ekran listesi uzunsa `zaman.ekranlar` ile tarihe bağlı
