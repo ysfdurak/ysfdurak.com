@@ -19,10 +19,11 @@ ALAN_SINIRLARI = {"DEMO_MAX", "DEMO_GUEST_MAX", "DEMO_AZAMI_ALAN", "EMANET_ZIYAR
 # Disk beklemesi (hedef kabın cgroup PSI'si, io full avg10, %): sürecin bütün iş parçacıkları diski bekliyor. 25 Aralık 2026:
 # Zimmet aynı kodla bir koşuda p95 24 ms (io_full en çok 6), ötekinde 700 ms ve yüzlerce düşen bağlantı (24-32) verdi; kabın
 # bellek sınırında demo dosyalarının sayfaları önbellekten düşüp diskten okunuyordu. Kalkan tek kip 24 Aralık: io_full 28,
-# p95 232 ms, iş yeşil bitti. Sağlıklı tek kip koşularında en çok 6 (22-25 Aralık, 17 proje). Yüksek disk beklemesi p95
-# eşiği aşılmadan da "sınırda" demektir: aynı kod bir sonraki koşuda çöker. Tek kipte kırmızı; komşu kipinde diski komşular
-# da kullandığı için not.
-IO_FULL_SINIRI = float(os.environ.get("YUK_IO_FULL_SINIRI", "10"))
+# p95 232 ms, iş yeşil bitti. Sağlıklı tek kip koşularında en çok 6 (22-25 Aralık, 17 proje); Kalkan düzeltmeden sonra 6-8,
+# Zimmet'in ilk düzeltmesi 3 ve 18 (ikincisinde p95 269 ms, olay döngüsü 0,9 sn). Yüksek disk beklemesi p95 eşiği aşılmadan
+# da "sınırda" demektir: aynı kod bir sonraki koşuda çöker. Tek kipte kırmızı; komşu kipinde diski komşular da kullandığı
+# için not.
+IO_FULL_SINIRI = float(os.environ.get("YUK_IO_FULL_SINIRI", "15"))
 
 S = Path(os.environ["SONUC"])
 proj = json.load(open(Path(os.environ["BURASI"]) / "projeler.json"))["projeler"]

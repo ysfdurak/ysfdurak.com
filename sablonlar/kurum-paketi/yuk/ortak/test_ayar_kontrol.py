@@ -73,6 +73,20 @@ class TohumVeKapasite(unittest.TestCase):
         f = ak.tohum_denetle('kalkan-kurum', {'depo': 'ysfdurak/kalkan', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs'}, self.d)
         self.assertIn('depoda yok', f[0])
 
+    def test_ag_aksamasi_betik_yok_sayilmaz_404_sayilir(self):
+        """25 Aralık 2026: dört yük testi aynı dakikada başlatıldı, ikisinde plan adımı okuyamadığı tohumu "depoda yok" saydı."""
+        import io
+        import urllib.error
+        from unittest import mock
+        k = {'depo': 'ysfdurak/kalkan', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs'}
+        with mock.patch.object(ak.urllib.request, 'urlopen', side_effect=urllib.error.URLError('zaman aşımı')), mock.patch.object(ak.time, 'sleep'), \
+                mock.patch('sys.stdout', new_callable=io.StringIO) as cikti:
+            self.assertEqual(ak.tohum_denetle('kalkan-kurum', k, None), [], 'ağ aksaması fark değil')
+        self.assertIn('okunamadı', cikti.getvalue())
+        yok = urllib.error.HTTPError('u', 404, 'Not Found', {}, None)
+        with mock.patch.object(ak.urllib.request, 'urlopen', side_effect=yok), mock.patch.object(ak.time, 'sleep'):
+            self.assertIn('depoda yok', ak.tohum_denetle('kalkan-kurum', k, None)[0])
+
     def test_proje_betigi_ve_degisken_argumani_temiz(self):
         k = {'depo': 'ysfdurak/nabiz', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs "$YUK_SEF_PIN"'}
         self.assertEqual(ak.tohum_denetle('nabiz-kurum', k, self.d), [])
@@ -185,9 +199,10 @@ class YukteHata(unittest.TestCase):
 
     def test_tek_kipte_disk_beklemesi_kirmizi(self):
         """Zimmet, 25 Aralık 2026: aynı kod bir koşuda p95 24 ms (io_full 6), ötekinde 700 ms (24). Kalkan tek kip 24 Aralık:
-        io_full 28, p95 232 ms, iş yeşildi. Sağlıklı tek kip koşularında en çok 6."""
+        io_full 28, p95 232 ms, iş yeşildi. Sağlıklı tek kip koşularında en çok 6-8."""
         self.assertEqual(self.isaretler(0, kip="tek", io_full=23.8), ["hatali-termin.txt"])
-        self.assertEqual(self.isaretler(0, kip="tek", io_full=6.2), [], "sağlıklı koşu (en çok 6) kırmızı değil")
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=17.7), ["hatali-termin.txt"], "p95 eşik altında ama sınırda (Zimmet, olay döngüsü 0,9 sn)")
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=8.1), [], "sağlıklı koşu (Kalkan düzeltmeden sonra 6-8) kırmızı değil")
         self.assertEqual(self.isaretler(0, kip="tek"), [], "baskı kaydı yoksa (eski koşu) işaret yok")
         self.assertEqual(self.isaretler(0, io_full=31.5), [], "komşu kipinde disk paylaşılır: not olur, kırmızı değil")
 
