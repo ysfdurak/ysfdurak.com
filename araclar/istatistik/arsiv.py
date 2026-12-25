@@ -419,6 +419,28 @@ def organik(arsiv, kendi):
     return {"paketler": paketler, "depolar": depolar}
 
 
+def yeni_organik(arsiv, kendi):
+    """Son arşiv kaydında organik sayılan yeni Release indirmeleri: [(depo, artış, {dosya: ham artış})].
+    Toplam sütunu neyin yeni olduğunu göstermiyordu: 24–25 Aralık 2026'da Windows denemesi için indirilen yedi kurulum
+    dosyası kendi-indirmeler.json'a yazılmadı, raporda "organik +8" olarak göründü ve kaynağı ancak sorulunca arandı.
+    Rapor her gece hangi dosyanın organik sayıldığını adıyla yazar; deneme indirmesiyse kayda eklenir."""
+    gunler = sorted(arsiv.get("anlik", {}))
+    if len(gunler) < 2:
+        return []
+    onceki = dict(arsiv, anlik={t: arsiv["anlik"][t] for t in gunler[:-1]})
+    simdi, once = organik(arsiv, kendi)["depolar"], organik(onceki, kendi)["depolar"]
+    a0, a1 = arsiv["anlik"][gunler[-2]], arsiv["anlik"][gunler[-1]]
+    sonuc = []
+    for ad in sorted(simdi):
+        artis = simdi[ad]["release"]["organik"] - (once.get(ad) or {"release": {"organik": 0}})["release"]["organik"]
+        if artis <= 0:
+            continue
+        r0, r1 = (a0.get(ad) or {}).get("release") or {}, (a1.get(ad) or {}).get("release") or {}
+        dosyalar = {f: n - r0.get(f, 0) for f, n in sorted(r1.items()) if n - r0.get(f, 0) > 0}
+        sonuc.append((ad, artis, dosyalar))
+    return sonuc
+
+
 ZIYARET_GUN = 5  # raporun sonunda gün gün gösterilen ziyaret
 
 
@@ -493,6 +515,17 @@ def rapor(arsiv, kendi, bugun, pencere=30):
         satirlar.append("Son 14 günde Glama'dan gelen ziyaret yok.")
     satirlar += ["", "Canlı sitelere Glama'dan gelenler ölçüm panelinde `glama.ai` kaynağıyla görünür. Glama üzerinden "
                  "yapılan araç çağrıları sunucunun Admin › Analytics sayfasındadır (otomatik okumak Glama API anahtarı ister)."]
+    yeni = yeni_organik(arsiv, kendi)
+    satirlar += ["", "## Son kayıttan beri organik sayılan indirmeler", ""]
+    if yeni:
+        satirlar += ["Organik sayısı artan depolar ve o arada inen dosyalar (ham artış; bir kısmı toplu sayılmış olabilir). "
+                     "Bu dosyalardan birini deneme için siz ya da bir Claude oturumu indirdiyse "
+                     "`araclar/istatistik/kendi-indirmeler.json`'a ekleyin; eklenmezse kullanıcı sayılır.", "",
+                     "| Depo | Organik artış | İnen dosyalar |", "|---|---:|---|"]
+        satirlar += [f"| {ad} | {artis} | " + ", ".join(f"{f} +{n}" for f, n in dosyalar.items()) + " |"
+                     for ad, artis, dosyalar in yeni]
+    else:
+        satirlar.append("Son kayıttan beri organik sayılan yeni Release indirmesi yok.")
     satirlar += ["", "## Son günlerin ziyareti", "",
                  "Bütün depoların toplamı. GitHub ziyaret sayısını gecikmeli verir: bir günün sayısı ertesi günün "
                  "toplamasında kesinleşir. `–` sıfır demek değildir, veri henüz gelmemiştir.", "",

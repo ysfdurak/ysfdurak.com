@@ -62,3 +62,7 @@ python3 -m unittest araclar/istatistik/test_arsiv.py
 "Son günlerin ziyareti" tablosu bir günü ancak o gün bittikten en az 18 saat sonra yapılmış bir toplamada okunduysa
 "kesin" sayar; kesinleşmemiş ve kaydı olmayan gün `–` görünür, 0 yazılmaz. Her kaydın toplama saati `arsiv.json` ›
 `toplama` altında durur.
+
+**Yeni organik indirmeler (26 Aralık 2026):** Raporun "Son kayıttan beri organik sayılan indirmeler" tablosu, organik
+sayısı artan depoları ve o arada inen dosyaları adıyla yazar. Deneme için indirilen dosya `kendi-indirmeler.json`'a
+eklenince tablodan düşer. Kullanıcıya bağlantı verilip indirtilen dosya da bizim indirmemizdir.
