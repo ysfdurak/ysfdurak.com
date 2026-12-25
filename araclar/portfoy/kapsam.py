@@ -193,6 +193,28 @@ def rol_ekransiz(envanter, depo_klasoru):
             and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "rol_ekran.py"))]
 
 
+SORGU_BUTCESI_TESTI = re.compile(r"(sorgu-butcesi\.(test|integration)\.[cm]?[jt]s|test_sorgu_butcesi\.py)")
+
+
+def sorgu_butcesi_testi(d):
+    """Depoda sorgu bütçesi testi (sablonlar/sorgu-butcesi) var mı? tests/, test/ ya da alt projede (ör. sunucu/olcum/test) dört düzeye kadar."""
+    for kok, klasorler, dosyalar in os.walk(d):
+        derinlik = 0 if kok == d else os.path.relpath(kok, d).count(os.sep) + 1
+        klasorler[:] = [k for k in klasorler if k not in ("node_modules", ".git", "dist", ".venv", "vendor") and derinlik < 4]
+        if any(SORGU_BUTCESI_TESTI.fullmatch(f) for f in dosyalar):
+            return True
+    return False
+
+
+def sorgu_butcesiz(envanter, depo_klasoru):
+    """Sorgu bütçesi testi olmayan sunucu (vps) projeleri; yalnız listelenir. Neden (25 Aralık 2026): Zimmet'te satır başına
+    sorgu (N+1) PR testlerinden geçip gece yük testinde p95'i 11 → 433 ms yaptı; Kalkan'da pano 165 → 781, Destek'te okuma
+    120 → 1643 sorgu çıktı. Gece testi gürültülüdür ve birleştikten sonra koşar; sorgu sayısını iki veri büyüklüğünde sayan test
+    (sablonlar/sorgu-butcesi) aynı sınıfı PR'da yakalar. SQL'i olmayan sunucu envanterde "sorgu-butcesi" muafiyetiyle (gerekçe) çıkar."""
+    return [d for d, b in envanter.items() if "vps" in b.get("tur", []) and "sorgu-butcesi" not in b.get("muaf", {})
+            and os.path.isdir(os.path.join(depo_klasoru, d)) and not sorgu_butcesi_testi(os.path.join(depo_klasoru, d))]
+
+
 def zamansiz(envanter, depo_klasoru):
     """Ekran testi ayarı olup zaman matrisi (…/ekran/zaman_matrisi.py, ortak şablon sablonlar/ekran-testleri/zaman_matrisi.py)
     girmemiş ya da ayarında `"yok": {"zaman": …}` gerekçesi olmayan depolar; yalnız listelenir. Neden (25 Aralık 2026): PR testleri
@@ -235,6 +257,7 @@ def main():
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Rol × ekran okuma testi (tests/yuk/rol_ekran.py) bekleyen: {', '.join(rol_ekransiz(env, secenek('depolar'))) or 'yok'}.\n")
+        print(f"Sorgu bütçesi testi (sablonlar/sorgu-butcesi) olmayan sunucu projesi: {', '.join(sorgu_butcesiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Zaman matrisi testi (…/ekran/zaman_matrisi.py) olmayan depolar: {', '.join(zamansiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
