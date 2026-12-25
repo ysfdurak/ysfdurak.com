@@ -193,6 +193,32 @@ def rol_ekransiz(envanter, depo_klasoru):
             and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "rol_ekran.py"))]
 
 
+def kurum_kipi_prsiz(envanter, depo_klasoru):
+    """Kurum kiti 'hazır' sunuculu (vps/worker) depolarda kurum kipi PR'da denenmiyor mu; (depo, neden) listesi, yalnız
+    listelenir. Kurum kipi senaryoda YUK_* ortam değişkeniyle açılır (giriş parolası, PIN, QR kodu); iş akışlarından biri
+    o değişkeni vermiyorsa senaryo duman ve rol × ekran testleri yalnız demo kipini dener. Neden (25 Aralık 2026): Kalkan ve
+    Zimmet gece ortak yük testinde kurum kipinde de koşuyordu ama PR yalnız demoyu deniyordu; Pusula, Diyalog, Termin, Nabız
+    Analiz, Arıza Defteri ve Destek'te kurum kipi yalnız sürümde ağsız açılışla (/healthz ve / 200) denendi. Kurumda bozulan
+    giriş, rol ekranı ya da QR akışı ilk kez gecede ya da kurumda görülürdü. Projelere sırayla giriyor; bitince denetle()."""
+    import re
+    sonuc = []
+    for d, b in envanter.items():
+        senaryo = os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py")
+        if not ({"vps", "worker"} & set(b.get("tur", [])) and (b.get("kurum") or {}).get("durum") == "hazir"
+                and os.path.exists(senaryo)):
+            continue
+        adlar = set(re.findall(r"environ(?:\.get\(|\[)\s*[\"'](YUK_[A-Z0-9_]+)", open(senaryo, encoding="utf-8").read()))
+        if not adlar:
+            sonuc.append((d, "senaryo kurum kipini bilmiyor (YUK_* ortam değişkeni okumuyor): PR'da yalnız demo deneniyor"))
+            continue
+        klasor = os.path.join(depo_klasoru, d, ".github", "workflows")
+        akis = "".join(open(os.path.join(klasor, f), encoding="utf-8").read() for f in sorted(os.listdir(klasor))
+                       if f.endswith((".yml", ".yaml"))) if os.path.isdir(klasor) else ""
+        if not any(a in akis for a in adlar):
+            sonuc.append((d, f"senaryo kurum kipini biliyor ama hiçbir iş akışı {', '.join(sorted(adlar))} vermiyor: PR'da yalnız demo deneniyor"))
+    return sonuc
+
+
 SORGU_BUTCESI_TESTI = re.compile(r"(sorgu-butcesi\.(test|integration)\.[cm]?[jt]s|test_sorgu_butcesi\.py)")
 
 
@@ -257,6 +283,11 @@ def main():
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Rol × ekran okuma testi (tests/yuk/rol_ekran.py) bekleyen: {', '.join(rol_ekransiz(env, secenek('depolar'))) or 'yok'}.\n")
+        kurumsuz = kurum_kipi_prsiz(env, secenek('depolar'))
+        print(f"Kurum kipi PR'da (senaryo duman ve rol × ekran, kurum girişiyle) bekleyen: {', '.join(d for d, _ in kurumsuz) or 'yok'}.")
+        for d, neden in kurumsuz:
+            print(f"  - {d}: {neden}")
+        print()
         print(f"Sorgu bütçesi testi (sablonlar/sorgu-butcesi) olmayan sunucu projesi: {', '.join(sorgu_butcesiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Zaman matrisi testi (…/ekran/zaman_matrisi.py) olmayan depolar: {', '.join(zamansiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
