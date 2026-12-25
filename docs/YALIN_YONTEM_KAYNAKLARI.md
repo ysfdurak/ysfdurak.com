@@ -219,7 +219,7 @@ Yalın Araçlar yazılırken her araç aynı parçaları kullanır; aynı şey f
 - **Sahip ve revizyon:** her kaydın tek sahibi ve revizyon geçmişi.
 - **"Nereden biliyorsun?"** alanı: gözlem, kayıt, tahmin. Tahmin görsel olarak ayrışır.
 - **Yöntem bağlantısı:** bu belgenin ilgili bölümünün kısa hâli.
-- **Sözlük:** terimler *Lean Lexicon* ile karşılaştırılıp `ORTAK_ARAYUZ.md`'deki ortak sözlüğe girer.
+- **Sözlük:** terimler *Lean Lexicon* ile karşılaştırılıp ortak sözlüğe girer (`KONTROL_LISTESI.md` madde 11, `tara.py` → `ortak-sozluk`).
 
 ## 11. Sıradaki işler
 
