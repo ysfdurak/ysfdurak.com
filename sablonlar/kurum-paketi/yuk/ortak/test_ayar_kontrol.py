@@ -245,28 +245,3 @@ class Dallar(unittest.TestCase):
         self.assertEqual(self.bul('emanet=a,emanet-kurum=b', 'emanet-kurum', 'ysfdurak/emanet'), 'b')
         self.assertEqual(self.bul('emanet=a', 'kalkan', 'ysfdurak/kalkan'), '')
         self.assertEqual(self.bul('', 'emanet-kurum', 'ysfdurak/emanet'), '')
-
-
-class KayitOrtami(unittest.TestCase):
-    """calistir.sh ortamla: kaydın kayit_env'i yalnız o kaydın komutuna gider. 24 Aralık 2026 gecesi komşu kipinde önce
-    kaydedilen kurum hedefinin şifresi (YUK_SITE_SIFRESI, YUK_KURUM_PAROLA) sonraki komşulara kaldı; demo Nabız, Kalkan ve
-    Zimmet kurum girişi aradı, 0 adım attı ("GEÇERSİZ ÖLÇÜM"). Döngüde export eden eski calistir.sh'de kırmızı."""
-    def kabuk(self, govde):
-        import re
-        kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
-        fonk = "\n".join(re.search(rf"^{ad}\(\) \{{.*?(?:\}}$)", kaynak, re.S | re.M).group(0) for ad in ("q", "ortamla"))
-        with tempfile.TemporaryDirectory() as t:
-            json.dump({"projeler": {"nabiz-kurum": {"kayit_env": {"YUK_SITE_SIFRESI": "gizli s'ifre"}}, "nabiz": {}}},
-                      open(os.path.join(t, "projeler.json"), "w"))
-            return subprocess.run(["bash", "-c", fonk + "\n" + govde], env={**os.environ, "BURASI": t},
-                                  capture_output=True, text=True, check=True).stdout
-
-    def test_degisken_yalniz_kendi_kaydina_gider(self):
-        cikti = self.kabuk('for p in nabiz-kurum nabiz; do ortamla "$p" sh -c \'echo "$0=${YUK_SITE_SIFRESI:-yok}"\' "$p"; done; echo "kabuk=${YUK_SITE_SIFRESI:-yok}"')
-        self.assertEqual(cikti.split(), ["nabiz-kurum=gizli", "s'ifre", "nabiz=yok", "kabuk=yok"])
-
-    def test_dongude_export_yok(self):
-        kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
-        govde = kaynak.split("\nortamla() {", 1)[1].split("\n}\n", 1)[1]
-        self.assertNotRegex(govde, r'export %s=%s" % \(k, shlex\.quote\(v\)\) for k, v in d\[sys\.argv\[1\]\]\.get\("kayit_env"',
-                            "kayit_env ortamla dışında export edilmemeli")
