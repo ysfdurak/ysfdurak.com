@@ -288,6 +288,93 @@ class TopluIndirme(unittest.TestCase):
         self.assertEqual(arsiv.toplu_release(rel, {"v1/a.zip": 1}), (1, 4, 4))
 
 
+class TekDosyaliSurumTaramasi(unittest.TestCase):
+    """25 Aralık 2026: Video Zaman Etüdü'nün dört eski sürümünün zip'i iki kayıt arasında birden indi, organik yazıldı."""
+
+    ONCE = {"v2.7.1/uyg.zip": 3, "v2.7.2/uyg.zip": 4, "v2.7.5/uyg.zip": 2, "v2.8.0/uyg.zip": 5}
+    SONRA = {"v2.7.1/uyg.zip": 4, "v2.7.2/uyg.zip": 6, "v2.7.5/uyg.zip": 3, "v2.8.0/uyg.zip": 6}  # gerçek artış: 1,2,1,1
+
+    def test_uc_ve_fazla_surum_birden_inince_ortak_artis_toplu(self):
+        self.assertEqual(arsiv.tek_dosya_taramasi([self.ONCE, self.SONRA]), {a: 1 for a in self.SONRA})
+        # 19 indirmenin 4'ü tarama; v2.7.2'deki ikinci indirme organik kalır
+        self.assertEqual(arsiv.toplu_release(self.SONRA, {}, [self.ONCE, self.SONRA]), (0, 4, 15))
+
+    def test_son_surum_ve_bir_oncekini_indiren_kullanici_organik(self):
+        sonra = dict(self.ONCE, **{"v2.7.5/uyg.zip": 3, "v2.8.0/uyg.zip": 7})
+        self.assertEqual(arsiv.tek_dosya_taramasi([self.ONCE, sonra]), {})
+        self.assertEqual(arsiv.toplu_release(sonra, {}, [self.ONCE, sonra])[1], 0)
+
+    def test_cok_dosyali_surum_bu_kurala_girmez(self):
+        # SHA256SUMS'lı sürümler sürüm içi kuralla sayılır; iki kural aynı indirmeyi iki kez düşmesin
+        once = {f"v{i}/{d}": 0 for i in range(4) for d in ("kit.zip", "SHA256SUMS.txt")}
+        sonra = {a: 1 for a in once}
+        self.assertEqual(arsiv.tek_dosya_taramasi([once, sonra]), {})
+        self.assertEqual(arsiv.toplu_release(sonra, {}, [once, sonra]), (0, 8, 0))
+
+    def test_ilk_kayit_ve_gecmissiz_cagri_dokunmaz(self):
+        self.assertEqual(arsiv.tek_dosya_taramasi([self.SONRA]), {})
+        self.assertEqual(arsiv.toplu_release(self.SONRA, {}), (0, 0, 19))
+
+    def test_bizden_dusulen_indirme_ikinci_kez_toplu_sayilmaz(self):
+        once = {a: 0 for a in self.ONCE}
+        sonra = {a: 1 for a in self.ONCE}
+        biz, toplu, org = arsiv.toplu_release(sonra, {"v2.8.0/uyg.zip": 1}, [once, sonra])
+        self.assertEqual((biz, toplu, org), (1, 3, 0))
+
+    def test_organik_gecmisi_arsivden_okur(self):
+        a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {"vze": {"ziyaret": {}, "klon": {}}},
+             "anlik": {"2026-12-22": {"vze": {"release": self.ONCE}}, "2026-12-24": {"vze": {"release": self.SONRA}}}}
+        self.assertEqual(arsiv.organik(a, {})["depolar"]["vze"]["release"],
+                         {"toplam": 19, "biz": 0, "toplu": 4, "organik": 15})
+
+
+class ZiyaretKesinligi(unittest.TestCase):
+    """25 Aralık 2026: 23–24 Aralık her depoda 0 ziyaret göründü; GitHub veriyi henüz vermemişti."""
+
+    def _arsiv(self, toplama, ziyaret):
+        return {"surum": 1, "paketler": {}, "paket_denetimi": {}, "toplama": toplama,
+                "anlik": {t: {} for t in toplama}, "depolar": {"kiyas": {"ziyaret": ziyaret, "klon": {}}}}
+
+    def test_ertesi_gece_kosusu_gunu_kesinlestirir(self):
+        a = self._arsiv({"2026-12-23": "2026-12-23T21:43:00Z", "2026-12-24": "2026-12-24T21:43:00Z"}, {})
+        self.assertTrue(arsiv.ziyaret_kesin_mi(a, "2026-12-23"))
+        self.assertFalse(arsiv.ziyaret_kesin_mi(a, "2026-12-24"))
+
+    def test_ertesi_gun_ogleden_sonra_alinan_kayit_yetmez(self):
+        a = self._arsiv({"2026-12-24": "2026-12-24T14:16:00Z"}, {})
+        self.assertFalse(arsiv.ziyaret_kesin_mi(a, "2026-12-23"))
+
+    def test_saati_kayitli_olmayan_eski_kayit_en_erken_saatiyle_sayilir(self):
+        a = {"anlik": {"2026-12-24": {}}, "depolar": {}}
+        self.assertFalse(arsiv.ziyaret_kesin_mi(a, "2026-12-23"))
+        self.assertTrue(arsiv.ziyaret_kesin_mi(a, "2026-12-22"))
+
+    def test_kesinlesmemis_gunde_kayit_yoksa_sifir_yazilmaz(self):
+        a = self._arsiv({"2026-12-24": "2026-12-24T14:16:00Z"},
+                        {"2026-12-22": {"sayi": 3, "tekil": 2}, "2026-12-23": {"sayi": 0, "tekil": 0}})
+        g = {x[0]: x[1:] for x in arsiv.ziyaret_gunleri(a, "2026-12-24")}
+        self.assertEqual(g["2026-12-22"], (2, 3, "kesin"))
+        self.assertEqual(g["2026-12-23"], (None, None, "veri bekleniyor"))  # sıfır kaydı var ama gün kesinleşmedi
+        self.assertEqual(g["2026-12-24"], (None, None, "veri bekleniyor"))
+        r = arsiv.rapor(a, {}, "2026-12-24")
+        self.assertIn("| 2026-12-23 | – | – | veri bekleniyor |", r)
+        self.assertIn("| 2026-12-22 | 2 | 3 | kesin |", r)
+
+    def test_kesinlesmis_gunde_ziyaret_yoksa_sifir_yazilir(self):
+        a = self._arsiv({"2026-12-24": "2026-12-24T21:43:00Z"}, {})
+        g = {x[0]: x[1:] for x in arsiv.ziyaret_gunleri(a, "2026-12-24")}
+        self.assertEqual(g["2026-12-23"], (0, 0, "kesin"))
+
+    def test_gelmeye_baslamis_sayi_artabilir_diye_gosterilir(self):
+        a = self._arsiv({"2026-12-24": "2026-12-24T21:43:00Z"}, {"2026-12-24": {"sayi": 4, "tekil": 1}})
+        self.assertEqual(arsiv.ziyaret_gunleri(a, "2026-12-24")[-1], ("2026-12-24", 1, 4, "artabilir"))
+
+    def test_toplama_saati_kayda_ve_arsive_yazilir(self):
+        anlik = arsiv.topla(SahteAg(), "2026-12-14", KENDI)
+        self.assertRegex(anlik["toplandi"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+        self.assertEqual(arsiv.birlestir(None, anlik)["toplama"], {"2026-12-14": anlik["toplandi"]})
+
+
 class IstekSayisi(unittest.TestCase):
     """22 Aralık 2026: koşu başına "işler" çağrısı yoğun CI gününde saatlik 5.000 isteği tüketti, arşiv iki kez düştü."""
 
