@@ -42,9 +42,8 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 
 ## 5. Windows bilgisayarda (bilgisayar bağlıyken Claude da yapabilir)
 
-- **Duruş 2.0.19:** durus-ergonomi#94 birleşip paket çıkınca üstüne kur; eski dört kayıtta puan yerine "İş türünü seç" çıkmalı: https://github.com/ysfdurak/durus-ergonomi/releases/latest
-- **Otopano ilk paketi:** https://github.com/ysfdurak/otopano/actions/workflows/paket.yml → Run workflow → sürüm `1.2.0`, "Ön sürüm" işaretini kaldır. 24 Aralık koşusu hata verdi.
-- **Bütçe makrosu, `Kurulum.vbs`** (acil değil): paketteki betikle kurulum denenmedi, modüller elle eklendi.
+- **Bütçe makrosu, `Kurulum.vbs`** (acil değil): paketteki betikle kurulum denenmedi, modüller elle eklendi. Paket: https://github.com/ysfdurak/butce-sapmasi-rapor-otomasyonu/releases/tag/v5.12.0
+- **Video İş Etüdü 2.9.0** (acil değil): interneti kesip "Güncellemeler"e bas; "denetlenemedi" yazmalı, program çalışmaya devam etmeli.
 
 ## 6. Telefonda (Android)
 
