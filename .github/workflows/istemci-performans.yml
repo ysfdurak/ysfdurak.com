@@ -89,7 +89,9 @@ jobs:
           done < sonuc/secilen.txt
       - name: Özet
         if: always()
-        run: python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc durum.json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail   # özet betiği düşerse adım kırmızı (tee çıkış kodunu yutmasın)
+          python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc durum.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Durumu kaydet
         if: always()
         uses: actions/cache/save@v6

@@ -83,6 +83,22 @@ jobs:
         working-directory: sunucu/olcum
         run: npm ci && npm test
 
+  rehber-libreoffice:
+    # Rehber formlarının formülleri gerçek hesapla (LibreOffice) denetlenir. Kontrol işinde LibreOffice yok, sınıf orada atlanır;
+    # burada LIBREOFFICE_SART=1 atlamayı hataya çevirir (25 Aralık 2026: sınıf CI'da hiç koşmuyordu, iş yeşil görünüyordu).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: LibreOffice Calc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-calc
+      - name: Rehber formları LibreOffice ile hesaplanır
+        env:
+          LIBREOFFICE_SART: '1'
+        run: |
+          pip install --quiet openpyxl
+          python3 -m unittest -v scripts/test_rehber_formlari.py
+
   defter-depolar:
     # Hata defterinin depolar arası denetimi (19 Aralık 2026): korumadaki test projenin CI'ında koşuyor mu, düzeltmeyi
     # gösteren PR ana dala girmiş mi. Bütün depolar sığ klonlanır (~2 dk); bugünkü aykırılıklar tools/hata-defteri-taban.json'da.
