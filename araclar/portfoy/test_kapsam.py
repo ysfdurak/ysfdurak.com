@@ -138,6 +138,21 @@ class Kapsam(unittest.TestCase):
         env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'senaryosuz': {'tur': ['statik']}, 'klonsuz': {'tur': ['vps']}}
         self.assertEqual(kapsam.senaryo_dumansiz(env, d), ['eksik'])
 
+    def test_sorgu_butcesi_testi_olmayan_sunucu_projesi_listelenir(self):
+        d = tempfile.mkdtemp()
+        yer = {'node': 'tests/sorgu-butcesi.test.js', 'mjs': 'tests/sorgu-butcesi.test.mjs', 'py': 'tests/test_sorgu_butcesi.py',
+               'cjs': 'tests/sorgu-butcesi.integration.cjs', 'alt': 'sunucu/olcum/test/sorgu-butcesi.test.js', 'eksik': 'tests/api.test.js',
+               'kopya': 'tests/sorgu-butcesi.mjs', 'modul': 'node_modules/x/tests/sorgu-butcesi.test.js', 'muaf': 'tests/api.test.js'}
+        for ad, yol in yer.items():
+            os.makedirs(os.path.dirname(os.path.join(d, ad, yol)), exist_ok=True)
+            open(os.path.join(d, ad, yol), 'w').close()
+        env = {ad: {'tur': ['vps']} for ad in yer}
+        env['muaf'] = {'tur': ['vps'], 'muaf': {'sorgu-butcesi': {'gerekce': 'SQL yok'}}}
+        env['statik'] = {'tur': ['statik']}
+        env['klonsuz'] = {'tur': ['vps']}
+        # Yalnız şablon kopyası (testsiz) ya da node_modules içindeki dosya sayılmaz
+        self.assertEqual(kapsam.sorgu_butcesiz(env, d), ['eksik', 'kopya', 'modul'])
+
     def test_rol_ekran_testi_olmayan_cok_rollu_senaryo_listelenir(self):
         d = tempfile.mkdtemp()
         senaryo = {'tam': 'ROLLER = {"operator": 8, "sef": 1}\n', 'eksik': 'ROLLER = {"operator": 8, "sef": 1}\n', 'tek': 'ROLLER = {"ziyaretci": 12}\n'}
