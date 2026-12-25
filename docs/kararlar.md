@@ -2,6 +2,14 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 25 Aralık 2026: İvme'de çalışan Raporlar'ı görmez
+
+- **Karar (Yusuf):** İvme'de çalışan rolü Raporlar ekranını (etki ve kazanç, rapor oluşturucu) görmez. Rol × ekran testinin yayılımında (ivme#123) çalışanın menüsünde Raporlar olduğu ve bunun hiçbir yerde karar olarak yazılı olmadığı görüldü.
+- **Gerekçe:** Genel yetki ilkesi: çalışan yalnız kendi açtığını ve kendine atananı görür. Kişiyi değerlendiren ve toplu sonuç gösteren ekranları yönetici ve kendi ekibi için ekip lideri görür ([ROLLER.md](ROLLER.md)).
+- **Kim görür:** Ekip lideri (yöneticisi olduğu etkin çalışanı olan çalışan), bölüm sorumlusu, müdür, direktör, genel müdür, sistem yöneticisi (değişmedi). Akış rolleri (ön değerlendirici, kazanç, puanlama, destek, İK) web'de zaten görmüyordu; aynı raporu veren MCP `kazanc_ozeti` aracını da artık görmez. Yeni bir rol açıkça eklenmedikçe görmez.
+- **Değişmeyen:** Çalışanın ana sayfasındaki kendi öneri ve kazanç kutuları yerinde kalır; kazanç kutusu Raporlar yerine kendi tamamlanan önerilerini açar.
+- **Uygulama (Claude):** ivme#126 (acil kutusu, yetki): menü, yönlendirici, ekran çizimi ve MCP aynı işlevi kullanır (`lib/model.ts` › `raporGorur`). Hata defteri: "Çalışan Raporlar'ı görüyordu; rol × ekran listesi koddan yazılınca hata onaylandı".
+
 ## 19–24 Aralık 2026: Açık işler listesinin ve yayının otomatikleşmesi
 
 - **Karar (kullanıcı, 19 Aralık):** Açık işler listesi elle değil otomatik güncel kalsın; aynı gün üçüncü kez elle kalmış iş görülmüştü. Önerilen beş otomasyondan ilk dördü seçildi: sürüm artınca kurum kiti/paket yayını, 3 günü geçen PR bildirimi (`bekleyen-pr` issue'su), proje dokümanı ve Hâkimiyet kitapçığı eskime denetimi, MCP kaydının kendiliğinden gitmesi (#444, #446, 18 proje PR'ı).

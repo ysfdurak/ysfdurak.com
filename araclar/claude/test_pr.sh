@@ -24,6 +24,13 @@ git -C "$T/ac" checkout -qb yeni; echo b > "$T/ac/b"; git -C "$T/ac" add -A; git
 echo aciklama > "$T/aciklama.md"
 (cd "$T/ac" && bash "$BETIK" ac "deneme" "$T/aciklama.md" >/dev/null)
 git -C "$T/uzak.git" rev-parse -q --verify refs/heads/yeni >/dev/null && echo "ok   ac dalı önce gönderdi" || { echo "HATA: ac dalı göndermedi"; exit 1; }
+# ac: TASLAK=1 taslak PR açar ("Sıradaki sürüm"); taslağa sonradan çevirmek GraphQL ister (kapalı). Verilmezse draft gönderilmez.
+export GH_KAYIT="$T/gh.log"; gh() { echo "$*" >> "$GH_KAYIT"; echo 1; }; export -f gh
+(cd "$T/ac" && TASLAK=1 bash "$BETIK" ac "taslak" "$T/aciklama.md" >/dev/null)
+grep -q "title=taslak.*draft=true" "$T/gh.log" && echo "ok   TASLAK=1 taslak PR" || { echo "HATA: TASLAK=1 draft göndermedi"; exit 1; }
+(cd "$T/ac" && bash "$BETIK" ac "duz" "$T/aciklama.md" >/dev/null)
+grep "title=duz" "$T/gh.log" | grep -q "draft" && { echo "HATA: TASLAK yokken draft gönderildi"; exit 1; } || echo "ok   TASLAK yokken olağan PR"
+gh() { echo 1; }; export -f gh
 # ac: PR öncesi denetim (Aralık 2026). Derleme artığı ya da kapısı kırmızı olan depo PR açmamalı, dal gönderilmemeli.
 git -C "$T/ac" checkout -q main; git -C "$T/ac" checkout -qb artik
 mkdir -p "$T/ac/tests/__pycache__"; echo x > "$T/ac/tests/__pycache__/s.pyc"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm artik
