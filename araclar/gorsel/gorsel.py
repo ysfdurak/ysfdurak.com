@@ -191,14 +191,25 @@ def main():
             yeni_durum[ad] = yd
         t.close()
     json.dump(yeni_durum, open(cikti / 'durum.json', 'w'), indent=1)
+    # Taban borcu (araclar/portfoy/taban.py, 25 Aralık 2026): kural sıkılaşınca bulunan, sahibi ve son tarihi belli bulgu
+    # işi kırmızı yapmaz, ayrı bölümde yazılır; süresi dolan borç yine bulgudur.
+    borc = []
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'portfoy'))
+        import taban
+        bulgular, borc = taban.gorsel_ayir(bulgular, taban.borc_oku())
+    except ImportError:
+        pass
     md = ['## Görsel fark testi', '', f'{len(siteler)} site × 2 görünüm. Bulgu: {len(bulgular)} · gözden geçir: {len(gozden)}', '']
     if bulgular:
         md += ['### Bulgular', ''] + [f'- {b}' for b in bulgular] + ['']
+    if borc:
+        md += ['### BORÇ (bilinen, kırmızı sayılmadı: araclar/portfoy/taban-borcu.json)', ''] + [f'- {b}' for b in borc] + ['']
     if gozden:
         md += ['### Gözden geçir (fark görüntüleri iş çıktısında: kırmızı = değişen piksel)', ''] + [f'- {g}' for g in gozden] + ['']
     md += ['| Site | Görünüm | Fark | Konsol hatası | Taşma |', '|---|---|---|---|---|'] + satirlar
     (cikti / 'ozet.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
-    json.dump({'bulgular': bulgular, 'gozden': gozden}, open(cikti / 'ozet.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'bulgular': bulgular, 'gozden': gozden, 'borc': borc}, open(cikti / 'ozet.json', 'w'), ensure_ascii=False, indent=1)
     print('\n'.join(md))
     sys.exit(1 if bulgular else 0)
 

@@ -103,11 +103,12 @@ gh() {
     */pulls/*) jq -nc --arg s "$SHA" '{head:{sha:$s, ref:"duzeltme"}}' ;;
     */check-runs*) echo "$YESIL" ;;
     */commits/*) echo '{"commit":{"committer":{"date":"2026-12-24T10:00:00Z"}}}' ;;
+    */runs\?branch=*) echo "$TABAN_KOSU" ;;
     */ortak-yuk-testi.yml/runs*) if [[ -n ${YUK_KOSU_DOSYA:-} ]]; then cat "$YUK_KOSU_DOSYA"; else echo "$YUK_KOSU"; fi ;;
     */actions/runs*) echo '{"workflow_runs":[]}' ;;
   esac | jq -r "$suz"
 }
-export -f gh; export DOSYALAR YUK_KOSU YESIL
+export -f gh; export DOSYALAR YUK_KOSU YESIL TABAN_KOSU='{"workflow_runs":[]}'
 git -C "$T/ac" checkout -q main; SHA=$(git -C "$T/ac" rev-parse HEAD)
 yk() { jq -nc --arg t "$1" --arg c "$2" --arg z "${3:-2026-12-24T11:00:00Z}" --arg s "${4:-completed}" '{display_title:$t,conclusion:(if $c=="" then null else $c end),status:$s,created_at:$z,html_url:"https://example.test/kosu"}'; }
 yks() { jq -sc '{workflow_runs:.}'; }
@@ -129,3 +130,24 @@ YUK_KOSU=$({ yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success 20
 YUK_KOSU='{"workflow_runs":[]}'; export YUK_KAPISI_GEREKCE="yalnız günlük iletisi değişti"; dene "yük kapısı: gerekçeyle bilerek atlandı" birlesti; unset YUK_KAPISI_GEREKCE
 CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
 [[ $CIKTI == *"inputs[dallar]=uzak=duzeltme"* && $CIKTI == *"inputs[hedefler]=uzak,uzak-kurum"* ]] && echo "ok   yük kapısı başlatma komutunu verdi" || { echo "HATA: yük kapısı komut vermedi: $CIKTI"; exit 1; }
+# birlestir taban kapısı (25 Aralık 2026): ortak gece kuralını değiştiren ysfdurak.com PR'ı, o dalla bütün hedeflerde koşmuş
+# yeşil taban koşusu olmadan birleşmemeli. 24 Aralık'ta #666 ve #672 birleşti, eski sorunlar aynı gece bir anda kırmızıya döndü.
+export YUK_PROJELER="$T/yok.json" TABAN_DEPO; TABAN_DEPO=$(git -C "$T/ac" remote get-url origin | sed -E 's#(\.git)?$##; s#.*github\.com[:/]##')
+tk() { jq -nc --arg t "$1" --arg c "$2" --arg b "${3:-duzeltme}" --arg z "${4:-2026-12-24T11:00:00Z}" --arg s "${5:-completed}" '{display_title:$t,head_branch:$b,conclusion:(if $c=="" then null else $c end),status:$s,created_at:$z,html_url:"https://example.test/taban"}'; }
+DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py"},{"filename":"araclar/portfoy/taban-borcu.json"}]'; TABAN_KOSU='{"workflow_runs":[]}'
+dene "taban kapısı: yalnız test ve borç dosyası değişti" birlesti
+DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ortak/ozet.py"}]'
+dene "taban kapısı: yük kuralı değişti, taban koşusu yok" durdu
+CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
+[[ $CIKTI == *"ortak-yuk-testi.yml/dispatches -f ref=duzeltme"* ]] && echo "ok   taban kapısı başlatma komutunu verdi" || { echo "HATA: taban kapısı komut vermedi: $CIKTI"; exit 1; }
+TABAN_KOSU=$(tk "ortak-yuk-testi" success | yks); dene "taban kapısı: bu dalla bütün hedeflerde yeşil" birlesti
+TABAN_KOSU=$(tk "ortak-yuk-testi" failure | yks); dene "taban kapısı: taban koşusu kırmızı" durdu
+CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
+[[ $CIKTI == *"taban koşusu kırmızı"*"taban-borcu.json"* ]] && echo "ok   taban kapısı kırmızıda borç dosyasını gösterdi" || { echo "HATA: taban kapısı kırmızı iletisi: $CIKTI"; exit 1; }
+TABAN_KOSU=$(tk "ortak-yuk-testi" "" duzeltme 2026-12-24T11:00:00Z in_progress | yks); dene "taban kapısı: taban koşusu sürüyor" durdu
+TABAN_KOSU=$(tk "ortak-yuk-testi ·  · kalkan · duzeltme" success | yks); dene "taban kapısı: hedeflerin bir kısmı" durdu
+TABAN_KOSU=$(tk "ortak-yuk-testi" success baska | yks); dene "taban kapısı: başka dalın koşusu" durdu
+TABAN_KOSU=$(tk "ortak-yuk-testi" success duzeltme 2026-12-24T09:00:00Z | yks); dene "taban kapısı: son commit'ten eski koşu" durdu
+DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ajan.py"}]'; TABAN_KOSU=$(tk "ortak-yuk-testi" success | yks)
+dene "taban kapısı: ajan değişti, yük ve statik ajan koşuları yeşil" birlesti
+TABAN_KOSU='{"workflow_runs":[]}'; export TABAN_KAPISI_GEREKCE="yalnız yorum satırı"; dene "taban kapısı: gerekçeyle bilerek atlandı" birlesti; unset TABAN_KAPISI_GEREKCE

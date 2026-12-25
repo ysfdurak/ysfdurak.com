@@ -3,7 +3,9 @@
 # Canlı sunucuya dokunmaz: projeler GitHub makinesinde VPS'teki bellek sınırlarıyla kurulur.
 name: ortak-yuk-testi
 # Denenen dal koşu adında görünür: pr.sh birlestir'in yük kapısı dalın yük testinden geçtiğini buradan okur (24 Aralık 2026)
-run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dallar != '' || inputs.hedefler != 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,ivme-kurum,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum') && format('ortak-yuk-testi · {0} · {1}', inputs.dallar, inputs.hedefler) || 'ortak-yuk-testi' }}
+# Ana dal dışından başlatılan koşu (taban koşusu, pr.sh taban_kapisi) adında dalını da taşır: dalsız "ortak-yuk-testi"
+# adı sunucunun gece koşusu sayılır ve yedek zamanlanmış koşuyu susturur (zaman işi); gündüzkü taban koşusu bunu yapmasın.
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dallar != '' || inputs.hedefler != 'kalkan,zimmet,nabiz,emanet,diyalog,termin,destek,pusula,ariza-defteri,ivme,ivme-kurum,emanet-kurum,nabiz-kurum,kalkan-kurum,zimmet-kurum,olcum' || github.ref_name != 'main') && format('ortak-yuk-testi · {0} · {1}{2}', inputs.dallar, inputs.hedefler, github.ref_name != 'main' && format(' · {0}', github.ref_name) || '') || 'ortak-yuk-testi' }}
 
 on:
   # Her gece 01:07 (Türkiye) — varsayılan hedefler, tek ve komşu kipleri. Sonuçları sabah Claude okur.
@@ -30,7 +32,7 @@ on:
         default: true
   push:
     branches: ['yuk-testi/**']
-    paths: ['sablonlar/kurum-paketi/yuk/**', '.github/workflows/ortak-yuk-testi.yml']
+    paths: ['sablonlar/kurum-paketi/yuk/**', '.github/workflows/ortak-yuk-testi.yml', 'araclar/portfoy/taban.py', 'araclar/portfoy/taban-borcu.json']
 
 permissions:
   contents: read

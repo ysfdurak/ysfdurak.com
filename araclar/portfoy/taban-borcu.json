@@ -1,0 +1,16 @@
+{
+ "_aciklama": "Taban borcu (araclar/portfoy/taban.py): kural sıkılaşınca taban koşusunda çıkan, sahibi belli bilinen bulgular. Gece özeti bunları 'BORÇ (bilinen)' diye ayrı yazar, işi kırmızı yapmaz; son_tarih geçince yine kırmızıdır. son_tarih kayıt tarihinden en çok 7 gün sonradır. Alanlar: proje (projeler.json adı ya da site adı), kip (hepsi|tek|komsu), isaret (yuk|gecersiz|mcp|ajan|statik-ajan|gorsel), desen (bulgu parçasına uyan düzenli ifade), kural (bulguyu görünür yapan kural/PR), bulgu, tarih, son_tarih, sahip (düzeltecek PR ya da issue). Düzeltme birleşince kayıt silinir.",
+ "borclar": [
+  {
+   "proje": "emanet-kurum",
+   "kip": "komsu",
+   "isaret": "yuk",
+   "desen": "^p95 \\d+ ms$",
+   "kural": "ozet.py p95 eşiği işi kırmızı yapar (24 Aralık 2026)",
+   "bulgu": "Kurum kaydı komşu kipinde p95 3869 ms (24 Aralık gecesi); düzeltme dalı 25 Aralık 07:32 koşusunda yeşil, Sıradaki sürüm PR'ında bekliyor",
+   "tarih": "2026-12-25",
+   "son_tarih": "2027-01-01",
+   "sahip": "ysfdurak/emanet#102"
+  }
+ ]
+}
