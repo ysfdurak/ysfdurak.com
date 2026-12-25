@@ -163,6 +163,19 @@ class Kapsam(unittest.TestCase):
         env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'tek': {'tur': ['vps']}, 'klonsuz': {'tur': ['vps']}}
         self.assertEqual(kapsam.rol_ekransiz(env, d), ['eksik'])
 
+    def test_zaman_matrisi_olmayan_listelenir(self):
+        d = tempfile.mkdtemp()
+        ayar = {'tam': {}, 'eksik': {}, 'muaf': {'yok': {'zaman': 'saate bağlı mantık yok'}}, 'sirdas': {}}
+        for ad, a in ayar.items():
+            k = os.path.join(d, ad, 'test' if ad == 'sirdas' else 'tests', 'ekran')
+            os.makedirs(k)
+            json.dump(a, open(os.path.join(k, 'ekran.json'), 'w'))
+        open(os.path.join(d, 'tam', 'tests', 'ekran', 'zaman_matrisi.py'), 'w').close()
+        open(os.path.join(d, 'sirdas', 'test', 'ekran', 'zaman_matrisi.py'), 'w').close()
+        os.makedirs(os.path.join(d, 'ekransiz'))
+        env = {ad: {'tur': ['statik']} for ad in ('tam', 'eksik', 'muaf', 'sirdas', 'ekransiz', 'klonsuz')}
+        self.assertEqual(kapsam.zamansiz(env, d), ['eksik'])
+
     def test_gercek_veri_kaydi_olmayan_listelenir(self):
         d = tempfile.mkdtemp()
         open(os.path.join(d, 'tam.md'), 'w').close()

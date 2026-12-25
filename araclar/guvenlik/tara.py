@@ -184,6 +184,212 @@ def olu_etiket_adimi(t):
     return 'tags:' not in p[0] and bool(re.search(r'^    branches', p[1], re.M) or 'branches: ' in p[0])
 
 
+# --- Sessiz yeşil (hata defteri "Denetim kanıtını bulamayınca yeşil kalıyordu", 25 Aralık 2026): bir CI denetimi beklediği
+# kanıtı (çıkış kodu, kod dosyası, test, rapor) bulamazsa KIRMIZI olmalı. Pusula sunucuda.sh ve ortak yük testi calistir.sh'de
+# `set -e` altında arka plan alt kabuğu düşünce kod dosyası yazılmadı, sınır "dosya varsa bak" dediği için iş yeşil kaldı;
+# komşu senaryolar aylarca 0 adım attı. Burada yalnız kesin tanımlanan biçimler var (yanlış alarm vermesin):
+_TEST_KOMUTU = (r'(?:\bpytest\b|\bunittest\b|node\s+(?:--\S+\s+)*--test\b|\bnpm\s+(?:run\s+)?test\b|\bplaywright\s+test\b|\bvitest\b|\bjest\b'
+                r'|[\w./-]*(?:test|kontrol|denetim|sinir|ekran_testleri|hoyrat|ajan)[\w.-]*\.(?:py|sh|mjs|cjs|js)\b)')
+_BORU_SOL = re.compile(r'(?:^|&&|;)\s*(?:[A-Z_][A-Z0-9_]*=\S*\s+)*(?:python3?|node|npm|npx|pnpm|yarn|pytest|bash|sh|k6|make|uv|\./)\b[^|]*?(?<!\|)\|(?!\|)\s*(tee|tail|head|sed|cut|sort|uniq|grep\s+-v)\b')
+_NODE_SECENEK_DEGERLI = {'--import', '--require', '-r', '--test-reporter', '--test-reporter-destination', '--test-name-pattern',
+                         '--test-skip-pattern', '--test-concurrency', '--test-timeout', '--loader', '--experimental-loader', '--env-file'}
+_NODE_VARSAYILAN = [r'(?:.*/)?[^/]*[._-]test\.(?:c|m)?js', r'(?:.*/)?test-[^/]*\.(?:c|m)?js', r'(?:.*/)?test\.(?:c|m)?js', r'(?:.*/)?test/.*\.(?:c|m)?js']
+
+
+def _glob_re(desen):
+    """node --test glob'u (*, **, ?, {a,b}) → düzenli ifade; '*' klasör sınırını geçmez."""
+    r, i = '', 0
+    while i < len(desen):
+        c = desen[i]
+        if desen.startswith('**/', i):
+            r, i = r + '(?:.*/)?', i + 3
+            continue
+        if desen.startswith('**', i):
+            r, i = r + '.*', i + 2
+            continue
+        if c == '*':
+            r += '[^/]*'
+        elif c == '?':
+            r += '[^/]'
+        elif c == '{':
+            j = desen.find('}', i)
+            if j < 0:
+                r += re.escape(c)
+            else:
+                r += '(?:' + '|'.join(re.escape(x) for x in desen[i + 1:j].split(',')) + ')'
+                i = j
+        else:
+            r += re.escape(c)
+        i += 1
+    return r
+
+
+def _node_test_bos(komut, F, klasor=''):
+    """`node --test` bu depoda hiç test dosyası bulmaz mı? Bulamazsa 0 testle yeşil çıkar (Node 22+). Eşleşmeyen glob ya da
+    argümansız --test ve varsayılan desenlere uyan dosya yok. Çalışma klasörü bilinmeyebilir: desen herhangi bir alt klasörden
+    eşleşiyorsa eşleşmiş sayılır (yanlış alarm yerine kaçırma)."""
+    m = re.search(r'\bnode\s+((?:\S+\s+)*?)--test(?:\s|$)(.*)', komut)
+    if not m or '--test-' in m.group(1):
+        return None
+    belirtec, atla, globlar, arguman = re.split(r'\s+', re.split(r'\s(?:&&|\|\||;|\|)\s|[;|]', m.group(2))[0].strip()), False, [], False
+    for t in belirtec:
+        if not t:
+            continue
+        if atla:
+            atla = False
+            continue
+        if t.startswith('-'):
+            atla = t in _NODE_SECENEK_DEGERLI
+            continue
+        if t.startswith('$'):
+            return None   # değişkenle verilen yol: denetlenemez
+        arguman = True
+        t = t.strip('"\'')
+        if any(c in t for c in '*?{'):
+            globlar.append(t)
+    adaylar = [f for f in F if not f.startswith(ATLA) and 'node_modules/' not in f]
+    if not arguman:
+        return None if any(re.fullmatch(d, f) for d in _NODE_VARSAYILAN for f in adaylar) else 'argümansız `node --test` hiç test dosyası bulmuyor'
+    for g in globlar:
+        g = os.path.normpath(os.path.join(klasor, g)) if klasor else g
+        g = re.sub(r'^(\./)+', '', g)
+        if g.startswith('../'):
+            g = re.sub(r'^(\.\./)+', '', g)
+        if not any(re.fullmatch(r'(?:.*/)?' + _glob_re(g), f) for f in adaylar):
+            return f'`node --test {g}` deseni hiçbir dosyaya uymuyor'
+    return None
+
+
+def _run_bloklari(t):
+    """İş akışındaki run: blokları: (ilk satır no, metin, adımda/işte/iş akışında shell: var mı)."""
+    satir = t.split('\n')
+    genel_kabuk = False   # iş akışı ya da iş düzeyinde defaults: run: shell:
+    for i, s in enumerate(satir):
+        if re.match(r'^ *defaults:\s*$', s):
+            g = len(s) - len(s.lstrip())
+            for s2 in satir[i + 1:]:
+                if s2.strip() and len(s2) - len(s2.lstrip()) <= g:
+                    break
+                genel_kabuk = genel_kabuk or bool(re.match(r'^\s*shell:', s2))
+    out = []
+    for i, s in enumerate(satir):
+        m = re.match(r'^(\s*)(-\s+)?run:\s*(.*)$', s)
+        if not m:
+            continue
+        girinti = len(m.group(1)) + len(m.group(2) or '')
+        if m.group(3).strip() in ('|', '>', '|-', '>-', '|+'):
+            govde = []
+            for s2 in satir[i + 1:]:
+                if s2.strip() and len(s2) - len(s2.lstrip()) <= girinti:
+                    break
+                govde.append(s2)
+            metin = '\n'.join(govde)
+        else:
+            metin = m.group(3)
+        # Adımın sınırları: geriye "- " ile başlayan satıra, ileriye bir sonraki adıma kadar
+        bas = i
+        while bas > 0 and not re.match(r'^\s*-\s', satir[bas]):
+            bas -= 1
+        adim_gir = len(satir[bas]) - len(satir[bas].lstrip())
+        son = i + 1
+        while son < len(satir) and not (satir[son].strip() and len(satir[son]) - len(satir[son].lstrip()) <= adim_gir):
+            son += 1
+        kabuk = genel_kabuk or any(re.match(r'^\s*shell:', x) for x in satir[bas:son])
+        out.append((i + 1, metin, kabuk))
+    return out
+
+
+def _kod_dosyasi_kosullu(metin):
+    """`[ -f kod.txt ] && [ "$(cat kod.txt)" != 0 ]`: dosya yazılmadıysa (düşen alt kabuk) koşul yanlış, denetim geçer."""
+    return [m for m in re.finditer(r'\[\s+-[fse]\s+("?)([^\s"\]]+)\1\s*\]\s*&&\s*\[\s*"?\$\(\s*cat\s+"?([^\s")]+)', metin) if m.group(2) == m.group(3)]
+
+
+def sessiz_yesil(F, oku_):
+    """CI'ın kanıtsız yeşil kalabileceği kesin biçimler: [(mesaj, yer)]. Ayrıntı yukarıdaki açıklamada ve test_tara.py SessizYesil."""
+    out = []
+
+    def ekle(mesaj, yer, ornek):
+        ornek = re.sub(r'\s+', ' ', ornek.strip())[:90]
+        out.append((f'{mesaj}: `{ornek}`', yer))
+
+    for f in F:
+        if f.startswith(ATLA) or 'node_modules/' in f:
+            continue
+        is_akisi = f.startswith('.github/workflows/') and f.endswith(('.yml', '.yaml'))
+        kabuk = f.endswith('.sh')
+        paket = os.path.basename(f) == 'package.json'
+        betik = f.endswith(('.mjs', '.cjs', '.js', '.py')) and bool(re.search(r'(^|/)(tools|scripts|araclar|tests?|testler)/', f)) \
+            and not f.endswith('.min.js') and not TEST_DOSYASI.search(f) and not f.startswith('araclar/guvenlik/')
+        if not (is_akisi or kabuk or paket or betik):
+            continue
+        t = oku_(f)
+        # 6) Denetim betiği kanıtı bulamayınca "atlandı" deyip 0 ile çıkıyor (Duruş/İngilizce/Sırdaş sw-kontrol.mjs: taban
+        # commit bulunamazsa önbellek adı denetimi atlanıyordu). Kanıt yoksa denetim kırmızı biter.
+        if (betik or kabuk) and re.search(r'atlan|skipp', t, re.I):
+            for s in t.split('\n'):
+                if re.search(r'(denetim|kontrol|test|check)\w*\W[^\n]{0,30}(atland|atlanıyor|atlanacak|skipped|skipping)', s, re.I) \
+                        and re.search(r'process\.exit\(\s*0\s*\)|sys\.exit\(\s*0?\s*\)|\bexit\s+0\b|\breturn\s+0\s*$', s):
+                    ekle('Denetim kanıtı bulamayınca "atlandı" deyip 0 ile çıkıyor: kanıt yoksa kırmızı bitmeli', f, s)
+        if betik:
+            continue
+        if is_akisi:
+            for no, metin, kabuk_var in _run_bloklari(t):
+                arti_e = not re.search(r'^\s*set\s+\+e\b', metin, re.M)
+                for s in metin.split('\n'):
+                    if re.match(r'\s*#', s):
+                        continue
+                    # 1) Varsayılan kabuk (bash -e, pipefail YOK): "test | tee log" testin çıkış kodunu yutar
+                    if not kabuk_var and _BORU_SOL.search(s) and not re.search(r'pipefail|PIPESTATUS', metin):
+                        ekle("Boru hattı denetimin çıkış kodunu yutuyor (Actions varsayılan kabuğunda pipefail yok): `set -o pipefail` yaz", f, s)
+                    # 2) Test/denetim komutu || true: başarısızlık hiç görünmez
+                    if re.search(_TEST_KOMUTU + r'[^|#]*\|\|\s*(?:true\b|:\s*(?:$|[;#)])|exit\s+0\b|echo\b)', s) and not re.search(r'\|\|\s*\w+=\$\?', s):
+                        ekle('Test/denetim komutunun hatası `|| true` ile yutuluyor', f, s)
+                    # 3) set -e altında $? dosyaya: komut düşerse bu satır koşmaz, kod dosyası hiç yazılmaz
+                    if arti_e and re.search(r'echo\s+"?\$\?"?\s*>', s):
+                        ekle('`set -e` altında `echo $? >`: komut düşerse kod dosyası yazılmaz; `kod=0; komut || kod=$?` kullan', f, s)
+                    r = _node_test_bos(s, F)
+                    if r:
+                        ekle(f'{r}: 0 testle yeşil geçer', f, s)
+                for m in _kod_dosyasi_kosullu(metin):
+                    ekle('Kod dosyası yoksa denetim sessizce geçiyor: dosyanın yokluğu da hata sayılmalı', f, m.group(0))
+            # 4) İş düzeyinde continue-on-error: true her sonucu yeşil yapar; adım düzeyindeyse sonra sonucu okuyan adım olmalı
+            for m in re.finditer(r'^( *)(?:- +)?continue-on-error:\s*true\b', t, re.M):
+                gir = len(m.group(1))
+                kalan = t[m.end():]
+                is_sonu = re.search(r'^ {0,2}\S', kalan, re.M)   # sonraki iş (2 boşluk) ya da üst düzey anahtar
+                govde = kalan[:is_sonu.start()] if is_sonu else kalan
+                if gir <= 4:
+                    ekle('İş düzeyinde `continue-on-error: true`: iş ne olursa olsun yeşil', f, m.group(0))
+                elif not re.search(r'\b(always|failure)\(\)|\.outcome\b|\.conclusion\b', govde):
+                    ekle('Adım `continue-on-error: true` ama sonra sonucunu okuyan (always()/outcome) adım yok', f, m.group(0))
+            # 5) PR'da github.event.before önceki itmedir (taban değil): denetim yalnız son itmeye bakar, zorla itmede taban kaybolur
+            for m in re.finditer(r'github\.event\.before\s*\|\|\s*github\.event\.pull_request\.base\.sha', t):
+                ekle("PR'da `github.event.before` önceki itmedir, taban değil: önce `github.event.pull_request.base.sha` yaz", f, m.group(0))
+        if kabuk:
+            if re.search(r'^\s*set\s+-[a-z]*e', t, re.M) and not re.search(r'^\s*set\s+\+e\b', t, re.M):
+                for s in t.split('\n'):
+                    if not re.match(r'\s*#', s) and re.search(r'echo\s+"?\$\?"?\s*>', s):
+                        ekle('`set -e` altında `echo $? >`: komut düşerse kod dosyası yazılmaz; `kod=0; komut || kod=$?` kullan', f, s)
+            for m in _kod_dosyasi_kosullu(t):
+                ekle('Kod dosyası yoksa denetim sessizce geçiyor: dosyanın yokluğu da hata sayılmalı', f, m.group(0))
+        if paket:
+            try:
+                betikler = (json.loads(t) or {}).get('scripts') or {}
+            except ValueError:
+                betikler = {}
+            for ad, komut in betikler.items():
+                if not isinstance(komut, str):
+                    continue
+                if re.search(r'--passWithNoTests|--pass-with-no-tests', komut):
+                    ekle('Test koşucusu 0 testle geçecek biçimde ayarlı (passWithNoTests)', f, f'{ad}: {komut}')
+                r = _node_test_bos(komut, F, os.path.dirname(f))
+                if r:
+                    ekle(f'{r}: 0 testle yeşil geçer', f, f'{ad}: {komut}')
+        if is_akisi and re.search(r'--passWithNoTests|--pass-with-no-tests', t):
+            ekle('Test koşucusu 0 testle geçecek biçimde ayarlı (passWithNoTests)', f, 'passWithNoTests')
+    return out
+
+
 def istisna_mi(depo, kural, yer, bugun=None):
     """Bitiş tarihi ('bitis') olan istisna yalnız o güne kadar geçerlidir; tarihi geçince kural yeniden bulgu verir ve
     raporda 'süresi dolan istisna' satırı çıkar. Böylece kabul edilen her risk belli aralıkla yeniden değerlendirilir."""
@@ -482,6 +688,9 @@ def tara(d, audit=False):
         for c in re.findall(r'^\s*-\s*cron:\s*([\'"][^\'"]+[\'"])\s*$', t, re.M):
             if c.strip('\'"') != '*/10 * * * *':
                 b('düşük', 'cron-saat', f'cron {c} için yerel saat notu yok (ör. # 07:37 TR); Actions cron UTC çalışır', wf)
+
+    for mesaj, yer in sessiz_yesil(F, lambda f: oku(os.path.join(d, f))):
+        b('orta', 'sessiz-yesil', mesaj, yer)
 
     # --- Windows betikleri (hata defteri: ".cmd dosyasında Türkçe harfli yol", "PowerShell 5.1 Brotli'li sayfayı okuyamadı")
     for f in F:
