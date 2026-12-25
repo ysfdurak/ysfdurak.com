@@ -83,6 +83,22 @@ jobs:
         working-directory: sunucu/olcum
         run: npm ci && npm test
 
+  rehber-libreoffice:
+    # Rehber formlarının formülleri gerçek hesapla (LibreOffice) denetlenir. Kontrol işinde LibreOffice yok, sınıf orada atlanır;
+    # burada LIBREOFFICE_SART=1 atlamayı hataya çevirir (25 Aralık 2026: sınıf CI'da hiç koşmuyordu, iş yeşil görünüyordu).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: LibreOffice Calc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-calc
+      - name: Rehber formları LibreOffice ile hesaplanır
+        env:
+          LIBREOFFICE_SART: '1'
+        run: |
+          pip install --quiet openpyxl
+          python3 -m unittest -v scripts/test_rehber_formlari.py
+
   defter-depolar:
     # Hata defterinin depolar arası denetimi (19 Aralık 2026): korumadaki test projenin CI'ında koşuyor mu, düzeltmeyi
     # gösteren PR ana dala girmiş mi. Bütün depolar sığ klonlanır (~2 dk); bugünkü aykırılıklar tools/hata-defteri-taban.json'da.
@@ -122,6 +138,8 @@ jobs:
           (cd dist && python3 -m http.server 8790 --bind 127.0.0.1 > /dev/null 2>&1 &)
           sleep 1
           python3 sablonlar/ekran-testleri/ekran_testleri.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json
+      - name: Sitenin zaman matrisi (38 an × ekran listesi; ay/yıl sonu, gece yarısı, vardiya, boş dönem, Türkiye saati)
+        run: python3 sablonlar/ekran-testleri/zaman_matrisi.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json
       - name: Ölçüm betiği tarayıcı hatası yakalama (gerçek Chromium)
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
@@ -140,7 +158,7 @@ jobs:
       - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/onizleme/test_tikla.py
       - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium; kayma sınavı test_ekran_testleri.py'de)
-        run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py
+        run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py sablonlar/ekran-testleri/test_zaman_matrisi.py
       - name: İngilizce demo adları (Python ve Node aynı sonucu verir)
         run: python3 -m unittest sablonlar/evren/test_adlar_en.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)

@@ -219,6 +219,27 @@ def kurum_kipi_prsiz(envanter, depo_klasoru):
     return sonuc
 
 
+def zamansiz(envanter, depo_klasoru):
+    """Ekran testi ayarı olup zaman matrisi (…/ekran/zaman_matrisi.py, ortak şablon sablonlar/ekran-testleri/zaman_matrisi.py)
+    girmemiş ya da ayarında `"yok": {"zaman": …}` gerekçesi olmayan depolar; yalnız listelenir. Neden (25 Aralık 2026): PR testleri
+    sabit saatte ve dolu veriyle koşuyor, kullanıcı ve gece testi gerçek saatte: Kıvılcım'ın günün karışımı 60 günün 30'unda,
+    Arıza Defteri'nin "son 24 saat" panosu kayıpsız günde bozuldu, ikisi de PR'da görünmedi. Projelere sırayla giriyor."""
+    out = []
+    for d in envanter:
+        kok = os.path.join(depo_klasoru, d)
+        e = os.path.isdir(kok) and ekran_yolu(kok)
+        if not e:
+            continue
+        try:
+            yok = json.load(open(os.path.join(kok, e), encoding="utf-8")).get("yok", {})
+        except (OSError, ValueError):
+            yok = {}
+        sablon = os.path.exists(os.path.join(kok, "sablonlar", "ekran-testleri", "zaman_matrisi.py"))   # site şablondan koşar
+        if "zaman" not in yok and not sablon and not os.path.exists(os.path.join(kok, os.path.dirname(e), "zaman_matrisi.py")):
+            out.append(d)
+    return out
+
+
 def gercek_verisiz(envanter, klasor=None):
     """Gerçek veriyle sınama kaydı olmayan depolar (docs/GERCEK_VERI.md). Henüz bulgu değil, bekleyen listesi."""
     klasor = klasor or os.path.join(KOK, "on-test", "gercek-veri")
@@ -245,6 +266,7 @@ def main():
         for d, neden in kurumsuz:
             print(f"  - {d}: {neden}")
         print()
+        print(f"Zaman matrisi testi (…/ekran/zaman_matrisi.py) olmayan depolar: {', '.join(zamansiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
         return 0

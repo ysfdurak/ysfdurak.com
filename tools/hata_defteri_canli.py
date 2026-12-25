@@ -29,6 +29,12 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(KOK, 'tools', 'hata-defteri-taban.json')
 SAHIP = 'ysfdurak'
 TAKMA = {'ortak': 'ysfdurak.com', 'claude-ortami': 'ysfdurak.com', 'sentetik': 'sentetik-veri-atolyesi'}
+# Kayıtlarda geçen kısa adlar: "Pusula #104" satırdaki projeye aittir, kaydın projesine değil (25 Aralık 2026).
+KISA = {'arıza defteri': 'ariza-defteri', 'nabız analiz': 'nabiz-analiz', 'nabız': 'nabiz', 'pusula': 'pusula-is-takip', 'destek merkezi': 'destek-merkezi',
+        'destek': 'destek-merkezi', 'diyalog atölyesi': 'diyalog-atolyesi', 'diyalog': 'diyalog-atolyesi', 'teşvik': 'tesvik-laboratuvari', 'aday': 'aday_atolyesi',
+        'bütçe': 'butce-sapmasi-rapor-otomasyonu', 'butce': 'butce-sapmasi-rapor-otomasyonu', 'wdl': 'warehouse-decision-lab', 'kıvılcım': 'kivilcim-zihin-oyunlari',
+        'ivme': 'ivme-oneri-kaizen', 'i̇vme': 'ivme-oneri-kaizen', 'termin': 'termin-olasiligi', 'sorgu haritası': 'sorgu-haritasi', 'kıyas': 'kiyas', 'sırdaş': 'sirdas',
+        'duruş': 'durus-ergonomi', 'unite': 'unite-atolyesi', 'ünite': 'unite-atolyesi', 'video iş etüdü': 'video-zaman-etudu', 'ölçü eleği': 'measure-sieve'}
 TESTVARI = re.compile(r'(^|/)(tests?|__tests__|e2e|Checks)/|(^|/)test_[^/]*$|_test\.[a-z]+$|\.(test|spec)\.[a-z]+$|(^|/)ekran\.json$|SelfTest\.cs$', re.I)
 YOL = re.compile(r'^[\w.@-]+(/[\w.@-]+)*\.(py|js|mjs|cjs|ts|tsx|sh|json|ps1|cs)$')
 YAPILMADI = re.compile(r'^\s*(yapılmadı|bilinçli ertelendi|ertelendi|düzeltilmedi|yok\b|karar bekliyor|kullanıcı kararı)', re.I)
@@ -293,12 +299,14 @@ def duzeltme_atiflari(duzeltme, proje, depolar):
         if dd:
             sonuc.append((dd, 'pr', int(n)))
     def adli(m):   # "kesit-istatistik PR #44", "kesit-powerbi PR #95 ve #96": numara satırdaki depoya aittir, kaydın projesine değil
-        dd = depo_adi(m.group(1), depolar)
+        ad = m.group(1).replace('İ', 'i').lower()
+        dd = depo_adi(m.group(1), depolar) or next((x for x in depolar if x.lower() == ad), None) or depo_adi(KISA.get(ad, ''), depolar)
         if not dd:
             return m.group(0)
         sonuc.extend((dd, 'pr', int(n)) for n in re.findall(r'#(\d+)', m.group(2)))
         return ''
-    temiz2 = re.sub(r'(?<![\w/.-])([\w.-]+)\s+PR((?:\s*(?:,|ve)?\s*#\d+\b)+)', adli, re.sub(r'[\w.-]+#\d+', '', temiz))
+    kisa = '|'.join(sorted(map(re.escape, KISA), key=len, reverse=True))
+    temiz2 = re.sub(rf'(?<![\w/.-])((?i:{kisa})|[\w.-]+)\s+(?:PR)?((?:\s*(?:,|ve)?\s*#\d+\b)+)', adli, re.sub(r'[\w.-]+#\d+', '', temiz))
     for n in re.findall(r'(?:\bPR\s*|(?<![\w.#-]))#(\d+)\b', temiz2):
         if len(tek) == 1:
             sonuc.append((tek[0], 'pr', int(n)))
@@ -309,13 +317,23 @@ def duzeltme_atiflari(duzeltme, proje, depolar):
     return list(dict.fromkeys(sonuc))
 
 
+# Sürüm düzeni (24 Aralık 2026): acil olmayan düzeltme projenin tek taslak "Sıradaki sürüm" PR'ında birikir. Defter kaydı o
+# PR'ı gösterince düzeltme bilerek bekliyordur: 'sirada' kırmızı sayılmaz. PR birleşmeden kapanırsa 'kapandi' yine kırmızı.
+# 25 Aralık 2026: Emanet kaydı emanet#102'yi gösterdiği için ortak şablon PR'ı (#693) defter-depolar'da takıldı.
+SIRADAKI = 'Sıradaki sürüm'
+
+
+def _acik_durum(taslak, baslik):
+    return 'sirada' if taslak and (baslik or '').strip().startswith(SIRADAKI) else 'acik'
+
+
 def atif_durumu(depo, tur, deger, onbellek):
-    """'birlesti' | 'acik' | 'kapandi' | None (bakılamadı)."""
+    """'birlesti' | 'acik' | 'sirada' (taslak Sıradaki sürüm PR'ı) | 'kapandi' | None (bakılamadı)."""
     k = (depo, tur, deger)
     if k not in onbellek:
         if tur == 'pr':
             v = api(f'/repos/{SAHIP}/{depo}/pulls/{deger}')
-            onbellek[k] = None if not v else 'pr-degil' if v.get('_yok') else 'birlesti' if v.get('merged_at') else 'acik' if v.get('state') == 'open' else 'kapandi'
+            onbellek[k] = None if not v else 'pr-degil' if v.get('_yok') else 'birlesti' if v.get('merged_at') else _acik_durum(v.get('draft'), v.get('title')) if v.get('state') == 'open' else 'kapandi'
         else:
             v = api(f'/repos/{SAHIP}/{depo}/pulls?head={SAHIP}:{deger}&state=all&per_page=20')
             if v is None or isinstance(v, dict) or not v:   # o adla PR yok (dal başka adla gönderilmiş olabilir): bakılamadı
@@ -323,7 +341,8 @@ def atif_durumu(depo, tur, deger, onbellek):
             elif any(p.get('merged_at') for p in v):
                 onbellek[k] = 'birlesti'
             else:
-                onbellek[k] = 'acik' if any(p.get('state') == 'open' for p in v) else 'kapandi'
+                acik = [p for p in v if p.get('state') == 'open']
+                onbellek[k] = (_acik_durum(acik[0].get('draft'), acik[0].get('title')) if acik else 'kapandi')
     return onbellek[k]
 
 
@@ -334,14 +353,18 @@ def onden_doldur(atiflar, onbellek, sorgula=None):
     pr = sorted({(d, n) for d, tur, n in atiflar if tur == 'pr'})
     for i in range(0, len(pr), 100):
         dilim = pr[i:i + 100]
-        govde = ' '.join(f'a{j}: repository(owner: "{SAHIP}", name: "{d}") {{ pullRequest(number: {n}) {{ state }} }}' for j, (d, n) in enumerate(dilim))
+        govde = ' '.join(f'a{j}: repository(owner: "{SAHIP}", name: "{d}") {{ pullRequest(number: {n}) {{ state isDraft title }} }}' for j, (d, n) in enumerate(dilim))
         veri = ((sorgula or graphql)('{ ' + govde + ' }') or {}).get('data')
         if not veri:
             return
         for j, (d, n) in enumerate(dilim):
             depo = veri.get(f'a{j}')
-            durum = ((depo or {}).get('pullRequest') or {}).get('state')
-            onbellek[(d, 'pr', n)] = None if depo is None else {'MERGED': 'birlesti', 'OPEN': 'acik', 'CLOSED': 'kapandi'}.get(durum, 'pr-degil')
+            pr_ = (depo or {}).get('pullRequest') or {}
+            durum = pr_.get('state')
+            if durum == 'OPEN':
+                onbellek[(d, 'pr', n)] = _acik_durum(pr_.get('isDraft'), pr_.get('title'))
+                continue
+            onbellek[(d, 'pr', n)] = None if depo is None else {'MERGED': 'birlesti', 'CLOSED': 'kapandi'}.get(durum, 'pr-degil')
 
 
 def graphql(sorgu):
@@ -385,7 +408,7 @@ def denetle(metin, depolar, getir, durum):
             if s is None:
                 bakilamadi.add(d)
                 continue
-            if s == 'pr-degil':   # "#1563" gibi PR olmayan numara (çağrı no): atıf sayılmaz
+            if s in ('pr-degil', 'sirada'):   # "#1563" gibi çağrı no; ya da düzeltme Sıradaki sürüm PR'ında bilerek bekliyor
                 continue
             bakilan += 1
             if s != 'birlesti':

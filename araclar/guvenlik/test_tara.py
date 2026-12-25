@@ -807,3 +807,79 @@ class SentetikDemo(unittest.TestCase):
         k = kurallar({'Web/js/app.min.js': buyuk})
         self.assertLess(time.time() - t, 20)
         self.assertFalse({x for x in k if x[0] == 'sentetik-demo'})
+
+
+class SessizYesil(unittest.TestCase):
+    """Hata defteri "Denetim kanıtını bulamayınca yeşil kalıyordu" (25 Aralık 2026): Pusula sunucuda.sh ve ortak yük testi
+    calistir.sh'de set -e altında arka plan alt kabuğu düşünce kod dosyası yazılmadı, sınır "dosya varsa bak" dediği için
+    iş yeşil kaldı. Her biçimde: eski hâli bulgu, düzeltilmiş hâli temiz."""
+
+    def bul(self, dosyalar):
+        return [(y, m) for m, y in tara.sessiz_yesil(list(dosyalar), lambda f: dosyalar[f])]
+
+    def is_akisi(self, govde, adim_ek=''):
+        return {'.github/workflows/ci.yml': 'name: ci\non: [pull_request]\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n'
+                '    steps:\n      - uses: actions/checkout@v7\n      - name: Denetim\n' + adim_ek + '        run: |\n'
+                + ''.join(f'          {s}\n' for s in govde.split('\n'))}
+
+    def test_set_e_altinda_arka_plan_kod_dosyasi(self):
+        eski = 'set -euo pipefail\n( node ajan.mjs > "$OUT/ajan.txt" 2>&1; echo $? > "$OUT/ajan-kod.txt" ) &\nwait\n'
+        yeni = 'set -euo pipefail\n( kod=0; node ajan.mjs > "$OUT/ajan.txt" 2>&1 || kod=$?\n  echo "$kod" > "$OUT/ajan-kod.txt" ) &\nwait\n'
+        self.assertTrue(self.bul({'tools/sunucuda.sh': eski}))
+        self.assertFalse(self.bul({'tools/sunucuda.sh': yeni}))
+        self.assertFalse(self.bul({'tools/a.sh': 'set +e\nnode x; echo $? > k.txt\n'}), 'set -e yoksa $? doğru okunur')
+        self.assertTrue(self.bul(self.is_akisi('node ajan.mjs > a.txt\necho $? > kod.txt')), 'Actions kabuğu da bash -e')
+
+    def test_kod_dosyasi_varsa_bak(self):
+        eski = 'if [ -f sonuc/ajan-kod.txt ] && [ "$(cat sonuc/ajan-kod.txt)" != 0 ]; then exit 1; fi'
+        yeni = 'kod=$(cat sonuc/ajan-kod.txt 2>/dev/null || echo yok); [ "$kod" = 0 ] || { echo "::error::ajan kodu: $kod"; exit 1; }'
+        self.assertTrue(self.bul(self.is_akisi(eski)))
+        self.assertTrue(self.bul({'tools/sinir.sh': 'set -eu\n' + eski + '\n'}))
+        self.assertFalse(self.bul(self.is_akisi(yeni)))
+
+    def test_boru_hatti_cikis_kodunu_yutar(self):
+        self.assertTrue(self.bul(self.is_akisi('python3 tests/test_api.py | tee test.log')))
+        self.assertTrue(self.bul(self.is_akisi('cd tools && node build.mjs | tee /tmp/derleme.txt')))
+        self.assertFalse(self.bul(self.is_akisi('set -o pipefail\npython3 tests/test_api.py | tee test.log')))
+        self.assertFalse(self.bul(self.is_akisi('python3 tests/test_api.py | tee test.log', '        shell: bash\n')), 'shell: bash = -eo pipefail')
+        self.assertFalse(self.bul(self.is_akisi('docker logs x 2>&1 | tail -20\ngrep -c a b.txt | head -1\nnode a.mjs || x=$(cat k | head -1)')))
+
+    def test_test_komutu_or_true(self):
+        for s in ('npm test || true', 'python3 -m pytest -q || :', 'node --test tests/a.test.mjs || exit 0', 'bash tools/kontrol.sh || echo uyarı'):
+            self.assertTrue(self.bul(self.is_akisi(s)), s)
+        for s in ('tail -n 40 ekran.log || true', "grep -E '^(BULGU|ÖZET)' sonuc.txt >> \"$GITHUB_STEP_SUMMARY\" || true",
+                  'kod=0; npm test || kod=$?', 'pkill -f "wrangler.js dev" || true'):
+            self.assertFalse(self.bul(self.is_akisi(s)), s)
+
+    def test_continue_on_error(self):
+        is_duzeyi = {'.github/workflows/a.yml': 'jobs:\n  t:\n    runs-on: x\n    continue-on-error: true\n    steps:\n      - run: npm test\n'}
+        self.assertTrue(self.bul(is_duzeyi))
+        sonra_okunmaz = {'.github/workflows/a.yml': 'jobs:\n  t:\n    runs-on: x\n    steps:\n      - name: Yük\n        continue-on-error: true\n'
+                         '        run: k6 run a.js\n      - run: echo bitti\n'}
+        self.assertTrue(self.bul(sonra_okunmaz))
+        sonra_okunur = {'.github/workflows/a.yml': sonra_okunmaz['.github/workflows/a.yml'] + '      - name: Sınır\n        if: always()\n        run: node sinir.mjs k6.json\n'}
+        self.assertFalse(self.bul(sonra_okunur))
+
+    def test_node_test_hic_dosya_bulmaz(self):
+        F = {'tests/a.test.mjs': '', 'mcp/sunucu.test.mjs': ''}
+        self.assertTrue(self.bul({**F, 'package.json': '{"scripts": {"test": "node --test test/*.test.mjs"}}'}), 'test/ yok, tests/ var')
+        self.assertFalse(self.bul({**F, 'package.json': '{"scripts": {"test": "node --test tests/*.test.mjs"}}'}))
+        self.assertFalse(self.bul({**F, 'mcp/package.json': '{"scripts": {"test": "node --test ../tests/*.test.mjs"}}'}))
+        self.assertFalse(self.bul({**F, 'package.json': '{"scripts": {"test": "node --import ./a.mjs --test"}}'}), 'varsayılan desen eşleşiyor')
+        self.assertTrue(self.bul({'src/a.mjs': '', 'package.json': '{"scripts": {"test": "node --test"}}'}))
+        self.assertTrue(self.bul({**F, **self.is_akisi('node --test "spec/**/*.test.mjs"')}))
+        self.assertTrue(self.bul({'package.json': '{"scripts": {"test": "vitest run --passWithNoTests"}}'}))
+
+    def test_pr_tabani_once_gelmeli(self):
+        self.assertTrue(self.bul(self.is_akisi('node tools/sw-kontrol.mjs "${{ github.event.before || github.event.pull_request.base.sha }}"')))
+        self.assertFalse(self.bul(self.is_akisi('node tools/sw-kontrol.mjs "${{ github.event.pull_request.base.sha || github.event.before }}"')))
+
+    def test_kanit_yoksa_atlandi_deyip_gecmek(self):
+        eski = "catch { console.log(`Taban commit (${base}) bulunamadı; denetim atlandı.`); process.exit(0); }\n"
+        yeni = "catch { console.error(`Taban commit (${base}) bulunamadı: denetim yapılamadı.`); process.exit(1); }\n"
+        self.assertTrue(self.bul({'tools/sw-kontrol.mjs': eski}))
+        self.assertFalse(self.bul({'tools/sw-kontrol.mjs': yeni}))
+        self.assertFalse(self.bul({'tools/surum.sh': 'echo "Yeni sürüm yok; yayın atlandı."; exit 0\n'}), 'yayın atlamak denetim değil')
+
+    def test_tara_bulguyu_orta_onemle_yazar(self):
+        self.assertIn(('sessiz-yesil', 'tools/sunucuda.sh'), kurallar({'tools/sunucuda.sh': 'set -e\n( node a; echo $? > k ) &\n'}))
