@@ -151,6 +151,10 @@ Adımlar: `tikla`, `yaz: [seçici, değer]`, `sec: [seçici, değer]`, `isaretle
   `"yok": {"iki_sekme": "veri sunucuda, her kayıt tek iş"}` yazar. Sınavı: `test_iki_sekme.py`.
 - **Ekran gerçekten açıldı mı:** giriş ya da deneme alanı isteyen uygulamada `hazirla`, beklenen öğe yoksa `throw new Error(...)` ile durur.
   Aralık 2026: Zimmet'te saatlik alan sınırı dolunca dört ekran yerine karşılama sayfası denetlendi ve "0 bulgu" yazdı.
+- **Sayfa hatası her bölümde:** denetimlerin açtığı her sayfada yakalanmamış JS hatası (pageerror) `[sayfa-hatasi]` bulgusudur.
+  Bilinen ve kabul edilen hata `"sayfa_hatasi_yoksay": ["düzenli ifade"]` ile geçilir. 25 Aralık 2026: Kıvılcım'da açılış günün
+  karışımı Sözel alana denk geldiği günlerde hata veriyordu; araç sayfayı on bir denetimde açtığı hâlde hatayı dinlemiyordu.
+  Tarihe ya da rastgeleliğe bağlı ekranı olan proje kendi testinde açılışı birden çok günle de dener (Kıvılcım `tests/konsol_test.py`).
 - **`"ortak_oturum": true`:** yalnız bakan bölümler (`duzen`, `dil`) tek deneme alanını paylaşır; sınır dolmaz, koşu kısalır.
 - **Uyarı nasıl anlaşılır:** tarayıcının balonu, `aria-invalid` ya da ekrana yeni gelen uyarı cümlesi. Yalnız `min="1"` yetmez.
 - **Kaybetmek yerine sormak da olur:** `taslak`, çıkmadan önce onay soran uygulamayı geçerli sayar.
