@@ -245,3 +245,49 @@ class Dallar(unittest.TestCase):
         self.assertEqual(self.bul('emanet=a,emanet-kurum=b', 'emanet-kurum', 'ysfdurak/emanet'), 'b')
         self.assertEqual(self.bul('emanet=a', 'kalkan', 'ysfdurak/kalkan'), '')
         self.assertEqual(self.bul('', 'emanet-kurum', 'ysfdurak/emanet'), '')
+
+
+class KayitOrtami(unittest.TestCase):
+    """23-24 Aralık 2026: calistir.sh kayıt döngüsünde her projenin kayit_env'ini ana kabukta export ediyordu; değişken
+    sonraki projelere taşındı. kalkan-kurum'un YUK_KURUM_PAROLA'sı komşu kalkan ve zimmet demo senaryolarını kurum yoluna
+    soktu, nabiz-kurum'un YUK_SITE_SIFRESI'si nabiz demoyu (#sifre bekledi): üçü de 0 adım, GEÇERSİZ ÖLÇÜM. Eski
+    calistir.sh'de kırmızı."""
+    KAYNAK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh")
+
+    def sira(self, kayitlar):
+        """kayit_ortami'yi sırayla AYNI kabukta (alt kabuksuz, en kötü durum) değerlendirir; her adımdaki YUK_ ortamını döndürür."""
+        import re
+        kaynak = open(self.KAYNAK, encoding="utf-8").read()
+        q = re.search(r"^q\(\) \{.*?\}$", kaynak, re.M).group(0)
+        fonk = re.search(r"^kayit_ortami\(\) \{.*?^\}", kaynak, re.S | re.M).group(0)
+        with tempfile.TemporaryDirectory() as t:
+            json.dump({"projeler": {
+                "kalkan": {"senaryo": "tests/yuk/senaryo.py"},
+                "kalkan-kurum": {"senaryo": "tests/yuk/senaryo.py", "kayit_env": {"YUK_KURUM_PAROLA": "p a'rola", "YUK_BILDIRIM_KODU": "k"}},
+                "nabiz-kurum": {"senaryo": "tests/yuk/senaryo.py", "kayit_env": {"YUK_SITE_SIFRESI": "s"}},
+            }}, open(os.path.join(t, "projeler.json"), "w"))
+            betik = q + "\n" + fonk + '\nfor p in "$@"; do eval "$(kayit_ortami "$p")"; echo "== $p"; env | grep "^YUK_" | sort; done'
+            cikti = subprocess.run(["bash", "-c", betik, "_", *kayitlar], env={**os.environ, "BURASI": t, "YUK_KURUM_PAROLA": "disaridan"},
+                                   capture_output=True, text=True, check=True).stdout
+        sonuc = {}
+        for parca in cikti.split("== ")[1:]:
+            ad, *satirlar = parca.strip().split("\n")
+            sonuc.setdefault(ad, []).append(dict(s.split("=", 1) for s in satirlar if s))
+        return sonuc
+
+    def test_kurum_degiskeni_komsu_senaryoya_gecmez(self):
+        s = self.sira(["kalkan-kurum", "kalkan", "nabiz-kurum", "kalkan-kurum"])
+        self.assertEqual(s["kalkan-kurum"][0], {"YUK_KURUM_PAROLA": "p a'rola", "YUK_BILDIRIM_KODU": "k"})
+        self.assertEqual(s["kalkan"][0], {}, "demo senaryosu kurum değişkeni görmemeli (dışarıdan gelen de kaldırılır)")
+        self.assertEqual(s["nabiz-kurum"][0], {"YUK_SITE_SIFRESI": "s"})
+        self.assertEqual(s["kalkan-kurum"][1], {"YUK_KURUM_PAROLA": "p a'rola", "YUK_BILDIRIM_KODU": "k"})
+
+    def test_calistir_kayit_env_yalniz_kayit_ortamiyla_ve_alt_kabukta_verir(self):
+        import re
+        kaynak = open(self.KAYNAK, encoding="utf-8").read()
+        govde = re.sub(r"^kayit_ortami\(\) \{.*?^\}", "", kaynak, flags=re.S | re.M)
+        export_satiri = [s for s in govde.splitlines() if "kayit_env" in s and "export" in s]
+        self.assertEqual(export_satiri, [], "kayit_env yalnız kayit_ortami ile verilir")
+        cagri = re.findall(r"^\s*(.*)eval \"\$\(kayit_ortami ", govde, re.M)
+        self.assertGreaterEqual(len(cagri), 2, "kayıt ve ajan kayit_ortami kullanmalı")
+        self.assertTrue(all(c.strip() == "(" for c in cagri), f"kayit_ortami alt kabukta açılmalı: {cagri}")
