@@ -29,6 +29,12 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(KOK, 'tools', 'hata-defteri-taban.json')
 SAHIP = 'ysfdurak'
 TAKMA = {'ortak': 'ysfdurak.com', 'claude-ortami': 'ysfdurak.com', 'sentetik': 'sentetik-veri-atolyesi'}
+# Kayıtlarda geçen kısa adlar: "Pusula #104" satırdaki projeye aittir, kaydın projesine değil (25 Aralık 2026).
+KISA = {'arıza defteri': 'ariza-defteri', 'nabız analiz': 'nabiz-analiz', 'nabız': 'nabiz', 'pusula': 'pusula-is-takip', 'destek merkezi': 'destek-merkezi',
+        'destek': 'destek-merkezi', 'diyalog atölyesi': 'diyalog-atolyesi', 'diyalog': 'diyalog-atolyesi', 'teşvik': 'tesvik-laboratuvari', 'aday': 'aday_atolyesi',
+        'bütçe': 'butce-sapmasi-rapor-otomasyonu', 'butce': 'butce-sapmasi-rapor-otomasyonu', 'wdl': 'warehouse-decision-lab', 'kıvılcım': 'kivilcim-zihin-oyunlari',
+        'ivme': 'ivme-oneri-kaizen', 'i̇vme': 'ivme-oneri-kaizen', 'termin': 'termin-olasiligi', 'sorgu haritası': 'sorgu-haritasi', 'kıyas': 'kiyas', 'sırdaş': 'sirdas',
+        'duruş': 'durus-ergonomi', 'unite': 'unite-atolyesi', 'ünite': 'unite-atolyesi', 'video iş etüdü': 'video-zaman-etudu', 'ölçü eleği': 'measure-sieve'}
 TESTVARI = re.compile(r'(^|/)(tests?|__tests__|e2e|Checks)/|(^|/)test_[^/]*$|_test\.[a-z]+$|\.(test|spec)\.[a-z]+$|(^|/)ekran\.json$|SelfTest\.cs$', re.I)
 YOL = re.compile(r'^[\w.@-]+(/[\w.@-]+)*\.(py|js|mjs|cjs|ts|tsx|sh|json|ps1|cs)$')
 YAPILMADI = re.compile(r'^\s*(yapılmadı|bilinçli ertelendi|ertelendi|düzeltilmedi|yok\b|karar bekliyor|kullanıcı kararı)', re.I)
@@ -293,12 +299,14 @@ def duzeltme_atiflari(duzeltme, proje, depolar):
         if dd:
             sonuc.append((dd, 'pr', int(n)))
     def adli(m):   # "kesit-istatistik PR #44", "kesit-powerbi PR #95 ve #96": numara satırdaki depoya aittir, kaydın projesine değil
-        dd = depo_adi(m.group(1), depolar)
+        ad = m.group(1).replace('İ', 'i').lower()
+        dd = depo_adi(m.group(1), depolar) or next((x for x in depolar if x.lower() == ad), None) or depo_adi(KISA.get(ad, ''), depolar)
         if not dd:
             return m.group(0)
         sonuc.extend((dd, 'pr', int(n)) for n in re.findall(r'#(\d+)', m.group(2)))
         return ''
-    temiz2 = re.sub(r'(?<![\w/.-])([\w.-]+)\s+PR((?:\s*(?:,|ve)?\s*#\d+\b)+)', adli, re.sub(r'[\w.-]+#\d+', '', temiz))
+    kisa = '|'.join(sorted(map(re.escape, KISA), key=len, reverse=True))
+    temiz2 = re.sub(rf'(?<![\w/.-])((?i:{kisa})|[\w.-]+)\s+(?:PR)?((?:\s*(?:,|ve)?\s*#\d+\b)+)', adli, re.sub(r'[\w.-]+#\d+', '', temiz))
     for n in re.findall(r'(?:\bPR\s*|(?<![\w.#-]))#(\d+)\b', temiz2):
         if len(tek) == 1:
             sonuc.append((tek[0], 'pr', int(n)))

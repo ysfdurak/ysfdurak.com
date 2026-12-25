@@ -65,6 +65,11 @@ class Duzeltme(unittest.TestCase):
         # "kesit-istatistik PR #44" kaydın projesine (kesit-excel) sayılıp o depodaki ilgisiz PR yüzünden kırmızı verdi
         b = duzeltme_atiflari('Düzeltildi (zimmet PR #40, emanet PR #95 ve #96); PR #5.', ['kesit-sql'], DEPOLAR)
         self.assertEqual(set(b), {('zimmet', 'pr', 40), ('emanet', 'pr', 95), ('emanet', 'pr', 96), ('kesit-sql', 'pr', 5)})
+        # 25 Aralık 2026: "shiftflow #52" Kıyas #52, "Pusula #104" Emanet #104 sayıldı; ilgisiz açık PR'lar her PR'ı kırmızı yaptı
+        D = DEPOLAR | {'kiyas', 'ShiftFlow', 'pusula-is-takip', 'ariza-defteri', 'nabiz'}
+        self.assertEqual(set(duzeltme_atiflari('hizalanıyor (kiyas #35, shiftflow #52).', ['kiyas'], D)), {('kiyas', 'pr', 35), ('ShiftFlow', 'pr', 52)})
+        c = duzeltme_atiflari('(Arıza Defteri #66, Nabız #91, Emanet #92); Pusula #104 ve #105 kendi sözlüğüyle. PR #7.', ['emanet'], D)
+        self.assertEqual(set(c), {('ariza-defteri', 'pr', 66), ('nabiz', 'pr', 91), ('emanet', 'pr', 92), ('pusula-is-takip', 'pr', 104), ('pusula-is-takip', 'pr', 105), ('emanet', 'pr', 7)})
         self.assertEqual(duzeltme_atiflari('Yapılmadı: karar bekliyor (#40).', ['kesit-sql'], DEPOLAR), [])
 
     def test_birlesmemis_duzeltme_kirmizi(self):
