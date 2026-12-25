@@ -134,9 +134,12 @@ class McpHataOrani(unittest.TestCase):
 class YukteHata(unittest.TestCase):
     """Emanet kurum, 21 Aralık 2026: isteklerin %11'i hata verdi, gece işi yeşil bitti."""
 
-    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu", ajan="rapor"):
+    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu", ajan="rapor", io_full=None):
         with tempfile.TemporaryDirectory() as t:
             os.mkdir(os.path.join(t, proje))
+            if io_full is not None:
+                open(os.path.join(t, "baski.csv"), "w").write("zaman,cpu_some10,mem_some10,mem_full10,io_some10,io_full10,dirty_mb,writeback_mb,file_mb,anon_mb\n"
+                                                             f"1,0.1,0,0,1.0,1.0,0,0,50,200\n2,0.2,0,0,{io_full},{io_full},20,0,120,317\n")
             os.mkdir(os.path.join(t, "ajan"))
             json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": p95, "p99_ms": p95 + 1, "hata": int(oran * 1000), "hata_orani": oran, "uclar": uclar or {}},
                       open(os.path.join(t, proje, "oynat.json"), "w"))
@@ -179,6 +182,14 @@ class YukteHata(unittest.TestCase):
         self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", **yavas), [])
         self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", kip="tek", **yavas), ["hatali-emanet.txt"])
         self.assertEqual(self.isaretler(0, proje="emanet-kurum", hedef="emanet-kurum", **yavas), ["hatali-emanet-kurum.txt"])
+
+    def test_tek_kipte_disk_beklemesi_kirmizi(self):
+        """Zimmet, 25 Aralık 2026: aynı kod bir koşuda p95 24 ms (io_full 6), ötekinde 700 ms (24). Kalkan tek kip 24 Aralık:
+        io_full 28, p95 232 ms, iş yeşildi. Sağlıklı tek kip koşularında en çok 6."""
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=23.8), ["hatali-termin.txt"])
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=6.2), [], "sağlıklı koşu (en çok 6) kırmızı değil")
+        self.assertEqual(self.isaretler(0, kip="tek"), [], "baskı kaydı yoksa (eski koşu) işaret yok")
+        self.assertEqual(self.isaretler(0, io_full=31.5), [], "komşu kipinde disk paylaşılır: not olur, kırmızı değil")
 
     def test_esik_alti_sistematik_hata_kirmizi(self):
         """Nabız kurum, 17-23 Aralık 2026: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece eşik altında kaldı."""

@@ -16,6 +16,13 @@ P95_SINIRI = int(os.environ.get("YUK_P95_SINIRI", "800"))  # ms; sabah kontrolü
 # kaydı temizse canlı sorun sayılmaz. p95 kuralı da bunu izler: orada yavaşlık not olarak yazılır, işi kırmızı yapmaz
 # (24 Aralık 2026: Emanet demo komşu 5 sn; tek kip 72 ms, kurum komşu 96 ms; canlıda kopya sınırı 300, testte 5000).
 ALAN_SINIRLARI = {"DEMO_MAX", "DEMO_GUEST_MAX", "DEMO_AZAMI_ALAN", "EMANET_ZIYARETCI_EN_FAZLA"}
+# Disk beklemesi (hedef kabın cgroup PSI'si, io full avg10, %): sürecin bütün iş parçacıkları diski bekliyor. 25 Aralık 2026:
+# Zimmet aynı kodla bir koşuda p95 24 ms (io_full en çok 6), ötekinde 700 ms ve yüzlerce düşen bağlantı (24-32) verdi; kabın
+# bellek sınırında demo dosyalarının sayfaları önbellekten düşüp diskten okunuyordu. Kalkan tek kip 24 Aralık: io_full 28,
+# p95 232 ms, iş yeşil bitti. Sağlıklı tek kip koşularında en çok 6 (22-25 Aralık, 17 proje). Yüksek disk beklemesi p95
+# eşiği aşılmadan da "sınırda" demektir: aynı kod bir sonraki koşuda çöker. Tek kipte kırmızı; komşu kipinde diski komşular
+# da kullandığı için not.
+IO_FULL_SINIRI = float(os.environ.get("YUK_IO_FULL_SINIRI", "10"))
 
 S = Path(os.environ["SONUC"])
 proj = json.load(open(Path(os.environ["BURASI"]) / "projeler.json"))["projeler"]
@@ -114,6 +121,19 @@ for p in yuklu:
         elif o["p95_ms"] > P95_SINIRI:
             satirlar += [f"**YÜKTE YAVAŞLIK · {p}:** p95 {o['p95_ms']} ms (sınır {P95_SINIRI} ms).", ""]
             sorun.append(f"p95 {o['p95_ms']} ms")
+        io_full = 0.0
+        if (S / "baski.csv").exists():
+            for b in csv.DictReader(open(S / "baski.csv")):
+                try:
+                    io_full = max(io_full, float(b.get("io_full10") or 0))
+                except ValueError:
+                    continue
+        if io_full >= IO_FULL_SINIRI:
+            satirlar += [f"**YÜKTE DİSK BEKLEMESİ · {p}:** io full avg10 en çok %{io_full:.1f} (sınır %{IO_FULL_SINIRI:.0f}). Süreç diski "
+                         "bekliyor: bellek sınırında dosya sayfaları önbellekten düşüyor olabilir; sonuç kararsız, aynı kod sonraki koşuda çökebilir."
+                         + (" Komşu kipinde disk paylaşıldığı için not." if kip == "komsu" else ""), ""]
+            if kip != "komsu":
+                sorun.append(f"disk beklemesi %{io_full:.0f}")
         # Tekrarlı hata: bir uçta sanal kullanıcıların %5'inden çoğu hata alıyorsa oran %1'in altında kalsa da bir adım
         # bozuktur. Nabız kurum, 17-23 Aralık: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece bildirilmedi. Diyalog,
         # 24 Aralık: yer dolunca okunan oturum siliniyordu, ilk soruda 223 kullanıcıya 404 (%0,13); "yarısından çoğu"
