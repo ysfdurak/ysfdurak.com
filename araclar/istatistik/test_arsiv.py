@@ -328,6 +328,48 @@ class TekDosyaliSurumTaramasi(unittest.TestCase):
                          {"toplam": 19, "biz": 0, "toplu": 4, "organik": 15})
 
 
+class YeniOrganik(unittest.TestCase):
+    """26 Aralık 2026: deneme için indirilen yedi kurulum dosyası kayda yazılmadı, "organik +8" göründü."""
+
+    def _arsiv(self):
+        once = {"v1/kur.exe": 1, "v1/SHA256SUMS.txt": 1, "v1/tas.exe": 1}
+        sonra = dict(once, **{"v2/kur.exe": 2, "v2/SHA256SUMS.txt": 1, "v2/tas.exe": 1})  # tarayıcı + bir kurulum
+        return {"surum": 1, "paketler": {}, "paket_denetimi": {},
+                "depolar": {"durus": {"ziyaret": {}, "klon": {}}, "sakin": {"ziyaret": {}, "klon": {}}},
+                "anlik": {"2026-12-24": {"durus": {"release": once}, "sakin": {"release": {"v1/a.zip": 3}}},
+                          "2026-12-25": {"durus": {"release": sonra}, "sakin": {"release": {"v1/a.zip": 3}}}}}
+
+    def test_organik_sayilan_dosya_adiyla_listelenir(self):
+        y = arsiv.yeni_organik(self._arsiv(), {})
+        self.assertEqual([(ad, n) for ad, n, _ in y], [("durus", 1)])
+        self.assertEqual(y[0][2], {"v2/SHA256SUMS.txt": 1, "v2/kur.exe": 2, "v2/tas.exe": 1})
+        r = arsiv.rapor(self._arsiv(), {}, "2026-12-25")
+        self.assertIn("| durus | 1 | v2/SHA256SUMS.txt +1, v2/kur.exe +2, v2/tas.exe +1 |", r)
+        self.assertIn("kendi-indirmeler.json", r)
+
+    def test_kayda_yazilan_deneme_indirmesi_listeden_duser(self):
+        kendi = {"kayitlar": [{"tarih": "2026-12-25", "tur": "release", "hedef": "durus/v2/kur.exe", "adet": 1,
+                               "neden": "deneme"}]}
+        self.assertEqual(arsiv.yeni_organik(self._arsiv(), kendi), [])
+        self.assertIn("yeni Release indirmesi yok", arsiv.rapor(self._arsiv(), kendi, "2026-12-25"))
+
+    def test_tek_kayitta_karsilastirma_yok(self):
+        a = self._arsiv()
+        del a["anlik"]["2026-12-24"]
+        self.assertEqual(arsiv.yeni_organik(a, {}), [])
+
+    def test_deneme_indirmeleri_kayitta(self):
+        # 24–25 Aralık 2026 Windows denemesinin yedi dosyası; biri silinirse o indirme yeniden kullanıcı sayılır
+        with open(os.path.join(KLASOR, "kendi-indirmeler.json"), encoding="utf-8") as f:
+            hedefler = {k["hedef"] for k in json.load(f)["kayitlar"]}
+        for h in ("durus-ergonomi/v2.0.17/Durus-2.0.17-kurulum.exe", "durus-ergonomi/v2.0.18/Durus-2.0.18-kurulum.exe",
+                  "durus-ergonomi/v2.0.19/Durus-2.0.19-kurulum.exe", "ShiftFlow/v3.16.0/ShiftFlow-windows-v3.16.0.zip",
+                  "video-zaman-etudu/v2.9.0/VideoZamanEtudu_Windows_x64.zip",
+                  "destek-merkezi/v1.10.0/destek-merkezi-1.10.0-windows-x64.zip",
+                  "butce-sapmasi-rapor-otomasyonu/v5.12.0/butce-sapmasi-excel-makro-5.12.0.zip"):
+            self.assertIn(h, hedefler)
+
+
 class ZiyaretKesinligi(unittest.TestCase):
     """25 Aralık 2026: 23–24 Aralık her depoda 0 ziyaret göründü; GitHub veriyi henüz vermemişti."""
 
