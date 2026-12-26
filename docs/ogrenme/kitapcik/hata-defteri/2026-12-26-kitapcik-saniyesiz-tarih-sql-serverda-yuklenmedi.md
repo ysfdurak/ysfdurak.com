@@ -1,4 +1,4 @@
-<!-- bolum: Belge ve içerik -->
+<!-- bolum: Belge ve içerik doğruluğu -->
 ### Kitapçıktaki rezervasyon tablosu SQL Server'da yüklenmiyordu
 **Etiket:** proje=ortak · tarih=2026-12-26 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
 **Nerede:** SQL + Power BI Kitapçığı Kısım 3 (Bölüm 14–19) ve SQL Atölyesi'nin aynı bölümleri
