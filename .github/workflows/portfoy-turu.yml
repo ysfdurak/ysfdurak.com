@@ -38,6 +38,7 @@ jobs:
             --jq '.[] | select(.fork|not) | select(.archived|not) | .name' > hesap.txt || : > hesap.txt
           python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md || true
           gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" > issues.json
+          [ -d ../depolar/ysfdurak ] || git clone -q --depth 1 https://github.com/ysfdurak/ysfdurak.git ../depolar/ysfdurak   # profil sayfasındaki sayılar
           python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md || true
           python3 araclar/portfoy/tur.py --issues issues.json --kapsam kapsam.md > tur.md
           # Projeler arası ad tutarlılığı ve tanıtım videosu güncelliği: karar soruları

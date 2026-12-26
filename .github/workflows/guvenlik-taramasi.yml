@@ -67,6 +67,8 @@ jobs:
           python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md
           k=$?
           # Sitede yazan sayılar içerikle aynı mı (Kesit ders/alıştırma sayıları vb.)
+          # GitHub profil sayfası kural taramasına girmez, yalnız yazdığı sayılar denetlenir (26 Aralık 2026: 38 kural yazıyordu, 41'di)
+          [ -d ../depolar/ysfdurak ] || git clone -q --depth 1 https://github.com/ysfdurak/ysfdurak.git ../depolar/ysfdurak
           python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md; s=$?
           [ "$s" != 0 ] && k=1
           # Ölçüm panelindeki Kesit ders adları uygulamalarla aynı mı (yeni ders eklendiyse)
