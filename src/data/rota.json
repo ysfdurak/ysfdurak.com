@@ -18,8 +18,8 @@
       "repo": "ysfdurak/video-zaman-etudu",
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "Tarayıcı 1.15.5, Windows 2.9.0: iki gözlemcinin ölçümü karşılaştırılıyor, kaydın başlangıcı ve bitişi sonradan düzeltilebiliyor, alınan her yedek geri açılıyor. Gerçek bir iş videosuyla denenebilir",
-        "en": "Browser 1.15.5, Windows 2.9.0: two observers' timings can be compared, the start and end of a record can be corrected later, and every backup opens again. Try it with a real work video"
+        "tr": "Tarayıcı 1.15.5, Windows 2.9.0. Aynı işi iki kişi ayrı ayrı ölçtüyse sonuçları yan yana konup aradaki fark görülüyor. Bir adımın başlangıcını ya da bitişini yanlış işaretlediysen ölçümü baştan yapmadan düzeltebiliyorsun. Gerçek bir iş videosuyla denenebilir.",
+        "en": "Browser 1.15.5, Windows 2.9.0. If two people timed the same job separately, their results can be placed side by side to see the difference. If you marked the start or end of a step wrongly, you can correct it without timing everything again. Try it with a real work video."
       },
       "ozel_not": "Sıradaki: yerel, salt okunur MCP (Seviye 1). Kullanım sınırı fikri sonra."
     },
@@ -40,8 +40,8 @@
       "repo": "ysfdurak/durus-ergonomi",
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "Windows sürümü (2.0.20) tarayıcıyla eşit. REBA ve RULA tabloları yayımlanmış tablolarla hücre hücre karşılaştırıldı; depolama dolunca fotoğraf ve kayıt kaybolmuyor. Türkçe ve İngilizce",
-        "en": "The Windows version (2.0.20) matches the browser. REBA and RULA tables were compared cell by cell with the published ones; photos and records are no longer lost when storage is full. In Turkish and English"
+        "tr": "Windows sürümü (2.0.20) artık tarayıcıdakiyle aynı işleri yapıyor. REBA ve RULA puanlarının doğruluğu, yöntemlerin yayımlanmış tablolarıyla tek tek karşılaştırılarak denetlendi. Tarayıcının depolama alanı dolduğunda çekilen fotoğraf ve kayıtlar silinmiyor. Türkçe ve İngilizce.",
+        "en": "The Windows version (2.0.20) now does the same work as the browser version. REBA and RULA scores were checked one by one against the published tables of each method. Photos and records are no longer lost when the browser’s storage fills up. In Turkish and English."
       },
       "ozel_not": "MCP gerekmiyor kararı; senaryo (what-if) özellikleri uygulamanın içine."
     },
@@ -84,8 +84,8 @@
       "repo": "ysfdurak/ivme-oneri-kaizen",
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "2.4.0: kazancı giren kişi kendi kazancını onaylayamıyor, öneren değerlendirme başlamadan önerisini düzeltebiliyor ya da geri çekebiliyor, 10.000 öneride işlemler hızlı. Türkçe ve İngilizce canlı demo",
-        "en": "2.4.0: the person who enters a gain cannot approve it, authors can edit or withdraw a suggestion before evaluation starts, and actions stay fast with 10,000 suggestions. Live demo in Turkish and English"
+        "tr": "2.4.0. Bir önerinin kazancını hesaplayıp giren kişi, o kazancı kendisi onaylayamıyor; onayı başka bir yetkili veriyor. Öneri sahibi, değerlendirme başlamadan önce önerisini düzeltebiliyor ya da geri çekebiliyor. Sistemde 10.000 öneri varken de işlemler hızlı. Türkçe ve İngilizce canlı demo.",
+        "en": "2.4.0. The person who calculates and enters the gain of a suggestion cannot approve it; someone else with the authority does. Authors can correct or withdraw a suggestion before its evaluation starts. Actions stay fast even with 10,000 suggestions in the system. Live demo in Turkish and English."
       },
       "ozel_not": "Para birimi ayardan seçilebilir olacak."
     },
@@ -106,8 +106,8 @@
       "repo": "ysfdurak/pusula-is-takip",
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "0.9.0: işin adını, terminini ve içeriğini yalnız sorumlusu ve işi yöneten değiştiriyor, zorunlu doğrulama atlanamıyor, erişimi kapanan kişinin oturumu hemen düşüyor. Telefonda ilk iş açılışta görünüyor",
-        "en": "0.9.0: only the assignee and whoever manages the task can change its name, due date and content, required verification cannot be skipped, and a removed person is signed out at once. On phones the first task shows on opening"
+        "tr": "0.9.0. Bir işin adını, terminini ve içeriğini yalnız o işin sorumlusu ve işi yöneten kişi değiştirebiliyor. Doğrulama zorunlu bir işte, işi yapan kişi bu şartı kaldırıp işi onaysız bitiremiyor. Ekipten çıkarılan kişinin açık oturumu hemen kapanıyor. Telefonda uygulama açılınca ilk iş kaydırmadan görünüyor.",
+        "en": "0.9.0. Only the person responsible for a task and whoever manages it can change its name, due date and content. If a task requires verification, the person doing it cannot remove that condition and finish without approval. When someone is removed from the team, their open session closes at once. On phones the first task is visible without scrolling."
       },
       "ozel_not": "Demo alanı, kullanım analitiği ve uygulama içi geri bildirim isteniyor."
     },
@@ -128,8 +128,8 @@
       "repo": "ysfdurak/aday_atolyesi",
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "0.26.0: yönetici de adayın kimliğini görmeden puanlıyor, aday yanlış yüklediği teslimi geri çekebiliyor, ikinci bir yönetici atanabiliyor",
-        "en": "0.26.0: administrators also score without seeing who the candidate is, candidates can withdraw a wrong submission, and a second administrator can be appointed"
+        "tr": "0.26.0. Cevapları puanlayan kişi, yönetici de olsa, geri bildirim yayımlanana kadar adayın kim olduğunu görmüyor. Yanlış dosya yükleyen aday, değerlendirme taslağı açılmadan dosyasını geri çekebiliyor. Yönetici, yanına ikinci bir yönetici atayabiliyor.",
+        "en": "0.26.0. Whoever scores the answers, administrators included, does not see who the candidate is until the feedback is published. A candidate who uploaded the wrong file can withdraw it before the feedback draft is opened. An administrator can appoint a second administrator."
       },
       "ozel_not": ""
     },
@@ -195,8 +195,8 @@
       "repo": "ysfdurak/diyalog-atolyesi",
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "Canlı (0.1.11): günlük hak kişi başına sayılıyor ve ilk soruda düşüyor, yarım kalan konuşmaya dönülüyor, rapor indirilebiliyor. 166 senaryo, 5 sektör, Türkçe ve İngilizce",
-        "en": "Live (0.1.11): the daily limit is per person and only counts from the first question, unfinished conversations can be resumed, and reports can be downloaded. 166 scenarios, 5 sectors, Turkish and English"
+        "tr": "Canlı (0.1.11). Günlük konuşma hakkı kişi başına sayılıyor ve ekranı açınca değil, ilk soruyu sorunca kullanılmış oluyor. Sayfa yenilense de yarım kalan konuşmaya devam edilebiliyor, sonuç raporu indirilebiliyor. 166 senaryo, 5 sektör, Türkçe ve İngilizce.",
+        "en": "Live (0.1.11). The daily conversation limit is counted per person and is used up when you ask the first question, not when you open the screen. You can continue an unfinished conversation even after the page reloads, and download the result report. 166 scenarios, 5 sectors, Turkish and English."
       },
       "ozel_not": "Yapay zekâ kredisi bitince/azalınca ziyaretçi ve ben bilgilendirilmeli."
     },
@@ -215,8 +215,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "Yayında (1.3.2): Arıza Defteri dökümünü okuyor; bağlantı kopunca, form arada değişse bile aynı çağrı iki kez açılmıyor. Çalışan yalnız kendi çağrısını, ekip lideri ekibini, yönetici hepsini görüyor; Türkçe ve İngilizce",
-        "en": "Live (1.3.2): reads Arıza Defteri exports, and a dropped connection no longer opens the same call twice, even if the form changed in between. Employees see only their own calls, team leaders their team, admins everything; in Turkish and English"
+        "tr": "Yayında (1.3.2). Bağlantı koptuğu için çağrının gidip gitmediğinden emin olamayıp düğmeye yeniden basarsan kopya çağrı oluşmuyor; ilk çağrın açılıyor. Aynı sorun ileride tekrarlanırsa yeni çağrı açabiliyorsun. Çalışan yalnız kendi çağrılarını, ekip lideri ekibininkileri, yönetici hepsini görüyor. Türkçe ve İngilizce.",
+        "en": "Live (1.3.2). If the connection drops and you press the button again because you are not sure your call went through, no duplicate is created; your first call opens instead. If the same problem comes back later, you can still open a new call. Employees see only their own calls, team leaders see their team’s, administrators see all. In Turkish and English."
       },
       "ozel_not": "Usta adı kesinleşmedi. Site proje sayfası pilot bitince eklenecek.",
       "repo": "ysfdurak/emanet"
@@ -255,8 +255,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "Yayında (0.4.0): MS Project listesi doğrudan okunuyor, girilmemiş resmî tatil sonuçta söyleniyor. Olasılık eğrisi Claude’da soru yazmadan açılıyor",
-        "en": "Live (0.4.0): MS Project lists can be loaded directly, and the result says when a public holiday has not been entered. The probability curve opens in Claude without typing a question"
+        "tr": "Yayında (0.4.0). MS Project’ten alınan iş listesi, elle düzenlemeye gerek kalmadan okunuyor. Proje dönemine denk gelen bir resmî tatil takvime girilmemişse sonuç ekranı bunu hatırlatıyor. Claude içinde de olasılık eğrisi doğrudan açılabiliyor.",
+        "en": "Live (0.4.0). A task list taken from MS Project is read without manual editing. If a public holiday that falls within the project has not been entered in the calendar, the result screen points it out. The probability curve can also be opened directly inside Claude."
       },
       "ozel_not": "Pusula'ya isteğe bağlı bağlantı.",
       "proje": "termin-olasiligi",
@@ -300,8 +300,8 @@
       "repo": "ysfdurak/ShiftFlow",
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "3.16.0: kendi dosyanla ilk rapor iki işlemde hazır, okunamayan dosyanın nedeni söyleniyor, izin verirsen haftada bir yeni sürüm denetleniyor. Windows sürümü indirilebilir; veri cihazdan çıkmıyor",
-        "en": "3.16.0: the first report from your own file takes two steps, the reason is given when a file cannot be read, and with your permission it checks weekly for a new version. Windows release available; data never leaves the device"
+        "tr": "3.16.0. Kendi dosyanı verince program sütunlara bakıp uygun bir özet öneriyor (ör. depo bazında toplam tutar); onaylarsan Excel raporu hazır oluyor. Bir dosya okunamazsa nedenini ve ne yapman gerektiğini yazıyor. İzin verirsen haftada bir yeni sürüm olup olmadığına bakıyor. Windows sürümü indirilebilir; veri cihazdan çıkmıyor.",
+        "en": "3.16.0. When you give it your own file, the program looks at the columns and suggests a suitable summary (e.g. total amount per warehouse); accept it and the Excel report is ready. If a file cannot be read, it tells you why and what to do. With your permission it checks once a week for a new version. Windows release available; data never leaves the device."
       }
     },
     {
@@ -362,8 +362,8 @@
       "repo": "ysfdurak/sirdas",
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "Yayında (1.3.11): açık kalan kişisel veri için seçilmeyen sütun da soruluyor, yarı gizli kalan sütun bildiriliyor, tarih biçimli hücredeki sızıntı kapatıldı. Excel eklentisi var; eski adı Örtü",
-        "en": "Live (1.3.11): it also asks about unselected columns that may hold personal data, reports columns that are only partly masked, and a leak in date-formatted cells was closed. Excel add-in available; formerly called Örtü"
+        "tr": "Yayında (1.3.11). Maskelemek için seçmediğin bir sütunda kişisel veri olabilecek değerler varsa program seni uyarıp soruyor. Bir sütunun yalnız bir kısmı gizlendiyse bunu da söylüyor. Tarih biçimli bazı hücrelerin gizlenmeden kalmasına yol açan hata giderildi. Excel eklentisi var; eski adı Örtü.",
+        "en": "Live (1.3.11). If a column you did not select for masking seems to hold personal data, the program warns you and asks. It also tells you when only part of a column was masked. A bug that left some date-formatted cells unmasked has been fixed. Excel add-in available; formerly called Örtü."
       },
       "ozel_not": ""
     },
@@ -484,8 +484,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "Yayında (1.4.4): yalnız tek rapor yüklendiyse silmeden önce soruyor; 59 Microsoft örnek dosyasında yanlış silme önerisi çıkmadı. Temizle ve Belgele modları; PBIX dosyalarını tarayıcıda okuyor",
-        "en": "Live (1.4.4): asks before deleting when only one report is loaded; no wrong deletion was suggested across 59 Microsoft sample files. Clean up and Document modes; reads PBIX files in the browser"
+        "tr": "Yayında (1.4.4). Bir ölçü yüklediğin raporda kullanılmıyor olsa da başka bir raporda kullanılıyor olabilir; bu yüzden tek rapor yüklediysen silmeden önce başka rapor olup olmadığını soruyor. Microsoft’un 59 örnek dosyasıyla denendi, kullanılan bir ölçü için silme önerisi çıkmadı. PBIX dosyalarını tarayıcıda okuyor.",
+        "en": "Live (1.4.4). A measure that is unused in the report you loaded may still be used in another one, so if you loaded a single report it asks about other reports before deleting. It was tested with 59 Microsoft sample files and never suggested deleting a measure that was in use. Reads PBIX files in the browser."
       },
       "ozel_not": "",
       "canli_url": "https://measure-sieve.ysfdurak.com/",
@@ -609,8 +609,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "Pilot (Nabız 0.5.2, Arıza Defteri 0.8.1): reddedilen onarım aynı arızayı yeniden açıyor, bağlantı kesilince bildirim kaybolmuyor, vardiya saatleri ayarlanabiliyor. Nabız Analiz ile birlikte kendi sunucumda, Türkçe ve İngilizce",
-        "en": "Pilot (Nabız 0.5.2, Arıza Defteri 0.8.1): a rejected repair reopens the same failure, reports are not lost when the connection drops, and shift hours are adjustable. Runs with Nabız Analiz on my own server, in Turkish and English"
+        "tr": "Pilot (Nabız 0.5.2, Arıza Defteri 0.8.1). Yapılan onarım kabul edilmezse yeni kayıt açılmıyor, aynı arıza kaydı yeniden açılıyor; böylece toplam duruş süresi eksik hesaplanmıyor. Telefonda bağlantı kesilirse yazılan arıza bildirimi kaybolmuyor. Vardiya saatleri işletmeye göre ayarlanabiliyor. Nabız Analiz ile birlikte kendi sunucumda; Türkçe ve İngilizce.",
+        "en": "Pilot (Nabız 0.5.2, Arıza Defteri 0.8.1). If a repair is not accepted, the same failure record is reopened instead of a new one, so total downtime is not understated. A failure report written on a phone is not lost if the connection drops. Shift hours can be set to match the site. Runs with Nabız Analiz on my own server; in Turkish and English."
       },
       "ozel_not": "Uygulama adı (Nabız) kesinleşmedi.",
       "canli_url": "https://nabiz.ysfdurak.com/",
@@ -631,8 +631,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "Pilot (0.8.2): risk kaydı düzeltilebiliyor ya da geçersiz işaretleniyor, yanlış işlenen bildirim geri alınıyor, bildirim sayfası bağlantı yokken de açılıyor; İSG uzmanı onayı bekleniyor",
-        "en": "Pilot (0.8.2): risk records can be corrected or marked invalid, a wrongly processed report can be undone, and the report page opens even without a connection; awaiting review by an occupational safety expert"
+        "tr": "Pilot (0.8.2). İSG uzmanı, hatalı bir risk kaydını gerekçesini yazarak düzeltebiliyor ya da geçersiz sayabiliyor; eski hâli silinmiyor. Yanlış değerlendirilen bir ramak kala bildirimi geri alınabiliyor. Bildirim sayfası daha önce açıldıysa internet yokken de açılıyor. İSG uzmanı görüşü bekleniyor.",
+        "en": "Pilot (0.8.2). The occupational safety expert can correct a wrong risk record or mark it as no longer valid by giving a reason; the old version is kept. A near-miss report that was processed wrongly can be undone. If the report page has been opened before, it also opens without internet. Awaiting review by an occupational safety expert."
       },
       "canli_url": "https://kalkan.ysfdurak.com/",
       "repo": "ysfdurak/kalkan"
@@ -672,8 +672,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-26",
       "durum_notu": {
-        "tr": "Pilot (0.8.0): kullanım dışı aracı yalnız İSG uzmanı yeniden açıyor, ekipman etiket okuyucuyla da açılıyor, yetki belgesi iptal edilebiliyor. Dolap sayımı kör sayım. Saha ve İK/İSG görüşü bekleniyor",
-        "en": "Pilot (0.8.0): only the safety expert can return an out-of-service vehicle to use, equipment can also be opened with a label scanner, and certificates can be revoked. Cabinet counts are blind counts. Awaiting feedback from the floor and HR/safety"
+        "tr": "Pilot (0.8.0). Güvenlik nedeniyle kullanım dışı bırakılan bir aracı yalnız İSG uzmanı yeniden kullanıma açabiliyor. Ekipman, telefon kamerasının yanında el tipi etiket okuyucuyla da bulunabiliyor. Bir çalışanın yetki belgesi iptal edilebiliyor. Dolap sayımında beklenen ekipman listesi gösterilmiyor; sayan kişi gördüğünü tek tek okutuyor. Saha ve İK/İSG görüşü bekleniyor.",
+        "en": "Pilot (0.8.0). A vehicle taken out of use can only be returned to use by the safety expert. Equipment can be found with a handheld label scanner as well as a phone camera. An employee’s certificate can be revoked. During a cabinet count the list of expected equipment is not shown; the person counting scans what is actually there. Awaiting feedback from the floor and HR/safety."
       },
       "canli_url": "https://zimmet.ysfdurak.com/",
       "repo": "ysfdurak/zimmet"
@@ -790,8 +790,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-25",
       "durum_notu": {
-        "tr": "Yayında (0.8.5): sekiz SQL diyalekti, 41 SQL ve 8 Power BI model kuralı, VS Code eklentisi. Çok büyük betikler hızlı açılıyor, okunamayan SQL temiz sayılmıyor",
-        "en": "Live (0.8.5): eight SQL dialects, 41 SQL and 8 Power BI model rules, a VS Code extension. Very large scripts open quickly, and SQL that cannot be read is not reported as clean"
+        "tr": "Yayında (0.8.5). SQL Server, PostgreSQL gibi sekiz veritabanının SQL yazımını tanıyor; sorguda sık yapılan hataları 41 SQL kuralıyla, Power BI modelindekileri 8 kuralla arıyor. Okuyamadığı bir sorgu için \"sorun yok\" demiyor, okuyamadığını söylüyor. Çok uzun betikler de hızlı açılıyor. VS Code eklentisi var.",
+        "en": "Live (0.8.5). It understands the SQL of eight databases, such as SQL Server and PostgreSQL, and looks for common mistakes with 41 rules for SQL and 8 for Power BI models. If it cannot read a query, it says so instead of reporting no problems. Very long scripts also open quickly. A VS Code extension is available."
       },
       "proje": "sorgu-haritasi",
       "canli_url": "https://sorgu-haritasi.ysfdurak.com/",
