@@ -1,6 +1,6 @@
 <!-- bolum: Arayüz -->
 ### Telefona yüklenen Kesit'te açılmamış uygulamanın kartı boştu
-**Etiket:** proje=kesit · tarih=2026-12-26 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
+**Etiket:** proje=ysfdurak.github.io · tarih=2026-12-26 · ciddiyet=orta · bulan=kullanici · uygulanir=statik
 **Nerede:** kesit.ysfdurak.com ana sayfası, telefona yüklenmiş ya da dönen kullanıcıya açılan kısa düzen
 **Ne oldu:** SQL, Power BI ve Python kartında son ders yazıyordu; hiç açılmamış Excel ve İstatistik kartında yalnız ad ve düğme vardı.
 **Kök neden:** Kısa düzen beş kartın tanıtım metnini birden gizliyordu. Yerine geçecek "Son ders" satırı ise yalnız açılmış uygulamada doluyor.
