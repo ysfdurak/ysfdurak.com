@@ -138,6 +138,59 @@ class Kapsam(unittest.TestCase):
         env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'senaryosuz': {'tur': ['statik']}, 'klonsuz': {'tur': ['vps']}}
         self.assertEqual(kapsam.senaryo_dumansiz(env, d), ['eksik'])
 
+    def test_sorgu_butcesi_testi_olmayan_sunucu_projesi_listelenir(self):
+        d = tempfile.mkdtemp()
+        yer = {'node': 'tests/sorgu-butcesi.test.js', 'mjs': 'tests/sorgu-butcesi.test.mjs', 'py': 'tests/test_sorgu_butcesi.py',
+               'cjs': 'tests/sorgu-butcesi.integration.cjs', 'alt': 'sunucu/olcum/test/sorgu-butcesi.test.js', 'eksik': 'tests/api.test.js',
+               'kopya': 'tests/sorgu-butcesi.mjs', 'modul': 'node_modules/x/tests/sorgu-butcesi.test.js', 'muaf': 'tests/api.test.js'}
+        for ad, yol in yer.items():
+            os.makedirs(os.path.dirname(os.path.join(d, ad, yol)), exist_ok=True)
+            open(os.path.join(d, ad, yol), 'w').close()
+        env = {ad: {'tur': ['vps']} for ad in yer}
+        env['muaf'] = {'tur': ['vps'], 'muaf': {'sorgu-butcesi': {'gerekce': 'SQL yok'}}}
+        env['statik'] = {'tur': ['statik']}
+        env['klonsuz'] = {'tur': ['vps']}
+        # Yalnız şablon kopyası (testsiz) ya da node_modules içindeki dosya sayılmaz
+        self.assertEqual(kapsam.sorgu_butcesiz(env, d), ['eksik', 'kopya', 'modul'])
+
+    def test_rol_ekran_testi_olmayan_cok_rollu_senaryo_listelenir(self):
+        d = tempfile.mkdtemp()
+        senaryo = {'tam': 'ROLLER = {"operator": 8, "sef": 1}\n', 'eksik': 'ROLLER = {"operator": 8, "sef": 1}\n', 'tek': 'ROLLER = {"ziyaretci": 12}\n'}
+        for ad, metin in senaryo.items():
+            os.makedirs(os.path.join(d, ad, 'tests', 'yuk'))
+            open(os.path.join(d, ad, 'tests', 'yuk', 'senaryo.py'), 'w').write(metin)
+        open(os.path.join(d, 'tam', 'tests', 'yuk', 'rol_ekran.py'), 'w').close()
+        env = {'tam': {'tur': ['vps']}, 'eksik': {'tur': ['vps']}, 'tek': {'tur': ['vps']}, 'klonsuz': {'tur': ['vps']}}
+        self.assertEqual(kapsam.rol_ekransiz(env, d), ['eksik'])
+
+    def test_kurum_kipi_pr_da_denenmeyen_listelenir(self):
+        # 25 Aralık 2026: Kalkan ve Zimmet gecede kurum kipinde koşuyordu, PR yalnız demoyu deniyordu.
+        d = tempfile.mkdtemp()
+        senaryo = {'tam': 'P = os.environ.get("YUK_KURUM_PAROLA")\n', 'akissiz': 'P = os.environ.get("YUK_PIN")\n',
+                   'bilmeyen': 'ROLLER = {"a": 1}\n', 'demo': 'P = os.environ.get("YUK_X")\n'}
+        for ad, metin in senaryo.items():
+            os.makedirs(os.path.join(d, ad, 'tests', 'yuk'))
+            open(os.path.join(d, ad, 'tests', 'yuk', 'senaryo.py'), 'w').write(metin)
+            os.makedirs(os.path.join(d, ad, '.github', 'workflows'))
+        open(os.path.join(d, 'tam', '.github', 'workflows', 'test.yml'), 'w').write('export YUK_KURUM_PAROLA=x\n')
+        open(os.path.join(d, 'akissiz', '.github', 'workflows', 'test.yml'), 'w').write('run: python3 tests/yuk/senaryo_duman.py\n')
+        hazir = {'tur': ['vps'], 'kurum': {'durum': 'hazir'}}
+        env = {'tam': hazir, 'akissiz': hazir, 'bilmeyen': hazir, 'demo': {'tur': ['statik'], 'kurum': {'durum': 'hazir'}}, 'klonsuz': hazir}
+        self.assertEqual([x for x, _ in kapsam.kurum_kipi_prsiz(env, d)], ['akissiz', 'bilmeyen'])
+
+    def test_zaman_matrisi_olmayan_listelenir(self):
+        d = tempfile.mkdtemp()
+        ayar = {'tam': {}, 'eksik': {}, 'muaf': {'yok': {'zaman': 'saate bağlı mantık yok'}}, 'sirdas': {}}
+        for ad, a in ayar.items():
+            k = os.path.join(d, ad, 'test' if ad == 'sirdas' else 'tests', 'ekran')
+            os.makedirs(k)
+            json.dump(a, open(os.path.join(k, 'ekran.json'), 'w'))
+        open(os.path.join(d, 'tam', 'tests', 'ekran', 'zaman_matrisi.py'), 'w').close()
+        open(os.path.join(d, 'sirdas', 'test', 'ekran', 'zaman_matrisi.py'), 'w').close()
+        os.makedirs(os.path.join(d, 'ekransiz'))
+        env = {ad: {'tur': ['statik']} for ad in ('tam', 'eksik', 'muaf', 'sirdas', 'ekransiz', 'klonsuz')}
+        self.assertEqual(kapsam.zamansiz(env, d), ['eksik'])
+
     def test_gercek_veri_kaydi_olmayan_listelenir(self):
         d = tempfile.mkdtemp()
         open(os.path.join(d, 'tam.md'), 'w').close()

@@ -1,0 +1,12 @@
+<!-- bolum: Sunucu, yük ve yayın -->
+### Yük senaryosu kayıpsız günde Pareto satırı bekleyip her gece düşebiliyordu
+**Etiket:** proje=ariza-defteri · tarih=2026-12-25 · ciddiyet=orta · bulan=yuk-testi · uygulanir=vps
+**Nerede:** ariza-defteri · `tests/yuk/senaryo.py` `pareto()` ve `tests/yuk/senaryo_duman.py` (24 Aralık 2026 gece yük testi)
+**Ne oldu:** Ortak gece yük testinde Arıza Defteri'nin tarayıcı katmanında Pareto adımı 18 denemenin 18'inde 30 sn bekleyip düştü (`waiting for locator("#pareto tr")`). Tek, komşu ve kurumsuz Nabız işlerinde aynıydı, yani yükten bağımsızdı. Senaryo 109-111 adım attığı için ölçüm geçersiz sayılmadı, hata yalnız uyarı olarak kaldı.
+**Kök neden:** Panonun varsayılan dönemi son 24 saat, Pareto yalnız planlı bakım dışı kayıpları sayar. Koşu saatinde (25 Aralık 01:10 TSİ) son 24 saatte yalnız planlı bakım vardı (`/v1/pano` → `pareto: []`). Arayüz doğru davrandı: tablo satırsız, grafiğin yerinde "Bu dönemde kayıp kaydı yok." yazdı. Senaryo ise yalnız satır bekliyordu. Duman testi sabit saatli sunucuda (`tests/ekran/sunucu.js`, hep dolu veri) koştuğu için boş günü hiç denememişti. Ürün hatası değil, senaryo hatası.
+**Nasıl yakalandı:** Ortak gece yük testi (ysfdurak.com Actions koşusu 51675879626), tarayıcı katmanı uyarısı. Yerelde gerçek saatli sunucuda (`npm run start:dev`) yeniden üretildi.
+**Düzeltme:** Adım satırı ya da boş durum metnini bekliyor (`#pareto tr, #pareto-grafik .bos`). Duman testine ikinci bir "boş dönem" geçişi eklendi: `/v1/pano` yanıtının kayıpları boşaltılıyor, boş durumun gerçekten çizildiği de denetleniyor. Eski senaryo bu geçişte düşüyor (ariza-defteri #73).
+**Kural:** Yük ve ajan senaryosunda döneme bağlı bir liste beklenirken o listenin boş durumu da kabul edilir. Gece testi gerçek saatte koşar ve kayıpsız gün olağandır. Senaryonun duman testi sabit saatli dolu veriyle yetinmez, boş veriyle de koşar.
+**Koruma:** ariza-defteri `tests/yuk/senaryo_duman.py` (test.yml → Ekran testleri adımı, her PR'da; dolu ve boş dönem geçişleri)
+**Türdeş:** 12 deponun `tests/yuk/senaryo.py` dosyasında satır ya da liste bekleyen adımlar arandı. Döneme bağlı satır bekleyen yalnız Arıza Defteri'nin Pareto adımıydı. Aynı dosyadaki `#akis li` boşken de `li.bos` çizdiği için etkilenmiyor, `#ekipman tr` ana veridir. Nabız'ın `.liste .satir` beklemesi girişten sonraki ana listeye bakıyor, döneme bağlı değil.
+**Anahtar:** yük testi, senaryo, Pareto, boş durum, gerçek saat, sabit saat, duman testi, Arıza Defteri

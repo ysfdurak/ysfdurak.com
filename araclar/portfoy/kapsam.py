@@ -178,6 +178,90 @@ def senaryo_dumansiz(envanter, depo_klasoru):
             and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo_duman.py"))]
 
 
+def rol_ekransiz(envanter, depo_klasoru):
+    """Yük senaryosunda birden çok rol (ROLLER) olup rol × ekran okuma testi (tests/yuk/rol_ekran.py, ortak şablon
+    sablonlar/kurum-paketi/yuk/rol_ekran.py) olmayan depolar; yalnız listelenir. Neden (25 Aralık 2026): Nabız kurumda PIN'siz
+    şefin Özet ekranı her açılışta 403 alıyordu; senaryo duman testi yalnız senaryonun gezdiği ekranlara baktığı için PR'da
+    görünmedi, gece ajanı buldu. Test her rolle bütün ekranları açar; projelere sırayla giriyor."""
+    import re
+    def cok_rollu(yol):
+        m = re.search(r"^ROLLER\s*=\s*\{([^}]*)\}", open(yol, encoding="utf-8").read(), re.M)
+        return bool(m) and m.group(1).count(":") >= 2
+    return [d for d in envanter if os.path.isdir(os.path.join(depo_klasoru, d))
+            and os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py"))
+            and cok_rollu(os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py"))
+            and not os.path.exists(os.path.join(depo_klasoru, d, "tests", "yuk", "rol_ekran.py"))]
+
+
+def kurum_kipi_prsiz(envanter, depo_klasoru):
+    """Kurum kiti 'hazır' sunuculu (vps/worker) depolarda kurum kipi PR'da denenmiyor mu; (depo, neden) listesi, yalnız
+    listelenir. Kurum kipi senaryoda YUK_* ortam değişkeniyle açılır (giriş parolası, PIN, QR kodu); iş akışlarından biri
+    o değişkeni vermiyorsa senaryo duman ve rol × ekran testleri yalnız demo kipini dener. Neden (25 Aralık 2026): Kalkan ve
+    Zimmet gece ortak yük testinde kurum kipinde de koşuyordu ama PR yalnız demoyu deniyordu; Pusula, Diyalog, Termin, Nabız
+    Analiz, Arıza Defteri ve Destek'te kurum kipi yalnız sürümde ağsız açılışla (/healthz ve / 200) denendi. Kurumda bozulan
+    giriş, rol ekranı ya da QR akışı ilk kez gecede ya da kurumda görülürdü. Projelere sırayla giriyor; bitince denetle()."""
+    import re
+    sonuc = []
+    for d, b in envanter.items():
+        senaryo = os.path.join(depo_klasoru, d, "tests", "yuk", "senaryo.py")
+        if not ({"vps", "worker"} & set(b.get("tur", [])) and (b.get("kurum") or {}).get("durum") == "hazir"
+                and os.path.exists(senaryo)):
+            continue
+        adlar = set(re.findall(r"environ(?:\.get\(|\[)\s*[\"'](YUK_[A-Z0-9_]+)", open(senaryo, encoding="utf-8").read()))
+        if not adlar:
+            sonuc.append((d, "senaryo kurum kipini bilmiyor (YUK_* ortam değişkeni okumuyor): PR'da yalnız demo deneniyor"))
+            continue
+        klasor = os.path.join(depo_klasoru, d, ".github", "workflows")
+        akis = "".join(open(os.path.join(klasor, f), encoding="utf-8").read() for f in sorted(os.listdir(klasor))
+                       if f.endswith((".yml", ".yaml"))) if os.path.isdir(klasor) else ""
+        if not any(a in akis for a in adlar):
+            sonuc.append((d, f"senaryo kurum kipini biliyor ama hiçbir iş akışı {', '.join(sorted(adlar))} vermiyor: PR'da yalnız demo deneniyor"))
+    return sonuc
+
+
+SORGU_BUTCESI_TESTI = re.compile(r"(sorgu-butcesi\.(test|integration)\.[cm]?[jt]s|test_sorgu_butcesi\.py)")
+
+
+def sorgu_butcesi_testi(d):
+    """Depoda sorgu bütçesi testi (sablonlar/sorgu-butcesi) var mı? tests/, test/ ya da alt projede (ör. sunucu/olcum/test) dört düzeye kadar."""
+    for kok, klasorler, dosyalar in os.walk(d):
+        derinlik = 0 if kok == d else os.path.relpath(kok, d).count(os.sep) + 1
+        klasorler[:] = [k for k in klasorler if k not in ("node_modules", ".git", "dist", ".venv", "vendor") and derinlik < 4]
+        if any(SORGU_BUTCESI_TESTI.fullmatch(f) for f in dosyalar):
+            return True
+    return False
+
+
+def sorgu_butcesiz(envanter, depo_klasoru):
+    """Sorgu bütçesi testi olmayan sunucu (vps) projeleri; yalnız listelenir. Neden (25 Aralık 2026): Zimmet'te satır başına
+    sorgu (N+1) PR testlerinden geçip gece yük testinde p95'i 11 → 433 ms yaptı; Kalkan'da pano 165 → 781, Destek'te okuma
+    120 → 1643 sorgu çıktı. Gece testi gürültülüdür ve birleştikten sonra koşar; sorgu sayısını iki veri büyüklüğünde sayan test
+    (sablonlar/sorgu-butcesi) aynı sınıfı PR'da yakalar. SQL'i olmayan sunucu envanterde "sorgu-butcesi" muafiyetiyle (gerekçe) çıkar."""
+    return [d for d, b in envanter.items() if "vps" in b.get("tur", []) and "sorgu-butcesi" not in b.get("muaf", {})
+            and os.path.isdir(os.path.join(depo_klasoru, d)) and not sorgu_butcesi_testi(os.path.join(depo_klasoru, d))]
+
+
+def zamansiz(envanter, depo_klasoru):
+    """Ekran testi ayarı olup zaman matrisi (…/ekran/zaman_matrisi.py, ortak şablon sablonlar/ekran-testleri/zaman_matrisi.py)
+    girmemiş ya da ayarında `"yok": {"zaman": …}` gerekçesi olmayan depolar; yalnız listelenir. Neden (25 Aralık 2026): PR testleri
+    sabit saatte ve dolu veriyle koşuyor, kullanıcı ve gece testi gerçek saatte: Kıvılcım'ın günün karışımı 60 günün 30'unda,
+    Arıza Defteri'nin "son 24 saat" panosu kayıpsız günde bozuldu, ikisi de PR'da görünmedi. Projelere sırayla giriyor."""
+    out = []
+    for d in envanter:
+        kok = os.path.join(depo_klasoru, d)
+        e = os.path.isdir(kok) and ekran_yolu(kok)
+        if not e:
+            continue
+        try:
+            yok = json.load(open(os.path.join(kok, e), encoding="utf-8")).get("yok", {})
+        except (OSError, ValueError):
+            yok = {}
+        sablon = os.path.exists(os.path.join(kok, "sablonlar", "ekran-testleri", "zaman_matrisi.py"))   # site şablondan koşar
+        if "zaman" not in yok and not sablon and not os.path.exists(os.path.join(kok, os.path.dirname(e), "zaman_matrisi.py")):
+            out.append(d)
+    return out
+
+
 def gercek_verisiz(envanter, klasor=None):
     """Gerçek veriyle sınama kaydı olmayan depolar (docs/GERCEK_VERI.md). Henüz bulgu değil, bekleyen listesi."""
     klasor = klasor or os.path.join(KOK, "on-test", "gercek-veri")
@@ -198,6 +282,14 @@ def main():
     if secenek("depolar"):
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
+        print(f"Rol × ekran okuma testi (tests/yuk/rol_ekran.py) bekleyen: {', '.join(rol_ekransiz(env, secenek('depolar'))) or 'yok'}.\n")
+        kurumsuz = kurum_kipi_prsiz(env, secenek('depolar'))
+        print(f"Kurum kipi PR'da (senaryo duman ve rol × ekran, kurum girişiyle) bekleyen: {', '.join(d for d, _ in kurumsuz) or 'yok'}.")
+        for d, neden in kurumsuz:
+            print(f"  - {d}: {neden}")
+        print()
+        print(f"Sorgu bütçesi testi (sablonlar/sorgu-butcesi) olmayan sunucu projesi: {', '.join(sorgu_butcesiz(env, secenek('depolar'))) or 'yok'}.\n")
+        print(f"Zaman matrisi testi (…/ekran/zaman_matrisi.py) olmayan depolar: {', '.join(zamansiz(env, secenek('depolar'))) or 'yok'}.\n")
     if not bulgular:
         print("Tam kapsam: her depo türüne uyan her taramada.")
         return 0

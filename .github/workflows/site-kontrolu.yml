@@ -73,8 +73,8 @@ jobs:
           pip install --quiet pyyaml openpyxl
           python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py
           command -v nginx >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq nginx-light; }   # kurum paketinin nginx örneği gerçekten çalıştırılır
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_pr_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/portfoy/test_sure.py araclar/portfoy/test_sayilar.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sunucu/guncelle/test_guncelle.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py sablonlar/ice-aktarma/test_ice_aktarma.py sablonlar/ortak-cati/test_ortak_cati.py
-          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs scripts/portfoy-otomasyon-kural.test.mjs sablonlar/olcum-ders/uret.test.mjs sablonlar/ice-aktarma/ice-aktarma.test.mjs sablonlar/ortak-cati/ortak-cati.test.mjs sablonlar/kesit-cekirdek/kesit-cekirdek.test.mjs
+          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_pr_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/portfoy/test_sure.py araclar/portfoy/test_sayilar.py araclar/portfoy/test_taban.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sunucu/guncelle/test_guncelle.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py sablonlar/kurum-paketi/yuk/test_rol_ekran.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py araclar/istemci/test_sec.py sablonlar/ice-aktarma/test_ice_aktarma.py sablonlar/ortak-cati/test_ortak_cati.py sablonlar/sorgu-butcesi/test_sorgu_butcesi.py
+          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs scripts/portfoy-otomasyon-kural.test.mjs sablonlar/olcum-ders/uret.test.mjs sablonlar/ice-aktarma/ice-aktarma.test.mjs sablonlar/ortak-cati/ortak-cati.test.mjs sablonlar/kesit-cekirdek/kesit-cekirdek.test.mjs sablonlar/sorgu-butcesi/sorgu-butcesi.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           (cd araclar/mcp && npm ci --silent) && node --test araclar/mcp/mcp-tur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh
@@ -82,6 +82,22 @@ jobs:
       - name: Ölçüm servisi testleri
         working-directory: sunucu/olcum
         run: npm ci && npm test
+
+  rehber-libreoffice:
+    # Rehber formlarının formülleri gerçek hesapla (LibreOffice) denetlenir. Kontrol işinde LibreOffice yok, sınıf orada atlanır;
+    # burada LIBREOFFICE_SART=1 atlamayı hataya çevirir (25 Aralık 2026: sınıf CI'da hiç koşmuyordu, iş yeşil görünüyordu).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: LibreOffice Calc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-calc
+      - name: Rehber formları LibreOffice ile hesaplanır
+        env:
+          LIBREOFFICE_SART: '1'
+        run: |
+          pip install --quiet openpyxl
+          python3 -m unittest -v scripts/test_rehber_formlari.py
 
   defter-depolar:
     # Hata defterinin depolar arası denetimi (19 Aralık 2026): korumadaki test projenin CI'ında koşuyor mu, düzeltmeyi
@@ -122,6 +138,8 @@ jobs:
           (cd dist && python3 -m http.server 8790 --bind 127.0.0.1 > /dev/null 2>&1 &)
           sleep 1
           python3 sablonlar/ekran-testleri/ekran_testleri.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json
+      - name: Sitenin zaman matrisi (38 an × ekran listesi; ay/yıl sonu, gece yarısı, vardiya, boş dönem, Türkiye saati)
+        run: python3 sablonlar/ekran-testleri/zaman_matrisi.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json
       - name: Ölçüm betiği tarayıcı hatası yakalama (gerçek Chromium)
         run: |
           python3 sunucu/olcum/test/tarayici_hata_test.py
@@ -140,7 +158,7 @@ jobs:
       - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/onizleme/test_tikla.py
       - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium; kayma sınavı test_ekran_testleri.py'de)
-        run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py
+        run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py sablonlar/ekran-testleri/test_zaman_matrisi.py
       - name: İngilizce demo adları (Python ve Node aynı sonucu verir)
         run: python3 -m unittest sablonlar/evren/test_adlar_en.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)

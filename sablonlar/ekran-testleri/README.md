@@ -87,6 +87,70 @@ Ayarsız koşar; İngilizce sürümü olmayan proje `"yok": {"turkce": "neden"}`
 - Tarayıcı dışındaki sürüm (Excel eklentisi, makro, masaüstü) kendi testinde aynı soruyu sorar: `turkce_mi` ve `dosya_metinleri` içe aktarılır.
 - Bu test makinenin görebildiğini görür. Yayından önce bir kişi de baştan sona dener: `docs/KONTROL_LISTESI.md` madde 34.
 
+## Zaman matrisi (`zaman_matrisi.py`)
+
+PR testleri tek bir saatte ve hep dolu veriyle koşar; kullanıcı ve gece testi gerçek saatte. Tarihe ve saate bağlı mantık
+bazı günlerde bozulur, PR günü de çoğu zaman hatasız günlerden biridir (25 Aralık 2026: Kıvılcım'ın günün karışımı 60 günün
+30'unda yüklenmemiş oyunu seçip hata verdi; Arıza Defteri'nin "son 24 saat" panosu kayıpsız günde boştu, yük senaryosu satır
+bekledi, gece her gün düştü; Emanet gece yarısı geçerken kırmızıydı, "bugün" UTC günüyle alınınca 00.00–03.00 arası dündü).
+
+Bu araç tarayıcının saatini Playwright `clock.install` ile sabitleyip (Türkiye saat dilimi) aynı ekranları 38 anda açar:
+
+| Anlar | Ne |
+|---|---|
+| rastgele günler | tohumlu, tekrarlanabilir 16 gün (en az 14), tabanın ±1 yılı, günün rastgele saati |
+| takvim sınırları | ay sonu / ay başı, Şubat sonu, 30 çeken ay, yıl sonu / yılbaşı, artık gün |
+| gece yarısı | 23:59 (sayfa açıkken saat 2 dk ileri alınır) ve 00:01 |
+| UTC gün farkı | Türkiye 01:30 (UTC'de hâlâ dün); aynı an UTC saat dilimli cihazda |
+| vardiya | her vardiya değişiminin 1 dk öncesi (geçişle) ve sonrası; varsayılan 08:00, 16:00, 00:00 |
+| hafta | Pazar 23:59 (geçişle), Pazartesi 00:01 |
+| boş dönem | 3 yıl sonrası (sunucu verisi yeniden üretilmez), 5 yıl öncesi |
+| şu an | karşılaştırma için |
+
+Her anda her ekranda bulgu sayılan: sayfa hatası (zamanlayıcıda atılan dahil), konsol hatası, aynı kökene okuma isteğinde 4xx
+(her istekte 5xx), görünen hata kutusu, ekranda `Invalid Date`/`NaN`/`undefined`, eksi süre ("-2,5 saat"), ayardaki kurallar.
+Bulgu, görüldüğü anlarla tek satırda yazılır (`13/38 anda: 2026-03-16 18:48 Pzt, …`); her anda görülen bulgu "saate bağlı değil"
+diye işaretlenir. Tekrar: `--an 2026-03-16T18:48` yalnız o anı dener. Gecede daha çok gün: `--tohum $(date +%Y%m%d)`.
+
+**Projeye ekleme:** `zaman_matrisi.py`'yi `ekran_testleri.py`'nin yanına kopyala (kopya değiştirilmez) ve CI'da ekran testinin
+hemen arkasına, aynı sunucuyla:
+
+```yaml
+      - name: Zaman matrisi (38 an; ay/yıl sonu, gece yarısı, vardiya, boş dönem)
+        run: python3 tests/ekran/zaman_matrisi.py --adres http://127.0.0.1:8082/ --ayar tests/ekran/ekran.json
+```
+
+Ayar `ekran.json`'un `zaman` bölümüdür; yoksa ekranlar `duzen` listesinin ilk dördüdür ve araç ayarsız koşar (tarihe bağlı
+başka ekran varsa `zaman.ekranlar`). Saate bağlı mantığı
+olmayan proje `"yok": {"zaman": "neden"}` yazar (haftalık kapsam taraması `zaman_matrisi.py` ya da bu gerekçe olmayan depoyu listeler).
+
+```json
+"zaman": {
+  "ekranlar": ["#pano", {"ad": "Rapor", "sayfa": "#rapor", "adimlar": [{"tikla": "#hesapla"}], "bekle": ".kpi"}],
+  "donemli": [{"ad": "Pareto", "ekran": "#pano", "kap": "#pareto-grafik", "dolu": "svg rect", "bos_metin": "kayıt yok|no records"}],
+  "sunucu": {"adres": "/__test/saat?an={iso}&uret={uret}"},
+  "vardiyalar": ["07:00", "15:00", "23:00"],
+  "kurallar": [{"ad": "bugün", "sayfa": "#pano", "js": "z => document.querySelector('#bugun').dataset.gun === z.gun || 'pano günü ' + z.gun"}],
+  "konsol_izin": ["regex"], "istek_izin": ["/saglik"], "eksi_izin": "gecikme", "artik_izin": ["NaN"], "paralel": 4
+}
+```
+
+- **`donemli`:** döneme bağlı liste ya da grafik (son 24 saat, bu hafta); `ekran` (ad ya da sayfa) verilirse yalnız o ekranda aranır ve alan yoksa bulgudur, verilmezse her ekranda (bulunduğu yerde) denetlenir. Alanda `dolu` öğesi (varsayılan satır, liste, SVG, tuval, kart)
+  yoksa `bos_metin` görünmeli. Özet satırı kaç anda dolu, kaç anda boş görüldüğünü yazar; hiç boş görülmediyse `UYARI`: boş durum
+  denenmemiştir (sunucu saati ayarı gerekir).
+- **`sunucu`:** sunucu verisi tutan uygulamada tarayıcı saatini değiştirmek yetmez. Test sunucusu saat enjeksiyonu destekliyorsa her
+  andan önce `adres` çağrılır ({iso}, {epoch}, {uret}: boş dönem anında 0, veri yeniden üretilmez); `baslik` her isteğe anı başlık
+  olarak ekler. Örnek: Arıza Defteri `tests/ekran/sunucu.js` (`/__test/saat`, her anda o ana üretilmiş 200 günlük veri).
+  `adres` verilince anlar sırayla denenir: sunucunun saati tek, paralel anlar birbirinin saatini değiştirir (Zimmet CI'da
+  4 paralel tarayıcı vardiya ekranında "-122381 dk" üretti). Paralel gerekiyorsa `baslik` (her istek kendi anını taşır; sınır geçişinde başlık da 2 dk ilerler). Örnek: Zimmet ve Kalkan
+  `tests/ekran/zaman-sunucu.js` (`X-Test-Saat` başlığı `AsyncLocalStorage` ile o isteğin `simdi()`'si olur).
+- **`kurallar`:** `z` = `{iso, gun, saat, dilim, ad}` (gün ve saat Türkiye saatiyle); `true` ya da nedeni döner.
+- Python sunucu testleri aynı anları içe aktarabilir: `from zaman_matrisi import anlar` → saat dilimli `datetime` listesi.
+- Yavaşlık: bir açılış ~1 sn; anlar 4 tarayıcıda paralel denenir (`--paralel`). Ekran listesi uzunsa `zaman.ekranlar` ile tarihe bağlı
+  ekranlar seçilir.
+- **Sınavı:** `test_zaman_matrisi.py` bilerek bozulmuş sayfada altı türü (günün seçimi, eksi süre, ay sonunda `Invalid Date`, boş Pareto,
+  Pazar günü okuma 404'ü, gece yarısı geçerken hata) bulur, günün seçiminin yalnız bazı günlerde düştüğünü gösterir, düzgün sayfada susar.
+
 ## Hoyrat kullanıcı (`hoyrat.py`)
 
 Aynı ekran listesini (`duzen`) kullanır, ayrıca ayar istemez. Her ekranda absürt şeyler yapar:
@@ -151,6 +215,10 @@ Adımlar: `tikla`, `yaz: [seçici, değer]`, `sec: [seçici, değer]`, `isaretle
   `"yok": {"iki_sekme": "veri sunucuda, her kayıt tek iş"}` yazar. Sınavı: `test_iki_sekme.py`.
 - **Ekran gerçekten açıldı mı:** giriş ya da deneme alanı isteyen uygulamada `hazirla`, beklenen öğe yoksa `throw new Error(...)` ile durur.
   Aralık 2026: Zimmet'te saatlik alan sınırı dolunca dört ekran yerine karşılama sayfası denetlendi ve "0 bulgu" yazdı.
+- **Sayfa hatası her bölümde:** denetimlerin açtığı her sayfada yakalanmamış JS hatası (pageerror) `[sayfa-hatasi]` bulgusudur.
+  Bilinen ve kabul edilen hata `"sayfa_hatasi_yoksay": ["düzenli ifade"]` ile geçilir. 25 Aralık 2026: Kıvılcım'da açılış günün
+  karışımı Sözel alana denk geldiği günlerde hata veriyordu; araç sayfayı on bir denetimde açtığı hâlde hatayı dinlemiyordu.
+  Tarihe ya da rastgeleliğe bağlı ekranı olan proje kendi testinde açılışı birden çok günle de dener (Kıvılcım `tests/konsol_test.py`).
 - **`"ortak_oturum": true`:** yalnız bakan bölümler (`duzen`, `dil`) tek deneme alanını paylaşır; sınır dolmaz, koşu kısalır.
 - **Uyarı nasıl anlaşılır:** tarayıcının balonu, `aria-invalid` ya da ekrana yeni gelen uyarı cümlesi. Yalnız `min="1"` yetmez.
 - **Kaybetmek yerine sormak da olur:** `taslak`, çıkmadan önce onay soran uygulamayı geçerli sayar.

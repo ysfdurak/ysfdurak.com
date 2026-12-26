@@ -39,6 +39,8 @@ Bir bulgunun sonucu yanlış gösterip göstermediğinden emin olunamıyorsa aci
 
 **Hata defteri değişmedi:** Kayıt bulunduğu an yazılır, bekletilmez.
 
+**Kural sıkılaşınca önce taban taraması (25 Aralık 2026):** Gece bütün projelerde koşan ortak bir kural (ortak yük testi, ajan, senaryo duman, görsel fark, istemci performansı) keskinleşince önce o dalla bütün hedeflerde bir kez koşar; `pr.sh birlestir` bu koşu yeşil değilse durur (`taban_kapisi`, dosya listesi `araclar/portfoy/taban.py`). Çıkan eski sorun ya düzeltilir ya da sahibi (düzeltecek PR ya da issue) ve en çok 7 günlük son tarihiyle `araclar/portfoy/taban-borcu.json`'a yazılır. Gece özeti onu "BORÇ (bilinen)" diye ayrı gösterir, kırmızıyı yalnız yeni bulgu yapar; son tarih geçince bulgu yine kırmızıdır. Neden: 24 Aralık'ta iki kural PR'ı (#666, #672) birleşti, aylardır süren sorunlar aynı gece bir anda kırmızıya döndü ve sabah her şey bozulmuş gibi göründü.
+
 **Çıkış zamanı:**
 - **Kör testler sürerken:** Taslak PR, projenin kör test sırası gelince turdan hemen önce birleşir. Tur boyunca programa yalnız acil düzeltme girer; turun bulguları kapanışta tek sürüm olur. Sırası gelmeyen projeden yalnız acil sürüm çıkar.
 - **Kör testlerden sonra:** Aşağıdaki "Kör testlerden sonra" bölümündeki sınıfa göre.

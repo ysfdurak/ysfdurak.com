@@ -10,7 +10,7 @@ on:
     - cron: '23 2 * * *'   # her gece 05:23 TR = 02:23 UTC (gece yük testiyle aynı gece; Aralık 2026: haftalıktan geceliğe)
   workflow_dispatch:
   push:
-    paths: ['araclar/ajan/**', 'sablonlar/kurum-paketi/yuk/ajan.py', '.github/workflows/statik-ajan.yml']
+    paths: ['araclar/ajan/**', 'sablonlar/kurum-paketi/yuk/ajan.py', '.github/workflows/statik-ajan.yml', 'araclar/portfoy/taban-borcu.json']
 
 permissions:
   contents: read
@@ -91,6 +91,12 @@ jobs:
             --cikti sonuc --sure 900 --personalar "$P" --etiket "${{ matrix.site.ad }} · statik" | tee sonuc.txt
           kod=${PIPESTATUS[0]}
           grep -E '^(BULGU|ÖZET)' sonuc.txt >> "$GITHUB_STEP_SUMMARY" || true
+          # Ağır bulguların hepsi bilinen taban borcuysa (araclar/portfoy/taban-borcu.json, isaret statik-ajan, süresi dolmamış) kırmızı değil
+          if [ "$kod" != 0 ] && [ -f sonuc/rapor.json ]; then
+            python3 araclar/portfoy/taban.py ajan sonuc/rapor.json "${{ matrix.site.ad }}" statik-ajan > borc.txt; borc=$?
+            cat borc.txt >> "$GITHUB_STEP_SUMMARY"
+            [ "$borc" = 0 ] && { echo "::warning::${{ matrix.site.ad }}: ajanın ağır bulguları bilinen taban borcu (son tarihe kadar kırmızı sayılmaz)"; kod=0; }
+          fi
           [ "$kod" = 0 ] || { echo "::error::${{ matrix.site.ad }}: ajan kritik/yüksek bulgu buldu"; exit 1; }
           # Ekranlara ulaşamayan ajan "temiz" sayılmaz: iş kırmızı biter, is-izleme issue açar (22 Aralık 2026)
           if grep -q '(kapsam)' sonuc.txt; then echo "::error::${{ matrix.site.ad }}: ajan ekranların hepsine ulaşamadı (senaryo eskimiş olabilir)"; exit 1; fi

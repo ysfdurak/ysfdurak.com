@@ -14,6 +14,8 @@ Kaynak: ysfdurak.com/sablonlar/ekran-testleri/ekran_testleri.py
   dosya     indirilen Excel/CSV'de sayı metin olarak yazılmamış, undefined/NaN sızmamış mı
   turkce    İngilizce kullanımda Türkçe kalan her şey: bütün ekranlar (duzen listesi), alan ipuçları, seçenekler ve indirilen
             her dosya (dosya listesi: sayfa adı, hücre, formül metni, grafik, not). Ayarı yoksa da koşar
+  (her bölüm) açılan sayfada yakalanmamış JS hatası (pageerror) "[sayfa-hatasi]" bulgusudur; kabul edilen hata ayarda
+            "sayfa_hatasi_yoksay": ["düzenli ifade"]
   kayma     açılış telefonda yavaş ağ ve işlemcide: düzen kayması (CLS) ve ilk büyük içerik (LCP) sınırda mı; ayarı
             yoksa varsayılan sınırlarla koşar (gece Lighthouse bütçesini aşacak site PR'da kırmızı olsun)
 
@@ -301,6 +303,10 @@ class Kosu:
         self.dil_ek = ayar.get("diller", {"tr": "?lang=tr", "en": "?lang=en"})
         self.bekle = ayar.get("bekle_ms", 700)
         self.olcum = []   # kayma bölümünün her ölçümü (yeşilken de yazılır: sınıra ne kadar yakın olduğu görünsün)
+        # Açılan her sayfanın yakalanmamış JS hatası (pageerror). Neden (25 Aralık 2026): Kıvılcım'da açılış bazı günler
+        # "Cannot read properties of undefined" verdi; bu araç sayfayı on bir denetimde açtığı hâlde hatayı dinlemiyordu,
+        # canlıda görsel fark testi buldu. Bilinen ve kabul edilen hata "sayfa_hatasi_yoksay" (düzenli ifade) ile geçilir.
+        self.sayfa_hatalari = {}
 
     def ac(self, sayfa="", dil="tr", gorunum=None, salt_okuma=False):
         """Her deneme temiz tarayıcı bağlamında başlar."""
@@ -308,6 +314,7 @@ class Kosu:
         ortak = salt_okuma and self.ayar.get("ortak_oturum")   # yalnız bakan denetimler tek deneme alanını paylaşır (saatlik alan sınırı)
         b = self.t.new_context(storage_state=self.oturum.get(dil) if ortak else None, viewport={"width": g[0], "height": g[1]}, locale="tr-TR" if dil == "tr" else "en-US")
         s = b.new_page()
+        s.on("pageerror", lambda e, s=s: self.sayfa_hatasi(s, e))
         s.set_default_timeout(self.ayar.get("sure_asimi_ms", 8000))
         s.goto(self.adres + self.ayar.get("yol", "") + self.dil_ek.get(dil, "") + sayfa)
         s.wait_for_timeout(self.bekle)
@@ -348,6 +355,16 @@ class Kosu:
 
     def ekle(self, tur, ad, ileti):
         self.bulgu.append(f"[{tur}] {ad}: {ileti}")
+
+    def sayfa_hatasi(self, s, e):
+        ileti = (str(e).splitlines() or ["?"])[0][:200]
+        if not any(re.search(y, ileti) for y in self.ayar.get("sayfa_hatasi_yoksay", [])):
+            self.sayfa_hatalari.setdefault(ileti, s.url.replace(self.adres, "/"))
+
+    def sayfa_hatalarini_yaz(self):
+        for ileti, yer in self.sayfa_hatalari.items():
+            self.ekle("sayfa-hatasi", yer, ileti)
+        self.sayfa_hatalari = {}
 
     def esit(self, k):
         degerler = {}
@@ -735,6 +752,7 @@ class Kosu:
                     getattr(self, tur)(k)
                 except Error as e:   # adım tamamlanamadı: ekran değişmiş ya da bozulmuş, sessiz geçilmez
                     self.ekle(tur, k if isinstance(k, str) else k.get("ad", k.get("sayfa", "?")), "adım tamamlanamadı: " + str(e).splitlines()[0])
+        self.sayfa_hatalarini_yaz()
 
 
 def main():

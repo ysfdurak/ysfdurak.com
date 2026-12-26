@@ -45,6 +45,15 @@ NODE() { if command -v node >/dev/null; then node "$@"; else
   docker run --rm --network host -v "$YUK:$YUK:ro" -v "$SONUC:$SONUC" node:24-slim node "$@"; fi; }
 
 q() { python3 -c "import json,sys; d=json.load(open('$BURASI/projeler.json'))['projeler']; $1" "${@:2}"; }
+# Bir kaydın senaryo ortamı (kayıt ve ajan): önce BÜTÜN kayıtların kayit_env anahtarları kaldırılır, sonra yalnız bu kaydınki
+# verilir. 23-24 Aralık 2026: döngüdeki "export" bir sonraki projeye taşınıyordu; kalkan-kurum'un YUK_KURUM_PAROLA'sı komşu
+# kalkan ve zimmet demo senaryolarını kurum yoluna (?kod=, #sifre) soktu, nabiz-kurum'un YUK_SITE_SIFRESI'si nabiz demoyu:
+# üçü de 0 adım (GEÇERSİZ ÖLÇÜM). Test: test_ayar_kontrol.py › KayitOrtami.
+kayit_ortami() {
+  q 'import shlex; hepsi = sorted({k for v in d.values() for k in v.get("kayit_env", {})})
+kendi = d[sys.argv[1]].get("kayit_env", {})
+print("; ".join((["unset " + " ".join(hepsi)] if hepsi else []) + ["export %s=%s" % (k, shlex.quote(v)) for k, v in kendi.items()]))' "$1"
+}
 
 # Açılacak projeler: tek kipte hedef + bağımlıları, komşu kipinde hepsi
 if [ "$KOMSU" = "0" ]; then
@@ -173,10 +182,10 @@ for p in $YUKLU; do
   # Senaryo dosyası projenin denenen dalında yoksa (ör. ana dala henüz girmedi) bu proje kayıtsız kalır, test sürer
   [ -f "$sen" ] || { echo "::warning::$p için senaryo dosyası yok ($sen); kaydedilmiyor, oynatılmıyor"; continue; }
   echo "::group::tarayıcı kaydı $p"
-  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi)
-  eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$p")"
-  PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
-    --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
+  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi): yalnız bu kaydınki, alt kabukta
+  ( eval "$(kayit_ortami "$p")"
+    PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
+      --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" ) || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
   echo "::endgroup::"
 done
 
@@ -270,13 +279,14 @@ AJAN_PID=
 # ajan_senaryo: yükü k6 ile ölçülen projelerde (Destek, İvme) ajanın tarayıcı girişi; yoksa yük senaryosu kullanılır
 hsen=$(q 'print(d[sys.argv[1]].get("ajan_senaryo") or d[sys.argv[1]].get("senaryo",""))' "$HEDEF")
 if [ "$AJAN" = "1" ] && [ -n "$hsen" ]; then
-  eval "$(q 'import shlex; print(" ".join("export %s=%s" % (k, shlex.quote(v)) for k, v in d[sys.argv[1]].get("kayit_env", {}).items()))' "$HEDEF")"
   # Ajan hemen açılır ama yalnız hazırlık yapar (senaryonun hazirla()'sı: demo alanını yük doldurmadan ayırır), sonra YAYILMA bekler
-  ( echo "Ajan hazırlığı: $(date +%T), deneme $YAYILMA sn sonra ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
+  ( eval "$(kayit_ortami "$HEDEF")"
+    echo "Ajan hazırlığı: $(date +%T), deneme $YAYILMA sn sonra ($HEDEF, $KIP kipi, $KULLANICI kullanıcı yük altında)"
     PY "$YUK/ajan.py" --adres "http://127.0.0.1:${HOSTPORT[$HEDEF]}/" --senaryo "$ISYERI/$HEDEF/$hsen" --cikti "$SONUC/ajan" \
       --anahtar "$ANAHTAR" --etiket "$HEDEF · $KIP · $KULLANICI kullanıcı yük altında" --bekle "$YAYILMA" --sure $(( YAYILMA * 2 )) \
-      --ret "$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$HEDEF")" > "$SONUC/ajan.txt" 2>&1
-    echo $? > "$SONUC/ajan-kod.txt" ) &
+      --ret "$(q 'print(d[sys.argv[1]].get("ret_alani",""))' "$HEDEF")" > "$SONUC/ajan.txt" 2>&1 && kod=0 || kod=$?
+    # Alt kabuk set -e'yi devralır: "|| kod=$?" olmadan ajan düşünce bu satır hiç koşmaz (Pusula, 24 Aralık 2026)
+    echo "$kod" > "$SONUC/ajan-kod.txt" ) &
   AJAN_PID=$!
 fi
 for pid in "${PIDLER[@]}"; do wait "$pid" || true; done
@@ -339,6 +349,10 @@ docker logs "$HKAP" 2>&1 | grep TANI_YAVAS | awk '{print $3,$4,$6,$7}' | sort | 
 grep -h "ilk bağlantı hatası" "$SONUC/$HEDEF"/oynat-*.txt 2>/dev/null || true
 echo "::endgroup::"
 ONEK="$ONEK" KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
+# Taban borcu (25 Aralık 2026): kural sıkılaşınca bulunan, sahibi ve son tarihi belli bilinen bulgu işi kırmızı yapmaz;
+# işareti borc-*.txt'ye taşınır, ozet.md'ye "BORÇ (bilinen)" satırı eklenir. Süresi dolan borç yine kırmızıdır.
+TABAN_PY="${TABAN_PY:-$BURASI/../../../../araclar/portfoy/taban.py}"
+[ -f "$TABAN_PY" ] && python3 "$TABAN_PY" yuk "$SONUC" "$KIP" "$HEDEF" >/dev/null || true
 cat "$SONUC/ozet.md"
 # Kaydı uygulamaya ulaşmayan proje (yalnız statik dosya) ölçülmüş sayılmaz: iş kırmızı biter (19 Aralık 2026, Emanet kurum)
 GECERSIZ=""
@@ -348,6 +362,9 @@ for f in "$SONUC"/gecersiz-*.txt; do [ -e "$f" ] && GECERSIZ="$GECERSIZ $(basena
 HATALI=""
 for f in "$SONUC"/hatali-*.txt; do [ -e "$f" ] && HATALI="$HATALI $(basename "$f" .txt | sed 's/^hatali-//') ($(head -1 "$f"))"; done
 [ -n "$HATALI" ] && echo "::error::Yükte sorun: $HATALI (ayrıntı ozet.md)"
+BORC=""
+for f in "$SONUC"/borc-*.txt; do [ -e "$f" ] && BORC="$BORC $(basename "$f" .txt | sed 's/^borc-//') ($(head -1 "$f"))"; done
+[ -n "$BORC" ] && echo "::warning::Bilinen taban borcu (kırmızı sayılmadı, araclar/portfoy/taban-borcu.json):$BORC"
 if [ "${TEMIZLE:-0}" = "1" ]; then
   for p in $ACIK; do docker rm -f "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")" >/dev/null 2>&1 || true; docker volume rm -f "yuk-$p-veri" >/dev/null 2>&1 || true; done
   docker network rm yuk >/dev/null 2>&1 || true

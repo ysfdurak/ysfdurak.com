@@ -30,6 +30,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -98,17 +100,34 @@ def servis_ayari(metin, kap):
     return None, None
 
 
-def oku(depo, yol, yerel):
+class Okunamadi(Exception):
+    """Ağ aksaması: dosyanın olup olmadığı bilinmiyor (404 değil)."""
+
+
+def oku(depo, yol, yerel, aksamada_hata=False):
+    """Dosya metni; yoksa (404) None. Ağ aksaması üç kez denenir, yine olmazsa None ya da (aksamada_hata) Okunamadi.
+    25 Aralık 2026: aynı dakikada başlatılan dört yük testinin ikisinde plan adımı raw.githubusercontent.com'dan okuyamadı;
+    okunamayan kurum tohumu "depoda yok" farkı sayıldı ve yük testi hiç koşmadı (koşu 51786536257, 51794256033)."""
     if depo.endswith('/ysfdurak.com') and os.path.isfile(os.path.join(KOK, yol)):
         return open(os.path.join(KOK, yol), encoding='utf-8').read()
     if yerel:
         p = os.path.join(yerel, depo.split('/')[-1], yol)
         return open(p, encoding='utf-8').read() if os.path.isfile(p) else None
-    try:
-        with urllib.request.urlopen(f'https://raw.githubusercontent.com/{depo}/HEAD/{yol}', timeout=20) as r:
-            return r.read().decode('utf-8')
-    except Exception:
-        return None
+    son = None
+    for deneme in range(3):
+        try:
+            with urllib.request.urlopen(f'https://raw.githubusercontent.com/{depo}/HEAD/{yol}', timeout=20) as r:
+                return r.read().decode('utf-8')
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            son = e
+        except Exception as e:  # noqa: BLE001 (zaman aşımı, bağlantı)
+            son = e
+        time.sleep(2 * (deneme + 1))
+    if aksamada_hata:
+        raise Okunamadi(f'{depo}/{yol}: {son}')
+    return None
 
 
 TOHUM_BICIMI = re.compile(r'^(?:node|python3?) (tools/[\w./-]+\.(?:mjs|cjs|js|py))(?: "\$[A-Z][A-Z0-9_]*")*$')
@@ -123,7 +142,12 @@ def tohum_denetle(ad, k, yerel):
     if not m:
         return [f'{ad}: kurum_tohum "{komut}" proje deposundaki tools/ betiği değil ya da sabit argüman (kişi kodu, '
                 f'kayıt no) içeriyor; seçimi projenin tools/yuk-kurum-tohum.* betiğine taşı, o depoda testle kilitle']
-    if oku(k['depo'], m.group(1), yerel) is None:
+    try:
+        metin = oku(k['depo'], m.group(1), yerel, aksamada_hata=True)
+    except Okunamadi as e:  # ağ aksaması "betik yok" farkı değildir: uyarı, yük testi koşar
+        print(f'::warning::Ayar kaynağı okunamadı: {ad}: kurum_tohum betiği {e}')
+        return []
+    if metin is None:
         return [f'{ad}: kurum_tohum betiği {k["depo"]}/{m.group(1)} depoda yok (test kabına tools/ kopyalanır)']
     return []
 
