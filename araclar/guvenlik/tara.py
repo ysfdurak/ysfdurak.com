@@ -816,16 +816,13 @@ def tara(d, audit=False):
         if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
 
-    # --- "Bugün" UTC'den alınmasın (ortak çatı paket 3, 22 Aralık 2026): Türkiye'de 00.00-03.00 arasında bir gün geride kalır.
-    # Sunucu ve ortak kayıt trGunu(), verisi cihazda kalan araç yerelGun() kullanır (sablonlar/ortak-cati/zaman.mjs).
+    # --- "Bugün" UTC'den alınmasın (ortak çatı paket 3, 22 Aralık 2026): kural `utc-gun` aşağıda, zor veri kalıplarıyla birlikte
+    # (27 Aralık 2026'da genişledi ve orta oldu: yalnız `new Date().toISOString().slice(0, 10)` aranıyordu, düşük önemdeydi ve
+    # PR'ı durdurmuyordu; İvme, Emanet ve İngilizce Atölyesi aynı hatayı SQL ve getUTC* ile yazdı).
     BETIK = ('.js', '.mjs', '.jsx', '.ts', '.tsx', '.html')
     URUN_DISI = ('tests/', 'test/', 'tools/', 'araclar/', 'docs/', 'scripts/', 'demo/', 'uretec/', 'sunucu/')
     urun = [f for f in F if f.endswith(BETIK) and not f.startswith(ATLA + URUN_DISI) and not f.endswith(IKILI)
             and not re.search(r'(^|/)(tests?|node_modules|dist|vendor)/|\.test\.', f)]
-    for f in urun:
-        n = len(re.findall(r'new Date\(\)\s*\.toISOString\(\)\s*\.(?:slice|substring)\(\s*0\s*,\s*10\s*\)', yorum_satirsiz(oku(os.path.join(d, f)), f)))
-        if n:
-            b('düşük', 'utc-gun', f'"Bugün" UTC günüyle alınıyor ({n} yer); gece 00.00-03.00 arasında bir gün geride kalır: ortak-cati/zaman.mjs trGunu() ya da yerelGun()', f)
 
     # --- Sayı alanı tekerlekte değişmesin (ortak çatı paket 2): hata defterinde yedi projede tekrarlandı; ekran testi olmayan
     # depoda kimse yakalamıyordu. Sayı alanı olan arayüzde sayiAlaniKoru() ya da eşdeğeri aranır.
@@ -933,6 +930,20 @@ def tara(d, audit=False):
         for yer, ne in yerler:
             b('orta', 'olay-dongusu', f'Olay döngüsünde engelleyen iş ({ne}): bu sürerken süreçteki bütün istekler bekler. '
               'İş parçacığına al (Python: run_in_threadpool / anyio.to_thread; Node: await scrypt / worker)', yer)
+
+    # --- Zor veri turunun statik yakalanan iki kalıbı (27 Aralık 2026, docs/KONTROL_LISTESI.md "Kural: zor veri", K1 ve K2).
+    # K1 `utc-gun`: "bugün", ay ve dönem UTC gününden kesiliyor (İvme dönem raporu, Emanet 90 gün sayısı, İngilizce Atölyesi
+    # aralıklı tekrar). K2 `sessiz-ust-sinir`: özet ya da dışa aktarma 1.000 ve üstü sabit bir sınırla kesiliyor (Arıza
+    # Defteri 100.000, Nabız 20.000). Bilinçli kullanım satırına neden yazılarak işaretlenir: "utc-bilerek",
+    # "sinir-bildiriliyor". Yer dosyadır, satır numarası iletide durur: araya satır girince eski bulgu "yeni" sayılmaz.
+    for kural, f, no, kod in zor_veri_kaliplari(d, F):
+        if kural == 'utc-gun':
+            b('orta', 'utc-gun', f'Gün ya da ay UTC ile kesiliyor (satır {no}: `{kod}`): Türkiye saatiyle 00:00-03:00 arasındaki kayıt önceki güne ya da aya '
+              'düşer. Sunucuda Europe/Istanbul (trGunu), yalnız tarayıcıda çalışan uygulamada cihazın yerel günü (yerelGun; sablonlar/ortak-cati/zaman.mjs, '
+              'docs/KONTROL_LISTESI.md "Kural: zor veri" K1); bilinçliyse satıra "utc-bilerek: <neden>"', f)
+        else:
+            b('orta', 'sessiz-ust-sinir', f'Sabit üst sınır (satır {no}: `{kod}`): özet kesilmiş listeden hesaplanmaz, liste ve dışa aktarma sınıra takılınca '
+              'bunu ekranda ve dosyada söyler (docs/KONTROL_LISTESI.md "Kural: zor veri" K2); söylüyorsa satıra "sinir-bildiriliyor: <nerede>"', f)
 
     # --- ffmpeg standart girdiyi okur; arka planda ya da betikte -nostdin olmadan çağrılınca durur
     # (hata defteri: "Arka planda ffmpeg hiç bitmedi"). Çağrı satırı ve sonraki 3 satırda -nostdin aranır.
@@ -1264,6 +1275,87 @@ def olay_dongusu_engelleri(d, F):
                     yerler.append((f'{f}:{i}', f'{m.group(1)}()'))
             if yerler:
                 sonuc.append((f, yerler))
+    return sonuc
+
+
+_ZV_DISARI = re.compile(r'(^|/)(tests?|testler|__tests__|e2e|tools?|araclar|scripts?|docs|sablonlar|on-test|node_modules|vendor|dist|build|Checks|scratchpad)/|^(demo|uretec)/'
+                        r'|\.(test|spec)\.|(^|/)test_[^/]*\.py$|_test\.py$|\.d\.ts$|\.min\.')
+_ZV_UZANTI = ('.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.py', '.sql', '.html', '.astro', '.svelte', '.vue')
+_ZV_DOSYA_ADI = re.compile(r'''(?i)dosya_?ad|file_?name|\.download\b|\.(csv|xlsx?|json|zip|pdf|txt|png|html|db|sqlite|log)['"`]''')
+_ZV_SAAT_DILIMLI = re.compile(r"(?i)AT\s+TIME\s+ZONE|\+3 hours|localtime|Europe/Istanbul")
+_ZV_SIMDI = re.compile(r'new Date\(\s*\)|Date\.now\(\)')
+_ZV_DAMGA = re.compile(r'(?i)(?:creat|updat|clos|open|archiv|resolv)\w*at\b|_at\b|_ts\b|timestamp|olustur|kapan|\bts\b|zaman')
+# Yalnız tarih taşıyan değerle (GG.AA.YYYY metninden kurulmuş, öğlene ya da UTC gece yarısına sabitlenmiş) ya da zaten +3 saat
+# kaydırılmış anla yapılan iş gün sınırını kaydırmaz. Ders içeriğindeki SQL (<code>, <td>) ürün kodu değildir.
+_ZV_YALNIZ_TARIH = re.compile(r'''T\d\d:00:00(?:\.000)?Z|\+\s*['"`]Z['"`]|\b3\s*\*\s*(?:3_?600_?000|36e5|SAAT\w*|HOUR\w*)|OFFSET|Date\.UTC\(''')
+_ZV_DERS = re.compile(r'<code>|<td>|<p>|<pre>')
+_ZV_UTC_JS = re.compile(r'''toISOString\(\)\s*\.\s*(?:slice|substring|substr)\(\s*0\s*,\s*(?:10|7)\s*\)|toISOString\(\)\s*\.\s*split\(\s*['"`]T['"`]\s*\)\s*\[\s*0\s*\]''')
+_ZV_UTC_JS_AL = re.compile(r'\.getUTC(?:FullYear|Month|Date)\(')   # yalnız "şimdi" ya da kayıt zaman damgası aynı satırdaysa
+_ZV_UTC_SQL = re.compile(r"""(?i)\bdate\(\s*'now'|\bstrftime\(\s*'%Y(?:-%m(?:-%d)?)?'\s*,\s*'now'|(?<![\w.$])CURRENT_DATE\b(?!\s*[=:(])"""
+                         r"""|(?:\b\w*(?:_at|_ts|_time|timestamp|zaman|olusturma|kapanis|acilis)\w*|\bnow\(\)|\bCURRENT_TIMESTAMP)::date\b"""
+                         r"""|\bDATE_TRUNC\(\s*'(?:day|week|month|quarter|year)'\s*,""")
+_ZV_UTC_PY = re.compile(r'''utcnow\(\)\s*\.\s*(?:date|strftime)\(|\.now\(\s*(?:datetime\.)?(?:timezone\.utc|UTC)\s*\)\s*\.\s*(?:date\(|strftime\(\s*['"]%Y-%m(?:-%d)?['"])''')
+_ZV_BUGUN_PY = re.compile(r'\bdate\.today\(\s*\)')
+_ZV_TZ_AYARLI = re.compile(r'''tzset\(|\bTZ\s*[=:]\s*['"]?Europe/Istanbul''')
+# 1: LIMIT N · 2: .slice(0, N) · 3: .slice(-N) · 4: take: N · 5: limit ?? N · 6: ..._AZAMI = N gibi adlı sabit
+_ZV_SINIR = re.compile(r'\bLIMIT\s+(\d[\d_]*)\b|\.slice\(\s*0\s*,\s*(\d[\d_]*)\s*\)|\.slice\(\s*-\s*(\d[\d_]*)\s*\)|\btake\s*:\s*(\d[\d_]*)\b'
+                       r'|\blimit\s*(?:\?\?|\|\|)\s*(\d[\d_]*)\b'
+                       r'|\b\w*(?:AZAMI|_SINIR|SINIRI|MAX_(?:SATIR|KAYIT|ROWS?|RECORDS?))\w*\s*=\s*(\d[\d_]*)\b')
+# .slice(0, 2000) çoğu kez metin kısaltır (girdi sınırı). Dizi olduğu belli olan alıcı (dizi yöntemi, köşeli ayraç) bulgudur;
+# adı metin söyleyen ya da ne olduğu belli olmayan çağrı sonucu sayılmaz.
+_ZV_DIZI_ALICI = re.compile(r'(?:\.(?:reverse|sort|toSorted|toReversed|filter|map|flatMap|flat|concat|values|keys|entries|from|all|split)\([^()]*(?:\([^()]*\)[^()]*)*\)|\])\s*$')
+_ZV_METIN_ADI = re.compile(r'(?i)(?:text|metin|note?|problem|solution|sql|raw|ctx|code|kod|str|msg|mesaj|message|aciklama|desc\w*|title|baslik|name|ad|html|stderr|stdout|out|cikti|'
+                           r'onizleme|body|govde|icerik|content|line|satir|stack|value|url|href|\b[stv])\s*\??$')
+
+
+def _zv_dilim_dizi_mi(once):
+    """`.slice(` çağrısından önceki metne bakar: alıcı dizi gibi mi?"""
+    if once.rstrip().endswith((')', ']')):
+        return bool(_ZV_DIZI_ALICI.search(once))
+    return bool(re.search(r'[\w$]\s*\??$', once)) and not _ZV_METIN_ADI.search(once)
+
+
+def zor_veri_kaliplari(d, F):
+    """[(kural, dosya, satır, kod)]: `utc-gun` (gün ya da ay UTC ile kesiliyor) ve `sessiz-ust-sinir` (1.000 ve üstü sabit sınır).
+
+    Yanlış alarmı düşük tutmak için: testler, araçlar ve belgeler; yorum satırları; dosya adı üreten satırlar (yedek adı UTC
+    olabilir); saat dilimi yazan SQL satırı; yalnız tarih taşıyan değerle yapılan iş (`T00:00:00Z`, `Date.UTC(`, `+ 3 * SAAT`);
+    ders içeriğindeki SQL; metin kısaltan `.slice`; "utc-bilerek" / "sinir-bildiriliyor" notu taşıyan satır sayılmaz. `getUTC*`
+    yalnız "şimdi" ya da kayıt zaman damgası aynı satırdaysa, `date.today()` yalnız saat dilimi Europe/Istanbul yapılmamış
+    sunucuda (Dockerfile ya da compose olan depoda) bulgudur: masaüstünde ve kişisel araçta cihazın günü doğrudur.
+    Göremediği: sınırı başka dosyadaki sabitten ya da değişkenden alan sorgu, birden çok satıra yayılan SQL, değişkene
+    alınmış tarihin sonradan kesilmesi."""
+    sunucu = any(re.search(r'(^|/)(Dockerfile[^/]*|compose\.ya?ml|docker-compose[^/]*\.ya?ml)$', f) for f in F)
+    # Sunucu saat dilimini Europe/Istanbul yaptıysa date.today() zaten Türkiye günüdür.
+    bugun_utc = sunucu and not any(_ZV_TZ_AYARLI.search(oku(os.path.join(d, f))) for f in F
+                                   if re.search(r'(^|/)(Dockerfile[^/]*|[^/]*compose[^/]*\.ya?ml|[^/]*\.py)$', f))
+    sonuc = []
+    for f in F:
+        if f.endswith(IKILI) or not f.endswith(_ZV_UZANTI) or _ZV_DISARI.search(f):
+            continue
+        kaynak = oku(os.path.join(d, f))
+        if len(kaynak) > 2_000_000:
+            continue
+        py, sql = f.endswith('.py'), f.endswith('.sql')
+        yorum = ('#',) if py else ('--',) if sql else ('//', '*', '/*', '<!--')
+        for i, l in enumerate(kaynak.splitlines(), 1):
+            y = l.strip()
+            if not y or len(y) > 1000 or y.startswith(yorum):
+                continue
+            kod = re.sub(r'\s+', ' ', y)[:90].replace('`', "'")
+            if 'utc-bilerek' not in l and not _ZV_DOSYA_ADI.search(l):
+                js = not py and not sql and not _ZV_YALNIZ_TARIH.search(l) and (
+                    _ZV_UTC_JS.search(l) or (_ZV_UTC_JS_AL.search(l) and (_ZV_SIMDI.search(l) or _ZV_DAMGA.search(l))))
+                if js or (py and (_ZV_UTC_PY.search(l) or (bugun_utc and _ZV_BUGUN_PY.search(l)))) \
+                        or (_ZV_UTC_SQL.search(l) and not _ZV_SAAT_DILIMLI.search(l) and not _ZV_DERS.search(l)):
+                    sonuc.append(('utc-gun', f, i, kod))
+            if 'sinir-bildiriliyor' not in l:
+                for m in _ZV_SINIR.finditer(l):
+                    n = int(next(g for g in m.groups() if g).replace('_', ''))
+                    if n < 1000 or ((m.group(2) or m.group(3)) and not _zv_dilim_dizi_mi(l[:m.start()])):
+                        continue
+                    sonuc.append(('sessiz-ust-sinir', f, i, kod))
+                    break
     return sonuc
 
 

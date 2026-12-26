@@ -21,6 +21,8 @@ Yusuf'un kararı (22 Aralık 2026): deneme yalnız Türkçe tarayıcı sürümü
 4. **Teste çevir:** Bulunan her düzen, uydurma ad ve sayılarla küçük bir örneğe dönüştürülür ve her PR'da koşar.
 5. **Kaydet:** `on-test/gercek-veri/<proje>.md`: kaynaklar, dosya sayısı, bulunanlar, düzeltilenler, açık kalanlar.
 
+Gerçek veride çıkan ortak hata türlerinin kuralları (27 Aralık 2026 zor veri turu): `docs/KONTROL_LISTESI.md` → "Kural: zor veri"; hazır zor girdiler `sablonlar/zor-veri/`.
+
 Gerçek veri bulunamazsa kayda "bulunamadı, neden, onun yerine ne yapıldı" yazılır. Sentetik veri o zaman kullanılır ve sonuç "gerçek veriyle denenmedi" diye söylenir.
 
 ## Projeye göre ne aranır
