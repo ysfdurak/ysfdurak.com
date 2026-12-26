@@ -60,9 +60,9 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 
 ### Benzer öneri ve puanlama
 **Nerede:** `lib/similar.ts`, `lib/rewards.ts`
-**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
+**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
 **Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.
-**Anahtar:** ilk 5 harf kök, Jaccard, kural kopyası, kuruş paylaştırma
+**Anahtar:** ek ayırma, TF-IDF, kural kopyası, kuruş paylaştırma
 
 ## Mimari ve teknoloji
 
