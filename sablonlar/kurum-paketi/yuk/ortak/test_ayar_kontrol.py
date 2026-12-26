@@ -100,6 +100,23 @@ class TohumVeKapasite(unittest.TestCase):
         fark, notlar = ak.kapasite_denetle('zimmet', k, self.d)
         self.assertEqual((len(fark), len(notlar)), (0, 2))
 
+    def test_kisi_araligi_sanal_kullanicidan_kucukse_durdurur(self):
+        """26 Aralık 2026: zimmet-kurum 600 sicille 1000 sanal kullanıcı; aynı teslim iki kez iade edildi (409/403)."""
+        f = ak.kisi_denetle('zimmet-kurum', {'kisi': 'sicil=20001-20600'}, 1000)
+        self.assertEqual(len(f), 1)
+        self.assertIn('600 kişi', f[0])
+        self.assertEqual(ak.kisi_denetle('zimmet-kurum', {'kisi': 'sicil=20001-21000'}, 1000), [])
+        self.assertIn('biçiminde değil', ak.kisi_denetle('x', {'kisi': 'sicil=21000-20001'}, 10)[0])
+        self.assertEqual(ak.kisi_denetle('x', {}, 1000), [])
+
+    def test_kayitli_projelerde_kisi_araligi_yetiyor(self):
+        proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
+        self.assertEqual([f for a, k in proj.items() for f in ak.kisi_denetle(a, k, 1000)], [])
+
+    def test_calistir_kisi_araligini_tohuma_verir(self):
+        metin = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calistir.sh'), encoding='utf-8').read()
+        self.assertIn('"YUK_KISI": p["kisi"]', metin)
+
     def test_kayitli_projelerde_kisi_kodlu_tohum_yok(self):
         proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
         kotu = [a for a, k in proj.items() if k.get('kurum_tohum') and not ak.TOHUM_BICIMI.match(k['kurum_tohum'])]

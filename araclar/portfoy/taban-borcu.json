@@ -11,6 +11,17 @@
    "tarih": "2026-12-25",
    "son_tarih": "2027-01-01",
    "sahip": "ysfdurak/emanet#102"
+  },
+  {
+   "proje": "kalkan",
+   "kip": "tek",
+   "isaret": "yuk",
+   "desen": "^disk beklemesi %\\d+$",
+   "kural": "ozet.py tek kipte io full ≥ 15 işi kırmızı yapar (25 Aralık 2026)",
+   "bulgu": "Tek kipte disk beklemesi %19,3 (25 Aralık gecesi): açık alan tavanı 300'de anon + dosya sayfaları 384 MB'ı aşıyor; düzeltme (tavan 200, 1 KB sayfa) Sıradaki sürüm PR'ında bekliyor",
+   "tarih": "2026-12-26",
+   "son_tarih": "2027-01-02",
+   "sahip": "ysfdurak/kalkan#80"
   }
  ]
 }
