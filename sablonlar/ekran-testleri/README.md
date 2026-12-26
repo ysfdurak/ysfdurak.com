@@ -49,6 +49,8 @@ son LCP zamanı ölçülür; `bekle` seçicisi görünene kadar (yoksa sayfa yü
 koşmaz: ölçülen ilk açılıştır. Aşımda en büyük kaymanın kaynak öğeleri (`footer.alt y 227→558`) ve LCP öğesi yazılır; her ölçüm
 yeşilken de `KAYMA` satırıyla basılır (sınıra yakınlık görünsün). LCP sınırı yalnız telefonda uygulanır.
 
+> **Beklemeden tıklama yok:** adımda `document.querySelector('…').click()` yazılmaz; menüsü geç çizilen uygulamada öğe `null` gelir ve test sağlam kodda kırmızı olur (İvme, 26 Aralık 2026). `{"tikla": "…"}` adımı öğeyi bekler.
+
 ```json
 "kayma": {"bekle": "#sonuc .kpi", "cls": 0.15, "lcp": 3000, "gerekce": "harita kutusu boyunu sunucudan alıyor; düzeltme #123"}
 ```
