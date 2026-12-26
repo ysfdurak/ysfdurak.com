@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { isaretOku, maddeler, bitenleriCikar, prBlogu, blokYerlestir, isAdi, raporMetni, BLOK_BASI, BLOK_SONU } from './yapilacaklar-kural.mjs';
+import { isaretOku, maddeler, bitenleriCikar, prBlogu, blokYerlestir, isAdi, raporMetni, bekleyenKapanir, BLOK_BASI, BLOK_SONU } from './yapilacaklar-kural.mjs';
 
 test('işaretler okunur, bozuk işaret hata olarak döner', () => {
   assert.deepEqual(isaretOku('- x <!-- oto: pr ysfdurak/kalkan#46 -->'), { tur: 'pr', sahip: 'ysfdurak', depo: 'kalkan', no: 46 });
@@ -81,4 +81,14 @@ test('liste bu (açık) depoda durmaz; eşitleme açık deponun issue\'suna ve g
   assert.ok(!/GITHUB_REPOSITORY/.test(betik), 'issue hedefi bu depo olmamalı (YAPILACAKLAR_DEPO)');
   assert.ok(!/console\.log\([^)]*(silinen|bakilamayan)\.(map|join)/.test(betik), 'madde metni günlüğe yazılıyor');
   assert.ok(!/writeFileSync/.test(betik), 'liste çalışma klasörüne yazılmamalı (artifact ya da önbelleğe girebilir)');
+});
+
+// 26 Aralık 2026: #447 dört gün, bitmiş bir PR'la açık kaldı; hiç okunamayan üç gizli depo kapanmayı hep engelliyordu.
+test('bekleyen PR issue\'su: bekleyen kalmayınca kapanır; yalnız issue\'da PR\'ı yazan depoya bakılamıyorsa bekler', () => {
+  const govde = '- [butce #48](https://github.com/ysfdurak/butce/pull/48) · Tanımlar · 7 gün';
+  assert.equal(bekleyenKapanir(0, govde, ['istatistik', 'sorter-studio']), true, 'ilgisiz gizli depolar kapanmayı engellememeli');
+  assert.equal(bekleyenKapanir(0, govde, ['butce']), false, 'PR\'ı yazan depoya bakılamıyorsa bitti sayılmaz');
+  assert.equal(bekleyenKapanir(1, govde, []), false);
+  assert.equal(bekleyenKapanir(0, govde, []), true);
+  assert.equal(bekleyenKapanir(0, '- [butce-ek #2](https://github.com/ysfdurak/butce-ek/pull/2)', ['butce']), true, 'ad öneki eşleşme sayılmaz');
 });

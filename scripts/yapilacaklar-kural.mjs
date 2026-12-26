@@ -143,3 +143,12 @@ export function raporMetni({ depo, pr, bakilamayanDepo = [], silinen = [], bakil
     degisti ? 'Liste güncellendi.' : 'Liste zaten güncel.',
   ].join('\n');
 }
+
+// "Bekleyen PR" issue'su ne zaman kapanır? Bekleyen kalmadıysa kapanır; ama bakılamayan bir depo varsa o deponun bekleyen
+// PR'ı görülemiyor olabilir. Eskiden "bakılamayan depo varsa hiç kapatma" deniyordu: PR'larına hiç bakılamayan üç gizli depo
+// yüzünden bu koşul hep doğruydu ve issue (#447) 22 Aralık'tan 26 Aralık 2026'ya kadar bitmiş bir PR'la açık kaldı.
+// Artık yalnız issue'da PR'ı yazan bir depoya bakılamıyorsa bekletilir.
+export function bekleyenKapanir(bekleyenSayisi, issueGovdesi, bakilamayanDepo = [], sahip = 'ysfdurak') {
+  if (bekleyenSayisi > 0) return false;
+  return !bakilamayanDepo.some((d) => (issueGovdesi || '').includes(`github.com/${sahip}/${d}/pull/`));
+}
