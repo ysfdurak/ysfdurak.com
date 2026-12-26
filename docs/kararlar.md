@@ -156,3 +156,12 @@ Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
 - **Uygulama:** Acil / sıradaki sürüm / fikir ayrımı, proje başına tek taslak PR ve Aktif / Bakım / Dondurulmuş sınıfları: `docs/YOL_HARITASI.md`.
 - **Yorum (Claude):** Yanlış veri riski olan projelerde istisna sonucu etkileyen bulgu içindir; görünüm ve metin düzeltmesi orada da bekler. Tam muafiyet en sık sürüm çıkan projeleri düzenin dışında bırakırdı.
 - **Bedel:** Küçük kusurlar bir süre canlıda kalır.
+
+### Türkçe rehberler dizine girmiyor: önce iç bağlantı, sonra dizin isteği (26 Aralık 2026)
+- **Bulgu:** Search Console'da (27 Kasım–24 Aralık: 24 tıklama, 1.596 gösterim, ortalama konum 29,4; dizinde 621, dışında 420 sayfa) 33 Türkçe rehberin 22'si "Tarandı, dizine eklenmedi"; İngilizce rehberlerde sıfır. 18 Aralık'taki 11 dizin isteği sonucu değiştirmedi.
+- **Rakip karşılaştırması:** Türkçe sorgularda (REBA, NIOSH, 8D) ilk sayfa PDF, akademik makale ve 1.100–3.800 kelimelik şirket yazıları; içerik rekabet edebilir, engel dizin. İngilizce ana sorgularda (CDC, OSHA, ErgoPlus) ilk sayfa gerçekçi değil; uzun sorgular hedeflenir.
+- **Karar (kullanıcı):** Birinci dalga uygulansın: ana sayfadan her rehbere bağlantı, gezinti yolu işaretlemesi, eski adres yönlendirmeleri. Rehberlere ayrı yazar kutusu eklenmez.
+- **Açık soru:** Rehber şablonu zaten "Yusuf Durak · Güncelleme" satırını ve işaretlemede kişi yazarı taşıyor; ad kalsın mı, yerine site mi yazılsın, kullanıcıya soruldu.
+- **Sıradaki (karar bekliyor):** Türkçe rehberlere SSS bölümü, NIOSH ve REBA'da ikinci örnek ve mevzuat bölümü, form PDF'lerine başlık ve geri bağlantı, 8D'nin İngilizcesi; yayından sonra en değerli 10 Türkçe sayfa için dizin isteği.
+- **İzleme:** 4 Ocak 2027 görevi "Tarandı, dizine eklenmedi" listesindeki Türkçe rehber sayısını 22 ile karşılaştırır.
+- **Koruma:** `scripts/ic-baglanti.test.mjs`; hata defterinde "Türkçe ana sayfa rehberlere doğrudan bağlanmıyordu".

@@ -601,6 +601,13 @@ dialog.ara-pencere[open] { display: flex; }
 .rk-metin strong { font-size: 1rem; line-height: 1.35; }
 .rk-metin span { font-size: 0.86rem; color: var(--ink-soft); }
 .rk-liste .ok { color: var(--ky); font-size: 1.1rem; }
+/* Ana sayfa: küme kartının altında o kümenin rehberleri (her rehbere doğrudan bağlantı) */
+.rk-acik > li { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); }
+.rk-acik > li:hover { border-color: var(--k); }
+.rk-acik a.rk-bas { border: 0; background: none; padding-bottom: 0.6rem; }
+.rk-yazilar { list-style: none; margin: 0; padding: 0 1.2rem 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rk-liste .rk-yazilar a { display: inline-block; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 0.86rem; color: var(--ink-soft); }
+.rk-liste .rk-yazilar a:hover { color: var(--ink); border-color: var(--k); }
 
 /* Proje sayfası: problem videodan önce, vurgulu kutu */
 .problem-kutu { margin: 1.6rem 0 0.4rem; padding: 1rem 1.3rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--bg-soft); }

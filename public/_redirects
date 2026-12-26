@@ -7,3 +7,8 @@
 # Yayından önceki ad (Search Console 404, 15 Aralık 2026)
 /tr/projeler/butce-sapma-otomasyonu/  /tr/projeler/butce-sapmasi/         301
 /en/projects/butce-sapma-otomasyonu/  /en/projects/butce-sapmasi/         301
+# Siteden kaldırılan proje sayfaları (Search Console 404, 26 Aralık 2026): proje Rota'da duruyor
+/tr/projeler/wdl-warehouse-decision-lab/  /tr/rota/                       301
+/en/projects/wdl-warehouse-decision-lab/  /en/roadmap/                    301
+/tr/projeler/toplama-rotasi-secimi/       /tr/rota/                       301
+/en/projects/toplama-rotasi-secimi/       /en/roadmap/                    301
