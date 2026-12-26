@@ -1326,8 +1326,8 @@ export const PROJECTS: Project[] = [
       ],
     },
     caseStudy: {
-      tr: { role: 'Problemi ve kapsamı ben tanımladım: kişisel olmayan ama hassas operasyon verisini de seçerek gizleyebilmek. Biçim sırası, sınırlar ve hangi kararın neden alındığı benden; kod yapay zekâ (Claude) ile yazıldı. İlk sürüm “Örtü” adıyla bir claude.ai sayfası olarak başladı, sonra şablonlar, sayı ve tarih koruma, Office biçimleri, Excel eklentisi ve MCP eklendi.' },
-      en: { role: 'I defined the problem and scope: being able to hide operational data that is sensitive without being personal. The order of formats, the limits and the reasons behind each decision are mine; the code was written with AI (Claude). The first version started as a claude.ai page called “Örtü”; templates, number and date protection, Office formats, the Excel add-in and MCP came after.' },
+      tr: { role: 'Problemi ve kapsamı ben tanımladım: kişisel olmayan ama hassas operasyon verisini de seçerek gizleyebilmek. Biçim sırası, sınırlar ve hangi kararın neden alındığı benden; kod yapay zekâ (Claude) ile yazıldı. İlk sürüm bir claude.ai sayfası olarak başladı, sonra şablonlar, sayı ve tarih koruma, Office biçimleri, Excel eklentisi ve MCP eklendi.' },
+      en: { role: 'I defined the problem and scope: being able to hide operational data that is sensitive without being personal. The order of formats, the limits and the reasons behind each decision are mine; the code was written with AI (Claude). The first version started as a claude.ai page; templates, number and date protection, Office formats, the Excel add-in and MCP came after.' },
     },
   },
   {
