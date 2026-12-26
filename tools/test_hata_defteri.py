@@ -95,6 +95,26 @@ class TurdesSatiri(unittest.TestCase):
         self.assertFalse(self.hatalar(kayit(IYI)))
 
 
+class OrtakKoruma(unittest.TestCase):
+    """24 Aralık 2026: "bütün projelere uygulanır" kayıtların 571/693'ünün koruması tek projede kalıyordu."""
+    HEPSI = IYI.replace('2026-12-18', '2026-12-25').replace('uygulanir=vps, mcp', 'uygulanir=hepsi')
+    TURDES = '**Türdeş:** yok: deneme\n'
+
+    def hatalar(self, metin):
+        return [h for h in kontrol.denetle('# D\n\n### ' + metin + self.TURDES, PROJE) if 'tek projede' in h]
+
+    def test_hepsi_ve_yerel_koruma_hata(self):
+        self.assertTrue(self.hatalar(kayit(self.HEPSI)))
+
+    def test_ortak_yol_ya_da_gerekce_temiz(self):
+        self.assertFalse(self.hatalar(kayit(self.HEPSI).replace('`tests/a.test.js`', '`tests/a.test.js`; `araclar/guvenlik/tara.py` csv-formul')))
+        self.assertFalse(self.hatalar(kayit(self.HEPSI).replace('`tests/a.test.js`', '`tests/a.test.js`; ortak: yok: alan bilgisi ister')))
+
+    def test_eski_ya_da_tek_ture_ozgu_kayit_etkilenmez(self):
+        self.assertFalse(self.hatalar(kayit(self.HEPSI.replace('2026-12-25', '2026-12-24'))))
+        self.assertFalse(self.hatalar(kayit(IYI.replace('2026-12-18', '2026-12-25'))))
+
+
 class AyriDosyalar(unittest.TestCase):
     """23 Aralık 2026: her yeni kayıt kendi dosyasında; arşive yeni kayıt girmez."""
     def setUp(self):

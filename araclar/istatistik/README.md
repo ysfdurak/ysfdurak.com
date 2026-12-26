@@ -17,7 +17,9 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
   (20 Aralık 2026; önce yalnız en küçük sayı düşülüyordu). Bir kullanıcı bir ürünü çeker; bütün imajları birden çeken bizim bir oturumumuz ya da tarayıcı bottur.
 - *Release:* Bir sürümün bütün dosyalarının (SHA256SUMS dahil) en az birer kez indirilmesi doğrulama izidir; etiket başına
   en küçük sayı her dosyada toplu sayılır. Hiç inmemiş dosya örüntüyü bozmaz: SHA256SUMS dahil en az üç dosya indiyse
-  inenlerin en küçüğü toplu sayılır (22 Aralık 2026). Tek dosyalı sürümde örüntü ayırt edilemez.
+  inenlerin en küçüğü toplu sayılır (22 Aralık 2026). Tek dosyalı sürümde sürüm içi örüntü
+  görülemez; onun yerine iki arşiv kaydı arasında en az üç ayrı tek dosyalı sürüm birden indiyse ortak artış toplu
+  sayılır (25 Aralık 2026: Video Zaman Etüdü'nün dört eski sürümü). Son sürümle bir öncekini indiren kullanıcı organik kalır.
 - *Denetim kuralı* (`kurallar`) paketin bütün 30 günlük dökümüne uygulanır, yalnız arşivin tuttuğu günlere değil.
 
 Kalan "organik" hâlâ üst sınırdır. Gerçek ilginin en güvenilir işareti yıldız ve GitHub dışından gelen yönlendirmedir.
@@ -55,3 +57,12 @@ Yayımlanan bir sürümü doğrulamak için Release'ten indirmek yerine kit iş 
 ```bash
 python3 -m unittest araclar/istatistik/test_arsiv.py
 ```
+
+**Ziyarette sıfır ile "veri yok" (25 Aralık 2026):** GitHub ziyaret sayısını gecikmeli verir. Raporun sonundaki
+"Son günlerin ziyareti" tablosu bir günü ancak o gün bittikten en az 18 saat sonra yapılmış bir toplamada okunduysa
+"kesin" sayar; kesinleşmemiş ve kaydı olmayan gün `–` görünür, 0 yazılmaz. Her kaydın toplama saati `arsiv.json` ›
+`toplama` altında durur.
+
+**Yeni organik indirmeler (26 Aralık 2026):** Raporun "Son kayıttan beri organik sayılan indirmeler" tablosu, organik
+sayısı artan depoları ve o arada inen dosyaları adıyla yazar. Deneme için indirilen dosya `kendi-indirmeler.json`'a
+eklenince tablodan düşer. Kullanıcıya bağlantı verilip indirtilen dosya da bizim indirmemizdir.

@@ -31,6 +31,12 @@
 // sunucu haklı olarak "bu sorun için açık etiket var" diyordu (Nabız, 17 Aralık 2026: gece testinde %5 sahte hata).
 // Ret hata sayılmaz, ayrıca sayılır (rapor.ret, uclar[].ret; atlanan yazmalar rapor.atlanan). Bu olmadan kurum kipinde (tek veritabanı, paylaşılan ekipman)
 // alınamamış ekipmanın iadesi denenir ve sunucunun doğru 409'u "hata" diye sayılırdı (Zimmet kurum, Aralık 2026: %2-3).
+// --giris "POST /api/oturum,POST /api/giris": kurum kipinin şifreli giriş ucu. Gerçek çalışan vardiya başında bir kez girer,
+// oturum 12 saat sürer; kayıt her turda baştan oynatıldığı için her sanal kullanıcı 10 dakikada 3 kez şifre giriyordu
+// (Emanet kurum, 24 Aralık 2026: 1000 kişiye 3000 scrypt; şifre özetinin işlemcisi gerçekteki yükün üç katı ölçülüyordu).
+// İlk turdan sonra bu uca giden ve kayıtta oturum çerezi yazmış istek, o çerez kavanozda duruyorsa gönderilmez
+// (rapor.giris_atlanan). Kayıtta çıkış varsa çerez silinir ve sonraki turda giriş yine gönderilir. İvme'nin k6 senaryosu
+// aynı kuralı izliyordu (tools/yuk-testi/senaryo.js: "vardiya başında bir kez girer").
 import { randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
@@ -47,6 +53,7 @@ const ANAHTAR = arg('anahtar', '');
 const YENI = String(arg('yeni-kimlik', '')).split(',').filter(Boolean);
 const YENI_METIN = String(arg('yeni-metin', '')).split(',').filter(Boolean);
 const PID = arg('pid');
+const GIRIS = new Set(String(arg('giris', '')).split(',').map((x) => x.trim()).filter(Boolean));
 // Öğe "alan" (her uçta) ya da "/api/uc>alan" (yalnız o uçta). Aynı alan adı başka uçta başka anlam taşıyabilir:
 // Zimmet'te /api/sayim'in tamam:false'u ret değil, "sayımda eksik çıktı" sonucudur (ilk CI koşusunda 1.798 yanlış ret).
 const RET = String(arg('ret-alani', '')).split(',').filter(Boolean).map((x) => { const [uc, alan] = x.includes('>') ? x.split('>') : [null, x]; return { uc, alan }; });
@@ -73,6 +80,8 @@ const kayitlar = harYolu.split(',').map((p) => {
       tur: e.request.postData?.mimeType || '',
       govde: e.request.postData?.text,
       durum: e.response.status,
+      // Kayıtta bu yanıt oturum çerezi yazdı mı (silme değil): giriş ile aynı uçtaki çıkışı ayırmak için (Emanet: ikisi de POST /api/oturum)
+      cerezYazdi: (e.response.headers || []).some((h) => /^set-cookie$/i.test(h.name) && !/max-age=0/i.test(h.value) && /=[^;]+/.test(h.value.split(';')[0])),
       yanit: /json/.test(e.response.content?.mimeType || '') && (e.response.content.text || '').length < 200_000 ? e.response.content.text : null,
     }))
     .filter((e) => !(e.yontem === 'GET' && e.durum === 304))
@@ -86,7 +95,7 @@ const havuz = kayitlar.flatMap((k) => Array(k.agirlik).fill(k));
 const kalip = (yol) => yol.split('?')[0].replace(/\/[0-9]+(?=\/|$)/g, '/:n').replace(/\/[A-Za-z0-9_-]{20,}(?=\/|$)/g, '/:k').replace(/\/[A-Za-z]{1,3}-[A-Za-z0-9]{8,}(?=\/|$)/g, '/:k');
 
 const olcum = new Map(); // "GET /api/x" → { sure: [], hata: {durum: n}, ret: n }
-let atlanan = 0;
+let atlanan = 0, girisAtlanan = 0;
 const kaydet = (k, ms, durum, ret = false) => {
   let o = olcum.get(k);
   if (!o) olcum.set(k, (o = { sure: [], hata: {}, ret: 0 }));
@@ -128,6 +137,7 @@ async function sanalKullanici(no) {
   await uyu((YAYILMA * no) / KULLANICI);
   const kavanoz = new Map();
   const esle = new Map();
+  const girisCerezleri = new Set(); // ilk girişin yazdığı çerez adları
   for (let t = 0; t < TUR; t++) {
     let onceki = dizi[0].zaman;
     let reddedildi = null; // reddedilen uç ("POST /api/teslim/on"); aynı uca yeni istek yeni denemedir
@@ -137,6 +147,8 @@ async function sanalKullanici(no) {
       onceki = e.zaman;
       if (reddedildi === `${e.yontem} ${kalip(e.yol)}`) reddedildi = null;   // yeni deneme: yazmalar yeniden gönderilir
       if (reddedildi && e.yontem !== 'GET' && e.yontem !== 'HEAD') { atlanan++; continue; }
+      const girisIstegi = e.cerezYazdi && GIRIS.has(`${e.yontem} ${kalip(e.yol)}`);
+      if (girisIstegi && t > 0 && girisCerezleri.size && [...girisCerezleri].every((ad) => kavanoz.has(ad))) { girisAtlanan++; continue; }
       const basliklar = { cookie: [...kavanoz].map(([k, v]) => `${k}=${v}`).join('; ') };
       if (e.tur) basliklar['content-type'] = e.tur.split(';')[0];
       if (ANAHTAR) basliklar['x-yuk-testi'] = ANAHTAR;
@@ -152,6 +164,7 @@ async function sanalKullanici(no) {
           const i = kv.indexOf('=');
           const silindi = ozellik.some((o) => /max-age=0/i.test(o.trim()));
           if (silindi) kavanoz.delete(kv.slice(0, i).trim()); else kavanoz.set(kv.slice(0, i).trim(), kv.slice(i + 1));
+          if (girisIstegi && !silindi && r.ok) girisCerezleri.add(kv.slice(0, i).trim());
         }
         const govde = await r.arrayBuffer();
         if (e.yanit && r.ok && /json/.test(r.headers.get('content-type') || '')) {
@@ -193,12 +206,12 @@ const retSayisi = [...olcum.values()].reduce((t, o) => t + o.ret, 0);
 const rapor = {
   kullanici: KULLANICI, kayitlar: kayitlar.map((k) => ({ har: k.yol, agirlik: k.agirlik, istek: k.dizi.length })), tur: TUR, yayilma_sn: YAYILMA / 1000, sure_sn: Math.round(gecen), istek: tumu.length,
   saniyede_istek: Math.round(tumu.length / gecen), p50_ms: Math.round(yz(tumu, 50)), p95_ms: Math.round(yz(tumu, 95)), p99_ms: Math.round(yz(tumu, 99)),
-  hata: hataSayisi, hata_orani: +(hataSayisi / Math.max(1, tumu.length)).toFixed(4), ret: retSayisi, atlanan,
+  hata: hataSayisi, hata_orani: +(hataSayisi / Math.max(1, tumu.length)).toFixed(4), ret: retSayisi, atlanan, giris_atlanan: girisAtlanan,
   istemci_gecikme_ms: { p99: Math.round(dongu.percentile(99) / 1e6), en_cok: Math.round(dongu.max / 1e6) },
   bellek_mb: bellek.length ? { bas: Math.round(bellek[0]), en_cok: Math.round(Math.max(...bellek)), son: Math.round(bellek.at(-1)) } : null,
   uclar: Object.fromEntries([...olcum].sort((a, b) => yz(b[1].sure, 95) - yz(a[1].sure, 95)).map(([k, o]) => [k, { n: o.sure.length, p50_ms: Math.round(yz(o.sure, 50)), p95_ms: Math.round(yz(o.sure, 95)), hata: o.hata, ret: o.ret }])),
 };
-console.log(`${KULLANICI} sanal kullanıcı × ${TUR} tur, ${rapor.sure_sn} sn: ${rapor.istek} istek (${rapor.saniyede_istek}/sn), p50 ${rapor.p50_ms} ms, p95 ${rapor.p95_ms} ms, p99 ${rapor.p99_ms} ms, hata ${rapor.hata} (%${(rapor.hata_orani * 100).toFixed(2)})${retSayisi ? `, iş kuralı reddi ${retSayisi} (hata değil; ${atlanan} bağımlı yazma gönderilmedi)` : ''}`);
+console.log(`${KULLANICI} sanal kullanıcı × ${TUR} tur, ${rapor.sure_sn} sn: ${rapor.istek} istek (${rapor.saniyede_istek}/sn), p50 ${rapor.p50_ms} ms, p95 ${rapor.p95_ms} ms, p99 ${rapor.p99_ms} ms, hata ${rapor.hata} (%${(rapor.hata_orani * 100).toFixed(2)})${retSayisi ? `, iş kuralı reddi ${retSayisi} (hata değil; ${atlanan} bağımlı yazma gönderilmedi)` : ''}${girisAtlanan ? `, oturum sürdüğü için yinelenmeyen giriş ${girisAtlanan}` : ''}`);
 if (rapor.bellek_mb) console.log(`sunucu belleği: başta ${rapor.bellek_mb.bas} MB, en çok ${rapor.bellek_mb.en_cok} MB, sonda ${rapor.bellek_mb.son} MB`);
 console.log('en yavaş uçlar (p95):');
 for (const [k, v] of Object.entries(rapor.uclar).slice(0, 8)) console.log(`  ${k.padEnd(44)} n=${String(v.n).padStart(5)} p50=${String(v.p50_ms).padStart(5)} ms p95=${String(v.p95_ms).padStart(5)} ms ${Object.keys(v.hata).length ? JSON.stringify(v.hata) : ''}`);

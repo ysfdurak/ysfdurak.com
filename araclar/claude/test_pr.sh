@@ -24,6 +24,13 @@ git -C "$T/ac" checkout -qb yeni; echo b > "$T/ac/b"; git -C "$T/ac" add -A; git
 echo aciklama > "$T/aciklama.md"
 (cd "$T/ac" && bash "$BETIK" ac "deneme" "$T/aciklama.md" >/dev/null)
 git -C "$T/uzak.git" rev-parse -q --verify refs/heads/yeni >/dev/null && echo "ok   ac dalı önce gönderdi" || { echo "HATA: ac dalı göndermedi"; exit 1; }
+# ac: TASLAK=1 taslak PR açar ("Sıradaki sürüm"); taslağa sonradan çevirmek GraphQL ister (kapalı). Verilmezse draft gönderilmez.
+export GH_KAYIT="$T/gh.log"; gh() { echo "$*" >> "$GH_KAYIT"; echo 1; }; export -f gh
+(cd "$T/ac" && TASLAK=1 bash "$BETIK" ac "taslak" "$T/aciklama.md" >/dev/null)
+grep -q "title=taslak.*draft=true" "$T/gh.log" && echo "ok   TASLAK=1 taslak PR" || { echo "HATA: TASLAK=1 draft göndermedi"; exit 1; }
+(cd "$T/ac" && bash "$BETIK" ac "duz" "$T/aciklama.md" >/dev/null)
+grep "title=duz" "$T/gh.log" | grep -q "draft" && { echo "HATA: TASLAK yokken draft gönderildi"; exit 1; } || echo "ok   TASLAK yokken olağan PR"
+gh() { echo 1; }; export -f gh
 # ac: PR öncesi denetim (Aralık 2026). Derleme artığı ya da kapısı kırmızı olan depo PR açmamalı, dal gönderilmemeli.
 git -C "$T/ac" checkout -q main; git -C "$T/ac" checkout -qb artik
 mkdir -p "$T/ac/tests/__pycache__"; echo x > "$T/ac/tests/__pycache__/s.pyc"; git -C "$T/ac" add -A; git -C "$T/ac" commit -qm artik
@@ -90,3 +97,64 @@ KONTROL='{"check_runs":[{"name":"Cloudflare","status":"in_progress","conclusion"
 # DEPO ile başka depo seçilemez (21 Aralık 2026): yanlış klasörden çalışınca başka deponun aynı numaralı PR'ı birleşebilirdi.
 CIKTI=$(cd "$T/ac" && DEPO=baska/depo bash "$BETIK" birlestir 59 2>&1 || true)
 [[ $CIKTI == *"Durdu: DEPO=baska/depo"* ]] && echo "ok   DEPO klasörün deposundan farklıyken durdu" || { echo "HATA: DEPO farklıyken birlestir durmadı: $CIKTI"; exit 1; }
+# birlestir yük kapısı (24 Aralık 2026): gece yük testindeki projenin sunucu kodunu değiştiren PR, o dalla koşmuş yeşil
+# ortak yük testi olmadan birleşmemeli. Emanet'in üç yük düzeltmesi birleştikten sonraki gece başka bir yük sorunu çıkardı.
+export YUK_PROJELER="$T/projeler.json"
+echo '{"projeler":{"uzak":{"depo":"x/uzak","senaryo":"tests/yuk/senaryo.py"},"uzak-kurum":{"depo":"x/uzak","senaryo":"tests/yuk/senaryo.py"},"baska":{"depo":"x/baska","senaryo":"s"}}}' > "$YUK_PROJELER"
+gh() {
+  local yol="" suz=. a
+  [[ " $* " == *" PUT "* ]] && { touch "$T/birlesti"; return; }
+  while (($#)); do a=$1; shift; case $a in --jq) suz=$1; shift ;; repos/*) yol=$a ;; esac; done
+  case $yol in
+    */pulls/*/files*) echo "$DOSYALAR" ;;
+    */pulls/*) jq -nc --arg s "$SHA" '{head:{sha:$s, ref:"duzeltme"}}' ;;
+    */check-runs*) echo "$YESIL" ;;
+    */commits/*) echo '{"commit":{"committer":{"date":"2026-12-24T10:00:00Z"}}}' ;;
+    */runs\?branch=*) echo "$TABAN_KOSU" ;;
+    */ortak-yuk-testi.yml/runs*) if [[ -n ${YUK_KOSU_DOSYA:-} ]]; then cat "$YUK_KOSU_DOSYA"; else echo "$YUK_KOSU"; fi ;;
+    */actions/runs*) echo '{"workflow_runs":[]}' ;;
+  esac | jq -r "$suz"
+}
+export -f gh; export DOSYALAR YUK_KOSU YESIL TABAN_KOSU='{"workflow_runs":[]}'
+git -C "$T/ac" checkout -q main; SHA=$(git -C "$T/ac" rev-parse HEAD)
+yk() { jq -nc --arg t "$1" --arg c "$2" --arg z "${3:-2026-12-24T11:00:00Z}" --arg s "${4:-completed}" '{display_title:$t,conclusion:(if $c=="" then null else $c end),status:$s,created_at:$z,html_url:"https://example.test/kosu"}'; }
+yks() { jq -sc '{workflow_runs:.}'; }
+DOSYALAR='[{"filename":"docs/NOT.md"},{"filename":"tests/test_x.py"}]'; YUK_KOSU='{"workflow_runs":[]}'
+dene "yük kapısı: yalnız belge ve test değişti" birlesti
+DOSYALAR='[{"filename":"emanet/api.py"},{"filename":"docs/NOT.md"}]'
+dene "yük kapısı: sunucu kodu değişti, yük testi yok" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum,diyalog" success | yks); dene "yük kapısı: bu dalla yeşil yük testi" birlesti
+# 24 Aralık 2026: gerçek liste ~640 KB; tam JSON argüman olarak geçince kapı sessizce "yük testi yok" diyordu
+head -c 700000 /dev/zero | tr '\0' x > "$T/dolgu"
+yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success | jq -c --rawfile d "$T/dolgu" '. + {head_commit:{message:$d}}' | yks > "$T/buyuk.json"
+export YUK_KOSU_DOSYA="$T/buyuk.json"; dene "yük kapısı: büyük koşu listesinde yeşil koşu bulunur" birlesti; unset YUK_KOSU_DOSYA
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" failure | yks); dene "yük kapısı: yük testi kırmızı" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" "" "" in_progress | yks); dene "yük kapısı: yük testi sürüyor" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak" success | yks); dene "yük kapısı: kurum kaydı hedeflenmemiş" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=baska-dal · uzak,uzak-kurum" success | yks); dene "yük kapısı: başka dalın yük testi" durdu
+YUK_KOSU=$(yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success 2026-12-24T09:00:00Z | yks); dene "yük kapısı: son commit'ten eski yük testi" durdu
+YUK_KOSU=$({ yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success 2026-12-24T11:00:00Z; yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" failure 2026-12-24T12:00:00Z; } | yks); dene "yük kapısı: en son koşu kırmızı" durdu
+YUK_KOSU='{"workflow_runs":[]}'; export YUK_KAPISI_GEREKCE="yalnız günlük iletisi değişti"; dene "yük kapısı: gerekçeyle bilerek atlandı" birlesti; unset YUK_KAPISI_GEREKCE
+CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
+[[ $CIKTI == *"inputs[dallar]=uzak=duzeltme"* && $CIKTI == *"inputs[hedefler]=uzak,uzak-kurum"* ]] && echo "ok   yük kapısı başlatma komutunu verdi" || { echo "HATA: yük kapısı komut vermedi: $CIKTI"; exit 1; }
+# birlestir taban kapısı (25 Aralık 2026): ortak gece kuralını değiştiren ysfdurak.com PR'ı, o dalla bütün hedeflerde koşmuş
+# yeşil taban koşusu olmadan birleşmemeli. 24 Aralık'ta #666 ve #672 birleşti, eski sorunlar aynı gece bir anda kırmızıya döndü.
+export YUK_PROJELER="$T/yok.json" TABAN_DEPO; TABAN_DEPO=$(git -C "$T/ac" remote get-url origin | sed -E 's#(\.git)?$##; s#.*github\.com[:/]##')
+tk() { jq -nc --arg t "$1" --arg c "$2" --arg b "${3:-duzeltme}" --arg z "${4:-2026-12-24T11:00:00Z}" --arg s "${5:-completed}" '{display_title:$t,head_branch:$b,conclusion:(if $c=="" then null else $c end),status:$s,created_at:$z,html_url:"https://example.test/taban"}'; }
+DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py"},{"filename":"araclar/portfoy/taban-borcu.json"}]'; TABAN_KOSU='{"workflow_runs":[]}'
+dene "taban kapısı: yalnız test ve borç dosyası değişti" birlesti
+DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ortak/ozet.py"}]'
+dene "taban kapısı: yük kuralı değişti, taban koşusu yok" durdu
+CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
+[[ $CIKTI == *"ortak-yuk-testi.yml/dispatches -f ref=duzeltme"* ]] && echo "ok   taban kapısı başlatma komutunu verdi" || { echo "HATA: taban kapısı komut vermedi: $CIKTI"; exit 1; }
+TABAN_KOSU=$(tk "ortak-yuk-testi" success | yks); dene "taban kapısı: bu dalla bütün hedeflerde yeşil" birlesti
+TABAN_KOSU=$(tk "ortak-yuk-testi" failure | yks); dene "taban kapısı: taban koşusu kırmızı" durdu
+CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
+[[ $CIKTI == *"taban koşusu kırmızı"*"taban-borcu.json"* ]] && echo "ok   taban kapısı kırmızıda borç dosyasını gösterdi" || { echo "HATA: taban kapısı kırmızı iletisi: $CIKTI"; exit 1; }
+TABAN_KOSU=$(tk "ortak-yuk-testi" "" duzeltme 2026-12-24T11:00:00Z in_progress | yks); dene "taban kapısı: taban koşusu sürüyor" durdu
+TABAN_KOSU=$(tk "ortak-yuk-testi ·  · kalkan · duzeltme" success | yks); dene "taban kapısı: hedeflerin bir kısmı" durdu
+TABAN_KOSU=$(tk "ortak-yuk-testi" success baska | yks); dene "taban kapısı: başka dalın koşusu" durdu
+TABAN_KOSU=$(tk "ortak-yuk-testi" success duzeltme 2026-12-24T09:00:00Z | yks); dene "taban kapısı: son commit'ten eski koşu" durdu
+DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ajan.py"}]'; TABAN_KOSU=$(tk "ortak-yuk-testi" success | yks)
+dene "taban kapısı: ajan değişti, yük ve statik ajan koşuları yeşil" birlesti
+TABAN_KOSU='{"workflow_runs":[]}'; export TABAN_KAPISI_GEREKCE="yalnız yorum satırı"; dene "taban kapısı: gerekçeyle bilerek atlandı" birlesti; unset TABAN_KAPISI_GEREKCE

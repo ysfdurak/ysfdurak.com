@@ -2,6 +2,30 @@
 
 Tarihli karar kaydı: kararın kendisi, gerekçesi, değerlendirilen seçenekler ve sonucu. Yeni kayıt en üste.
 
+## 25 Aralık 2026: İvme'de çalışan Raporlar'ı görmez
+
+- **Karar (Yusuf):** İvme'de çalışan rolü Raporlar ekranını (etki ve kazanç, rapor oluşturucu) görmez. Rol × ekran testinin yayılımında (ivme#123) çalışanın menüsünde Raporlar olduğu ve bunun hiçbir yerde karar olarak yazılı olmadığı görüldü.
+- **Gerekçe:** Genel yetki ilkesi: çalışan yalnız kendi açtığını ve kendine atananı görür. Kişiyi değerlendiren ve toplu sonuç gösteren ekranları yönetici ve kendi ekibi için ekip lideri görür ([ROLLER.md](ROLLER.md)).
+- **Kim görür:** Ekip lideri (yöneticisi olduğu etkin çalışanı olan çalışan), bölüm sorumlusu, müdür, direktör, genel müdür, sistem yöneticisi (değişmedi). Akış rolleri (ön değerlendirici, kazanç, puanlama, destek, İK) web'de zaten görmüyordu; aynı raporu veren MCP `kazanc_ozeti` aracını da artık görmez. Yeni bir rol açıkça eklenmedikçe görmez.
+- **Değişmeyen:** Çalışanın ana sayfasındaki kendi öneri ve kazanç kutuları yerinde kalır; kazanç kutusu Raporlar yerine kendi tamamlanan önerilerini açar.
+- **Uygulama (Claude):** ivme#126 (acil kutusu, yetki): menü, yönlendirici, ekran çizimi ve MCP aynı işlevi kullanır (`lib/model.ts` › `raporGorur`). Hata defteri: "Çalışan Raporlar'ı görüyordu; rol × ekran listesi koddan yazılınca hata onaylandı".
+
+## 19–24 Aralık 2026: Açık işler listesinin ve yayının otomatikleşmesi
+
+- **Karar (kullanıcı, 19 Aralık):** Açık işler listesi elle değil otomatik güncel kalsın; aynı gün üçüncü kez elle kalmış iş görülmüştü. Önerilen beş otomasyondan ilk dördü seçildi: sürüm artınca kurum kiti/paket yayını, 3 günü geçen PR bildirimi (`bekleyen-pr` issue'su), proje dokümanı ve Hâkimiyet kitapçığı eskime denetimi, MCP kaydının kendiliğinden gitmesi (#444, #446, 18 proje PR'ı).
+- **Karar (kullanıcı, 20 Aralık):** Canlı liste main'e değil `yapilacaklar` etiketli sabit issue'ya (#453) yazılır (#452). **Gerekçe:** main kuralı PR ve `kontrol` ister; bot PR'ında test onay bekler, dispatch koşusu kurala sayılmaz. **Değerlendirilen:** doğrudan main'e yazmak (ruleset reddetti), bot PR'ı + dispatch (kural saymadı), ruleset'e GitHub Actions istisnası (korumayı gevşetir, seçilmedi). Dosya elle tutulan kaynak olarak kaldı.
+- **Karar (kullanıcı, 20 Aralık):** Listeyi değiştiren birleşmemiş PR varsa canlı listenin başında "Bekleyen liste güncellemesi" uyarısı çıkar (#460). Neden: #458 açık beklerken liste "güncel" diye aktarılmıştı.
+- **Karar (kullanıcı, 21 Aralık):** Açık PR'lar işe göre gruplanır (aynı dal ya da sürüm öneki atılmış başlık), test durumu özetlenir; grup adıyla toplu onay verilir (#473). **Değerlendirilen:** düşük riskli PR'ları kendiliğinden birleştirmek; seçilmedi (yeşil test çakışmasız birleşme demek değil; Bütçe #47'de görüldü). **Bağlam (kullanıcı):** PR sayısı, farklı sohbetlerde bulunan düzeltmelerin aynı anda çıkmasından artıyor.
+- **Sunucuya otomatik yayın:** Kullanıcı güncellemelerin mola saatlerinde olmasını istedi (20 Aralık). Başka sohbette `ysf-guncelle` kuruldu (5 dakikada bir; test kapısı, öncesinde yedek, sağlık denetimi, eskiye dönüş). **Açık:** kurulum şu an mola saatini beklemiyor; hangi molalar ve veritabanı yapısını değiştiren sürümlerin onay bekleyip beklemeyeceği henüz kararlaştırılmadı.
+
+## 24 Aralık 2026: İndirilen Windows programlarında yeni sürüm haberi
+
+- **Karar (kullanıcı):** Video İş Etüdü ve ShiftFlow yeni sürümü ekranda bildirir; şimdilik haftada bir. Kör testler bitip projeler oturunca günlüğe iner. Duruş da her açılıştan haftalığa çekildi.
+- **Uygulama (Claude):** Video İş Etüdü ve ShiftFlow önce ekrandaki şeritte izin ister. ShiftFlow'un BT belgesi "ağ bağlantısı kurmaz" diyordu; varsayılan davranış bu söze uyar. İzinle GitHub'dan yalnız sürüm numarası okunur. Kurum `guncelleme.json` ile kapatır.
+- **Değerlendirilen:** Sormadan denetlemek (belgedeki söz bozulurdu); pencere açmak (ölçümü böler); kendini güncelleyen program (kod imzası yok, Windows uyarısı çıkar).
+- **Günlüğe çekerken değişecek tek sayı:** `UpdateRules.IntervalDays` (video-zaman-etudu), `ARALIK_GUN` (ShiftFlow, butce-sapmasi `python/guncelleme.py`), `DENETIM_GUN` (durus-ergonomi).
+- **İkinci adım (aynı gün, kullanıcı onayı):** Bütçe Sapma'nın Python sürümü aynı izinli haftalık yolu kullanır (#78). Excel makrosu ve Otopano eklentisi (#32) yalnız indirme sayfasını açan düğme taşır: ağa çıkan makro kurumun güvenlik yazılımına takılabilir. Haberi olmayanlar: Power Query şablonu, Sorgu Haritası `.vsix`, MCP sunucuları, çevrimdışı paketler.
+
 ## 23 Aralık 2026: Portföy denetimi sonrası kararlar
 
 Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
@@ -124,3 +148,10 @@ Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
 - Araçların kendi proje sayfaları durur: aramadan gelen ziyaretçi onlara gelir. Proje sayıları değişmez (kart süzgeçte beş sayılır).
 - Son açılan araç yalnız tarayıcıda hatırlanır ve en üste çıkar. Kaynak: `src/data/canta.ts`.
 - **Sıra (24 Aralık 2026, kullanıcı):** Claude Kıyas'ı ilk sıraya almayı önerdi (Excel kullanan daha çok); kabul edilmedi, sıra aynı kalır (Power BI ilk).
+
+## Sürüm düzeni: bulmak ile yayınlamak ayrıldı (24 Aralık 2026)
+- **Durum:** Sürekli yeni bulgu çıkıyor, bulgular geldikçe sürüm çıkılıyordu.
+- **Karar (kullanıcı):** Bazı geliştirmeler bekletilip başka değişikliklerle birlikte çıksın; yanlış veri gösterme riski olan projeler bunun dışında; kör testlerden sonrası için yol haritası çizilsin.
+- **Uygulama:** Acil / sıradaki sürüm / fikir ayrımı, proje başına tek taslak PR ve Aktif / Bakım / Dondurulmuş sınıfları: `docs/YOL_HARITASI.md`.
+- **Yorum (Claude):** Yanlış veri riski olan projelerde istisna sonucu etkileyen bulgu içindir; görünüm ve metin düzeltmesi orada da bekler. Tam muafiyet en sık sürüm çıkan projeleri düzenin dışında bırakırdı.
+- **Bedel:** Küçük kusurlar bir süre canlıda kalır.

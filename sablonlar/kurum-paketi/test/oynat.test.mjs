@@ -97,3 +97,60 @@ test('oynat: =durum reddi sonraki yazmaları durdurmaz; --yeni-metin her istekte
     assert.ok(goren.metin.every((m) => m.startsWith('Yağ izi')));
   } finally { srv.close(); }
 });
+
+// Emanet kurum (24 Aralık 2026): kayıt her turda baştan oynatıldığı için her sanal kullanıcı 10 dakikada 3 kez şifreyle
+// giriyordu; 1000 kişiye 3000 şifre özeti (scrypt) gerçekteki yükün üç katıydı. Gerçek çalışan vardiyada bir kez girer.
+test('oynat: --giris ile oturum sürdükçe giriş yinelenmez; çıkış çerezi silerse sonraki turda yine girilir', async () => {
+  const goren = { giris: 0, okuma: 0, yetkisiz: 0 };
+  const srv = createServer((req, res) => {
+    let govde = '';
+    req.on('data', (c) => (govde += c));
+    req.on('end', () => {
+      const json = (o, durum = 200, ek = {}) => { res.writeHead(durum, { 'content-type': 'application/json', ...ek }); res.end(JSON.stringify(o)); };
+      if (req.method === 'POST' && req.url === '/api/oturum') {
+        if (JSON.parse(govde || '{}').islem === 'cikis') return json({ kim: null }, 200, { 'set-cookie': 'o=; Max-Age=0; Path=/' });
+        goren.giris++; return json({ kim: 'a' }, 200, { 'set-cookie': `o=jeton${goren.giris}; Path=/; HttpOnly` });
+      }
+      if (req.method === 'GET' && req.url === '/api/liste') {
+        if (!/(^|; )o=jeton/.test(req.headers.cookie || '')) { goren.yetkisiz++; return json({ hata: 'giriş gerekli' }, 401); }
+        goren.okuma++; return json([]);
+      }
+      json({ hata: 'yok' }, 404);
+    });
+  });
+  const adres = await new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok(`http://127.0.0.1:${srv.address().port}`)));
+  const t = Date.parse('2026-12-01T09:00:00Z');
+  const e = (i, method, yol, govde, cerez) => ({
+    startedDateTime: new Date(t + i * 1000).toISOString(),
+    request: { method, url: adres + yol, ...(govde ? { postData: { mimeType: 'application/json', text: JSON.stringify(govde) } } : {}) },
+    response: { status: 200, headers: cerez ? [{ name: 'Set-Cookie', value: cerez }] : [], content: { mimeType: 'application/json', text: '{}' } },
+  });
+  const kos = async (girdiler, ek) => {
+    const dizin = mkdtempSync(join(tmpdir(), 'oynat-giris-'));
+    const harDosyasi = join(dizin, 'kayit.har'), cikti = join(dizin, 'rapor.json');
+    writeFileSync(harDosyasi, JSON.stringify({ log: { entries: girdiler } }));
+    await new Promise((ok, red) => execFile(process.execPath, [OYNAT, '--har', harDosyasi, '--adres', adres, '--kullanici', '2', '--yayilma', '0',
+      '--hiz', '1000', '--tur', '3', ...ek, '--cikti', cikti], { timeout: 20_000 }, (err, out, hata) => (err ? red(new Error(err.message + '\n' + out + hata)) : ok())));
+    return JSON.parse(readFileSync(cikti, 'utf8'));
+  };
+  try {
+    const giris = e(0, 'POST', '/api/oturum', { islem: 'giris', sifre: 'x' }, 'o=kayit; Path=/; HttpOnly');
+    const okuma = [e(1, 'GET', '/api/liste'), e(2, 'GET', '/api/liste')];
+    let r = await kos([giris, ...okuma], ['--giris', 'POST /api/oturum']);
+    assert.equal(goren.giris, 2, 'her sanal kullanıcı bir kez girmeli (3 turda 2 kullanıcı: 2 giriş, eskisi 6)');
+    assert.equal(r.giris_atlanan, 4);
+    assert.equal(goren.okuma, 12, 'okumalar her turda sürmeli');
+    assert.equal(r.hata, 0, 'atlanan girişten sonra oturum çerezi kullanılmaya devam etmeli');
+
+    Object.assign(goren, { giris: 0, okuma: 0 });
+    const cikis = e(3, 'POST', '/api/oturum', { islem: 'cikis' }, 'o=; Max-Age=0; Path=/');
+    r = await kos([giris, ...okuma, cikis], ['--giris', 'POST /api/oturum']);
+    assert.equal(goren.giris, 6, 'kayıtta çıkış varsa çerez silinir, her turda yeniden girilir');
+    assert.equal(r.giris_atlanan, 0);
+
+    Object.assign(goren, { giris: 0, okuma: 0 });
+    await kos([giris, ...okuma], []);
+    assert.equal(goren.giris, 6, '--giris verilmezse eski davranış: her turda giriş');
+    assert.equal(goren.yetkisiz, 0);
+  } finally { srv.close(); }
+});

@@ -131,6 +131,33 @@ class Kayma(unittest.TestCase):
         self.assertEqual(k.bulgu, [], "yer tutucu varken bulgu çıkmamalı")
 
 
+@unittest.skipIf(sync_playwright is None, "Playwright yok")
+class SayfaHatasi(unittest.TestCase):
+    """Açılışta JS hatası veren sayfa: her bölümün açtığı sayfada "[sayfa-hatasi]" bulgusu (Kıvılcım, 25 Aralık 2026)."""
+    def kos(self, icerik, ayar):
+        with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                f.write(icerik)
+            s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Sessiz, directory=d))
+            threading.Thread(target=s.serve_forever, daemon=True).start()
+            t = p.chromium.launch()
+            k = Kosu(t, f"http://127.0.0.1:{s.server_port}/", {"diller": {"tr": ""}, "yok": {"kayma": "deneme"}, "bekle_ms": 200, **ayar})
+            k.ac()
+            k.kos("kayma")
+            t.close()
+            s.shutdown()
+            s.server_close()
+            return k
+
+    def test_acilista_hata_bulgu_yoksay_ile_gecilir(self):
+        hatali = "<!doctype html><title>Hata</title><h1>Bugün</h1><script>const havuz = []; havuz[3].id</script>"
+        b = "\n".join(self.kos(hatali, {}).bulgu)
+        self.assertIn("[sayfa-hatasi] /", b)
+        self.assertIn("reading 'id'", b)
+        self.assertEqual(self.kos(hatali, {"sayfa_hatasi_yoksay": ["reading 'id'"]}).bulgu, [])
+        self.assertEqual(self.kos("<!doctype html><title>Temiz</title><h1>Bugün</h1>", {}).bulgu, [])
+
+
 # Sağa yaslı üst çubuk: düğme sonradan girerse soldaki dil düğmesi kayar.
 CUBUKLU = """<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Çubuk</title><style>body{margin:0;font:16px sans-serif}header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 12px}

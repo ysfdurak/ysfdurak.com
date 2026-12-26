@@ -74,6 +74,8 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
             const p = k.proje ? bySlug.get(k.proje) : undefined;
             const detay = p ? projectPath(p, lang) : undefined;
             const dene = p?.url ? tryHref(p, lang) : k.canli_url;
+            // Proje sayfası ve denemesi olmayan açık depolu kayıt (WDL): kart koda bağlanır.
+            const kod = !detay && !dene && k.repo ? `https://github.com/${k.repo}` : undefined;
             const kume = kumeBul(kumeOf(k));
             return (
               <article class="card rota-kart" id={k.id} data-renk={kume.renk} data-kume={kume.id} data-ara={sade(`${k.ad[lang]} ${k.aciklama[lang]} ${k.durum_notu[lang] ?? ''}`)}>
@@ -84,10 +86,11 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
                 <h3>{detay ? <a href={detay}>{k.ad[lang]}</a> : k.ad[lang]}</h3>
                 <p class="rota-aciklama">{k.aciklama[lang]}</p>
                 {k.durum_notu[lang] && <p class="rota-not">{k.durum_notu[lang]}</p>}
-                {(detay || dene) && (
+                {(detay || dene || kod) && (
                   <p class="card-actions">
                     {detay ? <a class="card-link" href={detay}>{tr ? 'Ayrıntılar' : 'Details'} →</a> : <span />}
                     {dene && <a class="card-link try" href={dene}>{t('project.try')} ↗</a>}
+                    {kod && <a class="card-link try" href={kod}>{t('project.code')} ↗</a>}
                   </p>
                 )}
               </article>

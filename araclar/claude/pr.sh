@@ -7,9 +7,13 @@
 #   "PR açarken 422 head invalid"          → dal henüz gönderilmemiş; ac önce dalı gönderir.
 #   "PR testler başlamadan birleşti"       → birlestir, beklenen iş akışları listede yoksa durur.
 #   "Paralel ajanlar birbirinin dalını değiştirdi" → ac, yerel taban dalı origin'den ilerideyse durur.
+#   "Yük sorunu birleştikten sonraki gece çıktı" → birlestir, gece yük testindeki projenin sunucu kodunu değiştiren PR'ı
+#                                               o dalla koşmuş yeşil bir ortak yük testi görmeden birleştirmez (yuk_kapisi).
+#   "Kural sıkılaştı, eski sorunlar bir gecede kırmızı" → birlestir, ortak gece kuralının dosyasını değiştiren PR'ı o dalla
+#                                               bütün hedeflerde koşmuş yeşil taban koşusu görmeden birleştirmez (taban_kapisi).
 #
 # Kullanım (depo klasörünün içinden):
-#   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar
+#   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar (TASLAK=1: taslak)
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
 #   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
 # Depo adı `git remote get-url origin`'den okunur; DEPO ortam değişkeni başka depo seçmez (farklıysa durur).
@@ -55,6 +59,100 @@ on_kontrol() {
 
 # Verilen commit'te her PR'da koşması gereken iş akışları: pull_request tetikli ve yol süzgeci (paths) olmayanlar.
 # Yol süzgeçli olan PR'ın dosyalarına göre hiç başlamayabilir; başlamışsa sonucu check-runs'ta denetlenir.
+# Yük kapısı (24 Aralık 2026). Gece yük testi yalnız ana dalda koşuyordu; yük sorunu ancak birleştikten sonraki gece
+# görünüyordu. Emanet'te 21, 23 ve 24 Aralık düzeltmelerinin her biri birleşip ertesi gece başka bir yük sorunu
+# çıkardı; hata defterinde yük ve eşzamanlılık en çok tekrar eden tema (son 15 günde 16 tekrar). Kapı: depo gece yük
+# testinde hedefse ve PR sunucu kodunu (belge, test, iş akışı dışı; kayıtta klasor varsa yalnız o klasör) değiştiriyorsa,
+# ysfdurak.com'da bu dalla (dallar=<depo>=<dal>) ve depodaki bütün kayıtları hedefleyerek koşmuş, PR'ın son commit'inden
+# yeni ve yeşil bir ortak-yuk-testi aranır. Yeşil: hata %1'in altında, p95 800 ms'nin altında, sistematik hata yok, ajanda
+# ağır bulgu yok (ozet.py). Bilerek atlamak: YUK_KAPISI_GEREKCE="..." (gerekçe çıktıya yazılır).
+YUK_PROJELER=${YUK_PROJELER:-$(cd "$(dirname "$0")/../.." && pwd)/sablonlar/kurum-paketi/yuk/ortak/projeler.json}
+yuk_kapisi() {
+  local no=$1 sha=$2 ad kayitlar dosyalar dal zaman kosular sonuc
+  [[ -f $YUK_PROJELER ]] || return 0
+  ad=$(basename "$(depo)")
+  dosyalar=$(gh api "repos/$(depo)/pulls/$no/files?per_page=100" --jq '.[].filename')
+  kayitlar=$(python3 - "$YUK_PROJELER" "$ad" "$dosyalar" <<'PY'
+import json, re, sys
+d = json.load(open(sys.argv[1]))["projeler"]
+ad, dosyalar = sys.argv[2], [f for f in sys.argv[3].splitlines() if f]
+kayit = {k: v for k, v in d.items() if v["depo"].split("/")[-1] == ad and (v.get("senaryo") or v.get("k6"))}
+belge = re.compile(r"(^|/)(docs?|tests?|\.github)/|\.(md|txt)$|(^|/)(README|CHANGELOG|DURUM|SECURITY|LICENSE)[^/]*$")
+sunucu = [f for f in dosyalar if not belge.search(f)]
+klasor = [v["klasor"].rstrip("/") + "/" for v in kayit.values() if v.get("klasor")]
+if klasor:
+    sunucu = [f for f in sunucu if any(f.startswith(k) for k in klasor)]
+print(" ".join(sorted(kayit)) if kayit and sunucu else "")
+PY
+)
+  [[ -n $kayitlar ]] || return 0
+  if [[ -n ${YUK_KAPISI_GEREKCE:-} ]]; then echo "Yük kapısı bilerek atlandı ($kayitlar): $YUK_KAPISI_GEREKCE" >&2; return 0; fi
+  dal=$(gh api "repos/$(depo)/pulls/$no" --jq .head.ref)
+  zaman=$(gh api "repos/$(depo)/commits/$sha" --jq .commit.committer.date)
+  # Yalnız gereken alanlar: 50 koşunun tam JSON'u (~640 KB) argüman sınırını aşıyordu, python hiç çalışmadan kapı
+  # "yük testi yok" diyordu (24 Aralık 2026, diyalog-atolyesi#87: yeşil koşu varken durdu).
+  kosular=$(gh api "repos/ysfdurak/ysfdurak.com/actions/workflows/ortak-yuk-testi.yml/runs?event=workflow_dispatch&per_page=50" \
+    --jq '[.workflow_runs[] | {display_title, conclusion, status, created_at, html_url}]')
+  sonuc=$(python3 - "$kosular" "$ad=$dal" "$kayitlar" "$zaman" <<'PY'
+import json, sys
+kosular, aranan, kayitlar, zaman = json.loads(sys.argv[1] or "[]"), sys.argv[2], sys.argv[3].split(), sys.argv[4]
+def uyar(k):
+    parca = k.get("display_title", "").split(" · ")
+    if len(parca) < 3 or aranan not in parca[1].split(","):
+        return False
+    return set(kayitlar) <= set(parca[2].split(",")) and k.get("created_at", "") >= zaman
+for k in sorted(filter(uyar, kosular), key=lambda k: k["created_at"], reverse=True):
+    print(("yesil " if k.get("conclusion") == "success" else "suruyor " if k.get("status") != "completed" else "kirmizi ") + k.get("html_url", ""))
+    break
+PY
+) || { echo "Birleştirilmedi: yük kapısı denetlenemedi (koşu listesi okunamadı)." >&2; return 1; }
+  case $sonuc in
+    yesil*) return 0 ;;
+    suruyor*) echo "Birleştirilmedi: bu dalın yük testi sürüyor: ${sonuc#* }" >&2 ;;
+    kirmizi*) echo "Birleştirilmedi: bu dalın yük testi kırmızı (ayrıntı günlükte, ozet.md): ${sonuc#* }" >&2 ;;
+    *) echo "Birleştirilmedi: $ad gece yük testinde ($kayitlar) ve bu PR sunucu kodunu değiştiriyor; son commit'ten sonra bu dalla koşmuş yük testi yok. Başlat:" >&2
+       echo "  gh api -X POST repos/ysfdurak/ysfdurak.com/actions/workflows/ortak-yuk-testi.yml/dispatches -f ref=main -f 'inputs[hedefler]=${kayitlar// /,}' -f 'inputs[dallar]=$ad=$dal'" >&2 ;;
+  esac
+  echo "Bilerek atlamak için: YUK_KAPISI_GEREKCE=\"neden\" bash $0 birlestir $no" >&2
+  return 1
+}
+
+# Taban kapısı (25 Aralık 2026). 24 Aralık'ta ortak yük testinin kuralını keskinleştiren iki PR (#666, #672) birleşti;
+# aynı gece eski sorunlar (Nabız kurum 403, komşu senaryoya sızan giriş değişkeni, Zimmet tekrarlı hata) bir gecede
+# kırmızıya döndü. Gece bütün projelerde koşan ortak kuralın dosyasını değiştiren ysfdurak.com PR'ı, o dalla bütün
+# hedeflerde koşmuş, son commit'ten yeni ve yeşil bir koşu görmeden birleşmez (dosya ↔ iş akışı: araclar/portfoy/taban.py
+# KURALLAR). Koşu kırmızıysa: yeni kuralın bulduğu eski sorun ya düzeltilir ya da sahibi ve en çok 7 günlük son tarihiyle
+# araclar/portfoy/taban-borcu.json'a yazılır; gece özeti onu "BORÇ (bilinen)" diye ayrı gösterir. Bilerek atlamak:
+# TABAN_KAPISI_GEREKCE="...". TABAN_DEPO yalnız test içindir.
+TABAN_PY=${TABAN_PY:-$(cd "$(dirname "$0")/../.." && pwd)/araclar/portfoy/taban.py}
+taban_kapisi() {
+  local no=$1 sha=$2 gerekli dal zaman is ad kosular sonuc durdu=0 gecici
+  [[ $(depo) == "${TABAN_DEPO:-ysfdurak/ysfdurak.com}" && -f $TABAN_PY ]] || return 0
+  gerekli=$(gh api "repos/$(depo)/pulls/$no/files?per_page=100" --jq '.[].filename' | python3 "$TABAN_PY" kapi -)
+  [[ -n $gerekli ]] || return 0
+  if [[ -n ${TABAN_KAPISI_GEREKCE:-} ]]; then echo "Taban kapısı bilerek atlandı ($(cut -f1 <<<"$gerekli" | xargs)): $TABAN_KAPISI_GEREKCE" >&2; return 0; fi
+  dal=$(gh api "repos/$(depo)/pulls/$no" --jq .head.ref)
+  zaman=$(gh api "repos/$(depo)/commits/$sha" --jq .commit.committer.date)
+  gecici=$(mktemp)
+  while IFS=$'\t' read -r is ad; do
+    gh api "repos/$(depo)/actions/workflows/$is/runs?branch=$dal&per_page=30" \
+      --jq '[.workflow_runs[] | {display_title, head_branch, conclusion, status, created_at, html_url}]' > "$gecici" 2>/dev/null || echo "[]" > "$gecici"
+    sonuc=$(python3 "$TABAN_PY" karar "$is" "$dal" "$zaman" "$gecici") || { echo "Birleştirilmedi: taban kapısı denetlenemedi ($is)." >&2; durdu=1; continue; }
+    case $sonuc in
+      yesil*) ;;
+      suruyor*) echo "Birleştirilmedi: $ad taban koşusu sürüyor: ${sonuc#* }" >&2; durdu=1 ;;
+      kirmizi*) echo "Birleştirilmedi: $ad taban koşusu kırmızı: ${sonuc#* }" >&2
+                echo "  Bulgu yeni kuralın bulduğu eski sorunsa düzelt ya da araclar/portfoy/taban-borcu.json'a yaz (sahip PR/issue, son tarih ≤ 7 gün), dala gönder, yeniden koştur." >&2; durdu=1 ;;
+      *) echo "Birleştirilmedi: bu PR $ad kuralını değiştiriyor; son commit'ten sonra bu dalla bütün hedeflerde koşmuş taban koşusu yok. Başlat:" >&2
+         echo "  gh api -X POST repos/$(depo)/actions/workflows/$is/dispatches -f ref=$dal" >&2; durdu=1 ;;
+    esac
+  done <<<"$gerekli"
+  rm -f "$gecici"
+  [[ $durdu == 0 ]] && return 0
+  echo "Bilerek atlamak için: TABAN_KAPISI_GEREKCE=\"neden\" bash $0 birlestir $no" >&2
+  return 1
+}
+
 beklenen_isler() {
   local f
   git ls-tree -r --name-only "$1" -- .github/workflows | { grep -E '\.ya?ml$' || true; } | while read -r f; do
@@ -78,7 +176,9 @@ case $KOMUT in
     [[ $DAL != "$TABAN" ]] || { echo "Taban dalındasın ($TABAN); önce bir dal aç." >&2; exit 1; }
     on_kontrol "$TABAN"
     git push -q -u origin "$DAL"   # gönderilmemiş dalla API "422 head invalid" verir; güncel dalda işlem yapmaz
-    gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" --jq '.number, .html_url'
+    # TASLAK=1: taslak (draft) PR; projenin "Sıradaki sürüm" PR'ı böyle açılır (docs/YOL_HARITASI.md "Sürüm düzeni").
+    # Taslağa çevirme sonradan yalnız GraphQL'le yapılabiliyor (kapalı), bu yüzden açılışta verilir.
+    gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" ${TASLAK:+-F draft=true} --jq '.number, .html_url'
     ;;
   guncelle)
     TABAN=${2:-main}
@@ -116,11 +216,13 @@ case $KOMUT in
       EKSIK=$(grep -vxF -f <(echo "$YESIL") <<<"$BEKLENEN" || true)
       [[ -z $EKSIK ]] || { echo "Birleştirilmedi, bu commit'te henüz yeşil bitmeyen iş akışı:" $EKSIK "(hiç başlamıyorsa PR'da çakışma olabilir)" >&2; exit 1; }
     fi
+    yuk_kapisi "$NO" "$SHA" || exit 1
+    taban_kapisi "$NO" "$SHA" || exit 1
     # sha: denetimden sonra dala yeni commit geldiyse GitHub birleştirmeyi reddeder.
     gh api -X PUT "repos/$(depo)/pulls/$NO/merge" -f merge_method="$YOL" -f sha="$SHA" --jq .message
     # Açık işler listesi (docs/YAPILACAKLAR.md) birleşen PR'ı hemen düşürsün (19 Aralık 2026: liste paralel sohbetlerde
     # geride kaldı). Erişim yoksa sessiz geçer; zamanlanmış eşitleme zaten birkaç saatte bir koşar.
     gh api -X POST repos/ysfdurak/ysfdurak.com/actions/workflows/yapilacaklar-esitle.yml/dispatches -f ref=main >/dev/null 2>&1 || true
     ;;
-  *) sed -n '2,14p' "$0"; exit 2 ;;
+  *) sed -n '2,19p' "$0"; exit 2 ;;
 esac

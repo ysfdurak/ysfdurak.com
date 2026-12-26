@@ -136,7 +136,7 @@
       "yedek_adi": "destek",
       "surumler": [
         "tarayıcı",
-        "masaüstü (Access istemcisi)"
+        "Windows paketi"
       ],
       "ingilizce": {
         "durum": "var"
@@ -192,7 +192,12 @@
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
-      "evren": true
+      "evren": true,
+      "muaf": {
+        "sorgu-butcesi": {
+          "gerekce": "Sunucusu veritabanı kullanmıyor: statik arayüz ve MCP hesabı (SQL yok, sorgu sayılacak bir şey yok; 25 Aralık 2026)"
+        }
+      }
     },
     "nabiz": {
       "tur": [
@@ -366,6 +371,9 @@
         },
         "ekran": {
           "gerekce": "Arayüzü yok; yalnız iç ağda JSON servisi (Nabız çağırır), ekran testi uygulanamaz"
+        },
+        "sorgu-butcesi": {
+          "gerekce": "Durumsuz analiz servisi: veritabanı yok, girdiyi istekte alır (SQL yok; 25 Aralık 2026)"
         }
       },
       "surumler": [

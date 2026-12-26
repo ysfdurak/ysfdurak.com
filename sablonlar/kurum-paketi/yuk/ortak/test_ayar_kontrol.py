@@ -73,6 +73,20 @@ class TohumVeKapasite(unittest.TestCase):
         f = ak.tohum_denetle('kalkan-kurum', {'depo': 'ysfdurak/kalkan', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs'}, self.d)
         self.assertIn('depoda yok', f[0])
 
+    def test_ag_aksamasi_betik_yok_sayilmaz_404_sayilir(self):
+        """25 Aralık 2026: dört yük testi aynı dakikada başlatıldı, ikisinde plan adımı okuyamadığı tohumu "depoda yok" saydı."""
+        import io
+        import urllib.error
+        from unittest import mock
+        k = {'depo': 'ysfdurak/kalkan', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs'}
+        with mock.patch.object(ak.urllib.request, 'urlopen', side_effect=urllib.error.URLError('zaman aşımı')), mock.patch.object(ak.time, 'sleep'), \
+                mock.patch('sys.stdout', new_callable=io.StringIO) as cikti:
+            self.assertEqual(ak.tohum_denetle('kalkan-kurum', k, None), [], 'ağ aksaması fark değil')
+        self.assertIn('okunamadı', cikti.getvalue())
+        yok = urllib.error.HTTPError('u', 404, 'Not Found', {}, None)
+        with mock.patch.object(ak.urllib.request, 'urlopen', side_effect=yok), mock.patch.object(ak.time, 'sleep'):
+            self.assertIn('depoda yok', ak.tohum_denetle('kalkan-kurum', k, None)[0])
+
     def test_proje_betigi_ve_degisken_argumani_temiz(self):
         k = {'depo': 'ysfdurak/nabiz', 'kurum_tohum': 'node tools/yuk-kurum-tohum.mjs "$YUK_SEF_PIN"'}
         self.assertEqual(ak.tohum_denetle('nabiz-kurum', k, self.d), [])
@@ -134,15 +148,21 @@ class McpHataOrani(unittest.TestCase):
 class YukteHata(unittest.TestCase):
     """Emanet kurum, 21 Aralık 2026: isteklerin %11'i hata verdi, gece işi yeşil bitti."""
 
-    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0):
+    def isaretler(self, oran, kullanici=1000, proje="termin", agir=0, p95=2, uclar=None, hedef="termin", kip="komsu", ajan="rapor", io_full=None):
         with tempfile.TemporaryDirectory() as t:
             os.mkdir(os.path.join(t, proje))
+            if io_full is not None:
+                open(os.path.join(t, "baski.csv"), "w").write("zaman,cpu_some10,mem_some10,mem_full10,io_some10,io_full10,dirty_mb,writeback_mb,file_mb,anon_mb\n"
+                                                             f"1,0.1,0,0,1.0,1.0,0,0,50,200\n2,0.2,0,0,{io_full},{io_full},20,0,120,317\n")
             os.mkdir(os.path.join(t, "ajan"))
-            json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": 2, "p99_ms": 3, "hata": int(oran * 1000), "hata_orani": oran, "uclar": {}},
+            json.dump({"kullanici": kullanici, "istek": 1000, "p50_ms": 1, "p95_ms": p95, "p99_ms": p95 + 1, "hata": int(oran * 1000), "hata_orani": oran, "uclar": uclar or {}},
                       open(os.path.join(t, proje, "oynat.json"), "w"))
-            json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
+            if ajan == "rapor":
+                json.dump({"bulgu": agir, "agir": agir, "gecen": 1, "bulgular": []}, open(os.path.join(t, "ajan", "rapor.json"), "w"))
+            elif ajan == "cokmus":   # ajan başladı (ajan.txt var) ama rapor yazmadan düştü
+                open(os.path.join(t, "ajan.txt"), "w").write("geçti   (x) y\nTimeoutError: page.waitForSelector: Timeout 45000ms exceeded.\n")
             burasi = os.path.dirname(os.path.abspath(__file__))
-            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "komsu", "HEDEF": "termin", "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": kip, "HEDEF": hedef, "ACIK": proje, "YUKLU": proje, "ONEK": "yuk-"}
             subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
             return sorted(f for f in os.listdir(t) if f.startswith("hatali-"))
 
@@ -157,9 +177,88 @@ class YukteHata(unittest.TestCase):
     def test_ajanin_agir_bulgusu_kirmizi(self):
         self.assertEqual(self.isaretler(0, agir=1), ["hatali-termin-ajan.txt"])
 
+    def test_ajan_rapor_yazmadan_coktuyse_kirmizi(self):
+        """Pusula, 24 Aralık 2026: ajan telefon personasında çöktü, gece işi "özet yok" satırıyla yeşil bitti."""
+        self.assertEqual(self.isaretler(0, ajan="cokmus"), ["hatali-termin-ajan.txt"])
+        self.assertEqual(self.isaretler(0, ajan="yok"), [], "ajan hiç istenmediyse (ajan.txt yok) işaret yok")
+
+    def test_p95_esigi_asilinca_kirmizi(self):
+        """Emanet komşu, 22-23 Aralık 2026: p95 3-5 sn sürdü, hata 0 olduğu için gece işi yeşil bitti."""
+        self.assertEqual(self.isaretler(0, p95=3089), ["hatali-termin.txt"])
+        self.assertEqual(self.isaretler(0, p95=800), [])
+        self.assertEqual(self.isaretler(0, p95=3089, proje="nabiz"), [], "komşunun yavaşlığı hedefin işini kırmızı yapmaz")
+
+    def test_alan_siniri_testte_buyuk_projenin_komsu_yavasligi_not_olur(self):
+        """Sabah kontrolünün K2 kuralı: demo alanı/ziyaretçi sınırı canlıdan büyük tutulan projenin komşu kipindeki yavaşlık
+        canlıda olmayan yüktür (Emanet demo komşu, 24 Aralık 2026: 5 sn; tek 72 ms, kurum komşu 96 ms). Tek kip ve kurum kaydı
+        yine kırmızı yapar."""
+        yavas = dict(p95=5077)
+        self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", **yavas), [])
+        self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", kip="tek", **yavas), ["hatali-emanet.txt"])
+        self.assertEqual(self.isaretler(0, proje="emanet-kurum", hedef="emanet-kurum", **yavas), ["hatali-emanet-kurum.txt"])
+
+    def test_tek_kipte_disk_beklemesi_kirmizi(self):
+        """Zimmet, 25 Aralık 2026: aynı kod bir koşuda p95 24 ms (io_full 6), ötekinde 700 ms (24). Kalkan tek kip 24 Aralık:
+        io_full 28, p95 232 ms, iş yeşildi. Sağlıklı tek kip koşularında en çok 6-8."""
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=23.8), ["hatali-termin.txt"])
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=17.7), ["hatali-termin.txt"], "p95 eşik altında ama sınırda (Zimmet, olay döngüsü 0,9 sn)")
+        self.assertEqual(self.isaretler(0, kip="tek", io_full=8.1), [], "sağlıklı koşu (Kalkan düzeltmeden sonra 6-8) kırmızı değil")
+        self.assertEqual(self.isaretler(0, kip="tek"), [], "baskı kaydı yoksa (eski koşu) işaret yok")
+        self.assertEqual(self.isaretler(0, io_full=31.5), [], "komşu kipinde disk paylaşılır: not olur, kırmızı değil")
+
+    def test_esik_alti_sistematik_hata_kirmizi(self):
+        """Nabız kurum, 17-23 Aralık 2026: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece eşik altında kaldı."""
+        uc = {"GET /v1/baslangic": {"n": 1000, "p50_ms": 1, "p95_ms": 2, "hata": {"401": 1000}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.006, uclar=uc), ["hatali-termin.txt"])
+        daginik = {"POST /api/kaydet": {"n": 900, "p50_ms": 1, "p95_ms": 2, "hata": {"400": 31}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0003, uclar=daginik), [], "birkaç kullanıcıya düşen rastgele hata sistematik değildir")
+
+    def test_kullanicilarin_yuzde_besine_dusen_hata_kirmizi(self):
+        """Diyalog, 24 Aralık 2026: ilk soruda 223/1000 kullanıcıya 404 (%0,13). "Yarısından çoğu" eşiğinin altında kalıyordu."""
+        uc = {"POST /api/oturum/soru": {"n": 21000, "p50_ms": 1, "p95_ms": 2, "hata": {"404": 223}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0013, uclar=uc), ["hatali-termin.txt"])
+        az = {"POST /api/oturum/devam": {"n": 900, "p50_ms": 1, "p95_ms": 2, "hata": {"404": 9}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.0001, uclar=az), [], "on kullanıcıdan azına düşen hata gürültü sayılır")
+
     def test_calistir_isareti_okuyup_kirmizi_biter(self):
         kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
         self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
+
+
+class SifirAdim(unittest.TestCase):
+    """Nabız kurum, 24 Aralık 2026: kayıtta senaryo hiç adım atamadı (kişi listesi boş), ölçüm yalnız açılış isteklerinden
+    oluştu ve geçerli sayıldı. Eski ozet.py'de kırmızı."""
+    def gecersiz(self, adim, p="nabiz"):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, p))
+            har = {"log": {"entries": [{"request": {"url": "http://127.0.0.1:1/"}}, {"request": {"url": "http://127.0.0.1:1/v1/baslangic"}}]}}
+            json.dump(har, open(os.path.join(t, p, "yuk-operator.har"), "w"))
+            json.dump({"kullanici": 12, "adim_sayisi": adim}, open(os.path.join(t, p, "tarayici.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": "tek", "HEDEF": p, "ACIK": p, "YUKLU": p, "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return os.path.exists(os.path.join(t, f"gecersiz-{p}.txt")), open(os.path.join(t, "ozet.md"), encoding="utf-8").read()
+
+    def test_sifir_adim_gecersiz(self):
+        isaret, metin = self.gecersiz(0)
+        self.assertTrue(isaret)
+        self.assertIn("0 adım", metin)
+        self.assertFalse(self.gecersiz(181)[0])
+
+
+class KosuAdi(unittest.TestCase):
+    """24 Aralık 2026: koşu adı denenen dalı taşır (pr.sh yük kapısı okur) ve yalnız dalsız, tam hedefli koşu gece koşusu sayılır
+    (yedek zamanlanmış koşuyu yalnız o susturur). Varsayılan hedef listesi değişip koşu adındaki kopya unutulursa her gece
+    koşusu "deneme" sanılır."""
+    def test_kosu_adindaki_varsayilan_hedefler_is_akisiyla_ayni(self):
+        import re
+        yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".github", "workflows", "ortak-yuk-testi.yml")
+        if not os.path.exists(yol):
+            self.skipTest("yalnız ysfdurak.com deposunda")
+        s = open(yol, encoding="utf-8").read()
+        varsayilan = re.search(r"hedefler:\n\s+description:[^\n]*\n\s+default: '([^']+)'", s).group(1)
+        self.assertIn(f"inputs.hedefler != '{varsayilan}'", re.search(r"^run-name: .*$", s, re.M).group(0))
+        self.assertIn('select(.display_title == "ortak-yuk-testi")', s, "yedeği yalnız gece koşusu susturmalı")
 
 
 class Dallar(unittest.TestCase):
@@ -180,3 +279,49 @@ class Dallar(unittest.TestCase):
         self.assertEqual(self.bul('emanet=a,emanet-kurum=b', 'emanet-kurum', 'ysfdurak/emanet'), 'b')
         self.assertEqual(self.bul('emanet=a', 'kalkan', 'ysfdurak/kalkan'), '')
         self.assertEqual(self.bul('', 'emanet-kurum', 'ysfdurak/emanet'), '')
+
+
+class KayitOrtami(unittest.TestCase):
+    """23-24 Aralık 2026: calistir.sh kayıt döngüsünde her projenin kayit_env'ini ana kabukta export ediyordu; değişken
+    sonraki projelere taşındı. kalkan-kurum'un YUK_KURUM_PAROLA'sı komşu kalkan ve zimmet demo senaryolarını kurum yoluna
+    soktu, nabiz-kurum'un YUK_SITE_SIFRESI'si nabiz demoyu (#sifre bekledi): üçü de 0 adım, GEÇERSİZ ÖLÇÜM. Eski
+    calistir.sh'de kırmızı."""
+    KAYNAK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh")
+
+    def sira(self, kayitlar):
+        """kayit_ortami'yi sırayla AYNI kabukta (alt kabuksuz, en kötü durum) değerlendirir; her adımdaki YUK_ ortamını döndürür."""
+        import re
+        kaynak = open(self.KAYNAK, encoding="utf-8").read()
+        q = re.search(r"^q\(\) \{.*?\}$", kaynak, re.M).group(0)
+        fonk = re.search(r"^kayit_ortami\(\) \{.*?^\}", kaynak, re.S | re.M).group(0)
+        with tempfile.TemporaryDirectory() as t:
+            json.dump({"projeler": {
+                "kalkan": {"senaryo": "tests/yuk/senaryo.py"},
+                "kalkan-kurum": {"senaryo": "tests/yuk/senaryo.py", "kayit_env": {"YUK_KURUM_PAROLA": "p a'rola", "YUK_BILDIRIM_KODU": "k"}},
+                "nabiz-kurum": {"senaryo": "tests/yuk/senaryo.py", "kayit_env": {"YUK_SITE_SIFRESI": "s"}},
+            }}, open(os.path.join(t, "projeler.json"), "w"))
+            betik = q + "\n" + fonk + '\nfor p in "$@"; do eval "$(kayit_ortami "$p")"; echo "== $p"; env | grep "^YUK_" | sort; done'
+            cikti = subprocess.run(["bash", "-c", betik, "_", *kayitlar], env={**os.environ, "BURASI": t, "YUK_KURUM_PAROLA": "disaridan"},
+                                   capture_output=True, text=True, check=True).stdout
+        sonuc = {}
+        for parca in cikti.split("== ")[1:]:
+            ad, *satirlar = parca.strip().split("\n")
+            sonuc.setdefault(ad, []).append(dict(s.split("=", 1) for s in satirlar if s))
+        return sonuc
+
+    def test_kurum_degiskeni_komsu_senaryoya_gecmez(self):
+        s = self.sira(["kalkan-kurum", "kalkan", "nabiz-kurum", "kalkan-kurum"])
+        self.assertEqual(s["kalkan-kurum"][0], {"YUK_KURUM_PAROLA": "p a'rola", "YUK_BILDIRIM_KODU": "k"})
+        self.assertEqual(s["kalkan"][0], {}, "demo senaryosu kurum değişkeni görmemeli (dışarıdan gelen de kaldırılır)")
+        self.assertEqual(s["nabiz-kurum"][0], {"YUK_SITE_SIFRESI": "s"})
+        self.assertEqual(s["kalkan-kurum"][1], {"YUK_KURUM_PAROLA": "p a'rola", "YUK_BILDIRIM_KODU": "k"})
+
+    def test_calistir_kayit_env_yalniz_kayit_ortamiyla_ve_alt_kabukta_verir(self):
+        import re
+        kaynak = open(self.KAYNAK, encoding="utf-8").read()
+        govde = re.sub(r"^kayit_ortami\(\) \{.*?^\}", "", kaynak, flags=re.S | re.M)
+        export_satiri = [s for s in govde.splitlines() if "kayit_env" in s and "export" in s]
+        self.assertEqual(export_satiri, [], "kayit_env yalnız kayit_ortami ile verilir")
+        cagri = re.findall(r"^\s*(.*)eval \"\$\(kayit_ortami ", govde, re.M)
+        self.assertGreaterEqual(len(cagri), 2, "kayıt ve ajan kayit_ortami kullanmalı")
+        self.assertTrue(all(c.strip() == "(" for c in cagri), f"kayit_ortami alt kabukta açılmalı: {cagri}")
