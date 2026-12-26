@@ -98,8 +98,8 @@ jobs:
         env:
           LIBREOFFICE_SART: '1'
         run: |
-          pip install --quiet openpyxl
-          python3 -m unittest -v scripts/test_rehber_formlari.py
+          pip install --quiet openpyxl pypdf
+          python3 -m unittest -v scripts/test_rehber_formlari.py scripts/test_form_pdf.py
 
   defter-depolar:
     # Hata defterinin depolar arası denetimi (19 Aralık 2026): korumadaki test projenin CI'ında koşuyor mu, düzeltmeyi
