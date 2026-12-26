@@ -76,8 +76,6 @@ Bu dosya Yusuf'un kendi hesabında ya da bilgisayarında yapması gereken, **hâ
 - Otopano, ShiftFlow ve Bütçe Sapması artışı iyi ya da kötü renkle mi gösteriyor (bütçede artış kötüdür), ShiftFlow sıra numarasını anahtar sanıyor mu: Kıyas'ta çıkan hatalar bu üçünde denenmedi. "Bak" denirse Claude yapar.
 - 21 Aralık proje raporunda (https://claude.ai/artifact/Xwv1g7mgcxa28EjEZuHCKL) iki eski cümle var: Kesit Python'un dış adrese bağımlılığı ve nginx düzeltmesi. Rapor yeniden kullanılacaksa Claude günceller.
 - Ortak çatı sırası ve alan haritası (öneri: içe aktarma → sayı alanı → ortak arayüz parçaları → tarih/saat; sonra MCP ve yetki). Onay verilirse Claude alan haritasını doldurur.
-- Duruş: tarayıcı deposu yaklaşık 520 fotoğraflı kayıtta doluyor (önceden uyarıyor, kayıt kaybolmuyor). Küçük resimler de büyük depoya taşınsın mı?
-- Otopano: girintili ad, öğretim yılı, gösterge tablosu ve saat süresi eklentiye de gelsin mi, yoksa tarayıcıya özgü mü kalsın?
 - Fine-Kinney rehberi örnek tablosunda B (alçak paletten koli) satırının şiddeti: 7 (iş günü kaybı) mı, 3 (hafif) mi? Şu an 6×10×7 = 420. https://ysfdurak.com/tr/rehber/fine-kinney-risk-analizi/#risk-analizi-örneği-aynı-depo-iki-yöntem
 - Sitedeki indirme düğmesine tıklanma ölçüme eklensin mi (organik indirmeyi kesin ayırmak için).
 - Kalkan ve Zimmet uzman onayı beklenmeden "kurallar örnek" etiketiyle mi kalsın.
