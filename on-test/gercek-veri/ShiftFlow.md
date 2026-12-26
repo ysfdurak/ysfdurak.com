@@ -12,3 +12,5 @@
 **İngilizce örnek, gerçek Windows (24 Aralık 2026, ana dal 26f6d0c):** örnek akış baştan rapora kadar götürüldü. Picking 1.500 satır, ekip özeti 11 satır, dağılım 144/417/925/14 bağımsız hesapla aynı; Excel çıktısının beş sayfası, grafiği ve posta metni İngilizce. Rapor oluşturma pencerelerinde Türkçe kalıntı bulundu, düzeltildi (#65); düzeltme testle denendi, bilgisayarda yeniden açılmadı.
 
 **İngilizce pencereler ve hazır rapor önerisi, gerçek Windows (24 Aralık 2026, ana dal b00eb53):** rapor ayarının dört sekmesi, kaynak denetimi, arşiv sorusu, posta önizlemesi ve Excel çıktısı tamamen İngilizce; 19.667 hücre önceki koşuyla aynı, yalnız oluşturma saati farklı. Hazır rapor önerisi 9.852 satırlık uydurma satış dosyasında beş bölgenin toplamını yazdı, bağımsız hesapla kuruşuna kadar aynı. Çıkan üç görünüm kusuru #69'da düzeltildi. Posta gönderilmedi.
+
+**3.16.0, gerçek Windows, hazır rapor önerisi (25 Aralık 2026):** UCI Online Retail Kasım 2011, 84.711 satır. Öneri 1.368 tekrarlı satırı atıp ülkeye göre tutarı topladı; Excel'e yazılan 24 ülkenin hepsi bağımsız hesapla aynı. Yeni sürüm şeridi izin istedi ve kapandı.

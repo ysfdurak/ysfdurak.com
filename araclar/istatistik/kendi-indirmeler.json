@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Bizim yaptığımız indirmeler: arsiv.py bunları toplamdan çıkarıp organik sayıyı bulur. Kendi bilgisayarından ya da bir Claude oturumundan Release dosyası indirdiysen, imaj çektiysen ya da depoyu klonladıysan buraya bir satır ekle (tur: paket | release | klon; hedef: paket adı, '<depo>/<etiket>/<dosya>' ya da depo adı). Otomatik işler (CI, Workers Builds) sayıldığı için buraya yazılmaz. 'kurallar': bir iş akışının her çalışması her pakete indirme yazıyorsa (bitis: o davranışın kalktığı gün).",
+  "_aciklama": "Bizim yaptığımız indirmeler: arsiv.py bunları toplamdan çıkarıp organik sayıyı bulur. Kendi bilgisayarından ya da bir Claude oturumundan Release dosyası indirdiysen (Claude'un bağlantı verip kullanıcıya indirttiği dosya da sayılır), imaj çektiysen ya da depoyu klonladıysan buraya bir satır ekle (tur: paket | release | klon; hedef: paket adı, '<depo>/<etiket>/<dosya>' ya da depo adı). Otomatik işler (CI, Workers Builds) sayıldığı için buraya yazılmaz. 'kurallar': bir iş akışının her çalışması her pakete indirme yazıyorsa (bitis: o davranışın kalktığı gün).",
   "kurallar": [
     {
       "is_akisi": "ysfdurak.com:ghcr-gorunurluk.yml",
@@ -85,6 +85,55 @@
       "hedef": "durus-ergonomi/v2.0.14/SHA256SUMS.txt",
       "adet": 1,
       "neden": "Claude: 23 Aralık 2026 Windows denemesi için paket alındı."
+    },
+    {
+      "tarih": "2026-12-24",
+      "tur": "release",
+      "hedef": "durus-ergonomi/v2.0.17/Durus-2.0.17-kurulum.exe",
+      "adet": 1,
+      "neden": "Claude: 24 Aralık 2026 Windows denemesi; kurulum dosyası kullanıcının bilgisayarına tarayıcıdan indirildi."
+    },
+    {
+      "tarih": "2026-12-25",
+      "tur": "release",
+      "hedef": "durus-ergonomi/v2.0.18/Durus-2.0.18-kurulum.exe",
+      "adet": 1,
+      "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2026-12-25",
+      "tur": "release",
+      "hedef": "durus-ergonomi/v2.0.19/Durus-2.0.19-kurulum.exe",
+      "adet": 1,
+      "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2026-12-25",
+      "tur": "release",
+      "hedef": "ShiftFlow/v3.16.0/ShiftFlow-windows-v3.16.0.zip",
+      "adet": 1,
+      "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2026-12-25",
+      "tur": "release",
+      "hedef": "video-zaman-etudu/v2.9.0/VideoZamanEtudu_Windows_x64.zip",
+      "adet": 1,
+      "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2026-12-25",
+      "tur": "release",
+      "hedef": "destek-merkezi/v1.10.0/destek-merkezi-1.10.0-windows-x64.zip",
+      "adet": 1,
+      "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2026-12-25",
+      "tur": "release",
+      "hedef": "butce-sapmasi-rapor-otomasyonu/v5.12.0/butce-sapmasi-excel-makro-5.12.0.zip",
+      "adet": 1,
+      "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
     }
   ]
 }
