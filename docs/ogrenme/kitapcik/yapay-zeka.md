@@ -86,7 +86,7 @@ print(cevap.content[0].text)
 **Nerede:** Arama ve benzer kayıt bulma
 **Ne işe yarar:** Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. "Yazıcı basmıyor" ile "printer çıktı vermiyor" kelimeleri ortak olmasa da benzer bulunur.
 **Alternatifler:** Kelime eşleştirme (Jaccard, TF-IDF): model gerektirmez, açıklanabilir, Türkçe ek sorunu kök almayla hafifletilir.
-**Senin projelerinde:** İvme benzer öneriyi kelime eşleştirmeyle buluyor (ilk 5 harf kök, eş anlamlılar, Jaccard); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.
+**Senin projelerinde:** İvme benzer öneriyi kelime eşleştirmeyle buluyor (çekim eki ayırma, eş anlamlılar, TF-IDF ağırlığı); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.
 **Anahtar:** anlam vektörü, yakın anlam, kelime eşleştirme alternatifi
 
 ## Ne zaman hangisi?

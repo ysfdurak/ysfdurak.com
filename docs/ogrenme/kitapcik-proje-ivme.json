@@ -460,12 +460,12 @@
       "id": "pi-projeler-ivme-09",
       "tur": "yaz",
       "soru": "Benzer öneri ve puanlama: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
+      "cevap": "Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
       "ozet": {
         "konu": "Benzer öneri ve puanlama",
-        "arka": "**Nerede:** `lib/similar.ts`, `lib/rewards.ts`\n\n**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.\n\n**Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.",
+        "arka": "**Nerede:** `lib/similar.ts`, `lib/rewards.ts`\n\n**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.\n\n**Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.",
         "nerede": "`lib/similar.ts`, `lib/rewards.ts`",
-        "ne": "Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
+        "ne": "Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -481,8 +481,8 @@
       "unite": "projeler-ivme",
       "bolum": "Çalışma mantığı",
       "anahtar": [
-        "ilk 5 harf kök",
-        "Jaccard",
+        "ek ayırma",
+        "TF-IDF",
         "kural kopyası",
         "kuruş paylaştırma"
       ],
@@ -506,8 +506,8 @@
       "unite": "projeler-ivme",
       "bolum": "Çalışma mantığı",
       "anahtar": [
-        "ilk 5 harf kök",
-        "Jaccard",
+        "ek ayırma",
+        "TF-IDF",
         "kural kopyası",
         "kuruş paylaştırma"
       ],
