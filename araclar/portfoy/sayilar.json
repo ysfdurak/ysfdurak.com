@@ -1,6 +1,9 @@
 {
   "_aciklama": "Sitede yazan sayı ↔ projenin kendi kaynağındaki sayı. araclar/portfoy/sayilar.py karşılaştırır (haftalık güvenlik taramasında ve aylık turda). site: projects.ts'te sayıyı yakalayan desen (ilk grup). kaynak: depodaki makinece okunan dosya (json yolu) ya da README deseni. README de bir iddiadır; içerik dosyası varsa o tercih edilir. yer: sayının yazdığı dosya başka depodaysa {depo, dosya} (varsayılan ysfdurak.com/src/data/projects.ts).",
   "iddialar": [
+    {"ad": "Sorgu Haritası SQL kuralı", "site": "'([0-9]+) risk kuralı:", "depo": "sorgu-haritasi", "kaynak": {"dosya": "README.md", "desen": "([0-9]+) SQL rules"}},
+    {"ad": "GitHub profili: Sorgu Haritası kuralı", "site": "([0-9]+) risk rules", "yer": {"depo": "ysfdurak", "dosya": "README.md"}, "depo": "sorgu-haritasi", "kaynak": {"dosya": "README.md", "desen": "([0-9]+) SQL rules"}},
+    {"ad": "Kesit İstatistik uygulamalı görev", "site": "uygulamalı görev \\(toplam ([0-9]+)\\)", "depo": "kesit-istatistik", "kaynak": {"dosya": "README.md", "desen": "uygulamalı görev \\(toplam ([0-9]+)\\)"}},
     {"ad": "Kesit SQL ders", "site": "Kesit SQL: ([0-9.]+) ders", "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}},
     {"ad": "Kesit SQL alıştırma", "site": "Kesit SQL: [0-9.]+ ders ve ([0-9.]+) alıştırma", "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "([0-9.]+) alıştırma"}},
     {"ad": "Kesit Power BI ders", "site": "Kesit Power BI: ([0-9.]+) ders", "depo": "kesit-powerbi", "kaynak": {"dosya": "content-manifest.json", "json": "lessons"}},
