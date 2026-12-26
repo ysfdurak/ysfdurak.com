@@ -75,6 +75,8 @@ jobs:
           # Dal gönderiminde koşmaz: istekler deponun saatlik ortak hakkından gider, CodeQL'i düşürüyordu (23 Aralık 2026)
           u=0; [ "$GITHUB_EVENT_NAME" = push ] || { python3 araclar/portfoy/sure.py >> kapsam.md; u=$?; }
           [ "$u" != 0 ] && k=1
+          # Ana dal ilerlerken yayımlanan paket bir haftadan uzun geride kalmasın (26 Aralık 2026, Kesit paketleri)
+          [ "$GITHUB_EVENT_NAME" = push ] || python3 araclar/portfoy/kit_geride.py >> kapsam.md || k=1
           { echo; cat kapsam.md; } >> rapor.md
           cat kapsam.md >> "$GITHUB_STEP_SUMMARY"
           # Kapsam eksiği issue'yu açık tutar (tarama temiz olsa bile).
