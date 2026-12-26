@@ -460,9 +460,9 @@
         "YUK_PIN": "482913"
       },
       "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
-      "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 614 çalışan, tek veritabanı. kisi: her sanal kullanıcı tohumdaki 600 çalışandan birinin siciliyle (kayıt tek kişiyle alınır).",
+      "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 1014 çalışan, tek veritabanı. kisi: her sanal kullanıcı tohumdaki 1000 çalışandan ayrı birinin siciliyle (kayıt tek kişiyle alınır; tohum aralığı YUK_KISI olarak alır). 26 Aralık 2026: 600 sicil 1000 sanal kullanıcıya dağıtılınca aynı teslim iki kez iade edildi (409/403).",
       "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam",
-      "kisi": "sicil=20001-20600"
+      "kisi": "sicil=20001-21000"
     },
     "olcum": {
       "depo": "ysfdurak/ysfdurak.com",

@@ -22,6 +22,12 @@ Ek denetimler (20 Aralık 2026):
     200); bellekte 200 alan tutulduğu için önbellek taştı, komşu kipte p95 535 ms çıktı ve canlı sinyali sanıldı.
     Gerekçeli farklar ::notice:: olarak yazılır: sabah raporu o projenin demo sonucunu "canlıda olmayan yük" diye okur.
 
+  - kişi aralığı (26 Aralık 2026): kaydın "kisi" aralığı (ör. sicil=20001-21000) en az yük testinin sanal kullanıcı sayısı
+    kadar kişi içerir; tohum aralığı YUK_KISI olarak alır. Neden: zimmet-kurum'da 600 sicil 1000 sanal kullanıcıya
+    dağıtıldı; aynı sicili paylaşan iki sanal kullanıcı aynı teslimi aldı ve ikisi de iade etti (komşu kipinde POST
+    /api/iade 57 hata: 409 "zaten iade edilmiş", 403 "senin üzerinde değil"). Uygulama doğruydu, test aynı kişiyi iki
+    tablette aynı anda oynatıyordu.
+
 Kullanım:
   python3 ayar_kontrol.py                 # depolar GitHub'dan (raw) okunur; fark varsa çıkış 1
   python3 ayar_kontrol.py --yerel KLASOR  # depolar KLASOR/<depo-adı>/ altında klonlu (test ve çevrimdışı)
@@ -185,10 +191,30 @@ def kapasite_denetle(ad, k, yerel):
     return fark, notlar
 
 
-def denetle(projeler, yerel=None, notlar=None):
+KISI_BICIMI = re.compile(r'^(\w+)=(\d+)-(\d+)$')
+
+
+def kisi_denetle(ad, k, kullanici):
+    """"kisi" aralığı: her sanal kullanıcı ayrı kişi olmalı. Döner: fark listesi"""
+    deger = k.get('kisi')
+    if not deger:
+        return []
+    m = KISI_BICIMI.match(str(deger))
+    if not m or int(m.group(3)) < int(m.group(2)):
+        return [f'{ad}: kisi "{deger}" "<alan>=<ilk>-<son>" biçiminde değil']
+    n = int(m.group(3)) - int(m.group(2)) + 1
+    if n < kullanici:
+        return [f'{ad}: kisi aralığı {n} kişi, yük testi {kullanici} sanal kullanıcı: aynı kişiyi birden çok sanal kullanıcı '
+                f'oynatır (aynı teslim iki kez iade edilir); aralığı en az {kullanici} kişiye büyüt (tohum YUK_KISI\'dan okur)']
+    return []
+
+
+def denetle(projeler, yerel=None, notlar=None, kullanici=None):
     fark, okunamadi = [], []
+    kullanici = kullanici or int(os.environ.get('KULLANICI') or 1000)  # calistir.sh varsayılanı
     for ad, k in projeler.items():
         fark += tohum_denetle(ad, k, yerel)
+        fark += kisi_denetle(ad, k, kullanici)
         f, n = kapasite_denetle(ad, k, yerel)
         fark += f
         if notlar is not None:
