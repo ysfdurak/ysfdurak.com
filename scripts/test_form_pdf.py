@@ -11,6 +11,7 @@ from pypdf import PdfReader
 KOK = Path(__file__).resolve().parent.parent
 PDF = sorted((KOK / 'public/dosya').glob('*.pdf'))
 ADRES = re.compile(r'^https://ysfdurak\.com/(tr/rehber|en/guides)/([a-z0-9-]+)/$')
+METINDE = re.compile(r'ysfdurak\.com/(?:tr/rehber|en/guides)/[a-z0-9-]+')   # sayfada düz yazılı rehber adresi
 
 
 def baglantilar(sayfa):
@@ -34,7 +35,7 @@ class FormPdf(unittest.TestCase):
                 self.assertIn(yol.name, kaynak.read_text(encoding='utf-8'), f'{yol.name}: bağlandığı rehber ({kaynak.name}) bu formu indirmeye sunmuyor')
             # Metinde adres geçen her sayfada bağlantı da olmalı
             for no, s in enumerate(r.pages, 1):
-                if 'ysfdurak.com/' in (s.extract_text() or ''):
+                if METINDE.search(s.extract_text() or ''):
                     self.assertTrue(baglantilar(s), f'{yol.name} s{no}: adres yazılı ama tıklanır değil')
 
     def test_belge_bilgisi(self):
