@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Monte Carlo schedule risk analysis: how it differs from PERT, with a worked example"
 description: "Give a project finish date as a probability instead of a single date: three-point estimates, PERT, Monte Carlo simulation, P50 and P85 dates, a worked example and published results from an ERP project."
-updated: "2026-12-18"
+updated: "2026-12-26"
 image: "/img/termin-olasiligi/og-en.jpg"
 topic: "Schedule risk"
 group: "project"
@@ -114,7 +114,7 @@ Two things stand out. Every simulation gives a longer mean than classic PERT. An
 
 The bigger the gap, the more uncertain the project. The gap between P50 and P85 is the buffer the project needs; holding it once at the end of the project works better than padding every task.
 
-**Related methods:** If the uncertain durations are repeated steps rather than one-off tasks, measure them with a [time study](/en/guides/time-study/) instead of estimating. When a schedule keeps slipping, look for the cause with a [fishbone and 5 Whys](/en/guides/fishbone-5-whys/).
+**Related methods:** If the uncertain durations are repeated steps rather than one-off tasks, measure them with a [time study](/en/guides/time-study/) instead of estimating. When a schedule keeps slipping, look for the cause with a [fishbone and 5 Whys](/en/guides/fishbone-5-whys/); when the delay comes from a recurring defect, close it with an [8D](/en/guides/8d-problem-solving/).
 
 ## Common mistakes
 

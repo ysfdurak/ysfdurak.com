@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "NIOSH lifting equation: free RWL and lifting index calculator, worksheet and example"
 description: "Free NIOSH lifting equation calculator and worksheet (Excel, PDF): RWL, lifting index, the six multipliers, the full frequency table and a warehouse example."
-updated: "2026-12-16"
+updated: "2026-12-26"
 image: "/img/durus/og.jpg"
 topic: "NIOSH RWL & LI"
 group: "ergonomics"
@@ -155,6 +155,27 @@ One change brings the task under the limit. Switching to a crate with handles lo
   <a href="/img/rehber/niosh/durus-niosh-senaryo-en.webp" title="Open full size"><img src="/img/rehber/niosh/durus-niosh-senaryo-en.webp" width="1095" height="705" alt="Duruş scenario comparison: horizontal distance 40 to 30, hand height 15 to 72, vertical travel 60 to 25, twist 30 to 0; NIOSH lifting index 1.84 to 0.92" loading="lazy" decoding="async" /></a>
   <figcaption>The lift-table scenario in Duruş: LI drops from 1.84 to 0.92. Several options can be compared side by side before anything is bought or moved.</figcaption>
 </figure>
+
+## Second example: placing on a high shelf
+
+In the first example the hard part was the start of the lift. When a load is placed on a shelf the hard part is usually the end: the worker reaches to seat the load and sets it down under control. The calculation is then done **for both the origin and the destination**, and the larger LI is the one that counts.
+
+Scenario: a worker takes an 8 kg tote with handles from a cart at 75 cm and puts it on a shelf at 145 cm. On the cart the tote is 30 cm from the body, on the shelf 50 cm. No twisting, 2 lifts a minute, total duration under 1 hour.
+
+| | Origin (cart) | Destination (shelf) |
+| --- | --- | --- |
+| HM | 25 ÷ 30 = 0.83 | 25 ÷ 50 = 0.50 |
+| VM | V = 75 → 1.00 | 1 − 0.003 × \|145 − 75\| = 0.79 |
+| DM | 0.82 + 4.5 ÷ 70 = 0.88 | 0.88 |
+| AM | 1.00 | 1.00 |
+| FM | 2/min, under 1 hour → 0.91 | 0.91 |
+| CM | Good coupling → 1.00 | 1.00 |
+| **RWL** | **15.4 kg** | **7.3 kg** |
+| **LI** | 8 ÷ 15.4 = **0.52** | 8 ÷ 7.3 = **1.09** |
+
+Looking at the origin alone, the job would seem safe. At the destination the limit falls to 7.3 kg, because the tote goes above shoulder height and moves away from the body at the same time.
+
+The fix: the shelf position is lowered to 105 cm and the front of the rack is cleared so the worker can stand 35 cm away. At the destination HM becomes 0.71, VM 0.91 and DM 0.97; RWL rises to 13.2 kg and **LI falls to 0.61**.
 
 **Related methods:** With many lifts and carries over a shift, [KIM lifting, holding and carrying](/en/guides/kim-lifting-holding-carrying/) fits better; for carts and pallet trucks use [KIM pushing and pulling](/en/guides/kim-pushing-pulling/); score the posture during the lift with [REBA](/en/guides/reba-assessment/).
 

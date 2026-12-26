@@ -28,6 +28,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 - **Önizleme:** Tıklamayı `araclar/onizleme/tikla.py` ile yap: Playwright tıklaması etkisizse sayfa içinden `el.click()` dener, sonucu sayfadan okur ve hangi yolun işlediğini söyler.
 - **Tarayıcı aracında adsız düğme:** `read_page` iç öğelerden gelen adı göstermez; raporlamadan önce `outerHTML` ile doğrula. Gerçek adsız düğme ve canlı sayfada eksik açıklama/paylaşım etiketi her gün `araclar/gorsel/gorsel.py`'den gelir.
 - **"İngilizcesi tamam" yazmadan önce:** iş iki dilde baştan sona yapılır (KONTROL_LISTESI 34): örnek veri, ayar dosyası, her sayfa/sekme, indirilen dosyanın her sayfası. Yalnız başlıklara bakılmaz.
+- **"Eksik" diye öneri yazmadan önce:** site ya da proje için iyileştirme listesi kullanıcıya gitmeden depo oturuma eklenir; şablon, veri dosyaları ve `docs/kararlar.md` okunur, dosyalar komutla sayılır (26 Aralık 2026: başlık, yazar satırı ve PDF başlığı "yok" denildi, üçü de vardı). Alt alan adındaki uçlar için robots.txt önermeden önce yanıt başlığına bak: `X-Robots-Tag: noindex` varsa engel onu okunmaz kılar.
 - **"Boş" ya da "yok" yazmadan önce:** sayfada açık boş durum metni görülmeli (geç yüklenen tablolar başlıkla gelir).
   Kitapçığa yazılacaksa ekran görüntüsüyle ve eski kayıtla karşılaştırarak.
 - **PowerShell 5.1:** sayfa içeriği okunacaksa `Accept-Encoding: br` gönderme (Brotli açılamaz); "hiçbirinde yok"
