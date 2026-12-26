@@ -9,7 +9,7 @@ import KanitKartlari from './KanitKartlari.astro';
 import { PROJECTS, featured, projectName, tryHref, type Lang } from '../data/projects';
 import { KUMELER, YAN_KUME, kumeAd, kumeSlug, canliSayisi, rotaSayisi } from '../data/kumeler';
 import { CANLI_PROJELER, YAYINDAKILER } from '../data/rota';
-import { REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
+import { REHBER_ESLEME, REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
 import { guidesEn } from '../data/guides-en';
 import { NAV, useT } from '../i18n/ui';
 import { SITE } from '../data/site';
@@ -22,6 +22,9 @@ const other: Lang = tr ? 'en' : 'tr';
 const projectsHref = NAV[lang].projects;
 const total = CANLI_PROJELER.length; // Rota'daki Canlı sayısıyla aynı (pilottaki proje sayfası yolda sayılır)
 const rehberler = tr ? rehberYazilari() : [];
+// Küme içinde REHBER_ESLEME sırası (Rehber sayfasındaki sırayla aynı).
+const rehberSira = Object.keys(REHBER_ESLEME);
+const rehberSirali = [...rehberler].sort((a, b) => rehberSira.indexOf(a.ad) - rehberSira.indexOf(b.ad));
 // Sayılar dürüst: canlı projeler ayrı, Rota'da yolda olanlar (pilot, geliştirme, bekleyen, fikir) ayrı. Her biri bir sayfaya gider.
 const yolda = YAYINDAKILER.filter((k) => k.durum !== 'canli').length;
 const stats: [string, string, string][] = tr
@@ -120,14 +123,19 @@ const jsonLd = {
         </div>
         <a class="btn kucuk" href="/tr/rehber/">{rehberler.length} rehberin tümü →</a>
       </div>
-      <ul class="rk-liste">
+      {/* Her rehbere ana sayfadan doğrudan bağlantı (26 Aralık 2026): yalnız küme başlığına bağlanınca
+          33 Türkçe rehberin 22'si "Tarandı, dizine eklenmedi" kaldı; İngilizce ana sayfa hepsine doğrudan bağlanıyordu. */}
+      <ul class="rk-liste rk-acik">
         {REHBER_KUMELERI.map((k) => (
           <li data-renk={k.renk}>
-            <a href={`/tr/rehber/#${k.id}`}>
+            <a class="rk-bas" href={`/tr/rehber/#${k.id}`}>
               <span class="kume-no" aria-hidden="true">{k.no}</span>
               <span class="rk-metin"><strong>{k.baslik}</strong><span>{rehberler.filter((g) => g.kume === k.id).length} rehber · araç: {k.arac.ad}</span></span>
               <span class="ok" aria-hidden="true">→</span>
             </a>
+            <ul class="rk-yazilar">
+              {rehberSirali.filter((g) => g.kume === k.id).map((g) => <li><a href={g.url} title={g.title}>{g.etiket}</a></li>)}
+            </ul>
           </li>
         ))}
       </ul>

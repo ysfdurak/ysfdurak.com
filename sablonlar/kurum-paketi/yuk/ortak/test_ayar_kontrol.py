@@ -325,3 +325,21 @@ class KayitOrtami(unittest.TestCase):
         cagri = re.findall(r"^\s*(.*)eval \"\$\(kayit_ortami ", govde, re.M)
         self.assertGreaterEqual(len(cagri), 2, "kayıt ve ajan kayit_ortami kullanmalı")
         self.assertTrue(all(c.strip() == "(" for c in cagri), f"kayit_ortami alt kabukta açılmalı: {cagri}")
+
+
+class KipAcikcaYazilir(unittest.TestCase):
+    """26 Aralık 2026: beş sunucu projesi kip ayarı yazılmayınca demo açılıyordu; varsayılan kaldırıldı, uygulama kipsiz
+    başlamıyor. Yük testi kabı ortamını bu dosyadan alır: kipi yazmayan kayıt gece testini "kap açılmadı" diye düşürür."""
+    def test_demo_anahtari_olan_her_projenin_her_yuk_kaydi_kipi_yazar(self):
+        kok = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+        sys.path.insert(0, os.path.join(kok, 'araclar', 'kurulum'))
+        import sunucu_kit_uret as kit
+        proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
+        eksik = [f"{ad}: env içinde {kit.DEMO_ANAHTARI[k['depo'].split('/')[-1]]} yok" for ad, k in proj.items()
+                 if k['depo'].split('/')[-1] in kit.DEMO_ANAHTARI and kit.DEMO_ANAHTARI[k['depo'].split('/')[-1]] not in k.get('env', {})]
+        self.assertEqual(eksik, [])
+        # Bağımlı olarak açılan kap da kendi kaydının ortamıyla açılır (Nabız → Arıza Defteri): ayrıca bakmak gerekmez.
+        kurum = {ad: k['env'][kit.DEMO_ANAHTARI[k['depo'].split('/')[-1]]] for ad, k in proj.items()
+                 if ad.endswith('-kurum') and k['depo'].split('/')[-1] in kit.DEMO_ANAHTARI}
+        for ad, deger in kurum.items():
+            self.assertEqual(deger, kit.KURUM[kit.DEMO_ANAHTARI[proj[ad]['depo'].split('/')[-1]]], f'{ad}: kurum kaydı kurum kipinde değil')

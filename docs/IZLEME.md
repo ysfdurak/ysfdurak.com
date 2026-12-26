@@ -140,3 +140,11 @@ Cloudflare'de çalışan uygulamalar (Zaman Etüdü, Duruş, İvme, Aday, İngil
 1. Siteyi derler (`npm run build`). Derleme hatası varsa iş kırmızı olur.
 2. `scripts/baglanti-kontrolu.mjs`: derlenen sayfalardaki her iç bağlantı (`/tr/...`, görseller, `#bölüm`) bir dosyaya, `_redirects` kuralına ya da sayfadaki bir id'ye karşılık gelmeli.
 3. `scripts/saglik-kontrolu.mjs --liste`: canlı adresi olan her projede `isaret` var mı.
+
+## Ana dalda kırmızı işler (sabah taraması, 26 Aralık 2026)
+
+`node scripts/ana-dal-kirmizi.mjs` bütün portföy depolarının ana dalında (Kesit'te `kaynak` da) her iş akışının son koşusuna bakar ve kırmızı olanları listeler. Sabah görevi her gün çalıştırır; hiçbir şey yazmaz, issue açmaz.
+
+- "Zamanlanmış iş izleme" ancak üst üste üç kırmızıda issue açar. Bu tarama tek gecelik kırmızıyı da ertesi sabah gösterir.
+- "sonraki koşu yeşil": son 24 saatte kırmızı var ama ardından yeşil koşu gelmiş. Yeşil koşu asıl işi atlayan yedek olabilir; kırmızı koşuya bak.
+- "OKUNAMADI" satırındaki depolar temiz sayılmaz.
