@@ -8,5 +8,5 @@
 **Düzeltme:** Liste olgu tablosundan alınıyor (`VALUES ( SporKatilim[UyeID] )`), sonuç 380. Konu anlatımına fark yazıldı. Küçük modelde ayrıca denendi: MEDIANX ve PERCENTILEX.INC boş ölçüyü 0 sayıyor; AVERAGEX, MINX, STDEVX.S ve COUNTX atlıyor.
 **Kural:** DAX örneğinin beklenen değeri SQL karşılığından değil Power BI'dan alınır; boş değer içeren örnek ayrıca denenir.
 **Koruma:** Otomatik değil: Power BI Desktop gerekiyor ve yalnız kullanıcının bilgisayarında var. ortak: yok: DAX motoru CI'da çalışmıyor.
-**Türdeş:** Kitapçıkta MEDIANX yalnız bu bölümde geçiyor.
+**Türdeş:** Kitapçıkta MEDIANX yalnız bu bölümde geçiyor. Kesit Power BI'da motor doğru hesaplıyordu ama iki açıklama “boş döner ve hesaba katılmaz” diyordu; kesit-powerbi `claude/medianx-bos` (yayın ve kaynak) dallarında düzeltildi.
 **Anahtar:** DAX, MEDIANX, PERCENTILEX.INC, AVERAGEX, BLANK, boş değer
